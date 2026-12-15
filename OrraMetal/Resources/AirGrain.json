@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "name": "AirGrain",
+  "fields": {
+    "kind": "uint",
+    "densityKgM3": "float",
+    "heatJkgK": "float",
+    "extinctionM2Kg": "float",
+    "emissivity": "float",
+    "drag": "float",
+    "hotK": "float",
+    "entrainment": "float",
+    "lifeSeconds": "float",
+    "minMm": "float",
+    "maxMm": "float",
+    "matter": "uuid"
+  },
+  "resources": [
+    {
+      "id": "Rain",
+      "uuid": "7db74eea-6dfe-4460-becd-2f0b1eb10224",
+      "values": {
+        "kind": 1,
+        "densityKgM3": 1000.0,
+        "heatJkgK": 4183,
+        "extinctionM2Kg": 0,
+        "emissivity": 0.95,
+        "drag": 0.47,
+        "hotK": 0,
+        "entrainment": 0,
+        "lifeSeconds": 0,
+        "minMm": 0.62,
+        "maxMm": 1.84,
+        "matter": "9d435e4b-8360-4bb9-8c8a-86924bcea3d5"
+      }
+    },
+    {
+      "id": "Condensate",
+      "uuid": "54e8892d-df73-4206-a6e0-092321317b4d",
+      "values": {
+        "kind": 2,
+        "densityKgM3": 1000.0,
+        "heatJkgK": 4183,
+        "extinctionM2Kg": 150,
+        "emissivity": 0.98,
+        "drag": 0.47,
+        "hotK": 0,
+        "entrainment": 0.19,
+        "lifeSeconds": 5,
+        "minMm": 0.005,
+        "maxMm": 0.015,
+        "matter": "9d435e4b-8360-4bb9-8c8a-86924bcea3d5"
+      }
+    },
+    {
+      "id": "Ash",
+      "uuid": "e9cf1920-0c90-4bae-9a64-ebff0f591b15",
+      "values": {
+        "kind": 3,
+        "densityKgM3": 185,
+        "heatJkgK": 1050,
+        "extinctionM2Kg": 0,
+        "emissivity": 0.88,
+        "drag": 1.38,
+        "hotK": 0,
+        "entrainment": 0.09,
+        "lifeSeconds": 8,
+        "minMm": 0.36,
+        "maxMm": 2.4,
+        "matter": "6d81ed89-f937-42a1-94dd-481b36b0384b"
+      }
+    },
+    {
+      "id": "Soot",
+      "uuid": "f1bcabf9-d088-451e-8725-534bf54c5268",
+      "values": {
+        "kind": 4,
+        "densityKgM3": 1800,
+        "heatJkgK": 1100,
+        "extinctionM2Kg": 8700,
+        "emissivity": 0.93,
+        "drag": 0.6,
+        "hotK": 0,
+        "entrainment": 0.165,
+        "lifeSeconds": 14,
+        "minMm": 0.0001,
+        "maxMm": 0.002,
+        "matter": "85af3e18-3244-4123-aa0f-d4823ff04d73"
+      }
+    },
+    {
+      "id": "Ember",
+      "uuid": "30c6408a-5f81-40d1-8a34-eb6ce1a9c98b",
+      "values": {
+        "kind": 5,
+        "densityKgM3": 350,
+        "heatJkgK": 1100,
+        "extinctionM2Kg": 0,
+        "emissivity": 0.9,
+        "drag": 1.14,
+        "hotK": 1370,
+        "entrainment": 0.05,
+        "lifeSeconds": 5,
+        "minMm": 0.29,
+        "maxMm": 2.1,
+        "matter": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a"
+      }
+    },
+    {
+      "id": "Snow",
+      "uuid": "9436d82c-5805-4aa4-a9c1-dea392fd8d96",
+      "values": {
+        "kind": 6,
+        "densityKgM3": 76.0,
+        "heatJkgK": 2110,
+        "extinctionM2Kg": 0,
+        "emissivity": 0.98,
+        "drag": 1.31,
+        "hotK": 0,
+        "entrainment": 0.04,
+        "lifeSeconds": 6,
+        "minMm": 1.52,
+        "maxMm": 3.68,
+        "matter": "35f0a883-8254-4945-bb1c-52e27c38d0b4"
+      }
+    },
+    {
+      "id": "Sleet",
+      "uuid": "a7aee790-2f03-4d0d-b0e9-7c368eb7472b",
+      "values": {
+        "kind": 7,
+        "densityKgM3": 846.0,
+        "heatJkgK": 2110,
+        "extinctionM2Kg": 0,
+        "emissivity": 0.98,
+        "drag": 0.59,
+        "hotK": 0,
+        "entrainment": 0,
+        "lifeSeconds": 2,
+        "minMm": 0.62,
+        "maxMm": 1.84,
+        "matter": "c58a909f-2f45-4e7e-8c5a-7f59c4a4c3b6"
+      }
+    },
+    {
+      "id": "Dust",
+      "uuid": "4da1ffa2-d14d-4ded-8f2a-6e250f5395a9",
+      "values": {
+        "kind": 8,
+        "densityKgM3": 1980,
+        "heatJkgK": 820,
+        "extinctionM2Kg": 8,
+        "emissivity": 0.81,
+        "drag": 1.2,
+        "hotK": 0,
+        "entrainment": 0.15,
+        "lifeSeconds": 4,
+        "minMm": 0.015,
+        "maxMm": 0.055,
+        "matter": "37041964-6626-49e9-b5d8-cdddfe60ccbc"
+      }
+    },
+    {
+      "id": "Spark",
+      "uuid": "81f08d1a-0466-43c7-9d36-f2421c5bce62",
+      "values": {
+        "kind": 9,
+        "densityKgM3": 7860.0,
+        "heatJkgK": 640,
+        "extinctionM2Kg": 0,
+        "emissivity": 0.75,
+        "drag": 0.97,
+        "hotK": 2080,
+        "entrainment": 0.01,
+        "lifeSeconds": 1,
+        "minMm": 0.055,
+        "maxMm": 0.42,
+        "matter": "ae012b85-b580-4b03-b188-51104c9ad825"
+      }
+    }
+  ]
+}

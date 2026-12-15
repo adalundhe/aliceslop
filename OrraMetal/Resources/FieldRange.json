@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "FieldRange",
+  "fields": {
+    "innerM": "float",
+    "outerM": "float",
+    "fadeM": "float",
+    "edgeM": "float",
+    "samples": "uint",
+    "offset": "uint"
+  },
+  "resources": [
+    {
+      "id": "Near",
+      "uuid": "94aa2930-c1c9-4d1d-b6de-2ae58eda9876",
+      "values": {
+        "innerM": 0,
+        "outerM": 5,
+        "fadeM": 1.2,
+        "edgeM": 1.25,
+        "samples": 64,
+        "offset": 1664525
+      }
+    },
+    {
+      "id": "Street",
+      "uuid": "0f5eb474-8181-4175-a05a-b974746b0d1a",
+      "values": {
+        "innerM": 5,
+        "outerM": 17,
+        "fadeM": 4,
+        "edgeM": 4,
+        "samples": 64,
+        "offset": 3339277
+      }
+    },
+    {
+      "id": "Distance",
+      "uuid": "6fe08c82-e0b4-4f14-842c-51be12751785",
+      "values": {
+        "innerM": 17,
+        "outerM": 58,
+        "fadeM": 12,
+        "edgeM": 14,
+        "samples": 64,
+        "offset": 1013904223
+      }
+    }
+  ]
+}

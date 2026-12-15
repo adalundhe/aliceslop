@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "name": "Surface",
+  "fields": {
+    "substance": "uuid",
+    "skinUm": "float",
+    "wearM3PerJ": "float",
+    "crushPa": "float",
+    "wetGripRatio": "float",
+    "wornGripRatio": "float",
+    "dryDustGripRatio": "float",
+    "wetDustGripRatio": "float",
+    "dustLimitKgM2": "float",
+    "scourJm2": "float"
+  },
+  "resources": [
+    {
+      "id": "Chip",
+      "uuid": "d53432e4-ed4c-4a7e-b4f5-75a73a7d9465",
+      "values": {
+        "substance": "28b770b4-d242-4ec3-a97b-b7422d552927",
+        "skinUm": 40.0,
+        "wearM3PerJ": 4.5e-10,
+        "crushPa": 115000000.0,
+        "wetGripRatio": 0.72,
+        "wornGripRatio": 1.07,
+        "dryDustGripRatio": 0.86,
+        "wetDustGripRatio": 1.04,
+        "dustLimitKgM2": 0.004,
+        "scourJm2": 410.0
+      }
+    },
+    {
+      "id": "Limestone",
+      "uuid": "d78fbf36-f665-4c0f-b166-f4878c601dda",
+      "values": {
+        "substance": "4208d7c5-6817-4c22-83b2-ebc648341aaa",
+        "skinUm": 85.0,
+        "wearM3PerJ": 2.1e-09,
+        "crushPa": 75000000.0,
+        "wetGripRatio": 0.79,
+        "wornGripRatio": 0.88,
+        "dryDustGripRatio": 0.91,
+        "wetDustGripRatio": 1.03,
+        "dustLimitKgM2": 0.008,
+        "scourJm2": 840.0
+      }
+    },
+    {
+      "id": "Glass",
+      "uuid": "4d28fa0e-80c6-4f2d-a391-41183cde1b31",
+      "values": {
+        "substance": "efb1f5c8-e6e0-450a-9c52-89274ec2a05a",
+        "skinUm": 20.0,
+        "wearM3PerJ": 1.2e-10,
+        "crushPa": 220000000.0,
+        "wetGripRatio": 0.61,
+        "wornGripRatio": 1.16,
+        "dryDustGripRatio": 0.72,
+        "wetDustGripRatio": 1.09,
+        "dustLimitKgM2": 0.002,
+        "scourJm2": 210.0
+      }
+    },
+    {
+      "id": "Iron",
+      "uuid": "3afe40fd-54ac-4cef-ba6a-5376d4335075",
+      "values": {
+        "substance": "0bffb229-84af-474b-b919-bfedec1b5587",
+        "skinUm": 48.0,
+        "wearM3PerJ": 8.2e-10,
+        "crushPa": 156000000.0,
+        "wetGripRatio": 0.67,
+        "wornGripRatio": 1.08,
+        "dryDustGripRatio": 0.79,
+        "wetDustGripRatio": 1.06,
+        "dustLimitKgM2": 0.004,
+        "scourJm2": 340.0
+      }
+    },
+    {
+      "id": "Wood",
+      "uuid": "2929cdf2-c952-439b-822d-8109e249e629",
+      "values": {
+        "substance": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+        "skinUm": 96.0,
+        "wearM3PerJ": 3.4e-09,
+        "crushPa": 34000000.0,
+        "wetGripRatio": 0.83,
+        "wornGripRatio": 1.14,
+        "dryDustGripRatio": 0.88,
+        "wetDustGripRatio": 1.03,
+        "dustLimitKgM2": 0.007,
+        "scourJm2": 670.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "version": 1,
+  "name": "ParticleOptics",
+  "fields": {
+    "matter": "uuid",
+    "albedo": "float3",
+    "roughness": "float",
+    "metalness": "float",
+    "ior": "float",
+    "extinctionCm": "float3",
+    "asymmetry": "float",
+    "emission": "float3"
+  },
+  "resources": [
+    {
+      "id": "Blood",
+      "uuid": "ac3e51d6-5bb7-4e25-add9-0a4bb5c8ccef",
+      "values": {
+        "matter": "754f2f23-5d66-4951-9361-29eff953baa6",
+        "albedo": [
+          0.087,
+          0.004,
+          0.002
+        ],
+        "roughness": 0.21,
+        "metalness": 0,
+        "ior": 1.36,
+        "extinctionCm": [
+          3.4,
+          22,
+          28
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Thread",
+      "uuid": "16ec7862-1c21-467d-bb56-a8cc0d018c6b",
+      "values": {
+        "matter": "a9f31c32-ef9f-41d0-a29e-893e404161d8",
+        "albedo": [
+          0.15,
+          0.035,
+          0.024
+        ],
+        "roughness": 0.77,
+        "metalness": 0,
+        "ior": 0,
+        "extinctionCm": [
+          0,
+          0,
+          0
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Pinion",
+      "uuid": "6b9be083-2b9e-499e-bd1d-f42d44286d3e",
+      "values": {
+        "matter": "42f0629c-7006-4cd6-a960-960984cedad8",
+        "albedo": [
+          0.37,
+          0.22,
+          0.084
+        ],
+        "roughness": 0.33,
+        "metalness": 1,
+        "ior": 0,
+        "extinctionCm": [
+          0,
+          0,
+          0
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Splinter",
+      "uuid": "2801a1e4-36fd-450c-b3b6-272f6bdcdac6",
+      "values": {
+        "matter": "c254215d-2e27-4054-ae6c-9dd869538423",
+        "albedo": [
+          0.23,
+          0.104,
+          0.048
+        ],
+        "roughness": 0.72,
+        "metalness": 0,
+        "ior": 0,
+        "extinctionCm": [
+          0,
+          0,
+          0
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Dust",
+      "uuid": "6be071d9-a759-41ed-ae49-6ad9af151d56",
+      "values": {
+        "matter": "37041964-6626-49e9-b5d8-cdddfe60ccbc",
+        "albedo": [
+          0.71,
+          0.62,
+          0.53
+        ],
+        "roughness": 1,
+        "metalness": 0,
+        "ior": 0,
+        "extinctionCm": [
+          0.083,
+          0.083,
+          0.083
+        ],
+        "asymmetry": 0.42,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Chip",
+      "uuid": "14c5f863-40e5-4674-83cb-71beeaefeb35",
+      "values": {
+        "matter": "28b770b4-d242-4ec3-a97b-b7422d552927",
+        "albedo": [
+          0.64,
+          0.61,
+          0.53
+        ],
+        "roughness": 0.33,
+        "metalness": 0,
+        "ior": 0,
+        "extinctionCm": [
+          0,
+          0,
+          0
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Spark",
+      "uuid": "b54f2eff-5af7-451b-a8e2-90746654793d",
+      "values": {
+        "matter": "ae012b85-b580-4b03-b188-51104c9ad825",
+        "albedo": [
+          0.25,
+          0.086,
+          0.011
+        ],
+        "roughness": 0.35,
+        "metalness": 0.7,
+        "ior": 0,
+        "extinctionCm": [
+          0,
+          0,
+          0
+        ],
+        "asymmetry": 0,
+        "emission": [
+          11.8,
+          3.1,
+          0.41
+        ]
+      }
+    },
+    {
+      "id": "Oil",
+      "uuid": "1caca2cc-225e-4ec5-93ca-cd5aaa1efd0a",
+      "values": {
+        "matter": "d5b04097-76c1-43a0-b57f-4f71dbd3f965",
+        "albedo": [
+          0.038,
+          0.017,
+          0.004
+        ],
+        "roughness": 0.12,
+        "metalness": 0,
+        "ior": 1.47,
+        "extinctionCm": [
+          1.1,
+          2.1,
+          4.4
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Smoke",
+      "uuid": "8296b646-ce62-4e99-af85-4862ae6f1fac",
+      "values": {
+        "matter": "85af3e18-3244-4123-aa0f-d4823ff04d73",
+        "albedo": [
+          0.36,
+          0.32,
+          0.3
+        ],
+        "roughness": 1,
+        "metalness": 0,
+        "ior": 0,
+        "extinctionCm": [
+          0.042,
+          0.042,
+          0.042
+        ],
+        "asymmetry": 0.28,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Spray",
+      "uuid": "3a73d2de-1b3a-4b95-a7ee-4fc3728a3042",
+      "values": {
+        "matter": "fe6f02a7-54a6-436e-bd1e-56e996482214",
+        "albedo": [
+          0.024,
+          0.062,
+          0.072
+        ],
+        "roughness": 0.1,
+        "metalness": 0,
+        "ior": 1.333,
+        "extinctionCm": [
+          0.0034,
+          0.000565,
+          9.22e-05
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Limestone",
+      "uuid": "4d25384e-fa01-4f9a-bf8c-e3df17e494f9",
+      "values": {
+        "matter": "4208d7c5-6817-4c22-83b2-ebc648341aaa",
+        "albedo": [
+          0.33,
+          0.29,
+          0.245
+        ],
+        "roughness": 0.82,
+        "metalness": 0,
+        "ior": 0,
+        "extinctionCm": [
+          0,
+          0,
+          0
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Glass",
+      "uuid": "03d4cc52-6191-42a6-a9bb-fc96d6a658ec",
+      "values": {
+        "matter": "efb1f5c8-e6e0-450a-9c52-89274ec2a05a",
+        "albedo": [
+          0.068,
+          0.103,
+          0.094
+        ],
+        "roughness": 0.17,
+        "metalness": 0,
+        "ior": 1.51,
+        "extinctionCm": [
+          0.045,
+          0.015,
+          0.028
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Iron",
+      "uuid": "d0c58f37-5090-4a7c-acda-2d6592946749",
+      "values": {
+        "matter": "0bffb229-84af-474b-b919-bfedec1b5587",
+        "albedo": [
+          0.42,
+          0.398,
+          0.38
+        ],
+        "roughness": 0.43,
+        "metalness": 1,
+        "ior": 0,
+        "extinctionCm": [
+          0,
+          0,
+          0
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Wood",
+      "uuid": "0f4c693b-a2c6-451b-942e-d095ef9a607b",
+      "values": {
+        "matter": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+        "albedo": [
+          0.145,
+          0.062,
+          0.027
+        ],
+        "roughness": 0.68,
+        "metalness": 0,
+        "ior": 0,
+        "extinctionCm": [
+          0,
+          0,
+          0
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Water",
+      "uuid": "04fc6c8a-d498-41f4-87fc-7d569f24f021",
+      "values": {
+        "matter": "9d435e4b-8360-4bb9-8c8a-86924bcea3d5",
+        "albedo": [
+          0.024,
+          0.062,
+          0.072
+        ],
+        "roughness": 0.1,
+        "metalness": 0,
+        "ior": 1.333,
+        "extinctionCm": [
+          0.0034,
+          0.000565,
+          9.22e-05
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Residue",
+      "uuid": "874ee4f7-54e8-49dc-a8cc-0534f969dd7e",
+      "values": {
+        "matter": "6d81ed89-f937-42a1-94dd-481b36b0384b",
+        "albedo": [
+          0.064,
+          0.014,
+          0.007
+        ],
+        "roughness": 0.82,
+        "metalness": 0,
+        "ior": 0,
+        "extinctionCm": [
+          0,
+          0,
+          0
+        ],
+        "asymmetry": 0,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Snow",
+      "uuid": "a0fe609d-5e4f-41c6-8f11-a360332be0d8",
+      "values": {
+        "matter": "35f0a883-8254-4945-bb1c-52e27c38d0b4",
+        "albedo": [
+          0.91,
+          0.944,
+          0.969
+        ],
+        "roughness": 0.81,
+        "metalness": 0,
+        "ior": 0,
+        "extinctionCm": [
+          3.8,
+          3.8,
+          3.8
+        ],
+        "asymmetry": 0.61,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Sleet",
+      "uuid": "d6bc2b2d-201b-46eb-904f-0f2bdd59b7e4",
+      "values": {
+        "matter": "c58a909f-2f45-4e7e-8c5a-7f59c4a4c3b6",
+        "albedo": [
+          0.71,
+          0.798,
+          0.86
+        ],
+        "roughness": 0.41,
+        "metalness": 0,
+        "ior": 1.31,
+        "extinctionCm": [
+          2.16,
+          1.78,
+          1.61
+        ],
+        "asymmetry": 0.46,
+        "emission": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

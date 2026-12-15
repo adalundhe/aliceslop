@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "FallField",
+  "fields": {
+    "sideM": "float",
+    "waterPerSecond": "float",
+    "icePerSecond": "float",
+    "snowPerSecond": "float",
+    "minimumRadiusMm": "float",
+    "maximumRadiusMm": "float",
+    "sampleSeconds": "float",
+    "pixelMinRadius": "float"
+  },
+  "resources": [
+    {
+      "id": "Shower",
+      "uuid": "f662c00f-b9d8-4515-a051-b3459a7164ba",
+      "values": {
+        "sideM": 13.5,
+        "waterPerSecond": 1800,
+        "icePerSecond": 640,
+        "snowPerSecond": 220,
+        "minimumRadiusMm": 0.62,
+        "maximumRadiusMm": 1.84,
+        "sampleSeconds": 0.008333333333333333,
+        "pixelMinRadius": 0.65
+      }
+    }
+  ]
+}

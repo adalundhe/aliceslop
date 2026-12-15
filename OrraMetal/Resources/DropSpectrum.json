@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "name": "DropSpectrum",
+  "fields": {
+    "leftMm": "float",
+    "rightMm": "float",
+    "radiusMm": "float",
+    "indexNo": "uint",
+    "closeBudget": "uint",
+    "middleBudget": "uint",
+    "remoteBudget": "uint"
+  },
+  "resources": [
+    {
+      "id": "Fine",
+      "uuid": "bb1181c0-6992-4b49-88d3-9c3ccc2c8513",
+      "values": {
+        "leftMm": 0.3,
+        "rightMm": 0.48,
+        "radiusMm": 0.39,
+        "indexNo": 0,
+        "closeBudget": 1024,
+        "middleBudget": 256,
+        "remoteBudget": 32
+      }
+    },
+    {
+      "id": "Small",
+      "uuid": "6c466912-fb62-436d-b3b3-5e86791ed175",
+      "values": {
+        "leftMm": 0.48,
+        "rightMm": 0.67,
+        "radiusMm": 0.57,
+        "indexNo": 1,
+        "closeBudget": 544,
+        "middleBudget": 256,
+        "remoteBudget": 32
+      }
+    },
+    {
+      "id": "Middle",
+      "uuid": "9810e9f7-d2f4-4a5c-a23a-ca5d739f26cd",
+      "values": {
+        "leftMm": 0.67,
+        "rightMm": 0.94,
+        "radiusMm": 0.78,
+        "indexNo": 2,
+        "closeBudget": 320,
+        "middleBudget": 320,
+        "remoteBudget": 64
+      }
+    },
+    {
+      "id": "Large",
+      "uuid": "4d6df86b-7b4b-4280-a322-86b8c62f5a1b",
+      "values": {
+        "leftMm": 0.94,
+        "rightMm": 1.3,
+        "radiusMm": 1.08,
+        "indexNo": 3,
+        "closeBudget": 128,
+        "middleBudget": 384,
+        "remoteBudget": 64
+      }
+    },
+    {
+      "id": "Heavy",
+      "uuid": "0e3f503d-62dd-4f6b-9276-ddf99eb6d4b7",
+      "values": {
+        "leftMm": 1.3,
+        "rightMm": 1.86,
+        "radiusMm": 1.54,
+        "indexNo": 4,
+        "closeBudget": 64,
+        "middleBudget": 384,
+        "remoteBudget": 96
+      }
+    },
+    {
+      "id": "Rare",
+      "uuid": "79a33a41-6f4f-44be-a2f4-a07de42a7b0e",
+      "values": {
+        "leftMm": 1.86,
+        "rightMm": 2.9,
+        "radiusMm": 2.2,
+        "indexNo": 5,
+        "closeBudget": 32,
+        "middleBudget": 128,
+        "remoteBudget": 96
+      }
+    }
+  ]
+}

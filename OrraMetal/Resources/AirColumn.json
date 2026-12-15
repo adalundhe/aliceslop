@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "AirColumn",
+  "fields": {
+    "pressurePa": "float",
+    "dryR": "float",
+    "vapourR": "float",
+    "referenceC": "float"
+  },
+  "resources": [
+    {
+      "id": "Coastal",
+      "uuid": "32222509-6fed-4527-8194-0c2a5d86468f",
+      "note": "Constant pressure at reference sea level. Specific gas constants in J/(kg K).",
+      "values": {
+        "pressurePa": 101325,
+        "dryR": 287.05,
+        "vapourR": 461.5,
+        "referenceC": 20
+      }
+    }
+  ]
+}

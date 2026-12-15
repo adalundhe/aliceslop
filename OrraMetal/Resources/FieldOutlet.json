@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "name": "FieldOutlet",
+  "fields": {
+    "slot": "uint",
+    "portK": "float",
+    "gasMps": "float",
+    "sootMgS": "float",
+    "ashMgS": "float",
+    "emberMgS": "float",
+    "vapourGS": "float",
+    "jetSpread": "float",
+    "glowingArea": "float",
+    "duty": "float"
+  },
+  "resources": [
+    {
+      "id": "Hearth",
+      "uuid": "0e95a04d-c7cb-476b-bf18-dd1d6760fefb",
+      "values": {
+        "slot": 0,
+        "portK": 435,
+        "gasMps": 2.9,
+        "sootMgS": 12,
+        "ashMgS": 7,
+        "emberMgS": 0,
+        "vapourGS": 1.7,
+        "jetSpread": 0.14,
+        "glowingArea": 0,
+        "duty": 0.24
+      }
+    },
+    {
+      "id": "Boiler",
+      "uuid": "ffc1ffd0-3077-423c-974c-0251a8963928",
+      "values": {
+        "slot": 1,
+        "portK": 411,
+        "gasMps": 5.7,
+        "sootMgS": 1.2,
+        "ashMgS": 0,
+        "emberMgS": 0,
+        "vapourGS": 128,
+        "jetSpread": 0.2,
+        "glowingArea": 0,
+        "duty": 1
+      }
+    },
+    {
+      "id": "Drain",
+      "uuid": "559557ad-3226-4ccd-8df1-8d1078d5652b",
+      "values": {
+        "slot": 2,
+        "portK": 299,
+        "gasMps": 1.12,
+        "sootMgS": 0,
+        "ashMgS": 0,
+        "emberMgS": 0,
+        "vapourGS": 1.75,
+        "jetSpread": 0.31,
+        "glowingArea": 0,
+        "duty": 1
+      }
+    },
+    {
+      "id": "Brazier",
+      "uuid": "6d905505-549a-48c0-a0a3-f45750812f6d",
+      "values": {
+        "slot": 3,
+        "portK": 1490,
+        "gasMps": 2.2,
+        "sootMgS": 8,
+        "ashMgS": 64,
+        "emberMgS": 118,
+        "vapourGS": 1.1,
+        "jetSpread": 0.26,
+        "glowingArea": 0.42,
+        "duty": 1
+      }
+    }
+  ]
+}

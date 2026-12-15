@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "Afterglow",
+  "fields": {
+    "lifetimeS": "float",
+    "halfLifeS": "float",
+    "relaxationS": "float",
+    "split": "float",
+    "normalShare": "float",
+    "tangentShare": "float",
+    "spread": "float",
+    "extent": "float",
+    "packets": "uint"
+  },
+  "resources": [
+    {
+      "id": "Air",
+      "uuid": "06bebb02-927f-4712-a894-702944feda74",
+      "values": {
+        "lifetimeS": 0.248,
+        "halfLifeS": 0.059,
+        "relaxationS": 0.115,
+        "split": 0.32,
+        "normalShare": 0.255,
+        "tangentShare": 0.32,
+        "spread": 0.204,
+        "extent": 0.24,
+        "packets": 9
+      }
+    }
+  ]
+}
