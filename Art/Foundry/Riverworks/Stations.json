@@ -1,0 +1,26 @@
+[
+  {
+    "shell": 1,
+    "transform": "LondonPlane",
+    "uuid": "7b38b2a9-d652-5e04-885a-c0db95fd15f8",
+    "arealGPerCm2": 0.008264462809917356,
+    "waterGPerDryG": 2,
+    "solidGPerCm3": 1.45
+  },
+  {
+    "shell": 2,
+    "transform": "PlaneWing",
+    "uuid": "241ad691-f8dd-510f-933b-4114333f41d0",
+    "arealGPerCm2": 0.008264462809917356,
+    "waterGPerDryG": 2,
+    "solidGPerCm3": 1.45
+  },
+  {
+    "shell": 3,
+    "transform": "FlagTip",
+    "uuid": "3f885deb-4d37-560f-b319-16adca47b6ae",
+    "arealGPerCm2": 0.0065,
+    "waterGPerDryG": 2.1,
+    "solidGPerCm3": 1.45
+  }
+]

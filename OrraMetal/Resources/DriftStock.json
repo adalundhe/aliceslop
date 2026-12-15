@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "name": "DriftStock",
+  "fields": {
+    "lengthCm": "float",
+    "widthCm": "float",
+    "areaCm2": "float",
+    "displacedCm3": "float",
+    "dryMassG": "float",
+    "waterCapacityG": "float",
+    "soakSeconds": "float",
+    "dragCd": "float"
+  },
+  "resources": [
+    {
+      "id": "LondonPlane",
+      "uuid": "7b38b2a9-d652-5e04-885a-c0db95fd15f8",
+      "values": {
+        "lengthCm": 23.978717,
+        "widthCm": 24.012203,
+        "areaCm2": 225.185943,
+        "displacedCm3": 3.33654,
+        "dryMassG": 1.957231,
+        "waterCapacityG": 1.96997,
+        "soakSeconds": 9500,
+        "dragCd": 1.15
+      }
+    },
+    {
+      "id": "PlaneWing",
+      "uuid": "241ad691-f8dd-510f-933b-4114333f41d0",
+      "values": {
+        "lengthCm": 12.562016,
+        "widthCm": 7.362072,
+        "areaCm2": 52.862066,
+        "displacedCm3": 0.721768,
+        "dryMassG": 0.502353,
+        "waterCapacityG": 0.37166,
+        "soakSeconds": 7200,
+        "dragCd": 1.1
+      }
+    },
+    {
+      "id": "FlagTip",
+      "uuid": "3f885deb-4d37-560f-b319-16adca47b6ae",
+      "values": {
+        "lengthCm": 14.94,
+        "widthCm": 2.142221,
+        "areaCm2": 19.190186,
+        "displacedCm3": 0.355338,
+        "dryMassG": 0.137206,
+        "waterCapacityG": 0.26023,
+        "soakSeconds": 4400,
+        "dragCd": 1.14
+      }
+    }
+  ]
+}
