@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "Waterline",
+  "fields": {
+    "contactDegrees": "float",
+    "transportWidthCm": "float"
+  },
+  "resources": [
+    {
+      "id": "Masonry",
+      "uuid": "7728c7ae-a72a-4abb-8a20-d45a26e76739",
+      "values": {
+        "contactDegrees": 44,
+        "transportWidthCm": 16
+      }
+    },
+    {
+      "id": "Timber",
+      "uuid": "9a04ac43-4e5b-43c6-8a0c-14943169c3e2",
+      "values": {
+        "contactDegrees": 68,
+        "transportWidthCm": 12
+      }
+    },
+    {
+      "id": "Metal",
+      "uuid": "3e5bba66-daaa-487f-8ba8-4ce24e1883da",
+      "values": {
+        "contactDegrees": 78,
+        "transportWidthCm": 8
+      }
+    },
+    {
+      "id": "Vitric",
+      "uuid": "ebfbbad5-d883-4e3f-b92d-176774fffe03",
+      "values": {
+        "contactDegrees": 55,
+        "transportWidthCm": 9
+      }
+    }
+  ]
+}

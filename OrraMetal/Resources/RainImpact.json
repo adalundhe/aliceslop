@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "RainImpact",
+  "fields": {
+    "parent": "uuid",
+    "child": "uuid",
+    "medium": "uuid",
+    "onset": "float",
+    "maxMassShare": "float",
+    "maxEnergyShare": "float",
+    "radialScale": "float",
+    "liftScale": "float",
+    "tangentScale": "float",
+    "durationS": "float",
+    "clearanceCm": "float"
+  },
+  "resources": [
+    {
+      "id": "Paving",
+      "uuid": "6f393019-53b4-40bb-965b-c7ff166f2204",
+      "values": {
+        "parent": "9d435e4b-8360-4bb9-8c8a-86924bcea3d5",
+        "child": "fe6f02a7-54a6-436e-bd1e-56e996482214",
+        "medium": "a89f001c-f133-4c8b-8585-8c760eb80fd4",
+        "onset": 57.7,
+        "maxMassShare": 0.045,
+        "maxEnergyShare": 0.016,
+        "radialScale": 0.39,
+        "liftScale": 0.235,
+        "tangentScale": 0.22,
+        "durationS": 0.62,
+        "clearanceCm": 0.004
+      }
+    }
+  ]
+}

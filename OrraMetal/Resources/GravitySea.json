@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "GravitySea",
+  "fields": {
+    "lowerM": "float",
+    "upperM": "float",
+    "fetchStartM": "float",
+    "fetchFullM": "float",
+    "fetchLimitM": "float",
+    "startMps": "float",
+    "stormMps": "float",
+    "maxSlopeShare": "float",
+    "geometryPitchCm": "float"
+  },
+  "resources": [
+    {
+      "id": "Urban",
+      "uuid": "0e345982-d43d-43d2-9132-edabd213aa3d",
+      "note": "Boundary between the finite-depth long-wave carrier and short wind packets. Fetch, speed and spectrum widths are authored city approximations informed by Polnikov et al. table 2. Share limits the portion of the common wind-slope budget. Geometry pitch is the largest water mesh interval in cm.",
+      "values": {
+        "lowerM": 0.48,
+        "upperM": 1.6,
+        "fetchStartM": 10,
+        "fetchFullM": 14,
+        "fetchLimitM": 63,
+        "startMps": 4,
+        "stormMps": 8,
+        "maxSlopeShare": 0.35,
+        "geometryPitchCm": 24
+      }
+    }
+  ]
+}
+

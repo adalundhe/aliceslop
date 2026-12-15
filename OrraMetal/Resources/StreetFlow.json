@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "StreetFlow",
+  "fields": {
+    "roughnessN": "float",
+    "sedimentN": "float",
+    "baseRetentionMm": "float",
+    "porousRetentionMm": "float",
+    "saturationMm": "float",
+    "initialSupplySeconds": "float",
+    "maximumDepthMm": "float",
+    "weirDischarge": "float",
+    "orificeDischarge": "float",
+    "dryingScale": "float",
+    "squeezeLoadFraction": "float"
+  },
+  "resources": [
+    {
+      "id": "Setts",
+      "uuid": "0bd288d7-988f-45c6-8380-1baafbf533e7",
+      "note": "Hydraulic coefficients for the exterior street. Retention and roughness span published paving analogues, and the initial supply is an authored equivalent exposure for already-wet weather. See Physics/StreetFilm.md.",
+      "values": {
+        "roughnessN": 0.014,
+        "sedimentN": 0.002,
+        "baseRetentionMm": 0.07,
+        "porousRetentionMm": 0.33,
+        "saturationMm": 0.14,
+        "initialSupplySeconds": 31,
+        "maximumDepthMm": 50,
+        "weirDischarge": 0.37,
+        "orificeDischarge": 0.67,
+        "dryingScale": 1,
+        "squeezeLoadFraction": 0.01
+      }
+    }
+  ]
+}

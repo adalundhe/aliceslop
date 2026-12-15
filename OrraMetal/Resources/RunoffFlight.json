@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "RunoffFlight",
+  "fields": {
+    "minimumSeed": "float",
+    "maximumSeed": "float",
+    "gasWeBreak": "float",
+    "secondaryRatio": "float",
+    "secondaryReturn": "float",
+    "sprayRatio": "float",
+    "maxNormalShare": "float",
+    "onsetWe": "float",
+    "saturationWe": "float",
+    "retireAfterS": "float",
+    "lowCm": "float",
+    "districtRadiusCm": "float",
+    "ejectRadiusRatio": "float"
+  },
+  "resources": [
+    {
+      "id": "Fresh",
+      "uuid": "d036bf87-7d59-449c-90b4-3cf6705212df",
+      "values": {
+        "minimumSeed": 0.004,
+        "maximumSeed": 0.035,
+        "gasWeBreak": 12,
+        "secondaryRatio": 0.035,
+        "secondaryReturn": 0.008,
+        "sprayRatio": 0.18,
+        "maxNormalShare": 0.35,
+        "onsetWe": 40,
+        "saturationWe": 420,
+        "retireAfterS": 24,
+        "lowCm": -1800,
+        "districtRadiusCm": 12800,
+        "ejectRadiusRatio": 0.28
+      }
+    }
+  ]
+}

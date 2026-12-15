@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "name": "LiquidFill",
+  "fields": {
+    "material": "uuid",
+    "kelvin": "float",
+    "surfacePa": "float"
+  },
+  "resources": [
+    {
+      "id": "Temperate",
+      "uuid": "458cabc8-5baf-4605-857e-ac9789b6d32d",
+      "values": {
+        "material": "39c62f93-26bd-4ba6-b149-d83f7612a537",
+        "kelvin": 293.15,
+        "surfacePa": 101325
+      }
+    },
+    {
+      "id": "Coastal",
+      "uuid": "fac9b120-1c44-4de3-9764-8a4ab85723f9",
+      "values": {
+        "material": "ae280e2d-78ef-418b-83c4-378f88f978d0",
+        "kelvin": 293.15,
+        "surfacePa": 101325
+      }
+    },
+    {
+      "id": "Distillate",
+      "uuid": "9b0b3505-7bbe-4a74-b824-22466e85e596",
+      "values": {
+        "material": "86bdad40-f890-4def-9265-ab58f726decb",
+        "kelvin": 293.15,
+        "surfacePa": 101325
+      }
+    },
+    {
+      "id": "Humectant",
+      "uuid": "fbcdc917-6e1d-456b-b3ca-d8700c268e2b",
+      "values": {
+        "material": "fccd98d5-b503-4ee4-a84c-f60425e86bbb",
+        "kelvin": 293.15,
+        "surfacePa": 101325
+      }
+    },
+    {
+      "id": "LightBath",
+      "uuid": "cdc67c7b-f402-4ad3-8c91-0eceb327b673",
+      "values": {
+        "material": "63a6c5b9-2e33-42d2-b5f2-302ffd1a7654",
+        "kelvin": 298.15,
+        "surfacePa": 101325
+      }
+    },
+    {
+      "id": "HeavyBath",
+      "uuid": "56475269-d2b7-4ac9-9abc-e6b1bdfa6ffa",
+      "values": {
+        "material": "6df3f189-af48-468c-bea1-22c73bc87470",
+        "kelvin": 298.15,
+        "surfacePa": 101325
+      }
+    }
+  ]
+}

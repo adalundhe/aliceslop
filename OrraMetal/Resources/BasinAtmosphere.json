@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "BasinAtmosphere",
+  "fields": {
+    "airCpJkgK": "float",
+    "stanton": "float",
+    "dalton": "float",
+    "solarAlbedo": "float",
+    "longwaveEmissivity": "float",
+    "extinctionPerM": "float",
+    "diffuseShare": "float",
+    "overcastLoss": "float",
+    "brutsaert": "float",
+    "iceAlbedo": "float"
+  },
+  "resources": [
+    {
+      "id": "Estuary",
+      "uuid": "39adc104-c7de-4ee1-ae54-71d88b135414",
+      "values": {
+        "airCpJkgK": 1005,
+        "stanton": 0.0014,
+        "dalton": 0.001,
+        "solarAlbedo": 0.07,
+        "longwaveEmissivity": 0.97,
+        "extinctionPerM": 1.5,
+        "diffuseShare": 0.18,
+        "overcastLoss": 0.73,
+        "brutsaert": 1.24,
+        "iceAlbedo": 0.5
+      }
+    }
+  ]
+}

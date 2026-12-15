@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "GustFlow",
+  "fields": {
+    "travel": "float",
+    "timeS": "float",
+    "referenceMps": "float",
+    "responseMm": "float",
+    "xCm": "float",
+    "yCm": "float",
+    "fineCm": "float",
+    "xyRadM": "float",
+    "xzRadM": "float",
+    "yxRadM": "float",
+    "yzRadM": "float",
+    "fineYRadM": "float",
+    "fineZRadM": "float"
+  },
+  "resources": [
+    {
+      "id": "Street",
+      "uuid": "1054e525-f1b1-4732-b5ea-4af5effcee6d",
+      "values": {
+        "travel": 0.63,
+        "timeS": 0.45,
+        "referenceMps": 12,
+        "responseMm": 1.36,
+        "xCm": 22,
+        "yCm": 15,
+        "fineCm": 5.1,
+        "xyRadM": 0.59,
+        "xzRadM": 1.03,
+        "yxRadM": -1.11,
+        "yzRadM": 1.41,
+        "fineYRadM": -1.92,
+        "fineZRadM": -2.51
+      }
+    }
+  ]
+}

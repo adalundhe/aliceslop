@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "RoofRunoff",
+  "fields": {
+    "captureMm": "float",
+    "captureSpreadMm": "float",
+    "roughnessN": "float",
+    "edgeDiameterMm": "float",
+    "wettedDiameterMm": "float",
+    "edgeSpread": "float",
+    "groupSpacing": "float",
+    "recedeRatio": "float",
+    "dryingScale": "float"
+  },
+  "resources": [
+    {
+      "id": "Pitch",
+      "uuid": "4916d011-b63f-4af3-a2cb-7b05c0431154",
+      "note": "Impervious roof model. Capture spans the reported 0.2 to 0.4 mm laboratory interval. The drainage coefficient and equivalent smooth lip geometry are analogues. See Physics/RoofDrip.md for equations and limits.",
+      "values": {
+        "captureMm": 0.3,
+        "captureSpreadMm": 0.1,
+        "roughnessN": 0.025,
+        "edgeDiameterMm": 1.6,
+        "wettedDiameterMm": 2.11,
+        "edgeSpread": 0.09,
+        "groupSpacing": 3.5,
+        "recedeRatio": 0.8,
+        "dryingScale": 1
+      }
+    }
+  ]
+}

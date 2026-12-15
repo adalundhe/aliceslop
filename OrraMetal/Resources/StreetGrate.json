@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "StreetGrate",
+  "fields": {
+    "spanCm": "float",
+    "depthCm": "float",
+    "spineCm": "float",
+    "lipCm": "float",
+    "footCm": "float",
+    "crownCm": "float",
+    "sweepCm": "float",
+    "ribsPerBank": "uint"
+  },
+  "resources": [
+    {
+      "id": "TwinBank",
+      "uuid": "612d380a-ec12-4b97-a250-021ce3ab477d",
+      "note": "Physical dimensions of the existing two-bank iron casting in Gutter.inl. The throat narrows at each foot. Its visual rim is flush with the local grate, independently of the road hydraulic datum.",
+      "values": {
+        "spanCm": 80,
+        "depthCm": 40,
+        "spineCm": 4,
+        "lipCm": 0,
+        "footCm": 5.2,
+        "crownCm": 2.9,
+        "sweepCm": 4,
+        "ribsPerBank": 8
+      }
+    }
+  ]
+}
