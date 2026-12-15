@@ -1,0 +1,25 @@
+# Can the player tell what happened?
+
+14 December 2026 · Source review of the shared combat implementation
+
+**A defense can succeed and still cost life or support.** In the [recorded policy fixture](../Verification.md), the same normal impulse produced losses of 617 points open, 130 passively protected, 39 actively blocked and 617 with failed protection. A reaction scaled by impulse alone cannot communicate those differences. These are prior synthetic results. This pass inspected code and published text only. No reference footage, current play session or listening test was evaluated.
+
+## What the references establish
+
+| Published behavior | Implication for our review |
+|---|---|
+| [Ragnarök, Blocking and dodging](https://www.playstation.com/en-us/games/god-of-war-ragnarok/god-of-war-combat-refresher-course/) describes a warning that permits a timed response yet breaks an ordinary hold. [Santa Monica UX lead Mila Pavlin, Audio Cues](https://blog.playstation.com/2022/05/19/god-of-war-ragnarok-accessibility-features-revealed/) describes independent cue volume and warning sounds. [Enemy Health Bars](https://www.playstation.com/en-us/games/god-of-war-ragnarok/accessibility/) can be hidden. | Test the same warning followed by a hold, a turn and an evasion. Hide the health display and mute the warning independently. The warning precedes the result. |
+| [Capcom’s Matt Edwards on Devil May Cry 5](https://news.xbox.com/en-us/2019/03/20/capcom-shares-secrets-devil-may-cry-5/amp/) separates switching styles, defending and releasing a response. [The demo announcement](https://news.xbox.com/en-us/2018/12/06/eradicate-demons-devil-may-cry-5-demo-out-now-exclusively-on-xbox-one/) connects music to rising style rank. | A new action or rising intensity cannot certify that the previous action connected. Test a permitted continuation after a miss alongside a hit-only continuation. |
+| [Sucker Punch’s Theodore Fishman on Ghost of Tsushima](https://blog.playstation.com/?p=344024) reports that overly frequent enemy parries encouraged waiting. Stagger timing changed the opportunity for other enemies to act. | Add a second caller. Show which defender actually lost coverage and who can act next. A universal recoil would hide this distinction. |
+| [Sony’s Nioh 2 guide, sections 2–3](https://blog.playstation.com/?p=222129) distinguishes exhaustion from health loss, signals an opportunity to recover and describes the exposure following a miss. | Distinguish inability to start, completed action without contact, and recovery. The guide supplies no animation duration or muscle threshold for Nell. |
+
+## Read the confirmed owner
+
+| Distinction | Evidence and proposed check |
+|---|---|
+| Damage, cover and hold | Join [committed events](../../ContactEvents.hpp) by `hit.serial` and recipient. Read [settled](../../Damage.hpp) `response.outcome.guard`, `lost` and `applied` independently. Locate the response using `hit.site.part`, `hit.contact.pointCm` and `fraction`. [HitMotion](../../HitMotion.hpp) groups protected carried contacts. Compare passive cover with the retained side from [Blocks](../../Perception.hpp). A blocked contact with residual loss must show both. A status-only event gets no invented impact. |
+| Protection fails or a turn costs support | `Guard::Broken` describes failed protection after wear. [GuardImpact](../GuardImpact.hpp) can report `broken` on a confirmed turn. Match its serial to [the accepted reply](../../Combat.hpp) and retain the caller’s redirection while the defender loses the stance. [Detached turns](../Delivery.hpp) need no opposing damage event. Reject a second sound or a fresh loss inferred from interruption. |
+| Miss or interruption | Match a directed `hit.stroke` to the accepted [sequence](../../Combat.hpp). Wait through its last live sample and delivery of that sample. Check all committed endpoints before classifying a miss. The [perception summary](../../Perception.hpp) keeps one latest reply. A missing summary alone is inconclusive. A constrained hit can move very little. A miss must give no target response, impact accent or hit-only link. |
+| Exhaustion or other refusal | Compare `Phase::Empty` with `Phase::Interrupted` and the previous [admission inputs](../Admission.hpp) from [Rig](../../Rig.cpp). Vary arm capacity, leg capacity, form and burst separately. Repeat with missing support or gear. [Evasion](../Evasion.hpp) combines several refusals into one declined result. No universal exhaustion reason exists. Read the admitting owner before labeling fatigue. |
+
+At normal play distance randomize outcomes in light and shadow, with a free and constrained recipient. Ask blinded viewers who received the contact, whether life fell, whether defense held and who regained control first. Record uncertain answers as errors per outcome. Repeat muted and without interface cues. Reject a majority misread in any case. Compare live play and recorded frames against the same input, serial and first accepted follow-up. These are proposed acceptance tests. The sources establish no superiority or measured readability.

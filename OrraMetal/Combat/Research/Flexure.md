@@ -1,0 +1,21 @@
+# Supported parts under a signed load
+
+## Evidence and scope
+
+The C01 native record in `Saved/OrraMetal/Combat/Interception/Returns-C01.movie.log` has four distinct transfers to the same fixed-root opponent. The adjacent ParryTest log reports 97.51 cm peak palm divergence. That comparison toggles the turn flag on a posed hand. It cannot establish whether direction or magnitude followed a load. The [asset record](../../../Art/Anatomy/Applause/README.md) describes two separately suspended hands. A fixed root can therefore coexist with moving supports. No human mass, stiffness or response time was inferred.
+
+[Baraff, SIGGRAPH 1997 §8, equations 8–5 through 8–7](https://www.cs.cmu.edu/~baraff/sigcourse/notesd2.pdf#page=14) relates an impulse to linear momentum and its moment about a center to angular momentum. The [released id implementation, ApplyImpulse](https://github.com/id-Software/DOOM-3/blob/master/neo/game/physics/Physics_RigidBody.cpp#L965-L974) uses the current position and oriented center to form the lever arm. [Box2D, Forces and impulses](https://box2d.org/documentation/md_simulation.html) distinguishes a point impulse from a centered one and cautions against repeating impulses as steady loads. These sources describe rigid bodies. A moving support can absorb momentum.
+
+## Model and authored choices
+
+[Flexure](../Flexure.hpp) uses the signed transfer from the existing contact solve, including any sliding component. The translation velocity increment is 100 J / m in cm/s. The rotation vector rate increment is (r × J) / (m k²) in rad/s, with r and the radius of gyration k converted to metres. The link uses a scalar inertia around its supplied pivot and a small-angle approximation. It omits anisotropic coupling, gyroscopic motion and reactions upstream of that pivot.
+
+[Juckett, Critically Damped Harmonic Motion](https://www.ryanjuckett.com/damped-springs/) derives the repeated-root solution. For initial offset x, velocity v and rate w, set b = v + wx. After local time t the offset is (x + tb) exp(−wt) and velocity is (v − wtb) exp(−wt). The squared distance measure |x|² + |v|²/w² has derivative −4|v|²/w. Limiting incoming speed to w √max(0, L² − |x|²) therefore bounds travel between receipts while keeping the initial position continuous. Saturation discards excess response. Large opposite receipts near saturation can depend on publication order.
+
+The [FreeLink profile](../../Resources/FlexureProfile.json) chooses 10 per second, a 38 cm gyration radius and bounds of 36 cm and 0.54 rad. These are game parameters. The shared bound is the lesser of travel and the product of gyration radius and angle. Starting at rest, a saturated pure mode peaks after 0.1 s. FreeLink allows 20.52 cm divided by e, about 7.55 cm in translation or 0.199 rad in rotation. The suspended palm uses the separate 72 cm, 14.4 cm and 0.2 rad profile. Its pure modes peak at about 5.30 cm or 0.074 rad. A pose support correction can also move the surface. Sleep requires both displacement and speed divided by rate below 0.001 cm and 0.00001 rad respectively. After 32 decay times the analytic envelope is already below both cutoffs for all supported profiles.
+
+## Binding and checks
+
+Route one immutable load from the entity's committed contact effect to the identified support. The simulation owns serial order, generation changes, supported mass, held-contact exclusion and sharing with any mobile root. Use the displaced pivot at contact and the matching point in a common nonrotating frame. Advance the old state to arrival, apply once and spend only the remaining local interval. Rotate around the evolving unshifted support and translate once. Reuse that pose for contact, constraints, departure, marks, current and prior rendering. Do not duplicate an existing response or advance during a render query.
+
+[FlexureTest](../../tests/FlexureTest.cpp) specifies signed and central loads, changed mass, an evolving pivot, interval splitting, repeated extreme loads, stale receipts after sleep, invalid data and independent instances. Integration still needs final-vertex and visibility checks, a miss, a failed return and a mobile control in live and recorded play. The mathematical model cannot establish contact visibility, gameplay readability or frame cost.

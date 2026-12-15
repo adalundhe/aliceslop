@@ -1,0 +1,55 @@
+# What happens after a return
+
+15 December 2026 · Combat and movement review · [Visual and human references](VisualReview.md)
+
+A timed parry can prevent life loss and still move Nell. The first physical surface decides whether the offer applies. The resulting load can break her stance and end the opening. A subsequent input must establish its own permission. Damage, stance loss, visual response, effort and movement each need separate evidence.
+
+## Same opening and camera
+
+The [four-way check](../../../Saved/OrraMetal/Combat/Interception/CourtV04/Four.log) uses the frozen R5 experiment [a30efbfa](../../../Saved/OrraMetal/Combat/Interception/CourtV04/Build.txt). These recordings exercise the actual native command, rig, environment, contact and render path with an isolated experimental release. Normal gameplay has no grant from this experiment. Preserve the R5 asset set with that executable. The current shared seam set is newer.
+
+Each source has 180 native 3840×2160 pictures at 60 Hz, software reflection and transmission, 360 local input samples and its own tape replay. Each replay check rejected a false source. The scripts share the opening, first 191, 255 or 262 complete samples until their first difference and all view inputs. Automatic framing can follow actual movement. Intervals below use local motion time at 120 Hz. The GPU columns measure export commands in milliseconds with diagnostic reads. The project stores each film beside its run records in the review and log directories.
+
+| Script and film | First event | Immediate consequence | Root speed cm/s | GPU median / p95 | Over 33⅓ ms |
+| --- | --- | --- | ---: | ---: | ---: |
+| [Passive](../../../Previews/Reviews/Combat/CourtV04/court-wait.mp4) | [280.938784, left cuff](../../../Saved/OrraMetal/Combat/Interception/CourtV04/court-wait-source.log) | Equipment covers the incoming effect. 37 lost, 9,963 left, no curse | 12.1383 | 32.477 / 36.039 | 48/180 |
+| [Lateral travel](../../../Previews/Reviews/Combat/CourtV04/court-cross.mp4) | [No contact](../../../Saved/OrraMetal/Combat/Interception/CourtV04/court-cross-source.log) | 90.9 cm lateral travel at the end. No damage or impulse | — | 35.332 / 42.424 | 142/180 |
+| [Early F](../../../Previews/Reviews/Combat/CourtV04/court-return.mp4) | [281.928401, head](../../../Saved/OrraMetal/Combat/Interception/CourtV04/court-return-source.log) | 523 lost, 9,477 left. Curse has 959 local units remaining at picture 141 | 17.0201 | 28.449 / 31.688 | 2/180 |
+| [Later F](../../../Previews/Reviews/Combat/CourtV04/court-late.mp4) | [278.944800, left cuff](../../../Saved/OrraMetal/Combat/Interception/CourtV04/court-late-source.log) | Turned, load 0.088235, guard intact, 10,000 left, no curse | 12.7430 | 30.133 / 33.535 | 11/180 |
+
+The late offer transfers a signed world impulse of (−6.74013, −3.33115, +1.65747) N·s. Picture 139 has guard serial 1. The injury-only trace has no wound record for this return. The miss also has zero injury rows. Use the defender result and support data to distinguish them. The frozen recorder writes defender summaries to buffered output across three simulations. Matching summaries provide a consistency check. The log alone cannot attribute each repeated summary to a particular simulation. Adding the three identical impulses would triple the transfer.
+
+The [live late-input run](../../../Saved/OrraMetal/Combat/Interception/CourtV04/Live-court-late.log) exposed the window after the first submission. Of 95 completed frames, 91 presented. Presentation intervals had median 33.333 ms, p95 37.500 ms and peak 41.667 ms. Five of 90 exceeded 1/30 s. GPU command durations were 46.965 / 53.949 ms median / p95, all 95 over 1/30 s. The peak speed and endpoint agreed at printed precision. This live run did not collect full defender diagnostics. It fails the continuous 30 Hz goal.
+
+## What the eye misses
+
+* At 2.30–2.42 s, pictures 138–145, the passive contact breaks into little violet clumps in a regular array. On the timed route a bright region reaches the carried piece, shrinks to a sliver, then emerges below a nearly stationary elbow. The silhouette conveys little resistance despite the measured recoil.
+* At pictures 141–148 on the lateral route, the image puts hair over the passing light. At picture 145 the closest sampled fitted surface still clears the sphere by 56.56 cm. At 146 its centre is 77.22 cm ahead of the resolved opaque depth. All 79,707 opaque probes were clear, all 384 optical lanes contributed, and dark strands still cross the apparent foreground light. Screen overlap cannot grant a hit.
+* In the earlier V03 control the physics team's added depth trace measured all 24,309 probes hidden at 141 on the early route. The private finite-area handoff kept 92 approach samples identical and showed 823 of 864 surviving lanes there. I inspected the adjacent [before](../../../Saved/OrraMetal/Physics/AfterTrace/Firstreturn139.jpg) and [after](../../../Saved/OrraMetal/Physics/AfterTrace/Secondreturn139.jpg) strips. The gap closed. The remaining clumps and weak sleeve illumination still need work. The result belongs to the isolated V03 comparison.
+* The loaded timing sweep examined every command from 253 through 281 in this opening. One F, at 262, turned. No H or O did. Held left at 247 touched the occupied trim first and cost 49. Held right at 247 exposed the head and cost 526. These counts describe one route and one motion set. Check how perceived direction drives presentation before changing any timing. Never switch sides or promote the second surface to save a failed action.
+
+## The elbow during recovery
+
+The isolated follow-up study used one fresh J after a successful F, sixteen local intervals after acknowledgement, and separately repeated F alone and J from rest. The first genuine return cost the opponent 2,103, charged the player no life and produced 0.381482 support load. The follow-up received all sixteen active samples and hit nothing. The largest early forearm change was 9.01°. The maximum through the full exit was **137.14°** on the free arm. One cuff point moved 41.69 cm in that interval. The quiet J peaked at 11.67° and F alone at 6.19°. The shared release rule stays in place during this investigation.
+
+The wrist moved about 3.6 cm as elbow x changed from 30.99 to 2.98 cm. Between action ages 62 and 64 the preferred direction projected into the elbow plane fell from length 0.20663 through 0.08762 to 0.09964. The incoming bend was well defined. The normalized preference crossed from +162° to +60° relative to that bend on the last interval. The near-opposing forearm swing and subsequent axial redistribution amplify the disturbance. Correct the plane before distributing rotation. Measure the wrist frame, elbow, actual skin and equipment through the full return to idle, including denial, a second direction and interruption. No extra impulse, angle clamp on a single frame or camera cut may conceal the error.
+
+### Continuation experiment
+
+The first isolated correction kept the preferred bend on the incoming side of the elbow plane, and reduced passive widening while the hand had a deliberate task. It cut the largest left forearm change in the linked action from 137.14° to 11.00° and left cuff travel across that same interval from 41.69 to 5.03 cm. Across all 81 samples the largest corrected cuff step was 5.24 cm, two intervals later. The independent J control kept its peak of 11.67°. The F-only control changed from 6.19° to 5.34°. Passive damage also changed from 282 to 284 units. Two of the wider trials, a sweeping follow-up and a separated follow-up, failed to settle inside their observation windows. Another incoming receipt overlaps one of the recovery checks. These numbers describe private R5 traces, with the control change and incomplete recovery still under investigation. The shared action gate stays in place.
+
+### What informs the investigation
+
+[Soechting and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC6577688/) and the [real and virtual reaching comparisons, figures 2–3](https://journals.physiology.org/doi/10.1152/jn.1999.81.5.2582) support tracking initial arm posture alongside the hand goal. These are reaching studies. They do not specify combat angles or a response time for Nell. [Two-joint construction and extension axis](https://theorangeduck.com/page/simple-two-joint) illustrates why normalization can magnify a nearly degenerate input. Here the collapsing projection is the requested elbow preference, with a roughly 20 cm hinge-circle radius. [Epic's two-bone control](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprint-two-bone-ik-in-unreal-engine) distinguishes the joint target from the endpoint. The candidate solver is original and uses measured arm lengths. Its artistic weights require comparison in motion.
+
+## Persistent consequences
+
+[Cases](../Cases.hpp) now separates simultaneous event bandwidth from persistent recipient state. The former 32-row limit could silently lose an injury. [Cases28B](../../../Saved/OrraMetal/Combat/Recovery/Cases28B/build.log) tested 769 stable addresses, 5,000 idle advances without scheduled rows in the settled fixture, 38 lasting injuries from real receipts, generation changes, failed writes, divergent copies and digest order. That idle result used settled state. A fresh visible mark can still keep an absent resident scheduled until it saturates. Test the difference with a young mark and a saturated control. Redemptions report actual credit consumed. Repeated or stale inputs cannot create credit.
+
+## Which arm actually worked
+
+The facial chart puts the left arm second. The physical solver puts it first. The [named lookup](../../FaceDrive.inl) now selects the physical side for [guard effort](../../Rig.cpp) and [load in the pose](../../Brace.inl). Both consume the existing exertion model. The [asymmetric loaded test](../../tests/ArmEffortTest.cpp) follows the same muscles through withdrawal, quiet recovery and restart.
+
+In the first left offer, integrated demand in simulation units was 199.90 left and 213.20 right before the fix. It became 213.20 left and 199.90 right. [Held H](../../../Saved/OrraMetal/Combat/Recovery/Arm31A/ArmEffortTest.log) reached 240.23 left and 183.08 right. Held O reached 136.55 left and 237.36 right. The neutral control recorded zero on both arms. These sums compare simulation samples. They cannot establish tissue forces.
+
+The [shared R6c return check](../../../Saved/OrraMetal/Combat/Recovery/Arm31A/ParryTest.log) retained all four first crossings. In order, the first corrected pose left 0, 0, 0.2602 and 0 cm between the chosen sites. The peak support displacement error was 0.0000006 cm and reported drift was zero. The third 2.6 mm clearance still needs an end-of-interval surface check. A swept crossing can be valid even if the sampled pose already separates. The separate [combat rig check](../../../Saved/OrraMetal/Combat/Recovery/Arm31A/CombatRigTest.log) covers the live code path in a fixture. The R5 films above predate this correction.

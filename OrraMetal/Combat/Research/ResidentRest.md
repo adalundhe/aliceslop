@@ -1,0 +1,11 @@
+# Passive recovery for wounded residents
+
+15 December 2026. Source review and candidate patch against W5G4d. The fixture has not run.
+
+In [the released id entity code](https://github.com/id-Software/DOOM-3/blob/master/neo/game/Entity.cpp#L880-L924), an actor enters the active list when work appears. Removing physics work can depend on a linked member still moving. The [Box2D simulation manual](https://box2d.org/documentation/md_simulation.html) describes the cost of asking every body for its transform under “Body events”. “Contact events” warns that a referenced contact or shape can already be gone. These are scheduling and lifetime precedents. Neither source defines when a game character earns points.
+
+The original [exchange](../../Exchange.hpp) advanced every recorded wound with the default rest grant. In the candidate only a case with pending vitality work or missing life consults [the resident inputs](../ResidentRest.hpp). The owner uses the previous completed motion and contact batch before clearing it. A running or interrupted stroke, departure, connected contact, moving root or transient reaction blocks the next interval. Selection alone and detached deliveries do not. A parked actor uses its authored anchor. A separate unsupported identity is available for a physical support signal. The current procession has no general support classifier outside the stroke.
+
+[RestGate](../Contact.hpp) sends the same immutable request and uses the same [decision graph](../../Graph/RestAdmission.json) as the player. When residency expires, the old permission lapses. A matching live generation can request it again. Drain, physical conditions and the single unit of regained control still use the existing [local clock](../../Injuries.hpp). A mark or lasting impairment cannot keep a settled actor busy by itself. No status or exertion rate changes.
+
+[ResidentRestTest](../../tests/ResidentRestTest.cpp) covers two independent owners, selection without pressure, local half units, physical support loss, generation replacement, expiry with a missing recipient, mobile response and a batch above the job threshold. Remaining checks include live stream boundaries, replay parity and the actual release endpoint. The gate samples at the interval boundary. A large diagnostic jump spanning both reaction and rest can withhold recovery until the next interval.

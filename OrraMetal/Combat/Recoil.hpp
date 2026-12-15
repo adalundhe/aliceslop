@@ -1,0 +1,148 @@
+#pragma once
+#include "ContactEvents.hpp"
+
+namespace orra::combat {
+// These are root motion limits for a game body. They are independent of
+// the effective mass of a single contact patch.
+struct Mobility {
+	float massKg = 0, speedCmps = 0;
+};
+
+enum class Footing : uint8_t { Airborne, Grounded };
+struct Momentum {
+	V3 impulseNs{}, constrainedNs{}, limitedNs{}, deltaCmps{};
+};
+class Recoil {
+public:
+	// Sum in world axes before capping. One batch can contain separate
+	// contacts, or returns addressed to different actors.
+	Momentum receive( const impact::Events& events, uint32_t who, Mobility body,
+					  Footing footing = Footing::Grounded, const GuardImpact& guard = {} ) {
+		if ( !who || !( body.massKg >= .01f && body.massKg <= 1.e6f && body.speedCmps > 0.f &&
+						body.speedCmps <= 1.e4f ) )
+			throw std::invalid_argument( "Invalid mobile combat body" );
+		Momentum out{};
+		const auto prior = serial;
+		// The return can precede or follow another contact in the same
+		// interval. Consume both against the old cursor before advancing.
+		if ( who == impact::nell && guard.serial > prior ) {
+			if ( !std::isfinite( simd_length_squared( guard.impulseNs ) ) )
+				throw std::invalid_argument( "Invalid support impulse" );
+			out.impulseNs = guard.impulseNs;
+			serial = guard.serial;
+		}
+		// Body-only transfers can be interleaved with material arrivals.
+		// Compare each stream to the cursor at the start of the interval.
+		const auto& support = events.load();
+		if ( support.recipient == who && support.first > prior ) {
+			out.impulseNs += support.impulseNs;
+			serial = std::max( serial, support.serial );
+		}
+		uint64_t last = prior;
+		for ( const auto& e : events ) {
+			const auto& h = e.hit;
+			if ( h.recipient != who || h.serial <= last || ( who == impact::nell && h.serial == guard.serial ) )
+				continue;
+			last = h.serial;
+			if ( !h.external.appliedToRecipient )
+				out.impulseNs += e.response.transfer.impulseNs;
+		}
+		serial = std::max( serial, last );
+		// A brace or pin is not an instruction to erase motion. Only
+		// a ground support can absorb the net downward component.
+		const float scale = 100.f / body.massKg;
+		if ( footing == Footing::Airborne ) {
+			out.deltaCmps = out.impulseNs * scale;
+			return out;
+		}
+		out.constrainedNs.z = std::min( 0.f, float( out.impulseNs.z ) );
+		const auto freeImpulse = out.impulseNs - out.constrainedNs;
+		out.deltaCmps = freeImpulse * scale;
+		if ( simd_length_squared( out.deltaCmps.xy ) > body.speedCmps * body.speedCmps ) {
+			out.deltaCmps.xy = capped( out.deltaCmps.xy, body.speedCmps );
+			out.limitedNs.xy = freeImpulse.xy - out.deltaCmps.xy / scale;
+		}
+		return out;
+	}
+	V2 consume( const impact::Events& events, uint32_t who, Mobility body ) {
+		return receive( events, who, body ).deltaCmps.xy;
+	}
+	uint64_t digest() const { return serial; }
+	static V2 capped( V2 v, float limit ) {
+		const float sq = simd_length_squared( v );
+		return sq > limit * limit ? v * ( limit / sqrtf( sq ) ) : v;
+	}
+
+private:
+	uint64_t serial = 0;
+};
+
+// Only a mobile base translates about an encounter anchor. The articulated
+// response and the associated moving probes inherit the identical root.
+class AnchorResponse {
+public:
+	V2 offsetCm() const { return offset; }
+	bool active() const { return radius > 0; }
+	void kick( const impact::Events& events, uint32_t who, Mobility body, V3 position, float radiusCm ) {
+		if ( !body.massKg && !body.speedCmps )
+			return;
+		if ( !( radiusCm > 0.f && std::isfinite( radiusCm ) &&
+				std::isfinite( simd_length_squared( position ) ) ) )
+			throw std::invalid_argument( "Invalid recoil anchor" );
+		const auto delta = receipt.consume( events, who, body );
+		if ( simd_length_squared( delta ) == 0 )
+			return;
+		if ( !active() ) {
+			anchor = position;
+			radius = radiusCm;
+		}
+		velocity = Recoil::capped( velocity + delta, body.speedCmps );
+	}
+	void advance( float dt, const auto& collide ) {
+		if ( !( dt >= 0.f && dt <= 60.f ) )
+			throw std::invalid_argument( "Invalid recoil duration" );
+		if ( !active() || !dt )
+			return;
+		// Closed form, critically damped. A release cannot overshoot
+		// into the player or pull a held base through a wall.
+		constexpr float rate = 7.f, travelCm = 18.f;
+		const float decay = expf( -rate * dt );
+		const V2 b = velocity + rate * offset;
+		V2 proposed = ( offset + dt * b ) * decay;
+		velocity = ( velocity - rate * dt * b ) * decay;
+		if ( simd_length_squared( proposed ) > travelCm * travelCm ) {
+			const V2 normal = simd_normalize( proposed );
+			proposed = travelCm * normal;
+			velocity -= std::max( 0.f, simd_dot( normal, velocity ) ) * normal;
+		}
+		const auto from = anchor + simd_make_float3( offset, 0.f );
+		const auto to = anchor + simd_make_float3( proposed, 0.f );
+		const V3 clipped = collide( from, to, radius );
+		// Retain the sub-centimetre residual at remote world positions.
+		for ( int axis = 0; axis < 2; ++axis )
+			if ( clipped[axis] != to[axis] ) {
+				proposed[axis] = clipped[axis] - anchor[axis];
+				velocity[axis] = 0.f;
+			}
+		offset = proposed;
+		if ( simd_length_squared( offset ) < 1.e-6f && simd_length_squared( velocity ) < 1.e-4f ) {
+			radius = 0;
+			velocity = offset = {};
+		}
+	}
+	uint64_t digest() const {
+		uint64_t key = receipt.digest();
+		if ( active() )
+			for ( float value :
+				  { anchor.x, anchor.y, anchor.z, radius, offset.x, offset.y, velocity.x, velocity.y } )
+				key = ( key ^ std::bit_cast<uint32_t>( value ) ) * 1099511628211ull;
+		return key;
+	}
+
+private:
+	Recoil receipt;
+	V3 anchor{};
+	float radius = 0;
+	V2 offset{}, velocity{};
+};
+} // namespace orra::combat
