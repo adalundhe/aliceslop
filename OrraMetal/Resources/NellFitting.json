@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "NellFitting",
+  "fields": {
+    "duration": "uint",
+    "minArm": "float",
+    "minCore": "float",
+    "exitCmps": "float"
+  },
+  "resources": [
+    {
+      "id": "Sash",
+      "uuid": "186621d0-1efc-4c9c-b970-0773b7042879",
+      "values": {
+        "duration": 136,
+        "minArm": 0.25,
+        "minCore": 0.16,
+        "exitCmps": 185
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+# 4 · Ashmouth
+
+At a distance the flight hangs low across the street. A few big green bottles hold the high end. The thin end breaks off in ragged curls near the paving. There is no object holding them together. The shape tightens once. An empty strip of street then opens through the flight, a low row crossing Nell's last position and a high row raking back the other way. The second call trades the leaders and sweeps from the other side.
+
+The important question for the first viewing is whether someone can say **which way to move before the rush**. The low row keeps coming to the place where Nell stood at commitment. Let her move back and see it overshoot into the space she gave up. Keep the street, her silhouette and the missed crossing legible. On a hit the row bursts outward around her shins and a short response reaches her existing perception path. Both outcomes must read with highlights turned off.
+
+## Reading and observation before animation
+
+* In [Stoker's Dracula](https://www.gutenberg.org/cache/epub/45839/pg45839-images.html), Seward's entries for 5 June and 1 July shift from a growing collection of flies to a single heavy blowfly. The disturbance in the crowd and the held close view of one recognisable animal should each be unsettling on their own.
+* At the end of chapter XXXIII of [Marsh's The Beetle](https://www.gutenberg.org/cache/epub/5164/pg5164-images.html) the witness cannot settle on the creature's size. Reserve the real change of scale for the last scattering. Use depth, differential travel and the contrast of adult sizes during play.
+* [Asobo's account of A Plague Tale](https://blog.playstation.com/archive/2019/05/09/how-a-plague-tale-innocences-horrifying-rat-swarm-was-created) describes four levels of rat detail. Here each individual keeps its anatomy at all distances. The three fixed levels of geometric detail and the omissions in the smaller flies are listed in [the anatomy notes](../../Art/Anatomy/Ashmouth/README.md).
+* [The Village directors](https://blog.playstation.com/2021/05/06/resident-evil-village-meet-lady-dimitrescus-three-daughters/) describe insect composition as a reason to change the player's strategy. Ashmouth stays dispersed. There is no humanoid core to attack. A solid obstacle at the old memorial's origin would make the crossing dishonest.
+* [Blender's boid rules](https://docs.blender.org/manual/en/latest/physics/particles/emitter/physics/boids.html) distinguish following, flocking and avoidance. Thirty moving leaders carry recirculating trails here. They control the two advancing fronts without requiring an all-pairs search. Flies may still cross through one another. The trajectories have no pairwise collision response.
+* The sources above are text. [The insect studies](../../Art/Anatomy/Ashmouth/README.md) cover morphology, banking, cervical compensation and the limits of the evidence. [The roster review](../Silhouettes.md) and [the lighting references](../CharacterReview.md) give the comparison standard for the ensemble.
+
+### Frame samples
+
+The following are readings of saved sheets. Sampling hides intervening poses. None supplies body mass, neurological latency, wing frequency or force.
+
+| Material | What survived in the frame | Application |
+|---|---|---|
+| [Bloodborne, 6:45–6:56.5](https://www.youtube.com/watch?v=v0ShSbZkkXY&t=405s) | Light upper contours survive against the stairs when a column obscures the base. | Check for a separate leading contour through the high row even in a dark street. |
+| [Bloodborne, 1:13–1:21.5](https://www.youtube.com/watch?v=rLe5vTSsqXo&t=73s) | The mass lifts to show a space low down. Foreground overlap later hides the closing action. | Hold a gap through the crossing. Check at the player camera and at the opposite flank. |
+| [Resident Evil Village, from 3:05](https://www.youtube.com/watch?v=EPbTjD-RZe4&t=185s) | The dark upper shape stays outlined by the doorway before the view fills and darkens. | Use the street between moving animals as the brightest part of the warning. |
+| [Syndicate, 12.65–14.85](https://www.youtube.com/watch?v=AipoSjA0HwM&t=12s) | Head and torso continue over the edge while arms spread, gather and open. Coat and foliage hide the last foot support. No obvious edit. | Watch Nell's crown and both arms through the rush. |
+| [Shadows, 64.48–66.48](https://www.youtube.com/watch?v=xsEZiv8DMfo&t=64s) | Knees rise under the open arms as the head and trunk roll into the drop. A high angle and transition hide the final support. | Check the descending and retreating views without a camera cut. |
+| [Toruń runway, 120.10–121.50](https://www.youtube.com/watch?v=1y1q6S_aqyA&t=120s) | Wide leg split precedes the gather. Part of the board is hidden. | Preserve two readable directions at full speed. |
+| [Royal Ballet, 9.75–11.40](https://www.youtube.com/watch?v=Acc5akNgImA&t=9s) | Arms settle later than the transfer onto a soft knee. Stage performance. | Stagger the two leading edges and the trailing curls. Keep Nell's weight transfer visible. |
+| [Animation lesson, 38.70–40.50](https://www.youtube.com/watch?v=S9v7pzeO6G4&t=38s) | The leading reach stretches away from the delayed limbs. Reversal is staggered. | Start the bank before the turn. Let the distal legs trail and flare on braking. |
+
+Revisited [walk and run variations, from 29 s](https://www.youtube.com/watch?v=Xbtbt5t_NUU&t=29s), [crouch, from 14 s](https://www.youtube.com/watch?v=72i8u83MAmA&t=14s) and [hip study, from 33 s](https://www.youtube.com/watch?v=wTZbx6bJP18&t=33s). The run samples cut to ensemble starts and stops, the crouched body occupies a lower band, and the last example uses a mannequin. These are checks on player visibility and framing. This pass authors no new Nell motion.
+
+## Encounter clock
+
+The first uninterrupted call lasts 2.50 s. The first 1.61 s spans phase 0–0.65. The last 0.89 s is the response window. The original Withdraw rule still asks for over 52 cm of additional distance and an answer on **two calls**. A timely answer starts the next clock while the first flight finishes. Recovery can therefore shorten the following preparation. Lost sight unwinds an early call or carries an accented call through, without a new contact. The last answer removes collision and sends the individual flights out for 216 simulation ticks.
+
+| First call | Event |
+|---|---|
+| 0.07–0.44 s | Tail gathers and leading edge hangs back. |
+| About 0.64 s | Sample the player's local position for this pass. It no longer follows a late sidestep or retreat. |
+| 0.70–0.87 s | The leading and trailing rows clear the centre in sequence. |
+| 1.35–1.45 s | First leaders pass the committed mark. The leading bodies and membranes can already have met a moving station. One accepted crossing per call. Feet, bristles and shadows carry no strike. |
+| 1.61 s | The response window opens. The banks still show their separate directions. |
+| 1.73–2.50 s | Upper and lower rows turn out and recover to a moving, asymmetric rest. |
+
+[AshDrive](../AshDrive.hpp) owns the sight latch, finite motion state, reserve, drive, haltere response, braking and rebound. [AshRig](../AshRig.hpp) evaluates the flight frame from that state. [AshSkin](../AshSkin.h) handles local articulation for current and previous submitted poses in both CPU checks and Metal. The eight-second flight clock advances in the simulation. Inactive visible flights encode the clock in phase 1–2, leaving the active and departing loads their own history entries. Shadow, camera and study receive the same geometry.
+
+## Reject the pass if any of these occur
+
+1. At street scale the opening reads like an upright vessel, a pair of straight rails, smoke, a random spray, a single object wobbling, or an opaque curtain. Compare the six-column silhouette plate against the retired cast and new neighbours. Read across the frame as well as up it.
+2. The approach disappears behind Nell, the high row touches the low row across her face, the low row turns to pursue a successful withdrawal, or a touch registers at the empty origin. Record a stationary hit, a miss, both answers, a lost target, recovery, the last answer and disappearance in live play.
+3. The nearest fly looks like three beads and flat leaves. Check the thorax's interrupted plates, interlocking eyes and cheeks, ragged wing outline, anchors, veins, mouth lobes, moving tibiae, fine edge hairs and changing reflection on the facets. Reject white painted pupils, mirrored damage, a glitter firework or specular pinpricks that persist across a turn.
+4. Mid-stroke wings, thin limbs or eyes streak, pop between frames, reverse normals or float away. Inspect adjacent native frames through a turn at 60 Hz. The wide study shows the advancing front. The detail camera follows a single body and cannot prove tracking or contact from the player's seat.
+5. [AshTest](../tests/AshTest.cpp), [EnsembleTest](../tests/EnsembleTest.cpp) or [TissueTest](../tests/TissueTest.mm) disagree on active vertices, attachment, coverage, history or missing inputs. The CPU and Metal tests share the local transform. Agreement can catch binding errors and does not establish artistic quality, game speed or physical accuracy.
+
+## Inertia and the listener
+
+[Experiments on added yaw inertia](https://pmc.ncbi.nlm.nih.gov/articles/PMC10565401/) describe changed response times in tethered fruit flies. [Kern et al., 2012](https://pub.uni-bielefeld.de/download/2517895/2903493/Kern_etal_JEB_2012.pdf) relate blowfly speed and meandering to environmental geometry. These are qualitative references. AshDrive integrates two representative rolls with delayed angular feedback and opposing drag. Uniform density and similar proportions give relative mass proportional to length cubed and relative inertia proportional to length to the fifth power. Recoil uses the resolved normal impulse and scale of the contacting member. Close to the local street plane the leader gains lift, extends the landing legs and pitches up. The followers have their own clearance. The model does not read individual stones, walls or other flies. The posed receiver supplies all body, equipment and mount trajectories. A missing receiver cannot produce a hit.
+
+[Airflow around a flying blowfly, figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC3427512/) shows pronounced first and second harmonics in the pressure signal. The studied flies varied over 130–200 Hz. [Aurélien Piters on A Plague Tale, the rat flood section](https://www.asoundeffect.com/a-plague-tale-requiem-game-audio/) describes several layers changing as the swarm moves. The original oscillators here use nearby pitches and a quieter second harmonic. Their fundamental frequencies are sound design choices, independent of the deliberately slowed visible wingbeats. Each simulation tick accumulates stereo energy separately for both rows from the same posed thorax sites that can make contact. Effort, proximity, listener yaw and departure affect the gains. Six voices share the existing room reflections. This simplified stereo mix has no directional occlusion or Doppler solve. Check whether the chime remains clear on both responses, with and without wind. Inspect both the captured mix and live output.
+
+
+## Dynamic contact study, 14 December 2026
+
+The frame sheets listed above were revisited before this pass. A bank before contact and a delayed closing of the front preserve the opening seen in the second Bloodborne sample. The split and gather were checked against the stage and runway samples. This pass authors no Nell motion. The [project review](../CharacterReview.md) supplies text descriptions of the Requiem corridor and Lies of P furnace. Their images were unavailable here. The Death Stranding 2 portrait stays with Nell.
+
+Indexed research abstracts describe [compensation for damage to one wing](https://pubmed.ncbi.nlm.nih.gov/28163885/), including asymmetry in amplitude, timing and roll, and [adaptation to altered stability](https://pmc.ncbi.nlm.nih.gov/articles/PMC9674276/). [Mosquito encounters with rain](https://pubmed.ncbi.nlm.nih.gov/22665779/) and [surface roughness in drain flies](https://pmc.ncbi.nlm.nih.gov/articles/PMC7575561/) suggest a distinction between passing drops and retained film. These were abstract and search excerpts. Cross-species transfer to enormous fictional flies is qualitative. All coefficients, sizes, flight groups and response thresholds here are game choices.
+
+[Contacts](../AshContact.hpp) binds five indexed landmarks on every adult. Posed head, thorax and abdomen probes use a plate radius. Each wing gets one small membrane sample. These are finite approximations, with straight relative sweeps over one simulation step. They can miss peripheral hits and a reversal inside a tick. An outer bounding box only rejects candidates. The earliest closing pair supplies both derivatives and the closest station. Re-entering with a changed receiver, an interrupted flight, a clock discontinuity or a large root jump starts fresh history. A correct challenge must also meet real equipment. A later sleeve behind the winning pair cannot score the same impulse again.
+
+[Anatomy](../AshAnatomy.hpp) uses four fixed flights, the core and fringe of each row. Each owns separate facial, drive, left and right wing, and abdominal loss. A flight with a disabled head, drive or both wings loses its rush. One disabled wing suppresses just that contact surface. Conditions survive a change in altitude. Contacts identify the member through separate rest charts spaced 128 cm apart. Only the strongest inhibited site per flight supplies a visible wound. If its surface mark is evicted, only group motion survives. A second simultaneous wound in the same flight can change which site is visible. The film and geometry use the same prior and current joints. A torn wing loses part of its membrane, attached veins and fringe over 0.1 s. The opposite wing still moves. The exposed area follows structural loss while the compensating stroke follows inhibition. No detached insect pieces or separate particle emitter are modeled.
+
+Local wind shifts the front by projected area over mass. Water drags the foil, suppresses the wing tone and modifies contact mass. Current coating and sediment alter reflection, roughness and small deposits. A single actor samples the environment for all six-member companies. There is no per-drop collision, mutual occlusion of wind or true aerodynamic force solve.
+
+### Isolated evidence
+
+An isolated C++20 fixture ran the CPU checks in [AshTest](../tests/AshTest.cpp) through both calls, leaving the Procession integration test to the coordinator. It read 182,322 ASH vertices, rejected a missing membrane and reproduced the same hit and pose digests at 120 Hz. At zero yaw a synthetic posed receiver registered the first contact on tick 153 on the right thigh and tick 156 on the thorax on the alternate call. Eight 180 cm late withdrawals escaped across four bearings. The smallest of seven sampled dry openings was 82.65 cm on the first call and 63.53 cm on the second. A carried station 36 cm forward and 85 cm high intercepted the right wing of animal 66. Its left wing stayed intact and the clipped contour retained a proximal portion. At 75 cm the same horizontal location met the facial plate. Wrong target, omitted body, interruption, change of station identity, phase discontinuity, moving root, wind and wet fixtures ran separately.
+
+A game recording, live timing, shader compilation, runtime positions, shadows, particle playback and the comparison lineup still need inspection. In particular, check whether the cloud hides the contact, whether cuts remain visible at speed, and whether the pair of fronts keeps its opening beside #31. The bird's single articulated support and rigid trunk should stay distinct from this distributed attack even when all surfaces are black.

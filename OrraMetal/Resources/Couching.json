@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Couching",
+  "fields": {
+    "rise": "float",
+    "chordShare": "float",
+    "ease": "float",
+    "loopEase": "float",
+    "overlap": "float",
+    "shoulder": "float",
+    "guardMm": "float",
+    "reserveMm": "float",
+    "passes": "uint",
+    "settle": "uint",
+    "fitted": "uint"
+  },
+  "resources": [
+    {
+      "id": "Night",
+      "uuid": "24e68ead-e074-405d-a64d-e29cfa2de087",
+      "values": {
+        "rise": 0.68,
+        "chordShare": 0.15,
+        "ease": 0.06,
+        "loopEase": 0.1,
+        "overlap": 0.15,
+        "shoulder": 0.82,
+        "guardMm": 0.28,
+        "reserveMm": 0.34,
+        "passes": 4,
+        "settle": 12,
+        "fitted": 9
+      }
+    }
+  ]
+}

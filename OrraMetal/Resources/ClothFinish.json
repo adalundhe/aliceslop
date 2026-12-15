@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "ClothFinish",
+  "about": "Designer choices in millimetres for measuring raised cord and short occluding layers. Time-independent variation only affects accumulated abrasion in this cut.",
+  "fields": {
+    "pressMm": "float",
+    "cordMm": "float",
+    "looseMm": "float",
+    "wearMin": "float",
+    "wearMax": "float"
+  },
+  "resources": [
+    {
+      "id": "Night",
+      "uuid": "95097972-b625-4587-9713-0d148da39a97",
+      "values": {
+        "pressMm": 7.6,
+        "cordMm": 1.85,
+        "looseMm": 2.75,
+        "wearMin": 0.78,
+        "wearMax": 1.1
+      }
+    }
+  ]
+}

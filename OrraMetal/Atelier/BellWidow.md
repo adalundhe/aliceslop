@@ -1,0 +1,9 @@
+### Bell Widow · mourning dress and bell relief
+
+I inspected the earlier [close view](../../Previews/BellWidow.png) and [AC22 gallery sheet](../../Saved/OrraMetal/study-Widow-AC22.jpg). The smooth bonnet edge and broad dark areas around the wrists and bell gave little indication of material thickness. The new folds, looping lace, silk flowers, split plumes and pierced metalwork change the silhouette as well as the surface.
+
+The Met’s [1870–72 mourning ensemble](https://www.metmuseum.org/art/collection/search/159185) suggested asymmetric trim and a crinkled hem. Its [court dress catalogue, p. 15](https://resources.metmuseum.org/resources/metpublications/pdf/Fashions_of_the_Hapsburg_Era_Austria_Hungary.pdf#page=15) pairs lace, jet and plumes. The [bell rubbing catalogue](https://www.metmuseum.org/art/collection/search/651333) describes raised ornament at the rim. These were text references. The nine arches, paired scrolls and suspended drops are original designs.
+
+The current `chorus.orra` (SHA-256 prefix `8d6b2898ef0f`) contains 93,196 caller triangles. I measured the exported sections after displacement and subdivision, including 51 bonnet rim stations and the shifted axis of the bell. The trim adds 77,416 triangles by design, of which 7,452 are gilded reply surfaces. The two flounces stay on the 26-stay crinoline. The waist, bonnet and both cuffs inherit the existing four transforms. Chains, fringe and feathers share rigid motion with their mounts. No additional simulation. The Provost shares the mesh.
+
+The standalone header passed Clang syntax and warning checks and project formatting. Recheck normals, cuff and pommel clearance, attachment of the long drops, shimmer at stair distance and the reply glow during both strokes. The preceding pictures show the earlier mesh.

@@ -1,0 +1,11 @@
+## 16 · Census of One
+
+Only the registrar can see. Two blind faces press out of the ledger leaves, one straining against its stitches and the other drawing a much longer breath. Three bent legs support a chest whose vertebrae become the binding. The eye turns with the whole front of the skull. The luminous area narrows to broken green and yellow iris fibres around the slit.
+
+I inspected the [earlier street image](../../Saved/OrraMetal/ProcessionB/0101.png). Nell obscures one bank. The stacked books and bright disk dominate the remaining silhouette. In [Depth](Depth.md), Resident Evil Village still 0 uses an overhang to isolate one eye. In 5 a wet lower lip picks up a narrow highlight. Bloodborne 16 breaks up the upper contour above a narrower stance. In 22 a few facial lights remain legible deep in shadow. Those observations informed the heavy brow, rolled mouth edges, uneven fore-edges and limited iris light. Stills only. No source pixels, shapes or motion were imported.
+
+OpenStax’s [anterior skull](https://commons.wikimedia.org/wiki/File:704_Skull-01.jpg) shows the orbital rim, outward cheekbone and much narrower nasal opening below it. In the [rib cage, panel b](https://commons.wikimedia.org/wiki/File:721_Rib_Cage.jpg) the lower arcs diverge while the higher ribs turn in toward the sternum. I used both illustrations and the project’s [facial study](../../Art/Anatomy/FaceLayers.md) to place the undercuts, lip corners and free rib ends. The single orbit, seven rib pairs, crouched supports and all dimensions are invented.
+
+Groups 1 and 2 still turn on vertical lines through (−10, ±3, 92) cm. Group 3 rolls around the X axis through (18, 0, 144). Group 0 keeps the three floor pads at 0 cm. The existing tissue response displaces the parchment, orbit and chest along local X. Wet tissue has a separate finish. There is no separate lung, fluid or cloth solver.
+
+An independent finite-difference check at 157 × 173 sites per layer found 15 projected reversals on the right front sheet before limiting the ripple near its ends. All six revised sheets kept positive outward-distance versus height orientation at those sites. This checks the formula alone. Inspect the outer folds, stitching, jaw slips, leg connections and iris in the final moving mesh from both sides of the cue.

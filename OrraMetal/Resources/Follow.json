@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Follow",
+  "fields": {
+    "ascent": "float",
+    "responsePerSecond": "float",
+    "stopCm": "float",
+    "eyeOffsetCm": "float3",
+    "sampleSeconds": "float"
+  },
+  "resources": [
+    {
+      "id": "Dancer",
+      "uuid": "59db0fa3-0a10-444a-b2b8-9806300c1ed4",
+      "values": {
+        "ascent": 0.5,
+        "responsePerSecond": 25.28652375,
+        "stopCm": 0.0002,
+        "eyeOffsetCm": [
+          6.16,
+          0,
+          154.92
+        ],
+        "sampleSeconds": 0.08
+      }
+    }
+  ]
+}

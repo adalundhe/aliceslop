@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "GuardResponse",
+  "fields": {
+    "limitMps": "float",
+    "reserveFloor": "float",
+    "formFloor": "float",
+    "effortScale": "float"
+  },
+  "resources": [
+    {
+      "id": "Planted",
+      "uuid": "74239b17-2d68-44fc-ac09-2bab153fd50e",
+      "values": {
+        "limitMps": 1.58, "reserveFloor": 0.26, "formFloor": 0.46, "effortScale": 0.65
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "CombatVitality",
+  "fields": {
+    "windowUnits": "uint",
+    "delayUnits": "uint",
+    "poisonUnits": "uint",
+    "vampirismUnits": "uint",
+    "curseUnits": "uint",
+    "chillUnits": "uint",
+    "poisonLossPerUnit": "uint",
+    "vampirismLossPerUnit": "uint",
+    "quietGainPerUnit": "uint",
+    "chillGainPerUnit": "uint",
+    "openDivisor": "uint",
+    "vampirismDivisor": "uint",
+    "vampirismCap": "uint"
+  },
+  "resources": [
+    {
+      "id": "Standard",
+      "uuid": "9d860ddd-f585-4eae-981e-7b23853ecd54",
+      "values": {
+        "windowUnits": 240,
+        "delayUnits": 480,
+        "poisonUnits": 720,
+        "vampirismUnits": 1440,
+        "curseUnits": 960,
+        "chillUnits": 600,
+        "poisonLossPerUnit": 2,
+        "vampirismLossPerUnit": 1,
+        "quietGainPerUnit": 3,
+        "chillGainPerUnit": 1,
+        "openDivisor": 2,
+        "vampirismDivisor": 3,
+        "vampirismCap": 500
+      }
+    }
+  ]
+}

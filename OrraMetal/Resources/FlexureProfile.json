@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "FlexureProfile",
+  "fields": {
+    "ratePerSec": "float",
+    "gyrationCm": "float",
+    "travelCm": "float",
+    "angleRad": "float"
+  },
+  "resources": [
+    {
+      "id": "FreeLink",
+      "uuid": "3c47f758-ade2-4a58-bea2-23c2749a0a9b",
+      "values": {
+        "ratePerSec": 10,
+        "gyrationCm": 38,
+        "travelCm": 36,
+        "angleRad": 0.54
+      }
+    },
+    {
+      "id": "SuspendedPalm",
+      "uuid": "81aa75be-3910-4e06-9ab2-e3fcfb347aa1",
+      "values": {
+        "ratePerSec": 10,
+        "gyrationCm": 72,
+        "travelCm": 14.4,
+        "angleRad": 0.2
+      }
+    }
+  ]
+}

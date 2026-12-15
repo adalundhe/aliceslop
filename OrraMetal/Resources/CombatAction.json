@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "name": "CombatAction",
+  "fields": {
+    "cost": "float",
+    "arms": "float",
+    "legs": "float"
+  },
+  "resources": [
+    {
+      "id": "Cut",
+      "uuid": "9c8afa2a-8910-41a4-b1f5-eee3ea57089b",
+      "values": {
+        "cost": 0.66,
+        "arms": 0.39,
+        "legs": 0.31
+      }
+    },
+    {
+      "id": "BackCut",
+      "uuid": "be49ffc1-ada4-402b-b80c-f067f1638e90",
+      "values": {
+        "cost": 0.74,
+        "arms": 0.39,
+        "legs": 0.31
+      }
+    },
+    {
+      "id": "Sweep",
+      "uuid": "f8a68708-7c3b-4969-8b3b-6fa553866d15",
+      "values": {
+        "cost": 0.89,
+        "arms": 0.44,
+        "legs": 0.39
+      }
+    },
+    {
+      "id": "Lunge",
+      "uuid": "aa71e9ce-3e95-4c82-887d-39b5dc14366d",
+      "values": {
+        "cost": 0.97,
+        "arms": 0.44,
+        "legs": 0.39
+      }
+    },
+    {
+      "id": "Point",
+      "uuid": "2ea91195-ed14-4856-bb71-7c9e1cc5aa3d",
+      "values": {
+        "cost": 0.53,
+        "arms": 0.39,
+        "legs": 0.31
+      }
+    },
+    {
+      "id": "Return",
+      "uuid": "7074ac32-3a57-47b6-9285-a3e33522f61a",
+      "values": {
+        "cost": 0.84,
+        "arms": 0.39,
+        "legs": 0
+      }
+    },
+    {
+      "id": "HighReturn",
+      "uuid": "4ea6870e-e2bc-4c48-b9d1-e8c154394652",
+      "values": {
+        "cost": 0.91,
+        "arms": 0.44,
+        "legs": 0
+      }
+    },
+    {
+      "id": "SideReturn",
+      "uuid": "4bc7ebca-5e50-49a6-8041-b03956229cf7",
+      "values": {
+        "cost": 0.78,
+        "arms": 0.39,
+        "legs": 0
+      }
+    }
+  ]
+}

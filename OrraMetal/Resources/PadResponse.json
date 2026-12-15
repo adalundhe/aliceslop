@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "PadResponse",
+  "fields": {
+    "lowerShare": "float",
+    "maxRadiusMm": "float",
+    "frontDepthMm": "float",
+    "edgeWidthMm": "float",
+    "bodyHeightMm": "float",
+    "innerMm": "float",
+    "outerMm": "float",
+    "fullPress": "float",
+    "cornerPress": "float",
+    "softRangeMm": "float",
+    "clearanceMm": "float",
+    "edgeClearanceMm": "float",
+    "engagement": "float",
+    "padSlope": "float",
+    "curvatureMm": "float",
+    "cornerSlope": "float"
+  },
+  "resources": [
+    {
+      "id": "Nell",
+      "uuid": "cfe57c9d-6bbc-4523-84e7-94126ee4549e",
+      "values": {
+        "lowerShare": 0.638,
+        "maxRadiusMm": 21,
+        "frontDepthMm": 3.5,
+        "edgeWidthMm": 0.25,
+        "bodyHeightMm": 3.8,
+        "innerMm": 8,
+        "outerMm": 20,
+        "fullPress": 0.58,
+        "cornerPress": 0.37,
+        "softRangeMm": 0.042,
+        "clearanceMm": 0.036,
+        "edgeClearanceMm": 0.102,
+        "engagement": 0.054,
+        "padSlope": 0.27,
+        "curvatureMm": 0.105,
+        "cornerSlope": 0.345
+      }
+    }
+  ]
+}

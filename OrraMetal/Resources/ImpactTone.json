@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "name": "ImpactTone",
+  "fields": {
+    "hz": "float",
+    "decay": "float",
+    "resonance": "float"
+  },
+  "resources": [
+    {
+      "id": "Skin",
+      "uuid": "fd771009-ca39-4132-8a00-af08e4a6d2ae",
+      "values": {"hz": 189, "decay": 0.9974, "resonance": 0.39}
+    },
+    {
+      "id": "Textile",
+      "uuid": "8fff3493-d8cb-4983-b68f-e9444855aa55",
+      "values": {"hz": 322, "decay": 0.9941, "resonance": 0.14}
+    },
+    {
+      "id": "Hide",
+      "uuid": "23f976f2-f8aa-4ae3-a816-b81b8f202cef",
+      "values": {"hz": 241, "decay": 0.9966, "resonance": 0.43}
+    },
+    {
+      "id": "Feather",
+      "uuid": "385522e0-f95b-4780-ace4-fa7b66a489bf",
+      "values": {"hz": 511, "decay": 0.9939, "resonance": 0.11}
+    },
+    {
+      "id": "Wood",
+      "uuid": "525c5a7c-a673-430b-9bbb-d661be5fc9eb",
+      "values": {"hz": 394, "decay": 0.9987, "resonance": 0.71}
+    },
+    {
+      "id": "Stone",
+      "uuid": "faccd4ea-9078-4fc6-802d-05c82c2b2bea",
+      "values": {"hz": 610, "decay": 0.9981, "resonance": 0.56}
+    },
+    {
+      "id": "Porcelain",
+      "uuid": "ce44596e-e715-4ec2-8666-fe8f7d9812b9",
+      "values": {"hz": 1487, "decay": 0.99945, "resonance": 0.85}
+    },
+    {
+      "id": "Iron",
+      "uuid": "13488f39-6ef7-4e82-8141-a205aee175da",
+      "values": {"hz": 1207, "decay": 0.99957, "resonance": 0.92}
+    },
+    {
+      "id": "Glass",
+      "uuid": "6e9d7372-bb4e-4176-9693-b77531caa290",
+      "values": {"hz": 2021, "decay": 0.99928, "resonance": 0.74}
+    },
+    {
+      "id": "Cable",
+      "uuid": "3bca6cc4-93c0-4ad4-bd88-997482b26fb9",
+      "values": {"hz": 487, "decay": 0.9989, "resonance": 0.68}
+    },
+    {
+      "id": "Mist",
+      "uuid": "4ea1c673-feba-4201-b76f-2da69c0374d0",
+      "values": {"hz": 375, "decay": 0.9925, "resonance": 0.07}
+    },
+    {
+      "id": "Brood",
+      "uuid": "c2784664-4d8e-43a2-8ad9-258dfd718f73",
+      "values": {"hz": 731, "decay": 0.9954, "resonance": 0.21}
+    },
+    {
+      "id": "Water",
+      "uuid": "de485ab7-53cb-4128-a06e-c943460bbbe1",
+      "values": {"hz": 290, "decay": 0.997, "resonance": 0.18}
+    },
+    {
+      "id": "Horn",
+      "uuid": "a35dabfa-94d7-448c-b377-53e515a576d0",
+      "values": {"hz": 787, "decay": 0.9984, "resonance": 0.65}
+    }
+  ]
+}

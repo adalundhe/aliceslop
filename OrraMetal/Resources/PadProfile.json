@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "name": "PadProfile",
+  "fields": {
+    "stationMm": "float",
+    "sillMm": "float",
+    "roofMm": "float",
+    "lowerDepthMm": "float",
+    "upperDepthMm": "float",
+    "lowerHeightMm": "float",
+    "upperHeightMm": "float",
+    "depthCosine": "float",
+    "acrossSlope": "float"
+  },
+  "resources": [
+    {
+      "id": "Nell000",
+      "uuid": "a2c75638-585c-41a8-ab71-a965a449c667",
+      "values": {
+        "stationMm": 0.0,
+        "sillMm": 2.0,
+        "roofMm": 2.6,
+        "lowerDepthMm": 85.8123,
+        "upperDepthMm": 85.1454,
+        "lowerHeightMm": 1.9518,
+        "upperHeightMm": 2.5662,
+        "depthCosine": -0.1571,
+        "acrossSlope": 0.0
+      }
+    },
+    {
+      "id": "Nell010",
+      "uuid": "6710cf96-ee43-4ac5-afee-03d3a70ee2a5",
+      "values": {
+        "stationMm": 1.0,
+        "sillMm": 2.0,
+        "roofMm": 2.65,
+        "lowerDepthMm": 85.8219,
+        "upperDepthMm": 85.1948,
+        "lowerHeightMm": 1.9624,
+        "upperHeightMm": 2.624,
+        "depthCosine": -0.0718,
+        "acrossSlope": -0.0707
+      }
+    },
+    {
+      "id": "Nell020",
+      "uuid": "83a4435b-2cda-4a57-b633-d85d221eb609",
+      "values": {
+        "stationMm": 2.0,
+        "sillMm": 2.05,
+        "roofMm": 2.7,
+        "lowerDepthMm": 85.8663,
+        "upperDepthMm": 85.1707,
+        "lowerHeightMm": 1.9887,
+        "upperHeightMm": 2.698,
+        "depthCosine": -0.1603,
+        "acrossSlope": -0.1148
+      }
+    },
+    {
+      "id": "Nell030",
+      "uuid": "5251c453-13b2-43f4-9fa1-c1e084a0c56b",
+      "values": {
+        "stationMm": 3.0,
+        "sillMm": 2.1,
+        "roofMm": 2.7,
+        "lowerDepthMm": 85.8046,
+        "upperDepthMm": 85.114,
+        "lowerHeightMm": 2.018,
+        "upperHeightMm": 2.7172,
+        "depthCosine": -0.1739,
+        "acrossSlope": -0.1508
+      }
+    },
+    {
+      "id": "Nell040",
+      "uuid": "85328d6e-4895-4497-9339-c61fb20adcee",
+      "values": {
+        "stationMm": 4.0,
+        "sillMm": 2.15,
+        "roofMm": 2.75,
+        "lowerDepthMm": 85.7081,
+        "upperDepthMm": 85.0162,
+        "lowerHeightMm": 2.0636,
+        "upperHeightMm": 2.7466,
+        "depthCosine": -0.2284,
+        "acrossSlope": -0.1807
+      }
+    },
+    {
+      "id": "Nell050",
+      "uuid": "3e0832c7-95cc-4e78-80a0-fee99945fcbe",
+      "values": {
+        "stationMm": 5.0,
+        "sillMm": 2.25,
+        "roofMm": 2.95,
+        "lowerDepthMm": 85.6133,
+        "upperDepthMm": 84.9024,
+        "lowerHeightMm": 2.1465,
+        "upperHeightMm": 2.9235,
+        "depthCosine": -0.2596,
+        "acrossSlope": -0.2073
+      }
+    },
+    {
+      "id": "Nell060",
+      "uuid": "de080d4a-8733-4afc-9c09-c78e86e889cd",
+      "values": {
+        "stationMm": 6.0,
+        "sillMm": 2.3,
+        "roofMm": 3.35,
+        "lowerDepthMm": 85.4234,
+        "upperDepthMm": 84.7426,
+        "lowerHeightMm": 2.2487,
+        "upperHeightMm": 3.2778,
+        "depthCosine": -0.2039,
+        "acrossSlope": -0.1937
+      }
+    },
+    {
+      "id": "Nell070",
+      "uuid": "0f4fec61-6f10-4d5f-9f35-815ccd751482",
+      "values": {
+        "stationMm": 7.0,
+        "sillMm": 2.4,
+        "roofMm": 3.85,
+        "lowerDepthMm": 85.1781,
+        "upperDepthMm": 84.4927,
+        "lowerHeightMm": 2.3581,
+        "upperHeightMm": 3.7288,
+        "depthCosine": -0.1523,
+        "acrossSlope": -0.1385
+      }
+    },
+    {
+      "id": "Nell080",
+      "uuid": "398a6623-7585-44f9-b9d5-194f103584e9",
+      "values": {
+        "stationMm": 8.0,
+        "sillMm": 2.45,
+        "roofMm": 4.25,
+        "lowerDepthMm": 84.7885,
+        "upperDepthMm": 84.1964,
+        "lowerHeightMm": 2.4078,
+        "upperHeightMm": 4.1717,
+        "depthCosine": 0.1446,
+        "acrossSlope": 0.0306
+      }
+    },
+    {
+      "id": "Nell090",
+      "uuid": "44b14445-2889-4b77-a912-4d4db4736259",
+      "values": {
+        "stationMm": 9.0,
+        "sillMm": 2.45,
+        "roofMm": 4.5,
+        "lowerDepthMm": 84.379,
+        "upperDepthMm": 83.8564,
+        "lowerHeightMm": 2.3618,
+        "upperHeightMm": 4.5167,
+        "depthCosine": 0.303,
+        "acrossSlope": 0.1732
+      }
+    },
+    {
+      "id": "Nell100",
+      "uuid": "329d2626-c7bd-43bd-bbdf-d8a1034ef9d0",
+      "values": {
+        "stationMm": 10.0,
+        "sillMm": 2.35,
+        "roofMm": 4.55,
+        "lowerDepthMm": 83.7611,
+        "upperDepthMm": 83.495,
+        "lowerHeightMm": 2.2571,
+        "upperHeightMm": 4.708,
+        "depthCosine": 0.5259,
+        "acrossSlope": 0.3906
+      }
+    },
+    {
+      "id": "Nell110",
+      "uuid": "03fbdb9b-de59-4abc-aa90-b452f3cdb2b6",
+      "values": {
+        "stationMm": 11.0,
+        "sillMm": 2.2,
+        "roofMm": 4.4,
+        "lowerDepthMm": 83.0762,
+        "upperDepthMm": 82.9579,
+        "lowerHeightMm": 2.0629,
+        "upperHeightMm": 4.6878,
+        "depthCosine": 0.5602,
+        "acrossSlope": 0.5058
+      }
+    },
+    {
+      "id": "Nell120",
+      "uuid": "1df41e3c-ba1e-409f-bb64-27cc625459c4",
+      "values": {
+        "stationMm": 12.0,
+        "sillMm": 1.95,
+        "roofMm": 4.05,
+        "lowerDepthMm": 82.5317,
+        "upperDepthMm": 82.5946,
+        "lowerHeightMm": 1.7127,
+        "upperHeightMm": 4.3637,
+        "depthCosine": 0.618,
+        "acrossSlope": 0.5569
+      }
+    },
+    {
+      "id": "Nell130",
+      "uuid": "08dfb9af-95f2-4d43-80cc-b3cc88476cc8",
+      "values": {
+        "stationMm": 13.0,
+        "sillMm": 1.65,
+        "roofMm": 3.55,
+        "lowerDepthMm": 81.9972,
+        "upperDepthMm": 82.2038,
+        "lowerHeightMm": 1.3053,
+        "upperHeightMm": 3.8845,
+        "depthCosine": 0.6577,
+        "acrossSlope": 0.5885
+      }
+    },
+    {
+      "id": "Nell140",
+      "uuid": "5ec3d173-6c28-47ae-ba23-370e22af0559",
+      "values": {
+        "stationMm": 14.0,
+        "sillMm": 1.4,
+        "roofMm": 2.95,
+        "lowerDepthMm": 81.4225,
+        "upperDepthMm": 81.6954,
+        "lowerHeightMm": 0.9372,
+        "upperHeightMm": 3.3453,
+        "depthCosine": 0.6624,
+        "acrossSlope": 0.5674
+      }
+    },
+    {
+      "id": "Nell150",
+      "uuid": "87777bfb-2e0c-458b-91e4-6e909d960539",
+      "values": {
+        "stationMm": 15.0,
+        "sillMm": 1.05,
+        "roofMm": 2.35,
+        "lowerDepthMm": 81.1031,
+        "upperDepthMm": 81.293,
+        "lowerHeightMm": 0.4325,
+        "upperHeightMm": 2.7152,
+        "depthCosine": 0.6,
+        "acrossSlope": 0.5114
+      }
+    },
+    {
+      "id": "Nell160",
+      "uuid": "122702ef-b3d8-4854-9032-848f1f33eba0",
+      "values": {
+        "stationMm": 16.0,
+        "sillMm": 0.7,
+        "roofMm": 1.9,
+        "lowerDepthMm": 80.6822,
+        "upperDepthMm": 80.6986,
+        "lowerHeightMm": 0.0591,
+        "upperHeightMm": 2.2252,
+        "depthCosine": 0.5116,
+        "acrossSlope": 0.4579
+      }
+    },
+    {
+      "id": "Nell170",
+      "uuid": "957b40b4-f256-468e-9834-560e9c4049b5",
+      "values": {
+        "stationMm": 17.0,
+        "sillMm": 0.3,
+        "roofMm": 1.5,
+        "lowerDepthMm": 80.1594,
+        "upperDepthMm": 80.0366,
+        "lowerHeightMm": -0.2505,
+        "upperHeightMm": 1.7818,
+        "depthCosine": 0.4522,
+        "acrossSlope": 0.4387
+      }
+    },
+    {
+      "id": "Nell180",
+      "uuid": "46bbc8eb-ee1b-4f43-b63c-f58a5a53ff66",
+      "values": {
+        "stationMm": 18.0,
+        "sillMm": -0.15,
+        "roofMm": 1.15,
+        "lowerDepthMm": 79.434,
+        "upperDepthMm": 79.1087,
+        "lowerHeightMm": -0.4752,
+        "upperHeightMm": 1.4291,
+        "depthCosine": 0.3406,
+        "acrossSlope": 0.4121
+      }
+    },
+    {
+      "id": "Nell190",
+      "uuid": "17401738-f181-4d33-a57d-c8f9ebf76896",
+      "values": {
+        "stationMm": 19.0,
+        "sillMm": -0.45,
+        "roofMm": 0.7,
+        "lowerDepthMm": 78.2402,
+        "upperDepthMm": 77.8336,
+        "lowerHeightMm": -0.5571,
+        "upperHeightMm": 1.0859,
+        "depthCosine": 0.2824,
+        "acrossSlope": 0.545
+      }
+    },
+    {
+      "id": "Nell200",
+      "uuid": "066d1754-3f94-47d8-9b9d-06e7e2f5efb1",
+      "values": {
+        "stationMm": 20.0,
+        "sillMm": -0.55,
+        "roofMm": 0.15,
+        "lowerDepthMm": 76.7193,
+        "upperDepthMm": 76.2767,
+        "lowerHeightMm": -0.5684,
+        "upperHeightMm": 0.4871,
+        "depthCosine": 0.1241,
+        "acrossSlope": 0.5896
+      }
+    },
+    {
+      "id": "Nell205",
+      "uuid": "add0b3fd-14a1-4197-b633-fb0df157511a",
+      "values": {
+        "stationMm": 20.5,
+        "sillMm": -0.455,
+        "roofMm": -0.105,
+        "lowerDepthMm": 76.0554,
+        "upperDepthMm": 75.6957,
+        "lowerHeightMm": -0.5856,
+        "upperHeightMm": 0.1306,
+        "depthCosine": 0.0,
+        "acrossSlope": 0.3319
+      }
+    },
+    {
+      "id": "Nell210",
+      "uuid": "35f830d9-4aa1-4def-9c06-819392966594",
+      "values": {
+        "stationMm": 21.0,
+        "sillMm": -0.36,
+        "roofMm": -0.36,
+        "lowerDepthMm": 75.642,
+        "upperDepthMm": 75.378,
+        "lowerHeightMm": -0.36,
+        "upperHeightMm": -0.36,
+        "depthCosine": 0.0,
+        "acrossSlope": 0.1619
+      }
+    }
+  ]
+}

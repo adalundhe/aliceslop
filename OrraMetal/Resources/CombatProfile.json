@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "CombatProfile",
+  "fields": {
+    "localPoints": "float",
+    "bodyPoints": "float",
+    "strainPoints": "float",
+    "blockScale": "float",
+    "resistAt": "float"
+  },
+  "resources": [
+    {
+      "id": "Standard",
+      "uuid": "3d1dbf9e-ddfb-45ed-84c2-319bdbb598ea",
+      "values": {
+        "localPoints": 1560,
+        "bodyPoints": 680,
+        "strainPoints": 540,
+        "blockScale": 0.3,
+        "resistAt": 0.5
+      }
+    }
+  ]
+}

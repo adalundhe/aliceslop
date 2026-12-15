@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "FibreProperty",
+  "about": "Response of a guide family. The groom asset supplies individual geometry, pins and material multipliers. Distances use centimetres, times use seconds.",
+  "fields": {
+    "wetMassGain": "float",
+    "crossDragPerCm": "float",
+    "axialDragHz": "float",
+    "crossDragHz": "float",
+    "contactFriction": "float",
+    "wetFriction": "float",
+    "dryDampingHz": "float",
+    "wetDampingHz": "float",
+    "clumpRangeCm": "float",
+    "wetRangeCm": "float",
+    "ruptureCm": "float",
+    "bridgeSeconds": "float",
+    "bridgeStiffnessHz2": "float",
+    "contactLayerCm": "float"
+  },
+  "resources": [
+    {
+      "id": "Combed",
+      "uuid": "d346b0d0-0c21-4ed6-9452-7ed33675eda5",
+      "values": {
+        "wetMassGain": 0.52,
+        "crossDragPerCm": 0.019,
+        "axialDragHz": 0.58,
+        "crossDragHz": 1.9,
+        "contactFriction": 0.16,
+        "wetFriction": 0.22,
+        "dryDampingHz": 8,
+        "wetDampingHz": 3,
+        "clumpRangeCm": 0.07,
+        "wetRangeCm": 0.115,
+        "ruptureCm": 0.5,
+        "bridgeSeconds": 0.065,
+        "bridgeStiffnessHz2": 1250,
+        "contactLayerCm": 0.06
+      }
+    }
+  ]
+}

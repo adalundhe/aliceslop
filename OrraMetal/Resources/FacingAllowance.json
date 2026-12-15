@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "FacingAllowance",
+  "fields": {
+    "freeStation": "float",
+    "sewnStation": "float",
+    "foldEase": "float",
+    "triggerMm": "float",
+    "underMm": "float",
+    "blendMm": "float",
+    "spread": "uint",
+    "minShare": "float",
+    "clearanceMm": "float",
+    "subdivisions": "uint",
+    "passes": "uint"
+  },
+  "resources": [
+    {
+      "id": "Pleat",
+      "uuid": "eb1fca4a-8be0-48db-8486-0819546edd50",
+      "values": {
+        "freeStation": 0.85,
+        "sewnStation": 0.912,
+        "foldEase": 1.43,
+        "triggerMm": 5.3,
+        "underMm": 6,
+        "blendMm": 1.4,
+        "spread": 3,
+        "minShare": 0.05,
+        "clearanceMm": 0.75,
+        "subdivisions": 7,
+        "passes": 4
+      }
+    }
+  ]
+}

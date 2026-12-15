@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "NellStride",
+  "fields": {
+    "trailCm": "float3",
+    "foldBackCm": "float3",
+    "gatherBehindCm": "float3",
+    "openingLeadCm": "float3",
+    "heelLiftCm": "float3",
+    "foldExtraCm": "float3",
+    "passingPercent": "float3",
+    "openingMm": "float3",
+    "pivotLiftCm": "float",
+    "pivotFadeStartPercent": "uint",
+    "pivotFadeEndPercent": "uint"
+  },
+  "resources": [
+    {
+      "id": "Dancer",
+      "uuid": "6dae6588-d3e1-47c8-b3c3-7d278e5d47e4",
+      "values": {
+        "trailCm": [26, 41, 43],
+        "foldBackCm": [4, 4, 7],
+        "gatherBehindCm": [6, 12, 16],
+        "openingLeadCm": [3.5, 0.5, 1.5],
+        "heelLiftCm": [6, 15, 26],
+        "foldExtraCm": [0, 0, 10],
+        "passingPercent": [86, 74, 55],
+        "openingMm": [46, 70, 90],
+        "pivotLiftCm": 13,
+        "pivotFadeStartPercent": 37,
+        "pivotFadeEndPercent": 67
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+### 24 · The Glass Tide
+
+I inspected [Haeckel, *Discomedusae*, plate 8](https://commons.wikimedia.org/wiki/File:Haeckel_Discomedusae_8.jpg) and the [RISD monstrance photograph](https://www.spanishart.us/site/assets/files/3594/monstrance-unknown.1280x0.jpg). Figures 1, 3 and 4 separate shallow scallops, broad folded oral arms and fine curling threads. The photograph shows pointed openings nested inside larger arches, with much smaller leaf tips picking up the light. These are still references for shape and contrast. In the [old street frame](../../Saved/OrraMetal/ProcessionB/0149.png), the eye flattened to a bright disc and the crown almost disappeared.
+
+The new drawing pairs a drooping flank with a raised one. Fluted brass arches swivel above a flared bell with a returned lip, branching seams, inset coral and an obliquely set eye. The [facial study](../Art/Anatomy/FaceLayers.md) informed the lid overlap and socket. Four folded oral arms carry raised edges between 26 tapering cords, fine side threads and individually weighted glass drops. The glass effect uses opaque colour, roughness and emission. The existing 19 cm lift, crown swivel and two rigid trailing banks are unchanged. Check the crown tips, upper roots and crossing threads through the call. No individual strand collision or fluid model.
+
+A separate calculation of the 26 pendant foot centres at 241 phases found a minimum height of 1 cm at rest. This omits the finite rim and every other vertex. The engine fixture and rendered silhouettes need independent review.

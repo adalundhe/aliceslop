@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "DrapeBind",
+  "about": "Stage landmarks for the ND01 bind in reflected actor centimetres. Quaternion XYZW components carry the authored arm axes into the registered skin bind. Game socket centres belong to SkeletonBind.",
+  "fields": {
+    "originCm": "float3",
+    "collarCm": "float3",
+    "leftArmCm": "float3",
+    "rightArmCm": "float3",
+    "chestCm": "float3",
+    "leftAxisXYZ": "float3",
+    "leftAxisW": "float",
+    "rightAxisXYZ": "float3",
+    "rightAxisW": "float"
+  },
+  "resources": [
+    {
+      "id": "Night",
+      "uuid": "618b8eab-7a18-4df3-bd24-cb0bf432c401",
+      "note": "Face origin and joint landmarks from export_yard_drape. Constant Wine silk basis registration from inverse(Upper) times Sleeve, cross-checked on the Listening and Turn stage exports.",
+      "values": {
+        "originCm": [0, 0, 151.8],
+        "collarCm": [-2.32545, 0.83349, 134.38424],
+        "leftArmCm": [-5.22076, -14.79768, 135.44142],
+        "rightArmCm": [1.09285, 16.04098, 136.77403],
+        "chestCm": [-0.39483, 2.51842, 117.61814],
+        "leftAxisXYZ": [0.024084866, 0.061409282, 0.081840879],
+        "leftAxisW": 0.994460167,
+        "rightAxisXYZ": [-0.169143735, -0.109851625, 0.071010996],
+        "rightAxisW": 0.976872863
+      }
+    }
+  ]
+}
