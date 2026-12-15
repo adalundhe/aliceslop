@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "name": "Quarry",
+  "fields": {
+    "slot": "uint",
+    "crc": "uint",
+    "widthCm": "float",
+    "heightCm": "float"
+  },
+  "resources": [
+    {
+      "id": "Dressed",
+      "uuid": "beee5d4c-bc54-4fcb-ac85-5933877257d1",
+      "values": {
+        "slot": 0,
+        "crc": 2602257686,
+        "widthCm": 100.0,
+        "heightCm": 100.0
+      }
+    },
+    {
+      "id": "RiverWall",
+      "uuid": "4e20e130-a815-4b9e-a63f-995f927f2938",
+      "values": {
+        "slot": 1,
+        "crc": 3653589333,
+        "widthCm": 337.0,
+        "heightCm": 337.0
+      }
+    },
+    {
+      "id": "Countess",
+      "uuid": "608a3263-a6e8-44b4-b2e3-e2eedad32a37",
+      "values": {
+        "slot": 2,
+        "crc": 4094339207,
+        "widthCm": 207.2,
+        "heightCm": 203.2
+      }
+    },
+    {
+      "id": "Japanned",
+      "uuid": "56b40475-7c43-4d17-98d7-5016a53fcb6b",
+      "values": {
+        "slot": 3,
+        "crc": 498933517,
+        "widthCm": 100.0,
+        "heightCm": 100.0
+      }
+    },
+    {
+      "id": "Stock",
+      "uuid": "f0243cf5-8c4c-48cb-a17c-b13b1df76b21",
+      "values": {
+        "slot": 4,
+        "crc": 108743126,
+        "widthCm": 144.0,
+        "heightCm": 200.0
+      }
+    },
+    {
+      "id": "Track",
+      "uuid": "fdcc87a5-f577-4516-b20d-58a4b9d707c3",
+      "values": {
+        "slot": 5,
+        "crc": 3011250133,
+        "widthCm": 450.0,
+        "heightCm": 450.0
+      }
+    }
+  ]
+}
