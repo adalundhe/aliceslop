@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Precipitation",
+  "portable": true,
+  "fields": {
+    "peakMmPerHour": "float",
+    "weatherSecondsPerSecond": "float",
+    "dryRelativeHumidity": "float",
+    "wetRelativeHumidity": "float"
+  },
+  "resources": [
+    {
+      "id": "CoastalShower",
+      "uuid": "ecee4a00-40fd-477e-9400-ae31957f45e9",
+      "note": "The phase-weighted liquid fraction selects a 25.2 mm/h reference shower, with 20 weather seconds per second of simulation. Relative humidities are authored fractions.",
+      "values": {
+        "peakMmPerHour": 25.2,
+        "weatherSecondsPerSecond": 20,
+        "dryRelativeHumidity": 0.65,
+        "wetRelativeHumidity": 0.9475
+      }
+    }
+  ]
+}

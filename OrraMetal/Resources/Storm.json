@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Storm",
+  "fields": {
+    "gustMps": "float",
+    "speedMps": "float",
+    "radiusM": "float",
+    "soundMps": "float",
+    "flashSeconds": "float",
+    "rumbleSeconds": "float"
+  },
+  "resources": [
+    {
+      "id": "Estuary",
+      "uuid": "4d0d0139-4440-4ad7-b7b2-82de948151c6",
+      "values": {
+        "gustMps": 13,
+        "speedMps": 24,
+        "radiusM": 3400,
+        "soundMps": 343,
+        "flashSeconds": 0.16,
+        "rumbleSeconds": 6
+      }
+    }
+  ]
+}
