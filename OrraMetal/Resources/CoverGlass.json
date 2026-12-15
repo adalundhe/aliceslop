@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "CoverGlass",
+  "about": "Front filter seating is authored. Fluorinated surface analogue from Li et al., Kinetic drop friction, Table 1 system 7. See Lighting/Research/FrontGlass.md for extrapolations.",
+  "fields": {
+    "outerMm": "float", "distanceMm": "float",
+    "advancingDeg": "float", "recedingDeg": "float", "retention": "float",
+    "tensionNm": "float", "viscosityPaS": "float", "drag": "float",
+    "capSpread": "float", "retainedVelocity": "float", "shakeSeconds": "float"
+  },
+  "resources": [
+    {
+      "id": "ClearFilter",
+      "uuid": "0d39b2bd-4ac8-4364-a03d-8c876887a25e",
+      "values": {
+        "outerMm": 43, "distanceMm": 62,
+        "advancingDeg": 122, "recedingDeg": 110, "retention": 0.59,
+        "tensionNm": 0.072, "viscosityPaS": 0.00092, "drag": 63,
+        "capSpread": 1.32, "retainedVelocity": 0.022, "shakeSeconds": 0.062
+      }
+    }
+  ]
+}
