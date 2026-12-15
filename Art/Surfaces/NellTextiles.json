@@ -1,0 +1,208 @@
+{
+  "source": "Nell-Night-Listening.blend",
+  "fabrics": {
+    "Wine silk": {
+      "roughness": [
+        0.325,
+        0.47
+      ],
+      "anisotropy": [
+        0.68,
+        0.42
+      ],
+      "sheen": [
+        0.145,
+        0.092
+      ],
+      "tint": [
+        0.83,
+        0.43,
+        0.47
+      ],
+      "sheen_roughness": 0.32,
+      "diffuse_roughness": 0.1,
+      "specular": 0.36,
+      "thread_scale": [
+        360.0,
+        42.0,
+        1.0
+      ],
+      "brocade_strength": 0.24,
+      "thread_depth": 0.00016
+    },
+    "Jacquard": {
+      "roughness": [
+        0.409,
+        0.625
+      ],
+      "anisotropy": [
+        0.44,
+        0.17
+      ],
+      "sheen": [
+        0.19,
+        0.135
+      ],
+      "tint": [
+        0.51,
+        0.56,
+        0.74
+      ],
+      "sheen_roughness": 0.5,
+      "diffuse_roughness": 0.29,
+      "specular": 0.41,
+      "thread_scale": [
+        196.0,
+        71.0,
+        1.0
+      ],
+      "brocade_strength": 0.43,
+      "thread_depth": 0.00032
+    },
+    "Cotton lawn": {
+      "roughness": [
+        0.569,
+        0.735
+      ],
+      "anisotropy": [
+        0.14,
+        0.065
+      ],
+      "sheen": [
+        0.114,
+        0.083
+      ],
+      "tint": [
+        0.91,
+        0.76,
+        0.56
+      ],
+      "sheen_roughness": 0.62,
+      "diffuse_roughness": 0.42,
+      "specular": 0.29,
+      "thread_scale": [
+        263.0,
+        209.0,
+        1.0
+      ],
+      "brocade_strength": 0.24,
+      "thread_depth": 0.00015
+    }
+  },
+  "bumps": {
+    "Wine silk": {
+      "brocade": {
+        "distance": 0.0013,
+        "strength": 0.24,
+        "filter_width": 0.1,
+        "height": "Cloth_arm.jpg.Green",
+        "invert": false
+      },
+      "thread": {
+        "distance": 0.00016,
+        "strength": 0.185,
+        "filter_width": 0.72,
+        "height": "Thread variation.Factor",
+        "invert": false
+      }
+    },
+    "Jacquard": {
+      "brocade": {
+        "distance": 0.0013,
+        "strength": 0.43,
+        "filter_width": 0.1,
+        "height": "Cloth_arm.jpg.Green",
+        "invert": false
+      },
+      "thread": {
+        "distance": 0.00032,
+        "strength": 0.185,
+        "filter_width": 0.72,
+        "height": "Thread variation.Factor",
+        "invert": false
+      }
+    },
+    "Cotton lawn": {
+      "brocade": {
+        "distance": 0.0013,
+        "strength": 0.24,
+        "filter_width": 0.1,
+        "height": "Cloth_arm.jpg.Green",
+        "invert": false
+      },
+      "thread": {
+        "distance": 0.00015,
+        "strength": 0.185,
+        "filter_width": 0.72,
+        "height": "Thread variation.Factor",
+        "invert": false
+      }
+    }
+  },
+  "distance_unit": "m",
+  "lace": {
+    "triangles": 35082,
+    "lace": 20244,
+    "placket": 14838,
+    "crc32": "CF7083EA",
+    "transmission": 0.115
+  },
+  "charts": {
+    "armL · Wine silk": {
+      "triangles": 3984,
+      "zero_uv_area": 0
+    },
+    "armR · Wine silk": {
+      "triangles": 3984,
+      "zero_uv_area": 0
+    },
+    "body · Wine silk": {
+      "triangles": 28444,
+      "zero_uv_area": 0
+    },
+    "skirt · Wine silk": {
+      "triangles": 125298,
+      "zero_uv_area": 0
+    },
+    "armL · Jacquard": {
+      "triangles": 18796,
+      "zero_uv_area": 0
+    },
+    "armR · Jacquard": {
+      "triangles": 18796,
+      "zero_uv_area": 0
+    },
+    "body · Jacquard": {
+      "triangles": 18812,
+      "zero_uv_area": 0
+    },
+    "legL · Jacquard": {
+      "triangles": 642,
+      "zero_uv_area": 0
+    },
+    "legR · Jacquard": {
+      "triangles": 642,
+      "zero_uv_area": 0
+    },
+    "skirt · Jacquard": {
+      "triangles": 64464,
+      "zero_uv_area": 0
+    },
+    "body · Cotton lawn": {
+      "triangles": 35082,
+      "zero_uv_area": 0
+    },
+    "legL · Cotton lawn": {
+      "triangles": 2144,
+      "zero_uv_area": 0
+    },
+    "legR · Cotton lawn": {
+      "triangles": 2144,
+      "zero_uv_area": 0
+    },
+    "skirt · Cotton lawn": {
+      "triangles": 18228,
+      "zero_uv_area": 0
+    }
+  }
+}

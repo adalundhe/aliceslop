@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "name": "Nell",
+    "axes": ["forward", "left", "up"],
+    "unit": "mm",
+    "origin": "pelvis.tail",
+    "forward_degrees": 34.6,
+    "zones": [
+        {"name":"Lumbar", "bones":["lumbar","lumbar.04","lumbar.03","lumbar.02","lumbar.01"], "compliance":[0.91,1.08,0.31]},
+        {"name":"Lower thoracic", "bones":["ribs","thoracic.11","thoracic.10","thoracic.09","thoracic.08"], "compliance":[0.60,0.60,1.08]},
+        {"name":"Upper thoracic", "bones":["thoracic.07","thoracic.06","thoracic.05","thoracic.04","thoracic.03","thoracic.02","thoracic.01"], "compliance":[0.48,0.52,1.24]}
+    ],
+    "coupling": 0.64,
+    "gain": 0.000146,
+    "pairs": [
+        {"name":"Erector", "tip":[-46,40,285], "base":[-51,31,-27], "strength":1.18, "attach":"thoracic.03"},
+        {"name":"Flank", "tip":[-11,82,184], "base":[-24,90,5], "strength":0.86, "attach":"thoracic.10"},
+        {"name":"Internal oblique", "tip":[67,67,195], "base":[-3,102,0], "strength":1.0, "attach":"thoracic.09"},
+        {"name":"External oblique", "tip":[9,102,245], "base":[85,41,-24], "strength":1.0, "attach":"thoracic.06"},
+        {"name":"Multifidus", "tip":[-36,5,0], "base":[-28,30,0], "strength":0.9, "slips":3}
+    ]
+}
