@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "DisplayResponse",
+  "domain": "lighting",
+  "about": "Scene-linear Rec.709 to linear SDR. A rational toe and shoulder act on luminance. Compress chroma along a constant-hue line only near the display boundary. The output encoding follows in the presentation pass.",
+  "inputs": {
+    "radiance": "float3"
+  },
+  "nodes": [
+    {"id":"light","op":"max","args":["radiance",0],"xy":[260,190]},
+    {"id":"observer","op":"vec3","args":[0.2126,0.7152,0.0722],"xy":[260,40]},
+    {"id":"centre","op":"y","args":["light"],"xy":[520,340]},
+    {"id":"deviation","op":"sub","args":["light","centre"],"xy":[780,340]},
+    {"id":"shift","op":"dot","args":["deviation","observer"],"xy":[1040,340]},
+    {"id":"luma","op":"add","args":["shift","centre"],"xy":[1300,340]},
+    {"id":"numerator","op":"add","args":["luma",0.1115841492],"xy":[1560,40]},
+    {"id":"shoulder","op":"add","args":["luma",0.266333861],"xy":[1560,190]},
+    {"id":"quadratic","op":"mul","args":["luma","shoulder"],"xy":[1820,190]},
+    {"id":"denominator","op":"add","args":["quadratic",0.1162334888],"xy":[2080,190]},
+    {"id":"compression","op":"div","args":["numerator","denominator"],"xy":[2340,40]},
+    {"id":"low","op":"mul","args":["luma","compression"],"xy":[2600,190]},
+    {"id":"roll","op":"mul","args":["luma",0.1547497118],"xy":[1820,490]},
+    {"id":"gap","op":"add","args":["roll",0.1162334888],"xy":[2080,490]},
+    {"id":"highlight","op":"div","args":["gap","denominator"],"xy":[2340,490]},
+    {"id":"high","op":"sub","args":[1,"highlight"],"xy":[2600,490]},
+    {"id":"top","op":"gt","args":["luma",1],"xy":[2340,640]},
+    {"id":"neutral","op":"select","args":["top","high","low"],"xy":[2860,340]},
+    {"id":"relative","op":"sub","args":["light","luma"],"xy":[1820,790]},
+    {"id":"chroma","op":"mul","args":["relative","compression"],"xy":[2860,790]},
+    {"id":"rgb","op":"add","args":["chroma","neutral"],"xy":[3120,940]},
+    {"id":"free","op":"sub","args":[1,"neutral"],"xy":[3120,40]},
+    {"id":"red","op":"x","args":["chroma"],"xy":[3380,340]},
+    {"id":"green","op":"y","args":["chroma"],"xy":[3380,490]},
+    {"id":"blue","op":"z","args":["chroma"],"xy":[3380,640]},
+    {"id":"warm","op":"max","args":["red","green"],"xy":[3640,340]},
+    {"id":"extent","op":"max","args":["warm","blue"],"xy":[3900,340]},
+    {"id":"linearLimit","op":"mul","args":["free",0.72],"xy":[3640,40]},
+    {"id":"room","op":"sub","args":["free","linearLimit"],"xy":[3900,40]},
+    {"id":"excess","op":"sub","args":["extent","linearLimit"],"xy":[4160,190]},
+    {"id":"exhausted","op":"max","args":["excess",0],"xy":[4420,190]},
+    {"id":"radius","op":"add","args":["room","exhausted"],"xy":[4680,40]},
+    {"id":"lost","op":"mul","args":["exhausted","exhausted"],"xy":[4680,190]},
+    {"id":"measure","op":"mul","args":["radius","extent"],"xy":[4940,40]},
+    {"id":"bounded","op":"max","args":["measure",1e-12],"xy":[5200,40]},
+    {"id":"fraction","op":"div","args":["lost","bounded"],"xy":[5460,190]},
+    {"id":"remove","op":"mul","args":["chroma","fraction"],"xy":[5720,340]},
+    {"id":"mapped","op":"sub","args":["rgb","remove"],"xy":[5980,340]},
+    {"id":"display","op":"sat","args":["mapped"],"xy":[6240,340]}
+  ],
+  "outputs": {
+    "linearRgb": "display"
+  }
+}

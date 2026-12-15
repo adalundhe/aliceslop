@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "DirectSky",
+  "domain": "lighting",
+  "about": "Scene-linear irradiance and reciprocal exposure from unsheltered climate. The medium and local occlusion are applied at the receiver.",
+  "inputs": {
+    "day": "float",
+    "elevation": "float",
+    "precip": "float",
+    "mist": "float",
+    "lunar": "float3",
+    "lowSun": "float3",
+    "highSun": "float3",
+    "cloudLoss": "float",
+    "wetCover": "float",
+    "hazeCover": "float",
+    "dayCompensation": "float",
+    "zenithCompensation": "float"
+  },
+  "nodes": [
+    {"id":"wet","op":"mul","args":["wetCover","precip"],"xy":[258,30]},
+    {"id":"haze","op":"mul","args":["hazeCover","mist"],"xy":[258,178]},
+    {"id":"clearRain","op":"sub","args":[1.0,"wet"],"xy":[516,30]},
+    {"id":"clearMist","op":"sub","args":[1.0,"haze"],"xy":[516,178]},
+    {"id":"clear","op":"mul","args":["clearRain","clearMist"],"xy":[774,30]},
+    {"id":"overcast","op":"sub","args":[1.0,"clear"],"xy":[1032,30]},
+    {"id":"loss","op":"mul","args":["cloudLoss","overcast"],"xy":[1290,30]},
+    {"id":"available","op":"sub","args":[1.0,"loss"],"xy":[1548,30]},
+    {"id":"high","op":"smoothstep","args":[0.13,0.72,"elevation"],"xy":[258,474]},
+    {"id":"solar","op":"mix","args":["lowSun","highSun","high"],"xy":[516,326]},
+    {"id":"sourceMix","op":"mix","args":["lunar","solar","day"],"xy":[774,326]},
+    {"id":"incident","op":"mul","args":["sourceMix","available"],"xy":[1806,326]},
+    {"id":"extra","op":"mul","args":["zenithCompensation","high"],"xy":[516,622]},
+    {"id":"dayGain","op":"add","args":["dayCompensation","extra"],"xy":[774,622]},
+    {"id":"lift","op":"mul","args":["day","dayGain"],"xy":[1032,622]},
+    {"id":"denominator","op":"add","args":[1.0,"lift"],"xy":[1290,622]},
+    {"id":"meter","op":"div","args":[1.0,"denominator"],"xy":[1548,622]}
+  ],
+  "outputs": {
+    "direct": "incident",
+    "cloud": "overcast",
+    "exposure": "meter"
+  }
+}

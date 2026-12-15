@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "StormResponse",
+  "domain": "lighting",
+  "about": "Exterior discharge. The weather event owns the single pulse, its position and distance loss. Split local incident energy into the terrain key, cloud and illuminated mist.",
+  "inputs": {
+    "pulse": "float",
+    "storm": "float",
+    "fog": "float",
+    "power": "float3",
+    "cloudReturn": "float",
+    "mistReturn": "float"
+  },
+  "nodes": [
+    {"id":"light","op":"sat","args":["pulse"],"xy":[258,30]},
+    {"id":"depth","op":"sat","args":["storm"],"xy":[258,178]},
+    {"id":"mist","op":"sat","args":["fog"],"xy":[258,326]},
+    {"id":"key","op":"mul","args":["power","light"],"xy":[516,30]},
+    {"id":"bank","op":"mix","args":[0.48,1.0,"depth"],"xy":[516,178]},
+    {"id":"veil","op":"mix","args":[0.32,1.0,"mist"],"xy":[516,326]},
+    {"id":"overcast","op":"mul","args":["cloudReturn","bank"],"xy":[774,178]},
+    {"id":"aerosol","op":"mul","args":["mistReturn","veil"],"xy":[774,326]},
+    {"id":"diffuse","op":"mul","args":["key","overcast"],"xy":[1032,178]},
+    {"id":"air","op":"mul","args":["key","aerosol"],"xy":[1032,326]}
+  ],
+  "outputs": {
+    "incident": "key",
+    "cloud": "diffuse",
+    "scattered": "air"
+  }
+}

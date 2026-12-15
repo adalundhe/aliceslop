@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "name": "LightRole",
+  "about": "Fraction of lamp power redirected by the reflector, and cosine exponent. Art direction, not measured photometry.",
+  "fields": {
+    "fraction": "float",
+    "power": "uint"
+  },
+  "resources": [
+    {
+      "id": "Street",
+      "uuid": "0cd75e24-0523-4a27-9caf-c967391f4d05",
+      "note": "Diffusing globe with a shallow hood. Open spill keeps the far pavement quiet.",
+      "values": {
+        "fraction": 0.14,
+        "power": 1
+      }
+    },
+    {
+      "id": "Threshold",
+      "uuid": "238353ee-eb76-42c3-8abf-f72403dbc588",
+      "note": "Recessed canopy. Prefer the threshold and its first step to the ceiling and distant street.",
+      "values": {
+        "fraction": 0.47,
+        "power": 2
+      }
+    },
+    {
+      "id": "Beacon",
+      "uuid": "e9b3f85a-58b3-4ea4-9176-a9ca72adb75a",
+      "note": "Broad landmark visible across a junction. Keep its surroundings legible.",
+      "values": {
+        "fraction": 0.24,
+        "power": 1
+      }
+    },
+    {
+      "id": "Passage",
+      "uuid": "00487ef4-59bf-42e6-a8de-327439afa945",
+      "note": "A shallow reflector along the path also lights the flanking masonry.",
+      "values": {
+        "fraction": 0.36,
+        "power": 1
+      }
+    },
+    {
+      "id": "Work",
+      "uuid": "49f07a8a-cfd6-40a1-b400-e8440f9c98a2",
+      "note": "Shielded task light for a limited working surface.",
+      "values": {
+        "fraction": 0.62,
+        "power": 4
+      }
+    },
+    {
+      "id": "Warning",
+      "uuid": "ef40e0f2-e790-451b-9aab-e26334ecb0fc",
+      "note": "Lateral grazing beam for visible obstructions and changes of level.",
+      "values": {
+        "fraction": 0.48,
+        "power": 4
+      }
+    },
+    {
+      "id": "Lure",
+      "uuid": "e4e5e5b0-d4c7-4922-8414-6fb3beb8a310",
+      "note": "A narrow deliberate invitation with little surrounding fill.",
+      "values": {
+        "fraction": 0.72,
+        "power": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "ParticleOptics",
+  "domain": "vfx",
+  "about": "Linear porous substrate absorption and smooth water layer over a particle. The phase function and clear dielectrics remain independent.",
+  "inputs": {
+    "baseReflectance": "float3",
+    "baseRoughness": "float",
+    "conductor": "float",
+    "wetness": "float",
+    "ior": "float",
+    "asymmetry": "float"
+  },
+  "nodes": [
+    {"id":"solid","op":"eq","args":["ior",0.0],"xy":[258,30]},
+    {"id":"surface","op":"eq","args":["asymmetry",0.0],"xy":[258,178]},
+    {"id":"coatable","op":"and","args":["solid","surface"],"xy":[516,30]},
+    {"id":"water","op":"sat","args":["wetness"],"xy":[258,326]},
+    {"id":"fraction","op":"select","args":["coatable","water",0.0],"xy":[774,178]},
+    {"id":"pores","op":"sub","args":[1.0,"conductor"],"xy":[258,474]},
+    {"id":"fade","op":"mul","args":[0.34,"fraction"],"xy":[1032,326]},
+    {"id":"loss","op":"mul","args":["fade","pores"],"xy":[1290,474]},
+    {"id":"retained","op":"sub","args":[1.0,"loss"],"xy":[1548,474]},
+    {"id":"colour","op":"mul","args":["baseReflectance","retained"],"xy":[1806,474]},
+    {"id":"finish","op":"mix","args":["baseRoughness",0.18,"fraction"],"xy":[1032,30]}
+  ],
+  "outputs": {
+    "albedo": "colour",
+    "roughness": "finish"
+  }
+}

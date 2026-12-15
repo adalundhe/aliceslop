@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "SkyResponse",
+  "fields": {
+    "moon": "float3",
+    "lowSun": "float3",
+    "highSun": "float3",
+    "cloudLoss": "float",
+    "wetCover": "float",
+    "hazeCover": "float",
+    "dayCompensation": "float",
+    "zenithCompensation": "float",
+    "sampleHeightCm": "float"
+  },
+  "resources": [
+    {
+      "id": "Exterior",
+      "uuid": "8082baa5-f45b-45f8-b2c4-565df0e57dc6",
+      "values": {
+        "moon": [
+          0.29,
+          0.41,
+          0.62
+        ],
+        "lowSun": [
+          2.93,
+          1.26,
+          0.62
+        ],
+        "highSun": [
+          6.14,
+          5.51,
+          4.81
+        ],
+        "cloudLoss": 0.81,
+        "wetCover": 0.84,
+        "hazeCover": 0.56,
+        "dayCompensation": 1.6,
+        "zenithCompensation": 0.8,
+        "sampleHeightCm": 150
+      }
+    }
+  ]
+}

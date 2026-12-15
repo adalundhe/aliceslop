@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "name": "Fixture",
+  "about": "Art-directed equivalent colour temperature in kelvin and effective linear RGB transmission. City gain specifies output after the filter. Projected emitter shape 0 is an ellipse and 1 is a rectangle. Dimensions describe a single opening in centimetres.",
+  "fields": {
+    "kelvin": "float",
+    "transmission": "float3",
+    "shape": "uint",
+    "widthCm": "float",
+    "heightCm": "float",
+    "openings": "uint"
+  },
+  "resources": [
+    {
+      "id": "StreetLantern",
+      "uuid": "952514f8-85c4-4002-984d-9320cba1cf26",
+      "note": "Glazed street lamp. The simplified housing supplies a 36 by 54 cm projected face.",
+      "values": {
+        "kelvin": 3000,
+        "transmission": [
+          1,
+          0.95,
+          0.82
+        ],
+        "shape": 1,
+        "widthCm": 36,
+        "heightCm": 54,
+        "openings": 1
+      }
+    },
+    {
+      "id": "WallSconce",
+      "uuid": "b49e368f-4d8b-4a12-9e28-b0b38d420e5f",
+      "note": "Tapered glass with 16 and 26 cm end widths. The rectangle uses their mean width.",
+      "values": {
+        "kelvin": 2400,
+        "transmission": [
+          1,
+          0.92,
+          0.75
+        ],
+        "shape": 1,
+        "widthCm": 21,
+        "heightCm": 36,
+        "openings": 1
+      }
+    },
+    {
+      "id": "PendantRing",
+      "uuid": "cc7d6ee3-4cea-432f-ad68-4e97718a94a3",
+      "note": "Ten glowing faces on a shared support. Their projected areas add without filling the dark centre.",
+      "values": {
+        "kelvin": 2850,
+        "transmission": [
+          1,
+          0.91,
+          0.72
+        ],
+        "shape": 1,
+        "widthCm": 12,
+        "heightCm": 40,
+        "openings": 10
+      }
+    },
+    {
+      "id": "StagePendant",
+      "uuid": "868d86ed-b028-46c4-8987-ab0b47c025d6",
+      "note": "A daylight correction filter over a nominal 14 cm radius luminous core. The effective linear RGB fit reproduces LEE 201 tungsten chromaticity and transmitted luminance at 3200 K. City power specifies the outgoing strength.",
+      "values": {
+        "kelvin": 3200,
+        "transmission": [
+          0.235591,
+          0.393287,
+          0.947674
+        ],
+        "shape": 0,
+        "widthCm": 28,
+        "heightCm": 28,
+        "openings": 1
+      }
+    },
+    {
+      "id": "Footlight",
+      "uuid": "f56707a0-ccee-4876-9731-9f86578646e0",
+      "note": "Small warm aperture. The emitting diameter is an artistic estimate.",
+      "values": {
+        "kelvin": 2650,
+        "transmission": [
+          1,
+          0.84,
+          0.65
+        ],
+        "shape": 0,
+        "widthCm": 14,
+        "heightCm": 14,
+        "openings": 1
+      }
+    },
+    {
+      "id": "FacetedLantern",
+      "uuid": "248b6738-b398-4f4c-b79a-1a6c79b45d18",
+      "note": "The faceted envelope spans 22 to 34 cm across and 42 cm vertically. Use an elliptical aperture.",
+      "values": {
+        "kelvin": 2700,
+        "transmission": [
+          1,
+          0.98,
+          0.94
+        ],
+        "shape": 0,
+        "widthCm": 28,
+        "heightCm": 42,
+        "openings": 1
+      }
+    },
+    {
+      "id": "LeadedFan",
+      "uuid": "06060aa7-1eba-45a2-ab41-0033791bb546",
+      "note": "The direct source is the small lamp behind the fan. The glass triangles retain their individual tints.",
+      "values": {
+        "kelvin": 3050,
+        "transmission": [
+          1,
+          1,
+          1
+        ],
+        "shape": 0,
+        "widthCm": 28,
+        "heightCm": 28,
+        "openings": 1
+      }
+    },
+    {
+      "id": "WindsorMantle",
+      "uuid": "3b664178-2859-4e59-8ec2-d5cbbadfaca0",
+      "note": "The luminous mantle diameter is 6.5 cm. The 46 cm across-flats enclosure belongs to the glass geometry. Apply its transmission separately from the source aperture.",
+      "values": {
+        "kelvin": 3100,
+        "transmission": [
+          0.88,
+          1,
+          0.97
+        ],
+        "shape": 0,
+        "widthCm": 6.5,
+        "heightCm": 6.5,
+        "openings": 1
+      }
+    }
+  ]
+}

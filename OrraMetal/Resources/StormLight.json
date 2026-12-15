@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "StormLight",
+  "fields": {
+    "incident": "float3",
+    "cloudReturn": "float",
+    "mistReturn": "float",
+    "radiantHeight": "float",
+    "channelWidthCm": "float",
+    "haloWidthCm": "float",
+    "channelPeak": "float",
+    "haloPeak": "float",
+    "fracture": "float",
+    "forkGain": "float"
+  },
+  "resources": [
+    {
+      "id": "CloudToGround",
+      "uuid": "a56dbcf3-b427-4d8e-9335-c30d5f879195",
+      "values": {
+        "incident": [
+          2.62,
+          3.38,
+          4.82
+        ],
+        "cloudReturn": 0.19,
+        "mistReturn": 0.27,
+        "radiantHeight": 0.34,
+        "channelWidthCm": 9.5,
+        "haloWidthCm": 300,
+        "channelPeak": 42,
+        "haloPeak": 1.3,
+        "fracture": 0.105,
+        "forkGain": 0.36
+      }
+    }
+  ]
+}
