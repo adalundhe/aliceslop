@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "VaultFlight",
+  "domain": "animation",
+  "inputs": {
+    "spanCm": "float", "approachCmS": "float", "legs": "float",
+    "baseCmS": "float", "gain": "float", "fastSeconds": "float", "slowSeconds": "float",
+    "carry": "float", "minimumCmS": "float"
+  },
+  "nodes": [
+    {"id":"contribution", "op":"mul",   "args":["approachCmS","gain"],                     "xy":[260,40]},
+    {"id":"speed",        "op":"add",   "args":["baseCmS","contribution"],                  "xy":[500,40]},
+    {"id":"duration",     "op":"div",   "args":["spanCm","speed"],                          "xy":[740,40]},
+    {"id":"window",       "op":"clamp", "args":["duration","fastSeconds","slowSeconds"],    "xy":[980,40]},
+    {"id":"reserve",      "op":"mul",   "args":[0.16,"legs"],                              "xy":[740,200]},
+    {"id":"pace",         "op":"add",   "args":[0.84,"reserve"],                           "xy":[980,200]},
+    {"id":"flight",       "op":"div",   "args":["window","pace"],                           "xy":[1220,40]},
+    {"id":"mean",         "op":"div",   "args":["spanCm","window"],                         "xy":[1220,340]},
+    {"id":"maximum",      "op":"mul",   "args":["mean",1.12],                              "xy":[1460,340]},
+    {"id":"preserved",    "op":"mul",   "args":["approachCmS","carry"],                     "xy":[1460,500]},
+    {"id":"runout",       "op":"clamp", "args":["preserved","minimumCmS","maximum"],        "xy":[1700,340]}
+  ],
+  "outputs": {"seconds":"flight","exitCmS":"runout"}
+}

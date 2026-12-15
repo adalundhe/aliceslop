@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "name": "ReplyBell",
+  "domain": "audio",
+  "inputs": {
+    "addressed": "bool",
+    "open": "bool",
+    "eligible": "bool",
+    "latched": "bool",
+    "lateralCm": "float",
+    "rangeCm": "float"
+  },
+  "nodes": [
+    {
+      "id": "offered",
+      "op": "and",
+      "args": [
+        "addressed",
+        "open"
+      ]
+    },
+    {
+      "id": "playable",
+      "op": "and",
+      "args": [
+        "offered",
+        "eligible"
+      ]
+    },
+    {
+      "id": "first",
+      "op": "not",
+      "args": [
+        "latched"
+      ]
+    },
+    {
+      "id": "strike",
+      "op": "and",
+      "args": [
+        "playable",
+        "first"
+      ]
+    },
+    {
+      "id": "width",
+      "op": "max",
+      "args": [
+        "rangeCm",
+        50
+      ]
+    },
+    {
+      "id": "offset",
+      "op": "div",
+      "args": [
+        "lateralCm",
+        "width"
+      ]
+    },
+    {
+      "id": "balance",
+      "op": "clamp",
+      "args": [
+        "offset",
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "panCode",
+      "op": "mul",
+      "args": [
+        "balance",
+        127
+      ]
+    }
+  ],
+  "outputs": {
+    "strike": "strike",
+    "panCode": "panCode"
+  }
+}

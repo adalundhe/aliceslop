@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "name": "SupportGrip",
+  "domain": "physics",
+  "inputs": {
+    "hold": "float",
+    "slide": "float",
+    "wetRatio": "float",
+    "snowRatio": "float",
+    "wet": "float",
+    "snow": "float"
+  },
+  "nodes": [
+    {
+      "id": "damp",
+      "op": "mix",
+      "args": [
+        1,
+        "wetRatio",
+        "wet"
+      ],
+      "xy": [
+        225,
+        70
+      ]
+    },
+    {
+      "id": "frozen",
+      "op": "mix",
+      "args": [
+        1,
+        "snowRatio",
+        "snow"
+      ],
+      "xy": [
+        225,
+        240
+      ]
+    },
+    {
+      "id": "film",
+      "op": "mul",
+      "args": [
+        "damp",
+        "frozen"
+      ],
+      "xy": [
+        445,
+        150
+      ]
+    },
+    {
+      "id": "staticGrip",
+      "op": "mul",
+      "args": [
+        "hold",
+        "film"
+      ],
+      "xy": [
+        645,
+        70
+      ]
+    },
+    {
+      "id": "slipGrip",
+      "op": "mul",
+      "args": [
+        "slide",
+        "film"
+      ],
+      "xy": [
+        645,
+        240
+      ]
+    }
+  ],
+  "outputs": {
+    "stick": "staticGrip",
+    "slip": "slipGrip"
+  }
+}

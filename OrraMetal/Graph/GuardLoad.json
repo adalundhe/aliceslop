@@ -1,0 +1,26 @@
+{
+  "version": 1, "name": "GuardLoad", "domain": "combat",
+  "inputs": {
+    "impulseNs": "float", "massKg": "float", "arm": "float", "legs": "float", "form": "float",
+    "burst": "float", "integrity": "float", "planted": "bool",
+    "limitMps": "float", "reserveFloor": "float", "formFloor": "float"
+  },
+  "nodes": [
+    {"id":"chain","op":"min","args":["arm","legs"],"xy":[255,60]},
+    {"id":"reserve","op":"min","args":["burst","form"],"xy":[255,215]},
+    {"id":"limitNs","op":"mul","args":["massKg","limitMps"],"xy":[255,370]},
+    {"id":"drive","op":"mix","args":["reserveFloor",1,"chain"],"xy":[510,60]},
+    {"id":"fresh","op":"mix","args":["formFloor",1,"reserve"],"xy":[510,215]},
+    {"id":"intact","op":"mul","args":["limitNs","integrity"],"xy":[510,370]},
+    {"id":"usable","op":"mul","args":["drive","fresh"],"xy":[755,120]},
+    {"id":"capacity","op":"mul","args":["usable","intact"],"xy":[976,225]},
+    {"id":"safeDenominator","op":"max","args":["capacity",0.000001],"xy":[1224,65]},
+    {"id":"noFooting","op":"not","args":["planted"],"xy":[1224,388]},
+    {"id":"excess","op":"gt","args":["impulseNs","capacity"],"xy":[1224,225]},
+    {"id":"ratio","op":"div","args":["impulseNs","safeDenominator"],"xy":[1476,65]},
+    {"id":"overload","op":"or","args":["excess","noFooting"],"xy":[1476,307]},
+    {"id":"bounded","op":"sat","args":["ratio"],"xy":[1711,65]},
+    {"id":"demand","op":"select","args":["overload",1,"bounded"],"xy":[1946,122]}
+  ],
+  "outputs": {"load":"demand","broken":"overload","capacityNs":"capacity"}
+}

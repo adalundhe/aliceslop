@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "name": "FollowHeight",
+  "domain": "gameplay",
+  "inputs": {
+    "currentCm": "float",
+    "footCm": "float",
+    "surfaceCm": "float",
+    "bodyCm": "float",
+    "aloft": "bool",
+    "rise": "float",
+    "response": "float",
+    "seconds": "float",
+    "epsilon": "float"
+  },
+  "nodes": [
+    {
+      "id": "arc",
+      "op": "mix",
+      "args": [
+        "surfaceCm",
+        "footCm",
+        "rise"
+      ]
+    },
+    {
+      "id": "desired",
+      "op": "select",
+      "args": [
+        "aloft",
+        "arc",
+        "bodyCm"
+      ]
+    },
+    {
+      "id": "pace",
+      "op": "mul",
+      "args": [
+        "seconds",
+        "response"
+      ]
+    },
+    {
+      "id": "decay",
+      "op": "neg",
+      "args": [
+        "pace"
+      ]
+    },
+    {
+      "id": "memory",
+      "op": "exp",
+      "args": [
+        "decay"
+      ]
+    },
+    {
+      "id": "moved",
+      "op": "mix",
+      "args": [
+        "desired",
+        "currentCm",
+        "memory"
+      ]
+    },
+    {
+      "id": "remainder",
+      "op": "sub",
+      "args": [
+        "desired",
+        "moved"
+      ]
+    },
+    {
+      "id": "distance",
+      "op": "abs",
+      "args": [
+        "remainder"
+      ]
+    },
+    {
+      "id": "settle",
+      "op": "le",
+      "args": [
+        "distance",
+        "epsilon"
+      ]
+    },
+    {
+      "id": "stuck",
+      "op": "eq",
+      "args": [
+        "currentCm",
+        "moved"
+      ]
+    },
+    {
+      "id": "stop",
+      "op": "or",
+      "args": [
+        "settle",
+        "stuck"
+      ]
+    },
+    {
+      "id": "level",
+      "op": "select",
+      "args": [
+        "stop",
+        "desired",
+        "moved"
+      ]
+    }
+  ],
+  "outputs": {
+    "heightCm": "level",
+    "asleep": "stop"
+  }
+}

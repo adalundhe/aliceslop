@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "name": "EffortExpression",
+  "domain": "animation",
+  "inputs": {
+    "resolve": "float",
+    "seal": "float",
+    "worry": "float",
+    "exhale": "float",
+    "gather": "float",
+    "answer": "float",
+    "fold": "float",
+    "sag": "float",
+    "settle": "float",
+    "grip": "float",
+    "reach": "float"
+  },
+  "states": [
+    {
+      "id": "resist",
+      "enter": 0.044,
+      "exit": 0.13
+    },
+    {
+      "id": "carry",
+      "enter": 0.065,
+      "exit": 0.155
+    }
+  ],
+  "nodes": [
+    {
+      "id": "browLift",
+      "op": "mul",
+      "args": [
+        "gather",
+        0.24
+      ]
+    },
+    {
+      "id": "release",
+      "op": "mul",
+      "args": [
+        "answer",
+        0.42
+      ]
+    },
+    {
+      "id": "alert",
+      "op": "add",
+      "args": [
+        "browLift",
+        "release"
+      ]
+    },
+    {
+      "id": "reply",
+      "op": "mul",
+      "args": [
+        "alert",
+        "resist"
+      ]
+    },
+    {
+      "id": "focus",
+      "op": "mul",
+      "args": [
+        "grip",
+        0.29
+      ]
+    },
+    {
+      "id": "intent",
+      "op": "mul",
+      "args": [
+        "focus",
+        "carry"
+      ]
+    },
+    {
+      "id": "ready",
+      "op": "add",
+      "args": [
+        "resolve",
+        "reply"
+      ]
+    },
+    {
+      "id": "brow",
+      "op": "add",
+      "args": [
+        "ready",
+        "intent"
+      ]
+    },
+    {
+      "id": "resolveOut",
+      "op": "sat",
+      "args": [
+        "brow"
+      ]
+    },
+    {
+      "id": "gatherJaw",
+      "op": "mul",
+      "args": [
+        "gather",
+        0.26
+      ]
+    },
+    {
+      "id": "braceJaw",
+      "op": "mul",
+      "args": [
+        "fold",
+        0.33
+      ]
+    },
+    {
+      "id": "press",
+      "op": "add",
+      "args": [
+        "braceJaw",
+        "gatherJaw"
+      ]
+    },
+    {
+      "id": "resistJaw",
+      "op": "mul",
+      "args": [
+        "press",
+        "resist"
+      ]
+    },
+    {
+      "id": "partLips",
+      "op": "mul",
+      "args": [
+        "sag",
+        0.08
+      ]
+    },
+    {
+      "id": "firm",
+      "op": "mul",
+      "args": [
+        "grip",
+        0.31
+      ]
+    },
+    {
+      "id": "bracedLips",
+      "op": "add",
+      "args": [
+        "seal",
+        "resistJaw"
+      ]
+    },
+    {
+      "id": "form",
+      "op": "add",
+      "args": [
+        "bracedLips",
+        "firm"
+      ]
+    },
+    {
+      "id": "caution",
+      "op": "sub",
+      "args": [
+        "form",
+        "partLips"
+      ]
+    },
+    {
+      "id": "wield",
+      "op": "mix",
+      "args": [
+        "bracedLips",
+        "caution",
+        "carry"
+      ]
+    },
+    {
+      "id": "sealOut",
+      "op": "sat",
+      "args": [
+        "wield"
+      ]
+    },
+    {
+      "id": "worryRise",
+      "op": "mul",
+      "args": [
+        "sag",
+        0.33
+      ]
+    },
+    {
+      "id": "response",
+      "op": "mul",
+      "args": [
+        "worryRise",
+        "resist"
+      ]
+    },
+    {
+      "id": "worryBase",
+      "op": "add",
+      "args": [
+        "worry",
+        "response"
+      ]
+    },
+    {
+      "id": "gripWorry",
+      "op": "mul",
+      "args": [
+        "sag",
+        0.22
+      ]
+    },
+    {
+      "id": "worryCarry",
+      "op": "mul",
+      "args": [
+        "gripWorry",
+        "carry"
+      ]
+    },
+    {
+      "id": "combined",
+      "op": "add",
+      "args": [
+        "worryBase",
+        "worryCarry"
+      ]
+    },
+    {
+      "id": "worryOut",
+      "op": "sat",
+      "args": [
+        "combined"
+      ]
+    },
+    {
+      "id": "recovery",
+      "op": "mul",
+      "args": [
+        "settle",
+        0.58
+      ]
+    },
+    {
+      "id": "breath",
+      "op": "mul",
+      "args": [
+        "sag",
+        0.31
+      ]
+    },
+    {
+      "id": "vent",
+      "op": "add",
+      "args": [
+        "recovery",
+        "breath"
+      ]
+    },
+    {
+      "id": "air",
+      "op": "mul",
+      "args": [
+        "vent",
+        "resist"
+      ]
+    },
+    {
+      "id": "effort",
+      "op": "sub",
+      "args": [
+        "reach",
+        "grip"
+      ]
+    },
+    {
+      "id": "free",
+      "op": "max",
+      "args": [
+        "effort",
+        0
+      ]
+    },
+    {
+      "id": "outward",
+      "op": "mul",
+      "args": [
+        "free",
+        0.5
+      ]
+    },
+    {
+      "id": "charge",
+      "op": "mul",
+      "args": [
+        "outward",
+        "carry"
+      ]
+    },
+    {
+      "id": "flow",
+      "op": "add",
+      "args": [
+        "exhale",
+        "air"
+      ]
+    },
+    {
+      "id": "spent",
+      "op": "add",
+      "args": [
+        "flow",
+        "charge"
+      ]
+    },
+    {
+      "id": "exhaleOut",
+      "op": "sat",
+      "args": [
+        "spent"
+      ]
+    }
+  ],
+  "outputs": {
+    "resolve": "resolveOut",
+    "seal": "sealOut",
+    "worry": "worryOut",
+    "exhale": "exhaleOut"
+  },
+  "examples": [
+    {
+      "name": "Overlap and release",
+      "values": {
+        "resolve": 0.34,
+        "seal": 0.34,
+        "worry": 0.34,
+        "exhale": 0.34,
+        "gather": 0.34,
+        "answer": 0.34,
+        "fold": 0.34,
+        "sag": 0.34,
+        "settle": 0.34,
+        "grip": 0.34,
+        "reach": 0.34
+      },
+      "keys": [
+        {
+          "frame": 6,
+          "port": "resist",
+          "value": 1
+        },
+        {
+          "frame": 16,
+          "port": "carry",
+          "value": 0.82
+        },
+        {
+          "frame": 40,
+          "port": "resist",
+          "value": 0
+        },
+        {
+          "frame": 61,
+          "port": "carry",
+          "value": 0
+        },
+        {
+          "frame": 74,
+          "port": "resist",
+          "value": 0.82
+        },
+        {
+          "frame": 80,
+          "port": "resist",
+          "value": 0.18
+        },
+        {
+          "frame": 89,
+          "port": "resist",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

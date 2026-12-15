@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "ImpactAccent",
+  "domain": "audio",
+  "inputs": {
+    "joules": "float",
+    "normalNs": "float",
+    "sideFraction": "float",
+    "distanceCm": "float",
+    "azimuth": "float",
+    "severity": "float",
+    "slip": "float"
+  },
+  "nodes": [
+    {"id":"energyScale","op":"add","args":["joules",44],"xy":[210,50]},
+    {"id":"work","op":"div","args":["joules","energyScale"],"xy":[410,50]},
+    {"id":"impulseScale","op":"add","args":["normalNs",13],"xy":[210,230]},
+    {"id":"push","op":"div","args":["normalNs","impulseScale"],"xy":[410,230]},
+    {"id":"combined","op":"mix","args":["work","push",0.43],"xy":[610,90]},
+    {"id":"amplitude","op":"sqrt","args":["combined"],"xy":[810,90]},
+    {"id":"attenuation","op":"div","args":["distanceCm",1250],"xy":[410,400]},
+    {"id":"remaining","op":"sub","args":[1,"attenuation"],"xy":[610,400]},
+    {"id":"reach","op":"sat","args":["remaining"],"xy":[810,400]},
+    {"id":"gain","op":"mul","args":["amplitude","reach"],"xy":[1010,90]},
+    {"id":"drift","op":"mul","args":["sideFraction",0.23],"xy":[410,570]},
+    {"id":"offset","op":"add","args":["azimuth","drift"],"xy":[610,570]},
+    {"id":"pan","op":"clamp","args":["offset",-1,1],"xy":[810,570]},
+    {"id":"brightness","op":"mix","args":["severity","slip",0.23],"xy":[610,750]}
+  ],
+  "outputs": {"gain":"gain", "pan":"pan", "brightness":"brightness"}
+}

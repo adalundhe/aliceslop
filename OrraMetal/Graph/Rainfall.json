@@ -1,0 +1,19 @@
+{
+  "name":"Rainfall", "domain":"audio", "version":1,
+  "about":"The listener samples falling rain or sleet separately from surface wetness. Cover filters the arrivals from outside. The deep collector receives no direct patter.",
+  "inputs":{"liquid":"float","ice":"float","shelter":"bool","below":"bool","basin":"float"},
+  "nodes":[
+    {"id":"rattle","op":"mul","args":[0.76,"ice"],"xy":[200,100]},
+    {"id":"rainRate","op":"add","args":["liquid","rattle"],"xy":[450,20]},
+    {"id":"outer","op":"sat","args":["rainRate"],"xy":[700,20]},
+    {"id":"rate","op":"select","args":["below",0,"outer"],"xy":[950,20]},
+    {"id":"power","op":"sqrt","args":["rate"],"xy":[1190,40]},
+    {"id":"roofGain","op":"select","args":["shelter",0.45,1],"xy":[770,240]},
+    {"id":"arrival","op":"mul","args":["power","roofGain"],"xy":[1450,95]},
+    {"id":"shell","op":"select","args":["shelter",0.16,0.75],"xy":[560,360]},
+    {"id":"hard","op":"mul","args":[0.25,"ice"],"xy":[560,490]},
+    {"id":"brightness","op":"add","args":["shell","hard"],"xy":[820,420]},
+    {"id":"wet","op":"mul","args":["basin","rate"],"xy":[1210,550]}
+  ],
+  "outputs":{"intensity":"arrival","density":"rate","edge":"brightness","splash":"wet"}
+}

@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "name": "SharedView",
+  "domain": "gameplay",
+  "uuid": "a2f2d1b2-159b-4ab2-826e-7035260db9db",
+  "about": "Find room for both people while preserving the player's manual view. A large overhead movement requires space above the head. A lower one needs open ground below the boots.",
+  "inputs": {
+    "visible": "float",
+    "rangeCm": "float",
+    "size": "float",
+    "top": "float",
+    "closing": "float",
+    "risk": "float",
+    "fixed": "bool"
+  },
+  "nodes": [
+    {
+      "id": "far",
+      "op": "smoothstep",
+      "args": [
+        455,
+        1120,
+        "rangeCm"
+      ]
+    },
+    {
+      "id": "near",
+      "op": "sub",
+      "args": [
+        1,
+        "far"
+      ]
+    },
+    {
+      "id": "interest",
+      "op": "smoothstep",
+      "args": [
+        0.25,
+        0.81,
+        "visible"
+      ]
+    },
+    {
+      "id": "view",
+      "op": "mul",
+      "args": [
+        "interest",
+        "near"
+      ]
+    },
+    {
+      "id": "unlocked",
+      "op": "max",
+      "args": [
+        "closing",
+        "risk"
+      ]
+    },
+    {
+      "id": "intent",
+      "op": "select",
+      "args": [
+        "fixed",
+        "near",
+        "unlocked"
+      ]
+    },
+    {
+      "id": "focus",
+      "op": "max",
+      "args": [
+        "view",
+        "intent"
+      ]
+    },
+    {
+      "id": "attention",
+      "op": "clamp",
+      "args": [
+        "focus",
+        0,
+        1
+      ]
+    },
+    {
+      "id": "high",
+      "op": "smoothstep",
+      "args": [
+        0.08,
+        0.93,
+        "top"
+      ]
+    },
+    {
+      "id": "above",
+      "op": "mul",
+      "args": [
+        "attention",
+        "high"
+      ]
+    },
+    {
+      "id": "extent",
+      "op": "max",
+      "args": [
+        "size",
+        "high"
+      ]
+    },
+    {
+      "id": "amount",
+      "op": "mix",
+      "args": [
+        0.54,
+        1,
+        "extent"
+      ]
+    },
+    {
+      "id": "spread",
+      "op": "mul",
+      "args": [
+        "attention",
+        "amount"
+      ]
+    }
+  ],
+  "outputs": {
+    "presence": "attention",
+    "height": "above",
+    "open": "spread"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version":1,
+  "name":"WeaveProfile",
+  "domain":"shader",
+  "about":"Warp ends and weft picks per centimetre, root-mean-square tangent slope and Rest chart span in centimetres. Silk has a fine rib on the plain ground. Raised cotton is selected by the standing lace attribute.",
+  "inputs":{"wool":"float","silk":"float","raised":"float"},
+  "nodes":[
+    {"id":"lawnEnds","op":"mix","args":[38.7,23.2,"raised"],"xy":[190,20]},
+    {"id":"lawnPicks","op":"mix","args":[18.2,13.5,"raised"],"xy":[190,170]},
+    {"id":"lawnSlope","op":"mix","args":[0.105,0.119,"raised"],"xy":[190,320]},
+    {"id":"otherEnds","op":"mix","args":["lawnEnds",56.9,"silk"],"xy":[410,20]},
+    {"id":"otherPicks","op":"mix","args":["lawnPicks",26.5,"silk"],"xy":[410,170]},
+    {"id":"otherSlope","op":"mix","args":["lawnSlope",0.091,"silk"],"xy":[410,320]},
+    {"id":"otherSpan","op":"mix","args":[15,31,"silk"],"xy":[410,470]},
+    {"id":"vertical","op":"mix","args":["otherEnds",32,"wool"],"xy":[630,20]},
+    {"id":"horizontal","op":"mix","args":["otherPicks",23,"wool"],"xy":[630,170]},
+    {"id":"tilt","op":"mix","args":["otherSlope",0.114,"wool"],"xy":[630,320]},
+    {"id":"widthCm","op":"mix","args":["otherSpan",28,"wool"],"xy":[630,470]}
+  ],
+  "outputs":{"endsPerCm":"vertical","picksPerCm":"horizontal","slopeRms":"tilt","spanCm":"widthCm"}
+}

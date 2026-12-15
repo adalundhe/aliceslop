@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "name": "ContactFinish",
+  "domain": "vfx",
+  "inputs": {
+    "groundColor": "float3",
+    "groundRough": "float",
+    "conductor": "float",
+    "wear": "float",
+    "compression": "float",
+    "powder": "float",
+    "powderColor": "float3",
+    "powderRough": "float"
+  },
+  "nodes": [
+    {
+      "id": "abraded",
+      "op": "sat",
+      "args": [
+        "wear"
+      ],
+      "xy": [
+        225,
+        76
+      ]
+    },
+    {
+      "id": "packed",
+      "op": "sat",
+      "args": [
+        "compression"
+      ],
+      "xy": [
+        225,
+        200
+      ]
+    },
+    {
+      "id": "coated",
+      "op": "sat",
+      "args": [
+        "powder"
+      ],
+      "xy": [
+        225,
+        328
+      ]
+    },
+    {
+      "id": "bareAlpha",
+      "op": "mul",
+      "args": [
+        "groundRough",
+        "groundRough"
+      ],
+      "xy": [
+        225,
+        468
+      ]
+    },
+    {
+      "id": "dustAlpha",
+      "op": "mul",
+      "args": [
+        "powderRough",
+        "powderRough"
+      ],
+      "xy": [
+        456,
+        584
+      ]
+    },
+    {
+      "id": "available",
+      "op": "sub",
+      "args": [
+        1,
+        "coated"
+      ],
+      "xy": [
+        456,
+        340
+      ]
+    },
+    {
+      "id": "transfer",
+      "op": "mul",
+      "args": [
+        "abraded",
+        0.17
+      ],
+      "xy": [
+        456,
+        70
+      ]
+    },
+    {
+      "id": "flatten",
+      "op": "mul",
+      "args": [
+        "packed",
+        0.38
+      ],
+      "xy": [
+        456,
+        204
+      ]
+    },
+    {
+      "id": "scuffed",
+      "op": "mix",
+      "args": [
+        "bareAlpha",
+        1,
+        "transfer"
+      ],
+      "xy": [
+        709,
+        95
+      ]
+    },
+    {
+      "id": "pressed",
+      "op": "mix",
+      "args": [
+        "scuffed",
+        0.12,
+        "flatten"
+      ],
+      "xy": [
+        948,
+        180
+      ]
+    },
+    {
+      "id": "combined",
+      "op": "mix",
+      "args": [
+        "pressed",
+        "dustAlpha",
+        "coated"
+      ],
+      "xy": [
+        1192,
+        247
+      ]
+    },
+    {
+      "id": "spread",
+      "op": "sqrt",
+      "args": [
+        "combined"
+      ],
+      "xy": [
+        1420,
+        275
+      ]
+    },
+    {
+      "id": "tint",
+      "op": "mix",
+      "args": [
+        "groundColor",
+        "powderColor",
+        "coated"
+      ],
+      "xy": [
+        947,
+        495
+      ]
+    },
+    {
+      "id": "transmitted",
+      "op": "mul",
+      "args": [
+        "conductor",
+        "available"
+      ],
+      "xy": [
+        707,
+        383
+      ]
+    }
+  ],
+  "outputs": {
+    "albedo": "tint",
+    "roughness": "spread",
+    "metallic": "transmitted"
+  }
+}

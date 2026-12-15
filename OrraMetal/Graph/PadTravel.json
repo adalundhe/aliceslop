@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "name": "PadTravel",
+  "domain": "animation",
+  "inputs": {
+    "edge": "float",
+    "across": "float",
+    "inner": "float",
+    "outer": "float",
+    "midSeal": "float",
+    "cornerSeal": "float",
+    "gapMm": "float",
+    "clearanceMm": "float",
+    "softMm": "float"
+  },
+  "nodes": [
+    {
+      "id": "w",
+      "op": "smoothstep",
+      "args": [
+        "inner",
+        "outer",
+        "across"
+      ],
+      "xy": [
+        220,
+        10
+      ]
+    },
+    {
+      "id": "threshold",
+      "op": "mix",
+      "args": [
+        "midSeal",
+        "cornerSeal",
+        "w"
+      ],
+      "xy": [
+        410,
+        10
+      ]
+    },
+    {
+      "id": "press",
+      "op": "smoothstep",
+      "args": [
+        0,
+        "threshold",
+        "edge"
+      ],
+      "xy": [
+        600,
+        10
+      ]
+    },
+    {
+      "id": "free",
+      "op": "sub",
+      "args": [
+        "gapMm",
+        "clearanceMm"
+      ],
+      "xy": [
+        220,
+        200
+      ]
+    },
+    {
+      "id": "q",
+      "op": "mul",
+      "args": [
+        "free",
+        "free"
+      ],
+      "xy": [
+        410,
+        200
+      ]
+    },
+    {
+      "id": "band",
+      "op": "mul",
+      "args": [
+        "softMm",
+        "softMm"
+      ],
+      "xy": [
+        600,
+        200
+      ]
+    },
+    {
+      "id": "sq",
+      "op": "add",
+      "args": [
+        "q",
+        "band"
+      ],
+      "xy": [
+        790,
+        200
+      ]
+    },
+    {
+      "id": "lengthMm",
+      "op": "sqrt",
+      "args": [
+        "sq"
+      ],
+      "xy": [
+        980,
+        200
+      ]
+    },
+    {
+      "id": "shift",
+      "op": "add",
+      "args": [
+        "free",
+        "lengthMm"
+      ],
+      "xy": [
+        1170,
+        200
+      ]
+    },
+    {
+      "id": "eased",
+      "op": "mul",
+      "args": [
+        "shift",
+        0.5
+      ],
+      "xy": [
+        220,
+        390
+      ]
+    },
+    {
+      "id": "loaded",
+      "op": "mix",
+      "args": [
+        "eased",
+        0,
+        "press"
+      ],
+      "xy": [
+        410,
+        390
+      ]
+    },
+    {
+      "id": "contactMm",
+      "op": "sub",
+      "args": [
+        "free",
+        "loaded"
+      ],
+      "xy": [
+        600,
+        390
+      ]
+    }
+  ],
+  "outputs": {
+    "movementMm": "contactMm"
+  }
+}

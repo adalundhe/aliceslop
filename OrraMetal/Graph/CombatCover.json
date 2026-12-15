@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "CombatCover",
+  "domain": "combat",
+  "inputs": {
+    "armor": "float",
+    "wear": "float",
+    "disabled": "bool",
+    "held": "bool",
+    "blockScale": "float",
+    "resistAt": "float"
+  },
+  "nodes": [
+    {"id":"intact","op":"sub","args":[1,"wear"],"xy":[240,70]},
+    {"id":"available","op":"mul","args":["armor","intact"],"xy":[460,70]},
+    {"id":"coverage","op":"select","args":["disabled",0,"available"],"xy":[680,100]},
+    {"id":"protects","op":"gt","args":["coverage",0],"xy":[900,240]},
+    {"id":"insulates","op":"ge","args":["coverage","resistAt"],"xy":[900,430]},
+    {"id":"uncovered","op":"sub","args":[1,"coverage"],"xy":[900,30]},
+    {"id":"braced","op":"and","args":["held","protects"],"xy":[1120,240]},
+    {"id":"discount","op":"select","args":["braced","blockScale",1],"xy":[1340,180]},
+    {"id":"remaining","op":"mul","args":["uncovered","discount"],"xy":[1560,30]},
+    {"id":"resisted","op":"or","args":["braced","insulates"],"xy":[1340,430]}
+  ],
+  "outputs": {
+    "blocked": "braced",
+    "scale": "remaining",
+    "suppress": "resisted"
+  }
+}

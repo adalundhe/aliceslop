@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "name": "LipFlow",
+  "uuid": "2a21030c-e9d1-42f0-a590-89a2b28ce2ef",
+  "domain": "physics",
+  "about": "A gravity-fed liquid thread either sheds a pendant drop or sustains a runnel. The transition uses the inner and outer Bond numbers of an equivalent smooth edge. Physical storage and capillary volume stay in the owner.",
+  "inputs": {
+    "weber": "float",
+    "bondProduct": "float",
+    "outerRatio": "float",
+    "carrying": "bool",
+    "recedeRatio": "float",
+    "dropEquivalents": "float"
+  },
+  "nodes": [
+    {
+      "id": "bond",
+      "op": "max",
+      "args": [
+        "bondProduct",
+        0
+      ],
+      "xy": [
+        150,
+        50
+      ]
+    },
+    {
+      "id": "rise",
+      "op": "mul",
+      "args": [
+        "bond",
+        0.372
+      ],
+      "xy": [
+        350,
+        50
+      ]
+    },
+    {
+      "id": "centre",
+      "op": "add",
+      "args": [
+        "rise",
+        1
+      ],
+      "xy": [
+        550,
+        12
+      ]
+    },
+    {
+      "id": "tail",
+      "op": "add",
+      "args": [
+        "rise",
+        2
+      ],
+      "xy": [
+        550,
+        130
+      ]
+    },
+    {
+      "id": "product",
+      "op": "mul",
+      "args": [
+        "rise",
+        "tail"
+      ],
+      "xy": [
+        750,
+        130
+      ]
+    },
+    {
+      "id": "root",
+      "op": "sqrt",
+      "args": [
+        "product"
+      ],
+      "xy": [
+        950,
+        130
+      ]
+    },
+    {
+      "id": "factor",
+      "op": "add",
+      "args": [
+        "centre",
+        "root"
+      ],
+      "xy": [
+        1150,
+        70
+      ]
+    },
+    {
+      "id": "denom",
+      "op": "mul",
+      "args": [
+        "factor",
+        "factor"
+      ],
+      "xy": [
+        1350,
+        70
+      ]
+    },
+    {
+      "id": "weight",
+      "op": "mul",
+      "args": [
+        "outerRatio",
+        4
+      ],
+      "xy": [
+        1150,
+        250
+      ]
+    },
+    {
+      "id": "limit",
+      "op": "div",
+      "args": [
+        "weight",
+        "denom"
+      ],
+      "xy": [
+        1550,
+        120
+      ]
+    },
+    {
+      "id": "hysteresis",
+      "op": "select",
+      "args": [
+        "carrying",
+        "recedeRatio",
+        1
+      ],
+      "xy": [
+        1350,
+        340
+      ]
+    },
+    {
+      "id": "gate",
+      "op": "mul",
+      "args": [
+        "limit",
+        "hysteresis"
+      ],
+      "xy": [
+        1760,
+        200
+      ]
+    },
+    {
+      "id": "continuous",
+      "op": "ge",
+      "args": [
+        "weber",
+        "gate"
+      ],
+      "xy": [
+        1970,
+        200
+      ]
+    },
+    {
+      "id": "pair",
+      "op": "gt",
+      "args": [
+        "dropEquivalents",
+        10
+      ],
+      "xy": [
+        200,
+        255
+      ]
+    },
+    {
+      "id": "triple",
+      "op": "gt",
+      "args": [
+        "dropEquivalents",
+        100
+      ],
+      "xy": [
+        200,
+        380
+      ]
+    }
+  ],
+  "outputs": {
+    "critical": "limit",
+    "runnel": "continuous",
+    "second": "pair",
+    "third": "triple"
+  },
+  "examples": [
+    {
+      "name": "Onset and retreat",
+      "values": {
+        "weber": 0,
+        "bondProduct": 0.228,
+        "outerRatio": 1.31875,
+        "carrying": false,
+        "recedeRatio": 0.8,
+        "dropEquivalents": 0
+      },
+      "keys": [
+        {
+          "frame": 25,
+          "port": "weber",
+          "value": 3.2
+        },
+        {
+          "frame": 26,
+          "port": "carrying",
+          "value": true
+        },
+        {
+          "frame": 45,
+          "port": "dropEquivalents",
+          "value": 135
+        },
+        {
+          "frame": 80,
+          "port": "weber",
+          "value": 1.55
+        },
+        {
+          "frame": 83,
+          "port": "carrying",
+          "value": false
+        },
+        {
+          "frame": 100,
+          "port": "dropEquivalents",
+          "value": 4
+        }
+      ]
+    }
+  ]
+}

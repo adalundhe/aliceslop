@@ -1,0 +1,24 @@
+{
+ "version":1,
+ "name":"ContactLine",
+ "domain":"shader",
+ "about":"Optical coverage on vertical wet stock. Heights and footprint are cm. Wick distances are authored appearance estimates for sawn oak and masonry. A coarse footprint conserves a narrow bright rim as it recedes.",
+ "inputs":{"aboveCm":"float","pitchCm":"float","grain":"float","wood":"bool"},
+ "nodes":[
+  {"id":"grainMask","op":"sat","args":["grain"],"xy":[216,24]},
+  {"id":"timber","op":"mix","args":[1.6,5.8,"grainMask"],"xy":[445,20]},
+  {"id":"masonry","op":"mix","args":[0.9,3.4,"grainMask"],"xy":[445,145]},
+  {"id":"rise","op":"select","args":["wood","timber","masonry"],"xy":[664,62]},
+  {"id":"footprint","op":"max","args":[0.015625,"pitchCm"],"xy":[214,310]},
+  {"id":"radius","op":"mul","args":[0.5,"footprint"],"xy":[445,320]},
+  {"id":"below","op":"neg","args":["radius"],"xy":[670,330]},
+  {"id":"toe","op":"add","args":["radius","rise"],"xy":[880,135]},
+  {"id":"dry","op":"smoothstep","args":["below","toe","aboveCm"],"xy":[1090,142]},
+  {"id":"skin","op":"mix","args":[0.21,0.72,"grainMask"],"xy":[475,478]},
+  {"id":"limit","op":"add","args":["radius","skin"],"xy":[876,465]},
+  {"id":"bare","op":"smoothstep","args":["below","limit","aboveCm"],"xy":[1100,452]},
+  {"id":"damp","op":"sub","args":[1,"dry"],"xy":[1305,134]},
+  {"id":"liquid","op":"sub","args":[1,"bare"],"xy":[1305,451]}
+ ],
+ "outputs":{"pore":"damp","coverage":"liquid"}
+}

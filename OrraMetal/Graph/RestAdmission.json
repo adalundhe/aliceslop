@@ -1,0 +1,18 @@
+{
+  "version": 1, "name": "RestAdmission", "domain": "combat",
+  "inputs": {
+    "supported": "bool", "moving": "bool", "engaged": "bool", "threat": "bool",
+    "changingGear": "bool", "evading": "bool", "recovering": "bool"
+  },
+  "nodes": [
+    {"id":"alert","op":"or","args":["engaged","threat"],"xy":[245,136]},
+    {"id":"busy","op":"or","args":["changingGear","evading"],"xy":[245,265]},
+    {"id":"unsteady","op":"or","args":["moving","recovering"],"xy":[245,395]},
+    {"id":"occupied","op":"or","args":["alert","busy"],"xy":[477,205]},
+    {"id":"settled","op":"not","args":["unsteady"],"xy":[477,395]},
+    {"id":"freeToRest","op":"not","args":["occupied"],"xy":[709,205]},
+    {"id":"planted","op":"and","args":["supported","settled"],"xy":[709,395]},
+    {"id":"admitted","op":"and","args":["freeToRest","planted"],"xy":[941,308]}
+  ],
+  "outputs":{"resting":"admitted"}
+}

@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "name": "GazeBlend",
+  "domain": "animation",
+  "uuid": "a4c1565a-cfa4-47ad-999a-aec240504832",
+  "about": "Nell follows a point of interest while keeping some motion from her resting gaze. Each lid contributes its own degree of closure.",
+  "inputs": {
+    "closure": "float",
+    "attention": "float",
+    "resting": "float",
+    "pursuit": "float"
+  },
+  "nodes": [
+    {
+      "id": "loss",
+      "op": "mul",
+      "args": [
+        "closure",
+        0.36
+      ],
+      "note": "A blink reduces visual tracking while head orientation continues."
+    },
+    {
+      "id": "available",
+      "op": "sub",
+      "args": [
+        1,
+        "loss"
+      ]
+    },
+    {
+      "id": "follow",
+      "op": "mul",
+      "args": [
+        "attention",
+        "available"
+      ]
+    },
+    {
+      "id": "residual",
+      "op": "sub",
+      "args": [
+        1,
+        "follow"
+      ],
+      "note": "Give the resting fixation the unused share of the gaze."
+    },
+    {
+      "id": "quiet",
+      "op": "mul",
+      "args": [
+        "residual",
+        "resting"
+      ]
+    },
+    {
+      "id": "speed",
+      "op": "mul",
+      "args": [
+        0.8,
+        "pursuit"
+      ]
+    },
+    {
+      "id": "gain",
+      "op": "mul",
+      "args": [
+        "speed",
+        "quiet"
+      ]
+    },
+    {
+      "id": "tracking",
+      "op": "sub",
+      "args": [
+        1,
+        "gain"
+      ]
+    }
+  ],
+  "outputs": {
+    "follow": "follow",
+    "quiet": "quiet",
+    "tracking": "tracking"
+  },
+  "examples": [
+    {
+      "name": "Shift of attention",
+      "values": {
+        "closure": 0,
+        "attention": 0.28,
+        "resting": 0.94,
+        "pursuit": 0.72
+      },
+      "keys": [
+        {
+          "frame": 18,
+          "port": "closure",
+          "value": 0.46
+        },
+        {
+          "frame": 21,
+          "port": "closure",
+          "value": 1
+        },
+        {
+          "frame": 23,
+          "port": "attention",
+          "value": 0.59
+        },
+        {
+          "frame": 25,
+          "port": "closure",
+          "value": 0.74
+        },
+        {
+          "frame": 28,
+          "port": "closure",
+          "value": 0.26
+        },
+        {
+          "frame": 32,
+          "port": "closure",
+          "value": 0
+        },
+        {
+          "frame": 34,
+          "port": "attention",
+          "value": 0.86
+        },
+        {
+          "frame": 42,
+          "port": "pursuit",
+          "value": 0.16
+        },
+        {
+          "frame": 70,
+          "port": "attention",
+          "value": 0.64
+        },
+        {
+          "frame": 78,
+          "port": "attention",
+          "value": 0.42
+        },
+        {
+          "frame": 92,
+          "port": "attention",
+          "value": 0.2
+        },
+        {
+          "frame": 103,
+          "port": "pursuit",
+          "value": 0.62
+        }
+      ]
+    }
+  ]
+}

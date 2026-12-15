@@ -1,0 +1,16 @@
+{
+ "name":"Mantle","version":1,"domain":"environment",
+ "inputs":{"flow":"float","whole":"float","wind":"float","buffet":"float","baffle":"float","startMps":"float","fullMps":"float","sagLimit":"float","fretting":"float"},
+ "nodes":[
+  {"id":"service","op":"mul","args":["flow","whole"],"xy":[270,36]},
+  {"id":"outside","op":"mul","args":["wind","baffle"],"xy":[270,242]},
+  {"id":"loading","op":"smoothstep","args":["startMps","fullMps","outside"],"xy":[500,231]},
+  {"id":"windLoad","op":"mul","args":["loading","buffet"],"xy":[760,231]},
+  {"id":"disturbance","op":"mul","args":["windLoad","fretting"],"xy":[990,231]},
+  {"id":"sag","op":"mul","args":["disturbance","sagLimit"],"xy":[1220,231]},
+  {"id":"fed","op":"sub","args":[1,"sag"],"xy":[1440,192]},
+  {"id":"combined","op":"mul","args":["service","fed"],"xy":[1670,41]},
+  {"id":"bounded","op":"sat","args":["combined"],"xy":[1900,41]}
+ ],
+ "outputs":{"gain":"bounded"}
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1, "name": "EvasionLoad", "domain": "combat",
+  "inputs": {
+    "form": "float", "formFloor": "float", "legs": "float", "legFloor": "float",
+    "core": "float", "coreFloor": "float", "arms": "float", "armFloor": "float",
+    "drive": "float", "roll": "bool"
+  },
+  "nodes": [
+    {"id":"balanced","op":"gt","args":["form","formFloor"],"xy":[255,22]},
+    {"id":"legSupport","op":"gt","args":["legs","legFloor"],"xy":[255,140]},
+    {"id":"trunk","op":"gt","args":["core","coreFloor"],"xy":[255,258]},
+    {"id":"armSupport","op":"gt","args":["arms","armFloor"],"xy":[255,376]},
+    {"id":"footOnly","op":"not","args":["roll"],"xy":[255,494]},
+    {"id":"available","op":"gt","args":["drive",0.55],"xy":[255,612]},
+    {"id":"baseReady","op":"and","args":["balanced","legSupport"],"xy":[487,75]},
+    {"id":"supported","op":"or","args":["armSupport","footOnly"],"xy":[487,406]},
+    {"id":"planted","op":"and","args":["baseReady","trunk"],"xy":[719,168]},
+    {"id":"engaged","op":"and","args":["supported","available"],"xy":[719,504]},
+    {"id":"accept","op":"and","args":["planted","engaged"],"xy":[951,324]}
+  ],
+  "outputs":{"admit":"accept"}
+}
