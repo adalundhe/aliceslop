@@ -1,0 +1,17 @@
+# World physics and particles
+
+## Integration contract for Combat, character and light
+
+The world owns the motion of free objects, static geometry, fracture, fluid motion and material transported away from a contact. Combat owns the interpretation of a hit, the action, the target chart, the resulting damage and state. Keep one injury and effort owner. Physics does not add a stamina or damage loop. The character controller retains its authored support and effort solve. Use the existing 120 Hz SimulationTick and FOrraSim::UpdateEffort exactly once. Rendering can occur between arbitrary ticks.
+
+An accepted impact publishes one immutable impact::Event on the existing impact::Events channel. Keep source, recipient, monotonically increasing serial, world contact in cm, unit normal pointing into the recipient, relative velocity in m/s, sub-tick fraction in [0,1], articulated site, response.transfer, response.sizeCm and response.debris. Preserve the existing Debris numeric order 0 through 10. Physics reads procession.enemyEvents() after the current exchange and rig.injuryEvents() after the recipient consumes the previous tick. A rejected, stale, receding or duplicate contact publishes nothing. Do not emit particles from Combat. A later pose correction, camera redraw, or audio pass cannot republish an event.
+
+The world consumes the current receiver(rig,rig.parryTarget()) and the active pose, after Procession::step and RegisterContact. Physics owns OrraMetal/Physics/, Physics.cpp, narrow world tick, residency, collision and submission edits in Runtime.mm, City, Cast, Glass.metal and Makefile. Combat should retain its own policy integration in the sources that produce the events. Coordinate edits using AliceSlop/Saved/UnrealJob.lock. Keep new engine dependencies visible to provenance. Lighting owns the optical coefficients and transport in [ParticleLight.metal](Lighting/ParticleLight.metal). See the [light interface](Lighting/ParticleInterface.md) for bindings.
+
+This is the standalone OrraMetal engine. The separate Unreal target has its own dependencies and is outside this binding.
+
+## Current services and evidence
+
+Read [the research and regression index](PhysicsResearch.md) for actual source links and measured failures. A completed step owns a consumable batch of [world arrivals](Physics/Environmental.hpp). Take it once at the owner barrier via World::deliver and dispatch the immutable input through the receiving entity's typed effect. A receipt marked appliedToRecipient has already been integrated. No listener can replay the same momentum. A missing chart, area or part is explicit. Surface effects from newly accepted external contacts can enter through World::lateEffects on the same publication. The [support study](Physics/SupportResearch.md) records the distinction between a root landing and an individual contact.
+
+Read the [atmosphere study](Physics/FieldResearch.md) for CPU and GPU sampling, local supply, shelter, previous rendered positions, actual readback and quality failures. Read-only compiled matter and outlet records are shared. Source instances and their histories live through placements. A moving parcel is stored in a bounded component pool. Static tiles, geometry, location markers and roof patches have no dynamic entity per sample. The independent [street film](Physics/StreetFilm.hpp) owns retained and mobile water on eligible paving. An authoritative dry receiver stays dry under the renderer even while weather falls above the roof.

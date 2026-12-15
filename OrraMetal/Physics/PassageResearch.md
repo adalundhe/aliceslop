@@ -1,0 +1,22 @@
+# What does a continuous contact report mean?
+
+December 15, 2026. This audit covers permission, overlap and ownership. Its first consumer is the moving displacement probe in a fluid reach. The mechanical response and the permission to observe the response have separate owners.
+
+## Reference logic
+
+The reference is [Jolt at 7eeabd2](https://github.com/jrouwe/JoltPhysics/tree/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949). In [ContactListener.h](https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Physics/Collision/ContactListener.h#L72-L148) the same part pair can be observed during detection and again during linear casting. Contact removal carries identifiers, and going to sleep matters. Counting every callback as a new impact would charge the same event twice. [PhysicsSystem.cpp](https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Physics/PhysicsSystem.cpp#L1100-L1125) chooses zero speculative distance for a sensor pair, then [excludes sensors from the linear cast setup](https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Physics/PhysicsSystem.cpp#L1651-L1668) and [the candidate search](https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Physics/PhysicsSystem.cpp#L1986-L1995). A boundary that can be traversed completely between two positions needs an interval query. The [Box2D sensor documentation](https://box2d.org/documentation/md_simulation.html) also discusses discrete detection, fast movers and the role of casts.
+
+## Local implementation
+
+- [Pair and directed query policy](CollisionFilter.hpp) has two independent operations. A mechanical response requires both parties to accept. A query tests its chosen mask and exclusion. This extends through animated support, moving material, wake requests and physical contact. [Filter research](FilterResearch.md) traces eligibility and changes during a solve.
+- [Water](PassageWater.hpp) consumes the existing volume solve once. Continuity requires a matching point identity, part, owner, radius and previous displacing sample. Rebinding and first placement establish occupancy without fictitious travel from an origin.
+- [Set](PassageSet.hpp) reduces a bounded collection of signed witnesses. A dry-to-dry traversal has a positive interior interval. An isolated tangency does not. An ordinary occupied interval can persist without a stream of per-step messages. [The typed observer](PassageObserver.hpp) addresses the registered owner. Counts, failure, cut, interruption and retirement are distinct outcomes. An incomplete physical batch cannot certify a dry exit.
+- The 32 entries tested are concurrent logical memberships on this path. The density and motion of individual water drops are independent. This is an opt-in provider backed by the driven fluid probes. General sensors for arbitrary nonconvex, moving volumes with several disjoint visits in one interval still need new witnesses.
+
+## Counterexamples and reproduction
+
+The supplied [passage cases](../tests/PassageTest.cpp) move a probe through a reach between dry endpoints. A check of only its final location missed it. In both directions the interval begins at 0.200000003 and ends at 0.800000012. The solver reports a mean covered share of 0.84375 on the tested path. Its volume response agrees with the observer disabled. The cases also interrupt a crossing, change identity, fill and retire a complete ledger, reject contradictory input and reset a world whose owner survives.
+
+[Mechanical filter cases](../tests/FilterTest.cpp) deliberately put query-only geometry in front of a solid support. Hidden object 7 is excluded, visible 11 is queryable and the first mechanical contact is 9. Removing load-bearing support lets a sleeping stack fall. Editing a passive surface leaves it undisturbed. The same permissions are checked on the driven and regular world paths.
+
+The December 15 integration run is recorded in `Saved/OrraMetal/Physics/Transit03.log`. FilterTest, PassageTest, DriveTest and PhysicsTest ran together against the proposed translation units before publication. Rebuild through the shared project launcher for new revisions. The earlier asset and state captures are historical controls. The results above show contact policy and event identity. They make no comparison of two complete engines or their frame times.

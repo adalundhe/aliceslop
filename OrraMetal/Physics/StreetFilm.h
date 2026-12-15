@@ -1,0 +1,226 @@
+#pragma once
+#ifdef __METAL_VERSION__
+namespace street_film {
+using Position = float3;
+using Pair = float2;
+using Record = float4;
+#else
+#include "Scene.hpp"
+#include <algorithm>
+#include <bit>
+#include <cmath>
+namespace orra::physics::street_film {
+using Position = V3;
+using Pair = V2;
+using Record = V4;
+using std::abs;
+using std::floor;
+using std::max;
+using std::min;
+#endif
+inline constexpr int width() {
+	return 156;
+}
+inline constexpr float spacingCm() {
+	return 50.f;
+}
+inline constexpr float contactToleranceCm() {
+	return 3.f;
+}
+struct Address {
+	int x, y;
+	Pair offset;
+};
+// Subtract the signed grid origin before dividing. Adding half the
+// page in centimetres first can round a slightly negative coordinate
+// onto the positive side of a wall or receiver edge.
+inline Address cellAddress( Record header, Position p ) {
+	constexpr int halfSide = width() / 2;
+	constexpr float halfCm = spacingCm() * halfSide;
+	const Pair relative = p.xy - ( header.xy + Pair{ halfCm, halfCm } );
+	if ( !( abs( header.w ) > 0 && abs( p.z - header.z ) <= contactToleranceCm() && relative.x >= -halfCm &&
+			relative.x < halfCm && relative.y >= -halfCm && relative.y < halfCm ) )
+		return { -1, -1, {} };
+	const Pair cell = relative / spacingCm();
+	const int x = int( floor( cell.x ) ), y = int( floor( cell.y ) );
+	return { x + halfSide, y + halfSide,
+			 ( relative - spacingCm() * Pair{ float( x ) + .5f, float( y ) + .5f } ) / spacingCm() };
+}
+struct Sample {
+	bool valid;
+	float depthCm, retainedMm, wetness;
+	Pair velocityMps;
+	// Optical lower bound on already retained water outside the pore store.
+	// Neither field is an additional source of mobile mass.
+	float exposedFraction, exposedMm;
+};
+inline Pair velocity( Record q ) {
+	return q.x > 0 ? Pair{ q.z, q.w } : Pair{};
+}
+inline float boundStore( Record q, float baseMm ) {
+	return q.x > 0 ? baseMm : ( q.x == 0 && q.y > 0 ? q.z : 0.f );
+}
+// Mark each obstructed east/north face on its lower-addressed owner.
+// All values in the legal inventory range stay finite normal floats.
+// A positive lane remains ordinary retained mm on unobstructed paving.
+// A marked lane keeps 29 bits for the [2^-55,100] mm range. The single
+// code at its floor denotes zero. Physical inventory stays in the owner.
+struct Retention {
+	float mm;
+	unsigned blocked;
+};
+#ifndef __METAL_VERSION__
+inline float markFaces( float mm, unsigned mask ) {
+	if ( !mask )
+		return mm;
+	const unsigned floorBits = 72u << 23;
+	const unsigned payload = max( std::bit_cast<unsigned>( mm ), floorBits ) - floorBits;
+	return std::bit_cast<float>( 0x80000000u | ( mask << 29 ) | payload );
+}
+#endif
+inline Retention retention( float lane ) {
+	if ( lane >= 0 )
+		return { lane, 0 };
+#ifdef __METAL_VERSION__
+	const unsigned bits = as_type<unsigned>( lane );
+#else
+	const unsigned bits = std::bit_cast<unsigned>( lane );
+#endif
+	const unsigned payload = bits & 0x1fffffffu;
+	const unsigned nativeBits = payload ? payload + ( 72u << 23 ) : 0u;
+#ifdef __METAL_VERSION__
+	const float mm = as_type<float>( nativeBits );
+#else
+	const float mm = std::bit_cast<float>( nativeBits );
+#endif
+	return { mm, ( bits >> 29 ) & 3u };
+}
+
+// One quadrant of the dual grid. Bits denote open near X, near Y,
+// far X and far Y faces. Use the same construction independently on
+// free and held water. A zero store cannot lend area to another cell.
+inline float faceWater( float c, float a, float b, float z, unsigned edges, float sx, float sy ) {
+	if ( c <= 0 )
+		return 0.f;
+	const bool x = a > 0 && ( edges & 1u ), y = b > 0 && ( edges & 2u );
+	if ( !x && !y )
+		return c;
+	const bool acrossX = z > 0 && ( edges & 4u ), acrossY = z > 0 && ( edges & 8u );
+	if ( x && y && acrossX && acrossY ) {
+		const float top = c + ( a - c ) * sx;
+		const float bottom = b + ( z - b ) * sx;
+		return top + ( bottom - top ) * sy;
+	}
+	// Isolated strips interpolate only along their open face.
+	if ( !y && !acrossY )
+		return c + ( a - c ) * sx;
+	if ( !x && !acrossX )
+		return c + ( b - c ) * sy;
+
+	// The remaining neighbourhoods are elbows and wall ends.
+	// Parameterize from the centre (0) to the cell edge (1).
+	const float u = 2.f * sx, v = 2.f * sy;
+	const float uu = u * u, vv = v * v;
+	const float p = uu * uu * u, q = vv * vv * v;
+	const float horizontal = sx * ( 1.f - q ), vertical = sy * ( 1.f - p );
+	if ( !x || !y ) {
+		// Leaf of a bend. At the shared corner it takes the common
+		// elbow's value. Use positive weights even at a sharp gradient.
+		const float w = ( x ? horizontal : vertical ) + p * q;
+		return ( 1.f - w ) * c + w * ( x ? a : b );
+	}
+
+	// Elbow. The two shapes have matching open-face limits. The
+	// extra term integrates to 1/36, just like p*q at the leaf.
+	constexpr float balance = 14.f / 15.f;
+	float h = horizontal * ( 1.f + balance * v * ( 1.f - u ) );
+	float k = vertical * ( 1.f + balance * u * ( 1.f - v ) );
+	// Two elbows sharing a face at the end of a divider. The
+	// central pair uses identical weights. The single point at
+	// the wall tip resolves to the midpoint of the open pair.
+	if ( acrossX || acrossY ) {
+		const float gap = 1.f - p * q;
+		if ( acrossY )
+			h = gap > 0 ? horizontal / gap : .5f;
+		else
+			k = gap > 0 ? vertical / gap : .5f;
+	}
+	return ( 1.f - h - k ) * c + h * a + k * b;
+}
+
+// The last header lane is zero for no page, positive for a legacy page,
+// negative for a page with base capacity in the final word. Its magnitude
+// is reciprocal saturation in inverse mm. The first three lanes are the
+// low XY corner and street Z. Cells keep their existing addresses.
+// (mobile cm, marked retained mm, vx, vy) for mobile water. Below the
+// mobile threshold the final pair carries (exposed mm, zero). Negative
+// depth marks unsupported ground. No world-space modulo or atlas wrap.
+inline Sample readFilm(
+#ifdef __METAL_VERSION__
+	const device Record* cells,
+#else
+	const Record* cells,
+#endif
+	Record header, Position p ) {
+	constexpr int side = width();
+	const auto at = cellAddress( header, p );
+	if ( at.x < 0 )
+		return {};
+	const int x = at.x, y = at.y;
+	auto c = cells[x + side * y];
+	if ( c.x < 0 )
+		return {};
+	const Retention centre = retention( c.y );
+	c.y = centre.mm;
+	if ( c.x == 0 && c.y == 0 )
+		return { true, 0, 0, 0, {}, 0, 0 };
+	// The lower-addressed cell owns a shared face, also on negative pages.
+	const Pair d = at.offset;
+	const int u = d.x >= 0 ? min( x + 1, side - 1 ) : max( x - 1, 0 );
+	const int v = d.y >= 0 ? min( y + 1, side - 1 ) : max( y - 1, 0 );
+	Record a = cells[u + side * y], b = cells[x + side * v], z = cells[u + side * v];
+	unsigned edges = 15u;
+	if ( centre.blocked || a.y < 0 || b.y < 0 || z.y < 0 ) {
+		const Retention ra = retention( a.y ), rb = retention( b.y ), rz = retention( z.y );
+		a.y = ra.mm;
+		b.y = rb.mm;
+		z.y = rz.mm;
+		const unsigned nearX = x < u ? centre.blocked : ra.blocked;
+		const unsigned nearY = y < v ? centre.blocked : rb.blocked;
+		const unsigned farX = x < u ? rb.blocked : rz.blocked;
+		const unsigned farY = y < v ? ra.blocked : rz.blocked;
+		if ( x != u )
+			edges &= ~( ( nearX & 1u ) | ( ( farX & 1u ) << 2 ) );
+		if ( y != v )
+			edges &= ~( ( nearY & 2u ) | ( ( farY & 2u ) << 2 ) );
+	}
+	const float sx = min( .5f, abs( d.x ) ), sy = min( .5f, abs( d.y ) );
+	const float liquid = faceWater( c.x, a.x, b.x, z.x, edges, sx, sy );
+	const float held =
+		faceWater( c.y, a.x < 0 ? 0.f : a.y, b.x < 0 ? 0.f : b.y, z.x < 0 ? 0.f : z.y, edges, sx, sy );
+	const float wet = min( 1.f, ( liquid * 10.f + held ) * abs( header.w ) );
+	float exposed = 0.f, fraction = 0.f;
+	if ( header.w < 0 ) {
+		const float baseMm = cells[side * side].x;
+		const float here = boundStore( c, baseMm );
+		if ( here > 0 && baseMm > 0 ) {
+			// Reserve pores per solved cell before filtering. A pore-only
+			// centre cannot borrow an exposed sheet from the next cell.
+			const float visible = faceWater( here, boundStore( a, baseMm ), boundStore( b, baseMm ),
+											 boundStore( z, baseMm ), edges, sx, sy );
+			exposed = min( min( held, baseMm ), max( 0.f, visible ) );
+			fraction = exposed / baseMm;
+		}
+	}
+	// The centre owns momentum. A contact must never see a blended
+	// velocity from a different cell across a wall or a dry sill.
+	return { true, liquid, held, wet, liquid > 0 ? velocity( c ) : Pair{}, fraction, exposed };
+}
+#ifdef __METAL_VERSION__
+inline Sample sample( const device float4* film, float3 p ) {
+#else
+inline Sample sample( const V4* film, V3 p ) {
+#endif
+	return readFilm( film + 1, film[0], p );
+}
+} // namespace street_film
