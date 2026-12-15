@@ -1,0 +1,36 @@
+#pragma once
+#ifndef __METAL_VERSION__
+#include "Temple.h"
+namespace orra {
+#endif
+
+// Physical guide motion in head space, followed by nearby contact. The
+// optical volume uses the same operation at a weighted material centroid.
+// A pressure-free support row still inherits its own strand's motion.
+struct FibreSite {
+	TempleVec p, tangent;
+};
+#ifndef __METAL_VERSION__
+inline FibreSite poseFibre( unsigned mode, unsigned bank, float arc, bool brow, ContactShape shape,
+							FibreSite rest, unsigned key, const StrandFrame* guide, const TemplePose& loose,
+							const CrownPair& support )
+#else
+inline FibreSite poseFibre( unsigned mode, unsigned bank, float arc, bool brow, ContactShape shape,
+							FibreSite rest, unsigned key, const device StrandFrame* guide,
+							constant TemplePose& loose, constant CrownPair& support )
+#endif
+{
+	FibreSite live = rest;
+	live.p = followGuide( guide, key, rest.p, live.tangent );
+	if ( mode == RibbonFree ) {
+		rest.p = templePoint( loose, support, bank, arc, rest.p, rest.tangent, brow, shape, key != 0, live.p,
+							  live.tangent );
+		return rest;
+	}
+	if ( mode == RibbonSupport )
+		live.p = crownPoint( loose, support, arc, live.p, live.tangent, shape );
+	return live;
+}
+#ifndef __METAL_VERSION__
+} // namespace orra
+#endif

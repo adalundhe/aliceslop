@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "CombatEvasion",
+  "fields": {
+    "roll": "bool",
+    "duration": "uint",
+    "form": "float",
+    "legFloor": "float",
+    "coreFloor": "float",
+    "armFloor": "float"
+  },
+  "resources": [
+    {
+      "id": "ShortStep",
+      "uuid": "5ef21d0f-35b3-479a-a79e-8d4ff90ae16e",
+      "values": {
+        "roll": false, "duration": 69, "form": 0.28, "legFloor": 0.28, "coreFloor": 0.24, "armFloor": 0
+      }
+    },
+    {
+      "id": "ShoulderRoll",
+      "uuid": "07320205-3bf9-4768-9826-c689cc388dae",
+      "values": {
+        "roll": true, "duration": 112, "form": 0.32, "legFloor": 0.34, "coreFloor": 0.35, "armFloor": 0.3
+      }
+    }
+  ]
+}

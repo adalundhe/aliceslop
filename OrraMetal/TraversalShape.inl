@@ -1,0 +1,410 @@
+// Included in Traversal. Target data is evaluated once per fixed tick.
+// Angles are pitch/yaw/roll in degrees. Shift is pelvis translation in
+// actor centimetres. Each load is an animation demand, not measured N.
+static V3 blend( V3 a, V3 b, float t ) {
+	return a + ( b - a ) * t;
+}
+static Shape mix( const Shape& a, const Shape& b, float t ) {
+	Shape r;
+	r.shift = blend( a.shift, b.shift, t );
+	r.seat = blend( a.seat, b.seat, t );
+	r.spine = blend( a.spine, b.spine, t );
+	r.chest = blend( a.chest, b.chest, t );
+	r.gaze = blend( a.gaze, b.gaze, t );
+	r.weight = std::lerp( a.weight, b.weight, t );
+	r.pole = std::lerp( a.pole, b.pole, t );
+	r.bank = std::lerp( a.bank, b.bank, t );
+	for ( int i = 0; i < 2; ++i ) {
+		auto link = [&]( const Limb& p, const Limb& q ) {
+			V3 point = p.weight <= 0 ? q.at : q.weight <= 0 ? p.at : blend( p.at, q.at, t );
+			return Limb{ point, std::lerp( p.weight, q.weight, t ), std::lerp( p.load, q.load, t ) };
+		};
+		r.hand[i] = link( a.hand[i], b.hand[i] );
+		r.foot[i] = link( a.foot[i], b.foot[i] );
+		r.curl[i] = std::lerp( a.curl[i], b.curl[i], t );
+		r.toe[i] = std::lerp( a.toe[i], b.toe[i], t );
+	}
+	return r;
+}
+Shape vaultShape( float u, const Motion& m ) const {
+	Shape p;
+	const float x = site.along( position ) - site.depth * .5f;
+	const float freeSide = use == 3 ? 0.f : use == 1 ? 1.f : -1.f;
+	const float through = hold( x, -125, -35, 30, 105 ) * ramp( u, 0, .34f );
+	const float press = hold( x, -108, -42, 0, 52 ) * ramp( u, .01f, .27f );
+	const float gather = hold( u, 0, .145f, .15f, .36f );
+	const float release = ramp( u, .72f, 1.f );
+	p.weight = ramp( u, 0, .18f );
+	p.bank = freeSide * through;
+	p.shift = { -( 6.f + 10.f * ramp( site.along( start ), -66, -27 ) ) * gather - 12.f * through, 4.f * p.bank,
+				-12.f * gather - 16.f * through - ( 14.f + 3.f * sat( speedIn / 440.f ) ) * press -
+					4 * release };
+	// Keep the palm and pelvis in the cap frame through the press.
+	// Fade height compensation before returning to the landing floor.
+	const float height = site.origin.z - site.baseZ;
+	const float compression = hold( x, -91, -48, -33, -6 ) * ramp( u, 0, .26f );
+	const float support = hold( x, -140, -62, 53, 126 ) * hold( u, 0, .27f, .74f, 1 );
+	p.shift.z += ( height - m.vaultReferenceHeightCm ) * support - m.vaultYieldCm * compression;
+	if ( use != 3 )
+		p.shift.z += m.vaultYieldCm * hold( x, -22, -7, 44, 96 ) * ramp( u, .1f, .29f );
+	else
+		p.shift.z += 22.f * hold( x, -24.f, 7.f, 43.f, 104.f );
+	if ( takeoffFoot ) {
+		const float launch = hold( u, .015f, .14f, .16f, .32f );
+		p.shift.z += ( 12.f * launch - 2.f * hold( u, 0, .06f, .08f, .14f ) );
+		p.shift.x += 6.f * hold( u, 0, .19f, .24f, .43f );
+	}
+	p.seat = { 11 * through - 7 * gather, -19 * p.bank, 18 * p.bank };
+	p.spine = { -17 * through - 6 * gather, 8 * p.bank, -8 * p.bank };
+	p.chest = { -19.f - 56 * press - 8 * through, 15 * p.bank, -15 * p.bank };
+	p.gaze = { -8 - 13 * press - 7 * release, 9 * p.bank, -7 * p.bank };
+	p.pole = std::max( through, hold( u, 0, .115f, .14f, .34f ) );
+	const float clear =
+		std::min( 113 + 27 * sat( speedIn / 500.f ), site.along( finish ) - site.depth * .5f - 4.f );
+	const float follow =
+		position.z - site.baseZ + std::max( 0.f, p.shift.z ) + 4.f * hold( u, .45f, .61f, .82f, .96f );
+	for ( int i = 0; i < 2; ++i ) {
+		const float s = sideOf( i );
+		const bool planted = use & ( 1u << i );
+		const float lead = freeSide == 0 ? s : s * freeSide;
+		if ( planted ) {
+			// Load while the shoulder is still approaching the palm,
+			// peel off before the fitting passes over the leading edge.
+			const float reach = hold( x, -136, -46, -10, 80 ) * ramp( u, 0.f, .24f );
+			p.hand[i] = { site.point( ( takeoffFoot ? m.vaultRunningPalmFraction * site.depth
+													: std::min( .715f * site.depth, site.depth * .5f + 6.5f ) ),
+									  across + s * ( use == 3 ? m.vaultPairOffsetCm : m.vaultSoloOffsetCm ),
+									  7.f * ramp( x, -21.f, -5.f ) + 11.f * ramp( x, -18.f, 19.f ) ),
+						  reach, hold( x, -42.f, -36.f, -29.f, -21.f ) * ramp( u, .24f, .29f ) * .93f };
+			p.curl[i] = .09f * press;
+		} else {
+			p.hand[i] = { position + simd_make_float3( site.forward * ( 33 - 61 * u ) +
+														   site.right() * ( s * ( 28 + 31 * through ) ),
+													   105 + 17 * through + .71f * p.shift.z ),
+						  hold( u, 0, .25f, .55f, .94f ), 0 };
+		}
+		// The legs clear the same full width as the cap. Tuck before
+		// crossing, then let the receiving boot overtake its partner.
+		const float tuck = hold( x + 4 * lead, -158, -48, use == 3 ? 58 : 46, clear ) *
+						   ramp( u, .003f, use == 3 ? .40f : .325f );
+		const float y = s * ( 10 + 4 * tuck ) + 30 * freeSide * tuck;
+		const float stride =
+			use == 3 ? 15.f * lead * ( 1 - tuck ) - ( 39.f - 10.f * ramp( x, -18.f, 13.f ) ) * tuck -
+						   23.f * hold( u, .03f, .15f, .24f, .45f )
+					 : 17.f * lead * ( 1 - through ) - 24.f * tuck - 13.f * hold( u, .04f, .18f, .195f, .39f );
+		// Drawing the heels back before the hips roll prevents a knee
+		// crossing. Continue down with the pelvis after clearing the cap
+		// so the boot cannot force the knee straight during flight.
+		const float toeLift = ( height + ( use == 3 ? 14 : 17 ) + 2 * lead ) * tuck;
+		const float rise = 10.f + std::lerp( toeLift, std::hypot( toeLift, follow ), ramp( u, .55f, .69f ) );
+		const float fold =
+			use == 3 ? 0 : m.vaultHeelDrawCm * ( lead > 0 ? 1.f : .5f ) * hold( u, 0, .157f, .19f, .39f );
+		const float toeX = site.along( position ) + stride - fold;
+		const float safe = std::lerp( std::min( toeX, -29.f ), toeX,
+									  std::max( ramp( tuck, .80f, .98f ), ramp( u, .43f, .60f ) ) );
+		p.foot[i] = { base( safe, across + y ) + V3{ 0, 0, rise },
+					  ramp( u, 0, .16f + .036f * sat( speedIn / 500.f ) ), 0 };
+		if ( pushes( i ) ) {
+			p.foot[i] = { blend( anchor, p.foot[i].at, peel() ), 1, u <= supportEnd ? 1.f : 0.f };
+			const float t = sat( ( u - supportEnd ) / ( .375f - supportEnd ) );
+			const float top = site.origin.z + 10.f + ( use == 3 ? 14 : 17 ) + 2 * lead;
+			p.foot[i].at.z = std::lerp( std::lerp( anchor.z, top, t * t * ( 3 - 2 * t ) ), p.foot[i].at.z,
+										ramp( u, .31f, .465f ) );
+		}
+		p.toe[i] = ( -24 + 5 * lead ) * tuck;
+	}
+	return p;
+}
+
+Shape hanging( float y, const Motion& m ) const {
+	Shape p;
+	p.weight = p.pole = 1;
+	p.shift = { -2, 0, -1.4f };
+	p.seat = { 7, 5, 3 };
+	p.spine = { -4, -3, -3 };
+	p.chest = { -6, -4, -2 };
+	p.gaze = { 18, -5, 1 };
+	for ( int i = 0; i < 2; ++i ) {
+		const float s = sideOf( i );
+		p.hand[i] = { site.point( 3, y + m.lipHandOffsetCm * s ), 1, .69f - .07f * s };
+		p.foot[i] = { site.point( -site.brace.projection - 13.72f, y + m.lipBootOffsetCm * s,
+								  18.f - site.brace.level( i ) ),
+					  1, .33f + .09f * s };
+		p.curl[i] = .43f;
+		p.toe[i] = -34.f;
+	}
+	return p;
+}
+
+Shape capture( float u, const Motion& m ) const {
+	Shape p = hanging( across, m );
+	const bool falling = depth == 0;
+	const float wind = falling ? 0 : hold( u, 0, .2f, .23f, .45f );
+	const float brake = hold( u, .5f, .82f, .83f, 1.f );
+	p.weight = ramp( u, 0, .27f );
+	p.shift += V3{ -6 * wind - 3 * brake, 2 * wind, -14 * wind - 5 * brake };
+	p.chest += V3{ -17 * wind + 8 * bell( u ) - 12 * brake, 7 * wind, 4 * brake };
+	p.gaze.x += 5 * ramp( u, 0, .2f ) * ( 1 - ramp( u, .48f, 1 ) );
+	for ( int i = 0; i < 2; ++i ) {
+		const float delay = .035f * i;
+		p.hand[i].weight = ramp( u, falling ? 0 : .12f, ( falling ? .46f : .54f ) + delay );
+		p.hand[i].load *= ramp( u, .59f + delay, .72f + delay );
+		p.foot[i].weight = ramp( u, ( falling ? .06f : .22f ) + delay, .51f + delay );
+		p.foot[i].load *= ramp( u, .72f + delay, .88f + delay );
+		p.curl[i] *= ramp( u, .46f + delay, .72f + delay );
+	}
+	return p;
+}
+Shape crossing( float u, const Motion& m ) const {
+	Shape p = hanging( across, m );
+	const float way = float( stepDir ), push = std::sin( 2.f * float( M_PI ) * u ) * bell( u );
+	p.shift.y -= 3.3f * way * push;
+	p.seat.y -= 9 * way * push;
+	p.chest.y += 14 * way * push;
+	p.chest.z -= 8 * way * push;
+	p.gaze.y += 21 * way * hold( u, 0, .23f, .65f, 1 );
+	for ( int i = 0; i < 2; ++i ) {
+		bool near = sideOf( i ) == way;
+		float h = near ? ramp( u, .05f, .39f ) : ramp( u, .55f, .92f );
+		float f = near ? ramp( u, .29f, .5f ) : ramp( u, .72f, .98f );
+		p.hand[i].at += simd_make_float3( site.right() * ( ( sideGoal - across ) * h ), 6.f * bell( h ) );
+		p.hand[i].load *=
+			1.f - ( near ? hold( u, .01f, .05f, .39f, .46f ) : hold( u, .48f, .55f, .92f, .99f ) );
+		p.foot[i].at +=
+			simd_make_float3( site.right() * ( ( sideGoal - across ) * f ) - site.forward * ( 7.f * bell( f ) ),
+							  3.2f * bell( f ) );
+		p.foot[i].load *= 1 - sat( bell( f ) * 11 );
+		p.curl[i] *= 1.f - .88f * bell( h );
+	}
+	return p;
+}
+Shape rungPose( int k, const Motion& m ) const {
+	Shape p;
+	const int n = lastRung() + 3;
+	const float high = k % 2 ? 1 : -1;
+	p.weight = p.pole = 1;
+	p.shift = { -2.5f, -high * 2.5f, -40 };
+	p.seat = { -4, 7 * high, 3 * high };
+	p.spine = { -4, -5 * high, 0 };
+	p.chest = { -9, -8 * high, -4 * high };
+	p.gaze = { 15, -6 * high, -2 * high };
+	for ( int i = 0; i < 2; ++i ) {
+		const float s = sideOf( i );
+		const int arm = std::min( n, k + ( s == high ? 3 : 2 ) );
+		const int boot = std::max( 0, k - int( s == high ) );
+		p.hand[i] = { base( 0, s * m.ladderHandOffsetCm ) + V3{ 0, 0, arm * site.rung }, 1,
+					  .48f + .11f * s * high };
+		p.foot[i] = { base( -9.2f, s * m.ladderBootOffsetCm ) +
+						  V3{ 0, 0, boot * site.rung + ( boot ? 9.79f : 9.9f ) },
+					  1, .62f - .16f * s * high };
+		p.curl[i] = .72f;
+	}
+	return p;
+}
+Shape climbing( float u, const Motion& m ) const {
+	const int from = rung, to = from + stepDir;
+	auto a = rungPose( from, m ), b = rungPose( to, m );
+	Shape p = mix( a, b, ramp( u, .1f, .94f ) );
+	p.gaze.x -= ( stepDir < 0 ? 34.f : 4.f ) * hold( u, 0, .25f, .72f, 1.f );
+	for ( int i = 0; i < 2; ++i ) {
+		// One limb moves at a time. Downward travel inverts the
+		// reach and step order, not the upward orientation of the head.
+		for ( bool arm : { true, false } ) {
+			const auto& x = arm ? a.hand[i] : a.foot[i];
+			const auto& y = arm ? b.hand[i] : b.foot[i];
+			if ( simd_all( x.at == y.at ) )
+				continue;
+			auto& limb = arm ? p.hand[i] : p.foot[i];
+			const bool early = arm == ( stepDir > 0 );
+			const float startAt = early ? m.ladderFirstStart : m.ladderSecondStart;
+			const float stopAt = early ? m.ladderFirstEnd : m.ladderSecondEnd;
+			const float tick = sat( ( u - startAt ) / ( stopAt - startAt ) );
+			limb.load *= 1 - hold( u, startAt - .04f, startAt, stopAt, stopAt + .04f );
+			if ( arm ) {
+				const float v = ramp( tick, 0, 1 );
+				limb.at = blend( x.at, y.at, v ) - simd_make_float3( site.forward * ( 5.6f * bell( v ) ), 0 );
+				p.curl[i] *= 1 - .94f * bell( v );
+			} else {
+				// Lift off the iron before withdrawing, clear the front of
+				// intervening rungs, then settle onto the new forefoot.
+				const float v = ramp( tick, .15f, .85f );
+				const float withdraw = hold( tick, 0, .29f, .71f, 1 );
+				const float raise = hold( tick, 0, .20f, .80f, 1 );
+				limb.at = blend( x.at, y.at, v ) +
+						  simd_make_float3( -site.forward * ( 20.f * withdraw ), 4.2f * raise );
+				p.toe[i] = 3.f * raise - 9.f * bell( v );
+			}
+		}
+	}
+	return p;
+}
+Shape crest( float t, bool onLadder, const Motion& m ) const {
+	const bool down = phase == Phase::Lower || phase == Phase::Board;
+	const V3 last = down ? start : finish;
+	Shape p = onLadder ? rungPose( lastRung(), m ) : hanging( across, m );
+	const float push = hold( t, 0, .34f, .41f, .68f );
+	const float knee = hold( t, .26f, .6f, .72f, .97f );
+	const float turn = push - .74f * knee;
+	p.weight = 1 - ramp( t, .8f, 1 );
+	p.shift = blend( p.shift, { -6, 4, -24 }, ramp( t, .31f, .67f ) );
+	p.shift.z -= 5 * push;
+	p.shift.x -= ( onLadder ? 17.f * hold( t, .151f, .30f, .41f, .68f ) : 11.f * push ) + 4.f * knee;
+	p.seat += V3{ -7 * push, 14 * turn, -6 * knee };
+	p.spine += V3{ -8 * push - 7 * knee, -8 * turn, -4 * turn };
+	p.chest += V3{ -30 * push - 31 * knee, -13 * turn, 8 * knee };
+	p.gaze = blend( p.gaze, { -14, -7, 3 }, ramp( t, .08f, .53f ) );
+	p.gaze.x += 11 * ramp( t, .63f, .94f );
+	p.pole = 1 - ramp( t, .58f, .84f );
+	for ( int i = 0; i < 2; ++i ) {
+		const float s = sideOf( i );
+		float side = i ? 1.f : 0;
+		auto& pad = p.hand[i];
+		float leave = .44f + .12f * side;
+		if ( onLadder ) {
+			// Clear the final working rung and take the wood in
+			// sequence, keeping the previous arm until the new one seats.
+			const float take = ramp( t, .01f + .17f * side, .16f + .17f * side );
+			V3 edge = site.point( 0, s * m.ladderHandOffsetCm );
+			pad.at = blend( pad.at, edge, take );
+			pad.at += simd_make_float3( -site.forward * ( 6.f * bell( take ) ), 4.f * bell( take ) );
+			pad.load *= 1 - hold( t, .17f * side, .01f + .17f * side, .16f + .17f * side, .17f + .17f * side );
+			leave = .355f + .146f * side;
+			p.curl[i] *= 1 - .92f * bell( take );
+		}
+		pad.weight = 1 - ramp( t, leave + ( onLadder ? .14f : 0.f ), leave + ( onLadder ? .38f : .20f ) );
+		if ( onLadder ) {
+			const float carry = ramp( t, leave, .625f + .10f * side );
+			pad.at += simd_make_float3( site.forward * ( 56.f * carry ), 32.f * carry );
+		} else
+			pad.at.z += 14.f * ramp( t, leave, leave + .125f );
+		pad.load *= 1.f - ramp( t, leave - ( i ? .036f : .085f ), leave );
+		p.curl[i] *= 1 - ramp( t, leave - .12f, leave + .035f );
+		// Replant the free boot as the opposite arm finishes pressing.
+		// At the ladder the forefoot must clear iron before it is raised.
+		// Draw the rear boot onto the deck before collecting the first.
+		const bool rear = i == 1;
+		const float take = rear ? .77f : ( onLadder ? .476f : .518f );
+		const float leaveFoot = onLadder ? ( rear ? .154f : .088f ) : ( rear ? .26f : .125f );
+		const float lift = ramp( t, leaveFoot + ( onLadder ? .047f : .022f ), take - ( rear ? .123f : .095f ) );
+		const float reach = ramp( t, take - ( rear ? .179f : .131f ), take );
+		const float set = ramp( t, take - ( rear ? .123f : .076f ), take );
+		const float away =
+			hold( t, leaveFoot, leaveFoot + .098f, take - ( rear ? .15f : .112f ), take - .028f );
+		const float draw = rear ? 0 : ramp( t, .79f, .948f );
+		const float deck = onLadder ? site.depth : 0.f;
+		auto& boot = p.foot[i];
+		V3 goal = rear ? last + simd_make_float3( site.right() * 11.f - site.forward * 5.f, 9.9f )
+					   : site.point( deck + ( onLadder ? 19.f : 31.f ), across - 17.f, 9.9f );
+		boot.at = blend( boot.at, goal, reach );
+		boot.at.z = std::lerp( boot.at.z, last.z + 22.f - 12.1f * set, lift );
+		boot.at.xy -= site.forward * ( ( onLadder ? 26.f : 18.f ) * away * ( 1 - reach ) );
+		boot.at.xy += site.right() * ( s * ( onLadder ? 12.f : 19.f ) * away * ( 1 - reach ) );
+		boot.at.z += onLadder ? 3.f * away * ( 1 - lift ) : 0.f;
+		if ( !rear ) {
+			boot.at = blend( boot.at,
+							 last + simd_make_float3( -site.right() * 11.f + site.forward * 5.f, 9.9f ), draw );
+			boot.at.z += 5.6f * bell( draw );
+		}
+		boot.weight = 1 - ramp( t, rear ? .90f : .93f, 1 );
+		const float yield = rear ? .89f : .79f;
+		boot.load = boot.load * ( 1 - ramp( t, leaveFoot - .04f, leaveFoot ) ) +
+					.75f * hold( t, take, take + .018f, yield - .016f, yield );
+		p.toe[i] = std::lerp( p.toe[i], 0.f, ramp( t, leaveFoot, take - .13f ) ) -
+				   ( onLadder ? 7.f : 13.f ) * bell( lift );
+	}
+	return p;
+}
+Shape project( float u, const Motion& m ) const {
+	switch ( phase ) {
+		case Phase::Vault:
+			return vaultShape( u, m );
+		case Phase::Catch:
+			return capture( u, m );
+		case Phase::Hang:
+			return hanging( across, m );
+		case Phase::Cross:
+			return crossing( u, m );
+		case Phase::Pull:
+			return crest( u, false, m );
+		case Phase::Lower:
+			return crest( 1 - u, false, m );
+		case Phase::Over:
+			return crest( u, true, m );
+		case Phase::Board:
+			return crest( 1 - u, true, m );
+		case Phase::Mount:
+		case Phase::Leave: {
+			const float t = phase == Phase::Leave ? 1 - u : u;
+			auto p = rungPose( 0, m );
+			p.weight = ramp( t, 0, .92f );
+			p.gaze.x += 6 * bell( t );
+			for ( int i = 0; i < 2; ++i ) {
+				const float delay = .16f * i;
+				p.hand[i].weight = ramp( t, delay, .51f + delay );
+				p.curl[i] *= ramp( t, .41f + delay, .61f + delay );
+				p.hand[i].load *= ramp( t, .51f + delay, .69f + delay );
+				p.foot[i].weight = ramp( t, .32f + delay, .84f + delay );
+				p.foot[i].at.z += 7 * bell( p.foot[i].weight );
+				p.foot[i].load *= ramp( t, .971f, 1.f );
+			}
+			p.pole *= p.weight;
+			return p;
+		}
+		case Phase::OnRungs:
+			return rungPose( rung, m );
+		case Phase::Climb:
+			return climbing( u, m );
+		case Phase::Fall: {
+			Shape receive;
+			receive.weight = 1;
+			receive.shift = { -3, 0, -5 };
+			receive.chest = { -16, 3, 3 };
+			receive.gaze = { -13, 2, 0 };
+			for ( int i = 0; i < 2; ++i ) {
+				float s = sideOf( i );
+				receive.foot[i] = {
+					finish + simd_make_float3( site.right() * ( 12 * s ) - site.forward * ( 5 * s ), 10.f ), 1,
+					0 };
+			}
+			auto p = mix( previous, receive, ramp( u, 0, .94f ) );
+			for ( int i = 0; i < 2; ++i ) {
+				p.hand[i].load = 0;
+				p.hand[i].weight = previous.hand[i].weight * ( 1 - ramp( age * dt, 0, .35f ) );
+				p.hand[i].at += simd_make_float3( -site.forward * ( 5.f * ramp( age * dt, 0, .19f ) ),
+												  4.f * bell( sat( age * dt / .19f ) ) );
+				p.foot[i].load = 0;
+			}
+			return p;
+		}
+		case Phase::Receive: {
+			const float give = hold( u, 0, .33f, .38f, 1.f ) * depth;
+			Shape p = previous;
+			p.weight = 1 - ramp( u, .55f, 1 );
+			p.shift += V3{ -6 * give, 1.8f * give, -17 * give };
+			p.seat.x -= 7 * give;
+			p.chest.x -= 15 * give;
+			p.spine.x -= 6 * give;
+			p.gaze.x += 7 * ramp( u, .36f, .82f );
+			for ( int i = 0; i < 2; ++i ) {
+				auto& boot = p.foot[i];
+				const bool lead = ( i == 1 ) == ( use != 2 );
+				if ( speedIn > 0 && !lead ) {
+					const float pass = ramp( u, .06f, .62f );
+					boot.at =
+						blend( boot.at,
+							   finish + simd_make_float3( site.right() * ( 11.f * sideOf( i ) ), 10.f ), pass );
+					boot.at.z += 9.f * bell( pass );
+				}
+				boot.weight *= 1 - ramp( u, .67f, 1 );
+				boot.load =
+					speedIn > 0 && !lead ? hold( u, .62f, .64f, .66f, .67f ) : hold( u, 0, .14f, .52f, .61f );
+				p.hand[i].weight *= 1 - ramp( u, 0, .56f );
+				p.hand[i].at += simd_make_float3( -site.forward * ( 14.f * ramp( u, 0, .56f ) ), 0 );
+				p.curl[i] *= 1 - ramp( u, 0, .46f );
+			}
+			return p;
+		}
+		default:
+			return {};
+	}
+}
