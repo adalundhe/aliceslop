@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "name": "FabricResponse",
+  "about": "Authored game work densities in joules per square centimetre of resolved contact. Independent directional, stitch and slip responses. Wear onset is a fraction of separation. Relaxation is a visual time constant in seconds. Encounter represents an uncharted cloth surface.",
+  "fields": {
+    "warpJcm2": "float",
+    "fillJcm2": "float",
+    "sewnJcm2": "float",
+    "slipJcm2": "float",
+    "wearAt": "float",
+    "relaxSeconds": "float"
+  },
+  "resources": [
+    {
+      "id": "Encounter",
+      "uuid": "a96db541-6abe-4e51-ad36-b527e7153ebb",
+      "values": {
+        "warpJcm2": 0.15,
+        "fillJcm2": 0.15,
+        "sewnJcm2": 0.105,
+        "slipJcm2": 0.042,
+        "wearAt": 0.54,
+        "relaxSeconds": 0.52
+      }
+    },
+    {
+      "id": "Broadcloth",
+      "uuid": "201968aa-fe93-478d-9809-a181bf2a3531",
+      "values": {
+        "warpJcm2": 0.3,
+        "fillJcm2": 0.24,
+        "sewnJcm2": 0.16,
+        "slipJcm2": 0.067,
+        "wearAt": 0.56,
+        "relaxSeconds": 0.68
+      }
+    },
+    {
+      "id": "Taffeta",
+      "uuid": "2255e418-cd8f-4c8b-93ef-c8334edd676a",
+      "values": {
+        "warpJcm2": 0.18,
+        "fillJcm2": 0.14,
+        "sewnJcm2": 0.12,
+        "slipJcm2": 0.049,
+        "wearAt": 0.62,
+        "relaxSeconds": 0.37
+      }
+    },
+    {
+      "id": "Lawn",
+      "uuid": "d3311466-1ad0-46f6-bf12-f9befebe686e",
+      "values": {
+        "warpJcm2": 0.125,
+        "fillJcm2": 0.11,
+        "sewnJcm2": 0.08,
+        "slipJcm2": 0.03,
+        "wearAt": 0.53,
+        "relaxSeconds": 0.26
+      }
+    },
+    {
+      "id": "Scallop",
+      "uuid": "2643ae6f-8679-48ba-89fe-428e41027cea",
+      "values": {
+        "warpJcm2": 0.095,
+        "fillJcm2": 0.054,
+        "sewnJcm2": 0.048,
+        "slipJcm2": 0.02,
+        "wearAt": 0.49,
+        "relaxSeconds": 0.28
+      }
+    },
+    {
+      "id": "Velvet",
+      "uuid": "9e550b42-f82b-40c3-a97c-7b688ef2da13",
+      "values": {
+        "warpJcm2": 0.23,
+        "fillJcm2": 0.18,
+        "sewnJcm2": 0.134,
+        "slipJcm2": 0.053,
+        "wearAt": 0.61,
+        "relaxSeconds": 0.52
+      }
+    },
+    {
+      "id": "Twill",
+      "uuid": "1d171a4e-a3a5-4dbc-8769-f375ba0bd5cc",
+      "values": {
+        "warpJcm2": 0.32,
+        "fillJcm2": 0.25,
+        "sewnJcm2": 0.175,
+        "slipJcm2": 0.073,
+        "wearAt": 0.57,
+        "relaxSeconds": 0.54
+      }
+    },
+    {
+      "id": "SilkTape",
+      "uuid": "b835472c-d5d1-4297-acd9-93f4fe2da195",
+      "values": {
+        "warpJcm2": 0.26,
+        "fillJcm2": 0.058,
+        "sewnJcm2": 0.078,
+        "slipJcm2": 0.035,
+        "wearAt": 0.65,
+        "relaxSeconds": 0.29
+      }
+    },
+    {
+      "id": "Knit",
+      "uuid": "ae5bbc05-7a34-4e32-ae5e-aa1dd422f2d1",
+      "values": {
+        "warpJcm2": 0.14,
+        "fillJcm2": 0.09,
+        "sewnJcm2": 0.1,
+        "slipJcm2": 0.027,
+        "wearAt": 0.37,
+        "relaxSeconds": 0.8
+      }
+    },
+    {
+      "id": "Canvas",
+      "uuid": "cf1a084a-9cf8-4966-a48d-d45fed168971",
+      "values": {
+        "warpJcm2": 0.41,
+        "fillJcm2": 0.36,
+        "sewnJcm2": 0.28,
+        "slipJcm2": 0.091,
+        "wearAt": 0.68,
+        "relaxSeconds": 0.55
+      }
+    },
+    {
+      "id": "Gauze",
+      "uuid": "e7f67269-eb55-4656-86a4-206d1d44db3b",
+      "values": {
+        "warpJcm2": 0.062,
+        "fillJcm2": 0.038,
+        "sewnJcm2": 0.033,
+        "slipJcm2": 0.013,
+        "wearAt": 0.46,
+        "relaxSeconds": 0.21
+      }
+    },
+    {
+      "id": "Hide",
+      "uuid": "0ae43ae9-787a-48f3-8f6e-722e0a7f7610",
+      "values": {
+        "warpJcm2": 0.62,
+        "fillJcm2": 0.57,
+        "sewnJcm2": 0.3,
+        "slipJcm2": 0.15,
+        "wearAt": 0.71,
+        "relaxSeconds": 0.41
+      }
+    }
+  ]
+}
