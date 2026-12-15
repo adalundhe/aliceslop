@@ -1,0 +1,40 @@
+#pragma once
+// Compiled ContactPattern.orr  13cb376d25f87731514fe0ec6dd459534b9a99dd3b298e9fdeb7bcb99b0baa64
+#include "Resource.hpp"
+namespace orra::resources::ContactPattern {
+struct Data {
+    int32_t motionKey;
+    uint32_t sampler;
+    bool capsule;
+    float nearRadiusCm;
+    float farRadiusCm;
+    float mountOffsetCm;
+    float halfSpanCm;
+    float beamCm;
+    float endBeamCm;
+    float keelCm;
+    float displacementRadiusCm;
+};
+inline constexpr Uuid schema = Uuid{{0xe7, 0x53, 0xac, 0xc5, 0x7c, 0xa5, 0x5b, 0x36, 0x89, 0xd8, 0x70, 0x74, 0xfc, 0x2c, 0x9d, 0x2e}};
+inline constexpr std::array<Resource<Data>, 4> all{{
+    {Uuid{{0x36, 0xa1, 0x7d, 0x19, 0x94, 0xc6, 0x4d, 0x4f, 0xa1, 0xd4, 0xc1, 0x04, 0x13, 0x2a, 0x01, 0x77}}, Data{-3, 0u, false, 0x1.1333340000000p+3f, 0x1.c666660000000p+2f, 0x1.19999a0000000p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f}},
+    {Uuid{{0x6f, 0x21, 0xca, 0xce, 0x8e, 0xb2, 0x43, 0x1f, 0x98, 0x3f, 0x81, 0x1f, 0x90, 0xea, 0x14, 0x61}}, Data{-2, 1u, true, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f}},
+    {Uuid{{0x5c, 0x14, 0x17, 0x66, 0x94, 0x7d, 0x47, 0x1d, 0x9f, 0x34, 0x9b, 0x50, 0x86, 0x91, 0x24, 0xae}}, Data{21, 2u, false, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f}},
+    {Uuid{{0x37, 0x8b, 0xf9, 0x9b, 0x89, 0xbc, 0x4d, 0xd5, 0x98, 0xb0, 0x8b, 0x18, 0xe6, 0x8d, 0x1c, 0xbc}}, Data{30, 3u, false, 0x0.0p+0f, 0x0.0p+0f, 0x0.0p+0f, 0x1.b400000000000p+7f, 0x1.8800000000000p+5f, 0x1.1000000000000p+5f, 0x1.0000000000000p+1f, 0x1.2000000000000p+4f}},
+}};
+inline constexpr const Resource<Data>& Receiver = all[0];
+inline constexpr const Resource<Data>& Transport = all[1];
+inline constexpr const Resource<Data>& PairedPalm = all[2];
+inline constexpr const Resource<Data>& Waterplane = all[3];
+inline constexpr std::array<uint16_t, 4> sortedKeys{0, 3, 2, 1};
+constexpr const Resource<Data>* find(Uuid id) {
+    size_t lo=0, hi=all.size();
+    while(lo < hi) {
+        const auto mid=lo+(hi-lo)/2;
+        const auto& item=all[sortedKeys[mid]];
+        if(id==item.uuid) return &item;
+        if(id<item.uuid) hi=mid; else lo=mid+1;
+    }
+    return nullptr;
+}
+}

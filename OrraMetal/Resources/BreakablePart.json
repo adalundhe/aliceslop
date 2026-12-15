@@ -1,0 +1,475 @@
+{
+  "version": 1,
+  "name": "BreakablePart",
+  "about": "Each box uses its assembly local frame and full dimensions in centimetres. Ordinals persist across streaming and release.",
+  "fields": {
+    "assembly": "uuid",
+    "ordinal": "uint",
+    "substance": "uuid",
+    "anchored": "bool",
+    "centreCm": "float3",
+    "sizeCm": "float3"
+  },
+  "resources": [
+    {
+      "id": "GlassMarkerLimestone0",
+      "uuid": "0d31fd25-cc5f-4e58-af6c-ccb2ff15b44d",
+      "values": {
+        "assembly": "1bb3f05d-eb47-4110-8173-0034e9212113",
+        "ordinal": 0,
+        "substance": "4208d7c5-6817-4c22-83b2-ebc648341aaa",
+        "anchored": true,
+        "centreCm": [
+          0.0,
+          0,
+          2.5
+        ],
+        "sizeCm": [
+          42.0,
+          22.0,
+          5.0
+        ]
+      }
+    },
+    {
+      "id": "GlassMarkerLimestone1",
+      "uuid": "981a1699-4e8d-40be-b0b5-2b7a8bdd9b03",
+      "values": {
+        "assembly": "1bb3f05d-eb47-4110-8173-0034e9212113",
+        "ordinal": 1,
+        "substance": "4208d7c5-6817-4c22-83b2-ebc648341aaa",
+        "anchored": false,
+        "centreCm": [
+          -9.0,
+          0,
+          9.5
+        ],
+        "sizeCm": [
+          18.0,
+          15.0,
+          9.0
+        ]
+      }
+    },
+    {
+      "id": "GlassMarkerLimestone2",
+      "uuid": "edb440f6-bfb8-4753-9b80-80b905d06135",
+      "values": {
+        "assembly": "1bb3f05d-eb47-4110-8173-0034e9212113",
+        "ordinal": 2,
+        "substance": "4208d7c5-6817-4c22-83b2-ebc648341aaa",
+        "anchored": false,
+        "centreCm": [
+          9.0,
+          0,
+          9.5
+        ],
+        "sizeCm": [
+          18.0,
+          15.0,
+          9.0
+        ]
+      }
+    },
+    {
+      "id": "GlassMarkerLimestone3",
+      "uuid": "0b3b2b1e-c244-4f28-ba85-049a58f7dafd",
+      "values": {
+        "assembly": "1bb3f05d-eb47-4110-8173-0034e9212113",
+        "ordinal": 3,
+        "substance": "4208d7c5-6817-4c22-83b2-ebc648341aaa",
+        "anchored": false,
+        "centreCm": [
+          0.0,
+          0,
+          16.0
+        ],
+        "sizeCm": [
+          29.0,
+          14.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "GlassMarkerWood4",
+      "uuid": "6df9fc19-7c62-4119-af46-3eea6965b08f",
+      "values": {
+        "assembly": "1bb3f05d-eb47-4110-8173-0034e9212113",
+        "ordinal": 4,
+        "substance": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+        "anchored": false,
+        "centreCm": [
+          0.0,
+          0,
+          32.0
+        ],
+        "sizeCm": [
+          9.0,
+          8.0,
+          28.0
+        ]
+      }
+    },
+    {
+      "id": "GlassMarkerWood5",
+      "uuid": "30f85a3a-531a-4766-b586-29f37c0add17",
+      "values": {
+        "assembly": "1bb3f05d-eb47-4110-8173-0034e9212113",
+        "ordinal": 5,
+        "substance": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+        "anchored": false,
+        "centreCm": [
+          0.0,
+          0,
+          48.5
+        ],
+        "sizeCm": [
+          32.0,
+          12.0,
+          5.0
+        ]
+      }
+    },
+    {
+      "id": "GlassMarkerGlass6",
+      "uuid": "994fba77-b42e-4723-a993-a71a35da947b",
+      "values": {
+        "assembly": "1bb3f05d-eb47-4110-8173-0034e9212113",
+        "ordinal": 6,
+        "substance": "efb1f5c8-e6e0-450a-9c52-89274ec2a05a",
+        "anchored": false,
+        "centreCm": [
+          -7.0,
+          0,
+          58.5
+        ],
+        "sizeCm": [
+          12.0,
+          2.0,
+          15.0
+        ]
+      }
+    },
+    {
+      "id": "GlassMarkerGlass7",
+      "uuid": "55e83259-8713-4d1b-9738-713ca87727f9",
+      "values": {
+        "assembly": "1bb3f05d-eb47-4110-8173-0034e9212113",
+        "ordinal": 7,
+        "substance": "efb1f5c8-e6e0-450a-9c52-89274ec2a05a",
+        "anchored": false,
+        "centreCm": [
+          7.0,
+          0,
+          58.5
+        ],
+        "sizeCm": [
+          12.0,
+          2.0,
+          15.0
+        ]
+      }
+    },
+    {
+      "id": "GlassMarkerWood8",
+      "uuid": "e70573ae-02bb-40ee-853c-0e7f5aeae52c",
+      "values": {
+        "assembly": "1bb3f05d-eb47-4110-8173-0034e9212113",
+        "ordinal": 8,
+        "substance": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+        "anchored": false,
+        "centreCm": [
+          0.0,
+          0,
+          67.5
+        ],
+        "sizeCm": [
+          32.0,
+          12.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "id": "GlassMarkerIron9",
+      "uuid": "28d4c6c5-637f-4c1d-a86d-40e2ae991e8a",
+      "values": {
+        "assembly": "1bb3f05d-eb47-4110-8173-0034e9212113",
+        "ordinal": 9,
+        "substance": "0bffb229-84af-474b-b919-bfedec1b5587",
+        "anchored": false,
+        "centreCm": [
+          0.0,
+          0,
+          71.5
+        ],
+        "sizeCm": [
+          5.0,
+          5.0,
+          5.0
+        ]
+      }
+    },
+    {
+      "id": "GlassMarkerWood10",
+      "uuid": "912c8f83-bc1f-41a8-90c3-e26e4af3ac58",
+      "values": {
+        "assembly": "1bb3f05d-eb47-4110-8173-0034e9212113",
+        "ordinal": 10,
+        "substance": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+        "anchored": false,
+        "centreCm": [
+          -14.5,
+          0,
+          58.5
+        ],
+        "sizeCm": [
+          2.0,
+          8.0,
+          15.0
+        ]
+      }
+    },
+    {
+      "id": "GlassMarkerWood11",
+      "uuid": "8af4c72e-6237-4ceb-a11f-ea872686a997",
+      "values": {
+        "assembly": "1bb3f05d-eb47-4110-8173-0034e9212113",
+        "ordinal": 11,
+        "substance": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+        "anchored": false,
+        "centreCm": [
+          14.5,
+          0,
+          58.5
+        ],
+        "sizeCm": [
+          2.0,
+          8.0,
+          15.0
+        ]
+      }
+    },
+    {
+      "id": "PorcelainMarkerLimestone0",
+      "uuid": "27d1535d-f537-4be9-ad6d-7431cd8a92ef",
+      "values": {
+        "assembly": "f21e706a-fec9-4124-9c69-f9a1384715c7",
+        "ordinal": 0,
+        "substance": "4208d7c5-6817-4c22-83b2-ebc648341aaa",
+        "anchored": true,
+        "centreCm": [
+          0.0,
+          0,
+          2.5
+        ],
+        "sizeCm": [
+          32.0,
+          24.0,
+          5.0
+        ]
+      }
+    },
+    {
+      "id": "PorcelainMarkerLimestone1",
+      "uuid": "baf49fef-6d87-4864-b962-77fe3e90672d",
+      "values": {
+        "assembly": "f21e706a-fec9-4124-9c69-f9a1384715c7",
+        "ordinal": 1,
+        "substance": "4208d7c5-6817-4c22-83b2-ebc648341aaa",
+        "anchored": false,
+        "centreCm": [
+          0.0,
+          0,
+          9.0
+        ],
+        "sizeCm": [
+          24.0,
+          18.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "id": "PorcelainMarkerWood2",
+      "uuid": "f171d7b4-8b4f-4f00-95b5-6694e07f31a7",
+      "values": {
+        "assembly": "f21e706a-fec9-4124-9c69-f9a1384715c7",
+        "ordinal": 2,
+        "substance": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+        "anchored": false,
+        "centreCm": [
+          -6.0,
+          0,
+          37.0
+        ],
+        "sizeCm": [
+          5.0,
+          8.0,
+          48.0
+        ]
+      }
+    },
+    {
+      "id": "PorcelainMarkerWood3",
+      "uuid": "6169fe4d-e3ce-46d1-9c51-c3517d3c8178",
+      "values": {
+        "assembly": "f21e706a-fec9-4124-9c69-f9a1384715c7",
+        "ordinal": 3,
+        "substance": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+        "anchored": false,
+        "centreCm": [
+          6.0,
+          0,
+          37.0
+        ],
+        "sizeCm": [
+          5.0,
+          8.0,
+          48.0
+        ]
+      }
+    },
+    {
+      "id": "PorcelainMarkerIron4",
+      "uuid": "7c516917-bbac-430c-ad01-cacdbd06d2ad",
+      "values": {
+        "assembly": "f21e706a-fec9-4124-9c69-f9a1384715c7",
+        "ordinal": 4,
+        "substance": "0bffb229-84af-474b-b919-bfedec1b5587",
+        "anchored": false,
+        "centreCm": [
+          0.0,
+          0,
+          62.0
+        ],
+        "sizeCm": [
+          19.0,
+          10.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "id": "PorcelainMarkerWood5",
+      "uuid": "3ff06c98-f108-4f14-a702-1c8b91be6000",
+      "values": {
+        "assembly": "f21e706a-fec9-4124-9c69-f9a1384715c7",
+        "ordinal": 5,
+        "substance": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+        "anchored": false,
+        "centreCm": [
+          -8.5,
+          0,
+          75.0
+        ],
+        "sizeCm": [
+          3.0,
+          6.0,
+          24.0
+        ]
+      }
+    },
+    {
+      "id": "PorcelainMarkerWood6",
+      "uuid": "d74502f1-c542-4e42-934b-600062670817",
+      "values": {
+        "assembly": "f21e706a-fec9-4124-9c69-f9a1384715c7",
+        "ordinal": 6,
+        "substance": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+        "anchored": false,
+        "centreCm": [
+          8.5,
+          0,
+          75.0
+        ],
+        "sizeCm": [
+          3.0,
+          6.0,
+          24.0
+        ]
+      }
+    },
+    {
+      "id": "PorcelainMarkerChip7",
+      "uuid": "a3f74375-2861-4f8c-bf64-cc39defa7698",
+      "values": {
+        "assembly": "f21e706a-fec9-4124-9c69-f9a1384715c7",
+        "ordinal": 7,
+        "substance": "28b770b4-d242-4ec3-a97b-b7422d552927",
+        "anchored": false,
+        "centreCm": [
+          0.0,
+          0,
+          75.0
+        ],
+        "sizeCm": [
+          14.0,
+          2.0,
+          24.0
+        ]
+      }
+    },
+    {
+      "id": "PorcelainMarkerWood8",
+      "uuid": "02e6a9ca-b432-4ac4-a47d-afd6fd1ecad8",
+      "values": {
+        "assembly": "f21e706a-fec9-4124-9c69-f9a1384715c7",
+        "ordinal": 8,
+        "substance": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+        "anchored": false,
+        "centreCm": [
+          0.0,
+          0,
+          89.0
+        ],
+        "sizeCm": [
+          22.0,
+          12.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "PorcelainMarkerLimestone9",
+      "uuid": "5d01242b-fbe0-4c32-ac47-cd40b0eec5de",
+      "values": {
+        "assembly": "f21e706a-fec9-4124-9c69-f9a1384715c7",
+        "ordinal": 9,
+        "substance": "4208d7c5-6817-4c22-83b2-ebc648341aaa",
+        "anchored": false,
+        "centreCm": [
+          0.0,
+          0,
+          93.5
+        ],
+        "sizeCm": [
+          16.0,
+          9.0,
+          5.0
+        ]
+      }
+    },
+    {
+      "id": "PorcelainMarkerIron10",
+      "uuid": "6f2816c4-5ece-43c8-abf0-cb972e93dd30",
+      "values": {
+        "assembly": "f21e706a-fec9-4124-9c69-f9a1384715c7",
+        "ordinal": 10,
+        "substance": "0bffb229-84af-474b-b919-bfedec1b5587",
+        "anchored": false,
+        "centreCm": [
+          0.0,
+          0,
+          99.0
+        ],
+        "sizeCm": [
+          5.0,
+          5.0,
+          6.0
+        ]
+      }
+    }
+  ]
+}

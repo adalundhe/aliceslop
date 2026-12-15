@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "TreadResponse",
+  "fields": {
+    "stepCm": "float",
+    "cutCm": "float",
+    "onsetWe": "float",
+    "breakupFraction": "float",
+    "upShare": "float",
+    "rimShare": "float",
+    "capillaryScale": "float",
+    "minDiameterMm": "float"
+  },
+  "resources": [
+    {
+      "id": "Welted",
+      "uuid": "3fbd7f38-6d0b-4e02-94fd-35fcb12ace89",
+      "values": {
+        "stepCm": 0.125,
+        "cutCm": 1.4,
+        "onsetWe": 140,
+        "breakupFraction": 0.08,
+        "upShare": 0.35,
+        "rimShare": 0.55,
+        "capillaryScale": 0.5,
+        "minDiameterMm": 0.25
+      }
+    }
+  ]
+}

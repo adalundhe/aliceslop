@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "Footing",
+  "fields": {
+    "hold": "float",
+    "slide": "float",
+    "wetRatio": "float",
+    "snowRatio": "float",
+    "peakWeight": "float"
+  },
+  "resources": [
+    {
+      "id": "Tread",
+      "uuid": "fa684df4-0c91-42d8-9afd-18ac63914b35",
+      "values": {
+        "hold": 0.96,
+        "slide": 0.8,
+        "wetRatio": 0.58,
+        "snowRatio": 0.4,
+        "peakWeight": 2.6
+      }
+    },
+    {
+      "id": "Palm",
+      "uuid": "5ef6821f-1305-487b-b72a-3c500bc96767",
+      "values": {
+        "hold": 0.72,
+        "slide": 0.59,
+        "wetRatio": 0.63,
+        "snowRatio": 0.42,
+        "peakWeight": 1.65
+      }
+    },
+    {
+      "id": "Drape",
+      "uuid": "9773f767-0cc3-41f9-bb6d-289dd3800c55",
+      "values": {
+        "hold": 0.45,
+        "slide": 0.33,
+        "wetRatio": 0.69,
+        "snowRatio": 0.55,
+        "peakWeight": 1.7
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "Breakable",
+  "about": "Construction and placement in centimetres and radians. Variant indices preserve district placement independent of authoring order.",
+  "fields": {
+    "variant": "uint",
+    "memberCount": "uint",
+    "laneCm": "float",
+    "laneStepCm": "float",
+    "edgeCm": "float",
+    "edgeStepCm": "float",
+    "yawRad": "float"
+  },
+  "resources": [
+    {
+      "id": "GlassMarker",
+      "uuid": "1bb3f05d-eb47-4110-8173-0034e9212113",
+      "values": {
+        "variant": 0,
+        "memberCount": 12,
+        "laneCm": 240,
+        "laneStepCm": 12,
+        "edgeCm": 246,
+        "edgeStepCm": 16,
+        "yawRad": 0.7
+      }
+    },
+    {
+      "id": "PorcelainMarker",
+      "uuid": "f21e706a-fec9-4124-9c69-f9a1384715c7",
+      "values": {
+        "variant": 1,
+        "memberCount": 11,
+        "laneCm": 240,
+        "laneStepCm": 12,
+        "edgeCm": 246,
+        "edgeStepCm": 16,
+        "yawRad": 0.7
+      }
+    }
+  ]
+}

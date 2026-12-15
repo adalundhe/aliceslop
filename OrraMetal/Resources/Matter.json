@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "name": "Matter",
+  "fields": {
+    "densityKgM3": "float",
+    "friction": "float",
+    "restitution": "float",
+    "dragCoefficient": "float",
+    "shearKPa": "float",
+    "separationJm2": "float",
+    "materialSlot": "uint"
+  },
+  "resources": [
+    {
+      "id": "Blood",
+      "uuid": "754f2f23-5d66-4951-9361-29eff953baa6",
+      "values": {
+        "densityKgM3": 1060.0,
+        "friction": 0.86,
+        "restitution": 0.01,
+        "dragCoefficient": 0.47,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 1
+      }
+    },
+    {
+      "id": "Thread",
+      "uuid": "a9f31c32-ef9f-41d0-a29e-893e404161d8",
+      "values": {
+        "densityKgM3": 1280.0,
+        "friction": 0.81,
+        "restitution": 0.09,
+        "dragCoefficient": 1.26,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 2
+      }
+    },
+    {
+      "id": "Pinion",
+      "uuid": "42f0629c-7006-4cd6-a960-960984cedad8",
+      "values": {
+        "densityKgM3": 8100.0,
+        "friction": 0.43,
+        "restitution": 0.27,
+        "dragCoefficient": 1.04,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 3
+      }
+    },
+    {
+      "id": "Splinter",
+      "uuid": "c254215d-2e27-4054-ae6c-9dd869538423",
+      "values": {
+        "densityKgM3": 670.0,
+        "friction": 0.59,
+        "restitution": 0.22,
+        "dragCoefficient": 1.05,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 4
+      }
+    },
+    {
+      "id": "Dust",
+      "uuid": "37041964-6626-49e9-b5d8-cdddfe60ccbc",
+      "values": {
+        "densityKgM3": 2410.0,
+        "friction": 0.7,
+        "restitution": 0.14,
+        "dragCoefficient": 0.91,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 5
+      }
+    },
+    {
+      "id": "Chip",
+      "uuid": "28b770b4-d242-4ec3-a97b-b7422d552927",
+      "values": {
+        "densityKgM3": 2240.0,
+        "friction": 0.53,
+        "restitution": 0.24,
+        "dragCoefficient": 0.92,
+        "shearKPa": 98.0,
+        "separationJm2": 215.0,
+        "materialSlot": 6
+      }
+    },
+    {
+      "id": "Spark",
+      "uuid": "ae012b85-b580-4b03-b188-51104c9ad825",
+      "values": {
+        "densityKgM3": 7860.0,
+        "friction": 0.45,
+        "restitution": 0.29,
+        "dragCoefficient": 0.97,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 7
+      }
+    },
+    {
+      "id": "Oil",
+      "uuid": "d5b04097-76c1-43a0-b57f-4f71dbd3f965",
+      "values": {
+        "densityKgM3": 875.0,
+        "friction": 0.23,
+        "restitution": 0.015,
+        "dragCoefficient": 0.51,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 8
+      }
+    },
+    {
+      "id": "Smoke",
+      "uuid": "85af3e18-3244-4123-aa0f-d4823ff04d73",
+      "values": {
+        "densityKgM3": 0.91,
+        "friction": 0.0,
+        "restitution": 0.0,
+        "dragCoefficient": 1.2,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 9
+      }
+    },
+    {
+      "id": "Spray",
+      "uuid": "fe6f02a7-54a6-436e-bd1e-56e996482214",
+      "values": {
+        "densityKgM3": 1000.0,
+        "friction": 0.16,
+        "restitution": 0.06,
+        "dragCoefficient": 0.47,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 10
+      }
+    },
+    {
+      "id": "Limestone",
+      "uuid": "4208d7c5-6817-4c22-83b2-ebc648341aaa",
+      "values": {
+        "densityKgM3": 2410.0,
+        "friction": 0.7,
+        "restitution": 0.14,
+        "dragCoefficient": 0.91,
+        "shearKPa": 680.0,
+        "separationJm2": 1160.0,
+        "materialSlot": 11
+      }
+    },
+    {
+      "id": "Glass",
+      "uuid": "efb1f5c8-e6e0-450a-9c52-89274ec2a05a",
+      "values": {
+        "densityKgM3": 2510.0,
+        "friction": 0.46,
+        "restitution": 0.27,
+        "dragCoefficient": 0.91,
+        "shearKPa": 184.0,
+        "separationJm2": 225.0,
+        "materialSlot": 12
+      }
+    },
+    {
+      "id": "Iron",
+      "uuid": "0bffb229-84af-474b-b919-bfedec1b5587",
+      "values": {
+        "densityKgM3": 7860.0,
+        "friction": 0.45,
+        "restitution": 0.29,
+        "dragCoefficient": 0.97,
+        "shearKPa": 1600.0,
+        "separationJm2": 3100.0,
+        "materialSlot": 13
+      }
+    },
+    {
+      "id": "Wood",
+      "uuid": "3a8f9e84-04d6-4183-9c50-ce3c3675b95a",
+      "values": {
+        "densityKgM3": 670.0,
+        "friction": 0.59,
+        "restitution": 0.22,
+        "dragCoefficient": 1.05,
+        "shearKPa": 1030.0,
+        "separationJm2": 1840.0,
+        "materialSlot": 14
+      }
+    },
+    {
+      "id": "Water",
+      "uuid": "9d435e4b-8360-4bb9-8c8a-86924bcea3d5",
+      "values": {
+        "densityKgM3": 1000.0,
+        "friction": 0.16,
+        "restitution": 0.06,
+        "dragCoefficient": 0.47,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 15
+      }
+    },
+    {
+      "id": "Residue",
+      "uuid": "6d81ed89-f937-42a1-94dd-481b36b0384b",
+      "values": {
+        "densityKgM3": 1150.0,
+        "friction": 0.84,
+        "restitution": 0.02,
+        "dragCoefficient": 0.88,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 16
+      }
+    },
+    {
+      "id": "Snow",
+      "uuid": "35f0a883-8254-4945-bb1c-52e27c38d0b4",
+      "values": {
+        "densityKgM3": 76.0,
+        "friction": 0.78,
+        "restitution": 0.04,
+        "dragCoefficient": 1.31,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 17
+      }
+    },
+    {
+      "id": "Sleet",
+      "uuid": "c58a909f-2f45-4e7e-8c5a-7f59c4a4c3b6",
+      "values": {
+        "densityKgM3": 846.0,
+        "friction": 0.21,
+        "restitution": 0.26,
+        "dragCoefficient": 0.59,
+        "shearKPa": 0.0,
+        "separationJm2": 0.0,
+        "materialSlot": 18
+      }
+    }
+  ]
+}

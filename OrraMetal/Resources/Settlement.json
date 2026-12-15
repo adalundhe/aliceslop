@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "name": "Settlement",
+  "fields": {
+    "grain": "uuid",
+    "captureMps": "float",
+    "obliquity": "float",
+    "wetBinding": "float",
+    "scourRatio": "float",
+    "launchMps": "float",
+    "wetBrightness": "float",
+    "tint": "float3",
+    "roughness": "float"
+  },
+  "resources": [
+    {
+      "id": "Dust",
+      "uuid": "4857709a-2ca3-4532-be7d-266339e6f9fe",
+      "values": {
+        "grain": "4da1ffa2-d14d-4ded-8f2a-6e250f5395a9",
+        "captureMps": 0.38,
+        "obliquity": 0.25,
+        "wetBinding": 2.7,
+        "scourRatio": 0.92,
+        "launchMps": 0.84,
+        "wetBrightness": 0.68,
+        "tint": [
+          0.71,
+          0.62,
+          0.53
+        ],
+        "roughness": 1
+      }
+    },
+    {
+      "id": "Soot",
+      "uuid": "fb690873-f155-4464-975f-db08d3f8313f",
+      "values": {
+        "grain": "f1bcabf9-d088-451e-8725-534bf54c5268",
+        "captureMps": 0.95,
+        "obliquity": 0.18,
+        "wetBinding": 3.5,
+        "scourRatio": 0.29,
+        "launchMps": 0.56,
+        "wetBrightness": 0.78,
+        "tint": [
+          0.021,
+          0.019,
+          0.017
+        ],
+        "roughness": 0.91
+      }
+    },
+    {
+      "id": "Ash",
+      "uuid": "84e0a15e-50a6-4a9f-b85c-4c3899a00bfa",
+      "values": {
+        "grain": "e9cf1920-0c90-4bae-9a64-ebff0f591b15",
+        "captureMps": 0.35,
+        "obliquity": 0.35,
+        "wetBinding": 1.8,
+        "scourRatio": 1.2,
+        "launchMps": 0.7,
+        "wetBrightness": 0.52,
+        "tint": [
+          0.5,
+          0.465,
+          0.408
+        ],
+        "roughness": 0.92
+      }
+    },
+    {
+      "id": "Ember",
+      "uuid": "d528ef00-d84a-41fc-a906-978a0e6cc8e4",
+      "values": {
+        "grain": "30c6408a-5f81-40d1-8a34-eb6ce1a9c98b",
+        "captureMps": 0.19,
+        "obliquity": 0.44,
+        "wetBinding": 2.1,
+        "scourRatio": 0.54,
+        "launchMps": 0.37,
+        "wetBrightness": 0.65,
+        "tint": [
+          0.046,
+          0.035,
+          0.027
+        ],
+        "roughness": 0.83
+      }
+    },
+    {
+      "id": "Spark",
+      "uuid": "54f68770-830e-4ac1-9c57-7d988b9cf9e3",
+      "values": {
+        "grain": "81f08d1a-0466-43c7-9d36-f2421c5bce62",
+        "captureMps": 0.22,
+        "obliquity": 0.35,
+        "wetBinding": 1.65,
+        "scourRatio": 0.61,
+        "launchMps": 0.48,
+        "wetBrightness": 0.69,
+        "tint": [
+          0.115,
+          0.084,
+          0.056
+        ],
+        "roughness": 0.76
+      }
+    }
+  ]
+}

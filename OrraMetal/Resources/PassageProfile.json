@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "PassageProfile",
+  "about": "Opt-in observation of positive hydraulic passage at displacing contact stations. An observer has no physical response.",
+  "fields": {
+    "contactPattern": "uuid",
+    "water": "bool"
+  },
+  "resources": [
+    {
+      "id": "Tread",
+      "uuid": "b2e8ead9-0b8e-4024-8d81-87a97466114f",
+      "values": {
+        "contactPattern": "36a17d19-94c6-4d4f-a1d4-c104132a0177",
+        "water": true
+      }
+    },
+    {
+      "id": "Pads",
+      "uuid": "9771b461-6eca-4c2a-a10e-2a093aab3634",
+      "values": {
+        "contactPattern": "5c141766-947d-471d-9f34-9b50869124ae",
+        "water": true
+      }
+    },
+    {
+      "id": "Waterplane",
+      "uuid": "48e7a35f-6ad4-42b4-89ab-81286ca4eac9",
+      "values": {
+        "contactPattern": "378bf99b-89bc-4dd5-98b0-8b18e68d1cbc",
+        "water": true
+      }
+    }
+  ]
+}

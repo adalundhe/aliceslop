@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "name": "ContactPattern",
+  "fields": {
+    "motionKey": "int",
+    "sampler": "uint",
+    "capsule": "bool",
+    "nearRadiusCm": "float",
+    "farRadiusCm": "float",
+    "mountOffsetCm": "float",
+    "halfSpanCm": "float",
+    "beamCm": "float",
+    "endBeamCm": "float",
+    "keelCm": "float",
+    "displacementRadiusCm": "float"
+  },
+  "resources": [
+    {
+      "id": "Receiver",
+      "uuid": "36a17d19-94c6-4d4f-a1d4-c104132a0177",
+      "values": {
+        "motionKey": -3,
+        "sampler": 0,
+        "capsule": false,
+        "nearRadiusCm": 8.6,
+        "farRadiusCm": 7.1,
+        "mountOffsetCm": 1.1,
+        "halfSpanCm": 0.0,
+        "beamCm": 0.0,
+        "endBeamCm": 0.0,
+        "keelCm": 0.0,
+        "displacementRadiusCm": 0.0
+      }
+    },
+    {
+      "id": "Transport",
+      "uuid": "6f21cace-8eb2-431f-983f-811f90ea1461",
+      "values": {
+        "motionKey": -2,
+        "sampler": 1,
+        "capsule": true,
+        "nearRadiusCm": 0.0,
+        "farRadiusCm": 0.0,
+        "mountOffsetCm": 0.0,
+        "halfSpanCm": 0.0,
+        "beamCm": 0.0,
+        "endBeamCm": 0.0,
+        "keelCm": 0.0,
+        "displacementRadiusCm": 0.0
+      }
+    },
+    {
+      "id": "PairedPalm",
+      "uuid": "5c141766-947d-471d-9f34-9b50869124ae",
+      "values": {
+        "motionKey": 21,
+        "sampler": 2,
+        "capsule": false,
+        "nearRadiusCm": 0.0,
+        "farRadiusCm": 0.0,
+        "mountOffsetCm": 0.0,
+        "halfSpanCm": 0.0,
+        "beamCm": 0.0,
+        "endBeamCm": 0.0,
+        "keelCm": 0.0,
+        "displacementRadiusCm": 0.0
+      }
+    },
+    {
+      "id": "Waterplane",
+      "uuid": "378bf99b-89bc-4dd5-98b0-8b18e68d1cbc",
+      "values": {
+        "motionKey": 30,
+        "sampler": 3,
+        "capsule": false,
+        "nearRadiusCm": 0.0,
+        "farRadiusCm": 0.0,
+        "mountOffsetCm": 0.0,
+        "halfSpanCm": 218.0,
+        "beamCm": 49.0,
+        "endBeamCm": 34.0,
+        "keelCm": 2.0,
+        "displacementRadiusCm": 18.0
+      }
+    }
+  ]
+}
