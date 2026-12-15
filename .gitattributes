@@ -1,0 +1,4 @@
+AliceSlop/Content/Orra/*.orra filter=lfs diff=lfs merge=lfs -text
+Art/Maya/Source/Orra/*.orra filter=lfs diff=lfs merge=lfs -text
+Art/Maya/*.mb filter=lfs diff=lfs merge=lfs -text
+OrraMetal/ListeningCloth.orra filter=lfs diff=lfs merge=lfs -text
