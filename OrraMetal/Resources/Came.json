@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "Came",
+  "fields": {
+    "beadCm": "float",
+    "dropCm": "float",
+    "vergeCm": "float",
+    "flint": "float3",
+    "silver": "float3",
+    "ruby": "float3",
+    "cobalt": "float3",
+    "vine": "float3",
+    "solder": "float3"
+  },
+  "resources": [
+    {
+      "id": "Vesper",
+      "uuid": "cb558652-b0f7-4502-90bc-a19e8513bc56",
+      "values": {
+        "beadCm": 0.83,
+        "dropCm": 0.32,
+        "vergeCm": 1.12,
+        "flint": [0.72, 0.65, 0.47],
+        "silver": [0.96, 0.61, 0.135],
+        "ruby": [0.54, 0.043, 0.034],
+        "cobalt": [0.038, 0.136, 0.51],
+        "vine": [0.078, 0.29, 0.182],
+        "solder": [0.13, 0.128, 0.118]
+      }
+    }
+  ]
+}

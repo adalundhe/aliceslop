@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "ChoirAccess",
+  "fields": {
+    "kickProjectionCm": "float",
+    "upperRailDropCm": "float",
+    "lowerRailDropCm": "float",
+    "ladderRungs": "uint",
+    "ladderStandOffCm": "float",
+    "ladderPostOffsetCm": "float"
+  },
+  "resources": [
+    {
+      "id": "OrganCase",
+      "uuid": "ada5b094-dec2-4d50-ad17-b06935ac166f",
+      "values": {
+        "kickProjectionCm": 6,
+        "upperRailDropCm": 130,
+        "lowerRailDropCm": 152,
+        "ladderRungs": 12,
+        "ladderStandOffCm": 16,
+        "ladderPostOffsetCm": 39
+      }
+    }
+  ]
+}

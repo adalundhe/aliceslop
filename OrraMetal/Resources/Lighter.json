@@ -1,0 +1,16 @@
+{
+ "version":1, "name":"Lighter",
+ "fields":{
+   "wellLengthCm":"float","wellBeamCm":"float","railCm":"float","coamingCm":"float",
+   "sheerMinCm":"float","sheerMaxCm":"float","wale":"float3","tar":"float3",
+   "tidePaint":"float3","bright":"float3"
+ },
+ "resources":[{
+  "id":"Hulk","uuid":"fe8934fa-867d-46da-92d2-bbd345e08063",
+  "values":{
+    "wellLengthCm":581, "wellBeamCm":348, "railCm":10.5, "coamingCm":32,
+    "sheerMinCm":27,"sheerMaxCm":42, "wale":[0.143,0.067,0.026],
+    "tar":[0.036,0.023,0.019],"tidePaint":[0.064,0.086,0.072],"bright":[0.305,0.172,0.088]
+  }
+ }]
+}

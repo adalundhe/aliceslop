@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Roof",
+  "fields": {
+    "assemblyDepthCm": "float",
+    "bearingCm": "float",
+    "westReturnCm": "float",
+    "eastReturnCm": "float"
+  },
+  "resources": [
+    {
+      "id": "BoardedNave",
+      "uuid": "ed981ba8-3995-471c-adc3-a3e9e45c251a",
+      "values": {
+        "assemblyDepthCm": 22,
+        "bearingCm": 170,
+        "westReturnCm": 90,
+        "eastReturnCm": 120
+      }
+    }
+  ]
+}

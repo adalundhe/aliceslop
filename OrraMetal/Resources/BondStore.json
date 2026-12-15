@@ -1,0 +1,11 @@
+{
+ "version":1,"name":"BondStore",
+ "fields":{"brick":"float3","trim":"float3","joinery":"float3","ironwork":"float3","lead":"float3","liftCm":"float","sashCm":"float","floors":"uint","panes":"uint"},
+ "resources":[
+ {"id":"Tea","uuid":"4ec3f9f9-7055-4152-9172-9979698739c5","values":{"brick":[0.201,0.124,0.074],"trim":[0.361,0.307,0.233],"joinery":[0.066,0.146,0.122],"ironwork":[0.061,0.080,0.075],"lead":[0.069,0.073,0.085],"liftCm":326,"sashCm":163,"floors":4,"panes":4}},
+ {"id":"Salt","uuid":"3a86d04b-03bd-469f-bfa1-b602be5e9ac1","values":{"brick":[0.220,0.197,0.144],"trim":[0.312,0.275,0.209],"joinery":[0.204,0.067,0.036],"ironwork":[0.093,0.075,0.057],"lead":[0.079,0.095,0.120],"liftCm":302,"sashCm":139,"floors":3,"panes":3}},
+ {"id":"Oil","uuid":"ec9aefcd-2a3e-434b-8345-5dd3732eaaf2","values":{"brick":[0.153,0.052,0.033],"trim":[0.274,0.209,0.147],"joinery":[0.047,0.081,0.097],"ironwork":[0.045,0.058,0.071],"lead":[0.055,0.070,0.081],"liftCm":314,"sashCm":146,"floors":4,"panes":3}},
+ {"id":"Silk","uuid":"1e1282c2-97f1-47d5-a976-619a39546593","values":{"brick":[0.096,0.080,0.065],"trim":[0.347,0.301,0.251],"joinery":[0.247,0.145,0.053],"ironwork":[0.083,0.112,0.108],"lead":[0.044,0.052,0.063],"liftCm":351,"sashCm":182,"floors":3,"panes":4}}
+ ]
+}
+

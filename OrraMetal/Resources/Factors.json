@@ -1,0 +1,8 @@
+{
+ "version":1,"name":"Factors",
+ "fields":{"blue":"float3","stone":"float3","clay":"float3","board":"float3","rust":"float3","pitch":"float3","spring":"float","radius":"float","ring":"float","yard":"float","lift":"float"},
+ "resources":[
+ {"id":"Canal","uuid":"2025beb5-c7e7-41cc-aa86-95e7e89e1040","values":{
+ "blue":[0.047,0.054,0.071],"stone":[0.282,0.246,0.194],"clay":[0.215,0.080,0.047],"board":[0.209,0.198,0.144],"rust":[0.194,0.070,0.034],"pitch":[0.016,0.014,0.018],"spring":228,"radius":91,"ring":18,"yard":365,"lift":68}}
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1, "name": "Awning",
+  "fields": {
+    "tongueMinCm": "float", "tongueMaxCm": "float", "dropMinCm": "float", "dropMaxCm": "float",
+    "beadCm": "float", "biasCm": "float", "faded": "float3", "dye": "float3", "braid": "float3"
+  },
+  "resources": [
+    {
+      "id": "OiledDuck", "uuid": "9ce80ca3-8683-4c24-a134-0cb6ad72b68d",
+      "values": {
+        "tongueMinCm": 9.0, "tongueMaxCm": 19.0, "dropMinCm": 57.5, "dropMaxCm": 66.5,
+        "beadCm": 0.68, "biasCm": 2.4,
+        "faded": [0.191, 0.047, 0.032], "dye": [0.10, 0.021, 0.032], "braid": [0.43, 0.257, 0.092]
+      }
+    }
+  ]
+}

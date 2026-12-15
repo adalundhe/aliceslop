@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "Monument",
+  "fields": {
+    "crownCm": "float",
+    "stone": "float3",
+    "trim": "float3"
+  },
+  "resources": [
+    {"id":"Portland", "uuid":"61971b04-6fb8-492c-9930-403339695c12",
+     "values":{"crownCm":81,"stone":[0.215,0.193,0.16],"trim":[0.39,0.34,0.28]}},
+    {"id":"Peterhead", "uuid":"9511ee22-a26e-4fae-9da4-2265c75fc15e",
+     "values":{"crownCm":44,"stone":[0.154,0.135,0.126],"trim":[0.301,0.161,0.118]}},
+    {"id":"Rubislaw", "uuid":"d27e2461-1ea9-418d-afcd-c9bf449552eb",
+     "values":{"crownCm":119,"stone":[0.079,0.09,0.098],"trim":[0.17,0.186,0.201]}},
+    {"id":"Carrara", "uuid":"94fc7028-d6c3-43cf-828d-6af4697695be",
+     "values":{"crownCm":62,"stone":[0.211,0.209,0.198],"trim":[0.435,0.41,0.361]}}
+  ]
+}
