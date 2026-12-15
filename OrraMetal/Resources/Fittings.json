@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "name": "Fittings",
+  "fields": {
+    "vertices": "uint",
+    "indices": "uint",
+    "crc": "uint"
+  },
+  "resources": [
+    {
+      "id": "LampNear",
+      "uuid": "39eca38d-f175-51af-9e17-be64fd3583bf",
+      "values": {
+        "vertices": 5792,
+        "indices": 8610,
+        "crc": 3307769364
+      }
+    },
+    {
+      "id": "LampStreet",
+      "uuid": "8bb2bb53-49a0-580a-a2f5-c6930e3d984d",
+      "values": {
+        "vertices": 1086,
+        "indices": 1644,
+        "crc": 3237144263
+      }
+    },
+    {
+      "id": "StandardNear",
+      "uuid": "17b3b2f6-0cf3-515d-96cc-dc2c617e9ce7",
+      "values": {
+        "vertices": 6252,
+        "indices": 10236,
+        "crc": 2870124320
+      }
+    },
+    {
+      "id": "StandardStreet",
+      "uuid": "666b4e07-d16b-5701-b0c3-86bdc60caec1",
+      "values": {
+        "vertices": 864,
+        "indices": 1404,
+        "crc": 809254207
+      }
+    },
+    {
+      "id": "BouquetNear",
+      "uuid": "9cd3cd41-a606-512e-b433-33d520d965b4",
+      "values": {
+        "vertices": 6174,
+        "indices": 10110,
+        "crc": 3879327717
+      }
+    },
+    {
+      "id": "BouquetStreet",
+      "uuid": "a134e443-67a7-55b7-a5c2-cc71dcdd26c8",
+      "values": {
+        "vertices": 860,
+        "indices": 1122,
+        "crc": 2342710517
+      }
+    },
+    {
+      "id": "BrazierNear",
+      "uuid": "5c064be0-bab0-57a6-a048-0507122e59c4",
+      "values": {
+        "vertices": 11734,
+        "indices": 13620,
+        "crc": 1542535604
+      }
+    },
+    {
+      "id": "BrazierStreet",
+      "uuid": "77068f52-8467-546e-9366-3ff2edd4aa1e",
+      "values": {
+        "vertices": 2090,
+        "indices": 2502,
+        "crc": 1564758026
+      }
+    },
+    {
+      "id": "ConsoleNear",
+      "uuid": "0a547841-b53b-5390-9843-a16976f8b73d",
+      "values": {
+        "vertices": 1678,
+        "indices": 2820,
+        "crc": 640569702
+      }
+    },
+    {
+      "id": "ConsoleStreet",
+      "uuid": "5cbaa2b2-f703-5b85-9ffb-13f0bb5c87fc",
+      "values": {
+        "vertices": 442,
+        "indices": 702,
+        "crc": 841244108
+      }
+    },
+    {
+      "id": "MasonbayNear",
+      "uuid": "7140767e-529f-5fd3-b018-b7319431c4bc",
+      "values": {
+        "vertices": 2782,
+        "indices": 4188,
+        "crc": 4032411224
+      }
+    },
+    {
+      "id": "MasonbayStreet",
+      "uuid": "2a1e30d4-8a70-535a-878e-a677528f8a7d",
+      "values": {
+        "vertices": 694,
+        "indices": 1044,
+        "crc": 3053618078
+      }
+    },
+    {
+      "id": "WellNear",
+      "uuid": "64992d99-65df-5512-adcd-5c782f4391b7",
+      "values": {
+        "vertices": 4646,
+        "indices": 11226,
+        "crc": 2652162465
+      }
+    },
+    {
+      "id": "WellStreet",
+      "uuid": "10e2cfb2-c5d6-5cc7-87fd-571528a204b3",
+      "values": {
+        "vertices": 1804,
+        "indices": 3552,
+        "crc": 1838910560
+      }
+    },
+    {
+      "id": "OperculumNear",
+      "uuid": "783beae3-6acc-5ca6-9a98-6a42cf3605a1",
+      "values": {
+        "vertices": 5225,
+        "indices": 8832,
+        "crc": 707365601
+      }
+    },
+    {
+      "id": "OperculumStreet",
+      "uuid": "4d94c78f-c218-5ffa-a028-3f5a84ef6eca",
+      "values": {
+        "vertices": 2049,
+        "indices": 3240,
+        "crc": 1581657796
+      }
+    },
+    {
+      "id": "ScupperNear",
+      "uuid": "d9880f0c-809e-5aa0-9b41-00b0a481eb31",
+      "values": {
+        "vertices": 1528,
+        "indices": 5262,
+        "crc": 563319293
+      }
+    },
+    {
+      "id": "ScupperStreet",
+      "uuid": "31a23c96-53eb-56fd-bf73-f51dd3b8fc6b",
+      "values": {
+        "vertices": 456,
+        "indices": 1020,
+        "crc": 1568404475
+      }
+    },
+    {
+      "id": "PorterNear",
+      "uuid": "118f6090-d7ad-50f3-a64e-b3840ff9ebd6",
+      "values": {
+        "vertices": 7184,
+        "indices": 17244,
+        "crc": 4205533072
+      }
+    },
+    {
+      "id": "PorterStreet",
+      "uuid": "faacca67-79d8-56bf-95ea-987758454397",
+      "values": {
+        "vertices": 3160,
+        "indices": 6336,
+        "crc": 1920489323
+      }
+    },
+    {
+      "id": "PorterSkyline",
+      "uuid": "b684ae90-773e-52c3-a443-07fca034efb6",
+      "values": {
+        "vertices": 622,
+        "indices": 1104,
+        "crc": 2386701434
+      }
+    },
+    {
+      "id": "CapstanNear",
+      "uuid": "98f97a6b-be7b-5ecb-b9aa-4a124ea3c5fc",
+      "values": {
+        "vertices": 5698,
+        "indices": 13896,
+        "crc": 4124134912
+      }
+    },
+    {
+      "id": "CapstanStreet",
+      "uuid": "0cdae4e8-e780-5f5f-b476-2eb8e4a40ada",
+      "values": {
+        "vertices": 2150,
+        "indices": 4932,
+        "crc": 2146636721
+      }
+    },
+    {
+      "id": "CapstanSkyline",
+      "uuid": "71c7c98a-92d1-5f52-9313-6b9ddcd9e72f",
+      "values": {
+        "vertices": 128,
+        "indices": 444,
+        "crc": 3450635981
+      }
+    },
+    {
+      "id": "TransomNear",
+      "uuid": "275a5ed4-568c-5563-a45e-4d3fd92eecb3",
+      "values": {
+        "vertices": 3938,
+        "indices": 7404,
+        "crc": 765714739
+      }
+    },
+    {
+      "id": "TransomStreet",
+      "uuid": "2862db09-86e5-5d97-9b7a-6e04e4d20c66",
+      "values": {
+        "vertices": 414,
+        "indices": 684,
+        "crc": 1678732356
+      }
+    }
+  ]
+}
