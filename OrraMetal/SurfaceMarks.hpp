@@ -4,7 +4,8 @@
 
 namespace orra::impact {
 static_assert( std::extent_v<decltype( SurfaceMarks::rows )> == Record::marks );
-static_assert( int( Change::Count ) == 8 && int( Medium::Count ) == 14 && int( Debris::Count ) == 11 );
+static_assert( int( Change::Flex ) == 8 && int( Change::Count ) == 9 && int( Medium::Count ) == 14 &&
+			   int( Debris::Count ) == 11 );
 
 inline SurfaceMarks bindMarks( const Injuries& state ) {
 	SurfaceMarks block{};

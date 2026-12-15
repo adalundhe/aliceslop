@@ -1,5 +1,6 @@
 #pragma once
 #include "Impact.hpp"
+#include "Resources/Generated/FabricResponse.hpp"
 #include "Graph/Generated/CombatCover.hpp"
 #include "Resources/Generated/CombatProfile.hpp"
 #include <array>
@@ -23,7 +24,7 @@ enum class Medium : uint8_t {
 	Horn,
 	Count
 };
-enum class Change : uint8_t { Bruise, Puncture, Cut, Tear, Crack, Dent, Scour, Disperse, Count };
+enum class Change : uint8_t { Bruise, Puncture, Cut, Tear, Crack, Dent, Scour, Disperse, Flex, Count };
 enum class Debris : uint8_t {
 	None,
 	Blood,
@@ -134,6 +135,8 @@ inline Response evaluate( const Hit& hit, const Part& part ) {
 	r.local =
 		rise( work * ( .0045f + .063f * compact * compact ) ) * ( p.action == Action::Graze ? .55f : 1.f );
 	if ( r.local < .001f ) {
+		if ( m == Medium::Textile )
+			r.change = Change::Flex;
 		r.local = 0.f;
 		return r;
 	}
@@ -178,12 +181,22 @@ inline Response evaluate( const Hit& hit, const Part& part ) {
 				   : r.cut > .087f			   ? Change::Scour
 											   : Change::Bruise;
 		r.debris = r.cut > .061f ? Debris::Blood : Debris::None;
-		if ( m == Medium::Textile || m == Medium::Feather ) {
+		// A paid impact can move an intact textile. Uncharted surfaces
+		// have no identified seam, weave direction or worn panel.
+		if ( m == Medium::Textile ) {
+			const auto& cloth = resources::FabricResponse::Encounter.data;
+			const bool torn = t.energyJ * part.compliance >= t.areaCm2 * cloth.warpJcm2;
+			r.cut = torn ? std::max( r.cut, r.local * ( .32f + .33f * glide ) ) : 0.f;
+			r.change = torn ? Change::Tear : Change::Flex;
+			r.debris = torn ? Debris::Thread : Debris::None;
+			r.stain = 0.f;
+		} else if ( m == Medium::Feather ) {
 			r.cut = std::max( r.cut, r.local * ( .32f + .33f * glide ) );
 			r.change = Change::Tear;
-			r.debris = m == Medium::Feather ? Debris::Pinion : Debris::Thread;
+			r.debris = Debris::Pinion;
 		}
-		r.fracture = part.detachable ? ( .91f * r.cut + .097f * r.local * glide ) : 0.f;
+		r.fracture =
+			part.detachable && r.change != Change::Flex ? ( .91f * r.cut + .097f * r.local * glide ) : 0.f;
 	}
 	return r;
 }
@@ -256,6 +269,10 @@ inline combat::Outcome settle( combat::Vitality& vitals, const Hit& hit, const P
 					   : site.disabled					   ? Broken
 					   : block							   ? Blocked
 														   : Covered;
+	// An isolated elastic cloth response carries its local impulse
+	// without declaring a body contact or a status transfer.
+	if ( part.surface == Medium::Textile && response.change == Change::Flex )
+		return { 0, guard, combat::Effect::None };
 	const auto effect = policy.suppress ? combat::Effect::None : hit.shape.effect;
 	// These are points in a fictional encounter. Site loading, movement
 	// and motor loss are already solved and retain the original response.

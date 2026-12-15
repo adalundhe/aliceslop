@@ -95,7 +95,7 @@ struct Mark {
 	float sizeCm = 0, spanCm = 0, severity = 0, age = 0, roll = 0;
 	bool active() const { return severity > 0.f; }
 	bool valid() const {
-		return severity >= 0.f && severity <= 1.f && change < Change::Count && material < Medium::Count &&
+		return severity >= 0.f && severity <= 1.f && change < Change::Flex && material < Medium::Count &&
 			   debris < Debris::Count && age >= 0.f && age <= 1800.f && std::abs( roll ) <= 7.f &&
 			   sizeCm >= 0.f && sizeCm <= 64.f && spanCm >= 0.f && spanCm <= 64.f &&
 			   ( !active() || ( site.valid() && sizeCm > 0.f && spanCm > 0.f ) );
@@ -347,8 +347,10 @@ private:
 		changing |= 1u << k;
 		r.outcome = settle( episode.state.vitals, hit, tissue, organ, r, profile().data );
 		schedule();
-		writeMark( hit, r, tissue.surface );
-		aging = true;
+		if ( r.change != Change::Flex ) {
+			writeMark( hit, r, tissue.surface );
+			aging = true;
+		}
 		return r;
 	}
 
