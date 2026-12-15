@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saint Orra · @TITLE@ · @TAG@</title>
+<style>
+:root{color-scheme:dark;--night:#101313;--paper:#f0e7d9;--brass:#e6b57e;--muted:#b7b4ac;--line:#363835;}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{width:min(1710px,96vw);margin:0 auto;padding:26px 0 48px}
+header,footer,.bar,.controls,.labels{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:1px solid #9e825e;border-bottom:1px solid var(--line);padding:14px 0 18px;margin-bottom:21px}
+h1,h2,h3,p{margin:0}h1,h2,h3,.name{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+h1{font-size:clamp(33px,3vw,52px);letter-spacing:-.035em;line-height:1.05}h2{font-size:clamp(27px,2vw,38px);letter-spacing:-.025em}
+.number,.eyebrow,time,#frame,.duration{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.065em;color:var(--brass);font-variant-numeric:tabular-nums}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase}.meta{color:var(--muted);font-size:13px}.meta b{font-weight:500;color:var(--paper)}
+.layout{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(350px,1fr);align-items:start;gap:23px}
+.theatre{position:sticky;top:17px;min-width:0}video{aspect-ratio:16/9;width:100%;height:auto;display:block;background:#090b0c;outline:1px solid var(--line)}
+.labels{align-items:baseline;margin:13px 0 3px;gap:6px}.labels .nameBlock{display:flex;align-items:baseline;gap:12px}
+#frame{color:var(--muted);font-size:12px}.controls{padding:17px 0 13px;gap:7px;justify-content:flex-start}
+button,input,select{font:inherit}button,select{background:transparent;color:inherit;border:1px solid #4d514c;border-radius:3px;cursor:pointer;padding:8px 13px;font-size:13px}
+button:hover,select:hover{border-color:var(--brass);color:var(--brass)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+button[aria-pressed=true]{color:#151719;background:#eac18f;border-color:var(--brass)}
+#note{font-size:15px;color:var(--muted);min-height:3em;max-width:62ch;margin-top:4px}
+#group{font-size:12px;color:var(--brass);letter-spacing:.15em;margin-top:6px}
+#track{display:flex;width:100%;gap:2px;align-items:center;height:14px}#track button{border:none;background:#424441;padding:0;border-radius:1px;height:9px;min-width:1px}#track .chosen{background:var(--brass)}#track button:hover{height:13px;background:#fff}
+.bar{margin:0 0 15px;gap:6px}#search{width:100%;background:#171b1b;border:1px solid #40423d;padding:11px 13px;border-radius:3px;font-size:14px}
+#grid{display:grid;gap:15px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{position:relative;text-align:left;padding:0 0 8px;background:#171a1a;border:1px solid #313633;border-radius:3px;overflow:hidden}
+.card img{display:block;object-fit:cover;width:100%;aspect-ratio:16/9;transition:filter .2s} .card:hover img{filter:brightness(1.08)}
+.card[aria-current=true]{box-shadow:0 0 0 1px var(--brass);border-color:var(--brass)}
+.card .number{font-size:11px;color:var(--brass);margin-right:.56em}
+.card .name{font-size:clamp(15px,1.2vw,21px);color:var(--paper)}.caption{padding:8px 9px 0;display:block}
+.card time{position:absolute;top:7px;left:8px;background:#0d1010d9;padding:4px 6px;line-height:1;border-radius:2px;color:#eee5d6;font-size:11px}
+.card .review{display:block;font-size:10px;color:#dba779;text-transform:uppercase;letter-spacing:.13em;margin:5px 0 0 10px}
+.card[hidden],h3[hidden],#empty[hidden]{display:none}h3{grid-column:1/-1;color:var(--brass);font-size:22px;margin-top:8px;border-top:1px solid var(--line);padding-top:12px}
+h3:first-child{margin-top:0;border-top:none;padding-top:0}
+legend{color:var(--muted)}footer{color:var(--muted);border-top:1px solid var(--line);margin-top:22px;padding-top:13px;font-size:13px}
+nav{display:flex;gap:3px;padding:4px;background:#171b1b;border-radius:5px}
+nav a{padding:8px 12px;text-decoration:none;border-radius:3px;font-size:14px}
+nav a[aria-current=page]{background:#343932;color:#fff2de}
+nav a:hover{text-decoration:underline}
+a{color:var(--brass)}.key{color:var(--muted);font-size:12px;line-height:1.75}
+kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);padding:1px 4px;color:var(--paper);border-radius:2px}
+@media(min-width:1500px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:930px){.layout{grid-template-columns:1fr}.theatre{position:static}#grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{width:94vw;padding:12px 0}.meta{font-size:12px}}
+@media(max-width:630px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.key{display:none}.controls button,.controls select{padding:7px}.labels{margin-top:10px}#note{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main><header><div><div class="eyebrow">Saint Orra &nbsp; / &nbsp; @TAG@</div><h1>@TITLE@</h1></div>
+@PAGES@
+<div class="meta"><b>@LABEL@</b> &nbsp;·&nbsp; @SIZE@ &nbsp;·&nbsp; 60 fps<br>Work in progress &nbsp;·&nbsp; Scripted Metal study</div></header>
+<div class="layout"><section class="theatre" id="stage" aria-label="Encounter player">
+<video controls playsinline preload="metadata" src="@MOVIE@" aria-label="Saint Orra encounters"></video>
+<div class="labels"><div class="nameBlock"><span id="number" class="number"></span><h2 id="current"></h2></div><span id="frame"></span></div>
+<div id="group"></div>
+<p id="note"></p>
+<div id="track" aria-label="Choose an encounter"></div>
+<div class="controls">
+<button id="prev" title="Previous encounter">← Previous</button><button id="next" title="Next encounter">Next →</button>
+<button id="back" aria-label="Previous frame">−1 frame</button><button id="ahead" aria-label="Next frame">+1 frame</button>
+<button id="repeat" aria-pressed="false">Loop enemy</button>
+<select id="speed" aria-label="Playback speed"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select>
+</div>
+<p class="key">Numbers match the game’s <kbd>@FLAG@</kbd> option. Use <kbd>←</kbd> and <kbd>→</kbd> for encounters, <kbd>,</kbd> and <kbd>.</kbd> for frames, and <kbd>Space</kbd> to play or pause.<br>Frame numbers refer to the selected encounter. @CUE@</p>
+<p id="problem" role="alert" hidden>Keep the original @MOVIE@ beside this page to play the film. The stills below remain available.</p>
+</section>
+<section><div class="bar"><input id="search" type="search" placeholder="Find a name or number" aria-label="Search all @TOTAL@ encounters"></div>
+<div id="grid"></div><p id="empty" hidden>No matching encounter.</p></section></div>
+<footer><span>@DEVICE@ &nbsp;·&nbsp; Build @BUILD@ &nbsp;·&nbsp; @COUNT@ frames</span><a href="@MOVIE@">Open the full film ↗</a></footer></main>
+<script>
+const roster=@ITEMS@;
+const $=key=>document.getElementById(key), player=document.querySelector('video'), rate=60;
+const entriesPerGroup=@GROUPS@, families=@FAMILIES@, first=@FIRST@;
+const pad=n=>String(n).padStart(2,'0');
+const stamp=f=>pad(Math.floor(f/3600))+':'+pad(Math.floor(f/60)%60);
+let active=-1,repeat=false,request=-1;
+const heads=[], cards=[], bars=[];
+function create(tag,cls,label){const el=document.createElement(tag);el.className=cls;el.textContent=label||'';return el;}
+function frameAt(t){return Math.min(@COUNT@-1,Math.max(0,Math.floor(t*rate+.0001)))}
+function watch(f){
+ const id=roster.findLastIndex(r=>r.start<=f);
+ const e=roster[id];
+ if(active!==id){
+  if(active>=0){cards[active].setAttribute('aria-current','false');bars[active].className=''}
+  active=id;cards[id].setAttribute('aria-current','true');bars[id].className='chosen';
+  $('current').textContent=e.name;$('number').textContent='#'+pad(id+first);
+  $('group').textContent=families[Math.floor(id/entriesPerGroup)].toUpperCase()+(e.review?'   ·   '+e.review.toUpperCase():'');
+  $('note').textContent=e.note;
+ }
+ $('frame').textContent='Frame '+(f-e.start+1)+' / '+e.n+'    ·    '+stamp(f);
+}
+function play(){const p=player.play();if(p)p.catch(()=>{if(player.error)$('problem').hidden=false;})}
+function seek(f,resume){
+ f=Math.max(0,Math.min(@COUNT@-1,f));request=f;watch(f);
+ if(!resume)player.pause();
+ player.currentTime=(f+.18)/rate;
+ if(resume)play();
+}
+function select(id,scroll=false){
+ id=(id+roster.length)%roster.length;
+ seek(roster[id].start,true);
+ if(scroll && matchMedia('(max-width:930px)').matches)$('stage').scrollIntoView({block:'start'});
+}
+function step(by){let e=roster[active];let lo=repeat?e.start:0, hi=repeat?e.start+e.n-1:@COUNT@-1;
+ seek(Math.min(hi,Math.max(lo,(request>=0?request:frameAt(player.currentTime))+by)),false)}
+function update(){
+ if(player.paused||player.seeking||request>=0)return;
+ const f=frameAt(player.currentTime),e=roster[active];
+ if(repeat && f>=e.start+e.n)seek(e.start,true);else watch(f);
+}
+for(const e of roster){
+ const id=e.id;
+ if(id%entriesPerGroup===0){const h=create('h3','',families[id/entriesPerGroup]);heads.push(h);$('grid').append(h)}
+ const btn=create('button','card');btn.title=e.name+' · '+stamp(e.start);btn.setAttribute('aria-current','false');
+ const img=create('img','');img.alt='';img.src=e.still;
+ const label=create('span','caption');label.append(create('span','number',pad(id+first)),create('span','name',e.name));
+ btn.append(img,create('time','',stamp(e.start)),label);
+ if(e.review)btn.append(create('span','review',e.review));
+ btn.onclick=()=>select(id,true);$('grid').append(btn);cards.push(btn);
+ const bar=create('button','');bar.style.flex=String(e.n);bar.title=btn.title;bar.setAttribute('aria-label',btn.title);bar.onclick=()=>select(id);
+ $('track').append(bar);bars.push(bar);
+}
+player.poster=roster[0].still;
+player.onseeked=()=>{if(player.seeking)return;request=-1;watch(frameAt(player.currentTime))};
+player.ontimeupdate=update;
+player.onended=()=>{if(repeat)select(active)};
+player.onerror=()=>{$('problem').hidden=false};
+player.onplay=()=>{function sync(){update();if(!player.paused)requestAnimationFrame(sync)}requestAnimationFrame(sync)};
+$('prev').onclick=()=>select(active-1);$('next').onclick=()=>select(active+1);
+$('repeat').onclick=()=>{repeat=!repeat;$('repeat').setAttribute('aria-pressed',String(repeat))};
+$('back').onclick=()=>step(-1);$('ahead').onclick=()=>step(1);
+$('speed').onchange=()=>player.playbackRate=Number($('speed').value);
+$('search').oninput=()=>{
+ const q=$('search').value.trim().toLowerCase().replace(/^#/,'');let any=false;
+ for(const e of roster){
+  const visible=!q||e.name.toLowerCase().includes(q)||pad(e.id+first)===q||String(e.id+first)===q||families[Math.floor(e.id/entriesPerGroup)].toLowerCase().includes(q);
+  cards[e.id].hidden=!visible;any ||= visible;
+ }
+ heads.forEach((h,i)=>h.hidden=cards.slice(i*entriesPerGroup,(i+1)*entriesPerGroup).every(c=>c.hidden));$('empty').hidden=any;
+};
+document.onkeydown=ev=>{
+ if(['INPUT','SELECT','VIDEO','A'].includes(ev.target.tagName)||(ev.target.tagName==='BUTTON'&&ev.key===' ')||ev.metaKey||ev.ctrlKey||ev.altKey)return;
+ if(ev.key==='ArrowLeft')select(active-1);
+ else if(ev.key==='ArrowRight')select(active+1);
+ else if(ev.key===',')step(-1);else if(ev.key==='.')step(1);
+ else if(ev.key===' ')player.paused?play():player.pause();else return;
+ ev.preventDefault();
+};
+watch(0);
+function readHash(){
+ const match=/^#(\d{1,2})$/.exec(location.hash);
+ if(!match||Number(match[1])<first||Number(match[1])-first>=roster.length)return;
+ const e=roster[Number(match[1])-first];
+ player.poster=e.still;
+ seek(e.start,false);
+}
+window.addEventListener('hashchange',readHash);readHash();
+if(player.error)$('problem').hidden=false;
+</script></body></html>
