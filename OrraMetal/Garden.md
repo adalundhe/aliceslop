@@ -1,0 +1,28 @@
+# A tended walk through the burial ground
+
+## Failure seen
+
+The four views in Churchyard04.jpg show unbroken city setts under the monuments and no distinction between a crossing and a planted plot. In Monuments04/0008.png, inspected at 3840 × 2160 through a local JPEG copy, the head profiles survive the fog but the lower half of the view is mostly repeating paving. Every grave has the same long pale lid and the yews rise through hard paving. The first grave on each side also shares the same headstone seed because multiplying a side by column zero yields zero.
+
+The ground needs to tell us where visitors have walked, where a family still comes to tend a grave, and where the grass has had time to come back. [Syndicate at 00:12.65](https://www.youtube.com/watch?v=AipoSjA0HwM&t=12s) in the reviewed local study-ridge.jpg contact sheet sets a difficult standard for foliage breaking up the paving. [Bloodborne at 01:21](https://www.youtube.com/watch?v=4yGjXXaTrhE&t=81s), study-4yGjXXaTrhE-81.jpg, retains strong surface joints through snow. Neither comparison establishes fidelity in the final mesh.
+
+## Evidence and interpretation
+
+| Record | Geometry and limits |
+|---|---|
+| [Historic England, York Cemetery, 1837 ground and 1848 extension](https://historicengland.org.uk/listing/the-list/list-entry/1001596) | York’s former rolled gravel walks later grassed over. Its register also records modern perennial planting on graves. Keep the central walk in use and let secondary tracks wear through turf. The grave planting is an interpretation, with no claim that the modern ecological plan existed in the 1840s. |
+| [Historic England, Kensal Green](https://historicengland.org.uk/listing/the-list/list-entry/1000817) and [Mansfield](https://historicengland.org.uk/listing/the-list/list-entry/1001604) | Kensal Green retains grass and gravel routes within a level cemetery by an industrial canal. The Mansfield inventory describes early photographic evidence of evergreen trees and shrubs. Fit the burial ground to its two industrial street crossings. Add dark basal clumps under the existing yews and keep the walls. |
+| [Historic England, cemetery monuments, types and causes of deterioration](https://historicengland.org.uk/advice/caring-for-heritage/cemeteries-and-burial-grounds/monuments/) | Kerbs can disappear for mowing. Chest tomb panels can have iron corner cramps. Wetting, pollution, algae and lichen leave different marks. Vary surviving kerbs, show a few short oxide-coloured cramps and shade stone bases, pilasters and undersides. These are authored colours, with no claim of a measured decay rate or structural simulation. |
+| [Caring for God’s Acre, grassland management illustrations](https://www.caringforgodsacre.org.uk/wp-content/uploads/2023/01/ACTION-PACK-2023-for-web.pdf) and [RHS, Helleborus niger](https://www.rhs.org.uk/plants/8575/helleborus-niger/details) | The management guidance distinguishes short and medium grass. The RHS describes leathery dark foliage and white to pink bowls up to 8 cm across on a plant up to 30 cm. Use broken clumps beside clipped plots and small angled pale cups inside selected kerbs. The static palette depicts a cold-season garden. The present calendar does not drive flowering. |
+
+## Fit and cost
+
+See [Garden.inl](Garden.inl) and [Monuments.inl](Monuments.inl) for the joined plot construction. The original shaft opening, street approaches and single 24 cm supporting boundary remain. One flush ground mesh replaces the large paving rectangle from Y 880 to 5000 cm. The graded centre occupies the same Z 0 plane as the old walk. Separate vertices at the flush gravel edge keep each triangle in one material. A turned, smaller-scale mineral chart uses the existing Stone input. Check for repeated setts or unstable relief at grazing angles. The broad turf uses vertex tint and roughness.
+
+The 32 marker positions, head heights, tree contacts and lamp positions are unchanged. Planting alternates in short family groups across rows. A cut offering always keeps its flat seat at Z 30 cm. Planted beds lose the freestanding votive. Stone and cramp geometry stays in the associated meshSolid span. Soft leaves and tufts are added outside those spans. Plant height at kerb edges is decorative and provides no new walking surface. The main aisle and secondary paths keep their existing navigation. There are no new entities, clocks, effects, weather bindings or draw pipelines.
+
+The floor contributes 2,658 net vertices and 4,806 net triangles. Conservative incremental bounds from the loops are under 16,000 vertices and 19,000 triangles per near cemetery and 5,800 vertices and 8,000 triangles at the second level. The latter keeps the ground, coarse tufts and one bloom per planted plot, and drops loose leaves, some clumps, low ironwork and inlays. The existing distant empty cemetery and skyline remain unchanged. These are upper bounds on source geometry. Actual GPU time, ray costs, visibility packet counts and residency are unmeasured.
+
+## Required visual criticism
+
+See the [combined review](Streetwork.md) for the first measured results. Compare the same Monuments04 camera, a low view from either entrance and the side passage at both detail levels. Check path edges for cracks, leaked grass under the kerbs, detached leaves, floating offerings, missing marker shadows, a conspicuous paired planting pattern, sharp detail changes and new flicker in rain or snow. Verify City, Botany and Yew proofs at Bell Street and the remote cemetery. The original tall yew crown still reads as a cluster of pointed lobes in the captured view. This ground correction leaves that silhouette and the distant building repetition unresolved.

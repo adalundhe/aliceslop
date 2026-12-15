@@ -1,0 +1,45 @@
+# Lily Quay · the warehouse roof
+
+## Where the work is visible
+
+The earlier Wharf13 Quay still is a reduced view of the native 3840 × 2160 capture on 180680c755dd, from (10545,2470,0) cm. I inspected that still and the Wharf13 doors crop. The warehouse line recedes in long level strips, with almost no change of profile on the unpowered buildings. The crane and hung load interrupt the view. The nearest roof is outside the Quay image and completely absent from the door crop. The crop is useful for matching the hoist to the paired leaves and for checking that the new roof does not obscure that row. It cannot demonstrate a good roofline. There is no post-change image in this review.
+
+Use a normal traversal take with `--site 9 --yaw .34 --zoom 1.75 --climate 2180` to look beyond the crate toward (3,0) and (4,0). This is a composition estimate. The fixed downward inclination and 36 mm lens leave little clearance at the top of the screen. Check nearby work separately in play by looking roughly 20° upward at yaw .62 from Lily Quay, then move to the opposite bridge approach to uncover the other gable. Compare a powered bay, a free end, the ridge vent and a hoist from a moving diagonal through the stream transitions. Review silhouettes, shadows, slivers of sky, transmission in the existing windows, sheets of rain falling through wood, damp stains in closed corners and the lamp-lit foreground separately.
+
+## Records used
+
+These observations are from the linked survey text and official descriptions. No restricted media, game models or generated pictures were taken into the work.
+
+* [St Katharine Docks, The Arup Journal 1970 issue 3, PDF p. 15](https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1970-issue-3.pdf#page=15). The study records Philip Hardwick's six London warehouses of 1827–29. Among the measured dimensions are an internal grid of 3.7 × 5.5 m, beams 305 × 355 mm and a height around 24 m to the parapet. Cross walls separated the stacks into fire divisions. Hip roofs covered with slate sat behind parapets. The existing Orra opening pitch of 3.65 m suggests a comparable scale for a bay. Each Orra warehouse is much smaller, with a 33.5 m frontage. The London study supports separation of the engine bay, heavy timber and a change of height at a division. Our exposed gables draw from other examples.
+* [Allerston Cornmill, North Yorkshire, NHLE 1149553](https://historicengland.org.uk/listing/the-list/list-entry/1149553). An early nineteenth-century mill with later changes has a slate roof. A projecting gabled timber housing for lifting goods, called a lucam, stands over double board doors. Align one such housing with a loading bay and maintain clear ground below its nose. The form is appropriate to a trade in sacks and grain. The record does not establish the contents of every Orra store.
+* [6 Fleet Street, Liverpool, NHLE 1376153](https://historicengland.org.uk/listing/the-list/list-entry/1376153). The early nineteenth-century warehouse has substantial landing beams, paired openings and a hoist beam projecting under a gable. This informs the lintel, overhanging axle support and the legible shadow beneath the housing. The listing gives neither pulley dimensions nor the arrangement of Orra's lifting gear.
+* [Flax Warehouse, Shrewsbury, NHLE 1428731](https://historicengland.org.uk/listing/the-list/list-entry/1428731?section=official-list-entry). The warehouse of about 1810 was converted to malting in 1897–98. There are nine bays and an attic. The east gable has numerous cast-iron tie plates and a high opening. Here a pair of tie ends register the approximate bearing positions on the exterior gable. Their repeated placement describes two roof timbers. The original has more plates and a different opening.
+* [51 and 53 Richmond Street, Manchester, NHLE 1270835](https://historicengland.org.uk/listing/the-list/list-entry/1270835). The probably c.1860 workshop or textile warehouse combines a square-headed loading opening, a projecting stage, slate and three round iron tie plates. This supports the circular pattress with its square central nut, applied to a gable in our scheme. No dimensions were inferred from the catalogue photograph.
+* [Former brewery at Hull, NHLE 1197724](https://historicengland.org.uk/listing/the-list/list-entry/1197724). The 1867 building combines slate roofs of more than one profile, coping, stacks and ventilation. The industrial roofscape can retain a rhythm while distinguishing the use of a particular roof. The domed brewery lantern is specific to that building.
+* [Factory east of Mill Court, Barnard Castle, NHLE 1218937](https://historicengland.org.uk/listing/the-list/list-entry/1218937?section=official-list-entry). This probably late nineteenth-century former mill addition has graduated slates, exposed beam ends and a raised wooden ventilator along part of the ridge, with louvred sides. A low screened ventilator and its small cap therefore give a distinct alternative to a projecting hoist. Its exact extent, colour and location here are design choices.
+
+## Original section
+
+All dimensions below are authored in centimetres. The existing 3400 × 863 × 49 deck remains the contact surface. The loft begins at its top. Its eaves sit at y = 3520 and 4460, 38.5 cm beyond the deck on each side. Closed soffits meet the existing deck walls. The front lip clears the door frames at y = 3536 by 16 cm. A ridge 246–336 cm higher than the eave over a run of 470 cm gives approximately 28–36°. Each end has a 32 cm coped wall. The near casting carries dark iron pattress plates, nuts and a screened upper opening. The slope and end plates persist at distance.
+
+The existing pump coordinate decides which end remains flat. Its masonry cylinder and shaft retain their previous placement, outlet and dimensions. A separating wall at x = 1952.5 or 3047.5 cm fits between loading bays. The cylinder radius is 274 cm at its foot. The narrowest clear interval to the wall is 108.5 cm before dressing. No new loft touches the pump windows or the boiler outlet.
+
+Each roof uses the shared placement family, atlas identity, original deck anchor, signed authoring parcel and a dedicated part key. Three of six choices favour a single hoist, two a ridge vent and one an uninterrupted loft. These are intended weights. Individual outcomes follow the stable placement hash. A permitted bay, width, rise, timber and slate grade vary independently of worker order and distance. Deposit darkens the more porous parts. Braces follow the cheek above the valley, side boards sit in shade, and the visible raised lifting wheel is stationary. This fixed structural work acquires no ticking entity, new material index, light or dynamic state. There is no moving line, working winch, simulated interior or new climbing route.
+
+## Weather, contacts and cost
+
+The upper skins publish the same planes used by the near mesh. Each half-pitch uses a local rectangular catchment. A hoist cuts a full strip from the front pitch and replaces it with two roofs draining to either side. The vent divides each half into two full strips and a shorter middle strip ending at the throat. A pair of cap slopes takes the remaining area. Existing slates continue under the vent as backing. The runoff rectangles end at its sides. Keys 128–135 are local to this construction. There is no charge for the flat deck beneath. The narrow coping, the projected tip of the lifting beam and the retained level pump deck shed locally without their own drips. The downward hem is tucked inside the spill line.
+
+The clear main widths are 3286 cm on an uninterrupted store and 2158.5 cm on a powered one. At 940 cm depth the respective projected areas are 308.884 m² and 202.899 m². The hoist adds 3.976–4.872 m² of forward projection. The vent adds no plan area. The existing contact slab is authoritative for free bodies. The new cladding and pitches provide overhead rain cover and visible triangles only. They do not create an extra collision shell above the slab. Check falling free bodies separately if high warehouse traversal becomes available.
+
+| Added submitted triangles per warehouse by topology | Detailed | Street | Distance | Skyline |
+| --- | ---: | ---: | ---: | ---: |
+| Plain loft | 226 | 90 | 38 | 38 |
+| Hoist | 388 | 144 | 56 | 56 |
+| Ventilator | 376 | 120 | 52 | 52 |
+
+Street drops the pulley, fine boarding, individual nuts and ventilator standards. The distant shells omit applied iron, screens, braces, trim, hatch panels and the projecting beam. They retain the two pitches, coped ends, closed cheeks and the selected secondary roof. This is a count from construction, with no claim about GPU timing. Check native 4K frame intervals, acceleration and mesh uploads, resolution, memory and the 60 Hz recording independently.
+
+## Measured result
+
+The three adjacent warehouses have 8, 2 and 5 lips. The calculated exposed areas match across near and street resolution at 202.899, 308.884 and 313.308 m² respectively. [Run log](../Saved/OrraMetal/Environment/Arcade14C/LoftTest.log) · [Game evidence and limitations](HarbourReview.md)

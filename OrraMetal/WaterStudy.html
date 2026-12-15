@@ -1,0 +1,97 @@
+<section id="waterStudy" aria-labelledby="studyTitle">
+<style>
+#waterStudy {margin:3.5rem 0 4.6rem}
+#waterStudy header {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1em}
+#waterStudy h2 {margin:.4em 0}
+#waterStudy p {max-width:76ch}
+#waterStudy [hidden] {display:none}
+#waterStudy .ports {position:relative;isolation:isolate;background:#0b1314;overflow:hidden;aspect-ratio:16/9}
+#waterStudy .ports img {position:absolute;top:var(--y);left:var(--x);width:var(--width);height:auto;max-width:none}
+#waterStudy .crop {position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#waterStudy .ports:after {content:'';position:absolute;inset-block:0;left:var(--cut);width:1px;background:#fff9}
+#waterStudy .surround {display:flex;gap:.8em;align-items:baseline;flex-wrap:wrap}
+#waterStudy .surround label:first-of-type {flex:1}
+#waterStudy .surround output {margin-left:auto}
+#waterStudy a {color:#efe0be}
+#waterStudy .waterRange {flex:1;min-width:7rem;width:100%;accent-color:#dfb477}
+#waterStudy output {font-variant-numeric:tabular-nums}
+#waterStudy .readout {padding:.4em 0;color:#c7c0ae}
+#waterStudy button[aria-pressed=true] {background:#ddb780;color:#161f1e}
+</style>
+<header><h2 id="studyTitle">At the waterline</h2><a href="../../../OrraMetal/Harbour.md">Quay field notes ↗</a></header>
+<p>Look under the hanging load and behind the plants. The case blocks rain from above. How far do the ripples carry into shelter?</p>
+<nav><label>View <select name="bay"><option value="9">Lily Quay</option><option value="3">Black Conduit</option></select></label>
+<label>Crop <select name="crop"></select></label>
+<div class="frames" aria-label="Picture at 60 Hz">
+<button type="button" data-picture="31">31</button><button type="button" data-picture="32">32</button><button type="button" data-picture="33">33</button><button type="button" data-picture="34">34</button>
+</div></nav>
+<figure>
+<div class="ports" style="--cut:50%"><img class="right" alt=""><div class="crop"><img class="left" alt=""></div></div>
+<nav><label for="port">Left</label><select id="port"></select>
+<input type="range" class="waterRange" value="50" min="0" max="100" aria-label="Width of the left capture">
+<label for="starboard">Right</label><select id="starboard"></select></nav>
+<div class="surround"><a class="l">Left PNG</a><a class="r">Right PNG</a><output class="readout" aria-live="polite"></output></div>
+</figure>
+<p>These are independent stationary 4K captures from the game. The weather settings change the illumination with the water. When comparing builds, use matching weather. The flash in the storm is strongest around picture 32.</p>
+<script>
+(()=>{
+ const groups=__STATIONS__;
+ const study=document.getElementById('waterStudy'),q=s=>study.querySelector(s);
+ const bay=q('[name=bay]'),crop=q('[name=crop]'),layer=q('.ports'),left=q('#port'),right=q('#starboard');
+ const images=[q('img.left'),q('img.right')],choices=[left,right],out=q('output'),slider=q('.waterRange');
+ const cuts={all:[0,0,3840,2160],margin:[2320,997,684,310],edge:[1900,1300,950,633]};
+ const shots=[...study.querySelectorAll('[data-picture]')];
+ let frame=32,ticket=0;
+ function mask(){
+    layer.style.setProperty('--cut',slider.value+'%');
+ }
+ function region(){
+    const [x,y,w,h]=cuts[crop.value];
+    layer.style.aspectRatio=w+'/'+h;
+    layer.style.setProperty('--x',(-100*x/w)+'%');
+    layer.style.setProperty('--y',(-100*y/h)+'%');
+    layer.style.setProperty('--width',(384000/w)+'%');
+ }
+ async function select(){
+    const request=++ticket;
+    const suffix='/'+String(frame).padStart(4,'0')+'.png';
+    const urls=choices.map(menu=>menu.value+suffix);
+    for(const button of shots)button.setAttribute('aria-pressed',String(+button.dataset.picture===frame));
+    q('a.l').href=urls[0];q('a.r').href=urls[1];
+    out.textContent='Loading picture '+frame;
+    layer.style.visibility='hidden';
+    try{
+       await Promise.all(images.map((image,index)=>{
+          image.src=urls[index];
+          image.alt=choices[index].selectedOptions[0].textContent+' · '+frame;
+          return image.decode();
+       }));
+       if(request!==ticket)return;
+       if(images.some(im=>im.naturalWidth!==3840||im.naturalHeight!==2160))throw Error('Unpaired frame size');
+       layer.style.visibility='visible';
+       out.textContent='Picture '+frame+' · '+(frame/60).toFixed(3)+' s'+(urls[0]===urls[1]?' · Same capture':'');
+    }catch(error){if(request===ticket)out.textContent='Unable to read both 4K captures'}
+ }
+ function choose(){
+    const quay=bay.value==='9';
+    crop.replaceChildren(new Option('Whole frame','all'));
+    if(quay)crop.add(new Option('Bank and flags','margin'));
+    crop.add(new Option('Footing','edge'));
+    crop.value=quay?'margin':'all';
+    const modes=quay?[['Calm','Calm'],['Gust','Wind'],['Wet','Storm']]:[['Lock','Storm']];
+    const ids=Object.keys(groups).sort((a,b)=>a-b);
+    for(const m of choices){
+       m.replaceChildren();
+       for(const id of ids)for(const [tag,txt] of modes)m.add(new Option(txt+' · '+groups[id],tag+id));
+    }
+    left.value=(quay?(ids.length>1?'Wet':'Gust'):'Lock')+ids[0];
+    right.value=(quay?'Wet':'Lock')+ids[ids.length-1];
+    right.disabled=left.disabled=left.options.length<2;
+    region();return select();
+ }
+ for(const button of shots)button.onclick=()=>{frame=+button.dataset.picture;return select()};
+ bay.onchange=choose;crop.onchange=region;slider.oninput=mask;
+ left.onchange=right.onchange=select;choose();
+})();
+</script>
+</section>

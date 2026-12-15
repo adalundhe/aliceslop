@@ -1,0 +1,30 @@
+# Vale, the terrace and the water tables
+
+The Bell Street walk used to have roughly the same density of things at either edge of the street. A handful of bright flowers stood out, but the building above them could have housed almost any trade. A broad strip down the middle remained completely empty until the next arch. Look at the reflected patch beneath the lamp, the shutters at the end of the vista and the strip of kerb near the player. Each should suggest a different use.
+
+## Mourning flowers
+
+* [Covent Garden Flower Women, London Museum](https://www.londonmuseum.org.uk/collections/v/object-432050/covent-garden-flower-women/) describes a late nineteenth-century flower trade and sales of small bouquets. [St Helens shopfront study, p. 11](https://www.sthelens.gov.uk/media/2409/Shopfronts-June-2011/pdf/Shopfronts_SPD_2010.pdf?m=1644496297667#page=11) and [IHBC, Context 138](https://ihbconline.co.uk/context/138/25/) informed the painted fascia, projecting cover, moulded edges and restricted lettering.
+* [Science Museum Group, funeral train headboard](https://collection.sciencemuseumgroup.org.uk/objects/co207571/headboard-wreath-for-locomotive-hauling-queen-victorias-funeral-train) describes preserved light-coloured flowers and dark mourning ribbons in 1901. Its scale and function belong to a railway. Here a fictional florist supplies smaller memorials to the neighbourhood.
+* [Frontages.inl](Frontages.inl) constructs original painted capitals from strokes, terminal serifs and circular segments on the face and return. It attaches the sign at the existing cover line. Evergreen folds, two ranks of bracts and a folded wine-coloured ribbon wrap 29, 34 and 42 cm radius hoops over the rail or at the piers. The small attached cards suggest repeat visits. The marks on those cards are strokes, without legible names. The bright lettering uses the normal material path. The ornaments are static, with no claim of individual collision or physical wetting.
+* Check from both sides for a reversed letter, a sign buried in its blind, floating cards, and shimmer as the lamp reflection crosses the channel. Keep the original street clearance. A few decorations cannot address the absence of wider traffic, daily occupations or differentiated interiors.
+
+## Closed residential bays
+
+[Worksop, Bassetlaw Council, figure 6.69 and §6.107](https://www.bassetlaw.gov.uk/media/1102/listed-buildings-conservation-areas-and-other-heritage-assets-guide-oct-2013-update.pdf#page=43) identifies four-panel joinery and Gothic revival influence. [West Oxfordshire design guide, windows and doors](https://filkins.org.uk/wp-content/uploads/2021/12/Design-Guides-1-20-1-1.pdf#page=85) describes solid fielded doors with a separate glazed head. [Queen’s Road appraisal](https://www.richmond.gov.uk/queens_road_conservation_area_appraisal) describes variation across houses of differing type and status.
+
+The outer plinth stops on either side of the entrance. The middle lower window becomes a four-panel door with dark reveals and a separate leaded head. A closer approach adds column bases, capitals, a mail slot and ironwork. The 112 and 134 cm leaf widths, 216 cm height and 44 cm light are local design dimensions. These remain closed, backed by the original solid wall. The shared case builder never places joinery across a mews or ladder approach.
+
+## Other street work
+
+The [terraces](Terrace.md) carry roof and window silhouettes towards the horizon. [Gutters](Gutter.md) collect several distinct kinds of material at the water table. The [burial ground](Garden.md) separates the crossing from the planted ground. Read these as source notes and design limits for their respective systems.
+
+The first candidate failed the botany check. The same closed tissue mesh that makes the lilies now makes folded leaves on the ground. Both were charged to a single cut-flower budget. The revised check preserves the original flower bounds and splits out the ground at both detail levels. Each bank must have all 28 folded blades. Removing a triangle must invalidate the closure of either population. The planted graves are a third class. Their near and medium views share one winter rose per planted bed, with two secondary blossoms close up.
+
+## The first combined pass, build 60eda79b
+
+The [resident window check](../Saved/OrraMetal/Environment/wards3.log) measured 586,628 → 649,118 vertices, 298,186 → 331,905 triangles and 138 fixtures unchanged at Bell Street. By distance band the triangles changed from 235,032 to 243,518, 48,678 to 63,571, 6,374 to 11,270 and 8,102 to 13,546. A 3.6% rise in the closest band hides an 11.3% rise across the entire resident mesh. The extra silhouette and window cost at distance remains significant. City, tile, mews, Irish yew, botany, shelter, render tile and skyline checks passed together. The original cut flower bounds hold.
+
+* [Vale](../Previews/Reviews/Environment/Vale07/0008.png) shows both signs readable with the expected winding. The wreath on the pier survives at a distance. The regular surface, overly clean shop returns and apparent loss of building depth under the arch remain conspicuous.
+* [Churchyard walk](../Previews/Reviews/Environment/Churchyard07.mp4) has [180 consecutive 60 Hz frames](../Saved/OrraMetal/Environment/Churchyard07.proof) at 3840 × 2160 using the scripted walk, site 100 and climate 2180. Offline median and p95 GPU times were 16.325 and 18.171 ms. At frames 0, 59, 119 and 179 the path and planted sides separate, but the turf reads as smoothed colour, the path edge zigzags, and the yews and stacked windows repeat. The ground still lacks convincing surface relief. The pale distant windows in [the other direction](../Previews/Reviews/Environment/Monuments07/0008.png) are almost rectangular cutouts.
+* [Court](../Previews/Reviews/Environment/Terrace07/0008.png) verifies retention of the open passage in one view. It fails as a roofline comparison because the viewer is under cover. The interior surfaces also remain too empty.
