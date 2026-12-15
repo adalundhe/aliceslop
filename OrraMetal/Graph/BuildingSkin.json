@@ -1,0 +1,24 @@
+{
+  "version":1,
+  "name":"BuildingSkin",
+  "domain":"shader",
+  "about":"Permanent outdoor contamination before the removable layers and current rain. Dense residue darkens sheltered recesses. A pale salt fringe follows the top of the splash zone.",
+  "inputs":{"rise":"float","wash":"float","stain":"float","cavity":"float","wall":"float"},
+  "nodes":[
+    {"id":"reach","op":"mix","args":[14,104,"wash"],"xy":[252,32]},
+    {"id":"excess","op":"sub","args":["rise","reach"],"xy":[490,32]},
+    {"id":"foot","op":"smoothstep","args":[-24,17,"excess"],"xy":[732,32]},
+    {"id":"damp","op":"sub","args":[1,"foot"],"xy":[954,32]},
+    {"id":"edge","op":"abs","args":["excess"],"xy":[732,186]},
+    {"id":"dust","op":"smoothstep","args":[0,12,"edge"],"xy":[954,186]},
+    {"id":"salt","op":"sub","args":[1,"dust"],"xy":[1182,186]},
+    {"id":"porous","op":"sub","args":[1,"cavity"],"xy":[254,380]},
+    {"id":"settle","op":"mul","args":["porous",0.29],"xy":[493,380]},
+    {"id":"grime","op":"add","args":["stain","settle"],"xy":[733,380]},
+    {"id":"smoke","op":"smoothstep","args":[0.46,0.94,"grime"],"xy":[954,380]},
+    {"id":"splash","op":"mul","args":["damp","wall"],"xy":[1182,32]},
+    {"id":"mineral","op":"mul","args":["salt","wall"],"xy":[1410,186]},
+    {"id":"trace","op":"mul","args":["mineral","wash"],"xy":[1640,186]}
+  ],
+  "outputs":{"soot":"smoke","toe":"splash","bloom":"trace"}
+}

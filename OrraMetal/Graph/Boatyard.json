@@ -1,0 +1,31 @@
+{
+ "version":1,
+ "name":"Boatyard",
+ "domain":"shader",
+ "about":"An exposed end takes water below the cut. A worn coat lets the grain through first at a split and on the extremities. These are permanent traces, separate from the current film of water.",
+ "inputs":{"endCm":"float","edgeCm":"float","weather":"float","wash":"float","joint":"float","fibre":"float","exposure":"float"},
+ "nodes":[
+  {"id":"penetration","op":"mix","args":[0.75,14,"wash"],"xy":[230,20]},
+  {"id":"reach","op":"sub","args":["endCm","penetration"],"xy":[444,20]},
+  {"id":"farCut","op":"smoothstep","args":[-2.0,3.75,"reach"],"xy":[638,20]},
+  {"id":"endBand","op":"sub","args":[1,"farCut"],"xy":[820,20]},
+  {"id":"faceBand","op":"smoothstep","args":[0,1.6,"edgeCm"],"xy":[230,158]},
+  {"id":"edgeBand","op":"sub","args":[1,"faceBand"],"xy":[444,158]},
+  {"id":"edgeLoss","op":"mul","args":["edgeBand","weather"],"xy":[638,158]},
+  {"id":"milling","op":"mul","args":["edgeLoss",0.46],"xy":[820,158]},
+  {"id":"split","op":"mul","args":["joint",1.37],"xy":[230,288]},
+  {"id":"dust","op":"mul","args":["weather",0.66],"xy":[230,412]},
+  {"id":"tone","op":"sub","args":[0.53,"fibre"],"xy":[230,536]},
+  {"id":"stain","op":"add","args":["dust","split"],"xy":[444,375]},
+  {"id":"surface","op":"mul","args":["tone",0.62],"xy":[444,525]},
+  {"id":"grit","op":"add","args":["stain","surface"],"xy":[638,416]},
+  {"id":"handling","op":"mul","args":["exposure",0.21],"xy":[638,554]},
+  {"id":"damage","op":"add","args":["milling","grit"],"xy":[820,324]},
+  {"id":"depth","op":"add","args":["damage","handling"],"xy":[1010,386]},
+  {"id":"loss","op":"smoothstep","args":[0.69,1.065,"depth"],"xy":[1210,386]},
+  {"id":"water","op":"mul","args":["endBand","wash"],"xy":[1010,20]},
+  {"id":"grainDepth","op":"smoothstep","args":[0.45,0.90,"grit"],"xy":[1010,214]},
+  {"id":"check","op":"mul","args":["endBand","grainDepth"],"xy":[1210,150]}
+ ],
+ "outputs":{"crack":"check","damp":"water","chip":"loss","rub":"edgeLoss"}
+}
