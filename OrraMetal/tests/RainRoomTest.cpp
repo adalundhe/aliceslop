@@ -59,7 +59,8 @@ void stereo( RainCue a, RainCue b ) {
 } // namespace
 
 int main() {
-	static_assert( std::is_trivially_copyable_v<SoundMix> && sizeof( SoundMix ) == 40 );
+	static_assert( std::is_trivially_copyable_v<SoundMix> &&
+				   sizeof( SoundMix ) == 40 + sizeof( combat::ImpactMix ) + sizeof( ambience::FilterMix ) );
 	City city;
 	city.stream( V3{} );
 	weather::Climate air;

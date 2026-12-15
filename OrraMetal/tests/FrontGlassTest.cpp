@@ -8,7 +8,21 @@ using namespace orra::wet_lens;
 using physics::field::Column;
 constexpr V3 gravity{ 0, 0, -9.80665f }, axis{ 1, 0, 0 };
 constexpr float dt = 1.f / 120.f;
-const auto& design = resources::CoverGlass::ClearFilter.data;
+
+// A fixture for the earlier fluorinated sample from Li et al. retains
+// the independent high-angle and unshaded arrival tests.
+Design fluorinated() {
+	auto d = resources::CoverGlass::ClearFilter.data;
+	d.advancingDeg = 122.f;
+	d.recedingDeg = 110.f;
+	d.retention = .59f;
+	d.drag = 63.f;
+	d.hoodMm = 0.f;
+	d.coverPupilMm = 3.f;
+	d.recoverySeconds = 0.f;
+	return d;
+}
+const auto design = fluorinated();
 const auto coat = Coating::from( design );
 
 void geometry() {
@@ -49,7 +63,8 @@ void geometry() {
 				 areaError, shiftError, momentError );
 	assert( areaError < 2.e-5 && shiftError < .0002 && momentError < .0004 );
 }
-void impactLaw() {
+void impactLaw( const Design& design ) {
+	const auto coat = Coating::from( design );
 	float largest = 0.f;
 	for ( float r : { .24f, .52f, .97f, 1.83f } ) {
 		float previous = 0.f;
@@ -66,13 +81,21 @@ void impactLaw() {
 				const double lhs = B * B *
 								   ( 3. * ( 1. - std::cos( double( pi ) * design.advancingDeg / 180. ) ) +
 									 .7 * we * std::sqrt( ( B - 1. ) / re ) );
-				largest = std::max( largest, float( std::abs( lhs / ( 12. + .5 * we ) - 1. ) ) );
+				// When an equilibrium wet footprint already exceeds the
+				// solution, no additional spread is required. Check the
+				// inequality at that bound and equality everywhere else.
+				const double residual = lhs / ( 12. + .5 * we ) - 1.;
+				if ( hit.ratio == 1.f )
+					assert( residual >= -.00003 );
+				else
+					largest = std::max( largest, float( std::abs( residual ) ) );
 			}
 			if ( n % 37 )
 				continue;
 			Bead b{ {}, {}, sphere * r * r * r, 0, 0, 0, hit };
 			const float rest = coat.foot * std::cbrt( b.mm3 );
-			for ( float time : { 0.f, hit.toPeak * .5f, hit.toPeak, .003f, .025f, .32f } ) {
+			const float settled = hit.toPeak + 13.f * recoilTime( b, design, coat );
+			for ( float time : { 0.f, hit.toPeak * .5f, hit.toPeak, .003f, .025f, .32f, settled } ) {
 				b.age = time;
 				shape( b, design, coat );
 				const double h = b.radiusMm * std::sqrt( ( 1. - b.cosine ) / ( 1. + b.cosine ) );
@@ -81,7 +104,7 @@ void impactLaw() {
 				assert( b.radiusMm >= rest - .00001f && b.radiusMm <= hit.ratio * rest + .00001f );
 				if ( time == hit.toPeak )
 					assert( std::abs( b.radiusMm - hit.ratio * rest ) < .00001f );
-				if ( time == .32f )
+				if ( time == settled || ( time == .32f && design.recedingDeg > 90.f ) )
 					assert( b.radiusMm == rest );
 			}
 		}
@@ -126,7 +149,8 @@ struct Trial {
 	Mount frame = mount( {}, axis, design );
 	Trial() {
 		camera = world.create();
-		attach( world, camera, { 749, 8, 23 } );
+		static const Resource<Design> plate{ resources::CoverGlass::ClearFilter.uuid, design };
+		attach( world, camera, { 749, 8, 23 }, plate );
 		air.condition( { { -4, 0, 0 }, gravity, 1, 0, 0, 12, .87f } );
 	}
 	const Film& wet() const { return read( world, camera ).film(); }
@@ -156,6 +180,14 @@ void arrivalTime() {
 				move( film, design, coat, {}, seconds, 0.f );
 		} );
 		assert( film.count == 1 && std::abs( film.beads[0].age - f * dt ) < 1.e-7f );
+		assert( film.contacts.used == 1 && !film.contacts.excess );
+		const auto& arrived = film.contacts.events[0];
+		assert( std::abs( arrived.fraction - ( 1.f - f ) ) < 1.e-6f );
+		assert( std::abs( arrived.diameterMm - 2 * r ) < 1.e-6f && arrived.normalMps == normal );
+		assert( std::abs( arrived.volumeMm3 - film.beads[0].mm3 ) < 1.e-5f );
+		assert( std::abs( arrived.across ) <= arrived.radial && arrived.radial <= 1.f );
+		supply( film, design, coat, step, Catchment{}, random, []( float ) {} );
+		assert( !film.contacts.used && film.count == 1 );
 		film.beads[0].position = {};
 		Packet frame;
 		frame.project( glass, { 3840, 2160 }, 3840, 864, 457, 1.333f );
@@ -212,8 +244,13 @@ void exposure() {
 				const auto cap = packet.caps[j];
 				for ( int k = 0; k < 33; ++k ) {
 					const float angle = 2.f * pi * ( k + .5f ) / 33.f;
-					const V2 pos = cap.xy + .999f * ( cap.z + packet.scale.z ) *
-												V2{ std::cos( angle ), std::sin( angle ) };
+					const V2 direction = { std::cos( angle ), std::sin( angle ) };
+					const auto foot = unpackFoot( packet.tiles.outline[j], cap.w );
+					const V2 axis = { foot.x, foot.y }, transverse = { -foot.y, foot.x };
+					const float u = direction.x, v = direction.y;
+					const V2 edge = axis * ( foot.stretch * u + foot.bow * ( v * v - foot.mean ) ) +
+									transverse * ( v / foot.stretch );
+					const V2 pos = cap.xy + .999f * ( cap.z * edge + packet.scale.z * simd_normalize( edge ) );
 					const V2 uv = .5f + pos / packet.scale.xy;
 					if ( simd_any( uv < 0.f ) || simd_any( uv >= 1.f ) )
 						continue;
@@ -248,7 +285,8 @@ void exposure() {
 int main() {
 	std::setbuf( stdout, nullptr );
 	geometry();
-	impactLaw();
+	impactLaw( design );
+	impactLaw( resources::CoverGlass::ClearFilter.data );
 	arrivalTime();
 	transport();
 	exposure();

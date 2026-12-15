@@ -3,6 +3,8 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 #include "Lighting/CapOptics.h"
+#include "Lighting/FrontGlass.hpp"
+#include <cstring>
 #include <array>
 #include <cstdio>
 #include <fstream>
@@ -36,47 +38,266 @@ string program( const string& base, const string& files ) {
 	auto shader = read( files + "/FrontGlass.metal" );
 	const auto end = shader.find( "fragment half4 coverRadiance" );
 	require( end != string::npos, "No gatherPupil region" );
-	return read( base + "/Shared.h" ) + read( base + "/Lighting/Transport.h" ) +
-		   read( base + "/Lighting/Pupil.h" ) + read( files + "/CapOptics.h" ) + shader.substr( 0, end ) +
+	return read( base + "/Shared.h" ) + read( base + "/Lighting/Transport.h" ) + read( files + "/Pupil.h" ) +
+		   read( files + "/CapOptics.h" ) + shader.substr( 0, end ) +
 		   R"METAL(
 struct In {float4 uv,scale,cap;};
 kernel void probe(const device In* rays [[buffer(0)]],const device wet_lens::Index* idx [[buffer(1)]],
-    device float4* dst [[buffer(2)]],texture2d<float> field [[texture(0)]],uint i [[thread_position_in_grid]]){
+    device float4* dst [[buffer(2)]],constant uint& baseline [[buffer(3)]],texture2d<float> field [[texture(0)]],texture2d<float> dome [[texture(1)]],uint i [[thread_position_in_grid]]){
     In r=rays[i];
     device const float4* bead=&rays[i].cap;
-    dst[i]=wet_lens::gatherPupil(r.uv.xy,idx[i==0u?0:(i==4u?2:1)],bead,r.scale,r.uv.zw,field);
+    dst[i]=wet_lens::gatherPupil(r.uv.xy,idx[i==0u?0:(i==4u?2:(i>=baseline?3:1))],bead,r.scale,r.uv.zw,field,dome);
 }
+
+kernel void section(const device wet_lens::Index& idx [[buffer(0)]],
+                    const device float4* caps [[buffer(1)]],
+                    device float4* dst [[buffer(2)]],
+                    constant float4& scale [[buffer(3)]],
+                    texture2d<float> field [[texture(0)]],
+                    texture2d<float> dome [[texture(1)]],
+                    uint2 p [[thread_position_in_grid]]) {
+    const float2 pos=(float2(p)+.5f-128.f)*.04f;
+    const float2 uv=.5f+pos/scale.xy;
+    dst[p.y*256+p.x]=wet_lens::gatherPupil(uv,idx,caps,scale,float2(1.f,16.f/9.f),field,dome);
+}
+
 )METAL";
 }
-V4 expected( Input x ) {
+V4 expected( Input x, unsigned packed ) {
 	const V2 uv = x.uv.xy, projection = x.uv.zw;
 	const V2 delta = ( uv - .5f ) * x.scale.xy - x.cap.xy;
 	const float distance = simd_length( delta );
-	if ( distance >= x.cap.z + x.scale.z || x.scale.w == 1.f )
+	if ( x.scale.w == 1.f )
 		return {};
 	const float cover = w::overlap( x.scale.z, x.cap.z, distance ).fraction;
 	const V2 axis = distance > 1.e-7f ? delta / distance : V2{ 1, 0 };
 	const V2 perp = { -axis.y, axis.x };
 	const auto eye = simd_normalize( simd_make_float3( ( uv - .5f ) / projection, 1.f ) );
 	const V2 slope{ simd_dot( eye.xy, axis ), simd_dot( eye.xy, perp ) };
-	const auto pencil = w::pencil( x.scale.z, x.cap.z, distance, x.cap.w, x.scale.w, slope );
+	const V2 g = { .016f, .138f };
+	const V2 localG = { simd_dot( axis, g ), simd_dot( perp, g ) };
+	const auto pencil = w::pencil( x.scale.z, x.cap.z, distance, x.cap.w, x.scale.w, slope,
+								   w::boundedLoad( localG, x.cap.z, x.cap.w ) );
 	V3 light{};
-	for ( unsigned i = 0; i < 8; i++ ) {
-		auto stripe = w::stripe( pencil, i );
-		if ( stripe.area <= 0.f )
-			continue;
-		for ( unsigned j = 0; j < 6; j++ ) {
-			auto q = w::refractAt( pencil, stripe, j );
-			if ( q.fraction <= 0.f || q.ray.z <= 0.f )
+	auto collect = [&]( const w::Exit& q, V2 axis ) {
+		const V2 perp = { -axis.y, axis.x };
+		if ( q.fraction <= 0.f || q.ray.z <= 0.f )
+			return;
+		V2 p = .5f + ( axis * q.ray.x + perp * q.ray.y ) * projection / std::max( 1.e-4f, q.ray.z );
+		V2 t = V2{ .5f / 64, .5f / 32 };
+		V2 planar = axis * q.ray.x + perp * q.ray.y;
+		V2 on = simd_clamp( p, V2{ 0, 0 }, V2{ 1, 1 } );
+		V2 outside = ( p - on ) * V2{ 64, 32 };
+		float r = std::min( 1.f, .25f * simd_dot( outside, outside ) );
+		float edge = r * r * ( 3.f - 2.f * r );
+		V2 other = .5f + .5f * planar / std::sqrt( 1.f + q.ray.z );
+		other = simd_clamp( other, t, 1.f - t );
+		p = simd_clamp( p, t, 1.f - t );
+		light +=
+			q.fraction * ( ( 1.f - edge ) * V3{ p.x, p.y, 1.f } + edge * V3{ 1.f - other.y, other.x, 1.f } );
+	};
+	if ( packed ) {
+		const auto f = w::unpackFoot( packed, x.cap.w );
+		const V2 forward{ f.x, f.y }, lateral{ -f.y, f.x };
+		auto local = [&]( V2 v ) -> V2 { return { simd_dot( v, forward ), simd_dot( v, lateral ) }; };
+		V2 tilt = local( g );
+		tilt.x *= f.stretch;
+		tilt.y /= f.stretch;
+		const auto b = w::stream( f, local( delta ), local( eye.xy ), w::boundedLoad( tilt, x.cap.z, x.cap.w ),
+								  x.scale.z, x.cap.z, x.cap.w, x.scale.w );
+		float area = 0;
+		for ( unsigned i = 0; i < 8u; ++i ) {
+			auto span = w::acrossFlow( b, i );
+			area += 2.f * span.area;
+			if ( span.area > 0.f )
+				for ( unsigned j = 0; j < 6u; ++j )
+					collect( w::throughFlow( b, span, j ), forward );
+		}
+		const float frac = area / ( 3.14159265359f * b.p * b.p );
+		const float covered = w::projectedFilm( b, area );
+		return simd_make_float4( light * ( covered / std::max( 1.e-9f, frac ) ), covered );
+	}
+	if ( cover > 0.f ) {
+		for ( unsigned i = 0; i < 8; i++ ) {
+			auto stripe = w::stripe( pencil, i );
+			if ( stripe.area <= 0.f )
 				continue;
-			V2 p = .5f + ( axis * q.ray.x + perp * q.ray.y ) * projection / std::max( 1.e-4f, q.ray.z );
-			V2 t = V2{ .5f / 64, .5f / 32 };
-			p = simd_clamp( p, t, 1.f - t );
-			light += q.fraction * V3{ p.x, p.y, 1.f };
+			for ( unsigned j = 0; j < 6; j++ ) {
+				auto q = w::refractAt( pencil, stripe, j );
+
+				collect( q, axis );
+			}
 		}
 	}
-	return simd_make_float4( light * std::min( 1.f, cover / std::max( 1.e-9f, light.z ) ), cover );
+	V4 base = simd_make_float4( light * std::min( 1.f, cover / std::max( 1.e-9f, light.z ) ), cover );
+	const float s = simd_length( eye.xy );
+	if ( cover >= 1.f || s <= x.cap.w )
+		return base;
+	const auto a = s > 1.e-7f ? eye.xy / s : V2{ 1.f, 0.f };
+	const V2 geometry{ simd_dot( a, delta ), simd_dot( V2{ -a.y, a.x }, delta ) };
+	const auto c = w::crown( x.scale.z, x.cap.z, geometry, x.cap.w, x.scale.w, s, eye.z );
+	if ( !( c.hi > c.lo ) )
+		return base;
+	light = V3{};
+	float total = 0;
+	for ( unsigned panel = 0; panel < 3; ++panel )
+		for ( unsigned i = 0; i < 8; ++i )
+			for ( unsigned side = 0; side < 2; ++side ) {
+				auto span = w::crescent( c, panel, i, side == 1 );
+				if ( span.area <= 0.f )
+					continue;
+				for ( auto ny : w::crossCrown ) {
+					const auto path = w::acrossCrown( c, span, ny );
+					total += path.covered;
+					collect( path.through, a );
+					collect( path.reflected, a );
+				}
+			}
+	if ( total == 0.f )
+		return base;
+	const float assigned = w::intercepted( c, cover, total );
+	return base + simd_make_float4( light * ( assigned / total ), assigned );
 }
+
+// Read the actual packed pupil response over 10.24 mm of glass.
+// A constant incident blue field bounds energy. The red/green ramp
+// reveals a moved ray. The alpha integral is invariant under a change
+// in stretch, entry point, rotation, petal phase or pupil width.
+void spread( id<MTLDevice> gpu, id<MTLLibrary> lib, id<MTLCommandQueue> queue, id<MTLTexture> field,
+			 id<MTLTexture> dome ) {
+	NSError* error = nil;
+	auto pipeline = [gpu newComputePipelineStateWithFunction:[lib newFunctionWithName:@"section"] error:&error];
+	require( pipeline != nil, "No section kernel", error );
+	const auto bytes = MTLResourceStorageModeShared;
+	auto index = [gpu newBufferWithLength:sizeof( w::Index ) options:bytes];
+	auto caps = [gpu newBufferWithLength:sizeof( V4 ) * w::capacity options:bytes];
+	auto out = [gpu newBufferWithLength:sizeof( V4 ) * 256 * 256 options:bytes];
+	require( index && caps && out, "No section buffers" );
+	unsigned regions = 0;
+	auto run = [&]( const w::Packet& p ) {
+		std::memcpy( index.contents, &p.tiles, sizeof( p.tiles ) );
+		std::memcpy( caps.contents, p.caps.data(), p.caps.size() * sizeof( V4 ) );
+		auto cmd = [queue commandBuffer];
+		auto e = [cmd computeCommandEncoder];
+		[e setComputePipelineState:pipeline];
+		[e setBuffer:index offset:0 atIndex:0];
+		[e setBuffer:caps offset:0 atIndex:1];
+		[e setBuffer:out offset:0 atIndex:2];
+		[e setBytes:&p.scale length:sizeof( V4 ) atIndex:3];
+		[e setTexture:field atIndex:0];
+		[e setTexture:dome atIndex:1];
+		[e dispatchThreads:MTLSizeMake( 256, 256, 1 ) threadsPerThreadgroup:MTLSizeMake( 8, 8, 1 )];
+		[e endEncoding];
+		[cmd commit];
+		[cmd waitUntilCompleted];
+		require( cmd.status == MTLCommandBufferStatusCompleted, "Cover section", cmd.error );
+		auto src = static_cast<const V4*>( out.contents );
+		std::vector<V4> image( src, src + 65536 );
+		++regions;
+		for ( unsigned j = 0; j < image.size(); ++j ) {
+			auto c = image[j];
+			require( std::isfinite( simd_reduce_add( c ) ) && simd_reduce_min( c ) >= 0.f && c.w <= 1.00001f &&
+						 simd_reduce_max( c.xyz ) <= c.w + .00002f,
+					 "Unbounded cover flux" );
+			if ( !( j % 256 ) || j % 256 == 255 || j < 256 || j >= 255 * 256 )
+				require( c.w == 0.f, "Section clipped" );
+		}
+		return image;
+	};
+	w::Filter glass{ { &resources::CoverGlass::ClearFilter, {}, { 364, 0, 42 } } };
+	auto& f = glass.glass.state;
+	auto pack = [&] {
+		w::Packet p{};
+		p.project( glass, V2{ 3840, 2160 }, 3840.f, 61.44f, 457.f, 1.333f );
+		return p;
+	};
+	auto area = []( const std::vector<V4>& x ) {
+		double a = 0;
+		for ( auto c : x )
+			a += c.w;
+		return .0016 * a;
+	};
+	auto blank = run( pack() );
+	require( area( blank ) == 0, "Wet dry cover" );
+	double worst = 0, ridge = 0, curl = 0;
+	f.count = 1;
+	auto& b = f.beads[0];
+	b.mm3 = .8f;
+	b.age = .5f;
+	b.cosine = .725f;
+	b.radiusMm = 1.f;
+	b.position = V2{ .013f, -.076f };
+	for ( unsigned code : { 0x1131u, 0x4214u, 0x03f8u } ) {
+		b.signature = code;
+		for ( float stretch : { 0.f, .64f, 1.86f } ) {
+			b.stretch = stretch * V2{ .6f, .8f };
+			for ( unsigned wet : { 0u, 255u } ) {
+				auto p = pack();
+				require( p.samples == 1 && p.visible == 1 && p.tiles.material[0] == code,
+						 "Missing impact signature" );
+				p.tiles.material[0] |= wet << 16;
+				if ( wet )
+					p.caps[0].w = .994f;
+				auto image = run( p );
+				double exact = 0, moved = 0;
+				for ( int j = 0; j < 2048; ++j ) {
+					double d = ( j + .5 ) / 2048;
+					double t = std::clamp( ( d - .24 ) / .66, 0., 1. );
+					exact += 2 * d *
+							 ( .84 + .16 * ( 1. - d * d ) +
+							   .16 * d * d * ( wet / 255. ) * ( 3. - 2. * t ) * t * t ) /
+							 2048;
+				}
+				exact *= w::pi * ( .65 + .34 * ( code & 255u ) / 255. );
+				double err = std::abs( area( image ) / exact - 1. );
+				worst = std::max( worst, err );
+				for ( unsigned j = 0; j < image.size(); ++j ) {
+					auto c = image[j];
+					V2 uv = .5f + .04f * ( V2{ float( j % 256 ), float( j / 256 ) } - 127.5f ) / p.scale.xy;
+					moved += simd_length( c.xy - c.z * uv ) * .0016;
+				}
+				if ( wet )
+					ridge = std::max( ridge, moved );
+				else
+					curl = std::max( curl, moved );
+				if ( code == 0x1131u && !stretch && !wet ) {
+					auto part = p;
+					part.tiles.absent[0] = 43690u;
+					auto one = run( part );
+					for ( unsigned k = 0; k < image.size(); ++k )
+						require( simd_reduce_max( simd_abs( image[k] - one[k] * 3.f ) ) < .00002f,
+								 "Exposure lost" );
+					part.tiles = {};
+					require( area( run( part ) ) == 0., "Stale tile" );
+				}
+			}
+		}
+	}
+	f = {};
+	auto& g = f.trail;
+	g.used = 1;
+	g.marks[0] = { V2{ -1.2f, -1.6f }, V2{ 1.2f, 1.6f }, .28f, .041f, .06f, .01f };
+	auto full = run( pack() );
+	g.used = 2;
+	g.marks[1] = g.marks[0];
+	g.marks[0].last = {};
+	g.marks[1].first = {};
+	auto parts = run( pack() );
+	float seam = 0;
+	for ( unsigned i = 0; i < full.size(); ++i )
+		seam = std::max( seam, simd_reduce_max( simd_abs( full[i] - parts[i] ) ) );
+	w::drain( f, 3.f );
+	const auto thin = area( run( pack() ) );
+	w::drain( f, 2.f );
+	const auto gone = area( run( pack() ) );
+	std::printf( "%u sections, %u samples. Area error %.6g, wet shift %.5g steady %.5g. Trail weight %.6g -> "
+				 "%.6g -> %.6g seam %.6g\n",
+				 regions, 65536 * regions, worst, ridge, curl, area( full ), thin, gone, seam );
+	std::fflush( stdout );
+	require( worst < .004 && ridge > .02 && curl > .02, "Impact silhouette or refraction" );
+	require( gone == 0. && thin > 0. && thin < area( full ) && seam < .00005f, "Rivulet discontinuity" );
+}
+
 void run( const string& base, const string& files ) {
 	auto gpu = MTLCreateSystemDefaultDevice();
 	auto queue = [gpu newCommandQueue];
@@ -112,19 +333,33 @@ void run( const string& base, const string& files ) {
 			 mipmapLevel:0
 			   withBytes:ramp.data()
 			 bytesPerRow:64 * sizeof( V4 )];
-	std::array<w::Index, 3> idx{};
+	auto dome = [gpu newTextureWithDescriptor:td];
+	require( dome != nil, "Camera needs an incident hemisphere" );
+	for ( auto& q : ramp )
+		q = V4{ 1.f - q.y, q.x, 1.f, 1.f };
+	[dome replaceRegion:MTLRegionMake2D( 0, 0, 64, 32 )
+			mipmapLevel:0
+			  withBytes:ramp.data()
+			bytesPerRow:64 * sizeof( V4 )];
+	spread( gpu, lib, queue, field, dome );
+	std::array<w::Index, 4> idx{};
 	for ( unsigned i = 0; i < w::rows * w::columns; i++ ) {
 		idx[1].present[i] = 1u;
 		idx[1].mask[i][0] = 1u;
 	}
+	idx[1].acceleration[0] = .016f;
+	idx[1].acceleration[1] = .138f;
 	idx[2] = idx[1];
 	idx[2].absent[0] = 43690u;
+	idx[3] = idx[1];
+	idx[3].outline[0] = 97 * 256 + 201;
+
 	Input centre{ { .5f, .5f, 1.f, 16.f / 9.f }, { 62, 34.875f, 1.4f, 1.333f }, { 0, 0, 1.4f, -.43837115f } };
 	std::vector<Input> tests{ centre, centre, centre, centre, centre };
 	tests[2].scale.w = 1.f;
 	tests[3].cap.x = 4.f;
 	for ( float pupil : { .18f, .75f, 1.4f, 2.25f, 5.f } )
-		for ( float cosine : { -.43837115f, -.2f, .07f } )
+		for ( float cosine : { -.43837115f, -.2f, .07f, .64f, .716f, .923f } )
 			for ( int y = -16; y <= 16; y++ )
 				for ( int x = -32; x <= 32; x++ ) {
 					Input t = centre;
@@ -135,6 +370,13 @@ void run( const string& base, const string& files ) {
 							   ( pupil + t.cap.z ) * V2{ float( x ) / 32, float( y ) / 16 };
 					tests.push_back( t );
 				}
+	const size_t baseline = tests.size();
+	require( tests.size() > 5, "Spherical cases" );
+	for ( size_t i = 5; i < baseline; ++i )
+		if ( tests[i].cap.w > .63f ) {
+			auto test = tests[i];
+			tests.push_back( test );
+		}
 	auto input = [gpu newBufferWithBytes:tests.data()
 								  length:tests.size() * sizeof( Input )
 								 options:MTLResourceStorageModeShared];
@@ -147,7 +389,10 @@ void run( const string& base, const string& files ) {
 	[e setBuffer:input offset:0 atIndex:0];
 	[e setBuffer:bins offset:0 atIndex:1];
 	[e setBuffer:out offset:0 atIndex:2];
+	const unsigned firstStream = unsigned( baseline );
+	[e setBytes:&firstStream length:sizeof( firstStream ) atIndex:3];
 	[e setTexture:field atIndex:0];
+	[e setTexture:dome atIndex:1];
 	[e dispatchThreads:MTLSizeMake( tests.size(), 1, 1 ) threadsPerThreadgroup:MTLSizeMake( 32, 1, 1 )];
 	[e endEncoding];
 	[cmd commit];
@@ -160,13 +405,18 @@ void run( const string& base, const string& files ) {
 	require( simd_reduce_max( simd_abs( actual[4] * 3.f - actual[1] ) ) < .00001f, "Lost shutter duty" );
 	V4 peak{};
 	double total = 0;
-	size_t dark = 0, angular = 0;
+	size_t dark = 0, angular = 0, outside = 0;
 	for ( size_t i = 1; i < tests.size(); ++i ) {
 		auto value = actual[i];
+		auto r = tests[i];
+		float d = simd_length( ( r.uv.xy - .5f ) * r.scale.xy - r.cap.xy );
+		if ( i < baseline && d >= r.scale.z + r.cap.z && value.w > 1.e-4f )
+			outside++;
 		require( std::isfinite( simd_reduce_add( value ) ) && simd_all( value >= 0.f ) &&
 					 value.z <= value.w + 1.e-6f && value.w <= 1.f,
 				 "Invalid transmission" );
-		auto err = simd_abs( value - expected( tests[i] ) * ( i == 4 ? 1.f / 3.f : 1.f ) );
+		auto err = simd_abs( value - expected( tests[i], i >= baseline ? idx[3].outline[0] : 0u ) *
+										 ( i == 4 ? 1.f / 3.f : 1.f ) );
 		peak = simd_max( peak, err );
 		total += simd_reduce_max( err );
 		if ( value.w > .01f && value.z == 0.f )
@@ -179,7 +429,9 @@ void run( const string& base, const string& files ) {
 				 gpu.name.UTF8String, tests.size(), actual[1].z, angular, dark, peak.x, peak.y, peak.z, peak.w,
 				 total / ( tests.size() - 1 ) );
 	std::fflush( stdout );
-	require( angular > 100 && dark > 100 && simd_reduce_max( peak ) < .0003f && total / tests.size() < .00002,
+	std::printf( "Exclusively air-side beams %zu\n", outside );
+	require( outside > 50 && angular > 100 && dark > 100 && simd_reduce_max( peak ) < .0003f &&
+				 total / tests.size() < .00002,
 			 "Lens CPU / GPU mismatch" );
 }
 } // namespace

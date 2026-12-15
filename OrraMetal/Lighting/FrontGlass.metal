@@ -4,12 +4,45 @@
 namespace wet_lens {
 constexpr sampler cone(filter::linear,mip_filter::linear,address::clamp_to_edge);
 
-inline float3 transfer(Pencil pencil,float2 axis,float2 projection,texture2d<float> field,
-                       float covered){
+inline float3 directionOnDome(float2 uv){
+    float2 q=2.f*uv-1.f;
+    float r2=dot(q,q);
+    // Extend the last angle into square corners for the mip chain.
+    q*=rsqrt(max(1.f,r2));
+    float z=saturate(1.f-r2);
+    return float3(q*sqrt(1.f+z),z);
+}
+inline float2 domeAt(float2 planar,float z){
+    return .5f+.5f*planar*rsqrt(1.f+z);
+}
+
+inline float3 directionSample(Exit q,float2 axis,float2 projection,texture2d<float> field,texture2d<float> dome){
+    if(q.fraction<=0.f || q.ray.z<=0.f)return 0.f;
     const float2 size=float2(field.get_width(),field.get_height());
     const float2 scale=projection*size;
     const float2 ortho=float2(-axis.y,axis.x);
     const float area=scale.x*scale.y;
+    const float domeDensity=float(dome.get_width()*dome.get_height())*.125f;
+    const float iz=1.f/max(1.e-4f,q.ray.z);
+    const float2 planar=axis*q.ray.x+ortho*q.ray.y;
+    const float2 uv=.5f+planar*projection*iz;
+    const float2 outside=size*(uv-saturate(uv));
+    const float coneArea=q.solidAngle*area*iz*iz*iz;
+    const float side=dot(outside,outside);
+    float edge=smoothstep(0.f,4.f,side);
+    float3 value=0.f;
+    if(edge<1.f){
+        float lod=.5f*log2(max(1.f,coneArea+4.f*side));
+        value=field.sample(cone,saturate(uv),level(lod)).rgb*(1.f-edge);
+    }
+    if(edge>0.f){
+        float lod=.5f*log2(max(1.f,q.solidAngle*domeDensity));
+        value+=dome.sample(cone,domeAt(planar,q.ray.z),level(lod)).rgb*edge;
+    }
+    return q.fraction*value;
+}
+inline float3 transfer(Pencil pencil,float2 axis,float2 projection,texture2d<float> field,
+                       float covered,texture2d<float> dome){
     float weight=0.f;
     float3 image=0.f;
     for(uint i=0u;i<8u;++i){
@@ -18,29 +51,176 @@ inline float3 transfer(Pencil pencil,float2 axis,float2 projection,texture2d<flo
         for(uint j=0u;j<6u;++j){
             const Exit q=refractAt(pencil,span,j);
             if(q.fraction<=0.f || q.ray.z<=0.f)continue;
-            const float iz=1.f/max(1.e-4f,q.ray.z);
-            const float2 uv=.5f+(axis*q.ray.x+ortho*q.ray.y)*projection*iz;
-            const float2 outside=size*(uv-saturate(uv));
-            // A finite angular cone spreads over more image area near a
-            // critical ray. Outside the captured cone, extend the measured
-            // edge with a growing footprint, approaching the scene mean.
-            const float coneArea=q.solidAngle*area*iz*iz*iz;
-            const float lod=.5f*log2(max(1.f,coneArea+4.f*dot(outside,outside)));
-            image+=q.fraction*field.sample(cone,saturate(uv),level(lod)).rgb;
+            image+=directionSample(q,axis,projection,field,dome);
             weight+=q.fraction;
         }
     }
-    // A fully internally reflected ray cannot escape by successive hits
-    // on the same sphere. Energy returning to the barrel leaves this path.
     return image*min(1.f,covered/max(1.e-9f,weight));
 }
+inline float4 gatherCrown(Crown c,float base,float2 axial,float2 projection,
+                          texture2d<float> field,texture2d<float> dome){
+    if(!(c.hi>c.lo))return 0.f;
+    float4 result=0.f;
+    for(uint panel=0u;panel<3u;++panel)
+    for(uint i=0u;i<8u;++i)
+    for(uint side=0u;side<2u;++side){
+        const Crescent arc=crescent(c,panel,i,side!=0u);
+        if(arc.area<=0.f)continue;
+        for(uint j=0u;j<3u;++j){
+            const Exterior q=acrossCrown(c,arc,crossCrown[j]);
+            result.rgb+=directionSample(q.through,axial,projection,field,dome)
+                       +directionSample(q.reflected,axial,projection,field,dome);
+            result.w+=q.covered;
+        }
+    }
+    if(result.w>0.f){
+        const float corrected=intercepted(c,base,result.w);
+        result.rgb*=corrected/result.w;
+        result.w=corrected;
+    }
+    return result;
+}
+
+inline float4 gatherStream(Stream b,float2 axis,float2 projection,
+                       texture2d<float> field,texture2d<float> dome){
+    if(!(b.halfWidth>0.f))return 0.f;
+    float3 image=0.f;
+    float area=0.f;
+    for(uint i=0u;i<8u;++i){
+        const auto span=acrossFlow(b,i);
+        if(span.area<=0.f)continue;
+        area+=2.f*span.area;
+        for(uint j=0u;j<6u;++j){
+            const Exit q=throughFlow(b,span,j);
+            image+=directionSample(q,axis,projection,field,dome);
+        }
+    }
+    const float fraction=area/(3.14159265359f*b.p*b.p);
+    const float covered=projectedFilm(b,area);
+    return float4(image*(covered/max(1.e-9f,fraction)),covered);
+}
+
+
+
+// An advancing sheet has a different shape from the returning bead.
+// Resolve its irregular edge and optical thickness over the aperture.
+// All coordinates before projection are attached to the actual glass.
+inline float4 rivulet(float4 axis,uint packed,float2 point,float2 uv,float2 projection,float pupil,texture2d<float> field){
+    const float radius=float((packed>>16)&32767u)/4096.f;
+    const float h=float(packed&65535u)/262144.f;
+    const float2 delta=axis.zw-axis.xy;
+    const float length2=dot(delta,delta);
+    if(length2<1.e-9f||h<=0.f||radius<=0.f)return 0.f;
+    const float along=dot(point-axis.xy,delta)/length2;
+    const float m=sqrt(length2);
+    const float gap=abs(along-.5f)*m-.5f*m;
+    if(gap>=pupil)return 0.f;
+    const float2 n=float2(-delta.y,delta.x)/m;
+    const float u=dot(point-axis.xy,n);
+    if(abs(u)>radius+pupil)return 0.f;
+    // Share an end plane with the next section. Its complementary
+    // integral prevents a bright seam at every simulation step.
+    const float inv=1.f/max(pupil,1.e-5f);
+    const float aperture=.5f*(clamp(along*m*inv,-1.f,1.f)-clamp((along-1.f)*m*inv,-1.f,1.f));
+    float3 c=0.f;
+    float path=0.f;
+    for(uint k=0u;k<6u;++k){
+        const float2 p=across[k];
+        const float v=(u+p.x*pupil)/radius;
+        if(abs(v)>=1.f)continue;
+        const float lift=h*(1.f-v*v);
+        const float w=.5f*p.y*aperture*lift/(lift+.006f);
+        const float2 deflect=projection*n*(-.666f*h*v/radius);
+        c+=w*field.sample(cone,uv+deflect,level(.28f+1.35f*lift/(lift+.016f))).rgb;
+        path+=w;
+    }
+    return float4(c,path);
+}
+inline float4 filmEdge(float2 local,float radius,float phase,uint kind,float petal,float2 direction){
+    // The periodic edge and its angular derivative. The zero phase
+    // is vehicle-independent and stable in cover coordinates.
+    float r=max(.0001f,length(local));
+    float2 pt=local.x*direction+local.y*float2(-direction.y,direction.x);
+    float t=dot(pt,pt)>1.e-15f?atan2(pt.y,pt.x):0.f;
+    float f=float(kind)+1.f;
+    float a=3.f*t+phase, b=f*t+2.43f*phase, c=(f+3.f)*t-phase;
+    float norm=rsqrt(1.f+.64665f*petal*petal);
+    float q=(1.f+petal*(.94f*sin(a)+.56f*cos(b)+.31f*sin(c)))*norm;
+    float dq=petal*(2.82f*cos(a)-.56f*f*sin(b)+.31f*(f+3.f)*cos(c))*norm;
+    float2 axis=local/r;
+    return float4((axis-float2(-axis.y,axis.x)*dq/q)/q,r/(radius*q),q);
+}
+inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,float4 bead,float2 projection,
+    float4 scale,uint tag,texture2d<float> field,texture2d<float> dome){
+    const float2 axis=float2(f.x,f.y),ortho=float2(-f.y,f.x);
+    const float2 local=float2(dot(axis,delta),dot(ortho,delta));
+    float radius=bead.z;
+    float recoil=float((tag>>16)&255u)/255.f;
+    const float strength=float(tag&255u)/255.f;
+    const float phi=6.283185307f*float((tag>>8)&127u)/128.f;
+    const uint kind=4u+((tag>>2u)&3u);
+    const float petal=(.063f+.154f*recoil)*(.84f+strength*.38f);
+    const float a=f.stretch;
+    const float load=clamp((a-1.f)*.51f,0.f,1.f);
+    const float gap=abs(local.y)-1.53f*radius/a;
+    if(gap>scale.z||abs(local.x)>radius*(1.53f*a+2.2f*f.bow)+scale.z)return 0.f;
+    const float3 glass=float3(eye.xy/scale.w,sqrt(max(.001f,1.f-dot(eye.xy,eye.xy)/(scale.w*scale.w))));
+    float3 colour=0.f;
+    float mass=0.f;
+    // Finite pupil. Spiral samples are
+    // deterministic under camera movement, history resets and cuts.
+    constexpr uint samples=28u;
+    for(uint k=0u;k<samples;++k){
+        const float angle=2.39996323f*float(k);
+        const float2 p=local+scale.z*sqrt((float(k)+.5f)/float(samples))*float2(cos(angle),sin(angle));
+        const float v=p.y*a;
+        const float u=(p.x-f.bow*(v*v/radius-f.mean*radius))/a;
+        if(u*u+v*v>radius*radius*2.35f)continue;
+        float4 profile=filmEdge(float2(u,v),radius,phi,kind,petal,axis);
+        if(profile.z>=1.f)continue;
+        const float cap=1.f-bead.w*bead.w;
+        const float d=profile.z;
+        // The contact line pins while the centre continues to drain
+        // towards the rim. In s=d*d both 2(1-s) and 56*s^6*(1-s)
+        // integrate to one. The convex mix preserves the cap volume.
+        const float domeSlope=sqrt(cap)*d*rsqrt(max(.0001f,1.f-cap*d*d));
+        const float t=d*d;
+        const float h=sqrt(max(0.f,(1.f-bead.w)/(1.f+bead.w)));
+        const float mean=h*(3.f+h*h)/6.f;
+        const float edgeMix=(.74f+.23f*strength)*smoothstep(.67f,.99f,bead.w)*recoil;
+        const float radialSlope=2.f*mean*d*(.54f+40.88f*t*t*t*t*t*(7.f*t-6.f));
+        const float slope=mix(domeSlope,radialSlope,edgeMix);
+        const float2 gradient=profile.xy*slope;
+        const float2 localN=float2(gradient.x/a,a*gradient.y-2.f*f.bow*(v/radius)*gradient.x);
+        const float3 n=normalize(float3(axis*localN.x+ortho*localN.y,1.f));
+        const float ci=clamp(dot(n,glass),0.f,1.f);
+        const auto path=transport::dielectric(ci,scale.w);
+        const float body=1.f-d*d;
+        const float wetRim=smoothstep(.24f,.9f,d);
+        const float cover=(.65f+.34f*strength)*(1.f-.16f*t*(1.f-wetRim*recoil));
+        float weight=cover/float(samples);
+        // Do not lose the curled edge in the broad cone of the core.
+        const float omega=(.000023f+.00046f*strength+.000073f*recoil+.00057f*load)*(.12f+.88f*body);
+        if(path.cosT>0.f){
+            const float3 ray=scale.w*glass-(scale.w*ci-path.cosT)*n;
+            colour+=directionSample(Exit{ray,omega,weight*(1.f-path.reflection)},float2(1,0),projection,field,dome);
+        }
+        mass+=weight;
+    }
+    return float4(colour,mass);
+}
+
+
 inline float4 gatherPupil(float2 uv,const device Index& index,const device float4* caps,
-                           float4 scale,float2 projection,texture2d<float> field){
+                           float4 scale,float2 projection,texture2d<float> field,texture2d<float> dome){
     uint cell=min(uint(uv.x*float(columns)),columns-1u)+min(uint(uv.y*float(rows)),rows-1u)*columns;
     uint present=index.present[cell];
     if(!present || scale.w==1.f)return 0.f;
     const float2 point=(uv-.5f)*scale.xy;
     const float3 eye=normalize(float3((uv-.5f)/projection,1.f));
+    const float sinView=length(eye.xy);
+    const float2 axial=sinView>1.e-7f?eye.xy/sinView:float2(1.f,0.f);
+    const float2 lateral=float2(-axial.y,axial.x);
     float4 flux=0.f;
     while(present){
         const uint g=ctz(present);
@@ -53,16 +233,49 @@ inline float4 gatherPupil(float2 uv,const device Index& index,const device float
             mask&=mask-1u;
             const float2 delta=point-bead.xy;
             const float d2=dot(delta,delta);
-            const float support=scale.z+bead.z;
+            const unsigned outline=index.outline[id];
+            const uint tag=index.material[id];
+            if((tag&0x80000000u)!=0u){
+                flux+=rivulet(bead,tag,point,uv,projection,scale.z,field);
+                continue;
+            }
+            if(tag!=0u){
+                const WetFoot f=unpackFoot(outline,bead.w);
+                float reach=1.89f*bead.z*radialBound(f)+scale.z;
+                if(d2<reach*reach)flux+=fractionOfShutter*lamella(delta,point,uv,eye,f,bead,projection,scale,tag,field,dome);
+                continue;
+            }
+            if(outline){
+                const WetFoot f=unpackFoot(outline,bead.w);
+                const float reach=scale.z+bead.z*radialBound(f);
+                if(d2>=reach*reach)continue;
+                const float2 flow=float2(f.x,f.y);
+                const float2 crossAxis=float2(-flow.y,flow.x);
+                const float2 about=float2(dot(flow,delta),dot(crossAxis,delta));
+                const float2 sight=float2(dot(flow,eye.xy),dot(crossAxis,eye.xy));
+                const float2 g=float2(index.acceleration[0],index.acceleration[1]);
+                const float2 gravity=float2(dot(flow,g)*f.stretch,dot(crossAxis,g)/f.stretch);
+                const Stream b=stream(f,about,sight,boundedLoad(gravity,bead.z,bead.w),scale.z,bead.z,bead.w,scale.w);
+                flux+=fractionOfShutter*gatherStream(b,flow,projection,field,dome);
+                continue;
+            }
+            const float support=scale.z+projectedReach(bead.z,bead.w,sinView/eye.z);
             if(d2>=support*support)continue;
             const float d=sqrt(d2);
             const float fraction=overlap(scale.z,bead.z,d).fraction;
+            if(fraction<1.f && sinView>bead.w){
+                const float2 plane=float2(dot(delta,axial),dot(delta,lateral));
+                const auto c=crown(scale.z,bead.z,plane,bead.w,scale.w,sinView,eye.z);
+                flux+=fractionOfShutter*gatherCrown(c,fraction,axial,projection,field,dome);
+            }
             if(fraction<=0.f)continue;
             const float2 axis=d>1.e-7f?delta/d:float2(1.f,0.f);
             const float2 tangent=float2(dot(eye.xy,axis),dot(eye.xy,float2(-axis.y,axis.x)));
-            const Pencil cap=pencil(scale.z,bead.z,d,bead.w,scale.w,tangent);
+            const float2 accel=float2(index.acceleration[0],index.acceleration[1]);
+            const float2 localG=float2(dot(axis,accel),dot(float2(-axis.y,axis.x),accel));
+            const Pencil cap=pencil(scale.z,bead.z,d,bead.w,scale.w,tangent,boundedLoad(localG,bead.z,bead.w));
             flux.w+=fraction*fractionOfShutter;
-            if(cap.halfWidth>0.f)flux.rgb+=fractionOfShutter*transfer(cap,axis,projection,field,fraction);
+            if(cap.halfWidth>0.f)flux.rgb+=fractionOfShutter*transfer(cap,axis,projection,field,fraction,dome);
         }
     }
     return flux/max(1.f,flux.w);
@@ -83,9 +296,9 @@ fragment half4 coverRadiance(float4 pixel[[position]],texture2d<float> image[[te
 fragment half4 collectCover(float4 pixel[[position]],constant View& v[[buffer(1)]],
         const device wet_lens::Index& index[[buffer(2)]],const device float4* caps[[buffer(3)]],
         constant float4& scale[[buffer(4)]],constant float2& inverseSize[[buffer(5)]],
-        texture2d<float> field[[texture(1)]]){
+        texture2d<float> field[[texture(1)]],texture2d<float> dome[[texture(2)]]){
     const float2 uv=pixel.xy*inverseSize;
-    return half4(wet_lens::gatherPupil(uv,index,caps,scale,v.now.eyes.w/v.viewport.xy,field));
+    return half4(wet_lens::gatherPupil(uv,index,caps,scale,v.now.eyes.w/v.viewport.xy,field,dome));
 }
 fragment half4 rainLens(float4 pixel[[position]],constant View& v[[buffer(1)]],
         texture2d<float> frame[[texture(0)]],texture2d<float> flux[[texture(1)]]){
@@ -93,5 +306,49 @@ fragment half4 rainLens(float4 pixel[[position]],constant View& v[[buffer(1)]],
     const float4 response=flux.sample(screen,uv);
     const float3 rgb=frame.sample(screen,uv).rgb*(1.f-response.w)+response.rgb;
     return displayImage(uv,rgb,v);
+}
+
+// The front filter intercepts rays from outside the frame. Parameterize
+// its forward hemisphere by an equal-area disk. A texel subtends
+// 8/(size.x*size.y) sr away from the outer border, including the pole.
+fragment half4 coverDome(float4 pixel[[position]],constant View& v[[buffer(1)]],
+        constant float& invSide[[buffer(6)]],texture2d<float> frame[[texture(0)]],
+        const device uint* grid[[buffer(2)]],const device float4* fixtures[[buffer(3)]],
+        constant LocalShadows& maps[[buffer(5)]],const device ushort* fixtureIDs[[buffer(8)]],
+        constant DistrictMedia& medium[[buffer(10)]],const device uint* transfer[[buffer(14)]],
+        depth2d<float> moonDepth[[texture(29)]],depth2d<float> windowMap[[texture(31)]],
+        depth2d<float> nearMoon[[texture(33)]],depth2d<float> nearWindow[[texture(34)]],
+        texture3d<half> indirect[[texture(35)]],texture2d<ushort> gasMap[[texture(36)]],
+        texture2d<half> districtCover[[texture(39)]],depth2d<float> stroke[[texture(40)]],
+        texture3d<float> heavens[[texture(42)]],ORRA_RAY_ARGUMENTS){
+    const float2 uv=pixel.xy*invSide;
+    const float3 d=wet_lens::directionOnDome(uv);
+    if(d.z>.001f){
+        float2 forwardUV=.5f+(d.xy/d.z)*(v.now.eyes.w/v.viewport.xy);
+        if(all(forwardUV>=0.f)&&all(forwardUV<=1.f))
+            return half4(half3(frame.sample(screen,forwardUV).rgb),1.h);
+    }
+    // Reconstruct orthogonal camera rows without the temporal offsets.
+    // Increasing image y is down, but the second row of clip is up.
+    const float4x4 axes=transpose(v.now.clip);
+    const float3 forward=unit(axes[3].xyz);
+    const float3 right=unit(axes[0].xyz-forward*dot(axes[0].xyz,forward));
+    const float3 up=unit(axes[1].xyz-forward*dot(axes[1].xyz,forward));
+    const float3 dir=unit(d.x*right-d.y*up+d.z*forward);
+    const float3 start=v.now.eyes.xyz;
+    const float span=2.8284271f*invSide;
+    float3 incoming=air::environment(dir,v);
+    if(orraRaysEnabled){
+        auto h=orraTrace(ORRA_RAY_SCENE,start,dir,2.f,3150.f);
+        if(h.valid){
+            float3 c=secondary::radiance(h,dir,span,medium,v,maps,moonDepth,nearMoon,
+                windowMap,nearWindow,indirect,transfer,heavens,grid,fixtureIDs,fixtures,
+                gasMap,stroke,districtCover);
+            incoming=air::path(c,start,h.position,v,false);
+        }else if(v.bolt.w>0.f){
+            incoming+=storm::channel(start,dir,span,v,maps);
+        }
+    }
+    return half4(half3(incoming),1.h);
 }
 
