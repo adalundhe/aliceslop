@@ -1,0 +1,109 @@
+// Nell's Rest-space material fields. Inputs remain in the original chart
+// and posed centimetres even as the garment and hand deform.
+#pragma once
+#include "/Project/Private/NellOrnaments.ush"
+
+float2 NellTextileSlope(FMaterialPixelParameters Parameters, float3 PosedCm, float height)
+{
+    // Derive the tangent slope in the posed surface metric. A compressed
+    // wrinkle packs the grain together even if area is preserved.
+    float3 px = ddx(PosedCm), py = ddy(PosedCm);
+    float2 dx = float2(dot(px,Parameters.TangentToWorld[0]),dot(px,Parameters.TangentToWorld[1]));
+    float2 dy = float2(dot(py,Parameters.TangentToWorld[0]),dot(py,Parameters.TangentToWorld[1]));
+    float det = dx.x*dy.y-dx.y*dy.x;
+    float2 dh = float2(ddx(height),ddy(height));
+    float2 slope = float2(dh.x*dy.y-dh.y*dx.y,dh.y*dx.x-dh.x*dy.x);
+    return slope * (-det / (det*det+1.e-12));
+}
+
+// Pressed kid leather
+float3 NellGloveGrain(FMaterialPixelParameters Parameters, float2 RestXY, float2 RestZ, float Luma, float3 PosedCm)
+{
+    // Bind coordinates are cm. The two columns of the .blend noise stack
+    // have fractional detail 3.5 / 2.2 and octave falloff .68 / .66.
+    // Blend the normalized partial sums at adjacent detail levels.
+    const float gain[9] = { .390735,.265700,.180676,.122859,.040030,
+                            .465677,.307347,.202849,.024127 };
+    float3 bindCm = float3(RestXY, RestZ.x);
+    float pixelCm = max(length(ddx(bindCm)), length(ddy(bindCm)));
+    float2 hideField = 0.0;
+    [unroll] for (int level = 0; level < 9; ++level)
+    {
+        float frequency = level < 5 ? 1.86 * exp2(float(level)) : 22.6 * exp2(float(level-5));
+        float footprint = pixelCm * frequency;
+        float3 grainPos = bindCm * frequency;
+        float3 cell = floor(grainPos);
+        float3 f = frac(grainPos);
+        f = f*f*(3.0-2.0*f);
+        float4 xy = dot(cell, float3(1,157,113)) + float4(0,1,157,158);
+        float4 a = frac(xy * .1031);
+        float4 b = frac((xy + 113.0) * .1031);
+        a = a * (a + 33.33);
+        b = b * (b + 33.33);
+        float4 h = lerp(frac((a+a)*a),frac((b+b)*b),f.z);
+        float2 row = lerp(h.xz,h.yw,f.x);
+        float sampleHt = (lerp(row.x,row.y,f.y)-.5)*gain[level]*(1-smoothstep(.33,.92,footprint));
+        hideField += level < 5 ? float2(sampleHt,0) : float2(0,sampleHt);
+    }
+    // HideRelief outside this node applies .56 to the assembled gradient.
+    float height = .13*.23*Luma/.56 + dot(hideField, float2(.052*.34/.56, .0103));
+    float macroRough = lerp(.22,.57,saturate((hideField.x+.5-.27)/(.71-.27)));
+    float dryRough = .77*macroRough + .24*(.5+hideField.y);
+    float2 slope = NellTextileSlope(Parameters, PosedCm, height);
+    return float3(clamp(slope,-.55,.55),dryRough);
+}
+
+// Water coating on glove seams
+float NellGloveWetFilm(float2 RestXY, float2 RestZ, float Wet)
+{
+    const float f = .333/2.333;
+    return Wet * NellLeatherWetPattern(RestXY, RestZ)*f*f/.04;
+}
+
+// Rest weave and raised threads
+float3 NellRaisedThreads(FMaterialPixelParameters Parameters, float2 RestUV, float3 PosedCm, float WarpRate, float WeftRate, float DepthCm, float Brocade, float GroundCm)
+{
+    // Images have a top-left origin here. Blender's procedural thread noise
+    // uses the bottom-left Rest chart carried through SavePortrait.
+    float2 p = float2(RestUV.x*WarpRate,(1.-RestUV.y)*WeftRate);
+    float footprint = max(length(ddx(p)),length(ddy(p)));
+    float h = 0;
+    [unroll] for (int i=0;i<2;++i) {
+        float2 cell = floor(p), f = frac(p);
+        f = f*f*(3.-2.*f);
+        float4 r = frac((dot(cell,float2(1,157))+float4(0,1,157,158))*.1031);
+        r *= r+33.33;
+        float2 row = lerp(frac(2.*r.xz*r.xz),frac(2.*r.yw*r.yw),f.x);
+        h += (lerp(row.x,row.y,f.y)-.5)*(i==0 ? .685 : .315)*(1.-smoothstep(.34,.95,footprint));
+        p = 2.*p+float2(5.8,3.4);
+        footprint *= 2.;
+    }
+    float2 slope = NellTextileSlope(Parameters, PosedCm, DepthCm*h+GroundCm*Brocade);
+    return float3(clamp(slope,-.24,.24),.5+h);
+}
+
+// Night Rest weave quarter turn
+float3 NellWarpTangent(FMaterialPixelParameters Parameters, float2 Chart, float3 PosedCm)
+{
+    // U tangent = (dP/dx * dV/dy - dP/dy * dV/dx) / det. Rotate
+    // it by Blender's quarter turn about N, in the deformed tangent frame.
+    float3 along = ddx(PosedCm)*ddy(Chart.y)-ddy(PosedCm)*ddx(Chart.y);
+    float2 axis = float2(-dot(along,Parameters.TangentToWorld[1]),
+                           dot(along,Parameters.TangentToWorld[0]));
+    float len2=dot(axis,axis);
+    return len2 > 1.e-20 ? float3(axis*rsqrt(max(1.e-20,len2)),0.) : float3(0.,1.,0.);
+}
+
+// Thread anisotropy
+float NellThreadAnisotropy(float Aniso)
+{
+    return .9*Aniso/(2.-.9*Aniso);
+}
+
+// Dyed fibre sheen
+float3 NellDyedSheen(FMaterialPixelParameters Parameters, float3 Dye, float3 Fuzz, float Nap, float3 ViewDir, float SheenWidth, float DiffuseWidth)
+{
+    float facing = saturate(abs(dot(Parameters.TangentToWorld[2],ViewDir)));
+    float edge = pow(1.-facing,lerp(5.,1.6,SheenWidth));
+    return Dye*(1.-.5*DiffuseWidth*DiffuseWidth)+sqrt(max(Dye,0.))*Fuzz*Nap*edge;
+}

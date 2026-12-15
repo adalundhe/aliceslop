@@ -1,0 +1,46 @@
+#pragma once
+// Pixel derivatives and tangent frames belong to the Unreal rasterizer.
+float3 NellSkinNormal(FMaterialPixelParameters Parameters, float Strain, float OrbitalFold,
+    float2 Chart, float PoreLip, float3 RestGrain, float PoreGain, float ChartWeight,
+    float CoatShare, float Moisture, float Sediment, float3 PosedCm)
+{
+float ridgeGain = ChartWeight*lerp(1.,.0567/.13965,CoatShare);
+float2 slope = RestGrain.xy*lerp(PoreGain,ridgeGain,.55)/max(RestGrain.z,.1);
+// The original 180 mm Rest chart stays underneath. Sculpt a shallow
+// asymmetric lip and a steeper inner wall, disappearing below two samples.
+float2 mm=(Chart-.5)*180.;
+float footprint=max(length(ddx(mm)),length(ddy(mm)));
+float skinArea=1.-smoothstep(28.,58.,abs(mm.x));
+float2 cheek=(abs(mm)-float2(31.,16.))/float2(24.,10.);
+float2 nose=mm/float2(12.,24.);
+float2 forehead=(mm-float2(0.,-37.))/float2(38.,12.);
+float site=max(exp(-dot(nose,nose)),max(.64*exp(-dot(cheek,cheek)),.36*exp(-dot(forehead,forehead))));
+float weight=site*ChartWeight*skinArea*(1.-smoothstep(.052,.155,footprint));
+float2 grid=mm/.51;
+float2 cell=floor(grid);
+float2 jitter=frac(float2(dot(cell,float2(.117,.719)),dot(cell,float2(.887,.341))));
+jitter=frac(jitter*(jitter.yx+17.21));
+float2 d=(frac(grid)-.5+(jitter-.5)*.35)*float2(3.91,3.13);
+d.x+=.18*d.y*d.y;
+float rad=length(d);
+float inner=.061*smoothstep(.04,.41,rad)*(1.-smoothstep(.41,.63,rad));
+float lip=.021*smoothstep(.51,.69,rad)*(1.-smoothstep(.69,.95,rad));
+float tilt=1.+.20*d.y;
+slope+=PoreLip*weight*(.52+.48*jitter.x)*(lip-inner)*tilt*d/max(.04,rad);
+
+// nell_rain.skin bump distances in centimetres. Recover each height
+// gradient independently before combining, avoiding a rim at lobe changes.
+float3 px=ddx(PosedCm), py=ddy(PosedCm);
+float2 dx=float2(dot(px,Parameters.TangentToWorld[0]),dot(px,Parameters.TangentToWorld[1]));
+float2 dy=float2(dot(py,Parameters.TangentToWorld[0]),dot(py,Parameters.TangentToWorld[1]));
+float det=dx.x*dy.y-dx.y*dy.x;
+float2 water=.0056*.31*float2(ddx(Moisture),ddy(Moisture));
+float2 carbon=.0038*.65*float2(ddx(Sediment),ddy(Sediment));
+// Fold heights in cm. The normal follows gradients of compression
+// after the skin solve. Smoothstep removes neutral triangle noise.
+float foldCM=.008*smoothstep(.08,.85,Strain)+.011*saturate(OrbitalFold);
+float2 wrinkle=-float2(ddx(foldCM),ddy(foldCM));
+float2 dh=ChartWeight*(lerp(carbon,water,CoatShare)+wrinkle);
+float2 gradient=float2(dh.x*dy.y-dh.y*dx.y,dh.y*dx.x-dh.x*dy.x);
+return normalize(float3(slope-gradient*det/(det*det+1.e-12),1.));
+}

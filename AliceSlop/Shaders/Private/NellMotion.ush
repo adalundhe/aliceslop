@@ -1,0 +1,83 @@
+// NP01 head deformation and NG03 projected fibres. The current frame is
+// already in the vertex buffer. UE applies the previous rigid transform.
+#pragma once
+
+float3 NellFaceHistory(FMaterialVertexParameters Parameters, float2 DeltaYZ)
+{
+#if VERTEXSHADER
+    // Decoding after interpolation would mix bit fields from neighbouring
+    // vertices. Signed companding matches FOrraFaceHistory::Pack (cm).
+    int2 bits=int2(round(DeltaYZ)) & 4095;
+    int3 bytes=int3(bits.x&255,bits.y&255,(bits.x>>8)|((bits.y>>8)<<4));
+    float3 signedRoot=float3(((bytes+128)&255)-128)*(1./127.);
+    return TransformLocalVectorToPrevWorld(Parameters,4.*signedRoot*abs(signedRoot));
+#else
+    return float3(0,0,0);
+#endif
+}
+
+float3 NellStrandHistory(FMaterialVertexParameters Parameters, float2 Chart, float2 DeltaYZ)
+{
+#if VERTEXSHADER
+    if(abs(Chart.x-1.)<.5) return NellFaceHistory(Parameters,DeltaYZ);
+    return Chart.x < -.5 ? TransformLocalVectorToPrevWorld(Parameters,float3(Chart.y,DeltaYZ)) : float3(0,0,0);
+#else
+    return float3(0,0,0);
+#endif
+}
+
+// The same diameter in the vertex and pixel paths. UV2.y holds the NP01
+// cross-section width. NL01 and NG03 carry it in UV1.x. Zero excludes lids.
+float NellWidthCM(float2 Chart, float2 Shaft)
+{
+    return abs(Chart.x-1.)<.5 ? Chart.y : (Shaft.y>.5 ? Shaft.x : 0.);
+}
+
+float NellMinimumCM(float Depth, float FocalPx)
+{
+    return clamp(.68*Depth/max(FocalPx,1.),0.,.25);
+}
+
+// A shadow texel is not a camera pixel. Depth there is distance from the
+// light, so the camera's footprint made every tube up to seventeen times
+// wider in each light's shadow map and masked it per frame. Shadow passes
+// draw the fibre at its own width, which keeps the covered area.
+bool NellShadowDepth()
+{
+#if SHADOW_DEPTH_SHADER
+    return true;
+#else
+    return false;
+#endif
+}
+
+float3 NellFibreRadius(FMaterialVertexParameters Parameters, float2 Chart, float2 Shaft, float FocalPx, float3 Radial)
+{
+#if VERTEXSHADER
+    float widthCM=NellWidthCM(Chart,Shaft);
+    if(widthCM<=0. || NellShadowDepth()) return float3(0,0,0);
+    float minimumCM=NellMinimumCM(GetPixelDepth(Parameters),FocalPx);
+    // Inverse mean projected spans of four- and three-sided unit rings.
+    float scale=abs(Chart.x-1.)<.5 ? .55536 : .60460;
+    return Radial*(scale*max(0.,minimumCM-widthCM));
+#else
+    return float3(0,0,0);
+#endif
+}
+
+float NellFibreCoverage(FMaterialPixelParameters Parameters, float2 Chart, float2 Shaft, float FocalPx, float3 Pigment)
+{
+#if PIXELSHADER
+    if(NellShadowDepth()) return 1.;
+    float widthCM=NellWidthCM(Chart,Shaft);
+    float minimumCM=NellMinimumCM(GetPixelDepth(Parameters),FocalPx);
+    if(widthCM<=0. || widthCM>=minimumCM) return 1.;
+    float2 pixel=floor(Parameters.SvPosition.xy);
+    float spatial=frac(52.9829189*frac(dot(pixel,float2(.06711056,.00583715))));
+    float phase=dot(Pigment.rgb,float3(91.,43.,27.));
+    float threshold=frac(spatial+phase+float(View.StateFrameIndexMod8)*.375);
+    return step(threshold,widthCM/minimumCM);
+#else
+    return 1.;
+#endif
+}

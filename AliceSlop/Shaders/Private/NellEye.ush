@@ -1,0 +1,66 @@
+#pragma once
+// Pixel-stage chart transforms for the shared Blender and Unreal eye.
+#ifndef NELL_EYE_USH
+#define NELL_EYE_USH
+#include "/Project/Private/NellEyeOptics.ush"
+
+float2 NellRefractedIris(float2 restPx, float pupilScale, float3 posedCm, float3 view, float3 normal)
+{
+    float2 centre = NellEyeCentre(restPx.x);
+    float2 q = restPx-centre;
+    // Recover the optical basis from the posed chart. Rest is an
+    // orthographic atlas over the shaped globe, so a tangent at this
+    // fragment alone would rotate the iris plane as we cross the pupil.
+    float3 dx = ddx(posedCm), dy = ddy(posedCm);
+    float2 u = ddx(restPx), v = ddy(restPx);
+    float det = u.x*v.y-u.y*v.x;
+    if(abs(det)<1.e-10 || dot(q,q)>52.08*52.08)
+        return restPx;
+    float3 U = (v.y*dx-u.y*dy)*sign(det);
+    float3 V = (u.x*dy-v.x*dx)*sign(det);
+    float r = length(q);
+    float2 spoke = r>.0001 ? q/r : float2(1,0);
+    float3 n = normalize(normal);
+    float3 around = normalize(spoke.x*V-spoke.y*U);
+    float3 radial = spoke.x*U+spoke.y*V;
+    radial = normalize(radial-around*dot(around,radial));
+    // Fitted local radius in mm of the Night support mesh, separate
+    // from the optical cap. Its normals flatten toward the limbus.
+    float sine = saturate(r/(8.4*(9.18+.00167*r*r)));
+    float cosine = sqrt(1.-sine*sine);
+    float3 eye = normalize(view);
+    float outwards = dot(eye,cosine*n-sine*radial);
+    float along = dot(eye,cosine*radial+sine*n);
+    float2 sight = spoke*along+float2(-spoke.y,spoke.x)*dot(eye,around);
+    return centre+NellEyeRay(q.x,q.y,sight.x,sight.y,outwards,pupilScale).xy;
+}
+
+float3 NellLitIris(float3 pigment, float2 restPx, float3 posedCm, float3 keyDir, float response, float3 normal)
+{
+    float2 q = restPx-NellEyeCentre(restPx.x);
+    float r = length(q);
+    q /= max(1.,r);
+    float3 dx = ddx(posedCm), dy = ddy(posedCm);
+    float2 u = ddx(restPx), v = ddy(restPx);
+    float det = u.x*v.y-u.y*v.x;
+    float3 radial = (dx*(q.x*v.y-q.y*v.x)+dy*(q.y*u.x-q.x*u.y))*sign(det);
+    float3 n = normalize(normal);
+    float cosL = dot(n,keyDir);
+    float opposite = -dot(keyDir-n*cosL,radial)/max(.00001,length(radial));
+    return saturate(pigment*NellEyePigment(r,sqrt(abs(det)),response,opposite,cosL));
+}
+float NellEyeShelter(float2 gap)
+{
+    return NellEyeSeat(gap.x, gap.y).x;
+}
+
+float NellEyeBounce(float2 gap)
+{
+    return NellEyeSeat(gap.x, gap.y).y;
+}
+
+float NellEyeWetEdge(float2 gap)
+{
+    return NellEyeMeniscus(gap.x, gap.y, .5*fwidth(gap.x));
+}
+#endif

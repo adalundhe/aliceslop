@@ -1,0 +1,102 @@
+#pragma once
+
+// Filter each band in the undeformed rest chart. The last gain is zero
+// for four-band water coverage and fractional for the dry finish.
+float NellOrnamentNoise(float3 p, float4 Gains, float Tail)
+{
+    float footprint = max(length(ddx(p)), length(ddy(p)));
+    float noiseSum = .5;
+    const float gain[5] = {Gains.x, Gains.y, Gains.z, Gains.w, Tail};
+    [unroll] for (int octave=0; octave<5; ++octave)
+    {
+        float3 c = floor(p), f = frac(p);
+        f = f*f*(3.-2.*f);
+        float4 xy = dot(c,float3(1,157,113)) + float4(0,1,157,158);
+        float4 a = frac(xy*.1031), b = frac((xy+113.)*.1031);
+        a = a*(a+33.33);
+        b = b*(b+33.33);
+        float4 h = lerp(frac(2.*a*a), frac(2.*b*b), f.z);
+        float2 row = lerp(h.xz,h.yw,f.x);
+        noiseSum += (lerp(row.x,row.y,f.y)-.5)*gain[octave]*(1.-smoothstep(.33,.92,footprint));
+        p *= 2.;
+        footprint *= 2.;
+    }
+    return noiseSum;
+}
+
+// Art/nell_full.surface supplies the frequency per cm, bump strength,
+// grain depth in cm and peak roughness. Measure slope in the posed plane.
+float3 NellOrnamentFinish(FMaterialPixelParameters Parameters, float Luma, float2 RestXY,
+    float2 RestZ, float3 PosedCm, float Frequency, float Bump, float Depth, float Peak)
+{
+    float3 p = float3(RestXY,RestZ.x) * Frequency;
+    float noiseSum = NellOrnamentNoise(p, float4(.390735,.265700,.180676,.122859), .040030);
+    float height = .13*Bump*Luma + Depth*.34*noiseSum;
+    float3 px = ddx(PosedCm), py = ddy(PosedCm);
+    float2 dx = float2(dot(px,Parameters.TangentToWorld[0]),dot(px,Parameters.TangentToWorld[1]));
+    float2 dy = float2(dot(py,Parameters.TangentToWorld[0]),dot(py,Parameters.TangentToWorld[1]));
+    float det = dx.x*dy.y-dx.y*dy.x;
+    float2 dh = float2(ddx(height),ddy(height));
+    float2 slope = float2(dh.x*dy.y-dh.y*dx.y,dh.y*dx.x-dh.x*dy.x)*(-det/(det*det+1.e-12));
+    return float3(clamp(slope,-.55,.55),lerp(.22,Peak,saturate((noiseSum-.27)/.44)));
+}
+
+float3 NellLeatherFinish(FMaterialPixelParameters Parameters, float Luma, float2 RestXY,
+    float2 RestZ, float3 PosedCm)
+{
+    return NellOrnamentFinish(Parameters, Luma, RestXY, RestZ, PosedCm, 1.86, .23, .052, .57);
+}
+
+float3 NellPatinaFinish(FMaterialPixelParameters Parameters, float Luma, float2 RestXY,
+    float2 RestZ, float3 PosedCm)
+{
+    return NellOrnamentFinish(Parameters, Luma, RestXY, RestZ, PosedCm, 2.42, .27, .041, .46);
+}
+
+// Shared with the glove. Each 25 cm rest panel has 24 cells. This pattern
+// modulates available water and never creates a wet surface by itself.
+float NellLeatherWetPattern(float2 RestXY, float2 RestZ)
+{
+    float3 p = float3(RestXY, RestZ.x) * (24./25.);
+    float noiseSum = NellOrnamentNoise(p, float4(1., .66, .4356, .287496), 0.);
+    return saturate(.5 + (noiseSum-.5)/2.383096);
+}
+
+float2 NellLeatherWeather(float2 RestXY, float2 RestZ, float SoakLevel, float2 Region,
+    float3 Steps, float BootStep, float Grime)
+{
+    float wetPattern = NellLeatherWetPattern(RestXY, RestZ);
+    float4 zones = saturate(Region.y-float4(0.,1.,2.,3.));
+    float localWater = saturate(SoakLevel + dot(float4(Steps.rgb, BootStep), zones));
+    float stain = saturate(.16+.26*Region.y)*saturate(Grime)*(1.-.72*localWater)*wetPattern;
+    // Convert the water coat's IOR 1.333 to UE's fixed 4% normal return.
+    float waterF = .333/2.333;
+    return float2(localWater*wetPattern*waterF*waterF/.04, stain);
+}
+
+float3 NellOralTone(float2 AtlasUV, float3 Pigment, float3 Detail)
+{
+    return Pigment*lerp(1.,2.*Detail.b,step(.001,AtlasUV.x));
+}
+
+float3 NellOralNormal(float2 AtlasUV, float3 Detail)
+{
+    return normalize(float3((Detail.rg-.5)*step(.001,AtlasUV.x),1.));
+}
+
+float NellOralSubstrate(float2 AtlasUV, float3 Response, float BaseWidth)
+{
+    return lerp(BaseWidth,Response.r,step(.001,AtlasUV.x));
+}
+
+// The upper atlas half carries the canthi, independent of oral occlusion.
+float NellOralFilm(float2 AtlasUV, float3 Response, float3 Pigment, float Film)
+{
+    float exposed = AtlasUV.y<.5 ? smoothstep(.003,.15,Pigment.r) : 1.;
+    return step(.001,AtlasUV.x)*Response.g*Film*exposed;
+}
+
+float NellOralFilmWidth(float2 AtlasUV, float3 Response)
+{
+    return lerp(.2,Response.b,step(.001,AtlasUV.x));
+}

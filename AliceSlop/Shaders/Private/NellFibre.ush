@@ -1,0 +1,172 @@
+// Night optics. Cross sections and variances are evaluated in the living
+// strand frame. UV1 and UV2 remain in fitted rest space for the lock field.
+#pragma once
+
+// NP01 facial tubes
+float NellFacialTubes(float2 Chart)
+{
+    return saturate(1.-abs(Chart.x-1.));
+}
+
+// NL01 solid Chestnut
+float NellSolidChestnut(float2 Chart)
+{
+    return saturate(Chart.x-1.);
+}
+
+// Free strands and feathered roots
+float NellFeatheredRoots(float2 Chart, float3 Dye)
+{
+    return Chart.x<.5 && Dye.b<.99 ? 1. : 0.;
+}
+
+// Fibre cross section
+float3 NellCrossSection(FMaterialPixelParameters Parameters, float3 ViewDir)
+{
+    float2 across = float2(dot(ViewDir,Parameters.TangentToWorld[1]),dot(ViewDir,Parameters.TangentToWorld[2]));
+    // A visible triangular facet can have a back-facing interpolated normal
+    // near its edge. Folding that projection at zero makes the glint pop.
+    // Keep its sign. Fade into the geometric normal when looking down a shaft.
+    float r2=dot(across,across);
+    float amount=.984*smoothstep(0.,.042,r2);
+    float2 n=across*(amount*rsqrt(max(r2,1.e-8))) + float2(0.,1.-amount);
+    return dot(n,n)>1.e-8 ? float3(0.,normalize(n)) : float3(0.,0.,1.);
+}
+
+// NG03 strand coordinate
+float NellStrandCoordinate(float3 PackedDye)
+{
+    float3 bytes = floor(255.*PackedDye.rgb+.5);
+    return bytes.z>=254. ? (bytes.x+256.*bytes.y)/65535. : frac(dot(PackedDye.rgb,float3(73.,151.,283.)));
+}
+
+// NG03 Scattered fibres
+float NellScattered(float3 PackedDye)
+{
+    return floor(PackedDye.b*255.+.5)==254. ? 1. : 0.;
+}
+
+// NG03 Night strand pigment
+float3 NellNightDye(float3 PackedDye, float Shade, float3 FlyColor)
+{
+    float kind=floor(255.*PackedDye.b+.5);
+    if (kind<254.) return PackedDye.rgb;
+    if (kind<255.) return FlyColor;
+    const float3 midColor=float3(.029,.009,.005);
+    return Shade<=.88 ? lerp(float3(.006,.002,.001),midColor,Shade/.88)
+                       : lerp(midColor,float3(.203,.088,.042),(Shade-.88)/.12);
+}
+
+// Night dye integral
+float3 NellDyeIntegral(float HighReturn)
+{
+    float3 mid=float3(.029,.009,.005);
+    return .44*(float3(.006,.002,.001)+mid)+.12*mid+
+           .06*HighReturn*(float3(.203,.088,.042)-mid);
+}
+
+// NP01 lower tear margin
+float NellLowerMargin(float Tube, float3 Dye)
+{
+    return Tube*step(.30,Dye.r);
+}
+
+// Projected fibre footprint
+float NellFootprint(float FocalPx, float DepthCM, float2 Shaft, float2 Chart)
+{
+    float scale=FocalPx/max(DepthCM,.1);
+    if (abs(Chart.x-1.)<.5) return 1.-smoothstep(.08,.82,.008*scale);
+    return 1.-smoothstep(.12,1.6,max(0.,Shaft.x)*scale);
+}
+
+// Pigmented fibre return
+float3 NellFibreReturn(float3 DyeRGB, float HighReturn, float3 Average, float Coverage, float Loose)
+{
+    float3 excess=max(DyeRGB-float3(.029,.009,.005),0.);
+    float3 direct=DyeRGB-excess*(1.-HighReturn);
+    return lerp(lerp(direct,Average,.48*Coverage),DyeRGB,Loose);
+}
+
+// Night hair projected coverage
+float NellWideCoverage(float FocalPx, float DepthCM, float Upper, float Span)
+{
+    float t = saturate((Upper - FocalPx / max(10.0*DepthCM,1.0)) / Span);
+    return t*t*t*(t*(t*6.0 - 15.0) + 10.0);
+}
+
+// NL01 Along the lock
+float4 NellLockGrain(FMaterialPixelParameters Parameters, float2 Chart, float2 LockXY, float Wide, float3 PosedCm)
+{
+    float3 flow=Chart.x>1.5 ? float3(LockXY,Chart.y) : float3(0.,0.,0.);
+    float2 bands=0.;
+    [unroll] for(int band=0;band<2;++band) {
+        float3 p=flow*(band==0 ? 485. : 1210.);
+        const int Octaves=2;
+        const float gain[2]={.724638,.275362};
+        float footprint = max(length(ddx(p)), length(ddy(p)));
+        float noiseSum = .5;
+        [unroll] for (int octave=0; octave<Octaves; ++octave)
+        {
+            float3 c = floor(p), f = frac(p);
+            f = f*f*(3.-2.*f);
+            float4 xy = dot(c,float3(1,157,113)) + float4(0,1,157,158);
+            float4 a = frac(xy*.1031), b = frac((xy+113.)*.1031);
+            a = a*(a+33.33);
+            b = b*(b+33.33);
+            float4 h = lerp(frac(2.*a*a), frac(2.*b*b), f.z);
+            float2 row = lerp(h.xz,h.yw,f.x);
+            noiseSum += (lerp(row.x,row.y,f.y)-.5)*gain[octave]*(1.-smoothstep(.33,.92,footprint));
+            p *= 2.;
+            footprint *= 2.;
+        }
+        bands[band]=noiseSum;
+    }
+    float g=lerp(bands.x,bands.y,.66-.48*Wide);
+    float3 px=ddx(PosedCm), py=ddy(PosedCm);
+    float2 dx=float2(dot(px,Parameters.TangentToWorld[0]),dot(px,Parameters.TangentToWorld[1]));
+    float2 dy=float2(dot(py,Parameters.TangentToWorld[0]),dot(py,Parameters.TangentToWorld[1]));
+    float det=dx.x*dy.y-dx.y*dy.x;
+    float2 grad=float2(ddx(g),ddy(g))*.083*(.81-.34*Wide);
+    float2 slope=float2(grad.x*dy.y-grad.y*dx.y,grad.y*dx.x-grad.x*dy.x);
+    slope*= -det/(det*det+1.e-12);
+    return float4(g,bands.x,clamp(slope,-.44,.44));
+}
+
+// NL01 Fibre relief
+float3 NellLockNormal(float4 Grain, float3 SectionN, float Coverage)
+{
+    float3 n=lerp(float3(0.,0.,1.),SectionN,.84+.14*Coverage);
+    return normalize(n+float3(Grain.zw*(.48-.41*Coverage),0.));
+}
+
+// Chestnut melanin
+float3 NellMelanin(float4 Grain, float3 Dye, float3 Undercoat, float Coverage)
+{
+    float3 direct=Dye.rgb*max(.0,3.05*Grain.x-.49);
+    return lerp(direct,Undercoat,.55+.31*Coverage);
+}
+
+// Chestnut forward scatter
+float3 NellForwardScatter(FMaterialPixelParameters Parameters, float3 Incident, float3 ToCamera, float3 Pigment, float Bundle, float Coverage)
+{
+    float3 axis=normalize(Parameters.TangentToWorld[0]);
+    float3 L=normalize(Incident.rgb);
+    float opposite=saturate(-dot(L,ToCamera));
+    float through=opposite*opposite*saturate(1.-abs(dot(axis,L)));
+    float depth=lerp(.76,.47,Bundle)*(1.-.32*Coverage);
+    return Pigment*(1.+float3(1.,.57,.28)*(through*depth));
+}
+
+// Chestnut scattered light
+float NellCoatWidth(float4 Grain, float R, float Wet)
+{
+    float dry=saturate(.49*R+.575-.54*Grain.x);
+    float coat=Wet*.37*saturate(.28*Grain.y-.036);
+    return lerp(dry,.27+.56*R,coat);
+}
+
+// Chestnut soft reflections
+float NellReflections(float4 Grain, float R, float Coverage)
+{
+    return lerp(.037+.37*Grain.x,R,.64+.29*Coverage);
+}
