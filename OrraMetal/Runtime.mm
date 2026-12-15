@@ -194,8 +194,8 @@ struct Engine {
 	id<MTLCommandQueue> queue;
 	id<MTLLibrary> library;
 	Pipeline shadow, streetDepth, lashes, fibreLight, orderVolumes, temporal, display, lensFootprint, skyPass;
-	Pipeline wetDisplay, coverPass, collectPass;
-	Tex lensScene = nil, lensFlux = nil;
+	Pipeline wetDisplay, coverPass, collectPass, incidentPass;
+	Tex lensScene = nil, lensFlux = nil, lensDome = nil;
 	Buf coverFrames[3]{};
 	dispatch_semaphore_t coverReady[3]{};
 	unsigned coverSlot = 0;
@@ -331,6 +331,7 @@ struct Engine {
 	bool rainTest = false;
 	ReplyChime chime;
 	combat::ImpactTrack impacts;
+	ambience::FilterTrack filterTrack;
 	int wristView = 0;
 	bool palmView = false, nailView = false;
 	bool review = false, planningAudio = false, study = false, detail = false;
@@ -625,9 +626,13 @@ struct Engine {
 		lightBytes += samples.size() * sizeof( bake::Texel );
 		return { field, visibility, heavens };
 	}
+	V3 renderOrigin() const {
+		return V3{ roundf( rig.position.x / 2500.f ), roundf( rig.position.y / 2500.f ), 0 } * 2500.f;
+	}
 	void stream() {
 		if ( planningAudio ) {
 			if ( city.stream( rig.position ) ) {
+				origin = renderOrigin();
 				gasService.stream( entities, city );
 				yews.stream( entities, city, []( const yew::Tree& ) { return Batch{}; } );
 			}
@@ -666,7 +671,7 @@ struct Engine {
 				uploadBytes += batch.vertices.length + batch.indices.length;
 				return batch;
 			} );
-			origin = V3{ roundf( rig.position.x / 2500.f ), roundf( rig.position.y / 2500.f ), 0 } * 2500.f;
+			origin = renderOrigin();
 			for ( size_t i = 0; i < streets.size(); ++i )
 				if ( !city.resident( i ) ) {
 					streets.release( i );
@@ -823,6 +828,14 @@ struct Engine {
 		wetDisplay = make( @"fullscreen", @"rainLens", { finalFormat }, false );
 		coverPass = make( @"fullscreen", @"coverRadiance", { rgba }, false );
 		collectPass = make( @"fullscreen", @"collectCover", { rgba }, false );
+		{
+			auto values = [MTLFunctionConstantValues new];
+			bool discharge = true;
+			[values setConstantValue:&discharge type:MTLDataTypeBool atIndex:10];
+			rays.constants( values );
+			incidentPass =
+				make( @"fullscreen", @"coverDome", { rgba }, false, FibrePass::None, 1, nil, values );
+		}
 		MTLDepthStencilDescriptor* d = [MTLDepthStencilDescriptor new];
 		d.depthCompareFunction = MTLCompareFunctionAlways;
 		d.depthWriteEnabled = NO;
@@ -968,6 +981,7 @@ struct Engine {
 		result = nil;
 		lensScene = nil;
 		lensFlux = nil;
+		lensDome = nil;
 		need( w > 0 && h > 0 && w <= 8192 && h <= 8192, "unsupported render size" );
 		width = w;
 		height = h;
@@ -1272,12 +1286,12 @@ struct Engine {
 		const auto work = playerWork.publish(
 			rig.changes(), { rig.position.z, rig.supportZ(), rig.bodyLevelCm(), rig.airborne() }, head, changed,
 			city.sky.cell.flash > 0.f );
+		const auto firstSample = impacts.opening().sample;
 		resolveContacts( interval, work.relocate );
 		playerWork.service(
 			entities, playerEntity, cameraEntity, head, [this]( auto sample ) { return incident( sample ); },
 			cameraLevelCm, pupil );
-		if ( !planningAudio )
-			exposeFilter( float( interval ) );
+		exposeFilter( float( interval ), firstSample );
 		if ( log )
 			recordInput( raw );
 		++ticks;
@@ -1606,7 +1620,7 @@ struct Engine {
 
 		return { eye, target, lens, span, focus };
 	}
-	void exposeFilter( float interval ) {
+	void exposeFilter( float interval, uint64_t firstSample ) {
 		const auto& air = dynamics.atmosphere();
 		const auto& filter = wet_lens::read( entities, cameraEntity );
 		if ( wet_lens::active( filter, air ) ) {
@@ -1618,10 +1632,20 @@ struct Engine {
 							  // upwind segment. A vertical-only veto would hide driven rain.
 							  mount.centreCm.z < City::shelterFloorCm,
 							  [this]( V3 a, V3 b ) { return dynamics.rainBlocked( a, b ); } );
+			// Read only the successful publication, even if a bead was
+			// already merged or departed before the end of this tick.
+			const auto& accepted = wet_lens::read( entities, cameraEntity );
+			filterTrack.commit( accepted.film().contacts, accepted.dimensions().outerMm, wet_lens::density,
+								firstSample, impacts.opening().sample );
 		}
 		filterCut = false;
 	}
 	void reportLens() const {
+		const auto& drops = wet_lens::read( entities, cameraEntity ).film().sum;
+		fprintf( stderr, "Camera cover diverted %llu of %llu approaching drops\n",
+				 (unsigned long long)drops.sheltered, (unsigned long long)( drops.sheltered + drops.impacts ) );
+		fprintf( stderr, "Camera glass taps %llu, arrival capacity loss %llu\n",
+				 (unsigned long long)filterTrack.opening(), (unsigned long long)filterTrack.losses() );
 		const auto& f = wet_lens::read( entities, cameraEntity ).film();
 		const auto& s = f.sum;
 		fprintf( stderr,
@@ -2202,7 +2226,7 @@ struct Engine {
 		const auto& filter = wet_lens::read( entities, cameraEntity );
 		wet_lens::Packet* front = nullptr;
 		Buf coverUpload = nil;
-		if ( !diagnostic && filter.film().count ) {
+		if ( !diagnostic && ( filter.film().count || filter.film().trail.used ) ) {
 			const unsigned slot = coverSlot++ % 3u;
 			if ( !coverFrames[slot] ) {
 				coverFrames[slot] = [gpu newBufferWithLength:sizeof( wet_lens::Packet )
@@ -2221,14 +2245,14 @@ struct Engine {
 			front = ::new ( coverUpload.contents ) wet_lens::Packet;
 			front->project( filter, view.viewport.xy, view.now.eyes.w, view.viewport.w, view.focus.x,
 							opticalMedium.scatterIor.w );
-			if ( !front->visible )
+			if ( !front->samples )
 				front = nullptr;
 		}
 		if ( front ) {
 			++wetPictures;
 			maxVisible = std::max( maxVisible, front->visible );
 			if ( !lensScene ) {
-				const int w = 128, h = std::max( 1, ( w * height + width / 2 ) / width );
+				const int w = 384, h = std::max( 1, ( w * height + width / 2 ) / width );
 				auto desc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:rgba
 																			   width:w
 																			  height:h
@@ -2238,9 +2262,18 @@ struct Engine {
 				lensScene = [gpu newTextureWithDescriptor:desc];
 				need( lensScene != nil, "Cannot allocate incident radiance for camera rain" );
 				lensScene.label = @"Camera incident radiance";
+				auto hemisphere = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:rgba
+																					 width:96
+																					height:96
+																				 mipmapped:YES];
+				hemisphere.storageMode = MTLStorageModePrivate;
+				hemisphere.usage = MTLTextureUsageShaderRead | MTLTextureUsageRenderTarget;
+				lensDome = [gpu newTextureWithDescriptor:hemisphere];
+				need( lensDome != nil, "Camera incident hemisphere allocation" );
+				lensDome.label = @"Camera directions beyond the image";
 				// Only the smoothly varying aperture integral uses this
 				// grid. The residual image stays at the drawable size.
-				const unsigned span = std::min<unsigned>( width, 320u );
+				const unsigned span = std::min<unsigned>( width, 1280u );
 				const unsigned rows = std::max( 1u, ( span * height + width / 2 ) / width );
 				auto flux = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:rgba
 																			   width:span
@@ -2260,8 +2293,33 @@ struct Engine {
 			[e setFragmentTexture:history[dst] atIndex:0];
 			[e drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
 			[e endEncoding];
+			pass = [MTLRenderPassDescriptor renderPassDescriptor];
+			target( pass, 0, lensDome );
+			e = encoder( cmd, pass, incidentPass, @"Trace incident hemisphere through the wet filter" );
+			const float invSide = 1.f / float( lensDome.width );
+			[e setFragmentBytes:&invSide length:sizeof invSide atIndex:6];
+			[e setFragmentTexture:history[dst] atIndex:0];
+			[e setFragmentTexture:moonDepth atIndex:29];
+			[e setFragmentTexture:windowDepth atIndex:31];
+			[e setFragmentTexture:nearMoon atIndex:33];
+			[e setFragmentTexture:nearWindow atIndex:34];
+			[e setFragmentTexture:district.bounce atIndex:35];
+			[e setFragmentBuffer:district.transfer offset:0 atIndex:14];
+			[e setFragmentTexture:district.heavens atIndex:42];
+			[e setFragmentTexture:district.gas atIndex:36];
+			[e setFragmentTexture:district.cover atIndex:39];
+			[e setFragmentTexture:dischargeMap() atIndex:40];
+			[e setFragmentBytes:&opticalMedium length:sizeof opticalMedium atIndex:10];
+			rays.bind( e );
+			[e setFragmentBuffer:district.ids offset:0 atIndex:8];
+			[e setFragmentBytes:&localShadows length:sizeof localShadows atIndex:5];
+			[e setFragmentBuffer:district.offsets offset:0 atIndex:2];
+			[e setFragmentBuffer:district.emitters() offset:0 atIndex:3];
+			[e drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
+			[e endEncoding];
 			auto reduce = [cmd blitCommandEncoder];
 			[reduce generateMipmapsForTexture:lensScene];
+			[reduce generateMipmapsForTexture:lensDome];
 			[reduce endEncoding];
 			pass = [MTLRenderPassDescriptor renderPassDescriptor];
 			target( pass, 0, lensFlux );
@@ -2272,6 +2330,7 @@ struct Engine {
 			const V2 spacing{ 1.f / lensFlux.width, 1.f / lensFlux.height };
 			[e setFragmentBytes:&spacing length:sizeof spacing atIndex:5];
 			[e setFragmentTexture:lensScene atIndex:1];
+			[e setFragmentTexture:lensDome atIndex:2];
 			[e drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
 			[e endEncoding];
 		}
@@ -2553,14 +2612,14 @@ template <class Advance> static std::vector<SoundMix> planAudio( Engine probe, s
 	probe.checkpoint = {};
 	probe.planningAudio = true;
 	probe.log = nullptr;
-	SoundListener listener( probe.chime, probe.impacts );
+	SoundListener listener( probe.chime, probe.impacts, probe.filterTrack );
 	std::vector<SoundMix> tape;
 	tape.reserve( count );
 	for ( size_t i = 0; i < count; ++i )
 		@autoreleasepool {
 			if ( advance( probe, i ) )
-				tape.push_back(
-					listener.Scene( probe.city, probe.rig.position, probe.yaw, probe.chime, probe.impacts ) );
+				tape.push_back( listener.Scene( probe.city, probe.rig.position, probe.yaw, probe.chime,
+												probe.impacts, probe.filterTrack ) );
 		}
 	return tape;
 }
@@ -2574,7 +2633,7 @@ static void renderSequence( Engine& game, int count, int w, int h, const string&
 		fs::create_directories( folder );
 	auto start = Clock::now();
 	Movie writer;
-	SoundListener listener( game.chime, game.impacts );
+	SoundListener listener( game.chime, game.impacts, game.filterTrack );
 	const int pastLast = game.pastLastStill ? game.pastLastStill : count;
 	NSMutableArray* stills =
 		folder.empty() ? nil : [NSMutableArray arrayWithCapacity:pastLast - game.firstStill];
@@ -2587,9 +2646,9 @@ static void renderSequence( Engine& game, int count, int w, int h, const string&
 										 strandStamp( rig.strandFrames() ) ),
 							  game.witnessStamp(), game.procession.Snapshot(), inputs );
 	}
+	game.resize( w, h, true );
 	if ( !movie.empty() )
 		writer.open( movie, w, h, planAudio( game, count, advance ), receipt );
-	game.resize( w, h, true );
 	ExportStats cost( count );
 	size_t peak = mem();
 	std::array<std::vector<double>, 7> timings;
@@ -2620,7 +2679,7 @@ static void renderSequence( Engine& game, int count, int w, int h, const string&
 			peak = std::max( peak, mem() );
 			if ( !movie.empty() )
 				writer.append( game.result, listener.Scene( game.city, game.rig.position, game.yaw, game.chime,
-															game.impacts ) );
+															game.impacts, game.filterTrack ) );
 			if ( stills && i >= game.firstStill && i < pastLast &&
 				 ( !sparse || i % 6 == 5 || i + 1 == count ) ) {
 				NSString* name = [NSString stringWithFormat:@"%04d.png", i];
@@ -3576,7 +3635,8 @@ static void replayTest( Engine& game, unsigned duration, const string& movie, in
 				[self advanceControlsThrough:sampleTime];
 			}
 			if ( !game->review )
-				sound.Update( game->city, game->rig.position, game->yaw, game->chime, game->impacts );
+				sound.Update( game->city, game->rig.position, game->yaw, game->chime, game->impacts,
+							  game->filterTrack );
 			prior = game->render( readback ? game->result : drawable.texture, drawable );
 			if ( readback ) {
 				validate( prior );

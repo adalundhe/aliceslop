@@ -4,6 +4,7 @@
 #include "ThunderSound.hpp"
 #include "Combat/ImpactAudio.hpp"
 #include "RainSound.hpp"
+#include "FilterSound.hpp"
 #include "Graph/Generated/ReplyBell.hpp"
 #include <algorithm>
 #include <array>
@@ -35,6 +36,7 @@ struct SoundMix {
 	ambience::ThunderCue thunder{};
 	combat::ImpactMix impacts{};
 	ambience::RainCue rain{};
+	ambience::FilterMix filter{};
 	// One metre per second per code. Keep calm at zero and smooth the
 	// resulting gain in the existing two-band district wind filter.
 	void air( V3 velocityMps ) {
@@ -52,7 +54,7 @@ struct SoundMix {
 	}
 	bool operator==( const SoundMix& ) const = default;
 };
-static_assert( sizeof( SoundMix ) == 40 + sizeof( combat::ImpactMix ) &&
+static_assert( sizeof( SoundMix ) == 40 + sizeof( combat::ImpactMix ) + sizeof( ambience::FilterMix ) &&
 			   std::atomic<unsigned>::is_always_lock_free );
 
 // One view writer, one source callback. Each owns a different slot. An
@@ -166,8 +168,9 @@ public:
 	SoundListener() = default;
 	// A fresh take must not re-strike a note that preceded its first tick.
 	explicit SoundListener( const ReplyChime& opening ) : firstStroke( opening.serial ) {}
-	SoundListener( const ReplyChime& opening, const combat::ImpactTrack& track )
-		: firstStroke( opening.serial ), reader( track.opening() ) {}
+	SoundListener( const ReplyChime& opening, const combat::ImpactTrack& track,
+				   const ambience::FilterTrack& filter )
+		: firstStroke( opening.serial ), reader( track.opening() ), firstDrop( filter.opening() ) {}
 	static float LampGain( float distanceCm, float energy ) noexcept {
 		if ( !std::isfinite( distanceCm ) || !std::isfinite( energy ) || distanceCm < 0 )
 			return 0;
@@ -197,7 +200,7 @@ public:
 
 #ifdef __OBJC__
 	SoundMix Scene( const City& city, V3 player, float yaw, const ReplyChime& chime,
-					const combat::ImpactTrack& track ) {
+					const combat::ImpactTrack& track, const ambience::FilterTrack& filter ) {
 		V3 ear = player + V3{ 0, 0, 152 };
 		V2 side = { -sinf( yaw ), cosf( yaw ) };
 		auto pan = [&]( V3 delta ) {
@@ -217,6 +220,7 @@ public:
 		bool covered = city.ceiling( player ) - player.z < 800;
 		auto mix = Listen( City::district( player ), covered, level, lampPan, chime );
 		mix.impacts = track.snapshot( reader );
+		mix.filter = filter.snapshot( firstDrop, reader.origin, mix.impacts.origin() );
 		const auto air = city.climate( ear );
 		mix.air( air.windMps );
 		if ( player.z >= City::shelterFloorCm ) {
@@ -236,6 +240,7 @@ public:
 private:
 	uint32_t firstStroke = 0;
 	combat::ImpactTrack::Reader reader{};
+	uint64_t firstDrop = 0;
 };
 
 class SoundDSP {
@@ -259,6 +264,8 @@ public:
 		const bool rolling = thunder.begin( mix.thunder );
 		const bool sounding = impacts.begin( mix.impacts, count );
 		const bool raining = rain.active( mix.rain );
+		const bool tapping =
+			filter.begin( mix.filter, mix.impacts.origin(), mix.impacts.from, mix.impacts.through, count );
 		for ( size_t i = 0; i < count; i++ ) {
 			smooth( wind, exposure, .00016f );
 			smooth( resonance, room.resonanceHz * angular, .00008f );
@@ -298,8 +305,11 @@ public:
 			float r = smooth( returnRight, delayLeft[( cursor + 4096 - 3389 ) % 4096], .19f );
 			delayLeft[cursor] = a + reflection * l;
 			delayRight[cursor] = b + reflection * r;
-			left[i] = Limit( delayLeft[cursor] );
-			right[i] = Limit( delayRight[cursor] );
+			float localL = delayLeft[cursor], localR = delayRight[cursor];
+			if ( tapping )
+				filter.add( localL, localR );
+			left[i] = Limit( localL );
+			right[i] = Limit( localR );
 			cursor = ( cursor + 1 ) % 4096;
 		}
 	}
@@ -341,6 +351,7 @@ private:
 	ambience::ThunderVoice thunder;
 	combat::ImpactVoices<ambience::Mode> impacts;
 	ambience::RainVoice rain;
+	ambience::FilterVoices<ambience::Mode> filter;
 	std::array<ambience::Mode, 6> bellModes{};
 	std::array<float, 4096> delayLeft{}, delayRight{};
 	size_t cursor = 0;
@@ -406,10 +417,10 @@ public:
 		}
 	}
 	void Update( const City& city, V3 player, float yaw, const ReplyChime& chime,
-				 const combat::ImpactTrack& track ) {
+				 const combat::ImpactTrack& track, const ambience::FilterTrack& filter ) {
 		if ( !output )
 			return;
-		auto mix = listener.Scene( city, player, yaw, chime, track );
+		auto mix = listener.Scene( city, player, yaw, chime, track, filter );
 		output->target.publish( mix );
 	}
 	void Stop() {
