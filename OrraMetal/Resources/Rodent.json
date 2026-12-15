@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Rodent",
+  "fields": {
+    "startleCm": "float",
+    "speedLeadSeconds": "float",
+    "releaseCm": "float",
+    "wetLimit": "float",
+    "dartCmS": "float",
+    "returnCmS": "float",
+    "quietSeconds": "float"
+  },
+  "resources": [
+    {
+      "id": "BrownRat",
+      "uuid": "0a4b4d6c-6e02-47ec-9d93-30a44c64e73c",
+      "values": {
+        "startleCm": 228,
+        "speedLeadSeconds": 1.18,
+        "releaseCm": 397,
+        "wetLimit": 0.48,
+        "dartCmS": 58,
+        "returnCmS": 33,
+        "quietSeconds": 3.2
+      }
+    }
+  ]
+}

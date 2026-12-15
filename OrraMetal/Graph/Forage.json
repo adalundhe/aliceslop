@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "Forage",
+  "domain": "environment",
+  "inputs": {
+    "feeding": "bool", "tucked": "bool", "outbound": "bool",
+    "feetCm": "float", "foodCm": "float", "approachCmS": "float",
+    "startleCm": "float", "leadSeconds": "float", "releaseCm": "float",
+    "blocked": "bool", "precipitation": "float", "damp": "float", "wetLimit": "float",
+    "nextQuiet": "float", "quietLimit": "float",
+    "dartCmS": "float", "returnCmS": "float", "toBendCm": "float", "settling": "float"
+  },
+  "nodes": [
+    {"id":"capped",     "op":"clamp",      "args":["approachCmS",0,720],         "xy":[260,20]},
+    {"id":"advanceCm",  "op":"mul",        "args":["leadSeconds","capped"],      "xy":[500,20]},
+    {"id":"alarmCm",    "op":"add",        "args":["startleCm","advanceCm"],     "xy":[740,20]},
+    {"id":"startled",   "op":"lt",         "args":["feetCm","alarmCm"],          "xy":[980,20]},
+    {"id":"drench",     "op":"gt",         "args":["precipitation","wetLimit"],  "xy":[980,160]},
+    {"id":"unsafe",     "op":"or",         "args":["startled","drench"],         "xy":[1220,20]},
+    {"id":"breakOff",   "op":"and",        "args":["feeding","unsafe"],          "xy":[1460,20]},
+    {"id":"room",       "op":"gt",         "args":["foodCm","releaseCm"],        "xy":[260,340]},
+    {"id":"dry",        "op":"lt",         "args":["precipitation",0.1],         "xy":[260,480]},
+    {"id":"drained",    "op":"lt",         "args":["damp",0.57],                 "xy":[260,620]},
+    {"id":"weatherOk",  "op":"and",        "args":["dry","drained"],             "xy":[500,480]},
+    {"id":"calm",       "op":"gt",         "args":["feetCm","releaseCm"],        "xy":[500,200]},
+    {"id":"noVisitor",  "op":"and",        "args":["room","calm"],               "xy":[740,340]},
+    {"id":"safe",       "op":"and",        "args":["noVisitor","weatherOk"],     "xy":[980,340]},
+    {"id":"waiting",    "op":"and",        "args":["tucked","safe"],             "xy":[1220,340]},
+    {"id":"longEnough", "op":"ge",         "args":["nextQuiet","quietLimit"],    "xy":[1220,480]},
+    {"id":"resume",     "op":"and",        "args":["waiting","longEnough"],      "xy":[1460,340]},
+    {"id":"danger",     "op":"and",        "args":["unsafe","notLeaving"],       "xy":[980,820]},
+    {"id":"notLeaving", "op":"not",        "args":["outbound"],                  "xy":[740,820]},
+    {"id":"halt",       "op":"or",         "args":["blocked","danger"],          "xy":[1220,820]},
+    {"id":"speed",      "op":"select",     "args":["outbound","dartCmS","returnCmS"],"xy":[260,1020]},
+    {"id":"curve",      "op":"smoothstep", "args":[0,12,"toBendCm"],             "xy":[260,1160]},
+    {"id":"corner",     "op":"mix",        "args":[0.78,1,"curve"],              "xy":[500,1160]},
+    {"id":"slip",       "op":"mix",        "args":[1,0.84,"damp"],               "xy":[500,1300]},
+    {"id":"traction",   "op":"mul",        "args":["corner","slip"],             "xy":[740,1160]},
+    {"id":"pace",       "op":"mul",        "args":["speed","traction"],          "xy":[980,1020]},
+    {"id":"low",        "op":"mul",        "args":["settling",0.31],             "xy":[980,1300]},
+    {"id":"crouch",     "op":"select",     "args":["outbound","low",0],          "xy":[1220,1300]}
+  ],
+  "outputs": {
+    "leave": "breakOff", "canWait": "waiting", "home": "resume",
+    "stop": "halt", "speedCmS": "pace", "yieldCm": "crouch"
+  }
+}

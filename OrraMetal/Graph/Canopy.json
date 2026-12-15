@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "Canopy",
+  "domain": "environment",
+  "inputs": {
+    "perpendicularMps": "float",
+    "maxBendRadians": "float",
+    "inverseGustSpeedSecondsPerMetre": "float",
+    "stillAirMps": "float"
+  },
+  "nodes": [
+    {"id":"speed",       "op":"max",    "args":["perpendicularMps",0],                     "xy":[260,180]},
+    {"id":"divisor",     "op":"max",    "args":["speed",1],                               "xy":[480,20]},
+    {"id":"gainLimit",   "op":"div",    "args":[10,"divisor"],                            "xy":[700,20]},
+    {"id":"limitedGain", "op":"min",    "args":["inverseGustSpeedSecondsPerMetre","gainLimit"],"xy":[920,20]},
+    {"id":"slow",        "op":"lt",     "args":["speed",1],                               "xy":[700,180]},
+    {"id":"gain",        "op":"select", "args":["slow","inverseGustSpeedSecondsPerMetre","limitedGain"],"xy":[1140,110]},
+    {"id":"load",        "op":"mul",    "args":["speed","gain"],                          "xy":[1360,180]},
+    {"id":"argument",    "op":"clamp",  "args":["load",0,10],                             "xy":[1580,180]},
+
+    {"id":"exponent",    "op":"mul",    "args":[-2,"argument"],                           "xy":[1800,20]},
+    {"id":"decay",       "op":"exp",    "args":["exponent"],                              "xy":[2020,20]},
+    {"id":"difference",  "op":"sub",    "args":[1,"decay"],                               "xy":[2240,20]},
+    {"id":"sum",         "op":"add",    "args":[1,"decay"],                               "xy":[2240,160]},
+    {"id":"ratio",       "op":"div",    "args":["difference","sum"],                      "xy":[2460,90]},
+
+    {"id":"nearZero",    "op":"lt",     "args":["argument",0.015625],                     "xy":[2240,300]},
+    {"id":"square",      "op":"mul",    "args":["argument","argument"],                   "xy":[1800,440]},
+    {"id":"third",       "op":"div",    "args":["square",3],                              "xy":[2020,440]},
+    {"id":"slope",       "op":"sub",    "args":[1,"third"],                               "xy":[2240,440]},
+    {"id":"series",      "op":"mul",    "args":["argument","slope"],                      "xy":[2460,440]},
+    {"id":"fraction",    "op":"select", "args":["nearZero","series","ratio"],             "xy":[2680,230]},
+
+    {"id":"bend",        "op":"mul",    "args":["fraction","maxBendRadians"],             "xy":[2900,230]},
+    {"id":"moving",      "op":"gt",     "args":["speed","stillAirMps"],                   "xy":[2900,600]},
+    {"id":"angle",       "op":"select", "args":["moving","bend",0],                       "xy":[3120,360]}
+  ],
+  "outputs": {
+    "angleRadians": "angle"
+  }
+}

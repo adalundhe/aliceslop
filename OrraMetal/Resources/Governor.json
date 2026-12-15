@@ -1,0 +1,5 @@
+{
+ "name":"Governor","version":1,
+ "fields":{"serviceAgeHours":"float","holdMps":"float","upperMps":"float","sag":"float","stormStep":"uint","shelter":"float"},
+ "resources":[{"id":"Warden","uuid":"5b5787dc-f1e3-4420-8e39-792389a74689","values":{"serviceAgeHours":550,"holdMps":4.1,"upperMps":15.5,"sag":0.43,"stormStep":17,"shelter":0.08}}]
+}

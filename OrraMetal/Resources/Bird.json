@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Bird",
+  "fields": {
+    "startleCm": "float",
+    "watchBandCm": "float",
+    "speedLeadSeconds": "float",
+    "landingClearCm": "float",
+    "feedingSeconds": "float",
+    "nightDelaySeconds": "float",
+    "quietSeconds": "uint"
+  },
+  "resources": [
+    {
+      "id": "RockDove",
+      "uuid": "d2aa1779-2b89-4b51-8769-e53f807a31e3",
+      "values": {
+        "startleCm": 237,
+        "watchBandCm": 110,
+        "speedLeadSeconds": 0.43,
+        "landingClearCm": 512,
+        "feedingSeconds": 1.49,
+        "nightDelaySeconds": 1.45,
+        "quietSeconds": 4
+      }
+    }
+  ]
+}

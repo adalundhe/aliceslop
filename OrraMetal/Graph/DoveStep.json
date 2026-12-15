@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "DoveStep",
+  "domain": "environment",
+  "inputs": {
+    "speedCmS": "float", "closingCmS": "float", "rangeCm": "float",
+    "frightCm": "float", "bandCm": "float", "paceSeconds": "float",
+    "turnRad": "float", "rainFraction": "float"
+  },
+  "nodes": [
+    {"id":"walkingIn", "op":"gt", "args":["closingCmS",12], "xy":[240,40]},
+    {"id":"moving", "op":"gt", "args":["speedCmS",0], "xy":[240,180]},
+    {"id":"approaching", "op":"and", "args":["walkingIn","moving"], "xy":[500,40]},
+    {"id":"leadCm", "op":"mul", "args":["speedCmS","paceSeconds"], "xy":[240,320]},
+    {"id":"enoughTime", "op":"lt", "args":["leadCm","bandCm"], "xy":[500,320]},
+    {"id":"outerCm", "op":"add", "args":["frightCm","bandCm"], "xy":[240,460]},
+    {"id":"watching", "op":"le", "args":["rangeCm","outerCm"], "xy":[500,460]},
+    {"id":"innerCm", "op":"add", "args":["frightCm","leadCm"], "xy":[240,600]},
+    {"id":"outside", "op":"gt", "args":["rangeCm","innerCm"], "xy":[500,600]},
+    {"id":"inBand", "op":"and", "args":["watching","outside"], "xy":[760,460]},
+    {"id":"angleRad", "op":"abs", "args":["turnRad"], "xy":[240,740]},
+    {"id":"facingClear", "op":"le", "args":["angleRad",0.9], "xy":[500,740]},
+    {"id":"dryPatch", "op":"lt", "args":["rainFraction",0.12], "xy":[500,880]},
+    {"id":"walkingPace", "op":"and", "args":["approaching","enoughTime"], "xy":[760,40]},
+    {"id":"aligned", "op":"and", "args":["facingClear","dryPatch"], "xy":[760,740]},
+    {"id":"safeStep", "op":"and", "args":["inBand","aligned"], "xy":[1020,460]},
+    {"id":"retreat", "op":"and", "args":["walkingPace","safeStep"], "xy":[1280,180]}
+  ],
+  "outputs": { "stepAway":"retreat" }
+}

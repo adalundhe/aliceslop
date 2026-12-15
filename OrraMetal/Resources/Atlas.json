@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Atlas",
+  "fields": {
+    "halfWidthMetres": "int",
+    "halfDepthMetres": "int",
+    "parcelMetres": "int",
+    "seed": "uint",
+    "chapelPeriod": "uint",
+    "cemeteryPeriod": "uint",
+    "courtPeriod": "uint"
+  },
+  "resources": [
+    {
+      "id": "SaintOrra",
+      "uuid": "c917c486-ec4d-4fcc-8605-b6246ddd1a7e",
+      "values": {
+        "halfWidthMetres": 10000,
+        "halfDepthMetres": 7500,
+        "parcelMetres": 50,
+        "seed": 1896,
+        "chapelPeriod": 9,
+        "cemeteryPeriod": 5,
+        "courtPeriod": 7
+      }
+    }
+  ]
+}

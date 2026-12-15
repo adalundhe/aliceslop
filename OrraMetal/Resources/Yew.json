@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Yew",
+  "fields": {
+    "maxBendRadians": "float",
+    "inverseGustSpeedSecondsPerMetre": "float",
+    "stillAirMps": "float"
+  },
+  "resources": [
+    {
+      "id": "Churchyard",
+      "uuid": "f1807e54-a3be-40b8-9081-65df7c1b90c9",
+      "values": {
+        "maxBendRadians": 0.18,
+        "inverseGustSpeedSecondsPerMetre": 0.22,
+        "stillAirMps": 0.0001
+      }
+    },
+    {
+      "id": "StreetPlane",
+      "uuid": "cf4fd441-1739-48f6-bdc7-c22787049410",
+      "values": {
+        "maxBendRadians": 0.16,
+        "inverseGustSpeedSecondsPerMetre": 0.17,
+        "stillAirMps": 0.0001
+      }
+    }
+  ]
+}

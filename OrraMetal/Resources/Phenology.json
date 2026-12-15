@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "Phenology",
+  "fields": {
+    "dayOfYear": "uint"
+  },
+  "resources": [
+    {
+      "id": "Estuary",
+      "uuid": "bfcb466a-2e05-483f-b0e1-0ab7c015e6ac",
+      "values": {"dayOfYear":154}
+    },
+    {
+      "id": "January",
+      "uuid": "11cbe395-8092-4f0e-aab5-869b12c45dbb",
+      "values": {"dayOfYear":20}
+    },
+    {
+      "id": "April",
+      "uuid": "31dee4dc-1544-44dc-8b8f-c60e97cbe916",
+      "values": {"dayOfYear":120}
+    },
+    {
+      "id": "August",
+      "uuid": "78cb5f9b-8595-40de-af7a-15c5154f49b1",
+      "values": {"dayOfYear":232}
+    },
+    {
+      "id": "November",
+      "uuid": "dad71f50-92af-43e6-a290-078a08bf14c0",
+      "values": {"dayOfYear":315}
+    }
+  ]
+}
