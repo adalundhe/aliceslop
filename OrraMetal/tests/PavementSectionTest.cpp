@@ -74,7 +74,8 @@ void ledge() {
 	auto gate = Gate::stitch( store, a, b, 50 );
 	auto closed = gate.at( store, .0099 ), open = gate.at( store, .015 );
 	need( !closed.fraction && !closed.cubeM3 && std::abs( open.fraction - .5 ) < 1.e-6 &&
-			  std::abs( open.meanM - .00125 ) < 1.e-9 && std::abs( open.cubeM3 - 1.5625e-8 ) < 1.e-13,
+			  std::abs( open.meanM - .00125 ) < 1.e-9 && std::abs( open.cubeM3 - 1.5625e-8 ) < 1.e-13 &&
+			  std::abs( open.squareM2 - 1.25e-5 / 3. ) < 1.e-12,
 		  "False breached sill" );
 	b.front().high = 40;
 	rejected( [&] { Gate::stitch( store, a, b, 50 ); } );

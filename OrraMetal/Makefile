@@ -49,6 +49,7 @@ TEST_NAMES += ContactExchangeTest TravelWitness FabricResponseTest GuardTransfer
 TEST_NAMES += TensileLinkTest FabricConditionTest FabricContactTest WallPatchTest ArrestSurfaceTest
 TEST_NAMES += PaviorTest
 TEST_NAMES += PavementSectionTest SurfaceLiquidTest LayerExchangeTest
+TEST_NAMES += PavementFlowTest PoreSurfaceTest
 TEST_BINS := $(addprefix $(OUT)/,$(TEST_NAMES))
 ENCOUNTER_OBJECTS := $(addprefix $(OUT)/,City.o Cast.o Procession.o Players.o Mourners.o Deep.o)
 

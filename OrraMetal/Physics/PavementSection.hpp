@@ -166,7 +166,7 @@ struct Gate {
 		std::vector<Segment> lines;
 	};
 	struct Passage {
-		double fraction{}, meanM{}, cubeM3{};
+		double fraction{}, meanM{}, cubeM3{}, squareM2{};
 	};
 	uint32_t first{}, size{};
 	float bottomM{};
@@ -182,6 +182,7 @@ struct Gate {
 			const double width = h >= e.highM ? e.part : e.part * left / ( double( e.highM ) - e.lowM );
 			p.fraction += width;
 			p.meanM += width * .5 * ( left + right );
+			p.squareM2 += width * ( left * left + right * right + left * right ) / 3.;
 			p.cubeM3 += width * .25 * ( left + right ) * ( left * left + right * right );
 		}
 		return p;
@@ -324,6 +325,11 @@ struct Grid {
 	}
 	Patch& operator()( int x, int y ) { return part[x + y * n]; }
 	void emit( V3 a, V3 b, V3 c ) {
+		raster( a, b, c, []( int, const Polygon&, double ) {} );
+	}
+	// A material registration receives exactly the same projected footprint
+	// as the storage integral, including partially clipped parent triangles.
+	template <class Visit> void raster( V3 a, V3 b, V3 c, Visit&& visit ) {
 		const auto point = []( V3 p ) -> Point {
 			if ( !( p.x >= 0 && p.y >= 0 && p.x <= spanCm && p.y <= spanCm && std::abs( p.z ) <= 500 ) )
 				throw std::domain_error( "Paving facet outside the surveyed block" );
@@ -340,7 +346,11 @@ struct Grid {
 			for ( int x = x0; x < x1; ++x ) {
 				p.clip<false, true>( r, x * pitch );
 				q.clip<false, false>( p, ( x + 1 ) * pitch );
-				( *this )( x, y ).take( q, x * pitch, y * pitch, pitch );
+				auto& part = ( *this )( x, y );
+				const double prior = part.bed.areaCm2;
+				part.take( q, x * pitch, y * pitch, pitch );
+				if ( part.bed.areaCm2 > prior )
+					visit( x + n * y, q, part.bed.areaCm2 - prior );
 			}
 		}
 	}
