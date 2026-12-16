@@ -20,10 +20,10 @@ button,select{font:inherit;color:#d3e4e7;border-radius:5px;padding:6px 10px;back
 <select id="speed" aria-label="Playback rate"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
 <input type="range" id="phase" min="0" max="176" value="0" aria-label="Step through both strides">
 <output id="count"></output><span id="moment"></span></section>
-<div class="tools"><button data-angle="0">Left</button><button data-angle="38">Three-quarter</button><button data-angle="90">Front</button><button data-angle="180">Right</button><button data-angle="-90">Back</button>
-<label><input type="checkbox" id="marks" checked>Joints</label><label><input type="checkbox" id="before">Previous stride</label><label><input type="checkbox" id="travel">Fixed camera</label><label><input type="checkbox" id="solo">Single view</label></div>
+<div class="tools"><button data-angle="0">Left</button><button data-angle="38">Three-quarter</button><button data-angle="90">Front</button><button data-angle="180">Right</button><button data-angle="-90">Back</button><button data-angle="-45">Rear ¾</button>
+<label><input type="checkbox" id="marks" checked>Joints</label><label style="color:#ffb5a7"><input type="checkbox" id="skirt">Skirt guide</label><label><input type="checkbox" id="before">Previous stride</label><label><input type="checkbox" id="travel">Fixed camera</label><label><input type="checkbox" id="solo">Single view</label></div>
 <div class="tools"><small>First step</small> <button data-f="0">01 &nbsp; Lead</button><button data-f="11">02 &nbsp; Shift</button><button data-f="19">03 &nbsp; Lift</button><button data-f="36">04 &nbsp; Draw through</button><button data-f="48">05 &nbsp; Pass</button><button data-f="58">06 &nbsp; Reach</button><button data-f="69">07 &nbsp; Extend</button><button data-f="88">08 &nbsp; Transfer</button></div>
-<footer><small>Drag the main view to rotate. Space pauses. Arrow keys step one frame at a time.</small><small>60 fps proposal · Simplified hands and boots · Previous stride matched by phase</small></footer>
+<footer><small>Drag to rotate. Space pauses. Arrows step. Compare the previous stride at the same phase.</small><small>60 fps proposal · Simplified hands and boots · Rose lines show proposed cloth spread</small></footer>
 <script>function prowl(bind,phase=0) {
 const m=Math, rad=m.PI/180, plus=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]), mul=(a,k)=>a.map(v=>v*k),len=a=>m.hypot(...a),unit=a=>mul(a,1/len(a)),cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u],mix=(a,b,t)=>plus(mul(a,1-t),mul(b,t)),along=deg=>[m.sin(rad*deg),0,m.cos(rad*deg)],d=(a,b)=>len(sub(bind[a+'Cm'],bind[b+'Cm'])),geometry=[],rig={},z=[0,0,1],y=[0,1,0],x=[1,0,0]
 function ring(center,u,v,a,b,n=14){return Array.from({length:n},(_,j)=>{const t=2*m.PI*j/n;return plus(center,plus(mul(u,a*m.cos(t)),mul(v,b*m.sin(t))))})}
@@ -75,7 +75,7 @@ for(let s of [1,-1]){
  const thigh=(f,add=0)=>plus(mix(hip,knee,f),[0,0,add]),calf=f=>mix(knee,ankle,f)
  tube([[thigh(-.185),2.1],[thigh(-.11),6.6],[hip,8.8,8.5],[thigh(.16,1.2),9.12,8.1],[thigh(.32,1.1),8.6,7.45],[thigh(.48,.8),7.4,6.86],[thigh(.65,.4),6.5,5.92],[thigh(.85),5,4.9],[thigh(.93),4.88],[knee,5.3,4.9],[thigh(1.08),3.9],[thigh(1.127),1.23]],ink)
  tube([[calf(-.103),1],[calf(-.05),4.2],[knee,5.14],[calf(.12),4.8],[calf(.27),5.7,5.37],[calf(.41),5.79,5.25],[calf(.5),5.27],[calf(.63),4.18],[calf(.78),3.34],[calf(.92),3.25],[ankle,3.23],[calf(1.058),2]],ink)
- const points=[[-5,7,1.3,2.6],[-4,6,3.75,3.6],[-1.7,6,5.8,4.0],[1,5.7,5.42,4.2],[4.8,4.5,3.86,4.31],[9,3.2,2.8,4.67],[13,2.6,2.6,4.8],[16,2.34,2.3,4.29],[19.8,2,1.75,3.1],[21,1.97,1.21,1.56],[21.5,2,.4,.65]]
+ const points=[[-5,7,1.3,2.6],[-4,6,3.75,3.6],[-1.7,6,5.8,4.0],[1,5.7,5.42,4.2],[4.8,4.5,3.86,4.31],[9,3.2,2.8,4.67],[13,2.6,2.6,4.8],[16,2.3,2.3,4.29],[19.8,2,1.75,3.1],[21,1.97,1.21,1.56],[21.5,2,.4,.65]]
  const floor=points.map(([v,h,rx,ry])=>{
   let r=heel*(1-ease(11,16,v)), u=v-15.5,k=h-2.35
   let pivot=v<=13?heel:0, w=u*m.cos(pivot)+k*m.sin(pivot),l=k*m.cos(pivot)-u*m.sin(pivot)
@@ -89,7 +89,7 @@ for(let s of [1,-1]){
  const ey=s*(5.6+2.5*flow+2.55*high+2*arching+.27*early)
  const elbow=plus(shoulder,[ex,ey,-m.sqrt(d(side+'Shoulder',side+'Elbow')**2-ex*ex-ey*ey)])
  const wx=(near?4.96:13.38)+s*(1.6*early-3.2*wave)-s*3.8*flow+2.4*high
- const wy=s*((near?-1.65+2.5*(1-flow)**2:1)+1.25*high+3.65*arching-.6*early-s*1.35*flow)
+ const wy=s*((near?-1.65+2.5*(1-flow)**2:1+.9*flow**2)+1.25*high+3.65*arching-.6*early-s*1.35*flow)
  const wrist=plus(elbow,[wx,wy,-m.sqrt(d(side+'Wrist',side+'Elbow')**2-wx*wx-wy*wy)])
  const upper=f=>mix(shoulder,elbow,f),lower=f=>mix(elbow,wrist,f)
  tube([[upper(-.164),2.43],[upper(-.088),5.16],[shoulder,6.55,6.6],[upper(.165),6.24,5.46],[upper(.3),4.84],[upper(.44),4.46],[upper(.57),4.4],[upper(.7),4.21],[upper(.87),3.45],[elbow,3.67],[upper(1.08),2.1]],arm)
@@ -186,10 +186,107 @@ for(let s of [1,-1]){
 }
 return {geometry,rig,phase,stride,distance:stride*phase}
 }
+// The skirt is an optional movement guide. The per-sector lengths are the
+// median lengths along the outer wool below 90 cm on the fitted rest mesh.
+// This shows the cloth needed over a knee. The game solves the sewn layers.
+function dressGuide(model) {
+ const {rig:r,phase}=model, m=Math, centre=r.pelvis
+ const budget=[62.97,66.09,65.77,69.95,65.27,64.81,70.53,70.63,
+               72.91,65.60,65.67,62.03,62.77,62.47,61.99,61.49]
+ const clamp=t=>m.max(0,m.min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t))
+ const mix=(a,b,t)=>a+(b-a)*t,blend=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t))
+ const soft=(a,b,r=2.6)=>(a+b+m.hypot(a-b,r))*.5
+ const lag=m.sin(phase*m.PI-.39)
+ function lane(i) {
+  const th=i*m.PI/8,s=m.sin(th),c=m.cos(th),side=s>0?1:-1
+  const front=c>=0,A=front?16.1:18.8
+  const start=[A*c,centre[1]+20.35*s,centre[2]+4]
+  const limb=side>0?r.right:r.left,far=side>0?r.left:r.right
+  const reach=leg=>{
+   let knee=leg.knee,foot=leg.ankle
+   // The forward shin can run ahead of the knee. The back follows the
+   // lifted heel. A skirt spans the two legs even when the knee withdraws.
+   const k=front?soft(22,knee[0]+8.4):soft(21,-knee[0]+8)
+   const footSpan=front?soft(22,foot[0]+5.6):soft(29,-foot[0]+10)
+   return [k,footSpan,front?m.max(35,knee[2]+4.9):m.max(35,knee[2])]
+  }
+  const a=reach(limb),b=reach(far)
+  const shoulder=(x,y)=>mix(soft(x,y),x,ease(m.abs(s)*1.75)*.52)
+  const push=front?shoulder(a[0],b[0]):shoulder(a[1],b[1])
+  const span=front?shoulder(a[1],b[1]):push+3
+  const high=front? shoulder(a[2],b[2]):28
+  const path=[start]
+  const count=88
+  let remaining=budget[i]
+  for(let j=1;j<=count;j++){
+    const f=j/count,z=start[2]*(1-f)+.6*f,fall=start[2]-z
+    const atKnee=clamp(fall/m.max(9,start[2]-high))
+    let spread=front?1-(1-atKnee)**1.6:1-(1-clamp(fall/(start[2]-18)))**1.35
+    const draw=ease((high-z)/m.max(12,high-11))
+    const drape=soft(push,span,3)
+    const spanNow=mix(push,drape,draw)
+    const swing=1.05*m.sin(th*5+phase*2*m.PI-.8*f)*f*f
+    const extent=mix(A,spanNow,spread)
+    const x=c*(extent*(1+.22*m.abs(s)*spread)+swing)-1.6*f*f
+    const y=centre[1]*(1-.58*f)+s*(20.35+14.1*m.sqrt(f*f*(2-f))+swing)+1.2*lag*f*f
+    const p=[x,y,z],last=path.at(-1)
+    const ds=m.hypot(...p.map((v,k)=>v-last[k]))
+    if(ds>=remaining){path.push(blend(last,p,remaining/ds));remaining=0;break}
+    path.push(p);remaining-=ds
+  }
+  if(remaining>0){
+    const h=path.at(-1)
+    path.push([h[0]+c*remaining,h[1]+s*remaining,.6])
+  }
+  // Parameterize each panel by its own length so the front can lift
+  // while the opposite side falls around the passing boot.
+  let lines=[],j=1,spent=0
+  for(let k=0;k<=12;k++){
+    const want=budget[i]*k/12
+    while(j<path.length){
+     let u=path[j-1],v=path[j]
+     let length=m.hypot(...u.map((a,d)=>a-v[d]))
+     if(want<=spent+length+1e-5||j===path.length-1){
+       lines.push(blend(u,v,clamp((want-spent)/m.max(length,1e-6))));break
+     }
+     spent+=length;j++
+    }
+  }
+  return lines
+ }
+ const lines=budget.map((_,i)=>lane(i))
+ // Gently round the hem between neighbouring panels by lifting
+ // some of the slack. Redistribution remains a drawing aid only.
+ const initial=lines.map(x=>x.at(-1)[2])
+ for(let j=0;j<16;j++){
+   const high=soft(initial[(j+15)%16],initial[(j+1)%16],.5)
+   const lift=.41*m.max(0,high-initial[j])
+   for(let b=0;b<lines[j].length;b++){
+    const pt=lines[j][b], w=ease((b/12-.46)/.54)
+    const a=j*m.PI/8
+    pt[2]+=w*lift;pt[0]+=.44*m.cos(a)*w*lift;pt[1]+=.44*m.sin(a)*w*lift
+   }
+ }
+ const belt=lines.map((q,i)=>{const a=i*m.PI/8;return [r.waist[0]+m.cos(a)*9,r.waist[1]+m.sin(a)*13,r.waist[2]+.5-4.1*m.cos(a)]})
+ for(let j=0;j<16;j++)lines[j].unshift(belt[j])
+ function trace(i){
+  const controls=lines.map(row=>row.at(i)),pts=[]
+  for(let j=0;j<16;j++){
+   const a=controls[(j+15)%16],b=controls[j],c=controls[(j+1)%16],d=controls[(j+2)%16]
+   for(let k=0;k<6;k++){
+    let t=k/6
+    let p=b.map((v,l)=>mix(v,c[l],ease(t))+.36*t*((c[l]-a[l])*(1-t)**2+(v-d[l])*t*(1-t)))
+    p[2]=m.max(.6,p[2]);pts.push(p)
+   }
+  }
+  return pts.concat([pts[0]])
+ }
+ return {lines,hem:trace(-1),bell:trace(-2),belt:trace(0)}
+}
 function paint(canvas,model,yaw,marked=true,locked=false,skirt=false){
  const a=yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a),{rig,phase,stride,distance}=model
  const ctx=canvas.getContext('2d',{alpha:false}),w=canvas.width,h=canvas.height
- const scale=locked?Math.min(w/(137+Math.abs(c)*stride*2),h/121):Math.min(w/137,h/121)
+ const scale=skirt?Math.min(w/(152+(locked?Math.abs(c)*stride*2:0)),h/121):locked?Math.min(w/(137+Math.abs(c)*stride*2),h/121):Math.min(w/137,h/121)
  const floor=(h+scale*113)/2-3*scale,midX=w*.5,travel=locked?distance-stride:0
  function project([x,y,z]){return [midX-scale*(c*(x-5.75+travel)+s*y),floor-scale*z,s*x-c*y]}
  function path(points,close=false){
@@ -228,6 +325,17 @@ function paint(canvas,model,yaw,marked=true,locked=false,skirt=false){
    line(u,v,col,scale*.72)
   }
  }
+ if(skirt){
+  const {lines,hem,bell,belt}=dressGuide(model)
+  for(const [j,a] of lines.entries()){
+   if(j%2!==0)continue
+   path(a.map(project));ctx.setLineDash([scale*.88,scale*.79]);stroke('#d08488',Math.max(1.1,scale*.26))
+  }
+  ctx.setLineDash([])
+  path(belt.map(project));stroke('#f6af9e',Math.max(1.3,scale*.43))
+  path(bell.map(project));stroke('#ce8890',Math.max(1.1,scale*.26))
+  path(hem.map(project));stroke('#ffc3a6',Math.max(1.6,scale*.48))
+ }
  if(!marked)return
  const chain=(points,col,skip=1)=>{
    const out=points.map(project)
@@ -262,7 +370,7 @@ function draw(){
  const dt=f%88,first=f<88
  $('moment').textContent=f===0?'Left foot in front':f===176?'Back to left lead':dt<18?(first?'Weight onto the left foot':'Weight onto the right foot'):dt<37?(first?'Right foot lifts':'Left foot lifts'):dt<52?'Knees pass':dt<72?(first?'Right knee reaches':'Left knee reaches'):dt<83?'Lower the foot':(first?'Right foot down':'Left foot down')
  for(const [cv,angle] of single?[[stage,yaw]]:[[stage,yaw],[front,90],[alt,38]]){
-  fit(cv);paint(cv,m,angle,$('marks').checked,cv===stage&&$('travel').checked)
+  fit(cv);paint(cv,m,angle,$('marks').checked,cv===stage&&$('travel').checked,$('skirt').checked)
  }
  for(const b of document.querySelectorAll('button[data-angle]'))b.setAttribute('aria-pressed',Number(b.dataset.angle)===yaw)
 }
@@ -281,7 +389,7 @@ function angle(a){yaw=Math.round(a);if(yaw>180||yaw< -180)yaw=((yaw+180)%360+360
 $('prev').onclick=()=>seek(Math.floor(frame)-1);$('next').onclick=()=>seek(Math.floor(frame)+1)
 $('play').onclick=()=>run(!on);$('reset').onclick=()=>seek(0)
 $('phase').oninput=e=>seek(+e.currentTarget.value)
-for(const id of ['marks','travel','solo','before'])$(id).onchange=()=>{dirty=true}
+for(const id of ['marks','travel','solo','before','skirt'])$(id).onchange=()=>{dirty=true}
 for(const b of document.querySelectorAll('button[data-angle]'))b.onclick=()=>angle(+b.dataset.angle)
 for(const b of document.querySelectorAll('button[data-f]'))b.onclick=()=>seek(+b.dataset.f)
 stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag=[yaw,e.clientX]}

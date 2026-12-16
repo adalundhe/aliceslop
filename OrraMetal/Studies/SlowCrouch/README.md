@@ -1,5 +1,7 @@
 # Nell’s slow crouch
 
+[See the revised travelling pose with higher hips, longer steps and a softer upper back.](Extended/) The first study below preserves the approved idle at frame zero.
+
 ![Nell takes two steps, seen in profile, from the front and at an angle](SlowCrouch.gif)
 
 [Download the 60 fps film](SlowCrouch.mp4?raw=true) · [Download the interactive viewer](SlowCrouch.html?raw=true)
