@@ -30,8 +30,7 @@ struct Report {
 			}
 			for ( unsigned i = first; i < first + count; ++i ) {
 				const auto& row = ties.rows.at( i );
-				require( row.profile == ( i < lower + 698 ? RolledPiping : LaidThread ),
-						 "Missing bias cord type" );
+				require( row.profile == RolledPiping, "Missing bias cord type" );
 				require( silk.at( row.a ) && silk.at( row.b ) && silk.at( row.c ),
 						 "Gilt seated on wrong layer" );
 			}

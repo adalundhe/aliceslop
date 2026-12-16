@@ -155,6 +155,22 @@ static void exerciseTape() {
 						assert( !in.forward && !in.side && !in.dash && !in.sprint && !in.jump && !in.focus );
 						assert( camera.pitch == 0 && camera.yaw == 0 && camera.zoom == 1 );
 					}
+					if ( item.test == Move::OpenPace ) {
+						assert( item.mark == StartMark::ClearLane && item.seconds == 11 );
+						assert( in.forward == float( tick >= 72 && tick < 1060 ) && in.side == 0.f );
+						assert( in.sprint == ( tick >= 338 && tick < 625 ) && in.dash == ( tick == 851 ) );
+						assert( !in.jump && !in.parry && !in.focus && !in.intent.held && !in.intent.pressed );
+					}
+					if ( item.test == Move::LowPace ) {
+						assert( item.mark == StartMark::Street && item.seconds == 14 );
+						const auto x = PlayerIntent::bit( ActionKey::Crouch );
+						assert( in.intent.held == ( tick >= 54 && tick < 1390 ? x : 0 ) );
+						assert( in.intent.pressed == ( tick == 54 ? x : 0 ) );
+						const float expected = tick >= 185 && tick < 1280 ? 1.f : 0.f;
+						assert( std::abs( in.forward - expected ) < 1.e-6f && in.side == 0.f );
+						assert( in.sprint == ( tick >= 498 && tick < 918 ) );
+						assert( !in.dash && !in.jump && !in.parry && !in.focus );
+					}
 					if ( item.test == PlayerRoute::Move::Promenade ) {
 						assert( item.mark == StartMark::Street && item.seconds == 24 );
 						assert( in.side == -( tick >= 30 && tick < 225 ) );

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "VisualResponse",
+  "fields": {
+    "orientQuietSec": "float",
+    "orientUrgentSec": "float",
+    "prepareQuietSec": "float",
+    "prepareUrgentSec": "float",
+    "changeQuietSec": "float",
+    "changeUrgentSec": "float",
+    "memorySec": "float"
+  },
+  "resources": [
+    {
+      "id": "Nell",
+      "uuid": "a3e20c54-a956-437a-ad02-9487dd9c4056",
+      "values": {
+        "orientQuietSec": 0.198,
+        "orientUrgentSec": 0.135,
+        "prepareQuietSec": 0.25,
+        "prepareUrgentSec": 0.176,
+        "changeQuietSec": 0.115,
+        "changeUrgentSec": 0.074,
+        "memorySec": 0.12
+      }
+    }
+  ]
+}

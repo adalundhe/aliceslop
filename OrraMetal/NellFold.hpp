@@ -1,6 +1,7 @@
 #pragma once
 #include "FoldFit.hpp"
 #include "NellFacing.hpp"
+#include "NellRuffle.hpp"
 #include <set>
 
 namespace orra::nellFold {
@@ -33,6 +34,18 @@ public:
 			lip.insert( place( point( silk[6 * i] ) ) );
 		if ( lip.size() != columns )
 			throw std::invalid_argument( "Missing lip station" );
+	}
+
+	tailoring::CourseMap ruffle() const {
+		return nellRuffle::fit( cotton, width, rows, loops, [&]( unsigned i ) { return point( i ); } );
+	}
+
+	// Reuse the true sheet runs. The lower cotton label also contains
+	// free scalloped cords that can touch the ground below the sheet.
+	void interior( const auto& dress, const auto& accept ) const {
+		accept( std::span<const uint32_t>( mesh.indices ).subspan( dress.woolIndex, nellFacing::woolCorners ) );
+		accept( std::span<const uint32_t>( silk ) );
+		accept( std::span<const uint32_t>( cotton ).first( 6 * width * rows ) );
 	}
 
 	template <class Dress> auto pin( const Dress& dress, unsigned id ) const {
@@ -88,6 +101,28 @@ public:
 			auto id = silk[6 * i];
 			fold.support( ruffle, point( id ), lining( id ), inset, false, false );
 		}
+		// The sparse return chord behind an applied facing can enter
+		// its own front panel when the whole cut flexes sharply. Sample
+		// dense outer courses against the long triangle on the inside.
+		// Each side retains its actual endpoint weights and chart. The
+		// final sewn edge and the decorative bands are not free surfaces.
+		const auto first = dress.pleatIndex;
+		if ( first > mesh.indices.size() ||
+			 mesh.indices.size() - first < ( nellFacing::rows + 1 ) * nellFacing::stride )
+			throw std::invalid_argument( "Missing upper return" );
+		const auto skin = std::span<const uint32_t>( mesh.indices ).subspan( first );
+		const tailoring::FacingBacking reverse(
+			mesh, skin.subspan( nellFacing::rows * nellFacing::stride, nellFacing::stride ) );
+		const auto priorStops = fold.size();
+		auto bindSilk = [&]( unsigned id ) { return dress.pin( Dress::Pleat, point( id ), id ); };
+		for ( unsigned j = 0; j < std::size( nellFacing::drop ); ++j )
+			for ( unsigned c = 0; c < nellFacing::sectors; ++c ) {
+				const auto id = skin[( nellFacing::start + j ) * nellFacing::stride + 6 * c];
+				fold.support( reverse, point( id ), bindSilk( id ), bindSilk, false, false,
+							  tailoring::FoldFit::Surface::Same );
+			}
+		if ( fold.size() == priorStops )
+			throw std::invalid_argument( "Upper facing has no self-contact support" );
 		fold.finish();
 	}
 };

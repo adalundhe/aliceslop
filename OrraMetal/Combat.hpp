@@ -90,6 +90,10 @@ struct Sequence {
 	uint64_t observed = 0;
 	uint8_t guard = 0;
 	uint32_t blockSource = 0;
+	// Presentation only. A voluntary guard with no perceived caller
+	// never creates an involuntary catch. A later lost id cannot
+	// retroactively change how a genuine offer was prepared.
+	bool voluntary = false;
 	std::optional<Performance> performance;
 	const Trajectory& trajectory() const {
 		if ( !performance )
@@ -192,6 +196,8 @@ struct Sequence {
 			add( tail.high );
 			add( tail.breadth );
 		}
+		if ( voluntary )
+			add( voluntary );
 		if ( guard )
 			add( guard );
 		if ( blockSource )
@@ -314,6 +320,7 @@ struct Sequence {
 		move = edge;
 		if ( parrying() ) {
 			id = cue.challenger;
+			voluntary = fresh && !hit && !id;
 			side = cue.arrival == 0.f ? 1.f : cue.arrival;
 			high = unit( 2.4f * cue.overhead );
 			breadth = cue.breadth;
@@ -400,6 +407,10 @@ private:
 											: 0.f;
 		if ( !parrying() )
 			return;
+		if ( voluntary ) {
+			gather = extension = fold = loaded = answer = settle = 0.f;
+			return;
+		}
 		// Keep the original blind-side catch and its existing receipt
 		// envelope. The two additional responses have their own targets.
 		const bool returned = phase == Phase::Return;

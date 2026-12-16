@@ -34,18 +34,69 @@ void deny( Rig rig, const City& city, const Cast& cast, V2 wish, bool sprint, bo
 }
 
 void entry( const City& city, const Cast& cast ) {
-	deny( Rig{}, city, cast, ahead, true, false, 0 );
+
+	// A dash responds to G by itself, including from the listening pose.
+	// Keep the costs and long-jump conditions independent of Shift.
+	for ( bool direction : { false, true } ) {
+		for ( bool shift : { false, true } ) {
+			Rig start;
+			for ( int n = 0; n < hz; ++n ) {
+				start.stepTick( {}, shift, city, cast );
+				require( !start.dashing() && start.speed == 0, "Shift moved idle stance", n );
+			}
+			const float charge = start.burstReserve();
+			start.stepTick( direction ? ahead : V2{}, shift, city, cast, false, true );
+			require( start.dashing() && !start.longJump() &&
+						 std::abs( charge - start.burstReserve() - .25f ) < .001f,
+					 "G failed to initiate from rest", hz );
+			Rig early = start;
+			early.stepTick( ahead, shift, city, cast, true );
+			require( !early.longJump(), "Long jump without run-up", hz + 1 );
+			float peak = start.speed;
+			for ( int n = 1; n < duration + 160; ++n ) {
+				start.stepTick( {}, false, city, cast );
+				peak = std::max( peak, start.speed );
+				require( start.dashing() == ( n < duration ), "Dash did not own its clock", n );
+			}
+			std::printf( "Rest start direction %d shift %d peak %.2f cm/s end %.3f, %.3f\n", direction, shift,
+						 peak, start.position.x, start.position.y );
+			require( peak > 300 && start.speed == 0 && !start.airborne(), "No stop after G", duration );
+		}
+	}
+	Cast wall;
+	wall.AddApparition( { 49, 0, 0 }, 20, 170 );
+	deny( Rig{}, city, wall, {}, false, false, 0 );
+	deny( Rig{}, city, wall, ahead, true, false, 0 );
+	Rig walking;
+	for ( int i = 0; i < 3 * hz; ++i ) {
+		walking.stepTick( ahead, false, city, cast );
+		require( !walking.dashing(), "Default movement dashed", i );
+	}
+	require( std::abs( walking.speed - 118.f ) < .02f, "Unmodified direction did not stay at a walk", 3 * hz );
+	Rig running = walking;
+	for ( int i = 0; i < 2 * hz; ++i ) {
+		running.stepTick( ahead, true, city, cast );
+		require( !running.dashing(), "Shift triggered G", i );
+	}
+	require( running.speed > 400, "Shift did not run", 2 * hz );
+	for ( int i = 0; i < 2 * hz; ++i )
+		running.stepTick( ahead, false, city, cast );
+	require( std::abs( running.speed - 118.f ) < .02f, "Shift release failed to resume walking", 2 * hz );
+	for ( int i = 0; i < 2 * hz; ++i )
+		running.stepTick( {}, false, city, cast );
+	require( running.speed == 0 && !running.dashing(), "Walking release left active drive", 2 * hz );
+	walking.stepTick( ahead, false, city, cast, false, true );
+	require( walking.dashing(), "Independent walk to G", 0 );
 	for ( float goal : { 259.f, 260.f, 261.f, 540.f } ) {
 		Rig rig;
 		for ( int i = 0; i < hz; ++i )
 			rig.stepTick( ahead * ( goal / 540.f ), true, city, cast );
 		std::printf( "Gate %.1f cm/s, achieved %.7f\n", goal, rig.speed );
 		require( std::abs( rig.speed - goal ) < .01f, "Approach missed gate", hz );
-		if ( goal <= 260 ) {
-			deny( rig, city, cast, ahead, true, false, hz );
-			continue;
-		}
-		deny( rig, city, cast, ahead, false, false, hz );
+
+		auto alone = rig;
+		alone.stepTick( ahead, false, city, cast, false, true );
+		require( alone.dashing(), "G incorrectly requires running speed or Shift", hz );
 		deny( rig, city, cast, ahead, true, true, hz );
 		deny( rig, city, cast, -ahead, true, false, hz );
 		Cast blocked;

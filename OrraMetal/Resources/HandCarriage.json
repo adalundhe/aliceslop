@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "HandCarriage",
+  "fields": {
+    "reachLeft": "uuid",
+    "reachRight": "uuid",
+    "foldLeft": "uuid",
+    "foldRight": "uuid",
+    "passing": "uuid",
+    "rest": "float",
+    "asymmetry": "float",
+    "extension": "float",
+    "low": "float",
+    "descentSeconds": "float",
+    "speed": "float",
+    "lateral": "float",
+    "support": "float",
+    "socket": "float",
+    "stepRest": "float",
+    "stepExtension": "float",
+    "stepReach": "float",
+    "stepAdvance": "float",
+    "stepReachWristDeg": "float",
+    "stepGatherWristDeg": "float",
+    "stepHighWristDeg": "float",
+    "lowReachWristDeg": "float",
+    "lowOuterWristDeg": "float",
+    "lowTransferDeg": "float"
+  },
+  "resources": [
+    {
+      "id": "Nell",
+      "uuid": "90db5de3-81b0-5fd2-a9f9-24a930fc5f41",
+      "values": {
+        "reachLeft": "fe8af97f-52de-5e8a-99a3-9732a51628cc",
+        "reachRight": "8b2dc22d-5b8a-5ac7-98d8-d3e52fb3b22c",
+        "foldLeft": "ab4769f1-a38b-5490-85a6-0224f5ab362b",
+        "foldRight": "1dda2cf4-df91-5fb0-8d0c-048a63795c61",
+        "passing": "753380d7-48d4-5b63-aa27-af72147ee9ef",
+        "rest": 0.54,
+        "asymmetry": 0.065,
+        "extension": 0.35,
+        "low": 0.145,
+        "descentSeconds": 0.025,
+        "speed": 0.115,
+        "lateral": 0.31,
+        "support": 0.19,
+        "socket": 0.9,
+        "stepRest": 0.56,
+        "stepExtension": 0.28,
+        "stepReach": 0.4,
+        "stepAdvance": 0.17,
+        "stepReachWristDeg": 11.0,
+        "stepGatherWristDeg": -3.0,
+        "stepHighWristDeg": 1.5,
+        "lowReachWristDeg": 6.0,
+        "lowOuterWristDeg": -6.0,
+        "lowTransferDeg": 3.0
+      }
+    }
+  ]
+}

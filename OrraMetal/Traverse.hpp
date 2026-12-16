@@ -42,6 +42,12 @@ constexpr bool validTraversal( const Traversal::Motion& m ) {
 		 !m.vaultPairIndex || m.vaultPairIndex >= m.vaultRotationLength ||
 		 m.vaultRightIndex >= m.vaultRotationLength )
 		return false;
+	// Catch uses the same per-side delay for reach and load. Finish
+	// the forward stroke before the hand takes any of that load.
+	if ( !( m.catchReachStart >= 0.f && m.catchReachEnd > m.catchReachStart && m.catchReachEnd <= .59f &&
+			m.catchBlend > 0.f && m.catchBlend <= .5f && m.catchClearStart >= 0.f &&
+			m.catchClearEnd > m.catchClearStart && m.catchClearEnd <= 1.f ) )
+		return false;
 	// At acquisition the approach is farther than 15 cm from the lip.
 	// The graph's minimum exit speed must fit even its shortest legal span.
 	return between( m.vaultBaseSpeedCmS, 50, 430 ) && between( m.vaultApproachGain, 0, 1.5f ) &&

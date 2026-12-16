@@ -1,6 +1,8 @@
 #pragma once
 #include "Physics/Gravity.hpp"
 #include "Temple.h"
+#include "FibreSweep.hpp"
+#include "DigitContact.hpp"
 #include "SimulationTime.hpp"
 #include "NellGroom.hpp"
 #include <algorithm>
@@ -12,20 +14,67 @@ namespace orra {
 // Measured NH01 distal radii and axes. The nail extends beyond the terminal
 // skin ring, so the support centre is a little proximal to its authored tip.
 struct TempleHand {
-	V3 tip[5]{}, joint[5]{}, base[5]{};
-	static TempleHand fromRig( const auto& rig ) {
+	fibre::Digit fit[5]{};
+	unsigned owner{};
+	V3 tip[5]{}, joint[5]{}, base[5]{}, root[5]{};
+	static TempleHand fromRig( const auto& rig, int side = 0 ) {
 		TempleHand hand;
+		hand.owner = unsigned( side + 1 );
 		const auto local = simd_inverse( rig.bones[2] );
 		for ( int d = 0; d < 5; ++d ) {
 			const auto site = [&]( int j ) {
-				return simd_mul( local, simd_make_float4( rig.digitCm( 0, ( d + 1 ) % 5, j ), 1 ) ).xyz;
+				return simd_mul( local, simd_make_float4( rig.digitCm( side, ( d + 1 ) % 5, j ), 1 ) ).xyz;
 			};
 			const int end = d == 4 ? 2 : 3;
 			hand.tip[d] = site( end );
 			hand.joint[d] = site( end - 1 );
 			hand.base[d] = site( end - 2 );
+			hand.root[d] = site( 0 );
+			hand.fit[d] = fibre::Digit::sample( local, rig.hands.side[side], side, ( d + 1 ) % 5 );
 		}
 		return hand;
+	}
+	nail::Plate plate( unsigned d ) const {
+		const auto& f = fit[d];
+		const auto marker = nail::marker( owner, d, f.nail );
+		if ( !marker.w )
+			return {};
+		const auto p = nail::plate( d, marker, f.pad, simd_make_float4( joint[d] - f.pad.xyz, -f.radii.z ) );
+		if ( !p.bed.start.w )
+			throw std::invalid_argument( "Degenerate terminal finger frame" );
+		return p;
+	}
+	// Nearest surface of a fitted pad, nail or phalanx. Use the
+	// full taper for admission. The thinnest end alone is not a
+	// conservative bound on an oblique proximal link.
+	template <class Profile> float proximity( unsigned d ) const {
+		const auto shape = Profile::surface();
+		const auto& f = fit[d];
+		float closest = INFINITY;
+		const auto test = [&]( V3 a, V3 b, float radius ) {
+			const float margin = radius + shape.padding + shape.padWidth;
+			const auto v = b - a;
+			const auto norm = std::max( 1.e-8f, simd_length_squared( v ) );
+			for ( float side : { -1.f, 1.f } ) {
+				if ( std::max( side * a.y, side * b.y ) + margin <= shape.threshold )
+					continue;
+				const auto start = a - Profile::handCentre * V3{ 1.f, side, 1.f };
+				const auto q = start + v * std::clamp( -simd_dot( start, v ) / norm, 0.f, 1.f );
+				const float len2 = simd_length_squared( q );
+				const float limit = Profile::reach + margin;
+				if ( len2 <= limit * limit )
+					closest = std::min( closest, std::sqrt( len2 ) - radius );
+			}
+		};
+		const auto knuckle = d == 4 ? f.radii.x : f.radii.y;
+		test( f.pad.xyz, joint[d], std::max( f.pad.w, f.radii.z ) );
+		test( base[d], joint[d], std::max( knuckle, f.radii.z ) );
+		if ( f.nail.w != 0.f ) {
+			auto contour = plate( d );
+			for ( const auto& part : { contour.bed, contour.rim } )
+				test( part.start.xyz, part.start.xyz + part.span.xyz, part.start.w );
+		}
+		return closest;
 	}
 	template <class Profile> void describe( TemplePose& out ) const {
 		constexpr const auto& radius = Profile::radius;
@@ -33,9 +82,21 @@ struct TempleHand {
 		for ( int d = 0; d < 5; ++d ) {
 			const V3 edge = joint[d] - tip[d];
 			const float length = simd_length( edge );
-			if ( length < .1f || std::abs( tip[d].y ) <= shape.threshold ||
-				 simd_distance( tip[d], Profile::handCentre * V3{ 1.f, std::copysign( 1.f, tip[d].y ), 1.f } ) >
-					 Profile::reach )
+			if ( length < .1f )
+				continue;
+			auto near = [&]( V3 p, float reach ) {
+				const auto origin = Profile::handCentre * V3{ 1.f, std::copysign( 1.f, p.y ), 1.f };
+				const float covered = Profile::reach + reach;
+				return std::abs( p.y ) + reach > shape.threshold &&
+					   simd_distance_squared( p, origin ) <= covered * covered;
+			};
+			// The tip can turn in toward the centre of the face before
+			// the nail edge or the middle phalanx clears the parting.
+			const auto& f = fit[d];
+			if ( f.fitted() ) {
+				if ( !std::isfinite( proximity<Profile>( d ) ) )
+					continue;
+			} else if ( !near( tip[d], 0.f ) )
 				continue;
 			auto axis = []( V3 a ) {
 				return simd_make_float4( a, 1.f / std::max( .00001f, a.x * a.x + a.z * a.z ) );
@@ -43,6 +104,13 @@ struct TempleHand {
 			auto p = tip[d] + edge * ( ( radius[d] - Profile::nail ) / length );
 			out.finger[d] = simd_make_float4( p, radius[d] );
 			out.axis[d] = axis( joint[d] - p );
+			if ( fit[d].fitted() ) {
+				out.finger[d] = fit[d].pad;
+				out.axis[d] = simd_make_float4( joint[d] - fit[d].pad.xyz, -fit[d].radii.z );
+				out.knuckle[d] = simd_make_float4( base[d], d == 4 ? fit[d].radii.x : fit[d].radii.y );
+				out.nail[d] = nail::marker( owner, d, fit[d].nail );
+				continue;
+			}
 			const auto next = base[d] - joint[d];
 			if ( simd_length_squared( next ) > .01f && simd_length_squared( next ) < 20.f ) {
 				out.knuckle[d] = simd_make_float4( base[d], radius[d] + Profile::knuckle );
@@ -57,23 +125,7 @@ struct TempleHand {
 // part of a digit. An oblique crossing can have its closest pair in the
 // interior of both links even when all four endpoints are well apart.
 inline V2 closestPad( V3 a, V3 b, V3 pad, V3 span ) {
-	const V3 edge = b - a, delta = a - pad;
-	const float e = simd_length_squared( edge ), p = simd_length_squared( span );
-	const float cross = simd_dot( edge, span ), x = simd_dot( edge, delta ), y = simd_dot( span, delta );
-	const float determinant = e * p - cross * cross;
-	float s = 0;
-	if ( e > 1.e-10f ) {
-		if ( p < 1.e-10f )
-			return V2{ hairClamp( -x / e ), 0 };
-		if ( determinant > 1.e-7f * e * p )
-			s = hairClamp( ( cross * y - p * x ) / determinant );
-	}
-	float t = p > 1.e-10f ? ( cross * s + y ) / p : 0.f;
-	if ( t < 0.f || t > 1.f ) {
-		t = hairClamp( t );
-		s = e > 1.e-10f ? hairClamp( ( cross * t - x ) / e ) : 0.f;
-	}
-	return V2{ s, t };
+	return fibre::closest( a, b, pad, pad + span );
 }
 
 template <class Profile> class SideLocks {
@@ -98,12 +150,16 @@ public:
 				throw std::invalid_argument( "Nell temple hand" );
 		const FibrePose pose{ head, chest, position, windMps, yaw, wet, airKgM3 };
 		const float density = airKgM3 / physics::referenceAirKgM3;
-		bool idle = ready && !cut && input.same( pose );
+		const bool different = ready && hand.owner && previous.owner && hand.owner != previous.owner;
+		bool idle = ready && !cut && !different && input.same( pose );
 		if ( idle ) {
 			for ( int d = 0; d < 5; ++d )
 				idle &= simd_all( hand.tip[d] == previous.tip[d] ) &&
 						simd_all( hand.joint[d] == previous.joint[d] ) &&
-						simd_all( hand.base[d] == previous.base[d] );
+						simd_all( hand.base[d] == previous.base[d] ) &&
+						simd_all( hand.fit[d].pad == previous.fit[d].pad ) &&
+						simd_all( hand.fit[d].nail == previous.fit[d].nail ) &&
+						simd_all( hand.fit[d].radii == previous.fit[d].radii );
 			for ( int i = 0; i < 2; ++i )
 				idle &= simd_all( gems[i] == collar.stone[i].xyz );
 			if ( idle && sleeping() ) {
@@ -127,7 +183,7 @@ public:
 		out = {};
 		hand.describe<Profile>( out );
 		TemplePose old{};
-		if ( !reset )
+		if ( !reset && !different )
 			previous.describe<Profile>( old );
 		supports[0].step( out, old, reset, wet, out.support.left, 1.f );
 		supports[1].step( out, old, reset, wet, out.support.right, -1.f );
@@ -154,6 +210,10 @@ public:
 			out.stone[!left] = simd_make_float4( stone, 1 );
 			if ( reset )
 				grip = {};
+			else if ( different ) {
+				grip.patch = {};
+				grip.load = 0.f;
+			}
 			for ( int i = 0; i <= last; ++i ) {
 				auto& n = chain[i];
 				const auto at = simd_mul( world, simd_make_float4( rest[i], 1 ) ).xyz;
@@ -222,7 +282,10 @@ public:
 			}
 			if ( reset )
 				continue;
-			const V3 drag = !arch ? touch( grip, points, out, old, -side ) : V3{};
+			const V3 drag = !arch ? touch( grip, points, out, old, -side,
+										   std::lerp( response.base->data.contactFriction,
+													  response.base->data.wetFriction, wet ) )
+								  : V3{};
 			if ( grip.load > 0.f ) {
 				const float first = grip.arc / spacing;
 				for ( int i = 1; i <= last; i++ ) {
@@ -230,7 +293,7 @@ public:
 					// Sliding neighbouring hairs entrain the moving lock.
 					const float influence = std::min( 1.f, i / first ) * ( 1.f - .05f * along );
 					const auto velocity = points[i] - ( rest[i] + prior[i] );
-					points[i] += influence * .36f * ( drag - grip.load * velocity );
+					points[i] += influence * .67f * ( drag - grip.load * velocity );
 				}
 			}
 			const int end = arch ? last - 1 : last;
@@ -254,15 +317,20 @@ public:
 			};
 			for ( int pass = 0; pass < 7; ++pass ) {
 				if ( grip.load > 0.f ) {
-					const float a = grip.arc / spacing;
-					const int i = int( a );
-					const float f = a - i;
-					const auto p = ( 1.f - f ) * points[i] + f * points[i + 1];
-					const auto pressure = limit( grip.seat - p, .033f );
-					const float weight = grip.load * .64f / ( f * f + ( 1.f - f ) * ( 1.f - f ) );
-					if ( i > 0 )
-						points[i] += weight * ( 1.f - f ) * pressure;
-					points[i + 1] += weight * f * pressure;
+					for ( unsigned slot = 0; slot < grip.patch.size(); ++slot ) {
+						const auto& patch = grip.patch[pass & 1 ? 4 - slot : slot];
+						if ( patch.load <= 0.f )
+							continue;
+						const float a = patch.arc / spacing;
+						const int i = int( a );
+						const float f = a - i;
+						const auto p = ( 1.f - f ) * points[i] + f * points[i + 1];
+						const auto pressure = limit( patch.seat - p, .069f );
+						const float weight = patch.load * .64f / ( f * f + ( 1.f - f ) * ( 1.f - f ) );
+						if ( i > 0 )
+							points[i] += weight * ( 1.f - f ) * pressure;
+						points[i + 1] += weight * f * pressure;
+					}
 				}
 				tension();
 				for ( int i = 1; i <= end; ++i ) {
@@ -293,7 +361,8 @@ public:
 						mobileHand( out, p, ignored, -side, shape );
 					body( p, side, stone );
 					if ( shape.orbital )
-						faceSurface( p, ignored, spacing * i );
+						faceSurface( p, ignored, spacing * i, contourWeight( ( 155.25f - p.z ) / 2.5f, 0.f ).x,
+									 0.f );
 					auto torso = simd_mul( toRibs, simd_make_float4( p, 1 ) ).xyz;
 					// The shoulder extent is authored in the rib frame.
 					// A raised or inverted torso can be above its bind Z.
@@ -368,6 +437,14 @@ public:
 				add( v.w );
 			}
 		}
+		add( previous.owner );
+		for ( const auto& f : previous.fit ) {
+			point( f.pad.xyz );
+			add( f.pad.w );
+			point( f.nail.xyz );
+			add( f.nail.w );
+			point( f.radii );
+		}
 		for ( auto p : previous.tip )
 			point( p );
 		for ( auto p : previous.joint )
@@ -384,6 +461,12 @@ public:
 			add( g.pressure );
 			point( g.seat );
 			add( g.lean );
+			for ( const auto& p : g.patch ) {
+				add( p.load );
+				add( p.arc );
+				point( p.seat );
+				point( p.normal );
+			}
 		}
 		for ( const auto& chain : nodes )
 			for ( const auto& n : chain ) {
@@ -403,7 +486,12 @@ private:
 	struct Node {
 		V3 base{}, drive{}, offset{}, velocity{};
 	} nodes[18][13]{};
+	struct Patch {
+		V3 seat{}, normal{};
+		float load{}, arc{};
+	};
 	struct Grip {
+		std::array<Patch, 5> patch{};
 		float load = 0.f;
 		float arc = 0, pressure = 0, lean = 0;
 		V3 seat{};
@@ -434,113 +522,160 @@ private:
 					   .15f );
 	}
 	static void body( V3& p, float side, V3 stone ) {
+		if ( Profile::surface().orbital ) {
+			V3 slope{};
+			pressScalp( p, slope, 1.f, 0.f, .101f );
+		}
 		for ( const auto& shell : Profile::head )
-			if ( !shell.side || shell.side == side )
+			if ( !shell.side || shell.side == side ) {
+
 				repel( p, shell.center * V3{ 1.f, side, 1.f }, shell.radii );
+			}
 		if ( Profile::gem.x > 0.f )
 			repel( p, stone, Profile::gem );
 	}
-	// Contacts belong to a material patch. Exchange the load between pads
-	// by their distances to that patch. Its retained bend survives a peel,
-	// while the normal cannot pull a lock outwards after separation.
+	// Each pad retains the material coordinate it met. Two adjacent
+	// fingers can act at different heights, on opposite sides, and release
+	// on different steps. Friction can carry material only under compression.
 	static V3 touch( Grip& grip, const V3* points, const TemplePose& now, const TemplePose& before,
-					 float inward ) {
-		const bool held = grip.load > 0.f;
-		V3 travel{}, seat{}, skin{};
-		float total = 0, arc = 0, lean = 0;
-		auto load = [&]( V4 pad, V4 edge, V4 last, V4 prior ) {
-			if ( pad.w <= 0.f || -inward * pad.y <= Profile::surface().threshold )
-				return;
-			const auto axis = edge.xyz;
-			auto approach = [&]( V3 q ) {
-				const float u = hairClamp( simd_dot( axis, q - pad.xyz ) /
-										   std::max( .00001f, simd_length_squared( axis ) ) );
-				return u;
-			};
-			float u = 0, material = 0, nearest = 100.f;
-			V3 site{};
-			if ( held ) {
-				site = grip.seat;
-				u = approach( site );
-				material = grip.arc;
-			} else {
-				for ( int i = 1; i <= 11; ++i ) {
-					const auto a = points[i - 1], b = points[i];
-					const auto pair = closestPad( a, b, pad.xyz, axis );
-					const auto t = pair.y;
-					const auto p = pad.xyz + t * axis, q = a + pair.x * ( b - a );
-					const float d2 = simd_length_squared( p - q );
-					if ( d2 >= nearest )
-						continue;
-					nearest = d2;
-					site = q;
-					u = t;
-					material = spacing * ( i - 1 + pair.x );
-				}
-			}
-			const V3 p = pad.xyz + u * axis, delta = p - ( last.xyz + u * prior.xyz );
-			const float distance = simd_distance( site, p );
-			// The bundle includes the followers on either side of its
-			// centreline. A loaded patch loses support across a wider band.
-			const float width = pad.w + ( held ? Profile::releaseDepth : Profile::seatDepth );
-			const float f = hairClamp( ( width - distance ) / .46f );
-			const float w = f * f * ( 3.f - 2.f * f );
-			if ( w <= 0.f || ( last.w > 0.f && simd_length_squared( delta ) > 2.25f ) )
-				return;
-			auto normal = site - p;
-			if ( simd_length_squared( normal ) < .00001f )
-				normal = V3{ 0, inward, 0 };
-			normal = simd_normalize( normal );
-			lean += w * normal.x;
-			const auto surface = p + normal * ( pad.w + .21f );
-			const auto move = last.w > 0.f ? limit( delta, .24f ) : V3{};
-			// Sliding over curvature can take the contact outwards while
-			// the pad is still supplying tangential work. A normal peel
-			// cannot tow the strand into the air.
-			// The section normal is shared along the strand. This prevents
-			// adjacent followers flipping to opposite faces of a finger.
-			const float slip = std::sqrt( move.x * move.x + move.z * move.z );
-			travel += w * V3{ move.x, inward * std::max( -.76f * slip, inward * move.y ), move.z };
-			seat += w * site;
-			skin += w * surface;
-			arc += w * material;
-			total += w;
+					 float inward, float friction ) {
+		V3 drag{};
+		float total = 0.f, strength = 0.f, normalX = 0.f;
+		const auto shape = Profile::surface();
+		const auto coordinate = [&]( float arc ) {
+			const float a = arc / spacing;
+			const int i = int( a );
+			return points[i] + ( a - i ) * ( points[i + 1] - points[i] );
 		};
-		for ( int d = 0; d < 5; ++d ) {
-			load( now.finger[d], now.axis[d], before.finger[d], before.axis[d] );
-			if ( now.knuckle[d].w > 0.f )
-				load( now.knuckle[d], jointSpan( now.finger[d], now.axis[d], now.knuckle[d] ),
-					  before.knuckle[d], jointSpan( before.finger[d], before.axis[d], before.knuckle[d] ) );
+		for ( unsigned d = 0; d < 5; d++ ) {
+			auto& patch = grip.patch[d];
+			const bool held = patch.load > 0.f;
+			const auto current = now.finger[d], last = before.finger[d];
+			const auto plate = nail::plate( d, now.nail[d], current, now.axis[d] );
+			if ( !current.w ||
+				 ( fingerReach( current, now.axis[d], inward ) <= shape.threshold &&
+				   ( !now.knuckle[d].w ||
+					 fingerReach( now.knuckle[d], jointSpan( current, now.axis[d], now.knuckle[d] ), inward ) <=
+						 shape.threshold ) &&
+				   ( !plate.bed.start.w ||
+					 ( fingerReach( plate.bed.start, plate.bed.span, inward ) <= shape.threshold &&
+					   fingerReach( plate.rim.start, plate.rim.span, inward ) <= shape.threshold ) ) ) ) {
+				patch = {};
+				continue;
+			}
+			struct Meeting {
+				float gap, arc;
+				V3 normal, centre, travel, site;
+				float radius;
+			} best{ 100.f, 0, {}, {}, {}, {}, 0 };
+			const auto section = [&]( V4 pad, V4 span, V4 prior, V4 prev ) {
+				if ( pad.w <= 0.f )
+					return;
+				auto pair = [&]( V3 q, float along, float material ) {
+					const auto centre = pad.xyz + along * span.xyz;
+					const auto travel = prior.w > 0 ? centre - prior.xyz - along * prev.xyz : V3{};
+					if ( simd_length_squared( travel ) > 2.25f )
+						return;
+					const auto off = q - centre;
+					const float len = simd_length( off );
+					const float radius = span.w < 0.f ? std::lerp( pad.w, -span.w, along ) : pad.w;
+					const float gap = len - radius;
+					if ( gap >= best.gap )
+						return;
+					V3 normal = len > 1.e-5f ? off / len : V3{ 0, inward, 0 };
+					best = { gap, material, normal, centre, travel, q, radius };
+				};
+				if ( held ) {
+					const auto q = patch.seat;
+					const auto u = hairClamp( simd_dot( q - pad.xyz, span.xyz ) /
+											  std::max( .00001f, simd_length_squared( span.xyz ) ) );
+					pair( q, u, patch.arc );
+				} else
+					for ( int i = 1; i <= 11; ++i ) {
+						const auto a = points[i - 1], b = points[i];
+						const auto uv = closestPad( a, b, pad.xyz, span.xyz );
+						pair( a + uv.x * ( b - a ), uv.y, spacing * ( i - 1 + uv.x ) );
+					}
+			};
+			section( current, now.axis[d], last, before.axis[d] );
+			if ( plate.bed.start.w > 0.f ) {
+				const auto oldPlate = nail::plate( d, before.nail[d], last, before.axis[d] );
+				section( plate.bed.start, plate.bed.span, oldPlate.bed.start, oldPlate.bed.span );
+				section( plate.rim.start, plate.rim.span, oldPlate.rim.start, oldPlate.rim.span );
+			}
+			section( now.knuckle[d], jointSpan( current, now.axis[d], now.knuckle[d] ), before.knuckle[d],
+					 jointSpan( last, before.axis[d], before.knuckle[d] ) );
+			const float depth = ( held ? Profile::releaseDepth : Profile::seatDepth ) - best.gap;
+			// Only an overlapping bundle carries pressure. A fast retreat
+			// through the normal releases even when shear is still stored.
+			if ( depth <= 0.f ||
+				 ( held && simd_dot( best.normal, best.travel ) < -.085f && best.gap > .065f ) ) {
+				patch = {};
+				continue;
+			}
+			if ( !held ) {
+				patch.arc = std::clamp( best.arc, .8f, Profile::gripLimit );
+				patch.seat = best.site;
+				patch.normal = best.normal;
+			}
+			float f = hairClamp( depth / .46f );
+			float load = std::min( 1.f, 2.f * f * f * ( 3.f - 2.f * f ) );
+			patch.load = std::lerp( patch.load, load, .52f );
+			// Keep the side of entry when a thin link would cross the axis
+			// in one interval. Roll the normal around the cylinder as it slides.
+			const auto n = patch.normal + limit( best.normal - patch.normal, .21f );
+			if ( simd_length_squared( n ) > .01f )
+				patch.normal = simd_normalize( n );
+			const auto v = limit( best.travel, .24f );
+			const float closing = simd_dot( v, patch.normal );
+			const auto shear = v - patch.normal * closing;
+			// The contact cone acts on relative slip. On an already
+			// supported lock do not remove its incoming tangential travel.
+			const auto q = coordinate( patch.arc );
+			const auto lag = q - patch.seat;
+			const float compression = std::max( 0.f, depth + closing );
+			const auto drift = lag - patch.normal * simd_dot( lag, patch.normal );
+			const auto carry = limit( shear + .22f * drift, friction * compression * 2.1f );
+			const auto step = patch.load * ( carry + patch.normal * closing );
+			patch.seat += step;
+			const float bury = best.radius + .08f - simd_dot( patch.seat - best.centre, patch.normal );
+			patch.seat += patch.normal * std::clamp( .31f * bury, 0.f, .046f );
+			const float reach = simd_distance( points[0], patch.seat ) + .18f;
+			// The material coordinate only slips toward the tail when
+			// the thread between root and pad has run out of length.
+			const float feed = std::clamp( reach + .48f - patch.arc, 0.f, .24f );
+			patch.arc = std::clamp( patch.arc + feed, .8f, Profile::gripLimit );
+			const auto slip = coordinate( patch.arc ) - patch.seat;
+			patch.seat += limit( slip, .028f ) * ( 1.f - load );
+			if ( simd_length_squared( slip ) > 2.25f ) {
+				patch = {};
+				continue;
+			}
+			total += patch.load;
+			strength = std::max( strength, patch.load );
+			normalX += patch.load * patch.normal.x;
+			drag += patch.load * step;
 		}
-		if ( total == 0.f ) {
-			grip.load = 0;
+		grip.load = strength;
+		if ( total <= 0.f ) {
 			grip.lean *= .79f;
-			// A strained lock slides out faster. No destination or
-			// gesture duration enters the release law.
 			const auto pull = simd_distance( points[5], grip.seat );
 			grip.pressure = std::max( 0.f, grip.pressure - dt * ( .59f + .24f * pull ) );
 			return {};
 		}
-		const float q = 1.f / total;
-		const float pressure = std::min( total * 2.f, 1.f );
-		const auto motion = q * pressure * travel;
-		grip.lean = std::lerp( grip.lean, pressure * .49f * lean * q, .23f );
-		grip.load = std::lerp( grip.load, pressure, .52f );
-		grip.pressure = std::lerp( grip.pressure, grip.load, .18f );
-		if ( !held ) {
-			grip.seat = q * seat;
-			grip.arc = std::clamp( q * arc, .8f, Profile::gripLimit );
+		// The free length below the lowest support keeps its own
+		// momentum and gravitational sag after the last finger peels.
+		const Patch* low = nullptr;
+		for ( const auto& p : grip.patch )
+			if ( p.load > 0.f && ( !low || p.arc > low->arc ) )
+				low = &p;
+		if ( low ) {
+			grip.arc = low->arc;
+			grip.seat = low->seat;
 		}
-		grip.seat += motion;
-		const auto contact = q * skin;
-		auto correction = contact - grip.seat;
-		correction.y = inward * std::max( 0.f, inward * correction.y );
-
-		grip.seat += grip.load * limit( .23f * correction, .036f );
-		const float reach = simd_distance( points[0], grip.seat ) + .18f;
-		grip.arc =
-			std::clamp( grip.arc + std::clamp( reach - grip.arc, -.14f, .23f ), .8f, Profile::gripLimit );
-		return motion;
+		grip.pressure = std::lerp( grip.pressure, grip.load, .18f );
+		grip.lean = std::lerp( grip.lean, .49f * normalX / total, .23f );
+		return drag / total;
 	}
 };
 using TempleMotion = SideLocks<NellGroom::Side>;

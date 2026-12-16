@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "name": "DigitFit",
+  "about": "NH01 1c5bb07b1f16 bind centimetres. Joint radii from 90th-percentile rings at MCP, PIP and DIP. Thumb rows repeat IP. Pulp and nail centres use the final phalanx in the digit chart.",
+  "fields": {
+    "jointCm": "float3",
+    "pulpCm": "float3",
+    "pulpRadiusCm": "float",
+    "nailCm": "float3",
+    "nailRadiusCm": "float"
+  },
+  "resources": [
+    {
+      "id": "LeftThumb",
+      "uuid": "158cd26a-9593-4bdd-afd5-5d9d5d1e49d4",
+      "values": {
+        "jointCm": [0.869, 0.701, 0.701],
+        "pulpCm": [15.38974, -22.98087, 80.87479],
+        "pulpRadiusCm": 0.605,
+        "nailCm": [15.81256, -22.99117, 80.49636],
+        "nailRadiusCm": 0.26
+      }
+    },
+    {
+      "id": "LeftIndex",
+      "uuid": "97af57b5-3859-41f4-8990-e72989d6ed8b",
+      "values": {
+        "jointCm": [0.731, 0.588, 0.592],
+        "pulpCm": [14.47989, -23.29302, 76.18144],
+        "pulpRadiusCm": 0.45,
+        "nailCm": [14.54551, -23.09701, 75.80221],
+        "nailRadiusCm": 0.232
+      }
+    },
+    {
+      "id": "LeftMiddle",
+      "uuid": "969f4b6e-b47d-419a-9526-066ddc50d4ce",
+      "values": {
+        "jointCm": [0.745, 0.602, 0.605],
+        "pulpCm": [12.46531, -23.31389, 75.48732],
+        "pulpRadiusCm": 0.465,
+        "nailCm": [12.55482, -23.09072, 75.10587],
+        "nailRadiusCm": 0.25
+      }
+    },
+    {
+      "id": "LeftRing",
+      "uuid": "d0dc1550-5647-4459-96a7-ec6b984fda50",
+      "values": {
+        "jointCm": [0.698, 0.558, 0.565],
+        "pulpCm": [10.42822, -23.55441, 76.17244],
+        "pulpRadiusCm": 0.43,
+        "nailCm": [10.5378, -23.37731, 75.81604],
+        "nailRadiusCm": 0.228
+      }
+    },
+    {
+      "id": "LeftLittle",
+      "uuid": "7e334079-04f2-49bd-8122-3bdc433572de",
+      "values": {
+        "jointCm": [0.609, 0.473, 0.492],
+        "pulpCm": [7.92467, -23.42251, 77.31952],
+        "pulpRadiusCm": 0.375,
+        "nailCm": [7.99637, -23.30616, 76.99973],
+        "nailRadiusCm": 0.197
+      }
+    },
+    {
+      "id": "RightThumb",
+      "uuid": "16edd8cb-85ee-4bd7-b9eb-c226ce4dddd4",
+      "values": {
+        "jointCm": [0.882, 0.688, 0.688],
+        "pulpCm": [15.08589, 22.2348, 81.87088],
+        "pulpRadiusCm": 0.64,
+        "nailCm": [14.87436, 21.74153, 81.48847],
+        "nailRadiusCm": 0.26
+      }
+    },
+    {
+      "id": "RightIndex",
+      "uuid": "8b74248e-cfed-4362-9465-8dd0b9ca88c0",
+      "values": {
+        "jointCm": [0.732, 0.587, 0.592],
+        "pulpCm": [14.25849, 22.45232, 78.3076],
+        "pulpRadiusCm": 0.475,
+        "nailCm": [14.2933, 22.07242, 78.51008],
+        "nailRadiusCm": 0.26
+      }
+    },
+    {
+      "id": "RightMiddle",
+      "uuid": "569a86fc-a366-409b-8c5c-e8444295ee9e",
+      "values": {
+        "jointCm": [0.745, 0.601, 0.604],
+        "pulpCm": [12.05842, 22.14678, 78.79155],
+        "pulpRadiusCm": 0.49,
+        "nailCm": [12.0845, 21.82213, 79.09966],
+        "nailRadiusCm": 0.26
+      }
+    },
+    {
+      "id": "RightRing",
+      "uuid": "59ee9a59-b17d-420c-9b5e-1b9d142af1ab",
+      "values": {
+        "jointCm": [0.698, 0.557, 0.565],
+        "pulpCm": [9.92277, 22.55763, 78.26455],
+        "pulpRadiusCm": 0.455,
+        "nailCm": [9.92797, 22.17195, 78.42729],
+        "nailRadiusCm": 0.248
+      }
+    },
+    {
+      "id": "RightLittle",
+      "uuid": "f4b2231f-28c6-4e0a-ab4e-535109a6e87e",
+      "values": {
+        "jointCm": [0.611, 0.481, 0.489],
+        "pulpCm": [7.76393, 23.68462, 77.97218],
+        "pulpRadiusCm": 0.38,
+        "nailCm": [7.74377, 23.39252, 77.8756],
+        "nailRadiusCm": 0.224
+      }
+    }
+  ]
+}

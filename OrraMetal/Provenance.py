@@ -30,7 +30,7 @@ INCLUDE_ROOTS = (Path("OrraMetal"), Path("OrraMetal/Compat"), Path("AliceSlop/So
                  Path("AliceSlop/Shaders/Private"))
 TEST_ROOT = Path("OrraMetal/tests")
 # These subtrees contain relative includes and generated dependency edges.
-MODULES = tuple(Path("OrraMetal") / name for name in ("Lighting", "Environment", "Visibility", "Physics", "Combat", "Graph", "Resources"))
+MODULES = tuple(Path("OrraMetal") / name for name in ("Generated", "Lighting", "Environment", "Visibility", "Physics", "Combat", "Graph", "Resources"))
 
 
 MODULES += (Path("AliceSlop/Source/AliceSlop/OrraResources"),)

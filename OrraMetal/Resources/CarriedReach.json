@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "CarriedReach",
+  "fields": {
+    "softRad": "float",
+    "fullRad": "float",
+    "rollRad": "float",
+    "opposeRad": "float",
+    "biasRad": "float",
+    "guideRad": "float",
+    "spanTurnRad": "float",
+    "flightClearRad": "float",
+    "flightTrailRad": "float",
+    "flightSettleRad": "float",
+    "flightSweepRad": "float",
+    "flightFoldRad": "float"
+  },
+  "resources": [
+    {
+      "id": "Nell",
+      "uuid": "7cf4b42d-ac19-4ea9-90b9-7865ea2db3f7",
+      "values": {
+        "softRad": 0.6,
+        "fullRad": 1.34,
+        "rollRad": 0.36,
+        "opposeRad": 0.2,
+        "biasRad": 0.1,
+        "guideRad": 0.34,
+        "spanTurnRad": 0.64,
+        "flightClearRad": 0.195,
+        "flightTrailRad": 0.128,
+        "flightSettleRad": 0.172,
+        "flightSweepRad": 0.21,
+        "flightFoldRad": 0.31
+      }
+    }
+  ]
+}

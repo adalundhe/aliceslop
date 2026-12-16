@@ -86,6 +86,6 @@ public:
 	// Pack once into the mapped device buffer and return the dye table.
 	std::vector<V4> pack( std::span<FibreKnot> buffer ) const;
 	// Cross-sectional area per cubic centimetre for skull-fixed hair.
-	std::vector<float> crownDensity() const;
+	std::vector<float> crownDensity( bool lengths = false ) const;
 };
 } // namespace orra

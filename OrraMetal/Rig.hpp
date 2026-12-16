@@ -54,6 +54,13 @@ public:
 	// Bind cm -> facing cm. Apply heading and world offset once after skinning.
 	// Seat, chest, head, L/R arm triples, L/R leg triples, neck, lumbar, ribs.
 	M4 bones[18]{};
+	// Separate part 8 from the wrist. The palm stays articulated while
+	// the costume supports the object, including in both render histories.
+	M4 carried = matrix_identity_float4x4;
+	bool evading() const;
+	bool gearReady() const;
+	bool gearStowed() const;
+	bool changingGear() const;
 	V4 muscles[28]{};
 	// Bind-space cm before the seat transform. Three rows at Z=70,50,30
 	// hang below a fixed waist at 90. Sixteen samples from +X toward +Y.
@@ -74,6 +81,9 @@ public:
 	void attachDress( std::shared_ptr<const DressStudy> study );
 	V3 clothOffsetCm( int part, int material, V3 bindCm ) const;
 	std::span<const V4> clothField() const;
+	// Current pressure flags in clothField order. Includes the supporting
+	// layers actually moved by contact. No retained load or impact credit.
+	std::span<const uint8_t> clothPressure() const;
 	void attachEyes( std::shared_ptr<const EyeStudy> study );
 	// Exactly one fixed simulation quantum. The caller owns the tick count.
 	void stepTick( V2 wish, bool sprint, const City&, const Cast&, bool jump = false, bool dash = false,

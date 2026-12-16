@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "name": "NailContour",
+  "metal": true,
+  "about": "NH01 1c5bb07b1f16, material 9. Each terminal plate has 323 points. Coordinates in cm relative to DigitFit.nailCm. X follows joint to pulp, Y follows the normalized cross of the joint-to-marker ray and X, Z = X cross Y. The longitudinal bed and curved transverse rim each have an independent axis and radius. Extent encloses both including the rounded ends.",
+  "fields": {
+    "bedBaseCm": "float3",
+    "bedEndCm": "float3",
+    "bedRadiusCm": "float",
+    "rimBaseCm": "float3",
+    "rimEndCm": "float3",
+    "rimRadiusCm": "float",
+    "extentCm": "float"
+  },
+  "resources": [
+    {
+      "id": "LeftThumb",
+      "uuid": "8a6e0c47-f6e7-513c-97bc-8c8a59a7277d",
+      "values": {
+        "bedBaseCm": [
+          -1.063294,
+          0.031241,
+          -0.125033
+        ],
+        "bedEndCm": [
+          -0.374589,
+          0.00474,
+          -0.213294
+        ],
+        "bedRadiusCm": 0.579956,
+        "rimBaseCm": [
+          0.084993,
+          -0.095732,
+          0.143342
+        ],
+        "rimEndCm": [
+          0.162385,
+          0.144108,
+          0.068353
+        ],
+        "rimRadiusCm": 0.156922,
+        "extentCm": 1.652
+      }
+    },
+    {
+      "id": "LeftIndex",
+      "uuid": "467fd918-ea52-5993-a180-f7eec129960f",
+      "values": {
+        "bedBaseCm": [
+          -1.149058,
+          -0.006678,
+          -0.036053
+        ],
+        "bedEndCm": [
+          -0.294235,
+          -0.000852,
+          -0.101211
+        ],
+        "bedRadiusCm": 0.41959,
+        "rimBaseCm": [
+          0.098228,
+          -0.084763,
+          0.107872
+        ],
+        "rimEndCm": [
+          0.096913,
+          0.075977,
+          0.112783
+        ],
+        "rimRadiusCm": 0.147824,
+        "extentCm": 1.57
+      }
+    },
+    {
+      "id": "LeftMiddle",
+      "uuid": "6c68dce4-f939-51ff-b128-0d8d18808b8e",
+      "values": {
+        "bedBaseCm": [
+          -1.17856,
+          -0.024062,
+          -0.005183
+        ],
+        "bedEndCm": [
+          -0.293067,
+          0.002912,
+          -0.08464
+        ],
+        "bedRadiusCm": 0.426527,
+        "rimBaseCm": [
+          0.115202,
+          -0.080295,
+          0.120672
+        ],
+        "rimEndCm": [
+          0.113258,
+          0.08688,
+          0.12552
+        ],
+        "rimRadiusCm": 0.150099,
+        "extentCm": 1.606
+      }
+    },
+    {
+      "id": "LeftRing",
+      "uuid": "487f6f5a-ccfe-51d3-9dc5-a75aa3fd9ffc",
+      "values": {
+        "bedBaseCm": [
+          -1.117918,
+          -0.007652,
+          -0.027901
+        ],
+        "bedEndCm": [
+          -0.271734,
+          0.001692,
+          -0.09261
+        ],
+        "bedRadiusCm": 0.396892,
+        "rimBaseCm": [
+          0.098474,
+          -0.071591,
+          0.103593
+        ],
+        "rimEndCm": [
+          0.097746,
+          0.064833,
+          0.11149
+        ],
+        "rimRadiusCm": 0.144043,
+        "extentCm": 1.516
+      }
+    },
+    {
+      "id": "LeftLittle",
+      "uuid": "7e4d14fe-92a6-52a8-a276-2b5cc051fe26",
+      "values": {
+        "bedBaseCm": [
+          -0.95457,
+          -0.009898,
+          -0.039157
+        ],
+        "bedEndCm": [
+          -0.254037,
+          0.002484,
+          -0.102254
+        ],
+        "bedRadiusCm": 0.35995,
+        "rimBaseCm": [
+          0.066301,
+          -0.035043,
+          0.074333
+        ],
+        "rimEndCm": [
+          0.068171,
+          0.034065,
+          0.078739
+        ],
+        "rimRadiusCm": 0.148119,
+        "extentCm": 1.316
+      }
+    },
+    {
+      "id": "RightThumb",
+      "uuid": "0ba3e16e-5501-5f86-858a-cad40f4bd6a2",
+      "values": {
+        "bedBaseCm": [
+          -0.927414,
+          -0.033234,
+          -0.633886
+        ],
+        "bedEndCm": [
+          -0.543359,
+          0.067551,
+          -0.232359
+        ],
+        "bedRadiusCm": 0.667433,
+        "rimBaseCm": [
+          0.141975,
+          0.105341,
+          -0.0196
+        ],
+        "rimEndCm": [
+          0.05934,
+          -0.139727,
+          0.087168
+        ],
+        "rimRadiusCm": 0.173952,
+        "extentCm": 1.792
+      }
+    },
+    {
+      "id": "RightIndex",
+      "uuid": "edc2c5df-4366-51c7-a04f-6cbb1cb2ce0a",
+      "values": {
+        "bedBaseCm": [
+          -1.088741,
+          0.093785,
+          -0.184838
+        ],
+        "bedEndCm": [
+          -0.355464,
+          -0.052684,
+          0.034887
+        ],
+        "bedRadiusCm": 0.491448,
+        "rimBaseCm": [
+          0.144449,
+          0.119177,
+          0.019389
+        ],
+        "rimEndCm": [
+          0.150955,
+          0.008867,
+          -0.09479
+        ],
+        "rimRadiusCm": 0.151737,
+        "extentCm": 1.601
+      }
+    },
+    {
+      "id": "RightMiddle",
+      "uuid": "1a61c695-9001-52ac-b155-51c4ec18a531",
+      "values": {
+        "bedBaseCm": [
+          -1.11387,
+          0.185696,
+          -0.179409
+        ],
+        "bedEndCm": [
+          -0.35384,
+          -0.066022,
+          0.011297
+        ],
+        "bedRadiusCm": 0.50692,
+        "rimBaseCm": [
+          0.151259,
+          0.101215,
+          0.032613
+        ],
+        "rimEndCm": [
+          0.156809,
+          0.021381,
+          -0.112679
+        ],
+        "rimRadiusCm": 0.158237,
+        "extentCm": 1.651
+      }
+    },
+    {
+      "id": "RightRing",
+      "uuid": "2f4264d0-f118-5778-a8be-69f33d07796e",
+      "values": {
+        "bedBaseCm": [
+          -1.063189,
+          0.018176,
+          -0.196713
+        ],
+        "bedEndCm": [
+          -0.33762,
+          -0.00858,
+          0.038919
+        ],
+        "bedRadiusCm": 0.455399,
+        "rimBaseCm": [
+          0.140148,
+          0.077619,
+          -0.064907
+        ],
+        "rimEndCm": [
+          0.14088,
+          -0.053632,
+          -0.079194
+        ],
+        "rimRadiusCm": 0.147669,
+        "extentCm": 1.538
+      }
+    },
+    {
+      "id": "RightLittle",
+      "uuid": "57b465fd-04da-5a47-827e-74511910435a",
+      "values": {
+        "bedBaseCm": [
+          -0.932147,
+          -0.012487,
+          0.021181
+        ],
+        "bedEndCm": [
+          -0.242204,
+          0.002841,
+          -0.079553
+        ],
+        "bedRadiusCm": 0.377471,
+        "rimBaseCm": [
+          0.102971,
+          -0.052168,
+          0.088262
+        ],
+        "rimEndCm": [
+          0.1051,
+          0.019773,
+          0.098594
+        ],
+        "rimRadiusCm": 0.147814,
+        "extentCm": 1.311
+      }
+    }
+  ]
+}

@@ -192,26 +192,26 @@ void route( const std::vector<Site>& points, bool sprint, int turn ) {
 			const auto offset = rig.skirt[i];
 			require( simd_all( offset == second.skirt[i] ) && std::isfinite( simd_length_squared( offset ) ),
 					 "Invalid or divergent cloth" );
-			if ( simd_length( offset ) > test.peak ) {
-				test.peak = simd_length( offset );
+			if ( simd_length( offset.xyz ) > test.peak ) {
+				test.peak = simd_length( offset.xyz );
 				test.peakTick = n;
 				test.peakGuide = i;
 				test.peakOffset = offset.xyz;
 			}
-			if ( simd_distance( previous[i], offset ) > test.step ) {
-				test.step = simd_distance( previous[i], offset );
+			if ( simd_distance( previous[i].xyz, offset.xyz ) > test.step ) {
+				test.step = simd_distance( previous[i].xyz, offset.xyz );
 				test.fastTick = n;
 				test.fastGuide = i;
 				test.delta = offset.xyz - previous[i].xyz;
 			}
 			if ( i >= 32 && !rig.speed && n > 279 ) {
-				const float change = simd_distance( offset, resting.skirt[i] );
+				const float change = simd_distance( offset.xyz, resting.skirt[i].xyz );
 				test.lag = std::max( test.lag, change );
 				if ( n == 600 )
 					test.residual = std::max( test.residual, change );
 			}
 		}
-		test.swing = std::max( test.swing, simd_distance( rig.skirt[33], rig.skirt[47] ) );
+		test.swing = std::max( test.swing, simd_distance( rig.skirt[33].xyz, rig.skirt[47].xyz ) );
 	};
 	test.inspect( 0, rig, points );
 	for ( int n = 1; n <= 600; n++ ) {

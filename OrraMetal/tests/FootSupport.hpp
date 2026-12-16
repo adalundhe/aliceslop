@@ -1,6 +1,7 @@
 #pragma once
 #include "Rig.hpp"
 #include "Sole.hpp"
+#include "TreadPath.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -30,7 +31,7 @@ inline Tread tread( const Rig& rig, int side ) {
 struct FootSupport {
 	struct Sample {
 		size_t lowest{};
-		float gapCm{}, previousGapCm{}, driftCm{}, pathCm{}, transferGapCm{}, travelCm{};
+		float gapCm{}, previousGapCm{}, driftCm{}, pathCm{}, transferGapCm{}, travelCm{}, bridgeGapCm{};
 		bool down{}, lift{}, plant{}, continuous{}, linked{};
 	};
 	Sample last{};
@@ -62,11 +63,12 @@ struct FootSupport {
 				const float d = simd_distance( points[i].xy, prior[i].xy );
 				s.travelCm = std::max( s.travelCm, d );
 				distance += .5f * d;
-				s.transferGapCm = std::max( { s.transferGapCm, std::abs( prior[i].z - grade ),
-											   std::abs( points[i].z - ground ) } );
+				s.transferGapCm = std::max(
+					{ s.transferGapCm, std::abs( prior[i].z - grade ), std::abs( points[i].z - ground ) } );
 			}
 			if ( s.continuous ) {
-				s.linked = s.transferGapCm < reachCm;
+				s.bridgeGapCm = treadGap( prior, grade, points, ground, s.transferGapCm, reachCm );
+				s.linked = s.bridgeGapCm < reachCm;
 				s.driftCm = s.travelCm;
 				s.pathCm = last.pathCm + distance;
 			}
@@ -77,8 +79,6 @@ struct FootSupport {
 		valid = true;
 		return s;
 	}
-	Sample observe( const Rig& rig, int side, float ground ) {
-		return observe( tread( rig, side ), ground );
-	}
+	Sample observe( const Rig& rig, int side, float ground ) { return observe( tread( rig, side ), ground ); }
 };
 } // namespace orra::test

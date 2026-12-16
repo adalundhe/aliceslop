@@ -146,7 +146,7 @@ struct Sample {
 		b.trimSites.reserve( trim.size() );
 		for ( auto id : trim ) {
 			auto p = n.mesh.vertices[id].p.xyz;
-			auto q = pt( r.bones[8], p );
+			auto q = pt( r.carried, p );
 			V3 rel = ( pt( head, q ) - V3{ .5f, 0, 153.8f } ) / V3{ 10, 9.5f, 11.4f };
 			b.trimSites.push_back( q );
 			b.trimGap = std::min( b.trimGap, ( simd_length( rel ) - 1.f ) * 9.5f );

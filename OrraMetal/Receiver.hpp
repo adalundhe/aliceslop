@@ -13,6 +13,7 @@ struct Receiver {
 	M4 frame[anatomy::joints]{};
 	float yaw = 0;
 	combat::Sample action{};
+	M4 carried{};
 	static constexpr unsigned equipment = applause::Witness::equipment;
 	V3 centre( unsigned k ) const {
 		if ( k < equipment )
@@ -31,7 +32,7 @@ struct Receiver {
 	};
 	Anchor anchor( unsigned k, V3 offset, V3 outward, V3 slide ) const {
 		uint8_t slot = part( k );
-		const auto& m = frame[anatomy::bone( slot )];
+		const auto& m = slot == anatomy::Carried ? carried : frame[anatomy::bone( slot )];
 		const V3 p = applause::local( centre( k ) + offset, yaw );
 		const V3 n = applause::local( outward, yaw );
 		if ( m.columns[3].w != 1.f )

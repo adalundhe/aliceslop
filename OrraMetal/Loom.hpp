@@ -78,6 +78,10 @@ struct Guide {
 	Material fabric{};
 	uint8_t part = 0;
 	float seamKg = 0;
+	// A panel can be pressed farther than its free motion
+	// around the carrier permits. A zero value has no reserve.
+	float pressCm = 0.f;
+	float excursionCm() const { return freeM > 0.f ? std::max( 100.f * freeM, pressCm ) : 0.f; }
 };
 enum class Axis : uint8_t { Warp, Fill, Bias, Bend, Stitch };
 struct Edge {
@@ -122,7 +126,8 @@ struct Panel {
 		if ( guide.empty() || edge.empty() )
 			throw std::invalid_argument( "No active cloth constraints" );
 		for ( auto& s : guide ) {
-			if ( !( s.areaM2 > 0 && s.areaM2 < 1.f && s.freeM >= 0 && s.follow > 0 && s.drive >= 0 &&
+			if ( !( s.areaM2 > 0 && s.areaM2 < 1.f && s.freeM >= 0 && s.pressCm >= 0 &&
+					std::isfinite( s.pressCm ) && s.follow > 0 && s.drive >= 0 &&
 					simd_length_squared( s.normal ) > .92f && simd_length_squared( s.normal ) < 1.08f ) )
 				throw std::invalid_argument( "Malformed textile patch" );
 			auto mass = goods.at( s.fabric ).kgM2 * s.areaM2 + s.seamKg;
@@ -138,6 +143,7 @@ struct Mark {
 	V3 priorCm{}, point{};
 	float strain = 0, buckle = 0, tensionN = 0, shortening = 0;
 	float inverseKg = 0, softening = 0;
+	bool loaded = false; // A committed external constraint, cleared on release or reset.
 };
 struct Pull {
 	float lambda = 0, target = 0;
@@ -152,6 +158,28 @@ inline V3 limited( V3 v, float length ) {
 // panels stay on their carrier. Flexible spans exchange load via edges.
 // A camera cut is deliberately absent from the integration inputs.
 struct Loom {
+	// The carrier follows the dressed pose. It is not a rigid collision
+	// plane if a supported load has just pushed that patch farther in.
+	// Give the existing damped spring its original initial displacement.
+	// No impulse, extra animation clock, or new indentation is added.
+	static V3 seat( const Guide& g, const Mark& m, V3 normal, V3 d ) {
+		float travel = g.freeM;
+		float inside = .19f * travel;
+		if ( m.loaded && g.freeM > 0.f && g.pressCm > 0.f ) {
+			const auto prior = limited( m.displacement, .01f * g.excursionCm() );
+			travel = std::max( travel, simd_length( prior ) );
+			inside = std::max( inside, -simd_dot( prior, normal ) );
+		}
+		d -= normal * std::min( 0.f, simd_dot( d, normal ) + inside );
+		return limited( d, travel );
+	}
+	static bool pressed( const Guide& g, const Mark& m, V3 normal, bool moved ) {
+		if ( !( m.loaded || moved ) || !( g.freeM > 0.f && g.pressCm > 0.f ) )
+			return false;
+		return simd_length_squared( m.displacement ) > g.freeM * g.freeM ||
+			   simd_dot( m.displacement, normal ) < -.19f * g.freeM;
+	}
+
 	std::vector<Mark> mark;
 	std::vector<Pull> pull;
 	V3 origin{};
@@ -280,10 +308,7 @@ struct Loom {
 				const auto& s = panel.guide[i];
 				V3 originM = frame[i].cm * .01f;
 				V3 d = m.point - originM;
-				// A cloth guide can lift off its backing. Contact only
-				// permits a small indentation into the underlying layer.
-				d -= frame[i].normal * std::min( 0.f, simd_dot( d, frame[i].normal ) + .19f * s.freeM );
-				m.point = originM + limited( d, s.freeM );
+				m.point = originM + seat( s, m, frame[i].normal, d );
 			}
 		}
 		for ( size_t i = 0; i < mark.size(); ++i ) {

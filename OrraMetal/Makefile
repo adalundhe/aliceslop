@@ -9,7 +9,7 @@ FRAMEWORKS := -framework AppKit -framework GameController -framework Metal -fram
 .NOTPARALLEL:
 all: $(OUT)/Glass.metallib $(OUT)/SaintOrra
 
-$(OUT)/Glass.metallib: OrraMetal/Shared.h $(wildcard OrraMetal/Graph/Generated/*.metal) OrraMetal/ClothSurface.h OrraMetal/ThreadSurface.h OrraMetal/MarkSite.h OrraMetal/HandSkin.h OrraMetal/SettingPose.h OrraMetal/LidContact.h OrraMetal/FaceFlex.h OrraMetal/ApplauseSkin.h OrraMetal/KilnSkin.h OrraMetal/KilnFinish.metal OrraMetal/PalmarFinish.metal OrraMetal/SkinFilm.metal OrraMetal/IrisLight.metal OrraMetal/Flesh.metal OrraMetal/FerrySkin.h OrraMetal/FerryFinish.metal OrraMetal/AshSites.h OrraMetal/AshSkin.h OrraMetal/AshFinish.metal OrraMetal/PillarSkin.h OrraMetal/VowSkin.h OrraMetal/VowFinish.metal OrraMetal/PillarFinish.metal OrraMetal/RookSkin.h OrraMetal/RookFinish.metal OrraMetal/GallerySkin.h OrraMetal/CourtSkin.h OrraMetal/CourtFinish.metal OrraMetal/Tissue.hpp OrraMetal/LoadSkin.h OrraMetal/HairMotion.hpp OrraMetal/StrandFrame.h OrraMetal/NellContact.h OrraMetal/FaceSurface.h OrraMetal/Temple.h OrraMetal/FibreMotion.h $(OPTICS)/NellEyeOptics.ush $(OPTICS)/NellSkinOptics.ush OrraMetal/Marks.metal OrraMetal/History.metal OrraMetal/Lighting/LayerHistory.h OrraMetal/Lighting/LayerOrder.metal OrraMetal/Lighting/Transport.h OrraMetal/Lighting/Incandescence.h OrraMetal/Lighting/Weather/OpticalRain.h OrraMetal/Lighting/Atmosphere.metal OrraMetal/Lighting/Bake/Bounce.h OrraMetal/Lighting/Sky/Access.h OrraMetal/Lighting/Sky/SkyField.metal OrraMetal/Lighting/Fixture.h OrraMetal/Lighting/Beam.h OrraMetal/Physics/FluidFilter.h OrraMetal/Physics/FluidGravity.h OrraMetal/Physics/FluidMargin.h OrraMetal/Physics/Fluid.metal OrraMetal/Physics/SurfaceFrame.h OrraMetal/Physics/SurfaceAtlas.h OrraMetal/Physics/SurfaceDraw.h OrraMetal/Physics/Surface.metal OrraMetal/Visibility/GasVisibility.h OrraMetal/Visibility/LightBins.hpp OrraMetal/Lighting/Weather/Shelter.h OrraMetal/Lighting/Storm.metal OrraMetal/StreetBed.h OrraMetal/Paving.metal OrraMetal/Joiner.h OrraMetal/TideMark.h OrraMetal/TideFilm.metal OrraMetal/Quarry.metal OrraMetal/Physics/StreetFilm.h OrraMetal/Lighting/Weather/Pond.h OrraMetal/Lighting/Weather/Deposit.metal OrraMetal/Lighting/Rays/WaterColumn.h OrraMetal/Lighting/Rays/Media.h OrraMetal/Lighting/Casement.h OrraMetal/Lighting/Casement.metal OrraMetal/Lighting/Rays/StreetRays.metal OrraMetal/Lighting/Rays/Radiance.metal OrraMetal/Lighting/Emitter.metal OrraMetal/Glass.metal OrraMetal/Lighting/Pupil.h OrraMetal/Lighting/CapOptics.h OrraMetal/Lighting/FrontGlass.metal OrraMetal/Lighting/SphereLens.h OrraMetal/Lighting/DropImage.metal OrraMetal/Lighting/ParticleLight.metal OrraMetal/Lighting/FieldLight.metal OrraMetal/Physics/ParticleFrame.h OrraMetal/Physics/ParticleExposure.h OrraMetal/Lighting/DropLens.h OrraMetal/Physics/Particles.metal OrraMetal/Physics/FieldFrame.h OrraMetal/Physics/FieldHash.h OrraMetal/Physics/CarrierCloud.h OrraMetal/Physics/Gust.h OrraMetal/Physics/RainPath.h OrraMetal/Physics/Field.metal
+$(OUT)/Glass.metallib: OrraMetal/Shared.h $(wildcard OrraMetal/Graph/Generated/*.metal) OrraMetal/ClothSurface.h OrraMetal/AxialSurface.h OrraMetal/ThreadSurface.h OrraMetal/MarkSite.h OrraMetal/HandSkin.h OrraMetal/SettingPose.h OrraMetal/LidContact.h OrraMetal/FaceFlex.h OrraMetal/ApplauseSkin.h OrraMetal/KilnSkin.h OrraMetal/KilnFinish.metal OrraMetal/PalmarFinish.metal OrraMetal/SkinFilm.metal OrraMetal/IrisLight.metal OrraMetal/Flesh.metal OrraMetal/FerrySkin.h OrraMetal/FerryFinish.metal OrraMetal/AshSites.h OrraMetal/AshSkin.h OrraMetal/AshFinish.metal OrraMetal/PillarSkin.h OrraMetal/VowSkin.h OrraMetal/VowFinish.metal OrraMetal/PillarFinish.metal OrraMetal/RookSkin.h OrraMetal/RookFinish.metal OrraMetal/GallerySkin.h OrraMetal/CourtSkin.h OrraMetal/CourtFinish.metal OrraMetal/Tissue.hpp OrraMetal/LoadSkin.h OrraMetal/HairMotion.hpp OrraMetal/StrandFrame.h OrraMetal/RadialSurface.h OrraMetal/Generated/NellScalpData.h OrraMetal/NellScalp.h OrraMetal/NellContact.h OrraMetal/FaceSurface.h OrraMetal/Resources/Generated/NailContour.hpp OrraMetal/NailPlate.h OrraMetal/Temple.h OrraMetal/FibreMotion.h $(OPTICS)/NellEyeOptics.ush $(OPTICS)/NellSkinOptics.ush OrraMetal/Marks.metal OrraMetal/History.metal OrraMetal/Lighting/LayerHistory.h OrraMetal/Lighting/LayerOrder.metal OrraMetal/Lighting/Transport.h OrraMetal/Lighting/Incandescence.h OrraMetal/Lighting/Weather/OpticalRain.h OrraMetal/Lighting/Atmosphere.metal OrraMetal/Lighting/Bake/Bounce.h OrraMetal/Lighting/Sky/Access.h OrraMetal/Lighting/Sky/SkyField.metal OrraMetal/Lighting/Fixture.h OrraMetal/Lighting/Beam.h OrraMetal/Physics/FluidFilter.h OrraMetal/Physics/FluidGravity.h OrraMetal/Physics/FluidMargin.h OrraMetal/Physics/Fluid.metal OrraMetal/Physics/SurfaceFrame.h OrraMetal/Physics/SurfaceAtlas.h OrraMetal/Physics/SurfaceDraw.h OrraMetal/Physics/Surface.metal OrraMetal/Visibility/GasVisibility.h OrraMetal/Visibility/LightBins.hpp OrraMetal/Lighting/Weather/Shelter.h OrraMetal/Lighting/Storm.metal OrraMetal/StreetBed.h OrraMetal/Paving.metal OrraMetal/Joiner.h OrraMetal/TideMark.h OrraMetal/TideFilm.metal OrraMetal/Quarry.metal OrraMetal/Physics/StreetFilm.h OrraMetal/Lighting/Weather/Pond.h OrraMetal/Lighting/Weather/Deposit.metal OrraMetal/Lighting/Rays/WaterColumn.h OrraMetal/Lighting/Rays/Media.h OrraMetal/Lighting/Casement.h OrraMetal/Lighting/Casement.metal OrraMetal/Lighting/Rays/StreetRays.metal OrraMetal/Lighting/Rays/Radiance.metal OrraMetal/Lighting/Emitter.metal OrraMetal/Glass.metal OrraMetal/Lighting/Pupil.h OrraMetal/Lighting/CapOptics.h OrraMetal/Lighting/FrontGlass.metal OrraMetal/Lighting/SphereLens.h OrraMetal/Lighting/DropImage.metal OrraMetal/Lighting/ParticleLight.metal OrraMetal/Lighting/FieldLight.metal OrraMetal/Physics/ParticleFrame.h OrraMetal/Physics/ParticleExposure.h OrraMetal/Lighting/DropLens.h OrraMetal/Physics/Particles.metal OrraMetal/Physics/FieldFrame.h OrraMetal/Physics/FieldHash.h OrraMetal/Physics/CarrierCloud.h OrraMetal/Physics/Gust.h OrraMetal/Physics/RainPath.h OrraMetal/Physics/Field.metal
 	sed '/^#pragma once/d' $^ > $(OUT)/Glass.metal
 	xcrun -sdk macosx metal -fmodules-cache-path=$(OUT)/Cache -fmetal-math-mode=safe -fmetal-math-fp32-functions=fast -Werror $(OUT)/Glass.metal -o $@
 
@@ -38,9 +38,11 @@ TEST_NAMES += RedemptionTest ResidentCampaignTest ResidentDigestTest ResidentReu
 TEST_NAMES += ArmEffortTest
 TEST_NAMES += ContactContinuityTest ContactStampTest MarkExpiryTest ResidentMarkClockTest ResidentMarkSleepTest WriteRevisionTest
 TEST_NAMES += ReceiverSeamTest
-TEST_NAMES += RecoveryStepTest
+TEST_NAMES += CrouchTest RecoveryStepTest
 TEST_NAMES += WaterEquationTest LiquidPropertiesTest LiquidBindingTest WaveModesTest EnthalpyTest BasinExchangeTest
 TEST_NAMES += LaminaTest ImmersionTest
+TEST_NAMES += ScalpTest ArmResponseTest VisualIntentTest MovementTest VoluntaryTest TraversalGripTest TransferContactTest VisualResponseTest SupportStepTest MovementCoverageTest
+TEST_NAMES += FloorCatchTest EvasionRouteTest DigitFitTest FootSupportTest ArmPassTest FreeHandTest
 TEST_NAMES += StormPortTest HungIronTest ReliefTest
 TEST_NAMES += BenchFloodTest DrainContinuityTest DrainageTest HydraulicResolutionTest RoofHeatTest StormService StreetDryTest StreetInventoryTest
 TEST_BINS := $(addprefix $(OUT)/,$(TEST_NAMES))
@@ -49,7 +51,7 @@ ENCOUNTER_OBJECTS := $(addprefix $(OUT)/,City.o Cast.o Procession.o Players.o Mo
 $(OUT)/StormPortTest $(OUT)/HungIronTest $(OUT)/ReliefTest: $(OUT)/City.o
 $(OUT)/BenchFloodTest $(OUT)/DrainContinuityTest $(OUT)/DrainageTest $(OUT)/HydraulicResolutionTest $(OUT)/RoofHeatTest $(OUT)/StormService $(OUT)/StreetDryTest $(OUT)/StreetInventoryTest: $(OUT)/City.o
 $(OUT)/EnvironmentDriveTest: $(OUT)/Physics.o
-$(OUT)/EnvironmentDriveTest $(OUT)/ArrivalSurfaceTest $(OUT)/RestResumeTest $(OUT)/RecoveryStepTest: $(OUT)/Groom.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)
+$(OUT)/EnvironmentDriveTest $(OUT)/ArrivalSurfaceTest $(OUT)/RestResumeTest $(OUT)/CrouchTest $(OUT)/RecoveryStepTest: $(OUT)/Groom.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)
 
 $(OUT)/TreadBindingTest $(OUT)/PhysicsTest $(OUT)/DriveTest: $(OUT)/Physics.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)
 
@@ -57,11 +59,12 @@ $(OUT)/tests-BrocadeTest.o: CXXFLAGS += -I$(OPTICS)
 $(OUT)/tests-%.o: OrraMetal/tests/%.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-$(OUT)/HairMotionTest $(OUT)/ClothTest $(OUT)/RigTest $(OUT)/PlantTest $(OUT)/SupportDriveTest: $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/tests-DryCity.o
+$(OUT)/EvasionRouteTest $(OUT)/HairMotionTest $(OUT)/ClothTest $(OUT)/RigTest $(OUT)/PlantTest $(OUT)/SupportDriveTest: $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/tests-DryCity.o
 $(OUT)/StrandTest $(OUT)/StairPoseTest $(OUT)/DashTest $(OUT)/CheckpointTest $(OUT)/JumpForceTest $(OUT)/JumpStairsTest $(OUT)/JumpClothTest $(OUT)/JumpTest: $(OUT)/Rig.o $(OUT)/Nell.o $(ENCOUNTER_OBJECTS)
 $(OUT)/PlayerPoseTest $(OUT)/ApplauseTest: $(OUT)/Players.o
 $(OUT)/ReceiverSeamTest: $(OUT)/Nell.o $(OUT)/Lids.o
 $(OUT)/LidsTest: $(OUT)/Nell.o $(OUT)/Lids.o
+$(OUT)/TraversalGripTest $(OUT)/TransferContactTest $(OUT)/MovementCoverageTest: $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(OUT)/Groom.o $(ENCOUNTER_OBJECTS)
 $(OUT)/DefenseHandoffTest $(OUT)/SupportReceiptTest $(OUT)/CutReceiptTest $(OUT)/LiftTest $(OUT)/CombatRigTest $(OUT)/ArmEffortTest $(OUT)/CombatPrintTest $(OUT)/CombatDeliveryTest $(OUT)/ParryTest $(OUT)/BraceTest $(OUT)/FaceTest $(OUT)/InspectionTest $(OUT)/ArmReachTest: $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)
 $(OUT)/GroomTest $(OUT)/ParryTest: $(OUT)/Groom.o
 $(OUT)/PageSourceTest $(OUT)/RenderTilesTest $(OUT)/SkyCity $(OUT)/BakeTest $(OUT)/BakeVisibility $(OUT)/WeatherShelterTest $(OUT)/VisibilityLightBins $(OUT)/VisibilityGasAtlas $(OUT)/VisibilityRanges $(OUT)/VisibilitySkyline $(OUT)/VisibilityOcclusion $(OUT)/YewTest $(OUT)/DoveTest $(OUT)/TileTest $(OUT)/ShelterTest $(OUT)/RiverTest $(OUT)/RungContactTest $(OUT)/CityTest $(OUT)/ClimateTest $(OUT)/MewsTest $(OUT)/FanlightTest $(OUT)/MarginsTest $(OUT)/SwardTest $(OUT)/OutletTest $(OUT)/FittingsTest $(OUT)/RainRoomTest $(OUT)/RainTimbreTest $(OUT)/WaterworksTest $(OUT)/ProvisionTest $(OUT)/VariationWorldTest $(OUT)/DripTest $(OUT)/StreetBedTest $(OUT)/CasementTest $(OUT)/BankTest $(OUT)/LoftTest $(OUT)/ArcadeTest $(OUT)/StockTest $(OUT)/LitterTest $(OUT)/CargoTest $(OUT)/InterceptorTest $(OUT)/HemTest $(OUT)/WellTest $(OUT)/LighterTest $(OUT)/ForecourtTest $(OUT)/PlaneTest $(OUT)/SeasonTest $(OUT)/RootworkTest $(OUT)/HabitatTest $(OUT)/FactorsTest $(OUT)/WarehouseReturnTest $(OUT)/ViaductTest $(OUT)/OculusTest $(OUT)/GasServiceTest $(OUT)/WrackTest $(OUT)/WashTest $(OUT)/FlagsTest $(OUT)/IrisTest $(OUT)/RhizomeTest $(OUT)/HomeTest $(OUT)/AlarmTest $(OUT)/DoveStepTest $(OUT)/PlumageTest $(OUT)/PinionTest $(OUT)/RatTest $(OUT)/ProspectTest $(OUT)/RankTest $(OUT)/StreetIronTest $(OUT)/EstateTest $(OUT)/TributeTest $(OUT)/CollectorTest $(OUT)/CleftTest $(OUT)/QuayRailTest $(OUT)/TakingInTest $(OUT)/JoinerTest $(OUT)/AirwayTest $(OUT)/HingeTest $(OUT)/BondTest $(OUT)/CutTest $(OUT)/LineTest $(OUT)/WaterEdgeTest $(OUT)/LiquidRouteTest $(OUT)/SoundingsTest $(OUT)/TideMarkTest $(OUT)/GoodsTest $(OUT)/SillTest $(OUT)/RunletTest $(OUT)/BackwaterTest $(OUT)/BerthTest $(OUT)/WharfTest $(OUT)/TravelCameraTest $(OUT)/CrossingTest $(OUT)/BenchTest $(OUT)/BuildingReturn $(OUT)/BotanyTest: $(OUT)/City.o
@@ -73,7 +76,7 @@ $(OUT)/RookTest $(OUT)/StrokeTest $(OUT)/VisibilityCasters $(OUT)/CastTest $(OUT
 $(OUT)/MovieColorTest: TEST_FRAMEWORKS := -framework Accelerate -framework CoreVideo -framework CoreFoundation
 $(TEST_BINS): $(OUT)/%: $(OUT)/tests-%.o
 	$(CXX) $^ -o $@ -lz $(TEST_FRAMEWORKS)
-$(OUT)/tests-LayerOrderTest.o $(OUT)/tests-VolumeHistory.o $(OUT)/tests-CapOpticsGpu.o $(OUT)/tests-MediumBankGpu.o $(OUT)/tests-WaterColumnGpu.o $(OUT)/tests-SkyAccess.o $(OUT)/tests-PondTest.o $(OUT)/tests-QuarryTest.o $(OUT)/tests-StreetCourse.o $(OUT)/tests-StreetParity.o $(OUT)/tests-GustTest.o $(OUT)/tests-RainPathTest.o $(OUT)/tests-TouchTest.o $(OUT)/tests-ChannelMapTest.o $(OUT)/tests-WoodGpu.o $(OUT)/tests-RayTraceTest.o $(OUT)/tests-RayAreaTest.o $(OUT)/tests-LightGraphTest.o $(OUT)/tests-SurfaceMetalTest.o $(OUT)/tests-GuideTest.o $(OUT)/tests-TreadSurfaceTest.o $(OUT)/tests-DressTest.o $(OUT)/tests-JewelleryTest.o $(OUT)/tests-GloveTest.o $(OUT)/tests-CollarTest.o $(OUT)/tests-BlinkTest.o $(OUT)/tests-BenchEdges.o $(OUT)/tests-TideGpu.o $(OUT)/tests-YokeTest.o $(OUT)/tests-TissueTest.o: $(OUT)/tests-%.o: OrraMetal/tests/%.mm
+$(OUT)/tests-LayerOrderTest.o $(OUT)/tests-VolumeHistory.o $(OUT)/tests-CapOpticsGpu.o $(OUT)/tests-MediumBankGpu.o $(OUT)/tests-WaterColumnGpu.o $(OUT)/tests-SkyAccess.o $(OUT)/tests-PondTest.o $(OUT)/tests-QuarryTest.o $(OUT)/tests-StreetCourse.o $(OUT)/tests-StreetParity.o $(OUT)/tests-GustTest.o $(OUT)/tests-RainPathTest.o $(OUT)/tests-TouchTest.o $(OUT)/tests-ChannelMapTest.o $(OUT)/tests-WoodGpu.o $(OUT)/tests-RayTraceTest.o $(OUT)/tests-RayAreaTest.o $(OUT)/tests-LightGraphTest.o $(OUT)/tests-SurfaceMetalTest.o $(OUT)/tests-GuideTest.o $(OUT)/tests-TreadSurfaceTest.o $(OUT)/tests-SpineSurfaceTest.o $(OUT)/tests-DressTest.o $(OUT)/tests-JewelleryTest.o $(OUT)/tests-GloveTest.o $(OUT)/tests-CollarTest.o $(OUT)/tests-BlinkTest.o $(OUT)/tests-BenchEdges.o $(OUT)/tests-TideGpu.o $(OUT)/tests-YokeTest.o $(OUT)/tests-TissueTest.o: $(OUT)/tests-%.o: OrraMetal/tests/%.mm
 	$(CXX) $(CXXFLAGS) -fobjc-arc -fmodules-cache-path=$(OUT)/Cache -c $< -o $@
 $(OUT)/QuarryTest: $(OUT)/tests-QuarryTest.o
 	$(CXX) $^ -o $@ -framework Foundation -framework Metal -lz
@@ -107,6 +110,8 @@ $(OUT)/TissueTest: $(OUT)/tests-TissueTest.o $(ENCOUNTER_OBJECTS) | $(OUT)/Glass
 	$(CXX) $^ -o $@ -lz -framework Foundation -framework Metal
 $(OUT)/TreadSurfaceTest: $(OUT)/tests-TreadSurfaceTest.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS) | $(OUT)/Glass.metallib
 	$(CXX) $^ -o $@ -lz -framework Foundation -framework Metal
+$(OUT)/SpineSurfaceTest: $(OUT)/tests-SpineSurfaceTest.o $(OUT)/Groom.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS) | $(OUT)/Glass.metallib
+	$(CXX) $^ -o $@ -lz -framework Foundation -framework Metal -framework Accelerate
 $(OUT)/DressTest: $(OUT)/tests-DressTest.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS) | $(OUT)/Glass.metallib
 	$(CXX) $^ -o $@ -lz -framework Foundation -framework Metal
 $(OUT)/JewelleryTest: $(OUT)/tests-JewelleryTest.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS) | $(OUT)/Glass.metallib
@@ -121,7 +126,7 @@ $(OUT)/GuideTest: $(OUT)/tests-GuideTest.o $(OUT)/Groom.o $(OUT)/Rig.o $(OUT)/Ne
 	$(CXX) $^ -o $@ -lz -framework Foundation -framework Metal
 $(OUT)/BlinkTest: $(OUT)/tests-BlinkTest.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS) | $(OUT)/Glass.metallib
 	$(CXX) $^ -o $@ -lz -framework Foundation -framework Metal
--include $(OUT)/tests-TouchTest.d $(OUT)/tests-GuideTest.d $(OUT)/tests-DressTest.d $(OUT)/tests-TreadSurfaceTest.d $(OUT)/tests-JewelleryTest.d $(OUT)/tests-GloveTest.d $(OUT)/tests-CollarTest.d $(OUT)/tests-BlinkTest.d $(OUT)/tests-TideGpu.d $(OUT)/tests-YokeTest.d $(OUT)/tests-TissueTest.d
+-include $(OUT)/tests-TouchTest.d $(OUT)/tests-GuideTest.d $(OUT)/tests-DressTest.d $(OUT)/tests-SpineSurfaceTest.d $(OUT)/tests-TreadSurfaceTest.d $(OUT)/tests-JewelleryTest.d $(OUT)/tests-GloveTest.d $(OUT)/tests-CollarTest.d $(OUT)/tests-BlinkTest.d $(OUT)/tests-TideGpu.d $(OUT)/tests-YokeTest.d $(OUT)/tests-TissueTest.d
 
 # A diagnostic executable with a test-only allocation counter.
 $(OUT)/TickCost: $(OUT)/tests-TickCost.o $(OUT)/Rig.o $(OUT)/Nell.o $(ENCOUNTER_OBJECTS)
@@ -139,7 +144,7 @@ analyze:
 	  $(CXX) $(filter-out -MMD -MP,$(CXXFLAGS)) --analyze -Xanalyzer -analyzer-output=text "$$unit"; done
 	$(CXX) $(filter-out -MMD -MP,$(CXXFLAGS)) -fobjc-arc -fmodules-cache-path=$(OUT)/Cache --analyze -Xanalyzer -analyzer-output=text OrraMetal/Runtime.mm
 
-check: style all $(OUT)/TideGpu $(OUT)/BenchEdges $(OUT)/LayerOrderTest $(OUT)/VolumeHistory $(OUT)/QuarryTest $(OUT)/PondTest $(OUT)/StreetCourse $(OUT)/StreetParity $(OUT)/SkyAccess $(OUT)/CapOpticsGpu $(OUT)/MediumBankGpu $(OUT)/WaterColumnGpu $(OUT)/ChannelMapTest $(OUT)/WoodGpu $(OUT)/RayTraceTest $(OUT)/RayAreaTest $(OUT)/LightGraphTest $(OUT)/SurfaceMetalTest $(OUT)/GustTest $(OUT)/RainPathTest $(OUT)/BakeDistricts $(TEST_BINS) $(OUT)/YokeTest $(OUT)/TissueTest $(OUT)/GuideTest $(OUT)/BlinkTest $(OUT)/CollarTest $(OUT)/GloveTest $(OUT)/JewelleryTest $(OUT)/DressTest $(OUT)/TreadSurfaceTest
+check: style all $(OUT)/TideGpu $(OUT)/BenchEdges $(OUT)/LayerOrderTest $(OUT)/VolumeHistory $(OUT)/QuarryTest $(OUT)/PondTest $(OUT)/StreetCourse $(OUT)/StreetParity $(OUT)/SkyAccess $(OUT)/CapOpticsGpu $(OUT)/MediumBankGpu $(OUT)/WaterColumnGpu $(OUT)/ChannelMapTest $(OUT)/WoodGpu $(OUT)/RayTraceTest $(OUT)/RayAreaTest $(OUT)/LightGraphTest $(OUT)/SurfaceMetalTest $(OUT)/GustTest $(OUT)/RainPathTest $(OUT)/BakeDistricts $(TEST_BINS) $(OUT)/YokeTest $(OUT)/TissueTest $(OUT)/GuideTest $(OUT)/BlinkTest $(OUT)/CollarTest $(OUT)/GloveTest $(OUT)/JewelleryTest $(OUT)/DressTest $(OUT)/SpineSurfaceTest $(OUT)/TreadSurfaceTest
 	$(OUT)/LayerOrderTest
 	$(OUT)/VolumeHistory
 	$(OUT)/PondTest
@@ -167,6 +172,7 @@ check: style all $(OUT)/TideGpu $(OUT)/BenchEdges $(OUT)/LayerOrderTest $(OUT)/V
 	$(OUT)/GloveTest
 	$(OUT)/JewelleryTest
 	$(OUT)/DressTest
+	$(OUT)/SpineSurfaceTest
 	$(OUT)/TreadSurfaceTest
 	$(OUT)/TissueTest
 	set -e; for test in $(filter-out $(OUT)/StairPoseTest,$(TEST_BINS)); do "$$test"; done

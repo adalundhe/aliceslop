@@ -52,6 +52,10 @@ struct Perception {
 	combat::GuardImpact guardImpact{};
 	uint32_t landedStroke = 0, travelSource = 0;
 	Blocks blocks{};
+	// Contact and a visible subject can have different owners. Authored
+	// single-source cues use target until a second owner actually appears.
+	uint32_t seenTarget = 0;
+	uint32_t visualTarget() const { return interest > 0.f ? ( seenTarget ? seenTarget : target ) : 0u; }
 	// The latest directed response owns this tick's credit. Sampling
 	// twice for focus must not pay twice or advance the encounter.
 	void confirm( const impact::Event& e ) {
@@ -76,6 +80,7 @@ struct Perception {
 			challenger = 0;
 			arrival = 0;
 		}
+		seenTarget = visualTarget();
 		target = hit.source;
 		const auto j = r.transfer.impulseNs.xy;
 		impulse = simd_length_squared( j ) > .0001f ? simd_normalize( j ) : V2{};
@@ -85,7 +90,7 @@ struct Perception {
 	}
 	bool valid() const {
 		auto unit = []( float x ) { return x >= 0 && x <= 1; };
-		if ( !damage.valid() || landedStroke != reply.stroke() ||
+		if ( ( seenTarget && !( interest > 0.f ) ) || !damage.valid() || landedStroke != reply.stroke() ||
 			 ( travelSource && !simd_length_squared( travel ) ) )
 			return false;
 		for ( const auto& hit : damage )

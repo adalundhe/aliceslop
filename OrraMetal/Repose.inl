@@ -33,7 +33,9 @@ struct Repose {
 						 inspect, side } )
 			add( v );
 	}
-	void advance( bool free ) {
+	void advance( bool free, bool canInspect = true ) {
+		if ( !timer && !canInspect && beats[choice].action == Action::Inspect )
+			choice = ( choice + 1 ) % std::size( beats );
 		if ( !free && timer )
 			interrupted = true;
 		if ( interrupted ) {
@@ -94,20 +96,19 @@ struct Repose {
 				break;
 			}
 			case Action::Brush: {
-				// The free hand checks a loose lock. She looks down,
-				// hesitates, gathers it behind the ear, then resumes
-				// watching the street while the wrist decelerates.
-				float down = pulse( .49f, .94f, 1.67f, 2.47f );
-				float glance = pulse( 1.99f, 2.58f, 2.82f, 3.59f );
+				// The independent Listening performance owns the face and breath.
+                // Reaching hair may move the skull under a stationary gaze.
+				const float down = pulse( .49f, .94f, 1.67f, 2.47f );
+				const float glance = pulse( 1.99f, 2.58f, 2.82f, 3.59f );
 				focus = unit( down + glance );
-				pitch = -9.86f * pulse( .68f, 1.31f, 2.32f, 3.f );
-				yaw = 2.21f * pulse( .89f, 1.57f, 2.6f, 3.63f );
-				roll = -2.12f * pulse( 1.14f, 1.74f, 2.09f, 2.73f );
+				pitch = -9.34f * pulse( .61f, 1.22f, 2.43f, 3.33f );
+				yaw = 3.92f * pulse( .81f, 1.64f, 2.51f, 3.69f );
+				roll = -2.61f * pulse( 1.04f, 1.73f, 2.15f, 2.98f );
 				scrutiny = .35f * pulse( 1.4f, 1.87f, 2.12f, 2.62f );
 				unsettled = .73f * pulse( .72f, 1.24f, 1.92f, 2.88f );
 				sigh = .27f * pulse( 2.28f, 2.84f, 3.13f, 3.84f );
-				brush = scale * shape( .71f, 1.64f, 2.51f, 3.73f );
-				comb = Counter::ease( t, 1.8f, 2.50f );
+				brush = scale * shape( .60f, 1.46f, 2.78f, 4.16f );
+				comb = Counter::ease( t, 1.61f, 2.79f );
 				break;
 			}
 			case Action::Inspect: {
@@ -142,60 +143,83 @@ struct Repose {
 			}
 		}
 	}
-	void fingers( int i, HandKey& key, float opened, float clearing, float settling, float folding ) const {
-		if ( i || opened <= 0.f )
+	void fingers( int side, HandKey& key, float opened, float clearing, float settling, float folding ) const {
+		if ( side || opened <= 0.f )
 			return;
 
-		// Meet the hair with a narrow, oblique pair. Open the palm before
-		// straightening the last joints. The little finger never reaches
-		// full extension, and the thumb stays free of the fingers.
-		auto ease = []( float x, float a, float b ) { return Counter::ease( x, a, b ); };
-		auto draw = []( float& joint, float target, float u ) { joint = std::lerp( joint, target, u ); };
-		const float unroll = ease( opened, .17f, .91f );
-		const float unbend = ease( opened, .62f, 1.f );
-		const float seat = ease( settling, .015f, .68f );
-		const float gather = ease( settling, .24f, .965f );
-		const float comb = ease( clearing, .02f, .79f );
-		const float leave = ease( folding, .08f, .84f );
-		const float peel = ease( folding, .36f, .96f );
-		const float fall = leave * ( 1.f - ease( opened, .6f, 1.f ) );
-		const float close = comb * ( 1.f - peel );
-		draw( key.grip, 0.f, unroll );
-		draw( key.cup, .26f + .13f * gather + .23f * close - .16f * peel, unroll );
-		draw( key.oppose, -.59f + .17f * seat + .22f * leave, unroll );
-		draw( key.clear, .09f + .095f * close + .11f * fall, unroll );
-		draw( key.wrap, .12f + .28f * close + .37f * fall, unroll );
-		auto finger = [&]( int d, float lag, float base, float middle, float tip, float fan, float turn ) {
-			float knuckle = ease( opened, .065f + lag, .684f + lag );
-			draw( key.spread[d], fan, knuckle );
-			draw( key.roll[d], turn, knuckle );
-			draw( key.base[d], base, knuckle );
-			if ( d )
-				draw( key.middle[d], middle, ease( opened, .118f + lag, .766f + lag ) );
-			draw( key.tip[d], tip, ease( opened, .215f + lag, .833f + lag ) );
+		// Follow the existing reach, roll and peel. The fingertips are
+		// allowed to leave at different points in the same wrist stroke.
+		const float gather = .52f * settling + .48f * clearing;
+		const float release = .42f * clearing + .58f * folding;
+		const float unwind = 1.f - std::sqrt( std::max( 0.f, 1.f - folding ) );
+		const auto ease = Counter::ease;
+		const auto take = [&]( float& v, float target, float presence ) {
+			v = std::lerp( v, target, presence );
 		};
-		finger( 0, .102f, -.29f + .14f * gather + .155f * peel, 0.f, -.195f + .16f * comb + .13f * fall,
-				-.30f + .21f * gather, 0.f );
-		// The index leads. Flex to find a lock and release progressively
-		// through the first two joints as the pad of the long finger seats.
-		finger( 1, .012f, -.284f + .209f * seat - .071f * comb - .083f * leave + .33f * fall,
-				-.292f + .286f * seat - .094f * comb + .083f * peel + .24f * fall,
-				-.146f + .129f * seat + .248f * leave - .17f * peel,
-				.467f - .25f * seat - .15f * comb + .207f * leave, .05f + .12f * seat );
-		finger( 2, .047f, .10f - .20f * unbend + .14f * gather + .07f * close + .11f * fall,
-				.18f - .18f * unbend + .14f * gather + .11f * close + .13f * peel,
-				.13f - .15f * unbend + .12f * gather + .16f * comb - .05f * peel,
-				-.11f + .19f * gather - .12f * close, .065f );
-		// Keep both outer fingers folded on approach. Their proximal
-		// joints open after the first pad has arrived. Let the last
-		// knuckles follow the wrist on the way down.
-		finger( 3, .107f, .209f - .181f * unbend + .07f * seat + .083f * comb + .038f * leave,
-				.292f - .141f * unbend + .16f * gather + .11f * comb - .12f * close,
-				.21f - .126f * seat + .11f * gather + .12f * close + .085f * leave,
-				-.33f + .12f * seat + .12f * gather - .04f * peel, .22f + .14f * comb );
-		finger( 4, .159f, .34f - .179f * unbend + .08f * gather + .057f * comb - .05f * leave,
-				.45f - .17f * unbend + .076f * gather + .142f * comb - .04f * leave + .078f * peel,
-				.351f - .274f * unbend + .122f * gather + .14f * comb + .057f * peel,
-				-.46f + .11f * gather + .23f * leave, .33f + .09f * close );
+		const float weight = ease( opened, .10f, .87f );
+		const float hollow = ease( gather, .06f, .62f );
+		const float yield = ease( release, .24f, .92f );
+		take( key.grip, 0.f, weight );
+		take( key.cup, std::lerp( .24f + .26f * hollow, .20f, yield ), weight );
+		take( key.oppose, std::lerp( -.65f + .11f * hollow, -.40f, yield ), weight );
+		take( key.clear, .115f + .081f * ease( clearing, .32f, .92f ), weight );
+		take( key.wrap, .207f + .212f * ease( release, .07f, .89f ), weight );
+
+		struct Shape {
+			float base, middle, tip, fan, roll;
+		};
+		struct Timing {
+			float lead, meet, carry, slip;
+		};
+		auto finger = [&]( int d, Timing phase, Shape poised, Shape together, Shape curved, Shape clear,
+						   Shape free, Shape relaxed ) {
+			const auto bend = [&]( float Shape::* channel, float delay ) {
+				const float seat = ease( gather, phase.meet + delay, phase.meet + .46f + delay );
+				const float draw = ease( clearing, phase.carry + delay, phase.carry + .50f + delay );
+				const float slip = ease( release, phase.slip + delay, phase.slip + .50f + delay );
+				float v = std::lerp( poised.*channel, together.*channel, seat );
+				v = std::lerp( v, curved.*channel, draw );
+				v = std::lerp( v, clear.*channel, slip );
+				// The last pads unwind as their own share of the lock leaves.
+				// Recovery through a loose arc starts before the arm descends.
+				const float trail = .62f * phase.slip + .82f * delay;
+				const float peel = ease( unwind, .467f + trail, .926f + .118f * trail );
+				const float rest =
+					ease( 1.f - opened, .001f + .09f * delay, .415f - .645f * phase.slip + .41f * delay );
+				return std::lerp( v, std::lerp( free.*channel, relaxed.*channel, rest ), peel );
+			};
+			const auto presence = [&]( float delay ) {
+				const float start = phase.lead + delay;
+				return ease( opened, .075f + start, .72f + start );
+			};
+			take( key.base[d], bend( &Shape::base, 0 ), presence( 0 ) );
+			if ( d )
+				take( key.middle[d], bend( &Shape::middle, .035f ), presence( .041f ) );
+			take( key.tip[d], bend( &Shape::tip, .068f ), presence( .088f ) );
+			take( key.spread[d], bend( &Shape::fan, .012f ), presence( 0 ) );
+			take( key.roll[d], bend( &Shape::roll, .023f ), presence( 0 ) );
+		};
+		// Thumb stays clear. The index and middle pads approach first.
+		// Keep the outer fingers rounded, then let the ring come through.
+		finger( 0, { .080f, .17f, .30f, .19f }, { -.29f, 0, -.105f, -.37f, 0 }, { -.21f, 0, -.04f, -.28f, 0 },
+				{ -.07f, 0, .12f, -.08f, 0 }, { -.17f, 0, -.04f, -.22f, 0 }, { -.29f, 0, -.058f, -.26f, 0 },
+				{ -.11f, 0, .067f, -.14f, 0 } );
+		finger( 1, { 0, .02f, .0f, .035f }, { .055f, .115f, .070f, -.32f, .20f },
+				{ .145f, .23f, .165f, -.71f, .36f }, { .226f, .34f, .27f, -.94f, .44f },
+				{ -.015f, .063f, .041f, -.24f, .19f }, { -.066f, .019f, .015f, -.055f, .27f },
+				{ .126f, .237f, .176f, -.31f, .14f } );
+		finger( 2, { .019f, .068f, .095f, .142f }, { .050f, .096f, .064f, -.06f, .075f },
+				{ .116f, .163f, .128f, -.045f, .10f }, { .207f, .284f, .25f, -.135f, .18f },
+				{ .018f, .113f, .083f, -.022f, .13f }, { -.030f, .045f, .006f, .029f, .014f },
+				{ .170f, .28f, .175f, -.09f, .085f } );
+		finger( 3, { .095f, .14f, .199f, .315f }, { .077f, .174f, .126f, -.52f, .24f },
+				{ .118f, .208f, .132f, -.84f, .43f }, { .205f, .31f, .24f, -.96f, .56f },
+				{ .068f, .125f, .096f, -.52f, .27f }, { .008f, .09f, .071f, -.50f, .23f },
+				{ .221f, .33f, .245f, -.67f, .38f } );
+		finger( 4, { .153f, .24f, .369f, .412f }, { .163f, .26f, .203f, -.78f, .46f },
+				{ .163f, .31f, .226f, -.91f, .69f }, { .161f, .375f, .254f, -.99f, .79f },
+				{ .126f, .196f, .157f, -.83f, .50f }, { .088f, .157f, .073f, -.87f, .43f },
+				{ .253f, .394f, .282f, -.88f, .59f } );
 	}
+
 } repose;

@@ -546,13 +546,14 @@ void Groom::validateLinks() const {
 	require( driven == seen, "guides have missing followers" );
 }
 
-std::vector<float> Groom::crownDensity() const {
+std::vector<float> Groom::crownDensity( bool lengths ) const {
 	require( ( links.empty() && !study ) || links.size() == knots.size(), "Missing hair attachment data" );
 	// Deposit the same physical diameters at every camera distance. No
 	// screen-space expansion, density transfer, or motion of the camera.
 	constexpr int n = CrownSide;
-	constexpr float pitch = float( CrownCm ) / n;
-	constexpr V3 low{ -.5f * CrownCm, -.5f * CrownCm, CrownBaseCm };
+	const float size = lengths ? LengthsCm : CrownCm;
+	const float pitch = size / n;
+	const V3 low{ -.5f * size, -.5f * size, float( lengths ? LengthsBaseCm : CrownBaseCm ) };
 	std::vector<float> field( n * n * n, 0.f );
 	auto mobile = temples.begin();
 	for ( size_t i = 1; i < knots.size(); ++i ) {

@@ -2,8 +2,9 @@
 #include "SimulationTime.hpp"
 #include "Jobs.hpp"
 #include "FibrePose.hpp"
+#include "FibreSweep.hpp"
 #include "Resources/Generated/FibreProperty.hpp"
-#include "StrandFrame.h"
+#include "StrandDigest.hpp"
 #include "StrandStudy.hpp"
 #include <bit>
 #include <memory>
@@ -19,6 +20,7 @@ public:
 		std::span<const M4> bones;
 		V3 origin;
 		float yaw;
+		const fibre::Touch* touch = nullptr;
 	};
 	struct Air {
 		V3 windMps;
@@ -91,6 +93,9 @@ public:
 		restState = {};
 		keyed = false;
 		lastAir = {};
+		// A cut discards the previous station's history. The supplied
+		// hand is already on the new station and starts the next sweep.
+		previousTouch = pose.touch ? *pose.touch : fibre::Touch{};
 		for ( auto& v : controls )
 			v = {};
 		std::fill( film.state.begin(), film.state.end(), 0.f );
@@ -116,9 +121,15 @@ public:
 			return 0;
 		// Four parallel lanes over named values, never the SIMD padding.
 		simd_uint4 h = { 0x811c9dc5u, 0x9e3779b9u, 0x85ebca6bu, 0xc2b2ae35u };
-		auto add = [&]( V4 v ) { h = ( h ^ std::bit_cast<simd_uint4>( v ) ) * 16777619u; };
+		auto add = [&]( V4 v ) { strandDigestStep( h, v ); };
 		auto xyz = [&]( V3 v ) { add( simd_make_float4( v, 0 ) ); };
 		xyz( origin );
+		add( V4{ float( previousTouch.mask() & 65535u ), float( ( previousTouch.mask() >> 16 ) & 65535u ),
+				 float( previousTouch.mask() >> 32 ), 0 } );
+		previousTouch.each( [&]( unsigned i, const auto& part ) {
+			add( simd_make_float4( part.a, float( i ) ) );
+			add( simd_make_float4( part.b, part.radius ) );
+		} );
 		for ( const auto b : film.base->uuid.bytes )
 			add( V4{ float( b ), 0, 0, 0 } );
 		add( V4{ float( restState.quiet ), float( keyed ), lastAir.wetFraction, lastAir.airKgM3 } );
@@ -201,6 +212,8 @@ private:
 	std::vector<uint8_t> movingFilms;
 	FibreRest restState{};
 	Air lastAir{};
+	fibre::Touch previousTouch{};
+	V3 sleepLow{}, sleepHigh{};
 	V4 controls[6]{};
 	bool keyed = false;
 	V3 origin{};
@@ -282,11 +295,35 @@ private:
 		if ( unchanged )
 			for ( unsigned k = 0; k < 4; ++k )
 				unchanged &= simd_all( skull.columns[k] == last.columns[k] );
-		const bool moved = prepareContacts( pose, false );
+		const fibre::Touch empty{};
+		const auto& touch = pose.touch ? *pose.touch : empty;
+		const fibre::Sweep pads( touch, previousTouch );
+		// A stationary tool does not veto rest. While the guide bundle
+		// sleeps, only an entering sweep, a removed support in reach or
+		// a changed external field can wake it. Keep the swept endpoints
+		// even for misses, so a later fast return cannot tunnel.
+		bool moved = prepareContacts( pose, false );
+		if ( !moved && unchanged && !touch.same( previousTouch ) ) {
+			if ( !sleeping() )
+				moved = true;
+			else {
+				for ( unsigned j = 0; j < pads.count && !moved; ++j )
+					moved = pads.links[j].overlaps( sleepLow, sleepHigh );
+				if ( previousTouch.mask() & ~touch.mask() ) {
+					previousTouch.each( [&]( unsigned id, const auto& p ) {
+						if ( !touch.contains( id ) )
+							moved |= !simd_any( ( simd_max( p.a, p.b ) + p.radius < sleepLow ) |
+												( simd_min( p.a, p.b ) - p.radius > sleepHigh ) );
+					} );
+				}
+			}
+		}
 		if ( moved || !unchanged )
 			restState = {};
-		else if ( sleeping() )
+		else if ( sleeping() ) {
+			previousTouch = touch;
 			return;
+		}
 		const auto& response = film.base->data;
 		M4 delta = simd_sub( skull, last );
 		delta.columns[3].xyz += pose.origin - origin;
@@ -325,7 +362,7 @@ private:
 			auto& block = blocks[k];
 			block.peak2 = 0;
 			for ( unsigned j = block.first; j < block.last; ++j )
-				integrate( data->curves[j], load, bulk, block );
+				integrate( data->curves[j], load, bulk, block, pads );
 		} );
 		if ( key ) {
 			bool idle = unchanged && !moved;
@@ -337,10 +374,19 @@ private:
 				for ( auto move : movingFilms )
 					idle &= !move;
 			restState.record( idle );
+			if ( sleeping() ) {
+				sleepLow = sleepHigh = nodes.front().point;
+				for ( unsigned i = 0; i < nodes.size(); ++i ) {
+					const float r = fitting->material[i].radius;
+					sleepLow = simd_min( sleepLow, nodes[i].point - r );
+					sleepHigh = simd_max( sleepHigh, nodes[i].point + r );
+				}
+			}
 			std::copy_n( key, 6, controls );
 		}
 		keyed = bool( key );
 		lastAir = air;
+		previousTouch = touch;
 		last = skull;
 		origin = pose.origin;
 	}
@@ -648,6 +694,57 @@ private:
 	// A span attached at both ends cannot follow just one end. Solve the
 	// linearized segment length constraints as a tridiagonal system. The
 	// two endpoint inverse masses are zero, so neither pivot can creep.
+	// A mobile object exchanges motion with each strand link where it
+	// actually touches. The material fraction determines both endpoint
+	// loads. A pinned end has zero inverse mass and cannot be dragged.
+	bool comb( const Curve& c, Work* s, const fibre::Sweep& sweep, V3 low, V3 high, float friction ) const {
+		constexpr float maxRadius = .05f;
+		if ( !sweep.overlaps( low - maxRadius, high + maxRadius ) )
+			return false;
+		const auto* mat = fitting->material.data() + c.first;
+		const unsigned end = c.count - c.tip;
+		bool loaded = false;
+		for ( unsigned k = 0; k < sweep.count; ++k ) {
+			const auto& tool = sweep.links[k];
+			if ( !tool.overlaps( low - maxRadius, high + maxRadius ) )
+				continue;
+			for ( unsigned j = c.pin; j < end + unsigned( c.tip != 0 ); ++j ) {
+				auto& a = s[j - 1];
+				auto& b = s[j];
+				const float radius = std::max( mat[j].radius, mat[j - 1].radius );
+				const auto lo =
+					simd_min( simd_min( a.before, b.before ), simd_min( a.wanted, b.wanted ) ) - radius;
+				const auto hi =
+					simd_max( simd_max( a.before, b.before ), simd_max( a.wanted, b.wanted ) ) + radius;
+				if ( !tool.overlaps( lo, hi ) )
+					continue;
+				fibre::Sweep::Contact hit;
+				if ( !tool.contact( a.before, b.before, a.wanted, b.wanted, radius, hit ) )
+					continue;
+				const auto u = hit.fraction;
+				const float va = ( 1.f - u ) * mat[j - 1].invMass, vb = u * mat[j].invMass;
+				const float mass = ( 1.f - u ) * va + u * vb;
+				if ( mass < 1.e-10f )
+					continue;
+				const auto slip =
+					hit.travel - ( 1.f - u ) * ( a.wanted - a.before ) - u * ( b.wanted - b.before );
+				const auto tangent = slip - hit.normal * simd_dot( slip, hit.normal );
+				const auto step = hit.normal * hit.depth + limit( tangent, friction * hit.depth );
+				const auto move = [&]( Work& w, float weight ) {
+					const auto d = limit( ( weight / mass ) * step, .38f );
+					w.wanted += d;
+					// Tangential work has already been applied at this point.
+					// Other surfaces keep independent friction in the velocity solve.
+				};
+				if ( va > 0.f )
+					move( a, va );
+				if ( vb > 0.f )
+					move( b, vb );
+				loaded = true;
+			}
+		}
+		return loaded;
+	}
 	void anchored( const Curve& c, Work* s ) const {
 		const auto* mat = fitting->material.data() + c.first;
 		const auto end = c.count - c.tip;
@@ -661,7 +758,8 @@ private:
 				} );
 	}
 	template <class Field>
-	void integrate( const Curve& c, const Loads& load, const Field& bulk, Block& block ) {
+	void integrate( const Curve& c, const Loads& load, const Field& bulk, Block& block,
+					const fibre::Sweep& pads ) {
 		const auto& response = film.base->data;
 		const auto end = c.count - c.tip;
 		const auto* p = data->samples.data() + c.first;
@@ -719,6 +817,9 @@ private:
 		}
 		const auto count = overlapping( lo, hi, block.candidates.data() );
 		const bool swept = contacts( c, block, count );
+		const bool touched =
+			pads.count &&
+			comb( c, s, pads, lo, hi, std::lerp( response.contactFriction, response.wetFriction, load.wet ) );
 		if ( c.tip ) {
 			// Limit a doubly attached predictor by the shortest adjacent
 			// span before the inextensibility linearization.
@@ -734,7 +835,10 @@ private:
 			const auto before = s[j].before - s[j - 1].before;
 			const float reach = mat[j].reach;
 			const auto aimed = rest + limit( target - parent - rest, fibreBendRatio * reach );
-			const auto edge = before + limit( aimed - before, ( swept ? .82f : .085f ) * reach );
+			const auto edge = before + limit( aimed - before, ( swept	  ? .82f
+																: touched ? .155f
+																		  : .085f ) *
+																  reach );
 			return simd_normalize( edge );
 		};
 		// Inextensibility can move the original contact to a new part

@@ -114,17 +114,8 @@ M4 bone(constant Pose &s, int part, float3 p){
         M4 neck=interpolate(s.bones[1],s.bones[15],smoothstep(141.f,146.5f,z));
         return interpolate(neck,s.bones[2],smoothstep(146.5f,149.f,z));
     }
-    if(part==3){
-        M4 lower=interpolate(s.bones[0],s.bones[16],smoothstep(91.f,109.f,z));
-        M4 upper=interpolate(s.bones[17],s.bones[1],smoothstep(120.f,133.f,z));
-        M4 body=interpolate(lower,upper,smoothstep(107.f,121.f,z));
-        float cap=.86f*smoothstep(5.f,14.f,abs(p.y))*smoothstep(123.f,137.f,z);
-        body=interpolate(body,shoulder(s,p.y<0.f?-1.f:1.f),cap);
-        float throat=.43f*smoothstep(138.f,146.f,z)*(1.f-smoothstep(7.4f,11.2f,length(p.xy-float2(3.6f,-1.6f))));
-        return interpolate(body,s.bones[15],throat);
-    }
+    if(part==3)return AxialSurface::frame(s.bones,p);
     if(part==7)return s.bones[0];
-    if(part==8)return s.bones[8];
     if(part==5||part==6){
         int i=part==5?9:12;
         // The top of the thigh shares the pelvic attachment. Letting it
@@ -147,13 +138,8 @@ M4 bone(constant Pose &s, int part, float3 p){
 float3 tissue(constant Pose& pose,int part,float3 p,float3 n) {
     int k=p.y>0.f?1:0;
     // The motor owns the time response. Excursions in cm are art controls.
-    if(part==3) {
-        float2 effort=pose.muscle[26].zw+pose.muscle[27].xy+pose.muscle[27].zw;
-        float gain=mix(effort.x,effort.y,smoothstep(-3.f,3.f,p.y));
-        float chest=smoothstep(94.f,112.f,p.z)*(1.f-smoothstep(123.f,137.f,p.z));
-        // Split textile normals must not pull stitched corners apart.
-        p.xy+=chest*unit(float3(p.x*1.42f,p.y,.1f)).xy*(.25f*gain+.16f*pose.frame.z);
-    } else if(part==5||part==6){
+    if(part==3)return AxialSurface::local(p,pose.muscle,pose.frame.z);
+    if(part==5||part==6){
         float thigh=smoothstep(49.f,62.f,p.z)*(1.f-smoothstep(71.f,86.f,p.z));
         p.xy+=n.xy*.33f*pose.muscle[2][k]*thigh;
     }
@@ -228,8 +214,10 @@ float4 deform(constant Pose& pose,Vertex v,const device packed_short3* take,
         return pose.model*dressed;
     }
     float3 local=p+delta;
-    M4 m=pose.model*((part==4&&!cervical&&v.p.w!=5.f)?pose.bones[2]:bone(pose,part,local));
-    float3 bindNormal=v.n.xyz;
+	M4 m = pose.model * ( part == 8									   ? neck.carried
+						  : ( part == 4 && !cervical && v.p.w != 5.f ) ? pose.bones[2]
+																	   : bone( pose, part, local ) );
+	float3 bindNormal=v.n.xyz;
     if(part==4 && (v.p.w==7.f||v.p.w==8.f) && v.uv.z==-2.f){
         int side=int(p.y>0.f);
         local=pendantPoint(local,neck.collar.swing[side],side?1.f:-1.f,bindNormal);
@@ -576,10 +564,19 @@ inline PipeFrame pipeTurn(PipeFrame rest,float3 ab,float3 ac,
 inline float3 pipePlace(PipeFrame f,float3 local){
     return f.x*local.x+f.y*local.y+f.z*local.z;
 }
+// Both times read only the real backing. No thread ever reads
+// the result of a neighbouring invocation in this dispatch.
+inline float3 spanPull(StitchBridge span,float3 root,float3 end,float3 a,float3 b,float3 c){
+    float3 u=b-a,v=c-a,n=unit(cross(u,v));
+    float3 seat=a+span.s*u+span.t*v+span.heightCm*n;
+    return root+n*clamp(dot(n,seat-(root+(end-root)/3.f)),0.f,span.travelCm);
+}
 kernel void sewTrim(uint i[[thread_position_in_grid]],const device Vertex* mesh[[buffer(0)]],
                     device SubmittedSite* solved[[buffer(2)]],
                     const device StitchTie* ties[[buffer(3)]],
-                    const device uint* copies[[buffer(4)]]){
+                    const device uint* copies[[buffer(4)]],
+                    const device StitchBridge* bridges[[buffer(5)]],
+                    const device ushort* bridgeIndex[[buffer(6)]]){
     const StitchTie tie=ties[i];
     const device uint* span=copies+tie.first;
     const device SubmittedSite& a=solved[tie.a];
@@ -590,8 +587,23 @@ kernel void sewTrim(uint i[[thread_position_in_grid]],const device Vertex* mesh[
         const PipeFrame rest=pipeFrame(pa,pb,pc);
         const PipeFrame now=pipeTurn(rest,pb-pa,pc-pa,a.world.xyz,b.world.xyz,c.world.xyz);
         const PipeFrame old=pipeTurn(rest,pb-pa,pc-pa,a.prior.xyz,b.prior.xyz,c.prior.xyz);
-        const float3 target=trimTarget(tie,a.world.xyz,b.world.xyz,c.world.xyz);
-        const float3 last=trimTarget(tie,a.prior.xyz,b.prior.xyz,c.prior.xyz);
+        float3 target=trimTarget(tie,a.world.xyz,b.world.xyz,c.world.xyz);
+        float3 last=trimTarget(tie,a.prior.xyz,b.prior.xyz,c.prior.xyz);
+        const uint key=bridgeIndex[i];
+        if(key){
+            const StitchBridge link=bridges[key-1];
+            const StitchTie peer=ties[link.other];
+            const device SubmittedSite& d=solved[peer.a];
+            const device SubmittedSite& e=solved[peer.b];
+            const device SubmittedSite& f=solved[peer.c];
+            const device SubmittedSite& x=solved[link.a];
+            const device SubmittedSite& y=solved[link.b];
+            const device SubmittedSite& z=solved[link.c];
+            target=spanPull(link,target,trimTarget(peer,d.world.xyz,e.world.xyz,f.world.xyz),
+                            x.world.xyz,y.world.xyz,z.world.xyz);
+            last=spanPull(link,last,trimTarget(peer,d.prior.xyz,e.prior.xyz,f.prior.xyz),
+                          x.prior.xyz,y.prior.xyz,z.prior.xyz);
+        }
         float3 root=0.f;
         for(uint k=0;k<4;++k)root+=mesh[span[k]].p.xyz;
         for(uint k=0;k<tie.count;++k){
@@ -3018,11 +3030,11 @@ inline Fibre ribbonEdge(uint id,const device FibreKnot *knots,
     M4 head=v.now.model*v.now.bones[2];
     M4 past=v.prev.model*v.prev.bones[2];
     FibreSite rest={k.p.xyz,float3(k.tangent[0],k.tangent[1],k.tangent[2])};
-    FibreSite current=poseFibre(ribbonMode,bank,arc,brow,nellContactShape(),rest,attachment,
-                                currentGuide,looseNow,crownNow);
-    FibreSite prior=poseFibre(ribbonMode,bank,arc,brow,nellContactShape(),rest,attachment,
-                              priorGuide,loosePast,crownPast);
-    float4 p=head*float4(current.p,1);
+	FibreSite current = poseFibre( ribbonMode, bank, arc, brow, nellContactShape(), rest, attachment,
+								   currentGuide, looseNow, crownNow, k.p.w );
+	FibreSite prior = poseFibre( ribbonMode, bank, arc, brow, nellContactShape(), rest, attachment, priorGuide,
+								 loosePast, crownPast, k.p.w );
+	float4 p=head*float4(current.p,1);
     float4 before=past*float4(prior.p,1);
     float3 tangent=unit((head*float4(current.tangent,0)).xyz);
     float3 view=v.now.eyes.xyz-p.xyz;
@@ -3257,6 +3269,48 @@ kernel void readFibre(uint id[[thread_position_in_grid]],const device FibreRay* 
     FibreScatter f=fibreScatter(r.axis,r.dye.xyz,r.view.xyz);
     value[id]=float4(fibreLight(f,r.light.xyz)*r.light.w,f.sigma);
 }
+// Both fields contain physical diameter times shaft length per cubic
+// centimetre. They sample the same moving population. Cross-fade the
+// two resolutions rather than adding their mass at the crown boundary.
+inline float shaftDensity(texture3d<float> crown,texture3d<float> lengths,float3 q) {
+    constexpr sampler grid(filter::linear,address::clamp_to_zero);
+    float3 xyz=(q-float3(0.f,0.f,CrownBaseCm+.5f*CrownCm))/float(CrownCm);
+    float edge=max(max(abs(xyz.x),abs(xyz.y)),abs(xyz.z));
+    float blend=smoothstep(.375f,.5f,edge);
+    float r=0.f;
+    if(blend<1.f)r=crown.sample(grid,.5f+xyz,level(0.f)).r;
+    if(blend>0.f){
+        float3 outer=(q-float3(0.f,0.f,LengthsBaseCm+.5f*LengthsCm))/float(LengthsCm);
+        r=mix(r,lengths.sample(grid,.5f+outer,level(0.f)).r,blend);
+    }
+    return max(0.f,r);
+}
+// A ribbon pixel carries the first depth moment. Integrate the viewing
+// column from its mean toward the observer. Each intervening layer
+// replaces only the fraction of the preceding light it actually covers.
+inline float3 shaftFront(texture3d<float> crown,texture3d<float> lengths,
+                         float3 p,float3 toward,float density) {
+    float advance=0.f;
+    for(int j=0;j<10;j++){
+        float along=float(j)+.5f;
+        float tau=.65f*shaftDensity(crown,lengths,p+toward*along);
+        advance=mix(along,advance,exp(-tau));
+    }
+    return p+toward*(advance*(1.f-exp(-max(0.f,density))));
+}
+// A short near interval resolves small partings. Coarser samples
+// cover the farther bank. The direct lobe loses energy to scattering,
+// only a broad pigmented response returns from the blocked direction.
+inline float shaftAccess(texture3d<float> crown,texture3d<float> lengths,
+                         float3 p,float3 dir,float inclination) {
+    float depth=0.f;
+    for(int j=0;j<6;j++)
+        depth+=.5f*shaftDensity(crown,lengths,p+dir*(.25f+.5f*j));
+    for(int j=0;j<5;j++)
+        depth+=1.5f*shaftDensity(crown,lengths,p+dir*(3.75f+1.5f*j));
+    float transverse=sqrt(saturate(1.f-inclination*inclination));
+    return exp(-depth*(.5f*transverse+.25f));
+}
 // Fetch this pixel's accumulated fibres inside the same render pass.
 // Approximate crossing locks with a wider lobe as the mean tangent shortens.
 fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buffer(1)]],
@@ -3266,7 +3320,8 @@ fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buf
         depth2d<float> nearMoon[[texture(4)]],depth2d<float> nearWindow[[texture(5)]],texture3d<half> indirect[[texture(6)]],
         const device uint* transfer[[buffer(14)]],texture3d<float> heavens[[texture(42)]],
         texture2d<ushort> gasMap[[texture(9)]],depth2d<float> stroke[[texture(10)]],
-        texture2d<half> districtCover[[texture(11)]]) {
+        texture2d<half> districtCover[[texture(11)]],
+        texture3d<float> topField[[texture(43)]],texture3d<float> lengthField[[texture(44)]]) {
     float w=l.pigment.w;
     if(w<1.e-6f)return half4(0);
     float3 dye=float3(l.pigment.xyz)/w;
@@ -3283,6 +3338,11 @@ fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buf
     float3 p=world.xyz/world.w,V=unit(v.now.eyes.xyz-p);
     FibreScatter fibre=fibreScatter(axis,dye,V);
     float3 base=fibre.base;
+    float4x4 head=v.now.model*v.now.bones[2];
+    float3x3 local=transpose(float3x3(head[0].xyz,head[1].xyz,head[2].xyz));
+    float3 seed=local*(p-head[3].xyz);
+    const bool shafts=fibre.lash<1.f;
+    if(shafts)seed=shaftFront(topField,lengthField,seed,local*V,float(l.mask.x));
     float sky=1.f-smoothstep(30.f,370.f,-p.z);
     const auto broad=daylight::sample(indirect,heavens,transfer,p,float3(0));
     float3 light=base*(float3(.19,.17,.18)+sky*mix(float3(.19,.30,.5),float3(1.42,1.78,2.31),v.climate.x))*daylight::skyReturn(broad,v);
@@ -3295,6 +3355,10 @@ fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buf
     float lunar=moonLight(p,float3(0.f),v,maps,moonMap,nearMoon);
     auto pulse=storm::sampleLight(p,float3(0.f),v,maps,stroke,districtCover,broad.access);
     light+=base*pulse.skylight;
+    if(shafts){
+        float up=shaftAccess(topField,lengthField,seed,local[2],fibre.T.z);
+        light*=mix(.56f+.44f*up,1.f,fibre.lash);
+    }
     for(int i=0;i<(v.bolt.w>0.f?5:4);i++){
         float3 delta=i==4?v.bolt.xyz:(i==3?v.windowSource.xyz-p:(i==2?v.moonDirection.xyz:v.light[i].xyz-p));
         float3 L=unit(delta);
@@ -3306,7 +3370,15 @@ fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buf
                 maps.hair[i]*v.light[i].w*(240000.f/(32000.f+dot(delta,delta)))*
                 mix(.48f*access,sun[i],maps.weights[i]);
         }
-        light+=intensity*fibreLight(fibre,L);
+        if(any(intensity>0.f)){
+            float3 scatter=fibreLight(fibre,L);
+            if(shafts){
+                float open=shaftAccess(topField,lengthField,seed,local*L,dot(L,fibre.T));
+                float3 broadReturn=fibre.base*fibre.dyeRoot;
+                scatter=mix(broadReturn,scatter,mix(open,1.f,fibre.lash));
+            }
+            light+=intensity*scatter;
+        }
     }
     return half4(half3(mist(light,p,v)*w),half(w));
 }

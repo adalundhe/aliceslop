@@ -2,6 +2,10 @@
 // own planes and stairs. WeatherTest and ExchangeTest link City.cpp.
 #include "City.hpp"
 
+orra::weather::Climate orra::City::climate( V3, bool ) const {
+	return {};
+}
+
 orra::weather::Exposure orra::City::exposure( V3 ) const {
 	return {};
 }

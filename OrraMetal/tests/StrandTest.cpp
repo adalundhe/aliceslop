@@ -1,4 +1,5 @@
 #include "StrandMotion.hpp"
+#include "AnchorControls.hpp"
 #include "TempleMotion.hpp"
 #include "Drape.hpp"
 #include "Crown.hpp"
@@ -752,6 +753,22 @@ void playable( std::shared_ptr<const StrandStudy> data ) {
 }
 } // namespace
 int main() {
+	// Reflect two consecutive offsets on the same axis. This used to
+	// leave the exact same stamp even when both samples moved.
+	for ( unsigned axis = 0; axis != 3; ++axis ) {
+		StrandFrame pair[] = { StrandFrame::identity(), StrandFrame::identity() };
+		pair[0].offset[axis] = .38f;
+		pair[1].offset[axis] = .25f;
+		const auto before = strandStamp( pair );
+		for ( auto& frame : pair )
+			frame.offset[axis] = -frame.offset[axis];
+		if ( strandStamp( pair ) == before )
+			throw std::logic_error( "Reversed strand history escaped detection" );
+	}
+	const auto probe = anchors::observe();
+	if ( probe.caught != 2 || probe.eligible != 2 || probe.clear != 2 || !probe.directSweep ||
+		 !probe.cutDigest || probe.followingCm <= 0 || probe.staleCm != 0 )
+		throw std::logic_error( "Missing live hand or post-cut motion" );
 	std::setvbuf( stdout, nullptr, _IONBF, 0 );
 	single();
 	linkContact();

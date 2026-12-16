@@ -18,7 +18,21 @@ struct Report {
 	std::vector<Rail> cords;
 	std::vector<Site> sites;
 	unsigned measured = 0;
-	float residual = 0, correction = 0;
+	float residual = 0, correction = 0, omitted[2]{};
+	// Independently measure the supported normal height at the
+	// first third using the two endpoints, before any thread pulls.
+	static V3 anchor( const tailoring::TrimTies& map, unsigned i, V3 center, const auto& at ) {
+		const auto key = map.bridgeIndex.at( i );
+		if ( !key )
+			return center;
+		const auto& b = map.bridges.at( key - 1 );
+		const auto& next = map.rows.at( b.other );
+		const V3 mate = tailoring::TrimTies::target( next, at );
+		const V3 u = at( b.b ) - at( b.a ), v = at( b.c ) - at( b.a );
+		const V3 n = simd_normalize( simd_cross( u, v ) );
+		const float actual = simd_dot( ( 2.f * center + mate ) / 3.f - at( b.a ), n );
+		return center + n * std::clamp( b.heightCm - actual, 0.f, b.travelCm );
+	}
 	void prepare( const Mesh& mesh, const tailoring::TrimTies& ties, const auto& pin, size_t count ) {
 		points.assign( count, UINT32_MAX );
 		auto rest = [&]( unsigned id ) -> V3 { return mesh.vertices.at( id ).p.xyz; };
@@ -37,7 +51,10 @@ struct Report {
 					sites.push_back( { { simd_dot( d, x ), simd_dot( d, y ), simd_dot( d, z ) } } );
 				}
 			}
-		if ( cords.size() != 698 || sites.size() < 698 * 5 )
+		// Both 349-station welts, the raised silk pattern, and the
+		// supported wool sections. A fringe is attached just at its root.
+		constexpr size_t round = 5467 - 57 + 2258;
+		if ( cords.size() != round || sites.size() < round * 4 + 698 )
 			throw std::invalid_argument( "Missing sewn pipe" );
 	}
 
@@ -64,10 +81,17 @@ struct Report {
 				auto& rail = cords.at( k++ );
 				auto run = [&]( bool past, std::span<const V4> field ) {
 					auto frame = [&]( bool loaded ) {
-						return basis( row, rail, [&]( unsigned id ) -> V3 {
+						auto at = [&]( unsigned id ) -> V3 {
 							const auto& q = loaded ? held[pin.at( id )] : erased[id];
 							return past ? q.prior.xyz : q.pos.xyz;
-						} );
+						};
+						auto f = basis( row, rail, at );
+						const auto id = unsigned( &row - study.ties.rows.data() );
+						const V3 root = anchor( study.ties, id, f.root, at );
+						if ( loaded )
+							omitted[past] = std::max( omitted[past], simd_distance( f.root, root ) );
+						f.root = root;
+						return f;
 					};
 					const auto with = frame( true ), without = frame( false );
 					for ( unsigned j = 0; j < row.count; ++j ) {
@@ -91,6 +115,9 @@ struct Report {
 	void finish( unsigned frames ) const {
 		std::printf( "Pipe %u sites and histories, placement %.6f cm, correction %.5f cm\n", measured, residual,
 					 correction );
+		std::printf( "Arch omission %.6f and %.6f cm\n", omitted[0], omitted[1] );
+		if ( omitted[0] < .001f || omitted[1] < .001f )
+			throw std::runtime_error( "Inert span support" );
 		if ( measured != 2 * frames * sites.size() || residual > .0002f || correction < .001f )
 			throw std::runtime_error( "Missing piping rotation or pose" );
 	}

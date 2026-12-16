@@ -153,6 +153,7 @@ void encounter( const City& city ) {
 		Receiver r{};
 		for ( auto& m : r.frame )
 			m = matrix_identity_float4x4;
+		r.carried = matrix_identity_float4x4;
 		r.action.guard = side;
 		if ( side != 3u ) {
 			r.gloves.body.put( applause::Receipt::Edging, V3{ 18, 0, 174 }, 3.5f, anatomy::Carried );

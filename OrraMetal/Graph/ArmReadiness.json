@@ -1,0 +1,275 @@
+{
+  "name": "ArmReadiness",
+  "version": 1,
+  "domain": "animation",
+  "about": "The visible approach biases each shoulder. Physical compression can claim full support independently of attention. A voluntary movement supplies its own rise exactly once.",
+  "inputs": {
+    "attention": "float",
+    "anticipation": "float",
+    "overhead": "float",
+    "facing": "float",
+    "commitment": "float",
+    "recoil": "float",
+    "compression": "float",
+    "passive": "float",
+    "assigned": "float"
+  },
+  "nodes": [
+    {
+      "id": "side",
+      "op": "mul",
+      "args": [
+        "facing",
+        0.17
+      ],
+      "xy": [
+        260,
+        45
+      ],
+      "note": "Allow the nearer elbow to open, retaining the opposite arm for balance."
+    },
+    {
+      "id": "alert",
+      "op": "add",
+      "args": [
+        0.37,
+        "side"
+      ],
+      "xy": [
+        490,
+        45
+      ]
+    },
+    {
+      "id": "threat",
+      "op": "max",
+      "args": [
+        "anticipation",
+        "overhead"
+      ],
+      "xy": [
+        260,
+        203
+      ]
+    },
+    {
+      "id": "available",
+      "op": "mul",
+      "args": [
+        "attention",
+        "alert"
+      ],
+      "xy": [
+        720,
+        45
+      ]
+    },
+    {
+      "id": "inclined",
+      "op": "mul",
+      "args": [
+        "threat",
+        0.27
+      ],
+      "xy": [
+        490,
+        202
+      ]
+    },
+    {
+      "id": "near",
+      "op": "add",
+      "args": [
+        "available",
+        "inclined"
+      ],
+      "xy": [
+        950,
+        45
+      ]
+    },
+    {
+      "id": "raised",
+      "op": "mul",
+      "args": [
+        "overhead",
+        0.16
+      ],
+      "xy": [
+        720,
+        200
+      ]
+    },
+    {
+      "id": "automatic",
+      "op": "add",
+      "args": [
+        "near",
+        "raised"
+      ],
+      "xy": [
+        1180,
+        45
+      ]
+    },
+    {
+      "id": "physical",
+      "op": "max",
+      "args": [
+        "recoil",
+        "compression"
+      ],
+      "xy": [
+        490,
+        358
+      ],
+      "note": "Immediate support and compression can outlast sight."
+    },
+    {
+      "id": "full",
+      "op": "smoothstep",
+      "args": [
+        0,
+        0.45,
+        "physical"
+      ],
+      "xy": [
+        950,
+        359
+      ]
+    },
+    {
+      "id": "ready",
+      "op": "clamp",
+      "args": [
+        "automatic",
+        0.14,
+        0.89
+      ],
+      "xy": [
+        1410,
+        45
+      ]
+    },
+    {
+      "id": "drive",
+      "op": "mix",
+      "args": [
+        "ready",
+        1,
+        "full"
+      ],
+      "xy": [
+        1640,
+        139
+      ]
+    },
+    {
+      "id": "shoulderShare",
+      "op": "mix",
+      "args": [
+        0.47,
+        1,
+        "drive"
+      ],
+      "xy": [
+        1870,
+        236
+      ]
+    },
+    {
+      "id": "coverArm",
+      "op": "mul",
+      "args": [
+        "drive",
+        "passive"
+      ],
+      "xy": [
+        1870,
+        70
+      ],
+      "note": "The automatic cover remains proportional even while a different task is active."
+    },
+    {
+      "id": "coverShoulder",
+      "op": "mul",
+      "args": [
+        "shoulderShare",
+        "passive"
+      ],
+      "xy": [
+        2100,
+        236
+      ]
+    },
+    {
+      "id": "armDrive",
+      "op": "max",
+      "args": [
+        "coverArm",
+        "commitment"
+      ],
+      "xy": [
+        2330,
+        70
+      ],
+      "note": "Take the stronger task. Do not accelerate the rise by multiplying it by its own gain."
+    },
+    {
+      "id": "shoulderDrive",
+      "op": "max",
+      "args": [
+        "coverShoulder",
+        "commitment"
+      ],
+      "xy": [
+        2330,
+        236
+      ]
+    },
+    {
+      "id": "residual",
+      "op": "sub",
+      "args": [
+        1,
+        "assigned"
+      ],
+      "xy": [
+        2100,
+        460
+      ],
+      "note": "A geometric task already carries this share of the arm. Keep both shoulders mobile."
+    },
+    {
+      "id": "unclaimed",
+      "op": "mix",
+      "args": [
+        "residual",
+        1,
+        "full"
+      ],
+      "xy": [
+        2330,
+        460
+      ],
+      "note": "A physical response can recruit the arm through the carried task."
+    },
+    {
+      "id": "availableArm",
+      "op": "mul",
+      "args": [
+        "armDrive",
+        "unclaimed"
+      ],
+      "xy": [
+        2560,
+        140
+      ]
+    }
+  ],
+  "outputs": {
+    "amplitude": "drive",
+    "arm": "availableArm",
+    "shoulder": "shoulderDrive"
+  }
+}

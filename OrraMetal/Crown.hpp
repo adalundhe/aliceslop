@@ -104,17 +104,34 @@ template <class Profile> class GuideLight {
 	static constexpr V3 low{ -.5f * CrownCm, -.5f * CrownCm, CrownBaseCm };
 	struct Sample {
 		V3 p{};
-		float arc = 0, area = 0;
+		float arc = 0, area = 0, radiusCm = 0;
 		unsigned bank = 0;
 		bool brow = false;
 		unsigned station = 0;
 	};
 	std::vector<Sample> movable, supported, carried;
 	unsigned requiredFrames = 0;
-	std::vector<float> base, field;
-	std::vector<_Float16> half;
-	static void deposit( std::vector<float>& out, V3 world, float area ) {
-		const V3 p = ( world - low ) / pitch - .5f;
+	// Paired grids share one evaluation of each moving optical sample.
+	// The crown resolves the part and hairline. The wider grid carries
+	// the long locks as they fan away from the back during a turn.
+	static constexpr float widePitch = float( LengthsCm ) / side;
+	static constexpr float ratio = pitch / widePitch;
+	static constexpr V3 wideLow{ -.5f * LengthsCm, -.5f * LengthsCm, LengthsBaseCm };
+	struct Field {
+		std::vector<float> crown, lengths;
+		void copyFrom( const Field& other ) {
+			std::copy( other.crown.begin(), other.crown.end(), crown.begin() );
+			std::copy( other.lengths.begin(), other.lengths.end(), lengths.begin() );
+		}
+	};
+	Field base, field;
+	std::vector<_Float16> half, outer;
+	static void deposit( Field& out, V3 world, float area ) {
+		depositGrid( out.crown, ( world - low ) / pitch - .5f, area );
+		if ( !out.lengths.empty() )
+			depositGrid( out.lengths, ( world - wideLow ) / widePitch - .5f, area * ( ratio * ratio * ratio ) );
+	}
+	static void depositGrid( std::vector<float>& out, V3 p, float area ) {
 		if ( simd_reduce_min( p ) <= -1 || simd_reduce_max( p ) >= side )
 			return;
 		const V3 cell{ std::floor( p.x ), std::floor( p.y ), std::floor( p.z ) }, f = p - cell;
@@ -132,12 +149,17 @@ template <class Profile> class GuideLight {
 public:
 	template <class Knots>
 	void prepare( const Knots& knots, std::span<const Range> ranges, std::vector<float> fixed,
-				  std::span<const uint32_t> links = {} ) {
+				  std::span<const uint32_t> links = {}, std::vector<float> lengths = {} ) {
 		if ( fixed.size() != side * side * side || ranges.empty() )
 			throw std::runtime_error( "Nell missing mobile crown bindings" );
-		base = std::move( fixed );
-		field.resize( base.size() );
-		half.resize( base.size() );
+		if ( !lengths.empty() && lengths.size() != fixed.size() )
+			throw std::invalid_argument( "Incomplete outer hair field" );
+		base.crown = std::move( fixed );
+		base.lengths = std::move( lengths );
+		field.crown.resize( base.crown.size() );
+		field.lengths.resize( base.lengths.size() );
+		half.resize( base.crown.size() );
+		outer.clear();
 		movable.clear();
 		supported.clear();
 		carried.clear();
@@ -194,6 +216,7 @@ public:
 				auto& m = list[entry->second];
 				m.p += area * p;
 				m.arc += area * u;
+				m.radiusCm += area * ( a.w + f * ( b.w - a.w ) );
 				m.area += area;
 				m.bank = bank;
 				m.brow = fibreVariant( word );
@@ -228,14 +251,17 @@ public:
 		for ( auto& m : carried ) {
 			m.p /= m.area;
 			m.arc /= m.area;
+			m.radiusCm /= m.area;
 		}
 		for ( auto& m : movable ) {
 			m.p /= m.area;
 			m.arc /= m.area;
+			m.radiusCm /= m.area;
 		}
 		for ( auto& m : supported ) {
 			m.p /= m.area;
 			m.arc /= m.area;
+			m.radiusCm /= m.area;
 			deposit( base, m.p, m.area );
 		}
 	}
@@ -243,10 +269,10 @@ public:
 	std::span<const _Float16> sample( const TempleState& pose, std::span<const StrandFrame> frames = {} ) {
 		if ( frames.size() < requiredFrames )
 			throw std::logic_error( "Missing optical strand pose" );
-		std::copy( base.begin(), base.end(), field.begin() );
+		field.copyFrom( base );
 		auto move = [&]( const Sample& m, unsigned mode ) {
 			return poseFibre( mode, m.bank, m.arc, m.brow, Profile::surface(), FibreSite{ m.p, {} }, m.station,
-							  frames.data(), pose, pose.support )
+							  frames.data(), pose, pose.support, m.radiusCm )
 				.p;
 		};
 		for ( const auto& m : movable )
@@ -264,8 +290,15 @@ public:
 				deposit( field, m.p, -m.area );
 				deposit( field, p, m.area );
 			}
-		std::copy( field.begin(), field.end(), half.begin() );
+		std::copy( field.crown.begin(), field.crown.end(), half.begin() );
+		outer.resize( field.lengths.size() );
+		std::copy( field.lengths.begin(), field.lengths.end(), outer.begin() );
 		return half;
+	}
+	std::span<const _Float16> lengths() const {
+		if ( outer.empty() )
+			throw std::logic_error( "Unprepared outer hair field" );
+		return outer;
 	}
 };
 using TempleRange = GuideRange<NellGroom::Side>;

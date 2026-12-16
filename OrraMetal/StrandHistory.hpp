@@ -1,5 +1,5 @@
 #pragma once
-#include "StrandFrame.h"
+#include "StrandDigest.hpp"
 #include <bit>
 #include <span>
 #include <stdexcept>
@@ -36,8 +36,8 @@ inline uint64_t strandStamp( std::span<const StrandFrame> sample ) {
 		throw std::logic_error( "Missing strand history" );
 	simd_uint4 hash = { 0x811c9dc5u, 0x9e3779b9u, 0x85ebca6bu, 0xc2b2ae35u };
 	for ( const auto& s : sample ) {
-		hash = ( hash ^ std::bit_cast<simd_uint4>( s.swing ) ) * 16777619u;
-		hash = ( hash ^ std::bit_cast<simd_uint4>( s.offset ) ) * 16777619u;
+		strandDigestStep( hash, s.swing );
+		strandDigestStep( hash, s.offset );
 	}
 	return ( uint64_t( hash.x ^ std::rotl( unsigned( hash.y ), 7 ) ) << 32 ) |
 		   ( hash.z ^ std::rotl( unsigned( hash.w ), 13 ) );

@@ -1,4 +1,5 @@
 #include "Nell.hpp"
+#include "StockFit.hpp"
 #include "Combat/ReceivingSkin.hpp"
 #include "NellFacing.hpp"
 #include "NellFold.hpp"

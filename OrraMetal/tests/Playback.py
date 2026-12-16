@@ -169,7 +169,7 @@ def bind(data, source, replay, recorded):
     options = original["options"]
     if "--player-route" in options:
         player = options[options.index("--player-route") + 1]
-        marks = {"wharf":10, "staith":10, "towpath":9, "promenade":0, "analog":1, "turns":1, "phrasing":1, "return":2, "vault":3, "vault-free":3,
+        marks = {"wharf":10, "staith":10, "towpath":9, "promenade":0, "analog":1, "turns":1, "standing-pace":1, "crouch-pace":0, "phrasing":1, "return":2, "vault":3, "vault-free":3,
                  "hang":4, "pull-up":5, "climb":6, "descend":7, "lower":8,
                  "applause-none":2, "applause-j":2, "applause-k":2,
                  "applause-recall":2, "applause-rest":2, "applause-other":2, "applause-release":2}

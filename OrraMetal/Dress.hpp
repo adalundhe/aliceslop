@@ -2,7 +2,13 @@
 #include "Loom.hpp"
 #include "TrimTies.hpp"
 #include "LayerContact.hpp"
+#include "PressureCloth.hpp"
 #include "FoldContact.hpp"
+#include "FloorReach.hpp"
+#include "Physics/PanelWarp.hpp"
+#include "Physics/CourseTension.hpp"
+#include "Physics/SewnEdge.hpp"
+#include "CourseMap.hpp"
 #include <bit>
 #include <algorithm>
 #include "EyeStudy.hpp"
@@ -57,11 +63,22 @@ struct DressStudy {
 		int part;
 	};
 	Piece cut[Cuts]{};
+	physics::cloth::SewnEdge woolEdge, silkEdge;
+	std::array<V3, 2> sashBed{};
+	// Fitted triangle beneath the raised fastening. All split corners
+	// at each material position must obey the same local attachment.
+	std::array<V3, 3> sashSupport{};
 	weave::Panel panel;
 	weave::Layers layers;
+	std::shared_ptr<const StockFit> stock;
+	weave::ContactCut contact;
 	weave::Fold fold;
 	std::vector<DressPin> pins;
 	tailoring::TrimTies ties;
+	weave::FloorReach reach;
+	physics::cloth::PanelWarp<weave::FloorReach::lanes, 3> warp;
+	physics::cloth::CourseTension<weave::FloorReach::lanes> course;
+	tailoring::CourseMap cotton;
 	std::vector<int> track;
 	std::vector<SettingStudy::Take> sample;
 	std::array<size_t, Cuts> sites{};
@@ -71,9 +88,27 @@ struct DressStudy {
 	void validate( const Mesh& mesh ) const {
 		if ( pins.empty() || track.size() != panel.guide.size() || panel.guide.empty() || !stitches )
 			throw std::invalid_argument( "Missing dress constraints" );
+		if ( !stock )
+			throw std::invalid_argument( "Unbound stocking surface" );
+		if ( !warp.fitted() || !course.fitted() )
+			throw std::invalid_argument( "Missing fitted hanging spans" );
+		if ( !woolEdge.size() || !silkEdge.size() || !( simd_distance( sashBed[0], sashBed[1] ) > 0.f ) )
+			throw std::invalid_argument( "Missing fitted waist" );
+		for ( auto p : sashSupport )
+			if ( !( p.z > 100.5f && simd_distance( p, sashBed[1] ) < 1.56f &&
+					weave::LayerSite::from( pin( Pleat, p, 0 ) ).pressedCm( panel.guide ) == 0.f ) )
+				throw std::invalid_argument( "Unbound raised sash support" );
+		if ( cotton.empty() )
+			throw std::invalid_argument( "Missing cotton binding" );
 		layers.validate( panel.guide );
 		fold.validate( panel.guide );
 		ties.validate( mesh );
+		contact.validate( mesh, *this );
+		size_t below = 0;
+		for ( unsigned i = Skirt; i < Cuts; ++i )
+			below += sites[i];
+		if ( !below || reach.size() != below )
+			throw std::invalid_argument( "Missing floor profile" );
 		std::array<size_t, Cuts> bound{};
 		unsigned prev = 0;
 		bool first = true;

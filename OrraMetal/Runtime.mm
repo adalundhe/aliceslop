@@ -176,6 +176,24 @@ struct Engine {
 					c.intent.pressed, doing, r.position.x, r.position.y, r.position.z, hip, r.speed );
 			last = doing;
 		}
+		// Read the committed fixed tick. A review can compare a crest,
+		// start or brake without making it the input to a future sample.
+		static void posture( const Rig& r, const Controls::Command& c, uint64_t at ) {
+			auto pitch = []( V3 axis ) {
+				return std::atan2( axis.z, simd_length( axis.xy ) ) * ( 180.f / float( M_PI ) );
+			};
+			const auto hip = simd_mul( r.bones[0], V4{ 0, 0, 86, 1 } ).xyz;
+			const auto head = simd_mul( r.bones[2], V4{ 0, 0, 151.8f, 1 } ).xyz;
+			const float chest = pitch( r.bones[1].columns[0].xyz );
+			const float look = pitch( r.bones[2].columns[0].xyz );
+			if ( !std::isfinite( chest ) || !std::isfinite( look ) || !std::isfinite( head.z ) )
+				throw std::runtime_error( "Invalid posture sample" );
+			fprintf( stderr,
+					 "Posture %llu %.6f %.6f %d %u %.5f %.5f %.5f %.5f %.5f %.5f %.5f %.5f %.5f %d %d\n", at,
+					 c.forward, c.side, int( c.sprint ), unsigned( r.actions() ), r.position.x, r.position.y,
+					 r.speed, hip.z, head.z, head.x - hip.x, chest, look, r.phase, int( c.dash ),
+					 int( r.dashing() ) );
+		}
 		void finish( const Rig& r ) const {
 			fprintf( stderr,
 					 "Player route requests %03x committed %03x hip %.1f..%.1f cm speed %.1f cm/s end %.2f "
@@ -292,7 +310,7 @@ struct Engine {
 	Buf guideFrames[3]{};
 	dispatch_semaphore_t guideReady[3]{};
 	unsigned guideSlot = 0;
-	Tex crowns[3]{};
+	Tex crowns[3]{}, lengths[3]{};
 	dispatch_semaphore_t crownReady[3]{};
 	unsigned nextCrown = 0;
 	HandHistory handHistory{};
@@ -479,7 +497,7 @@ struct Engine {
 		[e setVertexBuffer:buffer offset:bytes atIndex:9];
 	}
 	void uploadCrown( const Groom& g ) {
-		crownField.prepare( g.knots, g.temples, g.crownDensity(), g.links );
+		crownField.prepare( g.knots, g.temples, g.crownDensity(), g.links, g.crownDensity( true ) );
 		fprintf( stderr, "Temple %zu paths, %zu mobile optical samples\n", g.temples.size(),
 				 crownField.samples() );
 		auto desc = [MTLTextureDescriptor new];
@@ -490,12 +508,17 @@ struct Engine {
 		desc.usage = MTLTextureUsageShaderRead;
 		for ( unsigned i = 0; i < 3; ++i ) {
 			crowns[i] = [gpu newTextureWithDescriptor:desc];
-			need( crowns[i], "Crown volume allocation failed" );
+			lengths[i] = [gpu newTextureWithDescriptor:desc];
+			need( crowns[i] && lengths[i], "Fibre volume allocation failed" );
+			lengths[i].label = @"Moving lengths, projected area per cubic centimetre";
 			crowns[i].label = @"Crown and live temple fibre area per cubic centimetre";
 			crownReady[i] = dispatch_semaphore_create( 1 );
 		}
 	}
-	Tex sampleCrown( Command cmd ) {
+	struct FibreFields {
+		Tex upper, outer;
+	};
+	FibreFields sampleCrown( Command cmd ) {
 		const unsigned slot = nextCrown++ % 3u;
 		const auto open = crownReady[slot];
 		if ( dispatch_semaphore_wait( open, dispatch_time( DISPATCH_TIME_NOW, 10 * NSEC_PER_SEC ) ) )
@@ -512,7 +535,13 @@ struct Engine {
 				   withBytes:voxels.data()
 				 bytesPerRow:row
 			   bytesPerImage:row * CrownSide];
-		return crown;
+		[lengths[slot] replaceRegion:MTLRegionMake3D( 0, 0, 0, CrownSide, CrownSide, CrownSide )
+						 mipmapLevel:0
+							   slice:0
+						   withBytes:crownField.lengths().data()
+						 bytesPerRow:row
+					   bytesPerImage:row * CrownSide];
+		return { crown, lengths[slot] };
 	}
 	Batch uploadMesh( Mesh& a, NSString* name ) {
 		uint32_t count = uint32_t( a.indices.size() );
@@ -1203,14 +1232,14 @@ struct Engine {
 		if ( !input.focus )
 			focusId = 0;
 		auto sight = perceive( rig, city, cast, procession, focusId );
-		if ( input.focus && !focusId && sight.interest > 0.f ) {
-			focusId = sight.target;
+		if ( input.focus && !focusId && sight.visualTarget() ) {
+			focusId = sight.visualTarget();
 			sight = perceive( rig, city, cast, procession, focusId );
 		}
 		// Reuse the actual visible point selected by perception. A rear
 		// impact cannot acquire a new camera target.
-		const bool attending = sight.target && sight.interest > 0 &&
-							   ( sight.fixed || sight.challenger || sight.warning > 0 || sight.loom > 0 );
+		const bool attending =
+			sight.visualTarget() && ( sight.fixed || sight.challenger || sight.warning > 0 || sight.loom > 0 );
 		if ( attending ) {
 			const player::ObservePair pair{ sight.markCm - rig.position,
 											{ cosf( rig.yaw ), sinf( rig.yaw ) },
@@ -1277,7 +1306,7 @@ struct Engine {
 											zoom, logCut, parryPulse, focus, actions ),
 							  poseStamp( rig.bones, rig.muscles, rig.skirt, rig.hair, rig.face, rig.neckline,
 										 rig.hands, rig.settings, clothStamp( rig.clothField() ), rig.temple,
-										 strandStamp( rig.strandFrames() ) ),
+										 strandStamp( rig.strandFrames() ), rig.carried ),
 							  procession.Snapshot(),
 							  parryPulse,
 							  focus,
@@ -1687,6 +1716,7 @@ struct Engine {
 		pose.stress = rig.face.stress;
 		cervical.now.face = rig.face;
 		cervical.now.collar = rig.neckline;
+		cervical.now.carried = rig.carried;
 		handHistory.previous = cut ? rig.hands : handHistory.now;
 		handHistory.now = rig.hands;
 		settingHistory.update( rig.settings, cut );
@@ -2132,7 +2162,8 @@ struct Engine {
 		[e setDepthStencilState:writeDepth];
 		[e setFragmentTexture:depthLight atIndex:0];
 		[e setFragmentTexture:moonDepth atIndex:29];
-		[e setFragmentTexture:sampleCrown( cmd ) atIndex:30];
+		const auto fields = sampleCrown( cmd );
+		[e setFragmentTexture:fields.upper atIndex:30];
 		[e setFragmentTexture:windowDepth atIndex:31];
 		[e setFragmentTexture:otherLight atIndex:32];
 		[e setFragmentTexture:nearMoon atIndex:33];
@@ -2229,6 +2260,8 @@ struct Engine {
 		[e setVertexBuffer:surface.solved offset:0 atIndex:2];
 		[e drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:10 instanceCount:lashCount];
 		[e setRenderPipelineState:fibreLight];
+		[e setFragmentTexture:fields.upper atIndex:43];
+		[e setFragmentTexture:fields.outer atIndex:44];
 		// Fibre light is fullscreen. Transparent chords clip against scene Z
 		// explicitly and may straddle the opaque plane.
 		[e setDepthStencilState:noDepth];
@@ -2684,7 +2717,7 @@ static void renderSequence( Engine& game, int count, int w, int h, const string&
 		receipt = Shot::take( game.receipt, w, h, count, game.ticks, rig.digest(),
 							  poseStamp( rig.bones, rig.muscles, rig.skirt, rig.hair, rig.face, rig.neckline,
 										 rig.hands, rig.settings, clothStamp( rig.clothField() ), rig.temple,
-										 strandStamp( rig.strandFrames() ) ),
+										 strandStamp( rig.strandFrames() ), rig.carried ),
 							  game.witnessStamp(), game.procession.Snapshot(), inputs );
 	}
 	game.resize( w, h, true );
@@ -2886,7 +2919,8 @@ struct Take {
 		return { replay.ticks,
 				 r.digest(),
 				 poseStamp( r.bones, r.muscles, r.skirt, r.hair, r.face, r.neckline, r.hands, r.settings,
-							clothStamp( r.clothField() ), r.temple, strandStamp( r.strandFrames() ) ),
+							clothStamp( r.clothField() ), r.temple, strandStamp( r.strandFrames() ),
+							r.carried ),
 				 replay.witnessStamp(),
 				 replay.procession.Snapshot(),
 				 replay.procession.Snapshot().isolated == 21 ? StartMark::Applause
@@ -2942,7 +2976,7 @@ struct Take {
 				else if ( poseStamp( scene.rig.bones, scene.rig.muscles, scene.rig.skirt, scene.rig.hair,
 									 scene.rig.face, scene.rig.neckline, scene.rig.hands, scene.rig.settings,
 									 clothStamp( scene.rig.clothField() ), scene.rig.temple,
-									 strandStamp( scene.rig.strandFrames() ) ) != in.pose )
+									 strandStamp( scene.rig.strandFrames() ), scene.rig.carried ) != in.pose )
 					fault = "projected pose";
 				else if ( scene.witnessStamp() != in.witness )
 					fault = "witness progress";
@@ -2960,8 +2994,8 @@ struct Take {
 			const auto last = std::min( size_t( picture + 1 ) * 2, inputs.size() ) - 1;
 			if ( poseStamp( pose.bones, pose.muscle, neck.skirt, replay.rig.hair, neck.face, neck.collar,
 							replay.handHistory.now, replay.settingHistory.now, clothStamp( replay.clothFrames ),
-							replay.temples.now,
-							strandStamp( replay.strandHistory.current() ) ) != inputs[last].pose )
+							replay.temples.now, strandStamp( replay.strandHistory.current() ),
+							neck.carried ) != inputs[last].pose )
 				throw std::runtime_error( "Replay pose diverged at tick " + std::to_string( replay.ticks - 1 ) +
 										  " (picture " + std::to_string( picture ) + ")" );
 			if ( !history.accepts( replay.view.viewport.z ) )
@@ -3335,6 +3369,10 @@ static void driveTest( Engine& game, Controls& controls, const TestRoute& route,
 															   : 0.f;
 			game.advanceCommand( command, heading );
 			game.report.observe( game.rig, command, tick );
+			if ( game.profile && game.exercise &&
+				 ( game.exercise->plan.test == PlayerRoute::Move::LowPace ||
+				   game.exercise->plan.test == PlayerRoute::Move::OpenPace ) )
+				game.report.posture( game.rig, command, tick );
 			if ( tick + 1 == route.durationTicks )
 				game.report.finish( game.rig );
 		} else

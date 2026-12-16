@@ -1,7 +1,10 @@
 #pragma once
+#include "AxialSurface.h"
 #include "ClothSurface.h"
 #include "Dress.hpp"
 #include "Rig.hpp"
+#include "ArmVolumes.hpp"
+#include "StockFit.hpp"
 #include "SimulationTime.hpp"
 
 namespace orra {
@@ -10,6 +13,7 @@ struct DressMotion {
 	weave::Loom fabric;
 	weave::LayerState layerState;
 	weave::FoldState foldState;
+	weave::ContactState contact;
 	std::vector<weave::Support> frame;
 	std::vector<V4> history;
 	static float ramp( float a, float b, float x ) {
@@ -57,16 +61,8 @@ struct DressMotion {
 		float z = p.z;
 		if ( part == 7 )
 			return b[0];
-		if ( part == 3 ) {
-			auto low = blend( b[0], b[16], ramp( 91, 109, z ) );
-			auto hi = blend( b[17], b[1], ramp( 120, 133, z ) );
-			auto chest = blend( low, hi, ramp( 107, 121, z ) );
-			float cap = .86f * ramp( 5, 14, std::abs( p.y ) ) * ramp( 123, 137, z );
-			chest = blend( chest, shoulder( r, p.y < 0 ? -1.f : 1.f ), cap );
-			float throat = .43f * ramp( 138, 146, z ) *
-						   ( 1.f - ramp( 7.4f, 11.2f, simd_length( p.xy - V2{ 3.6f, -1.6f } ) ) );
-			return blend( chest, b[15], throat );
-		}
+		if ( part == 3 )
+			return AxialSurface::frame( b, p );
 		if ( part == 5 || part == 6 ) {
 			int i = part == 5 ? 9 : 12;
 			return blend( blend( b[i + 2], b[i + 1], ramp( 8, 17, z ) ), blend( b[i], b[0], ramp( 69, 86, z ) ),
@@ -87,7 +83,8 @@ struct DressMotion {
 		study = std::move( pattern );
 		fabric.prepare( study->panel );
 		layerState.prepare( study->layers, fabric.mark.size() );
-		foldState.prepare( study->fold );
+		foldState.prepare( study->fold, study->contact.back );
+		contact.prepare( fabric.mark.size() );
 		frame.resize( fabric.mark.size() );
 		history.assign( frame.size(), V4{} );
 		step( r, tick, true );
@@ -102,7 +99,7 @@ struct DressMotion {
 			const auto p = guide.restCm;
 			const int part = guide.part;
 			M4 m = carrier( r, part, p );
-			V3 localNormal = guide.normal, bind = p;
+			V3 localNormal = guide.normal, bind = part == 3 ? AxialSurface::local( p, r.muscles, r.breath ) : p;
 			if ( part == 7 ) {
 				const auto surface = clothSurface( r.skirt, p );
 				bind = surface.cm;
@@ -125,7 +122,7 @@ struct DressMotion {
 		layerState.begin( fabric.mark );
 		fabric.solve( study->panel, frame, r.position, r.surface().local.windMps, SimulationTick, reset,
 					  r.clothWater() );
-		constexpr float floorCm = .85f;
+		const float floorCm = r.supportZ() - r.position.z + .85f;
 		auto q = simd_conjugate( yaw );
 		for ( size_t k = 0; k < frame.size(); ++k ) {
 			auto& m = fabric.mark[k];
@@ -134,9 +131,18 @@ struct DressMotion {
 				d.z = std::max( d.z, -std::max( .0f, frame[k].cm.z - floorCm ) );
 			history[k] = simd_make_float4( d, 0.f );
 		}
+		// This step already has the final wrist, finger, mount and
+		// knee poses. Project through the same panel chart as the
+		// draw. Preserve the layer and reverse-side limits afterwards.
+		if ( !study->stock )
+			throw std::logic_error( "Missing lower-body surface" );
+		const StockFit::Surface stock( *study->stock, r, history );
+		contact.project( *study, r.skirt, r.bones[0], frame, floorCm, history, fabric.mark,
+						 armvolume::sample( r ), stock );
 		layerState.project(
 			study->layers, study->panel.guide, [&]( V3 p ) { return clothSurface( r.skirt, p ); }, r.bones[0],
 			history );
+		contact.finish( layerState.changed );
 		foldState.project(
 			study->fold, study->panel.guide, [&]( V3 p ) { return clothSurface( r.skirt, p ); }, r.bones[0],
 			frame, floorCm, history, layerState.changed );
@@ -148,8 +154,11 @@ struct DressMotion {
 			point.z = .01f * ( frame[i].cm.z + history[i].z );
 			return point;
 		} );
-		for ( size_t i = 0; i < history.size(); ++i )
-			history[i].w = std::clamp( fabric.mark[i].strain, -.45f, .45f );
+		for ( size_t i = 0; i < history.size(); ++i ) {
+			auto& m = fabric.mark[i];
+			m.loaded = weave::Loom::pressed( study->panel.guide[i], m, frame[i].normal, contact.changed[i] );
+			history[i].w = std::clamp( m.strain, -.45f, .45f );
+		}
 	}
 	V3 offset( int part, int material, V3 p ) const {
 		if ( !study )
@@ -183,6 +192,7 @@ struct DressMotion {
 			v( m.priorCm );
 			add( m.strain );
 			add( m.tensionN );
+			add( m.loaded );
 		}
 	}
 };

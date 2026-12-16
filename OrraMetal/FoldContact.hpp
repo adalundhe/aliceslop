@@ -18,6 +18,7 @@ struct Fold {
 		float room, inverse;
 		uint32_t first;
 		uint16_t moving, total;
+		bool backed = false;
 	};
 	std::vector<Join> join;
 	std::vector<Stop> stops;
@@ -60,16 +61,56 @@ struct Fold {
 
 struct FoldState {
 	std::vector<LayerPlane> planes;
-	void prepare( const Fold& fold ) { planes.resize( fold.stops.size() ); }
+	// A directly backed fold moves the two cuts by the same increment.
+	// Resolve its registered partner once. Neither the shared hem join
+	// nor an independent ruffle transfers this correction.
+	struct Pair {
+		unsigned outer, inner;
+		V3 before;
+	};
+	std::vector<Pair> backing;
+	void prepare( const Fold& fold, std::span<const unsigned> back ) {
+		planes.resize( fold.stops.size() );
+		backing.clear();
+		std::vector<uint8_t> seen( back.size() );
+		for ( auto [a, b] : fold.join ) {
+			if ( a >= seen.size() || b >= seen.size() )
+				throw std::invalid_argument( "Missing hem registration" );
+			seen[a] = seen[b] = 2;
+		}
+		for ( auto& stop : fold.stops ) {
+			if ( !stop.backed )
+				continue;
+			for ( unsigned i = 0; i < stop.moving; ++i ) {
+				const unsigned outer = fold.taps[stop.first + i].id;
+				if ( outer >= back.size() || seen[outer] == 2 )
+					throw std::invalid_argument( "Invalid fold face" );
+				if ( seen[outer] )
+					continue;
+				const unsigned inner = back[outer];
+				if ( inner >= back.size() || inner == outer || back[inner] != outer || seen[inner] )
+					throw std::invalid_argument( "Missing fold backing" );
+				seen[outer] = 1;
+				seen[inner] = 2;
+				backing.push_back( { outer, inner, {} } );
+			}
+		}
+	}
 
 	void project( const Fold& fold, std::span<const Guide> guides, const auto& surface, const M4& carrier,
-				  std::span<const Support> frame, float floorCm, std::span<V4> field, std::span<uint8_t> changed ) {
+				  std::span<const Support> frame, float floorCm, std::span<V4> field,
+				  std::span<uint8_t> changed ) {
 		if ( planes.size() != fold.stops.size() || field.size() != guides.size() ||
 			 field.size() != changed.size() || frame.size() != field.size() )
 			throw std::logic_error( "Stale fold support" );
 		for ( auto [a, b] : fold.join ) {
 			field[b].xyz = field[a].xyz;
 			changed[b] = 1;
+		}
+		for ( auto& pair : backing ) {
+			if ( pair.outer >= field.size() || pair.inner >= field.size() )
+				throw std::logic_error( "Stale fold backing" );
+			pair.before = field[pair.outer].xyz;
 		}
 		// A long triangle stays straight between its displaced endpoints.
 		// Transform each corner first, then recover the barycentric site.
@@ -106,7 +147,7 @@ struct FoldState {
 				auto step = -gap * s.inverse * normal;
 				for ( unsigned j = 0; j < s.moving; ++j ) {
 					auto [id, w] = start[j];
-					auto q = limited( field[id].xyz + w * step, 100.f * guides[id].freeM );
+					auto q = correctLayer( guides[id], field[id].xyz, w * step );
 					q.z = std::max( q.z, -std::max( 0.f, frame[id].cm.z - floorCm ) );
 					field[id].xyz = q;
 					changed[id] = 1;
@@ -114,6 +155,18 @@ struct FoldState {
 			}
 			if ( !any )
 				break;
+		}
+		// Carry the net correction only, once after convergence. Keep
+		// the lining's own offset, its pins, floor and pressure limit.
+		for ( const auto& pair : backing ) {
+			const auto id = pair.inner;
+			const V3 delta = field[pair.outer].xyz - pair.before;
+			if ( guides[id].freeM <= 0.f || simd_length_squared( delta ) == 0.f )
+				continue;
+			auto q = correctLayer( guides[id], field[id].xyz, delta );
+			q.z = std::max( q.z, -std::max( 0.f, frame[id].cm.z - floorCm ) );
+			field[id].xyz = q;
+			changed[id] = 1;
 		}
 	}
 };

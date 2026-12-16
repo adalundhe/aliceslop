@@ -2,6 +2,7 @@
 // approaching mass, load that foot, then recover through the other one.
 // A contact may arrive later than the end of visual tracking.
 struct Transfer {
+	balance::Support preparation{ &resources::SupportStep::Nell };
 	Footprint feet[2]{}, begin{}, landing{}, returnTo{};
 	FVector velocity{};
 	uint32_t owner = 0, stroke = 0;
@@ -45,6 +46,10 @@ struct Transfer {
 		add( collect );
 		add( spent );
 		add( high );
+		if ( age ) {
+			add( preparation.state.amount );
+			add( preparation.state.seatCm );
+		}
 		add( chain );
 		add( catchTick );
 		if ( catchTick ) {
@@ -100,6 +105,27 @@ struct Transfer {
 			}
 		return true;
 	}
+	static constexpr double bowCm = 3.4;
+	// A secondary recovery inherits the distance left by the world
+	// transfer. Consider both ends of the tread for a turning heel.
+	void collectOther( Footprint end ) {
+		const auto& heel = feet[1 - side];
+		const auto delta = end.mark - heel.mark;
+		const auto turn = forward( end.yaw ) - forward( heel.yaw );
+		const double span =
+			std::max( ( delta + turn * boot::tread[0].x ).Size2D(),
+					  ( delta + turn * boot::tread[UE_ARRAY_COUNT( boot::tread ) - 1].x ).Size2D() );
+		if ( span <= .16 )
+			return;
+		side = 1 - side;
+		begin = heel;
+		returnTo = end;
+		returnTo.yaw = heel.yaw + std::remainder( end.yaw - heel.yaw, 2. * M_PI );
+		// Limit the outward bow to half the required travel. A full
+		// step still uses the original clearance, arc and transfer.
+		reach = std::min( 1., span / ( 2. * bowCm ) );
+		collect = 1;
+	}
 	// Rock on the curved tread before swinging. The lifting boot
 	// parts from the inside knee, then lowers through the toe pad.
 	void swing( const Footprint& from, const Footprint& to, float u, float arc, float span, float swingPitch,
@@ -108,7 +134,7 @@ struct Transfer {
 		auto& foot = feet[side];
 		auto previous = foot.mark;
 		foot.mark =
-			FMath::Lerp( from.mark, to.mark, u ) + forward( from.yaw + M_PI_2 ) * ( s * scale * arc * 3.4 );
+			FMath::Lerp( from.mark, to.mark, u ) + forward( from.yaw + M_PI_2 ) * ( s * scale * arc * bowCm );
 		foot.yaw = FMath::Lerp( from.yaw, to.yaw, u ) + s * arc * scale * degree * 5.2;
 		foot.pitch = FMath::Lerp( from.pitch, to.pitch, u ) + scale * degree * swingPitch;
 		foot.roll = FMath::Lerp( from.roll, to.roll, u ) + scale * degree * s * 3.1 * arc;
@@ -197,7 +223,8 @@ struct Transfer {
 				auto middle = landing;
 				middle.mark = ( begin.mark + landing.mark ) * .5 +
 							  forward( yaw + M_PI_2 ) * ( ( side ? 3.4 : -3.4 ) * scale );
-				if ( !scale || ( room( landing, city, world ) && room( middle, city, world ) ) ) {
+				if ( !scale || !action.trajectory().swingCm ||
+					 ( room( landing, city, world ) && room( middle, city, world ) ) ) {
 					reach = scale;
 					break;
 				}
@@ -206,13 +233,16 @@ struct Transfer {
 			width = seat = push = lower = backward = open = 0;
 		}
 		const auto v = combat::support( action );
-		swing( begin, landing, v.fraction, v.lift, 6.8f, v.pitch, reach );
+		const auto& style = action.trajectory();
+		const float swingScale = reach * std::min( 1.f, style.swingCm / 6.f );
+		swing( begin, landing, v.fraction, v.lift, std::max( 6.f, style.swingCm ), v.pitch, swingScale );
 		placement = v.fraction;
-		rise = reach * v.lift;
+		rise = swingScale * v.lift;
 		support = reach * v.weight;
-		unload = ( side ? 1.f : -1.f ) * reach * v.unload;
+		unload = ( side ? 1.f : -1.f ) * swingScale * v.unload;
 		tip = reach * v.tip;
-		feet[1 - side].pitch = Footprint::listening( 1 - side, origin, yaw ).pitch - degree * 9.7 * tip;
+		feet[1 - side].pitch =
+			Footprint::listening( 1 - side, origin, yaw ).pitch - degree * style.rockDeg * tip;
 	}
 	// The first physical outcome fixes this print's release time. A
 	// clipped sound, another caller or a later poll cannot change it.
@@ -233,11 +263,16 @@ struct Transfer {
 			return 0;
 		return high ? ( weight ? 77 : 27 ) : 18;
 	}
-	void step( const Perception& cue, const City& city, V3 world, double yaw, const anatomy::BalanceLoss& loss,
-			   bool available, const combat::Sequence& action, const impact::Events& contacts ) {
-		if ( spent && ( cue.warning < .011f || cue.target != owner ) )
+	void step( const Perception& cue, const attention::Notice& notice, const City& city, V3 world, double yaw,
+			   const anatomy::BalanceLoss& loss, bool available, const combat::Sequence& action,
+			   const impact::Events& contacts ) {
+		// A brief gap cannot replay a transfer already in flight. A
+		// settled print may start a fresh response on reacquisition.
+		const bool finishing = active() && notice.remembered == owner;
+		if ( spent && !finishing && ( notice.warning < .011f || notice.subject != owner ) )
 			spent = false;
-		const bool close = cue.warning > .048f && cue.breadth > .20f && cue.interest > 0.f && cue.contact == 0;
+		const bool close = notice.warning > .048f && cue.breadth > preparation.base->data.beginBreadth &&
+						   notice.interest > 0.f && cue.contact == 0;
 		const bool launch = action.phase == combat::Sequence::Phase::Play && action.age == 1;
 		// A held warning rearms only on loss of sight or a different
 		// owner. An unavailable step can start once space returns.
@@ -263,20 +298,23 @@ struct Transfer {
 		// The next incoming side can use the grounded foot immediately.
 		if ( collect && available ) {
 			const float u = glide( collect, 5, 31 ), a = 4.f * u * ( 1.f - u );
-			swing( begin, returnTo, u, a, 3.1f, -6.7f * a, 1. );
-			support = glide( collect, 0, 12 ) * ( 1.f - glide( collect, 27, 43 ) );
-			unload = ( side ? 1.f : -1.f ) * glide( collect, 0, 11 ) * ( 1.f - glide( collect, 18, 36 ) );
+			swing( begin, returnTo, u, a, 3.1f, -6.7f * a, reach );
+			// The supporting side accepts weight before the boot clears.
+			// Retain more of this transfer than the small unweighted arc.
+			const float load = std::sqrt( reach );
+			support = load * glide( collect, 0, 12 ) * ( 1.f - glide( collect, 27, 43 ) );
+			unload = ( side ? load : -load ) * glide( collect, 0, 11 ) * ( 1.f - glide( collect, 18, 36 ) );
 			lower = 2.4f * std::abs( unload );
 			if ( ++collect > 43 )
 				collect = 0;
 			return;
 		}
 		if ( ( !active() || chain ) && close && available && !spent ) {
-			owner = cue.target;
+			owner = notice.subject;
 			width = cue.breadth;
-			high = cue.overhead > .001f;
-			cross = std::abs( cue.crossing ) > .13f ? cue.crossing : cue.arrival == 0 ? -.48f : -cue.arrival;
-			side = cross < 0 ? 1 : 0;
+			high = notice.overhead > .001f;
+			cross = cue.crossing;
+			side = balance::freeFoot( cross, cue.arrival );
 			spent = true;
 			if ( !chain )
 				for ( int i = 0; i < 2; ++i )
@@ -284,19 +322,22 @@ struct Transfer {
 			chain = false;
 			begin = feet[side];
 			const float s = side ? 1.f : -1.f;
-			// A compact arrival sends the free boot far back. A broad
-			// crossing needs a wider lateral base and a diagonal escape.
+			const auto reply = balance::prepare( { width, cross, high } ).run( preparation );
+			if ( !reply )
+				resources::invalid( "Invalid support profile or approach" );
+			const auto& step = reply.value();
+			preparation.state = step.load;
 			for ( float fraction : { 1.f, .76f, .5f, .26f, 0.f } ) {
+				const float scale = step.load.amount * fraction;
 				landing = begin;
-				const float length = high ? 40.f : width < .62f ? 53.f : 44.f;
-				const float spread = high ? 24.f : 12.f + 13.f * std::abs( cross );
-				landing.mark += forward( yaw ) * ( -length * fraction ) +
-								forward( yaw + M_PI_2 ) * ( s * spread * fraction );
-				landing.yaw += degree * fraction * s * ( high ? 14. : width < .62f ? 8. : 17. );
+				landing.mark += forward( yaw ) * ( -step.backCm * scale ) +
+								forward( yaw + M_PI_2 ) * ( s * step.sideCm * scale );
+				landing.yaw += degree * scale * s * step.turnDeg;
 				auto middle = landing;
-				middle.mark = ( begin.mark + landing.mark ) * .5 + forward( yaw + M_PI_2 ) * ( 3.6 * s );
+				middle.mark =
+					( begin.mark + landing.mark ) * .5 + forward( yaw + M_PI_2 ) * ( 3.6 * s * scale );
 				if ( !fraction || ( room( landing, city, world ) && room( middle, city, world ) ) ) {
-					reach = fraction;
+					reach = scale;
 					break;
 				}
 			}
@@ -350,14 +391,15 @@ struct Transfer {
 		const float pass = glide( t, 8, 42 ) * ( 1.f - glide( r, 15, 46 ) );
 		const float shift = glide( t, 0, 20 ) * ( 1.f - glide( t, 23, 44 ) );
 		const float relay = glide( r, 0, 22 ) * ( 1.f - glide( r, 23, 46 ) );
-		float magnitude = .43f + .57f * reach;
-		support = glide( t, 0, 17 ) * ( 1.f - glide( r, 30, 46 ) );
+		const auto& load = preparation.state;
+		const float magnitude = .43f * load.amount + .57f * reach;
+		support = load.amount * glide( t, 0, 17 ) * ( 1.f - glide( r, 30, 46 ) );
 		unload = s * reach * ( shift + .80f * relay );
 		seat = s * reach * plant;
 		push = s * magnitude * pass;
 		open = s * magnitude * glide( t, 14, 56 ) * ( 1.f - glide( r, 8, 46 ) );
 		lower = magnitude * ( 4.3f * opening + ( high ? 5.9f : 7.2f ) * plant + 2.2f * ( away + home ) );
-		backward = reach * ( ( width < .62f ? 18.6f : 16.1f ) * plant + 3.9f * pass + 1.9f * home );
+		backward = reach * ( load.seatCm * plant + 3.9f * pass + 1.9f * home );
 		// Keep the front metatarsals on the paving. This is a heel
 		// roll around the tread, never a translation of the planted shoe.
 		tip = reach * glide( r, 0, 16 ) * ( 1.f - glide( r, 16, 34 ) );
@@ -367,14 +409,10 @@ struct Transfer {
 			age = lift = releaseAt = 0;
 			velocity = {};
 			auto other = Footprint::listening( 1 - side, origin, yaw );
-			if ( close && !spent && ( cue.crossing == 0.f || int( cue.crossing < 0 ) != side ) )
+			if ( close && !spent && balance::freeFoot( cue.crossing, cue.arrival ) != side )
 				chain = true;
-			else if ( ( other.mark - feet[1 - side].mark ).Size2D() > .16 ) {
-				side = 1 - side;
-				begin = feet[side];
-				returnTo = other;
-				collect = 1;
-			}
+			else
+				collectOther( other );
 		}
 	}
 	void project( FVector origin, double yaw, FVector ( &target )[2], FQuat ( &sole )[2],

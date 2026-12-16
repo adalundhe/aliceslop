@@ -21,7 +21,10 @@ static Shape mix( const Shape& a, const Shape& b, float t ) {
 		};
 		r.hand[i] = link( a.hand[i], b.hand[i] );
 		r.foot[i] = link( a.foot[i], b.foot[i] );
-		r.curl[i] = std::lerp( a.curl[i], b.curl[i], t );
+		r.aperture[i] = std::lerp( a.aperture[i], b.aperture[i], t );
+		r.roll[i] = std::lerp( a.roll[i], b.roll[i], t );
+		r.passage[i] = std::lerp( a.passage[i], b.passage[i], t );
+		r.clearance[i] = a.clearance[i] + ( b.clearance[i] - a.clearance[i] ) * t;
 		r.toe[i] = std::lerp( a.toe[i], b.toe[i], t );
 	}
 	return r;
@@ -76,7 +79,6 @@ Shape vaultShape( float u, const Motion& m ) const {
 									  across + s * ( use == 3 ? m.vaultPairOffsetCm : m.vaultSoloOffsetCm ),
 									  7.f * ramp( x, -21.f, -5.f ) + 11.f * ramp( x, -18.f, 19.f ) ),
 						  reach, hold( x, -42.f, -36.f, -29.f, -21.f ) * ramp( u, .24f, .29f ) * .93f };
-			p.curl[i] = .09f * press;
 		} else {
 			p.hand[i] = { position + simd_make_float3( site.forward * ( 33 - 61 * u ) +
 														   site.right() * ( s * ( 28 + 31 * through ) ),
@@ -130,12 +132,21 @@ Shape hanging( float y, const Motion& m ) const {
 		p.foot[i] = { site.point( -site.brace.projection - 13.72f, y + m.lipBootOffsetCm * s,
 								  18.f - site.brace.level( i ) ),
 					  1, .33f + .09f * s };
-		p.curl[i] = .43f;
 		p.toe[i] = -34.f;
 	}
 	return p;
 }
 
+// Integral of a smooth velocity ramp, its steady middle and a
+// matching deceleration. No extra clock or change to the load event.
+static float approach( float u, float end, float blend ) {
+	const float x = sat( u / end );
+	const float v = std::min( x, 1.f - x );
+	const float t = std::min( 1.f, v / blend );
+	const float distance =
+		( blend * t * t * t * ( 1.f - .5f * t ) + std::max( 0.f, v - blend ) ) / ( 1.f - blend );
+	return x > .5f ? 1.f - distance : distance;
+}
 Shape capture( float u, const Motion& m ) const {
 	Shape p = hanging( across, m );
 	const bool falling = depth == 0;
@@ -147,11 +158,21 @@ Shape capture( float u, const Motion& m ) const {
 	p.gaze.x += 5 * ramp( u, 0, .2f ) * ( 1 - ramp( u, .48f, 1 ) );
 	for ( int i = 0; i < 2; ++i ) {
 		const float delay = .035f * i;
-		p.hand[i].weight = ramp( u, falling ? 0 : .12f, ( falling ? .46f : .54f ) + delay );
+		if ( falling ) {
+			p.hand[i].weight = ramp( u, 0, .46f + delay );
+		} else {
+			// The hand starts to rise as the knees gather. Reserve the
+			// wider arc for passing the projecting edge above the head.
+			const float reach =
+				approach( u - m.catchReachStart, m.catchReachEnd + delay - m.catchReachStart, m.catchBlend );
+			const float clear = ramp( reach, m.catchClearStart, m.catchClearEnd );
+			p.hand[i].weight = reach;
+			p.clearance[i] = { std::lerp( m.catchGatherBack, m.catchEdgeBack, clear ),
+							   std::lerp( m.catchGatherUp, m.catchEdgeUp, clear ) };
+		}
 		p.hand[i].load *= ramp( u, .59f + delay, .72f + delay );
 		p.foot[i].weight = ramp( u, ( falling ? .06f : .22f ) + delay, .51f + delay );
 		p.foot[i].load *= ramp( u, .72f + delay, .88f + delay );
-		p.curl[i] *= ramp( u, .46f + delay, .72f + delay );
 	}
 	return p;
 }
@@ -174,7 +195,6 @@ Shape crossing( float u, const Motion& m ) const {
 			simd_make_float3( site.right() * ( ( sideGoal - across ) * f ) - site.forward * ( 7.f * bell( f ) ),
 							  3.2f * bell( f ) );
 		p.foot[i].load *= 1 - sat( bell( f ) * 11 );
-		p.curl[i] *= 1.f - .88f * bell( h );
 	}
 	return p;
 }
@@ -197,9 +217,36 @@ Shape rungPose( int k, const Motion& m ) const {
 		p.foot[i] = { base( -9.2f, s * m.ladderBootOffsetCm ) +
 						  V3{ 0, 0, boot * site.rung + ( boot ? 9.79f : 9.9f ) },
 					  1, .62f - .16f * s * high };
-		p.curl[i] = .72f;
 	}
 	return p;
+}
+// Withdraw curled fingers only after they clear the near lip.
+// A descending hand visits the same clear space in the other order.
+// Keeping an already occupied rung quiet matters at the top transfer.
+struct RungTransfer {
+	V3 point;
+	float aperture;
+};
+RungTransfer rungTransfer( V3 from, V3 to, float u, const Motion& m ) const {
+	if ( simd_all( from == to ) )
+		return { from, 0 };
+	if ( to.z < from.z ) {
+		std::swap( from, to );
+		u = 1.f - u;
+	}
+	const float q = sat( u / .931f );
+	float travel = ramp( q, 0, 1 );
+	if ( phase == Phase::Climb ) {
+		// A two-rung exchange travels fastest just as the hand passes
+		// beside the shoulder. Broaden that part of the arc. The value,
+		// velocity and acceleration at both seated ends are unchanged.
+		const float shoulder = bell( q );
+		travel -= .14f * ( 2.f * q - 1.f ) * shoulder * shoulder * shoulder;
+	}
+	const float aperture = hold( u, .094f, .408f, .651f, .945f );
+	const float pull = m.rungWithdrawCm * aperture;
+	const float lift = m.rungLiftCm * hold( u, 0, .358f, .812f, 1 );
+	return { blend( from, to, travel ) + simd_make_float3( -site.forward * pull, lift ), aperture };
 }
 Shape climbing( float u, const Motion& m ) const {
 	const int from = rung, to = from + stepDir;
@@ -221,9 +268,24 @@ Shape climbing( float u, const Motion& m ) const {
 			const float tick = sat( ( u - startAt ) / ( stopAt - startAt ) );
 			limb.load *= 1 - hold( u, startAt - .04f, startAt, stopAt, stopAt + .04f );
 			if ( arm ) {
-				const float v = ramp( tick, 0, 1 );
-				limb.at = blend( x.at, y.at, v ) - simd_make_float3( site.forward * ( 5.6f * bell( v ) ), 0 );
-				p.curl[i] *= 1 - .94f * bell( v );
+				const auto transfer = rungTransfer( x.at, y.at, tick, m );
+				limb.at = transfer.point;
+				p.aperture[i] = transfer.aperture;
+				// Make space for the moving elbow while the other palm takes
+				// the body. Do not pull either loaded wrist off the rung.
+				const float side = sideOf( i );
+				const float open = bell( ramp( tick, 0, .95f ) );
+				const float through = ramp( tick, .12f, .96f );
+				const float lead = hold( u, startAt - .05f, startAt + .11f, stopAt - .12f, stopAt + .02f );
+				p.shift.x -= site.rung * .135f * open;
+				p.shift.y -= side * m.ladderSwayCm * .72f * open;
+				p.seat.y -= side * 4.5f * open;
+				p.spine.y += side * 6.f * open;
+				p.spine.z += side * 4.f * open;
+				p.chest.y += side * 9.f * open;
+				p.chest.z -= side * 5.f * open;
+				p.gaze.y += side * 8.f * lead * ( 1.f - through );
+				p.gaze.z -= side * 3.f * open;
 			} else {
 				// Lift off the iron before withdrawing, clear the front of
 				// intervening rungs, then settle onto the new forefoot.
@@ -259,26 +321,54 @@ Shape crest( float t, bool onLadder, const Motion& m ) const {
 		const float s = sideOf( i );
 		float side = i ? 1.f : 0;
 		auto& pad = p.hand[i];
-		float leave = .44f + .12f * side;
+		float leave = .44f + .098f * side;
 		if ( onLadder ) {
 			// Clear the final working rung and take the wood in
 			// sequence, keeping the previous arm until the new one seats.
-			const float take = ramp( t, .01f + .17f * side, .16f + .17f * side );
-			V3 edge = site.point( 0, s * m.ladderHandOffsetCm );
-			pad.at = blend( pad.at, edge, take );
-			pad.at += simd_make_float3( -site.forward * ( 6.f * bell( take ) ), 4.f * bell( take ) );
+			const float fraction = sat( ( t - .01f - .17f * side ) / .15f );
+			const auto edge = site.point( 0, s * m.ladderHandOffsetCm );
+			const auto transfer = rungTransfer( pad.at, edge, fraction, m );
+			pad.at = transfer.point;
+			p.aperture[i] = transfer.aperture;
 			pad.load *= 1 - hold( t, .17f * side, .01f + .17f * side, .16f + .17f * side, .17f + .17f * side );
-			leave = .355f + .146f * side;
-			p.curl[i] *= 1 - .92f * bell( take );
+			leave = .355f + .136f * side;
 		}
-		pad.weight = 1 - ramp( t, leave + ( onLadder ? .14f : 0.f ), leave + ( onLadder ? .38f : .20f ) );
 		if ( onLadder ) {
-			const float carry = ramp( t, leave, .625f + .10f * side );
-			pad.at += simd_make_float3( site.forward * ( 56.f * carry ), 32.f * carry );
-		} else
-			pad.at.z += 14.f * ramp( t, leave, leave + .125f );
+			pad.weight = 1 - ramp( t, leave + .14f, leave + .38f );
+			// The last arm clears the near post before it follows the
+			// advancing trunk. Separate these two peaks in wrist speed.
+			const float carry = ramp( t, leave + .018f * side, .625f + .125f * side );
+			const float q = sat( ( t - leave ) / .132f );
+			const float freeArc = bell( q );
+			const float clear =
+				i ? ramp( q, 0, 1 ) - .128f * ( 2.f * q - 1.f ) * freeArc * freeArc * freeArc : 0.f;
+			// Let pressure travel out to the distal pads. The hand opens
+			// around the far edge before the thumb comes forward.
+			const float free = t - leave;
+			// Collect the elbow before sending the wrist across the posts.
+			// Pressure and the support station continue on their own paths.
+			p.passage[i] = hold( free, -.14f, .052f, .115f, .335f );
+			p.roll[i] = hold( free, -.085f, .048f, .067f, .18f );
+			p.aperture[i] += hold( free, 0, .082f, .12f, .24f );
+			const float lift = m.rungLiftCm * ramp( free, 0, .076f ) * ( 1 - carry ) * ( 1 - clear );
+			pad.at += simd_make_float3( site.forward * ( 56.f * carry ), 32.f * carry + lift );
+			pad.at += simd_make_float3( site.forward * ( 33.f * clear ) + site.right() * ( s * 9.f * clear ),
+										28.f * clear );
+		} else {
+			constexpr float release = .20f;
+			pad.weight = 1 - ramp( t, leave, leave + release );
+			if ( i ) {
+				// The final palm has no slack while the shoulder passes.
+				// Start and finish at rest. Peak speed one quarter of
+				// the way through the same unsupported interval.
+				const float u = sat( ( t - leave ) / release );
+				const float clear = u * u * ( 10.f + u * ( -20.f + u * ( 15.f - 4.f * u ) ) );
+				pad.at += simd_make_float3(
+					site.forward * ( 34.f * clear ) + site.right() * ( s * 9.f * clear ), 38.f * clear );
+			} else
+				pad.at.z += 14.f * ramp( t, leave, leave + .125f );
+		}
 		pad.load *= 1.f - ramp( t, leave - ( i ? .036f : .085f ), leave );
-		p.curl[i] *= 1 - ramp( t, leave - .12f, leave + .035f );
 		// Replant the free boot as the opposite arm finishes pressing.
 		// At the ladder the forefoot must clear iron before it is raised.
 		// Draw the rear boot onto the deck before collecting the first.
@@ -314,6 +404,24 @@ Shape crest( float t, bool onLadder, const Motion& m ) const {
 	}
 	return p;
 }
+// The clock starts on letting go. A landing changes foot support, never
+// the phase of the arms. Use elapsed offsets from the last phase boundary
+// so long falls, short drops and partial releases share one trajectory.
+void withdraw( Shape& p ) const {
+	const float before = previous.releaseSteps * dt;
+	p.releaseSteps = previous.releaseSteps + age;
+	const float after = p.releaseSteps * dt;
+	auto loose = []( float time ) { return ramp( time, 0, .35f ); };
+	auto back = [&]( float time ) {
+		const float clear = ramp( time, 0, .19f );
+		return simd_make_float3( -site.forward * ( 5.f * clear ), 4.f * bell( clear ) );
+	};
+	const float remaining = 1 - loose( before );
+	const float share = remaining > 0.f ? ( 1 - loose( after ) ) / remaining : 0.f;
+	const V3 offset = back( after ) - back( before );
+	for ( int i = 0; i < 2; ++i )
+		p.hand[i] = { previous.hand[i].at + offset, previous.hand[i].weight * share, 0 };
+}
 Shape project( float u, const Motion& m ) const {
 	switch ( phase ) {
 		case Phase::Vault:
@@ -341,8 +449,12 @@ Shape project( float u, const Motion& m ) const {
 			for ( int i = 0; i < 2; ++i ) {
 				const float delay = .16f * i;
 				p.hand[i].weight = ramp( t, delay, .51f + delay );
-				p.curl[i] *= ramp( t, .41f + delay, .61f + delay );
-				p.hand[i].load *= ramp( t, .51f + delay, .69f + delay );
+				p.hand[i].load *= ramp( t, .55f + delay, .69f + delay );
+				// Curve over the iron before curling around it. On departure
+				// unseat the distal pads before letting the arm draw away.
+				const float open = 1.f - ramp( t - delay, .443f, .566f );
+				p.aperture[i] = open;
+				p.hand[i].at.z += m.rungLiftCm * open;
 				p.foot[i].weight = ramp( t, .32f + delay, .84f + delay );
 				p.foot[i].at.z += 7 * bell( p.foot[i].weight );
 				p.foot[i].load *= ramp( t, .971f, 1.f );
@@ -367,13 +479,9 @@ Shape project( float u, const Motion& m ) const {
 					0 };
 			}
 			auto p = mix( previous, receive, ramp( u, 0, .94f ) );
-			for ( int i = 0; i < 2; ++i ) {
-				p.hand[i].load = 0;
-				p.hand[i].weight = previous.hand[i].weight * ( 1 - ramp( age * dt, 0, .35f ) );
-				p.hand[i].at += simd_make_float3( -site.forward * ( 5.f * ramp( age * dt, 0, .19f ) ),
-												  4.f * bell( sat( age * dt / .19f ) ) );
-				p.foot[i].load = 0;
-			}
+			withdraw( p );
+			for ( auto& foot : p.foot )
+				foot.load = 0;
 			return p;
 		}
 		case Phase::Receive: {
@@ -398,10 +506,13 @@ Shape project( float u, const Motion& m ) const {
 				boot.weight *= 1 - ramp( u, .67f, 1 );
 				boot.load =
 					speedIn > 0 && !lead ? hold( u, .62f, .64f, .66f, .67f ) : hold( u, 0, .14f, .52f, .61f );
-				p.hand[i].weight *= 1 - ramp( u, 0, .56f );
-				p.hand[i].at += simd_make_float3( -site.forward * ( 14.f * ramp( u, 0, .56f ) ), 0 );
-				p.curl[i] *= 1 - ramp( u, 0, .46f );
+				if ( !previous.releaseSteps ) {
+					p.hand[i].weight *= 1 - ramp( u, 0, .56f );
+					p.hand[i].at += simd_make_float3( -site.forward * ( 14.f * ramp( u, 0, .56f ) ), 0 );
+				}
 			}
+			if ( previous.releaseSteps )
+				withdraw( p );
 			return p;
 		}
 		default:

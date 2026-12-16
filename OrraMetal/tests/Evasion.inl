@@ -27,7 +27,7 @@ void test() {
 		const auto a = evade( key, ready, fresh );
 		const bool rolls = key == roll;
 		assert( a.accepted() && a.style == ( rolls ? Style::Roll : Style::Step ) );
-		assert( a.profile && a.profile->data.roll == rolls && a.duration == ( rolls ? 112u : 69u ) );
+		assert( a.profile && a.profile->data.roll == rolls && a.duration == ( rolls ? resources::CombatEvasion::ShoulderRoll : resources::CombatEvasion::ShortStep ).data.duration );
 		auto expected = fresh;
 		if ( rolls ) {
 			const bool charged = expected.Roll();

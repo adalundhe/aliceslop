@@ -7,6 +7,8 @@ struct Skirt {
 		V3 offset{}, velocity{};
 	} fold[count];
 	float spin = 0;
+	physics::cloth::HangingCarrier support;
+	static constexpr float shape = 58.f, warp = 88.f;
 
 	// Radial clearance in cm, fitted to the innermost folds in each
 	// 22.5-degree sector. Front and rear are very different at the hem.
@@ -14,28 +16,59 @@ struct Skirt {
 											 11, 14, 14, 17, 18, 29, 30, 29, 30, 21, 21, 16, 16, 17, 16, 13,
 											 16, 20, 21, 21, 26, 35, 39, 39, 38, 29, 26, 20, 22, 19, 21, 17 };
 
-	void solve( Rig& rig, FVector v, FVector dv, float rate, bool reset, float braceCm = 0 ) {
+	void solve( Rig& rig, FVector v, FVector dv, float rate, bool reset, const DressStudy* dress = nullptr ) {
 		const auto seat = simd_inverse( rig.bones[0] );
-		V3 hip[2], knee[2], ankle[2], shoe[2][4];
+		V3 hip[2], thighMid[2], knee[2], ankle[2], shoe[2][4];
 		for ( int i = 0; i < 2; ++i ) {
 			const float y = i ? 8.8f : -8.8f;
 			const auto joint = [&]( int j, V4 bind ) {
 				return simd_mul( seat, simd_mul( rig.bones[9 + i * 3 + j], bind ) ).xyz;
 			};
 			hip[i] = joint( 0, V4{ 0, y, 86, 1 } );
+			thighMid[i] = joint( 0, V4{ 0, y, 62, 1 } );
 			knee[i] = joint( 1, V4{ 1.2f, y, 49.3f, 1 } );
 			ankle[i] = joint( 2, V4{ -.8f, y, 10, 1 } );
 			shoe[i][0] = joint( 1, V4{ -.6f, y, 29, 1 } );
 			shoe[i][1] = joint( 2, V4{ -3, y, 5, 1 } );
 			shoe[i][2] = joint( 2, V4{ 10, y, 4.5f, 1 } );
 			shoe[i][3] = joint( 2, V4{ 17, y, 3.5f, 1 } );
+			// Posed ORR2 support occupies only the loaded side. The
+			// upper sole, cuff and outer folds remain independent.
+			const float load = float( ease( ( knee[i].z - 60.f ) / 12.f ) );
+			// Keep the extension of each segment signed. A raised knee can
+			// pass above the hip, and its bent shin faces forwards and down.
+			// Reusing the upper normal for the shin lifts a panel through the knee.
+			const V3 path = knee[i] - hip[i], shank = knee[i] - shoe[i][0];
+			const float run = simd_length( path.xy );
+			const V3 front = run > .0001f ? V3{ path.x / run, path.y / run, 0.f } : V3{ 1, 0, 0 };
+			const auto unit = [&]( V3 v ) {
+				return simd_length_squared( v ) > .0001f ? simd_normalize( v ) : front;
+			};
+			const V3 thigh = unit( front * ( -float( path.z ) ) + V3{ 0.f, 0.f, run } );
+			const V3 lower = unit( front * float( shank.z ) - V3{ 0.f, 0.f, simd_dot( front, shank ) } );
+			const V3 bisector = unit( thigh + lower );
+			const auto attach = [&]( unsigned j, V3 center, float radius, V3 axis ) {
+				const ClothSupport pad =
+					load > 0.f ? ClothSupport{ center, radius, axis, load } : ClothSupport{};
+				pad.store( rig.skirt, 3 * i + j );
+			};
+			// Loaded ORR2 ring front 7.6 cm, including tissue. Leave
+			// textile clearance over the extended middle of the thigh.
+			attach( 0, thighMid[i], 8.55f, thigh );
+			attach( 1, knee[i], 7.2f, bisector );
+			attach( 2, joint( 1, V4{ 0, y, 37, 1 } ), 8.8f, lower );
 		}
 		const auto direction = [&]( FVector a ) {
 			return simd_mul( seat, V4{ float( a.X ), float( a.Y ), 0, 0 } ).xyz;
 		};
 		const V3 travel = direction( v ), impulse = direction( dv );
 		const auto wind = rig.surface().local.windMps * 100.f;
-		const auto air = direction( local( FVector( wind.x, wind.y, wind.z ), rig.yaw ) );
+		// A short takeoff can have very little horizontal speed.
+		// Derive the coupling rate from the upper span's existing
+		// restoration and the two neighboring warp links.
+		const float frequency = std::sqrt( physics::gravityCmS2 / 20.f + shape + 2.f * warp );
+		const auto belt = support.sample( rig.bones[0], rig.position.z, 90.f, frequency, tick, reset );
+		const auto air = direction( local( FVector( wind.x, wind.y, 0 ), rig.yaw ) ) + belt.up * wind.z;
 		const auto uptake = rig.clothWater();
 		const float angularImpulse = reset ? 0 : rate - spin;
 		spin = rate;
@@ -78,6 +111,103 @@ struct Skirt {
 			}
 			return table;
 		}();
+		std::array<physics::cloth::SupportTravel::Local, columns> carrier;
+		for ( int c = 0; c < columns; ++c ) {
+			// A body-only pose fixture has no sewn waist. Use the
+			// projected pivot alone until a physical cut is attached.
+			const float radius = dress ? dress->warp.radius( c ) : 0.f;
+			carrier[c] = belt.at( axes[c].xy * radius );
+		}
+		// Transport only panels that actually bend over a raised thigh.
+		// The fitted section has centimetres of cloth, not separately
+		// inflated cylinders at each of the three elevations.
+		std::array<V2, count> wrapped{};
+		std::array<float, columns> bearing{}, coupled{};
+		std::array<V3, count> chord{};
+		if ( dress ) {
+			constexpr float halfLane = .195090322f; // sin(pi/16)
+			for ( int c = 0; c < columns; ++c ) {
+				const auto n = axes[c];
+				const V3 side{ -n.y, n.x, 0 };
+				const float waist = dress->warp.radius( c );
+				const float slip = simd_dot( side, fold[c].offset );
+				const auto& cut = dress->warp;
+				physics::cloth::HangingSection<14> profile;
+				const auto part = [&]( V3 center, float radius ) {
+					const float front = simd_dot( n, center );
+					if ( front <= waist )
+						return;
+					// The projected out-of-sector area tends to zero at
+					// the edge. A leg in the next panel applies no load.
+					const float across = std::abs( simd_dot( side, center ) - slip ) - front * halfLane;
+					const float pad = radius + .85f;
+					if ( across >= pad )
+						return;
+					const float coverage = float( ease( 1.f - across / pad ) );
+					if ( coverage > 0.f )
+						profile.add( V2{ waist + ( front - waist ) * coverage, center.z }, pad * coverage );
+				};
+				for ( int i = 0; i < 2; ++i ) {
+					// ORR2 leg stations. Extra cloth allowance belongs
+					// to the contact, not the underlying limb shape.
+					part( thighMid[i], 8.f );
+					part( knee[i], 6.1f );
+					part( shoe[i][0], 9.6f );
+					part( ankle[i], 7.3f );
+					part( shoe[i][1], 6.4f );
+					part( shoe[i][2], 6.4f );
+					part( shoe[i][3], 5.f );
+				}
+				const std::array<float, 3> lengths{ cut.span( c ).lengthCm, cut.span( c + columns ).lengthCm,
+													cut.span( c + 2 * columns ).lengthCm };
+				const auto sites = profile.map( V2{ waist, 90.f }, lengths );
+				for ( int r = 0; r < 3; ++r ) {
+					const int i = c + columns * r;
+					wrapped[i] = sites[r] - cut.span( i ).station;
+				}
+				// A normal hanging bend already has 8 cm of available
+				// lift. Transfer to constrained wrap before the usual
+				// 16 cm shortening stop, so the upper fold may crest.
+				bearing[c] = float( ease( ( wrapped[c].y - 8.f ) / 8.f ) );
+			}
+			// Span the notch between neighboring loaded sections by
+			// their physical chord. Never bridge an open side.
+			const auto local = wrapped;
+			for ( int c = 0; c < columns; ++c ) {
+				const int before = ( c + columns - 1 ) % columns, after = ( c + 1 ) % columns;
+				const float bridge = std::min( bearing[before], bearing[after] );
+				coupled[c] = std::max( bearing[c], bridge );
+				if ( bridge <= bearing[c] )
+					continue;
+				const float share = ( bridge - bearing[c] ) / bridge;
+				for ( int r = 0; r < 3; ++r ) {
+					const int k = r * columns;
+					V2 a = local[k + before] + dress->warp.span( k + before ).station;
+					V2 b = local[k + after] + dress->warp.span( k + after ).station;
+					V2 mid = .5f * ( a + b );
+					mid.x *= simd_dot( axes[c], axes[before] );
+					wrapped[k + c] += share * ( mid - dress->warp.span( k + c ).station - local[k + c] );
+				}
+			}
+		}
+		// Register the crosswise chord once for all stretch passes.
+		// Unloaded folds preserve their fitted resting stiffness.
+		std::array<float, count> weft{};
+		std::array<float, columns> draw{};
+		for ( int c = 0; c < columns; ++c ) {
+			const int right = ( c + 1 ) % columns;
+			const float pull = std::max( coupled[c], coupled[right] );
+			draw[c] = std::max( draw[c], pull );
+			draw[right] = std::max( draw[right], pull );
+			if ( pull == 0.f )
+				continue;
+			for ( int r = 0; r < 3; ++r ) {
+				const int i = r * columns + c, j = r * columns + right;
+				const auto a = dress->warp.span( i ).station, b = dress->warp.span( j ).station;
+				chord[i] = axes[right] * b.x - axes[c] * a.x + V3{ 0, 0, b.y - a.y };
+				weft[i] = 1.15f * simd_length( chord[i] );
+			}
+		}
 		const float travelLift = float( ease( ( rig.speed - 480.f ) / 220.f ) );
 		Fold next[count];
 		float contact[count];
@@ -109,14 +239,15 @@ struct Skirt {
 				const auto right = fold[c < 15 ? i + 1 : i - 15].offset;
 				// Small-angle gravity plus fold stiffness, coupled in both
 				// directions. Relative air speed uses cm/s throughout.
-				const auto flow = travel + rate * radius * tangent + f.velocity - air;
+				const auto flow = travel + carrier[c].velocity + rate * radius * tangent + f.velocity - air;
 				const float wet = uptake[row + 1];
-				auto force = -( physics::gravityCmS2 / drop + 58.f ) * f.offset +
-							 88.f * ( above + below - 2.f * f.offset ) +
+				auto force = -( physics::gravityCmS2 / drop + shape ) * f.offset +
+							 warp * ( above + below - 2.f * f.offset ) +
 							 144.f * ( left + right - 2.f * f.offset ) -
 							 ( .00065f / ( 1.f + 1.28f * wet ) ) * simd_length( flow ) * flow;
 				auto velocity = f.velocity + tick * force -
-								hanging * ( .64f * impulse + .26f * angularImpulse * radius * tangent );
+								hanging * ( .64f * ( impulse + carrier[c].impulse ) +
+											.26f * angularImpulse * radius * tangent );
 				velocity /= 1.f + tick * ( 18.f - 7.f * hanging + 7.5f * wet );
 				auto offset = f.offset + tick * velocity;
 				// A moving leg pushes out the inner folds. The chain is in
@@ -175,6 +306,17 @@ struct Skirt {
 							wrap( shoe[s][j], pads[j] + 1.f );
 					}
 				}
+				if ( coupled[c] > 0.f ) {
+					const auto& span = dress->warp.span( i );
+					// A shaped hem samples the same cubic as the drawn edge.
+					const V3 prior = row > 1 ? next[i - 2 * columns].offset : V3{};
+					const V3 parent = row ? next[i - columns].offset : V3{};
+					const float correction = span.previous * simd_dot( out, prior - parent );
+					const float bound =
+						( wrapped[i].x - ( 1.f - span.tail ) * simd_dot( out, parent ) - correction ) /
+						span.tail;
+					required = std::lerp( required, bound, coupled[c] );
+				}
 				contact[i] = required;
 				const float penetration = required - simd_dot( out, offset );
 				if ( penetration > 0 ) {
@@ -186,6 +328,11 @@ struct Skirt {
 				const V3 upper = row ? next[i - columns].offset : V3{};
 				const float span2 = simd_length_squared( offset.xy - upper.xy );
 				float rise = upper.z + std::min( 8.f, span2 / 40.f );
+				if ( dress ) {
+					const auto earlier = row > 1 ? next[i - 2 * columns].offset : V3{};
+					const auto& link = dress->warp.span( i );
+					rise = std::max( rise, link.lowerHeight( out, upper, offset, earlier ) );
+				}
 				if ( row == 0 ) {
 					// Front lining must pass above the oblique tangent from
 					// the pinned waist to a high knee, not through its centre.
@@ -204,27 +351,31 @@ struct Skirt {
 																			   ease( ( x - 6. ) / 9. ) ) );
 					}
 				}
-				// In free flight the lower train loses its weight. Bend the
-				// hanging length around a leg in extension and retain
-				// vertical momentum as the supporting leg pulls away.
+				// Retain the existing allowance for fast horizontal
+				// extension. The vertical response is independent.
 				if ( row && travelLift > 0.f ) {
 					const float extension = std::clamp( span2 / 400.f, 0.f, .96f );
 					const float shorten = 20.f * ( 1.f - std::sqrt( 1.f - extension ) );
 					rise += travelLift * std::max( 0.f, shorten - ( rise - upper.z ) );
 				}
+				if ( coupled[c] > 0.f ) {
+					const auto& span = dress->warp.span( i );
+					const float earlier = row > 1 ? next[i - 2 * columns].offset.z : 0.f;
+					const float bound = ( wrapped[i].y - ( 1.f - span.tail ) * upper.z -
+										  span.previous * ( earlier - upper.z ) ) /
+										span.tail;
+					rise += coupled[c] * std::max( 0.f, bound - rise );
+				}
 				// A fold draws weight from adjacent rows instead of snapping
 				// straight to the tangent when a leg crosses two sectors.
-				offset.z = reset ? rise
-								 : std::clamp( rise, f.offset.z * std::exp( -tick * 15.f ),
-											   f.offset.z + tick * 288.f );
-				if ( row && travelLift > 0.f && rig.airborne() ) {
-					const float vz = f.velocity.z / ( 1.f + tick * 6.f );
-					const float ballistic =
-						std::clamp( f.offset.z + tick * vz, offset.z, std::max( offset.z, upper.z + 16.f ) );
-					offset.z += travelLift * ( ballistic - offset.z );
-					velocity.z = std::clamp( ( offset.z - f.offset.z ) / tick, -170.f, 220.f );
-				} else
-					velocity.z = 0;
+				const float lowerCm = reset ? rise
+											: std::clamp( rise, f.offset.z * std::exp( -tick * 15.f ),
+														  f.offset.z + tick * 288.f );
+				float height = reset ? lowerCm : float( offset.z );
+				float speed = reset ? 0.f : float( velocity.z );
+				physics::cloth::confine( lowerCm, std::max( lowerCm, float( upper.z ) + 16.f ), height, speed );
+				offset.z = height;
+				velocity.z = speed;
 				next[i] = { offset, velocity };
 			}
 		}
@@ -241,8 +392,48 @@ struct Skirt {
 		V3 p[count], correction[count];
 		for ( int i = 0; i < count; ++i )
 			p[i] = next[i].offset;
+		// Pay the actual length through pleats, not only through the
+		// chord. Re-evaluate halfway through the same constraint solve.
+		float release[count]{};
+		const auto contactSite = [&]( V3 q, float height ) {
+			const ClothSurface patch{ q, V3{ 1, 0, 0 }, V3{ 0, 1, 0 }, V3{ 0, 0, 1 } };
+			auto result = settleCloth( rig.skirt, height, patch );
+			// The angular constraint moves a physical point at fixed
+			// bind height. Remove only the derivative of its edge fade.
+			if ( height > 30.f && height < 40.f && simd_distance_squared( q, result.cm ) > 0.f )
+				result.dz -= settleCloth( rig.skirt, height, ClothSurface{ q, {}, {}, {} } ).dz;
+			return result;
+		};
 		for ( int pass = 0; pass < 7; ++pass ) {
 			std::fill_n( correction, count, V3{} );
+			if ( dress && ( pass == 0 || pass == 4 ) ) {
+				dress->course.pull( p, correction, 1.10f, contactSite );
+				for ( int i = 0; i < count; ++i ) {
+					// Bound each Jacobi step by the same transport speed
+					// as the knee fold. Only a taut local edge can spend it.
+					correction[i] *= .38f;
+					const float length = simd_length( correction[i] );
+					const float change = std::min( length, tick * 288.f );
+					if ( length > change )
+						correction[i] *= change / length;
+					release[i] = std::max( release[i], change );
+				}
+			}
+			// A body-only fixture has no radial profile. The common
+			// tension law then uses the vertical spacing of its bare guides.
+			constexpr physics::cloth::WarpLink bare{ 0.f, 20.f, 22.f };
+			for ( int i = 0; i < count; ++i ) {
+				const auto& link = dress ? dress->warp.span( i ) : bare;
+				const auto parent = i >= columns ? p[i - columns] : V3{};
+				const auto earlier = i >= 2 * columns ? p[i - 2 * columns] : V3{};
+				const auto edge = link.delta( axes[i % columns], parent, p[i], earlier );
+				const auto pull = link.pull( edge ) * ( i < columns ? .44f : .22f );
+				correction[i] -= pull * link.tail;
+				if ( i >= columns )
+					correction[i - columns] += pull * ( link.tail + link.previous );
+				if ( i >= 2 * columns )
+					correction[i - 2 * columns] -= pull * link.previous;
+			}
 			for ( const auto& link : ties ) {
 				const auto delta = link.chord + ( p[link.b] - p[link.a] );
 				const float length = simd_length( delta );
@@ -257,30 +448,29 @@ struct Skirt {
 				const int left = row * columns + ( c + columns - 1 ) % columns;
 				const int right = row * columns + ( c + 1 ) % columns;
 				const V3 normal = axes[c], tangent{ -normal.y, normal.x, 0 };
-				const V3 along = row ? p[i - columns] : V3{};
-				const V3 below = row == 2 ? p[i] : p[i + columns];
 				V3 shift = correction[i];
 				for ( int j : { left, right } ) {
 					const float span = ( j == left ? -1.f : 1.f ) * lining[i] * ( float( M_PI ) / 8 );
-					const V3 bind = tangent * span;
+					const bool ahead = j == right;
+					const int link = ahead ? i : j;
+					const float load = std::max( coupled[c], coupled[j % columns] );
+					const V3 nominal = tangent * span;
+					const V3 bind = nominal + load * ( ( ahead ? chord[link] : -chord[link] ) - nominal );
+					const float budget = std::lerp( 1.15f * std::abs( span ), weft[link], load );
 					const V3 edge = bind + p[j] - p[i];
 					const float length = simd_length( edge );
-					const float excess =
-						std::max( 0.f, 1.f - 1.15f * std::abs( span ) / std::max( length, .01f ) );
+					const float excess = std::max( 0.f, 1.f - budget / std::max( length, .01f ) );
 					shift += edge * excess * .24f;
 					// The inner lining must follow a moving corner without
 					// pulling its two neighbouring pleats apart.
 					shift += ( p[j] - p[i] ) * .065f * std::min( 1.f, excess * 6.f );
 				}
-				for ( int j : { -1, 1 } ) {
-					const auto edge = ( j < 0 ? along : below ) - p[i] + V3{ 0, 0, -20.f * j };
-					const float excess = std::max( 0.f, 1.f - 22.f / std::max( .01f, simd_length( edge ) ) );
-					shift += edge * excess * ( j < 0 && !row ? .44f : .22f );
-				}
 				// Free folds may retreat to the contact envelope. Holding
 				// every guide at the predictor keeps the train stretched.
 				const float projected = simd_dot( normal, p[i] + shift );
-				const float floor = std::max( contact[i], simd_dot( normal, next[i].offset ) - inwardLimit );
+				const float floor =
+					std::max( contact[i], simd_dot( normal, next[i].offset ) -
+											  std::max( { inwardLimit, draw[c] * tick * 288.f, release[i] } ) );
 				const V3 adj = p[i] + shift - next[i].offset;
 				correction[i] = shift + normal * std::max( 0.f, floor - projected ) -
 								tangent * .07f * simd_dot( tangent, adj );
@@ -288,30 +478,59 @@ struct Skirt {
 			}
 			for ( int i = 0; i < count; ++i ) {
 				const V3 error = p[i] + correction[i] - next[i].offset;
-				const float scale = std::min( 1.f, relief / std::max( .01f, simd_length( error ) ) );
+				const float motion = std::max( { relief, draw[i % columns] * tick * 288.f, release[i] } );
+				const float scale = std::min( 1.f, motion / std::max( .01f, simd_length( error ) ) );
 				p[i] = next[i].offset + scale * error;
 			}
 		}
-		// The rear train starts below the final row. These minima are measured
-		// from the shipped skirt in the same 16 angular sectors as Glass.drape.
-		// Lowering the seat must lift both ends of each affected panel. Split
-		// correction over the full hanging length rather than flattening its hem.
-		if ( braceCm > 9.f && !rig.airborne() ) {
-			static constexpr float lowest[columns] = { 28.92f, 29.97f, 30.65f, 29.07f, 25.46f, 24.40f,
-													   24.82f, 20.41f, 24.07f, 26.29f, 28.97f, 24.90f,
-													   24.05f, 23.79f, 28.61f, 28.62f };
-			auto& m = rig.bones[0].columns;
-			float up = std::max( .81f, float( m[2].z ) );
-			float slope = std::hypot( m[0].z, m[1].z );
-			float floor = rig.bodyLevelCm() - rig.position.z;
-			for ( int c = 0; c < columns; ++c ) {
-				float z = std::min( lowest[c], lowest[( c + columns - 1 ) % columns] );
-				float radius = 56.3f + simd_length( p[2 * columns + c].xy );
-				float clear = z * up + m[3].z - slope * radius - floor;
-				float lift = std::max( 0.f, ( .75f - clear ) / up );
-				for ( int r = 0; r < 3; ++r ) {
-					auto& offset = p[r * columns + c];
-					offset.z = std::max( float( offset.z ), ( r + 1 ) * ( lift / 3.f ) );
+		// The lower cloth sits below its last solver row. Use the signed
+		// distance of the actual lining, turned hem and tacked threads.
+		// Fold around the approaching panel; a clear opposite side is free.
+		if ( dress ) {
+			const float plane = rig.supportZ() - rig.position.z;
+			const auto carrier = rig.bones[0];
+			const V3 up{ carrier.columns[0].z, carrier.columns[1].z, carrier.columns[2].z };
+			constexpr V3 response{ .12f, .48f, 1.f };
+			constexpr float edgeCm = .85f;
+			// The bearing forefoot lifts the edge, without applying a
+			// uniform floor bend to the waist or opening the rear train.
+			constexpr V3 turn{ 0.f, .35f, 1.f };
+			const auto caps = dress->reach.forefeet( rig.bones );
+			for ( unsigned pass = 0; pass < 4; ++pass ) {
+				const auto query = dress->reach.coarse( *dress, carrier, p, plane, edgeCm, rig.skirt, caps );
+				if ( !query.mask )
+					break;
+				float raise[columns]{}, over[columns]{};
+				for ( int c = 0; c < columns; ++c ) {
+					if ( !( query.mask & ( 1u << c ) ) )
+						continue;
+					const auto& q = query.hit[c];
+					const float share = simd_dot( q.vertical, q.moving ? turn : response );
+					if ( share < .03f )
+						continue;
+					const float lift = ( edgeCm + ( q.moving ? 0.f : .03f ) - q.clearanceCm ) / share;
+					for ( int j = -2; j <= 2; ++j ) {
+						const int lane = ( c + j + columns ) % columns;
+						const float coupling = j == 0				? 1.f
+											   : std::abs( j ) == 1 ? ( q.moving ? .69f : .74f )
+																	: ( q.moving ? .16f : .18f );
+						auto& height = q.moving ? over[lane] : raise[lane];
+						height = std::max( height, lift * coupling );
+					}
+				}
+				for ( int c = 0; c < columns; ++c ) {
+					if ( raise[c] == 0.f && over[c] == 0.f )
+						continue;
+					const V3 outside = axes[c] - up * simd_dot( axes[c], up );
+					for ( int r = 0; r < 3; ++r ) {
+						// A broad bend takes up vertical slack as the leading
+						// edge comes to rest. Keep the waist pinned.
+						const auto arc = .42f * std::sin( float( M_PI ) * ( r + 1 ) * .25f );
+						p[r * columns + c] += raise[c] * ( up * response[r] + outside * arc );
+						const float load = over[c] * turn[r] - raise[c] * response[r];
+						if ( load > 0.f )
+							p[r * columns + c] += up * load;
+					}
 				}
 			}
 		}
@@ -320,7 +539,7 @@ struct Skirt {
 		// damped velocity, so constraint corrections cannot add an impulse.
 		for ( int i = 0; i < count; ++i ) {
 			fold[i] = { p[i], next[i].velocity };
-			rig.skirt[i] = simd_make_float4( p[i], 0 );
+			rig.skirt[i].xyz = p[i];
 		}
 	}
 };

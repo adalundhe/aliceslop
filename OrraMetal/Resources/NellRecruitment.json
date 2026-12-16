@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "NellRecruitment",
+  "fields": {
+    "fastIntervals": "uint",
+    "linkedIntervals": "uint",
+    "stretchShare": "float",
+    "linkedRate": "float",
+    "loadedRate": "float"
+  },
+  "resources": [
+    {
+      "id": "UpperLimb",
+      "uuid": "0ae2bb88-c96c-4454-a363-26febddc7c6e",
+      "values": {
+        "fastIntervals": 3,
+        "linkedIntervals": 7,
+        "stretchShare": 0.21,
+        "linkedRate": 35.0,
+        "loadedRate": 22.0
+      }
+    }
+  ]
+}

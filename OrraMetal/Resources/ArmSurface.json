@@ -1,0 +1,1244 @@
+{
+  "version": 1,
+  "name": "ArmSurface",
+  "fields": {
+    "side": "uint",
+    "feature": "uint",
+    "digit": "uint",
+    "linkA": "uint",
+    "linkB": "uint",
+    "wristA16": "uint",
+    "wristB16": "uint",
+    "aCm": "float3",
+    "bCm": "float3",
+    "raCm": "float",
+    "rbCm": "float"
+  },
+  "resources": [
+    {
+      "id": "LeftThumb1",
+      "uuid": "9595c92e-e2db-5bb9-9e91-4c2c3941c7d8",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 0,
+        "linkA": 0,
+        "linkB": 1,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          9.672655,
+          -26.00139,
+          87.110502
+        ],
+        "bCm": [
+          12.619601,
+          -24.807415,
+          84.341622
+        ],
+        "raCm": 1.0008,
+        "rbCm": 1.063
+      }
+    },
+    {
+      "id": "LeftThumb2",
+      "uuid": "4374e9bd-9700-53cb-a613-98df4a819f96",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 0,
+        "linkA": 1,
+        "linkB": 1,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          12.619601,
+          -24.807415,
+          84.341622
+        ],
+        "bCm": [
+          14.417354,
+          -23.70333,
+          81.981279
+        ],
+        "raCm": 1.1137,
+        "rbCm": 0.8304
+      }
+    },
+    {
+      "id": "LeftThumb3",
+      "uuid": "f779f443-a01e-5ac0-9da1-b2b1076b32c5",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 0,
+        "linkA": 2,
+        "linkB": 2,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          14.417354,
+          -23.70333,
+          81.981279
+        ],
+        "bCm": [
+          15.718222,
+          -22.733783,
+          80.37629
+        ],
+        "raCm": 0.7376,
+        "rbCm": 0.6949
+      }
+    },
+    {
+      "id": "LeftIndex1",
+      "uuid": "ccf10243-b06b-53bf-95fb-21e95193f0cf",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 1,
+        "linkA": 5,
+        "linkB": 5,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          13.433697,
+          -26.233461,
+          81.579388
+        ],
+        "bCm": [
+          14.411338,
+          -25.525181,
+          78.59426
+        ],
+        "raCm": 0.9812,
+        "rbCm": 0.8626
+      }
+    },
+    {
+      "id": "LeftIndex2",
+      "uuid": "7cbd813f-68d6-51b5-a77b-6d0bd1f23059",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 1,
+        "linkA": 6,
+        "linkB": 6,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          14.411338,
+          -25.525181,
+          78.59426
+        ],
+        "bCm": [
+          14.507022,
+          -24.335864,
+          77.137985
+        ],
+        "raCm": 0.6421,
+        "rbCm": 0.6362
+      }
+    },
+    {
+      "id": "LeftIndex3",
+      "uuid": "b6528bc9-8107-5e83-a63d-b1da1c8263ea",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 1,
+        "linkA": 7,
+        "linkB": 7,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          14.507022,
+          -24.335864,
+          77.137985
+        ],
+        "bCm": [
+          14.463583,
+          -22.937958,
+          75.871056
+        ],
+        "raCm": 0.5827,
+        "rbCm": 0.5278
+      }
+    },
+    {
+      "id": "LeftMiddle1",
+      "uuid": "18a965d7-9595-5a68-903e-662fcb81a0cb",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 2,
+        "linkA": 9,
+        "linkB": 9,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          11.52783,
+          -26.672449,
+          81.293685
+        ],
+        "bCm": [
+          12.198862,
+          -25.697387,
+          78.086708
+        ],
+        "raCm": 0.9594,
+        "rbCm": 0.8212
+      }
+    },
+    {
+      "id": "LeftMiddle2",
+      "uuid": "0dca51fe-c0e8-5f8a-9758-0102fb14e221",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 2,
+        "linkA": 10,
+        "linkB": 10,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          12.198862,
+          -25.697387,
+          78.086708
+        ],
+        "bCm": [
+          12.379286,
+          -24.435409,
+          76.511829
+        ],
+        "raCm": 0.6382,
+        "rbCm": 0.6369
+      }
+    },
+    {
+      "id": "LeftMiddle3",
+      "uuid": "dc8ff55f-e543-5231-b6ab-eb1dda87f952",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 2,
+        "linkA": 11,
+        "linkB": 11,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          12.379286,
+          -24.435409,
+          76.511829
+        ],
+        "bCm": [
+          12.489516,
+          -22.924922,
+          75.162428
+        ],
+        "raCm": 0.5964,
+        "rbCm": 0.542
+      }
+    },
+    {
+      "id": "LeftRing1",
+      "uuid": "f2889c59-f17a-52d0-8c6a-fcfbc856f1b9",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 3,
+        "linkA": 13,
+        "linkB": 13,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          9.573691,
+          -26.541094,
+          81.600059
+        ],
+        "bCm": [
+          10.043726,
+          -25.701826,
+          78.556196
+        ],
+        "raCm": 0.8994,
+        "rbCm": 0.7627
+      }
+    },
+    {
+      "id": "LeftRing2",
+      "uuid": "8e7e76a2-6c58-5f30-8d2c-943054a573e4",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 3,
+        "linkA": 14,
+        "linkB": 14,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          10.043726,
+          -25.701826,
+          78.556196
+        ],
+        "bCm": [
+          10.273432,
+          -24.555553,
+          77.12419
+        ],
+        "raCm": 0.6088,
+        "rbCm": 0.6048
+      }
+    },
+    {
+      "id": "LeftRing3",
+      "uuid": "70962783-f1ef-541c-981d-79bb69329115",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 3,
+        "linkA": 15,
+        "linkB": 15,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          10.273432,
+          -24.555553,
+          77.12419
+        ],
+        "bCm": [
+          10.47789,
+          -23.211237,
+          75.865021
+        ],
+        "raCm": 0.5547,
+        "rbCm": 0.5037
+      }
+    },
+    {
+      "id": "LeftLittle1",
+      "uuid": "27102571-199e-581d-a61f-4a049d84d48d",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 4,
+        "linkA": 17,
+        "linkB": 17,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          7.815267,
+          -25.93643,
+          82.194913
+        ],
+        "bCm": [
+          7.744113,
+          -25.168332,
+          79.462643
+        ],
+        "raCm": 0.8197,
+        "rbCm": 0.6973
+      }
+    },
+    {
+      "id": "LeftLittle2",
+      "uuid": "b755dafd-94cf-5281-8845-0afed6423062",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 4,
+        "linkA": 18,
+        "linkB": 18,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          7.744113,
+          -25.168332,
+          79.462643
+        ],
+        "bCm": [
+          7.83391,
+          -24.240381,
+          78.181349
+        ],
+        "raCm": 0.5379,
+        "rbCm": 0.5333
+      }
+    },
+    {
+      "id": "LeftLittle3",
+      "uuid": "b9d6d584-72d5-58e0-97a3-c205993fecb1",
+      "values": {
+        "side": 0,
+        "feature": 0,
+        "digit": 4,
+        "linkA": 19,
+        "linkB": 19,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          7.83391,
+          -24.240381,
+          78.181349
+        ],
+        "bCm": [
+          7.956369,
+          -23.140484,
+          77.041542
+        ],
+        "raCm": 0.4833,
+        "rbCm": 0.4434
+      }
+    },
+    {
+      "id": "LeftPalm1",
+      "uuid": "7e06df6d-6e12-541e-8e3a-122039c3a0af",
+      "values": {
+        "side": 0,
+        "feature": 1,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 0,
+        "wristA16": 65535,
+        "wristB16": 65535,
+        "aCm": [
+          7.322091,
+          -25.845838,
+          81.799445
+        ],
+        "bCm": [
+          13.347639,
+          -26.193318,
+          81.112252
+        ],
+        "raCm": 1.424,
+        "rbCm": 1.424
+      }
+    },
+    {
+      "id": "LeftPalm2",
+      "uuid": "65251e71-0dc3-54aa-91e1-75845dd95bfd",
+      "values": {
+        "side": 0,
+        "feature": 1,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 0,
+        "wristA16": 65535,
+        "wristB16": 65535,
+        "aCm": [
+          7.492054,
+          -25.810553,
+          83.541266
+        ],
+        "bCm": [
+          12.204122,
+          -25.997614,
+          83.100354
+        ],
+        "raCm": 1.9859,
+        "rbCm": 1.9859
+      }
+    },
+    {
+      "id": "LeftPalm3",
+      "uuid": "e75ef15e-e981-5419-aef3-f035e4d4086a",
+      "values": {
+        "side": 0,
+        "feature": 1,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 0,
+        "wristA16": 39411,
+        "wristB16": 58808,
+        "aCm": [
+          7.661233,
+          -26.236355,
+          86.374964
+        ],
+        "bCm": [
+          10.310424,
+          -26.264285,
+          86.441088
+        ],
+        "raCm": 2.3272,
+        "rbCm": 2.3272
+      }
+    },
+    {
+      "id": "LeftPalm4",
+      "uuid": "104906a2-6c40-5dbc-9c82-f61d9ab401c0",
+      "values": {
+        "side": 0,
+        "feature": 1,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 0,
+        "wristA16": 9507,
+        "wristB16": 23211,
+        "aCm": [
+          6.341938,
+          -26.212125,
+          89.025377
+        ],
+        "bCm": [
+          8.355597,
+          -26.400126,
+          89.288843
+        ],
+        "raCm": 2.8421,
+        "rbCm": 2.8421
+      }
+    },
+    {
+      "id": "LeftCuff",
+      "uuid": "17533a61-b22d-54cf-a973-49d7d4df6f7f",
+      "values": {
+        "side": 0,
+        "feature": 2,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 20,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          8.429781,
+          -26.838912,
+          88.004351
+        ],
+        "bCm": [
+          6.874353,
+          -26.216741,
+          90.493035
+        ],
+        "raCm": 3.5362,
+        "rbCm": 3.6382
+      }
+    },
+    {
+      "id": "LeftSleeve",
+      "uuid": "f975abc3-ce75-5c51-a8f3-c8876c2cbd67",
+      "values": {
+        "side": 0,
+        "feature": 3,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 20,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          6.874353,
+          -26.216741,
+          90.493035
+        ],
+        "bCm": [
+          -1.524956,
+          -22.857018,
+          103.931929
+        ],
+        "raCm": 3.27,
+        "rbCm": 5.7827
+      }
+    },
+    {
+      "id": "LeftRim",
+      "uuid": "d2cc49a8-2478-5112-a499-55656154ede2",
+      "values": {
+        "side": 0,
+        "feature": 5,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 20,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          4.271609,
+          -31.752659,
+          97.75268
+        ],
+        "bCm": [
+          3.929162,
+          -34.066443,
+          97.759321
+        ],
+        "raCm": 14.5047,
+        "rbCm": 14.5047
+      }
+    },
+    {
+      "id": "LeftCrown",
+      "uuid": "28c39a81-4549-5f80-b64f-3b734e266b3a",
+      "values": {
+        "side": 0,
+        "feature": 4,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 20,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          3.888293,
+          -34.342585,
+          97.760114
+        ],
+        "bCm": [
+          3.712604,
+          -35.529649,
+          97.763521
+        ],
+        "raCm": 3.95,
+        "rbCm": 3.24
+      }
+    },
+    {
+      "id": "LeftBrace1",
+      "uuid": "17910ffa-6d5c-5f61-8775-d008f004ed95",
+      "values": {
+        "side": 0,
+        "feature": 4,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 20,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          5.7249,
+          -25.088527,
+          92.248873
+        ],
+        "bCm": [
+          5.10241,
+          -29.294459,
+          92.260945
+        ],
+        "raCm": 2.4,
+        "rbCm": 2.4
+      }
+    },
+    {
+      "id": "LeftBrace2",
+      "uuid": "246b6e6a-9b8b-596d-9591-ff0bb2a4b09a",
+      "values": {
+        "side": 0,
+        "feature": 4,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 20,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          -0.611084,
+          -25.12778,
+          101.786773
+        ],
+        "bCm": [
+          -1.217143,
+          -29.222699,
+          101.798526
+        ],
+        "raCm": 2.4,
+        "rbCm": 2.4
+      }
+    },
+    {
+      "id": "RightThumb1",
+      "uuid": "ac059e18-5509-5965-8126-07ec91e5f2b4",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 0,
+        "linkA": 0,
+        "linkB": 1,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          9.671348,
+          25.997402,
+          87.111139
+        ],
+        "bCm": [
+          12.615961,
+          24.79635,
+          84.343401
+        ],
+        "raCm": 0.9821,
+        "rbCm": 1.0569
+      }
+    },
+    {
+      "id": "RightThumb2",
+      "uuid": "1356e7ff-bcda-5a18-a796-6907fb27adab",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 0,
+        "linkA": 1,
+        "linkB": 1,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          12.615961,
+          24.79635,
+          84.343401
+        ],
+        "bCm": [
+          14.695913,
+          23.496138,
+          82.4203
+        ],
+        "raCm": 1.0612,
+        "rbCm": 0.9339
+      }
+    },
+    {
+      "id": "RightThumb3",
+      "uuid": "c24bf184-59d2-51fc-8a7b-4892fc85d797",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 0,
+        "linkA": 2,
+        "linkB": 2,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          14.695913,
+          23.496138,
+          82.4203
+        ],
+        "bCm": [
+          14.557031,
+          21.777053,
+          81.547143
+        ],
+        "raCm": 1.2121,
+        "rbCm": 1.1609
+      }
+    },
+    {
+      "id": "RightIndex1",
+      "uuid": "3f9471c7-6acc-5b01-b62c-faee758c5608",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 1,
+        "linkA": 5,
+        "linkB": 5,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          13.643704,
+          26.235665,
+          81.387776
+        ],
+        "bCm": [
+          14.01928,
+          25.469466,
+          78.324611
+        ],
+        "raCm": 0.9167,
+        "rbCm": 0.8073
+      }
+    },
+    {
+      "id": "RightIndex2",
+      "uuid": "8e19f36e-3c73-5652-a22e-f8d2a0c10e61",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 1,
+        "linkA": 6,
+        "linkB": 6,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          14.01928,
+          25.469466,
+          78.324611
+        ],
+        "bCm": [
+          14.243747,
+          23.708565,
+          77.828658
+        ],
+        "raCm": 0.7906,
+        "rbCm": 0.7718
+      }
+    },
+    {
+      "id": "RightIndex3",
+      "uuid": "04fa9c93-ff58-55e5-918c-3ae6dd985fef",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 1,
+        "linkA": 7,
+        "linkB": 7,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          14.243747,
+          23.708565,
+          77.828658
+        ],
+        "bCm": [
+          14.234483,
+          22.153054,
+          78.76354
+        ],
+        "raCm": 0.7438,
+        "rbCm": 0.7178
+      }
+    },
+    {
+      "id": "RightMiddle1",
+      "uuid": "21219e38-a1fa-5516-9665-05054c25d0b4",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 2,
+        "linkA": 9,
+        "linkB": 9,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          11.663674,
+          26.77061,
+          81.035668
+        ],
+        "bCm": [
+          11.953846,
+          25.223893,
+          78.096054
+        ],
+        "raCm": 0.9531,
+        "rbCm": 0.8743
+      }
+    },
+    {
+      "id": "RightMiddle2",
+      "uuid": "c8d74d2d-90ef-5942-9dc1-704d413d0ba9",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 2,
+        "linkA": 10,
+        "linkB": 10,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          11.953846,
+          25.223893,
+          78.096054
+        ],
+        "bCm": [
+          12.07865,
+          23.22797,
+          77.884571
+        ],
+        "raCm": 0.7691,
+        "rbCm": 0.7597
+      }
+    },
+    {
+      "id": "RightMiddle3",
+      "uuid": "6113269e-3bc5-5d03-82f8-df5fddac4e96",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 2,
+        "linkA": 11,
+        "linkB": 11,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          12.07865,
+          23.22797,
+          77.884571
+        ],
+        "bCm": [
+          12.033082,
+          21.94424,
+          79.343479
+        ],
+        "raCm": 0.8121,
+        "rbCm": 0.7386
+      }
+    },
+    {
+      "id": "RightRing1",
+      "uuid": "59b04d8d-e0d6-58d0-99a2-88241a0d55bd",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 3,
+        "linkA": 13,
+        "linkB": 13,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          9.693019,
+          26.556439,
+          81.377882
+        ],
+        "bCm": [
+          9.829831,
+          25.551123,
+          78.410706
+        ],
+        "raCm": 0.8874,
+        "rbCm": 0.7698
+      }
+    },
+    {
+      "id": "RightRing2",
+      "uuid": "4bf21e2c-a895-537e-bc7f-9f55c3f5278b",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 3,
+        "linkA": 14,
+        "linkB": 14,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          9.829831,
+          25.551123,
+          78.410706
+        ],
+        "bCm": [
+          9.915985,
+          23.821905,
+          77.872839
+        ],
+        "raCm": 0.7526,
+        "rbCm": 0.7384
+      }
+    },
+    {
+      "id": "RightRing3",
+      "uuid": "d8e6e26b-9c5d-5bf6-b699-9e78b0df9cf6",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 3,
+        "linkA": 15,
+        "linkB": 15,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          9.915985,
+          23.821905,
+          77.872839
+        ],
+        "bCm": [
+          9.914151,
+          22.228448,
+          78.686315
+        ],
+        "raCm": 0.7002,
+        "rbCm": 0.6794
+      }
+    },
+    {
+      "id": "RightLittle1",
+      "uuid": "501d1368-a5ef-534e-b584-4d34c4f71482",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 4,
+        "linkA": 17,
+        "linkB": 17,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          7.827349,
+          25.722978,
+          82.002781
+        ],
+        "bCm": [
+          7.802896,
+          25.754998,
+          79.198867
+        ],
+        "raCm": 0.7955,
+        "rbCm": 0.6759
+      }
+    },
+    {
+      "id": "RightLittle2",
+      "uuid": "d7abe4bc-7065-507d-b8c7-38d842898014",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 4,
+        "linkA": 18,
+        "linkB": 18,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          7.802896,
+          25.754998,
+          79.198867
+        ],
+        "bCm": [
+          7.773708,
+          24.891496,
+          78.024932
+        ],
+        "raCm": 0.7691,
+        "rbCm": 0.7753
+      }
+    },
+    {
+      "id": "RightLittle3",
+      "uuid": "f0be13a8-3585-589b-ad29-2134c0d64368",
+      "values": {
+        "side": 1,
+        "feature": 0,
+        "digit": 4,
+        "linkA": 19,
+        "linkB": 19,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          7.773708,
+          24.891496,
+          78.024932
+        ],
+        "bCm": [
+          7.763258,
+          23.285212,
+          78.030584
+        ],
+        "raCm": 0.5024,
+        "rbCm": 0.4769
+      }
+    },
+    {
+      "id": "RightPalm1",
+      "uuid": "bcbcfba0-6f34-5da8-a243-b10add5c4e34",
+      "values": {
+        "side": 1,
+        "feature": 1,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 0,
+        "wristA16": 65535,
+        "wristB16": 65535,
+        "aCm": [
+          7.386666,
+          25.831437,
+          81.565793
+        ],
+        "bCm": [
+          13.406974,
+          26.169185,
+          80.88858
+        ],
+        "raCm": 1.4196,
+        "rbCm": 1.4196
+      }
+    },
+    {
+      "id": "RightPalm2",
+      "uuid": "81879cea-ed74-57ef-a566-0059274a3fec",
+      "values": {
+        "side": 1,
+        "feature": 1,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 0,
+        "wristA16": 65535,
+        "wristB16": 65535,
+        "aCm": [
+          7.566255,
+          25.795332,
+          83.343654
+        ],
+        "bCm": [
+          12.247295,
+          25.982497,
+          82.907829
+        ],
+        "raCm": 1.9815,
+        "rbCm": 1.9815
+      }
+    },
+    {
+      "id": "RightPalm3",
+      "uuid": "f7e1185a-7ff0-51fa-b7c0-aa17e0f342ee",
+      "values": {
+        "side": 1,
+        "feature": 1,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 0,
+        "wristA16": 38356,
+        "wristB16": 58912,
+        "aCm": [
+          7.79892,
+          26.334481,
+          86.36932
+        ],
+        "bCm": [
+          10.185507,
+          26.04914,
+          86.481942
+        ],
+        "raCm": 2.4513,
+        "rbCm": 2.4513
+      }
+    },
+    {
+      "id": "RightPalm4",
+      "uuid": "7707f4e8-f468-5479-a573-443ea08245dd",
+      "values": {
+        "side": 1,
+        "feature": 1,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 0,
+        "wristA16": 9845,
+        "wristB16": 26696,
+        "aCm": [
+          6.371907,
+          27.287501,
+          88.900932
+        ],
+        "bCm": [
+          8.054971,
+          26.203015,
+          89.260803
+        ],
+        "raCm": 2.8426,
+        "rbCm": 2.8426
+      }
+    },
+    {
+      "id": "RightCuff",
+      "uuid": "779cf133-141c-56b5-bf48-85ecd0f9f3c9",
+      "values": {
+        "side": 1,
+        "feature": 2,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 20,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          8.429781,
+          26.838912,
+          88.004351
+        ],
+        "bCm": [
+          6.874353,
+          26.216741,
+          90.493035
+        ],
+        "raCm": 3.5648,
+        "rbCm": 3.5648
+      }
+    },
+    {
+      "id": "RightSleeve",
+      "uuid": "e9aae4e2-edac-5287-913a-9a04a4c39be5",
+      "values": {
+        "side": 1,
+        "feature": 3,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 20,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          6.874353,
+          26.216741,
+          90.493035
+        ],
+        "bCm": [
+          -1.524956,
+          22.857018,
+          103.931929
+        ],
+        "raCm": 3.27,
+        "rbCm": 5.8933
+      }
+    },
+    {
+      "id": "RightMounted1",
+      "uuid": "3936f12e-a988-55dd-89b3-05fcd89ae5a0",
+      "values": {
+        "side": 1,
+        "feature": 4,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 20,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          1.320829,
+          35.163415,
+          91.177492
+        ],
+        "bCm": [
+          -3.011881,
+          34.891394,
+          98.032989
+        ],
+        "raCm": 4.3908,
+        "rbCm": 4.6604
+      }
+    },
+    {
+      "id": "RightMounted2",
+      "uuid": "1a862207-0156-5680-9cff-1de7e3579912",
+      "values": {
+        "side": 1,
+        "feature": 4,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 20,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          6.294588,
+          35.829787,
+          91.738627
+        ],
+        "bCm": [
+          -0.511123,
+          35.402504,
+          102.507069
+        ],
+        "raCm": 4.6297,
+        "rbCm": 4.8887
+      }
+    },
+    {
+      "id": "RightMounted3",
+      "uuid": "362e2862-a45d-5b89-9989-940986468917",
+      "values": {
+        "side": 1,
+        "feature": 4,
+        "digit": 255,
+        "linkA": 20,
+        "linkB": 20,
+        "wristA16": 0,
+        "wristB16": 0,
+        "aCm": [
+          9.142244,
+          34.807031,
+          96.159721
+        ],
+        "bCm": [
+          4.810013,
+          34.535041,
+          103.014461
+        ],
+        "raCm": 4.0614,
+        "rbCm": 4.0047
+      }
+    }
+  ]
+}

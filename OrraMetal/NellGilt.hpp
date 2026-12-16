@@ -79,8 +79,10 @@ inline void apply( Mesh& mesh, std::span<const uint16_t> tags, const cord::Patte
 				if ( work == Work::Petal )
 					petals.push_back( path.back() );
 				cord::bind( mesh, sites, path, changed );
-				cord::anchor( ties, shell, sites, false, sides,
-							  work == Work::Turn ? RolledPiping : LaidThread );
+				const unsigned first = unsigned( ties.rows.size() );
+				cord::anchor( ties, shell, sites, false, sides, RolledPiping );
+				if ( work == Work::Arch )
+					cord::supportSpans( ties, shell, first, p.reserveMm );
 			};
 			auto bead = [&]( Span sites ) {
 				std::vector<unsigned> copies;
@@ -164,9 +166,10 @@ inline void apply( Mesh& mesh, std::span<const uint16_t> tags, const cord::Patte
 					std::rotate( copies.begin() + k, select, select + 1 );
 					sum += rest( copies[k] );
 				}
-				cord::anchorGroup( ties, backing, copies, .25f * sum );
+				cord::anchorGroup( ties, backing, copies, .25f * sum, RolledPiping );
 			};
 			trace( trim, yarn, bead );
+			ties.bridgeIndex.resize( ties.rows.size() );
 		},
 		tags );
 }

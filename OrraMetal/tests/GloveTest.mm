@@ -142,7 +142,7 @@ struct Review {
 		probe.update( rig, tick, cut );
 		auto gpu = probe.read();
 		for ( auto id : trim ) {
-			auto p = point( rig.bones[8], mesh.vertices[id].p.xyz );
+			auto p = point( rig.carried, mesh.vertices[id].p.xyz );
 			rigid = std::max( rigid, simd_distance( p, gpu[id].pos.xyz ) );
 		}
 		for ( unsigned k = 0; k < h.bind.size(); ++k ) {

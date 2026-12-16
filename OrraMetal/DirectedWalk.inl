@@ -4,6 +4,53 @@
 // belongs to Walk, including actual stair placement and braking.
 bool directed = false, facingStep = false;
 float lowered = 0;
+// A settled low stance has its own rear contact. Keep the footprint
+// until the next exchange so stepping out always departs from real toes.
+bool poised = false;
+bool placed() const {
+	return active() || poised;
+}
+
+static Footprint rearPrint( FVector end, double yaw ) {
+	return { end - forward( yaw ) * 36. + forward( yaw + M_PI_2 ) * 14.5, yaw + degree * 12., 0.,
+			 -degree * 21. };
+}
+
+// Check the rear step on level ground. The approach and the actual
+// contact must be available. Stairs retain their surveyed tread solver.
+bool roomBehind( const City& city, V3 point, double yaw ) const {
+	if ( onRun )
+		return false;
+	const auto destination = rearPrint( {}, yaw );
+	const auto p = point + V3{ float( destination.mark.X ), float( destination.mark.Y ), 0.f };
+	if ( std::abs( city.floor( p ) - point.z ) > .2f )
+		return false;
+	const auto open = city.travel( point, p, 11.f, 42.f );
+	return simd_length_squared( p.xy - open.xy ) < .001f;
+}
+
+void prepareRear( const City& city, V3 point, double yaw, float lowRate ) {
+	// On a rise let the old toe come through while both knees still bend.
+	if ( !poised && ( lowered < .19f || lowRate < 0.f ) )
+		return;
+	const bool open = lowered > .18f && lowRate >= 0.f && roomBehind( city, point, yaw );
+	if ( open == poised )
+		return;
+	const FVector origin( point.x, point.y, 0. );
+	if ( !active() && !poised ) {
+		for ( int i = 0; i < 2; i++ )
+			feet[i] = Footprint::listening( i, origin, yaw );
+	}
+	poised = open;
+	placeRest( origin, yaw );
+	if ( !active() ) {
+		facingStep = true;
+		begin( Step::Gather, 1, rest[1], open ? .305 : .245, open ? .047 : .008 );
+	} else if ( step == Step::Gather && moving == 1 ) {
+		redirectStep( Step::Gather, rest[1], open ? .305 : .245, 0. );
+	}
+}
+
 void facingMode( bool holdHeading, float low ) {
 	directed = holdHeading;
 	lowered = low;
@@ -34,10 +81,17 @@ Footprint facingPrint( FVector origin, double yaw, FVector wish, FVector actual,
 void facingStride( FVector origin, double yaw, FVector wish, bool first ) {
 	const auto along = wish.GetSafeNormal2D();
 	const double side = along | forward( yaw + M_PI_2 );
-	const int leading = first ? int( side > .17 ) : 1 - moving;
+	// Step through with the free rear shoe for a forward departure.
+	const bool through = poised && ( along | forward( yaw ) ) > .6;
+	const int leading = first ? int( through || side > .17 ) : 1 - moving;
 	const double pace = std::min( 1., wish.Size2D() / Orra::YardWalkSpeed );
+	// A quiet step spends longer on the shared prints. At a quick
+	// crouch the free boot passes sooner while the other stays planted.
+	const double hurry = FMath::SmoothStep( 12., 144., wish.Size2D() );
+	const double lowTime = std::lerp( .52, .322, hurry ) - std::abs( side ) * std::lerp( .136, .112, hurry );
 	const double duration =
-		.433 - .088 * pace - .125 * std::abs( side ) + .008 * lowered + ( first ? .051 : 0. );
+		std::lerp( .433 - .088 * pace - .125 * std::abs( side ), lowTime, double( lowered ) ) +
+		( first ? .051 : 0. );
 	const double overlap = first ? .077 : .044;
 	auto landing = facingPrint( origin, yaw, wish, first ? FVector{} : wish, leading, duration );
 	begin( first ? Step::Start : Step::Travel, leading, landing, duration, overlap );
@@ -75,14 +129,21 @@ void facingArc( FVector origin, double yaw, double u ) {
 	const auto outside = forward( yaw + M_PI_2 ) * ( moving ? 1. : -1. );
 	const double rise = ( 3.65 - .93 * lowered ) * std::sqrt( close );
 	toe.mark = FMath::Lerp( from.mark, goal.mark, t ) + tangent * pass;
-	// Leave the loaded sole in the world, compensate the free one only.
-	const double gap = ( toe.mark - loaded.mark ) | outside;
-	const double flare = std::max( 0., 14.1 - gap );
-	toe.mark += outside * ( flare + .71 * close * arch );
+	// A new stride can inherit a narrower pair from a run or a turn.
+	// Keep the real print through double support. Open the lane once
+	// the toe rises and give it back before the requested heel arrives.
+	// Replanning an airborne shoe also keeps its current origin and roll.
+	const double lift = arch * arch;
+	const double flight = rise * lift;
+	const double room = FMath::SmoothStep( .18, 1.45, flight );
+	const double shortage = 14.1 - ( ( toe.mark - loaded.mark ) | outside );
+	const double edge = std::max( 0., .5 - std::abs( shortage ) );
+	const double flare = std::max( 0., shortage ) + .5 * edge * edge;
+	toe.mark += outside * ( room * flare + .71 * close * lift );
 	toe.yaw = from.yaw + std::remainder( goal.yaw - from.yaw, 2. * M_PI ) * t;
-	toe.pitch = FMath::Lerp( from.pitch, goal.pitch, t ) - degree * ( 2.5 + 1.8 * close ) * arch * arch;
-	toe.roll = FMath::Lerp( from.roll, goal.roll, t ) + degree * ( moving ? 1. : -1. ) * 1.48 * arch;
-	toe.clearance = from.clearance * ( 1. - t ) + rise * arch * arch;
+	toe.pitch = FMath::Lerp( from.pitch, goal.pitch, t ) - degree * ( 2.5 + 1.8 * close ) * lift;
+	toe.roll = FMath::Lerp( from.roll, goal.roll, t ) + degree * ( moving ? 1. : -1. ) * 1.48 * lift;
+	toe.clearance = from.clearance * ( 1. - t ) + flight;
 	const double peel = std::clamp( heelPitch( origin, loaded ), -7. * degree, 0. );
 	const double settle = stopping() ? rest[1 - moving].pitch : 0.;
 	loaded.pitch = FMath::Lerp( loadPitch, std::min( peel, settle ), ease( elapsed / .14 ) );

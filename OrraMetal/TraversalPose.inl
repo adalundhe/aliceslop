@@ -74,6 +74,11 @@ void beginTraversal( Rig& rig, bool cut ) {
 bool departing() const {
 	return traversal.engaged() && traversal.phase == approach.phase;
 }
+float lowDrive() const {
+	const float ceiling =
+		std::lerp( float( Orra::YardWalkSpeed ), gesture::LowPace::fullTransfer, traversal.low );
+	return FMath::SmoothStep( 0.f, 116.f, ceiling );
+}
 float traversalWeight() const {
 	return std::max( traversal.low, traversal.shape().weight );
 }
@@ -84,27 +89,20 @@ static FVector contactLocal( const Rig& rig, V3 p ) {
 	p -= rig.position;
 	return local( { p.x, p.y, p.z }, rig.yaw );
 }
-void traversalLook( FRotator& gaze ) const {
+void traversalLook( FRotator& gaze, const gesture::LowCarriage& stance ) const {
 	const auto& p = traversal.shape();
-	gaze += FRotator( -3.4 * traversal.low - 1.6 * traversal.lowRate, 0., 0. );
+	gaze += FRotator( stance.value( &gesture::LowCarriage::Curve::chinDeg ) -
+						  stance.gait( &gesture::TravellingPose::Shape::chinDownDeg ) - 2.9 * stance.rate,
+					  5.5 * stance.weight * stance.lateral, -1.6 * stance.exchange * stance.weight );
 	gaze = gaze * ( 1. - p.weight );
 	gaze += attitude( p.gaze ) * p.weight;
 }
-void traversalSpine( FRotator& pelvis, FRotator& chest, Orra::FTrunkPose& pose ) {
+void traversalSpine( FRotator& pelvis, FRotator& chest, Orra::FTrunkPose& pose,
+					 const gesture::LowCarriage& stance ) {
 	const auto& p = traversal.shape();
 	const float low = traversal.low, t = p.weight;
-	if ( low > 0.f ) {
-		// A low step shortens at the hip. The lifted shoulder and
-		// opposing obliques continue through the receiving heel.
-		const float side = std::sin( contactPhase ) * travel;
-		const float push = std::cos( contactPhase ) * travel;
-		const float yield = low + .036f * traversal.lowRate;
-		centre += FVector( -8.4 * low - .93 * push * low, 1.42 * side * low, -25.8 * low + 1.4 * push * low );
-		pelvis += FRotator( -6.5 * low, 4.1 * side * low, -2.2 * side * low );
-		pose.Lower += FRotator( -8.1 * yield, -1.7 * side * low, .7 * side * low );
-		pose.Ribs += FRotator( -6.3 * yield, -2.9 * side * low, 1.2 * side * low );
-		chest += FRotator( -25.3 * yield, -5.8 * side * low, 3.1 * side * low );
-	}
+	if ( low > 0.f )
+		stance.turn( pelvis, chest, pose );
 	if ( t > 0 ) {
 		centre = FMath::Lerp( centre, hipCentre + FVector( p.shift.x, p.shift.y, p.shift.z ), t );
 		auto turn = [&]( FRotator& x, V3 goal ) {
@@ -123,8 +121,8 @@ void traversalSpine( FRotator& pelvis, FRotator& chest, Orra::FTrunkPose& pose )
 		const float grip = p.hand[i].load, sole = p.foot[i].load;
 		const float lift = p.hand[i].weight * ( traversal.vaulting() ? -1.f : 1.f );
 		const float twist = s * ( p.bank + .3f * std::sin( contactPhase ) * low * travel );
-		pose.Clavicle[i] +=
-			FRotator( 4.3 * lift + 2.2 * grip, -s * ( 5.8 * std::abs( lift ) + 2.4 * low ), -s * 1.8 * grip );
+		pose.Clavicle[i] += FRotator( 4.3 * lift + 2.2 * grip,
+									  -s * ( 5.8 * std::abs( lift ) + stance.clavicle( s ) ), -s * 1.8 * grip );
 		pose.WallDrive[0][i] += .21f * grip + .13f * sole + .06f * low;
 		pose.WallDrive[1][i] += .14f * pull + .12f * sole;
 		pose.WallDrive[2][i] += .19f * grip + .08f * low;
@@ -134,12 +132,10 @@ void traversalSpine( FRotator& pelvis, FRotator& chest, Orra::FTrunkPose& pose )
 		pose.Effort[10 + i] += .11f * low + .13f * pull;
 	}
 }
-void traversalArm( int i, FRotator& arm, float& elbow ) const {
+void traversalArm( int i, FRotator& arm, float& elbow, const gesture::LowCarriage& stance ) const {
 	const float s = i ? 1.f : -1.f;
-	const float low = traversal.low;
-	const float counter = std::sin( contactPhase ) * travel * s;
-	arm += FRotator( ( 10.4 - 6.7 * counter ) * low, ( -4.7 * s ) * low, ( -9.8 * s ) * low );
-	elbow += low * ( 21.f - 6.8f * counter + 1.2f * traversal.lowRate );
+	if ( traversal.low > 0 )
+		stance.reach( i, arm, elbow );
 	const auto& p = traversal.shape();
 	arm += FRotator( 11. * p.weight, -6. * s * p.weight, -10. * s * p.weight );
 	elbow += p.weight * 14.f;
@@ -215,7 +211,13 @@ void traversalAnkle( const Rig& rig, int i, FVector& ankle, FQuat& sole, bool& f
 void traversalKnee( const Rig& rig, int i, FVector delta, FVector& pole ) const {
 	const auto& p = traversal.shape();
 	const double s = i ? 1. : -1.;
-	pole.Y += .21 * s * traversal.low;
+	if ( traversal.low > 0.f ) {
+		const gesture::LowCarriage stance( traversal.low, traversal.lowRate, strideDrive, 0., 0., 0.,
+										   lowDrive() );
+		const double open = stance.value( &gesture::LowCarriage::Curve::kneeDeg );
+		const double line = 1. - .37 * stance.pace + .14 * s * ( 1. - stance.pace );
+		pole.Y += s * std::tan( degree * open * line );
+	}
 	if ( departing() && p.foot[i].weight < 1.f ) {
 		auto from = FQuat( { 0, 0, 1 }, approach.yaw - rig.yaw ).RotateVector( approach.pole[i] );
 		pole = FMath::Lerp( from, pole, p.foot[i].weight );
@@ -242,7 +244,6 @@ void traversalHand( const Rig& rig, M4 ( &bone )[18], int i, HandKey& key ) cons
 	if ( w <= 0 )
 		return;
 	const bool palm = ( traversal.hands() & ( 1u << i ) ) != 0;
-	const float close = p.curl[i];
 	const double sign = i ? 1. : -1.;
 	const int k = 3 + 3 * i;
 	const FVector shoulder( -1, 15.75 * sign, 135.6 ), elbow( -3.88, 21.915 * sign, 107.7 ),
@@ -253,32 +254,39 @@ void traversalHand( const Rig& rig, M4 ( &bone )[18], int i, HandKey& key ) cons
 			   hand0 = FaceDrive::spinOf( bone[k + 2] );
 	auto aim = contactLocal( rig, p.hand[i].at );
 	auto task = hand0;
+	const bool rail = traversal.site.form == TravelSurface::Form::Ladder;
+	const bool cap = traversal.site.form == TravelSurface::Form::Cap;
+	const float yaw = atan2f( traversal.site.forward.y, traversal.site.forward.x ) - rig.yaw;
+	const FVector front( std::cos( yaw ), std::sin( yaw ), 0. ), across( -front.Y, front.X, 0. ),
+		up( 0., 0., 1. );
+	const auto& station = rail ? digits::rung( i ) : digits::seat( i, !cap );
+	double plantedHeight = station.wristCm.z;
 	if ( palm ) {
-		auto fold = [&]( float& v, float target ) { v = std::lerp( v, target, w ); };
-		fold( key.grip, .47f * close );
-		fold( key.cup, .23f * close );
-		fold( key.oppose, .32f + .53f * close );
-		fold( key.clear, .67f );
-		fold( key.wrap, .97f * close );
-		for ( int d = 0; d < 5; ++d ) {
-			float order = .73f + .075f * d;
-			fold( key.base[d], d ? close * .74f * order : .46f * close );
-			fold( key.middle[d], d ? close * 1.07f * order : .28f * close );
-			fold( key.tip[d], d ? close * .84f * order : .39f * close );
-			fold( key.roll[d], d ? .52f * close : 0.f );
-			fold( key.spread[d], d ? .23f * ( 1 - close ) : .27f );
-		}
 		const auto& bones = OrraGlove::Bones[i];
-		auto pad = bones[2][1].Head - wrist;
-		auto radial = bones[1][1].Head - bones[4][1].Head;
-		const float yaw = atan2f( traversal.site.forward.y, traversal.site.forward.x ) - rig.yaw;
-		const FVector across( -sin( yaw ), cos( yaw ), 0 );
-		const bool rail = traversal.site.form == TravelSurface::Form::Ladder;
-		const bool cap = traversal.site.form == TravelSurface::Form::Cap;
-		const double slope = rail ? -.16 : cap ? -.04 : .055;
-		task = FaceDrive::alignPalm( pad, radial, { cos( yaw ), sin( yaw ), slope }, across * ( -sign ) );
-		aim += FVector( 0, 0, rail ? 2.1 : 1.47 ) - task.RotateVector( pad * ( rail ? .89 : .66 ) );
+		const auto pad = bones[2][1].Head - wrist;
+		const auto radial = bones[1][1].Head - bones[4][1].Head;
+		const auto& v = station;
+		// The fixed station includes both wrist offset and grasp axes.
+		// Loading moves the fingers independently of the elbow orbit.
+		digits::offer( key, v, FMath::SmoothStep( 0.f, .88f, w ), p.hand[i].load );
+		digits::withdraw( key, i, p.aperture[i] * w );
+		task = FaceDrive::alignPalm( pad, radial, front + across * v.turn + up * v.slope,
+									 ( across + up * v.bank ) * ( -sign ) );
+		auto seat = front * v.wristCm.x + across * v.wristCm.y + up * v.wristCm.z;
+		if ( rail && p.roll[i] > 0.f ) {
+			// Carry the wrist and palm together about the same fixed axis.
+			// This rise is part of the support, not free arm travel.
+			const auto& r = digits::roll( i );
+			const auto pivot = front * r.pivotCm;
+			const FQuat roll( across, p.roll[i] * r.turnRad );
+			seat = pivot + roll.RotateVector( seat - pivot );
+			plantedHeight = seat.Z;
+			task = roll * task;
+			digits::unhook( key, i, p.roll[i] * w );
+		}
+		aim += seat;
 	}
+
 	// Bend from the received pose. Rotate the whole hinge about its
 	// real two-link circle, then pass axial twist into the forearm.
 	const double swing = 4. * w * ( 1. - w );
@@ -309,6 +317,24 @@ void traversalHand( const Rig& rig, M4 ( &bone )[18], int i, HandKey& key ) cons
 		const double incoming = 1. - FMath::SmoothStep( .22, .35, double( traversal.fraction() ) );
 		target += FVector( -6.6, 0., 9.7 ) * ( swing * high * incoming );
 	}
+	// Lead the palm over the projecting edge. A straight segment
+	// between hanging and reaching positions cuts across the solid.
+	if ( palm && !rail && !cap ) {
+		const auto& bones = OrraGlove::Bones[i];
+		const double reach = ( bones[2][3].Tail - wrist ).Size();
+		const double below = FMath::SmoothStep( 0., reach, aim.Z - c.Z );
+		const double outside = FMath::SmoothStep( -reach * .4, 0., ( aim - c ) | front );
+		const auto clearance = p.clearance[i];
+		target += ( up * clearance.y - front * clearance.x ) * ( reach * below * outside * swing );
+	}
+	// Once the pads clear, leave room in front of the shoulder. A straight
+	// line from overhead to rest folds the hand through the elbow plane.
+	// The old surface bounds the arc, even on a short drop.
+	if ( p.releaseSteps && palm ) {
+		const double room = ( aim - target ) | front;
+		const double arc = .52 * l * FMath::SmoothStep( 0., l, room );
+		target += front * ( swing * arc );
+	}
 	const auto axis = ( target - a ).GetSafeNormal( 1.e-9, FVector( 1, 0, 0 ) );
 	const double length = ( target - a ).Size();
 	double d = std::clamp( length, std::abs( u - l ) + .44, limit );
@@ -320,17 +346,60 @@ void traversalHand( const Rig& rig, M4 ( &bone )[18], int i, HandKey& key ) cons
 		const double t = std::clamp( ( length - limit + cushion ) / width, 0., 1. );
 		d = limit - cushion + width * t * ( 1. - t * t + .5 * t * t * t );
 	}
+	// Reserve flexion while a released arm traverses its reach limit.
+	// The ramp vanishes at both sockets of the handoff. A loaded hand
+	// stays exactly on its original station.
+	const bool mount = traversal.phase == Traversal::Phase::Mount || traversal.phase == Traversal::Phase::Leave;
+	const bool released =
+		traversal.phase == Traversal::Phase::Fall || traversal.phase == Traversal::Phase::Receive;
+	if ( palm && ( mount || released ) ) {
+		const double edge =
+			mount ? 2.75
+				  : 8.6 * FMath::SmoothStep( 0., .12, 1. - w ) * FMath::SmoothStep( 0., .12, double( w ) );
+		if ( edge > 0. && length > limit - edge ) {
+			const double depth = std::max( 0., limit + edge - length );
+			d = limit - depth * depth / ( 4. * edge );
+		}
+	}
 	target = a + axis * d;
 	auto plane = [&]( FVector v ) {
 		return ( v - axis * ( v | axis ) ).GetSafeNormal( 1.e-9, FVector( 0, sign, 0 ) );
 	};
 	auto from = plane( FQuat::FindBetweenVectors( c - a, axis ).RotateVector( b - a ) );
-	const bool rail = traversal.site.form == TravelSurface::Form::Ladder;
-	const bool cap = traversal.site.form == TravelSurface::Form::Cap;
 	const auto transport = FQuat::FindBetweenVectors( FVector( 1., 0., 0. ), axis );
-	auto out = rail ? transport.RotateVector( { 0, sign * .52, -.86 } )
-					: plane( FVector( cap ? -1.35 : -1.21, sign * 1.05, cap ? -.35 : -.63 ) );
-	auto pole = plane( FMath::Lerp( from, out, w ) + plane( FVector( 0, sign, -.28 ) ) * ( .47 * swing ) );
+	// Parallel transport the elbow preference as the hand passes
+	// shoulder height. A projected downward pole changes sides here.
+	const auto out = rail ? transport.RotateVector( { 0, sign, i ? -.14 : -.21 } )
+						  : plane( FVector( cap ? -1.35 : -1.21, sign * 1.05, cap ? -.35 : -.63 ) );
+	// Preserve the strength of the tangent. Normalizing the lateral hint
+	// separately flips the elbow when the reach passes through that ray.
+	const auto lateral = FVector( 0, sign, -.28 ).GetSafeNormal();
+	auto pole = plane( FMath::Lerp( from, out, w ) + lateral * ( .47 * swing ) );
+	if ( palm && traversal.mantling() ) {
+		// As the chest clears the edge the elbow passes outside it.
+		// Keep the shoulder, wrist and both segment lengths fixed.
+		const auto level = FaceDrive::spinOf( bone[0] );
+		const FVector near = level.Inverse().RotateVector( target - a );
+		const double below = FMath::SmoothStep( 5., 33., -near.Z );
+		const auto away = plane( level.RotateVector( { .36, sign, 0. } ) );
+		const auto preference = plane( FMath::Lerp( pole, away, .90 * below * w ) );
+		const auto neutral = task.RotateVector( ( wrist - elbow ).GetSafeNormal() );
+		const double bend = std::clamp( ( 1. - ( neutral | axis ) ) * .93, .0, 1. );
+		static constexpr ArmReach shoulderPath{ .3, 1.32, .95, .15 };
+		// For a deep support the elbow can orbit farther around a
+		// low wrist. A shallow hook needs room for the sleeve.
+		const double follow = std::lerp( 1., double( station.lowOrbit ), below );
+		pole = shoulderPath.pole( axis, preference, neutral, bend * w * follow );
+		if ( rail && p.passage[i] > 0.f ) {
+			const auto origin = contactLocal( rig, traversal.site.origin );
+			const double room = traversal.site.halfWidth - std::abs( ( target - origin ) | across );
+			// Move on the actual hinge circle. Both sockets and the authored
+			// wrist remain fixed, even as the elbow threads past a post.
+			const double turn = digits::passage( i, room, u, l, p.passage[i] );
+			pole = FQuat( axis, turn ).RotateVector( pole );
+		}
+	}
+
 	const double along = ( u * u - l * l + d * d ) / ( 2 * d );
 	const auto hinge = a + axis * along + pole * std::sqrt( std::max( 0., u * u - along * along ) );
 	auto upper = FQuat::FindBetweenVectors( b - a, hinge - a ) * upper0;
@@ -339,6 +408,30 @@ void traversalHand( const Rig& rig, M4 ( &bone )[18], int i, HandKey& key ) cons
 	auto palmQ = lower * lower0.Inverse() * hand0;
 	if ( palm )
 		palmQ = FQuat::Slerp( palmQ, task, w * w * ( 3. - 2. * w ) );
+	if ( palm && traversal.mantling() ) {
+		const auto& bones = OrraGlove::Bones[i];
+		const double radius = ( bones[2][3].Tail - wrist ).Size() + resources::HandSupport::Nell.data.skinCm;
+		const double rise = rig.position.z + target.Z - ( traversal.site.origin.z + plantedHeight );
+		static constexpr ArmReach roll{ .76, .84, .96, .17 };
+		const auto free =
+			roll.orient( palmQ, ( wrist - elbow ).GetSafeNormal(), ( target - hinge ).GetSafeNormal(), w );
+		// A hand between rungs can be below the top of the ladder.
+		// Include its withdrawal from the front plane before releasing
+		// the wrist to the moving forearm.
+		const double peel = rail ? -double( traversal.site.along( p.hand[i].at ) ) : 0.;
+		palmQ = ArmReach::released( palmQ, free, std::max( rise, peel ), radius );
+	}
+	const double lift = traversal.vaulting() ? double( p.hand[i].at.z - traversal.site.origin.z ) : 0.;
+	if ( palm && traversal.vaulting() ) {
+		// Pressure has left the cap. As the glove peels up, let the
+		// forearm carry its orientation instead of folding a free wrist
+		// against the surface normal. Keep both measured sockets fixed.
+
+		const double free = FMath::SmoothStep( 0., 8.5, lift ) * FMath::SmoothStep( 0., .36, double( w ) );
+		static constexpr ArmReach peel{ .76, .84, .96, .17 };
+		palmQ =
+			peel.orient( palmQ, ( wrist - elbow ).GetSafeNormal(), ( target - hinge ).GetSafeNormal(), free );
+	}
 	auto bend = upper.Inverse() * lower;
 	auto pronation = lower.Inverse() * palmQ;
 	Orra::DistributeTwist( true, elbow - shoulder, wrist - elbow, bend, pronation, w );
@@ -351,7 +444,11 @@ void traversalHand( const Rig& rig, M4 ( &bone )[18], int i, HandKey& key ) cons
 		const double heading = atan2( traversal.site.forward.y, traversal.site.forward.x ) - rig.yaw;
 		auto normal = cap ? FVector( 0, 0, 1 ) : FVector( -cos( heading ), -sin( heading ), rail ? .05 : .36 );
 		const double sine = simd_dot( simd_cross( axle.xyz(), normal.xyz() ), shaft.xyz() );
-		const double roll = ( cap ? .92 : .48 ) * std::tanh( 1.9 * sine ) * w;
+		// While the palm takes pressure the trim has to roll away
+		// from the rail. Release that axial demand with the lifted pad,
+		// before the shaft swings through the direction of its normal.
+		const double bearing = cap ? 1. - FMath::SmoothStep( 6., 18., lift ) : 1.;
+		const double roll = ( cap ? .92 : .48 ) * std::tanh( 1.9 * sine ) * ( w * bearing );
 		auto forearmTurn = FQuat( ( wrist - elbow ).GetSafeNormal(), roll );
 		lower = lower * forearmTurn;
 		pronation = forearmTurn.Inverse() * pronation;

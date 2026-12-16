@@ -51,21 +51,30 @@ public:
 		}
 	}
 
+	size_t size() const { return selected.size(); }
+	enum class Surface { Separate, Same };
 	// Shell sites have already met the outer layer. Keep them fixed.
 	// Turned lips, linings and trim may separate or move tangentially.
-	void support( const FacingBacking& facing, V3 p, const auto& pin, const auto& bind, bool shell, bool trim ) {
+	void support( const FacingBacking& facing, V3 p, const auto& pin, const auto& bind, bool shell, bool trim,
+				  Surface surface = Surface::Separate ) {
 		ClosestLayer q( facing, p, reach, 1.f );
 		if ( !q.found || q.range < 1.e-4f )
 			return;
 		Fold::Stop s{};
 		s.point = p;
+		s.backed = surface == Surface::Same;
 		s.normal = ( p - q.point ) / q.range;
 		// A chart may double back inside one cell. Keep a separate
 		// closest witness for each facing direction and each trim layer.
 		uint32_t dir = unsigned( ( atan2f( s.normal.y, s.normal.x ) * .15915494309f + 1.f ) * 8 ) & 7;
-		uint32_t cell = ( pin.tap( 0 ) << 8 ) | ( unsigned( trim ) << 7 ) |
-						( ( pin.st >> 31 ) << 6 ) | ( ( ( pin.st >> 15 ) & 1 ) << 4 ) |
-						( dir << 1 ) | unsigned( s.normal.z >= 0 );
+		uint32_t cell = ( pin.tap( 0 ) << 8 ) | ( unsigned( trim ) << 7 ) | ( ( pin.st >> 31 ) << 6 ) |
+						( ( ( pin.st >> 15 ) & 1 ) << 4 ) | ( dir << 1 ) | unsigned( s.normal.z >= 0 );
+		// Two sides of one cut can use the same four guides. Preserve
+		// distinct signed sensitivities in separate quarter cells. Do
+		// not let the unrelated hem and lining replace these contacts.
+		if ( surface == Surface::Same )
+			cell = ( 1u << 31 ) | ( pin.tap( 0 ) << 8 ) | ( ( pin.st >> 30 ) << 6 ) |
+				   ( ( ( pin.st >> 14 ) & 3u ) << 4 ) | ( dir << 1 ) | unsigned( s.normal.z >= 0 );
 		auto prev = lookup.find( cell );
 		if ( prev != lookup.end() && selected[prev->second].distance <= q.range )
 			return;
@@ -78,7 +87,7 @@ public:
 		s.bary = { 1.f - b - c, b, c };
 		// Reserve up to one clearance per face. Thin authored joins
 		// retain at least one third of their original free travel.
-		s.room = std::min( clearance, ( 2.f / 3.f ) * q.range );
+		s.room = std::min( surface == Surface::Same ? .5f * clearance : clearance, ( 2.f / 3.f ) * q.range );
 		std::map<uint16_t, float> weights;
 		auto add = [&]( const auto& chart, float scale ) {
 			auto site = weave::LayerSite::from( chart );

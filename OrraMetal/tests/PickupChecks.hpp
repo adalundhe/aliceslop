@@ -1,5 +1,6 @@
 #pragma once
 #include "Dress.hpp"
+#include "RuffleChecks.hpp"
 #include <cstdio>
 
 namespace orra::pickupChecks {
@@ -91,6 +92,7 @@ struct Report {
 		}
 		if ( wool.size() < 6 * 396 * 77 || silk.size() < 6 * 396 * 4 || cotton.size() != 3 * 14136 )
 			throw std::runtime_error( "Incomplete return or petticoat" );
+		ruffleChecks::check( mesh, study, cotton );
 		for ( unsigned i = 0; i < fold.size(); ++i )
 			fold[i] = { wool[6 * i], silk[6 * ( 3 * 396 + i ) + 5] };
 		for ( unsigned i = 0; i < loop.size(); ++i ) {

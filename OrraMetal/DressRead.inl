@@ -58,9 +58,34 @@ DressPin DressStudy::pin( Cut type, V3 p, uint32_t site ) const {
 		x -= -3.88f + 2.88f * t + 11.895f * w;
 		y -= side * ( 21.915f - 6.165f * t + 4.758f * w );
 	}
-	float u = f.pattern == Fan ? std::clamp( ( y + 24.f ) / 51.f, 0.f, 1.f ) * ( f.columns - 1 )
-							   : ( 1.f + atan2f( y, x ) * .159154943091895f ) * f.columns;
-	float v = std::clamp( ( p.z - f.bottom ) / ( f.top - f.bottom ), 0.f, 1.f ) * ( f.rows - 1 );
+	float u, v;
+	if ( type == Under ) {
+		const V2 cell = cotton.at( p );
+		u = cell.x * f.columns;
+		v = cell.y * ( f.rows - 1 );
+	} else {
+		u = f.pattern == Fan ? std::clamp( ( y + 24.f ) / 51.f, 0.f, 1.f ) * ( f.columns - 1 )
+							 : ( 1.f + atan2f( y, x ) * .159154943091895f ) * f.columns;
+		v = std::clamp( ( p.z - f.bottom ) / ( f.top - f.bottom ), 0.f, 1.f ) * ( f.rows - 1 );
+	}
+	if ( type == Skirt || type == Pleat ) {
+		const float pitch = ( f.top - f.bottom ) / float( f.rows - 1 );
+		const float join = f.top - 2.f * pitch;
+		if ( p.z > join ) {
+			const auto& sewn = type == Skirt ? woolEdge : silkEdge;
+			float drop = sewn.drop( p, join, pitch );
+			// The fluted NS01 beds are fixed to the pelvis. Use their
+			// measured radius and transition in the host chart, too.
+			float gap = std::min( simd_distance( p, sashBed[0] ), simd_distance( p, sashBed[1] ) );
+			// The second foot sits on a rib. Pin its actual backing
+			// triangle and attenuate only the existing local blend.
+			if ( type == Pleat )
+				for ( auto a : sashSupport )
+					gap = std::min( gap, .36f + ( 1.20f / .36f ) * simd_distance( p, a ) );
+			const float t = std::clamp( ( gap - .36f ) / 1.20f, 0.f, 1.f );
+			v = float( f.rows - 1 ) - drop * ( t * t * ( 3.f - 2.f * t ) );
+		}
+	}
 	auto row = std::min( f.rows - 2, unsigned( v ) );
 	unsigned col = unsigned( u ) % f.columns;
 	unsigned right = ( col + 1 ) % f.columns;
@@ -124,8 +149,29 @@ std::shared_ptr<const DressStudy> DressStudy::fit( Mesh& mesh, std::span<const u
 		area[b] += m;
 		area[c] += m;
 	}
+	// Last outer quads, before the turned facing and decorative
+	// cords. The outer edge joins corners five and four on both
+	// possible diagonals. Use the original, evaluated coordinates.
+	auto fitEdge = [&]( auto& edge, size_t first, unsigned width, unsigned rows, unsigned tag ) {
+		const size_t count = 6 * size_t( width ) * rows;
+		if ( first > mesh.indices.size() || count > mesh.indices.size() - first )
+			throw std::invalid_argument( "Missing outer waist course" );
+		auto corner = [&]( unsigned col, unsigned local ) -> V3 {
+			const auto id = mesh.indices[first + count - 6 * width + 6 * col + local];
+			if ( id >= tags.size() || tags[id] != tag || mesh.vertices[id].uv.w != 7.f )
+				throw std::invalid_argument( "Wrong material at waist" );
+			return mesh.vertices[id].p.xyz;
+		};
+		edge.fit(
+			width, [&]( unsigned j ) { return corner( j, 5 ); }, [&]( unsigned j ) { return corner( j, 4 ); } );
+	};
+	fitEdge( study->woolEdge, study->woolIndex, nellFacing::woolColumns, nellFacing::woolRows,
+			 nellFacing::wool );
+	fitEdge( study->silkEdge, study->pleatIndex, nellFacing::sectors, nellFacing::rows, nellFacing::label );
+	study->sashBed = sashBedPoints( mesh, tags );
 	std::vector<V3> witness( n, V3{} );
 	const nellFold::Cut turn( mesh, tags );
+	study->cotton = turn.ruffle();
 	study->pins.reserve( 300000 );
 	for ( unsigned i = 0; i < tags.size(); ++i ) {
 		const auto& v = mesh.vertices[i];
@@ -191,6 +237,23 @@ std::shared_ptr<const DressStudy> DressStudy::fit( Mesh& mesh, std::span<const u
 					mobility = std::clamp( std::abs( g.restCm.y ) / 8.f, 0.f, 1.f );
 				g.freeM = .01f * mobility * f.excursionCm;
 				g.drive *= mobility;
+				// The applied fold may turn over its supporting panel.
+				// Half a hanging course limits the transverse travel
+				// under pressure. Do not change the passive drive or
+				// disturb the fitted attachment and the free hem.
+				if ( i == Skirt || i == Pleat ) {
+					const bool sewn = y + 1 == f.rows;
+					const float pitch = ( f.top - f.bottom ) / float( f.rows - 1 );
+					const float below = std::clamp( float( y ) - float( f.rows - 6 ), 0.f, 2.f ) * .5f;
+					float rest = y + 3 >= f.rows ? f.excursionCm : 100.f * g.freeM;
+					if ( sewn ) {
+						g.freeM = 0;
+						g.drive = 0;
+					} else {
+						g.freeM = .01f * rest;
+						g.pressCm = std::max( rest, .5f * pitch * below );
+					}
+				}
 			}
 	}
 	for ( auto& f : study->cut ) {
@@ -319,8 +382,6 @@ std::shared_ptr<const DressStudy> DressStudy::fit( Mesh& mesh, std::span<const u
 			throw std::invalid_argument( "Unbound silk facing" );
 		*pin = study->pin( Pleat, mesh.vertices[site].p.xyz, site );
 	}
-	nellFacing::bindLayers( mesh, *study );
-	turn.fit( *study );
 	const auto cords = nellCouching::attach(
 		mesh, tags,
 		[&]( unsigned row ) {
@@ -338,11 +399,102 @@ std::shared_ptr<const DressStudy> DressStudy::fit( Mesh& mesh, std::span<const u
 		const auto& v = mesh.vertices[site];
 		*pin = study->pin( piece( int( v.uv.w ), tags[site] ), v.p.xyz, site );
 	}
+	// The brass foot sits on the raised rib after fitting. Its
+	// individual knot has zero motion, yet sewTrim also reads three
+	// panel corners to place the section. Keep those material sites
+	// and all their coincident splits fixed to the same seat.
+	const auto bed = sashBedSites( mesh, tags );
+	const auto& ties = study->ties;
+	auto root = std::find( ties.copies.begin(), ties.copies.end(), bed[1] );
+	if ( root == ties.copies.end() )
+		throw std::invalid_argument( "Missing sash rib attachment" );
+	const size_t key = size_t( root - ties.copies.begin() );
+	auto at = std::find_if( ties.rows.begin(), ties.rows.end(), [&]( const auto& row ) {
+		return row.first <= key && key < size_t( row.first ) + row.count;
+	} );
+	if ( at == ties.rows.end() || at->count < 4 )
+		throw std::invalid_argument( "Missing sash support section" );
+	const std::array<unsigned, 3> corner{ at->a, at->b, at->c };
+	for ( unsigned k = 0; k < corner.size(); ++k ) {
+		const auto id = corner[k];
+		const auto& v = mesh.vertices.at( id );
+		if ( tags[id] != 771 || v.uv.w != 7.f || v.p.w != 3.f ||
+			 !( v.p.z > 100.5f && simd_distance( v.p.xyz, study->sashBed[1] ) < 1.56f ) )
+			throw std::invalid_argument( "Wrong sash support face" );
+		study->sashSupport[k] = v.p.xyz;
+	}
+	for ( auto& row : study->pins ) {
+		const auto id = row.site;
+		if ( tags[id] != 771 )
+			continue;
+		const auto& v = mesh.vertices[id];
+		if ( v.uv.w == 7.f && std::any_of( study->sashSupport.begin(), study->sashSupport.end(), [&]( V3 x ) {
+				 return simd_distance_squared( v.p.xyz, x ) < .36f * .36f;
+			 } ) )
+			row = study->pin( Pleat, v.p.xyz, id );
+	}
+	auto seated = [&]( unsigned id ) {
+		auto pin = std::lower_bound( study->pins.begin(), study->pins.end(), id,
+									 []( const DressPin& p, unsigned k ) { return p.site < k; } );
+		if ( pin == study->pins.end() || pin->site != id ||
+			 LayerSite::from( *pin ).pressedCm( study->panel.guide ) != 0.f )
+			throw std::invalid_argument( "Moving sash attachment" );
+	};
+	seated( bed[0] );
+	for ( auto id : corner )
+		seated( id );
+	for ( unsigned j = 0; j < at->count; ++j )
+		seated( ties.copies.at( at->first + j ) );
+	// Fit layer supports once, after final registration of the silk.
+	nellFacing::bindLayers( mesh, *study );
+	turn.fit( *study );
+	// Bind the complete, fitted bell. Only the three continuous inner
+	// surfaces determine shin clearance. Embroidery and the outer apron
+	// can reach the ground, but cannot redefine the inner aperture.
+	auto hanging = [&]( unsigned id ) {
+		auto k = piece( int( mesh.vertices.at( id ).uv.w ), tags[id] );
+		return k >= Skirt && k < Cuts;
+	};
+	study->reach.fit( mesh, *study, hanging, [&]( const auto& accept ) { turn.interior( *study, accept ); } );
+	study->warp.fit( study->reach.shin, 90.f, 20.f, 40 );
+	// Use the as-sewn wool after NB02. Locate a complete course at
+	// each guide level. The lowest one sits just above the shaped hem.
+	constexpr unsigned width = nellFacing::woolColumns;
+	constexpr float aim[]{ 70.f, 50.f, 33.f };
+	unsigned course[3]{};
+	float delta[]{ 1.e5f, 1.e5f, 1.e5f };
+	const auto wool = [&]( unsigned row, unsigned col ) -> V3 {
+		const unsigned id = mesh.indices.at( study->woolIndex + 6 * ( row * width + col ) );
+		const auto& v = mesh.vertices.at( id );
+		if ( tags[id] != nellFacing::wool || v.uv.w != 7.f )
+			throw std::invalid_argument( "Missing woven course" );
+		return v.p.xyz;
+	};
+	for ( unsigned row = 0; row < nellFacing::woolRows; ++row ) {
+		float z = 0;
+		for ( unsigned j = 0; j < width; ++j )
+			z += wool( row, j ).z;
+		for ( unsigned k = 0; k < 3; ++k ) {
+			const float d = std::abs( z / width - aim[k] );
+			if ( d < delta[k] ) {
+				course[k] = row;
+				delta[k] = d;
+			}
+		}
+	}
+	if ( course[0] <= course[1] || course[1] <= course[2] )
+		throw std::invalid_argument( "Overlapping weft bindings" );
+	study->course.fit( width, 90.f, 20.f, [&]( unsigned k, unsigned j ) { return wool( course[k], j ); } );
 	fprintf( stderr, "Couching %zu fitted ORR2 sites\n", cords.size() );
 	fprintf( stderr, "Silk facing %zu sites rebound, %zu layer supports\n", facing.size(),
 			 study->layers.contacts.size() );
 	fprintf( stderr, "Dress %d cuts, %zu bound sites, %zu/%zu active guides, %zu constraints, %zu sewn spans\n",
 			 int( Cuts ), study->pins.size(), size_t( std::count( used.begin(), used.end(), true ) ), n,
 			 panel.edge.size(), study->stitches );
+	study->stock = std::make_shared<const StockFit>( mesh, *study );
+	study->contact.fit( mesh, *study );
+	study->contact.pairLayers( study->cut[Skirt], study->cut[Pleat], panel.guide );
+	fprintf( stderr, "Bound %zu pressure sites in %zu patches\n", study->contact.sites.size(),
+			 study->contact.blocks.size() );
 	return study;
 }

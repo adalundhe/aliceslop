@@ -73,6 +73,7 @@ struct SurfaceProbe {
 		n = Nell::Cervical( p.frame.x, rig.yokeWeight );
 		n.face = rig.face;
 		n.collar = rig.neckline;
+		n.carried = rig.carried;
 		std::copy_n( rig.transport, 4, n.transport );
 		std::copy_n( rig.skirt, 48, n.skirt );
 		lids.now = lidSupport( rig.eyes );

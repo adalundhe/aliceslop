@@ -144,7 +144,7 @@ struct LiveSurface {
 	id<MTLComputePipelineState> solve, settle, dress, attach, sew;
 	id<MTLBuffer> fibrePins;
 	size_t fibreCount = 0;
-	id<MTLBuffer> dressPins, ties, copies;
+	id<MTLBuffer> dressPins, ties, copies, bridges, bridgeIndex;
  size_t tieCount=0;
 	size_t dressCount = 0, frameSize = 0;
 	id<MTLBuffer> field[3];
@@ -202,8 +202,10 @@ struct LiveSurface {
         sew=pipeline(@"sewTrim");
         ties=data(h.dress->ties.rows, @"Fitted stitch supports");
         copies=data(h.dress->ties.copies,@"Stitch chart copies");
+        bridgeIndex=data(h.dress->ties.bridgeIndex,@"Raised span index");
+        bridges=data(h.dress->ties.bridges,@"Raised span supports");
         tieCount=h.dress->ties.rows.size();
-        fprintf(stderr,"Sewn trim %zu ties, %zu vertices, %zu bytes\n",tieCount,h.dress->ties.copies.size(),size_t(ties.length+copies.length));
+        fprintf(stderr,"Sewn trim %zu ties, %zu vertices, %zu bytes\n",tieCount,h.dress->ties.copies.size(),size_t(ties.length+copies.length+bridges.length+bridgeIndex.length));
 		dressPins = data( h.dress->pins, @"Nell material and seam weights" );
 		dressCount = h.dress->pins.size();
 		frameSize = h.dress->panel.guide.size() * sizeof( ClothFrames::Pair );
@@ -315,6 +317,8 @@ struct LiveSurface {
         [e setComputePipelineState:sew];
         [e setBuffer:ties offset:0 atIndex:3];
         [e setBuffer:copies offset:0 atIndex:4];
+        [e setBuffer:bridges offset:0 atIndex:5];
+        [e setBuffer:bridgeIndex offset:0 atIndex:6];
         [e dispatchThreads:MTLSizeMake(tieCount,1,1) threadsPerThreadgroup:MTLSizeMake(64,1,1)];
         [e memoryBarrierWithScope:MTLBarrierScopeBuffers];
         [e setComputePipelineState:settle];

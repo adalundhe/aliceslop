@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "GripArc",
+  "about": "NH01 paired hold on a 6 cm iron rung. Terminal release rolls about the far edge in site centimetres. The long finger and index must clear it before the ring unpins. Angles are radians. Lift uses the common rung clearance. The arm circles the shoulder-to-wrist axis on a close passage. The upper bound is the independent left or right elbow orbit in radians.",
+  "fields": {
+    "pivotCm": "float",
+    "turnRad": "float",
+    "indexOpen": "float",
+    "middleOpen": "float",
+    "orbitRad": "float"
+  },
+  "resources": [
+    {
+      "id": "RungLeft",
+      "uuid": "70b5b534-a765-48a5-ae15-c72509ccfea6",
+      "values": {
+        "pivotCm": 3.0,
+        "turnRad": 0.26,
+        "indexOpen": 0.0,
+        "middleOpen": 0.0,
+        "orbitRad": 0.93
+      }
+    },
+    {
+      "id": "RungRight",
+      "uuid": "4ac328d3-e9f0-4746-a733-9f6624be5c86",
+      "values": {
+        "pivotCm": 3.0,
+        "turnRad": 0.54,
+        "indexOpen": 0.65,
+        "middleOpen": 1.0,
+        "orbitRad": 1.073
+      }
+    }
+  ]
+}

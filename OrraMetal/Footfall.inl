@@ -7,7 +7,7 @@ struct Footfall {
 	double reach;
 	double speed;
 	float Jog, Run;
-	explicit Footfall( FVector velocity ) : speed( velocity.Size2D() ) {
+	explicit Footfall( FVector velocity, double low = 0. ) : speed( velocity.Size2D() ) {
 		Jog = float( ease( ( speed - 136. ) / 170. ) );
 		Run = float( ease( ( speed - 303. ) / 229. ) );
 		const double sprint = ease( ( speed - 524. ) / 191. );
@@ -16,7 +16,13 @@ struct Footfall {
 		// The heel can pass the ankle as the shoe unrolls under the ball.
 		// Limit stance length instead of squeezing all the swing into the
 		// few ticks left after changing a speed denominator.
-		const double behind = 33. + 5. * Jog + 4. * Run;
+		// Lower carriage shortens the reach and recruits a quicker
+		// support exchange. The same advancing clock owns both legs.
+		const double gather = ease( ( speed - 76. ) / 132. );
+		const double compress = ease( low );
+		stepSeconds = std::lerp( stepSeconds, .417 - .106 * gather, compress );
+		reach = std::lerp( reach, 15. + 2.5 * gather, compress );
+		const double behind = std::lerp( 33. + 5. * Jog + 4. * Run, 25.5 + 4. * gather, compress );
 		contactFraction = std::min( 1.08, ( reach + behind ) / ( stepSeconds * std::max( speed, 1. ) ) );
 	}
 	double loadAngle() const { return .5 * M_PI * contactFraction; }
@@ -59,6 +65,9 @@ struct RunFoot {
 	Footprint pose;
 	FVector velocity;
 	double yawRate = 0;
+	// A change of gait has its own load origin. An already planted
+	// foot can be well into its stance when the motor changes cadence.
+	double carriedStance = 0.;
 	Footprint release, landing;
 	double remaining = 0;
 	bool planted = false, first = false;
@@ -115,7 +124,7 @@ struct RunFoot {
 	void contact( const Footfall& cycle, double age, FVector origin ) {
 		velocity = {};
 		pose.clearance = 0.;
-		const double u = age / cycle.contactFraction;
+		const double u = std::max( 0., age - carriedStance ) / cycle.contactFraction;
 		const double heel = ( origin - pose.mark ) | forward( pose.yaw );
 		const double pitch = -degree * 34. * ease( heel / 42. );
 		pose.pitch = FMath::Lerp( release.pitch, pitch, ease( u / .39 ) );
@@ -244,7 +253,7 @@ struct RunFoot {
 			pose = release = landing;
 			first = false;
 			velocity = finish = {};
-			endProgress = remaining = yawRate = 0.;
+			endProgress = remaining = yawRate = carriedStance = 0.;
 			planted = true;
 		}
 	}
@@ -258,7 +267,8 @@ struct Run {
 
 	float phase() const { return float( M_PI * ( side + through ) - load ); }
 
-	void begin( const Walk& walk, FVector origin, double yaw, FVector wish ) {
+	void begin( const Walk& walk, FVector origin, double yaw, FVector wish, const Footfall& cycle,
+				float phaseAtStart ) {
 		*this = {};
 		active = true;
 		fromRest = !walk.active();
@@ -266,9 +276,18 @@ struct Run {
 		const double turn = std::remainder( std::atan2( wish.Y, wish.X ) - yaw, 2. * M_PI );
 		side = walk.active() ? 1 - walk.moving : int( direction.X < 0. ? turn < 0. : direction.Y < .41 );
 		through = walk.active() ? std::clamp( walk.elapsed / walk.duration, 0., .83 ) : .24;
+		// Both gaits describe the same departing support. Its clock and
+		// observed footprint can differ during an interrupted transfer.
+		// Preserve the clock at the join, then let the existing load rate
+		// converge to the runner's contact fraction over the next steps.
+		load = cycle.loadAngle();
+		if ( !fromRest )
+			load += std::remainder( M_PI * ( side + through ) - load - phaseAtStart, 2. * M_PI );
 		for ( int i = 0; i < 2; i++ ) {
 			auto seen = walk.active() ? walk.feet[i] : Footprint::listening( i, origin, yaw );
 			boot[i].take( seen, walk.velocity );
+			if ( walk.active() && boot[i].planted )
+				boot[i].carriedStance = through + double( i != side );
 			boot[i].first = i != side;
 		}
 	}
@@ -297,8 +316,7 @@ struct Run {
 		else
 			cycle.stepSeconds = std::min( releaseClock, cycle.stepSeconds );
 		through += tick / cycle.stepSeconds;
-		if ( load <= 0. )
-			load = cycle.loadAngle();
+
 		const double rate = .48 * M_PI * tick / cycle.stepSeconds;
 		load += std::clamp( cycle.loadAngle() - load, -rate, rate );
 		const bool land = through >= 1.;

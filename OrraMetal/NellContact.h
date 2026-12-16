@@ -40,7 +40,7 @@ inline ContactShape nellContactShape() {
 						 .41f,
 						 1.09f,
 						 1.17f,
-						 .156f,
+						 .014f,
 						 { -1.7f, 7.4f, 151.2f },
 						 { .6f, 7.1f, 149.1f },
 						 { 3.f, 1.63f, 3.8f },

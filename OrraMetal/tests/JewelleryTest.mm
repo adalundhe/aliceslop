@@ -2,6 +2,9 @@
 // the handoff between two open-ended paths, adjacent idle seam ticks,
 // turns, landing and a live press. No recording or draw drives the rig.
 #include "SurfaceProbe.hpp"
+#include "StockFit.hpp"
+#include "ArmVolumes.hpp"
+#include "Physics/LoopContact.hpp"
 #include "Graph/Generated/FibreProfile.hpp"
 #include "Observe.hpp"
 #include "Pendants.hpp"
@@ -78,6 +81,58 @@ struct Review {
 	std::vector<unsigned> sites[140], rows[140], comb, ear, sash, optical;
 	std::array<unsigned, 2> silk{ UINT32_MAX, UINT32_MAX }, feet{ UINT32_MAX, UINT32_MAX };
 	float seatError = 0, ornamentDelta = 0;
+	StitchTie rib{};
+	std::array<unsigned, 3> bearingSites{};
+	std::array<DressPin, 3> released{};
+	float registration[2]{}, transferred = 0, erasedBearing = 0;
+	void traceBed() {
+		const auto& dress = *hero.dress;
+		const auto& ties = dress.ties;
+		bool found = false;
+		for ( const auto& row : ties.rows )
+			for ( unsigned j = 0; j < row.count; ++j )
+				if ( ties.copies.at( row.first + j ) == silk[1] ) {
+					require( !found, "Repeated bed in trim" );
+					rib = row;
+					found = true;
+				}
+		require( found && rib.count >= 4, "Missing raised silk bed" );
+		bearingSites = { rib.a, rib.b, rib.c };
+		// The unseated control retains the same cut and fitted waist,
+		// removing only the projected bearing from the material chart.
+		DressStudy control;
+		control.silkEdge = dress.silkEdge;
+		control.cut[DressStudy::Pleat] = dress.cut[DressStudy::Pleat];
+		control.sashBed = dress.sashBed;
+		for ( unsigned i = 0; i < bearingSites.size(); ++i ) {
+			const auto id = bearingSites[i];
+			const V3 p = mesh.vertices.at( id ).p.xyz;
+			const auto pin = std::lower_bound( dress.pins.begin(), dress.pins.end(), id,
+											   []( const auto& a, unsigned b ) { return a.site < b; } );
+			require( pin != dress.pins.end() && pin->site == id, "Missing rib triangle" );
+			released[i] = control.pin( DressStudy::Pleat, p, id );
+			std::printf( "NS01 host %u slot %u span %.5f cm active %.5f mm removed %.5f mm\n", i, id,
+						 simd_distance( p, mesh.vertices.at( silk[1] ).p.xyz ),
+						 10.f * weave::LayerSite::from( *pin ).pressedCm( dress.panel.guide ),
+						 10.f * weave::LayerSite::from( released[i] ).pressedCm( dress.panel.guide ) );
+		}
+	}
+	void checkBed( const Rig& r, const Sample* sample ) {
+		auto anchor = [&]( const auto& p ) {
+			const V3 a = p( 0 ), u = p( 1 ) - a, v = p( 2 ) - a;
+			return a + rib.s * u + rib.t * v + rib.heightCm * simd_normalize( simd_cross( u, v ) );
+		};
+		auto fixed = [&]( unsigned i ) {
+			return point( r.bones[0], mesh.vertices.at( bearingSites[i] ).p.xyz );
+		};
+		const auto p = anchor( fixed );
+		const auto q = anchor( [&]( unsigned i ) -> V3 { return sample[bearingSites[i]].pos.xyz; } );
+		const auto loose =
+			anchor( [&]( unsigned i ) -> V3 { return fixed( i ) + released[i].read( r.clothField() ).xyz; } );
+		const V3 expected = point( r.bones[0], mesh.vertices.at( silk[1] ).p.xyz ) + ( q - p );
+		transferred = std::max( transferred, simd_distance( expected, sample[silk[1]].pos.xyz ) );
+		erasedBearing = std::max( erasedBearing, simd_distance( q, loose ) );
+	}
 	Plane patch[140];
 	std::vector<V3> previous, reference;
 	float anchor = 0, position = 0, history = 0, normal = 0, cubic = 0;
@@ -145,11 +200,100 @@ struct Review {
 		require( sash.size() == 1704 && feet[0] != UINT32_MAX && feet[1] != UINT32_MAX &&
 					 silk[0] != UINT32_MAX && silk[1] != UINT32_MAX,
 				 "Sash or fitted silk missing" );
+		traceBed();
 		optical = comb;
 		optical.insert( optical.end(), sash.begin(), sash.end() );
 		previous.resize( mesh.vertices.size() );
 	}
+	float knitError = 0, knitHistory = 0, knitStale = 0, knitMissing = 0;
+	void skin( const Rig& r, const Sample* sample, bool cut ) {
+		const auto& chart = *study.stock;
+		const StockFit::Surface live( chart, r, r.clothField() );
+		std::vector<V4> erased( chart.clothSites, V4{} );
+		const StockFit::Surface absent( chart, r, erased );
+		for ( unsigned side = 0; side < 2; ++side ) {
+			const auto& band = chart.leg[side];
+			for ( unsigned j = 0; j < band.corners.size(); ++j ) {
+				const auto id = band.corners[j].pin.site;
+				const auto p = live.part[side].cm[j];
+				auto old = cut ? p : previous[id];
+				knitError = std::max( knitError, simd_distance( sample[id].pos.xyz, p ) );
+				knitHistory = std::max( knitHistory, simd_distance( sample[id].prior.xyz, old ) );
+				knitStale = std::max( knitStale, simd_distance( sample[id].prior.xyz, p ) );
+				knitMissing =
+					std::max( knitMissing, simd_distance( sample[id].pos.xyz, absent.part[side].cm[j] ) );
+				previous[id] = p;
+			}
+		}
+	}
+	static void facet() {
+		using orra::physics::FacetContact;
+		const V3 a{}, b{ 1, 0, 0 }, c{ 0, 1, 0 }, p{ .16f, .16f, -.1f };
+		FacetContact query( .5f );
+		query.consider( p, a, a, b );
+		require( !query.found(), "A collapsed face supplied a surface" );
+		query.consider( p, a, b, c );
+		require( query.found() && query.normal.z > .999f && std::abs( query.point.z ) < .00001f,
+				 "Motion inside the facet lost its outward direction" );
+		FacetContact miss( .05f );
+		miss.consider( V3{ 1.f, 1.f, 0.f }, a, b, c );
+		require( !miss.found(), "Infinite plane crossed a free opening" );
+		FacetContact rotated( .2f );
+		rotated.consider( V3{ .06f, 1.01f, 0.f }, a, c, V3{ 0, 0, 1 } );
+		require( rotated.found() && rotated.normal.x > .97f && rotated.normal.y > 0.f,
+				 "Lost edge orientation on the rotated chart" );
+		const V3 axis{ .8f, 0, -.6f }, up{ 0, 0, 1 };
+		V3 d = FacetContact::separate( axis, .3f, up, .02f, 1.f );
+		require( simd_dot( d, axis ) > .2999f && d.z >= -.02001f &&
+					 simd_length( FacetContact::separate( axis, -.001f, up, .03f, 1.f ) ) == 0.f,
+				 "A second contact sank through its backing or moved a clear site" );
+	}
+	void contactRim() const {
+		using Test = physics::LoopContact<armvolume::Hand::capacity>;
+		const V3 centre{ 4, 3, 2 }, x{ 1, 0, 0 }, y{ 0, 1, 0 };
+		V3 rim[]{ -x, x, -y, y };
+		auto pressure = [&]( int which, simd_quatf turn, std::span<const V3> points ) {
+			armvolume::Pair hands{};
+			for ( unsigned j = 0; j < 2; ++j ) {
+				auto& arm = hands.side[j];
+				V3 tip = centre + ( int( j ) == which ? 1.1f : 9.f ) * x;
+				arm.capsules[arm.count++] = { tip, tip, .2f, .2f, armvolume::Feature::Finger, uint8_t( j ), 0 };
+				arm.include( tip, V3{ .2f, .2f, .2f } );
+			}
+			Test test( hands );
+			return test.pressure( centre, turn, points, 1.f, y, .025f );
+		};
+		auto q = simd_quaternion( V4{ 0, 0, 0, 1 } );
+		const auto a = pressure( 0, q, rim ), b = pressure( 1, q, rim );
+		require( a.engaged() && simd_distance( a.axis, -x ) < .0001f && std::abs( a.depth - .125f ) < .0001f &&
+					 simd_distance( a.axis, b.axis ) < .0001f && a.depth == b.depth,
+				 "Left/right rim pressure disagreed" );
+		require( !pressure( -1, q, rim ).engaged() &&
+					 !pressure( 0, q, std::span<const V3>( rim + 1, 3 ) ).engaged(),
+				 "Missing rim still pushed the chain" );
+		const auto rot = simd_quaternion( 1.57079632679f, V3{ 0, 0, 1 } );
+		require( pressure( 1, rot, std::span<const V3>( rim + 3, 1 ) ).engaged(),
+				 "Ignored rotating actual rim" );
+		const V3 d = Test::travel( -x, .8f, x, .02f, .1f );
+		require( simd_distance( d, -.02f * x ) < 1.e-6f &&
+					 simd_length( Test::travel( -x, .1f, x, 0.f, .1f ) ) == 0.f,
+				 "A squeezed loop sank through its backing" );
+		const V3 angle{ -.6f, .8f, 0 };
+		const V3 slide = Test::travel( angle, .08f, x, 0.f, .12f );
+		require( std::abs( slide.x ) < 1.e-6f && simd_dot( slide, angle ) > .07999f &&
+					 simd_length( slide ) <= .12f,
+				 "No tangential response at a loaded seat" );
+		for ( int i = 0; i < 135; ++i ) {
+			float radius = 0.f;
+			for ( auto p : study.rim[i] )
+				radius = std::max( radius, simd_length( p ) );
+			require( radius > 0.f && std::abs( radius - study.mount[i].radiusCm ) < .00001f,
+					 "Stale pressure bound" );
+		}
+	}
 	void damage() {
+		contactRim();
+		facet();
 		auto reject = [&]( const std::shared_ptr<SettingStudy>& broken ) {
 			bool refused = false;
 			try {
@@ -162,6 +306,12 @@ struct Review {
 		};
 		reject( {} );
 		auto broken = std::make_shared<SettingStudy>( study );
+		broken->stock.reset();
+		reject( broken );
+		broken->stock = study.stock;
+		broken->mount[110].radiusCm = 0;
+		reject( broken );
+		broken->mount[110].radiusCm = study.mount[110].radiusCm;
 		--broken->mount[61].triangles;
 		reject( broken );
 		++broken->mount[61].triangles;
@@ -345,6 +495,7 @@ struct Review {
 		authored( t );
 		probe.update( r, t, cut );
 		auto sample = probe.read();
+		skin( r, sample, cut );
 		++poses;
 		auto inspect = [&]( unsigned id, V3 p, V3 n ) {
 			auto& q = sample[id];
@@ -415,9 +566,12 @@ struct Review {
 		for ( int k = 0; k < 2; ++k ) {
 			const auto& a = sample[feet[k]];
 			const auto& b = sample[silk[k]];
+			registration[k] = std::max( { registration[k], simd_distance( a.pos.xyz, b.pos.xyz ),
+										  simd_distance( a.prior.xyz, b.prior.xyz ) } );
 			seatError = std::max( { seatError, simd_distance( a.pos.xyz, b.pos.xyz ),
 									simd_distance( a.prior.xyz, b.prior.xyz ) } );
 		}
+		checkBed( r, sample );
 		illumination( sample, t );
 		if ( t == 104 || t == 580 ) {
 			auto saved = probe.settings;
@@ -593,10 +747,18 @@ struct Review {
 			std::printf( "Support minimum at %d/%d link %d, bind %.5f centre %.5f support motion %.5f rim gap "
 						 "%.5f cm.\n",
 						 q.route, q.tick, q.slot, q.origin, q.support, q.excursion, q.depth );
+		std::printf( "NS01 independent beds %.7f %.7f cm, transferred %.7f cm, erased %.7f cm\n",
+					 registration[0], registration[1], transferred, erasedBearing );
 		std::printf( "NS01 %zu vertices. Silk seat error %.6f cm. Reflected change %.6f.\n", sash.size(),
 					 seatError, ornamentDelta );
 		std::fflush( stdout );
+		std::printf( "Knit %.7f prior %.7f stale %.6f erased %.6f cm\n", knitError, knitHistory, knitStale,
+					 knitMissing );
+		require( knitError < .0005f && knitHistory < .0005f && knitStale > .01f &&
+					 knitMissing > knitError + .001f,
+				 "Missing current or previous knit support" );
 		require( seatError < .005f && ornamentDelta > .01f, "Detached or unlit sash" );
+		require( transferred < .0002f && erasedBearing > transferred + .001f, "Missing occupied sash support" );
 		require( position < .0006f && history < .0006f && normal < .00002f && cubic < .00025f,
 				 "Metal or authored row mismatch" );
 		require( anchor < .0004f && anchors > 12000, "Loose eyelet" );

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "LowTravel",
+  "fields": {
+    "strideCm": "float",
+    "minimumCm": "float",
+    "shellCm": "float",
+    "clearCm": "float",
+    "receiveCm": "float",
+    "wetRange": "float",
+    "leadTurn": "float",
+    "hinge": "float"
+  },
+  "resources": [
+    {
+      "id": "Skip",
+      "uuid": "dbb3ada3-8ba1-4b52-b33f-cd1f380a2926",
+      "values": {
+        "strideCm": 164,
+        "minimumCm": 21,
+        "shellCm": 28,
+        "clearCm": 12,
+        "receiveCm": 11,
+        "wetRange": 0.84,
+        "leadTurn": 13,
+        "hinge": 9
+      }
+    },
+    {
+      "id": "Turnover",
+      "uuid": "86f4c1fc-7279-4485-ae1c-d507b62468cc",
+      "values": {
+        "strideCm": 167,
+        "minimumCm": 119,
+        "shellCm": 32,
+        "clearCm": 20,
+        "receiveCm": 41,
+        "wetRange": 0.87,
+        "leadTurn": 24,
+        "hinge": 27
+      }
+    }
+  ]
+}

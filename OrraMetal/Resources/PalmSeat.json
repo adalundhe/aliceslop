@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "name": "PalmSeat",
+  "fields": {
+    "nearPose": "uuid",
+    "loadedPose": "uuid",
+    "slope": "float",
+    "bank": "float",
+    "wristCm": "float3",
+    "turn": "float",
+    "pressure": "float",
+    "lowOrbit": "float"
+  },
+  "resources": [
+    {
+      "id": "BraceLeft",
+      "uuid": "1797aaf3-9785-53d9-a615-913580f84b42",
+      "values": {
+        "nearPose": "7c053a8b-95e6-5953-b818-7eb442a5650f",
+        "loadedPose": "97d3f306-90cb-5371-8d65-5b7204b14f86",
+        "slope": -0.145,
+        "bank": 0.007,
+        "wristCm": [
+          -7.0,
+          0.0,
+          3.534
+        ],
+        "turn": 0.0,
+        "pressure": 1.0,
+        "lowOrbit": 0.22
+      }
+    },
+    {
+      "id": "BraceRight",
+      "uuid": "0c2a938a-9470-5dd6-bcd2-d34db2b64e54",
+      "values": {
+        "nearPose": "9aecf391-5555-596d-b08c-ccb2a6eab1a1",
+        "loadedPose": "05223925-eb97-5a6a-849a-e5ef328e358d",
+        "slope": -0.105,
+        "bank": -0.04,
+        "wristCm": [
+          -7.0,
+          0.0,
+          3.241
+        ],
+        "turn": 0.0,
+        "pressure": 1.0,
+        "lowOrbit": 0.22
+      }
+    },
+    {
+      "id": "LipLeft",
+      "uuid": "3e6a6acc-e39b-588d-913f-01191e8aa64e",
+      "values": {
+        "nearPose": "1f780c11-1e19-57ed-839b-9706390e9747",
+        "loadedPose": "2c76a872-c5af-595c-b545-55fb15b7e920",
+        "slope": 0.135,
+        "bank": 0.074,
+        "wristCm": [
+          -8.94,
+          0.0,
+          1.698
+        ],
+        "turn": 0.0,
+        "pressure": 1.0,
+        "lowOrbit": 0.22
+      }
+    },
+    {
+      "id": "LipRight",
+      "uuid": "c33c1b3d-1687-5786-813b-a4360e018100",
+      "values": {
+        "nearPose": "9aecf391-5555-596d-b08c-ccb2a6eab1a1",
+        "loadedPose": "05223925-eb97-5a6a-849a-e5ef328e358d",
+        "slope": -0.105,
+        "bank": -0.04,
+        "wristCm": [
+          -4.72,
+          0.0,
+          3.241
+        ],
+        "turn": 0.0,
+        "pressure": 1.0,
+        "lowOrbit": 0.56
+      }
+    },
+    {
+      "id": "RungLeft",
+      "uuid": "672cf29b-40e6-540e-8927-96ccf28fb617",
+      "values": {
+        "nearPose": "2dc21f03-b48f-58e1-a449-af6123ca13bc",
+        "loadedPose": "b65086a4-3c6a-5c59-9e58-c2f400b99250",
+        "slope": -0.019,
+        "bank": 0.025,
+        "wristCm": [
+          -9.565,
+          -3.73035,
+          1.79
+        ],
+        "turn": 0.39,
+        "pressure": 0.59,
+        "lowOrbit": 0.22
+      }
+    },
+    {
+      "id": "RungRight",
+      "uuid": "149cd514-495a-51dd-b16d-dd52a06f17e3",
+      "values": {
+        "nearPose": "4657fac9-a13b-5569-87da-a78e5314bb81",
+        "loadedPose": "e9c2f9a5-0fdf-5062-9232-f245b72d7f7c",
+        "slope": -0.02,
+        "bank": -0.025,
+        "wristCm": [
+          -8.72,
+          2.9648,
+          2.34
+        ],
+        "turn": -0.34,
+        "pressure": 0.59,
+        "lowOrbit": 0.22
+      }
+    }
+  ]
+}

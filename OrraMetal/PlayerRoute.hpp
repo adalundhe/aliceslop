@@ -36,7 +36,9 @@ struct PlayerRoute {
 		ApplauseRest,
 		ApplauseOther,
 		Wharf,
-		ApplauseRelease
+		ApplauseRelease,
+		LowPace,
+		OpenPace
 	};
 	struct Plan {
 		std::string_view name;
@@ -55,6 +57,8 @@ struct PlayerRoute {
 									  { "retreat", Move::Reverse, StartMark::Street, 5 },
 									  { "lateral", Move::SideRoll, StartMark::Street, 6 },
 									  { "crouch", Move::Low, StartMark::Street, 8 },
+									  { "crouch-pace", Move::LowPace, StartMark::Street, 14 },
+									  { "standing-pace", Move::OpenPace, StartMark::ClearLane, 11 },
 									  { "stow", Move::Dress, StartMark::Street, 6 },
 									  { "phrasing", Move::Reach, StartMark::ClearLane, 10 },
 									  { "guards", Move::Guards, StartMark::Street, 7 },
@@ -93,7 +97,7 @@ struct PlayerRoute {
 		auto act = [&]( unsigned i, ActionKey action, unsigned duration = 2 ) {
 			key( i, i + duration, Controls::bindings[unsigned( action )] );
 		};
-		constexpr uint16_t W = 13, S = 1, D = 2, A = 0, Q = 12, Space = 49;
+		constexpr uint16_t W = 13, S = 1, D = 2, A = 0, Q = 12, Space = 49, G = 5;
 		using enum ActionKey;
 		switch ( plan.test ) {
 			case Move::Wharf:
@@ -170,6 +174,22 @@ struct PlayerRoute {
 				act( 68, Roll );
 				key( 363, 365, D );
 				act( 363, Roll );
+				break;
+			case Move::OpenPace:
+				// The same forward key through walk, run and walk.
+				// A single independent dash edge while walking.
+				key( 72, 1060, W );
+				controls.shift( at( 338 ), true );
+				controls.shift( at( 625 ), false );
+				key( 851, 853, G );
+				break;
+			case Move::LowPace:
+				// Hold the direction through both changes of pace. Only the
+				// run button changes between the two careful approaches.
+				act( 54, Crouch, 1336 );
+				key( 185, 1280, W );
+				controls.shift( at( 498 ), true );
+				controls.shift( at( 918 ), false );
 				break;
 			case Move::Low:
 				act( 54, Crouch, 599 );

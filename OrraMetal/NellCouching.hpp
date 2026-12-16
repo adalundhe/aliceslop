@@ -167,7 +167,11 @@ inline std::vector<unsigned> attach( Mesh& mesh, std::span<const uint16_t> tags,
 					const bool freeEnd = detail == Detail::Fray;
 					cord::stitch( path, shell, p, detail == Detail::Edge, freeEnd );
 					cord::bind( mesh, sites, path, fit.state );
-					cord::anchor( ties, shell, sites, freeEnd );
+					// Let the distance and angle between neighbouring stitches
+					// change with their own moving triangles. A section still
+					// has a round core when the cloth buckles under it.
+					// A loose strand has only its root bound to the panel.
+					cord::anchor( ties, shell, sites, freeEnd, sides, freeEnd ? LaidThread : RolledPiping );
 				} );
 				return;
 			}

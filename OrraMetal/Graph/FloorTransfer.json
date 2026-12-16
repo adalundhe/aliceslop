@@ -1,0 +1,620 @@
+{
+  "version": 1,
+  "name": "FloorTransfer",
+  "domain": "animation",
+  "uuid": "875213e2-ff95-40b4-bbcc-f6bb0638c1a5",
+  "about": "Lateral launch and shoulder turnover. Compress through stance, extend into free flight, reach with the pair, collect on the receiving tread. The contact solver owns travel.",
+  "inputs": {
+    "phase": "float",
+    "roll": "bool"
+  },
+  "nodes": [
+    {
+      "id": "moveA",
+      "op": "smoothstep",
+      "args": [
+        0.05,
+        0.89,
+        "phase"
+      ]
+    },
+    {
+      "id": "moveB",
+      "op": "smoothstep",
+      "args": [
+        0.055,
+        0.871,
+        "phase"
+      ]
+    },
+    {
+      "id": "move",
+      "op": "select",
+      "args": [
+        "roll",
+        "moveB",
+        "moveA"
+      ]
+    },
+    {
+      "id": "gatherARise",
+      "op": "smoothstep",
+      "args": [
+        0,
+        0.133,
+        "phase"
+      ]
+    },
+    {
+      "id": "gatherARelease",
+      "op": "smoothstep",
+      "args": [
+        0.142,
+        0.323,
+        "phase"
+      ]
+    },
+    {
+      "id": "gatherA",
+      "op": "sub",
+      "args": [
+        "gatherARise",
+        "gatherARelease"
+      ]
+    },
+    {
+      "id": "gatherBRise",
+      "op": "smoothstep",
+      "args": [
+        0,
+        0.2,
+        "phase"
+      ]
+    },
+    {
+      "id": "gatherBRelease",
+      "op": "smoothstep",
+      "args": [
+        0.57,
+        0.89,
+        "phase"
+      ]
+    },
+    {
+      "id": "gatherB",
+      "op": "sub",
+      "args": [
+        "gatherBRise",
+        "gatherBRelease"
+      ]
+    },
+    {
+      "id": "gather",
+      "op": "select",
+      "args": [
+        "roll",
+        "gatherB",
+        "gatherA"
+      ]
+    },
+    {
+      "id": "recoverARise",
+      "op": "smoothstep",
+      "args": [
+        0.625,
+        0.77,
+        "phase"
+      ]
+    },
+    {
+      "id": "recoverARelease",
+      "op": "smoothstep",
+      "args": [
+        0.777,
+        0.99,
+        "phase"
+      ]
+    },
+    {
+      "id": "recoverA",
+      "op": "sub",
+      "args": [
+        "recoverARise",
+        "recoverARelease"
+      ]
+    },
+    {
+      "id": "recoverBRise",
+      "op": "smoothstep",
+      "args": [
+        0.56,
+        0.731,
+        "phase"
+      ]
+    },
+    {
+      "id": "recoverBRelease",
+      "op": "smoothstep",
+      "args": [
+        0.745,
+        1,
+        "phase"
+      ]
+    },
+    {
+      "id": "recoverB",
+      "op": "sub",
+      "args": [
+        "recoverBRise",
+        "recoverBRelease"
+      ]
+    },
+    {
+      "id": "recover",
+      "op": "select",
+      "args": [
+        "roll",
+        "recoverB",
+        "recoverA"
+      ]
+    },
+    {
+      "id": "lookARise",
+      "op": "smoothstep",
+      "args": [
+        0,
+        0.174,
+        "phase"
+      ]
+    },
+    {
+      "id": "lookARelease",
+      "op": "smoothstep",
+      "args": [
+        0.44,
+        0.916,
+        "phase"
+      ]
+    },
+    {
+      "id": "lookA",
+      "op": "sub",
+      "args": [
+        "lookARise",
+        "lookARelease"
+      ]
+    },
+    {
+      "id": "lookBRise",
+      "op": "smoothstep",
+      "args": [
+        0,
+        0.17,
+        "phase"
+      ]
+    },
+    {
+      "id": "lookBRelease",
+      "op": "smoothstep",
+      "args": [
+        0.68,
+        0.94,
+        "phase"
+      ]
+    },
+    {
+      "id": "lookB",
+      "op": "sub",
+      "args": [
+        "lookBRise",
+        "lookBRelease"
+      ]
+    },
+    {
+      "id": "look",
+      "op": "select",
+      "args": [
+        "roll",
+        "lookB",
+        "lookA"
+      ]
+    },
+    {
+      "id": "reachARise",
+      "op": "smoothstep",
+      "args": [
+        0.065,
+        0.305,
+        "phase"
+      ]
+    },
+    {
+      "id": "reachARelease",
+      "op": "smoothstep",
+      "args": [
+        0.44,
+        0.85,
+        "phase"
+      ]
+    },
+    {
+      "id": "reachA",
+      "op": "sub",
+      "args": [
+        "reachARise",
+        "reachARelease"
+      ]
+    },
+    {
+      "id": "reachBRise",
+      "op": "smoothstep",
+      "args": [
+        0.052,
+        0.25,
+        "phase"
+      ]
+    },
+    {
+      "id": "reachBRelease",
+      "op": "smoothstep",
+      "args": [
+        0.55,
+        0.85,
+        "phase"
+      ]
+    },
+    {
+      "id": "reachB",
+      "op": "sub",
+      "args": [
+        "reachBRise",
+        "reachBRelease"
+      ]
+    },
+    {
+      "id": "reach",
+      "op": "select",
+      "args": [
+        "roll",
+        "reachB",
+        "reachA"
+      ]
+    },
+    {
+      "id": "rotateB",
+      "op": "smoothstep",
+      "args": [
+        0.112,
+        0.806,
+        "phase"
+      ]
+    },
+    {
+      "id": "rotate",
+      "op": "select",
+      "args": [
+        "roll",
+        "rotateB",
+        0
+      ]
+    },
+    {
+      "id": "foldBRise",
+      "op": "smoothstep",
+      "args": [
+        0.032,
+        0.27,
+        "phase"
+      ]
+    },
+    {
+      "id": "foldBRelease",
+      "op": "smoothstep",
+      "args": [
+        0.595,
+        0.94,
+        "phase"
+      ]
+    },
+    {
+      "id": "foldB",
+      "op": "sub",
+      "args": [
+        "foldBRise",
+        "foldBRelease"
+      ]
+    },
+    {
+      "id": "fold",
+      "op": "select",
+      "args": [
+        "roll",
+        "foldB",
+        0
+      ]
+    },
+    {
+      "id": "leadA",
+      "op": "smoothstep",
+      "args": [
+        0.194,
+        0.669,
+        "phase"
+      ]
+    },
+    {
+      "id": "leadB",
+      "op": "smoothstep",
+      "args": [
+        0.094,
+        0.734,
+        "phase"
+      ]
+    },
+    {
+      "id": "lead",
+      "op": "select",
+      "args": [
+        "roll",
+        "leadB",
+        "leadA"
+      ]
+    },
+    {
+      "id": "trailA",
+      "op": "smoothstep",
+      "args": [
+        0.265,
+        0.738,
+        "phase"
+      ]
+    },
+    {
+      "id": "trailB",
+      "op": "smoothstep",
+      "args": [
+        0.182,
+        0.828,
+        "phase"
+      ]
+    },
+    {
+      "id": "trail",
+      "op": "select",
+      "args": [
+        "roll",
+        "trailB",
+        "trailA"
+      ]
+    },
+    {
+      "id": "reopenARise",
+      "op": "smoothstep",
+      "args": [
+        0.54,
+        0.77,
+        "phase"
+      ]
+    },
+    {
+      "id": "reopenARelease",
+      "op": "smoothstep",
+      "args": [
+        0.81,
+        1,
+        "phase"
+      ]
+    },
+    {
+      "id": "reopenA",
+      "op": "sub",
+      "args": [
+        "reopenARise",
+        "reopenARelease"
+      ]
+    },
+    {
+      "id": "reopenBRise",
+      "op": "smoothstep",
+      "args": [
+        0.524,
+        0.742,
+        "phase"
+      ]
+    },
+    {
+      "id": "reopenBRelease",
+      "op": "smoothstep",
+      "args": [
+        0.78,
+        0.984,
+        "phase"
+      ]
+    },
+    {
+      "id": "reopenB",
+      "op": "sub",
+      "args": [
+        "reopenBRise",
+        "reopenBRelease"
+      ]
+    },
+    {
+      "id": "reopen",
+      "op": "select",
+      "args": [
+        "roll",
+        "reopenB",
+        "reopenA"
+      ]
+    },
+    {
+      "id": "liftARise",
+      "op": "smoothstep",
+      "args": [
+        0.25,
+        0.462,
+        "phase"
+      ]
+    },
+    {
+      "id": "liftARelease",
+      "op": "smoothstep",
+      "args": [
+        0.478,
+        0.691,
+        "phase"
+      ]
+    },
+    {
+      "id": "liftA",
+      "op": "sub",
+      "args": [
+        "liftARise",
+        "liftARelease"
+      ]
+    },
+    {
+      "id": "lift",
+      "op": "select",
+      "args": [
+        "roll",
+        0,
+        "liftA"
+      ]
+    }
+  ],
+  "outputs": {
+    "move": "move",
+    "gather": "gather",
+    "recover": "recover",
+    "look": "look",
+    "reach": "reach",
+    "rotate": "rotate",
+    "fold": "fold",
+    "lead": "lead",
+    "trail": "trail",
+    "reopen": "reopen",
+    "lift": "lift"
+  },
+  "examples": [
+    {
+      "name": "Side transfer",
+      "values": {
+        "phase": 0,
+        "roll": false
+      },
+      "keys": [
+        {
+          "frame": 3,
+          "port": "phase",
+          "value": 0.1
+        },
+        {
+          "frame": 7,
+          "port": "phase",
+          "value": 0.2
+        },
+        {
+          "frame": 10,
+          "port": "phase",
+          "value": 0.3
+        },
+        {
+          "frame": 14,
+          "port": "phase",
+          "value": 0.4
+        },
+        {
+          "frame": 17,
+          "port": "phase",
+          "value": 0.5
+        },
+        {
+          "frame": 21,
+          "port": "phase",
+          "value": 0.6
+        },
+        {
+          "frame": 24,
+          "port": "phase",
+          "value": 0.7
+        },
+        {
+          "frame": 28,
+          "port": "phase",
+          "value": 0.8
+        },
+        {
+          "frame": 31,
+          "port": "phase",
+          "value": 0.9
+        },
+        {
+          "frame": 35,
+          "port": "phase",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Roll over the shoulder",
+      "values": {
+        "phase": 0,
+        "roll": true
+      },
+      "keys": [
+        {
+          "frame": 6,
+          "port": "phase",
+          "value": 0.1
+        },
+        {
+          "frame": 11,
+          "port": "phase",
+          "value": 0.2
+        },
+        {
+          "frame": 17,
+          "port": "phase",
+          "value": 0.3
+        },
+        {
+          "frame": 22,
+          "port": "phase",
+          "value": 0.4
+        },
+        {
+          "frame": 28,
+          "port": "phase",
+          "value": 0.5
+        },
+        {
+          "frame": 34,
+          "port": "phase",
+          "value": 0.6
+        },
+        {
+          "frame": 39,
+          "port": "phase",
+          "value": 0.7
+        },
+        {
+          "frame": 45,
+          "port": "phase",
+          "value": 0.8
+        },
+        {
+          "frame": 50,
+          "port": "phase",
+          "value": 0.9
+        },
+        {
+          "frame": 56,
+          "port": "phase",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

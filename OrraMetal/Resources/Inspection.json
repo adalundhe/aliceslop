@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Inspection",
+  "fields": {
+    "innerCm": "float3",
+    "outerCm": "float3",
+    "lower": "float",
+    "upper": "float"
+  },
+  "resources": [
+    {
+      "id": "Nell",
+      "uuid": "cc38d52d-87ae-4f09-aeee-f4f9f4284c80",
+      "values": {
+        "innerCm": [
+          31.6137,
+          23.42,
+          77.26
+        ],
+        "outerCm": [
+          46.8762,
+          23.7291,
+          74.929
+        ],
+        "lower": 0.88,
+        "upper": 0.985
+      }
+    }
+  ]
+}

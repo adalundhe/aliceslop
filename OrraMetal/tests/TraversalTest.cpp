@@ -92,6 +92,14 @@ struct Trial {
 				printf( "tick %u %u -> %u, (%.2f %.2f %.2f) yaw %.3f\n", count, unsigned( prior ),
 						unsigned( t.phase ), t.position.x, t.position.y, t.position.z, t.yaw );
 			const auto& p = t.shape();
+			if ( p.releaseSteps ) {
+				assert( p.releaseSteps == old.releaseSteps + 1 );
+				assert( !t.changes().grip );
+				for ( int i = 0; i < 2; ++i ) {
+					assert( p.hand[i].load == 0 && p.hand[i].weight <= old.hand[i].weight + 1.e-6f );
+					assert( simd_distance( p.hand[i].at, old.hand[i].at ) < 1.6f );
+				}
+			}
 			for ( int i = 0; i < 2; ++i ) {
 				assert( p.hand[i].load >= 0 && p.hand[i].load <= 1.01f );
 				if ( old.hand[i].load > .005f && p.hand[i].load > .005f )
@@ -298,6 +306,15 @@ void effects() {
 	auto badSupport = Dancer.data;
 	badSupport.vaultLoadingShare = 0;
 	assert( !validTraversal( badSupport ) );
+	auto arc = Dancer.data;
+	arc.catchReachEnd = .65f;
+	assert( !validTraversal( arc ) );
+	arc = Dancer.data;
+	arc.catchBlend = 0.f;
+	assert( !validTraversal( arc ) );
+	arc = Dancer.data;
+	arc.catchClearEnd = arc.catchClearStart;
+	assert( !validTraversal( arc ) );
 	const Uuid other{ { 1 } };
 	const Resource<Data> invalidResource{ other, invalidProfile };
 	assert( world.replace( player, TraversalComponent{ { &invalidResource } } ) );
@@ -378,6 +395,8 @@ int main() {
 		assert( !edges.step() );
 	assert( edges.ground.queries == 0 );
 	unsigned grip = 0, drop = 0, ground = 0, released = 0, acquired = 0, lowered = 0, rise = 0;
+	int landing = -1;
+	float priorWeight = 1, travel = 0;
 	for ( int i = 0; i < 520; ++i ) {
 		edges.step( {}, 0, false, i == 4 || i == 352 ? X : i == 154 ? V : 0 );
 		auto& t = edges.t;
@@ -388,6 +407,16 @@ int main() {
 		released += t.changes().letGo;
 		drop += t.changes().drop;
 		ground += t.landed;
+		const float hand = t.shape().hand[0].weight;
+		if ( t.landed ) {
+			landing = i;
+			travel = priorWeight - hand;
+			assert( travel > .005f );
+		} else if ( landing >= 0 && i == landing + 1 ) {
+			// The arm is still moving through boot receipt, on its original clock.
+			assert( priorWeight - hand > .5f * travel && priorWeight - hand < 1.5f * travel );
+		}
+		priorWeight = hand;
 	}
 	assert( lowered == 1 && rise == 1 && acquired == 1 && grip == 3 && drop == 1 && released == 3 &&
 			ground == 1 );
@@ -515,10 +544,25 @@ int main() {
 	Trial noHand( V3{ 1434, 2076, 0 } );
 	noHand.q.freeHands = 0;
 	assert( !noHand.step( up, V ) );
+	Trial lift( V3{ 2845, 2115, 0 } );
+	float prior[2]{};
+	for ( int n = 0; n < 52; ++n ) {
+		lift.step( up, n ? 0 : V );
+		for ( int side = 0; side < 2; ++side ) {
+			const auto& limb = lift.t.shape().hand[side];
+			assert( limb.weight >= prior[side] && limb.weight - prior[side] < .035f );
+			assert( !limb.load || limb.weight == 1.f );
+			prior[side] = limb.weight;
+		}
+		if ( n == 10 )
+			assert( prior[0] > .12f && prior[1] > 0 && prior[0] > prior[1] );
+	}
+	assert( lift.t.grip( 0 ) > 0 && lift.t.grip( 1 ) > 0 );
 	Trial actualAir( V3{ 2865, 2115, 25 } );
 	actualAir.q.grounded = false;
 	actualAir.q.airborne = true;
 	actualAir.step( up, V );
+	assert( simd_all( actualAir.t.shape().clearance[0] == V2{ 1.28f, 1.42f } ) );
 	actualAir.seek( P::Hang );
 	assert( actualAir.t.phase == P::Hang && actualAir.t.grip( 1 ) > .5f );
 	actualAir.summary( "Air catch" );

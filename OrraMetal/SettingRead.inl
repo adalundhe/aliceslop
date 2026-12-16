@@ -202,8 +202,10 @@ struct SettingRead {
 			for ( int j = 0; j < 3; ++j )
 				m.backing[j] = sites[p.ids[j]].p.xyz;
 			if ( i < 135 )
-				for ( unsigned j = 0; j < 44; ++j )
+				for ( unsigned j = 0; j < 44; ++j ) {
 					study->rim[i][j] = m.bind.p - sites[members[i][j]].p.xyz;
+					m.radiusCm = std::max( m.radiusCm, simd_length( study->rim[i][j] ) );
+				}
 			for ( auto id : members[i] )
 				m.thickness = max( m.thickness, simd_dot( m.bind.p - sites[id].p.xyz, m.outward ) );
 		}
@@ -214,6 +216,9 @@ struct SettingRead {
 				m.tangent = simd_normalize( at( i + 1 ) - at( i - 1 ) );
 				m.pitch = simd_length( at( i + 1 ) - at( i ) );
 			}
+		check( bool( n.dress ), "no fitted cloth for hip chains" );
+		study->stock = n.dress->stock;
+		check( bool( study->stock ), "missing fitted knit" );
 		check( study->complete(), "invalid jewel study" );
 		return study;
 	}

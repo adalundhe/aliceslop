@@ -4,6 +4,8 @@
 struct FaceDrive {
 	graph::Playback<graph::EffortExpression::State> expressionGraph{ &graph::EffortExpression::resource };
 	anatomy::HitMotion injury{};
+	gesture::ArmResponse response[2]{};
+	attention::Response recognition{ resources::VisualResponse::Nell };
 	bool localized = false;
 	static float unit( float t ) { return std::clamp( t, 0.f, 1.f ); }
 	static float ramp( float t, float a, float b ) {
@@ -79,7 +81,9 @@ struct FaceDrive {
 				v.visit( add );
 		carriage.visit( add );
 		transfer.visit( add );
+		recognition.visit( add );
 		injury.visit( add );
+		for(const auto& arm:response) arm.visit(add);
 		add( localized );
 		for ( float v : { seatHeight.rate, seatX.rate, seatY.rate, thoracic.rate, sway.rate, yield.rate,
 						  cervical.rate, nod.rate, curl.rate, roundBack } )
@@ -126,32 +130,38 @@ struct FaceDrive {
 		}
 	}
 
-	void advance( const Rig& rig, const Perception& cue, const Orra::FExertion& effort, float bodyCapacity,
-				  const EyeStudy* study, unsigned sample ) {
+	void advance( const Rig& rig, const Perception& cue, const attention::Notice& notice,
+				  const Orra::FExertion& effort, float bodyCapacity, const EyeStudy* study, unsigned sample ) {
 		const auto localRay = [&]( V3 v ) {
 			float c = cosf( rig.yaw ), s = sinf( rig.yaw );
 			return V3{ c * v.x + s * v.y, c * v.y - s * v.x, v.z };
 		};
 		const bool still = !counter.active() && !action.amount && rig.speed < .5f && !rig.dashing() &&
-						   !rig.airborne() && cue.interest == 0 && cue.warning == 0 && cue.contact == 0 &&
+						   !rig.airborne() && notice.interest == 0 && notice.warning == 0 && cue.contact == 0 &&
 						   attention < .018f && impact == 0.f && vent < .22f && injury.tension() < .012f;
-		repose.advance( still && !parrying() );
+		repose.advance( still && !parrying() && !rig.changingGear() && !rig.evading(), rig.gearReady() );
 		carriage.advance( repose );
-		bool entry = cue.interest > 0 && ( cue.target != attended || unseen > .36f );
-		if ( cue.interest > 0 ) {
-			attended = cue.target;
+		bool entry = notice.interest > 0 && ( notice.subject != attended || unseen > .36f );
+		if ( notice.interest > 0 ) {
+			attended = notice.subject;
 			unseen = 0;
 			if ( entry )
 				mark = cue.markCm;
 			else
-				mark += ( cue.markCm - mark ) * ( 1.f - expf( -tick / ( .036f - .019f * cue.loom ) ) );
+				mark += ( cue.markCm - mark ) * ( 1.f - expf( -tick / ( .036f - .019f * notice.loom ) ) );
 		} else
 			unseen = std::min( 2.f, unseen + tick );
 
-		bool hit =
+		for(int side=0;side<2;side++){
+            const auto& s=injury.side[side];
+            response[side].advance(V3{s.retract.value(),s.carry.value(),s.open.value()},side && rig.gearReady()?1.f:0.f);
+        }
+        bool hit =
 			cue.contact > 0 && ( cue.damage.count || cue.target != lastBody || cue.serial != lastSerial );
 		if ( hit ) {
-			localized = cue.damage.count && cue.press <= .02f && !simd_length_squared( cue.travel );
+			// A paid impulse already moves the trunk about the measured hip.
+            // The same caller may also unweight a foot. That is not a second blow.
+            localized = cue.damage.count && cue.press <= .02f;
 			lastBody = cue.target;
 			lastSerial = cue.serial;
 			elapsed = 0;
@@ -171,16 +181,17 @@ struct FaceDrive {
 		float shelter = impact * ramp( elapsed, 0, .032f ) * ( 1.f - ramp( elapsed, .103f, .285f ) );
 		float restart = impact * ramp( elapsed, .143f, .317f ) * ( 1.f - ramp( elapsed, .384f, 1.21f ) );
 		lag( compression, cue.press, .038f, .17f );
-		lag( attention, cue.interest, .081f, unseen < .19f ? .92f : .375f );
-		lag( anticipation, cue.loom, .036f, .184f );
-		lag( accommodation, cue.loom, .28f, .21f );
-		float surprise = std::max( { entry ? .74f * cue.interest : 0.f, .96f * ( cue.loom - accommodation ),
-									 .82f * std::max( 0.f, cue.loom - lastLoom ) } );
+		lag( attention, notice.interest, .081f, unseen < .19f ? .92f : .375f );
+		lag( anticipation, notice.loom, .036f, .184f );
+		lag( accommodation, notice.loom, .28f, .21f );
+		float surprise =
+			std::max( { entry ? .74f * notice.interest : 0.f, .96f * ( notice.loom - accommodation ),
+						.82f * std::max( 0.f, notice.loom - lastLoom ) } );
 		if ( entry )
 			alarm = std::max( alarm, surprise );
 		lag( alarm, surprise, .029f, .154f );
-		lastLoom = cue.loom;
-		lag( orient, ramp( cue.interest, .02f, .48f ), .036f, unseen < .12f ? .95f : .227f );
+		lastLoom = notice.loom;
+		lag( orient, ramp( notice.interest, .02f, .48f ), .036f, unseen < .12f ? .95f : .227f );
 		float effortCue = unit( .66f * effort.Breath + .21f * effort.Oxygen + .13f * effort.Imbalance() );
 		vent = ramp( effortCue, .018f, .67f );
 		lag( catchBreath,
@@ -211,7 +222,7 @@ struct FaceDrive {
 			atan2f( ray.z, std::max( 24.f, simd_length( ray.xy ) ) ) / float( degree ), -32.f, 31.f );
 		float reach = orient * ( 1.f - .69f * shelter );
 		float side = std::clamp( yaw / 45.f, -1.f, 1.f ) * reach;
-		receive( cue, hit, vector, yaw, elevation, reach, guard );
+		receive( cue, notice, hit, vector, yaw, elevation, reach, guard );
 		// Both layers may own weight through a handoff. The graph compiles to
 		// straight-line pose arithmetic. Its clocks sleep between state changes.
 		using Event = graph::EffortExpression::Event;
@@ -282,16 +293,26 @@ struct FaceDrive {
 									   force,
 								   .083f, .2f );
 			float uneven = unit( .51f - .32f * sideLoad * sign + .23f * lead );
-			float cover =
+			// The counter supplies its own rise. Keep the passive and deliberate
+			// drives separate until each has been scaled in its own frame.
+			const float passive =
 				unit( .085f * protect + .75f * brace + .55f * receipt + .35f * depth + .48f * compression );
-			cover = std::max( cover, unit( counter.gather + .37f * counter.extension + .17f * counter.sag ) );
-			p[Trapezius].step( ( .19f * alarm + .63f * cover + .54f * clamp + .21f * uneven * brace ) * force,
-							   .047f, .182f );
+			const float deliberate = unit( counter.gather + .37f * counter.extension + .17f * counter.sag );
+			const bool free = i != 0;
+			// A wrist already being placed by the geometric task should not
+			// receive the same demand twice. Preserve the reacting shoulder.
+			const float assigned = std::max( action.armWeight( 1 - i ), free ? supportArm.cuff : 0.f );
+			const auto stance = graph::ArmReadiness::evaluate(
+				{ attention, protect, overhead, lead, deliberate, std::max( receipt, clamp ),
+				  std::max( depth, compression ), passive, assigned } );
+			p[Trapezius].step(
+				( .19f * alarm + .63f * stance.shoulder + .54f * clamp + .21f * uneven * brace ) * force, .047f,
+				.182f );
 			// The free glove arrives first. The opposite shoulder decelerates
 			// under the cuff and lets go before the upper hand comes down.
-			const bool free = i != 0;
-			float gather = free ? 1.23f * cover + .23f * brace * uneven
-								: .61f * cover + .28f * receipt + .11f * brace * uneven;
+			const float cover = stance.arm;
+			float gather = free ? 1.23f * cover + .23f * brace * uneven * stance.amplitude
+								: .61f * cover + .28f * receipt + .11f * brace * uneven * stance.amplitude;
 			float hinge = free ? 1.27f * cover + .30f * clamp : .60f * cover + .16f * receipt + .24f * clamp;
 			p[Deltoid].step( ( .041f * attention + gather ) * force, ( free ? .064f : .094f ) - .023f * uneven,
 							 free ? .122f : .102f, .015f );
@@ -319,8 +340,17 @@ struct FaceDrive {
 		eyeTick = 132;
 	}
 
+	float turnRoom() const {
+		// Alarm can be assigned immediately on acquisition. Reserve
+		// that quick correction for the eyes. Let the neck trail them.
+		const float divert = attention * ( .48f + .52f * attention );
+		return 1.f - ramp( std::max( divert, accommodation ), .02f, .96f );
+	}
+	float focusRoom() const {
+		return 1.f - ramp( std::max( { orient, anticipation, brace, alarm } ), .02f, .82f );
+	}
 	void sights( Rig& rig, const EyeStudy* study, unsigned sample, const City& city, const Cast& cast,
-				 const Registry& world ) {
+				 const Registry& world, VisualIntent goal = {} ) {
 		auto& pose = rig.face;
 		pose = {};
 		auto& eye = rig.eyes;
@@ -366,6 +396,19 @@ struct FaceDrive {
 			return centre + ray * std::max( 1.f, 48.f / std::max( 1.f, simd_length( ray ) ) );
 		};
 		const V3 point = viewPoint( target ), quietPoint = viewPoint( idle );
+		const float task = unit( goal.influence ) * focusRoom();
+		const float quietWeight = fixation.influence * ( 1.f - task );
+		const float voluntary = quietWeight + task;
+		V3 guide = quietPoint;
+		if ( task > 0 ) {
+			// A low or passing object may be past the orbital field.
+			// Glance toward its side without aiming behind the head.
+			auto local = inverse( goal.pointCm ) - centre;
+			local.x = std::max( 38.f, float( local.x ) );
+			const auto d = Fixation::field( local, 0.f );
+			guide = centre + d * std::max( 1.f, 48.f / simd_length( d ) );
+			pursuit *= 1.f - task;
+		}
 		float gather = 0;
 		for ( int i = 0; i < 2; ++i ) {
 			const auto& p = paths[i];
@@ -374,12 +417,15 @@ struct FaceDrive {
 			float seal = p[Palpebral].pull;
 			V3 pupil = centre + V3{ 0, side * 3.04519f, -side * .015f };
 			const auto [follow, quiet, tracking] =
-				graph::GazeBlend::evaluate( { seal, orient, fixation.influence, pursuit } );
+				graph::GazeBlend::evaluate( { seal, orient, voluntary, pursuit } );
 			auto angles = []( V3 direction ) {
 				return V2{ atan2f( direction.y, direction.x ),
 						   atan2f( direction.z, std::max( 1.f, simd_length( direction.xy ) ) ) };
 			};
-			V2 aim = angles( point - pupil ) * follow + angles( quietPoint - pupil ) * quiet;
+			V2 rest = angles( quietPoint - pupil );
+			if ( task > 0 )
+				rest += ( angles( guide - pupil ) - rest ) * ( task / voluntary );
+			V2 aim = angles( point - pupil ) * follow + rest * quiet;
 			float aimH = std::clamp( float( aim.x ), -Fixation::across, Fixation::across );
 			float aimV = std::clamp( float( aim.y ), -Fixation::below, Fixation::above );
 			float h = look[i].x, v = look[i].y;
@@ -389,6 +435,24 @@ struct FaceDrive {
 			const float yawTime = time * tracking, pitchTime = ( time + .008f ) * tracking;
 			lag( h, aimH, yawTime, yawTime );
 			lag( v, aimV, pitchTime, pitchTime );
+			// A sudden switch from a near visual task to a lateral
+			// mark must not teleport the pupil. Keep the small pursuit
+			// response and bound the total angular step in both axes.
+			const V2 delta = V2{ h, v } - look[i];
+			constexpr float limit = 9.2f * tick;
+			// Quiet tracking must pass unaltered. Above the knee, the
+			// new increment joins with unit slope and tends to the
+			// same bounded saccade speed in every direction.
+			constexpr float knee = .72f * limit;
+			const float length2 = simd_length_squared( delta );
+			if ( length2 > knee * knee ) {
+				const float distance = std::sqrt( length2 );
+				const float width = limit - knee;
+				const float rate = knee + width * ( distance - knee ) / ( distance - knee + width );
+				const auto directed = look[i] + delta * ( rate / distance );
+				h = directed.x;
+				v = directed.y;
+			}
 			look[i] = { h, v };
 			float source = study ? ramp( eye.film[i].z, 1.45f, 8.3f ) : 1.f;
 			float widen = source * ( 1.f - seal ) * p[LevatorPalpebrae].pull;

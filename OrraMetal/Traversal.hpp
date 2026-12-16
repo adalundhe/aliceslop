@@ -104,8 +104,11 @@ struct Traversal {
 	struct Shape {
 		V3 shift{}, seat{}, spine{}, chest{}, gaze{};
 		float weight = 0, pole = 0, bank = 0;
+		int releaseSteps = 0;
 		Limb hand[2]{}, foot[2]{};
-		float curl[2]{}, toe[2]{};
+		float aperture[2]{}, roll[2]{}, passage[2]{}, toe[2]{};
+		// Back and up in hand lengths, carried through an interrupted reach.
+		V2 clearance[2]{ { 1.28f, 1.42f }, { 1.28f, 1.42f } };
 	};
 	float fraction() const { return length ? float( age ) / length : 0; }
 	bool engaged() const { return phase != Phase::Free; }
@@ -113,6 +116,7 @@ struct Traversal {
 	float approachSpeed() const { return speedLimit; }
 	bool pushes( int i ) const { return vaulting() && ( takeoffFoot & ( 1u << i ) ); }
 	float peel() const { return ramp( fraction(), supportEnd, .25f ); }
+	V3 receivingSupport() const { return phase == Phase::Receive ? start : finish; }
 	bool vaulting() const { return phase == Phase::Vault; }
 	// The sole that lands first owns the next real step. The upper
 	// body can keep yielding for a few ticks after the moving root leaves.
@@ -134,6 +138,38 @@ struct Traversal {
 	float grip( int i ) const { return pose.hand[i].load; }
 	unsigned hands() const { return engaged() ? use : 0; }
 	const Shape& shape() const { return pose; }
+	// Number of genuinely free samples during the final transfer and the
+	// available interval before ground locomotion resumes. Grip weights
+	// stay authoritative, including a short descent into Receive.
+	struct Unloaded {
+		int elapsed, window;
+	};
+	Unloaded unloadedArm( int i ) const {
+		if ( !length || pose.hand[i].weight > 0.f || pose.hand[i].load > 0.f )
+			return {};
+		int start;
+		switch ( phase ) {
+			case Phase::Pull:
+				start = int( std::ceil( .75f * length ) );
+				break;
+			case Phase::Over:
+				start = int( std::ceil( ( i ? .88f : .75f ) * length ) );
+				break;
+			case Phase::Leave:
+				start = int( std::ceil( ( i ? .84f : 1.f ) * length ) );
+				break;
+			case Phase::Receive:
+				start = int( std::ceil( .58f * length ) );
+                if ( previous.releaseSteps )
+                    start = std::max( start, ticks( .35f ) - previous.releaseSteps );
+				break;
+			default:
+				return {};
+		}
+		const int through = length - 1;
+		return { std::max( 0, age - start ), std::max( 0, through - start ) };
+	}
+
 	void reset() { *this = {}; }
 	static float height( float low ) { return 169.f - 31.f * low * low; }
 	V3 collide( const auto& city, V3 from, V3 to, float radius ) const {
@@ -194,13 +230,19 @@ struct Traversal {
 			add( s.weight );
 			add( s.pole );
 			add( s.bank );
+			if ( s.releaseSteps )
+				add( s.releaseSteps );
 			for ( int i = 0; i < 2; ++i ) {
 				for ( auto& q : { s.hand[i], s.foot[i] } ) {
 					vector( q.at );
 					add( q.weight );
 					add( q.load );
 				}
-				add( s.curl[i] );
+				add( s.aperture[i] );
+				add( s.roll[i] );
+				add( s.passage[i] );
+				add( s.clearance[i].x );
+				add( s.clearance[i].y );
 				add( s.toe[i] );
 			}
 		};

@@ -83,6 +83,7 @@ void stage( Pose& pose, NeckPose& neck, Frame f, bool omit ) {
 		bone.columns[3].z = f.level - f.floor;
 	}
 	neck = Nell::Cervical( float( f.key ), f.influence );
+	neck.carried = pose.bones[8];
 	for ( auto& m : neck.transport ) {
 		m = matrix_identity_float4x4;
 		if ( !omit )

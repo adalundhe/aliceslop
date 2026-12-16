@@ -2,6 +2,7 @@
 // performance. Check the two authored near points, convergence, both
 // interruptions and the absence of pose writes on the simulation.
 #include "Rig.hpp"
+#include "SkeletonBind.hpp"
 #include "Nell.hpp"
 #include "City.hpp"
 #include "Cast.hpp"
@@ -25,6 +26,21 @@ void require( bool ok, const char* message, int tick ) {
 	if ( !ok )
 		throw std::runtime_error( std::string( message ) + " at tick " + std::to_string( tick ) );
 }
+void wrist( const Rig& r, const M4& last, int t, bool interrupted ) {
+	const auto& bind = skeleton::side( 1 );
+	const auto& forearm = r.bones[7];
+	const auto& hand = r.bones[8];
+	const auto elbow = point( forearm, bind.elbow );
+	const auto centre = point( hand, bind.wrist );
+	const auto direction = simd_mul( hand, simd_make_float4( bind.wrist - bind.elbow, 0.f ) ).xyz;
+	const auto bend = deg * std::atan2( simd_length( simd_cross( centre - elbow, direction ) ),
+										simd_dot( centre - elbow, direction ) );
+	const auto a = simd_quaternion( last ).vector, b = simd_quaternion( hand ).vector;
+	const auto change = 2.f * deg * std::acos( std::min( 1.f, std::abs( simd_dot( a, b ) ) ) );
+	require( simd_distance( centre, point( forearm, bind.wrist ) ) < .01f, "Split inspection wrist", t );
+	require( bend < 40.f, "Overextended inspection wrist", t );
+	require( change < ( interrupted ? 8.f : 3.f ), "Snapped inspection wrist", t );
+}
 void interrupter( const Rig& snapshot, const City& city, const Cast& cast, int start, bool alert ) {
 	Rig r = snapshot, duplicate = snapshot;
 	float peak = 0, after = 0, turn = 0, peakSpeed = 0;
@@ -40,8 +56,10 @@ void interrupter( const Rig& snapshot, const City& city, const Cast& cast, int s
 			} else
 				wish = { .84f, .16f };
 		}
+		const auto last = r.bones[8];
 		V3 prev = r.eyes.axis[0].xyz;
 		r.stepTick( wish, false, city, cast, false, false, cue );
+		wrist( r, last, start + k, true );
 		duplicate.stepTick( wish, false, city, cast, false, false, cue );
 		if ( k % 2 == 0 )
 			duplicate.pose( float( ( start + k ) % 960 ) / 120.f );
@@ -79,18 +97,62 @@ int main() {
 		city.stream( V3{} );
 		Cast cast;
 		float low = 1e4f, high = -1e4f, maxH = 0, maxV = 0, maxTurn = 0;
+        V3 down{};
+        V2 previousLook[2]{};
+        float worstAim = 0.f;
+        int checks = 0;
 		for ( int t = 1; t <= 4190; ++t ) {
+			const auto last = r.bones[8];
 			V3 prev = r.eyes.axis[0].xyz;
 			r.stepTick( V2{}, false, city, cast );
 			V3 a = r.eyes.axis[0].xyz, b = r.eyes.axis[1].xyz;
 			auto first = angles( a ), second = angles( b );
-			if ( t == 942 || t == 1442 ) {
-				auto expected = t == 942 ? V2{ -3.83203f, -15.42628f } : V2{ 21.66f, -11.58f };
+			// The brush changes head motion, so local globe angles alone
+            // cannot say whether either eye stayed on the intended point.
+            // Acquire once at 0.401 s into Brush, then hold a fixed target
+            // in the Yard while the skull moves over the shoulders.
+            constexpr V3 middle{ 6.15764f, 0.f, 154.921f };
+            if ( t == 877 ) {
+                const float az = -6.f*rad, el = -25.f*rad;
+                auto from = point( r.bones[2], middle );
+                down = city.camera( from, from + 186.f * V3{cosf(el)*cosf(az),cosf(el)*sinf(az),sinf(el)}, 0.f );
+                require( simd_distance(from,down) > 60.f, "Lost first brush fixation", t );
+            }
+            for (int eye=0;eye<2;++eye) {
+                const auto now = eye ? second : first;
+                if ( t>=918 && t<=972 ) {
+                    // Invert each eye's free pursuit response over the two
+                    // measured samples. Both rays must converge on the cue.
+                    V2 ray;
+                    for(int k=0;k<2;++k) {
+                        const double tau = (22.+1.7*eye+8.*k)*.001;
+                        const double decay = exp(-1./(120.*tau));
+                        ray[k] = (now[k] - decay * previousLook[eye][k])/(1.-decay);
+                    }
+                    const float h = rad*ray.x, v = rad*ray.y;
+                    const auto view = simd_mul(r.bones[2],V4{cosf(h)*cosf(v),sinf(h)*cosf(v),sinf(v),0.f}).xyz;
+                    const auto socket = point(r.bones[2],middle + (eye?-1.f:1.f)*V3{0,3.04519f,-.015f});
+                    const auto direction = simd_normalize(down-socket);
+                    const float error = deg*std::atan2(simd_length(simd_cross(direction,view)),simd_dot(direction,view));
+                    worstAim = std::max(worstAim,error);
+                    printf( "down %d %d %.6f %.6f %.6f\n", t,eye,error,now.x,now.y );
+                    ++checks;
+                }
+                previousLook[eye] = now;
+            }
+            if ( t==972 ) {
+                printf("Brush binocular pursuit %d samples, maximum %.6f degrees\n",checks,worstAim);
+                require(checks==110 && worstAim < .01f,"first point lost during brush",t);
+            }
+            if ( t == 1442 ) {
+                auto expected = V2{ 21.66f, -11.58f };
 				require( simd_distance( first, expected ) < .01f, "first gaze altered", t );
 				printf( "preserved %d eyeA %.4f %.4f eyeB %.4f %.4f\n", t, first.x, first.y, second.x,
 						second.y );
 			}
 			int phase = t - ( t < 3000 ? 1328 : 3884 );
+			if ( phase > 0 && phase <= 540 )
+				wrist( r, last, t, false );
 			if ( phase == 149 ) {
 				low = 1e4f;
 				high = -1e4f;

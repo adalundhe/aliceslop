@@ -53,7 +53,8 @@ void prepareAction() {
 }
 Follow seatHeight, seatX, seatY, thoracic, sway, yield, cervical, nod, curl;
 float roundBack = 0;
-void receive( const Perception& cue, bool hit, V3 shock, float yaw, float elevation, float aim, float guard ) {
+void receive( const Perception& cue, const attention::Notice& notice, bool hit, V3 shock, float yaw,
+			  float elevation, float aim, float guard ) {
 	if ( hit ) {
 		pressed = cue.press > .02f;
 		hold = 0;
@@ -68,9 +69,9 @@ void receive( const Perception& cue, bool hit, V3 shock, float yaw, float elevat
 	const auto& c = counter;
 	const float width = t.width, braces = std::abs( t.open );
 	const float side = c.turnSide();
-	const float strength = cue.warning * ( .19f + .81f * cue.breadth );
+	const float strength = notice.warning * ( .19f + .81f * cue.breadth );
 	lag( protect, strength, .057f, .153f );
-	lag( overhead, cue.overhead, .063f, .166f );
+	lag( overhead, notice.overhead, .063f, .166f );
 	const float shelter = unit( .67f * protect + .57f * overhead );
 	const float directed = std::clamp( shock.y, -1.f, 1.f );
 	const float reverse = std::max( 0.f, -shock.x );
@@ -177,9 +178,19 @@ void receive( const Perception& cue, bool hit, V3 shock, float yaw, float elevat
 					30.f * depthLoad,
 				44.f );
 	curl.take( roundBack, droop + action.round * room * free + 23.2f * coil + 6.34f * absorbed, 38.f );
-	const float scan = .55f * track - .54f * twist - 11.6f * directed * recoil;
-	const float pitch = .49f * elevation * aim * ( 1.f - .93f * depthLoad ) - 3.3f * guard - 13.6f * braces -
-						4.86f * loaded - 19.f * body - 13.f * depthLoad + 5.7f * c.answer;
+	float scan = .55f * track - .54f * twist - 11.6f * directed * recoil;
+	float pitch = .49f * elevation * aim * ( 1.f - .93f * depthLoad ) - 3.3f * guard - 13.6f * braces -
+				  4.86f * loaded - 19.f * body - 13.f * depthLoad + 5.7f * c.answer;
+	if ( action.sight.influence > 0.f ) {
+		// The eyes lead. The neck accepts the slower share as the seat
+		// moves, leaving the remaining excursion to the two sockets.
+		const float share = action.sight.influence * turnRoom() * free;
+		const V3 ray = action.sight.pointCm - V3{ 6.16f + sit, shift, 154.92f - dip };
+		const float aimYaw = std::atan2( ray.y, ray.x ) / degree;
+		const float aimPitch = std::atan2( ray.z, simd_length( ray.xy ) ) / degree;
+		scan += share * ( .55f * aimYaw - .23f * twist );
+		pitch += share * ( .49f * aimPitch - .15f * lean );
+	}
 	cervical.take( pan, std::clamp( scan + 18.9f * injury.neck.value() * free, -44.f, 44.f ), 24.f );
 	nod.take(
 		tilt,
@@ -212,16 +223,16 @@ std::optional<ArmReach::Pose> reach( const M4 ( &bone )[18], int side, float mob
 	const auto& p = physicalArmPaths( side );
 	float pull = unit( ( .56f * p[Deltoid].pull + .44f * p[Brachialis].pull ) * mobility );
 	float shrug = p[Trapezius].pull * mobility;
-	const auto& armLoad = injury.side[side];
+	const auto armLoad = response[side].demand();
 	const float free = mobility * ( 1.f - depth );
-	const float fold = armLoad.retract.value() * free;
-	const float carryLoad = armLoad.carry.value() * free;
-	const float fan = armLoad.open.value() * free;
+	const float fold = armLoad.x * free;
+	const float carryLoad = armLoad.y * free;
+	const float fan = armLoad.z * free;
 	const auto& [upper, hinge, wrist] = bind;
 	const float offer = side ? 0.f : shell.cuff * free * ( 1.f - receipt );
 	const float lift = offer > 0.f ? shell.lift : 0.f;
 	const float broad = offer > 0.f ? Counter::ease( shell.breadth, .42f, .90f ) : 0.f;
-	const float task = action.amount * free * ( 1.f - .73f * receipt ) * ( 1.f - offer );
+	const float task = action.armWeight( side ) * free * ( 1.f - .73f * receipt ) * ( 1.f - offer );
 	const bool quiet = pull + shrug + fold + carryLoad + fan + task + offer < .00001f;
 	if ( quiet && !bridge ) {
 		return {};
@@ -265,20 +276,29 @@ std::optional<ArmReach::Pose> reach( const M4 ( &bone )[18], int side, float mob
 				 FVector( 0, 0, 17.35 * depth );
 	shell.gesture( bone[1], ceiling, lower );
 	float open = 4.f * pull * ( 1.f - pull );
-	auto tip = FMath::Lerp( w, side ? lower : ceiling, pull ) + along * ( ( side ? 4.7 : 11.6 ) * open ) +
-			   across * ( ( side ? 8.9 : 7.7 ) * open );
+	const auto cover = FMath::Lerp( w, side ? lower : ceiling, pull ) +
+					   along * ( ( side ? 4.7 : 11.6 ) * open ) + across * ( ( side ? 8.9 : 7.7 ) * open );
+	auto tip = task > 0.f || offer > 0.f ? w : cover;
 	if ( task > 0.f ) {
 		const auto goal = side ? action.right : action.left;
 		tip = FMath::Lerp( tip, at( bone[1], FVector( goal.x, goal.y, goal.z ) ), task );
 		const double arc = task * ( 1. - task );
 		tip += ( along * ( side ? 47. : 20. ) + across * ( side ? 16. : 9. ) ) * arc;
 	}
+	FVector bearing{};
 	if ( offer > 0.f ) {
 		// The socket follows the torso. As the cuff turns upward the
 		// elbow rises independently and the hand travels across it.
 		const auto lateral = FMath::Lerp( FVector( 36., -12., 18. ), FVector( 32., -18., 26. ), broad );
-		const auto offset = FMath::Lerp( lateral, FVector( 22., 19., 25. ), lift );
-		tip = FMath::Lerp( tip, raised + offset, offer );
+		bearing = FMath::Lerp( lateral, FVector( 22., 19., 25. ), lift );
+		tip = FMath::Lerp( tip, raised + bearing, offer );
+	}
+	if ( task > 0.f || offer > 0.f ) {
+		// Both targets already have their own rise. Let the wrist travel
+		// once, in the space left after the socket and target have moved.
+		const auto residual = ( cover - w ) * ( ( 1. - task ) * ( 1. - offer ) );
+		const double supported = unit( protect + overhead + receipt + depth );
+		tip = w + ArmReach::combine( residual, tip - w, supported );
 	}
 	// Keep the effect outside the offered cuff target. At a full
 	// offer its wrist position supersedes every earlier reach goal.
@@ -332,7 +352,7 @@ std::optional<ArmReach::Pose> reach( const M4 ( &bone )[18], int side, float mob
 	if ( offer > 0.f ) {
 		const auto lateral = FMath::Lerp( FVector( .83, -.56, -.21 ), FVector( .87, -.64, .02 ), broad );
 		const auto support = FMath::Lerp( lateral, FVector( .42, -.80, .44 ), lift );
-		direction = pole( FMath::Lerp( direction, pole( support ), offer ) );
+		direction = ArmReach::guide( ray, direction, bearing, support, offer );
 	}
 	// The carried pose and the idle gesture use the same elbow
 	// preference and swing limit. This grip constrains the attachment
@@ -387,7 +407,8 @@ std::optional<ArmReach::Pose> reach( const M4 ( &bone )[18], int side, float mob
 	Orra::DistributeTwist( true, hinge - upper, wrist - hinge, relative, hand,
 						   unit( pull + fan + draw + task ) * ( 1.f - axial ) );
 	if ( occupied ) {
-		ArmReach::align( attachment, forearm, relative, hand, axial );
+		ArmReach::align( attachment, forearm, relative, hand, axial, -1.49,
+						 counter.performance ? ArmReach::Demand::Travel : ArmReach::Demand::Contact );
 		hand = grip.orient( hand, attachment, attachment, Counter::ease( carriedWeight, 0, .34f ) );
 	}
 	if ( offer > 0.f ) {
@@ -405,10 +426,18 @@ std::optional<ArmReach::Pose> reach( const M4 ( &bone )[18], int side, float mob
 		hand = FQuat::Slerp( hand, freeWrist.orient( folded, distal, radial, 1. ), offer - .75 * lag );
 	}
 	qFore = qUpper * relative;
-	return ArmReach::Pose{ raised, bend, tip, qUpper, qFore, qFore * hand };
+	const ArmReach::Pose pose{ raised, bend, tip, qUpper, qFore, qFore * hand };
+	if ( !occupied )
+		return pose;
+	static constexpr auto& fit = resources::CarriedReach::Nell.data;
+	static_assert( ArmReach::valid( fit ) );
+	const auto g = combat::startCm;
+	const auto offset = FVector( g.x, g.y, g.z ) - wrist;
+	return ArmReach::around( pose, { attachment, offset, forearm, sign }, fit,
+							 Counter::ease( carriedWeight, 0, .34f ) );
 }
 
-void gather( M4 ( &bone )[18], int side, float mobility ) const {
+void gather( M4 ( &bone )[18], int side, float mobility, std::optional<double> supportZ ) const {
 	const float sign = side ? 1.f : -1.f;
 	const int first = 3 + 3 * side;
 	const ArmReach::Pivots bind{
@@ -416,7 +445,12 @@ void gather( M4 ( &bone )[18], int side, float mobility ) const {
 	auto resolve = [&]( const ArmPlan& p ) {
 		return reach( bone, side, mobility, bind, p.task, p.offer ).value();
 	};
-	auto write = [&]( const ArmReach::Pose& pose ) {
+	auto write = [&]( ArmReach::Pose pose ) {
+		if ( side && supportZ ) {
+			const auto tip = combat::endCm;
+			const auto pad = FVector( tip.x, tip.y, tip.z ) - bind.wrist;
+			pose = ArmReach::support( pose, pad, { FVector( 0., 0., 1. ), *supportZ }, combat::tipRadiusCm );
+		}
 		bone[first] = transform( bind.upper, pose.root, pose.upper );
 		bone[first + 1] = transform( bind.hinge, pose.bend, pose.fore );
 		bone[first + 2] = transform( bind.wrist, pose.tip, pose.hand );
@@ -455,9 +489,15 @@ void flinch( int side, HandKey& key ) const {
 
 // The lumbar, middle thoracic and upper thoracic weights sum to one.
 // Bend each child about its parent's current, already moved attachment.
-void carry( M4 ( &bone )[18], float mobility ) const {
+void carry( M4 ( &bone )[18], float mobility, std::optional<double> supportZ ) const {
 	float response = injury.tension() + orient + attention + anticipation + release + .24f * dip + brace +
 					 transfer.support + action.amount;
+	// The muscular release outlives a voluntary gesture. Include the
+	// actual upper and lower arm state before putting the solve to sleep.
+	const float armMobility = mobility;
+	for ( const auto& arm : paths )
+		response =
+			std::max( response, std::max( { arm[Deltoid].pull, arm[Brachialis].pull, arm[Trapezius].pull } ) );
 	mobility *= ramp( response, 0, .19f );
 	if ( response < .00001f && !carriage.active() &&
 		 std::abs( repose.yaw ) + std::abs( repose.pitch ) + std::abs( repose.roll ) < .00001f &&
@@ -496,5 +536,5 @@ void carry( M4 ( &bone )[18], float mobility ) const {
 	auto nod = turnAround( 2, skull, angle * .63 );
 	bone[2] = simd_mul( nod, bone[2] );
 	for ( int side = 0; side < 2; ++side )
-		gather( bone, side, mobility );
+		gather( bone, side, armMobility, supportZ );
 }

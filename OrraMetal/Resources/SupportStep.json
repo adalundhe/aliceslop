@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "SupportStep",
+  "fields": {
+    "beginBreadth": "float",
+    "fullBreadth": "float",
+    "openBreadth": "float",
+    "wideBreadth": "float",
+    "compactBackCm": "float",
+    "broadBackCm": "float",
+    "overheadBackCm": "float",
+    "sideCm": "float",
+    "crossingCm": "float",
+    "overheadSideCm": "float",
+    "compactTurnDeg": "float",
+    "broadTurnDeg": "float",
+    "overheadTurnDeg": "float",
+    "compactSeatCm": "float",
+    "broadSeatCm": "float"
+  },
+  "resources": [
+    {
+      "id": "Nell",
+      "uuid": "188dff60-cb5f-4def-8410-2b0913bf91c5",
+      "values": {
+        "beginBreadth": 0.2,
+        "fullBreadth": 0.5,
+        "openBreadth": 0.55,
+        "wideBreadth": 0.75,
+        "compactBackCm": 53,
+        "broadBackCm": 44,
+        "overheadBackCm": 40,
+        "sideCm": 12,
+        "crossingCm": 13,
+        "overheadSideCm": 24,
+        "compactTurnDeg": 8,
+        "broadTurnDeg": 17,
+        "overheadTurnDeg": 14,
+        "compactSeatCm": 18.6,
+        "broadSeatCm": 16.1
+      }
+    }
+  ]
+}

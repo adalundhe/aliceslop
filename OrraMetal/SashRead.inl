@@ -1,3 +1,22 @@
+// Keep the same two authored seats for the material chart and the
+// final accessory. Raised work may settle slightly during seam fitting.
+static std::array<unsigned, 2> sashBedSites( const Mesh& m, std::span<const uint16_t> tags ) {
+	std::array<unsigned, 2> support{};
+	nellGilt::visit(
+		m,
+		[&]( auto panel, auto raised ) {
+			support[0] = panel[3 * 26564 + 2];
+			// Rib 3 after the two rolled bands. Ring 6, radial point 1.
+			constexpr unsigned rib = 3 * ( 2 * 3486 + 3 * 364 );
+			support[1] = raised[rib + ( 6 * 4 + 1 ) * 6];
+		},
+		tags );
+	return support;
+}
+static std::array<V3, 2> sashBedPoints( const Mesh& m, std::span<const uint16_t> tags ) {
+	const auto index = sashBedSites( m, tags );
+	return { V3( m.vertices.at( index[0] ).p.xyz ), V3( m.vertices.at( index[1] ).p.xyz ) };
+}
 // NS01 is a separate garment ornament. Its vertices enter the same hip,
 // history, reflection, depth and shadow paths as the existing fitted skirt.
 // Check the two actual 771 binding sites before appending any new geometry.
@@ -26,16 +45,7 @@ void readSash( Nell& nell, const string& dir, const vector<uint16_t>& tags ) {
 	// The outer foot is sewn directly to the silk. The other rests
 	// on a raised rib. Read the same material station after the fit,
 	// without weakening the checks on the original NS01 data.
-	V3 support[2]{};
-	nellGilt::visit(
-		m,
-		[&]( auto panel, auto raised ) {
-			support[0] = m.vertices.at( panel[3 * 26564 + 2] ).p.xyz;
-			// Rib 3 after the two rolled bands. Ring 6, radial point 1.
-			constexpr unsigned rib = 3 * ( 2 * 3486 + 3 * 364 );
-			support[1] = m.vertices.at( raised[rib + ( 6 * 4 + 1 ) * 6] ).p.xyz;
-		},
-		tags );
+	const auto support = sashBedPoints( m, tags );
 	demand( simd_distance( support[0], root[0] ) < .001f && simd_distance( support[1], root[1] ) < .03f,
 			"displaced sash bed" );
 	const V3 shift = support[1] - root[1];
@@ -46,7 +56,7 @@ void readSash( Nell& nell, const string& dir, const vector<uint16_t>& tags ) {
 	unsigned cloth = 0, feet = 0, fitted = 0;
 	for ( unsigned k = 0; k < start && cloth != 3; ++k )
 		if ( tags[k] == 771 && m.vertices[k].uv.w == 7.f && m.vertices[k].p.w == 3.f )
-			cloth |= seats( m.vertices[k].p.xyz, support );
+			cloth |= seats( m.vertices[k].p.xyz, support.data() );
 	demand( cloth == 3, "missing silk support" );
 	V3 tip{ -9.01f, 14.19f, 102.47f };
 	V3 plane = simd_normalize( V3{ .26f, .96f, .07f } );
@@ -74,7 +84,7 @@ void readSash( Nell& nell, const string& dir, const vector<uint16_t>& tags ) {
 			}
 			p += weight * shift;
 		}
-		fitted |= seats( p, support );
+		fitted |= seats( p, support.data() );
 		edge = min( edge, simd_distance( p, tip ) );
 		dark = min( dark, c.x );
 		bright = max( bright, c.x );

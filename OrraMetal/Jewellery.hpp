@@ -1,8 +1,13 @@
 #pragma once
+#include "AxialSurface.h"
 #include "ClothSurface.h"
 #include "Physics/Gravity.hpp"
 #include "Rig.hpp"
 #include "SettingStudy.hpp"
+#include "StockFit.hpp"
+#include "Physics/LoopContact.hpp"
+#include "ArmVolumes.hpp"
+#include "SimulationTime.hpp"
 #include <span>
 #include <stdexcept>
 
@@ -12,7 +17,7 @@ namespace orra {
 // samples, never as a large origin in the link-length constraints.
 struct Jewellery {
 	using Study = SettingStudy;
-	static constexpr float dt = 1.f / 120.f;
+	static constexpr float dt = SimulationTick;
 	static constexpr int steps = 4;
 	static constexpr float h = dt / steps;
 	std::shared_ptr<const Study> study;
@@ -55,9 +60,8 @@ struct Jewellery {
 		if ( !std::isfinite( simd_length_squared( result.offset ) ) )
 			throw std::runtime_error( "Invalid Nell setting" );
 	}
-	// Evaluate the same two garment bands as Glass.metal. This narrow
-	// sample set never queries a shoulder under 130 cm, a lower drape
-	// ring below 76 cm, or the vertex motion buffer from a draw.
+	// Evaluate panel, tissue and shoulder exactly as the submitted surface.
+	// The skirt uses a separate chart in the pelvis frame.
 	V3 station( const Rig& r, const Study::Station& s, float key ) const {
 		V3 p = s.p;
 		if ( s.part == 7 )
@@ -65,21 +69,8 @@ struct Jewellery {
 		const V3 authored = point( r.transport[1], p + study->takes[size_t( s.take )].at( key ) );
 		if ( r.yokeWeight >= 1.f )
 			return authored;
-		V2 effort = r.muscles[26].zw + r.muscles[27].xy + r.muscles[27].zw;
-		float gain = effort.x + ( effort.y - effort.x ) * smooth( -3.f, 3.f, p.y );
-		V3 local = p;
-		local.xy += simd_normalize( V3{ p.x * 1.42f, p.y, .1f } ).xy *
-					( ( 1.f - smooth( 123.f, 137.f, p.z ) ) * ( .25f * gain + .16f * r.breath ) );
-		const auto chest = point( r.bones[1], local );
-		const V3 socket = { -1.f, p.y < 0.f ? -15.75f : 15.75f, 135.6f };
-		const auto seam = point( r.bones[p.y < 0.f ? 3 : 6], socket ) - point( r.bones[1], socket );
-		const float blend = smooth( 120.f, 133.f, p.z );
-		const float cap = .86f * smooth( 5.f, 14.f, std::abs( p.y ) ) * smooth( 123.f, 137.f, p.z );
-		const float throat = .43f * smooth( 138.f, 146.f, p.z ) *
-							 ( 1.f - smooth( 7.4f, 11.2f, simd_length( p.xy - V2{ 3.6f, -1.6f } ) ) );
-		const auto ribs = point( r.bones[17], local );
-		auto carried = chest + ( 1.f - cap ) * ( 1.f - blend ) * ( ribs - chest ) + cap * seam;
-		carried += throat * ( point( r.bones[15], local ) - carried );
+		const auto frame = AxialSurface::frame( r.bones, p );
+		const auto carried = point( frame, AxialSurface::local( p, r.muscles, r.breath ) );
 		return carried + r.yokeWeight * ( authored - carried );
 	}
 
@@ -202,6 +193,10 @@ struct Jewellery {
 		Guide g[140];
 		V3 p[135], prior[135], source[135];
 		float limit[135];
+		// The current cloth-backed guide and upper leg bearing share
+		// one integration, motion history and final rigid transform.
+		const StockFit::Surface knit( *study->stock, rig, rig.clothField() );
+		const physics::LoopContact<armvolume::Hand::capacity> sleeves( armvolume::sample( rig ) );
 		const V3 gravity = { 0, 0, -physics::gravityCmS2 };
 		for ( int i = 0; i < 140; ++i ) {
 			auto& a = g[i];
@@ -311,9 +306,44 @@ struct Jewellery {
 					limit[i] = under( i, toBody( g[i].normal ) ) + ( r.first < 56 ? .025f : .038f );
 				}
 			}
+			// Reuse the nearest finite leg facet through the three joint
+			// projections. Refit next substep after the links turn.
+			struct Support {
+				V3 normal;
+				float plane;
+			};
+			Support contact[135]{}, outside[135]{};
+			// Fit the changing rim after angular response. Reuse the plane
+			// only within this substep. End links and mounts are immovable.
+			for ( auto r : Study::route ) {
+				const bool upper = r.first < 56;
+				for ( int i = r.first + 1; i < r.last; ++i ) {
+					const auto pressure = sleeves.pressure( toBody( p[i] ), simd_quaternion( motion[i].spin ),
+															study->rim[i], study->mount[i].radiusCm,
+															-toBody( g[i].normal ), upper ? .025f : .038f );
+					if ( pressure.engaged() ) {
+						const V3 axis = carry( pressure.axis );
+						outside[i] = { axis, simd_dot( p[i], axis ) + pressure.depth };
+					}
+				}
+			}
 			for ( int pass = 0; pass < 3; ++pass ) {
 				for ( auto r : Study::route ) {
 					const bool upper = r.first < 56;
+					// Let both neighbouring loops carry the reaction before
+					// enforcing pitch. Keep the existing hard backing and skin
+					// projections last. No motion propagates into a fixed stud.
+					const float permitted = h * ( upper ? 106.f : 167.f ) / 3.f;
+					for ( int i = r.first + 1; i < r.last; ++i ) {
+						const auto& arm = outside[i];
+						if ( simd_length_squared( arm.normal ) < .5f )
+							continue;
+						const auto& guide = g[i];
+						const float room = simd_dot( p[i] - guide.backing, guide.normal ) - limit[i];
+						const float approach = arm.plane - simd_dot( p[i], arm.normal );
+						p[i] += physics::LoopContact<armvolume::Hand::capacity>::travel(
+							arm.normal, approach, guide.normal, room, permitted );
+					}
 					lengths( r, p, upper ? .0045f : .0032f );
 					for ( int i = r.first + 1; i < r.last; ++i ) {
 						auto& a = g[i];
@@ -324,6 +354,22 @@ struct Jewellery {
 						const float depthInto = limit[i] - simd_dot( p[i] - a.backing, a.normal );
 						if ( depthInto > 0.f )
 							p[i] += depthInto * a.normal;
+						if ( upper )
+							continue;
+						auto& body = contact[i];
+						if ( !pass ) {
+							const auto& m = study->mount[i];
+							const auto hit = knit.nearest( toBody( p[i] ), 2.f * m.pitch );
+							if ( hit.found() ) {
+								body.normal = carry( hit.normal );
+								body.plane = simd_dot( hit.point, hit.normal ) + under( i, hit.normal ) + .038f;
+							}
+						}
+						if ( simd_length_squared( body.normal ) > .5f ) {
+							const float gap = std::max( 0.f, -depthInto );
+							const float push = body.plane - simd_dot( p[i], body.normal );
+							p[i] += physics::FacetContact::separate( body.normal, push, a.normal, gap, travel );
+						}
 					}
 				}
 				if ( pass < 2 )
@@ -348,6 +394,18 @@ struct Jewellery {
 					source[i] = motion[i].velocity;
 				for ( int i = r.first + 1; i < r.last; ++i )
 					motion[i].velocity += .12f * ( source[i - 1] + source[i + 1] - 2.f * source[i] );
+				// Remove only closing velocity at a touching rim, after
+				// neighbor exchange. Free links keep all original motion.
+				for ( int i = r.first + 1; i < r.last; ++i ) {
+					const auto& body = contact[i];
+					if ( simd_length_squared( body.normal ) < .5f ||
+						 simd_dot( p[i], body.normal ) > body.plane + .001f )
+						continue;
+					auto& v = motion[i].velocity;
+					const float vn = simd_dot( v, body.normal );
+					if ( vn < 0.f )
+						v -= vn * body.normal;
+				}
 			}
 		}
 		for ( int i = 0; i < 135; ++i ) {

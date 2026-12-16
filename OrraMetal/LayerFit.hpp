@@ -10,9 +10,9 @@ namespace orra::tailoring {
 struct ClosestLayer {
 	V3 point{}, normal{};
 	float range{};
-	size_t corner = SIZE_MAX;
+	size_t corner = SIZE_MAX, adjacent = SIZE_MAX;
 	bool found = false;
-	ClosestLayer( const FacingBacking& support, V3 p, float reach, float winding ) {
+	ClosestLayer( const FacingBacking& support, V3 p, float reach, float winding, bool keepEdge = false ) {
 		range = reach;
 		const V3 low = p - range, high = p + range;
 		auto at = [&]( size_t i ) { return V3( support.mesh.vertices[support.corners[i]].p.xyz ); };
@@ -31,6 +31,18 @@ struct ClosestLayer {
 				auto test = [&]( V3 q ) {
 					const V3 d = p - q;
 					const float r2 = simd_length_squared( d );
+					// A closest point on an edge belongs to both finite
+					// triangles. Under motion the projection can enter either.
+					if ( keepEdge && found ) {
+						const bool same = simd_distance_squared( q, point ) < 1.e-8f;
+						if ( r2 < range * range ) {
+							if ( !same )
+								adjacent = SIZE_MAX;
+							else if ( j != corner )
+								adjacent = corner;
+						} else if ( j != corner && same )
+							adjacent = j;
+					}
 					if ( r2 >= range * range )
 						return;
 					found = true;
@@ -82,7 +94,7 @@ public:
 		const auto top = weave::LayerSite::from( pin );
 		const float excursion = top.reachCm( guides );
 		const float guard = 2.f * layers.clearanceCm;
-		const ClosestLayer nearby( backing, p, excursion + reach + guard, orientation );
+		const ClosestLayer nearby( backing, p, excursion + reach + guard, orientation, mix == 0.f );
 		if ( !nearby.found )
 			return;
 		const auto base = weave::LayerSite::from( bind( true, nearby.point ) );
@@ -97,11 +109,41 @@ public:
 			return;
 		const uint32_t cell = ( mix > 0.f ? 1u << 24 : 0u ) | ( unsigned( top.index[0] ) << 6 ) |
 							  ( ( pin.st >> 29 ) << 3 ) | ( ( pin.st >> 13 ) & 7u );
-		const weave::LayerContact c{ top, base, p, nearby.normal, a, b, mix, room, 1.f / mobility };
+		weave::LayerContact c{ top, base, p, nearby.normal, a, b, mix, room, 1.f / mobility };
 		auto [it, first] = occupied.emplace( cell, layers.contacts.size() );
+		if ( !first && layers.contacts[it->second].roomCm <= room )
+			return;
+		if ( mix == 0.f && ( top.pressedCm( guides ) > excursion + 1.e-5f ||
+							 base.pressedCm( guides ) > base.reachCm( guides ) + 1.e-5f ) ) {
+			auto from = [&]( size_t start ) {
+				weave::LayerFacet patch;
+				for ( unsigned j = 0; j < 3; ++j ) {
+					const auto corner = start + ( orientation < 0.f && j ? 3 - j : j );
+					const auto id = backing.corners[corner];
+					patch.point[j] = backing.mesh.vertices[id].p.xyz;
+					patch.site[j] = weave::LayerSite::from( bind( true, patch.point[j] ) );
+				}
+				return patch;
+			};
+			auto retain = [&]( const auto& patch, uint32_t index ) {
+				if ( index == ~0u ) {
+					index = uint32_t( layers.facets.size() );
+					layers.facets.push_back( patch );
+				} else
+					layers.facets[index] = patch;
+				return index;
+			};
+			auto patch = from( nearby.corner );
+			c.facet = retain( patch, first ? ~0u : layers.contacts[it->second].facet );
+			if ( nearby.adjacent != SIZE_MAX ) {
+				auto other = from( nearby.adjacent );
+				if ( patch.joins( other ) )
+					c.across = retain( other, first ? ~0u : layers.contacts[it->second].across );
+			}
+		}
 		if ( first )
 			layers.contacts.push_back( c );
-		else if ( layers.contacts[it->second].roomCm > room )
+		else
 			layers.contacts[it->second] = c;
 	}
 };

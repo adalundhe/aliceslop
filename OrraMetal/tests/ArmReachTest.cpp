@@ -1,5 +1,6 @@
 #include "Rig.hpp"
 #include "ArmReach.hpp"
+#include "Graph/Generated/FloorTransfer.hpp"
 #include "Cast.hpp"
 #include "City.hpp"
 #include <algorithm>
@@ -13,6 +14,101 @@ using namespace orra;
 void require( bool ok, const char* message, int t = 0 ) {
 	if ( !ok )
 		throw std::runtime_error( std::string( message ) + " at tick " + std::to_string( t ) );
+}
+
+void loadedFlight() {
+	const auto& p = resources::CarriedReach::Nell.data;
+	auto bad = p;
+	bad.flightFoldRad = .7f;
+	require( !ArmReach::valid( bad ), "excessive elbow turn" );
+	bad = p;
+	bad.flightClearRad = -.02f;
+	require( !ArmReach::valid( bad ), "inverted room" );
+	auto flip = []( FVector v ) { return FVector( v.X, -v.Y, v.Z ); };
+	auto mirror = [&]( ArmReach::Arc goal ) { return ArmReach::Arc{ flip( goal.hand ), flip( goal.pole ) }; };
+	for ( const auto& goal : { ArmReach::Arc{ { 11., 21., 39. }, { -.9, .8, -.5 } },
+							   ArmReach::Arc{ { 17., 10., -24. }, { -1.2, .74, -.95 } },
+							   ArmReach::Arc{ { 4., 50., 0. }, { -1., .73, -.65 } } } ) {
+		for ( int j = -8; j <= 8; ++j ) {
+			const FVector direction( std::cos( j * M_PI / 8 ), std::sin( j * M_PI / 8 ), 0. );
+			auto last = ArmReach::carry( goal, direction, 1., 1., 1., p );
+			double peak = 0.;
+			for ( int k = 0; k <= 104; ++k ) {
+				const auto frame = graph::FloorTransfer::evaluate( { float( k ) / 104.f, false } );
+				const double shift = 1. - frame.lead - frame.trail;
+				const auto free = ArmReach::carry( goal, direction, 1., 0., shift, p );
+				require( ( free.hand - goal.hand ).SizeSquared() == 0. &&
+							 ( free.pole - goal.pole ).SizeSquared() == 0.,
+						 "changed unoccupied arm", k );
+				const auto loaded = ArmReach::carry( goal, direction, 1., 1., shift, p );
+				const auto opposite = ArmReach::carry( mirror( goal ), flip( direction ), -1., 1., shift, p );
+				require( ( flip( loaded.hand ) - opposite.hand ).Size() < 1.e-8 &&
+							 ( flip( loaded.pole ) - opposite.pole ).Size() < 1.e-8,
+						 "asymmetric load convention", k );
+				require( std::abs( loaded.hand.Size() - goal.hand.Size() ) < 1.e-8 &&
+							 std::abs( ( loaded.pole | loaded.hand ) - ( goal.pole | goal.hand ) ) < 1.e-8,
+						 "changed reach or bend plane conditioning", k );
+				const double delta = ( loaded.hand - goal.hand ).Size();
+				if ( !k || k == 104 ) {
+					const auto received = ArmReach::carry( goal, direction, 1., 1., k ? -1. : 1., p );
+					require( ( received.hand - loaded.hand ).SizeSquared() == 0., "incomplete support exchange",
+							 k );
+				}
+				peak = std::max( peak, delta );
+				require( ( loaded.hand - last.hand ).Size() < 2.1 && ( loaded.pole - last.pole ).Size() < .11,
+						 "discontinuous load interpolation", k );
+				last = loaded;
+			}
+			require( peak > 1., "carrying arc was absent" );
+		}
+	}
+}
+
+void foldedReach() {
+	const auto& p = resources::CarriedReach::Nell.data;
+	auto bad = p;
+	bad.spanTurnRad = -1;
+	require( !ArmReach::valid( bad ), "inverted pivot" );
+	for ( double side : { -1., 1. } ) {
+		const FVector shoulder( 2.14, side * 14.44, 93.75 ), elbow( -8.77, side * 35.63, 77.72 ),
+			wrist( 2.69, side * 35.46, 57.85 );
+		const FVector end( 53.96, -side * 12.32, 13.17 );
+		auto pose = [&]( double u, FVector span ) {
+			return ArmReach::carriage( shoulder, wrist, span, side, u, p );
+		};
+		const auto load = end - wrist;
+		require( ( pose( 0., load ) | FQuat::Identity ) == 1., "fold overrode stance" );
+		auto last = FQuat::Identity;
+		for ( int i = 0; i <= 192; ++i ) {
+			// Compress, reverse, hold under low headroom and rise fully.
+			const double u =
+				std::min( { i / 48., 1., std::max( .87, ( 96. - i ) / 32. ), ( 192. - i ) / 48. } );
+			const auto turn = pose( u, load );
+			auto at = [&]( FVector v ) { return shoulder + turn.RotateVector( v - shoulder ); };
+			require( std::abs( ( at( elbow ) - at( wrist ) ).Size() - ( elbow - wrist ).Size() ) < 1.e-7 &&
+						 std::abs( ( at( end ) - at( wrist ) ).Size() - load.Size() ) < 1.e-7,
+					 "fold changed arm or attachment", i );
+			require( ( last | turn ) > .999, "abrupt folded turn", i );
+			// The turn shares the shoulder--wrist axis. Measure the actual
+			// angle instead of guessing clearance from a nominal dress.
+			require( ( at( wrist ) - wrist ).Size() < 1.e-7, "carriage translated wrist", i );
+			const auto line = ( shoulder - wrist ).GetSafeNormal();
+			auto tangent = [&]( FVector v ) {
+				return ( v - line * simd_dot( v.xyz(), line.xyz() ) ).GetSafeNormal();
+			};
+			const auto a = tangent( load ), b = tangent( at( end ) - wrist );
+			const double angle = std::atan2( simd_dot( line.xyz(), simd_cross( a.xyz(), b.xyz() ) ),
+											 simd_dot( a.xyz(), b.xyz() ) );
+			require( std::abs( angle - side * u * p.spanTurnRad ) < 1.e-7, "wrong carried rotation", i );
+			if ( u == 1. )
+				require( side * at( end ).Y > 23., "inward span at full compression", i );
+			last = turn;
+		}
+		require( ( last | FQuat::Identity ) == 1., "fold retained at rest" );
+		for ( auto q : { pose( 1., {} ), pose( 1., { 0., side, 0. } ),
+						 ArmReach::carriage( wrist, wrist, load, side, 1., p ) } )
+			require( ( q | FQuat::Identity ) == 1., "unloaded or degenerate arm received carried turn" );
+	}
 }
 
 void carriedAxis() {
@@ -88,6 +184,164 @@ void overlap() {
 			last = current;
 		}
 		require( ( to.tip - last.tip ).Size() < 1.e-7, "last sample missed destination" );
+	}
+}
+
+// The instantaneous wrist can pass directly through the pole hint. Its
+// projection has zero length there. The final task still has a usable
+// plane, so both directions of travel must be continuous and reversible.
+void shoulderCrossing() {
+	for ( double sign : { -1., 1. } ) {
+		constexpr double upper = 28.8, fore = 22.94, span = 34.;
+		const double onAxis = ( upper * upper - fore * fore + span * span ) / ( 2. * span );
+		const double radius = std::sqrt( upper * upper - onAxis * onAxis );
+		const FVector hint( 1., 0., 0. );
+		const FVector final( 0., 0., 1. );
+		const FVector rest( 0., sign, 0. );
+		const auto point = [&]( double amount ) {
+			const double angle = M_PI * ( amount - .5 );
+			const FVector axis( std::cos( angle ), 0., std::sin( angle ) );
+			const auto elbow = ArmReach::guide( axis, rest, final, hint, amount );
+			require( std::abs( elbow | axis ) < 1.e-7 && std::abs( elbow.Size() - 1. ) < 1.e-7,
+					 "invalid swivel" );
+			const auto bend = axis * onAxis + elbow * radius;
+			require( std::abs( bend.Size() - upper ) < 1.e-7 &&
+						 std::abs( ( axis * span - bend ).Size() - fore ) < 1.e-7,
+					 "changed arm span" );
+			const auto free = ArmReach::guide( axis, rest, final, hint, 0. );
+			require( ( free - rest ).Size() < 1.e-8, "idle elbow moved" );
+			if ( amount == 1. )
+				require( ( elbow - hint ).Size() < 1.e-7, "missed stable target" );
+			return bend;
+		};
+		FVector last = point( 0. );
+		for ( int k = 1; k <= 384; ++k ) {
+			const double t = ( k <= 192 ? k : 384 - k ) / 192.;
+			auto bend = point( t );
+			require( ( bend - last ).Size() < .8, "elbow flipped through a straight crossing", k );
+			last = bend;
+		}
+		const auto degenerate = ArmReach::guide( final, rest, final, final, 1. );
+		const auto reversed = ArmReach::guide( final, rest, -final, hint, 1. );
+		const auto opposed = ArmReach::guide( final, rest, final, -rest, .5 );
+		require( ( degenerate - rest ).Size() < 1.e-7 && ( reversed - rest ).Size() < 1.e-7 &&
+					 ( opposed - rest ).Size() < 1.e-7,
+				 "ambiguous guide reversed elbow" );
+	}
+}
+
+void localSupport() {
+	for ( double sign : { -1., 1. } ) {
+		const FVector root{ 3., 16. * sign, 120. }, upper{ -4., 8. * sign, -26. },
+			lower{ 11., 4. * sign, -18. };
+		const FVector offset{ 22., 3. * sign, -6. };
+		const auto flex = FQuat( FVector( 0., 1., 0. ), .37 );
+		const ArmReach::Pose arm{ root, root + upper, root + upper + lower, FQuat::Identity, FQuat::Identity,
+								  flex };
+		auto mark = [&]( const ArmReach::Pose& p ) { return p.tip + p.hand.RotateVector( offset ); };
+		auto links = [&]( const ArmReach::Pose& p ) {
+			require( ( p.root - root ).Size() < 1.e-7 &&
+						 ( p.bend - p.root - p.upper.RotateVector( upper ) ).Size() < 1.e-6 &&
+						 ( p.tip - p.bend - p.fore.RotateVector( lower ) ).Size() < 1.e-6,
+					 "Support moved a socket" );
+			require(
+				( p.hand.RotateVector( offset ) - p.fore.RotateVector( flex.RotateVector( offset ) ) ).Size() <
+					1.e-6,
+				"Support moved wrist bend" );
+		};
+		for ( const FVector normal : { FVector( 0., 0., 1. ), FVector( -.64, -.48 * sign, .60 ) } ) {
+			const auto site = mark( arm );
+			auto last = arm;
+			for ( int i = -90; i <= 90; ++i ) {
+				const double h = 1.5 - std::abs( i ) * .05;
+				const ArmReach::Plane plane{ normal, ( site | normal ) + h };
+				const auto p = ArmReach::support( arm, offset, plane, 1. );
+				const auto change = mark( p ) - site;
+				const auto gap = ( mark( p ) | normal ) - plane.level - 1.;
+				links( p );
+				require( gap > -1.e-6 && ( change - normal * ( change | normal ) ).Size() < 1.e-6,
+						 "Surface not obeyed", i );
+				require( h <= 0. || gap < 1.e-6, "Loose support", i );
+				require( h > -2. || change.Size() < 1.e-8, "Quiet reach changed", i );
+				require( ( mark( last ) - mark( p ) ).Size() <= .05001 && ( last.bend - p.bend ).Size() < .1,
+						 "Support continuity", i );
+				last = p;
+			}
+			links( ArmReach::locate( arm, offset, normal * 400. ) );
+			links( ArmReach::locate( arm, offset, root ) );
+		}
+	}
+}
+
+void pivotLine() {
+	const auto& c = resources::CarriedReach::Nell.data;
+	auto bad = c;
+	bad.softRad = bad.fullRad;
+	require( !ArmReach::valid( bad ), "Invalid coupling accepted" );
+	for ( double sign : { -1., 1. } ) {
+		const auto radial = FVector( 12., 5. * sign, -19. ).GetSafeNormal();
+		const ArmReach::Mount mount{ FVector( 64., 0., -11. ).GetSafeNormal(), FVector( 11., -3. * sign, -10. ),
+									 radial, sign };
+		auto angle = [&]( const ArmReach::Pose& p ) {
+			return std::acos(
+				std::clamp( p.hand.RotateVector( radial ) | ( p.tip - p.bend ).GetSafeNormal(), -1., 1. ) );
+		};
+		const FVector root{ 1., 7. * sign, 120. }, bend{ -1., 19. * sign, 98. };
+		const FVector lower{ 22., 0., 3. };
+		const auto arm = FQuat::FindBetweenVectors( radial, lower );
+		const ArmReach::Pose base{ root, bend, bend + lower, FQuat::Identity, arm, FQuat::Identity };
+		auto previous = base;
+		for ( int j = 0; j <= 100; ++j ) {
+			const double t = j * .01;
+			auto to = ArmReach::around( base, mount, c, t );
+			for ( double d : { 0., 40., -9. } ) {
+				auto marker = [&]( const ArmReach::Pose& x ) {
+					return x.tip + x.hand.RotateVector( mount.offset + mount.axis * d );
+				};
+				require( ( marker( to ) - marker( base ) ).Size() < 1.e-7, "Held line moved", j );
+			}
+			require( ( to.bend - to.root - to.upper.RotateVector( bend - root ) ).Size() < 1.e-6 &&
+						 ( to.tip - to.bend - to.fore.RotateVector( radial ) * lower.Size() ).Size() < 1.e-6,
+					 "Broken arm orbit", j );
+			require( ( to.tip - previous.tip ).Size() < .12 && ( to.bend - previous.bend ).Size() < .15,
+					 "Arc discontinuity", j );
+			previous = to;
+		}
+		require( angle( previous ) + .12 < angle( base ), "Excess wrist bend" );
+		auto quiet = base;
+		quiet.hand = arm;
+		require( ( ArmReach::around( quiet, mount, c, 1 ).tip - quiet.tip ).Size() < 1.e-8,
+				 "Neutral carry moved" );
+		// When the reach is exhausted, no pivot has clearance.
+		auto straight = base;
+		straight.bend = straight.root + FVector( 25., 0, 0 );
+		straight.tip = straight.bend + FVector( 22., 0, 0 );
+		require( ( ArmReach::around( straight, mount, c, 1 ).tip - straight.tip ).Size() < 1.e-8,
+				 "Straight arm lengthened" );
+	}
+}
+
+void sharedArc() {
+	for ( double sign : { -1., 1. } ) {
+		const FVector along( 8. * sign, 0., 0. ), across( 0., 4., -2. ), zero{};
+		auto same = []( FVector a, FVector b ) { return ( a - b ).Size() < 1.e-7; };
+		require( same( ArmReach::combine( along, along, 0. ), along * 1.75 ) &&
+					 same( ArmReach::combine( along, along, .5 ), along * 1.875 ) &&
+					 same( ArmReach::combine( along, along, 1. ), along * 2. ),
+				 "shared wrist motion lost existing support" );
+		require( same( ArmReach::combine( across, along, 0. ), across + along ) &&
+					 same( ArmReach::combine( along, -along, 0. ), zero ) &&
+					 same( ArmReach::combine( zero, zero, 0. ), zero ) &&
+					 same( ArmReach::combine( zero, along, 0. ), along ) &&
+					 same( ArmReach::combine( along, zero, 0. ), along ),
+				 "independent wrist path changed" );
+		for ( int j = 0; j <= 64; ++j ) {
+			const double t = j / 64.;
+			const auto passive = ( along + across ) * ( 1. - t ), task = along * t;
+			const auto correction = passive + task - ArmReach::combine( passive, task, 0. );
+			require( std::abs( correction | across ) < 1.e-7 && correction.Size() <= .25 * task.Size() + 1.e-7,
+					 "lost lateral clearance", j );
+		}
 	}
 }
 
@@ -194,8 +448,14 @@ void interrupt( Rig rig, const City& city, const Cast& cast, int start, int vari
 }
 } // namespace
 int main() {
+	loadedFlight();
+	foldedReach();
 	carriedAxis();
 	overlap();
+	shoulderCrossing();
+	sharedArc();
+	pivotLine();
+	localSupport();
 	directions();
 	orra::City city;
 	city.stream( orra::V3{} );

@@ -47,11 +47,11 @@ Projections project( const Pose& view, const float ( &radii )[8], RibbonMotion m
 	V3 slope = rest;
 	V3 p = followGuide( frames.data(), link, knot.p.xyz, slope );
 	if ( mode == RibbonSupport ) {
-		p = crownPoint( temple, arc, p, slope );
+		p = crownPoint( temple, temple.support, arc, p, slope, nellContactShape(), knot.p.w );
 	} else if ( mode == RibbonFree ) {
 		V3 t = rest;
 		p = templePoint( temple, temple.support, templeBank( word ), arc, knot.p.xyz, t, fibreVariant( word ),
-						 nellContactShape(), link != 0, p, slope );
+						 nellContactShape(), link != 0, p, slope, knot.p.w );
 		slope = t;
 	}
 	Projections result;
@@ -99,7 +99,16 @@ public:
 		rejects( [&] { groom.validateLinks(); } );
 		groom.links[0] = invalid;
 		groom.validateLinks();
-		field.prepare( groom.knots, groom.temples, groom.crownDensity(), groom.links );
+		rejects( [&] { field.lengths(); } );
+		auto full = groom.crownDensity( true );
+		auto missingArea = full;
+		missingArea.pop_back();
+		rejects( [&] {
+			field.prepare( groom.knots, groom.temples, groom.crownDensity(), groom.links,
+						   std::move( missingArea ) );
+		} );
+		field.prepare( groom.knots, groom.temples, groom.crownDensity(), groom.links, std::move( full ) );
+		rejects( [&] { field.lengths(); } );
 		rejects( [&] { field.sample( {} ); } );
 		auto gpu = mesh.gpu;
 		NSError* issue = nil;
@@ -195,7 +204,25 @@ public:
 			std::vector<_Float16> loaded( grid.begin(), grid.end() );
 			if ( tick >= 990 && tick <= 1180 ) {
 				std::vector<StrandFrame> identity( history.current().size(), StrandFrame::identity() );
+				auto before = field.lengths();
+				std::vector<_Float16> carried( before.begin(), before.end() );
 				auto still = field.sample( temples.now, identity );
+				auto after = field.lengths();
+				constexpr int layer = CrownSide * CrownSide;
+				double sum = 0, lost = 0, total = 0;
+				for ( unsigned k = 0; k < after.size(); k++ ) {
+					auto live = float( carried[k] );
+					check( live >= -.001f && std::isfinite( live ), "Invalid long hair density" );
+					total += live;
+					if ( float( k / layer + 1 ) * float( LengthsCm ) / CrownSide + LengthsBaseCm <
+						 CrownBaseCm ) {
+						sum += live;
+						lost += std::abs( live - float( after[k] ) );
+					}
+				}
+				check( total > 0. && sum > 0., "Missing long hair below the crown" );
+				lowerFraction = std::max( lowerFraction, sum / total );
+				lowerShift = std::max( lowerShift, lost / sum );
 				double area = 0, changed = 0;
 				for ( size_t i = 0; i < grid.size(); ++i ) {
 					const double live = loaded[i], idle = still[i];
@@ -206,6 +233,8 @@ public:
 				check( area > 0, "No optical area" );
 				optical = std::max( optical, changed / area );
 				grid = field.sample( temples.now, history.current() );
+				check( !std::memcmp( field.lengths().data(), carried.data(), after.size_bytes() ),
+					   "Long fibre replay changed" );
 				check( !std::memcmp( grid.data(), loaded.data(), grid.size_bytes() ),
 					   "Optical replay changed" );
 			}
@@ -291,6 +320,9 @@ public:
 		std::printf( "Ribbon edges %zu max %.7f cm previous %.7f tangent %.7f stripped %.4f pinned %.7f "
 					 "optical %.6f loaded %u\n",
 					 edges, error, pastError, angular, erased, stationary, optical, loadedPasses );
+		std::printf( "Outer optical area below crown %.7f relative guide displacement %.7f\n", lowerFraction,
+					 lowerShift );
+		check( lowerShift > 0., "Missing lower strand transport did not affect the optical volume" );
 		check( loadedPasses && optical > .0001, "No pressure or shadow response" );
 		check( error < .0006f && pastError < .0006f && angular < .0006f && stationary < .0006f,
 			   "Guide attachment or edge mismatch" );
@@ -308,7 +340,7 @@ private:
 	unsigned count[10]{}, loadedPasses = 0;
 	size_t edges = 0;
 	float error = 0, pastError = 0, angular = 0, erased = 0, stationary = 0;
-	double optical = 0;
+	double optical = 0, lowerFraction = 0, lowerShift = 0;
 	StrandHistory history;
 	TempleFrames temples{};
 	CrownField field;

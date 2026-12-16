@@ -3,6 +3,9 @@
 #include "Injuries.hpp"
 #include "VariationEffects.hpp"
 #include "FacialContact.hpp"
+#include "CombContact.hpp"
+#include "Gear.hpp"
+#include "FloorCourse.hpp"
 #include "CombatMotion.hpp"
 #include "Combat/Evasion.hpp"
 #include "Physics/Support.hpp"
@@ -16,6 +19,13 @@ inline void attachPerformance( Registry& world, Entity dancer ) {
 	if ( !world.attach( dancer, TraversalComponent{} ) || !world.attach( dancer, combat::Repertoire{} ) )
 		throw std::logic_error( "Missing or duplicate performance component" );
 	attachFacialContact( world, dancer );
+	if ( !world.attach( dancer, CombContact{} ) )
+		throw std::logic_error( "Duplicate groom contact component" );
+
+	if ( !world.attach( dancer, player::Footing{} ) )
+		throw std::logic_error( "Missing or duplicate movement fitting" );
+	if ( !world.attach( dancer, player::Fitting{} ) )
+		throw std::logic_error( "Missing or duplicate costume fitting" );
 	combat::attachEvasion( world, dancer );
 	physics::attachSupport( world, dancer );
 }

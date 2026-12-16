@@ -686,7 +686,37 @@ static void playerActions() {
 	} catch ( const std::invalid_argument& ) {
 	}
 }
+// A direction stays held over both changes of pace. The dash has
+// its own rising edge and is never manufactured by a modifier.
+static void runAndDash() {
+	for ( bool crouch : { false, true } ) {
+		Controls controls;
+		Game game;
+		controls.start( 0, 0 );
+		if ( crouch )
+			controls.key( .001, 7, true );
+		controls.key( .001, 13, true );
+		controls.shift( .010, true );
+		controls.shift( .018, false );
+		controls.key( .027, 5, true );
+		controls.key( .035, 5, true );
+		controls.key( .043, 5, false );
+		controls.shift( .052, true );
+		controls.key( .052, 5, true );
+		controls.blur( .060 );
+		assert( controls.due( 8. / 120., 0 ) == 8 );
+		for ( unsigned t = 0; t <= 7; ++t ) {
+			auto c = controls.consume( t, game );
+			assert( c.forward == float( t < 7 ) && c.side == 0 );
+			assert( c.sprint == ( t == 1 || t == 6 ) );
+			assert( c.dash == ( t == 3 || t == 6 ) );
+			assert( c.intent.down( orra::ActionKey::Crouch ) == ( crouch && t < 7 ) );
+		}
+	}
+}
+
 int main() {
+	runAndDash();
 	playerActions();
 	shutdownInput();
 	shutdownBacklog();

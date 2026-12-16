@@ -36,12 +36,23 @@ struct MotionLimits {
 	// inside this reach before the moving shoulder and collision solve.
 	float armCm = 28.718f + 22.942f;
 	bool permits( const Trajectory& t ) const {
+		// Voluntary focus must stay in the forward field. The face
+		// solver still checks reach from both moving eye sockets.
+		const auto look = t.lookAheadCm;
+		if ( !( look.x >= 100.f && look.x <= 420.f && std::abs( look.y ) <= .3f * look.x && look.z >= 75.f &&
+				look.z <= 188.f ) )
+			return false;
 		const auto step = t.plantCm;
-		if ( !( armCm > 0.f && std::isfinite( armCm ) && std::abs( step.x ) <= 52 && std::abs( step.y ) >= 3 &&
-				std::abs( step.y ) <= 30 && step.z == 0 && simd_length_squared( step ) <= 54 * 54 &&
-				std::abs( t.openDeg ) <= 26 && t.openDeg * step.y >= 0 && t.backDeg >= 0 && t.backDeg <= 12 &&
-				t.pelvisLeadTicks <= 8 && t.ribsLeadTicks <= 8 && t.freeLagTicks <= 8 &&
-				t.focusLagTicks <= 8 ) )
+		const bool rooted = step.x == 0 && step.y == 0;
+		if ( rooted ? t.swingCm != 0 || t.openDeg != 0
+					: !( t.swingCm >= 1 && t.swingCm <= 9 && std::abs( step.y ) >= 3 ) )
+			return false;
+		if ( !( t.rockDeg >= 0 && t.rockDeg <= 14 && t.freeReach >= 0 && t.freeReach <= 1 ) )
+			return false;
+		if ( !( armCm > 0.f && std::isfinite( armCm ) && std::abs( step.x ) <= 52 && std::abs( step.y ) <= 30 &&
+				step.z == 0 && simd_length_squared( step ) <= 54 * 54 && std::abs( t.openDeg ) <= 26 &&
+				t.openDeg * step.y >= 0 && t.backDeg >= 0 && t.backDeg <= 12 && t.pelvisLeadTicks <= 8 &&
+				t.ribsLeadTicks <= 8 && t.freeLagTicks <= 8 && t.focusLagTicks <= 8 ) )
 			return false;
 		for ( int k = 0; k < 4; ++k ) {
 			const auto p = t.*centreLine.sample[k], ribs = t.*ribLine.sample[k];

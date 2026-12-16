@@ -36,12 +36,16 @@ inline Receiver receiver( const Rig& rig, uint32_t parryTarget = 0 ) {
 		result.gloves.surface = skin;
 		result.gloves.pose = combat::ReceivingPose::capture(
 			rig.bones, rig.hands, rig.face, rig.eyes, rig.listeningSample(), rig.yokeWeight, rig.neckline );
+		result.gloves.pose.carried = rig.carried;
 		result.gloves.facing = rig.yaw;
 	}
 	body.unavailable = rig.injuries().disabled();
+	if ( !rig.gearReady() )
+		body.unavailable |= 1u << anatomy::Carried;
 	result.action = rig.combatSample();
 	if ( parryTarget )
 		body.presentedSides = combat::Authority::presented( result.action.move );
+	result.carried = rig.carried;
 	result.yaw = rig.yaw;
 	for ( int k = 0; k < anatomy::joints; k++ )
 		result.frame[k] = rig.bones[k];
@@ -72,11 +76,13 @@ inline Receiver receiver( const Rig& rig, uint32_t parryTarget = 0 ) {
 		}
 	}
 	// A narrow rigid detail can pass right through a fingertip between
-	// two rendered frames. Sample its bind-space spans on bone eight.
+	// two rendered frames. Use the same attachment transform as the colour pass.
 	auto edge = [&]( V3 a, V3 b, int spans, float r, float end ) {
 		for ( int i = 0; i <= spans; ++i ) {
 			float u = float( i ) / spans;
-			body.put( S::Edging, site( 8, applause::lerp( a, b, u ) ), r + u * ( end - r ), anatomy::Carried );
+			const V3 q = applause::lerp( a, b, u );
+			const auto attached = simd_mul( rig.carried, simd_make_float4( q, 1.f ) ).xyz;
+			body.put( S::Edging, applause::local( attached, -rig.yaw ), r + u * ( end - r ), anatomy::Carried );
 		}
 	};
 	edge( V3{ 1.74f, 23.77f, 81.6f }, V3{ 18.6f, 23.77f, 78.6f }, 5, 2.07f, 1.82f );
@@ -138,7 +144,7 @@ inline Perception perceive( const Rig& rig, const City& city, const Cast& cast, 
 		if ( cue.fixed || ( pin && pin != actor.instance ) ||
 			 interest + .48f * urgency * visual <= cue.interest + .48f * cue.loom )
 			return visual;
-		cue.target = actor.instance;
+		cue.seenTarget = cue.target = actor.instance;
 		cue.interest = std::min( interest, 1.f );
 		cue.loom = visual * urgency;
 		cue.markCm = mark;

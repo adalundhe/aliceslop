@@ -13,14 +13,17 @@ void authoring() {
 	MotionLimits limits;
 	for ( const auto& slot : resources::NellMotion::all ) {
 		assert( resources::NellMotion::find( slot.uuid ) == &slot && limits.permits( slot.data ) );
-		for ( int mode = 0; mode < 10; ++mode ) {
+		for ( int mode = 0; mode < 15; ++mode ) {
 			auto raw = slot.data;
 			switch ( mode ) {
 				case 0:
 					raw.focusLagTicks = 9;
 					break;
 				case 1:
-					raw.plantCm.y = .0f;
+					// Reject a degenerate travel direction and a planted
+					// phrase trying to translate through a closed sole.
+					raw.plantCm.x = 14;
+					raw.plantCm.y = 0;
 					break;
 				case 2:
 					raw.crossLeftCm.z = 400;
@@ -41,7 +44,22 @@ void authoring() {
 					raw.plantCm.z = 2;
 					break;
 				case 8:
-					raw.openDeg *= -1;
+					raw.openDeg = raw.openDeg == 0 ? 1.f : -raw.openDeg;
+					break;
+				case 10:
+					raw.swingCm = -1;
+					break;
+				case 11:
+					raw.swingCm = raw.swingCm > 0 ? 0 : 3;
+					break;
+				case 12:
+					raw.rockDeg = 14.1f;
+					break;
+				case 13:
+					raw.freeReach = 1.01f;
+					break;
+				case 14:
+					raw.freeReach = std::numeric_limits<float>::quiet_NaN();
 					break;
 				case 9:
 					raw.pelvisLeadTicks = 15;

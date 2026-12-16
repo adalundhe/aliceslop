@@ -29,8 +29,21 @@ public:
 		field = {};
 		const auto shape = Profile::surface();
 		bool close = false;
-		for ( auto v : pose.finger )
-			close |= v.w > 0.f && -direction * v.y > shape.threshold;
+		nail::Plate plates[5]{}, old[5]{};
+		for ( int d = 0; d < 5; d++ ) {
+			const V4 pad = pose.finger[d], knuckle = pose.knuckle[d];
+			const auto axis = pose.axis[d];
+			auto& p = plates[d];
+			p = nail::plate( d, pose.nail[d], pad, axis );
+			if ( p.bed.start.w > 0.f && !reset )
+				old[d] = nail::plate( d, prev.nail[d], prev.finger[d], prev.axis[d] );
+			close |= ( pad.w > 0.f && fingerReach( pad, axis, direction ) > shape.threshold ) ||
+					 ( knuckle.w > 0.f &&
+					   fingerReach( knuckle, jointSpan( pad, axis, knuckle ), direction ) > shape.threshold ) ||
+					 ( p.bed.start.w > 0.f &&
+					   ( fingerReach( p.bed.start, p.bed.span, direction ) > shape.threshold ||
+						 fingerReach( p.rim.start, p.rim.span, direction ) > shape.threshold ) );
+		}
 		if ( !close && !awake )
 			return;
 		V3 disp[CrownRows][CrownLanes]{};
@@ -42,10 +55,12 @@ public:
 				V3 motion{};
 				float mass = 0, depthCm = 0;
 				const auto react = [&]( V4 pad, V4 span, V4 prior, V4 then ) {
-					if ( pad.w <= 0.f || -direction * pad.y <= shape.threshold )
+					if ( pad.w <= 0.f || fingerReach( pad, span, direction ) <= shape.threshold )
 						return;
 					const V3 q = point - pad.xyz;
-					const float u = hairClamp( ( q.x * span.x + q.z * span.z ) * span.w );
+					const float inv =
+						span.w > 0.f ? span.w : 1.f / std::max( 1.e-5f, span.x * span.x + span.z * span.z );
+					const float u = hairClamp( ( q.x * span.x + q.z * span.z ) * inv );
 					const V3 p = pad.xyz + u * span.xyz;
 					const V3 gap = base - p;
 					const float r2 = gap.x * gap.x + gap.z * gap.z;
@@ -54,7 +69,8 @@ public:
 					// Average pressure over a course, including the portions
 					// between samples. The narrow pad envelope is applied once
 					// more at actual filament sites after this solve.
-					const float overlap = pad.w + .29f - direction * gap.y - .39f * r2;
+					const float radius = span.w < 0.f ? std::lerp( pad.w, -span.w, u ) : pad.w;
+					const float overlap = radius + .29f - direction * gap.y - .39f * r2;
 					const float load = hairClamp( overlap / .65f ) * hairClamp( 1.f - r2 / 3.24f );
 					if ( load <= 0.f )
 						return;
@@ -67,6 +83,11 @@ public:
 				};
 				for ( int d = 0; d < 5; ++d ) {
 					react( pose.finger[d], pose.axis[d], prev.finger[d], prev.axis[d] );
+					if ( plates[d].bed.start.w > 0.f ) {
+						const auto& p = plates[d];
+						react( p.bed.start, p.bed.span, old[d].bed.start, old[d].bed.span );
+						react( p.rim.start, p.rim.span, old[d].rim.start, old[d].rim.span );
+					}
 					if ( pose.knuckle[d].w > 0.f )
 						react( pose.knuckle[d], jointSpan( pose.finger[d], pose.axis[d], pose.knuckle[d] ),
 							   prev.knuckle[d], jointSpan( prev.finger[d], prev.axis[d], prev.knuckle[d] ) );

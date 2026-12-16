@@ -1,5 +1,6 @@
 #pragma once
 #include "Scene.hpp"
+#include "Resources/Generated/Inspection.hpp"
 namespace orra::combat {
 // End points of the existing carried mesh segment in the exported
 // hand palette's local bind coordinates, centimetres.

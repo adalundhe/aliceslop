@@ -6,6 +6,7 @@
 #include <memory>
 
 namespace orra {
+struct StockFit;
 struct SettingStudy {
 	// First two swags share the breast clasp. The longer two share
 	// front and rear pins but have different routes over the right hip.
@@ -41,7 +42,8 @@ struct SettingStudy {
 		Station bind{}, ground{};
 		V3 backing[3]{}, weight{};
 		V3 outward{}, tangent{};
-		float pitch = 0;	 // distance to next link centre
+		float pitch = 0; // distance to next link centre
+		float radiusCm = 0;
 		float thickness = 0; // signed interior support, measured at rest
 		unsigned vertices = 0, triangles = 0;
 	};
@@ -51,8 +53,9 @@ struct SettingStudy {
 	Station crest[crestCount]{};
 	std::vector<Take> takes;
 	unsigned rows = 0, comb[2]{};
+	std::shared_ptr<const StockFit> stock;
 	bool complete() const {
-		if ( !rows || comb[0] != 3466 || comb[1] != 1068 || takes.size() != 2 * 59 + crestCount )
+		if ( !stock || !rows || comb[0] != 3466 || comb[1] != 1068 || takes.size() != 2 * 59 + crestCount )
 			return false;
 		auto bound = [&]( const Station& s ) {
 			return s.part == 3 ? s.take >= 0 && size_t( s.take ) < takes.size()
@@ -62,7 +65,8 @@ struct SettingStudy {
 			const auto& m = mount[i];
 			if ( !bound( m.bind ) || !bound( m.ground ) || m.bind.part != m.ground.part ||
 				 m.ground.material < 2 || m.ground.material > 4 || !m.vertices ||
-				 ( i < 135 && ( m.triangles != 84 || m.vertices != 44 ) ) ||
+				 ( i < 135 && ( m.triangles != 84 || m.vertices != 44 ||
+								!( m.radiusCm > 0.f && std::isfinite( m.radiusCm ) ) ) ) ||
 				 !( simd_length_squared( m.outward ) > .99f ) )
 				return false;
 		}

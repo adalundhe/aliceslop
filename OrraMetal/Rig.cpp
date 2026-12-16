@@ -1,14 +1,28 @@
 #include "Rig.hpp"
+#include "VisualIntent.hpp"
 #include "Combat/ReceivingSkin.hpp"
+#include "VisualResponse.hpp"
+#include "ArmResponse.hpp"
+#include "SupportStep.hpp"
 #include "Graph/Generated/EffortExpression.hpp"
 #include "Graph/Generated/GazeBlend.hpp"
+#include "Graph/Generated/ArmReadiness.hpp"
 #include "ArmReach.hpp"
+#include "ArmArrival.hpp"
 #include "Physics/FlightCourse.hpp"
 #include "Physics/Air.hpp"
 #include "Physics/ClothContact.hpp"
+#include "Physics/HangingCarrier.hpp"
+#include "Physics/HangingSection.hpp"
 #include "RigComponents.hpp"
 #include "Sole.hpp"
+#include "Resources/Generated/HandSupport.hpp"
+#include "FreeHand.hpp"
+#include "SkeletonBind.hpp"
+#include <array>
+#include "PalmSeat.hpp"
 #include "Resources/Generated/NellStride.hpp"
+#include "Resources/Generated/NellPalm.hpp"
 #include "CombatPose.hpp"
 #include "CombatAttachment.hpp"
 #include "SimulationTime.hpp"
@@ -18,6 +32,8 @@
 #include "Pendants.hpp"
 #include "Jewellery.hpp"
 #include "DressMotion.hpp"
+#include "LowCarriage.hpp"
+#include "Jete.hpp"
 #include "City.hpp"
 #include "Cast.hpp"
 #include "OrraGround.h"
@@ -69,11 +85,12 @@ struct FOrraSim {
 	enum class ETraverse { Free, Vault, Ladder, Ledge };
 	enum class EDodge { Step, Roll };
 	ETraverse Traverse = ETraverse::Free;
-	const EDodge DodgeStyle = EDodge::Step;
+	EDodge DodgeStyle = EDodge::Step;
 	bool Mantle = false;
 	bool DashRun = false, DashJump = false;
 	float HookLeft = 0, HookTime = 0;
-	const float DashRollTime = -1, Dash = 0, DodgeTime = 0;
+	const float DashRollTime = -1;
+	float Dash = 0, DodgeTime = 0;
 	float SpringLeft = 0, SpringTime = 0, Landing = 0, LandingSpeed = 0;
 	static constexpr float YardLanding = .38f;
 	const float RailSpeed = 0, SlideSpeed = 0, Stun = 0;
@@ -217,10 +234,12 @@ double heelPitch( FVector origin, const Footprint& planted ) {
 struct Walk {
 	enum class Step { Rest, Start, Travel, Brake, Gather, Balance };
 	Step step = Step::Rest;
+	bool leavingStance = false;
 	Footprint feet[2], from, goal, rest[2];
 	int moving = 0;
 	double elapsed = 0, duration = 0, hold = 0, peel = 0, loadPitch = 0;
 	FVector velocity, tangent;
+	bool threadRear = false;
 	bool active() const { return step != Step::Rest; }
 	bool stopping() const { return step == Step::Brake || step == Step::Gather || step == Step::Balance; }
 
@@ -356,6 +375,9 @@ struct Walk {
 
 	void begin( Step next, int side, Footprint destination, double seconds, double shared ) {
 		onRun = false;
+		// The trailing shoe still faces the resting pose until it
+		// leaves for the first time. Its facing is not a reversal.
+		leavingStance = step == Step::Start && next == Step::Travel;
 		step = next;
 		moving = side;
 		from = feet[side];
@@ -367,6 +389,24 @@ struct Walk {
 		const double arc =
 			std::remainder( goal.yaw - anchor, 2. * M_PI ) - std::remainder( from.yaw - anchor, 2. * M_PI );
 		goal.yaw = from.yaw + arc;
+		// When leaving the far side of a turn, the free toe can
+		// pass behind the loaded heel. Commit to one side before
+		// toe-off so an input reversal cannot flip the route.
+		const auto chord = ( goal.mark - from.mark ).GetSafeNormal2D();
+		const auto normal = FVector( -chord.Y, chord.X, 0. ) * ( moving ? 1. : -1. );
+		const double offset = ( from.mark - feet[1 - side].mark ) | normal;
+		const auto crossing = ( feet[1 - side].mark - from.mark ) | chord;
+		const auto heel = ( goal.mark - feet[1 - side].mark ) | chord;
+		// The feet approach on separate sides of the ankle. Once
+		// the new stride runs past the loaded foot, carry the free
+		// heel behind that foot first and bring the toe up on its
+		// own side. Select the other arc only on a retreat or when
+		// the fixed heel lies at one end of the stride.
+		const double along = chord | forward( anchor );
+		const double behind = ( from.mark - feet[1 - side].mark ) | forward( anchor );
+		const double arrive = ( goal.mark - feet[1 - side].mark ) | forward( anchor );
+		const bool straddles = behind < -6.7 && arrive > 6.7 && along > 0.;
+		threadRear = !straddles && offset < -12. && ( crossing < 12. || heel < 12. || offset < -20. );
 		duration = seconds;
 		hold = shared;
 		elapsed = 0;
@@ -396,8 +436,9 @@ struct Walk {
 		if ( !active() ) {
 			if ( !walk )
 				return;
-			for ( int i = 0; i < 2; i++ )
-				feet[i] = Footprint::listening( i, origin, yaw );
+			if ( !poised )
+				for ( int i = 0; i < 2; i++ )
+					feet[i] = Footprint::listening( i, origin, yaw );
 			stride( origin, yaw, wish, true );
 		} else if ( step == Step::Balance ) {
 			if ( !walk )
@@ -421,6 +462,8 @@ struct Walk {
 							  .GetClampedToMaxSize( 2.4 * ( goal.mark - from.mark ).Size2D() );
 			}
 		}
+		if ( walk )
+			poised = false;
 		elapsed = std::min( duration, elapsed + tick );
 		auto& swing = feet[moving];
 		const double u = std::max( 0., ( elapsed - hold ) / ( duration - hold ) );
@@ -729,6 +772,8 @@ struct Rig::Impl : FOrraSim {
 	// Size, rather than reserve, keeps this true for a replay copy as well.
 	Orra::FGroundRecruitment forecast;
 	Impl() {
+		digits::check();
+		digits::checkSeats();
 		MuscleWork.SetNum( PathCount );
 		SupportForce.Stance.SetNum( UE_ARRAY_COUNT( SupportForce.Available ) );
 		forecast.Stance.SetNum( UE_ARRAY_COUNT( forecast.Available ) );
@@ -756,10 +801,11 @@ struct Rig::Impl : FOrraSim {
 	static StrandMotion::Mount mount( const Rig& rig ) {
 		return { rig.bones[2], rig.bones, rig.position, rig.yaw };
 	}
-	void advanceStrands( const Rig& rig, bool relocated, float airKgM3 ) {
+	void advanceStrands( const Rig& rig, bool relocated, float airKgM3, const fibre::Touch& touch ) {
 		if ( !strands.attached() )
 			return;
-		const auto pose = mount( rig );
+		auto pose = mount( rig );
+		pose.touch = &touch;
 		if ( relocated ) {
 			strands.reset( pose );
 			return;
@@ -778,22 +824,74 @@ struct Rig::Impl : FOrraSim {
 	physics::traction::Drive purchase{};
 	Orra::FYardSpine column;
 	Orra::FPerformance response;
-	FVector centre;
+	FVector centre, lowShift{};
+	Orra::FResponse unfolding;
+	gesture::LowPace lowPace;
 	float travel = 0, bodyWeight = 0, armWeight = 0;
+	gesture::Handoff handoff{};
 	bool initialized = false;
 #include "TraversalPose.inl"
+	player::Gear gear;
+#include "GearPose.inl"
+#include "Evasion.inl"
+	// The incoming flight belongs to the previous stride. Once a load
+	// actually arrests it, shorten the next reach while preserving the
+	// duration for which a planted shoe can remain under the travelling hip.
+	Footfall approachCycle( FVector v ) const {
+		Footfall step( v, traversal.low );
+		if ( !escape.request.collecting || !stride.active )
+			return step;
+		const double support = step.stepSeconds * step.contactFraction;
+		const double horizon = std::clamp( 1.6 * support, .60 * step.stepSeconds, step.stepSeconds );
+		step.stepSeconds = horizon;
+		step.contactFraction = support / horizon;
+		return step;
+	}
+
+#include "EvasionPose.inl"
+#include "ArmDeparture.inl"
+#include "Destination.inl"
+
+	float coreReserve() const {
+		float weakest = 1.f;
+		for ( int i = LimbCount; i < PathCount; ++i )
+			weakest = std::min( weakest, PathCapacity( i ) );
+		return weakest;
+	}
+	void fitting( Registry* entities, PlayerIntent input, bool free, bool cut, float speed ) {
+		if ( !gear.busy() && !input.tap( ActionKey::Stow ) && !cut )
+			return;
+		auto& world = performance( entities );
+		auto player = world.resolve( impact::nell );
+		const bool admit = free && input.tap( ActionKey::Stow ) && !input.tap( ActionKey::Traverse ) &&
+						   !input.tap( ActionKey::Crouch ) &&
+						   combat::read( input, false ) == combat::Command::None &&
+						   !combat::heldGuard( input ) && expression.counter.queued == combat::Command::None;
+		float arm = 1.f;
+		if ( admit )
+			for ( int group : { OrraMuscle::Biceps, OrraMuscle::Deltoid, OrraMuscle::Forearm } )
+				arm = std::min( arm, PathCapacity( 2 * group + 1 ) );
+		const bool wasStowed = gear.stowed();
+		gear = player::changeCarry( world, player, { input.tap( ActionKey::Stow ), admit, cut },
+									{ speed, arm, admit ? coreReserve() : 1.f } );
+		if ( gear.stowed() != wasStowed )
+			signals.record( gear.stowed() ? player::Change::Stowed : player::Change::Drawn, ActionKey::Stow,
+							2 );
+	}
+
 	double supportedMassKg() const { return OrraTissue::BodyKg + OrraTissue::CarriedKg + Fabric.WaterKg(); }
 	// The stance motors bound exertion. The last committed support
 	// bounds the resulting tangential impulse before an external push.
 	FVector velocity( FVector before, FVector goal, bool sprint, bool braking, FVector& acceleration,
 					  Orra::FGroundRecruitment& support, physics::traction::Drive& shoe,
-					  double traction = HUGE_VAL ) const {
-		const double limit = strolling ? Orra::WalkDrive( before.Size2D(), goal.Size2D(), braking )
+					  double traction = HUGE_VAL, bool launching = false ) const {
+		const double limit = strolling && !launching
+								 ? Orra::WalkDrive( before.Size2D(), goal.Size2D(), braking )
 							 : braking ? std::clamp( before.Size2D() * 5.8, 770., 1710. )
 							 : sprint  ? 1230.
 									   : 686.;
 		const auto error = goal - before;
-		const double target = std::min( limit, error.Size() * 16. );
+		const double target = std::min( { limit, error.Size() * 16., traction } );
 		const double mass = supportedMassKg();
 		// Average work per horizontal metre on the measured grade is
 		// m g |rise/run|. Reserve a share of the stance effort for lifting
@@ -808,11 +906,13 @@ struct Rig::Impl : FOrraSim {
 		const double available = 100. * ( force * share ) / mass;
 		const auto requested = error.GetSafeNormal() * std::min( available, target );
 		acceleration = FMath::Lerp( acceleration, requested, 1. - std::exp( -tick * ( braking ? 48. : 35. ) ) );
+		if ( std::isfinite( traction ) )
+			acceleration = acceleration.GetClampedToMaxSize( traction );
 		const auto result = before + acceleration * tick;
 		const bool snap = ( ( goal - result ) | error ) <= 0 ||
 						  ( error.SizeSquared() < .25 && acceleration.SizeSquared() < 9. );
 		if ( shoe.active() ) {
-			const double fraction = Footfall( before ).contactFraction;
+			const double fraction = Footfall( before, traversal.low ).contactFraction;
 			const double load = std::max( 1., 1. / std::max( .01, fraction ) );
 			return shoe.transmit( before, goal, acceleration, snap, load, tick, traction );
 		}
@@ -844,8 +944,11 @@ struct Rig::Impl : FOrraSim {
 		constexpr double cone = .9238795;
 		const double speed = before.Size2D();
 		const auto facing = forward( yaw );
-		if ( float( before | facing ) <= 260.f || ( before | LastTravel ) < speed * cone ||
-			 ( before | facing ) < speed * cone || ( LastTravel | facing ) < cone )
+		// The dash edge can recruit a standing start. With no direction,
+		// follow the body facing. Existing momentum must still agree.
+		const auto direction = LastTravel.IsNearlyZero() ? facing : LastTravel;
+		if ( ( before | direction ) < speed * cone || ( before | facing ) < speed * cone ||
+			 ( direction | facing ) < cone )
 			return;
 		auto budget = Effort;
 		if ( !budget.Dash() )
@@ -854,17 +957,30 @@ struct Rig::Impl : FOrraSim {
 		forecast = SupportForce;
 		const float top = FMath::Lerp( Orra::YardWalkSpeed, 720.f, sprintFraction( budget ) );
 		auto shoe = purchase;
-		const auto first = velocity( before, LastTravel * top, true, false, acceleration, forecast, shoe );
-		if ( float( first.Size2D() ) <= 260.f || ( first | LastTravel ) < first.Size2D() * cone )
+		// The stance motor may still be recruiting on the first tick
+		// from rest. Follow the private copy to a short, measurable
+		// displacement before charging the burst. Do not advance time
+		// or pre-load a motor on the live rig.
+		auto first = before;
+		FVector travel{};
+		constexpr double clearanceCm = 2.;
+		for ( int i = 0; i < 30 && travel.Size2D() < clearanceCm; ++i ) {
+			first =
+				velocity( first, direction * top, true, false, acceleration, forecast, shoe, HUGE_VAL, true );
+			if ( ( first | direction ) < first.Size2D() * cone )
+				return;
+			travel += first * tick;
+		}
+		if ( travel.Size2D() < clearanceCm )
 			return;
 		V3 ahead = old;
-		ahead.xy += V2{ float( first.X ), float( first.Y ) } * tick + residue;
+		ahead.xy += V2{ float( travel.X ), float( travel.Y ) } + residue;
 		const auto result = city.collide( old, cast.collide( old, ahead, 28 ), 28 );
 		if ( simd_any( result.xy != ahead.xy ) )
 			return;
 		Effort = budget;
 		burstTicks = 115;
-		burstDirection = LastTravel;
+		burstDirection = direction;
 	}
 
 	void advance( Rig& rig, V2 wish, bool sprint, const City& city, const Cast& cast, bool press = false,
@@ -904,8 +1020,13 @@ struct Rig::Impl : FOrraSim {
 			if ( eyes )
 				expression.prime( *eyes, listening );
 		}
+		if ( cut || ( escape.active() && escape.age == escape.path.state.intervals ) ) {
+			escape = {};
+			Dash = DodgeTime = 0;
+		}
 		if ( cut ) {
 			traversal.reset();
+			lowPace = {};
 			approach = {};
 			walk = {};
 			residue = {};
@@ -925,8 +1046,8 @@ struct Rig::Impl : FOrraSim {
 			SpringTime = SpringLeft = Landing = LandingSpeed = 0;
 		}
 		if ( entities )
-			purchase = physics::beginGround( *entities, entities->resolve( impact::nell ), old,
-											 rig.yaw, cut || rig.airborne(), purchase );
+			purchase = physics::beginGround( *entities, entities->resolve( impact::nell ), old, rig.yaw,
+											 cut || rig.airborne(), purchase );
 		else
 			purchase = {};
 		const FVector before{ Nell.Vel.X, Nell.Vel.Y, 0 };
@@ -939,13 +1060,24 @@ struct Rig::Impl : FOrraSim {
 		}
 		Landing = std::max( 0.f, Landing - tick );
 		const auto flight = city.approach( old );
+		fitting( entities, intent,
+				 !cut && !escape.active() && !parry && !press && !burst && !burstTicks &&
+					 !expression.counter.active() && !jump.active() && !traversal.engaged() &&
+					 traversal.low < .02f && Nell.Grounded && !expression.transfer.active() &&
+					 cue.contact <= 0.f && !health.wounds.depleted(),
+				 cut, float( speed ) );
+		if ( gear.busy() )
+			press = burst = sprint = false;
+		admitEscape( rig, wish, intent, city, cast, entities,
+					 cut || press || burst || cue.contact > .35f || cue.press, parry, before );
 		// Integrate only while commanded, settling, attached, or carrying a
 		// contact edge. A hostless rig uses the same component in its own world.
 		bool routed = false;
-		if ( traversal.awake( intent, press ) ) {
+		if ( !escape.active() && traversal.awake( intent, press ) ) {
 			const bool interrupt = cue.contact > .58f || health.wounds.depleted();
 			const bool allow = !lift.active && !jump.active() && !burstTicks && !expression.transfer.active() &&
-							   !parry && !expression.counter.active() && !health.wounds.depleted();
+							   !parry && !expression.counter.active() && !gear.busy() &&
+							   !health.wounds.depleted();
 			float legReserve = 1.f, grip[2] = { 1.f, 1.f };
 			if ( traversal.needsContact( intent, press ) ) {
 				legReserve = Effort.JumpScale();
@@ -961,7 +1093,7 @@ struct Rig::Impl : FOrraSim {
 			const auto* component = world.get<TraversalComponent>( actor );
 			if ( !component )
 				throw std::logic_error( "Missing player traversal component" );
-			const unsigned freeHands = 1u;
+			const unsigned freeHands = gear.freeHands();
 			const orra::Traverse command{ { old,
 											rig.yaw,
 											{ float( before.X ), float( before.Y ), float( Nell.Vel.Z ) },
@@ -1005,6 +1137,7 @@ struct Rig::Impl : FOrraSim {
 				signals.record( Change::Fall, ActionKey::Traverse );
 		}
 		const bool low = traversal.low > .02f;
+		float walkingSpeed = 0.f;
 		Nell.Sneak = low;
 		Traverse = traversal.vaulting()	   ? ETraverse::Vault
 				   : traversal.ladder()	   ? ETraverse::Ladder
@@ -1017,7 +1150,10 @@ struct Rig::Impl : FOrraSim {
 			gripLoad[i] = traversal.grip( i );
 		FVector v;
 		bool pushed = false;
-		if ( routed ) {
+		if ( escape.active() ) {
+			routed = true;
+			v = travelEscape( rig, city, cast, before, pushed, entities, cue.guardImpact );
+		} else if ( routed ) {
 			if ( traversal.entered ) {
 				beginTraversal( rig, cut );
 				walk = {};
@@ -1049,13 +1185,14 @@ struct Rig::Impl : FOrraSim {
 				resumeAfterVault( rig, v );
 			}
 		} else {
+			const bool quickLow = low && sprint && intent.down( ActionKey::Crouch );
 			if ( low )
 				sprint = burst = press = false;
 			// A press buys one uninterrupted approach. Check actual momentum
 			// before processing this tick's input. Space wins simultaneous edges.
 			if ( burstTicks > 0 )
 				--burstTicks;
-			if ( burst && !press && !burstTicks && sprint && !jump.active() && Nell.Grounded )
+			if ( burst && !press && !burstTicks && !jump.active() && Nell.Grounded )
 				beginBurst( old, rig.yaw, before, city, cast );
 			if ( press && !jump.active() && Nell.Grounded && city.ceiling( old, 28.f ) - old.z > 172.f ) {
 				float capacity = 1;
@@ -1066,7 +1203,10 @@ struct Rig::Impl : FOrraSim {
 				if ( force > .34f ) {
 					launchPoint = FVector( rig.position.x, rig.position.y, 0 );
 					jump.begin( before, FVector( wish.x, wish.y, 0 ).GetClampedToMaxSize( 1 ), rig.yaw, force,
-								contactPhase, walk.active() ? walk.moving : -1, burstTicks > 0, stride );
+								contactPhase, walk.active() ? walk.moving : -1,
+								burstTicks > 0 && ( before | forward( rig.yaw ) ) > 260. &&
+									( before | forward( rig.yaw ) ) >= speed * .9238795,
+								stride );
 					SpringTime = float( jump.bendTime );
 					Effort.Jump( jump.linked );
 					burstTicks = 0;
@@ -1092,11 +1232,25 @@ struct Rig::Impl : FOrraSim {
 			float top =
 				sprint ? FMath::Lerp( Orra::YardWalkSpeed, DashRun ? 720.f : 540.f, sprintFraction( Effort ) )
 					   : FMath::Lerp( Orra::YardWalkSpeed, 64.f, stair );
-			top *= 1.f - .46f * traversal.low;
+			// Shift requests a faster gait without leaving the crouch.
+			// Share the same speed request between movement and foot planning.
+			if ( low ) {
+				const float amount = std::min( 1.f, simd_length( wish ) );
+				const auto h = FVector( wish.x, wish.y, 0 ).GetSafeNormal2D();
+				const float room = FMath::SmoothStep( 141.f, 169.f, city.ceiling( old, 71.f ) - old.z );
+				const float boost = quickLow ? sprintFraction( Effort ) : 0.f;
+				const auto lowSpeed = lowPace.ask( traversal.low, amount, boost, stair, room,
+												   float( h | forward( rig.yaw ) ), tick );
+				if ( amount > 0.f )
+					top = std::lerp( top, lowSpeed / amount, FMath::SmoothStep( .02f, .96f, traversal.low ) );
+			}
 			// The external impulse and voluntary goal are separate.
 			// Steering, hearing a hit and playing its tail never supply force.
 			const auto requested =
-				( DashRun ? burstDirection : FVector( wish.x, wish.y, 0 ).GetClampedToMaxSize( 1 ) ) * top;
+				escape.request.pending()
+					? FVector{}
+					: ( DashRun ? burstDirection : FVector( wish.x, wish.y, 0 ).GetClampedToMaxSize( 1 ) ) *
+						  top;
 			auto goal = requested;
 			if ( traversal.waitingForFoot() )
 				goal = goal.GetClampedToMaxSize( traversal.approachSpeed() );
@@ -1198,14 +1352,48 @@ struct Rig::Impl : FOrraSim {
 					stride = {};
 				}
 			}
-			if ( wantsStride || speed > Orra::YardWalkSpeed + 32. )
+			if ( wantsStride || ( !low && speed > Orra::YardWalkSpeed + 32. ) )
 				strolling = false;
 			else if ( !braking || speed < 3 )
 				strolling = true;
-			v = lifted || jump.airborne() ? before
-				: jump.preparing()		  ? jump.drive()
-								   : velocity( before, stopForTransfer ? FVector{} : goal, sprint, braking,
-											   drive, SupportForce, purchase );
+			if ( escape.request.pending() && !lifted && !jump.active() ) {
+				const bool carried = stride.active && !stride.boot[0].planted && !stride.boot[1].planted;
+				if ( carried ) {
+					// No horizontal reaction before a real landing. Keep
+					// external impacts and the common collision sweep below.
+					v = before;
+					drive = {};
+					// Prepare the stance actuators while the ballistic body
+					// keeps its momentum. No horizontal work in flight.
+					const auto axis = escape.request.axis;
+					const V2 planar{ float( before.X ), float( before.Y ) };
+					// Aligned excess also needs the stance actuators ready.
+					// Keep all horizontal velocity until a supporting tread.
+					float carry = std::max( 0.f, simd_dot( planar, axis ) );
+					if ( escape.request.edge == ActionKey::Step )
+						carry = std::min( carry, escape.request.alongLimit );
+					const double stop = simd_length( planar - axis * carry );
+					const double prepare = std::min( 1710., stop * 5.8 ) * supportedMassKg() * .01;
+					SupportForce.Capacity( prepare, 0., true, tick );
+				} else {
+					const Registry& world = performance( entities );
+					const Footfall gait( before );
+					const float load = float( 1. / std::max( .01, gait.contactFraction ) );
+					const float grip = player::treadAcceleration(
+						world, world.resolve( impact::nell ), std::clamp( BootWater, 0.f, 1.f ),
+						std::clamp( city.climate( old ).snowCover, 0.f, 1.f ), std::max( 1.f, load ) );
+					const auto axis = escape.request.axis;
+					const auto along = FVector{ axis.x, axis.y, 0 };
+					const double cap = escape.request.collecting ? escape.request.alongLimit : before.Size2D();
+					const auto desired = along * std::clamp( before | along, 0., cap );
+					v = velocity( before, desired, false, true, drive, SupportForce, purchase, grip );
+				}
+			} else {
+				v = lifted || jump.airborne() ? before
+					: jump.preparing()		  ? jump.drive()
+									   : velocity( before, stopForTransfer ? FVector{} : goal, sprint, braking,
+												   drive, SupportForce, purchase );
+			}
 			// The stance motors have memory even when support disappears.
 			// Loading recruits against horizontal acceleration. Free flight lets
 			// residual tension decay without treating it as propulsive ground force.
@@ -1239,9 +1427,8 @@ struct Rig::Impl : FOrraSim {
 				// release. Walking shares the turn between successive supports.
 				const double gap = stride.active ? Walk::turnRoom( rig.yaw, turnIntent, stride.boot[0].pose,
 																   stride.boot[1].pose, 100. )
-								   : walk.active() && !walk.onRun
-									   ? Walk::turnRoom( rig.yaw, turnIntent, walk.feet[0], walk.feet[1], 74. )
-									   : turnIntent;
+								   : walk.active() && !walk.onRun ? walk.turnOverFeet( rig.yaw, turnIntent )
+																  : turnIntent;
 				const double limit = sprint ? 412. : 472.;
 				const double rate = std::clamp( gap * 9., -limit, limit );
 				FacingRate += ( rate - FacingRate ) * ( 1. - std::exp( -19. * tick ) );
@@ -1306,7 +1493,22 @@ struct Rig::Impl : FOrraSim {
 			lastPosition = rig.position;
 			Nell.Vel = v;
 			rig.speed = float( v.Size2D() );
-			if ( DashRun && ( rig.speed <= 260.f || ( v | burstDirection ) < rig.speed * .9238795 ) ) {
+			if ( low && Nell.Grounded && !lifted && !jump.active() && !DashRun ) {
+				// Account for real motion after both sweeps. A shove into
+				// a wall, a stationary stick or a cut cannot raise the ribs.
+				const float progress = float( v | requested.GetSafeNormal2D() );
+				walkingSpeed =
+					requested.IsNearlyZero() || braking
+						? std::min( rig.speed, lowPace.carried.Value )
+						: std::clamp( progress, 0.f,
+									  std::max( float( requested.Size2D() ), lowPace.carried.Value ) );
+			}
+			// Losing forward momentum to an obstruction still ends the burst.
+			// An accelerating start below long-jump speed is valid.
+			const bool arrested =
+				v.IsNearlyZero() && ( !before.IsNearlyZero() || simd_any( next.xy != proposed.xy ) );
+			if ( DashRun && ( arrested || ( v | burstDirection ) < v.Size2D() * .9238795 ||
+							  ( speed > 260. && rig.speed <= 260.f ) ) ) {
 				DashRun = false;
 				burstTicks = 0;
 				burstDirection = {};
@@ -1320,7 +1522,7 @@ struct Rig::Impl : FOrraSim {
 				strideVelocity += release.GetClampedToMaxSize( 50. );
 			else
 				strideVelocity = v;
-			const Footfall cycle( strideVelocity );
+			const auto cycle = approachCycle( strideVelocity );
 			// A directed gesture normally gathers its free boot to the
 			// departure point. External momentum moves that destination.
 			// Retire only the step, retaining both the gesture and the
@@ -1376,7 +1578,7 @@ struct Rig::Impl : FOrraSim {
 				( !walk.active() || ( rig.speed > Orra::YardWalkSpeed && !walk.approachingHeel() ) ) &&
 				rig.speed > 0.f;
 			if ( beginRun ) {
-				stride.begin( walk, { old.x, old.y, 0 }, oldYaw, goal );
+				stride.begin( walk, { old.x, old.y, 0 }, oldYaw, goal, cycle, contactPhase );
 				walk = {};
 			}
 			if ( stride.active && !landed && Nell.Grounded ) {
@@ -1391,6 +1593,8 @@ struct Rig::Impl : FOrraSim {
 					rig.speed > .01 || stopForTransfer
 						? ( wantsStride ? goal.GetClampedToMaxSize( Orra::YardWalkSpeed ) : goal )
 						: FVector{};
+				if ( !jump.active() && !walk.onRun && walkIntent.IsNearlyZero() && rig.speed < .01f )
+					walk.prepareRear( city, next, rig.yaw, traversal.lowRate );
 				if ( walk.active() && !walk.onRun && walkIntent.IsNearlyZero() ) {
 					const double yaw = rig.yaw + FacingRate * tick * degree / std::expm1( 23. * tick );
 					if ( !walk.stopping() )
@@ -1417,13 +1621,13 @@ struct Rig::Impl : FOrraSim {
 			walk.load += ( ( walk.onRun && walk.fromZ != walk.toZ ? 1. : 0. ) - walk.load ) * .08;
 			Nell.Vel.Z = jump.airborne() ? jump.vertical : lift.speedCmps;
 		}
-		const Footfall cycle( strideVelocity );
+		const auto cycle = approachCycle( strideVelocity );
 		// Recruit against the previous completed muscle state. No separate
 		// work meter and no duplicate effort step for a caught hand.
 		// Space and an accepted G launch keep their own movement.
 		// Read the existing bilateral reserve once, before charging it.
-		const bool combatFree = !health.wounds.depleted();
-		const bool equipmentReady = !routed && !Attached();
+		const bool combatFree = !escape.active() && !escape.request.pending() && !health.wounds.depleted();
+		const bool equipmentReady = !routed && !Attached() && gear.ready();
 		const auto edge = combat::read( intent, parry );
 		const uint8_t held = combat::heldGuard( intent );
 		auto& attempt = expression.counter;
@@ -1453,12 +1657,14 @@ struct Rig::Impl : FOrraSim {
 		expression.prepareAction();
 		if ( cue.guardImpact.serial || expression.returned.awake )
 			expression.reactToGuard( cue, old, oldYaw, float( supportedMassKg() ) );
+		lowPace.move( traversal.low, walkingSpeed, tick );
 		const auto loss = expression.injury.step(
 			damageEvents, combat::ResponseFrame{ old, oldYaw, expression.injury.hipCm }, tick );
+		const auto notice = expression.recognition.observe( cue, tick );
 		expression.transfer.step(
-			cue, city, rig.position, rig.yaw, loss,
-			!routed && !cut && !walk.active() && !jump.airborne() && !stride.active && !flight.count &&
-				Nell.Grounded &&
+			cue, notice, city, rig.position, rig.yaw, loss,
+			!routed && !cut && !escape.active() && !gear.busy() && !walk.active() && !jump.airborne() &&
+				!stride.active && !flight.count && Nell.Grounded &&
 				( rig.speed < .5f || expression.transfer.active() || ( pushed && speed < .5 ) ) &&
 				!jump.recovering() && ( !jump.active() || expression.transfer.active() ),
 			attempt, damageEvents );
@@ -1489,7 +1695,8 @@ struct Rig::Impl : FOrraSim {
 			activity.engaged = attempt.active() || attempt.guard != 0 || cue.guardImpact.serial != 0 ||
 							   cue.contact > 0.f || cue.press > 0.f;
 			activity.threat = cue.warning > 0.f || cue.challenger != 0 || cue.loom > 0.f;
-			activity.evading = DodgeTime > 0.f;
+			activity.evading = rig.evading() || DodgeTime > 0.f;
+			activity.changingGear = rig.changingGear();
 			activity.recovering = cut || expression.transfer.active() || jump.recovering();
 			if ( !restGate.update( recipients, health, impact::nell, activity ) )
 				throw std::logic_error( "Unbound rest activity" );
@@ -1501,26 +1708,32 @@ struct Rig::Impl : FOrraSim {
 		const auto motion = local( v, rig.yaw ), change = local( v - before, rig.yaw );
 		integrate( cycle, routed ? FVector{} : motion, routed ? FVector{} : change );
 		expression.advance(
-			rig, cue, Effort,
+			rig, cue, notice, Effort,
 			.5f * ( PathCapacity( 2 * OrraMuscle::Vastus ) + PathCapacity( 2 * OrraMuscle::Vastus + 1 ) ),
 			eyes.get(), ( listening + 1 ) % ListeningTicks );
 		listening = ( listening + 1 ) % ListeningTicks;
-		project( rig, listening / 120.f );
+		project( rig, listening / 120.f, &handoff, cut );
+		if ( escape.active() && escape.roll() )
+			escape.observe( rig, city );
 		// Commit feedback only from the simulated pose. A fractional render
 		// sample can replace the public bone array between ticks.
 		expression.injury.capture( rig.bones[anatomy::Pelvis], float( hipCentre.Z ) );
 		expression.carriage.armMoment = FaceDrive::Carriage::balance( rig );
-		expression.sights( rig, eyes.get(), listening, city, cast, eyes ? performance( entities ) : solo );
-		skirt.solve( rig, motion, change, float( FacingRate * degree ), cut, expression.dip );
+		expression.sights( rig, eyes.get(), listening, city, cast, eyes ? performance( entities ) : solo,
+						   destination( rig ) );
+		skirt.solve( rig, motion, change, float( FacingRate * degree ), cut, dress.study.get() );
 		dress.step( rig, listening, cut );
 		const auto airKgM3 = physics::airDensityKgM3( skin.local.airC, skin.local.relativeHumidity );
 		hairMotion.step( rig.bones[2], rig.bones[1], rig.position, rig.yaw, cut, rig.hair, skin.local.windMps,
 						 skin.water, airKgM3 );
-		advanceStrands( rig, cut, airKgM3 );
+		const TempleHand hands[2] = { TempleHand::fromRig( rig ), TempleHand::fromRig( rig, 1 ) };
+		const auto& receiver = performance( entities );
+		const auto pads = gatherContacts( receiver, receiver.resolve( impact::nell ), hands );
+		advanceStrands( rig, cut, airKgM3, pads.touch );
 		jewels.step( rig, listening, cut );
 		pendants.step( rig.bones[2], rig.position, rig.yaw, cut, rig.neckline, jewels.lace() );
-		templeMotion.step( rig.bones[2], rig.bones[1], rig.position, rig.yaw, TempleHand::fromRig( rig ),
-						   rig.neckline, cut, rig.temple, skin.local.windMps, skin.water, airKgM3 );
+		templeMotion.step( rig.bones[2], rig.bones[1], rig.position, rig.yaw, pads.near, rig.neckline, cut,
+						   rig.temple, skin.local.windMps, skin.water, airKgM3 );
 		signals.active( rig.actions() );
 		if ( offFloor != rig.airborne() )
 			signals.record( rig.airborne() ? player::Change::Takeoff : player::Change::Touchdown );
@@ -1528,7 +1741,7 @@ struct Rig::Impl : FOrraSim {
 	}
 
 	void integrate( const Footfall&, FVector, FVector );
-	void project( Rig&, float time ) const;
+	void project( Rig&, float time, gesture::Handoff* commit = nullptr, bool cut = false ) const;
 };
 
 // The weight transfer, column and arms all advance on the contact tick.
@@ -1568,9 +1781,6 @@ void Rig::Impl::integrate( const Footfall& cycle, FVector v, FVector shove ) {
 	const float direction = float( jump.bearing.X ), lateralJump = float( jump.bearing.Y );
 	// Let the focus dip toward the receiving tread before the pelvis
 	// catches, then lift the chin as the body comes back underneath.
-	const float landingLook = jump.airborne()	  ? float( ease( ( jump.arc() - .34 ) / .51 ) )
-							  : jump.recovering() ? 1.f
-												  : 0.f;
 	const auto accel = shove / tick;
 	column.Run.Step( v.X, accel.X, true, tick, init );
 	const float sink = FMath::SmoothStep( 0.f, 1500.f, float( -( accel | v.GetSafeNormal2D() ) ) );
@@ -1578,10 +1788,22 @@ void Rig::Impl::integrate( const Footfall& cycle, FVector v, FVector shove ) {
 	const float side = column.Side.Value, steer = column.Pivot.Value;
 	const GroundCarriage ground( r, cycle, walk, stride, contactPhase, strideDrive, column.Fore.Value, side,
 								 steer, column.Sink.Value, column.Run.Launch.Value, Effort.Imbalance() );
-	FRotator gaze( -6. * walk.load - 3. * leap - 3.5 * dip - 6. * landingLook * leap, 12. * lateralJump * leap,
-				   -2. * lateralJump * fold );
+	FRotator gaze( -6. * walk.load - 3. * leap - 3.5 * dip - 6. * landingLook() * leap,
+				   12. * lateralJump * leap, -2. * lateralJump * fold );
 	gaze += ground.look * ( 1. - leap );
-	traversalLook( gaze );
+	// A held rise can reverse while the ribs are still gathered.
+	// Carry the unfolding pose through that reversal. Taking the
+	// instantaneous derivative as its blend weight sends both arms
+	// back towards idle before the legs can accept the next step.
+	if ( init || traversal.low == 0.f )
+		unfolding.Reset( 0.f );
+	const float opening = FMath::SmoothStep( .05f, 1.25f, -traversal.lowRate );
+	unfolding.Step( opening, opening > unfolding.Value ? 42.f : 20.f, tick );
+	const gesture::LowCarriage low( traversal.low, traversal.lowRate, strideDrive, ground.Support, ground.Turn,
+									column.Sink.Value, lowDrive(), ground.Passing, unfolding.Value,
+									lowPace.carried.Value );
+	lowShift = low.offset();
+	traversalLook( gaze, low );
 	const double followEye = 1. - std::exp( -tick * 16. );
 	attention = attention * ( 1. - followEye );
 	attention += gaze * followEye;
@@ -1589,7 +1811,7 @@ void Rig::Impl::integrate( const Footfall& cycle, FVector v, FVector shove ) {
 	bodyWeight += leap * ( 1.f - bodyWeight );
 	armWeight += leap * ( 1.f - armWeight );
 	bodyWeight += traversalWeight() * ( 1.f - bodyWeight );
-	armWeight += traversalWeight() * ( 1.f - armWeight );
+	armWeight += std::max( low.upperShare(), traversal.shape().weight ) * ( 1.f - armWeight );
 	centre = hipCentre + ground.Centre;
 	Orra::FTrunkPose pose;
 	pose.Lower = ground.Lumbar;
@@ -1665,7 +1887,7 @@ void Rig::Impl::integrate( const Footfall& cycle, FVector v, FVector shove ) {
 			pose.Effort[6 + i] += .21f * leap + .28f * fold;
 		}
 	}
-	traversalSpine( pelvisPose, chest, pose );
+	traversalSpine( pelvisPose, chest, pose, low );
 	column.Solve( pelvisPose.Quaternion(), chest.Quaternion(), leap * .58f, tick, init, pose );
 
 	const float rate = ( 23 + 9 * cycle.Jog ) * ( 1 - .39f * leap );
@@ -1695,7 +1917,7 @@ void Rig::Impl::integrate( const Footfall& cycle, FVector v, FVector shove ) {
 				elbow += 14.f * liftArm + 6.f * fold - ( 15.f + 11.f * arm ) * release + 6.f * reachDown;
 			}
 		}
-		traversalArm( i, upper, elbow );
+		traversalArm( i, upper, elbow, low );
 		auto bend = FRotator( elbow, .15 * sign * elbow, -sign * .075 * elbow ).Quaternion();
 		auto wrist = FRotator( -.21 * elbow + 3.8 * ground.hand[i], sign * ( 3 + 2.4 * ground.hand[i] ),
 							   -sign * ( 4. + 4.7 * ground.hand[i] ) )
@@ -1708,6 +1930,11 @@ void Rig::Impl::integrate( const Footfall& cycle, FVector v, FVector shove ) {
 				wrist;
 		r.Upper[i].Step( upper.Quaternion(), rate, tick, init );
 		r.Forearm[i].Step( bend, rate * .93f, tick, init );
+		if ( low.weight > 0. && !traversal.engaged() && !escape.active() && !jump.active() &&
+			 ( gear.freeHands() & ( 1u << i ) ) ) {
+			const digits::LowWrist target{ low.weight, armWeight, low.exchange, low.rate };
+			wrist = target.aim( i, wrist, bend );
+		}
 		r.Wrist[i].Step( wrist, rate * .84f, tick, init );
 	}
 	initialized = true;
@@ -1715,7 +1942,7 @@ void Rig::Impl::integrate( const Footfall& cycle, FVector v, FVector shove ) {
 
 #include "Fingers.inl"
 
-void Rig::Impl::project( Rig& rig, float time ) const {
+void Rig::Impl::project( Rig& rig, float time, gesture::Handoff* commit, bool cut ) const {
 	using namespace OrraNightIdle;
 	rig.yokeWeight = 1.f - armWeight;
 	const double key = std::fmod( std::max( 0., double( time ) ) * Fps, double( Count ) );
@@ -1736,8 +1963,8 @@ void Rig::Impl::project( Rig& rig, float time ) const {
 	transport[0] = transform( hipCentre, ( idle.Side[0].Hip + idle.Side[1].Hip ) * .5, support );
 	transport[1] = transform( rib, FMath::Lerp( stage.Chest, startKey.Chest, seam ),
 							  FQuat::Slerp( stage.Ribs, startKey.Ribs, seam ) );
-	auto pelvis = FMath::Lerp( ( idle.Side[0].Hip + idle.Side[1].Hip ) * .5, centre, bodyWeight );
-	const Footfall cycle( strideVelocity );
+	auto pelvis = FMath::Lerp( ( idle.Side[0].Hip + idle.Side[1].Hip ) * .5, centre, bodyWeight ) + lowShift;
+	const auto cycle = approachCycle( strideVelocity );
 	const double running = stride.active && !jump.airborne() ? 1. : 0.;
 	FVector target[2];
 	FQuat sole[2];
@@ -1747,7 +1974,7 @@ void Rig::Impl::project( Rig& rig, float time ) const {
 		const auto& src = idle.Side[i];
 		target[i] = src.Ankle;
 		sole[i] = src.Boot;
-		if ( walk.active() ) {
+		if ( walk.placed() ) {
 			walk.feet[i].target( { rig.position.x, rig.position.y, 0 }, rig.yaw, target[i], sole[i] );
 			if ( walk.onRun )
 				target[i].Z += ( i == walk.moving ? walk.swingZ : walk.supportZ ) - walk.level;
@@ -1808,8 +2035,10 @@ void Rig::Impl::project( Rig& rig, float time ) const {
 	sink = std::max( sink, plantedSink );
 	// The whole pelvic ring moves as a unit. A crouch never extends a
 	// leg or shifts its ankle to compensate for an unreachable hip.
-	const float mobility = ( 1.f - .62f * float( jump.weight() ) - .29f * float( running ) ) *
-						   ( 1.f - .94f * traversal.shape().weight );
+	const auto mobility = [&]( float runningShare ) {
+		return ( 1.f - .62f * float( jump.weight() ) - .29f * runningShare ) *
+			   ( 1.f - .94f * traversal.shape().weight );
+	};
 	const auto& action = expression.action;
 	double supported = ( 1. - jump.weight() ) * ( 1. - running * ( 1. - .48 * action.amount ) ) *
 					   ( 1. - traversal.shape().weight );
@@ -1821,10 +2050,15 @@ void Rig::Impl::project( Rig& rig, float time ) const {
 		auto drive = FRotator( .24 * action.ribs.x, .31 * action.ribs.y, -.23 * action.ribs.z );
 		seat = ( drive * supported ).Quaternion() * seat;
 	}
-	const double brace = ( expression.dip + bearing.down.x ) * supported;
+	const auto fittingShift = gearSupport( rig, target, pelvis );
+	if ( gear.busy() )
+		seat = fittingShift.tilt.Quaternion() * seat;
+	const double brace = ( expression.dip + bearing.down.x ) * supported + fittingShift.shift.Z;
 	const double legChange = std::max( brace, double( step.support ) );
 	FVector seatShift( ( expression.sit + bearing.fore.x ) * supported,
 					   ( expression.shift + bearing.across.x ) * supported, 0. );
+	seatShift.X += fittingShift.shift.X;
+	seatShift.Y += fittingShift.shift.Y;
 	pelvis += seatShift;
 	// Walk has already reserved vertical reach for the old pelvis.
 	// On a receipt the shifted hip ring and its placed heel supersede
@@ -1873,7 +2107,10 @@ void Rig::Impl::project( Rig& rig, float time ) const {
 								  FQuat::Slerp( tangent, chest * q, armWeight ) );
 	}
 	const auto cranial = attention.Quaternion();
-	const auto axis = FQuat::Slerp( chest, cranial, std::max( .34 * jump.weight(), .51 * traversalWeight() ) );
+	const auto axis =
+		FQuat::Slerp( chest, cranial,
+					  std::max( { .34 * jump.weight(), .51 * traversal.shape().weight,
+								  gesture::LowCarriage::neckShare( traversal.low, lowPace.carried.Value ) } ) );
 	const auto neck = FQuat::Slerp( FQuat::Slerp( stage.Neck, startKey.Neck, seam ), axis, armWeight );
 	const auto base =
 		FMath::Lerp( FMath::Lerp( stage.Collar, startKey.Collar, seam ), surface( collar ), armWeight );
@@ -1891,10 +2128,38 @@ void Rig::Impl::project( Rig& rig, float time ) const {
 			wrist( 8.015, 26.673 * sign, 88.668 );
 		transport[2 + i] = transform( shoulder, src.Shoulder, src.Upper );
 		const auto origin = FMath::Lerp( src.Shoulder, surface( column.Socket( i, shoulder ) ), armWeight );
-		const auto upper = FQuat::Slerp( src.Upper, chest * response.Upper[i].Basis, armWeight );
+		auto upper = FQuat::Slerp( src.Upper, chest * response.Upper[i].Basis, armWeight );
 		auto bend = FQuat::Slerp( src.Upper.Inverse() * src.Forearm, response.Forearm[i].Basis, armWeight );
 		auto hand = FQuat::Slerp( src.Forearm.Inverse() * src.Hand, response.Wrist[i].Basis, armWeight );
 		Orra::DistributeTwist( true, elbow - shoulder, wrist - elbow, bend, hand, armWeight );
+		const gesture::ArmPass moving{ { yoke.Inverse() * upper, bend, hand } };
+		const gesture::ArmPass listeningArm{
+			{ FQuat::Slerp( stage.Ribs, startKey.Ribs, seam ).Inverse() * src.Upper,
+			  src.Upper.Inverse() * src.Forearm, src.Forearm.Inverse() * src.Hand } };
+		if ( commit ) {
+			// This is a free gait transition. Authoritative grips, deliberate
+			// gestures and receiver adjustments are solved downstream as usual.
+			const bool eligible = !cut && Nell.Grounded && !jump.active() && !traversal.engaged() &&
+								  !escape.active() && !expression.transfer.active() && !gear.busy() &&
+								  !expression.pressed && !expression.counter.active() &&
+								  !expression.parrying() && expression.impact <= 0.f &&
+								  expression.action.amount <= 0.f;
+			// The feet can still be braking when a new low posture takes the
+			// arms back. Resume from the observed moving-arm offset and its
+			// velocity. A stationary fold alone starts no gait transition.
+			const bool lowering = traversal.low > 0.f && traversal.lowRate >= 0.f;
+			const bool braking =
+				!lowering && !stride.active && ( !walk.active() || walk.stopping() ) && armWeight < .87f;
+			const bool driving = ( armWeight > .08f && ( walk.active() || stride.active ) ) ||
+								 ( lowering && handoff.swing[i].motion.active() );
+			commit->swing[i].commit( moving, listeningArm, eligible && driving, eligible && braking );
+		}
+		if ( handoff.swing[i].motion.active() ) {
+			const auto carried = handoff.swing[i].evaluate( moving, listeningArm );
+			upper = yoke * carried.q[0];
+			bend = carried.q[1];
+			hand = carried.q[2];
+		}
 		const auto forearm = upper * bend;
 		const auto hinge = origin + upper.RotateVector( elbow - shoulder );
 		const auto tip = hinge + forearm.RotateVector( wrist - elbow );
@@ -1931,15 +2196,20 @@ void Rig::Impl::project( Rig& rig, float time ) const {
 			pole = FMath::Lerp( pole.GetSafeNormal(), turned, .83 * step.support );
 		}
 		pole = FMath::Lerp( pole.GetSafeNormal(), FVector( 1., .3 * along.Y, 0. ), facing );
-		const float flinch = expression.injury.side[i].knee.value() * mobility;
+		const float flinch = expression.injury.side[i].knee.value() * mobility( float( running ) );
 		pole = FMath::Lerp( pole, FVector( 1., ( i ? 1. : -1. ) * .62 + .24 * along.Y, 0. ), .69 * flinch );
 		traversalKnee( rig, i, target[i] - legRoot, pole );
-		Orra::FFootPlant chain( hip, knee, ankle, legRoot, target[i], sole[i], flying[i] || jump.airborne(),
-								1. - cycle.Jog, pole, 1., FQuat::Slerp( src.Thigh, FQuat::Identity, facing ),
-								FQuat::Slerp( src.Shin, FQuat::Identity, facing ),
-								jump.airborne() || traversal.engaged() ? 1.
-								: flying[i]							   ? cycle.Jog
-																	   : 0 );
+		Orra::FFootPlant chain(
+			hip, knee, ankle, legRoot, target[i], sole[i], flying[i] || jump.airborne(),
+			// Blend the free-knee reserve out while the descending
+			// heel still has clearance. The incoming stance fixes
+			// the tibia endpoint on the same tread as the sole.
+			1. - cycle.Jog * ( running > 0. ? ease( ( stride.boot[i].pose.clearance - .12 ) / 3.2 ) : 1. ),
+			pole, 1., FQuat::Slerp( src.Thigh, FQuat::Identity, facing ),
+			FQuat::Slerp( src.Shin, FQuat::Identity, facing ),
+			jump.airborne() || traversal.engaged() ? 1.
+			: flying[i]							   ? cycle.Jog
+												   : 0 );
 		Orra::DistributeTwist( false, knee - hip, ankle - knee, chain.Lower, chain.Boot,
 							   std::max( bodyWeight, step.support ) );
 		const auto shin = chain.Upper * chain.Lower;
@@ -1947,29 +2217,61 @@ void Rig::Impl::project( Rig& rig, float time ) const {
 		bone[slot + 1] = transform( knee, chain.Knee, shin );
 		bone[slot + 2] = transform( ankle, chain.Ankle, shin * chain.Boot );
 	}
-	// The walking links already follow the lower spine. Carry the remaining
-	// Listening contribution by the same amount through contact and release.
+	// The physical trunk has already followed the displaced seat. Give
+	// the remaining Listening contribution the identical translation.
+	// The low curve is sampled once, even at the start of a rise.
 	for ( int i = 1; i < 18; i++ )
 		if ( i < 9 || i >= 15 )
-			bone[i].columns[3].xyz +=
-				V3{ float( seatShift.X ), float( seatShift.Y ), -float( sink ) } * ( 1.f - armWeight );
+			bone[i].columns[3].xyz += V3{ float( seatShift.X + lowShift.X ), float( seatShift.Y + lowShift.Y ),
+										  float( lowShift.Z - sink ) } *
+									  ( 1.f - armWeight );
 	if ( walk.onRun )
 		for ( auto& transform : bone )
 			transform.columns[3].z += rig.bodyLevelCm() - rig.position.z;
-	expression.carry( bone, mobility );
+	const std::optional<double> heldFloor = traversal.engaged() || !gear.ready()
+												? std::nullopt
+												: std::optional<double>{ rig.supportZ() - rig.position.z };
+	// Foot ownership changes on a landing. The supported arm follows
+	// the travelling shoulder continuously as the stride shortens.
+	const float swing = cycle.Jog * ( 1.f - float( jump.weight() ) );
+	expression.carry( bone, mobility( swing ), heldFloor );
+
+	gearBody( rig, bone );
 	// Sample at the settled wrists, including socket, body and gesture
 	// adjustments. A cut replaces both histories from this one sample.
+	HandKey digitKeys[2];
 	const auto controls = OrraWindow::AtFrame( float( frame ) );
 	static const auto opening = OrraWindow::AtFrame( float( FirstFrame ) );
 	for ( int i = 0; i < 2; i++ ) {
-		auto key = listeningHand( idle.Side[i], i ? controls.R : controls.L, i ? opening.R : opening.L,
-								  float( seam ), rig.yokeWeight );
+		auto& key = digitKeys[i];
+		key = listeningHand( idle.Side[i], i ? controls.R : controls.L, i ? opening.R : opening.L,
+							 float( seam ), i ? rig.yokeWeight : 1.f );
+		const float available = i ? 1.f - gear.sample().grip : 1.f - rig.yokeWeight;
+		if ( available > 0.f ) {
+			const float bend = digits::extension( i, bone[4 + i * 3], bone[5 + i * 3] );
+			digits::loose( key, i, available, bend,
+						   { traversal.low, traversal.lowRate, travel, float( strideDrive.Y ),
+							 travel * std::sin( contactPhase ) } );
+		}
 		expression.repose.fingers( i, key, expression.carriage.lift.x, expression.carriage.tuck.x,
 								   expression.carriage.gather.x, expression.carriage.fold.x );
 		expression.gesture( bone, i, key );
 		expression.flinch( i, key );
 		traversalHand( rig, bone, i, key );
-		rig.hands.side[i] = poseDigits( i, key, bone[4 + 3 * i], bone[5 + 3 * i] );
+		gearHand( rig, bone, i, key );
+		rollFingers( i, key );
+	}
+	const auto stepClaim = escapePose( rig, bone, digitKeys );
+	leaveArms( rig, bone, commit, cut );
+	stepDigits( rig, bone, digitKeys, stepClaim );
+	if ( escape.active() ) {
+		if ( gear.stowed() )
+			rig.carried = Sash::clear( Sash::mount( bone[0] ), bone, 1., sashOrbit( rig ) );
+		else
+			rig.carried = bone[8];
+	}
+	for ( int i = 0; i < 2; ++i ) {
+		rig.hands.side[i] = poseDigits( i, digitKeys[i], bone[4 + 3 * i], bone[5 + 3 * i] );
 	}
 	// Strip the recorded support before applying the final skeleton. This
 	// carries split-level transfer and the IK drop once on both histories.
@@ -2063,13 +2365,28 @@ Rig::Rig( const Recovery& saved ) : state( std::make_shared<Impl>() ) {
 const player::Signals::Journal& Rig::changes() const {
 	return state->signals.journal;
 }
+bool Rig::evading() const {
+	return state->escape.active();
+}
+bool Rig::gearReady() const {
+	return state->gear.ready();
+}
+bool Rig::gearStowed() const {
+	return state->gear.stowed();
+}
+bool Rig::changingGear() const {
+	return state->gear.busy();
+}
 bool Rig::supportedForSave() const {
 	const auto& s = *state;
-	return !airborne() && !s.traversal.engaged() && s.traversal.low < .02f;
+	return !airborne() && !evading() && !s.escape.request.pending() && !s.gear.busy() &&
+		   !s.traversal.engaged() && s.traversal.low < .02f;
 }
 uint16_t Rig::actions() const {
 	const auto sample = combatSample();
-	uint16_t mask = 0;
+	uint16_t mask = changingGear() ? PlayerIntent::bit( ActionKey::Stow ) : 0;
+	if ( evading() )
+		mask |= PlayerIntent::bit( state->escape.key() );
 	if ( state->traversal.engaged() )
 		mask |= PlayerIntent::bit( ActionKey::Traverse );
 	if ( state->traversal.low > .02f )
@@ -2126,7 +2443,8 @@ float Rig::verticalCmps() const {
 	return float( state->Nell.Vel.Z );
 }
 bool Rig::airborne() const {
-	return state->lift.active || state->jump.airborne() || !state->traversal.grounded();
+	return state->lift.active || state->escape.airborne() || state->jump.airborne() ||
+		   !state->traversal.grounded();
 }
 double Rig::supportEnergyJ() const {
 	return state->SupportForce.StoredJ;
@@ -2148,6 +2466,8 @@ float Rig::bodyLevelCm() const {
 float Rig::supportZ() const {
 	if ( state->traversal.engaged() )
 		return state->traversal.supportZ();
+	if ( evading() )
+		return state->escape.floorZ;
 	if ( state->lift.active )
 		return state->lift.floorCm;
 	return airborne() ? state->jump.floor : position.z;
@@ -2172,6 +2492,9 @@ V3 Rig::clothOffsetCm( int part, int material, V3 p ) const {
 }
 std::span<const V4> Rig::clothField() const {
 	return state->dress.history;
+}
+std::span<const uint8_t> Rig::clothPressure() const {
+	return state->dress.contact.changed;
 }
 void Rig::attachSurfaces( std::shared_ptr<const combat::ReceivingSkin> skin ) {
 	if ( !skin || skin->faces.empty() || !skin->size() )
@@ -2248,6 +2571,9 @@ uint64_t Rig::digest() const {
 	hash ^= std::rotl( s.recoil.digest(), 11 ) ^ std::rotl( s.signals.digest(), 37 );
 	const auto add = [&]( double value ) {
 		hash = ( hash ^ std::bit_cast<uint64_t>( value ) ) * 1099511628211ULL;
+		// Pairwise changes of sign would otherwise cancel through the
+		// odd multiplier, including a reversal on both planar axes.
+		hash ^= hash >> 32;
 	};
 	const auto vector = [&]( FVector v ) {
 		add( v.X );
@@ -2298,6 +2624,7 @@ uint64_t Rig::digest() const {
 		add( heel.remaining );
 		add( heel.endProgress );
 		add( heel.yawRate );
+		add( heel.carriedStance );
 		add( heel.planted );
 		add( heel.first );
 	}
@@ -2341,7 +2668,9 @@ uint64_t Rig::digest() const {
 	add( s.walk.onRun );
 	add( s.walk.directed );
 	add( s.walk.facingStep );
+	add( s.walk.leavingStance );
 	add( s.walk.lowered );
+	add( s.walk.poised );
 	add( int( s.walk.step ) );
 	add( s.walk.moving );
 	add( s.walk.elapsed );
@@ -2381,6 +2710,7 @@ uint64_t Rig::digest() const {
 	footprint( w.from );
 	footprint( w.goal );
 	vector( w.tangent );
+	add( w.threadRear );
 	vector( w.velocity );
 	const auto& e = s.Effort;
 	for ( float value :
@@ -2423,6 +2753,20 @@ uint64_t Rig::digest() const {
 	add( s.runoff.kg );
 	add( s.bodyWeight );
 	add( s.armWeight );
+	if ( s.traversal.low > 0.f ) {
+		add( s.lowPace.request.Value );
+		add( s.lowPace.request.Rate );
+		add( s.lowPace.carried.Value );
+		add( s.lowPace.carried.Rate );
+	}
+	if ( s.unfolding.Value != 0.f || s.unfolding.Rate != 0.f ) {
+		add( s.unfolding.Value );
+		add( s.unfolding.Rate );
+	}
+	for ( const auto& a : s.handoff.swing )
+		a.visit( add );
+	for ( const auto& a : s.handoff.terminal )
+		a.visit( add );
 	s.hairMotion.visit( add );
 	hash ^= std::rotl( s.strands.digest(), 7 );
 	s.templeMotion.visit( add );
@@ -2433,12 +2777,18 @@ uint64_t Rig::digest() const {
 	s.traversal.visit( add );
 	s.approach.visit( add );
 	add( s.listening );
+	s.gear.visit( add );
+	s.escape.visit( add );
 	add( s.skirt.spin );
+	s.skirt.support.visit( add );
+	for ( const auto& guide : skirt )
+		add( float( guide.w ) );
 	for ( const auto& f : s.skirt.fold ) {
 		vector( { f.offset.x, f.offset.y, f.offset.z } );
 		vector( { f.velocity.x, f.velocity.y, f.velocity.z } );
 	}
 	vector( s.centre );
+	vector( s.lowShift );
 	vector( s.strideDrive );
 	vector( s.strideVelocity );
 	basis( s.column.Hip.Basis );

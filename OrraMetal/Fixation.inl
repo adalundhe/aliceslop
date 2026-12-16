@@ -19,7 +19,7 @@ struct Fixation {
 		const auto head = rig.bones[2];
 		auto local = [&]( V3 d ) { return simd_mul( simd_transpose( head ), simd_make_float4( d, 0.f ) ).xyz; };
 		auto detail = [&]( V3 p ) {
-			auto now = simd_mul( rig.bones[8], simd_make_float4( p, 1.f ) ).xyz;
+			auto now = simd_mul( rig.carried, simd_make_float4( p, 1.f ) ).xyz;
 			return local( now - eyes );
 		};
 
@@ -27,8 +27,8 @@ struct Fixation {
 		// that part into view. Follow the surface toward the inner
 		// mark when the gesture carries it high enough.
 		// First intersections on the fitted trim in bind cm.
-		const V3 mark = detail( V3{ 31.6137f, 23.4200f, 77.2600f } );
-		const V3 lead = detail( V3{ 46.8762f, 23.7291f, 74.9290f } );
+		const V3 mark = detail( resources::Inspection::Nell.data.innerCm );
+		const V3 lead = detail( resources::Inspection::Nell.data.outerCm );
 		const float traverse = ramp( atan2f( mark.z, simd_length( mark.xy ) ), -23.f * degree, -15.f * degree );
 		const V3 pick = lead + traverse * ( mark - lead );
 
@@ -40,6 +40,10 @@ struct Fixation {
 		const V3 anticipate = local( cue );
 		V3 d = anticipate + acquire * ( pick - anticipate );
 
+		d = field( d, pursuit );
+		return eyes + simd_mul( head, simd_make_float4( d, 0.f ) ).xyz;
+	}
+	static V3 field( V3 d, float pursuit ) {
 		// Blend the last few cm into the common angular field using
 		// the closest socket for pitch and the far one for yaw.
 		auto shoulder = []( float x, float cap, float width ) {
@@ -52,7 +56,9 @@ struct Fixation {
 		const float offset = std::abs( d.y ) - socket;
 		const float nearest = sqrtf( d.x * d.x + offset * offset );
 		d.z = -shoulder( -d.z, tanf( below ) * nearest - .015f, nearest * ( .074f - .038f * pursuit ) );
-		return eyes + simd_mul( head, simd_make_float4( d, 0.f ) ).xyz;
+		const float ceiling = tanf( above ) * nearest - .015f;
+		d.z = shoulder( d.z, ceiling, nearest * .055f );
+		return d;
 	}
 	V3 step( const Rig& rig, const Repose& rest, const City& city, const Cast& cast, float& pursuit ) {
 		auto kind = Repose::beats[rest.choice].action;

@@ -140,6 +140,65 @@ inline void stitch( Cord& path, const FacingBacking& shell, const Pattern& p, bo
 	squeeze( path, shell, p, closed, exposed );
 }
 
+// At a crease, a straight chord may leave one fold before it
+// reaches the next. Fit a stitch on the part of the adjacent chord
+// that already stands proud. Do not move the fitted section itself.
+inline void supportSpans( TrimTies& map, const FacingBacking& shell, unsigned first, float reserveMm ) {
+	const auto at = [&]( unsigned i ) -> V3 { return shell.mesh.vertices.at( i ).p.xyz; };
+	const auto point = [&]( unsigned i ) { return map.center( map.rows[i], at ); };
+	map.bridgeIndex.resize( map.rows.size() );
+	for ( unsigned i = first + 1; i + 1 < map.rows.size(); ++i ) {
+		const auto& row = map.rows[i];
+		const V3 center = point( i );
+		const V3 inward = simd_normalize( simd_cross( at( row.b ) - at( row.a ), at( row.c ) - at( row.a ) ) );
+		float visible = 0.f;
+		for ( unsigned j = 0; j < 4; ++j )
+			visible = std::max( visible,
+								simd_dot( center - at( map.copies[row.first + j] ), inward ) - row.heightCm );
+		const float reserve = .1f * reserveMm;
+		const float travel = std::min( reserve, visible - reserve );
+		if ( travel <= 0.f )
+			continue;
+		StitchBridge selected{};
+		float lifted = 0.f;
+		for ( unsigned other : { i - 1, i + 1 } ) {
+			const auto& tail = map.rows[other];
+			const V3 chord = center + ( point( other ) - center ) / 3.f;
+			const ClosestLayer hit( shell, chord, .65f, -1.f );
+			if ( !hit.found )
+				throw std::invalid_argument( "Missing arch support" );
+			float bottom = 1.e6f;
+			for ( unsigned j = 0; j < 4; ++j ) {
+				const V3 x = at( map.copies[row.first + j] );
+				const V3 y = at( map.copies[tail.first + j] );
+				bottom = std::min( bottom, simd_dot( hit.normal, x + ( y - x ) / 3.f - hit.point ) );
+			}
+			if ( bottom <= 0.f )
+				continue;
+			const auto tri = shell.corners.subspan( hit.corner, 3 );
+			const V3 a = at( tri[0] ), u = at( tri[1] ) - a, v = at( tri[2] ) - a;
+			const V3 n = simd_cross( u, v ), r = chord - a;
+			const float area2 = simd_length_squared( n );
+			const float s = simd_dot( simd_cross( r, v ), n ) / area2;
+			const float t = simd_dot( simd_cross( u, r ), n ) / area2;
+			const V3 axis = simd_normalize( n );
+			// A steep side wall cannot pull effectively into this seat.
+			// Compare both adjacent spans by their normal opening.
+			const float opening = bottom * simd_dot( axis, inward );
+			if ( opening <= lifted )
+				continue;
+			selected = { other, tri[0], tri[1], tri[2], s, t, simd_dot( r, axis ), travel };
+			lifted = opening;
+		}
+		if ( selected.travelCm > 0.f ) {
+			if ( map.bridges.size() >= UINT16_MAX || map.bridgeIndex[i] )
+				throw std::invalid_argument( "Duplicate or excessive span" );
+			map.bridges.push_back( selected );
+			map.bridgeIndex[i] = uint16_t( map.bridges.size() );
+		}
+	}
+}
+
 // Four real positions define a point that moves with this station.
 // Even on a five-sided tape the same points are read in the shader.
 // Fit that exact point on the panel, retaining the complete section.

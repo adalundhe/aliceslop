@@ -55,6 +55,29 @@ struct Report {
 		auto stationOf = [&]( unsigned id ) { return owner.at( pin.at( id ) ); };
 		gilt.prepare( mesh, map, stationOf );
 		piping.prepare( mesh, map, pin, owner.size() );
+		auto invalid = [&]( auto change ) {
+			auto copy = map;
+			change( copy );
+			try {
+				copy.validate( mesh );
+			} catch ( const std::invalid_argument& ) {
+				return;
+			}
+			throw std::runtime_error( "Missing or invalid span survived" );
+		};
+		invalid( []( auto& c ) { c.bridges.clear(); } );
+		invalid( []( auto& c ) { c.bridgeIndex.clear(); } );
+		const auto first = std::find( map.bridgeIndex.begin(), map.bridgeIndex.end(), 1u );
+		ensure( first != map.bridgeIndex.end(), "Missing arch contacts" );
+		const auto k = size_t( first - map.bridgeIndex.begin() );
+		invalid( [&]( auto& c ) { c.bridgeIndex[k] = 0; } );
+		invalid( [&]( auto& c ) { c.bridgeIndex[k] = 2; } );
+		invalid( []( auto& c ) { c.bridges[0].a = c.copies.front(); } );
+		invalid( [&]( auto& c ) { c.bridges[0].other = unsigned( k ); } );
+		invalid( []( auto& c ) { c.bridges[0].heightCm += .01f; } );
+		std::printf(
+			"Raised support %zu active, %zu stations, %zu bytes\n", map.bridges.size(), map.bridgeIndex.size(),
+			map.bridges.size() * sizeof( StitchBridge ) + map.bridgeIndex.size() * sizeof( uint16_t ) );
 		// A wool triangle has a legal index and weight layout but may
 		// never carry the silk pattern.
 		auto swapped = map;
@@ -93,6 +116,9 @@ struct Report {
 			} );
 		} );
 		ensure( roots == 57 && refs == 131196, "Omitted lower trim" );
+		for ( size_t i = 0; i < giltCheck::Report::lower; ++i )
+			ensure( map.rows[i].profile == ( frayed[i] ? LaidThread : RolledPiping ),
+					"Lost section or free end" );
 	}
 
 	void inspect( const tailoring::TrimTies& map, const auto& at ) {
@@ -111,7 +137,9 @@ struct Report {
 				top = std::max( top, h );
 			}
 			// The line and normal come from the three final backing sites.
-			const float err = 10.f * simd_length( center - row.s * v - row.t * w + row.heightCm * n );
+			const auto seat =
+				pipeCheck::Report::anchor( map, i, a + row.s * v + row.t * w - row.heightCm * n, at );
+			const float err = 10.f * simd_distance( center + a, seat );
 			ensure( std::isfinite( err + bottom + top ), "Degenerate posed seam triangle" );
 			stick = std::max( stick, err );
 			++ties;
@@ -137,7 +165,8 @@ struct Report {
 					const auto& q = loaded ? held[pin.at( site )] : erased[site];
 					return past ? q.prior.xyz : q.pos.xyz;
 				};
-				return tailoring::TrimTies::target( row, at );
+				const unsigned i = unsigned( &row - map.rows.data() );
+				return pipeCheck::Report::anchor( map, i, tailoring::TrimTies::target( row, at ), at );
 			};
 			const V3 change = anchor( true ) - anchor( false );
 			auto shift = [&]( unsigned site ) -> V3 { return study.pins[pin.at( site )].read( field ).xyz; };

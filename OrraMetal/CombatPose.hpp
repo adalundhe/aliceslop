@@ -1,5 +1,6 @@
 #pragma once
 #include "Combat.hpp"
+#include "VisualIntent.hpp"
 #include "Graph/Generated/NellGuard.hpp"
 
 namespace orra::combat {
@@ -12,6 +13,11 @@ struct Pose {
 	// The cuff task is sustained by its own arm. A released cuff can
 	// still carry residual load, never collision authority.
 	float coverLeft = 0, coverRight = 0;
+	VisualIntent sight{};
+	// Relative demand on the unoccupied side. A quiet side is still
+	// attached to the turning chest and to its own supporting shoulder.
+	float counterweight = 1.f;
+	float armWeight( int side ) const { return side ? amount : amount * counterweight; }
 	float palmLoad( bool freeSide ) const {
 		return std::max( grip * ( freeSide ? .31f : .86f ), .62f * ( freeSide ? coverLeft : coverRight ) );
 	}
@@ -29,10 +35,12 @@ inline V3 slope( V3 a, V3 b ) {
 inline V3 curve( const Trajectory& p, const Plan& span, Channel field, float tick ) {
 	const auto a = p.*field.sample[0], b = p.*field.sample[1];
 	const auto c = p.*field.sample[2], d = p.*field.sample[3];
-	const float first = span.prepare;
+	// Begin opening the arc while weight is still arriving. Give
+	// the hands time beyond crossing to decelerate before collection.
+	const float first = .84f * span.prepare;
 	const float centre = .5f * ( span.open + span.close );
-	const float far = span.close + 3.f;
-	const float home = span.release;
+	const float far = std::lerp( float( span.close ), float( span.release ), .37f );
+	const float home = std::lerp( float( span.release ), float( span.end ), .19f );
 	if ( tick <= first )
 		return a;
 	if ( tick >= home )
@@ -60,6 +68,19 @@ inline float gestureTime( const Sequence& s ) {
 	return s.age - t + 6.f * ( 1.f - expf( -t / 6.f ) );
 }
 
+// Direct an admitted gesture toward its intended point before the
+// torso reaches preparation. On interruption let only the established
+// line of sight recede. No advancing goal or sensory claim can survive.
+inline VisualIntent destination( const Sequence& s ) {
+	if ( !directed( s.move ) || !s.performance )
+		return {};
+	const auto span = plan( s.move );
+	const float prior = s.age - s.resultAge;
+	const float lead = Sequence::arc( prior, 0, .44f * span.prepare, span.close + 3, span.end - 2 );
+	const float release = 1.f - Sequence::ease( s.resultAge, 0, 18 );
+	return { s.trajectory().lookAheadCm, lead * release };
+}
+
 // Weight release, foot clearance and turn share simulation time with the
 // arms. On cancellation the airborne boot coasts before collecting.
 struct Support {
@@ -69,7 +90,7 @@ inline Support support( const Sequence& s ) {
 	const auto span = plan( s.move );
 	const float t = gestureTime( s );
 	const float r = s.resultAge;
-	const float travel = Sequence::ease( t, 3, span.open );
+	const float travel = Sequence::ease( t, .27f * span.prepare, span.open );
 	const float collect =
 		std::max( Sequence::ease( t, span.close + 4, span.end - 5 ), Sequence::ease( r, 5, 36 ) );
 	const float u = travel * ( 1.f - collect );
@@ -116,6 +137,23 @@ inline Pose targetPose( const Sequence& s, Entry path = Entry::Free ) {
 	}
 	if ( s.parrying() ) {
 		const bool top = s.move == Command::HighReturn;
+		if ( s.voluntary ) {
+			// Prepare the same authored stance that accepts a sustained
+			// hold. A tap still rises and returns through the full arc.
+			// Perception remains free to interrupt the motion. It cannot
+			// attach a new caller retroactively to this input.
+			const auto goal = graph::NellGuard::evaluate( { top ? 1.f : 0.f, top ? 0.f : 1.f, 0.f, 1.f } );
+			const float t = gestureTime( s );
+			const float ready = approach( t, span.close );
+			const float weight = fade * ready * ( 1.f - Sequence::ease( t, span.close, span.end - 1 ) );
+			return { goal.centre * weight,
+					 goal.ribs * weight,
+					 goal.occupied,
+					 goal.freeHand,
+					 simd_normalize( goal.facing ),
+					 weight,
+					 goal.grip * weight };
+		}
 		const float load = s.loaded, release = s.answer;
 		const float retain = s.phase == Sequence::Phase::Return
 								 ? Sequence::ease( r, 0, 15 ) * ( 1.f - approach( r - 29.f, 54.f ) )
@@ -147,19 +185,37 @@ inline Pose targetPose( const Sequence& s, Entry path = Entry::Free ) {
 	// On interruption take velocity into a short release arc, while
 	// revoking eligibility immediately. Do not finish the whole gesture.
 	const float t = gestureTime( s );
-	const float weight =
-		fade * approach( t, span.prepare ) * ( 1.f - approach( t - span.release, span.end - span.release ) );
-	const float support = fade * Sequence::arc( t, 0, span.prepare - 4, span.release - 5, span.end - 2 );
+	// The loaded side can recruit before much wrist travel. Make the
+	// preparation legible through an earlier low-amplitude trunk shift.
+	// The four physical goals and admission interval remain independent.
+	const float ready = .8f * span.prepare + .2f * span.open;
+	const float release = fade * ( 1.f - approach( t - span.release + 2, span.end - span.release + 2, .24f ) );
+	const float delay = float( p.pelvisLeadTicks );
+	// Reserve the first part of the preparation for the weight shift
+	// without creating a second speed peak just before arrival.
+	const float margin = std::min( span.open - ready, std::max( 0.f, delay - 3.f ) );
+	const float handTime = margin > 0.f ? t * t / ( t + margin ) : t;
+	const float weight = release * approach( handTime, ready, .26f );
+	const float lift = release * approach( t, ready - 1.7f * p.ribsLeadTicks, .28f );
+	const float support = fade * Sequence::arc( t, 0, std::max( 8.f, span.prepare - 5.f - 1.25f * delay ),
+												span.release - 5, span.end - 2 );
 	const float grip = fade * Sequence::arc( t, 0, span.prepare - 6, span.close, span.end - 5 );
+	// The shoulders do not both leave neutral with the same intent.
+	// Keep the supporting side quiet until the weight is moving.
+	const float answer = p.freeReach * Sequence::ease( t, p.freeLagTicks, span.prepare );
 	// The centre begins the transfer. The free wrist settles last.
 	return { curve( p, span, centreLine, t + p.pelvisLeadTicks ) * support,
-			 curve( p, span, ribLine, t + p.ribsLeadTicks ) * weight,
+			 curve( p, span, ribLine, t + p.ribsLeadTicks ) * lift,
 			 curve( p, span, rightLine, t ),
 			 curve( p, span, leftLine, t - p.freeLagTicks ),
 			 simd_normalize( curve( p, span, focusLine, t - p.focusLagTicks ) ),
 			 weight,
 			 grip,
-			 p.backDeg * support };
+			 p.backDeg * support,
+			 0,
+			 0,
+			 destination( s ),
+			 answer };
 }
 // Carry momentum into the new direction. Accelerate more gently
 // while the old shoulder is loaded and finish before another tap can
@@ -208,11 +264,15 @@ inline Pose withGuard( Pose v, float left, float right ) {
 	v.coverLeft = pose.leftLoad;
 	v.coverRight = pose.rightLoad;
 	v.right = blend( v.right, pose.occupied );
-	v.left = blend( v.left, pose.freeHand );
+	const float freeArm = v.armWeight( 0 ) + pose.residual;
+	if ( freeArm > 0 )
+		v.left = ( v.left * v.armWeight( 0 ) + pose.freeHand * pose.residual ) / freeArm;
 	v.focus = simd_normalize( blend( v.focus, pose.facing ) );
 	v.ribs += pose.ribs * pose.residual;
 	v.centre += pose.centre * pose.residual;
 	v.grip = std::max( v.grip, pose.grip * pose.residual );
+	if ( v.counterweight < 1.f )
+		v.counterweight = freeArm / pose.amount;
 	v.amount = pose.amount;
 	return v;
 }

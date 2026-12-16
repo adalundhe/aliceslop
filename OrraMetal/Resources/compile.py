@@ -106,19 +106,23 @@ def cpp(kind, values):
 class Collection:
     def __init__(self, data, used):
         required = {"version", "name", "fields", "resources"}
-        require(isinstance(data, dict) and required <= data.keys() <= required | {"portable", "about"},
+        require(isinstance(data, dict) and required <= data.keys() <= required | {"portable", "about", "metal"},
                 "expected version, name, fields and resources")
         require(type(data["version"]) == int and data["version"] == 1, "invalid resource version")
         self.name = key(data["name"])
         require(self.name[0].isupper(), "collection begins with a capital")
         self.portable = data.get("portable", False)
         require(type(self.portable) == bool, "portable must be boolean")
+        self.metal = data.get("metal", False)
+        require(type(self.metal) == bool and not (self.metal and self.portable),
+                "metal must be boolean and uses the native layout")
         self.fields = data["fields"]
         require(type(self.fields) == dict and 1 <= len(self.fields) <= 256, "invalid field table")
         for name, kind in self.fields.items():
             key(name)
             require(isinstance(kind, str) and kind in KIND, f"{name} needs a supported type")
             require(not (self.portable and kind == "float3"), "portable records use separate axes")
+            require(not self.metal or kind in ("float", "float3"), "Metal constants need float or float3")
         self.records = data["resources"]
         require(type(self.records) == list and 1 <= len(self.records) <= 65535, "invalid record count")
         self.stride = 16 + sum(struct.calcsize("<" + KIND[k][0]) for k in self.fields.values())
@@ -162,6 +166,12 @@ class Collection:
             out.append(f"    {KIND[kind][1]} {field};")
         out += ["};", f"inline constexpr Uuid schema = {uuid_expr(schema)};",
                 f"inline constexpr std::array<Resource<Data>, {count}> all{{{{"]
+        if self.metal:
+            metal = ["#ifdef __METAL_VERSION__", "namespace orra { namespace resources {",
+                     f"namespace {self.name} {{", "struct Data {"]
+            for field, kind in self.fields.items():
+                metal.append(f"    {kind} {field};")
+            metal += ["};", "struct Entry { Data data; };"]
         pos = HEADER.size
         for name, uid in self.names.items():
             require(b[pos:pos+16] == uid, f"bad resource address {name}")
@@ -172,6 +182,10 @@ class Collection:
                 fields.append(cpp(kind, struct.unpack_from(fmt, b, pos)))
                 pos += struct.calcsize(fmt)
             out.append(f"    {{{uuid_expr(uid)}, Data{{" + ", ".join(fields) + "}},")
+            if self.metal:
+                # Both representations decode exactly the same ORR1 payload above.
+                values = ", ".join(fields).replace("simd_float3", "float3")
+                metal.append(f"constant Entry {name} = " + "{Data{" + values + "}};")
         out.append("}};")
         for i, name in enumerate(self.names):
             out.append(f"inline constexpr const Resource<Data>& {name} = all[{i}];")
@@ -187,6 +201,8 @@ class Collection:
                 "        if(id<item.uuid) hi=mid; else lo=mid+1;",
                 "    }",
                 "    return nullptr;", "}", "}"]
+        if self.metal:
+            out = out[:2] + metal + ["} } }", "#else"] + out[2:] + ["#endif"]
         return ("\n".join(out) + "\n").encode()
 
 

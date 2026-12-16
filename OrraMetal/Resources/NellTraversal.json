@@ -50,15 +50,26 @@
     "vaultLaunchClearanceCm": "float",
     "vaultLaunchLeadSeconds": "float",
     "vaultLoadingShare": "float",
-    "vaultRunningPalmFraction": "float"
+    "vaultRunningPalmFraction": "float",
+    "rungWithdrawCm": "float",
+    "rungLiftCm": "float",
+    "catchReachStart": "float",
+    "catchReachEnd": "float",
+    "catchBlend": "float",
+    "catchClearStart": "float",
+    "catchClearEnd": "float",
+    "catchGatherBack": "float",
+    "catchGatherUp": "float",
+    "catchEdgeBack": "float",
+    "catchEdgeUp": "float"
   },
   "resources": [
     {
       "id": "Dancer",
       "uuid": "9aa530f1-b53a-4bc7-aa26-b930f97e0d91",
       "values": {
-        "lowerPerSecond": 15.5,
-        "risePerSecond": 12.7,
+        "lowerPerSecond": 10.45,
+        "risePerSecond": 8.85,
         "minimumSinkSeconds": 0.3,
         "runoutBlendSeconds": 0.216666667,
         "landingRecoverySeconds": 0.108333333,
@@ -105,7 +116,18 @@
         "vaultLaunchClearanceCm": 36,
         "vaultLaunchLeadSeconds": 0.1,
         "vaultLoadingShare": 0.41,
-        "vaultRunningPalmFraction": 0.53
+        "vaultRunningPalmFraction": 0.53,
+        "rungWithdrawCm": 9.6,
+        "rungLiftCm": 5.4,
+        "catchReachStart": 0.022,
+        "catchReachEnd": 0.583,
+        "catchBlend": 0.2,
+        "catchClearStart": 0.42,
+        "catchClearEnd": 0.91,
+        "catchGatherBack": 0.3,
+        "catchGatherUp": 0.44,
+        "catchEdgeBack": 1.38,
+        "catchEdgeUp": 1.54
       }
     }
   ]

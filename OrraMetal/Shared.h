@@ -30,7 +30,7 @@ inline constexpr int
 #endif
 	LightReachCm = 1250,
 	// Skull-local centimetres. Covers the brow, temples and crown.
-	CrownSide = 64, CrownCm = 32, CrownBaseCm = 140, WindowReachCm = 3200;
+	CrownSide = 64, CrownCm = 32, CrownBaseCm = 140, LengthsCm = 96, LengthsBaseCm = 78, WindowReachCm = 3200;
 
 inline float lightFalloff( float t ) {
 	if ( t <= 0.f )
@@ -111,6 +111,13 @@ struct StitchTie {
 	float s, t, heightCm;
 };
 static_assert( sizeof( StitchTie ) == 32 );
+// Optional intermediate stitch. At rest the measured material point
+// coincides with the first third of the chord to the neighbouring ring.
+struct StitchBridge {
+	unsigned other, a, b, c;
+	float s, t, heightCm, travelCm;
+};
+static_assert( sizeof( StitchBridge ) == 32 );
 struct SurfacePin {
 	unsigned site, a, b, c;
 	V4 seat; // barycentrics u,v, signed height in cm, slip fraction
@@ -162,9 +169,10 @@ struct NeckPose {
 	V4 spin[7], dual[7];
 	V4 weights;		 // x = garment / cervical influence
 	M4 transport[4]; // recorded pelvis, chest and two shoulder frames to live actor cm
-	V4 skirt[48];	 // 16 angular controls at each of 70, 50 and 30 cm
+	V4 skirt[48];	 // xyz hanging guides, w six ClothSupport records
 	FacePose face;
 	CollarPose collar;
+	M4 carried;
 };
 struct NeckFrames {
 	NeckPose now, prev;

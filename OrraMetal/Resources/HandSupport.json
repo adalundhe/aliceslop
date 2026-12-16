@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "HandSupport",
+  "fields": {
+    "extentCm": "float",
+    "lowCm": "float",
+    "highCm": "float",
+    "carpusRatio": "float",
+    "padRatio": "float",
+    "padOffset": "float",
+    "skinCm": "float",
+    "foldRatio": "float",
+    "resistance": "float",
+    "cushionCm": "float",
+    "releaseRadS": "float",
+    "releaseCmS": "float",
+    "torsoCm": "float",
+    "wristCm": "float",
+    "forecastS": "float",
+    "approachCm": "float",
+    "damping": "float"
+  },
+  "resources": [
+    {
+      "id": "Nell",
+      "uuid": "7c8f6fca-06dc-4e5d-bfa9-53773220b065",
+      "values": {
+        "extentCm": 181.0,
+        "lowCm": 0.0,
+        "highCm": 295.0,
+        "carpusRatio": 0.36,
+        "padRatio": 0.32,
+        "padOffset": 0.52,
+        "skinCm": 0.58,
+        "foldRatio": 0.34,
+        "resistance": 2.5,
+        "cushionCm": 4.0,
+        "releaseRadS": 10.3,
+        "releaseCmS": 300.0,
+        "torsoCm": 16.0,
+        "wristCm": 18.5,
+        "forecastS": 0.027,
+        "approachCm": 26.0,
+        "damping": 0.94
+      }
+    }
+  ]
+}

@@ -76,7 +76,7 @@ inline uint64_t commandStamp( uint64_t tick, V2 wish, bool sprint, bool jump, bo
 inline uint64_t poseStamp( const M4 ( &bones )[18], const V4 ( &muscles )[28], const V4 ( &skirt )[48],
 						   const V4 ( &hair )[6], const FacePose& face = {}, const CollarPose& collar = {},
 						   const HandPose& hands = {}, const SettingPose& settings = {}, uint64_t fabric = 0,
-						   const TempleState& temple = {}, uint64_t strand = 0 ) {
+						   const TempleState& temple = {}, uint64_t strand = 0, const M4& carried = {} ) {
 	uint64_t hash = 14695981039346656037ULL;
 	const auto add = [&]( V4 v ) {
 		for ( int i = 0; i < 4; ++i )
@@ -85,6 +85,8 @@ inline uint64_t poseStamp( const M4 ( &bones )[18], const V4 ( &muscles )[28], c
 	for ( const auto& bone : bones )
 		for ( const auto& column : bone.columns )
 			add( column );
+	for ( auto v : carried.columns )
+		add( v );
 	for ( auto m : muscles )
 		add( m );
 	for ( auto s : skirt )
@@ -125,6 +127,8 @@ inline uint64_t poseStamp( const M4 ( &bones )[18], const V4 ( &muscles )[28], c
 	for ( auto v : temple.axis )
 		add( v );
 	for ( auto v : temple.stone )
+		add( v );
+	for ( auto v : temple.nail )
 		add( v );
 	for ( auto v : temple.knuckle )
 		add( v );
