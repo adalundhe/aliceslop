@@ -549,6 +549,9 @@ bool World::hasPavingFilm() const {
 uint64_t World::filmRevision() const {
 	return state->film.revision();
 }
+size_t World::streetWords() const {
+	return state->film.words();
+}
 size_t World::packFilm( std::span<V4> dst, V3 renderOriginCm ) const {
 	return state->film.pack( dst, state->origin - renderOriginCm );
 }

@@ -53,6 +53,7 @@ struct Sample {
 	// Optical lower bound on already retained water outside the pore store.
 	// Neither field is an additional source of mobile mass.
 	float exposedFraction, exposedMm;
+	float floorCm, levelCm, coverage, skyFraction, foam;
 };
 inline Pair velocity( Record q ) {
 	return q.x > 0 ? Pair{ q.z, q.w } : Pair{};
@@ -155,17 +156,70 @@ inline float faceWater( float c, float a, float b, float z, unsigned edges, floa
 // (mobile cm, marked retained mm, vx, vy) for mobile water. Below the
 // mobile threshold the final pair carries (exposed mm, zero). Negative
 // depth marks unsupported ground. No world-space modulo or atlas wrap.
-inline Sample readFilm(
+// Optional surveyed page trailer. The temperature and salt reservoir
+// keeps its original 50 cm address. Hydraulically distinct regions
+// inside that address have independent levels, exposure and momentum.
+inline constexpr float surveyTag() {
+	return -16511.f;
+}
+inline constexpr int localWords() {
+	return 2;
+}
+inline constexpr int maximumSide() {
+	return 8;
+}
+inline constexpr int surveyLimit() {
+	return 1 + width() * width() * ( 2 + maximumSide() * maximumSide() * localWords() );
+}
+
+inline Sample readSurvey(
 #ifdef __METAL_VERSION__
 	const device Record* cells,
 #else
 	const Record* cells,
 #endif
-	Record header, Position p ) {
+	Record header, Address at, float floorCm, Record table ) {
+	constexpr int count = width() * width();
+	const int tile = at.x + width() * at.y;
+	const Record page = cells[count + 1 + tile];
+	if ( !( page.x >= float( 2 * count + 1 ) && page.y >= 1.f && page.y <= float( maximumSide() ) &&
+			table.z <= float( surveyLimit() ) && page.x + page.y * page.y * float( localWords() ) <= table.z ) )
+		return {};
+	const int n = int( page.y );
+	const Pair xy = ( at.offset + Pair{ .5f, .5f } ) * float( n );
+	const int u = max( 0, min( n - 1, int( floor( xy.x ) ) ) ),
+			  v = max( 0, min( n - 1, int( floor( xy.y ) ) ) );
+	const int cell = int( page.x ) + localWords() * ( u + n * v );
+	// (head cm, plan coverage, velocity x,y). The geometric bed is the
+	// actual triangle height at the sample, including sub-millimetre cuts.
+	const Record a = cells[cell], b = cells[cell + 1];
+	if ( !( a.y >= 0.f && a.y <= 1.f && abs( floorCm ) <= contactToleranceCm() ) )
+		return {};
+	const float depth = a.y > 0.f ? max( 0.f, a.x - floorCm ) : 0.f;
+	const float held = max( 0.f, b.x ), visible = min( held, max( 0.f, b.y ) );
+	const float sky = floor( .5f * b.z );
+	const float cover = min( 1.f, max( 0.f, b.z - 2.f * sky ) );
+	const float wet = min( 1.f, ( 10.f * depth + held ) * abs( header.w ) );
+	const Pair slip = depth > 0.f ? Pair{ a.z, a.w } : Pair{};
+	return { true,	  depth,	  held,
+			 wet,	  slip,		  cover,
+			 visible, floorCm,	  a.y > 0.f ? a.x : floorCm,
+			 a.y,	  sky * .25f, depth > 0.f ? b.w : 0.f };
+}
+
+inline Sample readFilmAt(
+#ifdef __METAL_VERSION__
+	const device Record* cells,
+#else
+	const Record* cells,
+#endif
+	Record header, Position p, float floorCm ) {
 	constexpr int side = width();
 	const auto at = cellAddress( header, p );
 	if ( at.x < 0 )
 		return {};
+	if ( header.w < 0 && cells[side * side].w == surveyTag() )
+		return readSurvey( cells, header, at, floorCm, cells[side * side] );
 	const int x = at.x, y = at.y;
 	auto c = cells[x + side * y];
 	if ( c.x < 0 )
@@ -173,7 +227,7 @@ inline Sample readFilm(
 	const Retention centre = retention( c.y );
 	c.y = centre.mm;
 	if ( c.x == 0 && c.y == 0 )
-		return { true, 0, 0, 0, {}, 0, 0 };
+		return { true, 0, 0, 0, {}, 0, 0, 0, 0, 0, 0, 0 };
 	// The lower-addressed cell owns a shared face, also on negative pages.
 	const Pair d = at.offset;
 	const int u = d.x >= 0 ? min( x + 1, side - 1 ) : max( x - 1, 0 );
@@ -214,7 +268,27 @@ inline Sample readFilm(
 	}
 	// The centre owns momentum. A contact must never see a blended
 	// velocity from a different cell across a wall or a dry sill.
-	return { true, liquid, held, wet, liquid > 0 ? velocity( c ) : Pair{}, fraction, exposed };
+	return { true,	   liquid,	held, wet,	  liquid > 0 ? velocity( c ) : Pair{},
+			 fraction, exposed, 0,	  liquid, liquid > 0 ? 1.f : 0.f,
+			 0,		   0 };
+}
+inline Sample readFilm(
+#ifdef __METAL_VERSION__
+	const device Record* cells,
+#else
+	const Record* cells,
+#endif
+	Record header, Position p ) {
+	return readFilmAt( cells, header, p, p.z - header.z );
+}
+inline Sample sampleAt(
+#ifdef __METAL_VERSION__
+	const device Record* film,
+#else
+	const Record* film,
+#endif
+	Position p, float bedCm ) {
+	return readFilmAt( film + 1, film[0], p, bedCm );
 }
 #ifdef __METAL_VERSION__
 inline Sample sample( const device float4* film, float3 p ) {

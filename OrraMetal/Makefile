@@ -48,6 +48,7 @@ TEST_NAMES += BenchFloodTest DrainContinuityTest DrainageTest HydraulicResolutio
 TEST_NAMES += ContactExchangeTest TravelWitness FabricResponseTest GuardTransferTest PanelAddressTest
 TEST_NAMES += TensileLinkTest FabricConditionTest FabricContactTest WallPatchTest ArrestSurfaceTest
 TEST_NAMES += PaviorTest
+TEST_NAMES += PavementSectionTest SurfaceLiquidTest LayerExchangeTest
 TEST_BINS := $(addprefix $(OUT)/,$(TEST_NAMES))
 ENCOUNTER_OBJECTS := $(addprefix $(OUT)/,City.o Cast.o Procession.o Players.o Mourners.o Deep.o)
 
@@ -80,11 +81,11 @@ $(OUT)/RookTest $(OUT)/StrokeTest $(OUT)/VisibilityCasters $(OUT)/CastTest $(OUT
 $(OUT)/MovieColorTest: TEST_FRAMEWORKS := -framework Accelerate -framework CoreVideo -framework CoreFoundation
 $(TEST_BINS): $(OUT)/%: $(OUT)/tests-%.o
 	$(CXX) $^ -o $@ -lz $(TEST_FRAMEWORKS)
-$(OUT)/tests-LayerOrderTest.o $(OUT)/tests-VolumeHistory.o $(OUT)/tests-CapOpticsGpu.o $(OUT)/tests-MediumBankGpu.o $(OUT)/tests-WaterColumnGpu.o $(OUT)/tests-SkyAccess.o $(OUT)/tests-PondTest.o $(OUT)/tests-QuarryTest.o $(OUT)/tests-CoursingGpu.o $(OUT)/tests-StreetCourse.o $(OUT)/tests-StreetParity.o $(OUT)/tests-GustTest.o $(OUT)/tests-RainPathTest.o $(OUT)/tests-TouchTest.o $(OUT)/tests-ChannelMapTest.o $(OUT)/tests-WoodGpu.o $(OUT)/tests-RayTraceTest.o $(OUT)/tests-RayAreaTest.o $(OUT)/tests-LightGraphTest.o $(OUT)/tests-SurfaceMetalTest.o $(OUT)/tests-GuideTest.o $(OUT)/tests-TreadSurfaceTest.o $(OUT)/tests-SpineSurfaceTest.o $(OUT)/tests-DressTest.o $(OUT)/tests-JewelleryTest.o $(OUT)/tests-GloveTest.o $(OUT)/tests-CollarTest.o $(OUT)/tests-BlinkTest.o $(OUT)/tests-BenchEdges.o $(OUT)/tests-TideGpu.o $(OUT)/tests-YokeTest.o $(OUT)/tests-TissueTest.o: $(OUT)/tests-%.o: OrraMetal/tests/%.mm
+$(OUT)/tests-LayerOrderTest.o $(OUT)/tests-VolumeHistory.o $(OUT)/tests-CapOpticsGpu.o $(OUT)/tests-MediumBankGpu.o $(OUT)/tests-WaterColumnGpu.o $(OUT)/tests-SkyAccess.o $(OUT)/tests-PondTest.o $(OUT)/tests-QuarryTest.o $(OUT)/tests-CoursingGpu.o $(OUT)/tests-StreetCourse.o $(OUT)/tests-StreetSurvey.o $(OUT)/tests-StreetParity.o $(OUT)/tests-GustTest.o $(OUT)/tests-RainPathTest.o $(OUT)/tests-TouchTest.o $(OUT)/tests-ChannelMapTest.o $(OUT)/tests-WoodGpu.o $(OUT)/tests-RayTraceTest.o $(OUT)/tests-RayAreaTest.o $(OUT)/tests-LightGraphTest.o $(OUT)/tests-SurfaceMetalTest.o $(OUT)/tests-GuideTest.o $(OUT)/tests-TreadSurfaceTest.o $(OUT)/tests-SpineSurfaceTest.o $(OUT)/tests-DressTest.o $(OUT)/tests-JewelleryTest.o $(OUT)/tests-GloveTest.o $(OUT)/tests-CollarTest.o $(OUT)/tests-BlinkTest.o $(OUT)/tests-BenchEdges.o $(OUT)/tests-TideGpu.o $(OUT)/tests-YokeTest.o $(OUT)/tests-TissueTest.o: $(OUT)/tests-%.o: OrraMetal/tests/%.mm
 	$(CXX) $(CXXFLAGS) -fobjc-arc -fmodules-cache-path=$(OUT)/Cache -c $< -o $@
 $(OUT)/QuarryTest: $(OUT)/tests-QuarryTest.o
 	$(CXX) $^ -o $@ -framework Foundation -framework Metal -lz
-$(OUT)/LayerOrderTest $(OUT)/VolumeHistory $(OUT)/PondTest $(OUT)/CoursingGpu $(OUT)/StreetCourse $(OUT)/CapOpticsGpu $(OUT)/MediumBankGpu $(OUT)/WaterColumnGpu $(OUT)/SkyAccess $(OUT)/StreetParity: $(OUT)/%: $(OUT)/tests-%.o
+$(OUT)/LayerOrderTest $(OUT)/VolumeHistory $(OUT)/PondTest $(OUT)/CoursingGpu $(OUT)/StreetCourse $(OUT)/CapOpticsGpu $(OUT)/MediumBankGpu $(OUT)/WaterColumnGpu $(OUT)/SkyAccess $(OUT)/StreetSurvey $(OUT)/StreetParity: $(OUT)/%: $(OUT)/tests-%.o
 	$(CXX) $^ -o $@ -framework Foundation -framework Metal
 $(OUT)/ChannelMapTest $(OUT)/WoodGpu: $(OUT)/%: $(OUT)/tests-%.o
 	$(CXX) $^ -o $@ -lz -framework Foundation -framework Metal -framework MetalKit
@@ -102,7 +103,7 @@ $(OUT)/RayAreaTest: $(OUT)/tests-RayAreaTest.o
 	$(CXX) $^ -o $@ -framework Foundation -framework Metal
 $(OUT)/BakeDistricts: $(OUT)/tests-BakeDistricts.o $(OUT)/City.o
 	$(CXX) $^ -o $@ -lz
--include $(OUT)/tests-GustTest.d $(OUT)/tests-PondTest.d $(OUT)/tests-CapOpticsGpu.d $(OUT)/tests-MediumBankGpu.d $(OUT)/tests-WaterColumnGpu.d $(OUT)/tests-SkyAccess.d $(OUT)/tests-LayerOrderTest.d $(OUT)/tests-VolumeHistory.d $(OUT)/tests-StreetCourse.d $(OUT)/tests-StreetParity.d $(OUT)/tests-RainPathTest.d $(OUT)/tests-ChannelMapTest.d $(OUT)/tests-WoodGpu.d $(OUT)/tests-RayTraceTest.d $(OUT)/tests-RayAreaTest.d $(OUT)/tests-LightGraphTest.d $(OUT)/tests-SurfaceMetalTest.d $(OUT)/tests-BakeDistricts.d
+-include $(OUT)/tests-GustTest.d $(OUT)/tests-PondTest.d $(OUT)/tests-CapOpticsGpu.d $(OUT)/tests-MediumBankGpu.d $(OUT)/tests-WaterColumnGpu.d $(OUT)/tests-SkyAccess.d $(OUT)/tests-LayerOrderTest.d $(OUT)/tests-VolumeHistory.d $(OUT)/tests-StreetCourse.d $(OUT)/tests-StreetSurvey.d $(OUT)/tests-StreetParity.d $(OUT)/tests-RainPathTest.d $(OUT)/tests-ChannelMapTest.d $(OUT)/tests-WoodGpu.d $(OUT)/tests-RayTraceTest.d $(OUT)/tests-RayAreaTest.d $(OUT)/tests-LightGraphTest.d $(OUT)/tests-SurfaceMetalTest.d $(OUT)/tests-BakeDistricts.d
 $(OUT)/BenchEdges: $(OUT)/tests-BenchEdges.o
 	$(CXX) $^ -o $@ -framework Foundation -framework Metal
 -include $(OUT)/tests-BenchEdges.d
@@ -149,13 +150,14 @@ analyze:
 	$(CXX) $(filter-out -MMD -MP,$(CXXFLAGS)) -fobjc-arc -fmodules-cache-path=$(OUT)/Cache --analyze -Xanalyzer -analyzer-output=text OrraMetal/Runtime.mm
 
 -include $(OUT)/tests-CoursingGpu.d
-check: style all $(OUT)/TideGpu $(OUT)/BenchEdges $(OUT)/LayerOrderTest $(OUT)/VolumeHistory $(OUT)/QuarryTest $(OUT)/PondTest $(OUT)/CoursingGpu $(OUT)/StreetCourse $(OUT)/StreetParity $(OUT)/SkyAccess $(OUT)/CapOpticsGpu $(OUT)/MediumBankGpu $(OUT)/WaterColumnGpu $(OUT)/ChannelMapTest $(OUT)/WoodGpu $(OUT)/RayTraceTest $(OUT)/RayAreaTest $(OUT)/LightGraphTest $(OUT)/SurfaceMetalTest $(OUT)/GustTest $(OUT)/RainPathTest $(OUT)/BakeDistricts $(TEST_BINS) $(OUT)/YokeTest $(OUT)/TissueTest $(OUT)/GuideTest $(OUT)/BlinkTest $(OUT)/CollarTest $(OUT)/GloveTest $(OUT)/JewelleryTest $(OUT)/DressTest $(OUT)/SpineSurfaceTest $(OUT)/TreadSurfaceTest
+check: style all $(OUT)/TideGpu $(OUT)/BenchEdges $(OUT)/LayerOrderTest $(OUT)/VolumeHistory $(OUT)/QuarryTest $(OUT)/PondTest $(OUT)/CoursingGpu $(OUT)/StreetCourse $(OUT)/StreetSurvey $(OUT)/StreetParity $(OUT)/SkyAccess $(OUT)/CapOpticsGpu $(OUT)/MediumBankGpu $(OUT)/WaterColumnGpu $(OUT)/ChannelMapTest $(OUT)/WoodGpu $(OUT)/RayTraceTest $(OUT)/RayAreaTest $(OUT)/LightGraphTest $(OUT)/SurfaceMetalTest $(OUT)/GustTest $(OUT)/RainPathTest $(OUT)/BakeDistricts $(TEST_BINS) $(OUT)/YokeTest $(OUT)/TissueTest $(OUT)/GuideTest $(OUT)/BlinkTest $(OUT)/CollarTest $(OUT)/GloveTest $(OUT)/JewelleryTest $(OUT)/DressTest $(OUT)/SpineSurfaceTest $(OUT)/TreadSurfaceTest
 	$(OUT)/LayerOrderTest
 	$(OUT)/VolumeHistory
 	$(OUT)/PondTest
 	$(OUT)/QuarryTest
 	$(OUT)/CoursingGpu
 	$(OUT)/StreetCourse
+	$(OUT)/StreetSurvey
 	$(OUT)/StreetParity
 	$(OUT)/SkyAccess
 	$(OUT)/WaterColumnGpu

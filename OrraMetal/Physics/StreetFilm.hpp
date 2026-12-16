@@ -792,6 +792,7 @@ class StreetFilm {
 
 public:
 	static constexpr size_t maxWords = count + 2;
+	static constexpr size_t maxSurveyWords = street_film::surveyLimit() + 1;
 	static constexpr int intervals = SimulationHz / 15;
 	static constexpr float reachCm = side * .5f * pitch;
 	static_assert( intervals * 15 == SimulationHz );
@@ -1662,6 +1663,7 @@ public:
 		return street_film::readFilm( state().output.data(), header(), localCm );
 	}
 	uint64_t revision() const { return state().revision; }
+	size_t words() const { return state().attached ? 1 + state().output.size() : 1; }
 	size_t pack( std::span<V4> dst, V3 renderOffsetCm = {} ) const {
 		const auto& s = state();
 		if ( dst.empty() || !( simd_length_squared( renderOffsetCm ) < 1.e14f ) )
@@ -1670,11 +1672,11 @@ public:
 			dst[0] = V4{};
 			return 1;
 		}
-		if ( dst.size() < maxWords )
+		if ( dst.size() < words() )
 			return 0;
 		dst[0] = header( renderOffsetCm );
-		std::memcpy( dst.data() + 1, s.output.data(), ( count + 1 ) * sizeof( V4 ) );
-		return maxWords;
+		std::memcpy( dst.data() + 1, s.output.data(), s.output.size() * sizeof( V4 ) );
+		return words();
 	}
 	uint64_t digest() const {
 		const auto& s = state();

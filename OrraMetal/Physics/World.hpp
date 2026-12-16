@@ -153,6 +153,7 @@ public:
 	float waterBoundCm() const noexcept;
 	uint64_t filmRevision() const;
 	bool hasPavingFilm() const;
+	size_t streetWords() const;
 	size_t packFilm( std::span<V4> dst, V3 renderOriginCm ) const;
 	street_film::Balance filmBalance() const;
 	street_film::Sample streetWater( V3 worldCm ) const;
