@@ -66,8 +66,13 @@ void run( int hz, int n, V2 at ) {
 																	   : 0.f,
 														   y ? u.passage[k - n].y : 0.f };
 					for ( int axis = 0; axis < 2; axis++ ) {
-						const double err = std::abs( double( w[2 + axis] ) * widths[axis] - flow[axis] );
-						need( err <= std::abs( flow[axis] ) * 2.e-7 && std::isfinite( w[2 + axis] ),
+						// Compare with the nearest representable ratio. A relative
+						// tolerance on reconstructed flux can reject the correctly
+						// rounded subnormal velocity of a receding dry patch.
+						const auto span = double( widths[axis] );
+						need( span >= 0. && ( span > 0. || !flow[axis] ), "Flow with no aperture" );
+						const auto expected = span > 0 ? float( double( flow[axis] ) / span ) : 0.f;
+						need( std::isfinite( expected ) && w[2 + axis] == expected,
 							  "New depth changed old velocity" );
 					}
 				}

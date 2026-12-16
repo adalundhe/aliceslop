@@ -153,6 +153,21 @@ inline Storage divide( const Porous& law, double totalM, double priorPoreM, doub
 }
 // The effective wetted flow area per metre of face and hydraulic
 // depth are distinct. Pressure and impulse are extensive in the former.
+// Project the unresolved part of physical relief onto the viscous
+// conductance. The surveyed triangles already own all larger slopes.
+// A two-gap estimate with equal areas uses the geometric mean of the
+// parallel and series conductances of films at d(1 +/- a), each ~h^3.
+// The series combination of the relief and the available mean depth
+// bounds a below one. This is a closure, not a measured roughness law.
+template <class T> inline T viscousMobility( T depth, T relief ) {
+	if ( !( depth > 0 ) )
+		return 0;
+	if ( !( relief > 0 ) )
+		return 1;
+	const T r = depth / ( depth + relief );
+	const T gap = r * ( T( 2 ) - r );
+	return gap * std::sqrt( gap );
+}
 // Linear no-slip shear and an independently fitted quadratic roughness
 // term. Use the positive implicit root. Either term can dominate without
 // a change of equation, a depth cut or a Reynolds-number switch.

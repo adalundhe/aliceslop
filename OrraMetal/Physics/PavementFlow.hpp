@@ -14,7 +14,8 @@ struct Site {
 	Skin skin{};
 	float depthM{}, headM{}, covered{}, sky{ 1 };
 	V2 aperture{}; // liquid cross-section per metre used by the last solve
-	V2 flow{};	   // east and north positive, m²/s across the entire face
+	V2 pending{};
+	V2 flow{}; // east and north positive, m²/s across the entire face
 };
 inline float slopeCurvature( float highMinusCentre, float spanM ) {
 	const float t = highMinusCentre / spanM;
@@ -62,8 +63,30 @@ struct Forcing {
 	float seconds, gravity, nu, gravityN2;
 	V2 lateral{}, stressM2s2{};
 };
+// One implicit update on a dual face. Record the part of the
+// kinetic budget actually transferred to the solid in the new
+// velocity. Reversible pressure, pinned reaction and a numerical
+// limit on donor volume cannot be spent as abrasion work.
+struct Traction {
+	V2 impulseNsM2{};
+	V2 workJm2{};
+	void record( int axis, float attempted, float damped, float accepted, float depth, float rho ) {
+		if ( !( accepted * damped > 0 && depth > 0 ) )
+			return;
+		// When an upstream constraint binds, reduce the paid reaction
+		// along with the amount of liquid which entered this transfer.
+		const float applied = ( attempted - damped ) * rho * ( accepted / damped );
+		impulseNsM2[axis] = applied;
+		workJm2[axis] = std::max( 0.f, applied * ( accepted / depth ) );
+	}
+};
+struct SupportLoad {
+	V2 impulseNsM2{};
+	double workJm2{};
+};
 inline float transfer( const Gate::Store& rim, Gate gate, const Site& a, const Site& b, float lengthM,
-					   const Forcing& r, int axis, float sky, float impulse = 0, V2* sectionM = nullptr ) {
+					   const Forcing& r, int axis, float sky, float impulse = 0, V2* sectionM = nullptr,
+					   Traction* forcePaid = nullptr ) {
 	if ( sectionM )
 		( *sectionM )[axis] = 0;
 	if ( !gate.size || !( a.depthM > 0 || b.depthM > 0 ) )
@@ -98,6 +121,13 @@ inline float transfer( const Gate::Store& rim, Gate gate, const Site& a, const S
 	// cannot keep the old discharge when a thin rivulet is all that remains.
 	const float in =
 		a.aperture[axis] > 0 ? a.flow[axis] * std::min( 1.f, float( section.meanM ) / a.aperture[axis] ) : 0.f;
+	// A local impulse is a momentum per plan area divided by density.
+	// Half goes to each staggered neighbour, as far as the wetted
+	// cross-section allows. A closed edge takes the unused reaction.
+	auto admitted = [&]( const Site& p ) {
+		return p.depthM > 0 ? p.pending[axis] * std::min( 1.f, float( section.meanM ) / p.depthM ) : 0.f;
+	};
+	impulse += .5f * ( admitted( a ) + admitted( b ) );
 	float attempt = in + impulse + r.seconds * force;
 	// Bound the opposing force at moving contact lines. The wetted
 	// difference vanishes on already flooded faces. Exposed asperity
@@ -108,7 +138,10 @@ inline float transfer( const Gate::Store& rim, Gate gate, const Site& a, const S
 	const float pin = r.seconds * .5f * ( limitA + limitB ) * contrast * float( section.fraction ) * inv *
 					  ( 1 + rough / ( rough + d ) );
 	attempt -= std::clamp( attempt, -pin, pin );
-	const float q = wetting::resisted( attempt, float( section.meanM ), d, drag, r.seconds, nu );
+	const float mobility = wetting::viscousMobility( d, rough );
+	if ( !( mobility > 0 ) )
+		return 0;
+	const float q = wetting::resisted( attempt, float( section.meanM ), d, drag, r.seconds, nu / mobility );
 	// The energy of the pressure field is bounded by the upstream water
 	// column. Even wind cannot pump a dry donor across a raised face.
 	if ( !q )
@@ -117,18 +150,23 @@ inline float transfer( const Gate::Store& rim, Gate gate, const Site& a, const S
 	if ( !( from.headM > gate.bottomM && from.depthM > 0 ) )
 		return 0;
 	const float limit = .2499999f * lengthM / r.seconds;
-	return std::copysign( std::min( std::abs( q ), from.depthM * limit ), q );
+	const float accepted = std::copysign( std::min( std::abs( q ), from.depthM * limit ), q );
+	if ( forcePaid )
+		forcePaid->record( axis, attempt, q, accepted, float( section.meanM ), rho );
+	return accepted;
 }
 struct Block {
 	int n = 0;
 	std::vector<Site> film;
 	std::vector<V2> next, passage;
+	std::vector<Traction> reaction;
 	Shape mesh;
 	void survey( const Grid& g, const Grid* east = nullptr, const Grid* north = nullptr ) {
 		n = g.n;
 		film.assign( n * n, {} );
 		next.assign( n * n, {} );
 		passage.assign( n * n, {} );
+		reaction.assign( n * n, {} );
 		mesh.survey( g, east, north );
 		for ( int i = 0; i < n * n; i++ )
 			place( i, 0. );
@@ -199,15 +237,16 @@ struct Block {
 				const auto& f = mesh.patches[k];
 				V2 q{};
 				passage[k] = {};
+				reaction[k] = {};
 				if ( x + 1 < n || east ) {
 					const auto& b = x + 1 < n ? film[k + 1] : east->film[n * y];
 					q.x = transfer( mesh.rim, f.east, a, b, pitchM(), r, 0, .5f * ( a.sky + b.sky ), 0,
-									&passage[k] );
+									&passage[k], &reaction[k] );
 				}
 				if ( y + 1 < n || north ) {
 					const auto& b = y + 1 < n ? film[k + n] : north->film[x];
 					q.y = transfer( mesh.rim, f.north, a, b, pitchM(), r, 1, .5f * ( a.sky + b.sky ), 0,
-									&passage[k] );
+									&passage[k], &reaction[k] );
 				}
 				if ( x + 1 == n )
 					exported.x += q.x;
@@ -216,6 +255,18 @@ struct Block {
 				next[k] = q;
 			}
 		return exported / float( n );
+	}
+	// Each dual strip spans half of both neighbouring control
+	// volumes. Resolve a face once, then assemble the two halves in
+	// the receiving site's own pass. Signed reactions may cancel.
+	SupportLoad support( int x, int y, const Block* west, const Block* south ) const {
+		const int k = x + n * y;
+		const auto& a = reaction[k];
+		const auto* l = x ? &reaction[k - 1] : west ? &west->reaction[k + n - 1] : nullptr;
+		const auto* b = y ? &reaction[k - n] : south ? &south->reaction[x + n * ( n - 1 )] : nullptr;
+		return { .5f * ( a.impulseNsM2 + V2{ l ? l->impulseNsM2.x : 0.f, b ? b->impulseNsM2.y : 0.f } ),
+				 .5 * ( double( a.workJm2.x ) + a.workJm2.y + ( l ? l->workJm2.x : 0. ) +
+						( b ? b->workJm2.y : 0. ) ) };
 	}
 	V2 incoming( int x, int y, const Block* west, const Block* south ) const {
 		int i = x + n * y;
@@ -252,6 +303,7 @@ struct Block {
 					throw std::domain_error( "Negative paving depth" );
 				a.flow = v;
 				a.aperture = passage[k];
+				a.pending = {};
 				place( k, h );
 			}
 	}
