@@ -1,0 +1,40 @@
+# Reading Nell’s jump from the play camera
+
+**Can the viewer tell which boot will receive Nell, and whether she will keep moving?** Check both answers before the camera follows her next step. A coat can conceal a transfer, and a camera following the head can make a hard landing look soft.
+
+This 14 December 2026 study covers reference footage for the standalone jump. I inspected timestamped frames from local copies, including adjacent tutorial frames. Times below are video presentation times in seconds, rounded to hundredths. These observations address visibility and order. They supply no input timestamps, joint targets, forces, reaction times or prescribed durations. No Nell build or output was assessed here. See [human movement](../DirectionalReferences.md#directional-jumps-with-nell-facing-the-same-way), [support and timing](../Art/Anatomy/Response.md) and [boot anatomy](../Art/Anatomy/LowerBody.md) separately.
+
+## Supplied rooftop footage
+
+| Source and sampling | What the frames show | Limits |
+| --- | --- | --- |
+| [Syndicate, 10.80–12.70](https://www.youtube.com/watch?v=AipoSjA0HwM&t=10s), every 0.15 s with a 0.10 s check from 11.40 | The head faces along the ridge. At 11.40–11.70 the shoulders turn and one arm opens farther. The coat lifts as the trunk folds over the small ornament at the end of the ridge. The body stays low relative to that point at 12.10–12.50. | The camera swings overhead. Foliage and the coat mask the boots. The low interval looks like intermediate support. Exact contacts and any head lead are uncertain. |
+| [Syndicate, 12.70–15.40](https://www.youtube.com/watch?v=AipoSjA0HwM&t=12s), every 0.05 s at 12.70–13.45 and 13.60–14.35, then 0.10 s from 14.30 | Head and trunk rise together. A trailing foot separates from the ornament by 12.95. The elbows lift and the arms widen unevenly at 13.05–13.35. The figure closes on the parapet, folds with bent elbows at 13.85–14.10 and rises at 14.30–14.50. Another spread of the arms and legs follows over the paving at 14.60–14.90. The next stride is clear at 15.10–15.40. | No obvious cut. The parapet obscures the receiving foot. Treat the [earlier 14.30 estimate](../Nell-Movement.md#jumps-and-landings) as the start of another transfer. A steady running exit is still unconfirmed at that point. |
+| [Shadows, 63.80–66.87](https://www.youtube.com/watch?v=xsEZiv8DMfo&t=63s), 7.5 Hz with 15 Hz checks at 64.70–66.50 | The head and chest lean down the roof. One foot is near the lip at 64.83. One knee leads and the other leg trails clear at 64.90–65.03. The arms spread as the trailing leg gathers at 65.17–65.30. At 65.90–66.10 the head and chest fold toward one shoulder. Both legs turn over at 66.17–66.37. | Blur and the lower frame edge hide the first loaded foot. The earlier 65.63 estimate cannot be confirmed from the soles. A dissolve begins around 66.47 and removes the end of the roll. |
+| [Shadows, separate drop, 687.40–690.47](https://www.youtube.com/watch?v=kGpSWJfX7is&t=687s), 7.5 Hz | After leaving the platform the figure rotates through an inverted tuck at 688.07–688.20. The arms reopen, the head and chest dip low at 688.73–689.00, then the trunk rises while the hands lower by 689.67. | The camera closes in and crops the feet. Useful for the upper body settling after a drop. The inversion and roof height make this a poor comparison for level flight. |
+
+## Animation examples
+
+The [side-view jump lesson](https://www.youtube.com/watch?v=S9v7pzeO6G4&t=12s) labels preparation, extension, apex, contact, continued descent and recovery in diagrams sampled every three seconds from 12 to 33. I checked the [combined animation](https://www.youtube.com/watch?v=S9v7pzeO6G4&t=38s) at 6 Hz from 37.50 to 41.33 and every displayed frame from 39.25 to 40.29, about 24 Hz.
+
+- At 38.67–39.17 the hands pass behind the hips and reverse forward while the knees are still bent. The rear heel is up by 39.33 and the foot clears by 39.38. The arms reach high while the legs are split.
+- At 39.50–39.67 the rear foot catches up and the hands sweep down and back. The heels appear to meet the floor near 39.71. The arms come forward as the knees continue bending through 39.96–40.00.
+- At 40.17–40.50 the hips rise while the head stays bowed. The hands fall behind the hips before the head comes up by 41.00. Overlap hides the far foot. The stylized heel reach, squat depth and arm height belong to this demonstration.
+
+I sampled two exits in Epic’s Game Animation Sample at 10 Hz. Rear framing clips parts of both plants. The controls are unseen.
+
+- [Running exit](https://www.youtube.com/watch?v=kmXaVIANa-c&t=101s). At 101.20–101.90 one arm opens sideways and the opposite elbow comes forward. A knee comes high by 102.30. The arms widen, then the head and chest dip at 103.00–103.10. Alternating elbow drive returns by 103.30–103.50.
+- [Staggered stop](https://www.youtube.com/watch?v=kmXaVIANa-c&t=119s). At 119.80–120.70 the trunk lowers and both hands rise. One knee folds high at 120.90. The hands drop before the staggered stance at 121.50–121.60 and the chest rises by 122.10.
+
+For a [vertical game jump](https://www.youtube.com/watch?v=lkjL8lTQUfQ&t=21s), sampled at 10 Hz, a cut leads straight to a low stance at 21.40. Both feet lift by 21.50. The legs fold near the top of the crop, extend at 22.00, then spread under bent knees at 22.10 before the chest rises through 22.40. Blur and cropping prevent a reliable apex or contact measurement.
+
+I also rechecked three approach references. The [walk and run](https://www.youtube.com/watch?v=Xbtbt5t_NUU&t=16s) at 16.20–16.90 and [26.70–27.80](https://www.youtube.com/watch?v=Xbtbt5t_NUU&t=26s), both at 10 Hz, show a passing step versus a wide split with a higher trailing heel. The [crouch](https://www.youtube.com/watch?v=72i8u83MAmA&t=10s) at 10.00–11.47 and 7.5 Hz keeps the pelvis low as the legs open and gather. In the [hip movement example](https://www.youtube.com/watch?v=wTZbx6bJP18&t=6s) at 6.20–7.08 and 12.5 Hz the pelvis passes over the receiving leg as the other heel lifts. The camera rotates out of profile. These passages show how a jump could inherit the incoming stance. None establishes a backward or lateral flight path.
+
+## Checks to run on Nell
+
+Replay the inputs from live play on the same simulation ticks. Compare the travel camera with uncut fixed front and side views. Inspect at full speed and on both sides of each event at 120 Hz in simulation and 60 Hz in the film. A cropped boot leaves contact unverified.
+
+1. **Vary the start.** Compare vertical rest with eight headings at several speeds. Repeat half a stride later, with facing held and free, and with the camera rotated. Track belt, sternum, head, elbows and both boots. Flag a running leg split from neutral, a pelvis that teleports to the other support, a backward arch on retreat or a sudden leg swap across neighboring diagonal inputs.
+2. **Find the last and first support.** Log each heel, ball and toe patch on the final deformed sole in surface coordinates. Mark pivots separately. Reject sliding during a planted interval, penetration, both feet hovering under claimed support or a compression triggered solely by an animation clock. Check a lower landing and a blocked approach. Perturb one planted patch in a fixture to prove the test detects drift.
+3. **Separate landing from recovery.** Release input in ascent, in descent and at contact, then repeat with input held. Mark the first receiving patch, deepest hip bend, next loaded step and final quiet frame. Watch for a knee reversal, hand snap, rigid neck, hem passing through a boot, or an idle reset during compression. Follow both boots through a full second of Listening. A continuing stride should preserve travel through the receiving step.
+4. **Challenge the camera.** Check whether the arm and knee order still reads behind the skirt at play distance. Compare joint paths with final surface motion, hair, cloth, shadows and the eyes in a closer view. Repeat while winded and through recovery. Report unreadable intervals and the first divergent replay tick separately from live presentation speed.
