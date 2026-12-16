@@ -280,7 +280,14 @@ inline combat::Outcome settle( combat::Vitality& vitals, const Hit& hit, const P
 	// These are points in a fictional encounter. Site loading, movement
 	// and motor loss are already solved and retain the original response.
 	const float scale = policy.scale;
-	const float cost = profile.localPoints * response.local + profile.bodyPoints * response.body +
+	// The world reports the whole constraint impulse and a separate
+	// allocation of irreversible work to the fitted site. Keep the
+	// full impulse for balance and presentation. Gate the body term
+	// in the game score by the local response so its cost goes to zero
+	// with the work, even if a large fitting absorbed the same stop.
+	const float bodyCost =
+		hit.shape.delivery == Delivery::Environmental ? response.body * response.local : response.body;
+	const float cost = profile.localPoints * response.local + profile.bodyPoints * bodyCost +
 					   profile.strainPoints * response.strain;
 	const auto points = uint32_t( cost * scale + .5f );
 	return { vitals.lose( points, effect, block ), guard, effect };

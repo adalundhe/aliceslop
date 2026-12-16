@@ -106,6 +106,57 @@ inline Section sphere( const D ( &p )[3], D n, double n2, double r2 ) noexcept {
 	return { { 1 - u - v, u, v }, area };
 }
 
+// Each plane lists signed distances for the three material corners.
+// A convex clip adds at most one vertex. The caller chooses whether
+// the requested area is surface area or projection on an active plane.
+template <size_t countPlanes>
+inline Section interior( const D ( &sides )[countPlanes], double twiceArea ) noexcept {
+	D polygon[2][3 + countPlanes]{ { { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 } } };
+	int count = 3, src = 0;
+	for ( const D side : sides ) {
+		if ( simd_reduce_max( side ) <= 0 )
+			return {};
+		if ( simd_reduce_min( side ) >= 0 )
+			continue;
+		D from = polygon[src][count - 1];
+		double df = simd_dot( from, side );
+		int size = 0;
+		// A plane adds at most one vertex. Fail closed on numerical overflow.
+		for ( int i = 0; i < count; ++i ) {
+			const D to = polygon[src][i];
+			const double dt = simd_dot( to, side );
+			if ( ( df < 0 && dt > 0 ) || ( df > 0 && dt < 0 ) ) {
+				if ( size == int( 3 + countPlanes ) )
+					return {};
+				polygon[1 - src][size++] = from + ( to - from ) * ( df / ( df - dt ) );
+			}
+			if ( dt >= 0 ) {
+				if ( size == int( 3 + countPlanes ) )
+					return {};
+				polygon[1 - src][size++] = to;
+			}
+			from = to;
+			df = dt;
+		}
+		if ( size < 3 )
+			return {};
+		src = 1 - src;
+		count = size;
+	}
+	const D* points = polygon[src];
+	double ratio = 0;
+	D moment{};
+	for ( int i = 1; i + 1 < count; ++i ) {
+		const D u = points[i], next = points[i + 1];
+		const double piece = simd_dot( points[0], simd_cross( u - points[0], next - points[0] ) );
+		ratio += piece;
+		moment += ( points[0] + u + next ) * ( piece / 3 );
+	}
+	if ( !( ratio > 0 ) )
+		return {};
+	return { moment / ratio, .5 * ratio * twiceArea };
+}
+
 // Successive convex clipping, after Sutherland and Hodgman (1974).
 // https://doi.org/10.1145/360767.360802
 // Barycentric vertices keep the area ratio independent of world location.
@@ -129,52 +180,12 @@ inline Section box( const D ( &p )[3], D n, double n2, D half, D axis, double w 
 					   ( ( simd_min( lo, other ) >= span ) | ( simd_max( lo, other ) <= -span ) ) ) )
 			return {};
 	}
-	D polygon[2][9]{ { { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 } } };
-	int count = 3, src = 0;
+	D sides[6];
+	int l = 0;
 	for ( int k = 0; k < 3; ++k )
-		for ( double sign : { -1., 1. } ) {
-			const D side = half[k] * scale + sign * D{ v[0][k], v[1][k], v[2][k] };
-			if ( simd_reduce_max( side ) <= 0 )
-				return {};
-			if ( simd_reduce_min( side ) >= 0 )
-				continue;
-			D from = polygon[src][count - 1];
-			double df = simd_dot( from, side );
-			int size = 0;
-			// A plane adds at most one vertex. Fail closed on numerical overflow.
-			for ( int i = 0; i < count; ++i ) {
-				const D to = polygon[src][i];
-				const double dt = simd_dot( to, side );
-				if ( ( df < 0 && dt > 0 ) || ( df > 0 && dt < 0 ) ) {
-					if ( size == 9 )
-						return {};
-					polygon[1 - src][size++] = from + ( to - from ) * ( df / ( df - dt ) );
-				}
-				if ( dt >= 0 ) {
-					if ( size == 9 )
-						return {};
-					polygon[1 - src][size++] = to;
-				}
-				from = to;
-				df = dt;
-			}
-			if ( size < 3 )
-				return {};
-			src = 1 - src;
-			count = size;
-		}
-	const D* points = polygon[src];
-	double ratio = 0;
-	D moment{};
-	for ( int i = 1; i + 1 < count; ++i ) {
-		const D u = points[i], next = points[i + 1];
-		const double piece = simd_dot( points[0], simd_cross( u - points[0], next - points[0] ) );
-		ratio += piece;
-		moment += ( points[0] + u + next ) * ( piece / 3 );
-	}
-	if ( !( ratio > 0 ) )
-		return {};
-	return { moment / ratio, .5 * ratio * std::sqrt( n2 ) };
+		for ( double sign : { -1., 1. } )
+			sides[l++] = half[k] * scale + sign * D{ v[0][k], v[1][k], v[2][k] };
+	return interior( sides, std::sqrt( n2 ) );
 }
 } // namespace patchfit
 

@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "name": "ContactYield",
+  "about": "Provisional fictional reaction tuning for fitted contacts. Compliance is metres per pascal of virtual normal approach, reach is its cap in metres and returned is the fraction withheld for elastic recovery. No clinical inference, impulse, rebound or damage permission.",
+  "fields": {
+    "compliance": "float",
+    "reach": "float",
+    "returned": "float"
+  },
+  "resources": [
+    {
+      "id": "Body",
+      "uuid": "b3dfb889-23f7-4e2b-a3ca-c92c1e93cb8b",
+      "values": {
+        "compliance": 3.7037037037037036e-8,
+        "reach": 0.019,
+        "returned": 0.34
+      }
+    },
+    {
+      "id": "Boot",
+      "uuid": "c822b233-3760-4f34-ae06-b99c73fe5955",
+      "values": {
+        "compliance": 2.380952380952381e-8,
+        "reach": 0.012,
+        "returned": 0.45
+      }
+    },
+    {
+      "id": "HardFit",
+      "uuid": "5085ffc8-6764-4582-a022-492a886be81e",
+      "values": {
+        "compliance": 3.3333333333333334e-9,
+        "reach": 0.003,
+        "returned": 0.62
+      }
+    },
+    {
+      "id": "Fold",
+      "uuid": "f318b2ba-7e01-458a-b5cd-1bd5effb8978",
+      "values": {
+        "compliance": 4e-7,
+        "reach": 0.009,
+        "returned": 0.16
+      }
+    },
+    {
+      "id": "Timber",
+      "uuid": "aaaf7aaa-3f2d-485c-82db-50eb3f51ee9f",
+      "values": {
+        "compliance": 1.0204081632653062e-8,
+        "reach": 0.015,
+        "returned": 0.39
+      }
+    },
+    {
+      "id": "Stone",
+      "uuid": "f34b592a-37f3-4e92-be0f-444cb3d1fdc7",
+      "values": {
+        "compliance": 2.222222222222222e-9,
+        "reach": 0.003,
+        "returned": 0.21
+      }
+    },
+    {
+      "id": "Metal",
+      "uuid": "7c4ba441-6c47-41f2-93d0-cc48ad4c3045",
+      "values": {
+        "compliance": 1.6393442622950819e-9,
+        "reach": 0.004,
+        "returned": 0.71
+      }
+    },
+    {
+      "id": "Pane",
+      "uuid": "edeeb4f3-c7f3-4604-b925-128268ee6c88",
+      "values": {
+        "compliance": 4.545454545454545e-9,
+        "reach": 0.002,
+        "returned": 0.36
+      }
+    }
+  ]
+}
