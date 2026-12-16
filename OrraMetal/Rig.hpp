@@ -24,6 +24,7 @@ class Cast;
 struct StrandStudy;
 namespace combat {
 struct ReceivingSkin;
+class ForcePath;
 }
 
 class Rig {
@@ -44,6 +45,7 @@ public:
 	double supportedMassKg() const;
 	const physics::Touchdown& touchdown() const;
 	const physics::travel::Stops& wallStops() const;
+	const combat::ForcePath& forcePath() const;
 	float verticalCmps() const;
 	const impact::Events& injuryEvents() const;
 	combat::GuardImpact guardImpact() const;

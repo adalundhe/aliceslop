@@ -47,6 +47,7 @@ TEST_NAMES += StormPortTest HungIronTest ReliefTest
 TEST_NAMES += BenchFloodTest DrainContinuityTest DrainageTest HydraulicResolutionTest RoofHeatTest StormService StreetDryTest StreetInventoryTest
 TEST_NAMES += ContactExchangeTest TravelWitness FabricResponseTest GuardTransferTest PanelAddressTest
 TEST_NAMES += TensileLinkTest FabricConditionTest FabricContactTest WallPatchTest ArrestSurfaceTest
+TEST_NAMES += ForcePathTest
 TEST_NAMES += PaviorTest
 TEST_NAMES += PavementSectionTest SurfaceLiquidTest LayerExchangeTest
 TEST_NAMES += PavementFlowTest PoreSurfaceTest

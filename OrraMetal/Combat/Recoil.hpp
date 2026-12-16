@@ -1,5 +1,6 @@
 #pragma once
 #include "ContactEvents.hpp"
+#include <span>
 
 namespace orra::combat {
 // These are root motion limits for a game body. They are independent of
@@ -9,8 +10,33 @@ struct Mobility {
 };
 
 enum class Footing : uint8_t { Airborne, Grounded };
+// One set of source identities for the motion actually passed to
+// the body. Material receipts that already moved it do not enter
+// this set, even if they advance the journal cursor.
+struct MotionOrigin {
+	enum class Kind : uint8_t { Direct, Held, Return, Support };
+	struct Entry {
+		uint64_t serial{}, first{}, supportKey{};
+		uint32_t actor{};
+		Kind kind{};
+	};
+	std::array<Entry, impact::Batch::capacity + 2> rows{};
+	unsigned count = 0;
+	void add( Entry e ) {
+		if ( !e.first || e.serial < e.first || count >= rows.size() )
+			throw std::logic_error( "Invalid motion origin" );
+		auto i = count++;
+		while ( i && rows[i - 1].serial > e.serial ) {
+			rows[i] = rows[i - 1];
+			--i;
+		}
+		rows[i] = e;
+	}
+	std::span<const Entry> entries() const { return { rows.data(), count }; }
+};
 struct Momentum {
 	V3 impulseNs{}, constrainedNs{}, limitedNs{}, deltaCmps{};
+	MotionOrigin origin{};
 };
 class Recoil {
 public:
@@ -29,6 +55,9 @@ public:
 			if ( !std::isfinite( simd_length_squared( guard.impulseNs ) ) )
 				throw std::invalid_argument( "Invalid support impulse" );
 			out.impulseNs = guard.impulseNs;
+			if ( simd_any( guard.impulseNs != V3{} ) )
+				out.origin.add(
+					{ guard.serial, guard.serial, 0, guard.drive.source, MotionOrigin::Kind::Return } );
 			serial = guard.serial;
 		}
 		// Body-only transfers can be interleaved with material arrivals.
@@ -36,6 +65,9 @@ public:
 		const auto& support = events.load();
 		if ( support.recipient == who && support.first > prior ) {
 			out.impulseNs += support.impulseNs;
+			if ( simd_any( support.impulseNs != V3{} ) )
+				out.origin.add( { support.serial, support.first, support.provenance, impact::environmentSource,
+								  MotionOrigin::Kind::Support } );
 			serial = std::max( serial, support.serial );
 		}
 		uint64_t last = prior;
@@ -44,8 +76,12 @@ public:
 			if ( h.recipient != who || h.serial <= last || ( who == impact::nell && h.serial == guard.serial ) )
 				continue;
 			last = h.serial;
-			if ( !h.external.appliedToRecipient )
+			if ( !h.external.appliedToRecipient ) {
 				out.impulseNs += e.response.transfer.impulseNs;
+				if ( simd_any( e.response.transfer.impulseNs != V3{} ) )
+					out.origin.add( { h.serial, h.serial, 0, h.source,
+									  h.guarded ? MotionOrigin::Kind::Held : MotionOrigin::Kind::Direct } );
+			}
 		}
 		serial = std::max( serial, last );
 		// A brace or pin is not an instruction to erase motion. Only

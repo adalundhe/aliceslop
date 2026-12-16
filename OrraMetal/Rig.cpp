@@ -1,4 +1,5 @@
 #include "Rig.hpp"
+#include "Combat/ForcePath.hpp"
 #include "VisualIntent.hpp"
 #include "Combat/ReceivingSkin.hpp"
 #include "VisualResponse.hpp"
@@ -789,6 +790,7 @@ struct Rig::Impl : FOrraSim {
 	physics::Lift lift;
 	physics::Touchdown touchdown;
 	physics::travel::Stops wallStops;
+	combat::ForcePath traced;
 	uint64_t landings = 0;
 	int burstTicks = 0;
 	FVector burstDirection{};
@@ -1003,6 +1005,8 @@ struct Rig::Impl : FOrraSim {
 			throw std::overflow_error( "Travel sequence" );
 		wallStops.count = 0;
 		++wallStops.interval;
+		if ( traced.active() )
+			traced.begin( wallStops.interval, cut );
 		if ( cut )
 			lift = {};
 		signals.begin( intent, cut );
@@ -1446,7 +1450,8 @@ struct Rig::Impl : FOrraSim {
 			rig.yaw = FMath::UnwindRadians( rig.yaw + float( FacingRate * tick * degree ) );
 
 			// Keep the fraction below one float ULP over kilometres of travel.
-			const V2 delta = V2{ float( v.X ), float( v.Y ) } * tick + residue;
+			const V2 proposedVelocity{ float( v.X ), float( v.Y ) };
+			const V2 delta = proposedVelocity * tick + residue;
 			V3 proposed = old;
 			proposed.xy += delta;
 			// Keep non-walkable plinths solid for the complete flight. Testing
@@ -1489,6 +1494,12 @@ struct Rig::Impl : FOrraSim {
 				}
 			observedTravel.settled.interval = wallStops.interval;
 			wallStops = observedTravel.settled;
+			if ( !cut && ( momentum.origin.count || traced.active() ) ) {
+				const auto owner =
+					entities ? combat::ArrestBinding::read( *entities, impact::nell ) : combat::ArrestBinding{};
+				traced.advance( owner, momentum, proposedVelocity, V2{ float( v.X ), float( v.Y ) }, wallStops,
+								observedTravel.aloft, landed ? landings + 1 : 0 );
+			}
 			if ( !lifted && jump.preparing() && ( pushed || simd_any( next.xy != proposed.xy ) ) ) {
 				// A collision spends momentum even if the obstruction clears on
 				// the very next tick. Keep only the surviving components.
@@ -2456,6 +2467,9 @@ float Rig::burstReserve() const {
 }
 const physics::travel::Stops& Rig::wallStops() const {
 	return state->wallStops;
+}
+const combat::ForcePath& Rig::forcePath() const {
+	return state->traced;
 }
 const physics::Touchdown& Rig::touchdown() const {
 	return state->touchdown;
