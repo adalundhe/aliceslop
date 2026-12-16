@@ -139,7 +139,8 @@ struct FaceDrive {
 		const bool still = !counter.active() && !action.amount && rig.speed < .5f && !rig.dashing() &&
 						   !rig.airborne() && notice.interest == 0 && notice.warning == 0 && cue.contact == 0 &&
 						   attention < .018f && impact == 0.f && vent < .22f && injury.tension() < .012f;
-		repose.advance( still && !parrying() && !rig.changingGear() && !rig.evading(), rig.gearReady() );
+		// Low stances and pending transfers still need both hands.
+		repose.advance( still && !parrying() && rig.freeStanding(), rig.gearReady() );
 		carriage.advance( repose );
 		bool entry = notice.interest > 0 && ( notice.subject != attended || unseen > .36f );
 		if ( notice.interest > 0 ) {

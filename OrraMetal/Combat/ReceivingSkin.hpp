@@ -49,6 +49,20 @@ struct ReceivingSkin {
 #include "Combat/ReceiverBounds.inl"
 	uint32_t source( uint32_t id ) const { return points.at( id ).source; }
 	uint8_t site( uint32_t id ) const { return points.at( id ).site; }
+	uint8_t material( uint32_t id ) const { return points.at( id ).material; }
+	// Only unblended hand sites with no active field or knuckle gather
+	// move exactly with a single link. All other sites must use at().
+	int fixedHandLink( uint32_t id ) const {
+		if ( id < firstGlove )
+			return -1;
+		const auto k = id - firstGlove;
+		const auto& b = bindings.at( k );
+		if ( b.count || ( k < gather.size() && gather[k] != UINT32_MAX ) )
+			return -1;
+		if ( b.weight == 0 || b.a == b.b )
+			return b.a;
+		return b.weight == 65535 ? b.b : -1;
+	}
 	using Box = std::pair<V3, V3>;
 	// Ordinal in index.regions[anatomy::Head].tops. Facing centimetres,
 	// before applying this endpoint's heading and root translation.
@@ -82,7 +96,7 @@ private:
 	struct Point {
 		float x, y, z;
 		uint32_t source;
-		uint8_t site;
+		uint8_t site, material;
 		V3 bind() const { return V3{ x, y, z }; }
 	};
 	struct Fold {

@@ -126,7 +126,7 @@ combat::ReceivingSkin::fit( const Nell& nell, std::shared_ptr<const Delta> take,
 		if ( mat == 14 || mat == 15 )
 			rims[mat - 14][v.p.y < 0.f] = true;
 		dense[i] = uint32_t( skin->points.size() );
-		skin->points.push_back( { v.p.x, v.p.y, v.p.z, i, anatomy::Head } );
+		skin->points.push_back( { v.p.x, v.p.y, v.p.z, i, anatomy::Head, mat } );
 		skin->portrait.push_back( { v.uv.z < 0.f ? UINT32_MAX : uint32_t( v.uv.z ), range, neck, mat } );
 	}
 	if ( !seenMaterial[11] || !seenMaterial[12] || !seenMaterial[13] || !seenMaterial[5] || !rims[0][0] ||
@@ -148,7 +148,9 @@ combat::ReceivingSkin::fit( const Nell& nell, std::shared_ptr<const Delta> take,
 		if ( !std::isfinite( simd_length_squared( v.p.xyz ) ) || !( v.uv.z < 0.f ) )
 			throw std::invalid_argument( "Invalid or animated receiving bind" );
 		dense[i] = uint32_t( skin->points.size() );
-		skin->points.push_back( { v.p.x, v.p.y, v.p.z, i, site } );
+		if ( !( v.p.w >= 0.f && v.p.w < 256.f && v.p.w == std::trunc( v.p.w ) ) )
+			throw std::invalid_argument( "Invalid receiving material" );
+		skin->points.push_back( { v.p.x, v.p.y, v.p.z, i, site, uint8_t( v.p.w ) } );
 	}
 	// The sewn cuff has its own material tag. A future pinned mount or
 	// carried piece would require a cloth history in ReceivingPose.

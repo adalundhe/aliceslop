@@ -45,6 +45,7 @@ TEST_NAMES += ScalpTest ArmResponseTest VisualIntentTest MovementTest VoluntaryT
 TEST_NAMES += FloorCatchTest EvasionRouteTest DigitFitTest FootSupportTest ArmPassTest FreeHandTest
 TEST_NAMES += StormPortTest HungIronTest ReliefTest
 TEST_NAMES += BenchFloodTest DrainContinuityTest DrainageTest HydraulicResolutionTest RoofHeatTest StormService StreetDryTest StreetInventoryTest
+TEST_NAMES += TerminalSitesTest QuietWatchTest
 TEST_NAMES += ContactExchangeTest TravelWitness FabricResponseTest GuardTransferTest PanelAddressTest
 TEST_NAMES += TensileLinkTest FabricConditionTest FabricContactTest WallPatchTest ArrestSurfaceTest
 TEST_NAMES += ForcePathTest
@@ -85,7 +86,7 @@ $(OUT)/tests-%.o: OrraMetal/tests/%.cpp
 $(OUT)/EvasionRouteTest $(OUT)/HairMotionTest $(OUT)/ClothTest $(OUT)/RigTest $(OUT)/PlantTest $(OUT)/SupportDriveTest: $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/tests-DryCity.o
 $(OUT)/StrandTest $(OUT)/StairPoseTest $(OUT)/DashTest $(OUT)/CheckpointTest $(OUT)/JumpForceTest $(OUT)/JumpStairsTest $(OUT)/JumpClothTest $(OUT)/JumpTest: $(OUT)/Rig.o $(OUT)/Nell.o $(ENCOUNTER_OBJECTS)
 $(OUT)/PlayerPoseTest $(OUT)/ApplauseTest: $(OUT)/Players.o
-$(OUT)/ReceiverSeamTest: $(OUT)/Nell.o $(OUT)/Lids.o
+$(OUT)/TerminalSitesTest $(OUT)/ReceiverSeamTest: $(OUT)/Nell.o $(OUT)/Lids.o
 $(OUT)/LidsTest: $(OUT)/Nell.o $(OUT)/Lids.o
 $(OUT)/TraversalGripTest $(OUT)/TransferContactTest $(OUT)/MovementCoverageTest: $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(OUT)/Groom.o $(ENCOUNTER_OBJECTS)
 $(OUT)/DefenseHandoffTest $(OUT)/SupportReceiptTest $(OUT)/CutReceiptTest $(OUT)/LiftTest $(OUT)/CombatRigTest $(OUT)/ArmEffortTest $(OUT)/CombatPrintTest $(OUT)/CombatDeliveryTest $(OUT)/ParryTest $(OUT)/BraceTest $(OUT)/FaceTest $(OUT)/InspectionTest $(OUT)/ArmReachTest: $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)

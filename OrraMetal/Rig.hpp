@@ -97,7 +97,8 @@ public:
 	// Bit set during an action's committed phase, independent of requested keys.
 	uint16_t actions() const;
 	const player::Signals::Journal& changes() const;
-	bool supportedForSave() const;
+	bool freeStanding() const;
+	bool supportedForSave() const { return freeStanding(); }
 	bool parrying() const;
 	uint32_t parryTarget() const;
 	bool dashing() const;

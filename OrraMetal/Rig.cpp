@@ -1,4 +1,5 @@
 #include "Rig.hpp"
+#include "QuietWatch.hpp"
 #include "Combat/ForcePath.hpp"
 #include "VisualIntent.hpp"
 #include "Combat/ReceivingSkin.hpp"
@@ -2406,7 +2407,7 @@ bool Rig::gearStowed() const {
 bool Rig::changingGear() const {
 	return state->gear.busy();
 }
-bool Rig::supportedForSave() const {
+bool Rig::freeStanding() const {
 	const auto& s = *state;
 	return !airborne() && !evading() && !s.escape.request.pending() && !s.gear.busy() &&
 		   !s.traversal.engaged() && s.traversal.low < .02f;

@@ -1,58 +1,20 @@
 // Short responses during an unoccupied watch. Authored in seconds on
 // the game clock, independent of the 192-frame resting performance.
 // A look can be interrupted before a shoulder or hand catches up.
-struct Repose {
-	enum class Action { Sound, Search, Brush, Inspect, Doubt, Breath };
-	struct Beat {
-		Action action;
-		float length, side, amplitude;
-	};
-	static constexpr Beat beats[] = {
-		{ Action::Sound, 3.18f, 1, .93f },	 { Action::Search, 3.71f, -1, .90f },
-		{ Action::Brush, 4.16f, -1, 1 },	 { Action::Inspect, 4.84f, 1, 1 },
-		{ Action::Doubt, 3.22f, -1, .78f },	 { Action::Breath, 5.03f, 1, .84f },
-		{ Action::Search, 3.92f, 1, .75f },	 { Action::Sound, 4.27f, -1, 1.f },
-		{ Action::Inspect, 5.91f, 1, .87f }, { Action::Breath, 4.46f, -1, .95f },
-		{ Action::Doubt, 4.41f, 1, 1.f },	 { Action::Sound, 3.82f, 1, .72f },
-		{ Action::Brush, 5.57f, -1, 1.f },	 { Action::Breath, 5.78f, -1, .58f } };
-	unsigned choice = 0;
-	unsigned timer = 0;
-	float weight = 0;
-	bool interrupted = false;
+struct Repose : gesture::QuietWatch {
 	float yaw = 0, pitch = 0, roll = 0;
 	float focus = 0;
 	float sigh = 0, unsettled = 0, scrutiny = 0, flinch = 0, breath = 0;
 	float brush = 0, comb = 0, inspect = 0;
 	float side = 1;
 	void visit( const auto& add ) const {
-		add( choice );
-		add( timer );
-		add( weight );
-		add( interrupted );
+		visitClock( add );
 		for ( auto v : { yaw, pitch, roll, focus, sigh, unsettled, scrutiny, flinch, breath, brush, comb,
 						 inspect, side } )
 			add( v );
 	}
 	void advance( bool free, bool canInspect = true ) {
-		if ( !timer && !canInspect && beats[choice].action == Action::Inspect )
-			choice = ( choice + 1 ) % std::size( beats );
-		if ( !free && timer )
-			interrupted = true;
-		if ( interrupted ) {
-			weight = std::max( 0.f, weight - tick / .34f );
-			if ( weight == 0.f ) {
-				timer = 0;
-				choice = ( choice + 1 ) % std::size( beats );
-				interrupted = false;
-			}
-		} else if ( free ) {
-			++timer;
-			weight = std::min( 1.f, weight + tick / .42f );
-		}
-		if ( timer * tick >= beats[choice].length ) {
-			choice = ( choice + 1 ) % std::size( beats );
-			timer = 0;
-		}
+		advanceClock( free, canInspect, 0.f );
 		const auto& item = beats[choice];
 		const float scale = ramp( weight, 0.f, 1.f );
 		const float t = timer * tick;
@@ -66,6 +28,8 @@ struct Repose {
 		side = item.side;
 		yaw = pitch = roll = focus = 0;
 		sigh = unsettled = scrutiny = flinch = breath = brush = comb = inspect = 0;
+		if ( !timer )
+			return;
 		switch ( item.action ) {
 			case Action::Sound: {
 				// Her attention goes first. Stopping the inhale loads the
