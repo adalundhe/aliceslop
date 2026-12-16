@@ -3,6 +3,7 @@
 #include "LiquidFlux.hpp"
 #include "WaterStress.hpp"
 #include "StreetFilm.h"
+#include "PavementTile.hpp"
 #include "StreetReservoir.hpp"
 #include "StreetDrain.hpp"
 #include "StreetBed.h"
@@ -158,7 +159,7 @@ class StreetFilm {
 		float poreMm{};
 		// Four binary sky samples are exact quarter steps. Keep the
 		// original cell stride while retaining the solved pore reserve.
-		uint8_t flags{}, skySamples{};
+		uint8_t flags{}, skySamples{}, aperture{};
 		uint16_t intake{};
 		float open() const { return .25f * skySamples; }
 		bool valid() const { return ( flags & Valid ) != 0; }
@@ -178,6 +179,8 @@ class StreetFilm {
 		std::vector<Cell> cell;
 		std::vector<V2> proposed;
 		std::vector<V4> output;
+		std::vector<pavement::Tile> tiles;
+		wetting::Fluid reference{}, solvent{};
 		Mask sky{}, wet{}, moving{}, subscriptions{};
 		street_film::Bank bank{};
 		drainage::Map ducts{};
@@ -185,6 +188,8 @@ class StreetFilm {
 		// Entry zero represents the unaffected majority. The index lives
 		// in the existing tail padding of the column.
 		std::vector<drainage::Volume> intercepted{ {} };
+		using ApertureDraw = std::array<double, street_film::maximumSide() * street_film::maximumSide()>;
+		std::vector<ApertureDraw> bypass;
 		// A conservative cache, derived from the columns and their face flux.
 		// Never a source of events. An occupied band may still be asleep.
 		Mask flow{};
@@ -284,6 +289,153 @@ class StreetFilm {
 		}
 	};
 
+	static wetting::Fluid surfaceMedium( const State& s, int i ) {
+		if ( s.bank && s.bank.pools[i].phase.liquidKg > 0 )
+			return wetting::Fluid::at( s.bank.pools[i] );
+		return s.solvent;
+	}
+	static V2 floorCorner( const State& s, int i ) {
+		return s.originCm.xy + pitch * V2{ float( i % side - side / 2 ), float( i / side - side / 2 ) };
+	}
+	static void reflect( Cell& c, const pavement::ParcelReading& t, double target ) {
+		const auto h = std::max( 0., target - t.passed );
+		c.holdM = float( std::min( t.held, h ) );
+		// A film held entirely in pores must not reappear on the next pass.
+		if ( t.mobile == 0 && c.holdM < h )
+			c.holdM = std::nextafter( c.holdM, INFINITY );
+		c.poreMm = float( 1000. * t.pore );
+		c.roughness2 = float( t.roughN2 );
+	}
+	// Freeze the signed water transfers before moving any suspended
+	// material. A sparse second pass keeps a release local until the
+	// next real exchange. Face order cannot advance it twice.
+	static void carrySolids( State& s, double dt ) {
+		if ( s.tiles.empty() )
+			return;
+		for ( int i = 0; i < count; ++i ) {
+			auto& t = s.tiles[i];
+			if ( t.sediment.stocks.empty() )
+				continue;
+			auto neighbour = [&]( int step ) -> pavement::Tile* {
+				const int a = step > 0 ? i : i + step;
+				return passage( s, a, std::abs( step ) ) ? &s.tiles[i + step] : nullptr;
+			};
+			auto* w = neighbour( -1 );
+			auto* e = neighbour( 1 );
+			auto* low = neighbour( -side );
+			auto* high = neighbour( side );
+			t.sediment.scatter( t.surface, w ? &w->surface : nullptr, low ? &low->surface : nullptr,
+								w ? &w->sediment : nullptr, e ? &e->sediment : nullptr,
+								low ? &low->sediment : nullptr, high ? &high->sediment : nullptr, dt );
+		}
+		for ( auto& a : s.tiles )
+			a.sediment.gather();
+	}
+	static int localSite( const State& s, int i, V3 local ) {
+		auto n = s.tiles[i].surface.n;
+		auto p = ( local.xy - ( floorCorner( s, i ) - s.originCm.xy ) ) * ( float( n ) / pitch );
+		return std::clamp( int( p.x ), 0, n - 1 ) + n * std::clamp( int( p.y ), 0, n - 1 );
+	}
+	static void changeFilm( State& s, int i, const V3* local = nullptr, V2 impulse = {} ) {
+		if ( s.tiles.empty() )
+			return;
+		auto& a = s.tiles[i];
+		if ( !a.live() )
+			return;
+		auto& c = s.cell[i];
+		int where = -1;
+		const auto n = a.surface.n;
+		if ( local ) {
+			auto p = ( local->xy - ( floorCorner( s, i ) - s.originCm.xy ) ) * ( float( n ) / pitch );
+			where = std::clamp( int( p.x ), 0, n - 1 ) + n * std::clamp( int( p.y ), 0, n - 1 );
+		}
+		auto t = a.settle( s.output.data() + a.first, s.reference, surfaceMedium( s, i ), 0., wetting::gravity,
+						   c.totalM, std::max( 0., c.totalM - a.chargeM ), c.open(), 0., nullptr, nullptr,
+						   where, impulse );
+		reflect( c, t, c.totalM );
+	}
+	static const pavement::Block* flowAt( const State& s, int i ) {
+		return i >= 0 && i < count && s.tiles[i].live() ? &s.tiles[i].surface : nullptr;
+	}
+	static bool passage( const State& s, int i, int step ) {
+		if ( i < 0 || i + step >= count || ( step == 1 && i % side == side - 1 ) )
+			return false;
+		return s.cell[i].valid() && s.cell[i + step].valid() &&
+			   !( s.cell[i].flags & ( step == 1 ? WallX : WallY ) );
+	}
+	template <class Batch>
+	void tileDomain( State& s, State& old, int sx, int sy, int n, double seconds, const Batch& run ) {
+		if ( n <= 0 || n > street_film::maximumSide() || n % 2 )
+			throw std::invalid_argument( "Invalid paving subdivisions" );
+		if ( !s.bank )
+			throw std::invalid_argument( "Surveyed paving requires an actual liquid inventory" );
+		s.reference = wetting::Fluid::at( liquids::evaluate( liquids::fresh, 293.15, liquids::atmospherePa ) );
+		s.solvent = wetting::Fluid::at(
+			liquids::evaluate( *s.bank.source.solvent, s.bank.source.seedK, s.bank.source.pressurePa ) );
+		s.tiles.resize( count );
+		s.bypass.resize( s.intercepted.size() );
+		const int offset = 2 * count + 1;
+		size_t end = offset;
+		std::vector<int> owners( count, -1 );
+		for ( int i = 0; i < count; i++ ) {
+			const auto& c = s.cell[i];
+			if ( !c.valid() )
+				continue;
+			auto& t = s.tiles[i];
+			const int x = i % side + sx, y = i / side + sy;
+			if ( !old.tiles.empty() && x >= 0 && y >= 0 && x < side && y < side &&
+				 old.tiles[index( x, y )].surface.n == n )
+				owners[i] = index( x, y );
+			t.first = unsigned( end );
+			end += street_film::localWords() * n * n;
+		}
+		if ( end > street_film::surveyLimit() )
+			throw std::length_error( "Paving packet overflow" );
+		s.output.resize( end );
+		s.output[count] = V4{ data().baseRetentionMm, 0, float( end ), street_film::surveyTag() };
+		const auto prepare = [&]( size_t row ) {
+			pavement::Bed::Raster survey( n );
+			for ( int x = 0; x < side; x++ ) {
+				const auto i = index( x, int( row ) );
+				auto& cell = s.cell[i];
+				if ( !cell.valid() )
+					continue;
+				auto& tile = s.tiles[i];
+				const auto first = tile.first;
+				s.output[count + 1 + i] = V4{ float( first ), float( n ), 0, 0 };
+				if ( owners[i] < 0 ) {
+					tile.survey( survey, floorCorner( s, i ) );
+				} else {
+					tile = std::move( old.tiles[owners[i]] );
+					std::copy_n( old.output.data() + tile.first, street_film::localWords() * n * n,
+								 s.output.data() + first );
+					tile.first = first;
+				}
+				for ( int v = 0; v < n; v++ )
+					for ( int u = 0; u < n; u++ ) {
+						int bit = 2 * ( u >= n / 2 ) + ( v >= n / 2 );
+						tile.surface.film[u + n * v].sky = float( ( cell.aperture >> bit ) & 1u );
+					}
+				const bool newSite = owners[i] < 0;
+				const auto a = tile.settle( s.output.data() + first, s.reference, surfaceMedium( s, i ),
+											newSite ? seconds : 0., wetting::gravity, cell.totalM,
+											newSite ? cell.totalM : 0., cell.open(), 0. );
+				reflect( cell, a, cell.totalM );
+			}
+		};
+		run( side, prepare );
+		for ( int i = 0; i < count; i++ ) {
+			auto& c = s.cell[i];
+			if ( !c.valid() )
+				continue;
+			auto& tile = s.tiles[i];
+			tile.connect( passage( s, i, 1 ) ? &s.tiles[i + 1] : nullptr,
+						  passage( s, i, side ) ? &s.tiles[i + side] : nullptr );
+			if ( c.mobile() > 0. )
+				mark( s.flow, i );
+		}
+	}
+
 	static float face( const Cell& a, const Cell& b, float old, float normal, float tangent, float wind,
 					   float dt, float nu ) {
 		if ( !b.valid() )
@@ -327,6 +479,7 @@ class StreetFilm {
 								  float scale, double infiltration, bool& continuing, Band& bandResult,
 								  street_film::RowCache& cache ) {
 		auto& bank = s.bank;
+
 		const auto& c = s.cell[i];
 		const auto& src = bank.source;
 		const auto& before = bank.pools[i];
@@ -337,10 +490,26 @@ class StreetFilm {
 			const int from = into > 0. ? donor : i;
 			inventory += street_film::scaled( bank.donors[from], into * double( scale ) * area );
 		};
-		transfer( previous.x, i - 1 );
-		transfer( previous.y, i - side );
-		transfer( -double( q.x ), i + 1 );
-		transfer( -double( q.y ), i + side );
+		if ( s.tiles.empty() ) {
+			transfer( previous.x, i - 1 );
+			transfer( previous.y, i - side );
+			transfer( -double( q.x ), i + 1 );
+			transfer( -double( q.y ), i + side );
+		} else {
+			auto gross = [&]( int owner, int stride, int axis, double signedNet, bool toward ) {
+				if ( !passage( s, owner, stride ) )
+					return;
+				const auto positive = double( s.tiles[owner].grossOut[axis] );
+				const auto reverse = signedNet - positive;
+				const auto other = toward ? owner : owner + stride;
+				transfer( toward ? positive : -positive, other );
+				transfer( toward ? reverse : -reverse, other );
+			};
+			gross( i - 1, 1, 0, previous.x, true );
+			gross( i - side, side, 1, previous.y, true );
+			gross( i, 1, 0, q.x, false );
+			gross( i, side, 1, q.y, false );
+		}
 		auto& ledger = bandResult.accounts;
 		auto rain = street_film::scaled( bank.pending, c.open() );
 		if ( c.intake ) {
@@ -447,6 +616,19 @@ class StreetFilm {
 			else
 				run( n, fn );
 		};
+		if ( !s.tiles.empty() )
+			dispatch( countFaces, [&]( size_t task ) {
+				const auto j = faces[task];
+				visitBand( j, offers[j], [&]( int i, int, int ) {
+					if ( !s.cell[i].valid() )
+						return;
+					auto& t = s.tiles[i];
+					t.surface.pressure( passage( s, i - 1, 1 ) ? flowAt( s, i - 1 ) : nullptr,
+										passage( s, i, 1 ) ? flowAt( s, i + 1 ) : nullptr,
+										passage( s, i - side, side ) ? flowAt( s, i - side ) : nullptr,
+										passage( s, i, side ) ? flowAt( s, i + side ) : nullptr );
+				} );
+			} );
 		// An omitted owner already stores zero flux. Clear old nonzero
 		// faces with the ordinary solve, even if a lift emptied the donor.
 		dispatch( countFaces, [&]( size_t task ) {
@@ -457,6 +639,14 @@ class StreetFilm {
 					s.bank.donors[i] = s.bank.pools[i].carrier();
 				V2 q{};
 				if ( c.valid() ) {
+					if ( !s.tiles.empty() ) {
+						const pavement::Forcing weather{
+							dt, normal, street_film::viscosity, normal * c.roughness2, lateral, wind };
+						s.proposed[i] =
+							s.tiles[i].propose( weather, passage( s, i, 1 ) ? flowAt( s, i + 1 ) : nullptr,
+												passage( s, i, side ) ? flowAt( s, i + side ) : nullptr );
+						return;
+					}
 					const auto directed = [&]( int axis, int next ) {
 						if ( !s.impulses )
 							return c.discharge[axis];
@@ -487,6 +677,7 @@ class StreetFilm {
 				s.proposed[i] = q;
 			} );
 		} );
+		carrySolids( s, dt );
 		std::array<Band, groups> results{};
 		// Read only joined face fluxes and the current cell. Workers
 		// produce disjoint results, including ledgers and wake masks.
@@ -511,7 +702,7 @@ class StreetFilm {
 				double h = std::max( 0., c.totalM + movement ) + received;
 				// Competing sinks draw from a single finite store.
 				const double evaporation = stillDryM + c.open() * ( dryM - stillDryM );
-				const double infiltration = double( c.infiltrationMps ) * dt;
+				const double infiltration = s.tiles.empty() ? double( c.infiltrationMps ) * dt : 0.;
 				const double total = evaporation + infiltration;
 				const double loss = std::min( h, total );
 				bool exchanging = false;
@@ -548,6 +739,22 @@ class StreetFilm {
 					note.epoch = s.revision + 1;
 					if ( note.watched )
 						b.changed |= mask;
+				}
+				if ( !s.tiles.empty() ) {
+					auto& t = s.tiles[i];
+					auto v = t.settle( s.output.data() + t.first, s.reference, surfaceMedium( s, i ), dt,
+									   normal, h, received, c.open(), std::numeric_limits<double>::infinity(),
+									   passage( s, i - 1, 1 ) ? flowAt( s, i - 1 ) : nullptr,
+									   passage( s, i - side, side ) ? flowAt( s, i - side ) : nullptr, -1, {},
+									   true, c.intake ? s.bypass[c.intake].data() : nullptr );
+					reflect( c, v, h );
+					if ( v.passed > 0. ) {
+						if ( s.bank )
+							withdraw( s, i, v.passed, b.accounts.infiltrated, b.thermalHash );
+						b.infiltrated += v.passed;
+						h = s.bank ? s.bank.pools[i].volume() / area : h - v.passed;
+					}
+					exchanging |= v.changing;
 				}
 				if ( c.totalM > c.holdM && h <= c.holdM )
 					b.depleted |= mask;
@@ -611,6 +818,8 @@ class StreetFilm {
 		s.forcingChanged = false;
 		s.pending = {};
 		s.bank.pending = {};
+		for ( auto& b : s.bypass )
+			b.fill( 0. );
 		std::fill( s.intercepted.begin() + 1, s.intercepted.end(), drainage::Volume{} );
 		s.bank.atmosphere.size = 0;
 		s.impulses = false;
@@ -697,8 +906,10 @@ class StreetFilm {
 						const V2 local = world - s.originCm.xy;
 						for ( float u : { -.25f, .25f } )
 							for ( float v : { -.25f, .25f } )
-								if ( !shelter.blocked( V3{ local.x + u * pitch, local.y + v * pitch, 0 } ) )
+								if ( !shelter.blocked( V3{ local.x + u * pitch, local.y + v * pitch, 0 } ) ) {
 									++c.skySamples;
+									c.aperture |= uint8_t( 1u << ( 2 * ( u > 0 ) + ( v > 0 ) ) );
+								}
 						if ( c.open() > 0 )
 							mark( s.sky, k );
 						s.ledger.exposedM2 += area * c.open();
@@ -710,16 +921,20 @@ class StreetFilm {
 					continue;
 				if constexpr ( requires { port.inlet; } ) {
 					if ( port.inlet ) {
+						unsigned divisions = 1;
+						if constexpr ( requires { profile.subdivisions; } )
+							divisions = unsigned( profile.subdivisions );
 						const auto origin = p.origin + port.centre;
 						const V2 centre = origin.xy + port.inlet.centreOffsetCm;
 						const double sill =
 							.01 * ( double( profile( centre ).heightCm ) + port.inlet.base->data.lipCm );
-						s.ducts.add( port.inlet, port.id, V3{ centre.x, centre.y, origin.z }, sill, pitch,
-									 [&]( V2 world ) {
-										 const int k =
-											 locate( V3{ world.x - s.originCm.x, world.y - s.originCm.y, 0 } );
-										 return k >= 0 && s.cell[k].valid() ? k : -1;
-									 } );
+						s.ducts.add(
+							port.inlet, port.id, V3{ centre.x, centre.y, origin.z }, sill, pitch,
+							[&]( V2 world ) {
+								const int k = locate( V3{ world.x - s.originCm.x, world.y - s.originCm.y, 0 } );
+								return k >= 0 && s.cell[k].valid() ? k : -1;
+							},
+							divisions );
 						continue;
 					}
 				}
@@ -740,8 +955,8 @@ class StreetFilm {
 	}
 	// Resolve one finite momentum increment without rotating it.
 	// The unresolved excess at the velocity limit remains with the contact.
-	static V2 absorb( Cell& c, V2 before, V2 wanted, float density ) {
-		const float mass = density * float( area ) * c.mobile();
+	static V2 absorb( Cell& c, V2 before, V2 wanted, float density, double measuredMass = 0. ) {
+		const float mass = measuredMass > 0 ? float( measuredMass ) : density * float( area ) * c.mobile();
 		if ( !( mass > 0 ) )
 			return {};
 		float scale = 1;
@@ -756,7 +971,8 @@ class StreetFilm {
 		c.pendingNs += wanted * scale;
 		return c.pendingNs - old;
 	}
-	static void refresh( State& s, int i ) {
+	static void refresh( State& s, int i, const V3* local = nullptr, V2 impulse = {} ) {
+		changeFilm( s, i, local, impulse );
 		if ( s.bank ) {
 			auto& note = s.bank.observers[i];
 			note.epoch = s.revision + 1;
@@ -779,7 +995,7 @@ class StreetFilm {
 	// A departing fraction carries its share of the current velocity.
 	// Staggered fluxes belong to both neighbours. Change only the local
 	// pending momentum after a surface transfer at this barrier.
-	static void replaceColumn( State& s, int i, double depth, V2 velocity ) {
+	static void replaceColumn( State& s, int i, double depth, V2 velocity, const V3* receiver = nullptr ) {
 		auto& c = s.cell[i];
 		s.cellHash ^= cellHash( i, c );
 		c.totalM = depth;
@@ -787,7 +1003,7 @@ class StreetFilm {
 		const V2 current = street_film::velocity( record( s, c, .5f * ( s.proposed[i] + incoming( s, i ) ) ) );
 		c.pendingNs = ( velocity - current ) * ( densityAt( s, i ) * float( area ) * c.mobile() );
 		s.cellHash ^= cellHash( i, c );
-		refresh( s, i );
+		refresh( s, i, receiver );
 	}
 
 public:
@@ -815,11 +1031,26 @@ public:
 	void setDomain( const Site& city, const Cover& shelter, V3 originCm, float initialWetness = 0 ) {
 		setDomain( city, shelter, originCm, initialWetness, []( V2 p ) { return orra::street::profile( p ); } );
 	}
+
+	struct Survey {
+		int subdivisions;
+		auto operator()( V2 p ) const {
+			auto b = orra::street::profile( p );
+			b.heightCm = orra::street::paviors::bed( p );
+			return b;
+		}
+	};
+	template <class Site, class Cover, class Batch>
+	void setPavedDomain( const Site& city, const Cover& shelter, V3 originCm, float wet, const Batch& batch,
+						 int divisions = street_film::maximumSide() ) {
+		setDomain( city, shelter, originCm, wet, Survey{ divisions }, batch );
+	}
+
 	// World coordinates identify immutable support. The origin is a signed
 	// integer metre corner, shared with the physical shelter query.
-	template <class Site, class Cover, class Terrain>
+	template <class Site, class Cover, class Terrain, class Parallel = Serial>
 	void setDomain( const Site& city, const Cover& shelter, V3 originCm, float initialWetness,
-					const Terrain& profile ) {
+					const Terrain& profile, const Parallel& schedule = Serial{} ) {
 		if ( !( initialWetness >= 0 && initialWetness <= 1 && originCm.z == 0 &&
 				simd_all( simd_abs( originCm.xy ) < 2.e6f ) &&
 				std::floor( originCm.x / 100.f ) * 100.f == originCm.x &&
@@ -833,6 +1064,8 @@ public:
 		s.output[count] = V4{ data().baseRetentionMm, 0, 0, 0 };
 		s.attached = true;
 		build( s, city, shelter, profile );
+		if constexpr ( requires { profile.subdivisions; } )
+			s.sceneHash = fold( s.sceneHash, profile.subdivisions );
 		auto& previous = state();
 		s.ducts.publish( previous.ducts );
 		s.ducts.forEachCell( [&]( int i ) {
@@ -930,6 +1163,9 @@ public:
 					mark( s.moving, i );
 				s.cellHash ^= cellHash( i, c );
 			}
+		if constexpr ( requires { profile.subdivisions; } )
+			tileDomain( s, previous, shiftX, shiftY, profile.subdivisions, data().initialSupplySeconds,
+						schedule );
 		s.occupied = any( s.wet );
 		s.active = any( s.moving );
 		wakeWater( s );
@@ -1027,13 +1263,14 @@ public:
 			c.pendingNs = {};
 			const auto v = street_film::velocity( record( s, c, .5f * ( s.proposed[i] + incoming( s, i ) ) ) );
 			c.pendingNs = ( mobile > 0. ? ( old * float( last ) - v * float( mobile ) ) : V2{} );
+			V2 paid{};
 			if ( share > 0. && simd_any( impulseNs.xy != V2{} ) ) {
 				const auto current =
 					street_film::velocity( record( s, c, .5f * ( s.proposed[i] + incoming( s, i ) ) ) );
-				absorb( c, current, float( share ) * impulseNs.xy, densityAt( s, i ) );
+				paid = absorb( c, current, float( share ) * impulseNs.xy, densityAt( s, i ) );
 			}
 			s.cellHash ^= prior ^ cellHash( i, c );
-			refresh( s, i );
+			refresh( s, i, &localCm, paid );
 			return true;
 		}
 		s.cellHash ^= cellHash( i, c );
@@ -1048,7 +1285,7 @@ public:
 			absorb( c, v, share * impulseNs.xy, street_film::density );
 		}
 		s.cellHash ^= cellHash( i, c );
-		refresh( s, i );
+		refresh( s, i, &localCm, impulseNs.xy );
 		return true;
 	}
 	// Physics owns the material control volume. A filtered render
@@ -1061,6 +1298,11 @@ public:
 		const auto& c = s.cell[i];
 		street_film::Column result{ true, std::max( 0., c.totalM - double( c.holdM ) ),
 									street_film::velocity( s.output[i] ) };
+		if ( !s.tiles.empty() ) {
+			auto point = sample( localCm );
+			result.depthM = .01 * point.depthCm;
+			result.velocityMps = point.velocityMps;
+		}
 		if ( s.bank && s.bank.pools[i].phase.liquidKg > 0. ) {
 			const auto& p = s.bank.pools[i];
 			result.densityKgM3 = p.densityKgM3;
@@ -1078,11 +1320,20 @@ public:
 			return false;
 		auto& c = s.cell[i];
 		const double old = c.totalM;
+		if ( !s.tiles.empty() ) {
+			auto& t = s.tiles[i];
+			auto k = localSite( s, i, localCm );
+			const auto size = t.surface.pitchM();
+			if ( volumeM3 > t.surface.film[k].depthM * double( size ) * size ||
+				 !( sample( localCm ).depthCm > 0 ) )
+				return false;
+		}
 		if ( !( volumeM3 > 0 && volumeM3 <= ( old - double( c.holdM ) ) * area ) )
 			return false;
 		const double next = std::max( double( c.holdM ), old - volumeM3 / area );
 		const double removed = ( old - next ) * area;
-		const V2 velocity = street_film::velocity( s.output[i] );
+		const V2 velocity =
+			s.tiles.empty() ? street_film::velocity( s.output[i] ) : sample( localCm ).velocityMps;
 		if ( !( removed > 0. ) )
 			return false;
 		if ( s.bank ) {
@@ -1093,7 +1344,7 @@ public:
 					return false;
 				s.bank.inventoryHash ^= s.bank.update( i, p );
 				s.bank.ledger.ejected += cargo;
-				replaceColumn( s, i, p.volume() / area, velocity );
+				replaceColumn( s, i, p.volume() / area, velocity, &localCm );
 			} else
 				return false;
 		} else {
@@ -1102,7 +1353,7 @@ public:
 					return false;
 			} else if ( !offer( removed, velocity, liquids::Charge{} ) )
 				return false;
-			replaceColumn( s, i, next, velocity );
+			replaceColumn( s, i, next, velocity, &localCm );
 		}
 		s.ledger.ejectedM3 += removed;
 		return true;
@@ -1295,13 +1546,20 @@ public:
 				simd_length_squared( hit.postContactMps ) <= 1.e16f ) )
 			return {};
 		auto& c = s.cell[i];
-		const double h = c.mobile();
+		const auto wet = sample( hit.localCm );
+		const bool fine = !s.tiles.empty();
+		auto* target = fine ? &s.tiles[i] : nullptr;
+		auto* site = target ? &target->surface.film[localSite( s, i, hit.localCm )] : nullptr;
+		const double h = fine ? ( wet.depthCm > 0 ? .01 * wet.depthCm : 0. ) : c.mobile();
 		if ( !( h > 0 ) )
 			return {};
-		const V2 velocity = street_film::velocity( s.output[i] ), slip = hit.postContactMps.xy - velocity;
+		const V2 velocity = fine ? wet.velocityMps : street_film::velocity( s.output[i] );
+		const V2 slip = hit.postContactMps.xy - velocity;
 		if ( !simd_any( slip != V2{} ) )
 			return {};
-		const double patch = std::min( area, double( hit.footprintM2 ) );
+		const double available =
+			site ? site->depthM * double( target->surface.pitchM() ) * target->surface.pitchM() : area * h;
+		const double patch = std::min( available / h, double( hit.footprintM2 ) );
 		const double pressure = double( hit.normalNs ) / ( double( hit.footprintM2 ) * hit.seconds );
 		const double rho = s.bank.densityAt( i, street_film::density );
 		const double mass = rho * patch * h;
@@ -1325,10 +1583,10 @@ public:
 		const V2 wanted = slip * float( -std::expm1( -inverse * lambda ) / inverse );
 		const auto prior = cellHash( i, c );
 		const auto old = c.pendingNs;
-		const V2 impulse = absorb( c, velocity, wanted, float( rho ) );
+		const V2 impulse = absorb( c, velocity, wanted, float( rho ), fine ? rho * available : 0. );
 		if ( !simd_any( impulse != V2{} ) )
 			return {};
-		const double influence = hit.inverseKg + 1. / ( rho * area * h );
+		const double influence = hit.inverseKg + 1. / ( rho * available );
 		const double work = double( impulse.x ) * slip.x + double( impulse.y ) * slip.y;
 		const double magnitude2 = double( impulse.x ) * impulse.x + double( impulse.y ) * impulse.y;
 		// A tiny request added to a much larger pending impulse can round
@@ -1339,7 +1597,7 @@ public:
 			return {};
 		}
 		s.cellHash ^= prior ^ cellHash( i, c );
-		refresh( s, i );
+		refresh( s, i, &hit.localCm, impulse );
 		const V3 sheet{ impulse.x, impulse.y, 0 };
 		return { -sheet, sheet, float( pressure ), float( mass ), work - .5 * influence * magnitude2 };
 	}
@@ -1473,17 +1731,23 @@ private:
 			if ( !( rain.charge.massKg > 0. ) )
 				return;
 		}
-		auto view = [&]( int i, double sill ) {
+		auto view = [&]( int i, double sill, unsigned region ) {
+			if ( !s.tiles.empty() ) {
+				const auto& p = s.tiles[i].surface.film[region];
+				return p.depthM > 0 && p.headM >= sill ? 0. : double( p.sky );
+			}
 			const auto& c = s.cell[i];
 			// When a pool covers the inlet, the drop lands in the film.
 			const double layer = std::max( 0., c.totalM - c.holdM );
 			return ( layer > 0. && c.bedM + layer >= sill ) ? 0. : double( c.open() );
 		};
-		auto take = [&]( int i, double f ) {
+		auto take = [&]( int i, double f, unsigned region ) {
 			auto& cut = s.intercepted[s.cell[i].intake];
 			const auto charge = street_film::scaled( rain.charge, f );
 			const double raw = s.bank ? nominal * ( charge.massKg / s.bank.rain.massKg ) : nominal * f;
 			cut.signedM3 += raw;
+			if ( !s.tiles.empty() )
+				s.bypass[s.cell[i].intake][region] += raw / area;
 			cut.charge += charge;
 			s.ledger.incidentM3 += raw;
 			s.ledger.drainedM3 += f * rain.signedM3;
@@ -1508,11 +1772,30 @@ private:
 		if ( s.ducts.intakes().empty() )
 			return;
 		const auto& f = data();
-		auto read = [&]( int i ) {
+		auto read = [&]( int i, unsigned region, double gate ) {
 			const auto& c = s.cell[i];
 			const double d = std::max( 0., c.totalM - c.holdM );
 			const double mu = s.bank.viscosityAt( i, resources::FluidResponse::QuayWater.data.viscosityPaS );
 			const double density = s.bank.densityAt( i, street_film::density );
+			if ( !s.tiles.empty() ) {
+				// A sill divides one wet patch into storage below the control and
+				// a connected volume available for discharge. Backflow uses the same lip.
+				const auto& t = s.tiles[i];
+				const auto& a = t.surface.film[region];
+				const auto& geom = t.surface.mesh;
+				const auto& p = geom.patches[region].bed;
+				const double dx = t.surface.pitchM(), areaLocal = dx * dx;
+				const double available =
+					std::max( 0., a.depthM - p.at( geom.storage, gate ).meanM ) * areaLocal;
+				const double bed = geom.storage[p].front().z;
+				const double h = std::max( 0., a.headM - bed );
+				const double speed = simd_length( s.output[t.first + street_film::localWords() * region].zw );
+				return drainage::Contact{ bed,
+										  h,
+										  std::max( 0., area * ( .001 * f.maximumDepthMm - c.totalM ) ),
+										  { areaLocal, dt, double( a.depthM ), speed, density, mu, a.skin.n2 },
+										  available };
+			}
 			return drainage::Contact{ c.bedM,
 									  d,
 									  s.bank ? std::max( 0., area * ( .001 * f.maximumDepthMm - c.totalM ) )
@@ -1520,10 +1803,12 @@ private:
 									  { area, dt, d, simd_length( street_film::velocity( s.output[i] ) ),
 										density, mu, c.roughness2 } };
 		};
-		auto issue = [&]( int i, drainage::Volume q ) -> drainage::Volume {
+		auto issue = [&]( int i, drainage::Volume q, unsigned region ) -> drainage::Volume {
+			int n = s.tiles.empty() ? 1 : s.tiles[i].surface.n;
+			const auto xy = floorCorner( s, i ) - s.originCm.xy;
+			const V3 centre{ xy.x + ( region % n + .5f ) * pitch / n, xy.y + ( region / n + .5f ) * pitch / n,
+							 0 };
 			if ( q.signedM3 < 0. ) {
-				const V3 centre{ ( i % side - side / 2 + .5f ) * pitch, ( i / side - side / 2 + .5f ) * pitch,
-								 0 };
 				if ( !s.bank || !deposit( centre, -q.signedM3, {}, q.charge ) )
 					return {};
 				return q;
@@ -1546,10 +1831,17 @@ private:
 			if ( !( now < old ) )
 				return {};
 			const double moved = area * ( old - now );
+			if ( !s.tiles.empty() ) {
+				auto& t = s.tiles[i];
+				auto l = t.surface.pitchM();
+				auto v = t.surface.film[region].depthM * double( l ) * l;
+				if ( v > 0 )
+					t.sediment.drain( region, std::clamp( moved / v, 0., 1. ) );
+			}
 			q.signedM3 = std::min( limited, moved );
 			s.ledger.changeM3 += q.signedM3 - moved;
 			s.ledger.drainedM3 += q.signedM3;
-			replaceColumn( s, i, now, street_film::velocity( s.output[i] ) );
+			replaceColumn( s, i, now, street_film::velocity( s.output[i] ), &centre );
 			return q;
 		};
 		s.ducts.service( drains, g, dt, area, f.weirDischarge, f.orificeDischarge, read, issue );
@@ -1657,9 +1949,30 @@ public:
 		}
 		return receipt;
 	}
+	std::optional<SurfaceHistory> surfaceHistory( V3 absoluteCm, uint64_t key, Uuid material ) const {
+		const auto& s = state();
+		V3 local = absoluteCm - s.originCm;
+		const int i = locate( local );
+		if ( i < 0 || s.tiles.empty() || !s.tiles[i].live() )
+			return {};
+		const auto land = fabrication::paving( absoluteCm.xy );
+		if ( !( ( land.body.id == key && material == land.body.material ) ||
+				( land.deposit.thicknessM > 0 && land.deposit.id == key &&
+				  material == land.deposit.material ) ) )
+			return {};
+		absoluteCm.z = street::paviors::bed( absoluteCm.xy );
+		return s.tiles[i].bed.inspect( localSite( s, i, local ), absoluteCm, key, material );
+	}
+
 	street_film::Sample sample( V3 localCm ) const {
 		if ( !state().attached )
 			return {};
+		if ( !state().tiles.empty() ) {
+			if ( locate( localCm ) < 0 )
+				return {};
+			return street_film::readFilmAt( state().output.data(), header(), localCm,
+											street::paviors::bed( state().originCm.xy + localCm.xy ) );
+		}
 		return street_film::readFilm( state().output.data(), header(), localCm );
 	}
 	uint64_t revision() const { return state().revision; }
@@ -1681,6 +1994,10 @@ public:
 	uint64_t digest() const {
 		const auto& s = state();
 		uint64_t h = fold( s.sceneHash, s.cellHash );
+		if ( !s.tiles.empty() )
+			for ( const auto& t : s.tiles )
+				if ( t.live() )
+					h = fold( h, t.fingerprint );
 		if ( const auto key = s.ducts.digest() )
 			h = fold( h, key );
 		for ( auto v : field.base->uuid.bytes )

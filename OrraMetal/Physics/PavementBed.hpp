@@ -1,6 +1,6 @@
 #pragma once
 #include "HydraulicLining.hpp"
-#include "PavementFlow.hpp"
+#include "PavementSediment.hpp"
 #include "Environment/BuildingSkin.hpp"
 #include "Environment/Paviors.hpp"
 #include <cmath>
@@ -15,14 +15,19 @@ struct Receiver {
 	Uuid baseMatter{}, coverMatter{};
 	bool operator==( const Receiver& ) const = default;
 };
+struct Finish {
+	wetting::Wearing base{}, top{};
+};
 struct Footprint {
 	Receiver receiver{};
 	wetting::Lining bond{};
 	double areaFraction{};
 	Profile outline{};
+	Finish wear;
 };
 struct History {
 	wetting::Absorbed liquid{};
+	wetting::Memory base{}, top{};
 	float coatKgM2{};
 	double held() const { return liquid.amount() + coatKgM2; }
 };
@@ -47,6 +52,7 @@ struct Bed {
 	struct Raster {
 		struct Root {
 			Receiver key;
+			Finish wear{};
 			double weight{};
 			Cut geometry{};
 			wetting::Lining wet{};
@@ -85,7 +91,11 @@ struct Bed {
 				auto it =
 					std::find_if( list.begin(), list.end(), [&]( const Root& e ) { return e.key == key; } );
 				if ( it == list.end() ) {
-					list.push_back( { key } );
+					list.push_back(
+						{ key,
+						  { wetting::Wearing::from( placed.body.data ),
+							placed.deposit.thicknessM > 0 ? wetting::Wearing::from( placed.deposit.data )
+														  : wetting::Wearing{} } } );
 					it = list.end() - 1;
 				}
 				auto bond = wetting::Lining::from( placed, reference );
@@ -125,7 +135,7 @@ struct Bed {
 				const auto w = part.weight / ( r.ground.pitch * r.ground.pitch );
 				const auto threshold =
 					list.size() > 1 ? part.geometry.compile( partitions, part.weight, cuts ) : Profile{};
-				contacts.push_back( { part.key, wet, w, threshold } );
+				contacts.push_back( { part.key, wet, w, threshold, part.wear } );
 				area += w;
 			}
 			if ( !( std::abs( area - 1. ) < 1.e-5 ) )
@@ -139,6 +149,69 @@ struct Bed {
 		for ( unsigned i = first[k]; i < first[k + 1]; i++ )
 			old += contacts[i].areaFraction * phases[i].held();
 		return old;
+	}
+	// Distribute to the portions which were actually wet in the
+	// old time slice. A shadow on a dry face receives no paid work.
+	// Both pressure and shear are per unit of projected surface.
+	void circulate( int k, const Site& a, SupportLoad work, wetting::Fluid f, double g, double dt,
+					Sediment& fines ) {
+		const auto lo = first[k], hi = first[k + 1];
+		const bool loaded = work.workJm2 > 0.;
+		if ( !loaded && !( a.depthM > 0 ) && !( a.skin.gaugePa > 0 ) && fines.stocks.empty() )
+			return;
+		const auto pressure = std::max( 0., double( a.skin.gaugePa ) ) + g * f.densityKgM3 * a.depthM;
+		const auto wet = [&]( const Footprint& x ) {
+			return a.covered > 0 && x.outline.size ? x.outline.at( partitions, a.headM ).fraction
+												   : double( a.covered );
+		};
+		double wetted = 0;
+		for ( unsigned j = lo; j < hi; ++j )
+			wetted += contacts[j].areaFraction * wet( contacts[j] );
+		const auto stress = wetted > 0 ? simd_length( work.impulseNsM2 ) / ( wetted * dt ) : 0.;
+		const double spare = fines.stocks.empty()
+								 ? work.workJm2
+								 : fines.process( k, f, g, a.depthM, a.covered, stress, work.workJm2, dt );
+		for ( unsigned j = lo; j < hi; ++j ) {
+			auto& h = phases[j];
+			const auto& p = contacts[j];
+			const auto part = wet( p );
+			if ( !( part > 0 && wetted > 0 ) ) {
+				if ( a.skin.gaugePa > 0 )
+					h.base.peakPa = std::max( h.base.peakPa, a.skin.gaugePa );
+				continue;
+			}
+			const double ratio = part / wetted;
+			const auto normal = std::max( 0., double( a.skin.gaugePa ) ) +
+								( pressure - std::max( 0., double( a.skin.gaugePa ) ) ) / wetted;
+			const auto expose = [&]( wetting::Memory& state, const wetting::SolidContact& bond,
+									 const wetting::Wearing& matter, Uuid key, double fraction ) {
+				if ( !( bond.kgM2 > 0 && fraction > 0 ) )
+					return;
+				const double share = ratio * fraction;
+				const wetting::Load push{ float( share ) * work.impulseNsM2, spare * share, normal };
+				auto change = state.receive( matter, bond.kgM2, bond.failureJm2, push, part * fraction, dt );
+				if ( change.massKgM2 > 0 ) {
+					auto grains = matter.grain( bond.failureJm2 / double( bond.kgM2 ) );
+					fines.release( k, key, grains, p.areaFraction * change.massKgM2 );
+				}
+			};
+			const double cover = h.top.remaining( p.bond.loose.kgM2 );
+			expose( h.top, p.bond.loose, p.wear.top, p.receiver.coverMatter, cover );
+			expose( h.base, p.bond.support, p.wear.base, p.receiver.baseMatter, 1. - cover );
+		}
+	}
+	std::optional<SurfaceHistory> inspect( int k, V3 p, uint64_t key, const Uuid& material ) const {
+		if ( k < 0 || size_t( k + 1 ) >= first.size() )
+			return {};
+		for ( unsigned j = first[k]; j < first[k + 1]; ++j ) {
+			const auto& r = contacts[j].receiver;
+			if ( r.support == key && material == r.baseMatter )
+				return phases[j].base.at( key, material, p, contacts[j].wear.base,
+										  contacts[j].bond.support.kgM2 );
+			if ( r.cover == key && material == r.coverMatter && contacts[j].bond.loose.kgM2 > 0 )
+				return phases[j].top.at( key, material, p, contacts[j].wear.top, contacts[j].bond.loose.kgM2 );
+		}
+		return {};
 	}
 	// All parts see the same rainfall per exposed area. During recession
 	// pore water is drawn last. Mobile water can enter dry solids only
@@ -164,7 +237,12 @@ struct Bed {
 			const auto& bed = contacts[i];
 			const double wetShare = connected > 0 ? wet( bed ) / connected : 1.;
 			const double available = prior.held() * retain + rain + mobile * wetShare;
-			auto part = prior.liquid.respond( bed.bond, scale, f, available, dt, creditM, p.skin.gaugePa );
+			const double left = prior.base.remaining( bed.bond.support.kgM2 ),
+						 loose = prior.top.remaining( bed.bond.loose.kgM2 );
+			auto part =
+				prior.liquid.respond( bed.bond, scale, f, available, dt, creditM, p.skin.gaugePa, left, loose );
+			prior.base.moisture( prior.liquid.baseKgM2, bed.bond.support.connectedM * f.densityKgM3 * left );
+			prior.top.moisture( prior.liquid.coverKgM2, bed.bond.loose.connectedM * f.densityKgM3 * loose );
 			prior.coatKgM2 = float( part.coat * f.densityKgM3 );
 			result.add( part, bed.areaFraction );
 		}

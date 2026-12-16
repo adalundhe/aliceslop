@@ -36,6 +36,7 @@ struct ParcelReading {
 struct Tile {
 	Block surface;
 	Bed bed;
+	Sediment sediment;
 	Border rim;
 	unsigned first{}, edgeStart{};
 	V2 grossOut{}; // positive east and north transfers, before cancellation
@@ -89,7 +90,7 @@ struct Tile {
 	ParcelReading settle( V4* output, wetting::Fluid ref, wetting::Fluid f, double dt, double normal,
 						  double target, double supply, double open, double credit, const Block* west = nullptr,
 						  const Block* south = nullptr, int source = -1, V2 impulseNs = {},
-						  bool resolve = false ) {
+						  bool resolve = false, const double* bypass = nullptr ) {
 		constexpr int maxSites = street_film::maximumSide() * street_film::maximumSide();
 		const int n = surface.n;
 		const double count = n * n, scale = 1. / count;
@@ -98,11 +99,20 @@ struct Tile {
 		ParcelReading sums{};
 		std::array<double, maxSites> prior, delivered;
 		double held = 0, demand = 0;
+		// Intake fluxes and ejected droplets must debit their own patch.
+		// A neighbouring depression can only drain through an actual edge.
+		const double draw = source >= 0 ? count * std::max( 0., chargeM - target ) : 0.;
+		double gross = supply;
+		if ( bypass )
+			for ( int j = 0; j < n * n; ++j )
+				gross += bypass[j];
 		for ( int y = 0; y < n; ++y )
 			for ( int x = 0; x < n; ++x ) {
 				const int k = x + n * y;
 				auto& a = surface.film[k];
 				if ( resolve ) {
+					const auto reaction = surface.support( x, y, west, south );
+					bed.circulate( k, a, reaction, f, normal, dt, sediment );
 					const auto incoming = surface.incoming( x, y, west, south );
 					const auto out = surface.next[k];
 					const auto dh =
@@ -110,12 +120,19 @@ struct Tile {
 					a.depthM = float( std::max( 0., double( a.depthM ) + dh ) );
 					a.flow = out;
 					a.aperture = surface.passage[k];
+					a.pending = {};
 				}
 				const auto cap = bed.storedKgM2( k ) / f.densityKgM3;
 				// A deposited amount enters the receiver under its own centre.
 				// Direct rain sees precisely the subareas exposed to the sky.
-				const double rain = source >= 0 ? ( source == k ? supply * count : 0. )
-												: ( open > 0. ? supply * a.sky / open : 0. );
+				if ( k == source && draw > 0 )
+					a.depthM = float( std::max( 0., a.depthM - draw ) );
+				const double rain =
+					source >= 0
+						? ( source == k ? supply * count : 0. )
+						: ( open > 0.
+								? std::max( 0., gross * a.sky / open - ( bypass ? count * bypass[k] : 0. ) )
+								: 0. );
 				delivered[k] = rain;
 				prior[k] = cap;
 				held += cap;
@@ -144,6 +161,13 @@ struct Tile {
 				sums.passed += share.percolated;
 				sums.changing |= std::abs( prior[k] - share.held() ) > 1.e-12 || share.percolated > 0;
 				surface.place( k, share.mobile );
+				if ( a.depthM <= 0 ) {
+					a.pending = {};
+					if ( !sediment.stocks.empty() )
+						sediment.process( k, f, normal, 0., 0., 0., 0., 0. );
+				}
+				if ( resolve )
+					a.skin.gaugePa = 0;
 				V2 velocity{};
 				if ( a.depthM > 0 ) {
 					if ( resolve )
@@ -153,8 +177,11 @@ struct Tile {
 					if ( !resolve && source == k && simd_any( impulseNs != V2{} ) ) {
 						const auto area = dx * dx;
 						const double available = std::max( share.mobile, direct );
-						if ( available > 0. )
-							velocity += impulseNs / float( area * f.densityKgM3 * available );
+						if ( available > 0. ) {
+							const V2 dv = impulseNs / float( area * f.densityKgM3 * available );
+							velocity += dv;
+							a.pending += dv * a.depthM;
+						}
 					}
 					sums.motion += simd_length_squared( a.flow );
 				} else if ( !resolve )
@@ -164,7 +191,8 @@ struct Tile {
 					output[2 * k + 1] = V4{ float( 1000. * share.held() ), float( 1000. * share.coat ),
 											float( share.coatFraction + 8. * a.sky ), 0 };
 				}
-				const uint64_t v = std::bit_cast<uint64_t>( a.flow );
+				const uint64_t v =
+					std::bit_cast<uint64_t>( a.flow ) ^ std::rotl( std::bit_cast<uint64_t>( a.pending ), 7 );
 				const uint64_t h = std::bit_cast<uint32_t>( a.depthM ) |
 								   ( uint64_t( std::bit_cast<uint32_t>( float( share.pore ) ) ) << 32 );
 				hash = ( hash ^ ( h + std::rotl( v, 25 ) ) ) * 1099511628211ull;
@@ -178,6 +206,8 @@ struct Tile {
 		sums.changing |= sums.motion > 0.;
 		chargeM = target - sums.passed;
 		fingerprint = hash;
+		if ( !sediment.stocks.empty() )
+			sediment.clean();
 		return sums;
 	}
 };

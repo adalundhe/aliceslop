@@ -7,6 +7,7 @@
 #include <concepts>
 #include <type_traits>
 #include <optional>
+#include <limits>
 #include <span>
 #include <vector>
 #include <utility>
@@ -17,13 +18,14 @@ struct Patch {
 	float pitchCm{};
 	V2 offsetCm{};
 	opening::Measure face{};
+	unsigned region{};
 };
 struct Row {
 	uint32_t port{};
 	V3 centreCm{};
 	V2 axis{};
 	double sillM{};
-	std::array<Patch, 16> cells{};
+	std::vector<Patch> cells{};
 	unsigned count{};
 	bool dirty{ true };
 	double transmission = 1.;
@@ -81,6 +83,7 @@ struct Stream {
 struct Contact {
 	double bedM{}, depthM{}, remainingM3{};
 	Stream skin{};
+	double availableM3 = std::numeric_limits<double>::infinity();
 };
 // Only loose noncohesive stock can leave by this path. The receiving
 // chamber accepts the entire serial once. Signed backflow cannot clear
@@ -123,6 +126,7 @@ inline double transfer( const opening::Measure& face, double groundM, double mob
 	return std::copysign( dt * std::sqrt( 2. * gravity * std::abs( delta ) ) * aperture, delta );
 }
 class Map {
+	static constexpr unsigned maxFaces = 16 * street_film::maximumSide() * street_film::maximumSide();
 	static constexpr unsigned layers = 64, maxCovers = 512, maxSolids = 4096;
 	std::vector<Casting> meshes;
 	std::vector<Aperture> open;
@@ -207,10 +211,13 @@ public:
 		return k == missing ? nullptr : &meshes[k].state;
 	}
 	void add( const street_grate::Face& shape, uint32_t port, V3 centreCm, double sill, double pitch,
-			  const auto& locate ) {
+			  const auto& locate, unsigned divisions = 1 ) {
 		if ( !port || !opening::valid( shape ) || !std::isfinite( sill ) || !( pitch >= 50. ) ||
 			 !( simd_length_squared( centreCm ) < 1.e14f ) )
 			throw std::invalid_argument( "Invalid intake placement" );
+		if ( !divisions || divisions > street_film::maximumSide() )
+			throw std::invalid_argument( "Unsupported slot subdivision" );
+		pitch /= divisions;
 		Row r{ port, centreCm, shape.axis, sill };
 		const auto& m = shape.base->data;
 		const double radius = .5 * std::hypot( double( m.spanCm ), double( m.depthCm ) );
@@ -229,9 +236,13 @@ public:
 					opening::measure( m, r.axis, opening::Pane::cell( { local.x, local.y }, .5 * pitch ), {} );
 				if ( !face.areaM2 )
 					continue;
-				if ( r.count == r.cells.size() )
+				if ( r.count >= maxFaces )
 					throw std::length_error( "Grate exceeds hydraulic chart" );
-				r.cells[r.count++] = { i, float( pitch ), local, face };
+				auto offset = [&]( int value ) {
+					return unsigned( ( value % int( divisions ) + int( divisions ) ) % int( divisions ) );
+				};
+				r.cells.push_back( { i, float( pitch ), local, face, offset( x ) + divisions * offset( y ) } );
+				++r.count;
 			}
 		if ( r.count )
 			meshes.emplace_back( shape.base, r );
@@ -496,11 +507,16 @@ public:
 			auto& r = meshes[k].state;
 			if ( !( open[k].clearM2 > 0. ) )
 				continue;
-			std::array<double, 16> wanted{};
+			std::array<double, maxFaces> wanted;
 			double sum = 0.;
 			for ( unsigned j = 0; j < r.count; ++j ) {
 				const auto& p = r.cells[j];
-				const double f = openSky( p.cell, r.sillM ) * p.face.clearM2 / cellM2;
+				double exposed;
+				if constexpr ( requires { openSky( p.cell, r.sillM, p.region ); } )
+					exposed = openSky( p.cell, r.sillM, p.region );
+				else
+					exposed = openSky( p.cell, r.sillM );
+				const double f = exposed * p.face.clearM2 / cellM2;
 				wanted[j] = f;
 				sum += f;
 			}
@@ -518,8 +534,14 @@ public:
 			const Volume paid{ accepted, { weight * q.massKg, weight * q.saltKg, weight * q.enthalpyJ } };
 			sink.receive( r.port, paid.signedM3, std::as_const( paid.charge ) );
 			for ( unsigned j = 0; j < r.count; ++j )
-				if ( wanted[j] > 0. )
-					debit( r.cells[j].cell, ( wanted[j] / sum ) * ( accepted / rain.signedM3 ) );
+				if ( wanted[j] > 0. ) {
+					const auto& patch = r.cells[j];
+					double part = ( wanted[j] / sum ) * ( accepted / rain.signedM3 );
+					if constexpr ( requires { debit( patch.cell, part, patch.region ); } )
+						debit( patch.cell, part, patch.region );
+					else
+						debit( patch.cell, part );
+				}
 			totals.toSumpM3 += paid.signedM3;
 			totals.throughM3 += paid.signedM3;
 			totals.toSump += paid.charge;
@@ -543,19 +565,41 @@ public:
 				throw std::domain_error( "Invalid chamber stage" );
 			if ( !start.offerM3 && !start.acceptM3 )
 				continue;
+			const auto gate = std::max( r.sillM, start.levelM );
+			const auto observe = [&]( const Patch& p ) {
+				if constexpr ( requires { read( p.cell, p.region, gate ); } )
+					return read( p.cell, p.region, gate );
+				else
+					return read( p.cell );
+			};
+			const auto exchange = [&]( const Patch& p, const Volume& q ) {
+				if constexpr ( requires { move( p.cell, q, p.region ); } )
+					return move( p.cell, q, p.region );
+				else
+					return move( p.cell, q );
+			};
 			const auto evaluate = [&]( const Patch& p ) {
-				const auto c = read( p.cell );
+				const auto c = observe( p );
+				const double local = std::min( area, .0001 * p.pitchCm * p.pitchCm );
 				const auto depth = c.depthM;
 				const double dz = c.bedM + depth - std::max( { r.sillM, c.bedM, start.levelM } );
+				// The weir perimeter is an inlet-scale constraint. A small
+				// fragment inside a slot has real throat area, but may own
+				// none of the outer perimeter. Apportion its capacity by
+				// clear area so dividing a level grate cannot change its flow
+				// or disable an interior opening. Retain the surveyed physical
+				// perimeter on the original patch for inspection and covers.
+				auto hydraulic = p.face;
+				hydraulic.clearEdgeM = open[k].clearEdgeM * ( hydraulic.clearM2 / open[k].clearM2 );
 				const double wanted =
-					transfer( p.face, c.bedM, depth, r.sillM, start.levelM, gravity, dt, weir, orifice );
+					transfer( hydraulic, c.bedM, depth, r.sillM, start.levelM, gravity, dt, weir, orifice );
 				if ( wanted > 0. )
-					return std::min( wanted, area * std::max( 0., dz ) );
-				return -std::min( { -wanted, c.remainingM3, area * std::max( 0., -dz ) } );
+					return std::min( { wanted, local * std::max( 0., dz ), c.availableM3 } );
+				return -std::min( { -wanted, c.remainingM3, local * std::max( 0., -dz ) } );
 			};
 			// Read every initial head before any write. Opposed crossings
 			// are separate conserved transfers, even if net volume is zero.
-			std::array<double, 16> proposed{};
+			std::array<double, maxFaces> proposed;
 			double down = 0., up = 0.;
 			for ( unsigned j = 0; j < r.count; ++j ) {
 				const double want = evaluate( r.cells[j] );
@@ -565,7 +609,7 @@ public:
 			const double fwd = down > 0. ? std::min( 1., start.acceptM3 / down ) : 0.;
 			const double rev = up > 0. ? std::min( 1., start.offerM3 / up ) : 0.;
 			Volume taken{}, given{};
-			std::array<Stream, 16> skin{};
+			std::array<Stream, maxFaces> skin{};
 			unsigned running = 0;
 			for ( unsigned j = 0; j < r.count; ++j ) {
 				const auto& p = r.cells[j];
@@ -573,8 +617,8 @@ public:
 					const auto issue = std::min( proposed[j] * fwd, start.acceptM3 - taken.signedM3 );
 					if ( !( issue > 0. ) )
 						continue;
-					const auto before = read( p.cell ).skin;
-					const auto accepted = move( p.cell, Volume{ issue, {} } );
+					const auto before = observe( p ).skin;
+					const auto accepted = exchange( p, Volume{ issue, {} } );
 					if ( !accepted.signedM3 )
 						continue;
 					taken.signedM3 += accepted.signedM3;
@@ -585,7 +629,7 @@ public:
 					if ( !( issue > 0. ) )
 						continue;
 					const auto accepted =
-						move( p.cell, Volume{ -issue, start.offer.portion( issue / start.offerM3 ) } );
+						exchange( p, Volume{ -issue, start.offer.portion( issue / start.offerM3 ) } );
 					given.signedM3 += accepted.signedM3;
 					given.charge += accepted.charge;
 				}
