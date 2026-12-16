@@ -78,3 +78,44 @@ A miss and three downward arrivals use identical cue, actor and commands. All fo
 At 110 the heavy case has 4.490 cm more hip descent than the miss. The additional delay reads the resulting movement rather than applying the arrival a second time. Tread observations are geometric. The chart covers all 306 samples per run. It does not claim a foot force, a wall contact or independent injury. The other seven runs cover a tap, hold, opposite approach, partial cue and entering, interrupting and leaving ordinary movement. None of these eight no-contact runs was credited with a strike.
 
 The revised elbow transport and wrist release passed all eleven cases in isolation. In the separate opposed street sequence, real first contacts remained at ticks 105, 228, 443 and 554. The loaded hand still changed direction too rapidly on the first follow-through. The companion arm also rose too abruptly on the final short approach. Further work is isolated from the comparison films above.
+
+## Independent arms
+
+The user asked for one side to lead according to the action. The earlier dual lift above is a rejected visual control. The independent poses and tests in this section are private until integration. The real-time performance of the earlier build is recorded separately in [Engine trials](../../EngineTrials.md). Its front and play cameras are different runs on the same build.
+
+### Observations and design
+
+The previous left-finger channel opened the free fingers as the overall grip rose. In the [front view](../../../Previews/Reviews/Combat/Diagnostics/Apex55A/front.mp4) that left the fingers hanging beside the rim and placed the two wrists above the face at once. The answer is a different body turn, shoulder path, forearm plane and finger closure for each role. The quieter hand travels relative to the moving ribs. The leading hand follows the fitted head. An existing pressure response, pain or loss of support can still disrupt either one.
+
+Additional reading informed separate tests for the start, hold and exit.
+
+* The [School of American Ballet](https://sab.org/scenes/suki-says-part-2-port-de-bras-forward-and-back/) describes a hand and wrist leading head and trunk through one specific front bend. [Larissa Ponomarenko in Pointe](https://pointemagazine.com/port-de-bras-ballet/) discusses how upper-body movement can instead propagate out from the back and how an unsupported elbow or wrist reads. I used different orders on entry and collection. These articles describe performance. They do not prescribe contact timing.
+* In [Neagle, chapter 5, figure 5.21](https://etheses.whiterose.ac.uk/id/eprint/1331/1/neagle.pdf#page=126), I could read the indexed six-stage description of a performed arm rise and two interpolation comparisons. The two performers start opening their arms differently in rows two and three. The source PDF images were unavailable. [Animation Mentor](https://www.animationmentor.com/blog/tutorial-animate-overlap-and-follow-through/) gives a useful distinction between overlapping travel and the action left after another part stops. I checked the direction of the hold and its release separately.
+* [Riot's clarity article](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) motivated a check at play scale for one dominant shape and an unambiguous facing direction. A readable front view alone misses the back-camera overlap. These new written sources are separate from video coverage.
+
+### Continuous controls
+
+On 16 December at 03:36 UTC I rechecked the following seven previously logged local clips from the first through the last available presentation time at normal read rate. The [source catalogue](Recovery.md) records their original limits. These controls add no new source duration. The original player still reported a closed connection. The still supplied by the user remains the sole evidence for the specific pose near 2:19.
+
+| Local interval in seconds | Decoded frames / ordered reduced observations | What was visible |
+|---|---|---|
+| [Syndicate](https://www.youtube.com/watch?v=AipoSjA0HwM) 0–7.017 | 421 / 71 | From the arch, arms and head rise through the new level ahead of the trunk. The tails separate as the last foot passes over and the character steps uphill. The sill hides part of the support. |
+| [Shadows](https://www.youtube.com/watch?v=xsEZiv8DMfo) 0–8.967 | 270 / 90 | An edit from dark roof to daylight precedes the reach. Head and shoulders crest, then hips, with the arms separating on the far side. The high view loses the shoes. The night image at the end is another cut. |
+| [Gait variants](https://www.youtube.com/watch?v=Xbtbt5t_NUU) 0–11.967 | 360 / 120 | The arms keep different amounts of swing across the stops and restarts. Separate lineups fade through black. |
+| [Crouch variants](https://www.youtube.com/watch?v=72i8u83MAmA) 0–12.033 | 361 / 121 | The elbows sit at different heights as the low bodies alternate support. Fades and overlapping figures preclude identifying contact from several passes. |
+| [Hip motion](https://www.youtube.com/watch?v=wTZbx6bJP18) 0–12.040 | 301 / 101 | The frontal lineup shows different wrist travel against moving shoulders. The camera changes to a separate side demonstration with a figure cut at the edge. |
+| [Studio dance](https://www.youtube.com/watch?v=4Bk0aj3ecdY) 0–11.995 | 720 / 120 | A wide lateral transfer carries the trunk into a low fold. One arm continues the arc as the head lowers. Distant view against windows, no finger detail. |
+| [Révérence](https://www.youtube.com/watch?v=o1eV2Mgc_BI) 0–11.96 | 300 / 100 | Title and fade first. The free leg extends, the hands gather at different times, then the head inclines and knees yield. One arm is still open as the other starts across. |
+
+The maximum gap between inspected views in this control group was 0.16 s. These are visual comparisons. They supply no activation delay, contact strength, mass or control schedule.
+
+### First private evaluation
+
+Maya 2027 reopened [NellReady](../../../Art/Maya/NellReady.ma) twice. Both exports gave the same 17 channels at 121 sample stations. A missing shoulder turn failed. Largest midpoint discrepancies from the Maya evaluation were 0.03413° and 0.01716 cm. The private native path uses the original [authoring source](../../../Art/Maya/ready_arms.py), [compiled resource](../../Resources/NellReady.json) and current fitted skeleton. Nominal clip time is a parameter of the pose, independent of the 120 Hz encounter clock.
+
+* The first change put the supporting arm in the path of the first crossing in the 720-tick opposed run. The actual event changed from a left receipt at 105 to an open contact on the other side at 101. A second trial moved it to 104 but still produced three of four receipts. No test was awarded a fourth receipt. An inactive hand must retain its assignment while the geometric target changes.
+* In the descending contact comparison, the initial arm and rib change also removed the heavy break at unchanged input. The earlier preparatory turn was being followed by a second one. Giving an already prepared body its own turn restored the different responses. At step 96 the new downward impulse components measured −8.8043, −38.8660 and −91.9769 N s in the light, middle and heavy cases. Only the last broke the stance. No direct health was lost. Recovery steps began at 141, 158 and 186. The largest additional hip drop relative to the matched miss before the first recovery was 4.489 cm.
+* In the 306-tick fitted holds, each side had 104 samples meeting its own upper silhouette while both soles were down. The lowest left fitting cleared the fitted scalp by at least 5.71 cm in those samples. The right attachment began at least 4.049 cm above the fitted brow in its respective hold. The paired arm stayed lower. These measurements exclude hair. A tap yielded 15 and 5 such samples respectively. All 16 independent hold, tap, travel and arrival controls passed in this particular run. The moving four-contact sequence remained open separately.
+* At tick 571 of the 840-tick tape, the right wrist changed from 0.8 cm to 4.6 cm of travel in one step. The previous hold had almost decayed to zero. Its remaining contribution still altered the new hand's normalized timing. The next test measures both transitions through its disappearance, leaving the full motion visible.
+
+Separating whole-arm assignment from free wrist travel restored the four opposed contacts at 105, 228, 443 and 554 in the following 720-step trial. All 16 controls repeated. The first arrival was on the left. The following two were on the right, then the last was on the left. No change was made to permissions or contact windows. The largest wrist step across the opposed trial was 5.066 cm and the largest change of arm orientation was 13.334°. These require visual review.
