@@ -47,7 +47,9 @@ inline float2 surfaceWeather(constant View& v,float4 weather,texture2d<half> cov
     if(water.valid){
         const float u2=dot(water.velocityMps,water.velocityMps);
         const float depth=pond::opticalDepthCm(water.depthCm,water.retainedMm,water.exposedMm);
-        const auto top=pond::resolve(depth,water.retainedMm,water.wetness,u2,
+        const auto top=water.grainMm>=0.f
+            ?pond::measured(water.depthCm,water.retainedMm,water.wetness,u2,water.exposedFraction,water.exposedMm,water.grainMm)
+            :pond::resolve(depth,water.retainedMm,water.wetness,u2,
                                      bed.localPocketCm,bed.porosity,pitch);
         // A diffuse return inside the liquid escapes through a cone of
         // projected solid angle pi/ior^2. Sum repeated diffuse returns
@@ -62,7 +64,12 @@ inline float2 surfaceWeather(constant View& v,float4 weather,texture2d<half> cov
         // levels the normal. A moving film partly follows the bed slope.
         float grain=mix(rough,min(rough,.325f),top.pore*(1.f-.44f*bed.porosity));
         const float moving=u2/(u2+.0064f);
-        const float3 interfaceN=normalize(float3(-bed.grade*moving,1.f));
+        // Measured triangles already carry the grade. Only motion along
+        // that grade tilts the interface away from a level free surface.
+        const float2 slope=water.grainMm>=0.f
+            ?water.velocityMps*(dot(water.velocityMps,geom.xy)/(max(.001f,geom.z)*(u2+.0064f)))
+            :-bed.grade*moving;
+        const float3 interfaceN=normalize(float3(slope,1.f));
         n=normalize(mix(n,interfaceN,top.level));
         const float gloss=top.gloss;
         rough=mix(grain,min(grain,gloss),top.level);

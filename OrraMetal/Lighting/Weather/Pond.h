@@ -61,6 +61,22 @@ inline float shoreline( float threshold, float rank, float span ) {
 inline float opticalDepthCm( float depthCm, float retainedMm, float exposedMm ) {
 	return depthCm + .1f * max( 0.f, min( retainedMm, exposedMm ) );
 }
+// A sampled free surface already includes the entire cut stone,
+// joints and grade. Only unresolved grain converts a thin free layer
+// into a conforming normal. Both retained bands are accounted for in
+// the physical skin. None of them raises the free-surface elevation.
+inline Finish measured( float depthCm, float retainedMm, float saturation, float speed2, float coveredCoat,
+						float visibleMm, float grainMm ) {
+	const float depthMm = max( 0.f, 10.f * depthCm );
+	const float coat = visibleMm > 0.f && retainedMm > 0.f ? unit( coveredCoat ) : 0.f;
+	if ( !( depthMm > 0.f || retainedMm > 0.f ) )
+		return {};
+	const float grain = max( 0.f, grainMm );
+	const float a = depthMm * depthMm;
+	const float level = a > 0.f ? a / ( a + grain * grain ) : 0.f;
+	const float v = unit( max( 0.f, speed2 ) / .64f );
+	return { unit( saturation ), a > 0.f ? 1.f : coat, level, sqrt( .005625f + .0324f * v ) };
+}
 inline Finish resolve( float depthCm, float retainedMm, float saturation, float speed2, float depressionCm,
 					   float porosity, float pitchCm ) {
 	if ( depthCm <= 0.f && retainedMm <= 0.f )
