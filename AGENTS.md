@@ -6,6 +6,8 @@ Read this file, [Nell-Movement.md](Nell-Movement.md) and the relevant [anatomy s
 
 Before implementing any mechanic, animation, rendering effect or asset fix, trace it from its source to the visible result. Ask whether an existing system should control it, and whether a shared system could describe it better. Improve that system or build it when the behavior is reusable. Check earlier fixes for the same issue.
 
+Use the newest shared engine functionality for every capability it covers. Wire it into the playable and recorded paths and verify a changed input reaches the result. Where an upgrade needs a missing feature, extend it with its owner. Keep existing asset detail, physical units, contact authority and playback fidelity. Retire superseded implementations once their replacements are verified.
+
 Keep common behavior, units, state and timing with the system that owns them. Give characters, enemies, materials and environments their own authored data, constraints and specialized solvers where their anatomy or construction calls for it. Explain what genuinely belongs to a single asset. Avoid special cases keyed to a name, camera, shot, frame or test.
 
 Verify the original failure and exercise the shared behavior on a different asset, configuration or scene. Include a case that should stay unchanged. Check the actual live and recorded paths and report what remains unverified.
