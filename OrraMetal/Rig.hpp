@@ -1,6 +1,7 @@
 #pragma once
 #include "Scene.hpp"
 #include "Physics/Touchdown.hpp"
+#include "Physics/TravelTrace.hpp"
 #include "CombatSample.hpp"
 #include "PlayerIntent.hpp"
 #include "MotionEvents.hpp"
@@ -42,6 +43,7 @@ public:
 	float clothGrip( float drop, bool lining ) const;
 	double supportedMassKg() const;
 	const physics::Touchdown& touchdown() const;
+	const physics::travel::Stops& wallStops() const;
 	float verticalCmps() const;
 	const impact::Events& injuryEvents() const;
 	combat::GuardImpact guardImpact() const;

@@ -10,6 +10,7 @@
 #include "ArmReach.hpp"
 #include "ArmArrival.hpp"
 #include "Physics/FlightCourse.hpp"
+#include "Physics/TravelCapture.hpp"
 #include "Physics/Air.hpp"
 #include "Physics/ClothContact.hpp"
 #include "Physics/HangingCarrier.hpp"
@@ -787,6 +788,7 @@ struct Rig::Impl : FOrraSim {
 	Leap jump;
 	physics::Lift lift;
 	physics::Touchdown touchdown;
+	physics::travel::Stops wallStops;
 	uint64_t landings = 0;
 	int burstTicks = 0;
 	FVector burstDirection{};
@@ -997,6 +999,10 @@ struct Rig::Impl : FOrraSim {
 		const bool cut = simd_distance( old, lastPosition ) > 1;
 		const bool offFloor = rig.airborne();
 		touchdown = {};
+		if ( wallStops.interval == UINT64_MAX )
+			throw std::overflow_error( "Travel sequence" );
+		wallStops.count = 0;
+		++wallStops.interval;
 		if ( cut )
 			lift = {};
 		signals.begin( intent, cut );
@@ -1451,7 +1457,16 @@ struct Rig::Impl : FOrraSim {
 				base.z = jump.floor;
 			else if ( lifted )
 				base.z = lift.floorCm;
-			V3 next = traversal.collide( city, base, cast.collide( old, proposed, 28 ), 28 );
+			physics::travel::Trace observedTravel{};
+			observedTravel.old = old;
+			observedTravel.proposed = proposed;
+			observedTravel.afterCast = cast.collide( old, proposed, 28 );
+			observedTravel.dt = tick;
+			observedTravel.kg = supportedMassKg();
+			observedTravel.aloft = lifted || jump.airborne();
+			observedTravel.verticalCmps = lifted ? lift.speedCmps : jump.vertical;
+			V3 next = traversal.collideWithEvidence( city, base, observedTravel.afterCast, 28, observedTravel );
+			observedTravel.afterTravel = next;
 			physics::FlightInterval crossing;
 			if ( lifted )
 				crossing = lift.move( city, old, next, tick );
@@ -1469,8 +1484,12 @@ struct Rig::Impl : FOrraSim {
 					residue[i] = 0;
 					double& axis = i == 0 ? v.X : v.Y;
 					const double achieved = ( next[i] - old[i] ) / tick;
-					axis = std::clamp( achieved, std::min( 0., axis ), std::max( 0., axis ) );
+					const auto closed = std::clamp( achieved, std::min( 0., axis ), std::max( 0., axis ) );
+					observedTravel.record( i, next, crossing, v.X, v.Y, closed );
+					axis = closed;
 				}
+			observedTravel.settled.interval = wallStops.interval;
+			wallStops = observedTravel.settled;
 			if ( !lifted && jump.preparing() && ( pushed || simd_any( next.xy != proposed.xy ) ) ) {
 				// A collision spends momentum even if the obstruction clears on
 				// the very next tick. Keep only the surviving components.
@@ -2435,6 +2454,9 @@ bool Rig::longJump() const {
 }
 float Rig::burstReserve() const {
 	return state->Effort.Burst;
+}
+const physics::travel::Stops& Rig::wallStops() const {
+	return state->wallStops;
 }
 const physics::Touchdown& Rig::touchdown() const {
 	return state->touchdown;

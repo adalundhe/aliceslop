@@ -13,6 +13,7 @@
 #include <cmath>
 #include <memory>
 #include <utility>
+#include <type_traits>
 
 namespace orra {
 
@@ -256,10 +257,12 @@ public:
 	}
 	bool resident( size_t slot ) const { return slot < cache.size() && cache[slot].valid; }
 	std::span<const TravelSurface> supports() const { return sites; }
+	static constexpr float standingTravelCm = 165.f;
 	V3 collide( V3 from, V3 to, float radius ) const;
 	// Preserve the same radius, axis sweep and rules for a low posture.
 	// Height is the moving capsule, not the elevation of the camera.
 	V3 travel( V3 from, V3 to, float radius, float height ) const;
+	V3 measuredTravel( V3 from, V3 to, float radius, float height, auto& trace ) const;
 	bool room( V3 feet, float radius, float height ) const {
 		if ( !( radius > 0.f && height > 0.f && std::abs( feet.x ) <= width * .5f - radius &&
 				std::abs( feet.y ) <= depth * .5f - radius && std::isfinite( feet.z ) ) )
@@ -427,6 +430,9 @@ private:
 		std::vector<WaterEdge> waterEdges;
 		std::vector<Hinge> hinges;
 		uint32_t wallBegin = 0;
+		// Parallel to authored solids. Navigation-only scissors and
+		// guards are never admissible materials for an impact.
+		std::vector<uint32_t> wallSurface;
 		std::vector<Flight> flights;
 		std::vector<TravelSurface> sites;
 		std::vector<const Fixture*> fixtures;
@@ -455,6 +461,11 @@ private:
 };
 
 inline V3 City::travel( V3 from, V3 to, float radius, float height ) const {
+	std::nullptr_t off = nullptr;
+	return measuredTravel( from, to, radius, height, off );
+}
+inline V3 City::measuredTravel( V3 from, V3 to, float radius, float height, auto& trace ) const {
+	constexpr bool observed = !std::is_same_v<std::nullptr_t, std::remove_cvref_t<decltype( trace )>>;
 	constexpr float xLimit = width * .5f, yLimit = depth * .5f, rise = 16;
 	// Sweep each axis separately for sliding. The other axis uses the
 	// capsule's round profile so a doorway has no invisible square shoulders.
@@ -465,6 +476,9 @@ inline V3 City::travel( V3 from, V3 to, float radius, float height ) const {
 		b = std::clamp( b, -limit, limit );
 		if ( a == b )
 			continue;
+		const Solid* physical = nullptr;
+		bool multiple = false;
+		const float intended = b;
 		for ( const auto& wall : walls ) {
 			if ( from.z + height <= wall.low.z || from.z + rise >= wall.high.z )
 				continue;
@@ -473,10 +487,19 @@ inline V3 City::travel( V3 from, V3 to, float radius, float height ) const {
 				continue;
 			float reach = gap <= 0 ? radius : std::sqrt( radius * radius - gap * gap );
 			float lo = wall.low[axis] - reach, hi = wall.high[axis] + reach;
+			const float old = b;
 			if ( b > a && a <= lo + .001f )
 				b = std::min( b, lo );
 			if ( b < a && a >= hi - .001f )
 				b = std::max( b, hi );
+			if constexpr ( observed ) {
+				if ( b != old ) {
+					physical = gap < 0.f ? &wall : nullptr;
+					multiple = false;
+				} else if ( physical && ( intended > a ? lo : hi ) == b ) {
+					multiple = true;
+				}
+			}
 		}
 		// Ordinary walking stops at an open high edge. Deliberate
 		// lowering uses the active lip and takes over both axes.
@@ -497,6 +520,26 @@ inline V3 City::travel( V3 from, V3 to, float radius, float height ) const {
 			};
 			if ( std::any_of( sites.begin(), sites.end(), leaves ) )
 				continue;
+		}
+		if constexpr ( observed ) {
+			if ( physical && !multiple && intended == to[axis] &&
+				 ( intended > a ? ( a <= b && b < intended ) : ( a >= b && b > intended ) ) ) {
+				const auto address = size_t( physical - walls.data() );
+				for ( const Parcel& p : active ) {
+					const auto& rec = cache.at( p.slot );
+					if ( address < rec.wallBegin || address - rec.wallBegin >= rec.walls.size() )
+						continue;
+					const uint32_t raw = rec.wallSurface.at( address - rec.wallBegin );
+					if ( raw != UINT32_MAX && raw < rec.bounds.size() &&
+						 rec.bounds[raw].matter != Matter::Water ) {
+						V3 normal{};
+						normal[axis] = intended > a ? -1.f : 1.f;
+						trace.hit( axis, p, raw, rec.bounds[raw].matter, physical->low, physical->high.xyz,
+								   normal, radius, height );
+					}
+					break;
+				}
+			}
 		}
 		result[axis] = b;
 	}

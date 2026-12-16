@@ -172,6 +172,9 @@ struct Traversal {
 
 	void reset() { *this = {}; }
 	static float height( float low ) { return 169.f - 31.f * low * low; }
+	V3 collideWithEvidence( const auto& city, V3 from, V3 to, float radius, auto& trace ) const {
+		return city.measuredTravel( from, to, radius, low > 0 ? height( low ) : city.standingTravelCm, trace );
+	}
 	V3 collide( const auto& city, V3 from, V3 to, float radius ) const {
 		return low > 0 ? city.travel( from, to, radius, height( low ) ) : city.collide( from, to, radius );
 	}

@@ -370,12 +370,14 @@ struct Mason {
 		guard( c, size );
 	}
 	void wall( V3 c, V3 size, float lampZ = 0.f ) {
+		record.wallSurface.push_back( UINT32_MAX );
 		record.walls.push_back(
 			{ origin + c - size * .5f, simd_make_float4( origin + c + size * .5f, lampZ ) } );
 	}
 	void solid( V3 c, V3 size, float lampZ = 0.f, int mat = Stone ) {
 		boundary( c, size, mat, lampZ );
 		wall( c, size, lampZ );
+		record.wallSurface.back() = uint32_t( record.bounds.size() - 1 );
 	}
 	// A tapered post or open rail can have a wider collision envelope
 	// than its visible surface. Bind the triangles of that construction.
@@ -2130,6 +2132,7 @@ void City::build( Parcel& p, Mesh& scratch ) {
 	const Kit& kit = districtKit();
 	auto& entry = cache[p.slot];
 	entry.walls.clear();
+	entry.wallSurface.clear();
 	entry.exclusions.clear();
 	entry.guards.clear();
 	entry.roofs.clear();
@@ -2865,6 +2868,6 @@ bool City::canStand( V3 feet ) const {
 }
 
 V3 City::collide( V3 from, V3 to, float radius ) const {
-	return travel( from, to, radius, 165.f );
+	return travel( from, to, radius, standingTravelCm );
 }
 } // namespace orra
