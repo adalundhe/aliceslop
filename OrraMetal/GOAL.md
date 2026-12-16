@@ -391,3 +391,9 @@ See [the new profile runs](../Nell-Movement.md#15-december--shoulder-pivot-in-th
 ## Canal and high relief, December 15
 
 [The integrated water trial](Harbour.md#pressure-at-the-bank-and-movement-in-the-canal) joins the registered grate, high collector, relief and moving cast iron to the low sewer and the canal. The source scene and the negative Maya checks live in [Relief](../Art/Foundry/Relief/verify.sh). At 4K on 350999cf9c42 the walk exported at 38.438/50.818 ms median and p95. The exposed live towpath presented 147 of 150 submissions, at 41.667/50 ms. Neither meets the target. The controlled high-level transfer opens the actual plate. Its adjacent water stays too quiet and the darker return lacks structure. The test service and camera route are excluded from the playable game.
+
+## Nell’s skin and moving crouch, 16 December
+
+The [character light study](Studies/CharacterLight/Process.md) records the dry update at `6d7a601`, matched rain and dry controls, a five-second 4K portrait, full-size lip comparisons and the unresolved dark mouth corners and weak moving drops. In take C the 300 exported whole-frame GPU samples measured 62.95 ms median and 72.94 ms at the 95th percentile, with 2,879.5 MiB observed Metal allocation. A 60 Hz file alone does not establish playable performance. The controller and material trials remain separate.
+
+The [arm comparison](Studies/SlowCrouch/Arms/Pace/README.md) covers both sides of the faster transition while retaining the selected trunk and lower-body movement. The compact left elbow and longer opposite reach now separate in profile. Braking, reverse travel, dress spread and mobile links still require final fitted checks. [Nell’s movement record](../Nell-Movement.md#16-december--elbows-through-the-change-of-pace) describes contact classes and the two full-length reference viewings.

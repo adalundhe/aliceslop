@@ -1,5 +1,7 @@
 # Nell in rain
 
+[Save the six matched lip pairs](https://github.com/adalundhe/aliceslop/raw/refs/heads/main/OrraMetal/Studies/CharacterLight/Rain/Lip-Frames.html) for a frame-by-frame comparison of C and D. D is the softer reflection study. The full film below shows C.
+
 [Play or save the five-second portrait](https://github.com/adalundhe/aliceslop/raw/refs/heads/main/OrraMetal/Studies/CharacterLight/Rain/Portrait.mp4). It shows C as the rain builds. Watch the lower lip as the head starts to turn and the two upper peaks as she blinks at about 3.7 seconds.
 
 [Download the offline viewer](https://github.com/adalundhe/aliceslop/raw/refs/heads/main/OrraMetal/Studies/CharacterLight/Rain/Nell-Rain.html) and open it locally. Select **Face**, **Lips** or **Temple**. Press **B** for the previous sheen and **C** for the revision. The slider compares two versions in place. A shows the earlier rain response before the additional water layer.

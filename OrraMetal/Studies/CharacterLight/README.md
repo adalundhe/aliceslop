@@ -1,5 +1,7 @@
 # Nell in profile
 
+For the lighting and motion checks, see [the research and results](Process.md) and [Nell in rain](Rain/README.md).
+
 [Download the offline viewer](https://github.com/adalundhe/aliceslop/raw/refs/heads/main/OrraMetal/Studies/CharacterLight/Nell-Skin.html). Save the HTML and open it in a browser. All nine pictures are inside. Choose a view, press A, B or C, or drag the divider. “Native pixels” shows the original crop at its exported dimensions.
 
 ![A and C in the same dry scene](Context.png)
