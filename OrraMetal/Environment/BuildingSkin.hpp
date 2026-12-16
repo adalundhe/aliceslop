@@ -1,6 +1,6 @@
 #pragma once
 #include "Laid.h"
-#include "../Resources/Generated/Fabric.hpp"
+#include "Resources/Generated/Fabric.hpp"
 #include <cstdint>
 namespace orra::fabrication {
 // This immutable sample describes the material in place. All changing

@@ -1,6 +1,6 @@
 #pragma once
 #ifndef __METAL_VERSION__
-#include "../StreetBed.h"
+#include "StreetBed.h"
 #include "Fabrication.h"
 #endif
 // Same registration for the cut stone, the rain receiver and the foot.
