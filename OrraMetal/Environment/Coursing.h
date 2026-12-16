@@ -201,6 +201,35 @@ struct Stone {
 inline Margin margin( Stone s ) {
 	return s.boundary;
 }
+// A row can meet two open cracks. Offset is signed distance to the
+// centre at this transverse coordinate along the local course axis.
+// The outer cut is softened, leaving a core of constant strength.
+struct Fissure {
+	float offsetCm, coreCm, lipCm, amount;
+};
+struct Opening {
+	Fissure root, branch;
+};
+inline Opening opening( unsigned kind, unsigned key, float spanCm, float dx, float dy ) {
+	if ( kind == Setts ) {
+		const float q = dx - fissure( key, spanCm, dy );
+		const float gap = .19f + 1.26f * unit( key, 21 );
+		const float spurGap = spur( key, dy );
+		const float weaker = forkStrength( key ) * ease( .0f, 1.02f, spurGap );
+		return { { q, .11f, gap + .49f, fractureAmount( key ) },
+				 { q - spurGap, .08f, gap * .68f + .45f, weaker } };
+	}
+	const float lossWidth = .13f + .64f * unit( key, 21 );
+	const float split = dx + ( .48f + unit( key, 10 ) * .78f ) * dy + ( unit( key, 7 ) - .5f ) * spanCm * .46f -
+						.64f * abs( dy + 2.3f ) + .46f * abs( dy - 3.7f );
+	return { { split, .09f, lossWidth + .57f, ease( .775f, .99f, unit( key, 67 ) ) }, {} };
+}
+inline float strength( Fissure s ) {
+	if ( !( s.amount > 0.f ) )
+		return 0.f;
+	return s.amount * ( 1.f - ease( s.coreCm, s.lipCm, abs( s.offsetCm ) ) );
+}
+
 inline Stone at( V2 p ) {
 	// IEEE subnormals next to zero round to zero on hardware with
 	// flush-to-zero. Canonicalize just that unrepresentable interval.
@@ -323,22 +352,8 @@ inline Stone at( V2 p ) {
 		trim.distanceCm = d - witness;
 		trim.fill = joint;
 	}
-	const float lossWidth = .13f + .64f * unit( key, 21 );
-	float fracture;
-	if ( kind == Setts ) {
-		const float q = dx - fissure( key, r - l, dy );
-		const float gap = .19f + 1.26f * unit( key, 21 );
-		const float spurGap = spur( key, dy );
-		const float weaker = forkStrength( key ) * ease( .0f, 1.02f, spurGap ) *
-							 ( 1.f - ease( .08f, gap * .68f + .45f, abs( q - spurGap ) ) );
-		const float root = fractureAmount( key ) * ( 1.f - ease( .11f, gap + .49f, abs( q ) ) );
-		fracture = max( root, weaker );
-	} else {
-		const float split =
-			abs( dx + ( .48f + unit( key, 10 ) * .78f ) * dy + ( unit( key, 7 ) - .5f ) * ( r - l ) * .46f -
-				 .64f * abs( dy + 2.3f ) + .46f * abs( dy - 3.7f ) );
-		fracture = ease( .775f, .99f, unit( key, 67 ) ) * ( 1.f - ease( .09f, lossWidth + .57f, split ) );
-	}
+	const auto cutProfile = opening( kind, key, r - l, dx, dy );
+	const float fracture = max( strength( cutProfile.root ), strength( cutProfile.branch ) );
 	const float tiltX = ( unit( key, 6 ) - .5f ) * ( kind == Flags ? 1.42f : .93f );
 	const float tiltY = ( unit( key, 5 ) - .5f ) * ( kind == Flags ? 1.32f : .69f );
 	const float rise = ( unit( key, 45 ) - .5f ) * .84f + .94f * ease( .86f, .999f, unit( key, 14 ) );

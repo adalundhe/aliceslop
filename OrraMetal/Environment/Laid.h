@@ -110,8 +110,225 @@ inline bool missing( street::course::Stone s ) {
 	const unsigned span = 1u + ( ( group >> 17u ) % 3u );
 	return ( row & 3u ) == ( group >> 30u ) && ( col & 7u ) - first < span;
 }
-inline Lot lot( V2 worldCm, street::course::Stone s ) {
+// Neighbouring units arrive in consignments. Interpolate an integer
+// field in laid courses, not floating point fragment space. The low
+// address bits are rings, so the unsigned arithmetic crosses zero.
+// Half-cell samples avoid assigning a seam to a whole row. Limit the
+// exponents to [1,6]. The largest weighted sum fits in 30 bits.
+inline unsigned supply( Address a, unsigned along, unsigned across, unsigned salt ) {
+	const unsigned u = a.first & 0x0fffffffu, v = a.second & 0x0fffffffu;
+	const unsigned nx = 1u << along, ny = 1u << across;
+	const unsigned x = u >> along, y = v >> across;
+	const unsigned xx = ( x + 1u ) & ( 0x0fffffffu >> along );
+	const unsigned yy = ( y + 1u ) & ( 0x0fffffffu >> across );
+	const unsigned fx = 2u * ( u & ( nx - 1u ) ) + 1u;
+	const unsigned fy = 2u * ( v & ( ny - 1u ) ) + 1u;
+	const unsigned phase = ( a.first >> 28 ) ^ salt;
+	const unsigned k0 = permute( y ^ phase ), k1 = permute( yy ^ phase );
+	const unsigned lo = ( 2u * nx - fx ) * ( permute( k0 ^ x ) >> 16u ) + fx * ( permute( k0 ^ xx ) >> 16u );
+	const unsigned hi = ( 2u * nx - fx ) * ( permute( k1 ^ x ) >> 16u ) + fx * ( permute( k1 ^ xx ) >> 16u );
+	return ( ( 2u * ny - fy ) * lo + fy * hi ) >> ( along + across + 2u );
+}
+// Fine material is an initial condition of this placement. Select it
+// once per layer address, independently of the point used to query it.
+// The mechanical state subsequently owns any addition or loss.
+inline unsigned streetSoil( street::course::Stone s, unsigned field, int trade, bool repaired, bool joint,
+							bool absent ) {
+	const unsigned h = permute( s.grain ^ 0x604231aeu ) >> 16;
+	const unsigned weather = supply( s.address, 2, 4, 0xd1b0b3a5u );
+	const unsigned local = ( 5u * field + 2u * weather + h ) >> 3;
+	if ( absent )
+		return local < 27400u ? Clay : local < 36100u ? Grit : ( trade == 1 ? Silt : Ash );
+	// Rubble in the filled joints comes from the bedding or the yard.
+	// Keep one constituent on both sides of a particular cut.
+	if ( joint ) {
+		if ( trade == 1 && local < 34700u )
+			return Silt;
+		if ( repaired && local > 39670u )
+			return BrickDust;
+		if ( trade == 4 && weather > 40769u )
+			return Stable;
+		if ( trade == 2 && weather < 23687u )
+			return Wort;
+		if ( local < 19661u )
+			return Grit;
+		if ( local < 38666u )
+			return Clay;
+		if ( weather > 44214u )
+			return Ash;
+		if ( h < 18612u )
+			return Dust;
+		return Grit;
+	}
+	if ( repaired && h < 24400u && local > 29960u )
+		return BrickDust;
+	if ( trade == 1 && local < 25200u )
+		return Silt;
+	if ( trade == 2 && local > 46400u )
+		return Wort;
+	if ( trade == 4 && local > 40100u )
+		return Stable;
+	if ( local < 17300u )
+		return Grit;
+	if ( local < 26500u )
+		return Clay;
+	if ( local < 31400u )
+		return h < 12021u ? Grit : Dust;
+	if ( local < 39900u )
+		return h < 17761u ? Ash : Dust;
+	if ( local < 47300u )
+		return Stable;
+	return Clay;
+}
+
+// Fallout and sweeping use the common street frame. Samples on a
+// paving seam have exactly the same background supply. This field is
+// recorded at installation, before the simulation transfers anything.
+// Every period is a power of two centimetres. Signed stations cross
+// a parcel edge without a discontinuity or a different random stream.
+inline float silt( V2 cm, float invPeriod, unsigned salt ) {
+	V2 q = cm * invPeriod;
+	const int x = int( floor( q.x ) ), y = int( floor( q.y ) );
+	const unsigned ix = unsigned( x ), iy = unsigned( y );
+	const auto a = permute( iy ^ salt ), b = permute( ( iy + 1u ) ^ salt );
+	const float dx = q.x - float( x ), dy = q.y - float( y );
+	const float u = dx * dx * ( 3.f - 2.f * dx ), v = dy * dy * ( 3.f - 2.f * dy );
+	const float unit = 1.f / 65536.f;
+	const float low =
+		( 1.f - u ) * float( permute( a ^ ix ) >> 16u ) + u * float( permute( a ^ ( ix + 1u ) ) >> 16u );
+	const float high =
+		( 1.f - u ) * float( permute( b ^ ix ) >> 16u ) + u * float( permute( b ^ ( ix + 1u ) ) >> 16u );
+	return ( ( 1.f - v ) * low + v * high ) * unit;
+}
+struct Dressing {
+	float heightMm;
+	float smear;
+	float scavenged;
+};
+// The cross-pattern is carried by the same path as the groove. Wheel
+// crowns clear a narrow strip, while the raised shoulder catches the
+// debris and intermittent scuffs occur nearer the centre of the track.
+inline Dressing sediment( V2 cm, const street::course::Tracks path, float age, float trap, float bank,
+						  float wear, bool absent ) {
 	using street::course::ease;
+	const float wide = silt( cm, 1.f / 128.f, 0x0d5992b7u );
+	const float turn = silt( cm, 1.f / 32.f, 0x37db8dadu );
+	const float powder = silt( cm, 1.f / 8.f, 0x85a14e41u );
+	const float tip = silt( cm, 1.f / 2.f, 0xf4014425u );
+	const float track = path.lateralCm;
+	const float lateral = track + ( turn - .5f ) * 5.f + ( powder - .5f ) * 1.6f;
+	const float loaded = path.contact * ( .52f + .48f * age );
+	const float score = 1.f - ease( 1.1f, 3.9f, abs( lateral ) );
+	const float ground = ease( .36f, .74f, .51f * wide + .32f * turn + .17f * powder );
+	const float sweep = ease( .18f, .75f, .32f * wide + .28f * turn + .18f * powder + .22f * tip );
+	const float streak =
+		( .24f + .76f * sweep ) * ( .12f + .88f * ( 1.f - ease( .4f, 3.3f, abs( abs( lateral ) - 5.6f ) ) ) );
+	const float scour = clip( loaded * ( .52f + .40f * score + .24f * sweep ) );
+	const float margin = max( bank * .74f, path.shoulder * ( .46f + .54f * sweep ) );
+	const float fieldMm = ( .002f + ground * .169f + .072f * sweep * sweep ) * ( .25f + .75f * sweep ) *
+						  ( .73f + .43f * wear + .56f * margin );
+	const float drift = trap * ( .078f + .39f * sweep + .085f * wear + .16f * margin );
+	const float scatterMm = .132f * path.contact * streak * ( .16f + .84f * turn );
+	const float bottom = absent ? .24f + .63f * powder + .31f * tip : 0.f;
+	return { fieldMm * ( 1.f - scour ) + scatterMm + drift + bottom, streak, scour };
+}
+
+// The margin is signed from the physical arris, positive inside.
+// Mask continuous surfaces and fully absent stones before clipping.
+// The projected width of a shaded bevel does not widen this boundary.
+inline float beddingMarginCm( street::course::Stone s ) {
+	return street::course::margin( s ).distanceCm;
+}
+inline float openCut() {
+	return .53f;
+}
+inline bool bedding( street::course::Stone s ) {
+	return beddingMarginCm( s ) < 0.f || s.fracture > openCut();
+}
+struct Aperture {
+	bool valid;
+	float distanceCm;
+};
+// Survey only. Invert the very same easing as the contact query.
+// Return zero for a blind crack with no exposed underlying material.
+inline float exposedWidthCm( street::course::Fissure cut ) {
+	if ( !( cut.amount > openCut() ) )
+		return 0.f;
+	float inside = cut.coreCm, outside = cut.lipCm;
+	for ( int i = 0; i < 22; ++i ) {
+		cut.offsetCm = .5f * ( inside + outside );
+		if ( street::course::strength( cut ) > openCut() )
+			inside = cut.offsetCm;
+		else
+			outside = cut.offsetCm;
+	}
+	return outside;
+}
+// Signed transverse distance to the exposed union at the current Y.
+// Overlapping cuts have no interior lip. Availability and sign are
+// separate. Final ownership at a rounding tie stays with bedding().
+inline Aperture fracture( street::course::Stone s ) {
+	const auto pair = street::course::opening( s.kind, s.id, s.spanCm.x, s.offsetCm.x, s.offsetCm.y );
+	const float a = exposedWidthCm( pair.root ), b = exposedWidthCm( pair.branch );
+	const float u = pair.root.offsetCm, v = pair.branch.offsetCm;
+	if ( !( a > 0.f ) )
+		return { b > 0.f, b > 0.f ? abs( v ) - b : 0.f };
+	if ( !( b > 0.f ) )
+		return { true, abs( u ) - a };
+	if ( abs( u - v ) > a + b )
+		return { true, min( abs( u ) - a, abs( v ) - b ) };
+	const float left = min( u - a, v - b ), right = max( u + a, v + b );
+	return { true, max( left, -right ) };
+}
+
+struct Packing {
+	float looseMm;
+	float bedCm;
+};
+// Initial condition for a joint. Centimetres are a signed difference
+// from the dressed bedding plane, including the loose top. The layer's
+// millimetres occupy the upper part, never a second displacement. At
+// an address limit both adjacent halves return to the same seat.
+// A missing stone already has a recessed, slumped support with a toe.
+inline Packing packing( V2 cm, street::course::Stone s, street::course::Damage scar, bool absent,
+						float traffic ) {
+	using street::course::ease;
+	const auto side = street::course::margin( s );
+	const float crevice = max( side.fill, ease( .24f, .88f, s.fracture ) );
+	if ( !absent && !( crevice > 0.f ) )
+		return {};
+	const float longRun = silt( cm, 1.f / 16.f, 0x5f3a064du );
+	const float clump = silt( cm, 1.f / 2.f, 0x94d02368u );
+	const float fall = .16f + .56f * longRun + .28f * clump;
+	const float mound = ease( .12f, .93f, ( fall - .16f ) * 1.18f );
+	if ( absent ) {
+		const auto hollow = street::course::socket( s );
+		const float silt = .13f + .56f * hollow.bank + .71f * hollow.hollow;
+		return { silt * ( 1.f - .91f * hollow.chip ) * mound, 0.f };
+	}
+	const V2 span = .5f * s.spanCm;
+	const float outer = min( span.x - abs( s.offsetCm.x ), span.y - abs( s.offsetCm.y ) );
+	const float left = ease( .015f, .49f, outer );
+	const float width = ease( .21f, 1.68f, side.halfGapCm );
+	const float intact = crevice * ( 1.f - .86f * scar.rubble );
+	const float bias = .22f + .78f * width;
+	const float clean = traffic * ( .44f + .56f * ( 1.f - longRun ) );
+	const float pocket = intact * bias * ( 1.f - .64f * clean );
+	const float mm = pocket * ( .11f + 1.63f * mound + .38f * clump );
+	const float settled = .55f * ( longRun - .45f ) + .71f * ( clump - .46f ) - .21f * clean;
+	return { mm, left * ( intact * bias * settled + .1f * mm ) };
+}
+
+// Evaluate this once per laid stone. The height query also uses
+// this short path and never evaluates pigment, age or loose stock.
+struct Site {
+	V2 centre;
+	int trade;
+	unsigned block, repair;
+	float patch;
+	bool repaired;
+};
+inline Site placement( V2 worldCm, street::course::Stone s ) {
 	const V2 centre =
 		s.kind == street::course::Setts ? s.centreCm : worldCm - ( s.swap ? s.offsetCm.yx : s.offsetCm );
 	// The full width of the street shares a supply. Each forecourt can
@@ -121,15 +338,71 @@ inline Lot lot( V2 worldCm, street::course::Stone s ) {
 			  ay = street::course::courseIndex( location.y, 5000.f );
 	const int trade = district( ax, ay );
 	const unsigned block = ward( ax, ay );
-	const unsigned lot =
-		ward( street::course::courseIndex( centre.x, 317.f ), street::course::courseIndex( centre.y, 403.f ) );
+
 	const unsigned lot2 = ward( street::course::courseIndex( ( centre.x + 55.f ), 195.f ),
 								street::course::courseIndex( ( centre.y + 74.f ), 181.f ) );
 	const float patch = grain( lot2, 14 );
 	const bool repaired = patch > .855f;
+	return { centre, trade, block, lot2, patch, repaired };
+}
+inline bool continuous( Site site ) {
+	const auto stock = road( site.trade, site.block, .5f, site.repaired );
+	return stock == Asphalt || stock == Macadam;
+}
+inline Lot lot( V2 worldCm, street::course::Stone s ) {
+	using street::course::ease;
+	const auto site = placement( worldCm, s );
+	const V2 centre = site.centre;
+	const int trade = site.trade;
+	const unsigned block = site.block, lot2 = site.repair;
+	const float patch = site.patch;
+	const bool repaired = site.repaired;
+	const unsigned lot =
+		ward( street::course::courseIndex( centre.x, 317.f ), street::course::courseIndex( centre.y, 403.f ) );
 	const float age = clip( .47f * grain( lot, 22 ) + .38f * grain( block, 8 ) + .15f * grain( s.grain, 3 ) );
 	const float years = ( repaired ? .25f + 4.f * grain( lot2, 19 ) : 7.f + 63.f * age );
 	const float ware = grain( s.grain, 7 );
+	if ( s.kind == street::course::Setts ) {
+		// The assignment is coherent over both the supplier's parcel and
+		// the smaller footprint of a relaid service cutting. Replacement
+		// and weather do not share a seed. Keep the survey of flags, drains
+		// and kerbs separate from the carriageway.
+		const unsigned local = supply( s.address, 3, 4, 0xb989891eu );
+		const unsigned spoils = supply( s.address, 3, 3, 0x70681f43u );
+		const unsigned quarry = supply( s.address, 2, 2, 0x3409bbd7u );
+		const unsigned spare = permute( s.grain ^ 0xa7826c41u ) >> 16;
+		const auto campaign = road( trade, block, .5f, false );
+		const bool repair = campaign == Asphalt || campaign == Macadam
+								? repaired
+								: ( ( supply( s.address, 2, 5, 0xf5463eb5u ) * 7u + spare ) >> 3 ) > 49300u;
+		const unsigned face = spare < 4100u ? ( permute( s.id ^ 0x5617u ) >> 16 )
+											: ( ( local * 10u + quarry * 4u + spare * 2u ) >> 4u );
+		const float cut = clip( .50f + 1.27f * ( float( face ) * ( 1.f / 65536.f ) - .5f ) );
+		unsigned stock = road( trade, block, cut, repair );
+		const bool bound = stock == Asphalt || stock == Macadam;
+		const bool absent = !bound && missing( s );
+		const auto fracture = street::course::wear( s );
+		const bool joint = !bound && ( absent || bedding( s ) );
+		if ( joint )
+			stock = absent || patch > .32f ? Sand : Pointing;
+		const auto path = street::course::tracks( worldCm );
+		const float lane = abs( path.lateralCm );
+		const float rim = path.contact * ( 1.f - ease( 1.25f, 4.7f, lane ) );
+		const float wheel = path.contact * ( .65f + .35f * age );
+		const float scar = bound ? 0.f : max( s.fracture, max( s.broken, fracture.broken ) );
+		const float loss = absent ? 1.f : clip( .10f * ware + .25f * age + .3f * wheel + .63f * scar );
+		const float polish =
+			joint ? 0.f
+				  : clip( .06f + .14f * age + .58f * wheel + .26f * rim - .23f * scar + .16f * ( ware - .5f ) );
+		const float trap = bound ? 0.f : max( s.joint, max( fracture.fines, joint ? 1.f : 0.f ) );
+		const float bank = ease( 270.f, 377.f, s.edge );
+		const auto fall = sediment( worldCm, path, age, trap, bank, ware, absent );
+		const auto packed = bound ? Packing{} : packing( worldCm, s, fracture, absent, path.contact );
+		const float mm = fall.heightMm + packed.looseMm;
+		const unsigned debris = streetSoil( s, spoils, trade, repair, joint, absent );
+		const float placedYears = repair ? .25f + 4.f * grain( lot2, 19 ) : 7.f + 63.f * age;
+		return { stock, debris, placedYears, loss, mm, polish, repair ? 1.f : 0.f, s.grain };
+	}
 	const bool flag = s.kind == street::course::Flags, kerb = s.kind == street::course::Kerb;
 	const bool channel = s.kind == street::course::Channel;
 	const float cut = .81f * grain( s.grain, 9 ) + .19f * grain( lot, 11 );
@@ -141,10 +414,8 @@ inline Lot lot( V2 worldCm, street::course::Stone s ) {
 					 : channel ? ( cut < .72f ? Whin : Sett )
 							   : road( trade, block, cut, repaired );
 	const bool bound = stock == Asphalt || stock == Macadam;
-	const bool joint = !bound && ( s.distCm < ( .29f + .19f * grain( s.id, 8 ) ) || s.fracture > .53f );
-	if ( !bound && missing( s ) )
-		stock = Sand;
-	else if ( joint )
+	const bool joint = !bound && bedding( s );
+	if ( joint )
 		stock = channel || kerb || patch < .32f ? Pointing : Sand;
 	const float t = grain( s.grain, 31 );
 	const float track = abs( abs( s.edge - 160.f ) - 72.f );
@@ -178,13 +449,17 @@ inline float surface( V2 absoluteCm ) {
 	const float base = course::height( crown.heightCm, stone.liftCm );
 	if ( stone.kind != course::Setts )
 		return base;
-	const auto stock = fabrication::lot( absoluteCm, stone ).stock;
-	const bool bound = stock == fabrication::Asphalt || stock == fabrication::Macadam;
-	if ( bound )
+	const auto site = fabrication::placement( absoluteCm, stone );
+	if ( fabrication::continuous( site ) )
 		return course::continuous( crown.heightCm, absoluteCm );
-	const float block = fabrication::missing( stone ) ? course::bedLoss( stone ) : course::tipped( stone );
+	const bool absent = fabrication::missing( stone );
+	const float block = absent ? course::bedLoss( stone ) : course::tipped( stone );
+	const float fill = absent ? 0.f
+							  : fabrication::packing( absoluteCm, stone, course::wear( stone ), false,
+													  course::tracks( absoluteCm ).contact )
+									.bedCm;
 	// Leave both gutter profiles, drain mouths, kerbs and flags unchanged.
 	const float shoulder = 1.f - course::ease( 336.f, 383.f, stone.edge );
-	return course::displaced( base, shoulder * ( course::cambers( absoluteCm ) + block ) );
+	return course::displaced( base, shoulder * ( course::cambers( absoluteCm ) + block + fill ) );
 }
 } // namespace orra::street
