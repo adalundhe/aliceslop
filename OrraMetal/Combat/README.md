@@ -4,6 +4,8 @@
 
 ## Research index
 
+[Shoulder pivot, hand closure and follow-through](Research/Upper.md#left-hand-from-rest-to-full-closure--16-december) follows the measured hand and sleeve through both leads, the interrupted input and the return. The curve tests and the dressed motion check different things.
+
 [Complete approach and recovery studies](Research/MovementSequences.md) compare sustained reference playback with the full J, K and passive sequences. They include the [later J](../../Previews/Reviews/Combat/Diagnostics/Crest37A/applause-release.mp4), its real contact behind Nell at the original camera, the separate failed H withdrawal and the limits of screen-space station counts.
 [Reading the recovery](Research/Recovery.md) covers 137 complete local excerpts. The 59 additions and ten familiar controls are distinct from the first 68. It includes a matched test of a broken guard by a wall and in free space.
 
