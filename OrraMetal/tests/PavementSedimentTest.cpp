@@ -157,9 +157,12 @@ void steps() {
 					if ( u->lossKgM2 > 0 )
 						++removals;
 				}
-				require( b.inspect( i, { 0, 0, 0 }, p.receiver.support, p.receiver.baseMatter ).has_value(),
+				require( b.inspect( i, { 0, 0, 0 }, p.receiver, p.receiver.support, p.receiver.baseMatter,
+									water.densityKgM3 )
+							 .has_value(),
 						 "Missing paid surface" );
-				require( !b.inspect( i, { 0, 0, 0 }, 0, {} ).has_value(), "Fabricated surface" );
+				require( !b.inspect( i, { 0, 0, 0 }, p.receiver, 0, {}, water.densityKgM3 ).has_value(),
+						 "Fabricated surface" );
 			}
 			require( local <= budget * ( 1. + 1.e-6 ) + 1.e-14, "Multiple charges to a single site" );
 			spent += local;
