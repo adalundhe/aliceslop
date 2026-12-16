@@ -32,6 +32,7 @@
 #include "HairMotion.hpp"
 #include "StrandMotion.hpp"
 #include "TempleMotion.hpp"
+#include "SkinRun.hpp"
 #include "Pendants.hpp"
 #include "Jewellery.hpp"
 #include "DressMotion.hpp"
@@ -821,6 +822,7 @@ struct Rig::Impl : FOrraSim {
 		} );
 	}
 	TempleMotion templeMotion;
+	film::Runs rainTrace;
 	Pendants pendants;
 	Jewellery jewels;
 	bool strolling = true;
@@ -1764,6 +1766,11 @@ struct Rig::Impl : FOrraSim {
 		pendants.step( rig.bones[2], rig.position, rig.yaw, cut, rig.neckline, jewels.lace() );
 		templeMotion.step( rig.bones[2], rig.bones[1], rig.position, rig.yaw, pads.near, rig.neckline, cut,
 						   rig.temple, skin.local.windMps, skin.water, airKgM3 );
+		if ( rainTrace.needed( skin ) ) {
+			const auto finalFace = combat::ReceivingPose::capture( rig.bones, rig.hands, rig.face, rig.eyes,
+																   listening, rig.yokeWeight, rig.neckline );
+			rainTrace.step( skin, finalFace, tick );
+		}
 		signals.active( rig.actions() );
 		if ( offFloor != rig.airborne() )
 			signals.record( rig.airborne() ? player::Change::Takeoff : player::Change::Touchdown );
@@ -2321,6 +2328,9 @@ void Rig::Impl::project( Rig& rig, float time, gesture::Handoff* commit, bool cu
 const weather::Coating& Rig::surface() const {
 	return state->skin;
 }
+void Rig::surfaceTracks( FilmTracks& tracks ) const {
+	state->rainTrace.draw( tracks );
+}
 double Rig::supportedMassKg() const {
 	return state->supportedMassKg();
 }
@@ -2539,6 +2549,7 @@ void Rig::attachSurfaces( std::shared_ptr<const combat::ReceivingSkin> skin ) {
 		return;
 	if ( state.use_count() != 1 )
 		state = std::make_shared<Impl>( *state );
+	state->rainTrace.attach( skin );
 	state->surfaces = std::move( skin );
 }
 const std::shared_ptr<const combat::ReceivingSkin>& Rig::surfaces() const {
@@ -2806,6 +2817,7 @@ uint64_t Rig::digest() const {
 	s.hairMotion.visit( add );
 	hash ^= std::rotl( s.strands.digest(), 7 );
 	s.templeMotion.visit( add );
+	s.rainTrace.visit( add );
 	s.pendants.visit( add );
 	s.jewels.visit( add );
 	s.expression.visit( add );

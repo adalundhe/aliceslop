@@ -1442,6 +1442,233 @@ float2 workshopField(float2 xy){
     return mix(mix(workshopSeed(cell),workshopSeed(cell+float2(1,0)),f.x),
                mix(workshopSeed(cell+float2(0,1)),workshopSeed(cell+1.f),f.x),f.y)-.5f;
 }
+// Small adhered lenses on a moving, porous receiver. All lengths in
+// centimetres, normals in the posed world. Occupancy comes from the
+// simulation. This local appearance model does not advance the exposure.
+namespace mantle {
+struct Cap {
+    float3 slope;
+    float cover,edge,focus,change;
+};
+struct Film {
+    float3 n;
+    float area,rough,cap,rim,focus,change;
+};
+inline Cap bead(float3 q,float3 down,float pitch,float cell,float contact,float elongation) {
+    // Hash the undeformed material volume. Keep the entire support within
+    // the cell so no adjacent triangle needs the same tangent convention.
+    float3 chart=q/cell;
+    uint3 k=as_type<uint3>(int3(floor(chart)));
+    uint h=k.x*2246822519u+k.y*3266489917u+k.z*668265263u;
+    uint3 u=(h^(h>>16))*uint3(1597334677u,374761393u,277803737u);
+    float3 x=float3(u^(u>>13))*(1.f/4294967296.f);
+    float turn=fract(dot(x,float3(4.157f,19.631f,7.239f)));
+    float radius=(.105f+.125f*turn)*sqrt(saturate(contact));
+    // Limit the downhill stretch to the space left at this location.
+    float3 centre=.32f+.36f*x;
+    float3 v=fract(chart)-centre;
+    float square=max(1.e-6f,radius*radius);
+    float a=dot(v,down);
+    float reduction=1.f-1.f/(1.f+elongation);
+    float3 grad=v-reduction*a*down;
+    // The edge uphill recedes as the leading tip spreads. The first
+    // derivative is continuous through the equator. Bound the shift
+    // inside the seeded footprint even at full saturation.
+    float local=a/max(radius,.0001f);
+    float d=dot(v,grad)/square*(1.f+.19f*saturate(-local)*saturate(-local));
+    float size=max(.00001f,cell*radius);
+    float aa=clamp(pitch/size,.074f,1.5f);
+    float fade=1.f-smoothstep(.74f,2.13f,aa*1.43f);
+    float support=fade*(1.f-smoothstep(1.f-aa,1.f+aa,d));
+    // Shallow spherical segment. Its central slope vanishes, the
+    // highlight and the darker contact line occupy different locations.
+    float curb=smoothstep(.58f,1.08f,d);
+    float3 slope=grad*(.87f*support*radius/square)*rsqrt(max(.45f,1.f-.49f*d));
+    return {slope,support,support*curb,0.f,0.f};
+}
+// Relative area of an incident pencil of light through a thin cap.
+// This is an axial approximation. A stripe has one curved direction,
+// a bead has two. Both maps meet the clear surface with unit slope.
+// r_in = r * [1 + a*(1-r²)²], radii measured in contact radii.
+// Differentiation gives the radial and circumferential stretches below.
+// Each integral on the complete footprint is one, including the rim.
+inline float convergence(float core,float roundness,float footprint){
+    float slope=mix(.38f,1.14f,roundness);
+    float depth=1.f-rsqrt(1.f+slope*slope/.45f);
+    float bend=depth*(1.f-1.f/1.333f);
+    float a=(bend/(1.f-bend))*(1.f-smoothstep(.125f,.83f,footprint));
+    float radial=1.f+a*core*(5.f*core-4.f);
+    float hoop=1.f+a*core*core;
+    // On the shoulder of a bead use the same power in the radial
+    // measure and its Jacobian. This also preserves each blended cross-section.
+    float transverse=roundness==0.f?1.f:roundness==1.f?hoop:pow(hoop,roundness);
+    return radial*transverse-1.f;
+}
+// Resolve a sparse swept film in the object's material space. The leading
+// cap is rounder than the wet path it leaves. Coverage is a union: folded
+// or coincident portions cannot add more than one water interface.
+// A skin sample and the air interface above it can have different
+// correspondences. Compare the leading caps at this material site across
+// actual submissions. Preserve the accepted skin history on the quiet path.
+inline float4 front(float4 head,float3 q,float pitch){
+    if(head.w<=0.f)return 0.f;
+    float3 d=(q-head.xyz)/head.w;
+    float square=dot(d,d);
+    if(square>=4.f)return 0.f;
+    float aa=clamp(pitch/head.w,.032f,1.49f);
+    float fill=(1.f-smoothstep(.81f,1.45f,aa))*(1.f-smoothstep(.93f-aa,.99f+aa,square));
+    return float4(fill*d,fill);
+}
+// Saturated footprints can tie. Choose by distance and then local
+// direction so reordering an identical set cannot invalidate history.
+inline bool nearerFront(float4 a,float4 b) {
+    if(a.w!=b.w)return a.w>b.w;
+    if(a.w==0.f)return false;
+    float x=dot(a.xyz,a.xyz),y=dot(b.xyz,b.xyz);
+    if(x!=y)return x<y;
+    if(a.x!=b.x)return a.x<b.x;
+    return a.y!=b.y?a.y<b.y:a.z<b.z;
+}
+inline Cap stream(constant FilmTracks& tracks,float3 q,float pitch) {
+    Cap result={};
+    float2 tile=(q.yz-float2(-8.f,144.f))*.5f;
+    if(any(tile<0.f)||tile.x>=FilmColumns||tile.y>=FilmRows)return result;
+    uint mask=tracks.cells[uint(tile.y)*FilmColumns+uint(tile.x)];
+    float4 first=0.f,last=0.f,chosen=0.f;
+    while(mask){
+        uint slot=ctz(mask);
+        mask&=mask-1u;
+        constant FilmLine& line=tracks.lines[slot];
+        float4 previous=line.points[0];
+        // The packet is packed afresh, so slots do not identify heads.
+        // Both fields are unions. Compare the nearest visible cap, even
+        // when a different drop is first on the next submission.
+        float4 prior=front(tracks.prior[slot],q,pitch);
+        float4 now=front(previous,q,pitch);
+        if(nearerFront(prior,first))first=prior;
+        if(nearerFront(now,last))last=now;
+        for(uint k=0;k<FilmSamples;++k){
+            float4 point=line.points[k];
+            if(point.w<=0.f)break;
+            float3 end=point.xyz-previous.xyz;
+            float3 to=q-previous.xyz;
+            float t=saturate(dot(end,to)/max(1.e-8f,dot(end,end)));
+            float3 d=to-end*t;
+            float r=mix(previous.w,point.w,t);
+            previous=point;
+            float r2=r*r;
+            if(dot(d,d)>=4.f*r2)continue;
+            float aa=clamp(pitch/r,.032f,1.49f);
+            float u=dot(d,d)/max(r2,1.e-8f);
+            float bead=(k==0?1.f:k==1?1.f-t:0.f);
+            float support=(1.f-smoothstep(.81f,1.45f,aa))*(1.f-smoothstep(.93f-aa,.99f+aa,u));
+            float core=saturate(1.f-u);
+            float share=support*(.46f+.32f*bead+.22f*core);
+            if(share>result.cover||(share==result.cover&&share>0.f&&nearerFront(float4(d/r,bead),chosen))){
+                chosen=float4(d/r,bead);
+                result.slope=d*(share*(.38f+.76f*bead)/r)*rsqrt(max(.40f,1.f-.55f*u));
+                result.cover=share;
+                result.edge=share*smoothstep(.46f,.98f,u);
+                result.focus=convergence(core,bead,aa);
+            }
+        }
+    }
+    float4 difference=last-first;
+    result.change=max(abs(difference.w),length(difference.xyz));
+    return result;
+}
+inline Film resolve(float3 q,float3 p,float3 geometric,float3 n,float4 load,
+                    float retention,float uptake,float sealed,float smoothness,float scale,
+                    constant FilmTracks& tracks,bool onSkin){
+    Film water={};
+    water.n=n;
+    const float3 dx=dfdx(p),dy=dfdy(p),rx=dfdx(q),ry=dfdy(q);
+    const float pitch=max(length(rx),length(ry));
+    const float3 r=cross(dy,geometric),s=cross(geometric,dx);
+    const float det=dot(dx,r);
+    const float reciprocal=det/(det*det+1.e-13f);
+    // Pull world gravity back onto the present material patch. It
+    // compresses to zero over level skin, preserving circular beads.
+    float3 gravity=-(rx*r.z+ry*s.z)*reciprocal;
+    gravity*=rsqrt(max(1.f,dot(gravity,gravity)));
+    float wet=saturate(load.x);
+    float fresh=saturate(load.z);
+    float roughness=1.f-smoothness;
+    // Correlated coarse and fine field. Never seed in world or screen space.
+    float3 site=q/scale+float3(7.418f,-17.36f,4.33f);
+    float2 drift=workshopField(site.xy+.538f*site.zx+.391f*site.yz);
+    float2 fine=workshopField((site.yz+.637f*site.xy-.451f*site.zx)*4.01f+.59f*drift);
+    float breakup=drift.x+.58f*fine.y*(1.f-smoothstep(.08f,.27f,pitch/scale));
+    float pit=saturate(retention*(1.f+.33f*drift.y)+.26f*sealed);
+    // First wet the hollows. A cloth surface must fill the yarn before
+    // it can support a connected highlight. Metal has no absorbed share.
+    float exposed=smoothstep(-.58f,.69f,geometric.z);
+    float loadLoss=saturate(.38f*load.w+.36f*load.y);
+    float available=wet*saturate(.35f+.46f*exposed+.62f*pit)*(1.f-loadLoss);
+    float held=mix(uptake,wet,sealed);
+    float collect=available*(.21f+.79f*held)*(.73f+.27f*fresh);
+    float cover=collect*smoothstep(-.18f,.29f,breakup+.7f*collect-.22f);
+    // The valleys between fine facial creases hold a broken film. Preserve
+    // the separate cap and run coverage when the broad patch breaks up.
+    if(onSkin)cover*=.676f;
+    float size=available*(.21f+.79f*fresh)*(.4f+.6f*smoothness);
+    float cling=saturate(1.38f*size*mix(.58f,1.f,held));
+    Cap lens=bead(site,gravity,pitch/scale,.691f,cling,.64f);
+    Cap pin=bead(site.zxy+float3(4.96f,-5.67f,12.68f),gravity.zxy,pitch/scale,.337f,cling,.23f);
+    float beadShare=1.f-(1.f-lens.cover)*(1.f-pin.cover);
+    float3 gradient=lens.slope+(1.f-lens.cover)*pin.slope.yzx;
+    Cap line={};
+    if(onSkin)line=stream(tracks,q,pitch);
+    // Trail slopes are already weighted by coverage.
+    gradient=gradient*(1.f-line.cover)+line.slope;
+    beadShare+=line.cover*(1.f-beadShare);
+    float3 offset=(r*dot(gradient,rx)+s*dot(gradient,ry))*reciprocal;
+    offset*=rsqrt(max(1.f,dot(offset,offset)*.46f));
+    float3 level=unit(mix(n,geometric,.46f*cover+.41f*beadShare));
+    water.n=unit(level+offset);
+    water.cap=beadShare;
+    water.focus=line.focus;
+    water.change=line.change;
+    water.rim=max(line.edge,max(lens.edge,pin.edge*(1.f-lens.cover)));
+    water.area=saturate(cover+beadShare*(1.f-cover));
+    water.rough=mix(.207f+.16f*roughness,.161f+.061f*roughness,beadShare);
+    // Transfer unresolved slope variance into width, preventing a bright
+    // one-pixel spark on an otherwise distant moving surface.
+    float3 nx=dfdx(water.n),ny=dfdy(water.n);
+    float weight=onSkin?mix(.024f,1.f/12.f,beadShare):.024f;
+    float footprint=min(.034f,(dot(nx,nx)+dot(ny,ny))*weight);
+    water.rough=sqrt(sqrt(pow(water.rough,4.f)+footprint));
+    return water;
+}
+// Water bridges the narrow furrows on a fleshy lip. There is already a
+// fitted mucosal film at the seam. Count only the newly covered fraction
+// of the air interface here. Keep the tissue relief where it is resolvable.
+inline Film vermilion(float3 geometric,float3 tissue,float amount,float margin,
+                      float furrow,float matte) {
+    Film f={};
+    float hold=saturate(.55f+.27f*furrow+.52f*(.5f-matte));
+    float patch=smoothstep(.12f,.78f,hold+.32f*amount);
+    f.area=saturate(amount*(.32f+.68f*patch)*(1.f-.90f*margin));
+    f.n=unit(mix(tissue,geometric,.12f+.30f*f.area));
+    // A thin layer still follows the tissue creases beneath it.
+    float width=mix(.219f,.180f,saturate(.26f*hold+.9f*amount));
+    float3 dx=dfdx(f.n),dy=dfdy(f.n);
+    float variance=min(.027f,(dot(dx,dx)+dot(dy,dy))*(1.f/12.f));
+    f.rough=sqrt(sqrt(pow(width,4.f)+variance));
+    return f;
+}
+inline float3 source(Film f,float3 L,float3 V,float aperture) {
+    if(f.area<=0.f)return float3(0.f);
+    float nl=dot(f.n,L),nv=dot(f.n,V);
+    if(nv<=0.f||emitter::hidden(nl,aperture))return float3(0.f);
+    // Relative index 1.333 at an air / water interface. Project the
+    // source onto the cap, not onto the diffuse substrate underneath.
+    auto incidence=emitter::project(f.n,L,V,nv,nl,aperture);
+    float3 spec=emitter::direct(incidence,emitter::ggx(f.rough),float3(.02037f));
+    return M_PI_F*f.area*spec;
+}
+}
+
 float shellLine(float2 xy){
     float2 base=floor(xy), local=xy-base;
     float2 p=0.f,q=0.f;
@@ -1722,6 +1949,7 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         const device uint* transfer[[buffer(14)]],texture3d<float> heavens[[texture(42)]],
         texture2d<float> tissue[[texture(37)]],texture2d<float> weave[[texture(38)]],
         texture2d<float> dermalGrain[[texture(47)]],
+        constant FilmTracks& tracks[[buffer(17)]],
         texture2d_array<float> stockColour[[texture(45)]],texture2d_array<float> stockRelief[[texture(46)]],
         depth2d<float> depth[[texture(0)]],array<texture2d<float>,28> tex[[texture(1)]]){
     const bool town=surfaceDomain==StreetDomain;
@@ -1745,6 +1973,7 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
     float3 optics=0.f,chartFields=0.f,sideFields=0.f,socket=0.f;
     float4 epidermalAxis=0.f;
     SkinFilm residue={};
+    mantle::Film worn={};
     bool filmCoat=false;
     float3 albedo=a.c.rgb;
     float waterFoam=0.f;
@@ -1953,7 +2182,16 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         n=tissueRelief(p,a.bindCm,n,tissueN);
         if(lip){
             scatter=local.g*(1.f-.77f*film.a);
-            optics=NellVermilionFilm(1.01f*local.r,level,influence,scatter,film.a,0.f);
+            // Keep the native wet margin even under cover. Rain and spray
+            // feed the same retained surface water as the neighbouring skin.
+            // A turned-up lip catches more than an overhanging surface.
+            float shelf=smoothstep(-.54f,.52f,float(a.restNormal.z));
+            float outside=smoothstep(.02f,.7f,float(a.restNormal.x));
+            float exposed=outside*(.36f+.64f*shelf);
+            float rain=saturate(float(a.exposure.x))*exposed;
+            optics=NellVermilionFilm(1.01f*local.r,level,influence,scatter,film.a,rain);
+            if(rain>0.f)worn=mantle::vermilion(unit(a.n.xyz),n,rain*influence,film.a,
+                                                  well-shoulder,micro.a);
         }else{
             float2 climate=mix(lateralClimate,film.gb,influence);
             residue=laySkinFilm(p,a.bindCm,float3(a.restNormal),float4(a.exposure),ComplexionFilm,
@@ -1962,6 +2200,10 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
             float width=.96f*local.r*(1.f+.17f*mask.g)+residue.roughShift;
             optics=NellComplexionFilm(width,level*(1.f-.47f*mask.g),weight,scatter,
                                       mask.b,residue.oil,residue.load.x,residue.load.y,tone.a,1.44f);
+            // Preserve the integrated return while spreading the peak over
+            // the unresolved wet texture. Pinned caps keep a tight highlight.
+            float filmOnly=residue.load.x*(1.f-residue.load.z);
+            optics.x=min(1.f,optics.x*(1.f+.152f*filmOnly));
         }
         rough=mix(optics.x,.238f,.83f*residue.load.z);
         // Coordinate folds in the posed surface. A compressed corner
@@ -2660,6 +2902,23 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         deposit=surfaceWeather(v,maps.weather,districtCover,p,normal,mat,n,albedo,rough,metal,
                                bed,water,medium.scatterIor.w,bedPitch);
     }
+    // Keep eye, inner mouth and wet margin on their dedicated optics.
+    // Jewellery is sealed. The pile uses its own local absorption and
+    // retention. Skin wetness and washout come from the fitted rest map.
+    const bool flesh=(face&&mat==11)||fingerSkin;
+    const bool dressed=textile||kid||(details&&mat==6);
+    const bool sealed=jewellery||nail;
+    const bool outer=flesh||dressed||sealed;
+    if(outer&&a.exposure.x>0.h){
+        const float uptake=dressed?saturate(float(a.filmSite.x)):residue.load.x;
+        const float room=flesh?residue.sites.x:(dressed?uptake:.92f);
+        const float smoothness=sealed?1.f:flesh?.86f:(mat==3?.77f:mat==6?.63f:.26f);
+        worn=mantle::resolve(a.bindCm,p,unit(a.n.xyz),n,float4(a.exposure),room,uptake,
+                             sealed?1.f:0.f,smoothness,dressed?1.33f:1.f,tracks,face&&flesh);
+        // The steep side obscures the substrate. At the centre light
+        // still passes through to the weave, pigment or metal beneath.
+        albedo*=1.f-.052f*worn.rim-.035f*worn.area;
+    }
     const bool wettedStock=town&&(orra::shore::marked(a.mat,a.reply)||
         (a.mat==44.f&&a.recipients!=0u&&orra::shore::owner(a.reply)==a.recipients));
     const unsigned shoreRecord=wettedStock?liquidIndex(media,float(a.recipients)):0u;
@@ -2697,9 +2956,14 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
     }
     if(textile)f0=float3(.08f*(mat==2?.41f:mat==3?.36f:.29f));
     if(jewellery)f0=settingF0;
+    if(worn.area>0.f)f0*=1.f-worn.area*(sealed?.07f:face&&mat==13?.94f:.55f);
+
     int diagnostic=debugMaterials?int(v.strandLod.y):0;
     if(diagnostic==5&&a.actor>=2.f){rough=.62f;f0=float3(.027f);scatter=0.f;}
     float3 diffuse=diagnostic==5?float3(.36f):albedo*(1.f-metal);
+    // Redistribute only the transmitted component. The dry colour,
+    // illuminated area, specular lobe and scattering radius are fixed.
+    if(worn.focus!=0.f&&diagnostic!=5)diffuse*=1.f+worn.focus;
     if(town&&(mat==48||mat==45)&&diagnostic!=5){
         // Recover the area-weighted diffuse surface from the physical
         // mixture. Uncovered water has no diffuse surface.
@@ -2780,6 +3044,16 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         sum+=sky*open*froth*cloud*float3(.371f,.47f,.658f);
     }
     sum+=skyLight*(diffuse+.55f*skySpec);
+    if(worn.area>0.f) {
+        const float3 ray=reflect(-V,worn.n);
+        const float nv=saturate(dot(worn.n,V));
+        const float3 fresnel=emitter::schlick(nv,float3(.02037f));
+        const float3 outerField=air::environment(ray,v)*daylight::skyReturn(broadLight,v);
+        const float access=sky*diffuseAccess*(.30f+.70f*open)*smoothstep(0.f,.16f,nv);
+        sum+=access*worn.area*fresnel*mix(outerField,ambient,worn.rough*worn.rough);
+        sum+=sky*open*v.direct.rgb*mantle::source(worn,moon,V,.00032f);
+    }
+
     storm::Irradiance beam={};
     if(orraHasDischarge&&v.bolt.w>0.f){
         beam=storm::sampleLight(p,n,v,maps,stroke,districtCover,broadLight.access);
@@ -2795,6 +3069,7 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         float3 direct=beam.key*(cosine*access);
         float3 scattered=diffuse*(direct+beam.skylight*diffuseAccess);
         sum+=scattered+.55f*direct*response;
+        if(worn.area>0.f)sum+=access*beam.key*mantle::source(worn,axis,V,.00045f);
         dermis+=scattered;
     }
     if(leaded&&diagnostic!=5)
@@ -2876,6 +3151,10 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         if(raw||glazedCourt||enamel||filmCoat)spec+=wetReturn(finish,n,windowL,V)*cosine;
         if(living)dermis+=pane*diffuse*cosine;
         sum+=pane*(diffuse*cosine+spec);
+        if(worn.area>0.f){
+            float span=emitter::sineSquared(dot(paneDelta,paneDelta),v.windowTint.w*v.windowTint.w);
+            sum+=pane*mantle::source(worn,windowL,V,span);
+        }
     }
     float2 shadows=0.f;
     if(portrait||diagnostic==25)shadows=gasShadows(p+n*.085f,v,maps,depth,other,gasMap);
@@ -3002,6 +3281,7 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
             spec=spec*.08f+corneaMask*(window*pattern*1.38f*irisWeight+float3(2.32f,2.61f,2.94f)*lobe);
         }
         sum+=light*(diffuse*wrap+(iris?1.2f:.79f)*spec*lambert);
+        if(worn.area>0.f)sum+=light*mantle::source(worn,L,V,aperture);
     }
     if(!portrait){
         // Grazing light from the sky separates the hem and the upper
@@ -3270,7 +3550,9 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
     }
     float2 surfaceMotion=velocity(a.prev,a.clip,v);
     // A newly exposed upper surface cannot inherit the dry stone's colour.
-    o.motion=(a.actor==3.f||(upper&&a.bindCm.x<=0.f))?half2(layer_history::unpairedSurface()):half2(mix(surfaceMotion,virtualMotion,imageShare));
+    // One velocity can only reproject one layer. A newly exposed or
+    // covered cap has no shared history with the surface that it replaced.
+    o.motion=(a.actor==3.f||(upper&&a.bindCm.x<=0.f)||worn.change>.28f)?half2(layer_history::unpairedSurface()):half2(mix(surfaceMotion,virtualMotion,imageShare));
     return o;
 }
 
@@ -3548,6 +3830,77 @@ inline float3 fibreLight(FibreScatter f,float3 L) {
     return mix(mix(f.base*.4f+through*.7f,silky,f.coherence),keratin,f.lash);
 }
 
+// The scalar thresholds are shaft optics. The caller supplies the retained
+// liquid, current uptake, exertion and actual crown access in the posed frame.
+inline float coatFibre(thread FibreScatter& fibre,float4 fibreFilm,float3 seed,float roof){
+    float coating=0.f;
+    if(fibre.lash<1.f&&fibreFilm.x>0.f){
+        float4 load=saturate(fibreFilm);
+        float3 pCoat=seed*float3(1.21f,1.02f,.98f);
+        float2 clump=workshopField(pCoat.xy+.37f*pCoat.zy+.21f*pCoat.xz);
+        float collect=load.x*(.44f+.56f*roof)*(1.f-.18f*load.w)*(.64f+.36f*smoothstep(-.32f,.28f,clump.x));
+        coating=collect*(1.f-fibre.lash);
+        float layer=coating*(.72f+.28f*load.z);
+        float retained=mix(1.f,.34f,coating);
+        fibre.base*=retained;
+        fibre.dyeRoot*=sqrt(retained);
+        fibre.sigma=max(.064f,fibre.sigma*(1.f-.46f*layer));
+        fibre.inverse=1.f/fibre.sigma;
+    }
+    return coating;
+}
+inline float3 fibreReflection(FibreScatter fibre){
+    float3 normal=unit(fibre.V-fibre.T*fibre.tv);
+    return reflect(-fibre.V,normal);
+}
+inline float3 fibreSky(FibreScatter fibre,float coating,float up,float3 field){
+    float glancing=1.f-fibre.cv;
+    float fresnel=.02037f+.97963f*pow(glancing,5.f);
+    return field*(fresnel*coating*fibre.coherence*(.18f+.64f*up));
+}
+inline float3 fibreDirect(FibreScatter fibre,float coating,float3 L,float open){
+    float3 scatter=fibreLight(fibre,L);
+    if(coating>0.f){
+        float tilt=dot(fibre.T,unit(L+fibre.V));
+        float direction=dot(L,fibre.V);
+        float width=.036f+.17f*fibre.sigma;
+        float glossy=exp(-.5f*tilt*tilt/(width*width));
+        scatter+=coating*fibre.coherence*glossy*(.46f+.54f*saturate(direction))*(.0076f/width);
+    }
+    if(fibre.lash<1.f){
+        float3 broadReturn=fibre.base*fibre.dyeRoot;
+        scatter=mix(broadReturn,scatter,mix(open,1.f,fibre.lash));
+    }
+    return scatter;
+}
+
+// Isolated material-space queries. The same function supplies the actor
+// fragment's occupancy and the decision to reuse a submitted surface.
+kernel void readFilmCaps(uint i[[thread_position_in_grid]],
+                         constant FilmTracks* packets[[buffer(0)]],
+                         constant float4* sites[[buffer(1)]],
+                         device float4* result[[buffer(2)]]) {
+    float4 q=sites[i];
+    auto cap=mantle::stream(packets[i],q.xyz,q.w);
+    result[i]=float4(cap.cover,cap.change,cap.slope.y,cap.focus);
+}
+
+// Diagnostic rays have explicit surroundings and never enter a render encoder.
+struct CoatRay {float4 axis,view,light,dye,film,station,sky;};
+struct CoatResponse {float4 direct,diffuse,returning,ray,withoutCone;};
+kernel void readCoatedFibre(uint id[[thread_position_in_grid]],
+    const device CoatRay* rays[[buffer(0)]],device CoatResponse* result[[buffer(1)]]){
+    CoatRay q=rays[id];
+    FibreScatter fibre=fibreScatter(q.axis,q.dye.xyz,q.view.xyz);
+    float layer=coatFibre(fibre,q.film,q.station.xyz,q.station.w);
+    float3 scatter=fibreDirect(fibre,layer,q.light.xyz,q.light.w);
+    float3 sky=fibreSky(fibre,layer,q.station.w,q.sky.xyz);
+    result[id].direct=float4(scatter,fibre.sigma);
+    result[id].diffuse=float4(fibre.base,layer);
+    result[id].returning=float4(sky,fibre.inverse);
+    result[id].ray=float4(fibreReflection(fibre),fibre.lash);
+    result[id].withoutCone=float4(fibreLight(fibre,q.light.xyz),0.f);
+}
 // Same angular function as the lighting pass. Ray data are independent
 // of the review camera and are never consumed while rendering.
 struct FibreRay {float4 axis,view,light,dye;};
@@ -3609,7 +3962,8 @@ fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buf
         const device uint* transfer[[buffer(14)]],texture3d<float> heavens[[texture(42)]],
         texture2d<ushort> gasMap[[texture(9)]],depth2d<float> stroke[[texture(10)]],
         texture2d<half> districtCover[[texture(11)]],
-        texture3d<float> topField[[texture(43)]],texture3d<float> lengthField[[texture(44)]]) {
+        texture3d<float> topField[[texture(43)]],texture3d<float> lengthField[[texture(44)]],
+        constant float4& fibreFilm[[buffer(13)]]) {
     float w=l.pigment.w;
     if(w<1.e-6f)return half4(0);
     float3 dye=float3(l.pigment.xyz)/w;
@@ -3625,12 +3979,16 @@ fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buf
     float4 world=unproject*float4(ndc,(200000.f/distance-2.f)/99998.f,1);
     float3 p=world.xyz/world.w,V=unit(v.now.eyes.xyz-p);
     FibreScatter fibre=fibreScatter(axis,dye,V);
-    float3 base=fibre.base;
     float4x4 head=v.now.model*v.now.bones[2];
     float3x3 local=transpose(float3x3(head[0].xyz,head[1].xyz,head[2].xyz));
     float3 seed=local*(p-head[3].xyz);
     const bool shafts=fibre.lash<1.f;
     if(shafts)seed=shaftFront(topField,lengthField,seed,local*V,float(l.mask.x));
+    // Direct exposure and optical shelter use the same upward ray.
+    float up=shafts?shaftAccess(topField,lengthField,seed,local[2],fibre.T.z):1.f;
+    float coating=coatFibre(fibre,fibreFilm,seed,up);
+    float3 base=fibre.base;
+
     float sky=1.f-smoothstep(30.f,370.f,-p.z);
     const auto broad=daylight::sample(indirect,heavens,transfer,p,float3(0));
     float3 light=base*(float3(.19,.17,.18)+sky*mix(float3(.19,.30,.5),float3(1.42,1.78,2.31),v.climate.x))*daylight::skyReturn(broad,v);
@@ -3644,8 +4002,13 @@ fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buf
     auto pulse=storm::sampleLight(p,float3(0.f),v,maps,stroke,districtCover,broad.access);
     light+=base*pulse.skylight;
     if(shafts){
-        float up=shaftAccess(topField,lengthField,seed,local[2],fibre.T.z);
         light*=mix(.56f+.44f*up,1.f,fibre.lash);
+        if(coating>0.f) {
+            // Reflection cone about the fibre tangent. Sample the actual
+            // sky at its upper limb, with grazing access and back scatter.
+            float3 field=air::environment(fibreReflection(fibre),v)*daylight::skyReturn(broad,v);
+            light+=fibreSky(fibre,coating,up,field);
+        }
     }
     for(int i=0;i<(v.bolt.w>0.f?5:4);i++){
         float3 delta=i==4?v.bolt.xyz:(i==3?v.windowSource.xyz-p:(i==2?v.moonDirection.xyz:v.light[i].xyz-p));
@@ -3659,12 +4022,8 @@ fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buf
                 mix(.48f*access,sun[i],maps.weights[i]);
         }
         if(any(intensity>0.f)){
-            float3 scatter=fibreLight(fibre,L);
-            if(shafts){
-                float open=shaftAccess(topField,lengthField,seed,local*L,dot(L,fibre.T));
-                float3 broadReturn=fibre.base*fibre.dyeRoot;
-                scatter=mix(broadReturn,scatter,mix(open,1.f,fibre.lash));
-            }
+            float open=shafts?shaftAccess(topField,lengthField,seed,local*L,dot(L,fibre.T)):1.f;
+            float3 scatter=fibreDirect(fibre,coating,L,open);
             light+=intensity*scatter;
         }
     }

@@ -4,6 +4,7 @@
 #import <ImageIO/ImageIO.h>
 #import <QuartzCore/QuartzCore.h>
 #include "Shared.h"
+#include "FilmTracks.h"
 #include "Groom.hpp"
 #include "FibreDensity.hpp"
 #include "Nell.hpp"
@@ -396,6 +397,7 @@ struct Engine {
 		return std::max( page.waterBoundCm, page.priorBoundCm );
 	}
 	ActorHistory actorHistory;
+	film::History filmHistory;
 	GallerySubmission drifts;
 	uint32_t focusId = 0;
 	string place = "Bell Street";
@@ -2182,6 +2184,10 @@ struct Engine {
 		[e setFragmentBuffer:district.offsets offset:0 atIndex:2];
 		[e setFragmentBuffer:district.emitters() offset:0 atIndex:3];
 		[e setFragmentBytes:&rig.eyes length:sizeof rig.eyes atIndex:4];
+		FilmTracks tracks;
+		rig.surfaceTracks( tracks );
+		filmHistory.pair( tracks, cut );
+		[e setFragmentBytes:&tracks length:sizeof tracks atIndex:17];
 		[e setFragmentBuffer:physicsPages[physicsSlot].water offset:0 atIndex:7];
 		[e setVertexBuffer:physicsPages[physicsSlot].water offset:0 atIndex:12];
 		[e setVertexBuffer:physicsPages[physicsSlot].priorWater offset:0 atIndex:13];
@@ -2263,6 +2269,8 @@ struct Engine {
 		[e setVertexBuffer:surface.solved offset:0 atIndex:2];
 		[e drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:10 instanceCount:lashCount];
 		[e setRenderPipelineState:fibreLight];
+		const V4 fibreFilm = rig.surface().film();
+		[e setFragmentBytes:&fibreFilm length:sizeof fibreFilm atIndex:13];
 		[e setFragmentTexture:fields.upper atIndex:43];
 		[e setFragmentTexture:fields.outer atIndex:44];
 		// Fibre light is fullscreen. Transparent chords clip against scene Z
@@ -2441,6 +2449,7 @@ struct Engine {
 		}
 		[cmd commit];
 		actorHistory.commit();
+		filmHistory.commit( tracks );
 		submittedPulse = localShadows.strike.incident.w;
 		drifts.commit();
 		cut = false;

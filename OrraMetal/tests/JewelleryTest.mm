@@ -7,6 +7,9 @@
 #include "Physics/LoopContact.hpp"
 #include "Graph/Generated/FibreProfile.hpp"
 #include "Observe.hpp"
+#include "Exposure.hpp"
+#include "FilmTracks.h"
+#include <string_view>
 #include "Pendants.hpp"
 #include "Tape.hpp"
 #include <algorithm>
@@ -639,6 +642,233 @@ struct Review {
 		}
 	}
 
+	void submittedWater( id<MTLLibrary> lib ) {
+		// Cross a cell corner in both atlas coordinates. Every input is a
+		// material location and an optical footprint, in centimetres.
+		const V4 q{ 5.f, -4.f, 152.f, .008f };
+		const V4 a{ 5.f, -4.03125f, 152.f, .125f };
+		const V4 b{ 5.f, -3.96875f, 152.f, .125f };
+		const V4 c{ 5.f, -3.875f, 152.f, .125f };
+		enum { Empty, Arrival, Still, Leaving, Across, Cut, Far, Original, Reordered, Trail, NoHistory, N };
+		std::array<FilmTracks, N> inputs{};
+		std::array<V4, N> locations;
+		locations.fill( q );
+		const auto place = [&]( int row, unsigned slot, V4 point ) {
+			inputs[row].lines[slot].points[0] = point;
+			film::mark( inputs[row], slot, point.xyz, point.xyz, point.w );
+		};
+		for ( int row : { Arrival, Still, Original, Far, Trail, NoHistory } )
+			place( row, 0, a );
+		for ( int row : { Across, Cut, Reordered } )
+			place( row, 0, b );
+		place( Original, FilmRuns - 1, b );
+		place( Reordered, FilmRuns - 1, a );
+		film::History previous;
+		previous.commit( inputs[Arrival] );
+		for ( int row : { Still, Leaving, Across } )
+			previous.pair( inputs[row], false );
+		previous.pair( inputs[Cut], true );
+		previous.commit( inputs[Original] );
+		for ( int row : { Original, Reordered } )
+			previous.pair( inputs[row], false );
+		locations[Far].w = .38f;
+		locations[NoHistory].y = locations[Trail].y = -3.875f;
+		inputs[Trail].lines[0].points[1] = c;
+		film::mark( inputs[Trail], 0, a.xyz, c.xyz, a.w );
+
+		NSError* error = nil;
+		auto fn = [lib newFunctionWithName:@"readFilmCaps"];
+		require( fn != nil, "Missing submitted film probe" );
+		auto pipeline = [probe.gpu newComputePipelineStateWithFunction:fn error:&error];
+		auto buffer = [probe.gpu newBufferWithBytes:inputs.data()
+											 length:sizeof inputs
+											options:MTLResourceStorageModeShared];
+		auto output = [probe.gpu newBufferWithLength:N * sizeof( V4 ) options:MTLResourceStorageModeShared];
+		require( pipeline && buffer && output, "Film probe setup" );
+		auto cmd = [probe.queue commandBuffer];
+		auto e = [cmd computeCommandEncoder];
+		[e setComputePipelineState:pipeline];
+		[e setBuffer:buffer offset:0 atIndex:0];
+		[e setBytes:locations.data() length:sizeof locations atIndex:1];
+		[e setBuffer:output offset:0 atIndex:2];
+		[e dispatchThreads:MTLSizeMake( N, 1, 1 ) threadsPerThreadgroup:MTLSizeMake( 16, 1, 1 )];
+		[e endEncoding];
+		[cmd commit];
+		[cmd waitUntilCompleted];
+		require( cmd.status == MTLCommandBufferStatusCompleted, "Film probe command" );
+		const auto p = static_cast<const V4*>( output.contents );
+		for ( int row = 0; row < N; ++row )
+			require( std::isfinite( simd_length_squared( p[row] ) ) && p[row].x >= 0 && p[row].x <= 1.001f,
+					 "Invalid film coverage", row );
+		require( p[Arrival].x > .95f && p[Arrival].y > .99f, "Incoming cap missed" );
+		require( p[Leaving].x == 0 && p[Leaving].y > .99f, "Departing cap missed" );
+		require( p[Across].x > .95f && std::abs( p[Across].y - .5f ) < .0001f,
+				 "Moving cap over equal coverage" );
+		require( p[Still].y == 0 && p[Cut].y == 0 && p[Cut].x > .95f,
+				 "Missing skin history after stop or cut" );
+		require( simd_all( p[Empty] == V4{} ) && simd_all( p[Far] == V4{} ), "Dry or subpixel cap" );
+		require( simd_all( p[Original] == p[Reordered] ) && p[Original].y == 0 && p[Original].x > .95f,
+				 "Cap ordering changed a mark" );
+		require( p[Trail].x > .5f && p[NoHistory].x == 0, "Missing trailing surface" );
+		std::printf( "Film history %d Metal probes, departure %.6f, same coverage crossing %.6f\n", N,
+					 p[Leaving].y, p[Across].y );
+	}
+
+	void coating( id<MTLLibrary> lib, V4 dryFront, V4 dryLash ) {
+		struct CoatRay {
+			V4 axis, view, light, dye, film, station, sky;
+		};
+		struct CoatResponse {
+			V4 direct, diffuse, returning, ray, withoutCone;
+		};
+		static_assert( sizeof( CoatRay ) == 112 && sizeof( CoatResponse ) == 80 );
+		const auto neat = graph::FibreProfile::evaluate( { 3.f, .5f, 0.f } );
+		const auto loose = graph::FibreProfile::evaluate( { 3.f, .5f, 1.f } );
+		const CoatRay dry{ { 0, 0, neat.moment, neat.sigma },
+						   { 1, 0, 0, 0 },
+						   { .99756405f, 0, .06975647f, 1 },
+						   { .029f, .009f, .005f, 0 },
+						   weather::Coating{}.film(),
+						   { 1, 4, 157, 1 },
+						   { .65f, .9f, 1.2f, 0 } };
+		// Exercise the same deposited water as the guides. In shelter the last
+		// drops drain first, but residual water still changes the shaft.
+		weather::Exposure rain{}, shelter{};
+		rain.rain = .8f;
+		shelter.sheltered = true;
+		shelter.windMps = V3{ 0, 2, 0 };
+		weather::Coating subject, other;
+		subject.advance( rain, SimulationTick, 0 );
+		const V4 impact = subject.film();
+		for ( int i = 1; i < 2 * SimulationHz; ++i )
+			subject.advance( rain, SimulationTick, 0 );
+		const V4 saturated = subject.film();
+		for ( int i = 0; i < 4 * SimulationHz; ++i )
+			subject.advance( shelter, SimulationTick, 0 );
+		const V4 residual = subject.film();
+		for ( int i = 0; i < 180 * SimulationHz && ( subject.water || subject.drops ); ++i )
+			subject.advance( shelter, SimulationTick, 0 );
+		require( impact.x > 0 && impact.x < residual.x && residual.x < saturated.x && residual.z < .01f &&
+					 subject.water == 0 && subject.drops == 0,
+				 "Unresolved drying fixture" );
+		for ( int i = 0; i < 2 * SimulationHz; ++i )
+			other.advance( rain, SimulationTick, .9f );
+		enum FibreCase : unsigned {
+			Dry,
+			Hit,
+			Loaded,
+			Residual,
+			DryAgain,
+			Lash,
+			WetLash,
+			Active,
+			Flyaway,
+			DarkDye,
+			Roof,
+			NoFilm,
+			NoDrops,
+			Blocked,
+			NoSky,
+			Grazing,
+			Crossed,
+			CaseCount
+		};
+		std::array<CoatRay, CaseCount> cases;
+		cases.fill( dry );
+		for ( auto& row : cases )
+			row.film = saturated;
+		cases[Dry] = dry;
+		cases[Hit].film = impact;
+		cases[Residual].film = residual;
+		cases[DryAgain].film = subject.film();
+		cases[Lash] = dry;
+		cases[Lash].axis = cases[WetLash].axis = V4{ 0, 0, 1, -.106f };
+		cases[Lash].light = cases[WetLash].light = V4{ 1, 0, 0, 1 };
+		cases[Active].film = other.film();
+		cases[Flyaway].axis = V4{ 0, 0, loose.moment, loose.sigma };
+		cases[DarkDye].dye = V4{ .006f, .002f, .001f, 0 };
+		cases[Roof].station.w = 0;
+		cases[NoFilm].film.x = 0;
+		cases[NoDrops].film.z = 0;
+		cases[Blocked].light.w = 0;
+		cases[NoSky].sky = V4{};
+		cases[Grazing].view = V4{ .6f, 0, .8f, 0 };
+		cases[Crossed].axis.z = 0;
+		static_assert( sizeof cases <= 4096 );
+		NSError* error = nil;
+		auto fn = [lib newFunctionWithName:@"readCoatedFibre"];
+		require( fn != nil, "Missing wet fibre witness" );
+		auto pipeline = [probe.gpu newComputePipelineStateWithFunction:fn error:&error];
+		auto output = [probe.gpu newBufferWithLength:CaseCount * sizeof( CoatResponse )
+											 options:MTLResourceStorageModeShared];
+		require( pipeline && output, "Wet fibre witness setup failed" );
+		auto cmd = [probe.queue commandBuffer];
+		auto e = [cmd computeCommandEncoder];
+		[e setComputePipelineState:pipeline];
+		[e setBytes:cases.data() length:sizeof cases atIndex:0];
+		[e setBuffer:output offset:0 atIndex:1];
+		[e dispatchThreads:MTLSizeMake( CaseCount, 1, 1 ) threadsPerThreadgroup:MTLSizeMake( 16, 1, 1 )];
+		[e endEncoding];
+		[cmd commit];
+		[cmd waitUntilCompleted];
+		require( cmd.status == MTLCommandBufferStatusCompleted, "Wet fibre witness failed" );
+		const auto p = static_cast<const CoatResponse*>( output.contents );
+		const auto near = []( float a, float b ) { return std::abs( a - b ) < 2.e-5f; };
+		for ( unsigned i = 0; i < CaseCount; ++i ) {
+			const CoatResponse& r = p[i];
+			for ( V4 field : { r.direct, r.diffuse, r.returning, r.ray, r.withoutCone } )
+				require( std::isfinite( simd_length_squared( field ) ), "Nonfinite fibre response", i );
+			require( simd_reduce_min( r.direct ) >= 0 && simd_reduce_min( r.diffuse ) >= 0 &&
+						 simd_reduce_min( r.returning ) >= 0 && near( r.direct.w * r.returning.w, 1.f ),
+					 "Invalid optical energy or width", i );
+		}
+		const auto same = [&]( FibreCase a, FibreCase b ) {
+			return simd_distance( p[a].direct, p[b].direct ) < 2.e-5f &&
+				   simd_distance( p[a].diffuse, p[b].diffuse ) < 2.e-5f &&
+				   simd_distance( p[a].returning, p[b].returning ) < 2.e-5f &&
+				   simd_distance( p[a].ray, p[b].ray ) < 2.e-5f;
+		};
+		require( same( Dry, DryAgain ) && same( Dry, NoFilm ) && same( Lash, WetLash ) &&
+					 simd_distance( p[Dry].direct, dryFront ) < 2.e-5f &&
+					 simd_distance( p[Lash].direct, dryLash ) < 2.e-5f && p[Lash].ray.w == 1.f,
+				 "Dry response changed, residual wetness or water on lashes" );
+		const float load = p[Loaded].diffuse.w;
+		const float retained = 1.f - .66f * load;
+		require( p[Dry].diffuse.w == 0 && p[Hit].diffuse.w > 0 && p[Hit].diffuse.w < p[Residual].diffuse.w &&
+					 p[Residual].diffuse.w < load && load <= saturated.x && load >= .6399f * saturated.x &&
+					 near( p[Loaded].diffuse.y, p[Dry].diffuse.y * retained ) &&
+					 near( p[Loaded].direct.w,
+						   std::max( .064f, p[Dry].direct.w *
+												( 1.f - .46f * load * ( .72f + .28f * saturated.z ) ) ) ),
+				 "Uptake, shade, recovery or angular narrowing disconnected" );
+		require( near( p[Active].diffuse.w, load * ( 1.f - .18f * other.exertion ) ) &&
+					 near( p[Roof].diffuse.w, load * .44f ) && near( p[Flyaway].diffuse.w, load ) &&
+					 p[Flyaway].direct.w > p[Loaded].direct.w && near( p[DarkDye].diffuse.w, load ) &&
+					 p[DarkDye].diffuse.x < p[Loaded].diffuse.x && near( p[NoDrops].diffuse.w, load ) &&
+					 p[NoDrops].direct.w > p[Loaded].direct.w,
+				 "Lost wearer, access, pigment, roughness or free-water input" );
+		const float width = .036f + .17f * p[Loaded].direct.w;
+		const float focus = std::exp( -.5f * .034899497f * .034899497f / ( width * width ) );
+		const float gain = load * focus * ( .46f + .54f * cases[Loaded].light.x ) * .0076f / width;
+		require( near( p[Loaded].direct.y - p[Loaded].withoutCone.y, gain ) && gain > 0.f &&
+					 near( p[Dry].direct.y, p[Dry].withoutCone.y ) &&
+					 near( p[WetLash].direct.y, p[WetLash].withoutCone.y ),
+				 "Directional water lobe missing or on dry keratin" );
+		const float fresnel = .02037f + .97963f * std::pow( .4f, 5.f );
+		require( near( p[Loaded].returning.y, .9f * .02037f * load * .82f ) &&
+					 near( p[Grazing].returning.y, .9f * fresnel * load * .82f ) &&
+					 simd_distance( p[Grazing].ray.xyz, V3{ .6f, 0, -.8f } ) < 2.e-5f &&
+					 simd_length( p[NoSky].returning.xyz ) == 0.f &&
+					 simd_length( p[Crossed].returning.xyz ) == 0.f &&
+					 p[Blocked].direct.y < p[Loaded].direct.y && p[Loaded].direct.y > p[Dry].direct.y,
+				 "Unresponsive or unsupported fibre reflection" );
+		std::printf( "Fibre coating dry, first, two seconds, sheltered, recovered %.6f %.6f %.6f %.6f %.6f. "
+					 "Green direct %.6f to %.6f, sigma %.6f to %.6f, sky normal and grazing %.6f %.6f.\n",
+					 p[Dry].diffuse.w, p[Hit].diffuse.w, load, p[Residual].diffuse.w, p[DryAgain].diffuse.w,
+					 p[Dry].direct.y, p[Loaded].direct.y, p[Dry].direct.w, p[Loaded].direct.w,
+					 p[Loaded].returning.y, p[Grazing].returning.y );
+	}
+
 	void fibres() {
 		struct FibreRay {
 			V4 axis, view, light, dye;
@@ -695,8 +925,15 @@ struct Review {
 			for ( unsigned i = 0; i < rays.size(); ++i )
 				require( std::isfinite( simd_length_squared( p[i] ) ) && simd_reduce_min( p[i] ) >= 0,
 						 "Invalid fibre lighting sample" );
-			require( std::abs( p[0].y - .10924f ) < .0004f && std::abs( p[1].y - .06640f ) < .0004f &&
-						 std::abs( p[2].y - .04058f ) < .0004f && p[2].x > p[2].z * 2.f,
+			// Independent double-precision reference for the 4 degree key and
+			// two equatorial lights. For a coherent lock the transmission
+			// is sqrt(dye)*b*(.18*TRT + .72*TT*b), b=((1-phase)/2)^2.
+			// An unresolved lock retains .36*TRT. The old single-lobe
+			// backlight (.0405753) must fail even at the original tolerance.
+			std::printf( "Dry shaft reference, RGB back %.7f %.7f %.7f, front and side G %.7f %.7f.\n", p[2].x,
+						 p[2].y, p[2].z, p[0].y, p[1].y );
+			require( std::abs( p[0].y - .10922416f ) < .0004f && std::abs( p[1].y - .06624530f ) < .0004f &&
+						 std::abs( p[2].y - .08060777f ) < .0004f && p[2].x > p[2].z * 2.f,
 					 "Lost azimuth or coloured transmission" );
 			require( p[0].y > p[3].y * 1.25f && p[0].y > p[4].y * 1.3f && p[5].y > p[6].y * 1.45f &&
 						 p[5].w < p[6].w,
@@ -713,6 +950,8 @@ struct Review {
 			std::printf( "Fibre green front, side, back %.5f %.5f %.5f. Projected %.5f loose %.5f "
 						 "sampled %.5f %.5f. Lash %.5f.\n",
 						 p[0].y, p[1].y, p[2].y, p[3].y, p[4].y, p[5].y, p[6].y, p[12].y );
+			coating( lib, p[0], p[12] );
+			submittedWater( lib );
 		}
 	}
 
@@ -776,11 +1015,16 @@ struct Review {
 	}
 };
 } // namespace
-int main() {
+int main( int argc, const char* argv[] ) {
 	@autoreleasepool {
 		try {
+			const bool filmOnly = argc == 2 && std::string_view( argv[1] ) == "--hair-film";
+			require( argc == 1 || filmOnly, "Usage: JewelleryTest [--hair-film]" );
 			Review review;
-			review.run();
+			if ( filmOnly )
+				review.fibres();
+			else
+				review.run();
 		} catch ( const std::exception& e ) {
 			std::fprintf( stderr, "JewelleryTest failed %s\n", e.what() );
 			return 1;

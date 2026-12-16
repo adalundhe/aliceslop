@@ -22,10 +22,11 @@ class City;
 class Registry;
 class Cast;
 struct StrandStudy;
+struct FilmTracks;
 namespace combat {
 struct ReceivingSkin;
 class ForcePath;
-}
+} // namespace combat
 
 class Rig {
 public:
@@ -35,6 +36,7 @@ public:
 	Recovery recovery() const;
 	const impact::Injuries& injuries() const;
 	const weather::Coating& surface() const;
+	void surfaceTracks( FilmTracks& tracks ) const;
 	V4 clothWater() const;
 	struct Drain {
 		uint64_t serial{};
