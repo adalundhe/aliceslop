@@ -4,6 +4,7 @@
 #include "WaterStress.hpp"
 #include "StreetFilm.h"
 #include "PavementTile.hpp"
+#include "PavementStorm.hpp"
 #include "PavementTransport.hpp"
 #include "StreetReservoir.hpp"
 #include "StreetDrain.hpp"
@@ -208,6 +209,8 @@ class StreetFilm {
 		std::vector<ApertureDraw> bypass;
 		std::vector<uint64_t> skyAtlas;
 		int pavingOrder{};
+		pavement::storm::Clock clock{};
+		pavement::storm::Account before{};
 		// A conservative cache, derived from the columns and their face flux.
 		// Never a source of events. An occupied band may still be asleep.
 		Mask flow{};
@@ -413,7 +416,8 @@ class StreetFilm {
 			   !( s.cell[i].flags & ( step == 1 ? WallX : WallY ) );
 	}
 	template <class Batch>
-	void tileDomain( State& s, State& old, int sx, int sy, int n, double seconds, const Batch& run ) {
+	void tileDomain( State& s, State& old, int sx, int sy, int n, double seconds, const Batch& run,
+					 const pavement::storm::Window* prior, const std::vector<pavement::storm::Dose>& history ) {
 		if ( n <= 0 || n > street_film::maximumSide() || n % 2 )
 			throw std::invalid_argument( "Invalid paving subdivisions" );
 		if ( !s.bank )
@@ -422,7 +426,7 @@ class StreetFilm {
 		s.solvent = wetting::Fluid::at(
 			liquids::evaluate( *s.bank.source.solvent, s.bank.source.seedK, s.bank.source.pressurePa ) );
 		s.tiles.resize( count );
-		s.bypass.resize( s.intercepted.size() );
+		std::vector<double> percolation( prior ? count : 0 );
 		const int offset = 2 * count + 1;
 		size_t end = offset;
 		std::vector<int> owners( count, -1 );
@@ -466,13 +470,33 @@ class StreetFilm {
 						tile.surface.film[u + n * v].sky = tile.weather.sky( u, v, n );
 					}
 				const bool newSite = owners[i] < 0;
-				const auto a = tile.settle( s.output.data() + first, s.reference, publishMedium( s, i ),
-											newSite ? seconds : 0., wetting::gravity, cell.totalM,
-											newSite ? cell.totalM : 0., cell.open(), 0. );
+				const auto dt = !newSite ? 0. : prior ? history[i].contactSeconds : seconds;
+				const auto a = tile.settle(
+					s.output.data() + first, s.reference, publishMedium( s, i ), dt,
+					prior ? prior->normal() : wetting::gravity, cell.totalM, newSite ? cell.totalM : 0.,
+					cell.open(), prior && newSite ? std::numeric_limits<double>::infinity() : 0., nullptr,
+					nullptr, -1, {}, false,
+					prior && newSite && cell.intake ? s.bypass[cell.intake].data() : nullptr );
+				if ( prior )
+					percolation[i] = a.passed;
 				reflect( cell, a, cell.totalM );
 			}
 		};
 		run( side, prepare );
+		if ( prior ) {
+			for ( int i = 0; i < count; ++i ) {
+				if ( !( percolation[i] > 0 ) )
+					continue;
+				auto& c = s.cell[i];
+				s.cellHash ^= cellHash( i, c );
+				withdraw( s, i, percolation[i], s.bank.ledger.infiltrated, s.bank.inventoryHash );
+				s.ledger.infiltratedM3 += percolation[i] * area;
+				c.totalM = s.bank.pools[i].volume() / area;
+				s.cellHash ^= cellHash( i, c );
+			}
+			for ( auto& cut : s.bypass )
+				cut = {};
+		}
 		for ( int i = 0; i < count; i++ ) {
 			auto& c = s.cell[i];
 			if ( !c.valid() )
@@ -1125,11 +1149,20 @@ public:
 		setDomain( city, shelter, originCm, wet, Survey{ divisions }, batch );
 	}
 
+	template <class Site, class Cover, class Batch>
+	void setForecastDomain( const Site& city, const Cover& shelter, V3 originCm, V3 gravity, const Batch& batch,
+							int divisions = street_film::maximumSide() ) {
+		const pavement::storm::Window window( city.weatherDate(), city.sky.trial, gravity, data().dryingScale );
+		setDomain( city, shelter, originCm, 0.f, Survey{ divisions }, batch, &window );
+	}
+	const pavement::storm::Account& antecedent() const { return state().before; }
+
 	// World coordinates identify immutable support. The origin is a signed
 	// integer metre corner, shared with the physical shelter query.
 	template <class Site, class Cover, class Terrain, class Parallel = Serial>
 	void setDomain( const Site& city, const Cover& shelter, V3 originCm, float initialWetness,
-					const Terrain& profile, const Parallel& schedule = Serial{} ) {
+					const Terrain& profile, const Parallel& schedule = Serial{},
+					const pavement::storm::Window* prior = nullptr ) {
 		if ( !( initialWetness >= 0 && initialWetness <= 1 && originCm.z == 0 &&
 				simd_all( simd_abs( originCm.xy ) < 2.e6f ) &&
 				std::floor( originCm.x / 100.f ) * 100.f == originCm.x &&
@@ -1152,6 +1185,11 @@ public:
 		if constexpr ( requires { profile.subdivisions; } )
 			s.sceneHash = fold( s.sceneHash, profile.subdivisions );
 		auto& previous = state();
+		if ( prior )
+			s.clock = prior->clock;
+		if ( previous.attached && previous.clock != s.clock )
+			throw std::logic_error( "Reset required to change street clock" );
+		s.before = previous.before;
 		if ( previous.attached ) {
 			// Relocating a wet district preserves every subarea. A resolution
 			// change would otherwise reseed both solid history and gas.
@@ -1183,6 +1221,28 @@ public:
 		drainage::Direct out;
 		join( Serial{}, out );
 		s.ducts.resume( previous.ducts );
+		if constexpr ( requires { profile.subdivisions; } )
+			s.bypass.resize( s.intercepted.size() );
+		if ( prior ) {
+			// Only the true sky-facing opening bypasses the stone. A
+			// historic transfer leaves this model before the live first
+			// step. It must never be re-offered to the new sump.
+			for ( const auto& port : s.ducts.intakes() ) {
+				const auto* row = s.ducts.at( port.id );
+				if ( !row )
+					throw std::logic_error( "Unregistered storm inlet" );
+				for ( unsigned j = 0; j < row->count; j++ ) {
+					const auto& cut = row->cells[j];
+					const auto& cell = s.cell[cut.cell];
+					if ( !cell.intake )
+						throw std::logic_error( "Missing street grate contact" );
+					pavement::WeatherFootprint footprint{ s.skyAtlas[cut.cell] };
+					const unsigned n = s.pavingOrder;
+					const auto sky = footprint.sky( cut.region % n, cut.region / n, n );
+					s.bypass[cell.intake][cut.region] += cut.face.clearM2 * sky / area;
+				}
+			}
+		}
 		const auto exposed = s.ledger.exposedM2;
 		s.ledger = previous.ledger;
 		s.bank.allocate( previous.bank, count );
@@ -1204,6 +1264,20 @@ public:
 		const int shiftX = int( ( originCm.x - previous.originCm.x ) / pitch );
 		const int shiftY = int( ( originCm.y - previous.originCm.y ) / pitch );
 		const auto inside = []( int x, int y ) { return x >= 0 && x < side && y >= 0 && y < side; };
+		std::vector<pavement::storm::Dose> history( prior ? count : 0 );
+		if ( prior ) {
+			schedule( side, [&]( size_t y ) {
+				for ( int x = 0; x < side; x++ ) {
+					const int i = index( x, int( y ) );
+					if ( !s.cell[i].valid() || !s.cell[i].skySamples )
+						continue;
+					const int ox = x + shiftX, oy = int( y ) + shiftY;
+					if ( previous.attached && inside( ox, oy ) && previous.cell[index( ox, oy )].valid() )
+						continue;
+					history[i] = prior->at( floorCorner( s, i ) + .5f * pitch );
+				}
+			} );
+		}
 		const double seed = double( initialWetness ) * data().initialSupplySeconds *
 							FOrraPrecipitation::LiquidKgM2S( 1.f ) / street_film::density;
 		for ( int y = 0; y < side; ++y )
@@ -1237,7 +1311,31 @@ public:
 					if ( y + 1 < side && b + 1 < side && !( c.flags & WallY ) && s.cell[i + side].valid() )
 						c.discharge.y = old.discharge.y;
 				} else {
-					c.totalM = std::min( .001 * data().maximumDepthMm, seed * c.open() );
+					if ( prior ) {
+						const auto& q = history[i];
+						const double received = q.heldM * c.open();
+						double through = 0.;
+						if ( c.intake ) {
+							auto& patches = s.bypass[c.intake];
+							for ( auto& patch : patches ) {
+								patch *= q.heldM;
+								through += patch;
+							}
+							if ( through > received + 1.e-9 )
+								throw std::logic_error( "Overlapping storm apertures" );
+							through = std::min( received, through );
+						}
+						c.totalM = std::min( .001 * data().maximumDepthMm, received - through );
+						s.before.rainM3 += q.rainM * c.open() * area;
+						s.before.vaporM3 += q.evaporatedM * c.open() * area;
+						s.before.bypassM3 += through * area;
+						s.before.initialM3 += c.totalM * area;
+						s.before.excessM3 += ( received - through - c.totalM ) * area;
+						if ( s.bank && c.totalM > 0. )
+							initial = liquids::charge( liquids::fresh, q.kelvin( s.bank.source.pressurePa ),
+													   s.bank.source.pressurePa, 1. );
+					} else
+						c.totalM = std::min( .001 * data().maximumDepthMm, seed * c.open() );
 					s.ledger.initialM3 += c.totalM * area;
 					if ( s.bank && c.totalM > 0. ) {
 						const auto q = street_film::scaled( initial, c.totalM * area * street_film::density );
@@ -1267,7 +1365,7 @@ public:
 			}
 		if constexpr ( requires { profile.subdivisions; } )
 			tileDomain( s, previous, shiftX, shiftY, profile.subdivisions, data().initialSupplySeconds,
-						schedule );
+						schedule, prior, history );
 		s.occupied = any( s.wet );
 		s.active = any( s.moving );
 		wakeWater( s );
@@ -1295,6 +1393,10 @@ public:
 				s.now.incident = rate.rainMps / SimulationHz;
 			}
 		}
+		// Resolve the physical impact ledger first. An accelerated rain
+		// budget must never amplify the speed of a drop or a measured pour.
+		if ( !measuredRain && s.clock == pavement::storm::Clock::Forecast )
+			rate.rainMps *= pavement::storm::scale;
 		if ( s.bank ) {
 			auto& b = s.bank;
 			// The measured bank owns evaporation. No second Penman depletion.
@@ -2242,6 +2344,13 @@ public:
 			real( r.gravity );
 		}
 		const auto& b = s.ledger;
+		if ( s.clock == pavement::storm::Clock::Forecast ) {
+			wide( s.before.rainM3 );
+			wide( s.before.bypassM3 );
+			wide( s.before.vaporM3 );
+			wide( s.before.excessM3 );
+			wide( s.before.initialM3 );
+		}
 		wide( b.initialM3 );
 		wide( b.dripM3 );
 		if ( b.ejectedM3 )
