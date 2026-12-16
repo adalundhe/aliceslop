@@ -123,7 +123,39 @@ void weatherStep( StreetFilm& film, Gullies& g, double rate, bool reverse = fals
 
 namespace st = pavement::storm;
 constexpr V3 down = { 0, 0, -9.80665f };
+// An arrival during a storm gets the same rain column as play.
+// Contact and drying still have only the elapsed simulation interval.
+void doseClocks( V2 p ) {
+	const float dry = resources::StreetFlow::Setts.data.dryingScale;
+	constexpr uint64_t start = st::cycle;
+	for ( uint64_t tickCount : { 74u * SimulationHz + 3u, 104u * SimulationHz + 17u, 187u * SimulationHz,
+								 314u * SimulationHz + 1u } ) {
+		const auto end = start + tickCount;
+		double depth = 0, aged = 0, evap = 0;
+		for ( uint64_t i = start; i < end; ++i ) {
+			const auto a = weather::Sky::at( i ).outside( { p.x, p.y, 0 } );
+			const auto rate =
+				surface_flux::supply( a.liquid(), a.airC, a.relativeHumidity, a.windMps, down, dry );
+			depth += rate.rainMps * st::scale / SimulationHz;
+			const double lost = std::min( depth, rate.dryMps / SimulationHz );
+			depth -= lost;
+			evap += lost;
+			aged = depth > 0 ? aged + 1. / SimulationHz : 0.;
+		}
+		const auto exact = st::Window( end, false, down, dry, 1 ).at( p );
+		near( exact.heldM, depth, 1.e-12, "Arrival retained dose differs from simulated ticks" );
+		near( exact.evaporatedM, evap, 1.e-12, "Arrival stretched evaporation" );
+		near( exact.contactSeconds, aged, 1.e-8, "Arrival stretched absorption" );
+		check( exact.contactSeconds <= double( tickCount ) / SimulationHz + 1.e-8,
+			   "Pavement older than weather window" );
+		const auto coarse = st::Window( end, false, down, dry ).at( p );
+		near( coarse.heldM, depth, .000002, "Batched arrival differs from simulated ticks" );
+		if ( depth > 1.e-5 )
+			near( coarse.contactSeconds, aged, .51, "Batched arrival stretched contact" );
+	}
+}
 void clockAt( V2 p ) {
+	doseClocks( p );
 	double peak = 0.;
 	for ( int t : { 0, 44, 74, 81, 90, 104, 110, 118, 185, 205, 295, 314, 359, 360, 2180 } ) {
 		const uint64_t end = uint64_t( t ) * SimulationHz;

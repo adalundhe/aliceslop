@@ -34,7 +34,7 @@ struct Account {
 class Window {
 	struct Segment {
 		weather::Sky sky;
-		double seconds;
+		double rainSeconds, elapsedSeconds;
 	};
 	std::vector<Segment> past;
 	V3 gravity;
@@ -56,7 +56,8 @@ public:
 			// Average the two central dates on an even-length bin by
 			// alternating the half-tick roundoff. No future sky sample.
 			auto mid = i + ( ticks - 1 + ( ( i - start ) / stride % 2 ) ) / 2;
-			past.push_back( { weather::Sky::at( mid ), double( ticks ) * scale / SimulationHz } );
+			past.push_back( { weather::Sky::at( mid ), double( ticks ) * scale / SimulationHz,
+							  double( ticks ) / SimulationHz } );
 			i += ticks;
 		}
 	}
@@ -71,18 +72,20 @@ public:
 				continue;
 			const auto water = surface_flux::supply( air.liquid(), air.airC, air.relativeHumidity, air.windMps,
 													 gravity, drying );
-			const double wet = water.rainMps * step.seconds;
+			// Match StreetFilm::setWeather. The forecast compresses incoming
+			// rain only. Wicking and loss to air use elapsed physical time.
+			const double wet = water.rainMps * step.rainSeconds;
 			const double available = q.heldM + wet;
 			if ( !( available > 0 ) )
 				continue;
-			const double vapor = std::min( available, water.dryMps * step.seconds );
+			const double vapor = std::min( available, water.dryMps * step.elapsedSeconds );
 			q.rainM += wet;
 			q.evaporatedM += vapor;
 			q.heldM = available - vapor;
 			const double kept = q.heldM / available;
 			q.airHeat = kept * ( q.airHeat + wet * air.airC );
 			q.humidityMass = kept * ( q.humidityMass + wet * air.relativeHumidity );
-			q.contactSeconds = q.heldM > 0 ? q.contactSeconds + step.seconds : 0.;
+			q.contactSeconds = q.heldM > 0 ? q.contactSeconds + step.elapsedSeconds : 0.;
 		}
 		return q;
 	}
