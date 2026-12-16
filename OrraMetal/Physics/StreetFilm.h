@@ -213,8 +213,8 @@ inline constexpr int wakeCount( int n ) {
 	return 2 * siteWords( n );
 }
 inline constexpr int packetLimit() {
-	constexpr int n = maximumSide();
-	return surveyLimit() + width() * width() * ( wakeCount( n ) + siteWords( n ) );
+	// Indices in the optional per-layer directory are exact floats.
+	return ( 1 << 24 ) - 1;
 }
 inline int wakeOffset( int base, int n, int tileStart ) {
 	constexpr int first = 2 * width() * width() + 1;
@@ -317,6 +317,98 @@ using SurveyBuffer = const device Record*;
 #else
 using SurveyBuffer = const Record*;
 #endif
+// After the crest table each subcell names a [begin,end) range of
+// exact registered contacts. A single CPU/GPU record carries both
+// 32-bit placement words, two 16-bit UUID-bound registry ordinals and
+// two 12-bit connected-pore readings. Code zero means absent. Code
+// one is measured dry. A bit-packed lane must be a finite normal.
+inline int poreStart( int base, int n ) {
+	return base + tileCount( base, n ) * ( wakeCount( n ) + rimWords( n ) );
+}
+inline int siteCount( int base, int n ) {
+	return tileCount( base, n ) * n * n;
+}
+inline int poreFirst( int base, int n ) {
+	return poreStart( base, n ) + ( siteCount( base, n ) + 4 ) / 4;
+}
+inline bool completePage( int base, int n, int end ) {
+	const auto sites = siteCount( base, n );
+	return sites <= width() * width() * n * n &&
+		   ( end == poreStart( base, n ) || end >= poreFirst( base, n ) + sites );
+}
+inline float poreBound( SurveyBuffer film, int index, int base, int n ) {
+	return film[1 + poreStart( base, n ) + index / 4][index % 4];
+}
+inline unsigned packedLane( float word ) {
+#ifdef __METAL_VERSION__
+	return as_type<unsigned>( word ) - positiveBase();
+#else
+	return std::bit_cast<unsigned>( word ) - positiveBase();
+#endif
+}
+struct Pores {
+	bool supportValid, coverValid;
+	float support, cover;
+};
+inline float poreFraction( unsigned code ) {
+	return code ? float( code - 1u ) / 4094.f : 0.f;
+}
+inline Pores poresAt( SurveyBuffer film, Position p, unsigned first, unsigned second, unsigned stock,
+					  unsigned fines ) {
+	// first and second are the unmodified placement, before joint and
+	// cover tags. The stock resolves whether this is mortar or stone.
+	const auto h = film[0];
+	if ( !( h.w < 0.f ) || stock >= 65535u || fines >= 65535u )
+		return {};
+	const auto a = cellAddress( h, p );
+	if ( a.x < 0 )
+		return {};
+	constexpr int count = width() * width(), start = 2 * count + 1;
+	const auto table = film[1 + count];
+	if ( !( table.w == surveyTag() && table.z >= float( start ) && table.z <= float( surveyLimit() ) &&
+			table.y < -table.z && table.y >= -float( packetLimit() ) ) )
+		return {};
+	const auto page = film[2 + count + a.x + a.y * width()];
+	if ( !( page.y >= 2.f && page.y <= float( maximumSide() ) ) )
+		return {};
+	const int n = int( page.y ), base = int( table.z ), end = int( -table.y );
+	const int stride = localWords() * n * n;
+	if ( ( n & 1 ) || page.y != float( n ) || float( end ) != -table.y || float( base ) != table.z ||
+		 ( base - start ) % stride != 0 || !completePage( base, n, end ) ||
+		 !( page.x >= float( start ) && page.x <= float( base - stride ) ) )
+		return {};
+	const int tile = int( page.x );
+	if ( float( tile ) != page.x || ( tile - start ) % stride )
+		return {};
+	const int sites = siteCount( base, n ), lo = poreFirst( base, n );
+	if ( end < lo + sites )
+		return {};
+	const int k = ( tile - start ) / localWords() + projected( a.relativeCm.x, a.x, n ).site +
+				  n * projected( a.relativeCm.y, a.y, n ).site;
+	if ( k < 0 || k >= sites || poreBound( film, 0, base, n ) != float( lo ) ||
+		 poreBound( film, sites, base, n ) != float( end ) )
+		return {};
+	const float l = poreBound( film, k, base, n ), r = poreBound( film, k + 1, base, n );
+	if ( !( l >= float( lo ) && r > l && r <= float( end ) ) )
+		return {};
+	const int begin = int( l ), stop = int( r );
+	if ( float( begin ) != l || float( stop ) != r )
+		return {};
+	const unsigned x = first & 0x3fffffffu;
+	const unsigned y = ( first >> 30 ) | ( ( second & 0x0fffffffu ) << 2 );
+	const unsigned z = ( second >> 28 ) | ( stock << 4 ) | ( ( fines & 1023u ) << 20 );
+	for ( int i = begin; i < stop; ++i ) {
+		const auto v = film[1 + i];
+		if ( packedLane( v.x ) != x || packedLane( v.y ) != y || packedLane( v.z ) != z )
+			continue;
+		const unsigned state = packedLane( v.w );
+		if ( state >= 0x40000000u || ( state & 63u ) != ( fines >> 10 ) )
+			continue;
+		const unsigned support = ( state >> 6 ) & 4095u, cover = state >> 18;
+		return { support != 0u, cover != 0u, poreFraction( support ), poreFraction( cover ) };
+	}
+	return {};
+}
 inline Station surfaceStation( SurveyBuffer film, int col, int row, int u, int v, int n, int base, int end ) {
 	constexpr int first = 2 * width() * width() + 1;
 	if ( u < 0 ) {
@@ -450,8 +542,7 @@ inline Footprint rainFootprint( SurveyBuffer film, Position p, bool older = fals
 		return {};
 	int n = int( page.y ), base = int( table.z ), end = int( -table.y );
 	if ( ( n & 1 ) || page.y != float( n ) || float( end ) != -table.y || float( base ) != table.z ||
-		 ( base - 2 * count - 1 ) % ( n * n * localWords() ) != 0 ||
-		 base + tileCount( base, n ) * ( wakeCount( n ) + rimWords( n ) ) != end )
+		 ( base - 2 * count - 1 ) % ( n * n * localWords() ) != 0 || !completePage( base, n, end ) )
 		return {};
 	const auto x = projected( a.relativeCm.x, a.x, n ), y = projected( a.relativeCm.y, a.y, n );
 	const auto z = surfaceStation( film, a.x, a.y, x.site, y.site, n, base, end );
@@ -485,8 +576,7 @@ inline Surface placedSurface( SurveyBuffer film, Position p,
 		return {};
 	const int n = int( page.y ), base = int( table.z ), end = int( -table.y );
 	if ( n % 2 || page.y != float( n ) || float( end ) != -table.y || float( base ) != table.z ||
-		 ( base - first ) % ( n * n * localWords() ) != 0 ||
-		 base + tileCount( base, n ) * ( wakeCount( n ) + rimWords( n ) ) != end )
+		 ( base - first ) % ( n * n * localWords() ) != 0 || !completePage( base, n, end ) )
 		return {};
 	const auto ax = projected( a.relativeCm.x, a.x, n );
 	const auto ay = projected( a.relativeCm.y, a.y, n );

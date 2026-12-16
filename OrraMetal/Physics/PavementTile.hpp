@@ -91,6 +91,61 @@ struct Tile {
 	WeatherFootprint weather;
 	Border rim;
 	unsigned first{}, edgeStart{};
+	// Indexed into the owning packet, never into an old buffer across
+	// origin changes. The key is immutable until the next terrain survey.
+	unsigned poreFirst{};
+	static unsigned binding( const Uuid& id ) {
+		const auto* r = resources::Fabric::find( id );
+		if ( !r || r->data.stockId >= resources::Fabric::all.size() ||
+			 &resources::Fabric::all[r->data.stockId] != r || r->data.stockId >= 65535u )
+			return 65535u;
+		return r->data.stockId;
+	}
+	static unsigned absorbed( float saturation, const wetting::Memory& history,
+							  const wetting::SolidContact& body ) {
+		if ( !( body.connectedM > 0.f && body.kgM2 > history.lossKgM2 && saturation >= 0.f &&
+				saturation <= 1.f ) )
+			return 0u;
+		return 1u + unsigned( 4094.f * saturation + .5f );
+	}
+	static float coded( unsigned lane ) { return std::bit_cast<float>( street_film::positiveBase() + lane ); }
+	// The saturations are evaluated by the constitutive update, after
+	// compression and loss of material, never inferred from the coat.
+	void reportPores( V4* packet ) const {
+		if ( !poreFirst )
+			return;
+		for ( unsigned j = 0; j < bed.contacts.size(); ++j ) {
+			const auto& p = bed.contacts[j];
+			const auto& h = bed.phases[j];
+			const unsigned base = absorbed( h.base.lastSaturation, h.base, p.bond.support );
+			const unsigned top = absorbed( h.top.lastSaturation, h.top, p.bond.loose );
+			auto& row = packet[poreFirst + j];
+			row.w = coded( ( street_film::packedLane( row.w ) & 63u ) | ( base << 6 ) | ( top << 18 ) );
+		}
+	}
+	void bindPores( V4* packet, int directory, int station ) const {
+		for ( int k = 0; k < surface.n * surface.n; ++k ) {
+			const int index = station + k;
+			packet[directory + index / 4][index % 4] = float( poreFirst + bed.first[k] );
+		}
+		for ( unsigned j = 0; j < bed.contacts.size(); ++j ) {
+			const auto& id = bed.contacts[j].receiver;
+			const unsigned stock = binding( id.baseMatter ), fines = binding( id.coverMatter );
+			const unsigned x = unsigned( id.support ), tagged = unsigned( id.support >> 32 );
+			const auto y = tagged & ~0x20000000u;
+			const bool joint = stock == fabrication::Pointing || stock == fabrication::Sand;
+			auto& row = packet[poreFirst + j];
+			if ( !id.support || id.cover != ( id.support | ( uint64_t( 0x40000000u ) << 32 ) ) ||
+				 joint != ( tagged != y ) || stock == 65535u || fines == 65535u ) {
+				row = {};
+				continue;
+			}
+			row = { coded( x & 0x3fffffffu ), coded( ( x >> 30 ) | ( ( y & 0x0fffffffu ) << 2 ) ),
+					coded( ( y >> 28 ) | ( stock << 4 ) | ( ( fines & 1023u ) << 20 ) ), coded( fines >> 10 ) };
+		}
+		reportPores( packet );
+	}
+
 	V2 grossOut{}; // positive east and north transfers, before cancellation
 	double chargeM{};
 	uint64_t fingerprint{};

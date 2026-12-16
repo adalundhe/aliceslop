@@ -407,6 +407,7 @@ class StreetFilm {
 		auto t = a.settle( s.output.data() + a.first, s.reference, publishMedium( s, i ), 0., wetting::gravity,
 						   c.totalM, std::max( 0., c.totalM - a.chargeM ), c.open(), 0., nullptr, nullptr,
 						   where, impulse );
+		a.reportPores( s.output.data() );
 		reflect( c, t, c.totalM );
 	}
 	static int markerOffset( const State& s, const pavement::Tile& t ) {
@@ -493,6 +494,34 @@ class StreetFilm {
 			}
 		};
 		run( side, prepare );
+		// Publish variable, exact contact spans after all workers have
+		// clipped their triangles. Every local station, including a dry
+		// one, owns its own range. The sentinel closes the last station.
+		const int directory = street_film::poreStart( int( end ), n );
+		const int sites = street_film::siteCount( int( end ), n );
+		size_t next = street_film::poreFirst( int( end ), n );
+		for ( auto& tile : s.tiles ) {
+			if ( !tile.live() )
+				continue;
+			tile.poreFirst = unsigned( next );
+			next += tile.bed.contacts.size();
+			if ( next > street_film::packetLimit() )
+				throw std::length_error( "Pore record overflow" );
+		}
+		s.output.resize( next );
+		s.output[count].y = -float( next );
+		s.output[directory + sites / 4][sites % 4] = float( next );
+		// A tile has an even number of sites on each side. Separate
+		// tiles therefore never write the same packed directory word.
+		run( side, [&]( size_t row ) {
+			for ( int x = 0; x < side; ++x ) {
+				const auto& tile = s.tiles[index( x, int( row ) )];
+				if ( !tile.live() )
+					continue;
+				tile.bindPores( s.output.data(), directory,
+								( int( tile.first ) - offset ) / street_film::localWords() );
+			}
+		} );
 		if ( prior ) {
 			for ( int i = 0; i < count; ++i ) {
 				if ( !( percolation[i] > 0 ) )
@@ -865,6 +894,7 @@ class StreetFilm {
 									   true, c.intake ? s.bypass[c.intake].data() : nullptr, rain,
 									   std::max( 0., ( b.evaporated - oldEvaporated ) / dt ),
 									   s.output.data() + markerOffset( s, t ), floorCorner( s, i ) );
+					t.reportPores( s.output.data() );
 					reflect( c, v, h );
 					if ( v.passed > 0. ) {
 						if ( s.bank )

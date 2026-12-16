@@ -165,6 +165,48 @@ void poreReadback() {
 	bed.phases[0].base.lossKgM2 = 20.f;
 	check( !observed( first, 1000. )->pore, "Exhausted backing still has pores" );
 }
+void packedPores( const StreetFilm& s, V3 point ) {
+	namespace sf = street_film;
+	const auto hash = s.digest(), revision = s.revision();
+	std::vector<V4> data( s.words() );
+	check( s.pack( data ) == data.size(), "Missing pore readings" );
+	auto* film = data.data();
+	int support = 0, cover = 0, unresolved = 0, wet = 0;
+	for ( int x = -24; x <= 24; ++x )
+		for ( int y = -24; y <= 24; ++y ) {
+			const V3 p = point + V3{ float( x ) * 1.25f, float( y ) * 1.25f, 0.f };
+			auto parts = fabrication::paving( p.xy );
+			const auto key = street::course::at( p.xy ).address;
+			const unsigned stock = parts.body.data.stockId, fines = parts.deposit.data.stockId;
+			auto m = sf::poresAt( film, p, key.first, key.second, stock, fines );
+			auto b = s.surfaceHistory( p, parts.body.id, parts.body.material );
+			auto c = s.surfaceHistory( p, parts.deposit.id, parts.deposit.material );
+			check( m.supportValid == bool( b && b->pore ) && m.coverValid == bool( c && c->pore ),
+				   "Wrong connected recipient" );
+			if ( m.supportValid ) {
+				++support;
+				near( m.support, b->pore->fraction(), .000123, "Packed backing charge" );
+				wet += m.support > 0;
+			}
+			if ( m.coverValid ) {
+				++cover;
+				near( m.cover, c->pore->fraction(), .000123, "Packed deposit charge" );
+				wet += m.cover > 0;
+			}
+			unresolved += !b;
+			for ( auto mismatch :
+				  { sf::poresAt( film, p, key.first ^ 0x40000000u, key.second, stock, fines ),
+					sf::poresAt( film, p, key.first, key.second, stock + 1024u, fines ),
+					sf::poresAt( film, p, key.first, key.second, stock, fines + 1024u ),
+					sf::poresAt( film, p + V3{ 0, 0, 7 }, key.first, key.second, stock, fines ) } ) {
+				check( !mismatch.supportValid && !mismatch.coverValid, "Pore borrowed from other material" );
+			}
+		}
+	printf( "Pores at %.3f,%.3f support %d cover %d unknown %d wet %d\n", point.x, point.y, support, cover,
+			unresolved, wet );
+	check( support && cover, "Did not exercise both porous layers" );
+	check( s.digest() == hash && s.revision() == revision, "Reading pores changed the solve" );
+}
 void historyProbe( int sign ) {
 	const V3 origin{ sign * 1200.f, sign * 411.f, 0 };
 	Court court( origin );
@@ -176,6 +218,7 @@ void historyProbe( int sign ) {
 	const auto sample = [&]( const StreetFilm& w, V3 p ) {
 		return w.surfaceHistory( p, layer.id, layer.material );
 	};
+	packedPores( s, point );
 	auto state = sample( s, point );
 	check( state && state->layer == layer.id && state->material == layer.material &&
 			   state->pointCm.z == street::paviors::bed( point.xy ),
@@ -192,6 +235,7 @@ void historyProbe( int sign ) {
 	check( s.deposit( point, volume, { 0, .0002f, 0 }, supply( volume ) ), "History drop refused" );
 	Sump sump;
 	step( s, sump );
+	packedPores( s, point );
 	const auto fresh = sample( s, point );
 	const auto body = s.surfaceHistory( point, medium.body.id, medium.body.material );
 	const auto water = s.sample( point );

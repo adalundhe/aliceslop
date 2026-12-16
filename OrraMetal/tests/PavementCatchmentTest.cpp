@@ -211,7 +211,16 @@ Traces readStrikes( const StreetFilm& sheet, int side ) {
 		}
 		next += sf::rimWords( side );
 	}
-	check( next == int( packet.size() - 1 ), "unused crest storage" );
+	const int base = int( directory.z ), sites = sf::siteCount( base, side );
+	check( next == sf::poreStart( base, side ), "unused crest storage" );
+	float prior = float( sf::poreFirst( base, side ) );
+	for ( int k = 0; k <= sites; ++k ) {
+		const float now = sf::poreBound( packet.data(), k, base, side );
+		check( ( !k ? now == prior : now > prior ) && now <= float( packet.size() - 1 ) && floor( now ) == now,
+			   "unowned pore contact" );
+		prior = now;
+	}
+	check( prior == float( packet.size() - 1 ), "unused pore records" );
 	return t;
 }
 void impacts( int sign, int n ) {

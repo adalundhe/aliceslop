@@ -263,6 +263,55 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 	probes.push_back( V4{ -200, 7, 0, 0 } );
 	probes.push_back( V4{ 0, 0, 3.5f, 0 } );
 	probes.push_back( V4{ 0, 0, 0, 0 } );
+	// Exercise two receivers under the same hydraulic plane. The first
+	// also has the requested backing but a different cover. The site's
+	// directory is independent of the current depth and camera origin.
+	constexpr unsigned x = 0xf431abd3u, y = 0x16dba736u, stock = 51047u, fines = 40813u;
+	auto read = [&]( V3 p, unsigned f ) { return sf::poresAt( words.data(), p, x, y, stock, f ); };
+	auto old = read( {}, fines );
+	check( !old.supportValid && !old.coverValid, "No pore table accepted" );
+	const int sites = sf::siteCount( base, n ), lo = sf::poreFirst( base, n ), last = lo + 2 * sites;
+	words.resize( last + 1 );
+	words[N + 1].y = -float( last );
+	words[1 + end + sites / 4][sites % 4] = float( last );
+	auto lane = []( unsigned b ) { return std::bit_cast<float>( sf::positiveBase() + b ); };
+	for ( int j = 0; j <= sites; ++j ) {
+		words[1 + end + j / 4][j % 4] = float( lo + 2 * j );
+		if ( j == sites )
+			break;
+		words[1 + end + ( j + 1 ) / 4][( j + 1 ) % 4] = float( lo + 2 * j + 2 );
+		const unsigned h = ( j * 17u ) % 4096u, k = 4095u - h;
+		for ( unsigned alternate : { 1u, 0u } ) {
+			const unsigned f = fines - ( alternate << 10 );
+			const unsigned z = alternate ? 0u : ( ( h << 6 ) | ( k << 18 ) );
+			words[1 + lo + j * 2 + 1 - alternate] = {
+				lane( x % 0x40000000u ), lane( ( x >> 30 ) | ( ( y % 0x10000000u ) << 2 ) ),
+				lane( ( y >> 28 ) | ( stock << 4 ) | ( ( f % 1024u ) << 20 ) ), lane( ( f >> 10 ) | z ) };
+		}
+		const int tile = j / ( n * n ), k0 = j % ( n * n );
+		V4 pos{ ( tile % 4 - 2 + ( k0 % n + .5f ) / n ) * 50.f, ( tile / 4 - 2 + ( k0 / n + .5f ) / n ) * 50.f,
+				0, 1 };
+		const auto a = read( pos.xyz, fines ), b = read( pos.xyz, fines - 1024u );
+		check( a.supportValid == ( h > 0 ) && a.coverValid == ( k > 0 ) &&
+				   std::abs( a.support - sf::poreFraction( h ) ) < 1.e-6f &&
+				   std::abs( a.cover - sf::poreFraction( k ) ) < 1.e-6f && !b.supportValid && !b.coverValid,
+			   "Pore alias" );
+		probes.push_back( pos );
+		pos.w = 2.f;
+		probes.push_back( pos );
+	}
+
+	words[1 + end + sites / 4][sites % 4] -= 1.f;
+	auto shortTable = read( {}, fines );
+	check( !shortTable.supportValid && !shortTable.coverValid, "Short pore directory" );
+	words[1 + end + sites / 4][sites % 4] += 1.f;
+
+	words[1 + end].x += .25f;
+	auto shifted = read( {}, fines );
+	check( !shifted.supportValid && !shifted.coverValid, "Bad pore start" );
+	words[1 + end].x -= .25f;
+	probes.push_back( V4{ 0, 0, 7, 1 } );
+	probes.push_back( V4{ -250, 2, 0, 1 } );
 	NSError* failure = nil;
 	auto code = [NSString stringWithContentsOfFile:@"OrraMetal/Physics/StreetFilm.h"
 										  encoding:NSUTF8StringEncoding
@@ -270,11 +319,15 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 	check( code != nil, "Missing registered film sampler" );
 	code = [code stringByReplacingOccurrencesOfString:@"#pragma once" withString:@""];
 	code = [@"#include <metal_stdlib>\nusing namespace metal;\n" stringByAppendingString:code];
-	code = [code stringByAppendingString:
-					 @"\nkernel void checkSurvey(device const float4* field[[buffer(0)]],device const float4* "
-					 @"xy[[buffer(1)]],device float4* out[[buffer(2)]],uint i[[thread_position_in_grid]]){auto "
-					 @"a=street_film::surfaceAt(field,xy[i].xyz);out[i]=float4(a.levelCm,a.wetPotential,a."
-					 @"gradient);if(!a.valid)out[i]=float4(-10.f);}\n"];
+	code =
+		[code stringByAppendingString:
+				  @"\nkernel void checkSurvey(device const float4* field[[buffer(0)]],device const float4* "
+				  @"xy[[buffer(1)]],device float4* out[[buffer(2)]],uint i[[thread_position_in_grid]]){auto "
+				  @"a=street_film::surfaceAt(field,xy[i].xyz);out[i]=float4(a.levelCm,a.wetPotential,a."
+				  @"gradient);if(!a.valid)out[i]=float4(-10.f);"
+				  @"if(xy[i].w>0.f){auto m=street_film::poresAt(field,xy[i].xyz,0xf431abd3u,0x16dba736u,51047u,"
+				  @"xy[i].w==1.f?40813u:39789u);out[i]=float4(float(m.supportValid),float(m.coverValid),m."
+				  @"support,m.cover);}}\n"];
 	auto options = [MTLCompileOptions new];
 	if ( @available( macOS 15.0, * ) )
 		options.mathMode = safe ? MTLMathModeSafe : MTLMathModeFast;
@@ -312,6 +365,10 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 		auto s = sf::surfaceAt( words.data(), probes[i].xyz );
 		V4 wanted =
 			s.valid ? V4{ s.levelCm, s.wetPotential, s.gradient.x, s.gradient.y } : V4{ -10, -10, -10, -10 };
+		if ( probes[i].w > 0.f ) {
+			auto m = read( probes[i].xyz, probes[i].w == 1.f ? fines : fines - 1024u );
+			wanted = V4{ float( m.supportValid ), float( m.coverValid ), m.support, m.cover };
+		}
 		auto error = simd_reduce_max( simd_abs( out[i] - wanted ) );
 		if ( !( error <= 3.e-6f ) && misses < 3 )
 			printf( "DETAIL n%d x%.8g y%.8g CPU %.9g %.9g %.9g %.9g MSL %.9g %.9g %.9g %.9g\n", n, probes[i].x,
