@@ -40,6 +40,7 @@ struct Tile {
 	Sediment sediment;
 	Aeration gas;
 	uint64_t rainSeed{};
+	WeatherFootprint weather;
 	Border rim;
 	unsigned first{}, edgeStart{};
 	V2 grossOut{}; // positive east and north transfers, before cancellation
@@ -121,12 +122,12 @@ struct Tile {
 		};
 		const bool raining = resolve && supply > 0 && rain.fraction > 0 && source < 0;
 		if ( raining )
-			Pours::distribute( rain, rainSeed, n * n, supply * rain.fraction, shareM,
-							   [&]( int k, const Landing& drop, double charge ) {
-								   const auto& a = surface.film[k];
-								   impacts.drops[k].impact( drop, charge, f, normal, a.depthM, a.covered,
-															rain.capture );
-							   } );
+			weather.deliver( rain, rainSeed, n, supply * rain.fraction, shareM,
+							 [&]( int k, const Landing& drop, double charge ) {
+								 const auto& a = surface.film[k];
+								 impacts.drops[k].impact( drop, charge, f, normal, a.depthM, a.covered,
+														  rain.capture );
+							 } );
 
 		for ( int y = 0; y < n; ++y )
 			for ( int x = 0; x < n; ++x ) {

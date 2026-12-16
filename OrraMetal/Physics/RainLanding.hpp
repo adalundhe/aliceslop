@@ -218,4 +218,78 @@ struct Pours {
 		}
 	}
 };
+// Exposure is measured once on the weather support. Changing the
+// hydraulic resolution must not shift shelter, move a raindrop, or
+// change its arrival time. Work in integer units of 1/(side*n) pages
+// so overlap also holds when a sixth crosses two eighths.
+struct WeatherFootprint {
+	static constexpr int side = street_film::maximumSide();
+	static_assert( side == 8 );
+	uint64_t exposed = ~uint64_t{};
+	template <class Visit> static void overlap( int u, int v, int from, int to, Visit visit ) {
+		const int x = u * to, y = v * to;
+		const int loX = x / from, loY = y / from;
+		for ( int j = loY; j * from < y + to; ++j )
+			for ( int i = loX; i * from < x + to; ++i ) {
+				const int w = std::min( x + to, ( i + 1 ) * from ) - std::max( x, i * from );
+				const int h = std::min( y + to, ( j + 1 ) * from ) - std::max( y, j * from );
+				visit( i + j * to, w * h );
+			}
+	}
+	float sky( int u, int v, int n ) const {
+		if ( n == side )
+			return float( ( exposed >> ( u + v * side ) ) & 1u );
+		if ( !exposed || exposed == ~uint64_t{} )
+			return exposed ? 1.f : 0.f;
+		int sum = 0;
+		overlap( u, v, n, side, [&]( int k, int a ) {
+			if ( exposed & ( 1ull << k ) )
+				sum += a;
+		} );
+		return float( sum ) / float( side * side );
+	}
+	template <class Exposure, class Accept>
+	void deliver( const Shower& rain, uint64_t key, int n, double totalM, Exposure weight,
+				  Accept transfer ) const {
+		if ( n == side ) {
+			Pours::distribute( rain, key, n * n, totalM, weight, transfer );
+			return;
+		}
+		if ( n <= 0 || n > side || n % 2 )
+			throw std::invalid_argument( "Unknown storm footprint" );
+		constexpr int count = side * side;
+		std::array<double, count> through{};
+		for ( int k = 0; k < n * n; ++k ) {
+			const auto seen = sky( k % n, k / n, n );
+			if ( seen > 0. )
+				through[k] = weight( k ) / seen;
+		}
+		// Carry the fractions of the drop that still reach the street
+		// after an open grate has intercepted its share of the shower.
+		if ( side % n == 0 ) {
+			auto owner = [&]( int j ) { return ( j % side ) * n / side + n * ( ( j / side ) * n / side ); };
+			Pours::distribute(
+				rain, key, count, totalM,
+				[&]( int j ) { return ( exposed & ( 1ull << j ) ) ? through[owner( j )] : 0.; },
+				[&]( int j, const Landing& drop, double q ) {
+					transfer( owner( j ), drop, q * ( n * n ) / count );
+				} );
+			return;
+		}
+		std::array<double, count> left{};
+		for ( int j = 0; j < count; ++j ) {
+			if ( !( exposed & ( 1ull << j ) ) )
+				continue;
+			overlap( j % side, j / side, side, n, [&]( int k, int a ) { left[j] += through[k] * a; } );
+		}
+		Pours::distribute(
+			rain, key, count, totalM, [&]( int j ) { return left[j]; },
+			[&]( int j, const Landing& event, double q ) {
+				overlap( j % side, j / side, side, n, [&]( int k, int a ) {
+					if ( through[k] > 0. )
+						transfer( k, event, q * ( n * n ) / count * ( through[k] * a / left[j] ) );
+				} );
+			} );
+	}
+};
 } // namespace orra::physics::pavement

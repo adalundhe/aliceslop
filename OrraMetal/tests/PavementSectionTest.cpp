@@ -29,7 +29,7 @@ void square( Grid& g, float x0, float x1, float y0, float y1, const auto& z, boo
 void analytic() {
 	// Known rise across a rectangular slab. At half rising head the
 	// wetted plan is half, the integrated mean depth is one eighth.
-	for ( int n : { 1, 2, 4, 8, 16 } )
+	for ( int n : { 1, 2, 3, 4, 6, 7, 8, 11, 13, 16, 35, 63, 99, 125, 127, 128 } )
 		for ( bool flip : { false, true } ) {
 			Grid g( n );
 			square( g, 0, 50, 0, 50, []( float x, float ) { return .04f * x - 1.f; }, flip );
@@ -102,7 +102,7 @@ void ledge() {
 void convergence() {
 	double worstV = 0, worstA = 0, worstH = 0, integral[4]{};
 	int trials = 0;
-	for ( int n : { 1, 2, 4, 8, 16, 32 } ) {
+	for ( int n : { 1, 2, 4, 6, 8, 16, 32 } ) {
 		Grid g( n );
 		// One narrow joint, two different slopes, a chip and two footway
 		// crossfalls. Cut at fixed physical coordinates for every layout.

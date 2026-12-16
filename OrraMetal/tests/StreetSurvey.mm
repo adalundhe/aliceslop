@@ -18,7 +18,7 @@ void ranges() {
 	for ( int i = 0; i <= 64000; ++i ) {
 		const float r = i / 20000.f;
 		const float wet = float( i % 1024 ) / 1023.f;
-		const float sky = float( i % 5 ) * .25f;
+		const float sky = float( i % 17 ) / 16.f;
 		const float record = sf::markCoating( wet, sky, r );
 		const auto c = sf::coating( record );
 		check( record <= -1 && std::isnormal( record ) && c.cover == wet && c.sky == sky && c.grainMm >= last,
@@ -44,7 +44,8 @@ void trial( id<MTLDevice> device, bool safe ) {
 				float z = ( k % 3 - 1 ) * 1.116f - .627f;
 				const float wet = k % 5 == 0 ? 0.f : ( k % 2 ? .5f : 1.f );
 				words.push_back( V4{ z, wet, ( k & 1 ? .07f : -.215f ), .017f * k } );
-				const float sky = .25f * float( k % 5 );
+				// Untagged pages used the original quarter-area sky code.
+				const float sky = ( i + j ) % 3 ? float( k % 17 ) / 16.f : float( k % 5 ) / 4.f;
 				const float scale = .013f + .035f * k;
 				const float encoded = ( i + j ) % 3 ? sf::markCoating( .125f, sky, scale ) : .125f + 8.f * sky;
 				const auto contact = sf::coating( encoded );

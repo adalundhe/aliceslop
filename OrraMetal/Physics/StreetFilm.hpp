@@ -134,6 +134,11 @@ struct Balance {
 	double initialM3{}, dripM3{}, incidentM3{}, infiltratedM3{}, evaporatedM3{};
 	double drainedM3{}, overflowM3{}, departedM3{}, ejectedM3{};
 	double storedM3{}, mobileM3{}, exposedM2{}, changeM3{};
+	// Diagnostic partition, already included in storage.
+	// Pore water remains on the site. Only percolation crosses the bottom.
+	double poreM3{};
+	double surfaceCoatM3() const { return storedM3 - mobileM3 - poreM3; }
+
 	double errorM3() const {
 		return initialM3 + dripM3 + incidentM3 + changeM3 -
 			   ( infiltratedM3 + evaporatedM3 + drainedM3 + overflowM3 + departedM3 + ejectedM3 + storedM3 );
@@ -447,9 +452,10 @@ class StreetFilm {
 								 s.output.data() + first );
 					tile.first = first;
 				}
+				tile.weather.exposed = s.skyAtlas[i];
 				for ( int v = 0; v < n; v++ )
 					for ( int u = 0; u < n; u++ ) {
-						tile.surface.film[u + n * v].sky = float( ( s.skyAtlas[i] >> ( u + n * v ) ) & 1u );
+						tile.surface.film[u + n * v].sky = tile.weather.sky( u, v, n );
 					}
 				const bool newSite = owners[i] < 0;
 				const auto a = tile.settle( s.output.data() + first, s.reference, surfaceMedium( s, i ),
@@ -954,7 +960,7 @@ class StreetFilm {
 						const V2 local = world - s.originCm.xy;
 						if constexpr ( requires { profile.subdivisions; } ) {
 							static_assert( street_film::maximumSide() * street_film::maximumSide() <= 64 );
-							const auto n = profile.subdivisions;
+							constexpr int n = pavement::WeatherFootprint::side;
 							const float step = pitch / n;
 							c.skySites = uint8_t( n * n );
 							uint64_t mask = 0;
@@ -2135,6 +2141,8 @@ public:
 		for ( const auto& c : state().cell ) {
 			receipt.storedM3 += c.totalM * area;
 			receipt.mobileM3 += std::max( 0., c.totalM - c.holdM ) * area;
+			receipt.poreM3 +=
+				std::max( 0., std::min( { .001 * double( c.poreMm ), c.totalM, double( c.holdM ) } ) ) * area;
 		}
 		return receipt;
 	}

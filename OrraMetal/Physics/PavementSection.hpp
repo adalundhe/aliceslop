@@ -303,7 +303,7 @@ struct Patch {
 		for ( auto& x : edge )
 			x.clear();
 	}
-	void take( const Polygon& q, double x, double y, double dx ) {
+	void take( const Polygon& q, double x, double y, double right, double top ) {
 		if ( q.n < 3 )
 			return;
 		const auto n = bed.pieces.size();
@@ -323,13 +323,13 @@ struct Patch {
 			if ( a.x == b.x ) {
 				if ( a.x == x )
 					emit( West, a.y - y, b.y - y );
-				if ( a.x == x + dx )
+				if ( a.x == right )
 					emit( East, a.y - y, b.y - y );
 			}
 			if ( a.y == b.y ) {
 				if ( a.y == y )
 					emit( South, a.x - x, b.x - x );
-				if ( a.y == y + dx )
+				if ( a.y == top )
 					emit( North, a.x - x, b.x - x );
 			}
 		}
@@ -377,18 +377,25 @@ struct Grid {
 		};
 		const Polygon t{ { point( a ), point( b ), point( c ) }, 3 };
 		const V3 lo = simd_min( a, simd_min( b, c ) ), hi = simd_max( a, simd_max( b, c ) );
-		const int x0 = int( lo.x / pitch ), x1 = std::min( n, int( std::ceil( hi.x / pitch ) ) );
-		const int y0 = int( lo.y / pitch ), y1 = std::min( n, int( std::ceil( hi.y / pitch ) ) );
+		// Name an edge by its lattice coordinate on both sides. Adding one
+		// rounded pitch to the last origin can miss a boundary even on a
+		// flat slab (e.g. 50/6 cm). The clipped ordinate is authoritative.
+		auto index = [this]( double x ) { return x * n / spanCm; };
+		auto line = [this]( int k ) { return spanCm * k / n; };
+		const int x0 = int( index( lo.x ) ), x1 = int( std::ceil( index( hi.x ) ) );
+		const int y0 = int( index( lo.y ) ), y1 = int( std::ceil( index( hi.y ) ) );
 		Polygon p, q, r;
 		for ( int y = y0; y < y1; ++y ) {
-			p.clip<true, true>( t, y * pitch );
-			r.clip<true, false>( p, ( y + 1 ) * pitch );
+			const double bottom = line( y ), top = line( y + 1 );
+			p.clip<true, true>( t, bottom );
+			r.clip<true, false>( p, top );
 			for ( int x = x0; x < x1; ++x ) {
-				p.clip<false, true>( r, x * pitch );
-				q.clip<false, false>( p, ( x + 1 ) * pitch );
+				const double left = line( x ), right = line( x + 1 );
+				p.clip<false, true>( r, left );
+				q.clip<false, false>( p, right );
 				auto& part = ( *this )( x, y );
 				const double prior = part.bed.areaCm2;
-				part.take( q, x * pitch, y * pitch, pitch );
+				part.take( q, left, bottom, right, top );
 				if ( part.bed.areaCm2 > prior )
 					visit( x + n * y, q, part.bed.areaCm2 - prior );
 			}

@@ -1,6 +1,7 @@
 #include "City.hpp"
 #include "Physics/StreetFilm.hpp"
 #include <cstdio>
+#include <string_view>
 #include <stdexcept>
 
 namespace {
@@ -92,6 +93,9 @@ void mass( const StreetFilm& film, const Gullies& drain ) {
 	near( e.massKg, 0, 1.e-8, "Unaccounted mass" );
 	near( e.saltKg, 0, 1.e-9, "Unaccounted dissolved mass" );
 	near( e.enthalpyJ, 0, 1.e-3, "Unaccounted heat" );
+	const auto& intake = film.drainageBalance();
+	near( intake.toSumpM3, b.drainedM3, 1.e-10, "Hydraulic and surface discharges disagree" );
+	check( intake.overlandM3() >= -1.e-11, "Overdraft in surface discharge" );
 	auto m = film.transport();
 	near( m.errKg(), 0, 1.e-9, "Missing sediment mass" );
 	near( m.errM3(), 0, 1.e-12, "Missing air volume" );
@@ -100,7 +104,7 @@ void mass( const StreetFilm& film, const Gullies& drain ) {
 void weatherStep( StreetFilm& film, Gullies& g, double rate, bool reverse = false, float wind = 1 ) {
 	weather::Exposure e;
 	e.airC = 18;
-	e.rain = rate > 0 ? 1 : 0;
+	e.rain = std::clamp( float( rate / FOrraPrecipitation::Profile.data.peakMmPerHour ), 0.f, 1.f );
 	e.relativeHumidity = .74f;
 	e.windMps = { wind, 0, 0 };
 	field::Column c;
@@ -117,6 +121,18 @@ void observed( int sign ) {
 	Gullies empty;
 	film.setPavedDomain( street, cover, {}, 0, Cycle{}, 8 );
 	auto footprint = film.balance().exposedM2;
+	for ( int n : { 2, 4, 6 } ) {
+		auto broad = fresh();
+		broad.setPavedDomain( street, cover, {}, 0, Cycle{}, n );
+		near( broad.balance().exposedM2, footprint, 1.e-10, "Changing the flow mesh changed the actual roof" );
+		auto at = broad.sample( street.centre + V3{ 3.f, 18.f, 0.f } );
+		near( at.skyFraction, 1. - n / 8., 1.e-8, "Thin roof lost at receiver" );
+		weatherStep( broad, empty, 50 );
+		near( broad.balance().incidentM3,
+			  footprint * .05 * ( StreetFilm::intervals / double( SimulationHz ) ) / 3600., 1.e-11,
+			  "Wrong footprint in source" );
+		mass( broad, empty );
+	}
 	near( footprint, 36. - 6. * .0625, 1.e-10, "Narrow roof disappeared at contact" );
 	V3 a = street.centre + V3{ 3.f, 18.f, 0 };
 	auto b = a + V3{ 6.25, 0, 0 };
@@ -199,8 +215,83 @@ Stats storm( int sign, double rate, int order, bool blocked ) {
 	fflush( stdout );
 	return { full.incidentM3, full.mobileM3, work.gasLeft, gone, later.detached, full.storedM3 };
 }
+// A common storm depth, shallow enough for pavement retention to dominate.
+// The intermittent case receives the same time-integrated wetting as the
+// steady one. Separate direct falls into a slot from overland discharge.
+struct Delivery {
+	double peak{}, first{ -1 }, pore{}, coat{}, mobile{}, infiltration{}, vapor{}, drain{}, direct{},
+		residual{};
+};
+Delivery light( int sign, int order, int every, int length, bool sealed = false ) {
+	BasinFixture street( sign );
+	Cover cover{ {}, street.centre, false, 0 };
+	auto film = fresh();
+	film.setPavedDomain( street, cover, {}, 0, Cycle{}, order );
+	Gullies g;
+	g.closed = sealed;
+	constexpr int hz = SimulationHz / StreetFilm::intervals;
+	static_assert( hz * StreetFilm::intervals == SimulationHz );
+	const double rate = 120. / length;
+	Delivery result;
+	for ( int i = 0; i < 80 * hz; ++i ) {
+		const bool on = every == 1 ? i < length * hz : ( i / hz ) % every == 0;
+		weatherStep( film, g, on ? rate : 0., false, 0 );
+		if ( ( i + 1 ) % hz == 0 ) {
+			mass( film, g );
+			const auto b = film.balance();
+			check( b.poreM3 >= 0 && b.surfaceCoatM3() >= -1.e-11 &&
+					   film.drainageBalance().overlandM3() >= -1.e-11,
+				   "Overlapping water stores" );
+			if ( b.mobileM3 > 1.e-12 && result.first < 0 )
+				result.first = ( i + 1 ) / hz;
+			result.peak = std::max( result.peak, b.mobileM3 );
+		}
+	}
+	auto b = film.balance();
+	near( b.incidentM3, .0012, 2.e-9, "Equal storm depth" );
+	if ( sealed )
+		check( g.ledger[0] == 0 && g.ledger[1] == 0 && b.drainedM3 == 0, "Blocked drain removed water" );
+	else
+		check( film.drainageBalance().throughM3 > 0, "No direct precipitation in open slots" );
+	result.pore = b.poreM3;
+	result.coat = b.surfaceCoatM3();
+	result.mobile = b.mobileM3;
+	result.infiltration = b.infiltratedM3;
+	result.vapor = b.evaporatedM3;
+	result.drain = film.drainageBalance().overlandM3();
+	result.direct = film.drainageBalance().throughM3;
+	result.residual = b.errorM3();
+	printf( "site=%d n=%d closed=%d rate_mm_h=%g period=%d duration_s=%d total_s=80 incident_mL=%.9g "
+			"first_s=%g peak_mL=%.9g pore_mL=%.9g coat_mL=%.9g mobile_mL=%.9g bottom_mL=%.9g vapor_mL=%.9g "
+			"surfaceDrain_mL=%.9g slot_mL=%.9g volumeChange_mL=%.9g residual_mL=%.9g\n",
+			sign, order, int( sealed ), rate, every, length, b.incidentM3 * 1.e6, result.first,
+			result.peak * 1.e6, result.pore * 1.e6, result.coat * 1.e6, result.mobile * 1.e6,
+			result.infiltration * 1.e6, result.vapor * 1.e6, result.drain * 1.e6, result.direct * 1.e6,
+			b.changeM3 * 1.e6, result.residual * 1.e6 );
+	fflush( stdout );
+	return result;
+}
+void mist( int sign, int order ) {
+	auto steady = light( sign, order, 1, 80 ), shower = light( sign, order, 1, 20 );
+	auto pulses = light( sign, order, 4, 20 );
+	check( steady.pore + steady.coat > 0 && shower.pore + shower.coat > 0, "No shallow retention" );
+	check( std::abs( steady.pore - shower.pore ) + std::abs( steady.coat - shower.coat ) > 1.e-10,
+		   "No rate sensitivity" );
+	check( std::abs( shower.pore - pulses.pore ) + std::abs( shower.coat - pulses.coat ) > 1.e-10,
+		   "No delivery history" );
+	light( sign, order, 1, 20, true );
+}
 } // namespace
-int main() {
+int main( int argc, char** argv ) {
+	if ( argc > 1 ) {
+		check( argc >= 3 && argc <= 4 && std::string_view( argv[1] ) == "--mist",
+			   "Expected --mist positive|negative [fine]" );
+		auto site = std::string_view( argv[2] );
+		check( site == "positive" || site == "negative", "Missing orientation" );
+		check( argc == 3 || std::string_view( argv[3] ) == "fine", "Invalid resolution" );
+		mist( site == "positive" ? 1 : -1, argc == 4 ? 8 : 4 );
+		return 0;
+	}
 	for ( int sign : { -1, 1 } ) {
 		observed( sign );
 		for ( int n : { 4, 8 } ) {

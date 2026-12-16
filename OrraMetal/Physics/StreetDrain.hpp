@@ -50,6 +50,9 @@ struct Balance {
 	double airborneM3{};
 	liquids::Charge airborne{};
 	Advection arrested{};
+	// Gross inflow from the film. The same receiver also takes intercepted
+	// rain and already airborne water, and may return liquid under surcharge.
+	double overlandM3() const { return toSumpM3 - throughM3 - airborneM3; }
 };
 struct Volume {
 	double signedM3{};

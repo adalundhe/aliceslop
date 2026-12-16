@@ -217,6 +217,12 @@ void run( const Spec& s ) {
 			"salt_kg=%.6g enthalpy_J=%.6g sediment_kg=%.6g gas_m3=%.6g impact_J=%.6g\n",
 			z.rainEnergy, z.crestEnergy, z.gasLeft, z.detached, b.errorM3(), err.massKg, err.saltKg,
 			err.enthalpyJ, z.errKg(), z.errM3(), energy );
+	const auto& outlet = film.drainageBalance();
+	printf( "pore_L=%.12g coating_L=%.12g slot_L=%.12g overland_L=%.12g returning_L=%.12g airborne_L=%.12g\n",
+			1000. * b.poreM3, 1000. * b.surfaceCoatM3(), 1000. * outlet.throughM3, 1000. * outlet.overlandM3(),
+			1000. * outlet.toRoadM3, 1000. * outlet.airborneM3 );
+	require( b.poreM3 >= 0 && b.surfaceCoatM3() >= -1.e-9 && outlet.overlandM3() >= -1.e-9,
+			 "overlapping surface charges" );
 	timing.report();
 	rusage u{};
 	if ( !getrusage( RUSAGE_SELF, &u ) )

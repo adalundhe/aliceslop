@@ -61,6 +61,71 @@ void moment() {
 	empty.accept( dry, .001 );
 	need( empty.read( 2, 0., 0. ).fraction == 0, "Paid transfer from an empty column" );
 }
+void independentRain() {
+	Catchment c;
+	c.accept( weather( 3 ), .0001 );
+	unsigned checks = 0;
+	for ( uint64_t mask : std::array<uint64_t, 5>{ ~0ull, 1ull, 0x70f1f0cc3678cafeull, 0ull, 1ull << 63 } ) {
+		WeatherFootprint w{ mask };
+		const double open = std::popcount( mask ) / 64.;
+		const auto key = rainKey( V2{ -750, 650 } );
+		for ( unsigned interval : { 0u, 7u, 13u } ) {
+			const auto sky = c.read( interval, 0., 0. );
+			for ( double h : { .000000004, .0000025, .000075, .003 } ) {
+				std::array<double, 64> reference{};
+				for ( int n : { 8, 6, 4, 2 } ) {
+					std::array<double, 64> charge{};
+					double seen = 0., total = 0.;
+					const auto amount = [&]( int i ) { return w.sky( i % n, i / n, n ); };
+					for ( int i = 0; i < n * n; ++i ) {
+						auto part = amount( i );
+						seen += part;
+						auto mark = street_film::markCoating( .372f, part, .41f );
+						need( street_film::coating( mark ).sky == part, "Fractional shelter lost" );
+					}
+					need( near( seen / ( n * n ), open ), "Solver resolution changed exposed area" );
+					w.deliver( sky, key, n, h * open, amount, [&]( unsigned i, const Landing&, double q ) {
+						need( q > 0 && amount( i ) > 0, "Roof accepted rain" );
+						charge[i] += q / ( n * n );
+						total += q / ( n * n );
+					} );
+					need( near( total, h * open ), "Reprojection created water" );
+					if ( n == 8 )
+						reference = charge;
+					else {
+						std::array<double, 64> expected{};
+						for ( int j = 0; j < n * n; ++j )
+							for ( int i = 0; i < 64; ++i ) {
+								const double dx =
+									std::max( 0., std::min( ( i % 8 + 1 ) / 8., ( j % n + 1 ) / double( n ) ) -
+													  std::max( ( i % 8 ) / 8., ( j % n ) / double( n ) ) );
+								const double dy =
+									std::max( 0., std::min( ( i / 8 + 1 ) / 8., ( j / n + 1 ) / double( n ) ) -
+													  std::max( ( i / 8 ) / 8., ( j / n ) / double( n ) ) );
+								expected[j] += reference[i] * dx * dy * 64.;
+							}
+						for ( int j = 0; j < n * n; ++j ) {
+							need( near( expected[j], charge[j] ), "Storm moved when receiver refined" );
+							++checks;
+						}
+					}
+					auto intercepted = [&]( int i ) { return i % 3 ? amount( i ) : 0.f; };
+					double available = 0, received = 0;
+					for ( int i = 0; i < n * n; ++i )
+						available += intercepted( i ) * h / ( n * n );
+					w.deliver( sky, key, n, available, intercepted, [&]( int k, const Landing&, double q ) {
+						need( intercepted( k ) > 0., "Intercepted rain charged twice" );
+						received += q / ( n * n );
+					} );
+					need( near( received, available ), "Problem remapping after a bypass" );
+				}
+			}
+		}
+	}
+	printf(
+		"Area-integrated identical rain at 2, 4, 6, 8 subdivisions, %u receiver comparisons plus bypasses\n",
+		checks );
+}
 void rainSpectrum() {
 	Catchment c;
 	c.accept( weather( 3 ), .0001 );
@@ -214,6 +279,7 @@ void drift() {
 int main() {
 	moment();
 	rainSpectrum();
+	independentRain();
 	exposure();
 	pulse();
 	drift();

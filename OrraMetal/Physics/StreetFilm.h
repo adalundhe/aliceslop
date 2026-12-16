@@ -182,14 +182,32 @@ struct Coating {
 };
 inline float markCoating( float cover, float sky, float roughMm ) {
 	const unsigned c = unsigned( floor( 1023.f * min( 1.f, max( 0.f, cover ) ) + .5f ) );
-	const unsigned s = unsigned( floor( 4.f * min( 1.f, max( 0.f, sky ) ) + .5f ) );
+	const unsigned sixteenths = unsigned( floor( 16.f * min( 1.f, max( 0.f, sky ) ) + .5f ) );
+	const unsigned s = sixteenths >> 2;
 	const float h = max( 0.f, roughMm );
 	// A monotone bounded coordinate gives the finest grain the
 	// smallest absolute steps. No exceptional exponent or NaN payload.
 	const unsigned g = min( 2046u, unsigned( floor( ( 2047.f * h ) / ( h + .5f ) + .5f ) ) );
+	// A partial roof over a wider solver cell may leave 1/16 of
+	// that cell exposed. Preserve every prior quarter code. Between
+	// them use a disjoint exponent for each whole quarter, with two
+	// mantissa bits for the remainder, 11 for grain and 10 for cover.
+	if ( sixteenths & 3u )
+		return -float( ( 1u << 23 ) | ( ( sixteenths & 3u ) << 21 ) | ( g << 10 ) | c ) * float( 2u << s );
 	return -float( 1u + ( s << 21 ) + ( g << 10 ) + c );
 }
 inline Coating coating( float x ) {
+	if ( x <= -16777216.f && x > -268435456.f ) {
+		const unsigned bits = unsigned( -x );
+		const unsigned q = bits >= ( 1u << 27 )	  ? 3u
+						   : bits >= ( 1u << 26 ) ? 2u
+						   : bits >= ( 1u << 25 ) ? 1u
+												  : 0u;
+		const unsigned lane = bits >> ( 1u + q );
+		const unsigned g = ( lane >> 10 ) & 2047u;
+		return { float( lane & 1023u ) / 1023.f, float( q * 4u + ( ( lane >> 21 ) & 3u ) ) / 16.f,
+				 .5f * float( g ) / float( max( 1u, 2047u - g ) ) };
+	}
 	if ( x <= -1.f && x >= -10485760.f ) {
 		const unsigned word = unsigned( -x ) - 1u;
 		const unsigned g = ( word >> 10 ) & 2047u;
