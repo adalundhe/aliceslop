@@ -679,11 +679,21 @@ inline float arrivalRadiusMm( const physics::field::Arrival& b, unsigned band, d
 // The guard resolves individual splashes at an authored rate under a
 // driving shower. It never creates an incident. Return to eligibility
 // consumes local liquid flux, then wait for an actual delivered drop.
-inline double pumpRate( const Catchment& bins ) {
+// Meter time in equivalent seconds of full rain on the exposed glass.
+// Ground flux limits the frequency in drizzle, even when a fast-moving
+// camera collects more drops per square metre than the ground. At grazing
+// angles or with partial shelter, use the harmonic mean with the incoming
+// normal flux. Both inputs already include precipitation strength. Multiplying
+// them would count the same change in intensity twice.
+inline double pumpRate( const Catchment& bins, float liquid ) {
 	double arriving = 0.;
 	for ( const auto& wet : bins )
 		arriving += wet.kgM2S;
-	return std::min( 1., arriving / double( FOrraPrecipitation::LiquidKgM2S( .42f ) ) );
+	const double peak = FOrraPrecipitation::LiquidKgM2S( 1.f );
+	const double ground = FOrraPrecipitation::LiquidKgM2S( liquid );
+	if ( !( ground > 0. ) || !( arriving > 0. ) )
+		return 0.;
+	return ( ground / peak ) * std::min( 1., 2. * arriving / ( ground + arriving ) );
 }
 inline void closeGroup( Film& film ) {
 	film.guardSeconds += film.deferredSeconds;
@@ -752,11 +762,13 @@ inline bool passesHood( const Design& a, V2 point, V2 tangentMps, float approach
 
 template <class Advance>
 inline void supply( Film& film, const Design& a, const Coating& coat, const FilmStep& f, const Catchment& bins,
-					Variation seed, Advance&& advance ) {
+					Variation seed, Advance&& advance, float liquid = 1.f ) {
 	film.contacts = {};
 	double rate = 0.;
 	for ( const auto& bin : bins )
 		rate += bin.dropsM2S;
+	if ( liquid <= 0.f )
+		rate = 0.;
 	if ( rate == 0. || f.discontinuity )
 		closeGroup( film );
 	if ( rate == 0. ) {
@@ -773,7 +785,7 @@ inline void supply( Film& film, const Design& a, const Coating& coat, const Film
 		film.wait = -std::log( sample( 1 ) );
 	}
 	const double dose = rate * ( double( a.outerMm ) * a.outerMm * pi * 1.e-6 ) * f.seconds;
-	const double recharge = pumpRate( bins );
+	const double recharge = pumpRate( bins, liquid );
 	auto elapse = [&]( float dt ) {
 		film.guardSeconds = std::max( 0., film.guardSeconds - recharge * dt );
 		advance( dt );
@@ -1294,6 +1306,7 @@ struct Expose {
 	using Services = Catchment;
 	using Reply = Film;
 	FilmStep step;
+	float liquid = 1.f;
 	Reply initial() const { return {}; }
 };
 struct Filter {
@@ -1301,10 +1314,10 @@ struct Filter {
 	const Film& film() const { return glass.state; }
 	const Design& dimensions() const { return glass.base->data; }
 	auto receive( const Expose& exposure, const Film& ) const {
-		return fx::defer<Film, Error, Catchment>( [self = *this,
-												   step = exposure.step]( const Catchment& bins ) {
+		return fx::defer<Film, Error, Catchment>( [self = *this, step = exposure.step,
+												   liquid = exposure.liquid]( const Catchment& bins ) {
 			using R = fx::Result<Film, Error>;
-			if ( !valid( step, bins ) )
+			if ( !( liquid >= 0.f && liquid <= 1.001f ) || !valid( step, bins ) )
 				return R::failure( Error::InvalidExposure );
 			const auto& a = self.dimensions();
 			const auto& tag = self.glass.variant;
@@ -1323,10 +1336,13 @@ struct Filter {
 			const V2 force = step.mount.tangent( step.gravityMps2 - dv / step.seconds );
 			next.loadMps2 = force;
 			const float decay = drying( step );
-			supply( next, a, coat, step, bins, seed, [&]( float dt ) {
-				if ( ( next.count || next.trail.used ) && dt > 0.f )
-					move( next, a, coat, force, dt, decay );
-			} );
+			supply(
+				next, a, coat, step, bins, seed,
+				[&]( float dt ) {
+					if ( ( next.count || next.trail.used ) && dt > 0.f )
+						move( next, a, coat, force, dt, decay );
+				},
+				liquid );
 			++next.revision;
 			return R::success( next );
 		} );
@@ -1351,9 +1367,10 @@ inline void clear( Registry& world, Entity camera ) {
 	if ( !world.replace( camera, Filter{ { old.base, {}, old.variant } } ) )
 		throw std::logic_error( "Cannot reset a stale front element" );
 }
-inline void commit( Registry& world, Entity camera, FilmStep step, const Catchment& arrivals ) {
+inline void commit( Registry& world, Entity camera, FilmStep step, const Catchment& arrivals,
+					float liquid = 1.f ) {
 	const auto& old = read( world, camera ).glass;
-	auto next = camera.send( Expose{ step } ).run( Context<Catchment>{ world, arrivals } );
+	auto next = camera.send( Expose{ step, liquid } ).run( Context<Catchment>{ world, arrivals } );
 	if ( !next )
 		throw std::runtime_error( "Camera rejected a precipitation event" );
 	if ( !world.replace( camera, Filter{ { old.base, std::move( next ).value(), old.variant } } ) )
@@ -1383,7 +1400,7 @@ inline void expose( Registry& world, Entity camera, const physics::field::Column
 							   : Catchment{};
 	commit( world, camera,
 			{ pose, speed, gravity, seconds, air.air.airC, air.air.humidity, cut, air.air.rain > 0.f },
-			delivered );
+			delivered, air.air.rain );
 }
 
 struct Packet {

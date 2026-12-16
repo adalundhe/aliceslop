@@ -315,6 +315,52 @@ void pressThenRelease() {
 				 "control leaves a clear path.\n",
 				 remaining, furthest, late * late, simd_length( wet.beads[0].pinningMm ) );
 }
+// Whole-camera path including incident direction and sky visibility.
+// Count only first arrivals. A detached tip is water from a previous hit.
+void severity( float wind ) {
+	const auto& a = base.data;
+	constexpr unsigned minute = 60 * 120;
+	const auto stand = mount( {}, V3{ 1, 0, 0 }, a );
+	const auto open = []( V3, V3 ) { return false; };
+	const auto roof = []( V3, V3 ) { return true; };
+	unsigned prior = 0;
+	for ( float rain : { 0.f, .06f, .25f, .5f, .8f, 1.f } ) {
+		Registry world;
+		auto camera = world.create();
+		attach( world, camera, { 1896, 0, 0x46524f4e54454cULL } );
+		physics::field::Column air;
+		air.condition( { { -wind, 1.8f, 0 }, gravity, rain, 0, 0, 12, .87f } );
+		unsigned count = 0;
+		for ( unsigned tick = 0; tick < minute * 2; ++tick ) {
+			air.integrate( dt );
+			expose( world, camera, air, gravity, stand, dt, tick == 0, false, open );
+			const auto& film = read( world, camera ).film();
+			count += film.contacts.used;
+			assert( film.sum.impacts == count && !film.contacts.excess && !film.sum.overflows &&
+					!film.sum.traceLimits );
+		}
+		for ( unsigned tick = 0; tick < 120 * 4; ++tick ) {
+			air.integrate( dt );
+			if ( tick < 120 * 2 )
+				expose( world, camera, air, gravity, stand, dt, false, true, open );
+			else
+				expose( world, camera, air, gravity, stand, dt, false, false, roof );
+			const auto& film = read( world, camera ).film();
+			assert( !film.contacts.used && !film.following && film.sum.impacts == count );
+		}
+		std::printf( "Lens rain %.2f, wind %.1f, %.1f contacts/min over 120s, blocked 0.\n", rain, wind,
+					 count * .5 );
+		assert( rain > 0.f ? count > prior : count == 0 );
+		prior = count;
+	}
+	Catchment bins{};
+	bins[0].kgM2S = FOrraPrecipitation::LiquidKgM2S( 1.f );
+	assert( pumpRate( bins, 0.f ) == 0. && pumpRate( bins, 1.f ) == 1. );
+	assert( std::abs( pumpRate( bins, .125f ) - .125 ) < 1.e-6 );
+	bins[0].kgM2S *= .25f;
+	assert( std::abs( pumpRate( bins, 1.f ) - .4 ) < 1.e-6 );
+	assert( pumpRate( {}, 1.f ) == 0. );
+}
 void duration( float wind ) {
 	const auto& a = base.data;
 	Registry world;
@@ -933,6 +979,8 @@ void stagger() {
 int main() {
 	std::setbuf( stdout, nullptr );
 	stagger();
+	severity( 4.f );
+	severity( 9.f );
 	breakAway();
 	courses();
 	junction();
