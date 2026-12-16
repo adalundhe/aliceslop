@@ -248,6 +248,16 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 	words[N + 1].y = 1.f - end;
 	check( !sf::surfaceAt( words.data(), {} ).valid, "Truncated surface packet accepted" );
 	words[N + 1].y = -float( end );
+	// A fractional start rounded down used to attach a plausible looking
+	// patch to the wrong packet. Fail before reading the sill table.
+	const int centrePage = N + 2 + ( side / 2 ) * ( side + 1 );
+	const auto sourcePage = words[centrePage];
+	for ( float shift : { .25f, 1.f, -.5f } ) {
+		words[centrePage].x = sourcePage.x + shift;
+		check( !sf::quadrantAt( words.data(), {}, 1, 1 ).valid && !sf::surfaceAt( words.data(), {} ).valid,
+			   "Misaligned owner accepted" );
+	}
+	words[centrePage] = sourcePage;
 	// Mixed partial footprints, insulated sites and a steep drainage lip.
 	for ( int i = 0; i < pages; ++i ) {
 		int start = first + i * n * n * sf::localWords(), r = sf::rimOffset( base, n, start );
@@ -272,6 +282,84 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 								  ( float( i / 4 - 2 ) * n + k / n + .5f ) * pitch, 0.f, 5.f } );
 		}
 	}
+	// Locate the home once. All limits at a sealed or dry edge come from
+	// that owner even if a query at the endpoint would cross the edge.
+	check( !sf::quadrantAt( words.data(), {}, 0, +1 ).valid &&
+			   !sf::quadrantAt( words.data(), {}, +1, -2 ).valid,
+		   "Invalid patch directions" );
+	for ( int edge = -side * n; edge <= side * n; ++edge ) {
+		const auto precise = float( 25. * double( edge ) / double( n ) );
+		check( sf::halfSiteCm( edge, n ) == precise, "Displaced street boundary" );
+	}
+	int dry = 0, open = 0, stopped = 0;
+	for ( int y = -2 * n; y < 2 * n; y++ )
+		for ( int x = -2 * n; x < 2 * n; x++ ) {
+			const V3 centre{ ( float( x ) + .5f ) * pitch, ( float( y ) + .5f ) * pitch, 0.f };
+			for ( int sy : { -1, 1 } )
+				for ( int sx : { -1, 1 } ) {
+					const auto q = sf::quadrantAt( words.data(), centre, sx, sy );
+					check( q.valid && q.sx == sx && q.sy == sy && q.halfCm == .5f * pitch &&
+							   simd_length( q.centreCm - centre.xy ) < 2.e-5f,
+						   "Wrong home site" );
+					const auto inner = q.centreCm + .35f * ( q.farCm - q.centreCm );
+					const V3 p{ inner.x, inner.y, 0.f };
+					const auto inferred = sf::quadrantAt( words.data(), p );
+					check( inferred.valid && inferred.sx == sx && inferred.sy == sy && inferred.wet == q.wet &&
+							   simd_all( inferred.farCm == q.farCm ) &&
+							   simd_all( inferred.centreCm == q.centreCm ),
+						   "Reassigned quadrant" );
+					for ( int k = 0; k < 4; k++ ) {
+						const auto& a = q.corners[k];
+						const auto& b = inferred.corners[k];
+						check( a.valid && b.valid && a.levelCm == b.levelCm &&
+								   a.wetPotential == b.wetPotential && simd_all( a.gradient == b.gradient ),
+							   "Inconsistent limit" );
+						if ( !q.wet ) {
+							check( a.wetPotential == 0.f && simd_all( a.gradient == V2{} ),
+								   "Dry site borrowed water" );
+							++dry;
+						}
+					}
+					// Use the actual float position that reached the solver. At
+					// six sites per tile a 35% point is not representable.
+					const double u = sx * ( double( p.x ) * n - ( 50 * x + 25 ) ) / 25.;
+					const double v = sy * ( double( p.y ) * n - ( 50 * y + 25 ) ) / 25.;
+					const auto& endpoints = q.corners;
+					auto z = ( 1. - v ) * ( ( 1. - u ) * endpoints[0].levelCm + u * endpoints[1].levelCm ) +
+							 v * ( ( 1. - u ) * endpoints[2].levelCm + u * endpoints[3].levelCm );
+					const auto actual = sf::surfaceAt( words.data(), p );
+					if ( std::abs( z - actual.levelCm ) >= 5.e-6 )
+						fprintf( stderr,
+								 "n%d x%d y%d sx%d sy%d p=(%.9g,%.9g) uv=(%.12g,%.12g) actual %.12g expected "
+								 "%.12g\n",
+								 n, x, y, sx, sy, p.x, p.y, u, v, actual.levelCm, z );
+					check( std::abs( z - actual.levelCm ) < 5.e-6, "Local interpolation mismatch" );
+					if ( x + sx >= -2 * n && x + sx < 2 * n ) {
+						const auto other =
+							sf::quadrantAt( words.data(), centre + V3{ sx * pitch, 0, 0 }, -sx, sy );
+						check( other.valid && simd_all( q.farCm == other.farCm ), "Crack in X ownership" );
+						const auto& a = q.corners[1];
+						const auto& b = other.corners[1];
+						if ( q.wet && other.wet && a.levelCm != b.levelCm ) {
+							check( a.levelCm == q.corners[0].levelCm && b.levelCm == other.corners[0].levelCm,
+								   "Sample leaked across a closed sill" );
+							++stopped;
+						} else if ( q.wet && other.wet ) {
+							++open;
+						}
+					}
+					if ( y + sy >= -2 * n && y + sy < 2 * n ) {
+						const auto other =
+							sf::quadrantAt( words.data(), centre + V3{ 0, sy * pitch, 0 }, sx, -sy );
+						check( other.valid && simd_all( q.farCm == other.farCm ), "Crack in Y ownership" );
+					}
+					for ( int slot = 6; slot < 12; ++slot )
+						probes.push_back( V4{ p.x, p.y, p.z, float( slot ) } );
+				}
+		}
+	check( dry && open && stopped, "Insufficient patch controls" );
+	printf( "Order %d dry endpoints %d open edges %d stopped %d\n", n, dry, open, stopped );
+	probes.push_back( V4{ -200, 2, 0, 6 } );
 	probes.push_back( V4{ -200, 7, 0, 0 } );
 	probes.push_back( V4{ 0, 0, 3.5f, 0 } );
 	probes.push_back( V4{ 0, 0, 0, 0 } );
@@ -368,7 +456,12 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 			@"float(street_film::joinedSegment(field,p,c)),float(street_film::joinedSegment(field,c,p)));}"
 			@"if(xy[i].w==5.f){street_film::StrikeField r{};"
 			@"auto a=street_film::placedSurface<true>(field,xy[i].xyz,r);"
-			@"out[i]=float4(r.own.recentAgeSeconds,r.own.precedingAgeSeconds,a.levelCm,a.wetPotential);}}\n"];
+			@"out[i]=float4(r.own.recentAgeSeconds,r.own.precedingAgeSeconds,a.levelCm,a.wetPotential);}"
+			@"if(xy[i].w>=6.f){auto q=street_film::quadrantAt(field,xy[i].xyz);uint k=uint(xy[i].w)-6u;"
+			@"if(!q.valid)out[i]=float4(-20.f);else if(k<4u){auto b=q.corners[k];"
+			@"out[i]=float4(b.levelCm,b.wetPotential,b.gradient);}"
+			@"else if(k==4)out[i]=float4(q.centreCm,q.farCm);"
+			@"else out[i]=float4(float(q.sx),float(q.sy),q.halfCm,float(q.wet));}}\n"];
 	auto options = [MTLCompileOptions new];
 	if ( @available( macOS 15.0, * ) )
 		options.mathMode = safe ? MTLMathModeSafe : MTLMathModeFast;
@@ -426,6 +519,19 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 			sf::StrikeField t{};
 			const auto a = sf::placedSurface<true>( words.data(), probes[i].xyz, t );
 			wanted = V4{ t.own.recentAgeSeconds, t.own.precedingAgeSeconds, a.levelCm, a.wetPotential };
+		}
+		if ( probes[i].w >= 6.f ) {
+			const auto q = sf::quadrantAt( words.data(), probes[i].xyz );
+			const auto k = int( probes[i].w ) - 6;
+			if ( !q.valid )
+				wanted = { -20.f, -20.f, -20.f, -20.f };
+			else if ( k < 4 ) {
+				auto a = q.corners[k];
+				wanted = V4{ a.levelCm, a.wetPotential, a.gradient.x, a.gradient.y };
+			} else if ( k == 4 )
+				wanted = V4{ q.centreCm.x, q.centreCm.y, q.farCm.x, q.farCm.y };
+			else
+				wanted = V4{ float( q.sx ), float( q.sy ), q.halfCm, float( q.wet ) };
 		}
 		auto error = simd_reduce_max( simd_abs( out[i] - wanted ) );
 		if ( !( error <= 3.e-6f ) && misses < 3 )

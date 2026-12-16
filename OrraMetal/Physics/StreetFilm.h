@@ -460,7 +460,7 @@ inline Station surfaceStation( SurveyBuffer film, int col, int row, int u, int v
 			page.x + float( localWords() * n * n ) <= float( base ) ) )
 		return {};
 	const int start = int( page.x );
-	if ( ( start - first ) % ( localWords() * n * n ) != 0 )
+	if ( float( start ) != page.x || ( start - first ) % ( localWords() * n * n ) != 0 )
 		return {};
 	const int k = u + n * v;
 	const int rim = rimOffset( base, n, start ) + k / 4;
@@ -585,16 +585,15 @@ inline Footprint rainFootprint( SurveyBuffer film, Position p, bool older = fals
 	return locate( pulse( older ? launched.preceding : launched.recent ), launched.uv, 10.f * spacingCm() / n );
 }
 
-template <bool withStrikes>
-inline Surface placedSurface( SurveyBuffer film, Position p,
-#ifdef __METAL_VERSION__
-							  thread StrikeField& strikes
-#else
-							  StrikeField& strikes
-#endif
-) {
-	if constexpr ( withStrikes )
-		strikes = {};
+// Select the owner exactly once. A corner on the far edge is evaluated
+// from this side of the sill, never by locating the adjacent owner.
+struct SurfaceStencil {
+	Station home, right, above, crossSite;
+	int sx, sy, n, base;
+	Pair offset;
+	int column, row;
+};
+inline SurfaceStencil surfaceStencil( SurveyBuffer film, Position p, int towardX, int towardY ) {
 	const auto header = film[0];
 	if ( !( header.w < 0.f ) )
 		return {};
@@ -617,16 +616,87 @@ inline Surface placedSurface( SurveyBuffer film, Position p,
 	const auto ay = projected( a.relativeCm.y, a.y, n );
 	const int u = ax.site, v = ay.site;
 	const Pair offset = { ax.delta, ay.delta };
-	const int sx = offset.x >= 0.f ? 1 : -1, sy = offset.y >= 0.f ? 1 : -1;
-	const Pair f{ min( 1.f, 2.f * abs( offset.x ) ), min( 1.f, 2.f * abs( offset.y ) ) };
+	const int sx = towardX ? towardX : ( offset.x >= 0.f ? 1 : -1 );
+	const int sy = towardY ? towardY : ( offset.y >= 0.f ? 1 : -1 );
+	const int column = ( a.x - width() / 2 ) * n + u, row = ( a.y - width() / 2 ) * n + v;
 	const auto home = surfaceStation( film, a.x, a.y, u, v, n, base, end );
 	if ( !home.valid || !home.wet )
-		return { home.valid, home.levelCm, 0.f, {} };
+		return { home, {}, {}, {}, sx, sy, n, base, offset, column, row };
 	const auto right = surfaceStation( film, a.x, a.y, u + sx, v, n, base, end );
 	const auto above = surfaceStation( film, a.x, a.y, u, v + sy, n, base, end );
 	const auto crossSite = surfaceStation( film, a.x, a.y, u + sx, v + sy, n, base, end );
+	return { home, right, above, crossSite, sx, sy, n, base, offset, column, row };
+}
+// All XY positions are centimetres relative to the same drawable origin
+// as p. The four heights are signed cm relative to film[0].z. Keep the
+// height and wet potential separate until the actual bed is known.
+struct Quadrant {
+	bool valid, wet;
+	int sx, sy;
+	Pair centreCm;
+	float halfCm;
+	Surface corners[4]; // home centre, x edge, y edge, far corner
+	Pair farCm;
+};
+// A sixth of 25 cm is not a binary fraction. A fast reciprocal
+// multiply may move an edge one float away from the CPU result. Split
+// this one non-dyadic order about the nearest whole centimetre. All
+// neighbours then convert the same bounded signed remainder.
+inline float halfSiteCm( int i, int n ) {
+	if ( n != 6 )
+		return ( 25.f * float( i ) ) / float( n );
+	const int cm = 25 * i;
+	const int whole = ( cm + ( i < 0 ? -3 : 3 ) ) / 6;
+	return float( whole ) + float( cm - whole * 6 ) * ( 1.f / 6.f );
+}
+inline Quadrant oneSidedPatch( SurveyBuffer film, SurfaceStencil s ) {
+	if ( !s.home.valid )
+		return {};
+	const int n = s.n;
+	const float h = .5f * spacingCm();
+	const Pair anchor = film[0].xy + Pair{ h * width(), h * width() };
+	// Project integer half-site coordinates before translating. In
+	// particular, centre + half a pitch is ambiguous at order six.
+	const int x = 2 * s.column + 1, y = 2 * s.row + 1;
+	const auto middle = anchor + Pair{ halfSiteCm( x, n ), halfSiteCm( y, n ) };
+	const auto furthest = anchor + Pair{ halfSiteCm( x + s.sx, n ), halfSiteCm( y + s.sy, n ) };
+	Quadrant q{ s.home.valid, s.home.wet, s.sx, s.sy, middle, halfSiteCm( 1, n ), {}, furthest };
+	for ( int i = 0; i < 4; ++i ) {
+		const Pair f{ float( i & 1 ), float( i >> 1 ) };
+		q.corners[i] = reconstruct( s.home, s.right, s.above, s.crossSite, f, s.sx, s.sy, n );
+	}
+	return q;
+}
+inline Quadrant quadrantAt( SurveyBuffer film, Position p, int sx, int sy ) {
+	if ( ( sx != 1 && sx != -1 ) || ( sy != 1 && sy != -1 ) )
+		return {};
+	return oneSidedPatch( film, surfaceStencil( film, p, sx, sy ) );
+}
+inline Quadrant quadrantAt( SurveyBuffer film, Position p ) {
+	return oneSidedPatch( film, surfaceStencil( film, p, 0, 0 ) );
+}
+
+template <bool withStrikes>
+inline Surface placedSurface( SurveyBuffer film, Position p,
+#ifdef __METAL_VERSION__
+							  thread StrikeField& strikes
+#else
+							  StrikeField& strikes
+#endif
+) {
+	if constexpr ( withStrikes )
+		strikes = {};
+	const auto stencil = surfaceStencil( film, p, 0, 0 );
+	const auto home = stencil.home;
+	if ( !home.valid || !home.wet )
+		return { home.valid, home.levelCm, 0.f, {} };
+	const int sx = stencil.sx, sy = stencil.sy, n = stencil.n;
+	const auto right = stencil.right, above = stencil.above, crossSite = stencil.crossSite;
+	const Pair offset = stencil.offset;
+	const Pair f{ min( 1.f, 2.f * abs( offset.x ) ), min( 1.f, 2.f * abs( offset.y ) ) };
 	if constexpr ( withStrikes ) {
-		const Pair uv{ ax.delta + .5f, ay.delta + .5f };
+		const Pair uv{ offset.x + .5f, offset.y + .5f };
+		const int base = stencil.base;
 		const Pair toX{ float( sx ), 0.f }, toY{ 0.f, float( sy ) };
 		strikes.pitchMm = 10.f * spacingCm() / float( n );
 		strikes.own = traces( film, home, uv, n, base );
