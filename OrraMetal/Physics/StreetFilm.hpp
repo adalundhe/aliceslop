@@ -451,7 +451,7 @@ class StreetFilm {
 		if ( end > street_film::surveyLimit() )
 			throw std::length_error( "Paving packet overflow" );
 		const auto pool = ( end - offset ) / ( street_film::localWords() * n * n );
-		s.output.resize( end + pool * ( street_film::wakeCount() + street_film::rimWords( n ) ) );
+		s.output.resize( end + pool * ( street_film::wakeCount( n ) + street_film::rimWords( n ) ) );
 		s.output[count] =
 			V4{ data().baseRetentionMm, -float( s.output.size() ), float( end ), street_film::surveyTag() };
 		const auto prepare = [&]( size_t row ) {
@@ -470,7 +470,7 @@ class StreetFilm {
 					tile = std::move( old.tiles[owners[i]] );
 					std::copy_n( old.output.data() + tile.first, street_film::localWords() * n * n,
 								 s.output.data() + first );
-					std::copy_n( old.output.data() + markerOffset( old, tile ), street_film::wakeCount(),
+					std::copy_n( old.output.data() + markerOffset( old, tile ), street_film::wakeCount( n ),
 								 s.output.data() + street_film::wakeOffset( int( end ), n, int( first ) ) );
 					tile.first = first;
 				}
@@ -666,13 +666,19 @@ class StreetFilm {
 		const float normal = r.gravity * inv;
 		if ( !s.tiles.empty() ) {
 			s.launchedMps2 = normal;
-			// A resolved patch may fall asleep after a dry impulse.
-			// Revoke old traces even when no member needs another pass.
+			// Keep one preceding physical lap so a wave can leave the
+			// centre. Never present a partial flush as a full interval.
+			// Sleeping sites also advance, preventing replay after drying.
+			const int n = s.pavingOrder, lap = street_film::siteWords( n );
+			const int tiles = street_film::tileCount( int( s.output[count].z ), n );
 			auto begin = s.output.begin() + size_t( s.output[count].z );
-			std::fill_n( begin,
-						 street_film::tileCount( int( s.output[count].z ), s.pavingOrder ) *
-							 street_film::wakeCount(),
-						 V4{} );
+			for ( int j = 0; j < tiles; ++j, begin += 2 * lap ) {
+				if ( s.elapsed == intervals )
+					std::copy_n( begin, lap, begin + lap );
+				else
+					std::fill_n( begin + lap, lap, V4{} );
+				std::fill_n( begin, lap, V4{} );
+			}
 		}
 		const V2 lateral = r.lateral * inv, wind = r.stress * inv;
 		constexpr double unit = 1. / SimulationHz;
@@ -2298,7 +2304,11 @@ public:
 				  material == land.deposit.material ) ) )
 			return {};
 		absoluteCm.z = street::paviors::bed( absoluteCm.xy );
-		return s.tiles[i].bed.inspect( localSite( s, i, local ), absoluteCm, key, material );
+		const auto& tile = s.tiles[i];
+		const int k = localSite( s, i, local );
+		const pavement::Receiver pair{ land.body.id, land.deposit.id, land.body.material,
+									   land.deposit.material };
+		return tile.bed.inspect( k, absoluteCm, pair, key, material, tile.surface.film[k].skin.rho );
 	}
 
 	street_film::Sample sample( V3 localCm ) const {

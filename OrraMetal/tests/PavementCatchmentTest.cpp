@@ -116,7 +116,7 @@ void weatherStep( StreetFilm& film, Gullies& g, double rate, bool reverse = fals
 
 namespace sf = orra::physics::street_film;
 struct Traces {
-	unsigned count{};
+	unsigned count{}, preceding{};
 	double gravityJ{};
 };
 Traces readStrikes( const StreetFilm& sheet, int side ) {
@@ -138,24 +138,37 @@ Traces readStrikes( const StreetFilm& sheet, int side ) {
 			continue;
 		check( int( page.y ) == side, "resolution mismatch" );
 		int first = sf::wakeOffset( int( directory.z ), side, int( page.x ) );
-		check( first == next && first + sf::wakeCount() <= int( packet.size() - 1 ),
+		check( first == next && first + sf::wakeCount( side ) <= int( packet.size() - 1 ),
 			   "noncontiguous locations" );
-		next += sf::wakeCount();
-		for ( int q = 0; q < sf::wakeCount(); ++q ) {
-			auto sample = packet[first + 1 + q];
-			if ( !( sample.y > 0 ) ) {
-				check( simd_equal( sample, V4{} ), "orphan impact" );
+		next += sf::wakeCount( side );
+		for ( int q = 0; q < side * side; ++q ) {
+			const float packed = packet[first + 1 + q / 4][q % 4];
+			const float older = packet[first + 1 + sf::siteWords( side ) + q / 4][q % 4];
+			if ( older != 0.f ) {
+				++t.preceding;
+				check( sf::pulse( older ).amplitudeMm > 0.f, "invalid preceding pulse" );
+			}
+			const auto sample = sf::pulse( packed );
+			if ( !( sample.amplitudeMm > 0.f ) ) {
+				check( packed == 0.f, "orphan impact" );
 				continue;
 			}
-			unsigned bits = unsigned( sample.x );
-			auto home = ( V2{ float( bits & 4095u ), float( bits >> 12 ) } + .5f ) / 4096.f;
-			check( q == ( int( home.x >= .5f ) + 2 * int( home.y >= .5f ) ), "wrong stratum" );
+			auto home = ( V2{ float( q % side ), float( q / side ) } + sample.offset ) / float( side );
+			check( int( home.x * side ) + side * int( home.y * side ) == q, "wrong site" );
 			auto from = packet[0].xy + ( V2{ float( k % w ), float( k / w ) } + home ) * sf::spacingCm();
 			auto p = simd_make_float3( from, packet[0].z );
 			auto own = sf::rainFootprint( packet.data(), p );
+			sf::StrikeField field{};
+			auto top = sf::placedSurface<true>( packet.data(), p, field );
+			auto old = sf::rainFootprint( packet.data(), p, true );
+			check( top.valid && field.own.recent == packed && field.own.preceding == older &&
+					   old.amplitudeMm == sf::pulse( older ).amplitudeMm,
+				   "ring history at moving site" );
+			check( field.pitchMm == 500.f / side, "incorrect reach" );
 			auto moved = sf::rainFootprint( translated.data(), p + shift );
-			check( own.amplitudeMm == sample.y && moved.amplitudeMm == sample.y && own.scaleMm == sample.z &&
-					   sample.z > 0.f && own.originDepthMm == sample.w && own.reachMm == 500.f / side &&
+			check( own.amplitudeMm == sample.amplitudeMm && moved.amplitudeMm == sample.amplitudeMm &&
+					   own.scaleMm == sample.scaleMm && sample.scaleMm > 0.f &&
+					   own.originDepthMm == sample.depthMm && own.reachMm == 500.f / side &&
 					   simd_length( own.fromMm ) < .01f && simd_length( moved.fromMm ) < .01f,
 				   "impact escaped moving origin" );
 			auto wet = sheet.sample( p );
@@ -172,7 +185,7 @@ Traces readStrikes( const StreetFilm& sheet, int side ) {
 			packet[cells + 2 + k] = page;
 			// Lower bound for work charged to a gravity-capillary disk.
 			// Omits the positive capillary term and uses 990 kg/m³.
-			const double a = .001 * sample.y, dx = .5 / side;
+			const double a = .001 * sample.amplitudeMm, dx = .25 / side;
 			t.gravityJ += .5 * 990. * 9.80665 * a * a * std::numbers::pi * dx * dx;
 			++t.count;
 		}
@@ -218,13 +231,15 @@ void impacts( int sign, int n ) {
 		}
 	check( !readStrikes( film, n ).count, "deposit painted a drop" );
 	auto reversed = film;
-	unsigned total = 0;
+	unsigned total = 0, last = 0;
 	Gullies other;
 	for ( int step = 0; step < 12; ++step ) {
 		const double before = film.transport().crestEnergy;
 		weatherStep( film, g, 50 );
 		weatherStep( reversed, other, 50, true );
 		auto t = readStrikes( film, n ), r = readStrikes( reversed, n );
+		check( t.preceding == last && r.preceding == last, "wrong follow-through" );
+		last = t.count;
 		check( t.count == r.count && t.gravityJ == r.gravityJ, "rain traces depend on traversal" );
 		const double available = film.transport().crestEnergy - before;
 		check( t.gravityJ <= available * 1.000001 + 1.e-12, "excess reflected work" );
@@ -235,7 +250,8 @@ void impacts( int sign, int n ) {
 	check( total > 0, "no resolved impact under rain" );
 	near( film.surfaceGravityMps2(), 9.80665, 2.e-6, "wrong impact acceleration" );
 	weatherStep( film, g, 0 );
-	check( !readStrikes( film, n ).count, "ended impacts replayed" );
+	const auto tail = readStrikes( film, n );
+	check( !tail.count && tail.preceding == last, "ended impacts replayed or cut short" );
 	film.step( Cycle{}, g );
 	near( film.ageSeconds(), 1. / SimulationHz, 1.e-8, "wrong substep phase" );
 	weather::Exposure e;
@@ -245,6 +261,8 @@ void impacts( int sign, int n ) {
 	for ( int i = 1; i < StreetFilm::intervals; ++i )
 		film.step( Cycle{}, g );
 	const double mean = ( 9.80665 + 3.21 * ( StreetFilm::intervals - 1 ) ) / StreetFilm::intervals;
+	auto finished = readStrikes( film, n );
+	check( !finished.count && !finished.preceding, "expired impact still present" );
 	near( film.surfaceGravityMps2(), mean, 2.e-6, "late force replaced interval average" );
 	printf( "Catchment %d n%d %u addressed impacts, %.8g J delivered\n", sign, n, total,
 			film.transport().crestEnergy );

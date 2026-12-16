@@ -29,6 +29,9 @@ struct History {
 	wetting::Absorbed liquid{};
 	wetting::Memory base{}, top{};
 	float coatKgM2{};
+	// The forcing is consumed once by accept. Keep that pressure for
+	// readback, even after the solver has cleared the incoming load.
+	float acceptedPa{};
 	double held() const { return liquid.amount() + coatKgM2; }
 };
 struct Bed {
@@ -212,16 +215,30 @@ struct Bed {
 			expose( h.base, p.bond.support, p.wear.base, p.receiver.baseMatter, 1. - cover );
 		}
 	}
-	std::optional<SurfaceHistory> inspect( int k, V3 p, uint64_t key, const Uuid& material ) const {
-		if ( k < 0 || size_t( k + 1 ) >= first.size() )
+	std::optional<SurfaceHistory> inspect( int k, V3 p, const Receiver& pair, uint64_t key,
+										   const Uuid& material, double densityKgM3 ) const {
+		if ( k < 0 || size_t( k + 1 ) >= first.size() || !key ||
+			 !( densityKgM3 > 0. && std::isfinite( densityKgM3 ) ) )
 			return {};
 		for ( unsigned j = first[k]; j < first[k + 1]; ++j ) {
-			const auto& r = contacts[j].receiver;
-			if ( r.support == key && material == r.baseMatter )
-				return phases[j].base.at( key, material, p, contacts[j].wear.base,
-										  contacts[j].bond.support.kgM2 );
-			if ( r.cover == key && material == r.coverMatter && contacts[j].bond.loose.kgM2 > 0 )
-				return phases[j].top.at( key, material, p, contacts[j].wear.top, contacts[j].bond.loose.kgM2 );
+			const auto& part = contacts[j];
+			const auto& r = part.receiver;
+			if ( !( r == pair ) )
+				continue;
+			const auto& h = phases[j];
+			const bool body = r.support == key && material == r.baseMatter;
+			if ( !body && !( r.cover == key && material == r.coverMatter && part.bond.loose.kgM2 > 0 ) )
+				return {};
+			const auto& memory = body ? h.base : h.top;
+			const auto& bond = body ? part.bond.support : part.bond.loose;
+			auto out = memory.at( key, material, p, body ? part.wear.base : part.wear.top, bond.kgM2 );
+			const double capacity =
+				bond.capacityKgM2( densityKgM3, memory.remaining( bond.kgM2 ), h.acceptedPa );
+			if ( capacity > 0. ) {
+				out.pore = PoreContent{ body ? h.liquid.baseKgM2 : h.liquid.coverKgM2, capacity };
+				out.saturation = out.pore->fraction();
+			}
+			return out;
 		}
 		return {};
 	}
@@ -253,8 +270,11 @@ struct Bed {
 						 loose = prior.top.remaining( bed.bond.loose.kgM2 );
 			auto part =
 				prior.liquid.respond( bed.bond, scale, f, available, dt, creditM, p.skin.gaugePa, left, loose );
-			prior.base.moisture( prior.liquid.baseKgM2, bed.bond.support.connectedM * f.densityKgM3 * left );
-			prior.top.moisture( prior.liquid.coverKgM2, bed.bond.loose.connectedM * f.densityKgM3 * loose );
+			prior.acceptedPa = p.skin.gaugePa;
+			prior.base.moisture( prior.liquid.baseKgM2,
+								 bed.bond.support.capacityKgM2( f.densityKgM3, left, prior.acceptedPa ) );
+			prior.top.moisture( prior.liquid.coverKgM2,
+								bed.bond.loose.capacityKgM2( f.densityKgM3, loose, prior.acceptedPa ) );
 			prior.coatKgM2 = float( part.coat * f.densityKgM3 );
 			result.add( part, bed.areaFraction );
 		}

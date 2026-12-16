@@ -43,11 +43,17 @@ struct SolidContact {
 				 d.durabilityJm2,
 				 d.compliancePerPa };
 	}
+	double volumeFraction( double remaining, double pressurePa ) const {
+		return remaining / ( 1. + compliancePaInv * std::max( pressurePa, 0. ) );
+	}
+	double capacityKgM2( double densityKgM3, double remaining, double pressurePa ) const {
+		return double( connectedM ) * volumeFraction( remaining, pressurePa ) * densityKgM3;
+	}
 	Porous state( InterfaceScale scale, double remaining, double pressurePa ) const {
 		// Compression consumes available void space first. The liquid expelled
 		// by reduced storage returns to the surface in divide(). No mass is
 		// created on unloading. Pore geometry beyond compression is unresolved.
-		const double v = remaining / ( 1. + compliancePaInv * std::max( pressurePa, 0. ) );
+		const double v = volumeFraction( remaining, pressurePa );
 		return { connectedM * v, capillaryM * v, coatM, wick * scale.wetting, pass * scale.conductivity };
 	}
 };

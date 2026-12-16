@@ -206,7 +206,7 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 	constexpr int side = sf::width(), N = side * side, first = 2 * N + 1;
 	constexpr int pages = 16;
 	const int base = first + pages * n * n * sf::localWords(),
-			  end = base + pages * ( sf::wakeCount() + sf::rimWords( n ) );
+			  end = base + pages * ( sf::wakeCount( n ) + sf::rimWords( n ) );
 	std::vector<V4> words( end + 1 ), probes;
 	words[0] = { -3900.f, -3900.f, 0, -1.f / .14f };
 	words[N + 1] = { .07f, -float( end ), float( base ), sf::surveyTag() };

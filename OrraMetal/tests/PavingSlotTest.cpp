@@ -120,6 +120,51 @@ StreetFilm placed( Court& court, int n = 8 ) {
 	return w;
 }
 
+void poreReadback() {
+	using namespace pavement;
+	Bed bed;
+	bed.first = { 0, 2 };
+	bed.contacts.resize( 2 );
+	bed.phases.resize( 2 );
+	auto rock = resources::Fabric::YorkFlag.uuid, loose = resources::Fabric::Pennant.uuid;
+	const Receiver first{ 501, 502, rock, loose }, second{ 501, 503, rock, loose };
+	for ( unsigned j = 0; j < 2; ++j ) {
+		auto& seg = bed.contacts[j];
+		seg.receiver = j ? second : first;
+		seg.areaFraction = .5;
+		seg.bond.support.connectedM = .004f;
+		seg.bond.support.kgM2 = 20.f;
+		seg.bond.support.compliancePaInv = 1.e-5f;
+		seg.bond.loose.kgM2 = .5f;
+		auto& state = bed.phases[j];
+		state.liquid.baseKgM2 = j ? .6f : .3f;
+		state.base.lossKgM2 = 5.f;
+		state.acceptedPa = 100000.f;
+		state.coatKgM2 = .13f;
+	}
+	auto observed = [&]( const Receiver& face, double rho ) {
+		return bed.inspect( 0, V3{}, face, 501, rock, rho );
+	};
+	auto x = observed( first, 1000. ), y = observed( second, 1000. ), z = observed( first, 900. );
+	check( x && x->pore && y && y->pore && z && z->pore, "Porous layer not measured" );
+	near( x->pore->capacityKgM2, 1.5, 2.e-7, "Ignored pressure or eroded mass" );
+	near( x->pore->waterKgM2, .3, 2.e-8, "Coat leaked into pore amount" );
+	near( x->saturation, .2, 3.e-8, "Pore fraction" );
+	near( y->saturation, .4, 6.e-8, "Mixed up cover identities" );
+	near( z->pore->capacityKgM2, 1.35, 2.e-7, "Frozen pore density" );
+	near( z->saturation, .3 / 1.35, 5.e-8, "Density lost in saturation" );
+	auto sealed = bed.inspect( 0, V3{}, first, 502, loose, 1000. );
+	check( sealed && !sealed->pore, "Impermeable receiver gained pores" );
+	check( !observed( Receiver{ 501, 504, rock, loose }, 1000. ) && !observed( first, 0. ) &&
+			   !observed( first, NAN ) && !bed.inspect( 0, V3{}, first, 501, loose, 1000. ),
+		   "Unresolved contact produced storage" );
+	bed.phases[0].acceptedPa = 0;
+	auto dry = observed( first, 1000. );
+	near( dry->pore->capacityKgM2, 3., 2.e-7, "Unloaded capacity" );
+	near( dry->pore->waterKgM2, x->pore->waterKgM2, 0., "Release created liquid" );
+	bed.phases[0].base.lossKgM2 = 20.f;
+	check( !observed( first, 1000. )->pore, "Exhausted backing still has pores" );
+}
 void historyProbe( int sign ) {
 	const V3 origin{ sign * 1200.f, sign * 411.f, 0 };
 	Court court( origin );
@@ -159,6 +204,13 @@ void historyProbe( int sign ) {
 	check( fresh && fresh->peakPa > 0 && !fresh->momentNm && !fresh->witness && fresh->saturation >= 0 &&
 			   fresh->saturation <= 1 && fresh->damage >= 0 && fresh->damage <= 1,
 		   "Missing wet history" );
+	if ( layer.data.connectedFraction > 0.f && fresh->damage < 1. ) {
+		check( state->pore && state->pore->capacityKgM2 > 0. && !state->pore->waterKgM2 && fresh->pore,
+			   "Missing loaded pores" );
+		const auto& samplePore = *fresh->pore;
+		near( samplePore.waterKgM2, samplePore.capacityKgM2 * fresh->saturation, 1.e-6,
+			  "Pore read disagrees with charge" );
+	}
 	const auto key = s.digest();
 	auto duplicate = sample( s, point );
 	check( key == s.digest() && duplicate && fresh->peakPa == duplicate->peakPa &&
@@ -253,6 +305,7 @@ void verify( int sign ) {
 }
 } // namespace
 int main() {
+	poreReadback();
 	verify( 1 );
 	verify( -1 );
 }

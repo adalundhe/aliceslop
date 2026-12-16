@@ -200,67 +200,63 @@ inline constexpr int surveyLimit() {
 	return 1 + width() * width() * ( 2 + maximumSide() * maximumSide() * localWords() );
 }
 
-// Four observers per *occupied* survey tile. The first hydraulic word,
-// ordinary page span and all packed inventories keep their addresses.
-// A missing trailer belongs to a legacy page or a solver without rain.
-inline constexpr int wakeCount() {
-	return 4;
+// At most one centre of pressure in each resolved catchment in each
+// of the two most recent exchanges. These are observations of the same
+// outward work the face solver receives. They do not enter the water
+// inventory or apply any new source. Two laps allow an older outward
+// crest to pass into a connected reach while the new one is forming.
+// Addresses in the grade and material tables are unchanged.
+inline constexpr int siteWords( int n ) {
+	return ( n * n + 3 ) / 4;
+}
+inline constexpr int wakeCount( int n ) {
+	return 2 * siteWords( n );
 }
 inline constexpr int packetLimit() {
-	return surveyLimit() + width() * width() * ( wakeCount() + maximumSide() * maximumSide() / 4 );
+	constexpr int n = maximumSide();
+	return surveyLimit() + width() * width() * ( wakeCount( n ) + siteWords( n ) );
 }
 inline int wakeOffset( int base, int n, int tileStart ) {
 	constexpr int first = 2 * width() * width() + 1;
-	return base + wakeCount() * ( ( tileStart - first ) / ( n * n * localWords() ) );
+	return base + wakeCount( n ) * ( ( tileStart - first ) / ( n * n * localWords() ) );
+}
+// Positive finite float lanes with no half, subnormal or NaN payloads.
+// 5+5 bits for location *inside this site*, 5 for inverse wave number,
+// 7 for loaded depth and 8 for the fraction of admissible amplitude.
+struct Pulse {
+	Pair offset;
+	float amplitudeMm, scaleMm, depthMm;
+};
+inline constexpr unsigned positiveBase() {
+	return 0x18000000u;
+}
+inline float capillaryLengthMm( unsigned q ) {
+	return .25f * float( q + 1u );
+}
+inline float loadMm( unsigned b ) {
+	return 2.f * float( b ) / float( 128u - b );
+}
+inline Pulse pulse( float packed ) {
+#ifdef __METAL_VERSION__
+	const unsigned word = as_type<unsigned>( packed ) - positiveBase();
+#else
+	const unsigned word = std::bit_cast<unsigned>( packed ) - positiveBase();
+#endif
+	if ( word >= 0x40000000u || !( word >> 22 ) )
+		return {};
+	const auto depth = loadMm( ( word >> 15 ) & 127u );
+	const auto k = capillaryLengthMm( ( word >> 10 ) & 31u );
+	const Pair point{ float( word & 31u ), float( ( word >> 5 ) & 31u ) };
+	return { ( point + Pair{ .5f, .5f } ) * ( 1.f / 32.f ),
+			 float( word >> 22 ) * ( .25f / 255.f ) * min( k, depth ), k, depth };
 }
 struct Footprint {
 	Pair fromMm;
 	float amplitudeMm, scaleMm, originDepthMm, reachMm;
 };
-inline Footprint rainFootprint(
-#ifdef __METAL_VERSION__
-	const device Record* film,
-#else
-	const Record* film,
-#endif
-	Position p ) {
-	constexpr int count = width() * width(), first = 2 * count + 1;
-	const auto h = film[0];
-	if ( !( h.w < 0.f ) )
-		return {};
-	const auto a = cellAddress( h, p );
-	if ( a.x < 0 )
-		return {};
-	const auto table = film[1 + count];
-	if ( !( table.w == surveyTag() && table.z >= float( first ) && table.z <= float( surveyLimit() ) &&
-			table.y <= -table.z - float( wakeCount() ) && table.y >= -float( packetLimit() ) ) )
-		return {};
-	const auto page = film[2 + count + a.x + width() * a.y];
-	if ( !( page.y >= 2.f && page.y <= float( maximumSide() ) && page.x >= float( first ) &&
-			page.x + page.y * page.y * float( localWords() ) <= table.z ) )
-		return {};
-	const int n = int( page.y );
-	const int at = wakeOffset( int( table.z ), n, int( page.x ) );
-	if ( !( at >= int( table.z ) && float( at + wakeCount() ) <= -table.y ) )
-		return {};
-	const int q = int( a.offset.x >= 0.f ) + 2 * int( a.offset.y >= 0.f );
-	const auto wave = film[1 + at + q];
-	if ( !( wave.y > 0.f && wave.z > 0.f && wave.w > 0.f && wave.x >= 0.f && wave.x < 16777216.f ) )
-		return {};
-	const unsigned bits = unsigned( wave.x );
-	const auto home =
-		( Pair{ float( bits & 4095u ), float( bits >> 12 ) } + Pair{ .5f, .5f } ) * ( 1.f / 4096.f );
-	const auto uv = a.offset + Pair{ .5f, .5f };
-	const auto origin = home * float( n );
-	// A ripple may not reflect a second time past a dry front or a
-	// closed face. Stop at this footprint. The face solver transports
-	// the spent work into connected water on the next exchange.
-	if ( int( floor( origin.x ) ) != projected( a.relativeCm.x, a.x, n ).site ||
-		 int( floor( origin.y ) ) != projected( a.relativeCm.y, a.y, n ).site )
-		return {};
-	return { ( uv - home ) * ( 10.f * spacingCm() ), wave.y, wave.z, wave.w, 10.f * spacingCm() / n };
+inline Footprint locate( Pulse wave, Pair observer, float pitchMm ) {
+	return { ( observer - wave.offset ) * pitchMm, wave.amplitudeMm, wave.scaleMm, wave.depthMm, pitchMm };
 }
-
 // A surface reconstruction is a read of the solved film. The hydrostatic
 // queries and mass ledger retain the original finite-volume values.
 // Each site owns the measured sill of its east and north face. Round
@@ -286,7 +282,7 @@ inline int tileCount( int base, int n ) {
 inline int rimOffset( int base, int n, int start ) {
 	const int first = 2 * width() * width() + 1;
 	const int tile = ( start - first ) / ( n * n * localWords() );
-	return base + tileCount( base, n ) * wakeCount() + tile * rimWords( n );
+	return base + tileCount( base, n ) * wakeCount( n ) + tile * rimWords( n );
 }
 
 struct Surface {
@@ -294,10 +290,27 @@ struct Surface {
 	float levelCm, wetPotential;
 	Pair gradient;
 };
+// Test the local stone height at the shading point. A low pocket can
+// be completely below an otherwise dry triangle. Shared heads are
+// restricted to physically wetted faces, and a dry site never borrows
+// free liquid from another site. Pore storage is independent of it.
+inline Sample finishColumn( Sample w, Surface top, float inverseMm ) {
+	if ( w.valid && w.coverage > 0.f && w.grainMm >= 0.f && top.valid ) {
+		w.depthCm = top.wetPotential > 0.f ? max( 0.f, top.levelCm - w.floorCm ) : 0.f;
+		w.levelCm = w.floorCm + w.depthCm;
+		w.wetness = min( 1.f, ( 10.f * w.depthCm + w.retainedMm ) * inverseMm );
+		if ( w.depthCm <= 0.f ) {
+			w.coverage = w.foam = 0.f;
+			w.velocityMps = Pair{};
+		}
+	}
+	return w;
+}
 struct Station {
 	float levelCm;
 	unsigned lip;
 	bool valid, wet;
+	int start = 0, site = 0;
 };
 #ifdef __METAL_VERSION__
 using SurveyBuffer = const device Record*;
@@ -337,7 +350,7 @@ inline Station surfaceStation( SurveyBuffer film, int col, int row, int u, int v
 	const auto h = film[1 + start + k * localWords()];
 	if ( !( w >= 0.f && w < 16777216.f && h.y >= 0.f && h.y <= 1.f && abs( h.x ) < 10000.f ) )
 		return {};
-	return { h.x, unsigned( w ), true, h.y > 0.f };
+	return { h.x, unsigned( w ), true, h.y > 0.f, start, k };
 }
 struct Join {
 	bool shared; // both levels above a common, unsealed part of this edge
@@ -403,7 +416,59 @@ inline Surface reconstruct( Station a, Station b, Station c, Station d, Pair f, 
 	return { true, z, wet,
 			 Pair{ float( sx ) * dzdx, float( sy ) * dzdy } * ( 2.f * float( n ) / spacingCm() ) };
 }
-inline Surface surfaceAt( SurveyBuffer film, Position p ) {
+
+// Resolve each donor using the same signed station and sill ownership
+// as the water reconstruction. A query outside the wet domain is empty.
+struct Incident {
+	Pair uv;
+	float recent, preceding;
+};
+struct StrikeField {
+	Incident own, east, north, corner;
+	float pitchMm;
+};
+inline Incident traces( SurveyBuffer film, Station s, Pair uv, int n, int base ) {
+	if ( !s.wet || s.start <= 0 )
+		return {};
+	const int at = 1 + wakeOffset( base, n, s.start ) + s.site / 4;
+	return { uv, film[at][s.site % 4], film[at + siteWords( n )][s.site % 4] };
+}
+inline Footprint rainFootprint( SurveyBuffer film, Position p, bool older = false ) {
+	const auto h = film[0];
+	if ( !( h.w < 0.f ) )
+		return {};
+	auto a = cellAddress( h, p );
+	if ( a.x < 0 )
+		return {};
+	const int count = width() * width();
+	const auto table = film[count + 1];
+	if ( !( table.w == surveyTag() && table.z >= float( 2 * count + 1 ) && table.z <= float( surveyLimit() ) &&
+			table.y < -table.z && table.y >= -float( packetLimit() ) ) )
+		return {};
+	const auto page = film[2 + count + a.x + a.y * width()];
+	if ( !( page.y >= 2.f && page.y <= float( maximumSide() ) ) )
+		return {};
+	int n = int( page.y ), base = int( table.z ), end = int( -table.y );
+	if ( ( n & 1 ) || page.y != float( n ) || float( end ) != -table.y || float( base ) != table.z ||
+		 ( base - 2 * count - 1 ) % ( n * n * localWords() ) != 0 ||
+		 base + tileCount( base, n ) * ( wakeCount( n ) + rimWords( n ) ) != end )
+		return {};
+	const auto x = projected( a.relativeCm.x, a.x, n ), y = projected( a.relativeCm.y, a.y, n );
+	const auto z = surfaceStation( film, a.x, a.y, x.site, y.site, n, base, end );
+	const auto launched = traces( film, z, Pair{ x.delta + .5f, y.delta + .5f }, n, base );
+	return locate( pulse( older ? launched.preceding : launched.recent ), launched.uv, 10.f * spacingCm() / n );
+}
+
+template <bool withStrikes>
+inline Surface placedSurface( SurveyBuffer film, Position p,
+#ifdef __METAL_VERSION__
+							  thread StrikeField& strikes
+#else
+							  StrikeField& strikes
+#endif
+) {
+	if constexpr ( withStrikes )
+		strikes = {};
 	const auto header = film[0];
 	if ( !( header.w < 0.f ) )
 		return {};
@@ -421,7 +486,7 @@ inline Surface surfaceAt( SurveyBuffer film, Position p ) {
 	const int n = int( page.y ), base = int( table.z ), end = int( -table.y );
 	if ( n % 2 || page.y != float( n ) || float( end ) != -table.y || float( base ) != table.z ||
 		 ( base - first ) % ( n * n * localWords() ) != 0 ||
-		 base + tileCount( base, n ) * ( wakeCount() + rimWords( n ) ) != end )
+		 base + tileCount( base, n ) * ( wakeCount( n ) + rimWords( n ) ) != end )
 		return {};
 	const auto ax = projected( a.relativeCm.x, a.x, n );
 	const auto ay = projected( a.relativeCm.y, a.y, n );
@@ -435,7 +500,28 @@ inline Surface surfaceAt( SurveyBuffer film, Position p ) {
 	const auto right = surfaceStation( film, a.x, a.y, u + sx, v, n, base, end );
 	const auto above = surfaceStation( film, a.x, a.y, u, v + sy, n, base, end );
 	const auto crossSite = surfaceStation( film, a.x, a.y, u + sx, v + sy, n, base, end );
+	if constexpr ( withStrikes ) {
+		const Pair uv{ ax.delta + .5f, ay.delta + .5f };
+		const Pair toX{ float( sx ), 0.f }, toY{ 0.f, float( sy ) };
+		strikes.pitchMm = 10.f * spacingCm() / float( n );
+		strikes.own = traces( film, home, uv, n, base );
+		const bool along = crossing( home, right, sx, 0 ).shared;
+		const bool over = crossing( home, above, sy, 1 ).shared;
+		if ( along )
+			strikes.east = traces( film, right, uv - toX, n, base );
+		if ( over )
+			strikes.north = traces( film, above, uv - toY, n, base );
+		// Both routes must be wetted. Do not tunnel through a dry
+		// corner or transfer a ring across a shut lip.
+		if ( along && over && crossing( right, crossSite, sy, 1 ).shared &&
+			 crossing( above, crossSite, sx, 0 ).shared )
+			strikes.corner = traces( film, crossSite, uv - toX - toY, n, base );
+	}
 	return reconstruct( home, right, above, crossSite, f, sx, sy, n );
+}
+inline Surface surfaceAt( SurveyBuffer film, Position p ) {
+	StrikeField unused;
+	return placedSurface<false>( film, p, unused );
 }
 
 // Encode three observables as one exact 24-bit integer. Keep the
