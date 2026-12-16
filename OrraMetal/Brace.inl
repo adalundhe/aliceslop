@@ -446,6 +446,13 @@ void gather( M4 ( &bone )[18], int side, float mobility, std::optional<double> s
 		return reach( bone, side, mobility, bind, p.task, p.offer ).value();
 	};
 	auto write = [&]( ArmReach::Pose pose ) {
+		if ( returned.awake ) {
+			// Nell's fitted head and closed hand in bind centimetres.
+			// The sleeve shell measured here ends at the leather cuff.
+			const ArmReach::Ovoid head{ at( bone[2], { .55, 0., 155.5 } ), spinOf( bone[2] ),
+										{ 10.2, 8.2, 9.6 } };
+			pose = ArmReach::clearBody( pose, head, { 6.38, 3.61, 5.46, 7.2 } );
+		}
 		if ( side && supportZ ) {
 			const auto tip = combat::endCm;
 			const auto pad = FVector( tip.x, tip.y, tip.z ) - bind.wrist;

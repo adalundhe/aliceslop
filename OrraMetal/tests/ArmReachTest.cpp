@@ -249,6 +249,32 @@ void localSupport() {
 					1.e-6,
 				"Support moved wrist bend" );
 		};
+		// Move an independent sphere into the middle of a forearm
+		// and into a palm. Test both sides of approach and release
+		// with the same material links as the plane test.
+		const FVector away = FVector( 0., 18. * sign, 4. ).GetSafeNormal();
+		for ( double advance : { -6., 4. } ) {
+			auto previous = arm;
+			const auto contact = arm.tip + lower.GetSafeNormal() * advance;
+			constexpr double radius = 6., thickness = 2., end = 5.;
+			for ( int i = -60; i <= 60; ++i ) {
+				const double gap = .05 * std::abs( i ) - 1.5;
+				const ArmReach::Ovoid sphere{ contact - away * ( radius + thickness + gap ),
+											  FQuat( FVector( 0., 1., 0. ), .81 ),
+											  { radius, radius, radius } };
+				const auto p = ArmReach::clearBody( arm, sphere, { thickness, thickness, thickness, end } );
+				links( p );
+				const auto ray = p.tip - p.bend;
+				const auto axis = ray.GetSafeNormal();
+				const auto at = std::clamp( ( sphere.centre - p.bend ) | axis, 0., ray.Size() + end );
+				const auto separation = ( p.bend + axis * at - sphere.centre ).Size() - radius - thickness;
+				require( separation >= -1.e-5, "Forearm inside moving sphere", i );
+				require( gap < .5 || ( p.tip - arm.tip ).SizeSquared() == 0., "Clear reach moved", i );
+				require( ( p.tip - previous.tip ).Size() < .15 && ( p.bend - previous.bend ).Size() < .15,
+						 "Moving surface broke joint continuity", i );
+				previous = p;
+			}
+		}
 		for ( const FVector normal : { FVector( 0., 0., 1. ), FVector( -.64, -.48 * sign, .60 ) } ) {
 			const auto site = mark( arm );
 			auto last = arm;

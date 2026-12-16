@@ -289,6 +289,70 @@ struct ArmReach {
 				 carry * in.hand };
 	}
 
+	// The rigid part of a reacting arm must travel around a moving
+	// body surface. Work in the surface frame, after sharing the wrist
+	// twist and before publishing either segment. Hair and loose
+	// textile do not contribute to the exclusion surface.
+	struct Ovoid {
+		FVector centre;
+		FQuat rotation;
+		FVector radii;
+	};
+	struct Sleeve {
+		double elbow, cuff, knuckle;
+		double palmLength;
+	};
+	static Pose clearBody( Pose pose, const Ovoid& body, const Sleeve& arm ) {
+		const auto frame = body.rotation.Inverse();
+		constexpr double easeCm = .4;
+		for ( int pass = 0; pass < 5; ++pass ) {
+			const auto wrist = frame.RotateVector( pose.tip - body.centre );
+			const auto elbow = frame.RotateVector( pose.bend - body.centre );
+			const auto fore = wrist - elbow;
+			const double length = fore.Size();
+			if ( length < .01 )
+				break;
+			double correction = -easeCm, fraction = 1.;
+			FVector normal{};
+			// Find the closest point on the tapered interval in
+			// normalized coordinates. Interpolate the point back on
+			// the original interval so the arm lever stays in cm.
+			auto interval = [&]( FVector a, FVector b, double ra, double rb, double ta, double tb ) {
+				auto scale = [&]( FVector p, double r ) {
+					return FVector( p.X / ( body.radii.X + r ), p.Y / ( body.radii.Y + r ),
+									p.Z / ( body.radii.Z + r ) );
+				};
+				const auto start = scale( a, ra ), line = scale( b, rb ) - start;
+				const double u = std::clamp( -( start | line ) / std::max( 1.e-10, line.SizeSquared() ),
+											 0., 1. );
+				const auto mean = ( body.radii.X + body.radii.Y + body.radii.Z ) / 3.;
+				const auto t = u * ( mean + ra ) / ( mean + std::lerp( rb, ra, u ) );
+				const auto radius = std::lerp( ra, rb, t );
+				const auto at = scale( a + ( b - a ) * t, radius );
+				const auto gradient = scale( at, radius );
+				const auto depth = ( 1. - at.Size() ) * ( mean + radius );
+				if ( depth > correction ) {
+					correction = depth;
+					fraction = std::lerp( ta, tb, t );
+					normal = gradient.GetSafeNormal( 1.e-12, FVector( 0, 0, 1 ) );
+				}
+			};
+			interval( elbow, wrist, arm.elbow, arm.cuff, 0., 1. );
+			const double reach = arm.palmLength / length;
+			interval( wrist, wrist + fore * reach, arm.cuff, arm.knuckle, 1., 1. + reach );
+			if ( correction <= -easeCm )
+				break;
+			// Ease into contact without a velocity jump at first touch.
+			if ( correction < easeCm )
+				correction = ( correction + easeCm ) * ( correction + easeCm ) / ( 4. * easeCm );
+			// Reduce the gain close to the elbow where moving the
+			// endpoint has little authority over the contact patch.
+			const double step = correction / std::max( .65, fraction );
+			pose = locate( pose, {}, pose.tip + body.rotation.RotateVector( normal ) * step );
+		}
+		return pose;
+	}
+
 	// A contact pad starts collecting load over the last pad radius.
 	// Match value and slope both where the reach is free and at full
 	// pressure. Leave both tangent coordinates and wrist swing alone.
