@@ -1,0 +1,89 @@
+{
+  "consequence": [
+    "Keep material variation inside the stock, independent of grout and joint position.",
+    "Use registration and local wear for silhouettes and missing corners.",
+    "Preserve a continuous surface for each bound stock and continuous placed debris on the same material.",
+    "Keep transient water, charge, refraction, environment reflection and sky visibility in their own systems."
+  ],
+  "count": 15,
+  "notes": [
+    {
+      "duplicateOf": null,
+      "key": "Series A.1",
+      "observed": "Horizontal broken highlights overlay a brown reflection. No distinct paving units can be identified."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series A.2",
+      "observed": "Pale and dark large flags remain individually legible in the foreground. A broad reflection crosses them and continues toward the road."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series A.3",
+      "observed": "A reflected yellow facade has a nearly continuous straight edge inside a recess. The surrounding grey paving has chipped dark edges."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series A.4",
+      "observed": "A narrow channel between raised courses shows a striped bed beneath a darker blue return. Fine texture is unresolved."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series A.5",
+      "observed": "The wet surface reaches across traffic lanes. Individual loose leaves are visible on the exposed foreground."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series A.6",
+      "observed": "Many intersecting rings cover the street, with little view of the actual paving. A higher threshold stands on the right."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series A.7",
+      "observed": "A broken dark patch interrupts fine road aggregate. Beside the kerb a narrow, regular iron slot stays distinct."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series A.8",
+      "observed": "The centre reflects doorways and wall while adjacent rough high stones break those reflected shapes into short pieces."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series A.9",
+      "observed": "A regular yard of rectangular blocks is visible beside and beneath water near a low spout. The far side has a much broader disturbed patch."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series A.10",
+      "observed": "Fine leaves and debris cross the edge of a dark reflective pocket. The foreground is out of focus."
+    },
+    {
+      "duplicateOf": "Series A.10",
+      "key": "Series B.1",
+      "observed": "Same leaf and puddle photograph as the tenth image in the preceding group. Byte comparison confirms duplication."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series B.2",
+      "observed": "Flat chalky crowns show tiny edge pits, broken end corners and interrupted pointing. One narrow strip of clear reflection spans several blocks."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series B.3",
+      "observed": "Neighbouring crowns vary from coarse blue grey through buff and brown. The lower centre has a granular top with a shallow central depression. The tan stone at lower right has a deep branching break. Chips, worn centres, wet and dry borders, isolated greenery and submerged faces coexist."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series B.4",
+      "observed": "One larger clear reflected facade crosses many small blocks while distant stones remain covered in interrupted streaks. The lower layers show dark joints and raised edges."
+    },
+    {
+      "duplicateOf": null,
+      "key": "Series B.5",
+      "observed": "Overlapping ripples and a pale reflected column occupy a recessed central lane. Both shoulders show individual chipped and pitted stones. Near and far uncertainty increases with defocus."
+    }
+  ],
+  "scope": "These are visual reference photographs. They establish neither mineral species nor exposure, scale, reflectance, time, forces or movement.",
+  "status": "Observations on the two supplied photographic sequences, in order. The same puddle starts the second set and ends the first.",
+  "unique": 14
+}

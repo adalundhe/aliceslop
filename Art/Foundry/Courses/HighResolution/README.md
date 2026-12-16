@@ -1,0 +1,28 @@
+# Street surfaces in Maya
+
+Every stock in [Registry.py](source/Registry.py) refers to a registered parent in [Courses.ma](../Courses.ma). A print represents a square 320 mm across. Its material UUID, physical span, parent graph, sample coordinates, variation and source digest travel with it. A different seed changes the cut inside a material. A break in the street, the space between stones and the position of the wheels belong to the placed course.
+
+The primary issue includes 23 materials. The [cleft issue](Cleft/Cleft.inl) changes the two bedding stones and the split flag. Use that edition for Pennant, YorkFlag and SplitFlag. The first issue made those faces look too much like sawn timber. Keep the older source for the other 20 materials and reproducible comparison. The press convention and the parent identities stay fixed. [Photograph observations](checks/References.json) document the visible boundaries that informed this work.
+
+Run from the game root. The following example uses a fresh, private scratch directory and the common job lock. Split the remaining names into small batches and submit each through the same lock.
+
+```sh
+work=$(mktemp -d "$PWD/Saved/OrraMetal/Courses.XXXXXX")
+src=Art/Foundry/Courses/HighResolution
+python3 -B "$src/Source.py"
+python3 Tools/serial-unreal.py bash Art/Foundry/Press/build.sh "$PWD" "$work/Press"
+python3 Tools/serial-unreal.py bash "$src/build.sh" "$work/Base"
+python3 Tools/serial-unreal.py bash "$src/Cleft/build.sh" "$work/Cleft"
+export MAYA_APP_DIR="$work/Prefs"
+mkdir "$MAYA_APP_DIR"
+maya=/Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy
+python3 Tools/serial-unreal.py "$maya" -B "$work/Base/Street.py" "$work/Press/orraPrint.bundle" "$work/Base/Prints" JointSand WheelClay DockSilt --side 2048
+python3 Tools/serial-unreal.py "$maya" -B "$work/Cleft/Street.py" "$work/Press/orraPrint.bundle" "$work/Cleft/Prints" Pennant YorkFlag SplitFlag --side 2048
+python3 Tools/serial-unreal.py bash "$src/checks/test.sh" "$work/Base" "$work/Check"
+python3 Tools/serial-unreal.py bash "$src/contact/test.sh" "$work/Contact"
+python3 Tools/serial-unreal.py bash "$src/contact/residence.sh" "$work/Residence"
+```
+
+Each print requires a reopened Maya graph and both high and low relief bytes. A pigment sheet alone cannot reproduce the relief. The colour channel excludes incident illumination, shadow, transient water and specular reflections. The scale of the flecks, tool marks, cuts and aggregate is an art choice. Keep liquid state on the physical layer, with separate availability for missing contact history. The contact checks use the registered paving and a controlled rain supply.
+
+The source check verifies the inventory. The contact tests check the address, physical layer and occupied fraction. The print itself and the final in-game material require independent review at the camera distance used in play.
