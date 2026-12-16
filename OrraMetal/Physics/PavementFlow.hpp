@@ -13,7 +13,8 @@ struct Skin {
 struct Site {
 	Skin skin{};
 	float depthM{}, headM{}, covered{}, sky{ 1 };
-	V2 flow{}; // east and north positive, m²/s across the entire face
+	V2 aperture{}; // liquid cross-section per metre used by the last solve
+	V2 flow{};	   // east and north positive, m²/s across the entire face
 };
 inline float slopeCurvature( float highMinusCentre, float spanM ) {
 	const float t = highMinusCentre / spanM;
@@ -62,7 +63,9 @@ struct Forcing {
 	V2 lateral{}, stressM2s2{};
 };
 inline float transfer( const Gate::Store& rim, Gate gate, const Site& a, const Site& b, float lengthM,
-					   const Forcing& r, int axis, float sky, float impulse = 0 ) {
+					   const Forcing& r, int axis, float sky, float impulse = 0, V2* sectionM = nullptr ) {
+	if ( sectionM )
+		( *sectionM )[axis] = 0;
 	if ( !gate.size || !( a.depthM > 0 || b.depthM > 0 ) )
 		return 0;
 	const float h = std::max( a.headM, b.headM );
@@ -89,7 +92,13 @@ inline float transfer( const Gate::Store& rim, Gate gate, const Site& a, const S
 	const float tension = float( other.fraction ) * ( b.skin.sigma - a.skin.sigma ) * inv;
 	const float force = gravityTerm + acceleration * float( section.meanM ) +
 						float( section.fraction ) * sky * r.stressM2s2[axis] + tension;
-	float attempt = a.flow[axis] + impulse + r.seconds * force;
+	if ( sectionM )
+		( *sectionM )[axis] = float( section.meanM );
+	// Loss of aperture removes its share of momentum. A draining film
+	// cannot keep the old discharge when a thin rivulet is all that remains.
+	const float in =
+		a.aperture[axis] > 0 ? a.flow[axis] * std::min( 1.f, float( section.meanM ) / a.aperture[axis] ) : 0.f;
+	float attempt = in + impulse + r.seconds * force;
 	// Bound the opposing force at moving contact lines. The wetted
 	// difference vanishes on already flooded faces. Exposed asperity
 	// height controls the additional projected length of a pinned line.
@@ -113,12 +122,13 @@ inline float transfer( const Gate::Store& rim, Gate gate, const Site& a, const S
 struct Block {
 	int n = 0;
 	std::vector<Site> film;
-	std::vector<V2> next;
+	std::vector<V2> next, passage;
 	Shape mesh;
 	void survey( const Grid& g, const Grid* east = nullptr, const Grid* north = nullptr ) {
 		n = g.n;
 		film.assign( n * n, {} );
 		next.assign( n * n, {} );
+		passage.assign( n * n, {} );
 		mesh.survey( g, east, north );
 		for ( int i = 0; i < n * n; i++ )
 			place( i, 0. );
@@ -188,13 +198,16 @@ struct Block {
 				const auto& a = film[k];
 				const auto& f = mesh.patches[k];
 				V2 q{};
+				passage[k] = {};
 				if ( x + 1 < n || east ) {
 					const auto& b = x + 1 < n ? film[k + 1] : east->film[n * y];
-					q.x = transfer( mesh.rim, f.east, a, b, pitchM(), r, 0, .5f * ( a.sky + b.sky ) );
+					q.x = transfer( mesh.rim, f.east, a, b, pitchM(), r, 0, .5f * ( a.sky + b.sky ), 0,
+									&passage[k] );
 				}
 				if ( y + 1 < n || north ) {
 					const auto& b = y + 1 < n ? film[k + n] : north->film[x];
-					q.y = transfer( mesh.rim, f.north, a, b, pitchM(), r, 1, .5f * ( a.sky + b.sky ) );
+					q.y = transfer( mesh.rim, f.north, a, b, pitchM(), r, 1, .5f * ( a.sky + b.sky ), 0,
+									&passage[k] );
 				}
 				if ( x + 1 == n )
 					exported.x += q.x;
@@ -213,6 +226,20 @@ struct Block {
 				   : south ? south->next[x + n * ( n - 1 )].y
 						   : 0.f };
 	}
+	// Reconstruct velocity from the two fluxes and the sections on
+	// which they were solved. The receiver may have soaked up nearly
+	// everything by the time the new frame is sampled.
+	V2 centreVelocity( int x, int y, const Block* west, const Block* south ) const {
+		int k = x + n * y;
+		const auto q = next[k] + incoming( x, y, west, south );
+		const auto a = passage[k] + V2{ x	   ? passage[k - 1].x
+										: west ? west->passage[k + n - 1].x
+											   : 0.f,
+										y		? passage[k - n].y
+										: south ? south->passage[x + n * ( n - 1 )].y
+												: 0.f };
+		return V2{ a.x > 0 ? q.x / a.x : 0.f, a.y > 0 ? q.y / a.y : 0.f };
+	}
 	void advance( float dt, const Block* west = nullptr, const Block* south = nullptr ) {
 		const double scale = dt / double( pitchM() );
 		for ( int y = 0; y < n; y++ )
@@ -224,6 +251,7 @@ struct Block {
 				if ( h < -1.e-10 )
 					throw std::domain_error( "Negative paving depth" );
 				a.flow = v;
+				a.aperture = passage[k];
 				place( k, h );
 			}
 	}
