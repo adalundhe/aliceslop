@@ -192,7 +192,14 @@ class StreetFilm {
 		// across a previously level face, even when this owner dries.
 		uint64_t depleted{};
 	};
+	// Inputs to the surface solve are frozen after the pressure and
+	// bulk inventory steps. Only a resolved surface writes percolation.
+	struct Exchange {
+		double depthM{}, receivedM{}, evaporationMps{}, passedM{};
+		bool moving{}, drying{}, active{};
+	};
 	struct State {
+		std::vector<Exchange> exchanges;
 		std::vector<Cell> cell;
 		std::vector<V2> proposed;
 		std::vector<V4> output;
@@ -443,6 +450,7 @@ class StreetFilm {
 		s.solvent = wetting::Fluid::at(
 			liquids::evaluate( *s.bank.source.solvent, s.bank.source.seedK, s.bank.source.pressurePa ) );
 		s.tiles.resize( count );
+		s.exchanges.resize( count );
 		std::vector<double> percolation( prior ? count : 0 );
 		const int offset = 2 * count + 1;
 		size_t end = offset;
@@ -853,14 +861,42 @@ class StreetFilm {
 		markPhase( Phase::Carriers );
 		const auto rain = s.skyfall.read( s.interval, 0., street_film::density * simd_length( wind ) );
 		std::array<Band, groups> results{};
-		// Read only joined face fluxes and the current cell. Workers
-		// produce disjoint results, including ledgers and wake masks.
+		const auto publish = [&]( int i, uint64_t mask, Band& b, const Exchange& exchange ) {
+			auto& c = s.cell[i];
+			const auto old = cellHash( i, c );
+			const auto q = s.proposed[i], other = incoming( s, i );
+			double h = exchange.depthM;
+			if ( exchange.passedM > 0. ) {
+				if ( s.bank )
+					withdraw( s, i, exchange.passedM, b.accounts.infiltrated, b.thermalHash );
+				b.infiltrated += exchange.passedM;
+				h = s.bank ? s.bank.pools[i].volume() / area : h - exchange.passedM;
+			}
+			if ( c.totalM > c.holdM && h <= c.holdM )
+				b.depleted |= mask;
+			c.totalM = h;
+			c.discharge = q;
+			c.pendingNs = {};
+			b.hash ^= old ^ cellHash( i, c );
+			if ( h > c.holdM || simd_any( q != V2{} ) )
+				b.flow |= mask;
+			if ( h > 0. || ( s.bank && s.bank.pools[i].held.massKg > 0. ) )
+				b.wet |= mask;
+			if ( exchange.moving || ( h > 0 && exchange.drying ) || ( exchange.receivedM > 0 && h > c.holdM ) ||
+				 simd_any( q != V2{} ) )
+				b.moving |= mask;
+			s.output[i] = record( s, c, .5f * ( q + other ) );
+		};
+		// Resolve the bulk inventory in canonical row order, including
+		// rain diverted into each grate and the evaporation for this step.
 		dispatch( countRows, [&]( size_t task ) {
 			const int j = rows[task];
 			Band b{};
 			street_film::RowCache cache{};
 			visitBand( j, touched[j], [&]( int i, int x, int ) {
 				auto& c = s.cell[i];
+				if ( !s.tiles.empty() )
+					s.exchanges[i].active = false;
 				if ( !c.valid() )
 					return;
 				const V2 q = s.proposed[i], other = incoming( s, i );
@@ -872,7 +908,6 @@ class StreetFilm {
 					 ( !s.bank || !s.bank.pools[i].held.massKg ) )
 					return;
 				const uint64_t mask = 1ull << ( x / band );
-				const auto old = cellHash( i, c );
 				b.rain += received;
 				double h = std::max( 0., c.totalM + movement ) + received;
 				// Competing sinks draw from a single finite store.
@@ -915,45 +950,68 @@ class StreetFilm {
 					if ( note.watched )
 						b.changed |= mask;
 				}
-				if ( !s.tiles.empty() ) {
+				const Exchange exchange{ h,
+										 received,
+										 std::max( 0., ( b.evaporated - oldEvaporated ) / dt ),
+										 0.,
+										 exchanging || movement != 0,
+										 total > 0,
+										 true };
+				if ( s.tiles.empty() )
+					publish( i, mask, b, exchange );
+				else
+					s.exchanges[i] = exchange;
+			} );
+			results[j] = b;
+		} );
+		if ( !s.tiles.empty() && countRows ) {
+			// A street band may contain hundreds of detailed columns.
+			// The support, pore and grain work is independent in each
+			// touched square. Neighbours read the frozen face transfers.
+			struct Square {
+				int row;
+				uint64_t bit;
+			};
+			std::array<Square, groups * groups> squares;
+			int active = 0;
+			for ( int j = 0; j < groups; ++j )
+				for ( auto bits = touched[j]; bits; bits &= bits - 1 )
+					squares[active++] = { j, bits & ( 0ull - bits ) };
+			dispatch( active, [&]( size_t task ) {
+				const auto [row, bit] = squares[task];
+				visitBand( row, bit, [&]( int i, int, int ) {
+					auto& exchange = s.exchanges[i];
+					if ( !exchange.active )
+						return;
+					auto& c = s.cell[i];
+					const double h = exchange.depthM, received = exchange.receivedM;
 					auto& t = s.tiles[i];
 					auto v =
 						t.settle( s.output.data() + t.first, s.reference, publishMedium( s, i ), dt, normal, h,
 								  received, c.open(), std::numeric_limits<double>::infinity(),
 								  passage( s, i - 1, 1 ) ? flowAt( s, i - 1 ) : nullptr,
 								  passage( s, i - side, side ) ? flowAt( s, i - side ) : nullptr, -1, {}, true,
-								  c.intake ? s.bypass[c.intake].data() : nullptr, rain,
-								  std::max( 0., ( b.evaporated - oldEvaporated ) / dt ),
+								  c.intake ? s.bypass[c.intake].data() : nullptr, rain, exchange.evaporationMps,
 								  s.output.data() + markerOffset( s, t ), floorCorner( s, i ),
 								  s.output.data() + street_film::rimOffset( int( s.output[count].z ),
 																			t.surface.n, int( t.first ) ) );
 					t.reportPores( s.output.data() );
 					reflect( c, v, h );
-					if ( v.passed > 0. ) {
-						if ( s.bank )
-							withdraw( s, i, v.passed, b.accounts.infiltrated, b.thermalHash );
-						b.infiltrated += v.passed;
-						h = s.bank ? s.bank.pools[i].volume() / area : h - v.passed;
-					}
-					exchanging |= v.changing;
-				}
-				if ( c.totalM > c.holdM && h <= c.holdM )
-					b.depleted |= mask;
-				c.totalM = h;
-				c.discharge = q;
-				c.pendingNs = {};
-				b.hash ^= old ^ cellHash( i, c );
-				if ( h > c.holdM || simd_any( q != V2{} ) )
-					b.flow |= mask;
-				if ( h > 0. || ( s.bank && s.bank.pools[i].held.massKg > 0. ) )
-					b.wet |= mask;
-				if ( exchanging || ( h > 0 && total > 0 ) || ( received > 0 && h > c.holdM ) || movement != 0 ||
-					 simd_any( q != V2{} ) )
-					b.moving |= mask;
-				s.output[i] = record( s, c, .5f * ( q + other ) );
+					exchange.passedM = v.passed;
+					exchange.moving |= v.changing;
+				} );
 			} );
-			results[j] = b;
-		} );
+			// Combine losses and wake masks in the same site order as
+			// the charge step regardless of the worker assignment.
+			dispatch( countRows, [&]( size_t task ) {
+				const auto j = rows[task];
+				visitBand( j, touched[j], [&]( int i, int x, int ) {
+					const auto& exchange = s.exchanges[i];
+					if ( exchange.active )
+						publish( i, 1ull << ( x / band ), results[j], exchange );
+				} );
+			} );
+		}
 		markPhase( Phase::Exchange );
 		for ( int j = 0; j < groups; ++j ) {
 			const Band& b = results[j];

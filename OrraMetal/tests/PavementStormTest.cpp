@@ -1,6 +1,7 @@
 #include "City.hpp"
 #include "Physics/StreetFilm.hpp"
 #include <cstdio>
+#include <cstring>
 #include <string_view>
 #include <stdexcept>
 
@@ -228,6 +229,38 @@ double phase( int sign, int t, bool shade = false, bool closed = false, int n = 
 	mass( f, g );
 	return b.mobileM3;
 }
+// The two traversals visit the same surveyed pages in opposite order.
+// Include a wet start, both outlet states and a forcing reversal so a
+// stale handoff cannot hide behind a dry or motionless case.
+void exchangeOrder( int sign, int n ) {
+	BasinFixture street( sign );
+	street.when( 104 );
+	Cover cover{ {}, street.centre, false, 100 };
+	auto a = fresh(), b = fresh();
+	a.setForecastDomain( street, cover, {}, down, Cycle{}, n );
+	b.setForecastDomain( street, cover, {}, down, Cycle{ true }, n );
+	Gullies left, right;
+	std::vector<V4> p( a.words() ), q( b.words() );
+	check( p.size() == q.size() && a.balance().mobileM3 > 0, "Missing wet dispatch control" );
+	const double peak = FOrraPrecipitation::Profile.data.peakMmPerHour;
+	for ( int i = 0; i < 6; ++i ) {
+		left.closed = right.closed = i == 1 || i == 2;
+		const double rain = ( i == 0 || i == 3 ) ? peak : 0.;
+		const float wind = i < 3 ? 1.f : -1.f;
+		weatherStep( a, left, rain, false, wind );
+		weatherStep( b, right, rain, true, wind );
+		mass( a, left );
+		mass( b, right );
+		check( a.digest() == b.digest(), "Exchange order changed the street state" );
+		for ( int gate = 0; gate < 2; ++gate )
+			near( left.ledger[gate], right.ledger[gate], 0., "Exchange order changed a gully receipt" );
+		check( a.pack( p ) == p.size() && b.pack( q ) == q.size(), "Short wet dispatch packet" );
+		check( std::memcmp( p.data(), q.data(), p.size() * sizeof( V4 ) ) == 0,
+			   "Exchange order changed a published surface" );
+	}
+	check( left.received.massKg > 0 && a.balance().incidentM3 > 0, "No weather or active discharge" );
+}
+
 void live( bool measured, bool trial ) {
 	BasinFixture street( 1 );
 	street.when( 0, trial );
@@ -376,6 +409,8 @@ int main() {
 	for ( V2 p : { V2{ 10435, 2911.08f }, V2{ 564, 411 }, V2{ 140000, -10000 }, V2{ -140000, 10000 } } )
 		clockAt( p );
 	for ( int sign : { -1, 1 } ) {
+		for ( int n : { 2, 4, 6, 8 } )
+			exchangeOrder( sign, n );
 		phase( sign, 0 );
 		phase( sign, 104, true );
 		phase( sign, 2180 );
