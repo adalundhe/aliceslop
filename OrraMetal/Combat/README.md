@@ -4,6 +4,8 @@
 
 ## Research index
 
+[Direct and interrupted contact](Research/Upper.md#direct-contact-and-passive-clearance) follows one physical receipt from the registered surface through the next step. The [three-case fitted comparison](Research/Upper.md#a-controlled-recovery) separates a miss, a held load and a broken hold. See the [ordered movement sources](Research/Upper.md#following-the-hand-through-release) for the timing of the hand relative to the step.
+
 [Shoulder pivot, hand closure and follow-through](Research/Upper.md#left-hand-from-rest-to-full-closure--16-december) follows the measured hand and sleeve through both leads, the interrupted input and the return. The curve tests and the dressed motion check different things.
 
 [Complete approach and recovery studies](Research/MovementSequences.md) compare sustained reference playback with the full J, K and passive sequences. They include the [later J](../../Previews/Reviews/Combat/Diagnostics/Crest37A/applause-release.mp4), its real contact behind Nell at the original camera, the separate failed H withdrawal and the limits of screen-space station counts.

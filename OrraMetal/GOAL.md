@@ -14,6 +14,8 @@ The [AC159 notes](../Nell-Movement.md#15-december--shift-in-both-stances-g-from-
 
 ## Nell’s automatic response and stance
 
+[The upper-body review](Combat/Research/Upper.md#direct-contact-and-passive-clearance) records the actual receiving site and the last left-wrist recoil. The removal control caught 13,494 transverse triangle tests against the face in five adjacent intervals. The revised reach cleared the 28-interval window. The local 4K candidate recording cost 61.092 / 77.330 ms median and 95th percentile GPU time. That capture was offline. Live cadence and the wider movement study remain separate.
+
 [Movement review, 15 December](PerformanceReview.md) records the visible defects in the C02 and C03 encounters, previously unexamined sections of the long references and the distinction between recognition, physical contact and input. C03 misses the live 4K floor. The trial gait also fails the sliding, jog and reversal checks. Keep the native comparison open.
 
 ## Rain in Bell Street
