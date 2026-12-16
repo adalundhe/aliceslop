@@ -1,5 +1,6 @@
 #pragma once
 #include "EyeStudy.hpp"
+#include "Furrow.h"
 #include "HandSkin.h"
 #include "Combat/GloveBounds.hpp"
 #include "LidContact.h"
@@ -70,8 +71,18 @@ struct ReceivingSkin {
 
 	V3 at( uint32_t id, const ReceivingPose& pose ) const {
 		const auto& v = points.at( id );
-		if ( id < portrait.size() )
-			return facialPoint( portrait[id], v.bind(), pose );
+		if ( id < portrait.size() ) {
+			auto p = facialPoint( portrait[id], v.bind(), pose );
+			if ( v.material != 13 || id - lipFirst >= lipIndex.size() )
+				return p;
+			const auto k = lipIndex[id - lipFirst];
+			if ( k == UINT32_MAX )
+				return p;
+			const auto& g = furrows[k];
+			auto current = [&]( unsigned j ) { return facialPoint( portrait[j], points[j].bind(), pose ); };
+			return p + furrow::shift( g, current( g.across1 ) - current( g.across0 ),
+									  current( g.along1 ) - current( g.along0 ) );
+		}
 		if ( id < firstGlove ) {
 			const M4& bone = v.site == anatomy::Carried ? pose.carried : pose.forearm[v.site == anatomy::CuffR];
 			return simd_mul( bone, simd_make_float4( v.bind(), 1.f ) ).xyz;
@@ -109,6 +120,9 @@ private:
 		uint8_t material;
 	};
 	std::vector<Track> portrait;
+	uint32_t lipFirst = 0;
+	std::vector<uint32_t> lipIndex;
+	std::vector<furrow::Gauge> furrows;
 	std::vector<NeckSite> seam;
 	struct HeadGroup {
 		V3 low{}, high{};

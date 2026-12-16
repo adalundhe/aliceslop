@@ -58,6 +58,11 @@ struct FibrePath {
 	// Cycles Curves Info Q16 plus one. Zero identifies a path with
 	// explicit pigment and no sampled random coordinate.
 	uint32_t randomCode{};
+	// Optional contact coordinate on an articulated bundle. The fitted
+	// parameter is distance on the original unsplit centreline. A companion
+	// keeps its own path index and the one-based index of the source.
+	float materialCm{};
+	uint32_t parent{};
 };
 
 class Groom {

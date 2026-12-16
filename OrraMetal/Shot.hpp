@@ -132,6 +132,7 @@ public:
 		for ( const char* file :
 			  { "cast", "chorus", "lastcall", "vigil", "district", "nell_groom", "nell_lock_field",
 				"nell_drape", "nell_cervical", "nell_neck", "nell_performance", "nell_tissue", "nell_yoke",
+				"nell_labial",
 				"nell_hands", "nell_glove_binding", "nell_glove_rest", "nell_hand_chart", "nell_digit_folds",
 				"nell_hand_weather" } )
 			observe( std::string( "AliceSlop/Content/Orra/" ) + file + ".orra" );

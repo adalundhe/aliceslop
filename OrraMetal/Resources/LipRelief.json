@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "LipRelief",
+  "fields": {
+    "startMm": "float",
+    "crestMm": "float",
+    "releaseMm": "float",
+    "endMm": "float",
+    "returnMm": "float",
+    "halfHeightMm": "float",
+    "incline": "float",
+    "recessMm": "float",
+    "fullDepthMm": "float",
+    "fadeDepthMm": "float",
+    "fullHeightMm": "float",
+    "fadeHeightMm": "float",
+    "fanAltitudeMm": "float"
+  },
+  "resources": [
+    {
+      "id": "Nell",
+      "uuid": "16c864c6-6cf1-4263-83b4-15497fec0704",
+      "values": {
+        "startMm": 17.3,
+        "crestMm": 18.8,
+        "releaseMm": 20,
+        "endMm": 21,
+        "returnMm": 0.19,
+        "halfHeightMm": 0.59,
+        "incline": 0.08,
+        "recessMm": 0.028,
+        "fullDepthMm": 0.82,
+        "fadeDepthMm": 3.05,
+        "fullHeightMm": 1.04,
+        "fadeHeightMm": 3.0,
+        "fanAltitudeMm": 0.002
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 // Exercise live idle, fast turns, weight transfer and real hits. Sample
 // submitted triangles after both Metal kernels, including the prior pose.
 #include "SurfaceProbe.hpp"
+#include "Ornament.hpp"
 #include "Observe.hpp"
 #include "ParryRoute.hpp"
 #include "SleeveFit.hpp"
@@ -128,9 +129,11 @@ float distanceSquared( V3 p, V3 a, V3 b, V3 c ) {
 	};
 	return std::min( { edge( a, b ), edge( b, c ), edge( c, a ) } );
 }
+#include "OrnamentMonitor.inl"
 struct Inspect {
-	SurfaceProbe probe;
-	Visibility cover{ probe.hero.mesh };
+	OrnamentMonitor fine;
+	SurfaceProbe probe{ [this]( const Mesh& m ) { return fine.mount( m ); } };
+	Visibility cover{ fine.dressed };
 	std::vector<unsigned> readback, ear;
 	std::vector<V3> past;
 	float worst = 0, fault = 0, history = 0, solid = 0, rigid = 0, excursion = 0, pivotGap = 1.e4f,
@@ -138,7 +141,7 @@ struct Inspect {
 	float collarMiss = 0, fastest = 0, minLength = 999, maxLength = 0;
 	unsigned snaps = 0, normalRows = 0;
 	explicit Inspect() {
-		const auto& mesh = probe.hero.mesh;
+		const auto& mesh = fine.dressed;
 		for ( unsigned i = 0; i < mesh.vertices.size(); ++i ) {
 			auto& v = mesh.vertices[i];
 			bool jewellery = v.uv.w == 4 && v.p.z < 151.1f && ( v.p.w == 7 || v.p.w == 8 );
@@ -153,7 +156,8 @@ struct Inspect {
 	void take( const Rig& r, unsigned t, bool cut, bool negative ) {
 		probe.update( r, t, cut );
 		const auto* sites = probe.read();
-		const auto& mesh = probe.hero.mesh;
+		fine.take( probe, sites, t, cut );
+		const auto& mesh = fine.dressed;
 		auto news = cover.visible( mesh, sites, r.bones[1] );
 		worst = std::max( worst, news );
 		++snaps;
@@ -295,6 +299,7 @@ struct Inspect {
 		require( excursion > .13f && fastest < .28f && stoneGap > .01f,
 				 "Missing swing, snap or lace intersection" );
 		test::SleeveFit( probe.hero ).review( probe, street, cast );
+		fine.finish();
 	}
 };
 } // namespace

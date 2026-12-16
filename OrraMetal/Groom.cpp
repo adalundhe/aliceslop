@@ -9,6 +9,7 @@
 #include <bitset>
 #include <cmath>
 #include <cstring>
+#include <cstdio>
 #include <fstream>
 #include <stdexcept>
 #include <unordered_map>
@@ -169,15 +170,13 @@ bool misses( V3 chord, V3 sample ) {
 
 // Account for bends with inflections, even when the midpoint lies on the chord.
 // The close and wide index buffers share these fitted knots.
-void curve( Groom& out, int count, V4 dye, const V3* p, const float* radii, const uint32_t* links, bool poly ) {
+void curve( Groom& out, int count, V4 dye, const V3* p, const float* radii, const uint32_t* links ) {
 	const int last = count - 1;
 	for ( int j = 0; j <= last; ++j ) {
 		V3 a = p[std::max( 0, j - 1 )], b = p[j], c = p[std::min( j + 1, last )];
 		V3 axis = c - a;
-		if ( poly && j && j < last )
-			axis = unit( b - a ) + unit( c - b );
 		append( out, b, radii[j], axis, float( j ) / last, dye, links[j] );
-		if ( poly || j == last )
+		if ( j == last )
 			continue;
 		const V3 d = p[std::min( j + 2, last )];
 		const V3 u = .5f * axis, end = .5f * ( d - b ), delta = c - b;
@@ -201,7 +200,7 @@ void curve( Groom& out, int count, V4 dye, const V3* p, const float* radii, cons
 	}
 }
 
-void followers( Cursor& ng, Groom& out, const Layer& source, int layer, std::bitset<65536>& unique ) {
+void followers( Cursor& ng, Groom& out, const Layer& source, int layer, std::bitset<65536>& unique, FlyawayFit& additional ) {
 	constexpr uint32_t curveCounts[] = { 41898, 50744, 1928 };
 	constexpr uint32_t knotCounts[] = { 1573050, 1913092, 31830 };
 	const uint32_t curves = ng.u32(), points = ng.u32();
@@ -262,9 +261,30 @@ void followers( Cursor& ng, Groom& out, const Layer& source, int layer, std::bit
 			dye.w = Groom::densityGroup( rank, path.tier == 2 );
 		}
 		const auto first = out.knots.size();
-		curve( out, path.count, dye, p, radii, links, poly );
-		const unsigned bank =
-			TempleRange::identify( out.knots.data() + first, unsigned( out.knots.size() - first ) );
+		FibreDetail::Point sourcePath[96];
+		const auto stations = std::span<const FibreDetail::Point>( sourcePath, path.count );
+		if ( poly || ( layer == 1 && path.loose ) )
+			for ( unsigned j = 0; j < path.count; ++j )
+				sourcePath[j] = { p[j], radii[j], links[j] };
+		unsigned bank;
+		if ( poly ) {
+			// Classify on the imported stations. An extra quarter must
+			// never change a guide key, root, hand or contact family.
+			Knot original[96];
+			for ( unsigned j = 0; j < path.count; ++j )
+				original[j].p = simd_make_float4( p[j], radii[j] );
+			bank = TempleRange::identify( original, path.count );
+			const auto fit = FibreDetail::append( out, stations, dye, NellFlyaways::pitchCm );
+			out.extraKnots += fit.count - path.count;
+		} else {
+			curve( out, path.count, dye, p, radii, links );
+			bank = TempleRange::identify( out.knots.data() + first, unsigned( out.knots.size() - first ) );
+		}
+		if ( poly || ( layer == 1 && path.loose ) ) {
+			using Region = FlyawayFit::Region;
+			const auto region = poly ? ( path.count == 9 ? Region::Edge : Region::Length ) : Region::Crown;
+			additional.follow<NellFlyaways>( region, i, stations, dye, bank );
+		}
 		const uint32_t randomCode = poly ? 0u : 1u + path.r + 256u * path.g;
 		out.paths.push_back( { uint8_t( bank ), 0, randomCode } );
 		if ( path.tier == 2 )
@@ -306,7 +326,7 @@ struct Row {
 // NL01 stores a constant (u,v) for each visible filament, increasing w by
 // arc length. Group corners by those exact values rather than measuring the
 // nearest strand in pose space. The three end-cap splits share the same w.
-void filaments( Cursor& nl, Groom& out, const Layer& source, Head head, int layer ) {
+void filaments( Cursor& nl, Groom& out, const Layer& source, Head head, int layer, Filament& refine ) {
 	const uint32_t n = nl.u32();
 	require( n == source.fitted.size(), "NL01 carrier count" );
 	const uint8_t* coords = nl.take( n * 12 );
@@ -339,7 +359,6 @@ void filaments( Cursor& nl, Groom& out, const Layer& source, Head head, int laye
 			dye.try_emplace( readAt<XYZ>( v ), readAt<XYZ>( v + 24 ).vec() );
 		}
 	}
-	Filament refine;
 	std::array<V3, 3> footprint;
 	unsigned stations = 0;
 	auto ring = [&]( size_t& j, bool root ) {
@@ -428,6 +447,7 @@ void Groom::load( const Mesh& fitted, const void* castBytes, size_t castSize ) {
 	result.links.reserve( 5900000 );
 	result.knots.reserve( 5900000 );
 	result.paths.reserve( 117000 );
+	Filament refine;
 	{
 		Bytes nlPacket = unpack( "nell_lock_field.orra" );
 		Cursor nl{ nlPacket.data(), nlPacket.size() };
@@ -440,11 +460,12 @@ void Groom::load( const Mesh& fitted, const void* castBytes, size_t castSize ) {
 		}
 		const Head head = readHead( { static_cast<const uint8_t*>( castBytes ), castSize } );
 		for ( int i = 0; i < 2; ++i )
-			filaments( nl, result, layers[i], head, i );
+			filaments( nl, result, layers[i], head, i, refine );
 		require( nl.left == 0 && result.nlCurves == 5192 && result.filamentStations == 134452,
 				 "incomplete NL01" );
 	}
 	const auto firstDonor = unsigned( result.knots.size() );
+	FlyawayFit additional;
 	std::bitset<65536> codes;
 	for ( int layer = 0; layer < 3; ++layer ) {
 		if ( layer == 2 ) {
@@ -458,7 +479,7 @@ void Groom::load( const Mesh& fitted, const void* castBytes, size_t castSize ) {
 			}
 			drape.apply( 2, loose, &layers[2].links );
 		}
-		followers( ng, result, layers[layer], layer, codes );
+		followers( ng, result, layers[layer], layer, codes, additional );
 	}
 	result.rampCodes = static_cast<uint32_t>( codes.count() );
 	require( !ng.left && result.rampCodes == 32311 && result.inner == 68791 && result.ngCurves == 94570 &&
@@ -482,6 +503,16 @@ void Groom::load( const Mesh& fitted, const void* castBytes, size_t castSize ) {
 				 "Detached hair stem" );
 	}
 	result.rootCurves = unsigned( fill.roots.size() );
+	// Original follicle seating and coverage are complete before
+	// appending new growth. Keep every original index in order.
+	const size_t before = result.knots.size();
+	additional.attach( result, NellFlyaways::pitchCm );
+	require( !additional.additions.empty(), "Missing fine hair" );
+	std::fprintf( stderr, "Fine hair %zu shafts, %zu knots on fitted follicles\n",
+				  additional.additions.size(), result.knots.size() - before );
+	// Append only after all source, part and existing hairline paths.
+	// Earlier owners remain stable even where knot counts increased.
+	refine.attach( result );
 	result.validateLinks();
 	result.buildIndices();
 	// Supported hair crosses the orbital surface even with no hand nearby.
@@ -522,18 +553,42 @@ void Groom::validateLinks() const {
 		++next;
 	}
 	unsigned chain = next, prior = 0;
+	size_t path = 0;
+	float materialCm = 0;
 	for ( size_t i = 0; i < links.size(); ++i ) {
-		const auto word = links[i];
+		const auto key = links[i], word = guideStation( key );
 		if ( knots[i].t.w == 0 ) {
+			require( path < paths.size(), "Missing guide path" );
+			materialCm = paths[path++].materialCm;
+			require( !materialCm || !key, "Floating guide root" );
 			chain = next;
 			prior = 0;
 		}
-		if ( word == 0 )
+		if ( !key )
 			continue;
+		require( word >= 4 && ( !guideToPin( key ) || guideExtent( key ) ), "Invalid guide flags" );
 		const auto station = ( word >> 2 ) - 1;
 		const auto last = station + unsigned( bool( word & 3u ) );
 		require( station < owner.size() && last < owner.size() && owner[station] == owner[last],
 				 "guide key out of bounds" );
+		const bool spliced = materialCm && driven[station] != driven[last];
+		require( spliced == bool( guideExtent( key ) ), "Missing or spurious guide transition" );
+		if ( spliced ) {
+			const auto quarter = word & 3u;
+			const auto first = i - quarter, final = first + 4;
+			const auto base = word - quarter;
+			const bool tail = driven[station];
+			require( quarter && i >= quarter && final < links.size() && tail == guideToPin( key ) &&
+						 links[first] == ( tail ? base : 0u ) && links[final] == ( tail ? 0u : base + 4u ) &&
+						 links[first + 1] == key - quarter + 1 && links[first + 2] == key - quarter + 2 &&
+						 links[first + 3] == key - quarter + 3,
+					 "Discontinuous guide transition" );
+			const auto width = ( knots[final].t.w - knots[first].t.w ) * materialCm;
+			require( std::abs( 128.f * width - float( guideExtent( key ) ) ) < .501f &&
+						 std::abs( ( knots[i].t.w - knots[first].t.w ) * materialCm - .25f * quarter * width ) <
+							 .00001f,
+					 "Invalid guide transition length" );
+		}
 		if ( chain == next )
 			chain = owner[station];
 		require( chain == owner[station] && ( !prior || ( word >= prior && word - prior <= 4 ) ),
@@ -543,6 +598,7 @@ void Groom::validateLinks() const {
 		if ( !( word & 3u ) )
 			seen[station] = true;
 	}
+	require( path == paths.size(), "Unbound guide path" );
 	require( driven == seen, "guides have missing followers" );
 }
 
@@ -682,12 +738,23 @@ void Groom::buildIndices() {
 		const unsigned bank =
 			paths.empty() ? TempleRange::identify( &knots[first], end - first ) : paths[owner].bank;
 		require( bank <= 9, "Invalid hair motion bank" );
+		const auto path = paths.empty() ? FibrePath{} : paths[owner];
+		if ( path.materialCm != 0.f )
+			require( bank >= 1 && bank <= 6 && !fixed && !path.randomCode && path.materialCm > 0.f &&
+						 path.materialCm < 31.99f,
+					 "invalid free-lock attachment" );
+		if ( path.parent ) {
+			require( path.parent <= owner && path.materialCm > 0.f, "missing free-lock parent" );
+			const auto source = paths[path.parent - 1];
+			require( source.materialCm == path.materialCm && source.bank == bank && !source.parent,
+					 "detached free-lock companion" );
+		}
 		++owner;
 		const RibbonMotion mode = !bank ? RibbonRear : bank == 8 ? RibbonSupport : RibbonFree;
 		groups[code < 4.f ? 0u : 8u - uint32_t( code )][mode].emplace_back( first, end );
 		segments += end - first - 1;
 		if ( bank )
-			temples.push_back( { root, end, bank } );
+			temples.push_back( { root, end, bank, path.materialCm } );
 	}
 	require( paths.empty() || paths.size() == owner, "Unbound hair attachment" );
 	indices.clear();

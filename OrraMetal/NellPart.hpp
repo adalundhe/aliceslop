@@ -1,6 +1,7 @@
 #pragma once
 #include "RootFill.hpp"
 #include "Filament.hpp"
+#include "FibreDetail.hpp"
 #include <algorithm>
 #include <cmath>
 
@@ -8,9 +9,46 @@ namespace orra {
 // Head bind centimetres. Project the curved part onto an oblique plane with
 // lateral coordinate y. The 14 sections describe the measured NG03 banks,
 // in the direction from crown to frontal hairline, not camera coordinates.
+struct NellFlyaways {
+	using Region = FlyawayFit::Region;
+	// Measured on the settled NG03 paths. Median diameters of the
+	// feathered roots, loose banks and long flyaways are 40, 46 and
+	// 77 micrometres. The new tips grow in the finer part of that range.
+	static constexpr unsigned seed = 892491;
+	static constexpr V3 up{ 0.f, 0.f, 1.f };
+	static constexpr float pitchCm = .004f;
+	static float fraction( Region region, V3 root ) {
+		if ( region == Region::Edge )
+			return .53f;
+		if ( region == Region::Length )
+			return .47f;
+		return root.z > 160.5f ? .049f : 0.f;
+	}
+	static float length( Region region, float u ) {
+		if ( region == Region::Edge )
+			return .68f + .32f * u;
+		if ( region == Region::Crown )
+			return .32f + .43f * u;
+		return .48f + .5f * u;
+	}
+	static FlyawayFit::Shape shape( Region region, V3 root, float u, float v, float w, float width ) {
+		const bool crown = region == Region::Crown;
+		const V3 radial{ root.x, root.y, .68f * ( root.z - 153.8f ) };
+		if ( region == Region::Edge )
+			return { radial, .105f + .25f * u, .16f + .35f * v, .14f + .38f * w, .00135f + .001f * width };
+		if ( crown )
+			return { radial, .22f + .76f * u * u, .22f + .4f * v, .06f + .17f * w, .00175f + .0013f * width };
+		const V3 outward{ .19f * radial.x, radial.y, .12f * radial.z };
+		return { outward, .125f + .53f * u, .10f + .36f * v, .06f + .18f * w, .0012f + .00142f * width };
+	}
+};
+
 struct NellPart {
 	// The median measured NG03 shaft is about .0075 cm across. Subdivide only the broader drawn sections.
-	static constexpr FibreProfile filament{ .012f, .012f, .055f };
+	// The 198 loose locks retain their measured width across density
+	// levels. Resolve their curved contact arcs to 25 micrometres where
+	// the guide format allows it. Individual departures are in cm.
+	static constexpr FibreProfile filament{ .012f, .012f, .055f, .0025f, .094f, .34f };
 	static constexpr float probeLength = .6f, minimumDeparture = .26f, edgeVariance = .19f;
 	static constexpr V3 origin{ 0, 0, 163 };
 	static constexpr V3 along{ .832050294f, 0, -.554700196f }, across{ 0, 1, 0 },

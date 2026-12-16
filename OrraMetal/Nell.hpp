@@ -1,5 +1,6 @@
 #pragma once
 #include "Shared.h"
+#include "Furrow.h"
 #include "HandSkin.h"
 #include "SettingStudy.hpp"
 #include "Dress.hpp"
@@ -21,6 +22,7 @@ struct GloveMesh {
 struct Nell {
 	Mesh mesh;
 	GloveMesh hands;
+	furrow::Field labial;
 	std::shared_ptr<const DressStudy> dress;
 	std::shared_ptr<const SettingStudy> settings;
 	std::vector<Delta> samples;

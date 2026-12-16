@@ -1,6 +1,7 @@
 #pragma once
 #include "Nell.hpp"
 #include "FacialSurface.hpp"
+#include "TrimAnchor.h"
 #include "LidContact.h"
 #include "Combat/ReceivingSkin.hpp"
 #include <algorithm>
@@ -143,6 +144,9 @@ struct SurfaceFan {
 struct LiveSurface {
 	id<MTLComputePipelineState> solve, settle, dress, attach, sew;
 	id<MTLBuffer> fibrePins;
+	id<MTLBuffer> furrowSupport, furrowShift;
+	id<MTLComputePipelineState> measureFurrow, moveFurrow;
+	size_t furrowCount = 0;
 	size_t fibreCount = 0;
 	id<MTLBuffer> dressPins, ties, copies, bridges, bridgeIndex;
  size_t tieCount=0;
@@ -158,7 +162,11 @@ struct LiveSurface {
 	} range{};
 	size_t handCount = 0;
 	size_t vertices = 0, rowCount = 0;
-	void setup( id<MTLDevice> gpu, id<MTLLibrary> library, const Nell& h, bool shared = false ) {
+    size_t ornamentCount=0;
+    id<MTLBuffer> anchors;
+    id<MTLComputePipelineState> fitOrnaments;
+	void setup( id<MTLDevice> gpu, id<MTLLibrary> library, const Nell& h, bool shared = false,
+				const ReliefSet& relief = {} ) {
 		const SurfaceFan fan( h );
 		vertices = h.mesh.vertices.size();
 		rowCount = fan.rows.size();
@@ -193,6 +201,31 @@ struct LiveSurface {
 			b.label = label;
 			return b;
 		};
+		h.labial.validate( h.mesh );
+		furrowCount = h.labial.rows.size();
+		furrowSupport = data( h.labial.rows, @"Transverse lip tissue gauges" );
+		furrowShift =
+			[gpu newBufferWithLength:furrowCount * 2 * sizeof( V3 ) options:MTLResourceStorageModePrivate];
+		if ( !furrowShift )
+			throw std::runtime_error( "Missing posed lip histories" );
+		furrowShift.label = @"Current and preceding furrow response";
+		measureFurrow = pipeline( @"measureTissue" );
+		moveFurrow = pipeline( @"moveTissue" );
+		relief.validate( vertices );
+		ornamentCount = relief.principal.size();
+		if ( ornamentCount ) {
+			const auto baseBytes = ornamentCount * sizeof( ReliefMount );
+			const auto extraBytes = relief.adjoining.size() * sizeof( ReliefMount );
+			anchors = [gpu newBufferWithLength:baseBytes + extraBytes options:MTLResourceStorageModeShared];
+			if ( !anchors )
+				throw std::runtime_error( "Cannot allocate fitted ornament charts" );
+			anchors.label = @"Collar lace and earring frames";
+			auto* records = static_cast<ReliefMount*>( anchors.contents );
+			std::memcpy( records, relief.principal.data(), baseBytes );
+			if ( extraBytes )
+				std::memcpy( records + ornamentCount, relief.adjoining.data(), extraBytes );
+			fitOrnaments = pipeline( @"fitOrnaments" );
+		}
 		attach = pipeline( @"mountFibres" );
 		const auto pins = mountBrows( h.mesh );
 		fibrePins = data( pins, @"Fitted brow roots" );
@@ -231,7 +264,7 @@ struct LiveSurface {
 			size_t( handMap.length + handFields.length + handLines.length + handPaint.length ),
 			size_t( handRaw.length ) );
 		solved =
-			[gpu newBufferWithLength:vertices * 3 * sizeof( V4 )
+			[gpu newBufferWithLength:(vertices+ornamentCount) * 3 * sizeof( V4 )
 							 options:shared ? MTLResourceStorageModeShared : MTLResourceStorageModePrivate];
 		rows = [gpu newBufferWithBytes:fan.rows.data()
 								length:fan.rows.size() * sizeof( SurfaceFan::Row )
@@ -291,6 +324,14 @@ struct LiveSurface {
 		[e setBytes:&range length:sizeof range atIndex:15];
 		[e dispatchThreads:MTLSizeMake( handCount, 1, 1 ) threadsPerThreadgroup:MTLSizeMake( 128, 1, 1 )];
 		[e memoryBarrierWithScope:MTLBarrierScopeBuffers];
+		[e setComputePipelineState:measureFurrow];
+		[e setBuffer:furrowSupport offset:0 atIndex:3];
+		[e setBuffer:furrowShift offset:0 atIndex:4];
+		[e dispatchThreads:MTLSizeMake( furrowCount, 1, 1 ) threadsPerThreadgroup:MTLSizeMake( 128, 1, 1 )];
+		[e memoryBarrierWithScope:MTLBarrierScopeBuffers];
+		[e setComputePipelineState:moveFurrow];
+		[e dispatchThreads:MTLSizeMake( furrowCount, 1, 1 ) threadsPerThreadgroup:MTLSizeMake( 128, 1, 1 )];
+		[e memoryBarrierWithScope:MTLBarrierScopeBuffers];
 		[e setComputePipelineState:attach];
 		[e setBuffer:fibrePins offset:0 atIndex:3];
 		[e dispatchThreads:MTLSizeMake( fibreCount, 1, 1 ) threadsPerThreadgroup:MTLSizeMake( 128, 1, 1 )];
@@ -325,6 +366,12 @@ struct LiveSurface {
 		[e setBuffer:rows offset:0 atIndex:3];
 		[e setBuffer:pairs offset:0 atIndex:4];
 		[e dispatchThreads:MTLSizeMake( rowCount, 1, 1 ) threadsPerThreadgroup:MTLSizeMake( 128, 1, 1 )];
+        if(ornamentCount){
+            [e memoryBarrierWithScope:MTLBarrierScopeBuffers];
+            [e setComputePipelineState:fitOrnaments];
+            [e setBuffer:anchors offset:0 atIndex:3];
+            [e dispatchThreads:MTLSizeMake(ornamentCount,1,1) threadsPerThreadgroup:MTLSizeMake(128,1,1)];
+        }
 		[e endEncoding];
 	}
 };

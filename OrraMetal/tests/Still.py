@@ -39,7 +39,7 @@ ASSETS.update({"Art/Anatomy/Applause/Listener.orra", "Art/Anatomy/Applause/Hands
                "Art/Anatomy/Balcony/Fall.orra", "Art/Anatomy/StormRook/Flight.orra"})
 ASSETS.update("AliceSlop/Content/Orra/" + name + ".orra" for name in """
     cast chorus lastcall vigil district nell_groom nell_lock_field nell_drape nell_cervical
-    nell_neck nell_performance nell_tissue nell_yoke
+    nell_neck nell_performance nell_tissue nell_yoke nell_labial
     nell_hands nell_glove_binding nell_glove_rest nell_hand_chart nell_digit_folds nell_hand_weather nell_sash nell_seams nell_bias""".split())
 
 

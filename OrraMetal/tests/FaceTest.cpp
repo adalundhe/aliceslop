@@ -101,6 +101,7 @@ Perception event( int frame ) {
 	return cue;
 }
 #include "LipContactTest.inl"
+#include "LabialWitness.inl"
 void run() {
 	Nell nell;
 	nell.load();
@@ -135,6 +136,7 @@ void run() {
 	const Cast cast;
 	Rig replay = r, quiet = r;
 	LipWitness lips( nell );
+	LabialWitness turns( lips );
 	lips.delivery( study->lips );
 	float brow = 0, lip = 0, cheek = 0, cord = 0, opening = 0, seal = 40, fresh = 0, sink = 0, arm = 0,
 		  foot = 0, turn = 0;
@@ -146,6 +148,8 @@ void run() {
 		replay.stepTick( V2{}, false, city, cast, false, false, cue );
 		quiet.stepTick( V2{}, false, city, cast );
 		lips.check( quiet.face, i + 1 );
+		turns.pose( quiet.face, i + 1 );
+		turns.pose( r.face, i + 1 );
 		if ( i == 124 )
 			lips.press( r.face, i + 1 );
 		if ( i % 2 )
@@ -208,6 +212,7 @@ void run() {
 	for ( int t = 941; t <= 1320; ++t ) {
 		quiet.stepTick( V2{}, false, city, cast );
 		lips.check( quiet.face, t );
+		turns.pose( quiet.face, t );
 	}
 	lips.finish();
 	std::printf(

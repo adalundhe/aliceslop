@@ -1,4 +1,8 @@
 #include "Nell.hpp"
+#include "PadSite.hpp"
+#include "Resources/Generated/LipRelief.hpp"
+#include "SurfaceRelief.hpp"
+#include "Resources/Generated/LipStriae.hpp"
 #include "StockFit.hpp"
 #include "Combat/ReceivingSkin.hpp"
 #include "NellFacing.hpp"
@@ -134,7 +138,9 @@ constexpr uint32_t Fixed = UINT32_MAX;
 using Charts = array<Lookup, 15>;
 #include "FaceBind.inl"
 #include "FaceNormals.inl"
-void readFace( File& f, Charts& maps, Nell& out, const string& dir ) {
+#include "StriaeRead.inl"
+#include "LabialFit.inl"
+void readFace( File& f, Charts& maps, Nell& out, const string& dir, StriaeRead& creases ) {
 	// NP01 stores a fitted bind. Recover the corresponding ORR2 corner
 	// from NG03 by mesh index, not nearest neighbour (lid and lash overlap).
 	array<vector<Point>, 15> base;
@@ -185,6 +191,8 @@ void readFace( File& f, Charts& maps, Nell& out, const string& dir ) {
 		}
 		vector<Point> rest( n );
 		memcpy( rest.data(), f.take( n * 12 ), n * 12 );
+		if ( s.kind == 13 )
+			creases.bind( dir, off, ids, rest );
 		auto& map = maps[s.kind];
 		binding.section( s.kind, base[s.kind].empty() ? rest : base[s.kind] );
 		map.reserve( n );
@@ -304,9 +312,10 @@ void Nell::load( const Registry& world, Entity owner, const std::string& dir ) {
 	using namespace std;
 	SeamRead seams( world, owner, dir );
 	Charts maps;
+	StriaeRead creases;
 	{
 		File f( dir + "nell_performance.orra" );
-		readFace( f, maps, *this, dir );
+		readFace( f, maps, *this, dir, creases );
 	}
 	File f( dir + "cast.orra", true );
 	f.tag( "ORR2" );
@@ -322,6 +331,7 @@ void Nell::load( const Registry& world, Entity owner, const std::string& dir ) {
 	array<bool, 4242> oral{};
 	unsigned metals = 0, stones = 0;
 	unsigned rods[2]{}, gems[2]{};
+	std::array<std::array<V3, 5>, 2> enamel{};
 	SettingRead jewels;
 	vector<uint16_t> tagsBySite;
 	tagsBySite.reserve( 750000 );
@@ -349,6 +359,7 @@ void Nell::load( const Registry& world, Entity owner, const std::string& dir ) {
 			armCorners[id] = n;
 		}
 		found++;
+		const size_t firstSite = mesh.vertices.size(), firstCorner = mesh.indices.size();
 		const bool head = part == "head";
 		if ( head )
 			check( atlas, "missing portrait chart" );
@@ -377,6 +388,7 @@ void Nell::load( const Registry& world, Entity owner, const std::string& dir ) {
 			// stem including its upper cap which overlaps the hoop at rest.
 			// Tags 263/264 are the temple setting and stay on the head.
 			bool swinging = false;
+			float setting = 0.f;
 			if ( head && tag == 7 ) {
 				auto section = metals++ % 246u;
 				swinging = section >= 226u;
@@ -395,6 +407,28 @@ void Nell::load( const Registry& world, Entity owner, const std::string& dir ) {
 					check( ( v.p.y > 0 ) == sign && std::abs( std::abs( v.p.y ) - 7.2f ) < .65f &&
 							   v.p.z > 146.88f && v.p.z < 148.54f,
 						   "ear stone binding" );
+				// nell.pendant writes one tagged swinging assembly. The closed
+				// bronze back (12 x 7), the gold hoop (20 x 5), and the
+				// three cabochon layers keep a common motor and distinct BRDFs.
+				const unsigned order = gems[sign];
+				const unsigned layer = order < 144	 ? 0
+									   : order < 350 ? 1
+									   : order < 590 ? 2
+									   : order < 722 ? 3
+													 : 4;
+				auto& layers = enamel[sign];
+				if ( !order || order == 144 || order == 350 || order == 590 || order == 722 ) {
+					layers[layer] = V3{ r[0].r, r[0].g, r[0].b };
+					check( !layer || simd_distance( layers[layer], layers[layer - 1] ) > .0001f,
+						   "missing pendant finish boundary" );
+				}
+				for ( const auto& v : r ) {
+					const V3 dye = { v.r, v.g, v.b };
+					check( simd_distance( dye, layers[layer] ) < .0001f && ( layer >= 2 || v.a == 0.f ),
+						   "unknown swinging setting layup" );
+				}
+				if ( layer < 2 )
+					setting = layer == 0 ? -1.f : -2.f;
 				++stones;
 				++gems[sign];
 				swinging = true;
@@ -487,6 +521,8 @@ void Nell::load( const Registry& world, Entity owner, const std::string& dir ) {
 				if ( swinging ) {
 					check( row == Fixed && v.uv.z == -1.f && v.uv.w == 4.f, "pendant replaced a live row" );
 					v.uv.z = -2.f;
+					if ( setting < 0.f )
+						v.c.w = setting;
 				}
 				if ( !isfinite( simd_dot( v.p, v.p ) + simd_dot( v.n, v.n ) + simd_dot( v.c, v.c ) +
 								simd_dot( v.uv, v.uv ) ) )
@@ -502,6 +538,8 @@ void Nell::load( const Registry& world, Entity owner, const std::string& dir ) {
 				mesh.indices.push_back( it->second );
 			}
 		}
+		if ( head )
+			fitLabialSurface( mesh, firstSite, firstCorner, creases, labial );
 		if ( id < 2 )
 			check( hardCorners == ( id == 0 ? 42408u : 54720u ), "incomplete mounted forearm trim" );
 	}

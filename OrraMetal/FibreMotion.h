@@ -13,18 +13,22 @@ struct FibreSite {
 #ifndef __METAL_VERSION__
 inline FibreSite poseFibre( unsigned mode, unsigned bank, float arc, bool brow, ContactShape shape,
 							FibreSite rest, unsigned key, const StrandFrame* guide, const TemplePose& loose,
-							const CrownPair& support, float radiusCm = .0045f )
+							const CrownPair& support, float radiusCm = .0045f,
+							float centroidWeight = -1.f )
 #else
 inline FibreSite poseFibre( unsigned mode, unsigned bank, float arc, bool brow, ContactShape shape,
 							FibreSite rest, unsigned key, const device StrandFrame* guide,
-							constant TemplePose& loose, constant CrownPair& support, float radiusCm = .0045f )
+							constant TemplePose& loose, constant CrownPair& support, float radiusCm = .0045f,
+							float centroidWeight = -1.f )
 #endif
 {
 	FibreSite live = rest;
 	live.p = followGuide( guide, key, rest.p, live.tangent );
 	if ( mode == RibbonFree ) {
+		const auto transfer = guideTransfer( key );
+		const float weight = centroidWeight < 0.f ? transfer.weight : centroidWeight;
 		rest.p = templePoint( loose, support, bank, arc, rest.p, rest.tangent, brow, shape, key != 0, live.p,
-							  live.tangent, radiusCm );
+							  live.tangent, radiusCm, weight, transfer.slope );
 		return rest;
 	}
 	if ( mode == RibbonSupport )

@@ -344,12 +344,14 @@ inline float3 crownPoint( constant TemplePose& pose, constant CrownPair& pair, f
 #ifndef __METAL_VERSION__
 inline V3 templePoint( const TemplePose& pose, const CrownPair& pair, unsigned bank, float arc, V3 bind,
 					   V3& tangent, bool brow, ContactShape shape = nellContactShape(), bool follows = false,
-					   V3 proposal = {}, V3 alongProposal = {}, float radiusCm = .0045f )
+					   V3 proposal = {}, V3 alongProposal = {}, float radiusCm = .0045f,
+					   float weight = 1.f, float weightPerCm = 0.f )
 #else
 inline float3
 templePoint( constant TemplePose& pose, constant CrownPair& pair, unsigned bank, float arc, float3 bind,
 			 thread float3& tangent, bool brow, ContactShape shape = nellContactShape(), bool follows = false,
-			 float3 proposal = float3( 0 ), float3 alongProposal = float3( 0 ), float radiusCm = .0045f )
+			 float3 proposal = float3( 0 ), float3 alongProposal = float3( 0 ), float radiusCm = .0045f,
+			 float weight = 1.f, float weightPerCm = 0.f )
 #endif
 {
 	if ( bank == 8 )
@@ -395,8 +397,11 @@ templePoint( constant TemplePose& pose, constant CrownPair& pair, unsigned bank,
 		const TempleVec d = proposal - p, slope = alongProposal - tangent;
 		const float radius = arch ? shape.archSlipCm : shape.looseSlipCm;
 		const float inv = templeReciprocal( radius * radius + hairDot( d, d ) );
-		const float share = ( arch ? shape.archShare : shape.looseShare ) * radius * inv;
+		const float limit = ( arch ? shape.archShare : shape.looseShare ) * radius * inv;
+		const float share = weight * limit;
 		p += share * d;
+		// Differentiate the coupling as well as the projected motion.
+		tangent += ( weightPerCm * limit ) * d;
 		tangent += share * ( slope - d * ( hairDot( d, slope ) * inv * inv ) );
 	}
 	const bool left = negativeTemple( guide );

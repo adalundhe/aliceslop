@@ -3,6 +3,9 @@
 // can skip a tick. The motor, tear film and blink count cannot.
 #include "SurfaceProbe.hpp"
 #include "Observe.hpp"
+#include "FineGroom.hpp"
+#include "LashGroom.hpp"
+#include <cstring>
 #include <array>
 #include <algorithm>
 #include <cstdio>
@@ -14,8 +17,10 @@ void check( bool ok, const char* message, int tick = 0 ) {
 	if ( !ok )
 		throw std::runtime_error( std::string( message ) + " at tick " + std::to_string( tick ) );
 }
+#include "FineMeasure.inl"
 struct Inspect {
 	SurfaceProbe probe;
+	FineMeasure hairs{ probe };
 	std::vector<unsigned> rows;
 	std::vector<int> pinIndex;
 	float released = 0, rootError = 0;
@@ -47,6 +52,8 @@ struct Inspect {
 	void draw( const Rig& rig, unsigned t, bool cut, bool remove ) {
 		probe.update( rig, t, cut );
 		auto gpu = probe.read();
+		hairs.sample( probe, gpu, t, cut, false );
+		hairs.sample( probe, gpu, t, cut, true );
 		const auto& h = probe.hero;
 		const auto& f = probe.view.now.frame;
 		const auto& skull = probe.view.now.bones[2];
@@ -190,6 +197,7 @@ void run() {
 	std::printf(
 		"Brow %u pins submitted maximum normal drift %.5f mm. Missing support would release %.3f mm.\n",
 		inspect.brow, inspect.rootError, inspect.released );
+	inspect.hairs.finish();
 	check( inspect.brow >= 570 * 16 && inspect.rootError < .001f && inspect.released > .1f, "Brow contact" );
 	check( totalSource == 60 && closed.size() > 60 && low < high, "Watch blink cadence" );
 	check( gapMin > .355f && gapMax > 3.f && gapMax < 4.7f, "Bundled or suspended watch blink" );

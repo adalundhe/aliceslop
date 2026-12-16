@@ -13,6 +13,7 @@ namespace orra {
 // are whole, already fitted filaments, including the hidden inner followers.
 template <class Profile> struct GuideRange {
 	uint32_t first, end, bank;
+	float materialCm{};
 	template <class Knot> static unsigned identify( const Knot* k, unsigned count ) {
 		if ( !k || count < 2 )
 			throw std::runtime_error( "Nell invalid temple path" );
@@ -49,6 +50,10 @@ template <class Profile> struct GuideRange {
 
 	template <class Knots, class Write> void visit( const Knots& knots, const Write& write ) const {
 		const float scale = arcFactor( knots );
+		if ( materialCm != 0.f &&
+			 ( bank > 6 || !( materialCm > 0.f && materialCm < 31.99f ) ||
+			   knots[first].t.w != 0.f || knots[end - 1].t.w != 1.f ) )
+			throw std::runtime_error( "Broken material arc on a free lock" );
 		const bool brow = variant( knots );
 		float arc = 0;
 		const auto root = knots[first].p.xyz;
@@ -74,7 +79,14 @@ template <class Profile> struct GuideRange {
 			}
 			// Keep one root. Scale the two-ended arch to the exact surveyed
 			// span so its other attachment is the final knot on every path.
-			if ( j > first )
+			if ( materialCm != 0.f ) {
+				// Curve fitting adds distance. Do not retime the existing
+				// pressure chart or let companion shafts drift along it.
+				const float u = knots[j].t.w;
+				if ( !( u >= 0.f && u <= 1.f ) || ( j != first && u <= knots[j - 1].t.w ) )
+					throw std::runtime_error( "Nonmonotone free lock" );
+				arc = u * materialCm;
+			} else if ( j > first )
 				arc += scale * distance;
 			if ( !( arc < 31.99f ) )
 				throw std::runtime_error( "Nell temple shaft outside fitted length" );
@@ -108,6 +120,7 @@ template <class Profile> class GuideLight {
 		unsigned bank = 0;
 		bool brow = false;
 		unsigned station = 0;
+		float transfer = 0;
 	};
 	std::vector<Sample> movable, supported, carried;
 	unsigned requiredFrames = 0;
@@ -172,7 +185,21 @@ public:
 			const float arc = bank ? templeArcCm( word ) : 0.f;
 			const auto a = knots[j - 1].p, b = knots[j].p;
 			const bool backed = bank == 8;
-			const unsigned start = links.empty() ? 0 : links[j - 1], stop = links.empty() ? 0 : links[j];
+			const unsigned left = links.empty() ? 0 : links[j - 1], right = links.empty() ? 0 : links[j];
+			const unsigned splice = guideExtent( left ) ? left : right;
+			unsigned start = guideStation( left ), stop = guideStation( right );
+			if ( guideExtent( splice ) ) {
+				// Reconstruct only the neighbouring optical sample's virtual
+				// endpoint. The actual material pin remains unlinked.
+				if ( !start )
+					start = stop - 1;
+				if ( !stop )
+					stop = start + 1;
+				if ( start < 4 || stop != start + 1 || bank < 1 || bank > 6 ||
+					 ( left && right && guideExtent( left ) && guideExtent( right ) &&
+					   ( left >> 19 ) != ( right >> 19 ) ) )
+					throw std::runtime_error( "Invalid optical follower span" );
+			}
 			const float length = simd_distance( a.xyz, b.xyz );
 			const int count = std::max( 1, int( std::ceil( 2.f * length / pitch ) ) );
 			const float scale = 2.f * length / ( count * pitch * pitch * pitch );
@@ -221,6 +248,11 @@ public:
 				m.bank = bank;
 				m.brow = fibreVariant( word );
 				m.station = link;
+				if ( independent ) {
+					const float t = .25f * ( float( start & 3u ) + f );
+					const float weight = guideExtent( splice ) ? guideEase( guideToPin( splice ) ? 1.f - t : t ) : 1.f;
+					m.transfer += area * weight;
+				}
 				if ( link )
 					requiredFrames = std::max( requiredFrames, ( link >> 2 ) + unsigned( bool( link & 3u ) ) );
 			}
@@ -254,6 +286,7 @@ public:
 			m.radiusCm /= m.area;
 		}
 		for ( auto& m : movable ) {
+			m.transfer /= m.area;
 			m.p /= m.area;
 			m.arc /= m.area;
 			m.radiusCm /= m.area;
@@ -272,7 +305,7 @@ public:
 		field.copyFrom( base );
 		auto move = [&]( const Sample& m, unsigned mode ) {
 			return poseFibre( mode, m.bank, m.arc, m.brow, Profile::surface(), FibreSite{ m.p, {} }, m.station,
-							  frames.data(), pose, pose.support, m.radiusCm )
+							  frames.data(), pose, pose.support, m.radiusCm, m.transfer )
 				.p;
 		};
 		for ( const auto& m : movable )

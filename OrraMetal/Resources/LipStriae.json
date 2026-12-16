@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "LipStriae",
+  "fields": {
+    "responseScale": "float",
+    "residualMm": "float",
+    "outwardMm": "float",
+    "fullMm": "float",
+    "firstMarginMm": "float",
+    "fullMarginMm": "float",
+    "taperMm": "float",
+    "passes": "uint",
+    "sourceCrc": "uint",
+    "assetCrc": "uint",
+    "points": "uint",
+    "upperPasses": "uint",
+    "upperResponseScale": "float",
+    "upperResidualMm": "float",
+    "upperThresholdMm": "float",
+    "gaugeRadiusMm": "float",
+    "responseLimit": "float",
+    "strainGain": "float"
+  },
+  "resources": [
+    {
+      "id": "Nell",
+      "uuid": "773c1f18-daf9-4dda-93d6-d4372c751e3c",
+      "values": {
+        "responseScale": 0.105,
+        "residualMm": 0.027,
+        "outwardMm": 1.3,
+        "fullMm": 2.6,
+        "firstMarginMm": 0.8,
+        "fullMarginMm": 1.6,
+        "taperMm": 2.1,
+        "passes": 4,
+        "sourceCrc": 3462577751,
+        "assetCrc": 1442106632,
+        "points": 17969,
+        "upperPasses": 16,
+        "upperResponseScale": 0.133,
+        "upperResidualMm": 0.004,
+        "upperThresholdMm": 0.0017,
+        "gaugeRadiusMm": 0.62,
+        "responseLimit": 0.3,
+        "strainGain": 1.25
+      }
+    }
+  ]
+}

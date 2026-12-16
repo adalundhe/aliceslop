@@ -1,4 +1,5 @@
 #include "../Groom.hpp"
+#include "../FibreDetail.hpp"
 #include "../HairMotion.hpp"
 #include <algorithm>
 #include <cassert>
@@ -376,7 +377,53 @@ static void motionBands() {
 	}
 }
 
+static void roundedHair() {
+	using P = FibreDetail::Point;
+	const V4 pigment{ .033f, .019f, .009f, 1.f };
+	P points[4] = { { { 0, -2, 153 }, .0035f, 0 }, { { 0, -2, 152 }, .003f, 8 },
+					{ { 0, -2, 151 }, .002f, 12 }, { { 0, -2, 150 }, .0003f, 16 } };
+	// Straight shafts must survive without camera-dependent re-sampling.
+	Groom straightHair;
+	const auto same = FibreDetail::append( straightHair, points, pigment, .004f );
+	assert( same.count == 4 && same.first == 0 );
+	points[2].p.x = .32f;
+	Groom bent;
+	const auto fit = FibreDetail::append( bent, points, pigment, .004f );
+	assert( fit.count > same.count && bent.links.size() == fit.count );
+	unsigned original = 0, quarter = 0;
+	for ( unsigned j = 0; j < fit.count; ++j ) {
+		const auto& cut = bent.knots[j];
+		assert( simd_all( cut.d == pigment ) && std::abs( simd_length( cut.t.xyz ) - 1.f ) < 1.e-5f );
+		if ( bent.links[j] & 3 ) {
+			++quarter;
+			assert( bent.links[j] > 4 && bent.links[j] < 16 );
+		} else {
+			assert( original < 4 && simd_all( cut.p.xyz == points[original].p ) );
+			assert( points[original].link == bent.links[j] && points[original].radius == cut.p.w );
+			++original;
+		}
+	}
+	assert( original == 4 && original + quarter == fit.count );
+	// A lost intermediate station must not become a different strand.
+	points[2].link = 20;
+	try {
+		Groom bad;
+		FibreDetail::append( bad, points, pigment, .004f );
+		assert( false );
+	} catch ( const std::invalid_argument& ) {
+	}
+	points[2].link = 12;
+	points[2].p = points[1].p;
+	try {
+		Groom bad;
+		FibreDetail::append( bad, points, pigment, .004f );
+		assert( false );
+	} catch ( const std::runtime_error& ) {
+	}
+}
+
 int main() {
+	roundedHair();
 	motionBands();
 	backed();
 	temple();

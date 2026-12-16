@@ -129,6 +129,27 @@ combat::ReceivingSkin::fit( const Nell& nell, std::shared_ptr<const Delta> take,
 		skin->points.push_back( { v.p.x, v.p.y, v.p.z, i, anatomy::Head, mat } );
 		skin->portrait.push_back( { v.uv.z < 0.f ? UINT32_MAX : uint32_t( v.uv.z ), range, neck, mat } );
 	}
+	// Use the same material samples as the posed mesh. Neighbours are
+	// evaluated on the pre-relief sheet exactly once, even within a split.
+	nell.labial.validate( mesh );
+	auto remap = [&]( unsigned k ) {
+		auto site = dense.at( k );
+		if ( site >= n || skin->portrait[site].material != 13 )
+			throw std::invalid_argument( "Invalid lip recipient" );
+		return site;
+	};
+	skin->lipFirst = remap( nell.labial.rows.front().site );
+	skin->lipIndex.resize( remap( nell.labial.rows.back().site ) - skin->lipFirst + 1, UINT32_MAX );
+	skin->furrows.reserve( nell.labial.rows.size() );
+	for ( auto g : nell.labial.rows ) {
+		g.site = remap( g.site );
+		g.across0 = remap( g.across0 );
+		g.across1 = remap( g.across1 );
+		g.along0 = remap( g.along0 );
+		g.along1 = remap( g.along1 );
+		skin->lipIndex.at( g.site - skin->lipFirst ) = unsigned( skin->furrows.size() );
+		skin->furrows.push_back( g );
+	}
 	if ( !seenMaterial[11] || !seenMaterial[12] || !seenMaterial[13] || !seenMaterial[5] || !rims[0][0] ||
 		 !rims[0][1] || !rims[1][0] || !rims[1][1] || skin->seam.empty() )
 		throw std::invalid_argument( "Missing head surface or lid margin" );
@@ -282,7 +303,14 @@ void combat::ReceivingSkin::fitHeadBounds() {
 			// integer differences and a bounded cubic. Eight times the
 			// largest ordinate covers the sum of absolute polynomial terms.
 			const V3 slack = rounding( 32 ) * ( 1.f + simd_abs( p ) + 8.f * simd_max( -lo, hi ) );
-			const V3 a = p + lo - slack, b = p + hi + slack;
+			// The signed response is bounded along a transported normal.
+			float relief = 0.f;
+			if ( t.material == 13 && id - lipFirst < lipIndex.size() ) {
+				auto k = lipIndex[id - lipFirst];
+				if ( k != UINT32_MAX )
+					relief = std::abs( furrows[k].limitCm );
+			}
+			const V3 a = p + lo - slack - relief, b = p + hi + slack + relief;
 			g.low = simd_min( g.low, a );
 			g.high = simd_max( g.high, b );
 			if ( t.material == 12 ) {

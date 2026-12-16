@@ -151,26 +151,17 @@ float3 drape(float3 p,constant NeckPose& controls,thread float3 &normal){
     normal=unit(patch.carry(normal));
     return patch.cm;
 }
-// Screen-independent contact between the hanging stone and the lace.
-// Force a continuous dent below each rim, then transport the normal
-// through the same shear. All coordinates here are in facing cm.
+// Compress the folded upper courses below a moving oval stone. Carry
+// the sewn normal by the cofactor of that same displacement field.
 inline float3 laceUnderStone(float3 p,float3 centre,float3 up,thread float3& n){
-    float3 r=p-centre;
-    float h=dot(r,up);
-    float3 tangent=r-up*h;
-    float d=dot(tangent,tangent);
-    if(d>=3.61f||h<=-1.23f)return p;
-    // A slightly wider paraboloid encloses the oval stone. For d=0
-    // it leaves 1.03 cm below the centre. The source bound is .83 cm.
-    float u=clamp((d-.96f)/2.65f,0.f,1.f);
-    float mask=1.f-u*u*(3.f-2.f*u);
-    float dm=-6.f*u*(1.f-u)/2.65f;
-    float load=h+1.03f-.39f*d;
-    float t=clamp((load+.2f)/.4f,0.f,1.f);
-    float amount=max(load,0.f)+.05f*(1.f-abs(2.f*t-1.f))*(1.f-abs(2.f*t-1.f));
-    float3 grad=mask*t*up+(2.f*dm*amount-.78f*mask*t)*tangent;
-    n=unit(n*max(.04f,1.f-mask*t)+grad*dot(n,up));
-    return p-up*(amount*mask);
+    float3 delta=p-centre;
+    float h=dot(delta,up);
+    float3 radial=delta-up*h;
+    float4 dent=trimIndent(h,dot(radial,radial));
+    if(dent.x==0.f)return p;
+    float3 grad=dent.y*up+dent.z*radial;
+    n=unit(n*(1.f-dent.y)+grad*dot(n,up));
+    return p-up*dent.x;
 }
 inline float3 pendantPoint(float3 p,float4 spin,float side,thread float3& n){
     float3 pin=float3(.6f,7.1f*side,149.1f);
@@ -659,6 +650,63 @@ kernel void mountFibres(uint i[[thread_position_in_grid]],const device Vertex* m
     q.world.xyz=seatFibre(pin,axis,q.world.xyz,a.world.xyz,b.world.xyz,c.world.xyz);
     q.prior.xyz=seatFibre(pin,old,q.prior.xyz,a.prior.xyz,b.prior.xyz,c.prior.xyz);
 }
+// Preserve the source interpolation of the cut. Local curvature, raised
+// stitches, settings and facets follow the fully solved support. Both
+// instants are evaluated from their own changing frames.
+inline float3 trimPoint(ReliefMount cut,float3 a,float3 b,float3 c,thread float3& n){
+    const float3 s=b-a,t=c-a;
+    const float3 x=unit(s),z=unit(cross(s,t)),y=cross(z,x);
+    n=unit(x*cut.grain.x+y*cut.grain.y+z*cut.grain.z);
+    return a+s*cut.place.x+t*cut.place.y+z*cut.place.z;
+}
+inline SubmittedSite trimFit(ReliefMount cut,const device SubmittedSite* solved){
+    const SubmittedSite a=solved[cut.a],b=solved[cut.b],c=solved[cut.c];
+    float3 n,prior;
+    float3 p=trimPoint(cut,a.world.xyz,b.world.xyz,c.world.xyz,n);
+    float3 q=trimPoint(cut,a.prior.xyz,b.prior.xyz,c.prior.xyz,prior);
+    float2 weights=saturate(cut.place.xy);
+    weights/=max(1.f,weights.x+weights.y);
+    float strain=a.normal.w+weights.x*(b.normal.w-a.normal.w)+weights.y*(c.normal.w-a.normal.w);
+    return SubmittedSite{float4(p,1.f),float4(q,1.f),float4(n,strain)};
+}
+// Read only the already posed, unmodified supports. Each target has
+// one writer. Evaluating from the fixed bind or from the previous
+// frame would either suppress the tension or leave a one-tick lag.
+struct FoldHistory {float3 now,prior;};
+kernel void measureTissue(uint id[[thread_position_in_grid]],
+                            const device SubmittedSite* skin[[buffer(2)]],
+                            const device furrow::Gauge* field[[buffer(3)]],
+                            device FoldHistory* changes[[buffer(4)]]){
+    const auto g=field[id];
+    const auto a=skin[g.across0],b=skin[g.across1];
+    const auto c=skin[g.along0],d=skin[g.along1];
+    changes[id]=FoldHistory{
+        furrow::shift(g,b.world.xyz-a.world.xyz,d.world.xyz-c.world.xyz),
+        furrow::shift(g,b.prior.xyz-a.prior.xyz,d.prior.xyz-c.prior.xyz)};
+}
+kernel void moveTissue(uint id[[thread_position_in_grid]],
+                        device SubmittedSite* skin[[buffer(2)]],
+                        const device furrow::Gauge* field[[buffer(3)]],
+                        const device FoldHistory* changes[[buffer(4)]]){
+    const auto site=field[id].site;
+    skin[site].world.xyz+=changes[id].now;
+    skin[site].prior.xyz+=changes[id].prior;
+}
+
+kernel void fitOrnaments(uint i[[thread_position_in_grid]],
+                         device SubmittedSite* solved[[buffer(2)]],
+                         const device ReliefMount* mounts[[buffer(3)]]){
+    ReliefMount cut=mounts[i];
+    SubmittedSite p=trimFit(cut,solved);
+    if(cut.place.w>0.f){
+        const SubmittedSite next=trimFit(mounts[uint(cut.place.w)],solved);
+        p.world.xyz=mix(p.world.xyz,next.world.xyz,cut.grain.w);
+        p.prior.xyz=mix(p.prior.xyz,next.prior.xyz,cut.grain.w);
+        p.normal=mix(p.normal,next.normal,cut.grain.w);
+        p.normal.xyz=unit(p.normal.xyz);
+    }
+    solved[cut.base+i]=p;
+}
 // Rotate the smoothed rest normal through the change in oriented
 // area of the final welded fan. This includes the independent 24 Hz
 // resting take, the globe-facing lid arc and concurrent muscle loads.
@@ -900,7 +948,16 @@ inline Out projectSurface(Vertex a,SubmittedSite site,constant View& v,constant 
         if(embossed||((a.uv.w==3.f||a.uv.w==7.f)&&a.c.w<0.f)){
             o.piece.x=1.f;
             o.c.w=0.f;
-        }else if(a.uv.w==4.f)o.piece.x=a.uv.z==-3.f?2.f:3.f;
+        }else if(a.uv.w==4.f){
+            o.piece.x=a.uv.z==-3.f?2.f:3.f;
+            // An ORR2 swinging pendant binds its backing and bezel to the
+            // stone's motion. The surface receives a conductor response.
+            if(a.uv.z==-2.f&&a.p.w==8.f&&a.c.w<0.f){
+                o.mat=7.f;
+                o.n.w=.255f;
+                o.c.w=0.f;
+            }
+        }
     }
     // Only unarticulated cut faces carry the signed tissue field.
     // A crease vertex uses w to transmit an octahedral normal.
@@ -1010,9 +1067,9 @@ vertex Out chartedGeometry(uint id[[vertex_id]],const device Vertex* mesh[[buffe
         o.clip=v.now.clip*float4(o.world,1.f);
         o.prev=v.prev.clip*float4(old,1.f);
     }
-    // The original triangles still cast shadows and are available
-    // in the geometry diagnostics. Only one pass integrates a shaft.
-    if(character&&a.p.w==14.f&&a.c.w== -2.f){
+    // Preserve the authored cross-sections for geometry diagnostics.
+    // Their posed strands enter radiance and light-space coverage once.
+    if(character&&a.p.w==14.f&&(a.c.w== -2.f||a.c.w>=0.f)){
         int view=int(v.strandLod.y);
         if(view==0||(view>=4&&view<=9))o.retained[0]=-1.f;
     }
@@ -1057,6 +1114,9 @@ vertex ShadowVertex shadeDepth(uint id[[vertex_id]],const device Vertex* mesh[[b
     Vertex a=mesh[id];float3 n;
     ShadowVertex o;
     o.retained[0]=retainedCm(a,obj,fingers,ashFront(a.p.xyz,obj,surfaceRig),surfaceRig);
+    // Original tubes are the carriers of real procedural follicles.
+    // Their physical widths live in the short-fibre volume at shading.
+    if(obj.state.x==1.f&&a.p.w==14.f&&(a.c.w==-2.f||a.c.w>=0.f))o.retained[0]=-1.f;
     o.clip=v.sun*(obj.state.x==1.f?solved[id].world:obj.model*actorPoint(a,obj,false,n,fingers,locks,surfaceRig));
     return o;
 }
@@ -1854,6 +1914,53 @@ void creatureSurface(float3 p,float3 bind,float2 st,float footprint,int mat,
     }
     n=unit(n-sideGradient(p,n,relief));
 }
+namespace keratin {
+// 0..63: original 32 cm crown. 65..190: brow and lash. 193..254:
+// cheek and jaw. Empty planes 64, 191, 192, 255 preserve zero borders.
+// A factor four in depth leaves old local sample positions exact.
+inline float3 capUV(float3 coordinates){
+    return float3(coordinates.xy,min(.25f*coordinates.z,64.5f/256.f));
+}
+struct Field {
+    float3 low;
+    float inverse;
+    int first,depth;
+};
+inline Field small(){
+    return {float3(4.4f,152.2f,-6.3f),10.f,65,126};
+}
+inline Field soft(){
+    return {float3(-2.f,-8.f,143.f),4.f,193,62};
+}
+inline float3 address(Field chart,float3 q){
+    float3 ijk=(q-chart.low)*chart.inverse;
+    ijk.z=clamp(ijk.z,-.5f,float(chart.depth)+.5f)+float(chart.first);
+    return ijk*float3(1.f/64.f,1.f/64.f,1.f/256.f);
+}
+// Only thin local fibres are stored here. Integrate their projected
+// area at their own pitch, preserving independent long-hair shadows.
+inline float opticalDepth(texture3d<float> grid,float3 p,float3 axis){
+    constexpr sampler border(filter::linear,address::clamp_to_zero);
+    float mass=0.f;
+    if(p.x>3.65f&&p.z>151.85f&&p.z<158.65f&&abs(p.y)<7.6f){
+        float line=0.f;
+        for(int k=0;k<12;k++){
+            float3 q=p+(float(k)+.5f)*.125f*axis;
+            line+=grid.sample(border,address(small(),q.xzy),level(0.f)).r;
+        }
+        mass+=.125f*line;
+    }
+    if(p.x>-.20f&&p.z>143.5f&&p.z<155.8f){
+        float line=0.f;
+        for(int k=0;k<4;k++){
+            float3 q=p+(float(k)+.5f)*.25f*axis;
+            line+=grid.sample(border,address(soft(),q),level(0.f)).r;
+        }
+        mass+=.25f*line;
+    }
+    return mass;
+}
+}
 // Integrate the contact-deformed crown and loose temple shafts, independent of
 // screen-space coverage, density LOD and temporal jitter. Dynamic lower
 // locks are deliberately absent from this volume.
@@ -1863,10 +1970,11 @@ float crownLight(texture3d<float> crown,float3 start,float3 direction){
     float3 step=direction/float(CrownSide);
     float depth=0.f;
     for(int j=0;j<14;++j)
-        depth+=crown.sample(linearZero,uv+(float(j)+.5f)*step,level(0.f)).r;
+        depth+=crown.sample(linearZero,keratin::capUV(uv+(float(j)+.5f)*step),level(0.f)).r;
     // Half-centimetre samples. A scalar extinction approximation for
     // partially transmitting, mostly parallel fibres.
-    return exp(-float(CrownCm)/float(CrownSide)*.65f*depth);
+    float fine=keratin::opticalDepth(crown,start,direction);
+    return exp(-float(CrownCm)/float(CrownSide)*.65f*depth-.65f*fine);
 }
 // One projected source for the arched opening. The central depth
 // test is shared across the small solid angle of the pane. Soften the
@@ -3479,6 +3587,14 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
     // Eye/socket visibility is already integrated over its own horizon.
     // A small negative tag excludes it from a second, screen-wide AO pass.
     o.color=half4(half3(clamp(mist(sum,p,v),0.f,24.f)),half(iris||rim||(fibre&&a.c.w<-.5f)?-.01f:scatter));
+    // Diffusion already carries the exact same associated weight in skinLight.a.
+    // Use the spare copy for the two primitive populations at an MSAA edge.
+    // Leave ocular exclusions, unrelated actors and raw inspection planes alone.
+    const int coverageMode=int(v.strandLod.y);
+    if(player&&(coverageMode==0||(coverageMode>=4&&coverageMode<=9))&&
+       o.color.a>=0.h&&o.color.a==o.skinLight.a)
+        o.color.a=(face||fingerSkin||nail)?-16.h:-144.h;
+
     if(diagnostic==1){
         o.color=half4(half3(fract(float3(.312,.437,.173)*float(mat))),0);
     }else if(diagnostic==2)o.color=half4(half3(.5f+.5f*n),0);
@@ -3647,6 +3763,130 @@ kernel void sampleFibre(uint index[[thread_position_in_grid]],
     Fibre f=ribbonEdge(selection[index],knots,v,dyes,looseNow,loosePast,crownNow,crownPast,guides,currentGuide,priorGuide);
     out[index]=RibbonProbe{f.clip,f.prev,float4(unit(f.tangent),length(f.tangent)),f.color,f.attributes};
 }
+// Four fitted cross-sections define each curved eyebrow. Use a continuous
+// whisker tangent through the cuts. The root is always the measured root.
+struct TinyCurve { float3 p,axis; float radius; };
+struct ThreadPoint { float3 p; float r; };
+inline ThreadPoint browSection(const device BrowThread& threadData,uint row,
+                                const device SubmittedSite* skin,bool old) {
+    float3 ring[4],p=0.f;
+    for(uint k=0;k<4;k++){
+        const device SubmittedSite& section=skin[threadData.cut[row][k]];
+        ring[k]=old?section.prior.xyz:section.world.xyz;
+        p+=.25f*ring[k];
+    }
+    float variance=0.f;
+    for(uint k=0;k<4;k++) variance+=dot(ring[k]-p,ring[k]-p);
+    return {p,.5f*sqrt(variance)*threadData.dye.w};
+}
+inline float3 hermiteCurve(float3 a,float3 b,float3 c,float3 d,float t) {
+    const float3 m=.5f*(c-a),n=.5f*(d-b),e=c-b;
+    return b+t*(m+t*(3.f*e-2.f*m-n+t*(m+n-2.f*e)));
+}
+inline float3 hermiteAxis(float3 a,float3 b,float3 c,float3 d,float t) {
+    const float3 m=.5f*(c-a),n=.5f*(d-b),e=c-b;
+    return m+t*(2.f*(3.f*e-2.f*m-n)+3.f*t*(m+n-2.f*e));
+}
+inline TinyCurve browCurve(const device BrowThread& hair, const device SubmittedSite* skin,
+                         float4x4 head, uint station,bool old){
+    ThreadPoint cuts[4];
+    for(uint j=0;j<4;j++)cuts[j]=browSection(hair,j,skin,old);
+    uint i=min(station/4,2u);
+    float s=float(station)*.25f-float(i),u=float(station)/12.f;
+    const float3 a=i?cuts[i-1].p:2.f*cuts[0].p-cuts[1].p;
+    const float3 b=cuts[i].p,c=cuts[i+1].p;
+    const float3 d=i<2?cuts[i+2].p:2.f*cuts[3].p-cuts[2].p;
+    const float3 n=unit((head*float4(hair.root.xyz,0)).xyz);
+    const float3 g=unit((head*float4(hair.root.w,0,1,0)).xyz);
+    const float3 up=unit(g-n*dot(n,g));
+    const float4 wave=hair.wave;
+    const float3 turn=up*wave.y+n*wave.z;
+    const float3 arch=4.f*wave.x*n;
+    const float3 reach=hermiteCurve(a,b,c,d,s)-cuts[0].p;
+    const float3 p=cuts[0].p+reach*wave.w+arch*u*(1.f-u)+turn*u*u;
+    const float3 tangent=3.f*hermiteAxis(a,b,c,d,s)*wave.w+arch*(1.f-2.f*u)+turn*(2.f*u);
+    float width=mix(cuts[i].r,cuts[i+1].r,s);
+    return {p,unit(tangent),width};
+}
+// A complete octagonal swept section at every station. Maintain the
+// same material angle on the previous frame. Subpixel tubes occupy a
+// minimum sample footprint with optical depth proportional to diameter.
+inline float4 browRing(TinyCurve cut,float4x4 head,float4x4 clip,float4 eyes,
+                       float3 root,float2 turn,thread float2& optical) {
+    const float3 n=(head*float4(root,0.f)).xyz;
+    const float3 b=unit(cross(cut.axis,n));
+    const float3 across=unit(cross(b,cut.axis));
+    const float3 normal=turn.x*across+turn.y*b;
+    const float3 gaze=eyes.xyz-cut.p;
+    const float depth=(clip*float4(cut.p,1.f)).w;
+    const float span=max(.73f*depth/eyes.w,cut.radius);
+    optical=float2(cut.radius/max(span,.00001f),dot(normal,unit(cross(gaze,cut.axis))));
+    return clip*float4(cut.p+span*normal,1.f);
+}
+inline Fibre browPoint(uint id,const device BrowThread& hair,constant View& v,
+                       const device SubmittedSite* skin) {
+    const uint section=id/8;
+    const float phi=float(id%8)*.7853981633974483f;
+    const float2 turn=float2(cos(phi),sin(phi));
+    const float4x4 a=v.now.model*v.now.bones[2],b=v.prev.model*v.prev.bones[2];
+    TinyCurve now=browCurve(hair,skin,a,section,false),last=browCurve(hair,skin,b,section,true);
+    float2 opt,prior;
+    Fibre o;
+    o.clip=browRing(now,a,v.now.clip,v.now.eyes,hair.root.xyz,turn,opt);
+    o.prev=browRing(last,b,v.prev.clip,v.prev.eyes,hair.root.xyz,turn,prior);
+    const float access=.58f+.55f*smoothstep(0.f,.78f,float(section)/12.f);
+    o.color=float4(hair.dye.xyz*access,0.f);
+    o.attributes=float4(opt,2.f,o.clip.w);
+    o.tangent=now.axis;
+    return o;
+}
+vertex Fibre browFibre(uint id[[vertex_id]],uint instance[[instance_id]],
+                       const device BrowThread* hair[[buffer(0)]],constant View& v[[buffer(1)]],
+                       const device SubmittedSite* skin[[buffer(2)]]){
+    return browPoint(id,hair[instance],v,skin);
+}
+inline TinyCurve downCurve(DownThread root,const device SubmittedSite* skin,float4x4 head,float t,bool old) {
+    const device SubmittedSite& a=skin[root.a];
+    const device SubmittedSite& b=skin[root.b];
+    const device SubmittedSite& c=skin[root.c];
+    const float3 A=old?a.prior.xyz:a.world.xyz,B=old?b.prior.xyz:b.world.xyz,C=old?c.prior.xyz:c.world.xyz;
+    const float3 centre=A+root.seat.x*(B-A)+root.seat.y*(C-A);
+    const float3 edge=unit(B-A), face=unit(cross(edge,C-A));
+    const float3 n=unit(root.basis.x*edge+root.basis.y*cross(face,edge)+root.basis.z*face);
+    const float3 comb=(head*float4(root.rake.xyz,0.f)).xyz;
+    const float3 along=unit(comb-n*dot(comb,n));
+    const float3 axis=cos(root.seat.w)*n+sin(root.seat.w)*along;
+    const float3 bend=.21f*along-.125f*n;
+    // Seat just below the triangle. Expose a tapered arc over the skin.
+    return {centre-.47f*root.radius*n+root.seat.z*t*(axis+t*bend),
+        unit(axis+2.f*t*bend),root.radius*(1.f-.91f*t*t)};
+}
+inline float4 downEdge(TinyCurve cut, float4x4 clip, float4 eyes,float side,
+                        thread float& width) {
+    const float depth=(clip*float4(cut.p,1.f)).w;
+    const float span=max(.68f*depth/eyes.w,cut.radius);
+    width=cut.radius/span;
+    return clip*float4(cut.p+side*span*unit(cross(eyes.xyz-cut.p,cut.axis)),1.f);
+}
+inline Fibre downPoint(uint id,DownThread data,constant View& v,const device SubmittedSite* skin) {
+    const float t=float(id>>1)*.5f;
+    const float side=id&1u?1.f:-1.f;
+    const auto now=downCurve(data,skin,v.now.model*v.now.bones[2],t,false);
+    const auto prior=downCurve(data,skin,v.prev.model*v.prev.bones[2],t,true);
+    float density,old;
+    Fibre o;
+    o.clip=downEdge(now,v.now.clip,v.now.eyes,side,density);
+    o.prev=downEdge(prior,v.prev.clip,v.prev.eyes,side,old);
+    o.tangent=now.axis;
+    o.color=float4(float3(.37f,.225f,.126f)*data.rake.w,0.f);
+    o.attributes=float4(density*.91f,side,3.f,o.clip.w);
+    return o;
+}
+vertex Fibre downFibre(uint id[[vertex_id]],uint instance[[instance_id]],
+                         const device DownThread* roots[[buffer(0)]],constant View& v[[buffer(1)]],
+                         const device SubmittedSite* skin[[buffer(2)]]){
+    return downPoint(id,roots[instance],v,skin);
+}
 // Integrate the actual posed quadrilateral sections as translucent
 // filaments. All five cross-sections are remeasured at both poses.
 // This keeps the original eyelash curl, asymmetric taper, lid tracking
@@ -3672,10 +3912,10 @@ inline float3 combLash(LashSeed seed,float3 shaft,float3 root,float3 neighbour,
     float3 p=mix(root+seed.style.x*d,neighbour,follow)+seat;
     // Gather across the row. Preserve individual lengths, so the
     // shortest member cannot drag the point on longer neighbours in.
-    float gather=seed.gathering*smoothstep(0.f,.72f,t)*(1.f-.28f*smoothstep(.7f,1.f,t));
+    float gather=seed.gathering*smoothstep(.08f,.59f,t)*(1.f-.42f*smoothstep(.66f,1.f,t));
     float3 toward=leader-p;
     float sideways=gather*clamp(dot(lateral,toward),-.138f,.138f);
-    float arc=.46f*gather*clamp(dot(lift,toward),-.11f,.11f);
+    float arc=.68f*gather*clamp(dot(lift,toward),-.11f,.11f);
     return p+lateral*(sideways+(seed.style.w+seed.spread)*t*t)
             +lift*(arc+(seed.style.z+seed.lift)*t*(.35f+.65f*t));
 }
@@ -3692,37 +3932,136 @@ inline LashSection growLash(LashSeed seed, uint row, const device Lash* shafts,
                           (previous*float4(seed.root.xyz,0.f)).xyz,previous[1].xyz,t);
     return shaft;
 }
+// Use the five live cross-sections as control points of one quartic
+// curve, preserving both endpoints and their tangents. This removes
+// a visible angular step near the centre of some primary guides.
+inline TinyCurve bentLash(thread const LashSection* span,float2 r,float t,bool before){
+    float3 controls[5];
+    for(uint k=0;k<5;++k)controls[k]=before?span[k].prior:span[k].p;
+    for(uint degree=4;degree>1;--degree)
+        for(uint j=0;j<degree;j++)
+            controls[j]=mix(controls[j],controls[j+1],t);
+    float3 tangent=unit(controls[1]-controls[0]);
+    return {mix(controls[0],controls[1],t),tangent,before?r.y:r.x};
+}
+inline float2 lashRadii(const device Lash& hair,uint station,const device SubmittedSite* sites){
+    const auto centre=lashSection(hair,station,sites);
+    float2 v=0.f;
+    for(uint k=0;k<4;k++){
+        const device SubmittedSite& q=sites[hair.row[station][k]];
+        float3 a=q.world.xyz-centre.p,b=q.prior.xyz-centre.prior;
+        v+=float2(dot(a,a),dot(b,b));
+    }
+    return .5f*sqrt(v);
+}
+inline float lashScale(float width,float t){
+    return width*(.93f-.49f*smoothstep(.32f,1.f,t));
+}
+inline Fibre lashPoint(uint id,const device Lash* shafts,constant View& v,
+                        const device SubmittedSite* sites,LashSeed seed){
+    const device Lash& guide=shafts[seed.guide];
+    uint row=id>>1,i=min(row/3,3u);
+    float u=float(row-3*i)/3.f,t=float(row)/12.f;
+    LashSection span[5];
+    for(uint j=0;j<5;++j)span[j]=growLash(seed,j,shafts,sites,v);
+    float2 r=mix(lashRadii(guide,i,sites),lashRadii(guide,i+1,sites),u);
+    r*=lashScale(seed.width,t);
+    const TinyCurve now=bentLash(span,r,t,false);
+    const TinyCurve last=bentLash(span,r,t,true);
+    const float side=(id&1)?1.f:-1.f;
+    float width,prior;
+    Fibre o;
+    o.clip=downEdge(now,v.now.clip,v.now.eyes,side,width);
+    o.prev=downEdge(last,v.prev.clip,v.prev.eyes,side,prior);
+    o.color=float4(guide.pigment.rgb*seed.uptake*(.89f+.22f*t),0.f);
+    o.tangent=now.axis;
+    o.attributes=float4(width,side,1.f,o.clip.w);
+    return o;
+}
 vertex Fibre lashFibre(uint id[[vertex_id]],uint instance[[instance_id]],
     const device Lash* shafts[[buffer(0)]],constant View& v[[buffer(1)]],
     const device SubmittedSite* sites[[buffer(2)]],const device LashSeed* seeds[[buffer(3)]]){
-    const LashSeed seed=seeds[instance];
-    const device Lash& lash=shafts[seed.guide];
-    uint i=id>>1;
-    LashSection mid=growLash(seed,i,shafts,sites,v);
-    LashSection low=i?growLash(seed,i-1,shafts,sites,v):mid;
-    LashSection high=i<4?growLash(seed,i+1,shafts,sites,v):mid;
-    LashSection core=lashSection(lash,i,sites);
-    float3 t=unit(high.p-low.p),oldT=unit(high.prior-low.prior);
-    float3 width=unit(cross(v.now.eyes.xyz-mid.p,t));
-    float3 before=unit(cross(v.prev.eyes.xyz-mid.prior,oldT));
-    float2 variance=0.f;
-    for(uint j=0;j<4;++j){
-        const device SubmittedSite& q=sites[lash.row[i][j]];
-        float2 w=float2(dot(q.world.xyz-core.p,width),dot(q.prior.xyz-core.prior,before));
-        variance+=w*w;
+    return lashPoint(id,shafts,v,sites,seeds[instance]);
+}
+namespace keratin {
+constant float fixedScale=262144.f;
+inline void writeSpan(device atomic_uint* bins,Field chart,float3 p,float3 q,float areaCm2){
+    const float3 mid=(p+q)*.5f;
+    const float3 site=(mid-chart.low)*chart.inverse-.5f;
+    const int3 base=int3(floor(site));
+    const float3 t=site-float3(base);
+    const float scaled=areaCm2*fixedScale*chart.inverse*chart.inverse*chart.inverse;
+    for(uint k=0;k<8u;k++){
+        int3 offset=int3(k&1u,(k>>1u)&1u,k>>2u);
+        int3 index=base+offset;
+        if(any(index<0)||any(index>=int3(64,64,chart.depth)))continue;
+        float3 mixWeight=mix(1.f-t,t,float3(offset));
+        uint value=uint(round(scaled*mixWeight.x*mixWeight.y*mixWeight.z));
+        uint address=uint(index.x+64*(index.y+64*(index.z+chart.first-64)));
+        if(value)atomic_fetch_add_explicit(&bins[address],value,memory_order_relaxed);
     }
-    float2 radius=seed.width*sqrt(.5f*variance);
-    float z=(v.now.clip*float4(mid.p,1)).w,prev=(v.prev.clip*float4(mid.prior,1)).w;
-    float2 pitch=max(1.e-5f,float2(z/v.now.eyes.w,prev/v.prev.eyes.w));
-    float2 range=max(.68f*pitch,radius);
-    float side=(id&1)?1.f:-1.f;
-    Fibre o;
-    o.clip=v.now.clip*float4(mid.p+side*range.x*width,1);
-    o.prev=v.prev.clip*float4(mid.prior+side*range.y*before,1);
-    o.color=float4(lash.pigment.rgb*seed.uptake,0.f);
-    o.tangent=t;
-    o.attributes=float4(radius.x/range.x,side,1.f,z);
-    return o;
+}
+inline void span(device atomic_uint* bins,float3x3 local,float3 origin,
+                 TinyCurve a,TinyCurve b,bool down){
+    float3 p=local*(a.p-origin),q=local*(b.p-origin);
+    const float lengthCm=length(q-p);
+    // Integral of diameter over the actual chord. Vellus uses the same
+    // differential optical width as downPoint, before pixel filtering.
+    float area=(a.radius+b.radius)*lengthCm;
+    if(down)writeSpan(bins,soft(),p,q,area*.91f);
+    else writeSpan(bins,small(),p.xzy,q.xzy,area);
+}
+}
+// One thread per actual shaft, independent of shot, distance and
+// projection. The solved pose is the exact one consumed by the draw.
+kernel void shortArea(uint k[[thread_position_in_grid]],
+    const device BrowThread* brows[[buffer(0)]],constant View& v[[buffer(1)]],
+    const device SubmittedSite* skin[[buffer(2)]],const device Lash* shafts[[buffer(3)]],
+    const device LashSeed* seeds[[buffer(4)]],const device DownThread* roots[[buffer(5)]],
+    constant uint2& size[[buffer(6)]],device atomic_uint* bins[[buffer(7)]]){
+    const M4 head=v.now.model*v.now.bones[2];
+    const float3x3 local=transpose(float3x3(head[0].xyz,head[1].xyz,head[2].xyz));
+    const float3 origin=head[3].xyz;
+    if(k<size.x){
+        TinyCurve prior=browCurve(brows[k],skin,head,0,false);
+        for(uint row=1;row<=12;++row){
+            TinyCurve next=browCurve(brows[k],skin,head,row,false);
+            keratin::span(bins,local,origin,prior,next,false);
+            prior=next;
+        }
+    }else if(k<size.x+size.y){
+        const LashSeed seed=seeds[k-size.x];
+        LashSection cuts[5];
+        float2 radius[5];
+        for(uint j=0;j<5;j++){
+            cuts[j]=growLash(seed,j,shafts,skin,v);
+            radius[j]=lashRadii(shafts[seed.guide],j,skin);
+        }
+        TinyCurve prior=bentLash(cuts,radius[0]*lashScale(seed.width,0.f),0.f,false);
+        for(uint row=1;row<=12;++row){
+            uint i=min(row/3,3u);
+            float u=float(row-3*i)/3.f,t=float(row)/12.f;
+            float2 r=mix(radius[i],radius[i+1],u)*lashScale(seed.width,t);
+            TinyCurve next=bentLash(cuts,r,t,false);
+            keratin::span(bins,local,origin,prior,next,false);
+            prior=next;
+        }
+    }else{
+        const DownThread root=roots[k-size.x-size.y];
+        TinyCurve prior=downCurve(root,skin,head,0.f,false);
+        for(uint row=1;row<=2;++row){
+            TinyCurve next=downCurve(root,skin,head,.5f*float(row),false);
+            keratin::span(bins,local,origin,prior,next,true);
+            prior=next;
+        }
+    }
+}
+kernel void resolveShortArea(uint3 cell[[thread_position_in_grid]],
+                     device atomic_uint* bins[[buffer(0)]],
+                     texture3d<half,access::write> out[[texture(0)]]){
+    uint n=cell.x+64u*(cell.y+64u*cell.z);
+    float area=float(atomic_load_explicit(&bins[n],memory_order_relaxed))/keratin::fixedScale;
+    out.write(half4(half(area),0.h,0.h,0.h),cell+uint3(0,0,64));
 }
 // Accumulate optical depth independently of the front-biased colour weights.
 // The third attachment stays on tile. No strand list or per-pixel heap.
@@ -3730,12 +4069,40 @@ struct Layer {
     half4 pigment [[color(0)]];
     half4 mask [[color(1)]];
     half4 direction [[color(2)]];
+    half4 diagonal [[color(3)]];
+    half4 pairs [[color(4)]];
 };
 // The colour, depth, tangent and motion moments share one geometric
 // depth origin. Focus breathing does not move strands through one another.
 // Keep the exponent bounded for the half-float accumulation targets.
 inline float shaftMoment(float alpha,float separationCm){
     return alpha*exp2(clamp(-.75f*separationCm-3.f,-9.f,3.f));
+}
+// Inspect the endpoints and middle of the exact primitive that enters
+// weighted transparency. The opposing samples must meet on the anatomical
+// centreline with the same current and previous addresses as the draw.
+struct HairMeasure { float4 centre,prior,axis,value; };
+kernel void measureFineHair(uint i[[thread_position_in_grid]],
+    const device BrowThread* brows[[buffer(0)]],constant View& v[[buffer(1)]],
+    const device SubmittedSite* skin[[buffer(2)]],const device Lash* shafts[[buffer(3)]],
+    const device LashSeed* seeds[[buffer(4)]],const device DownThread* roots[[buffer(5)]],
+    constant uint2& size[[buffer(6)]],device HairMeasure* out[[buffer(7)]]) {
+    const uint k=i/3,r=i%3;
+    Fibre a,b;
+    if(k<size.x){
+        a=browPoint(48*r,brows[k],v,skin);
+        b=browPoint(48*r+4,brows[k],v,skin);
+    }else if(k<size.x+size.y){
+        a=lashPoint(12*r,shafts,v,skin,seeds[k-size.x]);
+        b=lashPoint(12*r+1,shafts,v,skin,seeds[k-size.x]);
+    }else{
+        const auto root=roots[k-size.x-size.y];
+        a=downPoint(2*r,root,v,skin);
+        b=downPoint(2*r+1,root,v,skin);
+    }
+    out[i]={.5f*(a.clip+b.clip),.5f*(a.prev+b.prev),
+            float4(a.tangent,length(a.clip.xyz-b.clip.xyz)),
+            float4(a.color.xyz,a.attributes.x)};
 }
 fragment Layer silk(Fibre a[[stage_in]],constant View& v[[buffer(1)]]) {
     float distance=a.attributes.w;
@@ -3755,10 +4122,19 @@ fragment Layer silk(Fibre a[[stage_in]],constant View& v[[buffer(1)]]) {
     float w=shaftMoment(alpha,distance-origin);
     // The eyelash layer carries the opposite sign for its narrow
     // keratin lobe. Both populations still accumulate optical depth.
-    float sigma=a.attributes.z>0.f?-.106f:-a.attributes.z;
+    // Negative widths encode short keratin. The denser pigmented brow
+    // and the very fine down have visibly different scattering widths.
+    float sigma=a.attributes.z>0.f?(a.attributes.z>2.5f?-.255f:
+                          a.attributes.z>1.5f?-.154f:-.106f):-a.attributes.z;
     Layer l;
     l.pigment=half4(float4(a.color.rgb*w,w));
     l.direction=half4(float4(a.tangent,sigma)*w);
+    // Sample directions on the same silhouette as the colour and coverage.
+    // Include the intrinsic shaft concentration only once in each moment.
+    float m=length(a.tangent);
+    float3 t=a.tangent/max(1.e-6f,m);
+    l.diagonal=half4(float4(t*t,1.f)*(m*w));
+    l.pairs=half4(float4(t.xxy*t.yzz,0.f)*(m*w));
     l.mask=half4(half(coverage),half2(velocity(a.prev,a.clip,v)*w),half(w*(distance-v.focus.x)/32.f));
     return l;
 }
@@ -3766,7 +4142,7 @@ fragment Layer silk(Fibre a[[stage_in]],constant View& v[[buffer(1)]]) {
 // crossing reduces this resultant without inventing a third sharp glint.
 struct FibreScatter {
     float3 T,V,dyeRoot,base;
-    float m,tv,cv,sigma,coherence,lash,lashWidth,inverse;
+    float m,tv,cv,sigma,coherence,lash,lashWidth,inverse,brow,down;
 };
 inline FibreScatter fibreScatter(float4 axis,float3 dye,float3 V) {
     FibreScatter f;
@@ -3778,6 +4154,8 @@ inline FibreScatter fibreScatter(float4 axis,float3 dye,float3 V) {
     f.dyeRoot=sqrt(max(dye,0.f));
     f.base=mix(dye,f.dyeRoot*float3(.16,.13,.105),.44f);
     f.lash=1.f-smoothstep(-.106f,.105f,axis.w);
+    f.down=smoothstep(.183f,.247f,-axis.w);
+    f.brow=smoothstep(.113f,.153f,-axis.w)*(1.f-f.down);
     f.coherence=smoothstep(.06f,.52f,f.m);
     // The roughest authored scattered fibre has resultant > .842.
     // Below that, account for unresolved differences of orientation.
@@ -3798,6 +4176,17 @@ inline float3 fibreLight(FibreScatter f,float3 L) {
         float3 through=pow(saturate(-lv),2.f)*f.dyeRoot*float3(.58,.205,.102);
         float3 silky=cl*(f.base*(.39f+.31f*secondary)+glint*primary+through);
         keratin=mix(f.base*.4f+through*.7f,silky,f.coherence);
+        // Fine down transmits incident light through the shaft. This contribution
+        // needs a real light crossing the local tangent plane. A face-on source
+        // or an unlit cheek gets no silhouette wash.
+        float alongCuticle=1.f-abs(dot(f.T,L)+f.tv)*.5f;
+        float transmission=f.down*cl*alongCuticle*alongCuticle;
+        float forward=pow(saturate(-lv),4.f);
+        keratin+=f.dyeRoot*transmission*forward*float3(.64f,.54f,.405f);
+        // A dielectric reflection on the thicker elliptical brow. The
+        // profile broadens out of plane and loses coherence at crossings.
+        float grazing=pow(1.f-f.cv,5.f);
+        keratin+=f.brow*f.coherence*cl*(.019f+.044f*grazing)*primary;
         if(f.lash>=1.f)return keratin;
     }
     // Inclination and azimuth are independent on a cylindrical shaft.
@@ -3919,7 +4308,7 @@ inline float shaftDensity(texture3d<float> crown,texture3d<float> lengths,float3
     float edge=max(max(abs(xyz.x),abs(xyz.y)),abs(xyz.z));
     float blend=smoothstep(.375f,.5f,edge);
     float r=0.f;
-    if(blend<1.f)r=crown.sample(grid,.5f+xyz,level(0.f)).r;
+    if(blend<1.f)r=crown.sample(grid,keratin::capUV(.5f+xyz),level(0.f)).r;
     if(blend>0.f){
         float3 outer=(q-float3(0.f,0.f,LengthsBaseCm+.5f*LengthsCm))/float(LengthsCm);
         r=mix(r,lengths.sample(grid,.5f+outer,level(0.f)).r,blend);
@@ -3942,19 +4331,32 @@ inline float3 shaftFront(texture3d<float> crown,texture3d<float> lengths,
 // A short near interval resolves small partings. Coarser samples
 // cover the farther bank. The direct lobe loses energy to scattering,
 // only a broad pigmented response returns from the blocked direction.
-inline float shaftAccess(texture3d<float> crown,texture3d<float> lengths,
-                         float3 p,float3 dir,float inclination) {
+inline float shaftColumn(texture3d<float> crown,texture3d<float> lengths,
+                         float3 p,float3 dir) {
     float depth=0.f;
     for(int j=0;j<6;j++)
         depth+=.5f*shaftDensity(crown,lengths,p+dir*(.25f+.5f*j));
     for(int j=0;j<5;j++)
         depth+=1.5f*shaftDensity(crown,lengths,p+dir*(3.75f+1.5f*j));
+    return depth;
+}
+inline float shaftAccess(float depth,float inclination){
     float transverse=sqrt(saturate(1.f-inclination*inclination));
     return exp(-depth*(.5f*transverse+.25f));
 }
 // Fetch this pixel's accumulated fibres inside the same render pass.
 // Approximate crossing locks with a wider lobe as the mean tangent shortens.
-fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buffer(1)]],
+struct Illuminated {
+    half4 light [[color(0)]];
+    half4 nearPath [[color(3)]];
+    half4 farLight [[color(4)]];
+};
+inline Illuminated finishFibre(half4 value){
+    // Reuse the same tile, with a guaranteed clear path before any rain,
+    // fog or other volume interval is integrated, including empty pixels.
+    return Illuminated{value,half4(0),half4(0)};
+}
+fragment Illuminated illuminate(float4 pixel[[position]],Layer l,constant View& v[[buffer(1)]],
         constant M4& unproject[[buffer(2)]],depth2d<float> shadow[[texture(0)]],
         depth2d<float> windowMap[[texture(1)]],depth2d<float> moonMap[[texture(2)]],
         constant LocalShadows& maps[[buffer(3)]],depth2d<float> other[[texture(3)]],
@@ -3965,14 +4367,14 @@ fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buf
         texture3d<float> topField[[texture(43)]],texture3d<float> lengthField[[texture(44)]],
         constant float4& fibreFilm[[buffer(13)]]) {
     float w=l.pigment.w;
-    if(w<1.e-6f)return half4(0);
+    if(w<1.e-6f)return finishFibre(half4(0));
     float3 dye=float3(l.pigment.xyz)/w;
     float4 axis=float4(l.direction)/w;
     int diagnostic=int(v.strandLod.y);
     if(diagnostic==42||diagnostic==43) {
         float3 shown=diagnostic==42?float3(.5f+1.5f*axis.w,length(axis.xyz),axis.w<0.f?1.f:0.f):
                                   .5f+.5f*unit(axis.xyz);
-        return half4(half3(shown*w),half(w));
+        return finishFibre(half4(half3(shown*w),half(w)));
     }
     float distance=clamp(v.focus.x+float(l.mask.w)*32.f/w,2.f,100000.f);
     float2 ndc=(pixel.xy/v.viewport.xy*2.f-1.f)*float2(1,-1);
@@ -3985,8 +4387,19 @@ fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buf
     const bool shafts=fibre.lash<1.f;
     if(shafts)seed=shaftFront(topField,lengthField,seed,local*V,float(l.mask.x));
     // Direct exposure and optical shelter use the same upward ray.
-    float up=shafts?shaftAccess(topField,lengthField,seed,local[2],fibre.T.z):1.f;
+    float up=shafts?shaftAccess(shaftColumn(topField,lengthField,seed,local[2]),fibre.T.z):1.f;
     float coating=coatFibre(fibre,fibreFilm,seed,up);
+    keratin::Crossing lobes={axis.xyz,axis.xyz,0.f};
+    FibreScatter leading=fibre,following=fibre;
+    if(fibre.lash==0.f){
+        lobes=keratin::crossing(axis.xyz,float4(l.diagonal)/w,float3(l.pairs.xyz)/w);
+        if(lobes.blend>0.f){
+            leading=fibreScatter(float4(lobes.first,axis.w),dye,V);
+            following=fibreScatter(float4(lobes.second,axis.w),dye,V);
+            coatFibre(leading,fibreFilm,seed,up);
+            coatFibre(following,fibreFilm,seed,up);
+        }
+    }
     float3 base=fibre.base;
 
     float sky=1.f-smoothstep(30.f,370.f,-p.z);
@@ -4022,12 +4435,16 @@ fragment half4 illuminate(float4 pixel[[position]],Layer l,constant View& v[[buf
                 mix(.48f*access,sun[i],maps.weights[i]);
         }
         if(any(intensity>0.f)){
-            float open=shafts?shaftAccess(topField,lengthField,seed,local*L,dot(L,fibre.T)):1.f;
-            float3 scatter=fibreDirect(fibre,coating,L,open);
+            float column=shafts?shaftColumn(topField,lengthField,seed,local*L):0.f;
+            float3 scatter=fibreDirect(leading,coating,L,shaftAccess(column,dot(L,leading.T)));
+            if(lobes.blend>0.f){
+                const float3 broad=fibreDirect(following,coating,L,shaftAccess(column,dot(L,following.T)));
+                scatter=mix(scatter,broad,lobes.blend);
+            }
             light+=intensity*scatter;
         }
     }
-    return half4(half3(mist(light,p,v)*w),half(w));
+    return finishFibre(half4(half3(mist(light,p,v)*w),half(w)));
 }
 vertex float4 fullscreen(uint id[[vertex_id]]){
     return float4(id==1?3:-1,id==2?3:-1,0,1);
@@ -4094,15 +4511,34 @@ inline float3 smallLens(float3 centre,float depth,float2 uv,float2 px,float radi
 // Partition a disc into centre, inner and outer annuli of relative
 // area 1:6:12. This symmetric pattern has zero first moment. Each tap
 // integrates a finite footprint, even over a subpixel muntin or filament.
-inline float3 wideLens(float3 centre,float depth,float2 pixel,float radius,texture2d<float> footprint){
+inline float3 wideLens(float3 centre,float depth,float2 pixel,float radius,float2 lens,
+                       texture2d<float> footprint){
+    // Depths touching the focus region retain the original occlusion rule.
+    // Only the distant side of the signed circle may share a far footprint.
+    const float nearLimit=lens.x/.75f;
+    const bool far=depth>nearLimit;
     float2 scale=.25f/float2(footprint.get_width(),footprint.get_height());
     float3 sum=0.f;
     float total=0.f;
     for(int i=0;i<19;++i){
         float theta=i<7?float(i)*M_PI_F/3.f:(float(i)+.5f)*M_PI_F/6.f;
         float2 offset=float2(cos(theta),sin(theta))*(i==0?0.f:(i<7?.448f:.819f));
-        float4 s=footprint.sample(screen,(pixel+offset*radius)*scale);
+        float2 uv=(pixel+offset*radius)*scale;
+        float4 s=footprint.sample(screen,uv);
         float w=1.f-smoothstep(.04f,.25f,abs(depth-s.a*2.f)/depth);
+        if(far&&w<1.f&&s.a*2.f>nearLimit){
+            // Interpolated depth can put a foreground edge behind the
+            // focal surface. Require the front of all four 4x4 footprints.
+            float4 taps=footprint.gather(screen,uv,int2(0),component::w);
+            float z=2.f*min(min(taps.x,taps.y),min(taps.z,taps.w));
+            // Keep the original .25 depth separation around focus.
+            // Admit a second far layer only if its own disc covers the
+            // outer ring, and release continuously up to full support.
+            float away=smoothstep(.25f,.50f,1.f-lens.x/min(depth,z));
+            float reach=lens.y*(1.f/lens.x-1.f/z);
+            float pair=smoothstep(max(4.5f,.819f*radius),radius,reach);
+            w=max(w,away*pair);
+        }
         sum+=s.rgb*w;
         total+=w;
     }
@@ -4131,6 +4567,113 @@ float obscurance(float2 uv,float depth,float focal,float2 px,depth2d<float> z){
     }
     return 1.f-.76f*(occlusion/6.f);
 }
+
+namespace silhouette {
+// A resolve of 2, 4 or 8 samples expresses two counts in eighths. The
+// high digit has radix nine, so all valid sums are exact in binary16.
+// The low digit leaves headroom for any non-character contribution.
+inline bool mainPlane(int mode){
+    return mode==0||(mode>=4&&mode<=9);
+}
+struct Edge {
+    float2 share;
+    float3 difference;
+    float filled;
+};
+inline float2 population(float tag){
+    int n=clamp(int(round(-.5f*tag)),0,72);
+    return float2(n%9,n/9)*.125f;
+}
+inline float residual(float raw,float2 share){
+    return raw+dot(share,float2(16.f,144.f));
+}
+inline float restored(float diffuse,float extra){
+    // Living tissue may own both terms; eye and tear exclusions carry
+    // their signed residual alone. All intact dermis uses diffuse exactly.
+    return extra>0.f?max(extra,diffuse):diffuse+extra;
+}
+inline float3 behind(uint2 pixel,float distance,float3 scene,float2 share,
+                     float focus,float focal,float2 px,texture2d<float> color,
+                     texture2d<float> hair,texture2d<float> mask,
+                     depth2d<float> z,thread float& filled){
+    // Max reverse-Z resolves the nearest covered sample. Where the
+    // other material is uncovered, the rear fibre layer was rejected
+    // before rasterization. Recover it only from a supported depth edge.
+    const int2 p=int2(pixel),end=int2(color.get_width(),color.get_height());
+    if(any(p<int2(2))||any(p>=end-2))return float3(0.f);
+    constexpr sampler pointDepth(filter::nearest,address::clamp_to_edge);
+    const float radius=max(.015f,distance/max(focal,1.f));
+    float3 result=0.f;
+    float best=0.f;
+    for(int i=0;i<4;i++){
+        const int2 dir=i<2?int2(i*2-1,0):int2(0,i*2-5);
+        const uint2 q=uint2(p+dir),u=uint2(p-dir),r=uint2(p+2*dir);
+        const float4 l=mask.read(q);
+        if(l.x<.80f||mask.read(r).x<.34f)continue;
+        const float4 strand=hair.read(q);
+        if(strand.a<=1e-6f||layer_history::missing(l.yz,strand.a))continue;
+        const float behindCm=focus+32.f*l.w/strand.a;
+        if(behindCm<=distance+radius)continue;
+        const float4 carrier=color.read(u),other=color.read(q);
+        const bool dermal=carrier.a==-16.f;
+        if(!dermal&&carrier.a!=-144.f)continue;
+        const float open=1.f-(dermal?share.x:share.y);
+        if(open<=0.f||open>=1.f)continue;
+        const float second=dermal?share.y:share.x;
+        if(second==0.f?other.a!=0.f:(second!=open||other.a!=(dermal?-144.f:-16.f)))continue;
+        const float front=depthCm(z.sample(pointDepth,(float2(u)+.5f)*px));
+        const float rear=depthCm(z.sample(pointDepth,(float2(q)+.5f)*px));
+        if(abs(front-distance)>3.f*radius||rear+radius<behindCm||rear<=distance+radius)continue;
+        // Check the two physical ends against the existing resolved
+        // radiance. Strong local occlusion or a third surface is not a hit.
+        const float3 estimate=mix(carrier.rgb,other.rgb,open);
+        const float3 e=abs(scene-estimate)/(.003f+max(scene,estimate));
+        const float trust=1.f-smoothstep(.075f,.37f,max(e.r,max(e.g,e.b)));
+        if(trust<=best)continue;
+        best=trust;
+        filled=open*trust*(1.f-exp(-l.x));
+        result=filled*(strand.rgb/strand.a-other.rgb);
+    }
+    return result;
+}
+}
+// Solve the existing wavelength-dependent diffuse transport in scene
+// space first. Both aperture levels must integrate this same radiance.
+// The input is premultiplied by its local scatter, with no reflection
+// in the transferred term. Preserve the covered sample's exact alpha
+// for edge restoration and leave the original scene intact for history.
+fragment half4 dermalReturn(float4 pixel[[position]],constant View& v[[buffer(1)]],
+              texture2d<float> color[[texture(0)]],depth2d<float> z[[texture(1)]],
+              texture2d<float> skinLight[[texture(2)]]){
+    const uint2 site=uint2(pixel.xy);
+    const float2 px=1.f/v.viewport.xy;
+    const float2 uv=pixel.xy*px;
+    const float4 original=color.read(site);
+    const float coverage=skinLight.read(site).a;
+    float amount=color.sample(screen,uv).a;
+    if(amount<0.f)amount=original.a;
+    if(amount<-.5f){
+        const float2 share=silhouette::population(amount);
+        amount=silhouette::restored(skinLight.sample(screen,uv).a,silhouette::residual(amount,share));
+    }
+    if(amount<=.01f)return half4(half3(original.rgb),half(coverage));
+    const float distance=depthCm(z.sample(screen,uv));
+    const float pitch=clamp(.12f*v.now.eyes.w/distance,1.f,6.f);
+    float3 light=0.f,weights=0.f;
+    for(int i=0;i<8;++i){
+        float2 d=float2(cos(float(i)*.785398f),sin(float(i)*.785398f));
+        float2 at=uv+px*d*pitch;
+        float4 s=skinLight.sample(screen,at);
+        float dz=abs(distance-depthCm(z.sample(screen,at)));
+        float3 w=float3(.88,.46,.3)*(1.f-smoothstep(.18f,.72f,dz));
+        light+=s.rgb*w;
+        weights+=w*s.a;
+    }
+    const float3 centre=skinLight.sample(screen,uv).rgb;
+    const float3 transfer=(light*amount-centre*weights)/(1.f+weights);
+    return half4(half3(original.rgb+transfer),half(coverage));
+}
+
 fragment half4 temporal(float4 pixel[[position]],constant View& v[[buffer(1)]],
               texture2d<float> color[[texture(0)]],texture2d<float> hair[[texture(1)]],
               texture2d<float> mask[[texture(2)]],texture2d<float> flow[[texture(3)]],
@@ -4154,6 +4697,23 @@ fragment half4 temporal(float4 pixel[[position]],constant View& v[[buffer(1)]],
     }
     float distance=depthCm(z.sample(screen,uv));
     int diagnostic=int(v.strandLod.y);
+    silhouette::Edge matte={};
+    if(silhouette::mainPlane(diagnostic)&&c.a<0.f)c.a=color.read(uint2(pixel.xy)).a;
+    if(silhouette::mainPlane(diagnostic)&&c.a<-.5f){
+        const float tag=c.a;
+        const float diffuse=skinLight.sample(screen,uv).a;
+        matte.share=silhouette::population(tag);
+        const float extra=silhouette::residual(tag,matte.share);
+        c.a=silhouette::restored(diffuse,extra);
+        const float most=max(matte.share.x,matte.share.y);
+        if(!volume&&alpha<.995f&&most>0.f&&most<1.f&&extra==0.f&&
+           matte.share.x+matte.share.y<=1.f){
+            matte.difference=silhouette::behind(uint2(pixel.xy),distance,c.rgb,matte.share,
+                                            v.focus.x,v.now.eyes.w,px,color,hair,mask,z,matte.filled);
+            pixelRGB=max(float3(0.f),pixelRGB+(1.f-alpha)*matte.difference);
+        }
+    }
+
     if(diagnostic==42||diagnostic==43)return half4(half3(strand.rgb/weight),1);
     if(diagnostic==1||diagnostic==2||diagnostic>=10)return half4(half3(c.rgb),1);
     if(diagnostic==3)return half4(half3(log2(max(1.f,distance))/16.f),1);
@@ -4163,12 +4723,15 @@ fragment half4 temporal(float4 pixel[[position]],constant View& v[[buffer(1)]],
     // one blended depth through a second lens pass makes the lantern's
     // blur radius jump as one foreground strand crosses a sample.
     float coc=min(14.f,v.viewport.w*abs(1.f/distance-1.f/v.focus.x));
-    if(coc>.65f&&alpha<.999f&&diagnostic!=7){
+    // In exposure modes slot 6 holds camera input after diffusion.
+    // The centre is retained in the raw scene for neighbourhood tests.
+    const float3 base=c.a>.01f?skinLight.sample(screen,uv).rgb:c.rgb;
+    if(coc>.65f&&alpha<.999f&&diagnostic!=7&&diagnostic!=8){
         float large=smoothstep(4.5f,7.f,coc);
-        float3 defocused=c.rgb;
-        if(large<1.f)defocused=smallLens(c.rgb,distance,uv,px,coc,color,z);
-        if(large>0.f)defocused=mix(defocused,wideLens(c.rgb,distance,pixel.xy,coc,footprint),large);
-        pixelRGB+=(defocused-c.rgb)*(1.f-alpha)*smoothstep(.65f,1.35f,coc);
+        float3 defocused=base;
+        if(large<1.f)defocused=smallLens(base,distance,uv,px,coc,skinLight,z);
+        if(large>0.f)defocused=mix(defocused,wideLens(base,distance,pixel.xy,coc,float2(v.focus.x,v.viewport.w),footprint),large);
+        pixelRGB+=(defocused-base)*(1.f-alpha)*smoothstep(.65f,1.35f,coc);
     }
     float contact=1.f;
     if(distance<3500.f&&coc<4.f&&c.a>=0.f&&c.a<.001f&&alpha<.995f){
@@ -4212,26 +4775,15 @@ fragment half4 temporal(float4 pixel[[position]],constant View& v[[buffer(1)]],
     }
     float3 lo=pixelRGB,hi=pixelRGB;
     float4 regionalLuma=0.f;
-    float3 skin=0.f; float3 weights=0.f;
     for(int i=0;i<8;i++){
         float2 d=float2(cos(float(i)*.785398f),sin(float(i)*.785398f));
         float3 neighbor=composed(uv+px*d*1.2f,color,hair,mask);
         lo=min(lo,neighbor);hi=max(hi,neighbor);
         if(i&1)regionalLuma[i>>1]=dot(neighbor,float3(.2126,.7152,.0722));
-        if(c.a>.01f){
-            float2 sample=uv+px*d*clamp(.12f*v.now.eyes.w/distance,1.f,6.f);
-            float4 s=skinLight.sample(screen,sample);
-            float dz=abs(distance-depthCm(z.sample(screen,sample)));
-            float3 w=float3(.88,.46,.3)*(1.f-smoothstep(.18f,.72f,dz));
-            skin+=s.rgb*w;weights+=w*s.a;
-        }
     }
-    // Scatter only dermal radiance. Cancel the centre analytically
-    // so a surface reflection never contaminates neighbouring skin.
-    if(c.a>.01f){
-        float3 centre=skinLight.sample(screen,uv).rgb;
-        pixelRGB+=(skin*c.a-centre*weights)*(1.f-alpha)/(1.f+weights);
-    }
+    // One centre return. The lens above subtracts that same transported
+    // centre, never a second copy of the raw diffuse signal.
+    if(c.a>.01f)pixelRGB+=(base-c.rgb)*(1.f-alpha);
     float3 bounds=(hi-lo)*(.24f*slow);
     float3 stable=clamp(hist.rgb,max(float3(0),lo*contact-bounds),hi*contact+bounds);
     // The neighbourhood can be entirely black for one subpixel sample of

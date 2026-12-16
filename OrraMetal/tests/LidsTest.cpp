@@ -1,5 +1,6 @@
 #include "Nell.hpp"
 #include "LashGroom.hpp"
+#include "FineGroom.hpp"
 #include "FacialSurface.hpp"
 #include <cassert>
 #include <cstdio>
@@ -7,7 +8,65 @@
 #include <algorithm>
 #include <cmath>
 using namespace orra;
+// Two bundles crossing one pixel should keep their distinct reflection
+// directions. Test against the directions before projection; rotating or
+// reversing the pair cannot change the weight of either bundle.
+static void crossingControl() {
+	auto tension = []( V3 d, V3 H ) {
+		const float c = simd_dot( simd_normalize( d ), H ) / .086f;
+		return std::exp( -.5f * c * c );
+	};
+	size_t checks = 0, split = 0;
+	float drift = 0.f, worst = 0.f;
+	for ( int i = 0; i < 19; i++ ) {
+		const auto m = simd_matrix3x3( simd_quaternion( .331f * i, simd_normalize( V3{ 2, 3, -.4f } ) ) );
+		const V3 x = simd_mul( m, V3{ 1, 0, 0 } ), y = simd_mul( m, V3{ 0, 1, 0 } );
+		for ( float fraction : { 0.f, .03f, .125f, .35f, .5f, .65f, .875f, .97f, 1.f } ) {
+			for ( int deg = 0; deg <= 180; deg += 3 ) {
+				const float rad = deg * .01745329252f;
+				const V3 a = x, b = std::cos( rad ) * x + std::sin( rad ) * y;
+				const float wa = ( 1.f - fraction ) * .863f, wb = fraction * .995f;
+				const V3 axis = wa * a + wb * b;
+				const V3 d = wa * a * a + wb * b * b;
+				auto parts = []( V3 v ) -> V3 { return v.xxy * v.yzz; };
+				auto q = keratin::crossing( axis, simd_make_float4( d, wa + wb ),
+											wa * parts( a ) + wb * parts( b ) );
+				assert( q.blend >= 0.f && q.blend <= 1.f );
+				assert( simd_length( q.first ) <= 1.00001f && simd_length( q.second ) <= 1.00001f );
+				V3 combined = q.first + ( q.second - q.first ) * q.blend;
+				const float l = simd_distance( combined, axis );
+				assert( std::isfinite( l ) && l < .000002f );
+				drift = std::max( drift, l );
+				const float spread = 1.f - simd_length_squared( axis / ( wa + wb ) );
+				if ( spread < .002f )
+					assert( q.blend == 0.f );
+				if ( spread > .020f ) {
+					assert( q.blend > 0.f );
+					for ( auto h : { x, y, simd_normalize( x + y ) } ) {
+						const float match = ( wa * tension( a, h ) + wb * tension( b, h ) ) / ( wa + wb );
+						const float observed =
+							( 1.f - q.blend ) * tension( q.first, h ) + q.blend * tension( q.second, h );
+						float error = std::abs( match - observed );
+						assert( error < .0002f );
+						worst = std::max( worst, error );
+					}
+					++split;
+				}
+				++checks;
+			}
+		}
+	}
+	const V3 zero = {};
+	// No stable second axis on a three-dimensional or planar isotropic sample.
+	assert( keratin::crossing( zero, V4{}, zero ).blend == 0.f );
+	assert( keratin::crossing( zero, V4{ .5f, .5f, 0, 1 }, zero ).blend == 0.f );
+	assert( keratin::crossing( zero, V4{ .333333f, .333333f, .333333f, 1 }, zero ).blend == 0.f );
+	printf( "Crossing strands %zu cohorts, %zu distinct pairs, mean drift %.8f, lobe error %.8f\n", checks,
+			split, drift, worst );
+}
+
 int main() {
+	crossingControl();
 	Nell nell;
 	nell.load();
 	auto frames = nell.prepareEyes();
@@ -111,6 +170,73 @@ int main() {
 			++outer;
 	}
 	assert( inner && outer );
+	const auto brow = grooming::eyebrows( nell.mesh );
+	const auto ring = grooming::browRings();
+	unsigned tails[2]{}, bridge[2]{}, core[2]{};
+	for ( const auto& h : brow ) {
+		V3 first = {}, tip = {};
+		for ( unsigned c = 0; c < 4; c++ ) {
+			first += nell.mesh.vertices.at( h.cut[0][c] ).p.xyz * .25f;
+			tip += nell.mesh.vertices.at( h.cut[3][c] ).p.xyz * .25f;
+		}
+		const float y = std::abs( first.y );
+		auto side = first.y > 0.f;
+		float length = simd_distance( first, tip ) * h.wave.w;
+		assert( std::isfinite( length ) && length > .05f && h.dye.w > 0.f );
+		if ( y > 4.8f ) {
+			assert( h.wave.w < .82f );
+			++tails[side];
+		}
+		if ( y < 1.6f )
+			++bridge[side];
+		if ( y > 2.f && y < 3.5f ) {
+			assert( h.dye.w >= .50f );
+			++core[side];
+		}
+	}
+	for ( unsigned i = 0; i < 2; i++ )
+		assert( tails[i] && bridge[i] && core[i] );
+	assert( brow.size() == 570 && ring.size() == 576 );
+	assert( *std::max_element( ring.begin(), ring.end() ) == 103 );
+	const auto down = grooming::CheekDown::sample( nell.mesh );
+	const auto same = grooming::CheekDown::sample( nell.mesh );
+	const auto light = grooming::CheekDown::sample( nell.mesh, 43.f );
+	assert( down.size() == same.size() && !down.empty() && light.size() < .61 * down.size() &&
+			light.size() > .38 * down.size() );
+	unsigned regions[4]{};
+	for ( unsigned i = 0; i < down.size(); i++ ) {
+		const auto h = down[i], other = same[i];
+		assert( h.a == other.a && h.b == other.b && h.c == other.c && simd_equal( h.seat, other.seat ) &&
+				simd_equal( h.rake, other.rake ) );
+		const auto& A = nell.mesh.vertices.at( h.a );
+		const auto& B = nell.mesh.vertices.at( h.b );
+		const auto& C = nell.mesh.vertices.at( h.c );
+		assert( A.p.w == 11 && B.p.w == 11 && C.p.w == 11 && h.seat.x >= 0.f && h.seat.y >= 0.f &&
+				h.seat.x + h.seat.y <= 1.f );
+		V3 p = A.p.xyz + h.seat.x * ( B.p.xyz - A.p.xyz ) + h.seat.y * ( C.p.xyz - A.p.xyz );
+		assert( grooming::CheekDown::distribution( p ) > 0.f &&
+				std::abs( simd_length( h.basis ) - 1.f ) < .0001f );
+		assert( h.radius > 0.f && h.radius < .001f && h.seat.z > .004f && h.seat.z < .04f );
+		++regions[2 * ( p.y < 0 ) + ( p.z < 149.5f )];
+	}
+	printf( "Fitted eyebrows %zu shafts, %zu triangles. Vellus %zu cheek %u/%u jaw %u/%u, half density %zu.\n",
+			brow.size(), brow.size() * ring.size() / 3, down.size(), regions[0], regions[2], regions[1],
+			regions[3], light.size() );
+	for ( auto n : regions )
+		assert( n > 160 );
+	for ( const auto& fibre : brow ) {
+		for ( const auto& r : fibre.cut )
+			for ( auto id : r )
+				assert( nell.mesh.vertices.at( id ).p.w == 14 );
+		assert( fibre.wave.x > 0 && fibre.dye.w > 0 );
+	}
+	bool noSkin = false;
+	try {
+		(void)grooming::CheekDown::sample( Mesh{} );
+	} catch ( const std::runtime_error& ) {
+		noSkin = true;
+	}
+	assert( noSkin );
 	// Removing a single complete tuft site must fail binding even
 	// though every other facial chart and every lash remains present.
 	V4 missing = nell.mesh.vertices[pins.front().site].p;
@@ -127,6 +253,13 @@ int main() {
 		failed = std::string( err.what() ).find( "Incomplete brow shafts" ) != std::string::npos;
 	}
 	assert( failed );
+	bool noBrow = false;
+	try {
+		(void)grooming::eyebrows( nell.mesh );
+	} catch ( const std::runtime_error& ) {
+		noBrow = true;
+	}
+	assert( noBrow );
 	for ( auto site : lost )
 		nell.mesh.vertices[site].c.w = 0;
 	unsigned rims = 0;

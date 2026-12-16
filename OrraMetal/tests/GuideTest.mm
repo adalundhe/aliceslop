@@ -24,6 +24,64 @@ template <class Try> void rejects( Try test ) {
 	}
 	throw std::runtime_error( "Missing guide data went unnoticed" );
 }
+// Validate every child against its own registered centreline before
+// exercising the live and prior Metal vertices at each test pose.
+unsigned looseBinding( const Groom& g, const std::vector<FibreKnot>& knots ) {
+	std::vector<unsigned> starts;
+	for ( unsigned k = 0; k < g.knots.size(); ++k )
+		if ( g.knots[k].t.w == 0.f )
+			starts.push_back( k );
+	starts.push_back( unsigned( g.knots.size() ) );
+	check( starts.size() == g.paths.size() + 1, "Unregistered mobile path" );
+	std::vector<unsigned> count( g.paths.size() );
+	unsigned compact = 0, split = 0, quarters = 0, firstChild = 0;
+	for ( unsigned i = 0; i < g.paths.size(); ++i ) {
+		const auto& path = g.paths[i];
+		if ( !path.materialCm ) {
+			check( !path.parent, "Lost mobile arc" );
+			continue;
+		}
+		const auto a = starts[i], b = starts[i + 1];
+		check( !path.fixed && !path.randomCode && path.bank >= 1 && path.bank <= 6 && b - a > 2,
+			   "Unexpected free lock" );
+		if ( !path.parent ) {
+			++compact;
+			continue;
+		}
+		check( path.parent <= i && path.materialCm == g.paths[path.parent - 1].materialCm &&
+				   !g.paths[path.parent - 1].parent && starts[path.parent] - starts[path.parent - 1] == b - a,
+			   "Stale child owner" );
+		if ( !split++ )
+			firstChild = a;
+		const auto r = starts[path.parent - 1];
+		const auto slot = ++count[path.parent - 1];
+		check( slot <= 3 && simd_all( knots[r].p == knots[a].p ), "Loose lock lost its common pin" );
+		const bool four = g.knots[r].d.w == 2.f;
+		const float band = four ? ( slot == 2 ? 5.f : 4.f ) : 0.f;
+		float peak = 0;
+		for ( unsigned j = a; j < b; ++j ) {
+			const unsigned source = r + ( j - a );
+			const auto& child = g.knots[j];
+			const auto& parent = g.knots[source];
+			check( simd_all( child.d.xyz == parent.d.xyz ) && child.d.w == band &&
+					   child.t.w == parent.t.w && child.p.w == parent.p.w && g.links[j] == g.links[source],
+				   "Unbound mobile pigment, gauge or guide" );
+			const auto code = knots[j].dyeAndRoot, original = knots[source].dyeAndRoot;
+			check( templeBank( code ) == path.bank && templeBank( original ) == path.bank &&
+					   fibreVariant( code ) == fibreVariant( original ) && templeArcCm( code ) == templeArcCm( original ) &&
+					   fibrePinned( code ) == ( j == a ), "Wrong packed mobile station" );
+			peak = std::max( peak, simd_distance( child.p.xyz, parent.p.xyz ) );
+			quarters += bool( g.links[j] & 3u );
+		}
+		check( peak > .02f && peak < .4f, "Collapsed or unsupported free lock" );
+	}
+	for ( unsigned i = 0; i < g.paths.size(); ++i )
+		if ( g.paths[i].materialCm && !g.paths[i].parent )
+			check( count[i] == ( g.knots[starts[i]].d.w == 2.f ? 3u : 1u ), "Missing free-lock child" );
+	check( compact == 198 && split == 458 && quarters > 10000, "Incomplete NL01 loose bands" );
+	std::printf( "Mobile NL01 %u sources, %u companions, %u quarter stations on companions\n", compact, split, quarters );
+	return firstChild;
+}
 struct Edge {
 	V4 clip, prior, tangent, color, attributes;
 };
@@ -50,8 +108,13 @@ Projections project( const Pose& view, const float ( &radii )[8], RibbonMotion m
 		p = crownPoint( temple, temple.support, arc, p, slope, nellContactShape(), knot.p.w );
 	} else if ( mode == RibbonFree ) {
 		V3 t = rest;
+		const float f = .25f * float( link & 3u );
+		const float u = guideToPin( link ) ? 1.f - f : f;
+		const float weight = guideExtent( link ) ? u * u * ( 3.f - 2.f * u ) : 1.f;
+		const float rate = guideExtent( link ) ? ( guideToPin( link ) ? -768.f : 768.f ) * u *
+													( 1.f - u ) / float( guideExtent( link ) ) : 0.f;
 		p = templePoint( temple, temple.support, templeBank( word ), arc, knot.p.xyz, t, fibreVariant( word ),
-						 nellContactShape(), link != 0, p, slope, knot.p.w );
+						 nellContactShape(), link != 0, p, slope, knot.p.w, weight, rate );
 		slope = t;
 	}
 	Projections result;
@@ -89,6 +152,43 @@ public:
 	void prepare() {
 		groom.load( mesh.hero.mesh );
 		check( groom.links.size() == groom.knots.size() && groom.study, "Missing live knots" );
+		// The extra layer follows all the evaluated roots. Its untinted
+		// coordinate and intact tapered tip are independent of motion banks.
+		size_t firstWisp = groom.knots.size(), fresh = 0, moving = 0, fractional = 0;
+		for ( auto i = groom.paths.size(); i > 0; --i ) {
+			const auto& path = groom.paths[i - 1];
+			const auto end = firstWisp;
+			if ( path.parent ) {
+				check( end && path.materialCm > 0.f, "Detached mobile band" );
+				--firstWisp;
+				while ( firstWisp && groom.knots[firstWisp].t.w > 0.f )
+					--firstWisp;
+				continue;
+			}
+			if ( !end || path.randomCode || groom.knots[end - 1].d.w != 1.f )
+				break;
+			auto j = end - 1;
+			while ( j && groom.knots[j].t.w > 0.f )
+				--j;
+			const auto& root = groom.knots[j];
+			const auto& tip = groom.knots[end - 1];
+			if ( std::abs( tip.p.w - .06f * root.p.w ) > 1.e-7f )
+				break;
+			check( root.t.w == 0.f && tip.t.w == 1.f && !groom.links[j] &&
+					   root.p.w > .001f && root.p.w < .0032f, "Unseated fine root" );
+			bool active = false;
+			for ( size_t k = j; k < end; ++k ) {
+				active |= groom.links[k] != 0;
+				fractional += bool( groom.links[k] & 3u );
+				check( simd_all( groom.knots[k].d == root.d ) && groom.knots[k].p.w > 0.f,
+					   "Missing escape pigment or gauge" );
+			}
+			moving += active;
+			firstWisp = j;
+			++fresh;
+		}
+		std::printf( "Fine hair %zu roots, %zu linked and %zu quarter sites\n", fresh, moving, fractional );
+		check( fresh >= 900 && moving >= 260 && fractional >= 3000, "Missing static or mobile growth" );
 		const auto last = groom.links.back();
 		groom.links.pop_back();
 		rejects( [&] { groom.validateLinks(); } );
@@ -98,6 +198,15 @@ public:
 		groom.links[0] = ~0u;
 		rejects( [&] { groom.validateLinks(); } );
 		groom.links[0] = invalid;
+		const auto splice = std::find_if( groom.links.begin(), groom.links.end(),
+										 []( auto k ) { return guideExtent( k ) != 0; } );
+		check( splice != groom.links.end(), "No physical handoff to the temple" );
+		const unsigned linkedAddress = *splice;
+		for ( auto mutant : { guideStation( linkedAddress ), linkedAddress ^ 0x80000000u, linkedAddress ^ ( 1u << 19 ), 0u } ) {
+			*splice = mutant;
+			rejects( [&] { groom.validateLinks(); } );
+			*splice = linkedAddress;
+		}
 		groom.validateLinks();
 		rejects( [&] { field.lengths(); } );
 		auto full = groom.crownDensity( true );
@@ -125,6 +234,11 @@ public:
 		}
 		std::vector<FibreKnot> knots( groom.knots.size() );
 		auto dyes = groom.pack( knots );
+		const auto child = looseBinding( groom, knots );
+		const auto old = groom.links.at( child + 1 );
+		groom.links[child + 1] ^= 1u;
+		rejects( [&] { looseBinding( groom, knots ); } );
+		groom.links[child + 1] = old;
 		size_t path = 0;
 		unsigned code = 0, ordinary = 0, loose = 0;
 		uint64_t fingerprint = 14695981039346656037ull;
@@ -145,12 +259,12 @@ public:
 			check( simd_all( entry.xyz == source.d.xyz ) && unsigned( entry.w ) == unsigned( source.d.w ) &&
 					   ( entry.w - source.d.w ) * 131072.f == float( code ),
 				   "Pigment or random coordinate changed during packing" );
-			const unsigned station = ( key >> 2 ) - 1;
+			const unsigned station = ( guideStation( key ) >> 2 ) - 1;
 			const bool first = key && !( key & 3u ) && !seen.at( station );
 			if ( first )
 				seen[station] = true;
 			// Include every mobile station plus roots, subspans and loose ends.
-			if ( !first && i % 179 && ( !( key & 3u ) || i % 83 ) && ( !( bank && bank != 8 ) || i % 23 ) )
+			if ( !groom.paths[path - 1].materialCm && !first && !( i >= firstWisp && ( source.t.w == 0.f || source.t.w == 1.f || i % 19u == 0u ) ) && i % 179 && ( !( key & 3u ) || i % 83 ) && ( !( bank && bank != 8 ) || i % 23 ) )
 				continue;
 			const auto mode = bank == 0 ? RibbonRear : bank == 8 ? RibbonSupport : RibbonFree;
 			const unsigned slot = unsigned( packed.size() );

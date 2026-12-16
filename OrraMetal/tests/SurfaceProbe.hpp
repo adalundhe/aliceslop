@@ -24,7 +24,8 @@ struct SurfaceProbe {
 	id<MTLCommandQueue> queue;
 	id<MTLBuffer> vertices, take, sites, links, fields;
 
-	SurfaceProbe() {
+	SurfaceProbe() : SurfaceProbe( []( const Mesh& ) { return ReliefSet{}; } ) {}
+	template <class Fit> explicit SurfaceProbe( Fit fit ) {
 		hero.load();
 		study->baseline = hero.prepareEyes( study.get() );
 		gpu = MTLCreateSystemDefaultDevice();
@@ -47,7 +48,7 @@ struct SurfaceProbe {
 		sites = copy( hero.neck );
 		links = copy( hero.faceMap );
 		fields = copy( hero.fields );
-		surface.setup( gpu, lib, hero, true );
+		surface.setup( gpu, lib, hero, true, fit( hero.mesh ) );
 	}
 	std::shared_ptr<const combat::ReceivingSkin> contactSkin;
 	void attachContact( Rig& rig ) {

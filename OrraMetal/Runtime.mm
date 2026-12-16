@@ -9,6 +9,8 @@
 #include "FibreDensity.hpp"
 #include "Nell.hpp"
 #include "LashGroom.hpp"
+#include "FineGroom.hpp"
+#include "Ornament.hpp"
 #include "LiveSurface.hpp"
 #include "Cast.hpp"
 #include "City.hpp"
@@ -214,7 +216,7 @@ struct Engine {
 	id<MTLDevice> gpu;
 	id<MTLCommandQueue> queue;
 	id<MTLLibrary> library;
-	Pipeline shadow, streetDepth, lashes, fibreLight, orderVolumes, temporal, display, lensFootprint, skyPass;
+	Pipeline shadow, streetDepth, brows, down, lashes, fibreLight, orderVolumes, temporal, display, dermalReturn, lensFootprint, skyPass;
 	Pipeline wetDisplay, coverPass, collectPass, incidentPass;
 	Tex lensScene = nil, lensFlux = nil, lensDome = nil;
 	Buf coverFrames[3]{};
@@ -235,7 +237,8 @@ struct Engine {
 	Pipeline filaments[RibbonModes]{};
 	id<MTLDepthStencilState> writeDepth, readDepth, noDepth;
 	Batch nell, actors, hair, ghosts, farHair;
-	Buf strandDyes, lashRows, lashSeeds;
+	Buf strandDyes, lashRows, lashSeeds, browRows, browRings, downRows;
+    unsigned browCount=0,browIndices=0,downCount=0;
 	unsigned lashCount = 0;
 	RibbonLayout ribbons;
 	unsigned hairStage = 0;
@@ -312,6 +315,8 @@ struct Engine {
 	dispatch_semaphore_t guideReady[3]{};
 	unsigned guideSlot = 0;
 	Tex crowns[3]{}, lengths[3]{};
+    id<MTLComputePipelineState> shortArea, resolveShortArea;
+    Buf shortBins;
 	dispatch_semaphore_t crownReady[3]{};
 	unsigned nextCrown = 0;
 	HandHistory handHistory{};
@@ -435,10 +440,12 @@ struct Engine {
 		for ( auto format : formats ) {
 			auto a = d.colorAttachments[i++];
 			a.pixelFormat = format;
-			if ( ( fibre == FibrePass::Shade && i > 1 ) || ( fibre == FibrePass::Accumulate && i > 3 ) ||
-				 ( fibre == FibrePass::Order && i > 2 ) )
+			// The two additional angular moments use the volume targets only
+			// before volume submission. Illumination clears both on every ray.
+			if ( ( fibre == FibrePass::Shade && i != 1 && i != 4 && i != 5 ) ||
+				 ( fibre == FibrePass::Accumulate && i > 5 ) || ( fibre == FibrePass::Order && i > 2 ) )
 				a.writeMask = MTLColorWriteMaskNone;
-			if ( fibre == FibrePass::Accumulate && i <= 3 ) {
+			if ( fibre == FibrePass::Accumulate && i <= 5 ) {
 				a.blendingEnabled = YES;
 				a.sourceRGBBlendFactor = MTLBlendFactorOne;
 				a.destinationRGBBlendFactor = MTLBlendFactorOne;
@@ -499,6 +506,21 @@ struct Engine {
 		[e setVertexBuffer:buffer offset:bytes atIndex:9];
 	}
 	void uploadCrown( const Groom& g ) {
+        static_assert( CrownSide == 64 );
+        auto shortPipeline = [&]( NSString* name ) {
+            auto function = [library newFunctionWithName:name];
+            need( function, "Missing short-hair shadow kernel" );
+            NSError* issue = nil;
+            auto program = [gpu newComputePipelineStateWithFunction:function error:&issue];
+            need( program, "Invalid short-hair shadow kernel", issue );
+            return program;
+        };
+        shortArea = shortPipeline( @"shortArea" );
+        resolveShortArea = shortPipeline( @"resolveShortArea" );
+        constexpr size_t bytes = size_t( 3 ) * CrownSide * CrownSide * CrownSide * sizeof( uint32_t );
+        shortBins = [gpu newBufferWithLength:bytes options:MTLResourceStorageModePrivate];
+        need( shortBins, "Short-hair shadow accumulation" );
+        shortBins.label = @"Short-hair projected area";
 		crownField.prepare( g.knots, g.temples, g.crownDensity(), g.links, g.crownDensity( true ) );
 		fprintf( stderr, "Temple %zu paths, %zu mobile optical samples\n", g.temples.size(),
 				 crownField.samples() );
@@ -509,8 +531,12 @@ struct Engine {
 		desc.storageMode = MTLStorageModeShared;
 		desc.usage = MTLTextureUsageShaderRead;
 		for ( unsigned i = 0; i < 3; ++i ) {
-			crowns[i] = [gpu newTextureWithDescriptor:desc];
-			lengths[i] = [gpu newTextureWithDescriptor:desc];
+            desc.usage = MTLTextureUsageShaderRead;
+            desc.depth = CrownSide;
+            lengths[i] = [gpu newTextureWithDescriptor:desc];
+            desc.usage = MTLTextureUsageShaderRead | MTLTextureUsageShaderWrite;
+            desc.depth = 4 * CrownSide;
+            crowns[i] = [gpu newTextureWithDescriptor:desc];
 			need( crowns[i] && lengths[i], "Fibre volume allocation failed" );
 			lengths[i].label = @"Moving lengths, projected area per cubic centimetre";
 			crowns[i].label = @"Crown and live temple fibre area per cubic centimetre";
@@ -520,6 +546,35 @@ struct Engine {
 	struct FibreFields {
 		Tex upper, outer;
 	};
+
+    void depositShortHair( Command cmd, Tex crown ) {
+        auto erase = [cmd blitCommandEncoder];
+        [erase fillBuffer:shortBins range:NSMakeRange( 0, shortBins.length ) value:0];
+        [erase endEncoding];
+        auto scatter = [cmd computeCommandEncoder];
+        scatter.label = @"Project short hair from solved sites";
+        [scatter setComputePipelineState:shortArea];
+        [scatter setBuffer:browRows offset:0 atIndex:0];
+        [scatter setBytes:&view length:sizeof view atIndex:1];
+        [scatter setBuffer:surface.solved offset:0 atIndex:2];
+        [scatter setBuffer:lashRows offset:0 atIndex:3];
+        [scatter setBuffer:lashSeeds offset:0 atIndex:4];
+        [scatter setBuffer:downRows offset:0 atIndex:5];
+        const uint32_t counts[] = { browCount, lashCount };
+        [scatter setBytes:counts length:sizeof counts atIndex:6];
+        [scatter setBuffer:shortBins offset:0 atIndex:7];
+        [scatter dispatchThreads:MTLSizeMake( browCount + lashCount + downCount, 1, 1 )
+            threadsPerThreadgroup:MTLSizeMake( 64, 1, 1 )];
+        [scatter endEncoding];
+        auto seal = [cmd computeCommandEncoder];
+        seal.label = @"Freeze short-hair optical density";
+        [seal setComputePipelineState:resolveShortArea];
+        [seal setBuffer:shortBins offset:0 atIndex:0];
+        [seal setTexture:crown atIndex:0];
+        [seal dispatchThreads:MTLSizeMake( CrownSide, CrownSide, 3 * CrownSide )
+            threadsPerThreadgroup:MTLSizeMake( 8, 8, 1 )];
+        [seal endEncoding];
+    }
 	FibreFields sampleCrown( Command cmd ) {
 		const unsigned slot = nextCrown++ % 3u;
 		const auto open = crownReady[slot];
@@ -859,12 +914,15 @@ struct Engine {
 			filaments[mode] = make( @"strandPacked", @"silk", { rgba, rgba, rgba, rgba, rgba, rgba }, true,
 									FibrePass::Accumulate, 1, values );
 		}
-		lashes =
-			make( @"lashFibre", @"silk", { rgba, rgba, rgba, rgba, rgba, rgba }, true, FibrePass::Accumulate );
+		brows=make(@"browFibre", @"silk", {rgba,rgba,rgba,rgba,rgba,rgba},true,FibrePass::Accumulate);
+        down=make(@"downFibre", @"silk", {rgba,rgba,rgba,rgba,rgba,rgba},true,FibrePass::Accumulate);
+        lashes =
+            make( @"lashFibre", @"silk", { rgba, rgba, rgba, rgba, rgba, rgba }, true, FibrePass::Accumulate );
 		fibreLight = make( @"fullscreen", @"illuminate", { rgba, rgba, rgba, rgba, rgba, rgba }, true,
 						   FibrePass::Shade );
 		orderVolumes = make( @"fullscreen", @"orderVolumes", { rgba, rgba, rgba, rgba, rgba, rgba }, true,
 							 FibrePass::Order );
+		dermalReturn = make( @"fullscreen", @"dermalReturn", { rgba }, false );
 		lensFootprint = make( @"fullscreen", @"lensFootprint", { rgba }, false );
 		temporal = make( @"fullscreen", @"temporal", { rgba }, false );
 		display = make( @"fullscreen", @"present", { finalFormat }, false );
@@ -918,7 +976,15 @@ struct Engine {
 		stride = hero.stride;
 		auto margins = std::make_shared<EyeStudy>();
 		margins->baseline = hero.prepareEyes( margins.get() );
-		lashSeeds = makeBuffer( dressLashes( hero ), @"Stable eyelash follicles" );
+		browRows=makeBuffer(grooming::eyebrows(hero.mesh),@"Fitted eyebrow shafts");
+        browRings=makeBuffer(grooming::browRings(),@"Closed eyebrow sections");
+        downRows=makeBuffer(grooming::CheekDown::sample(hero.mesh),@"Vellus roots on cheek and jaw");
+        browCount=unsigned(browRows.length/sizeof(BrowThread));
+        browIndices=unsigned(browRings.length/sizeof(uint16_t));
+        downCount=unsigned(downRows.length/sizeof(DownThread));
+        need(browCount==570 && browIndices==576 && downCount>0,"Missing short facial hair");
+        fprintf(stderr,"Facial strands %u brow shafts of %u triangles, %u cheek and jaw roots\n",browCount,browIndices/3,downCount);
+        lashSeeds = makeBuffer( dressLashes( hero ), @"Stable eyelash follicles" );
 		lashRows = upload( hero.lashes, @"Nell individual lash cross-sections" );
 		lashCount = unsigned( lashSeeds.length / sizeof( LashSeed ) );
 		need( lashRows.length == 162 * sizeof( Lash ) && lashCount == 404 &&
@@ -948,12 +1014,22 @@ struct Engine {
 		rig.attachDress( dressStudy );
 		rig.attachSettings( settingStudy );
 		rig.attachSurfaces( contactSkin );
-		surface.setup( gpu, library, hero );
+		Groom g;
+		g.load( hero.mesh );
+		{
+			tailoring::Ornament refinement( hero.mesh );
+			surface.setup( gpu, library, hero, false, refinement.mounts );
+			refinement.install( hero.mesh );
+			need( surface.vertices + surface.ornamentCount == hero.mesh.vertices.size(),
+				  "Unbound fitted details" );
+			for ( const auto& s : refinement.tally )
+				std::fprintf( stderr,
+							  "Trim %zu→%zu faces, %zu plies, %zu displacement samples, min area ratio %.4f peak %.3f mm\n",
+							  s.original, s.refined, s.loops, s.relief, s.minimumAreaRatio, 10 * s.peakCm );
+		}
 		faceLinks = upload( hero.faceMap, @"Nell sparse face links" );
 		neck = upload( hero.neck, @"Cervical weights" );
 		classifySurfaces( hero.mesh );
-		Groom g;
-		g.load( hero.mesh );
 		nell = uploadMesh( hero.mesh, @"Nell" );
 		strandStudy = g.study;
 		ribbons = g.layout;
@@ -2160,11 +2236,12 @@ struct Engine {
 		pass.colorAttachments[2].resolveTexture = skinLight;
 		for ( int i = 0; i < 3; ++i )
 			pass.colorAttachments[i].storeAction = MTLStoreActionMultisampleResolve;
+        const auto fields = sampleCrown( cmd );
+        depositShortHair( cmd, fields.upper );
 		e = encoder( cmd, pass, streetSurface( true ), @"Street and performance" );
 		[e setDepthStencilState:writeDepth];
 		[e setFragmentTexture:depthLight atIndex:0];
 		[e setFragmentTexture:moonDepth atIndex:29];
-		const auto fields = sampleCrown( cmd );
 		[e setFragmentTexture:fields.upper atIndex:30];
 		[e setFragmentTexture:windowDepth atIndex:31];
 		[e setFragmentTexture:otherLight atIndex:32];
@@ -2263,11 +2340,22 @@ struct Engine {
 						 indexBuffer:strands.indices
 				   indexBufferOffset:sizeof( uint32_t ) * first];
 		} );
-		[e setRenderPipelineState:lashes];
+		[e setVertexBuffer:surface.solved offset:0 atIndex:2];
+        [e setRenderPipelineState:brows];
+        [e setVertexBuffer:browRows offset:0 atIndex:0];
+        [e setFrontFacingWinding:MTLWindingCounterClockwise];
+        [e setCullMode:MTLCullModeBack];
+        [e drawIndexedPrimitives:MTLPrimitiveTypeTriangle indexCount:browIndices indexType:MTLIndexTypeUInt16 indexBuffer:browRings indexBufferOffset:0 instanceCount:browCount];
+        [e setCullMode:MTLCullModeNone];
+        [e setFrontFacingWinding:MTLWindingClockwise];
+        [e setRenderPipelineState:down];
+        [e setVertexBuffer:downRows offset:0 atIndex:0];
+        [e drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:6 instanceCount:downCount];
+        [e setRenderPipelineState:lashes];
 		[e setVertexBuffer:lashRows offset:0 atIndex:0];
 		[e setVertexBuffer:lashSeeds offset:0 atIndex:3];
 		[e setVertexBuffer:surface.solved offset:0 atIndex:2];
-		[e drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:10 instanceCount:lashCount];
+		[e drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:26 instanceCount:lashCount];
 		[e setRenderPipelineState:fibreLight];
 		const V4 fibreFilm = rig.surface().film();
 		[e setFragmentBytes:&fibreFilm length:sizeof fibreFilm atIndex:13];
@@ -2286,14 +2374,33 @@ struct Engine {
 		}
 		[e endEncoding];
 		cmd = split( 4, cmd );
+		const int dst = frame & 1;
+		// Only the last frame is live here. Reuse the older allocation for
+		// the optical input, then retire the consumed diffuse plane to hold
+		// the new temporal result. Explicit cuts clear only the prior slot.
+		const bool transport = !diagnostic || diagnostic == 5 || diagnostic == 7 || diagnostic == 9;
+		if ( transport ) {
+			need( skinLight != history[dst] && skinLight != history[1 - dst] && history[0] != history[1],
+				  "Aliased tissue and temporal targets" );
+			pass = [MTLRenderPassDescriptor renderPassDescriptor];
+			target( pass, 0, history[dst] );
+			e = encoder( cmd, pass, dermalReturn, @"Transport diffuse light before the aperture" );
+			[e setFragmentTexture:color atIndex:0];
+			[e setFragmentTexture:depth atIndex:1];
+			[e setFragmentTexture:skinLight atIndex:2];
+			[e drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
+			[e endEncoding];
+			const auto consumed = skinLight;
+			skinLight = history[dst];
+			history[dst] = consumed;
+		}
 		pass = [MTLRenderPassDescriptor renderPassDescriptor];
 		target( pass, 0, apertureField );
 		e = encoder( cmd, pass, lensFootprint, @"Integrate finite aperture samples" );
-		[e setFragmentTexture:color atIndex:0];
+		[e setFragmentTexture:( transport ? skinLight : color ) atIndex:0];
 		[e setFragmentTexture:depth atIndex:1];
 		[e drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
 		[e endEncoding];
-		int dst = frame & 1;
 		if ( cut ) {
 			pass = [MTLRenderPassDescriptor renderPassDescriptor];
 			target( pass, 0, history[1 - dst] );
