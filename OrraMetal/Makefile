@@ -46,6 +46,7 @@ TEST_NAMES += FloorCatchTest EvasionRouteTest DigitFitTest FootSupportTest ArmPa
 TEST_NAMES += StormPortTest HungIronTest ReliefTest
 TEST_NAMES += BenchFloodTest DrainContinuityTest DrainageTest HydraulicResolutionTest RoofHeatTest StormService StreetDryTest StreetInventoryTest
 TEST_NAMES += ContactExchangeTest FabricResponseTest GuardTransferTest PanelAddressTest
+TEST_NAMES += TensileLinkTest FabricConditionTest FabricContactTest WallPatchTest ArrestSurfaceTest
 TEST_BINS := $(addprefix $(OUT)/,$(TEST_NAMES))
 ENCOUNTER_OBJECTS := $(addprefix $(OUT)/,City.o Cast.o Procession.o Players.o Mourners.o Deep.o)
 
