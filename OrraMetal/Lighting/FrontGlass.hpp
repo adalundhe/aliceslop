@@ -96,7 +96,12 @@ struct Bead {
 	V2 pinningMm{};
 	V2 runoutMm{}, trickleMm{}; // remaining radial and oblique wet advances
 	bool satellite{}, separating{};
+	// Exposure age starts at the union. The spreading sheet can
+	// already be receding at that instant. Retain its own clock.
+	float carriedSeconds{};
 	Neck neck{};
+	float sheetTime() const { return age + carriedSeconds; }
+	float peakTime() const { return std::max( 0.f, impact.toPeak - carriedSeconds ); }
 };
 // Residual wetting at a pinned contact on the treated glass. Vary the
 // footprint per contact, not per frame or screen coordinate. Position,
@@ -142,9 +147,9 @@ inline unsigned impression( const Bead& b ) {
 	if ( !b.signature )
 		return 0u;
 	const float peak = b.impact.toPeak;
-	const float step = peak > 0.f ? std::max( 0.f, b.age - peak ) / ( .073f + peak ) : 1.f;
-	const float pulse =
-		peak > 0.f ? std::min( 1.f, .55f + .45f * b.age / peak ) * std::exp( -step * step ) : 0.f;
+	const float age = b.sheetTime();
+	const float step = peak > 0.f ? std::max( 0.f, age - peak ) / ( .073f + peak ) : 1.f;
+	const float pulse = peak > 0.f ? std::min( 1.f, .55f + .45f * age / peak ) * std::exp( -step * step ) : 0.f;
 	return b.signature | ( unsigned( std::lround( pulse * 255.f ) ) << 16u );
 }
 struct ContactLine {
@@ -186,6 +191,8 @@ inline float capCosine( float volume, float r ) {
 	return ( 1.f - aspect * aspect ) / ( 1.f + aspect * aspect );
 }
 
+inline bool meetCaps( const Bead& a, const Bead& b, V2 relative );
+
 // Return disjoint volume accounts for the two sides of an open neck.
 // Both contact queries and the shutter use this same decomposition.
 // Their centres close faster than their radii shrink. This produces
@@ -218,8 +225,32 @@ inline bool lobes( const Bead& b, Bead& head, Bead& tip ) {
 	tip.cosine = capCosine( tip.mm3, tip.radiusMm );
 	head.cosine = capCosine( head.mm3, head.radiusMm );
 	tip.signature = neck.tip;
+	// A returning tip has no new sheet of its own.
+	tip.impact = { 1.f, 0.f };
+	tip.carriedSeconds = 0.f;
 	head.stretch = b.stretch + live * ( stretch( neck.outlines ) - b.stretch );
 	tip.stretch = stretch( neck.outlines >> 16u );
+	// The contact line can withdraw faster than the neck closes.
+	// Keep a connected support while it drains. Solve along the
+	// original separation and preserve the combined first moment.
+	// Clear the child necks above before querying their own rims.
+	if ( x > 0.f && !ContactLine( head ).contains( span ) && !meetCaps( head, tip, {} ) ) {
+		const auto place = [&]( float fraction ) {
+			const V2 d = fraction * span;
+			head.position = b.position - w * d;
+			tip.position = head.position + d;
+		};
+		float lo = 0.f, hi = 1.f;
+		for ( unsigned k = 0; k < 13; ++k ) {
+			const float u = .5f * ( lo + hi );
+			place( u );
+			if ( meetCaps( head, tip, {} ) )
+				lo = u;
+			else
+				hi = u;
+		}
+		place( lo );
+	}
 	return true;
 }
 
@@ -273,7 +304,7 @@ inline void advanceLine( Bead& b, V2 initial, V2 g, const Design& a, const Coati
 	// Its direction follows the actual slip, including a change of sign.
 	if ( b.signature && dt > 0.f ) {
 		const float pin = .075f + .51f * wetVariation( b.signature, 5u );
-		const float mobile = std::clamp( ( b.age - b.impact.toPeak ) / .042f, 0.f, 1.f );
+		const float mobile = std::clamp( ( b.sheetTime() - b.impact.toPeak ) / .042f, 0.f, 1.f );
 		const float relax = pin * ( .65f + .35f * mobile );
 		const float step = -std::expm1( -dt / relax );
 		const V2 travel = mobile * slip * ( 1000.f * relax );
@@ -285,16 +316,29 @@ inline void advanceLine( Bead& b, V2 initial, V2 g, const Design& a, const Coati
 	// contact is pinned. The local wetting direction breaks axial symmetry
 	// on a normal hit. Relax it into the actual slide after the sheet opens.
 	V2 feed{};
-	if ( b.signature && b.impact.toPeak > 0.f && b.age < 2.f * b.impact.toPeak ) {
-		const float u = b.age / b.impact.toPeak;
+	if ( b.signature && b.impact.toPeak > 0.f && b.sheetTime() < 2.f * b.impact.toPeak ) {
+		const float u = b.sheetTime() / b.impact.toPeak;
 		const float bias = wetVariation( b.signature, 13u );
 		const float heading = 2.f * pi * wetVariation( b.signature, 14u );
 		const V2 axis{ std::cos( heading ), std::sin( heading ) };
 		feed = u * ( 2.f - u ) *
 			   ( ( .20f + .62f * bias ) * b.impact.incidence + ( .13f + .73f * bias * bias ) * axis );
 	}
+	// The drag response for a moving bead was also stretching
+	// every new impact into the same long runner at maximum spread.
+	// As the radial sheet opens, only the original contact area can
+	// transmit sustained shear. Weight the mobile part by the
+	// in-plane energy fraction. Restore the sliding law as it retreats.
+	float carried = 1.f;
+	if ( b.signature && b.impact.toPeak > 0.f ) {
+		const float radial = std::max( 1.f, b.impact.ratio );
+		const float oblique = std::min( 1.f, simd_length_squared( b.impact.incidence ) );
+		const float u = std::clamp( ( b.sheetTime() / b.impact.toPeak - .78f ) / .99f, 0.f, 1.f );
+		const float settling = u * u * ( 3.f - 2.f * u );
+		carried = settling + ( 1.f - settling ) * oblique / ( radial * radial );
+	}
 	const V2 target =
-		ready( coat.cosine ) * stretched( feed + 1.25f * pressure + pull * ( 20.f * shear + rear ) );
+		ready( coat.cosine ) * stretched( feed + 1.25f * pressure + pull * ( 20.f * carried * shear + rear ) );
 	const V2 change = target - b.stretch;
 	const float slope = ( 1.f - coat.cosine * coat.cosine ) * ( 2.f + coat.cosine );
 	// As the contact arrests it can keep a residual deformation within
@@ -562,11 +606,14 @@ inline void shape( Bead& b, const Design& a, const Coating& coat ) {
 	// Transient contact spreads before relaxing on a capillary time.
 	// Invert V=pi*h*(3*a*a+h*h)/6, rather than changing the volume.
 	const float tau = recoilTime( b, a, coat );
-	const float after = b.age - b.impact.toPeak;
+	const float after = b.age - b.peakTime();
 	if ( after >= 12.f * tau )
 		return;
 	const float t = after >= 0.f ? after / tau : after / b.impact.toPeak;
-	const float weight = after >= 0.f ? ( 1.f + t ) * std::exp( -t ) : 1.f - t * t;
+	// The ratio of a joined sheet is its value at first touch.
+	// Evaluate the remaining fraction of its old relaxation curve.
+	const float prior = b.carriedSeconds > 0.f ? ( b.carriedSeconds - b.impact.toPeak ) / tau : 0.f;
+	const float weight = after >= 0.f ? ( 1.f + t / ( 1.f + prior ) ) * std::exp( -t ) : 1.f - t * t;
 	const float peak = b.impact.ratio > 0.f ? b.impact.ratio : a.capSpread;
 	b.radiusMm *= 1.f + ( peak - 1.f ) * weight;
 	b.cosine = capCosine( b.mm3, b.radiusMm );
@@ -603,11 +650,15 @@ inline void join( Bead& a, const Bead& b, const Design& design, const Coating& c
 	// Only a meeting of visibly separate, wetted deposits has a
 	// closing neck. A direct new impact can still have its own
 	// advancing sheet. A third arrival collapses any remaining fold.
-	if ( large.signature && small.signature && large.age > large.impact.toPeak &&
-		 small.age > small.impact.toPeak && a.neck.seconds <= a.age && b.neck.seconds <= b.age &&
-		 !rimRecoil( impression( large ) ) && !rimRecoil( impression( small ) ) &&
-		 simd_length_squared( small.position - large.position ) > large.radiusMm * large.radiusMm &&
-		 meetCaps( a, b, {} ) ) {
+	// Save before writing either operand. During a reunion the
+	// dominant sheet keeps receding. Preserve its angular contact
+	// pattern, without repeating the impulse or sending out new tips.
+	const bool closing = large.signature && small.signature && large.age >= large.peakTime() &&
+						 large.age > 0.f && small.age >= small.peakTime() && !rimRecoil( impression( small ) );
+	const float carried = closing && rimRecoil( impression( large ) ) ? large.sheetTime() : 0.f;
+	const auto crest = large.impact;
+	if ( closing && small.age > 0.f && a.neck.seconds <= a.age && b.neck.seconds <= b.age &&
+		 !ContactLine( large ).contains( small.position - large.position ) && meetCaps( a, b, {} ) ) {
 		const float reach = std::hypot( large.radiusMm, small.radiusMm );
 		const float capillary = std::sqrt( density * 1.e-9f * combined / design.tensionNm );
 		const float friction = .001f * reach * design.drag * design.viscosityPaS / design.tensionNm;
@@ -642,7 +693,12 @@ inline void join( Bead& a, const Bead& b, const Design& design, const Coating& c
 	a.separating = false;
 	a.satellite = a.satellite && b.satellite;
 	a.impact = {};
-	if ( collectTip || neck.seconds > 0.f ) {
+	a.carriedSeconds = carried;
+	if ( carried > 0.f ) {
+		a.impact.toPeak = crest.toPeak;
+		a.impact.incidence = crest.incidence;
+	}
+	if ( collectTip || neck.seconds > 0.f || carried > 0.f ) {
 		// Preserve the joined footprint at contact. A tiny deposit
 		// cannot restart the impact spread of a much larger cap.
 		const float rest = restingFoot( w > .5f ? b.signature : a.signature, coat ) * std::cbrt( combined );
@@ -652,11 +708,11 @@ inline void join( Bead& a, const Bead& b, const Design& design, const Coating& c
 		a.signature = b.signature;
 		a.source = b.source;
 	}
-	if ( a.signature && b.impact.toPeak > b.age ) {
+	if ( a.signature && b.peakTime() > b.age ) {
 		// Transfer only the excess spread of the incoming water.
 		const float r = b.impact.ratio;
 		a.impact.ratio = std::sqrt( 1.f + w * ( r * r - 1.f ) );
-		a.impact.toPeak = b.impact.toPeak - b.age;
+		a.impact.toPeak = b.peakTime() - b.age;
 	}
 	shape( a, design, coat );
 }
@@ -675,7 +731,8 @@ inline void receiveDrop( Film& film, Bead b, const Design& design, const Coating
 		const float speed = simd_length( b.velocity );
 		const float az = float( b.signature & 127u ) * .0490873852f;
 		V2 axis{ std::cos( az ), std::sin( az ) };
-		const V2 kick = speed > .001f ? b.velocity / speed : axis;
+		const V2 kick =
+			b.impact.toPeak > 0.f ? b.impact.incidence : ( speed > .001f ? b.velocity / speed : axis );
 		b.stretch = stretched( .46f * kick + .16f * axis );
 	}
 	film.sum.caughtMm3 += b.mm3;
@@ -914,6 +971,17 @@ inline float drying( const FilmStep& f ) {
 	return 2.e6f * diffusion * vapour * ( 1.f - f.humidity ) / density;
 }
 
+struct Grain {
+	V2 across;
+	float resistance;
+};
+inline Grain grainAt( const Bead& b ) {
+	const float lane = wetVariation( b.signature, 8u );
+	const float heading =
+		1.77f * ( lane - .5f ) + .31f * std::sin( .63f * b.position.y - .18f * b.position.x + 6.28f * lane );
+	const float q = wetVariation( b.signature, 9u );
+	return { { std::cos( heading ), -std::sin( heading ) }, 1.f + 5.5f * q * q };
+}
 inline void slide( Bead& b, const Design& surface, const Coating& coat, V2 gravity, float dt ) {
 	// F/w = F0/w + beta*mu*U. Solve the viscous part exponentially
 	// and apply the contact-line threshold in the impending direction.
@@ -936,13 +1004,10 @@ inline void slide( Bead& b, const Design& surface, const Coating& coat, V2 gravi
 	const float alongTime = ( dt - integrate ) / ( k * integrate );
 	V2 travel{};
 	if ( b.signature && surface.retention > 0.f ) {
-		const float lane = wetVariation( b.signature, 8u );
-		const float heading = 1.77f * ( lane - .5f ) +
-							  .31f * std::sin( .63f * b.position.y - .18f * b.position.x + 6.28f * lane );
-		const V2 across = { std::cos( heading ), -std::sin( heading ) };
+		const auto grain = grainAt( b );
+		const V2 across = grain.across;
 		const V2 axis = { -across.y, across.x };
-		const float q = wetVariation( b.signature, 9u );
-		const float crossK = k * ( 1.f + 5.5f * q * q );
+		const float crossK = k * grain.resistance;
 		const float crossTime = -std::expm1( -crossK * dt ) / crossK;
 		const V2 response = { integrate, crossTime };
 		const V2 motion = { simd_dot( v, axis ), simd_dot( v, across ) };
@@ -1089,7 +1154,7 @@ inline void recedingEdge( Film& f, Bead& b, const Design& a, const Coating& coat
 
 inline void drawOut( Film& f, Bead& b, V2 at, float dt, const Design& a, const Coating& coat ) {
 	auto& g = f.trail;
-	if ( b.signature == 0u || !( dt > 0.f ) || b.age < b.impact.toPeak )
+	if ( b.signature == 0u || !( dt > 0.f ) || b.age < b.peakTime() )
 		return;
 	const float length = simd_length( b.position - at );
 	if ( !( length > dt * .7f ) )
@@ -1223,9 +1288,17 @@ inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat, V2
 		const float draw = 5.9f * sweep * mobility * mobility * scale;
 		const V2 fall = load / std::max( 9.80665f, simd_length( load ) );
 		const V2 tangent = ( .31f + .55f * spur ) * course + .62f * b.impact.incidence + fall;
+		tip.position = b.position + arm + ( reach + .006f ) * course;
 		tip.runoutMm = course * radial;
 		tip.trickleMm = tangent * ( draw / std::max( .35f, simd_length( tangent ) ) );
-		tip.position = b.position + arm + ( reach + .006f ) * course;
+		// Detached films encounter the same local resistance as
+		// sliding caps. Apply it only to the slower wet advance,
+		// leaving the outward release and its radial budget intact.
+		if ( a.retention > 0.f ) {
+			const auto grain = grainAt( tip );
+			tip.trickleMm +=
+				grain.across * ( ( 1.f / grain.resistance - 1.f ) * simd_dot( grain.across, tip.trickleMm ) );
+		}
 		const V2 start = b.position + .82f * arm;
 		const float span = simd_length( start - tip.position );
 		const float follow = simd_length( tip.trickleMm );
@@ -1304,7 +1377,7 @@ inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, 
 		b.position += extension;
 		advanceLine( b, v + ( dt > 0.f ? 2.f / dt : 0.f ) * extension, gravity, a, coat, dt );
 		collectTrace( film, b );
-		if ( b.age >= b.impact.toPeak && b.age - dt < b.impact.toPeak && b.impact.toPeak > 0.f ) {
+		if ( b.age >= b.peakTime() && b.age - dt < b.peakTime() && b.peakTime() > 0.f ) {
 			recedingEdge( film, b, a, coat );
 			b.separating = b.signature && b.impact.weber > 0.f;
 		}
@@ -1547,7 +1620,7 @@ struct Packet {
 			if ( !( open > 0.f && b.age > 0.f ) )
 				continue;
 			const unsigned before = samples;
-			const float end = b.impact.toPeak + 12.f * recoilTime( b, a, coating );
+			const float end = b.peakTime() + 12.f * recoilTime( b, a, coating );
 			const bool forming = b.neck.seconds > 0.f && b.age < b.neck.seconds + open;
 			const bool runs =
 				forming || ( b.signature && ( simd_length( b.velocity ) * exposure +
@@ -1556,7 +1629,7 @@ struct Packet {
 				emit( b, open / exposure );
 			else {
 				const float lo = std::max( 0.f, b.age - open );
-				const float peak = std::clamp( b.impact.toPeak, lo, b.age );
+				const float peak = std::clamp( b.peakTime(), lo, b.age );
 				const auto sample = [&]( float time, float weight ) {
 					Bead p = b;
 					p.position += ( time - b.age ) * b.velocity + wetAdvance( b, time - b.age );
@@ -1675,7 +1748,9 @@ inline uint64_t stamp( const Film& f ) {
 		number( b.cosine );
 		number( b.impact.ratio );
 		number( b.impact.toPeak );
-		if ( b.impact.weber > 0.f ) {
+		if ( b.carriedSeconds > 0.f )
+			number( b.carriedSeconds );
+		if ( b.impact.weber > 0.f || b.carriedSeconds > 0.f ) {
 			number( b.impact.weber );
 			number( b.impact.incidence.x );
 			number( b.impact.incidence.y );

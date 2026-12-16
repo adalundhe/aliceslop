@@ -298,6 +298,52 @@ void spread( id<MTLDevice> gpu, id<MTLLibrary> lib, id<MTLCommandQueue> queue, i
 	g.used = 1;
 	g.marks[0] = { V2{ -1.2f, -1.6f }, V2{ 1.2f, 1.6f }, .28f, .041f, .06f, .01f };
 	auto full = run( pack() );
+
+	// A line running under a cap has no second water-air surface.
+	// Keep the visible arms outside it, also through a partial shutter.
+	f.count = 1;
+	auto& cap = f.beads[0];
+	cap.age = .5f;
+	cap.mm3 = 1.f;
+	cap.radiusMm = 1.f;
+	cap.cosine = .78f;
+	cap.signature = 0x2309u;
+	const auto both = pack();
+	require( both.samples == 2 && both.tiles.material[0] == cap.signature &&
+				 ( both.tiles.material[1] >> 31 ) == 1u,
+			 "Cap before film" );
+	auto united = run( both );
+	auto half = both;
+	half.tiles.absent[0] = 32768u;
+	auto exposed = run( half );
+	g.used = 0;
+	auto skin = run( pack() );
+	unsigned under = 0, outside = 0;
+	double doubled = 0., occupied = 0., partial = 0., open = 0.;
+	for ( size_t i = 0; i < full.size(); ++i ) {
+		if ( full[i].w < .07f )
+			continue;
+		const float distance = .04f * std::hypot( float( i % 256 ) - 127.5f, float( i / 256 ) - 127.5f );
+		auto error = []( V4 x ) { return double( simd_reduce_max( simd_abs( x ) ) ); };
+		if ( distance < .57f ) {
+			const auto once = skin[i];
+			const auto twice = once + full[i];
+			doubled = std::max( doubled, error( once - twice / std::max( 1.f, twice.w ) ) );
+			occupied = std::max( occupied, error( united[i] - once ) );
+			partial =
+				std::max( partial, error( exposed[i] - ( 32767.f * once + 32768.f * full[i] ) / 65535.f ) );
+			++under;
+		}
+		if ( distance > 1.5f ) {
+			open = std::max( open, error( united[i] - full[i] ) );
+			++outside;
+		}
+	}
+	std::printf( "Film crossing %u covered %u open. Old added %.7g, new %.7g, shutter %.7g outside %.7g.\n",
+				 under, outside, doubled, occupied, partial, open );
+	require( under && outside && doubled > .1 && occupied < .00001 && partial < .00001 && open < .00001,
+			 "Trace under a bead" );
+	f.count = 0;
 	g.used = 2;
 	g.marks[1] = g.marks[0];
 	g.marks[0].last = {};

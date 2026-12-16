@@ -244,7 +244,7 @@ inline Skin followRay(Skin wet,float2 p,float2 through,Runner form,float radius,
 }
 
 inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,float4 bead,float2 projection,
-    float4 scale,uint tag,texture2d<float> field,texture2d<float> dome){
+    float4 scale,uint tag,texture2d<float> field,texture2d<float> dome,thread float& wetted){
     const float2 axis=float2(f.x,f.y),ortho=float2(-f.y,f.x);
     const float2 local=float2(dot(axis,delta),dot(ortho,delta));
     float radius=bead.z;
@@ -271,6 +271,7 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
         const float2 p=local+scale.z*sqrt((float(k)+.5f)/float(samples))*float2(cos(angle),sin(angle));
         Skin wet=interfaceAt(p,form,radius,bead,tag,axis,strength,recoil,tilt);
         if(wet.contact>=1.f)continue;
+        wetted+=1.f/float(samples);
         const float d=wet.contact;
         wet=followRay(wet,p,through,form,radius,bead,tag,axis,strength,recoil,tilt);
         const float2 localN=wet.slope;
@@ -326,6 +327,7 @@ inline float4 gatherPupil(float2 uv,const device Index& index,const device float
     const float2 axial=sinView>1.e-7f?eye.xy/sinView:float2(1.f,0.f);
     const float2 lateral=float2(-axial.y,axial.x);
     float4 flux=0.f;
+    float covered=0.f;
     while(present){
         const uint g=ctz(present);
         present&=present-1u;
@@ -340,13 +342,21 @@ inline float4 gatherPupil(float2 uv,const device Index& index,const device float
             const unsigned outline=index.outline[id];
             const uint tag=index.material[id];
             if((tag&0x80000000u)!=0u){
-                flux+=rivulet(bead,tag,point,eye,projection,scale.z,scale.w,field,dome);
+                // Packet::project emits every cap before the trails.
+                // A trace underneath a bead shares its outer interface.
+                // It can redirect only the uncovered pupil and shutter.
+                if(covered>=1.f) return flux/max(1.f,flux.w);
+                flux+=(1.f-covered)*rivulet(bead,tag,point,eye,projection,scale.z,scale.w,field,dome);
                 continue;
             }
             if(tag!=0u){
                 const WetFoot f=unpackFoot(outline,bead.w);
                 float reach=bead.z*runnerBound(runner(f,tag),skinLimit(tag))+scale.z;
-                if(d2<reach*reach)flux+=fractionOfShutter*lamella(delta,point,uv,eye,f,bead,projection,scale,tag,field,dome);
+                if(d2<reach*reach){
+                    float wetted=0.f;
+                    flux+=fractionOfShutter*lamella(delta,point,uv,eye,f,bead,projection,scale,tag,field,dome,wetted);
+                    covered+=fractionOfShutter*wetted;
+                }
                 continue;
             }
             if(outline){

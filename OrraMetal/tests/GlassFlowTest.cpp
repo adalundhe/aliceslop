@@ -685,6 +685,84 @@ void connected() {
 	assert( closing < 2.e-5 && moment < 2.e-6 && wet < 2.e-6 && water < 2.e-7 && outside > 0 );
 }
 
+// A piece of the same rim can be caught while it still has a
+// moving edge. Check the contour itself on both sides of contact.
+// Remove the elapsed sheet time to reproduce the previous jump.
+void gathering() {
+	const auto& a = base.data;
+	const auto coat = Coating::from( a );
+	double error = 0., volume = 0., reset = 0., jump = 0.;
+	unsigned linked = 0, joins = 0, gaps = 0;
+	for ( unsigned k = 0; k < 32; ++k ) {
+		const float theta = 2.f * pi * k / 32;
+		V2 ray{ std::cos( theta ), std::sin( theta ) };
+		Bead head{}, tip{};
+		head.signature = 1u + ( 2369u * k + 17u ) % 32767u;
+		head.source = tip.source = 1;
+		head.mm3 = .37f + .08f * float( k % 7 );
+		head.stretch = V2{ -.45f, 1.35f };
+		head.impact = { 1.59f, .088f, 718.f, { -.28f, .66f } };
+		head.age = .093f + .011f * float( k % 9 );
+		tip.signature = 1u + ( 8137u * k + 108u ) % 32767u;
+		tip.mm3 = head.mm3 * ( .012f + .004f * float( k % 7 ) );
+		tip.satellite = true;
+		tip.impact.ratio = 1.f;
+		tip.age = head.age - .088f;
+		tip.stretch = .44f * ray;
+		shape( head, a, coat );
+		shape( tip, a, coat );
+		float lo = 0, hi = rangeMm( head ) + rangeMm( tip );
+		for ( unsigned it = 0; it < 18; ++it ) {
+			tip.position = .5f * ( lo + hi ) * ray;
+			if ( shareLine( head, tip ) )
+				lo = .5f * ( lo + hi );
+			else
+				hi = .5f * ( lo + hi );
+		}
+		tip.position = ray * ( lo - .006f );
+		assert( shareLine( head, tip ) );
+		for ( bool first : { true, false } ) {
+			Bead combined = first ? head : tip;
+			join( combined, first ? tip : head, a, coat );
+			assert( combined.age == 0.f && combined.peakTime() == 0.f && !combined.impact.weber );
+			Bead one, two;
+			assert( lobes( combined, one, two ) );
+			assert( impression( one ) == impression( head ) && impression( two ) == impression( tip ) );
+			Bead restart = one;
+			restart.carriedSeconds = restart.impact.toPeak = 0.f;
+			auto distance = []( const Bead& q, const Bead& r ) {
+				ContactLine x( q ), y( r );
+				double worst = 0.;
+				for ( unsigned j = 0; j < 144; ++j ) {
+					const float t = 2.f * pi * j / 144.f;
+					worst = std::max(
+						worst, double( simd_length( q.position + x.at( t ) - r.position - y.at( t ) ) ) );
+				}
+				return worst;
+			};
+			error = std::max( { error, distance( one, head ), distance( two, tip ) } );
+			reset = std::max( reset, distance( restart, head ) );
+			++joins;
+			for ( unsigned i = 1; i < 48; ++i ) {
+				combined.age = combined.neck.seconds * float( i ) / 48.f;
+				shape( combined, a, coat );
+				Bead old = one;
+				assert( lobes( combined, one, two ) );
+				volume = std::max( volume, std::abs( double( one.mm3 ) + two.mm3 - combined.mm3 ) );
+				jump = std::max( jump, distance( one, old ) );
+				if ( shareLine( one, two ) )
+					++linked;
+				else
+					++gaps;
+			}
+		}
+	}
+	std::printf( "Gathering %u joins, gap %u linked %u. Touch %.7g mm, deleted clock %.6g mm. Step %.7g mm "
+				 "volume error %.6g mm3.\n",
+				 joins, gaps, linked, error, reset, jump, volume );
+	assert( joins == 64 && error < 4.e-5 && reset > .4 && volume < 2.e-7 && !gaps );
+}
+
 // Integrate the shutter across two independent histories. Deleting
 // the outgoing paths must reproduce the missing part of the contact.
 void junction() {
@@ -1054,6 +1132,7 @@ int main() {
 	junction();
 	ribbon();
 	connected();
+	gathering();
 	breakup();
 	locations();
 	hood();
