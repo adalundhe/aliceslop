@@ -1,0 +1,2076 @@
+[
+ {
+  "key": "OakTannedSoleLeather",
+  "name": "Oak-tanned sole leather",
+  "source": "Oak-tanned sole leather",
+  "family": "bovine leather",
+  "structure": "compressed butt with crushed follicle pits",
+  "finish": "hammer set",
+  "composition": "oak bark tanned ox butt",
+  "profile": {
+   "technique": "sole",
+   "detail": "hide",
+   "section": "board",
+   "chartCm": [
+    4.8,
+    5.6,
+    0.035
+   ],
+   "formation": [
+    31,
+    34,
+    7
+   ],
+   "palette": [
+    "412519",
+    "78502d",
+    "a47845",
+    "c9a679"
+   ],
+   "roughRange": [
+    0.49,
+    0.82
+   ],
+   "coat": 0.05,
+   "sheen": 0.02,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.8,
+   "heightCm": 5.6,
+   "coat": 0.05000000074505806,
+   "sheen": 0.019999999552965164,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.03500000014901161,
+   "surface": "StockOakTannedSoleLeather",
+   "pigment": "StockOakTannedSoleLeatherPigment.outColor",
+   "parameters": "StockOakTannedSoleLeatherReading.output",
+   "shape": "StockOakTannedSoleLeatherBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "b41b3c1a-b080-5fc2-aee9-fdee3715af38",
+  "cm": [
+   4.8,
+   5.6,
+   0.03500000014901161
+  ],
+  "roughness": 0.643082857131958,
+  "opacity": 1.0,
+  "digest": "fed911434c0ee2c673fa43a2f380223eddb849924720bc95e584f16a99998270"
+ },
+ {
+  "key": "BridleLeather",
+  "name": "Bridle leather",
+  "source": "Bridle leather",
+  "family": "bovine leather",
+  "structure": "parallel crease lines on wax-filled grain",
+  "finish": "wax burnished",
+  "composition": "vegetable tanned hide, wax and tallow",
+  "profile": {
+   "technique": "bridle",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    3.1,
+    5.4,
+    0.044
+   ],
+   "formation": [
+    19,
+    33,
+    0
+   ],
+   "palette": [
+    "211218",
+    "44251f",
+    "753e29",
+    "a06842"
+   ],
+   "roughRange": [
+    0.22,
+    0.55
+   ],
+   "coat": 0.41,
+   "sheen": 0.03,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.1,
+   "heightCm": 5.4,
+   "coat": 0.4099999964237213,
+   "sheen": 0.029999999329447746,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.04399999976158142,
+   "surface": "StockBridleLeather",
+   "pigment": "StockBridleLeatherPigment.outColor",
+   "parameters": "StockBridleLeatherReading.output",
+   "shape": "StockBridleLeatherBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "48c7c876-688f-5d40-a080-cf6360a32922",
+  "cm": [
+   3.1,
+   5.4,
+   0.04399999976158142
+  ],
+  "roughness": 0.3811858296394348,
+  "opacity": 1.0,
+  "digest": "a68ccd3902fae9d6486fc61baaba6508443cb5167fe829e6c2eb0f90b25d878c"
+ },
+ {
+  "key": "RussetHarnessLeather",
+  "name": "Russet harness leather",
+  "source": "Russet harness leather",
+  "family": "bovine leather",
+  "structure": "deep running fibre with parallel draw creases",
+  "finish": "oiled full grain",
+  "composition": "stuffed steer hide, tallow",
+  "profile": {
+   "technique": "harness",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    6.0,
+    7.0,
+    0.063
+   ],
+   "formation": [
+    27,
+    36,
+    8
+   ],
+   "palette": [
+    "341d10",
+    "754325",
+    "b3733f",
+    "cf985e"
+   ],
+   "roughRange": [
+    0.32,
+    0.67
+   ],
+   "coat": 0.19,
+   "sheen": 0.05,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 6.0,
+   "heightCm": 7.0,
+   "coat": 0.1899999976158142,
+   "sheen": 0.05000000074505806,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.06300000101327896,
+   "surface": "StockRussetHarnessLeather",
+   "pigment": "StockRussetHarnessLeatherPigment.outColor",
+   "parameters": "StockRussetHarnessLeatherReading.output",
+   "shape": "StockRussetHarnessLeatherBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "ac7de435-30de-5081-af99-b353ef177830",
+  "cm": [
+   6.0,
+   7.0,
+   0.06300000101327896
+  ],
+  "roughness": 0.5606087446212769,
+  "opacity": 1.0,
+  "digest": "243e2c3df2d745e522335714791770b81b4bae8c994a458e3d6aafbfebe2c771"
+ },
+ {
+  "key": "Calfskin",
+  "name": "Calfskin",
+  "source": "Calfskin",
+  "family": "bovine leather",
+  "structure": "tight single fine follicles clustered in shallow valleys",
+  "finish": "glass slicked",
+  "composition": "vegetable tanned calf",
+  "profile": {
+   "technique": "calf",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    1.9,
+    2.2,
+    0.017
+   ],
+   "formation": [
+    28,
+    33,
+    16
+   ],
+   "palette": [
+    "271812",
+    "57342a",
+    "754f37",
+    "9c7857"
+   ],
+   "roughRange": [
+    0.27,
+    0.56
+   ],
+   "coat": 0.22,
+   "sheen": 0.04,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 1.9,
+   "heightCm": 2.2,
+   "coat": 0.2199999988079071,
+   "sheen": 0.03999999910593033,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.017000000923871994,
+   "surface": "StockCalfskin",
+   "pigment": "StockCalfskinPigment.outColor",
+   "parameters": "StockCalfskinReading.output",
+   "shape": "StockCalfskinBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "8439034b-2757-509f-8db9-ce91e110e37f",
+  "cm": [
+   1.9,
+   2.2,
+   0.017000000923871994
+  ],
+  "roughness": 0.4169737696647644,
+  "opacity": 1.0,
+  "digest": "f4e0b8ab70ad21d37eac68fff51a825d46f20d075519b79d1e409f522ba5a4aa"
+ },
+ {
+  "key": "KipLeather",
+  "name": "Kip leather",
+  "source": "Kip leather",
+  "family": "bovine leather",
+  "structure": "middle weight grain crossed by short wrinkles",
+  "finish": "curried",
+  "composition": "vegetable tanned young cattle hide",
+  "profile": {
+   "technique": "kip",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    3.1,
+    3.5,
+    0.036
+   ],
+   "formation": [
+    24,
+    31,
+    -21
+   ],
+   "palette": [
+    "23191a",
+    "50332b",
+    "80503a",
+    "987356"
+   ],
+   "roughRange": [
+    0.38,
+    0.71
+   ],
+   "coat": 0.12,
+   "sheen": 0.03,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.1,
+   "heightCm": 3.5,
+   "coat": 0.11999999731779099,
+   "sheen": 0.029999999329447746,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.035999998450279236,
+   "surface": "StockKipLeather",
+   "pigment": "StockKipLeatherPigment.outColor",
+   "parameters": "StockKipLeatherReading.output",
+   "shape": "StockKipLeatherBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+  "cm": [
+   3.1,
+   3.5,
+   0.035999998450279236
+  ],
+  "roughness": 0.6076605916023254,
+  "opacity": 1.0,
+  "digest": "d61aaa5d3da83c19b60c4b550b9d94ca92593b42550dfbab39a6e72c6077b49c"
+ },
+ {
+  "key": "KidGloveLeather",
+  "name": "Kid glove leather",
+  "source": "Kid glove leather",
+  "family": "glove leather",
+  "structure": "tiny curved grain tight in the fingers",
+  "finish": "soft buff",
+  "composition": "alum dressed kid, oil and flour",
+  "profile": {
+   "technique": "kid",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    1.6,
+    1.9,
+    0.014
+   ],
+   "formation": [
+    25,
+    31,
+    24
+   ],
+   "palette": [
+    "554031",
+    "956e4d",
+    "c19773",
+    "e3c69e"
+   ],
+   "roughRange": [
+    0.44,
+    0.74
+   ],
+   "coat": 0.04,
+   "sheen": 0.16,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 1.6,
+   "heightCm": 1.9,
+   "coat": 0.03999999910593033,
+   "sheen": 0.1599999964237213,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.014000000432133675,
+   "surface": "StockKidGloveLeather",
+   "pigment": "StockKidGloveLeatherPigment.outColor",
+   "parameters": "StockKidGloveLeatherReading.output",
+   "shape": "StockKidGloveLeatherBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "05899ac5-8efb-591e-a9a0-ab591265dd78",
+  "cm": [
+   1.6,
+   1.9,
+   0.014000000432133675
+  ],
+  "roughness": 0.5925011038780212,
+  "opacity": 1.0,
+  "digest": "6b5b6a2f5a9b96059f5337c09feea76268d7703ac9090313fdaf29e41b33082f"
+ },
+ {
+  "key": "PatentLeather",
+  "name": "Patent leather",
+  "source": "Patent leather",
+  "family": "finished leather",
+  "structure": "levelled coats over a fine closed grain",
+  "finish": "high gloss lacquer",
+  "composition": "calf with pigmented oil varnish",
+  "profile": {
+   "technique": "patent",
+   "detail": "resin",
+   "section": "skin",
+   "chartCm": [
+    3.8,
+    4.3,
+    0.011
+   ],
+   "formation": [
+    34,
+    23,
+    4
+   ],
+   "palette": [
+    "0e0d0f",
+    "1c191c",
+    "312729",
+    "523c32"
+   ],
+   "roughRange": [
+    0.065,
+    0.235
+   ],
+   "coat": 0.87,
+   "sheen": 0.0,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.8,
+   "heightCm": 4.3,
+   "coat": 0.8700000047683716,
+   "sheen": 0.0,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.010999999940395355,
+   "surface": "StockPatentLeather",
+   "pigment": "StockPatentLeatherPigment.outColor",
+   "parameters": "StockPatentLeatherReading.output",
+   "shape": "StockPatentLeatherBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "efccbf16-e4ab-50a5-b187-3d3a199a6901",
+  "cm": [
+   3.8,
+   4.3,
+   0.010999999940395355
+  ],
+  "roughness": 0.15715432167053223,
+  "opacity": 1.0,
+  "digest": "75d9405508290e1aa7e59363efea80ded514e8636cbc871a60e20785292c1041"
+ },
+ {
+  "key": "Chamois",
+  "name": "Chamois",
+  "source": "Chamois",
+  "family": "buff leather",
+  "structure": "buffed irregular flesh fibre islands",
+  "finish": "washed and staked",
+  "composition": "oil dressed sheep split",
+  "profile": {
+   "technique": "chamois",
+   "detail": "nap",
+   "section": "skin",
+   "chartCm": [
+    4.5,
+    3.7,
+    0.074
+   ],
+   "formation": [
+    12,
+    16,
+    34
+   ],
+   "palette": [
+    "754729",
+    "a8794a",
+    "d4aa72",
+    "e8d2a0"
+   ],
+   "roughRange": [
+    0.67,
+    0.94
+   ],
+   "coat": 0.0,
+   "sheen": 0.72,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.5,
+   "heightCm": 3.7,
+   "coat": 0.0,
+   "sheen": 0.7200000286102295,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.07400000095367432,
+   "surface": "StockChamois",
+   "pigment": "StockChamoisPigment.outColor",
+   "parameters": "StockChamoisReading.output",
+   "shape": "StockChamoisBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "d3c7ed38-de4c-5bf6-902e-cb78d9d65840",
+  "cm": [
+   4.5,
+   3.7,
+   0.07400000095367432
+  ],
+  "roughness": 0.8271749019622803,
+  "opacity": 1.0,
+  "digest": "9a0dda51e8316b5429af0a8ad7e22bfb4dc859a804d1239044f395bdcaebc31a"
+ },
+ {
+  "key": "Morocco",
+  "name": "Morocco",
+  "source": "Morocco",
+  "family": "binding leather",
+  "structure": "bold grain raised by cross boarding while damp",
+  "finish": "boarded and polished",
+  "composition": "sumac tanned goatskin",
+  "profile": {
+   "technique": "morocco",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    2.7,
+    3.1,
+    0.058
+   ],
+   "formation": [
+    19,
+    24,
+    -17
+   ],
+   "palette": [
+    "310e18",
+    "631828",
+    "99323b",
+    "c6674b"
+   ],
+   "roughRange": [
+    0.26,
+    0.61
+   ],
+   "coat": 0.29,
+   "sheen": 0.025,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 2.7,
+   "heightCm": 3.1,
+   "coat": 0.28999999165534973,
+   "sheen": 0.02500000037252903,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.057999998331069946,
+   "surface": "StockMorocco",
+   "pigment": "StockMoroccoPigment.outColor",
+   "parameters": "StockMoroccoReading.output",
+   "shape": "StockMoroccoBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+  "cm": [
+   2.7,
+   3.1,
+   0.057999998331069946
+  ],
+  "roughness": 0.4670088589191437,
+  "opacity": 1.0,
+  "digest": "a50fdca9ba433fdf31f0e139ac0be0820079a2511dd1061f2cb22e47c15af7e2"
+ },
+ {
+  "key": "RussiaLeather",
+  "name": "Russia leather",
+  "source": "Russia leather",
+  "family": "binding leather",
+  "structure": "shallow diced grain pressed over curried hide",
+  "finish": "cross ruled",
+  "composition": "vegetable tanned cattle hide, birch oil",
+  "profile": {
+   "technique": "russia",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    4.3,
+    4.3,
+    0.064
+   ],
+   "formation": [
+    14,
+    14,
+    0
+   ],
+   "palette": [
+    "321617",
+    "652822",
+    "913d2a",
+    "b26043"
+   ],
+   "roughRange": [
+    0.28,
+    0.61
+   ],
+   "coat": 0.24,
+   "sheen": 0.04,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.3,
+   "heightCm": 4.3,
+   "coat": 0.23999999463558197,
+   "sheen": 0.03999999910593033,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.06400000303983688,
+   "surface": "StockRussiaLeather",
+   "pigment": "StockRussiaLeatherPigment.outColor",
+   "parameters": "StockRussiaLeatherReading.output",
+   "shape": "StockRussiaLeatherBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "329c8705-a35d-550a-adf4-78337c7d9323",
+  "cm": [
+   4.3,
+   4.3,
+   0.06400000303983688
+  ],
+  "roughness": 0.43292152881622314,
+  "opacity": 1.0,
+  "digest": "36e3aa15f7582908bd5c3f998f06bd6828e273e3ad33688818773a5f24f77a0f"
+ },
+ {
+  "key": "Sheepskin",
+  "name": "Sheepskin",
+  "source": "Sheepskin",
+  "family": "ovine leather",
+  "structure": "loose clusters with broadly spaced furrows",
+  "finish": "soft dressed",
+  "composition": "tanned sheep grain",
+  "profile": {
+   "technique": "sheep",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    2.9,
+    3.7,
+    0.052
+   ],
+   "formation": [
+    20,
+    32,
+    12
+   ],
+   "palette": [
+    "523522",
+    "8d613a",
+    "b69163",
+    "d5b990"
+   ],
+   "roughRange": [
+    0.47,
+    0.76
+   ],
+   "coat": 0.04,
+   "sheen": 0.12,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 2.9,
+   "heightCm": 3.7,
+   "coat": 0.03999999910593033,
+   "sheen": 0.11999999731779099,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.052000001072883606,
+   "surface": "StockSheepskin",
+   "pigment": "StockSheepskinPigment.outColor",
+   "parameters": "StockSheepskinReading.output",
+   "shape": "StockSheepskinBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "b3eb93e9-ec72-51d1-b290-93417c763eec",
+  "cm": [
+   2.9,
+   3.7,
+   0.052000001072883606
+  ],
+  "roughness": 0.6040931940078735,
+  "opacity": 1.0,
+  "digest": "296312fb63f196edf4ad3e09f95212ae2670385b3b805e2714742a7e892d9f4e"
+ },
+ {
+  "key": "RoanLeather",
+  "name": "Roan leather",
+  "source": "Roan leather",
+  "family": "binding leather",
+  "structure": "fine imitation goat grain over ovine pores",
+  "finish": "embossed split grain",
+  "composition": "dyed sheepskin",
+  "profile": {
+   "technique": "roan",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    3.7,
+    3.7,
+    0.041
+   ],
+   "formation": [
+    26,
+    29,
+    -8
+   ],
+   "palette": [
+    "201921",
+    "462e39",
+    "744955",
+    "a46a6c"
+   ],
+   "roughRange": [
+    0.34,
+    0.68
+   ],
+   "coat": 0.12,
+   "sheen": 0.07,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.7,
+   "heightCm": 3.7,
+   "coat": 0.11999999731779099,
+   "sheen": 0.07000000029802322,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.04100000113248825,
+   "surface": "StockRoanLeather",
+   "pigment": "StockRoanLeatherPigment.outColor",
+   "parameters": "StockRoanLeatherReading.output",
+   "shape": "StockRoanLeatherBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "93dbf416-9778-59f7-90af-7c03a5841c67",
+  "cm": [
+   3.7,
+   3.7,
+   0.04100000113248825
+  ],
+  "roughness": 0.5945711731910706,
+  "opacity": 1.0,
+  "digest": "45c7fe4a8dd3cbb4ab54e96d5640d8d4bb6af40f1d931c2f92141b880b95c9c0"
+ },
+ {
+  "key": "Shagreen",
+  "name": "Shagreen",
+  "source": "Shagreen",
+  "family": "grained skin",
+  "structure": "light beads over dyed interstices",
+  "finish": "seed pressed, shaved and wetted",
+  "composition": "untanned skin impressed with small seeds",
+  "profile": {
+   "technique": "shagreen",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    3.1,
+    2.8,
+    0.086
+   ],
+   "formation": [
+    23,
+    19,
+    11
+   ],
+   "palette": [
+    "101d1d",
+    "2e4642",
+    "68836c",
+    "b7bd91"
+   ],
+   "roughRange": [
+    0.29,
+    0.64
+   ],
+   "coat": 0.18,
+   "sheen": 0.01,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.1,
+   "heightCm": 2.8,
+   "coat": 0.18000000715255737,
+   "sheen": 0.009999999776482582,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.0860000029206276,
+   "surface": "StockShagreen",
+   "pigment": "StockShagreenPigment.outColor",
+   "parameters": "StockShagreenReading.output",
+   "shape": "StockShagreenBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "df60a9df-ef07-57a6-905d-4b1be9a66de5",
+  "cm": [
+   3.1,
+   2.8,
+   0.0860000029206276
+  ],
+  "roughness": 0.551459789276123,
+  "opacity": 1.0,
+  "digest": "fa4f25623bdb695a0162b8dfdbd41661329ea7c4c896fbfa58a1830b14810b22"
+ },
+ {
+  "key": "TawedSkin",
+  "name": "Tawed skin",
+  "source": "Tawed skin",
+  "family": "tawed leather",
+  "structure": "open rounded grain with pale raised shoulders",
+  "finish": "whitened and staked",
+  "composition": "goat skin, alum and salt",
+  "profile": {
+   "technique": "tawed",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    2.2,
+    2.6,
+    0.024
+   ],
+   "formation": [
+    16,
+    25,
+    27
+   ],
+   "palette": [
+    "8b6c49",
+    "b29a73",
+    "d0bc95",
+    "edd8b3"
+   ],
+   "roughRange": [
+    0.53,
+    0.79
+   ],
+   "coat": 0.01,
+   "sheen": 0.12,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 2.2,
+   "heightCm": 2.6,
+   "coat": 0.009999999776482582,
+   "sheen": 0.11999999731779099,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.024000000208616257,
+   "surface": "StockTawedSkin",
+   "pigment": "StockTawedSkinPigment.outColor",
+   "parameters": "StockTawedSkinReading.output",
+   "shape": "StockTawedSkinBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "c674ff30-9cc1-5c27-8b85-c6b43b90ca79",
+  "cm": [
+   2.2,
+   2.6,
+   0.024000000208616257
+  ],
+  "roughness": 0.6518230438232422,
+  "opacity": 1.0,
+  "digest": "abd77c4c56c689736c1a0bf339278b44c78a5bde20bde0e1f78d04092cdf4053"
+ },
+ {
+  "key": "Goatskin",
+  "name": "Goatskin",
+  "source": "Goatskin",
+  "family": "caprine leather",
+  "structure": "paired coarse and fine follicles along crescent ridges",
+  "finish": "hand glazed",
+  "composition": "vegetable tanned goat",
+  "profile": {
+   "technique": "goat",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    2.4,
+    2.8,
+    0.042
+   ],
+   "formation": [
+    15,
+    24,
+    31
+   ],
+   "palette": [
+    "231b17",
+    "493325",
+    "775135",
+    "a48057"
+   ],
+   "roughRange": [
+    0.3,
+    0.69
+   ],
+   "coat": 0.16,
+   "sheen": 0.05,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 2.4,
+   "heightCm": 2.8,
+   "coat": 0.1599999964237213,
+   "sheen": 0.05000000074505806,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.041999999433755875,
+   "surface": "StockGoatskin",
+   "pigment": "StockGoatskinPigment.outColor",
+   "parameters": "StockGoatskinReading.output",
+   "shape": "StockGoatskinBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+  "cm": [
+   2.4,
+   2.8,
+   0.041999999433755875
+  ],
+  "roughness": 0.49865400791168213,
+  "opacity": 1.0,
+  "digest": "e4a591a041b9de986c868d6b300b405e0e408927f0198827a06a082fc01ab39f"
+ },
+ {
+  "key": "SplitSuede",
+  "name": "Split suede",
+  "source": "Split suede",
+  "family": "buff leather",
+  "structure": "abrasive nap with alternating comb lanes",
+  "finish": "sanded flesh side",
+  "composition": "cattle flesh split",
+  "profile": {
+   "technique": "suede",
+   "detail": "nap",
+   "section": "skin",
+   "chartCm": [
+    4.3,
+    4.2,
+    0.076
+   ],
+   "formation": [
+    16,
+    6,
+    -14
+   ],
+   "palette": [
+    "3c291f",
+    "725139",
+    "9f7556",
+    "c09a76"
+   ],
+   "roughRange": [
+    0.69,
+    0.98
+   ],
+   "coat": 0.0,
+   "sheen": 0.84,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.3,
+   "heightCm": 4.2,
+   "coat": 0.0,
+   "sheen": 0.8399999737739563,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.07599999755620956,
+   "surface": "StockSplitSuede",
+   "pigment": "StockSplitSuedePigment.outColor",
+   "parameters": "StockSplitSuedeReading.output",
+   "shape": "StockSplitSuedeBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "bc3ddc45-fabf-5020-97c1-13de482889e1",
+  "cm": [
+   4.3,
+   4.2,
+   0.07599999755620956
+  ],
+  "roughness": 0.8703582882881165,
+  "opacity": 1.0,
+  "digest": "c91a8298ea5e0985629a40aa5bc53120fedbafbf8bb6565b696e57fb68af4b9a"
+ },
+ {
+  "key": "Rawhide",
+  "name": "Rawhide",
+  "source": "Rawhide",
+  "family": "untanned skin",
+  "structure": "stretched fibres in translucent sheet",
+  "finish": "dry tension",
+  "composition": "scraped cattle skin",
+  "profile": {
+   "technique": "raw",
+   "detail": "vellum",
+   "section": "skin",
+   "chartCm": [
+    7.6,
+    6.0,
+    0.079
+   ],
+   "formation": [
+    9,
+    17,
+    -7
+   ],
+   "palette": [
+    "664326",
+    "a3794a",
+    "c99e68",
+    "e6c697"
+   ],
+   "roughRange": [
+    0.35,
+    0.68
+   ],
+   "coat": 0.09,
+   "sheen": 0.04,
+   "coverage": 0.93,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 7.6,
+   "heightCm": 6.0,
+   "coat": 0.09000000357627869,
+   "sheen": 0.03999999910593033,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.07900000363588333,
+   "surface": "StockRawhide",
+   "pigment": "StockRawhidePigment.outColor",
+   "parameters": "StockRawhideReading.output",
+   "shape": "StockRawhideBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "18e951b5-0bcc-5a82-8228-830edc285a6b",
+  "cm": [
+   7.6,
+   6.0,
+   0.07900000363588333
+  ],
+  "roughness": 0.5249162912368774,
+  "opacity": 0.8671424388885498,
+  "digest": "770100c5c0e16fd3f16bb93c325e08fc505d54aa929aa7440c4505e15b9bcbba"
+ },
+ {
+  "key": "Parchment",
+  "name": "Parchment",
+  "source": "Parchment",
+  "family": "writing skin",
+  "structure": "scraped diagonal blade passes over fibre bundles",
+  "finish": "scraped, dried under tension",
+  "composition": "limed sheep skin",
+  "profile": {
+   "technique": "parchment",
+   "detail": "vellum",
+   "section": "sheet",
+   "chartCm": [
+    6.2,
+    7.1,
+    0.021
+   ],
+   "formation": [
+    13,
+    21,
+    24
+   ],
+   "palette": [
+    "95744d",
+    "b49c70",
+    "d9c39c",
+    "edddbe"
+   ],
+   "roughRange": [
+    0.54,
+    0.85
+   ],
+   "coat": 0.0,
+   "sheen": 0.12,
+   "coverage": 0.94,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 6.2,
+   "heightCm": 7.1,
+   "coat": 0.0,
+   "sheen": 0.11999999731779099,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.020999999716877937,
+   "surface": "StockParchment",
+   "pigment": "StockParchmentPigment.outColor",
+   "parameters": "StockParchmentReading.output",
+   "shape": "StockParchmentBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "457af160-9faf-5870-90fc-9ce351af8048",
+  "cm": [
+   6.2,
+   7.1,
+   0.020999999716877937
+  ],
+  "roughness": 0.7252202033996582,
+  "opacity": 0.8775686621665955,
+  "digest": "b8fcdf84ca76d9ad4a93a1f647b782a5b28a57e1cd079ef888006720a77f440b"
+ },
+ {
+  "key": "Vellum",
+  "name": "Vellum",
+  "source": "Vellum",
+  "family": "writing skin",
+  "structure": "close dark hair-side pores within translucent grain",
+  "finish": "pumiced",
+  "composition": "limed calf skin",
+  "profile": {
+   "technique": "vellum",
+   "detail": "vellum",
+   "section": "sheet",
+   "chartCm": [
+    4.8,
+    5.6,
+    0.011
+   ],
+   "formation": [
+    33,
+    38,
+    -14
+   ],
+   "palette": [
+    "8e795b",
+    "bfa57e",
+    "dcc8a7",
+    "f0e0c9"
+   ],
+   "roughRange": [
+    0.41,
+    0.68
+   ],
+   "coat": 0.06,
+   "sheen": 0.08,
+   "coverage": 0.87,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.8,
+   "heightCm": 5.6,
+   "coat": 0.05999999865889549,
+   "sheen": 0.07999999821186066,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.010999999940395355,
+   "surface": "StockVellum",
+   "pigment": "StockVellumPigment.outColor",
+   "parameters": "StockVellumReading.output",
+   "shape": "StockVellumBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "92d760b0-4d46-5b83-b47e-36a5cfb82c48",
+  "cm": [
+   4.8,
+   5.6,
+   0.010999999940395355
+  ],
+  "roughness": 0.5871748924255371,
+  "opacity": 0.8235384225845337,
+  "digest": "798432b0c4f639856bfbfaff542b61f9b96433a7cde2f35692ad5dfb4f41b0a9"
+ },
+ {
+  "key": "LeatherBelting",
+  "name": "Leather belting",
+  "source": "Leather belting",
+  "family": "drive belt",
+  "structure": "compressed strip with scarf and paired lace impressions",
+  "finish": "skived and joined",
+  "composition": "vegetable tanned ox strips, flax lacing",
+  "profile": {
+   "technique": "belt",
+   "detail": "hide",
+   "section": "board",
+   "chartCm": [
+    9.1,
+    11.4,
+    0.14
+   ],
+   "formation": [
+    8,
+    11,
+    0
+   ],
+   "palette": [
+    "241714",
+    "543120",
+    "895033",
+    "b78754"
+   ],
+   "roughRange": [
+    0.34,
+    0.68
+   ],
+   "coat": 0.14,
+   "sheen": 0.05,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 9.1,
+   "heightCm": 11.4,
+   "coat": 0.14000000059604645,
+   "sheen": 0.05000000074505806,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.14000000059604645,
+   "surface": "StockLeatherBelting",
+   "pigment": "StockLeatherBeltingPigment.outColor",
+   "parameters": "StockLeatherBeltingReading.output",
+   "shape": "StockLeatherBeltingBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "b5cc471d-60de-508a-b39e-7afe2be3f30a",
+  "cm": [
+   9.1,
+   11.4,
+   0.14000000059604645
+  ],
+  "roughness": 0.5126340389251709,
+  "opacity": 1.0,
+  "digest": "1d70e33b42e18a1f1a2e5d2a35e78a4c22c22243e4a3a1366afd4cd50cc2e26a"
+ },
+ {
+  "key": "SealHide",
+  "name": "Seal hide",
+  "source": "Seal hide",
+  "family": "short pelt",
+  "structure": "flattened short directional guard hair with dark tips",
+  "finish": "aligned nap",
+  "composition": "short dense sleek pelt",
+  "profile": {
+   "technique": "seal",
+   "detail": "hair",
+   "section": "pelage",
+   "chartCm": [
+    3.2,
+    4.2,
+    0.094
+   ],
+   "formation": [
+    45,
+    13,
+    -12
+   ],
+   "palette": [
+    "17151a",
+    "302526",
+    "5a4433",
+    "88684a"
+   ],
+   "roughRange": [
+    0.24,
+    0.52
+   ],
+   "coat": 0.12,
+   "sheen": 0.5,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.2,
+   "heightCm": 4.2,
+   "coat": 0.11999999731779099,
+   "sheen": 0.5,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.09399999678134918,
+   "surface": "StockSealHide",
+   "pigment": "StockSealHidePigment.outColor",
+   "parameters": "StockSealHideReading.output",
+   "shape": "StockSealHideBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "ecef27d7-5635-52bc-a2c2-0d06bbf4fe39",
+  "cm": [
+   3.2,
+   4.2,
+   0.09399999678134918
+  ],
+  "roughness": 0.41374075412750244,
+  "opacity": 1.0,
+  "digest": "6ef5eeb1c9d5606d5ee8a28e082dd301ab4ce17c3959ef1268f73bdf42100005"
+ },
+ {
+  "key": "RabbitFur",
+  "name": "Rabbit fur",
+  "source": "Rabbit fur",
+  "family": "soft pelt",
+  "structure": "mottled tufts with pale underfur and tipped hairs",
+  "finish": "soft brushed",
+  "composition": "fine wool and longer guard hairs",
+  "profile": {
+   "technique": "rabbit",
+   "detail": "hair",
+   "section": "pelage",
+   "chartCm": [
+    6.0,
+    7.0,
+    0.37
+   ],
+   "formation": [
+    34,
+    8,
+    13
+   ],
+   "palette": [
+    "2c2527",
+    "63524b",
+    "a6907e",
+    "d7c9b3"
+   ],
+   "roughRange": [
+    0.49,
+    0.89
+   ],
+   "coat": 0.0,
+   "sheen": 0.88,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 6.0,
+   "heightCm": 7.0,
+   "coat": 0.0,
+   "sheen": 0.8799999952316284,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.3700000047683716,
+   "surface": "StockRabbitFur",
+   "pigment": "StockRabbitFurPigment.outColor",
+   "parameters": "StockRabbitFurReading.output",
+   "shape": "StockRabbitFurBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "c4f3ac20-10e6-577f-82f0-89c973c6486f",
+  "cm": [
+   6.0,
+   7.0,
+   0.3700000047683716
+  ],
+  "roughness": 0.7630985975265503,
+  "opacity": 1.0,
+  "digest": "4e9c7da704d3a66c228beded5f6f003c4ae1af6aab02df7473f6845b1a3ac7bc"
+ },
+ {
+  "key": "BeaverFur",
+  "name": "Beaver fur",
+  "source": "Beaver fur",
+  "family": "double pelt",
+  "structure": "long glossy arcs above short wool",
+  "finish": "combed",
+  "composition": "dense underfur and flat long guard hairs",
+  "profile": {
+   "technique": "beaver",
+   "detail": "hair",
+   "section": "pelage",
+   "chartCm": [
+    8.5,
+    8.0,
+    0.34
+   ],
+   "formation": [
+    31,
+    7,
+    -6
+   ],
+   "palette": [
+    "1b1616",
+    "3b2822",
+    "6d4632",
+    "9c714d"
+   ],
+   "roughRange": [
+    0.26,
+    0.67
+   ],
+   "coat": 0.09,
+   "sheen": 0.73,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 8.5,
+   "heightCm": 8.0,
+   "coat": 0.09000000357627869,
+   "sheen": 0.7300000190734863,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.3400000035762787,
+   "surface": "StockBeaverFur",
+   "pigment": "StockBeaverFurPigment.outColor",
+   "parameters": "StockBeaverFurReading.output",
+   "shape": "StockBeaverFurBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "d92acc99-a2ff-5701-8c1c-41c731dd558a",
+  "cm": [
+   8.5,
+   8.0,
+   0.3400000035762787
+  ],
+  "roughness": 0.5242917537689209,
+  "opacity": 1.0,
+  "digest": "724b3e9b24f53538c149271ebc3fb1b34d4fc259e460b4767811e4dcd939235b"
+ },
+ {
+  "key": "LambswoolFleece",
+  "name": "Lambswool fleece",
+  "source": "Lambswool fleece",
+  "family": "fleece",
+  "structure": "interlocked locks in scaly curls",
+  "finish": "open carded",
+  "composition": "curled lamb wool",
+  "profile": {
+   "technique": "lamb",
+   "detail": "tufts",
+   "section": "pelage",
+   "chartCm": [
+    7.2,
+    6.5,
+    0.65
+   ],
+   "formation": [
+    6,
+    7,
+    17
+   ],
+   "palette": [
+    "5a4435",
+    "9b7f5a",
+    "c9ac81",
+    "e9d7af"
+   ],
+   "roughRange": [
+    0.64,
+    0.97
+   ],
+   "coat": 0.0,
+   "sheen": 0.93,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 7.2,
+   "heightCm": 6.5,
+   "coat": 0.0,
+   "sheen": 0.9300000071525574,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.6499999761581421,
+   "surface": "StockLambswoolFleece",
+   "pigment": "StockLambswoolFleecePigment.outColor",
+   "parameters": "StockLambswoolFleeceReading.output",
+   "shape": "StockLambswoolFleeceBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "9ab718b2-989c-5ac2-aabf-3ed632441c81",
+  "cm": [
+   7.2,
+   6.5,
+   0.6499999761581421
+  ],
+  "roughness": 0.8716186881065369,
+  "opacity": 1.0,
+  "digest": "f583e79c498740bc2275fa8a95b8e13d8b0d0a25560f227ac0f8cc07c4b384a7"
+ },
+ {
+  "key": "Horsehair",
+  "name": "Horsehair",
+  "source": "Horsehair",
+  "family": "long hair",
+  "structure": "parallel lustrous stiff shafts with small cross bundles",
+  "finish": "raked straight",
+  "composition": "horse tail hair",
+  "profile": {
+   "technique": "horse",
+   "detail": "hair",
+   "section": "pelage",
+   "chartCm": [
+    4.6,
+    11.0,
+    0.105
+   ],
+   "formation": [
+    41,
+    4,
+    2
+   ],
+   "palette": [
+    "191820",
+    "2d2324",
+    "574033",
+    "956f50"
+   ],
+   "roughRange": [
+    0.21,
+    0.57
+   ],
+   "coat": 0.08,
+   "sheen": 0.65,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.6,
+   "heightCm": 11.0,
+   "coat": 0.07999999821186066,
+   "sheen": 0.6499999761581421,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.10499999672174454,
+   "surface": "StockHorsehair",
+   "pigment": "StockHorsehairPigment.outColor",
+   "parameters": "StockHorsehairReading.output",
+   "shape": "StockHorsehairBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "b4d332a9-d87a-51a7-8b4d-143715126fbb",
+  "cm": [
+   4.6,
+   11.0,
+   0.10499999672174454
+  ],
+  "roughness": 0.40105825662612915,
+  "opacity": 1.0,
+  "digest": "e3504598aa283bbdb26aa66ae53a583775d4154b26fe547892cd1d21c9a17eeb"
+ },
+ {
+  "key": "Bristle",
+  "name": "Bristle",
+  "source": "Bristle",
+  "family": "brush stock",
+  "structure": "bundled groups of thick hair with split ends",
+  "finish": "end dressed",
+  "composition": "hog bristles",
+  "profile": {
+   "technique": "bristle",
+   "detail": "hair",
+   "section": "pelage",
+   "chartCm": [
+    3.9,
+    5.5,
+    0.175
+   ],
+   "formation": [
+    22,
+    8,
+    -4
+   ],
+   "palette": [
+    "59412d",
+    "967047",
+    "c19c68",
+    "dbc198"
+   ],
+   "roughRange": [
+    0.42,
+    0.76
+   ],
+   "coat": 0.1,
+   "sheen": 0.39,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.9,
+   "heightCm": 5.5,
+   "coat": 0.10000000149011612,
+   "sheen": 0.38999998569488525,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.17499999701976776,
+   "surface": "StockBristle",
+   "pigment": "StockBristlePigment.outColor",
+   "parameters": "StockBristleReading.output",
+   "shape": "StockBristleBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "c505d0b7-256e-5b04-a710-90275c442f8f",
+  "cm": [
+   3.9,
+   5.5,
+   0.17499999701976776
+  ],
+  "roughness": 0.6228220462799072,
+  "opacity": 1.0,
+  "digest": "03649d6f3d39a7302ca6d338aaa01697fe84fe1cea9480aee86cc3eac4e1eb98"
+ },
+ {
+  "key": "FeatherDown",
+  "name": "Feather down",
+  "source": "Feather down",
+  "family": "feather stock",
+  "structure": "disconnected branching radii from soft central tufts",
+  "finish": "loose",
+  "composition": "bird down",
+  "profile": {
+   "technique": "down",
+   "detail": "barb",
+   "section": "pelage",
+   "chartCm": [
+    4.5,
+    4.2,
+    0.23
+   ],
+   "formation": [
+    4,
+    5,
+    18
+   ],
+   "palette": [
+    "514842",
+    "8e8273",
+    "c2b69d",
+    "f1e5c9"
+   ],
+   "roughRange": [
+    0.49,
+    0.88
+   ],
+   "coat": 0.0,
+   "sheen": 0.84,
+   "coverage": 0.69,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.5,
+   "heightCm": 4.2,
+   "coat": 0.0,
+   "sheen": 0.8399999737739563,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.23000000417232513,
+   "surface": "StockFeatherDown",
+   "pigment": "StockFeatherDownPigment.outColor",
+   "parameters": "StockFeatherDownReading.output",
+   "shape": "StockFeatherDownBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "e84a1aa6-c417-55d7-b680-8ef10971def9",
+  "cm": [
+   4.5,
+   4.2,
+   0.23000000417232513
+  ],
+  "roughness": 0.7823734879493713,
+  "opacity": 0.3006197214126587,
+  "digest": "379d5db38d07c9c1094947a8afdd34677bc34fbac935db5019b85ef82435d367"
+ },
+ {
+  "key": "OstrichPlume",
+  "name": "Ostrich plume",
+  "source": "Ostrich plume",
+  "family": "feather stock",
+  "structure": "central rachis with drooping unhooked radii",
+  "finish": "uncurled vane",
+  "composition": "ostrich feather",
+  "profile": {
+   "technique": "plume",
+   "detail": "barb",
+   "section": "pelage",
+   "chartCm": [
+    9.6,
+    15.0,
+    0.27
+   ],
+   "formation": [
+    2,
+    23,
+    11
+   ],
+   "palette": [
+    "120f17",
+    "261d2a",
+    "483346",
+    "795369"
+   ],
+   "roughRange": [
+    0.31,
+    0.69
+   ],
+   "coat": 0.01,
+   "sheen": 0.68,
+   "coverage": 0.68,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 9.6,
+   "heightCm": 15.0,
+   "coat": 0.009999999776482582,
+   "sheen": 0.6800000071525574,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.27000001072883606,
+   "surface": "StockOstrichPlume",
+   "pigment": "StockOstrichPlumePigment.outColor",
+   "parameters": "StockOstrichPlumeReading.output",
+   "shape": "StockOstrichPlumeBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "91b72085-96f8-58f2-8e8b-9a2b57786eb2",
+  "cm": [
+   9.6,
+   15.0,
+   0.27000001072883606
+  ],
+  "roughness": 0.6000890135765076,
+  "opacity": 0.1623126119375229,
+  "digest": "989c57141eec527cb928abd8ec03cfe9a06b4eca953dbfcb47447d484b4c72d3"
+ },
+ {
+  "key": "TreeCalf",
+  "name": "Tree calf",
+  "source": "",
+  "family": "binding leather",
+  "structure": "branching iron and alkali stain over smooth calf",
+  "finish": "marbled and sealed",
+  "composition": "polished calf with branching dye",
+  "profile": {
+   "technique": "tree",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    11.4,
+    13.6,
+    0.024
+   ],
+   "formation": [
+    8,
+    15,
+    -6
+   ],
+   "palette": [
+    "2e130d",
+    "733921",
+    "b3733e",
+    "d99d5a"
+   ],
+   "roughRange": [
+    0.22,
+    0.48
+   ],
+   "coat": 0.46,
+   "sheen": 0.03,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 11.4,
+   "heightCm": 13.6,
+   "coat": 0.46000000834465027,
+   "sheen": 0.029999999329447746,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.024000000208616257,
+   "surface": "StockTreeCalf",
+   "pigment": "StockTreeCalfPigment.outColor",
+   "parameters": "StockTreeCalfReading.output",
+   "shape": "StockTreeCalfBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "6f68251b-fca6-5da3-ba38-c72c467a7cfd",
+  "cm": [
+   11.4,
+   13.6,
+   0.024000000208616257
+  ],
+  "roughness": 0.34090185165405273,
+  "opacity": 1.0,
+  "digest": "12f6a465fa9061bacda70ed8b5b297b004a6c75fe555fecbb5b0d9354dde3f7f"
+ },
+ {
+  "key": "SprinkledCalf",
+  "name": "Sprinkled calf",
+  "source": "",
+  "family": "binding leather",
+  "structure": "small dark droplets distributed over plain calf",
+  "finish": "sprinkled and polished",
+  "composition": "calf and dark droplet stain",
+  "profile": {
+   "technique": "sprinkle",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    5.6,
+    6.4,
+    0.018
+   ],
+   "formation": [
+    23,
+    31,
+    12
+   ],
+   "palette": [
+    "241513",
+    "683921",
+    "a4673c",
+    "c88a50"
+   ],
+   "roughRange": [
+    0.23,
+    0.56
+   ],
+   "coat": 0.31,
+   "sheen": 0.04,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.6,
+   "heightCm": 6.4,
+   "coat": 0.3100000023841858,
+   "sheen": 0.03999999910593033,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.017999999225139618,
+   "surface": "StockSprinkledCalf",
+   "pigment": "StockSprinkledCalfPigment.outColor",
+   "parameters": "StockSprinkledCalfReading.output",
+   "shape": "StockSprinkledCalfBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "06447d59-8dd1-506d-9eb5-fa1cb3db5090",
+  "cm": [
+   5.6,
+   6.4,
+   0.017999999225139618
+  ],
+  "roughness": 0.38321012258529663,
+  "opacity": 1.0,
+  "digest": "0a5d9853d22037c8ce11293e39854f93738a32910a1c28442475ee02d58dc7ed"
+ },
+ {
+  "key": "BlindTooledStrap",
+  "name": "Blind tooled strap",
+  "source": "",
+  "family": "leatherwork",
+  "structure": "recessed roll with paired rules and running palmettes",
+  "finish": "damp impressed",
+  "composition": "bark tanned hide",
+  "profile": {
+   "technique": "blind",
+   "detail": "hide",
+   "section": "skin",
+   "chartCm": [
+    4.6,
+    6.8,
+    0.093
+   ],
+   "formation": [
+    4,
+    7,
+    0
+   ],
+   "palette": [
+    "1c1515",
+    "42231e",
+    "73412d",
+    "995e3c"
+   ],
+   "roughRange": [
+    0.27,
+    0.63
+   ],
+   "coat": 0.26,
+   "sheen": 0.03,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.6,
+   "heightCm": 6.8,
+   "coat": 0.25999999046325684,
+   "sheen": 0.029999999329447746,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.09300000220537186,
+   "surface": "StockBlindTooledStrap",
+   "pigment": "StockBlindTooledStrapPigment.outColor",
+   "parameters": "StockBlindTooledStrapReading.output",
+   "shape": "StockBlindTooledStrapBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "0284ff51-9db2-54f2-9ef9-e617b1150b61",
+  "cm": [
+   4.6,
+   6.8,
+   0.09300000220537186
+  ],
+  "roughness": 0.5640939474105835,
+  "opacity": 1.0,
+  "digest": "f10bd073c9808414ff2d12d1200a19dbcb9a5d41a3edf62320f398b8a33fba5a"
+ },
+ {
+  "key": "GoldTooledSpine",
+  "name": "Gold tooled spine",
+  "source": "",
+  "family": "binding leather",
+  "structure": "paired fillets over a repeated small gilt rosette",
+  "finish": "heated finishing tool",
+  "composition": "dyed goat, glaire and leaf gold",
+  "profile": {
+   "technique": "gilt",
+   "detail": "foil",
+   "section": "skin",
+   "chartCm": [
+    4.4,
+    6.7,
+    0.064
+   ],
+   "formation": [
+    3,
+    4,
+    0
+   ],
+   "palette": [
+    "141a1a",
+    "243f3b",
+    "99733b",
+    "d9b565"
+   ],
+   "roughRange": [
+    0.2,
+    0.64
+   ],
+   "coat": 0.34,
+   "sheen": 0.01,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.4,
+   "heightCm": 6.7,
+   "coat": 0.3400000035762787,
+   "sheen": 0.009999999776482582,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.06400000303983688,
+   "surface": "StockGoldTooledSpine",
+   "pigment": "StockGoldTooledSpinePigment.outColor",
+   "parameters": "StockGoldTooledSpineReading.output",
+   "shape": "StockGoldTooledSpineBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "fa47503b-cf03-574f-8e98-38dbd2011cd2",
+  "cm": [
+   4.4,
+   6.7,
+   0.06400000303983688
+  ],
+  "roughness": 0.5590350031852722,
+  "opacity": 1.0,
+  "digest": "75e02762670811002cf7449402e116a634c0d762c79a8f99398a5ab39aff75cb"
+ },
+ {
+  "key": "HairSheepShearling",
+  "name": "Hair sheep shearling",
+  "source": "",
+  "family": "fleece",
+  "structure": "short tight locks with clipped round crowns",
+  "finish": "sheared level",
+  "composition": "tanned sheep skin, clipped fleece",
+  "profile": {
+   "technique": "shear",
+   "detail": "tufts",
+   "section": "pelage",
+   "chartCm": [
+    5.6,
+    5.6,
+    0.34
+   ],
+   "formation": [
+    9,
+    8,
+    -23
+   ],
+   "palette": [
+    "6c5545",
+    "ac906b",
+    "d0b389",
+    "e8d4ab"
+   ],
+   "roughRange": [
+    0.62,
+    0.94
+   ],
+   "coat": 0.01,
+   "sheen": 0.78,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.6,
+   "heightCm": 5.6,
+   "coat": 0.009999999776482582,
+   "sheen": 0.7799999713897705,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.3400000035762787,
+   "surface": "StockHairSheepShearling",
+   "pigment": "StockHairSheepShearlingPigment.outColor",
+   "parameters": "StockHairSheepShearlingReading.output",
+   "shape": "StockHairSheepShearlingBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "555a27a4-6b0a-59f6-b357-db908ac25a65",
+  "cm": [
+   5.6,
+   5.6,
+   0.3400000035762787
+  ],
+  "roughness": 0.881922721862793,
+  "opacity": 1.0,
+  "digest": "9e6d0a4232df754a76971f65301e91dd822040500ffcb351fd47dc1eac60845f"
+ },
+ {
+  "key": "Cordovan",
+  "name": "Cordovan",
+  "source": "",
+  "family": "bovine and equine leather",
+  "structure": "flattened shell with faint long rolling lines",
+  "finish": "stuffed and burnished",
+  "composition": "horse rump fibre layer",
+  "profile": {
+   "technique": "shell",
+   "detail": "resin",
+   "section": "skin",
+   "chartCm": [
+    5.4,
+    7.6,
+    0.016
+   ],
+   "formation": [
+    12,
+    23,
+    8
+   ],
+   "palette": [
+    "1a1017",
+    "361a22",
+    "5b2830",
+    "813f3e"
+   ],
+   "roughRange": [
+    0.18,
+    0.42
+   ],
+   "coat": 0.49,
+   "sheen": 0.025,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.4,
+   "heightCm": 7.6,
+   "coat": 0.49000000953674316,
+   "sheen": 0.02500000037252903,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.01600000075995922,
+   "surface": "StockCordovan",
+   "pigment": "StockCordovanPigment.outColor",
+   "parameters": "StockCordovanReading.output",
+   "shape": "StockCordovanBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "20e8950e-e17a-5b9e-a376-f6be03208773",
+  "cm": [
+   5.4,
+   7.6,
+   0.01600000075995922
+  ],
+  "roughness": 0.31061890721321106,
+  "opacity": 1.0,
+  "digest": "efbf8b1828625a5a23a91192a2ca018e28162d8087278806bc4574450cc3429e"
+ }
+]

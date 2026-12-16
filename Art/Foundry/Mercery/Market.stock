@@ -1,0 +1,36 @@
+Straw bales|field stock|pressed cereal straw, binding twine|flattened stems interrupted by split ends and one taut tie|compressed|bale stem scoop|26 33 .73|42 9 -4|553318 966734 be9654 e1c88a|.61 .93 .01 .26 1
+Oats|cereal grain|husked oats in the pale outer hull|long slender pointed husks with raised lengthwise ridges|winnowed|oat husk scoop|3.4 4.2 .194|12 5 13|593616 996839 c0975d e5c988|.51 .83 .03 .16 1
+Barley|cereal grain|covered barley grain|spindle kernels with husk ribs and dark ventral line|winnowed|barley husk scoop|3.5 4.3 .228|10 6 -19|4e2e13 865625 be8a45 dbb470|.53 .86 .04 .09 1
+Wheat grain|cereal grain|threshed wheat|plump kernels divided by a deep ventral crease|winnowed|wheat seed scoop|3.1 3.2 .214|8 5 17|633818 915627 c48745 eac17a|.48 .77 .06 .09 1
+Flour|meal|stone ground wheat flour|fine dull grains and soft clods in settling ridges|sifted|flour flour scoop|6.2 6.1 .083|13 12 11|ad936a cfba90 e8dbb5 f6eccc|.74 .99 0 .26 1
+Bread crust|bakery|leavened wheat dough|baked shell split along shallow oven scores with tiny blisters|oven browned|crust cell rind|13 14 .38|8 5 -14|461e0c 8e3f14 c17a31 e1b66c|.45 .86 .08 .05 1
+Cut bread|bakery|wheat crumb|opened gas cells of several sizes leaving narrow walls|knife cut|crumb cell sheet|5.1 6.2 .245|14 16 13|764124 b17a47 d2ad76 efd8a1|.63 .95 0 .19 1
+Fruit peel|orchard|russet pear skin|fine stipple and stretched russet dashes|whole skin|pear cell rind|5.3 6.5 .021|23 31 -13|493217 7b6926 b1a54c d6bf68|.38 .72 .21 .03 1
+Bruised apple|orchard|apple skin over locally compressed flesh|one explicit impact beneath lenticels in striped peel|local bruise specimen|apple cell rind|6.4 6.1 .128|21 26 4|452219 8a3020 bb4d29 e1aa54|.23 .68 .39 .02 1
+Citrus rind|orchard|lemon flavedo|sunken oil pits with raised uneven rims|whole skin|lemon cell rind|2.7 3 .047|22 25 12|865013 c1810e e4af17 f6da61|.34 .74 .27 .02 1
+Cabbage leaf|garden|veined leaf lamina|white central rib branching into waxy blistered leaf|cut outer leaf|cabbage leaf leaf|11.2 14 .28|9 12 32|19271a 38542e 708642 c8c480|.27 .69 .29 .05 1
+Potato skin|garden|russet potato periderm|powdery cork network with shallow recessed eyes|brushed skin|potato cell rind|7.6 8.4 .095|4 5 11|533119 846032 ae8451 d2ac79|.57 .91 .01 .11 1
+Coffee beans|dry goods|roasted coffee seeds|roasted paired lobes along a pale centre cut|drum roasted|coffee seed scoop|5.6 6.1 .34|8 6 -17|22100b 462114 733a1d ac6941|.22 .63 .32 .01 1
+Loose tea|dry goods|oxidised black tea|rolled and broken pointed strips tangled with stalk fragments|rolled dried|tea husk scoop|5.1 5.6 .21|15 6 34|181614 362c1c 67512a ab8445|.51 .89 .02 .16 1
+Tobacco leaf|dry goods|whole cured leaf|long rib spreading through wrinkled interveinal panels|air cured|tobacco leaf leaf|16 26 .082|11 15 42|382114 674023 99613a ca9558|.45 .81 .09 .06 1
+Leather offcuts|workroom remnants|curried hide pieces|overlapping skived corners with open fibrous reverses|knife trimmed|offcut hide scoop|15 17 .32|3 4 29|261712 523221 8b5133 be8652|.38 .81 .17 .09 1
+Fish skin|fish market|overlapped cycloid scales|shingled bright free margins with fine concentric circuli|whole scaled skin|fish scale rind|6.3 6.5 .093|10 14 0|18252b 36545a 71918c c0c8ac|.16 .49 .58 .05 1
+Oyster shell|fish market|layered calcium carbonate valves|off centre expanding growth lips with interrupted radial ribs|outer valve|oyster nacre rind|8.3 11 .34|15 9 12|352820 635447 9c9280 d1c6aa|.45 .89 .09 .01 1
+Flower stems|garden|cut flower stems|bundled ribbed stalks divided by swollen nodes|bunched|bunch stem scoop|9.4 21 .31|13 4 3|172a19 3b5529 71833d adb569|.31 .68 .26 .06 1
+Pressed leaves|garden|dried flat leaves|translucent collapsed membranes over fine radiating veins|pressed|pressed leaf leaf|7 9 .026|16 18 24|423421 70542b 987645 cfa56d|.48 .87 .03 .11 .89
+Palm fibre|packing|split palm strips|fine longitudinal filaments split from broad ribbons|stripped|palm stem scoop|8.4 14 .14|22 7 -18|654425 957043 be945c dbc387|.51 .88 .04 .25 1
+Coconut husk|packing|coir still attached to husk|curved coarse fibres opening over pith|riven|coir husk rind|12 14 .35|27 9 18|462211 743e1b a46634 c99855|.59 .95 0 .39 1
+Cotton batts|packing|carded cotton lap|soft compact tufts with cross laid fibres|carded|batts tufts scoop|16 13 .55|9 5 -22|8a7660 b5a185 d9cbb1 efebd4|.69 .98 0 .86 1
+Wool flock|packing|short wool waste|mottled clumps with short curled ends|torn|flock tufts scoop|11 12 .41|15 13 27|4c3c31 806850 b09c80 d1c19c|.62 .94 .01 .85 1
+Flax bundles|field stock|retted and scutched flax|lustrous bands of bast with shive traces below the tie|hackled|flax stem scoop|13 27 .34|27 5 4|644023 94653a c0985d deba81|.42 .79 .08 .37 1
+Reed thatch|roof stock|water reed|parallel stalks with irregular cut tube openings|butts dressed|reed stem scoop|23 28 .57|26 4 0|412914 765333 a3804f cbad72|.53 .9 .01 .19 1
+Willow baskets|basketry|peeled willow stakes and rods|round stake with alternating horizontal rand|stake and strand|willow stem wrap|12 9 .45|6 12 0|442615 88542c b8824b d9aa68|.39 .78 .12 .04 1
+Basket rush|basketry|split rush|flat over two under two strips|plaited|rush stem wrap|11 9 .22|12 8 0|5e4125 87683a af915a d4bc84|.49 .84 .04 .12 1
++Strawberry pottle|basketry|white willow skeins|fine linked pale rods with a heavy double wale|hand woven|pottle stem wrap|8 7.5 .21|8 16 0|74512d a17b50 c7a96b edd194|.47 .81 .08 .07 1
++Split hazel hurdle|field stock|split hazel rods and uprights|springy paired rods with exposed split faces|cleft and woven|hurdle stem wrap|34 28 1.2|4 8 0|381f12 6f4929 9a7144 c09565|.54 .91 .03 .12 1
++Pea pods|garden|green pea pods|pale raised seeds under taut green lobes with string seams|fresh hull|pods leaf rind|3.2 8.4 .46|2 6 4|213921 466d2a 7b9e42 b1c46c|.27 .61 .32 .07 1
++Ground coffee|dry goods|crushed roasted seeds|angular dark particles and fractured pale cores|ground in burr mill|grinds flour scoop|4.6 4.3 .118|23 26 21|170e0c 3b2015 62331b 936144|.37 .81 .09 .04 1
++Unblemished apple|orchard|apple skin over firm flesh|striped waxy peel with lenticels and no pressure dent|whole skin|sound cell rind|6.4 6.1 .026|21 26 4|50281a 9c3020 c15428 eabe65|.21 .54 .43 .03 1
++Salted herring|fish market|salted herring skin|flattened scale lips under irregular coarse salt facets|dry salted|herring scale rind|4.3 6.1 .094|14 24 -5|37332c 655e51 a2a194 d0cbb8|.43 .83 .08 .03 1
++Open oyster lining|fish market|calcitic inner shell|fine satin terraces around a lighter adductor muscle scar|inner valve|scar nacre rind|7 9 .098|13 12 3|554744 8a8070 bbb3a7 e3d7bf|.29 .58 .33 .04 1
++Tea chest lining|dry goods|thin metal foil on paper|flat folded foil with overlapping crimped corners|hand folded|chest foil board|16 18 .041|5 8 0|39414a 73777a 949794 b5b9b0|.19 .57 .45 .01 1

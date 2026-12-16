@@ -1,0 +1,978 @@
+[
+ {
+  "key": "FlockWallpaper",
+  "name": "Flock wallpaper",
+  "source": "Flock wallpaper",
+  "family": "wall covering",
+  "structure": "lozenge lattice with raised wool florets",
+  "finish": "velvet flock",
+  "composition": "ground paper, printed size, cropped wool",
+  "profile": {
+   "technique": "floret",
+   "detail": "tufts",
+   "section": "panel",
+   "chartCm": [
+    21.0,
+    28.0,
+    0.092
+   ],
+   "formation": [
+    2,
+    2,
+    0
+   ],
+   "palette": [
+    "241614",
+    "593526",
+    "944335",
+    "b76547"
+   ],
+   "roughRange": [
+    0.74,
+    0.97
+   ],
+   "coat": 0.0,
+   "sheen": 0.82,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 21.0,
+   "heightCm": 28.0,
+   "coat": 0.0,
+   "sheen": 0.8199999928474426,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.09200000017881393,
+   "surface": "StockFlockWallpaper",
+   "pigment": "StockFlockWallpaperPigment.outColor",
+   "parameters": "StockFlockWallpaperReading.output",
+   "shape": "StockFlockWallpaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "7adc3f01-1058-5753-8dbd-e09d8bd2582a",
+  "cm": [
+   21.0,
+   28.0,
+   0.09200000017881393
+  ],
+  "roughness": 0.8811087608337402,
+  "opacity": 1.0,
+  "digest": "ba6435adc0bd82d13caafc436c6d3ca85297ead309169c2c6324b3e38fc0258a"
+ },
+ {
+  "key": "PrintedWallpaper",
+  "name": "Printed wallpaper",
+  "source": "Printed wallpaper",
+  "family": "wall covering",
+  "structure": "offset trefoil and counterchange on rolled pulp",
+  "finish": "two block impressions",
+  "composition": "rag paper, distemper, block pigment",
+  "profile": {
+   "technique": "slip",
+   "detail": "paper",
+   "section": "panel",
+   "chartCm": [
+    19.0,
+    26.0,
+    0.012
+   ],
+   "formation": [
+    2,
+    4,
+    0
+   ],
+   "palette": [
+    "233831",
+    "436455",
+    "a69f69",
+    "ddc78b"
+   ],
+   "roughRange": [
+    0.52,
+    0.84
+   ],
+   "coat": 0.0,
+   "sheen": 0.08,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 19.0,
+   "heightCm": 26.0,
+   "coat": 0.0,
+   "sheen": 0.07999999821186066,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.012000000104308128,
+   "surface": "StockPrintedWallpaper",
+   "pigment": "StockPrintedWallpaperPigment.outColor",
+   "parameters": "StockPrintedWallpaperReading.output",
+   "shape": "StockPrintedWallpaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "bdd80a65-3468-5597-a028-9a62e6478770",
+  "cm": [
+   19.0,
+   26.0,
+   0.012000000104308128
+  ],
+  "roughness": 0.7525838613510132,
+  "opacity": 1.0,
+  "digest": "0df329b1515672fd64d5479a6c08740e5d03a8aa24525c64cf55f7e683d2deb4"
+ },
+ {
+  "key": "EmbossedPaper",
+  "name": "Embossed paper",
+  "source": "Embossed paper",
+  "family": "wall covering",
+  "structure": "pressed oval bosses with doubled roundels",
+  "finish": "moulded face",
+  "composition": "rag pulp, ground colour",
+  "profile": {
+   "technique": "boss",
+   "detail": "paper",
+   "section": "panel",
+   "chartCm": [
+    12.0,
+    18.0,
+    0.095
+   ],
+   "formation": [
+    3,
+    4,
+    0
+   ],
+   "palette": [
+    "514032",
+    "917550",
+    "baa479",
+    "e2cf99"
+   ],
+   "roughRange": [
+    0.52,
+    0.81
+   ],
+   "coat": 0.1,
+   "sheen": 0.09,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 12.0,
+   "heightCm": 18.0,
+   "coat": 0.10000000149011612,
+   "sheen": 0.09000000357627869,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.0949999988079071,
+   "surface": "StockEmbossedPaper",
+   "pigment": "StockEmbossedPaperPigment.outColor",
+   "parameters": "StockEmbossedPaperReading.output",
+   "shape": "StockEmbossedPaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "3b06c1cf-34f7-5ffb-8f7f-f041fef19747",
+  "cm": [
+   12.0,
+   18.0,
+   0.0949999988079071
+  ],
+  "roughness": 0.7575737237930298,
+  "opacity": 1.0,
+  "digest": "6d1ff9458129dbd32d6bd27ed19a98b65a4cd4fbf654c7b8ddc9c690afb402fe"
+ },
+ {
+  "key": "Lincrusta",
+  "name": "Lincrusta",
+  "source": "Lincrusta",
+  "family": "wall covering",
+  "structure": "rolled relief of cruciform bosses with four leaves",
+  "finish": "painted and glazed",
+  "composition": "oxidised linseed binder, wood flour, backing",
+  "profile": {
+   "technique": "tudor",
+   "detail": "cork",
+   "section": "panel",
+   "chartCm": [
+    22.0,
+    22.0,
+    0.31
+   ],
+   "formation": [
+    2,
+    2,
+    0
+   ],
+   "palette": [
+    "2a302b",
+    "4e5b4b",
+    "7b895f",
+    "acac7c"
+   ],
+   "roughRange": [
+    0.33,
+    0.65
+   ],
+   "coat": 0.37,
+   "sheen": 0.02,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 22.0,
+   "heightCm": 22.0,
+   "coat": 0.3700000047683716,
+   "sheen": 0.019999999552965164,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.3100000023841858,
+   "surface": "StockLincrusta",
+   "pigment": "StockLincrustaPigment.outColor",
+   "parameters": "StockLincrustaReading.output",
+   "shape": "StockLincrustaBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "2e465ef6-90f0-5bff-b282-fe3c45662bb6",
+  "cm": [
+   22.0,
+   22.0,
+   0.3100000023841858
+  ],
+  "roughness": 0.5998814702033997,
+  "opacity": 1.0,
+  "digest": "920de3f195084274d7adcadbd780ffb245a216100257602846f3909922b9464b"
+ },
+ {
+  "key": "PaintedFloorcloth",
+  "name": "Painted floorcloth",
+  "source": "Painted floorcloth",
+  "family": "floor covering",
+  "structure": "printed octagon over flattened warp and filling",
+  "finish": "burnished oil colour",
+  "composition": "hemp canvas, oil ground, coloured blocks",
+  "profile": {
+   "technique": "octagon",
+   "detail": "woven",
+   "section": "floor",
+   "chartCm": [
+    24.0,
+    24.0,
+    0.033
+   ],
+   "formation": [
+    2,
+    2,
+    0
+   ],
+   "palette": [
+    "231e1a",
+    "623a27",
+    "b07750",
+    "d3b883"
+   ],
+   "roughRange": [
+    0.26,
+    0.59
+   ],
+   "coat": 0.44,
+   "sheen": 0.04,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 24.0,
+   "heightCm": 24.0,
+   "coat": 0.4399999976158142,
+   "sheen": 0.03999999910593033,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.032999999821186066,
+   "surface": "StockPaintedFloorcloth",
+   "pigment": "StockPaintedFloorclothPigment.outColor",
+   "parameters": "StockPaintedFloorclothReading.output",
+   "shape": "StockPaintedFloorclothBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "a1aa7614-c0d2-554e-86f8-279ba42b1139",
+  "cm": [
+   24.0,
+   24.0,
+   0.032999999821186066
+  ],
+  "roughness": 0.5423263311386108,
+  "opacity": 1.0,
+  "digest": "140110366e9b0a73274037295acd23cb13a4c8d69368e699c5255c4a11dcf128"
+ },
+ {
+  "key": "Kamptulicon",
+  "name": "Kamptulicon",
+  "source": "Kamptulicon",
+  "family": "floor covering",
+  "structure": "irregular cut cork islands compressed in resilient binder",
+  "finish": "rolled and cut",
+  "composition": "crumb cork and caoutchouc",
+  "profile": {
+   "technique": "crumb",
+   "detail": "cork",
+   "section": "floor",
+   "chartCm": [
+    8.0,
+    8.0,
+    0.056
+   ],
+   "formation": [
+    7,
+    10,
+    0
+   ],
+   "palette": [
+    "211c16",
+    "503e30",
+    "856848",
+    "b1906a"
+   ],
+   "roughRange": [
+    0.47,
+    0.79
+   ],
+   "coat": 0.08,
+   "sheen": 0.02,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 8.0,
+   "heightCm": 8.0,
+   "coat": 0.07999999821186066,
+   "sheen": 0.019999999552965164,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.0560000017285347,
+   "surface": "StockKamptulicon",
+   "pigment": "StockKamptuliconPigment.outColor",
+   "parameters": "StockKamptuliconReading.output",
+   "shape": "StockKamptuliconBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "8f22960b-bebe-54a3-8f3d-552b082cebc2",
+  "cm": [
+   8.0,
+   8.0,
+   0.0560000017285347
+  ],
+  "roughness": 0.6968298554420471,
+  "opacity": 1.0,
+  "digest": "c83831dcbe1da7a26cec50b0d63ad5fbf124b717088c9e807d130db4442a7a4a"
+ },
+ {
+  "key": "Linoleum",
+  "name": "Linoleum",
+  "source": "Linoleum",
+  "family": "floor covering",
+  "structure": "layered and drawn cork granules with press lines",
+  "finish": "calendered face",
+  "composition": "oxidised linseed cement, cork dust, hessian",
+  "profile": {
+   "technique": "streak",
+   "detail": "cork",
+   "section": "floor",
+   "chartCm": [
+    11.0,
+    9.0,
+    0.029
+   ],
+   "formation": [
+    4,
+    13,
+    0
+   ],
+   "palette": [
+    "3c2119",
+    "713a2d",
+    "994b32",
+    "c68851"
+   ],
+   "roughRange": [
+    0.31,
+    0.61
+   ],
+   "coat": 0.26,
+   "sheen": 0.02,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 11.0,
+   "heightCm": 9.0,
+   "coat": 0.25999999046325684,
+   "sheen": 0.019999999552965164,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.028999999165534973,
+   "surface": "StockLinoleum",
+   "pigment": "StockLinoleumPigment.outColor",
+   "parameters": "StockLinoleumReading.output",
+   "shape": "StockLinoleumBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "bf80b354-0495-52d5-8192-7c7a224044e2",
+  "cm": [
+   11.0,
+   9.0,
+   0.028999999165534973
+  ],
+  "roughness": 0.472491979598999,
+  "opacity": 1.0,
+  "digest": "4421e98d98a49cf08e650d6d2b469df96289c9ad6561b59c8cd9697c94a85377"
+ },
+ {
+  "key": "PulpReliefCeilingPaper",
+  "name": "Pulp relief ceiling paper",
+  "source": "",
+  "family": "wall covering",
+  "structure": "recessed star and fluted button in pressed pulp",
+  "finish": "distemper white",
+  "composition": "cotton pulp, chalk and size",
+  "profile": {
+   "technique": "star",
+   "detail": "paper",
+   "section": "panel",
+   "chartCm": [
+    16.0,
+    16.0,
+    0.145
+   ],
+   "formation": [
+    2,
+    2,
+    0
+   ],
+   "palette": [
+    "736856",
+    "a79d89",
+    "d4cab7",
+    "ece5d1"
+   ],
+   "roughRange": [
+    0.67,
+    0.93
+   ],
+   "coat": 0.02,
+   "sheen": 0.02,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 16.0,
+   "heightCm": 16.0,
+   "coat": 0.019999999552965164,
+   "sheen": 0.019999999552965164,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.14499999582767487,
+   "surface": "StockPulpReliefCeilingPaper",
+   "pigment": "StockPulpReliefCeilingPaperPigment.outColor",
+   "parameters": "StockPulpReliefCeilingPaperReading.output",
+   "shape": "StockPulpReliefCeilingPaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "bdb74778-5f62-5ad3-b885-d42148599645",
+  "cm": [
+   16.0,
+   16.0,
+   0.14499999582767487
+  ],
+  "roughness": 0.8865800499916077,
+  "opacity": 1.0,
+  "digest": "e7490ba52eb797766974ab647754ed153fa15d1d45b508a37de8f9a33e7b6ba8"
+ },
+ {
+  "key": "ImitationGiltLeatherHanging",
+  "name": "Imitation gilt leather hanging",
+  "source": "",
+  "family": "wall covering",
+  "structure": "linked ogee ribs and beaded intersection",
+  "finish": "bronze varnish",
+  "composition": "embossed paper, varnish and bronze powder",
+  "profile": {
+   "technique": "ogee",
+   "detail": "foil",
+   "section": "panel",
+   "chartCm": [
+    18.0,
+    25.0,
+    0.115
+   ],
+   "formation": [
+    2,
+    2,
+    0
+   ],
+   "palette": [
+    "372318",
+    "68432a",
+    "b38345",
+    "d8ad69"
+   ],
+   "roughRange": [
+    0.25,
+    0.6
+   ],
+   "coat": 0.51,
+   "sheen": 0.04,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 18.0,
+   "heightCm": 25.0,
+   "coat": 0.5099999904632568,
+   "sheen": 0.03999999910593033,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.11500000208616257,
+   "surface": "StockImitationGiltLeatherHanging",
+   "pigment": "StockImitationGiltLeatherHangingPigment.outColor",
+   "parameters": "StockImitationGiltLeatherHangingReading.output",
+   "shape": "StockImitationGiltLeatherHangingBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "59a5f936-7c43-5616-9dbf-caae1ccc692b",
+  "cm": [
+   18.0,
+   25.0,
+   0.11500000208616257
+  ],
+  "roughness": 0.5170748233795166,
+  "opacity": 1.0,
+  "digest": "a4929465a91ef9778d5b1c60e2f3ce3dea271d17e01204520eb3cf14d5e1db8a"
+ },
+ {
+  "key": "WoodgrainPaperHanging",
+  "name": "Woodgrain paper hanging",
+  "source": "",
+  "family": "wall covering",
+  "structure": "combed imitation quartered oak in vertical bands",
+  "finish": "roller colour",
+  "composition": "wood pulp, distemper and printed glaze",
+  "profile": {
+   "technique": "comb",
+   "detail": "paper",
+   "section": "panel",
+   "chartCm": [
+    25.0,
+    32.0,
+    0.009
+   ],
+   "formation": [
+    14,
+    4,
+    0
+   ],
+   "palette": [
+    "321f14",
+    "774c2b",
+    "a1714c",
+    "cd985c"
+   ],
+   "roughRange": [
+    0.42,
+    0.68
+   ],
+   "coat": 0.14,
+   "sheen": 0.02,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 25.0,
+   "heightCm": 32.0,
+   "coat": 0.14000000059604645,
+   "sheen": 0.019999999552965164,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.008999999612569809,
+   "surface": "StockWoodgrainPaperHanging",
+   "pigment": "StockWoodgrainPaperHangingPigment.outColor",
+   "parameters": "StockWoodgrainPaperHangingReading.output",
+   "shape": "StockWoodgrainPaperHangingBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "1f1d9d37-f14f-5b51-b196-e3bdf20bb7f0",
+  "cm": [
+   25.0,
+   32.0,
+   0.008999999612569809
+  ],
+  "roughness": 0.5753482580184937,
+  "opacity": 1.0,
+  "digest": "42840d93603a64a6917f48e70fa16b9fca8a61382dc8c527594c0a3dba6e20c4"
+ },
+ {
+  "key": "InlaidCorkFloorCovering",
+  "name": "Inlaid cork floor covering",
+  "source": "",
+  "family": "floor covering",
+  "structure": "lozenge inlays pressed into the body of the goods",
+  "finish": "pressure polished",
+  "composition": "pigmented cork granulate, linseed cement and jute",
+  "profile": {
+   "technique": "inlay",
+   "detail": "cork",
+   "section": "floor",
+   "chartCm": [
+    19.0,
+    19.0,
+    0.034
+   ],
+   "formation": [
+    4,
+    4,
+    0
+   ],
+   "palette": [
+    "24201c",
+    "493f36",
+    "b67643",
+    "d4ad75"
+   ],
+   "roughRange": [
+    0.34,
+    0.63
+   ],
+   "coat": 0.22,
+   "sheen": 0.02,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 19.0,
+   "heightCm": 19.0,
+   "coat": 0.2199999988079071,
+   "sheen": 0.019999999552965164,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.03400000184774399,
+   "surface": "StockInlaidCorkFloorCovering",
+   "pigment": "StockInlaidCorkFloorCoveringPigment.outColor",
+   "parameters": "StockInlaidCorkFloorCoveringReading.output",
+   "shape": "StockInlaidCorkFloorCoveringBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "bd7e04f7-3268-51ca-aae2-30b7a3b0e5cd",
+  "cm": [
+   19.0,
+   19.0,
+   0.03400000184774399
+  ],
+  "roughness": 0.5729348063468933,
+  "opacity": 1.0,
+  "digest": "f126ec2ac213b4eb98ab816607066add40d08b108796dddf2c37453d571124d4"
+ },
+ {
+  "key": "EmbossedBookbindersCloth",
+  "name": "Embossed bookbinders cloth",
+  "source": "",
+  "family": "binding cloth",
+  "structure": "loose diagonal grain stamped over filled cotton",
+  "finish": "steam embossing",
+  "composition": "cotton plain cloth, starch, pigment",
+  "profile": {
+   "technique": "bookgrain",
+   "detail": "woven",
+   "section": "wrap",
+   "chartCm": [
+    3.4,
+    3.4,
+    0.037
+   ],
+   "formation": [
+    8,
+    8,
+    0
+   ],
+   "palette": [
+    "161823",
+    "2a3245",
+    "414962",
+    "687191"
+   ],
+   "roughRange": [
+    0.35,
+    0.66
+   ],
+   "coat": 0.17,
+   "sheen": 0.11,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 3.4,
+   "heightCm": 3.4,
+   "coat": 0.17000000178813934,
+   "sheen": 0.10999999940395355,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.03700000047683716,
+   "surface": "StockEmbossedBookbindersCloth",
+   "pigment": "StockEmbossedBookbindersClothPigment.outColor",
+   "parameters": "StockEmbossedBookbindersClothReading.output",
+   "shape": "StockEmbossedBookbindersClothBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "15e7d588-e0e3-5b3b-9cff-e4c7ff475faf",
+  "cm": [
+   3.4,
+   3.4,
+   0.03700000047683716
+  ],
+  "roughness": 0.5677428245544434,
+  "opacity": 1.0,
+  "digest": "76b853576d00edd8ff5fc1dd2dd6126361ec0d7c47014c1f13926582bd744fef"
+ },
+ {
+  "key": "NeedlepointCanvas",
+  "name": "Needlepoint canvas",
+  "source": "",
+  "family": "embroidery ground",
+  "structure": "paired open mesh with crossing selvage ribs",
+  "finish": "starched",
+  "composition": "paired flax warp and weft",
+  "profile": {
+   "technique": "duo",
+   "detail": "woven",
+   "section": "wrap",
+   "chartCm": [
+    2.6,
+    2.3,
+    0.064
+   ],
+   "formation": [
+    8,
+    8,
+    0
+   ],
+   "palette": [
+    "64503b",
+    "938267",
+    "b8aa8e",
+    "daccad"
+   ],
+   "roughRange": [
+    0.61,
+    0.87
+   ],
+   "coat": 0.01,
+   "sheen": 0.14,
+   "coverage": 0.66,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 2.6,
+   "heightCm": 2.3,
+   "coat": 0.009999999776482582,
+   "sheen": 0.14000000059604645,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.06400000303983688,
+   "surface": "StockNeedlepointCanvas",
+   "pigment": "StockNeedlepointCanvasPigment.outColor",
+   "parameters": "StockNeedlepointCanvasReading.output",
+   "shape": "StockNeedlepointCanvasBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "f2c01551-ea8d-5873-8ae3-5a6be2e90c49",
+  "cm": [
+   2.6,
+   2.3,
+   0.06400000303983688
+  ],
+  "roughness": 0.7679214477539062,
+  "opacity": 0.7911604642868042,
+  "digest": "927ac39f93f0f433a3387be1bbc54c3502847cfc5aa02b918968416c3cc777f9"
+ },
+ {
+  "key": "BerlinWoolWork",
+  "name": "Berlin wool work",
+  "source": "",
+  "family": "embroidery",
+  "structure": "alternating sloped tent stitches over doubled square ground",
+  "finish": "unclipped wool surface",
+  "composition": "dyed wool, linen mesh",
+  "profile": {
+   "technique": "tent",
+   "detail": "tufts",
+   "section": "wrap",
+   "chartCm": [
+    3.5,
+    3.5,
+    0.123
+   ],
+   "formation": [
+    8,
+    8,
+    0
+   ],
+   "palette": [
+    "2c2029",
+    "603642",
+    "a96560",
+    "c79b6e"
+   ],
+   "roughRange": [
+    0.63,
+    0.94
+   ],
+   "coat": 0.02,
+   "sheen": 0.7,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 3.5,
+   "heightCm": 3.5,
+   "coat": 0.019999999552965164,
+   "sheen": 0.699999988079071,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.12300000339746475,
+   "surface": "StockBerlinWoolWork",
+   "pigment": "StockBerlinWoolWorkPigment.outColor",
+   "parameters": "StockBerlinWoolWorkReading.output",
+   "shape": "StockBerlinWoolWorkBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "d14cc915-9a1e-55cb-9a16-2d360a3b596f",
+  "cm": [
+   3.5,
+   3.5,
+   0.12300000339746475
+  ],
+  "roughness": 0.7652578949928284,
+  "opacity": 1.0,
+  "digest": "74b09e9c41a4696c1d47fcbf311b655618d2e215efa1c8876e7ad91e431f1691"
+ },
+ {
+  "key": "GuipureInsertion",
+  "name": "Guipure insertion",
+  "source": "",
+  "family": "trimming",
+  "structure": "linked raised coils joined by paired bars over openwork",
+  "finish": "corded",
+  "composition": "cotton cord, buttonhole stitching",
+  "profile": {
+   "technique": "picot",
+   "detail": "braid",
+   "section": "wrap",
+   "chartCm": [
+    5.8,
+    2.9,
+    0.089
+   ],
+   "formation": [
+    4,
+    2,
+    0
+   ],
+   "palette": [
+    "6a5b4a",
+    "a29a89",
+    "d9d2bf",
+    "f2ecdd"
+   ],
+   "roughRange": [
+    0.6,
+    0.89
+   ],
+   "coat": 0.0,
+   "sheen": 0.36,
+   "coverage": 0.55,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 5.8,
+   "heightCm": 2.9,
+   "coat": 0.0,
+   "sheen": 0.36000001430511475,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.08900000154972076,
+   "surface": "StockGuipureInsertion",
+   "pigment": "StockGuipureInsertionPigment.outColor",
+   "parameters": "StockGuipureInsertionReading.output",
+   "shape": "StockGuipureInsertionBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "383f3767-a65b-5a67-887b-342ec950ee3f",
+  "cm": [
+   5.8,
+   2.9,
+   0.08900000154972076
+  ],
+  "roughness": 0.775077223777771,
+  "opacity": 0.37001752853393555,
+  "digest": "fcad991962338ade6ea51ebb72c1d46ee5223c110cfbc81fee56808ab861d504"
+ },
+ {
+  "key": "ElasticBootGusset",
+  "name": "Elastic boot gusset",
+  "source": "",
+  "family": "boot cloth",
+  "structure": "closely bound longitudinal elastic ribs with exposed picks",
+  "finish": "steam settled",
+  "composition": "covered rubber threads, cotton web",
+  "profile": {
+   "technique": "gusset",
+   "detail": "woven",
+   "section": "wrap",
+   "chartCm": [
+    2.8,
+    3.2,
+    0.065
+   ],
+   "formation": [
+    12,
+    14,
+    0
+   ],
+   "palette": [
+    "141319",
+    "272127",
+    "3b302c",
+    "56483d"
+   ],
+   "roughRange": [
+    0.49,
+    0.84
+   ],
+   "coat": 0.04,
+   "sheen": 0.16,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 2.8,
+   "heightCm": 3.2,
+   "coat": 0.03999999910593033,
+   "sheen": 0.1599999964237213,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.06499999761581421,
+   "surface": "StockElasticBootGusset",
+   "pigment": "StockElasticBootGussetPigment.outColor",
+   "parameters": "StockElasticBootGussetReading.output",
+   "shape": "StockElasticBootGussetBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "3fd3f057-a96a-5eb5-b842-8b50eeed39c3",
+  "cm": [
+   2.8,
+   3.2,
+   0.06499999761581421
+  ],
+  "roughness": 0.6828330755233765,
+  "opacity": 1.0,
+  "digest": "f816c4bf8653ac84bd89d78e142edd47ab2912fc7101174f5c0352722fad3412"
+ }
+]

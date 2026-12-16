@@ -1,0 +1,2198 @@
+[
+ {
+  "key": "LaidRagPaper",
+  "name": "Laid rag paper",
+  "source": "Laid rag paper",
+  "family": "hand paper",
+  "structure": "fine parallel laid wires with perpendicular chain stitch",
+  "finish": "tub sized",
+  "composition": "linen and cotton rag, gelatine",
+  "profile": {
+   "technique": "laid",
+   "detail": "paper",
+   "section": "sheet",
+   "chartCm": [
+    5.6,
+    4.2,
+    0.014
+   ],
+   "formation": [
+    2,
+    39,
+    0
+   ],
+   "palette": [
+    "a18a62",
+    "c1a880",
+    "d9c49b",
+    "f0e0bf"
+   ],
+   "roughRange": [
+    0.51,
+    0.83
+   ],
+   "coat": 0.02,
+   "sheen": 0.07,
+   "coverage": 0.93,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.6,
+   "heightCm": 4.2,
+   "coat": 0.019999999552965164,
+   "sheen": 0.07000000029802322,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.014000000432133675,
+   "surface": "StockLaidRagPaper",
+   "pigment": "StockLaidRagPaperPigment.outColor",
+   "parameters": "StockLaidRagPaperReading.output",
+   "shape": "StockLaidRagPaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+  "cm": [
+   5.6,
+   4.2,
+   0.014000000432133675
+  ],
+  "roughness": 0.7830326557159424,
+  "opacity": 0.8936289548873901,
+  "digest": "b7cfb9e3b4709c60624499e1bf2d512b6641a40bc46aaf198deaaf1c8a950b3b"
+ },
+ {
+  "key": "WovePaper",
+  "name": "Wove paper",
+  "source": "Wove paper",
+  "family": "writing stock",
+  "structure": "fine even wire cloth impression",
+  "finish": "loft dried",
+  "composition": "rag pulp, size",
+  "profile": {
+   "technique": "wove",
+   "detail": "paper",
+   "section": "sheet",
+   "chartCm": [
+    3.5,
+    3.9,
+    0.01
+   ],
+   "formation": [
+    37,
+    42,
+    0
+   ],
+   "palette": [
+    "a59979",
+    "c3b79a",
+    "dbd5bc",
+    "f5f0d8"
+   ],
+   "roughRange": [
+    0.59,
+    0.86
+   ],
+   "coat": 0.01,
+   "sheen": 0.07,
+   "coverage": 0.96,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.5,
+   "heightCm": 3.9,
+   "coat": 0.009999999776482582,
+   "sheen": 0.07000000029802322,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.009999999776482582,
+   "surface": "StockWovePaper",
+   "pigment": "StockWovePaperPigment.outColor",
+   "parameters": "StockWovePaperReading.output",
+   "shape": "StockWovePaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e",
+  "cm": [
+   3.5,
+   3.9,
+   0.009999999776482582
+  ],
+  "roughness": 0.7340326309204102,
+  "opacity": 0.9024895429611206,
+  "digest": "90dcfee6b5c1b4f2b1c4d20c172be8957b448658995349f7a58e7c405876065a"
+ },
+ {
+  "key": "IndiaPaper",
+  "name": "India paper",
+  "source": "India paper",
+  "family": "thin stock",
+  "structure": "light densely beaten smooth sheet",
+  "finish": "hard rolled",
+  "composition": "rag and fine bast, mineral filler",
+  "profile": {
+   "technique": "india",
+   "detail": "pulp",
+   "section": "sheet",
+   "chartCm": [
+    2.8,
+    3.1,
+    0.007
+   ],
+   "formation": [
+    18,
+    24,
+    8
+   ],
+   "palette": [
+    "9d8c73",
+    "c2b899",
+    "dcd3ad",
+    "f1e7cd"
+   ],
+   "roughRange": [
+    0.48,
+    0.74
+   ],
+   "coat": 0.06,
+   "sheen": 0.06,
+   "coverage": 0.87,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 2.8,
+   "heightCm": 3.1,
+   "coat": 0.05999999865889549,
+   "sheen": 0.05999999865889549,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.007000000216066837,
+   "surface": "StockIndiaPaper",
+   "pigment": "StockIndiaPaperPigment.outColor",
+   "parameters": "StockIndiaPaperReading.output",
+   "shape": "StockIndiaPaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "ed5789d1-3a62-5bf7-b10c-b9857b85895e",
+  "cm": [
+   2.8,
+   3.1,
+   0.007000000216066837
+  ],
+  "roughness": 0.6216806769371033,
+  "opacity": 0.8076667189598083,
+  "digest": "e140265c760af0b6199d79b32f84333012b476dc1622dd3cf8bb4c37931b464f"
+ },
+ {
+  "key": "TissuePaper",
+  "name": "Tissue paper",
+  "source": "Tissue paper",
+  "family": "thin stock",
+  "structure": "long fibres crossing open translucent webs",
+  "finish": "unfilled",
+  "composition": "finely beaten cellulose",
+  "profile": {
+   "technique": "tissue",
+   "detail": "paper",
+   "section": "sheet",
+   "chartCm": [
+    4.3,
+    5.6,
+    0.013
+   ],
+   "formation": [
+    13,
+    16,
+    21
+   ],
+   "palette": [
+    "8e8272",
+    "bab2a2",
+    "d5d4c0",
+    "ecebdd"
+   ],
+   "roughRange": [
+    0.62,
+    0.91
+   ],
+   "coat": 0.0,
+   "sheen": 0.09,
+   "coverage": 0.54,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.3,
+   "heightCm": 5.6,
+   "coat": 0.0,
+   "sheen": 0.09000000357627869,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.013000000268220901,
+   "surface": "StockTissuePaper",
+   "pigment": "StockTissuePaperPigment.outColor",
+   "parameters": "StockTissuePaperReading.output",
+   "shape": "StockTissuePaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "c0f591f6-1363-56c1-867f-b73df9b9d88b",
+  "cm": [
+   4.3,
+   5.6,
+   0.013000000268220901
+  ],
+  "roughness": 0.7742257118225098,
+  "opacity": 0.5140400528907776,
+  "digest": "2225c8f09d186ac30652a795900e515420c4907ad7add85620643e72eb383fdb"
+ },
+ {
+  "key": "WatercolourPaper",
+  "name": "Watercolour paper",
+  "source": "Watercolour paper",
+  "family": "artists paper",
+  "structure": "cold pressed felt grain with deep tooth",
+  "finish": "cold pressed",
+  "composition": "cotton rag, external gelatine size",
+  "profile": {
+   "technique": "watercolour",
+   "detail": "pulp",
+   "section": "sheet",
+   "chartCm": [
+    4.1,
+    4.3,
+    0.049
+   ],
+   "formation": [
+    11,
+    14,
+    9
+   ],
+   "palette": [
+    "9c886a",
+    "bcb49e",
+    "dad4bd",
+    "f3ecd2"
+   ],
+   "roughRange": [
+    0.54,
+    0.89
+   ],
+   "coat": 0.01,
+   "sheen": 0.17,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.1,
+   "heightCm": 4.3,
+   "coat": 0.009999999776482582,
+   "sheen": 0.17000000178813934,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.04899999871850014,
+   "surface": "StockWatercolourPaper",
+   "pigment": "StockWatercolourPaperPigment.outColor",
+   "parameters": "StockWatercolourPaperReading.output",
+   "shape": "StockWatercolourPaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "4e1b9d68-f69d-5758-a5a8-bbd2187048ae",
+  "cm": [
+   4.1,
+   4.3,
+   0.04899999871850014
+  ],
+  "roughness": 0.7335671186447144,
+  "opacity": 1.0,
+  "digest": "75e0d2ca19e45431de2db0f32bc6b7078920bdbc810acdbd0623e2ae2902d822"
+ },
+ {
+  "key": "SizedWritingPaper",
+  "name": "Sized writing paper",
+  "source": "Sized writing paper",
+  "family": "writing stock",
+  "structure": "closed pores over directional mould impression",
+  "finish": "hot pressed",
+  "composition": "rag pulp, gelatine and alum size",
+  "profile": {
+   "technique": "sized",
+   "detail": "paper",
+   "section": "sheet",
+   "chartCm": [
+    4.3,
+    5.1,
+    0.009
+   ],
+   "formation": [
+    14,
+    25,
+    -6
+   ],
+   "palette": [
+    "a89b86",
+    "c6bca6",
+    "e0d6bb",
+    "f4eedc"
+   ],
+   "roughRange": [
+    0.36,
+    0.68
+   ],
+   "coat": 0.1,
+   "sheen": 0.04,
+   "coverage": 0.95,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.3,
+   "heightCm": 5.1,
+   "coat": 0.10000000149011612,
+   "sheen": 0.03999999910593033,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.008999999612569809,
+   "surface": "StockSizedWritingPaper",
+   "pigment": "StockSizedWritingPaperPigment.outColor",
+   "parameters": "StockSizedWritingPaperReading.output",
+   "shape": "StockSizedWritingPaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "96707d03-0bfc-5a38-8199-18eed59092b3",
+  "cm": [
+   4.3,
+   5.1,
+   0.008999999612569809
+  ],
+  "roughness": 0.5304410457611084,
+  "opacity": 0.8941364288330078,
+  "digest": "fdfb28209d02eafaed2f4796f0dd7e63dc8e9f0bd64596f9bf9d6228abe2878e"
+ },
+ {
+  "key": "BlottingPaper",
+  "name": "Blotting paper",
+  "source": "Blotting paper",
+  "family": "absorbent stock",
+  "structure": "thick open fibrous web with raised felt side",
+  "finish": "unpressed",
+  "composition": "unsized open cotton pulp",
+  "profile": {
+   "technique": "blotter",
+   "detail": "pulp",
+   "section": "sheet",
+   "chartCm": [
+    3.7,
+    4.8,
+    0.053
+   ],
+   "formation": [
+    11,
+    8,
+    15
+   ],
+   "palette": [
+    "804339",
+    "b97766",
+    "d49688",
+    "efc8b0"
+   ],
+   "roughRange": [
+    0.74,
+    0.98
+   ],
+   "coat": 0.0,
+   "sheen": 0.36,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.7,
+   "heightCm": 4.8,
+   "coat": 0.0,
+   "sheen": 0.36000001430511475,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.05299999937415123,
+   "surface": "StockBlottingPaper",
+   "pigment": "StockBlottingPaperPigment.outColor",
+   "parameters": "StockBlottingPaperReading.output",
+   "shape": "StockBlottingPaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "8b49e571-a1c4-5fe1-a846-29dfdfbcfb9a",
+  "cm": [
+   3.7,
+   4.8,
+   0.05299999937415123
+  ],
+  "roughness": 0.8675763607025146,
+  "opacity": 1.0,
+  "digest": "f53087e15b61138c72208817a4d119b149faf7b9363088bd1e95ffccdcfbe78b"
+ },
+ {
+  "key": "MarbledEndpaper",
+  "name": "Marbled endpaper",
+  "source": "Marbled endpaper",
+  "family": "decorated paper",
+  "structure": "dragged nonpareil comb over nested colour pools",
+  "finish": "burnished",
+  "composition": "rag paper, floating pigments and alum",
+  "profile": {
+   "technique": "marble",
+   "detail": "paper",
+   "section": "sheet",
+   "chartCm": [
+    14.0,
+    18.0,
+    0.012
+   ],
+   "formation": [
+    21,
+    6,
+    8
+   ],
+   "palette": [
+    "1e2725",
+    "344b52",
+    "9c5234",
+    "d0b67e"
+   ],
+   "roughRange": [
+    0.32,
+    0.72
+   ],
+   "coat": 0.13,
+   "sheen": 0.04,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 14.0,
+   "heightCm": 18.0,
+   "coat": 0.12999999523162842,
+   "sheen": 0.03999999910593033,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.012000000104308128,
+   "surface": "StockMarbledEndpaper",
+   "pigment": "StockMarbledEndpaperPigment.outColor",
+   "parameters": "StockMarbledEndpaperReading.output",
+   "shape": "StockMarbledEndpaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+  "cm": [
+   14.0,
+   18.0,
+   0.012000000104308128
+  ],
+  "roughness": 0.5584877729415894,
+  "opacity": 1.0,
+  "digest": "8e4dd7a215603099e948f54bbd9acf9e97848f69df859c8b424ba06a997a8ce4"
+ },
+ {
+  "key": "WoodPulpNewsprint",
+  "name": "Wood-pulp newsprint",
+  "source": "Wood-pulp newsprint",
+  "family": "machine paper",
+  "structure": "long alternating machine streaks with dark woody flecks",
+  "finish": "machine finished",
+  "composition": "mechanical wood pulp",
+  "profile": {
+   "technique": "news",
+   "detail": "pulp",
+   "section": "sheet",
+   "chartCm": [
+    5.7,
+    7.0,
+    0.019
+   ],
+   "formation": [
+    23,
+    9,
+    0
+   ],
+   "palette": [
+    "837154",
+    "b49d77",
+    "c8b58d",
+    "e0d1ae"
+   ],
+   "roughRange": [
+    0.59,
+    0.91
+   ],
+   "coat": 0.01,
+   "sheen": 0.16,
+   "coverage": 0.92,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.7,
+   "heightCm": 7.0,
+   "coat": 0.009999999776482582,
+   "sheen": 0.1599999964237213,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.01899999938905239,
+   "surface": "StockWoodPulpNewsprint",
+   "pigment": "StockWoodPulpNewsprintPigment.outColor",
+   "parameters": "StockWoodPulpNewsprintReading.output",
+   "shape": "StockWoodPulpNewsprintBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "83776f99-e29e-5a27-9d52-8557f09ef940",
+  "cm": [
+   5.7,
+   7.0,
+   0.01899999938905239
+  ],
+  "roughness": 0.7677240371704102,
+  "opacity": 0.8656142950057983,
+  "digest": "8261a54ca0d142f62457124293218f879ff844d8a360ab4660493c1c23ba1813"
+ },
+ {
+  "key": "BrownWrappingPaper",
+  "name": "Brown wrapping paper",
+  "source": "Brown wrapping paper",
+  "family": "machine paper",
+  "structure": "ropey fibre and broad press bands",
+  "finish": "machine glazed face",
+  "composition": "coarse bast and wood pulp",
+  "profile": {
+   "technique": "wrapper",
+   "detail": "pulp",
+   "section": "sheet",
+   "chartCm": [
+    8.0,
+    11.0,
+    0.027
+   ],
+   "formation": [
+    13,
+    5,
+    0
+   ],
+   "palette": [
+    "623f25",
+    "8d613c",
+    "ac8454",
+    "c59e71"
+   ],
+   "roughRange": [
+    0.42,
+    0.79
+   ],
+   "coat": 0.09,
+   "sheen": 0.06,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 8.0,
+   "heightCm": 11.0,
+   "coat": 0.09000000357627869,
+   "sheen": 0.05999999865889549,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.027000000700354576,
+   "surface": "StockBrownWrappingPaper",
+   "pigment": "StockBrownWrappingPaperPigment.outColor",
+   "parameters": "StockBrownWrappingPaperReading.output",
+   "shape": "StockBrownWrappingPaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "42b7fc66-800c-5589-8555-6bdf91ba62e9",
+  "cm": [
+   8.0,
+   11.0,
+   0.027000000700354576
+  ],
+  "roughness": 0.6266226172447205,
+  "opacity": 1.0,
+  "digest": "5710cdf01907d14c90d8ee9ad3a9a371f924df39e07c3845f95943a8cd9b0ce8"
+ },
+ {
+  "key": "Strawboard",
+  "name": "Strawboard",
+  "source": "Strawboard",
+  "family": "binding board",
+  "structure": "flat clipped husk strips in ochre stock",
+  "finish": "wet pressed",
+  "composition": "beaten straw",
+  "profile": {
+   "technique": "straw",
+   "detail": "card",
+   "section": "board",
+   "chartCm": [
+    8.4,
+    7.6,
+    0.078
+   ],
+   "formation": [
+    28,
+    11,
+    34
+   ],
+   "palette": [
+    "51321d",
+    "896038",
+    "b99057",
+    "d8ae77"
+   ],
+   "roughRange": [
+    0.61,
+    0.94
+   ],
+   "coat": 0.0,
+   "sheen": 0.11,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 8.4,
+   "heightCm": 7.6,
+   "coat": 0.0,
+   "sheen": 0.10999999940395355,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.07800000160932541,
+   "surface": "StockStrawboard",
+   "pigment": "StockStrawboardPigment.outColor",
+   "parameters": "StockStrawboardReading.output",
+   "shape": "StockStrawboardBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "33600583-9a96-5818-9865-1e378d4e4e60",
+  "cm": [
+   8.4,
+   7.6,
+   0.07800000160932541
+  ],
+  "roughness": 0.7854050397872925,
+  "opacity": 1.0,
+  "digest": "8e33ac9ef1f16e02ff064eb9d1ed504948da1f7c2e8fa965d17531dfb33bffa5"
+ },
+ {
+  "key": "Millboard",
+  "name": "Millboard",
+  "source": "Millboard",
+  "family": "binding board",
+  "structure": "dense laminated board with compressed knots",
+  "finish": "hard rolled",
+  "composition": "rope waste and rag pulp",
+  "profile": {
+   "technique": "mill",
+   "detail": "card",
+   "section": "board",
+   "chartCm": [
+    7.5,
+    7.5,
+    0.043
+   ],
+   "formation": [
+    18,
+    12,
+    7
+   ],
+   "palette": [
+    "413a32",
+    "675c47",
+    "94856c",
+    "b7ac8b"
+   ],
+   "roughRange": [
+    0.55,
+    0.87
+   ],
+   "coat": 0.03,
+   "sheen": 0.08,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 7.5,
+   "heightCm": 7.5,
+   "coat": 0.029999999329447746,
+   "sheen": 0.07999999821186066,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.0430000014603138,
+   "surface": "StockMillboard",
+   "pigment": "StockMillboardPigment.outColor",
+   "parameters": "StockMillboardReading.output",
+   "shape": "StockMillboardBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "6a7179c2-d777-5942-8799-d767293542be",
+  "cm": [
+   7.5,
+   7.5,
+   0.0430000014603138
+  ],
+  "roughness": 0.7736244201660156,
+  "opacity": 1.0,
+  "digest": "27ba00cad80960b22e9e89eb53b3d397ecde565045d283ba50404ee5f85da4ab"
+ },
+ {
+  "key": "Pasteboard",
+  "name": "Pasteboard",
+  "source": "Pasteboard",
+  "family": "binding board",
+  "structure": "multiple sheets pasted with a flush overlapped edge",
+  "finish": "under pressure",
+  "composition": "laminated paper and starch paste",
+  "profile": {
+   "technique": "pasteboard",
+   "detail": "card",
+   "section": "board",
+   "chartCm": [
+    8.0,
+    9.6,
+    0.029
+   ],
+   "formation": [
+    5,
+    17,
+    -4
+   ],
+   "palette": [
+    "806c52",
+    "a38e6d",
+    "c1ac82",
+    "dac8a3"
+   ],
+   "roughRange": [
+    0.54,
+    0.84
+   ],
+   "coat": 0.01,
+   "sheen": 0.08,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 8.0,
+   "heightCm": 9.6,
+   "coat": 0.009999999776482582,
+   "sheen": 0.07999999821186066,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.028999999165534973,
+   "surface": "StockPasteboard",
+   "pigment": "StockPasteboardPigment.outColor",
+   "parameters": "StockPasteboardReading.output",
+   "shape": "StockPasteboardBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "9e4fe627-3da9-573c-92cf-07cbac5d62ad",
+  "cm": [
+   8.0,
+   9.6,
+   0.028999999165534973
+  ],
+  "roughness": 0.6991117596626282,
+  "opacity": 1.0,
+  "digest": "7d155d1f2733ca7514929a47b18ba4568f745ceeb64477aaeb55c18791354025"
+ },
+ {
+  "key": "Bookcloth",
+  "name": "Bookcloth",
+  "source": "Bookcloth",
+  "family": "binding cloth",
+  "structure": "filled vertical ends and rounded cross threads",
+  "finish": "calendered",
+  "composition": "plain cotton, starch, pigment",
+  "profile": {
+   "technique": "book",
+   "detail": "woven",
+   "section": "wrap",
+   "chartCm": [
+    2.7,
+    2.4,
+    0.023
+   ],
+   "formation": [
+    52,
+    46,
+    0
+   ],
+   "palette": [
+    "142722",
+    "20403a",
+    "375e4f",
+    "66826b"
+   ],
+   "roughRange": [
+    0.38,
+    0.73
+   ],
+   "coat": 0.13,
+   "sheen": 0.09,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 2.7,
+   "heightCm": 2.4,
+   "coat": 0.12999999523162842,
+   "sheen": 0.09000000357627869,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.023000000044703484,
+   "surface": "StockBookcloth",
+   "pigment": "StockBookclothPigment.outColor",
+   "parameters": "StockBookclothReading.output",
+   "shape": "StockBookclothBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "d37c4b7d-5107-5b40-9900-ae9e4ada49b2",
+  "cm": [
+   2.7,
+   2.4,
+   0.023000000044703484
+  ],
+  "roughness": 0.571039617061615,
+  "opacity": 1.0,
+  "digest": "41ae8bb848eaaea745094309cfbf8dae8ea51f3e11a0eec8d1b53418f8c9e192"
+ },
+ {
+  "key": "PapierMache",
+  "name": "Papier-mâché",
+  "source": "Papier-mâché",
+  "family": "moulded paper",
+  "structure": "pressed pulp aggregate following modelling tool",
+  "finish": "ground smooth",
+  "composition": "waste pulp, paste, chalk",
+  "profile": {
+   "technique": "mould",
+   "detail": "card",
+   "section": "rind",
+   "chartCm": [
+    8.3,
+    8.1,
+    0.092
+   ],
+   "formation": [
+    15,
+    19,
+    18
+   ],
+   "palette": [
+    "534230",
+    "826c52",
+    "a9956f",
+    "c3b694"
+   ],
+   "roughRange": [
+    0.54,
+    0.87
+   ],
+   "coat": 0.01,
+   "sheen": 0.12,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 8.3,
+   "heightCm": 8.1,
+   "coat": 0.009999999776482582,
+   "sheen": 0.11999999731779099,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.09200000017881393,
+   "surface": "StockPapierMache",
+   "pigment": "StockPapierMachePigment.outColor",
+   "parameters": "StockPapierMacheReading.output",
+   "shape": "StockPapierMacheBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "e1f55490-99b6-5060-891a-16c15a1f1889",
+  "cm": [
+   8.3,
+   8.1,
+   0.09200000017881393
+  ],
+  "roughness": 0.7164831161499023,
+  "opacity": 1.0,
+  "digest": "ae3bb2d24668fe0cff7281925a7c0067decc05bf8b1b8f78a4b0d2992f139e76"
+ },
+ {
+  "key": "JapannedPapierMache",
+  "name": "Japanned papier-mâché",
+  "source": "Japanned papier-mâché",
+  "family": "moulded paper",
+  "structure": "flattened foil flakes under varnish",
+  "finish": "japanned",
+  "composition": "laminated pulp, black varnish, shell dust",
+  "profile": {
+   "technique": "japan",
+   "detail": "foil",
+   "section": "rind",
+   "chartCm": [
+    8.4,
+    7.2,
+    0.017
+   ],
+   "formation": [
+    9,
+    14,
+    23
+   ],
+   "palette": [
+    "0e1014",
+    "1a1718",
+    "593d2a",
+    "d4ac6b"
+   ],
+   "roughRange": [
+    0.085,
+    0.32
+   ],
+   "coat": 0.84,
+   "sheen": 0.01,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 8.4,
+   "heightCm": 7.2,
+   "coat": 0.8399999737739563,
+   "sheen": 0.009999999776482582,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.017000000923871994,
+   "surface": "StockJapannedPapierMache",
+   "pigment": "StockJapannedPapierMachePigment.outColor",
+   "parameters": "StockJapannedPapierMacheReading.output",
+   "shape": "StockJapannedPapierMacheBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "353b0833-9a44-534b-bbae-8d4ee52b61e7",
+  "cm": [
+   8.4,
+   7.2,
+   0.017000000923871994
+  ],
+  "roughness": 0.26292407512664795,
+  "opacity": 1.0,
+  "digest": "76454ed49fbad16769ef8ab976c34ba8caa0ec9eb68597295e3e9fbdc257a498"
+ },
+ {
+  "key": "CottonRagCard",
+  "name": "Cotton-rag card",
+  "source": "Cotton-rag card",
+  "family": "artists board",
+  "structure": "heavy felt side with slight platen trace",
+  "finish": "pressed and trimmed",
+  "composition": "thick white cotton rag",
+  "profile": {
+   "technique": "ragcard",
+   "detail": "pulp",
+   "section": "board",
+   "chartCm": [
+    4.6,
+    6.3,
+    0.028
+   ],
+   "formation": [
+    12,
+    10,
+    23
+   ],
+   "palette": [
+    "978870",
+    "beae93",
+    "d8c9ae",
+    "eee4cd"
+   ],
+   "roughRange": [
+    0.55,
+    0.86
+   ],
+   "coat": 0.04,
+   "sheen": 0.14,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.6,
+   "heightCm": 6.3,
+   "coat": 0.03999999910593033,
+   "sheen": 0.14000000059604645,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.02800000086426735,
+   "surface": "StockCottonRagCard",
+   "pigment": "StockCottonRagCardPigment.outColor",
+   "parameters": "StockCottonRagCardReading.output",
+   "shape": "StockCottonRagCardBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "9a934ef0-49d8-5579-a073-a9ef88b64212",
+  "cm": [
+   4.6,
+   6.3,
+   0.02800000086426735
+  ],
+  "roughness": 0.733817458152771,
+  "opacity": 1.0,
+  "digest": "a7877af8f6e6fe98a009146e0f9ca5b3982498598953261a3b200b64a7cf2a8f"
+ },
+ {
+  "key": "OiledPaper",
+  "name": "Oiled paper",
+  "source": "Oiled paper",
+  "family": "treated stock",
+  "structure": "translucent saturated fibres with brush lap",
+  "finish": "oil brushed",
+  "composition": "thin paper with drying oil",
+  "profile": {
+   "technique": "oiled",
+   "detail": "paper",
+   "section": "sheet",
+   "chartCm": [
+    8.4,
+    7.6,
+    0.019
+   ],
+   "formation": [
+    8,
+    12,
+    -13
+   ],
+   "palette": [
+    "684128",
+    "9d6f38",
+    "c39c5b",
+    "ddbe83"
+   ],
+   "roughRange": [
+    0.26,
+    0.62
+   ],
+   "coat": 0.38,
+   "sheen": 0.01,
+   "coverage": 0.65,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 8.4,
+   "heightCm": 7.6,
+   "coat": 0.3799999952316284,
+   "sheen": 0.009999999776482582,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.01899999938905239,
+   "surface": "StockOiledPaper",
+   "pigment": "StockOiledPaperPigment.outColor",
+   "parameters": "StockOiledPaperReading.output",
+   "shape": "StockOiledPaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "2c058d86-e7ef-5dc9-be90-4438ccab50ad",
+  "cm": [
+   8.4,
+   7.6,
+   0.01899999938905239
+  ],
+  "roughness": 0.47489798069000244,
+  "opacity": 0.6159963607788086,
+  "digest": "d77996c93eca96c95d7ecc76002813c2ada74e8d0fce6002742e6a5accd6f194"
+ },
+ {
+  "key": "LithographicInk",
+  "name": "Lithographic ink",
+  "source": "Lithographic ink",
+  "family": "printing medium",
+  "structure": "broad stone grain and scattered thin crayon texture",
+  "finish": "stone transfer",
+  "composition": "greasy carbon printing ink on paper",
+  "profile": {
+   "technique": "litho",
+   "detail": "ink",
+   "section": "sheet",
+   "chartCm": [
+    3.3,
+    3.1,
+    0.007
+   ],
+   "formation": [
+    37,
+    31,
+    31
+   ],
+   "palette": [
+    "121413",
+    "252822",
+    "44423b",
+    "a79578"
+   ],
+   "roughRange": [
+    0.33,
+    0.64
+   ],
+   "coat": 0.16,
+   "sheen": 0.02,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.3,
+   "heightCm": 3.1,
+   "coat": 0.1599999964237213,
+   "sheen": 0.019999999552965164,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.007000000216066837,
+   "surface": "StockLithographicInk",
+   "pigment": "StockLithographicInkPigment.outColor",
+   "parameters": "StockLithographicInkReading.output",
+   "shape": "StockLithographicInkBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "e8a02689-6d8f-5e1b-a401-848ec208c15f",
+  "cm": [
+   3.3,
+   3.1,
+   0.007000000216066837
+  ],
+  "roughness": 0.5442739725112915,
+  "opacity": 1.0,
+  "digest": "762aa7a231a846ae81f1292428c01dca35c9c66520c6fda00451506f5ce25a23"
+ },
+ {
+  "key": "IronGallInk",
+  "name": "Iron gall ink",
+  "source": "Iron gall ink",
+  "family": "writing medium",
+  "structure": "pen strokes with edge flow into paper fibres",
+  "finish": "wicked dry",
+  "composition": "iron gall ink on rag paper",
+  "profile": {
+   "technique": "pen",
+   "detail": "ink",
+   "section": "sheet",
+   "chartCm": [
+    4.2,
+    3.4,
+    0.006
+   ],
+   "formation": [
+    5,
+    6,
+    -17
+   ],
+   "palette": [
+    "1d141b",
+    "36232a",
+    "6d4335",
+    "c1a676"
+   ],
+   "roughRange": [
+    0.47,
+    0.83
+   ],
+   "coat": 0.04,
+   "sheen": 0.04,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.2,
+   "heightCm": 3.4,
+   "coat": 0.03999999910593033,
+   "sheen": 0.03999999910593033,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.006000000052154064,
+   "surface": "StockIronGallInk",
+   "pigment": "StockIronGallInkPigment.outColor",
+   "parameters": "StockIronGallInkReading.output",
+   "shape": "StockIronGallInkBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "78e0c73d-6c10-51b4-8a9f-c3e79840b03b",
+  "cm": [
+   4.2,
+   3.4,
+   0.006000000052154064
+  ],
+  "roughness": 0.6926192045211792,
+  "opacity": 1.0,
+  "digest": "80a28390da9a46c7865965d26a62e2becedf799374e06093e2c7ef99f12dc367"
+ },
+ {
+  "key": "PrintersInk",
+  "name": "Printer’s ink",
+  "source": "Printer’s ink",
+  "family": "printing medium",
+  "structure": "compressed relief impression and ink squeeze rim",
+  "finish": "letterpress",
+  "composition": "lampblack, oil varnish, paper",
+  "profile": {
+   "technique": "type",
+   "detail": "ink",
+   "section": "sheet",
+   "chartCm": [
+    3.8,
+    3.6,
+    0.012
+   ],
+   "formation": [
+    5,
+    7,
+    0
+   ],
+   "palette": [
+    "101113",
+    "24201b",
+    "71583d",
+    "c8af83"
+   ],
+   "roughRange": [
+    0.3,
+    0.66
+   ],
+   "coat": 0.23,
+   "sheen": 0.02,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.8,
+   "heightCm": 3.6,
+   "coat": 0.23000000417232513,
+   "sheen": 0.019999999552965164,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.012000000104308128,
+   "surface": "StockPrintersInk",
+   "pigment": "StockPrintersInkPigment.outColor",
+   "parameters": "StockPrintersInkReading.output",
+   "shape": "StockPrintersInkBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "2e846f20-63c6-5037-b1da-4c554cdd12f7",
+  "cm": [
+   3.8,
+   3.6,
+   0.012000000104308128
+  ],
+  "roughness": 0.5958404541015625,
+  "opacity": 1.0,
+  "digest": "624212f8f57122c80393fc31e15e9fbf5d8e0b4e678d72dec98e81c91639cb98"
+ },
+ {
+  "key": "SealingWax",
+  "name": "Sealing wax",
+  "source": "Sealing wax",
+  "family": "seal medium",
+  "structure": "impressed circular die and pooled raised outer bead",
+  "finish": "pressed seal",
+  "composition": "shellac, resin, mineral pigment",
+  "profile": {
+   "technique": "seal",
+   "detail": "wax",
+   "section": "rind",
+   "chartCm": [
+    3.8,
+    3.8,
+    0.18
+   ],
+   "formation": [
+    1,
+    1,
+    0
+   ],
+   "palette": [
+    "390f12",
+    "791b18",
+    "a13223",
+    "d36843"
+   ],
+   "roughRange": [
+    0.18,
+    0.49
+   ],
+   "coat": 0.53,
+   "sheen": 0.01,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.8,
+   "heightCm": 3.8,
+   "coat": 0.5299999713897705,
+   "sheen": 0.009999999776482582,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.18000000715255737,
+   "surface": "StockSealingWax",
+   "pigment": "StockSealingWaxPigment.outColor",
+   "parameters": "StockSealingWaxReading.output",
+   "shape": "StockSealingWaxBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "e3d55379-9d02-54ce-b065-534557b4900d",
+  "cm": [
+   3.8,
+   3.8,
+   0.18000000715255737
+  ],
+  "roughness": 0.43458396196365356,
+  "opacity": 1.0,
+  "digest": "255091baf99dd282ee3ca5cbeb9772105e5f2cedac000b6b7e244233a10f8993"
+ },
+ {
+  "key": "GumArabic",
+  "name": "Gum arabic",
+  "source": "Gum arabic",
+  "family": "adhesive",
+  "structure": "shallow overlapping brush furrows and sparse beads",
+  "finish": "air dried",
+  "composition": "acacia gum film",
+  "profile": {
+   "technique": "gum",
+   "detail": "resin",
+   "section": "sheet",
+   "chartCm": [
+    3.3,
+    4.4,
+    0.012
+   ],
+   "formation": [
+    21,
+    9,
+    13
+   ],
+   "palette": [
+    "74431d",
+    "aa7841",
+    "d6a665",
+    "edd19d"
+   ],
+   "roughRange": [
+    0.14,
+    0.44
+   ],
+   "coat": 0.48,
+   "sheen": 0.01,
+   "coverage": 0.44,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.3,
+   "heightCm": 4.4,
+   "coat": 0.47999998927116394,
+   "sheen": 0.009999999776482582,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.012000000104308128,
+   "surface": "StockGumArabic",
+   "pigment": "StockGumArabicPigment.outColor",
+   "parameters": "StockGumArabicReading.output",
+   "shape": "StockGumArabicBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "e46f79b6-fa29-5043-82ea-e935b26d042d",
+  "cm": [
+   3.3,
+   4.4,
+   0.012000000104308128
+  ],
+  "roughness": 0.30247965455055237,
+  "opacity": 0.4098275899887085,
+  "digest": "7d1e7f25760f5a34ce00c97d529ca51ba6453fc6e1aefb3514532bf968d5bf14"
+ },
+ {
+  "key": "StarchPaste",
+  "name": "Starch paste",
+  "source": "Starch paste",
+  "family": "adhesive",
+  "structure": "soft spatula wakes over swollen granules",
+  "finish": "spread thin",
+  "composition": "wheat starch paste",
+  "profile": {
+   "technique": "starch",
+   "detail": "resin",
+   "section": "sheet",
+   "chartCm": [
+    5.0,
+    4.2,
+    0.048
+   ],
+   "formation": [
+    8,
+    6,
+    32
+   ],
+   "palette": [
+    "a18660",
+    "c8ad84",
+    "e3d2a7",
+    "f9edca"
+   ],
+   "roughRange": [
+    0.42,
+    0.76
+   ],
+   "coat": 0.23,
+   "sheen": 0.01,
+   "coverage": 0.79,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.0,
+   "heightCm": 4.2,
+   "coat": 0.23000000417232513,
+   "sheen": 0.009999999776482582,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.04800000041723251,
+   "surface": "StockStarchPaste",
+   "pigment": "StockStarchPastePigment.outColor",
+   "parameters": "StockStarchPasteReading.output",
+   "shape": "StockStarchPasteBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "fef14fff-e969-5df9-b9c3-bf4d682689cc",
+  "cm": [
+   5.0,
+   4.2,
+   0.04800000041723251
+  ],
+  "roughness": 0.6031746864318848,
+  "opacity": 0.745131254196167,
+  "digest": "74379276d469c20a6f1cb126e354a7deed6c913b97b2feaaedeb8cfacd66edec"
+ },
+ {
+  "key": "HideGlue",
+  "name": "Hide glue",
+  "source": "Hide glue",
+  "family": "adhesive",
+  "structure": "brush furrows with contracted adhesive beads",
+  "finish": "gelled",
+  "composition": "animal collagen",
+  "profile": {
+   "technique": "hideglue",
+   "detail": "resin",
+   "section": "sheet",
+   "chartCm": [
+    5.7,
+    4.7,
+    0.061
+   ],
+   "formation": [
+    13,
+    6,
+    -7
+   ],
+   "palette": [
+    "62311c",
+    "9d5826",
+    "c18943",
+    "e0b176"
+   ],
+   "roughRange": [
+    0.21,
+    0.62
+   ],
+   "coat": 0.39,
+   "sheen": 0.01,
+   "coverage": 0.73,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.7,
+   "heightCm": 4.7,
+   "coat": 0.38999998569488525,
+   "sheen": 0.009999999776482582,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.061000000685453415,
+   "surface": "StockHideGlue",
+   "pigment": "StockHideGluePigment.outColor",
+   "parameters": "StockHideGlueReading.output",
+   "shape": "StockHideGlueBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8",
+  "cm": [
+   5.7,
+   4.7,
+   0.061000000685453415
+  ],
+  "roughness": 0.5125097632408142,
+  "opacity": 0.6721419095993042,
+  "digest": "ea029a2d38e8a5e8f468eb12348ea5a2915e7d04d1a8fbe0479493ef362afb39"
+ },
+ {
+  "key": "Isinglass",
+  "name": "Isinglass",
+  "source": "Isinglass",
+  "family": "adhesive",
+  "structure": "fine long fibre with clear adhesive meniscus",
+  "finish": "thin transparent film",
+  "composition": "fish swim bladder collagen",
+  "profile": {
+   "technique": "isinglass",
+   "detail": "resin",
+   "section": "sheet",
+   "chartCm": [
+    3.1,
+    4.0,
+    0.009
+   ],
+   "formation": [
+    33,
+    12,
+    8
+   ],
+   "palette": [
+    "957749",
+    "b8a579",
+    "dccda2",
+    "f6eccd"
+   ],
+   "roughRange": [
+    0.14,
+    0.39
+   ],
+   "coat": 0.43,
+   "sheen": 0.0,
+   "coverage": 0.31,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.1,
+   "heightCm": 4.0,
+   "coat": 0.4300000071525574,
+   "sheen": 0.0,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.008999999612569809,
+   "surface": "StockIsinglass",
+   "pigment": "StockIsinglassPigment.outColor",
+   "parameters": "StockIsinglassReading.output",
+   "shape": "StockIsinglassBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "a1c8fbce-34f9-5326-80a1-0471d6a10865",
+  "cm": [
+   3.1,
+   4.0,
+   0.008999999612569809
+  ],
+  "roughness": 0.27548927068710327,
+  "opacity": 0.29384708404541016,
+  "digest": "55c1d61138156af5f60f75d51296846006264f1a79c77c779f143c69193145e0"
+ },
+ {
+  "key": "GelatinEmulsion",
+  "name": "Gelatin emulsion",
+  "source": "Gelatin emulsion",
+  "family": "photographic stock",
+  "structure": "settled emulsion on smooth support",
+  "finish": "flow coated",
+  "composition": "gelatine binder and silver salt grains",
+  "profile": {
+   "technique": "gelatin",
+   "detail": "resin",
+   "section": "board",
+   "chartCm": [
+    2.7,
+    3.5,
+    0.005
+   ],
+   "formation": [
+    26,
+    24,
+    3
+   ],
+   "palette": [
+    "4c4842",
+    "817566",
+    "a99e88",
+    "d5c6a6"
+   ],
+   "roughRange": [
+    0.16,
+    0.43
+   ],
+   "coat": 0.45,
+   "sheen": 0.0,
+   "coverage": 0.89,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 2.7,
+   "heightCm": 3.5,
+   "coat": 0.44999998807907104,
+   "sheen": 0.0,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.004999999888241291,
+   "surface": "StockGelatinEmulsion",
+   "pigment": "StockGelatinEmulsionPigment.outColor",
+   "parameters": "StockGelatinEmulsionReading.output",
+   "shape": "StockGelatinEmulsionBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "a7fdb738-feb6-58b1-85f5-69705381441b",
+  "cm": [
+   2.7,
+   3.5,
+   0.004999999888241291
+  ],
+  "roughness": 0.35231736302375793,
+  "opacity": 0.8260787725448608,
+  "digest": "bc6c595c09331282eea352728ff70a3d8654193629306f0521e0a12d494c1c67"
+ },
+ {
+  "key": "AlbumenPrintStock",
+  "name": "Albumen print stock",
+  "source": "",
+  "family": "photographic stock",
+  "structure": "smooth floated coating over visible fibre",
+  "finish": "albumen glazed",
+  "composition": "egg albumen and sensitised paper",
+  "profile": {
+   "technique": "albumen",
+   "detail": "paper",
+   "section": "sheet",
+   "chartCm": [
+    5.1,
+    6.3,
+    0.008
+   ],
+   "formation": [
+    11,
+    17,
+    5
+   ],
+   "palette": [
+    "553725",
+    "80533d",
+    "b4815b",
+    "d9b383"
+   ],
+   "roughRange": [
+    0.18,
+    0.49
+   ],
+   "coat": 0.44,
+   "sheen": 0.01,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.1,
+   "heightCm": 6.3,
+   "coat": 0.4399999976158142,
+   "sheen": 0.009999999776482582,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.00800000037997961,
+   "surface": "StockAlbumenPrintStock",
+   "pigment": "StockAlbumenPrintStockPigment.outColor",
+   "parameters": "StockAlbumenPrintStockReading.output",
+   "shape": "StockAlbumenPrintStockBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "75ac43fb-17b4-551a-8faa-66dd0cd79fe5",
+  "cm": [
+   5.1,
+   6.3,
+   0.00800000037997961
+  ],
+  "roughness": 0.35369250178337097,
+  "opacity": 1.0,
+  "digest": "b965b113eec892d2403cecbf4e074a3bf3e6aed212488cef2421048d8f5991d8"
+ },
+ {
+  "key": "SaltedPrintStock",
+  "name": "Salted print stock",
+  "source": "",
+  "family": "photographic stock",
+  "structure": "image grain within an uncoated fibre surface",
+  "finish": "matte print surface",
+  "composition": "salted writing paper",
+  "profile": {
+   "technique": "salt",
+   "detail": "pulp",
+   "section": "sheet",
+   "chartCm": [
+    5.4,
+    7.0,
+    0.015
+   ],
+   "formation": [
+    23,
+    27,
+    16
+   ],
+   "palette": [
+    "463933",
+    "775648",
+    "a37e63",
+    "d2b891"
+   ],
+   "roughRange": [
+    0.56,
+    0.89
+   ],
+   "coat": 0.01,
+   "sheen": 0.07,
+   "coverage": 0.94,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.4,
+   "heightCm": 7.0,
+   "coat": 0.009999999776482582,
+   "sheen": 0.07000000029802322,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.014999999664723873,
+   "surface": "StockSaltedPrintStock",
+   "pigment": "StockSaltedPrintStockPigment.outColor",
+   "parameters": "StockSaltedPrintStockReading.output",
+   "shape": "StockSaltedPrintStockBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "2eb218bb-6ddf-55e5-b073-2390b8fdfea7",
+  "cm": [
+   5.4,
+   7.0,
+   0.014999999664723873
+  ],
+  "roughness": 0.790810763835907,
+  "opacity": 0.8763101696968079,
+  "digest": "0925f725085e58f95aa45da0aa574a45e810ad87dc7f975e98e8248859664ed6"
+ },
+ {
+  "key": "BlueCopyingPaper",
+  "name": "Blue copying paper",
+  "source": "",
+  "family": "reproduction stock",
+  "structure": "fine brush lap in an unexposed border",
+  "finish": "cyanotype wash",
+  "composition": "iron salts on thin paper",
+  "profile": {
+   "technique": "blue",
+   "detail": "paper",
+   "section": "sheet",
+   "chartCm": [
+    6.1,
+    7.6,
+    0.012
+   ],
+   "formation": [
+    8,
+    17,
+    0
+   ],
+   "palette": [
+    "132337",
+    "1f4160",
+    "447493",
+    "bcc8bf"
+   ],
+   "roughRange": [
+    0.5,
+    0.82
+   ],
+   "coat": 0.01,
+   "sheen": 0.06,
+   "coverage": 0.94,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 6.1,
+   "heightCm": 7.6,
+   "coat": 0.009999999776482582,
+   "sheen": 0.05999999865889549,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.012000000104308128,
+   "surface": "StockBlueCopyingPaper",
+   "pigment": "StockBlueCopyingPaperPigment.outColor",
+   "parameters": "StockBlueCopyingPaperReading.output",
+   "shape": "StockBlueCopyingPaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "2c5455f0-2f28-5060-b34d-dcb047e4eba4",
+  "cm": [
+   6.1,
+   7.6,
+   0.012000000104308128
+  ],
+  "roughness": 0.672748327255249,
+  "opacity": 0.8760426044464111,
+  "digest": "1f90f655e553b720d98ea56f74343c2a7a188d4bf5dd53678fb54da46dd454fa"
+ },
+ {
+  "key": "CombedPastePaper",
+  "name": "Combed paste paper",
+  "source": "",
+  "family": "decorated paper",
+  "structure": "dragged double comb through thick paste",
+  "finish": "polished paste",
+  "composition": "starch pigment on wove stock",
+  "profile": {
+   "technique": "drag",
+   "detail": "paper",
+   "section": "sheet",
+   "chartCm": [
+    12.0,
+    14.0,
+    0.034
+   ],
+   "formation": [
+    17,
+    9,
+    -16
+   ],
+   "palette": [
+    "3c161b",
+    "75342b",
+    "b46d41",
+    "dbb77d"
+   ],
+   "roughRange": [
+    0.37,
+    0.71
+   ],
+   "coat": 0.11,
+   "sheen": 0.03,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 12.0,
+   "heightCm": 14.0,
+   "coat": 0.10999999940395355,
+   "sheen": 0.029999999329447746,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.03400000184774399,
+   "surface": "StockCombedPastePaper",
+   "pigment": "StockCombedPastePaperPigment.outColor",
+   "parameters": "StockCombedPastePaperReading.output",
+   "shape": "StockCombedPastePaperBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "bada0dd7-5e24-545c-8251-21431c8e3726",
+  "cm": [
+   12.0,
+   14.0,
+   0.03400000184774399
+  ],
+  "roughness": 0.5747538805007935,
+  "opacity": 1.0,
+  "digest": "39fd6d8d43ec8ec347ebd9c303ae68d8ddd2e6398397023872f745a2193d562e"
+ },
+ {
+  "key": "StormontMarbling",
+  "name": "Stormont marbling",
+  "source": "",
+  "family": "decorated paper",
+  "structure": "small dispersed pale holes across broad pools",
+  "finish": "transferred",
+  "composition": "floating colour and dispersant on paper",
+  "profile": {
+   "technique": "stormont",
+   "detail": "paper",
+   "section": "sheet",
+   "chartCm": [
+    13.0,
+    16.0,
+    0.014
+   ],
+   "formation": [
+    6,
+    8,
+    17
+   ],
+   "palette": [
+    "141a2e",
+    "2c425f",
+    "9e744b",
+    "d6bc8e"
+   ],
+   "roughRange": [
+    0.4,
+    0.73
+   ],
+   "coat": 0.1,
+   "sheen": 0.035,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 13.0,
+   "heightCm": 16.0,
+   "coat": 0.10000000149011612,
+   "sheen": 0.03500000014901161,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.014000000432133675,
+   "surface": "StockStormontMarbling",
+   "pigment": "StockStormontMarblingPigment.outColor",
+   "parameters": "StockStormontMarblingReading.output",
+   "shape": "StockStormontMarblingBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "816aece4-6704-56a4-8652-e959c0188c4a",
+  "cm": [
+   13.0,
+   16.0,
+   0.014000000432133675
+  ],
+  "roughness": 0.6366344690322876,
+  "opacity": 1.0,
+  "digest": "25f09df597d22aab8a423093be0be76c94ecef509d2f6ed90cdcae7eba63c34a"
+ },
+ {
+  "key": "GiltPageEdges",
+  "name": "Gilt page edges",
+  "source": "",
+  "family": "edge treatment",
+  "structure": "fine cut edge lines under leaf joints",
+  "finish": "agate burnished",
+  "composition": "stacked rag leaves, bole, beaten gold",
+  "profile": {
+   "technique": "edge",
+   "detail": "foil",
+   "section": "board",
+   "chartCm": [
+    5.4,
+    2.2,
+    0.027
+   ],
+   "formation": [
+    2,
+    96,
+    0
+   ],
+   "palette": [
+    "633415",
+    "a56929",
+    "d6a347",
+    "f5d77c"
+   ],
+   "roughRange": [
+    0.15,
+    0.4
+   ],
+   "coat": 0.56,
+   "sheen": 0.0,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.4,
+   "heightCm": 2.2,
+   "coat": 0.5600000023841858,
+   "sheen": 0.0,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.027000000700354576,
+   "surface": "StockGiltPageEdges",
+   "pigment": "StockGiltPageEdgesPigment.outColor",
+   "parameters": "StockGiltPageEdgesReading.output",
+   "shape": "StockGiltPageEdgesBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "0c85ecde-5fde-5fee-9439-fc16a55886b8",
+  "cm": [
+   5.4,
+   2.2,
+   0.027000000700354576
+  ],
+  "roughness": 0.3650144934654236,
+  "opacity": 1.0,
+  "digest": "25c364fc78fd14c3448665b9ef090a5422621b51658e811da058275074ff7aa9"
+ },
+ {
+  "key": "SprinkledPageEdges",
+  "name": "Sprinkled page edges",
+  "source": "",
+  "family": "edge treatment",
+  "structure": "ruled page strata with larger spots spanning several leaves",
+  "finish": "edge sprinkled",
+  "composition": "stacked paper and coloured droplets",
+  "profile": {
+   "technique": "sprinkled",
+   "detail": "card",
+   "section": "board",
+   "chartCm": [
+    6.2,
+    3.7,
+    0.049
+   ],
+   "formation": [
+    19,
+    83,
+    0
+   ],
+   "palette": [
+    "432726",
+    "865044",
+    "b79972",
+    "ddcca5"
+   ],
+   "roughRange": [
+    0.5,
+    0.85
+   ],
+   "coat": 0.06,
+   "sheen": 0.06,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 6.2,
+   "heightCm": 3.7,
+   "coat": 0.05999999865889549,
+   "sheen": 0.05999999865889549,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.04899999871850014,
+   "surface": "StockSprinkledPageEdges",
+   "pigment": "StockSprinkledPageEdgesPigment.outColor",
+   "parameters": "StockSprinkledPageEdgesReading.output",
+   "shape": "StockSprinkledPageEdgesBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "1cb75858-0a19-591c-bd21-0d2eee6b22fb",
+  "cm": [
+   6.2,
+   3.7,
+   0.04899999871850014
+  ],
+  "roughness": 0.7449622750282288,
+  "opacity": 1.0,
+  "digest": "da2f05d818200deea7d95c57f7c907dbbcfe59b4edac8d7b5f1fe4894544f871"
+ },
+ {
+  "key": "GoldBlockedCase",
+  "name": "Gold blocked case",
+  "source": "",
+  "family": "binding cloth",
+  "structure": "heated block impression with gilt chevrons",
+  "finish": "blocked gold",
+  "composition": "starch filled cotton and leaf gold",
+  "profile": {
+   "technique": "blocked",
+   "detail": "woven",
+   "section": "wrap",
+   "chartCm": [
+    6.8,
+    7.4,
+    0.041
+   ],
+   "formation": [
+    4,
+    6,
+    0
+   ],
+   "palette": [
+    "121c23",
+    "28383b",
+    "997039",
+    "d9ba72"
+   ],
+   "roughRange": [
+    0.22,
+    0.72
+   ],
+   "coat": 0.21,
+   "sheen": 0.05,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 6.8,
+   "heightCm": 7.4,
+   "coat": 0.20999999344348907,
+   "sheen": 0.05000000074505806,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.04100000113248825,
+   "surface": "StockGoldBlockedCase",
+   "pigment": "StockGoldBlockedCasePigment.outColor",
+   "parameters": "StockGoldBlockedCaseReading.output",
+   "shape": "StockGoldBlockedCaseBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "2adb2860-96db-5a23-89a0-e705d0b75304",
+  "cm": [
+   6.8,
+   7.4,
+   0.04100000113248825
+  ],
+  "roughness": 0.6217930912971497,
+  "opacity": 1.0,
+  "digest": "e0713779712cd4c3c415e51b6fc812af835703c26253f99348473f825386bb7a"
+ },
+ {
+  "key": "WovenHeadband",
+  "name": "Woven headband",
+  "source": "",
+  "family": "bookbinding trim",
+  "structure": "paired wraps with a row of tied beads at the shoulder",
+  "finish": "hand sewn",
+  "composition": "silk and linen over a cord core",
+  "profile": {
+   "technique": "headband",
+   "detail": "braid",
+   "section": "wrap",
+   "chartCm": [
+    3.6,
+    1.4,
+    0.086
+   ],
+   "formation": [
+    32,
+    2,
+    0
+   ],
+   "palette": [
+    "2d1920",
+    "783930",
+    "b57b43",
+    "d5ba89"
+   ],
+   "roughRange": [
+    0.31,
+    0.61
+   ],
+   "coat": 0.13,
+   "sheen": 0.36,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 1.4,
+   "coat": 0.12999999523162842,
+   "sheen": 0.36000001430511475,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.0860000029206276,
+   "surface": "StockWovenHeadband",
+   "pigment": "StockWovenHeadbandPigment.outColor",
+   "parameters": "StockWovenHeadbandReading.output",
+   "shape": "StockWovenHeadbandBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "953eea92-c46d-53c6-bee2-a9142859e33b",
+  "cm": [
+   3.6,
+   1.4,
+   0.0860000029206276
+  ],
+  "roughness": 0.46969908475875854,
+  "opacity": 1.0,
+  "digest": "e2b38913ad1a77240654d298b05f35d34e2364572992c8f9da8e5859a7b3cc5e"
+ }
+]

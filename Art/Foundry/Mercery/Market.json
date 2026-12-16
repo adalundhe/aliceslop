@@ -1,0 +1,2198 @@
+[
+ {
+  "key": "StrawBales",
+  "name": "Straw bales",
+  "source": "Straw bales",
+  "family": "field stock",
+  "structure": "flattened stems interrupted by split ends and one taut tie",
+  "finish": "compressed",
+  "composition": "pressed cereal straw, binding twine",
+  "profile": {
+   "technique": "bale",
+   "detail": "stem",
+   "section": "scoop",
+   "chartCm": [
+    26.0,
+    33.0,
+    0.73
+   ],
+   "formation": [
+    42,
+    9,
+    -4
+   ],
+   "palette": [
+    "553318",
+    "966734",
+    "be9654",
+    "e1c88a"
+   ],
+   "roughRange": [
+    0.61,
+    0.93
+   ],
+   "coat": 0.01,
+   "sheen": 0.26,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 26.0,
+   "heightCm": 33.0,
+   "coat": 0.009999999776482582,
+   "sheen": 0.25999999046325684,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.7300000190734863,
+   "surface": "StockStrawBales",
+   "pigment": "StockStrawBalesPigment.outColor",
+   "parameters": "StockStrawBalesReading.output",
+   "shape": "StockStrawBalesBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "4d2228c4-834b-5d67-af83-8bfb2decf6dc",
+  "cm": [
+   26.0,
+   33.0,
+   0.7300000190734863
+  ],
+  "roughness": 0.8313983678817749,
+  "opacity": 1.0,
+  "digest": "9a206568bb76bd92a7c600b09bc3a30a22b39cc0547a7346ec714b561790b38b"
+ },
+ {
+  "key": "Oats",
+  "name": "Oats",
+  "source": "Oats",
+  "family": "cereal grain",
+  "structure": "long slender pointed husks with raised lengthwise ridges",
+  "finish": "winnowed",
+  "composition": "husked oats in the pale outer hull",
+  "profile": {
+   "technique": "oat",
+   "detail": "husk",
+   "section": "scoop",
+   "chartCm": [
+    3.4,
+    4.2,
+    0.194
+   ],
+   "formation": [
+    12,
+    5,
+    13
+   ],
+   "palette": [
+    "593616",
+    "996839",
+    "c0975d",
+    "e5c988"
+   ],
+   "roughRange": [
+    0.51,
+    0.83
+   ],
+   "coat": 0.03,
+   "sheen": 0.16,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.4,
+   "heightCm": 4.2,
+   "coat": 0.029999999329447746,
+   "sheen": 0.1599999964237213,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.1940000057220459,
+   "surface": "StockOats",
+   "pigment": "StockOatsPigment.outColor",
+   "parameters": "StockOatsReading.output",
+   "shape": "StockOatsBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "0fd360a9-cc5c-5891-813a-1644ebaaf5d8",
+  "cm": [
+   3.4,
+   4.2,
+   0.1940000057220459
+  ],
+  "roughness": 0.781474232673645,
+  "opacity": 1.0,
+  "digest": "131bed8589a9bc610d47a2cd7df45e1b7325d7ad433659f62519e00a84cb0a71"
+ },
+ {
+  "key": "Barley",
+  "name": "Barley",
+  "source": "Barley",
+  "family": "cereal grain",
+  "structure": "spindle kernels with husk ribs and dark ventral line",
+  "finish": "winnowed",
+  "composition": "covered barley grain",
+  "profile": {
+   "technique": "barley",
+   "detail": "husk",
+   "section": "scoop",
+   "chartCm": [
+    3.5,
+    4.3,
+    0.228
+   ],
+   "formation": [
+    10,
+    6,
+    -19
+   ],
+   "palette": [
+    "4e2e13",
+    "865625",
+    "be8a45",
+    "dbb470"
+   ],
+   "roughRange": [
+    0.53,
+    0.86
+   ],
+   "coat": 0.04,
+   "sheen": 0.09,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.5,
+   "heightCm": 4.3,
+   "coat": 0.03999999910593033,
+   "sheen": 0.09000000357627869,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.2280000001192093,
+   "surface": "StockBarley",
+   "pigment": "StockBarleyPigment.outColor",
+   "parameters": "StockBarleyReading.output",
+   "shape": "StockBarleyBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "fe6f6fdb-b9d2-55f6-b63f-e645b08e2884",
+  "cm": [
+   3.5,
+   4.3,
+   0.2280000001192093
+  ],
+  "roughness": 0.7806609272956848,
+  "opacity": 1.0,
+  "digest": "ef5426b96e3a2ce4e84ca2a2a2b2e41a5e7bb96a214c010027310bf3d53048bb"
+ },
+ {
+  "key": "WheatGrain",
+  "name": "Wheat grain",
+  "source": "Wheat grain",
+  "family": "cereal grain",
+  "structure": "plump kernels divided by a deep ventral crease",
+  "finish": "winnowed",
+  "composition": "threshed wheat",
+  "profile": {
+   "technique": "wheat",
+   "detail": "seed",
+   "section": "scoop",
+   "chartCm": [
+    3.1,
+    3.2,
+    0.214
+   ],
+   "formation": [
+    8,
+    5,
+    17
+   ],
+   "palette": [
+    "633818",
+    "915627",
+    "c48745",
+    "eac17a"
+   ],
+   "roughRange": [
+    0.48,
+    0.77
+   ],
+   "coat": 0.06,
+   "sheen": 0.09,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.1,
+   "heightCm": 3.2,
+   "coat": 0.05999999865889549,
+   "sheen": 0.09000000357627869,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.21400000154972076,
+   "surface": "StockWheatGrain",
+   "pigment": "StockWheatGrainPigment.outColor",
+   "parameters": "StockWheatGrainReading.output",
+   "shape": "StockWheatGrainBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "9ce55080-b106-54e9-9a8f-92a4f92d8f34",
+  "cm": [
+   3.1,
+   3.2,
+   0.21400000154972076
+  ],
+  "roughness": 0.6958417892456055,
+  "opacity": 1.0,
+  "digest": "e660e91589a9302f9e7e3ecf6e6bff52f22831ec77adebaaa6b7da4e1e59b355"
+ },
+ {
+  "key": "Flour",
+  "name": "Flour",
+  "source": "Flour",
+  "family": "meal",
+  "structure": "fine dull grains and soft clods in settling ridges",
+  "finish": "sifted",
+  "composition": "stone ground wheat flour",
+  "profile": {
+   "technique": "flour",
+   "detail": "flour",
+   "section": "scoop",
+   "chartCm": [
+    6.2,
+    6.1,
+    0.083
+   ],
+   "formation": [
+    13,
+    12,
+    11
+   ],
+   "palette": [
+    "ad936a",
+    "cfba90",
+    "e8dbb5",
+    "f6eccc"
+   ],
+   "roughRange": [
+    0.74,
+    0.99
+   ],
+   "coat": 0.0,
+   "sheen": 0.26,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 6.2,
+   "heightCm": 6.1,
+   "coat": 0.0,
+   "sheen": 0.25999999046325684,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.08299999684095383,
+   "surface": "StockFlour",
+   "pigment": "StockFlourPigment.outColor",
+   "parameters": "StockFlourReading.output",
+   "shape": "StockFlourBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "d6611b5d-e3b8-5a8e-9378-83f2406545cc",
+  "cm": [
+   6.2,
+   6.1,
+   0.08299999684095383
+  ],
+  "roughness": 0.9140923619270325,
+  "opacity": 1.0,
+  "digest": "1514c60902233b624073e0364ff9137f98c6bbdd016462efa4ff43e19039908a"
+ },
+ {
+  "key": "BreadCrust",
+  "name": "Bread crust",
+  "source": "Bread crust",
+  "family": "bakery",
+  "structure": "baked shell split along shallow oven scores with tiny blisters",
+  "finish": "oven browned",
+  "composition": "leavened wheat dough",
+  "profile": {
+   "technique": "crust",
+   "detail": "cell",
+   "section": "rind",
+   "chartCm": [
+    13.0,
+    14.0,
+    0.38
+   ],
+   "formation": [
+    8,
+    5,
+    -14
+   ],
+   "palette": [
+    "461e0c",
+    "8e3f14",
+    "c17a31",
+    "e1b66c"
+   ],
+   "roughRange": [
+    0.45,
+    0.86
+   ],
+   "coat": 0.08,
+   "sheen": 0.05,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 13.0,
+   "heightCm": 14.0,
+   "coat": 0.07999999821186066,
+   "sheen": 0.05000000074505806,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.3799999952316284,
+   "surface": "StockBreadCrust",
+   "pigment": "StockBreadCrustPigment.outColor",
+   "parameters": "StockBreadCrustReading.output",
+   "shape": "StockBreadCrustBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "e1fde9ca-3853-5457-8630-becd3c5a74e4",
+  "cm": [
+   13.0,
+   14.0,
+   0.3799999952316284
+  ],
+  "roughness": 0.6527210474014282,
+  "opacity": 1.0,
+  "digest": "25469579ffc30161b5b1d40be5e5f66cdc8bf329a4a5eaeb6b75e5a9783d5f47"
+ },
+ {
+  "key": "CutBread",
+  "name": "Cut bread",
+  "source": "Cut bread",
+  "family": "bakery",
+  "structure": "opened gas cells of several sizes leaving narrow walls",
+  "finish": "knife cut",
+  "composition": "wheat crumb",
+  "profile": {
+   "technique": "crumb",
+   "detail": "cell",
+   "section": "sheet",
+   "chartCm": [
+    5.1,
+    6.2,
+    0.245
+   ],
+   "formation": [
+    14,
+    16,
+    13
+   ],
+   "palette": [
+    "764124",
+    "b17a47",
+    "d2ad76",
+    "efd8a1"
+   ],
+   "roughRange": [
+    0.63,
+    0.95
+   ],
+   "coat": 0.0,
+   "sheen": 0.19,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.1,
+   "heightCm": 6.2,
+   "coat": 0.0,
+   "sheen": 0.1899999976158142,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.24500000476837158,
+   "surface": "StockCutBread",
+   "pigment": "StockCutBreadPigment.outColor",
+   "parameters": "StockCutBreadReading.output",
+   "shape": "StockCutBreadBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "e9aeb59e-de8c-5c76-8e9e-c456d87ced07",
+  "cm": [
+   5.1,
+   6.2,
+   0.24500000476837158
+  ],
+  "roughness": 0.8202835321426392,
+  "opacity": 1.0,
+  "digest": "4ecf5bbaae5eb95b59ded3df3c79c0cbdd3d0d7fa9e1ec25b3e3e751c33d079c"
+ },
+ {
+  "key": "FruitPeel",
+  "name": "Fruit peel",
+  "source": "Fruit peel",
+  "family": "orchard",
+  "structure": "fine stipple and stretched russet dashes",
+  "finish": "whole skin",
+  "composition": "russet pear skin",
+  "profile": {
+   "technique": "pear",
+   "detail": "cell",
+   "section": "rind",
+   "chartCm": [
+    5.3,
+    6.5,
+    0.021
+   ],
+   "formation": [
+    23,
+    31,
+    -13
+   ],
+   "palette": [
+    "493217",
+    "7b6926",
+    "b1a54c",
+    "d6bf68"
+   ],
+   "roughRange": [
+    0.38,
+    0.72
+   ],
+   "coat": 0.21,
+   "sheen": 0.03,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.3,
+   "heightCm": 6.5,
+   "coat": 0.20999999344348907,
+   "sheen": 0.029999999329447746,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.020999999716877937,
+   "surface": "StockFruitPeel",
+   "pigment": "StockFruitPeelPigment.outColor",
+   "parameters": "StockFruitPeelReading.output",
+   "shape": "StockFruitPeelBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "5b16184c-c061-5507-9f50-22c2e1a7d089",
+  "cm": [
+   5.3,
+   6.5,
+   0.020999999716877937
+  ],
+  "roughness": 0.5527306795120239,
+  "opacity": 1.0,
+  "digest": "4b050b452b2c095fa732f75d4a3fdc9ebf878d991cfd46e4b89fafc26d8f9098"
+ },
+ {
+  "key": "BruisedApple",
+  "name": "Bruised apple",
+  "source": "Bruised apple",
+  "family": "orchard",
+  "structure": "one explicit impact beneath lenticels in striped peel",
+  "finish": "local bruise specimen",
+  "composition": "apple skin over locally compressed flesh",
+  "profile": {
+   "technique": "apple",
+   "detail": "cell",
+   "section": "rind",
+   "chartCm": [
+    6.4,
+    6.1,
+    0.128
+   ],
+   "formation": [
+    21,
+    26,
+    4
+   ],
+   "palette": [
+    "452219",
+    "8a3020",
+    "bb4d29",
+    "e1aa54"
+   ],
+   "roughRange": [
+    0.23,
+    0.68
+   ],
+   "coat": 0.39,
+   "sheen": 0.02,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 6.4,
+   "heightCm": 6.1,
+   "coat": 0.38999998569488525,
+   "sheen": 0.019999999552965164,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.12800000607967377,
+   "surface": "StockBruisedApple",
+   "pigment": "StockBruisedApplePigment.outColor",
+   "parameters": "StockBruisedAppleReading.output",
+   "shape": "StockBruisedAppleBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "d9de3523-a69b-53bb-8091-1c16a62b5c69",
+  "cm": [
+   6.4,
+   6.1,
+   0.12800000607967377
+  ],
+  "roughness": 0.450115442276001,
+  "opacity": 1.0,
+  "digest": "688a9bfa7707f888341623f38199f21bf67456cca5d71429e45eaa0d1d972739"
+ },
+ {
+  "key": "CitrusRind",
+  "name": "Citrus rind",
+  "source": "Citrus rind",
+  "family": "orchard",
+  "structure": "sunken oil pits with raised uneven rims",
+  "finish": "whole skin",
+  "composition": "lemon flavedo",
+  "profile": {
+   "technique": "lemon",
+   "detail": "cell",
+   "section": "rind",
+   "chartCm": [
+    2.7,
+    3.0,
+    0.047
+   ],
+   "formation": [
+    22,
+    25,
+    12
+   ],
+   "palette": [
+    "865013",
+    "c1810e",
+    "e4af17",
+    "f6da61"
+   ],
+   "roughRange": [
+    0.34,
+    0.74
+   ],
+   "coat": 0.27,
+   "sheen": 0.02,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 2.7,
+   "heightCm": 3.0,
+   "coat": 0.27000001072883606,
+   "sheen": 0.019999999552965164,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.04699999839067459,
+   "surface": "StockCitrusRind",
+   "pigment": "StockCitrusRindPigment.outColor",
+   "parameters": "StockCitrusRindReading.output",
+   "shape": "StockCitrusRindBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "ffbef64b-7bf4-5fd9-a555-fecd66357b1e",
+  "cm": [
+   2.7,
+   3.0,
+   0.04699999839067459
+  ],
+  "roughness": 0.5432748794555664,
+  "opacity": 1.0,
+  "digest": "910a532dbff8bff9718d7c332a4c0f1c6c466a0f9afe5e1afb424552df98e765"
+ },
+ {
+  "key": "CabbageLeaf",
+  "name": "Cabbage leaf",
+  "source": "Cabbage leaf",
+  "family": "garden",
+  "structure": "white central rib branching into waxy blistered leaf",
+  "finish": "cut outer leaf",
+  "composition": "veined leaf lamina",
+  "profile": {
+   "technique": "cabbage",
+   "detail": "leaf",
+   "section": "leaf",
+   "chartCm": [
+    11.2,
+    14.0,
+    0.28
+   ],
+   "formation": [
+    9,
+    12,
+    32
+   ],
+   "palette": [
+    "19271a",
+    "38542e",
+    "708642",
+    "c8c480"
+   ],
+   "roughRange": [
+    0.27,
+    0.69
+   ],
+   "coat": 0.29,
+   "sheen": 0.05,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 11.2,
+   "heightCm": 14.0,
+   "coat": 0.28999999165534973,
+   "sheen": 0.05000000074505806,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.2800000011920929,
+   "surface": "StockCabbageLeaf",
+   "pigment": "StockCabbageLeafPigment.outColor",
+   "parameters": "StockCabbageLeafReading.output",
+   "shape": "StockCabbageLeafBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "d185b495-5248-5c9e-ad15-8b1cb3911c3c",
+  "cm": [
+   11.2,
+   14.0,
+   0.2800000011920929
+  ],
+  "roughness": 0.5849740505218506,
+  "opacity": 1.0,
+  "digest": "a7179f0ff5813be1cbfa4fb359d2cd8fd90c48c491e48b4f236893fb06b84fe1"
+ },
+ {
+  "key": "PotatoSkin",
+  "name": "Potato skin",
+  "source": "Potato skin",
+  "family": "garden",
+  "structure": "powdery cork network with shallow recessed eyes",
+  "finish": "brushed skin",
+  "composition": "russet potato periderm",
+  "profile": {
+   "technique": "potato",
+   "detail": "cell",
+   "section": "rind",
+   "chartCm": [
+    7.6,
+    8.4,
+    0.095
+   ],
+   "formation": [
+    4,
+    5,
+    11
+   ],
+   "palette": [
+    "533119",
+    "846032",
+    "ae8451",
+    "d2ac79"
+   ],
+   "roughRange": [
+    0.57,
+    0.91
+   ],
+   "coat": 0.01,
+   "sheen": 0.11,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 7.6,
+   "heightCm": 8.4,
+   "coat": 0.009999999776482582,
+   "sheen": 0.10999999940395355,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.0949999988079071,
+   "surface": "StockPotatoSkin",
+   "pigment": "StockPotatoSkinPigment.outColor",
+   "parameters": "StockPotatoSkinReading.output",
+   "shape": "StockPotatoSkinBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "895c49e5-e7e1-514c-be0d-8ed868eeffd9",
+  "cm": [
+   7.6,
+   8.4,
+   0.0949999988079071
+  ],
+  "roughness": 0.7191047668457031,
+  "opacity": 1.0,
+  "digest": "4175a969405bce2e18a3a6c1906db4d0424362a7e6e3157b87db902427a47bda"
+ },
+ {
+  "key": "CoffeeBeans",
+  "name": "Coffee beans",
+  "source": "Coffee beans",
+  "family": "dry goods",
+  "structure": "roasted paired lobes along a pale centre cut",
+  "finish": "drum roasted",
+  "composition": "roasted coffee seeds",
+  "profile": {
+   "technique": "coffee",
+   "detail": "seed",
+   "section": "scoop",
+   "chartCm": [
+    5.6,
+    6.1,
+    0.34
+   ],
+   "formation": [
+    8,
+    6,
+    -17
+   ],
+   "palette": [
+    "22100b",
+    "462114",
+    "733a1d",
+    "ac6941"
+   ],
+   "roughRange": [
+    0.22,
+    0.63
+   ],
+   "coat": 0.32,
+   "sheen": 0.01,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.6,
+   "heightCm": 6.1,
+   "coat": 0.3199999928474426,
+   "sheen": 0.009999999776482582,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.3400000035762787,
+   "surface": "StockCoffeeBeans",
+   "pigment": "StockCoffeeBeansPigment.outColor",
+   "parameters": "StockCoffeeBeansReading.output",
+   "shape": "StockCoffeeBeansBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "e9d630f8-5854-53b1-9f9a-1d4d2f414bbe",
+  "cm": [
+   5.6,
+   6.1,
+   0.3400000035762787
+  ],
+  "roughness": 0.40253835916519165,
+  "opacity": 1.0,
+  "digest": "94ae1ecbd6f41c1bca37733d6312ab8d1c2486c346c80a91705faa1b00de8fa9"
+ },
+ {
+  "key": "LooseTea",
+  "name": "Loose tea",
+  "source": "Loose tea",
+  "family": "dry goods",
+  "structure": "rolled and broken pointed strips tangled with stalk fragments",
+  "finish": "rolled dried",
+  "composition": "oxidised black tea",
+  "profile": {
+   "technique": "tea",
+   "detail": "husk",
+   "section": "scoop",
+   "chartCm": [
+    5.1,
+    5.6,
+    0.21
+   ],
+   "formation": [
+    15,
+    6,
+    34
+   ],
+   "palette": [
+    "181614",
+    "362c1c",
+    "67512a",
+    "ab8445"
+   ],
+   "roughRange": [
+    0.51,
+    0.89
+   ],
+   "coat": 0.02,
+   "sheen": 0.16,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 5.1,
+   "heightCm": 5.6,
+   "coat": 0.019999999552965164,
+   "sheen": 0.1599999964237213,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.20999999344348907,
+   "surface": "StockLooseTea",
+   "pigment": "StockLooseTeaPigment.outColor",
+   "parameters": "StockLooseTeaReading.output",
+   "shape": "StockLooseTeaBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "9af08822-9974-5a3e-89ad-ad38189c2cea",
+  "cm": [
+   5.1,
+   5.6,
+   0.20999999344348907
+  ],
+  "roughness": 0.8269934058189392,
+  "opacity": 1.0,
+  "digest": "ee20740c8155206cad1bc10972fd8d8321a57d95063e41a1b2786cbb58e02a81"
+ },
+ {
+  "key": "TobaccoLeaf",
+  "name": "Tobacco leaf",
+  "source": "Tobacco leaf",
+  "family": "dry goods",
+  "structure": "long rib spreading through wrinkled interveinal panels",
+  "finish": "air cured",
+  "composition": "whole cured leaf",
+  "profile": {
+   "technique": "tobacco",
+   "detail": "leaf",
+   "section": "leaf",
+   "chartCm": [
+    16.0,
+    26.0,
+    0.082
+   ],
+   "formation": [
+    11,
+    15,
+    42
+   ],
+   "palette": [
+    "382114",
+    "674023",
+    "99613a",
+    "ca9558"
+   ],
+   "roughRange": [
+    0.45,
+    0.81
+   ],
+   "coat": 0.09,
+   "sheen": 0.06,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 16.0,
+   "heightCm": 26.0,
+   "coat": 0.09000000357627869,
+   "sheen": 0.05999999865889549,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.0820000022649765,
+   "surface": "StockTobaccoLeaf",
+   "pigment": "StockTobaccoLeafPigment.outColor",
+   "parameters": "StockTobaccoLeafReading.output",
+   "shape": "StockTobaccoLeafBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "c8397c65-7117-5799-add0-8e4204993edf",
+  "cm": [
+   16.0,
+   26.0,
+   0.0820000022649765
+  ],
+  "roughness": 0.7538357973098755,
+  "opacity": 1.0,
+  "digest": "a0e8a9e380184faea50f813622243cca0a768936d6861ffb77d5071c90f4da6c"
+ },
+ {
+  "key": "LeatherOffcuts",
+  "name": "Leather offcuts",
+  "source": "Leather offcuts",
+  "family": "workroom remnants",
+  "structure": "overlapping skived corners with open fibrous reverses",
+  "finish": "knife trimmed",
+  "composition": "curried hide pieces",
+  "profile": {
+   "technique": "offcut",
+   "detail": "hide",
+   "section": "scoop",
+   "chartCm": [
+    15.0,
+    17.0,
+    0.32
+   ],
+   "formation": [
+    3,
+    4,
+    29
+   ],
+   "palette": [
+    "261712",
+    "523221",
+    "8b5133",
+    "be8652"
+   ],
+   "roughRange": [
+    0.38,
+    0.81
+   ],
+   "coat": 0.17,
+   "sheen": 0.09,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 15.0,
+   "heightCm": 17.0,
+   "coat": 0.17000000178813934,
+   "sheen": 0.09000000357627869,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.3199999928474426,
+   "surface": "StockLeatherOffcuts",
+   "pigment": "StockLeatherOffcutsPigment.outColor",
+   "parameters": "StockLeatherOffcutsReading.output",
+   "shape": "StockLeatherOffcutsBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "9f5ebd77-c410-5e6f-b737-a67309e8285e",
+  "cm": [
+   15.0,
+   17.0,
+   0.3199999928474426
+  ],
+  "roughness": 0.6759462952613831,
+  "opacity": 1.0,
+  "digest": "334c3203d3b261a4974dc796c05a837308fde4c6bdf7a8753f634d60ab3be65d"
+ },
+ {
+  "key": "FishSkin",
+  "name": "Fish skin",
+  "source": "Fish skin",
+  "family": "fish market",
+  "structure": "shingled bright free margins with fine concentric circuli",
+  "finish": "whole scaled skin",
+  "composition": "overlapped cycloid scales",
+  "profile": {
+   "technique": "fish",
+   "detail": "scale",
+   "section": "rind",
+   "chartCm": [
+    6.3,
+    6.5,
+    0.093
+   ],
+   "formation": [
+    10,
+    14,
+    0
+   ],
+   "palette": [
+    "18252b",
+    "36545a",
+    "71918c",
+    "c0c8ac"
+   ],
+   "roughRange": [
+    0.16,
+    0.49
+   ],
+   "coat": 0.58,
+   "sheen": 0.05,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 6.3,
+   "heightCm": 6.5,
+   "coat": 0.5799999833106995,
+   "sheen": 0.05000000074505806,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.09300000220537186,
+   "surface": "StockFishSkin",
+   "pigment": "StockFishSkinPigment.outColor",
+   "parameters": "StockFishSkinReading.output",
+   "shape": "StockFishSkinBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "296d8c11-7c46-56c5-8c3b-b13863f8f09c",
+  "cm": [
+   6.3,
+   6.5,
+   0.09300000220537186
+  ],
+  "roughness": 0.39253053069114685,
+  "opacity": 1.0,
+  "digest": "eef98a859b582198e87079f1c98617824f53853bc02209195067858c2b5d24a8"
+ },
+ {
+  "key": "OysterShell",
+  "name": "Oyster shell",
+  "source": "Oyster shell",
+  "family": "fish market",
+  "structure": "off centre expanding growth lips with interrupted radial ribs",
+  "finish": "outer valve",
+  "composition": "layered calcium carbonate valves",
+  "profile": {
+   "technique": "oyster",
+   "detail": "nacre",
+   "section": "rind",
+   "chartCm": [
+    8.3,
+    11.0,
+    0.34
+   ],
+   "formation": [
+    15,
+    9,
+    12
+   ],
+   "palette": [
+    "352820",
+    "635447",
+    "9c9280",
+    "d1c6aa"
+   ],
+   "roughRange": [
+    0.45,
+    0.89
+   ],
+   "coat": 0.09,
+   "sheen": 0.01,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 8.3,
+   "heightCm": 11.0,
+   "coat": 0.09000000357627869,
+   "sheen": 0.009999999776482582,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.3400000035762787,
+   "surface": "StockOysterShell",
+   "pigment": "StockOysterShellPigment.outColor",
+   "parameters": "StockOysterShellReading.output",
+   "shape": "StockOysterShellBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "a46f1381-ac1e-5c45-bbe5-ccb95b5834ba",
+  "cm": [
+   8.3,
+   11.0,
+   0.3400000035762787
+  ],
+  "roughness": 0.7092335224151611,
+  "opacity": 1.0,
+  "digest": "5b8dd9c7edbb15e726174fc3619d33732f9268550a609e059f3604e2e518f809"
+ },
+ {
+  "key": "FlowerStems",
+  "name": "Flower stems",
+  "source": "Flower stems",
+  "family": "garden",
+  "structure": "bundled ribbed stalks divided by swollen nodes",
+  "finish": "bunched",
+  "composition": "cut flower stems",
+  "profile": {
+   "technique": "bunch",
+   "detail": "stem",
+   "section": "scoop",
+   "chartCm": [
+    9.4,
+    21.0,
+    0.31
+   ],
+   "formation": [
+    13,
+    4,
+    3
+   ],
+   "palette": [
+    "172a19",
+    "3b5529",
+    "71833d",
+    "adb569"
+   ],
+   "roughRange": [
+    0.31,
+    0.68
+   ],
+   "coat": 0.26,
+   "sheen": 0.06,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 9.4,
+   "heightCm": 21.0,
+   "coat": 0.25999999046325684,
+   "sheen": 0.05999999865889549,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.3100000023841858,
+   "surface": "StockFlowerStems",
+   "pigment": "StockFlowerStemsPigment.outColor",
+   "parameters": "StockFlowerStemsReading.output",
+   "shape": "StockFlowerStemsBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "8debd1fa-7762-5d46-b967-b93263fb19f1",
+  "cm": [
+   9.4,
+   21.0,
+   0.3100000023841858
+  ],
+  "roughness": 0.5301073789596558,
+  "opacity": 1.0,
+  "digest": "fe8609696d39f24e1ef7ef942537f522de6ec5ecb6caa2c8b8ccbfff1cb10179"
+ },
+ {
+  "key": "PressedLeaves",
+  "name": "Pressed leaves",
+  "source": "Pressed leaves",
+  "family": "garden",
+  "structure": "translucent collapsed membranes over fine radiating veins",
+  "finish": "pressed",
+  "composition": "dried flat leaves",
+  "profile": {
+   "technique": "pressed",
+   "detail": "leaf",
+   "section": "leaf",
+   "chartCm": [
+    7.0,
+    9.0,
+    0.026
+   ],
+   "formation": [
+    16,
+    18,
+    24
+   ],
+   "palette": [
+    "423421",
+    "70542b",
+    "987645",
+    "cfa56d"
+   ],
+   "roughRange": [
+    0.48,
+    0.87
+   ],
+   "coat": 0.03,
+   "sheen": 0.11,
+   "coverage": 0.89,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 7.0,
+   "heightCm": 9.0,
+   "coat": 0.029999999329447746,
+   "sheen": 0.10999999940395355,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.026000000536441803,
+   "surface": "StockPressedLeaves",
+   "pigment": "StockPressedLeavesPigment.outColor",
+   "parameters": "StockPressedLeavesReading.output",
+   "shape": "StockPressedLeavesBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "a04cff8f-769d-51a0-a5d8-f2ebe9ca1b58",
+  "cm": [
+   7.0,
+   9.0,
+   0.026000000536441803
+  ],
+  "roughness": 0.8108017444610596,
+  "opacity": 0.8088846206665039,
+  "digest": "6c49c32786d6955e99d708257d217692dc0b82c29e6c60710bdb57d528234f0b"
+ },
+ {
+  "key": "PalmFibre",
+  "name": "Palm fibre",
+  "source": "Palm fibre",
+  "family": "packing",
+  "structure": "fine longitudinal filaments split from broad ribbons",
+  "finish": "stripped",
+  "composition": "split palm strips",
+  "profile": {
+   "technique": "palm",
+   "detail": "stem",
+   "section": "scoop",
+   "chartCm": [
+    8.4,
+    14.0,
+    0.14
+   ],
+   "formation": [
+    22,
+    7,
+    -18
+   ],
+   "palette": [
+    "654425",
+    "957043",
+    "be945c",
+    "dbc387"
+   ],
+   "roughRange": [
+    0.51,
+    0.88
+   ],
+   "coat": 0.04,
+   "sheen": 0.25,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 8.4,
+   "heightCm": 14.0,
+   "coat": 0.03999999910593033,
+   "sheen": 0.25,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.14000000059604645,
+   "surface": "StockPalmFibre",
+   "pigment": "StockPalmFibrePigment.outColor",
+   "parameters": "StockPalmFibreReading.output",
+   "shape": "StockPalmFibreBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "0da531b4-53d3-5261-a917-08c47dcbf87a",
+  "cm": [
+   8.4,
+   14.0,
+   0.14000000059604645
+  ],
+  "roughness": 0.7067132592201233,
+  "opacity": 1.0,
+  "digest": "6cd80c293d1f17410094351bf3c12d3e66a6e109836cd1f9a97c47e9308138c1"
+ },
+ {
+  "key": "CoconutHusk",
+  "name": "Coconut husk",
+  "source": "Coconut husk",
+  "family": "packing",
+  "structure": "curved coarse fibres opening over pith",
+  "finish": "riven",
+  "composition": "coir still attached to husk",
+  "profile": {
+   "technique": "coir",
+   "detail": "husk",
+   "section": "rind",
+   "chartCm": [
+    12.0,
+    14.0,
+    0.35
+   ],
+   "formation": [
+    27,
+    9,
+    18
+   ],
+   "palette": [
+    "462211",
+    "743e1b",
+    "a46634",
+    "c99855"
+   ],
+   "roughRange": [
+    0.59,
+    0.95
+   ],
+   "coat": 0.0,
+   "sheen": 0.39,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 12.0,
+   "heightCm": 14.0,
+   "coat": 0.0,
+   "sheen": 0.38999998569488525,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.3499999940395355,
+   "surface": "StockCoconutHusk",
+   "pigment": "StockCoconutHuskPigment.outColor",
+   "parameters": "StockCoconutHuskReading.output",
+   "shape": "StockCoconutHuskBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "10820973-3f70-5b3b-bd6a-606d414e611a",
+  "cm": [
+   12.0,
+   14.0,
+   0.3499999940395355
+  ],
+  "roughness": 0.8648803234100342,
+  "opacity": 1.0,
+  "digest": "ad011b6e2d696307cb25c66a39d344507a84ff069d2b76249d58d1e95aad610b"
+ },
+ {
+  "key": "CottonBatts",
+  "name": "Cotton batts",
+  "source": "Cotton batts",
+  "family": "packing",
+  "structure": "soft compact tufts with cross laid fibres",
+  "finish": "carded",
+  "composition": "carded cotton lap",
+  "profile": {
+   "technique": "batts",
+   "detail": "tufts",
+   "section": "scoop",
+   "chartCm": [
+    16.0,
+    13.0,
+    0.55
+   ],
+   "formation": [
+    9,
+    5,
+    -22
+   ],
+   "palette": [
+    "8a7660",
+    "b5a185",
+    "d9cbb1",
+    "efebd4"
+   ],
+   "roughRange": [
+    0.69,
+    0.98
+   ],
+   "coat": 0.0,
+   "sheen": 0.86,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 16.0,
+   "heightCm": 13.0,
+   "coat": 0.0,
+   "sheen": 0.8600000143051147,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.550000011920929,
+   "surface": "StockCottonBatts",
+   "pigment": "StockCottonBattsPigment.outColor",
+   "parameters": "StockCottonBattsReading.output",
+   "shape": "StockCottonBattsBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "eef4af67-5b07-5fac-9ce8-d8862d26582b",
+  "cm": [
+   16.0,
+   13.0,
+   0.550000011920929
+  ],
+  "roughness": 0.8934091329574585,
+  "opacity": 1.0,
+  "digest": "1a94112cffe16161573769d69d86463f032135da6ebbd81e4d71f69af5547be1"
+ },
+ {
+  "key": "WoolFlock",
+  "name": "Wool flock",
+  "source": "Wool flock",
+  "family": "packing",
+  "structure": "mottled clumps with short curled ends",
+  "finish": "torn",
+  "composition": "short wool waste",
+  "profile": {
+   "technique": "flock",
+   "detail": "tufts",
+   "section": "scoop",
+   "chartCm": [
+    11.0,
+    12.0,
+    0.41
+   ],
+   "formation": [
+    15,
+    13,
+    27
+   ],
+   "palette": [
+    "4c3c31",
+    "806850",
+    "b09c80",
+    "d1c19c"
+   ],
+   "roughRange": [
+    0.62,
+    0.94
+   ],
+   "coat": 0.01,
+   "sheen": 0.85,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 11.0,
+   "heightCm": 12.0,
+   "coat": 0.009999999776482582,
+   "sheen": 0.8500000238418579,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.4099999964237213,
+   "surface": "StockWoolFlock",
+   "pigment": "StockWoolFlockPigment.outColor",
+   "parameters": "StockWoolFlockReading.output",
+   "shape": "StockWoolFlockBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "a2a0bc17-16cd-5032-a807-7f49d26c1278",
+  "cm": [
+   11.0,
+   12.0,
+   0.4099999964237213
+  ],
+  "roughness": 0.8467519879341125,
+  "opacity": 1.0,
+  "digest": "0fb027e636f187c369c96638434179f0da0e58bcf9584ff770c693e612c2e184"
+ },
+ {
+  "key": "FlaxBundles",
+  "name": "Flax bundles",
+  "source": "Flax bundles",
+  "family": "field stock",
+  "structure": "lustrous bands of bast with shive traces below the tie",
+  "finish": "hackled",
+  "composition": "retted and scutched flax",
+  "profile": {
+   "technique": "flax",
+   "detail": "stem",
+   "section": "scoop",
+   "chartCm": [
+    13.0,
+    27.0,
+    0.34
+   ],
+   "formation": [
+    27,
+    5,
+    4
+   ],
+   "palette": [
+    "644023",
+    "94653a",
+    "c0985d",
+    "deba81"
+   ],
+   "roughRange": [
+    0.42,
+    0.79
+   ],
+   "coat": 0.08,
+   "sheen": 0.37,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 13.0,
+   "heightCm": 27.0,
+   "coat": 0.07999999821186066,
+   "sheen": 0.3700000047683716,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.3400000035762787,
+   "surface": "StockFlaxBundles",
+   "pigment": "StockFlaxBundlesPigment.outColor",
+   "parameters": "StockFlaxBundlesReading.output",
+   "shape": "StockFlaxBundlesBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "ea1bf8ae-a225-57b8-9c3f-1a0855d5bddb",
+  "cm": [
+   13.0,
+   27.0,
+   0.3400000035762787
+  ],
+  "roughness": 0.6761512756347656,
+  "opacity": 1.0,
+  "digest": "0f6137e7bf570c7816419f38b0cfbb59c2749d2fc387527d33519a2f8d949aee"
+ },
+ {
+  "key": "ReedThatch",
+  "name": "Reed thatch",
+  "source": "Reed thatch",
+  "family": "roof stock",
+  "structure": "parallel stalks with irregular cut tube openings",
+  "finish": "butts dressed",
+  "composition": "water reed",
+  "profile": {
+   "technique": "reed",
+   "detail": "stem",
+   "section": "scoop",
+   "chartCm": [
+    23.0,
+    28.0,
+    0.57
+   ],
+   "formation": [
+    26,
+    4,
+    0
+   ],
+   "palette": [
+    "412914",
+    "765333",
+    "a3804f",
+    "cbad72"
+   ],
+   "roughRange": [
+    0.53,
+    0.9
+   ],
+   "coat": 0.01,
+   "sheen": 0.19,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 23.0,
+   "heightCm": 28.0,
+   "coat": 0.009999999776482582,
+   "sheen": 0.1899999976158142,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.5699999928474426,
+   "surface": "StockReedThatch",
+   "pigment": "StockReedThatchPigment.outColor",
+   "parameters": "StockReedThatchReading.output",
+   "shape": "StockReedThatchBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "c45a686b-35fb-534c-b962-e5a893fd23c0",
+  "cm": [
+   23.0,
+   28.0,
+   0.5699999928474426
+  ],
+  "roughness": 0.7265575528144836,
+  "opacity": 1.0,
+  "digest": "e77e144f2d41da5e4ffb826a5e5ecffe6524fa61b7d260acbce5d7f2eb572f44"
+ },
+ {
+  "key": "WillowBaskets",
+  "name": "Willow baskets",
+  "source": "Willow baskets",
+  "family": "basketry",
+  "structure": "round stake with alternating horizontal rand",
+  "finish": "stake and strand",
+  "composition": "peeled willow stakes and rods",
+  "profile": {
+   "technique": "willow",
+   "detail": "stem",
+   "section": "wrap",
+   "chartCm": [
+    12.0,
+    9.0,
+    0.45
+   ],
+   "formation": [
+    6,
+    12,
+    0
+   ],
+   "palette": [
+    "442615",
+    "88542c",
+    "b8824b",
+    "d9aa68"
+   ],
+   "roughRange": [
+    0.39,
+    0.78
+   ],
+   "coat": 0.12,
+   "sheen": 0.04,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 12.0,
+   "heightCm": 9.0,
+   "coat": 0.11999999731779099,
+   "sheen": 0.03999999910593033,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.44999998807907104,
+   "surface": "StockWillowBaskets",
+   "pigment": "StockWillowBasketsPigment.outColor",
+   "parameters": "StockWillowBasketsReading.output",
+   "shape": "StockWillowBasketsBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "e1fbbf43-9df4-588c-b0cb-19bf99d0660c",
+  "cm": [
+   12.0,
+   9.0,
+   0.44999998807907104
+  ],
+  "roughness": 0.5976858735084534,
+  "opacity": 1.0,
+  "digest": "b5a825e1cda59c9cd0f12cc2d588e424bc6d539e54d843bbbf7893003f7a605d"
+ },
+ {
+  "key": "BasketRush",
+  "name": "Basket rush",
+  "source": "Basket rush",
+  "family": "basketry",
+  "structure": "flat over two under two strips",
+  "finish": "plaited",
+  "composition": "split rush",
+  "profile": {
+   "technique": "rush",
+   "detail": "stem",
+   "section": "wrap",
+   "chartCm": [
+    11.0,
+    9.0,
+    0.22
+   ],
+   "formation": [
+    12,
+    8,
+    0
+   ],
+   "palette": [
+    "5e4125",
+    "87683a",
+    "af915a",
+    "d4bc84"
+   ],
+   "roughRange": [
+    0.49,
+    0.84
+   ],
+   "coat": 0.04,
+   "sheen": 0.12,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 11.0,
+   "heightCm": 9.0,
+   "coat": 0.03999999910593033,
+   "sheen": 0.11999999731779099,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.2199999988079071,
+   "surface": "StockBasketRush",
+   "pigment": "StockBasketRushPigment.outColor",
+   "parameters": "StockBasketRushReading.output",
+   "shape": "StockBasketRushBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "e4777e0e-61cb-5ac5-b57b-554cae301d58",
+  "cm": [
+   11.0,
+   9.0,
+   0.2199999988079071
+  ],
+  "roughness": 0.6761773228645325,
+  "opacity": 1.0,
+  "digest": "4cd1fe2b37f2b7bf4c58c2f489d74febf3a97695f2bad00ebb4cc4e15dbbf251"
+ },
+ {
+  "key": "StrawberryPottle",
+  "name": "Strawberry pottle",
+  "source": "",
+  "family": "basketry",
+  "structure": "fine linked pale rods with a heavy double wale",
+  "finish": "hand woven",
+  "composition": "white willow skeins",
+  "profile": {
+   "technique": "pottle",
+   "detail": "stem",
+   "section": "wrap",
+   "chartCm": [
+    8.0,
+    7.5,
+    0.21
+   ],
+   "formation": [
+    8,
+    16,
+    0
+   ],
+   "palette": [
+    "74512d",
+    "a17b50",
+    "c7a96b",
+    "edd194"
+   ],
+   "roughRange": [
+    0.47,
+    0.81
+   ],
+   "coat": 0.08,
+   "sheen": 0.07,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 8.0,
+   "heightCm": 7.5,
+   "coat": 0.07999999821186066,
+   "sheen": 0.07000000029802322,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 0.20999999344348907,
+   "surface": "StockStrawberryPottle",
+   "pigment": "StockStrawberryPottlePigment.outColor",
+   "parameters": "StockStrawberryPottleReading.output",
+   "shape": "StockStrawberryPottleBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "9d2c5fd8-569b-5666-a87b-bddef8490db0",
+  "cm": [
+   8.0,
+   7.5,
+   0.20999999344348907
+  ],
+  "roughness": 0.6719344258308411,
+  "opacity": 1.0,
+  "digest": "a9c5a8402180efb96e4673e697014638233124587d53b90303d157931eb53e1c"
+ },
+ {
+  "key": "SplitHazelHurdle",
+  "name": "Split hazel hurdle",
+  "source": "",
+  "family": "field stock",
+  "structure": "springy paired rods with exposed split faces",
+  "finish": "cleft and woven",
+  "composition": "split hazel rods and uprights",
+  "profile": {
+   "technique": "hurdle",
+   "detail": "stem",
+   "section": "wrap",
+   "chartCm": [
+    34.0,
+    28.0,
+    1.2
+   ],
+   "formation": [
+    4,
+    8,
+    0
+   ],
+   "palette": [
+    "381f12",
+    "6f4929",
+    "9a7144",
+    "c09565"
+   ],
+   "roughRange": [
+    0.54,
+    0.91
+   ],
+   "coat": 0.03,
+   "sheen": 0.12,
+   "coverage": 1.0,
+   "repeat": "paired placements"
+  },
+  "maya": {
+   "widthCm": 34.0,
+   "heightCm": 28.0,
+   "coat": 0.029999999329447746,
+   "sheen": 0.11999999731779099,
+   "specularAnisotropy": 0.5799999833106995,
+   "depthCm": 1.2000000476837158,
+   "surface": "StockSplitHazelHurdle",
+   "pigment": "StockSplitHazelHurdlePigment.outColor",
+   "parameters": "StockSplitHazelHurdleReading.output",
+   "shape": "StockSplitHazelHurdleBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "4ae1ff8b-3d36-5e3e-a6fb-61b2db078e46",
+  "cm": [
+   34.0,
+   28.0,
+   1.2000000476837158
+  ],
+  "roughness": 0.7959715127944946,
+  "opacity": 1.0,
+  "digest": "0da927b12d6bac183dcf51f33eab1811cd92259c878f121026830aeaa9f10907"
+ },
+ {
+  "key": "PeaPods",
+  "name": "Pea pods",
+  "source": "",
+  "family": "garden",
+  "structure": "pale raised seeds under taut green lobes with string seams",
+  "finish": "fresh hull",
+  "composition": "green pea pods",
+  "profile": {
+   "technique": "pods",
+   "detail": "leaf",
+   "section": "rind",
+   "chartCm": [
+    3.2,
+    8.4,
+    0.46
+   ],
+   "formation": [
+    2,
+    6,
+    4
+   ],
+   "palette": [
+    "213921",
+    "466d2a",
+    "7b9e42",
+    "b1c46c"
+   ],
+   "roughRange": [
+    0.27,
+    0.61
+   ],
+   "coat": 0.32,
+   "sheen": 0.07,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 3.2,
+   "heightCm": 8.4,
+   "coat": 0.3199999928474426,
+   "sheen": 0.07000000029802322,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.46000000834465027,
+   "surface": "StockPeaPods",
+   "pigment": "StockPeaPodsPigment.outColor",
+   "parameters": "StockPeaPodsReading.output",
+   "shape": "StockPeaPodsBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "4356d77e-211d-5f5c-bf2d-83bf9a7f3df2",
+  "cm": [
+   3.2,
+   8.4,
+   0.46000000834465027
+  ],
+  "roughness": 0.5235877633094788,
+  "opacity": 1.0,
+  "digest": "6f0c5cfefdde3c92ce631d1f243ab7420d6122cbe53d7ebe1d57ef417501d520"
+ },
+ {
+  "key": "GroundCoffee",
+  "name": "Ground coffee",
+  "source": "",
+  "family": "dry goods",
+  "structure": "angular dark particles and fractured pale cores",
+  "finish": "ground in burr mill",
+  "composition": "crushed roasted seeds",
+  "profile": {
+   "technique": "grinds",
+   "detail": "flour",
+   "section": "scoop",
+   "chartCm": [
+    4.6,
+    4.3,
+    0.118
+   ],
+   "formation": [
+    23,
+    26,
+    21
+   ],
+   "palette": [
+    "170e0c",
+    "3b2015",
+    "62331b",
+    "936144"
+   ],
+   "roughRange": [
+    0.37,
+    0.81
+   ],
+   "coat": 0.09,
+   "sheen": 0.04,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.6,
+   "heightCm": 4.3,
+   "coat": 0.09000000357627869,
+   "sheen": 0.03999999910593033,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.11800000071525574,
+   "surface": "StockGroundCoffee",
+   "pigment": "StockGroundCoffeePigment.outColor",
+   "parameters": "StockGroundCoffeeReading.output",
+   "shape": "StockGroundCoffeeBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "e311ed65-7b8c-5329-b716-e0cfa412699e",
+  "cm": [
+   4.6,
+   4.3,
+   0.11800000071525574
+  ],
+  "roughness": 0.6393961906433105,
+  "opacity": 1.0,
+  "digest": "c5f535274d5cec2152a1e6f165f8c53d0efe0567dd837a4ad67cbfc84a20e585"
+ },
+ {
+  "key": "UnblemishedApple",
+  "name": "Unblemished apple",
+  "source": "",
+  "family": "orchard",
+  "structure": "striped waxy peel with lenticels and no pressure dent",
+  "finish": "whole skin",
+  "composition": "apple skin over firm flesh",
+  "profile": {
+   "technique": "sound",
+   "detail": "cell",
+   "section": "rind",
+   "chartCm": [
+    6.4,
+    6.1,
+    0.026
+   ],
+   "formation": [
+    21,
+    26,
+    4
+   ],
+   "palette": [
+    "50281a",
+    "9c3020",
+    "c15428",
+    "eabe65"
+   ],
+   "roughRange": [
+    0.21,
+    0.54
+   ],
+   "coat": 0.43,
+   "sheen": 0.03,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 6.4,
+   "heightCm": 6.1,
+   "coat": 0.4300000071525574,
+   "sheen": 0.029999999329447746,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.026000000536441803,
+   "surface": "StockUnblemishedApple",
+   "pigment": "StockUnblemishedApplePigment.outColor",
+   "parameters": "StockUnblemishedAppleReading.output",
+   "shape": "StockUnblemishedAppleBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "9b47490a-d10a-5910-bbc8-839d82f4959a",
+  "cm": [
+   6.4,
+   6.1,
+   0.026000000536441803
+  ],
+  "roughness": 0.38316652178764343,
+  "opacity": 1.0,
+  "digest": "82cb68501d4f44cb44f347039135ed167168afa5e7ee681ae8cc3e9120213cec"
+ },
+ {
+  "key": "SaltedHerring",
+  "name": "Salted herring",
+  "source": "",
+  "family": "fish market",
+  "structure": "flattened scale lips under irregular coarse salt facets",
+  "finish": "dry salted",
+  "composition": "salted herring skin",
+  "profile": {
+   "technique": "herring",
+   "detail": "scale",
+   "section": "rind",
+   "chartCm": [
+    4.3,
+    6.1,
+    0.094
+   ],
+   "formation": [
+    14,
+    24,
+    -5
+   ],
+   "palette": [
+    "37332c",
+    "655e51",
+    "a2a194",
+    "d0cbb8"
+   ],
+   "roughRange": [
+    0.43,
+    0.83
+   ],
+   "coat": 0.08,
+   "sheen": 0.03,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 4.3,
+   "heightCm": 6.1,
+   "coat": 0.07999999821186066,
+   "sheen": 0.029999999329447746,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.09399999678134918,
+   "surface": "StockSaltedHerring",
+   "pigment": "StockSaltedHerringPigment.outColor",
+   "parameters": "StockSaltedHerringReading.output",
+   "shape": "StockSaltedHerringBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "18cb4036-9dd5-5287-81ba-e60657f8ae49",
+  "cm": [
+   4.3,
+   6.1,
+   0.09399999678134918
+  ],
+  "roughness": 0.7450830340385437,
+  "opacity": 1.0,
+  "digest": "c41d57613370d034f7ebf8cb33828ac2c9e530cf8ab42d7833efa567046f99c5"
+ },
+ {
+  "key": "OpenOysterLining",
+  "name": "Open oyster lining",
+  "source": "",
+  "family": "fish market",
+  "structure": "fine satin terraces around a lighter adductor muscle scar",
+  "finish": "inner valve",
+  "composition": "calcitic inner shell",
+  "profile": {
+   "technique": "scar",
+   "detail": "nacre",
+   "section": "rind",
+   "chartCm": [
+    7.0,
+    9.0,
+    0.098
+   ],
+   "formation": [
+    13,
+    12,
+    3
+   ],
+   "palette": [
+    "554744",
+    "8a8070",
+    "bbb3a7",
+    "e3d7bf"
+   ],
+   "roughRange": [
+    0.29,
+    0.58
+   ],
+   "coat": 0.33,
+   "sheen": 0.04,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 7.0,
+   "heightCm": 9.0,
+   "coat": 0.33000001311302185,
+   "sheen": 0.03999999910593033,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.09799999743700027,
+   "surface": "StockOpenOysterLining",
+   "pigment": "StockOpenOysterLiningPigment.outColor",
+   "parameters": "StockOpenOysterLiningReading.output",
+   "shape": "StockOpenOysterLiningBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "2bbefe7a-a309-5cc5-9693-bb699a701146",
+  "cm": [
+   7.0,
+   9.0,
+   0.09799999743700027
+  ],
+  "roughness": 0.4529610574245453,
+  "opacity": 1.0,
+  "digest": "d0cdc4805c4ffb4b90021e66ad882d43a193cc7af537c14875cdf1c9648389d9"
+ },
+ {
+  "key": "TeaChestLining",
+  "name": "Tea chest lining",
+  "source": "",
+  "family": "dry goods",
+  "structure": "flat folded foil with overlapping crimped corners",
+  "finish": "hand folded",
+  "composition": "thin metal foil on paper",
+  "profile": {
+   "technique": "chest",
+   "detail": "foil",
+   "section": "board",
+   "chartCm": [
+    16.0,
+    18.0,
+    0.041
+   ],
+   "formation": [
+    5,
+    8,
+    0
+   ],
+   "palette": [
+    "39414a",
+    "73777a",
+    "949794",
+    "b5b9b0"
+   ],
+   "roughRange": [
+    0.19,
+    0.57
+   ],
+   "coat": 0.45,
+   "sheen": 0.01,
+   "coverage": 1.0,
+   "repeat": "finite sample"
+  },
+  "maya": {
+   "widthCm": 16.0,
+   "heightCm": 18.0,
+   "coat": 0.44999998807907104,
+   "sheen": 0.009999999776482582,
+   "specularAnisotropy": 0.14000000059604645,
+   "depthCm": 0.04100000113248825,
+   "surface": "StockTeaChestLining",
+   "pigment": "StockTeaChestLiningPigment.outColor",
+   "parameters": "StockTeaChestLiningReading.output",
+   "shape": "StockTeaChestLiningBenchShape",
+   "version": "2027",
+   "mtoa": "5.6.4"
+  },
+  "uuid": "1373a46b-d223-5f09-bb00-a5fb86a02488",
+  "cm": [
+   16.0,
+   18.0,
+   0.04100000113248825
+  ],
+  "roughness": 0.4842022955417633,
+  "opacity": 1.0,
+  "digest": "83874cccf50855d4398e5ec8b34cd4669874f55de5c2ae340b21775852083143"
+ }
+]
