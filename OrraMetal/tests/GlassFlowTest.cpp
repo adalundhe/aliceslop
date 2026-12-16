@@ -465,6 +465,77 @@ void breakup() {
 				 broken, spread, joins, worst );
 }
 
+// Integrate the shutter across two independent histories. Deleting
+// the outgoing paths must reproduce the missing part of the contact.
+void junction() {
+	const auto& a = base.data;
+	const auto coat = Coating::from( a );
+	const float shutter = physics::fall::sample.sampleSeconds;
+	unsigned controls = 0;
+	double worst = 0.;
+	for ( unsigned pair : { 1u, 2u } )
+		for ( unsigned step = 0; step <= 16; ++step ) {
+			Filter glass{ { &base, {}, { 36, 0, 42 } } };
+			auto& f = glass.glass.state;
+			f.revision = 1;
+			f.count = 1;
+			auto& b = f.beads[0];
+			b.signature = 47;
+			b.source = 1;
+			b.age = .6f;
+			b.mm3 = .2f;
+			b.impact.ratio = 1.f;
+			shape( b, a, coat );
+			Bead tip = b;
+			tip.position.x = b.radiusMm * .6f;
+			tip.mm3 = .023f;
+			tip.age = pair == 1 ? 0.f : .023f;
+			tip.signature = 146;
+			tip.source = pair == 1 ? 2 : b.source;
+			tip.satellite = pair == 2;
+			shape( tip, a, coat );
+			if ( pair == 1 )
+				receiveDrop( f, tip, a, coat );
+			else {
+				f.beads[f.count++] = tip;
+				move( f, a, coat, {}, shutter, 0.f );
+			}
+			assert( f.count == 1 && f.sum.merges == 1 && f.closing.used == pair );
+			const double water = f.storedMm3();
+			const float fraction = float( step ) / 16.f;
+			if ( step )
+				move( f, a, coat, {}, fraction * shutter, 0.f );
+			auto weight = [&] {
+				Packet p{};
+				p.project( glass, { 1920, 1080 }, 1920, 30.72f, 457, 1.333f );
+				double w = 0.;
+				for ( unsigned i = 0; i < p.samples; ++i )
+					if ( !( p.tiles.material[i] & 0x80000000u ) )
+						w += 1. - double( p.tiles.absent[i] ) / 65535.;
+				return w;
+			};
+			const auto h = stamp( f );
+			const auto expected = fraction + double( pair ) * ( 1. - fraction );
+			const auto complete = weight();
+			worst = std::max( worst, std::abs( complete - expected ) );
+			const auto saved = f.closing;
+			f.closing.used = 0;
+			const auto missing = weight();
+			assert( std::abs( missing - fraction ) < .00005 );
+			if ( step < 16 ) {
+				assert( stamp( f ) != h && missing < complete );
+				++controls;
+			}
+			f.closing = saved;
+			assert( stamp( f ) == h && std::abs( f.storedMm3() - water ) < .000001 );
+			move( f, a, coat, {}, shutter, 0.f );
+			assert( f.closing.used == 0 && std::abs( weight() - 1. ) < .00005 );
+			assert( !f.contacts.used && !f.sum.traceLimits );
+		}
+	std::printf( "Junction shutter residual %.8g. %u incomplete exposures caught.\n", worst, controls );
+	assert( controls == 32 && worst < .00008 );
+}
+
 // The candidate sequence is separate from a spatial sample. A
 // site change cannot reseed the timing, mutate the past, or project
 // old wet glass back onto the street.
@@ -514,6 +585,7 @@ void locations() {
 } // namespace
 int main() {
 	std::setbuf( stdout, nullptr );
+	junction();
 	breakup();
 	locations();
 	hood();

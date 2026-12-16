@@ -339,6 +339,40 @@ struct Ledger {
 	double caughtMm3{}, lostMm3{}, dryMm3{}, recoveredMm3{};
 	uint64_t traceLimits{}, pinches{}, reunions{};
 };
+// The new contact starts its own age when the two old caps join.
+// Keep the outgoing optical paths for the remaining open shutter.
+// They carry no stored water, do not collide and never emit sound.
+struct ExposureEnds {
+	struct End {
+		Bead bead;
+		float delay;
+	};
+	std::array<End, 32> paths{};
+	unsigned used{};
+	void advance( float seconds ) {
+		if ( seconds >= physics::fall::sample.sampleSeconds ) {
+			used = 0;
+			return;
+		}
+		for ( unsigned j = 0; j < used; ) {
+			auto& e = paths[j];
+			e.delay += seconds;
+			if ( e.delay >= physics::fall::sample.sampleSeconds )
+				paths[j] = paths[--used];
+			else
+				++j;
+		}
+	}
+	void finish( const Bead& b, Ledger& sum ) {
+		if ( !( b.age > 0.f ) )
+			return;
+		if ( used == paths.size() ) {
+			++sum.traceLimits;
+			return;
+		}
+		paths[used++] = { b, 0.f };
+	}
+};
 struct Film {
 	std::array<Bead, capacity> beads{};
 	unsigned count{};
@@ -347,6 +381,7 @@ struct Film {
 	double wait{}; // exponential hazard, zero until the first supplied interval
 	Ledger sum{};
 	Arrivals contacts{};
+	ExposureEnds closing{};
 	V3 lastCentreCm{}, filteredMps{};
 	V2 loadMps2{};
 	bool tracking{};
@@ -469,6 +504,13 @@ inline void join( Bead& a, const Bead& b, const Design& design, const Coating& c
 	}
 	shape( a, design, coat );
 }
+inline void coalesce( Film& film, Bead& a, const Bead& b, const Design& design, const Coating& coat ) {
+	film.closing.finish( a, film.sum );
+	film.closing.finish( b, film.sum );
+	film.sum.reunions += a.source && a.source == b.source;
+	join( a, b, design, coat );
+	++film.sum.merges;
+}
 inline void receiveDrop( Film& film, Bead b, const Design& design, const Coating& coat ) {
 	shape( b, design, coat );
 	b.source = unsigned( film.sum.impacts + 1 );
@@ -485,9 +527,7 @@ inline void receiveDrop( Film& film, Bead b, const Design& design, const Coating
 	for ( unsigned i = 0; i < film.count; ++i ) {
 		auto& old = film.beads[i];
 		if ( shareLine( old, b ) ) {
-			film.sum.reunions += old.source && old.source == b.source;
-			join( old, b, design, coat );
-			++film.sum.merges;
+			coalesce( film, old, b, design, coat );
 			return;
 		}
 	}
@@ -912,6 +952,7 @@ inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat ) {
 }
 
 inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, float dt, float decay ) {
+	film.closing.advance( dt );
 	drain( film, dt );
 	std::array<V2, capacity> delta;
 	std::array<bool, capacity> active;
@@ -987,9 +1028,7 @@ inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, 
 					++j;
 					continue;
 				}
-				film.sum.reunions += b.source && b.source == other.source;
-				join( b, other, a, coat );
-				++film.sum.merges;
+				coalesce( film, b, other, a, coat );
 				// Keep the collector at the same address unless it was last.
 				const unsigned last = film.count - 1;
 				delta[i] = {};
@@ -1176,16 +1215,23 @@ struct Packet {
 		};
 		const auto& a = filter.dimensions();
 		const auto coating = Coating::from( a );
-		for ( unsigned i = 0; i < film.count; ++i ) {
-			const auto& b = film.beads[i];
+		const float exposure = physics::fall::sample.sampleSeconds;
+		const unsigned ended = std::min( film.closing.used, unsigned( capacity ) - film.count );
+		const unsigned total = film.count + ended;
+		for ( unsigned i = 0; i < total; ++i ) {
+			const bool current = i < film.count;
+			const auto* past = current ? nullptr : &film.closing.paths[i - film.count];
+			const auto& b = current ? film.beads[i] : past->bead;
+			const float open = current ? exposure : exposure - past->delay;
+			if ( !( open > 0.f && b.age > 0.f ) )
+				continue;
 			const unsigned before = samples;
-			const float exposure = physics::fall::sample.sampleSeconds;
 			const float end = b.impact.toPeak + 12.f * recoilTime( b, a, coating );
 			const bool runs = b.signature && simd_length( b.velocity ) * exposure > pupil * .45f;
-			if ( !runs && ( b.impact.ratio == 0.f || b.age >= exposure + end ) )
-				emit( b, 1.f );
+			if ( !runs && b.age >= open && ( b.impact.ratio == 0.f || b.age >= open + end ) )
+				emit( b, open / exposure );
 			else {
-				const float lo = std::max( 0.f, b.age - exposure );
+				const float lo = std::max( 0.f, b.age - open );
 				const float peak = std::clamp( b.impact.toPeak, lo, b.age );
 				const auto sample = [&]( float time, float weight ) {
 					Bead p = b;
@@ -1204,7 +1250,7 @@ struct Packet {
 					sample( centre - .57735026919f * half, half / exposure );
 					sample( centre + .57735026919f * half, half / exposure );
 				};
-				if ( before + film.count - i + 3u <= capacity ) {
+				if ( before + total - i + 3u <= capacity ) {
 					integrate( lo, peak );
 					integrate( peak, b.age );
 				} else if ( b.age > lo )
@@ -1281,8 +1327,7 @@ inline uint64_t stamp( const Film& f ) {
 		number( f.lastCentreCm[i] );
 		number( f.filteredMps[i] );
 	}
-	for ( unsigned i = 0; i < f.count; ++i ) {
-		const auto& b = f.beads[i];
+	auto record = [&]( const Bead& b ) {
 		number( b.position.x );
 		number( b.position.y );
 		number( b.velocity.x );
@@ -1307,6 +1352,16 @@ inline uint64_t stamp( const Film& f ) {
 		}
 		if ( b.satellite )
 			add( 1u );
+	};
+	for ( unsigned i = 0; i < f.count; ++i )
+		record( f.beads[i] );
+	if ( f.closing.used ) {
+		add( f.closing.used );
+		for ( unsigned i = 0; i < f.closing.used; ++i ) {
+			const auto& past = f.closing.paths[i];
+			record( past.bead );
+			number( past.delay );
+		}
 	}
 	return h;
 }

@@ -35,10 +35,13 @@ inline float3 directionSample(Exit q,float2 axis,float2 projection,texture2d<flo
         float lod=.5f*log2(max(1.f,coneArea+4.f*side));
         value=field.sample(cone,saturate(uv),level(lod)).rgb*(1.f-edge);
     }
-    if(edge>0.f){
-        float lod=.5f*log2(max(1.f,q.solidAngle*domeDensity));
-        value+=dome.sample(cone,domeAt(planar,q.ray.z),level(lod)).rgb*edge;
-    }
+    // The angular film also resolves finite sources that are smaller
+    // than a primary texel. Their flux replaces the unresolved part
+    // of that opening. Never count the visible mantle twice.
+    const float domeLod=.5f*log2(max(1.f,q.solidAngle*domeDensity));
+    const float4 far=dome.sample(cone,domeAt(planar,q.ray.z),level(domeLod));
+    if(far.w<1.f)value=max(value,(1.f-edge)*far.rgb);
+    value+=edge*far.rgb;
     return q.fraction*value;
 }
 inline float3 transfer(Pencil pencil,float2 axis,float2 projection,texture2d<float> field,
@@ -341,11 +344,8 @@ fragment half4 coverDome(float4 pixel[[position]],constant View& v[[buffer(1)]],
         texture3d<float> heavens[[texture(42)]],ORRA_RAY_ARGUMENTS){
     const float2 uv=pixel.xy*invSide;
     const float3 d=wet_lens::directionOnDome(uv);
-    if(d.z>.001f){
-        float2 forwardUV=.5f+(d.xy/d.z)*(v.now.eyes.w/v.viewport.xy);
-        if(all(forwardUV>=0.f)&&all(forwardUV<=1.f))
-            return half4(half3(frame.sample(screen,forwardUV).rgb),1.h);
-    }
+    const float2 forwardUV=.5f+(d.xy/max(.001f,d.z))*(v.now.eyes.w/v.viewport.xy);
+    const bool onScreen=d.z>.001f&&all(forwardUV>=0.f)&&all(forwardUV<=1.f);
     // Reconstruct orthogonal camera rows without the temporal offsets.
     // Increasing image y is down, but the second row of clip is up.
     const float4x4 axes=transpose(v.now.clip);
@@ -355,8 +355,8 @@ fragment half4 coverDome(float4 pixel[[position]],constant View& v[[buffer(1)]],
     const float3 dir=unit(d.x*right-d.y*up+d.z*forward);
     const float3 start=v.now.eyes.xyz;
     const float span=2.8284271f*invSide;
-    float3 incoming=air::environment(dir,v);
-    if(orraRaysEnabled){
+    float3 incoming=onScreen?frame.sample(screen,forwardUV).rgb:air::environment(dir,v);
+    if(!onScreen&&orraRaysEnabled){
         auto h=orraTrace(ORRA_RAY_SCENE,start,dir,2.f,3150.f);
         if(h.valid){
             float3 c=secondary::radiance(h,dir,span,medium,v,maps,moonDepth,nearMoon,
@@ -367,6 +367,41 @@ fragment half4 coverDome(float4 pixel[[position]],constant View& v[[buffer(1)]],
             incoming+=storm::channel(start,dir,span,v,maps);
         }
     }
-    return half4(half3(incoming),1.h);
+    // Compute the radiant aperture at the glass. Projected power
+    // from the same district records lights both the street and a
+    // meniscus looking back at a lamp. The smooth radial kernel in
+    // projected sine squared integrates to pi*area/2 over the disc.
+    const uint2 list=fine::range(grid,start);
+    float3 source=0.f;
+    for(uint j=list.x;j<list.y;++j){
+        const uint slot=fixtureIDs[j];
+        const float4 lamp=fixtures[slot];
+        const float3 delta=lamp.xyz-start;
+        const float distance2=dot(delta,delta);
+        if(lamp.w<=0.f||distance2>=float(LightReachCm*LightReachCm)||
+           abs(delta.z)>=bake::GasHeightEndCm||distance2<.0001f)continue;
+        const float3 ray=delta*rsqrt(distance2);
+        const float alignment=dot(ray,dir);
+        if(alignment<=0.f)continue;
+        const float4 optic=fixture::read(fixtures,maps.fixtureCount,slot);
+        const float area=2.f*(emitter::sineSquared(distance2,optic.w*optic.w)+span*span);
+        const float sine2=max(0.f,1.f-alignment*alignment);
+        if(sine2>=area)continue;
+        const float open=gas::access(gasMap,slot,-delta);
+        if(open<=0.f)continue;
+        if(orraRaysEnabled){
+            // A ray can reach the lit glass in front of this very
+            // mantle. A different fixture or its opaque frame still
+            // screens the source. Hit addresses are one based.
+            const auto hit=orraTrace(ORRA_RAY_SCENE,start,ray,2.f,sqrt(distance2));
+            if(hit.valid&&!(hit.material==45u&&hit.emitter==slot+1u&&
+                          !hit.casementRecord&&any(hit.emission>0.f)))continue;
+        }
+        const float4 beam=fixture::direction(fixtures,maps.fixtureCount,slot);
+        const float gain=fixture::outgoing(beam,-ray)*gasRadiance(distance2,abs(delta.z),lamp.w);
+        const float through=air::segment(start,lamp.xyz,v,false).w;
+        source+=optic.xyz*(gain*open*through*smoothstep(0.f,1.f,1.f-sine2/area)*(.63661977237f/area));
+    }
+    return half4(half3(max(incoming,source)),any(source>incoming)?0.h:1.h);
 }
 
