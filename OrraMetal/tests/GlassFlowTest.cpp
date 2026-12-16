@@ -513,6 +513,7 @@ void breakup() {
 			assert( !single.sum.pinches && single.count == 1 );
 		}
 	}
+	std::printf( "Incoming group broken %u spread %u joins %u worst %.9g.\n", broken, spread, joins, worst );
 	assert( broken && spread && joins && worst < .00001 );
 	// A separate arrival on an existing footprint remains a collision
 	// between two original drops even if one of them is already at rest.
@@ -853,6 +854,72 @@ void breakAway() {
 				 worst );
 	assert( worst < .00002f );
 }
+// Track individual branches down to their deposited film. Each branch
+// is already part of the parent receipt. Test finite travel, an
+// independently arrested peer and sub-shutter support on a level plate.
+void secondary() {
+	const auto& a = base.data;
+	const auto coat = Coating::from( a );
+	unsigned shortRun = 0, longRun = 0, marked = 0, joins = 0, bent = 0;
+	float furthest = 0.f;
+	double worst = 0.;
+	for ( unsigned i = 0; i < 128; ++i ) {
+		Film f{};
+		Bead b{};
+		b.mm3 = .37f + .64f * ( float( i % 11 ) / 10.f );
+		b.signature = 1u + ( 571u * i + 93u ) % 32767u;
+		b.impact = { 2.28f, .091f, 708.f, { .12f, .68f } };
+		b.age = b.impact.toPeak;
+		receiveDrop( f, b, a, coat );
+		breakRim( f, f.beads[0], a, coat, V2{ 0.f, 9.8f } );
+		Film before = f;
+		for ( unsigned age = 0; age < 78; ++age ) {
+			move( f, a, coat, {}, dt, 0.f );
+			assert( f.sum.impacts == 1 && !f.contacts.used && !f.sum.traceLimits && !f.sum.overflows );
+			assert( f.sum.impacts + f.sum.pinches == f.count + f.sum.merges + f.sum.departures );
+			worst = std::max( worst, std::abs( f.storedMm3() + f.sum.lostMm3 - f.sum.caughtMm3 ) );
+			for ( unsigned j = 0; j < f.count; ++j ) {
+				const auto& q = f.beads[j];
+				if ( !q.satellite || q.age > dt * 1.1f || f.sum.merges )
+					continue;
+				for ( unsigned k = 1; k < before.count; ++k ) {
+					const auto& from = before.beads[k];
+					if ( from.signature != q.signature )
+						continue;
+					assert( simd_length( q.position + wetAdvance( q, -dt ) - from.position ) < .00001f );
+				}
+			}
+		}
+		joins += f.sum.reunions;
+		if ( f.sum.merges )
+			continue;
+		for ( unsigned j = 1; j < f.count; ++j ) {
+			const auto& q = f.beads[j];
+			const auto& from = before.beads[j];
+			assert( q.source == 1 && q.satellite && q.signature == from.signature );
+			const auto delta = q.position - from.position;
+			const float distance = simd_length( delta );
+			furthest = std::max( furthest, distance );
+			shortRun += distance < .9f;
+			if ( distance < 2.f )
+				continue;
+			++longRun;
+			const float cross = std::abs( delta.x * from.runoutMm.y - delta.y * from.runoutMm.x );
+			bent += cross > .25f * distance * simd_length( from.runoutMm );
+			bool seen = false;
+			for ( unsigned k = 0; k < f.trail.used; ++k ) {
+				const auto& t = f.trail.marks[k];
+				seen |= t.source == 1 && t.height > 0.f && simd_length( t.last - q.position ) < 1.f &&
+						simd_length( t.last - from.position ) > 1.f;
+			}
+			marked += seen;
+		}
+	}
+	std::printf( "Secondary short %u long %u bent %u still wet %u max %.4f mm, same-source joins %u, water "
+				 "error %.8g.\n",
+				 shortRun, longRun, bent, marked, furthest, joins, worst );
+	assert( shortRun && longRun && bent && marked && worst < 2.e-5 );
+}
 void courses() {
 	auto a = base.data;
 	const auto coat = Coating::from( a );
@@ -982,6 +1049,7 @@ int main() {
 	severity( 4.f );
 	severity( 9.f );
 	breakAway();
+	secondary();
 	courses();
 	junction();
 	ribbon();

@@ -94,7 +94,7 @@ struct Bead {
 	V2 stretch{};
 	unsigned signature{}, source{};
 	V2 pinningMm{};
-	V2 runoutMm{}; // outstanding spread of a separating tip
+	V2 runoutMm{}, trickleMm{}; // remaining radial and oblique wet advances
 	bool satellite{}, separating{};
 	Neck neck{};
 };
@@ -109,6 +109,19 @@ inline float restingFoot( unsigned key, const Coating& coat ) {
 }
 inline float runoutTime( const Bead& b ) {
 	return .037f + .043f * rimStrength( b.signature );
+}
+inline float trickleTime( const Bead& b ) {
+	return .105f + .192f * wetVariation( b.signature, 17u );
+}
+// Evaluate finite travel on either side of the current instant.
+// The shutter looks backwards along the same course as the integrator.
+inline V2 wetAdvance( const Bead& b, float seconds ) {
+	V2 delta{};
+	if ( simd_any( b.runoutMm != 0.f ) )
+		delta += b.runoutMm * -std::expm1( -seconds / runoutTime( b ) );
+	if ( simd_any( b.trickleMm != 0.f ) )
+		delta += b.trickleMm * -std::expm1( -seconds / trickleTime( b ) );
+	return delta;
 }
 // State is a direction in the glass plane times the fractional
 // elongation. Preserve plate coordinates over all draws and cuts.
@@ -625,6 +638,7 @@ inline void join( Bead& a, const Bead& b, const Design& design, const Coating& c
 	a.age = 0.f;
 	const bool collectTip = a.satellite || b.satellite;
 	a.runoutMm += w * ( b.runoutMm - a.runoutMm );
+	a.trickleMm += w * ( b.trickleMm - a.trickleMm );
 	a.separating = false;
 	a.satellite = a.satellite && b.satellite;
 	a.impact = {};
@@ -1084,12 +1098,19 @@ inline void drawOut( Film& f, Bead& b, V2 at, float dt, const Design& a, const C
 	const float radius = restingFoot( b.signature, coat ) * std::cbrt( b.mm3 );
 	const float grain = float( b.signature & 255u ) / 255.f;
 	const float capillary = a.viscosityPaS * slip / a.tensionNm;
-	const float height = std::min( .081f, ( 7.4f + 8.6f * grain ) * radius * std::pow( capillary, 2.f / 3.f ) );
+	float height = std::min( .081f, ( 7.4f + 8.6f * grain ) * radius * std::pow( capillary, 2.f / 3.f ) );
 	const float width = radius * ( .224f + .211f * grain );
+	if ( b.satellite ) {
+		// A small lobe can wet an extended path, but cannot supply the
+		// full bulk thickness of a much larger cap moving at its speed.
+		const float remaining = simd_length( b.runoutMm ) + simd_length( b.trickleMm );
+		const float distance = std::max( { radius, length + remaining, 2.5f * length } );
+		height = std::min( height, .75f * .31f * b.mm3 / ( width * distance ) );
+	}
 	const float volume = ( 4.f / 3.f ) * height * width * length;
 	if ( !( volume > 0.f && volume < b.mm3 * .15f ) )
 		return;
-	const float clearance = .007f + .0075f * ( 1.f - grain );
+	const float clearance = ( .007f + .0075f * ( 1.f - grain ) ) * ( b.satellite ? .54f : 1.f );
 	for ( unsigned j = g.used; j > 0; --j ) {
 		auto& q = g.marks[j - 1];
 		if ( q.source != b.source || !simd_all( q.last == at ) )
@@ -1099,8 +1120,8 @@ inline void drawOut( Film& f, Bead& b, V2 at, float dt, const Design& a, const C
 		// Short, noisy headings on a single course need no extra joint.
 		const V2 span = b.position - q.first;
 		const float cross = std::abs( arm.x * span.y - arm.y * span.x );
-		if ( simd_length( arm ) < 1.23f * radius && simd_dot( b.position - at, arm ) > 0.f &&
-			 cross <= .085f * q.radius * simd_length( span ) ) {
+		if ( simd_length( arm ) < ( b.satellite ? 3.75f : 1.23f ) * radius &&
+			 simd_dot( b.position - at, arm ) > 0.f && cross <= .085f * q.radius * simd_length( span ) ) {
 			q.last = b.position;
 			q.mm3 += volume;
 			q.height = .75f * q.mm3 / ( q.radius * simd_length( q.last - q.first ) );
@@ -1121,7 +1142,7 @@ inline void drawOut( Film& f, Bead& b, V2 at, float dt, const Design& a, const C
 // When a ridge separates, charge both its new surface and the finite
 // wetted course to the original impact. This reduced branch of the
 // spreading sheet travels on the glass. It is not another rain packet.
-inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat ) {
+inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat, V2 load = {} ) {
 	if ( !b.source || !b.signature || b.impact.ratio < 1.30f || b.impact.weber <= 80.f ||
 		 !( a.retention > 0.f ) )
 		return;
@@ -1166,12 +1187,20 @@ inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat ) {
 		const float release = .51f * spur + .65f * escape + .44f * into;
 		if ( release < .74f )
 			continue;
-		const float amount = original * loose * arrest * ( .007f + .054f * spur ) * std::min( 1.f, release );
+		const unsigned key = 1u + ( ( b.signature * 131u + unsigned( t / step + .5f ) * 101u ) & 0x7fffu );
+		const float flow = wetVariation( key, 16u );
+		// Only the in-plane momentum can feed a directed secondary
+		// sheet. Gravity acts on each separated volume in slide().
+		const float sweep = std::min( 1.f, simd_length( b.impact.incidence ) );
+		const float normal = .007f + .054f * spur;
+		const float oblique = ( .009f + .079f * spur ) * ( .67f + .73f * flow );
+		const float amount =
+			original * loose * arrest * ( normal + sweep * ( oblique - normal ) ) * std::min( 1.f, release );
 		if ( amount < .0012f || b.mm3 - amount < .73f * original )
 			continue;
 		Bead tip{};
 		tip.mm3 = amount;
-		tip.signature = 1u + ( ( b.signature * 131u + unsigned( t / step + .5f ) * 101u ) & 0x7fffu );
+		tip.signature = key;
 		tip.source = b.source;
 		tip.satellite = true;
 		tip.impact.ratio = 1.f;
@@ -1179,12 +1208,29 @@ inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat ) {
 		shape( tip, a, coat );
 		const float width = tip.radiusMm * .41f;
 		const float reach = rangeMm( tip );
-		const float length = ( .11f + .88f * spur ) * edge.radius * loose * std::min( release, 1.18f );
-		tip.runoutMm = course * length;
+		// The first displacement is out of the rim. A wetted tip may
+		// keep drawing a thinner streak along the inclined sheet. Vary
+		// the mobility by contact, and constrain both distances by work.
+		const float scale = edge.radius * loose * std::min( release, 1.18f );
+		// A lobe on a sticky patch can stop next to the rim and be
+		// picked up again. Couple that decision to its sliding threshold.
+		const float sticking = wetVariation( key, 7u );
+		const float mobility =
+			std::clamp( ( flow - .24f - .38f * sticking ) / ( .76f - .28f * sticking ), 0.f, 1.f );
+		const float normalReach = .11f + .88f * spur;
+		const float slipReach = ( .105f + .68f * spur ) * ( .31f + .69f * mobility );
+		const float radial = ( normalReach + sweep * ( slipReach - normalReach ) ) * scale;
+		const float draw = 5.9f * sweep * mobility * mobility * scale;
+		const V2 fall = load / std::max( 9.80665f, simd_length( load ) );
+		const V2 tangent = ( .31f + .55f * spur ) * course + .62f * b.impact.incidence + fall;
+		tip.runoutMm = course * radial;
+		tip.trickleMm = tangent * ( draw / std::max( .35f, simd_length( tangent ) ) );
 		tip.position = b.position + arm + ( reach + .006f ) * course;
 		const V2 start = b.position + .82f * arm;
 		const float span = simd_length( start - tip.position );
-		const float speed = .001f * length / runoutTime( tip );
+		const float follow = simd_length( tip.trickleMm );
+		const float length = radial + follow;
+		const float speed = .001f * ( radial / runoutTime( tip ) + follow / trickleTime( tip ) );
 		const float cost = 2.f * pi * tip.radiusMm * tip.radiusMm / ( 1.f + tip.cosine ) +
 						   2.f * width * ( span + length ) +
 						   .5f * density * .001f * amount * speed * speed / a.tensionNm;
@@ -1245,11 +1291,17 @@ inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, 
 		slide( b, a, coat, gravity, dt );
 		// Integrate the remaining wet spread separately from the
 		// sliding velocity of the whole cap. It has finite reach.
-		const V2 extension = b.runoutMm * -std::expm1( -dt / runoutTime( b ) );
+		const auto spend = [dt]( V2& remaining, float tau ) {
+			if ( simd_all( remaining == 0.f ) )
+				return V2{};
+			const V2 advance = remaining * -std::expm1( -dt / tau );
+			remaining -= advance;
+			if ( simd_length_squared( remaining ) < 1.e-9f )
+				remaining = {};
+			return advance;
+		};
+		const V2 extension = spend( b.runoutMm, runoutTime( b ) ) + spend( b.trickleMm, trickleTime( b ) );
 		b.position += extension;
-		b.runoutMm -= extension;
-		if ( simd_length_squared( b.runoutMm ) < 1.e-9f )
-			b.runoutMm = {};
 		advanceLine( b, v + ( dt > 0.f ? 2.f / dt : 0.f ) * extension, gravity, a, coat, dt );
 		collectTrace( film, b );
 		if ( b.age >= b.impact.toPeak && b.age - dt < b.impact.toPeak && b.impact.toPeak > 0.f ) {
@@ -1317,7 +1369,7 @@ inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, 
 		auto& b = film.beads[i];
 		if ( b.separating ) {
 			b.separating = false;
-			breakRim( film, b, a, coat );
+			breakRim( film, b, a, coat, gravity );
 		}
 	}
 	for ( unsigned i = 0; i < film.count; ) {
@@ -1497,7 +1549,9 @@ struct Packet {
 			const unsigned before = samples;
 			const float end = b.impact.toPeak + 12.f * recoilTime( b, a, coating );
 			const bool forming = b.neck.seconds > 0.f && b.age < b.neck.seconds + open;
-			const bool runs = forming || ( b.signature && simd_length( b.velocity ) * exposure > pupil * .45f );
+			const bool runs =
+				forming || ( b.signature && ( simd_length( b.velocity ) * exposure +
+											  simd_length( wetAdvance( b, -open ) ) ) > pupil * .45f );
 			if ( !runs && b.age >= open && ( b.impact.ratio == 0.f || b.age >= open + end ) )
 				emit( b, open / exposure );
 			else {
@@ -1505,7 +1559,7 @@ struct Packet {
 				const float peak = std::clamp( b.impact.toPeak, lo, b.age );
 				const auto sample = [&]( float time, float weight ) {
 					Bead p = b;
-					p.position += ( time - b.age ) * b.velocity;
+					p.position += ( time - b.age ) * b.velocity + wetAdvance( b, time - b.age );
 					p.age = time;
 					shape( p, a, coating );
 					Bead head, tip;
@@ -1625,6 +1679,10 @@ inline uint64_t stamp( const Film& f ) {
 			number( b.impact.weber );
 			number( b.impact.incidence.x );
 			number( b.impact.incidence.y );
+		}
+		if ( simd_any( b.trickleMm != 0.f ) ) {
+			number( b.trickleMm.x );
+			number( b.trickleMm.y );
 		}
 		if ( simd_any( b.runoutMm != 0.f ) ) {
 			number( b.runoutMm.x );
