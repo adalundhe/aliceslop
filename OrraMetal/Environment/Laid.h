@@ -90,7 +90,8 @@ inline unsigned road( int trade, unsigned bay, float cut, bool repair ) {
 }
 inline Lot lot( V2 worldCm, street::course::Stone s ) {
 	using street::course::ease;
-	const V2 centre = worldCm - ( s.swap ? s.offsetCm.yx : s.offsetCm );
+	const V2 centre =
+		s.kind == street::course::Setts ? s.centreCm : worldCm - ( s.swap ? s.offsetCm.yx : s.offsetCm );
 	// The full width of the street shares a supply. Each forecourt can
 	// use its own stock and finishing, without a join at a parcel origin.
 	const V2 location = centre + ( s.kind < street::course::Kerb ? V2{ 440.f, 440.f } : V2{ 0, 0 } );
@@ -155,7 +156,7 @@ inline float surface( V2 absoluteCm ) {
 		return base;
 	const auto stock = fabrication::lot( absoluteCm, stone ).stock;
 	const bool bound = stock == fabrication::Asphalt || stock == fabrication::Macadam;
-	const float block = bound ? 0.f : course::tipped( absoluteCm, stone );
+	const float block = bound ? 0.f : course::tipped( stone );
 	// Leave both gutter profiles, drain mouths, kerbs and flags unchanged.
 	const float shoulder = 1.f - course::ease( 336.f, 383.f, stone.edge );
 	return course::displaced( base, shoulder * ( course::cambers( absoluteCm ) + block ) );

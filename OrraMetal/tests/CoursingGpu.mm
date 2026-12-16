@@ -83,7 +83,58 @@ static bool surveyedCorners() {
 	return !wrong && flat && protectedCount && positive && negative && tipped && still;
 }
 
+// Follow the same piece across the sheared head joint, then cross the bed
+// joint. Neighbouring courses have to meet from either side of a page.
+static bool laidJoints() {
+	unsigned count = 0, wider = 0, narrower = 0, rakeLeft = 0, rakeRight = 0, bendRight = 0, bendLeft = 0;
+	for ( V2 page : { V2{ 0, 0 }, V2{ -15000, 5000 }, V2{ 35000, -50000 }, V2{ -10000, -10000 } } ) {
+		for ( bool swap : { true, false } ) {
+			auto axial = [&]( float along, float across ) {
+				return swap ? V2{ across, along } : V2{ along, across };
+			};
+			for ( int j = -184; j <= 184; j++ ) {
+				if ( std::abs( j ) < 34 )
+					continue;
+				for ( int i = -12; i <= 12; ++i ) {
+					auto s = course::at( page + axial( float( i ) * 25.f, float( j ) * 12.5f ) );
+					if ( s.kind != course::Setts || s.swap != swap )
+						return false;
+					V2 p = s.centreCm;
+					const auto first = course::at( p + axial( 0.f, -3.f ) ),
+							   last = course::at( p + axial( 0.f, 3.f ) );
+					for ( auto side : { first, last } ) {
+						if ( side.address.first != s.address.first || side.address.second != s.address.second ||
+							 simd_length( side.centreCm - p ) > .002f )
+							return false;
+					}
+					count++;
+					wider += s.spanCm.y > 12.5f;
+					narrower += s.spanCm.y < 12.5f;
+					rakeLeft += last.offsetCm.x < first.offsetCm.x;
+					rakeRight += last.offsetCm.x > first.offsetCm.x;
+					const auto plus = course::at( p + axial( 0.f, .5f * s.spanCm.y + .03125f ) );
+					const float gap = ( swap ? plus.centreCm.x - p.x : plus.centreCm.y - p.y ) -
+									  .5f * ( s.spanCm.y + plus.spanCm.y );
+					if ( std::abs( gap ) > .002f || plus.spanCm.y <= 0.f )
+						return false;
+					if ( course::unit( s.id, 67 ) > .775f ) {
+						const float slope = course::fissure( s.id, s.spanCm.x, 3.f ) -
+											course::fissure( s.id, s.spanCm.x, -3.f );
+						bendLeft += slope < 0;
+						bendRight += slope > 0;
+					}
+				}
+			}
+		}
+	}
+	printf( "Joints %u wider/narrower %u/%u rake %u/%u split %u/%u\n", count, wider, narrower, rakeLeft,
+			rakeRight, bendLeft, bendRight );
+	return count && wider && narrower && rakeLeft && rakeRight && bendLeft && bendRight;
+}
+
 int main() {
+	if ( !laidJoints() )
+		return 9;
 	if ( !surveyedCorners() )
 		return 8;
 	@autoreleasepool {

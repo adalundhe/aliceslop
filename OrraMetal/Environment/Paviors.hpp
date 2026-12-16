@@ -102,9 +102,10 @@ inline Knots ruling( V2 low, bool y, float other, bool split ) {
 			k.insert( mid );
 		if ( split && lengthwise && course::unit( s.id, 67 ) > .775f ) {
 			const float dy = s.offsetCm.y;
-			const float x = mid - ( .48f + course::unit( s.id, 10 ) * .78f ) * dy -
-							( course::unit( s.id, 7 ) - .5f ) * width * .46f + .64f * abs( dy + 2.3f ) -
-							.46f * abs( dy - 3.7f );
+			const float x = s.kind == course::Setts ? mid + course::fissure( s.id, width, dy )
+													: mid - ( .48f + course::unit( s.id, 10 ) * .78f ) * dy -
+														  ( course::unit( s.id, 7 ) - .5f ) * width * .46f +
+														  .64f * abs( dy + 2.3f ) - .46f * abs( dy - 3.7f );
 			if ( x > left && x < right ) {
 				k.insert( x - .875f );
 				k.insert( x );

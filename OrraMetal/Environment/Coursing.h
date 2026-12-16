@@ -35,6 +35,13 @@ inline float seam( unsigned key, int i, unsigned width ) {
 	const int d = int( ticks( key ^ unsigned( i ), 0xb6u, width ) ) - int( width / 2u );
 	return .0625f * float( ( d + 2 ) >> 2 );
 }
+// Retain a common gauge along an entire course. A crew laying reclaimed
+// stone sorts it into runs, but two neighbouring runs need not be the
+// same width. Set out each shared joint once on the sixteenth-cm lattice.
+// A shift of at most 1.125 cm cannot skip even the narrowest row.
+inline float gaugeShift( unsigned axis, int joint ) {
+	return float( int( ticks( axis ^ unsigned( joint ), 0x59u, 37u ) ) - 18 ) * .0625f;
+}
 inline int courseIndex( float p, float width ) {
 	// Fast Metal division may put a point on a joint in the previous
 	// row. Compare in centimetres against binary-exact course bounds.
@@ -49,8 +56,19 @@ inline float relative( float value, int cell, float pitch ) {
 	const float w = floor( value );
 	return float( int( w ) * 16 - cell * int( 16.f * pitch ) ) * .0625f + max( 0.f, min( 1.f, value - w ) );
 }
+// The same centreline cuts the top face and locates the seam vertices.
+// Keep the untouched drains and flags on their registered templates.
+inline float fissure( unsigned key, float widthCm, float v ) {
+	const float rake = ( .08f + 1.12f * unit( key, 10 ) ) * ( unit( key, 62 ) < .5f ? -1.f : 1.f );
+	const float centre = ( unit( key, 7 ) - .5f ) * widthCm * .64f;
+	const float first = 1.f + 2.92f * unit( key, 112 );
+	const float last = .5f + 3.5f * unit( key, 113 );
+	const float bend = ( unit( key, 114 ) - .5f ) * 1.36f;
+	const float tail = ( unit( key, 115 ) - .5f ) * 1.32f;
+	return centre + rake * v + bend * ( abs( v + first ) - first ) + tail * ( abs( v - last ) - last );
+}
 struct Stone {
-	V2 offsetCm, spanCm;
+	V2 offsetCm, spanCm, centreCm;
 	float edge, distCm, joint, broken, fracture, liftCm, tiltX, tiltY;
 	fabrication::Address address;
 	unsigned id, grain, kind;
@@ -76,11 +94,30 @@ inline Stone at( V2 p ) {
 	const bool swap = crossing || ( vertical == ( kind != Setts ) );
 	const float along = swap ? p.y : p.x;
 	const float across = swap ? p.x : p.y;
-	const float h = kind == Setts ? 12.5f : kind == Channel ? 19.f : kind == Kerb ? 18.f : 55.f;
+	float h = kind == Setts ? 12.5f : kind == Channel ? 19.f : kind == Kerb ? 18.f : 55.f;
 	const float begin = kind == Setts ? 0.f : kind == Channel ? 383.f : kind == Kerb ? 440.f : 458.f;
 	const float u = kind == Setts ? across : edge - begin;
-	const int row = courseIndex( u, h );
-	const float transverse = relative( u, row, h );
+	int row = courseIndex( u, h );
+	float transverse = relative( u, row, h );
+	if ( kind == Setts ) {
+		const unsigned axis =
+			mixKey( unsigned( int( swap ? a.y : a.x ) ) ^ ( swap ? 0x9170b5du : 0xf3c8061du ) );
+		const float l = gaugeShift( axis, row );
+		const float r = h + gaugeShift( axis, row + 1 );
+		if ( transverse < l ) {
+			--row;
+			const float first = gaugeShift( axis, row ) - h;
+			h = l - first;
+			transverse -= first;
+		} else if ( transverse >= r ) {
+			++row;
+			h = 2.f * h + gaugeShift( axis, row + 1 ) - r;
+			transverse -= r;
+		} else {
+			h = r - l;
+			transverse -= l;
+		}
+	}
 	const float sign = kind == Setts ? 1.f : ( ( swap ? q.x : q.y ) < 0.f ? -1.f : 1.f );
 	const int band = kind == Setts ? row : int( ( swap ? a.x : a.y ) * 128.f ) + int( sign ) * ( row + 1 );
 	const unsigned line =
@@ -100,7 +137,11 @@ inline Stone at( V2 p ) {
 		float( ( unsigned( row ) & 1u ) * ( module / 2u ) + ( ticks( line, 9, 19u * module ) + 25u ) / 50u ) *
 		.0625f;
 	const int n = courseIndex( along, width );
-	const float station = relative( along, n, width ) + advance;
+	const float middle = relative( along, n, width ) + advance;
+	// A head joint may lean with the run. Preserve the centre that owns
+	// the material irrespective of which side of the piece is sampled.
+	const float lean = kind == Setts ? float( int( ticks( line, 53, 17u ) ) - 8 ) * .015625f : 0.f;
+	const float station = middle + lean * ( transverse - .5f * h );
 	int i = n + int( station >= width );
 	const float centre = station - float( i - n ) * width;
 	if ( centre < seam( line, i, module ) )
@@ -114,13 +155,17 @@ inline Stone at( V2 p ) {
 	const unsigned key = stream.first;
 	const float dx = station - .5f * ( l + r ), dy = sign * ( transverse - .5f * h );
 	const float sx = dx / ( r - l ), sy = dy / h;
+	const V2 centreOffset{ middle - .5f * ( l + r ), dy };
+	const V2 centreCm = p - ( swap ? centreOffset.yx : centreOffset );
 	const float loss = unit( key, 4 );
 	const float wx = min( station - l, r - station ), wy = min( transverse, h - transverse );
 	// One fractured arris can run into a head joint. Its slope and
 	// widths are measured on the same physical stone as the cut.
 	const float missing =
 		ease( .73f, .98f, loss ) * ( sx * ( unit( key, 2 ) < .5f ? -1.f : 1.f ) > 0.f ? 1.f : 0.f );
-	const float corner = ( kind == Flags ? 1.5f : 1.15f ) + missing * min( 8.f, .27f * h );
+	const float wornSide = sy * ( unit( key, 116 ) > .5f ? 1.f : -1.f );
+	const float bite = kind == Setts ? ( .16f + .84f * ease( -.33f, .34f, wornSide ) ) : 1.f;
+	const float corner = ( kind == Flags ? 1.5f : 1.15f ) + missing * bite * min( 8.f, .27f * h );
 	const float chip = corner - .78f * wy - ( .58f + .31f * unit( key, 3 ) ) * wx;
 	float d = min( min( wx, wy ), min( abs( edge - 383.f ), abs( major - 383.f ) ) );
 	if ( kind == Flags )
@@ -128,12 +173,18 @@ inline Stone at( V2 p ) {
 	if ( !crossing )
 		d = min( d, .70710678f * abs( x - y ) );
 	d = min( d, -chip );
+	if ( kind == Setts ) {
+		const float rake = ( unit( key, 117 ) - .5f ) * 3.10f;
+		const float lossAtEdge = max( 0.f, ( unit( key, 118 ) - .35f ) * .8f + sx * rake );
+		d = min( d, wy - lossAtEdge * ease( -.27f, .33f, wornSide ) );
+	}
 	const float grout = .28f + .39f * unit( key, 8 );
 	const float joint = 1.f - ease( grout * .44f, grout + 1.18f, d );
 	const float lossWidth = .13f + .64f * unit( key, 21 );
-	const float split =
-		abs( dx + ( .48f + unit( key, 10 ) * .78f ) * dy + ( unit( key, 7 ) - .5f ) * ( r - l ) * .46f -
-			 .64f * abs( dy + 2.3f ) + .46f * abs( dy - 3.7f ) );
+	const float split = kind == Setts ? abs( dx - fissure( key, r - l, dy ) )
+									  : abs( dx + ( .48f + unit( key, 10 ) * .78f ) * dy +
+											 ( unit( key, 7 ) - .5f ) * ( r - l ) * .46f -
+											 .64f * abs( dy + 2.3f ) + .46f * abs( dy - 3.7f ) );
 	const float fracture =
 		ease( .775f, .99f, unit( key, 67 ) ) * ( 1.f - ease( .09f, lossWidth + .57f, split ) );
 	const float tiltX = ( unit( key, 6 ) - .5f ) * ( kind == Flags ? 1.42f : .93f );
@@ -148,8 +199,8 @@ inline Stone at( V2 p ) {
 	const float factor = ease( 19.f, 40.f, invertDist );
 	const float amplitude = ( kind == Kerb ? .23f : kind == Channel ? .27f : 1.f );
 	const float lift = lip + factor * amplitude * ( ( 1.f - joint ) * finish - cutLoss );
-	return { { dx, dy }, { r - l, h }, edge,	d,	 joint,			missing, fracture, lift,
-			 tiltX,		 tiltY,		   address, key, stream.second, kind,	 swap };
+	return { { dx, dy }, { r - l, h }, centreCm, edge,	  d,   joint,		  missing, fracture,
+			 lift,		 tiltX,		   tiltY,	 address, key, stream.second, kind,	   swap };
 }
 inline float height( float crown, float lift ) {
 	// The setting bed limits the cut depth. Preserve the uncut face.
@@ -179,24 +230,28 @@ inline float cambers( V2 p ) {
 // A loss of bedding affects several stones. Sample the support once per
 // block at its own centre, even where two surveyed tiles share that block.
 // The highest corner and the axis of rotation depend on the laid piece.
-inline float tipped( V2 p, Stone s ) {
-	const V2 centre = p - ( s.swap ? s.offsetCm.yx : s.offsetCm );
-	const float slack = ease( .24f, .72f, bed::damage( centre ).track.z );
-	const float loose = ease( .944f - .22f * slack, 1.f, unit( s.id, 101 ) );
+inline float tipped( Stone s ) {
+	const V2 centre = s.centreCm;
+	const auto bearing = bed::damage( centre );
+	const float slack = ease( .26f, .7f, bearing.track.z );
+	const float failed = ease( .56f, .89f, bearing.settle.z );
+	const float raised = ease( .44f, .81f, 1.f - bearing.settle.z );
+	const float set = slack * ( raised * .87f - failed * 1.29f );
+	const float loose = ease( .952f - .23f * slack - .074f * failed, 1.f, unit( s.id, 101 ) );
 	const float damaged = ease( .897f - .071f * slack, 1.f, unit( s.id, 109 ) );
 	const V2 plane = s.offsetCm / s.spanCm;
 	const float signU = unit( s.id, 104 ) > .5f ? 1.f : -1.f;
 	const float signV = unit( s.id, 105 ) > .5f ? 1.f : -1.f;
 	const float weight = .08f + .84f * unit( s.id, 106 );
 	const float pivot = weight * plane.x * signU + ( 1.f - weight ) * plane.y * signV;
-	const float horn = loose * ( 1.55f + 5.1f * pivot );
-	const float loss = damaged * ( 1.42f - 1.86f * pivot );
-	return ( horn - loss ) * ( 1.f - s.joint );
+	const float horn = loose * ( 1.74f + 5.84f * pivot );
+	const float loss = damaged * ( 1.59f - 2.13f * pivot );
+	return ( horn - loss + set ) * ( 1.f - s.joint );
 }
 // Keep the cut bed inside the existing +/-3 cm receiver. The easing is
 // linear until the last part of the available lift, with no flat shelf.
 inline float displaced( float baseCm, float deltaCm ) {
-	const float limit = 2.98f - ( deltaCm < 0.f ? -baseCm : baseCm );
+	const float limit = max( 0.f, 2.98f - ( deltaCm < 0.f ? -baseCm : baseCm ) );
 	const float a = abs( deltaCm );
 	const float knee = .65f * limit;
 	if ( a <= knee )
