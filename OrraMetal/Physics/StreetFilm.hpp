@@ -473,6 +473,9 @@ class StreetFilm {
 								 s.output.data() + first );
 					std::copy_n( old.output.data() + markerOffset( old, tile ), street_film::wakeCount( n ),
 								 s.output.data() + street_film::wakeOffset( int( end ), n, int( first ) ) );
+					const int was = street_film::rimOffset( int( old.output[count].z ), n, int( tile.first ) );
+					const int now = street_film::rimOffset( int( end ), n, int( first ) );
+					std::copy_n( old.output.data() + was, street_film::rimWords( n ), s.output.data() + now );
 					tile.first = first;
 				}
 				tile.weather.exposed = s.skyAtlas[i];
@@ -549,7 +552,9 @@ class StreetFilm {
 			};
 			for ( int k = 0; k < n * n; ++k ) {
 				const auto& face = tile.surface.mesh.patches[k];
-				s.output[first + k / 4][k % 4] = float( code( face.east ) | ( code( face.north ) << 12 ) );
+				auto& row = s.output[first + k / 4];
+				const unsigned age = owners[i] < 0 ? 0u : street_film::rimContents( row[k % 4] ) & 0x3f000000u;
+				row[k % 4] = street_film::rimLane( age | code( face.east ) | ( code( face.north ) << 12 ) );
 			}
 			if ( c.mobile() > 0. )
 				mark( s.flow, i );
@@ -701,12 +706,27 @@ class StreetFilm {
 			const int n = s.pavingOrder, lap = street_film::siteWords( n );
 			const int tiles = street_film::tileCount( int( s.output[count].z ), n );
 			auto begin = s.output.begin() + size_t( s.output[count].z );
+			auto rims = begin + 2 * lap * tiles;
 			for ( int j = 0; j < tiles; ++j, begin += 2 * lap ) {
 				if ( s.elapsed == intervals )
 					std::copy_n( begin, lap, begin + lap );
 				else
 					std::fill_n( begin + lap, lap, V4{} );
 				std::fill_n( begin, lap, V4{} );
+				// Shift the two sub-interval timestamps with the pulses,
+				// including dormant sites. Untimed rims need no writes.
+				for ( int k = 0; k < lap; ++k ) {
+					auto& word = rims[j * lap + k];
+					if ( !simd_any( word < 0.f ) )
+						continue;
+					for ( int l = 0; l < 4; ++l ) {
+						if ( !( word[l] < 0.f ) )
+							continue;
+						const auto packed = street_film::rimContents( word[l] );
+						const auto prev = s.elapsed == intervals ? ( packed & 0x07000000u ) << 3 : 0u;
+						word[l] = street_film::rimLane( ( packed & 0xffffffu ) | prev );
+					}
+				}
 			}
 		}
 		const V2 lateral = r.lateral * inv, wind = r.stress * inv;
@@ -887,13 +907,16 @@ class StreetFilm {
 				}
 				if ( !s.tiles.empty() ) {
 					auto& t = s.tiles[i];
-					auto v = t.settle( s.output.data() + t.first, s.reference, publishMedium( s, i ), dt,
-									   normal, h, received, c.open(), std::numeric_limits<double>::infinity(),
-									   passage( s, i - 1, 1 ) ? flowAt( s, i - 1 ) : nullptr,
-									   passage( s, i - side, side ) ? flowAt( s, i - side ) : nullptr, -1, {},
-									   true, c.intake ? s.bypass[c.intake].data() : nullptr, rain,
-									   std::max( 0., ( b.evaporated - oldEvaporated ) / dt ),
-									   s.output.data() + markerOffset( s, t ), floorCorner( s, i ) );
+					auto v =
+						t.settle( s.output.data() + t.first, s.reference, publishMedium( s, i ), dt, normal, h,
+								  received, c.open(), std::numeric_limits<double>::infinity(),
+								  passage( s, i - 1, 1 ) ? flowAt( s, i - 1 ) : nullptr,
+								  passage( s, i - side, side ) ? flowAt( s, i - side ) : nullptr, -1, {}, true,
+								  c.intake ? s.bypass[c.intake].data() : nullptr, rain,
+								  std::max( 0., ( b.evaporated - oldEvaporated ) / dt ),
+								  s.output.data() + markerOffset( s, t ), floorCorner( s, i ),
+								  s.output.data() + street_film::rimOffset( int( s.output[count].z ),
+																			t.surface.n, int( t.first ) ) );
 					t.reportPores( s.output.data() );
 					reflect( c, v, h );
 					if ( v.passed > 0. ) {
@@ -1180,6 +1203,7 @@ public:
 	static constexpr int intervals = SimulationHz / street_film::exchangeHz();
 	static constexpr float reachCm = side * .5f * pitch;
 	static_assert( intervals * street_film::exchangeHz() == SimulationHz );
+	static_assert( intervals == pavement::ArrivalTimes::ticks && intervals == street_film::timeSlots() );
 	explicit StreetFilm( const Profile* source = &resources::StreetFlow::Setts, liquids::Placement liquid = {} )
 		: field( source ) {
 		state().bank.source.bind( liquid );
@@ -2290,7 +2314,7 @@ public:
 			intercept( s, drains );
 		s.pending += s.rate;
 		if ( !s.tiles.empty() ) {
-			s.skyfall.add( s.now );
+			s.skyfall.appendTick( s.now );
 			++s.interval;
 		}
 		if ( s.bank ) {

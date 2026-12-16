@@ -19,6 +19,44 @@ field::Column weather( float wind, float strength = 1 ) {
 	c.condition( { V3{ wind, wind * .25f, 0 }, V3{ 0, 0, -float( g ) }, strength, 0, 0, 12, .7f, .5f } );
 	return c;
 }
+void timing() {
+	// Two nonuniform time windows on different size bands. An absent
+	// or frozen tick cannot be picked, however many pulses are sampled.
+	Catchment storm;
+	for ( int i = 0; i < 8; ++i ) {
+		Catchment one;
+		if ( i == 0 || i == 4 )
+			one.moments[0].downSquared = i == 0 ? 1. : 3.;
+		if ( i == 6 )
+			one.moments[5].downSquared = 7.;
+		storm.appendTick( one );
+	}
+	auto schedule = storm.read( 17, 0, 0 );
+	RainShare paid;
+	paid.outgoingJm2 = 1.;
+	paid.outgoingByBand[0] = .25;
+	paid.outgoingByBand[5] = .75;
+	std::array<unsigned, 8> hits{};
+	for ( unsigned k = 0; k < 4096; ++k )
+		++hits[paid.age( schedule, ( k + .5 ) / 4096. )];
+	need( hits[7] == 256 && hits[3] == 768 && hits[1] == 3072, "Lost normal work distribution" );
+	bool threw = false;
+	try {
+		storm.appendTick( {} );
+	} catch ( const std::logic_error& ) {
+		threw = true;
+	}
+	need( threw, "Overflow overwrote a paid tick" );
+	for ( unsigned n = 0; n < 64; ++n )
+		for ( unsigned q : { 0u, 1536u, 3072u, 4095u } ) {
+			unsigned x = ( n << 24 ) | ( q * 4097u );
+			float v = street_film::rimLane( x );
+			need( ( std::isnormal( v ) || v == 0.f ) && street_film::rimContents( v ) == x,
+				  "Unstable rim timing" );
+		}
+	need( street_film::rimContents( .75f ) == ~0u && street_film::rimContents( 16777216.f ) == ~0u,
+		  "Accepted corrupt crest" );
+}
 void moment() {
 	const auto u = weather( 4 ), v = weather( -4 ), dry = weather( 0, 0 );
 	Catchment a, b, both;
@@ -277,6 +315,7 @@ void drift() {
 }
 } // namespace
 int main() {
+	timing();
 	moment();
 	rainSpectrum();
 	independentRain();

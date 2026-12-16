@@ -346,6 +346,34 @@ inline unsigned packedLane( float word ) {
 	return std::bit_cast<unsigned>( word ) - positiveBase();
 #endif
 }
+// The two sill ordinates occupy 24 bits. On a timed physical hit only,
+// use a negative finite lane to carry those same bits and two extra
+// 3-bit step offsets. Untimed and dry packets keep the original integer.
+inline unsigned rimContents( float w ) {
+	if ( w >= 0.f && w < 16777216.f && w == floor( w ) )
+		return unsigned( w );
+	if ( w < 0.f ) {
+		const unsigned v = packedLane( -w );
+		if ( v >= 0x1000000u && v < 0x40000000u )
+			return v;
+	}
+	return ~0u;
+}
+inline float rimLane( unsigned code ) {
+	if ( code < 0x1000000u )
+		return float( code );
+#ifdef __METAL_VERSION__
+	return -as_type<float>( positiveBase() + code );
+#else
+	return -std::bit_cast<float>( positiveBase() + code );
+#endif
+}
+inline constexpr unsigned timeSlots() {
+	return 8u;
+}
+inline float rainOffset( unsigned age ) {
+	return float( age & 7u ) / float( timeSlots() * unsigned( exchangeHz() ) );
+}
 struct Pores {
 	bool supportValid, coverValid;
 	float support, cover;
@@ -440,9 +468,10 @@ inline Station surfaceStation( SurveyBuffer film, int col, int row, int u, int v
 		return {};
 	const auto w = film[1 + rim][k % 4];
 	const auto h = film[1 + start + k * localWords()];
-	if ( !( w >= 0.f && w < 16777216.f && h.y >= 0.f && h.y <= 1.f && abs( h.x ) < 10000.f ) )
+	const auto lip = rimContents( w );
+	if ( !( lip != ~0u && h.y >= 0.f && h.y <= 1.f && abs( h.x ) < 10000.f ) )
 		return {};
-	return { h.x, unsigned( w ), true, h.y > 0.f, start, k };
+	return { h.x, lip, true, h.y > 0.f, start, k };
 }
 struct Join {
 	bool shared; // both levels above a common, unsealed part of this edge
@@ -514,6 +543,10 @@ inline Surface reconstruct( Station a, Station b, Station c, Station d, Pair f, 
 struct Incident {
 	Pair uv;
 	float recent, preceding;
+	// Seconds within their own exchange, in addition to the packet age
+	// and (for the preceding pulse) one complete exchange. An empty
+	// pulse has no age or energy. A legacy launch has zero offset.
+	float recentAgeSeconds = 0.f, precedingAgeSeconds = 0.f;
 };
 struct StrikeField {
 	Incident own, east, north, corner;
@@ -523,7 +556,9 @@ inline Incident traces( SurveyBuffer film, Station s, Pair uv, int n, int base )
 	if ( !s.wet || s.start <= 0 )
 		return {};
 	const int at = 1 + wakeOffset( base, n, s.start ) + s.site / 4;
-	return { uv, film[at][s.site % 4], film[at + siteWords( n )][s.site % 4] };
+	const float now = film[at][s.site % 4], old = film[at + siteWords( n )][s.site % 4];
+	return { uv, now, old, now > 0.f ? rainOffset( s.lip >> 24 ) : 0.f,
+			 old > 0.f ? rainOffset( s.lip >> 27 ) : 0.f };
 }
 inline Footprint rainFootprint( SurveyBuffer film, Position p, bool older = false ) {
 	const auto h = film[0];

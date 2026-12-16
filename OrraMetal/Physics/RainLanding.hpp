@@ -10,15 +10,43 @@ namespace orra::physics::pavement {
 // A weather interval can straddle the beginning or end of a shower.
 // Integrate flux, signed momentum and the second velocity moment
 // separately. Opposed gusts may cancel in momentum, never in energy.
+// Distribution of normal work in one physical exchange. A band's
+// receiver already paid its local outgoing work. This only chooses
+// a representative launch time for that share, including dry gaps.
+struct ArrivalTimes {
+	static constexpr unsigned ticks = 8;
+	std::array<double, ticks> energy{};
+	unsigned count{};
+	unsigned age( double unit ) const {
+		double sum = 0;
+		for ( unsigned i = 0; i < count; ++i )
+			sum += energy[i];
+		if ( !( sum > 0. ) )
+			return 0u;
+		double draw = unit * sum;
+		unsigned last = 0;
+		for ( unsigned i = 0; i < count; ++i ) {
+			if ( !( energy[i] > 0. ) )
+				continue;
+			last = count - 1 - i;
+			if ( draw < energy[i] )
+				return last;
+			draw -= energy[i];
+		}
+		return last;
+	}
+};
 struct Landing {
 	double metres{}, radiusM{};
 	V2 horizontalMps{};
 	double downSquared{}, lateralSquared{};
+	unsigned band{};
 	double particleM3() const { return ( 4. * std::numbers::pi / 3. ) * radiusM * radiusM * radiusM; }
 };
 struct Shower {
 	static constexpr auto bands = field::rainBins.size();
 	std::array<Landing, bands> input{};
+	std::array<ArrivalTimes, bands> times{};
 	double supply{}, fraction{}, airKgM3{}, evaporatingMps{}, stressPa{};
 	uint64_t interval{};
 	interface_air::Yield capture{};
@@ -28,6 +56,16 @@ struct Catchment {
 		double metres{}, mx{}, my{}, downSquared{}, lateralSquared{};
 	};
 	std::array<Moment, Shower::bands> moments{};
+	std::array<ArrivalTimes, Shower::bands> times{};
+	void appendTick( const Catchment& one ) {
+		if ( times.front().count >= ArrivalTimes::ticks )
+			throw std::logic_error( "Rain history exceeds exchange interval" );
+		for ( unsigned j = 0; j < times.size(); ++j ) {
+			auto& t = times[j];
+			t.energy[t.count++] = one.moments[j].downSquared;
+		}
+		add( one );
+	}
 	double incident{}, charged{}, airMass{}, density{};
 	// depth is the authoritative incident quantity for a horizontal,
 	// fully exposed surface. The column determines its distribution.
@@ -89,6 +127,7 @@ struct Catchment {
 		const auto& c = resources::InterfaceTransfer::FreeSurface.data;
 		Shower result;
 		result.interval = interval;
+		result.times = times;
 		result.capture = { c.aerationFraction, c.outgoingFraction, c.volumeLimit, c.radiusRatio,
 						   c.capMobilitySeconds };
 		if ( !result.capture.valid() ||
@@ -106,12 +145,29 @@ struct Catchment {
 										   .001 * field::rainBins[i].radiusMm,
 										   { float( a.mx / a.metres ), float( a.my / a.metres ) },
 										   a.downSquared / a.metres,
-										   a.lateralSquared / a.metres };
+										   a.lateralSquared / a.metres,
+										   unsigned( i ) };
 		}
 		return result;
 	}
 };
 struct RainShare {
+	std::array<double, Shower::bands> outgoingByBand{};
+	unsigned age( const Shower& r, double unit ) const {
+		// Inverse transform on the joint band/time distribution.
+		double draw = unit * outgoingJm2;
+		unsigned last = 0;
+		for ( unsigned i = 0; i < outgoingByBand.size(); ++i ) {
+			const auto portion = outgoingByBand[i];
+			if ( !( portion > 0. ) )
+				continue;
+			last = i;
+			if ( draw < portion )
+				return r.times[i].age( draw / portion );
+			draw -= portion;
+		}
+		return outgoingJm2 > 0 ? r.times[last].age( 1. ) : 0u;
+	}
 	double receivedM{}, normalJm2{}, lateralJm2{}, surfaceJm2{}, outgoingJm2{}, lostJm2{};
 	double outgoingRadiusM{}; // first moment, J/m² times m
 	V2 arrivingM2s{};
@@ -133,6 +189,9 @@ struct RainShare {
 		gas.add( change.captured );
 		surfaceJm2 += change.surfaceJm2 + change.hydrostaticJm2;
 		outgoingJm2 += change.waveJm2;
+		if ( event.band >= outgoingByBand.size() )
+			throw std::domain_error( "Rain band outside spectrum" );
+		outgoingByBand[event.band] += change.waveJm2;
 		outgoingRadiusM += change.waveJm2 * event.radiusM;
 		lostJm2 += change.lossJm2;
 	}

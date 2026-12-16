@@ -101,7 +101,8 @@ void mass( const StreetFilm& film, const Gullies& drain ) {
 	near( m.errM3(), 0, 1.e-12, "Missing air volume" );
 	near( m.errJ(), 0, 1.e-8, "Unbalanced impact energy" );
 }
-void weatherStep( StreetFilm& film, Gullies& g, double rate, bool reverse = false, float wind = 1 ) {
+void weatherStep( StreetFilm& film, Gullies& g, double rate, bool reverse = false, float wind = 1,
+				  int steps = StreetFilm::intervals ) {
 	weather::Exposure e;
 	e.airC = 18;
 	e.rain = std::clamp( float( rate / FOrraPrecipitation::Profile.data.peakMmPerHour ), 0.f, 1.f );
@@ -110,13 +111,14 @@ void weatherStep( StreetFilm& film, Gullies& g, double rate, bool reverse = fals
 	field::Column c;
 	c.condition( { e.windMps, { 0, 0, -9.80665f }, e.rain, 0, 0, e.airC, e.relativeHumidity, .5f } );
 	film.setWeather( e, { 0, 0, -9.80665f }, 291.15, surface_flux::Rain{ rate }, &c );
-	for ( int i = 0; i < StreetFilm::intervals; i++ )
+	for ( int i = 0; i < steps; i++ )
 		film.step( Cycle{ reverse }, g );
 }
 
 namespace sf = orra::physics::street_film;
 struct Traces {
 	unsigned count{}, preceding{};
+	std::array<unsigned, StreetFilm::intervals> currentTimes{}, priorTimes{};
 	double gravityJ{};
 };
 Traces readStrikes( const StreetFilm& sheet, int side ) {
@@ -148,6 +150,17 @@ Traces readStrikes( const StreetFilm& sheet, int side ) {
 				++t.preceding;
 				check( sf::pulse( older ).amplitudeMm > 0.f, "invalid preceding pulse" );
 			}
+			const auto offset = 1 + sf::rimOffset( int( directory.z ), side, int( page.x ) ) + q / 4;
+			const auto codes = sf::rimContents( packet[offset][q % 4] );
+			unsigned recent = ( codes >> 24 ) & 7u, previous = ( codes >> 27 ) & 7u;
+			if ( packed != 0 )
+				++t.currentTimes[recent];
+			else
+				check( !recent, "Orphaned pulse time" );
+			if ( older != 0 )
+				++t.priorTimes[previous];
+			else
+				check( !previous, "Orphaned earlier time" );
 			const auto sample = sf::pulse( packed );
 			if ( !( sample.amplitudeMm > 0.f ) ) {
 				check( packed == 0.f, "orphan impact" );
@@ -165,6 +178,10 @@ Traces readStrikes( const StreetFilm& sheet, int side ) {
 					   old.amplitudeMm == sf::pulse( older ).amplitudeMm,
 				   "ring history at moving site" );
 			check( field.pitchMm == 500.f / side, "incorrect reach" );
+			near( field.own.recentAgeSeconds, double( recent ) / SimulationHz, 3.e-9,
+				  "Phase of current arrival changed" );
+			near( field.own.precedingAgeSeconds, double( previous ) / SimulationHz, 3.e-9,
+				  "Phase of prior arrival changed" );
 			auto moved = sf::rainFootprint( translated.data(), p + shift );
 			check( own.amplitudeMm == sample.amplitudeMm && moved.amplitudeMm == sample.amplitudeMm &&
 					   own.scaleMm == sample.scaleMm && sample.scaleMm > 0.f &&
@@ -198,9 +215,10 @@ Traces readStrikes( const StreetFilm& sheet, int side ) {
 		check( next == sf::rimOffset( int( directory.z ), side, int( page.x ) ), "alias in crest records" );
 		for ( int j = 0; j < side * side; ++j ) {
 			const auto word = packet[1 + next + j / 4][j % 4];
-			check( word >= 0.f && word < 16777216.f && word == floor( word ), "bad crest bits" );
+			const auto contents = sf::rimContents( word );
+			check( contents < 0x40000000u && sf::rimLane( contents ) == word, "bad crest bits" );
 			for ( unsigned axis = 0; axis < 2; ++axis ) {
-				const auto code = ( unsigned( word ) >> ( 12u * axis ) ) & 4095u;
+				const auto code = ( contents >> ( 12u * axis ) ) & 4095u;
 				check( code <= sf::sillCode( 3.f ) || code == sf::closedSill(), "invalid signed sill" );
 				const int neighbour = i + ( axis ? w : 1 );
 				if ( ( axis ? ( j / side + 1 == side ) : ( j % side + 1 == side ) ) &&
@@ -239,6 +257,48 @@ void impacts( int sign, int n ) {
 			check( film.deposit( at, volume, {}, water ), "metered source refused" );
 		}
 	check( !readStrikes( film, n ).count, "deposit painted a drop" );
+	if ( n == 8 ) {
+		// Move only the time of the water, holding dose and velocity fixed.
+		// The other seven steps have no paid normal work.
+		for ( int tick = 0; tick < StreetFilm::intervals; ++tick ) {
+			auto interval = film;
+			Gullies drains;
+			for ( int j = 0; j < StreetFilm::intervals; ++j )
+				weatherStep( interval, drains, j == tick ? 25.2 : 0., false, 1, 1 );
+			const auto current = readStrikes( interval, n );
+			check( current.count > 0 && current.currentTimes[StreetFilm::intervals - 1 - tick] == current.count,
+				   "An arrival landed in a dry tick" );
+			auto moved = interval;
+			auto shifted = cover;
+			shifted.origin = V3{ 100, -100, 0 };
+			moved.setPavedDomain( street, shifted, shifted.origin, 0, Cycle{}, n );
+			check( readStrikes( moved, n ).currentTimes == current.currentTimes, "Rebase lost arrival times" );
+			weatherStep( interval, drains, 0. );
+			const auto old = readStrikes( interval, n );
+			check( !old.count && old.priorTimes == current.currentTimes, "Aging changed the impulse schedule" );
+			weatherStep( interval, drains, 0. );
+			check( !readStrikes( interval, n ).preceding, "Expired impact survived" );
+		}
+
+		// Flushing in the middle of a lap must age the newly measured
+		// pulse by elapsed steps only and drop any incompatible history.
+		for ( int t : { 0, 1, 2 } ) {
+			auto part = film;
+			Gullies outlets;
+			weatherStep( part, outlets, 25.2 );
+			check( readStrikes( part, n ).count > 0, "Missing pre-roll impacts" );
+			for ( int i = 0; i < 3; ++i )
+				weatherStep( part, outlets, i == t ? 25.2 : 0., false, 1, 1 );
+			part.flush( outlets );
+			const auto partial = readStrikes( part, n );
+			check( partial.count > 0 && partial.currentTimes[2 - t] == partial.count && !partial.preceding,
+				   "Partial release borrowed a dry tick or an old pulse" );
+			weatherStep( part, outlets, 0. );
+			const auto later = readStrikes( part, n );
+			check( !later.count && later.priorTimes == partial.currentTimes,
+				   "Full lap changed a partial release" );
+		}
+	}
 	auto reversed = film;
 	unsigned total = 0, last = 0;
 	Gullies other;
@@ -249,7 +309,9 @@ void impacts( int sign, int n ) {
 		auto t = readStrikes( film, n ), r = readStrikes( reversed, n );
 		check( t.preceding == last && r.preceding == last, "wrong follow-through" );
 		last = t.count;
-		check( t.count == r.count && t.gravityJ == r.gravityJ, "rain traces depend on traversal" );
+		check( t.count == r.count && t.gravityJ == r.gravityJ && t.currentTimes == r.currentTimes &&
+				   t.priorTimes == r.priorTimes,
+			   "rain traces depend on traversal" );
 		const double available = film.transport().crestEnergy - before;
 		check( t.gravityJ <= available * 1.000001 + 1.e-12, "excess reflected work" );
 		check( film.ageSeconds() == 0.f, "hydraulic clock drift" );

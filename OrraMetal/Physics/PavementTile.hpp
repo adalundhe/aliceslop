@@ -202,7 +202,7 @@ struct Tile {
 						  double target, double supply, double open, double credit, const Block* west = nullptr,
 						  const Block* south = nullptr, int source = -1, V2 impulseNs = {},
 						  bool resolve = false, const double* bypass = nullptr, const Shower& rain = {},
-						  double evaporation = 0., V4* launches = nullptr, V2 lowCm = {} ) {
+						  double evaporation = 0., V4* launches = nullptr, V2 lowCm = {}, V4* rims = nullptr ) {
 		constexpr int maxSites = street_film::maximumSide() * street_film::maximumSide();
 		const int n = surface.n;
 		const double count = n * n, scale = 1. / count;
@@ -300,9 +300,22 @@ struct Tile {
 						gas.advance( k, a, f, normal, dt, rain, evaporation );
 					if ( raining )
 						gas.admit( k, n * n, a, impacts.drops[k] );
-					if ( launches && raining && impacts.drops[k].outgoingJm2 > 0 )
-						launches[k / 4][k % 4] = marker( surface, k, lowCm, f, normal, rainSeed, rain.interval,
-														 impacts.drops[k], &rainBed );
+					if ( launches && raining && impacts.drops[k].outgoingJm2 > 0 ) {
+						const auto& drop = impacts.drops[k];
+						const auto pulse =
+							marker( surface, k, lowCm, f, normal, rainSeed, rain.interval, drop, &rainBed );
+						launches[k / 4][k % 4] = pulse;
+						if ( rims && pulse > 0.f ) {
+							// Use a different counter from the origin address,
+							// to keep position independent of launch time.
+							const auto z = diffuse( rainSeed + 0x243f6a8885a308d3ull * rain.interval +
+													0x13198a2e03707345ull * uint64_t( k + 1 ) );
+							const auto age = drop.age( rain, double( z >> 11 ) * 0x1p-53 );
+							const auto packed = street_film::rimContents( rims[k / 4][k % 4] );
+							rims[k / 4][k % 4] =
+								street_film::rimLane( ( packed & 0x38ffffffu ) | ( age << 24 ) );
+						}
+					}
 				}
 				V2 velocity{};
 				if ( a.depthM > 0 ) {

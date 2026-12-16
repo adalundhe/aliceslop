@@ -259,6 +259,17 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 				h.y = .3f;
 			if ( ( k + 3 * i ) % 6 == 0 )
 				words[1 + r + k / 4][k % 4] = float( sf::closedSill() + ( sf::sillCode( .83f ) << 12 ) );
+			const auto raw = unsigned( words[1 + r + k / 4][k % 4] );
+			const unsigned age = ( i * n * n + k ) & 63u;
+			const auto packed = raw | ( age << 24 );
+			words[1 + r + k / 4][k % 4] = sf::rimLane( packed );
+			check( sf::rimContents( words[1 + r + k / 4][k % 4] ) == packed, "Inexact step or crest" );
+			const int stamp = 1 + sf::wakeOffset( base, n, start ) + k / 4;
+			const float hit = std::bit_cast<float>( sf::positiveBase() + ( 7u << 22 ) + ( 6u << 15 ) + 23u );
+			words[stamp][k % 4] = hit;
+			words[stamp + sf::siteWords( n )][k % 4] = hit;
+			probes.push_back( V4{ ( float( i % 4 - 2 ) * n + k % n + .5f ) * pitch,
+								  ( float( i / 4 - 2 ) * n + k / n + .5f ) * pitch, 0.f, 5.f } );
 		}
 	}
 	probes.push_back( V4{ -200, 7, 0, 0 } );
@@ -355,7 +366,10 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 			@"auto b=p+xy[i].z*float3(1.37f,-.82f,0.f),c=p+xy[i].z*float3(-2.f,1.f,0.f);"
 			@"out[i]=float4(float(street_film::joinedSegment(field,p,b)),float(street_film::joinedSegment("
 			@"field,b,p)),"
-			@"float(street_film::joinedSegment(field,p,c)),float(street_film::joinedSegment(field,c,p)));}}\n"];
+			@"float(street_film::joinedSegment(field,p,c)),float(street_film::joinedSegment(field,c,p)));}"
+			@"if(xy[i].w==5.f){street_film::StrikeField r{};"
+			@"auto a=street_film::placedSurface<true>(field,xy[i].xyz,r);"
+			@"out[i]=float4(r.own.recentAgeSeconds,r.own.precedingAgeSeconds,a.levelCm,a.wetPotential);}}\n"];
 	auto options = [MTLCompileOptions new];
 	if ( @available( macOS 15.0, * ) )
 		options.mathMode = safe ? MTLMathModeSafe : MTLMathModeFast;
@@ -408,6 +422,11 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 			auto reaches = [&]( V3 k, V3 j ) { return float( sf::joinedSegment( words.data(), k, j ) ); };
 			wanted = V4{ reaches( p, b ), reaches( b, p ), reaches( p, c ), reaches( c, p ) };
 			check( wanted.x == wanted.y && wanted.z == wanted.w, "One-sided wet connection" );
+		}
+		if ( probes[i].w == 5.f ) {
+			sf::StrikeField t{};
+			const auto a = sf::placedSurface<true>( words.data(), probes[i].xyz, t );
+			wanted = V4{ t.own.recentAgeSeconds, t.own.precedingAgeSeconds, a.levelCm, a.wetPotential };
 		}
 		auto error = simd_reduce_max( simd_abs( out[i] - wanted ) );
 		if ( !( error <= 3.e-6f ) && misses < 3 )
