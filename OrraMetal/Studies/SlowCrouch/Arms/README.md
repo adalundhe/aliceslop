@@ -1,5 +1,7 @@
 # Elbow placement in Nell’s low walk
 
+[Compare the tucked left elbow and extended right arm as speed changes](Pace/README.md). The motion study includes profile, front and three-quarter views and a downloadable player.
+
 ## Current movement
 
 ![Matching profile and front views of four steps in the original crouch](Original.png)
