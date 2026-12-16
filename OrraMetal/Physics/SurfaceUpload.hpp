@@ -20,6 +20,8 @@ public:
 		: draw( marks ) {
 		if ( !draw )
 			return;
+		draw->filmSeconds = film ? film->ageSeconds() : 0.f;
+		draw->gravityMmS2 = film ? 1000.f * film->surfaceGravityMps2() : 0.f;
 		draw->page.count = draw->page.dropped = draw->page.spare[0] = draw->page.spare[1] = 0;
 		draw->atlas.count = draw->atlas.town = draw->atlas.used = draw->atlas.unbound = 0;
 		if ( !field.ledger.size() )

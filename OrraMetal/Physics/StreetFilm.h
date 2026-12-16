@@ -33,6 +33,7 @@ inline constexpr float contactToleranceCm() {
 struct Address {
 	int x, y;
 	Pair offset;
+	Pair relativeCm;
 };
 // Subtract the signed grid origin before dividing. Adding half the
 // page in centimetres first can round a slightly negative coordinate
@@ -43,11 +44,31 @@ inline Address cellAddress( Record header, Position p ) {
 	const Pair relative = p.xy - ( header.xy + Pair{ halfCm, halfCm } );
 	if ( !( abs( header.w ) > 0 && abs( p.z - header.z ) <= contactToleranceCm() && relative.x >= -halfCm &&
 			relative.x < halfCm && relative.y >= -halfCm && relative.y < halfCm ) )
-		return { -1, -1, {} };
+		return { -1, -1, {}, {} };
 	const Pair cell = relative / spacingCm();
 	const int x = int( floor( cell.x ) ), y = int( floor( cell.y ) );
 	return { x + halfSide, y + halfSide,
-			 ( relative - spacingCm() * Pair{ float( x ) + .5f, float( y ) + .5f } ) / spacingCm() };
+			 ( relative - spacingCm() * Pair{ float( x ) + .5f, float( y ) + .5f } ) / spacingCm(), relative };
+}
+// A surveyed tile can have six subdivisions. A reciprocal multiply on
+// a signed coordinate can pick different sides of a centre line in fast
+// Metal and CPU math. The one-sided lee slope may be entirely different.
+// Split off whole centimetres before converting the sub-centimetre part.
+// 50 * 2^22 * 8 fits in int. All supported dyadic edges, including
+// negative and translated ones, are exact and ownership is half-open.
+struct Coordinate {
+	int site;
+	float delta;
+};
+inline Coordinate projected( float cm, int tile, int n ) {
+	constexpr int units = 1 << 22;
+	constexpr int span = 50 * units;
+	const auto whole = int( floor( cm ) );
+	const int local =
+		( whole - 50 * ( tile - width() / 2 ) ) * units + int( ( cm - float( whole ) ) * float( units ) );
+	const int numer = max( 0, min( span, local ) ) * n;
+	const int i = min( n - 1, numer / span );
+	return { i, float( numer - i * span - span / 2 ) * ( 1.f / float( span ) ) };
 }
 struct Sample {
 	bool valid;
@@ -179,6 +200,244 @@ inline constexpr int surveyLimit() {
 	return 1 + width() * width() * ( 2 + maximumSide() * maximumSide() * localWords() );
 }
 
+// Four observers per *occupied* survey tile. The first hydraulic word,
+// ordinary page span and all packed inventories keep their addresses.
+// A missing trailer belongs to a legacy page or a solver without rain.
+inline constexpr int wakeCount() {
+	return 4;
+}
+inline constexpr int packetLimit() {
+	return surveyLimit() + width() * width() * ( wakeCount() + maximumSide() * maximumSide() / 4 );
+}
+inline int wakeOffset( int base, int n, int tileStart ) {
+	constexpr int first = 2 * width() * width() + 1;
+	return base + wakeCount() * ( ( tileStart - first ) / ( n * n * localWords() ) );
+}
+struct Footprint {
+	Pair fromMm;
+	float amplitudeMm, scaleMm, originDepthMm, reachMm;
+};
+inline Footprint rainFootprint(
+#ifdef __METAL_VERSION__
+	const device Record* film,
+#else
+	const Record* film,
+#endif
+	Position p ) {
+	constexpr int count = width() * width(), first = 2 * count + 1;
+	const auto h = film[0];
+	if ( !( h.w < 0.f ) )
+		return {};
+	const auto a = cellAddress( h, p );
+	if ( a.x < 0 )
+		return {};
+	const auto table = film[1 + count];
+	if ( !( table.w == surveyTag() && table.z >= float( first ) && table.z <= float( surveyLimit() ) &&
+			table.y <= -table.z - float( wakeCount() ) && table.y >= -float( packetLimit() ) ) )
+		return {};
+	const auto page = film[2 + count + a.x + width() * a.y];
+	if ( !( page.y >= 2.f && page.y <= float( maximumSide() ) && page.x >= float( first ) &&
+			page.x + page.y * page.y * float( localWords() ) <= table.z ) )
+		return {};
+	const int n = int( page.y );
+	const int at = wakeOffset( int( table.z ), n, int( page.x ) );
+	if ( !( at >= int( table.z ) && float( at + wakeCount() ) <= -table.y ) )
+		return {};
+	const int q = int( a.offset.x >= 0.f ) + 2 * int( a.offset.y >= 0.f );
+	const auto wave = film[1 + at + q];
+	if ( !( wave.y > 0.f && wave.z > 0.f && wave.w > 0.f && wave.x >= 0.f && wave.x < 16777216.f ) )
+		return {};
+	const unsigned bits = unsigned( wave.x );
+	const auto home =
+		( Pair{ float( bits & 4095u ), float( bits >> 12 ) } + Pair{ .5f, .5f } ) * ( 1.f / 4096.f );
+	const auto uv = a.offset + Pair{ .5f, .5f };
+	const auto origin = home * float( n );
+	// A ripple may not reflect a second time past a dry front or a
+	// closed face. Stop at this footprint. The face solver transports
+	// the spent work into connected water on the next exchange.
+	if ( int( floor( origin.x ) ) != projected( a.relativeCm.x, a.x, n ).site ||
+		 int( floor( origin.y ) ) != projected( a.relativeCm.y, a.y, n ).site )
+		return {};
+	return { ( uv - home ) * ( 10.f * spacingCm() ), wave.y, wave.z, wave.w, 10.f * spacingCm() / n };
+}
+
+// A surface reconstruction is a read of the solved film. The hydrostatic
+// queries and mass ledger retain the original finite-volume values.
+// Each site owns the measured sill of its east and north face. Round
+// upward by at most 1/512 cm so quantization cannot open a closed lip.
+inline constexpr unsigned closedSill() {
+	return 4095u;
+}
+inline unsigned sillCode( float zCm ) {
+	if ( !( zCm >= -3.f && zCm <= 3.f ) )
+		return closedSill();
+	const float q = zCm * 512.f;
+	return unsigned( int( -floor( -q ) ) + 1536 );
+}
+inline float sillLevel( unsigned code ) {
+	return ( float( code ) - 1536.f ) / 512.f;
+}
+inline constexpr int rimWords( int n ) {
+	return ( n * n + 3 ) / 4;
+}
+inline int tileCount( int base, int n ) {
+	return ( base - ( 2 * width() * width() + 1 ) ) / ( n * n * localWords() );
+}
+inline int rimOffset( int base, int n, int start ) {
+	const int first = 2 * width() * width() + 1;
+	const int tile = ( start - first ) / ( n * n * localWords() );
+	return base + tileCount( base, n ) * wakeCount() + tile * rimWords( n );
+}
+
+struct Surface {
+	bool valid;
+	float levelCm, wetPotential;
+	Pair gradient;
+};
+struct Station {
+	float levelCm;
+	unsigned lip;
+	bool valid, wet;
+};
+#ifdef __METAL_VERSION__
+using SurveyBuffer = const device Record*;
+#else
+using SurveyBuffer = const Record*;
+#endif
+inline Station surfaceStation( SurveyBuffer film, int col, int row, int u, int v, int n, int base, int end ) {
+	constexpr int first = 2 * width() * width() + 1;
+	if ( u < 0 ) {
+		--col;
+		u += n;
+	} else if ( u >= n ) {
+		++col;
+		u -= n;
+	}
+	if ( v < 0 ) {
+		--row;
+		v += n;
+	} else if ( v >= n ) {
+		++row;
+		v -= n;
+	}
+	if ( col < 0 || col >= width() || row < 0 || row >= width() )
+		return {};
+	const auto page = film[2 + width() * width() + col + row * width()];
+	if ( !( page.y == float( n ) && page.x >= float( first ) &&
+			page.x + float( localWords() * n * n ) <= float( base ) ) )
+		return {};
+	const int start = int( page.x );
+	if ( ( start - first ) % ( localWords() * n * n ) != 0 )
+		return {};
+	const int k = u + n * v;
+	const int rim = rimOffset( base, n, start ) + k / 4;
+	if ( rim >= end )
+		return {};
+	const auto w = film[1 + rim][k % 4];
+	const auto h = film[1 + start + k * localWords()];
+	if ( !( w >= 0.f && w < 16777216.f && h.y >= 0.f && h.y <= 1.f && abs( h.x ) < 10000.f ) )
+		return {};
+	return { h.x, unsigned( w ), true, h.y > 0.f };
+}
+struct Join {
+	bool shared; // both levels above a common, unsealed part of this edge
+	bool front;	 // advancing over a passable but still dry neighbour
+	float sill;
+};
+inline Join crossing( Station nearSite, Station farSite, int direction, int axis ) {
+	if ( !( nearSite.valid && farSite.valid ) )
+		return {};
+	const auto word = ( direction > 0 ? nearSite : farSite ).lip;
+	const auto code = ( word >> ( 12 * axis ) ) & 4095u;
+	if ( code == closedSill() )
+		return {};
+	const auto h = sillLevel( code );
+	return { nearSite.wet && farSite.wet && min( nearSite.levelCm, farSite.levelCm ) > h,
+			 nearSite.wet != farSite.wet && ( nearSite.wet ? nearSite.levelCm : farSite.levelCm ) > h, h };
+}
+inline float middleHeight( Station a, Station b, Join e ) {
+	return e.shared ? .5f * ( a.levelCm + b.levelCm ) : e.front ? e.sill : a.levelCm;
+}
+// Four half-patches per site. The two sides construct their shared
+// midpoint from precisely the same two levels. At a corner traverse the
+// four incident edges; a diagonal sample on its own has no influence.
+// A pinned front ends on the crest. A wall has no free edge to taper.
+inline Surface reconstruct( Station a, Station b, Station c, Station d, Pair f, int sx, int sy, int n ) {
+	if ( !a.valid )
+		return {};
+	if ( !a.wet )
+		return { true, a.levelCm, 0.f, {} };
+	const auto x = crossing( a, b, sx, 0 ), y = crossing( a, c, sy, 1 );
+	const auto across = crossing( c, d, sx, 0 ), up = crossing( b, d, sy, 1 );
+	const bool takeD = ( x.shared && up.shared ) || ( y.shared && across.shared );
+	const bool takeB = x.shared || ( takeD && up.shared );
+	const bool takeC = y.shared || ( takeD && across.shared );
+	const float ex = middleHeight( a, b, x ), ey = middleHeight( a, c, y );
+	const float count = 1.f + float( takeB ) + float( takeC ) + float( takeD );
+	// Fixed summation order in world space avoids a crack on a page seam.
+	const float wa = a.levelCm, wb = takeB ? b.levelCm : 0.f;
+	const float wc = takeC ? c.levelCm : 0.f, wd = takeD ? d.levelCm : 0.f;
+	const float avg = ( ( wa + wd ) + ( wb + wc ) ) / count;
+	const bool leaveX = x.front || ( ( takeC || takeD ) && across.front );
+	const bool leaveY = y.front || ( ( takeB || takeD ) && up.front );
+	float tip = avg;
+	if ( x.front )
+		tip = min( tip, x.sill );
+	if ( y.front )
+		tip = min( tip, y.sill );
+	if ( ( takeC || takeD ) && across.front )
+		tip = min( tip, across.sill );
+	if ( ( takeB || takeD ) && up.front )
+		tip = min( tip, up.sill );
+	const float top = ( 1.f - f.x ) * wa + f.x * ex;
+	const float bottom = ( 1.f - f.x ) * ey + f.x * tip;
+	const float z = ( 1.f - f.y ) * top + f.y * bottom;
+	const float dzdx = ( 1.f - f.y ) * ( ex - wa ) + f.y * ( tip - ey );
+	const float dzdy = ( 1.f - f.x ) * ( ey - wa ) + f.x * ( tip - ex );
+	const float phix = x.front ? 0.f : 1.f, phiy = y.front ? 0.f : 1.f;
+	// Convex advancing corners recede inside the donor rather than
+	// projecting a rectangular tongue into a neighbour with zero charge.
+	const float tipSign = 1.f - float( leaveX ) - float( leaveY );
+	const float wet =
+		( 1.f - f.y ) * ( 1.f - f.x + f.x * phix ) + f.y * ( ( 1.f - f.x ) * phiy + f.x * tipSign );
+	return { true, z, wet,
+			 Pair{ float( sx ) * dzdx, float( sy ) * dzdy } * ( 2.f * float( n ) / spacingCm() ) };
+}
+inline Surface surfaceAt( SurveyBuffer film, Position p ) {
+	const auto header = film[0];
+	if ( !( header.w < 0.f ) )
+		return {};
+	const auto a = cellAddress( header, p );
+	if ( a.x < 0 )
+		return {};
+	constexpr int count = width() * width(), first = 2 * count + 1;
+	const auto table = film[count + 1];
+	if ( !( table.w == surveyTag() && table.z >= float( first ) && table.z <= float( surveyLimit() ) &&
+			table.y < -table.z && table.y >= -float( packetLimit() ) ) )
+		return {};
+	const auto page = film[2 + count + a.x + a.y * width()];
+	if ( !( page.y >= 2.f && page.y <= float( maximumSide() ) ) )
+		return {};
+	const int n = int( page.y ), base = int( table.z ), end = int( -table.y );
+	if ( n % 2 || page.y != float( n ) || float( end ) != -table.y || float( base ) != table.z ||
+		 ( base - first ) % ( n * n * localWords() ) != 0 ||
+		 base + tileCount( base, n ) * ( wakeCount() + rimWords( n ) ) != end )
+		return {};
+	const auto ax = projected( a.relativeCm.x, a.x, n );
+	const auto ay = projected( a.relativeCm.y, a.y, n );
+	const int u = ax.site, v = ay.site;
+	const Pair offset = { ax.delta, ay.delta };
+	const int sx = offset.x >= 0.f ? 1 : -1, sy = offset.y >= 0.f ? 1 : -1;
+	const Pair f{ min( 1.f, 2.f * abs( offset.x ) ), min( 1.f, 2.f * abs( offset.y ) ) };
+	const auto home = surfaceStation( film, a.x, a.y, u, v, n, base, end );
+	if ( !home.valid || !home.wet )
+		return { home.valid, home.levelCm, 0.f, {} };
+	const auto right = surfaceStation( film, a.x, a.y, u + sx, v, n, base, end );
+	const auto above = surfaceStation( film, a.x, a.y, u, v + sy, n, base, end );
+	const auto crossSite = surfaceStation( film, a.x, a.y, u + sx, v + sy, n, base, end );
+	return reconstruct( home, right, above, crossSite, f, sx, sy, n );
+}
+
 // Encode three observables as one exact 24-bit integer. Keep the
 // surface head, both current components, both inventories and foam
 // independent full-precision scalars. A negative lane is a measured
@@ -238,9 +497,8 @@ inline Sample readSurvey(
 			table.z <= float( surveyLimit() ) && page.x + page.y * page.y * float( localWords() ) <= table.z ) )
 		return {};
 	const int n = int( page.y );
-	const Pair xy = ( at.offset + Pair{ .5f, .5f } ) * float( n );
-	const int u = max( 0, min( n - 1, int( floor( xy.x ) ) ) ),
-			  v = max( 0, min( n - 1, int( floor( xy.y ) ) ) );
+	const int u = projected( at.relativeCm.x, at.x, n ).site;
+	const int v = projected( at.relativeCm.y, at.y, n ).site;
 	const int cell = int( page.x ) + localWords() * ( u + n * v );
 	// (head cm, plan coverage, velocity x,y). The geometric bed is the
 	// actual triangle height at the sample, including sub-millimetre cuts.

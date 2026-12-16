@@ -144,13 +144,200 @@ void trial( id<MTLDevice> device, bool safe ) {
 	fflush( stdout );
 	check( !misses && valid > 3000 && wet > 100, "Metal and CPU disagree" );
 }
+
+void interfaces() {
+	double largest = 0.;
+	for ( int i = -3072; i <= 3072; i++ ) {
+		const float z = float( i ) / 1024.f;
+		const float high = sf::sillLevel( sf::sillCode( z ) );
+		check( high >= z && high - z < .002f, "Sill opened during compression" );
+	}
+	int faces = 0, split = 0;
+	// Every wet and open incidence at the common vertex, with all
+	// rotations, the two mirrors, dry saddles and one-sided lips.
+	for ( unsigned active = 1; active < 16; ++active )
+		for ( unsigned barriers = 0; barriers < 16; ++barriers ) {
+			sf::Station nodes[4];
+			for ( int i = 0; i < 4; ++i ) {
+				const bool wet = ( active >> i ) & 1;
+				const unsigned x =
+					( barriers & ( 1u << ( i & 2 ) ) ) ? sf::closedSill() : sf::sillCode( .125f );
+				const unsigned y =
+					( barriers & ( 2u << ( ( i & 1 ) * 2 ) ) ) ? sf::sillCode( 2.875f ) : sf::sillCode( .25f );
+				nodes[i] = { wet ? .61f + .41f * i : -.07f, x | ( y << 12 ), true, wet };
+			}
+			auto point = [&]( int i, V2 f ) {
+				return sf::reconstruct( nodes[i], nodes[i ^ 1], nodes[i ^ 2], nodes[i ^ 3], f, i & 1 ? -1 : 1,
+										i & 2 ? -1 : 1, 8 );
+			};
+			for ( int i = 0; i < 4; ++i ) {
+				auto a = point( i, V2{ 0.f, 0.f } );
+				check( a.valid && a.levelCm == nodes[i].levelCm && a.wetPotential == float( nodes[i].wet ),
+					   "Lost centre" );
+				for ( int axis = 0; axis < 2; ++axis ) {
+					int adjacent = i ^ ( 1 << axis );
+					if ( adjacent < i || !nodes[i].wet )
+						continue;
+					const auto e = sf::crossing( nodes[i], nodes[adjacent], 1, axis );
+					for ( int j = 0; j <= 16; ++j ) {
+						V2 f = { 1.f, 1.f };
+						f[1 - axis] = j / 16.f;
+						const auto a = point( i, f ), b = point( adjacent, f );
+						if ( e.shared ) {
+							const double dh = std::abs( a.levelCm - b.levelCm );
+							check( dh < 1.e-6 && a.wetPotential == b.wetPotential,
+								   "Crack across submerged edge" );
+							largest = std::max( largest, dh );
+							++faces;
+						} else if ( j == 0 ) {
+							check( e.front ? ( a.wetPotential == 0.f && a.levelCm == e.sill )
+										   : a.levelCm == nodes[i].levelCm,
+								   "Wall, crest or dry front leaked" );
+							++split;
+						}
+					}
+				}
+			}
+		}
+	printf( "Wet face probes %d closed and dry %d peak %.9g cm\n", faces, split, largest );
+}
+bool failed = false;
+void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
+	constexpr int side = sf::width(), N = side * side, first = 2 * N + 1;
+	constexpr int pages = 16;
+	const int base = first + pages * n * n * sf::localWords(),
+			  end = base + pages * ( sf::wakeCount() + sf::rimWords( n ) );
+	std::vector<V4> words( end + 1 ), probes;
+	words[0] = { -3900.f, -3900.f, 0, -1.f / .14f };
+	words[N + 1] = { .07f, -float( end ), float( base ), sf::surveyTag() };
+	const float pitch = 50.f / n;
+	int ordinal = 0;
+	for ( int j = -2; j < 2; ++j )
+		for ( int i = -2; i < 2; ++i ) {
+			const int tile = ( side / 2 + i ) + side * ( side / 2 + j ),
+					  start = first + ordinal++ * n * n * sf::localWords();
+			words[N + 2 + tile] = { float( start ), float( n ), 1.f, 72000.f };
+			const int r = sf::rimOffset( base, n, start );
+			for ( int y = 0; y < n; ++y )
+				for ( int x = 0; x < n; ++x ) {
+					const int k = x + n * y;
+					const auto xy = ( V2{ float( n * i + x ), float( n * j + y ) } + .5f ) * pitch;
+					const float h = 1.f + .00175f * xy.x - .003f * xy.y;
+					words[start + 1 + sf::localWords() * k] = { h, 1.f, 0.f, 0.f };
+					words[1 + r + k / 4][k % 4] = float( sf::sillCode( -2.4f ) * 4097u );
+					for ( float s : { -.499f, -.21f, .0f, .39f, .499f } )
+						for ( float t : { -.499f, -.25f, .125f, .498f } ) {
+							const V2 p = xy + V2{ s, t } * pitch;
+							probes.push_back( V4{ p.x, p.y, 0, 0 } );
+						}
+				}
+		}
+	// Exclude the one-sided stencils from the analytic plane check.
+	for ( auto p : probes ) {
+		auto s = sf::surfaceAt( words.data(), p.xyz );
+		if ( simd_reduce_max( simd_abs( p.xy ) ) > 100.f - pitch )
+			continue;
+		check( s.valid && s.wetPotential == 1.f &&
+				   std::abs( s.levelCm - ( 1.f + .00175f * p.x - .003f * p.y ) ) < 2.e-6f,
+			   "Wrong level on surveyed plane" );
+		check( simd_length( s.gradient - V2{ .00175f, -.003f } ) < 2.e-6f, "Lost slope at page seam" );
+	}
+	words[N + 1].y = 0.f;
+	check( !sf::surfaceAt( words.data(), {} ).valid, "Legacy packet read trailing memory" );
+	words[N + 1].y = 1.f - end;
+	check( !sf::surfaceAt( words.data(), {} ).valid, "Truncated surface packet accepted" );
+	words[N + 1].y = -float( end );
+	// Mixed partial footprints, insulated sites and a steep drainage lip.
+	for ( int i = 0; i < pages; ++i ) {
+		int start = first + i * n * n * sf::localWords(), r = sf::rimOffset( base, n, start );
+		for ( int k = 0; k < n * n; ++k ) {
+			auto& h = words[start + 1 + sf::localWords() * k];
+			if ( ( k + i ) % 7 == 0 )
+				h.xy = V2{ -.25f, 0.f };
+			else if ( ( k + 2 * i ) % 5 == 0 )
+				h.y = .3f;
+			if ( ( k + 3 * i ) % 6 == 0 )
+				words[1 + r + k / 4][k % 4] = float( sf::closedSill() + ( sf::sillCode( .83f ) << 12 ) );
+		}
+	}
+	probes.push_back( V4{ -200, 7, 0, 0 } );
+	probes.push_back( V4{ 0, 0, 3.5f, 0 } );
+	probes.push_back( V4{ 0, 0, 0, 0 } );
+	NSError* failure = nil;
+	auto code = [NSString stringWithContentsOfFile:@"OrraMetal/Physics/StreetFilm.h"
+										  encoding:NSUTF8StringEncoding
+											 error:&failure];
+	check( code != nil, "Missing registered film sampler" );
+	code = [code stringByReplacingOccurrencesOfString:@"#pragma once" withString:@""];
+	code = [@"#include <metal_stdlib>\nusing namespace metal;\n" stringByAppendingString:code];
+	code = [code stringByAppendingString:
+					 @"\nkernel void checkSurvey(device const float4* field[[buffer(0)]],device const float4* "
+					 @"xy[[buffer(1)]],device float4* out[[buffer(2)]],uint i[[thread_position_in_grid]]){auto "
+					 @"a=street_film::surfaceAt(field,xy[i].xyz);out[i]=float4(a.levelCm,a.wetPotential,a."
+					 @"gradient);if(!a.valid)out[i]=float4(-10.f);}\n"];
+	auto options = [MTLCompileOptions new];
+	if ( @available( macOS 15.0, * ) )
+		options.mathMode = safe ? MTLMathModeSafe : MTLMathModeFast;
+	auto library = [device newLibraryWithSource:code options:options error:&failure];
+	if ( !library )
+		NSLog( @"%@", failure );
+	check( library != nil, "Film pipeline source" );
+	auto program = [device newComputePipelineStateWithFunction:[library newFunctionWithName:@"checkSurvey"]
+														 error:&failure];
+	auto a = [device newBufferWithBytes:words.data()
+								 length:words.size() * sizeof( V4 )
+								options:MTLResourceStorageModeShared];
+	auto b = [device newBufferWithBytes:probes.data()
+								 length:probes.size() * sizeof( V4 )
+								options:MTLResourceStorageModeShared];
+	auto c = [device newBufferWithLength:probes.size() * sizeof( V4 ) options:MTLResourceStorageModeShared];
+	auto queue = [device newCommandQueue];
+	auto command = [queue commandBuffer];
+	auto pass = [command computeCommandEncoder];
+	[pass setComputePipelineState:program];
+	[pass setBuffer:a offset:0 atIndex:0];
+	[pass setBuffer:b offset:0 atIndex:1];
+	[pass setBuffer:c offset:0 atIndex:2];
+	[pass dispatchThreads:MTLSizeMake( probes.size(), 1, 1 )
+		threadsPerThreadgroup:MTLSizeMake( program.threadExecutionWidth, 1, 1 )];
+	[pass endEncoding];
+	[command commit];
+	[command waitUntilCompleted];
+	check( command.status == MTLCommandBufferStatusCompleted, "Metal did not complete" );
+	auto* out = static_cast<const V4*>( c.contents );
+	float largest = 0;
+
+	unsigned misses = 0;
+	for ( size_t i = 0; i < probes.size(); ++i ) {
+		auto s = sf::surfaceAt( words.data(), probes[i].xyz );
+		V4 wanted =
+			s.valid ? V4{ s.levelCm, s.wetPotential, s.gradient.x, s.gradient.y } : V4{ -10, -10, -10, -10 };
+		auto error = simd_reduce_max( simd_abs( out[i] - wanted ) );
+		if ( !( error <= 3.e-6f ) && misses < 3 )
+			printf( "DETAIL n%d x%.8g y%.8g CPU %.9g %.9g %.9g %.9g MSL %.9g %.9g %.9g %.9g\n", n, probes[i].x,
+					probes[i].y, wanted.x, wanted.y, wanted.z, wanted.w, out[i].x, out[i].y, out[i].z,
+					out[i].w );
+		misses += !( error <= 3.e-6f );
+		largest = std::max( largest, error );
+	}
+	printf( "Continuous surface %s n%d %zu probes %u misses peak %.9g\n", safe ? "safe" : "fast", n,
+			probes.size(), misses, largest );
+	fflush( stdout );
+	if ( misses )
+		failed = true;
+}
 } // namespace
 int main() {
 	@autoreleasepool {
 		auto d = MTLCreateSystemDefaultDevice();
 		check( d != nil, "No native Metal device" );
+		interfaces();
+		for ( int n : { 2, 4, 6, 8 } )
+			for ( bool safe : { true, false } )
+				surfaceTrial( d, safe, n );
 		ranges();
 		trial( d, true );
 		trial( d, false );
+		check( !failed, "Wrong Metal pavement gradient" );
 	}
 }

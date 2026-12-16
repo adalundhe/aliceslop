@@ -113,6 +113,7 @@ struct Catchment {
 };
 struct RainShare {
 	double receivedM{}, normalJm2{}, lateralJm2{}, surfaceJm2{}, outgoingJm2{}, lostJm2{};
+	double outgoingRadiusM{}; // first moment, J/m² times m
 	V2 arrivingM2s{};
 	interface_air::Bubbles gas{};
 	void impact( const Landing& event, double amount, wetting::Fluid f, double normal, double depthM,
@@ -132,6 +133,7 @@ struct RainShare {
 		gas.add( change.captured );
 		surfaceJm2 += change.surfaceJm2 + change.hydrostaticJm2;
 		outgoingJm2 += change.waveJm2;
+		outgoingRadiusM += change.waveJm2 * event.radiusM;
 		lostJm2 += change.lossJm2;
 	}
 };

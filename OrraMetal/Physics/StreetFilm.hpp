@@ -217,6 +217,9 @@ class StreetFilm {
 		uint64_t sceneHash{}, cellHash{}, revision{};
 		Balance ledger{};
 		Rate rate{}, pending{};
+		// Physical normal acceleration of the interval that launched
+		// the current surface. An observer never samples a later load.
+		float launchedMps2 = float( wetting::gravity );
 		pavement::Catchment now{}, skyfall{};
 		pavement::Transport left;
 		uint64_t interval{};
@@ -406,6 +409,9 @@ class StreetFilm {
 						   where, impulse );
 		reflect( c, t, c.totalM );
 	}
+	static int markerOffset( const State& s, const pavement::Tile& t ) {
+		return street_film::wakeOffset( int( s.output[count].z ), t.surface.n, int( t.first ) );
+	}
 	static const pavement::Block* flowAt( const State& s, int i ) {
 		return i >= 0 && i < count && s.tiles[i].live() ? &s.tiles[i].surface : nullptr;
 	}
@@ -444,8 +450,10 @@ class StreetFilm {
 		}
 		if ( end > street_film::surveyLimit() )
 			throw std::length_error( "Paving packet overflow" );
-		s.output.resize( end );
-		s.output[count] = V4{ data().baseRetentionMm, 0, float( end ), street_film::surveyTag() };
+		const auto pool = ( end - offset ) / ( street_film::localWords() * n * n );
+		s.output.resize( end + pool * ( street_film::wakeCount() + street_film::rimWords( n ) ) );
+		s.output[count] =
+			V4{ data().baseRetentionMm, -float( s.output.size() ), float( end ), street_film::surveyTag() };
 		const auto prepare = [&]( size_t row ) {
 			pavement::Bed::Raster survey( n );
 			for ( int x = 0; x < side; x++ ) {
@@ -462,6 +470,8 @@ class StreetFilm {
 					tile = std::move( old.tiles[owners[i]] );
 					std::copy_n( old.output.data() + tile.first, street_film::localWords() * n * n,
 								 s.output.data() + first );
+					std::copy_n( old.output.data() + markerOffset( old, tile ), street_film::wakeCount(),
+								 s.output.data() + street_film::wakeOffset( int( end ), n, int( first ) ) );
 					tile.first = first;
 				}
 				tile.weather.exposed = s.skyAtlas[i];
@@ -504,6 +514,14 @@ class StreetFilm {
 			auto& tile = s.tiles[i];
 			tile.connect( passage( s, i, 1 ) ? &s.tiles[i + 1] : nullptr,
 						  passage( s, i, side ) ? &s.tiles[i + side] : nullptr );
+			const auto first = street_film::rimOffset( int( end ), n, int( tile.first ) );
+			const auto code = []( const pavement::Gate& gate ) {
+				return gate.size ? street_film::sillCode( 100.f * gate.bottomM ) : street_film::closedSill();
+			};
+			for ( int k = 0; k < n * n; ++k ) {
+				const auto& face = tile.surface.mesh.patches[k];
+				s.output[first + k / 4][k % 4] = float( code( face.east ) | ( code( face.north ) << 12 ) );
+			}
 			if ( c.mobile() > 0. )
 				mark( s.flow, i );
 		}
@@ -646,6 +664,16 @@ class StreetFilm {
 		const float inv = 1.f / s.elapsed;
 		const float dt = float( s.elapsed ) / SimulationHz;
 		const float normal = r.gravity * inv;
+		if ( !s.tiles.empty() ) {
+			s.launchedMps2 = normal;
+			// A resolved patch may fall asleep after a dry impulse.
+			// Revoke old traces even when no member needs another pass.
+			auto begin = s.output.begin() + size_t( s.output[count].z );
+			std::fill_n( begin,
+						 street_film::tileCount( int( s.output[count].z ), s.pavingOrder ) *
+							 street_film::wakeCount(),
+						 V4{} );
+		}
 		const V2 lateral = r.lateral * inv, wind = r.stress * inv;
 		constexpr double unit = 1. / SimulationHz;
 		const double rainM = r.rainMps * unit, dryM = r.dryMps * unit, stillDryM = r.stillDryMps * unit;
@@ -829,7 +857,8 @@ class StreetFilm {
 									   passage( s, i - 1, 1 ) ? flowAt( s, i - 1 ) : nullptr,
 									   passage( s, i - side, side ) ? flowAt( s, i - side ) : nullptr, -1, {},
 									   true, c.intake ? s.bypass[c.intake].data() : nullptr, rain,
-									   std::max( 0., ( b.evaporated - oldEvaporated ) / dt ) );
+									   std::max( 0., ( b.evaporated - oldEvaporated ) / dt ),
+									   s.output.data() + markerOffset( s, t ), floorCorner( s, i ) );
 					reflect( c, v, h );
 					if ( v.passed > 0. ) {
 						if ( s.bank )
@@ -1111,7 +1140,7 @@ class StreetFilm {
 
 public:
 	static constexpr size_t maxWords = count + 2;
-	static constexpr size_t maxSurveyWords = street_film::surveyLimit() + 1;
+	static constexpr size_t maxSurveyWords = street_film::packetLimit() + 1;
 	static constexpr int intervals = SimulationHz / street_film::exchangeHz();
 	static constexpr float reachCm = side * .5f * pitch;
 	static_assert( intervals * street_film::exchangeHz() == SimulationHz );
@@ -1254,6 +1283,7 @@ public:
 		s.ledger.exposedM2 = exposed;
 		s.revision = previous.revision + 1;
 		s.rate = previous.rate;
+		s.launchedMps2 = previous.launchedMps2;
 		s.now = previous.now;
 		s.interval = previous.interval;
 		s.left = previous.left;
@@ -2282,6 +2312,10 @@ public:
 		}
 		return street_film::readFilm( state().output.data(), header(), localCm );
 	}
+	// Elapsed physical time since the most recent hydraulic exchange.
+	// The screen reads it independently of pose sampling or render cadence.
+	float ageSeconds() const { return float( state().elapsed ) / SimulationHz; }
+	float surfaceGravityMps2() const { return state().launchedMps2; }
 	uint64_t revision() const { return state().revision; }
 	size_t words() const { return state().attached ? 1 + state().output.size() : 1; }
 	size_t pack( std::span<V4> dst, V3 renderOffsetCm = {} ) const {

@@ -10,7 +10,10 @@ struct SurfaceDraw {
 	SurfacePage page;
 	V4 powder;
 	unsigned frameSlot[32];
-	unsigned volumeBase, pad[3];
+	unsigned volumeBase;
+	float filmSeconds; // physical age since last street exchange
+	float gravityMmS2;
+	unsigned pad;
 	chart_grid::Atlas atlas;
 };
 #ifndef __METAL_VERSION__

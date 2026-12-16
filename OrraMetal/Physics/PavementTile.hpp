@@ -34,6 +34,69 @@ struct ParcelReading {
 	double held{}, pore{}, passed{}, roughN2{}, mobile{}, visible{}, motion{};
 	bool changing{};
 };
+
+// Observer of one unresolved normal-work packet. No independent water,
+// momentum, gas or surface-work budget. Select one donor per quadrant,
+// retain that donor only, and report no more than its unspent outward
+// energy. We never assign another donor's energy to a convenient spot.
+// x packs the landing as two exact 12-bit fractions of a tile.
+// y is amplitude, z is scale and w is sampled depth, all in mm. The optical consumer
+// clips its response to the actual water column.
+struct StrikeSample {
+	int site = -1;
+	double areaJ{};
+	double radiusM{};
+	void consider( int i, double projectedAreaM2, const Site& a, const RainShare& q ) {
+		if ( !( q.outgoingJm2 > 0. && a.radialJm2 > 0 && a.depthM > 0 && a.covered > 0 ) )
+			return;
+		const double available = std::min( q.outgoingJm2, double( a.radialJm2 ) ) * projectedAreaM2;
+		if ( available <= areaJ )
+			return;
+		site = i;
+		areaJ = available;
+		radiusM = q.outgoingRadiusM / q.outgoingJm2;
+	}
+	V4 project( const Block& block, V2 lowCm, wetting::Fluid f, double gravity, uint64_t key,
+				uint64_t interval ) const {
+		if ( site < 0 || !( areaJ > 0. && radiusM > 0. && gravity > 0. ) )
+			return {};
+		const auto& a = block.film[site];
+		const int n = block.n;
+		// A conditional quadrature within the receiving area. The
+		// atmosphere measures an area, not individual point positions.
+		// Reject a sample on dry ground rather than move it to the
+		// lowest point, another block or a more visible receiver.
+		const auto choice =
+			diffuse( key + 0x9e3779b97f4a7c15ull * interval + 0xd6e8feb86659fd93ull * uint64_t( site + 1 ) );
+		// Round *into* the same donor. With six divisions, the first
+		// representable midpoint can otherwise fall on the other bank.
+		const auto local = [n]( int cell, unsigned sample ) {
+			const auto begin = unsigned( ( cell * 4096 + n / 2 ) / n );
+			const auto end = unsigned( ( ( cell + 1 ) * 4096 + n / 2 ) / n );
+			return begin + ( sample * ( end - begin ) ) / 4096u;
+		};
+		const unsigned u = local( site % n, unsigned( choice & 4095u ) );
+		const unsigned v = local( site / n, unsigned( ( choice >> 12 ) & 4095u ) );
+		const auto offset = V2{ float( u ) + .5f, float( v ) + .5f } * ( 50.f / 4096.f );
+		const float wetMm = 1000.f * a.headM - 10.f * street::paviors::bed( lowCm + offset );
+		if ( !( wetMm > 0.f ) )
+			return {};
+		// Use the larger of the drop radius and the local capillary
+		// length as an estimate of the unresolved crater scale.
+		const double gamma = f.tensionNm / f.densityKgM3;
+		const double scale = std::max( 2. * radiusM, std::sqrt( gamma / gravity ) );
+		const double k = 1. / scale;
+		// Gravity-capillary wave energy ~ (rho g + sigma k²) a² / 2.
+		// Budget the full disk at maximum amplitude. A partial wetting
+		// or clipping can only remove visible area.
+		const double footprint = std::numbers::pi * block.pitchM() * block.pitchM();
+		const double cost = f.densityKgM3 * gravity + f.tensionNm * k * k;
+		const double amplitude =
+			std::min( { .00025 * wetMm, .25 * scale, std::sqrt( 2. * areaJ / ( cost * footprint ) ) } );
+		return { float( u + 4096u * v ), float( 1000. * amplitude ), float( 1000. * scale ), wetMm };
+	}
+};
+
 struct Tile {
 	Block surface;
 	Bed bed;
@@ -96,7 +159,7 @@ struct Tile {
 						  double target, double supply, double open, double credit, const Block* west = nullptr,
 						  const Block* south = nullptr, int source = -1, V2 impulseNs = {},
 						  bool resolve = false, const double* bypass = nullptr, const Shower& rain = {},
-						  double evaporation = 0. ) {
+						  double evaporation = 0., V4* launches = nullptr, V2 lowCm = {} ) {
 		constexpr int maxSites = street_film::maximumSide() * street_film::maximumSide();
 		const int n = surface.n;
 		const double count = n * n, scale = 1. / count;
@@ -116,6 +179,7 @@ struct Tile {
 		// this part of the actual street. Only redistribute what remains
 		// after the measured strike through an open grating.
 		Pours impacts;
+		std::array<StrikeSample, street_film::wakeCount()> observations{};
 		const auto shareM = [&]( unsigned k ) {
 			const auto& a = surface.film[k];
 			return open > 0. ? std::max( 0., gross * a.sky / open - ( bypass ? count * bypass[k] : 0. ) ) : 0.;
@@ -194,6 +258,10 @@ struct Tile {
 						gas.advance( k, a, f, normal, dt, rain, evaporation );
 					if ( raining )
 						gas.admit( k, n * n, a, impacts.drops[k] );
+					if ( launches && raining && impacts.drops[k].outgoingJm2 > 0 ) {
+						const int q = int( 2 * x >= n ) + 2 * int( 2 * y >= n );
+						observations[q].consider( k, dx * dx, a, impacts.drops[k] );
+					}
 				}
 				V2 velocity{};
 				if ( a.depthM > 0 ) {
@@ -239,6 +307,10 @@ struct Tile {
 		if ( gas.active ) {
 			gas.active = gas.gasM() > 0.;
 			sums.changing |= gas.active;
+		}
+		if ( launches && resolve ) {
+			for ( int q = 0; q < street_film::wakeCount(); ++q )
+				launches[q] = observations[q].project( surface, lowCm, f, normal, rainSeed, rain.interval );
 		}
 		sums.changing |= sums.motion > 0.;
 		chargeM = target - sums.passed;
