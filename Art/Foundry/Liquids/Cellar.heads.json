@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "references": [
+    "https://www.mdpi.com/2306-5710/5/2/38#fig_body_display_beverages-05-00038-f014",
+    "https://www.mdpi.com/2306-5710/3/3/38"
+  ],
+  "scope": "Material sections, represented from the base upwards. Modern foam imagery informs the distinction between a changing liquid fraction, a wet rim and cellular voids. All lengths, extinction and colour targets are an artistic specification for this batch. No elapsed time, gas mass or carbonation rate is assigned.",
+  "entries": [
+    {
+      "stock": "GingerFroth",
+      "headMm": 8.9,
+      "brokenEdgeMm": 6.8,
+      "glassCreepMm": 3.7,
+      "fineCellMm": 0.31,
+      "coarseCellMm": 2.64,
+      "clumpMm": 10.2,
+      "plumeSpacingMm": 14.2,
+      "crestCover": 0.54,
+      "entrainment": 0.73,
+      "crown": [
+        "f8e5bd",
+        "fffaeb"
+      ]
+    },
+    {
+      "stock": "DarkPorter",
+      "headMm": 30.7,
+      "brokenEdgeMm": 1.82,
+      "glassCreepMm": 5.4,
+      "fineCellMm": 0.21,
+      "coarseCellMm": 1.37,
+      "clumpMm": 6.9,
+      "plumeSpacingMm": 26.4,
+      "crestCover": 0.97,
+      "entrainment": 0.12,
+      "crown": [
+        "d79854",
+        "ffdc99"
+      ]
+    },
+    {
+      "stock": "BlackStoutTop",
+      "headMm": 25.4,
+      "brokenEdgeMm": 3.4,
+      "glassCreepMm": 2.45,
+      "fineCellMm": 0.13,
+      "coarseCellMm": 0.85,
+      "clumpMm": 4.72,
+      "plumeSpacingMm": 6.26,
+      "crestCover": 0.92,
+      "entrainment": 0.36,
+      "crown": [
+        "eed5b0",
+        "fff2dc"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Volume charts at local centimetre scale. Optical test target at unit normalized shape, not atmospheric concentration.
+@|River and street aerosols|mist air
+DawnBank|Low bank of river mist|cloud|Condensate in cold moist air|ground|Long shallow rolls held low with gaps in crossflow|170 62 80|139 33 6.4 3.6 .42|.42 .964 .69|e0e7e8|River stairs on the lower reach
+BridgeSpandrel|Mist under a bridge|cloud|Condensate in cool river air|baffle|Sheltered pockets broken into vertical wisps by the arch|140 125 77|104 34 7.2 -12 .54|.37 .93 .63|cdd9dc|Lee of an arch above wetted masonry
+DockVeil|Tidal fog above wharf|cloud|Condensate in sea air|veil|Low contrast obscuring film with soft rounded interruptions|210 172 125|119 49 7.38 7 .26|.69 .973 .74|d6dcdc|Sight through moorings
+LampMist|River haze under the lamps|cloud|Fine condensate droplets, unlit|sheet|Sparse broken streamers around an otherwise clear column|56 95 42|53 14 2.7 -17 .69|.16 .965 .62|dadfdc|Thin upper haze in a sheltered court, all colour from actual lighting
+GullyBreath|Drain condensation|cloud|Condensate from a warm drain in colder air|plume|Narrow throat opening to a detached bank|39 54 31|23 7 1.24 8.1 .71|.68 .945 .56|d0d4cb|Immediately above a vented sewer grating
+LockFall|Mist raised at overflow|cloud|Water droplets over a fall|loft|Irregular rolling break with an ascending veil|99 84 63|43 18 4.69 20 .613|.93 .976 .73|e7eceb|Waterworks and spill at a lock
+@|Laundry, kitchen and machinery|mist cloth
+SteamValve|Condensing steam, small leaking valve|cloud|Liquid droplets after emergence from clear vapour|plume|Discontinuous narrow wet core breaking into curls|33 69 28|18 6.1 1.1 17 .753|1.65 .975 .68|edf2ef|Detached from valve outlet, no visible hot gas core
+WashCopper|Steam above the wash copper|cloud|Condensed droplets within humid air|loft|Broad lifting eddies with rounded margins|91 77 53|48 20 3.61 -6 .441|.998 .95 .67|e2e5dc|Above uncovered boiler water
+SteamWindow|Condensate at washhouse opening|cloud|Cool condensate droplets|baffle|Wavering close-set filaments bent out of a sash|61 88 42|44 14 2.72 28 .61|.557 .924 .66|dfe4df|Over sill outside the laundry
+TeaPlume|Tea vapour, condensed edge|cloud|Condensate in rising air|plume|Narrow low-contrast strands curling to one side|9.4 17 8.4|7.3 1.94 .41 -14 .672|.137 .967 .73|f0f1e9|Cooler air above a cup, vapour at surface is clear
+CondenserFog|Condensate from engine exhaust|cloud|Cloud of condensed droplets|loft|Expanding folded regions with a thin breaking fringe|147 176 104|81 29 4.73 24 .477|1.72 .952 .667|e2e7e5|Above yard machinery beyond invisible jet
+BrewhouseRoof|Condensate escaping from roof louvres|cloud|Cooled droplets in humid air|sheet|Separated fan-shaped streaks, clear shadowed intervals|132 100 86|73 18 4.26 -11 .542|.74 .93 .62|e2e2d9|At high vent rather than in boiler room
+@|Fuel residues in suspension|air yard
+BlackChimney|Dense chimney soot|black|Carbonaceous soot in exhaust|plume|Black streaks open into loose billows|87 186 83|72 21 4.5 16 .694|1.22 .206 .355|8c8272|Mill chimney in use, no independent emission
+FlueBack|Smoky grate backdraft|black|Fine soot in room air|baffle|Dark veil near beam, irregular descending threads|60 45 39|32 11 2.71 -13 .538|.293 .188 .32|988975|Under mantel and hood
+LampWick|Smoke over spent wick|black|Soot in cooling exhaust|plume|Thin rising thread giving way to detached eddies|8 23 7.5|6.5 1.75 .382 -8 .76|.349 .255 .39|969189|Just above extinguished oil wick
+BridgeBlack|Smoke under bridge deck|black|Soot-laden exhaust air|sheet|Long thin bands along the underside of a deck|192 61 107|99 18 3.92 8 .525|.498 .221 .31|878076|Above barge route and below deck
+SmithSmoke|Coal smoke under roof|black|Dark suspended carbon particles|loft|Broken billows rising into a layer|123 154 81|69 24 5.98 9 .6|.854 .246 .381|998a77|Upper atmosphere in forge, glow separate
+CoalVeil|Street smoke in stagnant air|black|Dilute coal soot|veil|Broad weak haze between sharper curls of exhaust|220 180 167|171 62 9.4 6 .24|.214 .195 .369|877965|Enclosed yard between smokestacks
+@|Mineral and trade dust|yard cloth
+CartLift|Fine road dust in wheel wake|mineral|Airborne mineral fraction of dry road dust|ground|Low rolled-up layer in dry gap, scattered clumps|98 52 86|58 11.76 2.14 7 .671|.263 .694 .416|a79880|Behind a dry wheel on crushed stone
+MasonBench|Fine aggregate disturbed from bench|mineral|Mineral dust in room air|loft|Suspended floc within a wider falling curtain|72 87 69|36 12 2.4 -10 .629|.61 .812 .496|c3bda9|Stone yard below opened slate
+CoalYard|Coal yard, mineral portion only|mineral|Inert grit in yard air|sheet|Thin loose streamers crossing in a gust|143 81 107|64 18 3.87 14 .597|.271 .446 .419|837b70|Grit beside bins, no soot identity
+SweepingsAir|Mineral fines in swept air|mineral|Mineral fine dust over ground|ground|Small low scallops accumulating at a wall|64 33 57|21 8.15 1.43 -4 .744|.177 .642 .387|9c957e|Under broom stroke on dry paving
+FlourShed|Flour in the mill air|-|Suspended cereal particles|sheet|Translucent interrupted veil of settling flour|110 117 61|83 17 4.2 5.7 .382|.347 .84 .382|e5dbbb|Bagging floor, requires distinct grain before simulation
+CottonFly|Suspended lint|-|Individual pale cotton fibre flocks|baffle|Separate light tufts concentrated near an obstruction|83 108 54|43 14 2.43 -18 .853|.125 .917 .45|dfd7bf|Mill window recess, fibre transport unresolved
+AshFlurry|Pale airborne hearth ash|-|Combustion residue in dry air|loft|Fine detached cloudy bands and falling flecks|66 93 49|29 9 2.7 9 .827|.38 .63 .36|a5a097|Cold hearth only, physical ash has no measured optical extinction
+PigmentMist|Dry colour in paint shop|-|Suspended dry mineral colourant|baffle|Dense lime-tinted curls suspended by obstacles|38 57 31|23 5.2 1.11 26 .759|.413 .734 .346|bb915e|Grinding shop, powder composition unresolved
+ChaffLight|Husk dust and broken chaff|-|Fine dry husk scales in air|ground|Faint low cloud with coarse lifted wisps|142 90 93|79 19 3.68 -17 .798|.21 .711 .468|b9a47e|Mews near feed bin
+RailFog|Mixed smoky fog|-|Coal soot and condensation droplets|veil|Bright condensate bands crossed by darker haze|175 131 122|108 35 7.19 4 .49|.676 .648 .585|bdb5a4|Under railway arch, two-constituent law pending

@@ -1,0 +1,2051 @@
+[
+ {
+  "key": "GingerFroth",
+  "book": "Cellar",
+  "name": "Ginger beer, cork drawn",
+  "uuid": "c3fcfaba-5167-5f4e-bc14-5c86a126903f",
+  "family": "Street refreshments",
+  "domain": "opticalThickness",
+  "composition": "Water + ginger liquor + sugar + entrained gas",
+  "structure": "Patchy crown above pale cloudy liquid",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "froth",
+  "placement": "Stone bottle pouring neck and opened tumbler",
+  "sources": [
+   "https://victorianlondon.org/publications/mayhew1-9b.htm",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://www.mdpi.com/2306-5710/5/2/38#fig_body_display_beverages-05-00038-f014",
+   "https://www.mdpi.com/2306-5710/3/3/38"
+  ],
+  "liquid": true,
+  "widthCm": 6.0,
+  "heightCm": 11.0,
+  "depthCm": 4.1,
+  "cm": [
+   6.0,
+   11.0,
+   4.1
+  ],
+  "opacity": 1.0,
+  "largeMm": 26.0,
+  "midMm": 2.3,
+  "fineMm": 0.22,
+  "loading": 0.69,
+  "stretch": 1.9,
+  "ior": 1.346,
+  "low": 0.052,
+  "high": 0.219,
+  "tones": [
+   "784217",
+   "b28136",
+   "deb870",
+   "f2d998"
+  ],
+  "settings": {
+   "contrast": 0.71,
+   "transmission": 0.72,
+   "referenceDepthCm": 3.5,
+   "scatter": 0.44,
+   "froth": {
+    "stock": "GingerFroth",
+    "headMm": 8.9,
+    "brokenEdgeMm": 6.8,
+    "glassCreepMm": 3.7,
+    "fineCellMm": 0.31,
+    "coarseCellMm": 2.64,
+    "clumpMm": 10.2,
+    "plumeSpacingMm": 14.2,
+    "crestCover": 0.54,
+    "entrainment": 0.73,
+    "crown": [
+     "f8e5bd",
+     "fffaeb"
+    ]
+   }
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "Water",
+   "ginger liquor",
+   "sugar",
+   "entrained gas"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law. Material sections, represented from the base upwards. Modern foam imagery informs the distinction between a changing liquid fraction, a wet rim and cellular voids. All lengths, extinction and colour targets are an artistic specification for this batch. No elapsed time, gas mass or carbonation rate is assigned.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "dbe377397d0134de22ebef109a63439b3bca4ad7f96fe0b652590db173f55f2e",
+  "maya": {
+   "widthCm": 6.0,
+   "heightCm": 11.0,
+   "depthCm": 4.1,
+   "specularIOR": 1.3459999561309814,
+   "transmission": 0.7200000286102295,
+   "transmissionDepth": 3.5,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialGingerFroth",
+   "pigment": "MaterialGingerFrothBody.outColor",
+   "parameters": "MaterialGingerFrothRead.output"
+  }
+ },
+ {
+  "key": "GingerLees",
+  "book": "Cellar",
+  "name": "Ginger beer, bottom pour",
+  "uuid": "161fd38e-e068-51d0-b1f0-123d573e6df1",
+  "family": "Street refreshments",
+  "domain": "opticalThickness",
+  "composition": "Water + ginger solids + sugar + lees",
+  "structure": "Dense sediment with loose pale threads",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "grounds",
+  "placement": "Base of thick bottle",
+  "sources": [
+   "https://victorianlondon.org/publications/mayhew1-9b.htm",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "liquid": true,
+  "widthCm": 6.0,
+  "heightCm": 5.0,
+  "depthCm": 3.9,
+  "cm": [
+   6.0,
+   5.0,
+   3.9
+  ],
+  "opacity": 1.0,
+  "largeMm": 29.0,
+  "midMm": 1.3,
+  "fineMm": 0.109,
+  "loading": 0.73,
+  "stretch": 1.2,
+  "ior": 1.348,
+  "low": 0.071,
+  "high": 0.267,
+  "tones": [
+   "573b18",
+   "8b5f26",
+   "c4a357",
+   "e7d089"
+  ],
+  "settings": {
+   "contrast": 0.86,
+   "transmission": 0.52,
+   "referenceDepthCm": 1.64,
+   "scatter": 0.57
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "Water",
+   "ginger solids",
+   "sugar",
+   "lees"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "ba37114e32ee6a10e1a79e39948e8ebe9eb616f25c5e047eeb3b2e83a3846f48",
+  "maya": {
+   "widthCm": 6.0,
+   "heightCm": 5.0,
+   "depthCm": 3.9,
+   "specularIOR": 1.3480000495910645,
+   "transmission": 0.5199999809265137,
+   "transmissionDepth": 1.64,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialGingerLees",
+   "pigment": "MaterialGingerLeesBody.outColor",
+   "parameters": "MaterialGingerLeesRead.output"
+  }
+ },
+ {
+  "key": "BarrelLemonade",
+  "book": "Cellar",
+  "name": "Lemonade with pulp",
+  "uuid": "22be39b8-1cbd-5ae1-a764-88ca329d6a98",
+  "family": "Street refreshments",
+  "domain": "opticalThickness",
+  "composition": "Water + lemon juice + suspended pith + sugar",
+  "structure": "Pale flocs and translucent strands",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "pips",
+  "placement": "Stall jar near dipper",
+  "sources": [
+   "https://victorianlondon.org/publications/mayhew1-9b.htm",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "liquid": true,
+  "widthCm": 10.0,
+  "heightCm": 12.0,
+  "depthCm": 6.0,
+  "cm": [
+   10.0,
+   12.0,
+   6.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 31.0,
+  "midMm": 2.6,
+  "fineMm": 0.27,
+  "loading": 0.44,
+  "stretch": 1.79,
+  "ior": 1.344,
+  "low": 0.044,
+  "high": 0.164,
+  "tones": [
+   "9b7516",
+   "bca037",
+   "e5ce65",
+   "f5eaaa"
+  ],
+  "settings": {
+   "contrast": 0.75,
+   "transmission": 0.81,
+   "referenceDepthCm": 3.6,
+   "scatter": 0.21
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "Water",
+   "lemon juice",
+   "suspended pith",
+   "sugar"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "3cd651d5c96ca764127ed475d05a374ebbdc5e435f7c330e88550e07298edf85",
+  "maya": {
+   "widthCm": 10.0,
+   "heightCm": 12.0,
+   "depthCm": 6.0,
+   "specularIOR": 1.343999981880188,
+   "transmission": 0.8100000023841858,
+   "transmissionDepth": 3.6,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialBarrelLemonade",
+   "pigment": "MaterialBarrelLemonadeBody.outColor",
+   "parameters": "MaterialBarrelLemonadeRead.output"
+  }
+ },
+ {
+  "key": "LemonSherbet",
+  "book": "Cellar",
+  "name": "Sherbet, aerated portion",
+  "uuid": "7cbc24e6-790e-5df4-b149-1868324a621a",
+  "family": "Street refreshments",
+  "domain": "opticalThickness",
+  "composition": "Water + citrus syrup + gas",
+  "structure": "Fine clusters with thin translucent rims",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "sparkle",
+  "placement": "Tall fluted glasses, short service",
+  "sources": [
+   "https://victorianlondon.org/publications/mayhew1-9b.htm",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "liquid": true,
+  "widthCm": 5.4,
+  "heightCm": 7.4,
+  "depthCm": 3.2,
+  "cm": [
+   5.4,
+   7.4,
+   3.2
+  ],
+  "opacity": 1.0,
+  "largeMm": 16.0,
+  "midMm": 1.37,
+  "fineMm": 0.16,
+  "loading": 0.48,
+  "stretch": 1.64,
+  "ior": 1.351,
+  "low": 0.042,
+  "high": 0.198,
+  "tones": [
+   "957821",
+   "c4ac39",
+   "ead26c",
+   "f4e7b6"
+  ],
+  "settings": {
+   "contrast": 0.63,
+   "transmission": 0.853,
+   "referenceDepthCm": 4.0,
+   "scatter": 0.135
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "Water",
+   "citrus syrup",
+   "gas"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "fd7666df44996209e26cd27c74120ebe505ecc00852a23fa88f3aad71a9e81ed",
+  "maya": {
+   "widthCm": 5.4,
+   "heightCm": 7.4,
+   "depthCm": 3.2,
+   "specularIOR": 1.3509999513626099,
+   "transmission": 0.8529999852180481,
+   "transmissionDepth": 4.0,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialLemonSherbet",
+   "pigment": "MaterialLemonSherbetBody.outColor",
+   "parameters": "MaterialLemonSherbetRead.output"
+  }
+ },
+ {
+  "key": "ElderCup",
+  "book": "Cellar",
+  "name": "Hot elder wine",
+  "uuid": "a974b883-286e-53ae-bcbe-91b642d4b34c",
+  "family": "Street refreshments",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + elderberry extract + spice",
+  "structure": "Fine sinking solids in transparent red body",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "extract",
+  "placement": "Serving mug at winter stall",
+  "sources": [
+   "https://victorianlondon.org/publications/mayhew1-9b.htm",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "liquid": true,
+  "widthCm": 6.8,
+  "heightCm": 7.0,
+  "depthCm": 3.55,
+  "cm": [
+   6.8,
+   7.0,
+   3.55
+  ],
+  "opacity": 1.0,
+  "largeMm": 24.0,
+  "midMm": 1.31,
+  "fineMm": 0.12,
+  "loading": 0.17,
+  "stretch": 2.5,
+  "ior": 1.35,
+  "low": 0.052,
+  "high": 0.15,
+  "tones": [
+   "1b0710",
+   "401022",
+   "792934",
+   "a04440"
+  ],
+  "settings": {
+   "contrast": 0.69,
+   "transmission": 0.796,
+   "referenceDepthCm": 2.3,
+   "scatter": 0.067
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "elderberry extract",
+   "spice"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "ebcfe4d0905abd42772e1d5bfa96914e75a3d6184c42a4f94cc598e151281721",
+  "maya": {
+   "widthCm": 6.8,
+   "heightCm": 7.0,
+   "depthCm": 3.55,
+   "specularIOR": 1.350000023841858,
+   "transmission": 0.7960000038146973,
+   "transmissionDepth": 2.3,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialElderCup",
+   "pigment": "MaterialElderCupBody.outColor",
+   "parameters": "MaterialElderCupRead.output"
+  }
+ },
+ {
+  "key": "SaloopCup",
+  "book": "Cellar",
+  "name": "Saloop, spiced infusion",
+  "uuid": "ec774579-55fd-5e4d-bf33-0f8a3f1fd024",
+  "family": "Street refreshments",
+  "domain": "opticalThickness",
+  "composition": "Water + herbal extract + milk solids",
+  "structure": "Soft drifting cream with bark fines",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "marble",
+  "placement": "Open cup below rim",
+  "sources": [
+   "https://victorianlondon.org/publications/mayhew1-9b.htm",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "liquid": true,
+  "widthCm": 7.0,
+  "heightCm": 6.2,
+  "depthCm": 4.0,
+  "cm": [
+   7.0,
+   6.2,
+   4.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 34.0,
+  "midMm": 3.6,
+  "fineMm": 0.183,
+  "loading": 0.55,
+  "stretch": 3.45,
+  "ior": 1.36,
+  "low": 0.083,
+  "high": 0.26,
+  "tones": [
+   "462614",
+   "87522b",
+   "b8884e",
+   "ddb98c"
+  ],
+  "settings": {
+   "contrast": 0.83,
+   "transmission": 0.49,
+   "referenceDepthCm": 1.38,
+   "scatter": 0.433
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "Water",
+   "herbal extract",
+   "milk solids"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "0970af60156057aa2e6ba1bbd86aed80f6f0ee06928fd4bc4118bd579fd16480",
+  "maya": {
+   "widthCm": 7.0,
+   "heightCm": 6.2,
+   "depthCm": 4.0,
+   "specularIOR": 1.3600000143051147,
+   "transmission": 0.49000000953674316,
+   "transmissionDepth": 1.38,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialSaloopCup",
+   "pigment": "MaterialSaloopCupBody.outColor",
+   "parameters": "MaterialSaloopCupRead.output"
+  }
+ },
+ {
+  "key": "SodaBottle",
+  "book": "Cellar",
+  "name": "Soda water, disturbed",
+  "uuid": "24cce538-eaaa-5cc9-9d81-774451f78a99",
+  "family": "Street refreshments",
+  "domain": "opticalThickness",
+  "composition": "Water + dissolved mineral salts + carbon dioxide inclusions",
+  "structure": "Clear column with isolated gas lenses",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "sparkle",
+  "placement": "Side of sealed bottle after handling",
+  "sources": [
+   "https://victorianlondon.org/publications/mayhew1-9b.htm",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "liquid": true,
+  "widthCm": 4.1,
+  "heightCm": 13.1,
+  "depthCm": 2.8,
+  "cm": [
+   4.1,
+   13.1,
+   2.8
+  ],
+  "opacity": 1.0,
+  "largeMm": 33.0,
+  "midMm": 1.21,
+  "fineMm": 0.11,
+  "loading": 0.21,
+  "stretch": 2.87,
+  "ior": 1.336,
+  "low": 0.032,
+  "high": 0.136,
+  "tones": [
+   "90a696",
+   "bed3c4",
+   "d9e7dc",
+   "f3f9f7"
+  ],
+  "settings": {
+   "contrast": 0.514,
+   "transmission": 0.981,
+   "referenceDepthCm": 8.0,
+   "scatter": 0.035
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "Water",
+   "dissolved mineral salts",
+   "carbon dioxide inclusions"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "a81c0f182b6c7dd7b4d24d7655927e7f81da55e9de5926aff4fd72d47bfde955",
+  "maya": {
+   "widthCm": 4.1,
+   "heightCm": 13.1,
+   "depthCm": 2.8,
+   "specularIOR": 1.3359999656677246,
+   "transmission": 0.9810000061988831,
+   "transmissionDepth": 8.0,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialSodaBottle",
+   "pigment": "MaterialSodaBottleBody.outColor",
+   "parameters": "MaterialSodaBottleRead.output"
+  }
+ },
+ {
+  "key": "Orgeat",
+  "book": "Cellar",
+  "name": "Almond syrup in water",
+  "uuid": "32215dae-0b7e-5f49-9d3e-fae1d883112a",
+  "family": "Street refreshments",
+  "domain": "opticalThickness",
+  "composition": "Water + almond emulsion + sugar",
+  "structure": "Creamy pale phase and suspended fat",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "cream",
+  "placement": "Milk-glass jug and serving glass",
+  "sources": [
+   "https://victorianlondon.org/publications/mayhew1-9b.htm",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "liquid": true,
+  "widthCm": 8.3,
+  "heightCm": 8.8,
+  "depthCm": 5.0,
+  "cm": [
+   8.3,
+   8.8,
+   5.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 38.0,
+  "midMm": 2.48,
+  "fineMm": 0.24,
+  "loading": 0.68,
+  "stretch": 1.44,
+  "ior": 1.367,
+  "low": 0.093,
+  "high": 0.247,
+  "tones": [
+   "7c6a45",
+   "c2b290",
+   "e5d2ac",
+   "f0e5cd"
+  ],
+  "settings": {
+   "contrast": 0.584,
+   "transmission": 0.28,
+   "referenceDepthCm": 0.82,
+   "scatter": 0.74
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "Water",
+   "almond emulsion",
+   "sugar"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "6d7d524496408cacf55d3a262e9eafb00118b0a4b05f189cc1bc829466e2fc68",
+  "maya": {
+   "widthCm": 8.3,
+   "heightCm": 8.8,
+   "depthCm": 5.0,
+   "specularIOR": 1.3669999837875366,
+   "transmission": 0.2800000011920929,
+   "transmissionDepth": 0.82,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialOrgeat",
+   "pigment": "MaterialOrgeatBody.outColor",
+   "parameters": "MaterialOrgeatRead.output"
+  }
+ },
+ {
+  "key": "DarkPorter",
+  "book": "Cellar",
+  "name": "Dark porter, collar",
+  "uuid": "7f976b1a-701b-55a5-b01d-051e7a11050b",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + roasted malt extract + gas",
+  "structure": "Dense collar and a dark clear centre",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "froth",
+  "placement": "Near upper edge, stone jug",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm",
+   "https://www.mdpi.com/2306-5710/5/2/38#fig_body_display_beverages-05-00038-f014",
+   "https://www.mdpi.com/2306-5710/3/3/38"
+  ],
+  "liquid": true,
+  "widthCm": 9.0,
+  "heightCm": 13.0,
+  "depthCm": 6.1,
+  "cm": [
+   9.0,
+   13.0,
+   6.1
+  ],
+  "opacity": 1.0,
+  "largeMm": 47.0,
+  "midMm": 3.71,
+  "fineMm": 0.28,
+  "loading": 0.88,
+  "stretch": 2.6,
+  "ior": 1.35,
+  "low": 0.064,
+  "high": 0.241,
+  "tones": [
+   "140906",
+   "3a1609",
+   "693219",
+   "ae733f"
+  ],
+  "settings": {
+   "contrast": 0.84,
+   "transmission": 0.46,
+   "referenceDepthCm": 0.87,
+   "scatter": 0.37,
+   "froth": {
+    "stock": "DarkPorter",
+    "headMm": 30.7,
+    "brokenEdgeMm": 1.82,
+    "glassCreepMm": 5.4,
+    "fineCellMm": 0.21,
+    "coarseCellMm": 1.37,
+    "clumpMm": 6.9,
+    "plumeSpacingMm": 26.4,
+    "crestCover": 0.97,
+    "entrainment": 0.12,
+    "crown": [
+     "d79854",
+     "ffdc99"
+    ]
+   }
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "roasted malt extract",
+   "gas"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law. Material sections, represented from the base upwards. Modern foam imagery informs the distinction between a changing liquid fraction, a wet rim and cellular voids. All lengths, extinction and colour targets are an artistic specification for this batch. No elapsed time, gas mass or carbonation rate is assigned.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "43711eac1bf2a4b79ad35c88c3e33f7015cc76aedcef04583892a1bce72a9f57",
+  "maya": {
+   "widthCm": 9.0,
+   "heightCm": 13.0,
+   "depthCm": 6.1,
+   "specularIOR": 1.350000023841858,
+   "transmission": 0.46000000834465027,
+   "transmissionDepth": 0.87,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialDarkPorter",
+   "pigment": "MaterialDarkPorterBody.outColor",
+   "parameters": "MaterialDarkPorterRead.output"
+  }
+ },
+ {
+  "key": "PaleAleBody",
+  "book": "Cellar",
+  "name": "Pale ale, clear draw",
+  "uuid": "c4572aa8-15f4-57ca-81fc-8fd44fc19617",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + malt sugars + hop extract + carbon dioxide",
+  "structure": "Bright ale with intermittent rising globules",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "sparkle",
+  "placement": "Conical beer glass below froth",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 7.4,
+  "heightCm": 15.0,
+  "depthCm": 5.4,
+  "cm": [
+   7.4,
+   15.0,
+   5.4
+  ],
+  "opacity": 1.0,
+  "largeMm": 48.0,
+  "midMm": 1.66,
+  "fineMm": 0.157,
+  "loading": 0.335,
+  "stretch": 3.42,
+  "ior": 1.345,
+  "low": 0.046,
+  "high": 0.172,
+  "tones": [
+   "622504",
+   "9f4c0c",
+   "c78821",
+   "e9b356"
+  ],
+  "settings": {
+   "contrast": 0.69,
+   "transmission": 0.898,
+   "referenceDepthCm": 4.2,
+   "scatter": 0.081
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "malt sugars",
+   "hop extract",
+   "carbon dioxide"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "895ab5e5d028548a97ed6fd6b3f9aefa3fdd16209d68ffa5e2cf0c8c13d65779",
+  "maya": {
+   "widthCm": 7.4,
+   "heightCm": 15.0,
+   "depthCm": 5.4,
+   "specularIOR": 1.3450000286102295,
+   "transmission": 0.8980000019073486,
+   "transmissionDepth": 4.2,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialPaleAleBody",
+   "pigment": "MaterialPaleAleBodyBody.outColor",
+   "parameters": "MaterialPaleAleBodyRead.output"
+  }
+ },
+ {
+  "key": "BrownAleHeel",
+  "book": "Cellar",
+  "name": "Brown ale, cask end",
+  "uuid": "21bfe78a-c647-5d91-a83d-d61207db2027",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + malt extract + cask fines",
+  "structure": "Dark scattered sediment and thin pocketed fringe",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "silt",
+  "placement": "Last pour, heel of cask",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 12.0,
+  "heightCm": 8.4,
+  "depthCm": 6.6,
+  "cm": [
+   12.0,
+   8.4,
+   6.6
+  ],
+  "opacity": 1.0,
+  "largeMm": 35.0,
+  "midMm": 2.72,
+  "fineMm": 0.19,
+  "loading": 0.347,
+  "stretch": 2.22,
+  "ior": 1.35,
+  "low": 0.072,
+  "high": 0.243,
+  "tones": [
+   "321304",
+   "5c2409",
+   "954914",
+   "c98426"
+  ],
+  "settings": {
+   "contrast": 0.714,
+   "transmission": 0.567,
+   "referenceDepthCm": 1.64,
+   "scatter": 0.32
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "malt extract",
+   "cask fines"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "d328c65e1ed6ab303d588828f182254035e056a005e436eaf9f18df35dcacd89",
+  "maya": {
+   "widthCm": 12.0,
+   "heightCm": 8.4,
+   "depthCm": 6.6,
+   "specularIOR": 1.350000023841858,
+   "transmission": 0.5669999718666077,
+   "transmissionDepth": 1.64,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialBrownAleHeel",
+   "pigment": "MaterialBrownAleHeelBody.outColor",
+   "parameters": "MaterialBrownAleHeelRead.output"
+  }
+ },
+ {
+  "key": "BlackStoutTop",
+  "book": "Cellar",
+  "name": "Stout, thick head",
+  "uuid": "4d6fe7c4-96a1-5812-b0bd-876e016507b3",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + dark malt extract + fine foam",
+  "structure": "Multiple sizes of gas cells in a creamy band",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "foam",
+  "placement": "Band between dark liquid and tankard lip",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm",
+   "https://www.mdpi.com/2306-5710/5/2/38#fig_body_display_beverages-05-00038-f014",
+   "https://www.mdpi.com/2306-5710/3/3/38"
+  ],
+  "liquid": true,
+  "widthCm": 8.0,
+  "heightCm": 5.4,
+  "depthCm": 4.6,
+  "cm": [
+   8.0,
+   5.4,
+   4.6
+  ],
+  "opacity": 1.0,
+  "largeMm": 23.0,
+  "midMm": 1.94,
+  "fineMm": 0.137,
+  "loading": 0.87,
+  "stretch": 1.67,
+  "ior": 1.346,
+  "low": 0.12,
+  "high": 0.381,
+  "tones": [
+   "542d19",
+   "9b7250",
+   "c9b891",
+   "ecd9b5"
+  ],
+  "settings": {
+   "contrast": 0.847,
+   "transmission": 0.135,
+   "referenceDepthCm": 0.427,
+   "scatter": 0.844,
+   "froth": {
+    "stock": "BlackStoutTop",
+    "headMm": 25.4,
+    "brokenEdgeMm": 3.4,
+    "glassCreepMm": 2.45,
+    "fineCellMm": 0.13,
+    "coarseCellMm": 0.85,
+    "clumpMm": 4.72,
+    "plumeSpacingMm": 6.26,
+    "crestCover": 0.92,
+    "entrainment": 0.36,
+    "crown": [
+     "eed5b0",
+     "fff2dc"
+    ]
+   }
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "dark malt extract",
+   "fine foam"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law. Material sections, represented from the base upwards. Modern foam imagery informs the distinction between a changing liquid fraction, a wet rim and cellular voids. All lengths, extinction and colour targets are an artistic specification for this batch. No elapsed time, gas mass or carbonation rate is assigned.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "ea0d21b947f940fa5b4b41fdfa2749fb3910328dfe90026e6a46b0b85369aebe",
+  "maya": {
+   "widthCm": 8.0,
+   "heightCm": 5.4,
+   "depthCm": 4.6,
+   "specularIOR": 1.3459999561309814,
+   "transmission": 0.13500000536441803,
+   "transmissionDepth": 0.427,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialBlackStoutTop",
+   "pigment": "MaterialBlackStoutTopBody.outColor",
+   "parameters": "MaterialBlackStoutTopRead.output"
+  }
+ },
+ {
+  "key": "Perry",
+  "book": "Cellar",
+  "name": "Pear perry",
+  "uuid": "8bd0694e-acf4-5240-8876-c144b77a1031",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + pear solids",
+  "structure": "Clouded straw body with settling solids",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "fines",
+  "placement": "Pale field in green bottle",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 6.8,
+  "heightCm": 9.4,
+  "depthCm": 4.1,
+  "cm": [
+   6.8,
+   9.4,
+   4.1
+  ],
+  "opacity": 1.0,
+  "largeMm": 24.0,
+  "midMm": 1.7,
+  "fineMm": 0.14,
+  "loading": 0.371,
+  "stretch": 2.78,
+  "ior": 1.347,
+  "low": 0.037,
+  "high": 0.147,
+  "tones": [
+   "947235",
+   "b89b53",
+   "dbbf86",
+   "f1e3b6"
+  ],
+  "settings": {
+   "contrast": 0.674,
+   "transmission": 0.801,
+   "referenceDepthCm": 3.73,
+   "scatter": 0.19
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "pear solids"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "759763991dc96c6ac1baef4266bdf8d84fa3da7607bd41f7d578ea2aa015154e",
+  "maya": {
+   "widthCm": 6.8,
+   "heightCm": 9.4,
+   "depthCm": 4.1,
+   "specularIOR": 1.347000002861023,
+   "transmission": 0.8009999990463257,
+   "transmissionDepth": 3.73,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialPerry",
+   "pigment": "MaterialPerryBody.outColor",
+   "parameters": "MaterialPerryRead.output"
+  }
+ },
+ {
+  "key": "CiderTurbid",
+  "book": "Cellar",
+  "name": "Pressed apple must",
+  "uuid": "f84ee134-bcda-58d5-896a-7ca336c07ffd",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + apple juice + fibrous pulp + pectin",
+  "structure": "Dense fragments inside cloudy ochre bands",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "pips",
+  "placement": "Inside press catch and jug",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 12.5,
+  "heightCm": 10.0,
+  "depthCm": 7.6,
+  "cm": [
+   12.5,
+   10.0,
+   7.6
+  ],
+  "opacity": 1.0,
+  "largeMm": 53.0,
+  "midMm": 4.2,
+  "fineMm": 0.264,
+  "loading": 0.553,
+  "stretch": 3.62,
+  "ior": 1.358,
+  "low": 0.057,
+  "high": 0.25,
+  "tones": [
+   "684513",
+   "98702c",
+   "c59947",
+   "debf73"
+  ],
+  "settings": {
+   "contrast": 0.803,
+   "transmission": 0.67,
+   "referenceDepthCm": 2.2,
+   "scatter": 0.373
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "Water",
+   "apple juice",
+   "fibrous pulp",
+   "pectin"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "535a08e9991cb608408518d33e4e0308f7eebc67082cdf9beb6cf6cdf6160c9e",
+  "maya": {
+   "widthCm": 12.5,
+   "heightCm": 10.0,
+   "depthCm": 7.6,
+   "specularIOR": 1.3580000400543213,
+   "transmission": 0.6700000166893005,
+   "transmissionDepth": 2.2,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialCiderTurbid",
+   "pigment": "MaterialCiderTurbidBody.outColor",
+   "parameters": "MaterialCiderTurbidRead.output"
+  }
+ },
+ {
+  "key": "TawnyPort",
+  "book": "Cellar",
+  "name": "Tawny fortified wine",
+  "uuid": "cd5b0412-9eb9-5cbb-8d16-5e4e33c1cd72",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + aged grape extract",
+  "structure": "Clear brown edge around darker wine body",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "extract",
+  "placement": "Decanter and small glass",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 5.9,
+  "heightCm": 7.2,
+  "depthCm": 3.9,
+  "cm": [
+   5.9,
+   7.2,
+   3.9
+  ],
+  "opacity": 1.0,
+  "largeMm": 24.0,
+  "midMm": 1.15,
+  "fineMm": 0.16,
+  "loading": 0.156,
+  "stretch": 3.87,
+  "ior": 1.355,
+  "low": 0.034,
+  "high": 0.128,
+  "tones": [
+   "2f1109",
+   "5d1c0c",
+   "883115",
+   "b65d32"
+  ],
+  "settings": {
+   "contrast": 0.718,
+   "transmission": 0.9,
+   "referenceDepthCm": 2.09,
+   "scatter": 0.038
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "aged grape extract"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "eff364eaee2dac4c90731d5faccfc1d5bc4ba19aac779626829143695ea32375",
+  "maya": {
+   "widthCm": 5.9,
+   "heightCm": 7.2,
+   "depthCm": 3.9,
+   "specularIOR": 1.3550000190734863,
+   "transmission": 0.8999999761581421,
+   "transmissionDepth": 2.09,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialTawnyPort",
+   "pigment": "MaterialTawnyPortBody.outColor",
+   "parameters": "MaterialTawnyPortRead.output"
+  }
+ },
+ {
+  "key": "SherryDry",
+  "book": "Cellar",
+  "name": "Dry pale sherry",
+  "uuid": "e25f599b-3b52-5fc0-bdc5-f2d18e0ee9e4",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + grape extract",
+  "structure": "Clear amber with a faint deeper band",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "clear",
+  "placement": "Fine stemmed dining glass",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 5.0,
+  "heightCm": 6.4,
+  "depthCm": 3.25,
+  "cm": [
+   5.0,
+   6.4,
+   3.25
+  ],
+  "opacity": 1.0,
+  "largeMm": 19.0,
+  "midMm": 1.77,
+  "fineMm": 0.118,
+  "loading": 0.085,
+  "stretch": 2.26,
+  "ior": 1.35,
+  "low": 0.032,
+  "high": 0.102,
+  "tones": [
+   "91632b",
+   "b59456",
+   "d8b979",
+   "ebd5a3"
+  ],
+  "settings": {
+   "contrast": 0.519,
+   "transmission": 0.943,
+   "referenceDepthCm": 5.64,
+   "scatter": 0.03
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "grape extract"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "d4c3c1765a22afb59365789ec93ac4e800c580a8b391ca71726cf0b0c7398604",
+  "maya": {
+   "widthCm": 5.0,
+   "heightCm": 6.4,
+   "depthCm": 3.25,
+   "specularIOR": 1.350000023841858,
+   "transmission": 0.9430000185966492,
+   "transmissionDepth": 5.64,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialSherryDry",
+   "pigment": "MaterialSherryDryBody.outColor",
+   "parameters": "MaterialSherryDryRead.output"
+  }
+ },
+ {
+  "key": "BlackberryWine",
+  "book": "Cellar",
+  "name": "Bramble wine",
+  "uuid": "60440c22-4a99-5cca-8c14-6830801a6e2d",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + bramble pigment + pectin",
+  "structure": "Suspended dark red flocs",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "suspension",
+  "placement": "Domestic cellar bottle",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 7.0,
+  "heightCm": 8.0,
+  "depthCm": 4.9,
+  "cm": [
+   7.0,
+   8.0,
+   4.9
+  ],
+  "opacity": 1.0,
+  "largeMm": 25.0,
+  "midMm": 1.47,
+  "fineMm": 0.109,
+  "loading": 0.264,
+  "stretch": 2.94,
+  "ior": 1.357,
+  "low": 0.049,
+  "high": 0.17,
+  "tones": [
+   "160713",
+   "390925",
+   "621633",
+   "862e50"
+  ],
+  "settings": {
+   "contrast": 0.784,
+   "transmission": 0.74,
+   "referenceDepthCm": 1.55,
+   "scatter": 0.143
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "bramble pigment",
+   "pectin"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "911cba651d770307c77814ff47bcbd3926af823b1a4e60c2b2a7aa312087509d",
+  "maya": {
+   "widthCm": 7.0,
+   "heightCm": 8.0,
+   "depthCm": 4.9,
+   "specularIOR": 1.3569999933242798,
+   "transmission": 0.7400000095367432,
+   "transmissionDepth": 1.55,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialBlackberryWine",
+   "pigment": "MaterialBlackberryWineBody.outColor",
+   "parameters": "MaterialBlackberryWineRead.output"
+  }
+ },
+ {
+  "key": "CurrantCordial",
+  "book": "Cellar",
+  "name": "Blackcurrant cordial",
+  "uuid": "934a3a24-5087-5792-8d39-19144f9b721b",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + dark fruit syrup + crushed fruit solids",
+  "structure": "Viscous purple laminae with light edges",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "cords",
+  "placement": "Small fluted bottle and syrup drape",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 4.3,
+  "heightCm": 8.1,
+  "depthCm": 2.6,
+  "cm": [
+   4.3,
+   8.1,
+   2.6
+  ],
+  "opacity": 1.0,
+  "largeMm": 17.0,
+  "midMm": 2.28,
+  "fineMm": 0.096,
+  "loading": 0.125,
+  "stretch": 5.88,
+  "ior": 1.398,
+  "low": 0.064,
+  "high": 0.217,
+  "tones": [
+   "10060b",
+   "2b0717",
+   "5b0c2b",
+   "891e3d"
+  ],
+  "settings": {
+   "contrast": 0.844,
+   "transmission": 0.64,
+   "referenceDepthCm": 1.04,
+   "scatter": 0.165
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "Water",
+   "dark fruit syrup",
+   "crushed fruit solids"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "11379fda4aed2dd38f5199dcb7ce6bfaf7705d5d55ceed9a81fddaef0f17b28b",
+  "maya": {
+   "widthCm": 4.3,
+   "heightCm": 8.1,
+   "depthCm": 2.6,
+   "specularIOR": 1.3980000019073486,
+   "transmission": 0.6399999856948853,
+   "transmissionDepth": 1.04,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialCurrantCordial",
+   "pigment": "MaterialCurrantCordialBody.outColor",
+   "parameters": "MaterialCurrantCordialRead.output"
+  }
+ },
+ {
+  "key": "BrandyGold",
+  "book": "Cellar",
+  "name": "Mature brandy",
+  "uuid": "bf5cebf6-2c1e-5b23-ba0b-5c3fd69759ed",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + cask extract",
+  "structure": "Gentle optical depth gradient through clear bronze",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "clear",
+  "placement": "Bulb of decanter",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 9.7,
+  "heightCm": 11.2,
+  "depthCm": 6.44,
+  "cm": [
+   9.7,
+   11.2,
+   6.44
+  ],
+  "opacity": 1.0,
+  "largeMm": 39.0,
+  "midMm": 2.11,
+  "fineMm": 0.152,
+  "loading": 0.09,
+  "stretch": 2.2,
+  "ior": 1.358,
+  "low": 0.032,
+  "high": 0.123,
+  "tones": [
+   "69320a",
+   "a35511",
+   "cf822a",
+   "e6b154"
+  ],
+  "settings": {
+   "contrast": 0.647,
+   "transmission": 0.94,
+   "referenceDepthCm": 4.77,
+   "scatter": 0.022
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "cask extract"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "826122b6779f6d700b40f99c79dd3022e65ce37a655dfcc2f6c69c01a26d1c8d",
+  "maya": {
+   "widthCm": 9.7,
+   "heightCm": 11.2,
+   "depthCm": 6.44,
+   "specularIOR": 1.3580000400543213,
+   "transmission": 0.9399999976158142,
+   "transmissionDepth": 4.77,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialBrandyGold",
+   "pigment": "MaterialBrandyGoldBody.outColor",
+   "parameters": "MaterialBrandyGoldRead.output"
+  }
+ },
+ {
+  "key": "JuniperSpirit",
+  "book": "Cellar",
+  "name": "Clear gin",
+  "uuid": "2488256b-1313-5734-b98d-23985f4b1454",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + juniper extract",
+  "structure": "Nearly colourless section under glass",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "clear",
+  "placement": "Tavern bottle, glass colour separate",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 7.0,
+  "heightCm": 15.0,
+  "depthCm": 4.67,
+  "cm": [
+   7.0,
+   15.0,
+   4.67
+  ],
+  "opacity": 1.0,
+  "largeMm": 29.0,
+  "midMm": 1.39,
+  "fineMm": 0.111,
+  "loading": 0.08,
+  "stretch": 2.63,
+  "ior": 1.357,
+  "low": 0.018,
+  "high": 0.098,
+  "tones": [
+   "b4beb7",
+   "cbd2c8",
+   "e5e9dc",
+   "f5f4ed"
+  ],
+  "settings": {
+   "contrast": 0.423,
+   "transmission": 0.997,
+   "referenceDepthCm": 12.08,
+   "scatter": 0.01
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "juniper extract"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "0d7c4a533f4668292ebbf6fab91cc3c08d82e3603bd60c5c26b09e38e3be4a54",
+  "maya": {
+   "widthCm": 7.0,
+   "heightCm": 15.0,
+   "depthCm": 4.67,
+   "specularIOR": 1.3569999933242798,
+   "transmission": 0.996999979019165,
+   "transmissionDepth": 12.08,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialJuniperSpirit",
+   "pigment": "MaterialJuniperSpiritBody.outColor",
+   "parameters": "MaterialJuniperSpiritRead.output"
+  }
+ },
+ {
+  "key": "SloeSpirit",
+  "book": "Cellar",
+  "name": "Sloe gin",
+  "uuid": "62c5e41b-1379-5ceb-99c2-8921ee6848e9",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + sloe pigment + sugar",
+  "structure": "Clear ruby liquid with deep lees at foot",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "grounds",
+  "placement": "Lower bottle, sloe skins distinct",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 6.5,
+  "heightCm": 13.3,
+  "depthCm": 4.18,
+  "cm": [
+   6.5,
+   13.3,
+   4.18
+  ],
+  "opacity": 1.0,
+  "largeMm": 31.0,
+  "midMm": 1.05,
+  "fineMm": 0.14,
+  "loading": 0.234,
+  "stretch": 2.84,
+  "ior": 1.387,
+  "low": 0.041,
+  "high": 0.154,
+  "tones": [
+   "230612",
+   "530b21",
+   "79162e",
+   "a0343a"
+  ],
+  "settings": {
+   "contrast": 0.767,
+   "transmission": 0.781,
+   "referenceDepthCm": 2.28,
+   "scatter": 0.061
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "sloe pigment",
+   "sugar"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "6f50f17aa109e4f98ccf7473335920ece4f2c09d1981623307318908e07cfb88",
+  "maya": {
+   "widthCm": 6.5,
+   "heightCm": 13.3,
+   "depthCm": 4.18,
+   "specularIOR": 1.3869999647140503,
+   "transmission": 0.781000018119812,
+   "transmissionDepth": 2.28,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialSloeSpirit",
+   "pigment": "MaterialSloeSpiritBody.outColor",
+   "parameters": "MaterialSloeSpiritRead.output"
+  }
+ },
+ {
+  "key": "CloudedWhisky",
+  "book": "Cellar",
+  "name": "Whisky, diluted",
+  "uuid": "dc22c5f5-3f4f-5242-bd6e-91dca9c80b9a",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + cask oils",
+  "structure": "Pale amber oil curls in a clearer body",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "marble",
+  "placement": "Shallow drinking glass",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 6.33,
+  "heightCm": 6.0,
+  "depthCm": 4.0,
+  "cm": [
+   6.33,
+   6.0,
+   4.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 24.0,
+  "midMm": 1.17,
+  "fineMm": 0.087,
+  "loading": 0.383,
+  "stretch": 3.65,
+  "ior": 1.351,
+  "low": 0.052,
+  "high": 0.172,
+  "tones": [
+   "70421f",
+   "9a6226",
+   "c38d49",
+   "e8c37e"
+  ],
+  "settings": {
+   "contrast": 0.712,
+   "transmission": 0.83,
+   "referenceDepthCm": 4.36,
+   "scatter": 0.162
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "cask oils"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "5ab200e59d86293d491d994319fc3f02542c64ba8712b0fb738fdcb0fa69a31f",
+  "maya": {
+   "widthCm": 6.33,
+   "heightCm": 6.0,
+   "depthCm": 4.0,
+   "specularIOR": 1.3509999513626099,
+   "transmission": 0.8299999833106995,
+   "transmissionDepth": 4.36,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialCloudedWhisky",
+   "pigment": "MaterialCloudedWhiskyBody.outColor",
+   "parameters": "MaterialCloudedWhiskyRead.output"
+  }
+ },
+ {
+  "key": "MeadClear",
+  "book": "Cellar",
+  "name": "Honey mead",
+  "uuid": "279b3b78-86db-5f20-bfe0-22b2d8924118",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + ethanol + honey sugars + honey fines",
+  "structure": "Pale translucent clumps across warm gold",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "colloid",
+  "placement": "Kitchen cellar flask",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 8.3,
+  "heightCm": 11.3,
+  "depthCm": 5.2,
+  "cm": [
+   8.3,
+   11.3,
+   5.2
+  ],
+  "opacity": 1.0,
+  "largeMm": 38.0,
+  "midMm": 1.67,
+  "fineMm": 0.14,
+  "loading": 0.187,
+  "stretch": 1.67,
+  "ior": 1.368,
+  "low": 0.046,
+  "high": 0.192,
+  "tones": [
+   "966721",
+   "b18b3a",
+   "d6ab56",
+   "e7cd87"
+  ],
+  "settings": {
+   "contrast": 0.633,
+   "transmission": 0.78,
+   "referenceDepthCm": 3.77,
+   "scatter": 0.14
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537",
+   "86bdad40-f890-4def-9265-ab58f726decb"
+  ],
+  "partNames": [
+   "Water",
+   "ethanol",
+   "honey sugars",
+   "honey fines"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "5823a4d10f3c8c3f9ed39f0ae494906d4cac957f7f80ae903c443b8ac528ea9a",
+  "maya": {
+   "widthCm": 8.3,
+   "heightCm": 11.3,
+   "depthCm": 5.2,
+   "specularIOR": 1.3680000305175781,
+   "transmission": 0.7799999713897705,
+   "transmissionDepth": 3.77,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialMeadClear",
+   "pigment": "MaterialMeadClearBody.outColor",
+   "parameters": "MaterialMeadClearRead.output"
+  }
+ },
+ {
+  "key": "PearBarleyWater",
+  "book": "Cellar",
+  "name": "Pearl barley water",
+  "uuid": "09499244-6917-5ea5-8939-8a12725668ee",
+  "family": "Cellar and barrel stock",
+  "domain": "opticalThickness",
+  "composition": "Water + barley starch + lemon extract",
+  "structure": "Pearly floc and suspended starch thickening below",
+  "finish": "Vessel section, excluding air boundary",
+  "process": "curd",
+  "placement": "Bedside carafe",
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://victorianlondon.org/publications/mayhew1-9b.htm"
+  ],
+  "liquid": true,
+  "widthCm": 9.5,
+  "heightCm": 10.3,
+  "depthCm": 6.8,
+  "cm": [
+   9.5,
+   10.3,
+   6.8
+  ],
+  "opacity": 1.0,
+  "largeMm": 34.0,
+  "midMm": 1.71,
+  "fineMm": 0.142,
+  "loading": 0.36,
+  "stretch": 1.98,
+  "ior": 1.341,
+  "low": 0.068,
+  "high": 0.221,
+  "tones": [
+   "9b8852",
+   "b2ab72",
+   "d5cc99",
+   "eae2bf"
+  ],
+  "settings": {
+   "contrast": 0.642,
+   "transmission": 0.623,
+   "referenceDepthCm": 2.92,
+   "scatter": 0.521
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "Water",
+   "barley starch",
+   "lemon extract"
+  ],
+  "phase": "liquid",
+  "evidence": "Period analogue by use. Dye and scatter targets are authored. Carrier identity alone supplies no mixture law.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw"
+  ],
+  "digest": "40bf531b349857d003ba16a96718c681481e77c6d5eda3e450e31d87ff0e89d8",
+  "maya": {
+   "widthCm": 9.5,
+   "heightCm": 10.3,
+   "depthCm": 6.8,
+   "specularIOR": 1.340999960899353,
+   "transmission": 0.6230000257492065,
+   "transmissionDepth": 2.92,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialPearBarleyWater",
+   "pigment": "MaterialPearBarleyWaterBody.outColor",
+   "parameters": "MaterialPearBarleyWaterRead.output"
+  }
+ }
+]

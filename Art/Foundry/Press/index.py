@@ -21,6 +21,8 @@ BOOKS = {
     'Mercery': 'Bindery Haberdashery Market Workshop Tannery',
     'Trades': 'Foundry Glass Painter Compounds Jeweller',
     'Condensates': 'Liquors Accretion Residues',
+    'Provisions': 'Greens Orchard',
+    'Liquids': 'Cellar',
 }
 # Explicit standardSurface controls. A missing scalar stays absent.
 KNOBS = {
@@ -34,6 +36,13 @@ KNOBS = {
     'thin_walled': 'thinWalled', 'thicknessCm': 'thicknessCm',
     'endsCm': 'endsCm', 'picksCm': 'picksCm', 'napMm': 'napMm',
     'warpTex': 'warpTex', 'weftTex': 'weftTex',
+}
+# Maya ASCII uses two different short attributes for the same long
+# compound name. The exact owner of the registered colour plug selects it.
+PIGMENT_OUTPUTS = {
+    'ramp': ('outColor', 'oc'),
+    'multiplyDivide': ('output', 'o'),
+    'blendColors': ('output', 'op'),
 }
 MAP = Struct('<4s5I')
 ENTRY = Struct('<16s5fI')
@@ -66,7 +75,7 @@ def graph(text):
     nodes = {}
     for i, m in enumerate(found):
         stop = found[i+1].start() if i+1 < len(found) else len(text)
-        if m[1] in ('aiStandardSurface', 'bump2d', 'shadingEngine', 'mesh'):
+        if m[1] in ('aiStandardSurface', 'bump2d', 'shadingEngine', 'mesh') or m[1] in PIGMENT_OUTPUTS:
             require(m[2] not in nodes, 'duplicate ' + m[2])
             nodes[m[2]] = (m[1], text[m.end():stop].split('\nconnectAttr ', 1)[0])
     plugs = {}
@@ -75,7 +84,8 @@ def graph(text):
             require(dst not in plugs, 'ambiguous mesh assignment ' + dst)
             plugs[dst] = src
         if dst.endswith(('.ss', '.bv', '.n', '.base_color', '.specular_roughness',
-                         '.i1x', '.i1y', '.i1z', '.coat_roughness')):
+                         '.i1x', '.i1y', '.i1z', '.coat_roughness', '.transmission_color',
+                         '.transmission_scatter', '.v')):
             require(dst not in plugs, 'ambiguous ' + dst)
             plugs[dst] = src
     return nodes, plugs
@@ -115,7 +125,10 @@ def link(r, nodes, plugs):
     knobs = {dst: args[src] for src, dst in KNOBS.items() if src in args}
     root = reading.split('.')[0]
     a, b = color.split('.')
-    pigment = a + '.' + {'outColor': 'oc', 'output': 'o'}[b]
+    require(a in nodes and nodes[a][0] in PIGMENT_OUTPUTS, 'pigment node ' + n)
+    declared, short = PIGMENT_OUTPUTS[nodes[a][0]]
+    require(b == declared, 'pigment attribute ' + n)
+    pigment = a + '.' + short
     require(plugs.get(n+'.base_color') == pigment, 'pigment ' + n)
     require(plugs.get(n+'.specular_roughness') == plugs[root+'.i1y'], 'roughness ' + n)
     signal = plugs[root+'.i1x']
@@ -126,6 +139,10 @@ def link(r, nodes, plugs):
         span = authored(nodes[bump][1])['bd']
     elif field == 'opticalThickness':
         require(n+'.n' not in plugs and args['transmission'] > 0, 'liquid ' + n)
+        require(plugs.get(n+'.transmission_color')==pigment, 'transmitted pigment '+n)
+        scatter=plugs[n+'.transmission_scatter'].split('.')
+        require(len(scatter)==2 and scatter[1]=='oc' and nodes[scatter[0]][0]=='ramp' and
+                plugs.get(scatter[0]+'.v')==signal, 'unregistered scatter section '+n)
         span = args['depthCm']
     else:
         raise ValueError(field)
@@ -174,6 +191,32 @@ def register(data, rows, course):
     return side
 
 
+def validate_readings(path, rows, receipt, scene):
+    """Match signed Maya graphs with the original unlit reopen samples."""
+    from importlib.util import module_from_spec, spec_from_file_location
+    liquid = path.parent.name == 'Liquids'
+    parser = 'Bottles' if liquid else 'Stall'
+    spec = spec_from_file_location(parser, path.parent/(parser+'.py'))
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    expected = module.book(path.with_suffix('.charge')) if liquid else module.stock(path.with_suffix('.stock'))
+    require([{k:v for k,v in row.items() if k!='maya'} for row in rows]==expected,
+            'Changed material registration '+path.stem)
+    require(receipt['scene']==scene and receipt['book']==path.stem and receipt['negativeChecks']==3 and
+            receipt['side']>=128 and str(receipt['versions']['maya'])=='2027' and
+            len(receipt['outputs'])==len(rows), 'Missing reopen evidence '+path.stem)
+    for row, signal in zip(rows,receipt['outputs']):
+        require(signal['uuid']==row['uuid'] and signal['key']==row['key'] and
+                re.fullmatch('[0-9a-f]{64}',signal['digest']), 'Unregistered sample '+row['key'])
+        require(row['liquid']==liquid and row['domain']==('opticalThickness' if liquid else 'surfaceHeight'),
+                'Misidentified profile '+row['key'])
+        limits=signal['quantiles']
+        require(len(limits)==5 and all(len(q)==3 and all(math.isfinite(v) for v in q) for q in limits) and
+                all(list(col)==sorted(col) and col[0]<col[-1] for col in zip(*limits)), 'Flat chart '+row['key'])
+    unique((r['digest'],r) for r in receipt['outputs'])
+
+
+
 def read(root):
     stock = []
     sealed = {}
@@ -186,11 +229,18 @@ def read(root):
             src = root/'OrraMetal/Resources/Fabric.json' if course else path.with_suffix('.json')
             raw = document(src)
             rows = raw['resources'] if course else raw
-            preview = path.with_suffix('.orra').read_bytes()
-            side = register(preview, rows, course)
             required = {n for n,(kind,b) in nodes.items() if kind=='aiStandardSurface'}
-            sealed[book] = dict(folder=room,scene=sha(scene),metadata=sha(src.read_bytes()),
-                                thumbnail=sha(preview), previewSide=side, count=len(rows))
+            entry = dict(folder=room,scene=sha(scene),metadata=sha(src.read_bytes()),count=len(rows))
+            if room in ('Provisions','Liquids'):
+                proof = path.with_suffix('.check.json')
+                receipt = document(proof)
+                validate_readings(path, rows, receipt, entry['scene'])
+                entry.update(approval=sha(proof.read_bytes()),sampleSide=receipt['side'])
+            else:
+                preview = path.with_suffix('.orra').read_bytes()
+                side = register(preview, rows, course)
+                entry.update(thumbnail=sha(preview),previewSide=side)
+            sealed[book] = entry
             for i, row in enumerate(rows):
                 key = row['id'] if course else row['key']
                 view = link(row,nodes,plugs)
@@ -204,6 +254,10 @@ def read(root):
                 else:
                     card.update({k:row[k] for k in ('opacity','roughness','name','composition',
                                  'structure','finish','warp','weft','draft','method','source') if k in row})
+                if room in ('Provisions','Liquids'):
+                    card.update({k:row[k] for k in ('sources','family','process','placement',
+                                 'evidence','carrierComponentUuids','partNames','phase','hydraulics','calibration',
+                                 'orientation','forbidden','units') if k in row})
                 stock.append(card)
             require(not required, 'not assigned '+str(required))
     by_id = unique((row['uuid'],row) for row in stock)

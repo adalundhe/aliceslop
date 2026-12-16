@@ -1,0 +1,43 @@
+# Maya material library
+
+A greengrocer's cabbage, the dusty bloom on a damson and a glass of porter need different coordinates. Use the field's physical extent when placing the material. A cabbage leaf has a butt and a tip. A beer head has a local waterline. A volume uses all three dimensions and an extinction coefficient.
+
+## Choosing an input
+
+| What the object needs | Editable source | Interpretation |
+|---|---|---|
+| Leaf, stalk, root or skin | `Provisions/Greens.stock` and `Greens.ma` | Follow the growth axis. Relief is a solid height. Retain a separate cut face where the object exposes one. |
+| Fruit skin and cut surfaces | `Provisions/Orchard.stock` and `Orchard.ma` | Preserve the distinction between skin and interior. The object supplies the shape and where the cut occurred. |
+| Liquid seen through a vessel | `Liquids/Cellar.charge` and `Cellar.ma` | The section stores optical thickness. Its coordinates run from the base up. The vessel, content mass, level and free boundary belong to simulation. |
+| A frothy head | `Liquids/Cellar.heads.json` | The glass can hold a wet climbing edge, torn patches, bubbles of several scales and a liquid fraction below. Each entry applies to its named recipe only. |
+| Mist, smoke, droplets or airborne dust | `Air/Suspensions.plume` and `Suspensions.ma` | Sample the volume inside its three-dimensional bounds. Keep the host gas separate from particulate mass. The density chart gives a shape at unit loading. |
+
+The two foam studies linked in the recipe describe modern samples. Their imagery informed the variation in cell structure. The recipe lengths, colours and contrast are art direction. No historic carbonation, emission, absorption rate, temperature response or mass was inferred from those images. Each book carries its own evidence and placement limits. An unknown physical property stays unknown. A carrier UUID describes a component of a mixture and never licenses using its pure-liquid equation for the mixture.
+
+## Build and check
+
+From the project root under the normal shared job lock, use a new output directory for each revision.
+
+```sh
+python3 Tools/serial-unreal.py python3 -B Art/Foundry/Press/Collection.py --root "$PWD" Saved/OrraMetal/Collection
+python3 Tools/serial-unreal.py python3 -B Art/Foundry/Press/RegistrationTest.py --root "$PWD"
+```
+
+The compiler reads the reopened scenes, the recipe rows and the signed observations. It verifies graph connections, UUIDs, roughness and height or optical thickness, along with the separate density and volume-shader bindings. It writes the surface directory in `Collection.stk` and the complete surfaces and volumes in `Collection.json`. This directory records the authoring sources. It does not allocate a texture for every entry.
+
+Recheck a surface book in Maya 2027 with MtoA. Use the same command for Greens, Orchard and Cellar, changing the book and destination.
+
+```sh
+python3 Tools/serial-unreal.py /Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy -B Art/Foundry/Press/Gather.py Art/Foundry Saved/OrraMetal/CheckCellar Cellar confirm 128
+```
+
+The 128-square check reads the actual output plugs to identify the source. It is independent of the resolution of the production plate. Use the full source graph for 2K or larger prints. Read the signed volumes in a clean folder using `fine` and compare the full record, including the density digest of every field. The `check` operation compares an earlier `make` in the same folder.
+
+```sh
+mkdir -p Saved/OrraMetal/CheckSuspensions
+cp Art/Foundry/Air/Suspensions.ma Saved/OrraMetal/CheckSuspensions/
+python3 Tools/serial-unreal.py /Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy -B Art/Foundry/Air/Volume.py Saved/OrraMetal/CheckSuspensions Suspensions fine 28
+cmp Art/Foundry/Air/Suspensions.json Saved/OrraMetal/CheckSuspensions/fine28/Samples.json
+```
+
+Treat a plate as issued only after its source and both registrations match. Retain the physical UUID, dimensions and section type during cooking. For a cutout or an open weave, integrate covered area separately from visible colour and relief. A void has no material colour, roughness or surface slope.

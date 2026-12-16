@@ -149,8 +149,8 @@ class Graph:
         else:raise ValueError(f)
         return (self.mix('Field',(mineral,.82),(small,.18)),
                 self.mix('Profile',(section,.84),(small,.16)),coat)
-def material(i,r):
-    g=Graph(r);n=g.n
+def material(i,r,graph_type=Graph):
+    g=graph_type(r);n=g.n
     fig,section,sheen=g.detail()
     solid=not r['liquid']
     palette=list(map(linear,r['tones']))
