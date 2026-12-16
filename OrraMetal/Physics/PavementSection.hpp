@@ -28,17 +28,22 @@ struct Facet {
 	// Its area grows quadratically and the volume cubically. For the
 	// upper interval subtract the dry corner from the signed prism.
 	Filled at( double h, bool upper = true ) const {
-		if ( h < lowM || ( !upper && h == lowM ) )
-			return {};
+		// The first ordinate is exactly zero even for a negative,
+		// perfectly horizontal bed. Subtract each datum before taking
+		// the mean. Rounding the mean first can invent a finite volume
+		// at the very first knot and leave a smaller film unbracketed.
+		if ( h <= lowM )
+			return { 0., upper && h == highM ? 1. : 0. };
 		if ( h >= highM )
-			return { std::max( 0., h - meanM() ), 1 };
+			return { ( ( h - lowM ) + ( h - middleM ) + ( h - highM ) ) / 3., 1. };
 		const double range = highM - lowM;
 		if ( h < middleM ) {
 			const double d = h - lowM, f = d * d / ( range * ( middleM - lowM ) );
 			return { d * f / 3., f };
 		}
-		const double d = highM - h, f = d * d / ( range * ( highM - middleM ) );
-		return { std::max( 0., h - meanM() + d * f / 3. ), 1. - f };
+		const double d = highM - h;
+		const double f = ( h - lowM ) / range + d / range * ( ( h - middleM ) / ( highM - middleM ) );
+		return { std::max( 0., ( ( h - lowM ) + ( h - middleM ) - d * f ) / 3. ), std::min( 1., f ) };
 	}
 };
 struct Profile {
@@ -73,12 +78,16 @@ struct Profile {
 	}
 	Surface surface( const Store& store, double depth ) const {
 		const auto a = store[*this];
+		if ( a.empty() || a.front().v != 0 || !std::isfinite( depth ) )
+			throw std::domain_error( "Unbracketed hydraulic storage" );
 		if ( !( depth > 0 ) )
 			return { a.front().z, 0 };
 		if ( depth >= a.back().v )
 			return { a.back().z + ( depth - a.back().v ), 1. };
 		const auto b =
 			std::upper_bound( a.begin(), a.end(), depth, []( double v, const Knot& k ) { return v < k.v; } );
+		if ( b == a.begin() || b == a.end() )
+			throw std::domain_error( "No interval for paving volume" );
 		const auto& l = b[-1];
 		const double dz = double( b->z ) - l.z;
 		double lo = 0, hi = 1;

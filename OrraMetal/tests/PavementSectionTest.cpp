@@ -157,8 +157,35 @@ void convergence() {
 	fflush( stdout );
 	need( worstV < 5.e-9 && worstH < 1.e-7 && worstA < 1.e-4, "Pavement profile reconstruction" );
 }
+void horizontal() {
+	std::vector<double> z;
+	Profile::Store bag;
+	unsigned checks = 0;
+	for ( int i = -2048; i <= 2048; i++ ) {
+		double y = -2. + .00002 * i;
+		Cut strip;
+		strip.insert( { 0, 0, y }, { 1, 0, y }, { 0, 1, y } );
+		strip.insert( { 1, 0, y }, { 1, 1, y + .03 }, { 0, 1, y } );
+		auto c = strip.compile( bag, 1., z );
+		const auto lower = bag[c].front();
+		need( !lower.v && lower.after == .5f && !lower.before, "Nonempty terrace at zero pressure" );
+		const auto tiny = c.surface( bag, 1.e-20 );
+		need( std::isfinite( tiny.levelM ) && tiny.coverage >= .49999 && tiny.coverage < .50001 &&
+				  std::abs( tiny.levelM - .01 * y ) < 1.1e-9,
+			  "Thin film fell through terrace" );
+		++checks;
+	}
+	Cut flat;
+	flat.insert( { 0, 0, -2.01 }, { 1, 0, -2.01 }, { 0, 1, -2.01 } );
+	auto c = flat.compile( bag, .5, z );
+	need( c.surface( bag, 1.e-19 ).coverage == 1., "Level bed lost the waterline" );
+	bag.knots[c.first].v = 1.e-17f;
+	rejected( [&] { (void)c.surface( bag, 1.e-20 ); } );
+	printf( "Near-dry signed terraces %u, unbracketed curve rejected\n", checks );
+}
 } // namespace
 int main() {
+	horizontal();
 	analytic();
 	ledge();
 	convergence();
