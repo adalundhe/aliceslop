@@ -26,6 +26,8 @@ static bool surveyedCorners() {
 	using Key = std::pair<unsigned, unsigned>;
 	std::map<Key, Span> pieces;
 	size_t samples = 0, protectedCount = 0, flat = 0, wrong = 0;
+	unsigned wide = 0, narrow = 0, chamfer = 0, slant = 0;
+	unsigned socketSeat = 0, socketFragment = 0, slumped = 0;
 	unsigned positive = 0, negative = 0, exposed = 0, bed = 0, fork = 0, fine = 0, rubble = 0, road = 0,
 			 bank = 0;
 	float peak = 0, atMost = -100.f, atLeast = 100.f;
@@ -41,7 +43,7 @@ static bool surveyedCorners() {
 						const float old = course::height( profile( p ).heightCm, s.liftCm );
 						const float z = vertex.z;
 						++samples;
-						if ( !std::isfinite( z ) || std::abs( z ) > 3.f )
+						if ( !std::isfinite( z ) || std::abs( z ) > 2.98001f )
 							++wrong;
 						if ( s.kind != course::Setts ) {
 							++protectedCount;
@@ -54,11 +56,29 @@ static bool surveyedCorners() {
 						float broad = course::displaced( old, pad * course::cambers( p ) );
 						if ( stock == fabrication::Macadam || stock == fabrication::Asphalt ) {
 							++flat;
-							if ( std::abs( z - broad ) > 1.e-5f )
+							if ( std::abs( z - course::displaced( course::height( profile( p ).heightCm, 0.f ),
+																  pad * course::cambers( p ) ) ) > 1.e-5f )
 								++wrong;
 							continue;
 						}
 						const auto cut = course::wear( s );
+						const auto face = course::margin( s );
+						if ( !( face.fill >= 0.f && face.fill <= 1.f && face.chip >= 0.f && face.chip <= 1.f &&
+								face.radiusCm > 0 && face.halfGapCm >= 0 ) )
+							++wrong;
+						const float legacy = s.distCm - ( .29f + .19f * fabrication::grain( s.id, 8 ) );
+						if ( std::abs( face.distanceCm - legacy ) > .00002f )
+							++wrong;
+						if ( face.distanceCm < -.16f && face.fill < .999f )
+							++wrong;
+						if ( face.distanceCm > .18f && face.fill > .001f )
+							++wrong;
+						if ( face.distanceCm < 0.f ) {
+							wide += face.halfGapCm > 1.35f;
+							narrow += face.halfGapCm < .36f;
+						}
+						chamfer += face.chip > .58f;
+						slant += simd_reduce_max( simd_abs( face.negativeCm - face.positiveCm ) ) > 1.1f;
 						const auto tracks = course::tracks( p );
 						for ( float weight :
 							  { cut.broken, cut.open, cut.fines, cut.rubble, tracks.contact, tracks.shoulder } )
@@ -74,6 +94,15 @@ static bool surveyedCorners() {
 																			   course::bedLoss( s ) ) ) ) >
 									 2e-5f )
 								++wrong;
+							const auto hole = course::socket( s );
+							for ( float w : { hole.chip, hole.bank, hole.hollow } )
+								if ( !( w >= 0.f && w <= 1.f ) )
+									++wrong;
+							if ( !( hole.depthCm > 0.f && hole.depthCm < 4.5f ) )
+								++wrong;
+							socketSeat += hole.hollow > .41f && hole.depthCm > 1.6f;
+							socketFragment += hole.chip > .57f && hole.depthCm < 1.f;
+							slumped += hole.bank > .66f;
 							bed += s.joint < .01f;
 							continue;
 						}
@@ -107,13 +136,18 @@ static bool surveyedCorners() {
 			still, peak );
 	printf( "Joints open %u bedding %u split %u fines %u rubble %u ruts %u banks %u\n", exposed, bed, fork,
 			fine, rubble, road, bank );
-	return !wrong && exposed && bed && fork && fine && rubble && road && bank && flat && protectedCount &&
-		   positive && negative && tipped && still;
+	printf( "Socket low %u remnant %u slipped %u\n", socketSeat, socketFragment, slumped );
+	printf( "Signed gap wide %u narrow %u clipped %u unequal %u\n", wide, narrow, chamfer, slant );
+	return !wrong && wide && narrow && chamfer && slant && socketSeat && socketFragment && slumped && exposed &&
+		   bed && fork && fine && rubble && road && bank && flat && protectedCount && positive && negative &&
+		   tipped && still;
 }
 
 // Follow the same piece across the sheared head joint, then cross the bed
 // joint. Neighbouring courses have to meet from either side of a page.
 static bool laidJoints() {
+	float greatest = 0.f, smallest = 100.f, largest = 0.f;
+	unsigned rightward = 0, leftward = 0;
 	unsigned count = 0, wider = 0, narrower = 0, rakeLeft = 0, rakeRight = 0, bendRight = 0, bendLeft = 0;
 	for ( V2 page : { V2{ 0, 0 }, V2{ -15000, 5000 }, V2{ 35000, -50000 }, V2{ -10000, -10000 } } ) {
 		for ( bool swap : { true, false } ) {
@@ -140,11 +174,33 @@ static bool laidJoints() {
 					narrower += s.spanCm.y < 12.5f;
 					rakeLeft += last.offsetCm.x < first.offsetCm.x;
 					rakeRight += last.offsetCm.x > first.offsetCm.x;
-					const auto plus = course::at( p + axial( 0.f, .5f * s.spanCm.y + .03125f ) );
-					const float gap = ( swap ? plus.centreCm.x - p.x : plus.centreCm.y - p.y ) -
-									  .5f * ( s.spanCm.y + plus.spanCm.y );
-					if ( std::abs( gap ) > .002f || plus.spanCm.y <= 0.f )
+					// Compare the very same edge, at both ends of the stone.
+					const auto centre = course::at( p );
+					if ( centre.id != s.id )
 						return false;
+					for ( float slide : { -2.f, 0.f, 2.f } ) {
+						const auto q = p + axial( slide, 0.f );
+						const auto low = course::at( q );
+						if ( low.id != s.id )
+							return false;
+						const float toEdge = .5f * low.spanCm.y - low.offsetCm.y;
+						const V2 over = q + axial( 0.f, toEdge + .03125f );
+						const auto plus = course::at( over );
+						const float gap = ( swap ? over.x - q.x : over.y - q.y ) - toEdge -
+										  ( .5f * plus.spanCm.y + plus.offsetCm.y );
+						greatest = std::max( greatest, std::abs( gap ) );
+						smallest = std::min( smallest, low.spanCm.y );
+						largest = std::max( largest, low.spanCm.y );
+						if ( plus.id == low.id || !( std::abs( gap ) <= .002f && plus.spanCm.y > 0.f ) ) {
+							printf( "gap %.9g at %.6g %.6g\n", gap, q.x, q.y );
+							return false;
+						}
+						if ( slide > 0 ) {
+							const float wander = toEdge - ( .5f * centre.spanCm.y - centre.offsetCm.y );
+							rightward += wander > .04f;
+							leftward += wander < -.04f;
+						}
+					}
 					if ( course::unit( s.id, 67 ) > .775f ) {
 						const float slope = course::fissure( s.id, s.spanCm.x, 3.f ) -
 											course::fissure( s.id, s.spanCm.x, -3.f );
@@ -157,10 +213,86 @@ static bool laidJoints() {
 	}
 	printf( "Joints %u wider/narrower %u/%u rake %u/%u split %u/%u\n", count, wider, narrower, rakeLeft,
 			rakeRight, bendLeft, bendRight );
-	return count && wider && narrower && rakeLeft && rakeRight && bendLeft && bendRight;
+	printf( "Measured width %.6g..%.6g cm, shared boundary error %.9g cm drift both directions %u %u\n",
+			smallest, largest, greatest, leftward, rightward );
+	return leftward && rightward && count && wider && narrower && rakeLeft && rakeRight && bendLeft &&
+		   bendRight;
+}
+
+// A shared nominal boundary must still leave a real aperture. Sample
+// both sides of each head and flank. Count narrow through wide outcomes
+// separately from corners, worn ends and complete losses. These widths
+// describe the edge mask, while surveyedCorners checks actual relief.
+static bool jointMouths() {
+	unsigned across[2] = {}, varied[2] = {}, crooked[2] = {};
+	unsigned tight[2] = {}, open[2] = {}, damaged = 0, control = 0;
+	for ( V2 origin :
+		  { V2{ 0, 0 }, V2{ -15000, 5000 }, V2{ 10000, 0 }, V2{ 10000, 15000 }, V2{ 5000, -15000 } } ) {
+		for ( int streetAxis : { 0, 1 } ) {
+			const V2 run = streetAxis ? V2{ 1, 0 } : V2{ 0, 1 }, lateral = run.yx;
+			for ( int y = 17; y < 67; ++y )
+				for ( int x = -9; x <= 9; ++x ) {
+					const V2 p = origin + float( y ) * 31.f * run + float( x ) * 26.f * lateral;
+					const auto s = course::at( p );
+					const auto stock = fabrication::lot( p, s ).stock;
+					if ( s.kind != course::Setts || s.swap != bool( streetAxis ) )
+						return false;
+					if ( stock == fabrication::Macadam || stock == fabrication::Asphalt ) {
+						// Removing the continuous surface must produce a difference.
+						const float z = profile( p ).heightCm;
+						const float expected =
+							course::displaced( course::height( z, 0.f ), course::cambers( p ) );
+						if ( std::abs( surface( p ) - expected ) > .00002f )
+							return false;
+						control +=
+							std::abs( course::displaced( course::height( z, s.liftCm ), course::cambers( p ) ) -
+									  expected ) > .1f;
+						continue;
+					}
+					const auto a = course::at( s.centreCm );
+					if ( a.id != s.id || fabrication::missing( a ) )
+						continue;
+					for ( int side : { 0, 1 } ) {
+						const V2 along = side ? run : lateral, acrossFace = side ? lateral : run;
+						const auto first = course::at( s.centreCm - 2.f * acrossFace );
+						const auto last = course::at( s.centreCm + 2.f * acrossFace );
+						if ( first.id != s.id || last.id != s.id )
+							continue;
+						varied[side] += std::abs( course::margin( first ).positiveCm[side] -
+												  course::margin( last ).positiveCm[side] ) > .16f;
+						const V2 seam = s.centreCm + along * ( .5f * a.spanCm[side] - a.offsetCm[side] );
+						const auto before = course::at( seam - .0625f * along ),
+								   after = course::at( seam + .0625f * along );
+						if ( before.id != a.id || after.id == a.id )
+							continue;
+						const auto b = course::margin( before ), c = course::margin( after );
+						if ( !( b.distanceCm < 0.f && c.distanceCm < 0.f ) )
+							return false;
+						const float width = b.positiveCm[side] + c.negativeCm[side];
+						if ( !( width > 0.f ) )
+							return false;
+						across[side]++;
+						tight[side] += width < 1.f;
+						open[side] += width > 2.f;
+						damaged += b.chip > 0.f || c.chip > 0.f;
+						crooked[side] += std::abs( b.positiveCm[side] - c.negativeCm[side] ) > .4f;
+					}
+				}
+		}
+	}
+	for ( int i = 0; i < 2; i++ ) {
+		printf( "Apertures axis %d n%u <1cm %u >2cm %u wedge %u unequal %u\n", i, across[i], tight[i], open[i],
+				varied[i], crooked[i] );
+		if ( !tight[i] || !open[i] || !varied[i] || !crooked[i] )
+			return false;
+	}
+	printf( "Broken arrises %u buried shoulders rejected %u\n", damaged, control );
+	return damaged && control;
 }
 
 int main() {
+	if ( !jointMouths() )
+		return 10;
 	if ( !laidJoints() )
 		return 9;
 	if ( !surveyedCorners() )
@@ -179,12 +311,15 @@ int main() {
 		}
 		source += R"END(
     using namespace metal;
-    kernel void census(device const float2* points[[buffer(0)]],device float4* drawn[[buffer(1)]],device uint4* marks[[buffer(2)]],device float4* recess[[buffer(3)]], device float4* wheels[[buffer(4)]],uint i[[thread_position_in_grid]]){
+    kernel void census(device const float2* points[[buffer(0)]],device float4* drawn[[buffer(1)]],device uint4* marks[[buffer(2)]],device float4* recess[[buffer(3)]], device float4* wheels[[buffer(4)]],device float4* cutFace[[buffer(5)]],uint i[[thread_position_in_grid]]){
         auto s=orra::street::course::at(points[i]);
         auto site=orra::fabrication::lot(points[i],s);
         const auto cut=orra::street::course::wear(s);
         const auto paths=orra::street::course::tracks(points[i]);
+        const auto edge=orra::street::course::margin(s);
+        cutFace[i]=float4(edge.distanceCm,edge.halfGapCm,edge.radiusCm,edge.fill);
         recess[i]=float4(cut.broken,cut.open,cut.fines,cut.rubble);
+        if(orra::fabrication::missing(s)) { const auto u=orra::street::course::socket(s);recess[i]=float4(u.chip,u.bank,u.hollow,u.depthCm); }
         wheels[i]=float4(paths.contact,paths.shoulder,paths.displacementCm,cut.recessCm);
         marks[i]=uint4(site.stock,site.fines,s.id,s.grain);
         drawn[i]=float4(orra::street::surface(points[i]),s.joint,s.fracture,as_type<float>(s.id));
@@ -324,6 +459,8 @@ int main() {
 										  options:MTLResourceStorageModeShared];
 			auto recess = [gpu newBufferWithLength:points.size() * sizeof( V4 )
 										   options:MTLResourceStorageModeShared];
+			auto cutFace = [gpu newBufferWithLength:points.size() * sizeof( V4 )
+											options:MTLResourceStorageModeShared];
 			auto wheels = [gpu newBufferWithLength:points.size() * sizeof( V4 )
 										   options:MTLResourceStorageModeShared];
 			auto cb = [queue commandBuffer];
@@ -334,6 +471,7 @@ int main() {
 			[enc setBuffer:write offset:0 atIndex:1];
 			[enc setBuffer:recess offset:0 atIndex:3];
 			[enc setBuffer:wheels offset:0 atIndex:4];
+			[enc setBuffer:cutFace offset:0 atIndex:5];
 			[enc dispatchThreads:MTLSizeMake( points.size(), 1, 1 )
 				threadsPerThreadgroup:MTLSizeMake( 128, 1, 1 )];
 			[enc endEncoding];
@@ -353,12 +491,20 @@ int main() {
 				const V4 t = result[i];
 				const auto cut = course::wear( s );
 				const auto wheel = course::tracks( p );
-				const V4 da = simd_abs( static_cast<const V4*>( recess.contents )[i] -
-										V4{ cut.broken, cut.open, cut.fines, cut.rubble } );
+				V4 recessRef = { cut.broken, cut.open, cut.fines, cut.rubble };
+				if ( fabrication::missing( s ) ) {
+					const auto u = course::socket( s );
+					recessRef = V4{ u.chip, u.bank, u.hollow, u.depthCm };
+				}
+				const V4 da = simd_abs( static_cast<const V4*>( recess.contents )[i] - recessRef );
 				const V4 db =
 					simd_abs( static_cast<const V4*>( wheels.contents )[i] -
 							  V4{ wheel.contact, wheel.shoulder, wheel.displacementCm, cut.recessCm } );
-				const float disparity = std::max( simd_reduce_max( da ), simd_reduce_max( db ) );
+				const auto edge = course::margin( s );
+				const V4 dc = simd_abs( static_cast<const V4*>( cutFace.contents )[i] -
+										V4{ edge.distanceCm, edge.halfGapCm, edge.radiusCm, edge.fill } );
+				const float disparity =
+					std::max( { simd_reduce_max( da ), simd_reduce_max( db ), simd_reduce_max( dc ) } );
 				if ( !( disparity < .001f ) ) {
 					if ( wrong < 3 )
 						printf( "wear %.8g %.8g difference %.8g\n", p.x, p.y, disparity );

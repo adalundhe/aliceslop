@@ -90,13 +90,30 @@ inline Knots ruling( V2 low, bool y, float other, bool split ) {
 		const float width = lengthwise ? s.spanCm.x : s.spanCm.y;
 		const float mid = a - ( lengthwise ? s.offsetCm.x : s.offsetCm.y );
 		const float left = mid - .5f * width, right = mid + .5f * width;
-		if ( left >= -2.f ) {
+		const bool sett = s.kind == course::Setts;
+		const auto shape = course::margin( s );
+		const float shoulderCm = sett ? .55f + .51f * shape.radiusCm : 1.5f;
+		const float first = sett ? ( lengthwise ? shape.negativeCm.x : shape.negativeCm.y ) : 0.f;
+		const float last = sett ? ( lengthwise ? shape.positiveCm.x : shape.positiveCm.y ) : 0.f;
+		if ( left >= -4.5f ) {
 			k.insert( left );
-			k.insert( left + 1.5f );
+			if ( first > 1.12f )
+				k.insert( left + first );
+			k.insert( left + first + shoulderCm );
 		}
-		if ( right <= 52.f ) {
+		if ( right <= 54.5f ) {
 			k.insert( right );
-			k.insert( right - 1.5f );
+			if ( last > 1.12f )
+				k.insert( right - last );
+			k.insert( right - last - shoulderCm );
+		}
+		if ( lengthwise && split && s.kind == course::Setts && fabrication::missing( s ) &&
+			 fabrication::lot( low + plane( y, a, other ), s ).stock == fabrication::Sand ) {
+			const auto toe = course::heel( s );
+			const float edge = mid + toe.x;
+			for ( float at : { edge - 2.f, edge, edge + 2.f, mid - .2f * width, mid + .21f * width } )
+				if ( at > left && at < right )
+					k.insert( at );
 		}
 		if ( !lengthwise || split || width > 30.f )
 			k.insert( mid );
@@ -149,13 +166,53 @@ struct Line {
 	V3 first() const { return v[0]; }
 	V3 last() const { return v[count - 1]; }
 };
-inline Line row( V2 low, bool y, float fixed, bool outside ) {
-	Line line;
+// Collapse nearly straight intervals within one survey section. Keep
+// both ends and bound the vertical error at every original knot. The
+// edge decision sees only this row, including on a shared parcel edge.
+// Protected profiles retain every gutter, kerb, invert and mitre knot.
+inline bool paved( V2 low, bool y, float fixed ) {
+	const float base = wrap( y ? low.y : low.x );
+	return std::abs( wrap( ( y ? low.x : low.y ) + fixed ) ) < 383.f ||
+		   std::max( std::abs( base ), std::abs( base + pageCm ) ) < 383.f;
+}
+inline void reduce( Line& path, bool y ) {
+	const unsigned total = path.count;
+	if ( total < 3 )
+		return;
+	const int axis = int( y );
+	unsigned count = 1, first = 0;
+	float lo = -std::numeric_limits<float>::infinity(), hi = -lo;
+	for ( unsigned k = 1; k < total; ++k ) {
+		const auto p = path.v[k];
+		auto d = p - path.v[first];
+		const float l = d[axis];
+		const bool outside = d.z < lo * l || d.z > hi * l;
+		if ( k > first + 1 && ( outside || l > 10.f ) ) {
+			first = k - 1;
+			path.v[count++] = path.v[first];
+			lo = -std::numeric_limits<float>::infinity();
+			hi = -lo;
+			d = p - path.v[first];
+		}
+		const float inv = 1.f / d[axis];
+		lo = std::max( lo, ( d.z - .125f ) * inv );
+		hi = std::min( hi, ( d.z + .125f ) * inv );
+	}
+	path.v[count++] = path.v[total - 1];
+	path.count = count;
+}
+inline void sampleRow( Line& line, V2 low, bool y, float fixed, bool outside ) {
 	const auto ticks = ruling( low, y, fixed, true );
 	ticks.each( outside ? 0.f : inset, outside ? pageCm : end, [&]( float t ) {
 		const V2 p = plane( y, t, fixed );
 		line.add( V3{ p.x, p.y, surface( low + p ) } );
 	} );
+	if ( paved( low, y, fixed ) )
+		reduce( line, y );
+}
+inline Line row( V2 low, bool y, float fixed, bool outside ) {
+	Line line;
+	sampleRow( line, low, y, fixed, outside );
 	return line;
 }
 template <class Emit> inline void bridge( const Line& lo, const Line& hi, bool y, Emit& face ) {
@@ -204,7 +261,7 @@ template <class Emit> void visit( V2 lowWorldCm, Emit&& emit ) {
 }
 // Single point locator. The same rulings select the supporting triangle.
 // No temporary complete patch, history, camera-dependent LOD or thread
-// cache is needed. Only the three surviving vertices need a height.
+// cache is needed. Any reduced section uses the same elevations as the submitted row.
 inline float bed( V2 worldCm ) {
 	using namespace cut;
 	const V2 low = origin( worldCm ), uv = worldCm - low;
@@ -215,10 +272,16 @@ inline float bed( V2 worldCm ) {
 		std::min( u, pageCm - u ) < std::min( v, pageCm - v ) && std::min( u, pageCm - u ) < inset;
 	Line lower, upper;
 	bool axis = turn;
+	bool elevations = !side;
 	auto polyline = [&]( Line& line, bool vertical, float fixed, bool outside ) {
+		if ( paved( low, vertical, fixed ) ) {
+			sampleRow( line, low, vertical, fixed, outside );
+			return;
+		}
+		elevations = false;
 		ruling( low, vertical, fixed, true )
 			.each( outside ? 0.f : inset, outside ? pageCm : end, [&]( float q ) {
-				const V2 t = plane( vertical, q, fixed );
+				const auto t = plane( vertical, q, fixed );
 				line.add( V3{ t.x, t.y, 0.f } );
 			} );
 	};
@@ -258,8 +321,8 @@ inline float bed( V2 worldCm ) {
 		const double w = edge( c, a );
 		if ( w < 0 )
 			return;
-		z = float( ( surface( low + c.xy ) * x + surface( low + a.xy ) * y + surface( low + b.xy ) * w ) /
-				   ( x + y + w ) );
+		const auto height = [&]( V3 v ) { return elevations ? v.z : surface( low + v.xy ); };
+		z = float( ( height( c ) * x + height( a ) * y + height( b ) * w ) / ( x + y + w ) );
 	};
 	bridge( lower, upper, axis, locate );
 	return z;

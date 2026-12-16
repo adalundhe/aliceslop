@@ -180,9 +180,9 @@ inline float surface( V2 absoluteCm ) {
 		return base;
 	const auto stock = fabrication::lot( absoluteCm, stone ).stock;
 	const bool bound = stock == fabrication::Asphalt || stock == fabrication::Macadam;
-	const float block = bound							? 0.f
-						: fabrication::missing( stone ) ? course::bedLoss( stone )
-														: course::tipped( stone );
+	if ( bound )
+		return course::continuous( crown.heightCm, absoluteCm );
+	const float block = fabrication::missing( stone ) ? course::bedLoss( stone ) : course::tipped( stone );
 	// Leave both gutter profiles, drain mouths, kerbs and flags unchanged.
 	const float shoulder = 1.f - course::ease( 336.f, 383.f, stone.edge );
 	return course::displaced( base, shoulder * ( course::cambers( absoluteCm ) + block ) );
