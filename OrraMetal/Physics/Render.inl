@@ -112,11 +112,15 @@ void reportPhysics() const {
 			 (unsigned long long)sole.heldPairs, sole.sweptM3, sole.pushedM3, pool.ejectedM3, runoff.fromFilmM3,
 			 sole.footWorkJ, sole.footShearJ, sole.footLaunchJ, sole.supportNs.x, sole.supportNs.y,
 			 sole.supportNs.z );
+	// Film and pore water remain in storage. Only through-flow leaves
+	// the bottom of the street. Volume changes include phase expansion.
 	fprintf( stderr,
-			 "Paving m3 initial %.9f received %.9f runoff %.9f stored %.9f mobile %.9f evaporated %.9f "
-			 "absorbed %.9f drained %.9f overflow %.9f departed %.9f balance %.12f shear %llu %.9f J\n",
-			 pool.initialM3, pool.incidentM3, pool.dripM3, pool.storedM3, pool.mobileM3, pool.evaporatedM3,
-			 pool.infiltratedM3, pool.drainedM3, pool.overflowM3, pool.departedM3, pool.errorM3(),
+			 "Paving m3 initial %.9f received %.9f runoff %.9f stored %.9f mobile %.9f pores %.9f "
+			 "coat %.9f change %.9f evaporated %.9f percolated %.9f drained %.9f overflow %.9f "
+			 "departed %.9f ejected %.9f balance %.12f shear %llu %.9f J\n",
+			 pool.initialM3, pool.incidentM3, pool.dripM3, pool.storedM3, pool.mobileM3, pool.poreM3,
+			 pool.surfaceCoatM3(), pool.changeM3, pool.evaporatedM3, pool.infiltratedM3, pool.drainedM3,
+			 pool.overflowM3, pool.departedM3, pool.ejectedM3, pool.errorM3(),
 			 (unsigned long long)dynamics.report().shearContacts, dynamics.report().shearLossJ );
 	stepCost.report( "tick CPU" );
 	packingCost.report( "pack CPU excl buffer wait" );
