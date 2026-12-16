@@ -159,6 +159,90 @@ inline float4 filmEdge(float2 local,float radius,uint tag,float2 direction){
     const float2 radial=local/r;
     return float4((radial-float2(-radial.y,radial.x)*rim.derivative/rim.radius)/rim.radius,r/(radius*rim.radius),rim.radius);
 }
+// The outline, normal, wet height and curvature are derived from one
+// height field. The ray enters through the plane but leaves above it.
+// Normal is expressed in the rolling contact frame, length in mm.
+struct Skin {
+    float2 slope;
+    float height,contact,curvature;
+};
+inline Skin interfaceAt(float2 p,Runner form,float radius,float4 bead,uint tag,
+                        float2 axis,float strength,float recoil,float tilt) {
+    const Skin miss={float2(0.f),0.f,1.f,0.f};
+    const float station=runnerFrom(form,p.x/radius);
+    const float line=runnerSlope(form,station);
+    const float v=p.y*line;
+    const float u=station*radius;
+    if(u*u+v*v>radius*radius*2.35f)return miss;
+    float4 profile=filmEdge(float2(u,v),radius,tag,axis);
+    if(profile.z>=1.f)return miss;
+    const float cap=1.f-bead.w*bead.w;
+    const float d=profile.z;
+    // Work in s = (distance / rim)^2. Each height profile has
+    // unit integral on [0,1]. Redistribute water from the centre to
+    // the moving contact line while retaining the total volume.
+    const float t=d*d;
+    const float t2=t*t,t3=t2*t,t6=t3*t3,t7=t6*t;
+    const float ca=max(.0001f,1.f-cap*t);
+    const float domeSlope=sqrt(cap)*d*rsqrt(ca);
+    const float h=sqrt(max(0.f,(1.f-bead.w)/(1.f+bead.w)));
+    const float mean=h*(3.f+h*h)/6.f;
+    const float edgeMix=(.74f+.23f*strength)*smoothstep(.67f,.99f,bead.w)*recoil;
+    // A single narrow mass pile-up sends the entire rim through
+    // internal reflection. Split the rim between wider and tighter
+    // profiles. Bound their combined slope at the wetted edge.
+    const float tight=.12f+.65f*wetVariation(tag,23u);
+    const float normalSlope=.85f+.70f*wetVariation(tag,22u);
+    const float lip=clamp((normalSlope/max(.00001f,2.f*mean)-2.f)/
+                          (mix(20.f,72.f,tight)-2.f),0.f,.78f);
+    const float flat=2.f*(1.f-lip);
+    const float broad=20.f*lip*(1.f-tight);
+    const float narrow=72.f*lip*tight;
+    const float sheet=mean*(1.f-t)*(flat+broad*t3+narrow*t7);
+    const float sheetRate=2.f*mean*(flat+broad*t2*(4.f*t-3.f)+narrow*t6*(8.f*t-7.f));
+    const float sheetSecond=2.f*mean*(flat+broad*t2*(28.f*t-15.f)+narrow*t6*(120.f*t-91.f));
+    const float radialSlope=d*sheetRate;
+    const float slope=mix(domeSlope,radialSlope,edgeMix);
+    // The advancing end is fuller than the receding end. Tilt
+    // the actual height, not the image. Linear tilt has zero net
+    // volume on this contour (no first harmonic in q squared).
+    const float lift=(sqrt(max(0.f,1.f-cap*t))-bead.w)/max(.0001f,sqrt(cap));
+    const float2 radial=float2(u,v)*rsqrt(max(1.e-10f,u*u+v*v));
+    const float2 along=(float2(1,0)-radial*radial.x)/profile.w+radial.x*profile.xy;
+
+    const float2 gradient=profile.xy*slope*(1.f+tilt*d*radial.x)-tilt*mix(lift,sheet,edgeMix)*along;
+    const float2 localN=float2((gradient.x+gradient.y*runnerBend(form,station)*p.y/radius)/line,
+                             gradient.y*line);
+    const float liftMm=radius*mix(lift,sheet,edgeMix)*(1.f+tilt*d*radial.x);
+    // Local angular support of a single quadrature cell. Use both
+    // radial principal curvatures before contact-line distortion.
+    // This recovers exactly 1/R^2 on a spherical water interface.
+    const float roundRate=sqrt(cap)*rsqrt(ca);
+    const float roundSecond=roundRate/ca;
+    const float rate=mix(roundRate,sheetRate,edgeMix);
+    const float second=mix(roundSecond,sheetSecond,edgeMix);
+    const float unit=1.f/(1.f+slope*slope);
+    const float curvature=abs(rate*second)*unit*unit/(radius*radius*profile.w*profile.w);
+    return Skin{localN,liftMm,d,curvature};
+}
+
+inline Skin followRay(Skin wet,float2 p,float2 through,Runner form,float radius,float4 bead,uint tag,
+                      float2 axis,float strength,float recoil,float tilt){
+    // Intersect the oblique ray with the water surface f(p+m*z).
+    // Two safeguarded Newton updates, bounded by the contact itself.
+    float z=0.f;
+    for(uint j=0u;j<2u;++j) {
+        float change=(wet.height-z)/max(.25f,1.f+dot(wet.slope,through));
+        if(abs(change)*length(through)<.0005f*radius)break;
+        const float next=clamp(z+change,0.f,1.5f*radius);
+        const Skin at=interfaceAt(p+next*through,form,radius,bead,tag,axis,strength,recoil,tilt);
+        if(at.contact>=1.f||abs(at.height-next)>=abs(wet.height-z))break;
+        z=next;
+        wet=at;
+    }
+    return wet;
+}
+
 inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,float4 bead,float2 projection,
     float4 scale,uint tag,texture2d<float> field,texture2d<float> dome){
     const float2 axis=float2(f.x,f.y),ortho=float2(-f.y,f.x);
@@ -178,45 +262,22 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
     float mass=0.f;
     // Finite pupil. Spiral samples are
     // deterministic under camera movement, history resets and cuts.
+    const float tilt=load*(.34f+.28f*strength);
+    const float2 through=float2(dot(glass.xy,axis),dot(glass.xy,ortho))/glass.z;
     constexpr uint samples=28u;
+    const float subArea=3.141592654f*scale.z*scale.z/float(samples);
     for(uint k=0u;k<samples;++k){
         const float angle=2.39996323f*float(k);
         const float2 p=local+scale.z*sqrt((float(k)+.5f)/float(samples))*float2(cos(angle),sin(angle));
-        const float station=runnerFrom(form,p.x/radius);
-        const float line=runnerSlope(form,station);
-        const float v=p.y*line;
-        const float u=station*radius;
-        if(u*u+v*v>radius*radius*2.35f)continue;
-        float4 profile=filmEdge(float2(u,v),radius,tag,axis);
-        if(profile.z>=1.f)continue;
-        const float cap=1.f-bead.w*bead.w;
-        const float d=profile.z;
-        // The contact line pins while the centre continues to drain
-        // towards the rim. In s=d*d both 2(1-s) and 182*s^12*(1-s)
-        // integrate to one. The convex mix preserves the cap volume.
-        const float domeSlope=sqrt(cap)*d*rsqrt(max(.0001f,1.f-cap*d*d));
-        const float t=d*d;
-        const float h=sqrt(max(0.f,(1.f-bead.w)/(1.f+bead.w)));
-        const float mean=h*(3.f+h*h)/6.f;
-        const float edgeMix=(.74f+.23f*strength)*smoothstep(.67f,.99f,bead.w)*recoil;
-        const float t2=t*t,t4=t2*t2,t8=t4*t4,t11=t8*t2*t;
-        const float radialSlope=2.f*mean*d*(.34f+151.06f*t11*(13.f*t-12.f));
-        const float slope=mix(domeSlope,radialSlope,edgeMix);
-        // The advancing end is fuller than the receding end. Tilt
-        // the actual height, not the image. Linear tilt has zero net
-        // volume on this contour (no first harmonic in q squared).
-        const float lift=(sqrt(max(0.f,1.f-cap*t))-bead.w)/max(.0001f,sqrt(cap));
-        const float sheet=mean*(1.f-t)*(.34f+151.06f*t11*t);
-        const float2 radial=float2(u,v)*rsqrt(max(1.e-10f,u*u+v*v));
-        const float2 along=(float2(1,0)-radial*radial.x)/profile.w+radial.x*profile.xy;
-        const float tilt=load*(.34f+.28f*strength);
-        const float2 gradient=profile.xy*slope*(1.f+tilt*d*radial.x)-tilt*mix(lift,sheet,edgeMix)*along;
-        const float2 localN=float2((gradient.x+gradient.y*runnerBend(form,station)*p.y/radius)/line,
-                                 gradient.y*line);
+        Skin wet=interfaceAt(p,form,radius,bead,tag,axis,strength,recoil,tilt);
+        if(wet.contact>=1.f)continue;
+        const float d=wet.contact;
+        wet=followRay(wet,p,through,form,radius,bead,tag,axis,strength,recoil,tilt);
+        const float2 localN=wet.slope;
         const float3 n=normalize(float3(axis*localN.x+ortho*localN.y,1.f));
         const float ci=clamp(dot(n,glass),0.f,1.f);
         const auto path=transport::dielectric(ci,scale.w);
-        const float body=1.f-d*d;
+
 
         // A very shallow sheet has a resolved, nearly undeviated
         // component. Leave it in the full resolution primary image.
@@ -224,8 +285,12 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
         const float rim=smoothstep(.43f,.97f,d);
         const float cover=mix(face,.76f+.21f*strength,rim);
         const float weight=cover/float(samples);
-        // Do not lose the curled edge in the broad cone of the core.
-        const float omega=(.000002f+.000031f*strength+.000027f*load)*(.11f+.89f*body);
+        // Map an area on the plate to an angular cell. At the critical
+        // angle a finite ray bundle spans more than one texel. Using a
+        // constant cone there produces a row of sparkles from one lamp.
+        const float change=scale.w*ci-path.cosT;
+        const float angular=subArea*wet.curvature*glass.z/max(.03f,ci);
+        const float omega=clamp(angular*change*change/max(.04f,path.cosT),.0000001f,.5f);
         if(path.cosT>0.f){
             const float3 ray=scale.w*glass-(scale.w*ci-path.cosT)*n;
             colour+=directionSample(Exit{ray,omega,weight*(1.f-path.reflection)},float2(1,0),projection,field,dome);
@@ -240,7 +305,7 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
                 const auto exit=transport::dielectric(min(1.f,facing),scale.w);
                 if(exit.cosT>0.f){
                     const float3 ray=scale.w*inside-(scale.w*facing-exit.cosT)*other;
-                    colour+=directionSample(Exit{ray,omega,weight*path.reflection*(1.f-exit.reflection)},float2(1,0),projection,field,dome);
+                    colour+=directionSample(Exit{ray,max(omega,angular),weight*path.reflection*(1.f-exit.reflection)},float2(1,0),projection,field,dome);
                 }
             }
         }

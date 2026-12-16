@@ -64,45 +64,72 @@ inline float wetVariation( unsigned mark, unsigned lane ) {
 	v = ( v ^ ( v >> 15u ) ) * 0x846ca68bu;
 	return float( ( v ^ ( v >> 16u ) ) >> 8u ) * ( 1.f / 16777216.f );
 }
-struct Modes {
-	float base, tip, peak, side;
-	float scale;
+// Contact angles vary around an advancing sheet. Put extra reach into
+// two local sectors instead of repeating teeth around the entire rim.
+// The area coordinate is q^2. Remove the mean and first harmonic of
+// each sector, retaining area and the zero first mode used for tilt.
+struct Sector {
+	float angle, echo, skew;
+	float flat, hook, front, back, fan;
 };
-inline Modes rimModes( unsigned mark ) {
-	const float finger = wetVariation( mark, 1u );
-	const float bend = wetVariation( mark, 2u );
-	// Smooth, pinned sheets favour the broad distortion. A free rim
-	// can develop narrower fingers. Both retain q^2 mean one. No two
-	// harmonics differ by one, keeping its first moment zero.
-	const float fine = finger * finger;
-	const float a = 1.02f - .28f * fine;
-	const float b = .07f + .39f * fine;
-	const float c = .013f + .073f * fine;
-	const float d = .04f + .16f * bend;
-	const float size = ( .022f + .189f * rimRecoil( mark ) ) * ( .81f + .33f * rimStrength( mark ) );
-	return { a * size, b * size, c * size, d * size,
-			 1.f / sqrt( 1.f + .5f * size * size * ( a * a + b * b + c * c + d * d ) ) };
+inline Sector rimSectors( unsigned mark ) {
+	const float wet = wetVariation( mark, 1u );
+	const float hold = wetVariation( mark, 2u );
+	const float phase = 6.283185307f * wetVariation( mark, 18u );
+	const float second = 1.28f + 3.76f * wetVariation( mark, 19u );
+	const float skew = 6.283185307f * wetVariation( mark, 20u );
+	const float atRest = .084f + .248f * hold * hold;
+	const float scale = atRest + ( 1.f - atRest ) * rimRecoil( mark );
+	return { phase,
+			 second,
+			 skew,
+			 ( .307f + .042f * rimStrength( mark ) ) * scale,
+			 ( .038f + .106f * hold ) * scale,
+			 ( .098f + .312f * wet ) * scale,
+			 ( .022f + .227f * wetVariation( mark, 21u ) ) * scale,
+			 ( .08f + .231f * wet ) * wet * rimRecoil( mark ) };
+}
+// F(theta) = cos(theta/2)^32. Constant = C(32,16)/2^32.
+// First cosine coefficient = 2*C(32,15)/2^32.
+inline Rim ledge( float angle ) {
+	constexpr float base = 601080390.f / 4294967296.f;
+	constexpr float tilt = 1131445440.f / 4294967296.f;
+	const float c = cos( angle ), s = sin( angle );
+	const float t = .5f + .5f * c, t2 = t * t, t4 = t2 * t2, t8 = t4 * t4;
+	const float p = t * t2 * t4 * t8;
+	return { p * t - base - tilt * c, ( tilt - 8.f * p ) * s };
 }
 inline float skinLimit( unsigned mark ) {
 	if ( !mark )
 		return 1.f;
-	const auto m = rimModes( mark );
-	return ( 1.f + m.base + m.tip + m.peak + m.side ) * m.scale;
+	const auto m = rimSectors( mark );
+	// Convex in cos(theta), with maximum at the centre of a sector.
+	return sqrt( 1.f + m.flat + m.hook + .598f * ( m.front + m.back ) + m.fan );
 }
 inline Rim rimAt( float angle, unsigned mark ) {
 	if ( !mark )
 		return { 1.f, 0.f };
-	const auto m = rimModes( mark );
-	const float phase = 6.283185307f * float( ( mark >> 8u ) & 127u ) / 128.f;
-	const float broad = 2.f + float( ( mark >> 6u ) & 1u );
-	const float count = 5.f + float( ( mark >> 2u ) & 3u ) + ( broad - 2.f ) * float( ( mark >> 4u ) & 1u );
-	const float a = broad * angle + phase, b = count * angle + 2.43f * phase,
-				c = ( count + broad ) * angle - phase;
-	const float u = cos( b ), v = sin( b );
-	const float q = 1.f + m.base * sin( a ) + m.tip * u + m.peak * ( 2.f * u * u - 1.f ) + m.side * sin( c );
-	const float dq = broad * m.base * cos( a ) - count * v * ( m.tip + 4.f * m.peak * u ) +
-					 m.side * ( count + broad ) * cos( c );
-	return { q * m.scale, dq * m.scale };
+	const auto m = rimSectors( mark );
+	const float a = angle - m.angle;
+	const float b = 2.f * a + .69f * sin( m.skew );
+	const float c = 3.f * a + m.skew;
+	const Rim f = ledge( a ), g = ledge( a - m.echo );
+	// A short packet can break up on one flank. The opposing rim
+	// stays smooth. The envelope is degree six, so the carrier leaves
+	// the area and first harmonic unchanged. Its heel vanishes in the
+	// trough of the broad mode, keeping the radial map positive.
+	const float freq = 10.f + float( ( mark >> 9u ) & 7u );
+	const float theta = freq * a + m.skew;
+	const float w = .5f + .5f * cos( a );
+	const float w3 = w * w * w;
+	const float wing = .5f + .5f * cos( b );
+	const float pattern = m.fan * w3 * w * wing;
+	const float change = -m.fan * w3 * ( 2.f * sin( a ) * wing + w * sin( b ) );
+	const float r = sqrt( 1.f + m.flat * cos( b ) + m.hook * sin( c ) + m.front * f.radius + m.back * g.radius +
+						  pattern * cos( theta ) );
+	const float d = -2.f * m.flat * sin( b ) + 3.f * m.hook * cos( c ) + m.front * f.derivative +
+					m.back * g.derivative + change * cos( theta ) - pattern * freq * sin( theta );
+	return { r, .5f * d / r };
 }
 
 // The front of a descending drop rolls. The rear contact line

@@ -61,6 +61,21 @@ kernel void section(const device wet_lens::Index& idx [[buffer(0)]],
     dst[p.y*256+p.x]=wet_lens::gatherPupil(uv,idx,caps,scale,float2(1.f,16.f/9.f),field,dome);
 }
 
+// No stretch, advancing ridge or rim irregularity. This reduces
+// the real sheet to a sphere with an analytic exit on the host.
+kernel void surface(const device float4* input [[buffer(0)]],
+                    device float4* output [[buffer(1)]],
+                    uint i [[thread_position_in_grid]]) {
+    using namespace wet_lens;
+    const float4 beam=input[i];
+    const float4 bead=float4(0.f,0.f,1.f,beam.w);
+    const float2 axis=float2(1.f,0.f);
+    const Runner form=runner(wetFoot(0.f,0.f,beam.w),0u);
+    const Skin base=interfaceAt(beam.xy,form,1.f,bead,0u,axis,0.f,0.f,0.f);
+    const Skin top=followRay(base,beam.xy,float2(beam.z,0.f),form,1.f,bead,0u,axis,0.f,0.f,0.f);
+    output[i]=float4(normalize(float3(top.slope,1.f)).xy,top.height,top.curvature);
+}
+
 )METAL";
 }
 V4 expected( Input x, unsigned packed ) {
@@ -303,6 +318,62 @@ void spread( id<MTLDevice> gpu, id<MTLLibrary> lib, id<MTLCommandQueue> queue, i
 	require( gone == 0. && thin > 0. && thin < area( full ) && seam < .00005f, "Rivulet discontinuity" );
 }
 
+// Compare metal against the positive root of the sphere equation
+// using contact radii as the unit of length. Leaving the ray at its
+// entry point is a separate negative control.
+void surface( id<MTLDevice> gpu, id<MTLLibrary> lib, id<MTLCommandQueue> queue ) {
+	std::vector<V4> inputs;
+	for ( float cosine : { .52f, .62f, .70f, .80f, .86f, .97f, .995f } )
+		for ( float slope : { .07f, .18f, .26f, .36f, .45f } )
+			for ( int i = 0; i < 128; ++i )
+				for ( int j = 0; j < 12; ++j ) {
+					const float t = w::pi * float( j ) / 6.f;
+					const float r = ( float( i ) + .5f ) / 128.f;
+					inputs.push_back( V4{ r * std::cos( t ), r * std::sin( t ), slope, cosine } );
+				}
+	NSError* err = nil;
+	auto pipe = [gpu newComputePipelineStateWithFunction:[lib newFunctionWithName:@"surface"] error:&err];
+	require( pipe != nil, "No surface probe", err );
+	auto input = [gpu newBufferWithBytes:inputs.data()
+								  length:inputs.size() * sizeof( V4 )
+								 options:MTLResourceStorageModeShared];
+	auto output = [gpu newBufferWithLength:input.length options:MTLResourceStorageModeShared];
+	require( input && output, "Surface probe buffers" );
+	auto cmd = [queue commandBuffer];
+	auto encoder = [cmd computeCommandEncoder];
+	[encoder setComputePipelineState:pipe];
+	[encoder setBuffer:input offset:0 atIndex:0];
+	[encoder setBuffer:output offset:0 atIndex:1];
+	[encoder dispatchThreads:MTLSizeMake( inputs.size(), 1, 1 ) threadsPerThreadgroup:MTLSizeMake( 64, 1, 1 )];
+	[encoder endEncoding];
+	[cmd commit];
+	[cmd waitUntilCompleted];
+	require( cmd.status == MTLCommandBufferStatusCompleted, "Surface intercept", cmd.error );
+	auto values = static_cast<const V4*>( output.contents );
+	double miss = 0, nominal = 0, normal = 0, curvature = 0;
+	for ( size_t i = 0; i < inputs.size(); ++i ) {
+		const auto b = inputs[i];
+		const auto point = values[i];
+		require( std::isfinite( simd_reduce_add( point ) ) && point.z > 0.f, "Missing wet exit" );
+		const double x = b.x, y = b.y, k = b.z, c = b.w;
+		const double inv = std::sqrt( 1. - c * c );
+		const double s = 1. + k * k;
+		const double d = x * k + c / inv;
+		const double h = ( std::sqrt( d * d + s * ( 1. - x * x - y * y ) ) - d ) / s;
+		// The unit normal on a sphere is the radial position divided by radius.
+		const double nx = ( x + k * h ) * inv;
+		miss = std::max( miss, std::abs( point.x / inv - x - k * h ) );
+		nominal = std::max( nominal, std::abs( k * h ) );
+		normal = std::max( normal, std::hypot( point.x - nx, point.y - y * inv ) );
+		curvature = std::max( curvature, std::abs( point.w - inv * inv ) );
+	}
+	std::printf(
+		"Surface exits %zu. Radius error at plane %.8g, at surface %.8g. Normal %.8g curvature %.8g.\n",
+		inputs.size(), nominal, miss, normal, curvature );
+	require( nominal > .20 && miss < .001 && normal < .001 && curvature < .00001,
+			 "Off-axis water exit or cone" );
+}
+
 void run( const string& base, const string& files ) {
 	auto gpu = MTLCreateSystemDefaultDevice();
 	auto queue = [gpu newCommandQueue];
@@ -346,6 +417,7 @@ void run( const string& base, const string& files ) {
 			mipmapLevel:0
 			  withBytes:ramp.data()
 			bytesPerRow:64 * sizeof( V4 )];
+	surface( gpu, lib, queue );
 	spread( gpu, lib, queue, field, dome );
 	std::array<w::Index, 4> idx{};
 	for ( unsigned i = 0; i < w::rows * w::columns; i++ ) {
