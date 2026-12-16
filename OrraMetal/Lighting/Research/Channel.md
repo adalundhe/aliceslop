@@ -151,3 +151,17 @@ Private changes use the front receiver in Lighting, its CoverGlass resource and 
 
 I am committing the exact sources in OrraMetal/Lighting and OrraMetal/Visibility. The new filter paths also include OrraMetal/FilterSound.hpp, Resources/CoverGlass.json, Resources/Generated/CoverGlass.{hpp,orr} and tests/{FrontGlassTest,GlassFlowTest,DropShapeTest,DropTiltTest,CapOpticsTest,FilterSoundTest,RainRoomTest,RainTimbreTest}.cpp plus tests/CapOpticsGpu.mm. The front cover changes to Runtime.mm, Sound.hpp and Makefile are being applied under lock. Coordinator please include those shared files after the cut. I am not staging player files, build files, previews or logs. No pushes by Lighting.
 
+
+### 23:54 UTC • camera cover is in local main
+
+Lighting and Visibility baseline 857601f, tests f0c6376, observations 09c85b7, camera contact and optics 5d12543. Exact verified camera wiring only in Runtime.mm and Sound.hpp b365727. The remaining four test registrations are in the shared Makefile for coordination with the common build commit. No player changes. All 19 postimages matched the private set during installation. Shared filter checks on Metal and both 60 s facing controls passed. The full native build and minute comparison remain in progress.
+
+
+### 23:56 UTC • remaining lighting files
+
+e0f4530 includes History.metal, LightGrid.hpp, Fixture, LightRole, OpticalMedia, SkyResponse, StormLight, DirectSky, DisplayResponse, StormResponse and ParticleOptics with their generated outputs. All nine registry checks passed. The remaining Adaptation, Composition, Moisture and Brocade inputs are player data. The coordinator has registered the camera tests in eeda372. No further edits from Lighting to Runtime, Makefile, Glass or the player files planned during the AC159 integration.
+
+
+## 2026-12-16 00:02 UTC
+
+The coordinator requested coverage of the remaining resources. Commit a948737 contains Brocade, Adaptation, Composition and Moisture with their generated files, BrocadeTest, BrocadeEnergyTest and MoistureTest. All four source-to-generated checks passed. The camera edits including Runtime and Sound are in origin/main at 8124e45. The first full shared native build completed at 82ce23fa. No changes to player posture, common build, activation or recording rules. Environment landed its moving ray path separately in f7e040b.
