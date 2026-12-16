@@ -1,6 +1,7 @@
 #pragma once
 #include "TreadSurface.hpp"
 #include "StreetFilm.hpp"
+#include "PavementContact.hpp"
 #include "RoofFlight.hpp"
 #include <numbers>
 
@@ -33,11 +34,13 @@ struct Patch {
 	float lo{}, hi{}, start{};
 	double footprintM2{}, sweptM3{}, weightedX{}, weightedY{};
 	unsigned samples{};
+	int x{}, y{};
+	double bestM3{};
 };
 struct Contact {
-	// At most three cells per axis on an ordinary shoe-sized step.
-	// Break a discontinuity instead of drawing a line between poses.
-	std::array<Patch, 16> patches{};
+	// Reserve room for a shoe spanning several fine hydraulic faces.
+	// Refuse a discontinuous or oversized sweep before any transfer.
+	std::array<Patch, 96> patches{};
 	unsigned count{};
 	double footprintM2{};
 	bool discontinuity{};
@@ -97,6 +100,66 @@ inline void overlap( Patch& patch, V3 a, V3 b, float area, float hCm ) {
 	patch.start = std::max( patch.start, enter );
 }
 using Sample = fx::Result<Contact, Fault>;
+inline Sample contactSurvey( const Panel& f, const Previous& service, V2 right, float coverage ) {
+	const auto& [water, old, now] = service;
+	pavement::contact::Sweep sweep( water );
+	Contact result{};
+	for ( const auto& point : f.points ) {
+		const V3 a = transform( old, point ), b = transform( now, point );
+		const auto covered = sweep.cut( a, b );
+		if ( !( covered > 0. ) )
+			continue;
+		const auto d = b - a;
+		const double area = double( point.w ) * coverage;
+		// Split the projected area of a quadrature point among its touched
+		// wet intervals once. Swept volume uses their actual durations.
+		for ( const auto& touch : sweep.pieces ) {
+			unsigned i = 0;
+			for ( ; i < result.count; ++i )
+				if ( result.patches[i].x == touch.x && result.patches[i].y == touch.y )
+					break;
+			if ( i == result.count ) {
+				if ( i >= result.patches.size() )
+					return Sample::failure( Fault::Extent );
+				auto& p = result.patches[i];
+				p.cellCm = touch.witness;
+				p.x = touch.x;
+				p.y = touch.y;
+				p.outward = right;
+				++result.count;
+			}
+			auto& p = result.patches[i];
+			const auto rim = simd_make_float3( touch.witness.xy, touch.levelCm );
+			const float along = simd_dot( touch.witness.xy, right );
+			if ( !p.samples || along < p.lo ) {
+				p.lo = along;
+				p.rim[0] = rim;
+			}
+			if ( !p.samples || along > p.hi ) {
+				p.hi = along;
+				p.rim[1] = rim;
+			}
+			const double swept = .01 * area * -double( d.z ) * touch.duration();
+			if ( swept > p.bestM3 ) {
+				p.weightedX += p.sweptM3 * ( p.cellCm.x - touch.witness.x );
+				p.weightedY += p.sweptM3 * ( p.cellCm.y - touch.witness.y );
+				p.cellCm = touch.witness;
+				p.bestM3 = swept;
+			}
+			const double part = area * ( touch.duration() / covered );
+			++p.samples;
+			p.moment += float( part ) * d;
+			p.footprintM2 += part;
+			p.sweptM3 += swept;
+			p.weightedX += swept * ( touch.witness.x - p.cellCm.x );
+			p.weightedY += swept * ( touch.witness.y - p.cellCm.y );
+			p.start = std::max( p.start, float( touch.lower ) );
+			result.footprintM2 += part;
+		}
+	}
+	return Sample::success( result );
+}
+
 inline Sample inspect( const Panel& f, const Previous& service ) {
 	Contact result{};
 	const auto& [water, old, now] = service;
@@ -109,8 +172,10 @@ inline Sample inspect( const Panel& f, const Previous& service ) {
 		return Sample::success( result );
 	}
 	const float coverage = .5f * ( old.columns[2].z + now.columns[2].z );
-	if ( coverage <= 0 || high.z <= 0 || b.low.z >= .1f * water.source().data.maximumDepthMm ||
-		 low.z > 0.1f * water.source().data.maximumDepthMm ||
+	const bool surveyed = water.subdivisions() != 0;
+	const float allowance = surveyed ? street_film::contactToleranceCm() : 0.f;
+	const float upper = .1f * water.source().data.maximumDepthMm + allowance;
+	if ( coverage <= 0 || high.z <= -allowance || ( !surveyed && ( b.low.z >= upper || low.z > upper ) ) ||
 		 simd_any( simd_max( low.xy, -high.xy ) > StreetFilm::reachCm ) )
 		return Sample::success( result );
 	// A translating foot with a stationary vertical chart cannot
@@ -125,6 +190,18 @@ inline Sample inspect( const Panel& f, const Previous& service ) {
 		return Sample::failure( Fault::Extent );
 	const V2 raw = now.columns[1].xy;
 	const V2 right = simd_length_squared( raw ) > 1.e-8f ? simd_normalize( raw ) : V2{ 0, 1 };
+	if ( surveyed ) {
+		// The maximum stored mean depth of a parent block is not a
+		// maximum elevation for a charged groove. Query the actual span.
+		const double dx = double( pitch ) / water.subdivisions();
+		for ( int y = int( std::floor( low.y / dx ) ); y <= int( std::floor( high.y / dx ) ); ++y )
+			for ( int x = int( std::floor( low.x / dx ) ); x <= int( std::floor( high.x / dx ) ); ++x ) {
+				auto line = water.waterlineCm( { float( dx * ( x + .5 ) ), float( dx * ( y + .5 ) ) } );
+				if ( line && *line > b.low.z )
+					return contactSurvey( f, service, right, coverage );
+			}
+		return Sample::success( result );
+	}
 	for ( int y = y0; y <= y1; ++y )
 		for ( int x = x0; x <= x1; ++x ) {
 			Patch candidate{};
@@ -165,7 +242,7 @@ struct Outsole {
 struct Result {
 	double sweptM3{}, displacedM3{}, ejectedM3{}, workJ{}, launchJ{}, viscousJ{};
 	V3 boundaryNs{};
-	double routedM3{}, retainedM3{}, sheetWorkJ{}, sheetLossJ{};
+	double routedM3{}, retainedM3{}, sheetWorkJ{}, sheetLossJ{}, pressurePendingJ{};
 	V2 supportNs{};
 	unsigned contacts{}, pairs{}, blocked{};
 };
@@ -204,7 +281,7 @@ inline void press( StreetFilm& water, roof::Flights& flight, const Contact& cont
 		// The wetted gap cannot expel more than was crossed, squeezed
 		// by the load, or present. The subcell remainder stays mobile.
 		const double depth = sheet.depthM * ( root - 1. ) / root;
-		const double moved = std::min( { q.sweptM3, depth * q.footprintM2, sheet.depthM * street_film::area } );
+		const double moved = std::min( { q.sweptM3, depth * q.footprintM2, sheet.availableM3 } );
 		const double available = std::min( .5 * effective * vn * vn, share * pressure * moved );
 		total.sweptM3 += q.sweptM3;
 		total.displacedM3 += moved;
@@ -235,7 +312,25 @@ inline void press( StreetFilm& water, roof::Flights& flight, const Contact& cont
 		const double cap =
 			2. * budget /
 			( specific + std::sqrt( specific * specific + 2. * gravity * budget / street_film::area ) );
-		const double issue = std::min( fraction * moved, cap );
+		double issue = std::min( fraction * moved, cap );
+		// An opening spanning only part of a sloping joint has a higher
+		// lift cost than the flat, fully wet upper bound.
+		if ( water.subdivisions() && issue > 0. ) {
+			auto fits = [&]( double v ) {
+				return specific * v + gravity * water.liftMomentM4( q.cellCm, v ) <= budget;
+			};
+			if ( !fits( issue ) ) {
+				double a = 0., b = issue;
+				for ( int i = 0; i < 34; ++i ) {
+					double v = .5 * ( a + b );
+					if ( fits( v ) )
+						a = v;
+					else
+						b = v;
+				}
+				issue = a;
+			}
+		}
 		const double minimum = ( 8. / 3. ) * std::numbers::pi * r * r * r;
 		if ( !( issue >= minimum ) )
 			continue;
@@ -257,7 +352,8 @@ inline void press( StreetFilm& water, roof::Flights& flight, const Contact& cont
 									float( sheet.viscosityPaS ) };
 					p.start = q.start;
 					p.centreCm = q.rim[i];
-					p.centreCm.z = 100.f * float( sheet.depthM + r );
+					p.centreCm.z = water.subdivisions() ? sheet.levelCm + float( 100. * r )
+														: 100.f * float( sheet.depthM + r );
 					p.radiusCm = p.inletCm = float( 100. * r );
 					p.velocityMps = simd_make_float3( current + ( i ? 1.f : -1.f ) * float( edge ) * q.outward,
 													  float( up ) );
@@ -265,7 +361,7 @@ inline void press( StreetFilm& water, roof::Flights& flight, const Contact& cont
 					return p;
 				};
 				const double spend = volume * rho * specific;
-				const double lift = .5 * rho * gravity * volume * volume / street_film::area;
+				const double lift = rho * gravity * water.liftMomentM4( q.cellCm, volume );
 				if ( spend + lift > available * ( 1. + 1.e-8 ) )
 					return false;
 				if ( !flight.sprayPair( rim( 0 ), rim( 1 ), spend ) )
@@ -289,6 +385,7 @@ inline void press( StreetFilm& water, roof::Flights& flight, const Contact& cont
 		total.routedM3 += routed.routedM3;
 		total.retainedM3 += routed.retainedM3;
 		total.sheetWorkJ += routed.workJ;
+		total.pressurePendingJ += routed.pendingJ;
 		total.sheetLossJ += routed.lossJ;
 		total.supportNs += routed.supportNs;
 	}

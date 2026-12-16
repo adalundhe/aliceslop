@@ -196,6 +196,7 @@ struct Tile {
 				}
 				V2 velocity{};
 				if ( a.depthM > 0 ) {
+					sums.changing |= a.radialJm2 > 0;
 					if ( resolve )
 						velocity = surface.centreVelocity( x, y, west, south );
 					else if ( output && output[2 * k].y > 0 )
@@ -223,7 +224,10 @@ struct Tile {
 					std::bit_cast<uint64_t>( a.flow ) ^ std::rotl( std::bit_cast<uint64_t>( a.pending ), 7 );
 				const uint64_t h = std::bit_cast<uint32_t>( a.depthM ) |
 								   ( uint64_t( std::bit_cast<uint32_t>( float( share.pore ) ) ) << 32 );
-				hash = ( hash ^ ( h + std::rotl( v, 25 ) ) ) * 1099511628211ull;
+				hash =
+					( hash ^ ( h + std::rotl( v, 25 ) +
+							   uint64_t( std::bit_cast<uint32_t>( a.radialJm2 ) ) * 0xa24baed4963ee407ull ) ) *
+					1099511628211ull;
 			}
 		sums.held *= scale;
 		sums.mobile *= scale;

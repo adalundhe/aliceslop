@@ -104,6 +104,8 @@ struct Column {
 	double densityKgM3 = street_film::density,
 		   viscosityPaS = resources::FluidResponse::QuayWater.data.viscosityPaS,
 		   tensionNm = resources::FluidResponse::QuayWater.data.tensionNm;
+	double availableM3{};
+	float levelCm{};
 };
 inline double squeezeRoot( double pressurePa, double spanS, double depthM, double areaM2, double loadFraction,
 						   double mu = resources::FluidResponse::QuayWater.data.viscosityPaS ) {
@@ -123,6 +125,7 @@ struct Redistribution {
 	// Momentum carried by that fraction stops at the receiving support.
 	double routedM3{}, retainedM3{}, workJ{}, lossJ{};
 	V2 supportNs{};
+	double pendingJ{};
 };
 
 struct Balance {
@@ -1385,6 +1388,42 @@ public:
 	}
 	// Physics owns the material control volume. A filtered render
 	// sample can overlap a wall or a neighbouring wet cell.
+	// Origin and pitch only index the hydraulic subcolumns. The wet solid
+	// comes from the same clipped faces as the volume law.
+	int subdivisions() const { return state().pavingOrder; }
+	V2 pavingOriginCm() const { return state().originCm.xy; }
+	std::optional<float> waterlineCm( V2 xy ) const {
+		const auto& s = state();
+		const V3 p{ xy.x, xy.y, 0.f };
+		const int i = locate( p );
+		if ( !s.attached || i < 0 || s.tiles.empty() || !s.tiles[i].live() )
+			return {};
+		const auto& site = s.tiles[i].surface.film[localSite( s, i, p )];
+		if ( !( site.depthM > 0 && site.covered > 0 ) )
+			return {};
+		return 100.f * site.headM;
+	}
+	// Return volume times lift height. The caller pays density and gravity.
+	double liftMomentM4( V3 p, double volumeM3 ) const {
+		if ( !std::isfinite( volumeM3 ) || volumeM3 < 0. )
+			throw std::domain_error( "Invalid lifted volume" );
+		const auto& s = state();
+		if ( s.tiles.empty() )
+			return .5 * volumeM3 * volumeM3 / area;
+		const int i = locate( p );
+		if ( i < 0 || !s.tiles[i].live() )
+			throw std::domain_error( "No profile to lift water from" );
+		const auto& b = s.tiles[i].surface;
+		const auto k = localSite( s, i, p );
+		const double width = b.pitchM(), plan = width * width;
+		const double v = b.film[k].depthM;
+		// A committed slice can differ from a proposed volume by a few
+		// double ulps when the larger inventory loses its portion.
+		if ( volumeM3 >
+			 v * plan + 8. * std::numeric_limits<double>::epsilon() * std::max( 1., s.cell[i].totalM * area ) )
+			throw std::domain_error( "Lift outside wet storage" );
+		return plan * b.mesh.patches[k].bed.liftMomentM2( b.mesh.storage, v, std::min( v, volumeM3 / plan ) );
+	}
 	street_film::Column column( V3 localCm ) const {
 		const auto& s = state();
 		const int i = locate( localCm );
@@ -1393,10 +1432,19 @@ public:
 		const auto& c = s.cell[i];
 		street_film::Column result{ true, std::max( 0., c.totalM - double( c.holdM ) ),
 									street_film::velocity( s.output[i] ) };
+		result.availableM3 = result.depthM * area;
+		result.levelCm = float( 100. * result.depthM );
 		if ( !s.tiles.empty() ) {
+			const auto& t = s.tiles[i];
+			if ( !t.live() )
+				return {};
 			auto point = sample( localCm );
 			result.depthM = .01 * point.depthCm;
 			result.velocityMps = point.velocityMps;
+			result.levelCm = point.levelCm;
+			const double w = t.surface.pitchM();
+			result.availableM3 =
+				point.depthCm > 0 ? double( t.surface.film[localSite( s, i, localCm )].depthM ) * w * w : 0.;
 		}
 		if ( s.bank && s.bank.pools[i].phase.liquidKg > 0. ) {
 			const auto& p = s.bank.pools[i];
@@ -1466,6 +1514,38 @@ public:
 				hit.gravity >= 0 && hit.gravity < 1.e5f && hit.seconds > 0 && hit.seconds <= SimulationTick &&
 				std::abs( hit.centreCm.z ) <= street_film::contactToleranceCm() ) )
 			return result;
+		if ( !s.tiles.empty() ) {
+			// Charge a radial pressure release at this footprint. The next
+			// staggered solve spends at most a quarter on each open sector.
+			// No liquid has left the donor yet. Report ordered work separately
+			// from a confirmed transfer across a particular opening.
+			auto& t = s.tiles[i];
+			if ( !t.live() ||
+				 !simd_all( simd_abs( hit.cellCm.xy - hit.centreCm.xy ) <= 100.f * t.surface.pitchM() ) ||
+				 locate( hit.centreCm ) != i ||
+				 localSite( s, i, hit.cellCm ) != localSite( s, i, hit.centreCm ) )
+				return result;
+			const auto c = column( hit.cellCm );
+			if ( !( c.depthM > 0 && c.availableM3 > 0 ) )
+				return result;
+			const double w = t.surface.pitchM(), plan = w * w;
+			auto& site = t.surface.film[localSite( s, i, hit.cellCm )];
+			const double accepted = std::min( hit.mobileM3, c.availableM3 );
+			const double allot = hit.availableJ * ( accepted / hit.mobileM3 );
+			const auto before = site.radialJm2;
+			const double requested = double( before ) + allot / plan;
+			if ( !( requested > before && requested <= std::numeric_limits<float>::max() ) )
+				return result;
+			float next = float( requested );
+			if ( ( double( next ) - before ) * plan > allot )
+				next = std::nextafter( next, before );
+			if ( !( next > before ) )
+				return result;
+			site.radialJm2 = next;
+			result.pendingJ = ( double( next ) - before ) * plan;
+			refresh( s, i );
+			return result;
+		}
 		const int x = i % side, y = i / side;
 		const V2 reference{ pitch * ( x - side / 2 + .5f ), pitch * ( y - side / 2 + .5f ) };
 		const V2 delta = hit.centreCm.xy - reference;

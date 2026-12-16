@@ -183,8 +183,37 @@ void horizontal() {
 	rejected( [&] { (void)c.surface( bag, 1.e-20 ); } );
 	printf( "Near-dry signed terraces %u, unbracketed curve rejected\n", checks );
 }
+void lift() {
+	Profile::Store bag;
+	std::vector<double> z;
+	Cut flat;
+	flat.insert( { 0, 0, -2.01 }, { 1, 0, -2.01 }, { 0, 1, -2.01 } );
+	auto floor = flat.compile( bag, .5, z );
+	Grid g( 1 );
+	square( g, 0, 50, 0, 50, []( float x, float ) { return x / 50.f; } );
+	auto ramp = g.part[0].bed.compile( bag, 2500., z );
+	for ( int i = 1; i <= 20; ++i ) {
+		double h = .0005 * i;
+		// A linear grade V=h^2/(2 rise) below the crest.
+		double v = 50 * h * h;
+		for ( int k = 1; k <= 20; ++k ) {
+			const double r = k * v / 20.;
+			const double l = std::sqrt( std::max( 0., ( v - r ) / 50. ) );
+			double expected = ( 50. / 3. ) * ( h * h * h - l * l * l ) - ( h - l ) * ( v - r );
+			need( std::abs( floor.liftMomentM2( bag, v, std::min( v, r ) ) - .5 * r * r ) < 1.e-15,
+				  "Rectangular column work" );
+			auto actual = ramp.liftMomentM2( bag, v, std::min( v, r ) );
+			need( std::abs( actual - expected ) < 2.e-12, "Sloping column work" );
+			need( actual + 2.e-12 >= .5 * r * r, "Free work from partial inundation" );
+		}
+	}
+	rejected( [&] { floor.liftMomentM2( bag, .0004, .001 ); } );
+	rejected( [&] { floor.liftMomentM2( bag, .0004, -.001 ); } );
+	printf( "800 lifts over a terrace and a linear grade verified\n" );
+}
 } // namespace
 int main() {
+	lift();
 	horizontal();
 	analytic();
 	ledge();

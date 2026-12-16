@@ -67,12 +67,13 @@ $(OUT)/StreetWorkload: $(OUT)/tests-StreetWorkload.o $(OUT)/City.o
 	$(CXX) $^ -o $@ -lz
 -include $(OUT)/tests-StreetWorkload.d
 
+TEST_NAMES += PavementContactTest
 TEST_BINS := $(addprefix $(OUT)/,$(TEST_NAMES))
 ENCOUNTER_OBJECTS := $(addprefix $(OUT)/,City.o Cast.o Procession.o Players.o Mourners.o Deep.o)
 
 $(OUT)/PanelAddressTest: $(OUT)/Nell.o $(OUT)/Groom.o $(OUT)/Lids.o
 $(OUT)/TravelWitness $(OUT)/StormPortTest $(OUT)/HungIronTest $(OUT)/ReliefTest: $(OUT)/City.o
-$(OUT)/BenchFloodTest $(OUT)/DrainContinuityTest $(OUT)/DrainageTest $(OUT)/HydraulicResolutionTest $(OUT)/RoofHeatTest $(OUT)/StormService $(OUT)/PavingSlotTest $(OUT)/PavementCatchmentTest $(OUT)/StreetDryTest $(OUT)/StreetInventoryTest: $(OUT)/City.o
+$(OUT)/BenchFloodTest $(OUT)/DrainContinuityTest $(OUT)/DrainageTest $(OUT)/HydraulicResolutionTest $(OUT)/RoofHeatTest $(OUT)/StormService $(OUT)/PavingSlotTest $(OUT)/PavementCatchmentTest $(OUT)/PavementContactTest $(OUT)/StreetDryTest $(OUT)/StreetInventoryTest: $(OUT)/City.o
 $(OUT)/EnvironmentDriveTest: $(OUT)/Physics.o
 $(OUT)/GuardWallTest: $(OUT)/Groom.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)
 $(OUT)/EnvironmentDriveTest $(OUT)/ArrivalSurfaceTest $(OUT)/RestResumeTest $(OUT)/CrouchTest $(OUT)/RecoveryStepTest: $(OUT)/Groom.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)

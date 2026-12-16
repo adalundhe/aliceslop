@@ -109,6 +109,37 @@ struct Profile {
 		}
 		return { l.z + t * dz, section( l, *b, t ).fraction };
 	}
+	// Vertical work to bring a finite slice up to the original surface.
+	// The integral of (V(z) - V(low)) dz is its first moment of depth,
+	// per plan area. On each interval V is cubic in elevation, including
+	// along a clipped joint. Simpson integration is exact on that piece.
+	double liftMomentM2( const Store& store, double fillM, double sliceM ) const {
+		if ( !( sliceM >= 0. ) || !( fillM >= sliceM ) || !std::isfinite( fillM ) )
+			throw std::domain_error( "Invalid volume lifted from a surface" );
+		if ( !( sliceM > 0. ) )
+			return 0.;
+		const auto curve = store[*this];
+		if ( curve.empty() )
+			throw std::domain_error( "Missing lift profile" );
+		const double left = fillM - sliceM;
+		if ( left >= curve.back().v )
+			return .5 * sliceM * sliceM;
+		const double high = surface( store, fillM ).levelM;
+		double low = surface( store, left ).levelM;
+		auto i = std::upper_bound( curve.begin(), curve.end(), low,
+								   []( double z, const Knot& k ) { return z < k.z; } );
+		double sum = 0.;
+		while ( low < high ) {
+			const double next = i == curve.end() ? high : std::min( high, double( i->z ) );
+			const double mid = low + .5 * ( next - low );
+			auto volume = [&]( double z ) { return std::clamp( at( store, z ).meanM - left, 0., sliceM ); };
+			sum += ( next - low ) * ( volume( low ) + 4. * volume( mid ) + volume( next ) ) / 6.;
+			if ( i != curve.end() )
+				++i;
+			low = next;
+		}
+		return sum;
+	}
 };
 struct Cut {
 	std::vector<Facet> pieces;
