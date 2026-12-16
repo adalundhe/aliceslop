@@ -55,34 +55,54 @@ inline float rimStrength( unsigned mark ) {
 inline float rimRecoil( unsigned mark ) {
 	return float( ( mark >> 16u ) & 255u ) / 255.f;
 }
-// The second harmonic of a growing wave narrows the wet fingers.
-// Avoid multiples of three in their count, which produce a visibly
-// repeating threefold pattern. No two angular modes differ by one.
-// The squared radial profile has constant mean and no first harmonic.
-inline float rimSize( unsigned mark ) {
-	return ( .053f + .176f * rimRecoil( mark ) ) * ( .82f + rimStrength( mark ) * .38f );
+// The low word persists with the contact while the high byte
+// measures recoil. Decouple local wetting, mobility and ridge spacing.
+// No per-frame noise enters the projected surface.
+inline float wetVariation( unsigned mark, unsigned lane ) {
+	unsigned v = ( mark & 65535u ) + 0x9e3779b9u * lane;
+	v = ( v ^ ( v >> 16u ) ) * 0x7feb352du;
+	v = ( v ^ ( v >> 15u ) ) * 0x846ca68bu;
+	return float( ( v ^ ( v >> 16u ) ) >> 8u ) * ( 1.f / 16777216.f );
 }
-inline float rimScale( float lobe ) {
-	return 1.f / sqrt( 1.f + .61995f * lobe * lobe );
+struct Modes {
+	float base, tip, peak, side;
+	float scale;
+};
+inline Modes rimModes( unsigned mark ) {
+	const float finger = wetVariation( mark, 1u );
+	const float bend = wetVariation( mark, 2u );
+	// Smooth, pinned sheets favour the broad distortion. A free rim
+	// can develop narrower fingers. Both retain q^2 mean one. No two
+	// harmonics differ by one, keeping its first moment zero.
+	const float fine = finger * finger;
+	const float a = 1.02f - .70f * fine;
+	const float b = .135f + .83f * fine;
+	const float c = .035f + .245f * fine;
+	const float d = .04f + .29f * bend;
+	const float size = ( .022f + .189f * rimRecoil( mark ) ) * ( .81f + .33f * rimStrength( mark ) );
+	return { a * size, b * size, c * size, d * size,
+			 1.f / sqrt( 1.f + .5f * size * size * ( a * a + b * b + c * c + d * d ) ) };
 }
 inline float skinLimit( unsigned mark ) {
-	const float lobe = rimSize( mark );
-	return mark ? ( 1.f + 1.97f * lobe ) * rimScale( lobe ) : 1.f;
+	if ( !mark )
+		return 1.f;
+	const auto m = rimModes( mark );
+	return ( 1.f + m.base + m.tip + m.peak + m.side ) * m.scale;
 }
 inline Rim rimAt( float angle, unsigned mark ) {
 	if ( !mark )
 		return { 1.f, 0.f };
+	const auto m = rimModes( mark );
 	const float phase = 6.283185307f * float( ( mark >> 8u ) & 127u ) / 128.f;
-	const float count = 5.f + float( ( mark >> 2u ) & 1u ) * 2.f + float( ( mark >> 3u ) & 1u ) * 3.f;
-	const float lobe = rimSize( mark );
-	const float a = 3.f * angle + phase, b = count * angle + 2.43f * phase, c = ( count + 3.f ) * angle - phase;
+	const float broad = 2.f + float( ( mark >> 6u ) & 1u );
+	const float count = 5.f + float( ( mark >> 2u ) & 3u ) + ( broad - 2.f ) * float( ( mark >> 4u ) & 1u );
+	const float a = broad * angle + phase, b = count * angle + 2.43f * phase,
+				c = ( count + broad ) * angle - phase;
 	const float u = cos( b ), v = sin( b );
-	const float norm = rimScale( lobe );
-	const float q =
-		1.f + lobe * ( .51f * sin( a ) + .91f * u + .29f * ( 2.f * u * u - 1.f ) + .26f * sin( c ) );
-	const float dq =
-		lobe * ( 1.53f * cos( a ) - count * v * ( .91f + 1.16f * u ) + .26f * ( count + 3.f ) * cos( c ) );
-	return { q * norm, dq * norm };
+	const float q = 1.f + m.base * sin( a ) + m.tip * u + m.peak * ( 2.f * u * u - 1.f ) + m.side * sin( c );
+	const float dq = broad * m.base * cos( a ) - count * v * ( m.tip + 4.f * m.peak * u ) +
+					 m.side * ( count + broad ) * cos( c );
+	return { q * m.scale, dq * m.scale };
 }
 
 // The front of a descending drop rolls. The rear contact line

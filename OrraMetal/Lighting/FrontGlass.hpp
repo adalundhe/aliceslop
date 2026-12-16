@@ -35,7 +35,8 @@ struct Coating {
 				std::isfinite( a.recoverySeconds ) && a.intervalVariation >= 0.f && a.intervalVariation < 1.f &&
 				a.clearHalfWidthMm > 0.f && a.clearHalfHeightMm > 0.f &&
 				std::hypot( a.clearHalfWidthMm, a.clearHalfHeightMm ) <= a.outerMm &&
-				a.seatingImpulseNs > 0.f && std::isfinite( a.seatingImpulseNs ) ) )
+				a.seatingImpulseNs > 0.f && std::isfinite( a.seatingImpulseNs ) && a.halfPassMm3 > 0.f &&
+				std::isfinite( a.halfPassMm3 ) ) )
 			throw std::invalid_argument( "Invalid front-element wetting data" );
 		const float adv = a.advancingDeg * pi / 180.f, rec = a.recedingDeg * pi / 180.f;
 		const float c = std::cos( rec );
@@ -51,6 +52,7 @@ struct Coating {
 struct Impact {
 	float ratio{}, toPeak{}; // contact radius / resting radius, seconds
 	float weber{};			 // dimensionless, normal velocity and diameter
+	V2 incidence{};			 // plate tangent divided by incident speed, before arrest
 	static Impact water( float rMm, float incoming, const Design& a, const Coating& coat ) {
 		if ( !( incoming > 0.f ) )
 			return { 1.f, 0.f };
@@ -248,7 +250,7 @@ inline void advanceLine( Bead& b, V2 initial, V2 g, const Design& a, const Coati
 	// Track the displacement that survives line relaxation in millimetres.
 	// Its direction follows the actual slip, including a change of sign.
 	if ( b.signature && dt > 0.f ) {
-		const float pin = .19f + .34f * float( ( b.signature >> 7u ) & 255u ) / 255.f;
+		const float pin = .075f + .51f * wetVariation( b.signature, 5u );
 		const float mobile = std::clamp( ( b.age - b.impact.toPeak ) / .042f, 0.f, 1.f );
 		const float relax = pin * ( .65f + .35f * mobile );
 		const float step = -std::expm1( -dt / relax );
@@ -256,7 +258,8 @@ inline void advanceLine( Bead& b, V2 initial, V2 g, const Design& a, const Coati
 		b.pinningMm += step * ( travel - b.pinningMm );
 	}
 	const V2 rear = b.pinningMm / ( 2.f * r * 1000.f );
-	const V2 target = ready( coat.cosine ) * stretched( 1.25f * pressure + 20.f * shear + rear );
+	const float pull = b.signature ? .54f + 1.41f * wetVariation( b.signature, 6u ) : 1.f;
+	const V2 target = ready( coat.cosine ) * stretched( 1.25f * pressure + pull * ( 20.f * shear + rear ) );
 	const V2 change = target - b.stretch;
 	const float slope = ( 1.f - coat.cosine * coat.cosine ) * ( 2.f + coat.cosine );
 	// As the contact arrests it can keep a residual deformation within
@@ -465,7 +468,10 @@ struct Film {
 	std::array<Bead, capacity> beads{};
 	unsigned count{};
 	Furrow trail{};
-	double guardSeconds{};
+	// A short opening can admit several *separate* rain contacts.
+	// The unused recovery interval follows the last one in the group.
+	double guardSeconds{}, deferredSeconds{};
+	unsigned following{};
 	double wait{}; // exponential hazard, zero until the first supplied interval
 	Ledger sum{};
 	Arrivals contacts{};
@@ -679,8 +685,32 @@ inline double pumpRate( const Catchment& bins ) {
 		arriving += wet.kgM2S;
 	return std::min( 1., arriving / double( FOrraPrecipitation::LiquidKgM2S( .42f ) ) );
 }
+inline void closeGroup( Film& film ) {
+	film.guardSeconds += film.deferredSeconds;
+	film.deferredSeconds = 0.;
+	film.following = 0;
+}
+inline void holdNext( const Design& a, Film& film, Variation seed ) {
+	const uint64_t hit = film.sum.impacts + 1;
+	const double draw = seed.unit( 8, hit );
+	const double usual = ( 1. + a.intervalVariation * ( 2. * draw - 1. ) ) * a.recoverySeconds;
+	if ( !film.following ) {
+		const double type = seed.unit( 10, hit );
+		film.following = ( type < .48 ? 1u : ( type < .86 ? 2u : 3u ) );
+	}
+	film.guardSeconds = usual;
+	if ( --film.following ) {
+		// Move some of this recovery behind the next independent
+		// arrival. A closed shutter, a sky obstruction or a dry step
+		// cannot queue an impact. Eligibility still needs real flux.
+		const double gap = usual * ( .062 + .263 * seed.unit( 11, hit ) );
+		film.guardSeconds = gap;
+		film.deferredSeconds += usual - gap;
+	} else
+		closeGroup( film );
+}
 inline bool intercepted( const Design& a, Film& film, V2 point, float radius, float approach, double chance,
-						 double dwell ) {
+						 Variation seed ) {
 	if ( !( approach > 0.f ) )
 		return true;
 	if ( a.recoverySeconds == 0.f )
@@ -688,13 +718,20 @@ inline bool intercepted( const Design& a, Film& film, V2 point, float radius, fl
 	if ( film.guardSeconds > 0. ||
 		 simd_any( simd_abs( point ) > V2{ a.clearHalfWidthMm, a.clearHalfHeightMm } ) )
 		return true;
-	// A drop with more normal momentum is more likely to seat.
-	const double kick = density * 1.e-9 * sphere * double( radius ) * radius * radius * approach;
-	if ( chance > kick / ( kick + a.seatingImpulseNs ) )
+	// A larger impulse helps seat a drop. The guard preferentially
+	// intercepts broad arrivals before they reach the clear plate.
+	// Reject a whole candidate, keeping the accepted diameter and
+	// momentum identical for the film, sound and optical surface.
+	const double volume = sphere * double( radius ) * radius * radius;
+	const double kick = density * 1.e-9 * volume * approach;
+	const double load = volume / a.halfPassMm3;
+	const double square = load * load;
+	const double clear = 1. / ( 1. + square * square );
+	if ( chance > clear * kick / ( kick + a.seatingImpulseNs ) )
 		return true;
 	// No credit stored while sheltered. A long blocked interval can
 	// never produce a burst of backlogged optical or audible events.
-	film.guardSeconds = ( 1. + a.intervalVariation * ( 2. * dwell - 1. ) ) * a.recoverySeconds;
+	holdNext( a, film, seed );
 	return false;
 }
 
@@ -720,6 +757,8 @@ inline void supply( Film& film, const Design& a, const Coating& coat, const Film
 	double rate = 0.;
 	for ( const auto& bin : bins )
 		rate += bin.dropsM2S;
+	if ( rate == 0. || f.discontinuity )
+		closeGroup( film );
 	if ( rate == 0. ) {
 		advance( f.seconds );
 		return;
@@ -777,8 +816,7 @@ inline void supply( Film& film, const Design& a, const Coating& coat, const Film
 				break;
 			}
 			const double draw = sample( 6 );
-			const double dwell = seed.unit( 8, film.sum.impacts + 1 );
-			if ( intercepted( a, film, point, r, approaching, draw, dwell ) ) {
+			if ( intercepted( a, film, point, r, approaching, draw, spatial ) ) {
 				++film.sum.sheltered;
 				break;
 			}
@@ -788,9 +826,15 @@ inline void supply( Film& film, const Design& a, const Coating& coat, const Film
 					? 0u
 					: 1u + ( spatial.word( 9, film.sum.impacts + film.sum.sheltered + 1 ) & 0x7fffu );
 			const float inertia = std::sqrt( density * 1.e-9f * sphere * r * r * r / a.tensionNm );
-			// The lens response includes a visible spreading interval.
-			if ( tag )
-				hit.toPeak += .074f + .042f * rimStrength( tag ) + 2.25f * inertia;
+			// Keep the physical arrival. Deposit only a portion of
+			// the maximum extension on the pinned front element.
+			if ( tag ) {
+				hit.incidence = f.mount.tangent( b.relativeMps ) / simd_length( b.relativeMps );
+				const float looseness = wetVariation( tag, 1u );
+				const float spread = .24f + .33f * looseness + .18f * wetVariation( tag, 3u );
+				hit.ratio = 1.f + spread * ( hit.ratio - 1.f );
+				hit.toPeak += .041f + .079f * wetVariation( tag, 4u ) + 2.25f * inertia;
+			}
 
 			film.contacts.submit( { float( time / f.seconds ), approaching, 2.f * r, sphere * r * r * r,
 									point.x / a.outerMm, simd_length( point ) / a.outerMm } );
@@ -818,26 +862,78 @@ inline void slide( Bead& b, const Design& surface, const Coating& coat, V2 gravi
 	// F/w = F0/w + beta*mu*U. Solve the viscous part exponentially
 	// and apply the contact-line threshold in the impending direction.
 	const float widthMass = ( .002f * b.radiusMm ) / ( density * 1.e-9f * b.mm3 );
-	const float hold = widthMass * coat.retention;
+	// The pinning threshold and mobility along the easy axis differ
+	// between contact patches. A settled cap cannot be set in motion
+	// by heterogeneity alone.
+	const float lock = b.signature ? .41f + .74f * wetVariation( b.signature, 7u ) : 1.f;
+	const float hold = widthMass * coat.retention * lock;
+	if ( !( dt > 0.f ) )
+		return;
 	const V2 v = b.velocity * .001f;
 	if ( simd_all( v == 0.f ) && simd_length_squared( gravity ) <= hold * hold )
 		return;
-	const float k = surface.drag * surface.viscosityPaS * widthMass;
+	const float along = b.signature ? .58f + .43f * wetVariation( b.signature, 10u ) : 1.f;
+	const float k = surface.drag * surface.viscosityPaS * widthMass * along;
 	const float integrate = -std::expm1( -k * dt ) / k;
-	const V2 free = v + integrate * ( gravity - k * v );
-	const float speed = simd_length( free );
-	const float excess = speed - hold * integrate;
+	V2 next = v + integrate * ( gravity - k * v );
+	float speed = simd_length( next ), excess = speed - hold * integrate;
+	const float alongTime = ( dt - integrate ) / ( k * integrate );
+	V2 travel{};
+	if ( b.signature && surface.retention > 0.f ) {
+		const float lane = wetVariation( b.signature, 8u );
+		const float heading = 1.77f * ( lane - .5f ) +
+							  .31f * std::sin( .63f * b.position.y - .18f * b.position.x + 6.28f * lane );
+		const V2 across = { std::cos( heading ), -std::sin( heading ) };
+		const V2 axis = { -across.y, across.x };
+		const float q = wetVariation( b.signature, 9u );
+		const float crossK = k * ( 1.f + 5.5f * q * q );
+		const float crossTime = -std::expm1( -crossK * dt ) / crossK;
+		const V2 response = { integrate, crossTime };
+		const V2 motion = { simd_dot( v, axis ), simd_dot( v, across ) };
+		const V2 load = { simd_dot( gravity, axis ), simd_dot( gravity, across ) };
+		const V2 free = motion + response * ( load - V2{ k, crossK } * motion );
+		// Check pinning in acceleration space. Comparing the more
+		// strongly damped speed to the along-axis threshold would
+		// stick even a heavy drop travelling across the grain.
+		const V2 required = free / response;
+		const float effort = simd_length( required );
+		excess = ( effort - hold ) * integrate;
+		if ( excess > 0.f ) {
+			// Friction opposes the new slip. Find its speed r from
+			// sum((free_i / (r + hold*response_i))^2) = 1. The
+			// reciprocal norm is increasing and concave. Start at
+			// an upper bound and refine it with bounded Newton steps.
+			const V2 drag = hold * response;
+			const float hi = std::max( 0.f, simd_length( free ) - std::min( drag.x, drag.y ) );
+			float r = hi;
+			for ( int i = 0; i < 7; ++i ) {
+				const V2 inv = 1.f / ( r + drag );
+				const V2 dir = free * inv;
+				const float sum = simd_dot( dir, dir );
+				const float h =
+					( std::sqrt( sum ) - 1.f ) * sum / std::max( 1.e-12f, simd_dot( dir * dir, inv ) );
+				r = std::clamp( r + h, 0.f, hi );
+				if ( std::abs( h ) < 1.e-6f * hi )
+					break;
+			}
+			const V2 slip = free * ( r / ( r + drag ) );
+			next = slip.x * axis + slip.y * across;
+			const V2 duration = { alongTime, ( dt - crossTime ) / ( crossK * crossTime ) };
+			const V2 advance = motion * dt + ( slip - motion ) * duration;
+			travel = advance.x * axis + advance.y * across;
+		}
+	} else if ( excess > 0.f ) {
+		next *= excess / speed;
+		travel = v * dt + ( next - v ) * alongTime;
+	}
 	if ( excess <= 0.f ) {
-		// Stop within the interval instead of allowing friction to reverse
-		// the bead. Its resting centre is the origin of the next interval.
 		const float elapsed =
 			dt * std::min( 1.f, simd_length( v ) / std::max( 1.e-12f, simd_length( v ) - excess ) );
 		b.position += .5f * elapsed * b.velocity;
 		b.velocity = {};
 		return;
 	}
-	const V2 next = free * ( excess / speed );
-	b.position += 1000.f * ( v * dt + ( next - v ) * ( ( dt - integrate ) / ( k * integrate ) ) );
+	b.position += 1000.f * travel;
 	b.velocity = next * 1000.f;
 }
 
@@ -946,12 +1042,12 @@ inline void drawOut( Film& f, Bead& b, V2 at, float dt, const Design& a, const C
 	const float radius = coat.foot * std::cbrt( b.mm3 );
 	const float grain = float( b.signature & 255u ) / 255.f;
 	const float capillary = a.viscosityPaS * slip / a.tensionNm;
-	const float height = std::min( .081f, ( 4.2f + 5.1f * grain ) * radius * std::pow( capillary, 2.f / 3.f ) );
-	const float width = radius * ( .163f + .228f * grain );
+	const float height = std::min( .081f, ( 7.4f + 8.6f * grain ) * radius * std::pow( capillary, 2.f / 3.f ) );
+	const float width = radius * ( .224f + .211f * grain );
 	const float volume = ( 4.f / 3.f ) * height * width * length;
 	if ( !( volume > 0.f && volume < b.mm3 * .15f ) )
 		return;
-	const float clearance = .0065f + .0065f * ( 1.f - grain );
+	const float clearance = .007f + .0075f * ( 1.f - grain );
 	for ( unsigned j = g.used; j > 0; --j ) {
 		auto& q = g.marks[j - 1];
 		if ( q.source != b.source || !simd_all( q.last == at ) )
@@ -988,6 +1084,10 @@ inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat ) {
 		 !( a.retention > 0.f ) )
 		return;
 	const float loose = std::clamp( ( b.impact.weber - 80.f ) / 340.f, 0.f, 1.f );
+	const float escape = wetVariation( b.signature, 1u );
+	// Pinned or low-energy rims can spread without fragmenting.
+	if ( escape + .21f * loose < .55f )
+		return;
 	const float arrest = std::clamp( coat.retention * 1360.f, 0.f, 1.f );
 	const float original = b.mm3, diameter = 2.f * std::cbrt( original / sphere );
 	// Work in units of surface tension times a square millimetre.
@@ -1016,7 +1116,15 @@ inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat ) {
 	for ( unsigned i = 0; i < used && f.count < capacity && f.trail.used < Furrow::count; ++i ) {
 		const float t = candidates[i].theta;
 		const float spur = std::clamp( ( candidates[i].r - 1.f ) / .45f, 0.f, 1.f );
-		const float amount = original * loose * arrest * ( .008f + .072f * spur );
+		const V2 arm = edge.at( t );
+		const V2 course = simd_normalize( arm );
+		// A lamella advancing into the oncoming substrate can
+		// fragment while the other side continues to spread.
+		const float into = simd_dot( course, b.impact.incidence );
+		const float release = .51f * spur + .65f * escape + .44f * into;
+		if ( release < .74f )
+			continue;
+		const float amount = original * loose * arrest * ( .007f + .054f * spur ) * std::min( 1.f, release );
 		if ( amount < .0012f || b.mm3 - amount < .73f * original )
 			continue;
 		Bead tip{};
@@ -1025,13 +1133,11 @@ inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat ) {
 		tip.source = b.source;
 		tip.satellite = true;
 		tip.impact.ratio = 1.f;
-		const V2 arm = edge.at( t );
-		const V2 course = simd_normalize( arm );
 		tip.stretch = course * ( .22f + .41f * spur );
 		shape( tip, a, coat );
 		const float width = tip.radiusMm * .41f;
 		const float reach = rangeMm( tip );
-		const float length = ( .18f + .84f * spur ) * edge.radius * loose;
+		const float length = ( .11f + .88f * spur ) * edge.radius * loose * std::min( release, 1.18f );
 		tip.runoutMm = course * length;
 		tip.position = b.position + arm + ( reach + .006f ) * course;
 		const V2 start = b.position + .82f * arm;
@@ -1415,6 +1521,8 @@ inline uint64_t stamp( const Film& f ) {
 	auto number = [&]( float x ) { add( std::bit_cast<uint32_t>( x ) ); };
 	add( f.count );
 	add( std::bit_cast<uint64_t>( f.guardSeconds ) );
+	add( std::bit_cast<uint64_t>( f.deferredSeconds ) );
+	add( f.following );
 	add( f.trail.used );
 	add( f.sum.traceLimits );
 	add( std::bit_cast<uint64_t>( f.sum.recoveredMm3 ) );
@@ -1466,8 +1574,11 @@ inline uint64_t stamp( const Film& f ) {
 		number( b.cosine );
 		number( b.impact.ratio );
 		number( b.impact.toPeak );
-		if ( b.impact.weber > 0.f )
+		if ( b.impact.weber > 0.f ) {
 			number( b.impact.weber );
+			number( b.impact.incidence.x );
+			number( b.impact.incidence.y );
+		}
 		if ( simd_any( b.runoutMm != 0.f ) ) {
 			number( b.runoutMm.x );
 			number( b.runoutMm.y );

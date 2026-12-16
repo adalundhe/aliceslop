@@ -26,6 +26,15 @@ void hood() {
 	assert( passesHood( a, V2{ -glancing, 0 }, V2{ 1, 0 }, 1, .5f ) );
 	for ( float bad : { 0.f, -1.f, float( NAN ), float( INFINITY ) } ) {
 		a = base.data;
+		a.halfPassMm3 = bad;
+		bool blocked = false;
+		try {
+			(void)Coating::from( a );
+		} catch ( const std::invalid_argument& ) {
+			blocked = true;
+		}
+		assert( blocked );
+		a = base.data;
 		a.coverPupilMm = bad;
 		bool failed = false;
 		try {
@@ -123,7 +132,7 @@ void compare( float speed ) {
 	std::printf( "Wind %.2f, %llu hits, %llu sheltered, %llu exits, %llu joins. %u pinned, %u mobile, %u "
 				 "deformed samples.\n",
 				 speed, accepted, f.sum.sheltered, f.sum.departures, f.sum.merges, stays, coast, shapes );
-	assert( accepted >= 6 && accepted <= 12 && f.sum.sheltered && f.sum.departures && coast && shapes );
+	assert( accepted >= 12 && accepted <= 36 && f.sum.sheltered && f.sum.departures && coast && shapes );
 }
 
 // The same advancing contact can first flatten, then draw out a trace,
@@ -320,7 +329,7 @@ void duration( float wind ) {
 	constexpr unsigned minute = 60 * 120;
 	unsigned count = 0, peak = 0, total = 0, lo = ~0u, hi = 0;
 	double gap = 0., last = -1.;
-	bool uneven = false;
+	bool uneven = false, paired = false, quiet = false;
 	for ( unsigned i = 0; i < 15 * minute; ++i ) {
 		if ( i == 12 * minute )
 			start( 0, 23, .5f );
@@ -334,7 +343,9 @@ void duration( float wind ) {
 			const double now = ( i + double( f.contacts.events[0].fraction ) ) / 120.;
 			if ( last >= 0. ) {
 				const double delta = now - last;
-				assert( delta + .001 >= a.recoverySeconds * ( 1. - a.intervalVariation ) );
+				assert( delta + .001 >= .062 * a.recoverySeconds * ( 1. - a.intervalVariation ) );
+				paired |= delta < 1.;
+				quiet |= delta > 1.75 * a.recoverySeconds;
 				uneven |= gap > 0. && std::abs( gap - delta ) > 1.;
 				gap = delta;
 			}
@@ -361,7 +372,15 @@ void duration( float wind ) {
 		}
 	}
 	const auto& f = read( world, camera ).film();
-	assert( lo >= 6 && hi <= 12 && uneven );
+	assert( lo >= 12 && hi <= 36 && uneven && paired && quiet );
+	if ( f.count || f.trail.used ) {
+		std::printf( "Drying failure wind %.2f, %u beads, %u marks.\n", wind, f.count, f.trail.used );
+		for ( unsigned i = 0; i < f.count; ++i ) {
+			const auto& b = f.beads[i];
+			std::printf( "Remaining tag %u age %.4f s %.8f mm3, pos mm %.4f %.4f, speed %.5f mm/s\n",
+						 b.signature, b.age, b.mm3, b.position.x, b.position.y, simd_length( b.velocity ) );
+		}
+	}
 	assert( !f.count && !f.trail.used && !active( read( world, camera ), air ) );
 	std::printf( "Wind %.1f full minutes %u..%u. Wet peak %u, %u first contacts. No sheltered admissions or "
 				 "stuck water.\n",
@@ -736,9 +755,186 @@ void locations() {
 				 observed );
 }
 
+// Hold size, incidence and substrate fixed. A single repeated
+// geometry or a global skew of the fall fails these paired controls.
+// Every drag direction must start at the same force threshold for
+// a given wet footprint. Above threshold, the in-plane slip and
+// resisting acceleration obey the same two-axis momentum balance.
+void breakAway() {
+	auto a = base.data;
+	const auto coat = Coating::from( a );
+	float worst = 0.f;
+	unsigned count = 0;
+	for ( unsigned i = 1; i <= 64; ++i ) {
+		Bead b{};
+		b.signature = 1u + ( i * 10391u ) % 32767u;
+		b.mm3 = .129f;
+		b.impact.ratio = 1.f;
+		shape( b, a, coat );
+		const float m = ( .002f * b.radiusMm ) / ( density * 1.e-9f * b.mm3 );
+		const float mu = m * coat.retention * ( .41f + .74f * wetVariation( b.signature, 7u ) );
+		const float lane = wetVariation( b.signature, 8u );
+		const float heading = 1.77f * ( lane - .5f ) + .31f * std::sin( 6.28f * lane );
+		const V2 cross = { std::cos( heading ), -std::sin( heading ) };
+		const V2 axis = { -cross.y, cross.x };
+		const float drag = a.drag * a.viscosityPaS * m * ( .58f + .43f * wetVariation( b.signature, 10u ) );
+		const float q = wetVariation( b.signature, 9u );
+		const V2 k = { drag, drag * ( 1.f + 5.5f * q * q ) };
+		for ( float time : { 1.f / 120, 1.f / 240, .0003f } ) {
+			const V2 response = { -std::expm1( -k.x * time ) / k.x, -std::expm1( -k.y * time ) / k.y };
+			for ( int n = 0; n < 32; ++n ) {
+				const float angle = pi * n / 16.f;
+				V2 force = { std::cos( angle ), std::sin( angle ) };
+				auto low = b;
+				slide( low, a, coat, .999f * mu * force, time );
+				assert( simd_all( low.velocity == 0.f ) && simd_all( low.position == 0.f ) );
+				for ( float factor : { 1.01f, 1.6f, 20.f } ) {
+					auto high = b;
+					const V2 load = force * ( factor * mu );
+					slide( high, a, coat, load, time );
+					assert( simd_dot( high.velocity, load ) > 0.f && simd_dot( high.position, load ) > 0.f );
+					const V2 v = high.velocity * .001f;
+					const V2 acceleration =
+						simd_dot( v, axis ) / response.x * axis + simd_dot( v, cross ) / response.y * cross;
+					worst = std::max( worst, simd_length( acceleration + mu * simd_normalize( v ) - load ) /
+												 simd_length( load ) );
+					++count;
+				}
+			}
+		}
+	}
+	std::printf( "Anisotropic release %u moving controls. Worst relative acceleration residual %.9g.\n", count,
+				 worst );
+	assert( worst < .00002f );
+}
+void courses() {
+	auto a = base.data;
+	const auto coat = Coating::from( a );
+	const V2 down = { 0.f, 9.80665f };
+	unsigned left = 0, right = 0, straight = 0, rear = 0;
+	unsigned count[4]{}, upper[2]{}, lower[2]{};
+	double worst = 0., deflection = 0.;
+	for ( unsigned i = 0; i < 128; ++i ) {
+		Bead b{};
+		b.mm3 = .39f;
+		b.signature = 1u + ( ( 5591u * i + 14253u ) % 32767u );
+		b.source = 1;
+		b.velocity = { 0.f, 12.f };
+		shape( b, a, coat );
+		// Static surface variation can take energy but cannot move
+		// an isolated resting drop, or speed one up on a level glass.
+		auto horizontal = b;
+		for ( unsigned j = 0; j < 9; ++j ) {
+			const float speed = simd_length( horizontal.velocity );
+			slide( horizontal, a, coat, {}, dt );
+			assert( simd_length( horizontal.velocity ) <= speed + 1.e-5f );
+		}
+		horizontal.velocity = {};
+		auto parked = horizontal.position;
+		slide( horizontal, a, coat, {}, dt );
+		assert( simd_all( horizontal.position == parked ) );
+		for ( unsigned j = 0; j < 108; ++j ) {
+			const auto v = b.velocity;
+			b.age += dt;
+			slide( b, a, coat, down, dt );
+			advanceLine( b, v, down, a, coat, dt );
+			assert( b.velocity.y >= 0 );
+		}
+		const float angle = std::atan2( b.position.x, b.position.y ) * 180.f / pi;
+		if ( angle < -8.f )
+			++left;
+		else if ( angle > 8.f )
+			++right;
+		else
+			++straight;
+		deflection = std::max( deflection, std::abs( double( angle ) ) );
+		rear += simd_length( b.pinningMm ) > .25f;
+		// Only reverse the tangent. If the contact fans are radial,
+		// all four hemisphere counts will be independent of this sign.
+		for ( unsigned side = 0; side < 2; ++side ) {
+			Film film{};
+			Bead seed{};
+			seed.mm3 = .33f;
+			seed.signature = b.signature;
+			seed.source = 1;
+			seed.impact = { 2.1f, .077f, 510.f };
+			seed.impact.incidence = { 0.f, side ? .82f : -.82f };
+			seed.age = seed.impact.toPeak;
+			shape( seed, a, coat );
+			film.beads[film.count++] = seed;
+			breakRim( film, film.beads[0], a, coat );
+			assert( !film.contacts.used && film.count == film.sum.pinches + 1 );
+			++count[std::min( 3u, film.count - 1 )];
+			worst = std::max( worst, std::abs( film.storedMm3() - double( seed.mm3 ) ) );
+			for ( unsigned k = 1; k < film.count; ++k ) {
+				assert( film.beads[k].satellite && film.beads[k].source == seed.source );
+				if ( film.beads[k].position.y < 0.f )
+					++upper[side];
+				else
+					++lower[side];
+			}
+		}
+	}
+	std::printf( "Matched drops left %u straight %u right %u, max %.3f degrees, rear held %u. Split 0/1/2/3+ "
+				 "%u/%u/%u/%u. Reversed upper %u/%u lower %u/%u. Water error %.9g mm3.\n",
+				 left, straight, right, deflection, rear, count[0], count[1], count[2], count[3], upper[0],
+				 upper[1], lower[0], lower[1], worst );
+	assert( left && right && straight && rear );
+	assert( count[0] && count[1] && count[2] && count[3] );
+	assert( upper[0] > upper[1] && lower[1] > lower[0] && worst < 1.e-6 );
+}
+// Arrival groups change the waiting times, not the rain stream or the
+// total recovery budget. A roof or cut closes an unfinished group.
+void stagger() {
+	const auto& a = base.data;
+	const auto coat = Coating::from( a );
+	auto seed = Variation::at( base.uuid, 1896, 0, 0x46524f4e54454cULL );
+	const Mount glass = mount( {}, V3{ 1.f, 0.f, 0.f }, a );
+	unsigned seen[3]{};
+	for ( unsigned i = 0; i < 96; ++i ) {
+		Film film{};
+		film.sum.impacts = i;
+		holdNext( a, film, seed );
+		assert( film.following < 3 );
+		++seen[film.following];
+		if ( !film.following )
+			continue;
+		const double expected = film.guardSeconds + film.deferredSeconds;
+		assert( film.guardSeconds < expected );
+		Film partial = film;
+		double sum = 0.;
+		for ( unsigned j = 0; j < 3; ++j ) {
+			sum += partial.guardSeconds;
+			if ( !partial.following )
+				break;
+			++partial.sum.impacts;
+			holdNext( a, partial, seed );
+		}
+		double total = 0.;
+		for ( unsigned j = 1; j <= film.following + 1; ++j )
+			total += ( 1. + a.intervalVariation * ( 2. * seed.unit( 8, i + j ) - 1. ) ) * a.recoverySeconds;
+		assert( std::abs( sum - total ) < 1.e-7 );
+		for ( bool cut : { false, true } ) {
+			auto stop = film;
+			double moved = 0;
+			supply( stop, a, coat, { glass, {}, gravity, dt, 12.f, .87f, cut, true }, Catchment{}, seed,
+					[&]( float part ) { moved += part; } );
+			assert( !stop.contacts.used && !stop.following && !stop.deferredSeconds &&
+					stop.guardSeconds == expected );
+			assert( moved == dt && stop.sum.impacts == i );
+		}
+	}
+	assert( seen[0] && seen[1] && seen[2] );
+	std::printf( "Openings %u single %u pairs %u triples. Quiet storage, roof and cut controls passed.\n",
+				 seen[0], seen[1], seen[2] );
+}
+
 } // namespace
 int main() {
 	std::setbuf( stdout, nullptr );
+	stagger();
+	breakAway();
+	courses();
 	junction();
 	ribbon();
 	connected();

@@ -108,7 +108,8 @@ inline float4 gatherStream(Stream b,float2 axis,float2 projection,
 // An advancing sheet has a different shape from the returning bead.
 // Resolve its irregular edge and optical thickness over the aperture.
 // All coordinates before projection are attached to the actual glass.
-inline float4 rivulet(float4 axis,uint packed,float2 point,float2 uv,float2 projection,float pupil,texture2d<float> field){
+inline float4 rivulet(float4 axis,uint packed,float2 point,float3 eye,float2 projection,float pupil,float ior,
+                     texture2d<float> field,texture2d<float> dome){
     const float radius=float((packed>>16)&32767u)/4096.f;
     const float h=float(packed&65535u)/262144.f;
     const float2 delta=axis.zw-axis.xy;
@@ -127,14 +128,25 @@ inline float4 rivulet(float4 axis,uint packed,float2 point,float2 uv,float2 proj
     const float aperture=.5f*(clamp(along*m*inv,-1.f,1.f)-clamp((along-1.f)*m*inv,-1.f,1.f));
     float3 c=0.f;
     float path=0.f;
+    const float3 glass=float3(eye.xy/ior,sqrt(max(.001f,1.f-dot(eye.xy,eye.xy)/(ior*ior))));
+    // The same viewing cone reaches the thin path and the cap. Trace
+    // through the actual parabolic cross section at each pupil station.
+    const float sweep=2.f*h/radius;
+    const float radiusLaw=min(1.f,pupil/radius);
+    const float solidAngle=.000002f+.0012f*sweep*sweep*radiusLaw*radiusLaw;
     for(uint k=0u;k<6u;++k){
         const float2 p=across[k];
         const float v=(u+p.x*pupil)/radius;
         if(abs(v)>=1.f)continue;
         const float lift=h*(1.f-v*v);
-        const float w=.5f*p.y*aperture*lift/(lift+.004f);
-        const float2 deflect=projection*n*(-.666f*h*v/radius);
-        c+=w*field.sample(cone,uv+deflect,level(.14f+.94f*lift/(lift+.016f))).rgb;
+        const float w=.5f*p.y*aperture*lift/(lift+.0012f);
+        const float3 normal=normalize(float3(n*(sweep*v),1.f));
+        const float ci=saturate(dot(normal,glass));
+        const auto pass=transport::dielectric(ci,ior);
+        if(pass.cosT>0.f){
+            const float3 ray=ior*glass-(ior*ci-pass.cosT)*normal;
+            c+=directionSample(Exit{ray,solidAngle,w*(1.f-pass.reflection)},float2(1,0),projection,field,dome);
+        }
         path+=w;
     }
     return float4(c,path);
@@ -208,9 +220,9 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
 
         // A very shallow sheet has a resolved, nearly undeviated
         // component. Leave it in the full resolution primary image.
-        const float face=mix(.86f+.13f*strength,.23f+.32f*strength,recoil);
+        const float face=mix(.56f+.40f*strength,.13f+.32f*strength,recoil);
         const float rim=smoothstep(.43f,.97f,d);
-        const float cover=mix(face,.98f+.02f*strength,rim);
+        const float cover=mix(face,.76f+.21f*strength,rim);
         const float weight=cover/float(samples);
         // Do not lose the curled edge in the broad cone of the core.
         const float omega=(.000002f+.000031f*strength+.000027f*load)*(.11f+.89f*body);
@@ -263,7 +275,7 @@ inline float4 gatherPupil(float2 uv,const device Index& index,const device float
             const unsigned outline=index.outline[id];
             const uint tag=index.material[id];
             if((tag&0x80000000u)!=0u){
-                flux+=rivulet(bead,tag,point,uv,projection,scale.z,field);
+                flux+=rivulet(bead,tag,point,eye,projection,scale.z,scale.w,field,dome);
                 continue;
             }
             if(tag!=0u){

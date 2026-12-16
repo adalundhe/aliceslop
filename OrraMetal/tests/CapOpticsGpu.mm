@@ -247,8 +247,8 @@ void spread( id<MTLDevice> gpu, id<MTLLibrary> lib, id<MTLCommandQueue> queue, i
 					const double u = std::clamp( ( d - .43 ) / .54, 0., 1. );
 					const double edge = u * u * ( 3. - 2. * u );
 					const double strength = double( code & 255u ) / 255.;
-					const double centre = wet ? .23 + .32 * strength : .86 + .13 * strength;
-					exact += 2 * d * ( centre * ( 1. - edge ) + ( .98 + .02 * strength ) * edge ) / 2048;
+					const double centre = wet ? .13 + .32 * strength : .56 + .40 * strength;
+					exact += 2 * d * ( centre * ( 1. - edge ) + ( .76 + .21 * strength ) * edge ) / 2048;
 				}
 				exact *= w::pi;
 				double err = std::abs( area( image ) / exact - 1. );

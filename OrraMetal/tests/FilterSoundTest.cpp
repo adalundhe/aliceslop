@@ -198,7 +198,7 @@ void ledger() {
 		advance( false, false );
 	const auto count = track.opening();
 	const auto& total = read( world, eye ).film().sum;
-	assert( !track.losses() && count >= 6 && count <= 12 && count == total.impacts && total.departures );
+	assert( !track.losses() && count >= 12 && count <= 36 && count == total.impacts && total.departures );
 	std::printf( "Cover 60 s %llu arrivals %llu taps %llu merges %llu departed\n", total.impacts, count,
 				 total.merges, total.departures );
 	for ( int i = 0; i < 240; ++i )
