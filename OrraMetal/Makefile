@@ -52,6 +52,7 @@ TEST_NAMES += ForcePathTest
 TEST_NAMES += GuardWallTest
 TEST_NAMES += UpperCurveTest
 TEST_NAMES += PaviorTest
+TEST_NAMES += RoadMaterialTest
 TEST_NAMES += PavementSectionTest SurfaceLiquidTest LayerExchangeTest
 TEST_NAMES += PavementFlowTest PoreSurfaceTest
 TEST_NAMES += PavementBedTest
