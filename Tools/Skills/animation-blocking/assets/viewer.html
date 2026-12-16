@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wireframe review</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#0c141c;color:#cfdfdf;font:15px -apple-system,BlinkMacSystemFont,sans-serif}body{margin:auto;padding:14px 18px;max-width:1480px}header,section,footer,.tools,.panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{margin:0 0 12px;justify-content:space-between}
+h1{font-weight:600;font-size:20px;color:#fbefdb;margin:0}small{font-size:13px;color:#a2bcc8;letter-spacing:.02em}header small{margin-left:10px}
+#wall{display:grid;grid-template-columns:1.86fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:clamp(300px,calc(100dvh - 245px),1030px)}#wall.solo{grid-template-columns:1fr;grid-template-rows:1fr}.solo .panel:not(:first-child){display:none}
+.panel{position:relative;background:#101a23;border:1px solid #253846;border-radius:7px;min-height:0;min-width:0;overflow:hidden}.panel:first-child{grid-row:1/-1}
+svg{position:absolute;inset:0;display:block;width:100%;height:100%}#main{cursor:grab;touch-action:none}#main:active{cursor:grabbing}.panel small{position:absolute;left:12px;top:8px;pointer-events:none;color:#d1e1e4;background:#101a23c7;border-radius:4px;padding:3px 6px}
+button,select{font:inherit;color:#d3e4e7;border-radius:5px;padding:6px 10px;background:#13232e;border:1px solid #324b59;cursor:pointer;white-space:nowrap}button[aria-pressed=true],button:hover,button:focus-visible,select:hover{background:#183e42;color:#aeefdf;border-color:#6ec7bd}#play{min-width:80px;background:#8bdece;color:#0c2629;font-weight:600}label{display:flex;gap:5px;align-items:center}input{accent-color:#8bdece;cursor:pointer}#phase{min-width:100px;flex:1}#count{font:14px ui-monospace,monospace;white-space:nowrap}#moment{min-width:180px;font-size:14px;color:#bcd1d4}#tools,.tools,section{margin-top:10px;gap:7px}footer{margin:12px 0 0;justify-content:space-between;line-height:1.4}.key{display:flex;gap:15px;align-items:center;font-size:14px}.key span:before{content:'';display:inline-block;margin:0 6px 3px 0;width:18px;background:currentColor;height:3px;border-radius:3px}
+@media(max-width:740px){body{font-size:13px;padding:8px}#wall{height:65vh;grid-template-columns:1fr 1fr;grid-template-rows:1.6fr 1fr}.panel:first-child{grid-column:1/-1;grid-row:1}button,select{padding:5px 7px}.panel small{font-size:11px;left:3px;top:0}#moment{min-width:auto}small{font-size:12px}header small{display:block;margin:3px 0}.tools{gap:6px}}
+</style>
+<header><h1 id="name"></h1>
+<div class="key" id="legend"></div></header>
+<div id="wall">
+<div class="panel"><svg id="main" aria-label="Drag to rotate the main view"></svg><small id="reading">Left profile</small></div>
+<div class="panel"><svg id="front" aria-label="Front view synced to the main view"></svg><small>Front</small></div>
+<div class="panel"><svg id="alt" aria-label="Three-quarter view synced to the main view"></svg><small>Three-quarter</small></div>
+</div>
+<section id="timeline">
+<button id="play">Pause</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button><button id="reset">Start</button>
+<select id="speed" aria-label="Playback rate"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<input type="range" id="phase" min="0" max="0" value="0" aria-label="Step through the animation">
+<output id="count"></output><span id="moment"></span></section>
+<div class="tools"><button data-angle="0">Left</button><button data-angle="38">Three-quarter</button><button data-angle="90">Front</button><button data-angle="180">Right</button><button data-angle="-90">Back</button>
+<label><input type="checkbox" id="marks" checked>Joints</label><label><input type="checkbox" id="travel">Fixed camera</label><label><input type="checkbox" id="solo">Single view</label></div>
+<div class="tools" id="steps"></div>
+<footer><small id="hints">Drag the main view to rotate. Space pauses. Arrow keys step one frame at a time.</small><small><span id="source"></span></small></footer>
+<script type="application/json" id="take">TAKE_DATA</script>
+<script>WIRE_CORE
+const $=id=>document.getElementById(id)
+const data=JSON.parse($('take').textContent)
+const {view,marks,colors}=wireStudy(data)
+const cap=data.frames.length-1
+$('name').textContent=document.title=data.title
+$('source').textContent=data.source+' · '+(cap?data.fps+' fps · '+(data.loop?'Loop':'Single pass'):'Static pose')
+$('phase').max=cap
+if(!cap){$('timeline').style.display='none';$('steps').style.display='none';$('hints').textContent='Drag the main view to rotate.'}
+for(const name of new Set(data.tracks.map(t=>t.group))){
+ const tag=document.createElement('span')
+ tag.style.color=colors[name]
+ tag.textContent=name[0].toUpperCase()+name.slice(1)
+ $('legend').append(tag)
+}
+for(const f of marks) {
+ const b=document.createElement('button')
+ b.textContent='F'+String(f).padStart(3,'0')
+ b.dataset.f=f
+ $('steps').append(b)
+}
+let frame=0,yaw=0,prev=null,drag=null,on=true,dirty=true
+let stage=$('main'),alt=$('alt'),front=$('front')
+const names=new Map([[0,'Left profile'],[38,'Three-quarter'],[90,'Front'],[180,'Right profile'],[-180,'Right profile'],[-45,'Rear three-quarter'],[-90,'Back']])
+function draw(){
+ dirty=false
+ const f=Math.min(cap,Math.floor(frame)),single=$('solo').checked
+ $('wall').classList.toggle('solo',single);$('count').textContent=String(f).padStart(3,'0')+' / '+cap
+ $('phase').value=f;$('reading').textContent=names.get(yaw)||yaw+'°'
+ $('moment').textContent=(f/data.fps).toFixed(3)+' s'
+ for(const [cv,angle] of single?[[stage,yaw]]:[[stage,yaw],[front,90],[alt,38]]){
+  const w=cv.clientWidth||720,h=cv.clientHeight||540
+  cv.setAttribute('viewBox','0 0 '+w+' '+h)
+  cv.innerHTML=view(f,angle,w,h,cv===stage&&$('travel').checked,$('marks').checked)
+ }
+ for(const b of document.querySelectorAll('button[data-angle]'))b.setAttribute('aria-pressed',Number(b.dataset.angle)===yaw)
+}
+function roll(now){
+ if(prev!==null&&on) {
+  let next=frame+(now-prev)*.001*data.fps*Number($('speed').value)
+  if(next>=cap+1){
+    if(data.loop)next%=cap+1
+    else{next=cap;run(false)}
+  }
+  if(Math.floor(next)!==Math.floor(frame))dirty=true
+  frame=next
+ }
+ if(dirty)draw()
+ prev=now;requestAnimationFrame(roll)
+}
+function run(a){if(a&&frame>=cap)frame=0;on=a&&cap>0;prev=null;$('play').textContent=on?'Pause':'Play';dirty=true}
+function seek(n){run(false);frame=Math.max(0,Math.min(cap,n));draw()}
+function angle(a){yaw=Math.round(a);if(yaw>180||yaw< -180)yaw=((yaw+180)%360+360)%360-180;dirty=true}
+$('prev').onclick=()=>seek(Math.floor(frame)-1);$('next').onclick=()=>seek(Math.floor(frame)+1)
+$('play').onclick=()=>run(!on);$('reset').onclick=()=>seek(0)
+$('phase').oninput=e=>seek(+e.currentTarget.value)
+for(const id of ['marks','travel','solo'])$(id).onchange=()=>{dirty=true}
+for(const b of document.querySelectorAll('button[data-angle]'))b.onclick=()=>angle(+b.dataset.angle)
+for(const b of document.querySelectorAll('button[data-f]'))b.onclick=()=>seek(+b.dataset.f)
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag=[yaw,e.clientX]}
+stage.onpointermove=e=>{if(drag)angle(drag[0]+(e.clientX-drag[1])*275/stage.clientWidth)}
+stage.onpointercancel=stage.onlostpointercapture=stage.onpointerup=()=>{drag=null}
+window.addEventListener('resize',()=>{dirty=true})
+window.addEventListener('keydown',e=>{
+ if(/INPUT|BUTTON|SELECT/.test(e.target.tagName)&&e.code==='Space'||e.target.tagName==='SELECT')return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(Math.floor(frame)+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?6:1))}
+ if(e.code==='Space'){e.preventDefault();run(!on)}
+})
+document.addEventListener('visibilitychange',()=>{prev=null})
+run(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);draw();requestAnimationFrame(roll)</script></html>

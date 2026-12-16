@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animation Blocking"
+  short_description: "Review character motion in synchronized wireframe views"
+  default_prompt: "Use $animation-blocking to show my character’s motion in a rotating wireframe, matched frame sheets and a playable loop before dressing the rig."

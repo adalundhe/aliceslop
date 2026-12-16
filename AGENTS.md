@@ -10,6 +10,10 @@ Keep common behavior, units, state and timing with the system that owns them. Gi
 
 Verify the original failure and exercise the shared behavior on a different asset, configuration or scene. Include a case that should stay unchanged. Check the actual live and recorded paths and report what remains unverified.
 
+## Review the movement before dressing it
+
+For every new or revised character animation, use [animation-blocking](Tools/Skills/animation-blocking/SKILL.md). Start with the character's proportions and an unobstructed true side view. Show the user a numbered sequence and a playable multi-angle wireframe early, with an offline copy that works away from the development machine. Keep approved poses separate from proposed transitions. Verify the result on the fully dressed character in motion.
+
 ## One Nell in the playable Yard and in films
 
 - Author **every requested animation from scratch**, including starts, stops, handoffs and recovery to idle. Retired Yard routines and recordings are comparison evidence only. Do not replay, retime, rename, layer corrections on, or fall back to legacy animation. Remove obsolete implementations, assets, formulas and selection paths when replacing a movement. Check alternate launchers, command-line switches, defaults and the final frame after user input stops. Make a missing required input fail clearly. Do not silently draw a substitute.
