@@ -98,6 +98,15 @@ struct Bead {
 	bool satellite{}, separating{};
 	Neck neck{};
 };
+// Residual wetting at a pinned contact on the treated glass. Vary the
+// footprint per contact, not per frame or screen coordinate. Position,
+// wet volume and the fitted height must still describe one cap.
+inline float restingFoot( unsigned key, const Coating& coat ) {
+	if ( !key || coat.cosine < .66f )
+		return coat.foot;
+	const float patch = wetVariation( key, 12u );
+	return coat.foot * ( .805f + .36f * patch );
+}
 inline float runoutTime( const Bead& b ) {
 	return .037f + .043f * rimStrength( b.signature );
 }
@@ -241,7 +250,7 @@ inline void advanceLine( Bead& b, V2 initial, V2 g, const Design& a, const Coati
 	// Approximate a mobile contact with one area-preserving mode. Use
 	// the resting length during the thin initial spread. Dynamic line
 	// drag and hydrostatic force act along their respective directions.
-	const float r = coat.foot * std::cbrt( b.mm3 ) * .001f;
+	const float r = restingFoot( b.signature, coat ) * std::cbrt( b.mm3 ) * .001f;
 	const float resist = a.viscosityPaS * a.drag;
 	const V2 slip = ( initial + b.velocity ) * .0005f;
 	const V2 shear = slip * ( resist / a.tensionNm );
@@ -259,7 +268,20 @@ inline void advanceLine( Bead& b, V2 initial, V2 g, const Design& a, const Coati
 	}
 	const V2 rear = b.pinningMm / ( 2.f * r * 1000.f );
 	const float pull = b.signature ? .54f + 1.41f * wetVariation( b.signature, 6u ) : 1.f;
-	const V2 target = ready( coat.cosine ) * stretched( 1.25f * pressure + pull * ( 20.f * shear + rear ) );
+	// The advancing edge is fed by the incoming tangent while the rear
+	// contact is pinned. The local wetting direction breaks axial symmetry
+	// on a normal hit. Relax it into the actual slide after the sheet opens.
+	V2 feed{};
+	if ( b.signature && b.impact.toPeak > 0.f && b.age < 2.f * b.impact.toPeak ) {
+		const float u = b.age / b.impact.toPeak;
+		const float bias = wetVariation( b.signature, 13u );
+		const float heading = 2.f * pi * wetVariation( b.signature, 14u );
+		const V2 axis{ std::cos( heading ), std::sin( heading ) };
+		feed = u * ( 2.f - u ) *
+			   ( ( .20f + .62f * bias ) * b.impact.incidence + ( .13f + .73f * bias * bias ) * axis );
+	}
+	const V2 target =
+		ready( coat.cosine ) * stretched( feed + 1.25f * pressure + pull * ( 20.f * shear + rear ) );
 	const V2 change = target - b.stretch;
 	const float slope = ( 1.f - coat.cosine * coat.cosine ) * ( 2.f + coat.cosine );
 	// As the contact arrests it can keep a residual deformation within
@@ -275,7 +297,7 @@ inline void advanceLine( Bead& b, V2 initial, V2 g, const Design& a, const Coati
 	b.stretch += change * ( ( 1.f - stop / norm ) * -std::expm1( -dt / time ) );
 }
 inline V2 lineImpulse( const Bead& b, const Design& a, const Coating& coat ) {
-	const float r = coat.foot * std::cbrt( b.mm3 ) * .001f;
+	const float r = restingFoot( b.signature, coat ) * std::cbrt( b.mm3 ) * .001f;
 	const V2 v = b.velocity * .001f;
 	return ready( coat.cosine ) * stretched( v * ( density * simd_length( v ) * r / a.tensionNm ) );
 }
@@ -510,7 +532,7 @@ inline float recoilTime( const Bead& b, const Design& a, const Coating& coat ) {
 	const float inertia = std::sqrt( density * 1.e-9f * b.mm3 / a.tensionNm );
 	const float gradient = std::max( .001f, ( 1.f - coat.cosine * coat.cosine ) * ( 2.f + coat.cosine ) );
 	const float line = 2.f * a.viscosityPaS * a.drag / pi;
-	const float viscous = .001f * line * coat.foot * ell / a.tensionNm;
+	const float viscous = .001f * line * restingFoot( b.signature, coat ) * ell / a.tensionNm;
 	// For x(t)=(1+t/tau) exp(-t/tau), the maximum slope is 1/(e tau).
 	// cos(theta) is at most 1, so capillary drive cannot exceed
 	// gamma (1-cos(theta_r)). Linearise separately at arrest.
@@ -521,8 +543,9 @@ inline float recoilTime( const Bead& b, const Design& a, const Coating& coat ) {
 
 inline void shape( Bead& b, const Design& a, const Coating& coat ) {
 	const float length = std::cbrt( b.mm3 );
-	b.radiusMm = coat.foot * length;
-	b.cosine = coat.cosine;
+	const float footprint = restingFoot( b.signature, coat );
+	b.radiusMm = footprint * length;
+	b.cosine = footprint == coat.foot ? coat.cosine : capCosine( 1.f, footprint );
 	// Transient contact spreads before relaxing on a capillary time.
 	// Invert V=pi*h*(3*a*a+h*h)/6, rather than changing the volume.
 	const float tau = recoilTime( b, a, coat );
@@ -608,7 +631,7 @@ inline void join( Bead& a, const Bead& b, const Design& design, const Coating& c
 	if ( collectTip || neck.seconds > 0.f ) {
 		// Preserve the joined footprint at contact. A tiny deposit
 		// cannot restart the impact spread of a much larger cap.
-		const float rest = coat.foot * std::cbrt( combined );
+		const float rest = restingFoot( w > .5f ? b.signature : a.signature, coat ) * std::cbrt( combined );
 		a.impact.ratio = std::max( 1.f, std::hypot( a.radiusMm, b.radiusMm ) / rest );
 	}
 	if ( w > .5f ) {
@@ -843,8 +866,15 @@ inline void supply( Film& film, const Design& a, const Coating& coat, const Film
 			if ( tag ) {
 				hit.incidence = f.mount.tangent( b.relativeMps ) / simd_length( b.relativeMps );
 				const float looseness = wetVariation( tag, 1u );
-				const float spread = .24f + .33f * looseness + .18f * wetVariation( tag, 3u );
-				hit.ratio = 1.f + spread * ( hit.ratio - 1.f );
+				const float mobile = wetVariation( tag, 3u );
+				const float spread = .075f + .165f * looseness + .51f * mobile * mobile;
+				const float foot = restingFoot( tag, coat );
+				const float gain = spread * std::max( 0.f, hit.ratio * coat.foot / foot - 1.f );
+				// Limit only the excess above the wet footprint. On a large hit the
+				// same momentum is distributed across a wider contact.
+				const float excess = gain * foot * r * std::cbrt( sphere );
+				const float capillary = 1000.f * std::sqrt( a.tensionNm / ( density * 9.80665f ) );
+				hit.ratio = 1.f + gain / std::hypot( 1.f, excess / capillary );
 				hit.toPeak += .041f + .079f * wetVariation( tag, 4u ) + 2.25f * inertia;
 			}
 
@@ -1003,7 +1033,7 @@ inline void collectTrace( Film& film, Bead& b ) {
 inline void recedingEdge( Film& f, Bead& b, const Design& a, const Coating& coat ) {
 	if ( !b.signature || b.impact.ratio < 1.3f || !b.source )
 		return;
-	const float radius = coat.foot * std::cbrt( b.mm3 );
+	const float radius = restingFoot( b.signature, coat ) * std::cbrt( b.mm3 );
 	const ContactLine front( b );
 	const V2 travel = simd_length_squared( b.stretch ) > 1.e-8f ? simd_normalize( b.stretch ) : V2{ 0, 1 };
 	const float retreat = std::clamp( ( b.impact.ratio - 1.f ) / 1.8f, 0.f, 1.f );
@@ -1051,7 +1081,7 @@ inline void drawOut( Film& f, Bead& b, V2 at, float dt, const Design& a, const C
 	if ( !( length > dt * .7f ) )
 		return;
 	const float slip = length / ( dt * 1000.f );
-	const float radius = coat.foot * std::cbrt( b.mm3 );
+	const float radius = restingFoot( b.signature, coat ) * std::cbrt( b.mm3 );
 	const float grain = float( b.signature & 255u ) / 255.f;
 	const float capillary = a.viscosityPaS * slip / a.tensionNm;
 	const float height = std::min( .081f, ( 7.4f + 8.6f * grain ) * radius * std::pow( capillary, 2.f / 3.f ) );

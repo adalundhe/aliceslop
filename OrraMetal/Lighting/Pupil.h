@@ -75,10 +75,10 @@ inline Modes rimModes( unsigned mark ) {
 	// can develop narrower fingers. Both retain q^2 mean one. No two
 	// harmonics differ by one, keeping its first moment zero.
 	const float fine = finger * finger;
-	const float a = 1.02f - .70f * fine;
-	const float b = .135f + .83f * fine;
-	const float c = .035f + .245f * fine;
-	const float d = .04f + .29f * bend;
+	const float a = 1.02f - .28f * fine;
+	const float b = .07f + .39f * fine;
+	const float c = .013f + .073f * fine;
+	const float d = .04f + .16f * bend;
 	const float size = ( .022f + .189f * rimRecoil( mark ) ) * ( .81f + .33f * rimStrength( mark ) );
 	return { a * size, b * size, c * size, d * size,
 			 1.f / sqrt( 1.f + .5f * size * size * ( a * a + b * b + c * c + d * d ) ) };
@@ -120,7 +120,7 @@ inline Runner runner( WetFoot foot, unsigned mark ) {
 	const float spread = rimRecoil( mark );
 	const float pull = foot.stretch - 1.f;
 	const float retreat = ( 1.f - spread ) * ( 1.f - spread );
-	const float tail = pull * retreat * 1.16f;
+	const float tail = pull * retreat * ( .78f + .86f * wetVariation( mark, 15u ) );
 	// Offset from the rear cubic averaged over a unit paraboloid.
 	return { 1.f + pull * ( .052f + .65f * spread ), tail, .0485043636f * tail };
 }
