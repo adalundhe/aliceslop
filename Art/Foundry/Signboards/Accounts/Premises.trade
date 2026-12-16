@@ -1,0 +1,482 @@
+# A group gives category, sites, districts, media, layouts, quality, proprietor forms, attendance and flags.
+# Each account gives stable key, inscription, compact face, emblem, goods line and service line.
+@provisions|shop stall|*|painted gilt glass glass_gilt paper|fascia hanging panel window door label|sound|initial name family company partners|provision|retail groceries counter
+tea|Tea Merchants|Tea|teapot|China & Indian Teas|Choice Pekoe by the Chest
+grocer|Family Grocers|Grocer|scales|Teas Sugars & Spices|Orders called for
+coffee|Coffee Roasters|Coffee|teapot|Plantation & Mocha|Fresh roasted daily
+sugar|Sugar Dealers|Sugars|scales|Loaf & Moist Sugars|Crushed to order
+spice|Spice Merchants|Spices|mortar|Cinnamon Cloves & Mace|Ground on the premises
+italian|Italian Warehouse|Olive Oil|bottle|Macaroni & Foreign Fruits|Salad Oil in Flasks
+pickle|Pickle Makers|Pickles|bottle|Walnuts & Piccalilli|Jars taken in exchange
+mustard|Mustard & Vinegar|Mustard|mortar|Durham & Brown Mustard|Pure Malt Vinegar
+dried_fruit|Foreign Fruiterers|Fruits|scales|Valentias & Muscatels|Figs by the Drum
+provision|Provision Merchants|Provisions|cow|Hams Tongues & Butter|Family Orders executed
+oilman|Oil & Colour Men|Oilmen|bottle|Soap Starch & Lamp Oil|Oil delivered in Cans
+tobacco|Tobacconists|Tobacco|crown|Shag Snuffs & Cigars|Mixtures put up to order
+@market|shop stall|bell quay gardens station vale|painted glass paper|fascia hanging panel window door label|plain|initial name madam partners|fresh|retail fresh perishables
+butcher|Family Butchers|Meat|cow|Prime Beef & Mutton|Joints cut to order
+pork|Pork Butchers|Pork|scales|Pork Pies & Sausages|Brawn made daily
+tripe|Tripe Dressers|Tripe|scales|Honeycomb Tripe|Hot every evening
+poultry|Poulterers|Poultry|sheaf|Fowls Ducks & Geese|Birds dressed for table
+game|Game Dealers|Game|sheaf|Hares & Wild Fowl|Game in season
+fish|Fishmongers|Fish|fish|Soles Turbot & Plaice|Fish dressed to order
+oyster|Oyster Rooms|Oysters|shell|Native & Rock Oysters|Opened while you wait
+eel|Eel Pie House|Eel Pies|fish|Stewed & Jellied Eels|Pies to take home
+shellfish|Shell Fish Dealers|Shrimps|shell|Whelks Cockles & Prawns|Boiled twice daily
+green|Greengrocers|Greens|sheaf|Vegetables & Salad Herbs|Market Produce daily
+potato|Potato Salesmen|Potatoes|scales|Kidneys & Flukes|By the Stone or Sack
+fruit|Fruiterers|Fruit|rose|Dessert & Bottling Fruit|Baskets for presents
+@dairy|shop domestic stall|bell gardens station vale opera|painted glass gilt paper|fascia hanging panel window door label|sound|initial name madam family|fresh|retail fresh dairy
+dairy|Country Dairy|Dairy|cow|New Milk & Cream|Two rounds daily
+milk|Milk Purveyors|Milk|cow|Morning Milk|Families supplied
+butter|Buttermen|Butter|cow|Dorset & Irish Butter|Fresh from the Dairy
+cheese|Cheesemongers|Cheese|cow|Stilton & Cheshire|Cut from the Round
+egg|Egg Merchants|Eggs|scales|English & French Eggs|By the Dozen or Hundred
+ice|Ice Merchants|Ice|star|Lake & Block Ice|Ice Safes supplied
+@bakers|shop domestic|*|painted gilt glass paper|fascia hanging panel window door label|sound|initial name family partners|bread|bakery oven retail
+bread|Bakers|Bread|loaf|Household & Wheaten|Delivery by Cart
+fancy_bread|Fancy Bread Bakers|Rolls|loaf|French Rolls & Twists|Hot for breakfast
+muffin|Muffin Bakers|Muffins|loaf|Crumpets & Tea Cakes|Baked each afternoon
+pastry|Pastry Cooks|Pastry|loaf|Patties & Fruit Tarts|Suppers sent out
+biscuit|Biscuit Bakers|Biscuits|sheaf|Captains & Abernethys|Packed in Tins
+cake|Bride Cake Makers|Cakes|rose|Iced & Ornamented Cakes|Weddings attended
+@dining|shop hall upper|*|painted gilt glass glass_gilt paper|fascia hanging panel window door label|sound|house initial name madam|dining|refreshments public tables
+dining|Dining Rooms|Dinners|bell|Roast & Boiled|Hot Joints at Noon
+coffee_rooms|Coffee Rooms|Coffee|teapot|Coffee Bread & Butter|Early Breakfasts
+tea_rooms|Tea Rooms|Tea|teapot|Tea & Light Refreshments|Ladies Room above
+chop|Chop House|Chops|cow|Steaks & Chops|From the Gridiron
+supper|Supper Rooms|Suppers|bell|Welsh Rarebits|Private Room upstairs
+cook|Cook Shop|Cookery|loaf|Hot Pies & Puddings|Dinners taken in to bake
+soup|Soup House|Soups|teapot|Pea Soup & Broth|A Basin with Bread
+vegetarian|Vegetarian Restaurant|Dinners|sheaf|Vegetable Dinners|No charge for Bread
+temperance|Temperance Rooms|Cocoa|teapot|Cocoa & Coffee|Reading Room within
+refresh|Refreshment Bar|Buffet|bottle|Buns & Lemonade|Hampers for Travellers
+confection|Confectioners|Sweets|rose|Barley Sugar & Drops|Bonbons in Fancy Boxes
+ices|Ice Saloon|Ices|shell|Water & Cream Ices|Parties supplied
+@hospitality|hall shop|*|painted gilt glass glass_gilt cast paper|fascia hanging panel window door label|sound|hotel|inn|licensed public house
+inn|Family Inn|Inn|bell|Good Beds & Stabling|Ordinaries at One
+ale|Ale & Porter House|Ales|sheaf|Mild & Bitter Ales|Jug Department
+wine_vault|Wine Vaults|Wines|bottle|Port Sherry & Madeira|The Bottle Department
+tavern|Tavern|Tavern|anchor|Ales Stout & Porter|Club Room to Let
+beer|Beer Retailer|Beer|sheaf|Table Beer & Porter|Casks sent out
+spirit|Wine & Spirit Stores|Spirits|bottle|Old Brandy & Hollands|Bottled on the premises
+@lodging|domestic upper hall|*|painted glass gilt paper|fascia hanging panel window door label|plain|madam initial name house|house|lodging domestic
+rooms|Furnished Apartments|Rooms|key|Sitting & Bed Rooms|By the Week
+board|Boarding House|Board|bell|Board & Residence|A Table kept
+lodging|Lodging House|Beds|key|Single Beds|Terms by the Night
+hotel|Commercial Hotel|Hotel|bell|Sample Rooms|Porter in attendance
+family_hotel|Private Hotel|Hotel|key|Suites for Families|Terms on application
+lodger|Apartments to Let|To Let|key|First Floor Front|Enquire within
+@clothing|shop upper domestic|bell gardens vale station opera|painted gilt glass paper|fascia hanging panel window door label|sound|madam sisters name initial|retail|needlework fittings made_to_measure
+dress|Dressmakers|Dresses|scissors|Silk & Stuff Dresses|Patterns fitted
+mantle|Mantle Makers|Mantles|reel|Capes & Dolmans|Made to measure
+milliner|Milliners|Hats|hat|Bonnets & Head Dresses|Bonnets remodelled
+straw|Straw Bonnet Makers|Straw Hats|hat|Leghorn & Dunstable|Straws cleaned & blocked
+corset|Stay Makers|Stays|reel|French & English Corsets|Fitting Room above
+habit|Habit Makers|Habits|horseshoe|Riding Habits|Amazons made to order
+robe|Robe Makers|Robes|spool|Gowns Hoods & Bands|Robes for hire
+linen|Ladies Outfitters|Linen|spool|Fine Body Linen|Trousseaux prepared
+child|Baby Linen Warehouse|Baby Linen|reel|Infants Robes & Caps|Baskets completely fitted
+needle|Plain Needlework|Sewing|scissors|Shirts & Underlinen|Marking neatly done
+mourning|Family Mourning|Mourning|urn|Crape & Bombazine|Orders at short notice
+fur|Furriers|Furs|hat|Muffs & Tippets|Furs relined & stored
+@outfitting|shop upper|bell quay station opera gardens|painted gilt glass glass_gilt cut paper|fascia hanging panel window door label|fine|initial name family partners|fine|clothing fittings tailoring
+tailor|Merchant Tailors|Tailors|scissors|Coats & Waistcoats|Patterns sent by post
+clothier|Clothiers|Clothing|scissors|Ready Made Clothing|Boys Suits a speciality
+breeches|Breeches Makers|Breeches|horseshoe|Buckskin & Cord|Riding Trousers strapped
+shirt|Shirt Makers|Shirts|spool|Dress & Flannel Shirts|Own Linen made up
+collar|Collar Manufacturers|Collars|reel|Cuffs Fronts & Collars|Patterns kept
+hosiery|Hosiers|Hosiery|spool|Merino & Silk Hose|Socks hand knitted
+hat|Hatters|Hats|hat|Silk & Felt Hats|Hats ironed
+cap|Cap Makers|Caps|hat|Travelling & Yacht Caps|Crests worked
+glove|Glovers|Gloves|scissors|Kid & Dogskin Gloves|Gloves fitted
+neckwear|Cravat Makers|Ties|reel|Scarves Stocks & Bows|Colours to pattern
+outfit|General Outfitters|Outfits|anchor|Colonial Outfits|Sea Chests fitted
+umbrella|Umbrella Makers|Umbrellas|rose|Parasols & Sunshades|Frames re-covered
+@drapery|shop warehouse|bell gardens station opera|painted gilt glass glass_gilt cut paper|fascia hanging panel window door yard label|fine|company family partners brothers|retail|retail textiles yardage
+draper|Linen Drapers|Drapery|reel|Shirtings & Sheetings|Sold by the Piece
+woollen|Woollen Drapers|Cloths|scissors|Broad Cloths & Tweeds|West of England Goods
+silk|Silk Mercers|Silks|spool|Plain & Figured Silks|Shades matched
+haberdasher|Haberdashers|Threads|reel|Needles Tapes & Pins|Small Wares by the Gross
+lace|Lace Dealers|Laces|spool|Honiton & Maltese Lace|Edgings & Insertions
+ribbon|Ribbon Merchants|Ribbons|reel|Velvets & Ribbons|Lengths cut
+trimming|Trimming Warehouse|Trimming|spool|Fringes Gimps & Braids|Colours matched to Silk
+buttons|Button Factors|Buttons|pearl|Horn Pearl & Jet|Buttons covered
+wool|Berlin Wool Depot|Wools|reel|Crewels & Tapestry Wool|Canvas marked
+prints|Print Warehouse|Prints|spool|Chintzes & Calicoes|Remnants on Fridays
+shawl|Shawl Warehouse|Shawls|spool|Paisley & Cashmere|Long & Square Shawls
+blanket|Blanket Warehouse|Blankets|sheaf|Welsh Flannels|Bedding by the Pair
+@domestic|domestic upper shop|*|painted glass paper|fascia hanging panel window door label|plain|madam sisters name initial|call|domestic handwork orders
+lace_mend|Lace Mender|Lace|scissors|Veils & Flounces|Lace made up again
+darning|Invisible Mending|Mending|reel|Cloth & Damask|Holes re-woven
+embroidery|Embroidery Rooms|Embroidery|spool|Monograms & Crests|Own Linen embroidered
+pleat|Plaiting Rooms|Plaiting|reel|Frills & Flounces|Knife & Box Plaits
+flower|Artificial Florists|Flowers|rose|Silk Blooms & Leaves|Bridal Wreaths made
+feather|Feather Dressers|Plumes|hat|Ostrich Feathers|Curled & dyed
+wig|Hair Workers|Hair|scissors|Plaits & Fringes|Combings made up
+wash|Clear Starching|Starch|spool|Lace & Fine Muslin|Caps got up
+laundry|Family Laundry|Laundry|reel|Shirts & Table Linen|Baskets fetched
+glove_clean|Glove Cleaners|Gloves|scissors|White & Coloured Kid|Cleaned in one day
+stain|French Cleaning|Cleaning|brush|Silk & Satin Dresses|Spots removed
+rug_mend|Carpet Menders|Carpets|spool|Carpets sewn & laid|Borders altered
+@leather|shop upper yard|bell quay station vale opera|painted gilt glass paper|fascia hanging panel door window yard label|sound|initial family brothers partners|craft|leather repairs artisan
+boot|Boot Makers|Boots|boot|Hand Sewn Boots|Repairs while you wait
+shoe|Ladies Shoemakers|Shoes|boot|Slippers & Walking Shoes|Made upon the Last
+last|Last Makers|Lasts|boot|Boot Trees & Lasts|Models copied
+grindery|Grindery Dealers|Grindery|boot|Awls Wax & Hemp|Boot Nails by Weight
+leather|Leather Sellers|Leather|boot|Calf Kid & Sole Butts|Skins sold singly
+saddle|Saddlers|Saddles|horseshoe|Side Saddles & Bridles|Saddles re-stuffed
+harness|Harness Makers|Harness|horseshoe|Gig & Cart Harness|Repairs in the Yard
+collar_horse|Horse Collar Makers|Collars|horseshoe|Cart & Van Collars|Fitted at the Stable
+trunk|Trunk Makers|Trunks|key|Portmanteaux & Boxes|Initials painted
+bag|Travelling Bag Makers|Bags|key|Dressing & Gladstone Bags|Locks fitted
+case|Case Makers|Cases|watch|Instrument & Jewel Cases|Fitted to pattern
+purse|Fancy Leather Goods|Purses|pearl|Purses & Pocket Books|Names stamped in Gold
+@beauty|shop upper|bell station opera gardens|painted gilt glass glass_gilt cut paper|fascia hanging panel window door label|fine|name madam company partners|fine|retail display fittings
+perfume|Perfumers|Scents|rose|Violet Water & Essences|Bottles replenished
+hair|Hairdressers|Hair|scissors|Cutting & Curling|Separate Ladies Room
+shave|Shaving Rooms|Barber|scissors|Hair Cutting & Shaving|Razors set
+toilet|Toilet Requisites|Soaps|bottle|Toilet Soaps & Sponges|Travelling Cases filled
+ornament|Fancy Repository|Fancies|pearl|Fans & Fancy Goods|Presents for all Ages
+fan|Fan Makers|Fans|rose|Painted & Lace Fans|Mounts repaired
+comb|Comb Manufacturers|Combs|brush|Horn & Tortoiseshell|Broken Teeth replaced
+brush|Brush Makers|Brushes|brush|Hair & Clothes Brushes|New Backs fitted
+toy|Toy Dealers|Toys|star|Dolls & Noah's Arks|Mechanical Toys repaired
+doll|Dolls Hospital|Dolls|star|Wax & China Dolls|Heads & Limbs fitted
+bazar|Fancy Bazaar|Bazaar|crown|Work Boxes & Albums|Goods marked in Figures
+jewel|Jewellers|Jewels|pearl|Rings & Brooches|Stones re-set
+@precision|shop upper office|bell opera gardens station|painted gilt glass glass_gilt incised cast cut paper|fascia hanging panel door window label|fine|name initial family partners|fine|precision workshop retail
+watch|Watch Makers|Watches|watch|English Patent Levers|Watches cleaned & rated
+clock|Clock Makers|Clocks|watch|Hall & Mantel Clocks|Clocks wound by the year
+chrono|Chronometer Makers|Time|watch|Deck Watches|Rates ascertained
+optician|Opticians|Optics|spectacles|Spectacles & Eye Glasses|Glasses fitted
+glass_grind|Lens Grinders|Lenses|spectacles|Microscope Objectives|Lenses re-polished
+telescope|Telescope Makers|Glasses|spectacles|Field & Opera Glasses|Tubes re-covered
+barometer|Barometer Makers|Weather|watch|Marine & Wheel Barometers|Tubes refilled
+mathematical|Mathematical Instruments|Rules|quill|Dividers & Drawing Pens|Cases to order
+survey|Surveying Instruments|Levels|spectacles|Levels Chains & Tapes|Instruments adjusted
+scale|Scale Makers|Scales|scales|Balances & Weights|Scales adjusted
+silver|Silversmiths|Silver|pearl|Spoons & Table Plate|Family Crests engraved
+lapidary|Lapidaries|Gems|pearl|Agates & Cornelians|Stones cut & polished
+@medical|shop upper office domestic|*|painted gilt glass glass_gilt incised cast paper|fascia hanging panel window door label|sound|initial name partners|call|professional appointments
+chemist|Chemists & Druggists|Chemist|mortar|Drugs & Patent Medicines|Prescriptions dispensed
+herbal|Herbalists|Herbs|mortar|Dried Herbs & Roots|Herb Teas in Packets
+druggist|Dispensing Chemists|Drugs|bottle|Mineral Waters|Medicine Chests fitted
+dentist|Dental Surgeons|Dentist|pearl|Artificial Teeth|Consulting Rooms
+dentures|Dental Mechanics|Dental|pearl|Dental Requisites|Repairs for the Profession
+surgeon|Surgeon|Surgery|mortar|Consulting Rooms|Ring the Surgery Bell
+nurse|Nurses Registry|Nurses|bell|Monthly & Sick Nurses|Enquiries received
+hospital|Provident Dispensary|Dispensary|mortar|Subscribers Entrance|Tickets at the Office
+vet|Veterinary Surgeon|Veterinary|horseshoe|Infirmary for Horses|Entrance in the Yard
+truss|Truss Makers|Supports|scissors|Elastic Stockings|Private Fitting Room
+hearing|Aural Instrument Makers|Hearing|bell|Ear Trumpets & Tubes|Instruments for Trial
+bath|Bathing Establishment|Baths|shell|Hot Cold & Shower Baths|Private Rooms
+@letterpress|shop upper works yard|bell station quay opera|painted gilt glass cast paper|fascia hanging panel window door yard label|sound|initial family partners brothers|craft|printing trade orders
+printer|Letterpress Printers|Printing|quill|Bills Cards & Circulars|Proofs sent out
+bill|Theatrical Printers|Play Bills|star|Programmes & Posters|Day Bills at short notice
+music_print|Music Printers|Music|lyre|Songs & Pianoforte Pieces|Parts printed separately
+litho|Lithographers|Lithos|quill|Maps & Plans|Drawings transferred
+engrave|Copper Plate Engravers|Engraver|quill|Visiting & At Home Cards|Plates kept
+woodcut|Wood Engravers|Blocks|quill|Cuts for the Press|Illustrations on Wood
+type|Type Founders|Type|book|Book & Fancy Letter|Specimen Books ready
+rule|Machine Rulers|Ruling|quill|Ledgers & Day Books|Ruled to Pattern
+bind|Bookbinders|Binding|book|Morocco & Calf|Volumes re-backed
+gild|Book Edge Gilders|Gilding|book|Plain & Gauffered Edges|Trade Work only
+marble|Paper Marblers|Marbling|book|Comb & Shell Papers|Edges marbled
+box|Cardboard Box Makers|Boxes|spool|Bonnet & Mantle Boxes|Labels pasted within
+@papers|shop stall upper|*|painted glass gilt glass_gilt paper|fascia hanging panel window door label|sound|company family name initial|retail|print retail subscriptions
+books|Booksellers|Books|book|New & Standard Works|Libraries purchased
+used_book|Second Hand Books|Old Books|book|Odd Volumes|Books exchanged
+stationery|Stationers|Stationery|quill|Note Paper & Envelopes|Monograms impressed
+law_stationer|Law Stationers|Law Forms|scales|Deeds & Brief Paper|Engrossing executed
+periodical|Newsagents|News|book|Morning & Evening Papers|Papers left at the door
+library|Circulating Library|Library|book|New Novels|Terms by the Quarter
+map|Map Sellers|Maps|quill|Plans & County Maps|Mounted on Linen
+print_dealer|Print Sellers|Engravings|brush|Etchings & Proofs|Portfolios on view
+scrap|Fancy Stationery|Albums|rose|Scraps & Valentines|Cards in Boxes
+paper|Paper Dealers|Paper|reel|Cartridge & Wrapping|Paper by the Ream
+ink|Ink Manufacturers|Inks|bottle|Copying & Writing Inks|Inkstands supplied
+pencil|Pencil Makers|Pencils|quill|Drawing & Marking Pencils|Leads graded
+@finearts|upper shop office|bell opera gardens station|painted gilt glass glass_gilt cut incised paper|fascia hanging panel window door label|fine|name madam partners|fine|studio appointments display
+photo|Photographic Studio|Portraits|camera|Cabinet & Card Portraits|Negatives preserved
+camera|Photographic Outfitters|Cameras|camera|Cameras & Dry Plates|Dark Room for Amateurs
+enlarge|Photographic Enlargers|Enlarging|camera|Portraits in Crayon|Copies from Miniatures
+miniature|Miniature Painter|Portraits|brush|Portraits on Ivory|Sittings by appointment
+artist|Artists Colourmen|Colours|brush|Oil & Water Colours|Canvases stretched
+picture|Picture Gallery|Pictures|brush|Original Water Colours|Admission Free
+restorer|Picture Restorers|Pictures|brush|Oil Paintings cleaned|Pictures re-lined
+frame|Picture Frame Makers|Frames|brush|Gilt & Oak Mouldings|Frames re-gilt
+mirror|Looking Glass Makers|Mirrors|spectacles|Pier & Chimney Glasses|Plates re-silvered
+ornamental|Glass Embossers|Glass|brush|Etched Glass Tablets|Door Panels lettered
+sign|Sign Writers|Signs|brush|Fascias & Show Boards|Gilding on Glass
+model|Wax Modellers|Models|star|Portraits in Relief|Medallions copied
+@music|shop upper hall|bell opera gardens station|painted gilt glass glass_gilt cut paper|fascia hanging panel window door label|fine|family company name partners|fine|music instruments retail
+piano|Pianoforte Warehouse|Pianos|lyre|Grand & Cottage Pianos|Hire or Purchase
+tuner|Pianoforte Tuners|Tuning|lyre|Actions regulated|Tuning by the year
+violin|Violin Makers|Violins|lyre|Violins & Violoncellos|Bows re-haired
+harp|Harp Makers|Harps|lyre|Pedal Harps|Strings of every size
+organ|Organ Builders|Organs|lyre|Church & Chamber Organs|Estimates given
+harmonium|Harmonium Show Rooms|Reeds|lyre|American Organs|On the Hire System
+music|Music Sellers|Music|lyre|Songs Dances & Scores|Music lent out
+brass|Band Instrument Makers|Bands|bell|Cornets & Trombones|Bands supplied
+flute|Flute Makers|Flutes|lyre|Flutes & Piccolos|Keys re-padded
+concertina|Concertina Makers|Concertinas|lyre|English Concertinas|Reeds tuned
+string|Musical String Makers|Strings|spool|Gut & Covered Strings|Sizes by Gauge
+music_box|Musical Box Makers|Music Boxes|watch|Airs from the Operas|Movements repaired
+@entertainment|hall|bell opera gardens station|painted gilt glass glass_gilt cut cast paper|fascia hanging panel window door label|fine|house|hall|public admission entertainment evening
+theatre|Theatre|Theatre|star|Pit Stalls & Circle|Seats may be booked
+opera|Opera House|Opera|lyre|Grand Opera|Private Boxes
+variety|Music Hall|Music Hall|star|Songs & Varieties|Seats at the Bar
+concert|Concert Rooms|Concerts|lyre|Instrumental Concerts|Reserved Seats
+circus|Hippodrome|Circus|horseshoe|Equestrian Performances|Gallery Entrance
+magic|Hall of Illusions|Magic|star|Sleight of Hand|Family Performances
+puppet|Marionette Theatre|Puppets|bell|The Lilliputian Stage|Children Half Price
+lecture|Lecture Hall|Lectures|book|Travels Illustrated|Lantern Views
+recital|Assembly Rooms|Assembly|lyre|Recitals & Readings|Tickets at the Door
+skating|Skating Rink|Skating|wheel|Roller Skating|Skates for Hire
+ball|Ball Rooms|Dancing|rose|Evening Assemblies|Cloak Room within
+boxes|Theatre Booking Office|Tickets|star|Boxes & Stalls|Plans may be seen
+@leisure|hall upper shop|bell opera gardens station|painted gilt glass cast paper|fascia hanging panel window door label|sound|house company|rooms|public admissions leisure
+billiards|Billiard Rooms|Billiards|star|Tables by the Hour|Separate Match Room
+chess|Chess Divan|Chess|crown|Chess & Draughts|Visitors admitted
+reading|Reading Rooms|Reading|book|Papers & Reviews|Day Tickets
+gallery|Exhibition Rooms|Exhibition|brush|Works of Art|Catalogues within
+waxworks|Waxwork Exhibition|Waxworks|crown|Figures from Life|New Group added
+museum|Museum of Curiosities|Museum|shell|Shells Fossils & Coins|Admission by Ticket
+panorama|Panorama|Views|camera|Scenes of Travel|Explanatory Lectures
+diorama|Diorama|Diorama|star|Dissolving Views|Exhibitions hourly
+bowls|Bowling Green|Bowls|star|Green for Members|Rubbers arranged
+gym|Gymnasium|Gymnasium|wheel|Exercises & Fencing|Private Lessons
+aquarium|Aquarium|Aquarium|fish|Salt & Fresh Water Fish|Feeding Time at Noon
+winter|Winter Garden|Gardens|rose|Palms & Ferns|Promenade Concerts
+@transport|yard works shop|bell quay station vale|painted cast cut glass paper|fascia hanging panel window door yard label|sound|family initial brothers company|coach|carriage horses public
+stable|Livery Stables|Stables|horseshoe|Hunters & Hacks|Horses taken at Livery
+cab|Cab Proprietors|Cabs|carriage|Hansom & Four Wheel Cabs|Orders taken here
+coach|Coach Builders|Coaches|carriage|Broughams & Landaus|Carriages re-painted
+hire|Job Masters|Hire|carriage|Carriages by the Month|Pair Horses for Hire
+omnibus|Omnibus Office|Omnibus|carriage|Time Bills within|Parcels received
+carrier|Common Carriers|Carriers|wheel|Town & Country Carts|Goods called for
+van|Furniture Vans|Vans|wheel|Covered Vans|Removals by Road or Rail
+horse|Horse Repository|Horses|horseshoe|Cobs & Carriage Horses|Weekly Sales
+shoeing|Shoeing Forge|Forge|horseshoe|Cart & Hack Shoes|Horses shod
+wheelwright|Wheelwrights|Wheels|wheel|Cart & Waggon Wheels|Tyres shrunk on
+saddletree|Saddle Tree Makers|Trees|horseshoe|Ash & Beech Trees|Strained for the Trade
+horsefeed|Corn Chandlers|Provender|sheaf|Oats Hay & Chaff|Beans crushed
+@rail|office yard|station bell quay|painted gilt glass cast incised cut paper|fascia hanging panel window door yard label|sound|house company|coach|transport public booking
+booking|Railway Booking Office|Tickets|bell|First Second & Third Class|Return Tickets
+parcel|Parcels Office|Parcels|rope|Parcels by Passenger Train|Address Labels here
+luggage|Left Luggage Office|Luggage|key|Luggage deposited|Receipts to be shown
+forward|Forwarding Agents|Forwarding|wheel|Goods by Rail & Canal|Through Rates quoted
+weigh|Public Weigh Bridge|Weighing|scales|Carts & Waggons|Weights certified
+bicycle|Cycle Works|Cycles|wheel|Safeties & Tricycles|Pneumatic Tyres fitted
+@river|quay|*|painted glass cast incised cut paper|fascia hanging panel window door yard label|sound|family brothers company partners|dock|waterside cargo river
+wharf|Public Wharf|Wharf|anchor|Goods landed & housed|Apply at the Counting House
+lighter|Lightermen|Lighters|anchor|Goods by Water|Lighters for Hire
+barge|Barge Builders|Barges|hammer|Lighters & Barges|Repairs on the Slip
+boat|Boat Builders|Boats|anchor|Wherries & Cutters|Boats hauled up
+rigging|Ship Riggers|Riggers|rope|Standing & Running Gear|Ships fitted out
+sail|Sail Loft|Sails|scissors|Canvas & Duck|Sails bent & repaired
+rope|Rope Walk|Ropes|rope|Cables Hawsers & Lines|Cordage laid to order
+chandler|Ship Chandlers|Stores|anchor|Ships Stores|Vessels supplied
+block|Ship Block Makers|Blocks|wheel|Blocks & Sheaves|Bushed & strapped
+tar|Pitch & Tar Merchants|Tar|bottle|Stockholm Tar & Pitch|Sold by the Barrel
+net|Net Makers|Nets|rope|Fishing & Cargo Nets|Nets re-meshed
+diving|Diving Apparatus|Diving|anchor|Pumps & Air Hose|Divers engaged
+@warehouse|warehouse quay yard|quay station bell|painted cast cut incised glass paper|fascia hanging panel window door yard label|sound|company partners brothers family|dock|wholesale storage delivery
+bond|Bonded Warehouses|In Bond|key|Wines Spirits & Tobacco|Landing Orders
+transit|Transit Sheds|Transit|anchor|Goods for Shipment|Shipping Notes required
+granary|Public Granary|Grain|sheaf|Corn in Bulk|Sacks weighed
+grain|Corn Factors|Corn|sheaf|Wheat Oats & Barley|Samples in Office
+malt|Malt Factors|Malt|sheaf|Pale & Brown Malt|Samples per Post
+hops|Hop Merchants|Hops|sheaf|Kent & Sussex Hops|Pockets on Show
+flour|Flour Factors|Flour|loaf|Town & Country Whites|Bakers supplied
+hides|Hide Factors|Hides|cow|Dry & Salted Hides|Lots for Inspection
+wool_store|Wool Warehouse|Wool|spool|Fleeces & Woolpacks|Wool sorted
+cotton|Cotton Brokers|Cotton|spool|Raw Cotton in Bales|Samples above
+jute|Jute Warehouse|Jute|rope|Jute Flax & Tow|Bales opened
+oilseed|Seed Crushers|Oil Cake|wheel|Linseed & Rape Oil|Cake by the Ton
+@wholesale|warehouse quay works yard|quay station bell vale|painted cast incised cut glass paper|fascia hanging panel window door yard label|plain|company family brothers|dock|wholesale materials yard
+coal|Coal Merchants|Coal|scales|Wallsend & Household|Coals by the Ton
+coke|Coke Dealers|Coke|sheaf|Gas Coke & Breeze|Loads delivered
+kindling|Firewood Merchants|Firewood|saw|Bundles & Faggots|Wood by the Load
+timber|Timber Merchants|Timber|saw|Deals Battens & Planks|Sawn to length
+slate|Slate Merchants|Slates|hammer|Welsh & Westmoreland|Roofing Slates sorted
+lime|Lime Burners|Lime|hammer|Chalk & Stone Lime|Barrels supplied
+cement|Cement Merchants|Cement|hammer|Portland & Roman|Casks ready for Cartage
+sand|Sand & Ballast|Ballast|anchor|Thames Sand & Gravel|Delivered by Barge
+brick|Brick Factors|Bricks|hammer|Stocks Reds & Paviours|Samples in Yard
+tile|Tile Warehouse|Tiles|hammer|Pan Tiles & Ridges|Paving Tiles in Stock
+metal|Metal Merchants|Metals|scales|Pig Iron Copper & Lead|Weighed on Delivery
+glass_scrap|Broken Glass Merchants|Cullet|bottle|White & Green Glass|Glass bought by Weight
+@salvage|yard warehouse works|quay station vale bell|painted cast paper|fascia hanging panel door yard label|plain|initial partners brothers|dock|reclamation weighing salvage
+rag|Rag Merchants|Rags|scales|Linen & Cotton Rags|Bought by Weight
+marine|Marine Store Dealers|Old Stores|anchor|Old Rope & Canvas|Cash for Old Stores
+paper_waste|Waste Paper Dealers|Old Paper|book|Books & Printers Waste|Paper baled
+bone|Bone Merchants|Bones|cow|Bones Horns & Hoofs|Sacks returned
+scrap_iron|Old Iron Merchants|Old Iron|hammer|Rails & Scrap Iron|Old Machinery bought
+barrel|Cask Dealers|Casks|wheel|Pipes Butts & Puncheons|Empty Casks bought
+sack|Sack Merchants|Sacks|rope|Hessian Bags|Sacks lent on Hire
+bottle|Bottle Merchants|Bottles|bottle|Wine & Beer Bottles|Empties collected
+waste|Cotton Waste Dealers|Waste|reel|Engine Wipers|Waste sorted
+shaving|Packing Dealers|Packing|sheaf|Shavings & Wood Wool|Bales for Export
+oldwood|Old Timber Yard|Old Wood|saw|Second Hand Deals|Boards & Doors bought
+stores|Builders Stores|Stores|key|Old Doors & Sashes|Fittings for Sale
+@fabrication|works yard warehouse|bell quay station vale|painted cast cut incised glass paper|fascia hanging panel window door yard label|sound|family company partners brothers|craft|industrial machinery trade
+foundry|Iron Foundry|Foundry|hammer|Castings in Iron|Patterns received
+brass_founder|Brass Founders|Brass|bell|Brass & Gun Metal|Small Castings daily
+bellfounder|Bell Founders|Bells|bell|Church & Hand Bells|Bells re-hung
+smith|General Smiths|Smithy|hammer|Ironwork for Builders|Jobbing Work
+whitesmith|Whitesmiths|Smiths|key|Bright Iron Work|Locks & Grates repaired
+engine|Engineers|Engines|wheel|Steam Engines|Machinery erected
+boiler|Boiler Makers|Boilers|hammer|Marine & Land Boilers|Tubes renewed
+mill|Millwrights|Mills|wheel|Shafting & Mill Gear|Mills fitted up
+gear|Wheel Cutters|Gearing|wheel|Spur & Bevel Wheels|Teeth cut to Pitch
+pump|Pump Makers|Pumps|wheel|Lift & Force Pumps|Wells fitted
+crane|Crane Makers|Cranes|anchor|Wharf Cranes & Winches|Hoists erected
+wire|Wire Workers|Wire|spool|Sieves & Wire Guards|Gauze of all Meshes
+@metalwork|works shop yard upper|bell quay station vale|painted glass cast paper|fascia hanging panel window door yard label|sound|initial partners family|craft|workshop metalwork repairs
+lock|Locksmiths|Locks|key|Rim & Mortise Locks|Keys cut to pattern
+tin|Tin Plate Workers|Tinmen|hammer|Kitchen & Dairy Ware|Pans re-tinned
+copper|Coppersmiths|Copper|hammer|Brewers & Dyers Coppers|Repairs on the premises
+pewter|Pewterers|Pewter|scales|Measures & Tankards|Pots re-bottomed
+plate|Electro Platers|Plating|pearl|Nickel & Silver Plate|Old Plate re-silvered
+grate|Stove Grate Makers|Grates|hammer|Kitchen Ranges|Stoves fixed
+gas|Gas Fitters|Gas|candle|Pendants & Brackets|Shops lighted
+lamp|Lamp Makers|Lamps|candle|Hall & Carriage Lamps|Burners fitted
+tube|Tube Benders|Tubes|spool|Brass & Copper Tubes|Coils bent
+safe|Iron Safe Makers|Safes|key|Deed Boxes|Safes removed
+nail|Nail Merchants|Nails|hammer|Cut & Wrought Nails|By the Keg
+tap|Cock & Valve Makers|Valves|wheel|Brass Cocks & Unions|Made to Gauge
+@construction|yard works office|bell quay gardens vale station|painted incised glass cast cut paper|fascia hanging panel window door yard label|sound|initial family company partners|craft|construction service orders
+builder|Builders & Contractors|Builders|hammer|Houses & Shops|Repairs undertaken
+mason|Stone Masons|Masons|hammer|York & Portland Stone|Stone cut to Plans
+paver|Paving Contractors|Paviors|hammer|Setts & Flagging|Yards laid
+carpenter|Carpenters & Joiners|Joiners|saw|Sashes Doors & Frames|Jobbing attended to
+stairs|Staircase Makers|Stairs|saw|Handrails & Balusters|Winders set out
+plaster|Plasterers|Plaster|brush|Cornices & Centres|Old Work matched
+roof|Slaters & Tilers|Slaters|hammer|Roofing & Repairs|Roofs examined
+plumber|Plumbers|Plumber|hammer|Lead Work & Cisterns|Water laid on
+glazier|Glaziers|Glass|brush|Crown & Plate Glass|Squares replaced
+decorator|House Decorators|Painters|brush|Graining & Marbling|Rooms papered
+blind|Blind Makers|Blinds|reel|Venetian & Spring Blinds|Blinds re-taped
+scaffold|Scaffold Contractors|Poles|rope|Poles Planks & Lashings|Scaffolds for Hire
+@furnishing|shop upper yard works|bell station gardens opera vale|painted glass gilt glass_gilt cut paper|fascia hanging panel window door yard label|sound|family partners initial|craft|furnishing shop_contracts
+cabinet|Cabinet Makers|Cabinets|saw|Oak & Mahogany Work|Furniture to Sketch
+chair|Chair Makers|Chairs|saw|Dining & Easy Chairs|Seats re-caned
+upholstery|Upholsterers|Upholstery|spool|Curtains & Loose Covers|Furniture re-stuffed
+bed|Bedding Warehouse|Beds|sheaf|Feather Beds & Mattresses|Beds purified
+paperhang|Paper Hangers|Papers|brush|Flocks & Borders|Pattern Books lent
+carpet|Carpet Warehouse|Carpets|spool|Brussels & Tapestry|Rooms measured
+floor|Floor Cloth Dealers|Oil Cloth|reel|Linoleum & Matting|Stair Cloth fitted
+mat|Mat Makers|Mats|rope|Coir & Rush Mats|Mats made to fit
+veneer|Veneer Cutters|Veneers|saw|Walnut & Rosewood|Veneers matched
+polish|French Polishers|Polish|brush|Pianos & Furniture|Work done at Residence
+shopfit|Shop Fitters|Fittings|hammer|Counters & Show Cases|Offices fitted
+turner|Wood Turners|Turning|wheel|Knobs Spindles & Handles|Work turned to sample
+@factory|works warehouse yard|quay station vale bell|painted cast cut paper|fascia hanging panel door yard label|sound|family brothers company partners|craft|manufacture wholesale orders
+brew|Brewers|Brewery|sheaf|Pale Ale & Stout|Family Casks
+maltster|Maltsters|Maltings|sheaf|Floor Malt|Barley received
+refine|Sugar Refiners|Sugar|scales|Loaves & Crushed Sugar|Samples at the Office
+soap|Soap Works|Soap|bottle|Yellow & Mottled Soaps|For Laundry Use
+candle|Chandlers|Candles|candle|Wax & Sperm Candles|Tapers by the Box
+starch|Starch Works|Starch|spool|Rice & Blue Starch|Packed for Export
+varnish|Varnish Makers|Varnish|brush|Copal & Coach Varnish|Trade Cards of Tints
+dye|Dye Works|Dyers|reel|Silks Woollens & Cottons|Shades to pattern
+tan|Tanners|Tannery|cow|Oak Bark Tanned Butts|Hides received
+currier|Curriers|Leather|boot|Waxed Calf & Kip|Skins dressed to order
+cooper|Coopers|Cooperage|hammer|Tubs & Barrels|Casks repaired
+cork|Cork Cutters|Corks|bottle|Bungs & Bottle Corks|Cut to Gauge
+@flowers|shop stall yard|gardens vale station bell opera|painted glass gilt paper|fascia hanging panel window door yard label|sound|name madam sisters company|fresh|plants retail seasonal
+florist|Florists|Flowers|rose|Cut Flowers & Ferns|Bouquets sent out
+orchid|Hothouse Flowers|Orchids|rose|Orchids & Camellias|Button Holes made up
+nursery|Nurserymen|Nursery|rose|Shrubs & Bedding Plants|Gardens stocked
+seeds|Seedsmen|Seeds|sheaf|Kitchen Garden Seeds|Seed Lists free
+bird|Bird Dealers|Birds|sheaf|Canaries & Finches|Bird Seed by Weight
+aquatic|Aquatic Plant Depot|Lilies|fish|Water Lilies & Reeds|Ponds stocked
+pottery|Garden Pottery|Pots|urn|Flower Pots & Pans|Fern Cases made
+garden|Garden Contractors|Gardens|scissors|Beds & Borders|Grounds laid out
+bouquet|Wedding Florists|Bouquets|rose|Orange Blossom|Brides Bouquets
+fruit_tree|Fruit Growers|Vines|sheaf|Vines & Wall Fruit|Trees trained
+birdcage|Cage Makers|Cages|hammer|Breeding Cages|Wire Fronts fitted
+moss|Fernery|Ferns|rose|Moss & Rock Plants|Cases planted
+@memorial|shop office upper yard|vale bell gardens|painted incised cast cut glass glass_gilt gilt paper|fascia hanging panel window door yard label|fine|family brothers initial name|call|funerary personal_services
+undertaker|Furnishing Undertakers|Funerals|urn|Town & Country Funerals|Families waited upon
+featherman|Funeral Feathermen|Plumes|urn|Plumes & Velvet Palls|The Trade supplied
+monument|Monumental Masons|Memorials|urn|Head Stones & Tombs|Inscriptions cut
+letterer|Letter Cutters|Letters|hammer|Stone & Marble Tablets|Letters re-gilt
+wreath|Wreath Makers|Wreaths|rose|Immortelles & Crosses|Glass Shades fitted
+mourning_cards|Memorial Stationers|Cards|quill|In Memoriam Cards|Black Edged Papers
+jet|Jet Ornament Makers|Jet|pearl|Jet Beads & Brooches|Necklaces re-strung
+hearser|Funeral Carriages|Hearses|carriage|Mourning Coaches|Pairs of Black Horses
+railings|Tomb Railings|Railings|hammer|Iron Enclosures|Graves measured
+@memorial|office|vale|painted incised cast cut glass glass_gilt gilt paper|fascia panel window door label|fine|initial|office|funerary registry
+vaults|Cemetery Office|Office|key|Grave Plans & Registers|Enquiries within
+@memorial|shop office upper yard|vale bell gardens|painted incised cast cut glass glass_gilt gilt paper|fascia hanging panel window door yard label|fine|family brothers initial name|call|funerary personal_services
+tablet|Memorial Brasses|Brasses|quill|Engraved Tablets|Designs submitted
+statuary|Statuary Masons|Statuary|urn|Marble Figures & Urns|Stone Work cleaned
+@office|office upper|*|painted gilt glass glass_gilt incised cast cut paper|fascia panel window door label|fine|initial partners|office|professional appointments upper
+solicitor|Solicitors|Law|scales|Conveyancing|Clerks Office
+notary|Notary Public|Notary|quill|Foreign Instruments|Protests noted
+@office|office upper|*|painted gilt glass glass_gilt incised cast cut paper|fascia panel window door label|fine|name initial partners|office|professional appointments upper
+accountant|Accountants|Accounts|book|Audit & Book Keeping|Accounts examined
+estate|House Agents|Houses|key|Houses & Shops to Let|Lists to be had
+auction|Auctioneers|Auctions|bell|Sales by Auction|Catalogues ready
+valuer|Valuers|Valuations|scales|Stock in Trade|Inventories taken
+architect|Architects|Plans|quill|Plans & Elevations|Drawings in Office
+engineer|Civil Engineers|Engineers|wheel|Surveys & Sections|Reports furnished
+patents|Patent Agents|Patents|quill|Drawings & Specifications|Searches made
+translator|Translators|Languages|book|Foreign Correspondence|Documents translated
+clerk|Public Writer|Writing|quill|Letters & Petitions|Copies made
+messenger|Messenger Office|Messages|bell|Letters & Parcels|Boys in attendance
+@finance|office upper|bell station opera quay|painted gilt glass glass_gilt incised cast cut paper|fascia panel window door label|fine|house company partners|bank|finance counters cash_office
+bank|Private Bank|Bank|scales|Deposit Accounts|Bills discounted
+savings|Savings Bank|Savings|key|Small Deposits|Pass Books issued
+exchange|Exchange Office|Exchange|scales|Foreign Monies|Circular Notes
+broker|Stock Brokers|Stocks|book|Stocks & Shares|Lists on application
+insurance|Fire Office|Fire|bell|Buildings & Stock|Proposals received
+life|Life Assurance Office|Assurance|book|Policies & Annuities|Tables of Rates
+loan|Loan Office|Loans|key|Advances on Security|Enquire upstairs
+building|Building Society|Society|key|Shares & Advances|Monthly Subscriptions
+bond_agent|Discount Office|Bills|quill|Trade Bills|Bills for Collection
+guarantee|Guarantee Office|Sureties|scales|Clerks & Collectors|Forms within
+agent|Commission Agents|Agents|book|Goods on Commission|Orders by Letter
+deposit|Safe Deposit|Vaults|key|Plate & Deed Boxes|Strong Rooms below
+@mercantile|office upper quay warehouse|quay station bell|painted gilt glass glass_gilt cast incised cut paper|fascia panel window door yard label|sound|company partners brothers|office|commercial shipping counting_house
+shipbroker|Ship Brokers|Ships|anchor|Vessels for Charter|Freights arranged
+custom|Custom House Agents|Customs|quill|Entries & Clearances|Documents received
+passage|Passage Agents|Passages|anchor|Cabin & Steerage|Berths secured
+packet|Steam Packet Office|Packets|anchor|Sailing Bills|Passengers booked
+insurance_marine|Marine Insurance|Risks|anchor|Hull & Cargo|Policies effected
+survey_marine|Ship Surveyors|Surveyors|anchor|Surveys of Cargo|Damage assessed
+salt|Salt Merchants|Salt|scales|Bay & Rock Salt|Delivered to Vessels
+tally|Weighers & Meters|Meters|scales|Cargoes tallied|Certificates furnished
+timber_broker|Timber Brokers|Deals|saw|Baltic Deals|Cargo Lists
+wine|Wine Merchants|Wines|bottle|Wines in Wood|Samples in Bottle
+export|Export Packers|Packing|rope|Tin Lined Cases|Goods packed for Sea
+warehouseman|Warehouse Keepers|Storage|key|Goods warehoused|Rent by the Week
+@learning|domestic upper hall|bell gardens station opera vale|painted gilt glass glass_gilt incised paper|fascia hanging panel window door label|sound|name madam sisters house|school|tuition enrolment upper
+school|Preparatory School|School|book|Day Pupils|Prospectus within
+writing|Writing Academy|Writing|quill|Penmanship & Accounts|Private Tuition
+shorthand|Shorthand Classes|Shorthand|quill|Dictation Practice|Classes for Clerks
+languages|School of Languages|French|book|French & German|Conversation Classes
+pianist|Pianoforte Lessons|Piano|lyre|Harmony & Practice|Pupils received
+sing|Singing Academy|Singing|lyre|Voice & Ear Training|Parts rehearsed
+dance|Dancing Academy|Dancing|rose|Waltz & Quadrille|Select Classes
+drawing|Drawing School|Drawing|brush|Life & Antique|Sketching Classes
+seam|School of Cutting|Cutting|scissors|Dress Cutting & Fitting|Patterns drafted
+elocution|School of Elocution|Speech|book|Reading & Recitation|Public Speakers prepared
+commercial|Commercial School|Accounts|quill|Arithmetic & Book Keeping|Boys prepared for Offices
+typing|Type Writing Office|Copying|quill|Circulars & Manuscripts|Copies by the Folio
+@wharf_market|quay warehouse stall|quay station|painted cast paper|fascia hanging panel door yard label|plain|initial family partners|market|wholesale market perishables
+fishsale|Fish Salesmen|Fish|fish|Fresh Fish by Auction|Boxes returned
+oyster_sale|Oyster Merchants|Oysters|shell|Oysters by the Barrel|Shells for the Trade
+fruit_sale|Fruit Salesmen|Fruit|scales|Oranges by the Case|Empty Baskets
+veg_sale|Vegetable Salesmen|Market|sheaf|Roots & Cabbages|Produce by the Load
+flower_sale|Flower Market|Flowers|rose|Cut Flowers by the Bunch|Sales each Morning
+poultry_sale|Poultry Salesmen|Poultry|sheaf|Live & Dressed Poultry|Crates returned
+milk_sale|Milk Contractors|Milk|cow|Dairy Milk in Churns|Churns to the Platform
+porter|Market Porters|Porters|rope|Loads carried|Apply at the Stand
+ham|Bacon Factors|Bacon|cow|Sides & Middles|By the Bale
+cart|Market Carts|Carts|wheel|Carts for Hire|Produce delivered
+basket|Basket Makers|Baskets|rope|Hampers & Pottles|Baskets mended
+scales_hire|Public Scales|Scales|scales|Produce weighed|Tickets issued
