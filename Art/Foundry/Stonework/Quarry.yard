@@ -1,0 +1,26 @@
+# Name | method | composition | finish | structure | width cm, height cm, depth mm | spacing, inclusion, tooth mm | roughness | four sRGB tints | operation
+Portland roach|mould|Ooids and shell moulds in pale limestone|sawn|Long empty shell casts in a field of small rounded grains|25 18 8|23 1.16 .32|.51 .89|443a31 968775 c3b69e e0d9ca|Saw across the shelly cap
+Welsh purple slate|cleave|Purple fissile slate with pale laminae|riven|Stepped cleavage with a fine aligned mineral sheen|25 16 1.6|19 1.28 .21|.32 .67|211f2d 3d354a 615467 837587|Split to a roofing face
+Portland base bed|freestone|Fine limestone with close-packed ooids|rubbed|Subtle ooid dimples over sparse shelly wisps|17 14 .74|21 .61 .16|.42 .73|6e6152 a99b81 cfc4ad ebe4d3|Rub the sawn ashlar with fine sand
+Bath freestone|oolite|Honey coloured oolitic limestone|tooled|Rounded grains in faintly combed beds|22 16 1.82|14 .89 .22|.54 .86|6f4f32 aa8459 d3b485 e4cea2|Cut shallow parallel boaster tracks
+Purbeck limestone|snail|Snail-rich dark limestone|honed|Tight arcs of exposed shell sections in a dense matrix|13 12 .66|8.1 2.42 .14|.27 .55|252728 514f43 8d8975 cfc0a0|Lap a fossil-rich bed
+Caen stone|micrite|Fine pale calcarenite|dragged|Even fine grains with long narrow tool passes|18 11 .73|3.61 .44 .17|.52 .80|826c52 b4a17d d9c59c eae1c5|Drag to a fine carved return
+Clipsham limestone|bioclast|Pale shelly oolitic limestone|scabbled|Broken shell lenses interrupt a coarse buff bed|32 19 2.4|28 3.1 .33|.46 .83|574637 9e805c c3ac83 e0d5b2|Dress a wall block across the bed
+Carrara marble|vein|Calcitic marble with grey seams|polish|Feathered cool veins in granular white calcite|36 28 .35|92 1.2 .24|.14 .36|646b76 b7b9ba dcdeda f6f2e9|Wet grind and polish
+Kilkenny black limestone|crinoid|Dark limestone with contrasting pale fossil specks|polish|Pale broken discs and thin spar within a dark ground|17 13 .29|9.3 2.8 .16|.18 .41|0e0f14 202128 595958 cec6ae|Expose shell and stem sections
+Serpentine|mesh|Dark green serpentinite with pale veins|polish|Interlocking pale seams crossing waxy green lenticles|24 20 .53|57 4.8 .24|.16 .45|0d181b 1d3630 5b7553 d8d1a3|Lap a green decorative panel
+Aberdeen granite|spar|Grey granite with quartz, feldspar and dark mica|pecked|Dark mica flecks between hard pale crystal facets|20 19 2.1|32 4.2 .31|.36 .73|1d2024 53545a 9a9690 e4e2d8|Point to a close pecked face
+Sandstone grindstone|grind|Abrasive quartz grains in sandstone|trued|Closely spaced wheel tracks over angular quartz teeth|20 13 1.2|6.4 1.25 .23|.57 .87|534137 927c65 bba384 dfd3b2|Unroll the working tread along U
+Alabaster|cloud|Fine gypsum with translucent warm bands|honed|Clouded streaks in folded white and honey layers|24 17 .31|39 2.3 .22|.23 .46|926438 c99e70 e2cdaa f8f0df|Burnish carved gypsum
+Yorkshire gritstone|bed|Quartz-rich sandstone with iron-rich laminae|riven|Planar grain drifts along stepped sandstone beds|39 29 4.1|44 1.7 .38|.51 .83|453c32 7d6d57 a6977f c1b694|Split and pitch the paving face
+Millstone grit|cobble|Coarse sandstone with scattered quartz pebbles|picked|Coarse bright granules interrupt the cross bedding|35 23 4.8|51 5.9 .42|.53 .88|443933 7e6047 b09979 d9c5a6|Pick a working stone
+Pumice|vesicle|Vesicular volcanic glass|broken|Torn rounded bubbles separated by fine glass walls|9 8 3.4|4.2 .82 .12|.65 .91|4e4a46 8d8271 b1ac99 e6e0ce|Split an abrasive lump across the cells
+Chalk|powder|Fine soft white limestone|scraped|Cloudy powder and faint scrape lines over compact fines|13 8 .87|15 .53 .14|.72 .94|938570 beb69b e3dbc4 f7f3de|Draw a sharp blade across the face
+Shingle|rounded|Rounded flint and chalk pebbles|graded|Large low pebbles with weathered pale cortices|44 32 12|33 5.1 .45|.32 .71|211e1e 64584e a09785 d6cbbb|Riddle and tip a coarse bed
+Ballast|break|Mixed broken stone and cinders|packed|Mixed sharp crushed faces interlocked with fines|50 50 18|54 9.1 .52|.49 .84|191921 3c3836 76655a b2a498|Pack a rough railway formation
+Crushed limestone|spall|Pale angular road chippings|screened|Fresh fine fragments and powder trapped between high points|32 32 8|19 3.46 .37|.57 .85|575044 8c806f b8ac9a e1dcc6|Break and grade limestone metal
++Knapped flint panel|knap|Dark flint with chalk cortex|struck|Conchoidal light bands on a struck black heart|13 11 3.6|54 2.7 .15|.19 .64|101116 303342 616a74 d0cbb9|Split a facing flint
++Drafted margin ashlar|margin|Grey freestone with dressed border|tooled|Fine parallel edge tooling surrounding a picked central boss|49 28 6.7|23 4.2 .46|.44 .82|463e37 887561 b6a389 d8cbb4|Sink a drafted margin before punching the face
++Channelled basement block|rustic|Warm limestone ashlar with channelled joints|chamfered|Continuous chamfer around a smooth bedded block|62 32 11|29 2.7 .45|.47 .77|513f2d 90795e bba584 dac7a6|Chisel a broad V return to the bed
++Axed red sandstone|axe|Iron-rich sandstone with pale partings|tooled|Close hand-axe grooves offset across the sediment|29 19 3.3|7.5 1.43 .27|.48 .80|3d241e 7a4232 a76249 d4a181|Dress in short axed passes
++Purbeck flagstone|flag|Shelly fissile paving limestone|riven|Elongated shell debris and broad flat sediment shelves|47 34 4.2|53 5.6 .41|.46 .74|51483d 786c5c a89980 d2be9a|Split bedding to paving thickness
