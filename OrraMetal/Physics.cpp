@@ -552,6 +552,9 @@ uint64_t World::filmRevision() const {
 std::optional<SurfaceHistory> World::surfaceHistory( V3 worldCm, uint64_t layer, Uuid material ) const {
 	return state->film.surfaceHistory( worldCm, layer, material );
 }
+std::optional<SurfaceGrains> World::surfaceGrains( V3 worldCm, Uuid material ) const {
+	return state->film.surfaceGrains( worldCm, material );
+}
 size_t World::streetWords() const {
 	return state->film.words();
 }

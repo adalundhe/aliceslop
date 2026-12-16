@@ -232,6 +232,9 @@ struct Bed {
 			const auto& memory = body ? h.base : h.top;
 			const auto& bond = body ? part.bond.support : part.bond.loose;
 			auto out = memory.at( key, material, p, body ? part.wear.base : part.wear.top, bond.kgM2 );
+			if ( bond.kgM2 > 0. )
+				out.stock = SurfaceStock{ bond.kgM2, std::max( 0., double( bond.kgM2 ) - memory.lossKgM2 ),
+										  part.areaFraction };
 			const double capacity =
 				bond.capacityKgM2( densityKgM3, memory.remaining( bond.kgM2 ), h.acceptedPa );
 			if ( capacity > 0. ) {

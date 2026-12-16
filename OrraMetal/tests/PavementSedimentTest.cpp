@@ -59,6 +59,17 @@ void canal() {
 	auto& c = q.stocks[1];
 	const double y = f.settled, x = c.settled;
 	require( x > y && y > 0, "Hydraulic sorting has no effect" );
+	const auto graded = q.read( 0, key );
+	const auto stockA = 1.5 / ( fine.particleKgM3 * fine.diameterM ),
+			   stockB = 1.5 / ( coarse.particleKgM3 * coarse.diameterM );
+	require( std::abs( graded.settledKgM2 - x - y ) < 1.e-14 &&
+				 std::abs( graded.totalKgM2() - solid( q ) ) < 1.e-13,
+			 "Reported an initial or exported bed grain at destination" );
+	require( std::abs( graded.settledSection - y * stockA - x * stockB ) < 1.e-12 &&
+				 std::abs( graded.carriedSection - f.carried * stockA - c.carried * stockB ) < 1.e-12,
+			 "Collapsed grain sizes before computing section" );
+	require( !q.read( 1, key ).totalKgM2() && !q.read( 0, resources::Fabric::all[1].uuid ).totalKgM2(),
+			 "Wrong constituent or site" );
 	q.process( 0, water, acceleration, .01, 1., 45., 0., .3 );
 	require( f.settled == y && c.settled == x, "Unpaid entrainment" );
 	const double paid = .001;
@@ -73,6 +84,10 @@ void canal() {
 	require( !q.drain( 0, 1. ), "Dry sediment went into drain" );
 	const double lost = p.drain( 1, .7 );
 	require( lost > 0 && std::abs( solid( q ) + solid( p ) - p.eroded ) < 1.e-12, "Slurry filter lost mass" );
+	require( std::abs( p.read( 1, key ).totalKgM2() + p.read( 0, key ).totalKgM2() +
+					   q.read( 0, key ).totalKgM2() + q.read( 1, key ).totalKgM2() + p.toGrate - p.eroded ) <
+				 1.e-12,
+			 "Removed or resettled grains counted twice" );
 	printf( "Seam fine %.9g coarse %.9g grate %.9g kg/m2\n", y, x, lost );
 }
 void micro() {

@@ -147,6 +147,9 @@ void poreReadback() {
 	};
 	auto x = observed( first, 1000. ), y = observed( second, 1000. ), z = observed( first, 900. );
 	check( x && x->pore && y && y->pore && z && z->pore, "Porous layer not measured" );
+	check( x->stock && x->stock->initialKgM2 == 20. && x->stock->remainingKgM2 == 15. &&
+			   x->stock->areaFraction == .5,
+		   "Wrong registered stock" );
 	near( x->pore->capacityKgM2, 1.5, 2.e-7, "Ignored pressure or eroded mass" );
 	near( x->pore->waterKgM2, .3, 2.e-8, "Coat leaked into pore amount" );
 	near( x->saturation, .2, 3.e-8, "Pore fraction" );
@@ -154,7 +157,8 @@ void poreReadback() {
 	near( z->pore->capacityKgM2, 1.35, 2.e-7, "Frozen pore density" );
 	near( z->saturation, .3 / 1.35, 5.e-8, "Density lost in saturation" );
 	auto sealed = bed.inspect( 0, V3{}, first, 502, loose, 1000. );
-	check( sealed && !sealed->pore, "Impermeable receiver gained pores" );
+	check( sealed && sealed->stock && sealed->stock->remainingKgM2 == .5 && !sealed->pore,
+		   "Impermeable receiver gained pores" );
 	check( !observed( Receiver{ 501, 504, rock, loose }, 1000. ) && !observed( first, 0. ) &&
 			   !observed( first, NAN ) && !bed.inspect( 0, V3{}, first, 501, loose, 1000. ),
 		   "Unresolved contact produced storage" );
@@ -163,7 +167,9 @@ void poreReadback() {
 	near( dry->pore->capacityKgM2, 3., 2.e-7, "Unloaded capacity" );
 	near( dry->pore->waterKgM2, x->pore->waterKgM2, 0., "Release created liquid" );
 	bed.phases[0].base.lossKgM2 = 20.f;
-	check( !observed( first, 1000. )->pore, "Exhausted backing still has pores" );
+	check( !observed( first, 1000. )->pore && observed( first, 1000. )->stock &&
+			   !observed( first, 1000. )->stock->remainingKgM2,
+		   "Exhausted backing still has pores" );
 }
 void packedPores( const StreetFilm& s, V3 point ) {
 	namespace sf = street_film;
@@ -214,6 +220,14 @@ void historyProbe( int sign ) {
 	auto s = placed( court );
 	V3 point{ origin.x + 12.5f, sign * 415.625f, 0 };
 	auto medium = fabrication::paving( point.xy );
+	const auto emptyGrains = s.surfaceGrains( point, medium.deposit.material );
+	check( emptyGrains && emptyGrains->material == medium.deposit.material &&
+			   emptyGrains->planM2 == .00390625 && !emptyGrains->load.totalKgM2() &&
+			   simd_length( emptyGrains->centreCm.xy - point.xy ) <= 4.42f &&
+			   !s.surfaceGrains( point, Uuid{} ) &&
+			   !s.surfaceGrains( point + V3{ 0, 0, 4 }, medium.body.material ) &&
+			   !s.surfaceGrains( point + V3{ 10000, 0, 0 }, medium.body.material ),
+		   "Wrong transported solid station" );
 	const auto& layer = medium.deposit.thicknessM > 0 ? medium.deposit : medium.body;
 	const auto sample = [&]( const StreetFilm& w, V3 p ) {
 		return w.surfaceHistory( p, layer.id, layer.material );

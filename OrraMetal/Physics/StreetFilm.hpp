@@ -2322,6 +2322,23 @@ public:
 		}
 		return receipt;
 	}
+	// A new arrival can have a different mineral UUID from both solids
+	// at this point. No contact identity is assigned to loose grains.
+	std::optional<SurfaceGrains> surfaceGrains( V3 absoluteCm, Uuid material ) const {
+		const auto& s = state();
+		if ( !s.attached || s.tiles.empty() || !material || !resources::Fabric::find( material ) )
+			return {};
+		const V3 local = absoluteCm - s.originCm;
+		const int i = locate( local );
+		if ( i < 0 || !s.tiles[i].live() )
+			return {};
+		const auto& tile = s.tiles[i];
+		const int k = localSite( s, i, local ), n = tile.surface.n;
+		const double width = tile.surface.pitchM();
+		auto p = floorCorner( s, i ) + float( 100. * width ) * V2{ float( k % n ) + .5f, float( k / n ) + .5f };
+		return SurfaceGrains{ material, V3{ p.x, p.y, street::paviors::bed( p ) }, width * width,
+							  tile.sediment.read( k, material ) };
+	}
 	std::optional<SurfaceHistory> surfaceHistory( V3 absoluteCm, uint64_t key, Uuid material ) const {
 		const auto& s = state();
 		V3 local = absoluteCm - s.originCm;

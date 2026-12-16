@@ -1,6 +1,7 @@
 #pragma once
 #include "PavementFlow.hpp"
 #include "SurfaceWork.hpp"
+#include "SurfaceHistory.hpp"
 #include "StreetFilm.h"
 #include <array>
 #include <numbers>
@@ -46,6 +47,20 @@ struct Sediment {
 	std::array<unsigned, capacity> first{};
 	std::vector<Particles> stocks, incoming;
 	double eroded{}, toGrate{}, exported{};
+	GrainLoad read( unsigned k, const Uuid& material ) const {
+		GrainLoad result{};
+		for ( auto j = first.at( k ); j; j = stocks[j - 1].previous ) {
+			const auto& p = stocks[j - 1];
+			if ( p.material != material )
+				continue;
+			const double areaPerKg = 1.5 / ( p.kind.diameterM * p.kind.particleKgM3 );
+			result.carriedKgM2 += p.carried;
+			result.settledKgM2 += p.settled;
+			result.carriedSection += areaPerKg * p.carried;
+			result.settledSection += areaPerKg * p.settled;
+		}
+		return result;
+	}
 	void merge( Particles lot ) {
 		if ( !( lot.amount() > 0 ) )
 			return;

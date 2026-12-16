@@ -158,6 +158,10 @@ public:
 	// The placement and material must still own this world point. Missing
 	// or unloaded geometry has no known physical history.
 	std::optional<SurfaceHistory> surfaceHistory( V3 worldCm, uint64_t layer, Uuid material ) const;
+	// This sample is per registered grain species on a live street site.
+	// Zero means a resolved site holds no such grains. An absent site,
+	// unsupported catalogue entry or out-of-plane point returns empty.
+	std::optional<SurfaceGrains> surfaceGrains( V3 worldCm, Uuid material ) const;
 	size_t packFilm( std::span<V4> dst, V3 renderOriginCm ) const;
 	street_film::Balance filmBalance() const;
 	street_film::Sample streetWater( V3 worldCm ) const;
