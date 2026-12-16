@@ -466,7 +466,7 @@ fragment half4 coverDome(float4 pixel[[position]],constant View& v[[buffer(1)]],
     const float span=2.8284271f*invSide;
     float3 incoming=onScreen?frame.sample(screen,forwardUV).rgb:air::environment(dir,v);
     if(!onScreen&&orraRaysEnabled){
-        auto h=orraTrace(ORRA_RAY_SCENE,start,dir,2.f,3150.f);
+        auto h=orraTrace(ORRA_RAY_SCENE,start,dir,2.f,fixture::image::extentCm);
         if(h.valid){
             float3 c=secondary::radiance(h,dir,span,medium,v,maps,moonDepth,nearMoon,
                 windowMap,nearWindow,indirect,transfer,heavens,grid,fixtureIDs,fixtures,
@@ -484,19 +484,16 @@ fragment half4 coverDome(float4 pixel[[position]],constant View& v[[buffer(1)]],
     // volume. Query along the outgoing ray instead of only at the eye.
     // Each source belongs to just one interval. Angular support fits
     // within the extra space on either side of its midpoint.
-    constexpr float finish=3150.f;
-    constexpr uint intervals=4u;
-    constexpr float spacing=finish/float(intervals);
+    const auto search=fixture::image::dome();
     float3 source=0.f;
-    for (uint i=0u;i<intervals;++i){
-      const float lower=float(i)*spacing,upper=lower+spacing;
-      const uint2 list=fine::range(grid,start+dir*(lower+.5f*spacing));
+    for (uint i=0u;i<search.count;++i){
+      const uint2 list=fine::range(grid,start+dir*fixture::image::midpoint(search,i));
       for(uint j=list.x;j<list.y;++j){
         const uint slot=fixtureIDs[j];
         const float4 lamp=fixtures[slot];
         const float3 delta=lamp.xyz-start;
         const float distance2=dot(delta,delta);
-        if(lamp.w<=0.f||distance2>=upper*upper||distance2<max(lower*lower,.0001f))continue;
+        if(lamp.w<=0.f||!fixture::image::contains(search,i,distance2))continue;
         if(!orraRaysEnabled&&(distance2>=float(LightReachCm*LightReachCm)||
            abs(delta.z)>=bake::GasHeightEndCm))continue;
         const float3 ray=delta*rsqrt(distance2);
@@ -513,13 +510,13 @@ fragment half4 coverDome(float4 pixel[[position]],constant View& v[[buffer(1)]],
             // mantle. A different fixture or its opaque frame still
             // screens the source. Hit addresses are one based.
             const auto hit=orraTrace(ORRA_RAY_SCENE,start,ray,2.f,sqrt(distance2));
-            if(hit.valid&&!(hit.material==45u&&hit.emitter==slot+1u&&
-                          !hit.casementRecord&&any(hit.emission>0.f)))continue;
+            if(!fixture::image::visible(hit.valid,hit.material,hit.casementRecord!=0u,
+                                       any(hit.emission>0.f),hit.emitter,slot))continue;
         }
         const float4 beam=fixture::direction(fixtures,maps.fixtureCount,slot);
         const float nearField=gasRadiance(distance2,abs(delta.z),lamp.w);
-        const float power=orraRaysEnabled?max(nearField,bake::gasPower(distance2,lamp.w)*bake::GasFarGain*
-                                  (1.f-smoothstep(2750.f,finish,sqrt(distance2)))):nearField;
+        const float power=orraRaysEnabled?max(nearField,bake::gasPower(distance2,lamp.w)*
+                                  fixture::image::apertureGain(sqrt(distance2))):nearField;
         const float gain=fixture::outgoing(beam,-ray)*power;
         const float through=air::segment(start,lamp.xyz,v,false).w;
         source+=optic.xyz*(gain*open*through*smoothstep(0.f,1.f,1.f-sine2/area)*(.63661977237f/area));
@@ -527,4 +524,3 @@ fragment half4 coverDome(float4 pixel[[position]],constant View& v[[buffer(1)]],
     }
     return half4(half3(max(incoming,source)),any(source>incoming)?0.h:1.h);
 }
-
