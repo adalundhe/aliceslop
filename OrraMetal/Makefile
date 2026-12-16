@@ -53,6 +53,7 @@ TEST_NAMES += PavementSectionTest SurfaceLiquidTest LayerExchangeTest
 TEST_NAMES += PavementFlowTest PoreSurfaceTest
 TEST_NAMES += PavementBedTest
 TEST_NAMES += PavementTileTest
+TEST_NAMES += EntrainedAirTest
 TEST_BINS := $(addprefix $(OUT)/,$(TEST_NAMES))
 ENCOUNTER_OBJECTS := $(addprefix $(OUT)/,City.o Cast.o Procession.o Players.o Mourners.o Deep.o)
 
