@@ -125,10 +125,18 @@ inline Rim rimAt( float angle, unsigned mark ) {
 	const float wing = .5f + .5f * cos( b );
 	const float pattern = m.fan * w3 * w * wing;
 	const float change = -m.fan * w3 * ( 2.f * sin( a ) * wing + w * sin( b ) );
+	// Two interfering lobes within this short sector avoid an even
+	// succession of teeth. Integer harmonics above seven leave
+	// the zeroth and first area moments untouched.
+	const float second = freq + 3.f + float( ( mark >> 1u ) & 3u );
+	const float phase = second * a + m.echo + m.angle;
+	const float mix = .22f + .52f * wetVariation( mark, 24u );
+	const float carrier = ( 1.f - mix ) * cos( theta ) + mix * cos( phase );
+	const float velocity = -( 1.f - mix ) * freq * sin( theta ) - mix * second * sin( phase );
 	const float r = sqrt( 1.f + m.flat * cos( b ) + m.hook * sin( c ) + m.front * f.radius + m.back * g.radius +
-						  pattern * cos( theta ) );
+						  pattern * carrier );
 	const float d = -2.f * m.flat * sin( b ) + 3.f * m.hook * cos( c ) + m.front * f.derivative +
-					m.back * g.derivative + change * cos( theta ) - pattern * freq * sin( theta );
+					m.back * g.derivative + change * carrier + pattern * velocity;
 	return { r, .5f * d / r };
 }
 
@@ -137,7 +145,7 @@ inline Rim rimAt( float angle, unsigned mark ) {
 // y=v/g'(u) have unit Jacobian, including at the centre of the head.
 // This retains the same area and height integral on a lobed footprint.
 struct Runner {
-	float front, tail, shift;
+	float front, tail, shift, transverse;
 };
 #ifndef __METAL_VERSION__
 using std::asinh;
@@ -148,8 +156,12 @@ inline Runner runner( WetFoot foot, unsigned mark ) {
 	const float pull = foot.stretch - 1.f;
 	const float retreat = ( 1.f - spread ) * ( 1.f - spread );
 	const float tail = pull * retreat * ( .78f + .86f * wetVariation( mark, 15u ) );
+	// Bits 24..30 store the signed component of lag across the
+	// instantaneous roll. Bit 31 is reserved for a deposited strip.
+	const int lane = int( ( ( mark >> 24u ) + 64u ) & 127u ) - 64;
+	const float turn = float( lane ) / 63.f;
 	// Offset from the rear cubic averaged over a unit paraboloid.
-	return { 1.f + pull * ( .052f + .65f * spread ), tail, .0485043636f * tail };
+	return { 1.f + pull * ( .052f + .65f * spread ), tail, .0485043636f * tail, turn * pull * retreat * .69f };
 }
 inline float runnerAt( Runner p, float u ) {
 	const float back = min( 0.f, u );
@@ -162,6 +174,19 @@ inline float runnerSlope( Runner p, float u ) {
 inline float runnerBend( Runner p, float u ) {
 	return 6.f * p.tail * min( 0.f, u );
 }
+// Shift each transverse section together. The transform still
+// has determinant one. A straight path needs no extra displacement.
+inline float turnAt( Runner p, float u ) {
+	const float back = min( 0.f, u );
+	return -p.transverse * ( .0485043636f + back * back * back );
+}
+inline float turnSlope( Runner p, float u ) {
+	const float back = min( 0.f, u );
+	return -3.f * p.transverse * back * back;
+}
+inline float turnBound( Runner p, float r ) {
+	return max( p.transverse, -p.transverse ) * ( .0485043636f + r * r * r );
+}
 inline float runnerFrom( Runner p, float x ) {
 	const float a = ( x - p.shift ) / p.front;
 	if ( a >= 0.f || p.tail <= 1.e-8f )
@@ -170,7 +195,8 @@ inline float runnerFrom( Runner p, float x ) {
 	return ( 2.f / k ) * sinh( asinh( 1.5f * k * a ) * ( 1.f / 3.f ) );
 }
 inline float runnerBound( Runner p, float r ) {
-	return r * ( p.front + p.tail * r * r ) + p.shift;
+	const float skew = sqrt( p.tail * p.tail + p.transverse * p.transverse );
+	return r * p.front + skew * ( r * r * r + .0485043636f );
 }
 
 struct Overlap {

@@ -534,6 +534,54 @@ void breakup() {
 // Integrate the exact boundary against the conservative spatial bounds.
 // Confirm its wet head and trailing contact on both sides of a turn,
 // checking the analytic inverse against the original contact point.
+void curvedPath() {
+	Bead q{};
+	q.signature = 0x69ab;
+	q.cosine = .83f;
+	q.radiusMm = .7f;
+	q.mm3 = .3f;
+	q.stretch = { 0.f, 1.4f };
+	const ContactLine straight( q );
+	const V2 rear = straight.at( -.5f * pi );
+	q.pinningMm = { 0.f, 2.f };
+	assert( simd_all( ContactLine( q ).at( -.5f * pi ) == rear ) );
+	for ( float sign : { -1.f, 1.f } ) {
+		q.pinningMm = { sign * 1.6f, 2.f };
+		ContactLine turn( q );
+		V2 tail = turn.at( -.5f * pi );
+		assert( sign * tail.x < sign * rear.x - .015f && std::abs( tail.y - rear.y ) < .00001f );
+		for ( unsigned i = 0; i < 180; i++ ) {
+			const float t = 2.f * pi * float( i ) / 180.f;
+			const V2 ds = simd_normalize( turn.at( t + .0008f ) - turn.at( t - .0008f ) );
+			const V2 n = turn.outward( t );
+			assert( std::abs( simd_dot( n, ds ) ) < .005f && n.x * ds.y - n.y * ds.x > .999f );
+		}
+	}
+	const auto& a = base.data;
+	auto coat = Coating::from( a );
+	Film trail{};
+	double worst = 0;
+	unsigned narrowed = 0;
+	for ( unsigned i = 0; i < 16; i++ ) {
+		const float r = .03f + .009f * i;
+		const float h = r * ( .035f + .037f * i );
+		const float water = 4.f / 3.f * r * h * 2.f;
+		trail.trail.marks[trail.trail.used++] = { { 0, 0 }, { 2, 0 }, r, h, water, 0.f };
+	}
+	const double stored = trail.storedMm3();
+	for ( unsigned j = 0; j < 300; ++j )
+		drain( trail, 1.f / 120.f, a, coat );
+	for ( unsigned i = 0; i < trail.trail.used; i++ ) {
+		const auto& r = trail.trail.marks[i];
+		const double wet = 4. / 3. * r.wetHeight() * r.wetRadius() * 2.;
+		worst = std::max( worst, std::abs( wet / r.mm3 - 1. ) );
+		narrowed += r.fraction < .999f;
+		assert( r.fraction <= 1.f && r.fraction > 0.f );
+	}
+	assert( narrowed && narrowed < 16 && std::abs( stored - trail.storedMm3() ) < 1.e-9 && worst < 1.e-5 );
+	std::printf( "Moving rear, signed normal and straight controls. %u/16 trails narrowed, residual %.7g.\n",
+				 narrowed, worst );
+}
 void ribbon() {
 	double inverse = 0., bend = 0., area = 0., across = 0., behind = 0.;
 	unsigned checks = 0;
@@ -543,6 +591,7 @@ void ribbon() {
 		Bead b{};
 		b.cosine = .68f;
 		b.radiusMm = .641f;
+		b.pinningMm = V2{ .31f, -.59f } * float( i % 4 );
 		b.signature = unsigned( ( i * 15227u ) % 32767u ) + 1;
 		b.impact.toPeak = .095f;
 		for ( float age : { .01f, .095f, .151f, .25f, .53f } ) {
@@ -567,13 +616,15 @@ void ribbon() {
 						assert( simd_dot( p, bound ) <= reachMm( line, bound ) + .00001f );
 					const V2 q = V2{ std::cos( t ), std::sin( t ) } * rimAt( t, line.mark ).radius;
 					const float u = runnerFrom( wet, simd_dot( p, line.axis ) / b.radiusMm );
-					const float v = runnerSlope( wet, u ) * simd_dot( p, line.side ) / b.radiusMm;
+					const float v =
+						runnerSlope( wet, u ) * ( simd_dot( p, line.side ) / b.radiusMm - turnAt( wet, u ) );
 					inverse = std::max( inverse, double( simd_length( u * line.axis + v * line.side - q ) ) );
 					const auto at = [&]( float k ) {
 						const float w = k * simd_dot( q, line.axis );
 						return b.radiusMm *
 							   ( runnerAt( wet, w ) * line.axis +
-								 line.side * ( k * simd_dot( q, line.side ) / runnerSlope( wet, w ) ) );
+								 line.side * ( k * simd_dot( q, line.side ) / runnerSlope( wet, w ) +
+											   turnAt( wet, w ) ) );
 					};
 					assert( line.contains( at( .998f ) ) && !line.contains( at( 1.002f ) ) );
 					const float step = .002f;
@@ -1130,6 +1181,7 @@ int main() {
 	secondary();
 	courses();
 	junction();
+	curvedPath();
 	ribbon();
 	connected();
 	gathering();

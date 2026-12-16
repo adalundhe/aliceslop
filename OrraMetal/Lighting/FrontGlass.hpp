@@ -82,7 +82,7 @@ struct Impact {
 // there is only one connected volume. Store the contact in plate
 // coordinates. The liquid age measures elapsed time since the union.
 struct Neck {
-	V2 offsetMm{};
+	V2 offsetMm{}, lagDifferenceMm{};
 	float seconds{}, fraction{};
 	unsigned outlines{};
 	unsigned short tip{}, size{};
@@ -150,7 +150,14 @@ inline unsigned impression( const Bead& b ) {
 	const float age = b.sheetTime();
 	const float step = peak > 0.f ? std::max( 0.f, age - peak ) / ( .073f + peak ) : 1.f;
 	const float pulse = peak > 0.f ? std::min( 1.f, .55f + .45f * age / peak ) * std::exp( -step * step ) : 0.f;
-	return b.signature | ( unsigned( std::lround( pulse * 255.f ) ) << 16u );
+	unsigned bend = 0;
+	if ( simd_any( b.pinningMm != 0.f ) && b.radiusMm > 0.f ) {
+		const auto f = unpackFoot( footCode( b.stretch ), b.cosine );
+		const float lag = b.pinningMm.x * f.y - b.pinningMm.y * f.x;
+		const float span = std::hypot( b.radiusMm, lag );
+		bend = unsigned( std::lround( 63.f * lag / span ) ) & 127u;
+	}
+	return b.signature | ( unsigned( std::lround( pulse * 255.f ) ) << 16u ) | ( bend << 24u );
 }
 struct ContactLine {
 	WetFoot foot;
@@ -167,17 +174,34 @@ struct ContactLine {
 		const float u = simd_dot( p, axis ), v = simd_dot( p, side );
 		if ( mark ) {
 			const auto form = runner( foot, mark );
-			return radius * ( runnerAt( form, u ) * axis + ( v / runnerSlope( form, u ) ) * side );
+			return radius *
+				   ( runnerAt( form, u ) * axis + ( v / runnerSlope( form, u ) + turnAt( form, u ) ) * side );
 		}
 		return radius *
 			   ( ( foot.stretch * u + foot.bow * ( v * v - foot.mean ) ) * axis + v * side / foot.stretch );
+	}
+	// A departing sheet follows the normal of its moving contact
+	// line. Shear can take that normal far from the radial line.
+	V2 outward( float direction ) const {
+		const auto rim = rimAt( direction, mark );
+		const V2 ray{ std::cos( direction ), std::sin( direction ) };
+		const V2 p = ray * rim.radius;
+		const V2 delta = ray * rim.derivative + V2{ -p.y, p.x };
+		const float u = simd_dot( p, axis ), v = simd_dot( p, side );
+		const float du = simd_dot( delta, axis ), dv = simd_dot( delta, side );
+		const auto form = runner( foot, mark );
+		const float s = runnerSlope( form, u );
+		const float tx = mark ? s * du : foot.stretch * du + 2.f * foot.bow * v * dv;
+		const float ty = mark ? ( dv - v * runnerBend( form, u ) * du / s ) / s + du * turnSlope( form, u )
+							  : dv / foot.stretch;
+		return simd_normalize( ty * axis - tx * side );
 	}
 	bool contains( V2 offset ) const {
 		const auto form = runner( foot, mark );
 		const float x = simd_dot( offset, axis ) / radius;
 		const float y = simd_dot( offset, side ) / radius;
 		const float a = mark ? runnerFrom( form, x ) : 0.f;
-		const float v = y * ( mark ? runnerSlope( form, a ) : foot.stretch );
+		const float v = mark ? ( y - turnAt( form, a ) ) * runnerSlope( form, a ) : y * foot.stretch;
 		const float u = mark ? a : ( x - foot.bow * ( v * v - foot.mean ) ) / foot.stretch;
 		const V2 p = u * axis + v * side;
 		const float r = rimAt( std::atan2( p.y, p.x ), mark ).radius;
@@ -217,6 +241,8 @@ inline bool lobes( const Bead& b, Bead& head, Bead& tip ) {
 	head.neck = tip.neck = {};
 	head.position = b.position - w * span;
 	tip.position = head.position + span;
+	head.pinningMm = b.pinningMm - w * neck.lagDifferenceMm;
+	tip.pinningMm = head.pinningMm + neck.lagDifferenceMm;
 	tip.mm3 = b.mm3 * w;
 	head.mm3 = b.mm3 - tip.mm3;
 	const float scale = float( neck.size ) * ( 1.f / 65535.f ) * width;
@@ -278,8 +304,9 @@ inline float reachMm( const ContactLine& q, V2 direction ) {
 	if ( q.mark ) {
 		const auto form = runner( q.foot, q.mark );
 		const float along = x * form.front, across = y / form.front;
-		const float extra = std::max( 0.f, -x * form.tail * r * r * r );
-		return ( r * std::sqrt( along * along + across * across ) + x * form.shift + extra ) * q.radius;
+		const float skew = y * form.transverse - x * form.tail;
+		const float extra = std::max( 0.f, skew * r * r * r );
+		return ( r * std::sqrt( along * along + across * across ) - .0485043636f * skew + extra ) * q.radius;
 	}
 	const float along = x * q.foot.stretch, across = y / q.foot.stretch;
 	const float bow = x * q.foot.bow;
@@ -491,6 +518,33 @@ struct Rill {
 	V2 first{}, last{};
 	float radius{}, height{}, mm3{}, drainage{};
 	unsigned source{};
+	float fraction{ 1.f };
+	float wetRadius() const { return radius * fraction; }
+	float wetHeight() const { return height / fraction; }
+	// Recede toward the equilibrium parabolic section. The drainage
+	// reservoir remains expressed over its original area. The section
+	// narrows and thickens at fixed water volume, even with no new rain.
+	void retract( const Design& a, const Coating& coat, float dt ) {
+		if ( !( coat.cosine > 0.f && radius > 0.f && height > 0.f && dt > 0.f ) )
+			return;
+		const float r = wetRadius(), h = wetHeight();
+		const float slope = 2.f * h / r;
+		const float target = std::sqrt( 1.f - coat.cosine * coat.cosine ) / coat.cosine;
+		if ( slope >= target )
+			return;
+		const float width = r * std::sqrt( slope / target );
+		const float delta = 1.f / std::hypot( 1.f, slope ) - coat.cosine;
+		if ( !( delta > 0.f ) )
+			return;
+		const float ratio = r / h;
+		// Long-wave viscous time and contact-line friction in series.
+		// Both lengths are mm before conversion to SI.
+		const float bulk = 3.f * r * ratio * ratio * ratio;
+		const float edge = a.drag * ( r - width ) / delta;
+		const float seconds = .001f * ( a.viscosityPaS / a.tensionNm ) * ( bulk + edge );
+		const float relax = -std::expm1( -dt / std::max( 1.e-8f, seconds ) );
+		fraction = std::max( .00001f, ( r + relax * ( width - r ) ) / radius );
+	}
 };
 struct Furrow {
 	static constexpr unsigned count = 256;
@@ -663,6 +717,7 @@ inline void join( Bead& a, const Bead& b, const Design& design, const Coating& c
 		const float capillary = std::sqrt( density * 1.e-9f * combined / design.tensionNm );
 		const float friction = .001f * reach * design.drag * design.viscosityPaS / design.tensionNm;
 		neck.offsetMm = small.position - large.position;
+		neck.lagDifferenceMm = small.pinningMm - large.pinningMm;
 		neck.fraction = small.mm3 / combined;
 		// This is an authored wetting response. The contact line
 		// relaxes more slowly than the initial capillary bridge.
@@ -1060,7 +1115,7 @@ inline void slide( Bead& b, const Design& surface, const Coating& coat, V2 gravi
 
 // The shallow section left behind a moving cap has parabolic
 // cross section. Book its volume once from the bead that passed.
-inline void drain( Film& f, float dt ) {
+inline void drain( Film& f, float dt, const Design& a, const Coating& coat ) {
 	auto& g = f.trail;
 	for ( unsigned i = 0; i < g.used; ) {
 		auto& q = g.marks[i];
@@ -1073,6 +1128,7 @@ inline void drain( Film& f, float dt ) {
 		}
 		q.height = remaining;
 		q.mm3 *= ratio;
+		q.retract( a, coat, dt );
 		++i;
 	}
 }
@@ -1236,8 +1292,18 @@ inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat, V2
 		const float r = rimAt( t, edge.mark ).radius;
 		if ( r < 1.07f || r < rimAt( t - step, edge.mark ).radius || r <= rimAt( t + step, edge.mark ).radius )
 			continue;
-		if ( used < candidates.size() )
-			candidates[used++] = { t, r };
+		if ( used < candidates.size() ) {
+			float lo = t - step, hi = t + step;
+			for ( unsigned j = 0; j < 9u; ++j ) {
+				const float mid = .5f * ( lo + hi );
+				if ( rimAt( mid, edge.mark ).derivative > 0.f )
+					lo = mid;
+				else
+					hi = mid;
+			}
+			const float crest = .5f * ( lo + hi );
+			candidates[used++] = { crest, rimAt( crest, edge.mark ).radius };
+		}
 	}
 	std::sort( candidates.begin(), candidates.begin() + used,
 			   []( Tip l, Tip r ) { return l.r > r.r || ( l.r == r.r && l.theta < r.theta ); } );
@@ -1245,22 +1311,42 @@ inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat, V2
 		const float t = candidates[i].theta;
 		const float spur = std::clamp( ( candidates[i].r - 1.f ) / .45f, 0.f, 1.f );
 		const V2 arm = edge.at( t );
-		const V2 course = simd_normalize( arm );
+		const V2 course = edge.outward( t );
+		// A normal aimed into a fold cannot launch a free cap.
+		if ( simd_dot( arm, course ) <= 0.f )
+			continue;
 		// A lamella advancing into the oncoming substrate can
 		// fragment while the other side continues to spread.
 		const float into = simd_dot( course, b.impact.incidence );
 		const float release = .51f * spur + .65f * escape + .44f * into;
 		if ( release < .74f )
 			continue;
-		const unsigned key = 1u + ( ( b.signature * 131u + unsigned( t / step + .5f ) * 101u ) & 0x7fffu );
+		const unsigned key =
+			1u +
+			( ( b.signature * 131u + ( unsigned( std::lround( t / step ) ) & ( n - 1u ) ) * 101u ) & 0x7fffu );
 		const float flow = wetVariation( key, 16u );
 		// Only the in-plane momentum can feed a directed secondary
 		// sheet. Gravity acts on each separated volume in slide().
 		const float sweep = std::min( 1.f, simd_length( b.impact.incidence ) );
 		const float normal = .007f + .054f * spur;
 		const float oblique = ( .009f + .079f * spur ) * ( .67f + .73f * flow );
-		const float amount =
-			original * loose * arrest * ( normal + sweep * ( oblique - normal ) ) * std::min( 1.f, release );
+		// Each crest draws from its own sector. Integrate the
+		// footprint in polar area up to the two troughs. Stop at
+		// the first local minimum or the opposing half of the rim.
+		float area = 0.f;
+		for ( float direction : { -1.f, 1.f } ) {
+			float prev = candidates[i].r;
+			for ( unsigned j = 1; j <= n / 2u; ++j ) {
+				const float next = rimAt( t + direction * step * float( j ), edge.mark ).radius;
+				if ( next > prev )
+					break;
+				area += .5f * ( prev * prev + next * next );
+				prev = next;
+			}
+		}
+		const float amount = original * loose *
+							 std::min( area / float( n ), arrest * ( normal + sweep * ( oblique - normal ) ) *
+															  std::min( 1.f, release ) );
 		if ( amount < .0012f || b.mm3 - amount < .73f * original )
 			continue;
 		Bead tip{};
@@ -1333,7 +1419,7 @@ inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat, V2
 
 inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, float dt, float decay ) {
 	film.closing.advance( dt );
-	drain( film, dt );
+	drain( film, dt, a, coat );
 	std::array<V2, capacity> delta;
 	std::array<bool, capacity> active;
 	float largest = 0.f;
@@ -1663,16 +1749,16 @@ struct Packet {
 		const auto trace = [&]( const Rill& q ) {
 			if ( samples == capacity )
 				return;
-			const float w = q.radius + pupil;
+			const float w = q.wetRadius() + pupil;
 			const V2 lo = ( simd_min( q.first, q.last ) + .5f * extent - w ) * tilesPerMm;
 			const V2 hi = ( simd_max( q.first, q.last ) + .5f * extent + w ) * tilesPerMm;
 			if ( hi.x < 0.f || hi.y < 0.f || lo.x >= float( columns ) || lo.y >= float( rows ) )
 				return;
 			const unsigned bit = samples++;
 			caps[bit] = simd_make_float4( q.first, q.last );
-			tiles.material[bit] = 0x80000000u |
-								  ( std::min( 32767u, unsigned( std::lround( q.radius * 4096.f ) ) ) << 16u ) |
-								  std::min( 65535u, unsigned( std::lround( q.height * 262144.f ) ) );
+			tiles.material[bit] =
+				0x80000000u | ( std::min( 32767u, unsigned( std::lround( q.wetRadius() * 4096.f ) ) ) << 16u ) |
+				std::min( 65535u, unsigned( std::lround( q.wetHeight() * 262144.f ) ) );
 			for ( int y = std::max( 0, int( lo.y ) ); y <= std::min( int( rows ) - 1, int( hi.y ) ); ++y )
 				for ( int x = std::max( 0, int( lo.x ) ); x <= std::min( int( columns ) - 1, int( hi.x ) );
 					  ++x ) {
@@ -1708,6 +1794,7 @@ inline uint64_t stamp( const Film& f ) {
 		number( s.last.y );
 		number( s.radius );
 		number( s.height );
+		number( s.fraction );
 		number( s.mm3 );
 		number( s.drainage );
 		add( s.source );
@@ -1768,6 +1855,8 @@ inline uint64_t stamp( const Film& f ) {
 		if ( b.neck.seconds > 0.f ) {
 			number( b.neck.offsetMm.x );
 			number( b.neck.offsetMm.y );
+			number( b.neck.lagDifferenceMm.x );
+			number( b.neck.lagDifferenceMm.y );
 			number( b.neck.seconds );
 			number( b.neck.fraction );
 			add( b.neck.outlines );

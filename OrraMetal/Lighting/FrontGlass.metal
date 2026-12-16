@@ -125,7 +125,18 @@ inline float4 rivulet(float4 axis,uint packed,float2 point,float3 eye,float2 pro
     // Share an end plane with the next section. Its complementary
     // integral prevents a bright seam at every simulation step.
     const float inv=1.f/max(pupil,1.e-5f);
-    const float aperture=.5f*(clamp(along*m*inv,-1.f,1.f)-clamp((along-1.f)*m*inv,-1.f,1.f));
+    // Integrate over the actual wet chord. A narrow thread can fall
+    // between all the nodes of a quadrature over the whole pupil.
+    const float lower=max(-1.f,(-radius-u)*inv);
+    const float upper=min(1.f,( radius-u)*inv);
+    if(lower>=upper)return 0.f;
+    const float span=.5f*(upper-lower);
+    const float centre=.5f*(upper+lower);
+    constexpr float2 nodes[6] = {
+        {-0.9324695142f,0.1713244924f},{-0.6612093865f,0.3607615730f},
+        {-0.2386191861f,0.4679139346f},{ 0.2386191861f,0.4679139346f},
+        { 0.6612093865f,0.3607615730f},{ 0.9324695142f,0.1713244924f}
+    };
     float3 c=0.f;
     float path=0.f;
     const float3 glass=float3(eye.xy/ior,sqrt(max(.001f,1.f-dot(eye.xy,eye.xy)/(ior*ior))));
@@ -135,11 +146,14 @@ inline float4 rivulet(float4 axis,uint packed,float2 point,float3 eye,float2 pro
     const float radiusLaw=min(1.f,pupil/radius);
     const float solidAngle=.000002f+.0012f*sweep*sweep*radiusLaw*radiusLaw;
     for(uint k=0u;k<6u;++k){
-        const float2 p=across[k];
-        const float v=(u+p.x*pupil)/radius;
+        const float2 p=nodes[k];
+        const float x=centre+span*p.x;
+        const float chord=sqrt(max(0.f,1.f-x*x));
+        const float aperture=clamp(along*m*inv,-chord,chord)-clamp((along-1.f)*m*inv,-chord,chord);
+        const float v=(u+x*pupil)/radius;
         if(abs(v)>=1.f)continue;
         const float lift=h*(1.f-v*v);
-        const float w=.5f*p.y*aperture*lift/(lift+.0012f);
+        const float w=(span/M_PI_F)*p.y*aperture*lift/(lift+.0012f);
         const float3 normal=normalize(float3(n*(sweep*v),1.f));
         const float ci=saturate(dot(normal,glass));
         const auto pass=transport::dielectric(ci,ior);
@@ -171,7 +185,8 @@ inline Skin interfaceAt(float2 p,Runner form,float radius,float4 bead,uint tag,
     const Skin miss={float2(0.f),0.f,1.f,0.f};
     const float station=runnerFrom(form,p.x/radius);
     const float line=runnerSlope(form,station);
-    const float v=p.y*line;
+    const float offset=p.y-radius*turnAt(form,station);
+    const float v=offset*line;
     const float u=station*radius;
     if(u*u+v*v>radius*radius*2.35f)return miss;
     float4 profile=filmEdge(float2(u,v),radius,tag,axis);
@@ -211,7 +226,8 @@ inline Skin interfaceAt(float2 p,Runner form,float radius,float4 bead,uint tag,
     const float2 along=(float2(1,0)-radial*radial.x)/profile.w+radial.x*profile.xy;
 
     const float2 gradient=profile.xy*slope*(1.f+tilt*d*radial.x)-tilt*mix(lift,sheet,edgeMix)*along;
-    const float2 localN=float2((gradient.x+gradient.y*runnerBend(form,station)*p.y/radius)/line,
+    const float transverse=runnerBend(form,station)*offset/radius-line*turnSlope(form,station);
+    const float2 localN=float2((gradient.x+gradient.y*transverse)/line,
                              gradient.y*line);
     const float liftMm=radius*mix(lift,sheet,edgeMix)*(1.f+tilt*d*radial.x);
     // Local angular support of a single quadrature cell. Use both
@@ -254,7 +270,7 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
     const float load=clamp((a-1.f)*.51f,0.f,1.f);
     const Runner form=runner(f,tag);
     const float limit=skinLimit(tag);
-    if(abs(local.y)>radius*limit/form.front+scale.z||
+    if(abs(local.y)>radius*(limit/form.front+turnBound(form,limit))+scale.z||
        local.x>radius*runnerAt(form,limit)+scale.z||
        local.x<radius*runnerAt(form,-limit)-scale.z)return 0.f;
     const float3 glass=float3(eye.xy/scale.w,sqrt(max(.001f,1.f-dot(eye.xy,eye.xy)/(scale.w*scale.w))));

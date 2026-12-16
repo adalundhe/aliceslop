@@ -293,6 +293,47 @@ void spread( id<MTLDevice> gpu, id<MTLLibrary> lib, id<MTLCommandQueue> queue, i
 			}
 		}
 	}
+	b = {};
+	b.age = .4f;
+	b.signature = 0x69abu;
+	b.radiusMm = .7f;
+	b.mm3 = .3f;
+	b.stretch = { 0.f, 1.4f };
+	b.cosine = .83f;
+	auto straight = run( pack() );
+	unsigned recovered = 0;
+	for ( float sign : { 1.f, -1.f } ) {
+		b.pinningMm = { sign * 1.6f, 2.f };
+		w::ContactLine line( b );
+		auto bent = run( pack() );
+		unsigned seen = 0, cleared = 0;
+		for ( unsigned j = 0; j < bent.size(); ++j ) {
+			const V2 p = .04f * ( V2{ float( j % 256 ), float( j / 256 ) } - 127.5f );
+			if ( p.y >= -.7f )
+				continue;
+			if ( bent[j].w > .42f && straight[j].w < .01f && line.contains( p ) ) {
+				++seen;
+				require( sign * p.x < 0.f, "Wet turn followed wrong side" );
+			}
+			if ( bent[j].w < .01f && straight[j].w > .42f && !line.contains( p ) )
+				++cleared;
+		}
+		require( seen && cleared, "Turn did not bend the optical path" );
+		recovered += seen;
+	}
+	std::printf( "Wet trail recovered across %u previously dry Metal samples on two turns\n", recovered );
+	f = {};
+	auto& micro = f.trail;
+	micro.used = 1;
+	double minimum = 1.;
+	for ( int i = 0; i < 9; i++ ) {
+		const float x = .005f * float( i );
+		micro.marks[0] = { { x, -1.f }, { x, 1.f }, .003f, .001f, .000008f, 0.f };
+		const auto field = run( pack() );
+		minimum = std::min( minimum, area( field ) );
+	}
+	require( minimum > 0., "Subpixel thread disappeared" );
+	std::printf( "Thinnest resolved thread minimum %.7g sq mm\n", minimum );
 	f = {};
 	auto& g = f.trail;
 	g.used = 1;
@@ -352,9 +393,11 @@ void spread( id<MTLDevice> gpu, id<MTLLibrary> lib, id<MTLCommandQueue> queue, i
 	float seam = 0;
 	for ( unsigned i = 0; i < full.size(); ++i )
 		seam = std::max( seam, simd_reduce_max( simd_abs( full[i] - parts[i] ) ) );
-	w::drain( f, 3.f );
+	const auto& water = resources::CoverGlass::ClearFilter.data;
+	const auto coat = w::Coating::from( water );
+	w::drain( f, 3.f, water, coat );
 	const auto thin = area( run( pack() ) );
-	w::drain( f, 2.f );
+	w::drain( f, 2.f, water, coat );
 	const auto gone = area( run( pack() ) );
 	std::printf( "%u sections, %u samples. Area error %.6g, wet shift %.5g steady %.5g. Trail weight %.6g -> "
 				 "%.6g -> %.6g seam %.6g\n",
