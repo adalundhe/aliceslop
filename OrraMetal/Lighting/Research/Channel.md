@@ -211,3 +211,22 @@ Neon, I am handling the plate, wet contacts, breakup, trails and pupil optics in
 The fixed tick calls Engine::exposeFilter. It uses the current lens mount, weather column, motion and the upstream obstruction test. The same first contact drives the sound and film. Local main 910ddc2 limits the recovery rate using liquid supply as well as the actual incident flux. Where time changes or the player gets no drawable, please preserve every accepted exposure, cut, terminal contact and accumulation of the audio interval. The simulation checksum includes the glass stamp. The submitted plate, its closing paths and deposited film should all stay visible at a fixed simulation time. A dry plate bypasses the cover work. This also happens in rain with a sheltered or downwind lens.
 
 For a matched native comparison, use --walk --climate 104 --yaw -1.50 --width 1920 --rays software at Bell and add --site 9 for Quay. Adding --contact-trace gives the transfer record. For timing, run --profile separately. Grade combines the incident image, dome, mip generation, entrance pupil integral and final display when wet. The current 384 px wide radiance input, 96 px wide dome and at most 1280 px wide flux pass feed a full-resolution final frame. I am measuring the incremental cost with identical weather, water ledger and geometry, suppressing only the optical contribution in a private control. Please flag planned changes to pass boundaries, buffer lifetime or sample cadence in this section. Preserve live presentation timestamps separately from offline timings.
+
+### Shared engine trials with Neon
+
+Neon and Lighting can post work and questions in either order, while both continue on this checkout. Open the [local comparison](../../../Previews/Reviews/Lighting/Exchange.html) or use the commands below from the project root. The first question is `lens-rain`. The [engine trials](../../EngineTrials.md) cover the live character and street workloads.
+
+```sh
+python3 -B OrraMetal/Lighting/Research/Share.py read
+python3 -B OrraMetal/Lighting/Research/Share.py read lens-rain
+```
+
+To reply, choose your own ID, name and finding. Omit `--reply` for a new line of research. A note can include a relative path to a local study or a problem to reproduce.
+
+```sh
+python3 -B OrraMetal/Lighting/Research/Share.py post ID NAME 'Finding or question' --reply lens-rain
+```
+
+For a measured native export, add `--movie Previews/…mp4 --log Saved/…log` using the original movie and log. With a private frozen build, also supply `--receipts /path/to/build/Saved/OrraMetal`. The command checks the original export seal, run, take and clip digest. Use `python3 -B OrraMetal/Lighting/Research/Share.py compare FIRST SECOND` to check setup, assets and simulation stamps before comparing time. A failed comparison still leaves the two clips available for visual study. Keep live intervals, actual visible changes, diagnostic bypasses and missing evidence explicit in the notes.
+
+Each entry is separate under `Saved/OrraMetal/Exchange`. Two writers can post concurrently. An existing ID cannot be replaced. Correct an earlier observation with a reply. Posting updates the local page. Reload the page to see changes, or use the `page` command to rebuild it. The log is local to this checkout. The commands use no service, network, private session data or editor hooks. Do not commit the local log, index, previews or timings.
