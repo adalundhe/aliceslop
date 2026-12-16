@@ -289,8 +289,7 @@ void live() {
 			// This fixture starts each contact at rest on an empty flat
 			// street. A signed tangential impulse determines the next step.
 			const auto delta = transfer.impulseNs.xy * ( 100.f / mass );
-			const float norm = simd_length( delta );
-			const auto expected = delta * ( 114.f / std::max( 114.f, norm ) * dt );
+			const auto expected = delta * dt;
 			worstImpulseError = std::max( worstImpulseError, simd_distance( expected, stepCm ) );
 			paidTravel += simd_length( stepCm );
 			require( worstImpulseError < .002f && simd_dot( stepCm, delta ) > 0,

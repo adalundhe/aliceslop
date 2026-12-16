@@ -1260,13 +1260,12 @@ struct Rig::Impl : FOrraSim {
 			auto goal = requested;
 			if ( traversal.waitingForFoot() )
 				goal = goal.GetClampedToMaxSize( traversal.approachSpeed() );
-			const combat::Mobility body{ float( supportedMassKg() ), 114.f };
 			const auto footing =
 				Nell.Grounded && !jump.airborne() ? combat::Footing::Grounded : combat::Footing::Airborne;
-			const auto momentum =
-				!cut && ( damageEvents.loaded() || cue.guardImpact.serial )
-					? recoil.receive( damageEvents, impact::nell, body, footing, cue.guardImpact )
-					: combat::Momentum{};
+			const auto momentum = !cut && ( damageEvents.loaded() || cue.guardImpact.serial )
+									  ? recoil.transport( damageEvents, impact::nell,
+														  float( supportedMassKg() ), footing, cue.guardImpact )
+									  : combat::Momentum{};
 			// A reaction can remove support even when no jump was requested.
 			// Never grant a second takeoff while a passive lift is under way.
 			if ( momentum.deltaCmps.z != 0 ) {

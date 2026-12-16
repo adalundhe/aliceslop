@@ -40,7 +40,7 @@ float receiptSpeed( const Rig& rig ) {
 	const auto& events = rig.injuryEvents();
 	check( events.size() == 1 && rig.injuries().active(), "Missing committed stone contact" );
 	const float j = simd_length( events.begin()->response.transfer.impulseNs.xy );
-	return std::min( 114.f, 100.f * j / float( rig.supportedMassKg() ) );
+	return 100.f * j / float( rig.supportedMassKg() );
 }
 
 void holdThroughContact( const City& city, const Cast& cast ) {
@@ -117,6 +117,53 @@ void openStreet( const City& city, const Cast& cast ) {
 	check( right.position.y > step.y, "No momentum carried into braking" );
 	std::printf( "Player recoil %.3f cm/s, first step %.3f cm, settled %.3f cm\n", speed, step.y,
 				 right.position.y );
+}
+
+// Keep the old 114 cm/s report visible while checking the actual
+// summed transfer before friction takes the following step.
+void freeBody( const City& city, const Cast& cast ) {
+	auto control = Rig{};
+	tick( control, city, cast );
+	auto strike = [&]( V3 n ) {
+		auto cue = stone( control.position, n, 10.f );
+		auto& h = cue.damage.records[0];
+		h.shape.massKg = 226.79619f;
+		h.shape.object = impact::Object::Palm;
+		return cue;
+	};
+	for ( float sign : { 1.f, -1.f } ) {
+		for ( float slope : { -.5f, 0.f, .5f } ) {
+			auto r = control;
+			const auto cue = strike( simd_normalize( V3{ sign, 0, slope } ) );
+			tick( r, city, cast, cue );
+			const auto& events = r.injuryEvents();
+			check( events.size() == 1, "Missing broad transfer" );
+			const auto impulse = events.begin()->response.transfer.impulseNs;
+			const auto delta = impulse.xy * ( 100.f / float( r.supportedMassKg() ) );
+			const float speed = simd_length( delta );
+			const float error = simd_distance( r.position.xy, control.position.xy + SimulationTick * delta );
+			std::printf( "Mobile speed %.4f prior %.4f observed %.4f first error %.7f up %.4f cm\n", speed,
+						 std::min( 114.f, speed ), r.speed, error, float( r.position.z - control.position.z ) );
+			check( speed > 114.f && error < .001f && std::abs( r.speed - speed ) < .01f,
+				   "Mobile impulse lost to encounter-anchor limit" );
+			check( ( slope > 0 ) == r.airborne() && r.position.z >= control.position.z,
+				   "Ground support inverted vertical transfer" );
+			auto replay = r;
+			tick( r, city, cast );
+			tick( replay, city, cast, cue );
+			check( r.digest() == replay.digest() && replay.injuryEvents().empty(),
+				   "A second presentation added another impulse" );
+		}
+	}
+	auto pair = strike( V3{ 1, 0, 0 } );
+	auto second = strike( V3{ -1, 0, 0 } ).damage.records[0];
+	second.serial = 2;
+	second.source++;
+	pair.damage.add( second );
+	auto held = control;
+	tick( held, city, cast, pair );
+	check( held.injuryEvents().size() == 2 && simd_all( held.position == control.position ) && held.speed == 0,
+		   "Equal opposite transfers should load both sites and leave the root still" );
 }
 
 void wall( City& city, const Cast& cast ) {
@@ -241,6 +288,7 @@ int main() {
 	const Cast cast{};
 	holdThroughContact( city, cast );
 	openStreet( city, cast );
+	freeBody( city, cast );
 	encounter( city );
 	depleted( city, cast );
 	rest( city, cast );
