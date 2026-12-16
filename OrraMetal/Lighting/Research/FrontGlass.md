@@ -136,3 +136,20 @@ When two established deposits touch, two wet footprints describe one connected b
 The plate maps the contact plane to an axially extended rear with a broad rolling head. Forward distance is a monotone linear function of u plus a cubic on the trailing side, and transverse width is divided by its derivative. A shared inverse locates the surface for contact and for its illumination. Compare the asymmetric distortion discussed in [Roser et al. section 4.1](https://www.mrt.kit.edu/z/publ/download/Roser_al2010accv.pdf#page=4). The chosen map and coefficients are authored. A sweep over 1,638,400 CPU samples found worst inverse error 0.00000345, slope error 0.000494 and area error 0.0000238. With 1.89 elongation, central width at the nose is 2.635 times the old affine version and the rear reaches 3.19 resting radii. The cap coverage test now forms the surface *before* it projects tile bounds. Changing the surface after binning produced a false 0.00821 error. The final error was 0.000505 or less under the existing 0.004 criterion.
 
 The finite view of a nearby lamp can include a source outside the local light-cell radius. In the Quay test the warm source at slot 82 was about 22.25 m away, beyond the first 12.5 m. The filter now searches successive intervals of the fine grid and checks the actual foreground. This brings back the glint, but it can dominate an otherwise dark cap. The prior duration check had 93 and 107 contacts including an intermittently sheltered minute. The first eleven exposed minutes ranged from 7 to 10 arrivals. This older rate is superseded by the revised brief. The live interval and the two shorter films are recorded in [Sequences](Sequences.md).
+
+### 16 December • storm intensity, projection and contact friction
+
+The old admission clock saturated at 42 percent of full horizontal flux on the glass. A large normal wind could approach the same frequency in light and heavy showers. The 910ddc2 clock uses the lesser of local rain flux and its harmonic mean with the water crossing the moving, unoccluded plate, divided by the full horizontal flux. The two rates use kg m⁻² s⁻¹. This is an authored visibility policy. It neither changes the city weather nor creates a physical hit to fill an empty minute. A cluster can spend part of a subsequent interval early. The unused quiet time follows the last arrival and a roof or cut closes pending groups.
+
+| Liquid input | 4 m/s headwind | 9 m/s headwind |
+| --- | ---: | ---: |
+| 0 | 0 | 0 |
+| .06 | 2 | 2 |
+| .25 | 5.5 | 7 |
+| .50 | 11.5 | 13.5 |
+| .80 | 16.5 | 23 |
+| 1 | 20 | 27 |
+
+These are first contacts per minute over separate 120 s runs of the whole lens receiver on 910ddc2, with 1.8 m/s crosswind and the same stationary mount. Both roof and upwind blocker controls stayed clear. First contacts in eleven continuous full-rain minutes ranged from 18 to 23 and 26 to 31 respectively. Breakup, recovery of a wet trail and optical overlap do not make a new sound. These counts describe receipts, not visible secondary motion.
+
+The previous surface could falsely trap water across the grain. One cap remained after three dry minutes even though the component of gravity on the plate exceeded its line threshold. The fix compares required force with the threshold before solving slip along and across the grain. The two long drying tests now end clear. In a separate population of 128 equal test deposits, 31 shifted left by more than eight degrees and 28 shifted right by more than eight degrees. Eight degrees is just a reporting bin. In the reverse incidence tests 160 upper vs 15 lower detached tips became 11 upper vs 166 lower. The [oblique impact experiment by Bird, Tsai and Stone](https://www.princeton.edu/~stonelab/Publications/pdfs/Bird_Tsai_and_Stone_Inclined_to_Splash.pdf#page=3) motivates testing the sign separately. Its dry target and liquid differ from our wet glass. The model response and optical scale remain authored choices.
