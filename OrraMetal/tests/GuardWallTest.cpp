@@ -268,7 +268,7 @@ struct Scene {
 					++sheltered;
 				}
 				std::printf(
-					"Guard side %u yaw %.3f serial %llu at %d stop %d travel %.3f vs %.3f cm loss %u vs %u\\n",
+					"Guard side %u yaw %.3f serial %llu at %d stop %d travel %.3f vs %.3f cm loss %u vs %u\n",
 					unsigned( left ), heading, (unsigned long long)close.loadSerial, close.guard, close.wall,
 					close.delta, clear.delta, 10000 - close.life, 10000 - clear.life );
 			}

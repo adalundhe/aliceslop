@@ -1,9 +1,12 @@
 # Reading the recovery
 
-These are **68 local excerpts from 46 source videos**. I reviewed the material available here on 16 December 2026 UTC. The original player disconnected, so the review covers only the intervals below. None of the missing time counts as watched. Some of the project’s earlier comparisons use short pieces from the same films.
+This review now covers **137 local excerpts**. There are 78 identifiable original videos and one additional file with no confirmed source ID. The expansion adds 59 whole local segments to the earlier 68 and lists ten familiar controls once each. Several of these films also appeared in shorter comparisons. The count includes those overlaps. I reviewed the material available here on 16 December 2026 UTC. The original player disconnected, so the review covers only the intervals below. None of the missing time counts as watched. Some of the project’s earlier comparisons use short pieces from the same films.
 
 ## What changes in play
 
+* **When one arm must stay put** • In [the board demonstration](https://www.youtube.com/watch?v=xzVJJmkSRU0) a hand remains raised as the opposite elbow drops and the face turns. [The seated turn](https://www.youtube.com/watch?v=qDLfYpzrniI&t=172s) switches from a whole arm sweep to a small adjustment on the page. A recovery can hold the loaded forearm, turn the torso, and let the opposite hand check the motion independently. Both clips show ordinary voluntary movement. Neither supplies a reaction time.
+* **Readability through a second exchange** • [The pool](https://www.youtube.com/watch?v=26B8VI-QNok&t=153s) opens between splashes. The smaller figure reappears before being covered again. [The red platform](https://www.youtube.com/watch?v=V4YG5URsc2Q&t=134s) loses the contact point behind wide graphic streaks, then shows footwork in open space. Preserve sight of the retreating shoulder and opening arm between effects. If a hand crosses the head in projection, the silhouette immediately before and after needs to carry the action.
+* **Hard or yielding** • [The outdoor turn](https://www.youtube.com/watch?v=O9WaSSfPboM&t=502s) ends low beside a wall. Foliage, camera tilt and another figure hide the gap. The visible shape does not establish an impact. A moving coat can brush a surface while the body continues. To charge a new hit the game needs a separate stop with motion into the surface and a fitted contact.
 * **After the flash** • The corridor, bridge and wide retreat show different endings. In [the wide retreat](https://www.youtube.com/watch?v=Oi0k7ijGClE&t=46s) the person has room to stand up and close again. In [the group exchange](https://www.youtube.com/watch?v=PAnxZAtlCOM&t=52s) several short changes are readable in much the same space. Check whether the shoulders can recover over a planted foot even while the hand is still moving. The root can keep travelling after the point of contact stops glowing.
 * **When space runs out** • [The rail breaking](https://www.youtube.com/watch?v=TQ9EhyDW8i0&t=21s) hides both figures. [The pillar](https://www.youtube.com/watch?v=LAIry9OFN24&t=63s) repeatedly hides a low figure who then moves away. The camera cannot establish whether either one was pinned. Compare free space, a fixed stop and a yielding surface with the same initial contact. A new health change needs a separate, accepted impact. A previous flash, an overlapping coat or a body still at rest against the wall cannot supply it.
 * **The occupied side** • In [the hand study](https://www.youtube.com/watch?v=pdMc4E4qLp0&t=12s) the wrist rotates through the change of shape. [The other hand rig](https://www.youtube.com/watch?v=F26a2FvCCBc) releases individual fingers while the palm continues to rotate. Test a held object and a free hand against the same shoulder motion. Check the pad and cuff separately from the mobile folds, including the closing and reopening of the hand.
@@ -12,6 +15,10 @@ These are **68 local excerpts from 46 source videos**. I reviewed the material a
 ## Native controls
 
 In the earlier [complete return comparison](MovementSequences.md#ordered-return-and-contact-comparison) the first occupied fitting registered before the intended receiver and cost 212 health. The following three returns succeeded. The first failure remains a useful check on the order of contact. The movement change on `d3180a8` lets a real transfer carry the character beyond the encounter walking limit. The current comparison uses the same incoming event in an open lane and in front of an actual city boundary. In pair 18 both protect health on tick 31. The near case stops on 33 and health changes once on 34 to 9,949. The open case continues for 81.563 cm along the measured axis and keeps 10,000. The paired run used 50 approaches. In 44, the guard broke after a successful return. All 44 free exits retained full health. Of the 44 wall stops, 16 registered a loaded patch. Only pairs 18 and 43 crossed the injury threshold. Pair 43 registered the other arm and lost three health once. The six direct hits with no return used the same district on both sides and kept identical outcomes. These are native simulation observations in an isolated integration test. The secondary allocation is a game estimate. It is neither a tissue measurement nor visual approval of the performance.
+
+In the repeat with one event log, 44 of the 50 pairs began with a timed return. All 44 retained health at that moment. Six missed the return in both members of their pair. Of the 44 wall stops, 16 transferred load to fitted surfaces and only two had a health consequence. The second was pair 43, which lost 3 units once on step 34. Its open counterpart travelled 58.063 cm along that axis. Independent duplicate submission and a stale second journal were rejected. These tests compare the effect of removing a wall after contact. They do not measure injury thresholds in people.
+
+The six-second **Counter49A** study uses a separate Maya and movement trial, build f03a4003d506. The 720 recorded input steps and all four contact rows matched on replay. I checked the whole 360-image sequence at reduced size, plus a normal-rate pass. The checking arm opens at the first contact. The skirt hides the support change and the broad hand masks the last exchange. Playback export used the software ray path at 3840 × 2160. GPU median and 95th percentile were 46.415 and 51.896 ms. The pictured exchange is separate from the wall trials.
 
 ## Independent human evidence
 
@@ -22,11 +29,11 @@ In the earlier [complete return comparison](MovementSequences.md#ordered-return-
 
 ## Coverage
 
-Single-stream, normal-rate local decode from beginning to end of each available file. I inspected ordered reduced samples across the full passes, including endings, without audio. **39,003 frames decoded, 7,862 samples inspected**. The longest interval between consecutive samples in a file was 0.2002 s. An event between samples can be missed. Full-size 1× visual review of the originals is still outstanding here.
+Single-stream, normal-rate local decode from beginning to end of each available file. I inspected ordered reduced samples across the full passes, including endings, without audio. **78,031 frames decoded, 15,816 samples inspected**. The longest interval between consecutive samples in a file was 0.2002 s. An event between samples can be missed. Full-size 1× visual review of the originals is still outstanding here.
 
-Durations sum to 796.929 s. The source offsets in the filenames are approximate. After excluding 6.278 s of estimated overlap and the 4 unplaced excerpts (48.069 s), the placed intervals cover about **742.583 s**. Prefixes, gaps, and time beyond the available pieces are outside this count. This is an interval estimate, including edits and menus. It is not total usable action time. The detailed entries flag 14 frame spacings longer than 1.55 times the nominal frame interval. Two streams have a late timestamp beyond the listed duration. For those I include the last decoded timestamp. Each link opens the original at its approximate start where available. Within a note, times count from the start of that excerpt. Titles describe my observations.
+Durations sum to 1599.679 s. The source offsets in the filenames are approximate. After excluding 6.278 s of estimated overlap and the 10 unplaced excerpts (105.102 s), the placed intervals cover about **1488.299 s**. Prefixes, gaps, and time beyond the available pieces are outside this count. This is an interval estimate, including edits and menus. It is not total usable action time. The detailed entries flag 35 frame spacings longer than 1.55 times the nominal frame interval. Two streams have a late timestamp beyond the listed duration. For those I include the last decoded timestamp. Each link opens the original at its approximate start where available. Within a note, times count from the start of that excerpt. Titles describe my observations.
 
-The preparation pass also revisited [Syndicate](https://www.youtube.com/watch?v=AipoSjA0HwM) locally from 0 to 7.017 s and [Shadows](https://www.youtube.com/watch?v=xsEZiv8DMfo) from 0 to 8.967 s. In the former, a shoulder clears the lip before the hips and the coat follows. In the latter the camera looks down over folded legs after the arm opens. Edits near the start and finish break continuity. The [studio ballet passage](https://www.youtube.com/watch?v=o1eV2Mgc_BI&t=3s) from local 0 to 11.96 s has a held ankle under a crossing arm, then the other arm opens, and the head inclines as the arms lower at different times. The [dark grass passage](https://www.youtube.com/watch?v=7dFIJdptVR8&t=87s) from local 0 to 12 s separates several small glows from the broad white sweep, with a red overlay in between. All four are repeat material excluded from the totals.
+The final ten entries revisit the familiar comparison clips. Their source files are counted once each. Time within them is not additional new footage. The unidentified file is listed without a link. A timing gap indicates irregular presentation timestamps in the file, which can also result from an edit or variable frame rate.
 
 ## Excerpts in review order
 
@@ -461,3 +468,443 @@ Game view. A large figure rolls in sparks, takes on a red outline, rears up and 
 [≈ 00:12.000–00:23.999](https://www.youtube.com/watch?v=pdMc4E4qLp0&t=12s) · 288 decoded · 96 views through 11.875 s · largest view interval 0.125 s.
 
 Hand deformation study. Two mesh views, with one opening while the other gathers, hold, then release. A dissolve near 3.4 s gives way to an extended shaded hand turning down, closing and holding with visible guides. Digits fan and extend, return to a slight curl, then change back to a wire view. The turn overlaps the curl. No assessment of real loads.
+
+### A raised hand holds the board while the other moves
+
+[≈ 01:15.000–01:26.999](https://www.youtube.com/watch?v=xzVJJmkSRU0&t=75s) · 360 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+The writing hand travels down and out while the other stays high at the board. The speaker withdraws and looks across, reaches again then points higher. Feet and the fixed hand often cropped. No clear cut. The two shoulders can finish at different moments.
+
+[≈ 02:00.000–02:12.000](https://www.youtube.com/watch?v=xzVJJmkSRU0&t=120s) · 360 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+≈ 33.001 s between extracts unavailable.
+
+The presenter approaches a table from the right, lowers both arms, looks down, lifts objects and repeatedly separates the hands, ending with a close gather. The table masks the lower body, no obvious cut. Keep object carriage separate from free hand motion. No impact.
+
+[Local 00:00.000–00:12.000](https://www.youtube.com/watch?v=xzVJJmkSRU0) · 360 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+Original start unknown.
+
+The demonstrator turns the head before facing the board. The second hand grips the rim above the first, both lift and separate, then one stays high as the other draws, lowers and rises again. Lower body out of frame and fingers pass the top edge. No clear cut. An occupied hand can stay supported across a head turn. Everyday movement only.
+
+### Disappearing into the pool
+
+[≈ 02:33.000–02:45.048](https://www.youtube.com/watch?v=26B8VI-QNok&t=153s) · 721 decoded · 121 views through 12.029 s · largest view interval 0.117 s.
+
+Irregular frame spacing at local 11.995–12.029 s.
+
+The large figure straightens and clears the pool, the camera turns under spray around local 3–4 s and the smaller figure is visible apart from it again. Both return to the centre before a second broad, low sweep and spray. Water, HUD and a foreground wall hide exact contacts. No clear cut. A visible exit between overlapping motions matters more than broad continuous glare.
+
+### Two colours of light in the hall
+
+[≈ 00:28.000–00:40.006](https://www.youtube.com/watch?v=E1N_8A6VjPM&t=28s) · 719 decoded · 120 views through 11.911 s · largest view interval 0.101 s.
+
+The near silhouette alternates short accents, pauses almost under a wider figure, then advances through a single larger flare around local 7.2 s. The bodies separate and gather again. Lower UI and a very dark overlapping middle, no clear cut. Preserve readable low contrast posture after an accent has died.
+
+### A blind corner beyond the gate
+
+Local 00:00.000–00:12.000 (unidentified file) · 360 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+Original start unknown.
+
+A near figure passes under masonry and around a column, approaches a taller figure, drops below a pale sweep near local 7–8 s and recovers facing back into the group. Deep shadow, gate rails and effects obscure contact. No clear cut. Local file only, no confirmed original ID.
+
+### Open space after a close crossing
+
+[≈ 02:06.000–02:18.038](https://www.youtube.com/watch?v=yLz0sRetQF4&t=126s) · 360 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+The moving figure turns away from the rocky path, launches across an opening and comes down on the next stretch. The camera drops behind as a second figure appears on the bridge. Two silhouettes merge near the red cue and separate again as the nearer one moves off towards stone. Railing, cue and HUD mask contact. No clear cut. Separate the recovery from the next run.
+
+[≈ 04:25.000–04:37.043](https://www.youtube.com/watch?v=yLz0sRetQF4&t=265s) · 360 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+≈ 126.962 s between extracts unavailable.
+
+At the tree the close figures disengage, cross the grass at different depths and meet again by the rise. A brief orange point comes lower than the red cue. The camera pulls in, then pulls back as one figure moves off. Tree, particles and HUD obscure the closest exchange. No clear cut. Track facing across release and escape.
+
+[≈ 07:44.000–07:56.042](https://www.youtube.com/watch?v=yLz0sRetQF4&t=464s) · 360 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+≈ 186.957 s between extracts unavailable.
+
+Several small red cues and drifting pale points above the dim grid floor give way to a long crossing toward warm lights. A centred card covers most action near local 9–11 s. Lower silhouettes merge with the floor and rail. No useful view of a foot landing. The overlay is a break in visibility.
+
+### The frame of a doorway
+
+[≈ 08:40.000–08:52.065](https://www.youtube.com/watch?v=U4noTF5ozFA&t=520s) · 361 decoded · 121 views through 12.012 s · largest view interval 0.100 s.
+
+Small flares at the feet give way to short steps down boards and a turn past an amber patch. The coat swings out as the camera pivots low across wood and the player moves back underneath a crossing. No clear cut. Foreground beams block the near arm and obscure much of the recovery.
+
+[≈ 14:05.000–14:17.090](https://www.youtube.com/watch?v=U4noTF5ozFA&t=845s) · 361 decoded · 121 views through 12.045 s · largest view interval 0.133 s.
+
+≈ 312.935 s between extracts unavailable · Irregular frame spacing at local 11.979–12.045 s.
+
+A figure holds in a narrow passage, rocks forward through a doorway, then advances past a low amber accent, up boards and into another figure. The far silhouette is lost behind a post at the end. A short frame-time gap and the dark doorway restrict conclusions. No clear cut. Watch how the trunk changes before the legs clear the threshold.
+
+[≈ 19:30.000–19:42.048](https://www.youtube.com/watch?v=U4noTF5ozFA&t=1170s) · 361 decoded · 121 views through 12.012 s · largest view interval 0.100 s.
+
+≈ 312.910 s between extracts unavailable.
+
+After the dark staircase the foreground frame falls away and a figure emerges on a timber surface. A pale light becomes separate against a post, then overlaps the body and is left behind. Beams sweep through twice and mask both legs. No obvious edit. Independent points of light are more useful than a broad flare here.
+
+### A second silhouette in strong light
+
+[≈ 6:43:06.000–6:43:18.050](https://www.youtube.com/watch?v=kbqaoR0BZqA&t=24186s) · 721 decoded · 121 views through 12.033 s · largest view interval 0.133 s.
+
+Irregular frame spacing at local 11.983–12.033 s.
+
+Two close figures separate as the near monochrome red wash gives way to firelight. They pass each other and exchange several closer beats, one folds beside the other and then pulls away. Large camera swing and highlights across the middle, HUD below. The change in colour is visible but cannot tell whether it covers a cut. Check the exit in silhouette.
+
+[≈ 15:48:01.000–15:48:13.033](https://www.youtube.com/watch?v=kbqaoR0BZqA&t=56881s) · 721 decoded · 121 views through 12.017 s · largest view interval 0.117 s.
+
+≈ 32682.950 s between extracts unavailable · Irregular frame spacing at local 11.983–12.017 s.
+
+A broad plank approach closes on an edge. The nearer figure turns around a large black occluder, yielding a wider view of others joining at different depths. A full red screen near 8 s precedes a monochrome close group. Earlier lower bar and late overlay interrupt the motion. Two opposed sources need independently readable reactions.
+
+### Looking through the second wave
+
+[≈ 00:44.000–00:56.023](https://www.youtube.com/watch?v=P_sv9WxCehU&t=44s) · 720 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+Close pale details switch to a broad wet surface around 1.3 s. Small bright returns spread before a dark silhouette rises out of the lower centre. Abrupt reframing again near 9.7 s on legs above a bright red patch. Cinematic holds. Water and the tight crop prevent identification of support.
+
+[≈ 02:13.000–02:25.045](https://www.youtube.com/watch?v=P_sv9WxCehU&t=133s) · 720 decoded · 121 views through 12.012 s · largest view interval 0.100 s.
+
+≈ 76.977 s between extracts unavailable · Irregular frame spacing at local 11.979–12.012 s.
+
+The dark near figure dips, shifts sideways and faces the distant red point. A white accent behind it clears as the other approaches, turns above the lower silhouette and descends. A larger red arc briefly covers both before space opens again. HUD and overlapping particles prevent contact attribution. No clear cut.
+
+[≈ 02:50.000–03:02.032](https://www.youtube.com/watch?v=P_sv9WxCehU&t=170s) · 721 decoded · 121 views through 12.012 s · largest view interval 0.100 s.
+
+≈ 24.955 s between extracts unavailable.
+
+The nearer figure moves across a bright horizontal band, staying low after it passes. The camera tilts up toward a pale airborne form and a second pink effect rises behind. The figure closes and opens again before a large bright accent at the end. No clear edit. The free interval after the broad effect makes recovery legible.
+
+[≈ 03:34.000–03:38.034](https://www.youtube.com/watch?v=P_sv9WxCehU&t=214s) · 240 decoded · 41 views through 4.004 s · largest view interval 0.100 s.
+
+≈ 31.968 s between extracts unavailable · Irregular frame spacing at local 3.971–4.004 s.
+
+Only four seconds available. A figure stands over the edge of a pale remnant as two small glows separate low on the ground. The figure lowers and a horizontal prompt masks the feet. No clear cut. No evidence here for the missing approach or release.
+
+### Open ground after the flare
+
+[≈ 01:25.000–01:37.047](https://www.youtube.com/watch?v=esreuUOk4KE&t=85s) · 721 decoded · 121 views through 12.029 s · largest view interval 0.117 s.
+
+Irregular frame spacing at local 11.995–12.029 s.
+
+The first hot line clears into a dark foreground. Small bursts occur at different heights before a quiet separation. The next blue return starts low and across the foreground, then dies while the figures reset farther apart. No clear cut. The central mass hides the feet and much of the closer figure. Distinguish recoil, light decay and exit.
+
+[≈ 03:13.000–03:25.021](https://www.youtube.com/watch?v=esreuUOk4KE&t=193s) · 720 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+≈ 95.953 s between extracts unavailable.
+
+A narrow lane opens into a burst across the floor. Both bodies pull apart and wait at different depths. A violet patch stays on the near figure as the orange arc crosses, then the figures close again. The lower bar hides some foot contacts. No clear edit. A wide framing can show an effect passing beyond the person who reacted.
+
+### From dark stairs to the lit landing
+
+[≈ 03:57.000–04:09.100](https://www.youtube.com/watch?v=v0ShSbZkkXY&t=237s) · 721 decoded · 121 views through 12.083 s · largest view interval 0.183 s.
+
+Irregular frame spacing at local 11.983–12.083 s.
+
+An initially bright patch by a figure near the gate fades in a very dark green hall. The camera pivots and then holds while the gate and floor highlights remain. The figure is hard to track in shadow. Short source timing gap, no obvious cut. Poor evidence for arm timing.
+
+[≈ 05:34.000–05:46.017](https://www.youtube.com/watch?v=v0ShSbZkkXY&t=334s) · 721 decoded · 121 views through 12.000 s · largest view interval 0.100 s.
+
+≈ 84.900 s between extracts unavailable.
+
+The figure crosses the open floor, approaches a stair and changes height under diagonally crossing rails. Light and dark silhouettes at different heights eventually separate again. Lower limbs repeatedly blocked, sharp camera reversal, no clear cut. Do not read screen descent as lost balance on steps.
+
+[≈ 06:45.000–06:57.067](https://www.youtube.com/watch?v=v0ShSbZkkXY&t=405s) · 721 decoded · 121 views through 12.050 s · largest view interval 0.150 s.
+
+≈ 58.983 s between extracts unavailable · Irregular frame spacing at local 11.983–12.050 s.
+
+A dark penumbra and posts hide the approach. The figure continues up the steps and into a higher landing as a lighter silhouette enters at left. The staircase dominates the frame even while the forward movement continues. HUD and short timing gap, no clear cut. Compare footing at true grade.
+
+[≈ 07:23.000–07:35.017](https://www.youtube.com/watch?v=v0ShSbZkkXY&t=443s) · 721 decoded · 121 views through 12.000 s · largest view interval 0.100 s.
+
+≈ 25.933 s between extracts unavailable.
+
+The camera rotates from open mist toward a green post. A brief prompt appears before the nearer figure runs along a rail, changes direction at a small pale flash and moves back across the open floor. Blocks of shadow and post mask the arms. No clear cut. A glance and a withdrawal can happen in one connected passage.
+
+[≈ 09:11.000–09:23.033](https://www.youtube.com/watch?v=v0ShSbZkkXY&t=551s) · 721 decoded · 121 views through 12.017 s · largest view interval 0.117 s.
+
+≈ 95.983 s between extracts unavailable · Irregular frame spacing at local 11.983–12.017 s.
+
+The near silhouette passes a small warm point beside a balustrade, crosses alternating open and narrow sections, then turns out into darkness. The light travels with the turn. A prompt briefly interrupts and the wall occludes the torso. No clear edit. Useful for separating a moving edge from stationary contact light.
+
+### How close is the wall
+
+[≈ 01:40.000–01:52.000](https://www.youtube.com/watch?v=O9WaSSfPboM&t=100s) · 720 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+Two figures alternate approach and sideways separation under an open gate. Near local 4–5 s the advancing silhouette crosses the sunny patch, stays low while the other rises and is displaced toward a side passage. The camera then follows into close timber. Rails, the gate and the final wall obscure the contact. No clean view of a wall injury.
+
+[≈ 05:21.000–05:33.000](https://www.youtube.com/watch?v=O9WaSSfPboM&t=321s) · 720 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+≈ 209.000 s between extracts unavailable.
+
+A low folded figure waits in a corner, travels across the bright floor and through the narrow exit before a larger outdoor exchange. The dark near shoulder fills the view in the threshold transition. Hands open as the shoulders lift in the court. No clear edit, first support masked by clothing.
+
+[≈ 07:18.000–07:30.000](https://www.youtube.com/watch?v=O9WaSSfPboM&t=438s) · 720 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+≈ 105.000 s between extracts unavailable.
+
+Figures approach, separate and reorient on the open ground. A full red wash interrupts the centre of the action then near monochrome silhouettes close, turn and pull apart. Colour returns as the camera pivots. One cyan accent and ground shadow persist afterward. HUD above, onset obscured.
+
+[≈ 08:22.000–08:34.000](https://www.youtube.com/watch?v=O9WaSSfPboM&t=502s) · 720 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+≈ 52.000 s between extracts unavailable.
+
+Only a small upper edge moves in the grass for several seconds. The camera rises along stone, revealing an upright figure with arms lifting. A nearer figure lowers almost flat before opening out, rotating into the wall-side space and rising beside the other one. Tight view and overhead camera hide feet. No certainty whether the wall is hit.
+
+### The cloak and the snowy bridge
+
+[≈ 00:48.000–01:00.027](https://www.youtube.com/watch?v=4yGjXXaTrhE&t=48s) · 720 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+The small central figure advances out of near-opaque ground mist as the gold panels divide the space. A dark patch moves against the gold as the mist passes horizontally and hides the legs again. Little change in the camera and no clear edit. Body and surface response are hard to separate here.
+
+[≈ 01:21.000–01:33.043](https://www.youtube.com/watch?v=4yGjXXaTrhE&t=81s) · 720 decoded · 121 views through 12.012 s · largest view interval 0.100 s.
+
+≈ 20.973 s between extracts unavailable · Irregular frame spacing at local 11.979–12.012 s.
+
+Two figures appear at very different heights. The bright red curve rises above the figure and out of view. A dark lower body moves close and separates behind flaring cloth. The taller silhouette dips and starts upward, a darker patch then spreads low as the smaller silhouette settles. Low HUD and coat obscure feet. No attribution of force.
+
+[≈ 01:58.000–02:10.080](https://www.youtube.com/watch?v=4yGjXXaTrhE&t=118s) · 721 decoded · 121 views through 12.062 s · largest view interval 0.150 s.
+
+≈ 24.957 s between extracts unavailable · Irregular frame spacing at local 11.995–12.062 s.
+
+The coat opens on an alternating stride and then hangs down over the snow. A sharp camera turn shows a lower staircase and a prompt covers the body, then the view returns down the long bridge. The silhouette barely changes through the final hold. A timing gap and foreground text limit support assessment.
+
+### The thumb remains outside
+
+[≈ 00:00.000–00:08.041](https://www.youtube.com/watch?v=1b6sc4VwFek&t=0s) · 241 decoded · 81 views through 8.041 s · largest view interval 0.133 s.
+
+Irregular frame spacing at local 7.975–8.041 s.
+
+Isolated forearm on green. Fingers draw closer while the thumb remains outside, open, gather, curl, tighten, change shape again and spread before finishing side by side. Finger overlap at full curl, slight timing gap. Fixed frame, no clear cut. Useful for order of closure, no support or force estimate.
+
+### One hand opens first
+
+[≈ 00:00.000–00:12.033](https://www.youtube.com/watch?v=dczO9PyDzlM&t=0s) · 361 decoded · 121 views through 12.000 s · largest view interval 0.100 s.
+
+Inset and rendered hands against black. The hands close near one another, roll and open into separate shapes. One hand remains partly closed as the opposite fingers extend, then both gather. The elbows and supports are outside the view, no clear cut. The two sides need independent recovery.
+
+### Leaving space in the hall
+
+[≈ 00:13.000–00:25.000](https://www.youtube.com/watch?v=YJ-0aMgsKig&t=13s) · 720 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+The immediate bright burst gives way to a long open gap where one figure follows along a wall. The nearer one stays low before successive distinct orange marks flash across a close pairing. One later flash climbs vertically as the larger figure passes over the other. HUD obscures lower body, no clear cut. The intervals between bright beats remain legible.
+
+### A low retreat on the patterned floor
+
+[≈ 03:35.000–03:47.033](https://www.youtube.com/watch?v=e7aMwYaqui4&t=215s) · 721 decoded · 121 views through 12.017 s · largest view interval 0.117 s.
+
+Irregular frame spacing at local 11.983–12.017 s.
+
+A near figure closes behind a downward red streak, then opens the distance with a low retreat under a taller figure. The next exchange happens with a clear floor between them. A last dip is still visible after the red has gone. HUD and the overlap hide fingertips. No clear edit. Give the last check room after the brightest part.
+
+### The hand that stays on the desk
+
+[≈ 00:27.000–00:39.039](https://www.youtube.com/watch?v=qDLfYpzrniI&t=27s) · 288 decoded · 96 views through 11.887 s · largest view interval 0.125 s.
+
+The seated speaker looks down at the desk, turns toward the camera and raises both hands as the head inclines. One hand goes across the front while the other is still out at shoulder level. A larger side bend and a dropped head follow at the end. Elbows and hands crop out, no clear cut. Illustrative acting only.
+
+[≈ 02:52.000–03:04.017](https://www.youtube.com/watch?v=qDLfYpzrniI&t=172s) · 288 decoded · 96 views through 11.887 s · largest view interval 0.125 s.
+
+≈ 132.961 s between extracts unavailable.
+
+The speaker turns through papers, moves the upper sheet with one hand, glances back with both arms lower, then sweeps it up and forward to the desk. One hand waits on the stack while the other makes much smaller adjustments. The paper obscures both hands at times and the legs are cropped. No clear cut. Opposed timing during an ordinary transfer.
+
+### When the trees pass in front
+
+[≈ 03:51.000–04:03.017](https://www.youtube.com/watch?v=rYXFLpczYCg&t=231s) · 721 decoded · 121 views through 12.000 s · largest view interval 0.100 s.
+
+A broad pale shape hides the upper stair almost completely, then peels away to show the near figure upright and centred. The camera lowers and then swings across the rail as the figure goes out onto a snowfield and back towards steps. Severe foreground occlusion, no use of hidden phases. No certain cut.
+
+[≈ 05:45.000–05:57.033](https://www.youtube.com/watch?v=rYXFLpczYCg&t=345s) · 721 decoded · 121 views through 12.017 s · largest view interval 0.117 s.
+
+≈ 101.983 s between extracts unavailable · Irregular frame spacing at local 11.983–12.017 s.
+
+The figure climbs between pillars and trees, disappears behind a crossing trunk and clears it with the coat still open. The gait shortens into a stationary scan. The torso turns right then checks back before the legs move again. Snow and trunks obscure the shoe contacts. No obvious cut.
+
+[≈ 09:33.000–09:45.033](https://www.youtube.com/watch?v=rYXFLpczYCg&t=573s) · 721 decoded · 121 views through 12.017 s · largest view interval 0.117 s.
+
+≈ 215.967 s between extracts unavailable · Irregular frame spacing at local 11.983–12.017 s.
+
+Moving out under a broken span the figure folds, opens over a dark patch and lengthens the stride on pale snow. The camera moves between trees, then behind the figure toward steps. The coat edges alternate while the head stays comparatively central. No obvious cut, top bar and foliage.
+
+[≈ 14:30.000–14:42.033](https://www.youtube.com/watch?v=rYXFLpczYCg&t=870s) · 721 decoded · 121 views through 12.017 s · largest view interval 0.117 s.
+
+≈ 284.967 s between extracts unavailable · Irregular frame spacing at local 11.983–12.017 s.
+
+Moving around a pedestal and small warm candles, the figure crosses onto a long red floor and passes a white low mark, followed by a brief prompt. The player heads up stairs toward two tall blue openings. Dark overlap at the start, HUD, no clear cut. Check a low separate accent against the rest of the scene.
+
+[≈ 14:59.000–15:11.017](https://www.youtube.com/watch?v=rYXFLpczYCg&t=899s) · 721 decoded · 121 views through 12.000 s · largest view interval 0.100 s.
+
+≈ 16.967 s between extracts unavailable.
+
+Several orange points by a pillar vanish under a pale cloud. A lower blue figure is briefly beside the dark silhouette at a corner, then hidden on the next turn. The camera presses in and a second cloud grows beside the figure on exit. Strong camera and effect occlusion, no clear view of first contact.
+
+### A silhouette returns after the sweep
+
+[≈ 1:14:56.000–1:15:08.004](https://www.youtube.com/watch?v=tzWLaQjMhPw&t=4496s) · 719 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+The smaller figure passes close to the pale shape as it rises, disappears under a descending mass and cloud, then returns to the centre at a different height. It separates sideways at the next pass while the larger silhouette still fills the upper field. The cloud conceals the middle, no clear cut. Read the withdrawal independently.
+
+[≈ 1:51:25.000–1:51:37.007](https://www.youtube.com/watch?v=tzWLaQjMhPw&t=6685s) · 719 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+≈ 2176.997 s between extracts unavailable.
+
+The darker figure moves along broken paving, gives ground as the broad nearer shape sweeps across, then closes again. After a lateral sweep there is a longer interval with open ground visible. An upward camera move and very close dark overlap interrupt the last passage. HUD, no clear cut.
+
+### Releasing the lit arm
+
+[≈ 00:42.000–00:54.000](https://www.youtube.com/watch?v=V4YG5URsc2Q&t=42s) · 720 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+The camera holds on a bright forearm extended across a darker figure. The shoulder remains high while the elbow folds down and fingers open toward the floor. A cut near the end reveals two distant silhouettes. Cinematic close view only, no visible support. The elbow can give while the shoulder retains the line.
+
+[≈ 01:31.000–01:43.000](https://www.youtube.com/watch?v=V4YG5URsc2Q&t=91s) · 720 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+≈ 37.000 s between extracts unavailable.
+
+The figures are separated on a floor with bright openings, then converge low. A large red crossing precedes a rapid lateral withdrawal. A new high silhouette hangs opposite the low near figure, then the pair separate behind a pale flash. Overlap and quick camera crossings hide exact contact, no clear cut.
+
+[≈ 02:14.000–02:26.000](https://www.youtube.com/watch?v=V4YG5URsc2Q&t=134s) · 720 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+≈ 31.000 s between extracts unavailable.
+
+Long red marks spread on dark planks, followed by a compressed pose and another wide separation. The camera pitches toward the floor. Each later pass alternates between overlap and distinct open silhouettes. A bright blue area appears at the end. The marks obscure first contact. No clear cut. Check the empty space between the two recovery arcs.
+
+### A sequence of contacts on the boards
+
+[≈ 01:50.000–02:02.033](https://www.youtube.com/watch?v=YN-29FGcDik&t=110s) · 361 decoded · 121 views through 12.000 s · largest view interval 0.100 s.
+
+One silhouette retreats across the dark and lit halves of the platform. A red cue overlaps the near figure. Several orange accents follow across a reflection, then the near body sweeps down and rises next to the far one. By the rail bright points are separate with dark recoveries. No clear cut. Occlusion and HUD prevent identifying any specific input.
+
+[≈ 02:31.000–02:43.033](https://www.youtube.com/watch?v=YN-29FGcDik&t=151s) · 361 decoded · 121 views through 12.000 s · largest view interval 0.100 s.
+
+≈ 28.967 s between extracts unavailable.
+
+A narrow post obscures part of the exchange under an overhang. A very large red graphic hides both figures, then multiple orange accents appear at differing heights. A high silhouette crosses the edge as the camera swings up and around the snowy stair. Dark wall masks the legs. No clear cut. Keep response visible after a flash.
+
+[≈ 03:54.000–04:06.067](https://www.youtube.com/watch?v=YN-29FGcDik&t=234s) · 361 decoded · 121 views through 12.033 s · largest view interval 0.133 s.
+
+≈ 70.967 s between extracts unavailable · Irregular frame spacing at local 11.967–12.033 s.
+
+The player approaches across the floor, veers sideways, and returns under a bright red overlay. Repeated smaller orange accents open on the boards before a long move toward the opposite rail. One last flash is much lower before the figures fully part. A short timing gap, HUD and overlapping bodies. No edit apparent.
+
+### From a dark roof to a visible ascent
+
+[≈ 4:11:59.000–4:12:11.016](https://www.youtube.com/watch?v=WbV29Vn9cGk&t=15119s) · 720 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+A low rear silhouette gives way to a high architectural view near local 0.8 s. The camera lowers along tile lines, cuts back to a ground level view of a post and red horizontal line, then changes to a head and shoulder close view. Letterboxing and editorial cuts. No continuous body transfer can be recovered from the succession.
+
+[≈ 4:12:42.000–4:12:54.009](https://www.youtube.com/watch?v=WbV29Vn9cGk&t=15162s) · 719 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+≈ 30.984 s between extracts unavailable.
+
+A frontal figure fades to black before a rear camera on a path. After an initial hold the figure closes and veers beside another character before a grey overlay and inventory intervene. Subtitle and upper edge HUD. The fade separates the setup from the playable section.
+
+[≈ 4:13:00.000–4:13:12.010](https://www.youtube.com/watch?v=WbV29Vn9cGk&t=15180s) · 719 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+≈ 5.991 s between extracts unavailable.
+
+A blue vignette covers the passage through grass then gradually clears around a turn onto a darker trail. The upper body is lost behind leaves and briefly visible near a pale plume before the view darkens again. No clear edit, HUD and strong foliage occlusion. Check the body outside the effects too.
+
+[≈ 4:13:44.000–4:13:56.004](https://www.youtube.com/watch?v=WbV29Vn9cGk&t=15224s) · 719 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+≈ 31.990 s between extracts unavailable.
+
+The low figure remains almost concealed in blue-edged shadow until the arm opens beside the trunk. Warm points behind brush become briefly visible before a low crossing and turn. The blue edge returns. Heavy leaf and subtitle occlusion, no visible foot event.
+
+[≈ 4:14:08.000–4:14:20.011](https://www.youtube.com/watch?v=WbV29Vn9cGk&t=15248s) · 719 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+≈ 11.996 s between extracts unavailable.
+
+Arms appear high in the dark as the body lifts onto a low structure. A turn on top carries the shoulders across a bright patch. Later a longer low horizontal silhouette clears an edge with the arms reaching and feet trailing, then falls behind foliage. Strong upward and downward camera changes and HUD. No landing visible.
+
+### A change of pace in the square
+
+[≈ 04:06.000–04:18.000](https://www.youtube.com/watch?v=FjAzNpMYTxw&t=246s) · 360 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+In the square one body folds across the scattered fruit while the other remains upright. The nearest body then rises and turns independently as the camera draws back. The crowd, foreground fruit and lower HUD obscure the middle. No clear cut. The slower disengagement reads against the lighter paving.
+
+[≈ 05:07.000–05:19.000](https://www.youtube.com/watch?v=FjAzNpMYTxw&t=307s) · 360 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+≈ 49.000 s between extracts unavailable.
+
+The near figure advances in short steps onto bright boards, watching other people cross in front. The camera holds as the shadows stay separate and then the near figure lengthens a step, sinking before advancing at the end. HUD below, no clear cut. The idle interval shows a poised orientation without flinching.
+
+[≈ 10:56.000–11:08.000](https://www.youtube.com/watch?v=FjAzNpMYTxw&t=656s) · 360 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+≈ 337.000 s between extracts unavailable.
+
+Low near shoulders cross a warm opening. A lamp stays clear while a figure passes, rises, enters a doorway and overlaps another figure in the cool exterior. The closer shape leans out of the doorway and regathers as the other goes lower. Door jamb, second body and red bar obscure detailed support. No clear cut.
+
+### Wide stance and changing arm lines
+
+[≈ 00:19.000–00:31.014](https://www.youtube.com/watch?v=4Bk0aj3ecdY&t=19s) · 720 decoded · 120 views through 11.912 s · largest view interval 0.100 s.
+
+In the room a wide stance supports a lateral trunk arc. One arm goes high while the other stays low. The trunk then draws inward between the legs, the hands lower, and the head hangs as the legs begin to lengthen. No obvious cut. Real performance, too distant for individual toes.
+
+### How weight shifts at low height
+
+[≈ 00:14.000–00:26.067](https://www.youtube.com/watch?v=72i8u83MAmA&t=14s) · 361 decoded · 121 views through 12.033 s · largest view interval 0.133 s.
+
+Irregular frame spacing at local 11.967–12.033 s.
+
+Several low locomotion variants are separated by dark fades. In profile the trailing leg opens back and one arm remains much lower even when the torso is already leaning over the forward foot. A fade precedes the next group. Staged demonstrations with different phase offsets, no timing scale.
+
+### Light escapes the moving silhouette
+
+[≈ 01:27.000–01:39.017](https://www.youtube.com/watch?v=7dFIJdptVR8&t=87s) · 721 decoded · 121 views through 12.000 s · largest view interval 0.100 s.
+
+Low bright accents are separated by dim ground and checks of the upper silhouette. A red prompt briefly replaces the centre. A wider pale sweep follows over the grass, with a final vertical flash. Grass and particles conceal boots. No clear cut. A repeat visual control.
+
+### An arm supports the climbing body
+
+[Local 00:00.000–00:07.033](https://www.youtube.com/watch?v=AipoSjA0HwM) · 421 decoded · 71 views through 7.017 s · largest view interval 0.117 s.
+
+Original start unknown · Irregular frame spacing at local 6.983–7.017 s.
+
+From the arched window, the elbows and head rise toward the eave with one knee still folded. The pelvis goes over after the reaching shoulder and the lower coat corners open behind. A high view of the slope follows the alternating steps. The lip hides the change of foot support. Local segment only.
+
+### What the overlay hides
+
+[Local 00:00.000–00:09.000](https://www.youtube.com/watch?v=VOnSC0N3tek) · 540 decoded · 90 views through 8.900 s · largest view interval 0.100 s.
+
+Original start unknown.
+
+Opposed figures remain nearly fixed in a dark area as a broad red circular graphic grows over the centre and then cuts to a different view with large lettering. The overlay is a presentation demonstration. No input delay can be established from its text.
+
+### Separate arrivals in a line
+
+[≈ 00:29.000–00:41.000](https://www.youtube.com/watch?v=Xbtbt5t_NUU&t=29s) · 360 decoded · 120 views through 11.900 s · largest view interval 0.100 s.
+
+Different strides end on different legs with near and far arms at visibly different angles. Fades separate the next phased starts and checks. Staged side-by-side examples. The hand can finish independently of the checking foot.
+
+### Two different fields of view
+
+[Local 00:00.000–00:08.000](https://www.youtube.com/watch?v=bejKX5vw2-Y) · 480 decoded · 80 views through 7.900 s · largest view interval 0.100 s.
+
+Original start unknown.
+
+A red accent in pale grass clears while a nearer blue silhouette moves across. A cut takes the scene to a platform with alternating light and shadow. Short repeated bright points are separated by dark, lower silhouettes before a taller vertical accent. Upper HUD remains. The edit breaks the approach.
+
+### A dancer changes support
+
+[≈ 00:03.000–00:15.000](https://www.youtube.com/watch?v=o1eV2Mgc_BI&t=3s) · 300 decoded · 100 views through 11.880 s · largest view interval 0.120 s.
+
+Title fades to a full stage. One foot opens to the side then comes back across while an arm crosses in front. The opposite arm opens later. The dancer inclines the head as the knees soften, then rises into another opening. Continuous from the stage entrance. Professional technique is a visual comparison only.
+
+### The shoulders in profile and in front
+
+[≈ 00:33.000–00:45.080](https://www.youtube.com/watch?v=wTZbx6bJP18&t=33s) · 301 decoded · 101 views through 12.040 s · largest view interval 0.160 s.
+
+Irregular frame spacing at local 11.960–12.040 s.
+
+Staged line of figures. A frontal series with differing arm crossings and hip shifts changes to a lateral group in which one figure runs ahead. Camera changes interrupt continuity. Some outer figures are cropped. Relative shoulder movement is visible even at a comparable stride.
+
+### Opening the arms at the edge
+
+[Local 00:00.000–00:09.000](https://www.youtube.com/watch?v=xsEZiv8DMfo) · 270 decoded · 90 views through 8.900 s · largest view interval 0.100 s.
+
+Original start unknown.
+
+Opening night view cuts to the daytime wall. One arm reaches up while the near knee folds, then the head clears the ridge above a hidden pelvis. The trunk opens as the figure crosses the roof. Arms spread near the drop, then the legs fold beneath the body. Overhead framing masks ground contact. Cut to night.

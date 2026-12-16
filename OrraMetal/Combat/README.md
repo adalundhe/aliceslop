@@ -5,7 +5,7 @@
 ## Research index
 
 [Complete approach and recovery studies](Research/MovementSequences.md) compare sustained reference playback with the full J, K and passive sequences. They include the [later J](../../Previews/Reviews/Combat/Diagnostics/Crest37A/applause-release.mp4), its real contact behind Nell at the original camera, the separate failed H withdrawal and the limits of screen-space station counts.
-[Reading the recovery](Research/Recovery.md) compares 68 complete local excerpts across 46 sources with a paired test of a broken guard by a wall and in free space.
+[Reading the recovery](Research/Recovery.md) covers 137 complete local excerpts. The 59 additions and ten familiar controls are distinct from the first 68. It includes a matched test of a broken guard by a wall and in free space.
 
 [Interrupted step and hand ownership](Research/Recall.md) follows a retained contact from its first measured surface through lift, actual boot landing, later support and display. It includes matched recordings and the cases where the picture still reads as a block.
 
