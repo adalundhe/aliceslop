@@ -157,6 +157,13 @@ inline V3 limited( V3 v, float length ) {
 // Step the relative part of a surface in world axes. Close-fitting
 // panels stay on their carrier. Flexible spans exchange load via edges.
 // A camera cut is deliberately absent from the integration inputs.
+// One read-only coefficient per registered link of this instance.
+// Empty means all links are intact. The rest metric, vertex order and
+// authored stiffnesses on the shared panel are never overwritten.
+struct Bond {
+	float tensile = 1;
+	bool open() const { return tensile == 0; }
+};
 struct Loom {
 	// The carrier follows the dressed pose. It is not a rigid collision
 	// plane if a supported load has just pushed that patch farther in.
@@ -189,12 +196,18 @@ struct Loom {
 		pull.assign( panel.edge.size(), {} );
 		initialized = false;
 	}
-	void targets( const Panel& panel, std::span<const Support> frame ) {
+	void targets( const Panel& panel, std::span<const Support> frame, std::span<const Bond> links = {} ) {
+		if ( !links.empty() && links.size() != panel.edge.size() )
+			throw std::invalid_argument( "Condition outside the registered panel" );
 		// Rest metric follows the coarse cut on very large bends. Strain
 		// inside its elastic window is resisted in full. Keep one
 		// multiplier per constraint for all passes through this substep.
 		for ( size_t i = 0; i < panel.edge.size(); ++i ) {
 			const auto& e = panel.edge[i];
+			if ( !links.empty() && links[i].open() ) {
+				pull[i] = {};
+				continue;
+			}
 			const bool seam = e.axis == Axis::Stitch;
 			const float len = .01f * simd_distance( frame[e.b].cm, frame[e.a].cm );
 			const float maximum = .14f * e.restM;
@@ -212,7 +225,12 @@ struct Loom {
 		}
 	}
 	void solve( const Panel& panel, std::span<const Support> frame, V3 rootCm, V3 airMps, float dt, bool reset,
-				V4 saturation = {} ) {
+				V4 saturation = {}, std::span<const Bond> links = {} ) {
+		if ( !links.empty() &&
+			 ( links.size() != panel.edge.size() || std::any_of( links.begin(), links.end(), []( Bond q ) {
+				   return !( q.tensile >= 0 && q.tensile <= 1 );
+			   } ) ) )
+			throw std::invalid_argument( "Invalid textile bond" );
 		if ( frame.size() != mark.size() || panel.guide.size() != mark.size() ||
 			 pull.size() != panel.edge.size() ||
 			 !std::isfinite( simd_length_squared( rootCm ) + simd_length_squared( airMps ) ) ||
@@ -224,7 +242,7 @@ struct Loom {
 				mark[i].priorCm = frame[i].cm;
 				mark[i].point = frame[i].cm * .01f;
 			}
-			targets( panel, frame );
+			targets( panel, frame, links );
 			origin = rootCm;
 			initialized = true;
 			return;
@@ -263,7 +281,7 @@ struct Loom {
 				( damping + dt * k );
 			m.point += m.displacement + dt * velocity;
 		}
-		targets( panel, frame );
+		targets( panel, frame, links );
 		for ( size_t i = 0; i < mark.size(); ++i ) {
 			auto& m = mark[i];
 			// Shortening a fold drives cloth outward, away from its backing.
@@ -273,6 +291,8 @@ struct Loom {
 			for ( size_t n = 0; n < panel.edge.size(); ++n ) {
 				const auto i = ( pass & 1 ) ? panel.edge.size() - 1 - n : n;
 				const auto& e = panel.edge[i];
+				if ( !links.empty() && links[i].open() )
+					continue;
 				auto& p = pull[i];
 				auto& a = mark[e.a];
 				auto& b = mark[e.b];
@@ -286,6 +306,8 @@ struct Loom {
 				float gap = len - p.target;
 				bool cord = e.axis == Axis::Stitch;
 				float k = cord || gap >= 0 ? e.k : e.kFold;
+				if ( !links.empty() && ( cord || gap >= 0 ) )
+					k *= links[i].tensile;
 				// A thread carries tensile load. Wet bias and bend lose
 				// stiffness faster than the bound edge.
 				k *= 1.f - ( cord ? .16f : e.axis == Axis::Bend ? .67f : .5f ) * ( a.softening + b.softening );
@@ -321,14 +343,16 @@ struct Loom {
 	// Read the resolved geometry once all contact corrections are in.
 	// Keep shortening separate from extension. Selecting the larger
 	// signed edge flips the response at a tie across warp and fill.
-	void measureStrain( const Panel& panel, const auto& pointM ) {
+	void measureStrain( const Panel& panel, const auto& pointM, std::span<const Bond> links = {} ) {
+		if ( !links.empty() && links.size() != panel.edge.size() )
+			throw std::invalid_argument( "Unregistered strain links" );
 		if ( !initialized || mark.size() != panel.guide.size() || pull.size() != panel.edge.size() )
 			throw std::logic_error( "Missing cloth solution for strain" );
 		for ( auto& m : mark )
 			m.strain = m.shortening = 0.f;
 		for ( size_t i = 0; i < panel.edge.size(); ++i ) {
 			const auto& e = panel.edge[i];
-			if ( e.axis == Axis::Bend || e.axis == Axis::Stitch ||
+			if ( ( !links.empty() && links[i].open() ) || e.axis == Axis::Bend || e.axis == Axis::Stitch ||
 				 panel.guide[e.a].inverseKg + panel.guide[e.b].inverseKg == 0.f )
 				continue;
 			const float gap = simd_distance( pointM( e.a ), pointM( e.b ) ) - pull[i].target;
