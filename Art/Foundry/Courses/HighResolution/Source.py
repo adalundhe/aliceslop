@@ -52,10 +52,21 @@ def verifyMaterials(payload):
     print(len(seeds),'seeds from distinct physical charts and variants')
     return rows
 
+def dependency(name):
+    # Keep the source receipt unchanged through the relocation of the engine.
+    paths = [ROOT / name]
+    if name == 'OrraMetal/Environment/Print.hpp':
+        paths.append(ROOT / 'OrraMetal/Game/Environment/Print.hpp')
+    require(all(not p.is_symlink() for p in paths),'Linked dependency '+name)
+    found = [p for p in paths if p.is_file()]
+    require(len(found)==1,'Missing or ambiguous dependency '+name)
+    return found[0]
+
+
 def guard(payload,rows):
     q=json.loads((HOME/'Manifest.json').read_text())
     require(q['release']==MASTER and q['source']==json.loads(payload['Sources.json']),'Incomplete inventory')
-    require(q['common']=={n:sha((ROOT/n).read_bytes()) for n in SHARED},'Common dependency drift')
+    require(q['common']=={n:sha(dependency(n).read_bytes()) for n in SHARED},'Common dependency drift')
     require(q['materials']=={n:x['uuid'] for n,x in rows.items()},'Stock registration changed')
     for name,h in q['checks'].items():
         p=HOME/name
