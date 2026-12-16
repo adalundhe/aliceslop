@@ -39,6 +39,35 @@ inline float radialBound( WetFoot f ) {
 	return f.stretch + f.bow * ( 1.f - f.mean );
 }
 
+// Angular contour in the stretched contact plane. Its angular mean
+// square is one, so the spread and recoil keep the original wet area.
+// The same line determines the optical gradient and coalescence.
+struct Rim {
+	float radius, derivative;
+};
+#ifndef __METAL_VERSION__
+using std::cos;
+using std::sin;
+#endif
+inline float rimStrength( unsigned mark ) {
+	return float( mark & 255u ) / 255.f;
+}
+inline float rimRecoil( unsigned mark ) {
+	return float( ( mark >> 16u ) & 255u ) / 255.f;
+}
+inline Rim rimAt( float angle, unsigned mark ) {
+	if ( !mark )
+		return { 1.f, 0.f };
+	const float phase = 6.283185307f * float( ( mark >> 8u ) & 127u ) / 128.f;
+	const float count = 5.f + float( ( mark >> 2u ) & 3u );
+	const float lobe = ( .063f + .154f * rimRecoil( mark ) ) * ( .84f + rimStrength( mark ) * .38f );
+	const float a = 3.f * angle + phase, b = count * angle + 2.43f * phase, c = ( count + 3.f ) * angle - phase;
+	const float norm = 1.f / sqrt( 1.f + .64665f * lobe * lobe );
+	const float q = 1.f + lobe * ( .94f * sin( a ) + .56f * cos( b ) + .31f * sin( c ) );
+	const float dq = lobe * ( 2.82f * cos( a ) - .56f * count * sin( b ) + .31f * ( count + 3.f ) * cos( c ) );
+	return { q * norm, dq * norm };
+}
+
 struct Overlap {
 	float fraction;	 // fraction of pupil receiving deviated light
 	float shiftMm;	 // centroid from drop centre toward pupil centre

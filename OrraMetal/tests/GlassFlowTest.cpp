@@ -198,6 +198,113 @@ void runAndCollect() {
 				 "Pickup %.5f mm3.\n",
 				 initial, largest, longest, advance, smear, pool.sum.recoveredMm3 );
 }
+// A lobed contact has both protruding fingers and dry gaps. A circular
+// collision surrogate misses the former and fills the latter.
+void transferAtEdge() {
+	Bead drop{}, visitor{};
+	drop.radiusMm = 1.f;
+	drop.age = .043f;
+	drop.cosine = .995f;
+	drop.impact = { 2.15f, drop.age };
+	visitor.cosine = .75f;
+	visitor.radiusMm = .016f;
+	unsigned hit = 0, gap = 0;
+	double worstArea = 0., worstSlope = 0.;
+	for ( unsigned k = 1; k < 36; ++k ) {
+		drop.signature = ( k * 657u ) % 32767u + 1u;
+		const unsigned mark = impression( drop );
+		double area = 0.;
+		float high = 1.f, low = 1.f;
+		V2 peak{}, trough{};
+		for ( unsigned j = 0; j < 2048; ++j ) {
+			const float t = j * ( 2.f * pi / 2048.f );
+			const auto q = rimAt( t, mark );
+			const float slope = ( rimAt( t + .001f, mark ).radius - rimAt( t - .001f, mark ).radius ) / .002f;
+			worstSlope = std::max( worstSlope, std::abs( double( q.derivative ) - slope ) );
+			assert( q.radius > .46f && q.radius < 1.53f );
+			area += q.radius * q.radius / 2048.;
+			if ( q.radius > high ) {
+				high = q.radius;
+				peak = V2{ std::cos( t ), std::sin( t ) };
+			}
+			if ( q.radius < low ) {
+				low = q.radius;
+				trough = V2{ std::cos( t ), std::sin( t ) };
+			}
+		}
+		worstArea = std::max( worstArea, std::abs( area - 1. ) );
+		assert( high > 1.1f && low < .90f );
+		visitor.position = peak * ( high - .023f );
+		assert( shareLine( drop, visitor ) && shareLine( visitor, drop ) );
+		++hit;
+		visitor.position = trough * ( low + .054f );
+		assert( !shareLine( drop, visitor ) && !shareLine( visitor, drop ) );
+		++gap;
+		// Neither endpoint overlaps. A real sweep must still meet.
+		const V2 across{ 6.f, .4f };
+		visitor.position = .5f * across;
+		assert( !shareLine( visitor, drop ) && shareLine( drop, visitor, across ) &&
+				shareLine( visitor, drop, -across ) );
+		visitor.position.y += 2.f;
+		assert( !shareLine( drop, visitor, across ) );
+	}
+	assert( worstArea < .000002 && worstSlope < .002 );
+	std::printf( "Lobes %u contacts and %u dry gaps. Worst area error %.8g, derivative %.6g. Forward and "
+				 "reverse sweeps agree.\n",
+				 hit, gap, worstArea, worstSlope );
+}
+// There are no other drops in this control. The rear of the contact
+// can lag motion without building a trail on an undisturbed pane.
+void pressThenRelease() {
+	const auto& a = base.data;
+	const auto coat = Coating::from( a );
+	Film wet{}, still{};
+	Bead d{};
+	d.mm3 = .20115714f;
+	d.signature = 0x7b55;
+	d.impact = { 2.85f, .054f };
+	d.velocity = { 3.f, 39.f };
+	receiveDrop( wet, d, a, coat );
+	d.impact = { 1.f, 0.f };
+	d.velocity = {};
+	receiveDrop( still, d, a, coat );
+	float peak = 0.f, late = 0.f, furthest = 0.f;
+	unsigned remaining = 0;
+	for ( unsigned j = 0; j < 300; ++j ) {
+		const V2 load{ 0.f, 9.80665f };
+		move( wet, a, coat, load, dt, 0.f );
+		move( still, a, coat, V2{}, dt, 0.f );
+		assert( still.count == 1 && !still.trail.used && simd_length( still.beads[0].pinningMm ) == 0.f );
+		assert( wet.count == 1 && !wet.sum.traceLimits && !wet.contacts.used && !wet.sum.merges );
+		const auto& b = wet.beads[0];
+		assert( std::abs( wet.storedMm3() + wet.sum.lostMm3 - d.mm3 ) < .000001f );
+		peak = std::max( peak, b.radiusMm );
+		if ( j < 6 )
+			assert( !wet.trail.used );
+		if ( j == 6 ) {
+			remaining = wet.trail.used;
+			assert( remaining > 0 );
+			for ( unsigned k = 0; k < remaining; ++k ) {
+				const auto& edge = wet.trail.marks[k];
+				assert( edge.source == b.source );
+				furthest = std::max( furthest, simd_length( edge.first - b.position ) );
+			}
+		}
+		if ( j == 108 )
+			late = wetShape( b ).stretch;
+	}
+	auto& moving = wet.beads[0];
+	assert( peak > 1.f && furthest > 1.f && late > 1.7f && moving.pinningMm.y > 0.f );
+	const float accrued = simd_length( moving.pinningMm );
+	moving.velocity = {};
+	for ( unsigned k = 0; k < 3 * 120; ++k )
+		move( wet, a, coat, V2{}, dt, 0.f );
+	assert( simd_length( wet.beads[0].pinningMm ) < .02f * accrued );
+	assert( wetShape( wet.beads[0] ).stretch < 1.05f && !wet.trail.used );
+	std::printf( "Recoil deposits %u, farthest %.4f mm, later aspect %.3f, residual lag %.7f mm. Stationary "
+				 "control leaves a clear path.\n",
+				 remaining, furthest, late * late, simd_length( wet.beads[0].pinningMm ) );
+}
 void duration( float wind ) {
 	const auto& a = base.data;
 	Registry world;
@@ -268,6 +375,8 @@ int main() {
 	compare( 4.f );
 	compare( 9.f );
 	runAndCollect();
+	transferAtEdge();
+	pressThenRelease();
 	duration( 4.f );
 	duration( 9.f );
 }

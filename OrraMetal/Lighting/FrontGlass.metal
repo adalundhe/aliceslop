@@ -129,37 +129,28 @@ inline float4 rivulet(float4 axis,uint packed,float2 point,float2 uv,float2 proj
         const float v=(u+p.x*pupil)/radius;
         if(abs(v)>=1.f)continue;
         const float lift=h*(1.f-v*v);
-        const float w=.5f*p.y*aperture*lift/(lift+.006f);
+        const float w=.5f*p.y*aperture*lift/(lift+.004f);
         const float2 deflect=projection*n*(-.666f*h*v/radius);
-        c+=w*field.sample(cone,uv+deflect,level(.28f+1.35f*lift/(lift+.016f))).rgb;
+        c+=w*field.sample(cone,uv+deflect,level(.14f+.94f*lift/(lift+.016f))).rgb;
         path+=w;
     }
     return float4(c,path);
 }
-inline float4 filmEdge(float2 local,float radius,float phase,uint kind,float petal,float2 direction){
-    // The periodic edge and its angular derivative. The zero phase
-    // is vehicle-independent and stable in cover coordinates.
-    float r=max(.0001f,length(local));
-    float2 pt=local.x*direction+local.y*float2(-direction.y,direction.x);
-    float t=dot(pt,pt)>1.e-15f?atan2(pt.y,pt.x):0.f;
-    float f=float(kind)+1.f;
-    float a=3.f*t+phase, b=f*t+2.43f*phase, c=(f+3.f)*t-phase;
-    float norm=rsqrt(1.f+.64665f*petal*petal);
-    float q=(1.f+petal*(.94f*sin(a)+.56f*cos(b)+.31f*sin(c)))*norm;
-    float dq=petal*(2.82f*cos(a)-.56f*f*sin(b)+.31f*(f+3.f)*cos(c))*norm;
-    float2 axis=local/r;
-    return float4((axis-float2(-axis.y,axis.x)*dq/q)/q,r/(radius*q),q);
+inline float4 filmEdge(float2 local,float radius,uint tag,float2 direction){
+    const float r=max(.0001f,length(local));
+    const float2 pt=local.x*direction+local.y*float2(-direction.y,direction.x);
+    const float t=dot(pt,pt)>1.e-15f?atan2(pt.y,pt.x):0.f;
+    const auto rim=rimAt(t,tag);
+    const float2 radial=local/r;
+    return float4((radial-float2(-radial.y,radial.x)*rim.derivative/rim.radius)/rim.radius,r/(radius*rim.radius),rim.radius);
 }
 inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,float4 bead,float2 projection,
     float4 scale,uint tag,texture2d<float> field,texture2d<float> dome){
     const float2 axis=float2(f.x,f.y),ortho=float2(-f.y,f.x);
     const float2 local=float2(dot(axis,delta),dot(ortho,delta));
     float radius=bead.z;
-    float recoil=float((tag>>16)&255u)/255.f;
-    const float strength=float(tag&255u)/255.f;
-    const float phi=6.283185307f*float((tag>>8)&127u)/128.f;
-    const uint kind=4u+((tag>>2u)&3u);
-    const float petal=(.063f+.154f*recoil)*(.84f+strength*.38f);
+    const float recoil=rimRecoil(tag);
+    const float strength=rimStrength(tag);
     const float a=f.stretch;
     const float load=clamp((a-1.f)*.51f,0.f,1.f);
     const float gap=abs(local.y)-1.53f*radius/a;
@@ -176,7 +167,7 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
         const float v=p.y*a;
         const float u=(p.x-f.bow*(v*v/radius-f.mean*radius))/a;
         if(u*u+v*v>radius*radius*2.35f)continue;
-        float4 profile=filmEdge(float2(u,v),radius,phi,kind,petal,axis);
+        float4 profile=filmEdge(float2(u,v),radius,tag,axis);
         if(profile.z>=1.f)continue;
         const float cap=1.f-bead.w*bead.w;
         const float d=profile.z;
@@ -190,7 +181,15 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
         const float edgeMix=(.74f+.23f*strength)*smoothstep(.67f,.99f,bead.w)*recoil;
         const float radialSlope=2.f*mean*d*(.54f+40.88f*t*t*t*t*t*(7.f*t-6.f));
         const float slope=mix(domeSlope,radialSlope,edgeMix);
-        const float2 gradient=profile.xy*slope;
+        // The advancing end is fuller than the receding end. Tilt
+        // the actual height, not the image. Linear tilt has zero net
+        // volume on this contour (no first harmonic in q squared).
+        const float lift=(sqrt(max(0.f,1.f-cap*t))-bead.w)/max(.0001f,sqrt(cap));
+        const float sheet=mean*(1.f-t)*(.54f+40.88f*t*t*t*t*t*t);
+        const float2 radial=float2(u,v)*rsqrt(max(1.e-10f,u*u+v*v));
+        const float2 along=(float2(1,0)-radial*radial.x)/profile.w+radial.x*profile.xy;
+        const float tilt=load*(.34f+.28f*strength);
+        const float2 gradient=profile.xy*slope*(1.f+tilt*d*radial.x)-tilt*mix(lift,sheet,edgeMix)*along;
         const float2 localN=float2(gradient.x/a,a*gradient.y-2.f*f.bow*(v/radius)*gradient.x);
         const float3 n=normalize(float3(axis*localN.x+ortho*localN.y,1.f));
         const float ci=clamp(dot(n,glass),0.f,1.f);
@@ -200,7 +199,7 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
         const float cover=(.65f+.34f*strength)*(1.f-.16f*t*(1.f-wetRim*recoil));
         float weight=cover/float(samples);
         // Do not lose the curled edge in the broad cone of the core.
-        const float omega=(.000023f+.00046f*strength+.000073f*recoil+.00057f*load)*(.12f+.88f*body);
+        const float omega=(.000006f+.00014f*strength+.000043f*recoil+.00023f*load)*(.18f+.82f*body);
         if(path.cosT>0.f){
             const float3 ray=scale.w*glass-(scale.w*ci-path.cosT)*n;
             colour+=directionSample(Exit{ray,omega,weight*(1.f-path.reflection)},float2(1,0),projection,field,dome);

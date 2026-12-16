@@ -80,6 +80,7 @@ struct Bead {
 	Impact impact{};
 	V2 stretch{};
 	unsigned signature{}, source{};
+	V2 pinningMm{};
 };
 // State is a direction in the glass plane times the fractional
 // elongation. Preserve plate coordinates over all draws and cuts.
@@ -96,8 +97,63 @@ inline unsigned short footCode( V2 stretch ) {
 inline WetFoot wetShape( const Bead& b ) {
 	return wetFoot( b.stretch.x, b.stretch.y, b.cosine );
 }
+inline unsigned impression( const Bead& b ) {
+	if ( !b.signature )
+		return 0u;
+	const float peak = b.impact.toPeak;
+	const float step = peak > 0.f ? std::max( 0.f, b.age - peak ) / ( .073f + peak ) : 1.f;
+	const float pulse =
+		peak > 0.f ? std::min( 1.f, .55f + .45f * b.age / peak ) * std::exp( -step * step ) : 0.f;
+	return b.signature | ( unsigned( std::lround( pulse * 255.f ) ) << 16u );
+}
+struct ContactLine {
+	WetFoot foot;
+	V2 axis, side;
+	float radius;
+	unsigned mark;
+	explicit ContactLine( const Bead& b )
+		: foot( b.signature ? unpackFoot( footCode( b.stretch ), b.cosine ) : wetShape( b ) ),
+		  axis{ foot.x, foot.y }, side{ -foot.y, foot.x }, radius( b.radiusMm ), mark( impression( b ) ) {}
+	V2 at( float direction ) const {
+		// The irregularities have an orientation fixed to the plate, so
+		// rotating the flowing water doesn't spin the contact pattern.
+		const V2 p = V2{ std::cos( direction ), std::sin( direction ) } * rimAt( direction, mark ).radius;
+		const float u = simd_dot( p, axis ), v = simd_dot( p, side );
+		return radius *
+			   ( ( foot.stretch * u + foot.bow * ( v * v - foot.mean ) ) * axis + v * side / foot.stretch );
+	}
+	bool contains( V2 offset ) const {
+		const float v = simd_dot( offset, side ) * foot.stretch / radius;
+		const float u = ( simd_dot( offset, axis ) / radius - foot.bow * ( v * v - foot.mean ) ) / foot.stretch;
+		const V2 p = u * axis + v * side;
+		const float r = rimAt( std::atan2( p.y, p.x ), mark ).radius;
+		return u * u + v * v < r * r;
+	}
+};
+
+inline float skinLimit( unsigned mark ) {
+	if ( !mark )
+		return 1.f;
+	const float lobe = ( .063f + .154f * rimRecoil( mark ) ) * ( .84f + rimStrength( mark ) * .38f );
+	return ( 1.f + 1.81f * lobe ) / sqrt( 1.f + .64665f * lobe * lobe );
+}
 inline float rangeMm( const Bead& b ) {
-	return radialBound( wetShape( b ) ) * b.radiusMm;
+	if ( !b.signature )
+		return radialBound( wetShape( b ) ) * b.radiusMm;
+	auto f = unpackFoot( footCode( b.stretch ), b.cosine );
+	const float r = skinLimit( impression( b ) );
+	return ( r * f.stretch + f.bow * ( r * r - f.mean ) ) * b.radiusMm;
+}
+// Bound the transformed disk and its full transverse bow along any
+// world direction before considering individual wet fingers.
+inline float reachMm( const ContactLine& q, V2 direction ) {
+	const float r = skinLimit( q.mark );
+	const float x = simd_dot( direction, q.axis ), y = simd_dot( direction, q.side );
+	const float along = x * q.foot.stretch, across = y / q.foot.stretch;
+	const float bow = x * q.foot.bow;
+	const float limit =
+		r * sqrt( along * along + across * across ) - bow * q.foot.mean + std::max( 0.f, bow * r * r );
+	return limit * q.radius;
 }
 inline float ready( float c ) {
 	return std::clamp( ( c - .60f ) / .06f, 0.f, 1.f );
@@ -111,7 +167,19 @@ inline void advanceLine( Bead& b, V2 initial, V2 g, const Design& a, const Coati
 	const V2 slip = ( initial + b.velocity ) * .0005f;
 	const V2 shear = slip * ( resist / a.tensionNm );
 	const V2 pressure = g * ( density * r * r / a.tensionNm );
-	const V2 target = ready( coat.cosine ) * stretched( 1.25f * pressure + 20.f * shear );
+	// Hold the rear contact on the wetted glass while the nose travels.
+	// Track the displacement that survives line relaxation in millimetres.
+	// Its direction follows the actual slip, including a change of sign.
+	if ( b.signature && dt > 0.f ) {
+		const float pin = .19f + .34f * float( ( b.signature >> 7u ) & 255u ) / 255.f;
+		const float mobile = std::clamp( ( b.age - b.impact.toPeak ) / .042f, 0.f, 1.f );
+		const float relax = pin * ( .65f + .35f * mobile );
+		const float step = -std::expm1( -dt / relax );
+		const V2 travel = mobile * slip * ( 1000.f * relax );
+		b.pinningMm += step * ( travel - b.pinningMm );
+	}
+	const V2 rear = b.pinningMm / ( 2.f * r * 1000.f );
+	const V2 target = ready( coat.cosine ) * stretched( 1.25f * pressure + 20.f * shear + rear );
 	const V2 change = target - b.stretch;
 	const float slope = ( 1.f - coat.cosine * coat.cosine ) * ( 2.f + coat.cosine );
 	// As the contact arrests it can keep a residual deformation within
@@ -155,6 +223,56 @@ inline V2 supportMm( const Bead& b, V2 n ) {
 	const float u = std::copysign( std::sqrt( std::max( 0.f, 1.f - v * v ) ), x );
 	return b.radiusMm * ( ( u * f.stretch + f.bow * ( v * v - f.mean ) ) * axis + ( v / f.stretch ) * perp );
 }
+// Each contact edge swept in translation spans a parallelogram. A fixed
+// edge may cross it when neither end position intersects the other drop.
+// Check the three edge normals after the inexpensive broad phase.
+inline bool rimsMeet( const Bead& a, const Bead& b, V2 offset, V2 sweep ) {
+	const ContactLine left( a ), right( b );
+	auto clear = [&]( V2 n ) {
+		const float d = simd_dot( offset, n ), q = simd_dot( offset - sweep, n );
+		if ( d < 0.f && q < 0.f )
+			return -std::max( d, q ) > reachMm( left, -n ) + reachMm( right, n );
+		return std::min( d, q ) > reachMm( left, n ) + reachMm( right, -n );
+	};
+	if ( clear( offset ) || clear( left.side ) || clear( right.side ) || clear( left.axis ) ||
+		 clear( right.axis ) )
+		return false;
+	if ( left.contains( offset ) || right.contains( -offset ) )
+		return true;
+	constexpr unsigned count = 144;
+	struct Edge {
+		V2 first, vector, lo, hi;
+	};
+	std::array<Edge, count> fixed;
+	V2 p = left.at( 0.f ), q = right.at( 0.f ) + offset;
+	const V2 end = q;
+	for ( unsigned k = 1; k <= count; ++k ) {
+		const V2 t = k == count ? fixed[0].first : left.at( 2.f * pi * k / count );
+		fixed[k - 1] = { p, t - p, simd_min( p, t ), simd_max( p, t ) };
+		p = t;
+	}
+	const auto cross = []( V2 x, V2 y ) { return x.x * y.y - x.y * y.x; };
+	for ( unsigned k = 1; k <= count; ++k ) {
+		const V2 t = k == count ? end : right.at( 2.f * pi * k / count ) + offset;
+		const V2 e = t - q;
+		const V2 lo = simd_min( t, q ) - simd_max( sweep, V2{} );
+		const V2 hi = simd_max( t, q ) - simd_min( sweep, V2{} );
+		for ( const auto& v : fixed ) {
+			if ( simd_any( v.lo > hi ) || simd_any( v.hi < lo ) )
+				continue;
+			const V2 twice = ( q - v.first ) * 2.f + e - sweep - v.vector;
+			auto separates = [&]( V2 n, V2 y, V2 z ) {
+				return std::abs( cross( n, twice ) ) > std::abs( cross( n, y ) ) + std::abs( cross( n, z ) );
+			};
+			if ( !separates( v.vector, e, sweep ) && !separates( e, v.vector, sweep ) &&
+				 !separates( sweep, v.vector, e ) )
+				return true;
+		}
+		q = t;
+	}
+	return false;
+}
+
 inline bool shareLine( const Bead& a, const Bead& b, V2 relative = {} ) {
 	const V2 offset = b.position - a.position;
 	const float t = std::clamp(
@@ -162,6 +280,12 @@ inline bool shareLine( const Bead& a, const Bead& b, V2 relative = {} ) {
 	const V2 closest = offset - relative * t;
 	const float d2 = simd_length_squared( closest );
 	const float r = a.radiusMm + b.radiusMm;
+	if ( a.signature || b.signature ) {
+		const float bound = rangeMm( a ) + rangeMm( b );
+		if ( d2 >= bound * bound )
+			return false;
+		return rimsMeet( a, b, offset, relative );
+	}
 	if ( d2 < .046f * r * r )
 		return true;
 	if ( simd_all( a.stretch == 0.f ) && simd_all( b.stretch == 0.f ) )
@@ -262,7 +386,7 @@ inline float recoilTime( const Bead& b, const Design& a, const Coating& coat ) {
 	// gamma (1-cos(theta_r)). Linearise separately at arrest.
 	const float speed = .36787944117f * ( peak - 1.f ) / std::max( .0001f, 1.f - coat.cosine );
 	const float wet = std::max( .55f * inertia, viscous * std::max( 1.f / gradient, speed ) );
-	return b.signature ? wet + .029f + .017f * float( b.signature & 255u ) / 255.f : wet;
+	return b.signature ? wet + .046f + .030f * float( b.signature & 255u ) / 255.f : wet;
 }
 
 inline void shape( Bead& b, const Design& a, const Coating& coat ) {
@@ -316,6 +440,7 @@ inline void join( Bead& a, const Bead& b, const Design& design, const Coating& c
 	const V2 direction = simd_dot( line, motion ) < 0.f ? -line : line;
 	a.stretch = stretched( a.stretch * ( 1.f - w ) + b.stretch * w +
 						   ready( coat.cosine ) * direction * ( 4.6f * w * ( 1.f - w ) ) );
+	a.pinningMm += w * ( b.pinningMm - a.pinningMm );
 	a.velocity = motion;
 	a.position += ( b.position - a.position ) * w;
 	a.mm3 = combined;
@@ -481,13 +606,13 @@ inline void supply( Film& film, const Design& a, const Coating& coat, const Film
 				break;
 			}
 			auto hit = Impact::water( r, approaching, a, coat );
-			const auto tag = coat.cosine < .66f ? 0u : 1u + ( seed.word( 9, film.sum.impacts + 1 ) & 0x7fffu );
+			const auto tag = coat.cosine < .66f
+								 ? 0u
+								 : 1u + ( seed.word( 9, film.sum.impacts + film.sum.sheltered + 1 ) & 0x7fffu );
 			const float inertia = std::sqrt( density * 1.e-9f * sphere * r * r * r / a.tensionNm );
 			// The lens response includes a visible spreading interval.
 			if ( tag )
-				hit.toPeak += .035f + 2.25f * inertia;
-			if ( tag )
-				hit.ratio = 1.f + ( hit.ratio - 1.f ) * .72f;
+				hit.toPeak += .047f + .017f * rimStrength( tag ) + 2.25f * inertia;
 
 			film.contacts.submit( { float( time / f.seconds ), approaching, 2.f * r, sphere * r * r * r,
 									point.x / a.outerMm, simd_length( point ) / a.outerMm } );
@@ -565,21 +690,14 @@ inline void collectTrace( Film& film, Bead& b ) {
 	auto& trail = film.trail;
 	if ( !trail.used || !b.source )
 		return;
-	const auto foot = wetShape( b );
-	const V2 axis{ foot.x, foot.y }, side{ -foot.y, foot.x };
-	const float inv = 1.f / b.radiusMm;
-	auto beneath = [&]( V2 d ) {
-		const float v = simd_dot( d, side ) * foot.stretch * inv;
-		const float u = ( simd_dot( d, axis ) * inv - foot.bow * ( v * v - foot.mean ) ) / foot.stretch;
-		return u * u + v * v < 1.f;
-	};
+	const ContactLine line( b );
 	const float bound = rangeMm( b );
 	float caught = 0.f;
 	for ( unsigned j = 0; j < trail.used; ) {
 		const auto& q = trail.marks[j];
 		const V2 pa = q.first - b.position;
-		if ( q.source == b.source || simd_length_squared( pa ) >= bound * bound || !beneath( pa ) ||
-			 !beneath( q.last - b.position ) ) {
+		if ( q.source == b.source || simd_length_squared( pa ) >= bound * bound || !line.contains( pa ) ||
+			 !line.contains( q.last - b.position ) ) {
 			++j;
 			continue;
 		}
@@ -590,6 +708,52 @@ inline void collectTrace( Film& film, Bead& b ) {
 		b.velocity *= b.mm3 / ( b.mm3 + caught );
 		b.mm3 += caught;
 		film.sum.recoveredMm3 += caught;
+	}
+}
+
+// During recoil a few wet fingers can hang back on the plate.
+// Draw each from the volume of the parent sheet, with its real
+// contact edge as the outer end. They are not new impact events.
+inline void recedingEdge( Film& f, Bead& b, const Design& a, const Coating& coat ) {
+	if ( !b.signature || b.impact.ratio < 1.3f || !b.source )
+		return;
+	const float radius = coat.foot * std::cbrt( b.mm3 );
+	const ContactLine front( b );
+	const V2 travel = simd_length_squared( b.stretch ) > 1.e-8f ? simd_normalize( b.stretch ) : V2{ 0, 1 };
+	const float retreat = std::clamp( ( b.impact.ratio - 1.f ) / 1.8f, 0.f, 1.f );
+	// Follow local maxima of the contact. Only the receding part of
+	// the sheet can leave a mark. Coating variability sets capture.
+	const float hold = rimStrength( b.signature );
+	constexpr unsigned n = 96;
+	constexpr float step = 2.f * pi / float( n );
+	for ( unsigned j = 0; j < n; ++j ) {
+		float t = float( j ) * step;
+		const float r = rimAt( t, front.mark ).radius;
+		if ( r < 1.08f || r < rimAt( t - step, front.mark ).radius ||
+			 r <= rimAt( t + step, front.mark ).radius )
+			continue;
+		const V2 v = front.at( t );
+		const float pin = std::clamp( .43f - simd_dot( simd_normalize( v ), travel ), 0.f, 1.f );
+		if ( pin < .21f )
+			continue;
+		const float fraction = std::clamp( ( r - 1.f ) * 2.7f, .15f, 1.f ) * pin;
+		const V2 first = b.position + .962f * v;
+		const V2 last = b.position + ( .72f - .38f * fraction ) * v;
+		const float width = radius * ( .072f + .126f * fraction );
+		const float capillary =
+			a.viscosityPaS * radius * .001f / ( a.tensionNm * std::max( .001f, recoilTime( b, a, coat ) ) );
+		const float height = std::min( .035f, ( 1.3f + 3.7f * hold ) * radius * retreat * fraction *
+												  std::pow( capillary, 2.f / 3.f ) );
+		const float volume = height * ( 4.f / 3.f ) * width * simd_length( last - first );
+		if ( !( volume > 1.e-7f && volume < .013f * b.mm3 ) )
+			continue;
+		if ( f.trail.used == Furrow::count ) {
+			++f.sum.traceLimits;
+			break;
+		}
+		f.trail.marks[f.trail.used++] = { first,   last, width, height, volume, .009f + .014f * ( 1.f - hold ),
+										  b.source };
+		b.mm3 -= volume;
 	}
 }
 
@@ -604,12 +768,12 @@ inline void drawOut( Film& f, Bead& b, V2 at, float dt, const Design& a, const C
 	const float radius = coat.foot * std::cbrt( b.mm3 );
 	const float grain = float( b.signature & 255u ) / 255.f;
 	const float capillary = a.viscosityPaS * slip / a.tensionNm;
-	const float height = std::min( .081f, ( 3.4f + 3.3f * grain ) * radius * std::pow( capillary, 2.f / 3.f ) );
-	const float width = radius * ( .145f + .20f * grain );
+	const float height = std::min( .081f, ( 4.2f + 5.1f * grain ) * radius * std::pow( capillary, 2.f / 3.f ) );
+	const float width = radius * ( .163f + .228f * grain );
 	const float volume = ( 4.f / 3.f ) * height * width * length;
 	if ( !( volume > 0.f && volume < b.mm3 * .15f ) )
 		return;
-	const float clearance = .006f + .006f * ( 1.f - grain );
+	const float clearance = .004f + .006f * ( 1.f - grain );
 	for ( unsigned j = g.used; j > 0; --j ) {
 		auto& q = g.marks[j - 1];
 		if ( q.source != b.source || !simd_all( q.last == at ) )
@@ -656,16 +820,21 @@ inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, 
 			b.mm3 = volume;
 		}
 		const V2 at = b.position;
+		const float priorRadius = b.radiusMm;
+		const auto priorMark = impression( b );
 		b.age += dt;
 		shape( b, a, coat );
 		const V2 v = b.velocity, priorShape = b.stretch;
 		slide( b, a, coat, gravity, dt );
 		advanceLine( b, v, gravity, a, coat, dt );
 		collectTrace( film, b );
+		if ( b.age >= b.impact.toPeak && b.age - dt < b.impact.toPeak && b.impact.toPeak > 0.f )
+			recedingEdge( film, b, a, coat );
 		drawOut( film, b, at, dt, a, coat );
 		shape( b, a, coat );
 		delta[i] = b.position - at;
-		active[i] = simd_any( delta[i] != 0.f ) || b.age < .05f || simd_any( priorShape != b.stretch );
+		active[i] = simd_any( delta[i] != 0.f ) || b.age < .05f || b.radiusMm != priorRadius ||
+					impression( b ) != priorMark || simd_any( priorShape != b.stretch );
 		largest = std::max( largest, rangeMm( b ) + simd_length( delta[i] ) );
 		mobile += active[i];
 		++i;
@@ -860,15 +1029,7 @@ struct Packet {
 			const V2 lo = ( centre - reach ) * tilesPerMm, hi = ( centre + reach ) * tilesPerMm;
 			const unsigned bit = samples++;
 			tiles.outline[bit] = packed;
-			if ( bead.signature ) {
-				const float peak = bead.impact.toPeak;
-				const float time = bead.age - peak;
-				const float step = peak > 0.f ? std::max( 0.f, time ) / ( .073f + peak ) : 1.f;
-				const float pulse =
-					peak > 0.f ? std::min( 1.f, .55f + .45f * bead.age / peak ) * std::exp( -step * step )
-							   : 0.f;
-				tiles.material[bit] = bead.signature | ( unsigned( std::lround( pulse * 255.f ) ) << 16u );
-			}
+			tiles.material[bit] = impression( bead );
 			tiles.absent[bit] =
 				static_cast<unsigned short>( std::lround( 65535.f * std::clamp( 1.f - fraction, 0.f, 1.f ) ) );
 			caps[bit] = { bead.position.x, bead.position.y, bead.radiusMm, bead.cosine };
@@ -992,6 +1153,8 @@ inline uint64_t stamp( const Film& f ) {
 		number( b.mm3 );
 		number( b.stretch.x );
 		number( b.stretch.y );
+		number( b.pinningMm.x );
+		number( b.pinningMm.y );
 		add( b.signature );
 		add( b.source );
 		number( b.age );
