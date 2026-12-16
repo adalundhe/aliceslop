@@ -12,23 +12,25 @@ from pathlib import Path
 import struct
 import uuid
 
-COUNT = 120
-
 
 class Phrase:
-    def __init__(self, name, node, namespace, channels, *, returns=True):
+    def __init__(self, name, node, namespace, channels, *, returns=True, frames=60):
         self.name = name
         self.node = node
         self.namespace = uuid.UUID(namespace)
         self.channels = channels
-        self.ends = {0, COUNT} if returns else {0}
+        if not isinstance(frames, int) or frames < 1:
+            raise ValueError("A Maya phrase needs a positive whole number of frames")
+        self.frames = frames
+        self.count = 2 * frames
+        self.ends = {0, self.count} if returns else {0}
 
     def create(self, cmds, path):
         if path.exists():
             raise FileExistsError(path)
         cmds.file(new=True, force=True)
         cmds.currentUnit(linear="cm", angle="deg", time="ntscf")
-        cmds.playbackOptions(animationStartTime=1, animationEndTime=61, minTime=1, maxTime=61)
+        cmds.playbackOptions(animationStartTime=1, animationEndTime=(1 + self.frames), minTime=1, maxTime=(1 + self.frames))
         node = cmds.createNode("transform", name=self.node)
         for attribute in ("translate", "rotate", "scale"):
             for axis in "XYZ":
@@ -39,7 +41,7 @@ class Phrase:
             plug = node + "." + channel
             for frame, value in keys:
                 cmds.setKeyframe(plug, time=frame + 1, value=value, inTangentType="auto", outTangentType="auto")
-            for f in (1, 61):
+            for f in (1, (1 + self.frames)):
                 cmds.keyTangent(plug, time=(f, f), inTangentType="flat", outTangentType="flat")
         cmds.select(node)
         cmds.currentTime(1)
@@ -60,25 +62,24 @@ class Phrase:
             selected.add(sources[0])
             curve = anim.MFnAnimCurve(selected.getDependNode(0))
             if curve.numKeys < 3 or abs(curve.input(0).asUnits(om.MTime.uiUnit()) - 1) > 1.e-6 or abs(
-                    curve.input(curve.numKeys - 1).asUnits(om.MTime.uiUnit()) - 61) > 1.e-6:
+                    curve.input(curve.numKeys - 1).asUnits(om.MTime.uiUnit()) - (1 + self.frames)) > 1.e-6:
                 raise ValueError("Incomplete timing interval " + channel)
             curves[channel] = curve
         return curves
 
-    @staticmethod
-    def sample(om, curve, phase):
-        y = curve.evaluate(om.MTime(1 + 60 * phase, om.MTime.uiUnit()))
+    def sample(self, om, curve, phase):
+        y = curve.evaluate(om.MTime(1 + self.frames * phase, om.MTime.uiUnit()))
         if not math.isfinite(y):
             raise ValueError("Non-finite Maya key")
         return struct.unpack("<f", struct.pack("<f", y))[0]
 
     def bake(self, cmds, om, curves):
         result = []
-        for i in range(COUNT + 1):
-            frame = 1 + 60 * i / COUNT
+        for i in range(self.count + 1):
+            frame = 1 + i * .5
             values = {}
             for channel, curve in curves.items():
-                y = self.sample(om, curve, i / COUNT)
+                y = self.sample(om, curve, i / self.count)
                 z = cmds.getAttr(self.node + "." + channel, time=frame)
                 if not math.isfinite(z) or abs(z-y) > 5.e-6 or (i in self.ends and abs(z) > 1.e-6):
                     raise ValueError("Curve, connected value or endpoint disagreement in " + channel)
@@ -87,7 +88,7 @@ class Phrase:
             result.append({"id": key, "uuid": str(uuid.uuid5(self.namespace, key)), "values": values})
         for name, curve in curves.items():
             rows = [row["values"][name] for row in result]
-            err = max(abs(.5 * (a + b) - self.sample(om, curve, (i + .5) / COUNT))
+            err = max(abs(.5 * (a + b) - self.sample(om, curve, (i + .5) / self.count))
                       for i, (a, b) in enumerate(zip(rows, rows[1:])))
             print(name, min(rows), max(rows), "midpoint error", err)
         return {"version": 1, "name": self.name, "fields": {k: "float" for k in self.channels},
