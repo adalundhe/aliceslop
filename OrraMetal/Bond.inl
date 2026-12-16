@@ -2,7 +2,7 @@
 // One untagged slab supports the whole dry room, both open leaves and
 // the two thresholds. Each contact belongs to its original signed parcel.
 void warehousePaving( V3 paving ) {
-	slab( 0, span, 3320, 3583.5f, 0, paving );
+	streetGrating( paving, 3320, 3583.5f );
 	slab( 0, 825, 3583.5f, 4396.5f, 0, paving );
 	slab( 4175, span, 3583.5f, 4396.5f, 0, paving );
 	slab( 0, span, 4396.5f, span, 0, paving );

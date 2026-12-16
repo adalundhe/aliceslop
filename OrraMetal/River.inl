@@ -69,6 +69,14 @@ void wetStock( size_t first, V3 toward = V3{ 0, 0, 0 } ) {
 void bankWall( V3 c, V3 size, V3 toward ) {
 	const auto first = mesh.vertices.size();
 	contactBox( c, size, ash );
+	// The cut around an aperture belongs to the same masonry
+	// courses as the wall. Segment dimensions alone cannot classify
+	// a lintel or an interrupted piece of the retaining face.
+	for ( auto i = first; i < mesh.vertices.size(); ++i ) {
+		auto& v = mesh.vertices[i];
+		if ( v.p.w == float( Stone ) && v.uv.w == 0.f && simd_dot( v.n.xyz, toward ) > .999f )
+			v.uv.w = 8.f;
+	}
 	wetStock( first, toward );
 }
 
@@ -187,6 +195,7 @@ void soundings( const City::Reach& reach, V3 centre, float length ) {
 						return { x, y };
 					} );
 
+	record.bounds.back().spillDepthCm = City::Reach::copingCm - centre.z + basinDepth;
 	bankTag = shore::attached( centre.z, owner );
 	if ( !shore::marked( 43.f, bankTag ) || shore::owner( bankTag ) != owner ||
 		 shore::level( bankTag ) != centre.z ) {
@@ -217,6 +226,7 @@ void watercourse( const City::Reach& reach ) {
 	const float length = reach.right - reach.left;
 	soundings( reach, centre, length );
 	boundary( centre - V3{ 0, 0, basinDepth + 12 }, { length, 1570, 24 }, Stone );
+	record.bounds.back().liquidBed = true;
 }
 
 // The fixed waterside rail spans the coping between the two crossings.

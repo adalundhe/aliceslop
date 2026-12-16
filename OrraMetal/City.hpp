@@ -106,7 +106,12 @@ public:
 		// A nonzero index count selects this parcel's emitted triangles
 		// for light occlusion. Collision continues to use the box.
 		uint32_t opticalFirst = 0, opticalCount = 0;
-		bool streetReceiver = false;		  // actual grade paving, same as mat 41 / uv.w -3
+		bool streetReceiver = false; // actual grade paving, same as mat 41 / uv.w -3
+									 // A grate bears loads as a single fitting. Storm water sees
+		// the bars and gaps registered on the corresponding inlet.
+		bool streetGrate = false;
+		bool liquidBed = false;	  // Horizontal solid bearing of an exposed liquid.
+		float spillDepthCm = 0.f; // First open bank above this bed, independent of a closed bridge roof.
 		physics::liquids::Placement liquid{}; // Optional immutable override for Matter::Water.
 	};
 	static bool opaqueForGas( const Vertex& vertex );
@@ -135,6 +140,11 @@ public:
 	struct Fall {
 		uint32_t dripId, waterBoundary;
 		V3 mouth, tangent;
+	};
+	// The two raw indices are valid only for this resident page. Neither
+	// is a discharge receipt. Port zero is never a legal outlet id.
+	struct StormPort {
+		uint32_t portId{}, runBoundary{}, waterBoundary{};
 	};
 	struct Outlet {
 		V3 centre;
@@ -213,6 +223,12 @@ public:
 	// publish physical openings. No entity is needed to store an idle outlet.
 	std::span<const Drip> drips( const Parcel& parcel ) const { return cache.at( parcel.slot ).drips; }
 	std::span<const Outlet> outlets( const Parcel& parcel ) const { return cache.at( parcel.slot ).outlets; }
+	// Mesh in shaft space. This is disjoint from the static street batch.
+	const Mesh& stormLeaf( const Parcel& p ) const { return cache.at( p.slot ).lifted; }
+	const StormPort* stormPort( const Parcel& p ) const {
+		const auto& port = cache.at( p.slot ).relief;
+		return port.portId ? &port : nullptr;
+	}
 	std::span<const Fall> falls( const Parcel& p ) const { return cache.at( p.slot ).falls; }
 	std::span<const WaterEdge> waterEdges( const Parcel& p ) const { return cache.at( p.slot ).waterEdges; }
 	std::span<const Hinge> hinges( const Parcel& parcel ) const { return cache.at( parcel.slot ).hinges; }
@@ -264,7 +280,7 @@ public:
 	// Local cm. left/right bound the water beneath the roads. west/east
 	// bound open water between the parapets. An empty reach is dry land.
 	struct Reach {
-		static constexpr float datumCm = -57.f;
+		static constexpr float datumCm = -57.f, copingCm = 13.f;
 		float left = 0, right = 0, west = 0, east = 0;
 		bool wet( V2 p ) const {
 			return right > left && p.x >= left && p.x <= right && p.y >= 1750 && p.y <= 3320;
@@ -406,6 +422,8 @@ private:
 		std::vector<Drip> drips;
 		std::vector<Fall> falls;
 		std::vector<Outlet> outlets;
+		StormPort relief{};
+		Mesh lifted;
 		std::vector<WaterEdge> waterEdges;
 		std::vector<Hinge> hinges;
 		uint32_t wallBegin = 0;

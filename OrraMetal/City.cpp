@@ -5,6 +5,7 @@
 #include "Environment/LocalSections.hpp"
 #include "Wharf.hpp"
 #include "Berth.hpp"
+#include "Environment/StormRelief.hpp"
 #include "WorldVariation.hpp"
 #include "Rhizome.hpp"
 #include "Wash.hpp"
@@ -622,6 +623,8 @@ struct Mason {
 	}
 #include "Crevices.inl"
 #include "River.inl"
+#include "Relief.inl"
+#include "Collector.inl"
 #include "Crossing.inl"
 #include "Staith.inl"
 #include "Dockworks.inl"
@@ -695,6 +698,7 @@ struct Mason {
 			wall( a, b, -250 );
 		interceptor( alongX, a, b, mid, near, at );
 		boundary( at( ( a + b ) * .5f, 0, -16 ), extent( b - a, 480, 32 ), Paving );
+		record.bounds.back().liquidBed = true;
 		// Continue the four reaches inside the masonry crossing.
 		// A full-width mouth meets each face of the square junction.
 		constexpr float extension = 240.f - 61.f;
@@ -712,7 +716,7 @@ struct Mason {
 			// spring line, tessellation and junction spandrels.
 			if ( alongX )
 				face( pa, pb, pc, pd, soot, Brick );
-			else
+			else if ( !cutDrop( alongX, j, pa, pb, pc, pd ) )
 				face( pa, pd, pc, pb, soot, Brick );
 			const bool start = a > 0;
 			V3 p = start ? pa : pb, q = start ? pd : pc;
@@ -796,6 +800,7 @@ struct Mason {
 		for ( const auto& reach : environment::Bench::runs )
 			drain( reach.alongX, reach.startCm, reach.endCm, reach.midCm, detailed );
 		box( { 3660, 2500, lower - 12 }, { 480, 480, 24 }, slate, Paving );
+		record.bounds.back().liquidBed = true;
 		contactBox( { 3660, 2500, lower + 346 }, { 480, 480, 24 }, slate, Brick );
 		channel( { 3660, 2500, lower + runoff }, { 122, 122 }, runoff, { .029f, .061f, .07f } );
 		if ( detailed ) {
@@ -1313,7 +1318,7 @@ struct Mason {
 	void quay( uint32_t seed, bool close, const City::Reach& reach, const environment::Berth& berth ) {
 		const V3 water{ 2500, 2535, City::Reach::datumCm };
 		constexpr float kerb = 31.f;
-		wetFaces( reach, kerb, 13.f, water.z - basinDepth );
+		wetFaces( reach, kerb, City::Reach::copingCm, water.z - basinDepth );
 		watercourse( reach );
 		for ( float s : { -1.f, 1.f } ) {
 			float curb = s < 0 ? reach.west : reach.east;
@@ -1370,6 +1375,8 @@ struct Mason {
 			lighterStage( seed, close );
 		staith( reach );
 		bankMargins( reach, kerb, water.z );
+		if ( reliefServed( reach ) )
+			stormService();
 		if ( reach.left > 0 ) {
 			const V3 west{ reach.west - kerb * .5f, water.y, 0 };
 			const V3 out{ -1, 0, 0 };
@@ -2128,6 +2135,9 @@ void City::build( Parcel& p, Mesh& scratch ) {
 	entry.roofs.clear();
 	entry.bounds.clear();
 	entry.outlets.clear();
+	entry.relief = {};
+	entry.lifted.vertices.clear();
+	entry.lifted.indices.clear();
 	entry.hinges.clear();
 	entry.waterEdges.clear();
 	entry.catchments.clear();

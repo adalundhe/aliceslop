@@ -1,4 +1,5 @@
 #include "City.hpp"
+#include "Environment/StormRelief.hpp"
 #include "Backwater.hpp"
 #include "Graph/Generated/ContactLine.hpp"
 #include "TideMark.h"
@@ -70,40 +71,42 @@ void inspect( int x, int y ) {
 	const auto r = City::reach( x, y );
 	for ( int lod : { 0, 1, 2 } ) {
 		bool done = false;
-		city.stream( low + V3{ 2500, 2500 + City::block * lod, 0 }, [&]( const City::Parcel& p,
-																		 const Mesh& m ) {
-			if ( p.x != x || p.y != y )
-				return;
-			assert( p.lod == lod );
-			const auto stats = tally( m, p.origin - low );
-			std::printf( "Stock (%d,%d) LOD%d wall %zu piles %zu planks %zu other %zu errors %zu\n", x, y, lod,
-						 stats.wall, stats.pile, stats.planks, stats.other, stats.error );
-			assert( !stats.error && stats.other );
-			assert( stats.wall == ( lod < 2 ? 2u * ( 6 + ( r.left > 0 ) + ( r.right < City::block ) ) : 0 ) );
-			assert( stats.pile == ( lod < 2 ? 32u : 0u ) );
-			assert( stats.landing == ( lod < 2 && environment::Backwater::present( r ) ? 52u : 0u ) );
-			assert( stats.planks == ( lod == 0 ? 384u : lod == 1 ? 320u : 0u ) );
-			if ( lod == 0 ) {
-				Mesh changed;
-				for ( size_t j = 0; j < m.indices.size(); j += 3 ) {
-					auto first = m.vertices[m.indices[j]];
-					if ( !shore::marked( first.p.w, first.uv.w ) || first.p.w != 43 )
-						continue;
-					for ( unsigned k = 0; k < 3; ++k )
-						changed.vertices.push_back( m.vertices[m.indices[j + k]] );
-					changed.indices = { 0, 1, 2 };
-					break;
+		city.stream(
+			low + V3{ 2500, 2500 + City::block * lod, 0 }, [&]( const City::Parcel& p, const Mesh& m ) {
+				if ( p.x != x || p.y != y )
+					return;
+				assert( p.lod == lod );
+				const auto stats = tally( m, p.origin - low );
+				std::printf( "Stock (%d,%d) LOD%d wall %zu piles %zu planks %zu other %zu errors %zu\n", x, y,
+							 lod, stats.wall, stats.pile, stats.planks, stats.other, stats.error );
+				assert( !stats.error && stats.other );
+				assert( stats.wall == ( lod < 2 ? 2u * ( 6 + 3 * environment::StormRelief::present( x, y, r ) +
+														 ( r.left > 0 ) + ( r.right < City::block ) )
+												: 0 ) );
+				assert( stats.pile == ( lod < 2 ? 32u : 0u ) );
+				assert( stats.landing == ( lod < 2 && environment::Backwater::present( r ) ? 52u : 0u ) );
+				assert( stats.planks == ( lod == 0 ? 384u : lod == 1 ? 320u : 0u ) );
+				if ( lod == 0 ) {
+					Mesh changed;
+					for ( size_t j = 0; j < m.indices.size(); j += 3 ) {
+						auto first = m.vertices[m.indices[j]];
+						if ( !shore::marked( first.p.w, first.uv.w ) || first.p.w != 43 )
+							continue;
+						for ( unsigned k = 0; k < 3; ++k )
+							changed.vertices.push_back( m.vertices[m.indices[j + k]] );
+						changed.indices = { 0, 1, 2 };
+						break;
+					}
+					assert( changed.indices.size() == 3 );
+					changed.vertices[1].uv.w = 8.f;
+					assert( tally( changed, p.origin - low ).error == 1 );
+					changed.vertices[1].uv.w = changed.vertices[0].uv.w;
+					for ( auto& a : changed.vertices )
+						a.n.xyz = -a.n.xyz;
+					assert( tally( changed, p.origin - low ).error == 1 );
 				}
-				assert( changed.indices.size() == 3 );
-				changed.vertices[1].uv.w = 8.f;
-				assert( tally( changed, p.origin - low ).error == 1 );
-				changed.vertices[1].uv.w = changed.vertices[0].uv.w;
-				for ( auto& a : changed.vertices )
-					a.n.xyz = -a.n.xyz;
-				assert( tally( changed, p.origin - low ).error == 1 );
-			}
-			done = true;
-		} );
+				done = true;
+			} );
 		assert( done );
 	}
 }

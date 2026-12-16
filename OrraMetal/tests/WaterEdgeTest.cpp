@@ -1,4 +1,5 @@
 #include "City.hpp"
+#include "Environment/StormRelief.hpp"
 #include "Backwater.hpp"
 #include <cassert>
 #include <cstdio>
@@ -81,7 +82,10 @@ void measure( int x, int y ) {
 										   []( const Edge& e ) { return unsigned( e.owner ) == 10; } );
 			if ( west )
 				assert( hull );
-			assert( all.size() == size_t( 6 + west + east + 48 * hull + 26 * head ) );
+			using S = environment::StormRelief;
+			const bool served = S::present( x, y, reach );
+			unsigned mouths = 0;
+			assert( all.size() == size_t( 6 + west + east + 48 * hull + 26 * head + 2 * served ) );
 			if ( baseline.empty() )
 				baseline.assign( all.begin(), all.end() );
 			assert( baseline.size() == all.size() );
@@ -102,6 +106,18 @@ void measure( int x, int y ) {
 				assert( simd_length( delta ) > 5 );
 				assert( simd_dot( e.intoWater, simd_normalize( V2{ delta.y, -delta.x } ) ) > .99999f );
 				const auto centre = .5f * ( a + b ) - offset;
+				if ( id == S::member ) {
+					++mouths;
+					assert( served && e.material == City::Matter::Iron );
+					assert( e.a.z == S::seat.z && e.b.z == S::seat.z );
+					assert( e.topA.z == S::crown && e.topB.z == S::crown );
+					assert( simd_distance( centre, S::seat.xy ) < .001f );
+					assert( simd_distance( delta, V2{ S::clear, 0 } ) < .001f );
+					assert( simd_equal( e.intoWater, S::toward.xy ) );
+					// The hydraulic seat spans the port even when the
+					// leaf swings outwards. ReliefTest probes the plate.
+					continue;
+				}
 				if ( id <= 4 ) {
 					const bool crossing = id <= 2 && std::abs( centre.x - 2500 ) < 202.5f;
 					const float coping = crossing ? -30.f : 13.f;
@@ -132,6 +148,7 @@ void measure( int x, int y ) {
 					}
 				}
 			}
+			assert( mouths == unsigned( served ) );
 			assert( loops.size() == size_t( 5 * hull + 6 * head ) );
 			for ( const auto& [id, loop] : loops ) {
 				assert( loop.size() == ( id == 10 ? 32 : id == 204 ? 6 : 4 ) );

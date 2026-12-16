@@ -94,5 +94,12 @@ void bankMargins( const City::Reach& reach, float kerb, float surface ) {
 	run( false, reach.west + 90, 1290, bend.pick( 2, 3 ) != 0 );
 	run( true, 2820, 3460, false );
 	run( true, 3550, reach.east - 90, bend.pick( 3, 3 ) == 0 );
-	run( false, 3170, reach.east - 90, bend.pick( 4, 2 ) != 0 );
+	const bool fern = bend.pick( 4, 2 ) != 0;
+	if ( !reliefServed( reach ) )
+		run( false, 3170, reach.east - 90, fern );
+	else {
+		const float x = environment::StormRelief::seat.x;
+		run( false, 3170, x - 96, fern );
+		run( false, x + 118, reach.east - 90, fern );
+	}
 }

@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "name": "Outfall",
+  "fields": {
+    "chamberLow": "float3",
+    "chamberHigh": "float3",
+    "grate": "float3",
+    "grateWidth": "float",
+    "grateDepth": "float",
+    "catchLow": "float3",
+    "catchHigh": "float3",
+    "approach": "float3",
+    "entry": "float3",
+    "approachWidth": "float",
+    "approachSoffit": "float",
+    "lip": "float3",
+    "toe": "float3",
+    "bore": "float",
+    "wall": "float",
+    "run": "float3",
+    "crest": "float3",
+    "seat": "float3",
+    "clear": "float",
+    "crown": "float",
+    "soffit": "float",
+    "sillLength": "float",
+    "expansionY": "float",
+    "shaft": "float3",
+    "closed": "float3",
+    "half": "float3",
+    "openDegrees": "float",
+    "datum": "float3",
+    "kerb": "float"
+  },
+  "resources": [
+    {
+      "id": "Intercept",
+      "uuid": "250bd185-48db-5d8a-9402-ddee4b8f56c8",
+      "note": "Centimetres from the southwest corner, Z up. This collector relieves the upper service. Its lower pipe has no return lift.",
+      "values": {
+        "chamberLow": [
+          3604,
+          3388,
+          -122
+        ],
+        "chamberHigh": [
+          3716,
+          3512,
+          -24
+        ],
+        "grate": [
+          3484,
+          3430,
+          0
+        ],
+        "grateWidth": 80,
+        "grateDepth": 40,
+        "catchLow": [
+          3444,
+          3410,
+          -115
+        ],
+        "catchHigh": [
+          3524,
+          3450,
+          0
+        ],
+        "approach": [
+          3524,
+          3430,
+          -84
+        ],
+        "entry": [
+          3604,
+          3430,
+          -88
+        ],
+        "approachWidth": 32,
+        "approachSoffit": -34,
+        "lip": [
+          3660,
+          3488,
+          -102
+        ],
+        "toe": [
+          3660,
+          3488,
+          -753
+        ],
+        "bore": 18,
+        "wall": 3,
+        "run": [
+          3660,
+          3488,
+          -1024
+        ],
+        "crest": [
+          3660,
+          3388,
+          -61
+        ],
+        "seat": [
+          3660,
+          3304.5,
+          -85
+        ],
+        "clear": 80,
+        "crown": -19,
+        "soffit": -25,
+        "sillLength": 12,
+        "expansionY": 3318,
+        "shaft": [
+          3660,
+          3300.5,
+          -14
+        ],
+        "closed": [
+          3660,
+          3300.5,
+          -51.5
+        ],
+        "half": [
+          43,
+          2,
+          36.5
+        ],
+        "openDegrees": -68,
+        "datum": [
+          3660,
+          3488,
+          -375
+        ],
+        "kerb": 31
+      }
+    }
+  ]
+}

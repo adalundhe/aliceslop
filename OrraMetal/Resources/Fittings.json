@@ -240,6 +240,78 @@
         "indices": 684,
         "crc": 1678732356
       }
+    },
+    {
+      "id": "TideironNear",
+      "uuid": "65e005de-3796-5950-a3f3-5333bb2bcfac",
+      "values": {
+        "vertices": 696,
+        "indices": 2100,
+        "crc": 1944092396
+      }
+    },
+    {
+      "id": "TideironStreet",
+      "uuid": "b553ee37-4873-5b45-b1e9-69ff0797a3ed",
+      "values": {
+        "vertices": 696,
+        "indices": 2100,
+        "crc": 1944092396
+      }
+    },
+    {
+      "id": "TideseatNear",
+      "uuid": "2fb133a5-7065-58f8-b9f2-dadc6b7c3851",
+      "values": {
+        "vertices": 3883,
+        "indices": 8880,
+        "crc": 3729661659
+      }
+    },
+    {
+      "id": "TideseatStreet",
+      "uuid": "3af90dda-d2dd-5eff-8761-c424d32c5eee",
+      "values": {
+        "vertices": 1768,
+        "indices": 3528,
+        "crc": 2871376844
+      }
+    },
+    {
+      "id": "TwinbankNear",
+      "uuid": "6e985ff8-0509-590f-8466-becbbfef0335",
+      "values": {
+        "vertices": 784,
+        "indices": 1428,
+        "crc": 2975661606
+      }
+    },
+    {
+      "id": "TwinbankStreet",
+      "uuid": "15d3bf60-0891-5e94-9b5f-a431528a8a57",
+      "values": {
+        "vertices": 568,
+        "indices": 852,
+        "crc": 3550724174
+      }
+    },
+    {
+      "id": "CollectorNear",
+      "uuid": "721a50e8-a953-501e-8a57-f0efefc0cbc9",
+      "values": {
+        "vertices": 735,
+        "indices": 2202,
+        "crc": 3124039374
+      }
+    },
+    {
+      "id": "CollectorStreet",
+      "uuid": "7a1e4407-653e-5929-86a6-bb3b57dc32ab",
+      "values": {
+        "vertices": 268,
+        "indices": 522,
+        "crc": 3131365641
+      }
     }
   ]
 }

@@ -6,7 +6,7 @@ Variation placement( Uuid family, V3 anchor, unsigned slot = 0 ) const {
 						  address( anchor, slot ).key );
 }
 void fitting( const foundry::Design& fine, const foundry::Design& coarse, V3 anchor, float yaw = 0,
-			  float scale = 1 ) {
+			  float scale = 1, bool metric = false, Mesh* atPivot = nullptr ) {
 	using namespace environment;
 	const Variation v = placement( fine.uuid, anchor );
 	using Placed = Instance<resources::Fittings::Data, environment::Transform, Stock, Upkeep>;
@@ -14,7 +14,8 @@ void fitting( const foundry::Design& fine, const foundry::Design& coarse, V3 anc
 	const auto& item = foundry::library().lookup( detail == 0 ? *placed.base : coarse );
 	const bool mantle = fine.uuid == designs::LampNear.uuid;
 	const V3 spectrum = fixture::optics( resources::Fixture::WindsorMantle ).xyz;
-	const auto first = uint32_t( mesh.vertices.size() );
+	auto& target = atPivot ? *atPivot : mesh;
+	const auto first = uint32_t( target.vertices.size() );
 	const auto& stock = placed.variant;
 	const auto& history = placed.mutation;
 	const bool reflect =
@@ -54,15 +55,21 @@ void fitting( const foundry::Design& fine, const foundry::Design& coarse, V3 anc
 			else if ( src.p.w == float( Metal ) )
 				out.uv.w = -4.f - film;
 		}
-		mesh.vertices.push_back( out );
+		if ( atPivot )
+			out.p.xyz = placed.state.scale * turn( src.p.xyz );
+		else if ( metric )
+			out.p.xyz = placed.state.anchor + placed.state.scale * turn( src.p.xyz );
+		target.vertices.push_back( out );
 	}
+	if ( metric && !atPivot )
+		surveyed.claim( first, mesh.vertices.size() );
 	auto index = [&]( uint32_t i ) { return first + i - ( i >= cut.end ? cut.count : 0 ); };
 	for ( size_t j = 0; j < item.indices.size(); j += 3 ) {
 		const auto a = item.indices[j];
 		if ( a < cut.end && a >= cut.end - cut.count )
 			continue;
-		mesh.indices.push_back( index( a ) );
-		mesh.indices.push_back( index( item.indices[j + 1 + reflect] ) );
-		mesh.indices.push_back( index( item.indices[j + 2 - reflect] ) );
+		target.indices.push_back( index( a ) );
+		target.indices.push_back( index( item.indices[j + 1 + reflect] ) );
+		target.indices.push_back( index( item.indices[j + 2 - reflect] ) );
 	}
 }

@@ -2,6 +2,7 @@
 // No frame renderer, window, user state or gameplay timing is involved.
 #import <Foundation/Foundation.h>
 #include "Lighting/Rays/StreetRays.hpp"
+#include "Environment/HungIron.hpp"
 #include <cstdio>
 
 namespace {
@@ -455,6 +456,7 @@ std::vector<Result> filmTrace( id<MTLCommandQueue> queue, Probe probe ) {
 	}
 	return result;
 }
+#include "MotionTrace.inl"
 void cityTrace( id<MTLCommandQueue> queue, Probe software, Probe hardware ) {
 	City city;
 	Streets streets{};
@@ -615,11 +617,13 @@ int main() {
 			filmTrace( queue, off );
 			auto films = filmTrace( queue, sw );
 			auto hits = traceFixture( queue, sw, batch );
+			auto poses = movingFixtures( queue, sw, sw );
 			if ( StreetRays::supportsHardware( gpu, false ) ) {
 				hw = pipeline( gpu, lib, RayMode::Hardware );
 				compare( hits, traceFixture( queue, hw, batch ) );
 				compare( tide, waterTrace( queue, hw ) );
 				compare( films, filmTrace( queue, hw ) );
+				compare( poses, movingFixtures( queue, hw, sw ) );
 			} else {
 				reject( [&] { hw.rays.configure( gpu, RayMode::Hardware, false ); } );
 			}

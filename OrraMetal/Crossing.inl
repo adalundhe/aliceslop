@@ -46,7 +46,33 @@ void retainingWall( const City::Reach& r, float side, float kerb, float floorZ, 
 	};
 	const float a = crossingCentre.x - .5f * crossingSize.x;
 	const float b = crossingCentre.x + .5f * crossingSize.x;
-	run( r.left, a, 13 );
+	run( r.left, a, City::Reach::copingCm );
 	run( a, b, crossingCentre.z - .5f * crossingSize.z );
-	run( b, r.right, 13 );
+	if ( side < 0 || !near || !reliefServed( r ) ) {
+		run( b, r.right, City::Reach::copingCm );
+		return;
+	}
+	// Cut only the opening through the north retaining wall. The plate
+	// controls a paid discharge at the channel face. Hydraulic ownership
+	// stays continuous during motion and occupies no other length of wall.
+	using S = environment::StormRelief;
+	const auto left = S::seat.x - .5f * S::clear, right = left + S::clear;
+	if ( !( left > b && right < waterRight && S::seat.y == plane && S::seat.z < S::crown ) )
+		throw std::logic_error( "Relief outside retaining wall" );
+	run( b, left, City::Reach::copingCm );
+	auto masonry = [&]( float foot, float top ) {
+		if ( top <= foot )
+			return;
+		const V3 c{ S::seat.x, y, .5f * ( foot + top ) }, size{ S::clear, kerb, top - foot };
+		if ( near )
+			bankWall( c, size, S::toward );
+		else
+			box( c, size, ash );
+	};
+	masonry( floorZ, S::seat.z );
+	masonry( S::crown, City::Reach::copingCm );
+	if ( near )
+		waterFace( { left, plane, S::seat.z }, { right, plane, S::seat.z }, { left, plane, S::crown },
+				   { right, plane, S::crown }, City::Matter::Iron, S::member );
+	run( right, r.right, City::Reach::copingCm );
 }
