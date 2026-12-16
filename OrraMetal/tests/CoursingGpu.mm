@@ -10,9 +10,82 @@
 #include "Environment/Paviors.hpp"
 #include "Environment/Laid.h"
 #include <chrono>
+#include <map>
 using namespace orra;
 using namespace orra::street;
+// Use individual submitted corners on opposite sides of a piece. A
+// picture of a broken joint can pass a colour comparison on a flat road.
+static bool surveyedCorners() {
+	struct Span {
+		float lo = 20, hi = -20;
+		void add( float x ) {
+			lo = std::min( lo, x );
+			hi = std::max( hi, x );
+		}
+	};
+	using Key = std::pair<unsigned, unsigned>;
+	std::map<Key, Span> pieces;
+	size_t samples = 0, protectedCount = 0, flat = 0, wrong = 0;
+	unsigned positive = 0, negative = 0;
+	float peak = 0, atMost = -100.f, atLeast = 100.f;
+	for ( V2 block : { V2{ 0, 0 }, V2{ 10000, 0 }, V2{ -15000, 5000 }, V2{ -15000, -10000 }, V2{ 0, 5000 },
+					   V2{ 5000, -15000 }, V2{ 10000, 15000 }, V2{ 35000, -50000 } } ) {
+		for ( int j = -8; j <= 9; j += 1 )
+			for ( int i = 12; i < 25; i += 1 ) {
+				const V2 low = block + V2{ float( i ), float( j ) } * 50.f;
+				paviors::visit( low, [&]( V3 a, V3 b, V3 c ) {
+					for ( V3 vertex : { a, b, c } ) {
+						const V2 p = low + vertex.xy;
+						const auto s = course::at( p );
+						const float old = course::height( profile( p ).heightCm, s.liftCm );
+						const float z = vertex.z;
+						++samples;
+						if ( !std::isfinite( z ) || std::abs( z ) > 3.f )
+							++wrong;
+						if ( s.kind != course::Setts ) {
+							++protectedCount;
+							if ( z != old )
+								++wrong;
+							continue;
+						}
+						const auto stock = fabrication::lot( p, s ).stock;
+						float pad = 1.f - course::ease( 336.f, 383.f, s.edge );
+						float broad = course::displaced( old, pad * course::cambers( p ) );
+						if ( stock == fabrication::Macadam || stock == fabrication::Asphalt ) {
+							++flat;
+							if ( std::abs( z - broad ) > 1.e-5f )
+								++wrong;
+							continue;
+						}
+						if ( s.joint > .15f || s.fracture > .25f || s.edge > 336.f )
+							continue;
+						const float offset = z - broad;
+						pieces[{ s.address.first, s.address.second }].add( offset );
+						positive += offset > 1.f;
+						negative += offset < -.5f;
+						atMost = std::max( atMost, offset );
+						atLeast = std::min( atLeast, offset );
+					}
+				} );
+			}
+	}
+	unsigned tipped = 0, still = 0;
+	for ( const auto& entry : pieces ) {
+		const float angle = entry.second.hi - entry.second.lo;
+		peak = std::max( peak, angle );
+		tipped += angle > 1.f;
+		still += angle < .01f;
+	}
+	printf( "Corners %zu protected %zu bound %zu wrong %zu, uplift %u sunk %u over %.3f..%.3f cm, %u/%zu "
+			"tipped, %u still, peak %.3f cm\n",
+			samples, protectedCount, flat, wrong, positive, negative, atLeast, atMost, tipped, pieces.size(),
+			still, peak );
+	return !wrong && flat && protectedCount && positive && negative && tipped && still;
+}
+
 int main() {
+	if ( !surveyedCorners() )
+		return 8;
 	@autoreleasepool {
 		std::string source;
 		for ( auto* file : { "OrraMetal/StreetBed.h", "OrraMetal/Environment/Fabrication.h",

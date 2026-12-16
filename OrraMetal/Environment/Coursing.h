@@ -155,11 +155,54 @@ inline float height( float crown, float lift ) {
 	// The setting bed limits the cut depth. Preserve the uncut face.
 	return crown + max( -2.98f - crown, min( 2.98f - crown, lift ) );
 }
-} // namespace orra::street::course
-namespace orra::street {
-inline float surface( V2 absoluteCm ) {
-	const auto crown = profile( absoluteCm );
-	const auto stone = course::at( absoluteCm );
-	return course::height( crown.heightCm, stone.liftCm );
+// Complete both curved wheel tracks before combining the shoulders. They
+// can overlap in the wide part of a rut. There is no centreline switch.
+inline float track( float distanceCm, float spanCm ) {
+	return .76f * bed::hollow( { abs( distanceCm ) - 1.34f * spanCm, {} }, spanCm * 1.13f ).z -
+		   1.64f * bed::hollow( { distanceCm, {} }, spanCm ).z;
 }
-} // namespace orra::street
+// Broad settlement passes through the entire course, including the
+// pointing and any length resurfaced in a continuous material.
+inline float cambers( V2 p ) {
+	const auto sweep = bed::damage( .25f * p );
+	const auto support = bed::damage( .5f * p );
+	const float station = bed::edgeDistance( { p.x, {} }, { p.y, {} } ).z;
+	const float shift = ( sweep.track.z - .5f ) * 66.f + ( support.track.z - .5f ) * 19.f;
+	const float lane = station - shift;
+	const float span = 21.f + 14.f * support.settle.z;
+	const float loaded = ease( .08f, .76f, sweep.settle.z + .38f * ( support.track.z - .5f ) );
+	const float rut = loaded * ( track( lane - 88.f, span ) + track( lane - 232.f, span ) );
+	const float rise = 1.38f * bed::hollow( { station, {} }, 302.f ).z;
+	const float roll = 1.82f * ( support.settle.z - .5f ) + 1.24f * ( sweep.settle.z - .5f );
+	return rise + roll + rut;
+}
+// A loss of bedding affects several stones. Sample the support once per
+// block at its own centre, even where two surveyed tiles share that block.
+// The highest corner and the axis of rotation depend on the laid piece.
+inline float tipped( V2 p, Stone s ) {
+	const V2 centre = p - ( s.swap ? s.offsetCm.yx : s.offsetCm );
+	const float slack = ease( .24f, .72f, bed::damage( centre ).track.z );
+	const float loose = ease( .944f - .22f * slack, 1.f, unit( s.id, 101 ) );
+	const float damaged = ease( .897f - .071f * slack, 1.f, unit( s.id, 109 ) );
+	const V2 plane = s.offsetCm / s.spanCm;
+	const float signU = unit( s.id, 104 ) > .5f ? 1.f : -1.f;
+	const float signV = unit( s.id, 105 ) > .5f ? 1.f : -1.f;
+	const float weight = .08f + .84f * unit( s.id, 106 );
+	const float pivot = weight * plane.x * signU + ( 1.f - weight ) * plane.y * signV;
+	const float horn = loose * ( 1.55f + 5.1f * pivot );
+	const float loss = damaged * ( 1.42f - 1.86f * pivot );
+	return ( horn - loss ) * ( 1.f - s.joint );
+}
+// Keep the cut bed inside the existing +/-3 cm receiver. The easing is
+// linear until the last part of the available lift, with no flat shelf.
+inline float displaced( float baseCm, float deltaCm ) {
+	const float limit = 2.98f - ( deltaCm < 0.f ? -baseCm : baseCm );
+	const float a = abs( deltaCm );
+	const float knee = .65f * limit;
+	if ( a <= knee )
+		return baseCm + deltaCm;
+	const float above = a - knee;
+	const float excursion = knee + above * ( limit - knee ) / ( limit - knee + above );
+	return baseCm + ( deltaCm < 0.f ? -excursion : excursion );
+}
+} // namespace orra::street::course

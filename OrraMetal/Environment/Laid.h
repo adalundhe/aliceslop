@@ -145,3 +145,19 @@ inline Lot lot( V2 worldCm, street::course::Stone s ) {
 	return { stock, material, years, broken, dust, polished, repaired ? 1.f : 0.f, s.grain };
 }
 } // namespace orra::fabrication
+
+namespace orra::street {
+inline float surface( V2 absoluteCm ) {
+	const auto crown = profile( absoluteCm );
+	const auto stone = course::at( absoluteCm );
+	const float base = course::height( crown.heightCm, stone.liftCm );
+	if ( stone.kind != course::Setts )
+		return base;
+	const auto stock = fabrication::lot( absoluteCm, stone ).stock;
+	const bool bound = stock == fabrication::Asphalt || stock == fabrication::Macadam;
+	const float block = bound ? 0.f : course::tipped( absoluteCm, stone );
+	// Leave both gutter profiles, drain mouths, kerbs and flags unchanged.
+	const float shoulder = 1.f - course::ease( 336.f, 383.f, stone.edge );
+	return course::displaced( base, shoulder * ( course::cambers( absoluteCm ) + block ) );
+}
+} // namespace orra::street
