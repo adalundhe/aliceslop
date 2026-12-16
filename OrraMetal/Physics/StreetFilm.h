@@ -54,6 +54,7 @@ struct Sample {
 	// Neither field is an additional source of mobile mass.
 	float exposedFraction, exposedMm;
 	float floorCm, levelCm, coverage, skyFraction, foam;
+	float grainMm; // Unresolved hydraulic roughness. A negative value means unavailable.
 };
 inline Pair velocity( Record q ) {
 	return q.x > 0 ? Pair{ q.z, q.w } : Pair{};
@@ -172,6 +173,33 @@ inline constexpr int surveyLimit() {
 	return 1 + width() * width() * ( 2 + maximumSide() * maximumSide() * localWords() );
 }
 
+// Encode three observables as one exact 24-bit integer. Keep the
+// surface head, both current components, both inventories and foam
+// independent full-precision scalars. A negative lane is a measured
+// profile. Positive lanes are the earlier aggregate survey format.
+struct Coating {
+	float cover, sky, grainMm;
+};
+inline float markCoating( float cover, float sky, float roughMm ) {
+	const unsigned c = unsigned( floor( 1023.f * min( 1.f, max( 0.f, cover ) ) + .5f ) );
+	const unsigned s = unsigned( floor( 4.f * min( 1.f, max( 0.f, sky ) ) + .5f ) );
+	const float h = max( 0.f, roughMm );
+	// A monotone bounded coordinate gives the finest grain the
+	// smallest absolute steps. No exceptional exponent or NaN payload.
+	const unsigned g = min( 2046u, unsigned( floor( ( 2047.f * h ) / ( h + .5f ) + .5f ) ) );
+	return -float( 1u + ( s << 21 ) + ( g << 10 ) + c );
+}
+inline Coating coating( float x ) {
+	if ( x <= -1.f && x >= -10485760.f ) {
+		const unsigned word = unsigned( -x ) - 1u;
+		const unsigned g = ( word >> 10 ) & 2047u;
+		return { float( word & 1023u ) / 1023.f, float( word >> 21 ) * .25f,
+				 .5f * float( g ) / float( max( 1u, 2047u - g ) ) };
+	}
+	const float sky = floor( .5f * x );
+	return { min( 1.f, max( 0.f, x - 2.f * sky ) ), .25f * sky, -1.f };
+}
+
 inline Sample readSurvey(
 #ifdef __METAL_VERSION__
 	const device Record* cells,
@@ -197,14 +225,14 @@ inline Sample readSurvey(
 		return {};
 	const float depth = a.y > 0.f ? max( 0.f, a.x - floorCm ) : 0.f;
 	const float held = max( 0.f, b.x ), visible = min( held, max( 0.f, b.y ) );
-	const float sky = floor( .5f * b.z );
-	const float cover = min( 1.f, max( 0.f, b.z - 2.f * sky ) );
+	const auto coat = coating( b.z );
 	const float wet = min( 1.f, ( 10.f * depth + held ) * abs( header.w ) );
 	const Pair slip = depth > 0.f ? Pair{ a.z, a.w } : Pair{};
-	return { true,	  depth,	  held,
-			 wet,	  slip,		  cover,
-			 visible, floorCm,	  a.y > 0.f ? a.x : floorCm,
-			 a.y,	  sky * .25f, depth > 0.f ? b.w : 0.f };
+	return { true,		  depth,	held,
+			 wet,		  slip,		coat.cover,
+			 visible,	  floorCm,	a.y > 0.f ? a.x : floorCm,
+			 a.y,		  coat.sky, depth > 0.f ? b.w : 0.f,
+			 coat.grainMm };
 }
 
 inline Sample readFilmAt(
@@ -227,7 +255,7 @@ inline Sample readFilmAt(
 	const Retention centre = retention( c.y );
 	c.y = centre.mm;
 	if ( c.x == 0 && c.y == 0 )
-		return { true, 0, 0, 0, {}, 0, 0, 0, 0, 0, 0, 0 };
+		return { true, 0, 0, 0, {}, 0, 0, 0, 0, 0, 0, 0, -1.f };
 	// The lower-addressed cell owns a shared face, also on negative pages.
 	const Pair d = at.offset;
 	const int u = d.x >= 0 ? min( x + 1, side - 1 ) : max( x - 1, 0 );
@@ -270,7 +298,7 @@ inline Sample readFilmAt(
 	// velocity from a different cell across a wall or a dry sill.
 	return { true,	   liquid,	held, wet,	  liquid > 0 ? velocity( c ) : Pair{},
 			 fraction, exposed, 0,	  liquid, liquid > 0 ? 1.f : 0.f,
-			 0,		   0 };
+			 0,		   0,		-1.f };
 }
 inline Sample readFilm(
 #ifdef __METAL_VERSION__

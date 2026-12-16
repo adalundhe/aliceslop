@@ -2,6 +2,7 @@
 #include "Types.hpp"
 #include "Passage.hpp"
 #include "StreetFilm.h"
+#include "SurfaceHistory.hpp"
 #include "GatePose.hpp"
 #include "Arrivals.hpp"
 #include "SurfaceDraw.h"
@@ -154,6 +155,9 @@ public:
 	uint64_t filmRevision() const;
 	bool hasPavingFilm() const;
 	size_t streetWords() const;
+	// The placement and material must still own this world point. Missing
+	// or unloaded geometry has no known physical history.
+	std::optional<SurfaceHistory> surfaceHistory( V3 worldCm, uint64_t layer, Uuid material ) const;
 	size_t packFilm( std::span<V4> dst, V3 renderOriginCm ) const;
 	street_film::Balance filmBalance() const;
 	street_film::Sample streetWater( V3 worldCm ) const;

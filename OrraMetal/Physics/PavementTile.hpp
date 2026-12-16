@@ -189,7 +189,9 @@ struct Tile {
 				if ( output ) {
 					output[2 * k] = V4{ 100.f * a.headM, a.covered, velocity.x, velocity.y };
 					output[2 * k + 1] = V4{ float( 1000. * share.held() ), float( 1000. * share.coat ),
-											float( share.coatFraction + 8. * a.sky ), 0 };
+											street_film::markCoating( float( share.coatFraction ), a.sky,
+																	  1000.f * a.skin.asperityM ),
+											0 };
 				}
 				const uint64_t v =
 					std::bit_cast<uint64_t>( a.flow ) ^ std::rotl( std::bit_cast<uint64_t>( a.pending ), 7 );

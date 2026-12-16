@@ -157,32 +157,44 @@ struct Bed {
 					Sediment& fines ) {
 		const auto lo = first[k], hi = first[k + 1];
 		const bool loaded = work.workJm2 > 0.;
-		if ( !loaded && !( a.depthM > 0 ) && !( a.skin.gaugePa > 0 ) && fines.stocks.empty() )
+		if ( !loaded && !( a.depthM > 0 ) && !( a.skin.gaugePa > 0 ) && !fines.first[k] )
 			return;
-		const auto pressure = std::max( 0., double( a.skin.gaugePa ) ) + g * f.densityKgM3 * a.depthM;
-		const auto wet = [&]( const Footprint& x ) {
-			return a.covered > 0 && x.outline.size ? x.outline.at( partitions, a.headM ).fraction
-												   : double( a.covered );
+		const double external = std::max( 0., double( a.skin.gaugePa ) );
+		// Integrate each placed patch around its own wetted portion. The
+		// depth over a joint may be quite different from that over the
+		// crown of the stone, even when they share one free surface.
+		const auto filled = [&]( const Footprint& x ) -> Filled {
+			return a.covered > 0 && x.outline.size ? x.outline.at( partitions, a.headM )
+												   : Filled{ a.depthM, a.covered };
 		};
-		double wetted = 0;
-		for ( unsigned j = lo; j < hi; ++j )
-			wetted += contacts[j].areaFraction * wet( contacts[j] );
-		const auto stress = wetted > 0 ? simd_length( work.impulseNsM2 ) / ( wetted * dt ) : 0.;
-		const double spare = fines.stocks.empty()
-								 ? work.workJm2
-								 : fines.process( k, f, g, a.depthM, a.covered, stress, work.workJm2, dt );
+		Filled piece[4];
+		double wetted = 0.;
+		for ( unsigned j = lo; j < hi; ++j ) {
+			const auto q = filled( contacts[j] );
+			if ( j - lo < 4 )
+				piece[j - lo] = q;
+			wetted += contacts[j].areaFraction * q.fraction;
+		}
+		const auto stress = wetted > 0 && dt > 0 ? simd_length( work.impulseNsM2 ) / ( wetted * dt ) : 0.;
+		const double spare = fines.first[k]
+								 ? fines.process( k, f, g, a.depthM, a.covered, stress, work.workJm2, dt )
+								 : work.workJm2;
 		for ( unsigned j = lo; j < hi; ++j ) {
 			auto& h = phases[j];
 			const auto& p = contacts[j];
-			const auto part = wet( p );
-			if ( !( part > 0 && wetted > 0 ) ) {
-				if ( a.skin.gaugePa > 0 )
-					h.base.peakPa = std::max( h.base.peakPa, a.skin.gaugePa );
+			const auto q = j - lo < 4 ? piece[j - lo] : filled( p );
+			const auto part = q.fraction;
+			const double normal =
+				external + ( part > 0 ? g * f.densityKgM3 * std::max( 0., q.meanM ) / part : 0. );
+			// Quasistatic liquid pressure crosses a thin stationary deposit.
+			// It leaves a compressive record in the supporting body. The
+			// tangential impulse and dissipated work are still divided once.
+			h.base.peakPa = std::max( h.base.peakPa, float( normal ) );
+			if ( p.bond.loose.kgM2 > h.top.lossKgM2 )
+				h.top.peakPa = std::max( h.top.peakPa, float( normal ) );
+			if ( !( part > 0 && wetted > 0 && spare > 0 ) )
 				continue;
-			}
 			const double ratio = part / wetted;
-			const auto normal = std::max( 0., double( a.skin.gaugePa ) ) +
-								( pressure - std::max( 0., double( a.skin.gaugePa ) ) ) / wetted;
 			const auto expose = [&]( wetting::Memory& state, const wetting::SolidContact& bond,
 									 const wetting::Wearing& matter, Uuid key, double fraction ) {
 				if ( !( bond.kgM2 > 0 && fraction > 0 ) )

@@ -549,6 +549,9 @@ bool World::hasPavingFilm() const {
 uint64_t World::filmRevision() const {
 	return state->film.revision();
 }
+std::optional<SurfaceHistory> World::surfaceHistory( V3 worldCm, uint64_t layer, Uuid material ) const {
+	return state->film.surfaceHistory( worldCm, layer, material );
+}
 size_t World::streetWords() const {
 	return state->film.words();
 }

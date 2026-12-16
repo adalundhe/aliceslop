@@ -12,6 +12,24 @@ void check( bool a, const char* m ) {
 	if ( !a )
 		throw std::runtime_error( m );
 }
+void ranges() {
+	double worst = 0;
+	float last = -1;
+	for ( int i = 0; i <= 64000; ++i ) {
+		const float r = i / 20000.f;
+		const float wet = float( i % 1024 ) / 1023.f;
+		const float sky = float( i % 5 ) * .25f;
+		const float record = sf::markCoating( wet, sky, r );
+		const auto c = sf::coating( record );
+		check( record <= -1 && std::isnormal( record ) && c.cover == wet && c.sky == sky && c.grainMm >= last,
+			   "Nonmonotone layer packing" );
+		last = c.grainMm;
+		const double bound = std::abs( c.grainMm - r );
+		worst = std::max( worst, bound );
+	}
+	check( worst < .007, "Millimetre scale lost" );
+	printf( "64,001 measured film tags. Max grain error %.6g mm\n", worst );
+}
 void trial( id<MTLDevice> device, bool safe ) {
 	constexpr int side = sf::width(), N = side * side, first = 2 * N + 1;
 	std::vector<V4> words( 1 + first );
@@ -26,7 +44,15 @@ void trial( id<MTLDevice> device, bool safe ) {
 				float z = ( k % 3 - 1 ) * 1.116f - .627f;
 				const float wet = k % 5 == 0 ? 0.f : ( k % 2 ? .5f : 1.f );
 				words.push_back( V4{ z, wet, ( k & 1 ? .07f : -.215f ), .017f * k } );
-				words.push_back( V4{ .134f, .027f, .125f + float( 2 * ( k % 5 ) ), float( k ) / 64.f } );
+				const float sky = .25f * float( k % 5 );
+				const float scale = .013f + .035f * k;
+				const float encoded = ( i + j ) % 3 ? sf::markCoating( .125f, sky, scale ) : .125f + 8.f * sky;
+				const auto contact = sf::coating( encoded );
+				check( std::abs( contact.cover - .125f ) <= .5f / 1023 && contact.sky == sky &&
+						   ( ( i + j ) % 3 ? std::abs( scale - contact.grainMm ) <= .004f
+										   : contact.grainMm == -1 ),
+					   "Lost layer or sky fraction" );
+				words.push_back( V4{ .134f, .027f, encoded, float( k ) / 64.f } );
 				const V2 mid = words[0].xy + 50.f * V2{ float( i ), float( j ) } +
 							   50.f / sub * V2{ float( k % sub ) + .5f, float( k / sub ) + .5f };
 				for ( float d : { -.5f, -.4999f, 0.f, .4999f, .5f } )
@@ -49,17 +75,18 @@ void trial( id<MTLDevice> device, bool safe ) {
 	check( code != nil, "Missing registered film sampler" );
 	code = [code stringByReplacingOccurrencesOfString:@"#pragma once" withString:@""];
 	code = [@"#include <metal_stdlib>\nusing namespace metal;\n" stringByAppendingString:code];
-	code = [code stringByAppendingString:
-					 @"\nkernel void checkSurvey(device const float4* field[[buffer(0)]],device const float4* "
-					 @"xy[[buffer(1)]],"
-					 @"device float4* out[[buffer(2)]],uint i[[thread_position_in_grid]]){float4 p=xy[i];"
-					 @"auto a=street_film::sampleAt(field,p.xyz,p.w);"
-					 @"out[4*i]=float4(float(a.valid),a.depthCm,a.floorCm,a.levelCm);"
-					 @"out[4*i+1]=float4(a.velocityMps,a.coverage,a.skyFraction);"
-					 @"out[4*i+2]=float4(a.retainedMm,a.exposedFraction,a.wetness,a.foam);"
-					 @"p.z+=p.w;auto "
-					 @"b=street_film::sample(field,p.xyz);out[4*i+3]=float4(float(b.valid),b.depthCm,b.levelCm,"
-					 @"b.exposedMm);}\n"];
+	code =
+		[code stringByAppendingString:
+				  @"\nkernel void checkSurvey(device const float4* field[[buffer(0)]],device const float4* "
+				  @"xy[[buffer(1)]],"
+				  @"device float4* out[[buffer(2)]],uint i[[thread_position_in_grid]]){float4 p=xy[i];"
+				  @"auto a=street_film::sampleAt(field,p.xyz,p.w);"
+				  @"out[5*i]=float4(float(a.valid),a.depthCm,a.floorCm,a.levelCm);"
+				  @"out[5*i+1]=float4(a.velocityMps,a.coverage,a.skyFraction);"
+				  @"out[5*i+2]=float4(a.retainedMm,a.exposedFraction,a.wetness,a.foam);"
+				  @"p.z+=p.w;auto "
+				  @"b=street_film::sample(field,p.xyz);out[5*i+3]=float4(float(b.valid),b.depthCm,b.levelCm,"
+				  @"b.exposedMm);out[5*i+4]=float4(a.grainMm,b.grainMm,b.exposedFraction,b.skyFraction);}\n"];
 	auto options = [MTLCompileOptions new];
 	if ( @available( macOS 15.0, * ) )
 		options.mathMode = safe ? MTLMathModeSafe : MTLMathModeFast;
@@ -75,7 +102,7 @@ void trial( id<MTLDevice> device, bool safe ) {
 	auto b = [device newBufferWithBytes:probes.data()
 								 length:probes.size() * sizeof( V4 )
 								options:MTLResourceStorageModeShared];
-	auto c = [device newBufferWithLength:probes.size() * 4 * sizeof( V4 ) options:MTLResourceStorageModeShared];
+	auto c = [device newBufferWithLength:probes.size() * 5 * sizeof( V4 ) options:MTLResourceStorageModeShared];
 	auto queue = [device newCommandQueue];
 	auto command = [queue commandBuffer];
 	auto pass = [command computeCommandEncoder];
@@ -101,11 +128,12 @@ void trial( id<MTLDevice> device, bool safe ) {
 		const V4 ref[] = { { float( v.valid ), v.depthCm, v.floorCm, v.levelCm },
 						   { v.velocityMps.x, v.velocityMps.y, v.coverage, v.skyFraction },
 						   { v.retainedMm, v.exposedFraction, v.wetness, v.foam },
-						   { float( w.valid ), w.depthCm, w.levelCm, w.exposedMm } };
+						   { float( w.valid ), w.depthCm, w.levelCm, w.exposedMm },
+						   { v.grainMm, w.grainMm, w.exposedFraction, w.skyFraction } };
 		valid += v.valid;
 		wet += v.depthCm > 0;
-		for ( int j = 0; j < 4; j++ ) {
-			float error = simd_reduce_max( simd_abs( out[4 * i + j] - ref[j] ) );
+		for ( int j = 0; j < 5; j++ ) {
+			float error = simd_reduce_max( simd_abs( out[5 * i + j] - ref[j] ) );
 			largest = std::max( largest, error );
 			misses += !( error <= 1.e-6f );
 		}
@@ -120,6 +148,7 @@ int main() {
 	@autoreleasepool {
 		auto d = MTLCreateSystemDefaultDevice();
 		check( d != nil, "No native Metal device" );
+		ranges();
 		trial( d, true );
 		trial( d, false );
 	}

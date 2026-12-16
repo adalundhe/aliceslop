@@ -119,7 +119,63 @@ StreetFilm placed( Court& court, int n = 8 ) {
 	w.setWeather( sky, { 0, 0, -9.80665f } );
 	return w;
 }
+
+void historyProbe( int sign ) {
+	const V3 origin{ sign * 1200.f, sign * 411.f, 0 };
+	Court court( origin );
+	court.hasDrain = false;
+	auto s = placed( court );
+	V3 point{ origin.x + 12.5f, sign * 415.625f, 0 };
+	auto medium = fabrication::paving( point.xy );
+	const auto& layer = medium.deposit.thicknessM > 0 ? medium.deposit : medium.body;
+	const auto sample = [&]( const StreetFilm& w, V3 p ) {
+		return w.surfaceHistory( p, layer.id, layer.material );
+	};
+	auto state = sample( s, point );
+	check( state && state->layer == layer.id && state->material == layer.material &&
+			   state->pointCm.z == street::paviors::bed( point.xy ),
+		   "Misregistered receiver" );
+	check( !state->momentNm && !state->witness && !state->tangent && !state->saturation && !state->shearJm2 &&
+			   !state->damage,
+		   "Cold pavement manufactured loading" );
+	const auto digest = s.digest(), revision = s.revision();
+	check( !s.surfaceHistory( point, layer.id, Uuid{} ) && !s.surfaceHistory( point, 0, layer.material ) &&
+			   !sample( s, V3{ point.x, point.y, 100 } ) && !sample( s, V3{ point.x + 5000, point.y, 0 } ),
+		   "Missing layer, material or receiver matched" );
+	check( digest == s.digest() && revision == s.revision(), "History read mutated fluid" );
+	const double volume = .004 * .0625 * .0625;
+	check( s.deposit( point, volume, { 0, .0002f, 0 }, supply( volume ) ), "History drop refused" );
+	Sump sump;
+	step( s, sump );
+	const auto fresh = sample( s, point );
+	const auto body = s.surfaceHistory( point, medium.body.id, medium.body.material );
+	const auto water = s.sample( point );
+	printf(
+		"Observed %d cover %.9g exposed layer %d, pressure %.8g wet %.8g damage %.8g, body %.8g depth %.8g\n",
+		sign, medium.deposit.thicknessM, bool( fresh ), fresh ? fresh->peakPa : -1.,
+		fresh ? fresh->saturation : -1., fresh ? fresh->damage : -1., body ? body->peakPa : -1.,
+		water.depthCm );
+	fflush( stdout );
+	check( fresh && fresh->peakPa > 0 && !fresh->momentNm && !fresh->witness && fresh->saturation >= 0 &&
+			   fresh->saturation <= 1 && fresh->damage >= 0 && fresh->damage <= 1,
+		   "Missing wet history" );
+	const auto key = s.digest();
+	auto duplicate = sample( s, point );
+	check( key == s.digest() && duplicate && fresh->peakPa == duplicate->peakPa &&
+			   fresh->shearJm2 == duplicate->shearJm2,
+		   "Read advanced the load history" );
+	check( body && body->peakPa > 0 && body->peakPa == fresh->peakPa,
+		   "Normal pressure did not reach the backing" );
+	if ( medium.deposit.thicknessM > 0 && fresh->damage == 0 ) {
+		check( !body->shearJm2 && !body->tangent && !body->damage, "Doubled transfer beneath a loose layer" );
+	}
+	if ( fresh->tangent )
+		near( simd_length( *fresh->tangent ), 1., 1.e-5, "Unscaled direction" );
+	printf( "Layer %llu peak Pa %.7g shear J/m2 %.7g saturation %.7g damage %.7g\n",
+			(unsigned long long)layer.id, fresh->peakPa, fresh->shearJm2, fresh->saturation, fresh->damage );
+}
 void verify( int sign ) {
+	historyProbe( sign );
 	const V3 centre{ sign * 1200.f, sign * 411.f, 0 };
 	Court court( centre, V2{ float( sign ), 0 } );
 	auto dry = placed( court );
