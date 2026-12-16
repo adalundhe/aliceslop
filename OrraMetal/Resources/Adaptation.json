@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Adaptation",
+  "fields": {
+    "delaySeconds": "float",
+    "constrictPerSecond": "float",
+    "dilatePerSecond": "float",
+    "moonGain": "float",
+    "daylightGain": "float",
+    "diffuse": "float",
+    "shaded": "float",
+    "minScale": "float",
+    "maxScale": "float",
+    "localGain": "float",
+    "minimumDelta": "float"
+  },
+  "resources": [
+    {
+      "id": "Hazel",
+      "uuid": "3b4bf90d-4da2-4449-9806-e4efbe5954a7",
+      "values": {
+        "delaySeconds": 0.1833333,
+        "constrictPerSecond": 3.71,
+        "dilatePerSecond": 0.82,
+        "moonGain": 0.022,
+        "daylightGain": 0.31,
+        "diffuse": 0.7,
+        "shaded": 0.12,
+        "minScale": 0.76,
+        "maxScale": 1.23,
+        "localGain": 0.21,
+        "minimumDelta": 0.0006
+      }
+    }
+  ]
+}

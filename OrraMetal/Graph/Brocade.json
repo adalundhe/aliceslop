@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "Brocade",
+  "domain": "shader",
+  "about": "Rest-chart Studio weave. Input wool selects the Jacquard dye treatment. Noise is a centred Blender factor shifted back into the unit interval. Keep all three dry lobes on one coefficient.",
+  "inputs": {
+    "brocade": "float",
+    "luminance": "float",
+    "yarnFactor": "float",
+    "wool": "float"
+  },
+  "nodes": [
+    {"id":"low","op":"sub","args":["brocade",0.62],"xy":[200,50]},
+    {"id":"span","op":"div","args":["low",0.27],"xy":[370,50]},
+    {"id":"pattern","op":"sat","args":["span"],"xy":[540,50]},
+    {"id":"warp","op":"mix","args":[0.57,1.53,"pattern"],"xy":[710,50]},
+    {"id":"variation","op":"mul","args":[0.46,"yarnFactor"],"xy":[710,210]},
+    {"id":"grain","op":"add","args":["warp","variation"],"xy":[880,50]},
+    {"id":"offset","op":"sub","args":["grain",0.8],"xy":[1050,50]},
+    {"id":"interval","op":"div","args":["offset",0.96],"xy":[1220,50]},
+    {"id":"groundMix","op":"sat","args":["interval"],"xy":[1390,50]},
+    {"id":"warpMix","op":"mix","args":[0.42,0.8,"wool"],"xy":[540,390]},
+    {"id":"dyeMix","op":"mix","args":[0.42,0.72,"wool"],"xy":[540,550]},
+    {"id":"gain","op":"mix","args":[10,12,"wool"],"xy":[540,710]},
+    {"id":"fibres","op":"mul","args":["luminance","gain"],"xy":[710,710]},
+    {"id":"woven","op":"mix","args":[1,"warp","warpMix"],"xy":[880,390]},
+    {"id":"colour","op":"mix","args":[1,"fibres","dyeMix"],"xy":[880,550]},
+    {"id":"transfer","op":"mul","args":["woven","colour"],"xy":[1050,390]}
+  ],
+  "outputs": {
+    "ground": "groundMix",
+    "pigmentGain": "transfer"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "Composition",
+  "fields": {
+    "orientRad": "float",
+    "crossCm": "float",
+    "pitchRad": "float",
+    "boomCm": "float",
+    "openMm": "float",
+    "shoulderCm": "float",
+    "ceilingCm": "float",
+    "spring": "float",
+    "release": "float",
+    "holdSeconds": "float"
+  },
+  "resources": [
+    {
+      "id": "Shoulder",
+      "uuid": "e29665bc-d3a8-4a74-b3fc-6a850cada6f5",
+      "values": {
+        "orientRad": 0.48,
+        "crossCm": 39,
+        "pitchRad": 0.103,
+        "boomCm": 54,
+        "openMm": 3.9,
+        "shoulderCm": 149,
+        "ceilingCm": 304,
+        "spring": 11.8,
+        "release": 7.8,
+        "holdSeconds": 0.29
+      }
+    }
+  ]
+}
