@@ -45,9 +45,11 @@ TEST_NAMES += ScalpTest ArmResponseTest VisualIntentTest MovementTest VoluntaryT
 TEST_NAMES += FloorCatchTest EvasionRouteTest DigitFitTest FootSupportTest ArmPassTest FreeHandTest
 TEST_NAMES += StormPortTest HungIronTest ReliefTest
 TEST_NAMES += BenchFloodTest DrainContinuityTest DrainageTest HydraulicResolutionTest RoofHeatTest StormService StreetDryTest StreetInventoryTest
+TEST_NAMES += ContactExchangeTest FabricResponseTest GuardTransferTest PanelAddressTest
 TEST_BINS := $(addprefix $(OUT)/,$(TEST_NAMES))
 ENCOUNTER_OBJECTS := $(addprefix $(OUT)/,City.o Cast.o Procession.o Players.o Mourners.o Deep.o)
 
+$(OUT)/PanelAddressTest: $(OUT)/Nell.o $(OUT)/Groom.o $(OUT)/Lids.o
 $(OUT)/StormPortTest $(OUT)/HungIronTest $(OUT)/ReliefTest: $(OUT)/City.o
 $(OUT)/BenchFloodTest $(OUT)/DrainContinuityTest $(OUT)/DrainageTest $(OUT)/HydraulicResolutionTest $(OUT)/RoofHeatTest $(OUT)/StormService $(OUT)/StreetDryTest $(OUT)/StreetInventoryTest: $(OUT)/City.o
 $(OUT)/EnvironmentDriveTest: $(OUT)/Physics.o

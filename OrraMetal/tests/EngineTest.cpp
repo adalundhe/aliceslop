@@ -157,8 +157,8 @@ static void exerciseTape() {
 					}
 					if ( item.test == Move::OpenPace ) {
 						assert( item.mark == StartMark::ClearLane && item.seconds == 11 );
-						assert( in.forward == float( tick >= 72 && tick < 1060 ) && in.side == 0.f );
-						assert( in.sprint == ( tick >= 338 && tick < 625 ) && in.dash == ( tick == 851 ) );
+						assert( in.forward == float( tick >= 72 && tick < 900 ) && in.side == 0.f );
+						assert( in.sprint == ( tick >= 300 && tick < 475 ) && in.dash == ( tick == 681 ) );
 						assert( !in.jump && !in.parry && !in.focus && !in.intent.held && !in.intent.pressed );
 					}
 					if ( item.test == Move::LowPace ) {

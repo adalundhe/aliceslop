@@ -178,10 +178,12 @@ struct PlayerRoute {
 			case Move::OpenPace:
 				// The same forward key through walk, run and walk.
 				// A single independent dash edge while walking.
-				key( 72, 1060, W );
-				controls.shift( at( 338 ), true );
-				controls.shift( at( 625 ), false );
-				key( 851, 853, G );
+				// Leave space to complete the burst and settle before
+				// reaching the occupied end of Bell Street.
+				key( 72, 900, W );
+				controls.shift( at( 300 ), true );
+				controls.shift( at( 475 ), false );
+				key( 681, 683, G );
 				break;
 			case Move::LowPace:
 				// Hold the direction through both changes of pace. Only the
