@@ -58,7 +58,7 @@ inline float rimRecoil( unsigned mark ) {
 // The second harmonic of a growing wave narrows the wet fingers.
 // Avoid multiples of three in their count, which produce a visibly
 // repeating threefold pattern. No two angular modes differ by one.
-// The mean squared radius stays one and has no first harmonic.
+// The squared radial profile has constant mean and no first harmonic.
 inline float rimSize( unsigned mark ) {
 	return ( .053f + .176f * rimRecoil( mark ) ) * ( .82f + rimStrength( mark ) * .38f );
 }
@@ -83,6 +83,47 @@ inline Rim rimAt( float angle, unsigned mark ) {
 	const float dq =
 		lobe * ( 1.53f * cos( a ) - count * v * ( .91f + 1.16f * u ) + .26f * ( count + 3.f ) * cos( c ) );
 	return { q * norm, dq * norm };
+}
+
+// The front of a descending drop rolls. The rear contact line
+// stretches into the trace. With u along the motion, x=g(u) and
+// y=v/g'(u) have unit Jacobian, including at the centre of the head.
+// This retains the same area and height integral on a lobed footprint.
+struct Runner {
+	float front, tail, shift;
+};
+#ifndef __METAL_VERSION__
+using std::asinh;
+using std::sinh;
+#endif
+inline Runner runner( WetFoot foot, unsigned mark ) {
+	const float spread = rimRecoil( mark );
+	const float pull = foot.stretch - 1.f;
+	const float retreat = ( 1.f - spread ) * ( 1.f - spread );
+	const float tail = pull * retreat * 1.16f;
+	// Offset from the rear cubic averaged over a unit paraboloid.
+	return { 1.f + pull * ( .052f + .65f * spread ), tail, .0485043636f * tail };
+}
+inline float runnerAt( Runner p, float u ) {
+	const float back = min( 0.f, u );
+	return p.front * u + p.shift + p.tail * back * back * back;
+}
+inline float runnerSlope( Runner p, float u ) {
+	const float back = min( 0.f, u );
+	return p.front + 3.f * p.tail * back * back;
+}
+inline float runnerBend( Runner p, float u ) {
+	return 6.f * p.tail * min( 0.f, u );
+}
+inline float runnerFrom( Runner p, float x ) {
+	const float a = ( x - p.shift ) / p.front;
+	if ( a >= 0.f || p.tail <= 1.e-8f )
+		return a;
+	const float k = sqrt( 3.f * p.tail / p.front );
+	return ( 2.f / k ) * sinh( asinh( 1.5f * k * a ) * ( 1.f / 3.f ) );
+}
+inline float runnerBound( Runner p, float r ) {
+	return r * ( p.front + p.tail * r * r ) + p.shift;
 }
 
 struct Overlap {

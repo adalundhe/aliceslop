@@ -465,6 +465,72 @@ void breakup() {
 				 broken, spread, joins, worst );
 }
 
+// Integrate the exact boundary against the conservative spatial bounds.
+// Confirm its wet head and trailing contact on both sides of a turn,
+// checking the analytic inverse against the original contact point.
+void ribbon() {
+	double inverse = 0., bend = 0., area = 0., across = 0., behind = 0.;
+	unsigned checks = 0;
+	for ( unsigned i = 0; i < 32; ++i ) {
+		const float angle = float( i ) * 2.f * pi / 32.f;
+		const V2 axis{ std::cos( angle ), std::sin( angle ) };
+		Bead b{};
+		b.cosine = .68f;
+		b.radiusMm = .641f;
+		b.signature = unsigned( ( i * 15227u ) % 32767u ) + 1;
+		b.impact.toPeak = .095f;
+		for ( float age : { .01f, .095f, .151f, .25f, .53f } ) {
+			b.age = age;
+			for ( float s : { 0.f, .055f, .39f, .97f, 1.89f } ) {
+				b.stretch = s * axis;
+				const ContactLine line( b );
+				const auto wet = runner( line.foot, line.mark );
+				const float outer = singleRange( b );
+				double integral = 0;
+				const unsigned n = 2048;
+				V2 previous = line.at( 0.f );
+				for ( unsigned sample = 1; sample <= n; ++sample ) {
+					const float t = float( sample ) * 2.f * pi / n;
+					const V2 p = line.at( t );
+					integral += double( previous.x ) * p.y - double( previous.y ) * p.x;
+					previous = p;
+					const V2 d = simd_normalize( p );
+					assert( simd_length( p ) < outer + .00001f );
+					assert( simd_dot( p, d ) <= reachMm( line, d ) + .00001f );
+					for ( V2 bound : { V2{ -.8f, .6f }, V2{ .6f, .8f }, V2{ 1.f, 0.f } } )
+						assert( simd_dot( p, bound ) <= reachMm( line, bound ) + .00001f );
+					const V2 q = V2{ std::cos( t ), std::sin( t ) } * rimAt( t, line.mark ).radius;
+					const float u = runnerFrom( wet, simd_dot( p, line.axis ) / b.radiusMm );
+					const float v = runnerSlope( wet, u ) * simd_dot( p, line.side ) / b.radiusMm;
+					inverse = std::max( inverse, double( simd_length( u * line.axis + v * line.side - q ) ) );
+					const auto at = [&]( float k ) {
+						const float w = k * simd_dot( q, line.axis );
+						return b.radiusMm *
+							   ( runnerAt( wet, w ) * line.axis +
+								 line.side * ( k * simd_dot( q, line.side ) / runnerSlope( wet, w ) ) );
+					};
+					assert( line.contains( at( .998f ) ) && !line.contains( at( 1.002f ) ) );
+					const float step = .002f;
+					const float difference =
+						( runnerSlope( wet, u + step ) - runnerSlope( wet, u - step ) ) / ( 2.f * step );
+					if ( std::abs( u ) > step )
+						bend = std::max( bend, double( std::abs( difference - runnerBend( wet, u ) ) ) );
+					++checks;
+				}
+				area = std::max( area, std::abs( .5 * integral / ( pi * b.radiusMm * b.radiusMm ) - 1. ) );
+				if ( age > .52f && s > 1.8f ) {
+					across += double( line.foot.stretch ) / wet.front;
+					behind += -runnerAt( wet, -1.f );
+				}
+			}
+		}
+	}
+	std::printf( "Travel shape %u contour points. Max inverse %.8g change in slope %.8g area %.8g. Head width "
+				 "%.3f x linear, rear extent %.3f radii.\n",
+				 checks, inverse, bend, area, across / 32., behind / 32. );
+	assert( inverse < 2.e-5 && bend < .0015 && area < .00025 );
+}
+
 // A cap sliding across a resting deposit must keep its two old
 // wet footprints at first touch, including the smaller outer lip.
 // Reverse the encounter and check both the geometric and volume
@@ -674,6 +740,7 @@ void locations() {
 int main() {
 	std::setbuf( stdout, nullptr );
 	junction();
+	ribbon();
 	connected();
 	breakup();
 	locations();

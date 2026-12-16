@@ -232,12 +232,14 @@ void spread( id<MTLDevice> gpu, id<MTLLibrary> lib, id<MTLCommandQueue> queue, i
 		for ( float stretch : { 0.f, .64f, 1.86f } ) {
 			b.stretch = stretch * V2{ .6f, .8f };
 			for ( unsigned wet : { 0u, 255u } ) {
+				// Form the contact before building the spatial index. Growth
+				// changes its extent as well as the normal seen by a ray.
+				b.age = wet ? .1f : .5f;
+				b.impact.toPeak = wet ? .1f : 0.f;
+				b.cosine = wet ? .994f : .725f;
 				auto p = pack();
-				require( p.samples == 1 && p.visible == 1 && p.tiles.material[0] == code,
+				require( p.samples == 1 && p.visible == 1 && p.tiles.material[0] == ( code | ( wet << 16 ) ),
 						 "Missing impact signature" );
-				p.tiles.material[0] |= wet << 16;
-				if ( wet )
-					p.caps[0].w = .994f;
 				auto image = run( p );
 				double exact = 0, moved = 0;
 				for ( int j = 0; j < 2048; ++j ) {
@@ -245,11 +247,14 @@ void spread( id<MTLDevice> gpu, id<MTLLibrary> lib, id<MTLCommandQueue> queue, i
 					const double u = std::clamp( ( d - .43 ) / .54, 0., 1. );
 					const double edge = u * u * ( 3. - 2. * u );
 					const double strength = double( code & 255u ) / 255.;
-					const double centre = wet ? .056 + .12 * strength : .24 + .49 * strength;
-					exact += 2 * d * ( centre * ( 1. - edge ) + ( .90 + .09 * strength ) * edge ) / 2048;
+					const double centre = wet ? .23 + .32 * strength : .86 + .13 * strength;
+					exact += 2 * d * ( centre * ( 1. - edge ) + ( .98 + .02 * strength ) * edge ) / 2048;
 				}
 				exact *= w::pi;
 				double err = std::abs( area( image ) / exact - 1. );
+				if ( err > .0015 )
+					std::printf( "Area %04x pull %.2f crest %u measured %.5f expected %.5f error %.7g\n", code,
+								 stretch, wet, area( image ), exact, err );
 				worst = std::max( worst, err );
 				for ( unsigned j = 0; j < image.size(); ++j ) {
 					auto c = image[j];

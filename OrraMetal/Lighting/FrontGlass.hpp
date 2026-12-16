@@ -136,12 +136,20 @@ struct ContactLine {
 		// rotating the flowing water doesn't spin the contact pattern.
 		const V2 p = V2{ std::cos( direction ), std::sin( direction ) } * rimAt( direction, mark ).radius;
 		const float u = simd_dot( p, axis ), v = simd_dot( p, side );
+		if ( mark ) {
+			const auto form = runner( foot, mark );
+			return radius * ( runnerAt( form, u ) * axis + ( v / runnerSlope( form, u ) ) * side );
+		}
 		return radius *
 			   ( ( foot.stretch * u + foot.bow * ( v * v - foot.mean ) ) * axis + v * side / foot.stretch );
 	}
 	bool contains( V2 offset ) const {
-		const float v = simd_dot( offset, side ) * foot.stretch / radius;
-		const float u = ( simd_dot( offset, axis ) / radius - foot.bow * ( v * v - foot.mean ) ) / foot.stretch;
+		const auto form = runner( foot, mark );
+		const float x = simd_dot( offset, axis ) / radius;
+		const float y = simd_dot( offset, side ) / radius;
+		const float a = mark ? runnerFrom( form, x ) : 0.f;
+		const float v = y * ( mark ? runnerSlope( form, a ) : foot.stretch );
+		const float u = mark ? a : ( x - foot.bow * ( v * v - foot.mean ) ) / foot.stretch;
 		const V2 p = u * axis + v * side;
 		const float r = rimAt( std::atan2( p.y, p.x ), mark ).radius;
 		return u * u + v * v < r * r;
@@ -196,7 +204,7 @@ inline float singleRange( const Bead& b ) {
 		return radialBound( wetShape( b ) ) * b.radiusMm;
 	auto f = unpackFoot( footCode( b.stretch ), b.cosine );
 	const float r = skinLimit( impression( b ) );
-	return ( r * f.stretch + f.bow * ( r * r - f.mean ) ) * b.radiusMm;
+	return runnerBound( runner( f, impression( b ) ), r ) * b.radiusMm;
 }
 inline float rangeMm( const Bead& b ) {
 	if ( b.neck.seconds > b.age ) {
@@ -212,6 +220,12 @@ inline float rangeMm( const Bead& b ) {
 inline float reachMm( const ContactLine& q, V2 direction ) {
 	const float r = skinLimit( q.mark );
 	const float x = simd_dot( direction, q.axis ), y = simd_dot( direction, q.side );
+	if ( q.mark ) {
+		const auto form = runner( q.foot, q.mark );
+		const float along = x * form.front, across = y / form.front;
+		const float extra = std::max( 0.f, -x * form.tail * r * r * r );
+		return ( r * std::sqrt( along * along + across * across ) + x * form.shift + extra ) * q.radius;
+	}
 	const float along = x * q.foot.stretch, across = y / q.foot.stretch;
 	const float bow = x * q.foot.bow;
 	const float limit =
@@ -1297,7 +1311,7 @@ struct Packet {
 			const float bound =
 				packed ? bead.radiusMm * radialBound( unpackFoot( packed, bead.cosine ) )
 					   : projectedReach( bead.radiusMm, bead.cosine, .5f * simd_length( pixels ) / focalPx );
-			const float reach = ( bead.signature ? 1.89f : 1.f ) * bound + pupil + .0001f;
+			const float reach = ( bead.signature ? singleRange( bead ) : bound ) + pupil + .0001f;
 			if ( simd_any( centre + reach < 0.f ) || simd_any( centre - reach > extent ) )
 				return;
 			const V2 lo = ( centre - reach ) * tilesPerMm, hi = ( centre + reach ) * tilesPerMm;

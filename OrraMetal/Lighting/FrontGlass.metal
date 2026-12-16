@@ -156,8 +156,11 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
     const float strength=rimStrength(tag);
     const float a=f.stretch;
     const float load=clamp((a-1.f)*.51f,0.f,1.f);
-    const float gap=abs(local.y)-1.53f*radius/a;
-    if(gap>scale.z||abs(local.x)>radius*(1.53f*a+2.2f*f.bow)+scale.z)return 0.f;
+    const Runner form=runner(f,tag);
+    const float limit=skinLimit(tag);
+    if(abs(local.y)>radius*limit/form.front+scale.z||
+       local.x>radius*runnerAt(form,limit)+scale.z||
+       local.x<radius*runnerAt(form,-limit)-scale.z)return 0.f;
     const float3 glass=float3(eye.xy/scale.w,sqrt(max(.001f,1.f-dot(eye.xy,eye.xy)/(scale.w*scale.w))));
     float3 colour=0.f;
     float mass=0.f;
@@ -167,8 +170,10 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
     for(uint k=0u;k<samples;++k){
         const float angle=2.39996323f*float(k);
         const float2 p=local+scale.z*sqrt((float(k)+.5f)/float(samples))*float2(cos(angle),sin(angle));
-        const float v=p.y*a;
-        const float u=(p.x-f.bow*(v*v/radius-f.mean*radius))/a;
+        const float station=runnerFrom(form,p.x/radius);
+        const float line=runnerSlope(form,station);
+        const float v=p.y*line;
+        const float u=station*radius;
         if(u*u+v*v>radius*radius*2.35f)continue;
         float4 profile=filmEdge(float2(u,v),radius,tag,axis);
         if(profile.z>=1.f)continue;
@@ -194,7 +199,8 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
         const float2 along=(float2(1,0)-radial*radial.x)/profile.w+radial.x*profile.xy;
         const float tilt=load*(.34f+.28f*strength);
         const float2 gradient=profile.xy*slope*(1.f+tilt*d*radial.x)-tilt*mix(lift,sheet,edgeMix)*along;
-        const float2 localN=float2(gradient.x/a,a*gradient.y-2.f*f.bow*(v/radius)*gradient.x);
+        const float2 localN=float2((gradient.x+gradient.y*runnerBend(form,station)*p.y/radius)/line,
+                                 gradient.y*line);
         const float3 n=normalize(float3(axis*localN.x+ortho*localN.y,1.f));
         const float ci=clamp(dot(n,glass),0.f,1.f);
         const auto path=transport::dielectric(ci,scale.w);
@@ -202,9 +208,9 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
 
         // A very shallow sheet has a resolved, nearly undeviated
         // component. Leave it in the full resolution primary image.
-        const float face=mix(.24f+.49f*strength,.056f+.12f*strength,recoil);
+        const float face=mix(.86f+.13f*strength,.23f+.32f*strength,recoil);
         const float rim=smoothstep(.43f,.97f,d);
-        const float cover=mix(face,.90f+.09f*strength,rim);
+        const float cover=mix(face,.98f+.02f*strength,rim);
         const float weight=cover/float(samples);
         // Do not lose the curled edge in the broad cone of the core.
         const float omega=(.000002f+.000031f*strength+.000027f*load)*(.11f+.89f*body);
@@ -262,7 +268,7 @@ inline float4 gatherPupil(float2 uv,const device Index& index,const device float
             }
             if(tag!=0u){
                 const WetFoot f=unpackFoot(outline,bead.w);
-                float reach=1.89f*bead.z*radialBound(f)+scale.z;
+                float reach=bead.z*runnerBound(runner(f,tag),skinLimit(tag))+scale.z;
                 if(d2<reach*reach)flux+=fractionOfShutter*lamella(delta,point,uv,eye,f,bead,projection,scale,tag,field,dome);
                 continue;
             }
@@ -371,15 +377,25 @@ fragment half4 coverDome(float4 pixel[[position]],constant View& v[[buffer(1)]],
     // from the same district records lights both the street and a
     // meniscus looking back at a lamp. The smooth radial kernel in
     // projected sine squared integrates to pi*area/2 over the disc.
-    const uint2 list=fine::range(grid,start);
+    // A lamp remains visible beyond its local pavement illumination
+    // volume. Query along the outgoing ray instead of only at the eye.
+    // Each source belongs to just one interval. Angular support fits
+    // within the extra space on either side of its midpoint.
+    constexpr float finish=3150.f;
+    constexpr uint intervals=4u;
+    constexpr float spacing=finish/float(intervals);
     float3 source=0.f;
-    for(uint j=list.x;j<list.y;++j){
+    for (uint i=0u;i<intervals;++i){
+      const float lower=float(i)*spacing,upper=lower+spacing;
+      const uint2 list=fine::range(grid,start+dir*(lower+.5f*spacing));
+      for(uint j=list.x;j<list.y;++j){
         const uint slot=fixtureIDs[j];
         const float4 lamp=fixtures[slot];
         const float3 delta=lamp.xyz-start;
         const float distance2=dot(delta,delta);
-        if(lamp.w<=0.f||distance2>=float(LightReachCm*LightReachCm)||
-           abs(delta.z)>=bake::GasHeightEndCm||distance2<.0001f)continue;
+        if(lamp.w<=0.f||distance2>=upper*upper||distance2<max(lower*lower,.0001f))continue;
+        if(!orraRaysEnabled&&(distance2>=float(LightReachCm*LightReachCm)||
+           abs(delta.z)>=bake::GasHeightEndCm))continue;
         const float3 ray=delta*rsqrt(distance2);
         const float alignment=dot(ray,dir);
         if(alignment<=0.f)continue;
@@ -398,9 +414,13 @@ fragment half4 coverDome(float4 pixel[[position]],constant View& v[[buffer(1)]],
                           !hit.casementRecord&&any(hit.emission>0.f)))continue;
         }
         const float4 beam=fixture::direction(fixtures,maps.fixtureCount,slot);
-        const float gain=fixture::outgoing(beam,-ray)*gasRadiance(distance2,abs(delta.z),lamp.w);
+        const float nearField=gasRadiance(distance2,abs(delta.z),lamp.w);
+        const float power=orraRaysEnabled?max(nearField,bake::gasPower(distance2,lamp.w)*bake::GasFarGain*
+                                  (1.f-smoothstep(2750.f,finish,sqrt(distance2)))):nearField;
+        const float gain=fixture::outgoing(beam,-ray)*power;
         const float through=air::segment(start,lamp.xyz,v,false).w;
         source+=optic.xyz*(gain*open*through*smoothstep(0.f,1.f,1.f-sine2/area)*(.63661977237f/area));
+      }
     }
     return half4(half3(max(incoming,source)),any(source>incoming)?0.h:1.h);
 }
