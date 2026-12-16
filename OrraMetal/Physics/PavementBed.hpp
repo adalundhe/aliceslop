@@ -33,6 +33,55 @@ struct History {
 	// readback, even after the solver has cleared the incoming load.
 	float acceptedPa{};
 	double held() const { return liquid.amount() + coatKgM2; }
+	// The mean water per footprint stays authoritative. These four
+	// numbers retain the difference in pore and coat loading between
+	// the lower part of the footprint and the part above the last
+	// moving waterline. A uniform direct shower can reach both.
+	struct Front {
+		float fraction{}, base{}, loose{}, coat{};
+	};
+	Front front{};
+	template <class Intake>
+	wetting::SurfaceResponse receive( double fraction, double standing, double rain, double retain,
+									  double densityKgM3, Intake&& take ) {
+		const auto a = double( front.fraction );
+		const auto b = fraction > 0. && fraction < 1. ? fraction : a;
+		if ( !( b > 0. && b < 1. ) ) {
+			front = {};
+			return take( liquid, held() * retain + rain + ( fraction > 0. ? standing : 0. ) );
+		}
+		// Remap by overlap in order of bed elevation. During a rise the
+		// upper mean stays fixed and only the lower mean is diluted.
+		// A retreat is the other way round. Do not restart absorption
+		// at every tick of a persistent puddle.
+		const double share = b > a ? a / b : ( 1. - a ) / ( 1. - b );
+		struct Levels {
+			double low, high;
+		};
+		const auto split = [&]( double mean, double jump ) {
+			const auto delta = std::clamp( share * jump, -mean / ( 1. - b ), mean / b );
+			return Levels{ std::max( 0., mean + ( 1. - b ) * delta ), std::max( 0., mean - b * delta ) };
+		};
+		const auto rock = split( liquid.baseKgM2, front.base );
+		const auto skin = split( liquid.coverKgM2, front.loose );
+		const auto film = split( coatKgM2, front.coat );
+		wetting::Absorbed low{ float( rock.low ), float( skin.low ) },
+			high{ float( rock.high ), float( skin.high ) };
+		const auto lower =
+			take( low, ( rock.low + skin.low + film.low ) * retain + rain + ( fraction > 0. ? standing : 0. ) );
+		const auto upper = take( high, ( rock.high + skin.high + film.high ) * retain + rain +
+										   ( fraction == 1. ? standing : 0. ) );
+		const auto mean = [&]( float x, float y ) { return float( b * x + ( 1. - b ) * y ); };
+		liquid = { mean( low.baseKgM2, high.baseKgM2 ), mean( low.coverKgM2, high.coverKgM2 ) };
+		front = { float( b ), low.baseKgM2 - high.baseKgM2, low.coverKgM2 - high.coverKgM2,
+				  float( ( lower.coat - upper.coat ) * densityKgM3 ) };
+		if ( !( front.base || front.loose || front.coat ) )
+			front = {};
+		wetting::SurfaceResponse total{};
+		total.add( lower, b );
+		total.add( upper, 1. - b );
+		return total;
+	}
 };
 struct Bed {
 	Profile::Store partitions;
@@ -272,10 +321,10 @@ struct Bed {
 		// Invert this site's new mobile volume against the same cut bed;
 		// direct rain reaches its source area independently of that head.
 		const bool shared = mobile > 0. && to > from + 1;
-		const double level =
-			shared ? block.mesh.patches[k].bed.surface( block.mesh.storage, mobile ).levelM : 0.;
-		const auto wet = [&]( const Footprint& x ) { return x.outline.at( partitions, level ).fraction; };
-		double connected = 0.;
+		const auto line =
+			mobile > 0. ? block.mesh.patches[k].bed.surface( block.mesh.storage, mobile ) : Surface{};
+		const auto wet = [&]( const Footprint& x ) { return x.outline.at( partitions, line.levelM ).fraction; };
+		double connected = shared ? 0. : line.coverage;
 		double fraction[4];
 		if ( shared )
 			for ( unsigned i = from; i < to; ++i ) {
@@ -284,18 +333,19 @@ struct Bed {
 					fraction[i - from] = q;
 				connected += contacts[i].areaFraction * q;
 			}
+		const double offer = connected > 0. ? mobile / connected : 0.;
 		wetting::SurfaceResponse result{};
 		for ( unsigned i = from; i < to; i++ ) {
 			auto& prior = phases[i];
 			const auto& bed = contacts[i];
-			double wetShare = 1.;
-			if ( shared )
-				wetShare = connected > 0 ? ( i - from < 4 ? fraction[i - from] : wet( bed ) ) / connected : 0.;
-			const double available = prior.held() * retain + rain + mobile * wetShare;
+			const auto reached = shared ? ( i - from < 4 ? fraction[i - from] : wet( bed ) ) : line.coverage;
 			const double left = prior.base.remaining( bed.bond.support.kgM2 ),
 						 loose = prior.top.remaining( bed.bond.loose.kgM2 );
-			auto part =
-				prior.liquid.respond( bed.bond, scale, f, available, dt, creditM, p.skin.gaugePa, left, loose );
+			auto part = prior.receive( reached, offer, rain, retain, f.densityKgM3,
+									   [&]( wetting::Absorbed& pores, double available ) {
+										   return pores.respond( bed.bond, scale, f, available, dt, creditM,
+																 p.skin.gaugePa, left, loose );
+									   } );
 			prior.acceptedPa = p.skin.gaugePa;
 			prior.base.moisture( prior.liquid.baseKgM2,
 								 bed.bond.support.capacityKgM2( f.densityKgM3, left, prior.acceptedPa ) );

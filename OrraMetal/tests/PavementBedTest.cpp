@@ -13,6 +13,84 @@ void need( bool ok, const char* msg ) {
 auto water( double temp = 293.15 ) {
 	return wetting::Fluid::at( liquids::evaluate( liquids::fresh, temp, 101325. ) );
 }
+// One planar stone rises by 10 mm. The volume per plan area at a
+// wetted fraction f is 5*f*f mm. No direct rain falls on the dry land.
+void localUptake() {
+	const auto make = []( bool flipped, double coatingMm, double wick ) {
+		Bed::Raster r( 1 );
+		const auto face = [&]( V2 ) {
+			auto placed = fabrication::paving( V2{ 525, 450 } );
+			placed.body.id = 1;
+			placed.body.thicknessM = .1f;
+			auto& d = placed.body.data;
+			d.connectedFraction = .17f;
+			d.capillaryFraction = .10f;
+			d.sorptivityKgM2RootS = float( wick );
+			d.conductivityMps = 0;
+			d.retainedMm = float( coatingMm );
+			placed.deposit.thicknessM = 0;
+			return placed;
+		};
+		const float l = flipped ? 1.f : 0.f, h = 1.f - l;
+		V3 a{ 0, 0, l }, b{ 50, 0, h }, c{ 50, 50, h }, d{ 0, 50, l };
+		r.facet( a, b, c, face );
+		r.facet( a, c, d, face );
+		r.ground.seal();
+		Tile tile;
+		tile.surface.survey( r.ground );
+		tile.bed.finish( r );
+		return tile;
+	};
+	const auto f = water();
+	const auto pair = wetting::InterfaceScale::at( f, f, wetting::gravity );
+	const auto settle = [&]( Tile& t, double fraction, double seconds, double rain = 0. ) {
+		auto last = t.bed.storedKgM2( 0 ) / f.densityKgM3;
+		const double arrival = last + rain + .005 * fraction * fraction;
+		const auto r = t.bed.accept( 0, t.surface, pair, f, arrival, seconds, rain );
+		need( std::abs( r.total() - arrival ) < 2.e-12, "Lost liquid while moving the wet front" );
+		return r;
+	};
+	constexpr double s = .09;
+	double peak = 0;
+	for ( bool flipped : { false, true } ) {
+		for ( double reach : { .125, .25, .5, .75, 1. } ) {
+			auto t = make( flipped, 0., s );
+			for ( int step = 1; step <= 4; ++step ) {
+				auto q = settle( t, reach, 1. );
+				const double mass = q.pore * f.densityKgM3;
+				peak = std::max( peak, std::abs( mass - reach * s * std::sqrt( double( step ) ) ) );
+				if ( step == 1 && reach == .5 )
+					printf( "Half-wet rock after 1 s %.10g kg/m2 expected %.10g\n", mass, .5 * s );
+			}
+			auto t2 = make( flipped, .06, 0. );
+			auto q = settle( t2, reach, 1. );
+			need( std::abs( q.coat - .00006 * reach ) < 2.e-10, "Upper crown used coat from the toe" );
+		}
+		auto t = make( flipped, 0., s );
+		settle( t, .5, 1. );
+		auto pause = settle( t, 0., 1. );
+		need( std::abs( pause.pore * f.densityKgM3 - .5 * s ) < 1.e-7, "Pores lost water at rest" );
+		auto back = settle( t, .5, 3. );
+		need( std::abs( back.pore * f.densityKgM3 - s ) < 1.e-7, "Refill reset the previous wetting time" );
+		auto advance = settle( t, 1., 5. );
+		need( std::abs( advance.pore * f.densityKgM3 - .5 * s * ( 3. + std::sqrt( 5. ) ) ) < 1.e-7,
+			  "Merging the fronts erased prior uptake" );
+		auto retreat = settle( t, .5, 7. );
+		need( std::abs( retreat.pore * f.densityKgM3 - .5 * s * ( 4. + std::sqrt( 5. ) ) ) < 1.e-7,
+			  "Receding front fed the high side" );
+		auto shower = make( flipped, 0., s );
+		auto uniform = settle( shower, 0., 1., .001 );
+		need( std::abs( uniform.pore * f.densityKgM3 - s ) < 1.e-7, "Shielded direct rain on a dry slope" );
+		auto both = make( flipped, 0., s );
+		auto split = settle( both, .5, 1., .000005 );
+		need( std::abs( split.pore * f.densityKgM3 - .5 * ( s + .000005 * f.densityKgM3 ) ) < 1.e-7,
+			  "Persistent puddle took the entire shoulder rainfall" );
+	}
+	printf( "Slope and reverse, 40 fixed inclines plus retreat, direct and return, peak error %.10g kg/m2\n",
+			peak );
+	need( peak < 1.e-7, "Whole slope charged for partial inundation" );
+}
+
 void mixedArea() {
 	Bed::Raster r( 1 );
 	Bed b;
@@ -186,6 +264,7 @@ void census() {
 }
 } // namespace
 int main() {
+	localUptake();
 	mixedArea();
 	advanceOverBed();
 	census();
