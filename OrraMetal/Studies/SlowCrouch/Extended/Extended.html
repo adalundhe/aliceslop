@@ -1,0 +1,297 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nell · Extended crouch</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#0c141c;color:#cfdfdf;font:15px -apple-system,BlinkMacSystemFont,sans-serif}body{margin:auto;padding:14px 18px;max-width:1480px}header,section,footer,.tools,.panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{margin:0 0 12px;justify-content:space-between}
+h1{font-weight:600;font-size:20px;color:#fbefdb;margin:0}small{font-size:13px;color:#a2bcc8;letter-spacing:.02em}header small{margin-left:10px}
+#wall{display:grid;grid-template-columns:1.86fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:clamp(300px,calc(100dvh - 245px),1030px)}#wall.solo{grid-template-columns:1fr;grid-template-rows:1fr}.solo .panel:not(:first-child){display:none}
+.panel{position:relative;background:#101a23;border:1px solid #253846;border-radius:7px;min-height:0;min-width:0;overflow:hidden}.panel:first-child{grid-row:1/-1}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%}#main{cursor:grab;touch-action:none}#main:active{cursor:grabbing}.panel small{position:absolute;left:12px;top:8px;pointer-events:none;color:#d1e1e4;background:#101a23c7;border-radius:4px;padding:3px 6px}
+button,select{font:inherit;color:#d3e4e7;border-radius:5px;padding:6px 10px;background:#13232e;border:1px solid #324b59;cursor:pointer;white-space:nowrap}button[aria-pressed=true],button:hover,button:focus-visible,select:hover{background:#183e42;color:#aeefdf;border-color:#6ec7bd}#play{min-width:80px;background:#8bdece;color:#0c2629;font-weight:600}label{display:flex;gap:5px;align-items:center}input{accent-color:#8bdece;cursor:pointer}#phase{min-width:100px;flex:1}#count{font:14px ui-monospace,monospace;white-space:nowrap}#moment{min-width:180px;font-size:14px;color:#bcd1d4}#tools,.tools,section{margin-top:10px;gap:7px}footer{margin:12px 0 0;justify-content:space-between;line-height:1.4}.key{display:flex;gap:15px;align-items:center;font-size:14px}.key span:before{content:'';display:inline-block;margin:0 6px 3px 0;width:18px;background:currentColor;height:3px;border-radius:3px}
+@media(max-width:740px){body{font-size:13px;padding:8px}#wall{height:65vh;grid-template-columns:1fr 1fr;grid-template-rows:1.6fr 1fr}.panel:first-child{grid-column:1/-1;grid-row:1}button,select{padding:5px 7px}.panel small{font-size:11px;left:3px;top:0}#moment{min-width:auto}small{font-size:12px}header small{display:block;margin:3px 0}.tools{gap:6px}}
+</style>
+<header><h1>Nell &nbsp; / &nbsp; Slow crouch <small>Higher hips &nbsp;·&nbsp; Longer step</small></h1>
+<div class="key"><span style="color:#ffbd62">Spine</span><span style="color:#98f4d8">Left leg</span><span style="color:#79b0df">Right leg</span></div></header>
+<div id="wall">
+<div class="panel"><canvas id="main" aria-label="Drag to rotate the main view"></canvas><small id="reading">Left profile</small></div>
+<div class="panel"><canvas id="front" aria-label="Front view synced to the main view"></canvas><small>Front</small></div>
+<div class="panel"><canvas id="alt" aria-label="Three-quarter view synced to the main view"></canvas><small>Three-quarter</small></div>
+</div>
+<section>
+<button id="play">Pause</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button><button id="reset">Start</button>
+<select id="speed" aria-label="Playback rate"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<input type="range" id="phase" min="0" max="176" value="0" aria-label="Step through both strides">
+<output id="count"></output><span id="moment"></span></section>
+<div class="tools"><button data-angle="0">Left</button><button data-angle="38">Three-quarter</button><button data-angle="90">Front</button><button data-angle="180">Right</button><button data-angle="-90">Back</button>
+<label><input type="checkbox" id="marks" checked>Joints</label><label><input type="checkbox" id="before">Previous stride</label><label><input type="checkbox" id="travel">Fixed camera</label><label><input type="checkbox" id="solo">Single view</label></div>
+<div class="tools"><small>First step</small> <button data-f="0">01 &nbsp; Lead</button><button data-f="11">02 &nbsp; Shift</button><button data-f="19">03 &nbsp; Lift</button><button data-f="36">04 &nbsp; Draw through</button><button data-f="48">05 &nbsp; Pass</button><button data-f="58">06 &nbsp; Reach</button><button data-f="69">07 &nbsp; Extend</button><button data-f="88">08 &nbsp; Transfer</button></div>
+<footer><small>Drag the main view to rotate. Space pauses. Arrow keys step one frame at a time.</small><small>60 fps proposal · Simplified hands and boots · Previous stride matched by phase</small></footer>
+<script>function prowl(bind,phase=0) {
+const m=Math, rad=m.PI/180, plus=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]), mul=(a,k)=>a.map(v=>v*k),len=a=>m.hypot(...a),unit=a=>mul(a,1/len(a)),cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u],mix=(a,b,t)=>plus(mul(a,1-t),mul(b,t)),along=deg=>[m.sin(rad*deg),0,m.cos(rad*deg)],d=(a,b)=>len(sub(bind[a+'Cm'],bind[b+'Cm'])),geometry=[],rig={},z=[0,0,1],y=[0,1,0],x=[1,0,0]
+function ring(center,u,v,a,b,n=14){return Array.from({length:n},(_,j)=>{const t=2*m.PI*j/n;return plus(center,plus(mul(u,a*m.cos(t)),mul(v,b*m.sin(t))))})}
+function put(rows,color){geometry.push({rows,color})}
+function tube(nodes,theme,base=y,n=12) {
+ let axes=nodes.map(([p],i)=>unit(sub(nodes[m.min(nodes.length-1,i+1)][0],nodes[m.max(i-1,0)][0])))
+ put(nodes.map(([p,r,w],i)=>{let u=unit(cross(axes[i],base)),v=unit(cross(u,axes[i]));return ring(p,u,v,r,w||r,n)}),theme)
+}
+const clamp=a=>m.max(0,m.min(1,a)),ease=(a,b,u)=>{let t=clamp((u-a)/(b-a));return t*t*(3-2*t)},radial=phase*m.PI, wave=m.sin(radial),rock=m.cos(radial),high=wave*wave
+const heel0=35.64*rad
+const half=41.4+15.5, stride=half-(-33.7+15.5*m.cos(heel0)-7.65*m.sin(heel0))
+const pelvis=[0,-5.9*wave,62.5+2.65*high-.35*wave*high], spine=[pelvis], trunk=[ring(plus(pelvis,[-.7,0,-8]),x,y,2.2,5,18),ring(plus(pelvis,[-.5,0,-6.3]),x,y,7.9,12,18),ring(plus(pelvis,[0,0,-3.1]),x,y,10.35,15.4,18)]
+const flex={hipCentre:1.7*high-.55*wave,waist:1.35*high,lumbar:1.5*high+.85*wave,ribs:2.75*high-.8*m.sin(2*radial),neck:3.8*high-1.3*m.sin(2*radial),head:-1.5*high}
+let q=pelvis
+const arcs=[['hipCentre','waist',40,46,10.7,15.5,7.25,11.2],['waist','lumbar',46,54.5,7.25,11.2,8.6,12],['lumbar','ribs',54.5,76.5,8.6,12,9.1,14.2],['ribs','neck',76.5,86,9.1,14.2,6.35,13.1],['neck','head',86,48,5.15,6.5,4.4,4.72]]
+for(let [a,b,t0,t1,ra,rb,ra1,rb1] of arcs){
+ t0+=flex[a]; t1+=flex[b]
+ const steps=4,span=d(a,b)
+ for(let j=0;j<steps;j++){
+   const f=j/steps,theta=t0+(t1-t0)*f
+   let f1=f*f*(3-2*f)
+   trunk.push(ring(q,along(theta+90),y,ra+(ra1-ra)*f1,rb+(rb1-rb)*f1,18))
+   q=plus(q,mul(along(theta+(t1-t0)/steps*.5),span/steps))
+   spine.push(q)
+ }
+ rig[b]=q
+}
+trunk.push(ring(q,along(130),y,3.7,4.7,18));put(trunk,'torso')
+rig.spine=spine;rig.pelvis=pelvis
+const head=plus(q,[2,0,4.6]);rig.face=head
+const tilt=(5.8+0.95*wave)*rad,face=(a,b,h)=>plus(head,[a*m.cos(tilt)-h*m.sin(tilt),b,a*m.sin(tilt)+h*m.cos(tilt)])
+put([[-9,4.8,2.9,3.2],[-8,4,4.8,4.1],[-5.6,1.65,7.5,5.9],[-3.3,1,8.8,6.7],[-1.7,0,9.7,7.0],[0,0,9.4,7.1],[2,0,9.9,7.25],[4.8,-.3,9.3,7.0],[7.3,-.7,8.1,6.6],[9.4,-1.1,5.5,5.25],[10.9,-1.35,2.15,2.4],[11.2,-1.4,.5,.5]].map(([h,a,r,w])=>ring(face(a,0,h),[m.cos(tilt),0,m.sin(tilt)],y,r,w,16)),'head')
+put([[-4.8,9.15,1.1,1.3],[-3.45,9.72,1.65,1.64],[-2.7,9.95,1.52,1.32],[.2,9.1,.72,1.03],[1.1,8.95,.46,.9]].map(([h,a,r,w])=>ring(face(a,0,h),x,y,r,w,8)),'head')
+for(let s of [1,-1]){
+ const near=s===-1,side=near?'left':'right',ink=near?'front':'back',arm=near?'arm':'away',legD=d(side+'Hip',side+'Knee'),shinD=d(side+'Knee',side+'Ankle')
+ const hip=plus(pelvis,[-s*rock,s*8.65,s*rock])
+ // A toe fixed in the world during bearing. The heel closes after contact.
+ const t=((phase+(near?0:1))%2+2)%2, travel=clamp((t-1.203)/.732)
+ const transit=ease(1.203,1.935,t),arching=m.sin(m.PI*travel)**2
+ const heel=(t<=1?heel0*ease(.304,.967,t):heel0*(1-ease(1.267,1.865,t)))+rad*(7.75*arching+(t>1?12*m.sin(m.PI*clamp((t-1)/.46))**2:0))
+ const lift=4.65*arching
+ const ball=[half+stride*(2*transit-t),s*(15.27+(near?0:2.9)+0.65*arching),2.35+lift]
+ const ankle=plus(ball,[-15.5*m.cos(heel)+7.65*m.sin(heel),0,15.5*m.sin(heel)+7.65*m.cos(heel)])
+ const ky=s*(13.75+2.9*(ease(.09,.985,t)-ease(1.025,1.98,t))+.25*arching)+.83*pelvis[1]
+ const dy=ky-hip[1],ey2=ky-ankle[1],dx=ankle[0]-hip[0],dz=ankle[2]-hip[2]
+ const l2=legD*legD-dy*dy, k2=shinD*shinD-ey2*ey2, dist=m.hypot(dx,dz)
+ const alongThigh=(dist*dist+l2-k2)/(2*dist),across=m.sqrt(l2-alongThigh*alongThigh)
+ const knee=[hip[0]+(alongThigh*dx-across*dz)/dist,ky,hip[2]+(alongThigh*dz+across*dx)/dist]
+ const thigh=(f,add=0)=>plus(mix(hip,knee,f),[0,0,add]),calf=f=>mix(knee,ankle,f)
+ tube([[thigh(-.185),2.1],[thigh(-.11),6.6],[hip,8.8,8.5],[thigh(.16,1.2),9.12,8.1],[thigh(.32,1.1),8.6,7.45],[thigh(.48,.8),7.4,6.86],[thigh(.65,.4),6.5,5.92],[thigh(.85),5,4.9],[thigh(.93),4.88],[knee,5.3,4.9],[thigh(1.08),3.9],[thigh(1.127),1.23]],ink)
+ tube([[calf(-.103),1],[calf(-.05),4.2],[knee,5.14],[calf(.12),4.8],[calf(.27),5.7,5.37],[calf(.41),5.79,5.25],[calf(.5),5.27],[calf(.63),4.18],[calf(.78),3.34],[calf(.92),3.25],[ankle,3.23],[calf(1.058),2]],ink)
+ const points=[[-5,7,1.3,2.6],[-4,6,3.75,3.6],[-1.7,6,5.8,4.0],[1,5.7,5.42,4.2],[4.8,4.5,3.86,4.31],[9,3.2,2.8,4.67],[13,2.6,2.6,4.8],[16,2.34,2.3,4.29],[19.8,2,1.75,3.1],[21,1.97,1.21,1.56],[21.5,2,.4,.65]]
+ const floor=points.map(([v,h,rx,ry])=>{
+  let r=heel*(1-ease(11,16,v)), u=v-15.5,k=h-2.35
+  let pivot=v<=13?heel:0, w=u*m.cos(pivot)+k*m.sin(pivot),l=k*m.cos(pivot)-u*m.sin(pivot)
+  let centre=plus(ball,[w,0,l]);centre[2]=m.max(centre[2],rx*m.cos(r)+lift)
+  return ring(centre,[m.sin(r),0,m.cos(r)],y,rx,ry,10)})
+ put(floor,ink)
+ const reach=s*(.75+.25*rock)-s*.28*wave
+ const flow=m.sin(radial*.5)**2,early=m.sin(2*radial)
+ const shoulder=plus(rig.neck,[1.35+1.05*s*rock-1.32*s*wave,s*(16.8+1.6*arching+.6*high),.275+1.075*s+.63*s*wave-.88*arching])
+ const ex=(near?-12.65:-5.25)-.3*s*wave-1.48*s*flow-1.1*early-3.7*arching
+ const ey=s*(5.6+2.5*flow+2.55*high+2*arching+.27*early)
+ const elbow=plus(shoulder,[ex,ey,-m.sqrt(d(side+'Shoulder',side+'Elbow')**2-ex*ex-ey*ey)])
+ const wx=(near?4.96:13.38)+s*(1.6*early-3.2*wave)-s*3.8*flow+2.4*high
+ const wy=s*((near?-1.65+2.5*(1-flow)**2:1)+1.25*high+3.65*arching-.6*early-s*1.35*flow)
+ const wrist=plus(elbow,[wx,wy,-m.sqrt(d(side+'Wrist',side+'Elbow')**2-wx*wx-wy*wy)])
+ const upper=f=>mix(shoulder,elbow,f),lower=f=>mix(elbow,wrist,f)
+ tube([[upper(-.164),2.43],[upper(-.088),5.16],[shoulder,6.55,6.6],[upper(.165),6.24,5.46],[upper(.3),4.84],[upper(.44),4.46],[upper(.57),4.4],[upper(.7),4.21],[upper(.87),3.45],[elbow,3.67],[upper(1.08),2.1]],arm)
+ tube([[lower(-.09),2.2],[elbow,3.55],[lower(.18),3.91],[lower(.38),3.62],[lower(.59),2.95],[lower(.82),2.4],[wrist,2.02]],arm)
+ const palm=plus(wrist,[1.8+.8*reach,0,-6.62])
+ tube([[wrist,2.2,1.82],[mix(wrist,palm,.56),3.38,1.83],[palm,3.32,1.46]],arm, y,10)
+ for(let idx=0;idx<4;idx++){
+   const tip=plus(palm,[(idx-1.5)*1.48,0,0])
+   const pad=plus(tip,[.23,-s*.6,-(3.94-.36*m.abs(idx-1))])
+   tube([[tip,.8],[pad,.64],[plus(pad,[-.86,-s*1.36,-1.76]),.53],[plus(pad,[-1.47,-s*2.26,-2.4]),.36]],arm,y,7)
+ }
+ rig[side]={hip,knee,ankle,shoulder,elbow,wrist,ball,planted:lift<1e-6,heel:heel/rad}
+}
+return {geometry,rig,phase,stride,distance:stride*phase}
+}
+function prior(bind,phase=0) {
+const m=Math, rad=m.PI/180, plus=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]), mul=(a,k)=>a.map(v=>v*k),len=a=>m.hypot(...a),unit=a=>mul(a,1/len(a)),cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u],mix=(a,b,t)=>plus(mul(a,1-t),mul(b,t)),along=deg=>[m.sin(rad*deg),0,m.cos(rad*deg)],d=(a,b)=>len(sub(bind[a+'Cm'],bind[b+'Cm'])),geometry=[],rig={},z=[0,0,1],y=[0,1,0],x=[1,0,0]
+function ring(center,u,v,a,b,n=14){return Array.from({length:n},(_,j)=>{const t=2*m.PI*j/n;return plus(center,plus(mul(u,a*m.cos(t)),mul(v,b*m.sin(t))))})}
+function put(rows,color){geometry.push({rows,color})}
+function tube(nodes,theme,base=y,n=12) {
+ let axes=nodes.map(([p],i)=>unit(sub(nodes[m.min(nodes.length-1,i+1)][0],nodes[m.max(i-1,0)][0])))
+ put(nodes.map(([p,r,w],i)=>{let u=unit(cross(axes[i],base)),v=unit(cross(u,axes[i]));return ring(p,u,v,r,w||r,n)}),theme)
+}
+const clamp=a=>m.max(0,m.min(1,a)),ease=(a,b,u)=>{let t=clamp((u-a)/(b-a));return t*t*(3-2*t)},radial=phase*m.PI, wave=m.sin(radial),rock=m.cos(radial),high=wave*wave
+const heel0=m.asin((19.45-2.35)/m.hypot(15.5,7.65))-m.atan2(7.65,15.5)
+const half=45.4+15.5, stride=half-(-20.1+15.5*m.cos(heel0)-7.65*m.sin(heel0))
+const pelvis=[0,-6.15*wave,50.3+3.3*high-.30*wave*high], spine=[pelvis], trunk=[ring(plus(pelvis,[-.7,0,-8]),x,y,2.2,5,18),ring(plus(pelvis,[-.5,0,-6.3]),x,y,7.9,12,18),ring(plus(pelvis,[0,0,-3.1]),x,y,10.35,15.4,18)]
+const flex={hipCentre:2.8+1.4*high,waist:3.4+2.3*high,lumbar:5.8+2.2*high+1.05*wave,ribs:8.2+2.3*high-1.2*m.sin(2*radial),neck:7.3+3.4*high-1.4*m.sin(2*radial),head:2-3.2*high}
+let q=pelvis
+const arcs=[['hipCentre','waist',19.5,25,10.7,15.5,7.25,11.2],['waist','lumbar',25,39,7.25,11.2,8.6,12],['lumbar','ribs',39,80,8.6,12,9.1,14.2],['ribs','neck',80,96,9.1,14.2,6.35,13.1],['neck','head',96,56,5.15,6.5,4.4,4.72]]
+for(let [a,b,t0,t1,ra,rb,ra1,rb1] of arcs){
+ t0+=flex[a]; t1+=flex[b]
+ const steps=4,span=d(a,b)
+ for(let j=0;j<steps;j++){
+   const f=j/steps,theta=t0+(t1-t0)*f
+   let f1=f*f*(3-2*f)
+   trunk.push(ring(q,along(theta+90),y,ra+(ra1-ra)*f1,rb+(rb1-rb)*f1,18))
+   q=plus(q,mul(along(theta+(t1-t0)/steps*.5),span/steps))
+   spine.push(q)
+ }
+ rig[b]=q
+}
+trunk.push(ring(q,along(130),y,3.7,4.7,18));put(trunk,'torso')
+rig.spine=spine;rig.pelvis=pelvis
+const head=plus(q,[2,0,4.6]);rig.face=head
+const tilt=(9+0.9*wave)*rad,face=(a,b,h)=>plus(head,[a*m.cos(tilt)-h*m.sin(tilt),b,a*m.sin(tilt)+h*m.cos(tilt)])
+put([[-9,4.8,2.9,3.2],[-8,4,4.8,4.1],[-5.6,1.65,7.5,5.9],[-3.3,1,8.8,6.7],[-1.7,0,9.7,7.0],[0,0,9.4,7.1],[2,0,9.9,7.25],[4.8,-.3,9.3,7.0],[7.3,-.7,8.1,6.6],[9.4,-1.1,5.5,5.25],[10.9,-1.35,2.15,2.4],[11.2,-1.4,.5,.5]].map(([h,a,r,w])=>ring(face(a,0,h),[m.cos(tilt),0,m.sin(tilt)],y,r,w,16)),'head')
+put([[-4.8,9.15,1.1,1.3],[-3.45,9.72,1.65,1.64],[-2.7,9.95,1.52,1.32],[.2,9.1,.72,1.03],[1.1,8.95,.46,.9]].map(([h,a,r,w])=>ring(face(a,0,h),x,y,r,w,8)),'head')
+for(let s of [1,-1]){
+ const near=s===-1,side=near?'left':'right',ink=near?'front':'back',arm=near?'arm':'away',legD=d(side+'Hip',side+'Knee'),shinD=d(side+'Knee',side+'Ankle')
+ const hip=plus(pelvis,[-s*rock,s*8.65,s*rock])
+ // A toe fixed in the world during bearing. The heel closes after contact.
+ const t=((phase+(near?0:1))%2+2)%2, travel=clamp((t-1.203)/.732)
+ const transit=ease(1.203,1.935,t),arching=m.sin(m.PI*travel)**2
+ const heel=(t<=1?heel0*ease(.304,.967,t):heel0*(1-ease(1.267,1.865,t)))+rad*(4*arching+(t>1?11*m.sin(m.PI*clamp((t-1)/.46))**2:0))
+ const lift=3.35*arching
+ const ball=[half+stride*(2*transit-t),s*(15.27+(near?0:2.9)+0.65*arching),2.35+lift]
+ const ankle=plus(ball,[-15.5*m.cos(heel)+7.65*m.sin(heel),0,15.5*m.sin(heel)+7.65*m.cos(heel)])
+ const ky=s*(13.75+2.9*(ease(.09,.985,t)-ease(1.025,1.98,t))+.25*arching)+.83*pelvis[1]
+ const dy=ky-hip[1],ey2=ky-ankle[1],dx=ankle[0]-hip[0],dz=ankle[2]-hip[2]
+ const l2=legD*legD-dy*dy, k2=shinD*shinD-ey2*ey2, dist=m.hypot(dx,dz)
+ const alongThigh=(dist*dist+l2-k2)/(2*dist),across=m.sqrt(l2-alongThigh*alongThigh)
+ const knee=[hip[0]+(alongThigh*dx-across*dz)/dist,ky,hip[2]+(alongThigh*dz+across*dx)/dist]
+ const thigh=(f,add=0)=>plus(mix(hip,knee,f),[0,0,add]),calf=f=>mix(knee,ankle,f)
+ tube([[thigh(-.185),2.1],[thigh(-.11),6.6],[hip,8.8,8.5],[thigh(.16,1.2),9.12,8.1],[thigh(.32,1.1),8.6,7.45],[thigh(.48,.8),7.4,6.86],[thigh(.65,.4),6.5,5.92],[thigh(.85),5,4.9],[thigh(.93),4.88],[knee,5.3,4.9],[thigh(1.08),3.9],[thigh(1.127),1.23]],ink)
+ tube([[calf(-.103),1],[calf(-.05),4.2],[knee,5.14],[calf(.12),4.8],[calf(.27),5.7,5.37],[calf(.41),5.79,5.25],[calf(.5),5.27],[calf(.63),4.18],[calf(.78),3.34],[calf(.92),3.25],[ankle,3.23],[calf(1.058),2]],ink)
+ const points=[[-5,7,1.3,2.6],[-4,6,3.75,3.6],[-1.7,6,5.8,4.0],[1,5.7,5.42,4.2],[4.8,4.5,3.86,4.31],[9,3.2,2.8,4.67],[13,2.6,2.6,4.8],[16,2.34,2.3,4.29],[19.8,2,1.75,3.1],[21,1.97,1.21,1.56],[21.5,2,.4,.65]]
+ const floor=points.map(([v,h,rx,ry])=>{
+  let r=heel*(1-ease(11,16,v)), u=v-15.5,k=h-2.35
+  let pivot=v<=13?heel:0, w=u*m.cos(pivot)+k*m.sin(pivot),l=k*m.cos(pivot)-u*m.sin(pivot)
+  let centre=plus(ball,[w,0,l]);centre[2]=m.max(centre[2],rx*m.cos(r)+lift)
+  return ring(centre,[m.sin(r),0,m.cos(r)],y,rx,ry,10)})
+ put(floor,ink)
+ const reach=s*(.75+.25*rock)-s*.28*wave
+ const flow=m.sin(radial*.5)**2,early=m.sin(2*radial)
+ const shoulder=plus(rig.neck,[1.35+1.05*s*rock-1.32*s*wave,s*(16.8+1.6*arching+.6*high),.275+1.075*s+.63*s*wave-.88*arching])
+ const ex=(near?-12.65:-5.25)-.3*s*wave-1.48*s*flow-1.1*early-3.7*arching
+ const ey=s*(5.6+2.5*flow+2.55*high+2*arching+.27*early)
+ const elbow=plus(shoulder,[ex,ey,-m.sqrt(d(side+'Shoulder',side+'Elbow')**2-ex*ex-ey*ey)])
+ const wx=(near?4.96:13.38)+s*(1.6*early-3.2*wave)-s*3.8*flow+2.4*high
+ const wy=s*((near?-1.65:1)+1.25*high+3.65*arching-.6*early-s*1.35*flow)
+ const wrist=plus(elbow,[wx,wy,-m.sqrt(d(side+'Wrist',side+'Elbow')**2-wx*wx-wy*wy)])
+ const upper=f=>mix(shoulder,elbow,f),lower=f=>mix(elbow,wrist,f)
+ tube([[upper(-.164),2.43],[upper(-.088),5.16],[shoulder,6.55,6.6],[upper(.165),6.24,5.46],[upper(.3),4.84],[upper(.44),4.46],[upper(.57),4.4],[upper(.7),4.21],[upper(.87),3.45],[elbow,3.67],[upper(1.08),2.1]],arm)
+ tube([[lower(-.09),2.2],[elbow,3.55],[lower(.18),3.91],[lower(.38),3.62],[lower(.59),2.95],[lower(.82),2.4],[wrist,2.02]],arm)
+ const palm=plus(wrist,[1.8+.8*reach,0,-6.62])
+ tube([[wrist,2.2,1.82],[mix(wrist,palm,.56),3.38,1.83],[palm,3.32,1.46]],arm, y,10)
+ for(let idx=0;idx<4;idx++){
+   const tip=plus(palm,[(idx-1.5)*1.48,0,0])
+   const pad=plus(tip,[.23,-s*.6,-(3.94-.36*m.abs(idx-1))])
+   tube([[tip,.8],[pad,.64],[plus(pad,[-.86,-s*1.36,-1.76]),.53],[plus(pad,[-1.47,-s*2.26,-2.4]),.36]],arm,y,7)
+ }
+ rig[side]={hip,knee,ankle,shoulder,elbow,wrist,ball,planted:lift<1e-6,heel:heel/rad}
+}
+return {geometry,rig,phase,stride,distance:stride*phase}
+}
+function paint(canvas,model,yaw,marked=true,locked=false,skirt=false){
+ const a=yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a),{rig,phase,stride,distance}=model
+ const ctx=canvas.getContext('2d',{alpha:false}),w=canvas.width,h=canvas.height
+ const scale=locked?Math.min(w/(137+Math.abs(c)*stride*2),h/121):Math.min(w/137,h/121)
+ const floor=(h+scale*113)/2-3*scale,midX=w*.5,travel=locked?distance-stride:0
+ function project([x,y,z]){return [midX-scale*(c*(x-5.75+travel)+s*y),floor-scale*z,s*x-c*y]}
+ function path(points,close=false){
+  ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let j=1;j<points.length;j++)ctx.lineTo(points[j][0],points[j][1]);if(close)ctx.closePath()
+ }
+ function stroke(col,th){ctx.strokeStyle=col;ctx.lineWidth=th;ctx.stroke()}
+ function line(p,q,col,th){path([p,q]);stroke(col,th)}
+ function dot(p,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p[0],p[1],r,0,2*Math.PI);ctx.fill()}
+ ctx.lineCap=ctx.lineJoin="round";ctx.fillStyle='#101a23';ctx.fillRect(0,0,w,h)
+ for(let j=0;j<=11;j++)line([w*.04,floor-j*10*scale],[w*.96,floor-j*10*scale],j?'#1b2b37':'#547382',j?1.3:1.8)
+ if(Math.abs(c)>.35)for(let j=-14;j<=16;j++){
+  const u=project([(stride<80?60.9:56.9)+j*.25*stride-distance,0,0])[0]
+  if(u<w*.04||u>w*.96)continue
+  line([u,floor],[u,floor+scale*(j%4===0?2.8:1.3)],j%4===0?'#90aaba':'#395561',1.8)
+ }
+ const palette={arm:['#15333b','#8fcbd3'],torso:['#163841','#90ccc9'],front:['#11353c','#99dcd1'],back:['#152938','#669abc'],away:['#172738','#6691ad'],head:['#14323d','#7ebac3']}
+ let polys=[]
+ for(const geom of model.geometry){
+   const col=palette[geom.color],rows=geom.rows.map(row=>row.map(project))
+   for(let i=1;i<rows.length;i++){
+    const row=rows[i],other=rows[i-1]
+    for(let j=0;j<row.length;j++){
+     const k=(j+1)%row.length,q=[other[j],other[k],row[k],row[j]],z=(q[0][2]+q[1][2]+q[2][2]+q[3][2])
+     polys.push({q,col,z})
+    }
+   }
+ }
+ polys.sort((a,b)=>a.z-b.z)
+ for(const {q,col} of polys){
+  path(q,true);ctx.fillStyle=col[0];ctx.fill();stroke(col[1],Math.max(1,scale*.135))
+ }
+ for(const [side,col]of [['right','#78add8'],['left','#9be8d7']]){
+  const f=rig[side],b=f.ball
+  if(f.planted) {
+   const u=project([b[0]-(f.heel<.1?20:1.5),b[1]-3.7,0]), v=project([b[0]+6,b[1]+3.7,0])
+   line(u,v,col,scale*.72)
+  }
+ }
+ if(!marked)return
+ const chain=(points,col,skip=1)=>{
+   const out=points.map(project)
+   path(out);stroke('#09131c',scale*.91);stroke(col,scale*.5)
+   out.forEach((p,i)=>{if(i%skip)return;dot(p,scale*1.08,'#0a1922');dot(p,scale*.79,col);dot(p,scale*.29,'#0b1923')})
+ }
+ for(const side of ['left','right'].sort((k,j)=>project(rig[k].knee)[2]-project(rig[j].knee)[2])){
+   const limb=rig[side],col=side==='left'?'#98f4d8':'#79b0df'
+   chain([limb.hip,limb.knee,limb.ankle],col)
+ }
+ chain(rig.spine,'#ffbd62',4)
+}
+const bind={"hipCentreCm":[0,0,86],"waistCm":[0,0,99],"lumbarCm":[0,0,110],"ribsCm":[0,0,122],"neckCm":[0,0,135],"headCm":[0.2,0,143.3],"headTailCm":[0,0,158],"leftClavicleCm":[4,-1.4,136],"leftShoulderCm":[-1,-15.75,135.6],"leftElbowCm":[-3.88,-21.915,107.7],"leftWristCm":[8.015,-26.673,88.668],"leftHandTailCm":[11.415,-26.673,78.668],"leftHipCm":[0,-8.8,86],"leftKneeCm":[1.2,-8.8,49.3],"leftAnkleCm":[-0.8,-8.8,10],"leftBootTailCm":[13,-8.8,3],"rightClavicleCm":[4,1.4,136],"rightShoulderCm":[-1,15.75,135.6],"rightElbowCm":[-3.88,21.915,107.7],"rightWristCm":[8.015,26.673,88.668],"rightHandTailCm":[11.415,26.673,78.668],"rightHipCm":[0,8.8,86],"rightKneeCm":[1.2,8.8,49.3],"rightAnkleCm":[-0.8,8.8,10],"rightBootTailCm":[13,8.8,3]}
+const $=id=>document.getElementById(id),cap=176,bank=new Map()
+const get=f=>{
+ const original=$('before').checked,key=f+(original?cap+1:0)
+ if(!bank.has(key))bank.set(key,(original?prior:prowl)(bind,f/88))
+ return bank.get(key)
+}
+let frame=0,yaw=0,prev=null,drag=null,on=true,dirty=true
+let stage=$('main'),alt=$('alt'),front=$('front')
+function fit(cv){
+ const width=Math.max(128,Math.floor(cv.clientWidth*Math.min(2,window.devicePixelRatio||1))),height=Math.max(118,Math.floor(cv.clientHeight*Math.min(2,window.devicePixelRatio||1)))
+ if(cv.width!==width||cv.height!==height){cv.width=width;cv.height=height}
+}
+const names=new Map([[0,'Left profile'],[38,'Three-quarter'],[90,'Front'],[180,'Right profile'],[-180,'Right profile'],[-45,'Rear three-quarter'],[-90,'Back']])
+function draw(){
+ dirty=false
+ const f=Math.min(cap,Math.floor(frame)),m=get(f),single=$('solo').checked
+ $('wall').classList.toggle('solo',single);$('count').textContent=String(f).padStart(3,'0')+' / 176'
+ $('phase').value=f;$('reading').textContent=names.get(yaw)||yaw+'°'
+ const dt=f%88,first=f<88
+ $('moment').textContent=f===0?'Left foot in front':f===176?'Back to left lead':dt<18?(first?'Weight onto the left foot':'Weight onto the right foot'):dt<37?(first?'Right foot lifts':'Left foot lifts'):dt<52?'Knees pass':dt<72?(first?'Right knee reaches':'Left knee reaches'):dt<83?'Lower the foot':(first?'Right foot down':'Left foot down')
+ for(const [cv,angle] of single?[[stage,yaw]]:[[stage,yaw],[front,90],[alt,38]]){
+  fit(cv);paint(cv,m,angle,$('marks').checked,cv===stage&&$('travel').checked)
+ }
+ for(const b of document.querySelectorAll('button[data-angle]'))b.setAttribute('aria-pressed',Number(b.dataset.angle)===yaw)
+}
+function roll(now){
+ if(prev!==null&&on) {
+  const next=(frame+Math.min(125,now-prev)*.06*Number($('speed').value))%cap
+  if(Math.floor(next)!==Math.floor(frame))dirty=true
+  frame=next
+ }
+ if(dirty)draw()
+ prev=now;requestAnimationFrame(roll)
+}
+function run(a){on=a;prev=null;$('play').textContent=a?'Pause':'Play';dirty=true}
+function seek(n){run(false);frame=Math.max(0,Math.min(cap,n));draw()}
+function angle(a){yaw=Math.round(a);if(yaw>180||yaw< -180)yaw=((yaw+180)%360+360)%360-180;dirty=true}
+$('prev').onclick=()=>seek(Math.floor(frame)-1);$('next').onclick=()=>seek(Math.floor(frame)+1)
+$('play').onclick=()=>run(!on);$('reset').onclick=()=>seek(0)
+$('phase').oninput=e=>seek(+e.currentTarget.value)
+for(const id of ['marks','travel','solo','before'])$(id).onchange=()=>{dirty=true}
+for(const b of document.querySelectorAll('button[data-angle]'))b.onclick=()=>angle(+b.dataset.angle)
+for(const b of document.querySelectorAll('button[data-f]'))b.onclick=()=>seek(+b.dataset.f)
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag=[yaw,e.clientX]}
+stage.onpointermove=e=>{if(drag)angle(drag[0]+(e.clientX-drag[1])*275/stage.clientWidth)}
+stage.onpointercancel=stage.onlostpointercapture=stage.onpointerup=()=>{drag=null}
+window.addEventListener('resize',()=>{dirty=true})
+window.addEventListener('keydown',e=>{
+ if(/INPUT|BUTTON|SELECT/.test(e.target.tagName)&&e.code==='Space'||e.target.tagName==='SELECT')return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(Math.floor(frame)+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?6:1))}
+ if(e.code==='Space'){e.preventDefault();run(!on)}
+})
+document.addEventListener('visibilitychange',()=>{prev=null})
+run(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);draw();requestAnimationFrame(roll)</script></html>
