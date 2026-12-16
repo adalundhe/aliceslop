@@ -1,5 +1,9 @@
 # Nell’s playable movement study
 
+## Reading the shoulders and retreat in the upper movement
+
+The [fitted upper-body study](OrraMetal/Combat/Research/Upper.md#from-a-raised-arm-to-a-covered-head) tracks a shortened reach, one leading arm, a real withdrawal and a separately timed exit. It includes observations from the full original Syndicate and Shadows players. The [front take](Previews/Reviews/Combat/Nell-Shoulder-08/Front81.mp4), [wireframe](Previews/Reviews/Combat/Nell-Shoulder-08/review.html) and [three fitted angles](Previews/Reviews/Combat/Nell-Shoulder-08/Compare81.png) are local review files. At the first hold the old surface missed the whole projected head. In the candidate, the head moves back 17.2 cm and down 19.3 cm. The wrist assembly covers 98.8% of the sampled outline from above. The 840 commands match. This is a dry, unopposed game input sequence from private build 5833d3d2. The separate experiments with confirmed arrivals check the step, compression and recovery.
+
 ## Court contact and recovery · 15 December 2026
 
 [Four matched responses](OrraMetal/Combat/Research/Handoff.md) include a later timed return with full health and 12.74 cm/s of motion. The [movement observations](OrraMetal/Combat/Research/VisualReview.md) track the wrist, upper arm and independent weight changes. The shared physical arm lookup now routes left and right pressure to the correct muscle paths. The early follow-up remains experimental. A 137° forearm reversal during recovery and an altered parry-only control rule out enabling it yet.
