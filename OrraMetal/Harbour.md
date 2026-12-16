@@ -127,3 +127,31 @@ At each of three independently streamed reaches, the open channel, under-landing
 At the same site, a private test passed the timber grain into hit shading. The five lossless frames from 29 through 33 remained identical with secondary rays disabled. At frame 32 with rays enabled, standard deviation on the right patch remained about 1.05 luma units and the left stayed above 23.9. The receiver itself changed, but local contrast barely moved. That treatment stays out of the main branch. Lifting the timber value globally would also change the bright side. The next paired comparison needs to separate illumination at the reflected surface, slope variation and light reaching the eye.
 
 The separately staged shoulder surface covers the three lanes on either side of the 122 cm channel, plus the four crossing corners. The CPU trials exercised 951,660 triangles, including 314,669 with positive coverage, and unloads at the outside corners. The Metal trial checked 2,333,568 vertices, with 186,476 history resets. The upper and lower bounds, stale page and missing prior checks agreed. No gameplay conclusion follows from this trial. The public render path still has the narrow ribbon until a funded rise and recession are checked in the actual game.
+
+## 16 December · public gate and rain integration
+
+At `d086726` the public branch and the joint build agreed on the 116 accepted files and both source checks. The candidate includes the paired illumination edits in the runtime and build rules. The following review uses the native executable `c40f68fb3a1510142786446821c5cd8b2befd4013a82676366a670ca123581bc` before the next player update.
+
+### What the player sees
+
+[The quay walk](../Previews/Reviews/Environment/Quay77C.mp4) is a local review file. The camera approaches site 9 at yaw 0.84 with the weather clock set to 104 seconds. The scripted take runs for 84 consecutive pictures at 3840 × 2160 and 60 Hz, with software rays. The movie hash is `be8dc66956b1154135657caea633720d5fd1ea05c5bd7669051af5ede0344db3`. The proof, script log, live log and weather output are in `Saved/OrraMetal/Environment` under Quay77C, Live-Towpath77C and Weather77C. Previews and logs stay outside Git.
+
+I followed the scene at normal speed with 21 reduced views, then checked all 84 frames in order at reduced scale and on the lower left, x 0 to 1109 and y 1060 to 1455. Faint amber fragments sit below the hull. The flash around frames 31–37 picks out many parallel marks to the left. The right side remains almost flat, the amber breaks return, then the reeds enter from the right. The boots merge into the dark ground. The interval ends without a dry return. No distinct splash against the timber reads at this distance. The structural fix has yet to resolve the moving highlight pattern.
+
+| Native run | Median | 95th percentile | Intervals over 33⅓ ms |
+| --- | ---: | ---: | ---: |
+| Scripted GPU export | 38.080 ms | 49.774 ms | 84 of 84 |
+| Live GPU commands | 51.520 ms | 62.861 ms | 142 of 142 |
+| Live presentations | 41.667 ms | 50.000 ms | 120 of 138 |
+
+The separate live Towpath window became exposed after submission one. It presented 139 of 142 submissions. The script and Towpath use different inputs. Neither meets the continuous 30 fps target. The live surface ledger reports 541 captures, 871 without adhesion, one local capacity return and zero storage refusals. In the independent weather check the dry and wet readings were 0 and 0.979, with hem saturation 0.382. These values cannot establish that the water looks convincing.
+
+### Following the level to a connected section
+
+The isolated service fixture connected the real grate at outlet 7705921 to its ordinary open standpipe in parcel (2, 0). At 72 L/s for 25 seconds, all 1,800 L entered the pit. The high relief stayed closed. I followed all 5,040 simulation ticks with 2,521 bank samples to 42 seconds. At local (3660, 3488) cm the channel first rose at 8.6 seconds, reached 4.487 cm at 27.017 seconds and receded to 3.158 cm. Local (2300, 2500) stayed at 1 mm. The greatest reported stage on the walking ledge reached 4.134 cm above the slab at 38.183 seconds. It remained at 4.038 cm at the end. No claim of complete drainage follows.
+
+Area alone is misleading. The initial 1 mm of water could spread into the unraised corners even without supply. The three-second control reported 13.96 m² of coverage and a peak ledge level of just 0.0162 mm. The 42-second charged run ended at 62.59 m². Those areas include very shallow water. This is a controlled upstream input independent of weather. No stage, gate angle or discharge animation was prescribed.
+
+### Street reference coverage
+
+I played all three locally available twelve-second sections of [the supplied city sequence](https://www.youtube.com/watch?v=FjAzNpMYTxw) in order at normal speed with 45 reduced observations each. The available sections start near 4:06, 5:07 and 10:56. In the first, small pale fragments and larger orange pieces remain distinct against the shaded edge as the camera dips and rises. In the second, individual board ends interrupt the lane and a long moving shadow crosses the join. In the last, a low warm lamp falls across the seams of the floor. The shadowed surface outside the doorway remains readable in cooler light after the figure crosses. HUD elements obscure the corners and the nearer figure frequently covers the centre. The missing intervals between extracts are unobserved. The hull film player remained unavailable during this pass. These observations inform surface separation and occlusion only.
