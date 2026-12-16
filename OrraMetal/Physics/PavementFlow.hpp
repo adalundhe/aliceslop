@@ -15,6 +15,7 @@ struct Site {
 	float depthM{}, headM{}, covered{}, sky{ 1 };
 	V2 aperture{}; // liquid cross-section per metre used by the last solve
 	V2 pending{};
+	float radialJm2{};
 	V2 flow{}; // east and north positive, m²/s across the entire face
 };
 inline float slopeCurvature( float highMinusCentre, float spanM ) {
@@ -129,6 +130,17 @@ inline float transfer( const Gate::Store& rim, Gate gate, const Site& a, const S
 	};
 	impulse += .5f * ( admitted( a ) + admitted( b ) );
 	float attempt = in + impulse + r.seconds * force;
+	// Opposing outward impulses meet at the same wetted edge. Only
+	// the kinetic budget which the two sites assigned to this edge
+	// can become motion. Existing cross-flow may instead take energy
+	// out of the pulse. Closed or unserved sectors return no impulse.
+	const float outward = .25f * ( a.radialJm2 - b.radialJm2 );
+	if ( outward != 0 ) {
+		const float j = 2.f * std::abs( outward ) * float( section.meanM ) / rho;
+		const auto scale = std::sqrt( attempt * attempt + j ) + std::abs( attempt );
+		if ( scale > 0 )
+			attempt += std::copysign( j / scale, outward );
+	}
 	// Bound the opposing force at moving contact lines. The wetted
 	// difference vanishes on already flooded faces. Exposed asperity
 	// height controls the additional projected length of a pinned line.
@@ -304,6 +316,7 @@ struct Block {
 				a.flow = v;
 				a.aperture = passage[k];
 				a.pending = {};
+				a.radialJm2 = 0.f;
 				place( k, h );
 			}
 	}

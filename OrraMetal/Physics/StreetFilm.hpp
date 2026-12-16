@@ -4,6 +4,7 @@
 #include "WaterStress.hpp"
 #include "StreetFilm.h"
 #include "PavementTile.hpp"
+#include "PavementTransport.hpp"
 #include "StreetReservoir.hpp"
 #include "StreetDrain.hpp"
 #include "StreetBed.h"
@@ -157,11 +158,11 @@ class StreetFilm {
 		float bedM{}, holdM{}, infiltrationMps{}, roughness2{};
 		float perimeterM{}, openingM2{};
 		float poreMm{};
-		// Four binary sky samples are exact quarter steps. Keep the
-		// original cell stride while retaining the solved pore reserve.
-		uint8_t flags{}, skySamples{}, aperture{};
+		// Integer opening counts on the same horizontal quadrature that
+		// receives the rain. The default flat survey retains its four samples.
+		uint8_t flags{}, skySamples{}, skySites{ 4 };
 		uint16_t intake{};
-		float open() const { return .25f * skySamples; }
+		float open() const { return float( skySamples ) / skySites; }
 		bool valid() const { return ( flags & Valid ) != 0; }
 		float mobile() const { return float( std::max( 0., totalM - holdM ) ); }
 	};
@@ -190,12 +191,17 @@ class StreetFilm {
 		std::vector<drainage::Volume> intercepted{ {} };
 		using ApertureDraw = std::array<double, street_film::maximumSide() * street_film::maximumSide()>;
 		std::vector<ApertureDraw> bypass;
+		std::vector<uint64_t> skyAtlas;
+		int pavingOrder{};
 		// A conservative cache, derived from the columns and their face flux.
 		// Never a source of events. An occupied band may still be asleep.
 		Mask flow{};
 		uint64_t sceneHash{}, cellHash{}, revision{};
 		Balance ledger{};
 		Rate rate{}, pending{};
+		pavement::Catchment now{}, skyfall{};
+		pavement::Transport left;
+		uint64_t interval{};
 		V3 originCm{};
 		unsigned elapsed{};
 		drainage::Destination scheduled{};
@@ -306,30 +312,50 @@ class StreetFilm {
 		c.poreMm = float( 1000. * t.pore );
 		c.roughness2 = float( t.roughN2 );
 	}
-	// Freeze the signed water transfers before moving any suspended
-	// material. A sparse second pass keeps a release local until the
-	// next real exchange. Face order cannot advance it twice.
-	static void carrySolids( State& s, double dt ) {
+	// Freeze all donor inventories before moving either carrier. A face
+	// only reaches its immediate neighbour. Sources three rows apart
+	// therefore have disjoint write sets, including across page cuts.
+	// Keep the same three sweeps even with a single worker.
+	template <class Batch> static void convey( State& s, double dt, const Batch& run ) {
 		if ( s.tiles.empty() )
 			return;
-		for ( int i = 0; i < count; ++i ) {
-			auto& t = s.tiles[i];
-			if ( t.sediment.stocks.empty() )
-				continue;
-			auto neighbour = [&]( int step ) -> pavement::Tile* {
-				const int a = step > 0 ? i : i + step;
-				return passage( s, a, std::abs( step ) ) ? &s.tiles[i + step] : nullptr;
-			};
-			auto* w = neighbour( -1 );
-			auto* e = neighbour( 1 );
-			auto* low = neighbour( -side );
-			auto* high = neighbour( side );
-			t.sediment.scatter( t.surface, w ? &w->surface : nullptr, low ? &low->surface : nullptr,
-								w ? &w->sediment : nullptr, e ? &e->sediment : nullptr,
-								low ? &low->sediment : nullptr, high ? &high->sediment : nullptr, dt );
+		run( side, [&]( size_t row ) {
+			for ( int x = 0; x < side; x++ )
+				s.tiles[index( x, int( row ) )].gas.prepare();
+		} );
+		for ( int phase = 0; phase < 3; ++phase ) {
+			run( ( side + 2 - phase ) / 3, [&]( size_t row ) {
+				const auto y = phase + 3 * int( row );
+				for ( int x = 0; x < side; x++ ) {
+					const int i = index( x, y );
+					auto& t = s.tiles[i];
+					const bool air = !t.gas.prior.empty(), grit = !t.sediment.stocks.empty();
+					if ( !( air || grit ) )
+						continue;
+					auto adjacent = [&]( int step ) -> pavement::Tile* {
+						const int a = step > 0 ? i : i + step;
+						return passage( s, a, std::abs( step ) ) ? &s.tiles[i + step] : nullptr;
+					};
+					auto* w = adjacent( -1 );
+					auto* e = adjacent( 1 );
+					auto* low = adjacent( -side );
+					auto* high = adjacent( side );
+					auto* west = w ? &w->surface : nullptr;
+					auto* south = low ? &low->surface : nullptr;
+					if ( grit )
+						t.sediment.scatter( t.surface, west, south, w ? &w->sediment : nullptr,
+											e ? &e->sediment : nullptr, low ? &low->sediment : nullptr,
+											high ? &high->sediment : nullptr, dt );
+					if ( air )
+						t.gas.scatter( t.surface, west, south, w ? &w->gas : nullptr, e ? &e->gas : nullptr,
+									   low ? &low->gas : nullptr, high ? &high->gas : nullptr, dt );
+				}
+			} );
 		}
-		for ( auto& a : s.tiles )
-			a.sediment.gather();
+		run( side, [&]( size_t row ) {
+			for ( int x = 0; x < side; x++ )
+				s.tiles[index( x, int( row ) )].sediment.gather();
+		} );
 	}
 	static int localSite( const State& s, int i, V3 local ) {
 		auto n = s.tiles[i].surface.n;
@@ -413,8 +439,7 @@ class StreetFilm {
 				}
 				for ( int v = 0; v < n; v++ )
 					for ( int u = 0; u < n; u++ ) {
-						int bit = 2 * ( u >= n / 2 ) + ( v >= n / 2 );
-						tile.surface.film[u + n * v].sky = float( ( cell.aperture >> bit ) & 1u );
+						tile.surface.film[u + n * v].sky = float( ( s.skyAtlas[i] >> ( u + n * v ) ) & 1u );
 					}
 				const bool newSite = owners[i] < 0;
 				const auto a = tile.settle( s.output.data() + first, s.reference, surfaceMedium( s, i ),
@@ -677,7 +702,8 @@ class StreetFilm {
 				s.proposed[i] = q;
 			} );
 		} );
-		carrySolids( s, dt );
+		convey( s, dt, run );
+		const auto rain = s.skyfall.read( s.interval, 0., street_film::density * simd_length( wind ) );
 		std::array<Band, groups> results{};
 		// Read only joined face fluxes and the current cell. Workers
 		// produce disjoint results, including ledgers and wake masks.
@@ -691,6 +717,7 @@ class StreetFilm {
 					return;
 				const V2 q = s.proposed[i], other = incoming( s, i );
 				const double movement = ( double( other.x ) + other.y - double( q.x ) - q.y ) * scale;
+				const double oldEvaporated = b.evaporated;
 				const double received =
 					std::max( 0., rainM * c.open() - s.intercepted[c.intake].signedM3 / area );
 				if ( !c.totalM && !received && !movement && simd_all( c.discharge == V2{} ) &&
@@ -746,7 +773,8 @@ class StreetFilm {
 									   normal, h, received, c.open(), std::numeric_limits<double>::infinity(),
 									   passage( s, i - 1, 1 ) ? flowAt( s, i - 1 ) : nullptr,
 									   passage( s, i - side, side ) ? flowAt( s, i - side ) : nullptr, -1, {},
-									   true, c.intake ? s.bypass[c.intake].data() : nullptr );
+									   true, c.intake ? s.bypass[c.intake].data() : nullptr, rain,
+									   std::max( 0., ( b.evaporated - oldEvaporated ) / dt ) );
 					reflect( c, v, h );
 					if ( v.passed > 0. ) {
 						if ( s.bank )
@@ -817,6 +845,7 @@ class StreetFilm {
 			wakeWater( s );
 		s.forcingChanged = false;
 		s.pending = {};
+		s.skyfall = {};
 		s.bank.pending = {};
 		for ( auto& b : s.bypass )
 			b.fill( 0. );
@@ -904,12 +933,29 @@ class StreetFilm {
 						const float n = d.roughnessN + d.sedimentN * bed.porosity;
 						c.roughness2 = n * n;
 						const V2 local = world - s.originCm.xy;
-						for ( float u : { -.25f, .25f } )
-							for ( float v : { -.25f, .25f } )
-								if ( !shelter.blocked( V3{ local.x + u * pitch, local.y + v * pitch, 0 } ) ) {
-									++c.skySamples;
-									c.aperture |= uint8_t( 1u << ( 2 * ( u > 0 ) + ( v > 0 ) ) );
+						if constexpr ( requires { profile.subdivisions; } ) {
+							static_assert( street_film::maximumSide() * street_film::maximumSide() <= 64 );
+							const auto n = profile.subdivisions;
+							const float step = pitch / n;
+							c.skySites = uint8_t( n * n );
+							uint64_t mask = 0;
+							for ( int v = 0; v < n; ++v )
+								for ( int u = 0; u < n; ++u ) {
+									const V2 p = local + V2{ u + .5f, v + .5f } * step - .5f * pitch;
+									// Shelter is surveyed in simulation coordinates at the grade
+									// datum. The signed inset into the bed cannot become a roof.
+									if ( !shelter.blocked( V3{ p.x, p.y, 0 } ) )
+										mask |= 1ull << ( v * n + u );
 								}
+							c.skySamples = uint8_t( std::popcount( mask ) );
+							s.skyAtlas[k] = mask;
+							s.sceneHash = fold( s.sceneHash, mask );
+						} else {
+							for ( float u : { -.25f, .25f } )
+								for ( float v : { -.25f, .25f } )
+									if ( !shelter.blocked( V3{ local.x + u * pitch, local.y + v * pitch, 0 } ) )
+										++c.skySamples;
+						}
 						if ( c.open() > 0 )
 							mark( s.sky, k );
 						s.ledger.exposedM2 += area * c.open();
@@ -1063,10 +1109,27 @@ public:
 		s.output.resize( count + 1 );
 		s.output[count] = V4{ data().baseRetentionMm, 0, 0, 0 };
 		s.attached = true;
+		if constexpr ( requires { profile.subdivisions; } ) {
+			if ( profile.subdivisions < 2 || profile.subdivisions > street_film::maximumSide() ||
+				 profile.subdivisions % 2 )
+				throw std::invalid_argument( "Invalid paving subdivisions" );
+			s.skyAtlas.resize( count );
+		}
 		build( s, city, shelter, profile );
 		if constexpr ( requires { profile.subdivisions; } )
 			s.sceneHash = fold( s.sceneHash, profile.subdivisions );
 		auto& previous = state();
+		if ( previous.attached ) {
+			// Relocating a wet district preserves every subarea. A resolution
+			// change would otherwise reseed both solid history and gas.
+			if constexpr ( requires { profile.subdivisions; } ) {
+				if ( previous.pavingOrder != profile.subdivisions )
+					throw std::logic_error( "Rebuild required to change street quadrature" );
+				s.pavingOrder = profile.subdivisions;
+			} else if ( previous.pavingOrder )
+				throw std::logic_error( "Cannot drop exposed street contacts" );
+		} else if constexpr ( requires { profile.subdivisions; } )
+			s.pavingOrder = profile.subdivisions;
 		s.ducts.publish( previous.ducts );
 		s.ducts.forEachCell( [&]( int i ) {
 			auto& index = s.cell[i].intake;
@@ -1098,6 +1161,9 @@ public:
 		s.ledger.exposedM2 = exposed;
 		s.revision = previous.revision + 1;
 		s.rate = previous.rate;
+		s.now = previous.now;
+		s.interval = previous.interval;
+		s.left = previous.left;
 		// A mounted film still belongs to the chamber network after
 		// a complete interval, even on a temporarily uncharted page.
 		if ( previous.scheduled == drainage::Destination::Mounted )
@@ -1117,6 +1183,9 @@ public:
 					if ( !inside( x - shiftX, y - shiftY ) || !s.cell[index( x - shiftX, y - shiftY )].valid() )
 						s.bank.ledger.departed += previous.bank.pools[i].held;
 				}
+				if ( !previous.tiles.empty() && previous.tiles[i].live() &&
+					 ( !inside( x - shiftX, y - shiftY ) || !s.cell[index( x - shiftX, y - shiftY )].valid() ) )
+					s.left.count( previous.tiles[i], true );
 				if ( previous.attached && previous.cell[i].totalM > 0 &&
 					 ( !inside( x - shiftX, y - shiftY ) || !s.cell[index( x - shiftX, y - shiftY )].valid() ) )
 					s.ledger.departedM3 += previous.cell[i].totalM * area;
@@ -1180,9 +1249,19 @@ public:
 	}
 
 	void setWeather( const weather::Exposure& exterior, V3 gravity, std::optional<double> measuredK = {},
-					 std::optional<surface_flux::Rain> measuredRain = {} ) {
+					 std::optional<surface_flux::Rain> measuredRain = {},
+					 const field::Column* airColumn = nullptr ) {
 		auto& s = state();
 		Rate rate = street_film::weatherRate( exterior, gravity, data(), measuredRain );
+		if ( !s.tiles.empty() ) {
+			s.now = {};
+			if ( airColumn )
+				s.now.accept( *airColumn, rate.rainMps / SimulationHz );
+			else {
+				s.now.density = airDensityKgM3( exterior.airC, exterior.relativeHumidity );
+				s.now.incident = rate.rainMps / SimulationHz;
+			}
+		}
 		if ( s.bank ) {
 			auto& b = s.bank;
 			// The measured bank owns evaporation. No second Penman depletion.
@@ -1835,8 +1914,11 @@ private:
 				auto& t = s.tiles[i];
 				auto l = t.surface.pitchM();
 				auto v = t.surface.film[region].depthM * double( l ) * l;
-				if ( v > 0 )
-					t.sediment.drain( region, std::clamp( moved / v, 0., 1. ) );
+				if ( v > 0 ) {
+					const double fraction = std::clamp( moved / v, 0., 1. );
+					t.sediment.drain( region, fraction );
+					t.gas.remove( region, fraction );
+				}
 			}
 			q.signedM3 = std::min( limited, moved );
 			s.ledger.changeM3 += q.signedM3 - moved;
@@ -1929,6 +2011,10 @@ public:
 		if ( s.rate.rainMps > 0. && s.intercepted.size() > 1 )
 			intercept( s, drains );
 		s.pending += s.rate;
+		if ( !s.tiles.empty() ) {
+			s.skyfall.add( s.now );
+			++s.interval;
+		}
 		if ( s.bank ) {
 			s.bank.pending += s.bank.rain;
 			s.bank.atmosphere.append();
@@ -1941,6 +2027,13 @@ public:
 		step( run, out );
 	}
 	void step() { step( Serial{} ); }
+	pavement::Transport transport() const {
+		const auto& s = state();
+		auto accounts = s.left;
+		for ( const auto& t : s.tiles )
+			accounts.count( t, false );
+		return accounts;
+	}
 	Balance balance() const {
 		auto receipt = state().ledger;
 		for ( const auto& c : state().cell ) {

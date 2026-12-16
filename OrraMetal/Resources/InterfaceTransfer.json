@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "InterfaceTransfer",
+  "fields": {
+    "aerationFraction": "float",
+    "outgoingFraction": "float",
+    "volumeLimit": "float",
+    "radiusRatio": "float",
+    "capMobilitySeconds": "float"
+  },
+  "resources": [
+    {
+      "id": "FreeSurface",
+      "uuid": "eec7c6fc-510c-45d6-9750-8b7809406cc6",
+      "note": "Provisional upper work fractions and equivalent capture scale for dynamic rain-film coupling. The outgoing budget follows the order of magnitude of low-amplitude rings on water at rest. No universal entrainment or bubble lifetime is inferred. Material, thickness, impact speed, humidity, wind stress, gravity and evaporation govern the accepted transfer.",
+      "values": {
+        "aerationFraction": 0.003,
+        "outgoingFraction": 0.01,
+        "volumeLimit": 0.055,
+        "radiusRatio": 0.07,
+        "capMobilitySeconds": 0.05
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,216 @@
+#include "City.hpp"
+#include "Physics/StreetFilm.hpp"
+#include <cstdio>
+#include <stdexcept>
+
+namespace {
+using namespace orra;
+using namespace orra::physics;
+void check( bool ok, const char* message ) {
+	if ( !ok )
+		throw std::runtime_error( message );
+}
+void near( double a, double b, double abs, const char* m ) {
+	if ( !( std::abs( a - b ) <= abs ) ) {
+		std::fprintf( stderr, "%s got %.12g vs %.12g\n", m, a, b );
+		throw std::logic_error( m );
+	}
+}
+namespace dr = drainage;
+namespace l = liquids;
+struct BasinFixture {
+	using Matter = City::Matter;
+	using Source = City::Source;
+	City::Parcel parcel{};
+	City::Boundary slab{};
+	std::array<City::Outlet, 2> drains{};
+	V3 centre{};
+	bool closed{};
+	explicit BasinFixture( int sign ) : centre{ sign * 1400.f, sign * 400.f, 0 } {
+		slab.centre = centre - V3{ 0, 0, 10 };
+		slab.half = V3{ 300, 300, 10 };
+		slab.streetReceiver = true;
+		slab.matter = Matter::Stone;
+		for ( unsigned i = 0; i < 2; ++i ) {
+			auto& slot = drains[i];
+			slot.centre = centre + V3{ i ? 162.f : -162.f, sign * 11.f + 11.f, .72f };
+			slot.source = Source::Drain;
+			slot.id = 100 + i;
+			slot.radiusCm = 2;
+			slot.inlet = { &resources::StreetGrate::TwinBank, { 0, -11 }, { 1, 0 } };
+		}
+	}
+	std::span<const City::Parcel> parcels() const { return { &parcel, 1 }; }
+	std::span<const City::Outlet> outlets( const City::Parcel& ) const {
+		return { drains.data(), closed ? 0u : 2u };
+	}
+	template <class F> void forEachBoundary( StaticTile cell, const F& f ) const {
+		if ( simd_all( simd_abs( cell.lowCm() + 50.f - centre.xy ) < 370.f ) )
+			f( parcel, 0u, slab );
+	}
+};
+struct Cover {
+	V3 origin{}, centre{};
+	bool wall{};
+	float exit{};
+	bool blocked( V3 p ) const {
+		auto a = p + origin - centre;
+		return wall || ( exit > 0 && a.x >= 0 && a.x < exit );
+	}
+};
+struct Gullies {
+	double ledger[2]{};
+	l::Charge received{};
+	bool closed = false;
+	dr::Stage stage( uint32_t id ) const {
+		check( id == 100 || id == 101, "Wrong gully" );
+		return { -1., closed ? 0. : 1., 0., {} };
+	}
+	void receive( uint32_t id, double m3, const l::Charge& q ) {
+		check( id >= 100 && id < 102 && m3 > 0 && q.massKg > 0 && !closed, "Spurious drain flow" );
+		ledger[id - 100] += m3;
+		received += q;
+	}
+};
+struct Cycle {
+	bool reverse = false;
+	template <class F> void operator()( size_t n, F f ) const {
+		for ( size_t j = 0; j < n; ++j )
+			f( reverse ? n - 1 - j : j );
+	}
+};
+StreetFilm fresh() {
+	return StreetFilm( &resources::StreetFlow::Setts, l::Placement{ resources::LiquidFill::Temperate } );
+}
+void mass( const StreetFilm& film, const Gullies& drain ) {
+	auto b = film.balance();
+	auto inv = film.inventory();
+	auto e = inv.residual();
+	near( b.errorM3(), 0, 2.e-11, "Missing surface volume" );
+	near( drain.ledger[0] + drain.ledger[1], b.drainedM3, 1.e-9, "Drain and surface disagree" );
+	near( inv.drained.massKg, drain.received.massKg, 1.e-8, "Liquid charge crossed twice" );
+	near( e.massKg, 0, 1.e-8, "Unaccounted mass" );
+	near( e.saltKg, 0, 1.e-9, "Unaccounted dissolved mass" );
+	near( e.enthalpyJ, 0, 1.e-3, "Unaccounted heat" );
+	auto m = film.transport();
+	near( m.errKg(), 0, 1.e-9, "Missing sediment mass" );
+	near( m.errM3(), 0, 1.e-12, "Missing air volume" );
+	near( m.errJ(), 0, 1.e-8, "Unbalanced impact energy" );
+}
+void weatherStep( StreetFilm& film, Gullies& g, double rate, bool reverse = false, float wind = 1 ) {
+	weather::Exposure e;
+	e.airC = 18;
+	e.rain = rate > 0 ? 1 : 0;
+	e.relativeHumidity = .74f;
+	e.windMps = { wind, 0, 0 };
+	field::Column c;
+	c.condition( { e.windMps, { 0, 0, -9.80665f }, e.rain, 0, 0, e.airC, e.relativeHumidity, .5f } );
+	film.setWeather( e, { 0, 0, -9.80665f }, 291.15, surface_flux::Rain{ rate }, &c );
+	for ( int i = 0; i < StreetFilm::intervals; i++ )
+		film.step( Cycle{ reverse }, g );
+}
+void observed( int sign ) {
+	BasinFixture street( sign );
+	street.closed = true;
+	Cover cover{ {}, street.centre, false, 6.25f };
+	auto film = fresh();
+	Gullies empty;
+	film.setPavedDomain( street, cover, {}, 0, Cycle{}, 8 );
+	auto footprint = film.balance().exposedM2;
+	near( footprint, 36. - 6. * .0625, 1.e-10, "Narrow roof disappeared at contact" );
+	V3 a = street.centre + V3{ 3.f, 18.f, 0 };
+	auto b = a + V3{ 6.25, 0, 0 };
+	check( film.sample( a ).valid && film.sample( b ).valid && film.sample( a ).skyFraction == 0 &&
+			   film.sample( b ).skyFraction == 1,
+		   "Mask is coarser than the moving surface" );
+	auto twin = film;
+	Gullies test;
+	for ( int j = 0; j < 20; j++ ) {
+		weatherStep( film, empty, 50 );
+		weatherStep( twin, test, 50, true );
+		check( film.digest() == twin.digest(), "Signed row order changed response" );
+	}
+	const double supplied = film.balance().incidentM3;
+	near( supplied, footprint * 20 * StreetFilm::intervals * 50.e-3 / ( SimulationHz * 3600. ), 2.e-10,
+		  "Measured wet area" );
+	check( !film.balance().drainedM3 && film.transport().rainEnergy > 0, "Influx gate or surface work wrong" );
+	mass( film, empty );
+	mass( twin, test );
+	const auto v = film.balance();
+	const auto original = film.transport();
+	cover.origin = { sign * 200.f, -100.f, 0 };
+	film.setPavedDomain( street, cover, cover.origin, 0, Cycle{}, 8 );
+	mass( film, empty );
+	near( film.balance().storedM3, v.storedM3, 2.e-11, "Origin change added water" );
+	near( film.transport().detached, original.detached, 1.e-10, "Origin change reinitialised solids" );
+	near( film.transport().gasLeft, original.gasLeft, 1.e-12, "Origin change removed gas" );
+	const auto z = film.sample( a - cover.origin );
+	check( z.valid && z.skyFraction == 0, "Roof changed on rebase" );
+	cover.origin = { sign * 10000.f, 0, 0 };
+	film.setPavedDomain( street, cover, cover.origin, 0, Cycle{}, 8 );
+	const auto left = film.transport();
+	mass( film, empty );
+	near( film.balance().storedM3, 0, 1.e-11, "Nonresident water retained" );
+	near( left.departedKg, original.suspended + original.settled, 1.e-9, "Unloaded grit lost its identity" );
+	near( left.gasDepartedM3, original.gasLeft, 1.e-11, "Unloaded gas not acknowledged" );
+}
+struct Stats {
+	double rain{}, depth{}, gas{}, toDrain{}, solid{}, storage{};
+};
+Stats storm( int sign, double rate, int order, bool blocked ) {
+	BasinFixture street( sign );
+	Cover cover{ {}, street.centre, blocked, 0 };
+	auto film = fresh();
+	film.setPavedDomain( street, cover, {}, 0, Cycle{}, order );
+	Gullies g;
+	check( film.intakes().size() == 2, "Gullies missing" );
+	double residual = 0;
+	constexpr int seconds = 6;
+	for ( int j = 0; j < seconds * ( SimulationHz / StreetFilm::intervals ); ++j ) {
+		weatherStep( film, g, rate, false, j % 2 ? -1.f : 1.f );
+		if ( ( j + 1 ) % 15 == 0 )
+			mass( film, g );
+	}
+	auto full = film.balance();
+	auto work = film.transport();
+	double gone = g.ledger[0] + g.ledger[1];
+	near( full.incidentM3, ( blocked ? 0. : 36. ) * seconds * rate * 1.e-3 / 3600., 2.e-9, "Storm volume" );
+	if ( blocked || !rate ) {
+		check( !gone && !full.storedM3 && !work.rainEnergy && !work.gasLeft && !work.detached,
+			   "Dry control acquired stock" );
+	} else
+		check( g.ledger[0] > 0 && g.ledger[1] > 0 && full.storedM3 > 0 && work.rainEnergy > 0,
+			   "Drainage or storage missing" );
+	for ( int j = 0; j < 45; j++ )
+		weatherStep( film, g, 0, false, 0 );
+	auto end = film.balance();
+	auto later = film.transport();
+	mass( film, g );
+	residual = std::abs( later.errKg() );
+	near( end.incidentM3, full.incidentM3, 1.e-13, "Rain persisted" );
+	near( work.rainEnergy, later.rainEnergy, 1.e-10, "Extra impact after shutoff" );
+	check( end.storedM3 <= full.storedM3 + 2.e-8 && later.gasLeft <= work.gasLeft + 1.e-15,
+		   "Water or foam created during recession" );
+	printf( "Sign %d, n%d %g mm/h, shadow %d, supply %.7g L, held+mobile %.7g -> %.7g L, gullies %.7g/%.7g mL, "
+			"air %.6g -> %.6g mL, soil %.6g mg, residual %.6g kg\n",
+			sign, order, rate, blocked, 1000. * full.incidentM3, 1000. * full.storedM3, 1000. * end.storedM3,
+			g.ledger[0] * 1.e6, g.ledger[1] * 1.e6, work.gasLeft * 1.e6, later.gasLeft * 1.e6,
+			later.detached * 1.e6, residual );
+	fflush( stdout );
+	return { full.incidentM3, full.mobileM3, work.gasLeft, gone, later.detached, full.storedM3 };
+}
+} // namespace
+int main() {
+	for ( int sign : { -1, 1 } ) {
+		observed( sign );
+		for ( int n : { 4, 8 } ) {
+			auto a = storm( sign, 30, n, false ), b = storm( sign, 50, n, false ),
+				 c = storm( sign, 80, n, false );
+			check( a.storage < b.storage && b.storage < c.storage && a.toDrain < b.toDrain &&
+					   b.toDrain < c.toDrain,
+				   "No response to increased rain" );
+		}
+	}
+	storm( 1, 0, 8, false );
+	storm( -1, 80, 8, true );
+}

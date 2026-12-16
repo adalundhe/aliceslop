@@ -1,6 +1,7 @@
 #pragma once
 #include "PavementBed.hpp"
 #include "StreetFilm.h"
+#include "SurfaceWake.hpp"
 
 namespace orra::physics::pavement {
 // A tile carries a single salt and enthalpy account. Independent
@@ -37,6 +38,8 @@ struct Tile {
 	Block surface;
 	Bed bed;
 	Sediment sediment;
+	Aeration gas;
+	uint64_t rainSeed{};
 	Border rim;
 	unsigned first{}, edgeStart{};
 	V2 grossOut{}; // positive east and north transfers, before cancellation
@@ -44,6 +47,7 @@ struct Tile {
 	uint64_t fingerprint{};
 	bool live() const { return surface.n > 0; }
 	void survey( Bed::Raster& r, V2 low ) {
+		rainSeed = rainKey( low );
 		r.survey( low );
 		surface.survey( r.ground );
 		rim.trace( r.ground );
@@ -90,7 +94,8 @@ struct Tile {
 	ParcelReading settle( V4* output, wetting::Fluid ref, wetting::Fluid f, double dt, double normal,
 						  double target, double supply, double open, double credit, const Block* west = nullptr,
 						  const Block* south = nullptr, int source = -1, V2 impulseNs = {},
-						  bool resolve = false, const double* bypass = nullptr ) {
+						  bool resolve = false, const double* bypass = nullptr, const Shower& rain = {},
+						  double evaporation = 0. ) {
 		constexpr int maxSites = street_film::maximumSide() * street_film::maximumSide();
 		const int n = surface.n;
 		const double count = n * n, scale = 1. / count;
@@ -106,6 +111,23 @@ struct Tile {
 		if ( bypass )
 			for ( int j = 0; j < n * n; ++j )
 				gross += bypass[j];
+		// Each visual and mechanical event is paid for by rain that reached
+		// this part of the actual street. Only redistribute what remains
+		// after the measured strike through an open grating.
+		Pours impacts;
+		const auto shareM = [&]( unsigned k ) {
+			const auto& a = surface.film[k];
+			return open > 0. ? std::max( 0., gross * a.sky / open - ( bypass ? count * bypass[k] : 0. ) ) : 0.;
+		};
+		const bool raining = resolve && supply > 0 && rain.fraction > 0 && source < 0;
+		if ( raining )
+			Pours::distribute( rain, rainSeed, n * n, supply * rain.fraction, shareM,
+							   [&]( int k, const Landing& drop, double charge ) {
+								   const auto& a = surface.film[k];
+								   impacts.drops[k].impact( drop, charge, f, normal, a.depthM, a.covered,
+															rain.capture );
+							   } );
+
 		for ( int y = 0; y < n; ++y )
 			for ( int x = 0; x < n; ++x ) {
 				const int k = x + n * y;
@@ -121,22 +143,21 @@ struct Tile {
 					a.flow = out;
 					a.aperture = surface.passage[k];
 					a.pending = {};
+					a.radialJm2 = 0;
 				}
 				const auto cap = bed.storedKgM2( k ) / f.densityKgM3;
 				// A deposited amount enters the receiver under its own centre.
 				// Direct rain sees precisely the subareas exposed to the sky.
 				if ( k == source && draw > 0 )
 					a.depthM = float( std::max( 0., a.depthM - draw ) );
-				const double rain =
-					source >= 0
-						? ( source == k ? supply * count : 0. )
-						: ( open > 0.
-								? std::max( 0., gross * a.sky / open - ( bypass ? count * bypass[k] : 0. ) )
-								: 0. );
-				delivered[k] = rain;
+				const double incoming =
+					source >= 0 ? ( source == k ? supply * count : 0. )
+								: ( raining ? impacts.drops[k].receivedM + ( 1. - rain.fraction ) * shareM( k )
+											: shareM( k ) );
+				delivered[k] = incoming;
 				prior[k] = cap;
 				held += cap;
-				demand += a.depthM + rain;
+				demand += a.depthM + incoming;
 			}
 		// Solved rain mass may contract, evaporate or freeze in the bulk
 		// balance. Mobile water is exhausted before drawing from the backing.
@@ -166,8 +187,13 @@ struct Tile {
 					if ( !sediment.stocks.empty() )
 						sediment.process( k, f, normal, 0., 0., 0., 0., 0. );
 				}
-				if ( resolve )
+				if ( resolve ) {
 					a.skin.gaugePa = 0;
+					if ( !gas.at.empty() )
+						gas.advance( k, a, f, normal, dt, rain, evaporation );
+					if ( raining )
+						gas.admit( k, n * n, a, impacts.drops[k] );
+				}
 				V2 velocity{};
 				if ( a.depthM > 0 ) {
 					if ( resolve )
@@ -191,7 +217,7 @@ struct Tile {
 					output[2 * k + 1] = V4{ float( 1000. * share.held() ), float( 1000. * share.coat ),
 											street_film::markCoating( float( share.coatFraction ), a.sky,
 																	  1000.f * a.skin.asperityM ),
-											0 };
+											gas.show( k, a.covered ) };
 				}
 				const uint64_t v =
 					std::bit_cast<uint64_t>( a.flow ) ^ std::rotl( std::bit_cast<uint64_t>( a.pending ), 7 );
@@ -205,6 +231,10 @@ struct Tile {
 		sums.passed *= scale;
 		sums.roughN2 *= scale;
 		sums.visible *= scale;
+		if ( gas.active ) {
+			gas.active = gas.gasM() > 0.;
+			sums.changing |= gas.active;
+		}
 		sums.changing |= sums.motion > 0.;
 		chargeM = target - sums.passed;
 		fingerprint = hash;

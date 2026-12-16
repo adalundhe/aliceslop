@@ -799,7 +799,7 @@ void World::advance( const Interface& input, Registry& entities ) {
 							 ? rainfall::temperature( exterior.airC, exterior.relativeHumidity ).kelvin
 							 : air.kelvin );
 	s.fluid.setRain( FOrraPrecipitation::LiquidKgM2S( exterior.rain ) );
-	s.film.setWeather( exterior, s.gravity );
+	s.film.setWeather( exterior, s.gravity, {}, {}, &s.column );
 	if ( s.film.needsStep() )
 		s.film.step( IntegrationJobs{}, s.mains );
 	s.mains.advance(
