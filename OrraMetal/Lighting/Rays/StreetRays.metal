@@ -37,12 +37,17 @@ struct OrraRayParcel {
     const device uint* primitives;
     OrraRayNode root;
 };
+struct OrraRayFixture {
+    OrraRayParcel local;
+    float3x3 localToDistrict;
+};
 struct OrraRayDistrict {
-    uint count;
+    uint count, rigidCount;
     OrraRayParcel parcels[16];
+    OrraRayFixture rigid[16];
 };
 static_assert(sizeof(OrraRayVertex)==64 && sizeof(OrraRayNode)==32);
-static_assert(sizeof(OrraRayParcel)==80 && sizeof(OrraRayDistrict)==1296);
+static_assert(sizeof(OrraRayParcel)==80 && sizeof(OrraRayFixture)==128 && sizeof(OrraRayDistrict)==3344);
 
 namespace orra_ray {
 struct Candidate {
@@ -94,6 +99,31 @@ inline void triangle(constant OrraRayParcel& cell,uint instance,uint primitive,f
     if(t>nearCm&&t<closest.distance)closest={w.yz/det,t,instance,primitive,true};
 }
 
+inline void walk(constant OrraRayParcel& cell,uint i,float3 eye,Projection k,
+                  float3 reciprocal,float nearCm,thread Candidate& closest){
+    uint index=0u;
+    OrraRayNode node=cell.root;
+    const uint end=node.end;
+    // First test all parcels in the constant table. Descend into
+    // device memory only for the roots intersecting this ray.
+    for(;;){
+        float3 a=(float3(node.low)-eye)*reciprocal;
+        float3 b=(float3(node.high)-eye)*reciprocal;
+        float3 lo=min(a,b),hi=max(a,b);
+        float entry=max(max(lo.x,lo.y),max(lo.z,nearCm));
+        float exit=min(min(hi.x,hi.y),min(hi.z,closest.distance));
+        if(entry>exit)index=node.end;
+        else {
+            ++index;
+            uint count=node.leaf&15u,first=node.leaf>>4u;
+            for(uint p=0;p<count;++p)
+                triangle(cell,i,cell.primitives[first+p],eye,k,nearCm,closest);
+        }
+        if(index>=end)break;
+        node=cell.nodes[index];
+    }
+}
+
 // Preorder nodes store their first non-descendant. A missed subtree
 // costs one jump without a per-ray stack. A padded slab admits boundary
 // rays even at grazing incidence. Zero direction components use finite
@@ -107,27 +137,7 @@ inline Candidate software(constant OrraRayDistrict& district,float3 start,float3
     for(uint i=0;i<district.count;++i){
         constant OrraRayParcel& cell=district.parcels[i];
         float3 eye=start-cell.offset.xyz;
-        uint index=0u;
-        OrraRayNode node=cell.root;
-        const uint end=node.end;
-        // First test all parcels in the constant table. Descend into
-        // device memory only for the roots intersecting this ray.
-        for(;;){
-            float3 a=(float3(node.low)-eye)*reciprocal;
-            float3 b=(float3(node.high)-eye)*reciprocal;
-            float3 lo=min(a,b),hi=max(a,b);
-            float entry=max(max(lo.x,lo.y),max(lo.z,nearCm));
-            float exit=min(min(hi.x,hi.y),min(hi.z,closest.distance));
-            if(entry>exit)index=node.end;
-            else {
-                ++index;
-                uint count=node.leaf&15u,first=node.leaf>>4u;
-                for(uint p=0;p<count;++p)
-                    triangle(cell,i,cell.primitives[first+p],eye,k,nearCm,closest);
-            }
-            if(index>=end)break;
-            node=cell.nodes[index];
-        }
+        walk(cell,i,eye,k,reciprocal,nearCm,closest);
     }
     return closest;
 }
@@ -183,6 +193,33 @@ inline bool restTop(constant OrraRayParcel& cell,uint primitive,float restZ){
 
 // The interval is open (nearCm,farCm), matching the Metal intersector.
 // Both faces are visible. Choose the origin bias in the incident medium.
+// Transform the ray once for each articulated fixture, preserving
+// the metric near and far endpoints. Rigid fixtures must not contain
+// horizontal liquid skins. Those remain owned by their parcel.
+inline OrraRayHit resolveFixture(constant OrraRayDistrict& district,float3 start,
+    float3 direction,float nearCm,float farCm,orra_ray::Candidate street){
+    orra_ray::Candidate moving={};
+    moving.distance=street.hit?street.distance:farCm;
+    for(uint j=0;j<district.rigidCount;++j){
+        constant auto& part=district.rigid[j];
+        const float3x3 inverse=transpose(part.localToDistrict);
+        const float3 ray=inverse*direction;
+        const float3 at=inverse*(start-part.local.offset.xyz);
+        const float3 reciprocal=copysign(1.f/max(abs(ray),1.e-24f),ray);
+        orra_ray::walk(part.local,j,at,orra_ray::alignRay(ray),reciprocal,nearCm,moving);
+    }
+    if(moving.hit){
+        constant auto& part=district.rigid[moving.instance];
+        auto hit=orra_ray::surface(part.local,moving,start,direction);
+        hit.geometric=part.localToDistrict*hit.geometric;
+        hit.normal=part.localToDistrict*hit.normal;
+        hit.front=dot(direction,hit.geometric)<0.f;
+        return hit;
+    }
+    if(!street.hit)return {};
+    return orra_ray::surface(district.parcels[street.instance],street,start,direction);
+}
+
 inline OrraRayHit orraTrace(constant OrraRayDistrict& district,
                             raytracing::instance_acceleration_structure structures,
                             float3 start,float3 direction,float nearCm,float farCm,
@@ -195,15 +232,15 @@ inline OrraRayHit orraTrace(constant OrraRayDistrict& district,
     orra_ray::Candidate c;
     if(orraHardwareRays)c=orra_ray::hardware(structures,start,direction,nearCm,farCm);
     else c=orra_ray::software(district,start,direction,nearCm,farCm);
-    if(!c.hit)return {};
-    if(isfinite(restZ)&&orra_ray::restTop(district.parcels[c.instance],c.primitive,restZ)){
+    if(c.hit&&isfinite(restZ)&&orra_ray::restTop(district.parcels[c.instance],c.primitive,restZ)){
         // The ray crosses a horizontal rest plane once. Resume in the
         // identical ray frame with a one-ULP bias, not a new near clip.
         float resume=nextafter(c.distance,INFINITY);
-        if(!(resume<farCm))return {};
+        if(!(resume<farCm))c={};
+        else {
         if(orraHardwareRays)c=orra_ray::hardware(structures,start,direction,resume,farCm);
         else c=orra_ray::software(district,start,direction,resume,farCm);
-        if(!c.hit)return {};
+        }
     }
-    return orra_ray::surface(district.parcels[c.instance],c,start,direction);
+    return resolveFixture(district,start,direction,nearCm,farCm,c);
 }

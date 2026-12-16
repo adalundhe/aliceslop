@@ -245,8 +245,8 @@ struct Joints {
 };
 struct Object {
 	M4 model, prior; // prior includes the previous origin when valid
-	V4 state; // 0 scenery, 1 Nell, 2 cast. Y is echo intensity, Z marks prior, W selects bell or street liquid
-			  // base
+	V4 state;		 // X scenery 0, Nell 1, cast 2. Y echo. Street Z 0 static, -1 reset rigid, +1 moving rigid.
+			  // W selects bell, liquid base or the attached liquid on a rigid member.
 	Joints joints;
 	V4 exposure{}, absorbed{};
 };

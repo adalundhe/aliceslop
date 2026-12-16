@@ -39,11 +39,17 @@ struct Packet {
 	// need no reads from the device-resident node array.
 	Node root;
 };
-struct District {
-	uint32_t count = 0;
-	std::array<Packet, maxParcels> parcels{};
+struct RigidPacket {
+	Packet local;
+	std::array<V3, 3> localToDistrict;
 };
-static_assert( sizeof( Packet ) == 80 && sizeof( District ) == 1296 );
+struct District {
+	uint32_t count = 0, rigidCount = 0;
+	std::array<Packet, maxParcels> parcels{};
+	std::array<RigidPacket, maxParcels> rigid{};
+};
+static_assert( sizeof( Packet ) == 80 && sizeof( RigidPacket ) == 128 && offsetof( District, rigid ) == 1296 &&
+			   sizeof( District ) == 3344 );
 static_assert( offsetof( Packet, vertices ) == 16 && offsetof( District, parcels ) == 16 );
 
 struct Page {
@@ -236,6 +242,7 @@ struct Frame : Window {
 		bindings.label = @"Street ray geometry addresses";
 	}
 };
+#include "RigidRays.inl"
 } // namespace rays
 
 // Build on the same command queue that will trace the immutable scene.
@@ -266,10 +273,16 @@ public:
 	// Includes both immutable acceleration windows once. Excludes the
 	// renderer's own meshes, transient build scratch and in-flight frames.
 	size_t bytes() const {
-		return ( current ? current->bytes( nullptr ) : 0 ) +
+		return assemblies.bytes() + ( current ? current->bytes( nullptr ) : 0 ) +
 			   ( previous ? previous->bytes( current.get() ) : 0 );
 	}
 	uint64_t builds() const { return parcelBuilds; }
+	uint64_t rigidBuilds() const { return movingBuilds; }
+	size_t rigidCount() const { return assemblies.pieces.size(); }
+	void pose( std::span<const rays::Rigid> entries ) {
+		if ( selected != RayMode::Off )
+			assemblies.pose( ready(), entries, uploads, movingBuilds );
+	}
 	uint64_t uploadBytes() const { return uploads; }
 	void constants( MTLFunctionConstantValues* values ) const {
 		bool enabled = selected != RayMode::Off, hardware = selected == RayMode::Hardware;
@@ -365,7 +378,10 @@ public:
 		if ( selected == RayMode::Off )
 			return;
 		const auto& f = ready();
-		[encoder setFragmentBuffer:f.bindings offset:0 atIndex:12];
+		[encoder setFragmentBuffer:assemblies.table( f ) offset:0 atIndex:12];
+		assemblies.retain( [&]( __unsafe_unretained id<MTLResource>* used, size_t count ) {
+			[encoder useResources:used count:count usage:MTLResourceUsageRead stages:MTLRenderStageFragment];
+		} );
 		if ( f.tlas ) {
 			if ( !device.supportsRaytracingFromRender )
 				throw std::runtime_error( "Hardware street rays unavailable in a render pass" );
@@ -380,7 +396,10 @@ public:
 		if ( selected == RayMode::Off )
 			return;
 		const auto& f = ready();
-		[encoder setBuffer:f.bindings offset:0 atIndex:12];
+		[encoder setBuffer:assemblies.table( f ) offset:0 atIndex:12];
+		assemblies.retain( [&]( __unsafe_unretained id<MTLResource>* used, size_t count ) {
+			[encoder useResources:used count:count usage:MTLResourceUsageRead];
+		} );
 		if ( f.tlas )
 			[encoder setAccelerationStructure:f.tlas atBufferIndex:13];
 		[encoder useResources:f.reads count:f.readCount usage:MTLResourceUsageRead];
@@ -391,7 +410,8 @@ private:
 	id<MTLDevice> device = nil;
 	id<MTLCommandQueue> owner = nil;
 	std::shared_ptr<const rays::Frame> current, previous;
-	uint64_t parcelBuilds = 0, uploads = 0;
+	uint64_t parcelBuilds = 0, uploads = 0, movingBuilds = 0;
+	rays::Rigids assemblies;
 
 	const rays::Frame& ready() const {
 		if ( !current )

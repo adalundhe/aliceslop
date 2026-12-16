@@ -702,6 +702,10 @@ inline Out projectSurface(Vertex a,SubmittedSite site,constant View& v,constant 
     float3 n,m;float4 world,old;
     if(kind==1.f) {
         world=site.world;old=site.prior;n=site.normal.xyz;
+    }else if(domain==StreetDomain&&obj.state.z!=0.f){
+        world=obj.model*float4(a.p.xyz,1.f);
+        old=obj.state.z>0.f?obj.prior*float4(a.p.xyz,1.f):world+float4(v.originDelta.xyz,0);
+        n=(obj.model*float4(a.n.xyz,0.f)).xyz;
     }else if(domain==StreetDomain){
         world=float4(a.p.xyz+obj.model[3].xyz,1.f);
         old=world+float4(v.originDelta.xyz,0);
@@ -962,6 +966,12 @@ vertex Out chartedGeometry(uint id[[vertex_id]],const device Vertex* mesh[[buffe
         // address flat, without touching the board or stone UV chart.
         const auto local=orra::shore::owner(strip);
         o.recipients=local?uint(obj.state.w)+local:0u;
+    }
+    // A mobile casting keeps its own iron texture and its linked wet
+    // receiver. The last column of obj.model is the axle in render space.
+    if(surfaceDomain==StreetDomain&&obj.state.z!=0.f&&a.p.w==44.f&&obj.state.w>0.f){
+        o.reply=orra::shore::attached(obj.absorbed.x,uint(obj.state.w));
+        o.recipients=uint(obj.state.w);
     }
     if(surfaceDomain==StreetDomain&&a.p.w==48.f)
         o.reply=a.uv.z>0.f?obj.state.w+a.uv.z:0.f;
@@ -2391,7 +2401,8 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         deposit=surfaceWeather(v,maps.weather,districtCover,p,normal,mat,n,albedo,rough,metal,
                                bed,water,medium.scatterIor.w,bedPitch);
     }
-    const bool wettedStock=town&&orra::shore::marked(a.mat,a.reply);
+    const bool wettedStock=town&&(orra::shore::marked(a.mat,a.reply)||
+        (a.mat==44.f&&a.recipients!=0u&&orra::shore::owner(a.reply)==a.recipients));
     const unsigned shoreRecord=wettedStock?liquidIndex(media,float(a.recipients)):0u;
     float contactReturn=0.f;
     if(wettedStock){

@@ -30,6 +30,7 @@
 #include "Lighting/Weather/OpticalRain.h"
 #include "Physics/Fluid.hpp"
 #include "Physics/StreetFilm.hpp"
+#include "Physics/BenchPacket.hpp"
 #include "Capture.hpp"
 #include "Shot.hpp"
 #include "Quarry.hpp"
@@ -40,6 +41,7 @@
 #include "DovePose.hpp"
 #include "RatPose.hpp"
 #include "YewWind.hpp"
+#include "Environment/HungIron.hpp"
 #include "Environment/GasService.hpp"
 #include "SurfaceMarks.hpp"
 #include "ActorPose.hpp"
@@ -266,6 +268,7 @@ struct Engine {
 	lighting::DistrictMedia opticalMedium = lighting::medium();
 	lighting::LiquidPublisher opticalPublisher;
 	lighting::LiquidRoutes liquidRoutes;
+	environment::Sluices<Batch> sluices;
 	const char* rayBackend() const {
 		switch ( rays.mode() ) {
 			case RayMode::Off:
@@ -679,6 +682,15 @@ struct Engine {
 				}
 			const auto sources = Clock::now();
 			liquidRoutes.stream( city, origin, opticalPublisher, opticalMedium );
+			sluices.stream(
+				city, [&]( const auto& page ) { return liquidRoutes.start( page ); },
+				[&]( const Mesh& mesh ) {
+					Batch batch{ makeBuffer( mesh.vertices, @"Storm relief" ),
+								 makeBuffer( mesh.indices, @"Moving fitting indices" ),
+								 uint32_t( mesh.indices.size() ) };
+					uploadBytes += batch.vertices.length + batch.indices.length;
+					return batch;
+				} );
 			rays.stream( queue, city.parcels(), origin, streets, &city );
 			const auto trace = Clock::now();
 			skyline.stream( origin, city.parcels(), [&]( const Mesh& page ) {
@@ -1932,6 +1944,22 @@ struct Engine {
 									  drawnWaterBound() );
 		};
 		visiblePages.submit( id, streamChanges, city.parcels(), origin, streets, skyline, masonry );
+		if ( sluices.count() ) {
+			if ( passIndex == 2 )
+				[e setRenderPipelineState:streetSurface( rays.mode() != RayMode::Off )];
+			else
+				[e setRenderPipelineState:shadow];
+			sluices.submit( volume, fullDistrict, passIndex == 2,
+							[&]( uint32_t, const Object& object, const Batch& batch ) {
+								[e setVertexBytes:&object length:sizeof object atIndex:2];
+								[e setVertexBuffer:batch.vertices offset:0 atIndex:0];
+								[e drawIndexedPrimitives:MTLPrimitiveTypeTriangle
+											  indexCount:batch.count
+											   indexType:MTLIndexTypeUInt32
+											 indexBuffer:batch.indices
+									   indexBufferOffset:0];
+							} );
+		}
 		if ( passIndex != 2 )
 			[e setRenderPipelineState:shadow];
 		if ( passIndex == 2 ) {
@@ -2021,6 +2049,15 @@ struct Engine {
 		doveHistory.prepare( entities, flock, origin, cut );
 		ratHistory.prepare( entities, runway, origin, cut );
 		yews.prepare( entities, city, origin, cut );
+		sluices.prepare( [&]( uint32_t portId ) { return dynamics.stormGate( portId ); }, origin, cut );
+		if ( rays.mode() != RayMode::Off ) {
+			std::array<rays::Rigid, rays::maxParcels> parts;
+			size_t active = 0;
+			sluices.trace( [&]( uint32_t id, M4 model, const Batch& part ) {
+				parts.at( active++ ) = { id, { part.vertices, part.indices, part.count }, model };
+			} );
+			rays.pose( { parts.data(), active } );
+		}
 		Command cmd = [queue commandBuffer];
 		cmd.label = @"Saint Orra";
 		surface.encode( cmd, view, cervical, lidHistory, nell.vertices, performance, neck, faceLinks,
@@ -2117,6 +2154,10 @@ struct Engine {
 		[e setFragmentBuffer:physicsPages[physicsSlot].water offset:0 atIndex:7];
 		[e setVertexBuffer:physicsPages[physicsSlot].water offset:0 atIndex:12];
 		[e setVertexBuffer:physicsPages[physicsSlot].priorWater offset:0 atIndex:13];
+		[e setVertexBuffer:physicsPages[physicsSlot].bench offset:0 atIndex:15];
+		[e setVertexBuffer:physicsPages[physicsSlot].priorBench offset:0 atIndex:16];
+		[e setFragmentBuffer:physicsPages[physicsSlot].bench offset:0 atIndex:21];
+		[e setFragmentBuffer:physicsPages[physicsSlot].priorBench offset:0 atIndex:22];
 		[e setFragmentBuffer:physicsPages[physicsSlot].layers offset:0 atIndex:9];
 		[e setFragmentBuffer:physicsPages[physicsSlot].film offset:0 atIndex:16];
 		// Slots 29–36 are reserved for lighting and 39 for district cover.
