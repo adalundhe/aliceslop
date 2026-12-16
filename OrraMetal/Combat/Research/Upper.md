@@ -42,3 +42,39 @@ The first lift slid 0.375 cm along the moving side's nearest tread samples befor
 The matched front camera control in the same build used yaw 3.1 and zoom 1.10. Its 420 consecutive pictures show the original shallow stance through both rises. At frame 48 and again at 108 the left hand is near the cheek, the right near the waist. At 296 the short tap has the same separation. Both boots stay together. The side action around 184 remains a separate control. The camera does not change between the gestures. The source tape digest was `553d4334d654af2b616f7d50a270155780b26d2e17ac433a8a0e6dde61f82d5e`.
 
 In another rejected attempt all three later exchanges registered but the opening crossing reached the moving left fingers before the fitting. Moving the other arm out of view would be insufficient. This exposure remained a body contact and the original acceptance window stayed fixed.
+
+## Revised trial and matched input
+
+The original [NellHighGuard scene](../../../Art/Maya/NellHighGuard.ma) has 26 independent channels. Reopening the Maya scene yielded 121 values per channel. Removing the seat descent channel failed export. The native curve test also rejected the four nonfinite control cases. The path is driven by the current action and a separate lowering phase. It does not replay a movie.
+
+The [standing catches and arm raises study](https://backoffice.biblio.ugent.be/download/3141630/6786229) compares six adults in two tasks. I read the methods and results on pages 50–54. A backward preparatory pressure shift was not consistent. I kept early visible preparation independent of the later measured arrival. The [professional dancer study](https://pubmed.ncbi.nlm.nih.gov/36356442/) reported a different backward recovery step and trunk control in an unexpected slip. The [older dancer study](https://pubmed.ncbi.nlm.nih.gov/39140587/) used a different population. I read both abstracts. The reason to test the trunk and the recovery foot separately is stronger than the case for assigning any one delay or distance. Neither test matches Nell's action. Both centre travel and timing on the rig remain animation decisions.
+
+The supplied still remains the source for the upper silhouette. The original player was unavailable again at 03:15 UTC. I did not infer the unseen transition, the feet, force or timing from the still. All 420 recorded frames of each revised view were decoded at normal rate and inspected as ordered reduced centre crops. No missing intervals or camera cuts. The player view also had close inspection of the feet at every frame 33–48. Engine build `261298c1efbb` was frozen before the later wrist and elbow revisions. The interactive comparison in `Previews/Reviews/Combat/UpperReturn.html` uses these exact recordings. The input and lens row signatures match the preceding build for all 840 samples in each view. The signed replay checks reject a false shot.
+
+| Camera | Tape digest | GPU median and p95, ms |
+| --- | --- | --- |
+| Front at 3.1 yaw, 1.10 zoom | `1ebaf4a3802a8ad62168d8b74f0f2b8479cbeb30d90c768c8380fbb0b613407f` | 30.531 and 37.916 |
+| Player | `82e8c8e78fffc8821fa253b49ed047735c2d2d8c6b7f10823c7bb0a8614616f4` | 39.670 and 43.099 |
+
+Those are offline 3840 × 2160 measurements on the software ray path. The player camera exceeded 33.33 ms for 419 of 420 GPU frames. The physics tick on that pass averaged 0.6057 ms. These measures do not establish live speed. The comparison is useful for engine changes because the same recorded command order is available at two different camera costs.
+
+From the front, the right upper arm opens, the forearm rises and the long line stays nearly level. The left side lifts clear of the head. The near sleeve still merges with part of the outline. At simulation step 174 the right reference sits 4.08 cm above the neutral brow site in its current pose, the lowest left fitting 5.47 cm above the highest head site, and hips at 77.61 cm. At 590 on the short tap those values are 3.85, 4.74 and 77.06 cm. Loose hair is excluded. From the normal camera the right heel comes back into the light and the left stays over the same paving. The skirt still masks most of the knees. After the tap the arms and feet return to listening and autonomous activity remains visible through frame 419.
+
+I also sampled all 840 submitted poses from each build in the diagnostic Metal path. The maximum discrepancy at the checked hand, cuff and carried sites in the revised build was 0.000092 cm. The carried triangles did not cut the opposite sleeve or head at those instants. The apparent overlap in the frontal hold is projection. This is a discrete check, without proof between instants. Crossings against the mobile hip links remained on 21 samples, down from 34 originally. Fourteen of the 21 also occurred on the side motion. Intersections with the moving skirt remained on 440 samples versus 441 originally, including rest. These are open defects. The sleeve and hand pressure volumes omit the independent carried object. Hip links have their own support and the skirt is movable. These intersections are not evidence of a new injury or of paid impact work.
+
+## Controlled support checks
+
+In the fitted contact fixture a visible cue is followed by an input at step 73. The rear sole first clears at 39 and both soles are down from 69. The distinct hip and boot motions precede contact. A stationary command without a cue instead moves the free boot as the input arrives. The foot chosen can change with a different visible approach. A held input continues to pose without granting a recipient.
+
+A miss and three downward arrivals use identical cue, actor and commands. All four movement histories agree through the first crossing at 96. One response starts at 97 in each contact trial. The miss has none.
+
+| Case | Signed vertical impulse, N·s | First collection step | Direct life change | Result |
+| --- | ---: | ---: | ---: | --- |
+| Miss | 0 | 139 | 0 | No contact |
+| Light | −8.805 | 141 | 0 | Held |
+| Medium | −38.870 | 158 | 0 | Held |
+| Heavy | −91.986 | 186 | 0 | Broken stance |
+
+At 110 the heavy case has 4.490 cm more hip descent than the miss. The additional delay reads the resulting movement rather than applying the arrival a second time. Tread observations are geometric. The chart covers all 306 samples per run. It does not claim a foot force, a wall contact or independent injury. The other seven runs cover a tap, hold, opposite approach, partial cue and entering, interrupting and leaving ordinary movement. None of these eight no-contact runs was credited with a strike.
+
+The revised elbow transport and wrist release passed all eleven cases in isolation. In the separate opposed street sequence, real first contacts remained at ticks 105, 228, 443 and 554. The loaded hand still changed direction too rapidly on the first follow-through. The companion arm also rose too abruptly on the final short approach. Further work is isolated from the comparison films above.
