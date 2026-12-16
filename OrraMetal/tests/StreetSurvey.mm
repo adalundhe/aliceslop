@@ -1,6 +1,7 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 #include "Physics/StreetFilm.h"
+#include "WetPath.inl"
 #include <vector>
 #include <cstdio>
 #include <cmath>
@@ -312,22 +313,49 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 	words[1 + end].x -= .25f;
 	probes.push_back( V4{ 0, 0, 7, 1 } );
 	probes.push_back( V4{ -250, 2, 0, 1 } );
+	// Oblique entry on a moving plane and two different signed paths
+	// from each point, including dry, closed and missing neighbours.
+	for ( int k = 0; k <= 88; ++k ) {
+		const auto v = path_controls::view( k * path_controls::radians, .17 * k );
+		probes.push_back( V4{ v.x, v.y, v.z, 3 } );
+	}
+	for ( int j = -2 * n; j < 2 * n; ++j )
+		for ( int i = -2 * n; i < 2 * n; ++i )
+			probes.push_back( V4{ ( i + .27f ) * pitch, ( j + .37f ) * pitch, pitch, 4 } );
 	NSError* failure = nil;
 	auto code = [NSString stringWithContentsOfFile:@"OrraMetal/Physics/StreetFilm.h"
 										  encoding:NSUTF8StringEncoding
 											 error:&failure];
 	check( code != nil, "Missing registered film sampler" );
+	for ( NSString* file in @[
+			  @"OrraMetal/Lighting/Transport.h", @"OrraMetal/Physics/WetPath.h",
+			  @"OrraMetal/Physics/StreetReach.h"
+		  ] ) {
+		auto header = [NSString stringWithContentsOfFile:file encoding:NSUTF8StringEncoding error:&failure];
+		check( header != nil, "Missing wet path interface" );
+		code = [[code stringByAppendingString:@"\n"] stringByAppendingString:header];
+	}
+	for ( NSString* include in @[ @"#include \"Lighting/Transport.h\"", @"#include \"Physics/StreetFilm.h\"" ] )
+		code = [code stringByReplacingOccurrencesOfString:include withString:@""];
 	code = [code stringByReplacingOccurrencesOfString:@"#pragma once" withString:@""];
 	code = [@"#include <metal_stdlib>\nusing namespace metal;\n" stringByAppendingString:code];
-	code =
-		[code stringByAppendingString:
-				  @"\nkernel void checkSurvey(device const float4* field[[buffer(0)]],device const float4* "
-				  @"xy[[buffer(1)]],device float4* out[[buffer(2)]],uint i[[thread_position_in_grid]]){auto "
-				  @"a=street_film::surfaceAt(field,xy[i].xyz);out[i]=float4(a.levelCm,a.wetPotential,a."
-				  @"gradient);if(!a.valid)out[i]=float4(-10.f);"
-				  @"if(xy[i].w>0.f){auto m=street_film::poresAt(field,xy[i].xyz,0xf431abd3u,0x16dba736u,51047u,"
-				  @"xy[i].w==1.f?40813u:39789u);out[i]=float4(float(m.supportValid),float(m.coverValid),m."
-				  @"support,m.cover);}}\n"];
+	code = [code
+		stringByAppendingString:
+			@"\nkernel void checkSurvey(device const float4* field[[buffer(0)]],device const float4* "
+			@"xy[[buffer(1)]],device float4* out[[buffer(2)]],uint i[[thread_position_in_grid]]){auto "
+			@"a=street_film::surfaceAt(field,xy[i].xyz);out[i]=float4(a.levelCm,a.wetPotential,a."
+			@"gradient);if(!a.valid)out[i]=float4(-10.f);"
+			@"if(xy[i].w>0.f){auto m=street_film::poresAt(field,xy[i].xyz,0xf431abd3u,0x16dba736u,51047u,"
+			@"xy[i].w==1.f?40813u:39789u);out[i]=float4(float(m.supportValid),float(m.coverValid),m."
+			@"support,m.cover);}"
+			@"if(xy[i].w==3.f){auto r=wet_path::boundary(xy[i].xyz,float3(0.04f,-.013f,1.f),1.f,1.333f);"
+			@"auto k=wet_path::toBed(r.transmitted,.3f,float2(.12f,-.16f));"
+			@"out[i]=float4(r.reflectance,k.pathCm,k.offsetCm);}"
+			@"if(xy[i].w==4.f){auto p=float3(xy[i].xy,0.f);"
+			@"auto b=p+xy[i].z*float3(1.37f,-.82f,0.f),c=p+xy[i].z*float3(-2.f,1.f,0.f);"
+			@"out[i]=float4(float(street_film::joinedSegment(field,p,b)),float(street_film::joinedSegment("
+			@"field,b,p)),"
+			@"float(street_film::joinedSegment(field,p,c)),float(street_film::joinedSegment(field,c,p)));}}\n"];
 	auto options = [MTLCompileOptions new];
 	if ( @available( macOS 15.0, * ) )
 		options.mathMode = safe ? MTLMathModeSafe : MTLMathModeFast;
@@ -369,6 +397,18 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 			auto m = read( probes[i].xyz, probes[i].w == 1.f ? fines : fines - 1024u );
 			wanted = V4{ float( m.supportValid ), float( m.coverValid ), m.support, m.cover };
 		}
+		if ( probes[i].w == 3.f ) {
+			const auto r = physics::wet_path::boundary( probes[i].xyz, { .04f, -.013f, 1.f }, 1.f, 1.333f );
+			const auto k = physics::wet_path::toBed( r.transmitted, .3f, { .12f, -.16f } );
+			wanted = V4{ r.reflectance, k.pathCm, k.offsetCm.x, k.offsetCm.y };
+		}
+		if ( probes[i].w == 4.f ) {
+			const V3 p{ probes[i].x, probes[i].y, 0.f };
+			const auto b = p + pitch * V3{ 1.37f, -.82f, 0.f }, c = p + pitch * V3{ -2.f, 1.f, 0.f };
+			auto reaches = [&]( V3 k, V3 j ) { return float( sf::joinedSegment( words.data(), k, j ) ); };
+			wanted = V4{ reaches( p, b ), reaches( b, p ), reaches( p, c ), reaches( c, p ) };
+			check( wanted.x == wanted.y && wanted.z == wanted.w, "One-sided wet connection" );
+		}
 		auto error = simd_reduce_max( simd_abs( out[i] - wanted ) );
 		if ( !( error <= 3.e-6f ) && misses < 3 )
 			printf( "DETAIL n%d x%.8g y%.8g CPU %.9g %.9g %.9g %.9g MSL %.9g %.9g %.9g %.9g\n", n, probes[i].x,
@@ -388,6 +428,7 @@ int main() {
 	@autoreleasepool {
 		auto d = MTLCreateSystemDefaultDevice();
 		check( d != nil, "No native Metal device" );
+		path_controls::verify();
 		interfaces();
 		for ( int n : { 2, 4, 6, 8 } )
 			for ( bool safe : { true, false } )
