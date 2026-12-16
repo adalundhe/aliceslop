@@ -56,6 +56,8 @@ TEST_NAMES += PavementBedTest
 TEST_NAMES += PavementTileTest
 TEST_NAMES += EntrainedAirTest
 TEST_NAMES += SurfaceWorkTest
+TEST_NAMES += PrintTest
+$(OUT)/PrintTest: TEST_FRAMEWORKS := -lcompression
 TEST_BINS := $(addprefix $(OUT)/,$(TEST_NAMES))
 ENCOUNTER_OBJECTS := $(addprefix $(OUT)/,City.o Cast.o Procession.o Players.o Mourners.o Deep.o)
 

@@ -1,0 +1,124 @@
+"""Print live Maya graphs at their production extent. Run in the job lock."""
+from pathlib import Path
+from hashlib import sha256
+import argparse, json, math, os, sys, time, uuid
+from maya import standalone
+from maya import cmds as c
+
+def identity(x):
+    return uuid.UUID(x['uuid'])
+def book(src):
+    if src.stem!='Courses':return json.loads(src.with_suffix('.json').read_text())
+    root=src.parents[3]
+    raw=(root/'OrraMetal/Resources/Fabric.json').read_bytes()
+    return [dict(key=t['id'],uuid=t['uuid'],digest=sha256(raw).hexdigest(),opacity=1.,
+                 maya=dict(surface=t['id'],pigment=t['id']+'Pigment.outColor',parameters=t['id']+'Reading.output'),
+                 mineralChart=True) for t in json.loads(raw)['resources']]
+def names(row):
+    m=row['maya']
+    n=m.get('surface',m.get('material'))
+    if not n:
+        if 'warp' not in row:raise ValueError('Source plug not recorded')
+        n='Yarn'+row['key']
+        return n,n+'Pigment.output',n+'Reading.output'
+    colour=m.get('colourPlug',m.get('colour',m.get('pigment')))
+    parameters=m.get('detailPlug',m.get('parameters'))
+    if not(colour and parameters):raise ValueError('Missing linkage '+n)
+    return n,colour,parameters
+def verify(n,colour,parameters,row,normal):
+    if c.nodeType(n)!='aiStandardSurface':raise ValueError('material '+n)
+    if not c.isConnected(colour,n+'.baseColor'):raise ValueError('pigment '+n)
+    reads=parameters.split('.')[0]
+    def source(pin):
+        values=c.listConnections(pin,s=True,d=False,p=True)
+        if not values or len(values)!=1:raise ValueError('Unbound '+pin)
+        return values[0]
+    if source(n+'.specularRoughness')!=source(reads+'.input1Y'):raise ValueError('roughness '+n)
+    if normal:
+        bump=source(n+'.normalCamera').split('.')[0]
+        if source(bump+'.bumpValue')!=source(reads+'.input1X'):raise ValueError('bump '+n)
+        depth=float(c.getAttr(bump+'.bumpDepth'))
+    else:
+        if not c.getAttr(n+'.transmission')>0 or c.listConnections(n+'.normalCamera',s=True,d=False):
+            raise ValueError('Attempted displacement of liquid sample '+n)
+        depth=float(c.getAttr(n+'.depthCm'))
+    if row.get('mineralChart'):
+        if not source(reads+'.input1Z'):raise ValueError('Missing matrix '+n)
+        return [float(c.getAttr(n+'.plateCm'))]*2+[depth]
+    fields=[float(c.getAttr(n+'.'+a))for a in ('widthCm','heightCm')]+[depth]
+    if len(row['cm'])!=3 or max(abs(a-b)for a,b in zip(row['cm'],fields))>1.e-4:raise ValueError('dimension mismatch '+n)
+    if row['opacity']<.99999 and source(n+'.opacity').split('.')[0]!=source(reads+'.input1Z').split('.')[0]:
+        raise ValueError('opacity '+n)
+    return fields
+def run(opt):
+    start=time.monotonic()
+    c.loadPlugin('xgenToolkit',quiet=True)
+    c.loadPlugin('mtoa',quiet=True)
+    c.loadPlugin(str(opt.plugin.resolve()))
+    version=c.about(version=True)
+    if str(version)!='2027':raise RuntimeError(version)
+    summary=dict(maya=version,mtoa=c.pluginInfo('mtoa',q=True,version=True),
+                 sampler=sha256(opt.plugin.read_bytes()).hexdigest())
+    print('Foundry',summary,flush=True)
+    emitted=0
+    completed=0
+    visited=set()
+    for clip in opt.books:
+        f,*only=clip.split(':')
+        src=Path(f).resolve()
+        allrows=book(src)
+        if only and set(only)-{q['key']for q in allrows}:raise ValueError('Bad selection '+clip)
+        folder=opt.dest/src.stem
+        folder.mkdir(parents=True,exist_ok=True)
+        scene=sha256(src.read_bytes()).hexdigest()
+        loaded=False
+        for row in allrows:
+            key=row['key']
+            if only and key not in only:continue
+            uid=identity(row)
+            if uid in visited:raise ValueError('Repeated material '+key)
+            visited.add(uid)
+            plane=row.get('domain','surfaceHeight')
+            expected=dict(**summary,scene=scene,key=key,book=src.stem,uuid=str(uid),domain=plane,
+                          side=opt.side,registration=row['digest'])
+            dest=folder/(key+'.pnt')
+            receipt=dest.with_suffix('.receipt')
+            if receipt.exists():
+                checked=json.loads(receipt.read_text())
+                if not dest.exists() or not all(checked.get(k)==v for k,v in expected.items()):
+                    raise ValueError('Stale output '+str(dest))
+                if dest.stat().st_size!=checked['size'] or sha256(dest.read_bytes()).hexdigest()!=checked['digest']:
+                    raise ValueError('Incomplete chart '+key)
+                completed+=1
+                continue
+            if dest.exists() or dest.with_suffix('.pnt.pending').exists():raise ValueError('Unreceipted print '+str(dest))
+            if emitted and (time.monotonic()-start>=opt.seconds or emitted>=opt.count):
+                print('Batch complete',completed,emitted,'next',src.stem,key,flush=True)
+                return
+            if not loaded:
+                c.file(new=True,force=True)
+                c.file(str(src),open=True,force=True,prompt=False)
+                loaded=True
+            n,a,b=names(row)
+            dimensions=verify(n,a,b,row,plane=='surfaceHeight')
+            record=json.loads(c.orraPrint(a,b,str(dest.resolve()),uid.hex,opt.side,*dimensions,int(not row.get('mineralChart'))))
+            if dest.stat().st_size!=record['size'] or record['side']!=opt.side:
+                raise ValueError('Output extent')
+            entry=dict(expected,**record,colour=a,detail=b,cm=dimensions,digest=sha256(dest.read_bytes()).hexdigest())
+            with receipt.open('x') as f:f.write(json.dumps(entry,sort_keys=True,indent=2)+'\n')
+            emitted+=1
+            print('Printed',key,opt.side,record['size'],record['checksum'],record['graphSeconds'],flush=True)
+    print('Books complete',completed,emitted,flush=True)
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('plugin',type=Path)
+    p.add_argument('dest',type=Path)
+    p.add_argument('books',nargs='+')
+    p.add_argument('--side',type=int,choices=(2048,4096,8192),default=2048)
+    p.add_argument('--seconds',type=float,default=36.)
+    p.add_argument('--count',type=int,default=10)
+    opt=p.parse_args()
+    if not os.environ.get('ORRA_JOB_FD'):raise RuntimeError('Acquire the shared job lock')
+    standalone.initialize(name='python')
+    try:run(opt)
+    finally:standalone.uninitialize()
