@@ -1,0 +1,482 @@
+[
+  {
+    "view": "Jaw",
+    "frame": 11,
+    "input": [
+      "--yaw",
+      "-.79",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "13",
+      "--capture-from",
+      "11"
+    ],
+    "file_count": 64,
+    "state": "ff69406dcbd5291adeb09ee25cc8ddfbcb472e2894d8a56295d8a5266186183c",
+    "bounds": [
+      2016,
+      675,
+      754,
+      808
+    ],
+    "builds": [
+      "f47e0e6a387f4425ed109e52ee6ba5e1aaca1ecf39de5fb1fd8da29566b08cff",
+      "00b8941e899492ad23a2a148fea6a2ef24c19913c8ef2aef834e00fe40717a42",
+      "d526af16d565521d8c93172b7b704f7469d2d37da2345f98dc0b8577223df79b"
+    ],
+    "regions": [
+      {
+        "name": "A to B",
+        "pixels": 609232,
+        "changed": 132009,
+        "channels_delta": [
+          -0.073,
+          -0.064,
+          -0.053
+        ],
+        "peak": 11,
+        "p95": 2,
+        "median": 0,
+        "over4": 1350
+      },
+      {
+        "name": "B to C",
+        "pixels": 609232,
+        "changed": 123124,
+        "channels_delta": [
+          -0.092,
+          -0.244,
+          -0.207
+        ],
+        "peak": 18,
+        "p95": 2,
+        "median": 0,
+        "over4": 10891
+      },
+      {
+        "name": "A to C",
+        "pixels": 609232,
+        "changed": 148757,
+        "channels_delta": [
+          -0.165,
+          -0.308,
+          -0.26
+        ],
+        "peak": 25,
+        "p95": 3,
+        "median": 0,
+        "over4": 14972
+      }
+    ],
+    "sha256": [
+      "de63387b5b6b94240242d57abe2fcf51e75b58a9b45b978135585e89dd7b44bc",
+      "63230b0a7eac1fe86d42bc291954b3d42cbd97b8da6f297e61d280ea45499ad4",
+      "3027a0888fd0e1dae5b0bb689a07de33a8606ba4fe25452062373722637fb399"
+    ]
+  },
+  {
+    "view": "Jaw",
+    "frame": 12,
+    "input": [
+      "--yaw",
+      "-.79",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "13",
+      "--capture-from",
+      "11"
+    ],
+    "file_count": 64,
+    "state": "ff69406dcbd5291adeb09ee25cc8ddfbcb472e2894d8a56295d8a5266186183c",
+    "bounds": [
+      2016,
+      675,
+      754,
+      808
+    ],
+    "builds": [
+      "f47e0e6a387f4425ed109e52ee6ba5e1aaca1ecf39de5fb1fd8da29566b08cff",
+      "00b8941e899492ad23a2a148fea6a2ef24c19913c8ef2aef834e00fe40717a42",
+      "d526af16d565521d8c93172b7b704f7469d2d37da2345f98dc0b8577223df79b"
+    ],
+    "regions": [
+      {
+        "name": "A to B",
+        "pixels": 609232,
+        "changed": 131865,
+        "channels_delta": [
+          -0.072,
+          -0.063,
+          -0.053
+        ],
+        "peak": 12,
+        "p95": 2,
+        "median": 0,
+        "over4": 1336
+      },
+      {
+        "name": "B to C",
+        "pixels": 609232,
+        "changed": 122991,
+        "channels_delta": [
+          -0.092,
+          -0.244,
+          -0.207
+        ],
+        "peak": 18,
+        "p95": 2,
+        "median": 0,
+        "over4": 10885
+      },
+      {
+        "name": "A to C",
+        "pixels": 609232,
+        "changed": 148773,
+        "channels_delta": [
+          -0.164,
+          -0.308,
+          -0.26
+        ],
+        "peak": 25,
+        "p95": 3,
+        "median": 0,
+        "over4": 14874
+      }
+    ],
+    "sha256": [
+      "c4c73c39f5fe9bec63428feb0302a55fe4b5b26fbaae68482f34be0196b9cdda",
+      "6843a285ebeed8c74e1d1f291206653f4f26adbb2e960aefa4f54e9dfb4b7062",
+      "a6918df2eb0b5e6fc4cbaff78df51f4cb4e33ed00866abb4d4df711cbadaf682"
+    ]
+  },
+  {
+    "view": "Left",
+    "frame": 11,
+    "input": [
+      "--yaw",
+      "-1.38",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "13",
+      "--capture-from",
+      "11"
+    ],
+    "file_count": 64,
+    "state": "ff69406dcbd5291adeb09ee25cc8ddfbcb472e2894d8a56295d8a5266186183c",
+    "bounds": [
+      1696,
+      615,
+      970,
+      1020
+    ],
+    "builds": [
+      "f47e0e6a387f4425ed109e52ee6ba5e1aaca1ecf39de5fb1fd8da29566b08cff",
+      "00b8941e899492ad23a2a148fea6a2ef24c19913c8ef2aef834e00fe40717a42",
+      "d526af16d565521d8c93172b7b704f7469d2d37da2345f98dc0b8577223df79b"
+    ],
+    "regions": [
+      {
+        "name": "A to B",
+        "pixels": 989400,
+        "changed": 192750,
+        "channels_delta": [
+          -0.067,
+          -0.054,
+          -0.045
+        ],
+        "peak": 8,
+        "p95": 1,
+        "median": 0,
+        "over4": 781
+      },
+      {
+        "name": "B to C",
+        "pixels": 989400,
+        "changed": 179045,
+        "channels_delta": [
+          -0.111,
+          -0.196,
+          -0.163
+        ],
+        "peak": 18,
+        "p95": 2,
+        "median": 0,
+        "over4": 13044
+      },
+      {
+        "name": "A to C",
+        "pixels": 989400,
+        "changed": 222011,
+        "channels_delta": [
+          -0.178,
+          -0.25,
+          -0.208
+        ],
+        "peak": 24,
+        "p95": 2,
+        "median": 0,
+        "over4": 18750
+      }
+    ],
+    "sha256": [
+      "ad4f62b333528b5323661ea76f89b5b76d768f803effda5bbf11bb20caf2574f",
+      "d34108995362b74e7a5b6fe9b9cfccbfdc90a29b80f073ceaafb6c32b2395363",
+      "73239bb62eb5e2b99eb07d6aa3fe1d6aaf598684c0bd0e080b8e80253be6f4b5"
+    ]
+  },
+  {
+    "view": "Left",
+    "frame": 12,
+    "input": [
+      "--yaw",
+      "-1.38",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "13",
+      "--capture-from",
+      "11"
+    ],
+    "file_count": 64,
+    "state": "ff69406dcbd5291adeb09ee25cc8ddfbcb472e2894d8a56295d8a5266186183c",
+    "bounds": [
+      1696,
+      615,
+      970,
+      1020
+    ],
+    "builds": [
+      "f47e0e6a387f4425ed109e52ee6ba5e1aaca1ecf39de5fb1fd8da29566b08cff",
+      "00b8941e899492ad23a2a148fea6a2ef24c19913c8ef2aef834e00fe40717a42",
+      "d526af16d565521d8c93172b7b704f7469d2d37da2345f98dc0b8577223df79b"
+    ],
+    "regions": [
+      {
+        "name": "A to B",
+        "pixels": 989400,
+        "changed": 192620,
+        "channels_delta": [
+          -0.065,
+          -0.053,
+          -0.045
+        ],
+        "peak": 8,
+        "p95": 1,
+        "median": 0,
+        "over4": 769
+      },
+      {
+        "name": "B to C",
+        "pixels": 989400,
+        "changed": 179120,
+        "channels_delta": [
+          -0.111,
+          -0.196,
+          -0.164
+        ],
+        "peak": 18,
+        "p95": 2,
+        "median": 0,
+        "over4": 13081
+      },
+      {
+        "name": "A to C",
+        "pixels": 989400,
+        "changed": 222105,
+        "channels_delta": [
+          -0.176,
+          -0.249,
+          -0.208
+        ],
+        "peak": 24,
+        "p95": 2,
+        "median": 0,
+        "over4": 18598
+      }
+    ],
+    "sha256": [
+      "b7e06c226829d793f92a631c3f2a12c8c890f1ca144d50bbce8965ddf421f51f",
+      "b0e8efe1237420e210cbacf6f9ed5e232361e24bbe4b5b97de289df504eafd4b",
+      "11dc3cd890c7cd2ec3aafc76a87e9e566a00fcef25704c4a355177cf44899591"
+    ]
+  },
+  {
+    "view": "Right",
+    "frame": 11,
+    "input": [
+      "--yaw",
+      "1.39",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "13",
+      "--capture-from",
+      "11"
+    ],
+    "file_count": 64,
+    "state": "ff69406dcbd5291adeb09ee25cc8ddfbcb472e2894d8a56295d8a5266186183c",
+    "bounds": [
+      1136,
+      686,
+      918,
+      984
+    ],
+    "builds": [
+      "f47e0e6a387f4425ed109e52ee6ba5e1aaca1ecf39de5fb1fd8da29566b08cff",
+      "00b8941e899492ad23a2a148fea6a2ef24c19913c8ef2aef834e00fe40717a42",
+      "d526af16d565521d8c93172b7b704f7469d2d37da2345f98dc0b8577223df79b"
+    ],
+    "regions": [
+      {
+        "name": "A to B",
+        "pixels": 903312,
+        "changed": 118091,
+        "channels_delta": [
+          -0.051,
+          -0.036,
+          -0.033
+        ],
+        "peak": 19,
+        "p95": 1,
+        "median": 0,
+        "over4": 980
+      },
+      {
+        "name": "B to C",
+        "pixels": 903312,
+        "changed": 92641,
+        "channels_delta": [
+          -0.06,
+          -0.089,
+          -0.085
+        ],
+        "peak": 25,
+        "p95": 1,
+        "median": 0,
+        "over4": 5076
+      },
+      {
+        "name": "A to C",
+        "pixels": 903312,
+        "changed": 137314,
+        "channels_delta": [
+          -0.112,
+          -0.125,
+          -0.118
+        ],
+        "peak": 43,
+        "p95": 2,
+        "median": 0,
+        "over4": 8084
+      }
+    ],
+    "sha256": [
+      "dc36809a39533a0d2fe112a0268d89c057a31366e77ad28ecdf6aa0aec32b201",
+      "4b26de21831f0c1562c9514bdfc2add3a412acaa9bbc776ff96178339a9d40f2",
+      "989de618d0ffc89f3858b0c306fb0527d07fa209a9a11355f9a7077b4f3fbd98"
+    ]
+  },
+  {
+    "view": "Right",
+    "frame": 12,
+    "input": [
+      "--yaw",
+      "1.39",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "13",
+      "--capture-from",
+      "11"
+    ],
+    "file_count": 64,
+    "state": "ff69406dcbd5291adeb09ee25cc8ddfbcb472e2894d8a56295d8a5266186183c",
+    "bounds": [
+      1136,
+      686,
+      918,
+      984
+    ],
+    "builds": [
+      "f47e0e6a387f4425ed109e52ee6ba5e1aaca1ecf39de5fb1fd8da29566b08cff",
+      "00b8941e899492ad23a2a148fea6a2ef24c19913c8ef2aef834e00fe40717a42",
+      "d526af16d565521d8c93172b7b704f7469d2d37da2345f98dc0b8577223df79b"
+    ],
+    "regions": [
+      {
+        "name": "A to B",
+        "pixels": 903312,
+        "changed": 117887,
+        "channels_delta": [
+          -0.052,
+          -0.037,
+          -0.033
+        ],
+        "peak": 18,
+        "p95": 1,
+        "median": 0,
+        "over4": 916
+      },
+      {
+        "name": "B to C",
+        "pixels": 903312,
+        "changed": 93019,
+        "channels_delta": [
+          -0.061,
+          -0.089,
+          -0.085
+        ],
+        "peak": 23,
+        "p95": 1,
+        "median": 0,
+        "over4": 4990
+      },
+      {
+        "name": "A to C",
+        "pixels": 903312,
+        "changed": 137240,
+        "channels_delta": [
+          -0.112,
+          -0.125,
+          -0.118
+        ],
+        "peak": 41,
+        "p95": 2,
+        "median": 0,
+        "over4": 7996
+      }
+    ],
+    "sha256": [
+      "20f2dccdb257af2a2be7712d8d54e8c3dbe6c9cc2e54b2bb3673f656cd1572b2",
+      "324b5f29c93b31232afb862d050a21390e4c274a1766181061d8eac0d20ead61",
+      "99e4db9fdd33e4a6a43b406d825b564781737c27817f8796fb15dc890885ebd4"
+    ]
+  }
+]
