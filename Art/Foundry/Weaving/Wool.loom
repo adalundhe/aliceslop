@@ -1,0 +1,38 @@
+# Author's settings for a finished bolt. These are design values. Density is ends and picks per cm. Tex = g/km. Pile in mm.
+# Display name | warp | filling | draft | ends picks | warp tex weft tex | nap | face colour high | weft | finish | extra structural marks
+Worsted serge|worsted|worsted|22|31 26|31 31|0.09|374c60|242c42|press|reverse
+Melton|wool|wool|22|18 16|84 92|0.77|223844|172736|mill|packed
+Broadcloth|wool|wool|11|24 22|42 54|0.42|254126|192b23|mill|shear
+Doeskin|merino|merino|31|32 28|34 42|0.38|d5c7a5|a69c86|shear|fine
+Kersey|wool|wool|21|16 14|108 130|0.59|8a372a|5b2721|mill|rib
+Baize|wool|wool|11|21 18|52 64|0.81|455d2e|263720|raise|packed
+Tweed|wool|cheviot|22|16 15|85 96|0.35|876c4f|414b3b|wash|fleck
+Herringbone wool|worsted|wool|chevron|23 22|54 55|0.16|7f7668|393332|press|reverse
+Wool flannel|wool|wool|21|24 20|39 49|0.62|c7baa7|aa9b8a|raise|fog
+Cheviot|cheviot|cheviot|22|18 18|78 82|0.26|99593a|423a32|wash|fleck
+Twill suiting|worsted|worsted|31|36 28|31 34|0.09|4e5261|171c21|press|chalk
+Mohair plush|cotton|mohair|plush|29 24|28 48|3.8|6d232f|411425|cut|shaded
+Merino cloth|merino|merino|21|35 31|21 24|0.21|795163|473144|press|fine
+Alpaca cloth|cotton|alpaca|11|31 25|24 29|0.12|393b48|20202f|press|lustre
+Cashmere|cashmere|cashmere|22|29 26|24 27|0.57|ac9276|846856|raise|fine
+Wool challis|worsted|merino|11|31 29|16 19|0.11|9e8060|542e36|wash|sprig
+Bombazine|silk|worsted|21|50 31|11 28|0.07|292735|15151b|press|shadow
+Linsey-woolsey|flax|wool|22|20 17|34 74|0.28|886743|642c23|wash|check
+Worsted rep|worsted|worsted|rep|37 14|25 118|0.1|456366|193338|press|rib
+Camlet|worsted|mohair|11|27 22|28 49|0.07|6d544b|9b7954|press|water
+Wool delaine|worsted|worsted|11|32 26|16 18|0.12|664446|423237|wash|sprig
+Plain worsted|worsted|worsted|11|26 24|28 32|0.08|514439|624d45|scour|fine
+Beaver cloth|wool|wool|double|16 13|116 130|1.4|624936|3d2a1e|raise|shaded
+Frieze|wool|cheviot|21|13 11|156 166|1.85|544b35|2b3022|mill|curl
+Shoddy|wool|recovered|22|15 14|97 120|0.48|5e5552|473532|mill|fleck
+Horse blanket|wool|recovered|22|10 8|161 252|1.04|b99c65|564533|raise|border
+Wool felt|wool|wool|felt|14 14|104 104|0.39|7d4638|532423|felt|tuft
+Pressed hat felt|hare|beaver|felt|21 21|79 79|0.21|413530|292221|shellac|dense
+Felt underlay|recovered|jute|felt|7 6|428 435|1.56|907059|504435|felt|fleck
+Lustre Orleans|cotton|worsted|11|34 28|19 25|0.05|594859|514c63|press|lustre
+Wool barathea|worsted|worsted|basket|32 27|34 38|0.11|363544|242232|press|rib
+Bedford cord|worsted|cotton|cord|30 21|46 77|0.19|9a815a|705d41|press|ridge
+Whipcord|worsted|worsted|steep|32 24|48 51|0.07|65594b|494234|press|reverse
+Wool check shirting|merino|worsted|22|24 24|32 33|0.21|a98761|37423a|wash|check
+Pilot cloth|wool|wool|double|16 14|129 154|1.19|233449|192131|mill|dense
+Lambswool shawl|merino|merino|diamond|27 23|28 34|0.62|c49766|6b3440|raise|border
