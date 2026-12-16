@@ -96,3 +96,9 @@ The atmospheric size bands still supply number, velocity and volume. A continuou
 
 In 36 uninterrupted one-minute exposures with 4 or 9 m/s headwind followed by 30 seconds under cover, the 115 trial admitted 318 hits, 7–11 per exposed minute. Consecutive arrivals were separated by 3.670–13.498 s. The dry and fully sheltered controls both had zero hits. In an initial 15-minute case a 0.37 retention setting left 22 simultaneous beads in view in minute 11. The revised exposed minute 11 peak was 2 for each headwind. During minute 12 the roof alternated every five seconds, then three minutes stayed dry. Both ended empty with no trace-capacity refusals. The separate 9 m/s trial collected 0.000671 mm³ from previous trails. The 15-minute material comparisons in Saved/OrraMetal/Lighting/Glass115 use physical steps at 120 Hz. These are component experiments, not 15-minute game captures.
 
+
+### 16 December • duration and recovery
+
+A moving 0.72 mm³ test bead reached 2.4148 mm after starting at 1.0062 mm, stretched to an aspect ratio of 3.469 and travelled 26.22 mm. The trace peaked at 0.01554 mm³. A second contact picked up an independent 0.0004 mm³ trace without a second tap or added momentum. Saturating the trace store leaves the unplaced water on the moving bead.
+
+GlassFlowTest now exercises two fifteen-minute sequences at a 120 Hz simulation cadence and projects every other tick. Each includes eleven minutes of continuous driving rain, a minute of alternating exposure and shelter and three minutes of drying. At 4 m/s, 7–10 first impacts in each full wet minute, 94 total including partial exposures and two visible beads at peak. At 9 m/s, 8–11 per full minute, 108 total and three at peak. The controls admit nothing under shelter and both plates clear by the end. This measures the receiver at fixed headwind. Street obstruction, heading and local rain can reduce the count in the game. Full run in Saved/OrraMetal/Lighting/Tests116.log.

@@ -124,6 +124,142 @@ void compare( float speed ) {
 				 speed, accepted, f.sum.sheltered, f.sum.departures, f.sum.merges, stays, coast, shapes );
 	assert( accepted >= 6 && accepted <= 12 && f.sum.sheltered && f.sum.departures && coast && shapes );
 }
+
+// The same advancing contact can first flatten, then draw out a trace,
+// then depart. Do not treat its trace as an additional incoming drop.
+void runAndCollect() {
+	const auto& a = base.data;
+	const auto coat = Coating::from( a );
+	Film f{};
+	Bead incoming{};
+	incoming.mm3 = .72f;
+	incoming.position = { -2.f, -3.f };
+	incoming.velocity = { 1.f, 42.f };
+	incoming.signature = 0x1057;
+	incoming.impact = { 2.4f, .050f };
+	receiveDrop( f, incoming, a, coat );
+	const float initial = f.beads[0].radiusMm;
+	float largest = initial;
+	float longest = 1.f;
+	double waterAtPeak = 0.;
+	double smear = 0.;
+	float advance = 0.f;
+	for ( unsigned i = 0; i < 360; ++i ) {
+		move( f, a, coat, V2{ 0.f, 9.80665f }, dt, 0.f );
+		assert( f.sum.impacts == 1 && !f.sum.merges && !f.sum.overflows && !f.contacts.used &&
+				!f.sum.traceLimits );
+		assert( std::abs( f.storedMm3() + f.sum.lostMm3 - .72 ) < .00001 );
+		if ( !f.count )
+			break;
+		auto& b = f.beads[0];
+		const float s = 1.f + simd_length( b.stretch );
+		longest = std::max( longest, s * s );
+		advance = b.position.y - incoming.position.y;
+		largest = std::max( largest, b.radiusMm );
+		smear = std::max( smear, f.trail.volume() );
+		if ( i == 4 )
+			waterAtPeak = f.trail.volume();
+	}
+	assert( largest > initial * 2.f && longest > 2.f && advance > 2.f );
+	assert( waterAtPeak == 0. && smear > 0. && f.sum.recoveredMm3 == 0. );
+	// Only a different bead covering the whole section takes up the deposited film.
+	Film pool{};
+	pool.trail.used = 1;
+	auto& q = pool.trail.marks[0];
+	q = { { -.05f, 0.f }, { .05f, 0.f }, .10f, .03f, .0004f, .01f, 7u };
+	Bead visitor{};
+	visitor.position = { 2.f, 0.f };
+	visitor.velocity = { 10.f, -3.f };
+	visitor.mm3 = .3f;
+	visitor.source = 17;
+	shape( visitor, a, coat );
+	const V2 before = visitor.velocity * visitor.mm3;
+	const double total = visitor.mm3 + pool.trail.volume();
+	collectTrace( pool, visitor );
+	assert( pool.trail.used == 1 && pool.sum.recoveredMm3 == 0. );
+	visitor.position = {};
+	visitor.source = 7;
+	collectTrace( pool, visitor );
+	assert( pool.trail.used == 1 && pool.sum.recoveredMm3 == 0. );
+	visitor.source = 17;
+	collectTrace( pool, visitor );
+	assert( pool.trail.used == 0 && pool.sum.recoveredMm3 > 0. );
+	assert( simd_length( before - visitor.velocity * visitor.mm3 ) < .000001f );
+	assert( std::abs( visitor.mm3 - total ) < .0000001 );
+	auto v = visitor;
+	v.signature = 23;
+	v.impact.toPeak = .1f;
+	v.age = .2f;
+	v.position = { .13f, .04f };
+	pool.trail.used = Furrow::count;
+	drawOut( pool, v, {}, dt, a, coat );
+	assert( v.mm3 == visitor.mm3 && pool.sum.traceLimits == 1 );
+	std::printf( "Contact radius %.4f to %.4f mm, longest aspect %.3f, travel %.2f mm, peak trace %.5f mm3. "
+				 "Pickup %.5f mm3.\n",
+				 initial, largest, longest, advance, smear, pool.sum.recoveredMm3 );
+}
+void duration( float wind ) {
+	const auto& a = base.data;
+	Registry world;
+	auto camera = world.create();
+	attach( world, camera, { 1896, 0, 0x46524f4e54454cULL } );
+	physics::field::Column air;
+	const auto stand = mount( {}, V3{ 1, 0, 0 }, a );
+	auto start = [&]( float rain, float airC, float humidity ) {
+		air.condition( { { -wind, 1.8f, 0 }, gravity, rain, 0, 0, airC, humidity } );
+	};
+	start( 1, 12, .87f );
+	constexpr unsigned minute = 60 * 120;
+	unsigned count = 0, peak = 0, total = 0, lo = ~0u, hi = 0;
+	double gap = 0., last = -1.;
+	bool uneven = false;
+	for ( unsigned i = 0; i < 15 * minute; ++i ) {
+		if ( i == 12 * minute )
+			start( 0, 23, .5f );
+		const bool roof = i >= 12 * minute || ( i >= 11 * minute && i % 1200 < 600 );
+		air.integrate( dt );
+		expose( world, camera, air, gravity, stand, dt, false, roof, []( V3, V3 ) { return false; } );
+		const auto& f = read( world, camera ).film();
+		assert( !f.sum.overflows && !f.sum.traceLimits && !f.contacts.excess );
+		assert( f.contacts.used <= 1 && ( !roof || !f.contacts.used ) );
+		if ( f.contacts.used ) {
+			const double now = ( i + double( f.contacts.events[0].fraction ) ) / 120.;
+			if ( last >= 0. ) {
+				const double delta = now - last;
+				assert( delta + .001 >= a.recoverySeconds * ( 1. - a.intervalVariation ) );
+				uneven |= gap > 0. && std::abs( gap - delta ) > 1.;
+				gap = delta;
+			}
+			last = now;
+			++count;
+			++total;
+		}
+		assert( total == f.sum.impacts );
+		if ( i % 2 ) {
+			Packet p{};
+			p.project( read( world, camera ), { 3840, 2160 }, 3840, 61.44, 457, 1.333f );
+			peak = std::max( peak, p.visible );
+		}
+		if ( i % minute + 1 == minute ) {
+			if ( i < 11 * minute ) {
+				lo = std::min( lo, count );
+				hi = std::max( hi, count );
+			}
+			count = 0;
+			const auto& s = f.sum;
+			assert( std::abs( f.storedMm3() + s.dryMm3 + s.lostMm3 - s.caughtMm3 ) <
+					.00005 * s.caughtMm3 + .000001 );
+			assert( s.impacts == s.merges + s.departures + s.evaporated + f.count );
+		}
+	}
+	const auto& f = read( world, camera ).film();
+	assert( lo >= 6 && hi <= 12 && uneven );
+	assert( !f.count && !f.trail.used && !active( read( world, camera ), air ) );
+	std::printf( "Wind %.1f full minutes %u..%u. Wet peak %u, %u first contacts. No sheltered admissions or "
+				 "stuck water.\n",
+				 wind, lo, hi, peak, total );
+}
+
 } // namespace
 int main() {
 	std::setbuf( stdout, nullptr );
@@ -131,4 +267,7 @@ int main() {
 	spectrum();
 	compare( 4.f );
 	compare( 9.f );
+	runAndCollect();
+	duration( 4.f );
+	duration( 9.f );
 }

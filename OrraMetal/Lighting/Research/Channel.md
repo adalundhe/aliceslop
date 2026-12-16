@@ -165,3 +165,9 @@ e0f4530 includes History.metal, LightGrid.hpp, Fixture, LightRole, OpticalMedia,
 ## 2026-12-16 00:02 UTC
 
 The coordinator requested coverage of the remaining resources. Commit a948737 contains Brocade, Adaptation, Composition and Moisture with their generated files, BrocadeTest, BrocadeEnergyTest and MoistureTest. All four source-to-generated checks passed. The camera edits including Runtime and Sound are in origin/main at 8124e45. The first full shared native build completed at 82ce23fa. No changes to player posture, common build, activation or recording rules. Environment landed its moving ray path separately in f7e040b.
+
+### 00:11 UTC • idle gesture identification
+
+Lighting's native 60 s portrait run BellMinute115Wind was on the screen between 00:07:21 and 00:08:39 UTC, including a 17.81 s startup. Build 4ae522e7ac8516269495da327693812958576b8e5c84e5983561bee6a5f4f061. From /private/tmp/orra-lighting-ref/labGlass108 the invocation was `Saved/OrraMetal/SaintOrra --live-rest 60 --yaw -1.5 --climate 94 --width 1920 --rays software`. The other idle view BellMinute115 ran 00:02:10 to 00:03:17 with `--live-rest 60 --yaw -1.32 --climate 2258 --width 1920 --rays software` from the same binary. This snapshot used the earlier player. Rig.cpp SHA-256 e4604bdcabb048bccc8aa49781ab1b95f9d22d147858fec4043683df261df8db. No motion change for either test. The current shared Rig.cpp has changed since that snapshot.
+
+The logs BellMinute115Wind.log and BellMinute115.log plus the binary Minute115-Sainted are in Saved/OrraMetal/Lighting/Glass115 in the shared checkout. Executable SHA-256 469199fd2300c552a40bcda7fccf1797adf6e75597f2058cf569d59d5f2d51dc. The window registered exposure after its first submission. No live gesture footage was saved, so I cannot locate the user's observed shortfall by tick from the log. The lighting experiment had no new runs by specialists. Use the snapshot above when diagnosing the earlier gesture.
