@@ -1,5 +1,7 @@
 #pragma once
+#ifndef __METAL_VERSION__
 #include "Physics/StreetFilm.h"
+#endif
 #ifdef __METAL_VERSION__
 namespace street_film {
 #else

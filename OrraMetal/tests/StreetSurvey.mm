@@ -346,8 +346,7 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 		check( header != nil, "Missing wet path interface" );
 		code = [[code stringByAppendingString:@"\n"] stringByAppendingString:header];
 	}
-	for ( NSString* include in @[ @"#include \"Lighting/Transport.h\"", @"#include \"Physics/StreetFilm.h\"" ] )
-		code = [code stringByReplacingOccurrencesOfString:include withString:@""];
+	// Compile the same headers as the concatenated game shader.
 	code = [code stringByReplacingOccurrencesOfString:@"#pragma once" withString:@""];
 	code = [@"#include <metal_stdlib>\nusing namespace metal;\n" stringByAppendingString:code];
 	code = [code

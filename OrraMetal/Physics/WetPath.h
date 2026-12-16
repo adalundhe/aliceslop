@@ -1,5 +1,7 @@
 #pragma once
+#ifndef __METAL_VERSION__
 #include "Lighting/Transport.h"
+#endif
 #ifdef __METAL_VERSION__
 namespace wet_path {
 using namespace metal;
