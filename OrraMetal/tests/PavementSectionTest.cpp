@@ -99,7 +99,48 @@ void ledge() {
 		p.seal();
 	} );
 }
+// Direct clipping on each side of every height must agree with the
+// stored limits, including a terrace next to a face that merely touches it.
+unsigned checkLimits( const Cut& cut, const Profile::Store& store, Profile p, const std::vector<double>& z ) {
+	const auto nodes = store[p];
+	unsigned ordinal = 0;
+	for ( double h : z ) {
+		if ( ordinal && nodes[ordinal - 1].z == float( h ) )
+			continue;
+		need( ordinal < nodes.size(), "Missing storage knot" );
+		const auto& node = nodes[ordinal++];
+		const auto upper = cut.at( h ), lower = cut.at( h, false );
+		need( node.z == float( h ) && node.v == float( upper.meanM ) && node.v == float( lower.meanM ) &&
+				  node.before == float( lower.fraction ) && node.after == float( upper.fraction ),
+			  "Wrong wetted area at a terrace" );
+	}
+	need( ordinal == nodes.size(), "Spurious receiver height" );
+	return ordinal;
+}
+void mixedLimits() {
+	Cut strip;
+	auto add = [&]( double lo, double mid, double hi ) {
+		const auto x = double( strip.pieces.size() );
+		strip.insert( { x, 0, lo }, { x + 1., 0, mid }, { x, 1, hi } );
+	};
+	add( -1., -1., -1. );
+	add( -1., -1., 0. );
+	add( -1., 0., 0. );
+	add( 0., 0., 0. );
+	add( -1., 0., 1. );
+	add( 0., 0., 1. );
+	add( 0., 1., 1. );
+	add( 1., 1., 1. );
+	Profile::Store store;
+	std::vector<double> heights;
+	auto p = strip.compile( store, 4., heights );
+	need( checkLimits( strip, store, p, heights ) == 3, "Terrace count" );
+	for ( const auto& x : store[p] )
+		need( x.after - x.before == .125f, "Wrong jump at a shared edge" );
+}
+
 void convergence() {
+	unsigned limits = 0;
 	double worstV = 0, worstA = 0, worstH = 0, integral[4]{};
 	int trials = 0;
 	for ( int n : { 1, 2, 4, 6, 8, 16, 32 } ) {
@@ -124,6 +165,7 @@ void convergence() {
 			for ( int x = 0; x < n; x++ ) {
 				const auto& c = g( x, y );
 				auto p = c.bed.compile( store, g.pitch * g.pitch, heights );
+				limits += checkLimits( c.bed, store, p, heights );
 				if ( x + 1 < n )
 					Gate::stitch( edges, c.edge[Patch::East], g( x + 1, y ).edge[Patch::West], g.pitch );
 				if ( y + 1 < n )
@@ -152,6 +194,7 @@ void convergence() {
 			need( std::abs( vv[i] - integral[i] ) < 5.e-9, "Changing resolution changed capacity" );
 		}
 	}
+	printf( "Both one-sided areas checked at %u heights\n", limits );
 	printf( "Storage checks %d, max volume/area %.9g m, fractional area %.9g, level %.9g m\n", trials, worstV,
 			worstA, worstH );
 	fflush( stdout );
@@ -213,6 +256,7 @@ void lift() {
 }
 } // namespace
 int main() {
+	mixedLimits();
 	lift();
 	horizontal();
 	analytic();

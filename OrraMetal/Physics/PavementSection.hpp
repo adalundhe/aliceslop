@@ -183,9 +183,22 @@ struct Cut {
 		for ( double h : heights ) {
 			if ( k.size() != p.first && k.back().z == float( h ) )
 				continue;
-			auto q = at( h );
-			k.push_back(
-				{ float( h ), float( q.meanM ), float( at( h, false ).fraction ), float( q.fraction ) } );
+			// A terrace is the only triangle whose wetted area jumps at
+			// one height. Integrate both limits in the same visit. Keep
+			// the sums in their original order even for very small cuts.
+			double volume = 0., before = 0., after = 0.;
+			for ( const auto& piece : pieces ) {
+				if ( h < piece.lowM )
+					continue;
+				const auto column = piece.at( h );
+				const double area = piece.areaCm2 * column.fraction;
+				volume += piece.areaCm2 * column.meanM;
+				if ( h > piece.lowM )
+					before += area;
+				after += area;
+			}
+			k.push_back( { float( h ), float( volume / areaCm2 ), float( before / areaCm2 ),
+						   float( after / areaCm2 ) } );
 		}
 		p.size = uint32_t( k.size() ) - p.first;
 		return p;
