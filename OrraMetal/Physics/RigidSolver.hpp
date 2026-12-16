@@ -302,7 +302,9 @@ struct Contact {
 			p.friction = std::min( 4.f, dry * factor );
 			p.ra = .01f * ( hit.point - A.centre );
 			p.rb = .01f * ( hit.point - B.centre );
-			p.external = target ? target->v + simd_cross( target->spin, p.rb ) : V3{};
+			p.external =
+				target ? target->v + simd_cross( target->spin, p.rb + .01f * target->motion.lever( fraction ) )
+					   : V3{};
 			p.penetration = hit.depth;
 		}
 	}

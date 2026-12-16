@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "SluiceMetal",
+  "fields": {
+    "massKg": "float",
+    "inertiaKgM2": "float",
+    "leverCm": "float",
+    "outsetCm": "float",
+    "solidKgM3": "float",
+    "dragCd": "float",
+    "contraction": "float",
+    "dropCd": "float"
+  },
+  "resources": [
+    {
+      "id": "CastTideLeaf",
+      "uuid": "269f5ebb-639f-4563-a67a-a5cbbf1052de",
+      "note": "Maya web, margins, three ribs and lugs. Signed solid volume 10020.5 cubic centimetres. Grey iron assumed 7200 kg per cubic metre. Dry mass, centroid and shaft moment from the reopened mesh, checked against independent block integrals. Drag and discharge coefficients are game estimates pending survey calibration.",
+      "values": {
+        "massKg": 72.1476,
+        "inertiaKgM2": 14.00775027,
+        "leverCm": 37.17935732,
+        "outsetCm": 0.1128311960,
+        "solidKgM3": 7200,
+        "dragCd": 1.15,
+        "contraction": 0.62,
+        "dropCd": 0.61
+      }
+    }
+  ]
+}
+

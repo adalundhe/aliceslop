@@ -201,7 +201,7 @@ struct Cast {
 		if ( t > limit || ( t == limit && hit.b && hit.b < target.id ) )
 			return;
 		const V3 point = probe.at( t ).centre - ( probe.initial.half.x + gap.cm ) * gap.n;
-		const V3 arm = .01f * ( point - m.at( t ).centre );
+		const V3 arm = .01f * ( point - m.at( t ).centre + m.lever( t ) );
 		const V3 speed =
 			probe.travel * ( .01f / ( span * SimulationTick ) ) - target.v - simd_cross( target.spin, arm );
 		if ( t == 0.f && simd_dot( speed, gap.n ) > 0.f )

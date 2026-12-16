@@ -23,6 +23,10 @@ inline void validate( const Shape& shape ) {
 }
 template <class T> inline void check( const T& o ) {
 	validate( o.shape );
+	if constexpr ( requires { o.pivotArmCm; } )
+		if ( !bounded( o.pivotArmCm, 1.e5f ) ||
+			 ( simd_any( o.pivotArmCm != V3{} ) && o.shape.kind != Geometry::Box ) )
+			throw std::invalid_argument( "Invalid prescribed pivot" );
 	if constexpr ( requires { o.halfSpineCm; } )
 		if ( !( o.halfSpineCm >= 0.f && o.halfSpineCm <= 1.e5f ) ||
 			 ( o.halfSpineCm && o.shape.kind != Geometry::Sphere ) )
@@ -153,43 +157,46 @@ struct Path {
 	// columns cannot recover a sub-micron corner after inverse rotation.
 	// A frame-only path has zero here and uses its matrix directly.
 	V4 sourceRotation{};
+	V3 orbitCm{};
+	V3 lever( float t ) const {
+		if ( !arcCm || t == 0.f || simd_all( orbitCm == V3{} ) )
+			return orbitCm;
+		return simd_act( simd_quaternion( rotate( identity, turn * t ) ), orbitCm );
+	}
 	Frame at( float t ) const {
-		Frame f = initial;
+		auto f = initial;
 		f.centre += t * travel;
-		if ( arcCm != 0.f && t != 0.f )
-			f.axes = simd_mul( simd_matrix3x3( simd_quaternion( rotate( identity, turn * t ) ) ), f.axes );
+		if ( arcCm != 0.f && t != 0.f ) {
+			const auto q = simd_quaternion( rotate( identity, turn * t ) );
+			f.axes = simd_mul( simd_matrix3x3( q ), f.axes );
+			if ( simd_any( orbitCm != V3{} ) )
+				f.centre += simd_act( q, orbitCm ) - orbitCm;
+		}
 		return f;
 	}
 	Path slice( float start, float span ) const {
 		if ( start == 0.f && span == 1.f )
 			return *this;
-		return { at( start ), travel * span, turn * span, arcCm * span, arcCm == 0.f ? sourceRotation : V4{} };
+		return { at( start ),	travel * span, turn * span, arcCm * span, arcCm == 0.f ? sourceRotation : V4{},
+				 lever( start ) };
 	}
 	Bounds bounds( float margin = skinCm ) const {
 		const V3 range = initial.extent() + ( arcCm + margin );
 		return swept( initial.centre, initial.centre + travel, range );
 	}
 };
-// An off-centre child follows its component, including between solver
-// endpoints. The same curve is used by contact detection and observers.
+// Connected free components retain their existing rotating centre
+// across every solver subinterval. Driven fittings share that path.
 struct OrbitPath : Path {
-	V3 orbitCm;
-	Frame at( float t ) const {
-		auto f = Path::at( t );
-		if ( arcCm && t )
-			f.centre += simd_act( simd_quaternion( rotate( identity, t * turn ) ), orbitCm ) - orbitCm;
-		return f;
-	}
-
+	OrbitPath() = default;
+	OrbitPath( const Path& p, V3 arm ) : Path( p ) { orbitCm += arm; }
 	OrbitPath interval( float start, float span ) const {
-		if ( start == 0.f && span == 1.f )
-			return *this;
-		Frame f = at( start );
-		const auto q = simd_quaternion( rotate( identity, turn * start ) );
-		if ( f.sphere && !arcCm )
-			f.axes = simd_mul( simd_matrix3x3( q ), initial.axes );
-		return { { f, travel * span, turn * span, arcCm * span, !arcCm ? sourceRotation : V4{} },
-				 simd_act( q, orbitCm ) };
+		auto segment = slice( start, span );
+		if ( segment.initial.sphere && !arcCm && start ) {
+			const auto q = simd_quaternion( rotate( identity, turn * start ) );
+			segment.initial.axes = simd_mul( simd_matrix3x3( q ), initial.axes );
+		}
+		return { segment, {} };
 	}
 };
 inline Path path( Frame f, V3 v, V3 spin, float seconds ) {
@@ -203,6 +210,12 @@ template <class T> inline Path path( const T& o, float seconds = SimulationTick 
 		halfSpineCm = o.halfSpineCm;
 	auto p =
 		path( frame( o.positionCm, o.shape, o.rotation, halfSpineCm ), o.velocityMps, o.angularRadS, seconds );
+	if constexpr ( requires { o.pivotArmCm; } ) {
+		if ( simd_any( o.pivotArmCm != V3{} ) ) {
+			p.orbitCm = o.pivotArmCm;
+			p.arcCm += simd_length( p.turn ) * simd_length( p.orbitCm );
+		}
+	}
 	if ( p.arcCm == 0.f && !p.initial.sphere )
 		p.sourceRotation = o.rotation;
 	return p;

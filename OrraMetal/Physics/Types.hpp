@@ -74,6 +74,9 @@ struct Collider {
 	// local Z from -halfSpineCm to +halfSpineCm. A zero span is a ball.
 	// This describes the contact shape only, never a free body's inertia.
 	float halfSpineCm = 0.f;
+	// For prescribed rotation about a separate shaft, velocityMps
+	// describes the shaft and this is the initial world-space lever.
+	V3 pivotArmCm{};
 };
 struct Collision {
 	uint64_t a = 0, b = 0;
@@ -91,6 +94,14 @@ struct Collision {
 	// Accumulated pair work with no single witness closes at step end.
 	bool workAtContact = false;
 	V4 firstRotationA = identity, firstRotationB = identity;
+	// Sphere queries report relative velocity for the actual displacement
+	// over [start,end]. Reconstruct the receiver with the same endpoints
+	// before applying a separate integration law at the time of impact.
+	// The rounded position difference can differ from nominal speed * dt.
+	V3 castReceiverMps( V3 fromCm, V3 toCm, float start, float end ) const {
+		const V3 cast = ( toCm - fromCm ) * ( .01f / ( ( end - start ) * SimulationTick ) );
+		return cast - relativeMps;
+	}
 };
 struct FluidBox {
 	uint64_t id = 0;
@@ -116,5 +127,8 @@ struct FluidSample {
 	float exposure{}, fractionOriginal{}, inflowPerS{}, renewalPerS{};
 	float evaporatedKgM2s{}, iceFraction{}, foam{};
 	double meanAgeSeconds{};
+	// Composition at the free surface. See properties() for the
+	// equation of state evaluated at the query depth.
+	double salinityGkg{}, viscosityPaS{}, tensionNm{};
 };
 } // namespace orra::physics

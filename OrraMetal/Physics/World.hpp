@@ -2,6 +2,7 @@
 #include "Types.hpp"
 #include "Passage.hpp"
 #include "StreetFilm.h"
+#include "GatePose.hpp"
 #include "Arrivals.hpp"
 #include "SurfaceDraw.h"
 #include "SurfaceService.hpp"
@@ -123,6 +124,8 @@ public:
 	V3 originCm() const;
 	bool rainBlocked( V3 fromWorldCm, V3 toWorldCm ) const;
 	uint64_t rainRevision() const;
+	uint64_t rainStaticKey() const;
+	size_t rainFixedWords() const;
 	std::span<const V4> rainPage() const;
 	// Body and query coordinates use the current simulation origin.
 	Entity member( uint64_t id ) const;
@@ -137,10 +140,15 @@ public:
 	std::span<const passage::Change> passages() const;
 	const Particles& particles() const;
 	FluidSample fluid( V3 localCm ) const;
+	// A gate belongs to a surveyed inlet. Index changes on page reload
+	// are not identities. Missing or incomplete surveys publish no pose.
+	drainage::GatePose stormGate( uint32_t portId ) const;
 	const Report& report() const;
 	const surface::Service& surfaceService() const;
 	water::WindSample waterWind( V3 localCm ) const;
 	uint64_t waterRevision() const;
+	uint64_t benchRevision() const;
+	size_t packBench( std::span<V4> output, V3 renderOriginCm ) const;
 	size_t liquidSurfaces( std::span<liquids::LiquidSurface>, V3 renderOriginCm ) const;
 	float waterBoundCm() const noexcept;
 	uint64_t filmRevision() const;

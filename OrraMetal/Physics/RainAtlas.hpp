@@ -28,8 +28,61 @@ class Atlas {
 		}
 	};
 
+	static uint64_t extend( uint64_t hash, std::span<const V4> rows ) {
+		for ( const auto& w : rows )
+			for ( int i = 0; i < 4; ++i )
+				hash = ( hash ^ std::bit_cast<uint32_t>( float( w[i] ) ) ) * 0x100000001b3ULL;
+		return hash;
+	}
+	struct Slot {
+		uint64_t id;
+		V3 pivot;
+	};
+	std::vector<Slot> attached;
+	size_t moving{};
+	uint64_t baseStamp{};
+	static Face hinged( const Collider& box ) {
+		const V4 q = box.rotation;
+		if ( box.shape.kind != Geometry::Box || q.y != 0 || q.z != 0 ||
+			 !( std::abs( simd_length_squared( q ) - 1.f ) < 1.e-5f ) )
+			throw std::logic_error( "Invalid hinged weather contact" );
+		const V3 pivot = box.positionCm - box.pivotArmCm, h = box.shape.halfCm;
+		const float arc = simd_length( box.pivotArmCm.yz ) + simd_length( h.yz ) + .025f;
+		const float dx = h.x + .025f;
+		return { { box.positionCm.x - dx, pivot.y - arc, box.positionCm.x + dx, pivot.y + arc },
+				 simd_make_float4( box.positionCm, 0.f ),
+				 simd_make_float4( h, 1.f - 2.f * q.x * q.x ),
+				 { pivot.z - arc, pivot.z + arc, 4.f, q.x == 0.f ? 0.f : 2.f * q.x * q.w } };
+	}
+	void finish() {
+		stamp = extend( baseStamp, page().subspan( moving ) );
+		if ( !stamp )
+			stamp = 1;
+	}
+
 public:
-	void publish( const Shelter& screens, std::span<const Collider> solids ) {
+	// Geometry and pose are separate revisions. No cell memberships
+	// or stationary payloads change as a plate swings.
+	uint64_t staticKey() const { return baseStamp; }
+	size_t fixedWords() const { return moving; }
+	void swing( std::span<const Collider> plates ) {
+		if ( plates.size() != attached.size() )
+			throw std::logic_error( "Lost moving rain surface" );
+		size_t row = moving;
+		for ( size_t i = 0; i < attached.size(); ++i, row += stride ) {
+			const auto& p = plates[i];
+			const Face f = hinged( p );
+			if ( p.id != attached[i].id || simd_any( f.axes.xyz != words[row + 2].xyz ) ||
+				 simd_distance( attached[i].pivot, p.positionCm - p.pivotArmCm ) > .01f )
+				throw std::logic_error( "Moving rain topology needs publication" );
+			words[row + 1] = f.centre;
+			words[row + 2].w = f.axes.w;
+			words[row + 3].w = f.flags.w;
+		}
+		finish();
+	}
+	void publish( const Shelter& screens, std::span<const Collider> solids,
+				  std::span<const Collider> plates = {} ) {
 		std::vector<Face> faces;
 		faces.reserve( screens.size() + solids.size() );
 		screens.forEach( [&]( const auto& p ) {
@@ -44,6 +97,11 @@ public:
 			const auto lo = obstacle.positionCm - obstacle.shape.halfCm;
 			const auto hi = obstacle.positionCm + obstacle.shape.halfCm;
 			faces.push_back( { { lo.x, lo.y, hi.x, hi.y }, {}, {}, { lo.z, hi.z, 3.f, 0.f } } );
+		}
+		attached.clear();
+		for ( const auto& plate : plates ) {
+			attached.push_back( { plate.id, plate.positionCm - plate.pivotArmCm } );
+			faces.push_back( hinged( plate ) );
 		}
 		static constexpr unsigned header = 1 + side * side;
 		words.assign( header, V4{ 0, 0, -std::numeric_limits<float>::max(), 0 } );
@@ -75,12 +133,9 @@ public:
 			words[row++] = f.axes;
 			words[row++] = f.flags;
 		}
-		stamp = 0xcbf29ce484222325ULL;
-		for ( const auto& w : words )
-			for ( int i = 0; i < 4; ++i )
-				stamp = ( stamp ^ std::bit_cast<uint32_t>( float( w[i] ) ) ) * 0x100000001b3ULL;
-		if ( !stamp )
-			stamp = 1;
+		moving = words.size() - plates.size() * stride;
+		baseStamp = extend( 0xcbf29ce484222325ULL, page().first( moving ) );
+		finish();
 	}
 	uint64_t revision() const { return stamp; }
 	std::span<const V4> page() const { return words; }

@@ -10,12 +10,17 @@ Pipeline solidPass = nil, solidDepth = nil, volumePass = nil;
 struct PhysicsPage {
 	physics::air_motion::History wind{};
 	Buf canopy = nil;
-	uint64_t rainRevision{};
+	uint64_t rainRevision{}, rainBase{};
+	size_t rainWords{};
+	bool independentRain{};
 	Buf packets = nil, fieldEvidence = nil, fieldWork = nil;
 	unsigned fieldGroups = 0;
 	unsigned fieldCount = 0;
 	Buf instances = nil, water = nil, priorWater = nil, layers = nil;
 	size_t waterWords{};
+	Buf bench = nil, priorBench = nil;
+	size_t benchWords{};
+	uint64_t benchRevision{};
 	float waterBoundCm{}, priorBoundCm{};
 	dispatch_semaphore_t ready = nullptr;
 	V3 origin{};
@@ -234,6 +239,16 @@ void makePhysics() {
 										   options:MTLResourceStorageModeShared];
 		need( page.priorWater != nil, "Prior water geometry allocation" );
 		page.priorWater.label = @"Last submitted hydraulic surface";
+		auto reserveWalk = [&]() {
+			Buf buf = [gpu newBufferWithLength:sizeof( V4 ) * physics::bench_skin::capacity
+									   options:MTLResourceStorageModeShared];
+			need( buf != nil, "Interceptor free surface allocation" );
+			return buf;
+		};
+		page.bench = reserveWalk();
+		page.priorBench = reserveWalk();
+		page.bench.label = @"Current interceptor shelf";
+		page.priorBench.label = @"Last submitted interceptor shelf";
 		page.layers = [gpu newBufferWithLength:sizeof( SurfaceDraw ) options:MTLResourceStorageModeShared];
 		page.layers.label = @"Receiver charts, abrasion, compression and dust";
 		page.media =
@@ -287,6 +302,13 @@ void preparePhysics() {
 		need( n > 0 && n <= physics::StreetFilm::maxWords, "Incomplete paving film" );
 		page.filmRevision = dynamics.filmRevision();
 	}
+	if ( !page.valid || simd_any( page.origin != origin ) || page.benchRevision != dynamics.benchRevision() ) {
+		const size_t count = dynamics.packBench(
+			{ static_cast<V4*>( page.bench.contents ), physics::bench_skin::capacity }, origin );
+		need( count > 0 && count <= physics::bench_skin::capacity, "Incomplete interceptor packet" );
+		page.benchWords = count;
+		page.benchRevision = dynamics.benchRevision();
+	}
 	if ( !page.valid || waterHistory.active() || simd_any( page.origin != origin ) ||
 		 page.waterRevision != dynamics.waterRevision() ) {
 		size_t packed =
@@ -330,6 +352,9 @@ void preparePhysics() {
 		  "Missing previous water state" );
 	std::memcpy( page.priorWater.contents, drawn.water.contents, sizeof( V4 ) * drawn.waterWords );
 	page.priorBoundCm = drawn.waterBoundCm;
+	need( drawn.benchWords > 0 && drawn.benchWords <= physics::bench_skin::capacity,
+		  "Missing previous interceptor state" );
+	std::memcpy( page.priorBench.contents, drawn.bench.contents, sizeof( V4 ) * drawn.benchWords );
 	packingCost.add( 1000. * seconds( readyTime ), ticks );
 }
 void bindParticleLight( Encoder e ) {

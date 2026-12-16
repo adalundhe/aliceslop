@@ -35,8 +35,7 @@ inline Resistance resistance( Material material, float radiusCm, float airKgM3 )
 }
 // The short axis lies along the air-relative flow. Bound deformation at
 // the measured end of the rain sizes. This is a mean, not breakup.
-inline float waterAspect( float radiusCm, float airKgM3, float speedSquared ) {
-	constexpr float tensionNPerM = .07274f;
+inline float waterAspect( float radiusCm, float airKgM3, float speedSquared, float tensionNPerM = .07274f ) {
 	const float weber = airKgM3 * speedSquared * ( .02f * radiusCm ) / tensionNPerM;
 	return 1.f / ( 1.f + std::min( .42f, .060f * weber ) );
 }

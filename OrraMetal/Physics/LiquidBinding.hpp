@@ -59,6 +59,10 @@ struct State {
 		s.localDensityKgM3 = here.densityKgM3;
 		s.temperatureK = surface.kelvin;
 		s.material = box.condition.material;
+		s.viscosityPaS = surface.viscosityPaS;
+		s.tensionNm = surface.tensionNm;
+		if ( profile )
+			s.salinityGkg = profile->data.salinityGkg;
 		return s;
 	}
 };

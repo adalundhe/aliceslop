@@ -45,7 +45,17 @@ inline float entry( Page row, V3 a, V3 b, bool fromSky ) {
 	if ( meta.z > 2.5f ) {
 		// Closed solid. A horizontal segment touching only a boundary
 		// does not enter the occupied interior.
-		const V3 lo{ bounds.x, bounds.y, meta.x }, hi{ bounds.z, bounds.w, meta.y };
+		V3 lo{ bounds.x, bounds.y, meta.x }, hi{ bounds.z, bounds.w, meta.y };
+        if(meta.z>3.5f){
+            // The containing cell covers the full hinge arc. Test against
+            // the occupied iron at this pose only, including at rest.
+            const V3 p=a-row[1].xyz,q=b-row[1].xyz;
+            const float s=meta.w,c=row[2].w;
+            a=V3{p.x,c*p.y+s*p.z,c*p.z-s*p.y};
+            b=V3{q.x,c*q.y+s*q.z,c*q.z-s*q.y};
+            hi=row[2].xyz;
+            lo=-hi;
+        }
 		float first = 0.f, last = 1.f;
 		for ( int i = 0; i < 3; ++i ) {
 			const float d = b[i] - a[i];

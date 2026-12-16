@@ -53,6 +53,7 @@ void makeField() {
 		page.fieldEvidence.label = @"Particle footprint witnesses";
 	}
 }
+#include "RainUpload.inl"
 void prepareField( PhysicsPage& page ) {
 	const physics::field::Observer observer{ origin, view.now.eyes.xyz, view.now.clip, cut };
 	std::span<FieldBatch> rows{ static_cast<FieldBatch*>( page.packets.contents ), fieldCapacity };
@@ -71,26 +72,8 @@ void prepareField( PhysicsPage& page ) {
 	page.fieldGroups = physics::field::schedule(
 		rows.first( page.fieldCount ), { static_cast<unsigned*>( page.fieldWork.contents ), fieldWorkLimit } );
 	maxFieldBlocks = std::max( maxFieldBlocks, page.fieldCount );
-	// One immutable copy per published district. All in-flight pages
-	// keep the old MTLBuffer alive until their own GPU completion.
-	if ( page.fieldCount && ( !page.canopy || page.rainRevision != dynamics.rainRevision() ) ) {
-		page.canopy = nil;
-		page.rainRevision = dynamics.rainRevision();
-		for ( auto& sibling : physicsPages )
-			if ( sibling.canopy && sibling.rainRevision == page.rainRevision ) {
-				page.canopy = sibling.canopy;
-				break;
-			}
-		if ( !page.canopy ) {
-			const auto data = dynamics.rainPage();
-			need( !data.empty() && page.rainRevision, "Missing weather geometry" );
-			page.canopy = [gpu newBufferWithBytes:data.data()
-										   length:data.size_bytes()
-										  options:MTLResourceStorageModeShared];
-			need( page.canopy, "Weather geometry allocation" );
-			page.canopy.label = @"Roofs, walls and soffits";
-		}
-	}
+	if ( page.fieldCount )
+		prepareRain( page );
 	if ( page.fieldEvidence && page.fieldCount )
 		std::memset( page.fieldEvidence.contents, 0, page.fieldGroups * 16 );
 }

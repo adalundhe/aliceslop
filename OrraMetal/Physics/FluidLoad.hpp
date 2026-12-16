@@ -1,5 +1,6 @@
 #pragma once
 #include "RigidMass.hpp"
+#include "Enthalpy.hpp"
 #include "WaveModes.hpp"
 #include "Resources/Generated/FluidResponse.hpp"
 #include <limits>
@@ -49,11 +50,112 @@ struct Cargo {
 	uint64_t id{};
 	double kg{};
 };
+// Physical source of an admitted drop. A prescribed column has no
+// associated phase or temperature. Its density and tension still apply.
+struct Parcel {
+	uint64_t source{};
+	Uuid material{};
+	double temperatureK{}, pressurePa{};
+	float densityKgM3{}, tensionNm{};
+	bool valid() const {
+		return source && std::isfinite( densityKgM3 ) && densityKgM3 > 0.f && std::isfinite( tensionNm ) &&
+			   tensionNm > 0.f && std::isfinite( temperatureK + pressurePa ) && temperatureK >= 0. &&
+			   pressurePa >= 0. && ( !material || ( temperatureK > 0. && pressurePa > 0. ) );
+	}
+};
+
+// Extensive enthalpy and dissolved mass follow the admitted ticket,
+// independent of page lifetime or a change of receiver.
+struct Condensed {
+	liquids::Charge retained{};
+	// Keep the actual specific volume used for the hydraulic debit.
+	// Particle and shading caches are rounded only for display.
+	double iceKg{}, densityKgM3{};
+	static Condensed launch( const Parcel& p, double kg ) {
+		if ( !p.material )
+			return {};
+		const auto profile = resources::LiquidMaterial::find( p.material );
+		if ( !profile )
+			throw std::logic_error( "Missing airborne material" );
+		return { liquids::charge( *profile, p.temperatureK, p.pressurePa, kg ), 0., p.densityKgM3 };
+	}
+};
+struct ThermalReceipt {
+	Cargo issued{}, remaining{};
+	Parcel start{}, end{};
+	Condensed before{}, after{};
+	// Vapor enthalpy already includes sensible and latent terms. heatJ
+	// is net accepted heat from air into this parcel. rejectedJ stays
+	// with the gas. Vapor has its own momentum and never becomes export.
+	double heatJ{}, vaporKg{}, vaporJ{}, rejectedJ{};
+	V3 pointCm{}, vaporNs{};
+	float begin{}, fraction{};
+	// A negative mass moment marks an isolated source without a
+	// residence history. Zero is a valid epoch on an authored chart.
+	double vaporBirthKgS = -1., vaporOriginalKg{};
+};
+struct Suspended {
+	Cargo cargo{};
+	Parcel source{};
+	float radiusCm{};
+};
+struct UncoupledGas {};
+inline constexpr unsigned maxFlights = 1024;
+// One read-only receipt before the velocity changes at contact.
+// A solid ID is a generation-qualified receiver from the sweep.
+// Its destination parcel remains empty. Only the authority that
+// accepts a Transfer may move these kilograms into another ledger.
+enum class Landing : uint8_t { Exit, Solid, Liquid, Expired, Roof };
+enum class Disposition : uint8_t { Return, Transfer, Denied };
+struct SettlementArrival {
+	Cargo cargo;
+	Parcel source, destination;
+	uint64_t receiver{};
+	Landing landing{};
+	float fraction{};
+	V3 pointCm{}, momentumNs{}, relativeNs{};
+	Condensed condensed{};
+	// A valid hydraulic support can be empty. The recipient decides if
+	// it can accept delivery or must park the unmodified incoming charge.
+	int site = -1;
+	liquids::Charge resident{};
+	V3 normal{}; // Upward support normal of a non-rigid roof.
+	// Extensive residence history of the actual returning charge.
+	double birthKgS = -1., originalKg{};
+	liquids::Portion incoming() const {
+		if ( !source.material || !condensed.retained.massKg )
+			return {};
+		return { resources::LiquidMaterial::find( source.material ), condensed.retained, source.pressurePa,
+				 condensed.densityKgM3 };
+	}
+};
+struct SameMaterial {
+	Disposition operator()( const SettlementArrival& a ) const {
+		if ( a.landing == Landing::Exit )
+			return Disposition::Transfer;
+		if ( a.landing != Landing::Liquid )
+			return Disposition::Denied;
+		const auto& p = a.source;
+		const auto& q = a.destination;
+		// Prescribed columns have no material or energy equation.
+		// State-bearing arrivals need explicit authority for mixing.
+		if ( !p.material && !q.material )
+			return Disposition::Return;
+		const auto profile = resources::LiquidMaterial::find( p.material );
+		if ( !profile || a.condensed.iceKg > 0. ||
+			 a.condensed.retained.saltKg != a.cargo.kg * .001 * profile->data.salinityGkg )
+			return Disposition::Denied;
+		return p.material == q.material && p.temperatureK == q.temperatureK && p.pressurePa == q.pressurePa
+				   ? Disposition::Return
+				   : Disposition::Denied;
+	}
+};
 struct Splash {
 	Cargo cargo{};
 	uint64_t reach{}, seed{};
 	V3 positionCm{}, velocityMps{};
 	float radiusCm{}, start{};
+	Parcel parcel{};
 };
 enum class Admission : uint8_t { Denied, Accepted };
 
@@ -280,13 +382,18 @@ static_assert( validResponse( standard.data ) );
 struct Sheet {
 	float speedMps{}, meanRadiusCm{};
 	unsigned count{};
+	double viscousJkg{};
 };
-inline Sheet sheet( float radiusCm, float depthM, float downwardMps, float gravity, float density,
-					const Response& d ) {
-	const float R = .01f * radiusCm;
+inline float sheetThickness( float R, float depthM, float gravity, float density, const Response& d ) {
 	float thickness = std::min( d.sheetRadiusRatio * R, depthM );
 	if ( gravity > 0 )
 		thickness = std::min( thickness, std::sqrt( d.tensionNm / ( density * gravity ) ) );
+
+	return thickness;
+}
+inline Sheet sheetAtThickness( float radiusCm, float thickness, float downwardMps, float density,
+							   const Response& d ) {
+	const float R = .01f * radiusCm;
 	if ( !( thickness > 0 && downwardMps > 0 ) )
 		return {};
 	const float speed = d.sheetSpeedRatio * downwardMps;
@@ -297,6 +404,43 @@ inline Sheet sheet( float radiusCm, float depthM, float downwardMps, float gravi
 	const float quarter = std::sqrt( std::sqrt( we ) );
 	return { std::sqrt( free ), d.spraySizeRatio * radiusCm / quarter,
 			 unsigned( std::min( 16.f, d.sprayYield * quarter * quarter * quarter ) ) };
+}
+
+// Inviscid curtain. Kept as an upper bound and independent control.
+inline Sheet sheet( float radiusCm, float depthM, float downwardMps, float gravity, float density,
+					const Response& d ) {
+
+	return sheetAtThickness( radiusCm, sheetThickness( .01f * radiusCm, depthM, gravity, density, d ),
+							 downwardMps, density, d );
+}
+// Free expansion after emergence. A wall jet already paid for its
+// wetted climb and never enters this branch. The assumed biaxial
+// strain rate is speed / spread. Integrating its Newtonian dissipation
+// 6 nu (speed / spread)^2 from thickness to impact radius gives a
+// speed decrement independent of rendering or solver frequency.
+inline double stretchLossMps( double fromM, double toM, double nuM2s ) {
+	return 6. * nuM2s * ( ( toM - fromM ) / toM ) / fromM;
+}
+inline Sheet entrySheet( float radiusCm, float depthM, float downwardMps, float gravity, float density,
+						 const Response& d ) {
+	const float radius = .01f * radiusCm;
+	if ( !( radius > 0 && density > 0 && downwardMps > 0 && d.viscosityPaS >= 0 ) )
+		return {};
+	const float h = sheetThickness( radius, depthM, gravity, density, d );
+	if ( !( h > 0 ) )
+		return {};
+	const float v0 = d.sheetSpeedRatio * downwardMps;
+	const double loss = stretchLossMps( h, radius, double( d.viscosityPaS ) / density );
+	if ( !( v0 > loss ) )
+		return {};
+	const float speed = float( v0 - loss );
+	const float equivalent = std::min( downwardMps, speed / d.sheetSpeedRatio );
+	auto out = sheetAtThickness( radiusCm, h, equivalent, density, d );
+	if ( out.count ) {
+		const double after = d.sheetSpeedRatio * equivalent;
+		out.viscousJkg = .5 * ( double( v0 ) - after ) * ( double( v0 ) + after );
+	}
+	return out;
 }
 inline double dropKg( float radiusCm, float density ) {
 	const double r = double( radiusCm ) * .01;

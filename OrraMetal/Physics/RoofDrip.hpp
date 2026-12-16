@@ -1,5 +1,7 @@
 #pragma once
 #include "RoofRelease.hpp"
+#include "Boundary.hpp"
+#include "RoofInventory.hpp"
 #include "LiquidFlux.hpp"
 #include "City.hpp"
 #include "StaticTile.hpp"
@@ -42,10 +44,15 @@ struct Lip {
 	V3 a{}, b{}, uphill{}, top{}, span{}, rainCm{};
 	float areaM2{};
 	uint32_t id{};
+	// A genuine channel constrains exit direction. This is the predicted
+	// reach at rest. Only a subsequent sweep can grant a delivery.
+	uint64_t projectedReach{};
+	V3 outlet{};
 	bool operator==( const Lip& l ) const {
 		return id == l.id && areaM2 == l.areaM2 && simd_all( a == l.a ) && simd_all( b == l.b ) &&
 			   simd_all( uphill == l.uphill ) && simd_all( top == l.top ) && simd_all( span == l.span ) &&
-			   simd_all( rainCm == l.rainCm );
+			   simd_all( rainCm == l.rainCm ) && projectedReach == l.projectedReach &&
+			   simd_all( outlet == l.outlet );
 	}
 };
 inline float det( V2 a, V2 b ) {
@@ -57,11 +64,47 @@ inline double planM2( const Lip& l ) {
 inline bool valid( const Lip& l ) {
 	const auto point = []( V3 p ) { return simd_length_squared( p ) < 1.e14f; };
 	const auto gross = planM2( l );
+	if ( l.projectedReach ) {
+		if ( !( l.outlet.z < 0 && std::abs( simd_length_squared( l.outlet ) - 1.f ) < 1.e-4f ) )
+			return false;
+	} else if ( simd_any( l.outlet != V3{} ) )
+		return false;
 	return l.id && l.areaM2 > 0 && l.areaM2 <= gross * 1.00001 && gross <= 1.e5 && point( l.a ) &&
 		   point( l.b ) && point( l.rainCm ) && point( l.top ) && l.a.z == l.b.z && l.a.z <= l.top.z &&
 		   l.span.z == 0 && l.uphill.z > 0 && l.uphill.z <= 20000 && simd_length_squared( l.uphill.xy ) >= 1 &&
 		   simd_length_squared( l.uphill.xy ) <= 1.e10f && simd_length_squared( l.b - l.a ) >= 1 &&
 		   simd_length_squared( l.b - l.a ) <= 1.e10f;
+}
+inline Lip place( const City::Drip& d, V3 origin ) {
+	return { d.a + origin, d.b + origin,	  d.uphill, d.top + origin,
+			 d.spanCm,	   d.rainCm + origin, d.areaM2, d.id };
+}
+// Join in the published local frame before adding the large world
+// offset. The collector gives the true launch segment half a cm
+// clearance outwards and downwards from the physical mouth.
+template <class Site>
+inline void appendCatchments( std::vector<Lip>& markers, const Site& city, const City::Parcel& p ) {
+	const auto initial = markers.size();
+	for ( const auto& d : city.drips( p ) )
+		markers.push_back( place( d, p.origin ) );
+	if constexpr ( requires { city.falls( p ); } ) {
+		const auto list = city.drips( p );
+		for ( const auto& f : city.falls( p ) ) {
+			const auto found =
+				std::find_if( list.begin(), list.end(), [&]( const auto& d ) { return d.id == f.dripId; } );
+			if ( found == list.end() )
+				throw std::invalid_argument( "Orphaned outlet" );
+			auto& lip = markers[initial + size_t( found - list.begin() )];
+			const auto direction = simd_make_float3( simd_normalize( found->uphill.xy ), 1.f );
+			const auto mouth = .5f * ( found->a + found->b + direction );
+			if ( lip.projectedReach || !( simd_distance( f.mouth, mouth ) < .13f ) )
+				throw std::invalid_argument( "Detached or duplicate outlet" );
+			lip.projectedReach = liquidId( city, p, f.waterBoundary );
+			lip.outlet = f.tangent;
+			if ( !valid( lip ) )
+				throw std::invalid_argument( "Invalid outlet" );
+		}
+	}
 }
 struct Panel {
 	double areaM2{}, outletWidthM{}, fallM{};
@@ -91,6 +134,14 @@ struct Storage {
 	uint64_t version{}, issued{};
 	bool seeded{}, running{};
 	Release delayed{};
+	Reservoirs thermal{};
+	liquids::Charge inventory() const {
+		auto q = thermal.panel.held;
+		q += thermal.lip.held;
+		q += delayed.water.held;
+		return q;
+	}
+	double iceKg() const { return thermal.panel.phase.iceKg + thermal.lip.phase.iceKg; }
 	double total() const { return roofM3 + lipM3 + delayed.volumeM3; }
 };
 using Roof = Instance<Data, Lip, Traits, Storage>;
@@ -98,13 +149,25 @@ struct Conditions {
 	surface_flux::Flux flux{};
 	V3 gravity{};
 	float wetness{};
+	Interface sky{};
 };
-inline Conditions exposure( const weather::Climate& sky, V3 gravity, const Data& d ) {
+inline Conditions exposure( const weather::Climate& sky, V3 gravity, const Data& d,
+							const liquids::storage::Source& source = {}, std::optional<double> rainK = {},
+							std::optional<surface_flux::Rain> measured = {} ) {
 	if ( !( sky.wetness >= 0 && sky.wetness <= 1 ) || sky.sheltered )
 		throw std::invalid_argument( "Expected upstream exterior weather" );
-	return { surface_flux::supply( sky.liquid(), sky.airC, sky.relativeHumidity, sky.windMps, gravity,
-								   d.dryingScale ),
-			 gravity, sky.wetness };
+	Conditions c{ surface_flux::supply( sky.liquid(), sky.airC, sky.relativeHumidity, sky.windMps, gravity,
+										d.dryingScale, measured ),
+				  gravity, sky.wetness };
+	if ( source ) {
+		c.sky.air = gas::ambient( sky.airC, sky.relativeHumidity, source.pressurePa );
+		c.sky.windMps = sky.windMps;
+		if ( c.flux.rainMps > 0. ) {
+			const auto drop = rainfall::temperature( sky.airC, sky.relativeHumidity, source.pressurePa, rainK );
+			c.sky.perM3 = liquids::charge( liquids::fresh, drop.kelvin, source.pressurePa, rho );
+		}
+	}
+	return c;
 }
 
 // The SWMM reservoir uses plan area and plan grade in SI. Scale the
@@ -144,12 +207,12 @@ inline double drain( double mobileM3, double seconds, const Flow& f ) {
 }
 // Yildirim, Xu & Basaran's low-rate fit. The outer radius describes
 // pinning. The inner radius controls the initial flowing cross section.
-inline double dropVolume( double outerRadiusM, double gravity ) {
+inline double dropVolume( double outerRadiusM, double gravity, double density = rho, double sigma = tension ) {
 	if ( !( gravity > 0 && outerRadiusM > 0 ) )
 		return std::numeric_limits<double>::infinity();
-	const double bond = rho * gravity * outerRadiusM * outerRadiusM / tension;
+	const double bond = density * gravity * outerRadiusM * outerRadiusM / sigma;
 	const double hold = outerRadiusM * outerRadiusM * outerRadiusM * std::pow( 3.60 / bond, 3. / 2.81 );
-	return std::min( hold, 2. * pi * outerRadiusM * tension / ( rho * gravity ) );
+	return std::min( hold, 2. * pi * outerRadiusM * sigma / ( density * gravity ) );
 }
 struct Detachment {
 	double volumeM3{}, heightM{}, speedMps{}, diameterM{};
@@ -157,25 +220,25 @@ struct Detachment {
 	graph::LipFlow::Outputs regime{};
 };
 inline Detachment detach( const Roof& lip, const Flow& f, double outM3, double wetDepthM, double seconds,
-						  double tipM3, bool continuing ) {
+						  double tipM3, bool continuing, double density = rho, double sigma = tension ) {
 	const auto& d = lip.base->data;
 	const double ratio = double( d.wettedDiameterMm ) / d.edgeDiameterMm;
 	const double diameter = lip.variant.edgeM;
-	const double volume = dropVolume( .5 * ratio * diameter, f.normal );
+	const double volume = dropVolume( .5 * ratio * diameter, f.normal, density, sigma );
 	if ( !( f.normal > 0 && seconds > 0 ) )
 		return { volume };
 	// The unstable wavelength of an ideal hanging sheet supplies a
 	// spacing scale. Width and construction determine the number of
 	// unresolved feed paths, independently of transport strand count.
-	const double spacing = 2. * pi * std::sqrt( 2. * tension / ( rho * f.normal ) ) * d.groupSpacing;
+	const double spacing = 2. * pi * std::sqrt( 2. * sigma / ( density * f.normal ) ) * d.groupSpacing;
 	const auto count = std::max( 1u, unsigned( std::ceil( f.outletWidthM / spacing ) ) );
 	const double supply = outM3 / seconds, q = supply / count;
 	const double u = wetDepthM > 0 ? supply / ( f.sheetWidthM * wetDepthM ) : 0.;
 	const double limit = std::sqrt( std::min( u * u, 2. * f.head ) + 2. * f.normal * f.fallM );
 	const double speed = std::min( limit, 4. * q / ( pi * diameter * diameter ) );
 	const double actual = speed > 0 ? std::sqrt( 4. * q / ( pi * speed ) ) : diameter;
-	const double weber = rho * speed * speed * actual / tension;
-	const double bondProduct = rho * f.normal * actual * actual * ratio / ( 2. * tension );
+	const double weber = density * speed * speed * actual / sigma;
+	const double bondProduct = density * f.normal * actual * actual * ratio / ( 2. * sigma );
 	const auto regime = graph::LipFlow::evaluate( { float( weber ), float( bondProduct ), float( ratio ),
 													continuing, d.recedeRatio, float( tipM3 / volume ) } );
 	return { volume, wetDepthM, speed, actual, count, regime };
@@ -187,23 +250,54 @@ struct Plan {
 	Storage next{};
 	double initialM3{}, incidentM3{}, evaporatedM3{};
 	bool offer{}, active{};
+	Transfer transfer{};
 };
-inline void wet( Plan& plan, const Lip& l, const auto& f, const Conditions& c, double dt ) {
+inline void wet( Plan& plan, const Lip& l, const auto& f, const Conditions& c, double dt,
+				 const Traits& shape ) {
 	if ( !( dt > 0 ) )
 		return;
 	auto& s = plan.next;
 	const double rain = dt * c.flux.rainMps * l.areaM2;
-	s.roofM3 += rain;
 	plan.incidentM3 += rain;
-	// Exposed area shrinks to the wetted lip after the panel dries.
-	// Keep refused packets intact for a later exactly-once handoff.
-	const double potential = dt * c.flux.dryMps;
-	const double dryPanel = std::min( s.roofM3, potential * f.areaM2 );
-	const double dryLip =
-		std::min( s.lipM3, std::min( potential * f.outletWidthM * f.fallM, potential * f.areaM2 - dryPanel ) );
-	s.roofM3 -= dryPanel;
-	s.lipM3 -= dryLip;
-	plan.evaporatedM3 += dryPanel + dryLip;
+	auto& t = s.thermal;
+	if ( t.source ) {
+		// Cool only the inventory present before this receipt. Use the
+		// physical panel for heat transfer and its projection for rain.
+		const double area = .0001 * simd_length( simd_cross( l.span, l.uphill ) );
+		const double run = .01 * simd_length( l.uphill );
+		const double width = f.outletWidthM;
+		const double hem = std::max( f.fallM, shape.edgeM );
+		const auto areaFor = [&]( const liquids::storage::Pool& pool, double areaM2, double retainedM3 ) {
+			const double covered = pool.held.massKg / rho;
+			return areaM2 * ( retainedM3 > 0. ? std::min( 1., covered / retainedM3 ) : 1. );
+		};
+		const double wind = simd_length( c.sky.windMps ) * std::min( 1., l.areaM2 / f.areaM2 );
+		const double panel = areaFor( t.panel, area, shape.retentionM3 );
+		const double lip = areaFor( t.lip, width * hem, width * hem * shape.edgeM );
+		cool( t.panel, t.source, c.sky, { run, panel, wind, gas::Geometry::Film }, dt, plan.transfer );
+		cool( t.lip, t.source, c.sky, { hem, lip, wind, gas::Geometry::Film }, dt, plan.transfer );
+		if ( rain > 0. ) {
+			if ( !( c.sky.perM3.massKg > 0. ) )
+				throw std::invalid_argument( "Missing precipitation charge" );
+			const auto q = liquids::storage::scaled( c.sky.perM3, rain );
+			receiveLiquid( t.panel, t.source, q, plan.transfer );
+			plan.transfer.incident += q;
+		}
+		s.roofM3 = t.panel.volume();
+		s.lipM3 = t.lip.volume();
+		plan.evaporatedM3 = plan.transfer.vaporKg / rho;
+	} else {
+		s.roofM3 += rain;
+		// Exposed area shrinks to the wetted lip after the panel dries.
+		// Keep refused packets intact for a later exactly-once handoff.
+		const double potential = dt * c.flux.dryMps;
+		const double dryPanel = std::min( s.roofM3, potential * f.areaM2 );
+		const double dryLip = std::min(
+			s.lipM3, std::min( potential * f.outletWidthM * f.fallM, potential * f.areaM2 - dryPanel ) );
+		s.roofM3 -= dryPanel;
+		s.lipM3 -= dryLip;
+		plan.evaporatedM3 += dryPanel + dryLip;
+	}
 	s.elapsedS += dt;
 	s.remainingS = std::max( 0., s.remainingS - dt );
 }
@@ -216,9 +310,24 @@ inline void serve( Plan& plan, const Roof& lip, const Flow& f, double ageS ) {
 	s.elapsedS = 0;
 	s.remainingS = periodS;
 	const double mobile = std::max( 0., s.roofM3 - lip.variant.retentionM3 );
-	const double out = drain( mobile, dt, f );
-	s.roofM3 -= out;
-	s.lipM3 += out;
+	double out = drain( mobile, dt, f );
+	auto& t = s.thermal;
+	if ( t.source ) {
+		const double run = .01 * simd_length( l.uphill );
+		const double surface = .0001 * simd_length( simd_cross( l.span, l.uphill ) );
+		const auto limit = filmLimit( mobile, dt, surface, f.sheetWidthM, f.head / run, t.panel );
+		const auto density = t.panel.densityKgM3;
+		const auto q = t.panel.extract( std::min( out, limit ) );
+		out = q.massKg > 0. ? q.massKg / density : 0.;
+		receiveLiquid( t.lip, t.source, q, plan.transfer );
+		plan.transfer.changed |= q.massKg > 0.;
+		s.roofM3 = t.panel.volume();
+		s.lipM3 = t.lip.volume();
+		plan.evaporatedM3 = plan.transfer.vaporKg / rho;
+	} else {
+		s.roofM3 -= out;
+		s.lipM3 += out;
+	}
 	if ( !( f.normal > 0 && s.lipM3 + s.delayed.volumeM3 > 0 ) ) {
 		s.running = false;
 		return;
@@ -228,7 +337,8 @@ inline void serve( Plan& plan, const Roof& lip, const Flow& f, double ageS ) {
 		plan.offer = true;
 		return;
 	}
-	const auto q = detach( lip, f, out, mobile / f.areaM2, dt, s.lipM3, s.running );
+	const auto q = detach( lip, f, out, mobile / f.areaM2, dt, s.lipM3, s.running,
+						   t.source ? t.lip.densityKgM3 : rho, t.source ? t.lip.tensionNm : tension );
 	s.running = q.regime.runnel && out > 0;
 	const double count =
 		std::min( std::floor( s.lipM3 / q.volumeM3 ), double( std::numeric_limits<uint32_t>::max() ) );
@@ -240,7 +350,20 @@ inline void serve( Plan& plan, const Roof& lip, const Flow& f, double ageS ) {
 	r.runnel = s.running;
 	r.drops = r.runnel ? 0u : uint32_t( count );
 	r.volumeM3 = r.runnel ? s.lipM3 : std::min( s.lipM3, count * q.volumeM3 );
-	s.lipM3 -= r.volumeM3;
+	if ( t.source ) {
+		const double density = t.lip.densityKgM3;
+		r.water.tensionNm = float( t.lip.tensionNm );
+		r.water.viscosityPaS = float( t.lip.viscosityPaS );
+		r.water.held = t.lip.extract( r.volumeM3 );
+		if ( !r.water.bound() ) {
+			r = {};
+			s.running = false;
+			return;
+		}
+		r.volumeM3 = r.water.held.massKg / density;
+		s.lipM3 = t.lip.volume();
+	} else
+		s.lipM3 -= r.volumeM3;
 	r.strands = r.runnel ? std::min( q.columns, 1u + q.regime.second + q.regime.third ) : 1u;
 	r.seed = key.word( 0x73686564, r.serial );
 	r.along = r.runnel ? lip.variant.anchor : key.unit( 0x74697073, r.serial );
@@ -259,7 +382,11 @@ inline void serve( Plan& plan, const Roof& lip, const Flow& f, double ageS ) {
 	const V3 initial = -simd_normalize( l.uphill ) * float( u );
 	const float down = -float( std::sqrt( initial.z * initial.z + 2. * f.normal * f.fallM ) );
 	const V3 tangent{ initial.x, initial.y, down };
-	r.velocityMps = tangent * float( q.speedMps / std::max( 1.e-10f, simd_length( tangent ) ) );
+	r.projectedReach = l.projectedReach;
+	if ( l.projectedReach )
+		r.velocityMps = simd_normalize( l.outlet ) * float( q.speedMps );
+	else
+		r.velocityMps = tangent * float( q.speedMps / std::max( 1.e-10f, simd_length( tangent ) ) );
 	plan.offer = true;
 }
 inline Plan route( const Roof& lip, const Conditions& c, double seconds, double laterS ) {
@@ -270,14 +397,14 @@ inline Plan route( const Roof& lip, const Conditions& c, double seconds, double 
 	// Fold exact rain and evaporation into the chamber between emptying
 	// events. Reuse the fixed panel area, skip slope, capacity and jet work.
 	if ( s.seeded && s.remainingS - seconds > 1.e-12 && c.flux.rainMps > 0 ) {
-		wet( result, l, lip.variant.skin, c, seconds );
+		wet( result, l, lip.variant.skin, c, seconds, lip.variant );
 		++s.version;
 		result.active = true;
 		return result;
 	}
 	// Even a dry weather edge observes a local service phase. There is
 	// no vapor budget to spend on an empty panel and no launch to make.
-	if ( s.seeded && c.flux.rainMps == 0 && s.total() == 0 ) {
+	if ( s.seeded && c.flux.rainMps == 0 && s.total() == 0 && s.thermal.empty() ) {
 		const auto leading = std::min( seconds, s.remainingS );
 		s.remainingS = std::max( 0., s.remainingS - leading );
 		s.elapsedS += leading;
@@ -296,27 +423,43 @@ inline Plan route( const Roof& lip, const Conditions& c, double seconds, double 
 		// event's in-flight mass can never become a second initial stock.
 		result.initialM3 =
 			c.wetness * ( lip.variant.retentionM3 * l.areaM2 / f.areaM2 + equilibrium( supply, f ) );
-		s.roofM3 += result.initialM3;
+		if ( s.thermal.source ) {
+			const auto& src = s.thermal.source;
+			if ( result.initialM3 > 0. ) {
+				const double density = liquids::evaluate( *src.solvent, src.seedK, src.pressurePa ).densityKgM3;
+				result.transfer.initial =
+					liquids::charge( *src.solvent, src.seedK, src.pressurePa, density * result.initialM3 );
+				receiveLiquid( s.thermal.panel, src, result.transfer.initial, result.transfer );
+				s.roofM3 = s.thermal.panel.volume();
+				result.evaporatedM3 = result.transfer.vaporKg / rho;
+			}
+		} else
+			s.roofM3 += result.initialM3;
 		s.remainingS = lip.variant.phaseS;
 		s.seeded = true;
 	}
 	const double leading = std::min( seconds, s.remainingS );
-	wet( result, l, f, c, leading );
+	wet( result, l, f, c, leading, lip.variant );
 	const double trailing = seconds - leading;
 	if ( seconds > 0 && s.remainingS <= 1.e-12 ) {
 		serve( result, lip, f, laterS + trailing );
-		wet( result, l, f, c, trailing );
+		wet( result, l, f, c, trailing, lip.variant );
 	}
 	++s.version;
 	// No per-frame visit for a dry, gravity-blocked, saturated or
 	// subcritical resting inventory. Forcing and delivery wake it.
 	const double outer =
 		.5 * lip.variant.edgeM * lip.base->data.wettedDiameterMm / lip.base->data.edgeDiameterMm;
-	result.active = c.flux.rainMps > 0 ||
-					( c.flux.dryMps > 0 && ( s.roofM3 > 0 || ( s.lipM3 > 0 && f.fallM > 0 ) ) ) ||
-					( f.gain > 0 && s.roofM3 > lip.variant.retentionM3 ) ||
-					( f.normal > 0 && ( result.offer || s.delayed.volumeM3 > 0 ||
-										( s.lipM3 > 0 && s.lipM3 >= dropVolume( outer, f.normal ) ) ) );
+	result.active =
+		c.flux.rainMps > 0 ||
+		( s.thermal.source ? ( !s.thermal.empty() && ( seconds == 0. || result.transfer.changed ) )
+						   : ( c.flux.dryMps > 0 && ( s.roofM3 > 0 || ( s.lipM3 > 0 && f.fallM > 0 ) ) ) ) ||
+		( f.gain > 0 && s.roofM3 > lip.variant.retentionM3 ) ||
+		( f.normal > 0 &&
+		  ( result.offer || s.delayed.volumeM3 > 0 ||
+			( s.lipM3 > 0 &&
+			  s.lipM3 >= dropVolume( outer, f.normal, s.thermal.source ? s.thermal.lip.densityKgM3 : rho,
+									 s.thermal.source ? s.thermal.lip.tensionNm : tension ) ) ) );
 	return result;
 }
 
@@ -331,14 +474,19 @@ struct Supply {
 	double seconds, laterS;
 	Reply initial() const { return {}; }
 };
+struct Receipt {
+	Storage stock;
+	Transfer transfer;
+};
 struct Inflow {
 	using Receivers = Components<Drip>;
 	using Services = fx::Unit;
-	using Reply = Storage;
+	using Reply = Receipt;
 	using Error = Supply::Error;
 	uint32_t source;
 	uint64_t version;
 	double volumeM3;
+	liquids::Charge water{};
 	Reply initial() const { return {}; }
 };
 struct Drip {
@@ -356,17 +504,31 @@ struct Drip {
 			return R::success( route( instance, c, event.seconds, event.laterS ) );
 		} );
 	}
-	auto receive( const Inflow& event, const Storage& ) const {
-		using R = fx::Result<Storage, Inflow::Error>;
-		return fx::defer<Storage, Inflow::Error, fx::Unit>( [instance = lip, event]( const fx::Unit& ) {
+	auto receive( const Inflow& event, const Receipt& ) const {
+		using R = fx::Result<Receipt, Inflow::Error>;
+		return fx::defer<Receipt, Inflow::Error, fx::Unit>( [instance = lip, event]( const fx::Unit& ) {
 			if ( event.source != instance.state.id || event.version != instance.mutation.version )
 				return R::failure( Inflow::Error::Stale );
 			if ( !( event.volumeM3 > 0 && event.volumeM3 <= 1.e4 ) )
 				return R::failure( Inflow::Error::Invalid );
-			auto s = instance.mutation;
-			s.roofM3 += event.volumeM3;
+			Receipt reply{ instance.mutation, {} };
+			auto& s = reply.stock;
+			const auto& q = event.water;
+			if ( s.thermal.source ) {
+				if ( !( q.massKg > 0. && std::isfinite( q.massKg ) && q.saltKg >= 0. &&
+						q.saltKg <= ( liquids::enthalpy::maxSalt + 1.e-13 ) * q.massKg &&
+						std::isfinite( q.enthalpyJ ) ) )
+					return R::failure( Inflow::Error::Invalid );
+				reply.transfer.received = q;
+				receiveLiquid( s.thermal.panel, s.thermal.source, q, reply.transfer );
+				s.roofM3 = s.thermal.panel.volume();
+			} else {
+				if ( q.massKg || q.saltKg || q.enthalpyJ )
+					return R::failure( Inflow::Error::Invalid );
+				s.roofM3 += event.volumeM3;
+			}
 			++s.version;
-			return R::success( s );
+			return R::success( reply );
 		} );
 	}
 };
@@ -379,11 +541,17 @@ struct Face {
 	V3 at{}, along{}, up{};
 	bool triangle{};
 	float high{};
+	V2 remainder{};
+	V3 relative( V3 origin ) const {
+		auto p = at - origin;
+		p.xy += remainder;
+		return p;
+	}
 };
 template <class Site> std::vector<Face> faces( const Site& city ) {
 	std::vector<Face> out;
-	const auto box = []( V2, V2, float, float ) {};
-	const auto plane = [&]( V3 at, V2 u, V2 v, V2 rise, bool triangle ) {
+	const auto box = []( V2, V2, float, float, bool = false ) {};
+	const auto plane = [&]( V3 at, V2 u, V2 v, V2 rise, bool triangle, V2 remainder = {} ) {
 		// The shelter index stores its inverse plan basis. Recover the
 		// endpoints once, retaining the original heights at every seam.
 		if ( simd_all( rise == V2{} ) )
@@ -395,7 +563,7 @@ template <class Site> std::vector<Face> faces( const Site& city ) {
 		const V3 f{ float( -u.y / d ), float( u.x / d ), rise.y };
 		const float peak =
 			triangle ? std::max( { 0.f, e.z, f.z } ) : std::max( 0.f, e.z ) + std::max( 0.f, f.z );
-		out.push_back( { at, e, f, triangle, at.z + peak } );
+		out.push_back( { at, e, f, triangle, at.z + peak, remainder } );
 	};
 	if constexpr ( requires { city.forEachShelter( box, plane ); } )
 		city.forEachShelter( box, plane );
@@ -542,6 +710,190 @@ struct Chart {
 		}
 	}
 };
+// A real outlet may lie below and beyond the eave. Its skin is a
+// collision target only where an authored downhill path of positive
+// width links that eave to that particular opening. The catchment's
+// rain area, storage and discharge law remain those of its owner.
+struct Outlet {
+	uint16_t slot{};
+	Face face{};
+	auto key() const {
+		const auto a = face.at, e = face.along, f = face.up;
+		return std::array<float, 12>{ a.x,
+									  a.y,
+									  a.z,
+									  e.x,
+									  e.y,
+									  e.z,
+									  f.x,
+									  f.y,
+									  f.z,
+									  float( face.triangle ),
+									  face.remainder.x,
+									  face.remainder.y };
+	}
+	bool operator==( const Outlet& other ) const { return slot == other.slot && key() == other.key(); }
+	bool receives( V3 point, V3 origin, V3 normal, float& distance ) const {
+		const auto p = point - face.relative( origin );
+		const auto u = face.along, v = face.up;
+		const double area = double( u.x ) * v.y - double( u.y ) * v.x;
+		if ( !area )
+			return false;
+		const double x = ( double( p.x ) * v.y - double( p.y ) * v.x ) / area;
+		const double y = ( double( p.y ) * u.x - double( p.x ) * u.y ) / area;
+		constexpr float guard = 8.f * std::numeric_limits<float>::epsilon();
+		if ( x < -guard || x > 1. + guard || y < -guard || y > 1. + guard ||
+			 ( face.triangle && x + y > 1. + guard ) )
+			return false;
+		const double error = std::abs( p.z - x * u.z - y * v.z );
+		if ( error > distance || error > guard * std::max( 1.f, std::abs( point.z ) + std::abs( p.z ) ) )
+			return false;
+		if ( std::abs( simd_dot( normal, u ) ) > guard * simd_length( u ) ||
+			 std::abs( simd_dot( normal, v ) ) > guard * simd_length( v ) )
+			return false;
+		distance = float( error );
+		return true;
+	}
+};
+struct Downstream {
+	struct Side {
+		V3 a, b;
+		float from, to;
+		bool inlet{};
+		V3 at( float x ) const {
+			if ( x == from )
+				return a;
+			if ( x == to )
+				return b;
+			return a + ( b - a ) * ( ( x - from ) / ( to - from ) );
+		}
+		bool joins( const Side& s ) const {
+			const auto lo = std::max( from, s.from ), hi = std::min( to, s.to );
+			if ( !( hi > lo ) )
+				return false;
+			const auto coincident = []( V3 x, V3 y ) {
+				const auto local = simd_max( simd_max( simd_abs( x ), simd_abs( y ) ), V3{ 1, 1, 1 } );
+				return simd_all( simd_abs( x - y ) <= 8.f * std::numeric_limits<float>::epsilon() * local );
+			};
+			return coincident( at( lo ), s.at( lo ) ) && coincident( at( hi ), s.at( hi ) );
+		}
+	};
+	struct Panel {
+		std::array<Side, 4> sides{};
+		const Face* face{};
+		unsigned count{};
+		bool fed{}, drains{};
+		bool sends( const Panel& to ) const {
+			for ( unsigned j = 0; j < count; ++j )
+				if ( !sides[j].inlet )
+					for ( unsigned k = 0; k < to.count; ++k )
+						if ( to.sides[k].inlet && sides[j].joins( to.sides[k] ) )
+							return true;
+			return false;
+		}
+	};
+	std::vector<Outlet> result;
+	std::vector<Panel> work;
+	std::vector<size_t> ready;
+	void build( uint16_t slot, const Lip& l, std::span<const Face> skin ) {
+		if ( !( l.a.z < l.top.z ) )
+			return;
+		const V2 axis = simd_normalize( l.span.xy );
+		V2 down{ -axis.y, axis.x };
+		if ( simd_dot( down, l.uphill.xy ) > 0 )
+			down = -down;
+		const auto local = [&]( V3 p ) { return V3{ simd_dot( p.xy, axis ), simd_dot( p.xy, down ), p.z }; };
+		const auto left = local( l.a - l.top ), right = local( l.b - l.top );
+		if ( !( left.y > 0.f && right.y > 0.f && left.x < right.x ) )
+			return;
+		const auto span = simd_length( l.span.xy );
+		const Side eave{ V3{}, V3{ span, 0, 0 }, 0.f, span }, exit{ left, right, left.x, right.x };
+		const auto run = std::max( left.y, right.y );
+		const auto margin = 8.f * std::numeric_limits<float>::epsilon();
+		work.clear();
+		for ( const auto& f : skin ) {
+			if ( f.high <= l.a.z || f.high > l.top.z )
+				continue;
+			const auto n = simd_cross( f.along, f.up );
+			if ( !( n.z * simd_dot( n.xy, down ) > 0.f ) )
+				continue;
+			const auto flow = n.z > 0.f ? n.xy : -n.xy;
+			// Round common endpoints in the same geometry frame as the
+			// source. Direction and seam checks then stay eave-relative.
+			const auto at = f.relative( l.top ), e = at + f.along, h = at + f.up;
+			const unsigned count = f.triangle ? 3 : 4;
+			const V3 q[] = { local( at ), local( e ), local( f.triangle ? h : e + f.up ), local( h ) };
+			V3 centre{};
+			bool inside = true;
+			for ( unsigned i = 0; i < count; ++i ) {
+				const auto p = q[i];
+				if ( p.x < -span * margin || p.x > span * ( 1.f + margin ) || p.y < -run * margin ||
+					 p.y > run * ( 1.f + margin ) || p.z < left.z * ( 1.f + margin ) ||
+					 p.z > -left.z * margin ) {
+					inside = false;
+					break;
+				}
+				centre += p;
+			}
+			if ( !inside )
+				continue;
+			centre /= float( count );
+			const V2 direction{ simd_dot( flow, axis ), simd_dot( flow, down ) };
+			Panel panel;
+			panel.face = &f;
+			for ( unsigned i = 0; i < count; ++i ) {
+				auto a = q[i], b = q[( i + 1 ) % count];
+				if ( a.x > b.x )
+					std::swap( a, b );
+				if ( !( b.x > a.x ) )
+					continue;
+				const V2 normal{ a.y - b.y, b.x - a.x };
+				const auto rate = simd_dot( normal, direction );
+				if ( std::abs( rate ) <= margin * simd_length( normal ) * simd_length( direction ) )
+					continue;
+				const bool inlet = rate * simd_dot( normal, V2( centre.xy - a.xy ) ) > 0;
+				Side side{ a, b, a.x, b.x, inlet };
+				panel.sides[panel.count++] = side;
+				if ( inlet )
+					panel.fed |= side.joins( eave );
+				else
+					panel.drains |= side.joins( exit );
+			}
+			if ( panel.count )
+				work.push_back( panel );
+		}
+		if ( work.empty() )
+			return;
+		// At publication only, intersect the forward and reverse reachable
+		// sets. A dead end and an isolated outlet are both excluded.
+		const auto walk = [&]( bool forward ) {
+			ready.clear();
+			for ( size_t i = 0; i < work.size(); ++i )
+				if ( forward ? work[i].fed : work[i].drains )
+					ready.push_back( i );
+			for ( size_t k = 0; k < ready.size(); ++k ) {
+				const auto& a = work[ready[k]];
+				for ( size_t i = 0; i < work.size(); ++i ) {
+					auto& b = work[i];
+					bool& seen = forward ? b.fed : b.drains;
+					if ( seen || !( forward ? a.sends( b ) : b.sends( a ) ) )
+						continue;
+					seen = true;
+					ready.push_back( i );
+				}
+			}
+		};
+		walk( true );
+		walk( false );
+		const auto begin = result.size();
+		for ( const auto& p : work )
+			if ( p.fed && p.drains )
+				result.push_back( { slot, *p.face } );
+		const auto first = result.begin() + begin;
+		std::sort( first, result.end(), []( const auto& a, const auto& b ) { return a.key() < b.key(); } );
+		result.erase( std::unique( first, result.end() ), result.end() );
+	}
+};
 } // namespace receiving
 
 // Immutable reads and disjoint plans precede one stable commit. The registry
@@ -554,7 +906,7 @@ class Catchments {
 		Conditions air{};
 		bool awake{ true };
 		int x0{}, x1{};
-		size_t first{}, end{};
+		size_t first{}, end{}, firstOutlet{}, endOutlet{};
 	};
 	struct Work {
 		Plan plan{};
@@ -576,6 +928,7 @@ class Catchments {
 	std::vector<RoofRow> rows;
 	std::vector<uint16_t> wide;
 	std::vector<receiving::Edge> limits;
+	std::vector<receiving::Outlet> outlets;
 	bool connected( const Handle& h, float along, float z ) const {
 		for ( size_t i = h.first; i < h.end; ++i ) {
 			const auto& e = limits[i].top;
@@ -590,7 +943,7 @@ class Catchments {
 	void indexSkins( const Registry& world ) {
 		rows.clear();
 		wide.clear();
-		size_t edge = 0;
+		size_t edge = 0, mouth = 0;
 		for ( uint16_t slot = 0; slot < active.size(); ++slot ) {
 			auto& h = active[slot];
 			const auto& l = current( world, h ).state;
@@ -602,7 +955,25 @@ class Catchments {
 			}
 			h.end = edge;
 			const V2 a = l.top.xy, b = l.span.xy, c = l.uphill.xy * float( extent );
-			const V2 size = simd_abs( b ) + simd_abs( c );
+			V2 size = simd_abs( b ) + simd_abs( c );
+			V2 low = a + simd_min( b, V2{} ) + simd_min( c, V2{} ),
+			   high = a + simd_max( b, V2{} ) + simd_max( c, V2{} );
+			h.firstOutlet = mouth;
+			while ( mouth < outlets.size() && outlets[mouth].slot == slot ) {
+				const auto& face = outlets[mouth++].face;
+				const auto bound = [&]( V3 p ) {
+					low = simd_min( low, V2( p.xy ) );
+					high = simd_max( high, V2( p.xy ) );
+				};
+				bound( face.at );
+				bound( face.at + face.along );
+				bound( face.at + face.up );
+				if ( !face.triangle )
+					bound( face.at + face.along + face.up );
+			}
+			h.endOutlet = mouth;
+			if ( h.firstOutlet != mouth )
+				size = simd_max( size, high - low );
 			// The broad phase alone has a small floating-point guard. The
 			// signed narrow-phase projection remains exact at both shared edges.
 			const auto pad = 8.f * std::numeric_limits<float>::epsilon() * ( simd_abs( a ) + size + 1.f );
@@ -610,8 +981,8 @@ class Catchments {
 				wide.push_back( slot );
 				continue;
 			}
-			const StaticTile lo = StaticTile::at( a + simd_min( b, V2{} ) + simd_min( c, V2{} ) - pad );
-			const StaticTile hi = StaticTile::at( a + simd_max( b, V2{} ) + simd_max( c, V2{} ) + pad );
+			const StaticTile lo = StaticTile::at( low - pad );
+			const StaticTile hi = StaticTile::at( high + pad );
 			h.x0 = lo.x;
 			h.x1 = hi.x;
 			for ( int y = lo.y; y <= hi.y; ++y )
@@ -625,6 +996,11 @@ class Catchments {
 	std::vector<Work> work;
 	std::vector<size_t> queue;
 	Balance ledger{};
+	liquids::storage::Source supply{};
+	std::optional<double> thermometer{};
+	std::optional<surface_flux::Rain> previousRain{};
+
+	ThermalAccount charges{};
 	uint64_t weather{}, birth{}, history{ 1469598103934665603ull };
 	V3 previousGravity{};
 	bool dirty{}, awake{};
@@ -643,6 +1019,16 @@ class Catchments {
 	void scalar( double x ) { mix( std::bit_cast<uint64_t>( x ) ); }
 	void account( const Storage& old, const Storage& s, uint32_t id ) {
 		ledger.storedM3 += s.total() - old.total();
+		if ( s.thermal.source || old.thermal.source ) {
+			charges.stored += s.inventory();
+			charges.stored += liquids::storage::scaled( old.inventory(), -1. );
+			charges.iceKg += s.iceKg() - old.iceKg();
+			for ( const auto& q : { s.thermal.panel.held, s.thermal.lip.held, s.delayed.water.held } ) {
+				scalar( q.massKg );
+				scalar( q.saltKg );
+				scalar( q.enthalpyJ );
+			}
+		}
 		ledger.delayedM3 += s.delayed.volumeM3 - old.delayed.volumeM3;
 		ledger.lipM3 += s.lipM3 - old.lipM3;
 		mix( id );
@@ -685,6 +1071,7 @@ class Catchments {
 		} else {
 			// Disjoint serial ranges survive even a long eviction and return.
 			s.issued = ( birth++ ) << 32u;
+			s.thermal.source = supply;
 		}
 		const auto variant = traits( variation.value(), l, profile.data );
 		if ( !world.attach( e, Drip{ { &profile, l, variant, s } } ) )
@@ -692,11 +1079,13 @@ class Catchments {
 		return { e, l.id };
 	}
 	template <class Site, class Admit>
-	void pass( Registry& world, const Site& city, double dt, double later, V3 gravity, const Admit& consume ) {
+	void pass( Registry& world, const Site& city, double dt, double later, V3 gravity, const Admit& consume,
+			   std::optional<surface_flux::Rain> measuredRain ) {
 		if ( active.empty() )
 			return;
 		const auto revision = city.weatherRevision();
-		const bool refresh = dirty || revision != weather || simd_any( gravity != previousGravity );
+		const bool refresh = dirty || revision != weather || previousRain != measuredRain ||
+							 simd_any( gravity != previousGravity );
 		if ( !refresh && ( !awake || dt == 0 ) )
 			return;
 		queue.clear();
@@ -709,9 +1098,13 @@ class Catchments {
 			const auto& handle = active[i];
 			const auto& instance = current( stable, handle );
 			auto& out = work[i];
-			out.air =
-				refresh ? exposure( city.climate( instance.state.rainCm, false ), gravity, instance.base->data )
-						: handle.air;
+			if ( refresh ) {
+				const auto pt = instance.state.rainCm;
+				out.air = exposure( city.climate( pt, false ), gravity, instance.base->data, supply,
+									thermometer, measuredRain );
+			} else
+				out.air = handle.air;
+
 			const auto effect = handle.e.send( Supply{ handle.id, instance.mutation.version, dt, later } );
 			const auto result = effect.run( Context<Conditions>{ stable, out.air } );
 			if ( !result )
@@ -729,9 +1122,15 @@ class Catchments {
 			auto& h = active[i];
 			const auto& p = work[i].plan;
 			auto s = p.next;
+			if ( s.thermal.source ) {
+				charges.accept( p.transfer );
+				ledger.changeM3 += s.total() - current( world, h ).mutation.total() - p.initialM3 -
+								   p.incidentM3 + p.evaporatedM3;
+			}
 			if ( p.offer ) {
 				if ( consume( std::as_const( s.delayed ) ) ) {
 					ledger.shedM3 += s.delayed.volumeM3;
+					charges.shed += s.delayed.water.held;
 					s.issued = s.delayed.serial;
 					s.delayed = {};
 					++ledger.accepted;
@@ -748,6 +1147,13 @@ class Catchments {
 		}
 		previousGravity = gravity;
 		weather = revision;
+		if ( previousRain != measuredRain ) {
+			mix( measuredRain ? 0x7261696eu : 0x6175746fu );
+			if ( measuredRain )
+				scalar( measuredRain->liquidMmPerHour );
+			previousRain = measuredRain;
+		}
+
 		awake = ongoing;
 		dirty = false;
 	}
@@ -756,6 +1162,23 @@ public:
 	size_t size() const { return active.size(); }
 	bool needsStep() const { return dirty || awake; }
 	Balance balance() const { return ledger; }
+	const ThermalAccount& thermalAccount() const { return charges; }
+	void thermal( liquids::Placement from, std::optional<double> rainKelvin = {} ) {
+		liquids::storage::Source request;
+		request.bind( from );
+		if ( !request || ( rainKelvin && !( *rainKelvin > 0. && std::isfinite( *rainKelvin ) ) ) )
+			throw std::invalid_argument( "Invalid roof supply material" );
+		if ( supply.fill == request.fill && thermometer == rainKelvin )
+			return;
+		if ( !active.empty() || !parked.empty() || birth )
+			throw std::logic_error( "Roof material changed without reset" );
+		supply = request;
+		thermometer = rainKelvin;
+		for ( auto b : supply.fill->uuid.bytes )
+			mix( b );
+		if ( thermometer )
+			scalar( *thermometer );
+	}
 	uint64_t digest() const { return history; }
 	void clear( Registry& world ) {
 		for ( const auto& h : active )
@@ -823,6 +1246,7 @@ private:
 		for ( size_t i = 0; i < retired; ++i ) {
 			const auto& p = parked[i];
 			ledger.departedM3 += p.stock.total();
+			charges.departed += p.stock.inventory();
 			account( p.stock, {}, p.id );
 		}
 		parked.erase( parked.begin(), parked.begin() + retired );
@@ -831,9 +1255,12 @@ private:
 		// Aperture changes can leave the exposed shape and all storage
 		// intact. Rebuild only the immutable impact map in that case.
 		receiving::Chart chart;
+		receiving::Downstream ducts;
 		if ( !skin.empty() )
-			for ( uint16_t i = 0; i < ordered.size(); ++i )
+			for ( uint16_t i = 0; i < ordered.size(); ++i ) {
 				chart.build( i, ordered[i], skin );
+				ducts.build( i, ordered[i], skin );
+			}
 		const bool revised = limits != chart.limits;
 		if ( revised ) {
 			limits.swap( chart.limits );
@@ -846,7 +1273,17 @@ private:
 				scalar( e.top.zb );
 			}
 		}
-		if ( changed || revised )
+		const bool adjusted = outlets != ducts.result;
+		if ( adjusted ) {
+			outlets.swap( ducts.result );
+			mix( outlets.size() );
+			for ( const auto& outlet : outlets ) {
+				mix( outlet.slot );
+				for ( const auto coordinate : outlet.key() )
+					scalar( coordinate );
+			}
+		}
+		if ( changed || revised || adjusted )
 			indexSkins( world );
 		if ( changed ) {
 			mix( active.size() );
@@ -862,11 +1299,7 @@ public:
 	template <class Site> void stream( Registry& world, const Site& city ) {
 		std::vector<Lip> markers;
 		for ( const auto& p : city.parcels() )
-			for ( const auto& d : city.drips( p ) ) {
-				const auto rain = d.rainCm;
-				markers.push_back( { d.a + p.origin, d.b + p.origin, d.uphill, d.top + p.origin, d.spanCm,
-									 rain + p.origin, d.areaM2, d.id } );
-			}
+			appendCatchments( markers, city, p );
 		publish( world, markers, standard, receiving::faces( city ) );
 	}
 	// An empty normal denotes a one-sided canopy crossing. Solid hits
@@ -885,6 +1318,14 @@ public:
 		const auto visit = [&]( const Handle& h ) {
 			if ( h.id == from )
 				return;
+			for ( auto i = h.firstOutlet; i < h.endOutlet; ++i ) {
+				auto distance = best;
+				if ( outlets[i].receives( hitCm, originCm, normal, distance ) &&
+					 ( !match || distance < best || h.id < match ) ) {
+					match = h.id;
+					best = distance;
+				}
+			}
 			const auto& l = current( world, h ).state;
 			const auto d = hitCm - ( l.top - originCm );
 			const float area = det( l.span.xy, l.uphill.xy );
@@ -924,15 +1365,23 @@ public:
 			visit( active[i] );
 		return match;
 	}
-	bool deposit( Registry& world, uint32_t receivingLip, double volumeM3 ) {
+	bool deposit( Registry& world, uint32_t receivingLip, double volumeM3, const liquids::Charge& water = {} ) {
 		auto i = lower( active, receivingLip );
 		if ( i == active.end() || i->id != receivingLip )
 			return false;
-		auto event = i->e.send( Inflow{ receivingLip, current( world, *i ).mutation.version, volumeM3 } );
+		const auto& old = current( world, *i ).mutation;
+		auto event = i->e.send( Inflow{ receivingLip, old.version, volumeM3, water } );
 		const auto receipt = event.run( Context<fx::Unit>{ world, {} } );
 		if ( !receipt )
 			return false;
-		replace( world, *i, receipt.value() );
+		const auto& result = receipt.value();
+		if ( supply ) {
+			charges.accept( result.transfer );
+			const auto vaporM3 = result.transfer.vaporKg / rho;
+			ledger.evaporatedM3 += vaporM3;
+			ledger.changeM3 += result.stock.total() - old.total() - volumeM3 + vaporM3;
+		}
+		replace( world, *i, result.stock );
 		ledger.receivedM3 += volumeM3;
 		i->awake = awake = true;
 		return true;
@@ -940,14 +1389,18 @@ public:
 	// consume(r) is a non-reentrant admission. A false receipt defers
 	// that exact packet. Any downstream deposit follows this ordered pass.
 	template <class Site, class Admit>
-	void advance( Registry& world, const Site& city, double seconds, V3 gravityMps2, const Admit& consume ) {
+	void advance( Registry& world, const Site& city, double seconds, V3 gravityMps2, const Admit& consume,
+				  std::optional<surface_flux::Rain> measuredRain = {} ) {
+		if ( measuredRain )
+			(void)surface_flux::liquidKgM2S( 0.f, measuredRain );
 		if ( !( seconds >= 0 && seconds <= 1 && simd_length_squared( gravityMps2 ) <= 10000.f ) )
 			throw std::domain_error( "Invalid roof interval" );
 		do {
 			const double dt = std::min( seconds, periodS );
 			seconds -= dt;
-			pass( world, city, dt, seconds, gravityMps2, consume );
+			pass( world, city, dt, seconds, gravityMps2, consume, measuredRain );
 		} while ( seconds > 1.e-12 );
 	}
 };
+
 } // namespace orra::physics::roof

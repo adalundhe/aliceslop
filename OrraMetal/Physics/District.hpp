@@ -17,8 +17,25 @@ struct District {
 	static constexpr unsigned solidLimit = limit - dynamicLimit - FractureWorld::maxIntact;
 	static constexpr float reachCm = 3900;
 	Shelter shelter;
+	// Ownership is explicit. A wall, a trap or a grate may have a
+	// coplanar upper face without being a receiving bed.
+	std::vector<std::pair<uint64_t, uint64_t>> receivers;
+	bool ownsBed( uint64_t reach, uint64_t solid ) const {
+		return std::binary_search( receivers.begin(), receivers.end(), std::pair{ reach, solid } );
+	}
 	std::array<uint64_t, solidLimit> streets{};
 	unsigned streetCount = 0;
+	struct Grate {
+		uint64_t id;
+		uint32_t port;
+		float thicknessCm;
+	};
+	std::vector<Grate> grates;
+	const Grate* grate( uint64_t id ) const {
+		const auto it = std::lower_bound( grates.begin(), grates.end(), id,
+										  []( const Grate& g, uint64_t key ) { return g.id < key; } );
+		return it == grates.end() || it->id != id ? nullptr : &*it;
+	}
 	bool street( uint64_t id ) const {
 		return std::binary_search( streets.begin(), streets.begin() + streetCount, id );
 	}
@@ -36,10 +53,17 @@ struct District {
 	void load( const City& city, V3 origin, FluidWorld& fluid ) {
 		shelter.load( city, origin );
 		streetCount = 0;
+		grates.clear();
 		fixed = still = total = 0;
 		std::array<FluidBox, FluidWorld::maxBoxes> liquid{};
 		unsigned wet = 0;
 		std::vector<water::Skin> sections;
+		std::vector<water::Rim> rims;
+		struct Bed {
+			uint64_t id;
+			V3 lo, hi;
+		};
+		std::vector<Bed> beds;
 		const auto profile = []( City::Matter m ) -> const water::WetProfile* {
 			using namespace resources::Waterline;
 			switch ( m ) {
@@ -83,6 +107,8 @@ struct District {
 				// Preserve hydraulic identity if a parcel changes detail
 				// and inserts solid records in front of a channel.
 				const uint64_t key = liquidId( city, parcel, raw );
+				if ( b.spillDepthCm > 0 )
+					rims.push_back( { key, .01 * double( b.spillDepthCm ) } );
 				liquid[wet++] = orra::physics::liquids::placed( key, p - h, p + h, b.liquid );
 				const V3 offset = parcel.origin - origin;
 				// The hydraulic volume is parcel-low relative. Edge positions
@@ -103,6 +129,27 @@ struct District {
 			}
 			if ( fixed >= solidLimit )
 				throw std::length_error( "Physics scenery budget" );
+			if ( b.liquidBed )
+				beds.push_back( { source, p - h, p + h } );
+			if ( b.streetGrate ) {
+				// Pair the actual non-solid casting with the co-authored port in
+				// parcel coordinates. Width alone cannot identify an open grate.
+				uint32_t port = 0;
+				for ( const auto& outlet : city.outlets( parcel ) ) {
+					if ( outlet.source != City::Source::Drain || !outlet.inlet )
+						continue;
+					const auto centre =
+						( parcel.origin.xy - origin.xy ) + outlet.centre.xy + outlet.inlet.centreOffsetCm;
+					if ( !simd_all( simd_abs( centre - p.xy ) <= .01f ) )
+						continue;
+					if ( port )
+						throw std::logic_error( "Two ports own a grate" );
+					port = outlet.id;
+				}
+				if ( !port || b.streetReceiver )
+					throw std::logic_error( "Unregistered or overlapping grate" );
+				grates.push_back( { source, port, 2.f * h.z } );
+			}
 			if ( b.streetReceiver )
 				streets[streetCount++] = source;
 			shapes[fixed++] = boundaryCollider( parcel, raw, b, origin );
@@ -115,10 +162,25 @@ struct District {
 		const auto byId = []( const auto& a, const auto& b ) { return a.id < b.id; };
 		std::sort( shapes.begin(), shapes.begin() + fixed, byId );
 		std::sort( streets.begin(), streets.begin() + streetCount );
+		std::sort( grates.begin(), grates.end(), byId );
 		std::sort( liquid.begin(), liquid.begin() + wet, byId );
 		if ( !fluid.setWater( { liquid.data(), wet } ) )
 			throw std::runtime_error( "Invalid streamed water volumes" );
 		fluid.setMargins( sections );
+		if ( !fluid.setRims( rims ) )
+			throw std::logic_error( "Invalid hydraulic rim survey" );
+		receivers.clear();
+		for ( const auto& slab : beds )
+			for ( unsigned i = 0; i < wet; ++i ) {
+				const auto& reach = liquid[i];
+				const float tol =
+					4.f * std::numeric_limits<float>::epsilon() * std::max( 1.f, std::abs( reach.lowCm.z ) );
+				if ( std::abs( slab.hi.z - reach.lowCm.z ) <= tol &&
+					 simd_all( simd_max( slab.lo.xy, reach.lowCm.xy ) <
+							   simd_min( slab.hi.xy, reach.highCm.xy ) ) )
+					receivers.emplace_back( reach.id, slab.id );
+			}
+		std::sort( receivers.begin(), receivers.end() );
 	}
 };
 } // namespace orra::physics

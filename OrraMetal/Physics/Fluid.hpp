@@ -1,12 +1,19 @@
 #pragma once
 #include "FluidWind.hpp"
+#include "Shelter.hpp"
 #include "WetBoundary.hpp"
 #include "HydraulicPage.hpp"
+#include "TidalGate.hpp"
+#include "WaterStock.hpp"
+#include "Bays.hpp"
+#include "Throughflow.hpp"
 #include <exception>
 #include <utility>
 #include "FluidGravity.hpp"
 #include "FluidIncident.hpp"
 #include "FluidContact.hpp"
+#include "WallImpact.hpp"
+#include "FlightThermal.hpp"
 #include "LiquidBinding.hpp"
 #include "LiquidSurface.hpp"
 #include "WaterStress.hpp"
@@ -67,7 +74,28 @@ private:
 		// height cap. Radius always measures transport relative to the water.
 		float relaxCmS{}, capCm{};
 	};
+	// Intensive state of the last accepted local thermal solve. The
+	// mass and energy ledger stays in Constituents. A zero density
+	// indicates no local material update since the original placement.
+	struct LocalLiquid {
+		double rho{}, kelvin{};
+		float viscosity{}, tension{}, salinity{}, bulk{};
+		bool operator==( const LocalLiquid& ) const = default;
+		liquids::State apply( const liquids::State& source ) const {
+			if ( !rho )
+				return source;
+			auto result = source;
+			auto& law = result.surface;
+			law.densityKgM3 = rho;
+			law.kelvin = kelvin;
+			law.bulkPa = bulk;
+			law.viscosityPaS = result.response.viscosityPaS = viscosity;
+			law.tensionNm = result.response.tensionNm = tension;
+			return result;
+		}
+	};
 	struct Cell {
+		LocalLiquid local{};
 		double exchange{}, delta{}; // external sources and paired transport, metres
 		float rise{}, solid{}, target{}, vx{}, vy{}, kickX{}, kickY{}, foam{};
 		float wakeHead{};
@@ -87,7 +115,11 @@ private:
 		std::shared_ptr<const water::HydraulicPage> aperture{};
 		double exposedM2{}, replacedM3{}, uniformSupplyM{};
 		double phaseM3{}, phaseError{};
+		water::Pool pool{};
+		water::Bays bays{};
+		double culvertM3{}, outfallSentM3{}, outfallReceivedM3{}, benchM3{};
 		int wetSites{};
+		int currentBase = -1;
 		std::array<double, 2> offeredNs{}, deliveredNs{}, wallNs{};
 
 		bool hasLiquid = true, depressed{};
@@ -156,6 +188,7 @@ private:
 		return g.gridVisible() || ( g.neighbours & depressed_ & ~active_ ) != 0;
 	}
 	V3 gravity_ = earth;
+	water::Current tide_;
 	water::IncidentFetch incidentFetch_{};
 	water::WindBasis basis_{};
 	V2 air_{};
@@ -170,16 +203,16 @@ private:
 		return water::shearM2s2( air_ - g.box.currentMps.xy, response( g ).frictionVelocityRatio, airKgM3_,
 								 g.box.densityKgM3 );
 	}
+	void setTraction( const Grid& g ) {
+		if ( airKgM3_ > 0.f && g.hasLiquid && g.openSamples && simd_any( air_ != g.box.currentMps.xy ) &&
+			 ( g.nx > 1 || g.ny > 1 || g.neighbours ) )
+			traction_ |= bit( g );
+	}
 	void prepareTraction() {
 		traction_ = 0;
-		if ( airKgM3_ <= 0.f )
-			return;
-		for ( int i = 0; i < size_; ++i ) {
-			const Grid& g = grid_[i];
-			if ( g.hasLiquid && g.openSamples && simd_any( air_ != g.box.currentMps.xy ) &&
-				 ( g.nx > 1 || g.ny > 1 || g.neighbours ) )
-				traction_ |= bit( i );
-		}
+		if ( airKgM3_ > 0.f )
+			for ( int i = 0; i < size_; ++i )
+				setTraction( grid_[i] );
 	}
 	static float loadAtFace( const Cell& a, const Cell& b, float left, float right, float dx, float dy ) {
 		if ( left == 0.f && right == 0.f )
@@ -198,22 +231,36 @@ private:
 		V3 surfaceCm{}, centreCm{}, flowMps{}, slipMps{}, reactionNs{};
 		float radiusCm{}, rimCm{}, start{}, entryNs{}, workJ{}, entrainedKg{};
 	};
+	// An evaporating parcel is well mixed. The intensive epoch
+	// and original-water fraction stay with its existing ticket.
+	// Scale each by actual transferred kg only at the two exits.
+	struct Lineage {
+		double birthS = -1., original{};
+	};
 	struct Ticket {
 		water::Cargo cargo{};
 		float radiusCm{};
+		water::Parcel parcel{};
+		unsigned held{};
+		water::Condensed condensed{};
+		Lineage history{};
 	};
+	// Accounts store actual debited cubic metres across liquid density changes.
 	struct Account {
 		uint64_t reach{};
-		double kg{}, correction{};
+		double m3{}, correction{};
 	};
 	struct Transfer {
-		static constexpr unsigned slots = 1024, accounts = 4096, maxStrikes = maxDrivers + maxBodies;
-		static constexpr unsigned offersPerInterval = 64, trialsPerInterval = 128;
+		static constexpr unsigned slots = water::maxFlights, accounts = 4096,
+								  maxStrikes = maxDrivers + maxBodies;
+		static constexpr unsigned offersPerInterval = water::AdmissionBudget::maxOffers,
+								  trialsPerInterval = water::AdmissionBudget::maxTrials;
 		std::vector<Ticket> flights = std::vector<Ticket>( slots );
 		std::vector<Account> ledgers = std::vector<Account>( accounts );
 		std::vector<Strike> pending = std::vector<Strike>( maxStrikes );
 		std::array<uint64_t, slots / 64> used{};
 		unsigned inFlight{}, count{}, strikes{};
+		water::wall::Queue walls;
 		uint64_t sequence{}, accountDigest{};
 		double airborneKg{}, exportedKg{}, workJ{};
 		unsigned index( uint64_t reach ) const {
@@ -222,35 +269,35 @@ private:
 											   []( const Account& a, uint64_t id ) { return a.reach < id; } ) -
 							 first );
 		}
-		double removed( uint64_t reach ) const {
+		double removedM3( uint64_t reach ) const {
 			const unsigned i = index( reach );
-			return i < count && ledgers[i].reach == reach ? ledgers[i].kg + ledgers[i].correction : 0;
+			return i < count && ledgers[i].reach == reach ? ledgers[i].m3 + ledgers[i].correction : 0;
 		}
 		static uint64_t accountHash( const Account& a ) {
 			// Update just the changed account in a replay stamp.
 			uint64_t h = a.reach * 0x9e3779b97f4a7c15ULL;
-			h = ( h ^ std::bit_cast<uint64_t>( a.kg ) ) * 1099511628211ULL;
+			h = ( h ^ std::bit_cast<uint64_t>( a.m3 ) ) * 1099511628211ULL;
 			return ( h ^ ( h >> 31 ) ^ std::rotl( std::bit_cast<uint64_t>( a.correction ), 17 ) ) *
 				   0x9e3779b97f4a7c15ULL;
 		}
-		void update( uint64_t reach, double debitKg ) {
+		void update( uint64_t reach, double debitM3 ) {
 			const unsigned i = index( reach );
 			if ( i == count || ledgers[i].reach != reach ) {
 				if ( count == accounts )
 					throw std::logic_error( "No reserved liquid receipt" );
 				std::move_backward( ledgers.begin() + i, ledgers.begin() + count, ledgers.begin() + count + 1 );
-				ledgers[i] = { reach, debitKg };
+				ledgers[i] = { reach, debitM3 };
 				++count;
 			} else {
 				Account& a = ledgers[i];
 				accountDigest ^= accountHash( a );
 				// Compensate unlike magnitudes so an out-of-order return
 				// does not keep a spurious open account across eviction.
-				const double next = a.kg + debitKg;
-				a.correction += std::abs( a.kg ) >= std::abs( debitKg ) ? ( a.kg - next ) + debitKg
-																		: ( debitKg - next ) + a.kg;
-				a.kg = next;
-				if ( a.kg + a.correction == 0 ) {
+				const double next = a.m3 + debitM3;
+				a.correction += std::abs( a.m3 ) >= std::abs( debitM3 ) ? ( a.m3 - next ) + debitM3
+																		: ( debitM3 - next ) + a.m3;
+				a.m3 = next;
+				if ( a.m3 + a.correction == 0 ) {
 					std::move( ledgers.begin() + i + 1, ledgers.begin() + count, ledgers.begin() + i );
 					--count;
 					return;
@@ -269,21 +316,48 @@ private:
 				}
 			throw std::logic_error( "No free spray ticket" );
 		}
-		void commit( water::Cargo c, float radiusCm, double energyJ ) {
+		void commit( water::Cargo c, float radiusCm, double energyJ, const water::Parcel& source,
+					 const water::Condensed& contents, Lineage history ) {
 			const unsigned i = c.id % slots;
-			flights[i] = { c, radiusCm };
+			flights[i] = { c, radiusCm, source, 0, contents, history };
 			used[i / 64] |= uint64_t{ 1 } << ( i % 64 );
 			++inFlight;
 			airborneKg += c.kg;
 			workJ += energyJ;
 		}
+		// A refused arrival remains material. Use its already-allocated
+		// ticket until a real owner accepts it, with no implicit retries.
+		std::vector<water::SettlementArrival> held = std::vector<water::SettlementArrival>( slots );
+		unsigned heldCount{};
+		double heldKg{}, evaporatedKg{}, vaporJ{}, gasHeatJ{};
+		void hold( const water::SettlementArrival& a ) {
+			auto& f = flights[a.cargo.id % slots];
+			held[heldCount++] = a;
+			f.held = heldCount;
+			heldKg += a.cargo.kg;
+			airborneKg -= a.cargo.kg;
+			if ( inFlight == heldCount )
+				airborneKg = 0.;
+		}
 		void retire( water::Cargo c, bool escaped ) {
 			const unsigned i = c.id % slots;
+			const auto index = flights[i].held;
+			if ( index ) {
+				--heldCount;
+				if ( index - 1 < heldCount ) {
+					held[index - 1] = held[heldCount];
+					flights[held[index - 1].cargo.id % slots].held = index;
+				}
+				held[heldCount] = {};
+				heldKg -= c.kg;
+				if ( !heldCount )
+					heldKg = 0.;
+			} else
+				airborneKg -= c.kg;
 			used[i / 64] &= ~( uint64_t{ 1 } << ( i % 64 ) );
 			flights[i] = {};
-			airborneKg -= c.kg;
-			if ( !--inFlight )
-				airborneKg = 0;
+			if ( --inFlight == heldCount )
+				airborneKg = 0.;
 			if ( escaped )
 				exportedKg += c.kg;
 		}
@@ -315,6 +389,14 @@ private:
 	Instance<water::Response, Surface> field_;
 	const water::Response& response() const { return field_.base->data; }
 	static const water::Response& response( const Grid& g ) { return g.liquidState.response; }
+	const LocalLiquid& localAt( const Grid& g, V3 point ) const {
+		static constexpr LocalLiquid untouched{};
+		const int j = cellAt( g, point );
+		return j >= 0 ? field_.state.cells[g.first + j].local : untouched;
+	}
+	static double rho( const Grid& g, const Cell& c ) {
+		return c.local.rho > 0. ? c.local.rho : g.liquidState.surface.densityKgM3;
+	}
 	std::array<Grid, maxBoxes> grid_{};
 	std::array<Touch, maxDrivers> previous_{}, current_{};
 	int size_ = 0, lastCount_ = 0, thisCount_ = 0;
@@ -471,10 +553,12 @@ private:
 				next->listWalls( g.bank.get(), g.left >= 0, g.right >= 0, g.bottom >= 0, g.top >= 0, scratch );
 				next->pools( scratch );
 			}
+			g.bays.bind( next.get() );
 			const bool had = g.hasLiquid;
 			bool changed = false;
 			bool wet = false;
 			g.wetSites = 0;
+			water::Stored settled{};
 			float low = std::numeric_limits<float>::max(), high = -low;
 			for ( int j = 0; j < g.count(); ++j ) {
 				Cell& cell = field_.state.cells[g.first + j];
@@ -497,6 +581,8 @@ private:
 						cell.rise = rise;
 						cell.exchange = remainder;
 						cell.hadLiquid = open > 0 && double( g.depth ) + rise + remainder + g.uniformM > 0.;
+						if ( !cell.hadLiquid )
+							cell.local = {};
 					}
 					cell.open = open;
 					changed = true;
@@ -513,11 +599,23 @@ private:
 					low = std::min( low, cell.head() );
 					high = std::max( high, cell.head() );
 				}
-				wet |= cell.hadLiquid;
-				g.wetSites += cell.hadLiquid;
+				const bool mobile = open > 0 && mobileM( g, cell ) > 0.;
+				wet |= mobile;
+				if ( open > 0.f )
+					settled.measure( mobileM( g, cell ), double( cell.rise ) + cell.exchange + g.uniformM,
+									 cell.solid, openAreaM2( g, cell ) );
+				if ( open > 0 && g.bays.split() ) {
+					auto& bay = g.bays.of( j );
+					const double a = openAreaM2( g, cell );
+					bay.areaM2 += a;
+					bay.held.measure( mobileM( g, cell ), double( cell.rise ) + cell.exchange + g.uniformM,
+									  cell.solid, a );
+				}
+				g.wetSites += mobile;
 			}
 			g.aperture = std::move( next );
 			g.hasLiquid = wet;
+			g.pool.held = settled;
 			if ( !wet ) {
 				g.active = false;
 				active_ &= ~bit( i );
@@ -592,6 +690,36 @@ public:
 		int site, index;
 		double mobileM3;
 	};
+
+	// Stable names are (reach, site). The packed slot is valid only until
+	// setWater. Virtual chart entries in padding never take an allocation.
+	struct Map {
+		uint64_t name;
+		int first, nx, ny;
+		liquids::Condition condition;
+		double lengthM, rainDensityKgM3;
+	};
+	void inventoryMap( const auto& read ) const {
+		for ( int i = 0; i < size_; ++i ) {
+			const Grid& g = grid_[i];
+			const double L = g.nx * g.dx, W = g.ny * g.dy;
+			if ( g.liquidState.profile )
+				read( Map{ g.box.id, g.first, g.nx, g.ny, g.box.condition, L * W / ( 2. * ( L + W ) ),
+						   g.box.densityKgM3 } );
+		}
+	}
+	Endpoint station( V3 point ) const {
+		const int i = within( point, 1.e7f ) ? column( point ) : -1;
+		if ( i < 0 )
+			return { 0, -1, -1, 0. };
+		const Grid& g = grid_[i];
+		const int j = cellAt( g, point );
+		if ( j < 0 || j >= g.count() )
+			return { 0, -1, -1, 0. };
+		const auto& c = field_.state.cells[g.first + j];
+		return { g.box.id, j, g.first + j, mobileM( g, c ) * openAreaM2( g, c ) };
+	}
+
 	struct FaceTransfer {
 		Endpoint lower, upper; // positive volume travels lower -> upper
 		bool north;
@@ -667,18 +795,44 @@ private:
 	V3 accessibleMps( const Grid& g, int x, int y ) const { return at( g, x, y ).xyz; }
 
 public:
-	enum class Supply : uint8_t { Precipitation, Arrival, Pore, Spray, Phase };
+	enum class Supply : uint8_t {
+		Precipitation,
+		Arrival,
+		Pore,
+		Spray,
+		Phase,
+		Culvert,
+		Outfall,
+		Spill,
+		Withdrawal,
+		Bench
+	};
+
+	enum class Refusal : uint8_t { Capacity, Precision };
+	// A rejection is an observation and never authorizes a debit.
+	// Site is a supported contributor inside this hydraulic pocket.
+	// For a mouth, site and owner identify the actual attempted receipt.
+	struct Rejection {
+		uint64_t reach;
+		int site;
+		double offeredM3, acceptedM3, rejectedM3;
+		Supply source;
+		uint64_t owner;
+		Refusal reason;
+	};
 	struct Exchange {
 		uint64_t reach;
 		int site;				  // row-major, -1 denotes uniform supply
 		double signedM, signedM3; // positive into the receiving reach
 		bool comoving;
 		Supply source;
+		uint64_t owner{};
 	};
 
 private:
 	struct Subscriber {
 		virtual void receive( const Exchange& ) noexcept = 0;
+		virtual void rejected( const Rejection& ) noexcept = 0;
 
 	protected:
 		~Subscriber() = default;
@@ -697,7 +851,23 @@ private:
 	void commitExchange( Grid& g, Cell& c, double m, bool comoving, Supply source ) {
 		if ( m == 0 )
 			return;
+		// A newly paid layer can precede a withdrawal from the
+		// other last wet cell. Its mobile occupancy changes now. The
+		// rendered and contact wet edge is still published by finish.
+		const bool dry = m > 0. && !c.hadLiquid && mobileM( g, c ) == 0.;
 		registerExchange( c, m, comoving );
+		if ( dry && mobileM( g, c ) > 0. ) {
+			++g.wetSites;
+			if ( !g.hasLiquid ) {
+				g.hasLiquid = true;
+				setTraction( g );
+			}
+		}
+		g.pool.held.add( m * openAreaM2( g, c ) );
+		if ( g.bays.split() && c.open > 0.f )
+			g.bays.add( int( &c - field_.state.cells.data() ) - g.first, m * openAreaM2( g, c ) );
+		if ( g.currentBase >= 0 )
+			portLimit( g, c, m );
 		if ( auto* sink = registry_.sink ) {
 			const int j = int( &c - field_.state.cells.data() ) - g.first;
 			sink->receive( Exchange{ g.box.id, j, m, m * openAreaM2( g, c ), comoving, source } );
@@ -725,6 +895,17 @@ public:
 					fn( e );
 				} catch ( ... ) {
 					failure = std::current_exception();
+				}
+			}
+			void rejected( const Rejection& r ) noexcept override {
+				if constexpr ( requires { fn.rejected( r ); } ) {
+					if ( failure )
+						return;
+					try {
+						fn.rejected( r );
+					} catch ( ... ) {
+						failure = std::current_exception();
+					}
 				}
 			}
 		} receiver{ consume };
@@ -809,6 +990,7 @@ private:
 		g.dx = span.x / g.nx;
 		g.dy = span.y / g.ny;
 		g.depth = span.z;
+		g.pool.held.liquidM3 = double( g.depth ) * g.count() * g.area();
 		g.wetSites = g.count();
 		return g;
 	}
@@ -823,6 +1005,13 @@ private:
 		uint64_t shape = 0, flow = 0;
 		for ( int j = g.first; j < g.first + g.count(); ++j ) {
 			const Cell& c = field_.state.cells[j];
+			if ( c.local.rho > 0. ) {
+				const auto& state = c.local;
+				shape = ( shape ^ std::bit_cast<uint64_t>( state.rho ) ) * 1099511628211ull;
+				shape = ( shape ^ std::bit_cast<uint64_t>( state.kelvin ) ) * 1099511628211ull;
+				shape = ( shape ^ pair( state.viscosity, state.tension ) ) * 1099511628211ull;
+				shape = ( shape ^ pair( state.salinity, state.bulk ) ) * 1099511628211ull;
+			}
 			shape ^= pair( c.wakeHead, float( c.fast ) ) ^ std::bit_cast<uint64_t>( c.exchange );
 			shape = ( shape ^ pair( c.rise, c.solid ) ) * 1099511628211ull;
 			flow = ( flow ^ pair( c.vx, c.vy ) ) * 0x9e3779b97f4a7c15ull;
@@ -1104,6 +1293,11 @@ private:
 			}
 			g.openSamples = 0;
 			g.exposedM2 = 0;
+			g.pool.skySite = -1;
+			for ( auto& bay : g.bays.open ) {
+				bay.exposedM2 = 0.;
+				bay.skySite = -1;
+			}
 			uint64_t hash = 0;
 			for ( int y = 0; y < g.ny; ++y )
 				for ( int x = 0; x < g.nx; ++x ) {
@@ -1133,6 +1327,23 @@ private:
 						mask = ( g.openingUntil << 16 ) | screen;
 					}
 					g.openSamples += std::popcount( sky );
+					if ( sky && ( g.pool.skySite < 0 || g.bays.split() ) ) {
+						const auto& c = field_.state.cells[index];
+						if ( c.open > 0.f ) {
+							const int j = index - g.first;
+							const double a = openAreaM2( g, c ) * exposedFraction( g, c, j );
+							if ( a > 0. ) {
+								if ( g.pool.skySite < 0 )
+									g.pool.skySite = j;
+								if ( g.bays.split() ) {
+									auto& bay = g.bays.of( j );
+									bay.exposedM2 += a;
+									if ( bay.skySite < 0 )
+										bay.skySite = j;
+								}
+							}
+						}
+					}
 					hash = ( ( hash ^ mask ) * 1099511628211ull ^ sky ) * 1099511628211ull;
 				}
 			if ( !g.aperture || g.aperture->covered == 0. )
@@ -1158,11 +1369,27 @@ private:
 		}
 	}
 	static double receivingM2( const Grid& g ) { return g.exposedM2; }
-	double retainRain( Grid& g, double offered ) {
-		const double capacityM3 = storageM2( g ) * std::min( response().retentionDepthM, g.depth );
-		const double accepted = std::min( offered, std::max( 0., capacityM3 - g.rainM3 ) );
+	double extraDepthM( const Grid& g ) const {
+		return g.pool.rimM > 0. ? g.pool.rimM - g.depth
+								: double( std::min( response().retentionDepthM, g.depth ) );
+	}
+	double retainRain( Grid& g, double offered, Supply source, const water::Bays::Bay* bay = nullptr,
+					   int site = -1 ) {
+		const double accepted =
+			std::min( offered, bay ? bay->freeM3( g.depth, extraDepthM( g ) ) : stockOf( g ).freeM3 );
+		const double rejected = offered - accepted;
 		g.rainM3 += accepted;
-		g.runoffM3 += offered - accepted;
+		g.runoffM3 += rejected;
+		if ( source == Supply::Precipitation )
+			g.pool.rejectedRainM3 += rejected;
+		else
+			g.pool.rejectedArrivalM3 += rejected;
+		if ( rejected > 0. && registry_.sink ) {
+			if ( site < 0 )
+				site = bay ? bay->skySite : g.pool.skySite;
+			registry_.sink->rejected(
+				{ g.box.id, site, offered, accepted, rejected, source, 0, Refusal::Capacity } );
+		}
 		return accepted;
 	}
 	// The constant mode commutes with a still-water pressure solve. Keep it
@@ -1205,16 +1432,29 @@ private:
 					const double offered =
 						receivingM2( g ) * input.incident / ( SimulationHz * double( g.box.densityKgM3 ) );
 					g.incidentM3 += offered;
-					const double accepted = retainRain( g, offered );
-					if ( accepted > 0 ) {
-						supply |= bit( g );
-						double& height = amount[&g - grid_.data()];
-						height = accepted / receivingM2( g );
-						if ( ( !g.aperture || g.aperture->covered == 0. ) && accepted == offered && !g.active &&
-							 g.hasLiquid && !g.depressed && g.openSamples == 16u * g.count() &&
-							 simd_all( g.box.currentMps.xy == 0.f ) && simd_all( gravity_.xy == 0.f ) &&
-							 g.wakeOffset + g.uniformM + height < .0005 )
-							eligible |= bit( g );
+					if ( g.bays.split() ) {
+						const double incidentM =
+							input.incident / ( SimulationHz * double( g.box.densityKgM3 ) );
+						for ( auto& bay : g.bays.open ) {
+							const double a = bay.exposedM2;
+							const double paid =
+								a > 0. ? retainRain( g, incidentM * a, Supply::Precipitation, &bay ) : 0.;
+							bay.rainDepthM = paid > 0. ? paid / a : 0.;
+							if ( paid > 0. )
+								supply |= bit( g );
+						}
+					} else {
+						const double accepted = retainRain( g, offered, Supply::Precipitation );
+						if ( accepted > 0 ) {
+							supply |= bit( g );
+							double& height = amount[&g - grid_.data()];
+							height = accepted / receivingM2( g );
+							if ( ( !g.aperture || g.aperture->covered == 0. ) && accepted == offered &&
+								 !g.active && g.hasLiquid && !g.depressed && g.openSamples == 16u * g.count() &&
+								 simd_all( g.box.currentMps.xy == 0.f ) && simd_all( gravity_.xy == 0.f ) &&
+								 g.wakeOffset + g.uniformM + height < .0005 )
+								eligible |= bit( g );
+						}
 					}
 				}
 				g.rain.advance( input.incident, old, response( g ) );
@@ -1226,6 +1466,7 @@ private:
 			const double height = amount[&g - grid_.data()];
 			if ( !( g.connected & ~eligible ) ) {
 				g.uniformM += height;
+				g.pool.held.add( height * storageM2( g ) );
 				g.uniformSupplyM += height;
 				if ( auto* sink = registry_.sink )
 					sink->receive( Exchange{ g.box.id, -1, height, height * storageM2( g ), false,
@@ -1235,7 +1476,9 @@ private:
 			}
 			for ( int j = g.first; j < g.first + g.count(); ++j ) {
 				Cell& c = field_.state.cells[j];
-				commitExchange( g, c, height * exposedFraction( g, c, j - g.first ), false,
+				const double here =
+					g.bays.split() ? ( c.open > 0.f ? g.bays.of( j - g.first ).rainDepthM : 0. ) : height;
+				commitExchange( g, c, here * exposedFraction( g, c, j - g.first ), false,
 								Supply::Precipitation );
 			}
 			activate( g );
@@ -1320,11 +1563,15 @@ private:
 								westOpen * ( current.x + ( a >= 0 ? field_.state.cells[a].vx : 0.f ) ) );
 			current.y = .5f * ( ny * ( current.y + c.vy ) +
 								southOpen * ( current.y + ( b >= 0 ? field_.state.cells[b].vy : 0.f ) ) );
+			if ( g.currentBase >= 0 )
+				current += meanCurrent( g, i - g.first );
 			return simd_make_float4( current, c.head() + float( g.uniformM ) );
 		}
-		return simd_make_float4( g.box.currentMps + V3{ vx, vy, 0 }, c.head() + float( g.uniformM ) );
+		return simd_make_float4( meanCurrent( g, i - g.first ) + V3{ vx, vy, 0 },
+								 c.head() + float( g.uniformM ) );
 	}
-	FluidSample query( const Grid& g, V3 p ) const {
+	template <class Visit = std::nullptr_t>
+	FluidSample query( const Grid& g, V3 p, Visit visible = nullptr ) const {
 		if ( insideWall( g, p ) )
 			return {};
 		const float fx = g.x( p.x ), fy = g.y( p.y );
@@ -1382,6 +1629,8 @@ private:
 						removed = true;
 						return;
 					}
+					if constexpr ( !std::is_same_v<Visit, std::nullptr_t> )
+						visible( tile, u, w, k );
 					values += k * at( tile, u, w );
 					total += k;
 				};
@@ -1411,7 +1660,13 @@ private:
 
 		const float surface =
 			s.w <= -g.depth ? g.box.lowCm.z : std::max( g.box.lowCm.z, g.box.highCm.z + 100.f * s.w );
-		return g.liquidState.sample( g.box, p, surface, s.xyz, std::max( 0.f, -gravity_.z ) );
+		const auto& local = localAt( g, p );
+		if ( !local.rho )
+			return g.liquidState.sample( g.box, p, surface, s.xyz, std::max( 0.f, -gravity_.z ) );
+		auto result =
+			local.apply( g.liquidState ).sample( g.box, p, surface, s.xyz, std::max( 0.f, -gravity_.z ) );
+		result.salinityGkg = local.salinity;
+		return result;
 	}
 
 	struct Crossing {
@@ -1705,7 +1960,7 @@ private:
 				w.relaxCmS = w.capCm = 0;
 				w.phase += std::copysign( wave.omega * SimulationTick, wave.derivativeMps );
 			}
-			w.centreCm += g.box.currentMps.xy * ( 100.f * SimulationTick );
+			w.centreCm += packetCurrent( g, w.centreCm ) * ( 100.f * SimulationTick );
 			const float dr = 100.f * wave.groupMps * SimulationTick;
 			const float r = w.radiusCm + 2.f / w.kPerCm;
 			// Additional attenuation represents unresolved contamination and scattering.
@@ -1731,6 +1986,7 @@ private:
 		double wetArea;
 		int x0, x1, y0, y1;
 		const Grid* source;
+		int site;
 		V3 point;
 	};
 	struct Stencil {
@@ -1755,17 +2011,23 @@ private:
 			const int x1 = std::min( g.nx - 1, int( cx + sx ) ), y1 = std::min( g.ny - 1, int( cy + sy ) );
 
 			double wet = 0;
+			int site = -1;
 			for ( int y = y0; y <= y1; ++y ) {
 				const float wy = kernel( ( y - cy ) / sy );
 				for ( int x = x0; x <= x1; ++x ) {
 					const float w = wy * kernel( ( x - cx ) / sx );
-					if ( w > 0 && supported( owner, g, p, x, y ) )
-						wet += w * openAreaM2( g, field_.state.cells[g.first + y * g.nx + x] );
+					if ( w > 0 && supported( owner, g, p, x, y ) ) {
+						const int j = y * g.nx + x;
+						const double a = w * openAreaM2( g, field_.state.cells[g.first + j] );
+						if ( wet == 0. && a > 0. )
+							site = j;
+						wet += a;
+					}
 				}
 			}
 			if ( wet <= 0 )
 				return;
-			pieces[count++] = { &g, cx, cy, sx, sy, wet, x0, x1, y0, y1, &owner, p };
+			pieces[count++] = { &g, cx, cy, sx, sy, wet, x0, x1, y0, y1, &owner, site, p };
 			area += wet;
 		};
 		const auto edge = [&]( int i, float distance, float& span, float pitch ) {
@@ -1823,15 +2085,18 @@ private:
 	// Membership and callback order come from the rigid force solve.
 	// The reservation is visible to the next callback before pressure
 	// and transport begin. A debit and the return use a common support.
-	void reserve( const Stencil& stencil, const water::Contact& c, double netKg, bool spray = false ) {
+	void reserve( const Stencil& stencil, const water::Contact& c, double netKg, bool spray = false,
+				  double rho = 0. ) {
+		if ( !rho )
+			rho = c.densityKgM3;
 		if ( netKg == 0 )
 			return;
-		const double capacityKg = c.availableM3 * c.densityKgM3;
+		const double capacityKg = c.availableM3 * rho;
 		if ( !std::isfinite( netKg ) || netKg > capacityKg || !c.reach || !( stencil.area > 0 ) ||
-			 netKg < -1.e30 * stencil.area * c.densityKgM3 )
+			 netKg < -1.e30 * stencil.area * rho )
 			throw std::domain_error( "Rigid water exchange exceeds available volume" );
 		const double uptake = netKg > 0 ? netKg / capacityKg : 0.;
-		const double back = netKg < 0 ? netKg / ( c.densityKgM3 * stencil.area ) : 0.;
+		const double back = netKg < 0 ? netKg / ( rho * stencil.area ) : 0.;
 		forFootprint( stencil, [&]( Grid& g, Cell& cell, double weight ) {
 			const double depth = weight * ( uptake * freeDepthM( g, cell ) + back );
 			commitExchange( g, cell, -depth, true, spray ? Supply::Spray : Supply::Pore );
@@ -1857,7 +2122,7 @@ private:
 		}
 		const V3 dv = momentum * ( inv / ( owner.box.densityKgM3 * owner.depth ) );
 		for ( int k = 0; k < count; ++k ) {
-			const auto& [grid, cx, cy, sx, sy, wetArea, x0, x1, y0, y1, source, point] = pieces[k];
+			const auto& [grid, cx, cy, sx, sy, wetArea, x0, x1, y0, y1, source, site, point] = pieces[k];
 			Grid& g = *grid;
 			if ( retained && !g.active )
 				continue;
@@ -1866,10 +2131,41 @@ private:
 				g.dynamic |= volume > 0;
 			}
 			// A new external source adds liquid. Charge each intake by its
-			// share of the footprint. Excess leaves via an implicit drain.
+			// share of the footprint. Rejected supply remains outside the pool.
 			double rainDepth = 0;
-			if ( incomingM3 > 0.f ) {
-				const double accepted = retainRain( g, incomingM3 * wetArea / area );
+			const bool splitArrival = incomingM3 > 0. && g.bays.split();
+			if ( splitArrival ) {
+				int first = -1;
+				for ( int y = y0; y <= y1; ++y ) {
+					const float wy = kernel( ( y - cy ) / sy );
+					for ( int x = x0; x <= x1; ++x ) {
+						const float w = wy * kernel( ( x - cx ) / sx );
+						if ( !( w > 0 ) || !supported( *source, g, point, x, y ) )
+							continue;
+						const int local = y * g.nx + x;
+						const double a = w * openAreaM2( g, field_.state.cells[g.first + local] );
+						if ( !( a > 0. ) )
+							continue;
+						auto& bay = g.bays.of( local );
+						if ( bay.supportM2 == 0. ) {
+							bay.impactSite = local;
+							bay.next = first;
+							first = g.bays.owner[local];
+						}
+						bay.supportM2 += a;
+					}
+				}
+				for ( int j = first; j >= 0; ) {
+					auto& bay = g.bays.open[j];
+					const double a = bay.supportM2;
+					bay.receiptM =
+						retainRain( g, incomingM3 * a / area, Supply::Arrival, &bay, bay.impactSite ) / a;
+					bay.supportM2 = 0.;
+					j = bay.next;
+				}
+			} else if ( incomingM3 > 0. ) {
+				const double accepted =
+					retainRain( g, incomingM3 * wetArea / area, Supply::Arrival, nullptr, site );
 				rainDepth = accepted / wetArea;
 			}
 			for ( int y = y0; y <= y1; ++y ) {
@@ -1882,7 +2178,8 @@ private:
 					c->target += w * volume * inv;
 					if ( retained )
 						continue;
-					commitExchange( g, *c, w * rainDepth, false, Supply::Arrival );
+					const double receipt = splitArrival ? g.bays.of( y * g.nx + x ).receiptM : rainDepth;
+					commitExchange( g, *c, w * receipt, false, Supply::Arrival );
 					if ( simd_all( momentum == V3{} ) )
 						continue;
 					const int index = g.first + y * g.nx + x;
@@ -1937,6 +2234,177 @@ private:
 									[]( const Grid& g, uint64_t id ) { return g.box.id < id; } );
 		return it != end && it->box.id == id ? &*it : nullptr;
 	}
+	// Exactly one eligible reservoir supplies a typed launch. A geometric
+	// wall point need not lie in an open fluid cell. The upstream support
+	// is identified by reach, local cell index and a checked wet anchor.
+	static int cellAt( const Grid& g, V3 p ) {
+		if ( simd_any( p.xy < g.box.lowCm.xy ) || simd_any( p.xy > g.box.highCm.xy ) )
+			return -1;
+		const int i = std::clamp( int( g.x( p.x ) + .5f ), 0, g.nx - 1 );
+		const int j = std::clamp( int( g.y( p.y ) + .5f ), 0, g.ny - 1 );
+		return j * g.nx + i;
+	}
+	static bool anchored( const Grid& g, const water::WallAnchor& anchor ) {
+		const int site = anchor.site;
+		if ( site < 0 || site >= g.count() || cellAt( g, anchor.supportCm ) != site )
+			return false;
+		const int i = site % g.nx, j = site / g.nx;
+		const auto& b = g.box;
+		const V2 local = g.aperture ? g.aperture->cells[site].anchorCm
+									: V2{ 100.f * g.dx * ( i + .5f ), 100.f * g.dy * ( j + .5f ) };
+		const V2 canonical = V2( b.lowCm.xy ) + local;
+		const V2 scale = simd_max( simd_abs( canonical ), simd_abs( V2( b.lowCm.xy ) ) + local );
+		const V2 eps = 4.f * std::numeric_limits<float>::epsilon() * ( scale + 1.f );
+		return simd_all( simd_abs( V2( anchor.supportCm.xy ) - canonical ) <= eps ) &&
+			   supported( g, g, anchor.supportCm, i, j );
+	}
+	Stencil singleSite( Grid& from, Grid& g, V3 point, int site ) {
+		if ( site < 0 || site >= g.count() )
+			return {};
+		const int i = site % g.nx, j = site / g.nx;
+		if ( insideWall( from, point ) || !supported( from, g, point, i, j ) )
+			return {};
+		const double area = openAreaM2( g, field_.state.cells[g.first + site] );
+		if ( !( area > 0. ) )
+			return {};
+		Stencil s{};
+		s.count = 1;
+		s.area = area;
+		s.pieces[0] = { &g, float( i ), float( j ), 1.f, 1.f, area, i, i, j, j, &from, site, point };
+		return s;
+	}
+	Stencil spraySite( Grid& g, V3 point, int site ) {
+		if ( cellAt( g, point ) != site )
+			return {};
+		return singleSite( g, g, point, site );
+	}
+	// The containing cell can put its anchor behind a wall. In this rare
+	// case take the largest visible interpolation coefficient, retaining
+	// one source or receiving inventory even across a linked hydraulic seam.
+	Stencil visibleSupport( Grid*& g, V3 point, int& site ) {
+		Grid& origin = *g;
+		float best = 0;
+		const auto see = [&]( const Grid& tile, int x, int y, float weight ) {
+			const int j = y * tile.nx + x;
+			if ( weight > best ||
+				 ( weight == best && ( tile.box.id < g->box.id || ( &tile == g && j < site ) ) ) ) {
+				best = weight;
+				g = &grid_[&tile - grid_.data()];
+				site = j;
+			}
+		};
+		const auto value = query( origin, point, see );
+		if ( !value.valid || !( best > 0 ) )
+			return {};
+		return singleSite( origin, *g, point, site );
+	}
+	static bool sphereClear( const Grid& g, V3 p, float r ) {
+		if ( !g.bank )
+			return true;
+		const auto low = g.box.lowCm, high = g.box.highCm;
+		const V3 local = p - V3{ low.x, low.y, high.z };
+		const V2 pitch = V2( high.xy - low.xy ) / V2{ float( g.nx ), float( g.ny ) };
+		return !water::wall::touches( *g.bank, local, r, g.nx, g.ny, pitch );
+	}
+	struct SourceDraw {
+		water::Response response{};
+		water::Parcel parcel{};
+		liquids::Charge offered{};
+		double density{}, maximumKg{};
+		Lineage history{};
+		int site = -1;
+		water::Condensed contents( double kg ) const {
+			if ( !offered.massKg )
+				return water::Condensed::launch( parcel, kg );
+			const auto q = offered.portion( kg / offered.massKg );
+			return { { kg, q.saltKg, q.enthalpyJ }, 0., density };
+		}
+	};
+	static bool localLiquid( const liquids::Portion& grant, water::Parcel& sample, water::Response& law ) {
+		if ( !grant || !std::isfinite( grant.densityKgM3 + grant.pressurePa + grant.charge.massKg ) ||
+			 grant.pressurePa < 1000. || grant.pressurePa > 1.e7 ||
+			 resources::LiquidMaterial::find( grant.profile->uuid ) != grant.profile )
+			return false;
+		const auto state = liquids::advance( *grant.profile, grant.pressurePa, grant.charge );
+		if ( state.phase.iceKg > 0. || state.vaporKg || state.rejectedJ || !( state.phase.liquidKg > 0. ) )
+			return false;
+		const auto p = liquids::atPhase( *grant.profile, grant.pressurePa, state.phase );
+		law.viscosityPaS = float( p.viscosityPaS );
+		law.tensionNm = float( p.tensionNm );
+		sample = { sample.source, grant.profile->uuid,		  p.kelvin,
+				   p.pressurePa,  float( grant.densityKgM3 ), law.tensionNm };
+		return sample.valid() && water::validResponse( law );
+	}
+	// Explicit wet sides name their only eligible reservoir. An
+	// unanchored driver samples the exposed support of its geometric hit
+	// exactly as a landing does, including a linked receiving tile.
+	template <class Read>
+	SourceDraw draw( Grid& origin, V3 point, int site, const Read& read, bool driver = false ) {
+		if ( site >= 0 && cellAt( origin, point ) != site )
+			return {};
+		Grid* donor = &origin;
+		if ( driver && origin.bank ) {
+			const int cell = cellAt( origin, point );
+			if ( cell < 0 )
+				return {};
+			if ( !supported( origin, origin, point, cell % origin.nx, cell / origin.nx ) ) {
+				const auto st = visibleSupport( donor, point, site );
+				if ( !( st.area > 0. ) )
+					return {};
+			}
+		}
+		Grid& g = *donor;
+
+		SourceDraw result{};
+		result.site = site;
+		result.response = response( g );
+		result.parcel.source = g.box.id;
+		constexpr bool tracked = requires { read.reserveProvenance( g.box.id, site, 0. ); };
+		if constexpr ( tracked ) {
+			if ( !g.liquidState.profile )
+				return {};
+		}
+		if constexpr ( !std::is_same_v<Read, std::nullptr_t> ) {
+			if ( g.liquidState.profile ) {
+				if ( result.site < 0 )
+					result.site = cellAt( g, point );
+				const auto st = singleSite( origin, g, point, result.site );
+				if ( !( st.area > 0. ) )
+					return {};
+				const auto maximum = available( st );
+				if ( !( maximum > 0. ) )
+					return {};
+				const liquids::Portion portion = read( g.box.id, result.site, maximum );
+				if ( !localLiquid( portion, result.parcel, result.response ) )
+					return {};
+				if constexpr ( tracked ) {
+					// Both read-only grants describe this same support and
+					// available volume. Never blend a stale or unrelated
+					// history into the emitted charge.
+					const auto source = read.reserveProvenance( g.box.id, result.site, maximum );
+					const auto& q = source.quantity;
+					if ( q.massKg != portion.charge.massKg || q.saltKg != portion.charge.saltKg ||
+						 q.enthalpyJ != portion.charge.enthalpyJ ||
+						 !( source.birthKgS >= 0. && source.originalKg >= 0. &&
+							source.originalKg <= q.massKg ) )
+						return {};
+					result.history = { source.birthKgS / q.massKg, source.originalKg / q.massKg };
+					if ( !std::isfinite( result.history.birthS ) )
+						return {};
+				}
+				result.offered = portion.charge;
+				result.density = portion.densityKgM3;
+				result.maximumKg = std::min( portion.charge.massKg, maximum * result.density );
+				return result;
+			}
+		}
+		const auto& p = g.liquidState.surface;
+		result.parcel = { g.box.id,		g.box.condition.material, p.kelvin,
+						  p.pressurePa, g.box.densityKgM3,		  result.response.tensionNm };
+		result.density = g.box.densityKgM3;
+		result.maximumKg = std::numeric_limits<double>::infinity();
+		return result;
+	}
 	Stencil localStencil( Grid& owner, V3 p, float radiusCm ) {
 		Stencil s = footprint( owner, p, radiusCm );
 		if ( !s.count || s.pieces[0].grid != &owner )
@@ -1960,8 +2428,12 @@ private:
 			return;
 		Grid* source = reach( impact.reach );
 		const float depth = .01f * ( impact.pointCm.z - source->box.lowCm.z );
-		const auto bound = water::sheet( radiusCm, depth, -slip.z, 0, impact.densityKgM3, response( *source ) );
-		if ( !bound.count )
+		// A typed column can hold mobile liquid different from its fill.
+		// Only a prescribed response is an admissible pre-solve bound.
+		if ( !( depth > 0 ) )
+			return;
+		if ( !source->liquidState.profile &&
+			 !water::sheet( radiusCm, depth, -slip.z, 0, impact.densityKgM3, response( *source ) ).count )
 			return;
 		const float work = impulseNs * ( down - .5f * impulseNs * inverseKg );
 		if ( !( work > 0 && std::isfinite( work ) ) )
@@ -1975,32 +2447,42 @@ private:
 	// velocity is already present. Charge its change, new surface area,
 	// lift above water and horizontal recoil against the entry work.
 	template <class Admit>
-	unsigned eject( const Strike& h, V3 gravity, Admit& admit, unsigned& offers, unsigned& trials,
-					V3& reaction ) {
+	unsigned eject( const Strike& h, V3 gravity, Admit& admit, unsigned& offers, unsigned& trials, V3& reaction,
+					const SourceDraw& source, const water::wall::Jet* jet = nullptr,
+					water::WallReceipt* wall = nullptr ) {
 		auto& q = field_.state.drops;
 		if ( offers >= Transfer::offersPerInterval || trials >= Transfer::trialsPerInterval || !q.space() )
 			return 0;
 		Grid& g = *reach( h.reach );
-		const auto& d = response( g );
-		const float rho = g.box.densityKgM3;
-		const auto sheet = water::sheet( h.radiusCm, .01f * ( h.surfaceCm.z - g.box.lowCm.z ), -h.slipMps.z,
-										 std::max( 0.f, -gravity.z ), rho, d );
+		if ( !source.density )
+			return 0;
+		const auto& d = source.response;
+		const auto& parcel = source.parcel;
+		const float rho = parcel.densityKgM3;
+		const auto sheet = jet ? jet->spray
+							   : water::entrySheet( h.radiusCm, .01f * ( h.surfaceCm.z - g.box.lowCm.z ),
+													-h.slipMps.z, std::max( 0.f, -gravity.z ), rho, d );
 		if ( !sheet.count )
 			return 0;
-		const auto st = localStencil( g, h.surfaceCm, h.radiusCm );
-		const double bathKg = storageM2( g ) * g.depth * rho;
-		const double limit = std::min( double( h.entrainedKg ) * d.sprayMassFraction,
-									   bathKg * ( 1. - 4.e-6 ) - q.removed( h.reach ) );
+		Grid& donor = parcel.source == h.reach ? g : *reach( parcel.source );
+		const V3 contact = jet && jet->impact.anchor.site >= 0 ? jet->impact.anchor.supportCm : h.surfaceCm;
+		const auto st = source.site < 0 ? localStencil( g, contact, h.radiusCm )
+										: singleSite( g, donor, contact, source.site );
+		const double wetLimit =
+			( storageM2( donor ) * donor.depth * ( 1. - 4.e-6 ) - q.removedM3( parcel.source ) ) *
+			source.density;
+		const double limit = std::min( { ( jet ? jet->massKg : double( h.entrainedKg ) ) * d.sprayMassFraction,
+										 wetLimit, source.maximumKg } );
 		if ( !( limit > 0 ) )
 			return 0;
-		const double budget = double( h.workJ ) * d.sprayWorkFraction;
+		const double budget = ( jet ? jet->workJ : double( h.workJ ) ) * d.sprayWorkFraction;
 		const uint64_t base = ( h.id * 0x9e3779b97f4a7c15ULL ) ^ std::rotl( h.reach, 31 ) ^
 							  ( ( q.sequence + 1 ) * 1099511628211ULL );
 		std::minstd_rand rng( uint32_t( base ^ ( base >> 32 ) ) );
 		const auto unit = [&]() { return float( rng() ) * ( 1.f / 2147483648.f ); };
 		const float turn = 2.f * std::numbers::pi_v<float>, phase = turn * unit();
 		const V2 drift = d.sprayTangentRatio * h.slipMps.xy / simd_length( h.slipMps );
-		double kg = 0, spent = 0;
+		double kg = 0, spent = 0, totalKick = 0;
 		unsigned admitted = 0;
 		V2 recoil{};
 		for ( unsigned j = 0; j < sheet.count && offers < Transfer::offersPerInterval &&
@@ -2008,16 +2490,22 @@ private:
 			  ++j ) {
 			++trials;
 			water::Contact c{};
-			c.reach = h.reach;
+			c.reach = parcel.source;
 			c.densityKgM3 = rho;
 			c.availableM3 = available( st );
-			const double wetKg = c.availableM3 * rho;
-			// Five unit exponentials produce a unit-mean shape-5 gamma
-			// variate after division by five (Villermaux and Bossa §5).
-			double sample = 1;
-			for ( int trial = 0; trial < 5; ++trial )
-				sample *= unit();
-			const float wanted = sheet.meanRadiusCm * float( -.2 * std::log( sample ) );
+			const double wetKg = c.availableM3 * source.density;
+			float wanted;
+			if ( jet ) {
+				const auto u = unit(), v = unit();
+				wanted = sheet.meanRadiusCm * water::wall::Jet::relativeSize( u, v );
+			} else {
+				// Five unit exponentials produce a unit-mean shape-5 gamma
+				// variate after division by five (Villermaux and Bossa §5).
+				double sample = 1;
+				for ( int trial = 0; trial < 5; ++trial )
+					sample *= unit();
+				wanted = sheet.meanRadiusCm * float( -.2 * std::log( sample ) );
+			}
 			const float r = water::dropRadiusCm( wanted, std::min( limit - kg, wetKg ), rho, d );
 			if ( !( r > 0 ) )
 				break;
@@ -2027,52 +2515,123 @@ private:
 			const float theta = phase + turn * ( j + .5f * ( unit() - .5f ) ) / sheet.count;
 			const V2 radial{ std::cos( theta ), std::sin( theta ) };
 			const float vertical = std::lerp( d.sprayMinVertical, 1.f, unit() );
-			const V2 lateral = radial * std::sqrt( 1.f - vertical * vertical ) + drift;
-			const V3 rel = sheet.speedMps * simd_normalize( V3{ lateral.x, lateral.y, vertical } );
-			const V3 v = h.flowMps + rel;
+			V3 p = h.surfaceCm, v{}, siteMps = h.flowMps, origin = h.surfaceCm;
+			if ( jet ) {
+				// Jet birth is attached to the authored face, not a circle
+				// around the carrier. Never launch through the opposite bank.
+				if ( 50.f * jet->impact.widthM < r )
+					continue;
+				// A fixed 10 μm separation is resolved in contact coordinates.
+				// A centre without representable clearance is declined below.
+				constexpr float eps = .001f;
+				const float across = 2.f * ( ( j + unit() ) / sheet.count ) - 1.f;
+				p = jet->launchSite( r, across, eps );
+				bool clear = false;
+				for ( unsigned pass = 0; pass < 2; ++pass ) {
+					// Project the inclined skin along its up-tangent for the
+					// static hydraulic test. At the actual height test the sphere
+					// against the original wet faces, including adjacent corners.
+					const V3 foot = jet->impact.anchor.site < 0
+										? p
+										: p - jet->up * ( ( p.z - g.box.highCm.z ) / jet->up.z );
+					const int target = column( foot, r );
+					if ( target < 0 || !( bit( target ) & ( bit( g ) | g.neighbours ) ) )
+						break;
+					const Grid& landing = grid_[target];
+					const auto local = query( landing, foot );
+					if ( !local.valid || local.surfaceCm <= landing.box.lowCm.z ||
+						 !clearPath( g, landing, contact, foot ) )
+						break;
+					if ( p.z > local.surfaceCm + r ) {
+						clear = sphereClear( g, p, r ) && ( &landing == &g || sphereClear( landing, p, r ) );
+						break;
+					}
+					p += jet->up * ( ( local.surfaceCm + r + eps - p.z ) / jet->up.z );
+				}
+				if ( !clear || !( water::wall::norm2( p ) < 1.e14 ) ||
+					 simd_dot( p - h.surfaceCm, jet->impact.normal ) < r )
+					continue;
+				origin = jet->crestCm;
+				siteMps = jet->pointVelocity( p );
+				if ( !( simd_dot( siteMps - jet->impact.incidentMps, jet->impact.normal ) > 0 ) )
+					continue;
+				v = jet->velocity( p, vertical, theta, d );
+				if ( !( simd_dot( v - siteMps, jet->impact.normal ) > 0 ) )
+					continue;
+			} else {
+				const V2 lateral = radial * std::sqrt( 1.f - vertical * vertical ) + drift;
+				const V3 rel = sheet.speedMps * simd_normalize( V3{ lateral.x, lateral.y, vertical } );
+				v = h.flowMps + rel;
+				p.xy += radial * ( h.rimCm + r );
+				const int target = column( p, r );
+				if ( target < 0 || !( bit( target ) & ( bit( g ) | g.neighbours ) ) )
+					continue;
+				const auto local = query( grid_[target], p );
+				if ( !local.valid || local.surfaceCm <= grid_[target].box.lowCm.z ||
+					 !clearPath( g, grid_[target], h.surfaceCm, p ) )
+					continue;
+				p.z = std::nextafter( local.surfaceCm + r, std::numeric_limits<float>::infinity() );
+				// A clear path for the centre does not guarantee clearance for the sphere.
+				if ( !sphereClear( g, p, r ) ||
+					 ( &g != &grid_[target] && !sphereClear( grid_[target], p, r ) ) )
+					continue;
+			}
 			if ( !( v.z > 0 && within( v, 1.e4f ) ) )
 				continue;
-			V3 p = h.surfaceCm;
-			p.xy += radial * ( h.rimCm + r );
-			const int target = column( p, r );
-			if ( target < 0 || !( bit( target ) & ( bit( g ) | g.neighbours ) ) )
-				continue;
-			const auto local = query( grid_[target], p );
-			if ( !local.valid || local.surfaceCm <= grid_[target].box.lowCm.z ||
-				 !clearPath( g, grid_[target], h.surfaceCm, p ) )
-				continue;
-			p.z = std::nextafter( local.surfaceCm + r, std::numeric_limits<float>::infinity() );
-			const V3 launch = v - h.flowMps;
+			const V3 launch = v - siteMps;
 			const V2 kick = float( m ) * launch.xy;
-			const double kinetic = .5 * m * simd_length_squared( launch );
-			const double lift = m * std::max( 0.f, -.01f * simd_dot( gravity, p - h.surfaceCm ) );
+			const double kinetic =
+				.5 * m * ( jet ? water::wall::norm2( launch ) : simd_length_squared( launch ) );
+			const double lift = m * std::max( 0.f, -.01f * simd_dot( gravity, p - origin ) );
 			const double skin = 4. * std::numbers::pi * .0001 * r * r * d.tensionNm;
-			const double recoilJ = .5 *
-								   ( simd_length_squared( kick ) + 2. * std::abs( simd_dot( kick, recoil ) ) ) /
-								   ( wetKg - m );
+			// Charge an upper bound on finite-wall recoil across different
+			// lever arms. The prescribed carrier limit has inverseKg == 0.
+			const double kickNs = jet ? m * std::sqrt( water::wall::norm2( jet->impact.incidentMps - v ) ) : 0.;
+			const double recoilJ =
+				jet ? .5 * jet->impact.inverseKg * kickNs * ( kickNs + 2. * totalKick )
+					: .5 * ( simd_length_squared( kick ) + 2. * std::abs( simd_dot( kick, recoil ) ) ) /
+						  ( wetKg - m );
 			const double cost = kinetic + lift + skin + recoilJ;
-			if ( !( cost > 0 && spent + cost <= budget ) )
+			// Loss stays with the original impact. Only the exported work
+			// changes the pressure reaction or the admission receipt.
+			const double lossJ = ( kg + m ) * sheet.viscousJkg;
+			if ( !( cost > 0 && spent + cost + lossJ <= budget ) )
 				continue;
 			const water::Cargo ticket = q.offer( m );
 			const water::Splash drop{
-				ticket, h.reach, base ^ ( uint64_t( j + 1 ) * 0xbf58476d1ce4e5b9ULL ), p, v, r, h.start };
+				ticket,	 parcel.source, base ^ ( uint64_t( j + 1 ) * 0xbf58476d1ce4e5b9ULL ), p, v, r,
+				h.start, parcel };
 			++offers;
 			const auto receipt = admit( drop );
 			if ( receipt == water::Admission::Denied )
 				continue;
 			if ( receipt != water::Admission::Accepted )
 				throw std::logic_error( "Unknown spray decision" );
-			reserve( st, c, m, true );
-			q.update( h.reach, m );
-			q.commit( ticket, r, cost );
-			activate( g );
-			recoil += kick;
+			reserve( st, c, m, true, source.density );
+			q.update( parcel.source, m / source.density );
+			q.commit( ticket, r, cost, parcel, source.contents( m ), source.history );
+			activate( donor );
+			if ( jet ) {
+				const V3 pulse = float( m ) * ( jet->impact.incidentMps - v );
+				totalKick += kickNs;
+				wall->particleNs += float( m ) * v;
+				wall->wallNs += pulse;
+				wall->wallNms += simd_cross( ( p - h.surfaceCm ) * .01f, pulse );
+				wall->wallWorkJ += double( simd_dot( pulse, siteMps ) );
+			} else
+				recoil += kick;
 			kg += m;
 			spent += cost;
 			++admitted;
 		}
-		reaction.xy -= recoil;
-		reaction.z += h.entryNs * float( spent / h.workJ );
+		if ( jet ) {
+			wall->drops = admitted;
+			wall->kg = kg;
+			wall->spentJ = spent;
+		} else {
+			reaction.xy -= recoil;
+			reaction.z += h.entryNs * float( spent / h.workJ );
+		}
 		return admitted;
 	}
 	// No consumer means the complete pressure impulse returns to the
@@ -2085,6 +2644,7 @@ private:
 		for ( unsigned i = 0; i < q.strikes; ++i )
 			finishPressure( q.pending[i], q.pending[i].reactionNs );
 		q.strikes = 0;
+		q.walls.count = 0;
 	}
 
 	// The exchange ledger precedes pressure. A dry parcel has no pressure,
@@ -2141,7 +2701,27 @@ private:
 			return;
 		}
 		const float inv = 1.f / h;
-		const float nu = interior ? left.nu : ( aShare * left.nu + bShare * right.nu ) * inv;
+		float nu = interior ? left.nu : ( aShare * left.nu + bShare * right.nu ) * inv;
+		double densityHead = 0.;
+		if ( a.local.rho || b.local.rho ) {
+			const double ra = rho( aGrid, a ), rb = rho( bGrid, b );
+			if ( a.local.rho ) {
+				left.nu = float( a.local.viscosity / ra );
+				stressA *= float( aGrid.box.densityKgM3 / ra );
+			}
+			if ( b.local.rho ) {
+				right.nu = float( b.local.viscosity / rb );
+				stressB *= float( bGrid.box.densityKgM3 / rb );
+			}
+			nu = left.nu == right.nu ? left.nu : ( aShare * left.nu + bShare * right.nu ) * inv;
+			// Depth-integrated pressure is g rho h²/2. Dividing
+			// its signed jump by the mean mass per plan area gives
+			// the hydrostatic head difference plus the term below.
+			// The product form preserves small head differences and
+			// does not propel water out of an empty cell.
+			if ( ra != rb && A > 0. && B > 0. )
+				densityHead = ( ra - rb ) * A * B / ( ra * A + rb * B );
+		}
 		const float loss = interior ? left.loss : ( aShare * left.loss + bShare * right.loss ) * inv;
 		// Debit comoving liquid at its own velocity. Passive supply has no
 		// momentum. A return already carrying relative velocity is charged
@@ -2157,7 +2737,7 @@ private:
 		const float stableGravity = std::min( gravity, 3.f * speedLimit * speedLimit / std::max( ha, hb ) );
 		// Differences precede the float cast to preserve millimetre setup
 		// even with a deep rest column. Displacement increases head only.
-		const float pressure = float( pressureDepthM( aGrid, a ) - pressureDepthM( bGrid, b ) );
+		const float pressure = float( pressureDepthM( aGrid, a ) - pressureDepthM( bGrid, b ) + densityHead );
 		const float Aload = ha > 0 ? stressA : 0.f, Bload = hb > 0 ? stressB : 0.f;
 		const float shear = inv * ( ( a.open == 1.f && b.open == 1.f )
 										? loadAtFace( a, b, Aload, Bload, da, db )
@@ -2265,10 +2845,13 @@ private:
 		const float foamRetention = field_.state.foamRetention;
 		const int end = g.first + g.count();
 		g.wakeOffset = 0;
+		for ( auto& bay : g.bays.open )
+			bay.held = {};
 		bool changed = false;
 		bool wet = false;
 		rigid::Bounds region{};
 		g.wetSites = 0;
+		water::Stored settled{};
 		for ( int i = g.first; i < end; ++i ) {
 			Cell& c = field_.state.cells[i];
 			if ( c.open <= 0 ) {
@@ -2291,6 +2874,8 @@ private:
 			const bool mobile = liquid + g.uniformM > 0.;
 			const bool wetEdge = c.hadLiquid != mobile;
 			c.hadLiquid = mobile;
+			if ( !mobile )
+				c.local = {};
 			wet |= mobile;
 			g.wetSites += mobile;
 			c.supplyM = c.removedM = c.followingM = 0;
@@ -2307,6 +2892,12 @@ private:
 			c.kickX = c.kickY = c.target = 0;
 			c.delta = 0;
 			const float h = c.head();
+			settled.measure( std::max( 0., liquid + g.uniformM ), exact + g.uniformM, c.solid,
+							 openAreaM2( g, c ) );
+			if ( g.bays.split() )
+				g.bays.of( i - g.first )
+					.held.measure( std::max( 0., liquid + g.uniformM ), exact + g.uniformM, c.solid,
+								   openAreaM2( g, c ) );
 			low = std::min( low, h );
 			high = std::max( high, h );
 			const float velocity = std::max( std::abs( c.vx ), std::abs( c.vy ) );
@@ -2342,6 +2933,7 @@ private:
 		g.peakCm = 100.f * std::max( std::abs( low ), std::abs( high ) );
 		const bool phaseEdge = ( wet != g.hasLiquid );
 		g.hasLiquid = wet;
+		g.pool.held = settled;
 		const float tolerance = std::min( 1.e-5f, g.depth * .01f );
 		// Retain a static draw for depressed/dry columns. Zero-mean
 		// subthreshold waves and ordinary still positive supply can retire.
@@ -2399,7 +2991,12 @@ public:
 		const auto s = query( g, pCm );
 		if ( !s.valid )
 			throw std::invalid_argument( "Liquid site occupied by solid" );
-		return liquids::evaluate( *g.liquidState.profile, s.temperatureK, s.pressurePa );
+		const auto& profile = *g.liquidState.profile;
+		if ( profile.data.salinityGkg == float( s.salinityGkg ) )
+			return liquids::evaluate( profile, s.temperatureK, s.pressurePa );
+		auto data = profile.data;
+		data.salinityGkg = float( s.salinityGkg );
+		return liquids::evaluate( { profile.uuid, data }, s.temperatureK, s.pressurePa );
 	}
 	water::Dispersion responseAt( V3 pCm, float wavelengthM ) const {
 		if ( !( wavelengthM >= 1.e-5f && wavelengthM <= 1.e5f ) )
@@ -2412,7 +3009,8 @@ public:
 		if ( s.mobileDepthM <= 0. )
 			return {};
 		return water::dispersion( 2. * std::numbers::pi_v<double> / wavelengthM, float( s.mobileDepthM ),
-								  std::max( 0.f, -gravity_.z ), s.densityKgM3, response( g ) );
+								  std::max( 0.f, -gravity_.z ), s.densityKgM3,
+								  localAt( g, pCm ).apply( g.liquidState ).response );
 	}
 
 	// Build a stable order independently of scene traversal. Keep the
@@ -2440,12 +3038,12 @@ public:
 			else if ( !liquids::State::resolve( b, response(), prepared[i] ) )
 				return false;
 			b.densityKgM3 = float( prepared[i].surface.densityKgM3 );
-			if ( prior && b.condition != prior->box.condition && field_.state.drops.removed( b.id ) != 0 )
+			if ( prior && b.condition != prior->box.condition && field_.state.drops.removedM3( b.id ) != 0 )
 				return false;
-			const double debit = field_.state.drops.removed( boxes[i].id );
+			const double debit = field_.state.drops.removedM3( boxes[i].id );
 			if ( debit > 0 ) {
 				const V3 m = ( boxes[i].highCm - boxes[i].lowCm ) * .01f;
-				if ( debit > double( m.x ) * m.y * m.z * boxes[i].densityKgM3 * ( 1. - 3.e-6 ) )
+				if ( debit > double( m.x ) * m.y * m.z * ( 1. - 3.e-6 ) )
 					return false;
 			}
 		}
@@ -2485,7 +3083,7 @@ public:
 			while ( old < size_ && grid_[old].box.id < b.id )
 				++old;
 			if ( old == size_ || !reusable( grid_[old].box, b ) ||
-				 ( grid_[old].box.densityKgM3 != b.densityKgM3 && field_.state.drops.removed( b.id ) != 0 ) )
+				 ( grid_[old].box.densityKgM3 != b.densityKgM3 && field_.state.drops.removedM3( b.id ) != 0 ) )
 				continue;
 			Grid& g = next[i];
 			g = grid_[old];
@@ -2549,13 +3147,14 @@ public:
 			// into spray survives, including final settlement elsewhere.
 			Grid& g = next[i];
 			g.liquidState = prepared[i];
-			const double net = field_.state.drops.removed( g.box.id );
+			const double net = field_.state.drops.removedM3( g.box.id );
 			Cell fill{};
 			if ( net != 0 ) {
-				const double level = -net / ( g.area() * g.count() * g.box.densityKgM3 );
+				const double level = -net / ( g.area() * g.count() );
 				fill.rise = float( level );
 				fill.exchange = level - fill.rise;
 				g.peakCm = 100.f * std::abs( fill.rise );
+				g.pool.held.add( level * g.area() * g.count() );
 				g.active = true;
 			}
 			std::fill_n( field_.state.cells.data() + g.first, g.count(), fill );
@@ -2570,6 +3169,7 @@ public:
 		size_ = count;
 		links();
 		rebuildApertures();
+		rebindPorts();
 		updateExposure();
 		catchment();
 		rainBands();
@@ -2624,6 +3224,7 @@ public:
 			grid_[i].bank = std::move( next[i] );
 		bankWords_ = words;
 		rebuildApertures();
+		rebindPorts();
 		updateExposure();
 		catchment();
 		++revision_;
@@ -2640,6 +3241,9 @@ public:
 			q.pending[i].surfaceCm += deltaCm;
 			q.pending[i].centreCm += deltaCm;
 		}
+		q.walls.shift( deltaCm );
+		for ( unsigned i = 0; i < q.heldCount; ++i )
+			q.held[i].pointCm += deltaCm;
 		originXcm_ -= deltaCm.x;
 		originYcm_ -= deltaCm.y;
 		for ( int i = 0; i < lastCount_; ++i )
@@ -2796,7 +3400,7 @@ public:
 	bool active() const { return ( active_ | detail_ | swell_ | rainfall_.visible ) != 0; }
 	bool needsStep( V3 gravityMps2 ) const {
 		return active() || forcing_ || traction_ || rainfall_.receiving() || field_.state.drops.strikes ||
-			   thisCount_ || lastCount_ ||
+			   field_.state.drops.walls.count || thisCount_ || lastCount_ ||
 			   ( size_ && within( gravityMps2, 1.e4f ) && simd_any( gravityMps2 != gravity_ ) );
 	}
 	uint64_t revision() const { return revision_; }
@@ -2940,57 +3544,447 @@ public:
 		return hit;
 	}
 
+	// A returned parcel can wet an open dry bed. A free collision query
+	// still ignores the same dry reach.
+	water::Entry delivery( V3 start, V3 end, float radiusCm ) const {
+		return entry( start, end, radiusCm, water::Arrival::Supply );
+	}
+
+private:
+	static float endpointBand( float radius, float start, float extent, float contact ) {
+		return 4.f * std::numeric_limits<float>::epsilon() *
+			   std::max( { radius, std::abs( start ), std::abs( extent ), std::abs( contact ) } );
+	}
+	static bool nearEnd( const water::Entry& liquid, V3 from, V3 end, float r, float contactZ ) {
+		const float band = endpointBand( r, from.z, end.z, contactZ );
+		const float tail = 1.f - liquid.fraction;
+		return tail <= 0 || simd_length_squared( ( end - from ) * tail ) <= band * band;
+	}
+	static bool atEndpoint( const water::Entry& liquid, const Collision& solid, V3 from, V3 end, float r ) {
+		if ( !liquid.reach )
+			return true;
+		const auto band = endpointBand( r, from.z, end.z, solid.pointCm.z );
+		const double bottom = double( solid.pointCm.z ) + ( double( solid.normal.z ) - 1. ) * r;
+		return bottom + band >= liquid.pointCm.z && nearEnd( liquid, from, end, r, solid.pointCm.z );
+	}
+	// A bed is owned by an explicit solid. The contact must also lie on
+	// the exposed free surface of a dry cell. Const ownership may be
+	// queried inside an independent trajectory job.
+	template <class Registry>
+	water::Entry exposedBed( V3 from, float radius, const Collision& solid, const Registry& registry ) const {
+		if ( !solid.b || !( solid.relativeMps.z < 0 ) ||
+			 solid.normal.z < 1.f - std::numeric_limits<float>::epsilon() )
+			return {};
+		const auto p = solid.pointCm;
+		const auto band = endpointBand( radius, from.z, p.z, p.z );
+		if ( from.z + band < p.z + radius )
+			return {};
+		for ( int i = 0; i < size_; ++i ) {
+			const auto& g = grid_[i];
+			if ( std::abs( p.z - g.box.lowCm.z ) > band || cellAt( g, p ) < 0 )
+				continue;
+			const auto id = g.box.id;
+			if constexpr ( requires { registry.ownsBed( id, solid.b ); } ) {
+				if ( !registry.ownsBed( id, solid.b ) )
+					continue;
+			} else if ( solid.b != id )
+				continue;
+			const auto sample = query( g, p );
+			if ( !sample.valid || sample.surfaceCm != g.box.lowCm.z )
+				continue;
+			return { id, V3{ p.x, p.y, sample.surfaceCm }, sample.currentMps, 1.f, sample.densityKgM3 };
+		}
+		return {};
+	}
+
+public:
+	// Fractions on rigid casts are absolute in this interval. The wet
+	// query uses the clipped segment and the screen uses the full drift.
+	// Return the same elapsed fraction to both transport owners.
+	struct Interception {
+		water::Entry liquid{};
+		Collision solid{};
+		Shelter::UpperHit panel{};
+		float progress{};
+	};
+	template <class Registry, class Query>
+	Interception intercept( V3 from, V3 to, float radius, const Collision& first, float start, float end,
+							const Shelter* panels, const Registry& registry, const Query& next ) const {
+		const auto local = [&]( const Collision& c ) {
+			return c.b ? std::clamp( ( c.fraction - start ) / ( end - start ), 0.f, 1.f ) : 1.f;
+		};
+		const auto panel = panels ? panels->sweepUpper( from, to, radius ) : Shelter::UpperHit{};
+		const auto panelTime = std::lerp( start, end, panel.fraction );
+		// Coincident authored triangles may share an actual solid. Keep its
+		// receiver and motion unless it is only the owned dry bed.
+		const bool roof = panel && ( !first.b || std::nextafter( panelTime, end ) < first.fraction );
+		const float clip = roof ? panel.fraction : local( first );
+		const V3 last = from + ( to - from ) * clip;
+		auto liquid = delivery( from, last, radius );
+		const auto waterAt = [&]( float stop ) {
+			const float progress = clip * liquid.fraction;
+			liquid.fraction = std::lerp( start, stop, liquid.fraction );
+			return Interception{ liquid, {}, {}, progress };
+		};
+		if ( roof ) {
+			if ( liquid.reach && !nearEnd( liquid, from, last, radius, panel.pointCm.z ) )
+				return waterAt( panelTime );
+			return { {}, {}, panel, clip };
+		}
+		if ( !first.b ) {
+			if ( liquid.reach )
+				return waterAt( end );
+			return { {}, {}, {}, 1.f };
+		}
+		if ( !atEndpoint( liquid, first, from, last, radius ) )
+			return waterAt( first.fraction );
+		liquid = exposedBed( from, radius, first, registry );
+		if ( !liquid.reach )
+			return { {}, first, {}, clip };
+		// A deterministic rigid tie can hide a second co-planar surface.
+		// The panel sweep spans the entire interval, so the replacement
+		// cast uses the same full panel horizon even at the last ULP.
+		const auto other = next( first.b );
+		if ( other.b && other.b != first.b && other.fraction <= std::nextafter( first.fraction, end ) ) {
+			return { {}, other, {}, local( other ) };
+		}
+		if ( panel && panelTime <= std::nextafter( first.fraction, end ) )
+			return { {}, {}, panel, panel.fraction };
+		return waterAt( first.fraction );
+	}
+	// One ordered producer for all wall faces, including simultaneous
+	// disjoint packets. After admission or denial even a late event from
+	// a retired page cannot be reused. No full-frame history is needed.
+	bool strikeWall( const water::WallImpact& source ) {
+		auto& q = field_.state.drops.walls;
+		if ( !water::wall::finite( source ) || source.event <= q.last )
+			return false;
+		Grid* g = reach( source.reach );
+		if ( !g || !( simd_dot( source.incidentMps - source.wallMps, source.normal ) < 0 ) )
+			return false;
+		auto event = source;
+		if ( event.anchor.site >= 0 ) {
+			// Face observations run before donor transport. Do not substitute
+			// bulk fill viscosity for the freshly sampled mobile inventory.
+			if ( !anchored( *g, event.anchor ) )
+				return false;
+		} else {
+			if ( cellAt( *g, source.surfaceCm ) < 0 )
+				return false;
+			const auto here = query( *g, event.surfaceCm );
+			if ( !here.valid )
+				return false;
+			event.surfaceCm.z = here.surfaceCm;
+			const float depth = .01f * ( here.surfaceCm - g->box.lowCm.z );
+			if ( !water::wall::resolve( event, depth, 0.f, here.densityKgM3, response( *g ) ) )
+				return false;
+		}
+		q.last = source.event;
+		if ( q.count == water::wall::Queue::capacity )
+			return false;
+		q.staged[q.count++] = event;
+		return true;
+	}
+	std::span<const water::WallReceipt> wallReceipts() const {
+		const auto& q = field_.state.drops.walls;
+		return { q.receipts.data(), q.accepted };
+	}
+	void clearWallReceipts() { field_.state.drops.walls.accepted = 0; }
+	bool hasSplashOffers() const {
+		const auto& q = field_.state.drops;
+		return q.strikes != 0 || q.walls.count != 0;
+	}
+	// A receipt is a capability for one live parcel. The material and
+	// the launch state survive reach unloading and delayed retirement.
+	water::Parcel parcel( water::Cargo cargo ) const {
+		const auto& f = field_.state.drops.flights[cargo.id % Transfer::slots];
+		if ( !cargo.id || f.cargo.id != cargo.id || f.cargo.kg != cargo.kg )
+			return {};
+		return f.parcel;
+	}
+
 	// An offer carries the exact, rounded radius and an immutable receipt.
 	// Only Accepted moves mass. Owner order matches the body callbacks.
-	template <class Admit> unsigned drainSplashes( V3 gravityMps2, Admit&& admit ) {
+	template <class Admit, class Read = std::nullptr_t>
+	unsigned drainSplashes( V3 gravityMps2, Admit&& admit, const Read& read = nullptr ) {
+		water::AdmissionBudget budget;
+		return drainSplashes( gravityMps2, admit, read, budget );
+	}
+	template <class Admit, class Read>
+	unsigned drainSplashes( V3 gravityMps2, Admit&& admit, const Read& read, water::AdmissionBudget& budget ) {
 		if ( !within( gravityMps2, 1.e4f ) )
 			throw std::invalid_argument( "Invalid spray gravity" );
 		auto& q = field_.state.drops;
 		const unsigned count = q.strikes;
 		q.strikes = 0;
-		unsigned offers = 0, accepted = 0, trials = 0;
+		auto& [offers, trials] = budget;
+		unsigned accepted = 0;
 		for ( unsigned i = 0; i < count; ++i ) {
 			const Strike h = q.pending[i];
 			auto reaction = h.reactionNs;
-			accepted += eject( h, gravityMps2, admit, offers, trials, reaction );
+			if ( auto* owner = reach( h.reach ); owner && q.space() && offers < Transfer::offersPerInterval &&
+												 trials < Transfer::trialsPerInterval ) {
+				const auto source = draw( *owner, h.surfaceCm, -1, read, true );
+				accepted += eject( h, gravityMps2, admit, offers, trials, reaction, source );
+			}
 			finishPressure( h, reaction );
+		}
+		auto& walls = q.walls;
+		walls.accepted = 0;
+		const auto wallCount = walls.count;
+		walls.count = 0;
+		for ( unsigned i = 0; i < wallCount && offers < Transfer::offersPerInterval &&
+							  trials < Transfer::trialsPerInterval && q.space();
+			  ++i ) {
+			const auto& x = walls.staged[i];
+			auto* owner = reach( x.reach );
+			if ( !owner )
+				continue;
+			if ( x.anchor.site >= 0 && !anchored( *owner, x.anchor ) )
+				continue;
+			const V3 point = x.anchor.site < 0 ? x.surfaceCm : x.anchor.supportCm;
+			const auto here = query( *owner, point );
+			if ( !here.valid || here.surfaceCm <= owner->box.lowCm.z )
+				continue;
+			const auto source = draw( *owner, point, x.anchor.site, read );
+			if ( !source.density )
+				continue;
+			const auto d = .01f * ( here.surfaceCm - owner->box.lowCm.z );
+			const auto jet = water::wall::resolve( x, d, std::max( 0.f, -gravityMps2.z ),
+												   source.parcel.densityKgM3, source.response );
+			if ( !jet )
+				continue;
+			Strike h{};
+			h.id = x.event;
+			h.owner = h.reach = x.reach;
+			h.centreCm = h.surfaceCm = x.surfaceCm;
+			h.radiusCm = jet.radiusCm;
+			h.start = x.fraction;
+			h.flowMps = x.wallMps;
+			h.slipMps = x.incidentMps - x.wallMps;
+			water::WallReceipt result{};
+			result.event = x.event;
+			result.receiver = x.receiver;
+			result.reach = x.reach;
+			result.surfaceCm = x.surfaceCm;
+			result.fraction = x.fraction;
+			V3 unused{};
+			const auto launched = eject( h, gravityMps2, admit, offers, trials, unused, source, &jet, &result );
+			if ( !launched )
+				continue;
+			walls.receipts[walls.accepted++] = result;
+			accepted += launched;
 		}
 		return accepted;
 	}
 
-	// Called once by the ordered owner when an admitted particle
-	// reaches a liquid, strikes dry scenery or leaves the active scene.
-	// No primary entry event is generated on this return path.
-	bool settle( water::Cargo cargo, const water::Entry& hit, V3 velocityMps ) {
+private:
+	friend class Particles;
+	// Exactly one trajectory consumes this immutable inventory. Only
+	// private disjoint work records are written during the shared batch.
+	water::GasWork planHeat( water::Cargo cargo, const gas::Ambient& air, float begin, float end,
+							 V3 velocityMps, V3 windMps ) const {
+		const auto& t = field_.state.drops.flights[cargo.id % Transfer::slots];
+		if ( !cargo.id || t.cargo.id != cargo.id || t.cargo.kg != cargo.kg || t.held )
+			throw std::logic_error( "Stale spray transfer" );
+		return water::planHeat( { cargo, t.parcel, t.radiusCm }, t.condensed, air, begin, end, velocityMps,
+								windMps );
+	}
+	// The gas consumer receives each signed receipt exactly once, before
+	// any solid or liquid can claim the residual. Held matter cannot fly.
+	template <class Exchange>
+	water::Suspended commitHeat( water::Cargo cargo, const water::GasWork& work, float begin, float end,
+								 V3 pointCm, V3 velocityMps, const Exchange& consume ) {
+		auto& q = field_.state.drops;
+		auto& t = q.flights[cargo.id % Transfer::slots];
+		if ( !cargo.id || t.cargo.id != cargo.id || t.cargo.kg != cargo.kg || t.held )
+			throw std::logic_error( "Stale spray transfer" );
+		const water::Suspended current{ cargo, t.parcel, t.radiusCm };
+		auto receipt = water::thermalReceipt( current, t.condensed, work, begin, end, pointCm, velocityMps );
+		if ( !receipt.issued.id )
+			return current;
+		if ( t.history.birthS >= 0. ) {
+			receipt.vaporBirthKgS = t.history.birthS * receipt.vaporKg;
+			receipt.vaporOriginalKg = t.history.original * receipt.vaporKg;
+		}
+		const auto kg = receipt.remaining.kg;
+		const float r =
+			kg ? float( 100. * std::cbrt( .75 * kg / ( std::numbers::pi * receipt.end.densityKgM3 ) ) ) : 0.f;
+		if ( kg && !( r > 0.f && std::isfinite( r ) ) )
+			throw std::logic_error( "Invalid condensed radius" );
+		q.evaporatedKg += receipt.vaporKg;
+		q.vaporJ += receipt.vaporJ;
+		q.gasHeatJ += receipt.heatJ;
+		if ( !kg )
+			q.retire( cargo, false );
+		else {
+			q.airborneKg += kg - cargo.kg;
+			t.condensed = receipt.after;
+			t.parcel = receipt.end;
+			t.cargo = receipt.remaining;
+			t.radiusCm = r;
+		}
+		consume( receipt );
+		return { receipt.remaining, receipt.end, r };
+	}
+
+public:
+	template <class Exchange>
+	water::Suspended exchangeGas( water::Cargo cargo, const gas::Ambient& air, float begin, float end,
+								  V3 pointCm, V3 velocityMps, V3 windMps, const Exchange& consume ) {
+		const auto work = planHeat( cargo, air, begin, end, velocityMps, windMps );
+		return commitHeat( cargo, work, begin, end, pointCm, velocityMps, consume );
+	}
+	// Positions use the current simulation origin. A claim or a new
+	// refusal invalidates this span. A claim never targets the old page
+	// implicitly, even if another receiver has reused a storage slot.
+	std::span<const water::SettlementArrival> heldArrivals() const {
+		const auto& q = field_.state.drops;
+		return { q.held.data(), q.heldCount };
+	}
+	template <class Take> bool releaseHeld( water::Cargo cargo, Take&& claim ) {
+		auto& q = field_.state.drops;
+		const auto& f = q.flights[cargo.id % Transfer::slots];
+		if ( !cargo.id || cargo.id != f.cargo.id || cargo.kg != f.cargo.kg || !f.held )
+			return false;
+		const auto& held = q.held[f.held - 1];
+		if ( claim( held ) != water::Disposition::Transfer )
+			return false;
+		q.retire( cargo, true );
+		return true;
+	}
+	// Return describes a current liquid destination, Transfer is an
+	// explicit handoff or exit, and Denied parks the exact parcel.
+	// All source and destination checks precede the ordered callback.
+	template <class Decide>
+	bool settle( water::Cargo cargo, const water::Entry& hit, V3 velocityMps, Decide&& decide,
+				 uint64_t solid = 0, bool expired = false, V3 roofNormal = {} ) {
+		const bool roof = simd_any( roofNormal != V3{} );
+		if ( roof &&
+			 ( expired || solid || hit.reach ||
+			   !( roofNormal.z > 0.f && std::abs( simd_length_squared( roofNormal ) - 1.f ) < 1.e-4f ) ) )
+			return false;
 		auto& q = field_.state.drops;
 		const auto& ticket = q.flights[cargo.id % Transfer::slots];
-		if ( !cargo.id || cargo.id != ticket.cargo.id || cargo.kg != ticket.cargo.kg )
+		if ( !cargo.id || cargo.id != ticket.cargo.id || cargo.kg != ticket.cargo.kg || ticket.held ||
+			 ( solid && hit.reach ) || ( expired && ( solid || hit.reach ) ) || !within( hit.pointCm, 1.e7f ) ||
+			 !within( velocityMps, 1.e4f ) || !within( hit.currentMps, 1.e4f ) ||
+			 !( hit.fraction >= 0 && hit.fraction <= 1 ) )
 			return false;
-		if ( !hit.reach ) {
-			q.retire( cargo, true );
+		const auto prepare = [&]( water::Parcel other, water::Landing landing ) {
+			water::SettlementArrival result{ cargo,
+											 ticket.parcel,
+											 other,
+											 solid ? solid : hit.reach,
+											 landing,
+											 hit.fraction,
+											 hit.pointCm,
+											 velocityMps * float( cargo.kg ),
+											 ( velocityMps - hit.currentMps ) * float( cargo.kg ),
+											 ticket.condensed };
+			if ( ticket.history.birthS >= 0. ) {
+				result.birthKgS = ticket.history.birthS * cargo.kg;
+				result.originalKg = ticket.history.original * cargo.kg;
+			}
+			return result;
+		};
+		const auto finish = [&]( const water::SettlementArrival& arrival, water::Disposition result ) {
+			if ( result == water::Disposition::Denied )
+				q.hold( arrival );
+			else if ( result == water::Disposition::Transfer )
+				q.retire( cargo, true );
+			else
+				return false;
 			return true;
+		};
+		if ( roof ) {
+			auto a = prepare( {}, water::Landing::Roof );
+			a.normal = roofNormal;
+			if constexpr ( requires { decide.roofAt( hit.pointCm, roofNormal ); } )
+				a.receiver = decide.roofAt( hit.pointCm, roofNormal );
+			const auto& arrival = std::as_const( a );
+			if ( !arrival.receiver )
+				return finish( arrival, water::Disposition::Denied );
+			return finish( arrival, decide( arrival ) );
+		}
+		if ( !hit.reach ) {
+			const auto a = prepare( {}, solid	  ? water::Landing::Solid
+										: expired ? water::Landing::Expired
+												  : water::Landing::Exit );
+			return finish( a, decide( a ) );
 		}
 		Grid* g = reach( hit.reach );
-		if ( !g || !within( hit.pointCm, 1.e7f ) || !within( velocityMps, 1.e4f ) ||
-			 hit.densityKgM3 != g->box.densityKgM3 || !( hit.fraction >= 0 && hit.fraction <= 1 ) ||
-			 simd_any( hit.pointCm.xy < g->box.lowCm.xy ) || simd_any( hit.pointCm.xy > g->box.highCm.xy ) )
+		if ( !g || hit.densityKgM3 != g->box.densityKgM3 || simd_any( hit.pointCm.xy < g->box.lowCm.xy ) ||
+			 simd_any( hit.pointCm.xy > g->box.highCm.xy ) )
 			return false;
 		const auto s = query( *g, hit.pointCm );
 		if ( !s.valid )
 			return false;
 		if ( s.surfaceCm != hit.pointCm.z || simd_any( s.currentMps != hit.currentMps ) )
 			return false;
-		const auto st = localStencil( *g, hit.pointCm, ticket.radiusCm );
-		if ( !( st.area > 0 ) )
+		constexpr bool local = requires { decide.portion( hit.reach, 0, 0. ); };
+		int site = cellAt( *g, hit.pointCm );
+		auto st = local ? spraySite( *g, hit.pointCm, site ) : localStencil( *g, hit.pointCm, ticket.radiusCm );
+		if ( !( st.area > 0. ) )
+			st = visibleSupport( g, hit.pointCm, site );
+		if ( !( st.area > 0. ) )
 			return false;
+		const auto& prop = g->liquidState.surface;
+		auto sample = prepare( { g->box.id, g->box.condition.material, prop.kelvin, prop.pressurePa,
+								 s.densityKgM3, response( *g ).tensionNm },
+							   water::Landing::Liquid );
+		sample.site = site;
+		sample.receiver = g->box.id;
+		double density = s.densityKgM3;
+		bool canReturn = true;
+		if constexpr ( local ) {
+			if ( g->liquidState.profile ) {
+				// Column::arrive sums incoming volumes first. Contraction is a
+				// later thermal exchange. Never charge its effect to this return.
+				density = ticket.condensed.densityKgM3;
+				canReturn = density > 0. && std::isfinite( density );
+				// This one receiving cell may already contain a smaller
+				// return from the same interval. The two-ppm withdrawal
+				// reserve cannot erase material from a mixing decision.
+				const auto& receiver = field_.state.cells[g->first + site];
+				const double volume = mobileM( *g, receiver ) * st.area;
+				// A dry target has a support but no liquid to sample. Admission
+				// uses the arriving material's specific volume in this limit.
+				if ( !( volume > 0. ) ) {
+					sample.destination = {
+						sample.receiver, g->box.condition.material, 0., prop.pressurePa, 0.f, 0.f };
+
+				} else {
+					const liquids::Portion portion = decide.portion( sample.receiver, site, volume );
+					sample.resident = portion.charge;
+					auto localLaw = response( *g );
+					if ( !localLiquid( portion, sample.destination, localLaw ) ) {
+						sample.destination = {
+							sample.receiver, g->box.condition.material, 0., prop.pressurePa, 0.f, 0.f };
+						canReturn = false;
+					}
+				}
+			}
+		}
+		const water::SettlementArrival& arrival = sample;
+		// An unavailable wet source is not an empty bed. Do not offer a
+		// transfer to a mutating service unless a return can be paid.
+		if ( !canReturn )
+			return finish( arrival, water::Disposition::Denied );
+		const auto result = decide( arrival );
+		if ( result != water::Disposition::Return )
+			return finish( arrival, result );
 		water::Contact c{};
-		c.reach = hit.reach;
-		c.densityKgM3 = s.densityKgM3;
-		reserve( st, c, -cargo.kg, true );
-		q.update( hit.reach, -cargo.kg );
-		deposit( *g, hit.pointCm, ticket.radiusCm, 0, ( velocityMps - s.currentMps ) * float( cargo.kg ) );
+		c.reach = sample.receiver;
+		c.densityKgM3 = float( density );
+		reserve( st, c, -cargo.kg, true, density );
+		q.update( sample.receiver, -cargo.kg / density );
+		deposit( *g, hit.pointCm, ticket.radiusCm, 0, arrival.relativeNs, 0., false, local ? &st : nullptr );
 		q.retire( cargo, false );
 		return true;
+	}
+	bool settle( water::Cargo cargo, const water::Entry& hit, V3 velocityMps ) {
+		return settle( cargo, hit, velocityMps, water::SameMaterial{} );
 	}
 
 	// A true receipt transfers the full offered volume from precipitation
@@ -3120,13 +4114,14 @@ public:
 		const auto& s = c.sample;
 		const auto& path = c.path;
 		const V3 centre = path.centreCm;
+		const auto fluidHere = localAt( g, centre ).apply( g.liquidState );
 		const V3 arm = path.mean.momentM / path.mean.fraction;
 		const V3 h = b.shape.halfCm;
 		const float radius = b.shape.kind == Geometry::Sphere ? h.x : simd_reduce_max( h );
 		const float immersed = path.mean.fraction * volumeM3( b.shape );
 		const float volume = immersed * path.wetShare;
 		if ( !b.asleep )
-			b.wetness = water::film( b, path.peakFraction, gravityMps2, response( g ) );
+			b.wetness = water::film( b, path.peakFraction, gravityMps2, fluidHere.response );
 		else
 			b.wetness = std::max( b.wetness, std::sqrt( path.peakFraction ) );
 		const auto stencil = footprint( g, centre, radius );
@@ -3144,8 +4139,7 @@ public:
 		// free-surface reference volume, not the local compression.
 		const double centreDepth = .01 * ( double( s.surfaceCm ) - centre.z ) - arm.z;
 		const double forceDepth = std::clamp( centreDepth, 0., s.mobileDepthM );
-		const auto liquidDensity =
-			g.liquidState.column( forceDepth, std::max( 0.f, -gravityMps2.z ) ).densityKgM3;
+		const auto liquidDensity = fluidHere.column( forceDepth, std::max( 0.f, -gravityMps2.z ) ).densityKgM3;
 		const float mass = massKg( b ), displaced = volume * float( liquidDensity );
 		const V4 orientation = mid.rotation;
 		mid = b;
@@ -3154,7 +4148,7 @@ public:
 		const V3 buoyancy = -gravityMps2 * ( displaced * SimulationTick );
 		const float spin = simd_length( b.angularRadS );
 		const float angular = spin > 0 ? water::angularResistance( b, spin, path.mean.fraction,
-																   float( liquidDensity ), response( g ) )
+																   float( liquidDensity ), fluidHere.response )
 									   : 0;
 		const V3 damped = b.angularRadS / ( 1.f + path.seconds() * angular );
 		const V3 relative = s.currentMps - b.velocityMps - simd_cross( damped, arm );
@@ -3171,7 +4165,7 @@ public:
 		}
 		const V3 driveNs = gravityMps2 * ( ( mass - displaced ) * SimulationTick );
 		V3 drag = path.bodyDrag( mid, end, arm, relative, speed, mass, driveNs, float( liquidDensity ),
-								 response( g ) );
+								 fluidHere.response );
 		// Apply entry resistance to the remaining normal slip only,
 		// including the change of contact speed from the drag torque.
 		// No positive work is returned as the entrained area shrinks.
@@ -3263,7 +4257,7 @@ private:
 		if ( !start && partner ) {
 			const Cell& a = field_.state.cells[g.first + y * g.nx + x];
 			s.speedMps = s.gate.open * ( ( north ? a.vy : a.vx ) +
-										 .5f * ( g.box.currentMps[d] + partner->box.currentMps[d] ) );
+										 currentAtFace( g, *partner, y * g.nx + x, d, s.gate.open ) );
 		}
 		if ( !s.gate.owner || s.gate.facet == water::HydraulicPage::none )
 			return s;
@@ -3360,7 +4354,7 @@ private:
 			const float brought = weight * c.supplyM + ( 1.f - weight ) * adjacent.supplyM;
 			const float retained = std::max( 0.f, 1.f - brought / depthFace );
 			const float pending = ( north ? driver.kickY : driver.kickX ) * a.depth / depthFace;
-			const float imposed = .5f * ( a.box.currentMps[d] + otherChart->box.currentMps[d] );
+			const float imposed = currentAtFace( *up, plus ? *otherChart : a, index - up->first, d, aperture );
 			const float u = ( north ? driver.vy : driver.vx ) * retained + imposed;
 			const float pitch = std::min( { da, db, da * c.open / aperture, db * adjacent.open / aperture } );
 			const float limit = .22f * pitch / SimulationTick;
@@ -3492,7 +4486,9 @@ public:
 		if ( s.areaM2 > 0 ) {
 			s.surfacePa = g.liquidState.surface.pressurePa;
 			const float down = std::max( 0.f, -gravity_.z );
-			s.bedPa = g.liquidState.column( .01 * ( double( s.surfaceCm ) - s.bedCm ), down ).absolutePa;
+			s.bedPa = c.local.apply( g.liquidState )
+						  .column( .01 * ( double( s.surfaceCm ) - s.bedCm ), down )
+						  .absolutePa;
 			if ( q && q->partition != water::HydraulicPage::none ) {
 				const auto& slice = g.aperture->partial[q->partition];
 				for ( unsigned k = 0; k < 16; ++k )
@@ -3525,11 +4521,1139 @@ public:
 		return s;
 	}
 
+	// Positive transfers cross from lower to upper. A port is exterior
+	// (lower.reach == 0), so positive at a port means inward. Interior
+	// rates use the same canonical east/north IDs as FaceTransfer.
+	struct CurrentTransfer {
+		Endpoint lower{}, upper{};
+		uint64_t port{};
+		bool north{};
+		double signedM3{}, widthM{}, depthM{}, speedMps{}, headM{};
+	};
+	struct CurrentBudget {
+		double influxM3s{}, outfluxM3s{}, powerW{}, maxResidualM3s{};
+		int iterations{}, factors{};
+		size_t sites{}, faces{};
+	};
+
+private:
+	using ResponseGraph = water::PassagePressure;
+	static int neighbour( const Grid& g, water::Side side ) {
+		switch ( side ) {
+			case water::Side::West:
+				return g.left;
+			case water::Side::East:
+				return g.right;
+			case water::Side::South:
+				return g.bottom;
+			case water::Side::North:
+				return g.top;
+		}
+		return -1;
+	}
+	static bool legalPort( const water::Port& p ) {
+		return p.id && p.reach && int( p.side ) < 4 && p.startCm >= 0 && p.endCm > p.startCm &&
+			   std::isfinite( p.endCm ) && std::isfinite( p.headM ) && p.supplyM3s >= 0. &&
+			   std::isfinite( p.supplyM3s );
+	}
+	static bool accepts( const Grid& g, const water::Port& p ) {
+		const int tangent = 1 - water::axis( p.side );
+		return neighbour( g, p.side ) < 0 && p.endCm <= g.box.highCm[tangent] - g.box.lowCm[tangent];
+	}
+	// A retained event may refer to an unloaded chart. It is dormant
+	// until exactly that chart and a genuine exterior face exist.
+	uint64_t linkedCharts( std::span<const water::Port> ports ) const {
+		uint64_t mask = 0;
+		for ( const auto& p : ports ) {
+			auto* g = observed( p.reach );
+			if ( g && accepts( *g, p ) )
+				mask |= g->connected;
+		}
+		return mask;
+	}
+	bool hasLegacyCurrent( uint64_t mask ) const {
+		for ( auto m = mask; m; m &= m - 1 )
+			if ( simd_any( grid_[std::countr_zero( m )].box.currentMps.xy != V2{} ) )
+				return true;
+		return false;
+	}
+	std::shared_ptr<const ResponseGraph> buildPorts( std::span<const water::Port> ports,
+													 std::array<int, maxBoxes>& base ) const {
+		auto graph = std::make_shared<ResponseGraph>();
+		auto& plan = *graph;
+		auto mask = linkedCharts( ports );
+		// A stream transition may reveal a prescribed-velocity chart.
+		// Never add a pressure drive to a maintained velocity field.
+		for ( auto m = mask; m; m &= m - 1 ) {
+			const Grid& g = grid_[std::countr_zero( m )];
+			if ( simd_any( g.box.currentMps.xy != V2{} ) )
+				mask &= ~g.connected;
+		}
+		plan.charts = mask;
+		base.fill( -1 );
+		std::array<double, maxBoxes> tau{};
+		int count = 0;
+		for ( auto m = mask; m; m &= m - 1 ) {
+			const auto i = std::countr_zero( m );
+			const Grid& g = grid_[i];
+			base[i] = count;
+			count += g.count();
+			const auto& r = response( g );
+			tau[i] = water::pressureMobility( g.depth, double( r.viscosityPaS ) / g.box.densityKgM3,
+											  r.bulkDecayPerS );
+			if ( !( tau[i] > 0 && std::isfinite( tau[i] ) ) )
+				throw std::invalid_argument( "Invalid column for a pressure port" );
+		}
+		plan.nodes.reserve( count );
+		plan.links.reserve( 2 * count + ports.size() );
+		for ( auto m = mask; m; m &= m - 1 ) {
+			const int i = std::countr_zero( m );
+			const Grid& g = grid_[i];
+			for ( int y = 0; y < g.ny; ++y )
+				for ( int x = 0; x < g.nx; ++x ) {
+					const int j = y * g.nx + x;
+					plan.nodes.push_back( { i, j } );
+					if ( field_.state.cells[g.first + j].open <= 0 )
+						continue;
+					for ( int d : { 0, 1 } ) {
+						const bool far = d ? y + 1 == g.ny : x + 1 == g.nx;
+						const int owner = far ? ( d ? g.top : g.right ) : i;
+						if ( owner < 0 || base[owner] < 0 )
+							continue;
+						const auto& b = grid_[owner];
+						const int k = far ? ( d ? x : y * b.nx ) : j + ( d ? g.nx : 1 );
+						const double open = gateAt( g, j, d != 0 ).open;
+						if ( !( open > 0. ) || field_.state.cells[b.first + k].open <= 0 )
+							continue;
+						const double width = open * double( d ? g.dx : g.dy );
+						const double resistance =
+							.5 * ( ( d ? g.dy : g.dx ) / tau[i] + ( d ? b.dy : b.dx ) / tau[owner] );
+						plan.links.push_back( { base[i] + j, base[owner] + k, d != 0, width, g.depth,
+												width * g.depth / resistance } );
+					}
+				}
+		}
+		water::HydraulicPage::Scratch scratch;
+		for ( int k = 0; k < int( ports.size() ); ++k ) {
+			const auto& p = ports[k];
+			const auto* host = observed( p.reach );
+			if ( !host || !accepts( *host, p ) )
+				continue;
+			const Grid& g = *host;
+			const int i = int( host - grid_.data() );
+			if ( base[i] < 0 )
+				continue;
+			const int d = water::axis( p.side );
+			const bool positive = water::positive( p.side );
+			const int n = d ? g.nx : g.ny;
+			const double extent = double( g.box.highCm[1 - d] ) - g.box.lowCm[1 - d];
+			const double start = double( p.startCm ) * n / extent, end = double( p.endCm ) * n / extent;
+			const double resistance = .5 * ( d ? g.dy : g.dx ) / tau[i];
+			for ( int t = std::max( int( start ), 0 ); t < n && t < end; ++t ) {
+				const int x = d ? t : ( positive ? g.nx - 1 : 0 ), y = d ? ( positive ? g.ny - 1 : 0 ) : t;
+				const int site = y * g.nx + x;
+				if ( field_.state.cells[g.first + site].open <= 0 )
+					continue;
+				const double lo = std::max( 0., start - t ), hi = std::min( 1., end - t );
+				const double clear =
+					g.aperture ? ResponseGraph::clearWidth( g.aperture->side( g.bank.get(), x, y, d, positive ),
+															lo, hi, scratch )
+							   : hi - lo;
+				if ( !( clear > 0 ) )
+					continue;
+				const double width = clear * ( d ? g.dx : g.dy );
+				plan.links.push_back(
+					{ base[i] + site, -1 - k, d != 0, width, g.depth, width * g.depth / resistance } );
+			}
+		}
+		plan.solve( ports );
+		// The tree repair has made a blind branch exactly idle. Compact
+		// it now so changing head never walks a sealed or unstirred pool.
+		std::erase_if( plan.links, []( const auto& l ) { return l.q == 0.; } );
+		for ( auto& l : plan.links ) {
+			auto& a = plan.nodes[l.a];
+			const Grid& g = grid_[a.chart];
+			const double velocity = l.q / ( l.depthM * l.widthM );
+			auto& r = plan.regions[a.region];
+			r.peak = std::max( r.peak, std::abs( velocity ) );
+			const double perPitch = l.q / ( ( l.north ? g.dx : g.dy ) * l.depthM );
+			if ( l.b >= 0 ) {
+				a.velocity[l.north ? 3 : 1] += perPitch;
+				plan.nodes[l.b].velocity[l.north ? 2 : 0] += perPitch;
+			} else {
+				const int port = -1 - l.b;
+				const auto side = ports[port].side;
+				a.velocity[int( side )] += ( water::positive( side ) ? perPitch : -perPitch );
+				plan.ports.push_back( { port, a.region, std::max( -l.q, 0. ), std::max( l.q, 0. ) } );
+			}
+		}
+		return graph;
+	}
+
+	// Only a material change in delivered velocity wakes supported
+	// objects. Compare to the last report so sub-threshold changes
+	// accumulate. A common offset of every port head is silent.
+	uint64_t tideWake( size_t index ) {
+		auto& f = tide_.response[index];
+		const auto& region = tide_.network->regions[index];
+		const double v = f.scale(), last = f.reported;
+		if ( v == last )
+			return 0;
+		const double strength = std::abs( v - last ) * region.peak;
+		if ( strength < 1.e-4 && v != 0. && last != 0. && std::signbit( v ) == std::signbit( last ) )
+			return 0;
+		f.reported = v == 0. ? 0. : v;
+		return region.charts;
+	}
+	void portLimit( Grid& g, Cell& c, double change ) {
+		if ( change > 0. ) {
+			if ( tide_.restricted )
+				tide_.reopen = true;
+			return;
+		}
+		const int index = int( &c - field_.state.cells.data() ) - g.first;
+		const auto region = tide_.network->nodes[g.currentBase + index].region;
+		if ( region < 0 )
+			return;
+		tide_.limit( g.currentBase + index, mobileM( g, c ) * openAreaM2( g, c ), SimulationTick );
+		visit( tideWake( region ), [&]( Grid& h ) { wake( h.box ); } );
+	}
+	void loadTide() {
+		if ( !tide_.network )
+			return;
+		auto& state = tide_;
+		const auto& plan = *state.network;
+		state.response.resize( plan.regions.size() );
+		state.inbound.resize( state.forcing.size() );
+		state.load( std::max( 0.f, -gravity_.z ) );
+		if ( state.driven )
+			for ( int j = 0; j < int( plan.nodes.size() ); ++j ) {
+				const auto& n = plan.nodes[j];
+				if ( !( n.out > 0. ) )
+					continue;
+				const auto& g = grid_[n.chart];
+				const auto& c = field_.state.cells[g.first + n.site];
+				state.limit( j, mobileM( g, c ) * openAreaM2( g, c ), SimulationTick );
+			}
+		uint64_t changed = 0;
+		for ( size_t i = 0; i < state.response.size(); ++i )
+			changed |= tideWake( i );
+		visit( changed, [&]( Grid& g ) { wake( g.box ); } );
+	}
+	void installPorts( std::span<const water::Port> supplied, bool preserve = false ) {
+		uint64_t changes = 0;
+		if ( !preserve ) {
+			std::array<int, maxBoxes> base{};
+			auto plan = supplied.empty() ? nullptr : buildPorts( supplied, base );
+			if ( hasThroughflow() )
+				for ( int i = 0; i < size_; ++i )
+					if ( grid_[i].currentBase >= 0 )
+						changes |= bit( i );
+			tide_.response.clear();
+			for ( int i = 0; i < size_; ++i )
+				grid_[i].currentBase = plan ? base[i] : -1;
+			tide_.network = std::move( plan );
+		}
+		if ( supplied.data() != tide_.forcing.data() || supplied.size() != tide_.forcing.size() )
+			tide_.forcing.assign( supplied.begin(), supplied.end() );
+		if ( tide_.network ) {
+			loadTide();
+		} else
+			tide_ = {};
+		visit( changes, [&]( Grid& g ) { wake( g.box ); } );
+		// Surface words contain no static pressure velocity. Packet or
+		// body motion will advance its own render revision on integration.
+	}
+	void rebindPorts() {
+		if ( tide_.network )
+			installPorts( tide_.forcing );
+	}
+	V3 meanCurrent( const Grid& g, int site ) const {
+		return g.currentBase < 0 ? g.box.currentMps : tide_.mean( g.currentBase + site );
+	}
+	V2 packetCurrent( const Grid& g, V2 offsetCm ) const {
+		if ( g.currentBase < 0 )
+			return g.box.currentMps.xy;
+		const int x = std::clamp( int( .01f * offsetCm.x / g.dx ), 0, g.nx - 1 );
+		const int y = std::clamp( int( .01f * offsetCm.y / g.dy ), 0, g.ny - 1 );
+		return meanCurrent( g, y * g.nx + x ).xy;
+	}
+	float currentAtFace( const Grid& g, const Grid& b, int site, int axis, float open ) const {
+		if ( g.currentBase < 0 )
+			return .5f * ( g.box.currentMps[axis] + b.box.currentMps[axis] );
+		return open > 0.f ? float( tide_.velocity( g.currentBase + site, axis ? 3 : 1 ) / open ) : 0.f;
+	}
+
+public:
+	// No ports are inferred from a chart edge. Missing resident endpoints
+	// may stay registered but deliver only through actual exterior faces.
+	bool setThroughflow( std::span<const water::Port> ports ) {
+		if ( ports.size() > size_t( std::numeric_limits<int>::max() / 2 ) )
+			return false;
+		const auto order = []( const water::Port& a, const water::Port& b ) { return a.id < b.id; };
+		std::vector<water::Port> sorted;
+		if ( !std::is_sorted( ports.begin(), ports.end(), order ) ) {
+			sorted.assign( ports.begin(), ports.end() );
+			std::sort( sorted.begin(), sorted.end(), order );
+			ports = sorted;
+		}
+		bool sameGeometry = tide_.network && tide_.forcing.size() == ports.size();
+		bool equal = tide_.forcing.size() == ports.size();
+		for ( size_t i = 0; i < ports.size(); ++i ) {
+			const auto& p = ports[i];
+			if ( !legalPort( p ) || ( i && ports[i - 1].id == p.id ) )
+				return false;
+			if ( sameGeometry && !tide_.forcing[i].sameBoundary( p ) )
+				sameGeometry = false;
+			if ( equal && tide_.forcing[i] != p )
+				equal = false;
+		}
+		if ( equal )
+			return true;
+		if ( !sameGeometry ) {
+			for ( size_t i = 0; i < ports.size(); ++i ) {
+				const auto& p = ports[i];
+				const auto* host = observed( p.reach );
+				if ( host && !accepts( *host, p ) )
+					return false;
+				for ( size_t j = 0; j < i; ++j ) {
+					const auto& b = ports[j];
+					if ( p.reach == b.reach && p.side == b.side && p.endCm > b.startCm && b.endCm > p.startCm )
+						return false;
+				}
+			}
+			if ( hasLegacyCurrent( linkedCharts( ports ) ) )
+				return false;
+		}
+		const double span = ResponseGraph::span( ports );
+		if ( !std::isfinite( span ) )
+			return false;
+		installPorts( ports, sameGeometry && tide_.network->samePattern( ports ) );
+		return true;
+	}
+	bool hasThroughflow() const {
+		if ( !tide_.network || !tide_.driven )
+			return false;
+		for ( const auto& r : tide_.response )
+			if ( r.scale() != 0. )
+				return true;
+		return false;
+	}
+	// Deliver one physical interval, frozen before step(). The current
+	// has zero signed divergence on its own. Tracer owners combine it
+	// with the signed anomaly at the same face before choosing a donor.
+	template <class Receive> void visitThroughflow( Receive&& consume ) const {
+		if ( !hasThroughflow() )
+			return;
+		const auto& network = *tide_.network;
+		const auto point = [&]( int index ) {
+			const auto& n = network.nodes[index];
+			const auto& g = grid_[n.chart];
+			const auto& cell = field_.state.cells[g.first + n.site];
+			return Endpoint{ g.box.id, n.site, g.first + n.site, mobileM( g, cell ) * openAreaM2( g, cell ) };
+		};
+		for ( const auto& l : network.links ) {
+			const auto& n = network.nodes[l.a];
+			const double k = tide_.response[n.region].scale();
+			if ( k == 0. )
+				continue;
+			CurrentTransfer event;
+			event.north = l.north;
+			event.depthM = l.depthM;
+			event.widthM = l.widthM;
+			const double rate = ( l.b >= 0 ? l.q : -l.q ) * k;
+			event.signedM3 = rate * SimulationTick;
+			event.speedMps = rate / ( l.widthM * l.depthM );
+			if ( l.b >= 0 ) {
+				event.lower = point( l.a );
+				event.upper = point( l.b );
+			} else {
+				const auto& p = tide_.forcing[-1 - l.b];
+				event.port = p.id;
+				event.headM = p.headM;
+				event.lower = { 0, -1, -1, 0. };
+				event.upper = point( l.a );
+			}
+			consume( event );
+		}
+	}
+	CurrentBudget currentBudget() const {
+		CurrentBudget result;
+		if ( !tide_.network )
+			return result;
+		const auto& plan = *tide_.network;
+		result.iterations = plan.iterations;
+		result.factors = plan.factors;
+		result.sites = plan.nodes.size();
+		result.faces = plan.links.size();
+		for ( const auto& f : tide_.response )
+			result.maxResidualM3s =
+				std::max( result.maxResidualM3s, std::abs( f.scale() ) * plan.maxDivergence );
+		if ( !hasThroughflow() )
+			return result;
+		// Work at a port is measured against a local reference head.
+		// A common datum shift cannot inject power, even after a rebase.
+		for ( const auto& l : plan.links )
+			if ( l.b < 0 ) {
+				const auto& n = plan.nodes[l.a];
+				const auto& g = grid_[n.chart];
+				const double q = -l.q * tide_.response[n.region].scale();
+				if ( q > 0. )
+					result.influxM3s += q;
+				else
+					result.outfluxM3s -= q;
+				const int datum = plan.regions[n.region].datum;
+				const double head = tide_.forcing[-1 - l.b].headM - tide_.forcing[datum].headM;
+				result.powerW += double( g.box.densityKgM3 ) * std::max( 0.f, -gravity_.z ) * head * q;
+			}
+		return result;
+	}
+
+private:
+	// A physical anchor belongs to its own cell. Do not borrow the
+	// nearest wet cell, a bilinear neighbour or another depth layer.
+	static int mouthSite( const Grid& g, double xM, double yM, V2 into = V2{}, uint64_t* seat = nullptr ) {
+		V2 p = V2{ float( 100. * xM ), float( 100. * yM ) };
+		if ( !( xM >= 0. && xM <= .01 * ( double( g.box.highCm.x ) - g.box.lowCm.x ) && yM >= 0. &&
+				yM <= .01 * ( double( g.box.highCm.y ) - g.box.lowCm.y ) ) )
+			return -1;
+		// A geometric outlet can sit on the bank exactly. Accept its
+		// one-sided trace only on the wet side of this actual directed
+		// face. Never probe farther until a wet cell happens to appear.
+		if ( seat && g.bank && ( *seat || g.bank->solid( p ) ) ) {
+			uint64_t owner = 0;
+			for ( size_t k = 0; k < g.bank->lines.size(); ++k ) {
+				const auto [a, b] = g.bank->lines[k];
+				if ( simd_any( p < simd_min( a, b ) ) || simd_any( p > simd_max( a, b ) ) )
+					continue;
+				const auto segment = b - a;
+				const double side = water::WetBoundary::orient( a, b, p );
+				if ( side != 0. ) {
+					// On a tilted face, conversion of a point constructed
+					// on the exact line to float can round by half an ulp
+					// in each axis. Only that identified owner qualifies.
+					if ( !*seat || *seat != g.bank->owners[k] )
+						continue;
+					const auto ulp = []( float x ) { return double( std::nextafter( x, INFINITY ) ) - x; };
+					const double range =
+						.5 * ( std::abs( segment.x ) * ulp( p.y ) + std::abs( segment.y ) * ulp( p.x ) );
+					if ( std::abs( side ) > range )
+						continue;
+				}
+				const V2 normal = V2{ segment.y, -segment.x };
+				if ( !( simd_dot( normal, into ) > 0.f ) )
+					return -1;
+				if ( owner && owner != g.bank->owners[k] )
+					return -1;
+				owner = g.bank->owners[k];
+			}
+			if ( !owner || ( *seat && *seat != owner ) )
+				return -1;
+			*seat = owner;
+			for ( int k = 0; k < 2; ++k )
+				if ( into[k] != 0.f )
+					p[k] = std::nextafter( p[k],
+										   std::copysign( std::numeric_limits<float>::infinity(), into[k] ) );
+			xM = .01 * double( p.x );
+			yM = .01 * double( p.y );
+			if ( simd_any( p < V2{} ) || simd_any( p > g.box.highCm.xy - g.box.lowCm.xy ) )
+				return -1;
+		} else if ( seat && *seat )
+			return -1;
+		const int u = std::clamp( int( xM / g.dx ), 0, g.nx - 1 );
+		const int v = std::clamp( int( yM / g.dy ), 0, g.ny - 1 );
+		const int site = v * g.nx + u;
+		if ( g.aperture ) {
+			const auto& patch = g.aperture->cells[site];
+			if ( patch.open <= 0.f )
+				return -1;
+			if ( g.bank && ( g.bank->solid( p ) || g.bank->blocked( p, patch.anchorCm ) ) )
+				return -1;
+		}
+		return site;
+	}
+	water::Head level( const water::Mouth& m, double originZM, bool donor ) const {
+		const Grid* host = observed( m.reach );
+		if ( !host || m.site < 0 || m.site >= host->count() || !( m.rimM > 0. ) ||
+			 !( m.rimM <= double( std::numeric_limits<float>::max() ) / 800. ) || !std::isfinite( originZM ) )
+			return {};
+		const auto& g = *host;
+		uint64_t owner = m.owner;
+		if ( m.anchored &&
+			 m.site != mouthSite( g, m.xM, m.yM, V2{ m.intoX, m.intoY }, owner ? &owner : nullptr ) )
+			return {};
+		const auto& c = field_.state.cells[g.first + m.site];
+		const double area = openAreaM2( g, c );
+		if ( !( area > 0. ) )
+			return {};
+		const double h = mobileM( g, c );
+		const double depth = h + ( h > 0. ? c.solid : 0. );
+		const double capacity = donor ? h * area : std::max( 0., m.rimM - depth ) * area;
+		const double bed = originZM + .01 * double( g.box.lowCm.z );
+		return { bed + depth, area, capacity, float( rho( g, c ) ), g.liquidState.surface.pressurePa };
+	}
+	// At the bed the stored coordinate is depth. Around the rest
+	// level it is rise. Use the coordinate in which mobileTransfer
+	// will actually commit, including the uniform-supply expansion.
+	// No minimum amount is prescribed. The same tiny delivery may be
+	// representable in one column and unrepresentable in another.
+	bool resolves( const water::Mouth& mouth, double amount ) const {
+		const auto* host = observed( mouth.reach );
+		if ( !host || mouth.site < 0 || mouth.site >= host->count() || !std::isfinite( amount ) ||
+			 amount == 0. )
+			return false;
+		const auto& g = *host;
+		const auto& c = field_.state.cells[g.first + mouth.site];
+		const double area = openAreaM2( g, c );
+		if ( !( area > 0. ) )
+			return false;
+		const double uniform = double( c.rise ) + g.uniformM;
+		const float stored = float( uniform );
+		const double remainder = c.exchange + ( uniform - stored );
+		const double amountM = amount / area;
+		const double old = mobileM( g, c );
+		const double stock = old * area;
+		if ( amount <= -stock )
+			return amount == -stock;
+		const double next = amount < 0. ? ( stock + amount ) / area : old + amountM;
+		if ( next < .5 * double( g.depth ) ) {
+			if ( next == old )
+				return false;
+			// Match the low branch's pair of near-bed terms as well.
+			const float h = float( next - g.depth );
+			return double( h ) != stored || next - ( double( g.depth ) + h ) != remainder;
+		}
+		const double rise = double( stored ) + remainder;
+		return rise + amountM != rise;
+	}
+	void notifyGate( const Exchange& e ) {
+		if ( auto* sink = registry_.sink )
+			sink->receive( e );
+	}
+
+public:
+	water::Mouth mouthAt( uint64_t id, V3 pointCm, double rimM, V2 into = V2{} ) const {
+		const Grid* g = observed( id );
+		if ( !g || !within( pointCm, 1.e7f ) || !covers( *g, pointCm ) || !( rimM > 0. ) ||
+			 !( rimM <= double( std::numeric_limits<float>::max() ) / 800. ) )
+			return {};
+		const double z = .01 * ( double( pointCm.z ) - g->box.lowCm.z );
+		if ( z < 0. || z > rimM )
+			return {};
+		const double x = .01 * ( double( pointCm.x ) - g->box.lowCm.x );
+		const double y = .01 * ( double( pointCm.y ) - g->box.lowCm.y );
+		if ( !std::isfinite( into.x ) || !std::isfinite( into.y ) )
+			return {};
+		uint64_t owner = 0;
+		const int site = mouthSite( *g, x, y, into, simd_any( into != V2{} ) ? &owner : nullptr );
+		if ( site < 0 )
+			return {};
+		return water::Mouth{ id, site, rimM, x, y, true, into.x, into.y, owner };
+	}
+	water::Head tail( const water::Mouth& m, double originZM = 0. ) const {
+		return level( m, originZM, false );
+	}
+	water::Head upstream( const water::Mouth& m, double originZM = 0. ) const {
+		return level( m, originZM, true );
+	}
+	double admit( const water::Mouth& m, double offeredM3 ) const {
+		if ( !( offeredM3 > 0. ) || !std::isfinite( offeredM3 ) )
+			return 0.;
+		const double pay = std::min( offeredM3, tail( m ).capacityM3 );
+		return resolves( m, pay ) ? pay : 0.;
+	}
+	// The donor debits the returned amount at this same ownership barrier.
+	// A passive top-up dilutes resolved momentum and never acts as heat.
+	// Discharge has already changed column volume in receive(). Spend
+	// only its remaining kinetic budget. Use the pressure strip's own
+	// supported site. A coincident plate or adjacent pool may not steal it.
+	// Momentum entering over a surveyed opening acts on the first
+	// inward carrier face. The ordinary centred impact stencil would
+	// divide it with the outside wall. Return the resolved dual-cell
+	// kinetic change immediately before the pressure and loss interval.
+	struct InwardKick {
+		double dualKg{}, beforeMps{}, afterMps{};
+		double impulseNs{}, kineticJ{}, wallNs{};
+	};
+
+private:
+	// The nominal law is retained when there is no local pressure update.
+	template <class Column>
+	static double inwardMass( const Grid& g, const Column& a, const Column& b, float ha, float hb,
+							  float aperture, float h ) {
+		if constexpr ( requires {
+						   a.local.rho;
+						   b.local.rho;
+					   } ) {
+			if ( ( ha > 0.f && a.local.rho > 0. ) || ( hb > 0.f && b.local.rho > 0. ) ) {
+				const double ma = ha > 0.f ? rho( g, a ) * ha : 0.;
+				const double mb = hb > 0.f ? rho( g, b ) * hb : 0.;
+				return .5 * g.area() * aperture * ( ma + mb );
+			}
+		}
+		return g.box.densityKgM3 * g.area() * aperture * h;
+	}
+	InwardKick inwardDual( uint64_t id, int site, V2 into, double impulseNs, double workJ, bool edgeOnly ) {
+		InwardKick out{};
+		if ( !( impulseNs > 0. && workJ > 0. && std::isfinite( impulseNs + workJ ) && impulseNs <= 1.e8 ) )
+			return out;
+		const bool y = into.y != 0.f;
+		const int d = y ? 1 : 0;
+		const float sign = into[d];
+		if ( std::abs( sign ) != 1.f || into[1 - d] != 0.f )
+			return out;
+		Grid* found = reach( id );
+		if ( !found || site < 0 || site >= found->count() )
+			return out;
+		Grid& g = *found;
+		const int width = y ? g.ny : g.nx;
+		const int col = y ? site / g.nx : site % g.nx;
+		if ( width < 2 || ( sign > 0.f ? col + 1 >= width : col < 1 ) ||
+			 ( edgeOnly && col != ( sign > 0.f ? 0 : width - 1 ) ) )
+			return out;
+		const int stride = y ? g.nx : 1;
+		const int first = sign > 0.f ? site : site - stride;
+		Cell& a = field_.state.cells[g.first + first];
+		Cell& b = field_.state.cells[g.first + first + stride];
+		const float ha = float( mobileM( g, a ) ), hb = float( mobileM( g, b ) );
+		const float h = .5f * ( ha + hb );
+		if ( !( ( sign > 0.f ? ha : hb ) > 0.f && h > std::sqrt( std::numeric_limits<float>::min() ) ) )
+			return out;
+		const float aperture = a.open > 0.f && b.open > 0.f ? gateAt( g, first, y ).open : 0.f;
+		out.wallNs = impulseNs * ( 1. - aperture );
+		g.offeredNs[d] += sign * out.wallNs;
+		g.wallNs[d] += sign * out.wallNs;
+		if ( !( aperture > 0.f ) )
+			return out;
+		// These are the same pre-pressure storage, dilution, pending
+		// impulse and width factors as face<true>. A second paid packet
+		// must see the earlier packet even before normal integration.
+		const float inv = 1.f / h;
+		const float retained = std::max( 0.f, 1.f - .5f * ( a.supplyM + b.supplyM ) * inv );
+		const float background = currentAtFace( g, g, first, d, aperture );
+		float& stored = y ? a.kickY : a.kickX;
+		const float prior = y ? a.vy : a.vx;
+		const auto projected = [&]( float kick ) { return double( ( kick * g.depth ) * inv ); };
+		const double speed = sign * ( double( background ) + double( prior ) * retained + projected( stored ) );
+		const double mass = inwardMass( g, a, b, ha, hb, aperture, h );
+		out.dualKg = mass;
+		out.beforeMps = out.afterMps = speed;
+		const float widthM = y ? g.dy : g.dx;
+		const float pitch = std::min( widthM, widthM * std::min( a.open, b.open ) / aperture );
+		const double limit = .22f * pitch / SimulationTick;
+		const double drift = std::max( 0., speed );
+		const double paid = ( 2. * workJ ) / ( drift + std::sqrt( drift * drift + 2. * workJ / mass ) );
+		const double target = std::min( { impulseNs * aperture, paid, mass * ( limit - speed ) } );
+		if ( !( target > 0. && mass > 0. ) )
+			return out;
+		// The float projection can round up even when the proposed value
+		// is inside both budgets. Never declare an impulse on a stored
+		// velocity which did not change.
+		float next = float( double( stored ) + sign * target * h / ( mass * g.depth ) );
+		for ( int i = 0; i < 8 && next != stored && std::isfinite( next ); ++i ) {
+			const double delta = sign * ( projected( next ) - projected( stored ) );
+			if ( !( delta > 0. ) )
+				break;
+			const double impulse = mass * delta;
+			const double kinetic = impulse * ( speed + .5 * delta );
+			if ( impulse <= target && kinetic <= workJ ) {
+				stored = next;
+				out.afterMps = speed + delta;
+				out.impulseNs = impulse;
+				out.kineticJ = kinetic;
+				g.offeredNs[d] += sign * impulse;
+				g.deliveredNs[d] += sign * impulse;
+				activate( g );
+				++revision_;
+				break;
+			}
+			next = std::nextafter( next, stored );
+		}
+		return out;
+	}
+
+public:
+	// Called after acceptance. A geometrically anchored mouth must still
+	// address its original support and point in its agreed inward direction.
+	// This is a single signed Cartesian face. A rotated opening needs a
+	// funded normal decomposition before using more than one face.
+	InwardKick issueInward( const water::Mouth& m, V2 into, double impulseNs, double workJ ) {
+		if ( !m || !tail( m ).valid() )
+			return {};
+		if ( m.anchored && ( m.intoX != 0.f || m.intoY != 0.f ) ) {
+			const float t = simd_dot( into, V2{ m.intoX, m.intoY } );
+			if ( !( t >= 1.f - 1.e-5f && t <= 1.f + 1.e-5f ) )
+				return {};
+		}
+		return inwardDual( m.reach, m.site, into, impulseNs, workJ, false );
+	}
+	InwardKick benchIssue( uint64_t id, int site, V2 into, double impulseNs, double workJ ) {
+		return inwardDual( id, site, into, impulseNs, workJ, true );
+	}
+
+	double issue( const water::Mouth& m, V3 into, double impulseNs, double workJ ) {
+		if ( !( m && impulseNs > 0. && workJ > 0. && std::isfinite( impulseNs ) && std::isfinite( workJ ) &&
+				std::abs( simd_length_squared( into ) - 1.f ) < 1.e-5f ) )
+			return 0.;
+		const Grid* seen = observed( m.reach );
+		if ( !seen || m.site >= seen->count() )
+			return 0.;
+		Grid& g = grid_[seen - grid_.data()];
+		const auto c = cellAt( m.reach, m.site % g.nx, m.site / g.nx );
+		if ( !( c.areaM2 > 0. && c.mobileM3 > 0. ) )
+			return 0.;
+		// The two pairs of half faces use the resting dual mass.
+		// Cap by the smaller active mass on partial wetting. Positive
+		// pre-existing velocity consumes work before accelerating.
+		const double mass = std::min( c.mobileM3, double( g.depth ) * c.areaM2 ) *
+							rho( g, field_.state.cells[g.first + c.site] );
+		const double along = std::max( 0., double( simd_dot( c.velocityMps, into ) ) );
+		const double maxJ = ( 2. * workJ ) / ( along + std::sqrt( along * along + 2. * workJ / mass ) );
+		const double paid = std::min( impulseNs, maxJ );
+		auto footprint = singleSite( g, g, c.supportCm, c.site );
+		if ( !( paid > 0. && paid <= 1.e8 && footprint.area > 0. ) )
+			return 0.;
+		return deposit( g, c.supportCm, 1.f, 0.f, into * float( paid ), 0., false, &footprint ) ? paid : 0.;
+	}
+	bool roofImpact( uint64_t id, V3 p, V3 impulse, float r, double m3 ) {
+		if ( !within( p, 1.e7f ) || !within( impulse, 1.e8f ) ||
+			 !( r > 0.f && r <= 2.e5f && m3 > 0 && m3 <= 1.e6 ) )
+			return false;
+		const Grid* g = observed( id );
+		if ( !g || !covers( *g, p ) )
+			return false;
+		const auto contact = query( *g, p );
+		if ( !contact.valid || std::abs( contact.depthCm ) > r )
+			return false;
+		return deposit( grid_[g - grid_.data()], p, r, 0.f, impulse, m3 );
+	}
+
+	double receive( const water::Mouth& m, double offeredM3, uint64_t owner = 0 ) {
+		if ( !( offeredM3 > 0. ) || !std::isfinite( offeredM3 ) )
+			return 0.;
+		const auto target = tail( m );
+		if ( !target.valid() )
+			return 0.;
+		const auto amount = std::min( offeredM3, target.capacityM3 );
+		const double accepted = amount > 0. && resolves( m, amount )
+									? mobileTransfer( m.reach, m.site, amount, Supply::Culvert, owner )
+									: 0.;
+		if ( offeredM3 > accepted && registry_.sink ) {
+			registry_.sink->rejected( { m.reach, m.site, offeredM3, accepted, offeredM3 - accepted,
+										Supply::Culvert, owner,
+										amount > accepted ? Refusal::Precision : Refusal::Capacity } );
+		}
+		return accepted;
+	}
+	water::Relief outfall( const water::Outfall& link, double dtS, double originZM = 0. ) {
+		const auto& a = link.source;
+		const auto& b = link.destination;
+		if ( a.reach == b.reach && a.site == b.site )
+			return {};
+		const auto left = upstream( a, originZM ), right = tail( b, originZM );
+		const auto flow = water::relief( link.flap, left, right, dtS, std::max( 0.f, -gravity_.z ) );
+		if ( !flow )
+			return flow;
+		if ( !resolves( a, -flow.movedM3 ) || !resolves( b, flow.movedM3 ) )
+			return { water::GateState::Unresolved, 0., 0., left.levelM, right.levelM };
+		// Both disjoint sites have been checked, and neither callback
+		// can observe a half-moved parcel even when an observer throws.
+		Exchange debit{}, credit{};
+		mobileTransfer( a.reach, a.site, -flow.movedM3, Supply::Outfall, link.flap.id, &debit );
+		mobileTransfer( b.reach, b.site, flow.movedM3, Supply::Outfall, link.flap.id, &credit );
+		notifyGate( debit );
+		notifyGate( credit );
+		return water::paid( link.flap, left, right, flow, credit.signedM3, std::max( 0.f, -gravity_.z ) );
+	}
+	water::Relief outfall( const water::Flap& flap, const water::Mouth& a, water::Reservoir& storage,
+						   double dtS, double originZM = 0. ) {
+		if ( !storage.id || !std::isfinite( storage.receivedM3 ) || storage.receivedM3 < 0. )
+			return {};
+		const auto left = upstream( a, originZM ), right = storage.tail;
+		const auto flow = water::relief( flap, left, right, dtS, std::max( 0.f, -gravity_.z ) );
+		if ( !flow )
+			return flow;
+		if ( !resolves( a, -flow.movedM3 ) ||
+			 storage.tail.capacityM3 - flow.movedM3 == storage.tail.capacityM3 ||
+			 storage.receivedM3 + flow.movedM3 == storage.receivedM3 )
+			return { water::GateState::Unresolved, 0., 0., left.levelM, right.levelM };
+		Exchange debit{};
+		mobileTransfer( a.reach, a.site, -flow.movedM3, Supply::Outfall, flap.id, &debit );
+		storage.tail.levelM = flow.downstreamM;
+		storage.tail.capacityM3 -= flow.movedM3;
+		storage.receivedM3 += flow.movedM3;
+		notifyGate( debit );
+		return water::paid( flap, left, right, flow, -debit.signedM3, std::max( 0.f, -gravity_.z ) );
+	}
+
+	// Resolved only on a survey or topology change. Split at grid lines,
+	// wall crossings and the projected ends of occluding wet faces.
+	// No persistent allocation or per-frame scan belongs to a gate.
+	water::SeatResult seat( uint64_t id, V3 pointCm, V2 into, double widthM, double rimM,
+							std::span<water::SeatStrip> out, uint64_t owner = 0 ) const {
+		const auto* host = observed( id );
+		if ( !host || !host->bank || !host->aperture || !within( pointCm, 1.e7f ) ||
+			 !covers( *host, pointCm ) || !( widthM > 0. ) || !std::isfinite( widthM ) || !( rimM > 0. ) ||
+			 !( rimM <= double( std::numeric_limits<float>::max() ) / 800. ) )
+			return {};
+		const Grid& g = *host;
+		const double z = .01 * ( double( pointCm.z ) - g.box.lowCm.z );
+		const double norm = std::hypot( double( into.x ), double( into.y ) );
+		if ( z < 0. || z > rimM || !( norm > 0. ) || !std::isfinite( norm ) )
+			return {};
+		const V2 n = V2{ float( into.x / norm ), float( into.y / norm ) };
+		const V2 centre = pointCm.xy - g.box.lowCm.xy;
+		const auto& bank = *g.bank;
+		double tx = 0., ty = 0., left = 0., right = 0.;
+		uint64_t member = 0;
+		for ( size_t i = 0; i < bank.lines.size(); ++i ) {
+			if ( owner && bank.owners[i] != owner )
+				continue;
+			const auto [a, b] = bank.lines[i];
+			if ( simd_any( centre < simd_min( a, b ) ) || simd_any( centre > simd_max( a, b ) ) ||
+				 water::WetBoundary::orient( a, b, centre ) != 0. )
+				continue;
+			const auto d = b - a;
+			const double length = std::hypot( double( d.x ), double( d.y ) );
+			if ( !( length > 0. ) || !( n.x * d.y - n.y * d.x > 0.f ) ||
+				 std::abs( simd_dot( n, d ) ) > 8. * std::numeric_limits<float>::epsilon() * length )
+				continue;
+			if ( member && member != bank.owners[i] )
+				return {};
+			tx = d.x / length;
+			ty = d.y / length;
+			const auto project = [&]( V2 p ) {
+				return tx * ( double( p.x ) - centre.x ) + ty * ( double( p.y ) - centre.y );
+			};
+			member = bank.owners[i];
+			left = std::min( left, project( a ) );
+			right = std::max( right, project( b ) );
+		}
+		if ( !member )
+			return {};
+		left = std::max( left, -50. * widthM );
+		right = std::min( right, 50. * widthM );
+		if ( !( left < right ) )
+			return {};
+		// Geometry lies in centimetres relative to the chart, not to
+		// the observer. Never add a large signed global coordinate.
+		const auto along = [&]( V2 p ) {
+			return tx * ( double( p.x ) - centre.x ) + ty * ( double( p.y ) - centre.y );
+		};
+		const auto height = [&]( V2 p ) {
+			return ty * ( double( p.x ) - centre.x ) - tx * ( double( p.y ) - centre.y );
+		};
+		const auto lowX = std::max( 0, int( ( centre.x + std::min( tx * left, tx * right ) ) * .01 / g.dx ) );
+		const auto lowY = std::max( 0, int( ( centre.y + std::min( ty * left, ty * right ) ) * .01 / g.dy ) );
+		const auto highX =
+			std::min( g.nx, int( ( centre.x + std::max( tx * left, tx * right ) ) * .01 / g.dx ) + 1 );
+		const auto highY =
+			std::min( g.ny, int( ( centre.y + std::max( ty * left, ty * right ) ) * .01 / g.dy ) + 1 );
+		std::vector<double> cuts{ left, right };
+		const auto split = [&]( double v ) {
+			if ( v > left && v < right )
+				cuts.push_back( v );
+		};
+		if ( tx != 0. )
+			for ( int j = lowX + 1; j < highX; ++j )
+				split( ( 100. * j * g.dx - centre.x ) / tx );
+		if ( ty != 0. )
+			for ( int j = lowY + 1; j < highY; ++j )
+				split( ( 100. * j * g.dy - centre.y ) / ty );
+		for ( const auto& line : bank.lines ) {
+			const double y0 = height( line.a ), y1 = height( line.b );
+			if ( y0 == 0. )
+				split( along( line.a ) );
+			if ( y1 == 0. )
+				split( along( line.b ) );
+			if ( y0 * y1 < 0. ) {
+				const double u = y0 / ( y0 - y1 );
+				split( ( 1. - u ) * along( line.a ) + u * along( line.b ) );
+			}
+		}
+		const auto sort = []( auto& events ) {
+			std::sort( events.begin(), events.end() );
+			events.erase( std::unique( events.begin(), events.end() ), events.end() );
+		};
+		sort( cuts );
+		const auto station = [&]( double t ) {
+			return V2{ float( centre.x + t * tx ), float( centre.y + t * ty ) };
+		};
+		std::vector<double> rays;
+		size_t count = 0;
+		double total = 0.;
+		for ( size_t i = 1; i < cuts.size(); ++i ) {
+			const double a = cuts[i - 1], b = cuts[i];
+			V2 mid = station( .5 * ( a + b ) );
+			for ( int j = 0; j < 2; ++j )
+				if ( n[j] != 0.f )
+					mid[j] =
+						std::nextafter( mid[j], std::copysign( std::numeric_limits<float>::infinity(), n[j] ) );
+			const int x = std::clamp( int( .01 * mid.x / g.dx ), 0, g.nx - 1 );
+			const int y = std::clamp( int( .01 * mid.y / g.dy ), 0, g.ny - 1 );
+			const auto& cell = g.aperture->cells[x + y * g.nx];
+			if ( cell.open <= 0.f )
+				continue;
+			const double distance = height( cell.anchorCm ), anchor = along( cell.anchorCm );
+			if ( !( distance > 0. ) )
+				continue;
+			rays.clear();
+			rays.push_back( a );
+			rays.push_back( b );
+			for ( const auto& line : bank.lines )
+				for ( const V2 endpoint : { line.a, line.b } ) {
+					const double h = height( endpoint );
+					if ( h <= 0. || h >= distance )
+						continue;
+					const double t = anchor + ( along( endpoint ) - anchor ) * distance / ( distance - h );
+					if ( t > a && t < b )
+						rays.push_back( t );
+				}
+			sort( rays );
+			for ( size_t j = 1; j < rays.size(); ++j ) {
+				const double t = .5 * ( rays[j - 1] + rays[j] );
+				const auto p = station( t );
+				uint64_t key = member;
+				const int site = mouthSite( g, .01 * p.x, .01 * p.y, n, &key );
+				if ( site < 0 || site != x + y * g.nx )
+					continue;
+				const double length = .01 * ( rays[j] - rays[j - 1] );
+				if ( !count || out[count - 1].mouth.site != site ) {
+					if ( count >= out.size() )
+						return {};
+					out[count++] = { water::Mouth{ id, site, rimM, .01 * p.x, .01 * p.y, true, n.x, n.y, key },
+									 0., .01 * t };
+				}
+				out[count - 1].widthM += length;
+				total += length;
+			}
+		}
+		if ( total > widthM && count ) {
+			out[count - 1].widthM -= total - widthM;
+			total = widthM;
+		}
+		return { count, total, widthM - total, true };
+	}
+
+private:
+	water::Stock stockOf( const Grid& g ) const {
+		const auto& p = g.pool;
+		const auto& held = p.held;
+		water::Stock result;
+		const double area = storageM2( g );
+		result.areaM2 = area;
+		result.authored = p.rimM > 0.;
+		const double extra = extraDepthM( g );
+		result.spillM = result.authored ? p.rimM : double( g.depth ) + extra;
+		result.capacityM3 = area * result.spillM;
+		const bool low = held.volume() < .5 * area * g.depth;
+		const double value = low ? held.volume() : double( g.depth ) * area + held.departureM3;
+		result.liquidM3 = std::max( 0., value );
+		result.occupiedM3 = std::max( 0., held.solidM3 );
+		const double free =
+			( low ? result.capacityM3 - result.liquidM3 : area * extra - held.departureM3 ) - result.occupiedM3;
+		result.freeM3 = std::max( 0., free );
+		result.excessM3 = std::max( 0., -free );
+		result.rainM3 = g.rainM3;
+		result.runoffM3 = result.rejectedM3 = g.runoffM3;
+		result.rejectedRainM3 = p.rejectedRainM3;
+		result.rejectedArrivalM3 = p.rejectedArrivalM3;
+		result.spilledM3 = p.spilledM3;
+		result.withdrawnM3 = p.withdrawnM3;
+		return result;
+	}
+	double drawMouth( const water::Mouth& m, double approved, double invert, uint64_t owner, Supply kind ) {
+		if ( !( approved > 0. ) || !std::isfinite( approved ) || !( invert >= 0. ) || !std::isfinite( invert ) )
+			return 0.;
+		const auto t = upstream( m );
+		const Grid* g = observed( m.reach );
+		if ( !g || !t.valid() || t.capacityM3 <= 0. )
+			return 0.;
+		const Cell& c = field_.state.cells[g->first + m.site];
+		const double local = std::max( 0., mobileM( *g, c ) + double( c.solid ) - invert ) * t.areaM2;
+		const double amount = std::min( { approved, local, t.capacityM3 } );
+		if ( !resolves( m, -amount ) )
+			return 0.;
+		return -mobileTransfer( m.reach, m.site, -amount, kind, owner );
+	}
+
+public:
+	// Rebind after a stream or survey change. Only resident reaches
+	// accept a surveyed spill. A failed update preserves the old map.
+	bool setRims( std::span<const water::Rim> rims ) {
+		if ( rims.size() > size_t( size_ ) )
+			return false;
+		std::array<double, maxBoxes> applied{};
+		for ( const auto& r : rims ) {
+			const auto* g = observed( r.reach );
+			if ( !g || !( r.spillM > 0. ) || !std::isfinite( r.spillM ) ||
+				 !std::isfinite( storageM2( *g ) * r.spillM ) )
+				return false;
+			auto& slot = applied[g - grid_.data()];
+			if ( slot > 0. )
+				return false;
+			slot = r.spillM;
+		}
+		for ( int i = 0; i < size_; ++i )
+			grid_[i].pool.rimM = applied[i];
+		return true;
+	}
+	water::Stock stock( uint64_t id ) const {
+		const auto* g = observed( id );
+		return g ? stockOf( *g ) : water::Stock{};
+	}
+	// The lateral receiver approves first. A positive return is a debit
+	// from this reach. The signed exchange and volume retain their owner.
+	double spill( const water::Mouth& m, double approvedM3, uint64_t owner = 0 ) {
+		const auto state = stock( m.reach );
+		if ( !( approvedM3 > 0. ) || !std::isfinite( approvedM3 ) || !state.authored )
+			return 0.;
+		// A transient wave can cross this opening before the average
+		// stage reaches its crest. Only this wet donor can pay.
+		return drawMouth( m, approvedM3, state.spillM, owner, Supply::Spill );
+	}
+	double withdraw( const water::Mouth& m, double approvedM3, double invertM = 0., uint64_t owner = 0 ) {
+		return drawMouth( m, approvedM3, invertM, owner, Supply::Withdrawal );
+	}
+
+	// Lateral stores carry an independently paid parcel across a
+	// surveyed channel face. This is local transport, never rain,
+	// phase change or another payment of the culvert flow.
+	// Emit the *open parts* of an external hydraulic half-face, in
+	// centimetres from the survey's run origin. The regular wave solve
+	// closes an exterior boundary even when no wall occupies it. Reuse
+	// its geometric visibility and wet windows before that closure.
+	template <class Fn>
+	void benchOpening( uint64_t id, int site, int axis, int side, double originCm, double nominalLowCm,
+					   double nominalHighCm, water::HydraulicPage::Scratch& scratch, Fn emit ) const {
+		const Grid* g = observed( id );
+		if ( !g || site < 0 || site >= g->count() || axis < 0 || axis > 1 || ( side != -1 && side != 1 ) )
+			return;
+		const int x = site % g->nx, y = site / g->nx;
+		if ( ( axis == 0 ? x : y ) != ( side < 0 ? 0 : ( axis == 0 ? g->nx : g->ny ) - 1 ) )
+			return;
+		if ( field_.state.cells[g->first + site].open <= 0.f )
+			return;
+		if ( !g->bank || !g->aperture ) {
+			emit( nominalLowCm, nominalHighCm );
+			return;
+		}
+		const auto half = g->aperture->side( g->bank.get(), x, y, axis, side > 0 ? 1 : 0 );
+		auto& pieces = scratch.breaks;
+		pieces = { 0., 1. };
+		half.project( scratch.edges, pieces );
+		water::HydraulicPage::Scratch::sorted( pieces );
+		const double a = originCm + half.a[1 - axis], b = originCm + half.b[1 - axis];
+		if ( !( b > a ) )
+			return;
+		// Group touching clear intervals. A blocked band, even narrow,
+		// receives neither an overlap share nor a through-crest drive.
+		double start = -1.;
+		for ( size_t i = 1; i < pieces.size(); ++i ) {
+			const double l = pieces[i - 1], u = pieces[i];
+			if ( !( u > l ) )
+				continue;
+			if ( half.cover( .5 * ( l + u ), scratch.edges ) == water::HydraulicPage::none ) {
+				if ( start < 0. )
+					start = l;
+			} else if ( start >= 0. ) {
+				emit( std::lerp( a, b, start ), std::lerp( a, b, l ) );
+				start = -1.;
+			}
+		}
+		if ( start >= 0. )
+			emit( std::lerp( a, b, start ), b );
+	}
+
+	struct BenchSection {
+		double areaM2{}, mobileM3{}, stageM{};
+	};
+	bool benchActive( uint64_t id ) const {
+		const auto* g = observed( id );
+		return g && ( g->active || g->dynamic );
+	}
+	// A deferred level shift can change the opening even when the
+	// carrier solved no waves. Read either edge once in local order.
+	bool benchActive( uint64_t id, double lastUniformM ) const {
+		const auto* g = observed( id );
+		return g && ( g->active || g->dynamic || g->uniformM != lastUniformM );
+	}
+	double benchLevels( uint64_t id, bool alongX, std::span<float> out ) const {
+		const auto* g = observed( id );
+		if ( !g || out.size() != size_t( 2 * ( alongX ? g->nx : g->ny ) ) )
+			throw std::logic_error( "Bench support changed without a resident survey" );
+		const auto* cells = field_.state.cells.data() + g->first;
+		const int count = alongX ? g->nx : g->ny;
+		const int stride = alongX ? 1 : g->nx;
+		const int positive = alongX ? ( g->ny - 1 ) * g->nx : g->nx - 1;
+		const auto level = [&]( const Cell& c ) {
+			const double depth = mobileM( *g, c );
+			return depth > 0. && c.open > 0.f ? float( depth + c.solid ) : 0.f;
+		};
+		for ( int i = 0; i < count; ++i ) {
+			out[i] = level( cells[i * stride] );
+			out[i + count] = level( cells[i * stride + positive] );
+		}
+		return g->uniformM;
+	}
+	BenchSection benchSection( uint64_t id, int site ) const {
+		const auto* g = observed( id );
+		if ( !g || site < 0 || site >= g->count() )
+			return {};
+		const auto& c = field_.state.cells[g->first + site];
+		const double area = openAreaM2( *g, c );
+		const double mobile = mobileM( *g, c );
+		return { area, mobile * area, mobile > 0. ? mobile + c.solid : 0. };
+	}
+	double benchTransfer( uint64_t id, int site, double signedM3 ) {
+		water::Mouth m{};
+		m.reach = id;
+		m.site = site;
+		if ( !resolves( m, signedM3 ) )
+			return 0.;
+		return mobileTransfer( id, site, signedM3, Supply::Bench, id );
+	}
 	// Changes only the mobile amount. The thermal owner supplies the
 	// signed change in liquid volume after its phase/energy solve. Split
 	// before or after step(), never while the face callbacks are reading
 	// a frozen donor set. The receipt carries momentum at local velocity.
+	// Publish the already equilibrated state of one wet column.
+	// No receipt can create material or change its placement here.
+	void equilibrated( uint64_t id, int site, const liquids::Properties& props, double salt ) {
+		auto* g = reach( id );
+		if ( !g || site < 0 || site >= g->count() || !g->liquidState.profile )
+			throw std::domain_error( "Liquid state has no owning column" );
+		auto& c = field_.state.cells[g->first + site];
+		if ( !( c.open > 0. ) )
+			throw std::domain_error( "Liquid state inside a solid" );
+		LocalLiquid local{};
+		if ( mobileM( *g, c ) > 0. ) {
+			if ( !( props.densityKgM3 > 0. && props.kelvin > 0. && props.viscosityPaS > 0. &&
+					props.bulkPa > 0. && props.tensionNm > 0. && salt >= 0. && salt <= 42. &&
+					std::isfinite( props.densityKgM3 + props.kelvin + props.viscosityPaS + props.tensionNm +
+								   props.bulkPa ) &&
+					props.pressurePa == g->liquidState.surface.pressurePa ) )
+				throw std::domain_error( "Incomplete equilibrated column" );
+			const auto& initial = g->liquidState.surface;
+			if ( props.kelvin != initial.kelvin || props.densityKgM3 != initial.densityKgM3 ||
+				 float( salt ) != g->liquidState.profile->data.salinityGkg ) {
+				local = { props.densityKgM3,		props.kelvin,  float( props.viscosityPaS ),
+						  float( props.tensionNm ), float( salt ), float( props.bulkPa ) };
+			}
+		}
+		if ( local == c.local )
+			return;
+		c.local = local;
+		activate( *g );
+		++revision_;
+	}
 	double phaseTransfer( uint64_t id, int site, double signedM3 ) {
+		return mobileTransfer( id, site, signedM3, Supply::Phase, 0 );
+	}
+
+private:
+	double mobileTransfer( uint64_t id, int site, double signedM3, Supply kind, uint64_t owner,
+						   Exchange* defer = nullptr ) {
 		if ( signedM3 == 0. || !std::isfinite( signedM3 ) )
 			return 0.;
 		Grid* host = reach( id );
@@ -3556,6 +5680,10 @@ public:
 			expandUniform( g );
 
 		const bool had = g.hasLiquid, wasWet = c.hadLiquid;
+		g.pool.held.add( accepted );
+		if ( empty )
+			g.pool.held.solidM3 -= double( c.solid ) * area;
+		g.bays.add( site, accepted, empty ? double( c.solid ) * area : 0. );
 		// Keep tiny positive refills about the bed. At normal levels,
 		// storing around the rest datum preserves incremental mass too.
 		if ( next < .5 * double( g.depth ) ) {
@@ -3566,11 +5694,26 @@ public:
 			c.rise = float( lift );
 			c.exchange = lift - c.rise;
 		}
-		if ( c.supplyM > 0.f && old > 0. )
-			c.supplyM = float( next * std::min( double( c.supplyM ) / old, 1. ) );
+		if ( kind == Supply::Phase || accepted < 0. ) {
+			if ( c.supplyM > 0.f && old > 0. )
+				c.supplyM = float( next * std::min( double( c.supplyM ) / old, 1. ) );
+			if ( kind != Supply::Phase )
+				c.removedM += float( -change );
+		} else
+			c.supplyM += float( change );
 		c.hadLiquid = !empty;
-		g.wetSites += int( c.hadLiquid ) - int( wasWet );
+		if ( empty )
+			c.local = {};
+		g.wetSites += int( c.hadLiquid ) - int( old > 0. );
 		g.hasLiquid = g.wetSites > 0;
+
+		if ( !g.hasLiquid ) {
+			g.pool.held = { 0., -double( g.depth ) * storageM2( g ), 0. };
+			for ( auto& bay : g.bays.open )
+				bay.held = { 0., -double( g.depth ) * bay.areaM2, 0. };
+		}
+		if ( g.currentBase >= 0 )
+			portLimit( g, c, accepted );
 		const int x = site % g.nx, y = site / g.nx;
 		if ( empty ) {
 			c.foam = c.solid = c.target = c.followingM = c.supplyM = c.removedM = 0.f;
@@ -3618,16 +5761,33 @@ public:
 		}
 		if ( had != g.hasLiquid )
 			prepareTraction();
-		const double increment = accepted - g.phaseError;
-		const double total = g.phaseM3 + increment;
-		g.phaseError = ( total - g.phaseM3 ) - increment;
-		g.phaseM3 = total;
+		if ( kind == Supply::Phase ) {
+			const double increment = accepted - g.phaseError;
+			const double total = g.phaseM3 + increment;
+			g.phaseError = ( total - g.phaseM3 ) - increment;
+			g.phaseM3 = total;
+		} else if ( kind == Supply::Culvert )
+			g.culvertM3 += accepted;
+		else if ( kind == Supply::Bench )
+			g.benchM3 += accepted;
+		else if ( kind == Supply::Spill )
+			g.pool.spilledM3 -= accepted;
+		else if ( kind == Supply::Withdrawal )
+			g.pool.withdrawnM3 -= accepted;
+		else if ( accepted < 0. )
+			g.outfallSentM3 -= accepted;
+		else
+			g.outfallReceivedM3 += accepted;
 		++revision_;
-		if ( auto* sink = registry_.sink )
-			sink->receive( Exchange{ id, site, change, accepted, true, Supply::Phase } );
+		const Exchange event{ id, site, change, accepted, kind == Supply::Phase || accepted < 0., kind, owner };
+		if ( defer )
+			*defer = event;
+		else
+			notifyGate( event );
 		return accepted;
 	}
 
+public:
 	void step( V3 gravityMps2 ) {
 		step( gravityMps2, []( int count, auto fn ) {
 			for ( int i = 0; i < count; ++i )
@@ -3644,12 +5804,23 @@ public:
 	}
 	template <class Batch, class Flux, class Wall>
 	void step( V3 gravityMps2, Batch&& run, Flux&& sink, Wall&& walls ) {
+		step( gravityMps2, std::forward<Batch>( run ), std::forward<Flux>( sink ), std::forward<Wall>( walls ),
+			  nullptr );
+	}
+	template <class Batch, class Flux, class Wall, class Current>
+	void step( V3 gravityMps2, Batch&& run, Flux&& sink, Wall&& walls, Current&& flow ) {
+		constexpr bool projected = !std::is_same_v<std::remove_cvref_t<Current>, std::nullptr_t>;
 		constexpr bool observer = !std::is_same_v<std::remove_cvref_t<Flux>, std::nullptr_t>;
 		constexpr bool wallsEnabled = !std::is_same_v<std::remove_cvref_t<Wall>, std::nullptr_t>;
-		[[maybe_unused]] std::conditional_t<observer || wallsEnabled, std::exception_ptr, std::nullptr_t>
-			failed{};
-		if ( !within( gravityMps2, 1.e4f ) || !needsStep( gravityMps2 ) )
+		[[maybe_unused]] std::conditional_t<observer || wallsEnabled || projected, std::exception_ptr,
+											std::nullptr_t> failed{};
+		if ( !within( gravityMps2, 1.e4f ) )
 			return;
+		if ( !needsStep( gravityMps2 ) ) {
+			if constexpr ( projected )
+				visitThroughflow( flow );
+			return;
+		}
 		refundPending();
 		if ( simd_any( gravity_ != gravityMps2 ) ) {
 			const bool lateral = gravity_.x != 0 || gravity_.y != 0 || gravityMps2.x != 0 || gravityMps2.y != 0;
@@ -3662,6 +5833,8 @@ public:
 				wake( grid_[r.reach].box.id, { r.p - r.radius, r.p + r.radius } );
 			}
 			gravity_ = gravityMps2;
+			if ( tide_.network )
+				loadTide();
 			updateForcing();
 			rainBands();
 		}
@@ -3670,6 +5843,18 @@ public:
 		visit( traction_, [&]( Grid& g ) { activate( g ); } );
 		const bool hadRain = rainfall_.visible != 0;
 		advanceRain();
+		// Refund and incident rain have now reached their actual donors.
+		// No subsequent surface-only update alters mobile stock before
+		// the joined face receipts. Both observers see the same amount.
+		if ( tide_.reopen )
+			loadTide();
+		if constexpr ( projected ) {
+			try {
+				visitThroughflow( flow );
+			} catch ( ... ) {
+				failed = std::current_exception();
+			}
+		}
 		if ( active() || forcing_ || hadRain || ( bankWords_ && rainfall_.receiving() ) ) {
 			++revision_;
 			advanceWind<false>( gravityMps2 );
@@ -3691,7 +5876,8 @@ public:
 					try {
 						visitWalls( donors, walls );
 					} catch ( ... ) {
-						failed = std::current_exception();
+						if ( !failed )
+							failed = std::current_exception();
 					}
 				}
 				batch( active_, run, [&]( Grid& g ) { advance<true>( g, gravityMps2 ); } );
@@ -3721,13 +5907,15 @@ public:
 				} );
 				if ( phaseEdge )
 					prepareTraction();
+				if ( tide_.network && ( touched & tide_.network->charts ) )
+					loadTide();
 			}
 		}
 		appliedCount_ = 0;
 		lastCount_ = thisCount_;
 		thisCount_ = 0;
 		std::copy_n( current_.begin(), lastCount_, previous_.begin() );
-		if constexpr ( observer || wallsEnabled ) {
+		if constexpr ( observer || wallsEnabled || projected ) {
 			if ( failed )
 				std::rethrow_exception( failed );
 		}
@@ -4187,10 +6375,13 @@ public:
 	}
 
 	struct Balance {
+		double rejectedM3{}, rejectedRainM3{}, rejectedArrivalM3{}, spilledM3{}, withdrawnM3{};
 		double liquidM3{}, anomalyM3{}, displacedM3{}, rainM3{}, runoffM3{}, exchangeM3{};
-		double sprayM3{}, airborneKg{}, exportedKg{}, sprayWorkJ{};
+		double sprayM3{}, airborneKg{}, exportedKg{}, sprayWorkJ{}, heldKg{}, evaporatedKg{}, vaporJ{},
+			gasHeatJ{};
 		double incidentM3{}, exposedM2{};
 		double openM2{}, cutM3{}, replacedM3{}, phaseM3{};
+		double culvertM3{}, outfallSentM3{}, outfallReceivedM3{}, benchM3{};
 		std::array<double, 2> offeredNs{}, deliveredNs{}, wallNs{};
 		float minimumDepthM{};
 	};
@@ -4198,6 +6389,10 @@ public:
 		Balance b;
 		const auto& q = field_.state.drops;
 		b.airborneKg = q.airborneKg;
+		b.heldKg = q.heldKg;
+		b.evaporatedKg = q.evaporatedKg;
+		b.vaporJ = q.vaporJ;
+		b.gasHeatJ = q.gasHeatJ;
 		b.exportedKg = q.exportedKg;
 		b.sprayWorkJ = q.workJ;
 		if ( !size_ )
@@ -4211,6 +6406,10 @@ public:
 			b.cutM3 += double( g.depth ) * ( g.area() * g.count() - open );
 			b.replacedM3 += g.replacedM3;
 			b.phaseM3 += g.phaseM3;
+			b.culvertM3 += g.culvertM3;
+			b.benchM3 += g.benchM3;
+			b.outfallSentM3 += g.outfallSentM3;
+			b.outfallReceivedM3 += g.outfallReceivedM3;
 			for ( int d = 0; d < 2; ++d ) {
 				b.offeredNs[d] += g.offeredNs[d];
 				b.deliveredNs[d] += g.deliveredNs[d];
@@ -4220,8 +6419,13 @@ public:
 			b.incidentM3 += g.incidentM3;
 			b.exposedM2 += receivingM2( g );
 			b.runoffM3 += g.runoffM3;
+			b.rejectedM3 += g.runoffM3;
+			b.rejectedRainM3 += g.pool.rejectedRainM3;
+			b.rejectedArrivalM3 += g.pool.rejectedArrivalM3;
+			b.spilledM3 += g.pool.spilledM3;
+			b.withdrawnM3 += g.pool.withdrawnM3;
 			b.exchangeM3 += g.exchangeM3;
-			b.sprayM3 += q.removed( g.box.id ) / g.box.densityKgM3;
+			b.sprayM3 += q.removedM3( g.box.id );
 			for ( int j = g.first; j < g.first + g.count(); ++j ) {
 				const Cell& c = field_.state.cells[j];
 				if ( c.open <= 0 )
@@ -4265,6 +6469,11 @@ public:
 		add( q.inFlight );
 		add( std::bit_cast<uint64_t>( q.airborneKg ) );
 		add( std::bit_cast<uint64_t>( q.exportedKg ) );
+		if ( q.evaporatedKg || q.gasHeatJ || q.vaporJ ) {
+			add( std::bit_cast<uint64_t>( q.evaporatedKg ) );
+			add( std::bit_cast<uint64_t>( q.vaporJ ) );
+			add( std::bit_cast<uint64_t>( q.gasHeatJ ) );
+		}
 		add( std::bit_cast<uint64_t>( q.workJ ) );
 		if ( q.inFlight )
 			for ( unsigned block = 0; block < q.used.size(); ++block )
@@ -4273,7 +6482,53 @@ public:
 					add( t.cargo.id );
 					add( std::bit_cast<uint64_t>( t.cargo.kg ) );
 					real( t.radiusCm );
+					add( t.parcel.source );
+					for ( auto byte : t.parcel.material.bytes )
+						add( byte );
+					add( std::bit_cast<uint64_t>( t.parcel.temperatureK ) );
+					add( std::bit_cast<uint64_t>( t.parcel.pressurePa ) );
+					real( t.parcel.densityKgM3 );
+					real( t.parcel.tensionNm );
+					if ( t.history.birthS >= 0. ) {
+						add( std::bit_cast<uint64_t>( t.history.birthS ) );
+						add( std::bit_cast<uint64_t>( t.history.original ) );
+					}
+					if ( t.parcel.material ) {
+						add( std::bit_cast<uint64_t>( t.condensed.retained.enthalpyJ ) );
+						add( std::bit_cast<uint64_t>( t.condensed.retained.saltKg ) );
+						add( std::bit_cast<uint64_t>( t.condensed.iceKg ) );
+						add( std::bit_cast<uint64_t>( t.condensed.densityKgM3 ) );
+					}
 				}
+		q.walls.digest( add, vector, real );
+		if ( q.heldCount ) {
+			add( q.heldCount );
+			add( std::bit_cast<uint64_t>( q.heldKg ) );
+			for ( const auto& a : heldArrivals() ) {
+				add( a.cargo.id );
+				add( a.destination.source );
+				for ( auto byte : a.destination.material.bytes )
+					add( byte );
+				add( std::bit_cast<uint64_t>( a.destination.temperatureK ) );
+				add( std::bit_cast<uint64_t>( a.destination.pressurePa ) );
+				real( a.destination.densityKgM3 );
+				real( a.destination.tensionNm );
+				add( a.receiver );
+				add( unsigned( a.landing ) );
+				real( a.fraction );
+				vector( a.pointCm );
+				vector( a.momentumNs );
+				vector( a.relativeNs );
+				if ( a.landing == water::Landing::Roof )
+					vector( a.normal );
+				if ( a.site >= 0 ) {
+					add( uint64_t( a.site ) + 1 );
+					add( std::bit_cast<uint64_t>( a.resident.massKg ) );
+					add( std::bit_cast<uint64_t>( a.resident.saltKg ) );
+					add( std::bit_cast<uint64_t>( a.resident.enthalpyJ ) );
+				}
+			}
+		}
 		add( q.strikes );
 		for ( unsigned i = 0; i < q.strikes; ++i ) {
 			const Strike& h = q.pending[i];
@@ -4295,6 +6550,25 @@ public:
 		sites( previous_, lastCount_ );
 		sites( current_, thisCount_ );
 		vector( gravity_ );
+		if ( tide_.network ) {
+			add( tide_.forcing.size() );
+			add( tide_.restricted );
+			add( tide_.reopen );
+			for ( const auto& port : tide_.forcing ) {
+				add( port.id );
+				add( port.reach );
+				add( uint64_t( port.side ) );
+				real( port.startCm );
+				real( port.endCm );
+				add( std::bit_cast<uint64_t>( port.headM ) );
+				add( std::bit_cast<uint64_t>( port.supplyM3s ) );
+			}
+			for ( const auto& scale : tide_.response ) {
+				add( std::bit_cast<uint64_t>( scale.drive ) );
+				add( std::bit_cast<uint64_t>( scale.cap ) );
+				add( std::bit_cast<uint64_t>( scale.reported ) );
+			}
+		}
 		real( air_.x );
 		real( air_.y );
 		add( forcing_ );
@@ -4396,6 +6670,20 @@ public:
 			add( std::bit_cast<uint64_t>( g.replacedM3 ) );
 			add( std::bit_cast<uint64_t>( g.phaseM3 ) );
 			add( std::bit_cast<uint64_t>( g.phaseError ) );
+			if ( g.pool.rimM != 0. || g.pool.spilledM3 != 0. || g.pool.withdrawnM3 != 0. || g.runoffM3 != 0. ) {
+				add( std::bit_cast<uint64_t>( g.pool.rimM ) );
+				add( std::bit_cast<uint64_t>( g.pool.spilledM3 ) );
+				add( std::bit_cast<uint64_t>( g.pool.withdrawnM3 ) );
+				add( std::bit_cast<uint64_t>( g.pool.rejectedRainM3 ) );
+				add( std::bit_cast<uint64_t>( g.pool.rejectedArrivalM3 ) );
+			}
+			if ( g.benchM3 != 0. )
+				add( std::bit_cast<uint64_t>( g.benchM3 ) );
+			if ( g.culvertM3 != 0. || g.outfallSentM3 != 0. || g.outfallReceivedM3 != 0. ) {
+				add( std::bit_cast<uint64_t>( g.culvertM3 ) );
+				add( std::bit_cast<uint64_t>( g.outfallSentM3 ) );
+				add( std::bit_cast<uint64_t>( g.outfallReceivedM3 ) );
+			}
 			add( g.wetSites );
 			for ( int d = 0; d < 2; ++d ) {
 				add( std::bit_cast<uint64_t>( g.offeredNs[d] ) );

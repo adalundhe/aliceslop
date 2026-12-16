@@ -3,6 +3,9 @@
 #include "Gust.h"
 #include "Fall.hpp"
 #include "FluidLoad.hpp"
+#include "FlightThermal.hpp"
+#include <utility>
+#include <type_traits>
 #include "RainImpact.hpp"
 #include "Graph/Generated/EmissionYield.hpp"
 #include "Jobs.hpp"
@@ -20,6 +23,9 @@
 namespace orra::physics {
 struct Particle {
 	uint64_t id = 0;
+	// The cargo ticket retains the exact chemical and thermal identity.
+	// These cached launch values fit in the original SIMD alignment gaps.
+	float liquidDensityKgM3{}, temperatureK{};
 	V3 positionCm{}, velocityMps{}, angularRadS{};
 	V4 rotation = identity;
 	float radiusCm = 0, age = 0, lifetime = 0;
@@ -28,6 +34,10 @@ struct Particle {
 	bool precipitation = false;
 	// Condensed pigment or a chip that came to rest on static scenery.
 	bool deposited = false;
+	// Dense index in this batch. A live ticket owns exactly one lane.
+	// This ephemeral assignment never participates in identity or replay.
+	uint16_t heatLane{};
+	float tensionNm{};
 	water::Cargo cargo{};
 	float massKg() const {
 		return cargo.id ? float( cargo.kg ) : sphereKg( radiusCm, substance( material ).densityKgM3 );
@@ -60,10 +70,13 @@ public:
 	// when the source reach subsequently streams out.
 	water::Admission admit( const water::Splash& e ) {
 		if ( !( e.cargo.id && e.cargo.kg > 0 && e.cargo.kg < 1.e6 && e.reach && e.radiusCm > 0 &&
-				e.radiusCm < 1.e4f && e.start >= 0 && e.start <= 1 &&
-				simd_length_squared( e.positionCm ) < 1.e14f &&
+				e.parcel.valid() && e.reach == e.parcel.source &&
+				e.cargo.kg == water::dropKg( e.radiusCm, e.parcel.densityKgM3 ) && e.radiusCm < 1.e4f &&
+				e.start >= 0 && e.start <= 1 && simd_length_squared( e.positionCm ) < 1.e14f &&
 				simd_length_squared( e.velocityMps ) <= 1.e8f ) )
 			throw std::domain_error( "Bad water release" );
+		if ( flying == water::maxFlights )
+			return water::Admission::Denied;
 		auto* q = newParticle( Material::Spray );
 		if ( !q )
 			return water::Admission::Denied;
@@ -72,6 +85,10 @@ public:
 		q->start = e.start;
 		q->radiusCm = e.radiusCm;
 		q->cargo = e.cargo;
+		q->heatLane = uint16_t( flying++ );
+		q->liquidDensityKgM3 = e.parcel.densityKgM3;
+		q->temperatureK = float( e.parcel.temperatureK );
+		q->tensionNm = e.parcel.tensionNm;
 		q->lifetime = life( Material::Spray );
 		return water::Admission::Accepted;
 	}
@@ -238,10 +255,12 @@ public:
 	struct DrySurface {
 		float operator()( uint64_t, V3, float ) const { return 0; }
 	};
-	template <class Scene, class Water, class Deposit = DrySurface>
+	template <class Scene, class Water, class Deposit = DrySurface, class Settle = water::SameMaterial,
+			  class Exchange = water::UncoupledGas>
 	void step( const Scene& scene, Water& water, const weather::Exposure& air, V3 gravity,
 			   const Shelter* cover = nullptr, const weather::Exposure* outside = nullptr,
-			   const Deposit& deposit = {}, const air_motion::Domain* gust = nullptr ) {
+			   const Deposit& deposit = {}, const air_motion::Domain* gust = nullptr, const Settle& decide = {},
+			   const Exchange& exchange = {} ) {
 		// Dispatch only when work covers several cache-sized ranges.
 		const size_t grain = airborne < 256 ? size : 128;
 		stepBatch(
@@ -250,29 +269,41 @@ public:
 				if ( !jobs::parallelFor( count, grain, calculate ) )
 					throw std::runtime_error( "Incomplete particle batch" );
 			},
-			deposit, gust );
+			deposit, gust, decide, exchange );
 	}
-	template <class Scene, class Water, class Batch, class Deposit = DrySurface>
+	template <class Scene, class Water, class Batch, class Deposit = DrySurface,
+			  class Settle = water::SameMaterial, class Exchange = water::UncoupledGas>
 	void stepBatch( const Scene& scene, Water& water, const weather::Exposure& air, V3 gravity,
 					const Shelter* cover, const weather::Exposure* outside, Batch&& run,
-					const Deposit& deposit = {}, const air_motion::Domain* gust = nullptr ) {
+					const Deposit& deposit = {}, const air_motion::Domain* gust = nullptr,
+					const Settle& decide = {}, const Exchange& exchange = {} ) {
 		if ( !size )
 			return;
 		const float rho = airDensityKgM3( air.airC, air.relativeHumidity );
 		const float outerDensity = outside ? airDensityKgM3( outside->airC, outside->relativeHumidity ) : rho;
 		results.ensure( size );
-		run( size, [&]( size_t i ) {
+		constexpr bool coupled = !std::is_same_v<Exchange, water::UncoupledGas>;
+		[[maybe_unused]] gas::Ambient atmosphere{};
+		if constexpr ( coupled )
+			if ( flying ) {
+				gasWork.ensure( flying );
+				atmosphere = gas::ambient( air.airC, air.relativeHumidity );
+			}
+		const auto travelOne = [&]( size_t i ) {
 			auto& delta = results[i];
 			delta = {};
 			Particle& q = delta.next;
 			q = items[i];
 			const float start = q.start;
 			q.start = 0;
-			const float dt = ( 1.f - start ) * SimulationTick;
+			const float end =
+				q.cargo.id ? std::clamp( start + ( q.lifetime - q.age ) / SimulationTick, start, 1.f ) : 1.f;
+			const float dt = ( end - start ) * SimulationTick;
 			q.age += dt;
-			if ( q.age >= q.lifetime )
+			if ( !q.cargo.id && q.age >= q.lifetime )
 				return;
 			if ( !q.deposited && dt > 0.f ) {
+				float decay;
 				if ( q.precipitation && outside ) {
 					V3 wind = outside->windMps;
 					if ( gust && ( gust->amplitude.x != 0 || gust->change.x != 0 ) ) {
@@ -286,17 +317,47 @@ public:
 								   settle;
 						}
 					}
-					accelerate( q, gravity, outerDensity, wind, dt );
+					decay = accelerate( q, gravity, outerDensity, wind, dt );
 				} else
-					accelerate( q, gravity, rho, air.windMps, dt );
-				if ( !travel( q, start, scene, water, cover, delta ) )
+					decay = accelerate( q, gravity, rho, air.windMps, dt );
+				if ( !travel( q, start, end, scene, water, cover, delta, decide ) ) {
+					// The sweep uses the full drift chord. Only the interval
+					// before a paid contact can change incoming momentum and gas
+					// exchange. For D=1/(1+k*dt), the velocity change at time a*dt
+					// is a/(D+(1-D)*a) times the complete implicit change. The
+					// moving surface velocity was already recovered from the cast.
+					if ( q.cargo.id && delta.arrival.fraction < end ) {
+						const float a =
+							std::clamp( ( delta.arrival.fraction - start ) / ( end - start ), 0.f, 1.f );
+						const auto initial = items[i].velocityMps;
+						const float fraction = a > 0.f ? a / std::lerp( decay, 1.f, a ) : 0.f;
+						q.velocityMps = initial + ( q.velocityMps - initial ) * fraction;
+					}
 					return;
+				}
 				q.rotation = rigid::rotate( q.rotation, q.angularRadS * dt );
 			}
+			if ( q.cargo.id && ( end < 1.f || q.age >= q.lifetime ) ) {
+				delta.arrival.pointCm = q.positionCm;
+				delta.arrival.fraction = end;
+				return;
+			}
 			delta.keep = true;
+		};
+		run( size, [&]( size_t i ) {
+			travelOne( i );
+			if constexpr ( coupled ) {
+				const auto& change = results[i];
+				const auto& q = change.next;
+				if ( q.cargo.id )
+					gasWork[q.heatLane] = std::as_const( water ).planHeat(
+						q.cargo, atmosphere, items[i].start, change.keep ? 1.f : change.arrival.fraction,
+						q.velocityMps, air.windMps );
+			}
 		} );
 		unsigned kept = 0;
 		airborne = 0;
+		flying = 0;
 		for ( unsigned i = 0; i < size; ++i ) {
 			auto& change = results[i];
 			solidContacts += change.solids;
@@ -321,18 +382,62 @@ public:
 			}
 			if ( change.immersed )
 				++liquidContacts;
+			if constexpr ( coupled ) {
+				auto& q = change.next;
+				if ( q.cargo.id ) {
+					const auto f = water.commitHeat( q.cargo, gasWork[q.heatLane], items[i].start,
+													 change.keep ? 1.f : change.arrival.fraction,
+													 change.keep ? q.positionCm : change.arrival.pointCm,
+													 q.velocityMps, exchange );
+					if ( !f.cargo.id )
+						continue;
+					q.cargo = f.cargo;
+					q.radiusCm = f.radiusCm;
+					q.temperatureK = float( f.source.temperatureK );
+					q.liquidDensityKgM3 = f.source.densityKgM3;
+					q.tensionNm = f.source.tensionNm;
+					// Geometry in Submission uses the final radius and final Weber
+					// number. The axis already followed this segment's velocity.
+					if ( change.keep && gasWork[q.heatLane].pressurePa )
+						q.aspect = aspectOf( q, rho, simd_length_squared( q.velocityMps - air.windMps ) );
+				}
+			}
 			if ( change.next.cargo.id && !change.keep ) {
-				if ( !water.settle( change.next.cargo, change.arrival, change.next.velocityMps ) )
+				const auto settle = [&] {
+					if constexpr ( requires {
+									   water.settle( change.next.cargo, change.arrival, change.next.velocityMps,
+													 decide, 0, false, change.grainNormal );
+								   } ) {
+						if ( change.roof )
+							return water.settle( change.next.cargo, change.arrival, change.next.velocityMps,
+												 decide, 0, false, change.grainNormal );
+					}
+					if constexpr ( requires {
+									   water.settle( change.next.cargo, change.arrival, change.next.velocityMps,
+													 decide, change.receiver, false );
+								   } )
+						return water.settle( change.next.cargo, change.arrival, change.next.velocityMps, decide,
+											 change.receiver, !change.receiver && !change.immersed );
+					else if constexpr ( requires {
+											water.settle( change.next.cargo, change.arrival,
+														  change.next.velocityMps, decide, change.receiver );
+										} )
+						return water.settle( change.next.cargo, change.arrival, change.next.velocityMps, decide,
+											 change.receiver );
+					else
+						return water.settle( change.next.cargo, change.arrival, change.next.velocityMps );
+				};
+				if ( !settle() )
 					throw std::logic_error( "Water release lost or retired twice" );
 			} else if ( change.immersed ) {
 				water.disturb( change.arrival.pointCm, change.impulseNs, change.next.radiusCm, change.waterM3 );
 			}
 			// Deposit fine grains once, after the joined sweeps. A partly
 			// accepted packet retains exactly the unbound volume.
-			if ( change.grains ) {
+			if ( change.receiver && !change.next.cargo.id ) {
 				auto& packet = change.next;
 				const float kg = packet.massKg();
-				const float accepted = surface::deliverOnFace( deposit, change.grains, change.localCm, kg,
+				const float accepted = surface::deliverOnFace( deposit, change.receiver, change.localCm, kg,
 															   change.grainNormal, change.incidence );
 				if ( !( accepted >= 0 && accepted <= kg ) )
 					throw std::logic_error( "Invalid powder receipt" );
@@ -342,6 +447,8 @@ public:
 					packet.radiusCm *= std::cbrt( ( kg - accepted ) / kg );
 			}
 			if ( change.keep ) {
+				if ( change.next.cargo.id )
+					change.next.heatLane = uint16_t( flying++ );
 				items[kept++] = change.next;
 				airborne += !change.next.deposited;
 			}
@@ -373,6 +480,9 @@ public:
 			if ( q.cargo.id ) {
 				add( q.cargo.id );
 				add( std::bit_cast<uint64_t>( q.cargo.kg ) );
+				scalar( q.liquidDensityKgM3 );
+				scalar( q.temperatureK );
+				scalar( q.tensionNm );
 			}
 			scalar( q.aspect );
 			for ( V3 x : { q.positionCm, q.velocityMps, q.angularRadS, q.rotation.xyz } ) {
@@ -433,12 +543,16 @@ private:
 			return 1.65f;
 		return 6.f;
 	}
+	static float aspectOf( const Particle& q, float rho, float relativeSquared ) {
+		return q.cargo.id ? aerosol::waterAspect( q.radiusCm, rho, relativeSquared, q.tensionNm )
+						  : aerosol::waterAspect( q.radiusCm, rho, relativeSquared );
+	}
 	static void shape( Particle& q, float rho, V3 wind ) {
 		if ( q.material != Material::Water && q.material != Material::Spray )
 			return;
 		const V3 rel = q.velocityMps - wind;
 		const float v2 = simd_length_squared( rel );
-		q.aspect = aerosol::waterAspect( q.radiusCm, rho, v2 );
+		q.aspect = aspectOf( q, rho, v2 );
 		if ( v2 <= 1.e-8f )
 			return;
 		// Parallel transport the transverse axes. The ellipsoid is
@@ -448,42 +562,51 @@ private:
 		const V3 next = rel * ( ( simd_dot( axis, rel ) < 0.f ? -1.f : 1.f ) / std::sqrt( v2 ) );
 		q.rotation = simd_normalize( simd_mul( simd_quaternion( axis, next ), prior ) ).vector;
 	}
-	static void accelerate( Particle& q, V3 gravity, float rho, V3 wind, float dt ) {
-		const auto force = aerosol::resistance( q.material, q.radiusCm, rho );
+	static float accelerate( Particle& q, V3 gravity, float rho, V3 wind, float dt ) {
+		const float reference = substance( q.material ).densityKgM3;
+		const float density = q.cargo.id ? q.liquidDensityKgM3 : reference;
+		auto force = aerosol::resistance( q.material, q.radiusCm, rho );
+		// Keep the reference drop's aerodynamic force at a given size
+		// and speed. Divide by the actual liquid mass for acceleration.
+		if ( q.cargo.id ) {
+			force.linearPerSec *= reference / density;
+			force.quadraticPerM *= reference / density;
+		}
 		const V3 relative = q.velocityMps - wind;
 		const float decay = force.decay( relative, dt );
-		const float apparent = 1.f - rho / substance( q.material ).densityKgM3;
+		const float apparent = 1.f - rho / density;
 		q.velocityMps = wind + ( relative + gravity * ( apparent * dt ) ) * decay;
 		q.angularRadS *= decay;
 		shape( q, rho, wind );
+		return decay;
 	}
 	struct Flight {
 		Particle next;
 		V3 grainNormal, impulseNs, localCm;
-		uint64_t grains;
+		uint64_t receiver;
 		double waterM3;
 		water::Entry arrival;
 		unsigned solids;
 		surface::Incidence incidence;
-		bool immersed, keep, splashed;
+		bool immersed, keep, splashed, roof;
 	};
 	static_assert( sizeof( Flight ) <= 272 );
 	// Sweeps use relative velocity at impact, including angular surface
 	// motion. Bound repeated hits and retain the last safe location.
-	template <class Scene, class Water>
-	static bool travel( Particle& q, float start, const Scene& scene, const Water& water, const Shelter* cover,
-						Flight& out ) {
+	template <class Scene, class Water, class Settle>
+	static bool travel( Particle& q, float start, float end, const Scene& scene, const Water& water,
+						const Shelter* cover, Flight& out, const Settle& decide ) {
 		// The continuous cast rejects an initial, separating pair
 		// locally. Excluding all driven bodies by age let unrelated
 		// moving hands pass through newborn matter.
 		constexpr uint32_t mask = ~0u;
-		for ( unsigned hop = 0; hop < 3 && start < 1.f; ++hop ) {
+		for ( unsigned hop = 0; hop < 3 && start < end; ++hop ) {
 			const float r = q.radiusCm;
 			const auto medium = substance( q.material );
-			V3 to = q.positionCm + q.velocityMps * ( ( 1.f - start ) * 100.f * SimulationTick );
-			auto hit = scene.sweepSphere( q.positionCm, to, r, mask, 0, start, 1.f );
+			V3 to = q.positionCm + q.velocityMps * ( ( end - start ) * 100.f * SimulationTick );
+			auto hit = scene.sweepSphere( q.positionCm, to, r, mask, 0, start, end );
 			const V3 dest =
-				hit.b ? q.positionCm + ( to - q.positionCm ) * ( ( hit.fraction - start ) / ( 1.f - start ) )
+				hit.b ? q.positionCm + ( to - q.positionCm ) * ( ( hit.fraction - start ) / ( end - start ) )
 					  : to;
 			if ( q.precipitation && cover && cover->crosses( q.positionCm, dest ) ) {
 				++out.solids;
@@ -491,7 +614,41 @@ private:
 			}
 			// Stop at the earliest interface on the *clipped segment*.
 			// Both endpoints can be dry on narrow or wavy reaches.
-			const auto arrival = water.entry( q.positionCm, dest, r );
+			auto arrival = [&] {
+				if ( q.cargo.id ) {
+					const auto second = [&]( uint64_t skip ) {
+						return scene.sweepSphere( q.positionCm, to, r, mask, skip, start, end );
+					};
+					if constexpr ( requires {
+									   water.intercept( q.positionCm, to, r, hit, start, end, cover, decide,
+														second );
+								   } ) {
+						const auto c =
+							water.intercept( q.positionCm, to, r, hit, start, end, cover, decide, second );
+						hit = c.solid;
+						if ( c.panel ) {
+							++out.solids;
+							out.roof = true;
+							out.arrival.pointCm = c.panel.pointCm;
+							out.arrival.fraction = std::lerp( start, end, c.progress );
+							out.grainNormal = c.panel.normal;
+						}
+						return c.liquid;
+					}
+				}
+				auto wet = [&] {
+					if constexpr ( requires { water.delivery( q.positionCm, dest, r ); } ) {
+						if ( q.cargo.id )
+							return water.delivery( q.positionCm, dest, r );
+					}
+					return water.entry( q.positionCm, dest, r );
+				}();
+				if ( q.cargo.id && wet.reach )
+					wet.fraction = std::lerp( start, hit.b ? hit.fraction : end, wet.fraction );
+				return wet;
+			}();
+			if ( out.roof )
+				return false;
 			if ( arrival.reach ) {
 				out.arrival = arrival;
 				out.immersed = true;
@@ -506,12 +663,23 @@ private:
 				break;
 			}
 			++out.solids;
+			if ( q.cargo.id ) {
+				// Retain incidence before any dry rebound. The ordered
+				// recipient decides whether it can take the material.
+				out.receiver = hit.b;
+				out.arrival.pointCm = hit.pointCm;
+				out.arrival.currentMps = hit.castReceiverMps( q.positionCm, to, start, end );
+				out.arrival.fraction = hit.fraction;
+				return false;
+			}
 			const V3 n = hit.normal;
 			if ( hit.fraction == start && simd_dot( dest - hit.pointCm, n ) < -r ) {
 				// No energy for escape through a deep overlap, and no
 				// teleport through the receiving object.
 				return false;
 			}
+			// The impact law consumes the incident velocity in the receiver frame.
+			hit.relativeMps = q.velocityMps - hit.castReceiverMps( q.positionCm, to, start, end );
 			if ( q.material == Material::Water && q.precipitation ) {
 				const auto child = rain::eject( q.id, q.velocityMps, r, hit );
 				if ( !child )
@@ -542,7 +710,7 @@ private:
 			q.velocityMps += n * ( closing + bounce ) - tangent * ( shear / std::max( .00001f, slip ) );
 			const bool site = ( hit.b >> 60 ) == 1;
 			if ( q.material == Material::Dust && closing > 0.f ) {
-				out.grains = hit.b;
+				out.receiver = hit.b;
 				out.grainNormal = n;
 				out.incidence = { closing, slip };
 				out.localCm = hit.localPointBCm;
@@ -572,11 +740,11 @@ private:
 	RainBalance rainfall{};
 	// reserve() claims address space once. A job never grows the store.
 	// Snapshots contain no stale dead slots or worker scratch state.
-	template <class T, bool scratch = false> class Active {
+	template <class T, bool scratch = false, unsigned capacity = maximum> class Active {
 		std::vector<T> data_;
 
 	public:
-		Active() { data_.reserve( maximum ); }
+		Active() { data_.reserve( capacity ); }
 		Active( const Active& other ) : Active() { *this = other; }
 		Active& operator=( const Active& other ) {
 			if constexpr ( !scratch )
@@ -598,6 +766,9 @@ private:
 	Active<Particle> items;
 	uint64_t sequence = 0, attempts = 0;
 	Active<Flight, true> results;
+	static_assert( water::maxFlights <= 65536 );
+	Active<water::GasWork, true, water::maxFlights> gasWork;
+	unsigned flying = 0;
 	unsigned size = 0, airborne = 0, overflows = 0, solidContacts = 0, liquidContacts = 0;
 	float rainCarry = 0;
 };

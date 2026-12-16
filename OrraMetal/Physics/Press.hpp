@@ -177,13 +177,13 @@ inline void press( StreetFilm& water, roof::Flights& flight, const Contact& cont
 			contact.footprintM2 > 0 && gravity >= 0 && gravity < 1.e5 && source ) )
 		throw std::invalid_argument( "Invalid foot load" );
 	constexpr double dt = SimulationTick;
-	constexpr double rho = street_film::density;
-	constexpr double tension = roof::tensionNm;
+
 	std::array<street_film::Squeeze, std::tuple_size_v<decltype( contact.patches )>> pending;
 	unsigned count = 0;
 	for ( unsigned j = 0; j < contact.count; ++j ) {
 		const auto& q = contact.patches[j];
 		const auto sheet = water.column( q.cellCm );
+		const double rho = sheet.densityKgM3, tension = sheet.tensionNm;
 		if ( !( sheet.depthM > 0 && q.sweptM3 > 0 && q.footprintM2 > 0 ) )
 			continue;
 		const auto motion = q.moment * float( .01 / ( q.footprintM2 * dt ) );
@@ -199,7 +199,8 @@ inline void press( StreetFilm& water, roof::Flights& flight, const Contact& cont
 		total.boundaryNs += friction.bodyNs;
 		const double pressure = normal / ( dt * q.footprintM2 );
 		const double share = water.source().data.squeezeLoadFraction;
-		const double root = street_film::squeezeRoot( pressure, dt, sheet.depthM, q.footprintM2, share );
+		const double root =
+			street_film::squeezeRoot( pressure, dt, sheet.depthM, q.footprintM2, share, sheet.viscosityPaS );
 		// The wetted gap cannot expel more than was crossed, squeezed
 		// by the load, or present. The subcell remainder stays mobile.
 		const double depth = sheet.depthM * ( root - 1. ) / root;
@@ -240,40 +241,44 @@ inline void press( StreetFilm& water, roof::Flights& flight, const Contact& cont
 			continue;
 		const auto serial = cursor + 1;
 		const auto seed = roof::mixSeed( source ^ uint32_t( serial ) ^ uint32_t( serial >> 32 ) );
-		const bool accepted = water.lift( q.cellCm, issue, [&]( double volume, V2 current ) {
-			if ( volume < minimum * ( 1. - 1.e-6 ) )
-				return false;
-			auto rim = [&]( unsigned i ) {
-				roof::Parcel p;
-				p.phase = roof::Phase::Spray;
-				p.source = source;
-				p.serial = serial;
-				p.seed = seed ^ ( i ? 0x6a09e667u : 0u );
-				p.volumeM3 = .5 * volume;
-				p.start = q.start;
-				p.centreCm = q.rim[i];
-				p.centreCm.z = 100.f * float( sheet.depthM + r );
-				p.radiusCm = p.inletCm = float( 100. * r );
-				p.velocityMps =
-					simd_make_float3( current + ( i ? 1.f : -1.f ) * float( edge ) * q.outward, float( up ) );
-				p.inletMps = simd_length( p.velocityMps );
-				return p;
-			};
-			const double spend = volume * rho * specific;
-			const double lift = .5 * rho * gravity * volume * volume / street_film::area;
-			if ( spend + lift > available * ( 1. + 1.e-8 ) )
-				return false;
-			if ( !flight.sprayPair( rim( 0 ), rim( 1 ), spend ) )
-				return false;
-			push.mobileM3 -= volume;
-			push.availableJ -= spend + lift;
-			total.sheetWorkJ += lift;
-			total.ejectedM3 += volume;
-			total.launchJ += spend;
-			total.boundaryNs.z -= float( rho * volume * up );
-			++total.pairs;
-			return true;
-		} );
+		const bool accepted =
+			water.lift( q.cellCm, issue, [&]( double volume, V2 current, const liquids::Charge& cargo ) {
+				if ( volume < minimum * ( 1. - 1.e-6 ) )
+					return false;
+				auto rim = [&]( unsigned i ) {
+					roof::Parcel p;
+					p.phase = roof::Phase::Spray;
+					p.source = source;
+					p.serial = serial;
+					p.seed = seed ^ ( i ? 0x6a09e667u : 0u );
+					p.volumeM3 = .5 * volume;
+					if ( cargo.massKg > 0. )
+						p.water = { cargo.portion( .5 ), float( sheet.tensionNm ),
+									float( sheet.viscosityPaS ) };
+					p.start = q.start;
+					p.centreCm = q.rim[i];
+					p.centreCm.z = 100.f * float( sheet.depthM + r );
+					p.radiusCm = p.inletCm = float( 100. * r );
+					p.velocityMps = simd_make_float3( current + ( i ? 1.f : -1.f ) * float( edge ) * q.outward,
+													  float( up ) );
+					p.inletMps = simd_length( p.velocityMps );
+					return p;
+				};
+				const double spend = volume * rho * specific;
+				const double lift = .5 * rho * gravity * volume * volume / street_film::area;
+				if ( spend + lift > available * ( 1. + 1.e-8 ) )
+					return false;
+				if ( !flight.sprayPair( rim( 0 ), rim( 1 ), spend ) )
+					return false;
+				push.mobileM3 -= volume;
+				push.availableJ -= spend + lift;
+				total.sheetWorkJ += lift;
+				total.ejectedM3 += volume;
+				total.launchJ += spend;
+				total.boundaryNs.z -= float( rho * volume * up );
+				++total.pairs;
+				return true;
+			} );
 		if ( accepted )
 			cursor = serial;
 		else

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "StreetVault",
+  "fields": {
+    "chamberAreaM2": "float",
+    "perimeterM": "float",
+    "neckAreaM2": "float",
+    "depthM": "float",
+    "collarM": "float",
+    "spillAboveBedM": "float",
+    "widthM": "float",
+    "heightM": "float",
+    "coefficient": "float",
+    "permeabilityM2": "float",
+    "bedPathM": "float",
+    "floorFraction": "float",
+    "wallFraction": "float"
+  },
+  "resources": [
+    {
+      "id": "IronGully",
+      "uuid": "bfd33a32-e159-4237-bff6-6aec65103281",
+      "note": "Authored sealed gully below the paired grating, zero initially stored. Vented square culvert drains to a lower receiving grade. Depth, spill and coefficient are design estimates. No porous bed or invisible continuing supply.",
+      "values": {
+        "chamberAreaM2": 0.32,
+        "perimeterM": 2.4,
+        "neckAreaM2": 0.13824,
+        "depthM": 0.95,
+        "collarM": 0.15,
+        "spillAboveBedM": 0.4,
+        "widthM": 0.1,
+        "heightM": 0.1,
+        "coefficient": 0.62,
+        "permeabilityM2": 0,
+        "bedPathM": 0,
+        "floorFraction": 0,
+        "wallFraction": 0
+      }
+    }
+  ]
+}
+

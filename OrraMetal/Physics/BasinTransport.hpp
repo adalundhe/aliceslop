@@ -117,8 +117,20 @@ struct Column {
 		if ( phase.iceKg > oldIce )
 			ice += part( phase.iceKg - oldIce );
 		const double before = mobileM3;
-		fixed = ice;
-		mobile = part( phase.liquidKg );
+		// Phase masses are authoritative. Reconstruct the two tracer
+		// moments from specific values instead of rounding a split at
+		// one mass, then replacing only the mass of its denominator.
+		// This preserves a pure population exactly through evaporation.
+		const auto repartition = []( const Cohort& from, double kg ) {
+			if ( !( kg > 0. && from.quantity.massKg > 0. ) )
+				return Cohort{};
+			auto result = from;
+			result.birthKgS = kg * ( from.birthKgS / from.quantity.massKg );
+			result.originalKg = kg * from.original();
+			return result;
+		};
+		fixed = repartition( ice, phase.iceKg );
+		mobile = repartition( wet, phase.liquidKg );
 		fixed.quantity = { phase.iceKg, 0., phase.iceKg * phase.iceJkg };
 		mobile.quantity = { phase.liquidKg, r.retained.saltKg,
 							phase.liquidKg > 0. ? r.retained.enthalpyJ - fixed.quantity.enthalpyJ : 0. };

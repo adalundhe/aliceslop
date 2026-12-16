@@ -1,9 +1,14 @@
 #include "Physics/World.hpp"
 #include "Physics/SheetContact.hpp"
 #include "Physics/RainAtlas.hpp"
+#include "Physics/MovingIron.hpp"
 #include "Physics/AirColumn.hpp"
 #include "Physics/AirCargo.hpp"
 #include "Physics/RoofDrip.hpp"
+#include "Physics/Mains.hpp"
+#include "Physics/WaterReceipts.hpp"
+#include "Physics/BenchFlood.hpp"
+#include "Physics/BenchPacket.hpp"
 #include "Physics/RoofFlight.hpp"
 #include "Physics/Press.hpp"
 #include "Physics/SoleContact.hpp"
@@ -14,6 +19,8 @@
 #include "Physics/MarkerProjection.hpp"
 #include "Resources/Generated/ParticleOptics.hpp"
 #include "Physics/District.hpp"
+#include "Physics/StreetAddress.hpp"
+#include "Physics/GrateImpact.hpp"
 #include "Physics/Rigid.hpp"
 #include "Physics/Submission.hpp"
 #include "Physics/DriveFrame.hpp"
@@ -114,7 +121,11 @@ struct World::State {
 	RigidWorld rigid;
 	FluidWorld fluid;
 	passage::Water waterline;
-	StreetFilm film;
+	static constexpr auto initialWater = liquids::Placement( resources::LiquidFill::Temperate );
+	StreetFilm film{ &resources::StreetFlow::Setts, initialWater };
+	drainage::Mains mains;
+	water::Receipts receipts;
+	water::BenchFlood walkWater;
 	static_assert( StreetFilm::reachCm == District::reachCm );
 	FractureWorld fracture;
 	DetachedStore dormant{ District::reachCm };
@@ -172,10 +183,83 @@ struct World::State {
 		counts.supportNs = v.boundaryNs;
 		return pose;
 	}
+	// A paid spray remains independent of optical precipitation. The
+	// planning pass may only read bed ownership. The joined pass resolves
+	// actual gas, inventory and incoming material on the current district.
+	struct SprayPath {
+		State& s;
+		Registry& owner;
+		bool ownsBed( uint64_t reach, uint64_t solid ) const { return s.district.ownsBed( reach, solid ); }
+		uint32_t roofAt( V3 point, V3 normal ) const {
+			return s.catchments.receiver( owner, point, 0, 1.f, normal, s.origin );
+		}
+		liquids::Portion portion( uint64_t reach, int site, double m3 ) const {
+			return std::as_const( s.receipts ).portion( reach, site, m3 );
+		}
+		liquids::Portion operator()( uint64_t reach, int site, double m3 ) const {
+			return portion( reach, site, m3 );
+		}
+		basin::Cohort reserveProvenance( uint64_t reach, int site, double m3 ) const {
+			return std::as_const( s.receipts ).reserveProvenance( reach, site, m3 );
+		}
+		unsigned drain( const auto& emit, water::AdmissionBudget& budget ) const {
+			if ( !s.fluid.hasSplashOffers() ) {
+				s.fluid.clearWallReceipts();
+				return 0;
+			}
+			const auto debit = [&]( const FluidWorld::Exchange& e ) {
+				if ( e.source != FluidWorld::Supply::Spray || !( e.signedM3 < 0. ) || !e.reach || e.site < 0 )
+					throw std::logic_error( "Invalid paid spray debit" );
+				s.receipts.markOff( e );
+			};
+			return s.fluid.withExchanges(
+				debit, [&] { return s.fluid.drainSplashes( s.gravity, emit, *this, budget ); } );
+		}
+		void operator()( const water::ThermalReceipt& r ) const { s.receipts.gas( r ); }
+		water::Disposition operator()( const water::SettlementArrival& a ) const {
+			if ( a.landing != water::Landing::Roof )
+				return s.receipts.admit( a );
+			// Roof stores accept only an aqueous charge. Preserve incoming
+			// mass, salinity, heat and specific volume through the named lip.
+			const auto incoming = a.incoming();
+			if ( !incoming || !basin::compatible( *incoming.profile, liquids::fresh ) || !a.receiver ||
+				 a.receiver != roofAt( a.pointCm, a.normal ) )
+				return water::Disposition::Denied;
+			const auto m3 = incoming.charge.massKg / incoming.densityKgM3;
+			return s.catchments.deposit( owner, uint32_t( a.receiver ), m3, incoming.charge )
+					   ? water::Disposition::Transfer
+					   : water::Disposition::Denied;
+		}
+	};
+
 	struct ReceiverPath {
 		State& s;
 		Registry& owner;
-		bool street( uint64_t target, V3 ) const { return s.district.street( target ); }
+		auto grate( uint64_t target, const drainage::GrateStrike& p ) const {
+			return grateImpact( s.district, s.film, s.mains, target, p );
+		}
+		std::optional<V3> streetCell( uint64_t target, V3 p, V3 outward ) const {
+			return street_film::pavingSite(
+				s.district.staticBounds(), s.particleIndex.fixedAtEntry(),
+				[&]( uint64_t id ) { return s.district.street( id ); },
+				[&]( V3 point ) { return s.film.column( point ).valid; }, target, p, outward );
+		}
+		bool ownsBed( uint64_t reach, uint64_t solid ) const { return s.district.ownsBed( reach, solid ); }
+		bool film( V3 hit, double m3, V3 impulse, const liquids::Charge& cargo ) const {
+			return s.film.deposit( hit, m3, impulse, cargo );
+		}
+		bool roof( V3 hit, uint32_t source, double m3, V3 normal, const liquids::Charge& cargo ) const {
+			const auto to = s.catchments.receiver( owner, hit, source, 1.f, normal, s.origin );
+			return to && s.catchments.deposit( owner, to, m3, cargo );
+		}
+		bool water( V3 hit, double m3, V3 impulse, const liquids::Charge& cargo, uint64_t reach,
+					float radius ) const {
+			return s.receipts.runoff( s.fluid, reach, hit, radius, impulse, cargo, m3, s.mains.seconds() );
+		}
+		void solid( uint64_t id, V3 hit, V3 momentum, double volumeM3, const liquids::Charge& cargo ) const {
+			solid( id, hit, momentum, volumeM3 );
+			s.receipts.landed( id, cargo, volumeM3 );
+		}
 		bool film( V3 hit, double m3, V3 impulse ) const { return s.film.deposit( hit, m3, impulse ); }
 		bool roof( V3 hit, uint32_t source, double m3, V3 normal = {} ) const {
 			const auto to = s.catchments.receiver( owner, hit, source, 1.f, normal, s.origin );
@@ -186,6 +270,7 @@ struct World::State {
 				s.rigid.impulse( id, momentum, hit );
 		}
 	};
+	State() { catchments.thermal( initialWater ); }
 	bool inventoryDirty = true;
 	void sources( Registry& world, const City& city, double seconds ) {
 		if ( inventoryDirty ) {
@@ -206,6 +291,7 @@ struct World::State {
 	FlightIndex particleIndex;
 	District district;
 	rain_path::Atlas canopy;
+	fittings::MovingIron iron;
 	Samples buffers[2];
 	PoseContacts gather;
 	unsigned latest = 0;
@@ -448,6 +534,12 @@ bool World::rainBlocked( V3 fromWorldCm, V3 toWorldCm ) const {
 uint64_t World::rainRevision() const {
 	return state->canopy.revision();
 }
+uint64_t World::rainStaticKey() const {
+	return state->canopy.staticKey();
+}
+size_t World::rainFixedWords() const {
+	return state->canopy.fixedWords();
+}
 std::span<const V4> World::rainPage() const {
 	return state->canopy.page();
 }
@@ -459,6 +551,9 @@ uint64_t World::filmRevision() const {
 }
 size_t World::packFilm( std::span<V4> dst, V3 renderOriginCm ) const {
 	return state->film.pack( dst, state->origin - renderOriginCm );
+}
+drainage::GatePose World::stormGate( uint32_t id ) const {
+	return state->mains.pose( id );
 }
 street_film::Balance World::filmBalance() const {
 	return state->film.balance();
@@ -472,6 +567,13 @@ size_t World::liquidSurfaces( std::span<liquids::LiquidSurface> dst, V3 renderOr
 float World::waterBoundCm() const noexcept {
 	return state->fluid.gridBoundCm();
 }
+uint64_t World::benchRevision() const {
+	return state->walkWater.revision();
+}
+size_t World::packBench( std::span<V4> out, V3 origin ) const {
+	static_assert( FluidWorld::maxBoxes == bench_skin::maxParcels() );
+	return bench_skin::pack( state->walkWater, out, origin );
+}
 uint64_t World::waterRevision() const {
 	return state->fluid.revision();
 }
@@ -479,7 +581,12 @@ const Particles& World::particles() const {
 	return state->particles;
 }
 FluidSample World::fluid( V3 localCm ) const {
-	return state->fluid.sample( localCm );
+	auto result = state->fluid.sample( localCm );
+	if ( !result.valid )
+		return state->walkWater.witness( localCm, state->gravity, double( state->counts.step ) / SimulationHz )
+			.water;
+	state->receipts.describe( result, state->fluid.station( localCm ) );
+	return result;
 }
 size_t World::packWater( std::span<V4> output, V3 renderOriginCm, WaterHistory* history, bool cut ) const {
 	return state->fluid.pack( output, state->origin - renderOriginCm, history, cut );
@@ -558,11 +665,20 @@ void World::stream( const City& city, V3 centre, Registry& entities ) {
 	if ( changed ) {
 		if ( s.resident && !bodies().empty() )
 			s.archive( entities, next );
+		// The ending hydraulic interval must still see its old local
+		// outlets, pressures and chamber credit, including a partial frame.
+		if ( s.resident )
+			s.film.flush( s.mains );
 		s.rebase( next );
 		s.district.load( city, s.origin, s.fluid );
-		s.canopy.publish( s.district.shelter, s.district.staticBounds() );
+
 		s.fluid.setShelter( s.district.shelter );
+		s.receipts.connect( s.fluid, s.mains.seconds() );
+		s.walkWater.connect( city, s.origin, s.fluid );
 		s.film.setDomain( city, s.district.shelter, s.origin, city.climate( centre, false ).wetness );
+		s.mains.connect( city, s.origin, s.fluid, s.film.intakes() );
+		s.iron.publish( city, s.origin, [&]( uint32_t port ) { return s.mains.pose( port ); } );
+		s.canopy.publish( s.district.shelter, s.district.staticBounds(), s.iron.committed() );
 		s.resident = true;
 	}
 	s.focus = centre - s.origin;
@@ -665,10 +781,38 @@ void World::advance( const Interface& input, Registry& entities ) {
 	// A translating rigid uses its actual displacement through this tick.
 	s.wakeWater();
 	const auto& exterior = input.exterior ? *input.exterior : input.air;
+	const auto air = gas::ambient( exterior.airC, exterior.relativeHumidity );
+	const auto climate =
+		input.sources ? input.sources->climate( s.focus + s.origin, false ) : weather::Climate{};
+	const double cloud = std::clamp(
+		std::max( { climate.fog, climate.storm, climate.precipitation(), exterior.rain } ), 0.f, 1.f );
+	const water::Constituents::Boundary transfer{ air, basin::sky( air, climate.sineAltitude, cloud ),
+												  exterior.windMps, climate.lightDirection, s.gravity };
+	s.receipts.interval( double( s.counts.step + 1 ) / SimulationHz,
+						 exterior.rain > 0.f
+							 ? rainfall::temperature( exterior.airC, exterior.relativeHumidity ).kelvin
+							 : air.kelvin );
 	s.fluid.setRain( FOrraPrecipitation::LiquidKgM2S( exterior.rain ) );
 	s.film.setWeather( exterior, s.gravity );
 	if ( s.film.needsStep() )
-		s.film.step( IntegrationJobs{} );
+		s.film.step( IntegrationJobs{}, s.mains );
+	s.mains.advance(
+		double( s.counts.step + 1 ) / SimulationHz, std::max( 0.f, -s.gravity.z ), s.fluid,
+		[&]( uint32_t inlet ) { s.film.wakeDrain( inlet ); },
+		[&]( const drainage::Mains::Release& r ) { s.receipts.accept( s.fluid, r ); } );
+	// Rigid bodies and paid particles see the whole sweep. Rain
+	// and the submitted mesh share the committed end of that sweep.
+	if ( s.district.shapes.size() - s.district.total < s.iron.committed().size() )
+		throw std::length_error( "Moving weather fittings exceed district capacity" );
+	const bool changedIron =
+		s.iron.advance( [&]( uint32_t port ) { return s.mains.pose( port ); },
+						[&]( const Collider& c ) {
+							s.district.shapes[s.district.total++] = c;
+							if ( simd_any( c.angularRadS != V3{} ) && s.rigid.hasSleepingBodies() )
+								s.rigid.wakeInfluenced( rigid::path( c ).bounds(), CollisionFilter::of( c ) );
+						} );
+	if ( changedIron )
+		s.canopy.swing( s.iron.committed() );
 	s.members.wakeExchange( s.rigid, s.counts.step, exterior.rain, exterior.relativeHumidity );
 	const auto wetProbe = [&]( V3 p ) -> std::optional<float> {
 		const auto q = s.film.sample( p );
@@ -687,7 +831,16 @@ void World::advance( const Interface& input, Registry& entities ) {
 					s.district.shelter.blocked(
 						b.positionCm +
 						V3{ 0, 0, rigid::frame( b.positionCm, b.shape, b.rotation ).extent().z } );
-				return s.members.exchange( entities, b, s.fluid, s.gravity, s.counts.step, exterior, covered );
+				return s.fluid.withExchanges(
+					[&]( const FluidWorld::Exchange& e ) {
+						if ( e.source != FluidWorld::Supply::Pore || e.signedM3 > 0. )
+							throw std::logic_error( "Unexpected pore debit" );
+						s.receipts.markOff( e );
+					},
+					[&] {
+						return s.members.exchange( entities, b, s.fluid, s.gravity, s.counts.step, exterior,
+												   covered );
+					} );
 			},
 			IntegrationJobs{},
 			[&]( const rigid::CollisionSite& site ) {
@@ -750,7 +903,9 @@ void World::advance( const Interface& input, Registry& entities ) {
 								burst.incidentMps, burst.yieldBasisJ * dust, 1.5f, burst.fraction },
 							  dustWork );
 	}
-	s.fluid.drainSplashes( s.gravity, [&]( const water::Splash& e ) { return s.particles.admit( e ); } );
+	const State::SprayPath spray{ s, entities };
+	water::AdmissionBudget sprayBudget;
+	spray.drain( [&]( const water::Splash& e ) { return s.particles.admit( e ); }, sprayBudget );
 	const bool carriesWater = !s.runoff.active().empty();
 	const bool scatter = s.scatter.active();
 	if ( !s.particles.active().empty() || !s.cargo.active().empty() || carriesWater || scatter ) {
@@ -770,7 +925,7 @@ void World::advance( const Interface& input, Registry& entities ) {
 			const roof::Ambient air{ s.gravity, weatherOutside.windMps,
 									 airDensityKgM3( weatherOutside.airC, weatherOutside.relativeHumidity ),
 									 gust };
-			s.runoff.step( IntegrationJobs{}, air, s.particleIndex, s.canopy, s.fluid,
+			s.runoff.step( IntegrationJobs{}, air, s.particleIndex, s.district.shelter, s.fluid,
 						   State::ReceiverPath{ s, entities } );
 		}
 		if ( !s.cargo.active().empty() )
@@ -778,9 +933,10 @@ void World::advance( const Interface& input, Registry& entities ) {
 						  [&]( uint64_t id, V3 place, const surface::Parcel& contents, V3 normal ) {
 							  return coat.deposit( id, place, contents, normal );
 						  } );
-		if ( !s.particles.active().empty() )
+		if ( !s.particles.active().empty() ) {
 			s.particles.step( s.particleIndex, s.fluid, input.air, s.gravity, &s.district.shelter,
-							  input.exterior, coat, &gust );
+							  input.exterior, coat, &gust, spray, spray );
+		}
 	}
 	// Linked members remain solid for the producing tick. Release
 	// changes membership atomically for the next collision interval.
@@ -799,11 +955,29 @@ void World::advance( const Interface& input, Registry& entities ) {
 	}
 	s.counts.rejected += damage.denied;
 	s.fluid.setWind( exterior.windMps, airDensityKgM3( exterior.airC, exterior.relativeHumidity ) );
+	if ( s.walkWater.needsStep( s.fluid ) )
+		s.walkWater.step( s.fluid, s.receipts, s.gravity );
 	if ( s.fluid.needsStep( s.gravity ) ) {
-		s.fluid.step( s.gravity, IntegrationJobs{} );
+		s.fluid.withExchanges(
+			[&]( const FluidWorld::Exchange& e ) { s.receipts.rain( e ); },
+			[&] {
+				s.fluid.step(
+					s.gravity, IntegrationJobs{},
+					[&]( const FluidWorld::FaceTransfer& e ) { s.receipts.carry( e ); }, nullptr,
+					[&]( const FluidWorld::CurrentTransfer& e ) {
+						// The game has no prescribed external source here. All
+						// arrivals must already have a typed inventory.
+						s.receipts.current( e, []( const auto& ) { return liquids::Portion{}; } );
+					} );
+			} );
+		s.receipts.finish();
 		++s.counts.waterSteps;
 		s.wakeWater();
 	}
+	// The schedule amortises integration over the stations of
+	// each measured chart. dt is the actual time since its last update.
+	s.receipts.thermal( s.fluid, transfer.read( s.district.shelter ), int( s.counts.step % SimulationHz ),
+						SimulationHz );
 	bool vacancy =
 		( integrate || !damage.released.empty() ) && !bodies().empty() && s.archive( entities, s.origin );
 	for ( size_t i = 0; i < bodies().size(); ) {
@@ -865,6 +1039,8 @@ uint64_t World::digest() const {
 	add( s.coating.ledger.digest() );
 	add( s.coating.overflow );
 	add( s.film.digest() );
+	if ( const auto h = s.walkWater.digest() )
+		add( h );
 	if ( const auto drainage = s.catchments.digest() )
 		add( drainage );
 	if ( const auto shed = s.runoff.digest() )

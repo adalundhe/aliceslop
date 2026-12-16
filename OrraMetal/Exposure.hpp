@@ -39,6 +39,9 @@ struct Climate {
 	float storm = 0, lightning = 0;
 	V3 strikeCm{};
 	uint32_t strikeId = 0;
+	// The key light stays above the horizon for the moon. Surface
+	// heating instead needs the signed solar elevation.
+	float sineAltitude = -1.f;
 	float precipitation() const { return rain + sleet + snow; }
 	// Relative uptake by cloth and skin before melt. Do not turn every
 	// flake into a droplet or count the solid phases twice.
@@ -48,6 +51,7 @@ struct Sky {
 	static constexpr float cloudBaseCm = 85000.f;
 	Cell cell{};
 	float heatC = 0;
+	float sineAltitude = -1.f;
 	static constexpr int loopSeconds = 360;
 	static constexpr int daySeconds = 12 * loopSeconds;
 	float precipitation = 0, cold = 0; // reference mast at the origin
@@ -77,6 +81,7 @@ struct Sky {
 		const float arc = seconds * ramp( 60.f, 265.f, seconds );
 		const float turn = arc * ( 6.28318530718f / daySeconds );
 		const float altitude = -cosf( turn - .261799388f );
+		sky.sineAltitude = altitude;
 		sky.daylight = ramp( -.19f, .24f, altitude );
 		const float x = .43f * cosf( turn ) - .28f * sinf( turn );
 		const float y = .28f * cosf( turn ) + .43f * sinf( turn );
@@ -99,6 +104,7 @@ struct Sky {
 		Climate c;
 		c.daylight = daylight;
 		c.lightDirection = lightDirection;
+		c.sineAltitude = sineAltitude;
 		if ( trial ) {
 			c.airC -= 10.4f * cold;
 			c.windMps = airMps;
