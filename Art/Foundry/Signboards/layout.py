@@ -37,7 +37,7 @@ def lettering():
     register(ink,sw.write('TEA',family='roman',height=29.1,x=-37.92,y=-14.75,width=74.64,
                         tracking=.086,slant=.013,arch=.68,weight=1.01,outline=.273,
                         shadow=(.993,-1.057),hand=.79,seed=2007))
-    prior=sw.write('AGENT',family='egyptian',height=12.9,x=-42.,y=-6.,width=84.,tracking=.107,
+    prior=sw.write('COCOA',family='egyptian',height=13.57,x=-39.25,y=-8.56,width=78.38,tracking=.107,
                     hand=.66,weight=.89,seed=231)[0]
     ink['Earlier']=prior
     border=ink['Pinstriping']
@@ -67,8 +67,8 @@ def encode(plate,s,marks,extent,out):
         a=list(pp)
         line(len(a),*(v for xy in a for v in xy))
     w,h=plate['size']
-    line('SIGN3',uuid.UUID(s['uuid']).hex,*extent,w,h,s['rangeCm'])
-    line(*(s[k] for k in ('seed','weather','handling','smoke','tool','maintenance','wetting','faceUp','support','ink')),int(s['relettered']))
+    line('SIGN4',uuid.UUID(s['uuid']).hex,*extent,w,h,s['rangeCm'])
+    line(*(s[k] for k in ('seed','weather','handling','smoke','tool','maintenance','wetting','faceUp','support','ink')),{'':0,'cast iron':1,'sheet brass':2,'rolled copper':3,'zinc':4}[s.get('letterMetal','')],int(s['relettered']))
     line(*s['colours'])
     import bearing
     bearing.encode(plate,line,pts)
@@ -78,5 +78,3 @@ def encode(plate,s,marks,extent,out):
             line(int(hole))
             pts(curve)
     line('sealed')
-
-

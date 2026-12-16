@@ -1,0 +1,25 @@
+{
+ "address": {
+  "premises": 1616,
+  "face": 3245,
+  "maker": 1873,
+  "district": "bell",
+  "site": "shop",
+  "layout": "fascia",
+  "street": "Fleet Lane",
+  "number": 47,
+  "trade": "clock",
+  "board": "Italianate",
+  "medium": "cut"
+ },
+ "condition": {
+  "openSky": 0.53,
+  "windward": 0.78,
+  "drip": 0.8,
+  "handling": 0.1,
+  "chimney": 0.69,
+  "age": 0.62,
+  "repaired": 0.33,
+  "previous": ""
+ }
+}

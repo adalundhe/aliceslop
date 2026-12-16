@@ -173,6 +173,11 @@ def _bounds(face):
 @lru_cache(4096)
 def _shape(c,family,weight,expand,hand,salt,cut):
     f=Face()
+    if family=='roman' and not cut:
+        import brackets
+        if c in brackets.CAPS:
+            brackets.draw(f,c,weight,expand,hand,salt,_jitter)
+            return f,_bounds(f)
     for j,path in enumerate(SKELETON[c]):
         _stroke(f,path,family,weight,expand,hand,str(salt)+'/'+str(j),cut,c)
     return f,_bounds(f)
@@ -303,4 +308,3 @@ def write_path(text,path,*,height=60.,**style):
                     back.append(plane(a+(x-a)*j/count,b+(y-b)*j/count))
             line[:]=back
     return output
-

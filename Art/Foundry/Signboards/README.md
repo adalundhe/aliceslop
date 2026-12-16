@@ -51,3 +51,22 @@ The last check reports commissions, distinct construction and composition choice
 
 The physical assets and authoring code in this directory can be evaluated independently of the renderer. Face placement, residency, visible dynamic damage, exposure on either side of a wall, water transfer and interpretation of lettering materials in play require the corresponding native consumers.
 
+## Manufacturing a face
+
+Run from the repository root on the Maya 2027 Mac. Give each order a new output directory. Omitting the order produces the painted tea sign. This writes a standalone Maya workspace with both the source drawings and the cold export. Reopening runs with separate preferences after the original working directory has moved.
+
+```sh
+python3 Tools/serial-unreal.py bash Art/Foundry/Signboards/signs.sh /private/tmp/turnell-assembly 4096 1024 Art/Foundry/Signboards/Orders/Turnell.json
+python3 -B Art/Foundry/Signboards/path_checks.py /private/tmp/turnell-assembly/assembly
+python3 -B Art/Foundry/Signboards/Writing/hand_proof.py
+```
+
+The order describes the premises, face, maker, business, construction and earlier occupier. The wooden blanks have separate grain frames. Their joins break both the image and the material relief. Exposed rims, pulled strokes and substrate losses change together. The raised sign has a set of metal meshes and fasteners in addition to the backing. A letter is linked to its own face coat. Iron oxidation, copper-alloy patina and rubbing are distinct from the grain of the board. The streaks below fittings start at the metal. They can cross a join or depart the face. Their accounting is an artist's pigment index. It is provisional and has no physical meaning as a released mass.
+
+[Canadian Conservation Institute, outdoor objects](https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/outdoor-objects.html) illustrates staining from metal components. [USDA Wood Handbook on finishing](https://research.fs.usda.gov/treesearch/62269) covers surface change, finish failure and iron staining. These are mechanism references. They give neither the age of a particular board nor calibrated corrosion rates for the depicted shop.
+
+### Checks on the first assemblies
+
+A moved 4096 × 1024 Turnell assembly reopened with 117 parts including 33 raised letters, 66 letter fixings and two blanks. Its native fit reports 19,558 triangles. The vector removal control and [lettering evidence](Writing/Hand.md) distinguish a physically open seam from a broken outline. The loader checks filenames, physical assignments and the chart evidence on reopening. PNT2 contains the two surface maps and FOL2 carries the separate metal response. SGN2 stores the installed triangles by component in centimetres.
+
+The initial native Metal material study used three isolated views of Tea, Turnell and Clock with controlled light. The shadow side of the raised letters moves between views and the oxidised iron differs from the brass. The painted tea board still has conspicuously uniform scoring in a close view. The gross solid measures include intersecting joins. Removal of hidden overlap, outdoor lighting, gameplay attachment, contact transfer and damage are separate outstanding checks. No isolated image establishes any of those.

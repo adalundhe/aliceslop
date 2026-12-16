@@ -1,0 +1,25 @@
+{
+ "address": {
+  "premises": 3334,
+  "face": 6681,
+  "maker": 3591,
+  "district": "bell",
+  "site": "shop",
+  "layout": "hanging",
+  "street": "Fleet Lane",
+  "number": 47,
+  "trade": "tea",
+  "board": "TeaBoard",
+  "medium": "painted"
+ },
+ "condition": {
+  "openSky": 0.53,
+  "windward": 0.78,
+  "drip": 0.8,
+  "handling": 0.1,
+  "chimney": 0.69,
+  "age": 0.8,
+  "repaired": 0.2,
+  "previous": ""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "address": {
+  "premises": 9021,
+  "face": 18055,
+  "maker": 9278,
+  "district": "bell",
+  "site": "shop",
+  "layout": "panel",
+  "street": "Fleet Lane",
+  "number": 47,
+  "trade": "mourning",
+  "board": "Cartouche",
+  "medium": "gilt"
+ },
+ "condition": {
+  "openSky": 0.53,
+  "windward": 0.78,
+  "drip": 0.8,
+  "handling": 0.1,
+  "chimney": 0.69,
+  "age": 0.8,
+  "repaired": 0.2,
+  "previous": ""
+ }
+}
