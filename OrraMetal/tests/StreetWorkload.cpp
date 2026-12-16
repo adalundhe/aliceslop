@@ -104,12 +104,16 @@ uint64_t fold( uint64_t prior, uint64_t v ) {
 }
 struct Spec {
 	int site = 9, order = 8, rainTicks = 240, steps = 360, climate = 104;
-	bool serial{}, cold{};
+	bool serial{}, cold{}, forecast{};
 	explicit Spec( int n, char** v ) {
 		for ( int i = 1; i < n; i++ ) {
 			std::string_view key = v[i];
 			if ( key == "--serial" ) {
 				serial = true;
+				continue;
+			}
+			if ( key == "--forecast" ) {
+				forecast = true;
 				continue;
 			}
 			if ( key == "--dry-start" ) {
@@ -135,6 +139,8 @@ struct Spec {
 					 !( order % 2 ) && rainTicks >= 0 && steps > 0 && steps <= SimulationHz * 120 &&
 					 climate >= 0,
 				 "Invalid film request" );
+		require( !forecast || ( !cold && order > 0 ),
+				 "Forecast needs a surveyed domain and its measured start" );
 	}
 };
 void run( const Spec& s ) {
@@ -151,8 +157,11 @@ void run( const Spec& s ) {
 	Timing timing{};
 	timing.serial = s.serial;
 	Batch batch{ timing };
-	const auto prior = s.cold ? 0.f : city.climate( location, false ).wetness;
-	if ( s.order )
+	const auto prior = s.cold || s.forecast ? 0.f : city.climate( location, false ).wetness;
+	const V3 g{ 0, 0, -9.80665f };
+	if ( s.forecast )
+		film.setForecastDomain( city, cover, origin, g, batch, s.order );
+	else if ( s.order )
 		film.setPavedDomain( city, cover, origin, prior, batch, s.order );
 	else
 		film.setDomain( city, cover, origin, prior, []( V2 v ) { return street::profile( v ); }, batch );
@@ -160,7 +169,14 @@ void run( const Spec& s ) {
 	auto initial = film.balance();
 	std::vector<V4> data( film.words() );
 	field::Column column;
-	const V3 g{ 0, 0, -9.80665f };
+	if ( s.forecast ) {
+		const auto& h = film.antecedent();
+		printf( "forecast=1 rain_L=%.12g bypass_L=%.12g vapor_L=%.12g excess_L=%.12g initial_L=%.12g "
+				"representative_free_L=%.12g residual_m3=%.12g\n",
+				1.e3 * h.rainM3, 1.e3 * h.bypassM3, 1.e3 * h.vaporM3, 1.e3 * h.excessM3, 1.e3 * h.initialM3,
+				1.e3 * initial.mobileM3, h.errorM3() );
+		require( std::abs( h.errorM3() ) < 1.e-8, "Unbalanced initial weather input" );
+	}
 	printf( "site=%d order=%d climate=%d rain_ticks=%d ticks=%d serial=%d initialWet=%.7g stream_ms=%.5f "
 			"cold_ms=%.5f packet_bytes=%zu exposed_m2=%.9g start_L=%.9g\n",
 			s.site, s.order, s.climate, std::min( s.rainTicks, s.steps ), s.steps, int( s.serial ), prior,
@@ -189,6 +205,7 @@ void run( const Spec& s ) {
 		// Publish once at the display cadence. A separate read of every
 		// word on each complete join is excluded from measurement.
 		if ( ( i + 1 ) % 2 == 0 || i + 1 == s.steps ) {
+			data.resize( film.words() );
 			auto a = Clock::now();
 			const auto count = film.pack( data );
 			timing.publish.add( elapsed( a, Clock::now() ) );
