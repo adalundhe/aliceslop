@@ -201,18 +201,56 @@ inline void reduce( Line& path, bool y ) {
 	path.v[count++] = path.v[total - 1];
 	path.count = count;
 }
-inline void sampleRow( Line& line, V2 low, bool y, float fixed, bool outside ) {
+// Follow the set-out of the two adjacent courses through each section.
+// The edge at 25 cm is surveyed first. The two ends of the section
+// follow the same warped bed joints that supply that face. The first and
+// last section still meet the parcel mitres at the canonical corners.
+struct Survey {
+	float level[7], slope[7];
+	bool valid = false;
+	Survey( V2 low, bool turn ) {
+		const float street = turn ? low.y : low.x;
+		const float across = turn ? low.x : low.y;
+		const float q = wrap( street + 25.f );
+		if ( std::abs( wrap( across + 25.f ) ) > 350.f || ( std::abs( q ) > 350.f && std::abs( q ) < 410.f ) )
+			return;
+		const unsigned city = unsigned( course::courseIndex( street + 2525.f, 5000.f ) );
+		const unsigned axis = course::mixKey( city ^ ( turn ? 0x9170b5du : 0xf3c8061du ) );
+		const int origin = course::courseIndex( across, 12.5f );
+		for ( int i = 0; i < 7; i++ ) {
+			const int joint = origin + i - 1;
+			level[i] = float( i - 1 ) * 12.5f + course::rule( axis, joint, q );
+			slope[i] =
+				( course::drift( axis, joint, q + 23.5f ) - course::drift( axis, joint, q - 23.5f ) ) / 47.f;
+		}
+		valid = true;
+	}
+	float gradient( float t ) const {
+		if ( !valid || t <= inset || t >= end )
+			return 0.f;
+		int j = 0;
+		while ( j < 5 && t > level[j + 1] )
+			j++;
+		const float p = ( t - level[j] ) / ( level[j + 1] - level[j] );
+		const float r = slope[j] + p * ( slope[j + 1] - slope[j] );
+		// 1/256 pitch retains a binary-exact interpolation at every
+		// sixteenth-centimetre knot. The clipped mitre cannot invert.
+		const float bound = .67f * std::min( t - inset, end - t ) / 23.5f;
+		return std::round( 256.f * std::clamp( r, -bound, bound ) ) * ( 1.f / 256.f );
+	}
+};
+inline void sampleRow( Line& line, V2 low, bool y, float fixed, bool outside, float rake ) {
 	const auto ticks = ruling( low, y, fixed, true );
 	ticks.each( outside ? 0.f : inset, outside ? pageCm : end, [&]( float t ) {
-		const V2 p = plane( y, t, fixed );
+		const V2 p = plane( y, t, fixed + ( t - 25.f ) * rake );
 		line.add( V3{ p.x, p.y, surface( low + p ) } );
 	} );
 	if ( paved( low, y, fixed ) )
 		reduce( line, y );
 }
-inline Line row( V2 low, bool y, float fixed, bool outside ) {
+inline Line row( V2 low, bool y, float fixed, bool outside, float rake = 0.f ) {
 	Line line;
-	sampleRow( line, low, y, fixed, outside );
+	sampleRow( line, low, y, fixed, outside, rake );
 	return line;
 }
 template <class Emit> inline void bridge( const Line& lo, const Line& hi, bool y, Emit& face ) {
@@ -245,10 +283,11 @@ template <class Emit> void visit( V2 lowWorldCm, Emit&& emit ) {
 	const V2 low = lowWorldCm;
 	const bool y = course::at( low + V2{ 25, 25 } ).swap;
 	const auto ticks = ruling( low, !y, 25.f, false );
+	const Survey survey( low, y );
 	Line left, right;
 	Line older = row( low, y, 0.f, true );
 	ticks.each( inset, end, [&]( float t ) {
-		Line next = row( low, y, t, false );
+		Line next = row( low, y, t, false, survey.gradient( t ) );
 		left.add( next.first() );
 		right.add( next.last() );
 		bridge( older, next, y, emit );
@@ -270,12 +309,13 @@ inline float bed( V2 worldCm ) {
 	const auto ticks = ruling( low, !turn, 25.f, false );
 	const bool side =
 		std::min( u, pageCm - u ) < std::min( v, pageCm - v ) && std::min( u, pageCm - u ) < inset;
+	const Survey survey( low, turn );
 	Line lower, upper;
 	bool axis = turn;
 	bool elevations = !side;
 	auto polyline = [&]( Line& line, bool vertical, float fixed, bool outside ) {
 		if ( paved( low, vertical, fixed ) ) {
-			sampleRow( line, low, vertical, fixed, outside );
+			sampleRow( line, low, vertical, fixed, outside, outside ? 0.f : survey.gradient( fixed ) );
 			return;
 		}
 		elevations = false;
@@ -290,14 +330,15 @@ inline float bed( V2 worldCm ) {
 		const bool right = u > 25.f;
 		Line& seam = right ? lower : upper;
 		ticks.each( inset, end, [&]( float q ) {
-			const V2 t = plane( turn, right ? end : inset, q );
+			const float s = right ? end : inset;
+			const V2 t = plane( turn, s, q + ( s - 25.f ) * survey.gradient( q ) );
 			seam.add( V3{ t.x, t.y, 0.f } );
 		} );
 		polyline( right ? upper : lower, axis, right ? pageCm : 0.f, true );
 	} else {
 		float first = 0.f, last = pageCm;
 		ticks.each( inset, end, [&]( float t ) {
-			if ( v >= t )
+			if ( double( v ) >= double( t ) + ( double( u ) - 25. ) * survey.gradient( t ) )
 				first = t;
 			else
 				last = std::min( last, t );

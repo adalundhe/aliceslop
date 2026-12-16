@@ -53,8 +53,15 @@ inline int pin( unsigned axis, int joint, int node ) {
 	const unsigned cut = axis ^ ( unsigned( node ) * 0x7789d9b9u );
 	const int a = int( ticks( cut ^ group, 177, 33 ) ) - 16;
 	const int b = int( ticks( cut ^ ( group + 1u ), 177, 33 ) ) - 16;
-	const int slip = int( ticks( cut ^ unsigned( joint ), 178, 19 ) ) - 9;
-	return 2 * ( ( 8 - step ) * a + step * b ) + 8 * slip;
+	const int slip = int( ticks( cut ^ unsigned( joint ), 178, 23 ) ) - 11;
+	// The crown can also wander across several neighbouring runs.
+	// The same transverse sweep is shared across the end of each group.
+	const unsigned strip = unsigned( joint >> 4 );
+	const int progress = joint & 15;
+	const int from = int( ticks( cut ^ strip, 207, 37 ) ) - 18;
+	const int to = int( ticks( cut ^ ( strip + 1u ), 207, 37 ) ) - 18;
+	const int bow = 2 * ( ( 16 - progress ) * from + progress * to );
+	return bow + 2 * ( ( 8 - step ) * a + step * b ) + 8 * slip;
 }
 inline float drift( unsigned axis, int joint, float alongCm ) {
 	// 64 cm stakes, 1/64 cm survey along the street. All three integer
@@ -101,6 +108,19 @@ inline float head( unsigned line, int i, unsigned pitch, bool irregular ) {
 	// Retain alternating bond. Reused ends are squarer in some runs.
 	const int weight = unit( line, 130 ) > .49f ? 6 : 4;
 	return .0625f * float( ( t * weight + 8 ) >> 4 );
+}
+// The toe and heel of a sett can have different skews. Both owners
+// query the same end. Evaluate its rake on the section crossing the
+// sample. The centre station used for supply retains the unsheared cut.
+inline float runLean( unsigned line ) {
+	return float( int( ticks( line, 53, 23u ) ) - 11 ) * .015625f;
+}
+inline float headRake( unsigned line, int joint ) {
+	return float( int( ticks( line ^ unsigned( joint ), 219, 23 ) ) - 11 ) * .015625f;
+}
+inline float endPitch( unsigned line, int joint, float across, unsigned module, bool sett ) {
+	const float shear = sett ? headRake( line, joint ) : 0.f;
+	return head( line, joint, module, sett ) + shear * across;
 }
 inline float fractureAmount( unsigned key ) {
 	return ease( .686f, .952f, unit( key, 67 ) );
@@ -230,7 +250,7 @@ inline float strength( Fissure s ) {
 	return s.amount * ( 1.f - ease( s.coreCm, s.lipCm, abs( s.offsetCm ) ) );
 }
 
-inline Stone at( V2 p ) {
+inline Stone blank( V2 p ) {
 	// IEEE subnormals next to zero round to zero on hardware with
 	// flush-to-zero. Canonicalize just that unrepresentable interval.
 	if ( abs( p.x ) < 0x1p-126f )
@@ -296,22 +316,32 @@ inline Stone at( V2 p ) {
 	const float middle = relative( along, n, width ) + advance;
 	// A head joint may lean with the run. Preserve the centre that owns
 	// the material irrespective of which side of the piece is sampled.
-	const float lean = kind == Setts ? float( int( ticks( line, 53, 23u ) ) - 11 ) * .015625f : 0.f;
+	const float lean = kind == Setts ? runLean( line ) : 0.f;
 	const float station = middle + lean * ( transverse - .5f * h );
 	int i = n + int( station >= width );
 	const float centre = station - float( i - n ) * width;
-	if ( centre < head( line, i, module, kind == Setts ) )
+	const float distance = transverse - .5f * h;
+	float l = endPitch( line, i, distance, module, kind == Setts );
+	float r = endPitch( line, i + 1, distance, module, kind == Setts );
+	if ( centre < l ) {
 		--i;
-	else if ( centre >= width + head( line, i + 1, module, kind == Setts ) )
+		r = l;
+		l = endPitch( line, i, distance, module, kind == Setts );
+	} else if ( centre >= width + r ) {
 		++i;
-	const float l = float( i - n ) * width + head( line, i, module, kind == Setts );
-	const float r = float( i - n + 1 ) * width + head( line, i + 1, module, kind == Setts );
+		l = r;
+		r = endPitch( line, i + 1, distance, module, kind == Setts );
+	}
+	l += float( i - n ) * width;
+	r += float( i - n + 1 ) * width;
 	const auto address = fabrication::laid( i, band, kind + 4u * unsigned( swap ) + 8u * unsigned( crossing ) );
 	const auto stream = fabrication::batch( address );
 	const unsigned key = stream.first;
 	const float dx = station - .5f * ( l + r ), dy = sign * ( transverse - .5f * h );
 	const float sx = dx / ( r - l ), sy = dy / h;
-	const float xFromMiddle = middle - .5f * ( l + r );
+	const float xFromMiddle =
+		middle - float( i - n ) * width -
+		.5f * ( head( line, i, module, kind == Setts ) + width + head( line, i + 1, module, kind == Setts ) );
 	V2 centreOffset{ xFromMiddle, dy };
 	if ( kind == Setts ) {
 		// Head slope changes neither address nor survey position.

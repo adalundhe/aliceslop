@@ -29,12 +29,64 @@ void need( bool ok, const char* msg ) {
 	if ( !ok )
 		throw std::runtime_error( msg );
 }
+// Compare the physical cut with the untrimmed blank at the same point.
+// Damage stays at the original address. Opening a shoulder may expose
+// bedding. Moving a face over an existing gap must never hide it.
+struct ShapeSurvey {
+	unsigned protectedCuts{}, opened{}, clipped{}, sunk{}, raised{}, repaired{};
+	Mean carried;
+	void probe( V2 p, c::Stone cut, const f::Lot& layer ) {
+		const auto raw = c::blank( p );
+		need( cut.address.first == raw.address.first && cut.address.second == raw.address.second &&
+				  cut.id == raw.id && cut.grain == raw.grain && cut.kind == raw.kind && cut.swap == raw.swap,
+			  "Changed course address while dressing" );
+		const auto first = raw.boundary.distanceCm, last = cut.boundary.distanceCm;
+		const float delta = cut.liftCm - raw.liftCm;
+		const auto intact = [&]() {
+			need( first == last && delta == 0.f && cut.joint == raw.joint, "Cut escaped quarry stock" );
+			++protectedCuts;
+		};
+		if ( cut.kind != c::Setts || cut.edge >= 383.f || f::missing( raw ) )
+			return intact();
+		const auto order = f::contract( f::placement( p, raw ), raw );
+		const auto m = order.stock;
+		if ( m == f::Asphalt || m == f::Macadam || m == f::WoodBlock || m == f::TarBlock ||
+			 m == f::Engineering )
+			return intact();
+		need( last <= first + .00001f && ( !f::bedding( raw ) || f::bedding( cut ) ),
+			  "Dressing closed a joint" );
+		if ( order.repair )
+			++repaired;
+		if ( first - last > .4f )
+			++clipped;
+		if ( !f::bedding( raw ) && f::bedding( cut ) ) {
+			need( layer.stock == f::Pointing || layer.stock == f::Sand,
+				  "Revealed shoulder not assigned to bedding" );
+			carried.observe( layer.dustMm );
+			++opened;
+		}
+		if ( !f::bedding( cut ) ) {
+			sunk += delta < -.25f;
+			raised += delta > .25f;
+		}
+	}
+	void report() const {
+		need( raised > 0 && sunk > 0 && clipped > 0 && opened > 0 && protectedCuts > 0 && repaired > 0,
+			  "Insufficient shape witnesses" );
+		need( carried.average() > 0.f, "Exposed contacts have no ground material" );
+		std::printf( "Stone cuts above 4 mm %u, protected %u, raised %u, sunk %u, renewed %u, openings %u with "
+					 "%.5g mm of cover\n",
+					 clipped, protectedCuts, raised, sunk, repaired, opened, carried.average() );
+	}
+};
+
 struct LayerKey {
 	uint32_t fines;
 	uint32_t stock;
 };
 } // namespace
 int main() {
+	ShapeSurvey shapes;
 	// The same placement must resolve identically from a future
 	// visit. Paired sampling includes changed liquid contact groups,
 	// recently opened bedding and both signs of a page seam.
@@ -55,6 +107,7 @@ int main() {
 					const V2 p = origin + V2{ float( i ) * 13.25f + .375f, float( j ) * 8.9375f - .1875f };
 					const auto s = c::at( p );
 					const auto q = f::lot( p, s );
+					shapes.probe( p, s, q );
 					const auto sec = f::paving( p );
 					const auto base = f::paving( p );
 					const bool blank = q.stock == f::Sand || q.stock == f::Pointing;
@@ -169,6 +222,7 @@ int main() {
 				 "Load-weighted contact %.6g shoulder %.6g\n",
 				 cut.average(), rim.average(), joint.average(), through.average(), polished.average(),
 				 bankWear.average(), withdrawn / reference, settled / reference );
+	shapes.report();
 	need( !mismatch && seen.size() > 10000, "Each physical layer retains one material" );
 	need( exposures && broken && renewed && boundCount && changedWithin && count( fines ) >= 6 &&
 			  count( suppliers ) >= 8,

@@ -349,6 +349,94 @@ inline bool continuous( Site site ) {
 	const auto stock = road( site.trade, site.block, .5f, site.repaired );
 	return stock == Asphalt || stock == Macadam;
 }
+struct Order {
+	unsigned stock, spoils;
+	bool repair;
+};
+inline Order contract( Site site, street::course::Stone s ) {
+	const int trade = site.trade;
+	const unsigned block = site.block;
+	const bool repaired = site.repaired;
+	// The assignment is coherent over both the supplier's parcel and
+	// the smaller footprint of a relaid service cutting. Replacement
+	// and weather do not share a seed. Keep the survey of flags, drains
+	// and kerbs separate from the carriageway.
+	const unsigned local = supply( s.address, 3, 4, 0xb989891eu );
+	const unsigned spoils = supply( s.address, 3, 3, 0x70681f43u );
+	const unsigned quarry = supply( s.address, 2, 2, 0x3409bbd7u );
+	const unsigned spare = permute( s.grain ^ 0xa7826c41u ) >> 16;
+	const auto campaign = road( trade, block, .5f, false );
+	const bool repair = campaign == Asphalt || campaign == Macadam
+							? repaired
+							: ( ( supply( s.address, 2, 5, 0xf5463eb5u ) * 7u + spare ) >> 3 ) > 49300u;
+	const unsigned face = spare < 4100u ? ( permute( s.id ^ 0x5617u ) >> 16 )
+										: ( ( local * 10u + quarry * 4u + spare * 2u ) >> 4u );
+	const float cut = clip( .50f + 1.27f * ( float( face ) * ( 1.f / 65536.f ) - .5f ) );
+	unsigned stock = road( trade, block, cut, repair );
+	return { stock, spoils, repair };
+}
+
+// A sett is dressed by its maker and then worn across an exposed face.
+// Keep the plan cut, fracture, registration and height of the joint.
+// This is the initial shape. It spends no later contact or erosion work.
+inline street::course::Stone rounded( street::course::Stone s, Site site, float traffic ) {
+	using street::course::ease;
+	using street::course::unit;
+	const auto edge = street::course::margin( s );
+	if ( !( edge.distanceCm > 0.f ) || bedding( s ) )
+		return s;
+	const auto order = contract( site, s );
+	const unsigned m = order.stock;
+	if ( m == Asphalt || m == Macadam || m == WoodBlock || m == TarBlock )
+		return s;
+	// A new engineering brick keeps most of its sharp arris. Cleaved
+	// flint is more likely to have a rolled shoulder or a high spot.
+	const float nature = m == Engineering ? .16f
+						 : m == Flint	  ? 1.f
+						 : m == Pennant	  ? .54f
+						 : m == Cornish	  ? .63f
+										  : .80f;
+	const float dressing = grain( s.grain, 234 );
+	const float run = grain( site.repair, 231 );
+	const float age = order.repair ? .16f + .52f * run : .68f + .32f * run;
+	const float edgeWear = clip( nature * age * ( .28f + .86f * dressing + .41f * traffic ) );
+	const float clean = ( 1.f - edge.chip ) * ( 1.f - 1.8f * min( .53f, s.fracture ) );
+	const V2 t = s.offsetCm / s.spanCm;
+	const float f = grain( s.id, 238 ) > .5f ? 1.f : -1.f;
+	const float g = grain( s.id, 239 ) > .5f ? 1.f : -1.f;
+	const float front = f * t.x + g * t.y;
+	const float drift = 1.f + .37f * front;
+	const float limit = .396f * min( s.spanCm.x, s.spanCm.y );
+	const float radius = min( limit, ( .85f + .61f * edge.radiusCm + 2.12f * edgeWear ) * drift );
+	const float d = clip( edge.distanceCm / radius );
+	// The curved land runs up from the actual irregular cut, tangent
+	// to the crown at the high end. A fresh scar interrupts the roll.
+	const float edgeHeight = 1.f - d;
+	const float heel = edgeHeight * edgeHeight;
+	const float worn = .14f + .86f * edgeWear;
+	const float roundness = clean * worn * ease( .01f, .65f, edge.distanceCm );
+	const float joint = s.joint + ( heel - s.joint ) * roundness;
+	const float rise = ( unit( s.id, 45 ) - .5f ) * .84f + .94f * ease( .86f, .999f, unit( s.id, 14 ) );
+	const float press = ( 1.f - 4.f * t.x * t.x ) * ( 1.f - 4.f * t.y * t.y );
+	const float peak = rise + s.tiltX * t.x + s.tiltY * t.y + .18f * press;
+	const float loss = .55f * unit( s.id, 4 ) + .17f * unit( s.id, 13 ) - .35f;
+	const float prior = ( .845f + loss * ( 1.f - s.joint ) ) * max( s.joint, s.fracture * .93f );
+	const float next = ( .845f + loss * ( 1.f - joint ) ) * max( joint, s.fracture * .93f );
+	// A worn top is rarely centred. Vary the axis, amount of retained
+	// crown and local punch mark. A sheltered fresh corner stays square.
+	const float centred = press * ( 1.f + .54f * front );
+	const float stone = grain( s.grain, 244 );
+	const float core = ( .10f + .67f * stone ) * centred - .25f - .09f * traffic;
+	const float x = ( t.x - .44f * ( grain( s.grain, 240 ) - .5f ) ) * ( 3.1f + 2.9f * stone );
+	const float y = ( t.y - .48f * ( grain( s.grain, 241 ) - .5f ) ) * ( 4.3f + 2.f * run );
+	const float mark = street::course::island( x + .29f * y, y - .25f * x );
+	const float cup = mark * ease( .66f, .97f, grain( s.grain, 243 ) ) * ( .32f + .47f * traffic );
+	const float mask = clean * ( 1.f - joint ) * ease( .01f, .67f, edge.distanceCm );
+	s.liftCm += ( s.joint - joint ) * peak + ( prior - next ) + mask * ( worn * core - nature * cup );
+	s.joint = joint;
+	return s;
+}
+
 inline Lot lot( V2 worldCm, street::course::Stone s ) {
 	using street::course::ease;
 	const auto site = placement( worldCm, s );
@@ -363,22 +451,10 @@ inline Lot lot( V2 worldCm, street::course::Stone s ) {
 	const float years = ( repaired ? .25f + 4.f * grain( lot2, 19 ) : 7.f + 63.f * age );
 	const float ware = grain( s.grain, 7 );
 	if ( s.kind == street::course::Setts ) {
-		// The assignment is coherent over both the supplier's parcel and
-		// the smaller footprint of a relaid service cutting. Replacement
-		// and weather do not share a seed. Keep the survey of flags, drains
-		// and kerbs separate from the carriageway.
-		const unsigned local = supply( s.address, 3, 4, 0xb989891eu );
-		const unsigned spoils = supply( s.address, 3, 3, 0x70681f43u );
-		const unsigned quarry = supply( s.address, 2, 2, 0x3409bbd7u );
-		const unsigned spare = permute( s.grain ^ 0xa7826c41u ) >> 16;
-		const auto campaign = road( trade, block, .5f, false );
-		const bool repair = campaign == Asphalt || campaign == Macadam
-								? repaired
-								: ( ( supply( s.address, 2, 5, 0xf5463eb5u ) * 7u + spare ) >> 3 ) > 49300u;
-		const unsigned face = spare < 4100u ? ( permute( s.id ^ 0x5617u ) >> 16 )
-											: ( ( local * 10u + quarry * 4u + spare * 2u ) >> 4u );
-		const float cut = clip( .50f + 1.27f * ( float( face ) * ( 1.f / 65536.f ) - .5f ) );
-		unsigned stock = road( trade, block, cut, repair );
+		const auto order = contract( site, s );
+		const auto spoils = order.spoils;
+		const bool repair = order.repair;
+		unsigned stock = order.stock;
 		const bool bound = stock == Asphalt || stock == Macadam;
 		const bool absent = !bound && missing( s );
 		const auto fracture = street::course::wear( s );
@@ -442,6 +518,97 @@ inline Lot lot( V2 worldCm, street::course::Stone s ) {
 }
 } // namespace orra::fabrication
 
+// The initial quarry shape is cut within the space left by the two
+// neighbouring shoulders. Keep the row witness and lot even when only
+// the bedding is visible. A unit can lose much of one end. An edge may
+// also bow into one corner, independent of the cleave across the top.
+namespace orra::street::course {
+inline float backset( float across, float breadth, unsigned word, float rounded, float riven ) {
+	const float lean = ( fraction8( word, 0 ) - .5f ) * .68f;
+	const float u = across - lean;
+	const float skew = ( fraction8( word, 8 ) - .5f ) * .75f;
+	const float bowed = u * u * ( .72f + skew * across );
+	const float plane = max( 0.f, abs( u + skew ) - .44f );
+	const float cut = ease( .48f, .96f, fraction8( word, 16 ) + .12f * riven );
+	const float bit = max( 0.f, .61f - 1.52f * abs( across + 1.3f * skew ) );
+	const float face = ( .06f + .56f * cut ) * rounded;
+	return min( .22f * breadth,
+				min( breadth, 15.f ) * ( face * .064f + rounded * ( .091f * bowed + .080f * plane ) +
+										 riven * cut * ( .15f * bit + .055f * ( 1.f + across * lean ) ) ) );
+}
+
+inline Stone at( V2 cm ) {
+	auto s = blank( cm );
+	if ( s.kind != Setts || s.edge >= 383.f || fabrication::missing( s ) )
+		return s;
+	const auto site = fabrication::placement( cm, s );
+	const auto order = fabrication::contract( site, s );
+	const auto stock = order.stock;
+	using namespace orra::fabrication;
+	if ( stock == Macadam || stock == Asphalt || stock == WoodBlock || stock == TarBlock ||
+		 stock == Engineering )
+		return s;
+
+	// Coarse, partly dressed batches and relaid cuts. A worn round
+	// stone is distinct from a straight sett with a battered corner.
+	const float lot = float( order.spoils ) * ( 1.f / 65535.f );
+	const float rough = ease( .25f, .88f, lot + .11f * ( unit( s.grain, 316 ) - .5f ) );
+	const float stone = stock == Flint ? 1.f : stock == Pennant ? .55f : stock == Cornish ? .68f : .83f;
+	const float taper = 1.f - ease( 336.f, 383.f, s.edge );
+	const float condition = ( order.repair ? .32f : 1.f ) * taper * stone;
+	const float roundRun = ease( .10f, .87f, .52f * rough + .57f * unit( s.grain, 318 ) );
+	const float oval = condition * ( .11f + .94f * roundRun );
+	const float split = condition * ease( .54f, .96f, unit( s.grain, 317 ) + .21f * rough );
+	const V2 t = s.offsetCm / s.spanCm;
+	const V2 scale = 2.f * t;
+	const V2 neg{ backset( scale.y, s.spanCm.x, mixKey( s.id ^ 0x2587a8f9u ), oval, split ),
+				  backset( scale.x, s.spanCm.y, mixKey( s.id ^ 0x7fd150b3u ), oval, split ) };
+	const V2 pos{ backset( scale.y, s.spanCm.x, mixKey( s.id ^ 0x91dc144bu ), oval, split ),
+				  backset( scale.x, s.spanCm.y, mixKey( s.id ^ 0xc4031a29u ), oval, split ) };
+	auto m = s.boundary;
+	const V2 span = .5f * s.spanCm;
+	const V2 lo = span + s.offsetCm, hi = span - s.offsetCm;
+	m.negativeCm += neg;
+	m.positiveCm += pos;
+	const V2 a = lo - m.negativeCm, b = hi - m.positiveCm;
+	const float x = min( a.x, b.x ), y = min( a.y, b.y );
+	const float corner = unit( s.id, 322 ) > .5f ? t.x + t.y : t.x - t.y;
+	const float limit = .433f * min( s.spanCm.x, s.spanCm.y );
+	const float radius =
+		min( limit, m.radiusCm + min( 2.67f, .25f * s.spanCm.y ) * oval * ( 1.f + .69f * corner ) );
+	const float ax = max( 0.f, radius - x ), ay = max( 0.f, radius - y );
+	const float border = max( min( x, y ), radius ) - sqrt( ax * ax + ay * ay );
+	const float inset = min( min( lo.x, hi.x ), min( lo.y, hi.y ) );
+	const float d = min( m.distanceCm, border );
+	m.distanceCm = d;
+	m.halfGapCm = max( 0.f, inset - d );
+	m.fill = 1.f - ease( -.15f, .17f, d );
+	m.radiusCm = radius;
+	const float witness = .29f + .19f * unit( s.id, 8 );
+	s.boundary = m;
+	s.distCm = d + witness;
+	const float joint = 1.f - ease( -.02f, .67f + .72f * radius, d );
+	const float weather = .55f * unit( s.id, 4 ) + .17f * unit( s.id, 13 ) - .35f;
+	const float before = ( .845f + weather * ( 1.f - s.joint ) ) * max( s.joint, .93f * s.fracture );
+	const float after = ( .845f + weather * ( 1.f - joint ) ) * max( joint, .93f * s.fracture );
+	const float bump = ( 1.f - scale.x * scale.x ) * ( 1.f - scale.y * scale.y );
+	const float rise = ( unit( s.id, 45 ) - .5f ) * .84f + .94f * ease( .86f, .999f, unit( s.id, 14 ) );
+	const float finish = rise + s.tiltX * t.x + s.tiltY * t.y + .18f * bump;
+	// A slipped stone pivots around one shoulder of the depression.
+	// The event is shared by neighbours, its bearing is individual.
+	const float drag = ( unit( s.id, 319 ) - .5f ) * 1.38f;
+	const float gouge = ease( .70f, .965f, unit( s.id, 320 ) + .18f * rough );
+	const float shoulder = ( unit( s.grain, 321 ) > .5f ? scale.y : -scale.y );
+	const float lean = ( .3f + .73f * rough ) * ( drag * scale.x + .71f * shoulder );
+	const float release = oval * ( .41f * bump + lean ) +
+						  condition * gouge * ( ( drag < 0.f ? -1.27f : 1.61f ) + .83f * shoulder );
+	const float intact = ( 1.f - joint ) * ( 1.f - .91f * s.fracture );
+	s.liftCm += ( s.joint - joint ) * finish + ( before - after ) + release * intact;
+	s.joint = joint;
+	return s;
+}
+} // namespace orra::street::course
+
 namespace orra::street {
 inline float surface( V2 absoluteCm ) {
 	const auto crown = profile( absoluteCm );
@@ -453,13 +620,14 @@ inline float surface( V2 absoluteCm ) {
 	if ( fabrication::continuous( site ) )
 		return course::continuous( crown.heightCm, absoluteCm );
 	const bool absent = fabrication::missing( stone );
-	const float block = absent ? course::bedLoss( stone ) : course::tipped( stone );
-	const float fill = absent ? 0.f
-							  : fabrication::packing( absoluteCm, stone, course::wear( stone ), false,
-													  course::tracks( absoluteCm ).contact )
-									.bedCm;
-	// Leave both gutter profiles, drain mouths, kerbs and flags unchanged.
 	const float shoulder = 1.f - course::ease( 336.f, 383.f, stone.edge );
-	return course::displaced( base, shoulder * ( course::cambers( absoluteCm ) + block + fill ) );
+	const float traffic = course::tracks( absoluteCm ).contact;
+	const auto worn = absent ? stone : fabrication::rounded( stone, site, traffic );
+	const float block = absent ? course::bedLoss( stone ) : course::tipped( worn );
+	const float fill =
+		absent ? 0.f : fabrication::packing( absoluteCm, stone, course::wear( stone ), false, traffic ).bedCm;
+	const float z = course::height( crown.heightCm, worn.liftCm );
+	const float dressed = base + shoulder * ( z - base );
+	return course::displaced( dressed, shoulder * ( course::cambers( absoluteCm ) + block + fill ) );
 }
 } // namespace orra::street

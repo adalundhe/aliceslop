@@ -53,7 +53,9 @@ int main() {
 			NSLog( @"%@", error );
 			return 4;
 		}
-		using namespace orra;
+		// Match the survey kernel's float2 and float4 in either scene layout.
+		using V2 = simd_float2;
+		using V4 = simd_float4;
 		std::vector<V2> p;
 		std::vector<bool> swap;
 		// North-south footway at the actual quay start. The old projection
