@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "name": "EmissionYield",
+  "domain": "physics",
+  "inputs": {
+    "workJ": "float",
+    "incomingMps": "float",
+    "isLiquid": "bool",
+    "isCloud": "bool"
+  },
+  "nodes": [
+    {
+      "id": "drive",
+      "op": "sqrt",
+      "args": [
+        "workJ"
+      ],
+      "xy": [
+        180,
+        48
+      ]
+    },
+    {
+      "id": "denom",
+      "op": "add",
+      "args": [
+        "drive",
+        1.5
+      ],
+      "xy": [
+        370,
+        48
+      ]
+    },
+    {
+      "id": "amount",
+      "op": "div",
+      "args": [
+        "drive",
+        "denom"
+      ],
+      "xy": [
+        580,
+        48
+      ]
+    },
+    {
+      "id": "parcelMax",
+      "op": "select",
+      "args": [
+        "isLiquid",
+        27,
+        17
+      ],
+      "xy": [
+        200,
+        228
+      ]
+    },
+    {
+      "id": "capacity",
+      "op": "select",
+      "args": [
+        "isCloud",
+        13,
+        "parcelMax"
+      ],
+      "xy": [
+        410,
+        228
+      ]
+    },
+    {
+      "id": "spread",
+      "op": "mul",
+      "args": [
+        "amount",
+        "capacity"
+      ],
+      "xy": [
+        790,
+        120
+      ]
+    },
+    {
+      "id": "whole",
+      "op": "floor",
+      "args": [
+        "spread"
+      ],
+      "xy": [
+        990,
+        120
+      ]
+    },
+    {
+      "id": "potential",
+      "op": "add",
+      "args": [
+        1,
+        "whole"
+      ],
+      "xy": [
+        1190,
+        120
+      ]
+    },
+    {
+      "id": "portion",
+      "op": "select",
+      "args": [
+        "isCloud",
+        0.003,
+        0.012
+      ],
+      "xy": [
+        200,
+        380
+      ]
+    },
+    {
+      "id": "budget",
+      "op": "mul",
+      "args": [
+        "workJ",
+        "portion"
+      ],
+      "xy": [
+        450,
+        380
+      ]
+    },
+    {
+      "id": "carry",
+      "op": "mul",
+      "args": [
+        0.46,
+        "incomingMps"
+      ],
+      "xy": [
+        180,
+        540
+      ]
+    },
+    {
+      "id": "response",
+      "op": "mul",
+      "args": [
+        0.27,
+        "drive"
+      ],
+      "xy": [
+        400,
+        640
+      ]
+    },
+    {
+      "id": "combined",
+      "op": "add",
+      "args": [
+        "carry",
+        "response"
+      ],
+      "xy": [
+        620,
+        540
+      ]
+    },
+    {
+      "id": "ceiling",
+      "op": "min",
+      "args": [
+        12,
+        "combined"
+      ],
+      "xy": [
+        810,
+        540
+      ]
+    }
+  ],
+  "outputs": {
+    "fraction": "amount",
+    "count": "potential",
+    "workBudgetJ": "budget",
+    "speedMps": "ceiling"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "name": "DropEjection",
+  "domain": "physics",
+  "inputs": {
+    "weber": "float",
+    "reynolds": "float",
+    "onset": "float",
+    "maxMassShare": "float",
+    "maxEnergyShare": "float"
+  },
+  "nodes": [
+    {
+      "id": "rootRe",
+      "op": "sqrt",
+      "args": [
+        "reynolds"
+      ],
+      "xy": [
+        235,
+        210
+      ]
+    },
+    {
+      "id": "indexSquared",
+      "op": "mul",
+      "args": [
+        "weber",
+        "rootRe"
+      ],
+      "xy": [
+        446,
+        110
+      ]
+    },
+    {
+      "id": "limitSquared",
+      "op": "mul",
+      "args": [
+        "onset",
+        "onset"
+      ],
+      "xy": [
+        446,
+        305
+      ]
+    },
+    {
+      "id": "guarded",
+      "op": "max",
+      "args": [
+        "indexSquared",
+        "limitSquared"
+      ],
+      "xy": [
+        675,
+        110
+      ]
+    },
+    {
+      "id": "ratio",
+      "op": "div",
+      "args": [
+        "limitSquared",
+        "guarded"
+      ],
+      "xy": [
+        912,
+        210
+      ]
+    },
+    {
+      "id": "available",
+      "op": "sub",
+      "args": [
+        1,
+        "ratio"
+      ],
+      "xy": [
+        1142,
+        210
+      ]
+    },
+    {
+      "id": "activation",
+      "op": "mul",
+      "args": [
+        "available",
+        "available"
+      ],
+      "xy": [
+        1352,
+        100
+      ]
+    },
+    {
+      "id": "massOut",
+      "op": "mul",
+      "args": [
+        "maxMassShare",
+        "activation"
+      ],
+      "xy": [
+        1592,
+        80
+      ]
+    },
+    {
+      "id": "workOut",
+      "op": "mul",
+      "args": [
+        "maxEnergyShare",
+        "available"
+      ],
+      "xy": [
+        1592,
+        290
+      ]
+    }
+  ],
+  "outputs": {
+    "share": "massOut",
+    "work": "workOut",
+    "strength": "available"
+  }
+}

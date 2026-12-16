@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "name": "GrainCapture",
+  "domain": "physics",
+  "inputs": {
+    "relativeRadius": "float",
+    "captureMps": "float",
+    "wetBinding": "float",
+    "wetness": "float",
+    "closingMps": "float",
+    "slipMps": "float",
+    "obliquity": "float"
+  },
+  "nodes": [
+    {
+      "id": "sizeScale",
+      "op": "pow",
+      "args": [
+        "relativeRadius",
+        0.8333333333333334
+      ],
+      "xy": [
+        165,
+        0
+      ]
+    },
+    {
+      "id": "waterBond",
+      "op": "mix",
+      "args": [
+        1,
+        "wetBinding",
+        "wetness"
+      ],
+      "xy": [
+        165,
+        135
+      ]
+    },
+    {
+      "id": "baseSpeed",
+      "op": "mul",
+      "args": [
+        "sizeScale",
+        "captureMps"
+      ],
+      "xy": [
+        380,
+        0
+      ]
+    },
+    {
+      "id": "threshold",
+      "op": "mul",
+      "args": [
+        "baseSpeed",
+        "waterBond"
+      ],
+      "xy": [
+        590,
+        65
+      ]
+    },
+    {
+      "id": "boundary",
+      "op": "mul",
+      "args": [
+        "threshold",
+        "threshold"
+      ],
+      "xy": [
+        815,
+        65
+      ]
+    },
+    {
+      "id": "normalSq",
+      "op": "mul",
+      "args": [
+        "closingMps",
+        "closingMps"
+      ],
+      "xy": [
+        165,
+        284
+      ]
+    },
+    {
+      "id": "slipSq",
+      "op": "mul",
+      "args": [
+        "slipMps",
+        "slipMps"
+      ],
+      "xy": [
+        165,
+        420
+      ]
+    },
+    {
+      "id": "tangentSq",
+      "op": "mul",
+      "args": [
+        "slipSq",
+        "obliquity"
+      ],
+      "xy": [
+        380,
+        420
+      ]
+    },
+    {
+      "id": "combined",
+      "op": "add",
+      "args": [
+        "normalSq",
+        "tangentSq"
+      ],
+      "xy": [
+        590,
+        332
+      ]
+    },
+    {
+      "id": "ratio",
+      "op": "div",
+      "args": [
+        "combined",
+        "boundary"
+      ],
+      "xy": [
+        1020,
+        201
+      ]
+    },
+    {
+      "id": "margin",
+      "op": "sub",
+      "args": [
+        1,
+        "ratio"
+      ],
+      "xy": [
+        1215,
+        201
+      ]
+    },
+    {
+      "id": "blend",
+      "op": "mul",
+      "args": [
+        "margin",
+        1.3333333333333333
+      ],
+      "xy": [
+        1410,
+        201
+      ]
+    },
+    {
+      "id": "weight",
+      "op": "sat",
+      "args": [
+        "blend"
+      ],
+      "xy": [
+        1605,
+        201
+      ]
+    }
+  ],
+  "outputs": {
+    "retention": "weight",
+    "thresholdMps": "threshold"
+  }
+}

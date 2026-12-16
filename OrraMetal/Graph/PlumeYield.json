@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "name": "PlumeYield",
+  "domain": "physics",
+  "inputs": {
+    "duty": "float",
+    "wet": "float",
+    "airC": "float",
+    "relativeHumidity": "float",
+    "sheltered": "bool",
+    "solidFuel": "bool",
+    "vapourOnly": "bool"
+  },
+  "nodes": [
+    {
+      "id": "caught",
+      "op": "select",
+      "args": [
+        "sheltered",
+        0,
+        "wet"
+      ],
+      "xy": [
+        211,
+        72
+      ]
+    },
+    {
+      "id": "exposedFuel",
+      "op": "select",
+      "args": [
+        "solidFuel",
+        "caught",
+        0
+      ],
+      "xy": [
+        422,
+        72
+      ]
+    },
+    {
+      "id": "fuelFactor",
+      "op": "mix",
+      "args": [
+        1,
+        0.68,
+        "exposedFuel"
+      ],
+      "xy": [
+        633,
+        72
+      ]
+    },
+    {
+      "id": "hotDrive",
+      "op": "mul",
+      "args": [
+        "duty",
+        "fuelFactor"
+      ],
+      "xy": [
+        845,
+        72
+      ]
+    },
+    {
+      "id": "warm",
+      "op": "smoothstep",
+      "args": [
+        -2,
+        27,
+        "airC"
+      ],
+      "xy": [
+        181,
+        250
+      ]
+    },
+    {
+      "id": "cool",
+      "op": "sub",
+      "args": [
+        1,
+        "warm"
+      ],
+      "xy": [
+        341,
+        250
+      ]
+    },
+    {
+      "id": "moist",
+      "op": "smoothstep",
+      "args": [
+        0.45,
+        0.98,
+        "relativeHumidity"
+      ],
+      "xy": [
+        211,
+        394
+      ]
+    },
+    {
+      "id": "available",
+      "op": "mul",
+      "args": [
+        "cool",
+        "moist"
+      ],
+      "xy": [
+        422,
+        296
+      ]
+    },
+    {
+      "id": "baseMist",
+      "op": "select",
+      "args": [
+        "vapourOnly",
+        0,
+        0.05
+      ],
+      "xy": [
+        422,
+        451
+      ]
+    },
+    {
+      "id": "fraction",
+      "op": "mix",
+      "args": [
+        "baseMist",
+        1,
+        "available"
+      ],
+      "xy": [
+        633,
+        305
+      ]
+    },
+    {
+      "id": "localMist",
+      "op": "mul",
+      "args": [
+        "fraction",
+        "duty"
+      ],
+      "xy": [
+        845,
+        305
+      ]
+    },
+    {
+      "id": "lifting",
+      "op": "sqrt",
+      "args": [
+        "hotDrive"
+      ],
+      "xy": [
+        1056,
+        72
+      ]
+    }
+  ],
+  "outputs": {
+    "hot": "hotDrive",
+    "mist": "localMist",
+    "carry": "lifting"
+  }
+}

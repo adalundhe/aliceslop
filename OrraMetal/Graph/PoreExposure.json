@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "name": "PoreExposure",
+  "domain": "physics",
+  "inputs": {
+    "connected": "float",
+    "capillary": "float",
+    "immersed": "float",
+    "relativeHumidity": "float",
+    "saturationKPa": "float",
+    "dryingKgM2SKPa": "float"
+  },
+  "nodes": [
+    {
+      "id": "vented",
+      "op": "sub",
+      "args": [
+        "connected",
+        "capillary"
+      ],
+      "xy": [
+        160,
+        48
+      ]
+    },
+    {
+      "id": "flooded",
+      "op": "mul",
+      "args": [
+        "vented",
+        "immersed"
+      ],
+      "xy": [
+        395,
+        48
+      ]
+    },
+    {
+      "id": "storage",
+      "op": "add",
+      "args": [
+        "capillary",
+        "flooded"
+      ],
+      "xy": [
+        630,
+        48
+      ]
+    },
+    {
+      "id": "humidityGap",
+      "op": "sub",
+      "args": [
+        1,
+        "relativeHumidity"
+      ],
+      "xy": [
+        160,
+        240
+      ]
+    },
+    {
+      "id": "deficitKPa",
+      "op": "mul",
+      "args": [
+        "humidityGap",
+        "saturationKPa"
+      ],
+      "xy": [
+        395,
+        240
+      ]
+    },
+    {
+      "id": "loss",
+      "op": "mul",
+      "args": [
+        "deficitKPa",
+        "dryingKgM2SKPa"
+      ],
+      "xy": [
+        630,
+        240
+      ]
+    }
+  ],
+  "outputs": {
+    "storageFraction": "storage",
+    "freeDryingKgM2S": "loss"
+  }
+}
