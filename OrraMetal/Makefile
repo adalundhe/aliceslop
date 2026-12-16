@@ -62,6 +62,7 @@ TEST_NAMES += PrintTest
 $(OUT)/PrintTest: TEST_FRAMEWORKS := -lcompression
 TEST_NAMES += PavingSlotTest PavementSedimentTest
 TEST_NAMES += RainLandingTest PavementCatchmentTest
+TEST_NAMES += PavementStormTest
 # Opt-in profile. Keep machine-dependent timings out of the pass/fail tests.
 $(OUT)/StreetWorkload: $(OUT)/tests-StreetWorkload.o $(OUT)/City.o
 	$(CXX) $^ -o $@ -lz
