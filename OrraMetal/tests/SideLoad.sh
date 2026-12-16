@@ -7,7 +7,7 @@ if [[ -z "${ORRA_JOB_FD:-}" ]]; then
 fi
 out=Saved/OrraMetal
 mkdir -p "$out"
-xcrun clang++ -std=c++20 -O2 -Wall -Wextra -Werror -fobjc-arc \
+xcrun clang++ -std=c++20 -O2 -Wall -Wextra -Werror -IOrraMetal -fobjc-arc \
     OrraMetal/tests/SideLoad.mm -framework Foundation -framework Metal -framework MetalKit \
     -o "$out/SideLoad"
 status=0

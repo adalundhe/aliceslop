@@ -1255,3 +1255,21 @@ The careful and Shift tracks have 1,680 steps together. The direction script has
 In the two isolated H tapes the front foot lifted first at steps 66–96, the second at 109–131. A check that assumes a stationary front print is incompatible with this proposed stagger. At rest the pose still needs an independent wrist comparison. In G the grip rotated about its fixed wrist centre by 5.16° at step 184, with 1.17 cm maximum change at the measured finger points. The minimum measured floor gap in the sampled pace run improved from −5.15 to +1.96 cm. [G’s three paired views](OrraMetal/Studies/SlowCrouch/Arms/Pace/README.md) use the isolated rig. At step 1041 the full scene placed the carried object up to 2.85 cm away from that prediction.
 
 H is rejected for the turn. On 312 sampled pace and 546 directional histories, the hand and nail contacts with the legs cleared. The turn still put a rigid surface inside the closed right stocking. At step 376 it reached 2.84 cm inside the supporting shell before any cloth correction, 2.86 cm after. Reconstructing the posed triangles reproduced all 57 intersections near the knee and 52 on the thigh, and all 271 and 23 at step 587. The stocking can move only 0.13 cm. There is no separate bare leg surface there, so this is an envelope check. The free skirt and chain contacts need their own response. The next pass must clear the supporting leg without spreading the tucked arm or losing the right hand’s reach.
+
+### 16 December · Pigment beside the ear and retained rain
+
+The large marks beside the earring came from the alpha channel of the secondary 180 mm field. The fitted side chart supplies the pigment and grain coordinates. The frontal Rest pigment, pores and geometry are independent. In the [ear-side recipe](Art/Surfaces/NellDermalGrain.json) I kept the 2,860 primary centres, aspect variation and satellite distribution. Each mark now integrates 4 × 4 coverage samples per texel before mip generation. These are authored scales in the skin chart.
+
+| Version | Area at alpha ≥ 10/255 | Median horizontal span | 99th percentile | Peak alpha |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 5.02% | 0.703 mm | 2.021 mm | 148 |
+| Rejected as too faint | 1.81% | 0.439 mm | 0.967 mm | 71 |
+| Revised | 2.94% | 0.527 mm | 1.230 mm | 114 |
+
+Use Blender’s Python to run `DermalGrain.py --verify`, then `bash OrraMetal/tests/SideLoad.sh`. The pore slopes and grain are identical at all 4,194,304 texels. Nine bad recipes were refused. In both source layouts the Metal readback matched all 16,777,216 bytes and retained RGB in 162,110 partial-alpha texels.
+
+The local review `Previews/Reviews/Player/Nell-Material-263/NellSkin.html` uses signed 3840 × 2160 stills at yaw −0.79, exposure +0.17 and climate 2264. The earlier large-mark frame used a previous character build. The faint and revised frames both used `83f6074b9359` with the texture changed. At frames 11 and 12 this changed 2,481 and 2,450 of 19,182 pixels in the ear patch at (2387, 952). The nose, eye and lip control patches at (1703, 923), (1800, 748) and (1843, 1249) stayed identical.
+
+In the earlier coating control on this same build, surface water rose from 0.295312 at frame 12 to 0.994597 at 179. Rain was 1.0 in both. Resolved droplets, a broken lower lip highlight and a narrow upper ridge appear late. The creases remain weak before saturation. The independent forced-shower orbit covered all 180 ordered frames in three seconds of footage. Median GPU duration was 119.247 ms offline at 4K. The encoded 60 Hz file does not establish live performance. The thin fibre bend and jagged inner lace visible near the ear remain under review.
+
+The user approved the intermediate freckle treatment at 22:46 UTC. The approved view is the ungraded crop `BehindEar.png` in the same review folder, 1,000 × 627 pixels at (1700, 658) in frame 12. The frame SHA-256 is `53d1c8e6490d3a411682abc445c5d2c59a0369b386aa256b3e28291af27b9a2e`. The approved grain SHA-256 is `29513e03d416f88a3b5da5fee94b051f13b7edac40d6ea0522955a71a6ef568f`. Keep the size, distribution, and restrained contrast in front of the ear when evaluating subsequent lighting, animation and lens changes. Approval covers this pigment treatment only.

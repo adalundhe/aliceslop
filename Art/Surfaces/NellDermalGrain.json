@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "primary_clusters": 2860,
+  "radii_mm": [0.098, 0.424],
+  "accent_radii_mm": [0.31, 0.568],
+  "accent_probability": 0.086,
+  "satellite_scale": 0.56,
+  "satellite_scatter_mm": 2.3,
+  "melanin": [0.098, 0.448],
+  "subsamples_per_axis": 4
+}

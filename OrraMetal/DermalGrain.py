@@ -1,13 +1,16 @@
 """Generate or verify the linear, periodic skin material used off Rest.
 
-Run with Blender's bundled Python and NumPy, e.g. python3 -B
-OrraMetal/DermalGrain.py --verify. RG store signed surface slopes, B stores
+Use Blender's bundled Python and NumPy. Run this file with --verify to
+check the packed rows. RG store signed surface slopes, B stores
 a signed pigment perturbation and A stores isolated melanin coverage. No
 skin colour, lighting, pose, image reprojection or ambient occlusion is baked.
-The 180 mm / 2048 scale, height process and pigment scales are shared with
-Night's Rest recipe. This field has no brows, cosmetics or expression lines.
+The 180 mm / 2048 scale and height process match Night's Rest recipe.
+NellDermalGrain.json describes the secondary field between cheek, ear and
+nape in millimetres. Rest retains the authored nose and frontal cheeks.
 """
 import argparse
+import json
+import math
 from pathlib import Path
 import struct
 import zlib
@@ -15,7 +18,9 @@ import zlib
 import numpy as np
 
 
-OUTPUT = Path(__file__).resolve().parents[1] / 'Art/Surfaces/NellDermalGrain.png'
+BASE = next(d for d in Path(__file__).resolve().parents if d.name == 'OrraMetal').parent
+OUTPUT = BASE / 'Art/Surfaces/NellDermalGrain.png'
+PROFILE = OUTPUT.with_suffix('.json')
 SIZE = 2048
 SPAN = 180.
 PITCH = SPAN / SIZE
@@ -38,7 +43,32 @@ def pack(field):
             + chunk(b'IDAT', zlib.compress(scan.tobytes(), 5)) + chunk(b'IEND', b''))
 
 
-def field():
+def read_profile(path):
+    def unique(d):
+        require(len(d) == len(dict(d)), 'duplicate property')
+        return dict(d)
+    data = json.loads(path.read_text(), object_pairs_hook=unique)
+    require(type(data) is dict and set(data) == {
+        'schema_version', 'primary_clusters', 'radii_mm', 'accent_radii_mm',
+        'accent_probability', 'satellite_scale', 'satellite_scatter_mm',
+        'melanin', 'subsamples_per_axis'}, 'incorrect profile keys')
+    for k, limit in (('schema_version', 1), ('primary_clusters', SIZE * SIZE),
+                     ('subsamples_per_axis', 16)):
+        require(type(data[k]) is int and 0 < data[k] <= limit, k)
+
+    def scalar(x, maximum):
+        return type(x) in (int, float) and math.isfinite(x) and 0. < x <= maximum
+    for k in ('radii_mm', 'accent_radii_mm', 'melanin'):
+        pair = data[k]
+        require(type(pair) is list and len(pair) == 2 and
+                all(scalar(x, 1. if k == 'melanin' else SPAN / 8) for x in pair) and
+                pair[0] <= pair[1], k)
+    for k in ('accent_probability', 'satellite_scale', 'satellite_scatter_mm'):
+        require(scalar(data[k], SPAN / 2 if k == 'satellite_scatter_mm' else 1.), k)
+    return data
+
+
+def field(spec):
     rng = np.random.default_rng(85803)
     samples = np.arange(SIZE, dtype='f') + .5
 
@@ -69,21 +99,35 @@ def field():
     melanin = np.zeros_like(fine)
     # Independent clusters taper out into small, sparse satellites. A wrapping
     # elliptical support gives every last cell a real neighbourhood.
-    reach = np.arange(-26, 27)
-    for _ in range(2860):
+    # Each mark retains an independent centre, aspect and orientation. Integrate
+    # coverage *before* mip generation. A smaller radius must not erase a
+    # deposit between sample centres, or change the underlying slopes.
+    n = spec['subsamples_per_axis']
+    offsets = (np.arange(n, dtype='f') + .5) / n - .5
+    for _ in range(spec['primary_clusters']):
         x, y = rng.uniform(0., SIZE, 2)
         for i in range(1 + int(rng.random() < .24) + int(rng.random() < .07)):
-            r = rng.uniform(.105, .57) if rng.random() > .086 else rng.uniform(.38, .92)
+            accent = rng.random() <= spec['accent_probability']
+            r = rng.uniform(*spec['accent_radii_mm' if accent else 'radii_mm'])
             if i:
-                x, y = np.array([x, y]) + rng.normal(0., 2.3 / PITCH, 2)
-                r *= .56
-            dx, dy = int(x) + reach, int(y) + reach
-            u = ((dx - x + .5) * PITCH / r).astype('f')[None, :]
-            v = ((dy - y + .5) * PITCH / (r * rng.uniform(.49, 1.15))).astype('f')[:, None]
+                x, y = np.array([x, y]) + rng.normal(0., spec['satellite_scatter_mm'] / PITCH, 2)
+                r *= spec['satellite_scale']
+            aspect = rng.uniform(.49, 1.15)
+            shear = rng.uniform(-.42, .42)
+            pigment = rng.uniform(*spec['melanin'])
+            size = math.ceil(2.65 * r / PITCH + 1.)
+            reach = np.arange(-size, size + 1)
+            dx, dy = math.floor(x) + reach, math.floor(y) + reach
             k = np.ix_(dy % SIZE, dx % SIZE)
-            dist = (u + v * rng.uniform(-.42, .42)) ** 2 + v * v + .18 * grain[k] + .11 * fine[k]
-            mask = np.clip((1.54 - dist) / .96, 0., 1.)
-            melanin[k] = np.maximum(melanin[k], rng.uniform(.115, .58) * mask ** 2 * (3. - 2. * mask))
+            u = ((dx - x + .5).astype('f')[:, None] + offsets) * (PITCH / r)
+            v = ((dy - y + .5).astype('f')[:, None] + offsets) * (PITCH / (r * aspect))
+            u = u[None, :, None, :]
+            v = v[:, None, :, None]
+            edge = np.clip(.18 * grain[k] + .11 * fine[k], -.67, .67)
+            dist = (u + v * shear) ** 2 + v * v + edge[:, :, None, None]
+            mask = np.clip((1.64 - dist) / 1.23, 0., 1.)
+            coverage = (mask ** 2 * (3. - 2. * mask)).mean(axis=(2, 3))
+            melanin[k] = np.maximum(melanin[k], pigment * coverage)
 
     out = np.stack([128. + 384. * slope(1), 128. + 384. * slope(0),
                     128. + 1440. * light, 255. * melanin], axis=-1)
@@ -91,7 +135,11 @@ def field():
     packed = np.rint(out.clip(0., 255.)).astype('u1')
     for c in range(4):
         a = packed[..., c].astype('f')
-        require(a.std() > 4., 'missing variation')
+        if c == 3:
+            require(0. < np.count_nonzero(a) < a.size, 'empty or uniform pigment')
+            require(a.max() <= math.ceil(255 * spec['melanin'][1]), 'pigment overshoot')
+        else:
+            require(a.std() > 4., 'missing variation')
         require((a >= 255.).mean() < .002, 'high saturation')
         require((a <= 0.).mean() < .002 or c == 3, 'low saturation')
         for axis in (0, 1):
@@ -106,7 +154,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--verify', action='store_true')
     args = p.parse_args()
-    raw = field()
+    raw = field(read_profile(PROFILE))
     if args.verify:
         # Deflate output may change across Blender builds. Check bytes of
         # the uncompressed rows and inspect in-memory Metal values separately.
