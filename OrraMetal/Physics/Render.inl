@@ -25,7 +25,8 @@ struct PhysicsPage {
 	dispatch_semaphore_t ready = nullptr;
 	V3 origin{};
 	uint64_t waterRevision{}, filmRevision{};
-	Buf film = nil, media = nil;
+	Buf film = nil, priorFilm = nil, media = nil;
+	size_t filmWords{}, priorFilmWords{};
 	bool valid = false;
 };
 PhysicsPage physicsPages[3]{};
@@ -256,10 +257,6 @@ void makePhysics() {
 			[gpu newBufferWithLength:sizeof( lighting::MediumBank ) options:MTLResourceStorageModeShared];
 		need( page.media != nil, "Liquid medium survey allocation" );
 		page.media.label = @"Physical surface optical media";
-		page.film = [gpu newBufferWithLength:sizeof( V4 ) * physics::StreetFilm::maxWords
-									 options:MTLResourceStorageModeShared];
-		need( page.film != nil, "Cannot allocate retained surface film" );
-		page.film.label = @"Paving depth, retention and flow";
 		page.ready = dispatch_semaphore_create( 1 );
 		need( page.instances && page.water && page.layers && page.ready, "Physics upload allocation" );
 		page.instances.label = @"Free and linked bodies, droplets and suspended matter";
@@ -297,10 +294,27 @@ void preparePhysics() {
 	if ( cut )
 		for ( auto& other : physicsPages )
 			other.valid = false;
-	if ( !page.valid || simd_any( page.origin != origin ) || page.filmRevision != dynamics.filmRevision() ) {
-		const auto n = dynamics.packFilm(
-			{ static_cast<V4*>( page.film.contents ), physics::StreetFilm::maxWords }, origin );
-		need( n > 0 && n <= physics::StreetFilm::maxWords, "Incomplete paving film" );
+	// Reallocate only after this command page has been returned to us.
+	// Word counts include the header, survey directory and resident subcells.
+	constexpr size_t streetLimit = physics::StreetFilm::maxSurveyWords;
+	auto filmBuffer = [&]( Buf current, size_t count, NSString* label ) -> Buf {
+		need( count > 0 && count <= streetLimit, "Paving survey size" );
+		if ( current && current.length / sizeof( V4 ) >= count )
+			return current;
+		constexpr size_t unit = 16384; // quarter MiB allocation increments
+		const size_t capacity = std::min( streetLimit, ( ( count + unit - 1 ) / unit ) * unit );
+		Buf result = [gpu newBufferWithLength:sizeof( V4 ) * capacity options:MTLResourceStorageModeShared];
+		need( result != nil, "Paving survey allocation" );
+		result.label = label;
+		return result;
+	};
+	const size_t filmWords = dynamics.streetWords();
+	if ( !page.valid || page.filmWords != filmWords || simd_any( page.origin != origin ) ||
+		 page.filmRevision != dynamics.filmRevision() ) {
+		page.film = filmBuffer( page.film, filmWords, @"Paving depth, retention and flow" );
+		const auto n = dynamics.packFilm( { static_cast<V4*>( page.film.contents ), filmWords }, origin );
+		need( n == filmWords, "Incomplete paving film" );
+		page.filmWords = n;
 		page.filmRevision = dynamics.filmRevision();
 	}
 	if ( !page.valid || simd_any( page.origin != origin ) || page.benchRevision != dynamics.benchRevision() ) {
@@ -353,6 +367,12 @@ void preparePhysics() {
 		  "Missing previous water state" );
 	std::memcpy( page.priorWater.contents, drawn.water.contents, sizeof( V4 ) * drawn.waterWords );
 	page.priorBoundCm = drawn.waterBoundCm;
+	// The previous submission may have a different resident window and
+	// origin. Take its actual packed range. Never reinterpret capacity as data.
+	need( drawn.film && drawn.filmWords <= drawn.film.length / sizeof( V4 ), "Invalid previous street survey" );
+	page.priorFilm = filmBuffer( page.priorFilm, drawn.filmWords, @"Last submitted paving film" );
+	page.priorFilmWords = drawn.filmWords;
+	std::memcpy( page.priorFilm.contents, drawn.film.contents, sizeof( V4 ) * drawn.filmWords );
 	need( drawn.benchWords > 0 && drawn.benchWords <= physics::bench_skin::capacity,
 		  "Missing previous interceptor state" );
 	std::memcpy( page.priorBench.contents, drawn.bench.contents, sizeof( V4 ) * drawn.benchWords );
