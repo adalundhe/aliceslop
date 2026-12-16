@@ -71,3 +71,42 @@ existing character materials and the raw paving datum until the new
 contacts are verified. Further textile and timber constitutive data use
 independent resources linked by material UUID.
 
+## Material and surface measurements for the engine trial
+
+Use [EngineTrials](../EngineTrials.md) to repeat the kerb workload. Report the
+simulation, pack, prior copy, Metal draw and display intervals separately.
+A sheltered or dry control needs its own rain history and the same camera.
+For each submitted picture keep the signed origin, revision, address range
+and amount of data valid on this draw and on the preceding draw.
+
+The Quay order-eight case in Physics' Paving44 study has 14,101 active
+parents and 902,464 physical sites. The page is 1,853,602 float4 words
+including the header and directory. A full pack writes 29,657,632 bytes.
+With the same extent in the previous submission a separate history copy
+moves another 29,657,632 bytes. These are payloads. A hot page can skip
+the pack. Allocation rounds up to 16,384 words and a page can retain a
+larger previous capacity. The isolated median copy of 0.451 ms in the
+Paving49 trial gives no timing for an in-flight page, GPU completion or
+presentation. The previous page is identified by actual submission even
+when the camera changes parcels. A cut starts both samples from the new
+surface. Check a changed origin, a changed domain size, a repeated draw
+and a cut before reducing transfers in [Render.inl](../Physics/Render.inl).
+
+Preserve the actual exposed triangle in [Paviors](Paviors.hpp) when
+comparing a simpler bed. In the early private Kerb trial Physics sampled
+a patch between x 10,383 and 10,440 cm. An analytic estimate counted
+41,974 wet samples and the triangle bed counted 957. Only 603 coincided.
+Depth is head minus the interpolated bed. Applying a second statistical
+distribution of the same relief in the appearance pass moves the edge.
+Check both wet and dry pixels at joints and account for all volume,
+including water that entered the material.
+
+For a shop detail control the Tea board from the editable Maya trial
+measured 104 by 50 cm, 31 solids and 2,388 triangles. Its 4,096 by 2,048
+sample chart uses 8,388,608 addresses. The seven bytes of colour, height,
+roughness and coverage per address in the uncompressed print are 56 MiB
+before levels of detail. Metal masks and the separate casting surface cost
+extra. This is an authoring measurement. Report the actual number of
+resident charts, their mip levels, upload costs, coverage across a street
+turn and any lost legibility at the same camera. Keep the building,
+tenant and exposure address fixed when testing resolution changes.
