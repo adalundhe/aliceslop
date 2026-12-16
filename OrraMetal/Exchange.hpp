@@ -2,6 +2,7 @@
 #include "Combat/Contact.hpp"
 #include "Combat/Environmental.hpp"
 #include "Combat/ArrivalOwner.hpp"
+#include "Combat/ArrestSurface.hpp"
 #include "Combat/Cases.hpp"
 #include "Jobs.hpp"
 #include "DirectedContact.hpp"
@@ -150,6 +151,61 @@ public:
 	// Close after the last connected producer and before perception,
 	// sound, or the post-solve environmental publication.
 	void finishFlights() { flights.finish( serial, incoming, interception ); }
+
+	// One prior posed receiver for both moving objects and fixed scenery.
+	// Keep the pose with the recipient journal that owns its sequence.
+	struct ReceiverFrame {
+		combat::ArrestBinding binding{};
+		uint64_t travel{};
+		V3 root{};
+		float yaw{};
+		std::shared_ptr<const combat::ReceivingSkin> skin;
+		combat::ReceivingPose pose{};
+	};
+	const ReceiverFrame& previousReceiver() const { return previous; }
+
+	// Called after the ordinary arrivals, including on quiet intervals.
+	// A projected overlap, a missed endpoint or a replacement cannot
+	// stand in for an inward stop on a continuously bound receiver.
+	void resolveStops( const Registry& world, const physics::travel::Stops& stops, const Receiver& current,
+					   V3 root, const Injuries& before, const auto& report ) {
+		if ( sampledWorld )
+			return;
+		sampledWorld = true;
+		const auto binding = combat::ArrestBinding::read( world, nell );
+		const auto& fitted = current.gloves;
+		if ( !binding || binding.entity != incoming.addressed || binding.version != playerWritten ||
+			 !fitted.surface ) {
+			previous.binding = {};
+			previous.travel = 0;
+			previous.skin.reset();
+			return;
+		}
+		const bool same = previous.binding == binding;
+		if ( !same )
+			arrests = {};
+		if ( same && previous.travel && stops.interval > previous.travel &&
+			 stops.interval - previous.travel == 1 && previous.skin == fitted.surface &&
+			 stops.count <= stops.axes.size() && targets.ready() && !flights.landed ) {
+			for ( uint32_t i = 0; i < stops.count; ++i ) {
+				const auto bill = materialStop.inspect( world, binding, arrests, stops, i, *previous.skin,
+														{ previous.root, previous.yaw, previous.pose },
+														{ root, fitted.facing, fitted.pose } );
+				acceptStop( world, bill, before );
+				report( i, bill );
+			}
+		}
+		previous.binding = binding;
+		previous.travel = stops.interval;
+		previous.skin = fitted.surface;
+		previous.root = root;
+		previous.yaw = fitted.facing;
+		previous.pose = fitted.pose;
+	}
+	void resolveStops( const Registry& world, const physics::travel::Stops& stops, const Receiver& current,
+					   V3 root, const Injuries& before ) {
+		resolveStops( world, stops, current, root, before, []( uint32_t, const combat::ArrestBill& ) {} );
+	}
 	const Intercept& intercept() const { return interception; }
 	V2 offset( uint32_t id ) const { return cases.offset( id ); }
 	void begin( const Receiver& recipient, V3 root, float dt ) {
@@ -160,6 +216,7 @@ public:
 		if ( dt <= 0 )
 			return;
 		flights.validate( dt, cover );
+		sampledWorld = false;
 		++sampleRevision;
 		accepted = 0;
 		reservation = {};
@@ -534,6 +591,25 @@ private:
 	uint64_t playerWritten{}, sourceWritten{};
 	bool discontinuity = false, connectedAtStart = false;
 	uint8_t accepted = 0;
+	ReceiverFrame previous{};
+	bool sampledWorld = true;
+	combat::Arrests arrests;
+	combat::ArrestSurface materialStop;
+	// The movement owner already stopped the body. A fitted material
+	// response may receive its own event, never another kick or answer.
+	void acceptStop( const Registry& world, const combat::ArrestBill& bill, const Injuries& before ) {
+		if ( !bill.loaded() || serial == UINT64_MAX || incoming.count >= Batch::capacity )
+			return;
+		const Hit h = bill.hit( serial + 1 );
+		if ( !h || !h.valid() || h.site.part >= anatomy::joints || before.part( h.site.part ).detached ||
+			 !h.external.appliedToRecipient )
+			return;
+		const auto effect = prepare( world, before, h, anatomy::tissue( h.site.part ) );
+		if ( effect && effect.value().effective() ) {
+			incoming.add( h );
+			++serial;
+		}
+	}
 	uint64_t serial = 0, lastArrival = 0;
 	uint32_t selected = 0;
 	Batch incoming;

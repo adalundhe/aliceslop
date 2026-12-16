@@ -423,7 +423,6 @@ void Procession::review( int i ) {
 	isolate = i;
 	handReceiver.reset();
 	exchange.resetEncounter();
-	receiverFrame = {};
 	palmFrame = {};
 	ruins = {};
 	unload();
@@ -492,18 +491,7 @@ bool Procession::refreshSettlement( const Registry& world, const combat::GuardSe
 	settledSerial = seat.impact.serial;
 	return true;
 }
-void Procession::rememberContacts( const Receiver& r, V3 root ) {
-	const auto id = exchange.recipientOf( impact::nell );
-	if ( id && r.gloves.surface ) {
-		receiverFrame.owner = id;
-		receiverFrame.root = root;
-		receiverFrame.yaw = r.gloves.facing;
-		receiverFrame.skin = r.gloves.surface;
-		receiverFrame.pose = r.gloves.pose;
-	} else {
-		receiverFrame.owner = {};
-		receiverFrame.skin.reset();
-	}
+void Procession::rememberPalm() {
 	palmFrame.owner = {};
 	const auto owner = exchange.recipientOf( pursuit.instance );
 	if ( !owner )
@@ -525,8 +513,8 @@ void Procession::environment( const Registry& world, const physics::Arrival& a,
 						a.dissipatedJ > a.slidingJ && simd_dot( a.normal, a.relativeMps ) < 0 &&
 						exchange.ready();
 	if ( a.instance == impact::nell ) {
-		const auto& prior = receiverFrame;
-		if ( canFit && prior.owner == owner && prior.skin && prior.skin == r.gloves.surface )
+		const auto& prior = exchange.previousReceiver();
+		if ( canFit && prior.binding.entity == owner && prior.skin && prior.skin == r.gloves.surface )
 			solved = combat::arrivalSurface( a, *prior.skin, { prior.root, prior.yaw, prior.pose },
 											 { root, r.gloves.facing, r.gloves.pose } );
 		exchange.environment( world, solved, player );
@@ -601,22 +589,22 @@ void Procession::collectContacts( float dt, V3 p, const Receiver& recipient,
 		throw std::invalid_argument( "apparition step" );
 	// The previous committed batch and visible set still refer to the
 	// same instance. Consume them before sampling the next moving pair.
-	exchange.begin(
-		recipient, p, dt,
-		[&]( uint32_t id, combat::AnchorResponse& root ) {
-			if ( exchange.returns().loaded() )
-				for ( const auto& actor : visible )
-					if ( actor.instance == id ) {
-						root.kick( exchange.returns(), id, rites[actor.action].base, actor.pos,
-								   forms[actor.action].radius );
-						break;
-					}
-			if ( root.active() )
-				root.advance( dt, [&]( V3 from, V3 to, float radius ) {
-					return world ? world->collide( from, to, radius ) : to;
-				} );
-		},
-		cover, { stroke.instance, departure ? departure->actor.instance : 0u, stroke.interrupted } );
+	exchange.begin( recipient, p, dt,
+					[&]( uint32_t id, combat::AnchorResponse& root ) {
+						if ( exchange.returns().loaded() )
+							for ( const auto& actor : visible )
+								if ( actor.instance == id ) {
+									root.kick( exchange.returns(), id, rites[actor.action].base, actor.pos,
+											   forms[actor.action].radius );
+									break;
+								}
+						if ( root.active() )
+							root.advance( dt, [&]( V3 from, V3 to, float radius ) {
+								return world ? world->collide( from, to, radius ) : to;
+							} );
+					},
+					cover,
+					{ stroke.instance, departure ? departure->actor.instance : 0u, stroke.interrupted } );
 	if ( dt > 0 && exchange.changedOwner() )
 		pursuit.reset();
 	if ( dt > 0 && !exchange.sampling() )
@@ -1062,7 +1050,8 @@ void Procession::RegisterContact( Cast& cast ) const {
 			const auto pose = kiln::joints( actor.load, actor.phase );
 			auto body = [&]( int chart, float below, float radius, float height ) {
 				const V3 p = kiln::site( pose, chart );
-				cast.AddApparition( actor.pos + V3{ -p.x, -p.y, p.z - below }, radius, height, actor.instance, uint16_t( chart ) );
+				cast.AddApparition( actor.pos + V3{ -p.x, -p.y, p.z - below }, radius, height, actor.instance,
+									uint16_t( chart ) );
 			};
 			body( 1, 27.f, 26.f, 54.f );
 			body( 2, 16.f, 18.f, 34.f );
@@ -1085,9 +1074,11 @@ void Procession::RegisterContact( Cast& cast ) const {
 			for ( const auto& pad : pose.pad ) {
 				station += 2;
 				if ( pad.front.w < 1.f )
-					cast.AddApparition( actor.pos + fall::world( pad.front.xyz ) - V3{ 0, 0, 18 }, 12.f, 24.f, actor.instance, station - 1 );
+					cast.AddApparition( actor.pos + fall::world( pad.front.xyz ) - V3{ 0, 0, 18 }, 12.f, 24.f,
+										actor.instance, station - 1 );
 				if ( pad.centre.w < 1.f )
-					cast.AddApparition( actor.pos + fall::world( pad.centre.xyz ) - V3{ 0, 0, 8 }, 9.f, 16.f, actor.instance, station );
+					cast.AddApparition( actor.pos + fall::world( pad.centre.xyz ) - V3{ 0, 0, 8 }, 9.f, 16.f,
+										actor.instance, station );
 			}
 		}
 		return;
@@ -1120,8 +1111,10 @@ void Procession::RegisterContact( Cast& cast ) const {
 				const auto heel = vow::site( pose, link, V3{ 0, 0, -18 } );
 				const auto toe =
 					vow::site( pose, link == vow::RightFoot ? vow::RightToe : vow::LeftToe, V3{ 7, 0, -3 } );
-				cast.AddApparition( actor.pos + vow::turn( heel ), 14.f, 31.f, actor.instance, uint16_t( link == vow::RightFoot ? 1 : 3 ) );
-				cast.AddApparition( actor.pos + vow::turn( toe ), 12.f, 14.f, actor.instance, uint16_t( link == vow::RightFoot ? 2 : 4 ) );
+				cast.AddApparition( actor.pos + vow::turn( heel ), 14.f, 31.f, actor.instance,
+									uint16_t( link == vow::RightFoot ? 1 : 3 ) );
+				cast.AddApparition( actor.pos + vow::turn( toe ), 12.f, 14.f, actor.instance,
+									uint16_t( link == vow::RightFoot ? 2 : 4 ) );
 			}
 		}
 		return;

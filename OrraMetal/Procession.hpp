@@ -72,11 +72,12 @@ public:
 	// the same barrier, including quiet intervals, so the next contact
 	// can be fitted against the actual prior simulation pose.
 	void resolveEnvironment( const Registry& world, auto& dynamics, const Receiver& recipient, V3 root,
-							 const impact::Injuries& player ) {
+							 const impact::Injuries& player, const physics::travel::Stops& stops = {} ) {
 		dynamics.deliver( [&]( const physics::Arrival& a ) {
 			environment( world, a, dynamics.drivenSites(), recipient, root, player );
 		} );
-		rememberContacts( recipient, root );
+		exchange.resolveStops( world, stops, recipient, root, player );
+		rememberPalm();
 	}
 	bool interact( V3 player );
 	EncounterCue prompt() const;
@@ -131,14 +132,6 @@ private:
 	int campaignCount = 0;
 	impact::HandReceiver handReceiver;
 	impact::Exchange exchange;
-	// No pose pointers into a renderer or an earlier registry.
-	struct PriorReceiver {
-		Entity owner{};
-		V3 root{};
-		float yaw = 0;
-		std::shared_ptr<const combat::ReceivingSkin> skin;
-		combat::ReceivingPose pose{};
-	} receiverFrame;
 	struct PriorPalm {
 		Entity owner{};
 		V3 root{};
@@ -146,7 +139,7 @@ private:
 		applause::Aim aim{};
 		BodyLoad load{};
 	} palmFrame;
-	void rememberContacts( const Receiver& recipient, V3 root );
+	void rememberPalm();
 	void environment( const Registry&, const physics::Arrival&, std::span<const physics::Probe>,
 					  const Receiver&, V3, const impact::Injuries& );
 	uint64_t settledSerial = 0;

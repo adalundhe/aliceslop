@@ -174,7 +174,8 @@ void stepPhysics( const Receiver& recipient ) {
 	const auto begin = Clock::now();
 	dynamics.step( city, rig, recipient, cast, procession, entities );
 	const auto settled = procession.enemyEvents().size();
-	procession.resolveEnvironment( entities, dynamics, recipient, rig.position, rig.injuries() );
+	procession.resolveEnvironment( entities, dynamics, recipient, rig.position, rig.injuries(),
+								   rig.wallStops() );
 	const auto& events = procession.enemyEvents();
 	if ( events.size() > settled ) {
 		dynamics.lateEffects( entities, events );

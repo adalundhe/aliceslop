@@ -48,6 +48,7 @@ TEST_NAMES += BenchFloodTest DrainContinuityTest DrainageTest HydraulicResolutio
 TEST_NAMES += ContactExchangeTest TravelWitness FabricResponseTest GuardTransferTest PanelAddressTest
 TEST_NAMES += TensileLinkTest FabricConditionTest FabricContactTest WallPatchTest ArrestSurfaceTest
 TEST_NAMES += ForcePathTest
+TEST_NAMES += GuardWallTest
 TEST_NAMES += PaviorTest
 TEST_NAMES += PavementSectionTest SurfaceLiquidTest LayerExchangeTest
 TEST_NAMES += PavementFlowTest PoreSurfaceTest
@@ -61,6 +62,7 @@ $(OUT)/PanelAddressTest: $(OUT)/Nell.o $(OUT)/Groom.o $(OUT)/Lids.o
 $(OUT)/TravelWitness $(OUT)/StormPortTest $(OUT)/HungIronTest $(OUT)/ReliefTest: $(OUT)/City.o
 $(OUT)/BenchFloodTest $(OUT)/DrainContinuityTest $(OUT)/DrainageTest $(OUT)/HydraulicResolutionTest $(OUT)/RoofHeatTest $(OUT)/StormService $(OUT)/StreetDryTest $(OUT)/StreetInventoryTest: $(OUT)/City.o
 $(OUT)/EnvironmentDriveTest: $(OUT)/Physics.o
+$(OUT)/GuardWallTest: $(OUT)/Groom.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)
 $(OUT)/EnvironmentDriveTest $(OUT)/ArrivalSurfaceTest $(OUT)/RestResumeTest $(OUT)/CrouchTest $(OUT)/RecoveryStepTest: $(OUT)/Groom.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)
 
 $(OUT)/TreadBindingTest $(OUT)/PhysicsTest $(OUT)/DriveTest: $(OUT)/Physics.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)
