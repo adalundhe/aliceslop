@@ -2191,10 +2191,13 @@ struct Engine {
 		[e setFragmentBuffer:physicsPages[physicsSlot].priorBench offset:0 atIndex:22];
 		[e setFragmentBuffer:physicsPages[physicsSlot].layers offset:0 atIndex:9];
 		[e setFragmentBuffer:physicsPages[physicsSlot].film offset:0 atIndex:16];
-		// Slots 29–36 are reserved for lighting and 39 for district cover.
-		static_assert( Shot::textures.size() <= 30 );
-		for ( size_t i = 0; i < maps.size(); i++ )
-			[e setFragmentTexture:maps[i] atIndex:( i < 28 ? i + 1 : 37 + i - 28 )];
+		// 1–28, 37–38 and 47 are the three material ranges. Keep all
+		// lighting, district and stock bindings independent.
+		static_assert( Shot::textures.size() == 31 );
+		for ( size_t i = 0; i < maps.size(); i++ ) {
+			const size_t slot = i < 28 ? i + 1 : ( i < 30 ? 37 + i - 28 : 47 );
+			[e setFragmentTexture:maps[i] atIndex:slot];
+		}
 		actorHistory.begin( cut );
 		drifts.next = {};
 		M4 inverse = simd_inverse( view.now.clip );

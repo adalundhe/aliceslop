@@ -1,30 +1,31 @@
 #import <MetalKit/MetalKit.h>
-#include <array>
+#include "../SurfaceMaps.hpp"
+#include <vector>
 #include <bit>
 #include <cstdio>
 #include <stdexcept>
 
-// SideChart.py writes four independent 8-bit data channels in each bank.
+// SideChart and DermalGrain each store four independent scalar fields.
 // Compare every base-level byte, including RGB where the fourth channel is zero.
 static void Check( const char* path ) {
-	constexpr size_t width = 1536, height = 1024, pitch = 4 * width, bytes = pitch * height;
+	const std::string_view location( path );
+	const auto name = location.substr( location.find_last_of( '/' ) + 1 );
+	const auto* field = std::find_if( std::begin( orra::surfaceMaps ), std::end( orra::surfaceMaps ),
+									  [name]( const auto& map ) { return map.name == name; } );
+	if ( field == std::end( orra::surfaceMaps ) )
+		throw std::runtime_error( "Unregistered material field" );
+	const size_t width = field->width, height = field->height, pitch = 4 * width, bytes = pitch * height;
 	auto gpu = MTLCreateSystemDefaultDevice();
 	if ( !gpu )
 		throw std::runtime_error( "Metal device unavailable" );
 	MTKTextureLoader* loader = [[MTKTextureLoader alloc] initWithDevice:gpu];
-	NSDictionary* config = @{
-		MTKTextureLoaderOptionSRGB : @NO,
-		MTKTextureLoaderOptionGenerateMipmaps : @YES,
-		MTKTextureLoaderOptionOrigin : MTKTextureLoaderOriginTopLeft
-	};
+	NSDictionary* config = orra::textureOptions( false );
 	NSError* error = nil;
 	auto url = [NSURL fileURLWithPath:[NSString stringWithUTF8String:path]];
 	auto texture = [loader newTextureWithContentsOfURL:url options:config error:&error];
 	if ( !texture )
 		throw std::runtime_error( error ? error.localizedDescription.UTF8String : "Texture load failed" );
-	if ( texture.width != width || texture.height != height ||
-		 texture.mipmapLevelCount != size_t( std::bit_width( width ) ) )
-		throw std::runtime_error( "Expected a 1536 x 1024 chart with a complete mip chain" );
+	field->requireLayout( texture );
 	const bool bgra = texture.pixelFormat == MTLPixelFormatBGRA8Unorm;
 	if ( !bgra && texture.pixelFormat != MTLPixelFormatRGBA8Unorm )
 		throw std::runtime_error( "Expected linear RGBA8 or BGRA8 storage" );
@@ -56,7 +57,7 @@ static void Check( const char* path ) {
 		throw std::runtime_error( "GPU readback failed" );
 
 	const auto* actual = static_cast<const unsigned char*>( buffer.contents );
-	std::array<unsigned char, pitch> row;
+	std::vector<unsigned char> row( pitch );
 	size_t partial = 0, mismatches = 0;
 	for ( size_t y = 0; y < height; ++y ) {
 		if ( std::fread( row.data(), 1, pitch, stdin ) != pitch )

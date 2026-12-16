@@ -101,7 +101,7 @@ inline ShotDigest takeDigest( uint64_t tick, uint64_t motor, uint64_t pose, uint
 // immutable receipt identifier. Never fingerprint files on a frame tick.
 class Shot {
 public:
-	static constexpr std::array<const char*, 30> textures = {
+	static constexpr std::array<const char*, 31> textures = {
 		"NellPigment.png",		  "NellDetail.png",		  "NellOrbit.png",		"NellWindowTone.png",
 		"NellWindowResponse.png", "NellWindowRelief.png", "NellWindowFilm.png", "NellFreckle.png",
 		"NellWindowIris.png",	  "NellFanlight.png",	  "Cloth_diff.jpg",		"Cloth_nor_dx.jpg",
@@ -109,7 +109,7 @@ public:
 		"Brick_diff.jpg",		  "Brick_nor_dx.jpg",	  "Wood_diff.jpg",		"NellSideDermis.png",
 		"NellSideZones.png",	  "OrraStratum.png",	  "OrraLividity.png",	"OrraLamella.png",
 		"OrraFracture.png",		  "NellOralResponse.png", "NellOralRelief.png", "Cloth_arm.jpg",
-		"NellMicrorelief.png",	  "NellWeave.png" };
+		"NellMicrorelief.png",	  "NellWeave.png",		  "NellDermalGrain.png" };
 	Shot() : build( NSProcessInfo.processInfo.environment[@"ORRA_BUILD_ID"] ) {
 		if ( build )
 			verifyBuild();

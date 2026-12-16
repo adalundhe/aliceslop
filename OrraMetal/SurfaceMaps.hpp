@@ -32,7 +32,7 @@ inline constexpr SurfaceMap surfaceMaps[] = {
 	{ "NellWindowTone.png", 2048, 2048 }, { "NellWindowResponse.png", 2048, 2048 },
 	{ "NellWindowFilm.png", 2048, 2048 }, { "NellSideDermis.png", 1536, 1024 },
 	{ "NellSideZones.png", 1536, 1024 },  { "NellMicrorelief.png", 2048, 2048 },
-	{ "NellWeave.png", 2048, 2048 } };
+	{ "NellWeave.png", 2048, 2048 },	  { "NellDermalGrain.png", 2048, 2048 } };
 
 inline NSDictionary* textureOptions( bool srgb ) {
 	return @{

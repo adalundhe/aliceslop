@@ -1193,10 +1193,92 @@ kernel void readSetting(uint id[[thread_position_in_grid]],const device SettingR
 
 // Matched to Art/nell_skin_optics.py. Specular already integrates the
 // coat. The narrow peak and broad shoulder share one normal reflectance.
-float3 skinReflection(float3 n,float3 l,float3 view,float rough,float3 f0,float scatter){
+float3 threadReturn(float3 n,float3 l,float3 v,float r,float3 f0,float4 warp);
+float3 skinReflection(float3 n,float3 l,float3 view,float rough,float3 f0,float scatter,float4 axis){
     float narrow=mix(1.f,.54f,saturate((scatter-.10f)*10.f));
+    // Reuse the existing equal-area elliptical GGX kernel on the dry
+    // cuticle only. Orthogonal tangent widths have a constant product.
+    if(axis.w>0.f){
+        axis.xyz=unit(axis.xyz-n*dot(n,axis.xyz));
+        float3 top=threadReturn(n,l,view,rough*narrow,f0,axis);
+        return mix(distribution(n,l,view,rough,f0),top,.24f);
+    }
     return mix(distribution(n,l,view,rough,f0),distribution(n,l,view,rough*narrow,f0),.24f);
 }
+// Transform the painted slopes with the inverse surface differential.
+// For a rigid surface this is the identity. A compressed furrow steepens
+// across its width but retains the relief running along its length.
+inline float3 tissueRelief(float3 p,float3 rest,float3 n,float3 detail){
+    float3 x=dfdx(p),y=dfdy(p),a=dfdx(rest),b=dfdy(rest);
+    float3 U=cross(y,n),W=cross(n,x);
+    float d=dot(U,x);
+    float inverse=d/(d*d+1.e-15f);
+    float3 slope=detail-n*dot(n,detail);
+    float3 origin=(a*dot(U,slope)+b*dot(W,slope))*inverse;
+    float3 pushed=(U*dot(a,origin)+W*dot(b,origin))*inverse;
+    float area=length(cross(x,y));
+    float support=smoothstep(.14f,.61f,abs(d)/max(area,1.e-10f));
+    float3 shift=pushed-slope;
+    return unit(detail+shift*(.5f*support*min(1.f,.13f/max(1.e-6f,length(shift)))));
+}
+// Wrap diffuse irradiance through the shallow tissue only. The squared
+// denominator normalises each band over a sphere of incident directions.
+inline float3 tissueCosine(float nl,float scatter){
+    const float3 radius=float3(.48f,.21f,.10f);
+    float3 width=1.f+radius;
+    float3 integrated=max(0.f,nl+radius)/(width*width);
+    return mix(float3(saturate(nl)),integrated,saturate(scatter));
+}
+// Real upper and lower lid skin, lashes and the protected orbit retain
+// their original pigment, optical coefficients and fold response. Positions
+// are in the fitted NP01 frame, in cm. Fade the boundary across the malar.
+// The first input is the same Rest influence used to blend the two charts.
+inline float frontSkin(float rest,float3 cm,float lid){
+    float2 delta=float2(abs(cm.y),cm.z)-float2(3.13f,155.30f);
+    float2 orbit=delta/float2(1.97f,1.11f);
+    float clear=smoothstep(.95f,2.24f,dot(orbit,orbit));
+    return rest*clear*(1.f-smoothstep(.01f,.21f,lid));
+}
+
+// A skin pore is a converging pair of normals on the same chart.
+// Transform their divergence back into Rest coordinates, including the
+// orientation of mirrored charts. A collapsed or distant chart is flat.
+inline float poreRelief(float2 uv,float2 slope){
+    float2 dx=2048.f*dfdx(uv),dy=2048.f*dfdy(uv);
+    float2 u=dfdx(slope),v=dfdy(slope);
+    float det=dx.x*dy.y-dx.y*dy.x;
+    float span=max(dot(dx,dx),dot(dy,dy));
+    float trace=u.x*dy.y-v.x*dx.y+v.y*dx.x-u.y*dy.x;
+    float convergence=-trace*det/(det*det+.009f*span*span+1.e-9f);
+    return clamp(convergence,-.22f,.22f)*(1.f-smoothstep(1.44f,12.25f,span));
+}
+
+// Pigment below the specular interface. The broad vascular tint stays in
+// WindowTone. Preserve the high frequency pigment on each ridge, remove
+// part of the correlated RGB carrier at 0.3 to 3 mm and retain both the
+// face-scale tone and the warm scatter field. A brow hair is never skin.
+inline float3 basalSkin(float3 skin,float3 medium,float3 wide,float flush,float sockets){
+    float3 granules=skin-medium;
+    float3 mid=medium-wide;
+    float neutral=clamp(mid.g,-.048f,.048f);
+    float3 carrier=neutral*float3(1.30f,1.f,.894f);
+    float3 foundation=skin-.71f*carrier+.18f*granules;
+    float vascular=saturate(flush+.29f*sockets);
+    float3 tint=mix(float3(1.175f,1.112f,.969f),float3(1.152f,1.056f,.927f),vascular);
+    return max(float3(.001f),foundation*tint);
+}
+
+// The two authored maps share each site's original outline. The wider
+// sample contributes a local stain in a group, but does not grow new
+// freckles or cut pores out of the diffuse light. Thickness is in
+// relative optical density and decreases at the edge of a pale mark.
+inline float stainCoverage(float mark,float broad,float group){
+    float density=smoothstep(.006f,.117f,group);
+    float thickness=.81f*mark+.16f*broad+.03f*group;
+    float pooled=mix(.91f,1.27f,density);
+    return min(.67f,thickness*pooled);
+}
+
 // Two fixed bands on the original Rest projection. The warp is the
 // quarter turn of the deformed chart's U tangent as in NellTextile.ush.
 float fabricThread(float2 p){
@@ -1295,6 +1377,52 @@ float3 sideGradient(float3 p,float3 n,float ridge){
     slope*=det/(det*det+1.e-14f);
     return slope*min(1.f,.24f/max(.00001f,length(slope)));
 }
+// Dry cutaneous relief lives in millimetres in the same fitted bind frame
+// as the anatomical side fields. Three oblique projections let the grain
+// turn into concave folds and continue under the jaw without UV poles.
+// Only signed material residuals repeat. Region masks stay on the body.
+struct CutaneousDetail {
+    float3 normalOffset;
+    float grain, melanin, region;
+};
+inline CutaneousDetail skinGrain(texture2d<float> atlas, float3 mm, float3 normal,
+                                 float3 world, float3 n) {
+    constexpr sampler sampleGrain(coord::normalized,address::repeat,filter::linear,
+                                  mip_filter::linear,max_anisotropy(4));
+    constexpr float3 u = float3(.8f,-.6f,0.f);
+    constexpr float3 v = float3(.519615242f,.692820323f,.5f);
+    constexpr float3 w = float3(-.3f,-.4f,.866025404f);
+    float3 uvw = float3(dot(u,mm),dot(v,mm),dot(w,mm))*(1.f/180.f);
+    float3 a = float3(dot(u,normal),dot(v,normal),dot(w,normal));
+    a *= a;
+    a *= a;
+    a /= max(1.e-7f,a.x+a.y+a.z);
+    const float4 bias = float4(128.f/255.f,128.f/255.f,128.f/255.f,0.f);
+    float4 yz = atlas.sample(sampleGrain,uvw.yz+float2(.18f,.32f))-bias;
+    float4 zx = atlas.sample(sampleGrain,uvw.zx+float2(.59f,.91f))-bias;
+    float4 xy = atlas.sample(sampleGrain,uvw.xy+float2(.73f,.27f))-bias;
+    // Keep high-frequency contrast through an oblique blend but let
+    // individual pigment deposits thin instead of duplicating their mass.
+    float restore = rsqrt(max(.3333f,dot(a,a)));
+    float3 projected = float3(a.y*zx.g+a.z*xy.r, a.z*xy.g+a.x*yz.r, a.x*yz.g+a.y*zx.r);
+    float3 restSlope = (u*projected.x+v*projected.y+w*projected.z)*(restore*(255.f/384.f));
+    float3 X = dfdx(world), Y = dfdy(world);
+    float3 P = cross(Y,n), Q = cross(n,X);
+    float det = dot(P,X);
+    float3 offset = P*dot(dfdx(mm),restSlope) + Q*dot(dfdy(mm),restSlope);
+    offset *= .1f*det/(det*det+1.e-14f);
+    offset *= min(1.f,.235f*rsqrt(max(1.e-9f,dot(offset,offset))));
+    float2 material = yz.ba*a.x + zx.ba*a.y + xy.ba*a.z;
+    material.y *= mix(1.f, restore, .58f);
+    // At 180 mm per tile the sixth mip spans 5.625 mm per cell.
+    // Average the blue pigment carrier independently of fine freckle coverage.
+    float3 carrier = float3(atlas.sample(sampleGrain,uvw.yz+float2(.18f,.32f),level(6.f)).b,
+                            atlas.sample(sampleGrain,uvw.zx+float2(.59f,.91f),level(6.f)).b,
+                            atlas.sample(sampleGrain,uvw.xy+float2(.73f,.27f),level(6.f)).b);
+    float region = smoothstep(-.031f,.032f,(dot(carrier,a)-bias.b)*restore);
+    return {offset, material.x * (restore*(255.f/1440.f)), material.y, region};
+}
+
 // Four scales of anchored relief on the procession. The cell edge is
 // the distance to a bisector, not an outline painted around each seed.
 // One warp splits into dry glaze, outer skin and exposed fascia.
@@ -1589,6 +1717,7 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         depth2d<float> nearMoon[[texture(33)]],depth2d<float> nearWindow[[texture(34)]],texture3d<half> indirect[[texture(35)]],
         const device uint* transfer[[buffer(14)]],texture3d<float> heavens[[texture(42)]],
         texture2d<float> tissue[[texture(37)]],texture2d<float> weave[[texture(38)]],
+        texture2d<float> dermalGrain[[texture(47)]],
         texture2d_array<float> stockColour[[texture(45)]],texture2d_array<float> stockRelief[[texture(46)]],
         depth2d<float> depth[[texture(0)]],array<texture2d<float>,28> tex[[texture(1)]]){
     const bool town=surfaceDomain==StreetDomain;
@@ -1610,6 +1739,7 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
     constant DistrictMedia& medium=media.records[physicalMedium];
     float rough=a.n.w,metal=0.f,scatter=0.f;
     float3 optics=0.f,chartFields=0.f,sideFields=0.f,socket=0.f;
+    float4 epidermalAxis=0.f;
     SkinFilm residue={};
     bool filmCoat=false;
     float3 albedo=a.c.rgb;
@@ -1671,9 +1801,36 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         float4 micro=tissue.sample(chart,uv);
         float4 film=tex[6].sample(chart,uv);
         float freckles=NellFacialFreckle(NellFreckleCoverage(detail.r,tex[7].sample(chart,uv).r,.765f),detail.r,.765f);
+        // The paired frequencies remain in their original material space
+        // during a turn. The hardware footprint still wins at distance.
+        float rest=player&&mat==11?frontSkin(saturate(a.c.a),a.bindCm,mask.g):0.f;
+        float surface=rest*smoothstep(.125f,.358f,pigment.r);
+        float3 basePigment=pigment;
+        float3 midTone=tex[0].sample(chart,uv,bias(1.74f)).rgb;
+        float3 wide=tex[0].sample(chart,uv,bias(4.84f)).rgb;
+        float broad=tex[1].sample(chart,uv,bias(1.53f)).r;
+        float group=tex[1].sample(chart,uv,bias(3.86f)).r;
+        float stain=stainCoverage(freckles,.765f*broad,.765f*group);
+        float3 clean=basalSkin(pigment,midTone,wide,detail.g,mask.r);
+        pigment=mix(pigment,clean,surface);
+        // Orbit.r is the lower vascular bed. Protect the true rim on
+        // both sides, preserve its cast shadow and leave the eyelid out.
+        // The recorded pigmentation has a blue excess in this zone.
+        // Correct it independently of the keratin and shading response.
+        float bed=player&&mat==11?saturate(a.c.a)*mask.r:0.f;
+        bed*=1.f-smoothstep(154.26f,154.62f,a.bindCm.z);
+        bed*=1.f-smoothstep(.005f,.075f,mask.g);
+        float3 finePigment=basePigment-midTone;
+        float3 cushion=wide*float3(1.088f,1.161f,.952f)+.84f*finePigment;
+        pigment=mix(pigment,max(float3(.001f),cushion),.84f*bed);
+
         pigment=mix(pigment,float3(.552,.181,.138),.3f*detail.g);
         pigment=mix(pigment,float3(.323,.063,.067),.74f*detail.b);
-        pigment*=1.f-float3(.52,.69,.74)*freckles;
+        float3 oldInk=1.f-float3(.52,.69,.74)*freckles;
+        float3 chestnut=exp2(-stain*float3(.616f,1.137f,1.51f));
+        float exposedPigment=max(surface,bed);
+        pigment*=mix(oldInk,chestnut,exposedPigment);
+        freckles=mix(freckles,.91f*stain,exposedPigment);
         float3 gain=2.f*mix(tone.rgb,warm,saturate(.32f+.46f*mask.r+.29f*mask.b));
         gain*=1.f+float3(.14,.085,.067)*mask.r-.11f*mask.g;
         bool lip=mat==13;
@@ -1681,6 +1838,7 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         float3 local=mix(float3(.47f,.32f,.30f),response,influence);
         float3 bump=0.f;
         float weight=influence;
+        float2 lateralClimate=float2(.17f,.027f);
         if(!lip){
             // Pigment remains on Rest. SideChart.py projects only Night's
             // own dry skin fields. Never stamp the front paint onto the ear.
@@ -1696,22 +1854,58 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
                         *(1.f-smoothstep(1.f,3.f,depthError));
             float side=(1.f-influence)*valid;
             sideFields=float3(influence,side,valid);
-            // Match the dry response in Art/nell_window_maps.py. The side
-            // chart has no separate paint, brow scar or lip mask.
+            // The anatomical lookup stores the outer sheet only. The
+            // continuation follows the actual skin, also at hidden depths.
+            // Separate anatomical coverage from the Rest pigment blend.
+            float continuation = 1.f-influence;
+            CutaneousDetail pore = skinGrain(dermalGrain,mm,float3(a.restNormal),p,n);
             float warmWeight=(.68f*skin.r+.29f)*.91f;
             float flow=zone.r*(1.24f*skin.g+.31f)*.65f;
             float3 sideGain=(1.f+float3(.175f,.058f,-.058f)*warmWeight)
                           *(1.f+float3(.205f,-.171f,-.22f)*flow);
-            gain=mix(gain,sideGain,side);
+            float3 innerGain=1.f+float3(.175f,.058f,-.058f)*(.63f*.91f);
+            gain=mix(gain,mix(innerGain,sideGain,valid),continuation);
             float spread=.112f*zone.b-.036f+.28f*skin.g-.14f;
             local.r+=spread*side;
             local.b+=side*(.30f*(.90f*(1.18f-.25f*zone.b)-1.f)+.027f*skin.a);
-            tone.a=mix(tone.a,.09f+.87f*saturate(3.63f*skin.g-1.40f),side);
-            film.r=mix(film.r,skin.a,side);
-            mask*=1.f-side;
-            freckles*=1.f-side;
-            weight+=side;
-            bump=sideGradient(p,n,skin.b)*(1.36f*zone.g*side);
+            tone.a=mix(tone.a,mix(.435f,.09f+.87f*saturate(3.63f*skin.g-1.40f),valid),continuation);
+            film.r=mix(film.r,mix(.043f,skin.a,valid),continuation);
+            socket*=influence;
+            mask*=influence;
+            // Vary spot strength with the cheek, nape, and pinna, retaining
+            // the marks near the hairline without projecting orbital paint.
+            float sun=smoothstep(1442.f,1530.f,mm.z)*smoothstep(-53.f,39.f,mm.x);
+            float pinna=smoothstep(61.f,70.f,abs(mm.y))*(1.f-smoothstep(14.f,28.f,abs(mm.x)))*
+                        smoothstep(1517.f,1531.f,mm.z)*(1.f-smoothstep(1593.f,1608.f,mm.z));
+            // Stronger cores, feathered satellites. Keep the mip-averaged
+            // density on distant surfaces rather than thresholding it.
+            float coarse=saturate(1.f-.5f*(length(dfdx(mm))+length(dfdy(mm))));
+            float3 restN=unit(float3(a.restNormal));
+            float fold=cutaneousFold(a.bindCm,restN,1.f),convex=cutaneousFold(a.bindCm,-restN,1.f);
+            // Pigment thins below the jaw, particularly on downward-facing
+            // skin. The low band comes from the same filtered rest texture.
+            float ridge=1.f-smoothstep(1490.f,1556.f,mm.z);
+            float underside=ridge*smoothstep(.08f,.72f,-restN.z);
+            float core=pore.melanin*(1.85f+.79f*coarse*smoothstep(.045f,.30f,pore.melanin));
+            float clusters=mix(1.f,.80f+.51f*pore.region,ridge);
+            float density=(.36f+.72f*sun)*clusters*(1.f-.54f*underside-.17f*ridge)*(1.f-.48f*pinna);
+            float speck=min(.80f,core*rsqrt(1.f+1.05f*core*core)*density);
+            float thin=continuation*pinna*(.41f+.59f*convex)*(1.f-.39f*fold);
+            gain*=1.f+thin*float3(.247f,-.061f,-.082f);
+            local.g+=.113f*thin;
+            local.r-=.082f*thin;
+            float jaw=1.f-smoothstep(1482.f,1541.f,mm.z);
+            // Dust affinity belongs to the tissue. Actual sediment, retention
+            // and removal in rain are still evaluated by laySkinFilm.
+            lateralClimate=float2(.24f+.15f*convex+.13f*fold,.083f+.22f*fold+.117f*jaw+.047f*pinna);
+
+            freckles=mix(freckles,speck,continuation);
+            albedo*=max(.72f,1.f+float3(2.53f,2.81f,3.03f)*pore.grain)*
+                    (1.f-float3(.585f,.791f,.873f)*speck);
+            local.r+=continuation*clamp(.92f*pore.grain,-.10f,.1f);
+            local.b+=continuation*(.28f*pore.grain);
+            weight=1.f;
+            bump=sideGradient(p,n,skin.b)*(.86f*zone.g*side) - pore.normalOffset*(1.12f*continuation);
         }
         albedo=mix(albedo,pigment,influence)*gain*(1.f+float3(.14,-.05,-.06)*v.now.frame.w);
         // Keep sebum in dry light. The side bank contains oil but no
@@ -1726,6 +1920,19 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         float extension=smoothstep(1.01f,1.35f,area);
         float2 tissueResponse=NellTissueResponse(local.r,micro.a,influence,crease,extension,float(lip),film.a);
         float2 slope=NellTissueNormal(relief.x,relief.y,micro.r,micro.g,influence,tissueResponse.y,float(lip));
+        // A dry pore and its lip do not present a flat surface to light.
+        // Retain the original broad lobe. Steepen the small independent
+        // normal only where it is resolved and keep flux off its floor.
+        float2 painted=(slope-.5f)*float2(2.f,-2.f);
+        float2 base=(2.f*relief-1.f)*(.92f*influence*(lip?.77f:.95f));
+        float2 small=painted-base;
+        float reliefSign=poreRelief(uv,painted);
+        float well=smoothstep(.022f,.152f,reliefSign);
+        float shoulder=smoothstep(.026f,.164f,-reliefSign);
+        float2 raised=2.37f*small+(.24f+.14f*shoulder)*painted;
+        raised*=min(1.f,.074f/max(1.e-6f,length(raised)));
+        slope+=surface*raised*float2(.5f,-.5f);
+        albedo*=1.f+surface*(.047f*shoulder-.093f*well);
         if(debugMaterials){
             // tissue shows both independent optical fields and Rest coverage.
             // pores isolates applied top-down U,V slopes and width change.
@@ -1738,12 +1945,13 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         local.r=tissueResponse.x;
         albedo*=NellTissueColour(micro.b,influence,crease,float(lip));
         // Shared positive-V Blender normal to Metal’s top-down Rest chart.
-        n=unit(localNormal(p,n,uv,float3((slope-.5f)*float2(2.f,-2.f),1.f),1.f)-bump);
+        float3 tissueN=unit(localNormal(p,n,uv,float3((slope-.5f)*float2(2.f,-2.f),1.f),1.f)-bump);
+        n=tissueRelief(p,a.bindCm,n,tissueN);
         if(lip){
             scatter=local.g*(1.f-.77f*film.a);
             optics=NellVermilionFilm(1.01f*local.r,level,influence,scatter,film.a,0.f);
         }else{
-            float2 climate=mix(float2(.17f,.027f),film.gb,influence);
+            float2 climate=mix(lateralClimate,film.gb,influence);
             residue=laySkinFilm(p,a.bindCm,float3(a.restNormal),float4(a.exposure),ComplexionFilm,
                                 0,climate,oil,crease,1.f,albedo,n);
             scatter=NellSkinDiffusion(local.g,residue.load.y,freckles,0.f,.10f*mask.r);
@@ -1788,6 +1996,41 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         float blink=orbit*saturate((area-1.04f)*2.46f);
         albedo*=1.f+blink*float3(.078,.061,.05);
         rough=clamp(rough+.043f*blink+.039f*strain-.024f*os,.076f,.92f);
+        // The existing diffuse and reflected paths see the same produced
+        // water. Only uncovered skin contributes the dry keratin finish.
+        // Film.r is oil predisposition, tone.a is the fraction of broken
+        // patches. The independent micro matte map picks each ridge.
+        // Reallocate the existing reflection, with no extra view light.
+        float bare=surface*(1.f-residue.load.x)*(1.f-residue.load.y);
+        float sebum=smoothstep(.061f,.46f,film.r);
+        float flakes=saturate(.45f*tone.a+.55f*saturate(1.f-2.25f*(micro.a-.334f)));
+        float lipid=saturate(.083f+.47f*sebum+.22f*mask.b+.39f*flakes-.33f*well+.135f*shoulder);
+        // The source gloss field stays strong across the philtrum
+        // and glabella. A dry return broadens in downward-facing folds
+        // and across the frontalis. Use the fitted anatomy in cm.
+        float height=a.bindCm.z;
+        float frontalis=smoothstep(155.74f,157.82f,height);
+        float groove=(1.f-smoothstep(151.34f,152.43f,height))*
+                     (1.f-smoothstep(1.2f,2.21f,abs(a.bindCm.y)));
+        float underside=saturate(-float(a.restNormal.z));
+        float retain=(1.f-.52f*frontalis)*(1.f-.91f*groove)*(1.f-.43f*underside);
+        float polished=rough*mix(1.f,mix(.946f,.482f,lipid),retain);
+        // The transverse direction follows the deformed Rest surface.
+        // Degenerate charts and the covered margins keep isotropic GGX.
+        float3 across=dfdx(p)*dfdy(uv.y)-dfdy(p)*dfdx(uv.y);
+        float area2=dot(across,across);
+        float align=bare*(.12f+.24f*frontalis+.22f*crease);
+        float support=smoothstep(1.e-17f,1.e-13f,area2);
+        epidermalAxis=float4(unit(across),min(.48f,align)*support);
+        // Add unresolved normal variance before converting GGX alpha
+        // squared back to width. Leave the wet film and the mouth intact.
+        float2 ux=dfdx(painted),uy=dfdy(painted);
+        float aa=.094f*min(.036f,max(dot(ux,ux),dot(uy,uy)));
+        float alpha=polished*polished;
+        float restored=sqrt(sqrt(alpha*alpha+aa));
+        float floorWidth=.319f+.112f*frontalis+.17f*groove;
+        rough=mix(rough,clamp(restored,floorWidth,.86f),bare);
+
     } else if(fingerSkin){
         // The Rest chart deliberately samples the bare lateral strips of
         // Complexion. The pad seam crossfades to continuous HC01 pigment.
@@ -2495,9 +2738,23 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
     // Broad indirect return from equal-strength lamps at the portrait limit.
     if(portrait)sum+=diffuse*float3(.99,.835,.748)*(.17f*.35f*diffuseAccess*maps.hair.w);
     float3 dermis=sum+skyLight*diffuse;
+    if(face){
+        // Keep the dry microfilm and actual lamp, sky, shadow and weather
+        // separate from the colour that will be diffused across the face.
+        float3 transmitted=sky*open*v.direct.rgb*diffuse*(tissueCosine(dot(n,moon),scatter)-fill);
+        dermis+=transmitted;
+        sum+=transmitted;
+        float3 ray=reflect(-V,n);
+        float horizon=pow(1.f-saturate(dot(n,V)),5.f);
+        float3 facing=mix(f0,float3(1.f),horizon*(1.f-rough));
+        float3 field=air::environment(ray,v)*daylight::skyReturn(broadLight,v);
+        float share=saturate(optics.z);
+        float3 light=mix(ambient,field,.55f+.45f*share);
+        sum+=light*sky*diffuseAccess*facing*(1.f-.62f*rough)*(.32f+.68f*open);
+    }
     // Light units bake the Lambert factor into diffuse radiance. Apply
     // the matching pi factor to the normalized GGX skin response.
-    float3 skySpec=(face||fingerSkin)?M_PI_F*skinReflection(n,moon,V,rough,f0,scatter):distribution(n,moon,V,rough+.05f,f0);
+    float3 skySpec=(face||fingerSkin)?M_PI_F*skinReflection(n,moon,V,rough,f0,scatter,epidermalAxis):distribution(n,moon,V,rough+.05f,f0);
     if(textile||plume)skySpec=threadReturn(n,moon,V,rough,f0,warp);
     if(jewellery){
         skySpec=settingReturn(mat==8,n,moon,V,rough+.022f,f0,foil);
@@ -2529,7 +2786,7 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         if(iris)cosine=irisCosine(irisLight,axis,cosine);
         float3 response=distribution(n,axis,V,rough+.05f,f0);
         if(textile||plume)response=threadReturn(n,axis,V,rough,f0,warp);
-        if(face||fingerSkin)response=M_PI_F*skinReflection(n,axis,V,rough,f0,scatter);
+        if(face||fingerSkin)response=M_PI_F*skinReflection(n,axis,V,rough,f0,scatter,epidermalAxis);
         if(raw||glazedCourt||enamel||filmCoat)response+=wetReturn(finish,n,axis,V)*1.86f;
         float3 direct=beam.key*(cosine*access);
         float3 scattered=diffuse*(direct+beam.skylight*diffuseAccess);
@@ -2569,8 +2826,17 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         // The tear film also sees the changing sky between the sources.
         // Integrate that grazing patch, including the moving fringe and
         // occlusion by the actual upper margin, on the clear film alone.
-        sum+=skyFilm(ray,moon,filmWidth)*corneaMask*sky*diffuseAccess*
-             (.22f+.78f*open)*mix(.16f,1.f,globeView.r);
+        float3 wide=skyFilm(ray,moon,filmWidth);
+        float3 surroundings=air::environment(ray,v)*daylight::skyReturn(broadLight,v);
+        float grazing=pow(1.f-saturate(dot(V,cornea)),5.f);
+        float fresnel=.04f+(1.f-.04f)*grazing;
+        float aperture=corneaMask*sky*diffuseAccess*mix(.16f,1.f,globeView.r);
+        // This convex film sees the same angular sky as the city. Resolve
+        // the directional source over the moving cap, never on the iris.
+        float image=lampImage(ray,moon,filmWidth);
+        float3 surround=surroundings*fresnel+wide*(.36f+.64f*grazing);
+        sum+=aperture*(surround*(.22f+.78f*open)+
+             image*open*v.direct.rgb*saturate(dot(cornea,moon)));
     }
     if(pane.b>0.f){
         float cosine=saturate(dot(n,windowL));
@@ -2582,9 +2848,11 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
             for(int i=0;i<4;++i){
                 float3 offset=float3((i&1)?.55f:-.55f,0.f,(i&2)?1.15f:-1.15f);
                 float3 toPane=unit(paneDelta+r*offset);
-                spec+=.25f*M_PI_F*skinReflection(n,toPane,V,rough,f0,scatter)*saturate(dot(n,toPane));
+                spec+=.25f*M_PI_F*skinReflection(n,toPane,V,rough,f0,scatter,epidermalAxis)*saturate(dot(n,toPane));
             }
-            dermis+=pane*diffuse*cosine;
+            float3 projected=face?tissueCosine(dot(n,windowL),scatter):float3(cosine);
+            sum+=pane*diffuse*(projected-cosine);
+            dermis+=pane*diffuse*projected;
         }else if(iris){
             cosine=irisCosine(irisLight,windowL,cosine);
             spec=paneGlint*float3(1.32f,1.61f,1.97f);
@@ -2679,9 +2947,10 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         if(iris)light*=float3(1.f,1.16,1.23);
         float lambert=saturate(nl);
         float3 wrap=mix(float3(lambert),saturate((nl+float3(.58,.28,.16))/float3(1.58,1.28,1.16)),scatter);
+        if(face)wrap=tissueCosine(nl,scatter);
         if(enamel&&diagnostic!=5)wrap+=.41f*saturate(-nl)*finish.cavity;
         if(carrionFly&&mat==52)wrap+=.38f*saturate(-nl);
-        float3 spec=(face||fingerSkin)?M_PI_F*skinReflection(n,L,V,rough,f0,scatter):distribution(n,L,V,rough+.064f,f0);
+        float3 spec=(face||fingerSkin)?M_PI_F*skinReflection(n,L,V,rough,f0,scatter,epidermalAxis):distribution(n,L,V,rough+.064f,f0);
         if(textile||plume){
             spec=threadReturn(n,L,V,rough,f0,warp);
             wrap+=.115f*lace*saturate(-nl);
@@ -3176,6 +3445,12 @@ struct Layer {
     half4 mask [[color(1)]];
     half4 direction [[color(2)]];
 };
+// The colour, depth, tangent and motion moments share one geometric
+// depth origin. Focus breathing does not move strands through one another.
+// Keep the exponent bounded for the half-float accumulation targets.
+inline float shaftMoment(float alpha,float separationCm){
+    return alpha*exp2(clamp(-.75f*separationCm-3.f,-9.f,3.f));
+}
 fragment Layer silk(Fibre a[[stage_in]],constant View& v[[buffer(1)]]) {
     float distance=a.attributes.w;
     // Complementary shoulders integrate a straight subpixel ribbon to
@@ -3189,7 +3464,9 @@ fragment Layer silk(Fibre a[[stage_in]],constant View& v[[buffer(1)]]) {
     float resolved=a.attributes.x*mix(fine,profile,smoothstep(.3f,.7f,a.attributes.x));
     float alpha=min(.985f,resolved);
     float coverage=-log(max(1.f-alpha,.001f));
-    float w=alpha*max(.001f,exp(-.115f*max(0.f,distance-v.focus.x+9.f)));
+    float4 centre=float4(0.f,0.f,float(CrownBaseCm)+.5f*float(CrownCm),1.f);
+    float origin=(v.now.clip*(v.now.model*(v.now.bones[2]*centre))).w;
+    float w=shaftMoment(alpha,distance-origin);
     // The eyelash layer carries the opposite sign for its narrow
     // keratin lobe. Both populations still accumulate optical depth.
     float sigma=a.attributes.z>0.f?-.106f:-a.attributes.z;
@@ -3255,7 +3532,14 @@ inline float3 fibreLight(FibreScatter f,float3 L) {
     float glint=f0*(.158f*inverse)*(1.f+phase)*primary;
     float3 returned=f.base*(.39f+.31f*internal*(1.f+.35f*phase));
     float back=.5f*(1.f-phase);
-    float3 through=f.dyeRoot*(.36f*back*back*internal);
+    // Two transmissions cross the cortex once. Their longitudinal
+    // peak is distinct from the broader internal reflection. Directional
+    // concentration vanishes continuously as crossed locks lose coherence.
+    float tt=(th+.0348995f)*(1.48f*inverse);
+    float axial=exp(-.5f*tt*tt);
+    float forward=back*back;
+    float3 through=f.dyeRoot*forward*mix(.36f*internal,
+        .18f*internal+.72f*axial*forward,f.coherence);
     float3 silky=cl*(returned+glint+through);
     return mix(mix(f.base*.4f+through*.7f,silky,f.coherence),keratin,f.lash);
 }

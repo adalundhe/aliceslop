@@ -11,7 +11,7 @@ xcrun clang++ -std=c++20 -O2 -Wall -Wextra -Werror -fobjc-arc \
     OrraMetal/tests/SideLoad.mm -framework Foundation -framework Metal -framework MetalKit \
     -o "$out/SideLoad"
 status=0
-for image in Art/Surfaces/NellSide{Dermis,Zones}.png; do
+for image in Art/Surfaces/NellSide{Dermis,Zones}.png Art/Surfaces/NellDermalGrain.png; do
     if ! ffmpeg -nostdin -v error -xerror -threads 1 -i "$image" -frames:v 1 \
         -pix_fmt rgba -threads 1 -f rawvideo - | "$out/SideLoad" "$image"; then
         status=1

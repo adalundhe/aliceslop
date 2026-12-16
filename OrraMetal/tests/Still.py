@@ -27,7 +27,7 @@ ASSETS = {"Art/Surfaces/" + name for name in """
     Cloth_diff.jpg Cloth_nor_dx.jpg Hide_diff.jpg Hide_nor_dx.jpg Street_diff.jpg Street_nor_dx.jpg
     Brick_diff.jpg Brick_nor_dx.jpg Wood_diff.jpg NellSideDermis.png NellSideZones.png
     OrraStratum.png OrraLividity.png OrraLamella.png OrraFracture.png
-    NellOralResponse.png NellOralRelief.png Cloth_arm.jpg NellMicrorelief.png NellWeave.png""".split()}
+    NellOralResponse.png NellOralRelief.png Cloth_arm.jpg NellMicrorelief.png NellWeave.png NellDermalGrain.png""".split()}
 ASSETS.add("OrraMetal/ListeningCloth.orra")
 ASSETS.add("Art/Foundry/Fittings.orra")
 ASSETS.add("Art/Foundry/Quarry.orra")
