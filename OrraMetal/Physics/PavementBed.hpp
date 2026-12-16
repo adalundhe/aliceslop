@@ -2,7 +2,7 @@
 #include "HydraulicLining.hpp"
 #include "PavementSediment.hpp"
 #include "Environment/BuildingSkin.hpp"
-#include "Environment/Paviors.hpp"
+#include "PavementLocator.hpp"
 #include <cmath>
 #include <memory>
 
@@ -62,6 +62,7 @@ struct Bed {
 		};
 		std::vector<std::vector<Root>> portion;
 		Grid ground;
+		RainBed::Draft draft;
 		wetting::Fluid reference;
 		explicit Raster( int n )
 			: portion( n * n ), ground( n ),
@@ -85,8 +86,13 @@ struct Bed {
 			a.failureJm2 += w * b.failureJm2;
 			a.compliancePaInv += w * b.compliancePaInv;
 		}
-		template <class At> void facet( V3 u, V3 v, V3 w, const At& at ) {
+		template <class At> void facet( V3 u, V3 v, V3 w, const At& at, bool capture = false ) {
+			std::array<uint32_t, 3> indices{};
+			if ( capture )
+				indices = { draft.add( u ), draft.add( v ), draft.add( w ) };
 			ground.raster( u, v, w, [&]( int k, const Polygon& q, double area ) {
+				if ( capture )
+					draft.include( k, indices );
 				const auto placed = at( centroid( q ) );
 				const Receiver key{ placed.body.id, placed.deposit.id, placed.body.material,
 									placed.deposit.material };
@@ -109,12 +115,16 @@ struct Bed {
 					it->geometry.insert( q.v[0], q.v[j - 1], q.v[j] );
 			} );
 		}
-		void survey( V2 lowCm ) {
+		void survey( V2 lowCm, RainBed* out = nullptr ) {
+			if ( out )
+				draft.clear( unsigned( ground.n ) );
 			clear();
 			street::paviors::visit( lowCm, [&]( V3 a, V3 b, V3 c ) {
-				facet( a, b, c, [&]( V2 p ) { return fabrication::paving( lowCm + p ); } );
+				facet( a, b, c, [&]( V2 p ) { return fabrication::paving( lowCm + p ); }, out != nullptr );
 			} );
 			ground.seal();
+			if ( out )
+				out->bind( draft );
 		}
 	};
 	void finish( const Raster& r ) {

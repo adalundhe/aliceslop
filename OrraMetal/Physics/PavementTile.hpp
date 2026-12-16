@@ -39,7 +39,7 @@ struct ParcelReading {
 // work is bounded by this site's outgoing share. It is a read of the
 // physical response, never another debit, gas release or water source.
 inline float marker( const Block& block, int site, V2 lowCm, wetting::Fluid f, double gravity, uint64_t key,
-					 uint64_t interval, const RainShare& q ) {
+					 uint64_t interval, const RainShare& q, const RainBed* rainBed = nullptr ) {
 	const auto& a = block.film[site];
 	if ( !( q.outgoingJm2 > 0. && q.outgoingRadiusM > 0. && a.radialJm2 > 0.f && a.depthM > 0.f &&
 			a.covered > 0.f && gravity > 0. && f.densityKgM3 > 0. ) )
@@ -55,7 +55,9 @@ inline float marker( const Block& block, int site, V2 lowCm, wetting::Fluid f, d
 	if ( a.covered < 1.f || wetMm < 250.f * a.depthM ) {
 		const V2 offset = ( V2{ float( bits & 31u ), float( bits >> 5 ) } + .5f ) / 32.f;
 		const V2 home = V2{ float( site % n ), float( site / n ) } + offset;
-		wetMm = 1000.f * a.headM - 10.f * street::paviors::bed( lowCm + home * ( 50.f / n ) );
+		const auto point = lowCm + home * ( 50.f / n );
+		const auto z = rainBed ? rainBed->sample( site, lowCm, point ) : street::paviors::bed( point );
+		wetMm = 1000.f * a.headM - 10.f * z;
 	}
 	if ( !( wetMm > 0.f ) )
 		return 0.f;
@@ -85,6 +87,7 @@ inline float marker( const Block& block, int site, V2 lowCm, wetting::Fluid f, d
 struct Tile {
 	Block surface;
 	Bed bed;
+	RainBed rainBed;
 	Sediment sediment;
 	Aeration gas;
 	uint64_t rainSeed{};
@@ -152,7 +155,7 @@ struct Tile {
 	bool live() const { return surface.n > 0; }
 	void survey( Bed::Raster& r, V2 low ) {
 		rainSeed = rainKey( low );
-		r.survey( low );
+		r.survey( low, &rainBed );
 		surface.survey( r.ground );
 		rim.trace( r.ground );
 		bed.finish( r );
@@ -298,8 +301,8 @@ struct Tile {
 					if ( raining )
 						gas.admit( k, n * n, a, impacts.drops[k] );
 					if ( launches && raining && impacts.drops[k].outgoingJm2 > 0 )
-						launches[k / 4][k % 4] =
-							marker( surface, k, lowCm, f, normal, rainSeed, rain.interval, impacts.drops[k] );
+						launches[k / 4][k % 4] = marker( surface, k, lowCm, f, normal, rainSeed, rain.interval,
+														 impacts.drops[k], &rainBed );
 				}
 				V2 velocity{};
 				if ( a.depthM > 0 ) {

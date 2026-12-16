@@ -223,8 +223,59 @@ void live( bool measured, bool trial ) {
 				  ( ( measured || trial ) ? 1. : st::scale );
 	near( b.incidentM3, want, 1.e-10, "Live, measured or trial clock mismatch" );
 }
+// Exercise every representable address of the strike quadrature, not
+// only the random subset which happened to receive a drop this tick.
+void footprint() {
+	unsigned readings = 0, crossed = 0;
+	double worst = 0;
+	for ( int n : { 2, 4, 6, 8 } ) {
+		pavement::Bed::Raster raster( n );
+		pavement::RainBed probe;
+		for ( V2 low : { V2{ 100, 100 }, V2{ 550, 400 }, V2{ 10400, 2900 }, V2{ 140000, -10000 },
+						 V2{ -140000, 10000 }, V2{ -1250, -450 } } ) {
+			raster.survey( low, &probe );
+			for ( int i = 0; i < n * n; ++i ) {
+				const V2 centre{ float( i % n ), float( i / n ) };
+				for ( unsigned bits = 0; bits < 1024; ++bits ) {
+					const V2 offset = ( V2{ float( bits & 31u ), float( bits >> 5 ) } + .5f ) / 32.f;
+					const V2 world = low + ( centre + offset ) * ( 50.f / n );
+					const auto z = probe.find( i, world - low );
+					check( z.has_value(), "Rain missed a surveyed receiver" );
+					const auto exact = street::paviors::bed( world );
+					const auto error = std::abs( *z - double( exact ) );
+					check( error < 5.e-6, "Reused contact disagrees with the placed triangle" );
+					worst = std::max( worst, error );
+					++readings;
+					if ( i == 0 && probe.find( n * n - 1, world - low ) )
+						++crossed;
+				}
+			}
+			check( !probe.find( -1, {} ) && !probe.find( n * n, {} ), "Uncharted strike resolved" );
+		}
+	}
+	pavement::RainBed::Draft draft;
+	draft.clear( 2 );
+	const auto a = draft.add( { 0, 0, 2 } ), b = draft.add( { 50, 0, 3 } ), c = draft.add( { 0, 50, 4 } );
+	draft.include( 0, { a, b, c } );
+	for ( int i = 0; i < 1025; ++i )
+		draft.add( { .0078125f * i, 25.f, 1.f } );
+	const auto d = draft.add( { 25, 0, 2 } );
+	const auto e = draft.add( { 50, 0, 2.5f } );
+	const auto g = draft.add( { 25, 25, 3 } );
+	check( e >= 1024, "Wide index fixture incomplete" );
+	draft.include( 1, { d, e, g } );
+	pavement::RainBed inspect;
+	inspect.bind( draft );
+	check( inspect.find( 0, { 5, 15 } ) == inspect.find( 1, { 30, 15 } ) &&
+			   inspect.find( 1, { 30, 15 } ) == 2.7f,
+		   "Wide rain index selected wrong face" );
+	check( !inspect.find( 1, { 49, 22 } ), "Uncovered corner borrowed a face" );
+	check( !crossed, "Borrowed a height across a receiver boundary" );
+	std::printf( "Rain on %u signed addresses, peak error %.10g cm\n", readings, worst );
+}
 } // namespace
 int main() {
+	footprint();
 	for ( V2 p : { V2{ 10435, 2911.08f }, V2{ 564, 411 }, V2{ 140000, -10000 }, V2{ -140000, 10000 } } )
 		clockAt( p );
 	for ( int sign : { -1, 1 } ) {
