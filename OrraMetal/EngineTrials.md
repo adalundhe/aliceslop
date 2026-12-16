@@ -2,6 +2,14 @@
 
 These are starting points for the engine audit on the M5 Max. The runs use several frozen builds. Compare each with its own control on the same machine, resolution, camera, ray mode and input tape. Run one heavy job at a time through the project launcher or `Tools/serial-unreal.py`. For a change under study, please record its commit, the specific workload, the phase that gained time, any cost moved elsewhere, and a way to reproduce it here. Which additional per-frame counters would be most useful for the audit?
 
+## Guardrails for the current engine work
+
+**Lifetimes of weather uploads.** Physics reproduced an unsafe reuse pattern in the proposed five-buffer allocation. Start with three empty pages, one cut and a fixed origin. Submit revisions A A A A B B B. With a per-page cache and a shared counter advanced only on a write, current buffers can be 1 2 3 1 4 0 1. Frame 5 still needs buffer 1 as its previous picture when frame 7 overwrites it. Waiting on frame 4 does not retire frame 5. Check previous and current references together for the film, surface and bench. A solution can reserve slots by actual last submitted use, or select the immutable snapshot globally and share cache hits. Retest unchanged revisions, the first change after a quiet period, growth, cuts and a moving origin. This is an allocation counterexample. An actual frame artifact has yet to be established.
+
+**Entity copies.** Test an empty source with spare capacity, a row with a const ID and deleted default constructor, a nontrivial default constructor with a counter and a shared owner. Preserve capacity and the independent contents of an occupied source. The earlier resize path refused the real weather outflow record. The subsequent range-insert fallback still instantiates assignment in libc++ for the const-ID row. The guarded byte copy plus a reserved loop of copy constructions passed all four cases in isolation. The probe and compiler result are linked under `entity-copy` on the local review board.
+
+**Guards live.** On the frozen guard workload below, 132 of 134 submissions were displayed, with 54.166 / 58.333 ms between presentations and 62.678 / 76.814 ms on the GPU. Of the 131 presentation intervals, 127 exceeded 33.33 ms. Preserve the contact steps and the distinct recovery holds through any change to scheduling or readback.
+
 ## What the player actually saw
 
 The live figures below are intervals between displayed pictures. GPU figures are command timings. Each pair gives median and 95th percentile in milliseconds. The player paths feed commands through the game at 120 ticks per second. Preserve ordering and the ending pose through missed presentations.
