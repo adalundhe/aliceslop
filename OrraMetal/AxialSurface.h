@@ -14,6 +14,11 @@ using TorsoPoint = V3;
 #endif
 
 struct AxialSurface {
+	// The fitted shirt, its gathered sleeves and the guide solver rotate about
+	// these same bind-space landmarks. CollarTest checks both against SkeletonBind.
+	static TorsoPoint armRoot( float side ) { return TorsoPoint{ -1.f, 15.75f * side, 135.6f }; }
+	static TorsoPoint armBend( float side ) { return TorsoPoint{ -3.88f, 21.915f * side, 107.7f }; }
+
 	static float ramp( float a, float b, float x ) {
 		const float t = ( x - a ) / ( b - a );
 		return t <= 0.f ? 0.f : ( t >= 1.f ? 1.f : t * t * ( 3.f - 2.f * t ) );
@@ -36,7 +41,8 @@ struct AxialSurface {
 		const float x = p.x - 3.6f, y = p.y + 1.6f;
 		const float throat =
 			.43f * ramp( 138.f, 146.f, p.z ) * ( 1.f - ramp( 7.4f, 11.2f, sqrt( x * x + y * y ) ) );
-		const V4 socket{ -1.f, 15.75f * side, 135.6f, 1.f };
+		const auto root = armRoot( side );
+		const V4 socket{ root.x, root.y, root.z, 1.f };
 		// The shoulder socket translates the sleeve with the clavicle.
 		// The upper arm's twist must not spin the whole collar.
 #ifdef __METAL_VERSION__
@@ -74,6 +80,79 @@ struct AxialSurface {
 		return p;
 	}
 };
+// The same gathered sleeve has a bind-space carrier and an animated,
+// fitted one. Both use the moving arm socket. Blending their translated
+// end positions flattens a circular section as the arm rises.
+struct SleeveArc {
+	using Point = TorsoPoint;
+
+	static V4 col( M4 a, int k ) {
+#ifdef __METAL_VERSION__
+		return a[k];
+#else
+		return a.columns[k];
+#endif
+	}
+	static float inner( Point a, Point b ) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+	static Point outer( Point a, Point b ) {
+		return Point{ a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x };
+	}
+	static Point apply( M4 m, Point x ) {
+		return col( m, 3 ).xyz + col( m, 0 ).xyz * x.x + col( m, 1 ).xyz * x.y + col( m, 2 ).xyz * x.z;
+	}
+	// Lift is relative to the thorax. Pitching or turning the whole
+	// character cannot by itself recruit this cloth shape.
+	static float lift( M4 upper, M4 thorax, float side ) {
+		const auto arm = AxialSurface::armBend( side ) - AxialSurface::armRoot( side );
+		const Point line =
+			( col( upper, 0 ).xyz * arm.x + col( upper, 1 ).xyz * arm.y + col( upper, 2 ).xyz * arm.z ) /
+			sqrt( inner( arm, arm ) );
+		return AxialSurface::ramp( -.65f, .18f, inner( line, col( thorax, 2 ).xyz ) );
+	}
+	static Point spin( Point p, Point q, float w, float twiceInverse ) {
+		return p + twiceInverse * outer( q, w * p + outer( q, p ) );
+	}
+	static M4 carry( M4 prior, M4 arm, M4 chest, M4 upper, M4 thorax, float side, float z ) {
+		if ( z <= 127.f )
+			return prior;
+		const float elevated = lift( upper, thorax, side );
+		if ( elevated <= 0.f )
+			return prior;
+		// The puff follows the upper arm. Its crown shares part of the
+		// collar turn. The fitted base uses the recorded coordinate
+		// of THIS socket, even when the two captured poses differ.
+		const Point socket = apply( upper, AxialSurface::armRoot( side ) );
+		const Point d = socket - col( arm, 3 ).xyz;
+		Point basis = { 0.f, 0.f, 0.f }, pair = { 0.f, 0.f, 0.f };
+		float trace = 1.f;
+		for ( int i = 0; i < 3; i++ ) {
+			const Point a = col( arm, i ).xyz, b = col( chest, i ).xyz;
+			basis[i] = inner( d, a );
+			pair += outer( a, b );
+			trace += inner( a, b );
+		}
+		// Hemisphere-aligned quaternion of the relative turn. Taper
+		// the ambiguous half-turn continuously as the axis vanishes.
+		const float halfCos = sqrt( trace > 0.f ? .25f * trace : 0.f );
+		const float share = .20f * AxialSurface::ramp( 127.f, 139.f, z );
+		const Point q = pair * ( .25f * share / ( halfCos < .18f ? .18f : halfCos ) );
+		const float w = 1.f + share * ( halfCos - 1.f );
+		const float twice = 2.f / ( inner( q, q ) + w * w );
+		const Point centre = socket + share * ( apply( chest, basis ) - socket );
+		M4 arc = prior;
+		for ( int i = 0; i < 4; i++ ) {
+			const Point v = i == 3 ? centre + spin( -d, q, w, twice ) : spin( col( arm, i ).xyz, q, w, twice );
+			const Point p = col( prior, i ).xyz;
+#ifdef __METAL_VERSION__
+			arc[i].xyz = p + elevated * ( v - p );
+#else
+			arc.columns[i].xyz = p + elevated * ( v - p );
+#endif
+		}
+		return arc;
+	}
+};
+
 #undef ORRA_AXIAL
 #ifndef __METAL_VERSION__
 } // namespace orra

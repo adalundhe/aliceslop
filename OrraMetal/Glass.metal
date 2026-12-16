@@ -74,7 +74,7 @@ M4 interpolate(M4 a,M4 b,float t){return a*(1.f-t)+b*t;}
 // Carry the sleeve cap with the collarbone, preserving the same
 // shoulder socket as the rotating upper arm (all distances in cm).
 M4 shoulder(constant Pose& s,float side){
-    float4 socket=float4(-1.f,15.75f*side,135.6f,1.f);
+    float4 socket=float4(AxialSurface::armRoot(side),1.f);
     M4 link=s.bones[1];
     link[3]+=s.bones[side<0.f?3:6]*socket-link*socket;
     return link;
@@ -127,13 +127,14 @@ M4 bone(constant Pose &s, int part, float3 p){
     int i=part==1?3:6;
     float side=part==1?-1.f:1.f;
     float3 wrist=float3(8.015,26.673*side,88.668);
-    float3 elbow=float3(-3.88,21.915*side,107.7);
+    float3 elbow=AxialSurface::armBend(side);
     float fore=dot(p-wrist,normalize(elbow-wrist));
     M4 arm=interpolate(s.bones[i+2],elbowArc(s.bones[i+1],s.bones[i],elbow,p,side),smoothstep(-2.f,3.f,fore));
     if(z<=127.f)return arm;
     float cap=smoothstep(127.f,139.f,z)*(1.f-.6f*smoothstep(14.f,22.f,abs(p.y)));
     float seam=.36f*(1.f-smoothstep(8.f,14.f,abs(p.y)));
-    return interpolate(arm,interpolate(shoulder(s,side),s.bones[1],seam),cap);
+    M4 fitted=interpolate(arm,interpolate(shoulder(s,side),s.bones[1],seam),cap);
+    return SleeveArc::carry(fitted,arm,s.bones[1],s.bones[i],s.bones[1],side,z);
 }
 float3 tissue(constant Pose& pose,int part,float3 p,float3 n) {
     int k=p.y>0.f?1:0;
@@ -199,6 +200,9 @@ float4 deform(constant Pose& pose,Vertex v,const device packed_short3* take,
         M4 live=bone(pose,part,p);
         M4 carry=part==3?interpolate(neck.transport[0],neck.transport[1],smoothstep(91.f,117.f,p.z)):
             interpolate(neck.transport[part+1],neck.transport[1],.6f*smoothstep(127.f,139.f,p.z));
+        if(part!=3 && p.z>127.f)
+            carry=SleeveArc::carry(carry,neck.transport[part+1],neck.transport[1],
+                                   pose.bones[part==1?3:6],pose.bones[1],part==1?-1.f:1.f,p.z);
         float share=neck.weights.x*(part==3?1.f:smoothstep(115.f,123.f,p.z));
         float4 dynamic=live*float4(tissue(pose,part,p,v.n.xyz),1);
         float4 authored=carry*float4(p+2.f*delta,1);

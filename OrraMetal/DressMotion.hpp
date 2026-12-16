@@ -29,7 +29,7 @@ struct DressMotion {
 	static V3 sample( M4 a, V3 p ) { return simd_mul( a, simd_make_float4( p, 1.f ) ).xyz; }
 	static M4 shoulder( const Rig& r, float sign ) {
 		auto a = r.bones[1];
-		V3 socket{ -1, 15.75f * sign, 135.6f };
+		const V3 socket = AxialSurface::armRoot( sign );
 		a.columns[3].xyz += sample( r.bones[sign < 0 ? 3 : 6], socket ) - sample( a, socket );
 		return a;
 	}
@@ -70,12 +70,15 @@ struct DressMotion {
 		}
 		int i = part == 1 ? 3 : 6;
 		float side = part == 1 ? -1.f : 1.f;
-		V3 wrist{ 8.015f, 26.673f * side, 88.668f }, elbow{ -3.88f, 21.915f * side, 107.7f };
+		V3 wrist{ 8.015f, 26.673f * side, 88.668f }, elbow = AxialSurface::armBend( side );
 		float fore = simd_dot( p - wrist, simd_normalize( elbow - wrist ) );
 		auto arm = blend( b[i + 2], elbowArc( b[i + 1], b[i], elbow, p, side ), ramp( -2, 3, fore ) );
 		float cap = ramp( 127, 139, z ) * ( 1.f - .6f * ramp( 14, 22, std::abs( p.y ) ) );
 		float seam = .36f * ( 1.f - ramp( 8, 14, std::abs( p.y ) ) );
-		return z <= 127 ? arm : blend( arm, blend( shoulder( r, side ), b[1], seam ), cap );
+		if ( z <= 127 )
+			return arm;
+		auto fitted = blend( arm, blend( shoulder( r, side ), b[1], seam ), cap );
+		return SleeveArc::carry( fitted, arm, b[1], b[i], b[1], side, z );
 	}
 	void attach( const Rig& r, std::shared_ptr<const DressStudy> pattern, unsigned tick ) {
 		if ( !pattern || pattern->pins.empty() || pattern->panel.guide.size() != pattern->track.size() )
@@ -110,6 +113,10 @@ struct DressMotion {
 				const V3 motion = study->sample[study->track[i]].at( key );
 				const float ease = part == 3 ? ramp( 91, 117, p.z ) : .6f * ramp( 127, 139, p.z );
 				auto matrix = blend( r.transport[part == 3 ? 0 : part + 1], r.transport[1], ease );
+				if ( part != 3 && p.z > 127.f )
+					matrix =
+						SleeveArc::carry( matrix, r.transport[part + 1], r.transport[1],
+										  r.bones[part == 1 ? 3 : 6], r.bones[1], part == 1 ? -1.f : 1.f, p.z );
 				auto rest = sample( matrix, p + motion );
 				base += r.yokeWeight * ( part == 3 ? 1.f : ramp( 115, 123, p.z ) ) * ( rest - base );
 			}

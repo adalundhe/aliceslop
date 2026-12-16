@@ -4,6 +4,7 @@
 #include "SurfaceProbe.hpp"
 #include "Observe.hpp"
 #include "ParryRoute.hpp"
+#include "SleeveFit.hpp"
 #include <array>
 #include <algorithm>
 #include <cmath>
@@ -293,6 +294,7 @@ struct Inspect {
 				 "Incorrect current or prior metal position" );
 		require( excursion > .13f && fastest < .28f && stoneGap > .01f,
 				 "Missing swing, snap or lace intersection" );
+		test::SleeveFit( probe.hero ).review( probe, street, cast );
 	}
 };
 } // namespace
