@@ -56,9 +56,9 @@
    33.0,
    0.7300000190734863
   ],
-  "roughness": 0.8313983678817749,
+  "roughness": 0.8470878601074219,
   "opacity": 1.0,
-  "digest": "9a206568bb76bd92a7c600b09bc3a30a22b39cc0547a7346ec714b561790b38b"
+  "digest": "281f537c3bae2806f009fec8ac08b5b52c9a76c0609b6d21d0287da051032d19"
  },
  {
   "key": "Oats",
@@ -117,9 +117,9 @@
    4.2,
    0.1940000057220459
   ],
-  "roughness": 0.781474232673645,
+  "roughness": 0.7871443629264832,
   "opacity": 1.0,
-  "digest": "131bed8589a9bc610d47a2cd7df45e1b7325d7ad433659f62519e00a84cb0a71"
+  "digest": "16a6b6aee4e46b5d3f62fafea27c83e9531bce1da8cfa9f51933047a31044f08"
  },
  {
   "key": "Barley",
@@ -178,9 +178,9 @@
    4.3,
    0.2280000001192093
   ],
-  "roughness": 0.7806609272956848,
+  "roughness": 0.728083610534668,
   "opacity": 1.0,
-  "digest": "ef5426b96e3a2ce4e84ca2a2a2b2e41a5e7bb96a214c010027310bf3d53048bb"
+  "digest": "639139ed1cd38078b962e0c8426e661c94e95fde4973e1748afa1745fede129a"
  },
  {
   "key": "WheatGrain",
@@ -239,9 +239,9 @@
    3.2,
    0.21400000154972076
   ],
-  "roughness": 0.6958417892456055,
+  "roughness": 0.5989862680435181,
   "opacity": 1.0,
-  "digest": "e660e91589a9302f9e7e3ecf6e6bff52f22831ec77adebaaa6b7da4e1e59b355"
+  "digest": "cea9926a087c0735d29ecca0e1ad6f5f6dda8665835bc79441966d583b7188da"
  },
  {
   "key": "Flour",
@@ -300,9 +300,9 @@
    6.1,
    0.08299999684095383
   ],
-  "roughness": 0.9140923619270325,
+  "roughness": 0.9272757768630981,
   "opacity": 1.0,
-  "digest": "1514c60902233b624073e0364ff9137f98c6bbdd016462efa4ff43e19039908a"
+  "digest": "5de30c910161c45f173f2329558dc6777b61ea835d97a04df1525c49eb83fe18"
  },
  {
   "key": "BreadCrust",
@@ -361,9 +361,9 @@
    14.0,
    0.3799999952316284
   ],
-  "roughness": 0.6527210474014282,
+  "roughness": 0.6602498292922974,
   "opacity": 1.0,
-  "digest": "25469579ffc30161b5b1d40be5e5f66cdc8bf329a4a5eaeb6b75e5a9783d5f47"
+  "digest": "08ad9ccc478759234ecd131cc0c9908a2ef3ce785f0a3948610b4d98a038fbb6"
  },
  {
   "key": "CutBread",
@@ -422,9 +422,9 @@
    6.2,
    0.24500000476837158
   ],
-  "roughness": 0.8202835321426392,
+  "roughness": 0.8264907002449036,
   "opacity": 1.0,
-  "digest": "4ecf5bbaae5eb95b59ded3df3c79c0cbdd3d0d7fa9e1ec25b3e3e751c33d079c"
+  "digest": "fca1421e635be5aee99ec20a092be78a2af116b6aad2c28177b0896550fd4367"
  },
  {
   "key": "FruitPeel",
@@ -483,9 +483,9 @@
    6.5,
    0.020999999716877937
   ],
-  "roughness": 0.5527306795120239,
+  "roughness": 0.5561701059341431,
   "opacity": 1.0,
-  "digest": "4b050b452b2c095fa732f75d4a3fdc9ebf878d991cfd46e4b89fafc26d8f9098"
+  "digest": "52a3d94aca3eaf442aaef812d3ad3ead765cc608babca2ca16773cdbe8ee925f"
  },
  {
   "key": "BruisedApple",
@@ -544,9 +544,9 @@
    6.1,
    0.12800000607967377
   ],
-  "roughness": 0.450115442276001,
+  "roughness": 0.4527626037597656,
   "opacity": 1.0,
-  "digest": "688a9bfa7707f888341623f38199f21bf67456cca5d71429e45eaa0d1d972739"
+  "digest": "9f66d0eaa68a2a5748107657fb76f2745d44a4cf84dcb6a62eba429f4b91cec3"
  },
  {
   "key": "CitrusRind",
@@ -605,9 +605,9 @@
    3.0,
    0.04699999839067459
   ],
-  "roughness": 0.5432748794555664,
+  "roughness": 0.5451372861862183,
   "opacity": 1.0,
-  "digest": "910a532dbff8bff9718d7c332a4c0f1c6c466a0f9afe5e1afb424552df98e765"
+  "digest": "db06891f62b8e7933ab14d1b2e7382323771178a750bacb33fe1767a8db3b75a"
  },
  {
   "key": "CabbageLeaf",
@@ -666,9 +666,9 @@
    14.0,
    0.2800000011920929
   ],
-  "roughness": 0.5849740505218506,
+  "roughness": 0.4412676692008972,
   "opacity": 1.0,
-  "digest": "a7179f0ff5813be1cbfa4fb359d2cd8fd90c48c491e48b4f236893fb06b84fe1"
+  "digest": "7145adc9561f0e385d0638c003f29d338063be340e499b33a3af07c6ab849328"
  },
  {
   "key": "PotatoSkin",
@@ -727,9 +727,9 @@
    8.4,
    0.0949999988079071
   ],
-  "roughness": 0.7191047668457031,
+  "roughness": 0.7231131792068481,
   "opacity": 1.0,
-  "digest": "4175a969405bce2e18a3a6c1906db4d0424362a7e6e3157b87db902427a47bda"
+  "digest": "20d1964958af804fb858ef3c0945a915204b2db34ff507fc6705e0fc5475530f"
  },
  {
   "key": "CoffeeBeans",
@@ -788,9 +788,9 @@
    6.1,
    0.3400000035762787
   ],
-  "roughness": 0.40253835916519165,
+  "roughness": 0.41404885053634644,
   "opacity": 1.0,
-  "digest": "94ae1ecbd6f41c1bca37733d6312ab8d1c2486c346c80a91705faa1b00de8fa9"
+  "digest": "159efb9fb019951fe075db407b55d86e269e8b9db37e948a00f918868f07792f"
  },
  {
   "key": "LooseTea",
@@ -849,9 +849,9 @@
    5.6,
    0.20999999344348907
   ],
-  "roughness": 0.8269934058189392,
+  "roughness": 0.8297892808914185,
   "opacity": 1.0,
-  "digest": "ee20740c8155206cad1bc10972fd8d8321a57d95063e41a1b2786cbb58e02a81"
+  "digest": "91ec2673e6b1624a389711b1e1caa3f945f06424cd2998e7afc0f83e962e09ac"
  },
  {
   "key": "TobaccoLeaf",
@@ -910,9 +910,9 @@
    26.0,
    0.0820000022649765
   ],
-  "roughness": 0.7538357973098755,
+  "roughness": 0.7574989795684814,
   "opacity": 1.0,
-  "digest": "a0e8a9e380184faea50f813622243cca0a768936d6861ffb77d5071c90f4da6c"
+  "digest": "aa617a210983ec1e30feed163890079e9693fb3d8b7780a1dae30107dd3ca2ea"
  },
  {
   "key": "LeatherOffcuts",
@@ -971,9 +971,9 @@
    17.0,
    0.3199999928474426
   ],
-  "roughness": 0.6759462952613831,
+  "roughness": 0.7030564546585083,
   "opacity": 1.0,
-  "digest": "334c3203d3b261a4974dc796c05a837308fde4c6bdf7a8753f634d60ab3be65d"
+  "digest": "9a5b67263e44863609cc2988d5510faeff27d8e646e6a5717720b789b9e93ee2"
  },
  {
   "key": "FishSkin",
@@ -1032,9 +1032,9 @@
    6.5,
    0.09300000220537186
   ],
-  "roughness": 0.39253053069114685,
+  "roughness": 0.39537757635116577,
   "opacity": 1.0,
-  "digest": "eef98a859b582198e87079f1c98617824f53853bc02209195067858c2b5d24a8"
+  "digest": "afeb5370836e35cd6b078b1e0e5e2b69889a08363ed672ccb0f3a9f5f7c41a70"
  },
  {
   "key": "OysterShell",
@@ -1093,9 +1093,9 @@
    11.0,
    0.3400000035762787
   ],
-  "roughness": 0.7092335224151611,
+  "roughness": 0.7127392292022705,
   "opacity": 1.0,
-  "digest": "5b8dd9c7edbb15e726174fc3619d33732f9268550a609e059f3604e2e518f809"
+  "digest": "0beeb07218133ca8f25b4a4991c1ffe484c77880681e5bb272ecf46809c7d055"
  },
  {
   "key": "FlowerStems",
@@ -1154,9 +1154,9 @@
    21.0,
    0.3100000023841858
   ],
-  "roughness": 0.5301073789596558,
+  "roughness": 0.532843828201294,
   "opacity": 1.0,
-  "digest": "fe8609696d39f24e1ef7ef942537f522de6ec5ecb6caa2c8b8ccbfff1cb10179"
+  "digest": "6591d7f6fbb3d17737b11a882397e9e44316a52e0717f4be7e5baaeef5654efa"
  },
  {
   "key": "PressedLeaves",
@@ -1215,9 +1215,9 @@
    9.0,
    0.026000000536441803
   ],
-  "roughness": 0.8108017444610596,
-  "opacity": 0.8088846206665039,
-  "digest": "6c49c32786d6955e99d708257d217692dc0b82c29e6c60710bdb57d528234f0b"
+  "roughness": 0.8129240870475769,
+  "opacity": 0.7929716110229492,
+  "digest": "68e3d4c84abb5c135a4a85cd17abe7876c1cdc0cf691c256b9a316ed4e22aef3"
  },
  {
   "key": "PalmFibre",
@@ -1276,9 +1276,9 @@
    14.0,
    0.14000000059604645
   ],
-  "roughness": 0.7067132592201233,
+  "roughness": 0.70937180519104,
   "opacity": 1.0,
-  "digest": "6cd80c293d1f17410094351bf3c12d3e66a6e109836cd1f9a97c47e9308138c1"
+  "digest": "2eedc592e3b6e44c0c27423019077d2d69eb3f76f1a8d6a45b2b96cbaba34121"
  },
  {
   "key": "CoconutHusk",
@@ -1337,9 +1337,9 @@
    14.0,
    0.3499999940395355
   ],
-  "roughness": 0.8648803234100342,
+  "roughness": 0.8671692609786987,
   "opacity": 1.0,
-  "digest": "ad011b6e2d696307cb25c66a39d344507a84ff069d2b76249d58d1e95aad610b"
+  "digest": "8d7f9cb87e2062c667111cad8645583028a3ae3f364c0fcde948bcd1749d71dc"
  },
  {
   "key": "CottonBatts",
@@ -1398,9 +1398,9 @@
    13.0,
    0.550000011920929
   ],
-  "roughness": 0.8934091329574585,
+  "roughness": 0.9265012145042419,
   "opacity": 1.0,
-  "digest": "1a94112cffe16161573769d69d86463f032135da6ebbd81e4d71f69af5547be1"
+  "digest": "7a480c7735ea295b88c98b3171b91cd70572da4fd6edbde8599ddea5c135fb22"
  },
  {
   "key": "WoolFlock",
@@ -1459,9 +1459,9 @@
    12.0,
    0.4099999964237213
   ],
-  "roughness": 0.8467519879341125,
+  "roughness": 0.8505135178565979,
   "opacity": 1.0,
-  "digest": "0fb027e636f187c369c96638434179f0da0e58bcf9584ff770c693e612c2e184"
+  "digest": "13fbb4a16f77085cf45d0d8f8cae405bde0e80d8f5c73e514a5eb3f6948a1232"
  },
  {
   "key": "FlaxBundles",
@@ -1520,9 +1520,9 @@
    27.0,
    0.3400000035762787
   ],
-  "roughness": 0.6761512756347656,
+  "roughness": 0.6933913230895996,
   "opacity": 1.0,
-  "digest": "0f6137e7bf570c7816419f38b0cfbb59c2749d2fc387527d33519a2f8d949aee"
+  "digest": "4380a1cca0afac0090e41126007e1717f05cf000198c28b1009f2c27f3b98f41"
  },
  {
   "key": "ReedThatch",
@@ -1581,9 +1581,9 @@
    28.0,
    0.5699999928474426
   ],
-  "roughness": 0.7265575528144836,
+  "roughness": 0.729799747467041,
   "opacity": 1.0,
-  "digest": "e77e144f2d41da5e4ffb826a5e5ecffe6524fa61b7d260acbce5d7f2eb572f44"
+  "digest": "efed974cc8902f32d7d2097fce72108964ab86000de3a454f2758ebba807cd33"
  },
  {
   "key": "WillowBaskets",
@@ -1644,7 +1644,7 @@
   ],
   "roughness": 0.5976858735084534,
   "opacity": 1.0,
-  "digest": "b5a825e1cda59c9cd0f12cc2d588e424bc6d539e54d843bbbf7893003f7a605d"
+  "digest": "b64d2306271fe0201697e5eb695ec54aab162b335a1f54fe48cac0acc946c6dc"
  },
  {
   "key": "BasketRush",
@@ -1703,9 +1703,9 @@
    9.0,
    0.2199999988079071
   ],
-  "roughness": 0.6761773228645325,
+  "roughness": 0.6761839389801025,
   "opacity": 1.0,
-  "digest": "4cd1fe2b37f2b7bf4c58c2f489d74febf3a97695f2bad00ebb4cc4e15dbbf251"
+  "digest": "6f2e60fd8b644b74ce2d581378c6651f8fbf2f584ac2e798b448852f0ed3979c"
  },
  {
   "key": "StrawberryPottle",
@@ -1766,7 +1766,7 @@
   ],
   "roughness": 0.6719344258308411,
   "opacity": 1.0,
-  "digest": "a9c5a8402180efb96e4673e697014638233124587d53b90303d157931eb53e1c"
+  "digest": "02740db8ab9a5b0511f41b33d5a3f68e446fc5f4a1559848a93317c87cc0a3ed"
  },
  {
   "key": "SplitHazelHurdle",
@@ -1827,7 +1827,7 @@
   ],
   "roughness": 0.7959715127944946,
   "opacity": 1.0,
-  "digest": "0da927b12d6bac183dcf51f33eab1811cd92259c878f121026830aeaa9f10907"
+  "digest": "faa84cd91a38861dd7e36ae30f516238f48d142da1aec8bf5293bbbd496dac2a"
  },
  {
   "key": "PeaPods",
@@ -1886,9 +1886,9 @@
    8.4,
    0.46000000834465027
   ],
-  "roughness": 0.5235877633094788,
+  "roughness": 0.40898728370666504,
   "opacity": 1.0,
-  "digest": "6f0c5cfefdde3c92ce631d1f243ab7420d6122cbe53d7ebe1d57ef417501d520"
+  "digest": "7bfc12fed36db621493567a0105b16a7bb1ce98f148ce7b2b2948383bca00183"
  },
  {
   "key": "GroundCoffee",
@@ -1947,9 +1947,9 @@
    4.3,
    0.11800000071525574
   ],
-  "roughness": 0.6393961906433105,
+  "roughness": 0.6611427068710327,
   "opacity": 1.0,
-  "digest": "c5f535274d5cec2152a1e6f165f8c53d0efe0567dd837a4ad67cbfc84a20e585"
+  "digest": "30ccf670bb5edd7dd5c92d26ba29820e919888f0a81373e90b21535b9adbd78a"
  },
  {
   "key": "UnblemishedApple",
@@ -2008,9 +2008,9 @@
    6.1,
    0.026000000536441803
   ],
-  "roughness": 0.38316652178764343,
+  "roughness": 0.38913363218307495,
   "opacity": 1.0,
-  "digest": "82cb68501d4f44cb44f347039135ed167168afa5e7ee681ae8cc3e9120213cec"
+  "digest": "e12d3763cb83af9f27f7e169153fcf1cb4e111e011c9528b4f884e92e3c2cc35"
  },
  {
   "key": "SaltedHerring",
@@ -2069,9 +2069,9 @@
    6.1,
    0.09399999678134918
   ],
-  "roughness": 0.7450830340385437,
+  "roughness": 0.6448785066604614,
   "opacity": 1.0,
-  "digest": "c41d57613370d034f7ebf8cb33828ac2c9e530cf8ab42d7833efa567046f99c5"
+  "digest": "9b20fb8afb8a13e270ad4cd8fa14f5928928b7f2cb00f825862ff385c4bf7153"
  },
  {
   "key": "OpenOysterLining",
@@ -2130,9 +2130,9 @@
    9.0,
    0.09799999743700027
   ],
-  "roughness": 0.4529610574245453,
+  "roughness": 0.4579108953475952,
   "opacity": 1.0,
-  "digest": "d0cdc4805c4ffb4b90021e66ad882d43a193cc7af537c14875cdf1c9648389d9"
+  "digest": "c5c4239c0b682d3319f0c80161037fe0fb0f5105cb115a185edbe71c904c5ae0"
  },
  {
   "key": "TeaChestLining",
@@ -2191,8 +2191,8 @@
    18.0,
    0.04100000113248825
   ],
-  "roughness": 0.4842022955417633,
+  "roughness": 0.49198460578918457,
   "opacity": 1.0,
-  "digest": "83874cccf50855d4398e5ec8b34cd4669874f55de5c2ae340b21775852083143"
+  "digest": "8e402af91fbe5b9fbcae17f1e8771f5b6bf8a3ca1a457ca97859cc83402099a3"
  }
 ]

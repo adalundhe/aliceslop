@@ -2,7 +2,7 @@
 All dimensions apply to an unwrapped face. No pixels are supplied here.
 """
 from courses import c, utility, connect, colour, pigment, blend, linear
-from loom import ramp, tie
+from loom import ramp, tie, repeat
 import math, zlib
 
 # Local density and shape of the final detail. Frequency is per centimetre,
@@ -28,9 +28,69 @@ class Work:
         self.cover=None
         self.register=set()
         self.d=p['detail']
-        self.formation=self.noise('Formation',2.1,2.67,4)
-        self.grain=self.noise('Striation',self.u*1.36,self.v*1.58,5,self.angle,True)
-        self.fine=self.micro()
+        self.bovine={'sole':1.,'calf':1.21,'kip':1.08}.get(p['technique']) if self.d=='hide' else None
+        if self.bovine:
+            self.formation=self.continuous('Formation',self.w*.97,self.h*1.05,4)
+            self.grain=self.continuous('Striation',self.u*2.64,self.v*2.91,3)
+            self.fine=self.bovine_face()
+        else:
+            self.formation=self.noise('Formation',2.1,2.67,4)
+            self.grain=self.noise('Striation',self.u*1.36,self.v*1.58,5,self.angle,True)
+            self.fine=self.micro()
+
+    def continuous(self,k,x,y,levels=2,density=0.,sharp=False):
+        """Wrap a natural grain across this rectangular stock without mirroring.
+        Four offset fields overlap in smooth windows near the far boundaries.
+        Each far field subtracts the exact chart extent from its UV, including
+        any fractional pitch. Manufactured edges stay in their own graph.
+        """
+        if not hasattr(self,'windows'):
+            stops=[(0.,0.),(.58,0.),(.73,.16),(.85,.71),(.96,1.),(1.,1.)]
+            self.windows=[self.mark('Overlap'+axis,index,1,1,stops)
+                          for axis,index in [('U',1),('V',0)]]
+        u,v=self.windows
+        h=zlib.crc32((self.n+k).encode())
+        a,b=(h&65535)/65536.,(h>>16)/65536.
+        frequency=min(96.,x,y)
+        rx,ry=x/frequency,y/frequency
+        def sample(tag,i,j):
+            name=self.name(k+tag)
+            node=c.shadingNode('noise',asTexture=True,name=name)
+            place=utility('place2dTexture',name+'Chart')
+            c.setAttr(place+'.repeatUV',rx,ry,type='double2')
+            c.setAttr(place+'.offset',a-i*rx,b-j*ry,type='double2')
+            connect(place+'.outUV',node+'.uvCoord')
+            connect(place+'.outUvFilterSize',node+'.uvFilterSize')
+            for attr,value in [('noiseType',1 if density else 0),('frequency',frequency),
+                               ('frequencyRatio',2.),('ratio',.411),('depthMax',levels),
+                               ('inflection',sharp)]:
+                c.setAttr(node+'.'+attr,value)
+            if density:
+                for attr,value in [('density',density),('sizeRand',.395),('spottyness',.308),
+                                   ('randomness',.923),('falloff',1)]:
+                    c.setAttr(node+'.'+attr,value)
+            return node+'.outColorR'
+        first=self.pick(k+'Low',sample('East',1,0),sample('',0,0),u)
+        last=self.pick(k+'High',sample('Corner',1,1),sample('North',0,1),u)
+        return self.pick(k+'Joined',last,first,v)
+
+    def bovine_face(self):
+        # The cattle SEM example gives a density scale. Calf and kip
+        # factors are authored to separate their grain. A subdued monotonic
+        # hollow remains at each follicle. A raised ring would suggest seeds.
+        w,h=self.w,self.h
+        pitch=math.sqrt(2262.)*self.bovine
+        pore=self.continuous('FibreTips',w*pitch,h*pitch,1,.274)
+        pocket=self.shape('Pore',pore,(0.,.565),(.14,.555),(.28,.535),(.49,.439),
+                          (.68,.28),(.83,.15),(.999,.09))
+        grain=self.continuous('Fibrils',w*52.,h*27.,3,sharp=True)
+        tips=self.shape('TornEnds',grain,(0,.28),(.051,.39),(.127,.545),
+                        (.26,.579),(.43,.598),(.69,.65),(.981,.69))
+        # Small fibre ends and pores share a pressure field. The exposed
+        # nap changes gradually, even away from a visible opening.
+        fibres=self.mix('FibreLay',(tips,.68),(self.grain,.32))
+        disturbed=self.pick('OpenFolds',fibres,tips,self.formation)
+        return self.mix('NapBed',(pocket,.49),(disturbed,.51))
 
     def name(self,k):
         if k in self.register:
@@ -40,6 +100,15 @@ class Work:
 
     def mix(self,k,*pairs):
         return blend(self.name(k),pairs)
+
+    def draft(self,k,pattern,ends,picks):
+        # The loom helper starts square. Here each sheet gives two
+        # independent counts. Register every crossing to both charts.
+        pitch=repeat(pattern)
+        n=self.name(k)
+        cross=tie(n,pattern,pitch*max(1,round(ends/pitch)))
+        c.setAttr(n+'ShuttleSpacing.repeatV',max(1,round(picks/pitch)))
+        return cross
 
     def shape(self,k,src,*keys):
         if len(keys)<3:
@@ -58,13 +127,21 @@ class Work:
         if self.repeat:
             # Independently offset even pairs meet across the repeat.
             x,y=(max(2,2*round(a/2)) for a in (x,y))
+        else:
+            # The fractal node already emits multiple cycles over one unit.
+            # Keep broad formations readable before adding actual fibre tips.
+            factor=.27 if max(x,y)<62 else .42
+            x,y=x*factor,y*factor
         src=colour(name,x,y/x,self.seed,octaves,veins)
+        if not self.repeat:
+            c.setAttr(name+'.frequencyRatio',1.93)
+            c.setAttr(name+'.ratio',.33 if veins else .43)
         place=name+'Chart'
         if self.repeat:
             for axis in 'UV':
                 c.setAttr(place+'.mirror'+axis,True)
         elif turn:
-            c.setAttr(place+'.rotateUV',turn)
+            c.setAttr(place+'.rotateFrame',turn)
         return src
 
     def mark(self,k,kind,a,b,points,shift=(0.,0.),wobble=0.,turn=0.,stagger=False):
@@ -79,7 +156,7 @@ class Work:
         if stagger:
             c.setAttr(uv+'.stagger',True)
         if turn and not self.repeat:
-            c.setAttr(uv+'.rotateUV',turn)
+            c.setAttr(uv+'.rotateFrame',turn)
         return src
 
     def ring(self,k,x,y,shift=(0.,0.),wobble=.015,turn=0.,stagger=True,pattern='round'):
@@ -87,11 +164,17 @@ class Work:
           'round':[(0,.93),(.13,.88),(.29,.62),(.39,.26),(.46,.062),(.99,.062)],
           'hollow':[(0,.09),(.18,.22),(.26,.88),(.31,.94),(.39,.16),(.44,.05),(.99,.05)],
           'pit':[(0,.04),(.083,.081),(.165,.81),(.223,.86),(.284,.48),(.99,.48)],
-          'seed':[(0,.95),(.22,.81),(.35,.72),(.43,.41),(.49,.065),(.99,.065)],
+          'seed':[(0,.95),(.31,.91),(.58,.76),(.77,.58),(.91,.38),(.986,.065),(.999,.065)],
           'eye':[(0,.24),(.075,.91),(.16,.79),(.21,.51),(.28,.82),(.4,.05),(.99,.05)],
-          'scallop':[(0,.12),(.21,.63),(.39,.83),(.416,.22),(.48,.07),(.99,.07)],
+          'scallop':[(0,.12),(.41,.63),(.755,.83),(.788,.22),(.862,.07),(.99,.07)],
           'spiral':[(0,.94),(.105,.32),(.14,.87),(.21,.46),(.34,.89),(.374,.08),(.425,.75),(.49,.18),(.99,.18)]
         }[pattern]
+        # Keep the repeat ornaments at their original register. Full-width
+        # kernels occupy the larger cell in the market stock.
+        if self.repeat and pattern=='seed':
+            points=[(0,.95),(.22,.81),(.35,.72),(.43,.41),(.49,.065),(.99,.065)]
+        if self.repeat and pattern=='scallop':
+            points=[(0,.12),(.21,.63),(.39,.83),(.416,.22),(.48,.07),(.99,.07)]
         return self.mark(k,4,x,y,points,shift,wobble,turn,stagger)
 
     def line(self,k,x,y,turn=0.,shift=(0.,0.),wobble=.009,shape='fine'):
@@ -126,7 +209,7 @@ class Work:
         if d in ('woven','braid'):
             flow=self.line('LoomEnd',a,0,wobble=.0012,shape='double')
             cross=self.line('LoomPick',0,b,wobble=.0013,shape='wick')
-            draft=tie(self.name('Twill'), '22',4*max(1,round(min(a,b)/4)))
+            draft=self.draft('Twill','22',a,b)
             return self.mix('Thread',(self.pick('Float',flow,cross,draft),.65),(fine,.35))
         chips=self.noise('CrushedDust',a*.33,b*.41,5,self.angle+32,True)
         cut=self.shape('MineralEdges',chips,(.089,.04),(.27,.16),(.34,.81),(.67,.92))
@@ -152,50 +235,107 @@ class Work:
             else:
                 self.shape('Opacity',f,(.05,.58*alpha),(.42,alpha),(.88,min(1.,alpha*1.31)))
 
+def fitter(g,k,x,y):
+    """Connected ornament in one repeat. Compose continuous fluted stems,
+    counterturned leaves and turned tooling in the unwrapped face."""
+    def high(name,a,b,op=2):
+        node=utility('condition',g.name(name))
+        for src,t in ((a,'firstTerm'),(b,'secondTerm'),(a,'colorIfTrueR'),(b,'colorIfFalseR')):
+            connect(src,node+'.'+t)
+        c.setAttr(node+'.operation',op)
+        return node+'.outColorR'
+
+    def lobe(name,dx,dy,fat,centre):
+        # Two tapered half-circles intersect in a pointed almond.
+        first=g.ring(name+'L',x,y,(centre[0]+dx,centre[1]+dy),stagger=False,pattern='seed')
+        second=g.ring(name+'R',x,y,(centre[0]-dx,centre[1]-dy),stagger=False,pattern='seed')
+        result=high(name+'Overlap',first,second,4)
+        return g.shape(name+'Edge',result,(.04,.03),(.18,.09),(.27,.75),(.39,.91),(.46,fat),(.9,.25))
+
+    def borders():
+        # Use even continuous cycles, preserving the phase at the repeat.
+        roll=[(0,.91),(.081,.87),(.18,.711),(.25,.50),(.32,.289),(.419,.13),
+              (.5,.09),(.581,.13),(.68,.289),(.75,.50),(.82,.711),(.919,.87),(1,.91)]
+        h=g.mark('Arch',1,x,1,roll)
+        v=g.mark('Crossing',0,1,y,roll)
+        field=g.mix('Lattice',(h,.5),(v,.5))
+        return g.shape('Ogee',field,(.03,.04),(.39,.04),(.417,.64),(.448,.071),(.47,.13),(.493,.92),
+                       (.507,.92),(.53,.13),(.552,.071),(.583,.64),(.61,.04),(.98,.04))
+
+    if k in ('floret','slip','tudor','ogee'):
+        border=borders()
+        centre=lobe('Crown',.145,0.,.6,(0.,-.127))
+        left=lobe('Left',.09,.095,.29,(.102,-.013))
+        right=lobe('Right',-.09,.095,.29,(-.102,-.013))
+        leaves=high('Fleur',centre,high('LeafPair',left,right))
+        seed=g.ring('Bud',x,y,(0,.19),stagger=False,pattern='eye')
+        trefoil=high('Trefoil',leaves,seed)
+        bud=g.ring('HalfDrop',x,y,(.5,.5),stagger=False,pattern='spiral' if k=='ogee' else 'scallop')
+        arm=high('Frame',border,bud)
+        raised=high('Relief',arm,trefoil)
+        if k=='floret':
+            size=g.shape('GlueBed',raised,(.03,.1),(.31,.135),(.41,.59),(.64,.74),(.86,.91))
+            wool=g.mix('Velvet',(size,.71),(g.fine,.29))
+            return wool,g.pick('CutNap',wool,size,trefoil),g.fine
+        if k=='slip':
+            ground=g.shape('FirstBlock',arm,(.05,.75),(.34,.66),(.44,.38),(.88,.28))
+            leaves=g.shape('Overprint',trefoil,(.043,.79),(.19,.54),(.27,.26),(.6,.089),(.88,.42))
+            return g.pick('ImpressionColour',leaves,ground,trefoil),g.mix('BlockPrint',(raised,.25),(g.grain,.75)),arm
+        if k=='tudor':
+            bead=g.ring('Stamp',x*3,y*3,stagger=False,pattern='eye')
+            field=g.pick('Tooling',raised,bead,bud)
+            paint=g.mix('Glazed',(raised,.48),(g.formation,.31),(trefoil,.21))
+            return paint,field,trefoil
+        gold=g.shape('GiltSize',raised,(.03,.09),(.34,.13),(.49,.63),(.62,.69),(.76,.91))
+        return g.pick('Foil',gold,arm,trefoil),raised,gold
+    if k in ('boss','star'):
+        field=borders()
+        knobs=g.mark('Rosette',4,x,y,[(0,.82),(.13,.94),(.17,.19),(.20,.72),(.23,.16),(.29,.82),
+                                       (.39,.61),(.48,.11),(.51,.78),(.55,.07),(.7,.41),(.735,.09),(.99,.09)])
+        half=g.ring('HalfMoon',x,y,(.5,.5),stagger=False,pattern='eye')
+        bead=g.ring('Bead',x*4,y*4,stagger=False,pattern='seed')
+        dots=g.pick('BeadedBand',bead,field,field)
+        die=high('Bosses',knobs,half)
+        tool=high('Ribs',field,die)
+        if k=='star':
+            centre=g.mark('Tablet',5,x,y,[(0,.91),(.23,.71),(.32,.12),(.39,.85),(.64,.06),(.99,.06)])
+            mould=g.pick('Coffering',centre,knobs,dots)
+            return g.mix('Whitewash',(tool,.48),(mould,.52)),high('Crown',tool,mould),centre
+        press=g.mix('Die',(tool,.79),(dots,.21))
+        return g.mix('Beads',(die,.54),(press,.46)),press,knobs
+    if k in ('octagon','inlay'):
+        r=[(0,.94),(.125,.72),(.25,.49),(.375,.25),(.5,.04),(.625,.25),(.75,.49),(.875,.72),(1,.94)]
+        u=g.mark('East',1,x,1,r)
+        v=g.mark('South',0,1,y,r)
+        across=g.mix('Diagonal',(u,.694),(v,.694))
+        perimeter=high('Polygon',high('Square',u,v),across)
+        # The diagonal measure reaches 1.31. Keep its remap in the unit domain.
+        scaled=g.mix('Radius',(perimeter,.742))
+        box=g.shape('Border',scaled,(0,.19),(.135,.74),(.182,.67),(.21,.13),(.365,.18),
+                    (.398,.74),(.421,.29),(.465,.74),(.531,.71),(.56,.17),(.606,.14),(.623,.72),
+                    (.67,.72),(.698,.18),(.771,.13),(.8,.75),(.99,.22))
+        dot=g.ring('CornerPin',x,y,(.5,.5),stagger=False,pattern='eye')
+        insert=g.mix('Paint',(box,.82),(dot,.18))
+        if k=='octagon':
+            return insert,g.mix('Canvas',(g.fine,.71),(box,.29)),dot
+        pieces=g.shape('Inlay',scaled,(.08,.12),(.29,.11),(.31,.8),(.65,.81),(.67,.17),(.77,.12),(.91,.66))
+        return g.pick('ChipColour',pieces,insert,g.grain),g.mix('Rolled',(g.grain,.62),(box,.38)),insert
+    if k=='picot':
+        # Linked rings share a load path with both rails of the insertion.
+        centre=g.mark('Links',4,x,y,[(0,.04),(.5,.06),(.61,.45),(.68,.92),(.73,.17),(.785,.91),(.84,.21),(.96,.04)])
+        picot=g.ring('Loops',x*3,y*3,pattern='hollow',stagger=False)
+        bars=g.line('Rails',0,y,shape='double')
+        tie=g.line('Join',x,0,shape='fine',shift=(.5,.0))
+        narrow=g.shape('Bobbins',bars,(.07,.01),(.49,.07),(.66,.45),(.87,.79))
+        edge=g.mix('Twists',(narrow,.57),(picot,.43))
+        g.cover=high('Lattice',high('Pair',centre,edge),g.mix('Garnish',(tie,.6),(picot,.4)))
+        return g.cover,g.pick('Buttonhole',picot,g.cover,edge),bars
+    raise ValueError(k)
+
 def furnishing(g,k):
     x,y,_=g.p['formation']
-    if k in ('floret','slip','tudor','boss','star','ogee'):
-        rim=g.ring('Outline',x,y,pattern='hollow',stagger=False)
-        bead=g.ring('Button',x,y,pattern='eye',stagger=False)
-        left=g.ring('Petal',x,y,(.196,.0),pattern='round',stagger=False)
-        right=g.ring('Bud',x,y,(-.196,.0),pattern='round',stagger=False)
-        petal=g.mix('Leaves',(left,.5),(right,.5))
-        r=g.line('Reed',x,y,shape='double')
-        if k=='floret':
-            relief=g.mix('SizeBlock',(rim,.37),(bead,.15),(petal,.35),(r,.13))
-            ink=g.shape('GlueBed',relief,(.15,.04),(.32,.08),(.365,.83),(.55,.92))
-            return ink,g.pick('WoolTips',g.mix('CutNap',(ink,.72),(g.fine,.28)),relief,ink),g.fine
-        if k=='slip':
-            leaf=g.ring('ThirdPetal',x,y,(0.,.214),pattern='round',stagger=False)
-            layer=g.mix('Drawing',(petal,.56),(leaf,.22),(bead,.12),(r,.10))
-            print1=g.shape('GroundBlock',layer,(.1,.04),(.27,.11),(.294,.74),(.47,.88))
-            print2=g.shape('KeyBlock',rim,(.1,.92),(.56,.72),(.64,.16),(.77,.08))
-            return g.pick('KeyColour',print2,print1,rim),g.mix('InkFilm',(layer,.21),(g.grain,.79)),print1
-        if k=='boss':
-            return rim,g.mix('Press',(bead,.41),(rim,.53),(petal,.06)),bead
-        if k=='tudor':
-            lower=g.ring('South',x,y,(0.,-.25),stagger=False)
-            upper=g.ring('North',x,y,(0.,.25),stagger=False)
-            leaf=g.mix('Quatrefoil',(petal,.5),(upper,.25),(lower,.25))
-            die=g.mix('RaisedPanel',(rim,.27),(leaf,.39),(bead,.19),(r,.15))
-            return g.mix('Glaze',(r,.53),(die,.47)),g.shape('Relief',die,(.15,.02),(.29,.18),(.44,.74),(.63,.98)),rim
-        if k=='star':
-            box=g.mark('Mould',5,x,y,[(0,.89),(.32,.73),(.42,.19),(.57,.05),(.99,.05)])
-            star=g.mix('Carving',(box,.35),(r,.32),(bead,.33))
-            return star,g.pick('Pressing',rim,star,petal),box
-        loop=g.ring('Chain',x,y,(.5,.5),pattern='spiral')
-        die=g.mix('GiltBand',(rim,.42),(loop,.32),(petal,.18),(bead,.08))
-        raised=g.shape('Stamp',die,(.15,.07),(.37,.34),(.43,.84),(.57,.94))
-        return raised,die,g.pick('Bronze',raised,g.fine,r)
-    if k in ('octagon','inlay'):
-        seam=g.line('Mosaic',x,y,shape='double')
-        box=g.mark('Tool',5,x,y,[(0,.11),(.28,.3),(.31,.88),(.42,.9),(.45,.06),(.99,.06)])
-        cut=g.ring('Insert',x,y,(.5,.5),stagger=False,pattern='scallop')
-        join=g.mix('Block',(box,.38),(seam,.17),(cut,.45))
-        colour=g.shape('Border',join,(.16,.1),(.23,.15),(.29,.85),(.45,.81),(.57,.45))
-        if k=='octagon':
-            return colour,g.mix('Canvas',(g.fine,.71),(join,.29)),box
-        return g.pick('CorkMix',colour,box,seam),g.mix('PressedGranules',(g.grain,.54),(cut,.3),(seam,.16)),cut
+    if k in ('floret','slip','tudor','ogee','star','boss','octagon','inlay','picot'):
+        return fitter(g,k,x,y)
     if k=='crumb':
         chip=g.shape('Rubber',g.grain,(.09,.08),(.24,.16),(.3,.66),(.55,.94))
         binder=g.noise('PressedCork',x*.8,y*.72,5,0,True)
@@ -213,7 +353,7 @@ def furnishing(g,k):
     if k in ('bookgrain','duo','tent','gusset'):
         warp=g.line('Warp',x,0,shape='double' if k=='duo' else 'rod')
         weft=g.line('Fill',0,y,shape='double' if k=='duo' else 'rod')
-        draft=tie(g.name('Pattern'),'11' if k!='tent' else '22',x)
+        draft=g.draft('Pattern','11' if k!='tent' else '22',x,y)
         faces=g.pick('FloatRow',warp,weft,draft)
         cross=g.line('Emboss',x,y,shape='rod' if k=='tent' else 'wick')
         if k=='bookgrain':
@@ -228,10 +368,4 @@ def furnishing(g,k):
             return g.pick('WoolColour',faces,bead,draft),g.pick('Sloping',lozenge,faces,warp),cross
         band=g.line('ElasticCore',x/2,0,shape='rod')
         return g.pick('Rubber',band,warp,weft),g.mix('Gather',(band,.53),(faces,.47)),band
-    if k=='picot':
-        lace=g.ring('Rings',x,y,stagger=False,pattern='hollow')
-        picot=g.ring('Loops',x*3,y*3,pattern='eye')
-        bars=g.line('Links',0,y,shape='double')
-        g.cover=g.mix('Bridges',(lace,.54),(bars,.31),(picot,.15))
-        return lace,g.pick('Buttonhole',picot,lace,bars),bars
     raise ValueError(k)

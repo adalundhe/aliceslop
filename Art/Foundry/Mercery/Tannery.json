@@ -56,9 +56,9 @@
    5.6,
    0.03500000014901161
   ],
-  "roughness": 0.643082857131958,
+  "roughness": 0.6430661678314209,
   "opacity": 1.0,
-  "digest": "fed911434c0ee2c673fa43a2f380223eddb849924720bc95e584f16a99998270"
+  "digest": "7f96f88bae1d4a8fc1e27be313db1f195750cf4bd048b7c6ae48697ead23041a"
  },
  {
   "key": "BridleLeather",
@@ -117,9 +117,9 @@
    5.4,
    0.04399999976158142
   ],
-  "roughness": 0.3811858296394348,
+  "roughness": 0.39796239137649536,
   "opacity": 1.0,
-  "digest": "a68ccd3902fae9d6486fc61baaba6508443cb5167fe829e6c2eb0f90b25d878c"
+  "digest": "da60f277cda3778cfe29987a8f0d2782c829ff5c26782f6c2347e3570cde6ec6"
  },
  {
   "key": "RussetHarnessLeather",
@@ -178,9 +178,9 @@
    7.0,
    0.06300000101327896
   ],
-  "roughness": 0.5606087446212769,
+  "roughness": 0.5752394795417786,
   "opacity": 1.0,
-  "digest": "243e2c3df2d745e522335714791770b81b4bae8c994a458e3d6aafbfebe2c771"
+  "digest": "d3953c31e724165eb7593fa327fdda9418d7b5145db38a848a7b374fff8db96a"
  },
  {
   "key": "Calfskin",
@@ -239,9 +239,9 @@
    2.2,
    0.017000000923871994
   ],
-  "roughness": 0.4169737696647644,
+  "roughness": 0.4016822874546051,
   "opacity": 1.0,
-  "digest": "f4e0b8ab70ad21d37eac68fff51a825d46f20d075519b79d1e409f522ba5a4aa"
+  "digest": "a8cd5532eb9230d848ae358823744ebbc7a742876f1afb80233a13d071b7e700"
  },
  {
   "key": "KipLeather",
@@ -300,9 +300,9 @@
    3.5,
    0.035999998450279236
   ],
-  "roughness": 0.6076605916023254,
+  "roughness": 0.5292826890945435,
   "opacity": 1.0,
-  "digest": "d61aaa5d3da83c19b60c4b550b9d94ca92593b42550dfbab39a6e72c6077b49c"
+  "digest": "793160f6dc9ecff3e1495a2fdc56c6c935ca4f2cce613d837db3dbaabfc5b83a"
  },
  {
   "key": "KidGloveLeather",
@@ -361,9 +361,9 @@
    1.9,
    0.014000000432133675
   ],
-  "roughness": 0.5925011038780212,
+  "roughness": 0.5953595042228699,
   "opacity": 1.0,
-  "digest": "6b5b6a2f5a9b96059f5337c09feea76268d7703ac9090313fdaf29e41b33082f"
+  "digest": "a4f6635afc5d9fabb5270306c427c14f87fcdab9d4a66555416be54b4948b496"
  },
  {
   "key": "PatentLeather",
@@ -422,9 +422,9 @@
    4.3,
    0.010999999940395355
   ],
-  "roughness": 0.15715432167053223,
+  "roughness": 0.16139505803585052,
   "opacity": 1.0,
-  "digest": "75d9405508290e1aa7e59363efea80ded514e8636cbc871a60e20785292c1041"
+  "digest": "511a704654df0eb4e055720b9a05f6b1db3af5a7e6e4d409bf05ac1973abd44e"
  },
  {
   "key": "Chamois",
@@ -483,9 +483,9 @@
    3.7,
    0.07400000095367432
   ],
-  "roughness": 0.8271749019622803,
+  "roughness": 0.8405781984329224,
   "opacity": 1.0,
-  "digest": "9a0dda51e8316b5429af0a8ad7e22bfb4dc859a804d1239044f395bdcaebc31a"
+  "digest": "f28e93bfe65cefc1833873f74c77afcb1c9fac930815a018c7a0842b017d8fb6"
  },
  {
   "key": "Morocco",
@@ -544,9 +544,9 @@
    3.1,
    0.057999998331069946
   ],
-  "roughness": 0.4670088589191437,
+  "roughness": 0.44276267290115356,
   "opacity": 1.0,
-  "digest": "a50fdca9ba433fdf31f0e139ac0be0820079a2511dd1061f2cb22e47c15af7e2"
+  "digest": "51be1e1dbe62f3f41a6d7ff01ca0ef13e6f61771b780ef138429492d9e9ca0ff"
  },
  {
   "key": "RussiaLeather",
@@ -605,9 +605,9 @@
    4.3,
    0.06400000303983688
   ],
-  "roughness": 0.43292152881622314,
+  "roughness": 0.44971418380737305,
   "opacity": 1.0,
-  "digest": "36e3aa15f7582908bd5c3f998f06bd6828e273e3ad33688818773a5f24f77a0f"
+  "digest": "5981df19ad2cb6499cabc19e437270e89729eedd2c792a40ab288993f8459e9a"
  },
  {
   "key": "Sheepskin",
@@ -666,9 +666,9 @@
    3.7,
    0.052000001072883606
   ],
-  "roughness": 0.6040931940078735,
+  "roughness": 0.6242993474006653,
   "opacity": 1.0,
-  "digest": "296312fb63f196edf4ad3e09f95212ae2670385b3b805e2714742a7e892d9f4e"
+  "digest": "070d4a27222d3ac23f87167876665004caf8b69b030d68d79c8b522ad703d795"
  },
  {
   "key": "RoanLeather",
@@ -727,9 +727,9 @@
    3.7,
    0.04100000113248825
   ],
-  "roughness": 0.5945711731910706,
+  "roughness": 0.4801035523414612,
   "opacity": 1.0,
-  "digest": "45c7fe4a8dd3cbb4ab54e96d5640d8d4bb6af40f1d931c2f92141b880b95c9c0"
+  "digest": "764d4e47ca7c0b9e71a21bc0334c14c8e7eade2ef15a0712d40dc98910e44064"
  },
  {
   "key": "Shagreen",
@@ -788,9 +788,9 @@
    2.8,
    0.0860000029206276
   ],
-  "roughness": 0.551459789276123,
+  "roughness": 0.4321831464767456,
   "opacity": 1.0,
-  "digest": "fa4f25623bdb695a0162b8dfdbd41661329ea7c4c896fbfa58a1830b14810b22"
+  "digest": "ed7f8c23575ee822672c4d54cd2d0fb20d973122ceb20365cb2ce64ab6b263c7"
  },
  {
   "key": "TawedSkin",
@@ -849,9 +849,9 @@
    2.6,
    0.024000000208616257
   ],
-  "roughness": 0.6518230438232422,
+  "roughness": 0.6665893197059631,
   "opacity": 1.0,
-  "digest": "abd77c4c56c689736c1a0bf339278b44c78a5bde20bde0e1f78d04092cdf4053"
+  "digest": "a4ea4ccab7678fe230fb2d171add7b9e24e1bbef3f718c5b6ab32ea782eff8d1"
  },
  {
   "key": "Goatskin",
@@ -910,9 +910,9 @@
    2.8,
    0.041999999433755875
   ],
-  "roughness": 0.49865400791168213,
+  "roughness": 0.504158079624176,
   "opacity": 1.0,
-  "digest": "e4a591a041b9de986c868d6b300b405e0e408927f0198827a06a082fc01ab39f"
+  "digest": "706e329257dd915e7990319ff65315a687ad7df169dd1e7cf6e1d3c5735b773e"
  },
  {
   "key": "SplitSuede",
@@ -971,9 +971,9 @@
    4.2,
    0.07599999755620956
   ],
-  "roughness": 0.8703582882881165,
+  "roughness": 0.873294472694397,
   "opacity": 1.0,
-  "digest": "c91a8298ea5e0985629a40aa5bc53120fedbafbf8bb6565b696e57fb68af4b9a"
+  "digest": "51d76b86f7ace617666020c13baca608d4aa0a33917485ae10e9b639d7b53994"
  },
  {
   "key": "Rawhide",
@@ -1032,9 +1032,9 @@
    6.0,
    0.07900000363588333
   ],
-  "roughness": 0.5249162912368774,
-  "opacity": 0.8671424388885498,
-  "digest": "770100c5c0e16fd3f16bb93c325e08fc505d54aa929aa7440c4505e15b9bcbba"
+  "roughness": 0.5336853861808777,
+  "opacity": 0.8445393443107605,
+  "digest": "78cbd397499e3f1e4703bf1fd96cbd36a4b5070f196698001b64222a9fb2c468"
  },
  {
   "key": "Parchment",
@@ -1093,9 +1093,9 @@
    7.1,
    0.020999999716877937
   ],
-  "roughness": 0.7252202033996582,
-  "opacity": 0.8775686621665955,
-  "digest": "b8fcdf84ca76d9ad4a93a1f647b782a5b28a57e1cd079ef888006720a77f440b"
+  "roughness": 0.7278220057487488,
+  "opacity": 0.8699085712432861,
+  "digest": "13287bcb85d51bf002e41518161f010ef7761f3d21fb3ea581d9c18d7dd5d5bc"
  },
  {
   "key": "Vellum",
@@ -1154,9 +1154,9 @@
    5.6,
    0.010999999940395355
   ],
-  "roughness": 0.5871748924255371,
-  "opacity": 0.8235384225845337,
-  "digest": "798432b0c4f639856bfbfaff542b61f9b96433a7cde2f35692ad5dfb4f41b0a9"
+  "roughness": 0.6028096675872803,
+  "opacity": 0.8066343069076538,
+  "digest": "d231f04d2badc0c98980c985cd4e8a2f781998a842388486909235b2cd566101"
  },
  {
   "key": "LeatherBelting",
@@ -1215,9 +1215,9 @@
    11.4,
    0.14000000059604645
   ],
-  "roughness": 0.5126340389251709,
+  "roughness": 0.5146807432174683,
   "opacity": 1.0,
-  "digest": "1d70e33b42e18a1f1a2e5d2a35e78a4c22c22243e4a3a1366afd4cd50cc2e26a"
+  "digest": "3fbbbd036583735aa6b3516d54c134ac57ad4ed1e016c5e4dfb271afc0e1bb28"
  },
  {
   "key": "SealHide",
@@ -1276,9 +1276,9 @@
    4.2,
    0.09399999678134918
   ],
-  "roughness": 0.41374075412750244,
+  "roughness": 0.4166824221611023,
   "opacity": 1.0,
-  "digest": "6ef5eeb1c9d5606d5ee8a28e082dd301ab4ce17c3959ef1268f73bdf42100005"
+  "digest": "a8d9864da5b83437fbaad1799ee24f5aadb0d8f672391af5405c2884a6aa0c83"
  },
  {
   "key": "RabbitFur",
@@ -1337,9 +1337,9 @@
    7.0,
    0.3700000047683716
   ],
-  "roughness": 0.7630985975265503,
+  "roughness": 0.7622324228286743,
   "opacity": 1.0,
-  "digest": "4e9c7da704d3a66c228beded5f6f003c4ae1af6aab02df7473f6845b1a3ac7bc"
+  "digest": "0411417f820fed077ca3f03b830ebf7cb655390cd812262b1b25c3236e187280"
  },
  {
   "key": "BeaverFur",
@@ -1398,9 +1398,9 @@
    8.0,
    0.3400000035762787
   ],
-  "roughness": 0.5242917537689209,
+  "roughness": 0.5216652154922485,
   "opacity": 1.0,
-  "digest": "724b3e9b24f53538c149271ebc3fb1b34d4fc259e460b4767811e4dcd939235b"
+  "digest": "7b461e1964397164e55430df2abcebb2801e96e9901020ebcd88ab581269ae1d"
  },
  {
   "key": "LambswoolFleece",
@@ -1459,9 +1459,9 @@
    6.5,
    0.6499999761581421
   ],
-  "roughness": 0.8716186881065369,
+  "roughness": 0.8768235445022583,
   "opacity": 1.0,
-  "digest": "f583e79c498740bc2275fa8a95b8e13d8b0d0a25560f227ac0f8cc07c4b384a7"
+  "digest": "ce9f2f9d61637dd50636119e2ac8cbf4d4b88f417849a6f66030746b5959cbf2"
  },
  {
   "key": "Horsehair",
@@ -1520,9 +1520,9 @@
    11.0,
    0.10499999672174454
   ],
-  "roughness": 0.40105825662612915,
+  "roughness": 0.4045650362968445,
   "opacity": 1.0,
-  "digest": "e3504598aa283bbdb26aa66ae53a583775d4154b26fe547892cd1d21c9a17eeb"
+  "digest": "193df94182b04d88c2cf11af1097a4912220979c6f20db37b1e28478ab82cc8c"
  },
  {
   "key": "Bristle",
@@ -1581,9 +1581,9 @@
    5.5,
    0.17499999701976776
   ],
-  "roughness": 0.6228220462799072,
+  "roughness": 0.6247620582580566,
   "opacity": 1.0,
-  "digest": "03649d6f3d39a7302ca6d338aaa01697fe84fe1cea9480aee86cc3eac4e1eb98"
+  "digest": "3e7ff17d17780ebfeac4dc99d60f01bf5dce7fef65547a561caed8440fb265c0"
  },
  {
   "key": "FeatherDown",
@@ -1642,9 +1642,9 @@
    4.2,
    0.23000000417232513
   ],
-  "roughness": 0.7823734879493713,
-  "opacity": 0.3006197214126587,
-  "digest": "379d5db38d07c9c1094947a8afdd34677bc34fbac935db5019b85ef82435d367"
+  "roughness": 0.7869070172309875,
+  "opacity": 0.3019810616970062,
+  "digest": "15091daac9567ff65aaf8b98d08841c8432b4eb6f719106429a8136d293b8987"
  },
  {
   "key": "OstrichPlume",
@@ -1703,9 +1703,9 @@
    15.0,
    0.27000001072883606
   ],
-  "roughness": 0.6000890135765076,
-  "opacity": 0.1623126119375229,
-  "digest": "989c57141eec527cb928abd8ec03cfe9a06b4eca953dbfcb47447d484b4c72d3"
+  "roughness": 0.6021262407302856,
+  "opacity": 0.16450636088848114,
+  "digest": "52b705b251fb7b56b042674dd0960899233dd085a03b5408eb49680b2bc80f5a"
  },
  {
   "key": "TreeCalf",
@@ -1764,9 +1764,9 @@
    13.6,
    0.024000000208616257
   ],
-  "roughness": 0.34090185165405273,
+  "roughness": 0.356154203414917,
   "opacity": 1.0,
-  "digest": "12f6a465fa9061bacda70ed8b5b297b004a6c75fe555fecbb5b0d9354dde3f7f"
+  "digest": "56f9379efbc3a82f0b0092eac225290624d226e408f200735feb9dc6c31dc487"
  },
  {
   "key": "SprinkledCalf",
@@ -1825,9 +1825,9 @@
    6.4,
    0.017999999225139618
   ],
-  "roughness": 0.38321012258529663,
+  "roughness": 0.40455612540245056,
   "opacity": 1.0,
-  "digest": "0a5d9853d22037c8ce11293e39854f93738a32910a1c28442475ee02d58dc7ed"
+  "digest": "ecb81fad78a97ca9d2eb9fee7514aed74aaa2a63c619d127e28da3143ec73e72"
  },
  {
   "key": "BlindTooledStrap",
@@ -1886,9 +1886,9 @@
    6.8,
    0.09300000220537186
   ],
-  "roughness": 0.5640939474105835,
+  "roughness": 0.5879425406455994,
   "opacity": 1.0,
-  "digest": "f10bd073c9808414ff2d12d1200a19dbcb9a5d41a3edf62320f398b8a33fba5a"
+  "digest": "171fa78f38b5e8cfcb13fa8012ca088ed6269d9f3cb8a0bbac949d49daabccf9"
  },
  {
   "key": "GoldTooledSpine",
@@ -1947,9 +1947,9 @@
    6.7,
    0.06400000303983688
   ],
-  "roughness": 0.5590350031852722,
+  "roughness": 0.4683074355125427,
   "opacity": 1.0,
-  "digest": "75e02762670811002cf7449402e116a634c0d762c79a8f99398a5ab39aff75cb"
+  "digest": "b1efce687179ddac076310464b43a91692d0b3714f38a3ded2f0bb2af9b3d49b"
  },
  {
   "key": "HairSheepShearling",
@@ -2008,9 +2008,9 @@
    5.6,
    0.3400000035762787
   ],
-  "roughness": 0.881922721862793,
+  "roughness": 0.884535014629364,
   "opacity": 1.0,
-  "digest": "9e6d0a4232df754a76971f65301e91dd822040500ffcb351fd47dc1eac60845f"
+  "digest": "ba40ae8d66e12b3e844aefd85d0a36da4c9b3efd3c22919225379f1741595f1a"
  },
  {
   "key": "Cordovan",
@@ -2069,8 +2069,8 @@
    7.6,
    0.01600000075995922
   ],
-  "roughness": 0.31061890721321106,
+  "roughness": 0.314852774143219,
   "opacity": 1.0,
-  "digest": "efbf8b1828625a5a23a91192a2ca018e28162d8087278806bc4574450cc3429e"
+  "digest": "9cec14e2b494f3c2b4686fb3fc348c4de71ef2bd9b38ad056a897a023b727c04"
  }
 ]

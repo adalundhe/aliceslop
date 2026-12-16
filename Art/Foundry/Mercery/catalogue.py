@@ -2,7 +2,7 @@
 from pathlib import Path
 import math, re, unicodedata
 
-books = ('Haberdashery','Tannery','Bindery','Market')
+books = ('Haberdashery','Tannery','Bindery','Market','Workshop')
 here = Path(__file__).resolve().parent
 
 def read_book(book, directory=here):

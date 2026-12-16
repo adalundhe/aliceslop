@@ -10,6 +10,10 @@ These are editable surface studies for native Saint Orra. Maya 2027 and Arnold o
 | Tannery | 28 | 6 | 34 |
 | Bindery | 27 | 9 | 36 |
 | Market | 28 | 8 | 36 |
+| Workshop | 0 | 24 | 24 |
+| **Total** | **90** | **56** | **146** |
+
+See [Workshop](Workshop.md) for the additional decorated paper, fibre composite, cane, straw, coating and abrasive studies.
 
 The original brief had 189 textile names over seven groups. Exact first-field comparisons against 230 loom declarations covered 182. Flock wallpaper, Printed wallpaper, Embossed paper, Lincrusta, Painted floorcloth, Kamptulicon and Linoleum were the gaps. The other survey names here concern hides, paper, bookbinding and market goods. In each UTF-8 .stock file a leading + identifies a further study. Such entries carry an empty source field. Every other source matches its survey term.
 
@@ -29,15 +33,15 @@ Each row specifies a forming process, the final detail, bench section, chart wid
 Use the coordinator's serialized job slot with a separate Maya preferences directory. Work from Art/Foundry/Mercery. Set MAYAPY to the Maya 2027 interpreter. WORK, FIRST, SECOND and REOPEN should refer to fresh private directories. ORRA_FOUNDRY may override the parent containing Courses and Weaving if this directory is being staged separately.
 
 ```bash
-books=(Haberdashery Tannery Bindery Market)
+books=(Haberdashery Tannery Bindery Market Workshop)
 "$MAYAPY" -B mercery.py "$WORK" model 128 "${books[@]}"
 "$MAYAPY" -B ../Weaving/roll.py "$WORK" "$FIRST" 1 "${books[@]}"
-python3 -B verify.py "$FIRST" "$WORK"
+python3 -B verify.py "$FIRST" "$WORK" "${books[@]}"
 mkdir -p "$REOPEN"
 for book in "${books[@]}"; do cp "$WORK/$book.ma" "$REOPEN/"; done
 "$MAYAPY" -B mercery.py "$REOPEN" open 128 "${books[@]}"
 "$MAYAPY" -B ../Weaving/roll.py "$REOPEN" "$SECOND" 1 "${books[@]}"
-python3 -B verify.py "$SECOND" "$REOPEN"
+python3 -B verify.py "$SECOND" "$REOPEN" "${books[@]}"
 for book in "${books[@]}"; do
     cmp "$FIRST/$book.orra" "$SECOND/$book.orra"
     cmp "$FIRST/$book.json" "$SECOND/$book.json"

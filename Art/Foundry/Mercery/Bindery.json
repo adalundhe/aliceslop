@@ -56,9 +56,9 @@
    4.2,
    0.014000000432133675
   ],
-  "roughness": 0.7830326557159424,
-  "opacity": 0.8936289548873901,
-  "digest": "b7cfb9e3b4709c60624499e1bf2d512b6641a40bc46aaf198deaaf1c8a950b3b"
+  "roughness": 0.7856770753860474,
+  "opacity": 0.8813693523406982,
+  "digest": "851e281038a5573d1ff09860847328c9a86e69dbefa5bf0fbf216ca50dae65a0"
  },
  {
   "key": "WovePaper",
@@ -117,9 +117,9 @@
    3.9,
    0.009999999776482582
   ],
-  "roughness": 0.7340326309204102,
-  "opacity": 0.9024895429611206,
-  "digest": "90dcfee6b5c1b4f2b1c4d20c172be8957b448658995349f7a58e7c405876065a"
+  "roughness": 0.7374551296234131,
+  "opacity": 0.8867835402488708,
+  "digest": "691c50d6639eb98d5cb0063a035c08517c9a094baa37bcd567430f5b8371d9ad"
  },
  {
   "key": "IndiaPaper",
@@ -178,9 +178,9 @@
    3.1,
    0.007000000216066837
   ],
-  "roughness": 0.6216806769371033,
-  "opacity": 0.8076667189598083,
-  "digest": "e140265c760af0b6199d79b32f84333012b476dc1622dd3cf8bb4c37931b464f"
+  "roughness": 0.6268093585968018,
+  "opacity": 0.7908786535263062,
+  "digest": "5773c63d53cf2989cabb070a9abd8e13640f24f41b58a83378bc9e7788ad3b90"
  },
  {
   "key": "TissuePaper",
@@ -239,9 +239,9 @@
    5.6,
    0.013000000268220901
   ],
-  "roughness": 0.7742257118225098,
-  "opacity": 0.5140400528907776,
-  "digest": "2225c8f09d186ac30652a795900e515420c4907ad7add85620643e72eb383fdb"
+  "roughness": 0.7796762585639954,
+  "opacity": 0.5060962438583374,
+  "digest": "bb0247561339ef92560842f93d78442cd09d4c905e9bf93ccd7ab3f54537d5a1"
  },
  {
   "key": "WatercolourPaper",
@@ -300,9 +300,9 @@
    4.3,
    0.04899999871850014
   ],
-  "roughness": 0.7335671186447144,
+  "roughness": 0.7502872943878174,
   "opacity": 1.0,
-  "digest": "75e0d2ca19e45431de2db0f32bc6b7078920bdbc810acdbd0623e2ae2902d822"
+  "digest": "25c658ae6dccb6663c08d35ef18955c9319ff5aadd3a53dc24518605d3110dcd"
  },
  {
   "key": "SizedWritingPaper",
@@ -361,9 +361,9 @@
    5.1,
    0.008999999612569809
   ],
-  "roughness": 0.5304410457611084,
-  "opacity": 0.8941364288330078,
-  "digest": "fdfb28209d02eafaed2f4796f0dd7e63dc8e9f0bd64596f9bf9d6228abe2878e"
+  "roughness": 0.5352834463119507,
+  "opacity": 0.8876641988754272,
+  "digest": "d287f493a37fbb75f05ae3d2326b459211aa6c5400bfcce7a6a3dc7b00b5d248"
  },
  {
   "key": "BlottingPaper",
@@ -422,9 +422,9 @@
    4.8,
    0.05299999937415123
   ],
-  "roughness": 0.8675763607025146,
+  "roughness": 0.872830867767334,
   "opacity": 1.0,
-  "digest": "f53087e15b61138c72208817a4d119b149faf7b9363088bd1e95ffccdcfbe78b"
+  "digest": "c39821245fb6f1daff35ceda0580930dcc8aed3c0c303ec92c970f131f0644a5"
  },
  {
   "key": "MarbledEndpaper",
@@ -483,9 +483,9 @@
    18.0,
    0.012000000104308128
   ],
-  "roughness": 0.5584877729415894,
+  "roughness": 0.5258233547210693,
   "opacity": 1.0,
-  "digest": "8e4dd7a215603099e948f54bbd9acf9e97848f69df859c8b424ba06a997a8ce4"
+  "digest": "a68d40610fc56157517e329dd2a41c9a69bf5f8f2f166c8c60820f32d9f59066"
  },
  {
   "key": "WoodPulpNewsprint",
@@ -544,9 +544,9 @@
    7.0,
    0.01899999938905239
   ],
-  "roughness": 0.7677240371704102,
-  "opacity": 0.8656142950057983,
-  "digest": "8261a54ca0d142f62457124293218f879ff844d8a360ab4660493c1c23ba1813"
+  "roughness": 0.7721683979034424,
+  "opacity": 0.8630588054656982,
+  "digest": "914ea15275198035b21689482ece8602547214c6cf5af9617b44d2fce04c5e68"
  },
  {
   "key": "BrownWrappingPaper",
@@ -605,9 +605,9 @@
    11.0,
    0.027000000700354576
   ],
-  "roughness": 0.6266226172447205,
+  "roughness": 0.6277827620506287,
   "opacity": 1.0,
-  "digest": "5710cdf01907d14c90d8ee9ad3a9a371f924df39e07c3845f95943a8cd9b0ce8"
+  "digest": "403c6f06055114585111cd9b36d7eaa0bbcd0183992542ac9b2ba4b61053169f"
  },
  {
   "key": "Strawboard",
@@ -666,9 +666,9 @@
    7.6,
    0.07800000160932541
   ],
-  "roughness": 0.7854050397872925,
+  "roughness": 0.7911571860313416,
   "opacity": 1.0,
-  "digest": "8e33ac9ef1f16e02ff064eb9d1ed504948da1f7c2e8fa965d17531dfb33bffa5"
+  "digest": "32a6ec83dfe0e4460c1acc44e5926f7e9f36ee2afde46db4f2c5fbad92994b7e"
  },
  {
   "key": "Millboard",
@@ -727,9 +727,9 @@
    7.5,
    0.0430000014603138
   ],
-  "roughness": 0.7736244201660156,
+  "roughness": 0.8035885691642761,
   "opacity": 1.0,
-  "digest": "27ba00cad80960b22e9e89eb53b3d397ecde565045d283ba50404ee5f85da4ab"
+  "digest": "84efe023d6f27146b04df5418f8135149de224d4254f94d5fc465edb5ce2ced1"
  },
  {
   "key": "Pasteboard",
@@ -788,9 +788,9 @@
    9.6,
    0.028999999165534973
   ],
-  "roughness": 0.6991117596626282,
+  "roughness": 0.7041748762130737,
   "opacity": 1.0,
-  "digest": "7d155d1f2733ca7514929a47b18ba4568f745ceeb64477aaeb55c18791354025"
+  "digest": "b8e6fceb06f61924550f580b91ddd10582568121ecacc8b7d4e34c79bf7ce755"
  },
  {
   "key": "Bookcloth",
@@ -849,9 +849,9 @@
    2.4,
    0.023000000044703484
   ],
-  "roughness": 0.571039617061615,
+  "roughness": 0.5710239410400391,
   "opacity": 1.0,
-  "digest": "41ae8bb848eaaea745094309cfbf8dae8ea51f3e11a0eec8d1b53418f8c9e192"
+  "digest": "e4031e76dacaab4bea28a709e4ce31b069b728abbb44d317625a902a734de6b9"
  },
  {
   "key": "PapierMache",
@@ -910,9 +910,9 @@
    8.1,
    0.09200000017881393
   ],
-  "roughness": 0.7164831161499023,
+  "roughness": 0.7203283905982971,
   "opacity": 1.0,
-  "digest": "ae3bb2d24668fe0cff7281925a7c0067decc05bf8b1b8f78a4b0d2992f139e76"
+  "digest": "3215282180178d75de297de3fd7433abc95a6e5bf68367a607c3d8179e7cb9c5"
  },
  {
   "key": "JapannedPapierMache",
@@ -971,9 +971,9 @@
    7.2,
    0.017000000923871994
   ],
-  "roughness": 0.26292407512664795,
+  "roughness": 0.261332243680954,
   "opacity": 1.0,
-  "digest": "76454ed49fbad16769ef8ab976c34ba8caa0ec9eb68597295e3e9fbdc257a498"
+  "digest": "64eaa4b0f35470505ef068c626030dab37cb66ad873a0a8dd0be8e99c404eead"
  },
  {
   "key": "CottonRagCard",
@@ -1032,9 +1032,9 @@
    6.3,
    0.02800000086426735
   ],
-  "roughness": 0.733817458152771,
+  "roughness": 0.7566359639167786,
   "opacity": 1.0,
-  "digest": "a7877af8f6e6fe98a009146e0f9ca5b3982498598953261a3b200b64a7cf2a8f"
+  "digest": "80e0af619bf7d5dbca1f3fefa5f5bec60b9cef5c90824df6a122e77ba5a95c1d"
  },
  {
   "key": "OiledPaper",
@@ -1093,9 +1093,9 @@
    7.6,
    0.01899999938905239
   ],
-  "roughness": 0.47489798069000244,
-  "opacity": 0.6159963607788086,
-  "digest": "d77996c93eca96c95d7ecc76002813c2ada74e8d0fce6002742e6a5accd6f194"
+  "roughness": 0.47909337282180786,
+  "opacity": 0.6005166172981262,
+  "digest": "f6ccae0a3e43ccc408ed5bb94d257b1d7c6745a35779d16367d32699f6feb813"
  },
  {
   "key": "LithographicInk",
@@ -1154,9 +1154,9 @@
    3.1,
    0.007000000216066837
   ],
-  "roughness": 0.5442739725112915,
+  "roughness": 0.561557412147522,
   "opacity": 1.0,
-  "digest": "762aa7a231a846ae81f1292428c01dca35c9c66520c6fda00451506f5ce25a23"
+  "digest": "a9b8c6a46d4ed4c416559bca7d8f6325dce95a9026012e4ad54049306b25be8a"
  },
  {
   "key": "IronGallInk",
@@ -1215,9 +1215,9 @@
    3.4,
    0.006000000052154064
   ],
-  "roughness": 0.6926192045211792,
+  "roughness": 0.7028217315673828,
   "opacity": 1.0,
-  "digest": "80a28390da9a46c7865965d26a62e2becedf799374e06093e2c7ef99f12dc367"
+  "digest": "b7b99d82fcc85b30254931f4f242d392b36256568cbd64cf8807b890c5ae606f"
  },
  {
   "key": "PrintersInk",
@@ -1276,9 +1276,9 @@
    3.6,
    0.012000000104308128
   ],
-  "roughness": 0.5958404541015625,
+  "roughness": 0.5385429859161377,
   "opacity": 1.0,
-  "digest": "624212f8f57122c80393fc31e15e9fbf5d8e0b4e678d72dec98e81c91639cb98"
+  "digest": "87f929d1c383efc7f605316b86e9286f4e8014871cbb7c413ce6abdba42bedf0"
  },
  {
   "key": "SealingWax",
@@ -1337,9 +1337,9 @@
    3.8,
    0.18000000715255737
   ],
-  "roughness": 0.43458396196365356,
+  "roughness": 0.43832865357398987,
   "opacity": 1.0,
-  "digest": "255091baf99dd282ee3ca5cbeb9772105e5f2cedac000b6b7e244233a10f8993"
+  "digest": "d04096fa733bbff98a8927851f079897eb4fce031658ebec08b8565ac78877d9"
  },
  {
   "key": "GumArabic",
@@ -1398,9 +1398,9 @@
    4.4,
    0.012000000104308128
   ],
-  "roughness": 0.30247965455055237,
-  "opacity": 0.4098275899887085,
-  "digest": "7d1e7f25760f5a34ce00c97d529ca51ba6453fc6e1aefb3514532bf968d5bf14"
+  "roughness": 0.3033279776573181,
+  "opacity": 0.4113452434539795,
+  "digest": "808409f14316930cf6c30930ae115675d80720ab15886d8fa0a6e5b226515248"
  },
  {
   "key": "StarchPaste",
@@ -1459,9 +1459,9 @@
    4.2,
    0.04800000041723251
   ],
-  "roughness": 0.6031746864318848,
-  "opacity": 0.745131254196167,
-  "digest": "74379276d469c20a6f1cb126e354a7deed6c913b97b2feaaedeb8cfacd66edec"
+  "roughness": 0.6128535866737366,
+  "opacity": 0.7242177128791809,
+  "digest": "cbdfb89a2a31a97ca82d6186b47ececf9398d2c15c845a54eaa0e32c12ad2afa"
  },
  {
   "key": "HideGlue",
@@ -1520,9 +1520,9 @@
    4.7,
    0.061000000685453415
   ],
-  "roughness": 0.5125097632408142,
-  "opacity": 0.6721419095993042,
-  "digest": "ea029a2d38e8a5e8f468eb12348ea5a2915e7d04d1a8fbe0479493ef362afb39"
+  "roughness": 0.41381964087486267,
+  "opacity": 0.6694478988647461,
+  "digest": "edfe249963a49ccfbc67aa0a6800c7e9a79979fac1b8b049e4215059f0ceaebd"
  },
  {
   "key": "Isinglass",
@@ -1581,9 +1581,9 @@
    4.0,
    0.008999999612569809
   ],
-  "roughness": 0.27548927068710327,
-  "opacity": 0.29384708404541016,
-  "digest": "55c1d61138156af5f60f75d51296846006264f1a79c77c779f143c69193145e0"
+  "roughness": 0.2826302647590637,
+  "opacity": 0.2839975953102112,
+  "digest": "b8355fc11f23d9c0640716e49af4d000b97146267d277901a6f5fe9d18484a42"
  },
  {
   "key": "GelatinEmulsion",
@@ -1642,9 +1642,9 @@
    3.5,
    0.004999999888241291
   ],
-  "roughness": 0.35231736302375793,
-  "opacity": 0.8260787725448608,
-  "digest": "bc6c595c09331282eea352728ff70a3d8654193629306f0521e0a12d494c1c67"
+  "roughness": 0.36822688579559326,
+  "opacity": 0.7944308519363403,
+  "digest": "1816b75cb70800ff8f678755370adf5d55de728e1564127bb82f292c35a68d69"
  },
  {
   "key": "AlbumenPrintStock",
@@ -1703,9 +1703,9 @@
    6.3,
    0.00800000037997961
   ],
-  "roughness": 0.35369250178337097,
+  "roughness": 0.3553715944290161,
   "opacity": 1.0,
-  "digest": "b965b113eec892d2403cecbf4e074a3bf3e6aed212488cef2421048d8f5991d8"
+  "digest": "a30553957f0f8382d8f8853edb23dec4416ef28bda2a66c4235133e8d4d33ea9"
  },
  {
   "key": "SaltedPrintStock",
@@ -1764,9 +1764,9 @@
    7.0,
    0.014999999664723873
   ],
-  "roughness": 0.790810763835907,
-  "opacity": 0.8763101696968079,
-  "digest": "0925f725085e58f95aa45da0aa574a45e810ad87dc7f975e98e8248859664ed6"
+  "roughness": 0.8072398900985718,
+  "opacity": 0.8595186471939087,
+  "digest": "7da15bdad210b96c6a07e6738c9f246b53bec4a2d191a8230c45af520a283e28"
  },
  {
   "key": "BlueCopyingPaper",
@@ -1825,9 +1825,9 @@
    7.6,
    0.012000000104308128
   ],
-  "roughness": 0.672748327255249,
-  "opacity": 0.8760426044464111,
-  "digest": "1f90f655e553b720d98ea56f74343c2a7a188d4bf5dd53678fb54da46dd454fa"
+  "roughness": 0.6814190745353699,
+  "opacity": 0.8562780022621155,
+  "digest": "350bc816a35cec062295e3c5196a8fe56e198c33a0907ba9a8140f53dda43de2"
  },
  {
   "key": "CombedPastePaper",
@@ -1886,9 +1886,9 @@
    14.0,
    0.03400000184774399
   ],
-  "roughness": 0.5747538805007935,
+  "roughness": 0.5757484436035156,
   "opacity": 1.0,
-  "digest": "39fd6d8d43ec8ec347ebd9c303ae68d8ddd2e6398397023872f745a2193d562e"
+  "digest": "56fbecf2ae69fa2d91c8cd952d924bf7cc4f458e6056745176a1f00686b86fac"
  },
  {
   "key": "StormontMarbling",
@@ -1947,9 +1947,9 @@
    16.0,
    0.014000000432133675
   ],
-  "roughness": 0.6366344690322876,
+  "roughness": 0.6475949287414551,
   "opacity": 1.0,
-  "digest": "25f09df597d22aab8a423093be0be76c94ecef509d2f6ed90cdcae7eba63c34a"
+  "digest": "a5186abc0a2878af3231f7404fe7e04d17af372b78370d186d126abe9fb54d0f"
  },
  {
   "key": "GiltPageEdges",
@@ -2008,9 +2008,9 @@
    2.2,
    0.027000000700354576
   ],
-  "roughness": 0.3650144934654236,
+  "roughness": 0.36855000257492065,
   "opacity": 1.0,
-  "digest": "25c364fc78fd14c3448665b9ef090a5422621b51658e811da058275074ff7aa9"
+  "digest": "1f6dc03c48f77f6aab40f5da1e3a01eabcde2c002bba38e3382cf8edc15c4093"
  },
  {
   "key": "SprinkledPageEdges",
@@ -2069,9 +2069,9 @@
    3.7,
    0.04899999871850014
   ],
-  "roughness": 0.7449622750282288,
+  "roughness": 0.7608121633529663,
   "opacity": 1.0,
-  "digest": "da2f05d818200deea7d95c57f7c907dbbcfe59b4edac8d7b5f1fe4894544f871"
+  "digest": "5aefb1698cb8143e0c0e2aaf9e6c592e85fde1919b740af34ab594493c6e72fe"
  },
  {
   "key": "GoldBlockedCase",
@@ -2130,9 +2130,9 @@
    7.4,
    0.04100000113248825
   ],
-  "roughness": 0.6217930912971497,
+  "roughness": 0.6218105554580688,
   "opacity": 1.0,
-  "digest": "e0713779712cd4c3c415e51b6fc812af835703c26253f99348473f825386bb7a"
+  "digest": "00ddc16b5dd700c766693482060b0e6a8bd7353648a2da173360acf847817443"
  },
  {
   "key": "WovenHeadband",
@@ -2191,8 +2191,8 @@
    1.4,
    0.0860000029206276
   ],
-  "roughness": 0.46969908475875854,
+  "roughness": 0.46968716382980347,
   "opacity": 1.0,
-  "digest": "e2b38913ad1a77240654d298b05f35d34e2364572992c8f9da8e5859a7b3cc5e"
+  "digest": "dcc3b5fbf9806c67e2b3da8b69fdf4143728ecf2bedc0b081f2924e80b13000b"
  }
 ]

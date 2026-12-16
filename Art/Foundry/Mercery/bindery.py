@@ -1,5 +1,4 @@
 """Hand, cylinder and press work. Pigment and substrate take different paths."""
-from loom import tie
 
 def paper(g,k,x,y,a):
     felt=g.noise('FeltSideBand',x*.48,y*.75,5,a-29,True)
@@ -14,7 +13,7 @@ def paper(g,k,x,y,a):
     if k=='wove':
         wire=g.line('Wire',x,0,wobble=.0018,shape='rod')
         mesh=g.line('Cloth',0,y,wobble=.002,shape='rod')
-        grade=g.pick('WireCloth',wire,mesh,tie(g.name('Mould'),'11',x+1))
+        grade=g.pick('WireCloth',wire,mesh,g.draft('Mould','11',x+1,y))
         return flock,g.mix('WovenMark',(grade,.44),(flock,.56)),grade
     if k in ('wrapper','news','straw'):
         chips=g.noise('WoodySplints',x*1.54,y*.68,5,a+11,True)
@@ -80,7 +79,7 @@ def build(g,k):
     if k in ('book','blocked','headband'):
         warp=g.line('Ends',x,0,shape='rod')
         weft=g.line('Pick',0,y,shape='rod')
-        crossing=g.pick('Top',warp,weft,tie(g.name('Draft'),'11',x))
+        crossing=g.pick('Top',warp,weft,g.draft('Draft','11',x,y))
         if k=='book':
             return crossing,g.mix('Starch',(crossing,.6),(g.grain,.4)),warp
         if k=='blocked':
@@ -102,29 +101,57 @@ def build(g,k):
         brush=g.noise('Flick',x,x*.86,5,a,True)
         spots=g.shape('Droplets',brush,(.11,.82),(.33,.67),(.41,.11),(.73,.08))
         return spots,relief,brush
-    if k in ('marble','drag','stormont'):
+    if k=='marble':
+        # A first rake carries the bath sideways. The finer comb draws
+        # its opposed scalloped trails down the length of the trough.
+        from courses import connect
+        bed=g.noise('Carrageen',.73,1.1,5,a)
+        motion=g.mark('Bath',0,1,y,
+           [(0,.16),(.085,.19),(.137,.49),(.208,.91),(.321,.81),(.502,.38),
+            (.637,.29),(.692,.88),(.77,.47),(.885,.13),(1,.16)])
+        tooth=g.mark('Nonpareil',1,x,1,
+           [(0,.913),(.018,.82),(.068,.478),(.169,.278),(.327,.173),(.479,.14),
+            (.648,.164),(.817,.23),(.941,.485),(.985,.853),(1,.913)],wobble=.0015)
+        draw=g.mix('TrailingComb',(tooth,.54),(bed,.31),(motion,.15))
+        table=g.mark('Trough',0,1,y*2,
+          [(0,.13),(.057,.31),(.15,.49),(.225,.87),(.271,.82),(.307,.34),
+           (.39,.74),(.43,.88),(.445,.2),(.633,.12),(.734,.59),(.798,.63),
+           (.875,.26),(.932,.42),(1,.13)])
+        connect(draw,g.n+'TroughSpacing.offsetV')
+        pigment=g.shape('Gall',table,(.06,.06),(.18,.14),(.34,.28),(.49,.62),
+                       (.64,.78),(.795,.91),(.82,.51),(.88,.36))
+        stain=g.mix('FloatingColour',(pigment,.79),(motion,.09),(bed,.12))
+        return stain,g.mix('Transfer',(g.fine,.61),(g.grain,.28),(table,.11)),bed
+    if k in ('drag','stormont'):
         # Repeated fine and coarse combs cut through broad trough colours.
-        tank=g.noise('FloatingPools',3.,4.6,6,a,True)
+        tank=g.noise('FloatingPools',.83,1.42,6,a,True)
         dye=g.shape('NestedColours',tank,(.07,.09),(.17,.76),(.21,.85),(.31,.18),(.4,.53),(.49,.89),(.64,.47))
-        rake=g.line('Comb',x,0,a,wobble=.052,shape='tooth')
+        rake=g.line('Comb',x,0,a,wobble=.0026,shape='tooth')
         if k=='stormont':
             foam=g.noise('Dispersant',x*7.3,y*7.8,5,a+27,True)
             bubble=g.shape('ClearSpots',foam,(.08,.08),(.33,.12),(.41,.93),(.62,.98))
             return g.pick('Spatter',bubble,dye,g.formation),g.grain,bubble
-        counter=g.line('ReturnComb',0,y,-a,wobble=.039,shape='double')
-        trail=g.mix('Feather',(rake,.46),(counter,.22),(tank,.32))
-        streak=g.shape('RakeColours',trail,(.12,.08),(.23,.29),(.31,.81),(.37,.89),(.41,.12),(.58,.57),(.77,.94))
-        if k=='drag':
-            return g.pick('Bistre',trail,streak,rake),trail,counter
-        return g.pick('Bath',streak,dye,counter),g.mix('DryGround',(g.grain,.76),(trail,.24)),rake
+        current=g.mark('Current',0,1,1,[(0,.04),(.5,.51),(1,.94)])
+        spine=g.line('Pull',x*.5,0,a,wobble=.0021,shape='rod')
+        reverse=g.line('ReturnComb',0,y,-a,wobble=.0023,shape='double')
+        trail=g.mix('Feather',(current,.52),(spine,.119),(rake,.046),(tank,.29),(reverse,.025))
+        bands=[(0.,.14)]
+        for j in range(9):
+            bands.extend([((j+.22)/9,.37),((j+.42)/9,.43),((j+.5)/9,.94),
+                          ((j+.61)/9,.58),((j+.85)/9,.77),((j+1)/9,.14)])
+        streak=g.shape('RakeColours',trail,*bands)
+        return g.pick('Bistre',spine,streak,rake),trail,reverse
     if k in ('litho','pen','type'):
         web=g.noise('InkWeb',x*2.3,y*1.64,6,a,True)
         if k=='pen':
-            stroke=g.line('Nib',x,0,a,wobble=.044,shape='double')
+            stroke=g.line('Nib',x,0,a,wobble=.007,shape='double')
             flow=g.mix('Feathering',(stroke,.72),(web,.28))
         elif k=='type':
-            rule=g.mark('Rule',5,x,y,[(0,.96),(.28,.92),(.34,.73),(.39,.04),(.45,.07),(.99,.07)])
-            flow=g.mix('Squeeze',(rule,.86),(g.grain,.14))
+            rule=g.mark('Rule',5,x,y,[(0,.98),(.18,.94),(.22,.11),(.45,.09),(.49,.94),
+                                       (.56,.89),(.63,.09),(.76,.03),(.81,.94),(.87,.87),(.95,.06)])
+            dot=g.ring('Punch',x,y,(.5,.5),0.,0,False,'eye')
+            block=g.pick('Device',dot,rule,dot)
+            flow=g.mix('Squeeze',(block,.84),(g.grain,.16))
         else:
             chalk=g.noise('Crayon',x*.23,y*1.18,4,a+32,True)
             flow=g.pick('Litho',web,chalk,g.formation)
@@ -153,7 +180,7 @@ def build(g,k):
             strands=g.noise('ClearFibre',x*1.6,y*.32,5,a)
             return spread,g.mix('Trace',(strands,.61),(body,.39)),strands
         if k=='gum':
-            return beads,g.mix('BrushRidges',(stroke,.34),(spread,.39),(beads,.27)),spread
+            return g.mix('Wash',(beads,.12),(spread,.64),(stroke,.24)),g.mix('BrushRidges',(stroke,.34),(spread,.55),(beads,.11)),spread
         silver=g.noise('SilverGrains',x*5.2,y*5.2,4,a,True)
         return g.mix('Emulsion',(silver,.32),(spread,.68)),g.pick('FlowCoat',body,g.fine,silver),silver
     return paper(g,k,x,y,a)

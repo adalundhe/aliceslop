@@ -1,5 +1,36 @@
 """Leather, skin, fibre and feather. The programme chooses the process."""
+def pressed(g,k,x,y):
+    # Across a cut patch the relief follows displaced fibres and compressed
+    # hollows, rather than hard boundaries between pockets of colour.
+    bed=g.continuous('FleshBundles',x*.74,y*.91,3)
+    grain=g.continuous('GrainFold',x*1.92,y*1.61,3,sharp=True)
+    trace=g.shape('Fold',grain,(.013,.39),(.089,.49),(.23,.56),(.54,.63),(.9,.67))
+    if k=='sole':
+        pressure=g.continuous('Hammer',g.w*1.91,g.h*2.5,3)
+        fibres=g.mix('HammeredGrain',(bed,.29),(g.fine,.51),(trace,.2))
+        # Pores survive on the raised butt, partly close beneath compression.
+        compressed=g.mix('Face',(g.grain,.32),(trace,.26),(g.fine,.42))
+        cast=g.pick('Press',compressed,fibres,pressure)
+        colour=g.mix('Bark',(bed,.24),(pressure,.15),(trace,.13),(g.fine,.48))
+        gloss=g.mix('Burnished',(pressure,.46),(g.fine,.38),(g.grain,.16))
+        return colour,cast,gloss
+    if k=='calf':
+        glass=g.continuous('Slicker',g.w*6.,g.h*1.84,4)
+        shade=g.mix('Young',(g.fine,.35),(bed,.32),(glass,.33))
+        smooth=g.mix('Glassed',(g.fine,.34),(glass,.16),(trace,.50))
+        return shade,smooth,g.pick('Polish',glass,g.fine,g.formation)
+    if k=='kip':
+        wrinkles=g.continuous('Flexure',g.w*3.6,g.h*18.7,3,sharp=True)
+        arc=g.shape('Turn',wrinkles,(.02,.29),(.064,.45),(.23,.56),(.81,.63))
+        shoulder=g.pick('Wrinkle',arc,bed,g.formation)
+        colour=g.mix('Hide',(shoulder,.34),(trace,.25),(g.fine,.41))
+        strain=g.mix('Flex',(shoulder,.38),(g.fine,.42),(g.grain,.2))
+        return colour,strain,g.pick('Curried',shoulder,trace,bed)
+    raise ValueError(k)
+
 def hide(g,k,x,y,a):
+    if g.bovine:
+        return pressed(g,k,x,y)
     # The follicle halos follow the rubbed surface. Separate pore spacing,
     # grouped pores and compression let a pressed face keep its original grain.
     follicle=g.ring('Follicle',x,y,(.18,.11),.58/x,a,True,'pit')
@@ -28,12 +59,9 @@ def hide(g,k,x,y,a):
             tight=g.mix('FineCrease',(secondary,.61),(curved,.25),(g.grain,.14))
             return tight,g.pick('LightPress',tight,g.fine,flex),secondary
         return curved,g.mix('FullFace',(flex,.39),(curved,.61)),pores
-    if k in ('sole','harness','bridle','belt'):
-        draw=g.noise('DrawLines',x*1.24,y*.09,5,a,True)
-        ground=g.mix('Curried',(flex,.24),(pores,.42),(draw,.34))
-        if k=='sole':
-            press=g.shape('Hammer',ground,(.14,.13),(.29,.45),(.45,.65),(.72,.73))
-            return g.mix('CutEdge',(draw,.3),(press,.7)),press,flex
+    if k in ('harness','bridle','belt'):
+        draw=g.noise('DrawLines',x*.86,y*.21,5,a,True)
+        ground=g.mix('Curried',(flex,.28),(pores,.49),(draw,.23))
         if k=='harness':
             roll=g.line('BruiseLine',0,5,a+13,wobble=.063,shape='wick')
             return ground,g.pick('Stretch',ground,roll,draw),draw
@@ -55,29 +83,52 @@ def hide(g,k,x,y,a):
         seed=g.ring('SeedCast',x,y,(.08,.13),.47/x,a,True,'seed')
         crown=g.shape('Shave',seed,(.08,.09),(.43,.24),(.56,.78),(.75,.84))
         return crown,g.mix('Reswell',(seed,.58),(crown,.42)),crown
-    if k in ('blind','gilt'):
+    if k=='gilt':
+        # Spine with two full length fillets, repeated pallet divisions and
+        # a hand tool. The central flower's radial teeth carry a lobed edge.
+        from courses import utility, connect, c
+        def deeper(label,left,right):
+            cond=utility('condition',g.name(label))
+            c.setAttr(cond+'.operation',2)
+            for source,attr in [(left,'firstTerm'),(right,'secondTerm'),(left,'colorIfTrueR'),(right,'colorIfFalseR')]:
+                connect(source,cond+'.'+attr)
+            return cond+'.outColorR'
+        rules=g.mark('Fillet',1,1,1,[(0,.04),(.038,.06),(.046,.91),(.059,.95),(.065,.04),
+                  (.084,.066),(.091,.96),(.097,.05),(.902,.05),(.909,.96),(.917,.06),
+                  (.935,.05),(.943,.96),(.953,.9),(.965,.06),(1,.04)])
+        cross=g.mark('Pallet',0,1,y,[(0,.92),(.016,.91),(.033,.03),(.056,.05),
+                      (.068,.83),(.079,.03),(.921,.03),(.932,.83),(.944,.05),(.968,.03),
+                      (.986,.91),(1,.92)])
+        petals=g.mark('Petals',3,x,y,
+                   [((i+t)/8,f) for i in range(8) for t,f in [(0,.09),(.3,.78),(.51,.96),(.8,.56)]]+[(1,.09)])
+        band=g.mark('Rosette',4,x,y,[(0,.94),(.09,.9),(.143,.11),(.19,.1),
+                  (.23,.95),(.276,.74),(.319,.32),(.486,.5),(.683,.76),(.73,.11),(.835,.02),(1,.03)])
+        gate=g.mark('Die',4,x,y,[(0,.03),(.235,.04),(.28,.91),(.538,.91),(.66,.44),(.726,.02),(1,.02)])
+        ring=g.pick('Leaves',petals,band,gate)
+        tool=deeper('Blocking',ring,deeper('Line',cross,rules))
+        glaze=g.shape('Glaire',tool,(.06,.04),(.37,.13),(.553,.53),(.637,.89),(.868,.98))
+        bite=g.shape('Indent',tool,(.033,.72),(.382,.63),(.52,.45),(.76,.22),(.95,.13))
+        return glaze,g.mix('Stamp',(bite,.86),(pores,.14)),g.mix('Polish',(glaze,.87),(g.fine,.13))
+    if k=='blind':
         rosette=g.ring('Tool',x,y,(.12,.02),0.,0,False,'spiral' if k=='gilt' else 'eye')
-        stamp=g.line('Rules',2,0,0,wobble=0.,shape='double')
-        track=g.mix('Wheel',(rosette,.73),(stamp,.27))
+        stamp=g.mark('Rules',1,1,1,[(0,.05),(.034,.16),(.046,.93),(.063,.22),(.081,.98),(.094,.11),
+                                    (.908,.12),(.923,.94),(.934,.17),(.955,.96),(.966,.08),(1,.05)])
+        bead=g.ring('Bead',x*3,y*3,(.36,.06),0.,0,False,'round')
+        background=g.mix('Scroll',(bead,.3),(rosette,.7))
+        track=g.pick('Wheel',stamp,background,stamp)
         size=g.shape('Glaire',track,(.15,.06),(.52,.17),(.6,.85),(.77,.96))
         dent=g.shape('Deboss',track,(.05,.75),(.46,.56),(.59,.21),(.8,.09))
-        return (size if k=='gilt' else dent),g.mix('Impressed',(dent,.81),(pores,.19)),size
+        return dent,g.mix('Impressed',(dent,.81),(pores,.19)),size
     if k in ('tree','sprinkle'):
         if k=='tree':
-            run=g.noise('Branch',1.61,6.7,7,a,True)
-            vein=g.noise('Twig',x*1.7,y*2.1,5,a+27,True)
-            stain=g.mix('Spreading',(run,.61),(vein,.22),(valleys,.17))
+            run=g.noise('Branch',.74,1.1,7,a,True)
+            vein=g.noise('Twig',x*.33,y*.28,5,a+27,True)
+            stain=g.mix('Spreading',(run,.64),(vein,.29),(valleys,.07))
         else:
             cast=g.ring('Flick',x,y,(.4,.29),.83/x,a,True,'pit')
             stain=g.pick('Drops',cast,secondary,g.grain)
         dye=g.shape('Iron',stain,(.04,.04),(.21,.15),(.31,.66),(.57,.75))
         return dye,g.mix('ClosedGrain',(pores,.72),(g.fine,.28)),flex
-    if k=='calf':
-        grain=g.mix('Smooth',(secondary,.45),(flex,.16),(follicle,.39))
-        return grain,g.pick('Slick',pores,grain,g.formation),secondary
-    if k=='kip':
-        arc=g.noise('Wrinkles',x*.33,y*1.4,4,a+32,True)
-        return flex,g.mix('Loose',(arc,.27),(pores,.5),(flex,.23)),arc
     raise ValueError(k)
 
 def build(g,k):
@@ -118,14 +169,15 @@ def build(g,k):
             return wool,crop,ends
         return g.mix('Locks',(lock,.47),(g.formation,.53)),wool,lock
     if k in ('down','plume'):
-        r=g.line('RightBarbs',0,y,22,wobble=.012,shape='wick')
-        l=g.line('LeftBarbs',0,y,-22,wobble=.013,shape='wick')
+        r=g.line('RightBarbs',0,y,31,wobble=.0028,shape='wick')
+        l=g.line('LeftBarbs',0,y,-31,wobble=.0026,shape='wick')
         if k=='plume':
             axis=g.mark('Quill',1,1,1,[(0,.021),(.478,.03),(.494,.88),(.505,.99),(.527,.02),(1,.021)])
             side=g.mark('Side',1,1,1,[(0,.03),(.48,.06),(.52,.96),(1,.97)])
             vane=g.pick('Vane',r,l,side)
             g.cover=g.mix('VaneEnds',(axis,.43),(vane,.41),(g.fine,.16))
-            return g.pick('Rachis',axis,vane,axis),g.cover,vane
+            barb=g.mix('BarbPigment',(axis,.2),(vane,.51),(g.formation,.29))
+            return g.pick('Rachis',axis,barb,axis),g.cover,vane
         floret=g.ring('Cottony',x,y,(.25,.49),.12,a,True,'round')
         tangle=g.pick('Loft',r,l,g.formation)
         g.cover=g.mix('Air',(floret,.42),(tangle,.45),(g.grain,.13))

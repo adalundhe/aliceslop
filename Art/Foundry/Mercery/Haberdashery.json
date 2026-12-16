@@ -58,7 +58,7 @@
   ],
   "roughness": 0.8811087608337402,
   "opacity": 1.0,
-  "digest": "ba6435adc0bd82d13caafc436c6d3ca85297ead309169c2c6324b3e38fc0258a"
+  "digest": "15eba2127e6cd31403a6f8b0ed68f1ebb7fe535cda54d5c5e101681b11206e34"
  },
  {
   "key": "PrintedWallpaper",
@@ -117,9 +117,9 @@
    26.0,
    0.012000000104308128
   ],
-  "roughness": 0.7525838613510132,
+  "roughness": 0.7357252240180969,
   "opacity": 1.0,
-  "digest": "0df329b1515672fd64d5479a6c08740e5d03a8aa24525c64cf55f7e683d2deb4"
+  "digest": "feb10206c30048fef64a9ed974542517f0da17bc8ce0b3b89388c8f047b49a5c"
  },
  {
   "key": "EmbossedPaper",
@@ -178,9 +178,9 @@
    18.0,
    0.0949999988079071
   ],
-  "roughness": 0.7575737237930298,
+  "roughness": 0.7192519307136536,
   "opacity": 1.0,
-  "digest": "6d1ff9458129dbd32d6bd27ed19a98b65a4cd4fbf654c7b8ddc9c690afb402fe"
+  "digest": "e9d71667a257b7549c94e29faaa43c4c17542ce6ea689e870e73517eee854442"
  },
  {
   "key": "Lincrusta",
@@ -239,9 +239,9 @@
    22.0,
    0.3100000023841858
   ],
-  "roughness": 0.5998814702033997,
+  "roughness": 0.5680052042007446,
   "opacity": 1.0,
-  "digest": "920de3f195084274d7adcadbd780ffb245a216100257602846f3909922b9464b"
+  "digest": "af1df30b2f710e8a6b37e191d05bd7729f9f418c0b0c3b3e15b7f40d886b316c"
  },
  {
   "key": "PaintedFloorcloth",
@@ -300,9 +300,9 @@
    24.0,
    0.032999999821186066
   ],
-  "roughness": 0.5423263311386108,
+  "roughness": 0.5317617654800415,
   "opacity": 1.0,
-  "digest": "140110366e9b0a73274037295acd23cb13a4c8d69368e699c5255c4a11dcf128"
+  "digest": "aa8c8fed199cc820fc6641a7254ea48a596983466e4220870395f41bfc53fdc3"
  },
  {
   "key": "Kamptulicon",
@@ -483,9 +483,9 @@
    16.0,
    0.14499999582767487
   ],
-  "roughness": 0.8865800499916077,
+  "roughness": 0.8680896162986755,
   "opacity": 1.0,
-  "digest": "e7490ba52eb797766974ab647754ed153fa15d1d45b508a37de8f9a33e7b6ba8"
+  "digest": "92ed1a0dce30c5b3c2ec687e19dae845dd2f1cfebcb34657032901f50e50e9bf"
  },
  {
   "key": "ImitationGiltLeatherHanging",
@@ -544,9 +544,9 @@
    25.0,
    0.11500000208616257
   ],
-  "roughness": 0.5170748233795166,
+  "roughness": 0.4350505471229553,
   "opacity": 1.0,
-  "digest": "a4929465a91ef9778d5b1c60e2f3ce3dea271d17e01204520eb3cf14d5e1db8a"
+  "digest": "792d809306eb5824ab67c88ec5cf4d796c7bfeaccf73930bf700d103c47e0d4d"
  },
  {
   "key": "WoodgrainPaperHanging",
@@ -666,9 +666,9 @@
    19.0,
    0.03400000184774399
   ],
-  "roughness": 0.5729348063468933,
+  "roughness": 0.5282607078552246,
   "opacity": 1.0,
-  "digest": "f126ec2ac213b4eb98ab816607066add40d08b108796dddf2c37453d571124d4"
+  "digest": "5e1d4eae2cd5b52d27aeedc633303d441c4436828f9803553f473e8b577c9b93"
  },
  {
   "key": "EmbossedBookbindersCloth",
@@ -727,9 +727,9 @@
    3.4,
    0.03700000047683716
   ],
-  "roughness": 0.5677428245544434,
+  "roughness": 0.5677667260169983,
   "opacity": 1.0,
-  "digest": "76b853576d00edd8ff5fc1dd2dd6126361ec0d7c47014c1f13926582bd744fef"
+  "digest": "282ab8a762ae91efb696f4299a04a0b1866a4cd54fcc17ae46a73973f5363615"
  },
  {
   "key": "NeedlepointCanvas",
@@ -788,9 +788,9 @@
    2.3,
    0.06400000303983688
   ],
-  "roughness": 0.7679214477539062,
+  "roughness": 0.7679579257965088,
   "opacity": 0.7911604642868042,
-  "digest": "927ac39f93f0f433a3387be1bbc54c3502847cfc5aa02b918968416c3cc777f9"
+  "digest": "c6beb97eec276b52890e69114fb0d5f39e5bcc4a9c8fa53b68b7bd57248824c9"
  },
  {
   "key": "BerlinWoolWork",
@@ -910,9 +910,9 @@
    2.9,
    0.08900000154972076
   ],
-  "roughness": 0.775077223777771,
-  "opacity": 0.37001752853393555,
-  "digest": "fcad991962338ade6ea51ebb72c1d46ee5223c110cfbc81fee56808ab861d504"
+  "roughness": 0.7750997543334961,
+  "opacity": 0.6904038190841675,
+  "digest": "c6b2c8486d946c98f662d45557546bae50566cf40b6a5acbda36d2f3a170e6a5"
  },
  {
   "key": "ElasticBootGusset",
@@ -971,8 +971,8 @@
    3.2,
    0.06499999761581421
   ],
-  "roughness": 0.6828330755233765,
+  "roughness": 0.6828891038894653,
   "opacity": 1.0,
-  "digest": "f816c4bf8653ac84bd89d78e142edd47ab2912fc7101174f5c0352722fad3412"
+  "digest": "34eda1f5a6f558d431608179a4b80f7c2da2ce8f71d5f8656b4544ac441f11bb"
  }
 ]

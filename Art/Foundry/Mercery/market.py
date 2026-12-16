@@ -1,29 +1,33 @@
 """Natural stock and prepared goods. Repeats describe local surface charts."""
-from loom import tie
 
 def kernels(g,k,x,y,a):
-    seed=g.ring('SeedHull',x,y,(.17,.29),.16/x,a,True,'round' if k=='oat' else 'seed')
-    other=g.ring('TurnedBatch',x*.92,y*1.13,(.34,.08),.16/x,-a,True,'seed')
+    seed=g.ring('SeedHull',x,y,(.17,.29),.046/x,a,True,'seed')
+    other=g.ring('TurnedBatch',x*.92,y*1.13,(.34,.08),.046/x,-a,True,'seed')
     batch=g.shape('Direction',g.formation,(.24,.01),(.45,.08),(.52,.91),(.73,.98))
     hull=g.pick('Packing',seed,other,batch)
     if k=='tea':
         shred=g.noise('Torn',x*1.45,y*.83,5,a-71,True)
         curl=g.ring('Roll',x*.87,y*.83,(.2,.24),.34/x,a+33,True,'hollow')
         return g.pick('Teatips',curl,hull,shred),g.mix('Twisted',(curl,.26),(hull,.5),(shred,.24)),curl
-    rib=g.line('HullLine',x,0,a,shift=(.17,0),wobble=.12/x,shape='double' if k=='barley' else 'fine')
-    pair=g.line('ReverseLine',x*.92,0,-a,shift=(.34,0),wobble=.12/x,shape='double' if k=='barley' else 'fine')
+    ribs=[(0,.04),(.29,.08),(.45,.15),(.48,.83),(.516,.95),(.55,.18),(.74,.08),(1,.04)]
+    if k=='barley':
+        ribs=[(0,.04),(.23,.22),(.36,.84),(.48,.23),(.6,.92),(.73,.21),(1,.04)]
+    # Match both locating coordinates, stagger and warping of the hull
+    # exactly. The central cut belongs to that kernel in both directions.
+    rib=g.mark('HullLine',1,x,y,ribs,(.17,.29),.046/x,a,True)
+    pair=g.mark('ReverseLine',1,x*.92,y*1.13,ribs,(.34,.08),.046/x,-a,True)
     ridge=g.pick('Veins',rib,pair,batch)
     inside=g.pick('Hulls',ridge,hull,hull)
     if k=='oat':
-        return hull,g.mix('Awn',(hull,.74),(inside,.26)),ridge
+        return g.mix('Husk',(hull,.77),(inside,.23)),g.mix('Awn',(hull,.74),(inside,.26)),ridge
     if k=='barley':
         return g.mix('Husk',(hull,.59),(ridge,.41)),g.pick('Ribs',hull,inside,g.grain),inside
     score=g.shape('Furrow',inside,(.08,.73),(.35,.69),(.47,.4),(.66,.06),(.85,.06))
     if k=='wheat':
         body=g.mix('Endosperm',(hull,.74),(score,.26))
         return body,g.pick('Groove',body,hull,hull),hull
-    oil=g.shape('Cut',inside,(.07,.24),(.32,.32),(.48,.82),(.72,.93))
-    return g.pick('Roast',oil,hull,hull),g.mix('Bean',(hull,.65),(score,.35)),score
+    oil=g.shape('Cut',inside,(.07,.31),(.32,.44),(.48,.79),(.72,.95))
+    return g.mix('Roast',(hull,.57),(oil,.43)),g.mix('Bean',(hull,.69),(score,.31)),score
 
 def botanical(g,k,x,y,a):
     if k in ('apple','sound','pear','lemon','potato'):
@@ -60,7 +64,7 @@ def botanical(g,k,x,y,a):
     right=g.line('RightVein',0,y,-a,wobble=.009)
     vein=g.pick('Fan',right,left,half)
     smaller=g.noise('Reticulum',x*3.14,y*2.71,5,a+17,True)
-    net=g.mix('Network',(stem,.47),(vein,.38),(smaller,.15))
+    net=g.mix('Network',(stem,.35),(vein,.36),(smaller,.16),(g.formation,.13))
     if k=='cabbage':
         blister=g.ring('Blister',x,y,(.17,.14),.03,a,True,'seed')
         white=g.shape('WhiteRib',net,(.01,.07),(.24,.29),(.37,.72),(.52,.95))
@@ -75,7 +79,7 @@ def rods(g,k,x,y,a):
     if k in ('willow','pottle','rush','hurdle'):
         rod=g.line('Stake',x,0,shape='double' if k=='pottle' else 'rod')
         lath=g.line('Randing',0,y,shape='double' if k=='hurdle' else 'rod')
-        warp=tie(g.name('StakeDraft'),'22' if k=='rush' else 'basket' if k=='hurdle' else '11',x)
+        warp=g.draft('StakeDraft','22' if k=='rush' else '11',x,y)
         face=g.pick('Face',rod,lath,warp)
         flat=g.shape('Burnish',face,(.04,.06),(.16,.34),(.3,.75),(.72,.87),(.9,.93))
         if k=='pottle':
@@ -86,7 +90,8 @@ def rods(g,k,x,y,a):
             return g.pick('Strands',flat,rod,warp),flat,face
         if k=='hurdle':
             bark=g.noise('Cleft',5,48,4,0,True)
-            return g.pick('WoodFace',bark,flat,warp),g.mix('SplitRods',(face,.63),(bark,.37)),bark
+            rods=g.mix('Cleaving',(bark,.39),(lath,.61))
+            return g.pick('WoodFace',rod,rods,warp),g.mix('SplitRods',(face,.78),(bark,.22)),bark
         return g.mix('Bark',(face,.62),(warp,.38)),g.mix('RoundRods',(face,.72),(flat,.28)),lath
     lay=g.line('Lay',x,0,a,wobble=.12/x,shape='rod')
     bundle=g.noise('Sheaf',x*.47,y*.33,5,a)
