@@ -280,7 +280,7 @@ struct Tile {
 				auto& a = surface.film[k];
 				const double direct = factor * delivered[k] + otherwise;
 				const double total = prior[k] * keep + a.depthM * factor + direct;
-				const auto share = bed.accept( k, a, relative, f, total, dt, direct, credit );
+				const auto share = bed.accept( k, surface, relative, f, total, dt, direct, credit );
 				sums.held += share.held();
 				sums.pore += share.pore;
 				sums.mobile += share.mobile;

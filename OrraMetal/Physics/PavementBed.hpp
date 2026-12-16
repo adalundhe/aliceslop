@@ -258,26 +258,39 @@ struct Bed {
 	// All parts see the same rainfall per exposed area. During recession
 	// pore water is drawn last. Mobile water can enter dry solids only
 	// where the free surface reaches them, or during direct delivery.
-	wetting::SurfaceResponse accept( int k, Site& p, wetting::InterfaceScale scale, wetting::Fluid f,
+	wetting::SurfaceResponse accept( int k, Block& block, wetting::InterfaceScale scale, wetting::Fluid f,
 									 double totalM, double dt, double directM, double creditM = 0. ) {
+		auto& p = block.film[k];
 		const auto from = first[k], to = first[k + 1];
 		const double old = storedKgM2( k );
 		const double free = std::max( 0., totalM - old / f.densityKgM3 );
 		const double rain = std::min( free, directM );
 		const double mobile = free - rain;
 		const double retain = old > 0 ? std::min( totalM / old, 1. / f.densityKgM3 ) : 0.;
-		const auto wet = [&]( const Footprint& x ) {
-			return p.depthM > 0 && x.outline.size ? x.outline.at( partitions, p.headM ).fraction : 1.;
-		};
+		// The face solve has already moved mobile water. The previous
+		// published level belongs only to the old pressure and shear pass.
+		// Invert this site's new mobile volume against the same cut bed;
+		// direct rain reaches its source area independently of that head.
+		const bool shared = mobile > 0. && to > from + 1;
+		const double level =
+			shared ? block.mesh.patches[k].bed.surface( block.mesh.storage, mobile ).levelM : 0.;
+		const auto wet = [&]( const Footprint& x ) { return x.outline.at( partitions, level ).fraction; };
 		double connected = 0.;
-		if ( mobile > 0. && to != from + 1 )
-			for ( unsigned i = from; i < to; i++ )
-				connected += contacts[i].areaFraction * wet( contacts[i] );
+		double fraction[4];
+		if ( shared )
+			for ( unsigned i = from; i < to; ++i ) {
+				const double q = wet( contacts[i] );
+				if ( i - from < 4 )
+					fraction[i - from] = q;
+				connected += contacts[i].areaFraction * q;
+			}
 		wetting::SurfaceResponse result{};
 		for ( unsigned i = from; i < to; i++ ) {
 			auto& prior = phases[i];
 			const auto& bed = contacts[i];
-			const double wetShare = connected > 0 ? wet( bed ) / connected : 1.;
+			double wetShare = 1.;
+			if ( shared )
+				wetShare = connected > 0 ? ( i - from < 4 ? fraction[i - from] : wet( bed ) ) / connected : 0.;
 			const double available = prior.held() * retain + rain + mobile * wetShare;
 			const double left = prior.base.remaining( bed.bond.support.kgM2 ),
 						 loose = prior.top.remaining( bed.bond.loose.kgM2 );

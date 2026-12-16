@@ -1,4 +1,4 @@
-#include "Physics/PavementBed.hpp"
+#include "Physics/PavementTile.hpp"
 #include <chrono>
 #include <cstdio>
 using namespace orra;
@@ -43,16 +43,71 @@ void mixedArea() {
 	auto f = water();
 	auto pair = wetting::InterfaceScale::at( f, f, wetting::gravity );
 	need( b.contacts.size() == 2, "Projection merged distinct support" );
-	auto wet = b.accept( 0, patch.film[0], pair, f, .001, 1., 0. );
+	auto wet = b.accept( 0, patch, pair, f, .001, 1., 0. );
 	need( wet.pore > 0 && wet.pore < .001 && b.phases[0].liquid.amount() == 0 &&
 			  b.phases[1].liquid.amount() > 0,
 		  "Pores above the waterline stole water" );
-	auto high = b.accept( 0, patch.film[0], pair, f, .002, 1., .001 );
+	auto high = b.accept( 0, patch, pair, f, .002, 1., .001 );
 	need( high.pore > wet.pore && b.phases[0].liquid.amount() > 0, "Direct rain ignored dry high stone" );
 	need( std::abs( high.total() - .002 ) < 1e-12, "Persistent wet inventory" );
 	printf( "Vertical split, pore %.9gmm after pond and %.9gmm after rain\n", 1000 * wet.pore,
 			1000 * high.pore );
 }
+// Begin completely dry, sweep a finite dose in from an adjacent
+// hydraulic face and then compare a rain dose and an overtopping sweep.
+void advanceOverBed() {
+	Bed::Raster r( 1 );
+	const auto material = []( V2 p ) {
+		auto section = fabrication::paving( V2{ 525, 450 } );
+		auto& layer = section.body;
+		layer.id = p.x < 25 ? 1 : 2;
+		layer.thicknessM = .1f;
+		layer.data.connectedFraction = .17f;
+		layer.data.capillaryFraction = .10f;
+		layer.data.sorptivityKgM2RootS = .09f;
+		layer.data.conductivityMps = 0;
+		layer.data.retainedMm = 0;
+		section.deposit.thicknessM = 0;
+		return section;
+	};
+	// The first half of the footprint rises from zero to a 1 cm
+	// terrace. Flooding the ramp to its top takes 2.5 mm on plan.
+	for ( float x : { 0.f, 25.f } ) {
+		const float z = x > 0 ? 1.f : 0.f;
+		V3 a{ x, 0, z }, b{ x + 25, 0, 1 }, c{ x + 25, 50, 1 }, d{ x, 50, z };
+		r.facet( a, b, c, material );
+		r.facet( a, c, d, material );
+	}
+	r.ground.seal();
+	Tile tile;
+	tile.surface.survey( r.ground );
+	tile.bed.finish( r );
+	auto test = [&]( double before, double after, double rain, bool expectHigh ) {
+		auto t = tile;
+		Block west;
+		west.survey( r.ground );
+		t.surface.place( 0, before );
+		t.chargeM = before;
+		constexpr double dt = 1. / 15.;
+		west.next[0].x = float( ( after - before - rain ) * t.surface.pitchM() / dt );
+		auto f = water();
+		const auto paid =
+			t.settle( nullptr, f, f, dt, wetting::gravity, after, rain, 1., 0., &west, nullptr, -1, {}, true );
+		const double toe = t.bed.phases[0].liquid.amount(), top = t.bed.phases[1].liquid.amount();
+		printf( "Ramp before %.5g after %.5g direct %.5g bottom %.10g high %.10g kg/m2\n", before, after, rain,
+				toe, top );
+		fflush( stdout );
+		need( toe > 0 && ( ( top > 0 ) == expectHigh ), "Wrong support absorbed a moving front" );
+		need( std::abs( paid.mobile + paid.held + paid.passed - after ) < 1.e-12,
+			  "Moving front lost its supply" );
+	};
+	test( 0, .001, 0, false );
+	test( .004, .001, 0, false );
+	test( .001, .004, 0, true );
+	test( 0, .001, .001, true );
+	test( .001, .001, 0, false );
+}
+
 void family() {
 	const auto ref = water();
 	int samples = 0;
@@ -104,7 +159,7 @@ void census() {
 				for ( unsigned k = 0; k < b.film.size(); k++ ) {
 					sites++;
 					many += bed.first[k + 1] - bed.first[k] > 1;
-					auto a = bed.accept( k, b.film[k], pair, f, .00018, 31., .00018 );
+					auto a = bed.accept( k, b, pair, f, .00018, 31., .00018 );
 					peakHeld = std::max( peakHeld, a.pore );
 					peakTravel = std::max( peakTravel, a.mobile );
 					worst = std::max( worst, std::abs( a.total() - .00018 ) );
@@ -116,7 +171,7 @@ void census() {
 						dust += part.areaFraction * part.bond.loose.kgM2 * b.pitchM() * b.pitchM();
 					}
 					b.place( k, a.mobile );
-					auto dry = bed.accept( k, b.film[k], pair, f, 0., 1., 0. );
+					auto dry = bed.accept( k, b, pair, f, 0., 1., 0. );
 					need( dry.total() == 0 && bed.storedKgM2( k ) == 0,
 						  "Dry receiver retained phantom liquid" );
 				}
@@ -132,6 +187,7 @@ void census() {
 } // namespace
 int main() {
 	mixedArea();
+	advanceOverBed();
 	census();
 	family();
 }
