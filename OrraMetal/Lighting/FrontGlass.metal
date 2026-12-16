@@ -172,20 +172,21 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
         const float cap=1.f-bead.w*bead.w;
         const float d=profile.z;
         // The contact line pins while the centre continues to drain
-        // towards the rim. In s=d*d both 2(1-s) and 56*s^6*(1-s)
+        // towards the rim. In s=d*d both 2(1-s) and 182*s^12*(1-s)
         // integrate to one. The convex mix preserves the cap volume.
         const float domeSlope=sqrt(cap)*d*rsqrt(max(.0001f,1.f-cap*d*d));
         const float t=d*d;
         const float h=sqrt(max(0.f,(1.f-bead.w)/(1.f+bead.w)));
         const float mean=h*(3.f+h*h)/6.f;
         const float edgeMix=(.74f+.23f*strength)*smoothstep(.67f,.99f,bead.w)*recoil;
-        const float radialSlope=2.f*mean*d*(.54f+40.88f*t*t*t*t*t*(7.f*t-6.f));
+        const float t2=t*t,t4=t2*t2,t8=t4*t4,t11=t8*t2*t;
+        const float radialSlope=2.f*mean*d*(.34f+151.06f*t11*(13.f*t-12.f));
         const float slope=mix(domeSlope,radialSlope,edgeMix);
         // The advancing end is fuller than the receding end. Tilt
         // the actual height, not the image. Linear tilt has zero net
         // volume on this contour (no first harmonic in q squared).
         const float lift=(sqrt(max(0.f,1.f-cap*t))-bead.w)/max(.0001f,sqrt(cap));
-        const float sheet=mean*(1.f-t)*(.54f+40.88f*t*t*t*t*t*t);
+        const float sheet=mean*(1.f-t)*(.34f+151.06f*t11*t);
         const float2 radial=float2(u,v)*rsqrt(max(1.e-10f,u*u+v*v));
         const float2 along=(float2(1,0)-radial*radial.x)/profile.w+radial.x*profile.xy;
         const float tilt=load*(.34f+.28f*strength);
@@ -195,14 +196,32 @@ inline float4 lamella(float2 delta,float2 point,float2 uv,float3 eye,WetFoot f,f
         const float ci=clamp(dot(n,glass),0.f,1.f);
         const auto path=transport::dielectric(ci,scale.w);
         const float body=1.f-d*d;
-        const float wetRim=smoothstep(.24f,.9f,d);
-        const float cover=(.65f+.34f*strength)*(1.f-.16f*t*(1.f-wetRim*recoil));
-        float weight=cover/float(samples);
+
+        // A very shallow sheet has a resolved, nearly undeviated
+        // component. Leave it in the full resolution primary image.
+        const float face=mix(.24f+.49f*strength,.056f+.12f*strength,recoil);
+        const float rim=smoothstep(.43f,.97f,d);
+        const float cover=mix(face,.90f+.09f*strength,rim);
+        const float weight=cover/float(samples);
         // Do not lose the curled edge in the broad cone of the core.
-        const float omega=(.000006f+.00014f*strength+.000043f*recoil+.00023f*load)*(.18f+.82f*body);
+        const float omega=(.000002f+.000031f*strength+.000027f*load)*(.11f+.89f*body);
         if(path.cosT>0.f){
             const float3 ray=scale.w*glass-(scale.w*ci-path.cosT)*n;
             colour+=directionSample(Exit{ray,omega,weight*(1.f-path.reflection)},float2(1,0),projection,field,dome);
+        }
+        // A glancing internal return may leave through the opposite
+        // side of the film. Treat the second local surface as planar.
+        if(path.reflection>.003f){
+            const float3 inside=reflect(glass,n);
+            const float3 other=normalize(float3(-n.xy,n.z));
+            const float facing=dot(inside,other);
+            if(facing>0.f){
+                const auto exit=transport::dielectric(min(1.f,facing),scale.w);
+                if(exit.cosT>0.f){
+                    const float3 ray=scale.w*inside-(scale.w*facing-exit.cosT)*other;
+                    colour+=directionSample(Exit{ray,omega,weight*path.reflection*(1.f-exit.reflection)},float2(1,0),projection,field,dome);
+                }
+            }
         }
         mass+=weight;
     }

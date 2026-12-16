@@ -3,6 +3,7 @@
 #include "Lighting/FilterArrival.hpp"
 #include "Physics/LensFlux.hpp"
 #include "Physics/Fall.hpp"
+#include "Physics/RainPath.h"
 #include "Resources/Generated/CoverGlass.hpp"
 #include "VariationEffects.hpp"
 #include <bit>
@@ -49,6 +50,7 @@ struct Coating {
 // material approximation, not an extrapolation of the high-We law.
 struct Impact {
 	float ratio{}, toPeak{}; // contact radius / resting radius, seconds
+	float weber{};			 // dimensionless, normal velocity and diameter
 	static Impact water( float rMm, float incoming, const Design& a, const Coating& coat ) {
 		if ( !( incoming > 0.f ) )
 			return { 1.f, 0.f };
@@ -71,7 +73,7 @@ struct Impact {
 		const float spread = .5f * ( lo + hi );
 		const float rest = coat.foot * std::cbrt( sphere );
 		const float amplitude = std::min( 1.f, std::sqrt( we / 30.f ) );
-		return { 1.f + amplitude * std::max( 0.f, spread / rest - 1.f ), D * ( spread - 1.f ) / u };
+		return { 1.f + amplitude * std::max( 0.f, spread / rest - 1.f ), D * ( spread - 1.f ) / u, we };
 	}
 };
 struct Bead {
@@ -81,7 +83,12 @@ struct Bead {
 	V2 stretch{};
 	unsigned signature{}, source{};
 	V2 pinningMm{};
+	V2 runoutMm{}; // outstanding spread of a separating tip
+	bool satellite{}, separating{};
 };
+inline float runoutTime( const Bead& b ) {
+	return .037f + .043f * rimStrength( b.signature );
+}
 // State is a direction in the glass plane times the fractional
 // elongation. Preserve plate coordinates over all draws and cuts.
 inline V2 stretched( V2 signal ) {
@@ -131,12 +138,6 @@ struct ContactLine {
 	}
 };
 
-inline float skinLimit( unsigned mark ) {
-	if ( !mark )
-		return 1.f;
-	const float lobe = ( .063f + .154f * rimRecoil( mark ) ) * ( .84f + rimStrength( mark ) * .38f );
-	return ( 1.f + 1.81f * lobe ) / sqrt( 1.f + .64665f * lobe * lobe );
-}
 inline float rangeMm( const Bead& b ) {
 	if ( !b.signature )
 		return radialBound( wetShape( b ) ) * b.radiusMm;
@@ -336,7 +337,7 @@ struct Furrow {
 struct Ledger {
 	uint64_t impacts{}, merges{}, overflows{}, departures{}, sheltered{}, evaporated{};
 	double caughtMm3{}, lostMm3{}, dryMm3{}, recoveredMm3{};
-	uint64_t traceLimits{};
+	uint64_t traceLimits{}, pinches{}, reunions{};
 };
 struct Film {
 	std::array<Bead, capacity> beads{};
@@ -445,7 +446,17 @@ inline void join( Bead& a, const Bead& b, const Design& design, const Coating& c
 	a.position += ( b.position - a.position ) * w;
 	a.mm3 = combined;
 	a.age = 0.f;
+	const bool collectTip = a.satellite || b.satellite;
+	a.runoutMm += w * ( b.runoutMm - a.runoutMm );
+	a.separating = false;
+	a.satellite = a.satellite && b.satellite;
 	a.impact = {};
+	if ( collectTip ) {
+		// Preserve the joined footprint at contact. A tiny deposit
+		// cannot restart the impact spread of a much larger cap.
+		const float rest = coat.foot * std::cbrt( combined );
+		a.impact.ratio = std::max( 1.f, std::hypot( a.radiusMm, b.radiusMm ) / rest );
+	}
 	if ( w > .5f ) {
 		a.signature = b.signature;
 		a.source = b.source;
@@ -474,6 +485,7 @@ inline void receiveDrop( Film& film, Bead b, const Design& design, const Coating
 	for ( unsigned i = 0; i < film.count; ++i ) {
 		auto& old = film.beads[i];
 		if ( shareLine( old, b ) ) {
+			film.sum.reunions += old.source && old.source == b.source;
 			join( old, b, design, coat );
 			++film.sum.merges;
 			return;
@@ -588,9 +600,21 @@ inline void supply( Film& film, const Design& a, const Coating& coat, const Film
 			selection -= b.dropsM2S;
 			if ( selection >= 0. )
 				continue;
-			const float angle = 2.f * pi * float( sample( 3 ) );
-			const V2 point =
-				a.outerMm * std::sqrt( float( sample( 4 ) ) ) * V2{ std::cos( angle ), std::sin( angle ) };
+			// The field is anchored in the city. Prefix only the spatial
+			// proposal by the signed precipitation cell. Changing cells
+			// cannot change the stream of times, sizes or incoming speeds.
+			const auto cell = []( float x ) {
+				return uint32_t( int32_t( std::floor( x / physics::rain_path::pitchCm ) ) );
+			};
+			const uint64_t place =
+				( uint64_t( cell( f.mount.centreCm.x ) ) << 32u ) | cell( f.mount.centreCm.y );
+			const auto spatial = seed.part( place );
+			const auto onGlass = [&]( unsigned k ) {
+				return float( ( double( spatial.word( k, film.sum.impacts + film.sum.sheltered + 1 ) ) + .5 ) *
+							  0x1p-32 );
+			};
+			const float angle = 2.f * pi * onGlass( 3 );
+			const V2 point = a.outerMm * std::sqrt( onGlass( 4 ) ) * V2{ std::cos( angle ), std::sin( angle ) };
 			const V2 impulse = 1000.f * a.retainedVelocity * f.mount.tangent( b.relativeMps );
 			const float r = arrivalRadiusMm( b, unsigned( &b - bins.data() ), sample( 5 ) );
 			const float approaching = -simd_dot( b.relativeMps, f.mount.forward );
@@ -606,13 +630,14 @@ inline void supply( Film& film, const Design& a, const Coating& coat, const Film
 				break;
 			}
 			auto hit = Impact::water( r, approaching, a, coat );
-			const auto tag = coat.cosine < .66f
-								 ? 0u
-								 : 1u + ( seed.word( 9, film.sum.impacts + film.sum.sheltered + 1 ) & 0x7fffu );
+			const auto tag =
+				coat.cosine < .66f
+					? 0u
+					: 1u + ( spatial.word( 9, film.sum.impacts + film.sum.sheltered + 1 ) & 0x7fffu );
 			const float inertia = std::sqrt( density * 1.e-9f * sphere * r * r * r / a.tensionNm );
 			// The lens response includes a visible spreading interval.
 			if ( tag )
-				hit.toPeak += .047f + .017f * rimStrength( tag ) + 2.25f * inertia;
+				hit.toPeak += .074f + .042f * rimStrength( tag ) + 2.25f * inertia;
 
 			film.contacts.submit( { float( time / f.seconds ), approaching, 2.f * r, sphere * r * r * r,
 									point.x / a.outerMm, simd_length( point ) / a.outerMm } );
@@ -773,14 +798,18 @@ inline void drawOut( Film& f, Bead& b, V2 at, float dt, const Design& a, const C
 	const float volume = ( 4.f / 3.f ) * height * width * length;
 	if ( !( volume > 0.f && volume < b.mm3 * .15f ) )
 		return;
-	const float clearance = .004f + .006f * ( 1.f - grain );
+	const float clearance = .0065f + .0065f * ( 1.f - grain );
 	for ( unsigned j = g.used; j > 0; --j ) {
 		auto& q = g.marks[j - 1];
 		if ( q.source != b.source || !simd_all( q.last == at ) )
 			continue;
 		const V2 arm = q.last - q.first;
-		if ( simd_length( arm ) < .73f * radius &&
-			 simd_dot( b.position - at, arm ) > .992f * length * simd_length( arm ) ) {
+		// Bound the lateral shortcut by a fraction of the wet width.
+		// Short, noisy headings on a single course need no extra joint.
+		const V2 span = b.position - q.first;
+		const float cross = std::abs( arm.x * span.y - arm.y * span.x );
+		if ( simd_length( arm ) < 1.23f * radius && simd_dot( b.position - at, arm ) > 0.f &&
+			 cross <= .085f * q.radius * simd_length( span ) ) {
 			q.last = b.position;
 			q.mm3 += volume;
 			q.height = .75f * q.mm3 / ( q.radius * simd_length( q.last - q.first ) );
@@ -796,6 +825,90 @@ inline void drawOut( Film& f, Bead& b, V2 at, float dt, const Design& a, const C
 	}
 	g.marks[g.used++] = { at, b.position, width, height, volume, clearance, b.source };
 	b.mm3 -= volume;
+}
+
+// When a ridge separates, charge both its new surface and the finite
+// wetted course to the original impact. This reduced branch of the
+// spreading sheet travels on the glass. It is not another rain packet.
+inline void breakRim( Film& f, Bead& b, const Design& a, const Coating& coat ) {
+	if ( !b.source || !b.signature || b.impact.ratio < 1.30f || b.impact.weber <= 80.f ||
+		 !( a.retention > 0.f ) )
+		return;
+	const float loose = std::clamp( ( b.impact.weber - 80.f ) / 340.f, 0.f, 1.f );
+	const float arrest = std::clamp( coat.retention * 1360.f, 0.f, 1.f );
+	const float original = b.mm3, diameter = 2.f * std::cbrt( original / sphere );
+	// Work in units of surface tension times a square millimetre.
+	// Reserve a small share of the normal kinetic energy for rupture.
+	float allowance = .06f * original * b.impact.weber / ( 2.f * diameter );
+	const ContactLine edge( b );
+	constexpr unsigned n = 128;
+	constexpr float step = ( 2.f * pi ) / n;
+	// Visit the strongest tips first, so energy exhaustion has no
+	// dependence on the zero angle of the contour parameterization.
+	struct Tip {
+		float theta, r;
+	};
+	std::array<Tip, 24> candidates;
+	unsigned used = 0;
+	for ( unsigned i = 0; i < n; ++i ) {
+		const float t = i * step;
+		const float r = rimAt( t, edge.mark ).radius;
+		if ( r < 1.07f || r < rimAt( t - step, edge.mark ).radius || r <= rimAt( t + step, edge.mark ).radius )
+			continue;
+		if ( used < candidates.size() )
+			candidates[used++] = { t, r };
+	}
+	std::sort( candidates.begin(), candidates.begin() + used,
+			   []( Tip l, Tip r ) { return l.r > r.r || ( l.r == r.r && l.theta < r.theta ); } );
+	for ( unsigned i = 0; i < used && f.count < capacity && f.trail.used < Furrow::count; ++i ) {
+		const float t = candidates[i].theta;
+		const float spur = std::clamp( ( candidates[i].r - 1.f ) / .45f, 0.f, 1.f );
+		const float amount = original * loose * arrest * ( .008f + .072f * spur );
+		if ( amount < .0012f || b.mm3 - amount < .73f * original )
+			continue;
+		Bead tip{};
+		tip.mm3 = amount;
+		tip.signature = 1u + ( ( b.signature * 131u + unsigned( t / step + .5f ) * 101u ) & 0x7fffu );
+		tip.source = b.source;
+		tip.satellite = true;
+		tip.impact.ratio = 1.f;
+		const V2 arm = edge.at( t );
+		const V2 course = simd_normalize( arm );
+		tip.stretch = course * ( .22f + .41f * spur );
+		shape( tip, a, coat );
+		const float width = tip.radiusMm * .41f;
+		const float reach = rangeMm( tip );
+		const float length = ( .18f + .84f * spur ) * edge.radius * loose;
+		tip.runoutMm = course * length;
+		tip.position = b.position + arm + ( reach + .006f ) * course;
+		const V2 start = b.position + .82f * arm;
+		const float span = simd_length( start - tip.position );
+		const float speed = .001f * length / runoutTime( tip );
+		const float cost = 2.f * pi * tip.radiusMm * tip.radiusMm / ( 1.f + tip.cosine ) +
+						   2.f * width * ( span + length ) +
+						   .5f * density * .001f * amount * speed * speed / a.tensionNm;
+		if ( cost > allowance || simd_length( tip.position ) + reach >= a.outerMm )
+			continue;
+		bool isolated = true;
+		for ( unsigned j = 0; j < f.count; ++j ) {
+			if ( shareLine( tip, f.beads[j] ) ) {
+				isolated = false;
+				break;
+			}
+		}
+		if ( !isolated )
+			continue;
+		const float height = std::min( .052f, .75f * amount * .19f / ( width * span ) );
+		const float stem = ( 4.f / 3.f ) * width * span * height;
+		f.trail.marks[f.trail.used++] = { start, tip.position, width, height, stem, .022f, b.source };
+		tip.mm3 -= stem;
+		shape( tip, a, coat );
+		b.mm3 -= amount;
+		allowance -= cost;
+		f.beads[f.count++] = tip;
+		++f.sum.pinches;
+	}
+	shape( b, a, coat );
 }
 
 inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, float dt, float decay ) {
@@ -826,10 +939,19 @@ inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, 
 		shape( b, a, coat );
 		const V2 v = b.velocity, priorShape = b.stretch;
 		slide( b, a, coat, gravity, dt );
-		advanceLine( b, v, gravity, a, coat, dt );
+		// Integrate the remaining wet spread separately from the
+		// sliding velocity of the whole cap. It has finite reach.
+		const V2 extension = b.runoutMm * -std::expm1( -dt / runoutTime( b ) );
+		b.position += extension;
+		b.runoutMm -= extension;
+		if ( simd_length_squared( b.runoutMm ) < 1.e-9f )
+			b.runoutMm = {};
+		advanceLine( b, v + ( dt > 0.f ? 2.f / dt : 0.f ) * extension, gravity, a, coat, dt );
 		collectTrace( film, b );
-		if ( b.age >= b.impact.toPeak && b.age - dt < b.impact.toPeak && b.impact.toPeak > 0.f )
+		if ( b.age >= b.impact.toPeak && b.age - dt < b.impact.toPeak && b.impact.toPeak > 0.f ) {
 			recedingEdge( film, b, a, coat );
+			b.separating = b.signature && b.impact.weber > 0.f;
+		}
 		drawOut( film, b, at, dt, a, coat );
 		shape( b, a, coat );
 		delta[i] = b.position - at;
@@ -865,6 +987,7 @@ inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, 
 					++j;
 					continue;
 				}
+				film.sum.reunions += b.source && b.source == other.source;
 				join( b, other, a, coat );
 				++film.sum.merges;
 				// Keep the collector at the same address unless it was last.
@@ -884,6 +1007,16 @@ inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, 
 			if ( !recheck )
 				++i;
 		}
+	// All parent sweeps are settled. A newly isolated tip starts on
+	// its actual wetted contour and cannot consume time before its birth.
+	const unsigned before = film.count;
+	for ( unsigned i = 0; i < before; ++i ) {
+		auto& b = film.beads[i];
+		if ( b.separating ) {
+			b.separating = false;
+			breakRim( film, b, a, coat );
+		}
+	}
 	for ( unsigned i = 0; i < film.count; ) {
 		if ( simd_length_squared( film.beads[i].position ) > a.outerMm * a.outerMm )
 			runOff( film, i );
@@ -1135,6 +1268,10 @@ inline uint64_t stamp( const Film& f ) {
 	add( std::bit_cast<uint64_t>( f.wait ) );
 	add( f.sum.impacts );
 	add( f.sum.merges );
+	if ( f.sum.pinches )
+		add( f.sum.pinches );
+	if ( f.sum.reunions )
+		add( f.sum.reunions );
 	if ( f.sum.sheltered )
 		add( f.sum.sheltered );
 	add( f.sum.evaporated );
@@ -1162,6 +1299,14 @@ inline uint64_t stamp( const Film& f ) {
 		number( b.cosine );
 		number( b.impact.ratio );
 		number( b.impact.toPeak );
+		if ( b.impact.weber > 0.f )
+			number( b.impact.weber );
+		if ( simd_any( b.runoutMm != 0.f ) ) {
+			number( b.runoutMm.x );
+			number( b.runoutMm.y );
+		}
+		if ( b.satellite )
+			add( 1u );
 	}
 	return h;
 }

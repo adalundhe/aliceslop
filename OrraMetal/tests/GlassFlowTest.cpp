@@ -114,7 +114,8 @@ void compare( float speed ) {
 			if ( tick % 120 && tick + 1 < 120 * 90 )
 				continue;
 			const double drift = std::abs( film.storedMm3() + s.dryMm3 + s.lostMm3 - s.caughtMm3 );
-			assert( !s.overflows && s.impacts == s.merges + s.departures + s.evaporated + film.count &&
+			assert( !s.overflows &&
+					s.impacts + s.pinches == s.merges + s.departures + s.evaporated + film.count &&
 					drift < .000001 + .00005 * s.caughtMm3 );
 		}
 	}
@@ -356,7 +357,7 @@ void duration( float wind ) {
 			const auto& s = f.sum;
 			assert( std::abs( f.storedMm3() + s.dryMm3 + s.lostMm3 - s.caughtMm3 ) <
 					.00005 * s.caughtMm3 + .000001 );
-			assert( s.impacts == s.merges + s.departures + s.evaporated + f.count );
+			assert( s.impacts + s.pinches == s.merges + s.departures + s.evaporated + f.count );
 		}
 	}
 	const auto& f = read( world, camera ).film();
@@ -367,9 +368,154 @@ void duration( float wind ) {
 				 wind, lo, hi, peak, total );
 }
 
+// Exercise a physical deposit, the wet rim, the detached tips and
+// later interaction. Do not count a collision with the glass as a
+// collision between different arrivals.
+void breakup() {
+	const auto& a = base.data;
+	const auto coat = Coating::from( a );
+	const V2 load{ 0.f, 9.80665f };
+	unsigned broken = 0, joins = 0, spread = 0;
+	double worst = 0.;
+	for ( unsigned shapeNo = 1; shapeNo <= 48; ++shapeNo ) {
+		const float r = .32f + float( shapeNo % 9 ) * .035f;
+		Bead drop{};
+		drop.signature = 1u + ( 0x293du * shapeNo ) % 32767;
+		drop.position = { -2.f, -3.f };
+		drop.velocity = { 5.f, 42.f };
+		drop.mm3 = sphere * r * r * r;
+		drop.impact = Impact::water( r, 7.f, a, coat );
+		drop.impact.toPeak += .088f;
+		Film f{};
+		receiveDrop( f, drop, a, coat );
+		const float initial = f.beads[0].radiusMm;
+		float widest = 0.f;
+		bool followed = false;
+		for ( unsigned i = 0; i < 240; ++i ) {
+			const auto prior = f.sum.pinches;
+			move( f, a, coat, load, dt, 0.f );
+			assert( !f.contacts.used && f.sum.impacts == 1 && f.sum.merges == f.sum.reunions );
+			assert( !f.sum.overflows && !f.sum.traceLimits );
+			assert( 1 + f.sum.pinches == f.sum.merges + f.sum.departures + f.count );
+			worst = std::max( worst, std::abs( f.sum.caughtMm3 - f.sum.lostMm3 - f.storedMm3() ) );
+			if ( f.count )
+				widest = std::max( widest, f.beads[0].radiusMm );
+			if ( prior != f.sum.pinches ) {
+				assert( !prior && i * dt < drop.impact.toPeak && ( i + 1 ) * dt >= drop.impact.toPeak );
+				assert( f.count > 1 && f.trail.used && f.beads[0].mm3 > .70f * drop.mm3 );
+				++broken;
+				for ( unsigned j = 1; j < f.count; ++j ) {
+					const auto& q = f.beads[j];
+					assert( q.satellite && q.source == 1 && q.mm3 > 0 && q.age == 0 && !q.impact.weber );
+					assert( simd_dot( q.runoutMm, q.position - f.beads[0].position ) > 0 );
+					for ( unsigned k = 0; k < j; ++k )
+						assert( !shareLine( q, f.beads[k] ) );
+					bool stem = false;
+					for ( unsigned k = 0; k < f.trail.used; ++k )
+						stem |= simd_all( f.trail.marks[k].last == q.position ) &&
+								f.trail.marks[k].source == q.source;
+					assert( stem );
+				}
+			}
+			for ( unsigned j = 0; j < f.count; ++j ) {
+				const auto& q = f.beads[j];
+				if ( !q.satellite || q.age <= .006f || q.age > .028f )
+					continue;
+				for ( unsigned k = 0; k < f.trail.used; ++k ) {
+					const auto& t = f.trail.marks[k];
+					if ( simd_all( q.position == t.last ) && simd_length( t.first - t.last ) > .02f )
+						followed = true;
+				}
+			}
+		}
+		assert( widest > 1.5f * initial );
+		joins += f.sum.reunions;
+		spread += followed;
+		// With the same geometry and water but no normal impulse,
+		// or without adhesive retention, no water breaks away.
+		for ( bool noAdhesion : { false, true } ) {
+			auto material = a;
+			auto quiet = drop;
+			if ( noAdhesion )
+				material.retention = 0.f;
+			else
+				quiet.impact = Impact::water( r, .1f, material, coat );
+			auto c = Coating::from( material );
+			Film single{};
+			receiveDrop( single, quiet, material, c );
+			for ( unsigned i = 0; i < 72; ++i )
+				move( single, material, c, V2{}, dt, 0.f );
+			assert( !single.sum.pinches && single.count == 1 );
+		}
+	}
+	assert( broken && spread && joins && worst < .00001 );
+	// A separate arrival on an existing footprint remains a collision
+	// between two original drops even if one of them is already at rest.
+	Film pair{};
+	Bead seed{};
+	seed.signature = 71;
+	seed.mm3 = .23f;
+	receiveDrop( pair, seed, a, coat );
+	seed.position.x = .2f;
+	receiveDrop( pair, seed, a, coat );
+	assert( pair.sum.impacts == 2 && !pair.sum.pinches && pair.sum.merges == 1 && !pair.sum.reunions );
+	assert( pair.count == 1 && std::abs( pair.storedMm3() - .46 ) < .0000001 );
+	std::printf( "Rim tests 48 supplied, %u split, %u wet branches in motion, %u rejoined. Independent pair "
+				 "separated in accounting. Max drift %.8g mm3.\n",
+				 broken, spread, joins, worst );
+}
+
+// The candidate sequence is separate from a spatial sample. A
+// site change cannot reseed the timing, mutate the past, or project
+// old wet glass back onto the street.
+void locations() {
+	const auto& a = base.data;
+	auto open = a;
+	open.hoodMm = 0;
+	open.recoverySeconds = 0;
+	const Resource<Design> inlet{ base.uuid, open };
+	Registry world;
+	auto l = world.create(), r = world.create(), repeat = world.create();
+	for ( auto entity : { l, r, repeat } )
+		attach( world, entity, { 1896, 0, 0x46524f4e54454cULL }, inlet );
+	Catchment rain{};
+	rain[0].relativeMps = { -5.f, 0.f, -2.f };
+	rain[0].dropsM2S = 1000;
+	rain[0].radiusCm = .045f;
+	V3 site{ 317.f, -15.f, 146.f };
+	unsigned observed = 0, seats = 0;
+	for ( unsigned i = 0; i < 720; ++i ) {
+		for ( auto entity : { l, r, repeat } ) {
+			auto pos = site;
+			if ( entity == r )
+				pos.y += 2.f * physics::rain_path::pitchCm;
+			FilmStep f{ mount( pos, V3{ 1, 0, 0 }, a ), {}, gravity, dt, 12.f, .7f, false, true };
+			commit( world, entity, f, rain );
+		}
+		const auto& x = read( world, l ).film();
+		const auto& y = read( world, r ).film();
+		assert( stamp( x ) == stamp( read( world, repeat ).film() ) );
+		assert( x.wait == y.wait && x.contacts.used == y.contacts.used );
+		for ( unsigned j = 0; j < x.contacts.used; ++j ) {
+			const auto& u = x.contacts.events[j];
+			const auto& v = y.contacts.events[j];
+			assert( u.fraction == v.fraction && u.normalMps == v.normalMps && u.volumeMm3 == v.volumeMm3 );
+			++observed;
+			seats += std::abs( u.across - v.across ) > .02f;
+		}
+	}
+	assert( observed > 8 && seats > observed / 2 &&
+			stamp( read( world, l ).film() ) != stamp( read( world, r ).film() ) );
+	std::printf( "%u identical incident times, speeds and volumes on two receivers. Different seats, "
+				 "repeatable at source.\n",
+				 observed );
+}
+
 } // namespace
 int main() {
 	std::setbuf( stdout, nullptr );
+	breakup();
+	locations();
 	hood();
 	spectrum();
 	compare( 4.f );

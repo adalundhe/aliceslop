@@ -16,10 +16,10 @@
       "id": "ClearFilter",
       "uuid": "0d39b2bd-4ac8-4364-a03d-8c876887a25e",
       "values": {
-        "outerMm": 43, "distanceMm": 62,
-        "hoodMm": 18, "hoodHalfWidthMm": 42.6, "hoodHalfHeightMm": 24.15,
-        "coverPupilMm": 0.16, "clearHalfWidthMm": 30, "clearHalfHeightMm": 16.875,
-        "recoverySeconds": 6.31578947, "intervalVariation": 0.43, "seatingImpulseNs": 0.00001129,
+        "outerMm": 43, "distanceMm": 46,
+        "hoodMm": 8, "hoodHalfWidthMm": 42.6, "hoodHalfHeightMm": 24.15,
+        "coverPupilMm": 0.075, "clearHalfWidthMm": 21, "clearHalfHeightMm": 11.8125,
+        "recoverySeconds": 6.31578947, "intervalVariation": 0.43, "seatingImpulseNs": 0.000009,
         "advancingDeg": 55, "recedingDeg": 46, "retention": 0.071,
         "tensionNm": 0.072, "viscosityPaS": 0.00092, "drag": 332,
         "capSpread": 1.32, "retainedVelocity": 0.022, "shakeSeconds": 0.062

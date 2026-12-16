@@ -242,13 +242,13 @@ void spread( id<MTLDevice> gpu, id<MTLLibrary> lib, id<MTLCommandQueue> queue, i
 				double exact = 0, moved = 0;
 				for ( int j = 0; j < 2048; ++j ) {
 					double d = ( j + .5 ) / 2048;
-					double t = std::clamp( ( d - .24 ) / .66, 0., 1. );
-					exact += 2 * d *
-							 ( .84 + .16 * ( 1. - d * d ) +
-							   .16 * d * d * ( wet / 255. ) * ( 3. - 2. * t ) * t * t ) /
-							 2048;
+					const double u = std::clamp( ( d - .43 ) / .54, 0., 1. );
+					const double edge = u * u * ( 3. - 2. * u );
+					const double strength = double( code & 255u ) / 255.;
+					const double centre = wet ? .056 + .12 * strength : .24 + .49 * strength;
+					exact += 2 * d * ( centre * ( 1. - edge ) + ( .90 + .09 * strength ) * edge ) / 2048;
 				}
-				exact *= w::pi * ( .65 + .34 * ( code & 255u ) / 255. );
+				exact *= w::pi;
 				double err = std::abs( area( image ) / exact - 1. );
 				worst = std::max( worst, err );
 				for ( unsigned j = 0; j < image.size(); ++j ) {

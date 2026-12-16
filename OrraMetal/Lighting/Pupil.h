@@ -55,16 +55,33 @@ inline float rimStrength( unsigned mark ) {
 inline float rimRecoil( unsigned mark ) {
 	return float( ( mark >> 16u ) & 255u ) / 255.f;
 }
+// The second harmonic of a growing wave narrows the wet fingers.
+// Avoid multiples of three in their count, which produce a visibly
+// repeating threefold pattern. No two angular modes differ by one.
+// The mean squared radius stays one and has no first harmonic.
+inline float rimSize( unsigned mark ) {
+	return ( .053f + .176f * rimRecoil( mark ) ) * ( .82f + rimStrength( mark ) * .38f );
+}
+inline float rimScale( float lobe ) {
+	return 1.f / sqrt( 1.f + .61995f * lobe * lobe );
+}
+inline float skinLimit( unsigned mark ) {
+	const float lobe = rimSize( mark );
+	return mark ? ( 1.f + 1.97f * lobe ) * rimScale( lobe ) : 1.f;
+}
 inline Rim rimAt( float angle, unsigned mark ) {
 	if ( !mark )
 		return { 1.f, 0.f };
 	const float phase = 6.283185307f * float( ( mark >> 8u ) & 127u ) / 128.f;
-	const float count = 5.f + float( ( mark >> 2u ) & 3u );
-	const float lobe = ( .063f + .154f * rimRecoil( mark ) ) * ( .84f + rimStrength( mark ) * .38f );
+	const float count = 5.f + float( ( mark >> 2u ) & 1u ) * 2.f + float( ( mark >> 3u ) & 1u ) * 3.f;
+	const float lobe = rimSize( mark );
 	const float a = 3.f * angle + phase, b = count * angle + 2.43f * phase, c = ( count + 3.f ) * angle - phase;
-	const float norm = 1.f / sqrt( 1.f + .64665f * lobe * lobe );
-	const float q = 1.f + lobe * ( .94f * sin( a ) + .56f * cos( b ) + .31f * sin( c ) );
-	const float dq = lobe * ( 2.82f * cos( a ) - .56f * count * sin( b ) + .31f * ( count + 3.f ) * cos( c ) );
+	const float u = cos( b ), v = sin( b );
+	const float norm = rimScale( lobe );
+	const float q =
+		1.f + lobe * ( .51f * sin( a ) + .91f * u + .29f * ( 2.f * u * u - 1.f ) + .26f * sin( c ) );
+	const float dq =
+		lobe * ( 1.53f * cos( a ) - count * v * ( .91f + 1.16f * u ) + .26f * ( count + 3.f ) * cos( c ) );
 	return { q * norm, dq * norm };
 }
 
