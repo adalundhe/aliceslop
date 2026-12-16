@@ -1,0 +1,164 @@
+#include "Physics/PavementSection.hpp"
+#include <cstdio>
+#include <numbers>
+using namespace orra;
+using namespace orra::physics::pavement;
+namespace {
+void need( bool ok, const char* message ) {
+	if ( !ok )
+		throw std::runtime_error( message );
+}
+template <class F> void rejected( const F& f ) {
+	try {
+		f();
+	} catch ( const std::domain_error& ) {
+		return;
+	}
+	throw std::runtime_error( "Invalid paving accepted" );
+}
+void square( Grid& g, float x0, float x1, float y0, float y1, const auto& z, bool flip = false ) {
+	V3 a{ x0, y0, z( x0, y0 ) }, b{ x1, y0, z( x1, y0 ) }, c{ x1, y1, z( x1, y1 ) }, d{ x0, y1, z( x0, y1 ) };
+	if ( flip ) {
+		g.emit( a, b, d );
+		g.emit( b, c, d );
+	} else {
+		g.emit( a, b, c );
+		g.emit( a, c, d );
+	}
+}
+void analytic() {
+	// Known rise across a rectangular slab. At half rising head the
+	// wetted plan is half, the integrated mean depth is one eighth.
+	for ( int n : { 1, 2, 4, 8, 16 } )
+		for ( bool flip : { false, true } ) {
+			Grid g( n );
+			square( g, 0, 50, 0, 50, []( float x, float ) { return .04f * x - 1.f; }, flip );
+			g.seal();
+			Profile::Store s;
+			double mean = 0, area = 0;
+			std::vector<double> heights;
+			for ( const auto& x : g.part ) {
+				const auto p = x.bed.compile( s, g.pitch * g.pitch, heights );
+				const auto m = p.at( s, 0 );
+				mean += m.meanM / g.part.size();
+				area += m.fraction / g.part.size();
+			}
+			need( std::abs( mean - .0025 ) < 1e-9 && std::abs( area - .5 ) < 1.e-6,
+				  "Paving slope integrated incorrectly" );
+		}
+	// Right triangular hollow. V/A = (h-z0)^3/(3*rise^2).
+	Facet f{ .5, 0, .01, .01 };
+	auto q = f.at( .005 );
+	need( std::abs( q.meanM - .005 / 12. ) < 1e-14 && std::abs( q.fraction - .25 ) < 1e-14,
+		  "Triangular hollow" );
+	auto reverse = Facet{ .5, 0, 0, .01 }.at( .005 );
+	need( std::abs( reverse.meanM - ( .005 - .01 / 3. + .005 / 12. ) ) < 1.e-14 && reverse.fraction == .75,
+		  "Triangular cap" );
+}
+void ledge() {
+	Grid g( 1 );
+	square( g, 0, 5, 0, 50, []( float, float ) { return -2.f; } );
+	square( g, 5, 50, 0, 50, []( float, float ) { return 1.25f; } );
+	g.seal();
+	Profile::Store s;
+	std::vector<double> heights;
+	auto p = g.part[0].bed.compile( s, 2500, heights );
+	const auto wet = p.surface( s, .00025 );
+	need( std::abs( wet.levelM + .0175 ) < 1.e-8 && std::abs( wet.coverage - .1 ) < 1.e-6, "Submerged curb" );
+	const auto full = p.surface( s, .00425 );
+	need( std::abs( full.levelM - .0135 ) < 1.e-8 && full.coverage == 1, "Missing terrace overflow" );
+	// Rising and falling lines meet inside a segment. Each outer
+	// bank is low at a different end. The true saddle lies at +1cm.
+	Gate::Store store;
+	std::array<Span, 1> a{ { { 0, 50, 0, 2 } } }, b{ { { 0, 50, 2, 0 } } };
+	auto gate = Gate::stitch( store, a, b, 50 );
+	auto closed = gate.at( store, .0099 ), open = gate.at( store, .015 );
+	need( !closed.fraction && !closed.cubeM3 && std::abs( open.fraction - .5 ) < 1.e-6 &&
+			  std::abs( open.meanM - .00125 ) < 1.e-9 && std::abs( open.cubeM3 - 1.5625e-8 ) < 1.e-13,
+		  "False breached sill" );
+	b.front().high = 40;
+	rejected( [&] { Gate::stitch( store, a, b, 50 ); } );
+	rejected( [] {
+		Grid p( 4 );
+		p.emit( { 0, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 } );
+	} );
+	rejected( [] {
+		Grid p( 4 );
+		p.emit( { 0, 0, 0 }, { 0, 1, 0 }, { 1, 0, 0 } );
+	} );
+	rejected( [] {
+		Grid p( 4 );
+		square( p, 0, 49, 0, 50, []( float, float ) { return 0.f; } );
+		p.seal();
+	} );
+	rejected( [] {
+		Grid p( 2 );
+		for ( int i = 0; i < 2; i++ )
+			square( p, 0, 50, 0, 50, []( float, float ) { return 0.f; } );
+		p.seal();
+	} );
+}
+void convergence() {
+	double worstV = 0, worstA = 0, worstH = 0, integral[4]{};
+	int trials = 0;
+	for ( int n : { 1, 2, 4, 8, 16, 32 } ) {
+		Grid g( n );
+		// One narrow joint, two different slopes, a chip and two footway
+		// crossfalls. Cut at fixed physical coordinates for every layout.
+		const float xs[]{ 0, 3.3f, 9.7f, 21.65f, 22.19f, 23.f, 33.8f, 50 };
+		const float ys[]{ 0, 7.1f, 17.9f, 30.11f, 40.f, 50 };
+		auto z = []( float x, float y ) {
+			return .12f * sinf( .08f * x ) + y * .013f + ( x > 22.f && x < 22.9f ? -.89f : 0.f ) +
+				   ( y > 30.f && x < 4.f ? .95f : 0.f );
+		};
+		for ( int x = 0; x < 7; x++ )
+			for ( int y = 0; y < 5; y++ )
+				square( g, xs[x], xs[x + 1], ys[y], ys[y + 1], z, ( x + y ) % 2 );
+		g.seal();
+		Profile::Store store;
+		Gate::Store edges;
+		std::vector<double> heights;
+		double vv[4]{};
+		for ( int y = 0; y < n; y++ )
+			for ( int x = 0; x < n; x++ ) {
+				const auto& c = g( x, y );
+				auto p = c.bed.compile( store, g.pitch * g.pitch, heights );
+				if ( x + 1 < n )
+					Gate::stitch( edges, c.edge[Patch::East], g( x + 1, y ).edge[Patch::West], g.pitch );
+				if ( y + 1 < n )
+					Gate::stitch( edges, c.edge[Patch::North], g( x, y + 1 ).edge[Patch::South], g.pitch );
+				for ( int i = 0; i < 4; i++ )
+					vv[i] += p.at( store, .004 * i - .002 ).meanM / ( n * n );
+				double last = -1.;
+				for ( int i = 0; i <= 160; i++ ) {
+					const double level = -.01 + i * .00025;
+					const auto exact = c.bed.at( level ), r = p.at( store, level );
+					worstV = std::max( worstV, std::abs( r.meanM - exact.meanM ) );
+					worstA = std::max( worstA, std::abs( r.fraction - exact.fraction ) );
+					if ( exact.fraction > .001 && exact.meanM > 1.e-9 ) {
+						auto f = p.surface( store, exact.meanM );
+						worstH = std::max( worstH, std::abs( f.levelM - level ) );
+					}
+					need( r.meanM >= last - 2.e-9 && r.fraction >= 0 && r.fraction <= 1,
+						  "Nonmonotone storage" );
+					last = r.meanM;
+					trials++;
+				}
+			}
+		for ( int i = 0; i < 4; i++ ) {
+			if ( n == 1 )
+				integral[i] = vv[i];
+			need( std::abs( vv[i] - integral[i] ) < 5.e-9, "Changing resolution changed capacity" );
+		}
+	}
+	printf( "Storage checks %d, max volume/area %.9g m, fractional area %.9g, level %.9g m\n", trials, worstV,
+			worstA, worstH );
+	fflush( stdout );
+	need( worstV < 5.e-9 && worstH < 1.e-7 && worstA < 1.e-4, "Pavement profile reconstruction" );
+}
+} // namespace
+int main() {
+	analytic();
+	ledge();
+	convergence();
+}
