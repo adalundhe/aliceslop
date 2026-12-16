@@ -136,6 +136,13 @@ struct Balance {
 			   ( infiltratedM3 + evaporatedM3 + drainedM3 + overflowM3 + departedM3 + ejectedM3 + storedM3 );
 	}
 };
+// Phase boundaries run on the joining thread. Dispatchers without
+// an observer incur no clock read, allocation or shared state.
+enum class JoinPhase : unsigned { Begin, Setup, Pressure, Flux, Carriers, Exchange, Merge };
+template <class Batch> inline void checkpoint( const Batch& batch, JoinPhase step ) {
+	if constexpr ( requires { batch.filmPhase( step ); } )
+		batch.filmPhase( step );
+}
 } // namespace street_film
 
 class StreetFilm {
@@ -591,6 +598,9 @@ class StreetFilm {
 		auto& s = state();
 		if ( !s.elapsed )
 			return;
+		auto markPhase = [&]( street_film::JoinPhase step ) { street_film::checkpoint( run, step ); };
+		using Phase = street_film::JoinPhase;
+		markPhase( Phase::Begin );
 		const Rate r = s.pending;
 		const float inv = 1.f / s.elapsed;
 		const float dt = float( s.elapsed ) / SimulationHz;
@@ -641,6 +651,7 @@ class StreetFilm {
 			else
 				run( n, fn );
 		};
+		markPhase( Phase::Setup );
 		if ( !s.tiles.empty() )
 			dispatch( countFaces, [&]( size_t task ) {
 				const auto j = faces[task];
@@ -654,6 +665,7 @@ class StreetFilm {
 										passage( s, i, side ) ? flowAt( s, i + side ) : nullptr );
 				} );
 			} );
+		markPhase( Phase::Pressure );
 		// An omitted owner already stores zero flux. Clear old nonzero
 		// faces with the ordinary solve, even if a lift emptied the donor.
 		dispatch( countFaces, [&]( size_t task ) {
@@ -702,7 +714,9 @@ class StreetFilm {
 				s.proposed[i] = q;
 			} );
 		} );
+		markPhase( Phase::Flux );
 		convey( s, dt, run );
+		markPhase( Phase::Carriers );
 		const auto rain = s.skyfall.read( s.interval, 0., street_film::density * simd_length( wind ) );
 		std::array<Band, groups> results{};
 		// Read only joined face fluxes and the current cell. Workers
@@ -801,6 +815,7 @@ class StreetFilm {
 			} );
 			results[j] = b;
 		} );
+		markPhase( Phase::Exchange );
 		for ( int j = 0; j < groups; ++j ) {
 			const Band& b = results[j];
 			s.ledger.incidentM3 += b.rain * area;
@@ -855,6 +870,7 @@ class StreetFilm {
 		s.elapsed = 0;
 		if ( countRows )
 			++s.revision;
+		markPhase( Phase::Merge );
 	}
 
 	// Tag projected street support and real walls at ground level.
