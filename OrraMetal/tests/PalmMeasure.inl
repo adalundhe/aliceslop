@@ -169,9 +169,11 @@ inline void separatedFingers() {
 // Keep site selection independent of proximity. In particular, neither
 // a glove nor the other cuff may satisfy the recorded cuff's check.
 struct ReceiverGaps {
-	float gloveL, gloveR, cuffL, cuffR, trim;
+	float gloveL, gloveR, cuffL, cuffR, trim, scalp;
 	constexpr float selected( unsigned site ) const {
 		switch ( site ) {
+			case anatomy::Head:
+				return scalp;
 			case anatomy::HandL:
 				return gloveL;
 			case anatomy::HandR:
@@ -188,10 +190,10 @@ struct ReceiverGaps {
 	}
 };
 static_assert( [] {
-	constexpr ReceiverGaps gaps{ 0, 1, 2, 3, 4 };
+	constexpr ReceiverGaps gaps{ 0, 1, 2, 3, 4, 5 };
 	return gaps.selected( anatomy::HandL ) == 0 && gaps.selected( anatomy::HandR ) == 1 &&
 		   gaps.selected( anatomy::CuffL ) == 2 && gaps.selected( anatomy::CuffR ) == 3 &&
-		   gaps.selected( anatomy::Carried ) == 4;
+		   gaps.selected( anatomy::Carried ) == 4 && gaps.selected( anatomy::Head ) == 5;
 }() );
 
 // At each corrected pose sample Nell's vertices against the indexed
@@ -211,6 +213,7 @@ struct PalmMeasure {
 	float closest[4]{ beyond, beyond, beyond, beyond };
 	int at[4]{};
 	float receiverGap[4]{ beyond, beyond, beyond, beyond };
+	float directGap[3]{ beyond, beyond, beyond };
 	float postGap[4]{ beyond, beyond, beyond, beyond };
 	float scalpMin = beyond;
 
@@ -325,7 +328,23 @@ struct PalmMeasure {
 				const auto rigid = cuffL.distance < cuffR.distance ? cuffL : cuffR;
 				const auto cuff = sleeve.distance < rigid.distance ? sleeve : rigid;
 				const ReceiverGaps gaps{ left.distance, rightHand.distance, cuffL.distance, cuffR.distance,
-										 edge.distance };
+										 edge.distance, skin.distance };
+				// In the passive run the first contact is visible one step before perception.
+				// Measure the named surface here. A later approach by either arm is diagnostic only.
+				if ( !deflected && age == -1 ) {
+					const auto& hits = show.incoming();
+					require( hits.valid() && hits.count == 1, "Missing or ambiguous direct contact", tick );
+					const auto& hit = hits.records[0];
+					require( hit.source == actor.instance && hit.recipient == impact::nell && !hit.guarded &&
+								 hit.shape.delivery == impact::Delivery::Contact,
+							 "Wrong direct contact", tick );
+					require( int( kind ) < 3 && directGap[int( kind )] == beyond, "Repeated direct contact",
+							 tick );
+					directGap[int( kind )] = gaps.selected( hit.site.part );
+					std::printf( "Direct %d tick %d site %u fraction %.6f gap %.4f cm\n", int( kind ), tick,
+								 unsigned( hit.site.part ), hit.contact.fraction, directGap[int( kind )] );
+					require( directGap[int( kind )] < 2.f, "Missed the registered receiving surface", tick );
+				}
 				const float selected = deflected ? gaps.selected( entry.site )
 												 : std::min( { cuff.distance, glove.distance, edge.distance } );
 				receiverGap[int( kind )] = std::min( receiverGap[int( kind )], selected );
@@ -449,7 +468,10 @@ struct PalmMeasure {
 		require( receipts == 15, "Lost strike or return geometry" );
 		for ( unsigned i = 0; i < ( deflected ? 4u : 3u ); ++i ) {
 			require( closest[i] >= -.025f, "Overlap on actual moving arm or scalp", at[i] );
-			require( receiverGap[i] < 2.f, "No physical reception by the arm", at[i] );
+			if ( deflected )
+				require( receiverGap[i] < 2.f, "No physical reception by the arm", at[i] );
+			else
+				require( directGap[i] < beyond, "Missing first receiving surface", at[i] );
 		}
 		if ( deflected )
 			require( scalpMin > 2.f, "A return landed on the scalp" );
