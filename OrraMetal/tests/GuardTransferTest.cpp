@@ -30,6 +30,7 @@ Turn intercept( float kg, V3 stepCm = { -10, 0, 0 }, bool timed = true, uint8_t 
 	Receiver r{};
 	for ( auto& m : r.frame )
 		m = matrix_identity_float4x4;
+	r.carried = matrix_identity_float4x4;
 	r.gloves.body.put( applause::Receipt::Edging, V3{ 18, 0, 114 }, 3.5f, site );
 	r.gloves.body.put( applause::Receipt::Trunk, V3{ 0, 0, 114 }, 7.f, anatomy::Thorax );
 	r.parryTarget = timed ? caller : 0;
@@ -208,6 +209,25 @@ void capacity() {
 		check( healthy == tired && tired == air, "Loss of stance charged a second hit" );
 	}
 }
+void binding() {
+	Receiver receiver{};
+	for ( auto& m : receiver.frame )
+		m = matrix_identity_float4x4;
+	receiver.gloves.body.put( applause::Receipt::Edging, V3{ 18, 0, 114 }, 3.5f, anatomy::Carried );
+	const auto read = [&]() { return receiver.anchor( 0, { 3, 0, 0 }, { 1, 0, 0 }, {} ).surface; };
+	bool rejected = false;
+	try {
+		(void)read();
+	} catch ( const std::logic_error& ) {
+		rejected = true;
+	}
+	check( rejected, "An unbound carried contact borrowed the wearer's joint" );
+	receiver.carried = matrix_identity_float4x4;
+	receiver.carried.columns[3] = { 18, 0, 114, 1 };
+	const auto site = read();
+	check( site.part == anatomy::Carried && simd_all( site.bindCm == V3{ 3, 0, 0 } ),
+		   "Carried contact used the wrong local frame" );
+}
 void mass() {
 	const auto light = intercept( .75f );
 	const auto heavy = intercept( 225.f );
@@ -220,6 +240,7 @@ void mass() {
 } // namespace
 int main() {
 	try {
+		binding();
 		mass();
 		directions();
 		bearing();
