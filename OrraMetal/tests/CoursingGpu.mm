@@ -26,7 +26,8 @@ static bool surveyedCorners() {
 	using Key = std::pair<unsigned, unsigned>;
 	std::map<Key, Span> pieces;
 	size_t samples = 0, protectedCount = 0, flat = 0, wrong = 0;
-	unsigned positive = 0, negative = 0;
+	unsigned positive = 0, negative = 0, exposed = 0, bed = 0, fork = 0, fine = 0, rubble = 0, road = 0,
+			 bank = 0;
 	float peak = 0, atMost = -100.f, atLeast = 100.f;
 	for ( V2 block : { V2{ 0, 0 }, V2{ 10000, 0 }, V2{ -15000, 5000 }, V2{ -15000, -10000 }, V2{ 0, 5000 },
 					   V2{ 5000, -15000 }, V2{ 10000, 15000 }, V2{ 35000, -50000 } } ) {
@@ -57,6 +58,30 @@ static bool surveyedCorners() {
 								++wrong;
 							continue;
 						}
+						const auto cut = course::wear( s );
+						const auto tracks = course::tracks( p );
+						for ( float weight :
+							  { cut.broken, cut.open, cut.fines, cut.rubble, tracks.contact, tracks.shoulder } )
+							if ( !( weight >= 0.f && weight <= 1.f ) )
+								++wrong;
+						if ( !( cut.recessCm >= 0.f ) )
+							++wrong;
+						road += tracks.contact > .5f;
+						bank += tracks.shoulder > .5f;
+						if ( fabrication::missing( s ) ) {
+							if ( stock != fabrication::Sand ||
+								 std::abs( z - course::displaced( old, pad * ( course::cambers( p ) +
+																			   course::bedLoss( s ) ) ) ) >
+									 2e-5f )
+								++wrong;
+							bed += s.joint < .01f;
+							continue;
+						}
+						exposed += cut.open > .7f;
+						rubble += cut.rubble > .27f;
+						fine += cut.fines > .5f;
+						fork += course::forkStrength( s.id ) > .38f && s.fracture > .5f &&
+								course::spur( s.id, s.offsetCm.y ) > 1.5f;
 						if ( s.joint > .15f || s.fracture > .25f || s.edge > 336.f )
 							continue;
 						const float offset = z - broad;
@@ -80,7 +105,10 @@ static bool surveyedCorners() {
 			"tipped, %u still, peak %.3f cm\n",
 			samples, protectedCount, flat, wrong, positive, negative, atLeast, atMost, tipped, pieces.size(),
 			still, peak );
-	return !wrong && flat && protectedCount && positive && negative && tipped && still;
+	printf( "Joints open %u bedding %u split %u fines %u rubble %u ruts %u banks %u\n", exposed, bed, fork,
+			fine, rubble, road, bank );
+	return !wrong && exposed && bed && fork && fine && rubble && road && bank && flat && protectedCount &&
+		   positive && negative && tipped && still;
 }
 
 // Follow the same piece across the sheared head joint, then cross the bed
@@ -151,9 +179,13 @@ int main() {
 		}
 		source += R"END(
     using namespace metal;
-    kernel void census(device const float2* points[[buffer(0)]],device float4* drawn[[buffer(1)]],device uint4* marks[[buffer(2)]],uint i[[thread_position_in_grid]]){
+    kernel void census(device const float2* points[[buffer(0)]],device float4* drawn[[buffer(1)]],device uint4* marks[[buffer(2)]],device float4* recess[[buffer(3)]], device float4* wheels[[buffer(4)]],uint i[[thread_position_in_grid]]){
         auto s=orra::street::course::at(points[i]);
         auto site=orra::fabrication::lot(points[i],s);
+        const auto cut=orra::street::course::wear(s);
+        const auto paths=orra::street::course::tracks(points[i]);
+        recess[i]=float4(cut.broken,cut.open,cut.fines,cut.rubble);
+        wheels[i]=float4(paths.contact,paths.shoulder,paths.displacementCm,cut.recessCm);
         marks[i]=uint4(site.stock,site.fines,s.id,s.grain);
         drawn[i]=float4(orra::street::surface(points[i]),s.joint,s.fracture,as_type<float>(s.id));
     })END";
@@ -290,12 +322,18 @@ int main() {
 										  options:MTLResourceStorageModeShared];
 			auto marks = [gpu newBufferWithLength:points.size() * sizeof( simd_uint4 )
 										  options:MTLResourceStorageModeShared];
+			auto recess = [gpu newBufferWithLength:points.size() * sizeof( V4 )
+										   options:MTLResourceStorageModeShared];
+			auto wheels = [gpu newBufferWithLength:points.size() * sizeof( V4 )
+										   options:MTLResourceStorageModeShared];
 			auto cb = [queue commandBuffer];
 			auto enc = [cb computeCommandEncoder];
 			[enc setComputePipelineState:run];
 			[enc setBuffer:marks offset:0 atIndex:2];
 			[enc setBuffer:read offset:0 atIndex:0];
 			[enc setBuffer:write offset:0 atIndex:1];
+			[enc setBuffer:recess offset:0 atIndex:3];
+			[enc setBuffer:wheels offset:0 atIndex:4];
 			[enc dispatchThreads:MTLSizeMake( points.size(), 1, 1 )
 				threadsPerThreadgroup:MTLSizeMake( 128, 1, 1 )];
 			[enc endEncoding];
@@ -307,12 +345,26 @@ int main() {
 			const auto ids = static_cast<const simd_uint4*>( marks.contents );
 			size_t wrong = 0;
 			size_t coarse = 0, bad = 0, cracks = 0, identity = 0;
-			float maxD = 0, maxC = 0;
+			float maxD = 0, maxC = 0, maxR = 0;
 			V2 worst = { 0, 0 };
 			for ( size_t i = 0; i < points.size(); i++ ) {
 				const V2 p = points[i];
 				const auto s = course::at( p );
 				const V4 t = result[i];
+				const auto cut = course::wear( s );
+				const auto wheel = course::tracks( p );
+				const V4 da = simd_abs( static_cast<const V4*>( recess.contents )[i] -
+										V4{ cut.broken, cut.open, cut.fines, cut.rubble } );
+				const V4 db =
+					simd_abs( static_cast<const V4*>( wheels.contents )[i] -
+							  V4{ wheel.contact, wheel.shoulder, wheel.displacementCm, cut.recessCm } );
+				const float disparity = std::max( simd_reduce_max( da ), simd_reduce_max( db ) );
+				if ( !( disparity < .001f ) ) {
+					if ( wrong < 3 )
+						printf( "wear %.8g %.8g difference %.8g\n", p.x, p.y, disparity );
+					++wrong;
+				}
+				maxR = std::max( maxR, disparity );
 				auto mat = orra::fabrication::lot( p, s );
 				if ( ids[i].x != mat.stock || ids[i].y != mat.fines || ids[i].w != s.grain ) {
 					if ( wrong < 3 )
@@ -339,7 +391,7 @@ int main() {
 					worst = p;
 				}
 			}
-			printf( "material mismatch %zu\n", wrong );
+			printf( "material mismatch %zu peak wear difference %.9g\n", wrong, maxR );
 			printf( "mode %d n%zu worst %gcm at %.8f %.8f near %zu far %zu keys %zu cracks %zu maxC %g\n", mode,
 					points.size(), maxD, worst.x, worst.y, bad, coarse, identity, cracks, maxC );
 			if ( identity || wrong || coarse || cracks || maxD > .0005f || maxC > .001f )

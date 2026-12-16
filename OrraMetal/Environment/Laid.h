@@ -88,6 +88,28 @@ inline unsigned road( int trade, unsigned bay, float cut, bool repair ) {
 		return cut < .73f ? TarBlock : WoodBlock;
 	return cut < .08f ? Cornish : cut < .36f ? Whin : cut < .81f ? Sett : Pennant;
 }
+// Original losses at commissioning. A missing sett still owns its
+// address. It exposes the bedding here and is cut to it by surface().
+// Only the course address selects an omission, never a point inside it.
+// Apply only to discrete paving, after rejecting continuous surfacing.
+inline bool missing( street::course::Stone s ) {
+	if ( s.kind != street::course::Setts )
+		return false;
+	const unsigned col = s.address.first & 0x0fffffffu;
+	const unsigned row = s.address.second & 0x0fffffffu;
+	// Isolated removals, and less common runs of one to three adjacent
+	// units at a break in the foundation. Integer domains keep signed
+	// addresses identical in native and fast Metal arithmetic.
+	if ( ( permute( s.grain ^ 0xe3394f89u ) & 4095u ) < 19u )
+		return true;
+	const unsigned group =
+		permute( ( s.address.first & 0xfffffff8u ) ^ permute( ( row & 0xfffffffcu ) + 0x2315a4e1u ) );
+	if ( ( group & 1023u ) >= 104u )
+		return false;
+	const unsigned first = ( group >> 10u ) % 6u;
+	const unsigned span = 1u + ( ( group >> 17u ) % 3u );
+	return ( row & 3u ) == ( group >> 30u ) && ( col & 7u ) - first < span;
+}
 inline Lot lot( V2 worldCm, street::course::Stone s ) {
 	using street::course::ease;
 	const V2 centre =
@@ -120,7 +142,9 @@ inline Lot lot( V2 worldCm, street::course::Stone s ) {
 							   : road( trade, block, cut, repaired );
 	const bool bound = stock == Asphalt || stock == Macadam;
 	const bool joint = !bound && ( s.distCm < ( .29f + .19f * grain( s.id, 8 ) ) || s.fracture > .53f );
-	if ( joint )
+	if ( !bound && missing( s ) )
+		stock = Sand;
+	else if ( joint )
 		stock = channel || kerb || patch < .32f ? Pointing : Sand;
 	const float t = grain( s.grain, 31 );
 	const float track = abs( abs( s.edge - 160.f ) - 72.f );
@@ -156,7 +180,9 @@ inline float surface( V2 absoluteCm ) {
 		return base;
 	const auto stock = fabrication::lot( absoluteCm, stone ).stock;
 	const bool bound = stock == fabrication::Asphalt || stock == fabrication::Macadam;
-	const float block = bound ? 0.f : course::tipped( stone );
+	const float block = bound							? 0.f
+						: fabrication::missing( stone ) ? course::bedLoss( stone )
+														: course::tipped( stone );
 	// Leave both gutter profiles, drain mouths, kerbs and flags unchanged.
 	const float shoulder = 1.f - course::ease( 336.f, 383.f, stone.edge );
 	return course::displaced( base, shoulder * ( course::cambers( absoluteCm ) + block ) );
