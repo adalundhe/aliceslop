@@ -38,7 +38,8 @@ struct PlayerRoute {
 		Wharf,
 		ApplauseRelease,
 		LowPace,
-		OpenPace
+		OpenPace,
+		Kerb
 	};
 	struct Plan {
 		std::string_view name;
@@ -49,6 +50,7 @@ struct PlayerRoute {
 	static constexpr Plan cases[] = { { "wharf", Move::Wharf, StartMark::Staith, 8 },
 									  { "staith", Move::Staith, StartMark::Staith, 11 },
 									  { "towpath", Move::Towpath, StartMark::Quay, 6 },
+									  { "kerb", Move::Kerb, StartMark::Quay, 6 },
 									  { "promenade", Move::Promenade, StartMark::Street, 24 },
 									  { "analog", Move::Analog, StartMark::ClearLane, 9 },
 									  { "turns", Move::Turns, StartMark::ClearLane, 8 },
@@ -119,6 +121,14 @@ struct PlayerRoute {
 				key( 96, 1040, A );
 				for ( unsigned j = 0; j < 70; ++j )
 					controls.drag( at( 35 + j ), 0, 1 );
+				break;
+			case Move::Kerb:
+				// Approach the bank from the bridge, then release both keys.
+				// The ordinary mouse pitch includes the joint under the feet.
+				key( 30, 175, S );
+				key( 144, 588, D );
+				for ( unsigned j = 0; j < 84; ++j )
+					controls.drag( at( 8 + j ), 0, 1 );
 				break;
 			case Move::Towpath:
 				// Approach the coping, turn along the edge and release.

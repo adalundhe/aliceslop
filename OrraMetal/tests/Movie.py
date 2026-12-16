@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2] / "Saved" / "OrraMetal"
 SHA256 = r"[0-9a-f]{64}"
 
 
-PLAYER_SECONDS = {"wharf":8, "staith":11, "towpath":6, "promenade":24, "analog":9, "turns":8, "footwork":7, "roll":5, "retreat":5, "lateral":6,
+PLAYER_SECONDS = {"wharf":8, "staith":11, "towpath":6, "kerb":6, "promenade":24, "analog":9, "turns":8, "footwork":7, "roll":5, "retreat":5, "lateral":6,
                    "crouch":8, "crouch-pace":14, "standing-pace":11, "stow":6, "phrasing":10, "guards":7, "return":6, "vault":4,
                    "vault-free":5, "hang":7, "pull-up":5, "climb":8, "descend":9, "lower":6,
                    "applause-none":6, "applause-j":6, "applause-k":6,
@@ -302,3 +302,4 @@ if __name__ == "__main__":
         verify(args.path, args.pictures, args.proof)
     except (ValueError, OSError) as error:
         parser.error(str(error))
+

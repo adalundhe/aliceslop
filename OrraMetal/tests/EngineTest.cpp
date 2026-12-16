@@ -84,6 +84,15 @@ static void exerciseTape() {
 		void setPortrait( bool ) { assert( false ); }
 		void reviewMark( uint16_t ) { assert( false ); }
 	};
+	bool unknown = false;
+	try {
+		PlayerRoute invalid( "kerb-extra" );
+		(void)invalid;
+	} catch ( const std::invalid_argument& ) {
+		unknown = true;
+	}
+	assert( unknown );
+	assert( PlayerRoute( "kerb" ).frames() == 360 );
 	unsigned all = 0;
 	for ( auto item : PlayerRoute::cases ) {
 		PlayerRoute route( item.name );
@@ -123,6 +132,18 @@ static void exerciseTape() {
 						assert( !in.sprint && !in.dash && !in.jump && !in.focus && !in.intent.pressed &&
 								!in.intent.held );
 						const float expected = .005f * float( std::clamp( int( tick ) - 34, 0, 70 ) );
+						assert( std::abs( camera.pitch - expected ) < 1.e-5f && camera.yaw == 0 &&
+								camera.zoom == 1 );
+					}
+					if ( item.test == PlayerRoute::Move::Kerb ) {
+						assert( item.mark == StartMark::Quay && item.seconds == 6 &&
+								PlayerStart::fixed( item.mark ) );
+						assert( simd_all( PlayerStart::station( item.mark ).cm == V3{ 10545, 2470, 0 } ) );
+						assert( in.forward == -( tick >= 30 && tick < 175 ) );
+						assert( in.side == ( tick >= 144 && tick < 588 ) );
+						assert( !in.sprint && !in.jump && !in.dash && !in.parry && !in.focus &&
+								!in.intent.pressed && !in.intent.held );
+						const float expected = .005f * float( std::clamp( int( tick ) - 7, 0, 84 ) );
 						assert( std::abs( camera.pitch - expected ) < 1.e-5f && camera.yaw == 0 &&
 								camera.zoom == 1 );
 					}
