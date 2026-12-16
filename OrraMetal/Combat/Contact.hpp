@@ -2,6 +2,8 @@
 #include "ContactEvents.hpp"
 #include "Entity.hpp"
 #include "Combat/GuardSeat.hpp"
+#include "Combat/GuardLoad.hpp"
+#include <optional>
 #include "Graph/Generated/RestAdmission.hpp"
 #include "NellParts.hpp"
 
@@ -16,6 +18,7 @@ struct ContactState {
 };
 struct ContactServices {
 	const Injuries& before;
+	std::optional<combat::GuardSupport> support{};
 };
 enum class Fault : uint8_t { Invalid, WrongRecipient, MissingBody, Stale };
 struct ContactBody;
@@ -40,11 +43,13 @@ struct ContactRequest {
 // an injury slot, or spend a serial. A turn without mass carries no load.
 inline bool validSupport( const combat::GuardImpact& load, uint64_t sequence ) {
 	if ( !load.serial )
-		return !simd_length_squared( load.impulseNs ) && !load.load && !load.broken && !load.fraction;
+		return !simd_length_squared( load.impulseNs ) && !load.load && !load.broken && !load.fraction &&
+			   load.drive.same( {} );
 	const auto magnitude2 = simd_length_squared( load.impulseNs );
 	return load.fraction >= 0.f && load.fraction <= 1.f && load.serial == sequence &&
-		   anatomy::carried( load.site ) && magnitude2 > 0 && std::isfinite( magnitude2 ) &&
-		   std::isfinite( simd_length_squared( load.pointCm ) ) && !load.load && !load.broken;
+		   load.drive.matches( load.site, load.impulseNs ) && anatomy::carried( load.site ) && magnitude2 > 0 &&
+		   std::isfinite( magnitude2 ) && std::isfinite( simd_length_squared( load.pointCm ) ) && !load.load &&
+		   !load.broken;
 }
 // The payment is already committed on the opposing body. A pose
 // consumer may read its exact surface once, before advancing history.
@@ -124,22 +129,31 @@ struct ContactBody {
 		} );
 	}
 	auto receive( const ContactRequest& request, const Resolution& prior ) const {
-		return fx::defer<Resolution, Fault, ContactServices>(
-			[id = instance, request, prior]( const ContactServices& s ) {
-				using Result = fx::Result<Resolution, Fault>;
-				const auto& h = request.hit;
-				if ( !h.valid() || !request.material.valid() )
-					return Result::failure( Fault::Invalid );
-				if ( id != h.recipient )
-					return Result::failure( Fault::WrongRecipient );
-				if ( !s.before.fresh( h.serial ) )
-					return Result::failure( Fault::Stale );
-				auto result = prior;
-				result.recipient = id;
-				if ( !s.before.part( h.site.part ).detached )
-					result.response = evaluate( h, request.material );
-				return Result::success( result );
-			} );
+		return fx::defer<Resolution, Fault, ContactServices>( [id = instance, request,
+															   prior]( const ContactServices& s ) {
+			using Result = fx::Result<Resolution, Fault>;
+			const auto& h = request.hit;
+			if ( !h.valid() || !request.material.valid() )
+				return Result::failure( Fault::Invalid );
+			if ( id != h.recipient )
+				return Result::failure( Fault::WrongRecipient );
+			if ( !s.before.fresh( h.serial ) )
+				return Result::failure( Fault::Stale );
+			auto result = prior;
+			result.recipient = id;
+			if ( !s.before.part( h.site.part ).detached )
+				result.response = evaluate( h, request.material );
+			auto& resolved = result.response;
+			if ( s.support && id == nell && h.guarded && anatomy::carried( h.site.part ) &&
+				 request.material.armor > 0 && resolved.transfer.moving() ) {
+				const auto bearing = combat::guardLoad( { resolved.transfer.impulseNs, h.contact.pointCm,
+														  h.serial, 0, h.site.part, false, h.contact.fraction },
+														*s.support );
+				resolved.guardDemand = bearing.load;
+				resolved.gaveWay = bearing.broken;
+			}
+			return Result::success( result );
+		} );
 	}
 	auto receive( const RestRequest& request, const bool& ) const {
 		return fx::defer<bool, Fault, ContactServices>( [id = instance, request]( const ContactServices& ) {
@@ -204,9 +218,11 @@ private:
 	Response response;
 };
 
-inline auto prepare( const Registry& world, const Injuries& body, const Hit& hit, const Part& part ) {
+inline auto prepare( const Registry& world, const Injuries& body, const Hit& hit, const Part& part,
+					 std::optional<combat::GuardSupport> support = {} ) {
 	const auto target = world.resolve( hit.recipient );
-	return ContactWrite::prepare( target, { hit, part } ).run( Context<ContactServices>{ world, { body } } );
+	return ContactWrite::prepare( target, { hit, part } )
+		.run( Context<ContactServices>{ world, { body, support } } );
 }
 
 // Compare the raw activity channels before scheduling a component

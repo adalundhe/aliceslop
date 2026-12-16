@@ -14,12 +14,12 @@ struct Momentum {
 };
 class Recoil {
 public:
-	// Sum in world axes before capping. One batch can contain separate
-	// contacts, or returns addressed to different actors.
-	Momentum receive( const impact::Events& events, uint32_t who, Mobility body,
-					  Footing footing = Footing::Grounded, const GuardImpact& guard = {} ) {
-		if ( !who || !( body.massKg >= .01f && body.massKg <= 1.e6f && body.speedCmps > 0.f &&
-						body.speedCmps <= 1.e4f ) )
+	// The mobile body can lose support on this very sample. Only the
+	// floor and the movement solver may remove components of this load.
+	Momentum transport( const impact::Events& events, uint32_t who, float massKg, Footing footing,
+						const GuardImpact& guard = {} ) {
+		if ( !who || !( massKg >= .01f && massKg <= 1.e6f ) ||
+			 ( footing != Footing::Grounded && footing != Footing::Airborne ) )
 			throw std::invalid_argument( "Invalid mobile combat body" );
 		Momentum out{};
 		const auto prior = serial;
@@ -50,14 +50,23 @@ public:
 		serial = std::max( serial, last );
 		// A brace or pin is not an instruction to erase motion. Only
 		// a ground support can absorb the net downward component.
-		const float scale = 100.f / body.massKg;
-		if ( footing == Footing::Airborne ) {
-			out.deltaCmps = out.impulseNs * scale;
+		if ( footing == Footing::Grounded )
+			out.constrainedNs.z = std::min( 0.f, float( out.impulseNs.z ) );
+		out.deltaCmps = ( out.impulseNs - out.constrainedNs ) * ( 100.f / massKg );
+		return out;
+	}
+
+	// An encounter anchor has an authored travel budget. Keep its
+	// reaction separate from the freely moving wearer's momentum.
+	Momentum receive( const impact::Events& events, uint32_t who, Mobility body,
+					  Footing footing = Footing::Grounded, const GuardImpact& guard = {} ) {
+		if ( !( body.speedCmps > 0.f && body.speedCmps <= 1.e4f ) )
+			throw std::invalid_argument( "Invalid recoil limit" );
+		auto out = transport( events, who, body.massKg, footing, guard );
+		if ( footing == Footing::Airborne )
 			return out;
-		}
-		out.constrainedNs.z = std::min( 0.f, float( out.impulseNs.z ) );
 		const auto freeImpulse = out.impulseNs - out.constrainedNs;
-		out.deltaCmps = freeImpulse * scale;
+		const float scale = 100.f / body.massKg;
 		if ( simd_length_squared( out.deltaCmps.xy ) > body.speedCmps * body.speedCmps ) {
 			out.deltaCmps.xy = capped( out.deltaCmps.xy, body.speedCmps );
 			out.limitedNs.xy = freeImpulse.xy - out.deltaCmps.xy / scale;

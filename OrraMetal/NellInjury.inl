@@ -38,6 +38,19 @@ Perception receive( const Perception& observed, float dt, const Registry* entiti
 		else
 			cue.damage.support = {};
 	}
+	const auto stance = [&]( unsigned location ) {
+		const int side = anatomy::armSide( location );
+		float arm = 1.f, legs = 1.f;
+		for ( int group : { OrraMuscle::Biceps, OrraMuscle::Deltoid, OrraMuscle::Forearm } )
+			arm = std::min( arm, PathCapacity( 2 * group + side ) );
+		for ( int group : { OrraMuscle::Vastus, OrraMuscle::GluteMax, OrraMuscle::Calf } )
+			for ( int k = 0; k < 2; ++k )
+				legs = std::min( legs, PathCapacity( 2 * group + k ) );
+		const auto& site = wounds.part( location );
+		return combat::GuardSupport{ supportedKg,  arm,			 legs,
+									 Effort.Form,  Effort.Burst, site.disabled ? 0.f : 1.f - site.integrityLoss,
+									 Nell.Grounded };
+	};
 	if ( cue.reply.serial() ) {
 		const auto effect = owner.send( impact::CreditRequest{ cue.reply } );
 		const auto result = effect.run( Context<impact::ContactServices>{ world, { wounds } } );
@@ -47,17 +60,7 @@ Perception receive( const Perception& observed, float dt, const Registry* entiti
 			if ( ( cue.serial & 0xf0u ) == 64u )
 				cue.serial = 0;
 		} else if ( const auto& load = result.value().support(); load.serial ) {
-			const int side = anatomy::armSide( load.site );
-			float arm = 1.f, legs = 1.f;
-			for ( int group : { OrraMuscle::Biceps, OrraMuscle::Deltoid, OrraMuscle::Forearm } )
-				arm = std::min( arm, PathCapacity( 2 * group + side ) );
-			for ( int group : { OrraMuscle::Vastus, OrraMuscle::GluteMax, OrraMuscle::Calf } )
-				for ( int k = 0; k < 2; ++k )
-					legs = std::min( legs, PathCapacity( 2 * group + k ) );
-			const auto& site = wounds.part( load.site );
-			cue.guardImpact =
-				combat::guardLoad( load, { supportedKg, arm, legs, Effort.Form, Effort.Burst,
-										   site.disabled ? 0.f : 1.f - site.integrityLoss, Nell.Grounded } );
+			cue.guardImpact = combat::guardLoad( load, stance( load.site ) );
 			Effort.Action( cue.guardImpact.load * combat::plantedGuard.data.effortScale );
 		}
 	}
@@ -67,12 +70,17 @@ Perception receive( const Perception& observed, float dt, const Registry* entiti
 	}
 	bool traveling = false;
 	for ( const auto& h : cue.damage ) {
-		const auto result = impact::prepare( world, wounds, h, anatomy::tissue( h.site.part ) );
+		std::optional<combat::GuardSupport> support;
+		if ( h.recipient == impact::nell && h.guarded && anatomy::carried( h.site.part ) )
+			support = stance( h.site.part );
+		const auto result = impact::prepare( world, wounds, h, anatomy::tissue( h.site.part ), support );
 		if ( !result )
 			continue;
 		const auto* e = result.value().publish( world, health, damageEvents );
 		if ( !e || !e->response.transfer.moving() )
 			continue;
+		if ( e->response.guardDemand > 0 )
+			Effort.Action( e->response.guardDemand * combat::plantedGuard.data.effortScale );
 		cue.blocks.include( *e );
 		traveling |= h.source == cue.travelSource;
 		cue.react( e->hit, e->response );

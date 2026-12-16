@@ -398,13 +398,15 @@ public:
 			reflected.normal = -reflected.normal;
 			reflected.velocityMps = -reflected.velocityMps;
 			reflected.accelerationMps2 = -reflected.accelerationMps2;
-			const Shape answer =
+			Shape answer =
 				common ? actionProfile( recipient.action.move )
-				: edge ? Shape{ Object::Sword, turned ? Action::Deflect : Action::Graze, 1.63f, { 4.1f, .62f } }
-					   : Shape{ Object::Guard,
-								turned ? Action::Deflect : Action::Graze,
-								turned ? 5.8f : 3.6f,
-								{ 11.4f, 7.2f } };
+				: edge
+					? Shape{ Object::Sword, turned ? Action::Deflect : Action::Graze, 1.63f, { 4.1f, .62f } }
+					: Shape{ Object::Guard, turned ? Action::Deflect : Action::Graze, 3.6f, { 11.4f, 7.2f } };
+			if ( turned ) {
+				answer.massKg = anatomy::tissue( h.site.part ).coupledKg;
+				answer.diameterCm = h.shape.diameterCm;
+			}
 			Hit reply{ h.serial, nell, selected, answer, reflected, sourceSite };
 			if ( common )
 				reply.stroke = recipient.action.stroke;
@@ -415,12 +417,12 @@ public:
 			}
 			if ( !reply.valid() || !material.valid() )
 				throw std::invalid_argument( "Invalid reciprocal contact" );
-			if ( !turned ) {
-				const auto pair = solvePair( h, anatomy::tissue( h.site.part ), material );
-				h.share = { pair.normalNs, pair.slideNs, .5f * pair.energyJ, pair.areaCm2 };
-				reply.share = h.share;
-				reply.share.energyJ = pair.energyJ - h.share.energyJ;
-			}
+			// A timed return changes which consequences are admitted. Both
+			// endpoints still belong to the original moving feature and mount.
+			const auto pair = solvePair( h, anatomy::tissue( h.site.part ), material );
+			h.share = { pair.normalNs, pair.slideNs, .5f * pair.energyJ, pair.areaCm2 };
+			reply.share = h.share;
+			reply.share.energyJ = pair.energyJ - h.share.energyJ;
 			if ( !h.valid() || !reply.valid() )
 				throw std::logic_error( "Invalid shared transfer" );
 			const auto* committed = deliver( reply, material );
@@ -436,8 +438,14 @@ public:
 								 w.time, h.site.part, w.channel, w.source };
 				// Only one work budget. The actor feels the committed transfer,
 				// and the returning side carries its opposite, including friction.
-				interception.reply.impact = { -committed->response.transfer.impulseNs, h.contact.pointCm,
-											  h.serial, 0.f, h.site.part, false, h.contact.fraction };
+				interception.reply.impact = { -committed->response.transfer.impulseNs,
+											  h.contact.pointCm,
+											  h.serial,
+											  0.f,
+											  h.site.part,
+											  false,
+											  h.contact.fraction };
+				interception.reply.impact.drive = combat::GuardDrive::from( h, h.share );
 			}
 		}
 		flights.number( serial, prefix );

@@ -58,6 +58,9 @@ struct Response {
 	float body = 0, local = 0, stain = 0, cut = 0, strain = 0, fracture = 0;
 	float sizeCm = 0, spanCm = 0;
 	combat::Outcome outcome{};
+	// A grip or stance can give even while the component stays intact.
+	float guardDemand = 0;
+	bool gaveWay = false;
 	bool effective() const { return local > 0.f || outcome.applied != combat::Effect::None; }
 };
 inline float unit( float x ) {
@@ -264,11 +267,11 @@ inline combat::Outcome settle( combat::Vitality& vitals, const Hit& hit, const P
 														.blockScale = profile.blockScale,
 														.resistAt = profile.resistAt } );
 	const bool block = policy.blocked;
-	const auto guard = hit.shape.action == Action::Deflect ? Turned
-					   : part.armor == 0.f				   ? Open
-					   : site.disabled					   ? Broken
-					   : block							   ? Blocked
-														   : Covered;
+	const auto guard = hit.shape.action == Action::Deflect				? Turned
+					   : part.armor == 0.f								? Open
+					   : site.disabled || ( block && response.gaveWay ) ? Broken
+					   : block											? Blocked
+																		: Covered;
 	// An isolated elastic cloth response carries its local impulse
 	// without declaring a body contact or a status transfer.
 	if ( part.surface == Medium::Textile && response.change == Change::Flex )

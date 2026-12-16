@@ -20,7 +20,7 @@ struct GuardSeat {
 		const auto& a = material;
 		const auto& b = other.material;
 		return x.serial == y.serial && x.site == y.site && x.fraction == y.fraction && x.load == y.load &&
-			   x.broken == y.broken && simd_all( x.impulseNs == y.impulseNs ) &&
+			   x.broken == y.broken && x.drive.same( y.drive ) && simd_all( x.impulseNs == y.impulseNs ) &&
 			   simd_all( x.pointCm == y.pointCm ) && a.site == b.site && a.targetCorner == b.targetCorner &&
 			   simd_all( a.inward == b.inward ) && simd_all( a.bindCm == b.bindCm ) &&
 			   simd_all( a.relative.from == b.relative.from ) && simd_all( a.relative.to == b.relative.to ) &&

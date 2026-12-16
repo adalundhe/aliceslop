@@ -71,6 +71,8 @@ struct Shape {
 struct Contact {
 	V3 pointCm{}, normal{}, velocityMps{}, accelerationMps2{};
 	float fraction = 0;
+	// A centered difference requires two consecutive completed spans.
+	bool measuredAcceleration = false;
 	bool valid() const {
 		return fraction >= 0.f && fraction <= 1.f && simd_length_squared( pointCm ) <= 1.e14f &&
 			   std::abs( simd_length_squared( normal ) - 1.f ) <= .001f &&
@@ -93,7 +95,7 @@ inline Contact movingPair( V3 pointCm, V3 inward, V3 lastOffset, V3 offset, floa
 	const auto velocity = ( offset - lastOffset ) * scale;
 	const auto a =
 		earlier ? ( ( offset - lastOffset ) - ( lastOffset - *earlier ) ) * ( scale / seconds ) : V3{};
-	return { pointCm, unitOr( inward, unitOr( velocity, V3{} ) ), velocity, a, entry };
+	return { pointCm, unitOr( inward, unitOr( velocity, V3{} ) ), velocity, a, entry, earlier != nullptr };
 }
 
 // Sample the deformed chart only on a confirmed event. Translation
@@ -185,7 +187,10 @@ struct Hit {
 			return false;
 		return share.valid() &&
 			   ( !share.active() ||
-				 ( shape.delivery == Delivery::Contact && shape.action != Action::Deflect &&
+				 ( shape.delivery == Delivery::Contact &&
+				   ( shape.action != Action::Deflect ||
+					 ( source == nell && !guarded && !stroke && shape.effect == combat::Effect::None &&
+					   ( shape.object == Object::Guard || shape.object == Object::Sword ) ) ) &&
 				   ( !stroke || ( source == nell && !guarded && shape.object == Object::Sword &&
 								  shape.effect == combat::Effect::None &&
 								  ( shape.action == Action::Slice || shape.action == Action::Pierce ||
@@ -202,6 +207,8 @@ struct Hit {
 		uint64_t hash = serial ^ ( uint64_t( source ) << 32 ) ^ recipient;
 		auto mix = [&]( uint32_t x ) { hash = ( hash ^ x ) * 1099511628211ull; };
 		mix( uint32_t( site.part ) | ( uint32_t( shape.action ) << 8 ) | ( uint32_t( shape.object ) << 16 ) );
+		if ( contact.measuredAcceleration )
+			mix( 0x53414d50u );
 		if ( carrier.id ) {
 			mix( uint32_t( carrier.id ) );
 			mix( uint32_t( carrier.id >> 32 ) );

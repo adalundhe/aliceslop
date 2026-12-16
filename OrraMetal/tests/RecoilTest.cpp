@@ -37,6 +37,41 @@ void apply( impact::Events& events, const impact::Hit& hit ) {
 	check( events.apply( injuries, hit, { impact::Medium::Skin, 9.f } ), "No committed game contact" );
 }
 
+// The mobile character is free to leave a floor in either lateral direction.
+// A movement bound at an encounter anchor must never eat a body impulse.
+void mobileTransfer() {
+	impact::Events events;
+	for ( float dz : { -30.f, 0.f, 30.f } )
+		for ( float sign : { -1.f, 1.f } ) {
+			const GuardImpact guard{ { sign * 120.f, -90.f, dz }, { 0, 0, 122 }, 4, 0, anatomy::CuffR };
+			for ( Footing footing : { Footing::Grounded, Footing::Airborne } ) {
+				Recoil push;
+				const auto paid = push.transport( events, impact::nell, 60.f, footing, guard );
+				const float down = footing == Footing::Airborne ? 0.f : std::min( dz, 0.f );
+				check( simd_all( paid.impulseNs == guard.impulseNs ) &&
+						   simd_all( paid.constrainedNs == V3{ 0, 0, down } ) &&
+						   !simd_length_squared( paid.limitedNs ) &&
+						   simd_distance( .6f * paid.deltaCmps + paid.constrainedNs, guard.impulseNs ) < .0001f,
+					   "Mobile response silently discarded momentum" );
+				check( !simd_length_squared(
+						   push.transport( events, impact::nell, 60.f, footing, guard ).deltaCmps ),
+					   "Repeated free response" );
+			}
+		}
+	Recoil push;
+	invalid( [&] { push.transport( events, impact::nell, 0, Footing::Grounded, {} ); } );
+	invalid( [&] { push.transport( events, impact::nell, NAN, Footing::Airborne, {} ); } );
+	for ( const uint64_t serial : { 6u, 8u } ) {
+		impact::Events batch;
+		apply( batch, sample( serial, impact::nell, V3{ 1, 0, 0 } ) );
+		auto opposite = -batch.begin()->response.transfer.impulseNs;
+		const GuardImpact guard{ opposite, { 0, 0, 126 }, 7, 0, anatomy::Carried };
+		Recoil sum;
+		const auto net = sum.transport( batch, impact::nell, 53.f, Footing::Grounded, guard );
+		check( !simd_length_squared( net.deltaCmps ) && sum.digest() == std::max( serial, guard.serial ),
+			   "Opposed contacts spent twice or out of order" );
+	}
+}
 void parry() {
 	const GuardSupport strong{ 59, 1, 1, 1, 1, 1, true };
 	const GuardImpact catchLoad{ { -12, 12, -36 }, { 2, -39, 114 }, 7, 0, anatomy::CuffL };
@@ -206,6 +241,7 @@ void displacement() {
 }
 } // namespace
 int main() {
+	mobileTransfer();
 	parry();
 	recipients();
 	displacement();

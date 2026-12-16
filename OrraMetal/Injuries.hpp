@@ -1,6 +1,7 @@
 #pragma once
 #include "Damage.hpp"
 #include "Combat/GuardImpact.hpp"
+#include "Combat/GuardBearing.hpp"
 #include "Entity.hpp"
 #include <iterator>
 
@@ -313,6 +314,18 @@ public:
 
 private:
 	friend class Events;
+	void wearLoad( const combat::GuardDrive& d, V3 impulseNs ) {
+		const auto load = combat::bearing( d, impulseNs );
+		if ( !load.effective() )
+			return;
+		const unsigned k = anatomy::bone( d.site.part );
+		auto& joint = episode.state.parts[k];
+		if ( joint.detached )
+			return;
+		joint.load( load, false );
+		used |= 1u << k;
+		changing |= 1u << k;
+	}
 	Redemption redeem( const Reply& reply ) {
 		if ( !accepts( reply ) )
 			return {};
@@ -322,6 +335,10 @@ private:
 			lastStroke = reply.action;
 		settleTime();
 		const auto gain = episode.state.vitals.redeem( reply.taken, reply.turned, reply.resonance );
+		const auto& support = reply.impact;
+		if ( reply.returnedBy( support.drive.source ) && support.serial == reply.sequence &&
+			 support.site == support.drive.site.part )
+			wearLoad( support.drive, support.impulseNs );
 		schedule();
 		return { reply.sequence, gain.restored, gain.cleansed };
 	}
@@ -344,6 +361,11 @@ private:
 		}
 		used |= 1u << k;
 		organ.load( r, tissue.detachable );
+		if ( hit.recipient == nell && hit.guarded && anatomy::carried( k ) && r.transfer.moving() ) {
+			const auto& t = r.transfer;
+			wearLoad( combat::GuardDrive::from( hit, { t.normalNs, t.slideNs, t.energyJ, t.areaCm2 } ),
+					  t.impulseNs );
+		}
 		changing |= 1u << k;
 		r.outcome = settle( episode.state.vitals, hit, tissue, organ, r, profile().data );
 		schedule();

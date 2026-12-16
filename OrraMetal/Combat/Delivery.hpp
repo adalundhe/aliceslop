@@ -60,7 +60,7 @@ struct Intercept {
 		if ( !emitter )
 			return 0;
 		const uint64_t address = ( uint64_t( station ) << 32 ) | probe;
-		uint64_t stamp = reply.serial();
+		uint64_t stamp = reply.serial() ^ std::rotl( reply.impact.drive.digest(), 17 );
 		if ( reply.impact.serial )
 			for ( auto v : { reply.impact.impulseNs, reply.impact.pointCm } )
 				for ( float f : { v.x, v.y, v.z } )
@@ -193,6 +193,8 @@ private:
 					turned.reply.impact = {
 						transfer.impulseNs, h.contact.pointCm, h.serial, 0.f, h.site.part, false,
 						h.contact.fraction };
+					turned.reply.impact.drive = combat::GuardDrive::from(
+						h, { transfer.normalNs, transfer.slideNs, transfer.energyJ, transfer.areaCm2 } );
 					auto& contact = turned.deflection;
 					contact.hit = h;
 					contact.response.transfer = transfer;

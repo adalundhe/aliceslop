@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "ReturnLoad",
+  "about": "Game response of the wearing joint to work accepted at a protective fitting. Spread is the scale of the incoming patch in square centimetres. Work is the half-response budget in joules. Slip is weighted separately. Dimensionless shock, strain and stain are local condition changes. No inferred skin mark or additional work.",
+  "fields": {
+    "spreadCm2": "float",
+    "workJ": "float",
+    "slipWeight": "float",
+    "shock": "float",
+    "strain": "float",
+    "stain": "float"
+  },
+  "resources": [
+    {
+      "id": "Forearm",
+      "uuid": "82550d49-aaa1-44c6-82f2-bc2aaaece394",
+      "values": {
+        "spreadCm2": 25,
+        "workJ": 112,
+        "slipWeight": 0.56,
+        "shock": 0.42,
+        "strain": 0.15,
+        "stain": 0.24
+      }
+    },
+    {
+      "id": "Palm",
+      "uuid": "ca47c759-cec0-4f2f-9724-6b95b378064d",
+      "values": {
+        "spreadCm2": 13,
+        "workJ": 86,
+        "slipWeight": 0.92,
+        "shock": 0.45,
+        "strain": 0.19,
+        "stain": 0.2
+      }
+    }
+  ]
+}

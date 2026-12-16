@@ -1,5 +1,5 @@
 #pragma once
-#include "Scene.hpp"
+#include "Combat/GuardDrive.hpp"
 #include <cstdint>
 namespace orra::combat {
 // The paid contact on the defended side of a turn. A zero serial means
@@ -12,5 +12,6 @@ struct GuardImpact {
 	bool broken = false;
 	// Crossing within the completed local step, including both endpoints.
 	float fraction = 0;
+	GuardDrive drive{};
 };
 } // namespace orra::combat

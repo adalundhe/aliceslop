@@ -228,8 +228,11 @@ void guarded() {
 		   "Protection rewrote physics" );
 	check( guard.snapshot().vitals.reclaim == c.outcome.lost &&
 			   guard.part( anatomy::CuffR ) == impact::Condition{} &&
-			   guard.part( anatomy::ForearmL ) == impact::Condition{},
-		   "Block charged another site" );
+			   guard.part( anatomy::ForearmR ) == impact::Condition{} &&
+			   guard.part( anatomy::ForearmL ).opening == 0.f &&
+			   guard.part( anatomy::ForearmL ).integrityLoss == 0.f &&
+			   guard.part( anatomy::ForearmL ).stain > 0.f && guard.part( anatomy::ForearmL ).strain > 0.f,
+		   "Expected one local bearing load behind the held fitting" );
 	const auto before = guard.digest();
 	check( !guard.receive( h, profile ).effective() && before == guard.digest(), "Duplicate protection loss" );
 	impact::Record damaged;
