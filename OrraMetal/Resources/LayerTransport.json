@@ -1,0 +1,1242 @@
+{
+  "version": 1,
+  "name": "LayerTransport",
+  "about": "Principal dry transport at reference conditions. The face basis is along, across and through. See Environment/Materials.md for units, missing fields and sources.",
+  "fields": {
+    "fabric": "uuid",
+    "sensibleJkgK": "float",
+    "thermalWmK": "float3",
+    "permeabilityGain": "float3",
+    "roughnessAlong": "float",
+    "roughnessAcross": "float",
+    "vapourRatio": "float3",
+    "vapourKnown": "bool",
+    "sorptionKnown": "bool",
+    "sorptionLow": "float3",
+    "sorptionHigh": "float3",
+    "evidence": "uint"
+  },
+  "resources": [
+    {
+      "id": "BlueWhin",
+      "uuid": "0a5fa569-1869-54ae-9875-1fcc3594d048",
+      "values": {
+        "fabric": "a5f97be1-38f4-5443-8ce2-274766cb2d3f",
+        "sensibleJkgK": 850,
+        "thermalWmK": [
+          2.21,
+          2.21,
+          2.21
+        ],
+        "permeabilityGain": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "roughnessAlong": 0.92,
+        "roughnessAcross": 1.12,
+        "vapourRatio": [
+          0.00044444444444444447,
+          0.00044444444444444447,
+          0.00044444444444444447
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          4e-05,
+          8.999999999999999e-05,
+          0.00017999999999999998
+        ],
+        "sorptionHigh": [
+          0.00031,
+          0.00053,
+          0.00086
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "Cornish",
+      "uuid": "d133029f-3ea5-5d9d-a431-a59014de3788",
+      "values": {
+        "fabric": "c3c3f810-b43f-5bcb-b568-f010d7de9225",
+        "sensibleJkgK": 797,
+        "thermalWmK": [
+          2.93,
+          2.93,
+          2.93
+        ],
+        "permeabilityGain": [
+          1.31,
+          0.9,
+          1.0
+        ],
+        "roughnessAlong": 0.81,
+        "roughnessAcross": 1.13,
+        "vapourRatio": [
+          0.0005154639175257732,
+          0.0005154639175257732,
+          0.0005154639175257732
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          7.000000000000001e-05,
+          0.00012,
+          0.0002
+        ],
+        "sorptionHigh": [
+          0.0004,
+          0.00067,
+          0.00094
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "GreySett",
+      "uuid": "1d594b0c-9505-5ab9-97ac-006aa96155f4",
+      "values": {
+        "fabric": "a8469929-a4fd-5c0e-9001-2a5f164a3a16",
+        "sensibleJkgK": 825,
+        "thermalWmK": [
+          2.61,
+          2.61,
+          2.61
+        ],
+        "permeabilityGain": [
+          1.23,
+          1.04,
+          1.0
+        ],
+        "roughnessAlong": 1.0,
+        "roughnessAcross": 1.0,
+        "vapourRatio": [
+          0.001075268817204301,
+          0.001075268817204301,
+          0.001075268817204301
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.00014000000000000001,
+          0.00027,
+          0.00043
+        ],
+        "sorptionHigh": [
+          0.0007599999999999999,
+          0.0011,
+          0.0018
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "Pennant",
+      "uuid": "390ac8d0-f99a-57a6-a9f8-b24197257598",
+      "values": {
+        "fabric": "21473234-c8d4-5d53-880c-f17a7b0be6eb",
+        "sensibleJkgK": 842,
+        "thermalWmK": [
+          2.48,
+          2.3,
+          1.99
+        ],
+        "permeabilityGain": [
+          3.3,
+          2.4,
+          1.0
+        ],
+        "roughnessAlong": 0.83,
+        "roughnessAcross": 1.24,
+        "vapourRatio": [
+          0.018518518518518517,
+          0.015384615384615385,
+          0.011627906976744186
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.00021999999999999998,
+          0.00067,
+          0.0012
+        ],
+        "sorptionHigh": [
+          0.0024,
+          0.0042,
+          0.0068000000000000005
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "YorkFlag",
+      "uuid": "54c1d7df-7523-5a63-a94e-0a8c9d3f0112",
+      "values": {
+        "fabric": "40333ae9-91fc-5072-ae73-bc7704f45e0f",
+        "sensibleJkgK": 837,
+        "thermalWmK": [
+          2.16,
+          2.08,
+          1.82
+        ],
+        "permeabilityGain": [
+          2.9,
+          2.16,
+          1.0
+        ],
+        "roughnessAlong": 0.74,
+        "roughnessAcross": 1.3,
+        "vapourRatio": [
+          0.027777777777777776,
+          0.023255813953488372,
+          0.017241379310344827
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.00042,
+          0.00105,
+          0.00168
+        ],
+        "sorptionHigh": [
+          0.00331,
+          0.0062,
+          0.011399999999999999
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "SplitFlag",
+      "uuid": "034fec52-df54-5b6d-b5cd-37a4bd43e9bf",
+      "values": {
+        "fabric": "b035ae98-351f-5897-b3f0-968244dd2ce1",
+        "sensibleJkgK": 851,
+        "thermalWmK": [
+          1.95,
+          1.88,
+          1.5
+        ],
+        "permeabilityGain": [
+          4.8,
+          3.3,
+          1.0
+        ],
+        "roughnessAlong": 0.71,
+        "roughnessAcross": 1.28,
+        "vapourRatio": [
+          0.034482758620689655,
+          0.02631578947368421,
+          0.022222222222222223
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.00082,
+          0.0016,
+          0.0034000000000000002
+        ],
+        "sorptionHigh": [
+          0.0060999999999999995,
+          0.011399999999999999,
+          0.0187
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "RedKiln",
+      "uuid": "6ecd690a-08b7-5482-8f56-dc260598fbea",
+      "values": {
+        "fabric": "70b4cd81-e256-55ff-9dc5-71c1a6fe8e61",
+        "sensibleJkgK": 868,
+        "thermalWmK": [
+          0.91,
+          0.91,
+          0.91
+        ],
+        "permeabilityGain": [
+          1.25,
+          1.25,
+          1.0
+        ],
+        "roughnessAlong": 0.91,
+        "roughnessAcross": 1.12,
+        "vapourRatio": [
+          0.07575757575757576,
+          0.07575757575757576,
+          0.07575757575757576
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.0012,
+          0.0025,
+          0.0038
+        ],
+        "sorptionHigh": [
+          0.0062,
+          0.0127,
+          0.0208
+        ],
+        "evidence": 1
+      },
+      "note": "Analogue reference only. DTU Delphin table 1 dry heat, conductivity, vapour resistance."
+    },
+    {
+      "id": "StockBrick",
+      "uuid": "99ea40be-9895-5c1c-8306-5ca3a2b22873",
+      "values": {
+        "fabric": "cd1b95df-1186-5471-af0b-ae97e80dfae4",
+        "sensibleJkgK": 886,
+        "thermalWmK": [
+          0.69,
+          0.69,
+          0.69
+        ],
+        "permeabilityGain": [
+          1.6,
+          1.15,
+          1.0
+        ],
+        "roughnessAlong": 0.86,
+        "roughnessAcross": 1.19,
+        "vapourRatio": [
+          0.1020408163265306,
+          0.1020408163265306,
+          0.1020408163265306
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.0021,
+          0.0037,
+          0.0055000000000000005
+        ],
+        "sorptionHigh": [
+          0.0092,
+          0.0148,
+          0.026600000000000002
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "PitchPine",
+      "uuid": "0adb81e2-8dcb-5e9b-bf7a-1cb05e932004",
+      "values": {
+        "fabric": "c0d7db0b-0297-5e41-9e67-ca16881af9f0",
+        "sensibleJkgK": 1570,
+        "thermalWmK": [
+          0.302,
+          0.154,
+          0.13
+        ],
+        "permeabilityGain": [
+          32.0,
+          1.42,
+          1.0
+        ],
+        "roughnessAlong": 0.63,
+        "roughnessAcross": 1.45,
+        "vapourRatio": [
+          0.125,
+          0.03225806451612903,
+          0.025
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.062,
+          0.092,
+          0.12
+        ],
+        "sorptionHigh": [
+          0.16,
+          0.205,
+          0.239
+        ],
+        "evidence": 2
+      },
+      "note": "Analogue reference only. FPL Table 4-2 generic wood, 21.1 C, sorption only."
+    },
+    {
+      "id": "Oak",
+      "uuid": "d5f6b37e-5673-525c-bfa7-6d7a6fe4a092",
+      "values": {
+        "fabric": "0d09f121-0ee2-5aca-ae5f-6c734f8787ea",
+        "sensibleJkgK": 1640,
+        "thermalWmK": [
+          0.383,
+          0.196,
+          0.168
+        ],
+        "permeabilityGain": [
+          21.0,
+          1.88,
+          1.0
+        ],
+        "roughnessAlong": 0.53,
+        "roughnessAcross": 1.53,
+        "vapourRatio": [
+          0.08333333333333333,
+          0.020833333333333332,
+          0.01639344262295082
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.062,
+          0.092,
+          0.12
+        ],
+        "sorptionHigh": [
+          0.16,
+          0.205,
+          0.239
+        ],
+        "evidence": 2
+      },
+      "note": "Analogue reference only. FPL Table 4-2 generic wood, 21.1 C, sorption only."
+    },
+    {
+      "id": "RiverSlate",
+      "uuid": "950b7acf-9e1d-5e25-a7bb-24a6bed8856a",
+      "values": {
+        "fabric": "6cbcb1ef-1299-560d-b403-09cf5821c585",
+        "sensibleJkgK": 790,
+        "thermalWmK": [
+          3.11,
+          2.94,
+          1.95
+        ],
+        "permeabilityGain": [
+          8.2,
+          5.7,
+          1.0
+        ],
+        "roughnessAlong": 0.75,
+        "roughnessAcross": 1.31,
+        "vapourRatio": [
+          0.0018181818181818182,
+          0.0014084507042253522,
+          0.0004
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          6e-05,
+          8.999999999999999e-05,
+          0.00024
+        ],
+        "sorptionHigh": [
+          0.00037999999999999997,
+          0.00054,
+          0.00083
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "KentRag",
+      "uuid": "6d884947-b150-5453-9753-69876243b7d3",
+      "values": {
+        "fabric": "5202b22a-71a2-56a3-9e72-38ff151ecdfa",
+        "sensibleJkgK": 889,
+        "thermalWmK": [
+          1.97,
+          1.86,
+          1.65
+        ],
+        "permeabilityGain": [
+          1.61,
+          1.27,
+          1.0
+        ],
+        "roughnessAlong": 0.92,
+        "roughnessAcross": 1.14,
+        "vapourRatio": [
+          0.02127659574468085,
+          0.02127659574468085,
+          0.02127659574468085
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.00047,
+          0.0011,
+          0.0021
+        ],
+        "sorptionHigh": [
+          0.00385,
+          0.008100000000000001,
+          0.0172
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "CoalDust",
+      "uuid": "b94638be-ef4b-5a92-a081-21b5b126a132",
+      "values": {
+        "fabric": "9b65cbc3-037c-567e-9470-76aabd1bceec",
+        "sensibleJkgK": 1110,
+        "thermalWmK": [
+          0.133,
+          0.133,
+          0.133
+        ],
+        "permeabilityGain": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "roughnessAlong": 1.0,
+        "roughnessAcross": 1.0,
+        "vapourRatio": [
+          0.29411764705882354,
+          0.29411764705882354,
+          0.29411764705882354
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.01,
+          0.0174,
+          0.0256
+        ],
+        "sorptionHigh": [
+          0.0371,
+          0.056799999999999996,
+          0.08039999999999999
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "LimeWash",
+      "uuid": "63f484d9-729e-520b-bd61-4fb0637c3a24",
+      "values": {
+        "fabric": "5e1eab22-acfa-53f0-88ff-41335560b7c1",
+        "sensibleJkgK": 850,
+        "thermalWmK": [
+          0.534,
+          0.534,
+          0.534
+        ],
+        "permeabilityGain": [
+          1.34,
+          1.0,
+          1.0
+        ],
+        "roughnessAlong": 0.86,
+        "roughnessAcross": 1.17,
+        "vapourRatio": [
+          0.08333333333333333,
+          0.08333333333333333,
+          0.08333333333333333
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.0029,
+          0.0059,
+          0.0091
+        ],
+        "sorptionHigh": [
+          0.0158,
+          0.0281,
+          0.0493
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "WheelClay",
+      "uuid": "d9dcee86-5906-5a88-ad3f-061b773409f5",
+      "values": {
+        "fabric": "968d1a89-ce6c-5971-a89c-77f60e85fe16",
+        "sensibleJkgK": 940,
+        "thermalWmK": [
+          0.54,
+          0.54,
+          0.54
+        ],
+        "permeabilityGain": [
+          1.39,
+          1.02,
+          1.0
+        ],
+        "roughnessAlong": 0.93,
+        "roughnessAcross": 1.14,
+        "vapourRatio": [
+          0.0625,
+          0.0625,
+          0.0625
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.013999999999999999,
+          0.026000000000000002,
+          0.033
+        ],
+        "sorptionHigh": [
+          0.051,
+          0.07400000000000001,
+          0.10800000000000001
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "Wort",
+      "uuid": "2d682334-fd89-5405-8953-5113ab9499ed",
+      "values": {
+        "fabric": "f3dec43e-ab18-547a-a51d-5aaae9159a1a",
+        "sensibleJkgK": 1630,
+        "thermalWmK": [
+          0.111,
+          0.111,
+          0.111
+        ],
+        "permeabilityGain": [
+          1.24,
+          1.1,
+          1.0
+        ],
+        "roughnessAlong": 0.9,
+        "roughnessAcross": 1.22,
+        "vapourRatio": [
+          0.2631578947368421,
+          0.2631578947368421,
+          0.2631578947368421
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.047,
+          0.081,
+          0.10619999999999999
+        ],
+        "sorptionHigh": [
+          0.1348,
+          0.1729,
+          0.235
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "LimePoint",
+      "uuid": "83d6c1c6-a7c4-51d8-8ab2-20846762cfa6",
+      "values": {
+        "fabric": "0cc50666-4afe-5c0c-bf9a-1cb3401aec9b",
+        "sensibleJkgK": 1000,
+        "thermalWmK": [
+          0.7,
+          0.7,
+          0.7
+        ],
+        "permeabilityGain": [
+          1.25,
+          1.04,
+          1.0
+        ],
+        "roughnessAlong": 0.77,
+        "roughnessAcross": 1.36,
+        "vapourRatio": [
+          0.03333333333333333,
+          0.03333333333333333,
+          0.03333333333333333
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.0019,
+          0.0044,
+          0.0076
+        ],
+        "sorptionHigh": [
+          0.0147,
+          0.0253,
+          0.0537
+        ],
+        "evidence": 1
+      },
+      "note": "Analogue reference only. DTU Delphin table 1 dry heat, conductivity, vapour resistance."
+    },
+    {
+      "id": "JointSand",
+      "uuid": "ab031762-a85d-5e33-ad68-db598490a905",
+      "values": {
+        "fabric": "0c90e1b9-7c42-5f1d-a28c-ec2209543f8c",
+        "sensibleJkgK": 814,
+        "thermalWmK": [
+          0.386,
+          0.386,
+          0.386
+        ],
+        "permeabilityGain": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "roughnessAlong": 1.0,
+        "roughnessAcross": 1.0,
+        "vapourRatio": [
+          0.3225806451612903,
+          0.3225806451612903,
+          0.3225806451612903
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.00037999999999999997,
+          0.0007599999999999999,
+          0.0010299999999999999
+        ],
+        "sorptionHigh": [
+          0.0019,
+          0.0032,
+          0.005600000000000001
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "Grit",
+      "uuid": "593a25ec-5486-59bb-884f-904e09295d95",
+      "values": {
+        "fabric": "7ea024aa-91cd-5b81-a4bd-d55699d9cf8e",
+        "sensibleJkgK": 837,
+        "thermalWmK": [
+          0.509,
+          0.509,
+          0.509
+        ],
+        "permeabilityGain": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "roughnessAlong": 1.0,
+        "roughnessAcross": 1.0,
+        "vapourRatio": [
+          0.47619047619047616,
+          0.47619047619047616,
+          0.47619047619047616
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.00018999999999999998,
+          0.00031,
+          0.00055
+        ],
+        "sorptionHigh": [
+          0.0011799999999999998,
+          0.00182,
+          0.003
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "DockSilt",
+      "uuid": "aa2697bf-1682-5726-98ec-097bcefd9ec5",
+      "values": {
+        "fabric": "519317dd-34aa-5d42-8bfe-2ce959ba22ca",
+        "sensibleJkgK": 1080,
+        "thermalWmK": [
+          0.266,
+          0.266,
+          0.266
+        ],
+        "permeabilityGain": [
+          1.21,
+          1.21,
+          1.0
+        ],
+        "roughnessAlong": 1.0,
+        "roughnessAcross": 1.0,
+        "vapourRatio": [
+          0.16129032258064516,
+          0.16129032258064516,
+          0.16129032258064516
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.018000000000000002,
+          0.0342,
+          0.047
+        ],
+        "sorptionHigh": [
+          0.062,
+          0.09699999999999999,
+          0.149
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "Mastic",
+      "uuid": "600d0198-e525-549b-b8e8-ca3f35200fb6",
+      "values": {
+        "fabric": "128379b0-4b95-5510-8d0f-048d1018e042",
+        "sensibleJkgK": 948,
+        "thermalWmK": [
+          0.72,
+          0.72,
+          0.72
+        ],
+        "permeabilityGain": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "roughnessAlong": 0.96,
+        "roughnessAcross": 1.08,
+        "vapourRatio": [
+          2.777777777777778e-05,
+          2.777777777777778e-05,
+          2.777777777777778e-05
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          5e-05,
+          0.00015,
+          0.00021
+        ],
+        "sorptionHigh": [
+          0.00028000000000000003,
+          0.00074,
+          0.0014000000000000002
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "WoodPavior",
+      "uuid": "6b9ed5ff-a0ca-5482-9943-9a174cef1013",
+      "values": {
+        "fabric": "c4898395-e20f-5ec5-aecd-b1a6cd996048",
+        "sensibleJkgK": 1680,
+        "thermalWmK": [
+          0.138,
+          0.157,
+          0.32
+        ],
+        "permeabilityGain": [
+          0.052,
+          0.079,
+          1.0
+        ],
+        "roughnessAlong": 1.09,
+        "roughnessAcross": 0.9,
+        "vapourRatio": [
+          0.023255813953488372,
+          0.03225806451612903,
+          0.14285714285714285
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.062,
+          0.092,
+          0.12
+        ],
+        "sorptionHigh": [
+          0.16,
+          0.205,
+          0.239
+        ],
+        "evidence": 2
+      },
+      "note": "Analogue reference only. FPL Table 4-2 generic wood, 21.1 C, sorption only."
+    },
+    {
+      "id": "TarBlock",
+      "uuid": "1e461077-4fca-5659-98ba-503c5b7c7551",
+      "values": {
+        "fabric": "12464575-7d80-5bd5-a6ed-f31bf753a8ed",
+        "sensibleJkgK": 1610,
+        "thermalWmK": [
+          0.16,
+          0.182,
+          0.357
+        ],
+        "permeabilityGain": [
+          0.07,
+          0.098,
+          1.0
+        ],
+        "roughnessAlong": 0.99,
+        "roughnessAcross": 1.1,
+        "vapourRatio": [
+          0.003703703703703704,
+          0.004424778761061947,
+          0.015625
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.027999999999999997,
+          0.0414,
+          0.052000000000000005
+        ],
+        "sorptionHigh": [
+          0.091,
+          0.128,
+          0.17300000000000001
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "Macadam",
+      "uuid": "285a6b2f-ae1a-5eb2-a68e-7d7c8f41abf8",
+      "values": {
+        "fabric": "3235e860-4031-53f8-9305-48a3c1c75178",
+        "sensibleJkgK": 854,
+        "thermalWmK": [
+          0.933,
+          0.933,
+          0.933
+        ],
+        "permeabilityGain": [
+          1.4,
+          1.27,
+          1.0
+        ],
+        "roughnessAlong": 0.87,
+        "roughnessAcross": 1.27,
+        "vapourRatio": [
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.00065,
+          0.0014000000000000002,
+          0.0026
+        ],
+        "sorptionHigh": [
+          0.0038,
+          0.0060999999999999995,
+          0.0123
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "CastIron",
+      "uuid": "d8cd1f83-0280-53e9-b341-f08fb8206828",
+      "values": {
+        "fabric": "e0981474-4b2b-5afa-af5a-eaf0c3c62934",
+        "sensibleJkgK": 465,
+        "thermalWmK": [
+          51.0,
+          51.0,
+          51.0
+        ],
+        "permeabilityGain": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "roughnessAlong": 0.82,
+        "roughnessAcross": 1.22,
+        "vapourRatio": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sorptionHigh": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "RustScale",
+      "uuid": "b77a2f5d-e179-5c89-b945-772d5c602792",
+      "values": {
+        "fabric": "569170d9-169d-5d26-8a8e-9097eedef690",
+        "sensibleJkgK": 756,
+        "thermalWmK": [
+          0.926,
+          0.926,
+          0.926
+        ],
+        "permeabilityGain": [
+          2.4,
+          1.78,
+          1.0
+        ],
+        "roughnessAlong": 1.0,
+        "roughnessAcross": 1.0,
+        "vapourRatio": [
+          0.045454545454545456,
+          0.045454545454545456,
+          0.045454545454545456
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.0031,
+          0.0053,
+          0.0083
+        ],
+        "sorptionHigh": [
+          0.0146,
+          0.0252,
+          0.0382
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "Flint",
+      "uuid": "b531fbd0-3995-524c-a902-16868f7fc0d8",
+      "values": {
+        "fabric": "445c2643-479f-5505-bf2f-88fe4268d7bc",
+        "sensibleJkgK": 779,
+        "thermalWmK": [
+          2.905,
+          2.905,
+          2.905
+        ],
+        "permeabilityGain": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "roughnessAlong": 1.0,
+        "roughnessAcross": 1.0,
+        "vapourRatio": [
+          0.00072992700729927,
+          0.00072992700729927,
+          0.00072992700729927
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          3e-05,
+          6e-05,
+          0.00012
+        ],
+        "sorptionHigh": [
+          0.00025,
+          0.00046,
+          0.00078
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "Engineering",
+      "uuid": "dfd98d78-d37c-5db2-bbf0-23de28f15fe4",
+      "values": {
+        "fabric": "4a2cae89-a716-5219-84c7-9eec5433ada8",
+        "sensibleJkgK": 862,
+        "thermalWmK": [
+          1.461,
+          1.461,
+          1.461
+        ],
+        "permeabilityGain": [
+          1.42,
+          1.26,
+          1.0
+        ],
+        "roughnessAlong": 0.91,
+        "roughnessAcross": 1.13,
+        "vapourRatio": [
+          0.019230769230769232,
+          0.019230769230769232,
+          0.019230769230769232
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.00064,
+          0.00105,
+          0.00161
+        ],
+        "sorptionHigh": [
+          0.0028199999999999996,
+          0.004,
+          0.0060999999999999995
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "BrickDust",
+      "uuid": "d42e742c-474d-503f-a55a-57fb2893018b",
+      "values": {
+        "fabric": "f891cb3e-cd36-5437-95f7-aabdaa6c1324",
+        "sensibleJkgK": 861,
+        "thermalWmK": [
+          0.226,
+          0.226,
+          0.226
+        ],
+        "permeabilityGain": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "roughnessAlong": 1.0,
+        "roughnessAcross": 1.0,
+        "vapourRatio": [
+          0.22727272727272727,
+          0.22727272727272727,
+          0.22727272727272727
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.0049,
+          0.008100000000000001,
+          0.011699999999999999
+        ],
+        "sorptionHigh": [
+          0.019299999999999998,
+          0.0331,
+          0.0513
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "Ash",
+      "uuid": "51bdc31e-61e9-5738-b456-de977aa55514",
+      "values": {
+        "fabric": "80d5e193-2480-5192-aff8-521edea3943f",
+        "sensibleJkgK": 816,
+        "thermalWmK": [
+          0.123,
+          0.123,
+          0.123
+        ],
+        "permeabilityGain": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "roughnessAlong": 1.0,
+        "roughnessAcross": 1.0,
+        "vapourRatio": [
+          0.2777777777777778,
+          0.2777777777777778,
+          0.2777777777777778
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.011000000000000001,
+          0.019,
+          0.0321
+        ],
+        "sorptionHigh": [
+          0.0574,
+          0.08929999999999999,
+          0.13970000000000002
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "WheelGrease",
+      "uuid": "f7857e4e-e282-5fe2-9c46-043e21081beb",
+      "values": {
+        "fabric": "4ad3f9d3-deaa-5013-ad0f-f58683ad6e72",
+        "sensibleJkgK": 1910,
+        "thermalWmK": [
+          0.184,
+          0.184,
+          0.184
+        ],
+        "permeabilityGain": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "roughnessAlong": 0.85,
+        "roughnessAcross": 1.14,
+        "vapourRatio": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vapourKnown": false,
+        "sorptionKnown": false,
+        "sorptionLow": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sorptionHigh": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evidence": 0
+      }
+    },
+    {
+      "id": "StableSweep",
+      "uuid": "41d0f404-a953-568c-8ee9-c0c25597da42",
+      "values": {
+        "fabric": "df48e24e-44ee-5db5-a749-8fc143d13e85",
+        "sensibleJkgK": 1590,
+        "thermalWmK": [
+          0.095,
+          0.076,
+          0.073
+        ],
+        "permeabilityGain": [
+          2.31,
+          1.25,
+          1.0
+        ],
+        "roughnessAlong": 0.79,
+        "roughnessAcross": 1.23,
+        "vapourRatio": [
+          0.4166666666666667,
+          0.3125,
+          0.29411764705882354
+        ],
+        "vapourKnown": true,
+        "sorptionKnown": true,
+        "sorptionLow": [
+          0.051,
+          0.0821,
+          0.1151
+        ],
+        "sorptionHigh": [
+          0.1597,
+          0.19899999999999998,
+          0.2844
+        ],
+        "evidence": 0
+      }
+    }
+  ]
+}

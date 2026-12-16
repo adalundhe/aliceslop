@@ -110,3 +110,62 @@ extra. This is an authoring measurement. Report the actual number of
 resident charts, their mip levels, upload costs, coverage across a street
 turn and any lost legibility at the same camera. Keep the building,
 tenant and exposure address fixed when testing resolution changes.
+
+## Directional heat and water transport
+
+A stock entry, its coating, a second material in contact and the state
+of the particular object answer different questions. A dry tile owns an
+intrinsic permeability. A liquid supplies viscosity, density and surface
+tension. The pressure gradient, wetting branch and amount already taken
+up belong to this contact. A sealed topcoat and a wet stone beneath it
+keep separate layer IDs, thicknesses and charges.
+
+[LayerTransport.json](../Resources/LayerTransport.json) extends the first
+32 construction materials without changing the hot layer or the original
+Fabric records. [MaterialTransport.hpp](MaterialTransport.hpp) resolves
+a placed layer by its material UUID. It checks the matching parent and
+passes through the owner, actual in-plane axis and material identity.
+The extension has its own calibration UUID. A missing record or mismatched
+owner does not borrow the nearest stock or an entry at the same ordinal.
+The query makes no allocation and does not change stored liquid or heat.
+
+| Quantity available on a layer | Definition and scope |
+| --- | --- |
+| `permeabilityM2` | Intrinsic principal values along the local axis, across it and through the layer, m². The authored gains multiply the intrinsic value recovered from the placed reference hydraulic conductivity. |
+| `roughnessM` | Two directional amplitudes in m. Project the variance and then take its square root. These effective heights exclude resolved channel geometry. |
+| `volumetricHeatJm3K` | Specific heat of the dry material multiplied by its placed dry bulk density. Multiply by physical thickness for J/(m² K). Liquid, gas and latent heat belong to their respective stores. |
+| `thermalWmK` | Three independent principal dry thermal conductivities, W/(m K). A contact resistance or an air gap between parts is a separate interface. |
+| `sorptionKgKg(rh)` | Equilibrium moisture in kilograms per kilogram of dry solid at 30, 50, 65, 80, 90 and 95 percent RH. Pass RH as a fraction. Within that interval intermediate values are piecewise linear. The curve never creates a second pore reservoir. |
+| `vapourKgMsPa(T,P)` | Directional water vapour permeability in kg/(m s Pa) at absolute temperature in K and total gas pressure in Pa. Apply a vapour **partial** pressure gradient to this result. Divide by physical thickness for a face permeance. |
+| `evidence` | Bit 1 designates a masonry analogue for dry specific heat, thermal conductivity and vapour resistance. Bit 2 designates the generic wood sorption analogue. All other new inputs, including principal gains and grain orientation assumptions, are provisional. A derived quantity also depends on its inputs. |
+
+Use `inPlane(axis,direction)` for the scalar projection on a face.
+Use `transform(axis,gradient)` for the vector response before applying
+the sign of the transport law. The second preserves transverse flux
+under an oblique gradient. Reversing a grain axis alone leaves these
+symmetric tensors unchanged. End-grain paving uses its own through value.
+A coating and a backing in series require their actual path lengths.
+Liquid viscosity is a property of the current fluid. Converting a dry
+material property to a speed requires the liquid and a driving gradient.
+
+Zero and absence have different meanings. Cast iron supplies explicit
+zero bulk sorption and zero permeation in this intact model. Its exposed
+surface can still carry liquid. A broken seam is separate geometry.
+Wheel grease has no registered vapour or sorption curve. No value is
+returned for an unmeasured curve, or for a porous stock outside the
+measured or proposed interval. Ice, direct immersion and hysteresis
+require the phase and history owners.
+
+### Sources and limits of the extension
+
+* [USGS Appendix G, equation G-1](https://pubs.usgs.gov/of/1993/0085/report.pdf#page=83) relates hydraulic conductivity and intrinsic permeability. The conversion uses fixed reference water at approximately 20 °C with 998.2 kg/m³, 0.001002 Pa s and 9.80665 m/s². These are reference choices for inversion. The active fluid retains its own measured or evaluated state.
+* [Fraunhofer IBP, WUFI help, water vapour diffusion resistance](https://www.wufi.de/download/WUFI41_help_e.pdf#page=50) supplies the dependency of still-air permeability on pressure and temperature. The stored ratio is the fraction of the still-air coefficient admitted by the matrix.
+* [DTU, DELPHIN simulation properties, Table 1](https://backend.orbit.dtu.dk/ws/portalfiles/portal/142728471/Manuscript_revised1.pdf#page=9) provides the dry heat, conductivity and vapour factors used for the RedKiln and LimePoint analogues. Their local density still comes from Fabric.
+* [USDA Forest Products Laboratory, Wood Handbook, Table 4–2](https://research.fs.usda.gov/download/treesearch/37428.pdf#page=4) supplies six humidity ordinates at 21.1 °C for untreated wood. The table is based mainly on spruce and an intermediate moisture path. It is a reference for oak, pine and end-grain blocks here. It cannot distinguish sorption and desorption in an individual piece. The tar-treated block has a separate provisional curve.
+
+[MaterialTransportTest](../tests/MaterialTransportTest.cpp) checks the
+registered axes, placed roughness changes, reversible turns, rejected
+inputs, signed locations, closed and unknown responses. Test pass counts
+describe the material queries only. The study of wet joints uses the
+actual receiver with the simulation's water budget. Visual results require
+the placed surface and corresponding native film.
