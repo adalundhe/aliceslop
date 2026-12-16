@@ -465,6 +465,94 @@ void breakup() {
 				 broken, spread, joins, worst );
 }
 
+// A cap sliding across a resting deposit must keep its two old
+// wet footprints at first touch, including the smaller outer lip.
+// Reverse the encounter and check both the geometric and volume
+// centres, the complete relaxation, and a third incoming contact.
+void connected() {
+	const auto& design = base.data;
+	const auto coat = Coating::from( design );
+	double moment = 0., wet = 0., water = 0., closing = 0.;
+	unsigned spans = 0, outside = 0, histories = 0;
+	for ( unsigned az = 0; az < 24; ++az ) {
+		const float angle = az * pi / 12.f;
+		const V2 axis = V2{ std::cos( angle ), std::sin( angle ) };
+		Bead big{}, small{};
+		big.signature = 239;
+		small.signature = 837;
+		big.mm3 = .31f;
+		small.mm3 = .011f + .001f * ( az % 6 );
+		big.age = .9f;
+		small.age = .6f;
+		big.impact.ratio = small.impact.ratio = 1.f;
+		small.satellite = true;
+		big.source = small.source = 1;
+		shape( big, design, coat );
+		shape( small, design, coat );
+		float lo = 0.f, hi = 2.f * ( big.radiusMm + small.radiusMm );
+		for ( int i = 0; i < 18; ++i ) {
+			float u = .5f * ( lo + hi );
+			small.position = axis * u;
+			if ( shareLine( big, small ) )
+				lo = u;
+			else
+				hi = u;
+		}
+		small.position = axis * ( lo - .002f );
+		assert( shareLine( big, small ) );
+		for ( bool reverse : { false, true } ) {
+			Bead bead = reverse ? small : big;
+			join( bead, reverse ? big : small, design, coat );
+			assert( bead.neck.seconds > 0.f );
+			float prior = 1.e3f, load = small.mm3 + 1.e-6f;
+			for ( int step = 0; step < 128; ++step ) {
+				bead.age = bead.neck.seconds * ( float( step ) / 128.f );
+				shape( bead, design, coat );
+				Bead a, b;
+				assert( lobes( bead, a, b ) );
+				const float span = simd_length( a.position - b.position );
+				assert( span <= prior && b.mm3 <= load );
+				prior = span;
+				load = b.mm3;
+				assert( shareLine( a, b ) );
+				if ( step == 0 ) {
+					assert( a.signature == big.signature && b.signature == small.signature );
+					closing = std::max( closing, double( simd_length( a.position - big.position ) ) );
+					closing = std::max( closing, double( simd_length( b.position - small.position ) ) );
+					closing = std::max( closing, std::abs( double( b.radiusMm ) - small.radiusMm ) );
+					Bead visitor = small;
+					visitor.position += axis * ( 1.47f * small.radiusMm );
+					auto aggregate = bead;
+					aggregate.neck = {};
+					if ( !shareLine( aggregate, visitor ) && shareLine( b, visitor ) ) {
+						assert( shareLine( bead, visitor ) && shareLine( visitor, bead ) );
+						++outside;
+					}
+				}
+				const V2 p = ( a.mm3 * a.position + b.mm3 * b.position ) / bead.mm3;
+				moment = std::max( moment, double( simd_length( p - bead.position ) ) );
+				water = std::max( water, std::abs( double( a.mm3 ) + b.mm3 - bead.mm3 ) );
+				wet =
+					std::max( wet, std::abs( double( std::hypot( a.radiusMm, b.radiusMm ) ) - bead.radiusMm ) );
+				assert( a.cosine > 0.f && b.cosine > 0.f && a.cosine < 1.f && b.cosine < 1.f );
+				assert( rangeMm( bead ) + .00001f >=
+						singleRange( a ) + simd_length( a.position - bead.position ) );
+				assert( rangeMm( bead ) + .00001f >=
+						singleRange( b ) + simd_length( b.position - bead.position ) );
+				++spans;
+			}
+			bead.age = bead.neck.seconds;
+			Bead l, r;
+			assert( !lobes( bead, l, r ) );
+			++histories;
+		}
+	}
+	std::printf( "Connected %u histories, %u intervals. First touch %.8g mm centre drift %.8g mm "
+				 "volume %.8g mm3 equivalent radius %.8g mm. %u contacts outside aggregate.\n",
+				 histories, spans, closing, moment, water, wet, outside );
+	assert( closing < 2.e-5 && moment < 2.e-6 && wet < 2.e-6 && water < 2.e-7 && outside > 0 );
+}
+
 // Integrate the shutter across two independent histories. Deleting
 // the outgoing paths must reproduce the missing part of the contact.
 void junction() {
@@ -586,6 +674,7 @@ void locations() {
 int main() {
 	std::setbuf( stdout, nullptr );
 	junction();
+	connected();
 	breakup();
 	locations();
 	hood();

@@ -76,6 +76,15 @@ struct Impact {
 		return { 1.f + amplitude * std::max( 0.f, spread / rest - 1.f ), D * ( spread - 1.f ) / u, we };
 	}
 };
+// After first contact the two footprints persist briefly even though
+// there is only one connected volume. Store the contact in plate
+// coordinates. The liquid age measures elapsed time since the union.
+struct Neck {
+	V2 offsetMm{};
+	float seconds{}, fraction{};
+	unsigned outlines{};
+	unsigned short tip{}, size{};
+};
 struct Bead {
 	V2 position{}, velocity{}; // mm, mm/s
 	float mm3{}, age{}, radiusMm{}, cosine{};
@@ -85,6 +94,7 @@ struct Bead {
 	V2 pinningMm{};
 	V2 runoutMm{}; // outstanding spread of a separating tip
 	bool satellite{}, separating{};
+	Neck neck{};
 };
 inline float runoutTime( const Bead& b ) {
 	return .037f + .043f * rimStrength( b.signature );
@@ -138,12 +148,64 @@ struct ContactLine {
 	}
 };
 
-inline float rangeMm( const Bead& b ) {
+inline float capCosine( float volume, float r ) {
+	const float cube = r * r * r;
+	const float aspect = 2.f * std::sinh( std::asinh( 3.f * volume / ( pi * cube ) ) / 3.f );
+	return ( 1.f - aspect * aspect ) / ( 1.f + aspect * aspect );
+}
+
+// Return disjoint volume accounts for the two sides of an open neck.
+// Both contact queries and the shutter use this same decomposition.
+// Their centres close faster than their radii shrink. This produces
+// a connected wet region before the secondary volume has drained.
+inline bool lobes( const Bead& b, Bead& head, Bead& tip ) {
+	const auto& neck = b.neck;
+	if ( !( b.age < neck.seconds ) )
+		return false;
+	const float x = b.age / neck.seconds;
+	const float live = ( 1.f - x ) * ( 1.f - x ) * ( 1.f + 2.f * x );
+	const float width = std::sqrt( live );
+	const float w = neck.fraction * live * width;
+	if ( w < 1.e-8f )
+		return false;
+	const V2 span = neck.offsetMm * ( live * live );
+	auto stretch = []( unsigned packed ) {
+		auto part = []( unsigned n ) { return float( int( ( n + 128u ) & 255u ) - 128 ) / 64.f; };
+		return V2{ part( packed ), part( packed >> 8u ) };
+	};
+	head = b;
+	tip = b;
+	head.neck = tip.neck = {};
+	head.position = b.position - w * span;
+	tip.position = head.position + span;
+	tip.mm3 = b.mm3 * w;
+	head.mm3 = b.mm3 - tip.mm3;
+	const float scale = float( neck.size ) * ( 1.f / 65535.f ) * width;
+	tip.radiusMm = scale * b.radiusMm;
+	head.radiusMm = std::sqrt( 1.f - scale * scale ) * b.radiusMm;
+	tip.cosine = capCosine( tip.mm3, tip.radiusMm );
+	head.cosine = capCosine( head.mm3, head.radiusMm );
+	tip.signature = neck.tip;
+	head.stretch = b.stretch + live * ( stretch( neck.outlines ) - b.stretch );
+	tip.stretch = stretch( neck.outlines >> 16u );
+	return true;
+}
+
+inline float singleRange( const Bead& b ) {
 	if ( !b.signature )
 		return radialBound( wetShape( b ) ) * b.radiusMm;
 	auto f = unpackFoot( footCode( b.stretch ), b.cosine );
 	const float r = skinLimit( impression( b ) );
 	return ( r * f.stretch + f.bow * ( r * r - f.mean ) ) * b.radiusMm;
+}
+inline float rangeMm( const Bead& b ) {
+	if ( b.neck.seconds > b.age ) {
+		Bead a, c;
+		if ( lobes( b, a, c ) )
+			return std::max( singleRange( a ) + simd_length( a.position - b.position ),
+							 singleRange( c ) + simd_length( c.position - b.position ) );
+	}
+	return singleRange( b );
 }
 // Bound the transformed disk and its full transverse bow along any
 // world direction before considering individual wet fingers.
@@ -274,7 +336,7 @@ inline bool rimsMeet( const Bead& a, const Bead& b, V2 offset, V2 sweep ) {
 	return false;
 }
 
-inline bool shareLine( const Bead& a, const Bead& b, V2 relative = {} ) {
+inline bool meetCaps( const Bead& a, const Bead& b, V2 relative ) {
 	const V2 offset = b.position - a.position;
 	const float t = std::clamp(
 		simd_dot( offset, relative ) / std::max( 1.e-12f, simd_length_squared( relative ) ), 0.f, 1.f );
@@ -313,6 +375,18 @@ inline bool shareLine( const Bead& a, const Bead& b, V2 relative = {} ) {
 			lo = s;
 	}
 	return true;
+}
+inline bool shareLine( const Bead& a, const Bead& b, V2 relative = {} ) {
+	if ( a.neck.seconds <= a.age && b.neck.seconds <= b.age )
+		return meetCaps( a, b, relative );
+	Bead first, second, third, fourth;
+	const bool splitA = lobes( a, first, second );
+	const bool splitB = lobes( b, third, fourth );
+	const auto& mainA = splitA ? first : a;
+	const auto& mainB = splitB ? third : b;
+	return meetCaps( mainA, mainB, relative ) || ( splitA && meetCaps( second, mainB, relative ) ) ||
+		   ( splitB && meetCaps( mainA, fourth, relative ) ) ||
+		   ( splitA && splitB && meetCaps( second, fourth, relative ) );
 }
 
 // A rivulet is a finite deposit on the cover, in mm. Restrict the
@@ -439,9 +513,7 @@ inline void shape( Bead& b, const Design& a, const Coating& coat ) {
 	const float weight = after >= 0.f ? ( 1.f + t ) * std::exp( -t ) : 1.f - t * t;
 	const float peak = b.impact.ratio > 0.f ? b.impact.ratio : a.capSpread;
 	b.radiusMm *= 1.f + ( peak - 1.f ) * weight;
-	const float cube = b.radiusMm * b.radiusMm * b.radiusMm;
-	const float aspect = 2.f * std::sinh( std::asinh( 3.f * b.mm3 / ( pi * cube ) ) / 3.f );
-	b.cosine = ( 1.f - aspect * aspect ) / ( 1.f + aspect * aspect );
+	b.cosine = capCosine( b.mm3, b.radiusMm );
 }
 
 inline bool valid( const FilmStep& f, const Catchment& rain ) {
@@ -468,7 +540,34 @@ inline void runOff( Film& film, unsigned i ) {
 	film.erase( i );
 }
 inline void join( Bead& a, const Bead& b, const Design& design, const Coating& coat ) {
+	const auto& large = a.mm3 >= b.mm3 ? a : b;
+	const auto& small = a.mm3 >= b.mm3 ? b : a;
+	Neck neck{};
 	const float combined = a.mm3 + b.mm3;
+	// Only a meeting of visibly separate, wetted deposits has a
+	// closing neck. A direct new impact can still have its own
+	// advancing sheet. A third arrival collapses any remaining fold.
+	if ( large.signature && small.signature && large.age > large.impact.toPeak &&
+		 small.age > small.impact.toPeak && a.neck.seconds <= a.age && b.neck.seconds <= b.age &&
+		 !rimRecoil( impression( large ) ) && !rimRecoil( impression( small ) ) &&
+		 simd_length_squared( small.position - large.position ) > large.radiusMm * large.radiusMm &&
+		 meetCaps( a, b, {} ) ) {
+		const float reach = std::hypot( large.radiusMm, small.radiusMm );
+		const float capillary = std::sqrt( density * 1.e-9f * combined / design.tensionNm );
+		const float friction = .001f * reach * design.drag * design.viscosityPaS / design.tensionNm;
+		neck.offsetMm = small.position - large.position;
+		neck.fraction = small.mm3 / combined;
+		// This is an authored wetting response. The contact line
+		// relaxes more slowly than the initial capillary bridge.
+		neck.seconds =
+			3.f * ( .046f + .030f * rimStrength( large.signature ) + std::max( capillary, friction ) );
+		neck.outlines =
+			unsigned( footCode( large.stretch ) ) | ( unsigned( footCode( small.stretch ) ) << 16u );
+		neck.tip = static_cast<unsigned short>( small.signature );
+		neck.size = static_cast<unsigned short>(
+			std::clamp( std::lround( 65535.f * small.radiusMm / reach ), 1l, 65534l ) );
+	}
+	a.neck = neck;
 	const float w = b.mm3 / combined;
 	const V2 separation = b.position - a.position;
 	const V2 line = separation / std::max( .001f, a.radiusMm + b.radiusMm );
@@ -486,7 +585,7 @@ inline void join( Bead& a, const Bead& b, const Design& design, const Coating& c
 	a.separating = false;
 	a.satellite = a.satellite && b.satellite;
 	a.impact = {};
-	if ( collectTip ) {
+	if ( collectTip || neck.seconds > 0.f ) {
 		// Preserve the joined footprint at contact. A tiny deposit
 		// cannot restart the impact spread of a much larger cap.
 		const float rest = coat.foot * std::cbrt( combined );
@@ -977,6 +1076,8 @@ inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, 
 		const float priorRadius = b.radiusMm;
 		const auto priorMark = impression( b );
 		b.age += dt;
+		if ( b.neck.seconds > 0.f && b.age >= b.neck.seconds + physics::fall::sample.sampleSeconds )
+			b.neck = {};
 		shape( b, a, coat );
 		const V2 v = b.velocity, priorShape = b.stretch;
 		slide( b, a, coat, gravity, dt );
@@ -996,8 +1097,9 @@ inline void move( Film& film, const Design& a, const Coating& coat, V2 gravity, 
 		drawOut( film, b, at, dt, a, coat );
 		shape( b, a, coat );
 		delta[i] = b.position - at;
-		active[i] = simd_any( delta[i] != 0.f ) || b.age < .05f || b.radiusMm != priorRadius ||
-					impression( b ) != priorMark || simd_any( priorShape != b.stretch );
+		active[i] = simd_any( delta[i] != 0.f ) || b.age < .05f || b.neck.seconds > 0.f ||
+					b.radiusMm != priorRadius || impression( b ) != priorMark ||
+					simd_any( priorShape != b.stretch );
 		largest = std::max( largest, rangeMm( b ) + simd_length( delta[i] ) );
 		mobile += active[i];
 		++i;
@@ -1227,7 +1329,8 @@ struct Packet {
 				continue;
 			const unsigned before = samples;
 			const float end = b.impact.toPeak + 12.f * recoilTime( b, a, coating );
-			const bool runs = b.signature && simd_length( b.velocity ) * exposure > pupil * .45f;
+			const bool forming = b.neck.seconds > 0.f && b.age < b.neck.seconds + open;
+			const bool runs = forming || ( b.signature && simd_length( b.velocity ) * exposure > pupil * .45f );
 			if ( !runs && b.age >= open && ( b.impact.ratio == 0.f || b.age >= open + end ) )
 				emit( b, open / exposure );
 			else {
@@ -1238,7 +1341,12 @@ struct Packet {
 					p.position += ( time - b.age ) * b.velocity;
 					p.age = time;
 					shape( p, a, coating );
-					emit( p, weight );
+					Bead head, tip;
+					if ( forming && samples + total - i < capacity && lobes( p, head, tip ) ) {
+						emit( head, weight );
+						emit( tip, weight );
+					} else
+						emit( p, weight );
 				};
 				// Split the shutter at maximum spread. Two Gauss points
 				// per side resolve the change of slope without smearing
@@ -1250,7 +1358,7 @@ struct Packet {
 					sample( centre - .57735026919f * half, half / exposure );
 					sample( centre + .57735026919f * half, half / exposure );
 				};
-				if ( before + total - i + 3u <= capacity ) {
+				if ( before + total - i + ( forming ? 7u : 3u ) <= capacity ) {
 					integrate( lo, peak );
 					integrate( peak, b.age );
 				} else if ( b.age > lo )
@@ -1352,6 +1460,15 @@ inline uint64_t stamp( const Film& f ) {
 		}
 		if ( b.satellite )
 			add( 1u );
+		if ( b.neck.seconds > 0.f ) {
+			number( b.neck.offsetMm.x );
+			number( b.neck.offsetMm.y );
+			number( b.neck.seconds );
+			number( b.neck.fraction );
+			add( b.neck.outlines );
+			add( b.neck.tip );
+			add( b.neck.size );
+		}
 	};
 	for ( unsigned i = 0; i < f.count; ++i )
 		record( f.beads[i] );
