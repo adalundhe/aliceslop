@@ -1,0 +1,256 @@
+#pragma once
+#include "Coursing.h"
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cmath>
+#include <limits>
+#include <utility>
+
+// Centimetres throughout. An address groups 50 x 50 cm for residency, never
+// for height. Every sample inside an address uses the actual triangular bed.
+// The outer four polylines are a function of that edge alone. Sections may
+// change course, width or tessellation independently across any such edge.
+namespace orra::street::paviors {
+inline constexpr float pageCm = 50.f;
+inline constexpr float inset = 1.5f;
+inline constexpr float end = pageCm - inset;
+inline V2 origin( V2 worldCm ) {
+	return V2{ float( course::courseIndex( worldCm.x, pageCm ) ),
+			   float( course::courseIndex( worldCm.y, pageCm ) ) } *
+		   pageCm;
+}
+namespace cut {
+inline V2 plane( bool turn, float u, float v ) {
+	return turn ? V2{ v, u } : V2{ u, v };
+}
+inline float wedge( V3 a, V3 b, V3 c ) {
+	return ( b.x - a.x ) * ( c.y - a.y ) - ( b.y - a.y ) * ( c.x - a.x );
+}
+struct Knots {
+	// One sixteenth cm is the representable increment even at the farthest
+	// signed district. The bitset also folds coincident mitre and row cuts.
+	unsigned long long word[13] = {};
+	void insert( float p ) {
+		if ( p < 0 || p > pageCm )
+			return;
+		const unsigned i = unsigned( p * 16.f + .5f );
+		word[i >> 6] |= 1ull << ( i & 63u );
+	}
+	template <class F> void each( float start, float stop, F&& put ) const {
+		put( start );
+		float prior = start;
+		for ( unsigned n = 0; n < 13; n++ ) {
+			auto bits = word[n];
+			while ( bits ) {
+				const float t = float( ( n << 6 ) + __builtin_ctzll( bits ) ) * .0625f;
+				if ( t >= prior + .25f && t <= stop - .25f ) {
+					put( t );
+					prior = t;
+				}
+				bits &= bits - 1;
+			}
+		}
+		put( stop );
+	}
+};
+inline float wrap( float w ) {
+	return w - 5000.f * float( course::courseIndex( w + 2500.f, 5000.f ) );
+}
+// A line is always surveyed along a positive world axis. Include both
+// shoulders of the gutter, arrises of a repair, and true course endings.
+inline Knots ruling( V2 low, bool y, float other, bool split ) {
+	using std::abs;
+	Knots k;
+	const float base = wrap( y ? low.y : low.x ), fixed = abs( wrap( ( y ? low.x : low.y ) + other ) );
+	const float side = base < 0.f ? -1.f : 1.f;
+	auto edge = [&]( float a, float lip ) {
+		const float station = a * side - base;
+		if ( station >= -lip && station <= pageCm + lip ) {
+			k.insert( station - lip );
+			k.insert( station );
+			k.insert( station + lip );
+		}
+	};
+	if ( fixed >= 383.f ) {
+		edge( fixed, 1.75f );
+		edge( 383.f, 1.5f );
+		edge( 402.f, 1.5f );
+		edge( 411.f, 0.f );
+		edge( 421.f, 1.5f );
+		edge( 440.f, 1.5f );
+		edge( 458.f, 1.5f );
+	} else
+		edge( 383.f, 1.5f );
+	float here = 0;
+	while ( here < pageCm ) {
+		const float a = std::min( pageCm, here + .0625f );
+		const auto s = course::at( low + plane( y, a, other ) );
+		const bool lengthwise = s.swap == y;
+		const float width = lengthwise ? s.spanCm.x : s.spanCm.y;
+		const float mid = a - ( lengthwise ? s.offsetCm.x : s.offsetCm.y );
+		const float left = mid - .5f * width, right = mid + .5f * width;
+		if ( left >= -2.f ) {
+			k.insert( left );
+			k.insert( left + 1.5f );
+		}
+		if ( right <= 52.f ) {
+			k.insert( right );
+			k.insert( right - 1.5f );
+		}
+		if ( !lengthwise || split || width > 30.f )
+			k.insert( mid );
+		if ( split && lengthwise && course::unit( s.id, 67 ) > .775f ) {
+			const float dy = s.offsetCm.y;
+			const float x = mid - ( .48f + course::unit( s.id, 10 ) * .78f ) * dy -
+							( course::unit( s.id, 7 ) - .5f ) * width * .46f + .64f * abs( dy + 2.3f ) -
+							.46f * abs( dy - 3.7f );
+			if ( x > left && x < right ) {
+				k.insert( x - .875f );
+				k.insert( x );
+				k.insert( x + .875f );
+			}
+		}
+		// Never skip a change of stock on a partially clipped stone.
+		float next = right;
+		if ( abs( base + here ) <= 458.f || fixed >= 383.f ) {
+			for ( float edgeCm : { 383.f, 440.f, 458.f, fixed } ) {
+				const float stop = edgeCm * side - base;
+				if ( stop > here && stop < next )
+					next = stop;
+			}
+		}
+		here = std::max( a, next );
+	}
+	// In fully paved courts a single old flag can span an entire tile.
+	// Retain the actual settlement in that face.
+	if ( fixed >= 458.f && std::min( abs( base ), abs( base + 50.f ) ) >= 458.f )
+		k.insert( 25.f );
+	return k;
+}
+struct Line {
+	std::array<V3, 202> v;
+	unsigned count = 0;
+	void add( V3 p ) {
+		assert( count < v.size() );
+		v[count++] = p;
+	}
+	V3 first() const { return v[0]; }
+	V3 last() const { return v[count - 1]; }
+};
+inline Line row( V2 low, bool y, float fixed, bool outside ) {
+	Line line;
+	const auto ticks = ruling( low, y, fixed, true );
+	ticks.each( outside ? 0.f : inset, outside ? pageCm : end, [&]( float t ) {
+		const V2 p = plane( y, t, fixed );
+		line.add( V3{ p.x, p.y, surface( low + p ) } );
+	} );
+	return line;
+}
+template <class Emit> inline void bridge( const Line& lo, const Line& hi, bool y, Emit& face ) {
+	unsigned i = 0, j = 0;
+	const int axis = int( y );
+	const auto submit = [&]( V3 a, V3 b, V3 c ) {
+		if ( y )
+			face( a, c, b );
+		else
+			face( a, b, c );
+	};
+	while ( i + 1 < lo.count || j + 1 < hi.count ) {
+		// Compare the two diagonals in the common section. Never use
+		// elevation to choose connectivity, even at a tall granite kerb.
+		const bool first =
+			j + 1 == hi.count || ( i + 1 < lo.count && std::abs( lo.v[i + 1][axis] - hi.v[j][axis] ) <=
+														   std::abs( hi.v[j + 1][axis] - lo.v[i][axis] ) );
+		if ( first ) {
+			submit( lo.v[i], lo.v[i + 1], hi.v[j] );
+			++i;
+		} else {
+			submit( lo.v[i], hi.v[j + 1], hi.v[j] );
+			++j;
+		}
+	}
+}
+} // namespace cut
+template <class Emit> void visit( V2 lowWorldCm, Emit&& emit ) {
+	using namespace cut;
+	const V2 low = lowWorldCm;
+	const bool y = course::at( low + V2{ 25, 25 } ).swap;
+	const auto ticks = ruling( low, !y, 25.f, false );
+	Line left, right;
+	Line older = row( low, y, 0.f, true );
+	ticks.each( inset, end, [&]( float t ) {
+		Line next = row( low, y, t, false );
+		left.add( next.first() );
+		right.add( next.last() );
+		bridge( older, next, y, emit );
+		std::copy_n( next.v.data(), next.count, older.v.data() );
+		older.count = next.count;
+	} );
+	bridge( older, row( low, y, pageCm, true ), y, emit );
+	bridge( row( low, !y, 0.f, true ), left, !y, emit );
+	bridge( right, row( low, !y, pageCm, true ), !y, emit );
+}
+// Single point locator. The same rulings select the supporting triangle.
+// No temporary complete patch, history, camera-dependent LOD or thread
+// cache is needed. Only the three surviving vertices need a height.
+inline float bed( V2 worldCm ) {
+	using namespace cut;
+	const V2 low = origin( worldCm ), uv = worldCm - low;
+	const bool turn = course::at( low + V2{ 25, 25 } ).swap;
+	const float u = uv[int( turn )], v = uv[int( !turn )];
+	const auto ticks = ruling( low, !turn, 25.f, false );
+	const bool side =
+		std::min( u, pageCm - u ) < std::min( v, pageCm - v ) && std::min( u, pageCm - u ) < inset;
+	Line lower, upper;
+	bool axis = turn;
+	auto polyline = [&]( Line& line, bool vertical, float fixed, bool outside ) {
+		ruling( low, vertical, fixed, true )
+			.each( outside ? 0.f : inset, outside ? pageCm : end, [&]( float q ) {
+				const V2 t = plane( vertical, q, fixed );
+				line.add( V3{ t.x, t.y, 0.f } );
+			} );
+	};
+	if ( side ) {
+		axis = !turn;
+		const bool right = u > 25.f;
+		Line& seam = right ? lower : upper;
+		ticks.each( inset, end, [&]( float q ) {
+			const V2 t = plane( turn, right ? end : inset, q );
+			seam.add( V3{ t.x, t.y, 0.f } );
+		} );
+		polyline( right ? upper : lower, axis, right ? pageCm : 0.f, true );
+	} else {
+		float first = 0.f, last = pageCm;
+		ticks.each( inset, end, [&]( float t ) {
+			if ( v >= t )
+				first = t;
+			else
+				last = std::min( last, t );
+		} );
+		polyline( lower, axis, first, first == 0.f );
+		polyline( upper, axis, last, last == pageCm );
+	}
+	V3 here{ uv.x, uv.y, 0.f };
+	float z = std::numeric_limits<float>::quiet_NaN();
+	auto locate = [&]( V3 a, V3 b, V3 c ) {
+		const auto edge = [&]( V3 start, V3 finish ) {
+			return double( finish.x - start.x ) * ( double( here.y ) - start.y ) -
+				   double( finish.y - start.y ) * ( double( here.x ) - start.x );
+		};
+		const double x = edge( a, b );
+		if ( x < 0 )
+			return;
+		const double y = edge( b, c );
+		if ( y < 0 )
+			return;
+		const double w = edge( c, a );
+		if ( w < 0 )
+			return;
+		z = float( ( surface( low + c.xy ) * x + surface( low + a.xy ) * y + surface( low + b.xy ) * w ) /
+				   ( x + y + w ) );
+	};
+	bridge( lower, upper, axis, locate );
+	return z;
+}
+} // namespace orra::street::paviors
