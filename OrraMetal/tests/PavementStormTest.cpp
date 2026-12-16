@@ -273,9 +273,74 @@ void footprint() {
 	check( !crossed, "Borrowed a height across a receiver boundary" );
 	std::printf( "Rain on %u signed addresses, peak error %.10g cm\n", readings, worst );
 }
+// Exercise real ground addresses, every page boundary, and queries on
+// either side of a hydraulic grid line. Reading cannot change a charge.
+void readers( int sign, int n ) {
+	namespace sf = orra::physics::street_film;
+	BasinFixture street( sign );
+	street.when( 104 );
+	street.closed = true;
+	auto f = fresh();
+	unsigned observed = 0, supported = 0;
+	for ( V3 origin : { V3{}, V3{ 100.f * sign, -100.f * sign, 0 } } ) {
+		Cover cover{ origin, street.centre, false, 0 };
+		f.setForecastDomain( street, cover, origin, down, Cycle{}, n );
+		const auto before = f.digest();
+		std::vector<V4> data( f.words() );
+		check( f.pack( data ) == data.size(), "Packet short" );
+		for ( int i = -2 * n; i <= 2 * n; ++i )
+			for ( int j = -2 * n; j <= 2 * n; ++j ) {
+				const auto base = street.centre + V3{ float( i ) * 50.f / n, float( j ) * 50.f / n, 0 };
+				for ( float m : { -.03125f, 0.f, .03125f } ) {
+					const auto p = base + V3{ m, -m, 0 };
+					const float z = street::paviors::bed( p.xy );
+					// A local read starts from the position representable after
+					// rebasing. An absolute history query retains the original
+					// position instead. Test both against their exact inputs.
+					const auto local = p - origin;
+					const auto point = local + origin;
+					const auto addressZ = street::paviors::bed( point.xy );
+					const auto expected = sf::sampleAt( data.data(), local, addressZ );
+					const auto sample = f.sample( local );
+					if ( !( sample.valid && expected.valid && sample.floorCm == addressZ &&
+							sample.depthCm == expected.depthCm && sample.coverage == expected.coverage &&
+							sample.levelCm == expected.levelCm && sample.exposedMm == expected.exposedMm &&
+							sample.retainedMm == expected.retainedMm ) ) {
+						std::fprintf( stderr,
+									  "n%d origin %.3f %.3f p %.10g %.10g. candidate %d %.11g %.10g expected "
+									  "%d %.11g %.10g raw %.11g\n",
+									  n, origin.x, origin.y, p.x, p.y, int( sample.valid ), sample.floorCm,
+									  sample.depthCm, int( expected.valid ), addressZ, expected.depthCm, z );
+						check( false, "Bed interpolation shifted the wet face or its charge" );
+					}
+					const auto land = fabrication::paving( p.xy );
+					auto grains = f.surfaceGrains( p, land.body.material );
+					check( grains.has_value() &&
+							   grains->centreCm.z == street::paviors::bed( grains->centreCm.xy ),
+						   "Grain assigned to wrong elevation" );
+					if ( auto a = f.surfaceHistory( p, land.body.id, land.body.material ) ) {
+						check( a->pointCm.z == z, "History changed contact height" );
+						++supported;
+					}
+					++observed;
+				}
+			}
+		const V3 far = street.centre + V3{ 800, 0, 0 };
+		const auto ground = fabrication::paving( far.xy );
+		check( !f.sample( far - origin ).valid && !f.surfaceGrains( far, ground.body.material ) &&
+				   !f.surfaceHistory( far, ground.body.id, ground.body.material ),
+			   "Unsupported site received a height" );
+		check( f.digest() == before, "Scalar ground reads altered hydraulic state" );
+	}
+	check( supported > 0, "Missing pore contacts" );
+	std::printf( "Readers %d n%d at %u sites, %u registered histories\n", sign, n, observed, supported );
+}
 } // namespace
 int main() {
 	footprint();
+	for ( int sign : { -1, 1 } )
+		for ( int n : { 2, 4, 6, 8 } )
+			readers( sign, n );
 	for ( V2 p : { V2{ 10435, 2911.08f }, V2{ 564, 411 }, V2{ 140000, -10000 }, V2{ -140000, 10000 } } )
 		clockAt( p );
 	for ( int sign : { -1, 1 } ) {

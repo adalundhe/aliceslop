@@ -391,6 +391,16 @@ class StreetFilm {
 		auto p = ( local.xy - ( floorCorner( s, i ) - s.originCm.xy ) ) * ( float( n ) / pitch );
 		return std::clamp( int( p.x ), 0, n - 1 ) + n * std::clamp( int( p.y ), 0, n - 1 );
 	}
+	// Reuse the exact triangles clipped for the current hydraulic site.
+	// At a rounded world/page boundary the requested physical coordinate
+	// may belong to the next absolute page. In that case ask the original
+	// surface locator at that coordinate, never a neighbouring water cell.
+	static float measuredBed( const State& s, int i, int k, V2 point ) {
+		const auto& tile = s.tiles[i];
+		if ( auto z = tile.rainBed.find( k, point - floorCorner( s, i ) ) )
+			return *z;
+		return street::paviors::bed( point );
+	}
 	static void changeFilm( State& s, int i, const V3* local = nullptr, V2 impulse = {} ) {
 		if ( s.tiles.empty() )
 			return;
@@ -2360,7 +2370,7 @@ public:
 		const int k = localSite( s, i, local ), n = tile.surface.n;
 		const double width = tile.surface.pitchM();
 		auto p = floorCorner( s, i ) + float( 100. * width ) * V2{ float( k % n ) + .5f, float( k / n ) + .5f };
-		return SurfaceGrains{ material, V3{ p.x, p.y, street::paviors::bed( p ) }, width * width,
+		return SurfaceGrains{ material, V3{ p.x, p.y, measuredBed( s, i, k, p ) }, width * width,
 							  tile.sediment.read( k, material ) };
 	}
 	std::optional<SurfaceHistory> surfaceHistory( V3 absoluteCm, uint64_t key, Uuid material ) const {
@@ -2374,24 +2384,27 @@ public:
 				( land.deposit.thicknessM > 0 && land.deposit.id == key &&
 				  material == land.deposit.material ) ) )
 			return {};
-		absoluteCm.z = street::paviors::bed( absoluteCm.xy );
+
 		const auto& tile = s.tiles[i];
 		const int k = localSite( s, i, local );
+		absoluteCm.z = measuredBed( s, i, k, absoluteCm.xy );
 		const pavement::Receiver pair{ land.body.id, land.deposit.id, land.body.material,
 									   land.deposit.material };
 		return tile.bed.inspect( k, absoluteCm, pair, key, material, tile.surface.film[k].skin.rho );
 	}
 
 	street_film::Sample sample( V3 localCm ) const {
-		if ( !state().attached )
+		const auto& s = state();
+		if ( !s.attached )
 			return {};
-		if ( !state().tiles.empty() ) {
-			if ( locate( localCm ) < 0 )
+		if ( !s.tiles.empty() ) {
+			const int i = locate( localCm );
+			if ( i < 0 || !s.tiles[i].live() )
 				return {};
-			return street_film::readFilmAt( state().output.data(), header(), localCm,
-											street::paviors::bed( state().originCm.xy + localCm.xy ) );
+			const auto z = measuredBed( s, i, localSite( s, i, localCm ), s.originCm.xy + localCm.xy );
+			return street_film::readFilmAt( s.output.data(), header(), localCm, z );
 		}
-		return street_film::readFilm( state().output.data(), header(), localCm );
+		return street_film::readFilm( s.output.data(), header(), localCm );
 	}
 	// Elapsed physical time since the most recent hydraulic exchange.
 	// The screen reads it independently of pose sampling or render cadence.
