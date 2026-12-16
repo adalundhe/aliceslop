@@ -1,0 +1,89 @@
+# Physical panels. Header columns after the title are stock, type, chart repeats,
+# relief cm, months, handling cycles, face exposure, deposit, fade, and sRGB
+# hex colours of original sewing, repair sewing and supporting cloth.
+# Path columns are role, name, full width, pitch, height in cm, month applied,
+# then the editable path in normalized U,V measured from the lower left.
+@ Valance Cordage AwningDuck 1 24 16 .122 29 828 .88 .63 .81 b69454 d3bf91 7c3027
+Fold Turnback .38 0 .031 0 0,.122 .26,.118 .49,.126 .72,.124 1,.12
+Braid HerringboneBraid 1.25 .29 .049 0 0,.116 .24,.116 .5,.121 .77,.116 1,.119
+Lock BraidHead .044 .34 .028 0 0,.151 .26,.153 .48,.158 .74,.151 1,.155
+Lock BraidToe .055 .36 .032 0 0,.079 .28,.081 .51,.085 .75,.077 1,.083
+Crease WindFold .39 0 .036 0 .21,0 .238,.25 .26,.52 .254,.72 .269,1
+Crease Roll .255 0 .022 0 0,.69 .21,.686 .57,.713 .81,.709 1,.688
+Tide LowerTide .48 0 .009 5 0,.30 .17,.32 .26,.38 .335,.31 .55,.29 .641,.36 .69,.40 .76,.38 .89,.31 1,.34
+Pull LostBraid .26 .18 .012 19 .673,.096 .725,.087 .765,.084 .818,.087
+Mend FawnDarning .061 .21 .032 24 .64,.085 .681,.088 .729,.084
+
+@ Counterpane Linen PlainFlaxLinen 2 20 18 .085 54 184 .52 .27 .66 d9cfb2 ede5d4 e0d0ac
+Crease StoredQuarter .32 0 .022 0 .24,0 .235,.22 .243,.54 .238,.78 .248,1
+Crease TurnedFold .22 0 .014 0 0,.36 .31,.369 .68,.356 1,.37
+Patch GrainMatchedPatch .26 .245 .033 31 .358,.278 .776,.284 .778,.718 .548,.716 .349,.71 .352,.48 .358,.278
+Mend LooseCorner .036 .175 .021 40 .347,.365 .343,.34 .35,.274 .387,.273 .421,.278
+Pull ScuffedFold .064 .16 .008 15 .161,.354 .213,.369 .241,.371 .273,.37
+Lock Selvedge .031 .26 .016 0 .048,0 .05,.36 .049,.78 .051,1
+Darn PinDarn .036 .115 .023 48 .839,.752 .872,.757 .905,.753
+
+@ PorterCover Cordage WaxedCanvas 3 19 14 .144 37 1460 .69 .54 .52 a18958 cdc29b 605f46
+Fold Overlap .54 0 .045 0 .61,0 .624,.33 .624,.58 .612,.82 .62,1
+Lock FellA .057 .38 .034 0 .576,0 .591,.33 .59,.58 .582,.82 .588,1
+Lock FellB .060 .36 .036 0 .636,0 .652,.33 .65,.58 .636,.82 .643,1
+Patch Clew .29 .39 .046 0 .06,.08 .573,.088 .57,.62 .551,.61 .069,.097 .06,.08
+Lock DiagonalStitch .068 .44 .037 0 .149,.109 .346,.30 .546,.517
+Crease CarryCrease .48 0 .034 0 0,.745 .26,.73 .555,.642 .77,.555 1,.33
+Score WaxCrazing .083 .12 .008 9 .244,.718 .388,.681 .531,.639 .599,.608 .689,.578 .738,.552
+Score Branch .052 .17 .006 22 .389,.679 .404,.709 .449,.747 .453,.78
+Score Turn .066 .16 .008 24 .688,.581 .719,.561 .735,.562 .776,.555 .824,.533
+Mend CornerTack .083 .154 .047 25 .599,.60 .605,.638 .607,.69
+
+@ Colliery Cordage CoalSack 4 10 9 .255 17 683 .71 .96 .32 9f7b48 cdae75 896c43
+Fold OverturnedMouth .78 0 .068 0 0,.839 .248,.821 .517,.843 .723,.851 1,.83
+Over MouthTwine .125 .65 .097 0 0,.842 .248,.823 .517,.847 .723,.852 1,.834
+Crease DrawstringFurrow .67 0 .065 0 0,.68 .22,.653 .51,.681 .72,.646 1,.68
+Crease BaleCorner .72 0 .047 0 .29,1 .311,.741 .305,.67 .345,.537 .325,.30 .262,0
+Crease LoadCrease .34 0 .022 0 .687,.914 .683,.69 .755,.529 .839,.325
+Tide CoalLine .73 0 .023 2 0,.256 .178,.271 .32,.323 .476,.243 .633,.214 .814,.263 1,.24
+Pull PartedEnds .39 .16 .022 10 .387,.295 .445,.302 .555,.319 .613,.322
+Mend SackNeedle .145 .453 .112 11 .35,.28 .43,.303 .545,.314 .657,.328
+Darn KnottedReturn .127 .229 .095 11 .621,.324 .671,.324
+
+@ GlassVeil Cotton CottonGauze 5 12 9 .057 32 420 .36 .22 .92 e7d7b4 f4e6cf e5d4b8
+Fold FoldedHem .158 0 .014 0 .113,0 .107,.228 .119,.536 .106,.742 .111,1
+Lock FineHem .032 .235 .017 0 .11,0 .104,.228 .116,.536 .103,.742 .108,1
+Darn Heading .037 .119 .021 0 .053,.825 .11,.82 .191,.822
+Crease Gather .226 0 .013 0 .347,0 .316,.301 .335,.505 .292,.735 .182,.823 .198,1
+Crease Return .164 0 .009 0 .235,.12 .252,.42 .219,.68 .177,.812
+Pull Snag .072 .131 .009 19 .507,.348 .618,.351 .704,.349 .797,.359
+Mend NetKnot .032 .135 .023 21 .689,.354 .739,.354 .775,.358
+
+# Interior door hanging. A turned edge is rubbed flat near the latch.
+# One run of pulled tacks survives beside a replacement facing.
+@ Passage Wool Baize 6 24 20 .131 68 3920 .43 .57 .54 8a783f a68b61 544328
+Fold LeadingReturn .58 0 .042 0 .118,0 .109,.212 .113,.479 .120,.751 .116,1
+Lock FacingHead .048 .363 .027 0 .131,0 .122,.246 .125,.460 .133,.714 .130,1
+Crease PressedEdge .71 0 .043 0 .20,.999 .184,.75 .196,.62 .192,.41 .181,.23 .183,.001
+Burnish LatchArc 1.76 .174 .031 4 .132,.457 .201,.486 .297,.537 .342,.568 .393,.616
+Burnish LowerReturn 1.11 .126 .028 9 .125,.432 .197,.447 .29,.493 .341,.535
+Burnish ThumbMark .74 .085 .018 11 .162,.545 .192,.573 .223,.618 .251,.668
+Pull LiftedNap .18 .13 .016 16 .207,.46 .237,.469 .268,.476 .288,.487
+Pierce OldTacks .080 .511 .017 31 .056,.117 .060,.256 .055,.417 .062,.634 .058,.831
+Fold RenewedFacing .37 0 .044 33 .085,.078 .081,.251 .092,.420 .086,.628 .098,.869
+Mend ReplacementStitches .044 .267 .025 33 .080,.091 .075,.226 .083,.415 .077,.652 .089,.857
+Darn LastTack .042 .128 .026 41 .060,.406 .070,.410 .085,.408 .093,.401
+Burnish FacingWear .82 .137 .015 54 .071,.484 .095,.492 .139,.514 .172,.530
+
+# Dressed mourning crape. The tucked flutes terminate below the heading.
+# A removed cord and a small near-black darn leave the lower leading edge visible.
+@ FuneralDrape Silk MourningCrape 7 27 21 .078 26 119 .46 .33 .57 211a24 443340 493842
+Fold Heading .37 0 .022 0 0,.879 .239,.866 .461,.878 .721,.867 .885,.872 1,.869
+Gather Ruche .95 .362 .031 0 0,.809 .154,.791 .284,.801 .509,.805 .751,.787 .964,.803 1,.797
+Lock HeadingCord .027 .144 .016 0 0,.837 .24,.826 .482,.831 .73,.827 .881,.830 1,.829
+Lock UpperStitch .025 .207 .012 0 0,.901 .239,.888 .461,.9 .721,.889 .885,.894 1,.891
+Crease DeepFall .48 0 .027 0 .207,.822 .197,.719 .219,.517 .261,.295 .259,.150 .307,0
+Crease BrokenFall .29 0 .023 0 .663,.811 .653,.745 .661,.660 .646,.492 .668,.409
+Crease BackFold .39 0 .019 0 .817,.803 .821,.718 .84,.619 .872,.454 .919,.276 .946,0
+Fold Binding .18 0 .017 0 .057,0 .053,.263 .066,.491 .069,.728 .066,1
+Lock RolledSilk .026 .177 .015 0 .066,0 .061,.267 .074,.486 .077,.728 .074,1
+Pierce UnpickedCord .040 .220 .010 12 .092,.103 .101,.255 .098,.357 .106,.497
+Pull CaughtThread .046 .18 .007 13 .105,.351 .190,.357 .268,.353 .313,.35
+Mend CrossedReturn .028 .137 .013 16 .174,.329 .222,.339 .257,.338 .293,.332
+Darn GatherKnot .027 .091 .012 19 .655,.803 .666,.818 .680,.820 .689,.806
