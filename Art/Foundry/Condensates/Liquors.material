@@ -1,0 +1,45 @@
+# Stock | Structure | Phase carrier | Optical microstructure | Chart in cm x,y, path cm, inclusion mm, fines mm | dark field, scatter, meniscus, beam transmission (sRGB) | specular IOR, transmission, optical depth cm, roughness bounds, scatter, concentration contrast
+Rainwater|Fresh drops gathered on clean glass|FreshWater|clear|12 10 1.8 1.22 .09|29373d 72949e b7cdd2 f5fdff|1.333 1 120 .008 .033 .001 .018
+Condensate|Coalesced droplets at the dew point|FreshWater|bead|6.4 4.2 .92 2.72 .11|455960 94bcc5 c9dfde f9feff|1.333 1 84 .01 .047 .003 .075
+Canal water|Silt and fine organic suspension|FreshWater|floc|41 34 13 4.7 .51|111f19 495435 7e8951 92ad7c|1.334 .86 14 .021 .102 .13 .37
+Fresh river water|Suspended minerals in a brownish green carrier|FreshWater|grain|37 24 16 2.2 .29|26372a 698260 9cab84 a9cbaa|1.333 .93 37 .013 .102 .077 .23
+Brackish tidal water|Saline and fresh currents sampled together|FreshWater|front|70 45 20 31 .67|202e28 506352 a5a481 adc39e|1.337 .9 26 .016 .111 .14 .32
+Sewer water|Turbid mixed organic suspension|FreshWater|floc|31 23 8.1 8.5 .69|211e12 584c30 85784e 968050|1.341 .51 5 .04 .28 .36 .74
+Water with road grit|Mineral grains and suspended fines|FreshWater|grain|24 18 5.4 4.9 .44|373024 8c8067 b7a684 ab915e|1.334 .69 7.2 .025 .186 .22 .67
+Wash water|Rinsing residue and cloth fibres|FreshWater|wash|32 28 8 9.4 .38|384652 98a8aa c0d2cc 92abab|1.335 .76 11 .022 .132 .21 .47
+Soap suds|Wet film separating coalescing cells|FreshWater|suds|9.8 7.6 3 6.2 .38|5b7278 bbd4d3 ecfbff d6e7df|1.339 .58 3.8 .041 .29 .41 .88
+Salt brine|Dense clear solution with isolated crystals|FreshWater|salt|13 11 7.2 2.7 .24|415858 92b5b5 b1c7c7 e6f7f1|1.362 .98 46 .01 .06 .007 .105
+Milk|Suspended fat globules in a pale aqueous serum|FreshWater|emulsion|12 8 4.1 1.77 .085|928372 e3dac3 fffbe9 fbdab0|1.35 .16 .44 .084 .22 .75 .32
+Cream|Fat-rich clotted emulsion|FreshWater|curd|10 9 4.5 6.5 .31|9b7648 e7cc8e fff3cd f6c683|1.375 .06 .36 .102 .35 .85 .46
+Beer|Ale with suspended yeast and fine gas cells|FreshWater|head|8.6 7.5 7.7 3.17 .36|4a1a08 9d4912 e8b552 fbae4a|1.343 .94 6.3 .021 .127 .045 .52
+Cider|Cloudy pressed fruit with pale bead|FreshWater|head|9.2 6.3 9 2.25 .26|784117 c18128 f7d784 f4d571|1.34 .87 8.4 .019 .117 .104 .4
+Wine|Deep red clear solution and fine lees|FreshWater|lees|8.1 8 6 1.81 .117|220914 67121e be5149 d52435|1.346 .966 2.7 .009 .043 .032 .28
+Tea|Tannin infusion and a surface film|FreshWater|skin|10.5 8 4 8.42 .17|451604 954609 df9a4a e78b23|1.334 .97 6.1 .012 .082 .027 .34
+Coffee|Fine grounds in a dark infusion|FreshWater|lees|8.7 7.9 5.6 3.3 .19|1e0b04 4b2410 b67437 90320c|1.344 .72 1.8 .034 .125 .175 .61
+Vegetable oil|Filtered pale cooking oil|PressedOil|oil|9.6 7.5 3.5 4.71 .16|67511a c99f31 fce399 f8d76d|1.466 .99 11 .016 .06 .018 .12
+Linseed oil|Freshly pressed amber drying oil|Linseed|oil|12 9.2 3.3 6.12 .113|6c3d08 c98815 f5cf6a ecb34f|1.478 .982 10 .02 .074 .032 .19
+Oily bilge water|Floating pockets of mineral oil on grey water|FreshWater|slick|31 23 7.6 37 .62|151c19 494b38 817447 766a34|1.365 .71 6.8 .021 .171 .245 .81
+Diluted ink|Soluble writing colour dispersing in a carrier|FreshWater|front|8 6.3 2.8 9 .18|091023 2a3050 426d93 162975|1.337 .85 1.4 .015 .107 .28 .83
+Wet paste|Cooked starch with small swollen lumps|FreshWater|curd|14 11 5.4 5.31 .41|897957 c8b287 e5d5b1 dcb978|1.392 .28 .75 .072 .28 .66 .59
+Sugar syrup|Clear concentrated sugar solution|FreshWater|draw|9 8 5.2 2.5 .21|8a5e1a cf9d52 f2d396 f3c56a|1.439 .978 15 .017 .067 .013 .205
+Engine oil|Dark lubricating oil with worn particles|MachineOil|metal|18 12 3.4 4.12 .19|0e0c09 473116 95723c 88501c|1.479 .86 1.72 .039 .12 .112 .56
+Lamp oil|Warm oil in a thin wicking film|VegetableLamp|oil|7.9 8.1 5.8 1.94 .19|85632b c3944e e7ca92 f4d291|1.469 .989 14 .012 .049 .021 .18
+Paraffin oil|Clear refined mineral lamp oil|Paraffin|clear|8 6.9 4.7 1.3 .14|827c6d c9c5aa f9edd7 fff8e3|1.441 .996 42 .009 .039 .008 .06
+Whale oil|Rendered blubber oil with light wax flakes|Blubber|curd|12 9 6.2 2.19 .19|6b5327 b48939 e7c47c f5bf6e|1.468 .918 8.3 .035 .14 .08 .275
+Sperm oil|Liquid wax esters and sparse crystals|WaxOil|oil|11 8.2 4.6 2.49 .15|8c723e c7ac68 f1dfb0 f8dda3|1.463 .97 19 .011 .066 .04 .193
+Lard oil|Pressed rendered animal oil|LardOil|emulsion|8.1 7.8 4.9 2.77 .31|8f7039 cbb069 f2d69b f1cf7c|1.466 .901 8 .024 .103 .082 .23
+Rapeseed oil|Unfiltered dark golden lamp oil|RapeOil|oil|8.7 7.6 4.9 2.3 .11|614312 b68522 f8d880 ecc758|1.471 .937 6.9 .018 .069 .049 .26
+Castor oil|Clear viscous yellow oil with entrained air|CastorOil|draw|8 7.8 3.95 2.29 .17|a28c5b d3c597 f6eab2 f2e7b8|1.479 .988 26 .017 .078 .009 .17
+Glycerol|Clear dense glycerol under glass|Glycerol|draw|7 7.5 5.3 1.44 .11|64716c a6bab8 e0efeb f4fbf6|1.474 .998 63 .012 .047 .004 .093
+Ethanol|Clear colourless alcohol under glass|Ethanol|clear|8 6 7.3 1.08 .09|495755 8ea1a2 c7d0cf fbffff|1.36 .999 113 .011 .035 .001 .033
+Seawater|Sea sample with sparse entrained foam|Seawater|head|25 18 17 6.7 .61|152d35 4d7979 9dcbbb 8dcaca|1.339 .94 35 .017 .087 .064 .31
+Brewery wort|Suspended grain solids in a sweet amber solution|FreshWater|grain|21 16 11 3.82 .54|76330e b4571c d89f57 e79244|1.368 .7 7.3 .043 .15 .18 .55
+Laundry blue|Concentrated blue particulate rinse|FreshWater|floc|13 10 7 2.53 .135|0b1a3f 293f83 6492d6 294cd1|1.337 .75 4.1 .026 .14 .32 .68
+Printer's ink|Pigment-rich viscous oily ink|Linseed|smear|10 8 1.92 4.9 .2|06070a 11161c 354047 18161a|1.495 .06 .23 .037 .211 .19 .71
+Molasses|Dark cane liquor with small drawn strings|FreshWater|draw|12 9 5.13 3.65 .31|2b0e07 591904 995014 a34b11|1.466 .76 1.3 .023 .095 .055 .72
+Muddy floodwater|Clay-rich runoff from disturbed material|FreshWater|front|37 26 11 27 .7|64462d 967449 c6ab85 ad6f42|1.343 .46 4.7 .055 .23 .56 .68
+Condensed steam|Fine droplets merged into a film|FreshWater|bead|4.9 3.7 .31 1.36 .051|587579 9bb6b6 dcf3ec e4f4fa|1.333 .999 88 .009 .046 .002 .16
+Warm gelatin|Dissolved gelatin and suspended skin folds|FreshWater|skin|11.1 8 5 4.88 .21|936435 c99665 ebce91 edbd75|1.402 .71 5.2 .044 .183 .18 .43
+Whey|Thin liquid with fine curds|FreshWater|curd|11 7 6.5 3.6 .17|968452 d8c479 eee3af e6d184|1.342 .63 4.5 .042 .18 .36 .38
+Fish brine|Sea salt, fine scales and suspended oil|Seawater|slick|20 13 11 14 .31|575031 948351 c7bc89 d6be80|1.36 .77 9 .031 .13 .207 .55
+Vinegar|Weak amber acid solution|FreshWater|clear|8.8 6.3 5.3 1.74 .084|654527 ac865e e2c588 f5cd83|1.34 .972 11 .012 .039 .021 .143

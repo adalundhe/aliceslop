@@ -1,0 +1,37 @@
+# Trade name | Components | Process | Structure | Width height (cm), relief (mm) | large separation / inclusion / fines (mm) | specular bounds | body, matrix, crest, inclusion (sRGB) | optical constants IOR, subsurface fraction, subsurface range mm, coat, anisotropy
+Bituminous coal|Compact carbonaceous bands and mineral stringers|cleat|Boxy cleats intersect shiny vitrain and dusty dull bands|19 14 7.6|33 2.8 .41|.21 .73|07090d 151821 393b42 86827c|1.66 .0 .0 .14 .33
+Cannel coal|Fine sapropelic coal|shell|Cupped shell fractures break the even dull waxy plane|13 10 4.1|24 1.7 .36|.31 .59|101116 201e1e 373636 595759|1.61 0 0 .11 .17
+Anthracite|Hard carbon-rich coal|facet|Curved glassy breaks and knife-thin highlights|17 11 7.8|38 6.2 .53|.11 .38|07080c 131720 293144 5b636b|1.72 0 0 .29 .2
+Coke|Vesicular carbon and mineral residue|vesicle|Broken open cells of two sizes span a porous clinker|14 11 12|12 3.1 .68|.51 .94|0b0b0c 272629 4d4c49 82786b|1.55 0 0 0 .03
+Charcoal|Carbonized hardwood|tracheid|Charred tubes run lengthways through shrinkage checks|11 18 8|17 1.3 .4|.52 .88|060707 141413 37342e 686359|1.45 0 0 .02 .5
+Peat|Partly decayed pressed sedge and moss|fibre|A layered brown flake traps yellow broken stems|25 14 14|25 5.2 .72|.64 .96|1e1412 433120 694a2c b9915a|1.45 .04 .43 0 .32
+Black soot|Settled carbon with ash|mote|Velvety soft brown-black nodules over a fine matt field|7 6 .9|7 .92 .17|.81 .98|030305 0a0b0c 171719 322a27|1.49 0 0 0 .01
+Lampblack|Collected lamp carbon as loose pigment|mote|Fine blue-black powder in unstirred floccules|4.5 3.7 .66|3.6 .51 .074|.76 .95|040406 0e1015 1d202a 292d35|1.5 0 0 .02 .025
+Fly ash|Collected combustion dust|mote|Fine light grey dust and a few dark globular residues|12 7 1.37|5.7 1.24 .19|.65 .94|302b26 716961 9c9587 d5cec0|1.52 .01 .11 0 .08
+Hearth cinders|Partly burned coal and fused ash|vesicle|Friable slag pockets with pinholes and calcined rims|21 16 21|22 4.8 .59|.38 .95|161313 514139 8c6a50 b5ada4|1.52 0 0 .04 .02
+Boiler scale|Calcium mineral deposit on metal|scale|Overlapping pale mineral terraces and rust-stained breaks|18 14 3.7|19 3.45 .4|.49 .87|4b3929 827769 b7ac90 e6d9c0|1.55 .13 .42 .03 .09
+Chimney tar|Soot-rich condensed residue|skin|Dark gravitational curtains collect matte carbon inclusions|11 26 3.12|48 5.7 .56|.11 .64|080604 211810 423025 797067|1.55 .03 .16 .62 .29
+Pitch|Pine pitch with fine solid residue|shell|Brittle concertina breaks in a warm dark amorphous body|16 13 5.1|39 3.7 .43|.16 .48|0d0908 261a13 47321d 745131|1.56 .12 .25 .45 .14
+Beeswax|Yellow wax with traces of pollen|cast|Poured rind around a soft cloudy core with little pits|9 7 1.2|14 1.7 .22|.3 .54|72441e bc832d deb756 ffe5a0|1.45 .61 3.2 .21 .08
+Paraffin wax|Refined mineral wax|bloom|Translucent white body with uneven frosted crystal patches|11 8 .76|21 1.9 .27|.24 .53|85847c c0beb4 dfddd8 f2f1e8|1.44 .7 5.7 .29 .14
+Tallow|Rendered animal fat|cast|Uneven scooped edge and granular congealed fat|12 7 1.8|14 2.8 .37|.27 .62|786244 b49c73 d9c594 f3dfac|1.46 .53 2.8 .35 .08
+Stearin|Pressed candle stearin|bloom|Dense small cream crystal leaves in a pale fluted mould|9 13 .99|15 1.2 .16|.33 .68|887862 c1b69d ddd4ba f4edd8|1.46 .56 1.7 .2 .21
+Rosin|Solid translucent pine rosin|facet|Amber glassy breaks around entrapped bubbles and dark flecks|7 8 4.9|21 2.5 .21|.13 .39|51250d 8c3d0d c27619 ffc457|1.54 .32 2.9 .55 .15
+Pine resin|Viscid tree exudate with bark fines|skin|Thick lobes retain trapped bark and minute voids|9 13 5.7|19 3.4 .42|.15 .45|491e0b 8a4212 ce8325 f0d58f|1.51 .44 3.7 .68 .13
+Soap|Pressed laundry soap|cast|Marbled fat curds and chalky ridges at the mould|15 11 1.6|32 3.2 .28|.31 .68|756343 aa946f d0c397 e9ddb3|1.49 .39 1.8 .23 .14
+Wagon grease|Fat and oil with suspended solids|smear|Thick wiping trails, soft ridges and trapped carbon specks|12 9 1.6|33 4.3 .48|.14 .47|1e130a 432914 795123 af8a56|1.48 .18 .5 .6 .4
+Sawdust|Dust and short loose wood fibres|fibre|Small splinter beds with fluffy curled ends|12 9 5.8|11 1.98 .28|.67 .98|5e391e 9f6e3d c7955f edca89|1.46 .08 .41 0 .12
+Wood shavings|Planed softwood ribbons|shave|A scattering of pale curled ribbons over shorter parings|32 24 17|65 10.4 .46|.48 .86|55351f 956438 c89359 e4c58a|1.47 .12 .62 .07 .6
+Emery|Crushed dark abrasive rock|facet|Sharp dull granular bed with isolated reflective facets|6.4 5.2 1.3|4.3 1.21 .16|.32 .84|191819 3b3b3b 655f55 a09683|1.68 0 0 .09 .12
+Chalk powder|Ground chalk|mote|White porous clods dispersed in ultrafine pale powder|8 6 1.75|8 1.2 .13|.79 .98|817865 bdb39e dfdbcd f4f2e9|1.57 .11 .31 0 .01
+Flour dust|Dry milled grain|mote|Dense soft cream particles and tiny bran flecks|7 6 1.23|6.4 .81 .19|.81 .97|8b744a bca97e dccb9a f0e8cf|1.48 .15 .36 0 .04
+Sacking lint|Separated jute ends and tow|tuft|Hairy tufts fall in clumps with stray long fibres|13 11 6.8|25 2.3 .34|.72 .96|452a1c 806348 b29167 e9d3a2|1.48 .06 .4 .02 .43
+Spermaceti wax|Refined wax esters|bloom|Thin pearly platelets in an ivory cast with a broken lustre|8 10 .74|13 2.5 .26|.2 .43|897c6b c0b298 e2daca f3efe0|1.46 .63 3.9 .31 .24
+Rushlight pith|Dried rush core|tracheid|Soft slender longitudinal channels in porous white tissue|2.7 8 .62|5.4 .63 .1|.71 .97|826848 b59d73 d2bd8b e3d6b2|1.48 .21 .34 .05 .48
+Spent wick|Carbonized cotton braid|tracheid|Cotton filaments with bulbs of char around the ends|1.7 2.8 .58|3 .58 .049|.58 .89|090808 221e18 423c36 78675a|1.52 0 0 .02 .29
+Cork charcoal|Carbonized cork with pores|vesicle|Small cells surrounded by a coarse fused skin|7 5 5.77|7.3 2.9 .18|.62 .91|080809 171615 35332d 514c40|1.46 0 0 0 .12
+Leather buffing dust|Ground vegetable-tanned offcuts|tuft|Small dark flakes mixed with very short curled fibres|5.9 6 1.4|9 1.8 .21|.66 .92|422517 81452a a2693c d9ac67|1.49 .05 .19 .04 .26
+Potter's slip cake|Settled china clay|scale|Flat pale slurry that shrinks to islands with a fine rim|18 12 5.3|34 6.4 .68|.49 .83|6d6764 9e9894 cdcabe e2dfda|1.5 .16 .26 .12 .035
+Whiting paste|Chalk in wet binder|smear|Fine particles in coherent spatula furrows|10 9 1.25|18 2.3 .19|.39 .67|948875 b8b09c d5d0bf efebdf|1.51 .12 .44 .22 .33
+Tinman's dross|Glassy oxide plates with grey metal beads|scale|Pale lifted crust interrupted by heavy rounded specks|16 9 7|23 3.7 .46|.19 .71|34322a 655e56 9a9789 c8c3bc|1.77 .01 .13 .19 .16
+White hearth ash|Burnt wood minerals|shave|Layered fragile film of pale broken bark shapes|15 11 4.6|25 4.11 .3|.61 .95|514a44 847568 b1aa9e d9d8d1|1.5 .01 .11 .05 .13

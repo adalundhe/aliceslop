@@ -1,0 +1,17 @@
+# Name | Components | Structure family | Proposed visible morphology | Chart cm and depth mm | Primary, chamber and branch mm | Roughness range | phase tones | IOR, subsurface amount, range mm, coat, anisotropy
+Ice|Frozen bulk water with gas inclusions|tessera|Interpenetrating grains with narrow white seams|22 18 2.7|48 4.2 .28|.037 .34|2f4b53 578694 9fc3cf d9f1ef|1.309 .57 12 .45 .09
+Rime|Porous frozen fog droplets|tuft|Wind-shaped opaque spikes around pearly knots|11 9 6|8.1 1.17 .18|.46 .88|536570 8fa3b0 c6d3d6 f0f5f8|1.31 .39 1.7 .09 .55
+Frost|Deposited water ice on a cold surface|fern|Branching needles share a feathery growth direction|12 9 .93|23 2.13 .18|.21 .65|2e484e 6b8a98 b2c9cf e7f3f8|1.31 .24 .72 .2 .71
+New snow|Loose branched ice crystals and air|snow|Cottony ridges interrupted by tiny points of sparkle|22 16 14.5|33 1.96 .35|.54 .95|8b9cba b1c4db dbe3ed f7fafb|1.31 .74 7 .04 .14
+Compacted snow|Bonded grains of compressed snow|snow|Dense flattened clumps among broken angular grains|19 16 7.1|23 3.52 .52|.32 .74|586c83 839ab2 bbcddd ebf1ef|1.31 .52 4.1 .2 .24
+Slush|Granular ice surrounded by liquid water|icepan|Small soaked islands with sharply separating wet hollows|21 15 12.3|25 5.6 .47|.07 .64|394a50 6b8392 9eb4bb e2ebea|1.326 .44 3.2 .57 .29
+Sleet|Partially melted ice grains and drops|icepan|Individual pale kernels separated by dark wet intervals|16 13 4.2|8.9 3.1 .51|.11 .53|415058 687f8c a3b5b9 dbe6e9|1.324 .47 2.3 .51 .1
+Window fern|Thin ice crystals against unwarmed glazing|fern|Fine secondary side shoots open from long curved blades|13 18 .86|37 3.1 .16|.12 .41|334d5d 608597 a2c3cf ddf3f9|1.31 .29 .46 .28 .77
+Glaze ice|Film of water frozen over stone|skin|Lobes settle in a common fall line with air on the folds|18 17 3.6|36 3.6 .52|.075 .28|48525c 79919c aac5ce d3dfe6|1.31 .29 5.2 .66 .32
+Salt-stained snow|Packed snow and brine with road grit|icepan|Grains masked by pockets of concentrated road wash|27 18 11.65|33 4.31 .66|.16 .87|383735 635f56 a2a49c d4d8d2|1.33 .39 2.9 .26 .34
+Candle bloom|Partially crystalline wax film|bloom|Bright crystallites appear in separate flower clusters|5.1 6.7 .43|7.5 1.64 .21|.27 .76|896e52 c7b288 e6d4ba f7efda|1.455 .43 .93 .26 .39
+Hoarfrost|Elongated exposed vapour-grown ice|fern|Long crossed spines emerge in connected clumps|8.4 8.9 3.3|21 1.94 .105|.19 .78|475d63 85a4b5 bdd3dd f4fcfc|1.31 .51 1.2 .29 .66
+Thin pond ice|Clear freshwater crust over dark water|tessera|Crazed transparent sheet with sparse inclusions|41 28 1.7|72 7.63 .67|.04 .36|172526 405558 6b8584 b1c2be|1.31 .37 12 .39 .16
+Waste-ice chips|Mixed translucent fractured blocks|facet|Thin slivers behind rounded chipped pieces|20 15 26.3|58 13.08 1.01|.15 .46|415964 88a8b7 b7d2dd f4fafb|1.31 .63 11 .27 .26
+Shaded thaw|Granular melting surface ice|bloom|Clear pits around bright white islands|25.1 18.3 8.9|15 4.31 .38|.125 .52|415865 789197 adbdc9 e4edf3|1.318 .45 5 .45 .07
+Packed dirty rime|Fine frozen fog and trapped carbon|tuft|Sheltered grey-white curls with darker nuclei|8.7 11.4 5.8|13.2 1.43 .21|.37 .92|3f4144 76797f b0b2b2 d8dad5|1.31 .22 .78 .08 .52
