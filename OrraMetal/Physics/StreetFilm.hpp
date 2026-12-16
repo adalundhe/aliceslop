@@ -253,7 +253,7 @@ class StreetFilm {
 		constexpr float half = side * .5f * pitch;
 		return { offset.x - half, offset.y - half, offset.z, -1.f / data().saturationMm };
 	}
-	static constexpr float maximum = dx * .25f * 15.f;
+	static constexpr float maximum = dx * .25f * street_film::exchangeHz();
 	static float densityAt( const State& s, int i ) {
 		return float( s.bank.densityAt( i, street_film::density ) );
 	}
@@ -314,6 +314,14 @@ class StreetFilm {
 		if ( s.bank && s.bank.pools[i].phase.liquidKg > 0 )
 			return wetting::Fluid::at( s.bank.pools[i] );
 		return s.solvent;
+	}
+	// The directory follows the conservative liquid owner through each
+	// replacement or step. Its final two lanes were reserved. Use the
+	// properties of the phase that supplied this particular settlement.
+	static wetting::Fluid publishMedium( State& s, int i ) {
+		const auto f = surfaceMedium( s, i );
+		s.output[count + 1 + i].zw = V2{ float( 1.e6 * f.nu() ), float( 1.e9 * f.tensionNm / f.densityKgM3 ) };
+		return f;
 	}
 	static V2 floorCorner( const State& s, int i ) {
 		return s.originCm.xy + pitch * V2{ float( i % side - side / 2 ), float( i / side - side / 2 ) };
@@ -390,7 +398,7 @@ class StreetFilm {
 			auto p = ( local->xy - ( floorCorner( s, i ) - s.originCm.xy ) ) * ( float( n ) / pitch );
 			where = std::clamp( int( p.x ), 0, n - 1 ) + n * std::clamp( int( p.y ), 0, n - 1 );
 		}
-		auto t = a.settle( s.output.data() + a.first, s.reference, surfaceMedium( s, i ), 0., wetting::gravity,
+		auto t = a.settle( s.output.data() + a.first, s.reference, publishMedium( s, i ), 0., wetting::gravity,
 						   c.totalM, std::max( 0., c.totalM - a.chargeM ), c.open(), 0., nullptr, nullptr,
 						   where, impulse );
 		reflect( c, t, c.totalM );
@@ -458,7 +466,7 @@ class StreetFilm {
 						tile.surface.film[u + n * v].sky = tile.weather.sky( u, v, n );
 					}
 				const bool newSite = owners[i] < 0;
-				const auto a = tile.settle( s.output.data() + first, s.reference, surfaceMedium( s, i ),
+				const auto a = tile.settle( s.output.data() + first, s.reference, publishMedium( s, i ),
 											newSite ? seconds : 0., wetting::gravity, cell.totalM,
 											newSite ? cell.totalM : 0., cell.open(), 0. );
 				reflect( cell, a, cell.totalM );
@@ -792,7 +800,7 @@ class StreetFilm {
 				}
 				if ( !s.tiles.empty() ) {
 					auto& t = s.tiles[i];
-					auto v = t.settle( s.output.data() + t.first, s.reference, surfaceMedium( s, i ), dt,
+					auto v = t.settle( s.output.data() + t.first, s.reference, publishMedium( s, i ), dt,
 									   normal, h, received, c.open(), std::numeric_limits<double>::infinity(),
 									   passage( s, i - 1, 1 ) ? flowAt( s, i - 1 ) : nullptr,
 									   passage( s, i - side, side ) ? flowAt( s, i - side ) : nullptr, -1, {},
@@ -1080,9 +1088,9 @@ class StreetFilm {
 public:
 	static constexpr size_t maxWords = count + 2;
 	static constexpr size_t maxSurveyWords = street_film::surveyLimit() + 1;
-	static constexpr int intervals = SimulationHz / 15;
+	static constexpr int intervals = SimulationHz / street_film::exchangeHz();
 	static constexpr float reachCm = side * .5f * pitch;
-	static_assert( intervals * 15 == SimulationHz );
+	static_assert( intervals * street_film::exchangeHz() == SimulationHz );
 	explicit StreetFilm( const Profile* source = &resources::StreetFlow::Setts, liquids::Placement liquid = {} )
 		: field( source ) {
 		state().bank.source.bind( liquid );

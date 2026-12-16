@@ -18,6 +18,9 @@ using std::floor;
 using std::max;
 using std::min;
 #endif
+inline constexpr int exchangeHz() {
+	return 15;
+}
 inline constexpr int width() {
 	return 156;
 }
@@ -55,6 +58,9 @@ struct Sample {
 	float exposedFraction, exposedMm;
 	float floorCm, levelCm, coverage, skyFraction, foam;
 	float grainMm; // Unresolved hydraulic roughness. A negative value means unavailable.
+	// Same liquid as the local column (temperature and composition included).
+	// Older and aggregate readers identify an absent measurement with zero nu.
+	float nuMm2s = 0.f, tensionOverDensityMm3s2 = 0.f;
 };
 inline Pair velocity( Record q ) {
 	return q.x > 0 ? Pair{ q.z, q.w } : Pair{};
@@ -246,11 +252,11 @@ inline Sample readSurvey(
 	const auto coat = coating( b.z );
 	const float wet = min( 1.f, ( 10.f * depth + held ) * abs( header.w ) );
 	const Pair slip = depth > 0.f ? Pair{ a.z, a.w } : Pair{};
-	return { true,		  depth,	held,
-			 wet,		  slip,		coat.cover,
-			 visible,	  floorCm,	a.y > 0.f ? a.x : floorCm,
-			 a.y,		  coat.sky, depth > 0.f ? b.w : 0.f,
-			 coat.grainMm };
+	return { true,		   depth,	 held,
+			 wet,		   slip,	 coat.cover,
+			 visible,	   floorCm,	 a.y > 0.f ? a.x : floorCm,
+			 a.y,		   coat.sky, depth > 0.f ? b.w : 0.f,
+			 coat.grainMm, page.z,	 page.w };
 }
 
 inline Sample readFilmAt(
