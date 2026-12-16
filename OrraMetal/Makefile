@@ -49,6 +49,7 @@ TEST_NAMES += ContactExchangeTest TravelWitness FabricResponseTest GuardTransfer
 TEST_NAMES += TensileLinkTest FabricConditionTest FabricContactTest WallPatchTest ArrestSurfaceTest
 TEST_NAMES += ForcePathTest
 TEST_NAMES += GuardWallTest
+TEST_NAMES += UpperCurveTest
 TEST_NAMES += PaviorTest
 TEST_NAMES += PavementSectionTest SurfaceLiquidTest LayerExchangeTest
 TEST_NAMES += PavementFlowTest PoreSurfaceTest
