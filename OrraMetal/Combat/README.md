@@ -4,6 +4,8 @@
 
 ## Research index
 
+[The weight after the catch](Research/Upper.md#the-weight-after-the-catch) pairs a sustained press with its zero-load control and traces a separate launch through the loaded wrist. The [paired wires](../../Previews/Reviews/Combat/Nell-Fall-04/Weight-Wire.html) and two earlier films have distinct build histories.
+
 [From impact to a supported rise](Research/Upper.md#from-impact-to-a-supported-rise) follows a protected launch, recontact during the overhead strike, the rolling knee and foot transfer, with a [dressed control](../../Previews/Reviews/Combat/Nell-Fall-03/Shield344.mp4) and [paired histories](../../Previews/Reviews/Combat/Nell-Fall-03/Weight-Wire.html).
 
 [What supports the hand after a guard breaks](Research/Upper.md#what-supports-the-hand-after-a-guard-breaks) compares [the full launch](../../Previews/Reviews/Combat/Nell-Fall-02/Weight-Wire.html) with [an isolated downward hit](../../Previews/Reviews/Combat/Nell-Fall-02/Press/Weight-Wire.html). It traces the fitted Metal contacts, separation, joint impulses and a rejected recording.

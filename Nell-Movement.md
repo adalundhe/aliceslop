@@ -2,6 +2,8 @@
 
 ## Reading the shoulders and retreat in the upper movement
 
+[The weight after the catch](OrraMetal/Combat/Research/Upper.md#the-weight-after-the-catch) compares the [open and guarded wires](Previews/Reviews/Combat/Nell-Fall-04/Weight-Wire.html) from approach through release. The [earlier shield film](Previews/Reviews/Combat/Nell-Fall-04/Guard369.mp4) still has the gap. A later contact solve closes it. A raised blade, the rotating landing and cloth lifting off the paving remain under review.
+
 [Flight, a second contact and the attempted rise](OrraMetal/Combat/Research/Upper.md#from-impact-to-a-supported-rise) pairs the [dressed return control](Previews/Reviews/Combat/Nell-Fall-03/Shield344.mp4) with the [first two complete wire histories](Previews/Reviews/Combat/Nell-Fall-03/Weight-Wire.html). The first rising leg still comes in too straight and pulls the pelvis up early. The follow-through study separates an actual return to the body from continuous support and from the release of old compression.
 
 [Loss of support and the downward press](OrraMetal/Combat/Research/Upper.md#what-supports-the-hand-after-a-guard-breaks) follows the first strike, flight, floor contacts, guard collapse and attempted rise. The [full exchange](Previews/Reviews/Combat/Nell-Fall-02/Weight-Wire.html) and the [isolated overhead comparison](Previews/Reviews/Combat/Nell-Fall-02/Press/Weight-Wire.html) cover 900 native steps each. They show the sword propping the palm up and an overly rigid recovery. The original return input remains in the refusal check.
