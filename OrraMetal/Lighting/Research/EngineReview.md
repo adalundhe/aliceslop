@@ -100,3 +100,35 @@ In the matched Bell shots `Bell449A` and `Bell449B`, changing the finite lamp in
 ### Recording the physical lens
 
 The original Frontier test recorded one key for six frames with changes in focus, aperture, roll, flags and sensor width. The corrected recorder keeps all six. Its tests also reject timestamps before the origin and out of order. The two engine and test paths are listed in `Take455-Mounted.json` beside the lighting receipt. The private game adapter retains the director's pose, lens and camera owner on the command clock. Across 360 constructed views the largest projection discrepancy was 0.00148 px. A mirrored view and a changed owner generation were both rejected. A sparse 30 Hz profile retained the cut. Live delivery and full game replay require separate evidence.
+
+## Camera reproduction and scene reflections, 17 December 2026
+
+### Camera and shutter
+
+In private build `a4dbded34d7c`, [Opening472](../../../Previews/Reviews/Lighting/Frontier-472/Opening472.mp4) and the [replay](../../../Previews/Reviews/Lighting/Frontier-472/Return472.mp4) use the game camera, physical lens and Frontier take on the same 360 input commands. The configuration requested 30 keys per second, two simulation inputs per rendered frame and 60 frames per second. The lens was open for 1/120 s. The reported 11-surface CookeSpeedPanchro prescription had 18 reflection pairs, a 35.9817 mm setting and an f/8 aperture. The input tape starts with digest `3716692215ff`. The engine camera track independently starts with `0bf3f874e411`.
+
+The camera checked all 180 submitted views against the 90 sparse keys and original commands. The maximum projection error was 0.000245 pixels. All 180 decoded frame pairs and all 144,000 stereo sample frames matched. At reduced size the hand crosses the figure’s outline and returns. This is a 960 × 540 single-sample scripted recording on the software backend. It offers no evidence of storm optics or display cadence. The locked desktop supplied no valid presentation times in the last live check.
+
+### Following a measured reflection into the scene
+
+The old half-precision surface encoding coupled roughness to coverage. The revised engine packs the transfer and width at scales that preserve both when the rasterizer resolves partially covered pixels. In the original fast-math control 2,180 of 10,240 samples failed across 1×, 2× and 4× MSAA. On the replacement, the largest narrow-width error at 4× MSAA was 0.000293. The controlled 0.02, 0.032 and 0.05 inputs survived as 0.01999, 0.03198 and 0.04996 on Bell Street. Only 11 of 921,600 displayed pixels differed by at least five code values between the 0.02 and 0.05 cases. This was an inadequate visual result.
+
+The material had provided the wet interface normal, an angular width and a fallback sky field. The reflection shader treated those inputs as evidence that the scene itself had already been integrated over the specular lobe. It sampled one direction as if every measured surface were a mirror. On a 256 × 144 control, all 9,216 recorded rays through the measured patch at 0.02 matched those at zero. A private correction uses the engine GGX sampler for the actual scene trace. At full trace resolution, the median Euclidean differences from the mirror direction were 0, 0.000778, 0.001995 and 0.004858 for roughness 0, 0.02, 0.032 and 0.05. At half dimensions the medians over 2,304 rays were 0, 0.000784, 0.002001 and 0.004867. These are unit-vector differences, not measurements of the final contrast.
+
+### What suppresses the lamp
+
+[Standard](../../../Previews/Reviews/Lighting/Bell-Filter-488/Standard-0015.png), [history only](../../../Previews/Reviews/Lighting/Bell-Filter-488/HistoryOnly-0015.png), [spatial only](../../../Previews/Reviews/Lighting/Bell-Filter-488/SpatialOnly-0015.png), [neither](../../../Previews/Reviews/Lighting/Bell-Filter-488/Neither-0015.png) and [full trace grid](../../../Previews/Reviews/Lighting/Bell-Filter-488/FullResolution-0015.png) are controls on the earlier private build `bd4da5dc888f`. Each used Bell Street, site 0, zoom 1, yaw .635, climate 104, 1280 × 720 and four MSAA samples. The forecast accumulated 6.036212336 m³ of mobile water across the domain. These images still use the earlier analytical road. The two pictures retained per run are frames 14 and 15 of 16. Raw primary, colour before composition, reflection source, depth and measured surface match exactly between variants at both frames. No water struck the lens during these takes.
+
+| Change from standard | Pixels differing by at least five codes at frame 14 | At frame 15 | Median whole GPU submission, ms |
+| --- | ---: | ---: | ---: |
+| Standard | 0 | 0 | 26.434 |
+| Full trace grid | 707 | 764 | 28.402 |
+| Disable spatial filter | 171 | 144 | 26.806 |
+| Disable history | 3,417 | 3,664 | 27.833 |
+| Disable both | 5,339 | 5,625 | 26.837 |
+
+The broken amber highlights to the left of the skirt coalesce into a soft patch under history. Isolated bright pixels are also more obvious when it is disabled. The native controls used the ordinary configuration registry. The private filter change keeps a stationary incident sample within the history clamp and uses projected angular support for spatial filtering. On the Metal point-source test the old filter returned 1.173828 after eight samples of radiance 4. The corrected output stayed at 4 and cleared to 0 on a cut. A rough, distant surface still spread the point. Native motion and cost need independent confirmation on the fitted street.
+
+### Clothing response
+
+The previous fabric response returned 1.337624 in a numerical hemisphere test and changed by up to 34.02% when interchanging incident and viewing directions. Removing the roughness floor alone was insufficient. The corrected Charlie response uses a reproducible directional energy integral with symmetric normalization. The maximum in 108 Metal controls was 0.999259, with a maximum reciprocal discrepancy of 0.00221%. Fibre and sheen controls retained a distinct response across narrow material widths. See `Energy482-Mounted.json` and `Reflect475-Mounted.json` in `Saved/OrraMetal/Lighting/Iteration150` for exact working-tree receipts. Actor appearance in gameplay needs a separate check against the current character assembly.
