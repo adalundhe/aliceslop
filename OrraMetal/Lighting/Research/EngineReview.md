@@ -132,3 +132,36 @@ The broken amber highlights to the left of the skirt coalesce into a soft patch 
 ### Clothing response
 
 The previous fabric response returned 1.337624 in a numerical hemisphere test and changed by up to 34.02% when interchanging incident and viewing directions. Removing the roughness floor alone was insufficient. The corrected Charlie response uses a reproducible directional energy integral with symmetric normalization. The maximum in 108 Metal controls was 0.999259, with a maximum reciprocal discrepancy of 0.00221%. Fibre and sheen controls retained a distinct response across narrow material widths. See `Energy482-Mounted.json` and `Reflect475-Mounted.json` in `Saved/OrraMetal/Lighting/Iteration150` for exact working-tree receipts. Actor appearance in gameplay needs a separate check against the current character assembly.
+
+## Lens arrivals and measured street reflections, 17 December 2026
+
+### Bell Street recordings
+
+The private optical builds retained the play camera, weather, exposure and incoming liquid. All three short passes ran at 1280 × 720, four samples, 60 recorded pictures per second, software rays, climate 104 and yaw −1.50. The game reported 36 mm, f/8, 1/120 s, 11 prescription surfaces and 18 selected ghost pairs. Each file contains 286 pictures. The elapsed time is too short to estimate the hourly intensity or the average number of hits per minute.
+
+| Profile | Change to the registry | Primary hits | Water admitted (mm³) |
+|---|---|---:|---:|
+| [As authored](../../../Previews/Reviews/Lighting/Bell-Frontier-504/Ordinary.mp4) | None | 3 | 2.13698 |
+| [Staggered group](../../../Previews/Reviews/Lighting/Bell-Grouped-510/Staggered.mp4) | Single and pair probabilities zero, both follow fractions 0.22 | 3 | 2.67051 |
+| [Separate hits](../../../Previews/Reviews/Lighting/Bell-Split-510/Spaced.mp4) | Single probability one, pair probability zero | 3 | 1.66552 |
+
+A group changes the intervals during which an incoming drop can reach the glass. It cannot deliver water on its own. The independent 120 s tests of the default profile counted 0, 2, 5.5, 10.5, 16.5 and 21.5 hits/min at 4 m/s and 0, 2, 7, 14, 23 and 29.5 at 9 m/s for rain fractions 0, 0.06, 0.25, 0.50, 0.80 and 1.00. The covered control stayed dry throughout. These are deterministic simulations. They do not prescribe a quota in drizzle or shelter.
+
+The longer [initial take](../../../Previews/Reviews/Lighting/Bell-Long-511/Spaced.mp4) and [revised take](../../../Previews/Reviews/Lighting/Bell-Spread-519/Spaced.mp4) follow the same walk through all 424 frames. The latter starts with a volume-matched footprint and lets the rim advance before recoil. The four inputs at ticks 96, 383, 521 and 746 deliver 2.42836 mm³ in total. The revised run retains 1.61329, evaporates 0.00073 and sheds 0.81434 mm³. One pair rejoins. The first two impacts are hard to pick out over the pavement. During the third impact the coat makes the [opening lobes and slender branches](../../../Previews/Reviews/Lighting/Bell-Spread-519/Impact.png) legible. Two trails are nearly parallel. The fourth stretches down through the lower edge. Increasing all sizes would also exaggerate that large foreground shape.
+
+### What costs time on the fitted road
+
+Four private controls used Bell at site 0, yaw 0.635, climate 104, 1280 × 720, four samples, and a 16-frame fixed-camera capture. The last two frames include the target readback. Times below are GPU medians in milliseconds across 16 submissions on the M5 Max. Named intervals can overlap. These figures do not measure display cadence.
+
+| Build and backend | Opaque fragment | Reflection trace and filter | Whole submission |
+|---|---:|---:|---:|
+| 496 software | 239.53 | 6.83 | 252.17 |
+| 507 software, diagnostic omission | 119.61 | 6.59 | 132.39 |
+| 496 hardware | 1404.18 | 6.21 | 1424.60 |
+| 507 hardware, diagnostic omission | 965.75 | 5.59 | 976.25 |
+
+The negative control excludes the refracted bed intersection and the second material lookup. It loses part of the optical result and cannot ship. Significant cost remains in the opaque pass even with this loss. Changing the hybrid filter alone cannot recover this budget.
+
+The exotic material shader lost distinct narrow widths in its slope and denominator limits. The normal-incidence GGX specular kernel returned 198.94 at each of 0.020, 0.032 and 0.050. After correcting the width treatment, its values were 497359, 75891 and 12732 on CPU and Metal. These are kernel values in inverse steradians. The actual image integrates a solid angle and also depends on the incident light, visibility and view direction. Under the same Bell camera, correcting the off-screen sampling footprint changed only seven pixels by five code values in the final 1280 × 720 image at frame 15. The difference is difficult to see.
+
+The adoption receipts for the shared engine files are `Filter489-Mounted.json`, `Finish500-Mounted.json` and `Steps515-Mounted.json` under `Saved/OrraMetal/Lighting/Iteration150`. The recorded camera and road variants above are isolated builds. They do not establish final integration, live presentation, or visibility on a different street.
