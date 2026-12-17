@@ -2,6 +2,8 @@
 
 ## Reading the shoulders and retreat in the upper movement
 
+The [four-blow comparison](OrraMetal/Combat/Research/Upper.md#the-four-contacts-at-game-scale) follows both input histories through their last picture. The [offline viewer](Previews/Reviews/Combat/Nell-Contact-17/Nell-Contact-Frames.html) starts on the downward stroke. The [multi-angle wire](Previews/Reviews/Combat/Nell-Contact-17/Contact-Wire.html) shows where the support moves. The contact still reads poorly at normal scale, particularly when Nell folds below the raised shield and when her wrist rises after an unguarded hit.
+
 The [contact and wrist record](OrraMetal/Combat/Research/Upper.md#separating-a-pass-a-break-and-a-body-contact) compares the [six-second native pass](Previews/Reviews/Combat/Nell-Impact-15/Guarded.mp4) with the unguarded input. The first guard breaks, the closing hand misses, the next contact is intercepted and the last reaches Nell's head. I’m checking the direction of the recovery step and the transition out of the relaxed wrist. These are separate from the crouch and resting gesture.
 
 The [upper movement study](OrraMetal/Combat/Research/Upper.md#the-end-of-the-rise) matches the requested maximum to the outer rim and fitted brow. [Turn the numbered wire study](Previews/Reviews/Combat/Nell-Upper-12/Nell-Upper.html) or [play both leads and the short interruption](Previews/Reviews/Combat/Nell-Upper-12/Nell-Upper.mp4). In the subsequent dressed trial the glove still travels across the eyes. The notes also cover the measured transfer after contact and the shared engine’s two-foot support calculation.

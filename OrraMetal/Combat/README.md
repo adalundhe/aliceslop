@@ -4,6 +4,8 @@
 
 ## Research index
 
+[Where the palm meets the guard](Research/Upper.md#the-four-contacts-at-game-scale) compares eight first crossings, the 120 Hz responses and their first 60 Hz pictures in two [complete game runs](../../Previews/Reviews/Combat/Nell-Contact-17/Nell-Contact-Frames.html). The [movement study](Research/Upper.md#published-measurements-and-new-controls) separates mechanical displacement, postural response, intentional cover and the input sample. A background overlap can still leave only a narrow rim visibly touching.
+
 [Direct and interrupted contact](Research/Upper.md#direct-contact-and-passive-clearance) follows one physical receipt from the registered surface through the next step. The [three-case fitted comparison](Research/Upper.md#a-controlled-recovery) separates a miss, a held load and a broken hold. See the [ordered movement sources](Research/Upper.md#following-the-hand-through-release) for the timing of the hand relative to the step.
 
 [Shoulder pivot, hand closure and follow-through](Research/Upper.md#left-hand-from-rest-to-full-closure--16-december) follows the measured hand and sleeve through both leads, the interrupted input and the return. The curve tests and the dressed motion check different things.
