@@ -65,3 +65,24 @@ I compared the native `bc3c67be` and `54d3b732` street replays at 1280 × 720. B
 The three-second live pass recorded 52 submissions and 50 presentations on the M5 Max. The 49 presentation intervals had a median of 54.167 ms and a 95th percentile of 70.833 ms. The exported 180 frames describe replay coverage only. I reviewed the replay in order at reduced scale and looked more closely at pictures 86–97. This take leaves distance shimmer, hand movement and rain visibility as separate questions.
 
 The two added lens kernels need six resident lens programs in total. The old four-program resize assertion caught the change. The pilot still requires every lens program to be reused after resize with zero fallback requests. The sensor retains five programs. The lens received a separate controlled integration build. The 14 shared lighting and test paths from the stage lighting and radiance work landed in the working tree without disturbing the staged migration.
+
+## Shutter interval and reflection width, 17 December 2026
+
+### Two exposures of Bell Street
+
+The private camera build `cffa9ed65d31` recorded 286 consecutive pictures at 1280 × 720, 60 Hz. Both runs used `--walk --contact-trace --climate 104 --site 0 --yaw -1.50 --width 1280 --rays software`. The scene camera used the Frontier Cooke Speed Panchro prescription with its effective 36 mm setting, f/8 and an 18-pair lens. The second run set the sensor shutter angle to 90° through the session registry. The first used 180°. Sensor gain changed from 0.48 to 0.24. No exposure correction was applied. The captures in `Previews/Reviews/Lighting/Bell-Shutter-437` are unedited and have separate video digests.
+
+| Shutter | File | SHA-256 | Median / p95 GPU export ms |
+| --- | --- | --- | --- |
+| 180° | Bell417-180.mp4 | `989f60b2fab162da04a6b593ab0eae0908ba6ea16d249e8b29c2862850a351fb` | 21.670 / 26.508 |
+| 90° | Bell417-90.mp4 | `d6eb03aeb6505364e4cc17833e80cb578c4ca1f78957dc7d4186539b6aa16ae9` | 21.203 / 24.576 |
+
+Both runs report 18,179 particle births, 16,223 solid contacts and the same outlet and scene summaries. The cover diverts 216 of 219 incoming drops. Three reach the glass. Two exit, none merge and the last film stamp is `3f75a18afb418a5c`. The mass ledger in mm³ reports 2.13698 incoming, 0.89506 held, 1.24137 drained and 0.00055 evaporated. Neither film establishes a minute-long rate or live presentation.
+
+I reviewed both complete exports in order at reduced size and inspected consecutive close views. At the upper windows a glint appears around frames 74–79 and then sits at the tip of a dark bead. At the lower right a broad mark appears around frame 87. It leans down to the right before narrowing at the top. A long thread remains at the end. The early appearance against the dark façade is ambiguous, the third impact is hard to locate and I cannot distinguish an independent secondary splash. The 90° run darkens the background. Changing shutter duration alone does little for that silhouette. These recordings predate the finite-source shader correction.
+
+### Independent optical checks
+
+In the private finite-source test the original Metal emitter fails at perceptual roughness 0.02. A source with angular sine 0.00001 produces 6.57665 against the analytic result 19891.262. After the correction the largest relative discrepancy over 28 combinations of angular size and surface roughness is 7.21 × 10⁻⁶. Large emitters still spread the reflected energy. The paired shader and integration checks must retain source power, occlusion and exposure.
+
+A separate private engine test reads the traced film width from the actual RG16Float output. At full coverage, settings 0.020, 0.032 and 0.050 give 0.0200043, 0.0320129 and 0.0499878. The dry material remains 0.375. The direct-light and material probes agree within 0.032% over 180 inputs per Metal math mode. These checks do not establish visibility on the street. The active shared camera capture `21d4a82ab6f0` and replay agree across all 180 recorded pictures. The live attempt returned no nonzero presentation timestamps in 94 callbacks, so there is no live frame rate for that run.
