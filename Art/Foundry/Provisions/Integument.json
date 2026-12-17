@@ -1,0 +1,2430 @@
+[
+ {
+  "key": "WristIslands",
+  "book": "Integument",
+  "name": "Inner wrist, crossed lines",
+  "composition": "Hair-bearing skin over a shallow bed of fat",
+  "family": "Limb skin",
+  "structure": "Flexible rhombi with short oblique closures",
+  "placement": "Inner wrist on the flesh side of a cuff",
+  "finish": "Pale skin with cooler margins and faint freckling",
+  "tones": [
+   "85463d",
+   "b1705d",
+   "d89c84",
+   "edc4a8"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.014799999999999999,
+  "cm": [
+   3.6,
+   2.4,
+   0.014799999999999999
+  ],
+  "largeMm": 14.6,
+  "midMm": 2.147,
+  "fineMm": 0.347,
+  "process": "study_skin_fold",
+  "runs": 14,
+  "offset": 0.5,
+  "warpFraction": 0.106,
+  "ior": 1.401,
+  "settings": {
+   "subsurface": 0.371,
+   "subsurfaceMm": 1.28,
+   "anisotropy": 0.131,
+   "coat": 0.01
+  },
+  "low": 0.321,
+  "high": 0.735,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "ff6120db-ea59-5e27-9828-02a6a0508a09",
+  "componentUuid": "21cd8069-7d26-5b51-b1ac-0ab2da7e4d6c",
+  "layerUuid": "9eb5108c-1e8f-5cf7-901e-d7f3c3dc7a8a",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://orbi.uliege.be/bitstream/2268/8627/1/FROM%20SKIN.pdf#page=2",
+   "https://dermnetnz.org/cme/principles/structure-of-the-epidermis"
+  ],
+  "evidence": "Crossed lines intersect to enclose small irregular fields. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "711fd2b4-5246-59b9-974c-cd1a6f3276ec",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.48,
+    0.47
+   ],
+   "opposite": null,
+   "phase": "resting",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 14,
+    "warp": 0.106,
+    "bearing": 12,
+    "cross": 19,
+    "cut": 0.067,
+    "spots": 0.134,
+    "microstructure": {
+     "kind": "MicroOrganicDermal",
+     "seedScope": "component",
+     "pitchMm": [
+      0.276,
+      0.832
+     ],
+     "depthMm": 0.039,
+     "aspect": 0.45,
+     "contrast": 0.34,
+     "density": 0.39,
+     "roughness": 0.418,
+     "tint": [
+      0.93,
+      0.831,
+      0.786
+     ],
+     "sheen": 0.461
+    },
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "fe1f81a7aa6ddf9317222f1f7abe0284197cd9d675dc6a7183bf7001605c1daf",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.014799999999999999,
+   "specularIOR": 1.4010000228881836,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3709999918937683,
+   "subsurfaceScale": 0.128,
+   "specularAnisotropy": 0.13099999725818634,
+   "coat": 0.009999999776482582,
+   "surface": "MaterialWristIslands",
+   "pigment": "MaterialWristIslandsBody.outColor",
+   "parameters": "MaterialWristIslandsRead.output"
+  }
+ },
+ {
+  "key": "ArmMacules",
+  "book": "Integument",
+  "name": "Forearm, scattered macules",
+  "composition": "Fine ridges between coloured patches",
+  "family": "Limb skin",
+  "structure": "Long oblique grooves meeting cropped cross lines",
+  "placement": "Outside of forearm behind the cuff",
+  "finish": "Copper undertone broken by isolated brown clusters",
+  "tones": [
+   "4a2419",
+   "794330",
+   "a16346",
+   "ce9064"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.0166,
+  "cm": [
+   3.6,
+   2.4,
+   0.0166
+  ],
+  "largeMm": 15.1,
+  "midMm": 1.748,
+  "fineMm": 0.279,
+  "process": "study_skin_fold",
+  "runs": 16,
+  "offset": 0.5,
+  "warpFraction": 0.135,
+  "ior": 1.416,
+  "settings": {
+   "subsurface": 0.311,
+   "subsurfaceMm": 1.17,
+   "anisotropy": 0.132,
+   "coat": 0.004
+  },
+  "low": 0.332,
+  "high": 0.718,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "2e50f573-4e75-5a99-bdb9-30458ee5f0a0",
+  "componentUuid": "9ebfbeef-53d9-58a7-a7ce-2e015a1aa37c",
+  "layerUuid": "bad60433-0792-5322-9e53-4d88a09165d2",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://orbi.uliege.be/bitstream/2268/8627/1/FROM%20SKIN.pdf#page=2",
+   "https://dermnetnz.org/cme/principles/structure-of-the-epidermis"
+  ],
+  "evidence": "The scale and bearing of lines vary across the body. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "db622ec9-5c0f-55c4-be2a-af8f81031b66",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.48,
+    0.47
+   ],
+   "opposite": null,
+   "phase": "exposed",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 16,
+    "warp": 0.135,
+    "bearing": -32,
+    "cross": 23,
+    "cut": 0.076,
+    "spots": 0.391,
+    "microstructure": {
+     "kind": "MicroOrganicDermal",
+     "seedScope": "component",
+     "pitchMm": [
+      0.243,
+      0.739
+     ],
+     "depthMm": 0.031,
+     "aspect": 0.49,
+     "contrast": 0.26,
+     "density": 0.53,
+     "roughness": 0.387,
+     "tint": [
+      0.83,
+      0.633,
+      0.537
+     ],
+     "sheen": 0.418
+    },
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "c0c8fc5822bfdbe4cb159bfc4a3501e4486cc8b914a631ef05f2b3ab8b8462a6",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.0166,
+   "specularIOR": 1.4160000085830688,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3109999895095825,
+   "subsurfaceScale": 0.11699999999999999,
+   "specularAnisotropy": 0.13199999928474426,
+   "coat": 0.004000000189989805,
+   "surface": "MaterialArmMacules",
+   "pigment": "MaterialArmMaculesBody.outColor",
+   "parameters": "MaterialArmMaculesRead.output"
+  }
+ },
+ {
+  "key": "KnuckleFurrows",
+  "book": "Integument",
+  "name": "Back of hand, fine folds",
+  "composition": "Loosely folded skin on the back of the hand",
+  "family": "Flexing skin",
+  "structure": "Dominant almost parallel creases tapering to the sides",
+  "placement": "Over the metacarpals and between raised tendons",
+  "finish": "Deep umber, small warmer islands and dry flanks",
+  "tones": [
+   "261314",
+   "4c2a21",
+   "704838",
+   "93624a"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.020200000000000003,
+  "cm": [
+   3.6,
+   2.4,
+   0.020200000000000003
+  ],
+  "largeMm": 8.91,
+  "midMm": 1.88,
+  "fineMm": 0.319,
+  "process": "study_skin_fold",
+  "runs": 17,
+  "offset": 0.5,
+  "warpFraction": 0.152,
+  "ior": 1.425,
+  "settings": {
+   "subsurface": 0.214,
+   "subsurfaceMm": 0.761,
+   "anisotropy": 0.203,
+   "coat": 0.002
+  },
+  "low": 0.391,
+  "high": 0.789,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "84abc128-5e11-5598-b366-8728fce77b25",
+  "componentUuid": "f6f0acea-6a99-5165-bb2b-5abee7d046be",
+  "layerUuid": "6aa6cdeb-04b6-55a4-96a6-3e480af61c49",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://orbi.uliege.be/bitstream/2268/8627/1/FROM%20SKIN.pdf#page=2",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1571049/"
+  ],
+  "evidence": "Anisotropy can increase with age. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "d9e8cacb-71ba-5c16-9d0b-c45f2c1aaef2",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.48,
+    0.47
+   ],
+   "opposite": null,
+   "phase": "mature",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 17,
+    "warp": 0.152,
+    "bearing": -8,
+    "cross": 10,
+    "cut": 0.113,
+    "spots": 0.175,
+    "microstructure": {
+     "kind": "MicroOrganicDermal",
+     "seedScope": "component",
+     "pitchMm": [
+      0.317,
+      0.943
+     ],
+     "depthMm": 0.051,
+     "aspect": 0.67,
+     "contrast": 0.424,
+     "density": 0.26,
+     "roughness": 0.47,
+     "tint": [
+      0.96,
+      0.865,
+      0.798
+     ],
+     "sheen": 0.258
+    },
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "6fa813b372ac3754fc08103ae149b49a616f49fe3dfeee531b7d380645fc776a",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.020200000000000003,
+   "specularIOR": 1.4249999523162842,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.21400000154972076,
+   "subsurfaceScale": 0.0761,
+   "specularAnisotropy": 0.2029999941587448,
+   "coat": 0.0020000000949949026,
+   "surface": "MaterialKnuckleFurrows",
+   "pigment": "MaterialKnuckleFurrowsBody.outColor",
+   "parameters": "MaterialKnuckleFurrowsRead.output"
+  }
+ },
+ {
+  "key": "ElbowPleats",
+  "book": "Integument",
+  "name": "Elbow, dry fan",
+  "composition": "Plates between deep lines under repeated bending",
+  "family": "Flexing skin",
+  "structure": "Broad deep gathering with short transverse branches",
+  "placement": "Outer elbow beneath a rolled sleeve",
+  "finish": "Amber grey valleys beneath lighter exposed shoulders",
+  "tones": [
+   "603321",
+   "834b37",
+   "a36c4f",
+   "c89669"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.0439,
+  "cm": [
+   3.6,
+   2.4,
+   0.0439
+  ],
+  "largeMm": 12.1,
+  "midMm": 2.18,
+  "fineMm": 0.351,
+  "process": "study_skin_fold",
+  "runs": 8,
+  "offset": 0.5,
+  "warpFraction": 0.255,
+  "ior": 1.425,
+  "settings": {
+   "subsurface": 0.214,
+   "subsurfaceMm": 0.761,
+   "anisotropy": 0.203,
+   "coat": 0.002
+  },
+  "low": 0.391,
+  "high": 0.789,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "1bbd2ed6-17c4-5f36-a475-f10c068e7f46",
+  "componentUuid": "8437b5c5-c1da-513a-a788-81f969a736a2",
+  "layerUuid": "14d0923b-0b23-5682-88ca-f76033d786cc",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://orbi.uliege.be/bitstream/2268/8627/1/FROM%20SKIN.pdf#page=2",
+   "https://dermnetnz.org/cme/principles/structure-of-the-epidermis"
+  ],
+  "evidence": "Line direction follows local folds. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "ae51186c-1c8b-5093-b7e1-d4ed19ba9afd",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.48,
+    0.47
+   ],
+   "opposite": null,
+   "phase": "creased",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 8,
+    "warp": 0.255,
+    "bearing": 21,
+    "cross": 13,
+    "cut": 0.139,
+    "spots": 0.266,
+    "microstructure": {
+     "kind": "MicroOrganicDermal",
+     "seedScope": "component",
+     "pitchMm": [
+      0.317,
+      0.943
+     ],
+     "depthMm": 0.051,
+     "aspect": 0.67,
+     "contrast": 0.424,
+     "density": 0.26,
+     "roughness": 0.47,
+     "tint": [
+      0.96,
+      0.865,
+      0.798
+     ],
+     "sheen": 0.258
+    },
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "e9dccaf5f645f05f62db0282e598801b8d75698b8d734fd5da3b2d10e491e279",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.0439,
+   "specularIOR": 1.4249999523162842,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.21400000154972076,
+   "subsurfaceScale": 0.0761,
+   "specularAnisotropy": 0.2029999941587448,
+   "coat": 0.0020000000949949026,
+   "surface": "MaterialElbowPleats",
+   "pigment": "MaterialElbowPleatsBody.outColor",
+   "parameters": "MaterialElbowPleatsRead.output"
+  }
+ },
+ {
+  "key": "CheekLustre",
+  "book": "Integument",
+  "name": "Cheek, local sheen",
+  "composition": "Thin uneven lipid mantle beside small follicles",
+  "family": "Sebaceous skin",
+  "structure": "Short soft plateaux enclosed by weak crossing lines",
+  "placement": "Cheek between the outer nose and cheekbone",
+  "finish": "A narrow oily field over a rose and tawny base",
+  "tones": [
+   "662e28",
+   "994d42",
+   "c4775f",
+   "e1a38b"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.0106,
+  "cm": [
+   3.6,
+   2.4,
+   0.0106
+  ],
+  "largeMm": 10.47,
+  "midMm": 1.54,
+  "fineMm": 0.255,
+  "process": "study_skin_sheen",
+  "runs": 17,
+  "offset": 0.43,
+  "warpFraction": 0.073,
+  "ior": 1.436,
+  "settings": {
+   "subsurface": 0.34,
+   "subsurfaceMm": 0.942,
+   "anisotropy": 0.115,
+   "coat": 0.069
+  },
+  "low": 0.232,
+  "high": 0.584,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "18fda538-913a-5baa-8920-ea1c03368510",
+  "componentUuid": "e319736a-2279-5085-9add-01bd636fee69",
+  "layerUuid": "57b65a74-5c9c-55c5-9abe-7a9034c26089",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://dermnetnz.org/topics/seborrhoea",
+   "https://dermnetnz.org/cme/principles/structure-of-the-epidermis"
+  ],
+  "evidence": "Sebum changes the surface sheen. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "7f1aa5a4-4921-5b72-b723-a05357ba80a0",
+   "side": 1,
+   "position": [
+    0.43,
+    0.49,
+    0.34,
+    0.61
+   ],
+   "opposite": null,
+   "phase": "fresh",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 17,
+    "warp": 0.073,
+    "bearing": 18,
+    "cross": 21,
+    "cut": 0.061,
+    "spots": 0.189,
+    "microstructure": {
+     "kind": "MicroOrganicDermal",
+     "seedScope": "component",
+     "pitchMm": [
+      0.392,
+      1.047
+     ],
+     "depthMm": 0.061,
+     "aspect": 0.282,
+     "contrast": 0.415,
+     "density": 0.638,
+     "roughness": 0.312,
+     "tint": [
+      0.95,
+      0.805,
+      0.667
+     ],
+     "sheen": 0.514
+    },
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "34656e673b77bb0b9610de3e3209781abf4a306d2cba410838aa006fdbf0ddf6",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.0106,
+   "specularIOR": 1.4359999895095825,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3400000035762787,
+   "subsurfaceScale": 0.0942,
+   "specularAnisotropy": 0.11500000208616257,
+   "coat": 0.0689999982714653,
+   "surface": "MaterialCheekLustre",
+   "pigment": "MaterialCheekLustreBody.outColor",
+   "parameters": "MaterialCheekLustreRead.output"
+  }
+ },
+ {
+  "key": "BrowGrease",
+  "book": "Integument",
+  "name": "Forehead, soiled margin",
+  "composition": "Fine depressions crossing a lipid-rich area",
+  "family": "Sebaceous skin",
+  "structure": "Shallow flexures flatten into a broad glossy band",
+  "placement": "Forehead below a hatband",
+  "finish": "Deep brown under ochre pigment and a dark band of settled specks",
+  "tones": [
+   "301213",
+   "4c221c",
+   "754232",
+   "965e48"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.014199999999999999,
+  "cm": [
+   3.6,
+   2.4,
+   0.014199999999999999
+  ],
+  "largeMm": 16.72,
+  "midMm": 1.293,
+  "fineMm": 0.281,
+  "process": "study_skin_sheen",
+  "runs": 10,
+  "offset": 0.69,
+  "warpFraction": 0.114,
+  "ior": 1.436,
+  "settings": {
+   "subsurface": 0.34,
+   "subsurfaceMm": 0.942,
+   "anisotropy": 0.115,
+   "coat": 0.069
+  },
+  "low": 0.232,
+  "high": 0.584,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "75087eb2-75bb-5d30-bdd1-7e8c5560d0db",
+  "componentUuid": "744121b0-d397-5d25-a541-298378518294",
+  "layerUuid": "f39c6ed4-4884-5338-bd09-74e538f3e517",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://dermnetnz.org/topics/seborrhoea",
+   "https://orbi.uliege.be/bitstream/2268/8627/1/FROM%20SKIN.pdf#page=2"
+  ],
+  "evidence": "Oil across the forehead can collect local dirt. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "78b12921-df90-5ec3-816a-2380912ae397",
+   "side": 1,
+   "position": [
+    0.69,
+    0.366,
+    0.411,
+    0.55
+   ],
+   "opposite": null,
+   "phase": "soiled",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 10,
+    "warp": 0.114,
+    "bearing": -27,
+    "cross": 16,
+    "cut": 0.086,
+    "spots": 0.274,
+    "microstructure": {
+     "kind": "MicroOrganicDermal",
+     "seedScope": "component",
+     "pitchMm": [
+      0.243,
+      0.739
+     ],
+     "depthMm": 0.031,
+     "aspect": 0.49,
+     "contrast": 0.26,
+     "density": 0.53,
+     "roughness": 0.387,
+     "tint": [
+      0.83,
+      0.633,
+      0.537
+     ],
+     "sheen": 0.418
+    },
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "ace71e646fdcba08d84b25164c5f811f148af3a1aaf499a80879baf97992d8cc",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.014199999999999999,
+   "specularIOR": 1.4359999895095825,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3400000035762787,
+   "subsurfaceScale": 0.0942,
+   "specularAnisotropy": 0.11500000208616257,
+   "coat": 0.0689999982714653,
+   "surface": "MaterialBrowGrease",
+   "pigment": "MaterialBrowGreaseBody.outColor",
+   "parameters": "MaterialBrowGreaseRead.output"
+  }
+ },
+ {
+  "key": "CuffScar",
+  "book": "Integument",
+  "name": "Scar, pale flat",
+  "composition": "Altered band crossing the original fold field",
+  "family": "Remodelled skin",
+  "structure": "An irregular tangent with faint local transverse marks",
+  "placement": "At a narrow mark on the inner forearm",
+  "finish": "The normal network ends at the boundary of the smoother band",
+  "tones": [
+   "894a3b",
+   "b4735b",
+   "db9b79",
+   "f0c8ac"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.014799999999999999,
+  "cm": [
+   3.6,
+   2.4,
+   0.014799999999999999
+  ],
+  "largeMm": 12.3,
+  "midMm": 1.72,
+  "fineMm": 0.222,
+  "process": "study_skin_scar",
+  "runs": 14,
+  "offset": 0.488,
+  "warpFraction": 0.114,
+  "ior": 1.401,
+  "settings": {
+   "subsurface": 0.371,
+   "subsurfaceMm": 1.28,
+   "anisotropy": 0.131,
+   "coat": 0.01
+  },
+  "low": 0.321,
+  "high": 0.735,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "bacea22a-1848-5a97-b13b-77a51aa30757",
+  "componentUuid": "514d0e6c-d2cf-573a-a0c7-2eb0854ff222",
+  "layerUuid": "fcf0657f-b189-5c70-aae8-cea4cbe05289",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://orbi.uliege.be/bitstream/2268/8627/1/FROM%20SKIN.pdf#page=2",
+   "https://dermnetnz.org/topics/keloid-and-hypertrophic-scar"
+  ],
+  "evidence": "The tissue surface changes independently of local pigment. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "8cd23282-6099-5c7f-a535-adf9d006b80e",
+   "side": 1,
+   "position": [
+    0.488,
+    0.528,
+    0.395,
+    0.061
+   ],
+   "opposite": null,
+   "phase": "pale flat",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 14,
+    "warp": 0.114,
+    "bearing": 22,
+    "cross": 17,
+    "cut": 0.09,
+    "spots": 0.18,
+    "microstructure": null,
+    "angle": 17,
+    "bends": 3,
+    "sutures": 6,
+    "healed": 0.741,
+    "height": 0.5,
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "b09f230650092f52b3a1d73b33b236e84f85b97e93dd006aafcd38cbb8666671",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.014799999999999999,
+   "specularIOR": 1.4010000228881836,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3709999918937683,
+   "subsurfaceScale": 0.128,
+   "specularAnisotropy": 0.13099999725818634,
+   "coat": 0.009999999776482582,
+   "surface": "MaterialCuffScar",
+   "pigment": "MaterialCuffScarBody.outColor",
+   "parameters": "MaterialCuffScarRead.output"
+  }
+ },
+ {
+  "key": "FlankScar",
+  "book": "Integument",
+  "name": "Scar, raised",
+  "composition": "Altered band crossing the original fold field",
+  "family": "Remodelled skin",
+  "structure": "An irregular tangent with faint local transverse marks",
+  "placement": "Across muscle on the shoulder",
+  "finish": "The normal network ends at the boundary of the smoother band",
+  "tones": [
+   "692630",
+   "943e36",
+   "b67661",
+   "d39876"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.0756,
+  "cm": [
+   3.6,
+   2.4,
+   0.0756
+  ],
+  "largeMm": 13.3,
+  "midMm": 1.72,
+  "fineMm": 0.222,
+  "process": "study_skin_scar",
+  "runs": 14,
+  "offset": 0.531,
+  "warpFraction": 0.114,
+  "ior": 1.424,
+  "settings": {
+   "subsurface": 0.314,
+   "subsurfaceMm": 0.88,
+   "anisotropy": 0.172,
+   "coat": 0.053
+  },
+  "low": 0.285,
+  "high": 0.651,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "86758b5a-48f6-5b8b-970d-161584b092b2",
+  "componentUuid": "72e696fa-6b7c-5ced-b3ba-d998baf7927b",
+  "layerUuid": "3914bbdb-5ac3-56ae-a03d-e6ce5faf8267",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://orbi.uliege.be/bitstream/2268/8627/1/FROM%20SKIN.pdf#page=2",
+   "https://dermnetnz.org/topics/keloid-and-hypertrophic-scar"
+  ],
+  "evidence": "The tissue surface changes independently of local pigment. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "2047eba2-eb58-5a1e-b204-1fa86f4e3712",
+   "side": 1,
+   "position": [
+    0.531,
+    0.472,
+    0.32,
+    0.043
+   ],
+   "opposite": null,
+   "phase": "raised",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 14,
+    "warp": 0.114,
+    "bearing": 22,
+    "cross": 17,
+    "cut": 0.09,
+    "spots": 0.18,
+    "microstructure": null,
+    "angle": -23,
+    "bends": 4,
+    "sutures": 8,
+    "healed": 0.176,
+    "height": 0.844,
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "462a1e4b06bb799e68657aec697fb6e306ebe01fca8a7713399d4b0f1204204c",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.0756,
+   "specularIOR": 1.4240000247955322,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3140000104904175,
+   "subsurfaceScale": 0.08800000000000001,
+   "specularAnisotropy": 0.1720000058412552,
+   "coat": 0.05299999937415123,
+   "surface": "MaterialFlankScar",
+   "pigment": "MaterialFlankScarBody.outColor",
+   "parameters": "MaterialFlankScarRead.output"
+  }
+ },
+ {
+  "key": "ShinScar",
+  "book": "Integument",
+  "name": "Scar, flattened",
+  "composition": "Altered band crossing the original fold field",
+  "family": "Remodelled skin",
+  "structure": "An irregular tangent with faint local transverse marks",
+  "placement": "From the front to the outside of a shin",
+  "finish": "The normal network ends at the boundary of the smoother band",
+  "tones": [
+   "3b1c1f",
+   "612c23",
+   "844631",
+   "bb7b57"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.028100000000000003,
+  "cm": [
+   3.6,
+   2.4,
+   0.028100000000000003
+  ],
+  "largeMm": 11.3,
+  "midMm": 1.72,
+  "fineMm": 0.222,
+  "process": "study_skin_scar",
+  "runs": 14,
+  "offset": 0.471,
+  "warpFraction": 0.114,
+  "ior": 1.424,
+  "settings": {
+   "subsurface": 0.314,
+   "subsurfaceMm": 0.88,
+   "anisotropy": 0.172,
+   "coat": 0.053
+  },
+  "low": 0.285,
+  "high": 0.651,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "0f7fb2c6-e239-55d6-b553-bbcff970bb06",
+  "componentUuid": "e14296c0-b6e0-577c-8610-958e2cd349f8",
+  "layerUuid": "7d0bdba0-7d75-557a-9665-393690454ce3",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://orbi.uliege.be/bitstream/2268/8627/1/FROM%20SKIN.pdf#page=2",
+   "https://dermnetnz.org/topics/keloid-and-hypertrophic-scar"
+  ],
+  "evidence": "The tissue surface changes independently of local pigment. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "02d2cf4d-e61b-542e-8ab2-e61b09e888ec",
+   "side": 1,
+   "position": [
+    0.471,
+    0.531,
+    0.384,
+    0.035
+   ],
+   "opposite": null,
+   "phase": "flattened",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 14,
+    "warp": 0.114,
+    "bearing": 22,
+    "cross": 17,
+    "cut": 0.09,
+    "spots": 0.18,
+    "microstructure": null,
+    "angle": -8,
+    "bends": 2,
+    "sutures": 5,
+    "healed": 0.662,
+    "height": 0.381,
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "027d1e0f914db1368d8070c1acd93673f73af11edd990fada77bba8024a61fd7",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.028100000000000003,
+   "specularIOR": 1.4240000247955322,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3140000104904175,
+   "subsurfaceScale": 0.08800000000000001,
+   "specularAnisotropy": 0.1720000058412552,
+   "coat": 0.05299999937415123,
+   "surface": "MaterialShinScar",
+   "pigment": "MaterialShinScarBody.outColor",
+   "parameters": "MaterialShinScarRead.output"
+  }
+ },
+ {
+  "key": "ThenarLoops",
+  "book": "Integument",
+  "name": "Palm, thumb mound",
+  "composition": "Continuous thick epidermis with sweat openings",
+  "family": "Glabrous hand",
+  "structure": "Curved ridges that flatten in the flexion line",
+  "placement": "Against the base of the thumb",
+  "finish": "Local sheen at the crest, irregular openings within rows",
+  "tones": [
+   "8f4a36",
+   "b56750",
+   "db9071",
+   "ecb899"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.0219,
+  "cm": [
+   3.6,
+   2.4,
+   0.0219
+  ],
+  "largeMm": 13.75,
+  "midMm": 1.818,
+  "fineMm": 0.111,
+  "process": "study_skin_grip",
+  "runs": 76,
+  "offset": 0.5,
+  "warpFraction": 0.117,
+  "ior": 1.419,
+  "settings": {
+   "subsurface": 0.239,
+   "subsurfaceMm": 0.82,
+   "anisotropy": 0.099,
+   "coat": 0.014
+  },
+  "low": 0.37,
+  "high": 0.74,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "3097923e-bd2a-53d2-8320-5ab59ad8b9f2",
+  "componentUuid": "892d5fc2-2699-5960-ae01-f99f883e3b5e",
+  "layerUuid": "2c646865-5378-568a-8a31-5d79d11d903a",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1571049/"
+  ],
+  "evidence": "Ridges on the grip side are distinct from skin on the back of the hand. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "00446057-dc67-510b-bbba-483f4a1d343d",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.48,
+    0.47
+   ],
+   "opposite": null,
+   "phase": "resting",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 76,
+    "warp": 0.117,
+    "bearing": 31,
+    "bend": 0.385,
+    "folds": 5,
+    "wearAngle": 0,
+    "splits": 0,
+    "microstructure": null,
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "a4b6eea0310599e5761fc27f7a17ad42e40d7925244eddf0a03ba58bc4b64431",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.0219,
+   "specularIOR": 1.4190000295639038,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.23899999260902405,
+   "subsurfaceScale": 0.082,
+   "specularAnisotropy": 0.0989999994635582,
+   "coat": 0.014000000432133675,
+   "surface": "MaterialThenarLoops",
+   "pigment": "MaterialThenarLoopsBody.outColor",
+   "parameters": "MaterialThenarLoopsRead.output"
+  }
+ },
+ {
+  "key": "GripHollow",
+  "book": "Integument",
+  "name": "Palm, deep transverse crease",
+  "composition": "Continuous thick epidermis with sweat openings",
+  "family": "Glabrous hand",
+  "structure": "Curved ridges that flatten in the flexion line",
+  "placement": "At the turn of the grip as the little finger folds",
+  "finish": "Local sheen at the crest, irregular openings within rows",
+  "tones": [
+   "522223",
+   "923b2f",
+   "b5664c",
+   "dd936d"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.0324,
+  "cm": [
+   3.6,
+   2.4,
+   0.0324
+  ],
+  "largeMm": 14.62,
+  "midMm": 2.423,
+  "fineMm": 0.122,
+  "process": "study_skin_grip",
+  "runs": 72,
+  "offset": 0.5,
+  "warpFraction": 0.09,
+  "ior": 1.419,
+  "settings": {
+   "subsurface": 0.239,
+   "subsurfaceMm": 0.82,
+   "anisotropy": 0.099,
+   "coat": 0.014
+  },
+  "low": 0.37,
+  "high": 0.74,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "d1e8b239-4d2f-5bfe-901d-4354d5812aec",
+  "componentUuid": "9df9de14-fd98-5510-97eb-3e1fe4787ea0",
+  "layerUuid": "86910c63-8941-5b15-b834-53e167365139",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1571049/"
+  ],
+  "evidence": "Ridges on the grip side are distinct from skin on the back of the hand. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "57423431-98a1-52d3-8900-5779acbfb3bc",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.48,
+    0.47
+   ],
+   "opposite": null,
+   "phase": "resting",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 72,
+    "warp": 0.09,
+    "bearing": -4,
+    "bend": -0.378,
+    "folds": 9,
+    "wearAngle": 0,
+    "splits": 0,
+    "microstructure": null,
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "a3c7e7f271fe358a003c8709626e9d6aabd38b56f8a47219ec175f3eb510d478",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.0324,
+   "specularIOR": 1.4190000295639038,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.23899999260902405,
+   "subsurfaceScale": 0.082,
+   "specularAnisotropy": 0.0989999994635582,
+   "coat": 0.014000000432133675,
+   "surface": "MaterialGripHollow",
+   "pigment": "MaterialGripHollowBody.outColor",
+   "parameters": "MaterialGripHollowRead.output"
+  }
+ },
+ {
+  "key": "ThumbWhorl",
+  "book": "Integument",
+  "name": "Thumb pad, swept ridges",
+  "composition": "Continuous thick epidermis with sweat openings",
+  "family": "Glabrous hand",
+  "structure": "Curved ridges that flatten in the flexion line",
+  "placement": "On the inner left edge of a thumb pad",
+  "finish": "Local sheen at the crest, irregular openings within rows",
+  "tones": [
+   "8a4c39",
+   "bb725a",
+   "e0a588",
+   "f7cfa4"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.0183,
+  "cm": [
+   3.6,
+   2.4,
+   0.0183
+  ],
+  "largeMm": 13.31,
+  "midMm": 1.31,
+  "fineMm": 0.118,
+  "process": "study_skin_grip",
+  "runs": 83,
+  "offset": 0.5,
+  "warpFraction": 0.125,
+  "ior": 1.422,
+  "settings": {
+   "subsurface": 0.241,
+   "subsurfaceMm": 0.74,
+   "anisotropy": 0.09,
+   "coat": 0.021
+  },
+  "low": 0.316,
+  "high": 0.679,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "7db22e44-9f13-5d22-a5d2-b81ab4074b58",
+  "componentUuid": "4aef1c7a-def6-5547-8053-b90b725e7790",
+  "layerUuid": "ac052a90-c88a-5544-805a-3289348876df",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1571049/"
+  ],
+  "evidence": "Ridges on the grip side are distinct from skin on the back of the hand. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "2c8c55d2-4460-5a83-bbd5-c9629ae8298b",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.48,
+    0.47
+   ],
+   "opposite": null,
+   "phase": "resting",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 83,
+    "warp": 0.125,
+    "bearing": -17,
+    "bend": 0.481,
+    "folds": 6,
+    "wearAngle": 0,
+    "splits": 0,
+    "microstructure": null,
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "9a5d408df9603e3101c85590d5c32a2bc11c6208d880e7e6459bf660522b236c",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.0183,
+   "specularIOR": 1.4220000505447388,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.2409999966621399,
+   "subsurfaceScale": 0.074,
+   "specularAnisotropy": 0.09000000357627869,
+   "coat": 0.020999999716877937,
+   "surface": "MaterialThumbWhorl",
+   "pigment": "MaterialThumbWhorlBody.outColor",
+   "parameters": "MaterialThumbWhorlRead.output"
+  }
+ },
+ {
+  "key": "PlaneHand",
+  "book": "Integument",
+  "name": "Palm, hardened grip",
+  "composition": "Sweat openings over partly obscured bearing ridges",
+  "family": "Bearing skin",
+  "structure": "Raised opaque area with subdued lines, clear ridges along its margin",
+  "placement": "At a carpenter’s handle contact",
+  "finish": "Rough waxy raised field with a broken rim",
+  "tones": [
+   "6a321f",
+   "955339",
+   "c18555",
+   "e1b883"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.0622,
+  "cm": [
+   3.6,
+   2.4,
+   0.0622
+  ],
+  "largeMm": 14.8,
+  "midMm": 2.492,
+  "fineMm": 0.138,
+  "process": "study_skin_callus",
+  "runs": 79,
+  "offset": 0.635,
+  "warpFraction": 0.059,
+  "ior": 1.427,
+  "settings": {
+   "subsurface": 0.161,
+   "subsurfaceMm": 0.44,
+   "anisotropy": 0.11,
+   "coat": 0.004
+  },
+  "low": 0.467,
+  "high": 0.868,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "12aa9773-f2a8-5b91-b31f-043e2de17325",
+  "componentUuid": "0a7e69ee-c2a2-56d6-9f6e-d7afd970fdbb",
+  "layerUuid": "f40f7bc1-6c05-564f-9e82-98bae909694c",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1571049/",
+   "https://dermnetnz.org/topics/cracked-heel",
+   "https://dermnetnz.org/topics/corn-callus"
+  ],
+  "evidence": "Ridges on the grip side are distinct from skin on the back of the hand. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "dd2599d9-792a-59a7-9b73-29a9b7ecd87f",
+   "side": 1,
+   "position": [
+    0.635,
+    0.631,
+    0.425,
+    0.313
+   ],
+   "opposite": null,
+   "phase": "hardened",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 79,
+    "warp": 0.059,
+    "bearing": 14,
+    "bend": -0.407,
+    "folds": 6,
+    "wearAngle": -31,
+    "splits": 0,
+    "microstructure": null,
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "76ecdbdff533df43b6faeada0b85e3c1e98a6ecdbf08694892659803a919cd03",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.0622,
+   "specularIOR": 1.4270000457763672,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.16099999845027924,
+   "subsurfaceScale": 0.044000000000000004,
+   "specularAnisotropy": 0.10999999940395355,
+   "coat": 0.004000000189989805,
+   "surface": "MaterialPlaneHand",
+   "pigment": "MaterialPlaneHandBody.outColor",
+   "parameters": "MaterialPlaneHandRead.output"
+  }
+ },
+ {
+  "key": "ReinPalm",
+  "book": "Integument",
+  "name": "Palm, thick band",
+  "composition": "Sweat openings over partly obscured bearing ridges",
+  "family": "Bearing skin",
+  "structure": "Raised opaque area with subdued lines, clear ridges along its margin",
+  "placement": "Along the side nearest a leather rein",
+  "finish": "Rough waxy raised field with a broken rim",
+  "tones": [
+   "4e201d",
+   "802d23",
+   "a35e3e",
+   "dba06a"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.047599999999999996,
+  "cm": [
+   3.6,
+   2.4,
+   0.047599999999999996
+  ],
+  "largeMm": 13.772,
+  "midMm": 1.66,
+  "fineMm": 0.147,
+  "process": "study_skin_callus",
+  "runs": 74,
+  "offset": 0.415,
+  "warpFraction": 0.099,
+  "ior": 1.427,
+  "settings": {
+   "subsurface": 0.161,
+   "subsurfaceMm": 0.44,
+   "anisotropy": 0.11,
+   "coat": 0.004
+  },
+  "low": 0.467,
+  "high": 0.868,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "f2de21fa-2d7f-5ea0-a1f9-7b13477c4739",
+  "componentUuid": "63296e32-e45a-507f-9ae2-e54af836bf62",
+  "layerUuid": "fb2e5049-fa8b-5639-aafb-f9f295275184",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1571049/",
+   "https://dermnetnz.org/topics/cracked-heel",
+   "https://dermnetnz.org/topics/corn-callus"
+  ],
+  "evidence": "Ridges on the grip side are distinct from skin on the back of the hand. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "57f58a4e-b9b5-5ffe-af1c-458793414b93",
+   "side": 1,
+   "position": [
+    0.415,
+    0.53,
+    0.28,
+    0.389
+   ],
+   "opposite": null,
+   "phase": "hardened",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 74,
+    "warp": 0.099,
+    "bearing": -37,
+    "bend": 0.189,
+    "folds": 8,
+    "wearAngle": 27,
+    "splits": 0,
+    "microstructure": null,
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "17bd9f0028c0582c352d5eade6160ebab223a211fc5ce2fb7c8ccc9186148761",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.047599999999999996,
+   "specularIOR": 1.4270000457763672,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.16099999845027924,
+   "subsurfaceScale": 0.044000000000000004,
+   "specularAnisotropy": 0.10999999940395355,
+   "coat": 0.004000000189989805,
+   "surface": "MaterialReinPalm",
+   "pigment": "MaterialReinPalmBody.outColor",
+   "parameters": "MaterialReinPalmRead.output"
+  }
+ },
+ {
+  "key": "MetatarsalPad",
+  "book": "Integument",
+  "name": "Sole, toe bearing",
+  "composition": "Sweat openings over partly obscured bearing ridges",
+  "family": "Bearing skin",
+  "structure": "Raised opaque area with subdued lines, clear ridges along its margin",
+  "placement": "Across a loaded forefoot at the big toe joint",
+  "finish": "Rough waxy raised field with a broken rim",
+  "tones": [
+   "81522d",
+   "b27b4e",
+   "d89f72",
+   "e9c48e"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.0746,
+  "cm": [
+   3.6,
+   2.4,
+   0.0746
+  ],
+  "largeMm": 17.15,
+  "midMm": 2.69,
+  "fineMm": 0.156,
+  "process": "study_skin_callus",
+  "runs": 63,
+  "offset": 0.46,
+  "warpFraction": 0.071,
+  "ior": 1.427,
+  "settings": {
+   "subsurface": 0.161,
+   "subsurfaceMm": 0.44,
+   "anisotropy": 0.11,
+   "coat": 0.004
+  },
+  "low": 0.467,
+  "high": 0.868,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "2b658b1a-a5c4-50ee-bc2a-f4ad3185888b",
+  "componentUuid": "21279f23-a1d7-55f8-aeb6-1cb90954eff2",
+  "layerUuid": "aa4c44fd-fa63-51ed-b7a7-0c9d91bff29e",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1571049/",
+   "https://dermnetnz.org/topics/cracked-heel",
+   "https://dermnetnz.org/topics/corn-callus"
+  ],
+  "evidence": "Ridges on the grip side are distinct from skin on the back of the hand. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "8dcca9d2-dccd-502e-a310-4416b98e672d",
+   "side": 1,
+   "position": [
+    0.46,
+    0.34,
+    0.48,
+    0.45
+   ],
+   "opposite": null,
+   "phase": "hardened",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 63,
+    "warp": 0.071,
+    "bearing": 23,
+    "bend": -0.317,
+    "folds": 8,
+    "wearAngle": 18,
+    "splits": 0,
+    "microstructure": null,
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "425fbcac61a922030f53a284b499ae163108ed6f50568733dc2c99e2c17bc358",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.0746,
+   "specularIOR": 1.4270000457763672,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.16099999845027924,
+   "subsurfaceScale": 0.044000000000000004,
+   "specularAnisotropy": 0.10999999940395355,
+   "coat": 0.004000000189989805,
+   "surface": "MaterialMetatarsalPad",
+   "pigment": "MaterialMetatarsalPadBody.outColor",
+   "parameters": "MaterialMetatarsalPadRead.output"
+  }
+ },
+ {
+  "key": "HeelDryEdge",
+  "book": "Integument",
+  "name": "Heel, dry fissures",
+  "composition": "Sweat openings over partly obscured bearing ridges",
+  "family": "Bearing skin",
+  "structure": "Discontinuous deep splits stop at the edge of the horn",
+  "placement": "Outer heel beside the back of a boot",
+  "finish": "Rough waxy raised field with a broken rim",
+  "tones": [
+   "3b1d1a",
+   "945736",
+   "bf9159",
+   "edc88b"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.1072,
+  "cm": [
+   3.6,
+   2.4,
+   0.1072
+  ],
+  "largeMm": 14.85,
+  "midMm": 2.71,
+  "fineMm": 0.153,
+  "process": "study_skin_fissure",
+  "runs": 58,
+  "offset": 0.684,
+  "warpFraction": 0.128,
+  "ior": 1.427,
+  "settings": {
+   "subsurface": 0.161,
+   "subsurfaceMm": 0.44,
+   "anisotropy": 0.11,
+   "coat": 0.004
+  },
+  "low": 0.467,
+  "high": 0.868,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "09c787e0-51c7-5469-96c3-dbbbdc17ec05",
+  "componentUuid": "c90949fa-fa5c-5e53-b24b-cfab4486c10b",
+  "layerUuid": "f43945f9-f1e0-5a2f-8cf0-f821810daf8b",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1571049/",
+   "https://dermnetnz.org/topics/cracked-heel",
+   "https://dermnetnz.org/topics/corn-callus"
+  ],
+  "evidence": "Ridges on the grip side are distinct from skin on the back of the hand. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "6b5b7fd5-95ab-53e0-8025-8c354f56fb9c",
+   "side": 1,
+   "position": [
+    0.684,
+    0.39,
+    0.422,
+    0.568
+   ],
+   "opposite": null,
+   "phase": "hardened",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 58,
+    "warp": 0.128,
+    "bearing": 43,
+    "bend": 0.141,
+    "folds": 5,
+    "wearAngle": -8,
+    "splits": 10,
+    "microstructure": null,
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "8c353de82be09b317c5658df05e544a26490fac2a46ff1010bcf952493e488cd",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.1072,
+   "specularIOR": 1.4270000457763672,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.16099999845027924,
+   "subsurfaceScale": 0.044000000000000004,
+   "specularAnisotropy": 0.10999999940395355,
+   "coat": 0.004000000189989805,
+   "surface": "MaterialHeelDryEdge",
+   "pigment": "MaterialHeelDryEdgeBody.outColor",
+   "parameters": "MaterialHeelDryEdgeRead.output"
+  }
+ },
+ {
+  "key": "HeelRag",
+  "book": "Integument",
+  "name": "Heel, angled splits",
+  "composition": "Sweat openings over partly obscured bearing ridges",
+  "family": "Bearing skin",
+  "structure": "Discontinuous deep splits stop at the edge of the horn",
+  "placement": "Under the rear edge of the heel",
+  "finish": "Rough waxy raised field with a broken rim",
+  "tones": [
+   "4a2522",
+   "834933",
+   "ad6b42",
+   "d8ab75"
+  ],
+  "widthCm": 3.6,
+  "heightCm": 2.4,
+  "depthCm": 0.0955,
+  "cm": [
+   3.6,
+   2.4,
+   0.0955
+  ],
+  "largeMm": 17.531,
+  "midMm": 2.211,
+  "fineMm": 0.173,
+  "process": "study_skin_fissure",
+  "runs": 64,
+  "offset": 0.46,
+  "warpFraction": 0.132,
+  "ior": 1.427,
+  "settings": {
+   "subsurface": 0.161,
+   "subsurfaceMm": 0.44,
+   "anisotropy": 0.11,
+   "coat": 0.004
+  },
+  "low": 0.467,
+  "high": 0.868,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "6e617643-944c-5b5b-a3f0-9432a76c99cc",
+  "componentUuid": "394bd237-fdeb-59bc-97de-666a0bc6a752",
+  "layerUuid": "86ce7a14-a5a5-586f-9997-4378ac23e3db",
+  "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "orientation": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://www.cs.columbia.edu/cg/hskin/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1571049/",
+   "https://dermnetnz.org/topics/cracked-heel",
+   "https://dermnetnz.org/topics/corn-callus"
+  ],
+  "evidence": "Ridges on the grip side are distinct from skin on the back of the hand. Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "be913d1d-d444-586e-bccb-21c7694d247e",
+   "side": 1,
+   "position": [
+    0.46,
+    0.34,
+    0.48,
+    0.45
+   ],
+   "opposite": null,
+   "phase": "hardened",
+   "support": {
+    "asset": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "book": "SkinBed",
+    "kind": "contact",
+    "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 64,
+    "warp": 0.132,
+    "bearing": -17,
+    "bend": -0.288,
+    "folds": 4,
+    "wearAngle": 23,
+    "splits": 7,
+    "microstructure": null,
+    "contact": {
+     "frame": "SkinBed",
+     "key": "LooseLobules",
+     "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+     "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+     "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+     "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+     "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+     "scope": "Subcutaneous bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      36,
+      24
+     ],
+     "uvMm": [
+      0,
+      0,
+      36,
+      24
+     ],
+     "nMm": [
+      -4.2,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "f7965d02d16e963121f0d95faa64884aad23b900f790ccb48733f6e9d3feeabe",
+  "maya": {
+   "widthCm": 3.6,
+   "heightCm": 2.4,
+   "depthCm": 0.0955,
+   "specularIOR": 1.4270000457763672,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.16099999845027924,
+   "subsurfaceScale": 0.044000000000000004,
+   "specularAnisotropy": 0.10999999940395355,
+   "coat": 0.004000000189989805,
+   "surface": "MaterialHeelRag",
+   "pigment": "MaterialHeelRagBody.outColor",
+   "parameters": "MaterialHeelRagRead.output"
+  }
+ }
+]

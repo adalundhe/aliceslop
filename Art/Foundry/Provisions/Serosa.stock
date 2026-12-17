@@ -1,0 +1,1049 @@
+[
+ {
+  "id": "GutVeil",
+  "item": "Small intestine, outer serosa",
+  "family": "Serosa",
+  "anatomy": "Slippery outer sheet and branching traces",
+  "basis": "Outer membrane over two orientations of smooth muscle",
+  "mark": "Thin warm grey membrane over darker branches",
+  "feature": "Parallel connective strands bend around vessels",
+  "usage": "Exterior of the outer smooth muscle",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   24,
+   18,
+   0.112
+  ],
+  "scaleMm": [
+   7.438,
+   1.877,
+   0.096
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.127,
+   0.431
+  ],
+  "colour": [
+   "773429",
+   "b37562",
+   "d89981",
+   "f1dac3"
+  ],
+  "optics": [
+   1.394,
+   0.321,
+   0.467,
+   0.188,
+   0.171
+  ],
+  "program": "organ_veil",
+  "profile": {
+   "count": 6,
+   "warp": 0.158,
+   "angle": 19,
+   "aspect": 1.55,
+   "ratio": 2.78,
+   "axisWidth": 0.018,
+   "strength": 0.356,
+   "fat": 0.107,
+   "vertical": false,
+   "solidTransmission": {
+    "amount": 0.48,
+    "referenceMm": 0.23
+   },
+   "contact": {
+    "frame": "Sleeve",
+    "key": "LongCoat",
+    "uuid": "622d47ba-8f7e-5a9d-bc74-3198c25fb8b5",
+    "componentUuid": "d32a9cf9-a19b-547e-9a54-b7658af7be64",
+    "objectUuid": "de92cfd6-dea3-58ee-a7bb-6ebd8ddc1817",
+    "layerUuid": "72b8c474-7d95-5109-928e-b81d9c710997",
+    "grainUuid": "0d1657a1-f878-571b-ae77-8e2ea58f9aec",
+    "scope": "Longitudinal serosal bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     24,
+     18
+    ],
+    "uvMm": [
+     0,
+     0,
+     24,
+     18
+    ],
+    "nMm": [
+     -0.34,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LongCoat",
+   "uuid": "622d47ba-8f7e-5a9d-bc74-3198c25fb8b5",
+   "book": "Sleeve",
+   "kind": "contact",
+   "digest": "b91c0f9e56b1b735071195f37d5154bef4123d1b04175c9c164a26c067405c54"
+  },
+  "componentId": "14a00d3e-e90f-543e-8e92-2cc70dbb32e0",
+  "frame": "de92cfd6-dea3-58ee-a7bb-6ebd8ddc1817",
+  "layerId": "608b1c1b-6d40-5f4c-a3d3-dd8368aac418",
+  "seat": "ed2ab903-1135-58bb-91b7-5e4eb72ec568",
+  "side": 1,
+  "viewId": "243b1dd2-98d3-5fe3-b285-470b53ef5da2",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "bowel",
+   "intestine"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "GutBeads",
+  "item": "Small intestine, fat at the attached border",
+  "family": "Mesenteric fold",
+  "anatomy": "Uneven yellow nodules in connective tissue",
+  "basis": "The mesentery surrounds vessels and attaches at one border",
+  "mark": "Straw and ochre interruptions with a translucent red fringe",
+  "feature": "Tapering branches between fat islands",
+  "usage": "At the attached rather than the free edge of the bowel",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   24,
+   18,
+   0.713
+  ],
+  "scaleMm": [
+   8.438,
+   1.661,
+   0.211
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.192,
+   0.478
+  ],
+  "colour": [
+   "8d412e",
+   "b96c49",
+   "e1ac78",
+   "f2d5a7"
+  ],
+  "optics": [
+   1.437,
+   0.443,
+   1.075,
+   0.122,
+   0.147
+  ],
+  "program": "organ_vascular",
+  "profile": {
+   "count": 4,
+   "warp": 0.247,
+   "angle": -38,
+   "aspect": 1.445,
+   "ratio": 2.186,
+   "axisWidth": 0.024,
+   "strength": 0.473,
+   "fat": 0.491,
+   "vertical": true,
+   "contact": {
+    "frame": "Sleeve",
+    "key": "LongCoat",
+    "uuid": "622d47ba-8f7e-5a9d-bc74-3198c25fb8b5",
+    "componentUuid": "d32a9cf9-a19b-547e-9a54-b7658af7be64",
+    "objectUuid": "de92cfd6-dea3-58ee-a7bb-6ebd8ddc1817",
+    "layerUuid": "72b8c474-7d95-5109-928e-b81d9c710997",
+    "grainUuid": "0d1657a1-f878-571b-ae77-8e2ea58f9aec",
+    "scope": "Longitudinal serosal bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     24,
+     18
+    ],
+    "uvMm": [
+     0,
+     0,
+     24,
+     18
+    ],
+    "nMm": [
+     -0.34,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LongCoat",
+   "uuid": "622d47ba-8f7e-5a9d-bc74-3198c25fb8b5",
+   "book": "Sleeve",
+   "kind": "contact",
+   "digest": "b91c0f9e56b1b735071195f37d5154bef4123d1b04175c9c164a26c067405c54"
+  },
+  "componentId": "372415e3-e764-549f-a1ba-167fed4ee5f3",
+  "frame": "de92cfd6-dea3-58ee-a7bb-6ebd8ddc1817",
+  "layerId": "aed6fdf4-f817-57da-b1cc-a1bbc4942161",
+  "seat": "67779ccc-add0-5e8a-9321-23bae518a094",
+  "side": 1,
+  "viewId": "c4849d73-9488-5204-a4a0-269709349002",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "bowel"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "VentricularVeil",
+  "item": "Ventricle, superficial epicardium",
+  "family": "Epicardium",
+  "anatomy": "Thin outer tissue over heart muscle",
+  "basis": "The outer heart wall has its own membrane",
+  "mark": "Light overlying tissue broken by deep wine tracery",
+  "feature": "Swept fine collagen with an oblique vascular fork",
+  "usage": "Over the ventricular crossing fibres",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   24,
+   18,
+   0.149
+  ],
+  "scaleMm": [
+   9.107,
+   1.136,
+   0.098
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.127,
+   0.431
+  ],
+  "colour": [
+   "622125",
+   "9e5154",
+   "c68475",
+   "e5ad92"
+  ],
+  "optics": [
+   1.394,
+   0.321,
+   0.467,
+   0.188,
+   0.171
+  ],
+  "program": "organ_veil",
+  "profile": {
+   "count": 5,
+   "warp": 0.133,
+   "angle": 14,
+   "aspect": 1.761,
+   "ratio": 5.33,
+   "axisWidth": 0.034,
+   "strength": 0.484,
+   "fat": 0.187,
+   "vertical": false,
+   "solidTransmission": {
+    "amount": 0.531,
+    "referenceMm": 0.182
+   },
+   "contact": {
+    "frame": "Heart",
+    "key": "CrossingWall",
+    "uuid": "4a6d2b02-c91b-5d7f-9681-4caa13edcd28",
+    "componentUuid": "74baa2d8-1770-52b0-a37a-461c16fae127",
+    "objectUuid": "f458d512-539c-5569-8606-68473bcd60d1",
+    "layerUuid": "c609b30a-be66-593b-a08d-f0e9a3e22321",
+    "grainUuid": "230f1fbf-0ea2-532d-888e-894ea4fff6c1",
+    "scope": "Outer ventricular muscle",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     24,
+     18
+    ],
+    "uvMm": [
+     0,
+     0,
+     24,
+     18
+    ],
+    "nMm": [
+     -8.4,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "CrossingWall",
+   "uuid": "4a6d2b02-c91b-5d7f-9681-4caa13edcd28",
+   "book": "Heart",
+   "kind": "contact",
+   "digest": "af1613a7f451387ea36262a1f589015853f3995e3b57c675dbc812ab5d578411"
+  },
+  "componentId": "8fd4ec5e-8a2a-54aa-88f1-2499244a2f1d",
+  "frame": "f458d512-539c-5569-8606-68473bcd60d1",
+  "layerId": "4ad59d4a-3bca-5548-b821-86a4b33132e2",
+  "seat": "f6efcad5-a09c-52ab-823b-c07038fe352b",
+  "side": 1,
+  "viewId": "eb9bc32b-47f6-5dc9-a649-1ffc70155278",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "heart"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "CoronaryBed",
+  "item": "Fat at a coronary groove",
+  "family": "Epicardial fat",
+  "anatomy": "Small fat lobules along a branching vessel",
+  "basis": "Fat lies locally at superficial heart vessels",
+  "mark": "Ochre lobules with paler curved ridges and darker septa",
+  "feature": "Raised islands clustered around the sloping groove",
+  "usage": "Beside a superficial vessel at the ventricular groove",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   24,
+   18,
+   1.328
+  ],
+  "scaleMm": [
+   7.944,
+   2.34,
+   0.237
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.192,
+   0.478
+  ],
+  "colour": [
+   "78282b",
+   "b16747",
+   "dca568",
+   "e9c98e"
+  ],
+  "optics": [
+   1.437,
+   0.443,
+   1.075,
+   0.122,
+   0.147
+  ],
+  "program": "organ_vascular",
+  "profile": {
+   "count": 7,
+   "warp": 0.165,
+   "angle": -26,
+   "aspect": 1.286,
+   "ratio": 2.891,
+   "axisWidth": 0.047,
+   "strength": 0.494,
+   "fat": 0.574,
+   "vertical": false,
+   "contact": {
+    "frame": "Heart",
+    "key": "CrossingWall",
+    "uuid": "4a6d2b02-c91b-5d7f-9681-4caa13edcd28",
+    "componentUuid": "74baa2d8-1770-52b0-a37a-461c16fae127",
+    "objectUuid": "f458d512-539c-5569-8606-68473bcd60d1",
+    "layerUuid": "c609b30a-be66-593b-a08d-f0e9a3e22321",
+    "grainUuid": "230f1fbf-0ea2-532d-888e-894ea4fff6c1",
+    "scope": "Outer ventricular muscle",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     24,
+     18
+    ],
+    "uvMm": [
+     0,
+     0,
+     24,
+     18
+    ],
+    "nMm": [
+     -8.4,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "CrossingWall",
+   "uuid": "4a6d2b02-c91b-5d7f-9681-4caa13edcd28",
+   "book": "Heart",
+   "kind": "contact",
+   "digest": "af1613a7f451387ea36262a1f589015853f3995e3b57c675dbc812ab5d578411"
+  },
+  "componentId": "21453c1a-9186-56fb-8513-50001410dc94",
+  "frame": "f458d512-539c-5569-8606-68473bcd60d1",
+  "layerId": "99717936-afa6-51c3-ac1a-891a01cfbabd",
+  "seat": "7e278afd-1a99-5a85-99c3-3b388c73a4f6",
+  "side": 1,
+  "viewId": "e6699663-92f9-5c8e-a180-371b7fe1c80a",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "heart"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "PleuralLustre",
+  "item": "Visceral pleura on the costal surface",
+  "family": "Pleura",
+  "anatomy": "Thin pleural membrane and underlying markings",
+  "basis": "Visceral and parietal membranes face one another across a gap",
+  "mark": "Smoke pink with slate tracery, strong smooth coat",
+  "feature": "Thin tapering superficial branches over lobular tissue",
+  "usage": "Taut over an expanded upper lobe",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   28,
+   19,
+   0.093
+  ],
+  "scaleMm": [
+   10.352,
+   1.964,
+   0.143
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.162,
+   0.397
+  ],
+  "colour": [
+   "4d2832",
+   "865255",
+   "b58a83",
+   "d5b5a3"
+  ],
+  "optics": [
+   1.378,
+   0.298,
+   0.238,
+   0.14,
+   0.13
+  ],
+  "program": "organ_veil",
+  "profile": {
+   "count": 7,
+   "warp": 0.229,
+   "angle": 7,
+   "aspect": 1.17,
+   "ratio": 3.59,
+   "axisWidth": 0.016,
+   "strength": 0.29,
+   "fat": 0.047,
+   "vertical": true,
+   "solidTransmission": {
+    "amount": 0.545,
+    "referenceMm": 0.147
+   }
+  },
+  "support": null,
+  "componentId": "8d51bc84-7923-5898-85da-d5c2487df1a8",
+  "frame": "8d2087ef-7d15-5bf4-9280-3fa5620c0159",
+  "layerId": "335b760c-9cc8-53cb-9f3b-8114eaa24384",
+  "seat": "13a519ae-4dad-5252-ad9d-b3c98ff7a3f9",
+  "side": 1,
+  "viewId": "3b4d14e2-cab6-5cfb-a92e-dba4545ebd5d",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "pleura"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "CostalFace",
+  "item": "Parietal pleura, inner chest wall",
+  "family": "Pleura",
+  "anatomy": "Fibrous outer half of the pleural pair",
+  "basis": "The adjoining body wall is separate from the lung",
+  "mark": "Cool pearl and muted brick on the sheltered face",
+  "feature": "Long pale striations over a shallow branching field",
+  "usage": "At the inner face of the thoracic cage",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   33,
+   21,
+   0.128
+  ],
+  "scaleMm": [
+   12.31,
+   1.963,
+   0.166
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.162,
+   0.397
+  ],
+  "colour": [
+   "724b4c",
+   "a77370",
+   "d2a69a",
+   "ebbfaa"
+  ],
+  "optics": [
+   1.378,
+   0.298,
+   0.238,
+   0.14,
+   0.13
+  ],
+  "program": "organ_veil",
+  "profile": {
+   "count": 5,
+   "warp": 0.107,
+   "angle": 63,
+   "aspect": 1.916,
+   "ratio": 6.81,
+   "axisWidth": 0.016,
+   "strength": 0.269,
+   "fat": 0.048,
+   "vertical": false,
+   "solidTransmission": {
+    "amount": 0.361,
+    "referenceMm": 0.216
+   }
+  },
+  "support": null,
+  "componentId": "04e8fc95-1865-5d38-9bdd-58cb66c610aa",
+  "frame": "7e3965ce-4590-514a-8ec3-bba6e77a661f",
+  "layerId": "d5b40fd8-0b70-57da-8c46-2089de7194ee",
+  "seat": "d2ddd142-205c-54ab-85f7-ea8c6c3ebeba",
+  "side": 1,
+  "viewId": "e21d75b8-ee76-52fe-986c-90e83aa773c9",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "pleura"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "AlveolarCut",
+  "item": "Lung, fine lobular cut",
+  "family": "Lung parenchyma",
+  "anatomy": "Porous cut surface with visible changes in scale",
+  "basis": "Subdivided tissue and small air spaces are finer than the lobular pattern",
+  "mark": "Warm brick interrupts cool grey lobules",
+  "feature": "Crumbly fine pores under branching boundaries",
+  "usage": "Cross section inside a lower lobe",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   9.6,
+   7.4,
+   0.574
+  ],
+  "scaleMm": [
+   4.061,
+   1.079,
+   0.149
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.26,
+   0.613
+  ],
+  "colour": [
+   "451618",
+   "773438",
+   "a65556",
+   "d29288"
+  ],
+  "optics": [
+   1.398,
+   0.396,
+   0.711,
+   0.08,
+   0.072
+  ],
+  "program": "organ_lobes",
+  "profile": {
+   "count": 5,
+   "warp": 0.119,
+   "angle": -24,
+   "aspect": 1.127,
+   "ratio": 1.71,
+   "axisWidth": 0.029,
+   "strength": 0.314,
+   "fat": 0.061,
+   "vertical": false
+  },
+  "support": null,
+  "componentId": "94b2f44d-ce45-554e-a5d1-f91fced7d336",
+  "frame": "eb595f5e-cb5f-5c1f-bd0c-48ed281b3850",
+  "layerId": "475e567f-5703-5855-8ee8-dc3de5fc390c",
+  "seat": "1b5bc0c9-4cd9-5542-a5c1-3cfd1f834b68",
+  "side": 1,
+  "viewId": "7204e19f-8bc6-50cf-b61d-43642dce3a8f",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "pleura",
+   "trachea"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "PortalVeil",
+  "item": "Liver, folded outer membrane",
+  "family": "Peritoneal covering",
+  "anatomy": "Membrane over a dense capsule",
+  "basis": "Intact exterior is separate from a cut lobule",
+  "mark": "Cool grey mauve and amber cast on deep maroon",
+  "feature": "Soft connective threads over broad changes in tone",
+  "usage": "Smooth outer surface away from the bare area",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   35.1,
+   25.8,
+   0.153
+  ],
+  "scaleMm": [
+   14.837,
+   1.644,
+   0.122
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.173,
+   0.407
+  ],
+  "colour": [
+   "60232a",
+   "824448",
+   "af7866",
+   "dbad92"
+  ],
+  "optics": [
+   1.406,
+   0.249,
+   0.96,
+   0.112,
+   0.184
+  ],
+  "program": "organ_veil",
+  "profile": {
+   "count": 4,
+   "warp": 0.166,
+   "angle": 26,
+   "aspect": 1.153,
+   "ratio": 3.97,
+   "axisWidth": 0.013,
+   "strength": 0.15,
+   "fat": 0.061,
+   "vertical": true,
+   "solidTransmission": {
+    "amount": 0.454,
+    "referenceMm": 0.269
+   }
+  },
+  "support": null,
+  "componentId": "1683f618-ef4b-5b19-b287-8c8af7626f9f",
+  "frame": "d7e9d0bd-4d64-5e9b-bc34-64858888cdbc",
+  "layerId": "c8fb6356-b969-515a-92b2-9f796207593b",
+  "seat": "04467512-ba53-5df3-9378-4740ab0720c1",
+  "side": 1,
+  "viewId": "c0330e2f-6729-598b-82e6-0a3d0fdc1500",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "liver"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "RenalCapsule",
+  "item": "Kidney, capsule at outer curve",
+  "family": "Renal capsule",
+  "anatomy": "Thin pale fibrous envelope over the cortex",
+  "basis": "The capsule and deeper cortex are separate tissues",
+  "mark": "A pale amber membrane, darker at the bundle roots",
+  "feature": "Short branches alongside splayed connective fibres",
+  "usage": "A lifted face at the outer convex margin",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   18,
+   16,
+   0.144
+  ],
+  "scaleMm": [
+   7.644,
+   1.326,
+   0.107
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.298,
+   0.579
+  ],
+  "colour": [
+   "804034",
+   "b07158",
+   "c89980",
+   "e3c5a7"
+  ],
+  "optics": [
+   1.421,
+   0.359,
+   0.417,
+   0.256,
+   0.059
+  ],
+  "program": "organ_veil",
+  "profile": {
+   "count": 5,
+   "warp": 0.143,
+   "angle": 43,
+   "aspect": 1.417,
+   "ratio": 7.311,
+   "axisWidth": 0.017,
+   "strength": 0.228,
+   "fat": 0.103,
+   "vertical": false,
+   "solidTransmission": {
+    "amount": 0.375,
+    "referenceMm": 0.23
+   }
+  },
+  "support": null,
+  "componentId": "5a526d27-503f-5f5e-a390-a00d49ed2c5c",
+  "frame": "e1cf06e3-42c5-5106-9bff-6a5e7d3656d5",
+  "layerId": "9429febf-08c5-55b1-a97a-02254d9ca8f2",
+  "seat": "56b0679e-30b4-5d4d-bd20-47065d8d81ce",
+  "side": 1,
+  "viewId": "a4b4f012-7de9-532b-bead-a95c1aa76393",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "renal"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "CorticalPia",
+  "item": "Brain, pia over a gyrus",
+  "family": "Meninges",
+  "anatomy": "Delicate membrane along the cortical surface",
+  "basis": "Pia lies very close to the convoluted surface",
+  "mark": "Grey blush cut by deeper purplish red vessels",
+  "feature": "A parent vessel and several tapering side vessels",
+  "usage": "Close to the cortical surface",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   32,
+   24,
+   0.228
+  ],
+  "scaleMm": [
+   12.834,
+   1.322,
+   0.141
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.163,
+   0.418
+  ],
+  "colour": [
+   "651c22",
+   "995749",
+   "c3917c",
+   "e1b59f"
+  ],
+  "optics": [
+   1.398,
+   0.303,
+   0.382,
+   0.079,
+   0.172
+  ],
+  "program": "organ_veil",
+  "profile": {
+   "count": 8,
+   "warp": 0.266,
+   "angle": -17,
+   "aspect": 1.259,
+   "ratio": 2.69,
+   "axisWidth": 0.039,
+   "strength": 0.642,
+   "fat": 0.034,
+   "vertical": false,
+   "solidTransmission": {
+    "amount": 0.65,
+    "referenceMm": 0.172
+   }
+  },
+  "support": null,
+  "componentId": "cf3852cb-5bf7-5aad-a3ef-225badf860be",
+  "frame": "d2a394b6-10ca-5388-ae0c-cf2d007c40ca",
+  "layerId": "0b5d7ac8-b265-5d6a-8f92-5a0019c0a829",
+  "seat": "c18d7ffe-70a0-5930-9ffa-b434b630a2ea",
+  "side": 1,
+  "viewId": "77925a91-4f0b-5299-8caa-382f4d998da8",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "brain",
+   "pia"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "CranialDura",
+  "item": "Brain, dense dura",
+  "family": "Meninges",
+  "anatomy": "Dense sheet with a woven appearance",
+  "basis": "The outer envelope is distinct from the adherent inner pia",
+  "mark": "Pearl grey and fine tawny mottling",
+  "feature": "Orderly fibrous splay with sparse tributaries",
+  "usage": "Below the cranial vault, superficial to the arachnoid",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   31,
+   25,
+   0.331
+  ],
+  "scaleMm": [
+   10.74,
+   1.679,
+   0.112
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.286,
+   0.573
+  ],
+  "colour": [
+   "785343",
+   "a67b66",
+   "d5b193",
+   "e1d0bd"
+  ],
+  "optics": [
+   1.424,
+   0.284,
+   0.318,
+   0.391,
+   0.057
+  ],
+  "program": "organ_vascular",
+  "profile": {
+   "count": 4,
+   "warp": 0.136,
+   "angle": -49,
+   "aspect": 1.672,
+   "ratio": 8.9,
+   "axisWidth": 0.017,
+   "strength": 0.264,
+   "fat": 0.075,
+   "vertical": true
+  },
+  "support": null,
+  "componentId": "0eacc21a-a643-50f0-8536-2a10a6c88b91",
+  "frame": "90141bfe-cc2a-5c36-b8a3-3c03de98104f",
+  "layerId": "0dd1372c-22de-5302-a5f0-416b40afcbe1",
+  "seat": "fd457161-1e04-5da8-a2e6-a7c23688e3bf",
+  "side": 1,
+  "viewId": "43813dff-480b-5e42-a237-f262ae487a16",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "pia"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "SplenicCover",
+  "item": "Spleen, taut capsule",
+  "family": "Splenic capsule",
+  "anatomy": "Connective envelope over dense blood-rich tissue",
+  "basis": "Trabeculae extend inward from the outer envelope",
+  "mark": "Deep plum with soft glints on the smoother surface",
+  "feature": "Narrow vessel traces between folds",
+  "usage": "Outer surface away from the hilum",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   25.4,
+   18.27,
+   0.128
+  ],
+  "scaleMm": [
+   10.954,
+   1.353,
+   0.121
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.173,
+   0.407
+  ],
+  "colour": [
+   "301827",
+   "4e2733",
+   "743e48",
+   "965c60"
+  ],
+  "optics": [
+   1.406,
+   0.249,
+   0.96,
+   0.112,
+   0.184
+  ],
+  "program": "organ_veil",
+  "profile": {
+   "count": 5,
+   "warp": 0.173,
+   "angle": 15,
+   "aspect": 1.329,
+   "ratio": 3.46,
+   "axisWidth": 0.013,
+   "strength": 0.251,
+   "fat": 0.053,
+   "vertical": false,
+   "solidTransmission": {
+    "amount": 0.414,
+    "referenceMm": 0.298
+   }
+  },
+  "support": null,
+  "componentId": "96d08e4c-8629-5a57-aecb-3377d42e33e5",
+  "frame": "21b72373-df23-5137-8ef2-17fbf1340c78",
+  "layerId": "899ee29a-8281-50a6-af88-9cb2203ea8ca",
+  "seat": "b4f97871-73cd-50cd-99ff-bab90fbaa855",
+  "side": 1,
+  "viewId": "0a69a5c5-cb92-5260-a3f5-3e644700b78c",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "spleen"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ }
+]

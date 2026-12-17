@@ -1,0 +1,51 @@
+{
+ "book": "Lumina",
+ "schema_version": 1,
+ "space": "4f5baa34-0254-4fe8-ad63-d9b9d0635b0b",
+ "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+ "limit": "Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+ "evidence": {
+  "bowel": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines",
+   "scope": "Circular folds and local variations in the digestive lining."
+  },
+  "gall": {
+   "source": "https://vmicro.iusm.iu.edu/hs_vm/ppt/Digestive_Glands.pdf#page=26",
+   "scope": "Mucosal folds on partial distension, distinct from a smoother filled surface. Text notes from slide 94."
+  },
+  "heart": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+   "scope": "Chamber lining and outer covering."
+  },
+  "intestine": {
+   "source": "https://pathology.oit.duke.edu/PATHOL725/GItract/GItract-annotated.html",
+   "scope": "Regional differences in the appearance of the inner wall. Text consulted without virtual slide measurement."
+  },
+  "lining": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "scope": "Tissue membranes and the film between them."
+  },
+  "liver": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+   "scope": "Distinguish a lobule pattern in section from a capsule outside."
+  },
+  "pleura": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs",
+   "scope": "Lung lobes, pleura and separate spaces."
+  },
+  "stomach": {
+   "source": "https://openstax.org/books/anatomy-and-physiology/pages/23-4-the-stomach?modal=MH",
+   "scope": "Gastric folds, pits and different muscle layers."
+  },
+  "trachea": {
+   "source": "https://openstax.org/books/anatomy-and-physiology/pages/22-1-organs-and-structures-of-the-respiratory-system",
+   "scope": "Interrupted cartilage supports a distinct, lined tube."
+  }
+ },
+ "programs": [
+  "organ_crypt",
+  "organ_ridges",
+  "organ_villus"
+ ],
+ "cutout": false
+}

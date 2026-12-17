@@ -1,0 +1,578 @@
+[
+ {
+  "key": "DigitBed",
+  "book": "NailUnit",
+  "name": "thumbnail, soft nail bed",
+  "composition": "Nail bed and translucent plate viewed from above",
+  "family": "Nail unit",
+  "structure": "Pale proximal lunula crossing the longitudinal ridges",
+  "placement": "Distal thumbnail",
+  "finish": "Pigment ends at the attached margin",
+  "tones": [
+   "7a302f",
+   "a15448",
+   "cd8276",
+   "e7b0a1"
+  ],
+  "widthCm": 1.741,
+  "heightCm": 1.95,
+  "depthCm": 0.018,
+  "cm": [
+   1.741,
+   1.95,
+   0.018
+  ],
+  "largeMm": 7.55,
+  "midMm": 0.681,
+  "fineMm": 0.086,
+  "process": "study_skin_bed",
+  "runs": 29,
+  "offset": 0.448,
+  "warpFraction": 0.094,
+  "ior": 1.399,
+  "settings": {
+   "subsurface": 0.422,
+   "subsurfaceMm": 0.83,
+   "anisotropy": 0.145,
+   "coat": 0.027
+  },
+  "low": 0.27,
+  "high": 0.58,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "3844af88-2e6b-562e-88c5-eaef3fb0cc96",
+  "componentUuid": "1c03af58-c2ab-59b8-bb4d-ce42bed89d69",
+  "layerUuid": "91399712-5a49-5821-beda-3537fef14d23",
+  "objectUuid": "3e9682c2-7bc9-53e2-8561-9f4fdfce4815",
+  "orientation": "+U across the nail. +V runs towards the free edge. +N faces out from the bed.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://dermnetnz.org/cme/principles/examination-of-the-nails",
+   "https://www.ncbi.nlm.nih.gov/sites/books/NBK534769/?report=printable",
+   "https://dermnetnz.org/cme/principles/structure-of-the-epidermis"
+  ],
+  "evidence": "The nail sits on a longitudinally ridged bed. The distal portion of the matrix shows through the plate. The nail bed and hard translucent plate share a local frame. The opaque support ends before the plate. Transfer properties and thicknesses are authored. The rest-space preview is not a combined lit rendering.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "3478798b-69f7-551d-afbc-2bc00cde22d7",
+   "side": 1,
+   "position": [
+    0.448,
+    0.04,
+    0.412,
+    0.216
+   ],
+   "opposite": null,
+   "phase": "resting",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 29,
+    "warp": 0.094,
+    "tip": 0.749,
+    "bearing": 2.1
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "23e561514f37c45324dacdb38314a3398ad41a5b041912570e3649866a499e5e",
+  "maya": {
+   "widthCm": 1.741,
+   "heightCm": 1.95,
+   "depthCm": 0.018,
+   "specularIOR": 1.3990000486373901,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.421999990940094,
+   "subsurfaceScale": 0.083,
+   "specularAnisotropy": 0.14499999582767487,
+   "coat": 0.027000000700354576,
+   "surface": "MaterialDigitBed",
+   "pigment": "MaterialDigitBedBody.outColor",
+   "parameters": "MaterialDigitBedRead.output",
+   "coveragePlug": "MaterialDigitBedOccupied.outColorR"
+  }
+ },
+ {
+  "key": "DigitPlate",
+  "book": "NailUnit",
+  "name": "thumbnail, keratin plate",
+  "composition": "Nail bed and translucent plate viewed from above",
+  "family": "Nail unit",
+  "structure": "Longitudinal fluting, arch and unsupported free edge",
+  "placement": "Distal thumbnail",
+  "finish": "Translucent horn with a lightly worn lip",
+  "tones": [
+   "bc8971",
+   "cca284",
+   "e7cdaa",
+   "f5ebd9"
+  ],
+  "widthCm": 1.741,
+  "heightCm": 1.95,
+  "depthCm": 0.0196,
+  "cm": [
+   1.741,
+   1.95,
+   0.0196
+  ],
+  "largeMm": 7.55,
+  "midMm": 0.681,
+  "fineMm": 0.086,
+  "process": "study_skin_plate",
+  "runs": 29,
+  "offset": 0.448,
+  "warpFraction": 0.094,
+  "ior": 1.518,
+  "settings": {
+   "subsurface": 0.133,
+   "subsurfaceMm": 0.31,
+   "anisotropy": 0.37,
+   "coat": 0.051
+  },
+  "low": 0.198,
+  "high": 0.551,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "d625075e-3dac-58c2-8163-82ea49d7f507",
+  "componentUuid": "1c03af58-c2ab-59b8-bb4d-ce42bed89d69",
+  "layerUuid": "015b696c-6d15-5ee4-abd1-3080c9bad8dd",
+  "objectUuid": "3e9682c2-7bc9-53e2-8561-9f4fdfce4815",
+  "orientation": "+U across the nail. +V runs towards the free edge. +N faces out from the bed.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://dermnetnz.org/cme/principles/examination-of-the-nails",
+   "https://www.ncbi.nlm.nih.gov/sites/books/NBK534769/?report=printable",
+   "https://dermnetnz.org/cme/principles/structure-of-the-epidermis"
+  ],
+  "evidence": "The nail sits on a longitudinally ridged bed. The distal portion of the matrix shows through the plate. The nail bed and hard translucent plate share a local frame. The opaque support ends before the plate. Transfer properties and thicknesses are authored. The rest-space preview is not a combined lit rendering.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "3478798b-69f7-551d-afbc-2bc00cde22d7",
+   "side": 1,
+   "position": [
+    0.448,
+    0.04,
+    0.412,
+    0.216
+   ],
+   "opposite": null,
+   "phase": "resting",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 29,
+    "warp": 0.094,
+    "tip": 0.749,
+    "bearing": 2.1,
+    "solidTransmission": {
+     "referenceMm": 0.57,
+     "amount": 0.668
+    }
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "430e37c96f552c411fa9a2c420aa4663ae0b6f930bc4b0a1385689d522649884",
+  "maya": {
+   "widthCm": 1.741,
+   "heightCm": 1.95,
+   "depthCm": 0.0196,
+   "specularIOR": 1.5180000066757202,
+   "transmission": 0.6679999828338623,
+   "transmissionDepth": 0.056999999999999995,
+   "subsurface": 0.13300000131130219,
+   "subsurfaceScale": 0.031,
+   "specularAnisotropy": 0.3700000047683716,
+   "coat": 0.050999999046325684,
+   "surface": "MaterialDigitPlate",
+   "pigment": "MaterialDigitPlateBody.outColor",
+   "parameters": "MaterialDigitPlateRead.output",
+   "coveragePlug": "MaterialDigitPlateOccupied.outColorR"
+  }
+ },
+ {
+  "key": "SmallDigitBed",
+  "book": "NailUnit",
+  "name": "little fingernail, soft nail bed",
+  "composition": "Nail bed and translucent plate viewed from above",
+  "family": "Nail unit",
+  "structure": "Pale proximal lunula crossing the longitudinal ridges",
+  "placement": "Distal little fingernail",
+  "finish": "Pigment ends at the attached margin",
+  "tones": [
+   "4c2220",
+   "853d37",
+   "ac6351",
+   "e3a383"
+  ],
+  "widthCm": 0.9400000000000001,
+  "heightCm": 1.3699999999999999,
+  "depthCm": 0.018,
+  "cm": [
+   0.9400000000000001,
+   1.3699999999999999,
+   0.018
+  ],
+  "largeMm": 5.712,
+  "midMm": 0.483,
+  "fineMm": 0.077,
+  "process": "study_skin_bed",
+  "runs": 32,
+  "offset": 0.466,
+  "warpFraction": 0.094,
+  "ior": 1.399,
+  "settings": {
+   "subsurface": 0.422,
+   "subsurfaceMm": 0.83,
+   "anisotropy": 0.145,
+   "coat": 0.027
+  },
+  "low": 0.27,
+  "high": 0.58,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "7df272f7-e54a-5345-9c43-e1004213fc01",
+  "componentUuid": "5e6103d8-4225-5be1-90a0-913b0bdb6d70",
+  "layerUuid": "1af0354a-e233-56f0-ab22-6002840d7a00",
+  "objectUuid": "0ba6d3ea-df3c-5f3b-977e-f41ec4f20d7e",
+  "orientation": "+U across the nail. +V runs towards the free edge. +N faces out from the bed.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://dermnetnz.org/cme/principles/examination-of-the-nails",
+   "https://www.ncbi.nlm.nih.gov/sites/books/NBK534769/?report=printable",
+   "https://dermnetnz.org/cme/principles/structure-of-the-epidermis"
+  ],
+  "evidence": "The nail sits on a longitudinally ridged bed. The distal portion of the matrix shows through the plate. The nail bed and hard translucent plate share a local frame. The opaque support ends before the plate. Transfer properties and thicknesses are authored. The rest-space preview is not a combined lit rendering.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "68376e1b-d3d9-51f1-98a9-eacfb9c2f630",
+   "side": 1,
+   "position": [
+    0.466,
+    0.027,
+    0.411,
+    0.157
+   ],
+   "opposite": null,
+   "phase": "resting",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 32,
+    "warp": 0.094,
+    "tip": 0.828,
+    "bearing": -4.6
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "098b3be6ce197a72c7c827315a184159c40fcb32c47a853946a3018835d3f892",
+  "maya": {
+   "widthCm": 0.9400000000000001,
+   "heightCm": 1.3699999999999999,
+   "depthCm": 0.018,
+   "specularIOR": 1.3990000486373901,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.421999990940094,
+   "subsurfaceScale": 0.083,
+   "specularAnisotropy": 0.14499999582767487,
+   "coat": 0.027000000700354576,
+   "surface": "MaterialSmallDigitBed",
+   "pigment": "MaterialSmallDigitBedBody.outColor",
+   "parameters": "MaterialSmallDigitBedRead.output",
+   "coveragePlug": "MaterialSmallDigitBedOccupied.outColorR"
+  }
+ },
+ {
+  "key": "SmallDigitPlate",
+  "book": "NailUnit",
+  "name": "little fingernail, keratin plate",
+  "composition": "Nail bed and translucent plate viewed from above",
+  "family": "Nail unit",
+  "structure": "Longitudinal fluting, arch and unsupported free edge",
+  "placement": "Distal little fingernail",
+  "finish": "Translucent horn with a lightly worn lip",
+  "tones": [
+   "b19983",
+   "c0a58c",
+   "e6ceb8",
+   "f2e6d9"
+  ],
+  "widthCm": 0.9400000000000001,
+  "heightCm": 1.3699999999999999,
+  "depthCm": 0.0196,
+  "cm": [
+   0.9400000000000001,
+   1.3699999999999999,
+   0.0196
+  ],
+  "largeMm": 5.712,
+  "midMm": 0.483,
+  "fineMm": 0.077,
+  "process": "study_skin_plate",
+  "runs": 32,
+  "offset": 0.466,
+  "warpFraction": 0.094,
+  "ior": 1.518,
+  "settings": {
+   "subsurface": 0.133,
+   "subsurfaceMm": 0.31,
+   "anisotropy": 0.37,
+   "coat": 0.051
+  },
+  "low": 0.198,
+  "high": 0.551,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "20db1810-37e9-5ea4-8e7d-933d153330aa",
+  "componentUuid": "5e6103d8-4225-5be1-90a0-913b0bdb6d70",
+  "layerUuid": "0f274ddb-6672-542f-935a-bc91cc01af10",
+  "objectUuid": "0ba6d3ea-df3c-5f3b-977e-f41ec4f20d7e",
+  "orientation": "+U across the nail. +V runs towards the free edge. +N faces out from the bed.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://dermnetnz.org/cme/principles/examination-of-the-nails",
+   "https://www.ncbi.nlm.nih.gov/sites/books/NBK534769/?report=printable",
+   "https://dermnetnz.org/cme/principles/structure-of-the-epidermis"
+  ],
+  "evidence": "The nail sits on a longitudinally ridged bed. The distal portion of the matrix shows through the plate. The nail bed and hard translucent plate share a local frame. The opaque support ends before the plate. Transfer properties and thicknesses are authored. The rest-space preview is not a combined lit rendering.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "68376e1b-d3d9-51f1-98a9-eacfb9c2f630",
+   "side": 1,
+   "position": [
+    0.466,
+    0.027,
+    0.411,
+    0.157
+   ],
+   "opposite": null,
+   "phase": "resting",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 32,
+    "warp": 0.094,
+    "tip": 0.828,
+    "bearing": -4.6,
+    "solidTransmission": {
+     "referenceMm": 0.407,
+     "amount": 0.705
+    }
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "a17da418f2ca3f7dad3df209446a838e5561ead0c7162bd314e20f8c6c6a6635",
+  "maya": {
+   "widthCm": 0.9400000000000001,
+   "heightCm": 1.3699999999999999,
+   "depthCm": 0.0196,
+   "specularIOR": 1.5180000066757202,
+   "transmission": 0.7049999833106995,
+   "transmissionDepth": 0.0407,
+   "subsurface": 0.13300000131130219,
+   "subsurfaceScale": 0.031,
+   "specularAnisotropy": 0.3700000047683716,
+   "coat": 0.050999999046325684,
+   "surface": "MaterialSmallDigitPlate",
+   "pigment": "MaterialSmallDigitPlateBody.outColor",
+   "parameters": "MaterialSmallDigitPlateRead.output",
+   "coveragePlug": "MaterialSmallDigitPlateOccupied.outColorR"
+  }
+ },
+ {
+  "key": "ToeDigitBed",
+  "book": "NailUnit",
+  "name": "large toenail, soft nail bed",
+  "composition": "Nail bed and translucent plate viewed from above",
+  "family": "Nail unit",
+  "structure": "Pale proximal lunula crossing the longitudinal ridges",
+  "placement": "Distal large toenail",
+  "finish": "Pigment ends at the attached margin",
+  "tones": [
+   "422420",
+   "7b433c",
+   "ac6956",
+   "ca8d68"
+  ],
+  "widthCm": 2.13,
+  "heightCm": 1.8539999999999999,
+  "depthCm": 0.018,
+  "cm": [
+   2.13,
+   1.8539999999999999,
+   0.018
+  ],
+  "largeMm": 8.245,
+  "midMm": 1.37,
+  "fineMm": 0.116,
+  "process": "study_skin_bed",
+  "runs": 23,
+  "offset": 0.448,
+  "warpFraction": 0.094,
+  "ior": 1.399,
+  "settings": {
+   "subsurface": 0.422,
+   "subsurfaceMm": 0.83,
+   "anisotropy": 0.145,
+   "coat": 0.027
+  },
+  "low": 0.27,
+  "high": 0.58,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "ec5b5fba-290b-534a-ab5f-7dc0cc63fa4b",
+  "componentUuid": "bacff680-e0eb-5cc6-8320-42290dfdd4ba",
+  "layerUuid": "8dc190c5-700b-5bf0-a632-1a5823770b9f",
+  "objectUuid": "a999aeae-4d7b-55ab-a706-b0111aa2d811",
+  "orientation": "+U across the nail. +V runs towards the free edge. +N faces out from the bed.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://dermnetnz.org/cme/principles/examination-of-the-nails",
+   "https://www.ncbi.nlm.nih.gov/sites/books/NBK534769/?report=printable",
+   "https://dermnetnz.org/cme/principles/structure-of-the-epidermis"
+  ],
+  "evidence": "The nail sits on a longitudinally ridged bed. The distal portion of the matrix shows through the plate. The nail bed and hard translucent plate share a local frame. The opaque support ends before the plate. Transfer properties and thicknesses are authored. The rest-space preview is not a combined lit rendering.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "d972094c-5e24-5706-8139-a9ed14a57b12",
+   "side": 1,
+   "position": [
+    0.448,
+    0.04,
+    0.412,
+    0.216
+   ],
+   "opposite": null,
+   "phase": "resting",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 23,
+    "warp": 0.094,
+    "tip": 0.78,
+    "bearing": -6.32
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "21ee1303db77317d79b8214a42e1f0909ecf3984e8dacd9a421fe8c6586452f7",
+  "maya": {
+   "widthCm": 2.13,
+   "heightCm": 1.8539999999999999,
+   "depthCm": 0.018,
+   "specularIOR": 1.3990000486373901,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.421999990940094,
+   "subsurfaceScale": 0.083,
+   "specularAnisotropy": 0.14499999582767487,
+   "coat": 0.027000000700354576,
+   "surface": "MaterialToeDigitBed",
+   "pigment": "MaterialToeDigitBedBody.outColor",
+   "parameters": "MaterialToeDigitBedRead.output",
+   "coveragePlug": "MaterialToeDigitBedOccupied.outColorR"
+  }
+ },
+ {
+  "key": "ToeDigitPlate",
+  "book": "NailUnit",
+  "name": "large toenail, keratin plate",
+  "composition": "Nail bed and translucent plate viewed from above",
+  "family": "Nail unit",
+  "structure": "Longitudinal fluting, arch and unsupported free edge",
+  "placement": "Distal large toenail",
+  "finish": "Translucent horn with a lightly worn lip",
+  "tones": [
+   "997359",
+   "b08561",
+   "d6be90",
+   "f5e0c6"
+  ],
+  "widthCm": 2.13,
+  "heightCm": 1.8539999999999999,
+  "depthCm": 0.0196,
+  "cm": [
+   2.13,
+   1.8539999999999999,
+   0.0196
+  ],
+  "largeMm": 8.245,
+  "midMm": 1.37,
+  "fineMm": 0.116,
+  "process": "study_skin_plate",
+  "runs": 23,
+  "offset": 0.448,
+  "warpFraction": 0.094,
+  "ior": 1.518,
+  "settings": {
+   "subsurface": 0.133,
+   "subsurfaceMm": 0.31,
+   "anisotropy": 0.37,
+   "coat": 0.051
+  },
+  "low": 0.198,
+  "high": 0.551,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "be8c2327-7b33-5b9c-895b-b0667cb6d147",
+  "componentUuid": "bacff680-e0eb-5cc6-8320-42290dfdd4ba",
+  "layerUuid": "d1bb4bd3-9cab-50fd-8a67-86c3497f242b",
+  "objectUuid": "a999aeae-4d7b-55ab-a706-b0111aa2d811",
+  "orientation": "+U across the nail. +V runs towards the free edge. +N faces out from the bed.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "https://dermnetnz.org/cme/principles/examination-of-the-nails",
+   "https://www.ncbi.nlm.nih.gov/sites/books/NBK534769/?report=printable",
+   "https://dermnetnz.org/cme/principles/structure-of-the-epidermis"
+  ],
+  "evidence": "The nail sits on a longitudinally ridged bed. The distal portion of the matrix shows through the plate. The nail bed and hard translucent plate share a local frame. The opaque support ends before the plate. Transfer properties and thicknesses are authored. The rest-space preview is not a combined lit rendering.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "d972094c-5e24-5706-8139-a9ed14a57b12",
+   "side": 1,
+   "position": [
+    0.448,
+    0.04,
+    0.412,
+    0.216
+   ],
+   "opposite": null,
+   "phase": "resting",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 23,
+    "warp": 0.094,
+    "tip": 0.78,
+    "bearing": -6.32,
+    "solidTransmission": {
+     "referenceMm": 0.84,
+     "amount": 0.514
+    }
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "0300bc4822bf64f3513e9b904af3096f146272a237faec7d809c54208a0346b8",
+  "maya": {
+   "widthCm": 2.13,
+   "heightCm": 1.8539999999999999,
+   "depthCm": 0.0196,
+   "specularIOR": 1.5180000066757202,
+   "transmission": 0.5139999985694885,
+   "transmissionDepth": 0.084,
+   "subsurface": 0.13300000131130219,
+   "subsurfaceScale": 0.031,
+   "specularAnisotropy": 0.3700000047683716,
+   "coat": 0.050999999046325684,
+   "surface": "MaterialToeDigitPlate",
+   "pigment": "MaterialToeDigitPlateBody.outColor",
+   "parameters": "MaterialToeDigitPlateRead.output",
+   "coveragePlug": "MaterialToeDigitPlateOccupied.outColorR"
+  }
+ }
+]

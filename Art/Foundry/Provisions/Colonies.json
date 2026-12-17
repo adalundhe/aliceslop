@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "evidence": "Authored optical chart dimensions. Settlement chooses a compatible site. Time and material state remain with the simulation.",
+  "treatments": {
+    "cushion": {
+      "pattern": "cushion",
+      "driver": "mossLichen",
+      "anchor": "pocket",
+      "hosts": [
+        "masonry",
+        "lime",
+        "mineral"
+      ],
+      "exposure": "damp",
+      "detail": "tuft",
+      "radii": [
+        0.44,
+        0.41
+      ],
+      "wander": 0.25,
+      "mid": 0.46,
+      "discs": 0,
+      "reach": 0
+    },
+    "screw": {
+      "pattern": "cushion",
+      "driver": "mossLichen",
+      "anchor": "crevice",
+      "hosts": [
+        "masonry",
+        "lime",
+        "mineral"
+      ],
+      "exposure": "intermittent",
+      "detail": "tuft",
+      "radii": [
+        0.463,
+        0.406
+      ],
+      "wander": 0.21,
+      "mid": 0.484,
+      "discs": 0,
+      "reach": 0
+    },
+    "carpet": {
+      "pattern": "cushion",
+      "driver": "mossLichen",
+      "anchor": "ledge",
+      "hosts": [
+        "masonry",
+        "lime",
+        "mineral",
+        "earth",
+        "wood"
+      ],
+      "exposure": "damp",
+      "detail": "creep",
+      "radii": [
+        0.54,
+        0.38
+      ],
+      "wander": 0.31,
+      "mid": 0.533,
+      "discs": 0,
+      "reach": 0
+    },
+    "foliose": {
+      "pattern": "lichen",
+      "driver": "mossLichen",
+      "anchor": "exterior",
+      "hosts": [
+        "masonry",
+        "lime",
+        "mineral",
+        "wood"
+      ],
+      "exposure": "aboveSplash",
+      "detail": "lobes",
+      "radii": [
+        0.449,
+        0.405
+      ],
+      "wander": 0.26,
+      "mid": 0.515,
+      "discs": 5,
+      "reach": 0.57
+    },
+    "crust": {
+      "pattern": "lichen",
+      "driver": "mossLichen",
+      "anchor": "exterior",
+      "hosts": [
+        "masonry",
+        "lime",
+        "mineral"
+      ],
+      "exposure": "aboveSplash",
+      "detail": "crust",
+      "radii": [
+        0.465,
+        0.438
+      ],
+      "wander": 0.233,
+      "mid": 0.526,
+      "discs": 7,
+      "reach": 0.52
+    },
+    "crescent": {
+      "pattern": "liverwort",
+      "driver": "mossLichen",
+      "anchor": "ledge",
+      "hosts": [
+        "masonry",
+        "lime",
+        "mineral",
+        "earth"
+      ],
+      "exposure": "seeping",
+      "detail": "crescent",
+      "radii": [
+        0.33,
+        0.489
+      ],
+      "wander": 0.21,
+      "mid": 0.492,
+      "discs": 3,
+      "reach": 0.32
+    },
+    "cups": {
+      "pattern": "liverwort",
+      "driver": "mossLichen",
+      "anchor": "pocket",
+      "hosts": [
+        "earth",
+        "masonry",
+        "mineral"
+      ],
+      "exposure": "seeping",
+      "detail": "cup",
+      "radii": [
+        0.356,
+        0.47
+      ],
+      "wander": 0.19,
+      "mid": 0.45,
+      "discs": 4,
+      "reach": 0.34
+    },
+    "green": {
+      "pattern": "film",
+      "driver": "growthSupport",
+      "anchor": "seep",
+      "hosts": [
+        "mineral",
+        "masonry",
+        "lime",
+        "wood"
+      ],
+      "exposure": "seeping",
+      "detail": "sheet",
+      "radii": [
+        0.448,
+        0.49
+      ],
+      "wander": 0.41,
+      "mid": 0.47,
+      "discs": 0,
+      "reach": 0
+    },
+    "auric": {
+      "pattern": "film",
+      "driver": "growthSupport",
+      "anchor": "exterior",
+      "hosts": [
+        "masonry",
+        "mineral",
+        "lime"
+      ],
+      "exposure": "intermittent",
+      "detail": "dust",
+      "radii": [
+        0.493,
+        0.421
+      ],
+      "wander": 0.391,
+      "mid": 0.51,
+      "discs": 0,
+      "reach": 0
+    },
+    "tube": {
+      "pattern": "shore",
+      "driver": "attachedMarine",
+      "anchor": "bank",
+      "hosts": [
+        "masonry",
+        "mineral",
+        "wood"
+      ],
+      "exposure": "tide",
+      "detail": "tube",
+      "radii": [
+        0.35,
+        0.46
+      ],
+      "wander": 0.22,
+      "mid": 0.55,
+      "discs": 5,
+      "reach": 0.3
+    },
+    "twist": {
+      "pattern": "shore",
+      "driver": "attachedMarine",
+      "anchor": "bank",
+      "hosts": [
+        "masonry",
+        "mineral"
+      ],
+      "exposure": "upperTide",
+      "detail": "blade",
+      "radii": [
+        0.391,
+        0.464
+      ],
+      "wander": 0.26,
+      "mid": 0.525,
+      "discs": 0,
+      "reach": 0
+    },
+    "bulb": {
+      "pattern": "shore",
+      "driver": "attachedMarine",
+      "anchor": "frond",
+      "hosts": [
+        "plant"
+      ],
+      "exposure": "upperTide",
+      "detail": "tip",
+      "radii": [
+        0.435,
+        0.414
+      ],
+      "wander": 0.24,
+      "mid": 0.511,
+      "discs": 7,
+      "reach": 0.52
+    }
+  }
+}

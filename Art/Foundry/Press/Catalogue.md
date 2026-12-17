@@ -20,6 +20,21 @@ A greengrocer's cabbage, the dusty bloom on a damson and a glass of porter need 
 
 The two foam studies linked in the recipe describe modern samples. Their imagery informed the variation in cell structure. The recipe lengths, colours and contrast are art direction. No historic carbonation, emission, absorption rate, temperature response or mass was inferred from those images. Each book carries its own evidence and placement limits. An unknown physical property stays unknown. A carrier UUID describes a component of a mixture and never licenses using its pure-liquid equation for the mixture.
 
+## Attached growth and sections
+
+The Provisions shelf includes eight additional Maya source books. Each reopened chart uses its original UUID, a centimetre swatch and its original 128-square receipt. The section span records local relief. It cannot supply the thickness or load of an entire object. All colours, sizes and optical intervals in this group are authored approximations. The adjacent evidence tables identify visual references and the limits of each interpretation.
+
+| Source | Use |
+|---|---|
+| Margin.stock and Colonies.json | Choose a declared support and exposure before using the attachment chart. The mask ends at the edge of the colony. Bare spots retain their own surface. |
+| Fruiting.stock | Use an opposed pair in one local frame. The two sides share one silhouette and one component. |
+| Damp.stock and TimberLoss.stock | A deposit uses its registered receiver and a separate footprint. A section showing a damaged body replaces the corresponding dry surface in that patch. Neither chart establishes a moisture history or lost mass. |
+| Integument.stock | The outside of a proposed contact in the original rest frame. Preserve the separately owned pore and hair detail. |
+| NailUnit.stock | A registered bed and a transmitting plate have different boundaries. Use the plate only over its own bed. |
+| Serosa.stock and Lumina.stock | Apply the outer covering or the interior face as specified. Overlying planes retain their original neighbour. The two conditions of the folded lumen are alternate readings of one component. |
+
+For all but Margin, each stock file has a matching .context.json. Its sources describe morphology, placement and uncertainty. The support field refers either to a registered material or to an external plan with no claimed placement. A solid transmission interval is specified in millimetres. Its Maya depth is in centimetres and distinct from relief. Keep the parent on every uncovered part. One plan does not imply multiple superposed skins, circulation, stains, a fluid inventory or an additional heat source.
+
 ## Build and check
 
 From the project root under the normal shared job lock, use a new output directory for each revision.

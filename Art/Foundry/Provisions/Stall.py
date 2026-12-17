@@ -67,6 +67,9 @@ def digest(r):
     return sha256(json.dumps(r,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 def stock(file):
+    if file.with_suffix('.context.json').is_file():
+        from Placement import study
+        return study(file,digest,space)
     book=file.stem
     bykey={}
     for ln,line in enumerate(file.read_text().splitlines(),1):
@@ -115,6 +118,17 @@ def stock(file):
                     raise ValueError('Placement count')
                 item['footprints']=seats
             elif footprints:raise ValueError('Unexpected local feature')
+            if method.startswith('growth_'):
+                # An occupied cell is opaque. The separate area mask can expose an unrelated layer.
+                treatment=method.split('_',1)[-1]
+                from Settlement import load
+                rules=load(file.parent)
+                if treatment not in rules or not 0.<bank<1 or not .01<rib<=.22:
+                    raise ValueError('Missing placement conditions '+method)
+                cut=rules[treatment]
+                item.update(coverageMode='cutout',placementRules=cut,
+                            orientation='U across the attachment and V towards the free end, away from the first root.',
+                            forbidden='No replacement of support albedo, mobile depth or roughness in an opening. No scattering across unjoined substrates.')
             if method.startswith('milk_'):
                 from Trade import role
                 material=role(item,file.parent)

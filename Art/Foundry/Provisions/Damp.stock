@@ -1,0 +1,1101 @@
+[
+ {
+  "id": "SleeperThreads",
+  "item": "Cellar sleeper, pale strands",
+  "family": "Timber fungus",
+  "anatomy": "Grey mycelial cords and finer lateral strands",
+  "basis": "Pale cords follow timber crevices and can cross adjoining masonry",
+  "mark": "Slate cores and fine pale edges",
+  "feature": "Forked threads under thin overgrowth",
+  "usage": "Damp back of a concealed cellar sleeper",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   173,
+   226,
+   2.11
+  ],
+  "scaleMm": [
+   39.3,
+   8.4,
+   0.216
+  ],
+  "position": [
+   0.57,
+   0.287,
+   0.417,
+   0.41
+  ],
+  "rough": [
+   0.55,
+   0.949
+  ],
+  "colour": [
+   "413328",
+   "877766",
+   "b4ac98",
+   "e0d8c6"
+  ],
+  "optics": [
+   1.438,
+   0.126,
+   0.316,
+   0.273,
+   0.011
+  ],
+  "program": "fungus_cords",
+  "profile": {
+   "count": 13,
+   "warp": 0.121,
+   "angle": 3
+  },
+  "support": {
+   "asset": "DealBoards",
+   "uuid": "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+   "book": "Joiner",
+   "kind": "support",
+   "digest": "94c4af050a9a604879ccdb3609378eb32a7ff7f4d5fb8e0982f9e49b931de3fd"
+  },
+  "componentId": "4c4154e7-42bf-5aa2-9ef2-0411ee78a5bf",
+  "frame": "2a8b7439-8100-5a2b-b1ee-7489583d50f1",
+  "layerId": "e173965d-7779-5ff7-8c64-29558dad7f29",
+  "seat": "9ee45d97-5bb8-5384-9d31-7d1b3e97b623",
+  "side": 1,
+  "viewId": "3cf65730-950b-52cc-9ea8-f8de801740ad",
+  "opposite": null,
+  "sources": [
+   "strands",
+   "paint"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "exposed"
+ },
+ {
+  "id": "JointCords",
+  "item": "Masonry joint, fungal cords",
+  "family": "Timber fungus",
+  "anatomy": "Pale branching cords over a mineral support",
+  "basis": "Pale cords follow timber crevices and can cross adjoining masonry",
+  "mark": "Pale dusty ridge with a darker base",
+  "feature": "Long bundles through the joint",
+  "usage": "Across the mortar return into the timber pocket",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   64,
+   211,
+   2.67
+  ],
+  "scaleMm": [
+   35,
+   3.41,
+   0.195
+  ],
+  "position": [
+   0.512,
+   0.479,
+   0.22,
+   0.61
+  ],
+  "rough": [
+   0.55,
+   0.949
+  ],
+  "colour": [
+   "342c1f",
+   "675641",
+   "9e9373",
+   "d8ccb6"
+  ],
+  "optics": [
+   1.438,
+   0.126,
+   0.316,
+   0.273,
+   0.011
+  ],
+  "program": "fungus_cords",
+  "profile": {
+   "count": 7,
+   "warp": 0.133,
+   "angle": 5
+  },
+  "support": {
+   "asset": "LimePoint",
+   "uuid": "0cc50666-4afe-5c0c-bf9a-1cb3401aec9b",
+   "book": "Courses",
+   "kind": "support",
+   "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+  },
+  "componentId": "c0737597-f8c3-57a3-b008-91fd6b0044f7",
+  "frame": "35e1d7c7-48d8-5fd5-9c09-d8eefda998be",
+  "layerId": "3e66190e-6aab-5b19-8157-c227c3e4fd8e",
+  "seat": "ea9b6c2d-bbc9-5250-b3e7-7d3987d91d8b",
+  "side": 1,
+  "viewId": "6d9fcea6-9502-5691-ab62-3424c6e7619e",
+  "opposite": null,
+  "sources": [
+   "strands",
+   "paint"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "attached"
+ },
+ {
+  "id": "ArchFan",
+  "item": "Pale fan at a brick arch",
+  "family": "Timber fungus",
+  "anatomy": "Fine fungal threads with loose white tufts",
+  "basis": "Thin whitish branching mats sit above the original surface",
+  "mark": "Ivory to cool grey at the mat edge",
+  "feature": "Diverging, interlocking sprays above rough brick",
+  "usage": "On sheltered arch brick next to a timber bearer",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   183,
+   84,
+   1.44
+  ],
+  "scaleMm": [
+   40.5,
+   6.73,
+   0.118
+  ],
+  "position": [
+   0.19,
+   0.56,
+   0.279,
+   0.55
+  ],
+  "rough": [
+   0.55,
+   0.949
+  ],
+  "colour": [
+   "594b3a",
+   "8b7f68",
+   "cbc7b1",
+   "f3ead7"
+  ],
+  "optics": [
+   1.438,
+   0.126,
+   0.316,
+   0.273,
+   0.011
+  ],
+  "program": "fungus_fan",
+  "profile": {
+   "count": 14,
+   "warp": 0.154,
+   "angle": -9
+  },
+  "support": {
+   "asset": "StockBrick",
+   "uuid": "cd1b95df-1186-5471-af0b-ae97e80dfae4",
+   "book": "Courses",
+   "kind": "support",
+   "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+  },
+  "componentId": "2257f445-d60f-5cf8-8695-0d2d3f78e3de",
+  "frame": "7e3f3f4c-000d-51c5-8cf9-300a8e7d3df7",
+  "layerId": "01da638b-910f-5791-ae48-02bf495b9b27",
+  "seat": "b97c9d7e-2df5-5d70-9c0e-d191b307390d",
+  "side": 1,
+  "viewId": "d999a5e6-245a-5d76-96ff-366539897e27",
+  "opposite": null,
+  "sources": [
+   "strands",
+   "paint"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "attached"
+ },
+ {
+  "id": "BehindSkirting",
+  "item": "Cottony growth behind a skirting",
+  "family": "Timber fungus",
+  "anatomy": "Thread mat and pads of pale fibres",
+  "basis": "Thin whitish branching mats sit above the original surface",
+  "mark": "Grey felt and higher ivory knots",
+  "feature": "Heavy fan against longitudinal pine grain",
+  "usage": "Dark floor reveal behind painted skirting",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   128,
+   132,
+   3.2
+  ],
+  "scaleMm": [
+   22.7,
+   5.87,
+   0.197
+  ],
+  "position": [
+   0.496,
+   0.437,
+   0.49,
+   0.525
+  ],
+  "rough": [
+   0.55,
+   0.949
+  ],
+  "colour": [
+   "403a37",
+   "746862",
+   "ada399",
+   "e5ded3"
+  ],
+  "optics": [
+   1.438,
+   0.126,
+   0.316,
+   0.273,
+   0.011
+  ],
+  "program": "fungus_fan",
+  "profile": {
+   "count": 10,
+   "warp": 0.092,
+   "angle": 1
+  },
+  "support": {
+   "asset": "PitchPine",
+   "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0",
+   "book": "Courses",
+   "kind": "support",
+   "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+  },
+  "componentId": "85f1eb9b-09de-5f2d-95ff-78044408b39b",
+  "frame": "cf61db00-f38e-5b23-beb9-804a2fc3fc53",
+  "layerId": "dc4a0c9e-2e72-54a2-be25-636600e379db",
+  "seat": "77bbd146-8082-5208-8bc3-79274d6b9abf",
+  "side": 1,
+  "viewId": "e9061a3c-67b3-5709-9121-42b739877a18",
+  "opposite": null,
+  "sources": [
+   "strands",
+   "paint"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "soft"
+ },
+ {
+  "id": "RustPlate",
+  "item": "Reddish fungal plate, raised cream rim",
+  "family": "Timber fungus",
+  "anatomy": "Folded rusty centre with an uneven pale edge",
+  "basis": "Reddish plate with light margins",
+  "mark": "Oxblood brown dust and warm cream folds",
+  "feature": "Rugose centre and a thicker outer lip",
+  "usage": "Over damp timber, just above the footing",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   191,
+   142,
+   6.07
+  ],
+  "scaleMm": [
+   51,
+   7.3,
+   0.24
+  ],
+  "position": [
+   0.482,
+   0.583,
+   0.469,
+   0.376
+  ],
+  "rough": [
+   0.33,
+   0.618
+  ],
+  "colour": [
+   "471406",
+   "923314",
+   "cb6425",
+   "f4ddb2"
+  ],
+  "optics": [
+   1.413,
+   0.305,
+   0.84,
+   0.14,
+   0.059
+  ],
+  "program": "fungus_plate",
+  "profile": {
+   "count": 16,
+   "warp": 0.184,
+   "angle": 2
+  },
+  "support": {
+   "asset": "RottenWood",
+   "uuid": "04f6e438-74a0-5fda-aa86-fd8d75eefacc",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "5a9404a2c26d103fc78dcd5cf8be991e7986e1712097a61218908c37e988147e"
+  },
+  "componentId": "522de2a8-917a-5cff-b463-a1ba22c50c83",
+  "frame": "3782ae12-ad83-58fc-b493-0b0d120db476",
+  "layerId": "ed5d6f37-0b72-56e7-b127-7598a86de866",
+  "seat": "537bc8cb-424d-5c8d-adf3-a1b94fa3ce15",
+  "side": 1,
+  "viewId": "861f77f5-ab52-5bed-ac4d-1691de3b1046",
+  "opposite": null,
+  "sources": [
+   "paint"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "attached"
+ },
+ {
+  "id": "LedgerMould",
+  "item": "Ledger spine, loose green mould",
+  "family": "Surface mould",
+  "anatomy": "Powdery surface above linen threads",
+  "basis": "A thin or diffuse powdery surface",
+  "mark": "Pale grey-green dust over the foot of the cloth",
+  "feature": "Faint islands follow linen",
+  "usage": "Folded case spine at the foot of a ledger",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   46,
+   103,
+   0.594
+  ],
+  "scaleMm": [
+   20.1,
+   3.1,
+   0.143
+  ],
+  "position": [
+   0.57,
+   0.287,
+   0.417,
+   0.41
+  ],
+  "rough": [
+   0.59,
+   0.946
+  ],
+  "colour": [
+   "2e3325",
+   "475338",
+   "718160",
+   "a8b49b"
+  ],
+  "optics": [
+   1.457,
+   0.069,
+   0.232,
+   0.061,
+   0.002
+  ],
+  "program": "fungus_powder",
+  "profile": {
+   "count": 7,
+   "warp": 0.17,
+   "angle": 0,
+   "aspect": 1.33,
+   "fibre": 8.31,
+   "threshold": 0.293,
+   "fray": 0.057
+  },
+  "support": {
+   "asset": "BookLinen",
+   "uuid": "2a4bcefa-9433-5a29-a460-2b9b47a407d3",
+   "book": "Linen",
+   "kind": "support",
+   "digest": "c0d92aa5161ed617cd8ad4d1e09a78c558e2d45c643f42720ba1fb2d5b3d1adc"
+  },
+  "componentId": "b219098b-aff4-5c16-8d3b-35e7e21d1e6c",
+  "frame": "94319157-f5c5-5158-9af8-0a80c8657b82",
+  "layerId": "9f199e64-c1c4-5c6c-bf46-9df0bc8e8755",
+  "seat": "6564aa65-0c74-579b-acbb-098bc2f5f518",
+  "side": 1,
+  "viewId": "38def68b-ab4d-5f08-81be-0c463a0a4ebe",
+  "opposite": null,
+  "sources": [
+   "paper",
+   "fibre"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "dry"
+ },
+ {
+  "id": "StairBloom",
+  "item": "Wool runner, thin grey pile",
+  "family": "Surface mould",
+  "anatomy": "Grey mould and filament clusters",
+  "basis": "Mottled pale raised patch with tufts following the support",
+  "mark": "Dull blue-grey tips and a dark underlayer",
+  "feature": "Raised fine fibres in a patchy nap",
+  "usage": "Along the dark wall beside a worn stair runner",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   146,
+   119,
+   1.06
+  ],
+  "scaleMm": [
+   37.2,
+   5.83,
+   0.247
+  ],
+  "position": [
+   0.19,
+   0.56,
+   0.279,
+   0.55
+  ],
+  "rough": [
+   0.55,
+   0.949
+  ],
+  "colour": [
+   "33332c",
+   "606456",
+   "858779",
+   "b3b8a7"
+  ],
+  "optics": [
+   1.438,
+   0.126,
+   0.316,
+   0.273,
+   0.011
+  ],
+  "program": "fungus_tuft",
+  "profile": {
+   "count": 6,
+   "warp": 0.205,
+   "angle": 6,
+   "aspect": 1.51,
+   "fibre": 4.4,
+   "threshold": 0.354,
+   "fray": 0.059
+  },
+  "support": {
+   "asset": "WoolStairRunner",
+   "uuid": "75314b8d-cae5-5f96-9e23-c6dd8f19bff9",
+   "book": "Furnishing",
+   "kind": "support",
+   "digest": "dad0d7d63f903dbba6a1e4f870c9fc081f29610cafbe64f2e26759cff4961944"
+  },
+  "componentId": "ac268e1a-b266-5ecb-ab75-0365a89615ed",
+  "frame": "192ad56c-e675-57f8-802e-b2803d85f904",
+  "layerId": "40562995-35bb-5062-89bd-0a8605c6e6d0",
+  "seat": "6fc6066d-23b8-5891-9fba-055c9692d300",
+  "side": 1,
+  "viewId": "5417e3c1-760e-5126-a788-b5c840c0001d",
+  "opposite": null,
+  "sources": [
+   "fibre"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "soft"
+ },
+ {
+  "id": "HollandFleck",
+  "item": "Blind hem, black scattered spots",
+  "family": "Surface mould",
+  "anatomy": "Sparse mould spots on linen",
+  "basis": "Dark colonies in separated small spots",
+  "mark": "Black centre and fading grey halo",
+  "feature": "Dark specks over fibres near the hem",
+  "usage": "Beside a draughty sash on the folded hem",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   114,
+   76,
+   0.176
+  ],
+  "scaleMm": [
+   29.4,
+   3.2,
+   0.123
+  ],
+  "position": [
+   0.508,
+   0.645,
+   0.526,
+   0.271
+  ],
+  "rough": [
+   0.4,
+   0.89
+  ],
+  "colour": [
+   "100f0e",
+   "24211d",
+   "433e32",
+   "625d4b"
+  ],
+  "optics": [
+   1.463,
+   0.04,
+   0.15,
+   0.045,
+   0.016
+  ],
+  "program": "fungus_fleck",
+  "profile": {
+   "count": 7,
+   "warp": 0.189,
+   "angle": 0,
+   "aspect": 1.82,
+   "fibre": 11.16,
+   "threshold": 0.53,
+   "fray": 0.062
+  },
+  "support": {
+   "asset": "LinenHollandBlind",
+   "uuid": "e41d92c1-908b-5cdc-9aa9-0ada33ee0b42",
+   "book": "Linen",
+   "kind": "support",
+   "digest": "28c6cbd7e3684e29f7efa87b142e28cdf0dedc6cee69e29a10434f32beb7d7ec"
+  },
+  "componentId": "05f5b7c2-ec0b-501f-b5f1-f5219c86f330",
+  "frame": "e8d04ca2-414e-5337-8675-0a3e55691e26",
+  "layerId": "ed48c0f0-c2bb-5f74-9ad2-64ade705a943",
+  "seat": "509f84a9-14af-5a9d-9e5e-866d5c82334f",
+  "side": 1,
+  "viewId": "1b1d44e6-e79b-5dbc-aaf3-d2c27f509f68",
+  "opposite": null,
+  "sources": [
+   "fibre"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "dry"
+ },
+ {
+  "id": "SackTuft",
+  "item": "Hemp seam, olive tufts",
+  "family": "Surface mould",
+  "anatomy": "Mould above the woven ridge",
+  "basis": "Mottled pale raised patch with tufts following the support",
+  "mark": "Dust-green and olive-grey raised points",
+  "feature": "Broken tufts catch high threads",
+  "usage": "Down a damp warehouse sack seam",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   93,
+   186,
+   0.857
+  ],
+  "scaleMm": [
+   42.2,
+   6.77,
+   0.165
+  ],
+  "position": [
+   0.512,
+   0.479,
+   0.22,
+   0.61
+  ],
+  "rough": [
+   0.59,
+   0.946
+  ],
+  "colour": [
+   "242317",
+   "544c25",
+   "716838",
+   "ac9b5d"
+  ],
+  "optics": [
+   1.457,
+   0.069,
+   0.232,
+   0.061,
+   0.002
+  ],
+  "program": "fungus_tuft",
+  "profile": {
+   "count": 9,
+   "warp": 0.215,
+   "angle": 2,
+   "aspect": 2.2,
+   "fibre": 9.41,
+   "threshold": 0.339,
+   "fray": 0.069
+  },
+  "support": {
+   "asset": "HempSackcloth",
+   "uuid": "393490c2-d671-5379-ad4d-b9213c2eb3ec",
+   "book": "Linen",
+   "kind": "support",
+   "digest": "34c8b3d91daabbcf0b8645685d3a94e5324ef96e4e348ebddb1ad2fa61659251"
+  },
+  "componentId": "ef67f4cc-4bc9-587d-9969-12450c29cae9",
+  "frame": "629ccfff-7c36-5fb7-8b97-1643315ae668",
+  "layerId": "973e410e-ffa6-504f-9247-4405ab73bad5",
+  "seat": "36d18706-20a3-5323-af1f-cac97cb3b16f",
+  "side": 1,
+  "viewId": "d50d9669-0bc0-5f40-8b15-aac3823e82f3",
+  "opposite": null,
+  "sources": [
+   "fibre"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "damp"
+ },
+ {
+  "id": "HarnessBloom",
+  "item": "Powdery grey patches on belting",
+  "family": "Surface mould",
+  "anatomy": "Pale mould islands and fine hairs",
+  "basis": "A thin or diffuse powdery surface",
+  "mark": "Pale bluish white on protected surfaces",
+  "feature": "Thin grey islands and dusty angular breaks",
+  "usage": "Toward the cut edge facing a damp brick wall",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   72,
+   141,
+   0.384
+  ],
+  "scaleMm": [
+   22.2,
+   4.09,
+   0.13
+  ],
+  "position": [
+   0.73,
+   0.51,
+   0.369,
+   0.521
+  ],
+  "rough": [
+   0.59,
+   0.946
+  ],
+  "colour": [
+   "3b3936",
+   "676968",
+   "919695",
+   "bec2be"
+  ],
+  "optics": [
+   1.457,
+   0.069,
+   0.232,
+   0.061,
+   0.002
+  ],
+  "program": "fungus_powder",
+  "profile": {
+   "count": 11,
+   "warp": 0.137,
+   "angle": -7,
+   "aspect": 1.193,
+   "fibre": 3.38,
+   "threshold": 0.295,
+   "fray": 0.051
+  },
+  "support": {
+   "asset": "LeatherBelting",
+   "uuid": "b5cc471d-60de-508a-b39e-7afe2be3f30a",
+   "book": "Tannery",
+   "kind": "support",
+   "digest": "3fbbbd036583735aa6b3516d54c134ac57ad4ed1e016c5e4dfb271afc0e1bb28"
+  },
+  "componentId": "74dbc476-18bc-5fa3-b4c2-96a5ae04eeb8",
+  "frame": "9b1b7f9b-7935-53ee-b2d2-e771c2219704",
+  "layerId": "0f10401e-c5fe-5323-89d9-0860c9b5d56b",
+  "seat": "11a83fe1-d7d9-5eac-bb2c-ca135be6ee0e",
+  "side": 1,
+  "viewId": "fe8364fb-1ba0-5ff4-8a41-11d56d38c559",
+  "opposite": null,
+  "sources": [
+   "grease",
+   "leather"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "dark shelter"
+ },
+ {
+  "id": "HarnessSpew",
+  "item": "Pale fatty bloom on belting",
+  "family": "Surface bloom",
+  "anatomy": "Waxy pale surface deposit",
+  "basis": "White surface deposits can also be fatty bloom",
+  "mark": "Low waxy gloss and pale edges",
+  "feature": "Amorphous haze and minute scales",
+  "usage": "Near a return bend on dressed leather",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   72,
+   141,
+   0.181
+  ],
+  "scaleMm": [
+   30.7,
+   2.44,
+   0.154
+  ],
+  "position": [
+   0.73,
+   0.51,
+   0.369,
+   0.521
+  ],
+  "rough": [
+   0.28,
+   0.65
+  ],
+  "colour": [
+   "554232",
+   "877360",
+   "b7aa92",
+   "ece3c9"
+  ],
+  "optics": [
+   1.421,
+   0.21,
+   0.241,
+   0.076,
+   0.136
+  ],
+  "program": "fungus_wax",
+  "profile": {
+   "count": 8,
+   "warp": 0.137,
+   "angle": -7,
+   "aspect": 1.476,
+   "fibre": 4.11,
+   "threshold": 0.31,
+   "fray": 0.094
+  },
+  "support": {
+   "asset": "LeatherBelting",
+   "uuid": "b5cc471d-60de-508a-b39e-7afe2be3f30a",
+   "book": "Tannery",
+   "kind": "support",
+   "digest": "3fbbbd036583735aa6b3516d54c134ac57ad4ed1e016c5e4dfb271afc0e1bb28"
+  },
+  "componentId": "fda47e20-5293-5c0f-a843-772f53c0168b",
+  "frame": "ffd4f508-e5d2-598f-b6c1-99d3bd5a4bfa",
+  "layerId": "cf532b5a-71b1-5d4c-b597-f60790e62a66",
+  "seat": "0e2f3d32-e397-51c8-b2c3-67b0da4fdf78",
+  "side": 1,
+  "viewId": "6547ba1b-291c-5922-a52d-d6092713dd69",
+  "opposite": null,
+  "sources": [
+   "leather",
+   "grease"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "bloom"
+ },
+ {
+  "id": "BuffDots",
+  "item": "Black dots on light calf",
+  "family": "Surface mould",
+  "anatomy": "Spot colonies above pale dressed leather",
+  "basis": "Dark colonies in separated small spots",
+  "mark": "Black and warm brown over the pale hide",
+  "feature": "Scattered dots with a shallow irregular surround",
+  "usage": "Small separated patches in a protected flap",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   101,
+   91,
+   0.221
+  ],
+  "scaleMm": [
+   21.33,
+   3.23,
+   0.119
+  ],
+  "position": [
+   0.482,
+   0.583,
+   0.469,
+   0.376
+  ],
+  "rough": [
+   0.4,
+   0.89
+  ],
+  "colour": [
+   "0e0b0a",
+   "1f1815",
+   "342a1f",
+   "5e503f"
+  ],
+  "optics": [
+   1.463,
+   0.04,
+   0.15,
+   0.045,
+   0.016
+  ],
+  "program": "fungus_fleck",
+  "profile": {
+   "count": 6,
+   "warp": 0.21,
+   "angle": -14,
+   "aspect": 1.25,
+   "fibre": 2.6,
+   "threshold": 0.481,
+   "fray": 0.062
+  },
+  "support": {
+   "asset": "Calfskin",
+   "uuid": "8439034b-2757-509f-8db9-ce91e110e37f",
+   "book": "Tannery",
+   "kind": "support",
+   "digest": "a8cd5532eb9230d848ae358823744ebbc7a742876f1afb80233a13d071b7e700"
+  },
+  "componentId": "8c71970f-eb19-552a-8fb1-7787f119b3b7",
+  "frame": "6275d38a-159a-5f8d-9f66-55efe8948718",
+  "layerId": "40cfe8fb-093c-5260-a810-3460bc0d380b",
+  "seat": "e5b29a6f-bca5-5481-8a37-05c6c93455a0",
+  "side": 1,
+  "viewId": "2d1b49d4-dd1a-51fc-b65f-93c29f52158d",
+  "opposite": null,
+  "sources": [
+   "grease",
+   "leather"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "settled"
+ },
+ {
+  "id": "EndpaperStain",
+  "item": "Rag paper, foxed corners",
+  "family": "Unattributed spotting",
+  "anatomy": "Ochre-brown staining within sizing",
+  "basis": "Brown speckles have more than one possible origin",
+  "mark": "Soft reddish brown deeply inked cores",
+  "feature": "Broken dotted stain, visible paper grain",
+  "usage": "At the lower outside corner of an endpaper",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   110,
+   88,
+   0.039
+  ],
+  "scaleMm": [
+   29,
+   4.7,
+   0.087
+  ],
+  "position": [
+   0.19,
+   0.56,
+   0.279,
+   0.55
+  ],
+  "rough": [
+   0.4,
+   0.89
+  ],
+  "colour": [
+   "451c0b",
+   "733616",
+   "a7662c",
+   "c59153"
+  ],
+  "optics": [
+   1.463,
+   0.04,
+   0.15,
+   0.045,
+   0.016
+  ],
+  "program": "fungus_fox",
+  "profile": {
+   "count": 5,
+   "warp": 0.175,
+   "angle": 0,
+   "aspect": 1.18,
+   "fibre": 4.21,
+   "threshold": 0.271,
+   "fray": 0.096
+  },
+  "support": {
+   "asset": "LaidRagPaper",
+   "uuid": "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+   "book": "Bindery",
+   "kind": "support",
+   "digest": "851e281038a5573d1ff09860847328c9a86e69dbefa5bf0fbf216ca50dae65a0"
+  },
+  "componentId": "1195b236-d15d-5d0a-9368-e05f7bfc4b26",
+  "frame": "46f34894-b7b3-5cd1-b9ed-d5cda7aa0e10",
+  "layerId": "b904a1e8-f80f-54ac-8af6-b213b314f21b",
+  "seat": "bec472c6-bd2e-5b2e-b3b8-1af222e52d70",
+  "side": 1,
+  "viewId": "272ea6c1-9c82-5239-8c88-80e1afd821f1",
+  "opposite": null,
+  "sources": [
+   "fox"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "unknown cause"
+ },
+ {
+  "id": "ScripFleck",
+  "item": "Letter paper, rust spots",
+  "family": "Unattributed spotting",
+  "anatomy": "Sparse red-brown spots",
+  "basis": "Brown speckles have more than one possible origin",
+  "mark": "Stained fibre beneath the sheen of sizing",
+  "feature": "Sparse discrete halos follow the fold",
+  "usage": "An enclosed fold near a previously damp edge",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   94,
+   147,
+   0.024
+  ],
+  "scaleMm": [
+   32,
+   3.21,
+   0.11
+  ],
+  "position": [
+   0.482,
+   0.583,
+   0.469,
+   0.376
+  ],
+  "rough": [
+   0.4,
+   0.89
+  ],
+  "colour": [
+   "5f230e",
+   "934024",
+   "b66c33",
+   "d5a469"
+  ],
+  "optics": [
+   1.463,
+   0.04,
+   0.15,
+   0.045,
+   0.016
+  ],
+  "program": "fungus_fox",
+  "profile": {
+   "count": 5,
+   "warp": 0.113,
+   "angle": 2,
+   "aspect": 1.09,
+   "fibre": 3.15,
+   "threshold": 0.389,
+   "fray": 0.118
+  },
+  "support": {
+   "asset": "SizedWritingPaper",
+   "uuid": "96707d03-0bfc-5a38-8199-18eed59092b3",
+   "book": "Bindery",
+   "kind": "support",
+   "digest": "d287f493a37fbb75f05ae3d2326b459211aa6c5400bfcce7a6a3dc7b00b5d248"
+  },
+  "componentId": "1d19a91d-9e7f-5a3e-abf5-76323efbdd80",
+  "frame": "e4b82470-8149-5491-a83f-82e28c914f2f",
+  "layerId": "f1702d5a-eee3-5b79-9e70-ce06750ddd35",
+  "seat": "62ffc708-0424-5df0-8141-40cbbd8baeb6",
+  "side": 1,
+  "viewId": "06f109c7-e99c-51be-850b-2d670c5e6118",
+  "opposite": null,
+  "sources": [
+   "fox"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "unknown cause"
+ },
+ {
+  "id": "FlockPatch",
+  "item": "Wallpaper, patchy dark surface",
+  "family": "Surface mould",
+  "anatomy": "Spotty mould in a flocked paper nap",
+  "basis": "Mottled pale raised patch with tufts following the support",
+  "mark": "Olive-black in hollow areas, dull ochre tips",
+  "feature": "Soft clusters above cut velvet flock",
+  "usage": "Damp seam under a protruding window ledge",
+  "heading": "+U across the support. +V follows the material length.",
+  "uvMm": [
+   164,
+   202,
+   1.86
+  ],
+  "scaleMm": [
+   53.6,
+   9.43,
+   0.29
+  ],
+  "position": [
+   0.19,
+   0.56,
+   0.279,
+   0.55
+  ],
+  "rough": [
+   0.55,
+   0.949
+  ],
+  "colour": [
+   "1e1e18",
+   "393624",
+   "635a32",
+   "8b7751"
+  ],
+  "optics": [
+   1.438,
+   0.126,
+   0.316,
+   0.273,
+   0.011
+  ],
+  "program": "fungus_tuft",
+  "profile": {
+   "count": 9,
+   "warp": 0.136,
+   "angle": 2,
+   "aspect": 1.32,
+   "fibre": 3.87,
+   "threshold": 0.369,
+   "fray": 0.089
+  },
+  "support": {
+   "asset": "FlockWallpaper",
+   "uuid": "7adc3f01-1058-5753-8dbd-e09d8bd2582a",
+   "book": "Haberdashery",
+   "kind": "support",
+   "digest": "15eba2127e6cd31403a6f8b0ed68f1ebb7fe535cda54d5c5e101681b11206e34"
+  },
+  "componentId": "92bde92b-6163-5538-837f-b01987a50e0c",
+  "frame": "8972aa70-d6a7-59de-94b3-e5b60c7342eb",
+  "layerId": "4cf9d4a0-7e50-58b0-a937-cb21abfd8f79",
+  "seat": "ca229e49-f045-51d3-8531-f0d6d6053c39",
+  "side": 1,
+  "viewId": "0c0eafc8-bcaf-53d2-bf7c-4c3e2d05bfdc",
+  "opposite": null,
+  "sources": [
+   "paper",
+   "fibre"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "damp"
+ }
+]

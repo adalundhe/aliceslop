@@ -69,6 +69,12 @@ class Plant(Graph):
         self.u=self.axis('Breadth','u')
         self.v=self.axis('Length','v')
         f=self.r['process']
+        if f.startswith('growth_'):
+            from Growth import cut
+            return cut(self)
+        if f.startswith('study_'):
+            from Finish import build
+            return build(self)
         if f.startswith('milk_'):
             from Dairy import draw
             return draw(self,f.split('_',1)[-1])

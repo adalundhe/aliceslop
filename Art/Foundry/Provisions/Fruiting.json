@@ -1,0 +1,1790 @@
+[
+ {
+  "key": "TailZoned",
+  "book": "Fruiting",
+  "name": "Banded shelf, slate and umber crown",
+  "composition": "Thin fibrous shelf and short pale tubes",
+  "family": "Bracket fungus",
+  "structure": "Alternating growth bands around the attachment",
+  "placement": "Attached to a dead beech branch at the lower edge",
+  "finish": "Short flat velour on the older rings",
+  "tones": [
+   "251a18",
+   "4d3830",
+   "8e765d",
+   "e1d6bb"
+  ],
+  "widthCm": 8.7,
+  "heightCm": 5.5,
+  "depthCm": 0.11000000000000001,
+  "cm": [
+   8.7,
+   5.5,
+   0.11000000000000001
+  ],
+  "largeMm": 14.8,
+  "midMm": 2.1,
+  "fineMm": 0.21,
+  "process": "study_fungus_band",
+  "runs": 13,
+  "offset": 0.49,
+  "warpFraction": 0.112,
+  "ior": 1.45,
+  "settings": {
+   "subsurface": 0.08,
+   "subsurfaceMm": 0.28,
+   "anisotropy": 0.18,
+   "coat": 0.015
+  },
+  "low": 0.45,
+  "high": 0.91,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "1f010c4b-7601-58e3-87a6-40f24dc74514",
+  "componentUuid": "76a72d50-2f82-5ebf-bae8-f825f796fbfd",
+  "layerUuid": "d2a6ee3d-7bdb-539c-8955-928a4f6b0167",
+  "objectUuid": "c81a4f5a-8e15-5c1a-856e-1692734dd85b",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.woodlandtrust.org.uk/blog/bracket-fungi-identification",
+   "https://www.spab.org.uk/advice/timber-decaying-fungi"
+  ],
+  "evidence": "Concentric tonal bands terminate in a lighter, wavy margin. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "d98b0d50-e36b-5e76-8700-6f0638a58d82",
+   "side": 1,
+   "position": [
+    0.49,
+    0.24,
+    0.46,
+    0.68
+   ],
+   "opposite": "0aedf105-10a0-5159-83bf-bd18b9deb5be",
+   "phase": "dry",
+   "support": {
+    "asset": "Beech",
+    "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13",
+    "book": "Joiner",
+    "kind": "support",
+    "digest": "bfb6976066f7086e3be39b078af2fb40d11b85da759cfc00aeae9eb538de9687"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 13,
+    "warp": 0.112,
+    "shape": "shelf",
+    "lobes": 6,
+    "angle": -3,
+    "heel": 0.183
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "0268f14d9fa2c8b3ca8568c09024c1da650957407643745e7ed6eb7fcec5d730",
+  "maya": {
+   "widthCm": 8.7,
+   "heightCm": 5.5,
+   "depthCm": 0.11000000000000001,
+   "specularIOR": 1.4500000476837158,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.07999999821186066,
+   "subsurfaceScale": 0.028000000000000004,
+   "specularAnisotropy": 0.18000000715255737,
+   "coat": 0.014999999664723873,
+   "surface": "MaterialTailZoned",
+   "pigment": "MaterialTailZonedBody.outColor",
+   "parameters": "MaterialTailZonedRead.output",
+   "coveragePlug": "MaterialTailZonedOccupied.outColorR"
+  }
+ },
+ {
+  "key": "TailPores",
+  "book": "Fruiting",
+  "name": "Banded shelf, chalk pore field",
+  "composition": "Thin fibrous shelf and short pale tubes",
+  "family": "Bracket fungus",
+  "structure": "Short tubes open inwards from the sterile margin",
+  "placement": "Attached to a dead beech branch at the lower edge",
+  "finish": "Chalky openings in a continuous thin skin",
+  "tones": [
+   "605042",
+   "95866e",
+   "c5b697",
+   "f0e7cf"
+  ],
+  "widthCm": 8.7,
+  "heightCm": 5.5,
+  "depthCm": 0.038,
+  "cm": [
+   8.7,
+   5.5,
+   0.038
+  ],
+  "largeMm": 14.8,
+  "midMm": 2.1,
+  "fineMm": 0.21,
+  "process": "study_fungus_tubes",
+  "runs": 13,
+  "offset": 0.49,
+  "warpFraction": 0.112,
+  "ior": 1.44,
+  "settings": {
+   "subsurface": 0.11,
+   "subsurfaceMm": 0.39,
+   "anisotropy": 0.04,
+   "coat": 0
+  },
+  "low": 0.53,
+  "high": 0.94,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "0aedf105-10a0-5159-83bf-bd18b9deb5be",
+  "componentUuid": "76a72d50-2f82-5ebf-bae8-f825f796fbfd",
+  "layerUuid": "7a08be6e-08a4-5ea5-a9cf-19c90626fd18",
+  "objectUuid": "c81a4f5a-8e15-5c1a-856e-1692734dd85b",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.woodlandtrust.org.uk/blog/bracket-fungi-identification",
+   "https://www.spab.org.uk/advice/timber-decaying-fungi"
+  ],
+  "evidence": "Concentric tonal bands terminate in a lighter, wavy margin. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "d98b0d50-e36b-5e76-8700-6f0638a58d82",
+   "side": -1,
+   "position": [
+    0.49,
+    0.24,
+    0.46,
+    0.68
+   ],
+   "opposite": "1f010c4b-7601-58e3-87a6-40f24dc74514",
+   "phase": "dry",
+   "support": {
+    "asset": "Beech",
+    "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13",
+    "book": "Joiner",
+    "kind": "support",
+    "digest": "bfb6976066f7086e3be39b078af2fb40d11b85da759cfc00aeae9eb538de9687"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 13,
+    "warp": 0.112,
+    "shape": "shelf",
+    "lobes": 6,
+    "angle": -3,
+    "heel": 0.183
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "144b0f437d2e1eb2434696e57a283426805b996b953f69f945bfe9ebf694ff81",
+  "maya": {
+   "widthCm": 8.7,
+   "heightCm": 5.5,
+   "depthCm": 0.038,
+   "specularIOR": 1.440000057220459,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.10999999940395355,
+   "subsurfaceScale": 0.03900000000000001,
+   "specularAnisotropy": 0.03999999910593033,
+   "coat": 0.0,
+   "surface": "MaterialTailPores",
+   "pigment": "MaterialTailPoresBody.outColor",
+   "parameters": "MaterialTailPoresRead.output",
+   "coveragePlug": "MaterialTailPoresOccupied.outColorR"
+  }
+ },
+ {
+  "key": "TailCrowded",
+  "book": "Fruiting",
+  "name": "Crowded shelf, grey blue pile",
+  "composition": "Overlapping narrow shelf with a warm buff rim",
+  "family": "Bracket fungus",
+  "structure": "Closely spaced crescents around an offset heel",
+  "placement": "Dead bark at the fold under a second shelf",
+  "finish": "Pile rubbed flat at growth boundaries",
+  "tones": [
+   "1d1c23",
+   "3e4146",
+   "78786e",
+   "d6cbb1"
+  ],
+  "widthCm": 6.1,
+  "heightCm": 4.3,
+  "depthCm": 0.076,
+  "cm": [
+   6.1,
+   4.3,
+   0.076
+  ],
+  "largeMm": 10.9,
+  "midMm": 1.34,
+  "fineMm": 0.16,
+  "process": "study_fungus_band",
+  "runs": 18,
+  "offset": 0.515,
+  "warpFraction": 0.081,
+  "ior": 1.45,
+  "settings": {
+   "subsurface": 0.08,
+   "subsurfaceMm": 0.28,
+   "anisotropy": 0.18,
+   "coat": 0.015
+  },
+  "low": 0.45,
+  "high": 0.91,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "5c28d3b4-0f33-501b-86b1-551a36e2ea94",
+  "componentUuid": "4b2566aa-075e-50a7-922c-8c6a85131a93",
+  "layerUuid": "1c518277-a686-50e2-ba24-0989863f79a8",
+  "objectUuid": "ed721732-7fa6-5cc4-8490-9d394437db0b",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.woodlandtrust.org.uk/blog/bracket-fungi-identification"
+  ],
+  "evidence": "Crowded narrow rings and a light irregular edge. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "22c27ed9-440c-52ef-929e-5b804a7ecc7a",
+   "side": 1,
+   "position": [
+    0.515,
+    0.187,
+    0.438,
+    0.745
+   ],
+   "opposite": "61d00ce6-e55f-5bb9-974b-7882e826a004",
+   "phase": "dry",
+   "support": {
+    "asset": "PeelingBark",
+    "uuid": "58e68cd8-026c-5b5c-840c-bd5188964e7b",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "dbd3ece6508aa3396c1d9b11276bcb9c6226b7c20c36d5f5f5274a247008800b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 18,
+    "warp": 0.081,
+    "shape": "shelf",
+    "lobes": 9,
+    "angle": 5,
+    "heel": 0.155
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "04b984efa19049503dd411ee7de3e404bbbff17777f14cebc1eedb1fd19c5d6a",
+  "maya": {
+   "widthCm": 6.1,
+   "heightCm": 4.3,
+   "depthCm": 0.076,
+   "specularIOR": 1.4500000476837158,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.07999999821186066,
+   "subsurfaceScale": 0.028000000000000004,
+   "specularAnisotropy": 0.18000000715255737,
+   "coat": 0.014999999664723873,
+   "surface": "MaterialTailCrowded",
+   "pigment": "MaterialTailCrowdedBody.outColor",
+   "parameters": "MaterialTailCrowdedRead.output",
+   "coveragePlug": "MaterialTailCrowdedOccupied.outColorR"
+  }
+ },
+ {
+  "key": "TailCrowdedBase",
+  "book": "Fruiting",
+  "name": "Crowded shelf, shaded tubes",
+  "composition": "Overlapping narrow shelf with a warm buff rim",
+  "family": "Bracket fungus",
+  "structure": "Fine pale pores behind a curved closed lip",
+  "placement": "Dead bark at the fold under a second shelf",
+  "finish": "Discoloured fine tube ends",
+  "tones": [
+   "453c2d",
+   "7a6648",
+   "a5997b",
+   "d0c5a8"
+  ],
+  "widthCm": 6.1,
+  "heightCm": 4.3,
+  "depthCm": 0.032,
+  "cm": [
+   6.1,
+   4.3,
+   0.032
+  ],
+  "largeMm": 10.9,
+  "midMm": 1.34,
+  "fineMm": 0.16,
+  "process": "study_fungus_tubes",
+  "runs": 18,
+  "offset": 0.515,
+  "warpFraction": 0.081,
+  "ior": 1.44,
+  "settings": {
+   "subsurface": 0.11,
+   "subsurfaceMm": 0.39,
+   "anisotropy": 0.04,
+   "coat": 0
+  },
+  "low": 0.53,
+  "high": 0.94,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "61d00ce6-e55f-5bb9-974b-7882e826a004",
+  "componentUuid": "4b2566aa-075e-50a7-922c-8c6a85131a93",
+  "layerUuid": "9aba9aa9-1f98-5c42-bbc3-a12af0673352",
+  "objectUuid": "ed721732-7fa6-5cc4-8490-9d394437db0b",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.woodlandtrust.org.uk/blog/bracket-fungi-identification"
+  ],
+  "evidence": "Crowded narrow rings and a light irregular edge. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "22c27ed9-440c-52ef-929e-5b804a7ecc7a",
+   "side": -1,
+   "position": [
+    0.515,
+    0.187,
+    0.438,
+    0.745
+   ],
+   "opposite": "5c28d3b4-0f33-501b-86b1-551a36e2ea94",
+   "phase": "dry",
+   "support": {
+    "asset": "PeelingBark",
+    "uuid": "58e68cd8-026c-5b5c-840c-bd5188964e7b",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "dbd3ece6508aa3396c1d9b11276bcb9c6226b7c20c36d5f5f5274a247008800b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 18,
+    "warp": 0.081,
+    "shape": "shelf",
+    "lobes": 9,
+    "angle": 5,
+    "heel": 0.155
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "af8aad2660188e3ee9d1a287eb10bea380f66c0a7ec8a59340ac11f5297ca693",
+  "maya": {
+   "widthCm": 6.1,
+   "heightCm": 4.3,
+   "depthCm": 0.032,
+   "specularIOR": 1.440000057220459,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.10999999940395355,
+   "subsurfaceScale": 0.03900000000000001,
+   "specularAnisotropy": 0.03999999910593033,
+   "coat": 0.0,
+   "surface": "MaterialTailCrowdedBase",
+   "pigment": "MaterialTailCrowdedBaseBody.outColor",
+   "parameters": "MaterialTailCrowdedBaseRead.output",
+   "coveragePlug": "MaterialTailCrowdedBaseOccupied.outColorR"
+  }
+ },
+ {
+  "key": "SulphurCrest",
+  "book": "Fruiting",
+  "name": "Sulphur shelf, fleshy orange crest",
+  "composition": "Thick yellow and orange fruiting shelf",
+  "family": "Bracket fungus",
+  "structure": "Broad apricot lobes and pale growing edge",
+  "placement": "An oak snag above the bank",
+  "finish": "Soft moist fibres and a broken folded rim",
+  "tones": [
+   "853514",
+   "d7631c",
+   "f49c24",
+   "fbe98e"
+  ],
+  "widthCm": 17.2,
+  "heightCm": 12.3,
+  "depthCm": 0.37,
+  "cm": [
+   17.2,
+   12.3,
+   0.37
+  ],
+  "largeMm": 24,
+  "midMm": 5.1,
+  "fineMm": 0.4,
+  "process": "study_fungus_band",
+  "runs": 5,
+  "offset": 0.5,
+  "warpFraction": 0.136,
+  "ior": 1.41,
+  "settings": {
+   "subsurface": 0.26,
+   "subsurfaceMm": 0.95,
+   "anisotropy": 0.08,
+   "coat": 0.055
+  },
+  "low": 0.31,
+  "high": 0.69,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "f49739dc-daf6-594b-baec-9a8235124b35",
+  "componentUuid": "6efee615-b956-5851-9c71-5e0f3771eae1",
+  "layerUuid": "57d0127e-38d1-5fb3-8f82-0d8f48ab5817",
+  "objectUuid": "6c4ea6a0-9844-5cd8-9d0f-fdb931757f1d",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/chicken-of-the-woods",
+   "https://www.woodlandtrust.org.uk/blog/bracket-fungi-identification"
+  ],
+  "evidence": "Broad warm bands, uneven shelf edge and yellowish round pores. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "9a00c25d-acbf-5db1-b7bd-140d41fcea50",
+   "side": 1,
+   "position": [
+    0.5,
+    0.207,
+    0.443,
+    0.711
+   ],
+   "opposite": "84d8503e-44f1-58eb-babb-939b3c2df3bf",
+   "phase": "moist",
+   "support": {
+    "asset": "Oak",
+    "uuid": "0d09f121-0ee2-5aca-ae5f-6c734f8787ea",
+    "book": "Courses",
+    "kind": "support",
+    "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 5,
+    "warp": 0.136,
+    "shape": "shelf",
+    "lobes": 5,
+    "angle": 2,
+    "heel": 0.159
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "dddfe81ec21537322ac6471e4ed88f0ad3d5df92843693da00498ce25fb37dc8",
+  "maya": {
+   "widthCm": 17.2,
+   "heightCm": 12.3,
+   "depthCm": 0.37,
+   "specularIOR": 1.409999966621399,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.25999999046325684,
+   "subsurfaceScale": 0.095,
+   "specularAnisotropy": 0.07999999821186066,
+   "coat": 0.054999999701976776,
+   "surface": "MaterialSulphurCrest",
+   "pigment": "MaterialSulphurCrestBody.outColor",
+   "parameters": "MaterialSulphurCrestRead.output",
+   "coveragePlug": "MaterialSulphurCrestOccupied.outColorR"
+  }
+ },
+ {
+  "key": "SulphurBase",
+  "book": "Fruiting",
+  "name": "Sulphur shelf, yellow pores",
+  "composition": "Thick yellow and orange fruiting shelf",
+  "family": "Bracket fungus",
+  "structure": "Small pore cups within the thick edge",
+  "placement": "An oak snag above the bank",
+  "finish": "Porous sulfur yellow flesh",
+  "tones": [
+   "a36d27",
+   "d8a42c",
+   "f0cc51",
+   "f9ee9f"
+  ],
+  "widthCm": 17.2,
+  "heightCm": 12.3,
+  "depthCm": 0.06899999999999999,
+  "cm": [
+   17.2,
+   12.3,
+   0.06899999999999999
+  ],
+  "largeMm": 24,
+  "midMm": 5.1,
+  "fineMm": 0.4,
+  "process": "study_fungus_tubes",
+  "runs": 5,
+  "offset": 0.5,
+  "warpFraction": 0.136,
+  "ior": 1.44,
+  "settings": {
+   "subsurface": 0.11,
+   "subsurfaceMm": 0.39,
+   "anisotropy": 0.04,
+   "coat": 0
+  },
+  "low": 0.53,
+  "high": 0.94,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "84d8503e-44f1-58eb-babb-939b3c2df3bf",
+  "componentUuid": "6efee615-b956-5851-9c71-5e0f3771eae1",
+  "layerUuid": "d02c36d6-fdf9-5137-ac04-07097498a4ca",
+  "objectUuid": "6c4ea6a0-9844-5cd8-9d0f-fdb931757f1d",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/chicken-of-the-woods",
+   "https://www.woodlandtrust.org.uk/blog/bracket-fungi-identification"
+  ],
+  "evidence": "Broad warm bands, uneven shelf edge and yellowish round pores. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "9a00c25d-acbf-5db1-b7bd-140d41fcea50",
+   "side": -1,
+   "position": [
+    0.5,
+    0.207,
+    0.443,
+    0.711
+   ],
+   "opposite": "f49739dc-daf6-594b-baec-9a8235124b35",
+   "phase": "moist",
+   "support": {
+    "asset": "Oak",
+    "uuid": "0d09f121-0ee2-5aca-ae5f-6c734f8787ea",
+    "book": "Courses",
+    "kind": "support",
+    "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 5,
+    "warp": 0.136,
+    "shape": "shelf",
+    "lobes": 5,
+    "angle": 2,
+    "heel": 0.159
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "24ca0e4e4f3044626a5ec0651f306b9d286ff02419fdd9653e324f133d06fa67",
+  "maya": {
+   "widthCm": 17.2,
+   "heightCm": 12.3,
+   "depthCm": 0.06899999999999999,
+   "specularIOR": 1.440000057220459,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.10999999940395355,
+   "subsurfaceScale": 0.03900000000000001,
+   "specularAnisotropy": 0.03999999910593033,
+   "coat": 0.0,
+   "surface": "MaterialSulphurBase",
+   "pigment": "MaterialSulphurBaseBody.outColor",
+   "parameters": "MaterialSulphurBaseRead.output",
+   "coveragePlug": "MaterialSulphurBaseOccupied.outColorR"
+  }
+ },
+ {
+  "key": "InkcapSilk",
+  "book": "Fruiting",
+  "name": "Inkcap, silk grey bell",
+  "composition": "Fawn cap and separate lamellae",
+  "family": "Inkcap",
+  "structure": "Narrow grooves broaden towards the lower hem",
+  "placement": "Leaf litter beneath the garden gate",
+  "finish": "Pale rubbed crown and darker sharp rim",
+  "tones": [
+   "221c1c",
+   "615046",
+   "978672",
+   "d1c6ac"
+  ],
+  "widthCm": 3.8,
+  "heightCm": 4.1,
+  "depthCm": 0.08399999999999999,
+  "cm": [
+   3.8,
+   4.1,
+   0.08399999999999999
+  ],
+  "largeMm": 9.2,
+  "midMm": 1.3,
+  "fineMm": 0.14,
+  "process": "study_fungus_hood",
+  "runs": 28,
+  "offset": 0.5,
+  "warpFraction": 0.066,
+  "ior": 1.45,
+  "settings": {
+   "subsurface": 0.08,
+   "subsurfaceMm": 0.28,
+   "anisotropy": 0.18,
+   "coat": 0.015
+  },
+  "low": 0.45,
+  "high": 0.91,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "2ab315cf-59e5-5388-a0c6-30727720576e",
+  "componentUuid": "a8af06ea-6139-5a34-ba35-f1508efbc31c",
+  "layerUuid": "bff289c9-62b6-5fb1-9c6e-6933994fbb7f",
+  "objectUuid": "87d2f339-f54a-5f9f-8bde-f5486d30f0e4",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/common-inkcap"
+  ],
+  "evidence": "Paler earlier bell with incipient splits. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "ed7d83ee-0a87-596e-a628-5dfe1bdb4b04",
+   "side": 1,
+   "position": [
+    0.5,
+    0.534,
+    0.37,
+    0.416
+   ],
+   "opposite": "00546025-aa1b-5b4b-bb1d-401cda7967dd",
+   "phase": "damp",
+   "support": {
+    "asset": "LeafLitter",
+    "uuid": "57b5b016-bedc-52a4-be4f-4b735b87a82a",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "553aa837d04b6559af65b03ff64857c5ceff55de2621dce230822f67bdd9b32b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 28,
+    "warp": 0.066,
+    "shape": "bell",
+    "lobes": 8,
+    "angle": 0,
+    "spread": 1.42,
+    "ink": 0.82
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "9fbd434a8646caba94c91e18072a1e93e3df13ede1446c342f19fa399800f63c",
+  "maya": {
+   "widthCm": 3.8,
+   "heightCm": 4.1,
+   "depthCm": 0.08399999999999999,
+   "specularIOR": 1.4500000476837158,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.07999999821186066,
+   "subsurfaceScale": 0.028000000000000004,
+   "specularAnisotropy": 0.18000000715255737,
+   "coat": 0.014999999664723873,
+   "surface": "MaterialInkcapSilk",
+   "pigment": "MaterialInkcapSilkBody.outColor",
+   "parameters": "MaterialInkcapSilkRead.output",
+   "coveragePlug": "MaterialInkcapSilkOccupied.outColorR"
+  }
+ },
+ {
+  "key": "InkcapGill",
+  "book": "Fruiting",
+  "name": "Inkcap, pale gill fan",
+  "composition": "Fawn cap and separate lamellae",
+  "family": "Inkcap",
+  "structure": "Interstitial short blades towards outer edge",
+  "placement": "Leaf litter beneath the garden gate",
+  "finish": "Pale grey blades with tan creases",
+  "tones": [
+   "38292b",
+   "75584a",
+   "b8a188",
+   "e5dac2"
+  ],
+  "widthCm": 3.8,
+  "heightCm": 4.1,
+  "depthCm": 0.144,
+  "cm": [
+   3.8,
+   4.1,
+   0.144
+  ],
+  "largeMm": 9.2,
+  "midMm": 1.3,
+  "fineMm": 0.14,
+  "process": "study_fungus_gills",
+  "runs": 28,
+  "offset": 0.5,
+  "warpFraction": 0.066,
+  "ior": 1.4,
+  "settings": {
+   "subsurface": 0.33,
+   "subsurfaceMm": 0.32,
+   "anisotropy": 0.34,
+   "coat": 0.12
+  },
+  "low": 0.22,
+  "high": 0.68,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "00546025-aa1b-5b4b-bb1d-401cda7967dd",
+  "componentUuid": "a8af06ea-6139-5a34-ba35-f1508efbc31c",
+  "layerUuid": "cf7f38a8-d43e-5505-9b27-30ccfd7addad",
+  "objectUuid": "87d2f339-f54a-5f9f-8bde-f5486d30f0e4",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/common-inkcap"
+  ],
+  "evidence": "Paler earlier bell with incipient splits. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "ed7d83ee-0a87-596e-a628-5dfe1bdb4b04",
+   "side": -1,
+   "position": [
+    0.5,
+    0.534,
+    0.37,
+    0.416
+   ],
+   "opposite": "2ab315cf-59e5-5388-a0c6-30727720576e",
+   "phase": "damp",
+   "support": {
+    "asset": "LeafLitter",
+    "uuid": "57b5b016-bedc-52a4-be4f-4b735b87a82a",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "553aa837d04b6559af65b03ff64857c5ceff55de2621dce230822f67bdd9b32b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 28,
+    "warp": 0.066,
+    "shape": "bell",
+    "lobes": 8,
+    "angle": 0,
+    "spread": 1.42,
+    "ink": 0.82
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "0dfe46501b19db6d97a329abb6b81e77959b7c1b76430533c64bf7c8ff18aad9",
+  "maya": {
+   "widthCm": 3.8,
+   "heightCm": 4.1,
+   "depthCm": 0.144,
+   "specularIOR": 1.399999976158142,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.33000001311302185,
+   "subsurfaceScale": 0.032,
+   "specularAnisotropy": 0.3400000035762787,
+   "coat": 0.11999999731779099,
+   "surface": "MaterialInkcapGill",
+   "pigment": "MaterialInkcapGillBody.outColor",
+   "parameters": "MaterialInkcapGillRead.output",
+   "coveragePlug": "MaterialInkcapGillOccupied.outColorR"
+  }
+ },
+ {
+  "key": "InkcapSplit",
+  "book": "Fruiting",
+  "name": "Inkcap, split graphite cap",
+  "composition": "Pleated grey cap and darkening gills",
+  "family": "Inkcap",
+  "structure": "Groove breaks on an open skirt",
+  "placement": "In rich soil against a shaded garden fence",
+  "finish": "Faint silky stripes and an advancing black margin",
+  "tones": [
+   "110f14",
+   "41373c",
+   "736765",
+   "aaa091"
+  ],
+  "widthCm": 5.8,
+  "heightCm": 4.9,
+  "depthCm": 0.123,
+  "cm": [
+   5.8,
+   4.9,
+   0.123
+  ],
+  "largeMm": 11.8,
+  "midMm": 2.21,
+  "fineMm": 0.18,
+  "process": "study_fungus_hood",
+  "runs": 34,
+  "offset": 0.5,
+  "warpFraction": 0.132,
+  "ior": 1.4,
+  "settings": {
+   "subsurface": 0.18,
+   "subsurfaceMm": 0.63,
+   "anisotropy": 0.29,
+   "coat": 0.2
+  },
+  "low": 0.15,
+  "high": 0.65,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "e6072a51-c756-5536-b560-dc43c6ee5978",
+  "componentUuid": "9f043607-cd7e-543f-aca3-ccd44abe80d6",
+  "layerUuid": "6dceeba6-de65-5a55-847e-367251206d6f",
+  "objectUuid": "da556893-5919-5dd1-935d-06e72b2852c9",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/common-inkcap"
+  ],
+  "evidence": "A splitting bell has blackened lamellae at the edge. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "c6e303ab-6b8d-510d-87fd-760087b0afd3",
+   "side": 1,
+   "position": [
+    0.5,
+    0.557,
+    0.402,
+    0.4
+   ],
+   "opposite": "85a0fc25-452f-5789-b46a-9050b8063593",
+   "phase": "damp",
+   "support": {
+    "asset": "SandyLoam",
+    "uuid": "25519df8-1385-54f1-afb9-f070803407f8",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "cf0f9eb98f88edff400e6a7d55e6eb5f8a7c479c6218a862ddf7f8b41745a633"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 34,
+    "warp": 0.132,
+    "shape": "bell",
+    "lobes": 10,
+    "angle": 0,
+    "spread": 1.47,
+    "ink": 0.568
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "1a36210be444242f34d87a6ce5cc4c56c181b6caffcca9a5784870252cce1956",
+  "maya": {
+   "widthCm": 5.8,
+   "heightCm": 4.9,
+   "depthCm": 0.123,
+   "specularIOR": 1.399999976158142,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.18000000715255737,
+   "subsurfaceScale": 0.063,
+   "specularAnisotropy": 0.28999999165534973,
+   "coat": 0.20000000298023224,
+   "surface": "MaterialInkcapSplit",
+   "pigment": "MaterialInkcapSplitBody.outColor",
+   "parameters": "MaterialInkcapSplitRead.output",
+   "coveragePlug": "MaterialInkcapSplitOccupied.outColorR"
+  }
+ },
+ {
+  "key": "InkcapBlack",
+  "book": "Fruiting",
+  "name": "Inkcap, darkening blade edges",
+  "composition": "Pleated grey cap and darkening gills",
+  "family": "Inkcap",
+  "structure": "Long and short lamellae above divided hem",
+  "placement": "In rich soil against a shaded garden fence",
+  "finish": "Black edge wicking between chestnut blades",
+  "tones": [
+   "090912",
+   "34222b",
+   "694146",
+   "c3ada0"
+  ],
+  "widthCm": 5.8,
+  "heightCm": 4.9,
+  "depthCm": 0.191,
+  "cm": [
+   5.8,
+   4.9,
+   0.191
+  ],
+  "largeMm": 11.8,
+  "midMm": 2.21,
+  "fineMm": 0.18,
+  "process": "study_fungus_gills",
+  "runs": 34,
+  "offset": 0.5,
+  "warpFraction": 0.132,
+  "ior": 1.4,
+  "settings": {
+   "subsurface": 0.33,
+   "subsurfaceMm": 0.32,
+   "anisotropy": 0.34,
+   "coat": 0.12
+  },
+  "low": 0.22,
+  "high": 0.68,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "85a0fc25-452f-5789-b46a-9050b8063593",
+  "componentUuid": "9f043607-cd7e-543f-aca3-ccd44abe80d6",
+  "layerUuid": "354ef9d6-be67-50f3-81d5-b7217db5a04c",
+  "objectUuid": "da556893-5919-5dd1-935d-06e72b2852c9",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/common-inkcap"
+  ],
+  "evidence": "A splitting bell has blackened lamellae at the edge. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "c6e303ab-6b8d-510d-87fd-760087b0afd3",
+   "side": -1,
+   "position": [
+    0.5,
+    0.557,
+    0.402,
+    0.4
+   ],
+   "opposite": "e6072a51-c756-5536-b560-dc43c6ee5978",
+   "phase": "damp",
+   "support": {
+    "asset": "SandyLoam",
+    "uuid": "25519df8-1385-54f1-afb9-f070803407f8",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "cf0f9eb98f88edff400e6a7d55e6eb5f8a7c479c6218a862ddf7f8b41745a633"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 34,
+    "warp": 0.132,
+    "shape": "bell",
+    "lobes": 10,
+    "angle": 0,
+    "spread": 1.47,
+    "ink": 0.568
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "e0a2839d0179d9dfe2b744892512d0fced997a0627db719d5e6409cea3b6bc8a",
+  "maya": {
+   "widthCm": 5.8,
+   "heightCm": 4.9,
+   "depthCm": 0.191,
+   "specularIOR": 1.399999976158142,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.33000001311302185,
+   "subsurfaceScale": 0.032,
+   "specularAnisotropy": 0.3400000035762787,
+   "coat": 0.11999999731779099,
+   "surface": "MaterialInkcapBlack",
+   "pigment": "MaterialInkcapBlackBody.outColor",
+   "parameters": "MaterialInkcapBlackRead.output",
+   "coveragePlug": "MaterialInkcapBlackOccupied.outColorR"
+  }
+ },
+ {
+  "key": "InkcapRag",
+  "book": "Fruiting",
+  "name": "Inkcap, sagging black fringe",
+  "composition": "Collapsed skirt with a wet dark hem",
+  "family": "Inkcap",
+  "structure": "Diverging deep splits and scalloped cut",
+  "placement": "Soft wood chips at the foot of a stump",
+  "finish": "Soft graphite ridges over folded indigo-black areas",
+  "tones": [
+   "07070e",
+   "1c1922",
+   "53443b",
+   "918376"
+  ],
+  "widthCm": 6.3,
+  "heightCm": 3.8,
+  "depthCm": 0.151,
+  "cm": [
+   6.3,
+   3.8,
+   0.151
+  ],
+  "largeMm": 10.7,
+  "midMm": 1.82,
+  "fineMm": 0.128,
+  "process": "study_fungus_hood",
+  "runs": 42,
+  "offset": 0.489,
+  "warpFraction": 0.184,
+  "ior": 1.4,
+  "settings": {
+   "subsurface": 0.18,
+   "subsurfaceMm": 0.63,
+   "anisotropy": 0.29,
+   "coat": 0.2
+  },
+  "low": 0.15,
+  "high": 0.65,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "b2c50a18-a344-59d6-b975-adbec8d04889",
+  "componentUuid": "50783d46-18ae-53ed-91d2-125d32575e5c",
+  "layerUuid": "fb9d5de8-59ae-5d1a-a297-f510347445fe",
+  "objectUuid": "2779c334-0bdc-5881-8991-294afb10e639",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/common-inkcap"
+  ],
+  "evidence": "Advanced melting exposes truncated black gills. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "88d907fb-d049-517d-bc29-0b896bdb65a6",
+   "side": 1,
+   "position": [
+    0.489,
+    0.552,
+    0.41,
+    0.39
+   ],
+   "opposite": "5f4d7b34-1a34-57ae-ba60-b1e5982b3830",
+   "phase": "collapsing",
+   "support": {
+    "asset": "WoodShavings",
+    "uuid": "6e4f281f-0240-5bc0-84de-a5699f4faf64",
+    "book": "Residues",
+    "kind": "support",
+    "digest": "a0da44e9d4e02866d243ef1fed9d927c2c386966ece87f4e6fc3303abcfd2b5c"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 42,
+    "warp": 0.184,
+    "shape": "bell",
+    "lobes": 13,
+    "angle": 0,
+    "spread": 1.29,
+    "ink": 0.39
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "2972ef24196d94b9b3979f582b5a73b5d5ce33369602a3ee0a9e654e5ff232a1",
+  "maya": {
+   "widthCm": 6.3,
+   "heightCm": 3.8,
+   "depthCm": 0.151,
+   "specularIOR": 1.399999976158142,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.18000000715255737,
+   "subsurfaceScale": 0.063,
+   "specularAnisotropy": 0.28999999165534973,
+   "coat": 0.20000000298023224,
+   "surface": "MaterialInkcapRag",
+   "pigment": "MaterialInkcapRagBody.outColor",
+   "parameters": "MaterialInkcapRagRead.output",
+   "coveragePlug": "MaterialInkcapRagOccupied.outColorR"
+  }
+ },
+ {
+  "key": "InkcapLiquor",
+  "book": "Fruiting",
+  "name": "Inkcap, collapsing gill bases",
+  "composition": "Collapsed skirt with a wet dark hem",
+  "family": "Inkcap",
+  "structure": "Short interrupted teeth and low lamellae",
+  "placement": "Soft wood chips at the foot of a stump",
+  "finish": "Dark adherent residue and purple brown folds",
+  "tones": [
+   "07060b",
+   "1b101e",
+   "4a2c34",
+   "876d64"
+  ],
+  "widthCm": 6.3,
+  "heightCm": 3.8,
+  "depthCm": 0.11399999999999999,
+  "cm": [
+   6.3,
+   3.8,
+   0.11399999999999999
+  ],
+  "largeMm": 10.7,
+  "midMm": 1.82,
+  "fineMm": 0.128,
+  "process": "study_fungus_gills",
+  "runs": 42,
+  "offset": 0.489,
+  "warpFraction": 0.184,
+  "ior": 1.4,
+  "settings": {
+   "subsurface": 0.33,
+   "subsurfaceMm": 0.32,
+   "anisotropy": 0.34,
+   "coat": 0.12
+  },
+  "low": 0.22,
+  "high": 0.68,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "5f4d7b34-1a34-57ae-ba60-b1e5982b3830",
+  "componentUuid": "50783d46-18ae-53ed-91d2-125d32575e5c",
+  "layerUuid": "77ff2bb3-5795-526b-9e84-e9b9904f4139",
+  "objectUuid": "2779c334-0bdc-5881-8991-294afb10e639",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/common-inkcap"
+  ],
+  "evidence": "Advanced melting exposes truncated black gills. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "88d907fb-d049-517d-bc29-0b896bdb65a6",
+   "side": -1,
+   "position": [
+    0.489,
+    0.552,
+    0.41,
+    0.39
+   ],
+   "opposite": "b2c50a18-a344-59d6-b975-adbec8d04889",
+   "phase": "collapsing",
+   "support": {
+    "asset": "WoodShavings",
+    "uuid": "6e4f281f-0240-5bc0-84de-a5699f4faf64",
+    "book": "Residues",
+    "kind": "support",
+    "digest": "a0da44e9d4e02866d243ef1fed9d927c2c386966ece87f4e6fc3303abcfd2b5c"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 42,
+    "warp": 0.184,
+    "shape": "bell",
+    "lobes": 13,
+    "angle": 0,
+    "spread": 1.29,
+    "ink": 0.39
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "ef420e589de5da4bf7398693877a98b336c19fd7e50041f045ac3aa152f8a70f",
+  "maya": {
+   "widthCm": 6.3,
+   "heightCm": 3.8,
+   "depthCm": 0.11399999999999999,
+   "specularIOR": 1.399999976158142,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.33000001311302185,
+   "subsurfaceScale": 0.032,
+   "specularAnisotropy": 0.3400000035762787,
+   "coat": 0.11999999731779099,
+   "surface": "MaterialInkcapLiquor",
+   "pigment": "MaterialInkcapLiquorBody.outColor",
+   "parameters": "MaterialInkcapLiquorRead.output",
+   "coveragePlug": "MaterialInkcapLiquorOccupied.outColorR"
+  }
+ },
+ {
+  "key": "EarConcha",
+  "book": "Fruiting",
+  "name": "Jelly ear, wet folded bowl",
+  "composition": "Gelatinous folds with a soft hair-bearing exterior",
+  "family": "Jelly ear",
+  "structure": "Forked inner ridges and a raised rolled lip",
+  "placement": "Along the side of a fallen branch",
+  "finish": "Reddish violet translucent sheen",
+  "tones": [
+   "38141c",
+   "61272d",
+   "944838",
+   "c48663"
+  ],
+  "widthCm": 6.8,
+  "heightCm": 4.9,
+  "depthCm": 0.37,
+  "cm": [
+   6.8,
+   4.9,
+   0.37
+  ],
+  "largeMm": 15.2,
+  "midMm": 3.1,
+  "fineMm": 0.191,
+  "process": "study_fungus_cup",
+  "runs": 9,
+  "offset": 0.49,
+  "warpFraction": 0.197,
+  "ior": 1.39,
+  "settings": {
+   "subsurface": 0.38,
+   "subsurfaceMm": 1.3,
+   "anisotropy": 0.03,
+   "coat": 0.25
+  },
+  "low": 0.14,
+  "high": 0.43,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "acf84e8d-8738-51d3-9bfa-3b8a0724b57d",
+  "componentUuid": "2ee084c8-be10-53a3-a52d-eaf400649841",
+  "layerUuid": "b37a854e-b208-504a-a4f7-d6bdeb4ff7d4",
+  "objectUuid": "b68bd02a-0c84-5dbe-b896-4f083a661d37",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.wildlifetrusts.org/wildlife-explorer/fungi/jelly-ear"
+  ],
+  "evidence": "Older lobed ears have different textures on the two faces. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "6fd2a56c-64a1-549b-b282-53e8f063264e",
+   "side": 1,
+   "position": [
+    0.49,
+    0.506,
+    0.38,
+    0.416
+   ],
+   "opposite": "c7697a8a-f54b-505d-ba4a-c9eace498c22",
+   "phase": "hydrated",
+   "support": {
+    "asset": "DryBark",
+    "uuid": "2dea05a9-21a3-56be-9576-8a464b35b38e",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "c6e6a8ee880f076f8ff54b2eb6a4dec991b8ad800b88a5824a35c0960a798341"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 9,
+    "warp": 0.197,
+    "shape": "ear",
+    "lobes": 3,
+    "angle": -23
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "96d76c9e524667ebc17ead70293a5bf319bd07eff3ee1d82510e82f68dcc24d3",
+  "maya": {
+   "widthCm": 6.8,
+   "heightCm": 4.9,
+   "depthCm": 0.37,
+   "specularIOR": 1.3899999856948853,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3799999952316284,
+   "subsurfaceScale": 0.13,
+   "specularAnisotropy": 0.029999999329447746,
+   "coat": 0.25,
+   "surface": "MaterialEarConcha",
+   "pigment": "MaterialEarConchaBody.outColor",
+   "parameters": "MaterialEarConchaRead.output",
+   "coveragePlug": "MaterialEarConchaOccupied.outColorR"
+  }
+ },
+ {
+  "key": "EarTomentum",
+  "book": "Fruiting",
+  "name": "Jelly ear, fine haired back",
+  "composition": "Gelatinous folds with a soft hair-bearing exterior",
+  "family": "Jelly ear",
+  "structure": "Short hairs climb the outer curve",
+  "placement": "Along the side of a fallen branch",
+  "finish": "Light cinnamon nap with a dark foot",
+  "tones": [
+   "341e1c",
+   "684337",
+   "a66f55",
+   "d6a172"
+  ],
+  "widthCm": 6.8,
+  "heightCm": 4.9,
+  "depthCm": 0.16999999999999998,
+  "cm": [
+   6.8,
+   4.9,
+   0.16999999999999998
+  ],
+  "largeMm": 15.2,
+  "midMm": 3.1,
+  "fineMm": 0.191,
+  "process": "study_fungus_fleece",
+  "runs": 9,
+  "offset": 0.49,
+  "warpFraction": 0.197,
+  "ior": 1.43,
+  "settings": {
+   "subsurface": 0.12,
+   "subsurfaceMm": 0.4,
+   "anisotropy": 0.26,
+   "coat": 0
+  },
+  "low": 0.54,
+  "high": 0.96,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "c7697a8a-f54b-505d-ba4a-c9eace498c22",
+  "componentUuid": "2ee084c8-be10-53a3-a52d-eaf400649841",
+  "layerUuid": "9f18e5c7-435a-5d7d-b7d5-a6f258c2361e",
+  "objectUuid": "b68bd02a-0c84-5dbe-b896-4f083a661d37",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.wildlifetrusts.org/wildlife-explorer/fungi/jelly-ear"
+  ],
+  "evidence": "Older lobed ears have different textures on the two faces. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "6fd2a56c-64a1-549b-b282-53e8f063264e",
+   "side": -1,
+   "position": [
+    0.49,
+    0.506,
+    0.38,
+    0.416
+   ],
+   "opposite": "acf84e8d-8738-51d3-9bfa-3b8a0724b57d",
+   "phase": "hydrated",
+   "support": {
+    "asset": "DryBark",
+    "uuid": "2dea05a9-21a3-56be-9576-8a464b35b38e",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "c6e6a8ee880f076f8ff54b2eb6a4dec991b8ad800b88a5824a35c0960a798341"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 9,
+    "warp": 0.197,
+    "shape": "ear",
+    "lobes": 3,
+    "angle": -23
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "88468e078461f5e4a7e87b4d801b3be5f3597238f2afaf6fe122fb7204e34009",
+  "maya": {
+   "widthCm": 6.8,
+   "heightCm": 4.9,
+   "depthCm": 0.16999999999999998,
+   "specularIOR": 1.4299999475479126,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.11999999731779099,
+   "subsurfaceScale": 0.04000000000000001,
+   "specularAnisotropy": 0.25999999046325684,
+   "coat": 0.0,
+   "surface": "MaterialEarTomentum",
+   "pigment": "MaterialEarTomentumBody.outColor",
+   "parameters": "MaterialEarTomentumRead.output",
+   "coveragePlug": "MaterialEarTomentumOccupied.outColorR"
+  }
+ },
+ {
+  "key": "EarBasin",
+  "book": "Fruiting",
+  "name": "Jelly ear, shallow fruit cup",
+  "composition": "Shallow gelatinous cup with short brown hairs",
+  "family": "Jelly ear",
+  "structure": "Low forks in an uneven open cup",
+  "placement": "Underside of a peeling branch",
+  "finish": "Dark red-brown gelatinous face",
+  "tones": [
+   "2d141e",
+   "512331",
+   "80383e",
+   "ab6454"
+  ],
+  "widthCm": 4.1,
+  "heightCm": 3.7,
+  "depthCm": 0.16,
+  "cm": [
+   4.1,
+   3.7,
+   0.16
+  ],
+  "largeMm": 8.6,
+  "midMm": 1.66,
+  "fineMm": 0.15,
+  "process": "study_fungus_cup",
+  "runs": 5,
+  "offset": 0.48,
+  "warpFraction": 0.094,
+  "ior": 1.39,
+  "settings": {
+   "subsurface": 0.38,
+   "subsurfaceMm": 1.3,
+   "anisotropy": 0.03,
+   "coat": 0.25
+  },
+  "low": 0.14,
+  "high": 0.43,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "94642ef1-d7c3-53a0-91b7-6932784e59df",
+  "componentUuid": "c6154fb7-46f0-5459-a0ec-353f80ad5ab4",
+  "layerUuid": "f7130f40-63b2-5fee-b04d-4f01c605fdd2",
+  "objectUuid": "76642d52-e8bc-529c-b821-023cf3251b33",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.wildlifetrusts.org/wildlife-explorer/fungi/jelly-ear"
+  ],
+  "evidence": "Young cupped form before lobes deepen. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "eed24501-ec27-5d25-b2f6-276992dec711",
+   "side": 1,
+   "position": [
+    0.48,
+    0.476,
+    0.376,
+    0.418
+   ],
+   "opposite": "b510dfd5-bf63-5824-a6f3-4c917becc762",
+   "phase": "hydrated",
+   "support": {
+    "asset": "PeelingBark",
+    "uuid": "58e68cd8-026c-5b5c-840c-bd5188964e7b",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "dbd3ece6508aa3396c1d9b11276bcb9c6226b7c20c36d5f5f5274a247008800b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 5,
+    "warp": 0.094,
+    "shape": "ear",
+    "lobes": 4,
+    "angle": 16
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "6af98c03c66208b8c7d29770f1e0db7eb3abc8b32dd4c6aa0d91e0d0b646b5fd",
+  "maya": {
+   "widthCm": 4.1,
+   "heightCm": 3.7,
+   "depthCm": 0.16,
+   "specularIOR": 1.3899999856948853,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3799999952316284,
+   "subsurfaceScale": 0.13,
+   "specularAnisotropy": 0.029999999329447746,
+   "coat": 0.25,
+   "surface": "MaterialEarBasin",
+   "pigment": "MaterialEarBasinBody.outColor",
+   "parameters": "MaterialEarBasinRead.output",
+   "coveragePlug": "MaterialEarBasinOccupied.outColorR"
+  }
+ },
+ {
+  "key": "EarLint",
+  "book": "Fruiting",
+  "name": "Jelly ear, downy return",
+  "composition": "Shallow gelatinous cup with short brown hairs",
+  "family": "Jelly ear",
+  "structure": "Fine short down outside the cup",
+  "placement": "Underside of a peeling branch",
+  "finish": "Fawn down and shallow radial creases",
+  "tones": [
+   "3e2029",
+   "67383c",
+   "97625a",
+   "c29272"
+  ],
+  "widthCm": 4.1,
+  "heightCm": 3.7,
+  "depthCm": 0.076,
+  "cm": [
+   4.1,
+   3.7,
+   0.076
+  ],
+  "largeMm": 8.6,
+  "midMm": 1.66,
+  "fineMm": 0.15,
+  "process": "study_fungus_fleece",
+  "runs": 5,
+  "offset": 0.48,
+  "warpFraction": 0.094,
+  "ior": 1.43,
+  "settings": {
+   "subsurface": 0.12,
+   "subsurfaceMm": 0.4,
+   "anisotropy": 0.26,
+   "coat": 0
+  },
+  "low": 0.54,
+  "high": 0.96,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "b510dfd5-bf63-5824-a6f3-4c917becc762",
+  "componentUuid": "c6154fb7-46f0-5459-a0ec-353f80ad5ab4",
+  "layerUuid": "ae29d382-0e2c-5ece-96a3-3ab568fadd71",
+  "objectUuid": "76642d52-e8bc-529c-b821-023cf3251b33",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.wildlifetrusts.org/wildlife-explorer/fungi/jelly-ear"
+  ],
+  "evidence": "Young cupped form before lobes deepen. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "eed24501-ec27-5d25-b2f6-276992dec711",
+   "side": -1,
+   "position": [
+    0.48,
+    0.476,
+    0.376,
+    0.418
+   ],
+   "opposite": "94642ef1-d7c3-53a0-91b7-6932784e59df",
+   "phase": "hydrated",
+   "support": {
+    "asset": "PeelingBark",
+    "uuid": "58e68cd8-026c-5b5c-840c-bd5188964e7b",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "dbd3ece6508aa3396c1d9b11276bcb9c6226b7c20c36d5f5f5274a247008800b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 5,
+    "warp": 0.094,
+    "shape": "ear",
+    "lobes": 4,
+    "angle": 16
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "a713cbe7901bce9061b4285e26ed3b5f6064b5f61238a9909d37c8e17239e50c",
+  "maya": {
+   "widthCm": 4.1,
+   "heightCm": 3.7,
+   "depthCm": 0.076,
+   "specularIOR": 1.4299999475479126,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.11999999731779099,
+   "subsurfaceScale": 0.04000000000000001,
+   "specularAnisotropy": 0.25999999046325684,
+   "coat": 0.0,
+   "surface": "MaterialEarLint",
+   "pigment": "MaterialEarLintBody.outColor",
+   "parameters": "MaterialEarLintRead.output",
+   "coveragePlug": "MaterialEarLintOccupied.outColorR"
+  }
+ },
+ {
+  "key": "ElfcupScarlet",
+  "book": "Fruiting",
+  "name": "Elfcup, scarlet interior",
+  "composition": "Scarlet inner cup and pale downy underside",
+  "family": "Scarlet elfcup",
+  "structure": "Continuous lining to a turned lip",
+  "placement": "Fallen damp wood among leaf litter",
+  "finish": "Luminous scarlet with darker recess",
+  "tones": [
+   "650f12",
+   "a51914",
+   "dd301f",
+   "ff7751"
+  ],
+  "widthCm": 3.9,
+  "heightCm": 3.3,
+  "depthCm": 0.121,
+  "cm": [
+   3.9,
+   3.3,
+   0.121
+  ],
+  "largeMm": 6.7,
+  "midMm": 1.12,
+  "fineMm": 0.114,
+  "process": "study_fungus_cup",
+  "runs": 4,
+  "offset": 0.52,
+  "warpFraction": 0.087,
+  "ior": 1.41,
+  "settings": {
+   "subsurface": 0.22,
+   "subsurfaceMm": 0.67,
+   "anisotropy": 0.045,
+   "coat": 0.16
+  },
+  "low": 0.21,
+  "high": 0.48,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "938af26d-e645-5893-aa40-1d34e592101c",
+  "componentUuid": "d9d85cb8-549a-5d03-9b5c-7d74ac5ab921",
+  "layerUuid": "e3db6c03-727f-5dd6-a53a-2f2f660488a1",
+  "objectUuid": "38235d2c-9b30-50e2-80f7-4bf9dc5f3998",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.wildlifetrusts.org/wildlife-explorer/fungi/scarlet-elfcup",
+   "https://www.spab.org.uk/advice/timber-decaying-fungi"
+  ],
+  "evidence": "A smooth scarlet inner surface contrasts with the paler outer one. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "b2a3da6b-a3c2-5274-bcd2-a081203b53a1",
+   "side": 1,
+   "position": [
+    0.52,
+    0.489,
+    0.427,
+    0.384
+   ],
+   "opposite": "96a94fea-5f6a-5921-8d1e-39e47a904d20",
+   "phase": "damp",
+   "support": {
+    "asset": "RottenWood",
+    "uuid": "04f6e438-74a0-5fda-aa86-fd8d75eefacc",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "5a9404a2c26d103fc78dcd5cf8be991e7986e1712097a61218908c37e988147e"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 4,
+    "warp": 0.087,
+    "shape": "cup",
+    "lobes": 5,
+    "angle": 7
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "1ea5c3435f6725ab272df06c817de86e746bd84e0c8eac3873475caa1f0b531b",
+  "maya": {
+   "widthCm": 3.9,
+   "heightCm": 3.3,
+   "depthCm": 0.121,
+   "specularIOR": 1.409999966621399,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.2199999988079071,
+   "subsurfaceScale": 0.067,
+   "specularAnisotropy": 0.04500000178813934,
+   "coat": 0.1599999964237213,
+   "surface": "MaterialElfcupScarlet",
+   "pigment": "MaterialElfcupScarletBody.outColor",
+   "parameters": "MaterialElfcupScarletRead.output",
+   "coveragePlug": "MaterialElfcupScarletOccupied.outColorR"
+  }
+ },
+ {
+  "key": "ElfcupPale",
+  "book": "Fruiting",
+  "name": "Elfcup, pale downy shell",
+  "composition": "Scarlet inner cup and pale downy underside",
+  "family": "Scarlet elfcup",
+  "structure": "Pale fine exterior fibres under the rim",
+  "placement": "Fallen damp wood among leaf litter",
+  "finish": "Warm pink felt with flecks of ivory",
+  "tones": [
+   "84493a",
+   "b97d67",
+   "e1b090",
+   "f3d6b1"
+  ],
+  "widthCm": 3.9,
+  "heightCm": 3.3,
+  "depthCm": 0.052000000000000005,
+  "cm": [
+   3.9,
+   3.3,
+   0.052000000000000005
+  ],
+  "largeMm": 6.7,
+  "midMm": 1.12,
+  "fineMm": 0.114,
+  "process": "study_fungus_fleece",
+  "runs": 4,
+  "offset": 0.52,
+  "warpFraction": 0.087,
+  "ior": 1.43,
+  "settings": {
+   "subsurface": 0.27,
+   "subsurfaceMm": 0.48,
+   "anisotropy": 0.22,
+   "coat": 0.01
+  },
+  "low": 0.42,
+  "high": 0.84,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "96a94fea-5f6a-5921-8d1e-39e47a904d20",
+  "componentUuid": "d9d85cb8-549a-5d03-9b5c-7d74ac5ab921",
+  "layerUuid": "39d6621e-fb4b-55a8-b5e5-4d44be6a924e",
+  "objectUuid": "38235d2c-9b30-50e2-80f7-4bf9dc5f3998",
+  "orientation": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "sources": [
+   "https://www.wildlifetrusts.org/wildlife-explorer/fungi/scarlet-elfcup",
+   "https://www.spab.org.uk/advice/timber-decaying-fungi"
+  ],
+  "evidence": "A smooth scarlet inner surface contrasts with the paler outer one. Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "b2a3da6b-a3c2-5274-bcd2-a081203b53a1",
+   "side": -1,
+   "position": [
+    0.52,
+    0.489,
+    0.427,
+    0.384
+   ],
+   "opposite": "938af26d-e645-5893-aa40-1d34e592101c",
+   "phase": "damp",
+   "support": {
+    "asset": "RottenWood",
+    "uuid": "04f6e438-74a0-5fda-aa86-fd8d75eefacc",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "5a9404a2c26d103fc78dcd5cf8be991e7986e1712097a61218908c37e988147e"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 4,
+    "warp": 0.087,
+    "shape": "cup",
+    "lobes": 5,
+    "angle": 7
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "a7d64ec08e062ff029dfb518d97ee9b23b1e642aa0ed8fcf9c714964868b25b9",
+  "maya": {
+   "widthCm": 3.9,
+   "heightCm": 3.3,
+   "depthCm": 0.052000000000000005,
+   "specularIOR": 1.4299999475479126,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.27000001072883606,
+   "subsurfaceScale": 0.048,
+   "specularAnisotropy": 0.2199999988079071,
+   "coat": 0.009999999776482582,
+   "surface": "MaterialElfcupPale",
+   "pigment": "MaterialElfcupPaleBody.outColor",
+   "parameters": "MaterialElfcupPaleRead.output",
+   "coveragePlug": "MaterialElfcupPaleOccupied.outColorR"
+  }
+ }
+]

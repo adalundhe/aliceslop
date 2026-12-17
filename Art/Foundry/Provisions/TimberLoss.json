@@ -1,0 +1,867 @@
+[
+ {
+  "key": "SillCubes",
+  "book": "TimberLoss",
+  "name": "Crumbled deal sill",
+  "composition": "Deal, crumbs and raised grain",
+  "family": "Brown timber loss",
+  "structure": "Two intersecting sets of intermittent breaks",
+  "placement": "Long neglected masonry pocket behind the sill",
+  "finish": "Low soft pits between brittle cubes",
+  "tones": [
+   "150e09",
+   "382011",
+   "6e442b",
+   "bb8a54"
+  ],
+  "widthCm": 16.7,
+  "heightCm": 19.8,
+  "depthCm": 0.6799999999999999,
+  "cm": [
+   16.7,
+   19.8,
+   0.6799999999999999
+  ],
+  "largeMm": 45,
+  "midMm": 6.5,
+  "fineMm": 0.22,
+  "process": "study_fungus_checks",
+  "runs": 8,
+  "offset": 0.076,
+  "warpFraction": 0.084,
+  "ior": 1.468,
+  "settings": {
+   "subsurface": 0.05,
+   "subsurfaceMm": 0.226,
+   "anisotropy": 0.18,
+   "coat": 0.009
+  },
+  "low": 0.55,
+  "high": 0.928,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "b307dc3a-bf4f-5c2d-9f30-41e3386bc1ea",
+  "componentUuid": "1b6736db-2ddc-51de-b9eb-b28487244298",
+  "layerUuid": "0e54a163-3cc5-50c5-81b8-e9085304f957",
+  "objectUuid": "1ced6131-2122-598a-8b43-6c558cb1892f",
+  "orientation": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "sources": [
+   "https://www.engineshed.scot/building-advice/building-materials/timber/",
+   "https://www.spab.org.uk/advice/timber-decaying-fungi",
+   "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/"
+  ],
+  "evidence": "Friable brown heart and angular breaks at the damp joint. Wood-grain, colour and relief choices on a local damaged patch. Microscopic composition and strength are unresolved. No procedural gain or loss of liquid or wood mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "4a817c93-0b21-5b58-8ae0-3a07757199b8",
+   "side": 1,
+   "position": [
+    0.076,
+    0.473,
+    0.746,
+    0.693
+   ],
+   "opposite": null,
+   "phase": "now dry",
+   "support": {
+    "asset": "DealBoards",
+    "uuid": "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+    "book": "Joiner",
+    "kind": "support",
+    "digest": "94c4af050a9a604879ccdb3609378eb32a7ff7f4d5fb8e0982f9e49b931de3fd"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 8,
+    "warp": 0.084,
+    "cut": 0.128,
+    "ends": 11,
+    "angle": 2
+   }
+  },
+  "digest": "dc3845a0af94f6997c28afdb15843e5c3aab1677631dfae49bcb8953b1f45b29",
+  "maya": {
+   "widthCm": 16.7,
+   "heightCm": 19.8,
+   "depthCm": 0.6799999999999999,
+   "specularIOR": 1.468000054359436,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.05000000074505806,
+   "subsurfaceScale": 0.022600000000000002,
+   "specularAnisotropy": 0.18000000715255737,
+   "coat": 0.008999999612569809,
+   "surface": "MaterialSillCubes",
+   "pigment": "MaterialSillCubesBody.outColor",
+   "parameters": "MaterialSillCubesRead.output"
+  }
+ },
+ {
+  "key": "LedgerFault",
+  "book": "TimberLoss",
+  "name": "Joist end, dry broken grain",
+  "composition": "Conifer growth bands and exposed broken fibres",
+  "family": "Brown timber loss",
+  "structure": "Deep short cross cracks at the embedded end",
+  "placement": "In the joist end at wet stone courses, under the floor",
+  "finish": "Loose cinnamon grain between hard ribs",
+  "tones": [
+   "160e0b",
+   "2e1a12",
+   "754629",
+   "c48f58"
+  ],
+  "widthCm": 11.8,
+  "heightCm": 23.2,
+  "depthCm": 0.518,
+  "cm": [
+   11.8,
+   23.2,
+   0.518
+  ],
+  "largeMm": 64.2,
+  "midMm": 4.01,
+  "fineMm": 0.16,
+  "process": "study_fungus_checks",
+  "runs": 9,
+  "offset": 0.533,
+  "warpFraction": 0.047,
+  "ior": 1.468,
+  "settings": {
+   "subsurface": 0.05,
+   "subsurfaceMm": 0.226,
+   "anisotropy": 0.18,
+   "coat": 0.009
+  },
+  "low": 0.55,
+  "high": 0.928,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "149feadb-5f3a-5e80-9138-49f3a0f558b4",
+  "componentUuid": "f1dd0e7a-b0a2-50c9-bef5-8e2754de0b91",
+  "layerUuid": "722761af-10d9-5f5a-aa9d-86f483422541",
+  "objectUuid": "8837ea2e-78a9-5dc2-9736-ab18519c8932",
+  "orientation": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "sources": [
+   "https://www.engineshed.scot/building-advice/building-materials/timber/",
+   "https://www.spab.org.uk/advice/timber-decaying-fungi"
+  ],
+  "evidence": "Crumbs held between the remaining fibres of a beam. Wood-grain, colour and relief choices on a local damaged patch. Microscopic composition and strength are unresolved. No procedural gain or loss of liquid or wood mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "5aae7eea-3965-56ae-833c-baddc41092c6",
+   "side": 1,
+   "position": [
+    0.533,
+    0.042,
+    0.669,
+    0.478
+   ],
+   "opposite": null,
+   "phase": "sheltered",
+   "support": {
+    "asset": "PitchPine",
+    "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0",
+    "book": "Courses",
+    "kind": "support",
+    "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 9,
+    "warp": 0.047,
+    "cut": 0.12,
+    "ends": 13,
+    "angle": -1
+   }
+  },
+  "digest": "4efc28ab0c4be4727aed5659ede099c4a467f47d8bc7f25455ac8e078673b1ae",
+  "maya": {
+   "widthCm": 11.8,
+   "heightCm": 23.2,
+   "depthCm": 0.518,
+   "specularIOR": 1.468000054359436,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.05000000074505806,
+   "subsurfaceScale": 0.022600000000000002,
+   "specularAnisotropy": 0.18000000715255737,
+   "coat": 0.008999999612569809,
+   "surface": "MaterialLedgerFault",
+   "pigment": "MaterialLedgerFaultBody.outColor",
+   "parameters": "MaterialLedgerFaultRead.output"
+  }
+ },
+ {
+  "key": "CellarRiser",
+  "book": "TimberLoss",
+  "name": "Cellar stair, darkened foot",
+  "composition": "Oak with damaged earlywood",
+  "family": "Dark wet decay",
+  "structure": "Long scoring and short lateral divisions",
+  "placement": "Enclosed end of an oak stair below grade",
+  "finish": "Dark damp centre with narrow semi-gloss ridges",
+  "tones": [
+   "100c08",
+   "21120d",
+   "4a2d1f",
+   "926347"
+  ],
+  "widthCm": 9.1,
+  "heightCm": 17.8,
+  "depthCm": 0.272,
+  "cm": [
+   9.1,
+   17.8,
+   0.272
+  ],
+  "largeMm": 57.4,
+  "midMm": 2.37,
+  "fineMm": 0.184,
+  "process": "study_fungus_split",
+  "runs": 11,
+  "offset": 0.62,
+  "warpFraction": 0.109,
+  "ior": 1.45,
+  "settings": {
+   "subsurface": 0.06,
+   "subsurfaceMm": 0.4,
+   "anisotropy": 0.29,
+   "coat": 0.076
+  },
+  "low": 0.315,
+  "high": 0.74,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "16223201-fbbf-57a1-b470-b9530a0a3d9d",
+  "componentUuid": "8ebf6979-ccdb-50cd-90c2-f10674c0ef52",
+  "layerUuid": "668dc30a-6095-512d-ac64-96c7abdae19b",
+  "objectUuid": "4e3b5315-b73d-5453-837d-dd0372c6cf09",
+  "orientation": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "sources": [
+   "https://www.spab.org.uk/advice/timber-decaying-fungi",
+   "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/"
+  ],
+  "evidence": "A local wet area remains dark beside the intact board. Wood-grain, colour and relief choices on a local damaged patch. Microscopic composition and strength are unresolved. No procedural gain or loss of liquid or wood mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "852a0393-46c3-527b-afcf-bfa76e5ea6e9",
+   "side": 1,
+   "position": [
+    0.62,
+    0.169,
+    0.487,
+    0.791
+   ],
+   "opposite": null,
+   "phase": "formerly wet",
+   "support": {
+    "asset": "Oak",
+    "uuid": "0d09f121-0ee2-5aca-ae5f-6c734f8787ea",
+    "book": "Courses",
+    "kind": "support",
+    "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 11,
+    "warp": 0.109,
+    "cut": 0.11,
+    "ends": 6,
+    "angle": 4
+   }
+  },
+  "digest": "b45e31fe16ba3a276c490483eb5687f6857c68e12d94a2a2220fb8a130e91190",
+  "maya": {
+   "widthCm": 9.1,
+   "heightCm": 17.8,
+   "depthCm": 0.272,
+   "specularIOR": 1.4500000476837158,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.05999999865889549,
+   "subsurfaceScale": 0.04000000000000001,
+   "specularAnisotropy": 0.28999999165534973,
+   "coat": 0.07599999755620956,
+   "surface": "MaterialCellarRiser",
+   "pigment": "MaterialCellarRiserBody.outColor",
+   "parameters": "MaterialCellarRiserRead.output"
+  }
+ },
+ {
+  "key": "CaskFoot",
+  "book": "TimberLoss",
+  "name": "Cask stave, spent outer foot",
+  "composition": "Water-darkened elm and exposed fibre",
+  "family": "Dark wet decay",
+  "structure": "Breaks follow the grain from a split heel",
+  "placement": "Bottom outside of a discarded open stave on wet soil",
+  "finish": "Pressed damp splinters and dark checks",
+  "tones": [
+   "110d0b",
+   "281f19",
+   "594634",
+   "978265"
+  ],
+  "widthCm": 10.1,
+  "heightCm": 13.9,
+  "depthCm": 0.383,
+  "cm": [
+   10.1,
+   13.9,
+   0.383
+  ],
+  "largeMm": 33.8,
+  "midMm": 3.7,
+  "fineMm": 0.131,
+  "process": "study_fungus_split",
+  "runs": 7,
+  "offset": 0.533,
+  "warpFraction": 0.127,
+  "ior": 1.45,
+  "settings": {
+   "subsurface": 0.06,
+   "subsurfaceMm": 0.4,
+   "anisotropy": 0.29,
+   "coat": 0.076
+  },
+  "low": 0.315,
+  "high": 0.74,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "13b2d7ea-eac8-5b03-beca-390ad521c4f3",
+  "componentUuid": "000b22e1-51c6-5d88-bd41-403b93ae0c44",
+  "layerUuid": "59f445dd-f5a1-5207-a3e5-1c04a4eeea0c",
+  "objectUuid": "34570cca-6128-57bd-bb77-70d77ed08a8d",
+  "orientation": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "sources": [
+   "https://www.spab.org.uk/advice/timber-decaying-fungi",
+   "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/"
+  ],
+  "evidence": "Persistent damp at the bottom of a stave. Wood-grain, colour and relief choices on a local damaged patch. Microscopic composition and strength are unresolved. No procedural gain or loss of liquid or wood mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "387b8bc3-b4c9-5e5d-8f5c-5aa2f7e7ee11",
+   "side": 1,
+   "position": [
+    0.533,
+    0.042,
+    0.669,
+    0.478
+   ],
+   "opposite": null,
+   "phase": "soft",
+   "support": {
+    "asset": "SoddenElm",
+    "uuid": "deb5edea-abf0-56cb-9e63-f7a2c04d499b",
+    "book": "Greens",
+    "kind": "support",
+    "digest": "638e3643c8b792739bb2049f1f1bb53831b3e599de5272ec3c82a45d0cd11bda"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 7,
+    "warp": 0.127,
+    "cut": 0.167,
+    "ends": 8,
+    "angle": -5
+   }
+  },
+  "digest": "3260dc53e09af57d3aa5de26155cb4e1a2c7cd98addbed6862b86f2b4bd82649",
+  "maya": {
+   "widthCm": 10.1,
+   "heightCm": 13.9,
+   "depthCm": 0.383,
+   "specularIOR": 1.4500000476837158,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.05999999865889549,
+   "subsurfaceScale": 0.04000000000000001,
+   "specularAnisotropy": 0.28999999165534973,
+   "coat": 0.07599999755620956,
+   "surface": "MaterialCaskFoot",
+   "pigment": "MaterialCaskFootBody.outColor",
+   "parameters": "MaterialCaskFootRead.output"
+  }
+ },
+ {
+  "key": "BleachedJoist",
+  "book": "TimberLoss",
+  "name": "Bleached hardwood, split joist edge",
+  "composition": "Elm bundles with a pale, ragged worn face",
+  "family": "White timber loss",
+  "structure": "Uneven longitudinal separation",
+  "placement": "Return edge of a broken floor above a damp vault",
+  "finish": "Soft cream filaments with darker remaining grain",
+  "tones": [
+   "36251c",
+   "846948",
+   "c4ac7f",
+   "e4d5b0"
+  ],
+  "widthCm": 10.4,
+  "heightCm": 16.6,
+  "depthCm": 0.395,
+  "cm": [
+   10.4,
+   16.6,
+   0.395
+  ],
+  "largeMm": 29.9,
+  "midMm": 3.1,
+  "fineMm": 0.148,
+  "process": "study_fungus_strands",
+  "runs": 14,
+  "offset": 0.846,
+  "warpFraction": 0.119,
+  "ior": 1.478,
+  "settings": {
+   "subsurface": 0.19,
+   "subsurfaceMm": 0.74,
+   "anisotropy": 0.318,
+   "coat": 0.01
+  },
+  "low": 0.5,
+  "high": 0.89,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "f168f6cf-ff9b-5820-8a04-cfac6ca6d5fe",
+  "componentUuid": "460ef565-adb6-560a-8d7c-82773f039c04",
+  "layerUuid": "e4b2a5fd-20a1-51bb-bc87-e367b32fd834",
+  "objectUuid": "b5246663-48be-5339-bbe7-0d88d80e9507",
+  "orientation": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "sources": [
+   "https://www.spab.org.uk/advice/timber-decaying-fungi",
+   "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/"
+  ],
+  "evidence": "Loss of darker material leaves pale fibres. Wood-grain, colour and relief choices on a local damaged patch. Microscopic composition and strength are unresolved. No procedural gain or loss of liquid or wood mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "e8219163-6153-5778-9519-7f55fb3f59ac",
+   "side": 1,
+   "position": [
+    0.846,
+    0.752,
+    0.48,
+    0.664
+   ],
+   "opposite": null,
+   "phase": "fibrous",
+   "support": {
+    "asset": "ElmPlanks",
+    "uuid": "02c4e037-e248-5515-aa85-6e89674bc145",
+    "book": "Joiner",
+    "kind": "support",
+    "digest": "daaee53461f65bc20b235b21f53ebcffa38f0ac9cc74ed764693eeddc79967e4"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 14,
+    "warp": 0.119,
+    "angle": 3
+   }
+  },
+  "digest": "3041394ebf34659793fd41cf703adf57246820a45369ba3a085a52ad4c7ef332",
+  "maya": {
+   "widthCm": 10.4,
+   "heightCm": 16.6,
+   "depthCm": 0.395,
+   "specularIOR": 1.4780000448226929,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.1899999976158142,
+   "subsurfaceScale": 0.074,
+   "specularAnisotropy": 0.3179999887943268,
+   "coat": 0.009999999776482582,
+   "surface": "MaterialBleachedJoist",
+   "pigment": "MaterialBleachedJoistBody.outColor",
+   "parameters": "MaterialBleachedJoistRead.output"
+  }
+ },
+ {
+  "key": "PaleBeech",
+  "book": "TimberLoss",
+  "name": "Beech stump, lifted pale fibres",
+  "composition": "Bleached beech and displaced splinters",
+  "family": "White timber loss",
+  "structure": "Coarse bundles on a broken face",
+  "placement": "Beneath a fallen trunk at the shaded edge of a bank",
+  "finish": "Matte cream at the split over pale blush grain",
+  "tones": [
+   "43251e",
+   "805441",
+   "b78e6d",
+   "e5d4b1"
+  ],
+  "widthCm": 14.7,
+  "heightCm": 21.8,
+  "depthCm": 0.8539999999999999,
+  "cm": [
+   14.7,
+   21.8,
+   0.8539999999999999
+  ],
+  "largeMm": 42,
+  "midMm": 7.03,
+  "fineMm": 0.208,
+  "process": "study_fungus_strands",
+  "runs": 9,
+  "offset": 0.076,
+  "warpFraction": 0.072,
+  "ior": 1.478,
+  "settings": {
+   "subsurface": 0.19,
+   "subsurfaceMm": 0.74,
+   "anisotropy": 0.318,
+   "coat": 0.01
+  },
+  "low": 0.5,
+  "high": 0.89,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "c779bfee-3dc6-5a92-9208-5cb504ee3f9d",
+  "componentUuid": "25e32bb8-b9bc-5da6-8195-c2fece034892",
+  "layerUuid": "7162d643-c01c-591b-9388-a4690331308f",
+  "objectUuid": "3d82d36f-7a79-5557-af06-af4364b54a49",
+  "orientation": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "sources": [
+   "https://www.spab.org.uk/advice/timber-decaying-fungi",
+   "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/"
+  ],
+  "evidence": "Exposed pale fibres cross a rent in reddish wood. Wood-grain, colour and relief choices on a local damaged patch. Microscopic composition and strength are unresolved. No procedural gain or loss of liquid or wood mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "3cb5e871-f4a2-53a7-8793-ccf40067c40d",
+   "side": 1,
+   "position": [
+    0.076,
+    0.473,
+    0.746,
+    0.693
+   ],
+   "opposite": null,
+   "phase": "split",
+   "support": {
+    "asset": "Beech",
+    "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13",
+    "book": "Joiner",
+    "kind": "support",
+    "digest": "bfb6976066f7086e3be39b078af2fb40d11b85da759cfc00aeae9eb538de9687"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 9,
+    "warp": 0.072,
+    "angle": -8
+   }
+  },
+  "digest": "3c1749897623b4eaed28c88c2d4c8029daad116905536ac04fc197d5cc85ee23",
+  "maya": {
+   "widthCm": 14.7,
+   "heightCm": 21.8,
+   "depthCm": 0.8539999999999999,
+   "specularIOR": 1.4780000448226929,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.1899999976158142,
+   "subsurfaceScale": 0.074,
+   "specularAnisotropy": 0.3179999887943268,
+   "coat": 0.009999999776482582,
+   "surface": "MaterialPaleBeech",
+   "pigment": "MaterialPaleBeechBody.outColor",
+   "parameters": "MaterialPaleBeechRead.output"
+  }
+ },
+ {
+  "key": "BastRag",
+  "book": "TimberLoss",
+  "name": "Willow, flaked fibre strips",
+  "composition": "Willow slivers and pale inner surface",
+  "family": "White timber loss",
+  "structure": "Narrow uninterrupted whiskers and staggered splits",
+  "placement": "Wet heel of an abandoned basket as it dries",
+  "finish": "Flaking longitudinal fibres",
+  "tones": [
+   "382112",
+   "72512d",
+   "b28f5a",
+   "ded1af"
+  ],
+  "widthCm": 3.5,
+  "heightCm": 11.4,
+  "depthCm": 0.211,
+  "cm": [
+   3.5,
+   11.4,
+   0.211
+  ],
+  "largeMm": 17.4,
+  "midMm": 1.83,
+  "fineMm": 0.143,
+  "process": "study_fungus_strands",
+  "runs": 12,
+  "offset": 0.5,
+  "warpFraction": 0.148,
+  "ior": 1.478,
+  "settings": {
+   "subsurface": 0.19,
+   "subsurfaceMm": 0.74,
+   "anisotropy": 0.318,
+   "coat": 0.01
+  },
+  "low": 0.5,
+  "high": 0.89,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "15119adc-a545-5a32-92ab-5c2ad4155e30",
+  "componentUuid": "abf4c050-1cb5-5146-b862-3221f59ea689",
+  "layerUuid": "732c0c08-ff61-5e11-98c4-bed9d99ade54",
+  "objectUuid": "6a457fe8-f828-5620-a30a-26cee1d6b788",
+  "orientation": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "sources": [
+   "https://www.spab.org.uk/advice/timber-decaying-fungi",
+   "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/"
+  ],
+  "evidence": "Pale curling strips on exposed hardwood. Wood-grain, colour and relief choices on a local damaged patch. Microscopic composition and strength are unresolved. No procedural gain or loss of liquid or wood mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "54c81277-3fc3-529f-8c11-621b0cae937b",
+   "side": 1,
+   "position": [
+    0.5,
+    0.859,
+    0.554,
+    0.765
+   ],
+   "opposite": null,
+   "phase": "flaking",
+   "support": {
+    "asset": "SplitWillow",
+    "uuid": "7f2503c5-29b6-5652-89da-c3dae4e1b864",
+    "book": "Joiner",
+    "kind": "support",
+    "digest": "0b43732dfd04e0921213971053482ffd30950165a64f45fc51c1847b9f64ec91"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 12,
+    "warp": 0.148,
+    "angle": 7
+   }
+  },
+  "digest": "96307d9b56c2f9793952b5f686723046196600864e40f9a68b7a7884dc1fd49f",
+  "maya": {
+   "widthCm": 3.5,
+   "heightCm": 11.4,
+   "depthCm": 0.211,
+   "specularIOR": 1.4780000448226929,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.1899999976158142,
+   "subsurfaceScale": 0.074,
+   "specularAnisotropy": 0.3179999887943268,
+   "coat": 0.009999999776482582,
+   "surface": "MaterialBastRag",
+   "pigment": "MaterialBastRagBody.outColor",
+   "parameters": "MaterialBastRagRead.output"
+  }
+ },
+ {
+  "key": "MapleLine",
+  "book": "TimberLoss",
+  "name": "Black-line maple, cut panel",
+  "composition": "Natural maple with dark mineral-like zone lines",
+  "family": "Spalting",
+  "structure": "Curled islands and dark angular fronts",
+  "placement": "Finely dressed broad face of an inlaid cabinet panel",
+  "finish": "Fine dull polish preserving the colour changes",
+  "tones": [
+   "241910",
+   "967655",
+   "c7b08b",
+   "f1dfbc"
+  ],
+  "widthCm": 16.4,
+  "heightCm": 22.2,
+  "depthCm": 0.028999999999999998,
+  "cm": [
+   16.4,
+   22.2,
+   0.028999999999999998
+  ],
+  "largeMm": 76,
+  "midMm": 6.42,
+  "fineMm": 0.151,
+  "process": "study_fungus_zone",
+  "runs": 17,
+  "offset": 0.5,
+  "warpFraction": 0.126,
+  "ior": 1.49,
+  "settings": {
+   "subsurface": 0.134,
+   "subsurfaceMm": 0.46,
+   "anisotropy": 0.237,
+   "coat": 0.095
+  },
+  "low": 0.27,
+  "high": 0.645,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "d10fa74c-391c-5586-b6d6-d64213314bbf",
+  "componentUuid": "60244fc9-af4a-54f1-941b-468e8dd14d8c",
+  "layerUuid": "a62d7e40-aa5a-5454-940b-28a1ef42a9a5",
+  "objectUuid": "a7bdbcf7-502a-526c-84ee-40b165df08d0",
+  "orientation": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "sources": [
+   "https://www.wood-database.com/spalted-maple/"
+  ],
+  "evidence": "Black discontinuous lines between areas of pale and darker wood. Wood-grain, colour and relief choices on a local damaged patch. Microscopic composition and strength are unresolved. No procedural gain or loss of liquid or wood mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "76960832-b354-5050-87d2-a129148e8d7a",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.75,
+    0.87
+   ],
+   "opposite": null,
+   "phase": "dressed",
+   "support": {
+    "asset": "Maple",
+    "uuid": "550efc7e-eb64-5c3e-81c6-f049af508010",
+    "book": "Joiner",
+    "kind": "support",
+    "digest": "740f295266e6d121e7b2f190c0b120dc6169fdbb09955eb8621c5f229e237c4b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 17,
+    "warp": 0.126,
+    "angle": 1,
+    "cut": 0.021
+   }
+  },
+  "digest": "4204f12fed2daf00c28c1f3ce7dfcda30c6918f68d7e3d58591a49e139d9d365",
+  "maya": {
+   "widthCm": 16.4,
+   "heightCm": 22.2,
+   "depthCm": 0.028999999999999998,
+   "specularIOR": 1.4900000095367432,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.1340000033378601,
+   "subsurfaceScale": 0.046000000000000006,
+   "specularAnisotropy": 0.2370000034570694,
+   "coat": 0.0949999988079071,
+   "surface": "MaterialMapleLine",
+   "pigment": "MaterialMapleLineBody.outColor",
+   "parameters": "MaterialMapleLineRead.output"
+  }
+ },
+ {
+  "key": "SycamoreVeil",
+  "book": "TimberLoss",
+  "name": "Sycamore billet, dark lines",
+  "composition": "Maple-family hardwood with fungal discolouration",
+  "family": "Spalting",
+  "structure": "Spreading fine contour and isolated stain",
+  "placement": "Outer end of an unworked billet in a joiner’s rack",
+  "finish": "Softened by rough parallel tool strokes",
+  "tones": [
+   "231c14",
+   "865e37",
+   "b7986c",
+   "d9cb9b"
+  ],
+  "widthCm": 9.8,
+  "heightCm": 15.5,
+  "depthCm": 0.041999999999999996,
+  "cm": [
+   9.8,
+   15.5,
+   0.041999999999999996
+  ],
+  "largeMm": 47.8,
+  "midMm": 3.42,
+  "fineMm": 0.198,
+  "process": "study_fungus_zone",
+  "runs": 12,
+  "offset": 0.5,
+  "warpFraction": 0.159,
+  "ior": 1.478,
+  "settings": {
+   "subsurface": 0.19,
+   "subsurfaceMm": 0.74,
+   "anisotropy": 0.318,
+   "coat": 0.01
+  },
+  "low": 0.5,
+  "high": 0.89,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "9ab4cb99-2dbd-599a-b5d9-10c190faf2bf",
+  "componentUuid": "2957cb6c-47fc-56c5-8b34-1fdc421e9e8d",
+  "layerUuid": "fe826ef3-5aba-58ae-b088-742b071778f7",
+  "objectUuid": "571c191c-17c2-5c81-99c4-ef9505f9cba1",
+  "orientation": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "sources": [
+   "https://www.wood-database.com/spalted-maple/",
+   "https://www.spab.org.uk/advice/timber-decaying-fungi"
+  ],
+  "evidence": "Pale and buff areas interrupted by narrow broken lines. Wood-grain, colour and relief choices on a local damaged patch. Microscopic composition and strength are unresolved. No procedural gain or loss of liquid or wood mass.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "6ea85f05-be43-576e-80a1-41523741c2ea",
+   "side": 1,
+   "position": [
+    0.5,
+    0.859,
+    0.554,
+    0.765
+   ],
+   "opposite": null,
+   "phase": "stored",
+   "support": {
+    "asset": "Sycamore",
+    "uuid": "f360ecf5-e4ba-5331-b5d0-c8734930ace7",
+    "book": "Joiner",
+    "kind": "support",
+    "digest": "55433ff6b31d6791d239470c6a65f6e1ccb0f50a609dfe5785ec5d53bd6e58dd"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 12,
+    "warp": 0.159,
+    "angle": -5,
+    "cut": 0.027
+   }
+  },
+  "digest": "62cee656f64df714942e23967edaff83b8064320d88459b01a8272cfdc24179c",
+  "maya": {
+   "widthCm": 9.8,
+   "heightCm": 15.5,
+   "depthCm": 0.041999999999999996,
+   "specularIOR": 1.4780000448226929,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.1899999976158142,
+   "subsurfaceScale": 0.074,
+   "specularAnisotropy": 0.3179999887943268,
+   "coat": 0.009999999776482582,
+   "surface": "MaterialSycamoreVeil",
+   "pigment": "MaterialSycamoreVeilBody.outColor",
+   "parameters": "MaterialSycamoreVeilRead.output"
+  }
+ }
+]

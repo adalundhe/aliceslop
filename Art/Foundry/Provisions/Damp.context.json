@@ -1,0 +1,48 @@
+{
+ "book": "Damp",
+ "schema_version": 1,
+ "space": "4f5baa34-0254-4fe8-ad63-d9b9d0635b0b",
+ "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+ "limit": "Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+ "evidence": {
+  "fibre": {
+   "source": "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/textiles-costumes.html",
+   "scope": "Moisture damage to textiles and mould history."
+  },
+  "fox": {
+   "source": "https://www.moma.org/research/conservation/conservation-faq",
+   "scope": "Reddish marks on paper can have several causes. Treat the mark as an observation."
+  },
+  "grease": {
+   "source": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-alum-vegetable-mineral-leather.html",
+   "scope": "Distinguish wax or fat bloom and powdery mould on leather."
+  },
+  "leather": {
+   "source": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/removing-mould-leather.html",
+   "scope": "Leather support and surface mould context."
+  },
+  "paint": {
+   "source": "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/",
+   "scope": "Contrasts between darkened and bleached material. Pale-edged rust plates and grey threads on other materials."
+  },
+  "paper": {
+   "source": "https://www.archives.gov/preservation/conservation/mold-prevention.html",
+   "scope": "Damage on paper and absorbent materials. No automatic diagnosis of a paper spot."
+  },
+  "strands": {
+   "source": "https://www.engineshed.scot/building-advice/building-materials/timber/",
+   "scope": "Timber cords at interfaces, former moisture history and loose crumbly timber."
+  }
+ },
+ "programs": [
+  "fungus_cords",
+  "fungus_fan",
+  "fungus_fleck",
+  "fungus_fox",
+  "fungus_plate",
+  "fungus_powder",
+  "fungus_tuft",
+  "fungus_wax"
+ ],
+ "cutout": true
+}

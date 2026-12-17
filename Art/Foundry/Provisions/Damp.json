@@ -1,0 +1,1491 @@
+[
+ {
+  "key": "SleeperThreads",
+  "book": "Damp",
+  "name": "Cellar sleeper, pale strands",
+  "composition": "Grey mycelial cords and finer lateral strands",
+  "family": "Timber fungus",
+  "structure": "Forked threads under thin overgrowth",
+  "placement": "Damp back of a concealed cellar sleeper",
+  "finish": "Slate cores and fine pale edges",
+  "tones": [
+   "413328",
+   "877766",
+   "b4ac98",
+   "e0d8c6"
+  ],
+  "widthCm": 17.3,
+  "heightCm": 22.6,
+  "depthCm": 0.211,
+  "cm": [
+   17.3,
+   22.6,
+   0.211
+  ],
+  "largeMm": 39.3,
+  "midMm": 8.4,
+  "fineMm": 0.216,
+  "process": "study_fungus_cords",
+  "runs": 13,
+  "offset": 0.57,
+  "warpFraction": 0.121,
+  "ior": 1.438,
+  "settings": {
+   "subsurface": 0.126,
+   "subsurfaceMm": 0.316,
+   "anisotropy": 0.273,
+   "coat": 0.011
+  },
+  "low": 0.55,
+  "high": 0.949,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "3cf65730-950b-52cc-9ea8-f8de801740ad",
+  "componentUuid": "4c4154e7-42bf-5aa2-9ef2-0411ee78a5bf",
+  "layerUuid": "e173965d-7779-5ff7-8c64-29558dad7f29",
+  "objectUuid": "2a8b7439-8100-5a2b-b1ee-7489583d50f1",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.engineshed.scot/building-advice/building-materials/timber/",
+   "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/"
+  ],
+  "evidence": "Pale cords follow timber crevices and can cross adjoining masonry. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "9ee45d97-5bb8-5384-9d31-7d1b3e97b623",
+   "side": 1,
+   "position": [
+    0.57,
+    0.287,
+    0.417,
+    0.41
+   ],
+   "opposite": null,
+   "phase": "exposed",
+   "support": {
+    "asset": "DealBoards",
+    "uuid": "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+    "book": "Joiner",
+    "kind": "support",
+    "digest": "94c4af050a9a604879ccdb3609378eb32a7ff7f4d5fb8e0982f9e49b931de3fd"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 13,
+    "warp": 0.121,
+    "angle": 3
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "665d7acb295cd5713b3890c9c57a93c2c221d668f529fed0b964c79e2d074e6f",
+  "maya": {
+   "widthCm": 17.3,
+   "heightCm": 22.6,
+   "depthCm": 0.211,
+   "specularIOR": 1.437999963760376,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.12600000202655792,
+   "subsurfaceScale": 0.0316,
+   "specularAnisotropy": 0.27300000190734863,
+   "coat": 0.010999999940395355,
+   "surface": "MaterialSleeperThreads",
+   "pigment": "MaterialSleeperThreadsBody.outColor",
+   "parameters": "MaterialSleeperThreadsRead.output",
+   "coveragePlug": "MaterialSleeperThreadsOccupied.outColorR"
+  }
+ },
+ {
+  "key": "JointCords",
+  "book": "Damp",
+  "name": "Masonry joint, fungal cords",
+  "composition": "Pale branching cords over a mineral support",
+  "family": "Timber fungus",
+  "structure": "Long bundles through the joint",
+  "placement": "Across the mortar return into the timber pocket",
+  "finish": "Pale dusty ridge with a darker base",
+  "tones": [
+   "342c1f",
+   "675641",
+   "9e9373",
+   "d8ccb6"
+  ],
+  "widthCm": 6.4,
+  "heightCm": 21.1,
+  "depthCm": 0.267,
+  "cm": [
+   6.4,
+   21.1,
+   0.267
+  ],
+  "largeMm": 35,
+  "midMm": 3.41,
+  "fineMm": 0.195,
+  "process": "study_fungus_cords",
+  "runs": 7,
+  "offset": 0.512,
+  "warpFraction": 0.133,
+  "ior": 1.438,
+  "settings": {
+   "subsurface": 0.126,
+   "subsurfaceMm": 0.316,
+   "anisotropy": 0.273,
+   "coat": 0.011
+  },
+  "low": 0.55,
+  "high": 0.949,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "6d9fcea6-9502-5691-ab62-3424c6e7619e",
+  "componentUuid": "c0737597-f8c3-57a3-b008-91fd6b0044f7",
+  "layerUuid": "3e66190e-6aab-5b19-8157-c227c3e4fd8e",
+  "objectUuid": "35e1d7c7-48d8-5fd5-9c09-d8eefda998be",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.engineshed.scot/building-advice/building-materials/timber/",
+   "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/"
+  ],
+  "evidence": "Pale cords follow timber crevices and can cross adjoining masonry. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "ea9b6c2d-bbc9-5250-b3e7-7d3987d91d8b",
+   "side": 1,
+   "position": [
+    0.512,
+    0.479,
+    0.22,
+    0.61
+   ],
+   "opposite": null,
+   "phase": "attached",
+   "support": {
+    "asset": "LimePoint",
+    "uuid": "0cc50666-4afe-5c0c-bf9a-1cb3401aec9b",
+    "book": "Courses",
+    "kind": "support",
+    "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 7,
+    "warp": 0.133,
+    "angle": 5
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "4b294751011845d48eb874d865fc8c1b314656a1bf13064fdca5d3bb6ddd48d0",
+  "maya": {
+   "widthCm": 6.4,
+   "heightCm": 21.1,
+   "depthCm": 0.267,
+   "specularIOR": 1.437999963760376,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.12600000202655792,
+   "subsurfaceScale": 0.0316,
+   "specularAnisotropy": 0.27300000190734863,
+   "coat": 0.010999999940395355,
+   "surface": "MaterialJointCords",
+   "pigment": "MaterialJointCordsBody.outColor",
+   "parameters": "MaterialJointCordsRead.output",
+   "coveragePlug": "MaterialJointCordsOccupied.outColorR"
+  }
+ },
+ {
+  "key": "ArchFan",
+  "book": "Damp",
+  "name": "Pale fan at a brick arch",
+  "composition": "Fine fungal threads with loose white tufts",
+  "family": "Timber fungus",
+  "structure": "Diverging, interlocking sprays above rough brick",
+  "placement": "On sheltered arch brick next to a timber bearer",
+  "finish": "Ivory to cool grey at the mat edge",
+  "tones": [
+   "594b3a",
+   "8b7f68",
+   "cbc7b1",
+   "f3ead7"
+  ],
+  "widthCm": 18.3,
+  "heightCm": 8.4,
+  "depthCm": 0.144,
+  "cm": [
+   18.3,
+   8.4,
+   0.144
+  ],
+  "largeMm": 40.5,
+  "midMm": 6.73,
+  "fineMm": 0.118,
+  "process": "study_fungus_fan",
+  "runs": 14,
+  "offset": 0.19,
+  "warpFraction": 0.154,
+  "ior": 1.438,
+  "settings": {
+   "subsurface": 0.126,
+   "subsurfaceMm": 0.316,
+   "anisotropy": 0.273,
+   "coat": 0.011
+  },
+  "low": 0.55,
+  "high": 0.949,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "d999a5e6-245a-5d76-96ff-366539897e27",
+  "componentUuid": "2257f445-d60f-5cf8-8695-0d2d3f78e3de",
+  "layerUuid": "01da638b-910f-5791-ae48-02bf495b9b27",
+  "objectUuid": "7e3f3f4c-000d-51c5-8cf9-300a8e7d3df7",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.engineshed.scot/building-advice/building-materials/timber/",
+   "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/"
+  ],
+  "evidence": "Thin whitish branching mats sit above the original surface. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "b97c9d7e-2df5-5d70-9c0e-d191b307390d",
+   "side": 1,
+   "position": [
+    0.19,
+    0.56,
+    0.279,
+    0.55
+   ],
+   "opposite": null,
+   "phase": "attached",
+   "support": {
+    "asset": "StockBrick",
+    "uuid": "cd1b95df-1186-5471-af0b-ae97e80dfae4",
+    "book": "Courses",
+    "kind": "support",
+    "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 14,
+    "warp": 0.154,
+    "angle": -9
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "331fe95216c0700198e60ce58d2a9286ef704ad274faa18856b0b9b05950ce3b",
+  "maya": {
+   "widthCm": 18.3,
+   "heightCm": 8.4,
+   "depthCm": 0.144,
+   "specularIOR": 1.437999963760376,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.12600000202655792,
+   "subsurfaceScale": 0.0316,
+   "specularAnisotropy": 0.27300000190734863,
+   "coat": 0.010999999940395355,
+   "surface": "MaterialArchFan",
+   "pigment": "MaterialArchFanBody.outColor",
+   "parameters": "MaterialArchFanRead.output",
+   "coveragePlug": "MaterialArchFanOccupied.outColorR"
+  }
+ },
+ {
+  "key": "BehindSkirting",
+  "book": "Damp",
+  "name": "Cottony growth behind a skirting",
+  "composition": "Thread mat and pads of pale fibres",
+  "family": "Timber fungus",
+  "structure": "Heavy fan against longitudinal pine grain",
+  "placement": "Dark floor reveal behind painted skirting",
+  "finish": "Grey felt and higher ivory knots",
+  "tones": [
+   "403a37",
+   "746862",
+   "ada399",
+   "e5ded3"
+  ],
+  "widthCm": 12.8,
+  "heightCm": 13.2,
+  "depthCm": 0.32,
+  "cm": [
+   12.8,
+   13.2,
+   0.32
+  ],
+  "largeMm": 22.7,
+  "midMm": 5.87,
+  "fineMm": 0.197,
+  "process": "study_fungus_fan",
+  "runs": 10,
+  "offset": 0.496,
+  "warpFraction": 0.092,
+  "ior": 1.438,
+  "settings": {
+   "subsurface": 0.126,
+   "subsurfaceMm": 0.316,
+   "anisotropy": 0.273,
+   "coat": 0.011
+  },
+  "low": 0.55,
+  "high": 0.949,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "e9061a3c-67b3-5709-9121-42b739877a18",
+  "componentUuid": "85f1eb9b-09de-5f2d-95ff-78044408b39b",
+  "layerUuid": "dc4a0c9e-2e72-54a2-be25-636600e379db",
+  "objectUuid": "cf61db00-f38e-5b23-beb9-804a2fc3fc53",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.engineshed.scot/building-advice/building-materials/timber/",
+   "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/"
+  ],
+  "evidence": "Thin whitish branching mats sit above the original surface. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "77bbd146-8082-5208-8bc3-79274d6b9abf",
+   "side": 1,
+   "position": [
+    0.496,
+    0.437,
+    0.49,
+    0.525
+   ],
+   "opposite": null,
+   "phase": "soft",
+   "support": {
+    "asset": "PitchPine",
+    "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0",
+    "book": "Courses",
+    "kind": "support",
+    "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 10,
+    "warp": 0.092,
+    "angle": 1
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "2095956e835128bd6b775729ed75acf0fbdee870421fa50aae56c46b96ba0bfc",
+  "maya": {
+   "widthCm": 12.8,
+   "heightCm": 13.2,
+   "depthCm": 0.32,
+   "specularIOR": 1.437999963760376,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.12600000202655792,
+   "subsurfaceScale": 0.0316,
+   "specularAnisotropy": 0.27300000190734863,
+   "coat": 0.010999999940395355,
+   "surface": "MaterialBehindSkirting",
+   "pigment": "MaterialBehindSkirtingBody.outColor",
+   "parameters": "MaterialBehindSkirtingRead.output",
+   "coveragePlug": "MaterialBehindSkirtingOccupied.outColorR"
+  }
+ },
+ {
+  "key": "RustPlate",
+  "book": "Damp",
+  "name": "Reddish fungal plate, raised cream rim",
+  "composition": "Folded rusty centre with an uneven pale edge",
+  "family": "Timber fungus",
+  "structure": "Rugose centre and a thicker outer lip",
+  "placement": "Over damp timber, just above the footing",
+  "finish": "Oxblood brown dust and warm cream folds",
+  "tones": [
+   "471406",
+   "923314",
+   "cb6425",
+   "f4ddb2"
+  ],
+  "widthCm": 19.1,
+  "heightCm": 14.2,
+  "depthCm": 0.607,
+  "cm": [
+   19.1,
+   14.2,
+   0.607
+  ],
+  "largeMm": 51,
+  "midMm": 7.3,
+  "fineMm": 0.24,
+  "process": "study_fungus_plate",
+  "runs": 16,
+  "offset": 0.482,
+  "warpFraction": 0.184,
+  "ior": 1.413,
+  "settings": {
+   "subsurface": 0.305,
+   "subsurfaceMm": 0.84,
+   "anisotropy": 0.14,
+   "coat": 0.059
+  },
+  "low": 0.33,
+  "high": 0.618,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "861f77f5-ab52-5bed-ac4d-1691de3b1046",
+  "componentUuid": "522de2a8-917a-5cff-b463-a1ba22c50c83",
+  "layerUuid": "ed5d6f37-0b72-56e7-b127-7598a86de866",
+  "objectUuid": "3782ae12-ad83-58fc-b493-0b0d120db476",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/"
+  ],
+  "evidence": "Reddish plate with light margins. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "537bc8cb-424d-5c8d-adf3-a1b94fa3ce15",
+   "side": 1,
+   "position": [
+    0.482,
+    0.583,
+    0.469,
+    0.376
+   ],
+   "opposite": null,
+   "phase": "attached",
+   "support": {
+    "asset": "RottenWood",
+    "uuid": "04f6e438-74a0-5fda-aa86-fd8d75eefacc",
+    "book": "Ground",
+    "kind": "support",
+    "digest": "5a9404a2c26d103fc78dcd5cf8be991e7986e1712097a61218908c37e988147e"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 16,
+    "warp": 0.184,
+    "angle": 2
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "8de3d4a46e6abc62fae8af85515948b67008fd74f7c225d840fa0e3994d7480c",
+  "maya": {
+   "widthCm": 19.1,
+   "heightCm": 14.2,
+   "depthCm": 0.607,
+   "specularIOR": 1.4129999876022339,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3050000071525574,
+   "subsurfaceScale": 0.084,
+   "specularAnisotropy": 0.14000000059604645,
+   "coat": 0.05900000035762787,
+   "surface": "MaterialRustPlate",
+   "pigment": "MaterialRustPlateBody.outColor",
+   "parameters": "MaterialRustPlateRead.output",
+   "coveragePlug": "MaterialRustPlateOccupied.outColorR"
+  }
+ },
+ {
+  "key": "LedgerMould",
+  "book": "Damp",
+  "name": "Ledger spine, loose green mould",
+  "composition": "Powdery surface above linen threads",
+  "family": "Surface mould",
+  "structure": "Faint islands follow linen",
+  "placement": "Folded case spine at the foot of a ledger",
+  "finish": "Pale grey-green dust over the foot of the cloth",
+  "tones": [
+   "2e3325",
+   "475338",
+   "718160",
+   "a8b49b"
+  ],
+  "widthCm": 4.6,
+  "heightCm": 10.3,
+  "depthCm": 0.059399999999999994,
+  "cm": [
+   4.6,
+   10.3,
+   0.059399999999999994
+  ],
+  "largeMm": 20.1,
+  "midMm": 3.1,
+  "fineMm": 0.143,
+  "process": "study_fungus_powder",
+  "runs": 7,
+  "offset": 0.57,
+  "warpFraction": 0.17,
+  "ior": 1.457,
+  "settings": {
+   "subsurface": 0.069,
+   "subsurfaceMm": 0.232,
+   "anisotropy": 0.061,
+   "coat": 0.002
+  },
+  "low": 0.59,
+  "high": 0.946,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "38def68b-ab4d-5f08-81be-0c463a0a4ebe",
+  "componentUuid": "b219098b-aff4-5c16-8d3b-35e7e21d1e6c",
+  "layerUuid": "9f199e64-c1c4-5c6c-bf46-9df0bc8e8755",
+  "objectUuid": "94319157-f5c5-5158-9af8-0a80c8657b82",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.archives.gov/preservation/conservation/mold-prevention.html",
+   "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/textiles-costumes.html"
+  ],
+  "evidence": "A thin or diffuse powdery surface. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "6564aa65-0c74-579b-acbb-098bc2f5f518",
+   "side": 1,
+   "position": [
+    0.57,
+    0.287,
+    0.417,
+    0.41
+   ],
+   "opposite": null,
+   "phase": "dry",
+   "support": {
+    "asset": "BookLinen",
+    "uuid": "2a4bcefa-9433-5a29-a460-2b9b47a407d3",
+    "book": "Linen",
+    "kind": "support",
+    "digest": "c0d92aa5161ed617cd8ad4d1e09a78c558e2d45c643f42720ba1fb2d5b3d1adc"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 7,
+    "warp": 0.17,
+    "angle": 0,
+    "aspect": 1.33,
+    "fibre": 8.31,
+    "threshold": 0.293,
+    "fray": 0.057
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "db89f32dc25552c21c3951319d9a2120a4ba0b317ff2f8316fd8c6e402d231d9",
+  "maya": {
+   "widthCm": 4.6,
+   "heightCm": 10.3,
+   "depthCm": 0.059399999999999994,
+   "specularIOR": 1.4570000171661377,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.0689999982714653,
+   "subsurfaceScale": 0.023200000000000002,
+   "specularAnisotropy": 0.061000000685453415,
+   "coat": 0.0020000000949949026,
+   "surface": "MaterialLedgerMould",
+   "pigment": "MaterialLedgerMouldBody.outColor",
+   "parameters": "MaterialLedgerMouldRead.output",
+   "coveragePlug": "MaterialLedgerMouldOccupied.outColorR"
+  }
+ },
+ {
+  "key": "StairBloom",
+  "book": "Damp",
+  "name": "Wool runner, thin grey pile",
+  "composition": "Grey mould and filament clusters",
+  "family": "Surface mould",
+  "structure": "Raised fine fibres in a patchy nap",
+  "placement": "Along the dark wall beside a worn stair runner",
+  "finish": "Dull blue-grey tips and a dark underlayer",
+  "tones": [
+   "33332c",
+   "606456",
+   "858779",
+   "b3b8a7"
+  ],
+  "widthCm": 14.6,
+  "heightCm": 11.9,
+  "depthCm": 0.10600000000000001,
+  "cm": [
+   14.6,
+   11.9,
+   0.10600000000000001
+  ],
+  "largeMm": 37.2,
+  "midMm": 5.83,
+  "fineMm": 0.247,
+  "process": "study_fungus_tuft",
+  "runs": 6,
+  "offset": 0.19,
+  "warpFraction": 0.205,
+  "ior": 1.438,
+  "settings": {
+   "subsurface": 0.126,
+   "subsurfaceMm": 0.316,
+   "anisotropy": 0.273,
+   "coat": 0.011
+  },
+  "low": 0.55,
+  "high": 0.949,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "5417e3c1-760e-5126-a788-b5c840c0001d",
+  "componentUuid": "ac268e1a-b266-5ecb-ab75-0365a89615ed",
+  "layerUuid": "40562995-35bb-5062-89bd-0a8605c6e6d0",
+  "objectUuid": "192ad56c-e675-57f8-802e-b2803d85f904",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/textiles-costumes.html"
+  ],
+  "evidence": "Mottled pale raised patch with tufts following the support. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "6fc6066d-23b8-5891-9fba-055c9692d300",
+   "side": 1,
+   "position": [
+    0.19,
+    0.56,
+    0.279,
+    0.55
+   ],
+   "opposite": null,
+   "phase": "soft",
+   "support": {
+    "asset": "WoolStairRunner",
+    "uuid": "75314b8d-cae5-5f96-9e23-c6dd8f19bff9",
+    "book": "Furnishing",
+    "kind": "support",
+    "digest": "dad0d7d63f903dbba6a1e4f870c9fc081f29610cafbe64f2e26759cff4961944"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 6,
+    "warp": 0.205,
+    "angle": 6,
+    "aspect": 1.51,
+    "fibre": 4.4,
+    "threshold": 0.354,
+    "fray": 0.059
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "efe91fd2c9241539fc3c9f769e858d4e18ddb4d0e13036ad3af0444b633ae817",
+  "maya": {
+   "widthCm": 14.6,
+   "heightCm": 11.9,
+   "depthCm": 0.10600000000000001,
+   "specularIOR": 1.437999963760376,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.12600000202655792,
+   "subsurfaceScale": 0.0316,
+   "specularAnisotropy": 0.27300000190734863,
+   "coat": 0.010999999940395355,
+   "surface": "MaterialStairBloom",
+   "pigment": "MaterialStairBloomBody.outColor",
+   "parameters": "MaterialStairBloomRead.output",
+   "coveragePlug": "MaterialStairBloomOccupied.outColorR"
+  }
+ },
+ {
+  "key": "HollandFleck",
+  "book": "Damp",
+  "name": "Blind hem, black scattered spots",
+  "composition": "Sparse mould spots on linen",
+  "family": "Surface mould",
+  "structure": "Dark specks over fibres near the hem",
+  "placement": "Beside a draughty sash on the folded hem",
+  "finish": "Black centre and fading grey halo",
+  "tones": [
+   "100f0e",
+   "24211d",
+   "433e32",
+   "625d4b"
+  ],
+  "widthCm": 11.4,
+  "heightCm": 7.6,
+  "depthCm": 0.017599999999999998,
+  "cm": [
+   11.4,
+   7.6,
+   0.017599999999999998
+  ],
+  "largeMm": 29.4,
+  "midMm": 3.2,
+  "fineMm": 0.123,
+  "process": "study_fungus_fleck",
+  "runs": 7,
+  "offset": 0.508,
+  "warpFraction": 0.189,
+  "ior": 1.463,
+  "settings": {
+   "subsurface": 0.04,
+   "subsurfaceMm": 0.15,
+   "anisotropy": 0.045,
+   "coat": 0.016
+  },
+  "low": 0.4,
+  "high": 0.89,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "1b1d44e6-e79b-5dbc-aaf3-d2c27f509f68",
+  "componentUuid": "05f5b7c2-ec0b-501f-b5f1-f5219c86f330",
+  "layerUuid": "ed48c0f0-c2bb-5f74-9ad2-64ade705a943",
+  "objectUuid": "e8d04ca2-414e-5337-8675-0a3e55691e26",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/textiles-costumes.html"
+  ],
+  "evidence": "Dark colonies in separated small spots. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "509f84a9-14af-5a9d-9e5e-866d5c82334f",
+   "side": 1,
+   "position": [
+    0.508,
+    0.645,
+    0.526,
+    0.271
+   ],
+   "opposite": null,
+   "phase": "dry",
+   "support": {
+    "asset": "LinenHollandBlind",
+    "uuid": "e41d92c1-908b-5cdc-9aa9-0ada33ee0b42",
+    "book": "Linen",
+    "kind": "support",
+    "digest": "28c6cbd7e3684e29f7efa87b142e28cdf0dedc6cee69e29a10434f32beb7d7ec"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 7,
+    "warp": 0.189,
+    "angle": 0,
+    "aspect": 1.82,
+    "fibre": 11.16,
+    "threshold": 0.53,
+    "fray": 0.062
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "1643f1d83a7f34d52a1e73bfc1c2c383e2f125c30d776f394f70322add78c50a",
+  "maya": {
+   "widthCm": 11.4,
+   "heightCm": 7.6,
+   "depthCm": 0.017599999999999998,
+   "specularIOR": 1.4630000591278076,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.03999999910593033,
+   "subsurfaceScale": 0.015,
+   "specularAnisotropy": 0.04500000178813934,
+   "coat": 0.01600000075995922,
+   "surface": "MaterialHollandFleck",
+   "pigment": "MaterialHollandFleckBody.outColor",
+   "parameters": "MaterialHollandFleckRead.output",
+   "coveragePlug": "MaterialHollandFleckOccupied.outColorR"
+  }
+ },
+ {
+  "key": "SackTuft",
+  "book": "Damp",
+  "name": "Hemp seam, olive tufts",
+  "composition": "Mould above the woven ridge",
+  "family": "Surface mould",
+  "structure": "Broken tufts catch high threads",
+  "placement": "Down a damp warehouse sack seam",
+  "finish": "Dust-green and olive-grey raised points",
+  "tones": [
+   "242317",
+   "544c25",
+   "716838",
+   "ac9b5d"
+  ],
+  "widthCm": 9.3,
+  "heightCm": 18.6,
+  "depthCm": 0.0857,
+  "cm": [
+   9.3,
+   18.6,
+   0.0857
+  ],
+  "largeMm": 42.2,
+  "midMm": 6.77,
+  "fineMm": 0.165,
+  "process": "study_fungus_tuft",
+  "runs": 9,
+  "offset": 0.512,
+  "warpFraction": 0.215,
+  "ior": 1.457,
+  "settings": {
+   "subsurface": 0.069,
+   "subsurfaceMm": 0.232,
+   "anisotropy": 0.061,
+   "coat": 0.002
+  },
+  "low": 0.59,
+  "high": 0.946,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "d50d9669-0bc0-5f40-8b15-aac3823e82f3",
+  "componentUuid": "ef67f4cc-4bc9-587d-9969-12450c29cae9",
+  "layerUuid": "973e410e-ffa6-504f-9247-4405ab73bad5",
+  "objectUuid": "629ccfff-7c36-5fb7-8b97-1643315ae668",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/textiles-costumes.html"
+  ],
+  "evidence": "Mottled pale raised patch with tufts following the support. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "36d18706-20a3-5323-af1f-cac97cb3b16f",
+   "side": 1,
+   "position": [
+    0.512,
+    0.479,
+    0.22,
+    0.61
+   ],
+   "opposite": null,
+   "phase": "damp",
+   "support": {
+    "asset": "HempSackcloth",
+    "uuid": "393490c2-d671-5379-ad4d-b9213c2eb3ec",
+    "book": "Linen",
+    "kind": "support",
+    "digest": "34c8b3d91daabbcf0b8645685d3a94e5324ef96e4e348ebddb1ad2fa61659251"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 9,
+    "warp": 0.215,
+    "angle": 2,
+    "aspect": 2.2,
+    "fibre": 9.41,
+    "threshold": 0.339,
+    "fray": 0.069
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "95bb82f6595bf731043f68012d44cafa2568df3f724f7fc0c2c3e51dd6173e3c",
+  "maya": {
+   "widthCm": 9.3,
+   "heightCm": 18.6,
+   "depthCm": 0.0857,
+   "specularIOR": 1.4570000171661377,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.0689999982714653,
+   "subsurfaceScale": 0.023200000000000002,
+   "specularAnisotropy": 0.061000000685453415,
+   "coat": 0.0020000000949949026,
+   "surface": "MaterialSackTuft",
+   "pigment": "MaterialSackTuftBody.outColor",
+   "parameters": "MaterialSackTuftRead.output",
+   "coveragePlug": "MaterialSackTuftOccupied.outColorR"
+  }
+ },
+ {
+  "key": "HarnessBloom",
+  "book": "Damp",
+  "name": "Powdery grey patches on belting",
+  "composition": "Pale mould islands and fine hairs",
+  "family": "Surface mould",
+  "structure": "Thin grey islands and dusty angular breaks",
+  "placement": "Toward the cut edge facing a damp brick wall",
+  "finish": "Pale bluish white on protected surfaces",
+  "tones": [
+   "3b3936",
+   "676968",
+   "919695",
+   "bec2be"
+  ],
+  "widthCm": 7.2,
+  "heightCm": 14.1,
+  "depthCm": 0.038400000000000004,
+  "cm": [
+   7.2,
+   14.1,
+   0.038400000000000004
+  ],
+  "largeMm": 22.2,
+  "midMm": 4.09,
+  "fineMm": 0.13,
+  "process": "study_fungus_powder",
+  "runs": 11,
+  "offset": 0.73,
+  "warpFraction": 0.137,
+  "ior": 1.457,
+  "settings": {
+   "subsurface": 0.069,
+   "subsurfaceMm": 0.232,
+   "anisotropy": 0.061,
+   "coat": 0.002
+  },
+  "low": 0.59,
+  "high": 0.946,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "fe8364fb-1ba0-5ff4-8a41-11d56d38c559",
+  "componentUuid": "74dbc476-18bc-5fa3-b4c2-96a5ae04eeb8",
+  "layerUuid": "0f10401e-c5fe-5323-89d9-0860c9b5d56b",
+  "objectUuid": "9b1b7f9b-7935-53ee-b2d2-e771c2219704",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-alum-vegetable-mineral-leather.html",
+   "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/removing-mould-leather.html"
+  ],
+  "evidence": "A thin or diffuse powdery surface. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "11a83fe1-d7d9-5eac-bb2c-ca135be6ee0e",
+   "side": 1,
+   "position": [
+    0.73,
+    0.51,
+    0.369,
+    0.521
+   ],
+   "opposite": null,
+   "phase": "dark shelter",
+   "support": {
+    "asset": "LeatherBelting",
+    "uuid": "b5cc471d-60de-508a-b39e-7afe2be3f30a",
+    "book": "Tannery",
+    "kind": "support",
+    "digest": "3fbbbd036583735aa6b3516d54c134ac57ad4ed1e016c5e4dfb271afc0e1bb28"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 11,
+    "warp": 0.137,
+    "angle": -7,
+    "aspect": 1.193,
+    "fibre": 3.38,
+    "threshold": 0.295,
+    "fray": 0.051
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "1c8583d606009359a5dcb30bc4f31bbd9c1569a75db08576b7887a3bc8bdd279",
+  "maya": {
+   "widthCm": 7.2,
+   "heightCm": 14.1,
+   "depthCm": 0.038400000000000004,
+   "specularIOR": 1.4570000171661377,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.0689999982714653,
+   "subsurfaceScale": 0.023200000000000002,
+   "specularAnisotropy": 0.061000000685453415,
+   "coat": 0.0020000000949949026,
+   "surface": "MaterialHarnessBloom",
+   "pigment": "MaterialHarnessBloomBody.outColor",
+   "parameters": "MaterialHarnessBloomRead.output",
+   "coveragePlug": "MaterialHarnessBloomOccupied.outColorR"
+  }
+ },
+ {
+  "key": "HarnessSpew",
+  "book": "Damp",
+  "name": "Pale fatty bloom on belting",
+  "composition": "Waxy pale surface deposit",
+  "family": "Surface bloom",
+  "structure": "Amorphous haze and minute scales",
+  "placement": "Near a return bend on dressed leather",
+  "finish": "Low waxy gloss and pale edges",
+  "tones": [
+   "554232",
+   "877360",
+   "b7aa92",
+   "ece3c9"
+  ],
+  "widthCm": 7.2,
+  "heightCm": 14.1,
+  "depthCm": 0.018099999999999998,
+  "cm": [
+   7.2,
+   14.1,
+   0.018099999999999998
+  ],
+  "largeMm": 30.7,
+  "midMm": 2.44,
+  "fineMm": 0.154,
+  "process": "study_fungus_wax",
+  "runs": 8,
+  "offset": 0.73,
+  "warpFraction": 0.137,
+  "ior": 1.421,
+  "settings": {
+   "subsurface": 0.21,
+   "subsurfaceMm": 0.241,
+   "anisotropy": 0.076,
+   "coat": 0.136
+  },
+  "low": 0.28,
+  "high": 0.65,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "6547ba1b-291c-5922-a52d-d6092713dd69",
+  "componentUuid": "fda47e20-5293-5c0f-a843-772f53c0168b",
+  "layerUuid": "cf532b5a-71b1-5d4c-b597-f60790e62a66",
+  "objectUuid": "ffd4f508-e5d2-598f-b6c1-99d3bd5a4bfa",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/removing-mould-leather.html",
+   "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-alum-vegetable-mineral-leather.html"
+  ],
+  "evidence": "White surface deposits can also be fatty bloom. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "0e2f3d32-e397-51c8-b2c3-67b0da4fdf78",
+   "side": 1,
+   "position": [
+    0.73,
+    0.51,
+    0.369,
+    0.521
+   ],
+   "opposite": null,
+   "phase": "bloom",
+   "support": {
+    "asset": "LeatherBelting",
+    "uuid": "b5cc471d-60de-508a-b39e-7afe2be3f30a",
+    "book": "Tannery",
+    "kind": "support",
+    "digest": "3fbbbd036583735aa6b3516d54c134ac57ad4ed1e016c5e4dfb271afc0e1bb28"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 8,
+    "warp": 0.137,
+    "angle": -7,
+    "aspect": 1.476,
+    "fibre": 4.11,
+    "threshold": 0.31,
+    "fray": 0.094
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "46b80ac98c8c8e4adcdcbf94eacdc47b2c142da041264c38dac2168c142c3503",
+  "maya": {
+   "widthCm": 7.2,
+   "heightCm": 14.1,
+   "depthCm": 0.018099999999999998,
+   "specularIOR": 1.4210000038146973,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.20999999344348907,
+   "subsurfaceScale": 0.0241,
+   "specularAnisotropy": 0.07599999755620956,
+   "coat": 0.13600000739097595,
+   "surface": "MaterialHarnessSpew",
+   "pigment": "MaterialHarnessSpewBody.outColor",
+   "parameters": "MaterialHarnessSpewRead.output",
+   "coveragePlug": "MaterialHarnessSpewOccupied.outColorR"
+  }
+ },
+ {
+  "key": "BuffDots",
+  "book": "Damp",
+  "name": "Black dots on light calf",
+  "composition": "Spot colonies above pale dressed leather",
+  "family": "Surface mould",
+  "structure": "Scattered dots with a shallow irregular surround",
+  "placement": "Small separated patches in a protected flap",
+  "finish": "Black and warm brown over the pale hide",
+  "tones": [
+   "0e0b0a",
+   "1f1815",
+   "342a1f",
+   "5e503f"
+  ],
+  "widthCm": 10.1,
+  "heightCm": 9.1,
+  "depthCm": 0.0221,
+  "cm": [
+   10.1,
+   9.1,
+   0.0221
+  ],
+  "largeMm": 21.33,
+  "midMm": 3.23,
+  "fineMm": 0.119,
+  "process": "study_fungus_fleck",
+  "runs": 6,
+  "offset": 0.482,
+  "warpFraction": 0.21,
+  "ior": 1.463,
+  "settings": {
+   "subsurface": 0.04,
+   "subsurfaceMm": 0.15,
+   "anisotropy": 0.045,
+   "coat": 0.016
+  },
+  "low": 0.4,
+  "high": 0.89,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "2d1b49d4-dd1a-51fc-b65f-93c29f52158d",
+  "componentUuid": "8c71970f-eb19-552a-8fb1-7787f119b3b7",
+  "layerUuid": "40cfe8fb-093c-5260-a810-3460bc0d380b",
+  "objectUuid": "6275d38a-159a-5f8d-9f66-55efe8948718",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-alum-vegetable-mineral-leather.html",
+   "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/removing-mould-leather.html"
+  ],
+  "evidence": "Dark colonies in separated small spots. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "e5b29a6f-bca5-5481-8a37-05c6c93455a0",
+   "side": 1,
+   "position": [
+    0.482,
+    0.583,
+    0.469,
+    0.376
+   ],
+   "opposite": null,
+   "phase": "settled",
+   "support": {
+    "asset": "Calfskin",
+    "uuid": "8439034b-2757-509f-8db9-ce91e110e37f",
+    "book": "Tannery",
+    "kind": "support",
+    "digest": "a8cd5532eb9230d848ae358823744ebbc7a742876f1afb80233a13d071b7e700"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 6,
+    "warp": 0.21,
+    "angle": -14,
+    "aspect": 1.25,
+    "fibre": 2.6,
+    "threshold": 0.481,
+    "fray": 0.062
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "79b3e7b512579b39f9715a0953a80d12784a5eb56386b9570ee49a06402c79f5",
+  "maya": {
+   "widthCm": 10.1,
+   "heightCm": 9.1,
+   "depthCm": 0.0221,
+   "specularIOR": 1.4630000591278076,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.03999999910593033,
+   "subsurfaceScale": 0.015,
+   "specularAnisotropy": 0.04500000178813934,
+   "coat": 0.01600000075995922,
+   "surface": "MaterialBuffDots",
+   "pigment": "MaterialBuffDotsBody.outColor",
+   "parameters": "MaterialBuffDotsRead.output",
+   "coveragePlug": "MaterialBuffDotsOccupied.outColorR"
+  }
+ },
+ {
+  "key": "EndpaperStain",
+  "book": "Damp",
+  "name": "Rag paper, foxed corners",
+  "composition": "Ochre-brown staining within sizing",
+  "family": "Unattributed spotting",
+  "structure": "Broken dotted stain, visible paper grain",
+  "placement": "At the lower outside corner of an endpaper",
+  "finish": "Soft reddish brown deeply inked cores",
+  "tones": [
+   "451c0b",
+   "733616",
+   "a7662c",
+   "c59153"
+  ],
+  "widthCm": 11.0,
+  "heightCm": 8.8,
+  "depthCm": 0.0039,
+  "cm": [
+   11.0,
+   8.8,
+   0.0039
+  ],
+  "largeMm": 29,
+  "midMm": 4.7,
+  "fineMm": 0.087,
+  "process": "study_fungus_fox",
+  "runs": 5,
+  "offset": 0.19,
+  "warpFraction": 0.175,
+  "ior": 1.463,
+  "settings": {
+   "subsurface": 0.04,
+   "subsurfaceMm": 0.15,
+   "anisotropy": 0.045,
+   "coat": 0.016
+  },
+  "low": 0.4,
+  "high": 0.89,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "272ea6c1-9c82-5239-8c88-80e1afd821f1",
+  "componentUuid": "1195b236-d15d-5d0a-9368-e05f7bfc4b26",
+  "layerUuid": "b904a1e8-f80f-54ac-8af6-b213b314f21b",
+  "objectUuid": "46f34894-b7b3-5cd1-b9ed-d5cda7aa0e10",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.moma.org/research/conservation/conservation-faq"
+  ],
+  "evidence": "Brown speckles have more than one possible origin. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "bec472c6-bd2e-5b2e-b3b8-1af222e52d70",
+   "side": 1,
+   "position": [
+    0.19,
+    0.56,
+    0.279,
+    0.55
+   ],
+   "opposite": null,
+   "phase": "unknown cause",
+   "support": {
+    "asset": "LaidRagPaper",
+    "uuid": "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+    "book": "Bindery",
+    "kind": "support",
+    "digest": "851e281038a5573d1ff09860847328c9a86e69dbefa5bf0fbf216ca50dae65a0"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 5,
+    "warp": 0.175,
+    "angle": 0,
+    "aspect": 1.18,
+    "fibre": 4.21,
+    "threshold": 0.271,
+    "fray": 0.096
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "a7cc08f739a034f1e249278f84462ae7adcd1fec272439e53dc2942f0d857d0f",
+  "maya": {
+   "widthCm": 11.0,
+   "heightCm": 8.8,
+   "depthCm": 0.0039,
+   "specularIOR": 1.4630000591278076,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.03999999910593033,
+   "subsurfaceScale": 0.015,
+   "specularAnisotropy": 0.04500000178813934,
+   "coat": 0.01600000075995922,
+   "surface": "MaterialEndpaperStain",
+   "pigment": "MaterialEndpaperStainBody.outColor",
+   "parameters": "MaterialEndpaperStainRead.output",
+   "coveragePlug": "MaterialEndpaperStainOccupied.outColorR"
+  }
+ },
+ {
+  "key": "ScripFleck",
+  "book": "Damp",
+  "name": "Letter paper, rust spots",
+  "composition": "Sparse red-brown spots",
+  "family": "Unattributed spotting",
+  "structure": "Sparse discrete halos follow the fold",
+  "placement": "An enclosed fold near a previously damp edge",
+  "finish": "Stained fibre beneath the sheen of sizing",
+  "tones": [
+   "5f230e",
+   "934024",
+   "b66c33",
+   "d5a469"
+  ],
+  "widthCm": 9.4,
+  "heightCm": 14.7,
+  "depthCm": 0.0024000000000000002,
+  "cm": [
+   9.4,
+   14.7,
+   0.0024000000000000002
+  ],
+  "largeMm": 32,
+  "midMm": 3.21,
+  "fineMm": 0.11,
+  "process": "study_fungus_fox",
+  "runs": 5,
+  "offset": 0.482,
+  "warpFraction": 0.113,
+  "ior": 1.463,
+  "settings": {
+   "subsurface": 0.04,
+   "subsurfaceMm": 0.15,
+   "anisotropy": 0.045,
+   "coat": 0.016
+  },
+  "low": 0.4,
+  "high": 0.89,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "06f109c7-e99c-51be-850b-2d670c5e6118",
+  "componentUuid": "1d19a91d-9e7f-5a3e-abf5-76323efbdd80",
+  "layerUuid": "f1702d5a-eee3-5b79-9e70-ce06750ddd35",
+  "objectUuid": "e4b82470-8149-5491-a83f-82e28c914f2f",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.moma.org/research/conservation/conservation-faq"
+  ],
+  "evidence": "Brown speckles have more than one possible origin. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "62ffc708-0424-5df0-8141-40cbbd8baeb6",
+   "side": 1,
+   "position": [
+    0.482,
+    0.583,
+    0.469,
+    0.376
+   ],
+   "opposite": null,
+   "phase": "unknown cause",
+   "support": {
+    "asset": "SizedWritingPaper",
+    "uuid": "96707d03-0bfc-5a38-8199-18eed59092b3",
+    "book": "Bindery",
+    "kind": "support",
+    "digest": "d287f493a37fbb75f05ae3d2326b459211aa6c5400bfcce7a6a3dc7b00b5d248"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 5,
+    "warp": 0.113,
+    "angle": 2,
+    "aspect": 1.09,
+    "fibre": 3.15,
+    "threshold": 0.389,
+    "fray": 0.118
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "04e650ac4541da40dea5af954e970092ea14e2cad6b6dca32f9311fee2669141",
+  "maya": {
+   "widthCm": 9.4,
+   "heightCm": 14.7,
+   "depthCm": 0.0024000000000000002,
+   "specularIOR": 1.4630000591278076,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.03999999910593033,
+   "subsurfaceScale": 0.015,
+   "specularAnisotropy": 0.04500000178813934,
+   "coat": 0.01600000075995922,
+   "surface": "MaterialScripFleck",
+   "pigment": "MaterialScripFleckBody.outColor",
+   "parameters": "MaterialScripFleckRead.output",
+   "coveragePlug": "MaterialScripFleckOccupied.outColorR"
+  }
+ },
+ {
+  "key": "FlockPatch",
+  "book": "Damp",
+  "name": "Wallpaper, patchy dark surface",
+  "composition": "Spotty mould in a flocked paper nap",
+  "family": "Surface mould",
+  "structure": "Soft clusters above cut velvet flock",
+  "placement": "Damp seam under a protruding window ledge",
+  "finish": "Olive-black in hollow areas, dull ochre tips",
+  "tones": [
+   "1e1e18",
+   "393624",
+   "635a32",
+   "8b7751"
+  ],
+  "widthCm": 16.4,
+  "heightCm": 20.2,
+  "depthCm": 0.186,
+  "cm": [
+   16.4,
+   20.2,
+   0.186
+  ],
+  "largeMm": 53.6,
+  "midMm": 9.43,
+  "fineMm": 0.29,
+  "process": "study_fungus_tuft",
+  "runs": 9,
+  "offset": 0.19,
+  "warpFraction": 0.136,
+  "ior": 1.438,
+  "settings": {
+   "subsurface": 0.126,
+   "subsurfaceMm": 0.316,
+   "anisotropy": 0.273,
+   "coat": 0.011
+  },
+  "low": 0.55,
+  "high": 0.949,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "0c0eafc8-bcaf-53d2-bf7c-4c3e2d05bfdc",
+  "componentUuid": "92bde92b-6163-5538-837f-b01987a50e0c",
+  "layerUuid": "4cf9d4a0-7e50-58b0-a937-cb21abfd8f79",
+  "objectUuid": "8972aa70-d6a7-59de-94b3-e5b60c7342eb",
+  "orientation": "+U across the support. +V follows the material length.",
+  "sources": [
+   "https://www.archives.gov/preservation/conservation/mold-prevention.html",
+   "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/textiles-costumes.html"
+  ],
+  "evidence": "Mottled pale raised patch with tufts following the support. Observed kinds of mark, in local coordinates. Host and mark stay separate. Palette, optical ranges, outline and relief are authored. No diagnosis from appearance alone. No spreading, drying or environmental budget is inferred.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "ca229e49-f045-51d3-8531-f0d6d6053c39",
+   "side": 1,
+   "position": [
+    0.19,
+    0.56,
+    0.279,
+    0.55
+   ],
+   "opposite": null,
+   "phase": "damp",
+   "support": {
+    "asset": "FlockWallpaper",
+    "uuid": "7adc3f01-1058-5753-8dbd-e09d8bd2582a",
+    "book": "Haberdashery",
+    "kind": "support",
+    "digest": "15eba2127e6cd31403a6f8b0ed68f1ebb7fe535cda54d5c5e101681b11206e34"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 9,
+    "warp": 0.136,
+    "angle": 2,
+    "aspect": 1.32,
+    "fibre": 3.87,
+    "threshold": 0.369,
+    "fray": 0.089
+   }
+  },
+  "coverageMode": "cutout",
+  "digest": "8469fae75564100402ffd0af8f987ee01bf2b3ce126af8556560327bd488bb65",
+  "maya": {
+   "widthCm": 16.4,
+   "heightCm": 20.2,
+   "depthCm": 0.186,
+   "specularIOR": 1.437999963760376,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.12600000202655792,
+   "subsurfaceScale": 0.0316,
+   "specularAnisotropy": 0.27300000190734863,
+   "coat": 0.010999999940395355,
+   "surface": "MaterialFlockPatch",
+   "pigment": "MaterialFlockPatchBody.outColor",
+   "parameters": "MaterialFlockPatchRead.output",
+   "coveragePlug": "MaterialFlockPatchOccupied.outColorR"
+  }
+ }
+]

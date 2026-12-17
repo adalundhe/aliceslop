@@ -1,0 +1,651 @@
+[
+ {
+  "id": "SillCubes",
+  "item": "Crumbled deal sill",
+  "family": "Brown timber loss",
+  "anatomy": "Deal, crumbs and raised grain",
+  "basis": "Friable brown heart and angular breaks at the damp joint",
+  "mark": "Low soft pits between brittle cubes",
+  "feature": "Two intersecting sets of intermittent breaks",
+  "usage": "Long neglected masonry pocket behind the sill",
+  "heading": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "uvMm": [
+   167,
+   198,
+   6.8
+  ],
+  "scaleMm": [
+   45,
+   6.5,
+   0.22
+  ],
+  "position": [
+   0.076,
+   0.473,
+   0.746,
+   0.693
+  ],
+  "rough": [
+   0.55,
+   0.928
+  ],
+  "colour": [
+   "150e09",
+   "382011",
+   "6e442b",
+   "bb8a54"
+  ],
+  "optics": [
+   1.468,
+   0.05,
+   0.226,
+   0.18,
+   0.009
+  ],
+  "program": "fungus_checks",
+  "profile": {
+   "count": 8,
+   "warp": 0.084,
+   "cut": 0.128,
+   "ends": 11,
+   "angle": 2
+  },
+  "support": {
+   "asset": "DealBoards",
+   "uuid": "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+   "book": "Joiner",
+   "kind": "support",
+   "digest": "94c4af050a9a604879ccdb3609378eb32a7ff7f4d5fb8e0982f9e49b931de3fd"
+  },
+  "componentId": "1b6736db-2ddc-51de-b9eb-b28487244298",
+  "frame": "1ced6131-2122-598a-8b43-6c558cb1892f",
+  "layerId": "0e54a163-3cc5-50c5-81b8-e9085304f957",
+  "seat": "4a817c93-0b21-5b58-8ae0-3a07757199b8",
+  "side": 1,
+  "viewId": "b307dc3a-bf4f-5c2d-9f30-41e3386bc1ea",
+  "opposite": null,
+  "sources": [
+   "strands",
+   "rot",
+   "paint"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "now dry"
+ },
+ {
+  "id": "LedgerFault",
+  "item": "Joist end, dry broken grain",
+  "family": "Brown timber loss",
+  "anatomy": "Conifer growth bands and exposed broken fibres",
+  "basis": "Crumbs held between the remaining fibres of a beam",
+  "mark": "Loose cinnamon grain between hard ribs",
+  "feature": "Deep short cross cracks at the embedded end",
+  "usage": "In the joist end at wet stone courses, under the floor",
+  "heading": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "uvMm": [
+   118,
+   232,
+   5.18
+  ],
+  "scaleMm": [
+   64.2,
+   4.01,
+   0.16
+  ],
+  "position": [
+   0.533,
+   0.042,
+   0.669,
+   0.478
+  ],
+  "rough": [
+   0.55,
+   0.928
+  ],
+  "colour": [
+   "160e0b",
+   "2e1a12",
+   "754629",
+   "c48f58"
+  ],
+  "optics": [
+   1.468,
+   0.05,
+   0.226,
+   0.18,
+   0.009
+  ],
+  "program": "fungus_checks",
+  "profile": {
+   "count": 9,
+   "warp": 0.047,
+   "cut": 0.12,
+   "ends": 13,
+   "angle": -1
+  },
+  "support": {
+   "asset": "PitchPine",
+   "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0",
+   "book": "Courses",
+   "kind": "support",
+   "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+  },
+  "componentId": "f1dd0e7a-b0a2-50c9-bef5-8e2754de0b91",
+  "frame": "8837ea2e-78a9-5dc2-9736-ab18519c8932",
+  "layerId": "722761af-10d9-5f5a-aa9d-86f483422541",
+  "seat": "5aae7eea-3965-56ae-833c-baddc41092c6",
+  "side": 1,
+  "viewId": "149feadb-5f3a-5e80-9138-49f3a0f558b4",
+  "opposite": null,
+  "sources": [
+   "strands",
+   "rot"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "sheltered"
+ },
+ {
+  "id": "CellarRiser",
+  "item": "Cellar stair, darkened foot",
+  "family": "Dark wet decay",
+  "anatomy": "Oak with damaged earlywood",
+  "basis": "A local wet area remains dark beside the intact board",
+  "mark": "Dark damp centre with narrow semi-gloss ridges",
+  "feature": "Long scoring and short lateral divisions",
+  "usage": "Enclosed end of an oak stair below grade",
+  "heading": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "uvMm": [
+   91,
+   178,
+   2.72
+  ],
+  "scaleMm": [
+   57.4,
+   2.37,
+   0.184
+  ],
+  "position": [
+   0.62,
+   0.169,
+   0.487,
+   0.791
+  ],
+  "rough": [
+   0.315,
+   0.74
+  ],
+  "colour": [
+   "100c08",
+   "21120d",
+   "4a2d1f",
+   "926347"
+  ],
+  "optics": [
+   1.45,
+   0.06,
+   0.4,
+   0.29,
+   0.076
+  ],
+  "program": "fungus_split",
+  "profile": {
+   "count": 11,
+   "warp": 0.109,
+   "cut": 0.11,
+   "ends": 6,
+   "angle": 4
+  },
+  "support": {
+   "asset": "Oak",
+   "uuid": "0d09f121-0ee2-5aca-ae5f-6c734f8787ea",
+   "book": "Courses",
+   "kind": "support",
+   "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+  },
+  "componentId": "8ebf6979-ccdb-50cd-90c2-f10674c0ef52",
+  "frame": "4e3b5315-b73d-5453-837d-dd0372c6cf09",
+  "layerId": "668dc30a-6095-512d-ac64-96c7abdae19b",
+  "seat": "852a0393-46c3-527b-afcf-bfa76e5ea6e9",
+  "side": 1,
+  "viewId": "16223201-fbbf-57a1-b470-b9530a0a3d9d",
+  "opposite": null,
+  "sources": [
+   "rot",
+   "paint"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "formerly wet"
+ },
+ {
+  "id": "CaskFoot",
+  "item": "Cask stave, spent outer foot",
+  "family": "Dark wet decay",
+  "anatomy": "Water-darkened elm and exposed fibre",
+  "basis": "Persistent damp at the bottom of a stave",
+  "mark": "Pressed damp splinters and dark checks",
+  "feature": "Breaks follow the grain from a split heel",
+  "usage": "Bottom outside of a discarded open stave on wet soil",
+  "heading": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "uvMm": [
+   101,
+   139,
+   3.83
+  ],
+  "scaleMm": [
+   33.8,
+   3.7,
+   0.131
+  ],
+  "position": [
+   0.533,
+   0.042,
+   0.669,
+   0.478
+  ],
+  "rough": [
+   0.315,
+   0.74
+  ],
+  "colour": [
+   "110d0b",
+   "281f19",
+   "594634",
+   "978265"
+  ],
+  "optics": [
+   1.45,
+   0.06,
+   0.4,
+   0.29,
+   0.076
+  ],
+  "program": "fungus_split",
+  "profile": {
+   "count": 7,
+   "warp": 0.127,
+   "cut": 0.167,
+   "ends": 8,
+   "angle": -5
+  },
+  "support": {
+   "asset": "SoddenElm",
+   "uuid": "deb5edea-abf0-56cb-9e63-f7a2c04d499b",
+   "book": "Greens",
+   "kind": "support",
+   "digest": "638e3643c8b792739bb2049f1f1bb53831b3e599de5272ec3c82a45d0cd11bda"
+  },
+  "componentId": "000b22e1-51c6-5d88-bd41-403b93ae0c44",
+  "frame": "34570cca-6128-57bd-bb77-70d77ed08a8d",
+  "layerId": "59f445dd-f5a1-5207-a3e5-1c04a4eeea0c",
+  "seat": "387b8bc3-b4c9-5e5d-8f5c-5aa2f7e7ee11",
+  "side": 1,
+  "viewId": "13b2d7ea-eac8-5b03-beca-390ad521c4f3",
+  "opposite": null,
+  "sources": [
+   "rot",
+   "paint"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "soft"
+ },
+ {
+  "id": "BleachedJoist",
+  "item": "Bleached hardwood, split joist edge",
+  "family": "White timber loss",
+  "anatomy": "Elm bundles with a pale, ragged worn face",
+  "basis": "Loss of darker material leaves pale fibres",
+  "mark": "Soft cream filaments with darker remaining grain",
+  "feature": "Uneven longitudinal separation",
+  "usage": "Return edge of a broken floor above a damp vault",
+  "heading": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "uvMm": [
+   104,
+   166,
+   3.95
+  ],
+  "scaleMm": [
+   29.9,
+   3.1,
+   0.148
+  ],
+  "position": [
+   0.846,
+   0.752,
+   0.48,
+   0.664
+  ],
+  "rough": [
+   0.5,
+   0.89
+  ],
+  "colour": [
+   "36251c",
+   "846948",
+   "c4ac7f",
+   "e4d5b0"
+  ],
+  "optics": [
+   1.478,
+   0.19,
+   0.74,
+   0.318,
+   0.01
+  ],
+  "program": "fungus_strands",
+  "profile": {
+   "count": 14,
+   "warp": 0.119,
+   "angle": 3
+  },
+  "support": {
+   "asset": "ElmPlanks",
+   "uuid": "02c4e037-e248-5515-aa85-6e89674bc145",
+   "book": "Joiner",
+   "kind": "support",
+   "digest": "daaee53461f65bc20b235b21f53ebcffa38f0ac9cc74ed764693eeddc79967e4"
+  },
+  "componentId": "460ef565-adb6-560a-8d7c-82773f039c04",
+  "frame": "b5246663-48be-5339-bbe7-0d88d80e9507",
+  "layerId": "e4b2a5fd-20a1-51bb-bc87-e367b32fd834",
+  "seat": "e8219163-6153-5778-9519-7f55fb3f59ac",
+  "side": 1,
+  "viewId": "f168f6cf-ff9b-5820-8a04-cfac6ca6d5fe",
+  "opposite": null,
+  "sources": [
+   "rot",
+   "paint"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "fibrous"
+ },
+ {
+  "id": "PaleBeech",
+  "item": "Beech stump, lifted pale fibres",
+  "family": "White timber loss",
+  "anatomy": "Bleached beech and displaced splinters",
+  "basis": "Exposed pale fibres cross a rent in reddish wood",
+  "mark": "Matte cream at the split over pale blush grain",
+  "feature": "Coarse bundles on a broken face",
+  "usage": "Beneath a fallen trunk at the shaded edge of a bank",
+  "heading": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "uvMm": [
+   147,
+   218,
+   8.54
+  ],
+  "scaleMm": [
+   42,
+   7.03,
+   0.208
+  ],
+  "position": [
+   0.076,
+   0.473,
+   0.746,
+   0.693
+  ],
+  "rough": [
+   0.5,
+   0.89
+  ],
+  "colour": [
+   "43251e",
+   "805441",
+   "b78e6d",
+   "e5d4b1"
+  ],
+  "optics": [
+   1.478,
+   0.19,
+   0.74,
+   0.318,
+   0.01
+  ],
+  "program": "fungus_strands",
+  "profile": {
+   "count": 9,
+   "warp": 0.072,
+   "angle": -8
+  },
+  "support": {
+   "asset": "Beech",
+   "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13",
+   "book": "Joiner",
+   "kind": "support",
+   "digest": "bfb6976066f7086e3be39b078af2fb40d11b85da759cfc00aeae9eb538de9687"
+  },
+  "componentId": "25e32bb8-b9bc-5da6-8195-c2fece034892",
+  "frame": "3d82d36f-7a79-5557-af06-af4364b54a49",
+  "layerId": "7162d643-c01c-591b-9388-a4690331308f",
+  "seat": "3cb5e871-f4a2-53a7-8793-ccf40067c40d",
+  "side": 1,
+  "viewId": "c779bfee-3dc6-5a92-9208-5cb504ee3f9d",
+  "opposite": null,
+  "sources": [
+   "rot",
+   "paint"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "split"
+ },
+ {
+  "id": "BastRag",
+  "item": "Willow, flaked fibre strips",
+  "family": "White timber loss",
+  "anatomy": "Willow slivers and pale inner surface",
+  "basis": "Pale curling strips on exposed hardwood",
+  "mark": "Flaking longitudinal fibres",
+  "feature": "Narrow uninterrupted whiskers and staggered splits",
+  "usage": "Wet heel of an abandoned basket as it dries",
+  "heading": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "uvMm": [
+   35,
+   114,
+   2.11
+  ],
+  "scaleMm": [
+   17.4,
+   1.83,
+   0.143
+  ],
+  "position": [
+   0.5,
+   0.859,
+   0.554,
+   0.765
+  ],
+  "rough": [
+   0.5,
+   0.89
+  ],
+  "colour": [
+   "382112",
+   "72512d",
+   "b28f5a",
+   "ded1af"
+  ],
+  "optics": [
+   1.478,
+   0.19,
+   0.74,
+   0.318,
+   0.01
+  ],
+  "program": "fungus_strands",
+  "profile": {
+   "count": 12,
+   "warp": 0.148,
+   "angle": 7
+  },
+  "support": {
+   "asset": "SplitWillow",
+   "uuid": "7f2503c5-29b6-5652-89da-c3dae4e1b864",
+   "book": "Joiner",
+   "kind": "support",
+   "digest": "0b43732dfd04e0921213971053482ffd30950165a64f45fc51c1847b9f64ec91"
+  },
+  "componentId": "abf4c050-1cb5-5146-b862-3221f59ea689",
+  "frame": "6a457fe8-f828-5620-a30a-26cee1d6b788",
+  "layerId": "732c0c08-ff61-5e11-98c4-bed9d99ade54",
+  "seat": "54c81277-3fc3-529f-8c11-621b0cae937b",
+  "side": 1,
+  "viewId": "15119adc-a545-5a32-92ab-5c2ad4155e30",
+  "opposite": null,
+  "sources": [
+   "rot",
+   "paint"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "flaking"
+ },
+ {
+  "id": "MapleLine",
+  "item": "Black-line maple, cut panel",
+  "family": "Spalting",
+  "anatomy": "Natural maple with dark mineral-like zone lines",
+  "basis": "Black discontinuous lines between areas of pale and darker wood",
+  "mark": "Fine dull polish preserving the colour changes",
+  "feature": "Curled islands and dark angular fronts",
+  "usage": "Finely dressed broad face of an inlaid cabinet panel",
+  "heading": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "uvMm": [
+   164,
+   222,
+   0.29
+  ],
+  "scaleMm": [
+   76,
+   6.42,
+   0.151
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.75,
+   0.87
+  ],
+  "rough": [
+   0.27,
+   0.645
+  ],
+  "colour": [
+   "241910",
+   "967655",
+   "c7b08b",
+   "f1dfbc"
+  ],
+  "optics": [
+   1.49,
+   0.134,
+   0.46,
+   0.237,
+   0.095
+  ],
+  "program": "fungus_zone",
+  "profile": {
+   "count": 17,
+   "warp": 0.126,
+   "angle": 1,
+   "cut": 0.021
+  },
+  "support": {
+   "asset": "Maple",
+   "uuid": "550efc7e-eb64-5c3e-81c6-f049af508010",
+   "book": "Joiner",
+   "kind": "support",
+   "digest": "740f295266e6d121e7b2f190c0b120dc6169fdbb09955eb8621c5f229e237c4b"
+  },
+  "componentId": "60244fc9-af4a-54f1-941b-468e8dd14d8c",
+  "frame": "a7bdbcf7-502a-526c-84ee-40b165df08d0",
+  "layerId": "a62d7e40-aa5a-5454-940b-28a1ef42a9a5",
+  "seat": "76960832-b354-5050-87d2-a129148e8d7a",
+  "side": 1,
+  "viewId": "d10fa74c-391c-5586-b6d6-d64213314bbf",
+  "opposite": null,
+  "sources": [
+   "spalt"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "dressed"
+ },
+ {
+  "id": "SycamoreVeil",
+  "item": "Sycamore billet, dark lines",
+  "family": "Spalting",
+  "anatomy": "Maple-family hardwood with fungal discolouration",
+  "basis": "Pale and buff areas interrupted by narrow broken lines",
+  "mark": "Softened by rough parallel tool strokes",
+  "feature": "Spreading fine contour and isolated stain",
+  "usage": "Outer end of an unworked billet in a joiner’s rack",
+  "heading": "+V along the fibres. +U across the growth. +N out of the original face.",
+  "uvMm": [
+   98,
+   155,
+   0.42
+  ],
+  "scaleMm": [
+   47.8,
+   3.42,
+   0.198
+  ],
+  "position": [
+   0.5,
+   0.859,
+   0.554,
+   0.765
+  ],
+  "rough": [
+   0.5,
+   0.89
+  ],
+  "colour": [
+   "231c14",
+   "865e37",
+   "b7986c",
+   "d9cb9b"
+  ],
+  "optics": [
+   1.478,
+   0.19,
+   0.74,
+   0.318,
+   0.01
+  ],
+  "program": "fungus_zone",
+  "profile": {
+   "count": 12,
+   "warp": 0.159,
+   "angle": -5,
+   "cut": 0.027
+  },
+  "support": {
+   "asset": "Sycamore",
+   "uuid": "f360ecf5-e4ba-5331-b5d0-c8734930ace7",
+   "book": "Joiner",
+   "kind": "support",
+   "digest": "55433ff6b31d6791d239470c6a65f6e1ccb0f50a609dfe5785ec5d53bd6e58dd"
+  },
+  "componentId": "2957cb6c-47fc-56c5-8b34-1fdc421e9e8d",
+  "frame": "571c191c-17c2-5c81-99c4-ef9505f9cba1",
+  "layerId": "fe826ef3-5aba-58ae-b088-742b071778f7",
+  "seat": "6ea85f05-be43-576e-80a1-41523741c2ea",
+  "side": 1,
+  "viewId": "9ab4cb99-2dbd-599a-b5d9-10c190faf2bf",
+  "opposite": null,
+  "sources": [
+   "spalt",
+   "rot"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "stored"
+ }
+]

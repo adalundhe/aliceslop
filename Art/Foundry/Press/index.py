@@ -22,7 +22,7 @@ BOOKS = {
     'Mercery': 'Bindery Haberdashery Market Workshop Tannery',
     'Trades': 'Foundry Glass Painter Compounds Jeweller',
     'Condensates': 'Liquors Accretion Residues',
-    'Provisions': 'Greens Orchard Strand Shoal Dairy Pinion',
+    'Provisions': 'Greens Orchard Strand Shoal Dairy Pinion Fruiting Damp TimberLoss Integument NailUnit Lumina Serosa Margin',
     'Liquids': 'Cellar MillVat SlipHouse',
 }
 # Explicit standardSurface controls. A missing scalar stays absent.
@@ -130,7 +130,70 @@ def expected_checks(rows):
     require(rows,'Missing book')
     base=5 if coverage_mode(rows[0])=='cutout' else 3
     require(all(coverage_mode(r)==coverage_mode(rows[0]) for r in rows),'Mixed test coverage')
-    return base+sum(1 for r in rows if (r.get('placementRules') or {}).get('film'))
+    return base+sum(1 for r in rows if (r.get('placementRules') or {}).get('film'))+sum(
+        1 for r in rows if solid_interval(r) is not None)
+
+
+def solid_interval(row):
+    profile=(row.get('placementRules') or {}).get('profile') or {}
+    return profile.get('solidTransmission') if isinstance(profile,dict) else None
+
+
+def solid_path(row,n,signal,args,plugs):
+    part=solid_interval(row)
+    if part is None:
+        return
+    require(row['domain']=='surfaceHeight' and not row['liquid'] and
+            set(part)=={'amount','referenceMm'} and 0<part['amount']<1 and
+            0<part['referenceMm']<=25 and plugs.get(n+'.transmission_color')==signal,
+            'Unbound solid transmission '+n)
+    for values,scale in ((args,'transmission_depth'), (row['maya'],'transmissionDepth')):
+        require(abs(values['transmission']-part['amount'])<1.e-6 and
+                abs(values[scale]*10.-part['referenceMm'])<1.e-5,'Solid depth or transmission '+n)
+
+
+def section_identity(row):
+    ids=('componentUuid','layerUuid','objectUuid')
+    if 'layerUuid' not in row:
+        return {}
+    require(row['maya']['surface']=='Material'+row['key'] and
+            row['maya']['pigment']==row['maya']['surface']+'Body.outColor' and
+            row['maya']['parameters']==row['maya']['surface']+'Read.output','Aliased section')
+    return {k:row[k] for k in ids}
+
+
+def validate_section(row, by_id):
+    # A receiving stock and a signed plan in a neighbouring assembly are
+    # different kinds of evidence. Only registered stock enters by_id.
+    info=row['placementRules']
+    host=info['support']
+    require(row['domain']=='surfaceHeight' and row['uuid']!=row['layerUuid'] and
+            info['side'] in (-1,1),'Misidentified section')
+    opposite=info['opposite']
+    if opposite is not None:
+        mate=by_id[opposite]
+        other=mate['placementRules']
+        require(mate['book']==row['book'] and other['opposite']==row['uuid'] and
+                mate['componentUuid']==row['componentUuid'] and mate['objectUuid']==row['objectUuid'] and
+                mate['layerUuid']!=row['layerUuid'] and other['side']==-info['side'] and
+                other['seat']==info['seat'] and other['support']==host,'Detached face')
+    contact=info['profile'].get('contact')
+    if host is None:
+        require(contact is None,'Detached contact')
+        return
+    if host['kind']=='support':
+        parent=by_id[host['uuid']]
+        require(contact is None and parent['domain']=='surfaceHeight' and parent['uuid']!=row['uuid'] and
+                parent['book']==host['book'] and parent['key']==host['asset'] and
+                parent['register']==host['digest'],'Wrong supporting stock '+row['key'])
+    else:
+        require(host['kind']=='contact' and contact is not None and
+                contact['uuid']==host['uuid'] and contact['key']==host['asset'] and
+                contact['frame']==host['book'] and contact['objectUuid']==row['objectUuid'] and
+                contact['layerUuid']!=row['layerUuid'] and contact['mate']=='outer' and
+                contact['normal']=='+N' and contact['seat']=='plan' and contact['nMm'][1]==0 and
+                sha(json.dumps(contact,sort_keys=True,separators=(',',':')).encode())==host['digest'],
+                'Wrong neighbouring plane '+row['key'])
 
 def placed_film(row,node,nodes,plugs,knobs):
     """Check each interface upstream of the actual shader, including the bare shaft.
@@ -202,6 +265,7 @@ def link(r, nodes, plugs):
     declared, short = PIGMENT_OUTPUTS[nodes[a][0]]
     require(b == declared, 'pigment attribute ' + n)
     pigment = a + '.' + short
+    solid_path(r,n,pigment,args,plugs)
     require(plugs.get(n+'.base_color') == pigment, 'pigment ' + n)
     require(plugs.get(n+'.specular_roughness') == plugs[root+'.i1y'], 'roughness ' + n)
     signal = plugs[root+'.i1x']
@@ -300,6 +364,12 @@ def validate_readings(path, rows, receipt, scene):
         require(len(limits)==5 and all(len(q)==3 and all(math.isfinite(v) for v in q) for q in limits) and
                 all(list(col)==sorted(col) and col[0]<col[-1] for col in zip(*limits)), 'Flat chart '+row['key'])
     unique((r['digest'],r) for r in receipt['outputs'])
+    samples={r['uuid']:r for r in receipt['outputs']}
+    for row in rows:
+        other=(row.get('placementRules') or {}).get('opposite')
+        if other and 'layerUuid' in row:
+            require(samples[other]['coverageDigest']==samples[row['uuid']]['coverageDigest'],
+                    'Crossed silhouette '+row['key'])
 
 
 
@@ -349,6 +419,7 @@ def read(root):
                     card.update({k:row[k] for k in ('opacity','roughness','name','composition',
                                  'structure','finish','warp','weft','draft','method','source') if k in row})
                 if room in ('Provisions','Liquids'):
+                    card.update(section_identity(row))
                     card.update({k:row[k] for k in ('sources','family','process','placement',
                                  'evidence','carrierComponentUuids','partNames','phase','hydraulics','calibration',
                                  'orientation','forbidden','units','placementRules','trade','transfer') if k in row})
@@ -357,7 +428,10 @@ def read(root):
     by_id = unique((row['uuid'],row) for row in stock)
     lookup = unique(((row['book'],row['key']),row['uuid']) for row in stock)
     require(len(by_id)==len(lookup),'ambiguous stock')
+    unique((r['layerUuid'],r) for r in stock if 'layerUuid' in r)
     for row in stock:
+        if 'layerUuid' in row:
+            validate_section(row,by_id)
         if 'transfer' in row:
             validate_receiver(row, by_id)
     return dict(scenes=sealed,stock=stock)

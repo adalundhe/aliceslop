@@ -1,0 +1,944 @@
+[
+ {
+  "id": "AntralGather",
+  "item": "Stomach, oblique folds",
+  "family": "Gastric lining",
+  "anatomy": "Smooth mucus over small pits between wide rugae",
+  "basis": "Distension changes the height of the folds",
+  "mark": "Muted orange between darker rose creases",
+  "feature": "Broad wavy bands interrupted by shallow returns",
+  "usage": "At the contracted pyloric antrum",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   42,
+   33,
+   1.85
+  ],
+  "scaleMm": [
+   17.14,
+   1.633,
+   0.153
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.202,
+   0.46
+  ],
+  "colour": [
+   "682125",
+   "9a3f33",
+   "ca745a",
+   "e2a381"
+  ],
+  "optics": [
+   1.385,
+   0.437,
+   0.981,
+   0.142,
+   0.121
+  ],
+  "program": "organ_crypt",
+  "profile": {
+   "count": 4,
+   "warp": 0.269,
+   "angle": 26,
+   "aspect": 1.78,
+   "ratio": 3.42,
+   "vertical": true,
+   "shoulder": 0.175,
+   "cross": 16,
+   "prominence": 0.567
+  },
+  "support": null,
+  "componentId": "4020d64b-4598-5712-b583-3601510ba01e",
+  "frame": "79747529-b8e1-5a72-af64-494c629f4ab0",
+  "layerId": "87f06d5a-1ae7-5e16-99be-9cb1d97e96a9",
+  "seat": "ba00e632-c6eb-523d-8527-bdd17db4e1f3",
+  "side": 1,
+  "viewId": "becc4145-0015-52b5-9965-90af5d6734ae",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "stomach"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "FundicPits",
+  "item": "Stomach, pit field",
+  "family": "Gastric lining",
+  "anatomy": "Mucosa opening into fine cell pits",
+  "basis": "Pits are smaller than rugae and survive when folds flatten",
+  "mark": "Warm salmon and red oxide under a smooth surface film",
+  "feature": "Brown-red points within smoother pink islands",
+  "usage": "At a flatter patch of the inner fundus",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   5.16,
+   3.81,
+   0.217
+  ],
+  "scaleMm": [
+   2.014,
+   0.34,
+   0.058
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.237,
+   0.601
+  ],
+  "colour": [
+   "742922",
+   "b85040",
+   "d27b66",
+   "f1b297"
+  ],
+  "optics": [
+   1.404,
+   0.271,
+   0.417,
+   0.12,
+   0.136
+  ],
+  "program": "organ_crypt",
+  "profile": {
+   "count": 4,
+   "warp": 0.093,
+   "angle": -11,
+   "aspect": 1.058,
+   "ratio": 3.1,
+   "vertical": true,
+   "shoulder": 0.149,
+   "cross": 7,
+   "prominence": 0.193
+  },
+  "support": null,
+  "componentId": "0642d5bd-1398-547c-a1f1-0a529bf4e87b",
+  "frame": "5e7674fc-367a-5e60-8bb0-d469db6d8df5",
+  "layerId": "571f76e6-9d71-54f0-adb5-0ae000d68035",
+  "seat": "69126fd9-bc30-50bd-a720-7766eb6cf405",
+  "side": 1,
+  "viewId": "10eb16ed-1df4-5fe8-97b4-01df79c3f55a",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "stomach"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "PyloricFold",
+  "item": "Stomach, at the outlet",
+  "family": "Gastric lining",
+  "anatomy": "Short ring folds turning into a deeper channel",
+  "basis": "The outlet differs from the more open stomach body",
+  "mark": "Warm raised edges with claret interruptions",
+  "feature": "Wide-based rolls in a nearly parallel family",
+  "usage": "Along the muscular outlet",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   17.04,
+   14.38,
+   0.87
+  ],
+  "scaleMm": [
+   9.613,
+   1.193,
+   0.117
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.181,
+   0.478
+  ],
+  "colour": [
+   "722734",
+   "a4504a",
+   "c16c62",
+   "e49881"
+  ],
+  "optics": [
+   1.396,
+   0.359,
+   0.678,
+   0.135,
+   0.159
+  ],
+  "program": "organ_crypt",
+  "profile": {
+   "count": 6,
+   "warp": 0.125,
+   "angle": 19,
+   "aspect": 1.318,
+   "ratio": 3.12,
+   "vertical": false,
+   "shoulder": 0.181,
+   "cross": 14,
+   "prominence": 0.532
+  },
+  "support": null,
+  "componentId": "40ff8357-3eed-5b46-bc92-c97df49ff5b8",
+  "frame": "38de23eb-5f30-50f8-a656-63df4b83231e",
+  "layerId": "21d83b2b-f834-5039-b799-945095fa9f3f",
+  "seat": "13f60399-8afd-5a86-8143-b6eea2150f1c",
+  "side": 1,
+  "viewId": "f6923919-a4a9-5b2e-9fb9-ee788a065a2d",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "stomach"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "JejunumPlicae",
+  "item": "Small intestine, circular folds",
+  "family": "Mucosa",
+  "anatomy": "Mucosa over a transverse ridge and a finer pile",
+  "basis": "Small intestinal folds differ in scale from local villi",
+  "mark": "Red to ivory with pale tips",
+  "feature": "Short distal sections lose height between ridges",
+  "usage": "Immediately above transverse folds",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   26,
+   18.5,
+   1.17
+  ],
+  "scaleMm": [
+   11.63,
+   1.464,
+   0.128
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.202,
+   0.46
+  ],
+  "colour": [
+   "723332",
+   "a65542",
+   "d69476",
+   "eac09b"
+  ],
+  "optics": [
+   1.385,
+   0.437,
+   0.981,
+   0.142,
+   0.121
+  ],
+  "program": "organ_villus",
+  "profile": {
+   "count": 7,
+   "warp": 0.114,
+   "angle": 56,
+   "aspect": 1.411,
+   "ratio": 3.67,
+   "vertical": false,
+   "shoulder": 0.214,
+   "cross": 15,
+   "prominence": 0.498
+  },
+  "support": null,
+  "componentId": "1211a35f-f56e-551c-9019-932911748659",
+  "frame": "348d7059-92a8-5833-9f9b-cb3a531727d7",
+  "layerId": "fed7f5f4-5889-5c95-9806-813703ca4fba",
+  "seat": "29f0f6d2-912e-5388-8566-e56c96cff90e",
+  "side": 1,
+  "viewId": "ef7f3afb-cf36-5c70-848e-ed65ffa9838c",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "bowel",
+   "intestine"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "JejunalFringe",
+  "item": "Small intestine, local pile",
+  "family": "Mucosa",
+  "anatomy": "Finger-like pile seen obliquely at the fold crest",
+  "basis": "Tiny villi sit over the larger folds",
+  "mark": "Pale varied apices against a copper ground",
+  "feature": "A mass of tapering projections with separate bases",
+  "usage": "Small patch on a fold",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   6.3,
+   4.52,
+   0.664
+  ],
+  "scaleMm": [
+   2.37,
+   0.791,
+   0.083
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.181,
+   0.478
+  ],
+  "colour": [
+   "782c25",
+   "ab5337",
+   "d28d61",
+   "edc599"
+  ],
+  "optics": [
+   1.396,
+   0.359,
+   0.678,
+   0.135,
+   0.159
+  ],
+  "program": "organ_villus",
+  "profile": {
+   "count": 4,
+   "warp": 0.172,
+   "angle": 31,
+   "aspect": 1.517,
+   "ratio": 2.916,
+   "vertical": true,
+   "shoulder": 0.157,
+   "cross": 9,
+   "prominence": 0.241
+  },
+  "support": null,
+  "componentId": "b14c2213-6cda-564a-91f0-0a7edf1dcadd",
+  "frame": "8597adfb-662f-56ef-affc-eb63254f7989",
+  "layerId": "c597fc94-247e-5637-bf6e-c5d7548615f5",
+  "seat": "38f87985-26eb-5315-9cde-00e321974716",
+  "side": 1,
+  "viewId": "48580291-8a7a-50b3-b9f3-04c00187dd1b",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "bowel",
+   "intestine"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "IlealRidge",
+  "item": "Ileum, low fold",
+  "family": "Mucosa",
+  "anatomy": "Lower broader tide of short villi and ridges",
+  "basis": "The distal surface differs from a large proximal fold",
+  "mark": "Ochre pink over subdued clay shadows",
+  "feature": "Muted rolling crests, gently tilted small fringes",
+  "usage": "Near the terminal small intestine",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   16.8,
+   13.65,
+   0.713
+  ],
+  "scaleMm": [
+   6.27,
+   0.889,
+   0.127
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.181,
+   0.478
+  ],
+  "colour": [
+   "672627",
+   "9b4638",
+   "b16d57",
+   "d5a383"
+  ],
+  "optics": [
+   1.396,
+   0.359,
+   0.678,
+   0.135,
+   0.159
+  ],
+  "program": "organ_villus",
+  "profile": {
+   "count": 5,
+   "warp": 0.167,
+   "angle": -27,
+   "aspect": 1.415,
+   "ratio": 3.04,
+   "vertical": true,
+   "shoulder": 0.134,
+   "cross": 15,
+   "prominence": 0.318
+  },
+  "support": null,
+  "componentId": "1b8b67d4-0750-540d-958a-02fec9bd9ce3",
+  "frame": "db73a8ee-c272-5eb3-8cab-c45874521748",
+  "layerId": "3fcf1547-475e-5799-aaac-2d69385d4ddd",
+  "seat": "8c43e2c7-3842-5d14-91f6-a3e2ba5581f3",
+  "side": 1,
+  "viewId": "aed00ae4-4317-5b37-9c96-ffc00b8d9303",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "bowel",
+   "intestine"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "ColonicValley",
+  "item": "Large intestine, pocket wall",
+  "family": "Mucosa",
+  "anatomy": "Inner wall punctuated by many tiny gland openings",
+  "basis": "No small intestinal villus pile at this site",
+  "mark": "Brick red and pale muted folds",
+  "feature": "Shallow bends broken by a field of small recesses",
+  "usage": "At the inside of a haustral pocket",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   21.6,
+   16.74,
+   0.397
+  ],
+  "scaleMm": [
+   8.129,
+   0.497,
+   0.077
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.237,
+   0.601
+  ],
+  "colour": [
+   "752e2e",
+   "a14a43",
+   "cc8169",
+   "e2a88b"
+  ],
+  "optics": [
+   1.404,
+   0.271,
+   0.417,
+   0.12,
+   0.136
+  ],
+  "program": "organ_crypt",
+  "profile": {
+   "count": 3,
+   "warp": 0.224,
+   "angle": 31,
+   "aspect": 1.725,
+   "ratio": 2.971,
+   "vertical": false,
+   "shoulder": 0.157,
+   "cross": 10,
+   "prominence": 0.386
+  },
+  "support": null,
+  "componentId": "26351b5a-831f-5c32-96bd-33e6b3740049",
+  "frame": "9f8f7a9f-1ffb-5b92-aec5-beb4f63ead0c",
+  "layerId": "691d153e-9d04-5855-a0f6-1fbf574b32f3",
+  "seat": "cf566d1e-d038-5542-a02b-ea3025265fb3",
+  "side": 1,
+  "viewId": "4fc69dd1-fdaa-5de6-8f17-2e65aeb432ed",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "bowel",
+   "intestine"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "BileRuga",
+  "item": "Gallbladder, empty folds",
+  "family": "Biliary lining",
+  "anatomy": "Folds and short side branches",
+  "basis": "Interior gathers when less distended",
+  "mark": "Amber brown and dull olive shadows",
+  "feature": "Fine rough reticulation extends across high crests",
+  "usage": "On the luminal side at partial contraction",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   18.11,
+   13.4,
+   0.907
+  ],
+  "scaleMm": [
+   7.16,
+   1.113,
+   0.121
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.181,
+   0.478
+  ],
+  "colour": [
+   "50351a",
+   "806333",
+   "998551",
+   "c7a877"
+  ],
+  "optics": [
+   1.396,
+   0.359,
+   0.678,
+   0.135,
+   0.159
+  ],
+  "program": "organ_ridges",
+  "profile": {
+   "count": 11,
+   "warp": 0.229,
+   "angle": -34,
+   "aspect": 1.357,
+   "ratio": 3.821,
+   "vertical": true,
+   "shoulder": 0.171,
+   "cross": 16,
+   "prominence": 0.51,
+   "sharedSpecimen": {
+    "frame": "BiliaryFundus",
+    "piece": "BiliaryLining",
+    "place": "LuminalSurface",
+    "pose": "contracted"
+   }
+  },
+  "support": null,
+  "componentId": "d1695564-76ee-5200-a944-5685568e70e3",
+  "frame": "8168b953-d308-5fd7-9db9-4f4acfb72808",
+  "layerId": "9272f41d-07ef-50bb-9ca8-c9e7b24eccc3",
+  "seat": "c4cb8c49-bf4f-53e0-aaa0-9af8d2e2ee50",
+  "side": 1,
+  "viewId": "514244da-2ec5-501d-8627-fb1a44b14421",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "gall",
+   "liver"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "contracted"
+ },
+ {
+  "id": "BileBody",
+  "item": "Gallbladder, stretched surface",
+  "family": "Biliary lining",
+  "anatomy": "Stretched lining across a flatter field",
+  "basis": "Fewer raised gathers in the filled state",
+  "mark": "Muted olive and clay yellow",
+  "feature": "Flattened oblique fields with short dark channels",
+  "usage": "On the inner wall in a fuller condition",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   23.43,
+   16.2,
+   0.223
+  ],
+  "scaleMm": [
+   10.133,
+   1.407,
+   0.158
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.181,
+   0.478
+  ],
+  "colour": [
+   "594326",
+   "7a6035",
+   "9e854d",
+   "c1a765"
+  ],
+  "optics": [
+   1.396,
+   0.359,
+   0.678,
+   0.135,
+   0.159
+  ],
+  "program": "organ_ridges",
+  "profile": {
+   "count": 7,
+   "warp": 0.107,
+   "angle": -21,
+   "aspect": 1.62,
+   "ratio": 5.92,
+   "vertical": true,
+   "shoulder": 0.12,
+   "cross": 14,
+   "prominence": 0.112,
+   "sharedSpecimen": {
+    "frame": "BiliaryFundus",
+    "piece": "BiliaryLining",
+    "place": "LuminalSurface",
+    "pose": "distended"
+   }
+  },
+  "support": null,
+  "componentId": "d1695564-76ee-5200-a944-5685568e70e3",
+  "frame": "8168b953-d308-5fd7-9db9-4f4acfb72808",
+  "layerId": "f02b95bb-0fd8-588b-9a9c-8f88fa3531a8",
+  "seat": "c4cb8c49-bf4f-53e0-aaa0-9af8d2e2ee50",
+  "side": 1,
+  "viewId": "c20f544d-3c9d-5f76-ad56-d4b65f09ff52",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "gall",
+   "liver"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "distended"
+ },
+ {
+  "id": "TrachealWall",
+  "item": "Trachea, lining over rings",
+  "family": "Airway lining",
+  "anatomy": "Shallow ring traces through smooth tissue",
+  "basis": "Cartilage bands support a separate lumen",
+  "mark": "Merlot to pearl, small pale opacities",
+  "feature": "Fat pale arcs with shallow grooves between",
+  "usage": "Across several turns of a cartilage-supported airway",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   33,
+   17.9,
+   0.641
+  ],
+  "scaleMm": [
+   11.771,
+   1.131,
+   0.145
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.181,
+   0.478
+  ],
+  "colour": [
+   "7a3e40",
+   "b16357",
+   "ce9984",
+   "e7c6aa"
+  ],
+  "optics": [
+   1.396,
+   0.359,
+   0.678,
+   0.135,
+   0.159
+  ],
+  "program": "organ_ridges",
+  "profile": {
+   "count": 6,
+   "warp": 0.034,
+   "angle": 65,
+   "aspect": 2.63,
+   "ratio": 4.82,
+   "vertical": false,
+   "shoulder": 0.201,
+   "cross": 7,
+   "prominence": 0.476
+  },
+  "support": null,
+  "componentId": "a0842e59-cbf7-504b-9051-06e70226f9e1",
+  "frame": "bba98fd3-c7e9-5cf9-992e-096f01fb68b5",
+  "layerId": "9ef735fb-4a57-5c7f-ba07-580791c0bc00",
+  "seat": "63157fed-5d08-52f1-b80e-478b749304ed",
+  "side": 1,
+  "viewId": "22f0b6f8-6b71-5714-a19b-506623af084b",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "trachea"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "BronchusFold",
+  "item": "Bronchus, inner sweep",
+  "family": "Airway lining",
+  "anatomy": "Long shallow soft folds in an airway",
+  "basis": "Cartilage and surface lining are distinct",
+  "mark": "Brick pink with faint grey channels",
+  "feature": "Longitudinal fields and cold highlights at the ridge tips",
+  "usage": "After the airway branches",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   12.8,
+   11.221,
+   0.227
+  ],
+  "scaleMm": [
+   6.436,
+   0.796,
+   0.094
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.181,
+   0.478
+  ],
+  "colour": [
+   "602732",
+   "985356",
+   "b97e76",
+   "d9a596"
+  ],
+  "optics": [
+   1.396,
+   0.359,
+   0.678,
+   0.135,
+   0.159
+  ],
+  "program": "organ_ridges",
+  "profile": {
+   "count": 9,
+   "warp": 0.071,
+   "angle": 28,
+   "aspect": 1.518,
+   "ratio": 6.831,
+   "vertical": true,
+   "shoulder": 0.137,
+   "cross": 12,
+   "prominence": 0.417
+  },
+  "support": null,
+  "componentId": "511ceb76-f8a2-5f3c-b6fe-51bc622397f0",
+  "frame": "4f64117c-cc9f-5cc9-b35c-bf3b8668acf6",
+  "layerId": "4d72ca55-35d1-5e4b-842e-b28e46b1d22b",
+  "seat": "5cc32363-2b3f-5173-a396-a61ad26d93ee",
+  "side": 1,
+  "viewId": "20d14840-29e4-5a71-8a7e-55d431b104ed",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "trachea",
+   "pleura"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "EndocardialReturn",
+  "item": "Inner ventricular surface",
+  "family": "Endocardium",
+  "anatomy": "Wet thin lining over irregular muscular bands",
+  "basis": "The chamber wall carries raised trabeculae",
+  "mark": "Soft light over warm red brown folds",
+  "feature": "Thick folded ribs with smaller secondary ridges",
+  "usage": "Between muscular bundles in the ventricle",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   24.1,
+   17.8,
+   1.647
+  ],
+  "scaleMm": [
+   9.911,
+   1.862,
+   0.152
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.202,
+   0.46
+  ],
+  "colour": [
+   "5d2024",
+   "842c32",
+   "ba5e55",
+   "d99a83"
+  ],
+  "optics": [
+   1.385,
+   0.437,
+   0.981,
+   0.142,
+   0.121
+  ],
+  "program": "organ_ridges",
+  "profile": {
+   "count": 4,
+   "warp": 0.224,
+   "angle": 11,
+   "aspect": 2.113,
+   "ratio": 6.98,
+   "vertical": true,
+   "shoulder": 0.192,
+   "cross": 11,
+   "prominence": 0.546
+  },
+  "support": null,
+  "componentId": "47754f5f-eb06-5b2e-a680-b008cef4db50",
+  "frame": "05d8d6e0-91da-568b-bc76-88a9b3c40a30",
+  "layerId": "e8b83d4d-f1a9-564a-bad9-f024889f9eb7",
+  "seat": "a8dc28db-38ef-58c9-bf4b-afa0a3b16ba2",
+  "side": 1,
+  "viewId": "64c06d4f-58a8-528f-b1fd-16303fdfc647",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "heart"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ },
+ {
+  "id": "ValveFace",
+  "item": "Valve, chamber face",
+  "family": "Fibrous cusp",
+  "anatomy": "Thin smooth surface over directional bundles",
+  "basis": "Valve leaflets present different geometry than the chamber",
+  "mark": "Grey rose with ivory bands over warm shadows",
+  "feature": "Fine cords splay along the curving fan",
+  "usage": "Along the broad edge of a leaflet",
+  "heading": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "uvMm": [
+   18.4,
+   12.8,
+   0.191
+  ],
+  "scaleMm": [
+   7.433,
+   1.29,
+   0.133
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "rough": [
+   0.224,
+   0.504
+  ],
+  "colour": [
+   "8e5c51",
+   "b68376",
+   "d5aca0",
+   "edd8c2"
+  ],
+  "optics": [
+   1.412,
+   0.526,
+   0.64,
+   0.361,
+   0.173
+  ],
+  "program": "organ_ridges",
+  "profile": {
+   "count": 6,
+   "warp": 0.122,
+   "angle": -36,
+   "aspect": 1.521,
+   "ratio": 7.21,
+   "vertical": false,
+   "shoulder": 0.132,
+   "cross": 7,
+   "prominence": 0.237
+  },
+  "support": null,
+  "componentId": "7c272f26-7718-509e-a64d-940d136c2d89",
+  "frame": "98c05de3-7ae5-5d16-8240-8a6782bb3d48",
+  "layerId": "da558e05-212a-5f93-835d-9173a6517e07",
+  "seat": "8b13aefd-ea65-5113-a511-37b8d0f7193f",
+  "side": 1,
+  "viewId": "e1d232c9-8399-5fbe-9c04-dfd11ca51abf",
+  "opposite": null,
+  "sources": [
+   "lining",
+   "heart"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "rest"
+ }
+]

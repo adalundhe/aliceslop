@@ -1,0 +1,59 @@
+{
+ "book": "Serosa",
+ "schema_version": 1,
+ "space": "4f5baa34-0254-4fe8-ad63-d9b9d0635b0b",
+ "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+ "limit": "Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+ "evidence": {
+  "bowel": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines",
+   "scope": "Circular folds and local variations in the digestive lining."
+  },
+  "brain": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system",
+   "scope": "Cortical folds over deeper white matter."
+  },
+  "heart": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+   "scope": "Chamber lining and outer covering."
+  },
+  "intestine": {
+   "source": "https://pathology.oit.duke.edu/PATHOL725/GItract/GItract-annotated.html",
+   "scope": "Regional differences in the appearance of the inner wall. Text consulted without virtual slide measurement."
+  },
+  "lining": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "scope": "Tissue membranes and the film between them."
+  },
+  "liver": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+   "scope": "Distinguish a lobule pattern in section from a capsule outside."
+  },
+  "pia": {
+   "source": "https://openstax.org/books/anatomy-and-physiology/pages/13-3-circulation-and-the-central-nervous-system",
+   "scope": "Thin pia, arachnoid trabeculae, dura and overlying space."
+  },
+  "pleura": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs",
+   "scope": "Lung lobes, pleura and separate spaces."
+  },
+  "renal": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney",
+   "scope": "Cortex, medulla and external capsule."
+  },
+  "spleen": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems",
+   "scope": "Differentiate pale cellular islands in red pulp from the surrounding capsule."
+  },
+  "trachea": {
+   "source": "https://openstax.org/books/anatomy-and-physiology/pages/22-1-organs-and-structures-of-the-respiratory-system",
+   "scope": "Interrupted cartilage supports a distinct, lined tube."
+  }
+ },
+ "programs": [
+  "organ_lobes",
+  "organ_vascular",
+  "organ_veil"
+ ],
+ "cutout": false
+}

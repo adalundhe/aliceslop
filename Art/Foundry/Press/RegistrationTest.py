@@ -52,6 +52,24 @@ def run(root,control=None):
             refused+=must_reject(lambda:index.validate_receiver(bad,receivers))
     index.require(paired,'Missing liquid receiver registrations')
     print('Liquid receiver pairs',paired)
+    sections=contacts=0
+    for card in charts:
+        if 'layerUuid' not in card:
+            continue
+        index.validate_section(card,receivers)
+        sections+=1
+        rules=card['placementRules']
+        if rules['support']:
+            contacts+=1
+            for field,value in [('digest','0'*64),('asset','Unknown'),('book','Wrong'),('uuid',card['uuid'])]:
+                bad=copy.deepcopy(card)
+                bad['placementRules']['support'][field]=value
+                refused+=must_reject(lambda:index.validate_section(bad,receivers))
+        if rules['opposite']:
+            bad=copy.deepcopy(card)
+            bad['placementRules']['opposite']=bad['uuid']
+            refused+=must_reject(lambda:index.validate_section(bad,receivers))
+    print('Sections',sections,'declared supports or plans',contacts)
     checked=0
     for book,entry in table['scenes'].items():
         if 'approval' not in entry:continue
@@ -77,6 +95,15 @@ def run(root,control=None):
             record=by_key[book,row['key']]
             index.require(all(record[k]==v for k,v in view.items()),'Incorrect material view')
             pins=[material+'.base_color',material+'.specular_roughness',probe+'.i1x',probe+'.i1y']
+            if index.solid_interval(row):
+                pins.append(material+'.transmission_color')
+                for k in ('amount','referenceMm'):
+                    bad=copy.deepcopy(row)
+                    index.solid_interval(bad)[k]*=.5
+                    refused+=must_reject(lambda:index.link(bad,nodes,links))
+                crossed=dict(links)
+                crossed[material+'.transmission_color']=material+'Finish.oc'
+                refused+=must_reject(lambda:index.link(row,nodes,crossed))
             if 'filmField' in record:
                 pins.extend(material+input_name for input_name,_ in index.film_inputs())
                 wrong=copy.deepcopy(row)

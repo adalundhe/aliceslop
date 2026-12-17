@@ -1,0 +1,54 @@
+{
+ "book": "Integument",
+ "schema_version": 1,
+ "space": "4f5baa34-0254-4fe8-ad63-d9b9d0635b0b",
+ "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+ "limit": "Original sectional studies. Spans, pigments, scatter settings, mechanical relief and gloss are authored appearance choices. No single shader describes skin on every site. The handling of small structures is explicit in each profile. These do not replace a character face, a physical barrier or a blood supply.",
+ "evidence": {
+  "callus": {
+   "source": "https://dermnetnz.org/topics/corn-callus",
+   "scope": "Localised, thick, hard areas on bearing surfaces."
+  },
+  "heel": {
+   "source": "https://dermnetnz.org/topics/cracked-heel",
+   "scope": "Dry edge and open fissures around a heel."
+  },
+  "keratin": {
+   "source": "https://dermnetnz.org/cme/principles/structure-of-the-epidermis",
+   "scope": "Skin layers, pigment and appendages."
+  },
+  "lines": {
+   "source": "https://orbi.uliege.be/bitstream/2268/8627/1/FROM%20SKIN.pdf#page=2",
+   "scope": "Regional and age differences in the intersecting primary and secondary skin lines, including wrists."
+  },
+  "oil": {
+   "source": "https://dermnetnz.org/topics/seborrhoea",
+   "scope": "Local surface sheen at the forehead, nose and cheeks."
+  },
+  "palm": {
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1571049/",
+   "scope": "Contrasting hair-bearing outer hand and hairless ridged palm with rows of sweat openings."
+  },
+  "reflectance": {
+   "source": "https://www.cs.columbia.edu/cg/hskin/",
+   "scope": "Separate superficial and deeper components with independent spatial variation."
+  },
+  "repair": {
+   "source": "https://dermnetnz.org/topics/keloid-and-hypertrophic-scar",
+   "scope": "Raised and flat scar appearances, distinct from surrounding skin."
+  },
+  "skin": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "scope": "Thickness zones, fibres, epidermis and appendages."
+  }
+ },
+ "programs": [
+  "skin_callus",
+  "skin_fissure",
+  "skin_fold",
+  "skin_grip",
+  "skin_scar",
+  "skin_sheen"
+ ],
+ "cutout": false
+}

@@ -1,0 +1,2022 @@
+[
+ {
+  "id": "WristIslands",
+  "item": "Inner wrist, crossed lines",
+  "family": "Limb skin",
+  "anatomy": "Hair-bearing skin over a shallow bed of fat",
+  "basis": "Crossed lines intersect to enclose small irregular fields",
+  "mark": "Pale skin with cooler margins and faint freckling",
+  "feature": "Flexible rhombi with short oblique closures",
+  "usage": "Inner wrist on the flesh side of a cuff",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.148
+  ],
+  "scaleMm": [
+   14.6,
+   2.147,
+   0.347
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.48,
+   0.47
+  ],
+  "rough": [
+   0.321,
+   0.735
+  ],
+  "colour": [
+   "85463d",
+   "b1705d",
+   "d89c84",
+   "edc4a8"
+  ],
+  "optics": [
+   1.401,
+   0.371,
+   1.28,
+   0.131,
+   0.01
+  ],
+  "program": "skin_fold",
+  "profile": {
+   "count": 14,
+   "warp": 0.106,
+   "bearing": 12,
+   "cross": 19,
+   "cut": 0.067,
+   "spots": 0.134,
+   "microstructure": {
+    "kind": "MicroOrganicDermal",
+    "seedScope": "component",
+    "pitchMm": [
+     0.276,
+     0.832
+    ],
+    "depthMm": 0.039,
+    "aspect": 0.45,
+    "contrast": 0.34,
+    "density": 0.39,
+    "roughness": 0.418,
+    "tint": [
+     0.93,
+     0.831,
+     0.786
+    ],
+    "sheen": 0.461
+   },
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "21cd8069-7d26-5b51-b1ac-0ab2da7e4d6c",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "9eb5108c-1e8f-5cf7-901e-d7f3c3dc7a8a",
+  "seat": "711fd2b4-5246-59b9-974c-cd1a6f3276ec",
+  "side": 1,
+  "viewId": "ff6120db-ea59-5e27-9828-02a6a0508a09",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "lines",
+   "keratin"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "resting"
+ },
+ {
+  "id": "ArmMacules",
+  "item": "Forearm, scattered macules",
+  "family": "Limb skin",
+  "anatomy": "Fine ridges between coloured patches",
+  "basis": "The scale and bearing of lines vary across the body",
+  "mark": "Copper undertone broken by isolated brown clusters",
+  "feature": "Long oblique grooves meeting cropped cross lines",
+  "usage": "Outside of forearm behind the cuff",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.166
+  ],
+  "scaleMm": [
+   15.1,
+   1.748,
+   0.279
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.48,
+   0.47
+  ],
+  "rough": [
+   0.332,
+   0.718
+  ],
+  "colour": [
+   "4a2419",
+   "794330",
+   "a16346",
+   "ce9064"
+  ],
+  "optics": [
+   1.416,
+   0.311,
+   1.17,
+   0.132,
+   0.004
+  ],
+  "program": "skin_fold",
+  "profile": {
+   "count": 16,
+   "warp": 0.135,
+   "bearing": -32,
+   "cross": 23,
+   "cut": 0.076,
+   "spots": 0.391,
+   "microstructure": {
+    "kind": "MicroOrganicDermal",
+    "seedScope": "component",
+    "pitchMm": [
+     0.243,
+     0.739
+    ],
+    "depthMm": 0.031,
+    "aspect": 0.49,
+    "contrast": 0.26,
+    "density": 0.53,
+    "roughness": 0.387,
+    "tint": [
+     0.83,
+     0.633,
+     0.537
+    ],
+    "sheen": 0.418
+   },
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "9ebfbeef-53d9-58a7-a7ce-2e015a1aa37c",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "bad60433-0792-5322-9e53-4d88a09165d2",
+  "seat": "db622ec9-5c0f-55c4-be2a-af8f81031b66",
+  "side": 1,
+  "viewId": "2e50f573-4e75-5a99-bdb9-30458ee5f0a0",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "lines",
+   "keratin"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "exposed"
+ },
+ {
+  "id": "KnuckleFurrows",
+  "item": "Back of hand, fine folds",
+  "family": "Flexing skin",
+  "anatomy": "Loosely folded skin on the back of the hand",
+  "basis": "Anisotropy can increase with age",
+  "mark": "Deep umber, small warmer islands and dry flanks",
+  "feature": "Dominant almost parallel creases tapering to the sides",
+  "usage": "Over the metacarpals and between raised tendons",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.202
+  ],
+  "scaleMm": [
+   8.91,
+   1.88,
+   0.319
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.48,
+   0.47
+  ],
+  "rough": [
+   0.391,
+   0.789
+  ],
+  "colour": [
+   "261314",
+   "4c2a21",
+   "704838",
+   "93624a"
+  ],
+  "optics": [
+   1.425,
+   0.214,
+   0.761,
+   0.203,
+   0.002
+  ],
+  "program": "skin_fold",
+  "profile": {
+   "count": 17,
+   "warp": 0.152,
+   "bearing": -8,
+   "cross": 10,
+   "cut": 0.113,
+   "spots": 0.175,
+   "microstructure": {
+    "kind": "MicroOrganicDermal",
+    "seedScope": "component",
+    "pitchMm": [
+     0.317,
+     0.943
+    ],
+    "depthMm": 0.051,
+    "aspect": 0.67,
+    "contrast": 0.424,
+    "density": 0.26,
+    "roughness": 0.47,
+    "tint": [
+     0.96,
+     0.865,
+     0.798
+    ],
+    "sheen": 0.258
+   },
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "f6f0acea-6a99-5165-bb2b-5abee7d046be",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "6aa6cdeb-04b6-55a4-96a6-3e480af61c49",
+  "seat": "d9e8cacb-71ba-5c16-9d0b-c45f2c1aaef2",
+  "side": 1,
+  "viewId": "84abc128-5e11-5598-b366-8728fce77b25",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "lines",
+   "palm"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "mature"
+ },
+ {
+  "id": "ElbowPleats",
+  "item": "Elbow, dry fan",
+  "family": "Flexing skin",
+  "anatomy": "Plates between deep lines under repeated bending",
+  "basis": "Line direction follows local folds",
+  "mark": "Amber grey valleys beneath lighter exposed shoulders",
+  "feature": "Broad deep gathering with short transverse branches",
+  "usage": "Outer elbow beneath a rolled sleeve",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.439
+  ],
+  "scaleMm": [
+   12.1,
+   2.18,
+   0.351
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.48,
+   0.47
+  ],
+  "rough": [
+   0.391,
+   0.789
+  ],
+  "colour": [
+   "603321",
+   "834b37",
+   "a36c4f",
+   "c89669"
+  ],
+  "optics": [
+   1.425,
+   0.214,
+   0.761,
+   0.203,
+   0.002
+  ],
+  "program": "skin_fold",
+  "profile": {
+   "count": 8,
+   "warp": 0.255,
+   "bearing": 21,
+   "cross": 13,
+   "cut": 0.139,
+   "spots": 0.266,
+   "microstructure": {
+    "kind": "MicroOrganicDermal",
+    "seedScope": "component",
+    "pitchMm": [
+     0.317,
+     0.943
+    ],
+    "depthMm": 0.051,
+    "aspect": 0.67,
+    "contrast": 0.424,
+    "density": 0.26,
+    "roughness": 0.47,
+    "tint": [
+     0.96,
+     0.865,
+     0.798
+    ],
+    "sheen": 0.258
+   },
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "8437b5c5-c1da-513a-a788-81f969a736a2",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "14d0923b-0b23-5682-88ca-f76033d786cc",
+  "seat": "ae51186c-1c8b-5093-b7e1-d4ed19ba9afd",
+  "side": 1,
+  "viewId": "1bbd2ed6-17c4-5f36-a475-f10c068e7f46",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "lines",
+   "keratin"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "creased"
+ },
+ {
+  "id": "CheekLustre",
+  "item": "Cheek, local sheen",
+  "family": "Sebaceous skin",
+  "anatomy": "Thin uneven lipid mantle beside small follicles",
+  "basis": "Sebum changes the surface sheen",
+  "mark": "A narrow oily field over a rose and tawny base",
+  "feature": "Short soft plateaux enclosed by weak crossing lines",
+  "usage": "Cheek between the outer nose and cheekbone",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.106
+  ],
+  "scaleMm": [
+   10.47,
+   1.54,
+   0.255
+  ],
+  "position": [
+   0.43,
+   0.49,
+   0.34,
+   0.61
+  ],
+  "rough": [
+   0.232,
+   0.584
+  ],
+  "colour": [
+   "662e28",
+   "994d42",
+   "c4775f",
+   "e1a38b"
+  ],
+  "optics": [
+   1.436,
+   0.34,
+   0.942,
+   0.115,
+   0.069
+  ],
+  "program": "skin_sheen",
+  "profile": {
+   "count": 17,
+   "warp": 0.073,
+   "bearing": 18,
+   "cross": 21,
+   "cut": 0.061,
+   "spots": 0.189,
+   "microstructure": {
+    "kind": "MicroOrganicDermal",
+    "seedScope": "component",
+    "pitchMm": [
+     0.392,
+     1.047
+    ],
+    "depthMm": 0.061,
+    "aspect": 0.282,
+    "contrast": 0.415,
+    "density": 0.638,
+    "roughness": 0.312,
+    "tint": [
+     0.95,
+     0.805,
+     0.667
+    ],
+    "sheen": 0.514
+   },
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "e319736a-2279-5085-9add-01bd636fee69",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "57b65a74-5c9c-55c5-9abe-7a9034c26089",
+  "seat": "7f1aa5a4-4921-5b72-b723-a05357ba80a0",
+  "side": 1,
+  "viewId": "18fda538-913a-5baa-8920-ea1c03368510",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "oil",
+   "keratin"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "fresh"
+ },
+ {
+  "id": "BrowGrease",
+  "item": "Forehead, soiled margin",
+  "family": "Sebaceous skin",
+  "anatomy": "Fine depressions crossing a lipid-rich area",
+  "basis": "Oil across the forehead can collect local dirt",
+  "mark": "Deep brown under ochre pigment and a dark band of settled specks",
+  "feature": "Shallow flexures flatten into a broad glossy band",
+  "usage": "Forehead below a hatband",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.142
+  ],
+  "scaleMm": [
+   16.72,
+   1.293,
+   0.281
+  ],
+  "position": [
+   0.69,
+   0.366,
+   0.411,
+   0.55
+  ],
+  "rough": [
+   0.232,
+   0.584
+  ],
+  "colour": [
+   "301213",
+   "4c221c",
+   "754232",
+   "965e48"
+  ],
+  "optics": [
+   1.436,
+   0.34,
+   0.942,
+   0.115,
+   0.069
+  ],
+  "program": "skin_sheen",
+  "profile": {
+   "count": 10,
+   "warp": 0.114,
+   "bearing": -27,
+   "cross": 16,
+   "cut": 0.086,
+   "spots": 0.274,
+   "microstructure": {
+    "kind": "MicroOrganicDermal",
+    "seedScope": "component",
+    "pitchMm": [
+     0.243,
+     0.739
+    ],
+    "depthMm": 0.031,
+    "aspect": 0.49,
+    "contrast": 0.26,
+    "density": 0.53,
+    "roughness": 0.387,
+    "tint": [
+     0.83,
+     0.633,
+     0.537
+    ],
+    "sheen": 0.418
+   },
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "744121b0-d397-5d25-a541-298378518294",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "f39c6ed4-4884-5338-bd09-74e538f3e517",
+  "seat": "78b12921-df90-5ec3-816a-2380912ae397",
+  "side": 1,
+  "viewId": "75087eb2-75bb-5d30-bdd1-7e8c5560d0db",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "oil",
+   "lines"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "soiled"
+ },
+ {
+  "id": "CuffScar",
+  "item": "Scar, pale flat",
+  "family": "Remodelled skin",
+  "anatomy": "Altered band crossing the original fold field",
+  "basis": "The tissue surface changes independently of local pigment",
+  "mark": "The normal network ends at the boundary of the smoother band",
+  "feature": "An irregular tangent with faint local transverse marks",
+  "usage": "At a narrow mark on the inner forearm",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.148
+  ],
+  "scaleMm": [
+   12.3,
+   1.72,
+   0.222
+  ],
+  "position": [
+   0.488,
+   0.528,
+   0.395,
+   0.061
+  ],
+  "rough": [
+   0.321,
+   0.735
+  ],
+  "colour": [
+   "894a3b",
+   "b4735b",
+   "db9b79",
+   "f0c8ac"
+  ],
+  "optics": [
+   1.401,
+   0.371,
+   1.28,
+   0.131,
+   0.01
+  ],
+  "program": "skin_scar",
+  "profile": {
+   "count": 14,
+   "warp": 0.114,
+   "bearing": 22,
+   "cross": 17,
+   "cut": 0.09,
+   "spots": 0.18,
+   "microstructure": null,
+   "angle": 17,
+   "bends": 3,
+   "sutures": 6,
+   "healed": 0.741,
+   "height": 0.5,
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "514d0e6c-d2cf-573a-a0c7-2eb0854ff222",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "fcf0657f-b189-5c70-aae8-cea4cbe05289",
+  "seat": "8cd23282-6099-5c7f-a535-adf9d006b80e",
+  "side": 1,
+  "viewId": "bacea22a-1848-5a97-b13b-77a51aa30757",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "lines",
+   "repair"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "pale flat"
+ },
+ {
+  "id": "FlankScar",
+  "item": "Scar, raised",
+  "family": "Remodelled skin",
+  "anatomy": "Altered band crossing the original fold field",
+  "basis": "The tissue surface changes independently of local pigment",
+  "mark": "The normal network ends at the boundary of the smoother band",
+  "feature": "An irregular tangent with faint local transverse marks",
+  "usage": "Across muscle on the shoulder",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.756
+  ],
+  "scaleMm": [
+   13.3,
+   1.72,
+   0.222
+  ],
+  "position": [
+   0.531,
+   0.472,
+   0.32,
+   0.043
+  ],
+  "rough": [
+   0.285,
+   0.651
+  ],
+  "colour": [
+   "692630",
+   "943e36",
+   "b67661",
+   "d39876"
+  ],
+  "optics": [
+   1.424,
+   0.314,
+   0.88,
+   0.172,
+   0.053
+  ],
+  "program": "skin_scar",
+  "profile": {
+   "count": 14,
+   "warp": 0.114,
+   "bearing": 22,
+   "cross": 17,
+   "cut": 0.09,
+   "spots": 0.18,
+   "microstructure": null,
+   "angle": -23,
+   "bends": 4,
+   "sutures": 8,
+   "healed": 0.176,
+   "height": 0.844,
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "72e696fa-6b7c-5ced-b3ba-d998baf7927b",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "3914bbdb-5ac3-56ae-a03d-e6ce5faf8267",
+  "seat": "2047eba2-eb58-5a1e-b204-1fa86f4e3712",
+  "side": 1,
+  "viewId": "86758b5a-48f6-5b8b-970d-161584b092b2",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "lines",
+   "repair"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "raised"
+ },
+ {
+  "id": "ShinScar",
+  "item": "Scar, flattened",
+  "family": "Remodelled skin",
+  "anatomy": "Altered band crossing the original fold field",
+  "basis": "The tissue surface changes independently of local pigment",
+  "mark": "The normal network ends at the boundary of the smoother band",
+  "feature": "An irregular tangent with faint local transverse marks",
+  "usage": "From the front to the outside of a shin",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.281
+  ],
+  "scaleMm": [
+   11.3,
+   1.72,
+   0.222
+  ],
+  "position": [
+   0.471,
+   0.531,
+   0.384,
+   0.035
+  ],
+  "rough": [
+   0.285,
+   0.651
+  ],
+  "colour": [
+   "3b1c1f",
+   "612c23",
+   "844631",
+   "bb7b57"
+  ],
+  "optics": [
+   1.424,
+   0.314,
+   0.88,
+   0.172,
+   0.053
+  ],
+  "program": "skin_scar",
+  "profile": {
+   "count": 14,
+   "warp": 0.114,
+   "bearing": 22,
+   "cross": 17,
+   "cut": 0.09,
+   "spots": 0.18,
+   "microstructure": null,
+   "angle": -8,
+   "bends": 2,
+   "sutures": 5,
+   "healed": 0.662,
+   "height": 0.381,
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "e14296c0-b6e0-577c-8610-958e2cd349f8",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "7d0bdba0-7d75-557a-9665-393690454ce3",
+  "seat": "02d2cf4d-e61b-542e-8ab2-e61b09e888ec",
+  "side": 1,
+  "viewId": "0f7fb2c6-e239-55d6-b553-bbcff970bb06",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "lines",
+   "repair"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "flattened"
+ },
+ {
+  "id": "ThenarLoops",
+  "item": "Palm, thumb mound",
+  "family": "Glabrous hand",
+  "anatomy": "Continuous thick epidermis with sweat openings",
+  "basis": "Ridges on the grip side are distinct from skin on the back of the hand",
+  "mark": "Local sheen at the crest, irregular openings within rows",
+  "feature": "Curved ridges that flatten in the flexion line",
+  "usage": "Against the base of the thumb",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.219
+  ],
+  "scaleMm": [
+   13.75,
+   1.818,
+   0.111
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.48,
+   0.47
+  ],
+  "rough": [
+   0.37,
+   0.74
+  ],
+  "colour": [
+   "8f4a36",
+   "b56750",
+   "db9071",
+   "ecb899"
+  ],
+  "optics": [
+   1.419,
+   0.239,
+   0.82,
+   0.099,
+   0.014
+  ],
+  "program": "skin_grip",
+  "profile": {
+   "count": 76,
+   "warp": 0.117,
+   "bearing": 31,
+   "bend": 0.385,
+   "folds": 5,
+   "wearAngle": 0,
+   "splits": 0,
+   "microstructure": null,
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "892d5fc2-2699-5960-ae01-f99f883e3b5e",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "2c646865-5378-568a-8a31-5d79d11d903a",
+  "seat": "00446057-dc67-510b-bbba-483f4a1d343d",
+  "side": 1,
+  "viewId": "3097923e-bd2a-53d2-8320-5ab59ad8b9f2",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "palm"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "resting"
+ },
+ {
+  "id": "GripHollow",
+  "item": "Palm, deep transverse crease",
+  "family": "Glabrous hand",
+  "anatomy": "Continuous thick epidermis with sweat openings",
+  "basis": "Ridges on the grip side are distinct from skin on the back of the hand",
+  "mark": "Local sheen at the crest, irregular openings within rows",
+  "feature": "Curved ridges that flatten in the flexion line",
+  "usage": "At the turn of the grip as the little finger folds",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.324
+  ],
+  "scaleMm": [
+   14.62,
+   2.423,
+   0.122
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.48,
+   0.47
+  ],
+  "rough": [
+   0.37,
+   0.74
+  ],
+  "colour": [
+   "522223",
+   "923b2f",
+   "b5664c",
+   "dd936d"
+  ],
+  "optics": [
+   1.419,
+   0.239,
+   0.82,
+   0.099,
+   0.014
+  ],
+  "program": "skin_grip",
+  "profile": {
+   "count": 72,
+   "warp": 0.09,
+   "bearing": -4,
+   "bend": -0.378,
+   "folds": 9,
+   "wearAngle": 0,
+   "splits": 0,
+   "microstructure": null,
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "9df9de14-fd98-5510-97eb-3e1fe4787ea0",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "86910c63-8941-5b15-b834-53e167365139",
+  "seat": "57423431-98a1-52d3-8900-5779acbfb3bc",
+  "side": 1,
+  "viewId": "d1e8b239-4d2f-5bfe-901d-4354d5812aec",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "palm"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "resting"
+ },
+ {
+  "id": "ThumbWhorl",
+  "item": "Thumb pad, swept ridges",
+  "family": "Glabrous hand",
+  "anatomy": "Continuous thick epidermis with sweat openings",
+  "basis": "Ridges on the grip side are distinct from skin on the back of the hand",
+  "mark": "Local sheen at the crest, irregular openings within rows",
+  "feature": "Curved ridges that flatten in the flexion line",
+  "usage": "On the inner left edge of a thumb pad",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.183
+  ],
+  "scaleMm": [
+   13.31,
+   1.31,
+   0.118
+  ],
+  "position": [
+   0.5,
+   0.5,
+   0.48,
+   0.47
+  ],
+  "rough": [
+   0.316,
+   0.679
+  ],
+  "colour": [
+   "8a4c39",
+   "bb725a",
+   "e0a588",
+   "f7cfa4"
+  ],
+  "optics": [
+   1.422,
+   0.241,
+   0.74,
+   0.09,
+   0.021
+  ],
+  "program": "skin_grip",
+  "profile": {
+   "count": 83,
+   "warp": 0.125,
+   "bearing": -17,
+   "bend": 0.481,
+   "folds": 6,
+   "wearAngle": 0,
+   "splits": 0,
+   "microstructure": null,
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "4aef1c7a-def6-5547-8053-b90b725e7790",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "ac052a90-c88a-5544-805a-3289348876df",
+  "seat": "2c8c55d2-4460-5a83-bbd5-c9629ae8298b",
+  "side": 1,
+  "viewId": "7db22e44-9f13-5d22-a5d2-b81ab4074b58",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "palm"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "resting"
+ },
+ {
+  "id": "PlaneHand",
+  "item": "Palm, hardened grip",
+  "family": "Bearing skin",
+  "anatomy": "Sweat openings over partly obscured bearing ridges",
+  "basis": "Ridges on the grip side are distinct from skin on the back of the hand",
+  "mark": "Rough waxy raised field with a broken rim",
+  "feature": "Raised opaque area with subdued lines, clear ridges along its margin",
+  "usage": "At a carpenter’s handle contact",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.622
+  ],
+  "scaleMm": [
+   14.8,
+   2.492,
+   0.138
+  ],
+  "position": [
+   0.635,
+   0.631,
+   0.425,
+   0.313
+  ],
+  "rough": [
+   0.467,
+   0.868
+  ],
+  "colour": [
+   "6a321f",
+   "955339",
+   "c18555",
+   "e1b883"
+  ],
+  "optics": [
+   1.427,
+   0.161,
+   0.44,
+   0.11,
+   0.004
+  ],
+  "program": "skin_callus",
+  "profile": {
+   "count": 79,
+   "warp": 0.059,
+   "bearing": 14,
+   "bend": -0.407,
+   "folds": 6,
+   "wearAngle": -31,
+   "splits": 0,
+   "microstructure": null,
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "0a7e69ee-c2a2-56d6-9f6e-d7afd970fdbb",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "f40f7bc1-6c05-564f-9e82-98bae909694c",
+  "seat": "dd2599d9-792a-59a7-9b73-29a9b7ecd87f",
+  "side": 1,
+  "viewId": "12aa9773-f2a8-5b91-b31f-043e2de17325",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "palm",
+   "heel",
+   "callus"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "hardened"
+ },
+ {
+  "id": "ReinPalm",
+  "item": "Palm, thick band",
+  "family": "Bearing skin",
+  "anatomy": "Sweat openings over partly obscured bearing ridges",
+  "basis": "Ridges on the grip side are distinct from skin on the back of the hand",
+  "mark": "Rough waxy raised field with a broken rim",
+  "feature": "Raised opaque area with subdued lines, clear ridges along its margin",
+  "usage": "Along the side nearest a leather rein",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.476
+  ],
+  "scaleMm": [
+   13.772,
+   1.66,
+   0.147
+  ],
+  "position": [
+   0.415,
+   0.53,
+   0.28,
+   0.389
+  ],
+  "rough": [
+   0.467,
+   0.868
+  ],
+  "colour": [
+   "4e201d",
+   "802d23",
+   "a35e3e",
+   "dba06a"
+  ],
+  "optics": [
+   1.427,
+   0.161,
+   0.44,
+   0.11,
+   0.004
+  ],
+  "program": "skin_callus",
+  "profile": {
+   "count": 74,
+   "warp": 0.099,
+   "bearing": -37,
+   "bend": 0.189,
+   "folds": 8,
+   "wearAngle": 27,
+   "splits": 0,
+   "microstructure": null,
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "63296e32-e45a-507f-9ae2-e54af836bf62",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "fb2e5049-fa8b-5639-aafb-f9f295275184",
+  "seat": "57f58a4e-b9b5-5ffe-af1c-458793414b93",
+  "side": 1,
+  "viewId": "f2de21fa-2d7f-5ea0-a1f9-7b13477c4739",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "palm",
+   "heel",
+   "callus"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "hardened"
+ },
+ {
+  "id": "MetatarsalPad",
+  "item": "Sole, toe bearing",
+  "family": "Bearing skin",
+  "anatomy": "Sweat openings over partly obscured bearing ridges",
+  "basis": "Ridges on the grip side are distinct from skin on the back of the hand",
+  "mark": "Rough waxy raised field with a broken rim",
+  "feature": "Raised opaque area with subdued lines, clear ridges along its margin",
+  "usage": "Across a loaded forefoot at the big toe joint",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.746
+  ],
+  "scaleMm": [
+   17.15,
+   2.69,
+   0.156
+  ],
+  "position": [
+   0.46,
+   0.34,
+   0.48,
+   0.45
+  ],
+  "rough": [
+   0.467,
+   0.868
+  ],
+  "colour": [
+   "81522d",
+   "b27b4e",
+   "d89f72",
+   "e9c48e"
+  ],
+  "optics": [
+   1.427,
+   0.161,
+   0.44,
+   0.11,
+   0.004
+  ],
+  "program": "skin_callus",
+  "profile": {
+   "count": 63,
+   "warp": 0.071,
+   "bearing": 23,
+   "bend": -0.317,
+   "folds": 8,
+   "wearAngle": 18,
+   "splits": 0,
+   "microstructure": null,
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "21279f23-a1d7-55f8-aeb6-1cb90954eff2",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "aa4c44fd-fa63-51ed-b7a7-0c9d91bff29e",
+  "seat": "8dcca9d2-dccd-502e-a310-4416b98e672d",
+  "side": 1,
+  "viewId": "2b658b1a-a5c4-50ee-bc2a-f4ad3185888b",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "palm",
+   "heel",
+   "callus"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "hardened"
+ },
+ {
+  "id": "HeelDryEdge",
+  "item": "Heel, dry fissures",
+  "family": "Bearing skin",
+  "anatomy": "Sweat openings over partly obscured bearing ridges",
+  "basis": "Ridges on the grip side are distinct from skin on the back of the hand",
+  "mark": "Rough waxy raised field with a broken rim",
+  "feature": "Discontinuous deep splits stop at the edge of the horn",
+  "usage": "Outer heel beside the back of a boot",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   1.072
+  ],
+  "scaleMm": [
+   14.85,
+   2.71,
+   0.153
+  ],
+  "position": [
+   0.684,
+   0.39,
+   0.422,
+   0.568
+  ],
+  "rough": [
+   0.467,
+   0.868
+  ],
+  "colour": [
+   "3b1d1a",
+   "945736",
+   "bf9159",
+   "edc88b"
+  ],
+  "optics": [
+   1.427,
+   0.161,
+   0.44,
+   0.11,
+   0.004
+  ],
+  "program": "skin_fissure",
+  "profile": {
+   "count": 58,
+   "warp": 0.128,
+   "bearing": 43,
+   "bend": 0.141,
+   "folds": 5,
+   "wearAngle": -8,
+   "splits": 10,
+   "microstructure": null,
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "c90949fa-fa5c-5e53-b24b-cfab4486c10b",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "f43945f9-f1e0-5a2f-8cf0-f821810daf8b",
+  "seat": "6b5b7fd5-95ab-53e0-8025-8c354f56fb9c",
+  "side": 1,
+  "viewId": "09c787e0-51c7-5469-96c3-dbbbdc17ec05",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "palm",
+   "heel",
+   "callus"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "hardened"
+ },
+ {
+  "id": "HeelRag",
+  "item": "Heel, angled splits",
+  "family": "Bearing skin",
+  "anatomy": "Sweat openings over partly obscured bearing ridges",
+  "basis": "Ridges on the grip side are distinct from skin on the back of the hand",
+  "mark": "Rough waxy raised field with a broken rim",
+  "feature": "Discontinuous deep splits stop at the edge of the horn",
+  "usage": "Under the rear edge of the heel",
+  "heading": "+U along the principal flexure. +V towards the distal end. +N out of the receiving tissue.",
+  "uvMm": [
+   36,
+   24,
+   0.955
+  ],
+  "scaleMm": [
+   17.531,
+   2.211,
+   0.173
+  ],
+  "position": [
+   0.46,
+   0.34,
+   0.48,
+   0.45
+  ],
+  "rough": [
+   0.467,
+   0.868
+  ],
+  "colour": [
+   "4a2522",
+   "834933",
+   "ad6b42",
+   "d8ab75"
+  ],
+  "optics": [
+   1.427,
+   0.161,
+   0.44,
+   0.11,
+   0.004
+  ],
+  "program": "skin_fissure",
+  "profile": {
+   "count": 64,
+   "warp": 0.132,
+   "bearing": -17,
+   "bend": -0.288,
+   "folds": 4,
+   "wearAngle": 23,
+   "splits": 7,
+   "microstructure": null,
+   "contact": {
+    "frame": "SkinBed",
+    "key": "LooseLobules",
+    "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+    "componentUuid": "6f684220-35a3-5f95-a390-c9e5cd53b116",
+    "objectUuid": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+    "layerUuid": "a346c790-47c5-558b-a848-2cf04fa33b1e",
+    "grainUuid": "7d824bba-8c29-57ca-8473-535ef6d90e16",
+    "scope": "Subcutaneous bearing",
+    "mate": "outer",
+    "seat": "plan",
+    "chartMm": [
+     36,
+     24
+    ],
+    "uvMm": [
+     0,
+     0,
+     36,
+     24
+    ],
+    "nMm": [
+     -4.2,
+     0
+    ],
+    "normal": "+N",
+    "originMm": [
+     0,
+     0,
+     0
+    ],
+    "peerUuid": null,
+    "verified": false
+   }
+  },
+  "support": {
+   "asset": "LooseLobules",
+   "uuid": "7f4d407d-afc3-57bd-9e2c-59e402ba60e9",
+   "book": "SkinBed",
+   "kind": "contact",
+   "digest": "a5266ea506bd2d332bc9829fdedec541fc12e64e8449a426503ce38b56fb98c8"
+  },
+  "componentId": "394bd237-fdeb-59bc-97de-666a0bc6a752",
+  "frame": "13cf7e40-f876-5de7-a668-fa4d8cc37256",
+  "layerId": "86ce7a14-a5a5-586f-9997-4378ac23e3db",
+  "seat": "be913d1d-d444-586e-bccb-21c7694d247e",
+  "side": 1,
+  "viewId": "6e617643-944c-5b5b-a3f0-9432a76c99cc",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "reflectance",
+   "palm",
+   "heel",
+   "callus"
+  ],
+  "pores": "unresolved",
+  "open": false,
+  "phase": "hardened"
+ }
+]

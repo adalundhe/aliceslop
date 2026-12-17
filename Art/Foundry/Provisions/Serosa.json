@@ -1,0 +1,1337 @@
+[
+ {
+  "key": "GutVeil",
+  "book": "Serosa",
+  "name": "Small intestine, outer serosa",
+  "composition": "Slippery outer sheet and branching traces",
+  "family": "Serosa",
+  "structure": "Parallel connective strands bend around vessels",
+  "placement": "Exterior of the outer smooth muscle",
+  "finish": "Thin warm grey membrane over darker branches",
+  "tones": [
+   "773429",
+   "b37562",
+   "d89981",
+   "f1dac3"
+  ],
+  "widthCm": 2.4,
+  "heightCm": 1.8,
+  "depthCm": 0.0112,
+  "cm": [
+   2.4,
+   1.8,
+   0.0112
+  ],
+  "largeMm": 7.438,
+  "midMm": 1.877,
+  "fineMm": 0.096,
+  "process": "study_organ_veil",
+  "runs": 6,
+  "offset": 0.5,
+  "warpFraction": 0.158,
+  "ior": 1.394,
+  "settings": {
+   "subsurface": 0.321,
+   "subsurfaceMm": 0.467,
+   "anisotropy": 0.188,
+   "coat": 0.171
+  },
+  "low": 0.127,
+  "high": 0.431,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "243b1dd2-98d3-5fe3-b285-470b53ef5da2",
+  "componentUuid": "14a00d3e-e90f-543e-8e92-2cc70dbb32e0",
+  "layerUuid": "608b1c1b-6d40-5f4c-a3d3-dd8368aac418",
+  "objectUuid": "de92cfd6-dea3-58ee-a7bb-6ebd8ddc1817",
+  "orientation": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines",
+   "https://pathology.oit.duke.edu/PATHOL725/GItract/GItract-annotated.html"
+  ],
+  "evidence": "Outer membrane over two orientations of smooth muscle. Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "ed2ab903-1135-58bb-91b7-5e4eb72ec568",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "opposite": null,
+   "phase": "rest",
+   "support": {
+    "asset": "LongCoat",
+    "uuid": "622d47ba-8f7e-5a9d-bc74-3198c25fb8b5",
+    "book": "Sleeve",
+    "kind": "contact",
+    "digest": "b91c0f9e56b1b735071195f37d5154bef4123d1b04175c9c164a26c067405c54"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 6,
+    "warp": 0.158,
+    "angle": 19,
+    "aspect": 1.55,
+    "ratio": 2.78,
+    "axisWidth": 0.018,
+    "strength": 0.356,
+    "fat": 0.107,
+    "vertical": false,
+    "solidTransmission": {
+     "amount": 0.48,
+     "referenceMm": 0.23
+    },
+    "contact": {
+     "frame": "Sleeve",
+     "key": "LongCoat",
+     "uuid": "622d47ba-8f7e-5a9d-bc74-3198c25fb8b5",
+     "componentUuid": "d32a9cf9-a19b-547e-9a54-b7658af7be64",
+     "objectUuid": "de92cfd6-dea3-58ee-a7bb-6ebd8ddc1817",
+     "layerUuid": "72b8c474-7d95-5109-928e-b81d9c710997",
+     "grainUuid": "0d1657a1-f878-571b-ae77-8e2ea58f9aec",
+     "scope": "Longitudinal serosal bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      24,
+      18
+     ],
+     "uvMm": [
+      0,
+      0,
+      24,
+      18
+     ],
+     "nMm": [
+      -0.34,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "fa793de37aa9a8a586290fa7b8e9aa1891316ee4d55a1f142abfa2fbf46bd393",
+  "maya": {
+   "widthCm": 2.4,
+   "heightCm": 1.8,
+   "depthCm": 0.0112,
+   "specularIOR": 1.3940000534057617,
+   "transmission": 0.47999998927116394,
+   "transmissionDepth": 0.023000000000000003,
+   "subsurface": 0.32100000977516174,
+   "subsurfaceScale": 0.046700000000000005,
+   "specularAnisotropy": 0.18799999356269836,
+   "coat": 0.17100000381469727,
+   "surface": "MaterialGutVeil",
+   "pigment": "MaterialGutVeilBody.outColor",
+   "parameters": "MaterialGutVeilRead.output"
+  }
+ },
+ {
+  "key": "GutBeads",
+  "book": "Serosa",
+  "name": "Small intestine, fat at the attached border",
+  "composition": "Uneven yellow nodules in connective tissue",
+  "family": "Mesenteric fold",
+  "structure": "Tapering branches between fat islands",
+  "placement": "At the attached rather than the free edge of the bowel",
+  "finish": "Straw and ochre interruptions with a translucent red fringe",
+  "tones": [
+   "8d412e",
+   "b96c49",
+   "e1ac78",
+   "f2d5a7"
+  ],
+  "widthCm": 2.4,
+  "heightCm": 1.8,
+  "depthCm": 0.0713,
+  "cm": [
+   2.4,
+   1.8,
+   0.0713
+  ],
+  "largeMm": 8.438,
+  "midMm": 1.661,
+  "fineMm": 0.211,
+  "process": "study_organ_vascular",
+  "runs": 4,
+  "offset": 0.5,
+  "warpFraction": 0.247,
+  "ior": 1.437,
+  "settings": {
+   "subsurface": 0.443,
+   "subsurfaceMm": 1.075,
+   "anisotropy": 0.122,
+   "coat": 0.147
+  },
+  "low": 0.192,
+  "high": 0.478,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "c4849d73-9488-5204-a4a0-269709349002",
+  "componentUuid": "372415e3-e764-549f-a1ba-167fed4ee5f3",
+  "layerUuid": "aed6fdf4-f817-57da-b1cc-a1bbc4942161",
+  "objectUuid": "de92cfd6-dea3-58ee-a7bb-6ebd8ddc1817",
+  "orientation": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines"
+  ],
+  "evidence": "The mesentery surrounds vessels and attaches at one border. Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "67779ccc-add0-5e8a-9321-23bae518a094",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "opposite": null,
+   "phase": "rest",
+   "support": {
+    "asset": "LongCoat",
+    "uuid": "622d47ba-8f7e-5a9d-bc74-3198c25fb8b5",
+    "book": "Sleeve",
+    "kind": "contact",
+    "digest": "b91c0f9e56b1b735071195f37d5154bef4123d1b04175c9c164a26c067405c54"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 4,
+    "warp": 0.247,
+    "angle": -38,
+    "aspect": 1.445,
+    "ratio": 2.186,
+    "axisWidth": 0.024,
+    "strength": 0.473,
+    "fat": 0.491,
+    "vertical": true,
+    "contact": {
+     "frame": "Sleeve",
+     "key": "LongCoat",
+     "uuid": "622d47ba-8f7e-5a9d-bc74-3198c25fb8b5",
+     "componentUuid": "d32a9cf9-a19b-547e-9a54-b7658af7be64",
+     "objectUuid": "de92cfd6-dea3-58ee-a7bb-6ebd8ddc1817",
+     "layerUuid": "72b8c474-7d95-5109-928e-b81d9c710997",
+     "grainUuid": "0d1657a1-f878-571b-ae77-8e2ea58f9aec",
+     "scope": "Longitudinal serosal bearing",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      24,
+      18
+     ],
+     "uvMm": [
+      0,
+      0,
+      24,
+      18
+     ],
+     "nMm": [
+      -0.34,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "3f5f95010153e2938d13f6295cfc2a8fbe41e288e8d7051c0481a05c9a4cece9",
+  "maya": {
+   "widthCm": 2.4,
+   "heightCm": 1.8,
+   "depthCm": 0.0713,
+   "specularIOR": 1.437000036239624,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.4429999887943268,
+   "subsurfaceScale": 0.1075,
+   "specularAnisotropy": 0.12200000137090683,
+   "coat": 0.1469999998807907,
+   "surface": "MaterialGutBeads",
+   "pigment": "MaterialGutBeadsBody.outColor",
+   "parameters": "MaterialGutBeadsRead.output"
+  }
+ },
+ {
+  "key": "VentricularVeil",
+  "book": "Serosa",
+  "name": "Ventricle, superficial epicardium",
+  "composition": "Thin outer tissue over heart muscle",
+  "family": "Epicardium",
+  "structure": "Swept fine collagen with an oblique vascular fork",
+  "placement": "Over the ventricular crossing fibres",
+  "finish": "Light overlying tissue broken by deep wine tracery",
+  "tones": [
+   "622125",
+   "9e5154",
+   "c68475",
+   "e5ad92"
+  ],
+  "widthCm": 2.4,
+  "heightCm": 1.8,
+  "depthCm": 0.0149,
+  "cm": [
+   2.4,
+   1.8,
+   0.0149
+  ],
+  "largeMm": 9.107,
+  "midMm": 1.136,
+  "fineMm": 0.098,
+  "process": "study_organ_veil",
+  "runs": 5,
+  "offset": 0.5,
+  "warpFraction": 0.133,
+  "ior": 1.394,
+  "settings": {
+   "subsurface": 0.321,
+   "subsurfaceMm": 0.467,
+   "anisotropy": 0.188,
+   "coat": 0.171
+  },
+  "low": 0.127,
+  "high": 0.431,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "eb9bc32b-47f6-5dc9-a649-1ffc70155278",
+  "componentUuid": "8fd4ec5e-8a2a-54aa-88f1-2499244a2f1d",
+  "layerUuid": "4ad59d4a-3bca-5548-b821-86a4b33132e2",
+  "objectUuid": "f458d512-539c-5569-8606-68473bcd60d1",
+  "orientation": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy"
+  ],
+  "evidence": "The outer heart wall has its own membrane. Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "f6efcad5-a09c-52ab-823b-c07038fe352b",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "opposite": null,
+   "phase": "rest",
+   "support": {
+    "asset": "CrossingWall",
+    "uuid": "4a6d2b02-c91b-5d7f-9681-4caa13edcd28",
+    "book": "Heart",
+    "kind": "contact",
+    "digest": "af1613a7f451387ea36262a1f589015853f3995e3b57c675dbc812ab5d578411"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 5,
+    "warp": 0.133,
+    "angle": 14,
+    "aspect": 1.761,
+    "ratio": 5.33,
+    "axisWidth": 0.034,
+    "strength": 0.484,
+    "fat": 0.187,
+    "vertical": false,
+    "solidTransmission": {
+     "amount": 0.531,
+     "referenceMm": 0.182
+    },
+    "contact": {
+     "frame": "Heart",
+     "key": "CrossingWall",
+     "uuid": "4a6d2b02-c91b-5d7f-9681-4caa13edcd28",
+     "componentUuid": "74baa2d8-1770-52b0-a37a-461c16fae127",
+     "objectUuid": "f458d512-539c-5569-8606-68473bcd60d1",
+     "layerUuid": "c609b30a-be66-593b-a08d-f0e9a3e22321",
+     "grainUuid": "230f1fbf-0ea2-532d-888e-894ea4fff6c1",
+     "scope": "Outer ventricular muscle",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      24,
+      18
+     ],
+     "uvMm": [
+      0,
+      0,
+      24,
+      18
+     ],
+     "nMm": [
+      -8.4,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "440eda6c8ec675d55fc4dd13d3b5c041331cb33728e94978e995d71e954245fb",
+  "maya": {
+   "widthCm": 2.4,
+   "heightCm": 1.8,
+   "depthCm": 0.0149,
+   "specularIOR": 1.3940000534057617,
+   "transmission": 0.531000018119812,
+   "transmissionDepth": 0.0182,
+   "subsurface": 0.32100000977516174,
+   "subsurfaceScale": 0.046700000000000005,
+   "specularAnisotropy": 0.18799999356269836,
+   "coat": 0.17100000381469727,
+   "surface": "MaterialVentricularVeil",
+   "pigment": "MaterialVentricularVeilBody.outColor",
+   "parameters": "MaterialVentricularVeilRead.output"
+  }
+ },
+ {
+  "key": "CoronaryBed",
+  "book": "Serosa",
+  "name": "Fat at a coronary groove",
+  "composition": "Small fat lobules along a branching vessel",
+  "family": "Epicardial fat",
+  "structure": "Raised islands clustered around the sloping groove",
+  "placement": "Beside a superficial vessel at the ventricular groove",
+  "finish": "Ochre lobules with paler curved ridges and darker septa",
+  "tones": [
+   "78282b",
+   "b16747",
+   "dca568",
+   "e9c98e"
+  ],
+  "widthCm": 2.4,
+  "heightCm": 1.8,
+  "depthCm": 0.1328,
+  "cm": [
+   2.4,
+   1.8,
+   0.1328
+  ],
+  "largeMm": 7.944,
+  "midMm": 2.34,
+  "fineMm": 0.237,
+  "process": "study_organ_vascular",
+  "runs": 7,
+  "offset": 0.5,
+  "warpFraction": 0.165,
+  "ior": 1.437,
+  "settings": {
+   "subsurface": 0.443,
+   "subsurfaceMm": 1.075,
+   "anisotropy": 0.122,
+   "coat": 0.147
+  },
+  "low": 0.192,
+  "high": 0.478,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "e6699663-92f9-5c8e-a180-371b7fe1c80a",
+  "componentUuid": "21453c1a-9186-56fb-8513-50001410dc94",
+  "layerUuid": "99717936-afa6-51c3-ac1a-891a01cfbabd",
+  "objectUuid": "f458d512-539c-5569-8606-68473bcd60d1",
+  "orientation": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy"
+  ],
+  "evidence": "Fat lies locally at superficial heart vessels. Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "7e278afd-1a99-5a85-99c3-3b388c73a4f6",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "opposite": null,
+   "phase": "rest",
+   "support": {
+    "asset": "CrossingWall",
+    "uuid": "4a6d2b02-c91b-5d7f-9681-4caa13edcd28",
+    "book": "Heart",
+    "kind": "contact",
+    "digest": "af1613a7f451387ea36262a1f589015853f3995e3b57c675dbc812ab5d578411"
+   },
+   "pores": "unresolved",
+   "profile": {
+    "count": 7,
+    "warp": 0.165,
+    "angle": -26,
+    "aspect": 1.286,
+    "ratio": 2.891,
+    "axisWidth": 0.047,
+    "strength": 0.494,
+    "fat": 0.574,
+    "vertical": false,
+    "contact": {
+     "frame": "Heart",
+     "key": "CrossingWall",
+     "uuid": "4a6d2b02-c91b-5d7f-9681-4caa13edcd28",
+     "componentUuid": "74baa2d8-1770-52b0-a37a-461c16fae127",
+     "objectUuid": "f458d512-539c-5569-8606-68473bcd60d1",
+     "layerUuid": "c609b30a-be66-593b-a08d-f0e9a3e22321",
+     "grainUuid": "230f1fbf-0ea2-532d-888e-894ea4fff6c1",
+     "scope": "Outer ventricular muscle",
+     "mate": "outer",
+     "seat": "plan",
+     "chartMm": [
+      24,
+      18
+     ],
+     "uvMm": [
+      0,
+      0,
+      24,
+      18
+     ],
+     "nMm": [
+      -8.4,
+      0
+     ],
+     "normal": "+N",
+     "originMm": [
+      0,
+      0,
+      0
+     ],
+     "peerUuid": null,
+     "verified": false
+    }
+   }
+  },
+  "digest": "bd25dc72123261c1da1197be0a8bfbf80afccb70ae536a1826ada82743b11391",
+  "maya": {
+   "widthCm": 2.4,
+   "heightCm": 1.8,
+   "depthCm": 0.1328,
+   "specularIOR": 1.437000036239624,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.4429999887943268,
+   "subsurfaceScale": 0.1075,
+   "specularAnisotropy": 0.12200000137090683,
+   "coat": 0.1469999998807907,
+   "surface": "MaterialCoronaryBed",
+   "pigment": "MaterialCoronaryBedBody.outColor",
+   "parameters": "MaterialCoronaryBedRead.output"
+  }
+ },
+ {
+  "key": "PleuralLustre",
+  "book": "Serosa",
+  "name": "Visceral pleura on the costal surface",
+  "composition": "Thin pleural membrane and underlying markings",
+  "family": "Pleura",
+  "structure": "Thin tapering superficial branches over lobular tissue",
+  "placement": "Taut over an expanded upper lobe",
+  "finish": "Smoke pink with slate tracery, strong smooth coat",
+  "tones": [
+   "4d2832",
+   "865255",
+   "b58a83",
+   "d5b5a3"
+  ],
+  "widthCm": 2.8,
+  "heightCm": 1.9,
+  "depthCm": 0.0093,
+  "cm": [
+   2.8,
+   1.9,
+   0.0093
+  ],
+  "largeMm": 10.352,
+  "midMm": 1.964,
+  "fineMm": 0.143,
+  "process": "study_organ_veil",
+  "runs": 7,
+  "offset": 0.5,
+  "warpFraction": 0.229,
+  "ior": 1.378,
+  "settings": {
+   "subsurface": 0.298,
+   "subsurfaceMm": 0.238,
+   "anisotropy": 0.14,
+   "coat": 0.13
+  },
+  "low": 0.162,
+  "high": 0.397,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "3b4d14e2-cab6-5cfb-a92e-dba4545ebd5d",
+  "componentUuid": "8d51bc84-7923-5898-85da-d5c2487df1a8",
+  "layerUuid": "335b760c-9cc8-53cb-9f3b-8114eaa24384",
+  "objectUuid": "8d2087ef-7d15-5bf4-9280-3fa5620c0159",
+  "orientation": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs"
+  ],
+  "evidence": "Visceral and parietal membranes face one another across a gap. Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "13a519ae-4dad-5252-ad9d-b3c98ff7a3f9",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "opposite": null,
+   "phase": "rest",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 7,
+    "warp": 0.229,
+    "angle": 7,
+    "aspect": 1.17,
+    "ratio": 3.59,
+    "axisWidth": 0.016,
+    "strength": 0.29,
+    "fat": 0.047,
+    "vertical": true,
+    "solidTransmission": {
+     "amount": 0.545,
+     "referenceMm": 0.147
+    }
+   }
+  },
+  "digest": "ce1f26bf98fc8084b6f1c3ca665533c46af1b3605af1993e442461a7a2c7347b",
+  "maya": {
+   "widthCm": 2.8,
+   "heightCm": 1.9,
+   "depthCm": 0.0093,
+   "specularIOR": 1.378000020980835,
+   "transmission": 0.5450000166893005,
+   "transmissionDepth": 0.0147,
+   "subsurface": 0.2980000078678131,
+   "subsurfaceScale": 0.0238,
+   "specularAnisotropy": 0.14000000059604645,
+   "coat": 0.12999999523162842,
+   "surface": "MaterialPleuralLustre",
+   "pigment": "MaterialPleuralLustreBody.outColor",
+   "parameters": "MaterialPleuralLustreRead.output"
+  }
+ },
+ {
+  "key": "CostalFace",
+  "book": "Serosa",
+  "name": "Parietal pleura, inner chest wall",
+  "composition": "Fibrous outer half of the pleural pair",
+  "family": "Pleura",
+  "structure": "Long pale striations over a shallow branching field",
+  "placement": "At the inner face of the thoracic cage",
+  "finish": "Cool pearl and muted brick on the sheltered face",
+  "tones": [
+   "724b4c",
+   "a77370",
+   "d2a69a",
+   "ebbfaa"
+  ],
+  "widthCm": 3.3,
+  "heightCm": 2.1,
+  "depthCm": 0.0128,
+  "cm": [
+   3.3,
+   2.1,
+   0.0128
+  ],
+  "largeMm": 12.31,
+  "midMm": 1.963,
+  "fineMm": 0.166,
+  "process": "study_organ_veil",
+  "runs": 5,
+  "offset": 0.5,
+  "warpFraction": 0.107,
+  "ior": 1.378,
+  "settings": {
+   "subsurface": 0.298,
+   "subsurfaceMm": 0.238,
+   "anisotropy": 0.14,
+   "coat": 0.13
+  },
+  "low": 0.162,
+  "high": 0.397,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "e21d75b8-ee76-52fe-986c-90e83aa773c9",
+  "componentUuid": "04e8fc95-1865-5d38-9bdd-58cb66c610aa",
+  "layerUuid": "d5b40fd8-0b70-57da-8c46-2089de7194ee",
+  "objectUuid": "7e3965ce-4590-514a-8ec3-bba6e77a661f",
+  "orientation": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs"
+  ],
+  "evidence": "The adjoining body wall is separate from the lung. Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "d2ddd142-205c-54ab-85f7-ea8c6c3ebeba",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "opposite": null,
+   "phase": "rest",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 5,
+    "warp": 0.107,
+    "angle": 63,
+    "aspect": 1.916,
+    "ratio": 6.81,
+    "axisWidth": 0.016,
+    "strength": 0.269,
+    "fat": 0.048,
+    "vertical": false,
+    "solidTransmission": {
+     "amount": 0.361,
+     "referenceMm": 0.216
+    }
+   }
+  },
+  "digest": "6daf0b7b7354252aac439843aedc0a80bbde5da45f642dbc4994972022466761",
+  "maya": {
+   "widthCm": 3.3,
+   "heightCm": 2.1,
+   "depthCm": 0.0128,
+   "specularIOR": 1.378000020980835,
+   "transmission": 0.3610000014305115,
+   "transmissionDepth": 0.0216,
+   "subsurface": 0.2980000078678131,
+   "subsurfaceScale": 0.0238,
+   "specularAnisotropy": 0.14000000059604645,
+   "coat": 0.12999999523162842,
+   "surface": "MaterialCostalFace",
+   "pigment": "MaterialCostalFaceBody.outColor",
+   "parameters": "MaterialCostalFaceRead.output"
+  }
+ },
+ {
+  "key": "AlveolarCut",
+  "book": "Serosa",
+  "name": "Lung, fine lobular cut",
+  "composition": "Porous cut surface with visible changes in scale",
+  "family": "Lung parenchyma",
+  "structure": "Crumbly fine pores under branching boundaries",
+  "placement": "Cross section inside a lower lobe",
+  "finish": "Warm brick interrupts cool grey lobules",
+  "tones": [
+   "451618",
+   "773438",
+   "a65556",
+   "d29288"
+  ],
+  "widthCm": 0.96,
+  "heightCm": 0.74,
+  "depthCm": 0.05739999999999999,
+  "cm": [
+   0.96,
+   0.74,
+   0.05739999999999999
+  ],
+  "largeMm": 4.061,
+  "midMm": 1.079,
+  "fineMm": 0.149,
+  "process": "study_organ_lobes",
+  "runs": 5,
+  "offset": 0.5,
+  "warpFraction": 0.119,
+  "ior": 1.398,
+  "settings": {
+   "subsurface": 0.396,
+   "subsurfaceMm": 0.711,
+   "anisotropy": 0.08,
+   "coat": 0.072
+  },
+  "low": 0.26,
+  "high": 0.613,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "7204e19f-8bc6-50cf-b61d-43642dce3a8f",
+  "componentUuid": "94b2f44d-ce45-554e-a5d1-f91fced7d336",
+  "layerUuid": "475e567f-5703-5855-8ee8-dc3de5fc390c",
+  "objectUuid": "eb595f5e-cb5f-5c1f-bd0c-48ed281b3850",
+  "orientation": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs",
+   "https://openstax.org/books/anatomy-and-physiology/pages/22-1-organs-and-structures-of-the-respiratory-system"
+  ],
+  "evidence": "Subdivided tissue and small air spaces are finer than the lobular pattern. Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "1b5bc0c9-4cd9-5542-a5c1-3cfd1f834b68",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "opposite": null,
+   "phase": "rest",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 5,
+    "warp": 0.119,
+    "angle": -24,
+    "aspect": 1.127,
+    "ratio": 1.71,
+    "axisWidth": 0.029,
+    "strength": 0.314,
+    "fat": 0.061,
+    "vertical": false
+   }
+  },
+  "digest": "a5831a99ac4011306ed3dc77277e6088c9e78b017b2909066f26eab46eeceb43",
+  "maya": {
+   "widthCm": 0.96,
+   "heightCm": 0.74,
+   "depthCm": 0.05739999999999999,
+   "specularIOR": 1.3980000019073486,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3959999978542328,
+   "subsurfaceScale": 0.0711,
+   "specularAnisotropy": 0.07999999821186066,
+   "coat": 0.07199999690055847,
+   "surface": "MaterialAlveolarCut",
+   "pigment": "MaterialAlveolarCutBody.outColor",
+   "parameters": "MaterialAlveolarCutRead.output"
+  }
+ },
+ {
+  "key": "PortalVeil",
+  "book": "Serosa",
+  "name": "Liver, folded outer membrane",
+  "composition": "Membrane over a dense capsule",
+  "family": "Peritoneal covering",
+  "structure": "Soft connective threads over broad changes in tone",
+  "placement": "Smooth outer surface away from the bare area",
+  "finish": "Cool grey mauve and amber cast on deep maroon",
+  "tones": [
+   "60232a",
+   "824448",
+   "af7866",
+   "dbad92"
+  ],
+  "widthCm": 3.5100000000000002,
+  "heightCm": 2.58,
+  "depthCm": 0.0153,
+  "cm": [
+   3.5100000000000002,
+   2.58,
+   0.0153
+  ],
+  "largeMm": 14.837,
+  "midMm": 1.644,
+  "fineMm": 0.122,
+  "process": "study_organ_veil",
+  "runs": 4,
+  "offset": 0.5,
+  "warpFraction": 0.166,
+  "ior": 1.406,
+  "settings": {
+   "subsurface": 0.249,
+   "subsurfaceMm": 0.96,
+   "anisotropy": 0.112,
+   "coat": 0.184
+  },
+  "low": 0.173,
+  "high": 0.407,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "c0330e2f-6729-598b-82e6-0a3d0fdc1500",
+  "componentUuid": "1683f618-ef4b-5b19-b287-8c8af7626f9f",
+  "layerUuid": "c8fb6356-b969-515a-92b2-9f796207593b",
+  "objectUuid": "d7e9d0bd-4d64-5e9b-bc34-64858888cdbc",
+  "orientation": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"
+  ],
+  "evidence": "Intact exterior is separate from a cut lobule. Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "04467512-ba53-5df3-9378-4740ab0720c1",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "opposite": null,
+   "phase": "rest",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 4,
+    "warp": 0.166,
+    "angle": 26,
+    "aspect": 1.153,
+    "ratio": 3.97,
+    "axisWidth": 0.013,
+    "strength": 0.15,
+    "fat": 0.061,
+    "vertical": true,
+    "solidTransmission": {
+     "amount": 0.454,
+     "referenceMm": 0.269
+    }
+   }
+  },
+  "digest": "fd1cb94261da74b597762bef626a4fc5e5b82849d410acd8b11d4f5d1758c3e0",
+  "maya": {
+   "widthCm": 3.5100000000000002,
+   "heightCm": 2.58,
+   "depthCm": 0.0153,
+   "specularIOR": 1.406000018119812,
+   "transmission": 0.45399999618530273,
+   "transmissionDepth": 0.026900000000000004,
+   "subsurface": 0.24899999797344208,
+   "subsurfaceScale": 0.096,
+   "specularAnisotropy": 0.1120000034570694,
+   "coat": 0.18400000035762787,
+   "surface": "MaterialPortalVeil",
+   "pigment": "MaterialPortalVeilBody.outColor",
+   "parameters": "MaterialPortalVeilRead.output"
+  }
+ },
+ {
+  "key": "RenalCapsule",
+  "book": "Serosa",
+  "name": "Kidney, capsule at outer curve",
+  "composition": "Thin pale fibrous envelope over the cortex",
+  "family": "Renal capsule",
+  "structure": "Short branches alongside splayed connective fibres",
+  "placement": "A lifted face at the outer convex margin",
+  "finish": "A pale amber membrane, darker at the bundle roots",
+  "tones": [
+   "804034",
+   "b07158",
+   "c89980",
+   "e3c5a7"
+  ],
+  "widthCm": 1.8,
+  "heightCm": 1.6,
+  "depthCm": 0.0144,
+  "cm": [
+   1.8,
+   1.6,
+   0.0144
+  ],
+  "largeMm": 7.644,
+  "midMm": 1.326,
+  "fineMm": 0.107,
+  "process": "study_organ_veil",
+  "runs": 5,
+  "offset": 0.5,
+  "warpFraction": 0.143,
+  "ior": 1.421,
+  "settings": {
+   "subsurface": 0.359,
+   "subsurfaceMm": 0.417,
+   "anisotropy": 0.256,
+   "coat": 0.059
+  },
+  "low": 0.298,
+  "high": 0.579,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "a4b4f012-7de9-532b-bead-a95c1aa76393",
+  "componentUuid": "5a526d27-503f-5f5e-a390-a00d49ed2c5c",
+  "layerUuid": "9429febf-08c5-55b1-a97a-02254d9ca8f2",
+  "objectUuid": "e1cf06e3-42c5-5106-9bff-6a5e7d3656d5",
+  "orientation": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney"
+  ],
+  "evidence": "The capsule and deeper cortex are separate tissues. Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "56b0679e-30b4-5d4d-bd20-47065d8d81ce",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "opposite": null,
+   "phase": "rest",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 5,
+    "warp": 0.143,
+    "angle": 43,
+    "aspect": 1.417,
+    "ratio": 7.311,
+    "axisWidth": 0.017,
+    "strength": 0.228,
+    "fat": 0.103,
+    "vertical": false,
+    "solidTransmission": {
+     "amount": 0.375,
+     "referenceMm": 0.23
+    }
+   }
+  },
+  "digest": "0a1c3bd79383d316bab53237109d988ca31c9ae2fd2a4f024becee48efc00540",
+  "maya": {
+   "widthCm": 1.8,
+   "heightCm": 1.6,
+   "depthCm": 0.0144,
+   "specularIOR": 1.4210000038146973,
+   "transmission": 0.375,
+   "transmissionDepth": 0.023000000000000003,
+   "subsurface": 0.35899999737739563,
+   "subsurfaceScale": 0.0417,
+   "specularAnisotropy": 0.25600001215934753,
+   "coat": 0.05900000035762787,
+   "surface": "MaterialRenalCapsule",
+   "pigment": "MaterialRenalCapsuleBody.outColor",
+   "parameters": "MaterialRenalCapsuleRead.output"
+  }
+ },
+ {
+  "key": "CorticalPia",
+  "book": "Serosa",
+  "name": "Brain, pia over a gyrus",
+  "composition": "Delicate membrane along the cortical surface",
+  "family": "Meninges",
+  "structure": "A parent vessel and several tapering side vessels",
+  "placement": "Close to the cortical surface",
+  "finish": "Grey blush cut by deeper purplish red vessels",
+  "tones": [
+   "651c22",
+   "995749",
+   "c3917c",
+   "e1b59f"
+  ],
+  "widthCm": 3.2,
+  "heightCm": 2.4,
+  "depthCm": 0.0228,
+  "cm": [
+   3.2,
+   2.4,
+   0.0228
+  ],
+  "largeMm": 12.834,
+  "midMm": 1.322,
+  "fineMm": 0.141,
+  "process": "study_organ_veil",
+  "runs": 8,
+  "offset": 0.5,
+  "warpFraction": 0.266,
+  "ior": 1.398,
+  "settings": {
+   "subsurface": 0.303,
+   "subsurfaceMm": 0.382,
+   "anisotropy": 0.079,
+   "coat": 0.172
+  },
+  "low": 0.163,
+  "high": 0.418,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "77925a91-4f0b-5299-8caa-382f4d998da8",
+  "componentUuid": "cf3852cb-5bf7-5aad-a3ef-225badf860be",
+  "layerUuid": "0b5d7ac8-b265-5d6a-8f92-5a0019c0a829",
+  "objectUuid": "d2a394b6-10ca-5388-ae0c-cf2d007c40ca",
+  "orientation": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system",
+   "https://openstax.org/books/anatomy-and-physiology/pages/13-3-circulation-and-the-central-nervous-system"
+  ],
+  "evidence": "Pia lies very close to the convoluted surface. Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "c18d7ffe-70a0-5930-9ffa-b434b630a2ea",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "opposite": null,
+   "phase": "rest",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 8,
+    "warp": 0.266,
+    "angle": -17,
+    "aspect": 1.259,
+    "ratio": 2.69,
+    "axisWidth": 0.039,
+    "strength": 0.642,
+    "fat": 0.034,
+    "vertical": false,
+    "solidTransmission": {
+     "amount": 0.65,
+     "referenceMm": 0.172
+    }
+   }
+  },
+  "digest": "13c7ec79ef92d40164112685be208e096a07e3bf751548f85132f8686799c615",
+  "maya": {
+   "widthCm": 3.2,
+   "heightCm": 2.4,
+   "depthCm": 0.0228,
+   "specularIOR": 1.3980000019073486,
+   "transmission": 0.6499999761581421,
+   "transmissionDepth": 0.0172,
+   "subsurface": 0.30300000309944153,
+   "subsurfaceScale": 0.038200000000000005,
+   "specularAnisotropy": 0.07900000363588333,
+   "coat": 0.1720000058412552,
+   "surface": "MaterialCorticalPia",
+   "pigment": "MaterialCorticalPiaBody.outColor",
+   "parameters": "MaterialCorticalPiaRead.output"
+  }
+ },
+ {
+  "key": "CranialDura",
+  "book": "Serosa",
+  "name": "Brain, dense dura",
+  "composition": "Dense sheet with a woven appearance",
+  "family": "Meninges",
+  "structure": "Orderly fibrous splay with sparse tributaries",
+  "placement": "Below the cranial vault, superficial to the arachnoid",
+  "finish": "Pearl grey and fine tawny mottling",
+  "tones": [
+   "785343",
+   "a67b66",
+   "d5b193",
+   "e1d0bd"
+  ],
+  "widthCm": 3.1,
+  "heightCm": 2.5,
+  "depthCm": 0.033100000000000004,
+  "cm": [
+   3.1,
+   2.5,
+   0.033100000000000004
+  ],
+  "largeMm": 10.74,
+  "midMm": 1.679,
+  "fineMm": 0.112,
+  "process": "study_organ_vascular",
+  "runs": 4,
+  "offset": 0.5,
+  "warpFraction": 0.136,
+  "ior": 1.424,
+  "settings": {
+   "subsurface": 0.284,
+   "subsurfaceMm": 0.318,
+   "anisotropy": 0.391,
+   "coat": 0.057
+  },
+  "low": 0.286,
+  "high": 0.573,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "43813dff-480b-5e42-a237-f262ae487a16",
+  "componentUuid": "0eacc21a-a643-50f0-8536-2a10a6c88b91",
+  "layerUuid": "0dd1372c-22de-5302-a5f0-416b40afcbe1",
+  "objectUuid": "90141bfe-cc2a-5c36-b8a3-3c03de98104f",
+  "orientation": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "https://openstax.org/books/anatomy-and-physiology/pages/13-3-circulation-and-the-central-nervous-system"
+  ],
+  "evidence": "The outer envelope is distinct from the adherent inner pia. Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "fd457161-1e04-5da8-a2e6-a7c23688e3bf",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "opposite": null,
+   "phase": "rest",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 4,
+    "warp": 0.136,
+    "angle": -49,
+    "aspect": 1.672,
+    "ratio": 8.9,
+    "axisWidth": 0.017,
+    "strength": 0.264,
+    "fat": 0.075,
+    "vertical": true
+   }
+  },
+  "digest": "a6e18f1660072dff558c226616269f9076411dfcf772a443a4fb685afa81b445",
+  "maya": {
+   "widthCm": 3.1,
+   "heightCm": 2.5,
+   "depthCm": 0.033100000000000004,
+   "specularIOR": 1.4240000247955322,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.2840000092983246,
+   "subsurfaceScale": 0.0318,
+   "specularAnisotropy": 0.39100000262260437,
+   "coat": 0.05700000002980232,
+   "surface": "MaterialCranialDura",
+   "pigment": "MaterialCranialDuraBody.outColor",
+   "parameters": "MaterialCranialDuraRead.output"
+  }
+ },
+ {
+  "key": "SplenicCover",
+  "book": "Serosa",
+  "name": "Spleen, taut capsule",
+  "composition": "Connective envelope over dense blood-rich tissue",
+  "family": "Splenic capsule",
+  "structure": "Narrow vessel traces between folds",
+  "placement": "Outer surface away from the hilum",
+  "finish": "Deep plum with soft glints on the smoother surface",
+  "tones": [
+   "301827",
+   "4e2733",
+   "743e48",
+   "965c60"
+  ],
+  "widthCm": 2.54,
+  "heightCm": 1.827,
+  "depthCm": 0.0128,
+  "cm": [
+   2.54,
+   1.827,
+   0.0128
+  ],
+  "largeMm": 10.954,
+  "midMm": 1.353,
+  "fineMm": 0.121,
+  "process": "study_organ_veil",
+  "runs": 5,
+  "offset": 0.5,
+  "warpFraction": 0.173,
+  "ior": 1.406,
+  "settings": {
+   "subsurface": 0.249,
+   "subsurfaceMm": 0.96,
+   "anisotropy": 0.112,
+   "coat": 0.184
+  },
+  "low": 0.173,
+  "high": 0.407,
+  "opacity": 1.0,
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "uuid": "0a69a5c5-cb92-5260-a3f5-3e644700b78c",
+  "componentUuid": "96d08e4c-8629-5a57-aecb-3377d42e33e5",
+  "layerUuid": "899ee29a-8281-50a6-af88-9cb2203ea8ca",
+  "objectUuid": "21b72373-df23-5137-8ef2-17fbf1340c78",
+  "orientation": "+U is the long axis. +V traverses the face. +N is the exposed side of the specimen.",
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems"
+  ],
+  "evidence": "Trabeculae extend inward from the outer envelope. Original surface interpretation in the supplied local frame. Colours, optical properties, dimensions, widths and relief are authored approximations. No pressure, circulation, diagnosis or living motion is represented. A view belongs only on the listed face.",
+  "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+  "placementRules": {
+   "seat": "b4f97871-73cd-50cd-99ff-bab90fbaa855",
+   "side": 1,
+   "position": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "opposite": null,
+   "phase": "rest",
+   "support": null,
+   "pores": "unresolved",
+   "profile": {
+    "count": 5,
+    "warp": 0.173,
+    "angle": 15,
+    "aspect": 1.329,
+    "ratio": 3.46,
+    "axisWidth": 0.013,
+    "strength": 0.251,
+    "fat": 0.053,
+    "vertical": false,
+    "solidTransmission": {
+     "amount": 0.414,
+     "referenceMm": 0.298
+    }
+   }
+  },
+  "digest": "87cc03df799759656600bb5c41e30569eef94b8acca66efde8d3fce35ab0ad27",
+  "maya": {
+   "widthCm": 2.54,
+   "heightCm": 1.827,
+   "depthCm": 0.0128,
+   "specularIOR": 1.406000018119812,
+   "transmission": 0.414000004529953,
+   "transmissionDepth": 0.0298,
+   "subsurface": 0.24899999797344208,
+   "subsurfaceScale": 0.096,
+   "specularAnisotropy": 0.1120000034570694,
+   "coat": 0.18400000035762787,
+   "surface": "MaterialSplenicCover",
+   "pigment": "MaterialSplenicCoverBody.outColor",
+   "parameters": "MaterialSplenicCoverRead.output"
+  }
+ }
+]

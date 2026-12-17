@@ -1,0 +1,42 @@
+{
+ "book": "Fruiting",
+ "schema_version": 1,
+ "space": "4f5baa34-0254-4fe8-ad63-d9b9d0635b0b",
+ "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+ "limit": "Authored studies of external form. Scale, colour, coat, scatter and profile are design choices. The reverse is read against the same fixed local frame. Registration is independent of animated moisture, spore release, host decay and mass.",
+ "evidence": {
+  "brackets": {
+   "source": "https://www.woodlandtrust.org.uk/blog/bracket-fungi-identification",
+   "scope": "Shelf shape, ring bands and contrasting pore-bearing undersides."
+  },
+  "cup": {
+   "source": "https://www.wildlifetrusts.org/wildlife-explorer/fungi/scarlet-elfcup",
+   "scope": "Scarlet cup on fallen wood, light-coloured outer surface."
+  },
+  "ear": {
+   "source": "https://www.wildlifetrusts.org/wildlife-explorer/fungi/jelly-ear",
+   "scope": "Folded ear profile and contrast between inner and outer faces."
+  },
+  "inkcap": {
+   "source": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/common-inkcap",
+   "scope": "Change of cap outline, grooves, splits and gill darkening."
+  },
+  "rot": {
+   "source": "https://www.spab.org.uk/advice/timber-decaying-fungi",
+   "scope": "Distinct white and brown damage to historic wood."
+  },
+  "sulphur": {
+   "source": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/chicken-of-the-woods",
+   "scope": "Bright scalloped fruit bodies on wood and their general colouring."
+  }
+ },
+ "programs": [
+  "fungus_band",
+  "fungus_cup",
+  "fungus_fleece",
+  "fungus_gills",
+  "fungus_hood",
+  "fungus_tubes"
+ ],
+ "cutout": true
+}

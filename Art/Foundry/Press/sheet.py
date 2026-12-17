@@ -48,6 +48,12 @@ def verify(n,colour,parameters,row,normal):
         return [float(c.getAttr(n+'.plateCm'))]*2+[depth]
     fields=[float(c.getAttr(n+'.'+a))for a in ('widthCm','heightCm')]+[depth]
     if len(row['cm'])!=3 or max(abs(a-b)for a,b in zip(row['cm'],fields))>1.e-4:raise ValueError('dimension mismatch '+n)
+    spec=registry.solid_interval(row)
+    if spec:
+        if (not normal or not c.isConnected(colour,n+'.transmissionColor') or
+                abs(c.getAttr(n+'.transmission')-spec['amount'])>=1.e-6 or
+                abs(10.*c.getAttr(n+'.transmissionDepth')-spec['referenceMm'])>=1.e-5):
+            raise ValueError('Unbound solid transmission '+n)
     mode=registry.coverage_mode(row)
     if mode in ('gradedOpacity','cutout'):
         addr=source(reads+'.input1Z')

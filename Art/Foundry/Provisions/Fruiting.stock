@@ -1,0 +1,1322 @@
+[
+ {
+  "id": "TailZoned",
+  "item": "Banded shelf, slate and umber crown",
+  "family": "Bracket fungus",
+  "anatomy": "Thin fibrous shelf and short pale tubes",
+  "basis": "Concentric tonal bands terminate in a lighter, wavy margin",
+  "mark": "Short flat velour on the older rings",
+  "feature": "Alternating growth bands around the attachment",
+  "usage": "Attached to a dead beech branch at the lower edge",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   87,
+   55,
+   1.1
+  ],
+  "scaleMm": [
+   14.8,
+   2.1,
+   0.21
+  ],
+  "position": [
+   0.49,
+   0.24,
+   0.46,
+   0.68
+  ],
+  "rough": [
+   0.45,
+   0.91
+  ],
+  "colour": [
+   "251a18",
+   "4d3830",
+   "8e765d",
+   "e1d6bb"
+  ],
+  "optics": [
+   1.45,
+   0.08,
+   0.28,
+   0.18,
+   0.015
+  ],
+  "program": "fungus_band",
+  "profile": {
+   "count": 13,
+   "warp": 0.112,
+   "shape": "shelf",
+   "lobes": 6,
+   "angle": -3,
+   "heel": 0.183
+  },
+  "support": {
+   "asset": "Beech",
+   "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13",
+   "book": "Joiner",
+   "kind": "support",
+   "digest": "bfb6976066f7086e3be39b078af2fb40d11b85da759cfc00aeae9eb538de9687"
+  },
+  "componentId": "76a72d50-2f82-5ebf-bae8-f825f796fbfd",
+  "frame": "c81a4f5a-8e15-5c1a-856e-1692734dd85b",
+  "layerId": "d2a6ee3d-7bdb-539c-8955-928a4f6b0167",
+  "seat": "d98b0d50-e36b-5e76-8700-6f0638a58d82",
+  "side": 1,
+  "viewId": "1f010c4b-7601-58e3-87a6-40f24dc74514",
+  "opposite": "0aedf105-10a0-5159-83bf-bd18b9deb5be",
+  "sources": [
+   "brackets",
+   "rot"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "dry"
+ },
+ {
+  "id": "TailPores",
+  "item": "Banded shelf, chalk pore field",
+  "family": "Bracket fungus",
+  "anatomy": "Thin fibrous shelf and short pale tubes",
+  "basis": "Concentric tonal bands terminate in a lighter, wavy margin",
+  "mark": "Chalky openings in a continuous thin skin",
+  "feature": "Short tubes open inwards from the sterile margin",
+  "usage": "Attached to a dead beech branch at the lower edge",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   87,
+   55,
+   0.38
+  ],
+  "scaleMm": [
+   14.8,
+   2.1,
+   0.21
+  ],
+  "position": [
+   0.49,
+   0.24,
+   0.46,
+   0.68
+  ],
+  "rough": [
+   0.53,
+   0.94
+  ],
+  "colour": [
+   "605042",
+   "95866e",
+   "c5b697",
+   "f0e7cf"
+  ],
+  "optics": [
+   1.44,
+   0.11,
+   0.39,
+   0.04,
+   0
+  ],
+  "program": "fungus_tubes",
+  "profile": {
+   "count": 13,
+   "warp": 0.112,
+   "shape": "shelf",
+   "lobes": 6,
+   "angle": -3,
+   "heel": 0.183
+  },
+  "support": {
+   "asset": "Beech",
+   "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13",
+   "book": "Joiner",
+   "kind": "support",
+   "digest": "bfb6976066f7086e3be39b078af2fb40d11b85da759cfc00aeae9eb538de9687"
+  },
+  "componentId": "76a72d50-2f82-5ebf-bae8-f825f796fbfd",
+  "frame": "c81a4f5a-8e15-5c1a-856e-1692734dd85b",
+  "layerId": "7a08be6e-08a4-5ea5-a9cf-19c90626fd18",
+  "seat": "d98b0d50-e36b-5e76-8700-6f0638a58d82",
+  "side": -1,
+  "viewId": "0aedf105-10a0-5159-83bf-bd18b9deb5be",
+  "opposite": "1f010c4b-7601-58e3-87a6-40f24dc74514",
+  "sources": [
+   "brackets",
+   "rot"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "dry"
+ },
+ {
+  "id": "TailCrowded",
+  "item": "Crowded shelf, grey blue pile",
+  "family": "Bracket fungus",
+  "anatomy": "Overlapping narrow shelf with a warm buff rim",
+  "basis": "Crowded narrow rings and a light irregular edge",
+  "mark": "Pile rubbed flat at growth boundaries",
+  "feature": "Closely spaced crescents around an offset heel",
+  "usage": "Dead bark at the fold under a second shelf",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   61,
+   43,
+   0.76
+  ],
+  "scaleMm": [
+   10.9,
+   1.34,
+   0.16
+  ],
+  "position": [
+   0.515,
+   0.187,
+   0.438,
+   0.745
+  ],
+  "rough": [
+   0.45,
+   0.91
+  ],
+  "colour": [
+   "1d1c23",
+   "3e4146",
+   "78786e",
+   "d6cbb1"
+  ],
+  "optics": [
+   1.45,
+   0.08,
+   0.28,
+   0.18,
+   0.015
+  ],
+  "program": "fungus_band",
+  "profile": {
+   "count": 18,
+   "warp": 0.081,
+   "shape": "shelf",
+   "lobes": 9,
+   "angle": 5,
+   "heel": 0.155
+  },
+  "support": {
+   "asset": "PeelingBark",
+   "uuid": "58e68cd8-026c-5b5c-840c-bd5188964e7b",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "dbd3ece6508aa3396c1d9b11276bcb9c6226b7c20c36d5f5f5274a247008800b"
+  },
+  "componentId": "4b2566aa-075e-50a7-922c-8c6a85131a93",
+  "frame": "ed721732-7fa6-5cc4-8490-9d394437db0b",
+  "layerId": "1c518277-a686-50e2-ba24-0989863f79a8",
+  "seat": "22c27ed9-440c-52ef-929e-5b804a7ecc7a",
+  "side": 1,
+  "viewId": "5c28d3b4-0f33-501b-86b1-551a36e2ea94",
+  "opposite": "61d00ce6-e55f-5bb9-974b-7882e826a004",
+  "sources": [
+   "brackets"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "dry"
+ },
+ {
+  "id": "TailCrowdedBase",
+  "item": "Crowded shelf, shaded tubes",
+  "family": "Bracket fungus",
+  "anatomy": "Overlapping narrow shelf with a warm buff rim",
+  "basis": "Crowded narrow rings and a light irregular edge",
+  "mark": "Discoloured fine tube ends",
+  "feature": "Fine pale pores behind a curved closed lip",
+  "usage": "Dead bark at the fold under a second shelf",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   61,
+   43,
+   0.32
+  ],
+  "scaleMm": [
+   10.9,
+   1.34,
+   0.16
+  ],
+  "position": [
+   0.515,
+   0.187,
+   0.438,
+   0.745
+  ],
+  "rough": [
+   0.53,
+   0.94
+  ],
+  "colour": [
+   "453c2d",
+   "7a6648",
+   "a5997b",
+   "d0c5a8"
+  ],
+  "optics": [
+   1.44,
+   0.11,
+   0.39,
+   0.04,
+   0
+  ],
+  "program": "fungus_tubes",
+  "profile": {
+   "count": 18,
+   "warp": 0.081,
+   "shape": "shelf",
+   "lobes": 9,
+   "angle": 5,
+   "heel": 0.155
+  },
+  "support": {
+   "asset": "PeelingBark",
+   "uuid": "58e68cd8-026c-5b5c-840c-bd5188964e7b",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "dbd3ece6508aa3396c1d9b11276bcb9c6226b7c20c36d5f5f5274a247008800b"
+  },
+  "componentId": "4b2566aa-075e-50a7-922c-8c6a85131a93",
+  "frame": "ed721732-7fa6-5cc4-8490-9d394437db0b",
+  "layerId": "9aba9aa9-1f98-5c42-bbc3-a12af0673352",
+  "seat": "22c27ed9-440c-52ef-929e-5b804a7ecc7a",
+  "side": -1,
+  "viewId": "61d00ce6-e55f-5bb9-974b-7882e826a004",
+  "opposite": "5c28d3b4-0f33-501b-86b1-551a36e2ea94",
+  "sources": [
+   "brackets"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "dry"
+ },
+ {
+  "id": "SulphurCrest",
+  "item": "Sulphur shelf, fleshy orange crest",
+  "family": "Bracket fungus",
+  "anatomy": "Thick yellow and orange fruiting shelf",
+  "basis": "Broad warm bands, uneven shelf edge and yellowish round pores",
+  "mark": "Soft moist fibres and a broken folded rim",
+  "feature": "Broad apricot lobes and pale growing edge",
+  "usage": "An oak snag above the bank",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   172,
+   123,
+   3.7
+  ],
+  "scaleMm": [
+   24,
+   5.1,
+   0.4
+  ],
+  "position": [
+   0.5,
+   0.207,
+   0.443,
+   0.711
+  ],
+  "rough": [
+   0.31,
+   0.69
+  ],
+  "colour": [
+   "853514",
+   "d7631c",
+   "f49c24",
+   "fbe98e"
+  ],
+  "optics": [
+   1.41,
+   0.26,
+   0.95,
+   0.08,
+   0.055
+  ],
+  "program": "fungus_band",
+  "profile": {
+   "count": 5,
+   "warp": 0.136,
+   "shape": "shelf",
+   "lobes": 5,
+   "angle": 2,
+   "heel": 0.159
+  },
+  "support": {
+   "asset": "Oak",
+   "uuid": "0d09f121-0ee2-5aca-ae5f-6c734f8787ea",
+   "book": "Courses",
+   "kind": "support",
+   "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+  },
+  "componentId": "6efee615-b956-5851-9c71-5e0f3771eae1",
+  "frame": "6c4ea6a0-9844-5cd8-9d0f-fdb931757f1d",
+  "layerId": "57d0127e-38d1-5fb3-8f82-0d8f48ab5817",
+  "seat": "9a00c25d-acbf-5db1-b7bd-140d41fcea50",
+  "side": 1,
+  "viewId": "f49739dc-daf6-594b-baec-9a8235124b35",
+  "opposite": "84d8503e-44f1-58eb-babb-939b3c2df3bf",
+  "sources": [
+   "sulphur",
+   "brackets"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "moist"
+ },
+ {
+  "id": "SulphurBase",
+  "item": "Sulphur shelf, yellow pores",
+  "family": "Bracket fungus",
+  "anatomy": "Thick yellow and orange fruiting shelf",
+  "basis": "Broad warm bands, uneven shelf edge and yellowish round pores",
+  "mark": "Porous sulfur yellow flesh",
+  "feature": "Small pore cups within the thick edge",
+  "usage": "An oak snag above the bank",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   172,
+   123,
+   0.69
+  ],
+  "scaleMm": [
+   24,
+   5.1,
+   0.4
+  ],
+  "position": [
+   0.5,
+   0.207,
+   0.443,
+   0.711
+  ],
+  "rough": [
+   0.53,
+   0.94
+  ],
+  "colour": [
+   "a36d27",
+   "d8a42c",
+   "f0cc51",
+   "f9ee9f"
+  ],
+  "optics": [
+   1.44,
+   0.11,
+   0.39,
+   0.04,
+   0
+  ],
+  "program": "fungus_tubes",
+  "profile": {
+   "count": 5,
+   "warp": 0.136,
+   "shape": "shelf",
+   "lobes": 5,
+   "angle": 2,
+   "heel": 0.159
+  },
+  "support": {
+   "asset": "Oak",
+   "uuid": "0d09f121-0ee2-5aca-ae5f-6c734f8787ea",
+   "book": "Courses",
+   "kind": "support",
+   "digest": "b5ad613303afe66f58968c7f94632ba781b71e21cb80c27ad3ecca40d969699b"
+  },
+  "componentId": "6efee615-b956-5851-9c71-5e0f3771eae1",
+  "frame": "6c4ea6a0-9844-5cd8-9d0f-fdb931757f1d",
+  "layerId": "d02c36d6-fdf9-5137-ac04-07097498a4ca",
+  "seat": "9a00c25d-acbf-5db1-b7bd-140d41fcea50",
+  "side": -1,
+  "viewId": "84d8503e-44f1-58eb-babb-939b3c2df3bf",
+  "opposite": "f49739dc-daf6-594b-baec-9a8235124b35",
+  "sources": [
+   "sulphur",
+   "brackets"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "moist"
+ },
+ {
+  "id": "InkcapSilk",
+  "item": "Inkcap, silk grey bell",
+  "family": "Inkcap",
+  "anatomy": "Fawn cap and separate lamellae",
+  "basis": "Paler earlier bell with incipient splits",
+  "mark": "Pale rubbed crown and darker sharp rim",
+  "feature": "Narrow grooves broaden towards the lower hem",
+  "usage": "Leaf litter beneath the garden gate",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   38,
+   41,
+   0.84
+  ],
+  "scaleMm": [
+   9.2,
+   1.3,
+   0.14
+  ],
+  "position": [
+   0.5,
+   0.534,
+   0.37,
+   0.416
+  ],
+  "rough": [
+   0.45,
+   0.91
+  ],
+  "colour": [
+   "221c1c",
+   "615046",
+   "978672",
+   "d1c6ac"
+  ],
+  "optics": [
+   1.45,
+   0.08,
+   0.28,
+   0.18,
+   0.015
+  ],
+  "program": "fungus_hood",
+  "profile": {
+   "count": 28,
+   "warp": 0.066,
+   "shape": "bell",
+   "lobes": 8,
+   "angle": 0,
+   "spread": 1.42,
+   "ink": 0.82
+  },
+  "support": {
+   "asset": "LeafLitter",
+   "uuid": "57b5b016-bedc-52a4-be4f-4b735b87a82a",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "553aa837d04b6559af65b03ff64857c5ceff55de2621dce230822f67bdd9b32b"
+  },
+  "componentId": "a8af06ea-6139-5a34-ba35-f1508efbc31c",
+  "frame": "87d2f339-f54a-5f9f-8bde-f5486d30f0e4",
+  "layerId": "bff289c9-62b6-5fb1-9c6e-6933994fbb7f",
+  "seat": "ed7d83ee-0a87-596e-a628-5dfe1bdb4b04",
+  "side": 1,
+  "viewId": "2ab315cf-59e5-5388-a0c6-30727720576e",
+  "opposite": "00546025-aa1b-5b4b-bb1d-401cda7967dd",
+  "sources": [
+   "inkcap"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "damp"
+ },
+ {
+  "id": "InkcapGill",
+  "item": "Inkcap, pale gill fan",
+  "family": "Inkcap",
+  "anatomy": "Fawn cap and separate lamellae",
+  "basis": "Paler earlier bell with incipient splits",
+  "mark": "Pale grey blades with tan creases",
+  "feature": "Interstitial short blades towards outer edge",
+  "usage": "Leaf litter beneath the garden gate",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   38,
+   41,
+   1.44
+  ],
+  "scaleMm": [
+   9.2,
+   1.3,
+   0.14
+  ],
+  "position": [
+   0.5,
+   0.534,
+   0.37,
+   0.416
+  ],
+  "rough": [
+   0.22,
+   0.68
+  ],
+  "colour": [
+   "38292b",
+   "75584a",
+   "b8a188",
+   "e5dac2"
+  ],
+  "optics": [
+   1.4,
+   0.33,
+   0.32,
+   0.34,
+   0.12
+  ],
+  "program": "fungus_gills",
+  "profile": {
+   "count": 28,
+   "warp": 0.066,
+   "shape": "bell",
+   "lobes": 8,
+   "angle": 0,
+   "spread": 1.42,
+   "ink": 0.82
+  },
+  "support": {
+   "asset": "LeafLitter",
+   "uuid": "57b5b016-bedc-52a4-be4f-4b735b87a82a",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "553aa837d04b6559af65b03ff64857c5ceff55de2621dce230822f67bdd9b32b"
+  },
+  "componentId": "a8af06ea-6139-5a34-ba35-f1508efbc31c",
+  "frame": "87d2f339-f54a-5f9f-8bde-f5486d30f0e4",
+  "layerId": "cf7f38a8-d43e-5505-9b27-30ccfd7addad",
+  "seat": "ed7d83ee-0a87-596e-a628-5dfe1bdb4b04",
+  "side": -1,
+  "viewId": "00546025-aa1b-5b4b-bb1d-401cda7967dd",
+  "opposite": "2ab315cf-59e5-5388-a0c6-30727720576e",
+  "sources": [
+   "inkcap"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "damp"
+ },
+ {
+  "id": "InkcapSplit",
+  "item": "Inkcap, split graphite cap",
+  "family": "Inkcap",
+  "anatomy": "Pleated grey cap and darkening gills",
+  "basis": "A splitting bell has blackened lamellae at the edge",
+  "mark": "Faint silky stripes and an advancing black margin",
+  "feature": "Groove breaks on an open skirt",
+  "usage": "In rich soil against a shaded garden fence",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   58,
+   49,
+   1.23
+  ],
+  "scaleMm": [
+   11.8,
+   2.21,
+   0.18
+  ],
+  "position": [
+   0.5,
+   0.557,
+   0.402,
+   0.4
+  ],
+  "rough": [
+   0.15,
+   0.65
+  ],
+  "colour": [
+   "110f14",
+   "41373c",
+   "736765",
+   "aaa091"
+  ],
+  "optics": [
+   1.4,
+   0.18,
+   0.63,
+   0.29,
+   0.2
+  ],
+  "program": "fungus_hood",
+  "profile": {
+   "count": 34,
+   "warp": 0.132,
+   "shape": "bell",
+   "lobes": 10,
+   "angle": 0,
+   "spread": 1.47,
+   "ink": 0.568
+  },
+  "support": {
+   "asset": "SandyLoam",
+   "uuid": "25519df8-1385-54f1-afb9-f070803407f8",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "cf0f9eb98f88edff400e6a7d55e6eb5f8a7c479c6218a862ddf7f8b41745a633"
+  },
+  "componentId": "9f043607-cd7e-543f-aca3-ccd44abe80d6",
+  "frame": "da556893-5919-5dd1-935d-06e72b2852c9",
+  "layerId": "6dceeba6-de65-5a55-847e-367251206d6f",
+  "seat": "c6e303ab-6b8d-510d-87fd-760087b0afd3",
+  "side": 1,
+  "viewId": "e6072a51-c756-5536-b560-dc43c6ee5978",
+  "opposite": "85a0fc25-452f-5789-b46a-9050b8063593",
+  "sources": [
+   "inkcap"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "damp"
+ },
+ {
+  "id": "InkcapBlack",
+  "item": "Inkcap, darkening blade edges",
+  "family": "Inkcap",
+  "anatomy": "Pleated grey cap and darkening gills",
+  "basis": "A splitting bell has blackened lamellae at the edge",
+  "mark": "Black edge wicking between chestnut blades",
+  "feature": "Long and short lamellae above divided hem",
+  "usage": "In rich soil against a shaded garden fence",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   58,
+   49,
+   1.91
+  ],
+  "scaleMm": [
+   11.8,
+   2.21,
+   0.18
+  ],
+  "position": [
+   0.5,
+   0.557,
+   0.402,
+   0.4
+  ],
+  "rough": [
+   0.22,
+   0.68
+  ],
+  "colour": [
+   "090912",
+   "34222b",
+   "694146",
+   "c3ada0"
+  ],
+  "optics": [
+   1.4,
+   0.33,
+   0.32,
+   0.34,
+   0.12
+  ],
+  "program": "fungus_gills",
+  "profile": {
+   "count": 34,
+   "warp": 0.132,
+   "shape": "bell",
+   "lobes": 10,
+   "angle": 0,
+   "spread": 1.47,
+   "ink": 0.568
+  },
+  "support": {
+   "asset": "SandyLoam",
+   "uuid": "25519df8-1385-54f1-afb9-f070803407f8",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "cf0f9eb98f88edff400e6a7d55e6eb5f8a7c479c6218a862ddf7f8b41745a633"
+  },
+  "componentId": "9f043607-cd7e-543f-aca3-ccd44abe80d6",
+  "frame": "da556893-5919-5dd1-935d-06e72b2852c9",
+  "layerId": "354ef9d6-be67-50f3-81d5-b7217db5a04c",
+  "seat": "c6e303ab-6b8d-510d-87fd-760087b0afd3",
+  "side": -1,
+  "viewId": "85a0fc25-452f-5789-b46a-9050b8063593",
+  "opposite": "e6072a51-c756-5536-b560-dc43c6ee5978",
+  "sources": [
+   "inkcap"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "damp"
+ },
+ {
+  "id": "InkcapRag",
+  "item": "Inkcap, sagging black fringe",
+  "family": "Inkcap",
+  "anatomy": "Collapsed skirt with a wet dark hem",
+  "basis": "Advanced melting exposes truncated black gills",
+  "mark": "Soft graphite ridges over folded indigo-black areas",
+  "feature": "Diverging deep splits and scalloped cut",
+  "usage": "Soft wood chips at the foot of a stump",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   63,
+   38,
+   1.51
+  ],
+  "scaleMm": [
+   10.7,
+   1.82,
+   0.128
+  ],
+  "position": [
+   0.489,
+   0.552,
+   0.41,
+   0.39
+  ],
+  "rough": [
+   0.15,
+   0.65
+  ],
+  "colour": [
+   "07070e",
+   "1c1922",
+   "53443b",
+   "918376"
+  ],
+  "optics": [
+   1.4,
+   0.18,
+   0.63,
+   0.29,
+   0.2
+  ],
+  "program": "fungus_hood",
+  "profile": {
+   "count": 42,
+   "warp": 0.184,
+   "shape": "bell",
+   "lobes": 13,
+   "angle": 0,
+   "spread": 1.29,
+   "ink": 0.39
+  },
+  "support": {
+   "asset": "WoodShavings",
+   "uuid": "6e4f281f-0240-5bc0-84de-a5699f4faf64",
+   "book": "Residues",
+   "kind": "support",
+   "digest": "a0da44e9d4e02866d243ef1fed9d927c2c386966ece87f4e6fc3303abcfd2b5c"
+  },
+  "componentId": "50783d46-18ae-53ed-91d2-125d32575e5c",
+  "frame": "2779c334-0bdc-5881-8991-294afb10e639",
+  "layerId": "fb9d5de8-59ae-5d1a-a297-f510347445fe",
+  "seat": "88d907fb-d049-517d-bc29-0b896bdb65a6",
+  "side": 1,
+  "viewId": "b2c50a18-a344-59d6-b975-adbec8d04889",
+  "opposite": "5f4d7b34-1a34-57ae-ba60-b1e5982b3830",
+  "sources": [
+   "inkcap"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "collapsing"
+ },
+ {
+  "id": "InkcapLiquor",
+  "item": "Inkcap, collapsing gill bases",
+  "family": "Inkcap",
+  "anatomy": "Collapsed skirt with a wet dark hem",
+  "basis": "Advanced melting exposes truncated black gills",
+  "mark": "Dark adherent residue and purple brown folds",
+  "feature": "Short interrupted teeth and low lamellae",
+  "usage": "Soft wood chips at the foot of a stump",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   63,
+   38,
+   1.14
+  ],
+  "scaleMm": [
+   10.7,
+   1.82,
+   0.128
+  ],
+  "position": [
+   0.489,
+   0.552,
+   0.41,
+   0.39
+  ],
+  "rough": [
+   0.22,
+   0.68
+  ],
+  "colour": [
+   "07060b",
+   "1b101e",
+   "4a2c34",
+   "876d64"
+  ],
+  "optics": [
+   1.4,
+   0.33,
+   0.32,
+   0.34,
+   0.12
+  ],
+  "program": "fungus_gills",
+  "profile": {
+   "count": 42,
+   "warp": 0.184,
+   "shape": "bell",
+   "lobes": 13,
+   "angle": 0,
+   "spread": 1.29,
+   "ink": 0.39
+  },
+  "support": {
+   "asset": "WoodShavings",
+   "uuid": "6e4f281f-0240-5bc0-84de-a5699f4faf64",
+   "book": "Residues",
+   "kind": "support",
+   "digest": "a0da44e9d4e02866d243ef1fed9d927c2c386966ece87f4e6fc3303abcfd2b5c"
+  },
+  "componentId": "50783d46-18ae-53ed-91d2-125d32575e5c",
+  "frame": "2779c334-0bdc-5881-8991-294afb10e639",
+  "layerId": "77ff2bb3-5795-526b-9e84-e9b9904f4139",
+  "seat": "88d907fb-d049-517d-bc29-0b896bdb65a6",
+  "side": -1,
+  "viewId": "5f4d7b34-1a34-57ae-ba60-b1e5982b3830",
+  "opposite": "b2c50a18-a344-59d6-b975-adbec8d04889",
+  "sources": [
+   "inkcap"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "collapsing"
+ },
+ {
+  "id": "EarConcha",
+  "item": "Jelly ear, wet folded bowl",
+  "family": "Jelly ear",
+  "anatomy": "Gelatinous folds with a soft hair-bearing exterior",
+  "basis": "Older lobed ears have different textures on the two faces",
+  "mark": "Reddish violet translucent sheen",
+  "feature": "Forked inner ridges and a raised rolled lip",
+  "usage": "Along the side of a fallen branch",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   68,
+   49,
+   3.7
+  ],
+  "scaleMm": [
+   15.2,
+   3.1,
+   0.191
+  ],
+  "position": [
+   0.49,
+   0.506,
+   0.38,
+   0.416
+  ],
+  "rough": [
+   0.14,
+   0.43
+  ],
+  "colour": [
+   "38141c",
+   "61272d",
+   "944838",
+   "c48663"
+  ],
+  "optics": [
+   1.39,
+   0.38,
+   1.3,
+   0.03,
+   0.25
+  ],
+  "program": "fungus_cup",
+  "profile": {
+   "count": 9,
+   "warp": 0.197,
+   "shape": "ear",
+   "lobes": 3,
+   "angle": -23
+  },
+  "support": {
+   "asset": "DryBark",
+   "uuid": "2dea05a9-21a3-56be-9576-8a464b35b38e",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "c6e6a8ee880f076f8ff54b2eb6a4dec991b8ad800b88a5824a35c0960a798341"
+  },
+  "componentId": "2ee084c8-be10-53a3-a52d-eaf400649841",
+  "frame": "b68bd02a-0c84-5dbe-b896-4f083a661d37",
+  "layerId": "b37a854e-b208-504a-a4f7-d6bdeb4ff7d4",
+  "seat": "6fd2a56c-64a1-549b-b282-53e8f063264e",
+  "side": 1,
+  "viewId": "acf84e8d-8738-51d3-9bfa-3b8a0724b57d",
+  "opposite": "c7697a8a-f54b-505d-ba4a-c9eace498c22",
+  "sources": [
+   "ear"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "hydrated"
+ },
+ {
+  "id": "EarTomentum",
+  "item": "Jelly ear, fine haired back",
+  "family": "Jelly ear",
+  "anatomy": "Gelatinous folds with a soft hair-bearing exterior",
+  "basis": "Older lobed ears have different textures on the two faces",
+  "mark": "Light cinnamon nap with a dark foot",
+  "feature": "Short hairs climb the outer curve",
+  "usage": "Along the side of a fallen branch",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   68,
+   49,
+   1.7
+  ],
+  "scaleMm": [
+   15.2,
+   3.1,
+   0.191
+  ],
+  "position": [
+   0.49,
+   0.506,
+   0.38,
+   0.416
+  ],
+  "rough": [
+   0.54,
+   0.96
+  ],
+  "colour": [
+   "341e1c",
+   "684337",
+   "a66f55",
+   "d6a172"
+  ],
+  "optics": [
+   1.43,
+   0.12,
+   0.4,
+   0.26,
+   0
+  ],
+  "program": "fungus_fleece",
+  "profile": {
+   "count": 9,
+   "warp": 0.197,
+   "shape": "ear",
+   "lobes": 3,
+   "angle": -23
+  },
+  "support": {
+   "asset": "DryBark",
+   "uuid": "2dea05a9-21a3-56be-9576-8a464b35b38e",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "c6e6a8ee880f076f8ff54b2eb6a4dec991b8ad800b88a5824a35c0960a798341"
+  },
+  "componentId": "2ee084c8-be10-53a3-a52d-eaf400649841",
+  "frame": "b68bd02a-0c84-5dbe-b896-4f083a661d37",
+  "layerId": "9f18e5c7-435a-5d7d-b7d5-a6f258c2361e",
+  "seat": "6fd2a56c-64a1-549b-b282-53e8f063264e",
+  "side": -1,
+  "viewId": "c7697a8a-f54b-505d-ba4a-c9eace498c22",
+  "opposite": "acf84e8d-8738-51d3-9bfa-3b8a0724b57d",
+  "sources": [
+   "ear"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "hydrated"
+ },
+ {
+  "id": "EarBasin",
+  "item": "Jelly ear, shallow fruit cup",
+  "family": "Jelly ear",
+  "anatomy": "Shallow gelatinous cup with short brown hairs",
+  "basis": "Young cupped form before lobes deepen",
+  "mark": "Dark red-brown gelatinous face",
+  "feature": "Low forks in an uneven open cup",
+  "usage": "Underside of a peeling branch",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   41,
+   37,
+   1.6
+  ],
+  "scaleMm": [
+   8.6,
+   1.66,
+   0.15
+  ],
+  "position": [
+   0.48,
+   0.476,
+   0.376,
+   0.418
+  ],
+  "rough": [
+   0.14,
+   0.43
+  ],
+  "colour": [
+   "2d141e",
+   "512331",
+   "80383e",
+   "ab6454"
+  ],
+  "optics": [
+   1.39,
+   0.38,
+   1.3,
+   0.03,
+   0.25
+  ],
+  "program": "fungus_cup",
+  "profile": {
+   "count": 5,
+   "warp": 0.094,
+   "shape": "ear",
+   "lobes": 4,
+   "angle": 16
+  },
+  "support": {
+   "asset": "PeelingBark",
+   "uuid": "58e68cd8-026c-5b5c-840c-bd5188964e7b",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "dbd3ece6508aa3396c1d9b11276bcb9c6226b7c20c36d5f5f5274a247008800b"
+  },
+  "componentId": "c6154fb7-46f0-5459-a0ec-353f80ad5ab4",
+  "frame": "76642d52-e8bc-529c-b821-023cf3251b33",
+  "layerId": "f7130f40-63b2-5fee-b04d-4f01c605fdd2",
+  "seat": "eed24501-ec27-5d25-b2f6-276992dec711",
+  "side": 1,
+  "viewId": "94642ef1-d7c3-53a0-91b7-6932784e59df",
+  "opposite": "b510dfd5-bf63-5824-a6f3-4c917becc762",
+  "sources": [
+   "ear"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "hydrated"
+ },
+ {
+  "id": "EarLint",
+  "item": "Jelly ear, downy return",
+  "family": "Jelly ear",
+  "anatomy": "Shallow gelatinous cup with short brown hairs",
+  "basis": "Young cupped form before lobes deepen",
+  "mark": "Fawn down and shallow radial creases",
+  "feature": "Fine short down outside the cup",
+  "usage": "Underside of a peeling branch",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   41,
+   37,
+   0.76
+  ],
+  "scaleMm": [
+   8.6,
+   1.66,
+   0.15
+  ],
+  "position": [
+   0.48,
+   0.476,
+   0.376,
+   0.418
+  ],
+  "rough": [
+   0.54,
+   0.96
+  ],
+  "colour": [
+   "3e2029",
+   "67383c",
+   "97625a",
+   "c29272"
+  ],
+  "optics": [
+   1.43,
+   0.12,
+   0.4,
+   0.26,
+   0
+  ],
+  "program": "fungus_fleece",
+  "profile": {
+   "count": 5,
+   "warp": 0.094,
+   "shape": "ear",
+   "lobes": 4,
+   "angle": 16
+  },
+  "support": {
+   "asset": "PeelingBark",
+   "uuid": "58e68cd8-026c-5b5c-840c-bd5188964e7b",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "dbd3ece6508aa3396c1d9b11276bcb9c6226b7c20c36d5f5f5274a247008800b"
+  },
+  "componentId": "c6154fb7-46f0-5459-a0ec-353f80ad5ab4",
+  "frame": "76642d52-e8bc-529c-b821-023cf3251b33",
+  "layerId": "ae29d382-0e2c-5ece-96a3-3ab568fadd71",
+  "seat": "eed24501-ec27-5d25-b2f6-276992dec711",
+  "side": -1,
+  "viewId": "b510dfd5-bf63-5824-a6f3-4c917becc762",
+  "opposite": "94642ef1-d7c3-53a0-91b7-6932784e59df",
+  "sources": [
+   "ear"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "hydrated"
+ },
+ {
+  "id": "ElfcupScarlet",
+  "item": "Elfcup, scarlet interior",
+  "family": "Scarlet elfcup",
+  "anatomy": "Scarlet inner cup and pale downy underside",
+  "basis": "A smooth scarlet inner surface contrasts with the paler outer one",
+  "mark": "Luminous scarlet with darker recess",
+  "feature": "Continuous lining to a turned lip",
+  "usage": "Fallen damp wood among leaf litter",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   39,
+   33,
+   1.21
+  ],
+  "scaleMm": [
+   6.7,
+   1.12,
+   0.114
+  ],
+  "position": [
+   0.52,
+   0.489,
+   0.427,
+   0.384
+  ],
+  "rough": [
+   0.21,
+   0.48
+  ],
+  "colour": [
+   "650f12",
+   "a51914",
+   "dd301f",
+   "ff7751"
+  ],
+  "optics": [
+   1.41,
+   0.22,
+   0.67,
+   0.045,
+   0.16
+  ],
+  "program": "fungus_cup",
+  "profile": {
+   "count": 4,
+   "warp": 0.087,
+   "shape": "cup",
+   "lobes": 5,
+   "angle": 7
+  },
+  "support": {
+   "asset": "RottenWood",
+   "uuid": "04f6e438-74a0-5fda-aa86-fd8d75eefacc",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "5a9404a2c26d103fc78dcd5cf8be991e7986e1712097a61218908c37e988147e"
+  },
+  "componentId": "d9d85cb8-549a-5d03-9b5c-7d74ac5ab921",
+  "frame": "38235d2c-9b30-50e2-80f7-4bf9dc5f3998",
+  "layerId": "e3db6c03-727f-5dd6-a53a-2f2f660488a1",
+  "seat": "b2a3da6b-a3c2-5274-bcd2-a081203b53a1",
+  "side": 1,
+  "viewId": "938af26d-e645-5893-aa40-1d34e592101c",
+  "opposite": "96a94fea-5f6a-5921-8d1e-39e47a904d20",
+  "sources": [
+   "cup",
+   "rot"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "damp"
+ },
+ {
+  "id": "ElfcupPale",
+  "item": "Elfcup, pale downy shell",
+  "family": "Scarlet elfcup",
+  "anatomy": "Scarlet inner cup and pale downy underside",
+  "basis": "A smooth scarlet inner surface contrasts with the paler outer one",
+  "mark": "Warm pink felt with flecks of ivory",
+  "feature": "Pale fine exterior fibres under the rim",
+  "usage": "Fallen damp wood among leaf litter",
+  "heading": "+U across the fan. +V from host towards free rim. +N towards the crown.",
+  "uvMm": [
+   39,
+   33,
+   0.52
+  ],
+  "scaleMm": [
+   6.7,
+   1.12,
+   0.114
+  ],
+  "position": [
+   0.52,
+   0.489,
+   0.427,
+   0.384
+  ],
+  "rough": [
+   0.42,
+   0.84
+  ],
+  "colour": [
+   "84493a",
+   "b97d67",
+   "e1b090",
+   "f3d6b1"
+  ],
+  "optics": [
+   1.43,
+   0.27,
+   0.48,
+   0.22,
+   0.01
+  ],
+  "program": "fungus_fleece",
+  "profile": {
+   "count": 4,
+   "warp": 0.087,
+   "shape": "cup",
+   "lobes": 5,
+   "angle": 7
+  },
+  "support": {
+   "asset": "RottenWood",
+   "uuid": "04f6e438-74a0-5fda-aa86-fd8d75eefacc",
+   "book": "Ground",
+   "kind": "support",
+   "digest": "5a9404a2c26d103fc78dcd5cf8be991e7986e1712097a61218908c37e988147e"
+  },
+  "componentId": "d9d85cb8-549a-5d03-9b5c-7d74ac5ab921",
+  "frame": "38235d2c-9b30-50e2-80f7-4bf9dc5f3998",
+  "layerId": "39d6621e-fb4b-55a8-b5e5-4d44be6a924e",
+  "seat": "b2a3da6b-a3c2-5274-bcd2-a081203b53a1",
+  "side": -1,
+  "viewId": "96a94fea-5f6a-5921-8d1e-39e47a904d20",
+  "opposite": "938af26d-e645-5893-aa40-1d34e592101c",
+  "sources": [
+   "cup",
+   "rot"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "damp"
+ }
+]

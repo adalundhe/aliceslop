@@ -44,6 +44,9 @@ def issued(row, view, receipt, path, side):
                 ('domain',view['domain']),('scene',view['scene']),('registration',row['digest']),
                 ('colour',view['colour']),('detail',view['detail']),('maya','2027')]:
         checked(receipt[k]==v,'Different plate '+k)
+    if index.coverage_mode(row)=='cutout':
+        checked(receipt.get('coverageMode')=='cutout' and
+                receipt.get('coveragePlug')==view['coveragePlug'],'Replaced aperture')
     checked(len(receipt['cm'])==3 and all(abs(a-b)<1.e-4 for a,b in zip(receipt['cm'],view['cm'])),
             'Changed physical extent')
     checked(digest(path)==receipt['digest'] and path.stat().st_size==receipt['size'],'Different body')
@@ -66,10 +69,12 @@ def collect(root, book, side, keys, pitch):
     def verify(mode):
         seen=index.document(plain(folder/(mode+str(pitch))/'Checked.json'))
         checked(seen['book']==book and seen['scene']==sceneDigest and seen['side']==pitch and
-                str(seen['versions']['maya'])=='2027' and seen['negativeChecks']==3,
+                str(seen['versions']['maya'])=='2027' and seen['negativeChecks']==index.expected_checks(signed),
                 'Missing reopen evidence')
         checked([(r['key'],r['uuid']) for r in signed]==[(v['key'],v['uuid']) for v in seen['outputs']],
                 'Incomplete graph')
+        for row,readback in zip(signed,seen['outputs']):
+            index.check_reading(row,readback,pitch)
         return seen
     checked(verify('author')==verify('review'),'Changed reopened graph')
     slots=[]; prints=[]; rejects=0
@@ -78,6 +83,9 @@ def collect(root, book, side, keys, pitch):
         view=index.link(row,nodes,plugs)
         view.update(scene=sceneDigest,register=row['digest'],opacity=row['opacity'],
                     key=key,book=book,uuid=row['uuid'])
+        if 'layerUuid' in row or row.get('coverageMode')=='cutout':
+            view.update(index.section_identity(row))
+            view.update(placementRules=row['placementRules'],orientation=row['orientation'])
         slots.append(view)
         if key not in keys:continue
         source=plain(root/('Print'+str(side))/book/(key+'.pnt'))
@@ -89,13 +97,17 @@ def collect(root, book, side, keys, pitch):
             broken[kind]=[] if kind=='cm' else None
             fail(lambda:issued(row,view,broken,source,side))
             rejects+=1
+        if index.coverage_mode(row)=='cutout':
+            for kind in ('coverageMode','coveragePlug'):
+                fail(lambda:issued(row,view,dict(receipt,**{kind:None}),source,side))
+                rejects+=1
         ident=UUID(row['uuid'])
         lot=1 # initial printing, deliberately independent from the master
         channels=[derive_uuid(f'tex:stock/{ident}/{lot}/{t}').hex() for t in ('colour-coverage','height-roughness')]
         prints.append(dict(view,lot=lot,side=side,channels=channels,scenePath=str(scene),
                           chartPath=str(source),receiptPath=str(receiptPath),registrationPath=str(reg),
                           registration=row['digest'],checksum=receipt['checksum'],digest=receipt['digest'],
-                          coverageMode='opaqueBacked' if view['domain']=='surfaceHeight' else 'opticalThickness'))
+                          coverageMode=index.coverage_mode(row)))
     checked(len(prints)==len(keys) and set(r['key'] for r in prints)==set(keys),'Missing selected chart')
     checked(package.bind(slots)==package.bind(slots[::-1]),'Sorted identity')
     fail(lambda:package.bind(slots+[slots[0]]))

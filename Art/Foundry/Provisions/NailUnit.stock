@@ -1,0 +1,422 @@
+[
+ {
+  "id": "DigitBed",
+  "item": "thumbnail, soft nail bed",
+  "family": "Nail unit",
+  "anatomy": "Nail bed and translucent plate viewed from above",
+  "basis": "The nail sits on a longitudinally ridged bed. The distal portion of the matrix shows through the plate",
+  "mark": "Pigment ends at the attached margin",
+  "feature": "Pale proximal lunula crossing the longitudinal ridges",
+  "usage": "Distal thumbnail",
+  "heading": "+U across the nail. +V runs towards the free edge. +N faces out from the bed.",
+  "uvMm": [
+   17.41,
+   19.5,
+   0.18
+  ],
+  "scaleMm": [
+   7.55,
+   0.681,
+   0.086
+  ],
+  "position": [
+   0.448,
+   0.04,
+   0.412,
+   0.216
+  ],
+  "rough": [
+   0.27,
+   0.58
+  ],
+  "colour": [
+   "7a302f",
+   "a15448",
+   "cd8276",
+   "e7b0a1"
+  ],
+  "optics": [
+   1.399,
+   0.422,
+   0.83,
+   0.145,
+   0.027
+  ],
+  "program": "skin_bed",
+  "profile": {
+   "count": 29,
+   "warp": 0.094,
+   "tip": 0.749,
+   "bearing": 2.1
+  },
+  "support": null,
+  "componentId": "1c03af58-c2ab-59b8-bb4d-ce42bed89d69",
+  "frame": "3e9682c2-7bc9-53e2-8561-9f4fdfce4815",
+  "layerId": "91399712-5a49-5821-beda-3537fef14d23",
+  "seat": "3478798b-69f7-551d-afbc-2bc00cde22d7",
+  "side": 1,
+  "viewId": "3844af88-2e6b-562e-88c5-eaef3fb0cc96",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "nail",
+   "nailunit",
+   "keratin"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "resting"
+ },
+ {
+  "id": "DigitPlate",
+  "item": "thumbnail, keratin plate",
+  "family": "Nail unit",
+  "anatomy": "Nail bed and translucent plate viewed from above",
+  "basis": "The nail sits on a longitudinally ridged bed. The distal portion of the matrix shows through the plate",
+  "mark": "Translucent horn with a lightly worn lip",
+  "feature": "Longitudinal fluting, arch and unsupported free edge",
+  "usage": "Distal thumbnail",
+  "heading": "+U across the nail. +V runs towards the free edge. +N faces out from the bed.",
+  "uvMm": [
+   17.41,
+   19.5,
+   0.196
+  ],
+  "scaleMm": [
+   7.55,
+   0.681,
+   0.086
+  ],
+  "position": [
+   0.448,
+   0.04,
+   0.412,
+   0.216
+  ],
+  "rough": [
+   0.198,
+   0.551
+  ],
+  "colour": [
+   "bc8971",
+   "cca284",
+   "e7cdaa",
+   "f5ebd9"
+  ],
+  "optics": [
+   1.518,
+   0.133,
+   0.31,
+   0.37,
+   0.051
+  ],
+  "program": "skin_plate",
+  "profile": {
+   "count": 29,
+   "warp": 0.094,
+   "tip": 0.749,
+   "bearing": 2.1,
+   "solidTransmission": {
+    "referenceMm": 0.57,
+    "amount": 0.668
+   }
+  },
+  "support": null,
+  "componentId": "1c03af58-c2ab-59b8-bb4d-ce42bed89d69",
+  "frame": "3e9682c2-7bc9-53e2-8561-9f4fdfce4815",
+  "layerId": "015b696c-6d15-5ee4-abd1-3080c9bad8dd",
+  "seat": "3478798b-69f7-551d-afbc-2bc00cde22d7",
+  "side": 1,
+  "viewId": "d625075e-3dac-58c2-8163-82ea49d7f507",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "nail",
+   "nailunit",
+   "keratin"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "resting"
+ },
+ {
+  "id": "SmallDigitBed",
+  "item": "little fingernail, soft nail bed",
+  "family": "Nail unit",
+  "anatomy": "Nail bed and translucent plate viewed from above",
+  "basis": "The nail sits on a longitudinally ridged bed. The distal portion of the matrix shows through the plate",
+  "mark": "Pigment ends at the attached margin",
+  "feature": "Pale proximal lunula crossing the longitudinal ridges",
+  "usage": "Distal little fingernail",
+  "heading": "+U across the nail. +V runs towards the free edge. +N faces out from the bed.",
+  "uvMm": [
+   9.4,
+   13.7,
+   0.18
+  ],
+  "scaleMm": [
+   5.712,
+   0.483,
+   0.077
+  ],
+  "position": [
+   0.466,
+   0.027,
+   0.411,
+   0.157
+  ],
+  "rough": [
+   0.27,
+   0.58
+  ],
+  "colour": [
+   "4c2220",
+   "853d37",
+   "ac6351",
+   "e3a383"
+  ],
+  "optics": [
+   1.399,
+   0.422,
+   0.83,
+   0.145,
+   0.027
+  ],
+  "program": "skin_bed",
+  "profile": {
+   "count": 32,
+   "warp": 0.094,
+   "tip": 0.828,
+   "bearing": -4.6
+  },
+  "support": null,
+  "componentId": "5e6103d8-4225-5be1-90a0-913b0bdb6d70",
+  "frame": "0ba6d3ea-df3c-5f3b-977e-f41ec4f20d7e",
+  "layerId": "1af0354a-e233-56f0-ab22-6002840d7a00",
+  "seat": "68376e1b-d3d9-51f1-98a9-eacfb9c2f630",
+  "side": 1,
+  "viewId": "7df272f7-e54a-5345-9c43-e1004213fc01",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "nail",
+   "nailunit",
+   "keratin"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "resting"
+ },
+ {
+  "id": "SmallDigitPlate",
+  "item": "little fingernail, keratin plate",
+  "family": "Nail unit",
+  "anatomy": "Nail bed and translucent plate viewed from above",
+  "basis": "The nail sits on a longitudinally ridged bed. The distal portion of the matrix shows through the plate",
+  "mark": "Translucent horn with a lightly worn lip",
+  "feature": "Longitudinal fluting, arch and unsupported free edge",
+  "usage": "Distal little fingernail",
+  "heading": "+U across the nail. +V runs towards the free edge. +N faces out from the bed.",
+  "uvMm": [
+   9.4,
+   13.7,
+   0.196
+  ],
+  "scaleMm": [
+   5.712,
+   0.483,
+   0.077
+  ],
+  "position": [
+   0.466,
+   0.027,
+   0.411,
+   0.157
+  ],
+  "rough": [
+   0.198,
+   0.551
+  ],
+  "colour": [
+   "b19983",
+   "c0a58c",
+   "e6ceb8",
+   "f2e6d9"
+  ],
+  "optics": [
+   1.518,
+   0.133,
+   0.31,
+   0.37,
+   0.051
+  ],
+  "program": "skin_plate",
+  "profile": {
+   "count": 32,
+   "warp": 0.094,
+   "tip": 0.828,
+   "bearing": -4.6,
+   "solidTransmission": {
+    "referenceMm": 0.407,
+    "amount": 0.705
+   }
+  },
+  "support": null,
+  "componentId": "5e6103d8-4225-5be1-90a0-913b0bdb6d70",
+  "frame": "0ba6d3ea-df3c-5f3b-977e-f41ec4f20d7e",
+  "layerId": "0f274ddb-6672-542f-935a-bc91cc01af10",
+  "seat": "68376e1b-d3d9-51f1-98a9-eacfb9c2f630",
+  "side": 1,
+  "viewId": "20db1810-37e9-5ea4-8e7d-933d153330aa",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "nail",
+   "nailunit",
+   "keratin"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "resting"
+ },
+ {
+  "id": "ToeDigitBed",
+  "item": "large toenail, soft nail bed",
+  "family": "Nail unit",
+  "anatomy": "Nail bed and translucent plate viewed from above",
+  "basis": "The nail sits on a longitudinally ridged bed. The distal portion of the matrix shows through the plate",
+  "mark": "Pigment ends at the attached margin",
+  "feature": "Pale proximal lunula crossing the longitudinal ridges",
+  "usage": "Distal large toenail",
+  "heading": "+U across the nail. +V runs towards the free edge. +N faces out from the bed.",
+  "uvMm": [
+   21.3,
+   18.54,
+   0.18
+  ],
+  "scaleMm": [
+   8.245,
+   1.37,
+   0.116
+  ],
+  "position": [
+   0.448,
+   0.04,
+   0.412,
+   0.216
+  ],
+  "rough": [
+   0.27,
+   0.58
+  ],
+  "colour": [
+   "422420",
+   "7b433c",
+   "ac6956",
+   "ca8d68"
+  ],
+  "optics": [
+   1.399,
+   0.422,
+   0.83,
+   0.145,
+   0.027
+  ],
+  "program": "skin_bed",
+  "profile": {
+   "count": 23,
+   "warp": 0.094,
+   "tip": 0.78,
+   "bearing": -6.32
+  },
+  "support": null,
+  "componentId": "bacff680-e0eb-5cc6-8320-42290dfdd4ba",
+  "frame": "a999aeae-4d7b-55ab-a706-b0111aa2d811",
+  "layerId": "8dc190c5-700b-5bf0-a632-1a5823770b9f",
+  "seat": "d972094c-5e24-5706-8139-a9ed14a57b12",
+  "side": 1,
+  "viewId": "ec5b5fba-290b-534a-ab5f-7dc0cc63fa4b",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "nail",
+   "nailunit",
+   "keratin"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "resting"
+ },
+ {
+  "id": "ToeDigitPlate",
+  "item": "large toenail, keratin plate",
+  "family": "Nail unit",
+  "anatomy": "Nail bed and translucent plate viewed from above",
+  "basis": "The nail sits on a longitudinally ridged bed. The distal portion of the matrix shows through the plate",
+  "mark": "Translucent horn with a lightly worn lip",
+  "feature": "Longitudinal fluting, arch and unsupported free edge",
+  "usage": "Distal large toenail",
+  "heading": "+U across the nail. +V runs towards the free edge. +N faces out from the bed.",
+  "uvMm": [
+   21.3,
+   18.54,
+   0.196
+  ],
+  "scaleMm": [
+   8.245,
+   1.37,
+   0.116
+  ],
+  "position": [
+   0.448,
+   0.04,
+   0.412,
+   0.216
+  ],
+  "rough": [
+   0.198,
+   0.551
+  ],
+  "colour": [
+   "997359",
+   "b08561",
+   "d6be90",
+   "f5e0c6"
+  ],
+  "optics": [
+   1.518,
+   0.133,
+   0.31,
+   0.37,
+   0.051
+  ],
+  "program": "skin_plate",
+  "profile": {
+   "count": 23,
+   "warp": 0.094,
+   "tip": 0.78,
+   "bearing": -6.32,
+   "solidTransmission": {
+    "referenceMm": 0.84,
+    "amount": 0.514
+   }
+  },
+  "support": null,
+  "componentId": "bacff680-e0eb-5cc6-8320-42290dfdd4ba",
+  "frame": "a999aeae-4d7b-55ab-a706-b0111aa2d811",
+  "layerId": "d1bb4bd3-9cab-50fd-8a67-86c3497f242b",
+  "seat": "d972094c-5e24-5706-8139-a9ed14a57b12",
+  "side": 1,
+  "viewId": "be8c2327-7b33-5b9c-895b-b0667cb6d147",
+  "opposite": null,
+  "sources": [
+   "skin",
+   "nail",
+   "nailunit",
+   "keratin"
+  ],
+  "pores": "unresolved",
+  "open": true,
+  "phase": "resting"
+ }
+]

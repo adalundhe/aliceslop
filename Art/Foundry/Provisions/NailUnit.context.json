@@ -1,0 +1,30 @@
+{
+ "book": "NailUnit",
+ "schema_version": 1,
+ "space": "4f5baa34-0254-4fe8-ad63-d9b9d0635b0b",
+ "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+ "limit": "The nail bed and hard translucent plate share a local frame. The opaque support ends before the plate. Transfer properties and thicknesses are authored. The rest-space preview is not a combined lit rendering.",
+ "evidence": {
+  "keratin": {
+   "source": "https://dermnetnz.org/cme/principles/structure-of-the-epidermis",
+   "scope": "Skin layers, pigment and appendages."
+  },
+  "nail": {
+   "source": "https://dermnetnz.org/cme/principles/examination-of-the-nails",
+   "scope": "Distinct plate and bed, surface fluting and separation."
+  },
+  "nailunit": {
+   "source": "https://www.ncbi.nlm.nih.gov/sites/books/NBK534769/?report=printable",
+   "scope": "Bed, plate, proximal and lateral folds and the pale moon."
+  },
+  "skin": {
+   "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "scope": "Thickness zones, fibres, epidermis and appendages."
+  }
+ },
+ "programs": [
+  "skin_bed",
+  "skin_plate"
+ ],
+ "cutout": true
+}

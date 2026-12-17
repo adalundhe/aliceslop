@@ -1,0 +1,32 @@
+{
+ "book": "TimberLoss",
+ "schema_version": 1,
+ "space": "4f5baa34-0254-4fe8-ad63-d9b9d0635b0b",
+ "units": "Physical spans, grains and relief in mm. Local charts in cm. Side in the fixed rest frame.",
+ "limit": "Wood-grain, colour and relief choices on a local damaged patch. Microscopic composition and strength are unresolved. No procedural gain or loss of liquid or wood mass.",
+ "evidence": {
+  "paint": {
+   "source": "https://www.newforestnpa.gov.uk/document/damp-rot-and-insect-attack/",
+   "scope": "Contrasts between darkened and bleached material. Pale-edged rust plates and grey threads on other materials."
+  },
+  "rot": {
+   "source": "https://www.spab.org.uk/advice/timber-decaying-fungi",
+   "scope": "Distinct white and brown damage to historic wood."
+  },
+  "spalt": {
+   "source": "https://www.wood-database.com/spalted-maple/",
+   "scope": "Early discoloration in maple including dark lines."
+  },
+  "strands": {
+   "source": "https://www.engineshed.scot/building-advice/building-materials/timber/",
+   "scope": "Timber cords at interfaces, former moisture history and loose crumbly timber."
+  }
+ },
+ "programs": [
+  "fungus_checks",
+  "fungus_split",
+  "fungus_strands",
+  "fungus_zone"
+ ],
+ "cutout": false
+}

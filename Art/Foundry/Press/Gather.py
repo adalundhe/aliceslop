@@ -13,6 +13,10 @@ import master
 from Plant import Plant
 from Stall import stock
 from master import c,verify,sampling,read,standalone,np
+def transmitted(record):
+    if 'layerUuid' in record:
+        return record['placementRules']['profile'].get('solidTransmission')
+
 def cortex(record):
     return (record.get('placementRules') or {}).get('film')
 
@@ -34,6 +38,12 @@ def verified_record(record):
                         subsurface=controls['subsurface'],subsurfaceScale=.1*controls['subsurfaceMm'])
     for k,v in expected.items():
         if abs(links[k]-v)>1.e-5:raise ValueError(n+'/'+k)
+    filmOptics=transmitted(record)
+    if filmOptics:
+        if (record['liquid'] or not c.isConnected(n+'Body.outColor',n+'.transmissionColor')
+           or abs(links['transmission']-filmOptics['amount'])>1.e-6
+           or abs(links['transmissionDepth']*10.-filmOptics['referenceMm'])>1.e-5):
+            raise ValueError('Lost graph for solid transmission '+n)
     perforated=record.get('coverageMode')=='cutout'
     if perforated:
         for a,b in [('Occupied.outColor','.opacity'),('Occupied.outColorR','Read.input1Z')]:
@@ -60,6 +70,12 @@ def issue(rows,f,factory):
     c.currentUnit(linear='cm')
     for i,record in enumerate(rows):
         master.material(i,record,graph_type=factory)
+        optic=transmitted(record)
+        if optic:
+            n='Material'+record['key']
+            c.connectAttr(n+'Body.outColor',n+'.transmissionColor')
+            c.setAttr(n+'.transmission',optic['amount'])
+            c.setAttr(n+'.transmissionDepth',optic['referenceMm']*.1)
         if record.get('coverageMode')=='cutout':
             n='Material'+record['key']
             c.connectAttr(n+'Occupied.outColor',n+'.opacity')
@@ -132,6 +148,18 @@ def attempt():
             sign=sha256(ch.tobytes()).hexdigest()
             if sign in seen[i] or np.ptp(ch)<.0001:raise RuntimeError((key,i,'constant or repeated field'))
             seen[i].add(sign)
+        if row.get('placementRules',{}).get('opposite'):
+            component=row['componentUuid']
+            if component in masks and not np.array_equal(alpha,masks[component]):
+                raise ValueError('Unregistered opposite face '+key)
+            masks[component]=alpha.copy()
+        if row['process'] in ('study_skin_plate','study_skin_bed'):
+            comp=row['componentUuid']
+            if row['process']=='study_skin_bed':masks[comp]=alpha.copy()
+            elif not only:
+                lower=masks.pop(comp)
+                if np.any(lower>alpha+.0002) or np.mean(alpha-lower)<.025:
+                    raise ValueError('Unregistered nail join '+key)
         if row['process'].startswith('vane_'):
             shape=row['placementRules']
             slot=shape['member']
@@ -164,6 +192,17 @@ def attempt():
         verified_record(rows[0]);verified_record(rows[-1])
     extra=0
     for row in rows:
+        if transmitted(row):
+            n='Material'+row['key']
+            attr=n+'.transmissionColor'
+            c.disconnectAttr(n+'Body.outColor',attr)
+            try:verified_record(row)
+            except ValueError as e:
+                if 'Lost graph for solid transmission' not in str(e):raise
+            else:raise ValueError('Unregistered solid accepted')
+            c.connectAttr(n+'Body.outColor',attr)
+            verified_record(row)
+            extra+=1
         if not cortex(row):continue
         n='Material'+row['key']
         dest=socket(n,'thinFilmThickness')
