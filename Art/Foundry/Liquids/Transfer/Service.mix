@@ -1,0 +1,15 @@
+# Registered study conditions. Formulations on the same carrier remain distinct from the carrier itself.
+# CarriageTin is the 80:20 wheel-grease design. Separating the 800g of supplied shop grease into oil and network is authored.
+CarriageTin|ExpressedFat|FatNetwork:126 Graphite:200|wheel
+WoolCup|MachineOil|FatGlobules:104 SoapNetwork:86 WaterParcel:24|cup
+FilledBox|FreshWater|SaponifiedFat:208 ChinaClay:193|box
+# Residues moving in a finite supply. Constant footprint and coverage are neither registered nor assumed.
+HearthSweep|FreshWater|Carbon:53 AshGrit:182 WoodCinders:78 MineralSalt:16|soil
+LampHood|MachineOil|Carbon:78 Iron:1.4 AcidSmuts:6.8|unctuous
+CoachSpatter|FreshWater|RoadDust:147 Carbon:63 Clay:136 Foliar:17 Grease:18|soil
+MuddyBoot|FreshWater|Clay:171 WoodCinders:6 RoadDust:320 Lint:13 Organic:82|marl
+SculleryScum|FreshWater|FatGlobules:201 Soap:42 Protein:11 Carbon:22 MineralSalt:7|cream
+SumpSettling|FreshWater|Iron:101 Silt:193 Carbon:77 OilDroplets:93|marl
+StableTallow|ExpressedFat|FatNetwork:131 HayFibre:35 Lint:21 RoadDust:7 Tannin:1|wheel
+DriedInkWash|FreshWater|Iron:4.2 Carbon:10 Gum:12 Tannin:5|dispersion
+SpentPolish|Blubber|SootCake:174 Resin:93 FineSand:105|polish

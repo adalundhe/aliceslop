@@ -1,0 +1,28 @@
+# Formulation property classes. Rates and affinities are authored dimensioned study values.
+# phase, soluble kg per kg free carrier, affinity for a compatible carrier, advected fraction per pore passage, sorption /s, exchangeable share, life of exposed reactive portion (hours), optical area m2/kg, aged darkening.
+water	liquid	0	water	1	0	1	0	0	1
+spirit	liquid	0	alcohol	1	0	1	0	0	1
+acid	liquid	0	water	1	0	1	0	0	1
+polyol	liquid	0	water	1	0	1	0	0	1
+grease	liquid	0	lipid	.92	.00004	.82	600	3	.74
+lubricant	liquid	0	lipid	.87	.000005	.93	0	1.1	1
+wax	liquid	0	lipid	.8	.00001	.63	0	2.7	.92
+drying	liquid	0	lipid	.91	.00011	.69	48	2.9	.84
+solute	dissolved	1.9	water	.97	.00018	.93	0	5.1	.95
+crystal	dissolved	.36	water	1	0	1	0	15	1
+dye	dissolved	.21	water	.72	.037	.35	195	86	.74
+printDye	suspended	.001	water	.36	.19	.21	1650	148	.79
+colloid	dissolved	.9	water	.81	.0034	.71	360	19	.87
+soap	dissolved	.36	water	.92	.0036	.91	0	12	1
+adhesive	dissolved	.35	water	.7	.007	.68	5	11	.85
+emulsified	suspended	.002	lipid	.46	.015	.62	420	7.4	.81
+sediment	suspended	0	none	.12	.012	.76	0	26	1
+fines	suspended	0	none	.34	.016	.78	0	40	1
+lint	suspended	0	none	.015	.043	.64	0	27	1
+soot	suspended	0	none	.26	.14	.26	0	188	1
+plastic	suspended	.008	lipid	.52	.036	.43	78	16	.91
+cell	suspended	0	none	.5	.071	.19	4	68	.53
+serum	dissolved	.32	water	.84	.015	.49	17	9	.83
+inert	liquid	0	silicone	1	0	1	0	0	1
+thickener	suspended	0	lipid	.06	.0047	.83	420	14	.84
+platelet	suspended	0	none	.25	.041	.71	0	55	1

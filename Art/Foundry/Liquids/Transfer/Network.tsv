@@ -1,0 +1,21 @@
+# SI study parameters for the constituted liquid. Values are provisional.
+# type | yield Pa | mobile shear viscosity floor/reference | shear relaxation s |
+# flow exponent | wet setting rate per s | phase separation (yes or no) |
+# thixotropic recovery per s | particulate affinity per kg | pressure scale Pa
+blood .004 .63 .26 .68 .0018 no 0 .42 2100
+wheel 211 .12 .62 .28 0 yes .019 3.7 7800
+cup 92 .22 .42 .30 0 yes .0081 3.4 5000
+box 59 .34 .22 .37 0 yes .0065 2.8 3800
+soil 4.4 .35 .4 .52 0 no .012 1.9 1400
+unctuous .38 .36 .26 .51 0 no .009 2.7 1900
+marl 26 .33 .6 .39 0 no .009 2.1 3600
+cream 8.8 .36 .31 .63 0 yes .016 2.9 1550
+polish 34 .14 .34 .37 0 yes .005 2.4 6500
+slip 15 .32 .54 .43 0 no .009 .82 3400
+slurry 10 .41 .28 .6 0 no .011 1.7 1640
+oilInk 23 .12 .46 .41 0 yes .005 1.6 6700
+paste 18 .22 .37 .42 0 no .01 2.4 7400
+glue 9 .19 .21 .67 .0003 no .009 1.9 6200
+dispersion .009 .81 .063 .75 0 no .003 .52 490
+emulsion .011 .78 .083 .73 0 no .006 .65 540
+suspension .014 .71 .12 .69 0 no .003 .52 370

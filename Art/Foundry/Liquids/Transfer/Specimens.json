@@ -1,0 +1,77 @@
+{
+  "CarriageTin": {
+    "uuid": "8786804c-72e1-5f09-9f43-e64d76972926",
+    "basis": "analogue",
+    "context": "Authored CarriageTin study with provisional rates",
+    "recipe": "10e3dea5436e68c5b880a8795b2ac783c6f16c1017d9eb453750d1345beb2eb8",
+    "analogue": "5377edee-6580-5a44-aaf4-0738826b34f1"
+  },
+  "WoolCup": {
+    "uuid": "c59434b4-ce6b-56c2-9db7-dee942d80eaa",
+    "basis": "analogue",
+    "context": "Authored WoolCup study with provisional rates",
+    "recipe": "a78bd2fcdc8fc58aabdf3df2614d955888481284d751853c63ff2a3ad19bc0c6",
+    "analogue": "4d7c0df1-e172-5a19-82d8-cbd6dc5b46cd"
+  },
+  "FilledBox": {
+    "uuid": "54db08f5-c74c-5f61-8f86-80f96213a452",
+    "basis": "analogue",
+    "context": "Authored FilledBox study with provisional rates",
+    "recipe": "045eb1c7b0db304b3f3ea9bb67d7f17397025977fcb29d249200d9d8e9770e6d",
+    "analogue": "0a7c329e-c671-50df-ad53-3104b59c51c4"
+  },
+  "HearthSweep": {
+    "uuid": "5736553f-76f8-5eaf-b9b8-b4bf2177f949",
+    "basis": "invented",
+    "context": "Authored HearthSweep study with provisional rates",
+    "recipe": "a7247c4a6c77334399653d40415aed211fe290bf8985c56cbea47cf7f67114c4"
+  },
+  "LampHood": {
+    "uuid": "f4c2cb96-bf73-501b-ac89-c612a6b5a142",
+    "basis": "invented",
+    "context": "Authored LampHood study with provisional rates",
+    "recipe": "cf6870a00ac107a61a8f748c111992fcb8adaf825fe46b9ad84b358fe10f80fb"
+  },
+  "CoachSpatter": {
+    "uuid": "9573a9f2-c0d2-5d81-b9bf-444fa903719a",
+    "basis": "invented",
+    "context": "Authored CoachSpatter study with provisional rates",
+    "recipe": "827b6130a59e3a08b7e1a28daf993899b57594a77b95a5c569b0d417a76ec61b"
+  },
+  "MuddyBoot": {
+    "uuid": "41e21a57-8ce1-5011-a310-6df427e5c2a8",
+    "basis": "invented",
+    "context": "Authored MuddyBoot study with provisional rates",
+    "recipe": "79192b79a75cf7454781d9a1fe1e94d38aeda65b2a261245f8ee0750490f1bf5"
+  },
+  "SculleryScum": {
+    "uuid": "a1e12f7b-e494-54b8-b5bb-521bdcdd8290",
+    "basis": "invented",
+    "context": "Authored SculleryScum study with provisional rates",
+    "recipe": "bc4d81f002f9c30932313d1cd6ac4157741bff7648131d6e2a8d11d951a5f6e9"
+  },
+  "SumpSettling": {
+    "uuid": "73a62708-55cc-5c15-9155-9705acbb34ca",
+    "basis": "invented",
+    "context": "Authored SumpSettling study with provisional rates",
+    "recipe": "f03e831cf1847ec560d5e79f79c6cd988f6b4b0f49b0e7cadeb80f5e8d15a266"
+  },
+  "StableTallow": {
+    "uuid": "ef51f59c-29ca-5174-a730-7357ea416880",
+    "basis": "invented",
+    "context": "Authored StableTallow study with provisional rates",
+    "recipe": "91ca8ba638e7d40be93ab6418578e43383a05bdf4bdf920d8d7e59dad47a5406"
+  },
+  "DriedInkWash": {
+    "uuid": "17bf8c13-f3f8-5390-b087-37b8ca74130c",
+    "basis": "invented",
+    "context": "Authored DriedInkWash study with provisional rates",
+    "recipe": "16dc1f915b7df02138da92f2b5f1b98e2779d810e904ee6832d65b428b989135"
+  },
+  "SpentPolish": {
+    "uuid": "cd20cb21-c2cd-5a23-898e-f92ab4013f55",
+    "basis": "invented",
+    "context": "Authored SpentPolish study with provisional rates",
+    "recipe": "12f7f861b9b2dff02e6d012dab76cbad6d41e1dab729f6cf7d9726a468ff854c"
+  }
+}

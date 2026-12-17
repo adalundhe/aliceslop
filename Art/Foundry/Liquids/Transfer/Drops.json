@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "matter": "754f2f23-5d66-4951-9361-29eff953baa6",
+      "optical": "ac3e51d6-5bb7-4e25-add9-0a4bb5c8ccef",
+      "profile": "cellular",
+      "basis": "Optical identity and IOR continue from the droplet. Absorption, scattering and ageing follow the host blood model. The recipe represents red-cell solids, protein, salt and associated liquid, not a cell count."
+    },
+    {
+      "matter": "d5b04097-76c1-43a0-b57f-4f71dbd3f965",
+      "optical": "1caca2cc-225e-4ec5-93ca-cd5aaa1efd0a",
+      "profile": "extinction",
+      "basis": "The droplet record supplies the density, refractive index and extinction per centimetre. A non-scattering liquid is assumed for this study. Viscosity and surface tension use the mineral-oil analogue. The game has no product assay."
+    }
+  ]
+}

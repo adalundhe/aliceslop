@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "interference_max_nm": 1150,
+  "sensible_min_reflectance": 0.0003,
+  "venous_fraction": 0.6,
+  "blood_chromophore": "f8db70ef-dcd5-59a2-a4f4-b2a44e08b2a1",
+  "arterial_profile": "arterial_blood",
+  "dry_air_relative_humidity": 0.46,
+  "dry_air_temp_c": 20,
+  "dry_pressure_pa": 101325
+}

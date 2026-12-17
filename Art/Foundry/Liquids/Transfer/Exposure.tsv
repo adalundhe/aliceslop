@@ -1,0 +1,11 @@
+# constituent class  exposed flux in mg/(m² s) in trial still air  fraction of immobilised residue that ages  reversible after contact fraction  water-like humectant equilibrium fraction of uptake
+# Exposure fixtures only. Zero evaporation does not imply immobility.
+water	73	0	1	0
+spirit	285	0	1	0
+acid	51	0	1	0
+polyol	0	0	1	.51
+grease	0	.14	.85	0
+lubricant	0	0	.92	0
+wax	0	.03	.66	0
+drying	0	1	.08	0
+inert	0	0	1	0

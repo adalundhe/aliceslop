@@ -1,0 +1,28 @@
+# Ingredient | network fraction | setting fraction | release on compatible re-wet (0–1) | detaching work J/m² | settling response | effective grain density kg/m³ | deformability | drag entrainment
+# Authoring estimates for art direction. No hydraulic effect without a matching physical site and applied load.
+water 0 0 1 .04 0 0 0 0
+spirit 0 0 1 .03 0 0 0 0
+acid 0 0 1 .04 0 0 0 0
+polyol 0 0 1 .32 0 0 0 0
+grease 0 0 .03 3.7 0 0 0 .9
+lubricant 0 0 .014 2.2 0 0 0 .79
+wax 0 0 .005 5.7 0 0 0 .8
+drying 0 0 .022 7.6 0 0 0 .82
+solute 0 0 1 .42 0 0 0 .32
+crystal 0 0 1 .064 0 0 0 .03
+dye 0 0 .8 2.4 0 0 0 .48
+printDye .06 0 .11 4.8 .9 1760 .06 .66
+colloid .18 .21 .61 1.7 0 0 0 .44
+soap .12 0 .96 .26 0 0 0 .52
+adhesive .88 .83 .72 12 0 0 0 .53
+emulsified .62 .06 .16 2.8 .32 915 .75 .79
+sediment 0 0 .42 .35 .86 2420 .02 .9
+fines .21 0 .38 .71 .48 2580 .04 .8
+lint .05 0 .14 1.23 .38 1224 .48 .55
+soot .08 0 .08 3.7 .38 1480 .14 .74
+plastic .18 0 .03 14 .51 1280 .19 .94
+cell .19 .76 .08 6.4 .41 1090 .52 .7
+serum .63 .92 .53 8.2 0 0 0 .67
+inert 0 0 0 .22 0 0 0 0
+thickener 1 .05 .16 6.35 .37 1034 .72 .89
+platelet 0 0 .061 .96 .56 2190 .07 .84

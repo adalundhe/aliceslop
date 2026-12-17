@@ -1,0 +1,24 @@
+GingerFroth|FreshWater|Cane:77 Spice:0.92|drink
+GingerLees|FreshWater|Cane:63 Spice:7.1 Yeast:15|suspension
+BarrelLemonade|FreshWater|Cane:91 Citrus:21 Pulp:13|drink
+LemonSherbet|FreshWater|Cane:142 Citrus:14|drink
+ElderCup|FreshWater|Ethanol:66 RedDye:1.9 Tannin:1.06 FruitSugar:35|brew
+SaloopCup|FreshWater|Spice:4 Casein:6 Butterfat:7 Lactose:10|emulsion
+SodaBottle|FreshWater|MineralSalt:1.3|saline
+Orgeat|FreshWater|Cane:302 NutOil:58 Protein:7|emulsion
+DarkPorter|FreshWater|Ethanol:42 Malt:44 Roast:7.4|brew
+PaleAleBody|FreshWater|Ethanol:40 Malt:35 Hops:0.44|brew
+BrownAleHeel|FreshWater|Ethanol:35 Malt:47 Roast:4.7 Yeast:9|brew
+BlackStoutTop|FreshWater|Ethanol:43 Malt:45 Roast:11 Protein:2.2|brew
+Perry|FreshWater|Ethanol:44 FruitSugar:27 Pulp:2.5 Tannin:0.64|brew
+CiderTurbid|FreshWater|FruitSugar:91 Pectin:4.6 Pulp:12|drink
+TawnyPort|FreshWater|Ethanol:161 FruitSugar:95 Tannin:2.4 RedDye:0.42|brew
+SherryDry|FreshWater|Ethanol:123 FruitSugar:3.1 Tannin:0.49|brew
+BlackberryWine|FreshWater|Ethanol:79 RedDye:1.7 Pectin:5 FruitSugar:21|brew
+CurrantCordial|FreshWater|FruitSugar:280 Pulp:9 RedDye:1.52|syrup
+BrandyGold|FreshWater|Ethanol:329 Extract:1.7 Tannin:0.47|spirit
+JuniperSpirit|FreshWater|Ethanol:322 Extract:0.33|spirit
+SloeSpirit|FreshWater|Ethanol:211 FruitSugar:164 RedDye:1.1|brew
+CloudedWhisky|FreshWater|Ethanol:337 OilDroplets:1.74 Extract:3|spirit
+MeadClear|FreshWater|Ethanol:78 FruitSugar:72 Pollen:0.49|brew
+PearBarleyWater|FreshWater|Starch:24 Citrus:7|drink

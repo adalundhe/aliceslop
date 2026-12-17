@@ -1,0 +1,67 @@
+{
+  "wetting": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31524400/",
+    "evidence": "Qualitative division between approach, contact and bridge growth."
+  },
+  "structure": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40578126/",
+    "evidence": "Surface spread, entry into threads, and subsequent redistribution on different cotton constructions."
+  },
+  "yarn": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28499150/",
+    "evidence": "Spinning method can change wicking even in a matched weave."
+  },
+  "through": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25678156/",
+    "evidence": "Concurrent surface and penetration fronts on paper."
+  },
+  "wood": {
+    "url": "https://research.fs.usda.gov/download/treesearch/37428.pdf#page=4",
+    "evidence": "Orientation-specific capillary uptake of water in wood."
+  },
+  "ring": {
+    "url": "https://jfi.uchicago.edu/~tten/Science%20topics/Coffee.drops/Nagel.7.4.pdf#page=1",
+    "evidence": "Replenishment of a pinned evaporating rim by internal flow."
+  },
+  "salts": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4445064/",
+    "evidence": "Dissolved salt deposits and pinned particle rings have distinct mechanisms."
+  },
+  "suspension": {
+    "url": "https://library.imaging.org/jist/articles/48/5/art00005",
+    "evidence": "Dissolved dye versus pigment transfer on porous receivers."
+  },
+  "cure": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11394013/",
+    "evidence": "Oxygen-driven conversion of a drying oil."
+  },
+  "colour": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3137592/",
+    "evidence": "Oxidation and diffuse reflectance on cotton."
+  },
+  "notice": "Mechanisms and analogue references only. Numerical mixture recipes, kinetics, phase colours, sizes, wetting laws and effects in this study are artistic design values. Recover actual thermophysical values from Orra when a matching material and condition are provided. None of the values is a measured stain-age clock or an assay of an historical product.",
+  "imbibition": {
+    "url": "https://ris.utwente.nl/ws/portalfiles/portal/230331164/Zhang_2020_Characterizing_the_fluidmatrix_affi.pdf#page=6",
+    "evidence": "Two porous paths in series for oil release and a changing opposition from the grease."
+  },
+  "matrix": {
+    "url": "https://ris.utwente.nl/ws/files/275763629/10402004.2021.pdf#page=9",
+    "evidence": "Stationary oil bleed. A stain alone cannot determine the matrix affinity and permeability separately."
+  },
+  "ink": {
+    "url": "https://www.omya.com/Documents/Publications/15b%20Imbibition%20Behaviour%20of%20Offset%20Inks.pdf#page=1",
+    "evidence": "Offset ink separation from the pigment on paper. Only a qualitative analogue for the workshop products."
+  },
+  "linseed": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7520394/",
+    "evidence": "20 °C flaxseed oil as a guide for the order of the expressed oil viscosity. The print media are authored examples."
+  },
+  "cellular": {
+    "url": "https://ris.utwente.nl/ws/files/107289103/Bosschaart2014_Article_ALiteratureReviewAndNovelTheor.pdf#page=12",
+    "evidence": "Whole blood optical properties vary with composition, wavelength and oxygenation. The game uses its existing particle stock and a configurable optical mixture."
+  },
+  "woodFinish": {
+    "url": "https://www.ojp.gov/pdffiles1/nij/grants/308451.pdf#page=12",
+    "evidence": "Figure 7 distinguishes an impact on bare wood from one on waxed wood and soot. Transfer coefficients remain provisional."
+  }
+}

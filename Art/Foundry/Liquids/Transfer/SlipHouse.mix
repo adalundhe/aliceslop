@@ -1,0 +1,24 @@
+CornishStone|FreshWater|Stone:473 Clay:39|slurry
+FlintMilk|FreshWater|Flint:492 Silt:16|slurry
+BoneCharge|FreshWater|Ash:460 Stone:27|slurry
+EarthenMix|FreshWater|Stone:110 Flint:158 Clay:337|slip
+ChinaBlend|FreshWater|Ash:269 Stone:144 Kaolin:167|slip
+WireTailings|FreshWater|Clay:311 RoadDust:285|slip
+LawnStream|FreshWater|Stone:195 Clay:252|slurry
+PressLiquor|FreshWater|Kaolin:39 Lint:1|suspension
+TrailCream|FreshWater|Clay:523 Stone:104|slip
+BrownTrail|FreshWater|Clay:550 Silt:71 Carbon:20|slip
+TileInfill|FreshWater|Clay:513 Ochre:135 Kaolin:44|slip
+DippingPail|FreshWater|Frit:451 Kaolin:47 Silt:19|slurry
+GreenDip|FreshWater|Frit:453 Kaolin:62 Verdant:37|slurry
+TissueSoap|FreshWater|Soap:54 Lint:29|wash
+BlueOilPlate|PressedOil|Blue:242|oilInk
+TissueWash|FreshWater|Lint:31 Soap:12 Blue:3|wash
+WandleIndigo|FreshWater|Indigo:72 Silt:2|dispersion
+LiftLiquor|FreshWater|Lint:31 Indigo:36|suspension
+IndigoRinsing|FreshWater|Indigo:4.7 Lint:7|dispersion
+LiftBlue|FreshWater|Gum:113 Blue:27|paste
+DeepGround|FreshWater|Starch:61 Blue:3|size
+PrinterLake|FreshWater|Madder:74 Starch:134|paste
+YellowPad|FreshWater|Ochre:56 Gum:105|paste
+BlockWash|FreshWater|Madder:3.1 Ochre:4.3 Lint:7|suspension

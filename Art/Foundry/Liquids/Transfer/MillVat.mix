@@ -1,0 +1,24 @@
+HollanderLinen|FreshWater|LinenFibre:33 Pulp:6|slurry
+CottonVat|FreshWater|Lint:24 Pulp:3|slurry
+BlueRagVat|FreshWater|Lint:24 Pulp:12 Blue:1.8|slurry
+CoarseBoardTub|FreshWater|Pulp:70 LinenFibre:18|slurry
+StrawFurnish|FreshWater|Pulp:40 Lignin:27|slurry
+CouchWater|FreshWater|Pulp:2.6|suspension
+GelatinDip|FreshWater|Gelatin:79|size
+StarchDress|FreshWater|Starch:54|size
+PressReturn|FreshWater|Gelatin:27 Lint:6|size
+BackingGlue|FreshWater|Gelatin:279 Pulp:11|glue
+EndleafPaste|FreshWater|Starch:184 Pulp:1|paste
+GlaireCup|FreshWater|Albumen:111|size
+LeatherGround|FreshWater|Starch:61 Leather:16|paste
+GiltCushionSize|FreshWater|Albumen:33 Pulp:4|size
+DragonBath|FreshWater|Gum:26|size
+GallCup|FreshWater|Gall:97 Carbon:0.44|wash
+IndigoSaucer|FreshWater|Indigo:58 Gum:18 Gall:9|dispersion
+MadderShell|FreshWater|Madder:62 Gum:17 Gall:8|dispersion
+StoneBasin|FreshWater|Madder:19 Blue:11 Gum:28|size
+CombStroke|FreshWater|Blue:27 Ochre:15 Madder:19 Gum:33|size
+StormontBath|FreshWater|Indigo:31 Blue:19 Gum:41|size
+WasteFrame|FreshWater|Gum:11 Carbon:4 Blue:3|dispersion
+DabPaste|FreshWater|Clay:66 Ochre:59 Starch:126|paste
+ToothDrawRed|FreshWater|Starch:153 Ochre:83|paste

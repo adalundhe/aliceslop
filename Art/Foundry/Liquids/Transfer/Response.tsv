@@ -1,0 +1,41 @@
+# Dry behavior of retained material. Each row explicitly selects a Frontier
+# reference for properties not supplied by the actual constituents. Those
+# are analogues, never measurements of a different liquid. The network and
+# thermal charge supply their own state. Optical mode sets the treatment
+# of pigmented solids. Carrier film interference is gated at its limit.
+# Process reference mode clear-film-interference liquid-ior default-grain-scattering (m²/kg) crust-roughness
+aqueous fresh_water clear 0 1.3330 0 .59
+suspension mud_silt_slurry particulate 0 1.334 8 .78
+saline seawater_brine salt 0 1.34 5 .71
+emulsion fresh_water dispersed 0 1.347 61 .54
+wash surfactant_soap dispersed 1 1.337 9.5 .51
+dispersion iron_gall_ink dye 0 1.343 4 .52
+size fresh_water colloid 0 1.361 12 .46
+paste fresh_water colloid 0 1.373 18 .51
+glue fresh_water colloid 0 1.382 5 .33
+slurry mud_silt_slurry particulate 0 1.40 12 .71
+slip mud_silt_slurry particulate 0 1.45 21 .75
+syrup fresh_water colloid 0 1.449 1.6 .33
+drink fresh_water dye 0 1.342 6 .55
+infusion coffee_tannin dye 0 1.335 4 .66
+brew red_wine_tannin dye 0 1.346 6 .56
+spirit ethanol_solvent dye 0 1.355 1 .50
+alcohol ethanol_solvent clear 0 1.361 0 .49
+humectant fresh_water clear 0 1.473 0 .43
+fat crude_motor_oil oil 1 1.466 1.4 .42
+mineralOil crude_motor_oil oil 1 1.46 2.5 .4
+waxEster crude_motor_oil oil 1 1.457 1.7 .39
+viscousOil crude_motor_oil oil 1 1.478 1.6 .48
+dryingOil crude_motor_oil oil 1 1.48 2.1 .38
+oilInk crude_motor_oil ink 0 1.48 6.2 .40
+blood venous_blood cellular 0 1.36 7 .57
+silicone fresh_water clear 1 1.403 0 .39
+wheel crude_motor_oil grease 1 1.46 7 .47
+cup crude_motor_oil grease 1 1.47 15 .42
+box fresh_water grease 0 1.41 28 .53
+soil mud_silt_slurry particulate 0 1.39 18 .78
+unctuous crude_motor_oil grease 1 1.47 6 .41
+marl mud_silt_slurry particulate 0 1.418 17 .74
+cream fresh_water dispersed 0 1.385 42 .61
+polish crude_motor_oil grease 0 1.49 11 .31
+sprayOil crude_motor_oil oil 1 1.47 0 .4

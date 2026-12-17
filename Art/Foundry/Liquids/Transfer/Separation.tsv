@@ -1,0 +1,15 @@
+# Liquid charge | matrix | extracted component | initial retention Pa | additional Pa at exhaustion |
+# matrix permeability m² | viscosity Pa s (or thermo) | basis of transport estimate
+# These are start points for calibration. No specimen here has an assayed pressure or permeability.
+# Studies of grease retention and the resistance of paper and grease in series
+# https://ris.utwente.nl/ws/files/275763629/10402004.2021.pdf#page=9
+# https://ris.utwente.nl/ws/portalfiles/portal/230331164/Zhang_2020_Characterizing_the_fluidmatrix_affi.pdf#page=6
+# Printed and fatty products use provisional separate phases. See the notes for limits.
+Liquors/PrintersInk oilInk Linseed 1850 850 3.5e-15 .043 analogue
+SlipHouse/BlueOilPlate oilInk PressedOil 1650 700 4e-15 .043 analogue
+Service/CarriageTin wheel ExpressedFat 5300 1100 1.8e-15 .10 analogue
+Service/StableTallow wheel ExpressedFat 5700 1400 1.3e-15 .10 analogue
+Service/WoolCup cup MachineOil 4300 920 3.0e-15 .19 analogue
+Service/FilledBox box FreshWater 2650 560 2.0e-16 thermo design
+Service/SculleryScum cream FreshWater 830 280 9.0e-16 thermo design
+Service/SpentPolish polish Blubber 2870 1700 1.1e-15 .24 design

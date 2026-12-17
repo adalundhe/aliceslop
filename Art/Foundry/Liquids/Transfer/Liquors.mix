@@ -1,0 +1,46 @@
+# Mounted key | carrier | dry or persistent payload in g per kg whole unfoamed liquid | process
+# Aqueous formulations name their base stock. Brine charge replaces the published salinity when explicitly supplied.
+Rainwater|FreshWater||aqueous
+Condensate|FreshWater||aqueous
+CanalWater|FreshWater|Clay:1.1 Humic:0.35|suspension
+FreshRiverWater|FreshWater|Silt:0.18 Tannin:0.04|suspension
+BrackishTidalWater|FreshWater|SeaSalt:12 Silt:0.62 Humic:0.08|saline
+SewerWater|FreshWater|Silt:4.2 Organic:2.1 Grease:0.66|emulsion
+WaterWithRoadGrit|FreshWater|RoadDust:38 Silt:5.1 Carbon:0.26|suspension
+WashWater|FreshWater|Soap:8 Lint:0.9 Silt:0.6|wash
+SoapSuds|FreshWater|Soap:32 Grease:0.8|wash
+SaltBrine|FreshWater|SeaSalt:125|saline
+Milk|FreshWater|Casein:33 Butterfat:35 Lactose:48 MineralSalt:7|emulsion
+Cream|FreshWater|Casein:23 Butterfat:354 Lactose:30 MineralSalt:5|emulsion
+Beer|FreshWater|Ethanol:34 Malt:39 Tannin:0.43|brew
+Cider|FreshWater|Ethanol:37 FruitSugar:24 Tannin:0.64|brew
+Wine|FreshWater|Ethanol:98 FruitSugar:9 Tannin:2.1 RedDye:0.24|brew
+Tea|FreshWater|Tannin:3.2 Extract:1.5|infusion
+Coffee|FreshWater|Roast:10 OilDroplets:1 Grounds:0.43|infusion
+VegetableOil|PressedOil||fat
+LinseedOil|Linseed||dryingOil
+OilyBilgeWater|FreshWater|OilDroplets:42 Silt:12 Carbon:2.1|emulsion
+DilutedInk|FreshWater|Carbon:20 Gum:14|dispersion
+WetPaste|FreshWater|Starch:148|paste
+SugarSyrup|FreshWater|Cane:554|syrup
+EngineOil|MachineOil|Carbon:3.6 Iron:0.38|mineralOil
+LampOil|VegetableLamp||fat
+ParaffinOil|Paraffin||mineralOil
+WhaleOil|Blubber||fat
+SpermOil|WaxOil||waxEster
+LardOil|LardOil||fat
+RapeseedOil|RapeOil||fat
+CastorOil|CastorOil||viscousOil
+Glycerol|Glycerol||humectant
+Ethanol|Ethanol||alcohol
+Seawater|Seawater|SeaSalt:35|saline
+BreweryWort|FreshWater|Malt:117 Hops:1 Protein:6|syrup
+LaundryBlue|FreshWater|Blue:7.2 Starch:3.5|dispersion
+PrintersInk|Linseed|Carbon:204 Resin:123|oilInk
+Molasses|FreshWater|Cane:540 Roast:95 MineralSalt:40 Gum:46|syrup
+MuddyFloodwater|FreshWater|Clay:30 RoadDust:18 Organic:8|suspension
+CondensedSteam|FreshWater||aqueous
+WarmGelatin|FreshWater|Gelatin:114|size
+Whey|FreshWater|Lactose:46 Protein:9 MineralSalt:6|infusion
+FishBrine|Seawater|SeaSalt:141 Protein:17 OilDroplets:6|saline
+Vinegar|FreshWater|VolatileAcid:51 Tannin:0.4|infusion
