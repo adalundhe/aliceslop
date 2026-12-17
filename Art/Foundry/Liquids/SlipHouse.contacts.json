@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "book": "SlipHouse",
+  "contacts": [
+    {
+      "key": "CornishStone",
+      "receiver": {
+        "book": "Kiln",
+        "key": "Porcelain",
+        "uuid": "390353d3-bce8-5275-8c03-4cf2a6746896",
+        "registration": "2e7b6f1c3fb9349afa522216919a9beca321bbfa4d58b7342c729ea44ce8c599"
+      },
+      "operation": "source",
+      "section": "trough",
+      "strength": 0.72,
+      "toolU": 0.27,
+      "radiusU": 0.15
+    },
+    {
+      "key": "FlintMilk",
+      "receiver": {
+        "book": "Kiln",
+        "key": "Creamware",
+        "uuid": "4261ec82-a7fc-5cbd-8f5d-378924b54117",
+        "registration": "367c1463001a3be1564740a22b792d5a938f4317ba0d1a77244ecaa0dbedeb5d"
+      },
+      "operation": "source",
+      "section": "loop",
+      "strength": 0.67,
+      "toolU": 0.74,
+      "radiusU": 0.176
+    },
+    {
+      "key": "BoneCharge",
+      "receiver": {
+        "book": "Kiln",
+        "key": "BoneChina",
+        "uuid": "60796c3e-fbc7-5902-815d-0bed15a36dfd",
+        "registration": "a5289eac1c1f8822b31efe32d6b97e8d695eeaff0289648c44bb3fc03daef1ef"
+      },
+      "operation": "source",
+      "section": "pot",
+      "strength": 0.74,
+      "toolU": 0.36,
+      "radiusU": 0.206
+    },
+    {
+      "key": "EarthenMix",
+      "receiver": {
+        "book": "Kiln",
+        "key": "Creamware",
+        "uuid": "4261ec82-a7fc-5cbd-8f5d-378924b54117",
+        "registration": "367c1463001a3be1564740a22b792d5a938f4317ba0d1a77244ecaa0dbedeb5d"
+      },
+      "operation": "source",
+      "section": "loop",
+      "strength": 0.63,
+      "toolU": 0.45,
+      "radiusU": 0.144
+    },
+    {
+      "key": "ChinaBlend",
+      "receiver": {
+        "book": "Kiln",
+        "key": "BoneChina",
+        "uuid": "60796c3e-fbc7-5902-815d-0bed15a36dfd",
+        "registration": "a5289eac1c1f8822b31efe32d6b97e8d695eeaff0289648c44bb3fc03daef1ef"
+      },
+      "operation": "source",
+      "section": "loop",
+      "strength": 0.46,
+      "toolU": 0.61,
+      "radiusU": 0.123
+    },
+    {
+      "key": "WireTailings",
+      "receiver": {
+        "book": "Silk",
+        "key": "SilkBoltingCloth",
+        "uuid": "3edaae9b-ffb3-5fd1-9e36-052adb223bae",
+        "registration": "c5c1aff89160a0c3b1283eb11193256aa0056578e6f2ee056fe2f2338101ce45"
+      },
+      "operation": "rinse",
+      "section": "plane",
+      "strength": 0.78,
+      "toolU": 0.32,
+      "radiusU": 0.163
+    },
+    {
+      "key": "LawnStream",
+      "receiver": {
+        "book": "Residues",
+        "key": "PottersSlipCake",
+        "uuid": "b46fe2b3-6a8a-5d10-94c4-ed8d19f3e3ad",
+        "registration": "a65e7362a2668f3c7213e807277d89b523813f7f1eee81c8ae314600bf70ad22"
+      },
+      "operation": "source",
+      "section": "trough",
+      "strength": 0.43,
+      "toolU": 0.69,
+      "radiusU": 0.197
+    },
+    {
+      "key": "PressLiquor",
+      "receiver": {
+        "book": "Residues",
+        "key": "PottersSlipCake",
+        "uuid": "b46fe2b3-6a8a-5d10-94c4-ed8d19f3e3ad",
+        "registration": "a65e7362a2668f3c7213e807277d89b523813f7f1eee81c8ae314600bf70ad22"
+      },
+      "operation": "rinse",
+      "section": "lift",
+      "strength": 0.29,
+      "toolU": 0.71,
+      "radiusU": 0.064
+    },
+    {
+      "key": "TrailCream",
+      "receiver": {
+        "book": "Kiln",
+        "key": "Slipware",
+        "uuid": "80f26eed-bf12-53bc-b500-e401bffc9152",
+        "registration": "19817bf026ee893716715620145e3c558e229a9dfab28d1c9e193ac8d03c0fa7"
+      },
+      "operation": "print",
+      "section": "pot",
+      "strength": 0.66,
+      "toolU": 0.74,
+      "radiusU": 0.091
+    },
+    {
+      "key": "BrownTrail",
+      "receiver": {
+        "book": "Kiln",
+        "key": "Slipware",
+        "uuid": "80f26eed-bf12-53bc-b500-e401bffc9152",
+        "registration": "19817bf026ee893716715620145e3c558e229a9dfab28d1c9e193ac8d03c0fa7"
+      },
+      "operation": "print",
+      "section": "plane",
+      "strength": 0.68,
+      "toolU": 0.57,
+      "radiusU": 0.163
+    },
+    {
+      "key": "TileInfill",
+      "receiver": {
+        "book": "Kiln",
+        "key": "EncausticTiles",
+        "uuid": "fd54d1b2-781f-59ef-bf67-78cc0d756e72",
+        "registration": "009c6bd1171b8c8b3c3ba135b300f0b685471c136a390cb37eb696ec28ae2c1a"
+      },
+      "operation": "source",
+      "section": "plane",
+      "strength": 0.69,
+      "toolU": 0.45,
+      "radiusU": 0.142
+    },
+    {
+      "key": "DippingPail",
+      "receiver": {
+        "book": "Kiln",
+        "key": "GlazedCeramicTiles",
+        "uuid": "7963c358-f04e-57af-bd9c-8e3d3c7d508d",
+        "registration": "2bf7b017357153fcc591c82e58bc557bd5405d8cf1b6e826c324dea2893a7189"
+      },
+      "operation": "finish",
+      "section": "lift",
+      "strength": 0.4,
+      "toolU": 0.58,
+      "radiusU": 0.196
+    },
+    {
+      "key": "GreenDip",
+      "receiver": {
+        "book": "Kiln",
+        "key": "Majolica",
+        "uuid": "280476e9-57d6-5b10-a023-f3f8d1bf420b",
+        "registration": "54aa615088aaeaed63aaaa29947172270b7854eb3fd8f2914fabfcdc65dcce9f"
+      },
+      "operation": "finish",
+      "section": "pot",
+      "strength": 0.72,
+      "toolU": 0.48,
+      "radiusU": 0.204
+    },
+    {
+      "key": "TissueSoap",
+      "receiver": {
+        "book": "Bindery",
+        "key": "TissuePaper",
+        "uuid": "c0f591f6-1363-56c1-867f-b73df9b9d88b",
+        "registration": "bb0247561339ef92560842f93d78442cd09d4c905e9bf93ccd7ab3f54537d5a1"
+      },
+      "operation": "spread",
+      "section": "lift",
+      "strength": 0.23,
+      "toolU": 0.43,
+      "radiusU": 0.057
+    },
+    {
+      "key": "BlueOilPlate",
+      "receiver": {
+        "book": "Kiln",
+        "key": "IronstoneChina",
+        "uuid": "06cd9b5e-ef84-53fc-9dd6-0604af34a8f2",
+        "registration": "3834a388f340ce646da9b0f515dc90d96928a054cd1999abf8c50737579df7d6"
+      },
+      "operation": "print",
+      "section": "plane",
+      "strength": 0.78,
+      "toolU": 0.72,
+      "radiusU": 0.111
+    },
+    {
+      "key": "TissueWash",
+      "receiver": {
+        "book": "Bindery",
+        "key": "TissuePaper",
+        "uuid": "c0f591f6-1363-56c1-867f-b73df9b9d88b",
+        "registration": "bb0247561339ef92560842f93d78442cd09d4c905e9bf93ccd7ab3f54537d5a1"
+      },
+      "operation": "rinse",
+      "section": "pot",
+      "strength": 0.41,
+      "toolU": 0.66,
+      "radiusU": 0.117
+    },
+    {
+      "key": "WandleIndigo",
+      "receiver": {
+        "book": "Cotton",
+        "key": "PrintedChintz",
+        "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+        "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+      },
+      "operation": "dye",
+      "section": "pot",
+      "strength": 0.46,
+      "toolU": 0.71,
+      "radiusU": 0.16
+    },
+    {
+      "key": "LiftLiquor",
+      "receiver": {
+        "book": "Cotton",
+        "key": "PrintedChintz",
+        "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+        "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+      },
+      "operation": "dye",
+      "section": "lift",
+      "strength": 0.42,
+      "toolU": 0.36,
+      "radiusU": 0.084
+    },
+    {
+      "key": "IndigoRinsing",
+      "receiver": {
+        "book": "Cotton",
+        "key": "PrintedChintz",
+        "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+        "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+      },
+      "operation": "rinse",
+      "section": "trough",
+      "strength": 0.27,
+      "toolU": 0.18,
+      "radiusU": 0.093
+    },
+    {
+      "key": "LiftBlue",
+      "receiver": {
+        "book": "Cotton",
+        "key": "PrintedChintz",
+        "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+        "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+      },
+      "operation": "discharge",
+      "section": "plane",
+      "strength": 0.31,
+      "toolU": 0.57,
+      "radiusU": 0.153
+    },
+    {
+      "key": "DeepGround",
+      "receiver": {
+        "book": "Cotton",
+        "key": "PrintedChintz",
+        "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+        "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+      },
+      "operation": "discharge",
+      "section": "plane",
+      "strength": 0.92,
+      "toolU": 0.31,
+      "radiusU": 0.144
+    },
+    {
+      "key": "PrinterLake",
+      "receiver": {
+        "book": "Cotton",
+        "key": "PrintedChintz",
+        "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+        "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+      },
+      "operation": "print",
+      "section": "pot",
+      "strength": 0.62,
+      "toolU": 0.46,
+      "radiusU": 0.156
+    },
+    {
+      "key": "YellowPad",
+      "receiver": {
+        "book": "Cotton",
+        "key": "PrintedChintz",
+        "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+        "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+      },
+      "operation": "print",
+      "section": "plane",
+      "strength": 0.54,
+      "toolU": 0.67,
+      "radiusU": 0.177
+    },
+    {
+      "key": "BlockWash",
+      "receiver": {
+        "book": "Cotton",
+        "key": "PrintedChintz",
+        "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+        "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+      },
+      "operation": "rinse",
+      "section": "trough",
+      "strength": 0.28,
+      "toolU": 0.45,
+      "radiusU": 0.098
+    }
+  ]
+}

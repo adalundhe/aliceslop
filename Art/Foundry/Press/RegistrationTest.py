@@ -40,6 +40,18 @@ def run(root,control=None):
         print('Unchanged',len(current),'registrations in',len(prior),'books')
     refused=must_reject(lambda:package.bind(charts+[charts[-1]]))
     by_key={(c['book'],c['key']):c for c in charts}
+    receivers={c['uuid']:c for c in charts}
+    paired=0
+    for card in charts:
+        if 'transfer' not in card:continue
+        index.validate_receiver(card,receivers)
+        paired+=1
+        for field,value in [('registration','0'*64),('book','WrongBook'),('key','WrongFace'),('uuid',card['uuid'])]:
+            bad=copy.deepcopy(card)
+            bad['transfer']['receiver'][field]=value
+            refused+=must_reject(lambda:index.validate_receiver(bad,receivers))
+    index.require(paired,'Missing liquid receiver registrations')
+    print('Liquid receiver pairs',paired)
     checked=0
     for book,entry in table['scenes'].items():
         if 'approval' not in entry:continue

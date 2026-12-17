@@ -22,7 +22,7 @@ BOOKS = {
     'Trades': 'Foundry Glass Painter Compounds Jeweller',
     'Condensates': 'Liquors Accretion Residues',
     'Provisions': 'Greens Orchard Strand Shoal',
-    'Liquids': 'Cellar',
+    'Liquids': 'Cellar MillVat SlipHouse',
 }
 # Explicit standardSurface controls. A missing scalar stays absent.
 KNOBS = {
@@ -217,6 +217,14 @@ def validate_readings(path, rows, receipt, scene):
 
 
 
+def validate_receiver(row, by_id):
+    receiver = row['transfer']['receiver']
+    support = by_id[receiver['uuid']]
+    require(row['domain'] == 'opticalThickness' and support['domain'] == 'surfaceHeight' and
+            support['book'] == receiver['book'] and support['key'] == receiver['key'] and
+            support['register'] == receiver['registration'], 'Unbound receiving surface ' + row['key'])
+
+
 def read(root):
     stock = []
     sealed = {}
@@ -257,12 +265,15 @@ def read(root):
                 if room in ('Provisions','Liquids'):
                     card.update({k:row[k] for k in ('sources','family','process','placement',
                                  'evidence','carrierComponentUuids','partNames','phase','hydraulics','calibration',
-                                 'orientation','forbidden','units') if k in row})
+                                 'orientation','forbidden','units','transfer') if k in row})
                 stock.append(card)
             require(not required, 'not assigned '+str(required))
     by_id = unique((row['uuid'],row) for row in stock)
     lookup = unique(((row['book'],row['key']),row['uuid']) for row in stock)
     require(len(by_id)==len(lookup),'ambiguous stock')
+    for row in stock:
+        if 'transfer' in row:
+            validate_receiver(row, by_id)
     return dict(scenes=sealed,stock=stock)
 
 

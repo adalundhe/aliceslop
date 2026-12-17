@@ -1,0 +1,2362 @@
+[
+ {
+  "key": "CornishStone",
+  "book": "SlipHouse",
+  "name": "Stone mill draw",
+  "uuid": "b71456b9-075d-532c-aca4-4ca7e2069633",
+  "family": "Pot bank, milling and blunging",
+  "domain": "opticalThickness",
+  "composition": "ground stone fines + pale stone flour",
+  "structure": "Streaks of coarse grit separate below a milky upper layer",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_settle",
+  "placement": "Slow side of the feed trough before blending",
+  "sources": [
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html",
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics"
+  ],
+  "liquid": true,
+  "widthCm": 76.0,
+  "heightCm": 44.0,
+  "depthCm": 58.0,
+  "cm": [
+   76.0,
+   44.0,
+   58.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 61.3,
+  "midMm": 5.4,
+  "fineMm": 0.347,
+  "loading": 0.44,
+  "stretch": 1.49,
+  "ior": 1.378,
+  "low": 0.097,
+  "high": 0.342,
+  "tones": [
+   "625f59",
+   "918e84",
+   "bcb8ab",
+   "e8e4da"
+  ],
+  "settings": {
+   "contrast": 0.82,
+   "transmission": 0.239,
+   "referenceDepthCm": 4.3,
+   "scatter": 0.794
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "ground stone fines",
+   "pale stone flour"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "CornishStone",
+   "receiver": {
+    "book": "Kiln",
+    "key": "Porcelain",
+    "uuid": "390353d3-bce8-5275-8c03-4cf2a6746896",
+    "registration": "2e7b6f1c3fb9349afa522216919a9beca321bbfa4d58b7342c729ea44ce8c599"
+   },
+   "operation": "source",
+   "section": "trough",
+   "strength": 0.72,
+   "toolU": 0.27,
+   "radiusU": 0.15
+  },
+  "digest": "da3cbbe6efd9cd036ee61baa1a97cd5b781cdaaeed6fc2351716d059c6df08d6",
+  "maya": {
+   "widthCm": 76.0,
+   "heightCm": 44.0,
+   "depthCm": 58.0,
+   "specularIOR": 1.378000020980835,
+   "transmission": 0.23899999260902405,
+   "transmissionDepth": 4.3,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialCornishStone",
+   "pigment": "MaterialCornishStoneBody.outColor",
+   "parameters": "MaterialCornishStoneRead.output"
+  }
+ },
+ {
+  "key": "FlintMilk",
+  "book": "SlipHouse",
+  "name": "Flint mill suspension",
+  "uuid": "f9497511-c348-51aa-9920-25f5188c4d94",
+  "family": "Pot bank, milling and blunging",
+  "domain": "opticalThickness",
+  "composition": "ground flint + grey mineral fines",
+  "structure": "Scattered cloudy ribbons run around a cleaner upper swath",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_swirl",
+  "placement": "Mill trough over a spill return",
+  "sources": [
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html",
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics"
+  ],
+  "liquid": true,
+  "widthCm": 84.7,
+  "heightCm": 47.0,
+  "depthCm": 34.0,
+  "cm": [
+   84.7,
+   47.0,
+   34.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 86.4,
+  "midMm": 7.36,
+  "fineMm": 0.21,
+  "loading": 0.463,
+  "stretch": 1.28,
+  "ior": 1.373,
+  "low": 0.083,
+  "high": 0.262,
+  "tones": [
+   "706b64",
+   "9e9b92",
+   "d0cfc7",
+   "f3f2ef"
+  ],
+  "settings": {
+   "contrast": 0.788,
+   "transmission": 0.258,
+   "referenceDepthCm": 4.72,
+   "scatter": 0.813
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "ground flint",
+   "grey mineral fines"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "FlintMilk",
+   "receiver": {
+    "book": "Kiln",
+    "key": "Creamware",
+    "uuid": "4261ec82-a7fc-5cbd-8f5d-378924b54117",
+    "registration": "367c1463001a3be1564740a22b792d5a938f4317ba0d1a77244ecaa0dbedeb5d"
+   },
+   "operation": "source",
+   "section": "loop",
+   "strength": 0.67,
+   "toolU": 0.74,
+   "radiusU": 0.176
+  },
+  "digest": "04bbc6e1381c29a7001645a0548dc8cfaf525d895b199d2efb289b185596f7d5",
+  "maya": {
+   "widthCm": 84.7,
+   "heightCm": 47.0,
+   "depthCm": 34.0,
+   "specularIOR": 1.3730000257492065,
+   "transmission": 0.257999986410141,
+   "transmissionDepth": 4.72,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialFlintMilk",
+   "pigment": "MaterialFlintMilkBody.outColor",
+   "parameters": "MaterialFlintMilkRead.output"
+  }
+ },
+ {
+  "key": "BoneCharge",
+  "book": "SlipHouse",
+  "name": "Bone ash slop",
+  "uuid": "49e40627-2311-52c6-8226-4a7b091fa537",
+  "family": "Pot bank, milling and blunging",
+  "domain": "opticalThickness",
+  "composition": "bone ash + fine mineral residue",
+  "structure": "White particles hang above compacted ash with a distinct pale veil",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_settle",
+  "placement": "Before blending the fine china body",
+  "sources": [
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html",
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics"
+  ],
+  "liquid": true,
+  "widthCm": 33.4,
+  "heightCm": 27.3,
+  "depthCm": 25.3,
+  "cm": [
+   33.4,
+   27.3,
+   25.3
+  ],
+  "opacity": 1.0,
+  "largeMm": 45.2,
+  "midMm": 3.42,
+  "fineMm": 0.163,
+  "loading": 0.5,
+  "stretch": 1.37,
+  "ior": 1.376,
+  "low": 0.088,
+  "high": 0.276,
+  "tones": [
+   "90877c",
+   "b2ada3",
+   "d3d1cf",
+   "faf7ec"
+  ],
+  "settings": {
+   "contrast": 0.775,
+   "transmission": 0.231,
+   "referenceDepthCm": 3.14,
+   "scatter": 0.856
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "bone ash",
+   "fine mineral residue"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "BoneCharge",
+   "receiver": {
+    "book": "Kiln",
+    "key": "BoneChina",
+    "uuid": "60796c3e-fbc7-5902-815d-0bed15a36dfd",
+    "registration": "a5289eac1c1f8822b31efe32d6b97e8d695eeaff0289648c44bb3fc03daef1ef"
+   },
+   "operation": "source",
+   "section": "pot",
+   "strength": 0.74,
+   "toolU": 0.36,
+   "radiusU": 0.206
+  },
+  "digest": "1e597537a772ee77a9db6bbde4635e029e3cfe12d4d40d3af0804d63f32d62c9",
+  "maya": {
+   "widthCm": 33.4,
+   "heightCm": 27.3,
+   "depthCm": 25.3,
+   "specularIOR": 1.3760000467300415,
+   "transmission": 0.23100000619888306,
+   "transmissionDepth": 3.14,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialBoneCharge",
+   "pigment": "MaterialBoneChargeBody.outColor",
+   "parameters": "MaterialBoneChargeRead.output"
+  }
+ },
+ {
+  "key": "EarthenMix",
+  "book": "SlipHouse",
+  "name": "Earthenware blunger",
+  "uuid": "8ac17ccf-2959-5bf8-8894-5fcf0b1590e9",
+  "family": "Pot bank, milling and blunging",
+  "domain": "opticalThickness",
+  "composition": "stone + flint + white clay",
+  "structure": "A broad mixing wake carries dense folded clay ribbons",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_swirl",
+  "placement": "Beside the rotating shaft and clear of the outlet",
+  "sources": [
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html",
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics"
+  ],
+  "liquid": true,
+  "widthCm": 98.0,
+  "heightCm": 57.0,
+  "depthCm": 57.0,
+  "cm": [
+   98.0,
+   57.0,
+   57.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 113.0,
+  "midMm": 9.4,
+  "fineMm": 0.52,
+  "loading": 0.66,
+  "stretch": 1.54,
+  "ior": 1.4,
+  "low": 0.146,
+  "high": 0.371,
+  "tones": [
+   "736755",
+   "a59580",
+   "c7bdaa",
+   "e7dfce"
+  ],
+  "settings": {
+   "contrast": 0.86,
+   "transmission": 0.12,
+   "referenceDepthCm": 1.91,
+   "scatter": 0.921
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "stone",
+   "flint",
+   "white clay"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "EarthenMix",
+   "receiver": {
+    "book": "Kiln",
+    "key": "Creamware",
+    "uuid": "4261ec82-a7fc-5cbd-8f5d-378924b54117",
+    "registration": "367c1463001a3be1564740a22b792d5a938f4317ba0d1a77244ecaa0dbedeb5d"
+   },
+   "operation": "source",
+   "section": "loop",
+   "strength": 0.63,
+   "toolU": 0.45,
+   "radiusU": 0.144
+  },
+  "digest": "5ed446df36ee7957755436aa8195a5a87d1d7b9907fd27892411184c15572b31",
+  "maya": {
+   "widthCm": 98.0,
+   "heightCm": 57.0,
+   "depthCm": 57.0,
+   "specularIOR": 1.399999976158142,
+   "transmission": 0.11999999731779099,
+   "transmissionDepth": 1.91,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialEarthenMix",
+   "pigment": "MaterialEarthenMixBody.outColor",
+   "parameters": "MaterialEarthenMixRead.output"
+  }
+ },
+ {
+  "key": "ChinaBlend",
+  "book": "SlipHouse",
+  "name": "Fine china slip",
+  "uuid": "e8fa58cf-8ae8-5e05-ae22-6dade50e48e9",
+  "family": "Pot bank, milling and blunging",
+  "domain": "opticalThickness",
+  "composition": "bone ash + stone + china clay",
+  "structure": "Diffuse white fines hold a shallow crescent in the stirred body",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_swirl",
+  "placement": "Mixing cistern for bone china",
+  "sources": [
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html",
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics"
+  ],
+  "liquid": true,
+  "widthCm": 71.0,
+  "heightCm": 51.0,
+  "depthCm": 34.0,
+  "cm": [
+   71.0,
+   51.0,
+   34.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 82.0,
+  "midMm": 6.28,
+  "fineMm": 0.265,
+  "loading": 0.61,
+  "stretch": 1.8,
+  "ior": 1.389,
+  "low": 0.101,
+  "high": 0.244,
+  "tones": [
+   "817871",
+   "aba497",
+   "d9d3cb",
+   "f4f1ec"
+  ],
+  "settings": {
+   "contrast": 0.74,
+   "transmission": 0.144,
+   "referenceDepthCm": 2.14,
+   "scatter": 0.914
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "bone ash",
+   "stone",
+   "china clay"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "ChinaBlend",
+   "receiver": {
+    "book": "Kiln",
+    "key": "BoneChina",
+    "uuid": "60796c3e-fbc7-5902-815d-0bed15a36dfd",
+    "registration": "a5289eac1c1f8822b31efe32d6b97e8d695eeaff0289648c44bb3fc03daef1ef"
+   },
+   "operation": "source",
+   "section": "loop",
+   "strength": 0.46,
+   "toolU": 0.61,
+   "radiusU": 0.123
+  },
+  "digest": "1ee012eccfef1c570e3d245cc3797eec7b51dc0f260439994b53e839b182c066",
+  "maya": {
+   "widthCm": 71.0,
+   "heightCm": 51.0,
+   "depthCm": 34.0,
+   "specularIOR": 1.3890000581741333,
+   "transmission": 0.14399999380111694,
+   "transmissionDepth": 2.14,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialChinaBlend",
+   "pigment": "MaterialChinaBlendBody.outColor",
+   "parameters": "MaterialChinaBlendRead.output"
+  }
+ },
+ {
+  "key": "WireTailings",
+  "book": "SlipHouse",
+  "name": "Retained slip screenings",
+  "uuid": "3ea51ddf-3b24-5454-875c-8274eee76e4b",
+  "family": "Pot bank, milling and blunging",
+  "domain": "opticalThickness",
+  "composition": "clay pellets + rejected grit",
+  "structure": "Grains gather upstream as milky liquid escapes between them",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_paste",
+  "placement": "Screening lawn above the trough, prior to scraping",
+  "sources": [
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html",
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics"
+  ],
+  "liquid": true,
+  "widthCm": 31.2,
+  "heightCm": 21.0,
+  "depthCm": 2.2,
+  "cm": [
+   31.2,
+   21.0,
+   2.2
+  ],
+  "opacity": 1.0,
+  "largeMm": 37.8,
+  "midMm": 3.37,
+  "fineMm": 0.213,
+  "loading": 0.68,
+  "stretch": 1.62,
+  "ior": 1.393,
+  "low": 0.163,
+  "high": 0.46,
+  "tones": [
+   "4a4339",
+   "827367",
+   "b3a28c",
+   "e1d9bf"
+  ],
+  "settings": {
+   "contrast": 0.876,
+   "transmission": 0.106,
+   "referenceDepthCm": 0.87,
+   "scatter": 0.913
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "clay pellets",
+   "rejected grit"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "WireTailings",
+   "receiver": {
+    "book": "Silk",
+    "key": "SilkBoltingCloth",
+    "uuid": "3edaae9b-ffb3-5fd1-9e36-052adb223bae",
+    "registration": "c5c1aff89160a0c3b1283eb11193256aa0056578e6f2ee056fe2f2338101ce45"
+   },
+   "operation": "rinse",
+   "section": "plane",
+   "strength": 0.78,
+   "toolU": 0.32,
+   "radiusU": 0.163
+  },
+  "digest": "26199f2dc2d5e767b8e279c95b119bd61d4fbf82facb47ef8e63a70493092683",
+  "maya": {
+   "widthCm": 31.2,
+   "heightCm": 21.0,
+   "depthCm": 2.2,
+   "specularIOR": 1.3930000066757202,
+   "transmission": 0.10599999874830246,
+   "transmissionDepth": 0.87,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialWireTailings",
+   "pigment": "MaterialWireTailingsBody.outColor",
+   "parameters": "MaterialWireTailingsRead.output"
+  }
+ },
+ {
+  "key": "LawnStream",
+  "book": "SlipHouse",
+  "name": "Filtered slip at rest",
+  "uuid": "3fc68247-6b16-5d95-a2ef-740e3e791fd5",
+  "family": "Pot bank, milling and blunging",
+  "domain": "opticalThickness",
+  "composition": "sieved stone and clay fines",
+  "structure": "Overlapping pale lobes below the trough discharge, few large grains",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_cord",
+  "placement": "From the filtering lawn to the settling tank",
+  "sources": [
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html",
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics"
+  ],
+  "liquid": true,
+  "widthCm": 47.4,
+  "heightCm": 33.2,
+  "depthCm": 31.0,
+  "cm": [
+   47.4,
+   33.2,
+   31.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 43.1,
+  "midMm": 7.18,
+  "fineMm": 0.271,
+  "loading": 0.54,
+  "stretch": 2.67,
+  "ior": 1.391,
+  "low": 0.092,
+  "high": 0.26,
+  "tones": [
+   "817b6b",
+   "b5a797",
+   "d7cbbb",
+   "f3eddf"
+  ],
+  "settings": {
+   "contrast": 0.735,
+   "transmission": 0.133,
+   "referenceDepthCm": 1.7,
+   "scatter": 0.891
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "sieved stone and clay fines"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "LawnStream",
+   "receiver": {
+    "book": "Residues",
+    "key": "PottersSlipCake",
+    "uuid": "b46fe2b3-6a8a-5d10-94c4-ed8d19f3e3ad",
+    "registration": "a65e7362a2668f3c7213e807277d89b523813f7f1eee81c8ae314600bf70ad22"
+   },
+   "operation": "source",
+   "section": "trough",
+   "strength": 0.43,
+   "toolU": 0.69,
+   "radiusU": 0.197
+  },
+  "digest": "6de80437630d4c298832ad9314e861cf6e77987b6b4ba4d6e513a65022aa42a1",
+  "maya": {
+   "widthCm": 47.4,
+   "heightCm": 33.2,
+   "depthCm": 31.0,
+   "specularIOR": 1.3910000324249268,
+   "transmission": 0.13300000131130219,
+   "transmissionDepth": 1.7,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialLawnStream",
+   "pigment": "MaterialLawnStreamBody.outColor",
+   "parameters": "MaterialLawnStreamRead.output"
+  }
+ },
+ {
+  "key": "PressLiquor",
+  "book": "SlipHouse",
+  "name": "Water leaving slip bags",
+  "uuid": "eec28b03-94c0-58a9-9169-f81a4f1cff31",
+  "family": "Pot bank, milling and blunging",
+  "domain": "opticalThickness",
+  "composition": "suspended white fines + lint",
+  "structure": "Narrow channels of escaping water carry intermittent fines",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_wash",
+  "placement": "Below a cloth bag as slip cake stiffens",
+  "sources": [
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html",
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics"
+  ],
+  "liquid": true,
+  "widthCm": 45.0,
+  "heightCm": 22.0,
+  "depthCm": 8.3,
+  "cm": [
+   45.0,
+   22.0,
+   8.3
+  ],
+  "opacity": 1.0,
+  "largeMm": 39.2,
+  "midMm": 4.78,
+  "fineMm": 0.218,
+  "loading": 0.175,
+  "stretch": 3.8,
+  "ior": 1.337,
+  "low": 0.071,
+  "high": 0.23,
+  "tones": [
+   "635e53",
+   "998f7e",
+   "c3bbab",
+   "ece5d1"
+  ],
+  "settings": {
+   "contrast": 0.812,
+   "transmission": 0.71,
+   "referenceDepthCm": 6.84,
+   "scatter": 0.368
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "suspended white fines",
+   "lint"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "PressLiquor",
+   "receiver": {
+    "book": "Residues",
+    "key": "PottersSlipCake",
+    "uuid": "b46fe2b3-6a8a-5d10-94c4-ed8d19f3e3ad",
+    "registration": "a65e7362a2668f3c7213e807277d89b523813f7f1eee81c8ae314600bf70ad22"
+   },
+   "operation": "rinse",
+   "section": "lift",
+   "strength": 0.29,
+   "toolU": 0.71,
+   "radiusU": 0.064
+  },
+  "digest": "a87c464a43990f5556a1996b5950d8cfcaf7e9c5f3f18d1c924382680e208563",
+  "maya": {
+   "widthCm": 45.0,
+   "heightCm": 22.0,
+   "depthCm": 8.3,
+   "specularIOR": 1.3370000123977661,
+   "transmission": 0.7099999785423279,
+   "transmissionDepth": 6.84,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialPressLiquor",
+   "pigment": "MaterialPressLiquorBody.outColor",
+   "parameters": "MaterialPressLiquorRead.output"
+  }
+ },
+ {
+  "key": "TrailCream",
+  "book": "SlipHouse",
+  "name": "Cream trailing slip",
+  "uuid": "47d6804d-1703-55c7-9059-b9cec0091c37",
+  "family": "Clay slip, dip and ceramic decoration",
+  "domain": "opticalThickness",
+  "composition": "light clay + finely screened earthen slip",
+  "structure": "Coarse curving drags fold near a narrowing lip",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_cord",
+  "placement": "Horn reservoir at the decorator’s bench",
+  "sources": [
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics",
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html"
+  ],
+  "liquid": true,
+  "widthCm": 11.82,
+  "heightCm": 7.82,
+  "depthCm": 9.25,
+  "cm": [
+   11.82,
+   7.82,
+   9.25
+  ],
+  "opacity": 1.0,
+  "largeMm": 17.4,
+  "midMm": 1.81,
+  "fineMm": 0.106,
+  "loading": 0.65,
+  "stretch": 3.73,
+  "ior": 1.399,
+  "low": 0.107,
+  "high": 0.264,
+  "tones": [
+   "8d6e42",
+   "b99966",
+   "ebc88a",
+   "f8e5b6"
+  ],
+  "settings": {
+   "contrast": 0.869,
+   "transmission": 0.131,
+   "referenceDepthCm": 0.71,
+   "scatter": 0.91
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "light clay",
+   "finely screened earthen slip"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "TrailCream",
+   "receiver": {
+    "book": "Kiln",
+    "key": "Slipware",
+    "uuid": "80f26eed-bf12-53bc-b500-e401bffc9152",
+    "registration": "19817bf026ee893716715620145e3c558e229a9dfab28d1c9e193ac8d03c0fa7"
+   },
+   "operation": "print",
+   "section": "pot",
+   "strength": 0.66,
+   "toolU": 0.74,
+   "radiusU": 0.091
+  },
+  "digest": "09677c0f7adb223823cac9f23b56174643cbc81ef17360858714b33cc159a791",
+  "maya": {
+   "widthCm": 11.82,
+   "heightCm": 7.82,
+   "depthCm": 9.25,
+   "specularIOR": 1.3990000486373901,
+   "transmission": 0.13099999725818634,
+   "transmissionDepth": 0.71,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialTrailCream",
+   "pigment": "MaterialTrailCreamBody.outColor",
+   "parameters": "MaterialTrailCreamRead.output"
+  }
+ },
+ {
+  "key": "BrownTrail",
+  "book": "SlipHouse",
+  "name": "Dark slip on the trailing dish",
+  "uuid": "a3e209ed-473e-5344-8002-bc82ac91c5d4",
+  "family": "Clay slip, dip and ceramic decoration",
+  "domain": "opticalThickness",
+  "composition": "dark clay + black mineral colour",
+  "structure": "Interrupted teeth cut a wet skin just beneath the applicator",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_comb",
+  "placement": "Local unburnt body beneath a draw comb",
+  "sources": [
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics",
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html"
+  ],
+  "liquid": true,
+  "widthCm": 26.6,
+  "heightCm": 18.2,
+  "depthCm": 0.243,
+  "cm": [
+   26.6,
+   18.2,
+   0.243
+  ],
+  "opacity": 1.0,
+  "largeMm": 35.8,
+  "midMm": 6.62,
+  "fineMm": 0.352,
+  "loading": 0.61,
+  "stretch": 1.4,
+  "ior": 1.415,
+  "low": 0.113,
+  "high": 0.407,
+  "tones": [
+   "23150e",
+   "412517",
+   "78412a",
+   "c29159"
+  ],
+  "settings": {
+   "contrast": 0.96,
+   "transmission": 0.079,
+   "referenceDepthCm": 0.18,
+   "scatter": 0.746
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "dark clay",
+   "black mineral colour"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "BrownTrail",
+   "receiver": {
+    "book": "Kiln",
+    "key": "Slipware",
+    "uuid": "80f26eed-bf12-53bc-b500-e401bffc9152",
+    "registration": "19817bf026ee893716715620145e3c558e229a9dfab28d1c9e193ac8d03c0fa7"
+   },
+   "operation": "print",
+   "section": "plane",
+   "strength": 0.68,
+   "toolU": 0.57,
+   "radiusU": 0.163
+  },
+  "digest": "a3a76f7618caf4c47848b2d1254a5c40cd07d4d917dacb042aedf9738b184230",
+  "maya": {
+   "widthCm": 26.6,
+   "heightCm": 18.2,
+   "depthCm": 0.243,
+   "specularIOR": 1.4149999618530273,
+   "transmission": 0.07900000363588333,
+   "transmissionDepth": 0.18,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialBrownTrail",
+   "pigment": "MaterialBrownTrailBody.outColor",
+   "parameters": "MaterialBrownTrailRead.output"
+  }
+ },
+ {
+  "key": "TileInfill",
+  "book": "SlipHouse",
+  "name": "Tile inlay puddle",
+  "uuid": "0552833d-4369-5765-99ee-29411eab0dc1",
+  "family": "Clay slip, dip and ceramic decoration",
+  "domain": "opticalThickness",
+  "composition": "red clay + contrasting fine slip",
+  "structure": "Drag along a carved bed leaves thick residue at the edge",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_paste",
+  "placement": "Surface of a tile before scraping and firing",
+  "sources": [
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics",
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html"
+  ],
+  "liquid": true,
+  "widthCm": 18.0,
+  "heightCm": 18.0,
+  "depthCm": 0.427,
+  "cm": [
+   18.0,
+   18.0,
+   0.427
+  ],
+  "opacity": 1.0,
+  "largeMm": 27.21,
+  "midMm": 3.54,
+  "fineMm": 0.182,
+  "loading": 0.72,
+  "stretch": 1.66,
+  "ior": 1.411,
+  "low": 0.172,
+  "high": 0.446,
+  "tones": [
+   "4e1d0f",
+   "7f301e",
+   "ad5633",
+   "dc8c63"
+  ],
+  "settings": {
+   "contrast": 0.949,
+   "transmission": 0.065,
+   "referenceDepthCm": 0.157,
+   "scatter": 0.852
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "red clay",
+   "contrasting fine slip"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "TileInfill",
+   "receiver": {
+    "book": "Kiln",
+    "key": "EncausticTiles",
+    "uuid": "fd54d1b2-781f-59ef-bf67-78cc0d756e72",
+    "registration": "009c6bd1171b8c8b3c3ba135b300f0b685471c136a390cb37eb696ec28ae2c1a"
+   },
+   "operation": "source",
+   "section": "plane",
+   "strength": 0.69,
+   "toolU": 0.45,
+   "radiusU": 0.142
+  },
+  "digest": "c6da69c64f5c1dc96a39c7e3dfe6ff73c6c7e4ada16d5c084011ccf3a77e447b",
+  "maya": {
+   "widthCm": 18.0,
+   "heightCm": 18.0,
+   "depthCm": 0.427,
+   "specularIOR": 1.4110000133514404,
+   "transmission": 0.06499999761581421,
+   "transmissionDepth": 0.157,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialTileInfill",
+   "pigment": "MaterialTileInfillBody.outColor",
+   "parameters": "MaterialTileInfillRead.output"
+  }
+ },
+ {
+  "key": "DippingPail",
+  "book": "SlipHouse",
+  "name": "Pale glaze dipping tub",
+  "uuid": "0b5195a7-9482-5862-b752-5979bdee56d4",
+  "family": "Clay slip, dip and ceramic decoration",
+  "domain": "opticalThickness",
+  "composition": "unfired mineral glaze + biscuit fines",
+  "structure": "Cloudy liquor closes around an emerging body, with pale streaks below",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_lift",
+  "placement": "Above the dipping station with recently lifted ware",
+  "sources": [
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics",
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html"
+  ],
+  "liquid": true,
+  "widthCm": 54.0,
+  "heightCm": 48.0,
+  "depthCm": 42.0,
+  "cm": [
+   54.0,
+   48.0,
+   42.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 47.4,
+  "midMm": 5.27,
+  "fineMm": 0.321,
+  "loading": 0.53,
+  "stretch": 2.4,
+  "ior": 1.379,
+  "low": 0.092,
+  "high": 0.253,
+  "tones": [
+   "737467",
+   "969b88",
+   "b7c2af",
+   "e4e8d9"
+  ],
+  "settings": {
+   "contrast": 0.861,
+   "transmission": 0.204,
+   "referenceDepthCm": 2.04,
+   "scatter": 0.834
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "unfired mineral glaze",
+   "biscuit fines"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "DippingPail",
+   "receiver": {
+    "book": "Kiln",
+    "key": "GlazedCeramicTiles",
+    "uuid": "7963c358-f04e-57af-bd9c-8e3d3c7d508d",
+    "registration": "2bf7b017357153fcc591c82e58bc557bd5405d8cf1b6e826c324dea2893a7189"
+   },
+   "operation": "finish",
+   "section": "lift",
+   "strength": 0.4,
+   "toolU": 0.58,
+   "radiusU": 0.196
+  },
+  "digest": "972b10a23782c961cc4f9644c0b6237f140de500f55015e73d2d101de1382668",
+  "maya": {
+   "widthCm": 54.0,
+   "heightCm": 48.0,
+   "depthCm": 42.0,
+   "specularIOR": 1.378999948501587,
+   "transmission": 0.20399999618530273,
+   "transmissionDepth": 2.04,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialDippingPail",
+   "pigment": "MaterialDippingPailBody.outColor",
+   "parameters": "MaterialDippingPailRead.output"
+  }
+ },
+ {
+  "key": "GreenDip",
+  "book": "SlipHouse",
+  "name": "Tinted glaze suspension",
+  "uuid": "e8c85335-b75a-513b-804c-f7a4d376075c",
+  "family": "Clay slip, dip and ceramic decoration",
+  "domain": "opticalThickness",
+  "composition": "pale glaze + green stain",
+  "structure": "Longer, grey-green streaks in suspended glaze above a darker bed",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_settle",
+  "placement": "Mottled glaze pot before transfer onto a glazed earthenware body",
+  "sources": [
+   "https://www.vam.ac.uk/articles/a-z-of-ceramics",
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html"
+  ],
+  "liquid": true,
+  "widthCm": 27.0,
+  "heightCm": 19.4,
+  "depthCm": 17.0,
+  "cm": [
+   27.0,
+   19.4,
+   17.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 26.4,
+  "midMm": 3.18,
+  "fineMm": 0.217,
+  "loading": 0.49,
+  "stretch": 1.67,
+  "ior": 1.383,
+  "low": 0.088,
+  "high": 0.312,
+  "tones": [
+   "344437",
+   "59715d",
+   "82967b",
+   "b8c0a1"
+  ],
+  "settings": {
+   "contrast": 0.902,
+   "transmission": 0.222,
+   "referenceDepthCm": 1.8,
+   "scatter": 0.792
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "pale glaze",
+   "green stain"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "GreenDip",
+   "receiver": {
+    "book": "Kiln",
+    "key": "Majolica",
+    "uuid": "280476e9-57d6-5b10-a023-f3f8d1bf420b",
+    "registration": "54aa615088aaeaed63aaaa29947172270b7854eb3fd8f2914fabfcdc65dcce9f"
+   },
+   "operation": "finish",
+   "section": "pot",
+   "strength": 0.72,
+   "toolU": 0.48,
+   "radiusU": 0.204
+  },
+  "digest": "5d9bdc88f2bb2f58d9063446c8b1d6f9b860b4bc6375bcca830f9f5622b4ee73",
+  "maya": {
+   "widthCm": 27.0,
+   "heightCm": 19.4,
+   "depthCm": 17.0,
+   "specularIOR": 1.3830000162124634,
+   "transmission": 0.22200000286102295,
+   "transmissionDepth": 1.8,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialGreenDip",
+   "pigment": "MaterialGreenDipBody.outColor",
+   "parameters": "MaterialGreenDipRead.output"
+  }
+ },
+ {
+  "key": "TissueSoap",
+  "book": "SlipHouse",
+  "name": "Transfer tissue wetting tray",
+  "uuid": "97196733-4cfa-5a9e-a6dd-581b662d57d6",
+  "family": "Pot bank, underglaze transfer",
+  "domain": "opticalThickness",
+  "composition": "soft soap + short tissue fibres",
+  "structure": "Torn bubble bands collect on the lifting line",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_lift",
+  "placement": "Beside the pull before lining up the cut paper",
+  "sources": [
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html",
+   "https://ceramicsatlas.com/technique/printing-the-tissue-and-laying-it-on-the-ware/"
+  ],
+  "liquid": true,
+  "widthCm": 31.7,
+  "heightCm": 16.34,
+  "depthCm": 6.11,
+  "cm": [
+   31.7,
+   16.34,
+   6.11
+  ],
+  "opacity": 1.0,
+  "largeMm": 19.3,
+  "midMm": 2.43,
+  "fineMm": 0.185,
+  "loading": 0.187,
+  "stretch": 1.22,
+  "ior": 1.341,
+  "low": 0.062,
+  "high": 0.327,
+  "tones": [
+   "6d655a",
+   "9d967d",
+   "c7c0a0",
+   "f6edd4"
+  ],
+  "settings": {
+   "contrast": 0.92,
+   "transmission": 0.833,
+   "referenceDepthCm": 10.1,
+   "scatter": 0.159
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "soft soap",
+   "short tissue fibres"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "TissueSoap",
+   "receiver": {
+    "book": "Bindery",
+    "key": "TissuePaper",
+    "uuid": "c0f591f6-1363-56c1-867f-b73df9b9d88b",
+    "registration": "bb0247561339ef92560842f93d78442cd09d4c905e9bf93ccd7ab3f54537d5a1"
+   },
+   "operation": "spread",
+   "section": "lift",
+   "strength": 0.23,
+   "toolU": 0.43,
+   "radiusU": 0.057
+  },
+  "digest": "a8dd5250ea3500084c9291e674b015afd4ca0982a0707642847628af5b0cfa54",
+  "maya": {
+   "widthCm": 31.7,
+   "heightCm": 16.34,
+   "depthCm": 6.11,
+   "specularIOR": 1.340999960899353,
+   "transmission": 0.8330000042915344,
+   "transmissionDepth": 10.1,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialTissueSoap",
+   "pigment": "MaterialTissueSoapBody.outColor",
+   "parameters": "MaterialTissueSoapRead.output"
+  }
+ },
+ {
+  "key": "BlueOilPlate",
+  "book": "SlipHouse",
+  "name": "Oily blue printing colour",
+  "uuid": "51c3f341-0537-5e86-aa1a-d6f18a635b55",
+  "family": "Pot bank, underglaze transfer",
+  "domain": "opticalThickness",
+  "composition": "ground underglaze colour + oil",
+  "structure": "A streaked bank breaks over the scraped copper",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_paste",
+  "placement": "Tissue side of the engraved plate at the charged edge",
+  "sources": [
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html",
+   "https://ceramicsatlas.com/technique/printing-the-tissue-and-laying-it-on-the-ware/"
+  ],
+  "liquid": true,
+  "widthCm": 17.42,
+  "heightCm": 11.16,
+  "depthCm": 0.122,
+  "cm": [
+   17.42,
+   11.16,
+   0.122
+  ],
+  "opacity": 1.0,
+  "largeMm": 22.8,
+  "midMm": 1.236,
+  "fineMm": 0.091,
+  "loading": 0.64,
+  "stretch": 3.76,
+  "ior": 1.472,
+  "low": 0.073,
+  "high": 0.288,
+  "tones": [
+   "131721",
+   "222333",
+   "303e53",
+   "718699"
+  ],
+  "settings": {
+   "contrast": 0.982,
+   "transmission": 0.078,
+   "referenceDepthCm": 0.044,
+   "scatter": 0.321
+  },
+  "carrierComponentUuids": [],
+  "partNames": [
+   "ground underglaze colour",
+   "oil"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "BlueOilPlate",
+   "receiver": {
+    "book": "Kiln",
+    "key": "IronstoneChina",
+    "uuid": "06cd9b5e-ef84-53fc-9dd6-0604af34a8f2",
+    "registration": "3834a388f340ce646da9b0f515dc90d96928a054cd1999abf8c50737579df7d6"
+   },
+   "operation": "print",
+   "section": "plane",
+   "strength": 0.78,
+   "toolU": 0.72,
+   "radiusU": 0.111
+  },
+  "digest": "597429846e5d9ea10d61a80e7168b71daf6cd128e27b39a7fb8fc0099f0e0b87",
+  "maya": {
+   "widthCm": 17.42,
+   "heightCm": 11.16,
+   "depthCm": 0.122,
+   "specularIOR": 1.472000002861023,
+   "transmission": 0.07800000160932541,
+   "transmissionDepth": 0.044,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialBlueOilPlate",
+   "pigment": "MaterialBlueOilPlateBody.outColor",
+   "parameters": "MaterialBlueOilPlateRead.output"
+  }
+ },
+ {
+  "key": "TissueWash",
+  "book": "SlipHouse",
+  "name": "Transfer wash bucket",
+  "uuid": "90f95469-d193-5063-9fcf-a7625b4bc330",
+  "family": "Pot bank, underglaze transfer",
+  "domain": "opticalThickness",
+  "composition": "loosened tissue fibres + traces of soap + lost print",
+  "structure": "Blue fragments held in wet sheets drift over a milky foot",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_fibre",
+  "placement": "Rinsing after the oily transfer has gripped the biscuit",
+  "sources": [
+   "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html",
+   "https://ceramicsatlas.com/technique/printing-the-tissue-and-laying-it-on-the-ware/"
+  ],
+  "liquid": true,
+  "widthCm": 27.0,
+  "heightCm": 34.0,
+  "depthCm": 27.0,
+  "cm": [
+   27.0,
+   34.0,
+   27.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 28.9,
+  "midMm": 4.28,
+  "fineMm": 0.248,
+  "loading": 0.253,
+  "stretch": 2.17,
+  "ior": 1.339,
+  "low": 0.094,
+  "high": 0.257,
+  "tones": [
+   "4c5057",
+   "7f8792",
+   "c1c4c8",
+   "eeeade"
+  ],
+  "settings": {
+   "contrast": 0.872,
+   "transmission": 0.623,
+   "referenceDepthCm": 8.7,
+   "scatter": 0.474
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "loosened tissue fibres",
+   "traces of soap",
+   "lost print"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "TissueWash",
+   "receiver": {
+    "book": "Bindery",
+    "key": "TissuePaper",
+    "uuid": "c0f591f6-1363-56c1-867f-b73df9b9d88b",
+    "registration": "bb0247561339ef92560842f93d78442cd09d4c905e9bf93ccd7ab3f54537d5a1"
+   },
+   "operation": "rinse",
+   "section": "pot",
+   "strength": 0.41,
+   "toolU": 0.66,
+   "radiusU": 0.117
+  },
+  "digest": "447e5a4aacfd3d4019cbb72f7f727a66908bd145aba6fbd58d48e62f85311971",
+  "maya": {
+   "widthCm": 27.0,
+   "heightCm": 34.0,
+   "depthCm": 27.0,
+   "specularIOR": 1.3389999866485596,
+   "transmission": 0.6230000257492065,
+   "transmissionDepth": 8.7,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialTissueWash",
+   "pigment": "MaterialTissueWashBody.outColor",
+   "parameters": "MaterialTissueWashRead.output"
+  }
+ },
+ {
+  "key": "WandleIndigo",
+  "book": "SlipHouse",
+  "name": "Working indigo vat",
+  "uuid": "e44f345b-e87c-5d9e-888d-1d9e0eb49064",
+  "family": "Indigo works and block printing",
+  "domain": "opticalThickness",
+  "composition": "indigo liquor + floating oxidised bloom",
+  "structure": "Weak green cast below a dark discontinuous skin at the upper edge",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_skin",
+  "placement": "Side of an indigo vat before lifting cotton into air",
+  "sources": [
+   "https://www.vam.ac.uk/articles/willam-morris-textiles/",
+   "https://www.metmuseum.org/art/collection/search/221480",
+   "https://www.metmuseum.org/de/essays/nineteenth-century-european-textile-production"
+  ],
+  "liquid": true,
+  "widthCm": 78.0,
+  "heightCm": 81.0,
+  "depthCm": 74.0,
+  "cm": [
+   78.0,
+   81.0,
+   74.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 63.2,
+  "midMm": 7.37,
+  "fineMm": 0.292,
+  "loading": 0.38,
+  "stretch": 1.47,
+  "ior": 1.353,
+  "low": 0.072,
+  "high": 0.271,
+  "tones": [
+   "102638",
+   "204755",
+   "596f54",
+   "a99b59"
+  ],
+  "settings": {
+   "contrast": 0.928,
+   "transmission": 0.368,
+   "referenceDepthCm": 4.27,
+   "scatter": 0.39
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "indigo liquor",
+   "floating oxidised bloom"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "WandleIndigo",
+   "receiver": {
+    "book": "Cotton",
+    "key": "PrintedChintz",
+    "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+    "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+   },
+   "operation": "dye",
+   "section": "pot",
+   "strength": 0.46,
+   "toolU": 0.71,
+   "radiusU": 0.16
+  },
+  "digest": "6230fc4a432297305c2c4d7581b73734c3ce25670965c85940b52181f911d082",
+  "maya": {
+   "widthCm": 78.0,
+   "heightCm": 81.0,
+   "depthCm": 74.0,
+   "specularIOR": 1.3530000448226929,
+   "transmission": 0.36800000071525574,
+   "transmissionDepth": 4.27,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialWandleIndigo",
+   "pigment": "MaterialWandleIndigoBody.outColor",
+   "parameters": "MaterialWandleIndigoRead.output"
+  }
+ },
+ {
+  "key": "LiftLiquor",
+  "book": "SlipHouse",
+  "name": "Indigo carried out on the cloth",
+  "uuid": "2f694ba9-6e45-5813-8940-e509da56de63",
+  "family": "Indigo works and block printing",
+  "domain": "opticalThickness",
+  "composition": "wet cotton lint + tinted liquor",
+  "structure": "Long vertical paths carry emerging colour to drips at a fold",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_lift",
+  "placement": "Liquid clinging to raised cloth at the edge of the vat",
+  "sources": [
+   "https://www.vam.ac.uk/articles/willam-morris-textiles/",
+   "https://www.metmuseum.org/art/collection/search/221480",
+   "https://www.metmuseum.org/de/essays/nineteenth-century-european-textile-production"
+  ],
+  "liquid": true,
+  "widthCm": 32.4,
+  "heightCm": 48.0,
+  "depthCm": 0.29,
+  "cm": [
+   32.4,
+   48.0,
+   0.29
+  ],
+  "opacity": 1.0,
+  "largeMm": 37.6,
+  "midMm": 2.78,
+  "fineMm": 0.192,
+  "loading": 0.354,
+  "stretch": 4.31,
+  "ior": 1.345,
+  "low": 0.065,
+  "high": 0.286,
+  "tones": [
+   "08152c",
+   "163959",
+   "316373",
+   "758978"
+  ],
+  "settings": {
+   "contrast": 0.92,
+   "transmission": 0.642,
+   "referenceDepthCm": 0.367,
+   "scatter": 0.41
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "wet cotton lint",
+   "tinted liquor"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "LiftLiquor",
+   "receiver": {
+    "book": "Cotton",
+    "key": "PrintedChintz",
+    "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+    "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+   },
+   "operation": "dye",
+   "section": "lift",
+   "strength": 0.42,
+   "toolU": 0.36,
+   "radiusU": 0.084
+  },
+  "digest": "b36224b03877a7e26d54d0bc34321d19441c9f030e0ff25ef6f4a557496619c4",
+  "maya": {
+   "widthCm": 32.4,
+   "heightCm": 48.0,
+   "depthCm": 0.29,
+   "specularIOR": 1.3450000286102295,
+   "transmission": 0.6420000195503235,
+   "transmissionDepth": 0.367,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialLiftLiquor",
+   "pigment": "MaterialLiftLiquorBody.outColor",
+   "parameters": "MaterialLiftLiquorRead.output"
+  }
+ },
+ {
+  "key": "IndigoRinsing",
+  "book": "SlipHouse",
+  "name": "Blue wash trough",
+  "uuid": "8bf9b859-4e47-5067-a0b1-1ae3a8d59600",
+  "family": "Indigo works and block printing",
+  "domain": "opticalThickness",
+  "composition": "loose blue pigment + short cotton fragments",
+  "structure": "A strong blue eddy turns pale along the incoming water",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_wash",
+  "placement": "From the dyed length on the wash floor",
+  "sources": [
+   "https://www.vam.ac.uk/articles/willam-morris-textiles/",
+   "https://www.metmuseum.org/art/collection/search/221480",
+   "https://www.metmuseum.org/de/essays/nineteenth-century-european-textile-production"
+  ],
+  "liquid": true,
+  "widthCm": 83.0,
+  "heightCm": 28.0,
+  "depthCm": 23.0,
+  "cm": [
+   83.0,
+   28.0,
+   23.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 51.4,
+  "midMm": 4.28,
+  "fineMm": 0.271,
+  "loading": 0.153,
+  "stretch": 2.42,
+  "ior": 1.338,
+  "low": 0.054,
+  "high": 0.187,
+  "tones": [
+   "123654",
+   "3c657c",
+   "719599",
+   "b7c7b8"
+  ],
+  "settings": {
+   "contrast": 0.947,
+   "transmission": 0.717,
+   "referenceDepthCm": 9.44,
+   "scatter": 0.217
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "loose blue pigment",
+   "short cotton fragments"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "IndigoRinsing",
+   "receiver": {
+    "book": "Cotton",
+    "key": "PrintedChintz",
+    "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+    "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+   },
+   "operation": "rinse",
+   "section": "trough",
+   "strength": 0.27,
+   "toolU": 0.18,
+   "radiusU": 0.093
+  },
+  "digest": "1d06e505ae341d6dfe3dc2a94209a7461b3a0fd7dd50405ba593f70f2e62c482",
+  "maya": {
+   "widthCm": 83.0,
+   "heightCm": 28.0,
+   "depthCm": 23.0,
+   "specularIOR": 1.3380000591278076,
+   "transmission": 0.7170000076293945,
+   "transmissionDepth": 9.44,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialIndigoRinsing",
+   "pigment": "MaterialIndigoRinsingBody.outColor",
+   "parameters": "MaterialIndigoRinsingRead.output"
+  }
+ },
+ {
+  "key": "LiftBlue",
+  "book": "SlipHouse",
+  "name": "Pale discharge printing paste",
+  "uuid": "a1c2da13-a214-5f0f-8bcc-f2199bfb2f89",
+  "family": "Indigo works and block printing",
+  "domain": "opticalThickness",
+  "composition": "print thickener + colour-removing liquor",
+  "structure": "The loaded edge folds over a faint trace from the last block",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_paste",
+  "placement": "Colour trough for first selective lifting of blue",
+  "sources": [
+   "https://www.vam.ac.uk/articles/willam-morris-textiles/",
+   "https://www.metmuseum.org/art/collection/search/221480",
+   "https://www.metmuseum.org/de/essays/nineteenth-century-european-textile-production"
+  ],
+  "liquid": true,
+  "widthCm": 26.0,
+  "heightCm": 19.0,
+  "depthCm": 2.6,
+  "cm": [
+   26.0,
+   19.0,
+   2.6
+  ],
+  "opacity": 1.0,
+  "largeMm": 24.3,
+  "midMm": 3.1,
+  "fineMm": 0.14,
+  "loading": 0.51,
+  "stretch": 2.53,
+  "ior": 1.371,
+  "low": 0.093,
+  "high": 0.287,
+  "tones": [
+   "64685e",
+   "9b9984",
+   "c5bda1",
+   "f0e7d5"
+  ],
+  "settings": {
+   "contrast": 0.741,
+   "transmission": 0.28,
+   "referenceDepthCm": 1.6,
+   "scatter": 0.672
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "print thickener",
+   "colour-removing liquor"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "LiftBlue",
+   "receiver": {
+    "book": "Cotton",
+    "key": "PrintedChintz",
+    "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+    "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+   },
+   "operation": "discharge",
+   "section": "plane",
+   "strength": 0.31,
+   "toolU": 0.57,
+   "radiusU": 0.153
+  },
+  "digest": "2f3f107b55e9d102485d711d0775a96c26588bcab5361f8e3679cf5465460e96",
+  "maya": {
+   "widthCm": 26.0,
+   "heightCm": 19.0,
+   "depthCm": 2.6,
+   "specularIOR": 1.371000051498413,
+   "transmission": 0.2800000011920929,
+   "transmissionDepth": 1.6,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialLiftBlue",
+   "pigment": "MaterialLiftBlueBody.outColor",
+   "parameters": "MaterialLiftBlueRead.output"
+  }
+ },
+ {
+  "key": "DeepGround",
+  "book": "SlipHouse",
+  "name": "Full discharge pad",
+  "uuid": "7270727b-0747-5df1-978b-cb7ded42d358",
+  "family": "Indigo works and block printing",
+  "domain": "opticalThickness",
+  "composition": "pale discharge medium + spent blue traces",
+  "structure": "Lighter loaded strips alternate with emptied areas on the pad",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_paste",
+  "placement": "Separate pad for areas that will take the later print",
+  "sources": [
+   "https://www.vam.ac.uk/articles/willam-morris-textiles/",
+   "https://www.metmuseum.org/art/collection/search/221480",
+   "https://www.metmuseum.org/de/essays/nineteenth-century-european-textile-production"
+  ],
+  "liquid": true,
+  "widthCm": 28.7,
+  "heightCm": 25.4,
+  "depthCm": 1.31,
+  "cm": [
+   28.7,
+   25.4,
+   1.31
+  ],
+  "opacity": 1.0,
+  "largeMm": 28.65,
+  "midMm": 2.21,
+  "fineMm": 0.23,
+  "loading": 0.635,
+  "stretch": 2.97,
+  "ior": 1.381,
+  "low": 0.127,
+  "high": 0.384,
+  "tones": [
+   "474e57",
+   "8f958c",
+   "c3c1aa",
+   "eee3cd"
+  ],
+  "settings": {
+   "contrast": 0.831,
+   "transmission": 0.189,
+   "referenceDepthCm": 0.46,
+   "scatter": 0.782
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "pale discharge medium",
+   "spent blue traces"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "DeepGround",
+   "receiver": {
+    "book": "Cotton",
+    "key": "PrintedChintz",
+    "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+    "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+   },
+   "operation": "discharge",
+   "section": "plane",
+   "strength": 0.92,
+   "toolU": 0.31,
+   "radiusU": 0.144
+  },
+  "digest": "85219f8cd4738a64ecdda48b88665a421f525efcadb32662317aea0e9a731384",
+  "maya": {
+   "widthCm": 28.7,
+   "heightCm": 25.4,
+   "depthCm": 1.31,
+   "specularIOR": 1.38100004196167,
+   "transmission": 0.1889999955892563,
+   "transmissionDepth": 0.46,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialDeepGround",
+   "pigment": "MaterialDeepGroundBody.outColor",
+   "parameters": "MaterialDeepGroundRead.output"
+  }
+ },
+ {
+  "key": "PrinterLake",
+  "book": "SlipHouse",
+  "name": "Red printing paste",
+  "uuid": "cc973c10-b349-541e-ba4f-04d6cbfdf6ff",
+  "family": "Indigo works and block printing",
+  "domain": "opticalThickness",
+  "composition": "red print colour + thickener",
+  "structure": "Two strokes pull a thin glaze over the denser red bed",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_cord",
+  "placement": "Second colour block on a cleared cotton field",
+  "sources": [
+   "https://www.vam.ac.uk/articles/willam-morris-textiles/",
+   "https://www.metmuseum.org/art/collection/search/221480",
+   "https://www.metmuseum.org/de/essays/nineteenth-century-european-textile-production"
+  ],
+  "liquid": true,
+  "widthCm": 18.72,
+  "heightCm": 13.61,
+  "depthCm": 12.45,
+  "cm": [
+   18.72,
+   13.61,
+   12.45
+  ],
+  "opacity": 1.0,
+  "largeMm": 13.6,
+  "midMm": 2.43,
+  "fineMm": 0.178,
+  "loading": 0.54,
+  "stretch": 2.26,
+  "ior": 1.383,
+  "low": 0.094,
+  "high": 0.264,
+  "tones": [
+   "551821",
+   "8c2b2c",
+   "bc5246",
+   "d8836e"
+  ],
+  "settings": {
+   "contrast": 0.93,
+   "transmission": 0.194,
+   "referenceDepthCm": 0.7,
+   "scatter": 0.474
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "red print colour",
+   "thickener"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "PrinterLake",
+   "receiver": {
+    "book": "Cotton",
+    "key": "PrintedChintz",
+    "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+    "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+   },
+   "operation": "print",
+   "section": "pot",
+   "strength": 0.62,
+   "toolU": 0.46,
+   "radiusU": 0.156
+  },
+  "digest": "ddf9b9777e202aea6bd58644d2f8d1bfeeb66ac0ba822a752a32778e3d86062e",
+  "maya": {
+   "widthCm": 18.72,
+   "heightCm": 13.61,
+   "depthCm": 12.45,
+   "specularIOR": 1.3830000162124634,
+   "transmission": 0.1940000057220459,
+   "transmissionDepth": 0.7,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialPrinterLake",
+   "pigment": "MaterialPrinterLakeBody.outColor",
+   "parameters": "MaterialPrinterLakeRead.output"
+  }
+ },
+ {
+  "key": "YellowPad",
+  "book": "SlipHouse",
+  "name": "Ochre-yellow charging pad",
+  "uuid": "553eaf7f-14a5-5991-8d1d-3d1077b9f9c6",
+  "family": "Indigo works and block printing",
+  "domain": "opticalThickness",
+  "composition": "yellow print colour + sizing medium",
+  "structure": "An outer dry trace interrupts a fresh sweep in the print bed",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_paste",
+  "placement": "Detail colour after local discharge on cotton",
+  "sources": [
+   "https://www.vam.ac.uk/articles/willam-morris-textiles/",
+   "https://www.metmuseum.org/art/collection/search/221480",
+   "https://www.metmuseum.org/de/essays/nineteenth-century-european-textile-production"
+  ],
+  "liquid": true,
+  "widthCm": 19.4,
+  "heightCm": 13.73,
+  "depthCm": 0.842,
+  "cm": [
+   19.4,
+   13.73,
+   0.842
+  ],
+  "opacity": 1.0,
+  "largeMm": 18.29,
+  "midMm": 2.26,
+  "fineMm": 0.122,
+  "loading": 0.66,
+  "stretch": 1.59,
+  "ior": 1.375,
+  "low": 0.117,
+  "high": 0.327,
+  "tones": [
+   "73502c",
+   "9d7532",
+   "c29b44",
+   "e4c277"
+  ],
+  "settings": {
+   "contrast": 0.823,
+   "transmission": 0.17,
+   "referenceDepthCm": 0.43,
+   "scatter": 0.835
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "yellow print colour",
+   "sizing medium"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "YellowPad",
+   "receiver": {
+    "book": "Cotton",
+    "key": "PrintedChintz",
+    "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+    "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+   },
+   "operation": "print",
+   "section": "plane",
+   "strength": 0.54,
+   "toolU": 0.67,
+   "radiusU": 0.177
+  },
+  "digest": "fd074f43bf80494c4366bf561220743848a17831cce6d026dff7692b9c594b47",
+  "maya": {
+   "widthCm": 19.4,
+   "heightCm": 13.73,
+   "depthCm": 0.842,
+   "specularIOR": 1.375,
+   "transmission": 0.17000000178813934,
+   "transmissionDepth": 0.43,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialYellowPad",
+   "pigment": "MaterialYellowPadBody.outColor",
+   "parameters": "MaterialYellowPadRead.output"
+  }
+ },
+ {
+  "key": "BlockWash",
+  "book": "SlipHouse",
+  "name": "Block printer’s wash water",
+  "uuid": "a34c1c3f-e52a-578c-919f-3a48d6927eeb",
+  "family": "Indigo works and block printing",
+  "domain": "opticalThickness",
+  "composition": "diluted colour + short print-pad fibres",
+  "structure": "Dark threads and a shrinking cloud on the rinse side",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_wash",
+  "placement": "Final rinse of the printer’s cloth and blocks",
+  "sources": [
+   "https://www.vam.ac.uk/articles/willam-morris-textiles/",
+   "https://www.metmuseum.org/art/collection/search/221480",
+   "https://www.metmuseum.org/de/essays/nineteenth-century-european-textile-production"
+  ],
+  "liquid": true,
+  "widthCm": 41.0,
+  "heightCm": 28.0,
+  "depthCm": 23.0,
+  "cm": [
+   41.0,
+   28.0,
+   23.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 43.6,
+  "midMm": 6.63,
+  "fineMm": 0.304,
+  "loading": 0.227,
+  "stretch": 1.64,
+  "ior": 1.341,
+  "low": 0.068,
+  "high": 0.231,
+  "tones": [
+   "644138",
+   "917161",
+   "b5a28c",
+   "d7cdb6"
+  ],
+  "settings": {
+   "contrast": 0.906,
+   "transmission": 0.62,
+   "referenceDepthCm": 8.7,
+   "scatter": 0.387
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "diluted colour",
+   "short print-pad fibres"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "BlockWash",
+   "receiver": {
+    "book": "Cotton",
+    "key": "PrintedChintz",
+    "uuid": "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+    "registration": "089572dffdd22d07ea6db50cf8a0e437886bd5ba55b1b89687dd6453e57fde89"
+   },
+   "operation": "rinse",
+   "section": "trough",
+   "strength": 0.28,
+   "toolU": 0.45,
+   "radiusU": 0.098
+  },
+  "digest": "76109ab426df528b1aa6ad81fa87935b92e28468b82958c199076e0700a8e654",
+  "maya": {
+   "widthCm": 41.0,
+   "heightCm": 28.0,
+   "depthCm": 23.0,
+   "specularIOR": 1.340999960899353,
+   "transmission": 0.6200000047683716,
+   "transmissionDepth": 8.7,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialBlockWash",
+   "pigment": "MaterialBlockWashBody.outColor",
+   "parameters": "MaterialBlockWashRead.output"
+  }
+ }
+]

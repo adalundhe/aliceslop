@@ -1,0 +1,2363 @@
+[
+ {
+  "key": "HollanderLinen",
+  "book": "MillVat",
+  "name": "Linen rag beater charge",
+  "uuid": "689b5ed0-ccd4-5d60-be39-e344e23d7560",
+  "family": "Paper mill, fibre stock and white water",
+  "domain": "opticalThickness",
+  "composition": "pale torn linen + knot clusters",
+  "structure": "Twisted flocks follow the return under the roll",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_fibre",
+  "placement": "Long return of the beater just clear of the bars",
+  "sources": [
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/",
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://paper.lib.uiowa.edu/european.php"
+  ],
+  "liquid": true,
+  "widthCm": 61.0,
+  "heightCm": 34.0,
+  "depthCm": 28.0,
+  "cm": [
+   61.0,
+   34.0,
+   28.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 48.0,
+  "midMm": 6.7,
+  "fineMm": 0.39,
+  "loading": 0.32,
+  "stretch": 3.2,
+  "ior": 1.338,
+  "low": 0.095,
+  "high": 0.337,
+  "tones": [
+   "60594d",
+   "9d9683",
+   "c5c0ab",
+   "ece9d8"
+  ],
+  "settings": {
+   "contrast": 0.78,
+   "transmission": 0.32,
+   "referenceDepthCm": 7.9,
+   "scatter": 0.72
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "pale torn linen",
+   "knot clusters"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "HollanderLinen",
+   "receiver": {
+    "book": "Bindery",
+    "key": "LaidRagPaper",
+    "uuid": "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+    "registration": "851e281038a5573d1ff09860847328c9a86e69dbefa5bf0fbf216ca50dae65a0"
+   },
+   "operation": "source",
+   "section": "loop",
+   "strength": 0.56,
+   "toolU": 0.14,
+   "radiusU": 0.082
+  },
+  "digest": "2573a96afea5c42667be9008a4de51a3f794db0ea0100d310722a323d4696698",
+  "maya": {
+   "widthCm": 61.0,
+   "heightCm": 34.0,
+   "depthCm": 28.0,
+   "specularIOR": 1.3380000591278076,
+   "transmission": 0.3199999928474426,
+   "transmissionDepth": 7.9,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialHollanderLinen",
+   "pigment": "MaterialHollanderLinenBody.outColor",
+   "parameters": "MaterialHollanderLinenRead.output"
+  }
+ },
+ {
+  "key": "CottonVat",
+  "book": "MillVat",
+  "name": "Cotton rag vat furnish",
+  "uuid": "c9b7c037-ad5d-5937-8cee-662eb57a656e",
+  "family": "Paper mill, fibre stock and white water",
+  "domain": "opticalThickness",
+  "composition": "soft cotton linters + pale fines",
+  "structure": "Faint loose tufts overlap irregular pale flecks",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_fibre",
+  "placement": "Calmer side of drawing vat",
+  "sources": [
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/",
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://paper.lib.uiowa.edu/european.php"
+  ],
+  "liquid": true,
+  "widthCm": 86.0,
+  "heightCm": 67.0,
+  "depthCm": 49.0,
+  "cm": [
+   86.0,
+   67.0,
+   49.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 35.1,
+  "midMm": 4.1,
+  "fineMm": 0.29,
+  "loading": 0.27,
+  "stretch": 1.35,
+  "ior": 1.335,
+  "low": 0.09,
+  "high": 0.25,
+  "tones": [
+   "8a8779",
+   "b3ae98",
+   "d8d4bf",
+   "fefae3"
+  ],
+  "settings": {
+   "contrast": 0.71,
+   "transmission": 0.41,
+   "referenceDepthCm": 9.6,
+   "scatter": 0.61
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "soft cotton linters",
+   "pale fines"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "CottonVat",
+   "receiver": {
+    "book": "Bindery",
+    "key": "CottonRagCard",
+    "uuid": "9a934ef0-49d8-5579-a073-a9ef88b64212",
+    "registration": "80e0af619bf7d5dbca1f3fefa5f5bec60b9cef5c90824df6a122e77ba5a95c1d"
+   },
+   "operation": "source",
+   "section": "still",
+   "strength": 0.18,
+   "toolU": 0.34,
+   "radiusU": 0.127
+  },
+  "digest": "d695652954473b82829506aa46625bd7ca669c4385d1264f2c421313f4cd573a",
+  "maya": {
+   "widthCm": 86.0,
+   "heightCm": 67.0,
+   "depthCm": 49.0,
+   "specularIOR": 1.3350000381469727,
+   "transmission": 0.4099999964237213,
+   "transmissionDepth": 9.6,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialCottonVat",
+   "pigment": "MaterialCottonVatBody.outColor",
+   "parameters": "MaterialCottonVatRead.output"
+  }
+ },
+ {
+  "key": "BlueRagVat",
+  "book": "MillVat",
+  "name": "Blue rag writing stock",
+  "uuid": "abfbe3a2-73a5-58a5-92d8-e7727d2da23a",
+  "family": "Paper mill, fibre stock and white water",
+  "domain": "opticalThickness",
+  "composition": "blue textile fibres + paper pulp",
+  "structure": "Long blue strands lie between warm fragments of undyed rag",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_fibre",
+  "placement": "Upper part of the circulating stock on lifting a mould",
+  "sources": [
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/",
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://paper.lib.uiowa.edu/european.php"
+  ],
+  "liquid": true,
+  "widthCm": 73.0,
+  "heightCm": 44.0,
+  "depthCm": 26.0,
+  "cm": [
+   73.0,
+   44.0,
+   26.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 47.7,
+  "midMm": 5.2,
+  "fineMm": 0.48,
+  "loading": 0.31,
+  "stretch": 2.21,
+  "ior": 1.34,
+  "low": 0.106,
+  "high": 0.27,
+  "tones": [
+   "344455",
+   "6d8895",
+   "9eacaf",
+   "e5deca"
+  ],
+  "settings": {
+   "contrast": 0.81,
+   "transmission": 0.35,
+   "referenceDepthCm": 6.83,
+   "scatter": 0.77
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "blue textile fibres",
+   "paper pulp"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "BlueRagVat",
+   "receiver": {
+    "book": "Bindery",
+    "key": "BlueCopyingPaper",
+    "uuid": "2c5455f0-2f28-5060-b34d-dcb047e4eba4",
+    "registration": "350bc816a35cec062295e3c5196a8fe56e198c33a0907ba9a8140f53dda43de2"
+   },
+   "operation": "source",
+   "section": "lift",
+   "strength": 0.29,
+   "toolU": 0.76,
+   "radiusU": 0.058
+  },
+  "digest": "d9958c8ad9092de3c495d41d6abc4816a79544fc1ead56dd0419a1e472a1b1a0",
+  "maya": {
+   "widthCm": 73.0,
+   "heightCm": 44.0,
+   "depthCm": 26.0,
+   "specularIOR": 1.340000033378601,
+   "transmission": 0.3499999940395355,
+   "transmissionDepth": 6.83,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialBlueRagVat",
+   "pigment": "MaterialBlueRagVatBody.outColor",
+   "parameters": "MaterialBlueRagVatRead.output"
+  }
+ },
+ {
+  "key": "CoarseBoardTub",
+  "book": "MillVat",
+  "name": "Reworked board pulp",
+  "uuid": "738fef0c-9bad-5cb6-a19c-7a83b57b755a",
+  "family": "Paper mill, fibre stock and white water",
+  "domain": "opticalThickness",
+  "composition": "edge trimmings + shredded waste sheets",
+  "structure": "Large flat knots fold over compact coarse sediment",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_fibre",
+  "placement": "Curb of vat used for low-grade binders board",
+  "sources": [
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/",
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://paper.lib.uiowa.edu/european.php"
+  ],
+  "liquid": true,
+  "widthCm": 57.0,
+  "heightCm": 39.0,
+  "depthCm": 21.4,
+  "cm": [
+   57.0,
+   39.0,
+   21.4
+  ],
+  "opacity": 1.0,
+  "largeMm": 56.7,
+  "midMm": 10.3,
+  "fineMm": 0.89,
+  "loading": 0.64,
+  "stretch": 1.73,
+  "ior": 1.35,
+  "low": 0.115,
+  "high": 0.393,
+  "tones": [
+   "40332a",
+   "694d38",
+   "a18965",
+   "d1c1a1"
+  ],
+  "settings": {
+   "contrast": 0.9,
+   "transmission": 0.19,
+   "referenceDepthCm": 3.4,
+   "scatter": 0.91
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "edge trimmings",
+   "shredded waste sheets"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "CoarseBoardTub",
+   "receiver": {
+    "book": "Bindery",
+    "key": "Millboard",
+    "uuid": "6a7179c2-d777-5942-8799-d767293542be",
+    "registration": "84efe023d6f27146b04df5418f8135149de224d4254f94d5fc465edb5ce2ced1"
+   },
+   "operation": "source",
+   "section": "loop",
+   "strength": 0.68,
+   "toolU": 0.62,
+   "radiusU": 0.093
+  },
+  "digest": "5316de95d2938fe22034b5a54766fde9217e05e5331e45a907648c66ef77c56d",
+  "maya": {
+   "widthCm": 57.0,
+   "heightCm": 39.0,
+   "depthCm": 21.4,
+   "specularIOR": 1.350000023841858,
+   "transmission": 0.1899999976158142,
+   "transmissionDepth": 3.4,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialCoarseBoardTub",
+   "pigment": "MaterialCoarseBoardTubBody.outColor",
+   "parameters": "MaterialCoarseBoardTubRead.output"
+  }
+ },
+ {
+  "key": "StrawFurnish",
+  "book": "MillVat",
+  "name": "Strawboard furnish",
+  "uuid": "49f20708-cf1c-51c3-ae50-9a8eebd69c31",
+  "family": "Paper mill, fibre stock and white water",
+  "domain": "opticalThickness",
+  "composition": "coarse straw pulp + fibre fines",
+  "structure": "Long straw slivers lie above a heavier ochre band",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_fibre",
+  "placement": "Headbox upstream of the draining wire",
+  "sources": [
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/",
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://paper.lib.uiowa.edu/european.php"
+  ],
+  "liquid": true,
+  "widthCm": 84.0,
+  "heightCm": 57.0,
+  "depthCm": 35.0,
+  "cm": [
+   84.0,
+   57.0,
+   35.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 89.0,
+  "midMm": 12.8,
+  "fineMm": 0.81,
+  "loading": 0.56,
+  "stretch": 4.17,
+  "ior": 1.341,
+  "low": 0.128,
+  "high": 0.321,
+  "tones": [
+   "74512b",
+   "9a7435",
+   "c69950",
+   "eed99d"
+  ],
+  "settings": {
+   "contrast": 0.81,
+   "transmission": 0.27,
+   "referenceDepthCm": 7.2,
+   "scatter": 0.82
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "coarse straw pulp",
+   "fibre fines"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "StrawFurnish",
+   "receiver": {
+    "book": "Bindery",
+    "key": "Strawboard",
+    "uuid": "33600583-9a96-5818-9865-1e378d4e4e60",
+    "registration": "32a6ec83dfe0e4460c1acc44e5926f7e9f36ee2afde46db4f2c5fbad92994b7e"
+   },
+   "operation": "source",
+   "section": "trough",
+   "strength": 0.52,
+   "toolU": 0.46,
+   "radiusU": 0.092
+  },
+  "digest": "8e6fbe9d05bb3712a931a5c9335b47251e7b14914dbda8c0fc07e156198bb6ab",
+  "maya": {
+   "widthCm": 84.0,
+   "heightCm": 57.0,
+   "depthCm": 35.0,
+   "specularIOR": 1.340999960899353,
+   "transmission": 0.27000001072883606,
+   "transmissionDepth": 7.2,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialStrawFurnish",
+   "pigment": "MaterialStrawFurnishBody.outColor",
+   "parameters": "MaterialStrawFurnishRead.output"
+  }
+ },
+ {
+  "key": "CouchWater",
+  "book": "MillVat",
+  "name": "Water shed by the mould",
+  "uuid": "f062f202-d0ff-564e-8a34-64233db05790",
+  "family": "Paper mill, fibre stock and white water",
+  "domain": "opticalThickness",
+  "composition": "fugitive paper fines + bubbles",
+  "structure": "Descending lines of loose fibrils emerge from a white broken edge",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_wash",
+  "placement": "Runoff immediately below the draining deckle",
+  "sources": [
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/",
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://paper.lib.uiowa.edu/european.php"
+  ],
+  "liquid": true,
+  "widthCm": 52.0,
+  "heightCm": 27.0,
+  "depthCm": 14.0,
+  "cm": [
+   52.0,
+   27.0,
+   14.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 26.0,
+  "midMm": 2.88,
+  "fineMm": 0.19,
+  "loading": 0.12,
+  "stretch": 4.62,
+  "ior": 1.334,
+  "low": 0.045,
+  "high": 0.213,
+  "tones": [
+   "515654",
+   "9da292",
+   "c6c6ac",
+   "f6f3df"
+  ],
+  "settings": {
+   "contrast": 0.71,
+   "transmission": 0.86,
+   "referenceDepthCm": 24.2,
+   "scatter": 0.17
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "fugitive paper fines",
+   "bubbles"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "CouchWater",
+   "receiver": {
+    "book": "Bindery",
+    "key": "LaidRagPaper",
+    "uuid": "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+    "registration": "851e281038a5573d1ff09860847328c9a86e69dbefa5bf0fbf216ca50dae65a0"
+   },
+   "operation": "rinse",
+   "section": "lift",
+   "strength": 0.21,
+   "toolU": 0.72,
+   "radiusU": 0.062
+  },
+  "digest": "a2996cbca02f10fdc1cca4a30e4dfb151cca8aeb31183e416784224d6b09faab",
+  "maya": {
+   "widthCm": 52.0,
+   "heightCm": 27.0,
+   "depthCm": 14.0,
+   "specularIOR": 1.3339999914169312,
+   "transmission": 0.8600000143051147,
+   "transmissionDepth": 24.2,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialCouchWater",
+   "pigment": "MaterialCouchWaterBody.outColor",
+   "parameters": "MaterialCouchWaterRead.output"
+  }
+ },
+ {
+  "key": "GelatinDip",
+  "book": "MillVat",
+  "name": "Drawing paper size",
+  "uuid": "33cea08c-731e-5ca1-98fb-5f6ef2a0b731",
+  "family": "Paper sizing and the bindery",
+  "domain": "opticalThickness",
+  "composition": "animal gelatine + yellow cast",
+  "structure": "Soft undissolved threads collect on the shaded side of the vat",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_skin",
+  "placement": "Shallow dip for absorbent drawing paper",
+  "sources": [
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm",
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/"
+  ],
+  "liquid": true,
+  "widthCm": 47.0,
+  "heightCm": 24.0,
+  "depthCm": 16.0,
+  "cm": [
+   47.0,
+   24.0,
+   16.0
+  ],
+  "opacity": 1.0,
+  "largeMm": 24.3,
+  "midMm": 3.74,
+  "fineMm": 0.22,
+  "loading": 0.14,
+  "stretch": 1.46,
+  "ior": 1.35,
+  "low": 0.071,
+  "high": 0.179,
+  "tones": [
+   "7f5f38",
+   "b9935a",
+   "dbbf8d",
+   "f8e8bc"
+  ],
+  "settings": {
+   "contrast": 0.8,
+   "transmission": 0.76,
+   "referenceDepthCm": 18.2,
+   "scatter": 0.17
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "animal gelatine",
+   "yellow cast"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "GelatinDip",
+   "receiver": {
+    "book": "Bindery",
+    "key": "WatercolourPaper",
+    "uuid": "4e1b9d68-f69d-5758-a5a8-bbd2187048ae",
+    "registration": "25c658ae6dccb6663c08d35ef18955c9319ff5aadd3a53dc24518605d3110dcd"
+   },
+   "operation": "finish",
+   "section": "lift",
+   "strength": 0.2,
+   "toolU": 0.43,
+   "radiusU": 0.135
+  },
+  "digest": "dc43d088aca0c23dbaa49126d767aa5352a089b04de55bd5cc28efee132c7287",
+  "maya": {
+   "widthCm": 47.0,
+   "heightCm": 24.0,
+   "depthCm": 16.0,
+   "specularIOR": 1.350000023841858,
+   "transmission": 0.7599999904632568,
+   "transmissionDepth": 18.2,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialGelatinDip",
+   "pigment": "MaterialGelatinDipBody.outColor",
+   "parameters": "MaterialGelatinDipRead.output"
+  }
+ },
+ {
+  "key": "StarchDress",
+  "book": "MillVat",
+  "name": "Starch size pan",
+  "uuid": "f101dfb7-aacc-51cb-a7f0-b13a2457f3f1",
+  "family": "Paper sizing and the bindery",
+  "domain": "opticalThickness",
+  "composition": "fine starch suspension",
+  "structure": "Lighter whorls surround a trough swept by the last draw",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_swirl",
+  "placement": "Warm pan on the writing paper bench",
+  "sources": [
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm",
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/"
+  ],
+  "liquid": true,
+  "widthCm": 37.0,
+  "heightCm": 21.0,
+  "depthCm": 9.4,
+  "cm": [
+   37.0,
+   21.0,
+   9.4
+  ],
+  "opacity": 1.0,
+  "largeMm": 52.3,
+  "midMm": 5.17,
+  "fineMm": 0.34,
+  "loading": 0.52,
+  "stretch": 1.26,
+  "ior": 1.356,
+  "low": 0.085,
+  "high": 0.247,
+  "tones": [
+   "726c5d",
+   "aaa390",
+   "d9d1c1",
+   "f5f0dd"
+  ],
+  "settings": {
+   "contrast": 0.73,
+   "transmission": 0.39,
+   "referenceDepthCm": 3.2,
+   "scatter": 0.66
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "fine starch suspension"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "StarchDress",
+   "receiver": {
+    "book": "Bindery",
+    "key": "SizedWritingPaper",
+    "uuid": "96707d03-0bfc-5a38-8199-18eed59092b3",
+    "registration": "d287f493a37fbb75f05ae3d2326b459211aa6c5400bfcce7a6a3dc7b00b5d248"
+   },
+   "operation": "finish",
+   "section": "trough",
+   "strength": 0.37,
+   "toolU": 0.56,
+   "radiusU": 0.17
+  },
+  "digest": "b769c64c5755f2e18cc812446163d8343e355249ce7ac581a95097893ff8fe3f",
+  "maya": {
+   "widthCm": 37.0,
+   "heightCm": 21.0,
+   "depthCm": 9.4,
+   "specularIOR": 1.3559999465942383,
+   "transmission": 0.38999998569488525,
+   "transmissionDepth": 3.2,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialStarchDress",
+   "pigment": "MaterialStarchDressBody.outColor",
+   "parameters": "MaterialStarchDressRead.output"
+  }
+ },
+ {
+  "key": "PressReturn",
+  "book": "MillVat",
+  "name": "Size press return",
+  "uuid": "14205b1c-5145-5b4c-98b6-9bade1d43a8d",
+  "family": "Paper sizing and the bindery",
+  "domain": "opticalThickness",
+  "composition": "gelatine + detached lint + fine foam",
+  "structure": "Two narrow falling streams meet in a cloud of waste size",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_wash",
+  "placement": "Return below the pressed pile",
+  "sources": [
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm",
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/"
+  ],
+  "liquid": true,
+  "widthCm": 39.0,
+  "heightCm": 16.0,
+  "depthCm": 9.8,
+  "cm": [
+   39.0,
+   16.0,
+   9.8
+  ],
+  "opacity": 1.0,
+  "largeMm": 18.0,
+  "midMm": 3.2,
+  "fineMm": 0.18,
+  "loading": 0.21,
+  "stretch": 3.94,
+  "ior": 1.345,
+  "low": 0.092,
+  "high": 0.226,
+  "tones": [
+   "655340",
+   "a79470",
+   "d7cba9",
+   "f6eed2"
+  ],
+  "settings": {
+   "contrast": 0.81,
+   "transmission": 0.59,
+   "referenceDepthCm": 6.15,
+   "scatter": 0.37
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "gelatine",
+   "detached lint",
+   "fine foam"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "PressReturn",
+   "receiver": {
+    "book": "Bindery",
+    "key": "SizedWritingPaper",
+    "uuid": "96707d03-0bfc-5a38-8199-18eed59092b3",
+    "registration": "d287f493a37fbb75f05ae3d2326b459211aa6c5400bfcce7a6a3dc7b00b5d248"
+   },
+   "operation": "rinse",
+   "section": "trough",
+   "strength": 0.17,
+   "toolU": 0.37,
+   "radiusU": 0.096
+  },
+  "digest": "ac789b943a0bae96f1d7f2bf03d7cc6164f99aa268192b2ea118f8c5c93080d9",
+  "maya": {
+   "widthCm": 39.0,
+   "heightCm": 16.0,
+   "depthCm": 9.8,
+   "specularIOR": 1.3450000286102295,
+   "transmission": 0.5899999737739563,
+   "transmissionDepth": 6.15,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialPressReturn",
+   "pigment": "MaterialPressReturnBody.outColor",
+   "parameters": "MaterialPressReturnRead.output"
+  }
+ },
+ {
+  "key": "BackingGlue",
+  "book": "MillVat",
+  "name": "Glue pot at the backing press",
+  "uuid": "577d1b13-7b90-5494-b830-83ef020604d3",
+  "family": "Paper sizing and the bindery",
+  "domain": "opticalThickness",
+  "composition": "animal glue + caught paper fibres",
+  "structure": "Translucent amber cords thicken below a cooling rim",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_cord",
+  "placement": "Brush pot beside a clamped spine",
+  "sources": [
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm",
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/"
+  ],
+  "liquid": true,
+  "widthCm": 12.5,
+  "heightCm": 16.1,
+  "depthCm": 12.5,
+  "cm": [
+   12.5,
+   16.1,
+   12.5
+  ],
+  "opacity": 1.0,
+  "largeMm": 8.79,
+  "midMm": 1.64,
+  "fineMm": 0.11,
+  "loading": 0.31,
+  "stretch": 2.24,
+  "ior": 1.41,
+  "low": 0.064,
+  "high": 0.281,
+  "tones": [
+   "4d260f",
+   "955220",
+   "c68236",
+   "f9c663"
+  ],
+  "settings": {
+   "contrast": 0.82,
+   "transmission": 0.56,
+   "referenceDepthCm": 2.43,
+   "scatter": 0.24
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "animal glue",
+   "caught paper fibres"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "BackingGlue",
+   "receiver": {
+    "book": "Bindery",
+    "key": "HideGlue",
+    "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8",
+    "registration": "edfe249963a49ccfbc67aa0a6800c7e9a79979fac1b8b049e4215059f0ceaebd"
+   },
+   "operation": "adhere",
+   "section": "pot",
+   "strength": 0.68,
+   "toolU": 0.76,
+   "radiusU": 0.1
+  },
+  "digest": "523ce6ee1320a4fcdea59e636b2e46ec3ba30b289fad894261f03e68999bf23a",
+  "maya": {
+   "widthCm": 12.5,
+   "heightCm": 16.1,
+   "depthCm": 12.5,
+   "specularIOR": 1.409999966621399,
+   "transmission": 0.5600000023841858,
+   "transmissionDepth": 2.43,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialBackingGlue",
+   "pigment": "MaterialBackingGlueBody.outColor",
+   "parameters": "MaterialBackingGlueRead.output"
+  }
+ },
+ {
+  "key": "EndleafPaste",
+  "book": "MillVat",
+  "name": "Wheat paste in a crock",
+  "uuid": "e87cf575-d648-5eeb-af73-b430c6ad157b",
+  "family": "Paper sizing and the bindery",
+  "domain": "opticalThickness",
+  "composition": "wheat starch + soft lumps",
+  "structure": "Dragged furrows pinch together around undispersed islands",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_paste",
+  "placement": "Paste brush drawn to the front of the crock",
+  "sources": [
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm",
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/"
+  ],
+  "liquid": true,
+  "widthCm": 18.6,
+  "heightCm": 11.3,
+  "depthCm": 12.9,
+  "cm": [
+   18.6,
+   11.3,
+   12.9
+  ],
+  "opacity": 1.0,
+  "largeMm": 12.4,
+  "midMm": 4.02,
+  "fineMm": 0.27,
+  "loading": 0.66,
+  "stretch": 1.8,
+  "ior": 1.373,
+  "low": 0.111,
+  "high": 0.307,
+  "tones": [
+   "938673",
+   "c2b096",
+   "dfcfb7",
+   "faf1d8"
+  ],
+  "settings": {
+   "contrast": 0.91,
+   "transmission": 0.21,
+   "referenceDepthCm": 1.54,
+   "scatter": 0.87
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "wheat starch",
+   "soft lumps"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "EndleafPaste",
+   "receiver": {
+    "book": "Bindery",
+    "key": "StarchPaste",
+    "uuid": "fef14fff-e969-5df9-b9c3-bf4d682689cc",
+    "registration": "cbdfb89a2a31a97ca82d6186b47ececf9398d2c15c845a54eaa0e32c12ad2afa"
+   },
+   "operation": "adhere",
+   "section": "pot",
+   "strength": 0.74,
+   "toolU": 0.35,
+   "radiusU": 0.18
+  },
+  "digest": "7f504b9aaaedd86681879437f3a9597e263b0d4d1af4f5099a02d7c7e4856d75",
+  "maya": {
+   "widthCm": 18.6,
+   "heightCm": 11.3,
+   "depthCm": 12.9,
+   "specularIOR": 1.3730000257492065,
+   "transmission": 0.20999999344348907,
+   "transmissionDepth": 1.54,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialEndleafPaste",
+   "pigment": "MaterialEndleafPasteBody.outColor",
+   "parameters": "MaterialEndleafPasteRead.output"
+  }
+ },
+ {
+  "key": "GlaireCup",
+  "book": "MillVat",
+  "name": "Glaire ready for tooling",
+  "uuid": "ef39e778-442f-5b80-a585-75c18666f60a",
+  "family": "Paper sizing and the bindery",
+  "domain": "opticalThickness",
+  "composition": "egg albumen + entrained fine air",
+  "structure": "Clear small central draw enclosed by irregular drying lace",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_skin",
+  "placement": "Saucer on the finisher’s bench",
+  "sources": [
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm",
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/"
+  ],
+  "liquid": true,
+  "widthCm": 7.43,
+  "heightCm": 4.1,
+  "depthCm": 6.7,
+  "cm": [
+   7.43,
+   4.1,
+   6.7
+  ],
+  "opacity": 1.0,
+  "largeMm": 7.12,
+  "midMm": 0.97,
+  "fineMm": 0.078,
+  "loading": 0.224,
+  "stretch": 0.92,
+  "ior": 1.357,
+  "low": 0.048,
+  "high": 0.236,
+  "tones": [
+   "967349",
+   "c6aa77",
+   "e8cda4",
+   "fbf7e3"
+  ],
+  "settings": {
+   "contrast": 0.88,
+   "transmission": 0.86,
+   "referenceDepthCm": 6.18,
+   "scatter": 0.099
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "egg albumen",
+   "entrained fine air"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "GlaireCup",
+   "receiver": {
+    "book": "Tannery",
+    "key": "GoldTooledSpine",
+    "uuid": "fa47503b-cf03-574f-8e98-38dbd2011cd2",
+    "registration": "b1efce687179ddac076310464b43a91692d0b3714f38a3ded2f0bb2af9b3d49b"
+   },
+   "operation": "adhere",
+   "section": "pot",
+   "strength": 0.3,
+   "toolU": 0.61,
+   "radiusU": 0.155
+  },
+  "digest": "0375c954ee638ce5076994adeed72b88fc6cf3ba2388472d3e4f81dea996fc00",
+  "maya": {
+   "widthCm": 7.43,
+   "heightCm": 4.1,
+   "depthCm": 6.7,
+   "specularIOR": 1.3569999933242798,
+   "transmission": 0.8600000143051147,
+   "transmissionDepth": 6.18,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialGlaireCup",
+   "pigment": "MaterialGlaireCupBody.outColor",
+   "parameters": "MaterialGlaireCupRead.output"
+  }
+ },
+ {
+  "key": "LeatherGround",
+  "book": "MillVat",
+  "name": "Finishing paste water",
+  "uuid": "3b20c181-16f4-5cf2-9378-e3000f30ec67",
+  "family": "Paper sizing and the bindery",
+  "domain": "opticalThickness",
+  "composition": "dilute wheat paste + abraded leather dust",
+  "structure": "Diffuse russet plume descends through weak size after a pad is lifted",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_wash",
+  "placement": "Pad dish before laying a ground on leather",
+  "sources": [
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm",
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/"
+  ],
+  "liquid": true,
+  "widthCm": 11.2,
+  "heightCm": 6.8,
+  "depthCm": 9.4,
+  "cm": [
+   11.2,
+   6.8,
+   9.4
+  ],
+  "opacity": 1.0,
+  "largeMm": 9.42,
+  "midMm": 2.42,
+  "fineMm": 0.143,
+  "loading": 0.18,
+  "stretch": 1.3,
+  "ior": 1.34,
+  "low": 0.085,
+  "high": 0.193,
+  "tones": [
+   "765133",
+   "b3875c",
+   "d8bc91",
+   "eeddbb"
+  ],
+  "settings": {
+   "contrast": 0.77,
+   "transmission": 0.83,
+   "referenceDepthCm": 8.2,
+   "scatter": 0.22
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "dilute wheat paste",
+   "abraded leather dust"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "LeatherGround",
+   "receiver": {
+    "book": "Tannery",
+    "key": "Calfskin",
+    "uuid": "8439034b-2757-509f-8db9-ce91e110e37f",
+    "registration": "a8cd5532eb9230d848ae358823744ebbc7a742876f1afb80233a13d071b7e700"
+   },
+   "operation": "finish",
+   "section": "pot",
+   "strength": 0.29,
+   "toolU": 0.64,
+   "radiusU": 0.14
+  },
+  "digest": "ae9d0f3294564fbdcaaf38bd2c3f3df3eb97c70b8581636bd580d3c6265ea370",
+  "maya": {
+   "widthCm": 11.2,
+   "heightCm": 6.8,
+   "depthCm": 9.4,
+   "specularIOR": 1.340000033378601,
+   "transmission": 0.8299999833106995,
+   "transmissionDepth": 8.2,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialLeatherGround",
+   "pigment": "MaterialLeatherGroundBody.outColor",
+   "parameters": "MaterialLeatherGroundRead.output"
+  }
+ },
+ {
+  "key": "GiltCushionSize",
+  "book": "MillVat",
+  "name": "Edge finisher’s size",
+  "uuid": "d7f5cf09-0bc5-5954-930f-bae051c4f3f5",
+  "family": "Paper sizing and the bindery",
+  "domain": "opticalThickness",
+  "composition": "dilute albumen + fine particles from trimmed pages",
+  "structure": "Short chains of flecks below a dry lip",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_skin",
+  "placement": "Shallow gilt-edge brush dish beside the prepared book",
+  "sources": [
+   "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm",
+   "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/"
+  ],
+  "liquid": true,
+  "widthCm": 9.2,
+  "heightCm": 6.25,
+  "depthCm": 7.7,
+  "cm": [
+   9.2,
+   6.25,
+   7.7
+  ],
+  "opacity": 1.0,
+  "largeMm": 7.8,
+  "midMm": 0.84,
+  "fineMm": 0.09,
+  "loading": 0.128,
+  "stretch": 1.39,
+  "ior": 1.349,
+  "low": 0.068,
+  "high": 0.191,
+  "tones": [
+   "977244",
+   "c19c68",
+   "dfc095",
+   "fbf3d8"
+  ],
+  "settings": {
+   "contrast": 0.69,
+   "transmission": 0.81,
+   "referenceDepthCm": 6.7,
+   "scatter": 0.19
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "dilute albumen",
+   "fine particles from trimmed pages"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "GiltCushionSize",
+   "receiver": {
+    "book": "Bindery",
+    "key": "GiltPageEdges",
+    "uuid": "0c85ecde-5fde-5fee-9439-fc16a55886b8",
+    "registration": "1f6dc03c48f77f6aab40f5da1e3a01eabcde2c002bba38e3382cf8edc15c4093"
+   },
+   "operation": "adhere",
+   "section": "pot",
+   "strength": 0.27,
+   "toolU": 0.33,
+   "radiusU": 0.11
+  },
+  "digest": "d6f9d1a048174e2e86ff10acd0880f0ada111238d962646361a4966d67af2f9e",
+  "maya": {
+   "widthCm": 9.2,
+   "heightCm": 6.25,
+   "depthCm": 7.7,
+   "specularIOR": 1.3489999771118164,
+   "transmission": 0.8100000023841858,
+   "transmissionDepth": 6.7,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialGiltCushionSize",
+   "pigment": "MaterialGiltCushionSizeBody.outColor",
+   "parameters": "MaterialGiltCushionSizeRead.output"
+  }
+ },
+ {
+  "key": "DragonBath",
+  "book": "MillVat",
+  "name": "Rested marbler’s bath",
+  "uuid": "cdd11397-b4c9-5277-ac62-86ff99c88648",
+  "family": "Marbling frame and coloured endpapers",
+  "domain": "opticalThickness",
+  "composition": "tragacanth size + fine suspended gum",
+  "structure": "Clouded swells lie beneath a scraped clear lane",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_skin",
+  "placement": "Section looking down through the gum bath after skimming",
+  "sources": [
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm"
+  ],
+  "liquid": true,
+  "widthCm": 74.0,
+  "heightCm": 53.0,
+  "depthCm": 5.1,
+  "cm": [
+   74.0,
+   53.0,
+   5.1
+  ],
+  "opacity": 1.0,
+  "largeMm": 85.4,
+  "midMm": 8.19,
+  "fineMm": 0.43,
+  "loading": 0.12,
+  "stretch": 2.67,
+  "ior": 1.346,
+  "low": 0.058,
+  "high": 0.171,
+  "tones": [
+   "746444",
+   "b1996d",
+   "d5c399",
+   "eadcb8"
+  ],
+  "settings": {
+   "contrast": 0.78,
+   "transmission": 0.81,
+   "referenceDepthCm": 4.6,
+   "scatter": 0.175
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "tragacanth size",
+   "fine suspended gum"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "DragonBath",
+   "receiver": {
+    "book": "Bindery",
+    "key": "MarbledEndpaper",
+    "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+    "registration": "a68d40610fc56157517e329dd2a41c9a69bf5f8f2f166c8c60820f32d9f59066"
+   },
+   "operation": "support",
+   "section": "plane",
+   "strength": 0.23,
+   "toolU": 0.17,
+   "radiusU": 0.096
+  },
+  "digest": "845f5cf9b71228330cf12e803ba52207c6e6805d1b534387bb48531ad688236b",
+  "maya": {
+   "widthCm": 74.0,
+   "heightCm": 53.0,
+   "depthCm": 5.1,
+   "specularIOR": 1.3459999561309814,
+   "transmission": 0.8100000023841858,
+   "transmissionDepth": 4.6,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialDragonBath",
+   "pigment": "MaterialDragonBathBody.outColor",
+   "parameters": "MaterialDragonBathRead.output"
+  }
+ },
+ {
+  "key": "GallCup",
+  "book": "MillVat",
+  "name": "Marbler’s gall cup",
+  "uuid": "91279823-4bc5-559b-8881-d4b8dce87d40",
+  "family": "Marbling frame and coloured endpapers",
+  "domain": "opticalThickness",
+  "composition": "ox gall + residual brush colour",
+  "structure": "Thin bands with tinted fingers near one wall",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_swirl",
+  "placement": "Small brush cup next to the ground colours",
+  "sources": [
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm"
+  ],
+  "liquid": true,
+  "widthCm": 6.4,
+  "heightCm": 8.3,
+  "depthCm": 6.4,
+  "cm": [
+   6.4,
+   8.3,
+   6.4
+  ],
+  "opacity": 1.0,
+  "largeMm": 8.9,
+  "midMm": 1.36,
+  "fineMm": 0.112,
+  "loading": 0.24,
+  "stretch": 1.13,
+  "ior": 1.348,
+  "low": 0.061,
+  "high": 0.182,
+  "tones": [
+   "55452a",
+   "8e7947",
+   "c09b51",
+   "d9c278"
+  ],
+  "settings": {
+   "contrast": 0.72,
+   "transmission": 0.61,
+   "referenceDepthCm": 2.7,
+   "scatter": 0.136
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "ox gall",
+   "residual brush colour"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "GallCup",
+   "receiver": {
+    "book": "Bindery",
+    "key": "StormontMarbling",
+    "uuid": "816aece4-6704-56a4-8652-e959c0188c4a",
+    "registration": "a5186abc0a2878af3231f7404fe7e04d17af372b78370d186d126abe9fb54d0f"
+   },
+   "operation": "spread",
+   "section": "pot",
+   "strength": 0.26,
+   "toolU": 0.72,
+   "radiusU": 0.087
+  },
+  "digest": "ebad350d02f8e8e133a0fc33cbbe7f09dd5a60bb490c717f4a76eb74946f535d",
+  "maya": {
+   "widthCm": 6.4,
+   "heightCm": 8.3,
+   "depthCm": 6.4,
+   "specularIOR": 1.3480000495910645,
+   "transmission": 0.6100000143051147,
+   "transmissionDepth": 2.7,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialGallCup",
+   "pigment": "MaterialGallCupBody.outColor",
+   "parameters": "MaterialGallCupRead.output"
+  }
+ },
+ {
+  "key": "IndigoSaucer",
+  "book": "MillVat",
+  "name": "Marbler’s dark blue",
+  "uuid": "a6e1f6fc-a4aa-5ded-9711-9a8440c6b448",
+  "family": "Marbling frame and coloured endpapers",
+  "domain": "opticalThickness",
+  "composition": "indigo pigment + vehicle + gall",
+  "structure": "Granules bank at the low side of the dish",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_settle",
+  "placement": "Blue saucer below the short-handled brush",
+  "sources": [
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm"
+  ],
+  "liquid": true,
+  "widthCm": 10.2,
+  "heightCm": 4.3,
+  "depthCm": 8.7,
+  "cm": [
+   10.2,
+   4.3,
+   8.7
+  ],
+  "opacity": 1.0,
+  "largeMm": 9.54,
+  "midMm": 1.03,
+  "fineMm": 0.1,
+  "loading": 0.61,
+  "stretch": 0.96,
+  "ior": 1.37,
+  "low": 0.069,
+  "high": 0.262,
+  "tones": [
+   "050e19",
+   "0d1d34",
+   "233f6d",
+   "5977a3"
+  ],
+  "settings": {
+   "contrast": 0.844,
+   "transmission": 0.21,
+   "referenceDepthCm": 0.9,
+   "scatter": 0.532
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "indigo pigment",
+   "vehicle",
+   "gall"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "IndigoSaucer",
+   "receiver": {
+    "book": "Bindery",
+    "key": "MarbledEndpaper",
+    "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+    "registration": "a68d40610fc56157517e329dd2a41c9a69bf5f8f2f166c8c60820f32d9f59066"
+   },
+   "operation": "print",
+   "section": "pot",
+   "strength": 0.71,
+   "toolU": 0.37,
+   "radiusU": 0.093
+  },
+  "digest": "f5bc19420b4a98e94f49352b8a35a21c0a759598afa0cb9cbb9d31c3c9543e3f",
+  "maya": {
+   "widthCm": 10.2,
+   "heightCm": 4.3,
+   "depthCm": 8.7,
+   "specularIOR": 1.3700000047683716,
+   "transmission": 0.20999999344348907,
+   "transmissionDepth": 0.9,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialIndigoSaucer",
+   "pigment": "MaterialIndigoSaucerBody.outColor",
+   "parameters": "MaterialIndigoSaucerRead.output"
+  }
+ },
+ {
+  "key": "MadderShell",
+  "book": "MillVat",
+  "name": "Red colour in a shell",
+  "uuid": "1214f3af-5aab-53b5-a286-3a8676a323f7",
+  "family": "Marbling frame and coloured endpapers",
+  "domain": "opticalThickness",
+  "composition": "red lake + wetting medium",
+  "structure": "Two concentrated tides under a paler return",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_cord",
+  "placement": "Short mixing shell with a drawn meniscus",
+  "sources": [
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm"
+  ],
+  "liquid": true,
+  "widthCm": 8.83,
+  "heightCm": 4.1,
+  "depthCm": 6.3,
+  "cm": [
+   8.83,
+   4.1,
+   6.3
+  ],
+  "opacity": 1.0,
+  "largeMm": 6.71,
+  "midMm": 0.76,
+  "fineMm": 0.09,
+  "loading": 0.47,
+  "stretch": 1.6,
+  "ior": 1.359,
+  "low": 0.088,
+  "high": 0.234,
+  "tones": [
+   "420c13",
+   "841c21",
+   "b93438",
+   "e48974"
+  ],
+  "settings": {
+   "contrast": 0.87,
+   "transmission": 0.28,
+   "referenceDepthCm": 0.72,
+   "scatter": 0.379
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "red lake",
+   "wetting medium"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "MadderShell",
+   "receiver": {
+    "book": "Bindery",
+    "key": "SprinkledPageEdges",
+    "uuid": "1cb75858-0a19-591c-bd21-0d2eee6b22fb",
+    "registration": "5aefb1698cb8143e0c0e2aaf9e6c592e85fde1919b740af34ab594493c6e72fe"
+   },
+   "operation": "print",
+   "section": "pot",
+   "strength": 0.56,
+   "toolU": 0.64,
+   "radiusU": 0.088
+  },
+  "digest": "c3a067db2272b28b49596f7bead85cb9c755b261673406378e403fafdb17ccf6",
+  "maya": {
+   "widthCm": 8.83,
+   "heightCm": 4.1,
+   "depthCm": 6.3,
+   "specularIOR": 1.3589999675750732,
+   "transmission": 0.2800000011920929,
+   "transmissionDepth": 0.72,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialMadderShell",
+   "pigment": "MaterialMadderShellBody.outColor",
+   "parameters": "MaterialMadderShellRead.output"
+  }
+ },
+ {
+  "key": "StoneBasin",
+  "book": "MillVat",
+  "name": "Stone pattern floating in the frame",
+  "uuid": "c3c67513-90a0-5984-a1d6-f551649a90e2",
+  "family": "Marbling frame and coloured endpapers",
+  "domain": "opticalThickness",
+  "composition": "floating red lake + grey-blue pigment + size",
+  "structure": "Nested expanding fronts push old colour into veins",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_float",
+  "placement": "Top view inside the marbler’s frame before drawing",
+  "sources": [
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm"
+  ],
+  "liquid": true,
+  "widthCm": 48.0,
+  "heightCm": 31.0,
+  "depthCm": 1.32,
+  "cm": [
+   48.0,
+   31.0,
+   1.32
+  ],
+  "opacity": 1.0,
+  "largeMm": 71.3,
+  "midMm": 12.7,
+  "fineMm": 0.62,
+  "loading": 0.5,
+  "stretch": 1.15,
+  "ior": 1.351,
+  "low": 0.053,
+  "high": 0.183,
+  "tones": [
+   "302438",
+   "783331",
+   "bc6953",
+   "d6c9a1"
+  ],
+  "settings": {
+   "contrast": 0.96,
+   "transmission": 0.27,
+   "referenceDepthCm": 0.68,
+   "scatter": 0.44
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "floating red lake",
+   "grey-blue pigment",
+   "size"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "StoneBasin",
+   "receiver": {
+    "book": "Bindery",
+    "key": "MarbledEndpaper",
+    "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+    "registration": "a68d40610fc56157517e329dd2a41c9a69bf5f8f2f166c8c60820f32d9f59066"
+   },
+   "operation": "print",
+   "section": "plane",
+   "strength": 0.46,
+   "toolU": 0.23,
+   "radiusU": 0.134
+  },
+  "digest": "d94da560478215882a0339270550dbd754303db8c41753ecda651d62b93b887c",
+  "maya": {
+   "widthCm": 48.0,
+   "heightCm": 31.0,
+   "depthCm": 1.32,
+   "specularIOR": 1.3509999513626099,
+   "transmission": 0.27000001072883606,
+   "transmissionDepth": 0.68,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialStoneBasin",
+   "pigment": "MaterialStoneBasinBody.outColor",
+   "parameters": "MaterialStoneBasinRead.output"
+  }
+ },
+ {
+  "key": "CombStroke",
+  "book": "MillVat",
+  "name": "Marbling after a comb pass",
+  "uuid": "f37b4569-a90d-5ac0-88ea-07f7f6e92f8b",
+  "family": "Marbling frame and coloured endpapers",
+  "domain": "opticalThickness",
+  "composition": "floating blue + ochre + lac red + size",
+  "structure": "Curved wakes catch the earlier dark veins",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_comb",
+  "placement": "Comb moves along V under a sheet yet to touch",
+  "sources": [
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm"
+  ],
+  "liquid": true,
+  "widthCm": 52.0,
+  "heightCm": 34.0,
+  "depthCm": 1.09,
+  "cm": [
+   52.0,
+   34.0,
+   1.09
+  ],
+  "opacity": 1.0,
+  "largeMm": 56.4,
+  "midMm": 11.21,
+  "fineMm": 0.49,
+  "loading": 0.39,
+  "stretch": 1.47,
+  "ior": 1.358,
+  "low": 0.066,
+  "high": 0.196,
+  "tones": [
+   "172944",
+   "5d2e33",
+   "b97642",
+   "dbc789"
+  ],
+  "settings": {
+   "contrast": 0.985,
+   "transmission": 0.34,
+   "referenceDepthCm": 0.67,
+   "scatter": 0.45
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "floating blue",
+   "ochre",
+   "lac red",
+   "size"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "CombStroke",
+   "receiver": {
+    "book": "Bindery",
+    "key": "MarbledEndpaper",
+    "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+    "registration": "a68d40610fc56157517e329dd2a41c9a69bf5f8f2f166c8c60820f32d9f59066"
+   },
+   "operation": "print",
+   "section": "plane",
+   "strength": 0.51,
+   "toolU": 0.38,
+   "radiusU": 0.128
+  },
+  "digest": "e3b038dc2cc1fc26a7b84d841e2fc75b6ddd82974023b72e7cd669565858f9e0",
+  "maya": {
+   "widthCm": 52.0,
+   "heightCm": 34.0,
+   "depthCm": 1.09,
+   "specularIOR": 1.3580000400543213,
+   "transmission": 0.3400000035762787,
+   "transmissionDepth": 0.67,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialCombStroke",
+   "pigment": "MaterialCombStrokeBody.outColor",
+   "parameters": "MaterialCombStrokeRead.output"
+  }
+ },
+ {
+  "key": "StormontBath",
+  "book": "MillVat",
+  "name": "Stormont ground in the frame",
+  "uuid": "c989ae03-6c8f-5977-9c61-12931685f9a4",
+  "family": "Marbling frame and coloured endpapers",
+  "domain": "opticalThickness",
+  "composition": "veined blue colour + dispersed droplets + marbling size",
+  "structure": "Isolated pinholes open inside broad blue cells",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_pepper",
+  "placement": "Detail of liquid grain before transfer to the endpaper",
+  "sources": [
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm"
+  ],
+  "liquid": true,
+  "widthCm": 49.8,
+  "heightCm": 39.1,
+  "depthCm": 1.43,
+  "cm": [
+   49.8,
+   39.1,
+   1.43
+  ],
+  "opacity": 1.0,
+  "largeMm": 69.3,
+  "midMm": 8.04,
+  "fineMm": 0.65,
+  "loading": 0.32,
+  "stretch": 1.22,
+  "ior": 1.36,
+  "low": 0.067,
+  "high": 0.208,
+  "tones": [
+   "15253b",
+   "1c3c68",
+   "9b8c78",
+   "e5d9b8"
+  ],
+  "settings": {
+   "contrast": 0.97,
+   "transmission": 0.45,
+   "referenceDepthCm": 0.49,
+   "scatter": 0.4
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "veined blue colour",
+   "dispersed droplets",
+   "marbling size"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "StormontBath",
+   "receiver": {
+    "book": "Bindery",
+    "key": "StormontMarbling",
+    "uuid": "816aece4-6704-56a4-8652-e959c0188c4a",
+    "registration": "a5186abc0a2878af3231f7404fe7e04d17af372b78370d186d126abe9fb54d0f"
+   },
+   "operation": "print",
+   "section": "plane",
+   "strength": 0.58,
+   "toolU": 0.71,
+   "radiusU": 0.069
+  },
+  "digest": "cb966e60a0241b0efebfcee502c15c7d7535ca997696d63b8a92b3ffb341f6d0",
+  "maya": {
+   "widthCm": 49.8,
+   "heightCm": 39.1,
+   "depthCm": 1.43,
+   "specularIOR": 1.3600000143051147,
+   "transmission": 0.44999998807907104,
+   "transmissionDepth": 0.49,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialStormontBath",
+   "pigment": "MaterialStormontBathBody.outColor",
+   "parameters": "MaterialStormontBathRead.output"
+  }
+ },
+ {
+  "key": "WasteFrame",
+  "book": "MillVat",
+  "name": "Skimmed colour waste",
+  "uuid": "18c9ad2e-fb01-5daf-8e14-f9fe5efd592b",
+  "family": "Marbling frame and coloured endpapers",
+  "domain": "opticalThickness",
+  "composition": "diluted gum size + escaped pigment rafts",
+  "structure": "Wakes leave narrow torn skins along a return side",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_wash",
+  "placement": "Overflow end below the skimming slip",
+  "sources": [
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm"
+  ],
+  "liquid": true,
+  "widthCm": 37.0,
+  "heightCm": 15.0,
+  "depthCm": 8.7,
+  "cm": [
+   37.0,
+   15.0,
+   8.7
+  ],
+  "opacity": 1.0,
+  "largeMm": 45.7,
+  "midMm": 3.11,
+  "fineMm": 0.42,
+  "loading": 0.44,
+  "stretch": 3.7,
+  "ior": 1.348,
+  "low": 0.077,
+  "high": 0.219,
+  "tones": [
+   "39373a",
+   "555357",
+   "94897a",
+   "bcb29b"
+  ],
+  "settings": {
+   "contrast": 0.9,
+   "transmission": 0.55,
+   "referenceDepthCm": 3.6,
+   "scatter": 0.37
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "diluted gum size",
+   "escaped pigment rafts"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across receiver. V upward. Thickness along the local sightline.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "WasteFrame",
+   "receiver": {
+    "book": "Bindery",
+    "key": "MarbledEndpaper",
+    "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+    "registration": "a68d40610fc56157517e329dd2a41c9a69bf5f8f2f166c8c60820f32d9f59066"
+   },
+   "operation": "rinse",
+   "section": "trough",
+   "strength": 0.34,
+   "toolU": 0.81,
+   "radiusU": 0.148
+  },
+  "digest": "8cf6eea225c1990b85cdfb92d4af339c61e8080f9b35092a68470ac45f18fad7",
+  "maya": {
+   "widthCm": 37.0,
+   "heightCm": 15.0,
+   "depthCm": 8.7,
+   "specularIOR": 1.3480000495910645,
+   "transmission": 0.550000011920929,
+   "transmissionDepth": 3.6,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialWasteFrame",
+   "pigment": "MaterialWasteFrameBody.outColor",
+   "parameters": "MaterialWasteFrameRead.output"
+  }
+ },
+ {
+  "key": "DabPaste",
+  "book": "MillVat",
+  "name": "Paste colour on the slab",
+  "uuid": "66749908-0296-5d02-ab1a-f379636fdef4",
+  "family": "Marbling frame and coloured endpapers",
+  "domain": "opticalThickness",
+  "composition": "red-brown ground + starch binder",
+  "structure": "Pale peaks of dragged paste break at the edge of a dab",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_paste",
+  "placement": "Top view of a shallow paste bed on the work slab",
+  "sources": [
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm"
+  ],
+  "liquid": true,
+  "widthCm": 23.0,
+  "heightCm": 19.4,
+  "depthCm": 0.29,
+  "cm": [
+   23.0,
+   19.4,
+   0.29
+  ],
+  "opacity": 1.0,
+  "largeMm": 34.7,
+  "midMm": 6.85,
+  "fineMm": 0.36,
+  "loading": 0.72,
+  "stretch": 1.26,
+  "ior": 1.41,
+  "low": 0.112,
+  "high": 0.361,
+  "tones": [
+   "4e1917",
+   "8c2922",
+   "b86038",
+   "d8985e"
+  ],
+  "settings": {
+   "contrast": 0.913,
+   "transmission": 0.113,
+   "referenceDepthCm": 0.19,
+   "scatter": 0.73
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "red-brown ground",
+   "starch binder"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "DabPaste",
+   "receiver": {
+    "book": "Bindery",
+    "key": "CombedPastePaper",
+    "uuid": "bada0dd7-5e24-545c-8251-21431c8e3726",
+    "registration": "56fbecf2ae69fa2d91c8cd952d924bf7cc4f458e6056745176a1f00686b86fac"
+   },
+   "operation": "print",
+   "section": "plane",
+   "strength": 0.63,
+   "toolU": 0.36,
+   "radiusU": 0.163
+  },
+  "digest": "ce3241d43b88c14e9bbc031a8c7152cf23dc6a42b488c8ba6a929f8542c9bfd3",
+  "maya": {
+   "widthCm": 23.0,
+   "heightCm": 19.4,
+   "depthCm": 0.29,
+   "specularIOR": 1.409999966621399,
+   "transmission": 0.11299999803304672,
+   "transmissionDepth": 0.19,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialDabPaste",
+   "pigment": "MaterialDabPasteBody.outColor",
+   "parameters": "MaterialDabPasteRead.output"
+  }
+ },
+ {
+  "key": "ToothDrawRed",
+  "book": "MillVat",
+  "name": "Toothed pull through red paste",
+  "uuid": "a51e1a9e-e4b1-562b-87c4-c0369b7b5bb4",
+  "family": "Marbling frame and coloured endpapers",
+  "domain": "opticalThickness",
+  "composition": "starch paste + iron earth",
+  "structure": "Counterstrokes reveal pale ridges interrupted by a return stroke",
+  "finish": "A working liquid before uptake, measured across a bounded section",
+  "process": "bench_comb",
+  "placement": "Open coat on a sheet before drying or folding",
+  "sources": [
+   "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm"
+  ],
+  "liquid": true,
+  "widthCm": 31.2,
+  "heightCm": 38.3,
+  "depthCm": 0.171,
+  "cm": [
+   31.2,
+   38.3,
+   0.171
+  ],
+  "opacity": 1.0,
+  "largeMm": 67.8,
+  "midMm": 7.22,
+  "fineMm": 0.55,
+  "loading": 0.59,
+  "stretch": 1.36,
+  "ior": 1.391,
+  "low": 0.143,
+  "high": 0.425,
+  "tones": [
+   "401718",
+   "892e29",
+   "c37448",
+   "e3c495"
+  ],
+  "settings": {
+   "contrast": 0.963,
+   "transmission": 0.157,
+   "referenceDepthCm": 0.121,
+   "scatter": 0.718
+  },
+  "carrierComponentUuids": [
+   "39c62f93-26bd-4ba6-b149-d83f7612a537"
+  ],
+  "partNames": [
+   "starch paste",
+   "iron earth"
+  ],
+  "phase": "liquid",
+  "evidence": "Source references establish processes. The relationship to this receiver and the local tool, lengths, colours, optical coefficients and concentration marks are provisional art direction. The dye or particulate pattern does not represent a concentration assay.",
+  "calibration": "provisional",
+  "hydraulics": "unresolvedMixture",
+  "orientation": "U across the bench. V away from the operator. Thickness through the tray.",
+  "forbidden": [
+   "freeSurfaceLift",
+   "extraWaterMass",
+   "emission",
+   "assumePureCarrierLaw",
+   "mapBathOntoSupport",
+   "doubleSpendResidue",
+   "restoreRemovedDye"
+  ],
+  "transfer": {
+   "key": "ToothDrawRed",
+   "receiver": {
+    "book": "Bindery",
+    "key": "CombedPastePaper",
+    "uuid": "bada0dd7-5e24-545c-8251-21431c8e3726",
+    "registration": "56fbecf2ae69fa2d91c8cd952d924bf7cc4f458e6056745176a1f00686b86fac"
+   },
+   "operation": "finish",
+   "section": "plane",
+   "strength": 0.59,
+   "toolU": 0.59,
+   "radiusU": 0.176
+  },
+  "digest": "a50939b1801bd1d4542e4d44549035d8a04bae7b00ee3b6b03e4fac0fb106954",
+  "maya": {
+   "widthCm": 31.2,
+   "heightCm": 38.3,
+   "depthCm": 0.171,
+   "specularIOR": 1.3910000324249268,
+   "transmission": 0.15700000524520874,
+   "transmissionDepth": 0.121,
+   "subsurface": 0.0,
+   "subsurfaceScale": 1.0,
+   "specularAnisotropy": 0.0,
+   "coat": 0.0,
+   "surface": "MaterialToothDrawRed",
+   "pigment": "MaterialToothDrawRedBody.outColor",
+   "parameters": "MaterialToothDrawRedRead.output"
+  }
+ }
+]

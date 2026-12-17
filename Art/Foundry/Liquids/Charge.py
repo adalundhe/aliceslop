@@ -13,6 +13,9 @@ class Charge(Plant):
         u=self.axis('Transverse','u')
         v=self.axis('Upward','v')
         L,M,t=r['largeMm'],r['midMm'],r['fineMm']
+        if 'transfer' in r:
+            from Vat import section
+            return section(self,u,v)
         amount,ratio=r['loading'],r['stretch']
         column=self.grain('Strata',L,ratio,levels=3)
         middle=self.grain('Turbidity',M*1.93,max(.51,ratio*.7),levels=4)

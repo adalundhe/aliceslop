@@ -20,7 +20,59 @@ bases={'W':'39c62f93-26bd-4ba6-b149-d83f7612a537',
        'E':'86bdad40-f890-4def-9265-ab58f726decb',
        'G':'fccd98d5-b503-4ee4-a84c-f60425e86bbb',
        'S':'ae280e2d-78ef-418b-83c4-378f88f978d0'}
+sources.update({
+    "vat": "https://nycroblog.com/2023/03/14/patterns-in-paper-an-introduction-to-watermarks-found-within-record-office-collections/",
+    "size": "https://www.handpapermaking.org/magazine-articles/sizing-at-hayle-mill",
+    "edge": "https://www.gutenberg.org/files/51213/51213-h/51213-h.htm",
+    "prior": "https://paper.lib.uiowa.edu/european.php",
+    "factory": "https://www.victorianweb.org/victorian/periodicals/englishillustrated/1.html",
+    "clay": "https://www.vam.ac.uk/articles/a-z-of-ceramics",
+    "transfer": "https://ceramicsatlas.com/technique/printing-the-tissue-and-laying-it-on-the-ware/",
+    "dyehouse": "https://www.vam.ac.uk/articles/willam-morris-textiles/",
+    "works": "https://www.metmuseum.org/art/collection/search/221480",
+    "print": "https://www.metmuseum.org/de/essays/nineteenth-century-european-textile-production"
+})
+
+def contacts(src):
+    forms={'plane','lift','pot','trough','loop','still'}
+    operations={'rinse','spread','adhere','source','finish','dye','discharge','print','support'}
+    path=src.with_suffix('.contacts.json')
+    if not path.exists():return {}
+    record=json.loads(path.read_bytes())
+    if set(record)!={'schema_version','book','contacts'} or record['book']!=src.stem or record['schema_version']!=1:
+        raise ValueError('Bad liquid registration '+str(src))
+    table={}
+    for row in record['contacts']:
+        if (set(row)!={'key','receiver','operation','section','strength','toolU','radiusU'} or
+            row['key'] in table or row['operation'] not in operations or row['section'] not in forms):
+            raise ValueError('Duplicate or unknown operation')
+        if not all(type(row[k]) in (float,int) and 0.<row[k]<1. for k in ('strength','toolU','radiusU')):
+            raise ValueError('Bad tool coordinate')
+        if not .025<=row['radiusU']<min(row['toolU'],1.-row['toolU']):
+            raise ValueError('Tool escapes the chart '+row['key'])
+        target=row['receiver']
+        if (set(target)!={'book','key','uuid','registration'} or str(uuid.UUID(target['uuid']))!=target['uuid']
+            or not uuid.UUID(target['uuid']).int or not re.fullmatch('[a-f0-9]{64}',target['registration'])
+            or not all(re.fullmatch('[A-Za-z0-9]+',target[k]) for k in ('key','book'))):
+            raise ValueError('Missing receiver')
+        table[row['key']]=row
+    if not table:raise ValueError('No authorised contacts')
+    return table
+
+def contactFields(r,t):
+    if t['receiver']['uuid']==r['uuid']:raise ValueError('A chart cannot receive itself')
+    r['transfer']=t
+    r['orientation']=('U across the bench. V away from the operator. Thickness through the tray.'
+        if t['section']=='plane' else 'U across receiver. V upward. Thickness along the local sightline.')
+    r['finish']='A working liquid before uptake, measured across a bounded section'
+    r['evidence']=('Source references establish processes. The relationship to this receiver and the local tool, '
+                   'lengths, colours, optical coefficients and concentration marks are provisional art direction. '
+                   'The dye or particulate pattern does not represent a concentration assay.')
+    r['forbidden']+=['mapBathOntoSupport','doubleSpendResidue','restoreRemovedDye']
+
 def book(src):
+    attached=contacts(src)
+    hasContacts=bool(attached)
     result=[]
     head_path=src.with_suffix('.heads.json')
     profiles={}
@@ -67,6 +119,8 @@ def book(src):
                    calibration='provisional',hydraulics='unresolvedMixture',
                    orientation='U across vessel. V increases from foot to shoulder. Thickness is a line integral, with no bump.',
                    forbidden=['freeSurfaceLift','extraWaterMass','emission','assumePureCarrierLaw'])
+            if method.startswith('bench_')!=hasContacts:raise ValueError('Required workshop contacts')
+            if hasContacts:contactFields(r,attached.pop(key))
             if method in ('froth','foam','scum'):
                 profile=profiles.pop(key)
                 if profile['headMm']+profile['glassCreepMm']>=h*10 or profile['coarseCellMm']>=w*10:
@@ -77,6 +131,7 @@ def book(src):
             r['digest']=hashlib.sha256(json.dumps(r,sort_keys=True,separators=(',',':')).encode()).hexdigest()
             result.append(r)
         except Exception as e:raise RuntimeError((src,li,key)) from e
+    if attached:raise ValueError('Unknown contact '+str(tuple(attached)))
     if profiles:raise ValueError('Unbound head '+str(profiles.keys()))
     return result
 if __name__=='__main__':

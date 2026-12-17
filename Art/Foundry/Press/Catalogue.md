@@ -11,6 +11,8 @@ A greengrocer's cabbage, the dusty bloom on a damson and a glass of porter need 
 | Shell, fracture, lip or seat | `Provisions/Strand.stock` and `Strand.ma` | Centre growth at the hinge, spiral or apex as specified for that part. Keep worn chalk faces, exposed ribs and the sheltered seat separate. |
 | Fish skin, fin or curing surface | `Provisions/Shoal.stock` and `Shoal.ma` | Run V down the body. Keep the mottled and blind faces distinct. Use the exposed pockets only where scales are absent. |
 | Liquid seen through a vessel | `Liquids/Cellar.charge` and `Cellar.ma` | The section stores optical thickness. Its coordinates run from the base up. The vessel, content mass, level and free boundary belong to simulation. |
+| Paper stock, bindery paste and marbling baths | `Liquids/MillVat.charge` and `MillVat.ma` | Orient the tray using the working direction. Keep the fibre suspension, separated surface and incoming tool mark with the bath. |
+| Ceramic slip, print colour and dye work | `Liquids/SlipHouse.charge` and `SlipHouse.ma` | The recipe supplies the channel, carrier components and optical path. The receiving ceramic, paper or cloth has its own surface and identity. |
 | A frothy head | `Liquids/Cellar.heads.json` | The glass can hold a wet climbing edge, torn patches, bubbles of several scales and a liquid fraction below. Each entry applies to its named recipe only. |
 | Mist, smoke, droplets or airborne dust | `Air/Suspensions.plume` and `Suspensions.ma` | Sample the volume inside its three-dimensional bounds. Keep the host gas separate from particulate mass. The density chart gives a shape at unit loading. |
 
@@ -25,9 +27,11 @@ python3 Tools/serial-unreal.py python3 -B Art/Foundry/Press/Collection.py --root
 python3 Tools/serial-unreal.py python3 -B Art/Foundry/Press/RegistrationTest.py --root "$PWD"
 ```
 
+A workshop entry has a paired `.contacts.json` record. Its receiver identifies one authored use by material UUID, registration digest, book and key. A raised nib in a trough and a mark transferred onto paper occupy different coordinates. Keep the tool section with the source. Use the actual contact, material and available charge to form any deposited mark. The library has no authority to create mass, estimate mixture properties from the carrier alone or replace the contact simulation. Process references and provisional art choices are recorded with each recipe.
+
 The compiler reads the reopened scenes, the recipe rows and the signed observations. It verifies graph connections, UUIDs, roughness and height or optical thickness, along with the separate density and volume-shader bindings. It writes the surface directory in `Collection.stk` and the complete surfaces and volumes in `Collection.json`. This directory records the authoring sources. It does not allocate a texture for every entry.
 
-Recheck a surface book in Maya 2027 with MtoA. Use the same command for Greens, Orchard and Cellar, changing the book and destination.
+Recheck a surface book in Maya 2027 with MtoA. Use the same command for Greens, Orchard, Cellar, MillVat and SlipHouse, changing the book and destination.
 
 ```sh
 python3 Tools/serial-unreal.py /Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy -B Art/Foundry/Press/Gather.py Art/Foundry Saved/OrraMetal/CheckCellar Cellar confirm 128

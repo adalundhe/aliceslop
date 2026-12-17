@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "book": "MillVat",
+  "contacts": [
+    {
+      "key": "HollanderLinen",
+      "receiver": {
+        "book": "Bindery",
+        "key": "LaidRagPaper",
+        "uuid": "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+        "registration": "851e281038a5573d1ff09860847328c9a86e69dbefa5bf0fbf216ca50dae65a0"
+      },
+      "operation": "source",
+      "section": "loop",
+      "strength": 0.56,
+      "toolU": 0.14,
+      "radiusU": 0.082
+    },
+    {
+      "key": "CottonVat",
+      "receiver": {
+        "book": "Bindery",
+        "key": "CottonRagCard",
+        "uuid": "9a934ef0-49d8-5579-a073-a9ef88b64212",
+        "registration": "80e0af619bf7d5dbca1f3fefa5f5bec60b9cef5c90824df6a122e77ba5a95c1d"
+      },
+      "operation": "source",
+      "section": "still",
+      "strength": 0.18,
+      "toolU": 0.34,
+      "radiusU": 0.127
+    },
+    {
+      "key": "BlueRagVat",
+      "receiver": {
+        "book": "Bindery",
+        "key": "BlueCopyingPaper",
+        "uuid": "2c5455f0-2f28-5060-b34d-dcb047e4eba4",
+        "registration": "350bc816a35cec062295e3c5196a8fe56e198c33a0907ba9a8140f53dda43de2"
+      },
+      "operation": "source",
+      "section": "lift",
+      "strength": 0.29,
+      "toolU": 0.76,
+      "radiusU": 0.058
+    },
+    {
+      "key": "CoarseBoardTub",
+      "receiver": {
+        "book": "Bindery",
+        "key": "Millboard",
+        "uuid": "6a7179c2-d777-5942-8799-d767293542be",
+        "registration": "84efe023d6f27146b04df5418f8135149de224d4254f94d5fc465edb5ce2ced1"
+      },
+      "operation": "source",
+      "section": "loop",
+      "strength": 0.68,
+      "toolU": 0.62,
+      "radiusU": 0.093
+    },
+    {
+      "key": "StrawFurnish",
+      "receiver": {
+        "book": "Bindery",
+        "key": "Strawboard",
+        "uuid": "33600583-9a96-5818-9865-1e378d4e4e60",
+        "registration": "32a6ec83dfe0e4460c1acc44e5926f7e9f36ee2afde46db4f2c5fbad92994b7e"
+      },
+      "operation": "source",
+      "section": "trough",
+      "strength": 0.52,
+      "toolU": 0.46,
+      "radiusU": 0.092
+    },
+    {
+      "key": "CouchWater",
+      "receiver": {
+        "book": "Bindery",
+        "key": "LaidRagPaper",
+        "uuid": "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+        "registration": "851e281038a5573d1ff09860847328c9a86e69dbefa5bf0fbf216ca50dae65a0"
+      },
+      "operation": "rinse",
+      "section": "lift",
+      "strength": 0.21,
+      "toolU": 0.72,
+      "radiusU": 0.062
+    },
+    {
+      "key": "GelatinDip",
+      "receiver": {
+        "book": "Bindery",
+        "key": "WatercolourPaper",
+        "uuid": "4e1b9d68-f69d-5758-a5a8-bbd2187048ae",
+        "registration": "25c658ae6dccb6663c08d35ef18955c9319ff5aadd3a53dc24518605d3110dcd"
+      },
+      "operation": "finish",
+      "section": "lift",
+      "strength": 0.2,
+      "toolU": 0.43,
+      "radiusU": 0.135
+    },
+    {
+      "key": "StarchDress",
+      "receiver": {
+        "book": "Bindery",
+        "key": "SizedWritingPaper",
+        "uuid": "96707d03-0bfc-5a38-8199-18eed59092b3",
+        "registration": "d287f493a37fbb75f05ae3d2326b459211aa6c5400bfcce7a6a3dc7b00b5d248"
+      },
+      "operation": "finish",
+      "section": "trough",
+      "strength": 0.37,
+      "toolU": 0.56,
+      "radiusU": 0.17
+    },
+    {
+      "key": "PressReturn",
+      "receiver": {
+        "book": "Bindery",
+        "key": "SizedWritingPaper",
+        "uuid": "96707d03-0bfc-5a38-8199-18eed59092b3",
+        "registration": "d287f493a37fbb75f05ae3d2326b459211aa6c5400bfcce7a6a3dc7b00b5d248"
+      },
+      "operation": "rinse",
+      "section": "trough",
+      "strength": 0.17,
+      "toolU": 0.37,
+      "radiusU": 0.096
+    },
+    {
+      "key": "BackingGlue",
+      "receiver": {
+        "book": "Bindery",
+        "key": "HideGlue",
+        "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8",
+        "registration": "edfe249963a49ccfbc67aa0a6800c7e9a79979fac1b8b049e4215059f0ceaebd"
+      },
+      "operation": "adhere",
+      "section": "pot",
+      "strength": 0.68,
+      "toolU": 0.76,
+      "radiusU": 0.1
+    },
+    {
+      "key": "EndleafPaste",
+      "receiver": {
+        "book": "Bindery",
+        "key": "StarchPaste",
+        "uuid": "fef14fff-e969-5df9-b9c3-bf4d682689cc",
+        "registration": "cbdfb89a2a31a97ca82d6186b47ececf9398d2c15c845a54eaa0e32c12ad2afa"
+      },
+      "operation": "adhere",
+      "section": "pot",
+      "strength": 0.74,
+      "toolU": 0.35,
+      "radiusU": 0.18
+    },
+    {
+      "key": "GlaireCup",
+      "receiver": {
+        "book": "Tannery",
+        "key": "GoldTooledSpine",
+        "uuid": "fa47503b-cf03-574f-8e98-38dbd2011cd2",
+        "registration": "b1efce687179ddac076310464b43a91692d0b3714f38a3ded2f0bb2af9b3d49b"
+      },
+      "operation": "adhere",
+      "section": "pot",
+      "strength": 0.3,
+      "toolU": 0.61,
+      "radiusU": 0.155
+    },
+    {
+      "key": "LeatherGround",
+      "receiver": {
+        "book": "Tannery",
+        "key": "Calfskin",
+        "uuid": "8439034b-2757-509f-8db9-ce91e110e37f",
+        "registration": "a8cd5532eb9230d848ae358823744ebbc7a742876f1afb80233a13d071b7e700"
+      },
+      "operation": "finish",
+      "section": "pot",
+      "strength": 0.29,
+      "toolU": 0.64,
+      "radiusU": 0.14
+    },
+    {
+      "key": "GiltCushionSize",
+      "receiver": {
+        "book": "Bindery",
+        "key": "GiltPageEdges",
+        "uuid": "0c85ecde-5fde-5fee-9439-fc16a55886b8",
+        "registration": "1f6dc03c48f77f6aab40f5da1e3a01eabcde2c002bba38e3382cf8edc15c4093"
+      },
+      "operation": "adhere",
+      "section": "pot",
+      "strength": 0.27,
+      "toolU": 0.33,
+      "radiusU": 0.11
+    },
+    {
+      "key": "DragonBath",
+      "receiver": {
+        "book": "Bindery",
+        "key": "MarbledEndpaper",
+        "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+        "registration": "a68d40610fc56157517e329dd2a41c9a69bf5f8f2f166c8c60820f32d9f59066"
+      },
+      "operation": "support",
+      "section": "plane",
+      "strength": 0.23,
+      "toolU": 0.17,
+      "radiusU": 0.096
+    },
+    {
+      "key": "GallCup",
+      "receiver": {
+        "book": "Bindery",
+        "key": "StormontMarbling",
+        "uuid": "816aece4-6704-56a4-8652-e959c0188c4a",
+        "registration": "a5186abc0a2878af3231f7404fe7e04d17af372b78370d186d126abe9fb54d0f"
+      },
+      "operation": "spread",
+      "section": "pot",
+      "strength": 0.26,
+      "toolU": 0.72,
+      "radiusU": 0.087
+    },
+    {
+      "key": "IndigoSaucer",
+      "receiver": {
+        "book": "Bindery",
+        "key": "MarbledEndpaper",
+        "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+        "registration": "a68d40610fc56157517e329dd2a41c9a69bf5f8f2f166c8c60820f32d9f59066"
+      },
+      "operation": "print",
+      "section": "pot",
+      "strength": 0.71,
+      "toolU": 0.37,
+      "radiusU": 0.093
+    },
+    {
+      "key": "MadderShell",
+      "receiver": {
+        "book": "Bindery",
+        "key": "SprinkledPageEdges",
+        "uuid": "1cb75858-0a19-591c-bd21-0d2eee6b22fb",
+        "registration": "5aefb1698cb8143e0c0e2aaf9e6c592e85fde1919b740af34ab594493c6e72fe"
+      },
+      "operation": "print",
+      "section": "pot",
+      "strength": 0.56,
+      "toolU": 0.64,
+      "radiusU": 0.088
+    },
+    {
+      "key": "StoneBasin",
+      "receiver": {
+        "book": "Bindery",
+        "key": "MarbledEndpaper",
+        "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+        "registration": "a68d40610fc56157517e329dd2a41c9a69bf5f8f2f166c8c60820f32d9f59066"
+      },
+      "operation": "print",
+      "section": "plane",
+      "strength": 0.46,
+      "toolU": 0.23,
+      "radiusU": 0.134
+    },
+    {
+      "key": "CombStroke",
+      "receiver": {
+        "book": "Bindery",
+        "key": "MarbledEndpaper",
+        "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+        "registration": "a68d40610fc56157517e329dd2a41c9a69bf5f8f2f166c8c60820f32d9f59066"
+      },
+      "operation": "print",
+      "section": "plane",
+      "strength": 0.51,
+      "toolU": 0.38,
+      "radiusU": 0.128
+    },
+    {
+      "key": "StormontBath",
+      "receiver": {
+        "book": "Bindery",
+        "key": "StormontMarbling",
+        "uuid": "816aece4-6704-56a4-8652-e959c0188c4a",
+        "registration": "a5186abc0a2878af3231f7404fe7e04d17af372b78370d186d126abe9fb54d0f"
+      },
+      "operation": "print",
+      "section": "plane",
+      "strength": 0.58,
+      "toolU": 0.71,
+      "radiusU": 0.069
+    },
+    {
+      "key": "WasteFrame",
+      "receiver": {
+        "book": "Bindery",
+        "key": "MarbledEndpaper",
+        "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+        "registration": "a68d40610fc56157517e329dd2a41c9a69bf5f8f2f166c8c60820f32d9f59066"
+      },
+      "operation": "rinse",
+      "section": "trough",
+      "strength": 0.34,
+      "toolU": 0.81,
+      "radiusU": 0.148
+    },
+    {
+      "key": "DabPaste",
+      "receiver": {
+        "book": "Bindery",
+        "key": "CombedPastePaper",
+        "uuid": "bada0dd7-5e24-545c-8251-21431c8e3726",
+        "registration": "56fbecf2ae69fa2d91c8cd952d924bf7cc4f458e6056745176a1f00686b86fac"
+      },
+      "operation": "print",
+      "section": "plane",
+      "strength": 0.63,
+      "toolU": 0.36,
+      "radiusU": 0.163
+    },
+    {
+      "key": "ToothDrawRed",
+      "receiver": {
+        "book": "Bindery",
+        "key": "CombedPastePaper",
+        "uuid": "bada0dd7-5e24-545c-8251-21431c8e3726",
+        "registration": "56fbecf2ae69fa2d91c8cd952d924bf7cc4f458e6056745176a1f00686b86fac"
+      },
+      "operation": "finish",
+      "section": "plane",
+      "strength": 0.59,
+      "toolU": 0.59,
+      "radiusU": 0.176
+    }
+  ]
+}
