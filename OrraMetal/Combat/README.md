@@ -4,6 +4,8 @@
 
 ## Research index
 
+[Catching the weight](Research/Upper.md#catching-the-weight) follows a shield break through a separate head contact, floor support and an invalid rise on a sword tip. [Paired pulls and staged falls](../../Previews/Reviews/Combat/Impact-library/Pulls-and-falls.html) and [six human rises with three diagnostic runs](../../Previews/Reviews/Combat/Impact-library/Getting-up.html) can be scrubbed offline. The study distinguishes examples that stop on the floor from those that regain support.
+
 [Separating contact, travel and recovery](Research/Upper.md#separating-contact-travel-and-recovery) pairs the missed overhead damage with [100 recorded falls](../../Previews/Reviews/Combat/Impact-library/Falls-and-catches.html), [82 staged tracks](../../Previews/Reviews/Combat/Impact-library/Staged-falls.html) and [17 game and performance reels](../../Previews/Reviews/Combat/Impact-library/Animator-reels.html). Only the first collection contains new direct video observations.
 
 [When the whole body turns together](Research/Upper.md#when-the-whole-body-turns-together) separates a failed shield launch from sustained downward pressure and an interrupted recovery. [Compare measured pushes](../../Previews/Reviews/Combat/Impact-library/Recovering-balance.html) or [choose the next game, athlete or animation lesson](../../Previews/Reviews/Combat/Impact-library/Taking-a-hit.html).
