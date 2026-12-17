@@ -4,6 +4,8 @@
 
 ## Research index
 
+[When the whole body turns together](Research/Upper.md#when-the-whole-body-turns-together) separates a failed shield launch from sustained downward pressure and an interrupted recovery. [Compare measured pushes](../../Previews/Reviews/Combat/Impact-library/Recovering-balance.html) or [choose the next game, athlete or animation lesson](../../Previews/Reviews/Combat/Impact-library/Taking-a-hit.html).
+
 [The weight after the catch](Research/Upper.md#the-weight-after-the-catch) pairs a sustained press with its zero-load control and traces a separate launch through the loaded wrist. The [paired wires](../../Previews/Reviews/Combat/Nell-Fall-04/Weight-Wire.html) and two earlier films have distinct build histories.
 
 [From impact to a supported rise](Research/Upper.md#from-impact-to-a-supported-rise) follows a protected launch, recontact during the overhead strike, the rolling knee and foot transfer, with a [dressed control](../../Previews/Reviews/Combat/Nell-Fall-03/Shield344.mp4) and [paired histories](../../Previews/Reviews/Combat/Nell-Fall-03/Weight-Wire.html).

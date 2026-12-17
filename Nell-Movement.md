@@ -2,6 +2,8 @@
 
 ## Reading the shoulders and retreat in the upper movement
 
+[The four impacts and the rise](OrraMetal/Combat/Research/Upper.md#when-the-whole-body-turns-together) follows the shield, sword, uncovered body and floor through the full return. The [previous dressed take](Previews/Reviews/Combat/Nell-Fall-05/Throw426.mp4) still shows excessive rotation. It is a rejected control. Compare against the [1,260 measured balance trials](Previews/Reviews/Combat/Impact-library/Recovering-balance.html) and [video review list](Previews/Reviews/Combat/Impact-library/Taking-a-hit.html). The video index lists candidates separately from direct observations.
+
 [The weight after the catch](OrraMetal/Combat/Research/Upper.md#the-weight-after-the-catch) compares the [open and guarded wires](Previews/Reviews/Combat/Nell-Fall-04/Weight-Wire.html) from approach through release. The [earlier shield film](Previews/Reviews/Combat/Nell-Fall-04/Guard369.mp4) still has the gap. A later contact solve closes it. A raised blade, the rotating landing and cloth lifting off the paving remain under review.
 
 [Flight, a second contact and the attempted rise](OrraMetal/Combat/Research/Upper.md#from-impact-to-a-supported-rise) pairs the [dressed return control](Previews/Reviews/Combat/Nell-Fall-03/Shield344.mp4) with the [first two complete wire histories](Previews/Reviews/Combat/Nell-Fall-03/Weight-Wire.html). The first rising leg still comes in too straight and pulls the pelvis up early. The follow-through study separates an actual return to the body from continuous support and from the release of old compression.
