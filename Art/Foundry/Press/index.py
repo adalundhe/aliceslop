@@ -21,7 +21,7 @@ BOOKS = {
     'Mercery': 'Bindery Haberdashery Market Workshop Tannery',
     'Trades': 'Foundry Glass Painter Compounds Jeweller',
     'Condensates': 'Liquors Accretion Residues',
-    'Provisions': 'Greens Orchard',
+    'Provisions': 'Greens Orchard Strand Shoal',
     'Liquids': 'Cellar',
 }
 # Explicit standardSurface controls. A missing scalar stays absent.

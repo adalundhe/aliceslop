@@ -49,13 +49,31 @@ class Plant(Graph):
         table.append((1.,low))
         assert all(a[0]<b[0] for a,b in zip(table,table[1:]))
         return self.shape(tag,s,*table)
+    def bounded(self,tag,field):
+        # Maya ramp coordinates tile by default. Keep a finite transfer on ONE
+        # side of 1, including points well outside a small scar, cup or knot.
+        limit=utility('clamp',self.name(tag+'Limit'))
+        c.setAttr(limit+'.minR',0.)
+        c.setAttr(limit+'.maxR',.99999)
+        connect(field,limit+'.inputR')
+        return limit+'.outputR'
+    def shape(self,tag,source,*stops):
+        return super().shape(tag,self.bounded(tag,source),*stops)
     def detail(self):
+        inputs=self.cut()
+        if len(inputs)!=3:raise ValueError(self.n)
+        return tuple(self.bounded(tag,field) for tag,field in zip(
+            ('ColourInput','ReliefInput','FinishInput'),inputs))
+    def cut(self):
         self.random=random.Random(uuid.UUID(self.r['uuid']).int)
         self.u=self.axis('Breadth','u')
         self.v=self.axis('Length','v')
         f=self.r['process']
         fn={'quilt':self.leaf,'down':self.leaf,'spent':self.leaf,'sunken':self.leaf,
             'strings':self.stem,'flute':self.stem,'threads':self.stem,'torn':self.stem}.get(f)
+        if f.startswith(('valve_', 'shoal_', 'rack_')):
+            from Landing import cut
+            return cut(self,f)
         if not fn:
             from Skin import cut
             return cut(self,f)

@@ -10,6 +10,19 @@ import json, uuid
 here = Path(__file__).resolve().parent
 space = uuid.UUID('4f5baa34-0254-4fe8-ad63-d9b9d0635b0b')
 library = {
+    'clupea':'https://www.fao.org/4/ac482e/ac482e20.pdf#page=1',
+    'attachment':'https://ediss.sub.uni-hamburg.de/bitstream/ediss/3525/1/dissertation.pdf#page=36',
+    'mussel':'https://www.marlin.ac.uk/species/detail/1421',
+    'cockle':'https://www.marlin.ac.uk/species/detail/1384',
+    'whelk':'https://www.marlin.ac.uk/species/detail/1560',
+    'oyster':'https://www.marlin.ac.uk/species/detail/1146',
+    'limpet':'https://www.marlin.ac.uk/species/detail/1371',
+    'periwinkle':'https://www.marlin.ac.uk/species/detail/1328/1000',
+    'herring':'https://www.marlin.ac.uk/species/detail/45',
+    'mackerel':'https://www.marlin.ac.uk/species/detail/44',
+    'plaice':'https://www.marlin.ac.uk/species/detail/2172',
+    'scales':'https://sfi-cybium.fr/sites/default/files/pdfs-cybium/06-Meunier233.pdf#page=3',
+    'catch':'https://www.victorianlondon.org/mayhew/mayhew12.htm',
     'house': 'https://www.gutenberg.org/cache/epub/10136/pg10136-images.html',
     'orchard': 'https://academic.oup.com/aobpla/article/doi/10.1093/aobpla/pls048/158986',
     'currants': 'https://www.rhs.org.uk/fruit/gooseberries/grow-your-own',
@@ -32,7 +45,7 @@ def stock(file):
             sources=[library[k] for k in refs.split()]
             continue
         try:
-            key,name,body,structure,finish,method,span,lens,direction,finishdata,tones,place=line.split('|')
+            key,name,body,structure,finish,method,span,lens,direction,finishdata,tones,place,*footprints=line.split('|')
             w,h,depth=map(float,span.split())
             wide,mid,fine=map(float,lens.split())
             count,bank,distortion,rib=map(float,direction.split())
@@ -54,6 +67,23 @@ def stock(file):
                       tones=tones,sources=sources,
                       evidence='Source context and structure. Chart, finish, dimensions and optical model are art direction.',
                       units='Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.')
+            # Optional component positions in local UV. Centres x,y, half extents
+            # w,h, shear dx/dy, centre-line bend, and pigment strength.
+            if method in ('valve_scar','valve_muscle','valve_pearl','valve_arc','shoal_right','shoal_orbit'):
+                if len(footprints)!=1:raise ValueError('Expected local placements')
+                seats=[]
+                for site in footprints[0].split(';'):
+                    x,y,a,b,lean,bend,dye=map(float,site.split())
+                    if not (0.<x<1 and 0.<y<1 and .011<=a<=.48 and .011<=b<=.47 and
+                            -1.<lean<1. and -.8<bend<.8 and .01<=dye<=1.):raise ValueError('Outline')
+                    if any(((x-q[0])/(a+q[2]))**2+((y-q[1])/(b+q[3]))**2<.55 for q in seats):
+                        raise ValueError('Conflicting local features')
+                    seats.append([x,y,a,b,lean,bend,dye])
+                n=len(seats)
+                if not (2<=n<=25 if method.startswith('shoal_') else n==(2 if method in ('valve_scar','valve_pearl') else 1)):
+                    raise ValueError('Placement count')
+                item['footprints']=seats
+            elif footprints:raise ValueError('Unexpected local feature')
             item['digest']=digest(item)
             bykey[key]=item
         except Exception as e: raise ValueError((str(file),ln,key)) from e

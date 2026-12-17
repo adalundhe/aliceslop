@@ -8,6 +8,8 @@ A greengrocer's cabbage, the dusty bloom on a damson and a glass of porter need 
 |---|---|---|
 | Leaf, stalk, root or skin | `Provisions/Greens.stock` and `Greens.ma` | Follow the growth axis. Relief is a solid height. Retain a separate cut face where the object exposes one. |
 | Fruit skin and cut surfaces | `Provisions/Orchard.stock` and `Orchard.ma` | Preserve the distinction between skin and interior. The object supplies the shape and where the cut occurred. |
+| Shell, fracture, lip or seat | `Provisions/Strand.stock` and `Strand.ma` | Centre growth at the hinge, spiral or apex as specified for that part. Keep worn chalk faces, exposed ribs and the sheltered seat separate. |
+| Fish skin, fin or curing surface | `Provisions/Shoal.stock` and `Shoal.ma` | Run V down the body. Keep the mottled and blind faces distinct. Use the exposed pockets only where scales are absent. |
 | Liquid seen through a vessel | `Liquids/Cellar.charge` and `Cellar.ma` | The section stores optical thickness. Its coordinates run from the base up. The vessel, content mass, level and free boundary belong to simulation. |
 | A frothy head | `Liquids/Cellar.heads.json` | The glass can hold a wet climbing edge, torn patches, bubbles of several scales and a liquid fraction below. Each entry applies to its named recipe only. |
 | Mist, smoke, droplets or airborne dust | `Air/Suspensions.plume` and `Suspensions.ma` | Sample the volume inside its three-dimensional bounds. Keep the host gas separate from particulate mass. The density chart gives a shape at unit loading. |
