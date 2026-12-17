@@ -86,3 +86,17 @@ I reviewed both complete exports in order at reduced size and inspected consecut
 In the private finite-source test the original Metal emitter fails at perceptual roughness 0.02. A source with angular sine 0.00001 produces 6.57665 against the analytic result 19891.262. After the correction the largest relative discrepancy over 28 combinations of angular size and surface roughness is 7.21 × 10⁻⁶. Large emitters still spread the reflected energy. The paired shader and integration checks must retain source power, occlusion and exposure.
 
 A separate private engine test reads the traced film width from the actual RG16Float output. At full coverage, settings 0.020, 0.032 and 0.050 give 0.0200043, 0.0320129 and 0.0499878. The dry material remains 0.375. The direct-light and material probes agree within 0.032% over 180 inputs per Metal math mode. These checks do not establish visibility on the street. The active shared camera capture `21d4a82ab6f0` and replay agree across all 180 recorded pictures. The live attempt returned no nonzero presentation timestamps in 94 callbacks, so there is no live frame rate for that run.
+
+## Film roughness and camera keys, 17 December 2026
+
+### Where the width changed
+
+I traced the same width through material evaluation, the direct emitter and the half-precision reflection trace. The old paving path raised the minimum to 0.075 in two places. On the tested stationary water sample the new Metal path retains 0.020, 0.032 and 0.050 on both paving models. In that material fixture, a 0.5 m/s flow widens the responses to 0.114, 0.117 and 0.123. The control stone stays at 0.730. That check covers the paving shaders in the private game build.
+
+The shared engine changes are recorded in `Saved/OrraMetal/Lighting/Iteration150/Shine456-Mounted.json`. All 28 SHA-256 postimages matched. The reflection trace returns 0.0200043, 0.0320129 and 0.0499878 from the half-precision target. The 0.375 dry control stays fixed. The full engine client and all 19 sections of the memory audit passed on the tested inputs. These checks cover computation, with a separate test for the amount that reaches the screen.
+
+In the matched Bell shots `Bell449A` and `Bell449B`, changing the finite lamp integral alone altered just 19 pixels at frame 14 and 10 at frame 15 out of 921,600 per frame. The largest change was one encoded level. This fails as a visible improvement. Both used the same 1280 × 720 view at yaw 0.635, climate 104, software rays and four samples. The domain held about 5.33 L of mobile water. That total cannot establish how much water the camera sees.
+
+### Recording the physical lens
+
+The original Frontier test recorded one key for six frames with changes in focus, aperture, roll, flags and sensor width. The corrected recorder keeps all six. Its tests also reject timestamps before the origin and out of order. The two engine and test paths are listed in `Take455-Mounted.json` beside the lighting receipt. The private game adapter retains the director's pose, lens and camera owner on the command clock. Across 360 constructed views the largest projection discrepancy was 0.00148 px. A mirrored view and a changed owner generation were both rejected. A sparse 30 Hz profile retained the cut. Live delivery and full game replay require separate evidence.
