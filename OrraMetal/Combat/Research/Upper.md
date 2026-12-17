@@ -397,3 +397,43 @@ Three different failures matter here.
 * During approach, station volumes supplement the indexed face, gloves, weapon and guards. After an indexed contact, supporting triangles in this build do not cover the legs or the trunk. An unsupported foot or the side of the rib cage can therefore pass through the hand. The next tests must follow the actual supporting surface, residual closing speed, equal source debit and loss of support through the full press. A held or repeated contact does not authorize a second wound.
 
 The first run is an isolated failure study. Common gameplay activation, full costume response, overhead pressure and a final free return remain open.
+
+### What supports the hand after a guard breaks
+
+In the previous fall study the first hit could free Nell's feet, but the overhead hand came away before it could hold her down. The player asked to see both the throw and the crush. These are separate routes through the same opponent, receiver, rig and damage system. The [complete exchanges](../../../Previews/Reviews/Combat/Nell-Fall-02/Weight-Wire.html) start at rest. In the [isolated vertical test](../../../Previews/Reviews/Combat/Nell-Fall-02/Press/Weight-Wire.html) a named session override sends the preceding three swings above the player, so it is possible to observe the downward stroke against a fresh guard. No contact is forced. Both viewers expose two 900-tick histories at 120 Hz including 180 steps after the input tape, with side and front boards. The drawn lines describe joint and mounted geometry. They omit the clothes, hair and face. The coarse hand outline cannot certify an exact intersection.
+
+#### What changed in Loads318
+
+The game captures the current rig, support state and loaded inertias on a loss of support. It advances the existing Frontier anatomical solver, Euphoria balance and contact-aware rise in Nell's moving frame. The same gear affects contact, inertia and recovery. The mobile pressure query uses the engine's Featherstone articulation at the measured point, including any moment arm. The engine's fitted support points and the hull of the mounted gear can now turn a joint at floor contact. The finishing clearance correction must stay out of the injury and velocity ledgers. A measured overhead obstruction may keep a quiet body down even when no new impulse is paid. The time since release begins on the first free sample. Neither time spent against the floor nor an unmoving overlap is a second wound.
+
+Two data changes under test use the shared registry. A closing rate of 3.0 rad/s in the project palm profile leaves more of the received downward motion available than the earlier 5.75. The engine's collider fitter uses a 256 vertex budget for the carried supports in this test. These are game choices. The estimated whole-hand masses of 855.46 and 852.16 kg come from the two closed outer volumes and chosen density. Individual finger tips do not deliver the entire mass. Do not infer a real person's response, a fracture threshold or weight from any of the pictures.
+
+#### What actually happened
+
+| Case | First arriving fitted material and change | Later evidence |
+| --- | --- | --- |
+| Original return commands | Left guard at tick 104, about 203 N·s sideways. Guard broken, zero direct life loss | Centre of mass travelled about 3.56 m in plan. Both soles cleared 3 cm for 71 consecutive samples. Head contact at 555 delivered 884 N·s down and cost 2,352 life. |
+| Unprotected | Head at 106, about 212 N·s sideways and 2,302 life lost | About 3.62 m in plan and 2,286 life lost on the next overhead contact. |
+| Isolated press, cover at 531 | Left guard at 556.078, 688 N·s down and no initial life loss | The sequence of fitted contacts moves from guard and head to pelvis, upper arm, thigh, cuff and blade. |
+| Isolated press, original 539 timing | Head first at 555, 808 N·s down | Loss of 2,348 life. In a separate repeat the same earlier three guard commands were kept while the final request moved to 531. That one change moved the initial contact back to the guard. |
+| Isolated press without guard | Head first at 555, 880 N·s down | Loss of 2,356 life. |
+
+The response consumer sees a receipt one step after the producer. For the two full histories the original launch also puts Nell clear of the intermediate blows. Both receive a later cuff strike in the neutral tail after the six-second film ends. Do not count the missed passages as hits or promise a four-hit combo.
+
+#### Visible gap or changing support
+
+The 531 test in Face324 uses the same recorded trajectory as the isolated wire. All joint coordinates matched. Read the nearest actual Metal triangles on each of the 17 steps from 552 through 568, including a second check of shield trim. At 555 the shield was still 0.93 cm away. The first crossing belongs to the shield. By the end of 556 the head region was closest, within 0.00032 cm. The shield is next at 557, within 0.00014 cm. Head support follows for two ticks. At 560 and 561 the nearest gaps were 5.13 and 3.99 cm, respectively. There is real separation here. Contact moves to the pelvis at 562. Four readings at 558, 563, 566 and 568 included crossing triangles. Moving along the measured relief direction cleared them within 0.000285 cm. No additional hit was inferred from that overlap. A subsequent fitted pressure can carry force independently of the original hit. This examination cannot establish the presence of a readable hit in every 60 Hz picture.
+
+#### Checks on the coupled load and remaining defects
+
+In the 504 articulated point-load controls, loaded and unloaded, the maximum impulse and angular momentum residuals were 2.03 × 10⁻⁶ N·s and 1.04 × 10⁻⁶ N·m·s. A separate 12,288 approaching and separating cases checked the finite surface query. After the same downward impulse, 360 independent live obstruction samples delayed the unloaded rise from tick 80 to 479 and the equipped rise from 136 to 483. Reusing one old sample did not delay either. Numerical agreement cannot make a rigid or floating get-up look good.
+
+In the shield-first study the actuator reached its 152 cm travel limit before its velocity mode had settled. During a period when the actual blade carried the supporting point, the backing correction grew past 90 cm. The hand rose with it. The upright torso, legs and feet then moved too nearly as a piece in the get-up. The controller was being supplied the standing target throughout. Both defects remain visible in these histories. Test the available stroke by data override before changing the drive. Keep the guard timing independent of any recovery changes. Check the whole release and ensure the body cannot buy a new attack through geometric correction.
+
+The six-second return recording 0c632644e2b3 rejected the original two right commands at 210 and 424. At 210 the hip was 19.2 cm high and the root still travelling at 173.7 cm/s. The rig consumed both edges during loss of support and the recorder correctly declined to claim both guard animations. There is no movie from that trial. Separate rejected and unfulfilled actions in subsequent reports and keep the unaltered requests as a control.
+
+#### Comparison and limits
+
+* [Kinematic phases of the lie-to-stand transfer](https://pubmed.ncbi.nlm.nih.gov/26130427/) give a way to distinguish preparation, changes of support, elevation and stability. [Young adults rising from supine](https://academic.oup.com/ptj/article-abstract/68/2/185/2728299) used varied limb sequences. [Burton and colleagues, Table 2](https://www.mdpi.com/1660-4601/20/4/3507) observed both the sit-up and less common side or roll strategies in an older sample. These are observations of deliberate movement. They are not fall timing targets.
+* The [unexpected fall experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC10565865/) distinguishes electromyographic onset after the perturbation from preparatory activation ahead of ground contact. In the reported conditions the former included biceps at 145 ± 53 ms and triceps at 132 ± 34 ms. Neither is a delay before passive motion or a latency from an input device. Guard requests, first contact, involuntary transport, loss of support and voluntary recovery all have independent clocks.
+* A fresh, ordered joint comparison covered 650 observations across 18 more KinemIQ and Quaternius tracks including the second left jab, the carried walk and the torch idle. This supplements the ground-rise and backward-fall sequences above. The source player was unavailable again on 17 December, including the supplied roof films. No new coverage of the originals or claim about input latency is inferred.

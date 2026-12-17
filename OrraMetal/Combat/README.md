@@ -4,6 +4,8 @@
 
 ## Research index
 
+[What supports the hand after a guard breaks](Research/Upper.md#what-supports-the-hand-after-a-guard-breaks) compares [the full launch](../../Previews/Reviews/Combat/Nell-Fall-02/Weight-Wire.html) with [an isolated downward hit](../../Previews/Reviews/Combat/Nell-Fall-02/Press/Weight-Wire.html). It traces the fitted Metal contacts, separation, joint impulses and a rejected recording.
+
 [How Nell loses support](Research/Upper.md#when-the-palm-takes-the-support-away) covers the measured exterior, rotary inertia, unexpected falls, support and the first full-body response. The [two movement histories](../../Previews/Reviews/Combat/Nell-Fall-01/Weight-Wire.html) expose a missing contact surface and a floor correction feeding false velocity.
 
 [Where the palm meets the guard](Research/Upper.md#the-four-contacts-at-game-scale) compares eight first crossings, the 120 Hz responses and their first 60 Hz pictures in two [complete game runs](../../Previews/Reviews/Combat/Nell-Contact-17/Nell-Contact-Frames.html). The [movement study](Research/Upper.md#published-measurements-and-new-controls) separates mechanical displacement, postural response, intentional cover and the input sample. A background overlap can still leave only a narrow rim visibly touching.
