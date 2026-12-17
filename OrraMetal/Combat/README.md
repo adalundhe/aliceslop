@@ -4,6 +4,8 @@
 
 ## Research index
 
+[Where the blow landed](Research/Upper.md#where-the-blow-landed) follows the same sword, shield and head contacts through a cooked game launch, tape replay and [frame viewer](../../Previews/Reviews/Combat/Nell-Fall-07/Impact.html). The [impact notebook](../../Previews/Reviews/Combat/Impact-library/Impact-notebook.html) separates observed movement from material awaiting review. The footage is a diagnostic with a faulty rise.
+
 [Catching the weight](Research/Upper.md#catching-the-weight) follows a shield break through a separate head contact, floor support and an invalid rise on a sword tip. [Paired pulls and staged falls](../../Previews/Reviews/Combat/Impact-library/Pulls-and-falls.html) and [six human rises with three diagnostic runs](../../Previews/Reviews/Combat/Impact-library/Getting-up.html) can be scrubbed offline. The study distinguishes examples that stop on the floor from those that regain support.
 
 [Separating contact, travel and recovery](Research/Upper.md#separating-contact-travel-and-recovery) pairs the missed overhead damage with [100 recorded falls](../../Previews/Reviews/Combat/Impact-library/Falls-and-catches.html), [82 staged tracks](../../Previews/Reviews/Combat/Impact-library/Staged-falls.html) and [17 game and performance reels](../../Previews/Reviews/Combat/Impact-library/Animator-reels.html). Only the first collection contains new direct video observations.
