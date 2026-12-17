@@ -2,6 +2,8 @@
 
 ## Reading the shoulders and retreat in the upper movement
 
+[Nell’s first full fall study](OrraMetal/Combat/Research/Upper.md#when-the-palm-takes-the-support-away) follows a sweep that broke her guard and a direct overhead blow. The [offline viewer](Previews/Reviews/Combat/Nell-Fall-01/Weight-Wire.html) includes both command histories and their uncommanded tails. The lower limbs penetrate the ground and the rising hand. Keep this as a rejected control.
+
 The [four-blow comparison](OrraMetal/Combat/Research/Upper.md#the-four-contacts-at-game-scale) follows both input histories through their last picture. The [offline viewer](Previews/Reviews/Combat/Nell-Contact-17/Nell-Contact-Frames.html) starts on the downward stroke. The [multi-angle wire](Previews/Reviews/Combat/Nell-Contact-17/Contact-Wire.html) shows where the support moves. The contact still reads poorly at normal scale, particularly when Nell folds below the raised shield and when her wrist rises after an unguarded hit.
 
 The [contact and wrist record](OrraMetal/Combat/Research/Upper.md#separating-a-pass-a-break-and-a-body-contact) compares the [six-second native pass](Previews/Reviews/Combat/Nell-Impact-15/Guarded.mp4) with the unguarded input. The first guard breaks, the closing hand misses, the next contact is intercepted and the last reaches Nell's head. I’m checking the direction of the recovery step and the transition out of the relaxed wrist. These are separate from the crouch and resting gesture.

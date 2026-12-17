@@ -4,6 +4,8 @@
 
 ## Research index
 
+[How Nell loses support](Research/Upper.md#when-the-palm-takes-the-support-away) covers the measured exterior, rotary inertia, unexpected falls, support and the first full-body response. The [two movement histories](../../Previews/Reviews/Combat/Nell-Fall-01/Weight-Wire.html) expose a missing contact surface and a floor correction feeding false velocity.
+
 [Where the palm meets the guard](Research/Upper.md#the-four-contacts-at-game-scale) compares eight first crossings, the 120 Hz responses and their first 60 Hz pictures in two [complete game runs](../../Previews/Reviews/Combat/Nell-Contact-17/Nell-Contact-Frames.html). The [movement study](Research/Upper.md#published-measurements-and-new-controls) separates mechanical displacement, postural response, intentional cover and the input sample. A background overlap can still leave only a narrow rim visibly touching.
 
 [Direct and interrupted contact](Research/Upper.md#direct-contact-and-passive-clearance) follows one physical receipt from the registered surface through the next step. The [three-case fitted comparison](Research/Upper.md#a-controlled-recovery) separates a miss, a held load and a broken hold. See the [ordered movement sources](Research/Upper.md#following-the-hand-through-release) for the timing of the hand relative to the step.
