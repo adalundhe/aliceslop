@@ -4,6 +4,8 @@
 
 ## Research index
 
+[Separating contact, travel and recovery](Research/Upper.md#separating-contact-travel-and-recovery) pairs the missed overhead damage with [100 recorded falls](../../Previews/Reviews/Combat/Impact-library/Falls-and-catches.html), [82 staged tracks](../../Previews/Reviews/Combat/Impact-library/Staged-falls.html) and [17 game and performance reels](../../Previews/Reviews/Combat/Impact-library/Animator-reels.html). Only the first collection contains new direct video observations.
+
 [When the whole body turns together](Research/Upper.md#when-the-whole-body-turns-together) separates a failed shield launch from sustained downward pressure and an interrupted recovery. [Compare measured pushes](../../Previews/Reviews/Combat/Impact-library/Recovering-balance.html) or [choose the next game, athlete or animation lesson](../../Previews/Reviews/Combat/Impact-library/Taking-a-hit.html).
 
 [The weight after the catch](Research/Upper.md#the-weight-after-the-catch) pairs a sustained press with its zero-load control and traces a separate launch through the loaded wrist. The [paired wires](../../Previews/Reviews/Combat/Nell-Fall-04/Weight-Wire.html) and two earlier films have distinct build histories.
