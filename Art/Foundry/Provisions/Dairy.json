@@ -1,0 +1,3674 @@
+[
+ {
+  "name": "Clotted cream, settled top",
+  "key": "CreamCrust",
+  "book": "Dairy",
+  "family": "Creamery surfaces",
+  "composition": "Cream skin with a granular set",
+  "structure": "Golden skin over soft marks",
+  "finish": "Folded outer margin",
+  "process": "milk_crust",
+  "placement": "Top of a shallow cream pan away from the handle",
+  "uuid": "13a22097-ad9a-5b41-9038-e2a4ac96950b",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 9.4,
+  "heightCm": 8.7,
+  "depthCm": 0.09100000000000001,
+  "cm": [
+   9.4,
+   8.7,
+   0.09100000000000001
+  ],
+  "opacity": 1.0,
+  "largeMm": 21.0,
+  "midMm": 2.52,
+  "fineMm": 0.199,
+  "runs": 7,
+  "offset": 0.15,
+  "warpFraction": 0.31,
+  "veinSpan": 0.208,
+  "low": 0.199,
+  "high": 0.55,
+  "ior": 1.45,
+  "settings": {
+   "subsurface": 0.41,
+   "subsurfaceMm": 0.91,
+   "anisotropy": 0.05,
+   "coat": 0.05
+  },
+  "tones": [
+   "c78739",
+   "e6ac52",
+   "eed498",
+   "fff5da"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://merl.reading.ac.uk/collections/objects/milk-counter-pan/",
+   "https://assets.publishing.service.gov.uk/media/5fd34e4ee90e076637bb5a3b/pfn-clotted-cream-spec.pdf#page=2",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "c01f5eb2f4385b9e9ce1054edcc304e7e8599b6e8fab2d72ad8b82cd9544c618",
+  "maya": {
+   "widthCm": 9.4,
+   "heightCm": 8.7,
+   "depthCm": 0.09100000000000001,
+   "specularIOR": 1.4500000476837158,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.4099999964237213,
+   "subsurfaceScale": 0.09100000000000001,
+   "specularAnisotropy": 0.05000000074505806,
+   "coat": 0.05000000074505806,
+   "surface": "MaterialCreamCrust",
+   "pigment": "MaterialCreamCrustBody.outColor",
+   "parameters": "MaterialCreamCrustRead.output"
+  }
+ },
+ {
+  "name": "Cream under a lifted spoon",
+  "key": "CreamFold",
+  "book": "Dairy",
+  "family": "Creamery surfaces",
+  "composition": "Dense fat and entrained serum",
+  "structure": "Bent folds settling into each other",
+  "finish": "Disturbed moist underside",
+  "process": "milk_fold",
+  "placement": "Against a spoon bowl below the broken surface",
+  "uuid": "eb939a87-b208-5f18-bb7f-72f7100f3381",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 6.1,
+  "heightCm": 5.3,
+  "depthCm": 0.27999999999999997,
+  "cm": [
+   6.1,
+   5.3,
+   0.27999999999999997
+  ],
+  "opacity": 1.0,
+  "largeMm": 9.71,
+  "midMm": 1.66,
+  "fineMm": 0.148,
+  "runs": 5,
+  "offset": 0.28,
+  "warpFraction": 0.47,
+  "veinSpan": 0.22,
+  "low": 0.153,
+  "high": 0.411,
+  "ior": 1.451,
+  "settings": {
+   "subsurface": 0.46,
+   "subsurfaceMm": 0.834,
+   "anisotropy": 0.096,
+   "coat": 0.104
+  },
+  "tones": [
+   "b99357",
+   "e3c686",
+   "f1e2b9",
+   "fff9d2"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://merl.reading.ac.uk/collections/objects/milk-counter-pan/",
+   "https://assets.publishing.service.gov.uk/media/5fd34e4ee90e076637bb5a3b/pfn-clotted-cream-spec.pdf#page=2",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "622ca4a420c5c3f71360a433fc6f7e2ab7d67326aec36c4f5872da31bd49836a",
+  "maya": {
+   "widthCm": 6.1,
+   "heightCm": 5.3,
+   "depthCm": 0.27999999999999997,
+   "specularIOR": 1.4509999752044678,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.46000000834465027,
+   "subsurfaceScale": 0.0834,
+   "specularAnisotropy": 0.09600000083446503,
+   "coat": 0.10400000214576721,
+   "surface": "MaterialCreamFold",
+   "pigment": "MaterialCreamFoldBody.outColor",
+   "parameters": "MaterialCreamFoldRead.output"
+  }
+ },
+ {
+  "name": "Scalded milk skin",
+  "key": "MilkMembrane",
+  "book": "Dairy",
+  "family": "Creamery surfaces",
+  "composition": "Protein and fat sheet",
+  "structure": "Thin wrinkle train",
+  "finish": "Unbroken just above the white liquid",
+  "process": "milk_fold",
+  "placement": "Across a shallow tray, uncut film",
+  "uuid": "f9ae18f5-14ae-5315-b321-f19db3c8e0ae",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 10.0,
+  "heightCm": 6.2,
+  "depthCm": 0.011700000000000002,
+  "cm": [
+   10.0,
+   6.2,
+   0.011700000000000002
+  ],
+  "opacity": 1.0,
+  "largeMm": 38.0,
+  "midMm": 5.36,
+  "fineMm": 0.08,
+  "runs": 18,
+  "offset": -0.25,
+  "warpFraction": 0.201,
+  "veinSpan": 0.113,
+  "low": 0.214,
+  "high": 0.467,
+  "ior": 1.39,
+  "settings": {
+   "subsurface": 0.272,
+   "subsurfaceMm": 0.15,
+   "anisotropy": 0.236,
+   "coat": 0.073
+  },
+  "tones": [
+   "b7a17c",
+   "d7c4a3",
+   "f6ecd1",
+   "fff9ed"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://merl.reading.ac.uk/collections/objects/milk-counter-pan/",
+   "https://assets.publishing.service.gov.uk/media/5fd34e4ee90e076637bb5a3b/pfn-clotted-cream-spec.pdf#page=2",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "0248c62d76c4f742ba1f823db7a2095fa96781d99b2a0c28af843e3380327a29",
+  "maya": {
+   "widthCm": 10.0,
+   "heightCm": 6.2,
+   "depthCm": 0.011700000000000002,
+   "specularIOR": 1.3899999856948853,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.2720000147819519,
+   "subsurfaceScale": 0.015,
+   "specularAnisotropy": 0.23600000143051147,
+   "coat": 0.0729999989271164,
+   "surface": "MaterialMilkMembrane",
+   "pigment": "MaterialMilkMembraneBody.outColor",
+   "parameters": "MaterialMilkMembraneRead.output"
+  }
+ },
+ {
+  "name": "Lifted milk skin",
+  "key": "TurnedSkin",
+  "book": "Dairy",
+  "family": "Creamery surfaces",
+  "composition": "Wrinkled protein film",
+  "structure": "Bunched transverse ridges",
+  "finish": "Drier opaque edge",
+  "process": "milk_fold",
+  "placement": "Scraped toward the cool rim, local strip",
+  "uuid": "aef056d2-d566-583b-a9bf-5a930b7c528f",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 4.72,
+  "heightCm": 2.89,
+  "depthCm": 0.049,
+  "cm": [
+   4.72,
+   2.89,
+   0.049
+  ],
+  "opacity": 1.0,
+  "largeMm": 12.84,
+  "midMm": 2.375,
+  "fineMm": 0.112,
+  "runs": 11,
+  "offset": -0.081,
+  "warpFraction": 0.275,
+  "veinSpan": 0.191,
+  "low": 0.34,
+  "high": 0.705,
+  "ior": 1.427,
+  "settings": {
+   "subsurface": 0.272,
+   "subsurfaceMm": 0.172,
+   "anisotropy": 0.164,
+   "coat": 0.012
+  },
+  "tones": [
+   "a68959",
+   "d4b277",
+   "e8d6ac",
+   "f7f1de"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://merl.reading.ac.uk/collections/objects/milk-counter-pan/",
+   "https://assets.publishing.service.gov.uk/media/5fd34e4ee90e076637bb5a3b/pfn-clotted-cream-spec.pdf#page=2",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "90c419341a151dbcb23a1bbd8926a5a5930f4448d0a986443e06ec1f67a9f5dd",
+  "maya": {
+   "widthCm": 4.72,
+   "heightCm": 2.89,
+   "depthCm": 0.049,
+   "specularIOR": 1.4270000457763672,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.2720000147819519,
+   "subsurfaceScale": 0.0172,
+   "specularAnisotropy": 0.164000004529953,
+   "coat": 0.012000000104308128,
+   "surface": "MaterialTurnedSkin",
+   "pigment": "MaterialTurnedSkinBody.outColor",
+   "parameters": "MaterialTurnedSkinRead.output"
+  }
+ },
+ {
+  "name": "Counter pan tide mark",
+  "key": "PanRing",
+  "book": "Dairy",
+  "family": "Creamery surfaces",
+  "composition": "Dried milk solids",
+  "structure": "Narrow interrupted bands",
+  "finish": "Chalky residual skin",
+  "process": "milk_line",
+  "placement": "Above a former fill line on the dry pan wall",
+  "uuid": "063a686a-ce13-55d1-a31e-fd33d1914c1f",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 12.8,
+  "heightCm": 4.8,
+  "depthCm": 0.013000000000000001,
+  "cm": [
+   12.8,
+   4.8,
+   0.013000000000000001
+  ],
+  "opacity": 1.0,
+  "largeMm": 18.4,
+  "midMm": 1.17,
+  "fineMm": 0.129,
+  "runs": 3,
+  "offset": 0.445,
+  "warpFraction": 0.32,
+  "veinSpan": 0.078,
+  "low": 0.517,
+  "high": 0.831,
+  "ior": 1.443,
+  "settings": {
+   "subsurface": 0.112,
+   "subsurfaceMm": 0.107,
+   "anisotropy": 0.128,
+   "coat": 0.015
+  },
+  "tones": [
+   "9a7755",
+   "c6a77e",
+   "e8d3ad",
+   "f9e7c6"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://merl.reading.ac.uk/collections/objects/milk-counter-pan/",
+   "https://assets.publishing.service.gov.uk/media/5fd34e4ee90e076637bb5a3b/pfn-clotted-cream-spec.pdf#page=2",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "e902d2db7b87e61bdb1fd29e80c48bdb8bd4da06047eaae4a67b965990094077",
+  "maya": {
+   "widthCm": 12.8,
+   "heightCm": 4.8,
+   "depthCm": 0.013000000000000001,
+   "specularIOR": 1.4429999589920044,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.1120000034570694,
+   "subsurfaceScale": 0.010700000000000001,
+   "specularAnisotropy": 0.12800000607967377,
+   "coat": 0.014999999664723873,
+   "surface": "MaterialPanRing",
+   "pigment": "MaterialPanRingBody.outColor",
+   "parameters": "MaterialPanRingRead.output"
+  }
+ },
+ {
+  "name": "Thin streak under the lip",
+  "key": "ScouredMilk",
+  "book": "Dairy",
+  "family": "Creamery surfaces",
+  "composition": "Adhering dairy residue",
+  "structure": "Parallel wiped tide lines with a rolled bank",
+  "finish": "Partial scouring",
+  "process": "milk_line",
+  "placement": "Outer lip beside the pouring notch, separate load from liquid",
+  "uuid": "19457b99-72a3-520e-885f-1f2e5fcdb25d",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 7.31,
+  "heightCm": 3.76,
+  "depthCm": 0.0051,
+  "cm": [
+   7.31,
+   3.76,
+   0.0051
+  ],
+  "opacity": 1.0,
+  "largeMm": 9.99,
+  "midMm": 0.77,
+  "fineMm": 0.086,
+  "runs": 6,
+  "offset": 0.608,
+  "warpFraction": 0.51,
+  "veinSpan": 0.128,
+  "low": 0.352,
+  "high": 0.744,
+  "ior": 1.411,
+  "settings": {
+   "subsurface": 0.073,
+   "subsurfaceMm": 0.142,
+   "anisotropy": 0.312,
+   "coat": 0.066
+  },
+  "tones": [
+   "b09b73",
+   "dacaa0",
+   "eddfc7",
+   "fbf2d9"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://merl.reading.ac.uk/collections/objects/milk-counter-pan/",
+   "https://assets.publishing.service.gov.uk/media/5fd34e4ee90e076637bb5a3b/pfn-clotted-cream-spec.pdf#page=2",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "593e3c6f83bf3193a4db6f6672f841a49c6622e21d335fa124a9d820d8f08b2f",
+  "maya": {
+   "widthCm": 7.31,
+   "heightCm": 3.76,
+   "depthCm": 0.0051,
+   "specularIOR": 1.4110000133514404,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.0729999989271164,
+   "subsurfaceScale": 0.014199999999999999,
+   "specularAnisotropy": 0.31200000643730164,
+   "coat": 0.06599999964237213,
+   "surface": "MaterialScouredMilk",
+   "pigment": "MaterialScouredMilkBody.outColor",
+   "parameters": "MaterialScouredMilkRead.output"
+  }
+ },
+ {
+  "name": "Soft butter grains",
+  "key": "ChurnGranules",
+  "book": "Dairy",
+  "family": "Creamery surfaces",
+  "composition": "Clumps of milk fat and water",
+  "structure": "Loose masses with soft joins",
+  "finish": "Unpressed grains",
+  "process": "milk_bead",
+  "placement": "Pale clots at the drain side of a turned churn",
+  "uuid": "18ac9bb5-1978-56dc-ad8b-1ba89f8bb2c6",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 6.71,
+  "heightCm": 7.19,
+  "depthCm": 0.31200000000000006,
+  "cm": [
+   6.71,
+   7.19,
+   0.31200000000000006
+  ],
+  "opacity": 1.0,
+  "largeMm": 19.47,
+  "midMm": 4.512,
+  "fineMm": 0.274,
+  "runs": 18,
+  "offset": -0.19,
+  "warpFraction": 0.409,
+  "veinSpan": 0.147,
+  "low": 0.209,
+  "high": 0.543,
+  "ior": 1.458,
+  "settings": {
+   "subsurface": 0.437,
+   "subsurfaceMm": 1.035,
+   "anisotropy": 0.072,
+   "coat": 0.072
+  },
+  "tones": [
+   "af742c",
+   "daa244",
+   "efc770",
+   "f6e3b4"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://merl.reading.ac.uk/collections/objects/milk-counter-pan/",
+   "https://assets.publishing.service.gov.uk/media/5fd34e4ee90e076637bb5a3b/pfn-clotted-cream-spec.pdf#page=2",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "465fd328c0c8f860051d1bd0c8b6f44af6d4545c7db3898f168836030c37cb2b",
+  "maya": {
+   "widthCm": 6.71,
+   "heightCm": 7.19,
+   "depthCm": 0.31200000000000006,
+   "specularIOR": 1.4579999446868896,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.43700000643730164,
+   "subsurfaceScale": 0.1035,
+   "specularAnisotropy": 0.07199999690055847,
+   "coat": 0.07199999690055847,
+   "surface": "MaterialChurnGranules",
+   "pigment": "MaterialChurnGranulesBody.outColor",
+   "parameters": "MaterialChurnGranulesRead.output"
+  }
+ },
+ {
+  "name": "Milk fat on a churn stave",
+  "key": "ChurnBeading",
+  "book": "Dairy",
+  "family": "Creamery surfaces",
+  "composition": "Residual fat flecks",
+  "structure": "Beads and interrupted flakes",
+  "finish": "Dried around the drain",
+  "process": "milk_bead",
+  "placement": "Inner stave beside the closure",
+  "uuid": "3563ef59-12fb-5b07-868b-98c5ffad3973",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 8.6,
+  "heightCm": 12.75,
+  "depthCm": 0.08100000000000002,
+  "cm": [
+   8.6,
+   12.75,
+   0.08100000000000002
+  ],
+  "opacity": 1.0,
+  "largeMm": 14.37,
+  "midMm": 2.29,
+  "fineMm": 0.211,
+  "runs": 9,
+  "offset": 0.34,
+  "warpFraction": 0.441,
+  "veinSpan": 0.208,
+  "low": 0.325,
+  "high": 0.675,
+  "ior": 1.451,
+  "settings": {
+   "subsurface": 0.24,
+   "subsurfaceMm": 0.439,
+   "anisotropy": 0.112,
+   "coat": 0.057
+  },
+  "tones": [
+   "a67841",
+   "c49459",
+   "e6bf8a",
+   "fbe6bc"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://merl.reading.ac.uk/collections/objects/milk-counter-pan/",
+   "https://assets.publishing.service.gov.uk/media/5fd34e4ee90e076637bb5a3b/pfn-clotted-cream-spec.pdf#page=2",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "a353eef2d63287ccdea462196e158103f4b1da2aa5d15f1347c8d6e43811bcc1",
+  "maya": {
+   "widthCm": 8.6,
+   "heightCm": 12.75,
+   "depthCm": 0.08100000000000002,
+   "specularIOR": 1.4509999752044678,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.23999999463558197,
+   "subsurfaceScale": 0.0439,
+   "specularAnisotropy": 0.1120000034570694,
+   "coat": 0.05700000002980232,
+   "surface": "MaterialChurnBeading",
+   "pigment": "MaterialChurnBeadingBody.outColor",
+   "parameters": "MaterialChurnBeadingRead.output"
+  }
+ },
+ {
+  "name": "Grooved butter hand",
+  "key": "HandReeds",
+  "book": "Dairy",
+  "family": "Worked butter and dairy implements",
+  "composition": "Close grained sycamore",
+  "structure": "Parallel wooden ribs and short taper",
+  "finish": "Smoothed by repeated working",
+  "process": "milk_reed",
+  "placement": "Reeded face of the working blade, U across each tooth",
+  "uuid": "7a75fdc7-e2a8-5d81-800c-a10534e403d4",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 7.6,
+  "heightCm": 9.6,
+  "depthCm": 0.124,
+  "cm": [
+   7.6,
+   9.6,
+   0.124
+  ],
+  "opacity": 1.0,
+  "largeMm": 24.9,
+  "midMm": 1.361,
+  "fineMm": 0.19,
+  "runs": 13,
+  "offset": 0.321,
+  "warpFraction": 0.242,
+  "veinSpan": 0.232,
+  "low": 0.293,
+  "high": 0.702,
+  "ior": 1.515,
+  "settings": {
+   "subsurface": 0.009,
+   "subsurfaceMm": 0.118,
+   "anisotropy": 0.362,
+   "coat": 0.019
+  },
+  "tones": [
+   "694022",
+   "ac753f",
+   "d89e5c",
+   "eccf99"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://foodmuseum.org.uk/ehive/59347/",
+   "https://museumofthehighlands.org/project/butter-stamp",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "worker",
+   "role": "ribbedFace",
+   "side": "pressed",
+   "source": {
+    "use": "Working blade",
+    "id": "worker",
+    "members": {
+     "milk_reed": "ribbedFace",
+     "milk_wood": "flatFace",
+     "milk_cast": "uncollapsedPrint"
+    },
+    "aim": "V follows the grain of one reversible tool. A pressed pat receives relief at the contact. The smooth face can erase it.",
+    "parity": "pressed",
+    "pressure": [
+     0.081,
+     0.27,
+     0.081,
+     0.82
+    ],
+    "teeth": [
+     0.024,
+     0.098,
+     0.175,
+     0.248,
+     0.337,
+     0.413,
+     0.496,
+     0.576,
+     0.65,
+     0.722,
+     0.802,
+     0.887,
+     0.963
+    ],
+    "slope": 0.012,
+    "scar": [
+     0.736,
+     0.293,
+     0.118,
+     0.116
+    ],
+    "bladeAxialMm": 96,
+    "edgePitchFraction": 0.0156
+   }
+  },
+  "orientation": "V follows the grain of one reversible tool. A pressed pat receives relief at the contact. The smooth face can erase it.",
+  "digest": "d8292b2213f468e6d6c18e51b46b3f6b3e20f8bbd1d6d9ba279465b8db4a0f13",
+  "maya": {
+   "widthCm": 7.6,
+   "heightCm": 9.6,
+   "depthCm": 0.124,
+   "specularIOR": 1.5149999856948853,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.008999999612569809,
+   "subsurfaceScale": 0.0118,
+   "specularAnisotropy": 0.3619999885559082,
+   "coat": 0.01899999938905239,
+   "surface": "MaterialHandReeds",
+   "pigment": "MaterialHandReedsBody.outColor",
+   "parameters": "MaterialHandReedsRead.output"
+  }
+ },
+ {
+  "name": "Paddle impression",
+  "key": "ButterReeds",
+  "book": "Dairy",
+  "family": "Worked butter and dairy implements",
+  "composition": "Worked butterfat with dispersed moisture",
+  "structure": "Received fluting",
+  "finish": "Partial pull and edge collapse",
+  "process": "milk_cast",
+  "placement": "Only the worked butter under the ribbed face, before the final pass",
+  "uuid": "d3d323e6-8f5a-5151-84ee-7e7d7fecae77",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 7.6,
+  "heightCm": 9.6,
+  "depthCm": 0.124,
+  "cm": [
+   7.6,
+   9.6,
+   0.124
+  ],
+  "opacity": 1.0,
+  "largeMm": 27.2,
+  "midMm": 3.16,
+  "fineMm": 0.167,
+  "runs": 13,
+  "offset": 0.321,
+  "warpFraction": 0.242,
+  "veinSpan": 0.232,
+  "low": 0.191,
+  "high": 0.479,
+  "ior": 1.46,
+  "settings": {
+   "subsurface": 0.471,
+   "subsurfaceMm": 0.831,
+   "anisotropy": 0.247,
+   "coat": 0.034
+  },
+  "tones": [
+   "bc812f",
+   "dba344",
+   "f1ce74",
+   "fce4a5"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://foodmuseum.org.uk/ehive/59347/",
+   "https://museumofthehighlands.org/project/butter-stamp",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "worker",
+   "role": "uncollapsedPrint",
+   "side": "pressed",
+   "source": {
+    "use": "Working blade",
+    "id": "worker",
+    "members": {
+     "milk_reed": "ribbedFace",
+     "milk_wood": "flatFace",
+     "milk_cast": "uncollapsedPrint"
+    },
+    "aim": "V follows the grain of one reversible tool. A pressed pat receives relief at the contact. The smooth face can erase it.",
+    "parity": "pressed",
+    "pressure": [
+     0.081,
+     0.27,
+     0.081,
+     0.82
+    ],
+    "teeth": [
+     0.024,
+     0.098,
+     0.175,
+     0.248,
+     0.337,
+     0.413,
+     0.496,
+     0.576,
+     0.65,
+     0.722,
+     0.802,
+     0.887,
+     0.963
+    ],
+    "slope": 0.012,
+    "scar": [
+     0.736,
+     0.293,
+     0.118,
+     0.116
+    ],
+    "bladeAxialMm": 96,
+    "edgePitchFraction": 0.0156
+   }
+  },
+  "orientation": "V follows the grain of one reversible tool. A pressed pat receives relief at the contact. The smooth face can erase it.",
+  "digest": "c564237a0332ad324af686b117c7208778e28534530d74fc234edc29bed6b20f",
+  "maya": {
+   "widthCm": 7.6,
+   "heightCm": 9.6,
+   "depthCm": 0.124,
+   "specularIOR": 1.4600000381469727,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.47099998593330383,
+   "subsurfaceScale": 0.08310000000000001,
+   "specularAnisotropy": 0.24699999392032623,
+   "coat": 0.03400000184774399,
+   "surface": "MaterialButterReeds",
+   "pigment": "MaterialButterReedsBody.outColor",
+   "parameters": "MaterialButterReedsRead.output"
+  }
+ },
+ {
+  "name": "Flat butter hand",
+  "key": "HandFace",
+  "book": "Dairy",
+  "family": "Worked butter and dairy implements",
+  "composition": "Exposed sycamore",
+  "structure": "Tight fine grain and faint rubbed score",
+  "finish": "Flat working reverse",
+  "process": "milk_wood",
+  "placement": "Smooth reverse of the grooved hand, shared blade grain",
+  "uuid": "9c89ee46-cb93-55d2-a74d-2b8f92715bf6",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 7.6,
+  "heightCm": 9.6,
+  "depthCm": 0.0114,
+  "cm": [
+   7.6,
+   9.6,
+   0.0114
+  ],
+  "opacity": 1.0,
+  "largeMm": 34.2,
+  "midMm": 0.624,
+  "fineMm": 0.131,
+  "runs": 18,
+  "offset": 0.048,
+  "warpFraction": 0.29,
+  "veinSpan": 0.212,
+  "low": 0.269,
+  "high": 0.633,
+  "ior": 1.515,
+  "settings": {
+   "subsurface": 0.011,
+   "subsurfaceMm": 0.131,
+   "anisotropy": 0.474,
+   "coat": 0.024
+  },
+  "tones": [
+   "754524",
+   "b88040",
+   "dca764",
+   "f2d09d"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://foodmuseum.org.uk/ehive/59347/",
+   "https://museumofthehighlands.org/project/butter-stamp",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "worker",
+   "role": "flatFace",
+   "side": "pressed",
+   "source": {
+    "use": "Working blade",
+    "id": "worker",
+    "members": {
+     "milk_reed": "ribbedFace",
+     "milk_wood": "flatFace",
+     "milk_cast": "uncollapsedPrint"
+    },
+    "aim": "V follows the grain of one reversible tool. A pressed pat receives relief at the contact. The smooth face can erase it.",
+    "parity": "pressed",
+    "pressure": [
+     0.081,
+     0.27,
+     0.081,
+     0.82
+    ],
+    "teeth": [
+     0.024,
+     0.098,
+     0.175,
+     0.248,
+     0.337,
+     0.413,
+     0.496,
+     0.576,
+     0.65,
+     0.722,
+     0.802,
+     0.887,
+     0.963
+    ],
+    "slope": 0.012,
+    "scar": [
+     0.736,
+     0.293,
+     0.118,
+     0.116
+    ],
+    "bladeAxialMm": 96,
+    "edgePitchFraction": 0.0156
+   }
+  },
+  "orientation": "V follows the grain of one reversible tool. A pressed pat receives relief at the contact. The smooth face can erase it.",
+  "digest": "c9af696f94c0cd79243084df08f1675cdb3f5df2e0e207e937ce94faa79fa393",
+  "maya": {
+   "widthCm": 7.6,
+   "heightCm": 9.6,
+   "depthCm": 0.0114,
+   "specularIOR": 1.5149999856948853,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.010999999940395355,
+   "subsurfaceScale": 0.0131,
+   "specularAnisotropy": 0.4740000069141388,
+   "coat": 0.024000000208616257,
+   "surface": "MaterialHandFace",
+   "pigment": "MaterialHandFaceBody.outColor",
+   "parameters": "MaterialHandFaceRead.output"
+  }
+ },
+ {
+  "name": "Finished pat",
+  "key": "ButterClap",
+  "book": "Dairy",
+  "family": "Worked butter and dairy implements",
+  "composition": "Worked sweet cream butter",
+  "structure": "Soft folded heel and broad flattened field",
+  "finish": "Smooth side of a butter hand",
+  "process": "milk_plane",
+  "placement": "Final smooth pass replacing the paddle mark",
+  "uuid": "93a74d2f-3b6c-5361-9686-58723d072631",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 7.6,
+  "heightCm": 9.6,
+  "depthCm": 0.0625,
+  "cm": [
+   7.6,
+   9.6,
+   0.0625
+  ],
+  "opacity": 1.0,
+  "largeMm": 41.3,
+  "midMm": 3.11,
+  "fineMm": 0.132,
+  "runs": 8,
+  "offset": -0.087,
+  "warpFraction": 0.308,
+  "veinSpan": 0.147,
+  "low": 0.178,
+  "high": 0.387,
+  "ior": 1.46,
+  "settings": {
+   "subsurface": 0.471,
+   "subsurfaceMm": 0.904,
+   "anisotropy": 0.161,
+   "coat": 0.04
+  },
+  "tones": [
+   "b58130",
+   "e1b54e",
+   "f6d478",
+   "ffe4a3"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://foodmuseum.org.uk/ehive/59347/",
+   "https://museumofthehighlands.org/project/butter-stamp",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "0ed0713ec369b517ffe3dc9ebb47477965ae058183f6d0d8bf225a63155e3ca9",
+  "maya": {
+   "widthCm": 7.6,
+   "heightCm": 9.6,
+   "depthCm": 0.0625,
+   "specularIOR": 1.4600000381469727,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.47099998593330383,
+   "subsurfaceScale": 0.09040000000000001,
+   "specularAnisotropy": 0.16099999845027924,
+   "coat": 0.03999999910593033,
+   "surface": "MaterialButterClap",
+   "pigment": "MaterialButterClapBody.outColor",
+   "parameters": "MaterialButterClapRead.output"
+  }
+ },
+ {
+  "name": "Broken butter pat",
+  "key": "SpringTear",
+  "book": "Dairy",
+  "family": "Worked butter and dairy implements",
+  "composition": "Fresh torn milk fat",
+  "structure": "Rounded torn faces and soft ridges",
+  "finish": "Fresh inner tear",
+  "process": "milk_bead",
+  "placement": "Exposed end of the worked pat after tearing",
+  "uuid": "0d44455c-7736-56a1-aeea-af1677721a53",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 3.87,
+  "heightCm": 4.9,
+  "depthCm": 0.24100000000000002,
+  "cm": [
+   3.87,
+   4.9,
+   0.24100000000000002
+  ],
+  "opacity": 1.0,
+  "largeMm": 14.6,
+  "midMm": 3.358,
+  "fineMm": 0.118,
+  "runs": 7,
+  "offset": -0.23,
+  "warpFraction": 0.49,
+  "veinSpan": 0.141,
+  "low": 0.304,
+  "high": 0.589,
+  "ior": 1.461,
+  "settings": {
+   "subsurface": 0.51,
+   "subsurfaceMm": 0.977,
+   "anisotropy": 0.06,
+   "coat": 0.019
+  },
+  "tones": [
+   "aa711d",
+   "deb046",
+   "edc767",
+   "fae7a3"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://foodmuseum.org.uk/ehive/59347/",
+   "https://museumofthehighlands.org/project/butter-stamp",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "a427649259ea498a6f73f90fb1df9f764513038e6dd08241706c680fa8bc3c21",
+  "maya": {
+   "widthCm": 3.87,
+   "heightCm": 4.9,
+   "depthCm": 0.24100000000000002,
+   "specularIOR": 1.4609999656677246,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.5099999904632568,
+   "subsurfaceScale": 0.09770000000000001,
+   "specularAnisotropy": 0.05999999865889549,
+   "coat": 0.01899999938905239,
+   "surface": "MaterialSpringTear",
+   "pigment": "MaterialSpringTearBody.outColor",
+   "parameters": "MaterialSpringTearRead.output"
+  }
+ },
+ {
+  "name": "Butter knife drag",
+  "key": "CreamKnife",
+  "book": "Dairy",
+  "family": "Worked butter and dairy implements",
+  "composition": "Worked milk fat",
+  "structure": "Smear following the knife",
+  "finish": "Soft thin prolongations",
+  "process": "milk_drag",
+  "placement": "Cut flank, parallel to the last knife stroke",
+  "uuid": "13f8184f-90f4-5aca-9d98-d2943272579e",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 6.9,
+  "heightCm": 4.85,
+  "depthCm": 0.0583,
+  "cm": [
+   6.9,
+   4.85,
+   0.0583
+  ],
+  "opacity": 1.0,
+  "largeMm": 15.41,
+  "midMm": 1.81,
+  "fineMm": 0.147,
+  "runs": 14,
+  "offset": -0.248,
+  "warpFraction": 0.293,
+  "veinSpan": 0.228,
+  "low": 0.11,
+  "high": 0.383,
+  "ior": 1.46,
+  "settings": {
+   "subsurface": 0.46,
+   "subsurfaceMm": 0.765,
+   "anisotropy": 0.35,
+   "coat": 0.08
+  },
+  "tones": [
+   "af7424",
+   "d99e39",
+   "f4c562",
+   "ffebad"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://foodmuseum.org.uk/ehive/59347/",
+   "https://museumofthehighlands.org/project/butter-stamp",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "645e5ced24b0af3e741e260acbedb1b9b07208748484c690b2131b0d22d3bc76",
+  "maya": {
+   "widthCm": 6.9,
+   "heightCm": 4.85,
+   "depthCm": 0.0583,
+   "specularIOR": 1.4600000381469727,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.46000000834465027,
+   "subsurfaceScale": 0.07650000000000001,
+   "specularAnisotropy": 0.3499999940395355,
+   "coat": 0.07999999821186066,
+   "surface": "MaterialCreamKnife",
+   "pigment": "MaterialCreamKnifeBody.outColor",
+   "parameters": "MaterialCreamKnifeRead.output"
+  }
+ },
+ {
+  "name": "Salted butter cross-section",
+  "key": "SaltButterCut",
+  "book": "Dairy",
+  "family": "Worked butter and dairy implements",
+  "composition": "Milk fat with isolated crystals",
+  "structure": "Pale hard inclusions in waxy fat",
+  "finish": "Dry dragged heel",
+  "process": "milk_plane",
+  "placement": "A cut through the centre of a retail block",
+  "uuid": "f7b5ff62-e386-5104-b290-3341e76fe5c6",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 5.16,
+  "heightCm": 4.67,
+  "depthCm": 0.0411,
+  "cm": [
+   5.16,
+   4.67,
+   0.0411
+  ],
+  "opacity": 1.0,
+  "largeMm": 18.34,
+  "midMm": 1.323,
+  "fineMm": 0.313,
+  "runs": 9,
+  "offset": 0.23,
+  "warpFraction": 0.176,
+  "veinSpan": 0.195,
+  "low": 0.231,
+  "high": 0.493,
+  "ior": 1.46,
+  "settings": {
+   "subsurface": 0.444,
+   "subsurfaceMm": 0.851,
+   "anisotropy": 0.221,
+   "coat": 0.02
+  },
+  "tones": [
+   "af7323",
+   "c99445",
+   "e9bc51",
+   "ffe5a5"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://foodmuseum.org.uk/ehive/59347/",
+   "https://museumofthehighlands.org/project/butter-stamp",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "010bcdf257990ae4ddaff09d38180d2243ebb2f9ea8de365039209b098937e54",
+  "maya": {
+   "widthCm": 5.16,
+   "heightCm": 4.67,
+   "depthCm": 0.0411,
+   "specularIOR": 1.4600000381469727,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.4440000057220459,
+   "subsurfaceScale": 0.08510000000000001,
+   "specularAnisotropy": 0.22100000083446503,
+   "coat": 0.019999999552965164,
+   "surface": "MaterialSaltButterCut",
+   "pigment": "MaterialSaltButterCutBody.outColor",
+   "parameters": "MaterialSaltButterCutRead.output"
+  }
+ },
+ {
+  "name": "Sprig butter stamp",
+  "key": "WoodSeal",
+  "book": "Dairy",
+  "family": "Worked butter and dairy implements",
+  "composition": "Carved beech face",
+  "structure": "Round rebate and branching leaf cut",
+  "finish": "Intaglio ornament",
+  "process": "milk_die",
+  "placement": "Loose hand stamp, negative design in the working face",
+  "uuid": "fb5bc938-deb2-5340-9a8c-16287546c484",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 7.48,
+  "heightCm": 7.48,
+  "depthCm": 0.192,
+  "cm": [
+   7.48,
+   7.48,
+   0.192
+  ],
+  "opacity": 1.0,
+  "largeMm": 28.7,
+  "midMm": 1.25,
+  "fineMm": 0.156,
+  "runs": 5,
+  "offset": 0.4,
+  "warpFraction": 0.203,
+  "veinSpan": 0.171,
+  "low": 0.386,
+  "high": 0.718,
+  "ior": 1.507,
+  "settings": {
+   "subsurface": 0.018,
+   "subsurfaceMm": 0.083,
+   "anisotropy": 0.301,
+   "coat": 0.011
+  },
+  "tones": [
+   "4e2a12",
+   "89502b",
+   "ba8550",
+   "e0b179"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://foodmuseum.org.uk/ehive/59347/",
+   "https://museumofthehighlands.org/project/butter-stamp",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "seal",
+   "role": "carvedFace",
+   "side": "pressed",
+   "source": {
+    "use": "Carved dairy stamp",
+    "id": "seal",
+    "members": {
+     "milk_die": "carvedFace",
+     "milk_relief": "receivedFace"
+    },
+    "aim": "The design is carved into the tool, proud in the food. U and V are shared contact coordinates after aligning the mating faces.",
+    "parity": "pressed",
+    "centre": [
+     0.47,
+     0.52
+    ],
+    "pressure": [
+     0.125,
+     0.267,
+     0.18,
+     0.821
+    ],
+    "scar": [
+     0.782,
+     0.472,
+     0.15,
+     0.06
+    ],
+    "ring": [
+     0.321,
+     0.357,
+     0.386
+    ],
+    "bough": [
+     0.18,
+     0.23,
+     0.69,
+     0.741,
+     0.0154
+    ],
+    "leaves": [
+     [
+      0.306,
+      0.339,
+      0.198,
+      0.406,
+      0.038
+     ],
+     [
+      0.33,
+      0.367,
+      0.439,
+      0.266,
+      0.045
+     ],
+     [
+      0.396,
+      0.44,
+      0.257,
+      0.531,
+      0.058
+     ],
+     [
+      0.43,
+      0.47,
+      0.571,
+      0.344,
+      0.074
+     ],
+     [
+      0.503,
+      0.543,
+      0.345,
+      0.648,
+      0.059
+     ],
+     [
+      0.564,
+      0.59,
+      0.702,
+      0.479,
+      0.064
+     ],
+     [
+      0.587,
+      0.627,
+      0.484,
+      0.769,
+      0.046
+     ],
+     [
+      0.636,
+      0.676,
+      0.774,
+      0.646,
+      0.045
+     ],
+     [
+      0.66,
+      0.712,
+      0.676,
+      0.826,
+      0.031
+     ]
+    ]
+   }
+  },
+  "orientation": "The design is carved into the tool, proud in the food. U and V are shared contact coordinates after aligning the mating faces.",
+  "digest": "23f8f2810bf8aeda243d22de60369124df50a3e54910cf4f00403e5ee79fafc3",
+  "maya": {
+   "widthCm": 7.48,
+   "heightCm": 7.48,
+   "depthCm": 0.192,
+   "specularIOR": 1.5069999694824219,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.017999999225139618,
+   "subsurfaceScale": 0.0083,
+   "specularAnisotropy": 0.3009999990463257,
+   "coat": 0.010999999940395355,
+   "surface": "MaterialWoodSeal",
+   "pigment": "MaterialWoodSealBody.outColor",
+   "parameters": "MaterialWoodSealRead.output"
+  }
+ },
+ {
+  "name": "Sprig impression in butter",
+  "key": "SprigMark",
+  "book": "Dairy",
+  "family": "Worked butter and dairy implements",
+  "composition": "Worked cream butter",
+  "structure": "Shallow sprig and circular border",
+  "finish": "Positive received relief",
+  "process": "milk_relief",
+  "placement": "Centre of a moulded pat following removal from the stamp",
+  "uuid": "94fc1c31-3236-51f7-afed-879e3fd3a67e",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 7.48,
+  "heightCm": 7.48,
+  "depthCm": 0.192,
+  "cm": [
+   7.48,
+   7.48,
+   0.192
+  ],
+  "opacity": 1.0,
+  "largeMm": 18.4,
+  "midMm": 2.26,
+  "fineMm": 0.135,
+  "runs": 5,
+  "offset": 0.4,
+  "warpFraction": 0.203,
+  "veinSpan": 0.171,
+  "low": 0.168,
+  "high": 0.415,
+  "ior": 1.46,
+  "settings": {
+   "subsurface": 0.48,
+   "subsurfaceMm": 0.878,
+   "anisotropy": 0.13,
+   "coat": 0.058
+  },
+  "tones": [
+   "a8691c",
+   "d79a34",
+   "edbf55",
+   "ffdf91"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://foodmuseum.org.uk/ehive/59347/",
+   "https://museumofthehighlands.org/project/butter-stamp",
+   "https://dairyprocessinghandbook.tetrapak.com/chapter/butter"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "seal",
+   "role": "receivedFace",
+   "side": "pressed",
+   "source": {
+    "use": "Carved dairy stamp",
+    "id": "seal",
+    "members": {
+     "milk_die": "carvedFace",
+     "milk_relief": "receivedFace"
+    },
+    "aim": "The design is carved into the tool, proud in the food. U and V are shared contact coordinates after aligning the mating faces.",
+    "parity": "pressed",
+    "centre": [
+     0.47,
+     0.52
+    ],
+    "pressure": [
+     0.125,
+     0.267,
+     0.18,
+     0.821
+    ],
+    "scar": [
+     0.782,
+     0.472,
+     0.15,
+     0.06
+    ],
+    "ring": [
+     0.321,
+     0.357,
+     0.386
+    ],
+    "bough": [
+     0.18,
+     0.23,
+     0.69,
+     0.741,
+     0.0154
+    ],
+    "leaves": [
+     [
+      0.306,
+      0.339,
+      0.198,
+      0.406,
+      0.038
+     ],
+     [
+      0.33,
+      0.367,
+      0.439,
+      0.266,
+      0.045
+     ],
+     [
+      0.396,
+      0.44,
+      0.257,
+      0.531,
+      0.058
+     ],
+     [
+      0.43,
+      0.47,
+      0.571,
+      0.344,
+      0.074
+     ],
+     [
+      0.503,
+      0.543,
+      0.345,
+      0.648,
+      0.059
+     ],
+     [
+      0.564,
+      0.59,
+      0.702,
+      0.479,
+      0.064
+     ],
+     [
+      0.587,
+      0.627,
+      0.484,
+      0.769,
+      0.046
+     ],
+     [
+      0.636,
+      0.676,
+      0.774,
+      0.646,
+      0.045
+     ],
+     [
+      0.66,
+      0.712,
+      0.676,
+      0.826,
+      0.031
+     ]
+    ]
+   }
+  },
+  "orientation": "The design is carved into the tool, proud in the food. U and V are shared contact coordinates after aligning the mating faces.",
+  "digest": "fc2783eebf255901d50ca22a418ff0f50242d1a5790a4ff9ceeb4dfeaf405bbe",
+  "maya": {
+   "widthCm": 7.48,
+   "heightCm": 7.48,
+   "depthCm": 0.192,
+   "specularIOR": 1.4600000381469727,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.47999998927116394,
+   "subsurfaceScale": 0.0878,
+   "specularAnisotropy": 0.12999999523162842,
+   "coat": 0.057999998331069946,
+   "surface": "MaterialSprigMark",
+   "pigment": "MaterialSprigMarkBody.outColor",
+   "parameters": "MaterialSprigMarkRead.output"
+  }
+ },
+ {
+  "name": "Blue cheese outside coat",
+  "key": "StiltonFlank",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Dried natural rind",
+  "structure": "Dark horizontal wrinkles with broken bloom",
+  "finish": "Handling at side of upright cylinder",
+  "process": "milk_bark",
+  "placement": "Intact natural brown coat on a cylindrical cheese",
+  "uuid": "042d729e-2a19-5a34-ad0d-5846d977fc62",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 12.1,
+  "heightCm": 8.21,
+  "depthCm": 0.1365,
+  "cm": [
+   12.1,
+   8.21,
+   0.1365
+  ],
+  "opacity": 1.0,
+  "largeMm": 41.8,
+  "midMm": 3.16,
+  "fineMm": 0.286,
+  "runs": 9,
+  "offset": -0.18,
+  "warpFraction": 0.617,
+  "veinSpan": 0.121,
+  "low": 0.43,
+  "high": 0.861,
+  "ior": 1.447,
+  "settings": {
+   "subsurface": 0.146,
+   "subsurfaceMm": 0.344,
+   "anisotropy": 0.12,
+   "coat": 0.008
+  },
+  "tones": [
+   "53371f",
+   "8d633e",
+   "b69162",
+   "dcc09c"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "c780ab30af99d6dac987958b090b367603c98040d855a000343a01eabb39396a",
+  "maya": {
+   "widthCm": 12.1,
+   "heightCm": 8.21,
+   "depthCm": 0.1365,
+   "specularIOR": 1.4470000267028809,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.1459999978542328,
+   "subsurfaceScale": 0.0344,
+   "specularAnisotropy": 0.11999999731779099,
+   "coat": 0.00800000037997961,
+   "surface": "MaterialStiltonFlank",
+   "pigment": "MaterialStiltonFlankBody.outColor",
+   "parameters": "MaterialStiltonFlankRead.output"
+  }
+ },
+ {
+  "name": "Broken brown rind seen in section",
+  "key": "StiltonEdge",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Rind and pale flaky centre",
+  "structure": "Uneven rind boundary against a dense body",
+  "finish": "Unsmoothed broken edge",
+  "process": "milk_skin",
+  "placement": "Top edge of a cheese wedge, low V faces the coat",
+  "uuid": "a68862d1-c738-5479-94d1-6027e4c07bb6",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 9.43,
+  "heightCm": 5.57,
+  "depthCm": 0.1948,
+  "cm": [
+   9.43,
+   5.57,
+   0.1948
+  ],
+  "opacity": 1.0,
+  "largeMm": 16.8,
+  "midMm": 1.617,
+  "fineMm": 0.19,
+  "runs": 11,
+  "offset": 0.29,
+  "warpFraction": 0.401,
+  "veinSpan": 0.168,
+  "low": 0.42,
+  "high": 0.822,
+  "ior": 1.446,
+  "settings": {
+   "subsurface": 0.258,
+   "subsurfaceMm": 0.664,
+   "anisotropy": 0.11,
+   "coat": 0.015
+  },
+  "tones": [
+   "5c391f",
+   "a07644",
+   "d7bb8e",
+   "f2e0b3"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "d056c445eb008348ec42ca62220b4820f0498242169ac9e6f28b42e17ec46a29",
+  "maya": {
+   "widthCm": 9.43,
+   "heightCm": 5.57,
+   "depthCm": 0.1948,
+   "specularIOR": 1.4459999799728394,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.257999986410141,
+   "subsurfaceScale": 0.0664,
+   "specularAnisotropy": 0.10999999940395355,
+   "coat": 0.014999999664723873,
+   "surface": "MaterialStiltonEdge",
+   "pigment": "MaterialStiltonEdgeBody.outColor",
+   "parameters": "MaterialStiltonEdgeRead.output"
+  }
+ },
+ {
+  "name": "Veined cut, lower sector",
+  "key": "StiltonRays",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Open curd and blue-green internal veins",
+  "structure": "Irregular rays narrowing at the margin",
+  "finish": "Wire cut",
+  "process": "milk_ray",
+  "placement": "Visible radial section from wheel centre at the foot of the card",
+  "uuid": "821ac4e1-03c2-5f41-8dfe-3429e9cf1f60",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 9.08,
+  "heightCm": 7.2,
+  "depthCm": 0.07540000000000001,
+  "cm": [
+   9.08,
+   7.2,
+   0.07540000000000001
+  ],
+  "opacity": 1.0,
+  "largeMm": 17.7,
+  "midMm": 1.57,
+  "fineMm": 0.187,
+  "runs": 7,
+  "offset": 0.07,
+  "warpFraction": 0.562,
+  "veinSpan": 0.175,
+  "low": 0.32,
+  "high": 0.646,
+  "ior": 1.469,
+  "settings": {
+   "subsurface": 0.23,
+   "subsurfaceMm": 1.011,
+   "anisotropy": 0.13,
+   "coat": 0.037
+  },
+  "tones": [
+   "29433e",
+   "6e8465",
+   "d4c797",
+   "f2e6bf"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "ray",
+   "role": "cutFace",
+   "side": "section",
+   "source": {
+    "use": "Blue cheese profile",
+    "id": "ray",
+    "members": {
+     "milk_ray": "cutFace"
+    },
+    "aim": "The lower boundary is nearer the centre of the wheel. No gas cavities in this visual procedure.",
+    "parity": "section",
+    "origin": [
+     0.491,
+     -0.019
+    ],
+    "heading": [
+     0.076,
+     0.192,
+     0.389,
+     0.502,
+     0.724,
+     0.817,
+     0.96
+    ],
+    "reach": [
+     0.47,
+     0.913,
+     0.686,
+     0.961,
+     0.869,
+     0.535,
+     0.364
+    ],
+    "spread": [
+     0.019,
+     0.022,
+     0.013,
+     0.025,
+     0.017,
+     0.011,
+     0.026
+    ]
+   }
+  },
+  "orientation": "The lower boundary is nearer the centre of the wheel. No gas cavities in this visual procedure.",
+  "digest": "1fc2ec2d3cc97a196b0d0a4954b5fd82a244986991bad21a1890834625cb2c78",
+  "maya": {
+   "widthCm": 9.08,
+   "heightCm": 7.2,
+   "depthCm": 0.07540000000000001,
+   "specularIOR": 1.468999981880188,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.23000000417232513,
+   "subsurfaceScale": 0.1011,
+   "specularAnisotropy": 0.12999999523162842,
+   "coat": 0.03700000047683716,
+   "surface": "MaterialStiltonRays",
+   "pigment": "MaterialStiltonRaysBody.outColor",
+   "parameters": "MaterialStiltonRaysRead.output"
+  }
+ },
+ {
+  "name": "Crumbled piece at the scoop",
+  "key": "StiltonCrumble",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Flaky cream curd and exposed veins",
+  "structure": "Disrupted soft radial lamellae",
+  "finish": "Rough scoop",
+  "process": "milk_ray",
+  "placement": "Interior of an opened wheel facing away from the base",
+  "uuid": "19e36082-7e23-51cb-af50-6ce0684fadfe",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 6.81,
+  "heightCm": 5.915,
+  "depthCm": 0.2543,
+  "cm": [
+   6.81,
+   5.915,
+   0.2543
+  ],
+  "opacity": 1.0,
+  "largeMm": 12.39,
+  "midMm": 2.427,
+  "fineMm": 0.145,
+  "runs": 5,
+  "offset": 0.019,
+  "warpFraction": 0.668,
+  "veinSpan": 0.207,
+  "low": 0.435,
+  "high": 0.79,
+  "ior": 1.461,
+  "settings": {
+   "subsurface": 0.27,
+   "subsurfaceMm": 0.76,
+   "anisotropy": 0.049,
+   "coat": 0.016
+  },
+  "tones": [
+   "203b3e",
+   "576e61",
+   "c6b58d",
+   "f4e4bb"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "ray",
+   "role": "cutFace",
+   "side": "section",
+   "source": {
+    "use": "Blue cheese profile",
+    "id": "ray",
+    "members": {
+     "milk_ray": "cutFace"
+    },
+    "aim": "The lower boundary is nearer the centre of the wheel. No gas cavities in this visual procedure.",
+    "parity": "section",
+    "origin": [
+     0.491,
+     -0.019
+    ],
+    "heading": [
+     0.076,
+     0.192,
+     0.389,
+     0.502,
+     0.724,
+     0.817,
+     0.96
+    ],
+    "reach": [
+     0.47,
+     0.913,
+     0.686,
+     0.961,
+     0.869,
+     0.535,
+     0.364
+    ],
+    "spread": [
+     0.019,
+     0.022,
+     0.013,
+     0.025,
+     0.017,
+     0.011,
+     0.026
+    ]
+   }
+  },
+  "orientation": "The lower boundary is nearer the centre of the wheel. No gas cavities in this visual procedure.",
+  "digest": "8e28a4a678a137a3513ff482e91bcff6d126e38ac9a241a2624327d5aa3fae60",
+  "maya": {
+   "widthCm": 6.81,
+   "heightCm": 5.915,
+   "depthCm": 0.2543,
+   "specularIOR": 1.4609999656677246,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.27000001072883606,
+   "subsurfaceScale": 0.07600000000000001,
+   "specularAnisotropy": 0.04899999871850014,
+   "coat": 0.01600000075995922,
+   "surface": "MaterialStiltonCrumble",
+   "pigment": "MaterialStiltonCrumbleBody.outColor",
+   "parameters": "MaterialStiltonCrumbleRead.output"
+  }
+ },
+ {
+  "name": "Opened well in centre of cheese",
+  "key": "StiltonCup",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Compressed cheese under a spoon",
+  "structure": "Concave arcs and crumbling ridges",
+  "finish": "Scooped inner face",
+  "process": "milk_drag",
+  "placement": "Fresh spoon-scraped wall before any addition of wine",
+  "uuid": "2b9d857e-ba71-5ea3-aa05-6825a9dca29b",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 3.91,
+  "heightCm": 4.515,
+  "depthCm": 0.11599999999999999,
+  "cm": [
+   3.91,
+   4.515,
+   0.11599999999999999
+  ],
+  "opacity": 1.0,
+  "largeMm": 16.73,
+  "midMm": 2.119,
+  "fineMm": 0.161,
+  "runs": 9,
+  "offset": 0.361,
+  "warpFraction": 0.713,
+  "veinSpan": 0.16,
+  "low": 0.323,
+  "high": 0.681,
+  "ior": 1.449,
+  "settings": {
+   "subsurface": 0.265,
+   "subsurfaceMm": 0.611,
+   "anisotropy": 0.196,
+   "coat": 0.032
+  },
+  "tones": [
+   "86664a",
+   "b89877",
+   "e2c69c",
+   "fae9c4"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "277fa1dac9425503da9ad7b49df8dff62239ddc2befea42bf6e6de11545e0ca6",
+  "maya": {
+   "widthCm": 3.91,
+   "heightCm": 4.515,
+   "depthCm": 0.11599999999999999,
+   "specularIOR": 1.4490000009536743,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.26499998569488525,
+   "subsurfaceScale": 0.0611,
+   "specularAnisotropy": 0.19599999487400055,
+   "coat": 0.03200000151991844,
+   "surface": "MaterialStiltonCup",
+   "pigment": "MaterialStiltonCupBody.outColor",
+   "parameters": "MaterialStiltonCupRead.output"
+  }
+ },
+ {
+  "name": "Fresh unsalted white curd",
+  "key": "PaleBrokenCurd",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Packed pale curds",
+  "structure": "Irregular wet clots and sheared edges",
+  "finish": "Loose pressed heel",
+  "process": "milk_bead",
+  "placement": "On a draining cloth, excluding free whey",
+  "uuid": "d1df8f72-2142-5964-9ba6-f67fbc920660",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 7.3,
+  "heightCm": 6.32,
+  "depthCm": 0.43700000000000006,
+  "cm": [
+   7.3,
+   6.32,
+   0.43700000000000006
+  ],
+  "opacity": 1.0,
+  "largeMm": 25.17,
+  "midMm": 6.51,
+  "fineMm": 0.485,
+  "runs": 8,
+  "offset": 0.032,
+  "warpFraction": 0.691,
+  "veinSpan": 0.27,
+  "low": 0.185,
+  "high": 0.481,
+  "ior": 1.414,
+  "settings": {
+   "subsurface": 0.338,
+   "subsurfaceMm": 0.86,
+   "anisotropy": 0.03,
+   "coat": 0.061
+  },
+  "tones": [
+   "b39872",
+   "d0bfa2",
+   "eadecb",
+   "f8f4e4"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "d9273105b78a28d5874898959f088a321bf90d201a7cc120994ad513e1bae04d",
+  "maya": {
+   "widthCm": 7.3,
+   "heightCm": 6.32,
+   "depthCm": 0.43700000000000006,
+   "specularIOR": 1.4140000343322754,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.33799999952316284,
+   "subsurfaceScale": 0.08600000000000001,
+   "specularAnisotropy": 0.029999999329447746,
+   "coat": 0.061000000685453415,
+   "surface": "MaterialPaleBrokenCurd",
+   "pigment": "MaterialPaleBrokenCurdBody.outColor",
+   "parameters": "MaterialPaleBrokenCurdRead.output"
+  }
+ },
+ {
+  "name": "White cheese fresh break",
+  "key": "WhiteFlake",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Pale crumbly cheese",
+  "structure": "Lamellae split across a bent wedge",
+  "finish": "Matte loose grains",
+  "process": "milk_flake",
+  "placement": "Exposed inward face after a wedge breaks",
+  "uuid": "42741aec-d28c-549a-9987-c725c1605e52",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 6.3,
+  "heightCm": 5.94,
+  "depthCm": 0.231,
+  "cm": [
+   6.3,
+   5.94,
+   0.231
+  ],
+  "opacity": 1.0,
+  "largeMm": 21.9,
+  "midMm": 3.46,
+  "fineMm": 0.413,
+  "runs": 11,
+  "offset": 0.197,
+  "warpFraction": 0.65,
+  "veinSpan": 0.115,
+  "low": 0.44,
+  "high": 0.731,
+  "ior": 1.452,
+  "settings": {
+   "subsurface": 0.319,
+   "subsurfaceMm": 0.964,
+   "anisotropy": 0.104,
+   "coat": 0.004
+  },
+  "tones": [
+   "a38d69",
+   "c3ae8a",
+   "e2d9c0",
+   "f7edd7"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "aaf62fb3995b30a452e0cd48fc88c016e1eccea61e89aa0ffe7255b6b9ebd498",
+  "maya": {
+   "widthCm": 6.3,
+   "heightCm": 5.94,
+   "depthCm": 0.231,
+   "specularIOR": 1.4520000219345093,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3190000057220459,
+   "subsurfaceScale": 0.0964,
+   "specularAnisotropy": 0.10400000214576721,
+   "coat": 0.004000000189989805,
+   "surface": "MaterialWhiteFlake",
+   "pigment": "MaterialWhiteFlakeBody.outColor",
+   "parameters": "MaterialWhiteFlakeRead.output"
+  }
+ },
+ {
+  "name": "Cut Cheshire",
+  "key": "CheshireCut",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Closely packed curds",
+  "structure": "Pressure seams and shallow breaks",
+  "finish": "Fresh knife cut",
+  "process": "milk_drag",
+  "placement": "Open side of a cloth-wrapped wedge",
+  "uuid": "b3cea8da-6061-58ea-a261-b1e2de9d3d37",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 9.7,
+  "heightCm": 6.47,
+  "depthCm": 0.07950000000000002,
+  "cm": [
+   9.7,
+   6.47,
+   0.07950000000000002
+  ],
+  "opacity": 1.0,
+  "largeMm": 26.0,
+  "midMm": 2.21,
+  "fineMm": 0.33,
+  "runs": 20,
+  "offset": 0.213,
+  "warpFraction": 0.219,
+  "veinSpan": 0.142,
+  "low": 0.289,
+  "high": 0.619,
+  "ior": 1.463,
+  "settings": {
+   "subsurface": 0.308,
+   "subsurfaceMm": 0.976,
+   "anisotropy": 0.135,
+   "coat": 0.023
+  },
+  "tones": [
+   "af752e",
+   "d99842",
+   "e8b767",
+   "f1d698"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "93aef6c642e5e5dd61e55a39594b3b609871f0f9e8212132b962a619993f5aa2",
+  "maya": {
+   "widthCm": 9.7,
+   "heightCm": 6.47,
+   "depthCm": 0.07950000000000002,
+   "specularIOR": 1.4630000591278076,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.30799999833106995,
+   "subsurfaceScale": 0.0976,
+   "specularAnisotropy": 0.13500000536441803,
+   "coat": 0.023000000044703484,
+   "surface": "MaterialCheshireCut",
+   "pigment": "MaterialCheshireCutBody.outColor",
+   "parameters": "MaterialCheshireCutRead.output"
+  }
+ },
+ {
+  "name": "Cheese crumbs",
+  "key": "CheshireMorsel",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Crumbled Cheshire",
+  "structure": "Short rough lobes divided at dry boundaries",
+  "finish": "Pale broken surfaces",
+  "process": "milk_flake",
+  "placement": "Loose piece dropped at a broken corner",
+  "uuid": "910835db-acc7-538a-bde0-b0836af61cd2",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 4.63,
+  "heightCm": 2.97,
+  "depthCm": 0.315,
+  "cm": [
+   4.63,
+   2.97,
+   0.315
+  ],
+  "opacity": 1.0,
+  "largeMm": 12.29,
+  "midMm": 2.873,
+  "fineMm": 0.362,
+  "runs": 6,
+  "offset": 0.274,
+  "warpFraction": 0.715,
+  "veinSpan": 0.208,
+  "low": 0.368,
+  "high": 0.737,
+  "ior": 1.462,
+  "settings": {
+   "subsurface": 0.273,
+   "subsurfaceMm": 0.724,
+   "anisotropy": 0.12,
+   "coat": 0.008
+  },
+  "tones": [
+   "a15b14",
+   "c87e29",
+   "eab25c",
+   "f2d48a"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "42057a135020fea97df2732a8095c1898bf46176eb847d83bbb1ea6e8fa6dadf",
+  "maya": {
+   "widthCm": 4.63,
+   "heightCm": 2.97,
+   "depthCm": 0.315,
+   "specularIOR": 1.4620000123977661,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.27300000190734863,
+   "subsurfaceScale": 0.0724,
+   "specularAnisotropy": 0.11999999731779099,
+   "coat": 0.00800000037997961,
+   "surface": "MaterialCheshireMorsel",
+   "pigment": "MaterialCheshireMorselBody.outColor",
+   "parameters": "MaterialCheshireMorselRead.output"
+  }
+ },
+ {
+  "name": "Pressed cloth pattern",
+  "key": "ClothEdge",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Cheese surface in a strained cloth",
+  "structure": "Change of pressure across a coarse fold",
+  "finish": "Negative weave over heel",
+  "process": "milk_press",
+  "placement": "Outer cheese where cloth has been removed",
+  "uuid": "aefd63a0-88e8-59dc-9784-4d5f453621c6",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 5.743,
+  "heightCm": 5.897,
+  "depthCm": 0.061200000000000004,
+  "cm": [
+   5.743,
+   5.897,
+   0.061200000000000004
+  ],
+  "opacity": 1.0,
+  "largeMm": 24.13,
+  "midMm": 1.316,
+  "fineMm": 0.11,
+  "runs": 27,
+  "offset": -0.035,
+  "warpFraction": 0.133,
+  "veinSpan": 0.106,
+  "low": 0.408,
+  "high": 0.752,
+  "ior": 1.445,
+  "settings": {
+   "subsurface": 0.204,
+   "subsurfaceMm": 0.855,
+   "anisotropy": 0.117,
+   "coat": 0.018
+  },
+  "tones": [
+   "845125",
+   "ad7e37",
+   "dbb673",
+   "f1dca9"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "drain",
+   "role": "imprint",
+   "side": "pressed",
+   "source": {
+    "use": "Creamery press",
+    "id": "drain",
+    "members": {
+     "milk_press": "imprint"
+    },
+    "aim": "The cloth has been removed. Lighter pressure towards the upper edge where it was loose during drainage.",
+    "parity": "pressed",
+    "pitch": [
+     1.97,
+     0.843
+    ],
+    "pressure": [
+     0.105,
+     0.025,
+     0.17,
+     0.753
+    ]
+   }
+  },
+  "orientation": "The cloth has been removed. Lighter pressure towards the upper edge where it was loose during drainage.",
+  "digest": "187723ef498a94e06b6cec1cc2122a1e9c27f0480da4a5d8802b033b4a28b32d",
+  "maya": {
+   "widthCm": 5.743,
+   "heightCm": 5.897,
+   "depthCm": 0.061200000000000004,
+   "specularIOR": 1.4450000524520874,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.20399999618530273,
+   "subsurfaceScale": 0.0855,
+   "specularAnisotropy": 0.11699999868869781,
+   "coat": 0.017999999225139618,
+   "surface": "MaterialClothEdge",
+   "pigment": "MaterialClothEdgeBody.outColor",
+   "parameters": "MaterialClothEdgeRead.output"
+  }
+ },
+ {
+  "name": "Gather at drain knot",
+  "key": "ClothWelt",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Wet soft cheese",
+  "structure": "Dense angled crease and puckered folds",
+  "finish": "Fine woven imprint below tie",
+  "process": "milk_press",
+  "placement": "Near the knot of a draining bag above the drip field",
+  "uuid": "6539b4e6-629f-55d8-8ce1-be96ab80a16a",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 3.84,
+  "heightCm": 4.655,
+  "depthCm": 0.11330000000000001,
+  "cm": [
+   3.84,
+   4.655,
+   0.11330000000000001
+  ],
+  "opacity": 1.0,
+  "largeMm": 13.15,
+  "midMm": 0.757,
+  "fineMm": 0.125,
+  "runs": 34,
+  "offset": 0.158,
+  "warpFraction": 0.586,
+  "veinSpan": 0.148,
+  "low": 0.28,
+  "high": 0.611,
+  "ior": 1.438,
+  "settings": {
+   "subsurface": 0.327,
+   "subsurfaceMm": 0.571,
+   "anisotropy": 0.209,
+   "coat": 0.017
+  },
+  "tones": [
+   "a99372",
+   "c9b692",
+   "e6d7b7",
+   "fbf5df"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "drain",
+   "role": "imprint",
+   "side": "pressed",
+   "source": {
+    "use": "Creamery press",
+    "id": "drain",
+    "members": {
+     "milk_press": "imprint"
+    },
+    "aim": "The cloth has been removed. Lighter pressure towards the upper edge where it was loose during drainage.",
+    "parity": "pressed",
+    "pitch": [
+     1.97,
+     0.843
+    ],
+    "pressure": [
+     0.105,
+     0.025,
+     0.17,
+     0.753
+    ]
+   }
+  },
+  "orientation": "The cloth has been removed. Lighter pressure towards the upper edge where it was loose during drainage.",
+  "digest": "b10fe6100ebdca44e83c665c7e13790b74346be9d81ef31d8e9d743c826a531a",
+  "maya": {
+   "widthCm": 3.84,
+   "heightCm": 4.655,
+   "depthCm": 0.11330000000000001,
+   "specularIOR": 1.437999963760376,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.3269999921321869,
+   "subsurfaceScale": 0.0571,
+   "specularAnisotropy": 0.20900000631809235,
+   "coat": 0.017000000923871994,
+   "surface": "MaterialClothWelt",
+   "pigment": "MaterialClothWeltBody.outColor",
+   "parameters": "MaterialClothWeltRead.output"
+  }
+ },
+ {
+  "name": "Firm butter-yellow cheese",
+  "key": "CounterCut",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Heavily pressed curd",
+  "structure": "Smooth interior with faint curd seams",
+  "finish": "Clean blade stroke",
+  "process": "milk_plane",
+  "placement": "Retail slice beside a wrapped reserve piece",
+  "uuid": "e84ed032-74b7-5fae-9e4d-de3fa5bd8b01",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 8.53,
+  "heightCm": 4.981,
+  "depthCm": 0.0388,
+  "cm": [
+   8.53,
+   4.981,
+   0.0388
+  ],
+  "opacity": 1.0,
+  "largeMm": 22.73,
+  "midMm": 2.38,
+  "fineMm": 0.148,
+  "runs": 13,
+  "offset": 0.447,
+  "warpFraction": 0.287,
+  "veinSpan": 0.21,
+  "low": 0.268,
+  "high": 0.522,
+  "ior": 1.454,
+  "settings": {
+   "subsurface": 0.292,
+   "subsurfaceMm": 0.763,
+   "anisotropy": 0.26,
+   "coat": 0.019
+  },
+  "tones": [
+   "a9762c",
+   "d0a355",
+   "eabe6a",
+   "f6da96"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "38bc83514f982699579cf1ec194176ef42c613effbb0ef1e314e58cbe97191d0",
+  "maya": {
+   "widthCm": 8.53,
+   "heightCm": 4.981,
+   "depthCm": 0.0388,
+   "specularIOR": 1.4539999961853027,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.2919999957084656,
+   "subsurfaceScale": 0.0763,
+   "specularAnisotropy": 0.25999999046325684,
+   "coat": 0.01899999938905239,
+   "surface": "MaterialCounterCut",
+   "pigment": "MaterialCounterCutBody.outColor",
+   "parameters": "MaterialCounterCutRead.output"
+  }
+ },
+ {
+  "name": "Hard cheese heel",
+  "key": "ParmesanHeel",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Dry aged cheese matrix",
+  "structure": "Pale crystals at fractured edges",
+  "finish": "Hard chipped flakes",
+  "process": "milk_flake",
+  "placement": "Underside of the hard heel, excluding grater residue",
+  "uuid": "7049d7a7-2f08-5a6b-a8eb-fcdac5ee0720",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 4.813,
+  "heightCm": 6.118,
+  "depthCm": 0.15710000000000002,
+  "cm": [
+   4.813,
+   6.118,
+   0.15710000000000002
+  ],
+  "opacity": 1.0,
+  "largeMm": 15.75,
+  "midMm": 2.612,
+  "fineMm": 0.264,
+  "runs": 8,
+  "offset": 0.134,
+  "warpFraction": 0.644,
+  "veinSpan": 0.175,
+  "low": 0.452,
+  "high": 0.767,
+  "ior": 1.447,
+  "settings": {
+   "subsurface": 0.216,
+   "subsurfaceMm": 0.552,
+   "anisotropy": 0.146,
+   "coat": 0.013
+  },
+  "tones": [
+   "845526",
+   "b6803e",
+   "dcb674",
+   "f6ddac"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "3d1f63a12712bd5715c765af63f1718310ec9a6833b70a6cbbfbcf7f069df156",
+  "maya": {
+   "widthCm": 4.813,
+   "heightCm": 6.118,
+   "depthCm": 0.15710000000000002,
+   "specularIOR": 1.4470000267028809,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.2160000056028366,
+   "subsurfaceScale": 0.055200000000000006,
+   "specularAnisotropy": 0.1459999978542328,
+   "coat": 0.013000000268220901,
+   "surface": "MaterialParmesanHeel",
+   "pigment": "MaterialParmesanHeelBody.outColor",
+   "parameters": "MaterialParmesanHeelRead.output"
+  }
+ },
+ {
+  "name": "Hard cheese after grating",
+  "key": "GraterScars",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Chalky fractured cheese",
+  "structure": "Long retreating scored rows",
+  "finish": "Exposed buff striae",
+  "process": "milk_reaped",
+  "placement": "One direction of work on the remaining hard face",
+  "uuid": "b1c6180a-4758-53d1-96ce-f63a5d643388",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 7.36,
+  "heightCm": 3.811,
+  "depthCm": 0.1315,
+  "cm": [
+   7.36,
+   3.811,
+   0.1315
+  ],
+  "opacity": 1.0,
+  "largeMm": 24.86,
+  "midMm": 1.261,
+  "fineMm": 0.184,
+  "runs": 18,
+  "offset": 0.044,
+  "warpFraction": 0.405,
+  "veinSpan": 0.192,
+  "low": 0.421,
+  "high": 0.771,
+  "ior": 1.448,
+  "settings": {
+   "subsurface": 0.19,
+   "subsurfaceMm": 0.587,
+   "anisotropy": 0.301,
+   "coat": 0.014
+  },
+  "tones": [
+   "8f6029",
+   "b78244",
+   "d6a659",
+   "f8de9c"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "b4e810e0c78656e774d718afa769451cfc4ccfd1aae2c02fcce16352f96157c9",
+  "maya": {
+   "widthCm": 7.36,
+   "heightCm": 3.811,
+   "depthCm": 0.1315,
+   "specularIOR": 1.4479999542236328,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.1899999976158142,
+   "subsurfaceScale": 0.0587,
+   "specularAnisotropy": 0.3009999990463257,
+   "coat": 0.014000000432133675,
+   "surface": "MaterialGraterScars",
+   "pigment": "MaterialGraterScarsBody.outColor",
+   "parameters": "MaterialGraterScarsRead.output"
+  }
+ },
+ {
+  "name": "Potted soft cheese",
+  "key": "CreamCheesePot",
+  "book": "Dairy",
+  "family": "Cheesemonger",
+  "composition": "Close fresh cheese",
+  "structure": "Shallow holding swirls with interrupted lip",
+  "finish": "Press of a flat knife over the top",
+  "process": "milk_fold",
+  "placement": "Upper surface inside a covered pot",
+  "uuid": "8e8dd69e-aa6d-51e7-b350-59c798d10b85",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 7.11,
+  "heightCm": 5.267,
+  "depthCm": 0.15900000000000003,
+  "cm": [
+   7.11,
+   5.267,
+   0.15900000000000003
+  ],
+  "opacity": 1.0,
+  "largeMm": 18.7,
+  "midMm": 2.34,
+  "fineMm": 0.108,
+  "runs": 6,
+  "offset": -0.361,
+  "warpFraction": 0.285,
+  "veinSpan": 0.114,
+  "low": 0.241,
+  "high": 0.419,
+  "ior": 1.421,
+  "settings": {
+   "subsurface": 0.47,
+   "subsurfaceMm": 1.161,
+   "anisotropy": 0.238,
+   "coat": 0.035
+  },
+  "tones": [
+   "b59057",
+   "d3b37d",
+   "e5d4ac",
+   "f9f1d5"
+  ],
+  "sources": [
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+   "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "e7aa1e7d6ad696ab027061ed1dd150b87c1ddc3a1081cbdda3ab054c6c878546",
+  "maya": {
+   "widthCm": 7.11,
+   "heightCm": 5.267,
+   "depthCm": 0.15900000000000003,
+   "specularIOR": 1.4210000038146973,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.4699999988079071,
+   "subsurfaceScale": 0.11610000000000001,
+   "specularAnisotropy": 0.23800000548362732,
+   "coat": 0.03500000014901161,
+   "surface": "MaterialCreamCheesePot",
+   "pigment": "MaterialCreamCheesePotBody.outColor",
+   "parameters": "MaterialCreamCheesePotRead.output"
+  }
+ },
+ {
+  "name": "Brown hen egg with bloom",
+  "key": "BrownBloom",
+  "book": "Dairy",
+  "family": "Hen egg and break surfaces",
+  "composition": "Cuticle over a brown mineral surface",
+  "structure": "Sparse darker pigment, point pores and low soft bloom",
+  "finish": "Fresh satin sheen",
+  "process": "milk_shell",
+  "placement": "Outside, local blunt shoulder of a brown egg",
+  "uuid": "1eb1e75a-988c-5e6a-974e-10f65fe7d874",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 2.94,
+  "heightCm": 3.83,
+  "depthCm": 0.0034000000000000002,
+  "cm": [
+   2.94,
+   3.83,
+   0.0034000000000000002
+  ],
+  "opacity": 1.0,
+  "largeMm": 12.46,
+  "midMm": 1.53,
+  "fineMm": 0.109,
+  "runs": 17,
+  "offset": -0.092,
+  "warpFraction": 0.327,
+  "veinSpan": 0.127,
+  "low": 0.327,
+  "high": 0.572,
+  "ior": 1.514,
+  "settings": {
+   "subsurface": 0.016,
+   "subsurfaceMm": 0.097,
+   "anisotropy": 0.033,
+   "coat": 0.016
+  },
+  "tones": [
+   "81391c",
+   "a95726",
+   "c78549",
+   "e0b07b"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+   "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "shell",
+   "role": "intact",
+   "side": "exterior",
+   "source": {
+    "use": "Dairy egg",
+    "id": "shell",
+    "members": {
+     "milk_shell": "intact",
+     "milk_rub": "localScuff",
+     "milk_scaling": "shellLoss",
+     "milk_white": "unpigmented"
+    },
+    "aim": "The three brown surfaces describe successive local conditions. Mineral loss and cuticle loss are independent. Pores are a visual aggregate.",
+    "parity": "exterior",
+    "scar": [
+     0.353,
+     0.658,
+     0.219,
+     0.125
+    ],
+    "breach": [
+     0.618,
+     0.451,
+     0.147,
+     0.198
+    ],
+    "layerDepthUm": [
+     70,
+     100,
+     300,
+     5.5,
+     6
+    ],
+    "limits": "Layer order from the inside. Membranes, mammillary, palisade, outer crystals and cuticle. Nominal modern analogue. Do not add this stack to the sub-millimetre surface relief.",
+    "sharedGrain": "sameWornShell"
+   }
+  },
+  "orientation": "The three brown surfaces describe successive local conditions. Mineral loss and cuticle loss are independent. Pores are a visual aggregate.",
+  "digest": "734ee3490a7b24c67d3b89585d2af81ef6c6ced54ac4e07b7619e83d5f549b4c",
+  "maya": {
+   "widthCm": 2.94,
+   "heightCm": 3.83,
+   "depthCm": 0.0034000000000000002,
+   "specularIOR": 1.5140000581741333,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.01600000075995922,
+   "subsurfaceScale": 0.0097,
+   "specularAnisotropy": 0.032999999821186066,
+   "coat": 0.01600000075995922,
+   "surface": "MaterialBrownBloom",
+   "pigment": "MaterialBrownBloomBody.outColor",
+   "parameters": "MaterialBrownBloomRead.output"
+  }
+ },
+ {
+  "name": "Brown egg, abraded cuticle",
+  "key": "CuticleRub",
+  "book": "Dairy",
+  "family": "Hen egg and break surfaces",
+  "composition": "Cuticle and exposed palisade",
+  "structure": "Red-brown pigment retained below missing skin",
+  "finish": "Contact scuff",
+  "process": "milk_rub",
+  "placement": "Same blunt shoulder after a local dry rub",
+  "uuid": "4a7e94c1-32d6-505b-86ed-73ac1eb79704",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 2.94,
+  "heightCm": 3.83,
+  "depthCm": 0.0034000000000000002,
+  "cm": [
+   2.94,
+   3.83,
+   0.0034000000000000002
+  ],
+  "opacity": 1.0,
+  "largeMm": 12.46,
+  "midMm": 1.53,
+  "fineMm": 0.109,
+  "runs": 17,
+  "offset": -0.092,
+  "warpFraction": 0.327,
+  "veinSpan": 0.127,
+  "low": 0.288,
+  "high": 0.734,
+  "ior": 1.514,
+  "settings": {
+   "subsurface": 0.019,
+   "subsurfaceMm": 0.101,
+   "anisotropy": 0.046,
+   "coat": 0.01
+  },
+  "tones": [
+   "7f401c",
+   "a65a29",
+   "c58551",
+   "dfb283"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+   "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "shell",
+   "role": "localScuff",
+   "side": "exterior",
+   "source": {
+    "use": "Dairy egg",
+    "id": "shell",
+    "members": {
+     "milk_shell": "intact",
+     "milk_rub": "localScuff",
+     "milk_scaling": "shellLoss",
+     "milk_white": "unpigmented"
+    },
+    "aim": "The three brown surfaces describe successive local conditions. Mineral loss and cuticle loss are independent. Pores are a visual aggregate.",
+    "parity": "exterior",
+    "scar": [
+     0.353,
+     0.658,
+     0.219,
+     0.125
+    ],
+    "breach": [
+     0.618,
+     0.451,
+     0.147,
+     0.198
+    ],
+    "layerDepthUm": [
+     70,
+     100,
+     300,
+     5.5,
+     6
+    ],
+    "limits": "Layer order from the inside. Membranes, mammillary, palisade, outer crystals and cuticle. Nominal modern analogue. Do not add this stack to the sub-millimetre surface relief.",
+    "sharedGrain": "sameWornShell"
+   }
+  },
+  "orientation": "The three brown surfaces describe successive local conditions. Mineral loss and cuticle loss are independent. Pores are a visual aggregate.",
+  "digest": "e8b20183fbea9ddbb62779f72ea1f9a76e311b410adca859b3df9777e50433f0",
+  "maya": {
+   "widthCm": 2.94,
+   "heightCm": 3.83,
+   "depthCm": 0.0034000000000000002,
+   "specularIOR": 1.5140000581741333,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.01899999938905239,
+   "subsurfaceScale": 0.010100000000000001,
+   "specularAnisotropy": 0.04600000008940697,
+   "coat": 0.009999999776482582,
+   "surface": "MaterialCuticleRub",
+   "pigment": "MaterialCuticleRubBody.outColor",
+   "parameters": "MaterialCuticleRubRead.output"
+  }
+ },
+ {
+  "name": "White hen egg",
+  "key": "WhiteBloom",
+  "book": "Dairy",
+  "family": "Hen egg and break surfaces",
+  "composition": "Unpigmented calcified shell",
+  "structure": "Shallow microhollows with protected cuticle",
+  "finish": "Dull white and slight cream tint",
+  "process": "milk_white",
+  "placement": "Outside of an intact white egg",
+  "uuid": "5397f48b-a64e-5aa7-8aec-6e623de53f79",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 2.73,
+  "heightCm": 3.14,
+  "depthCm": 0.0028000000000000004,
+  "cm": [
+   2.73,
+   3.14,
+   0.0028000000000000004
+  ],
+  "opacity": 1.0,
+  "largeMm": 13.8,
+  "midMm": 1.63,
+  "fineMm": 0.107,
+  "runs": 22,
+  "offset": 0.154,
+  "warpFraction": 0.267,
+  "veinSpan": 0.123,
+  "low": 0.321,
+  "high": 0.637,
+  "ior": 1.515,
+  "settings": {
+   "subsurface": 0.019,
+   "subsurfaceMm": 0.117,
+   "anisotropy": 0.027,
+   "coat": 0.007
+  },
+  "tones": [
+   "b49973",
+   "cfb796",
+   "e6d7bc",
+   "f9f2e2"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+   "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "shell",
+   "role": "unpigmented",
+   "side": "exterior",
+   "source": {
+    "use": "Dairy egg",
+    "id": "shell",
+    "members": {
+     "milk_shell": "intact",
+     "milk_rub": "localScuff",
+     "milk_scaling": "shellLoss",
+     "milk_white": "unpigmented"
+    },
+    "aim": "The three brown surfaces describe successive local conditions. Mineral loss and cuticle loss are independent. Pores are a visual aggregate.",
+    "parity": "exterior",
+    "scar": [
+     0.353,
+     0.658,
+     0.219,
+     0.125
+    ],
+    "breach": [
+     0.618,
+     0.451,
+     0.147,
+     0.198
+    ],
+    "layerDepthUm": [
+     70,
+     100,
+     300,
+     5.5,
+     6
+    ],
+    "limits": "Layer order from the inside. Membranes, mammillary, palisade, outer crystals and cuticle. Nominal modern analogue. Do not add this stack to the sub-millimetre surface relief.",
+    "sharedGrain": "sameWornShell"
+   }
+  },
+  "orientation": "The three brown surfaces describe successive local conditions. Mineral loss and cuticle loss are independent. Pores are a visual aggregate.",
+  "digest": "67dc4b2bc7db47e33846382bbf554921e2161e8f6fa57b38c740ec6fa414c08f",
+  "maya": {
+   "widthCm": 2.73,
+   "heightCm": 3.14,
+   "depthCm": 0.0028000000000000004,
+   "specularIOR": 1.5149999856948853,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.01899999938905239,
+   "subsurfaceScale": 0.011700000000000002,
+   "specularAnisotropy": 0.027000000700354576,
+   "coat": 0.007000000216066837,
+   "surface": "MaterialWhiteBloom",
+   "pigment": "MaterialWhiteBloomBody.outColor",
+   "parameters": "MaterialWhiteBloomRead.output"
+  }
+ },
+ {
+  "name": "Failed outer shell",
+  "key": "ShellChip",
+  "book": "Dairy",
+  "family": "Hen egg and break surfaces",
+  "composition": "Palisade below torn cuticle",
+  "structure": "Dented shoulders round missing mineral",
+  "finish": "Powdered edges and flaked outer face",
+  "process": "milk_scaling",
+  "placement": "Same brown blunt shoulder with an exposed interior chip",
+  "uuid": "68b81832-93d6-5cf4-98b0-512f71014b47",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 2.94,
+  "heightCm": 3.83,
+  "depthCm": 0.0193,
+  "cm": [
+   2.94,
+   3.83,
+   0.0193
+  ],
+  "opacity": 1.0,
+  "largeMm": 12.46,
+  "midMm": 1.53,
+  "fineMm": 0.109,
+  "runs": 17,
+  "offset": -0.092,
+  "warpFraction": 0.327,
+  "veinSpan": 0.127,
+  "low": 0.41,
+  "high": 0.84,
+  "ior": 1.528,
+  "settings": {
+   "subsurface": 0.073,
+   "subsurfaceMm": 0.153,
+   "anisotropy": 0.061,
+   "coat": 0.009
+  },
+  "tones": [
+   "6d381b",
+   "a35627",
+   "c7854b",
+   "efd7a5"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+   "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "shell",
+   "role": "shellLoss",
+   "side": "exterior",
+   "source": {
+    "use": "Dairy egg",
+    "id": "shell",
+    "members": {
+     "milk_shell": "intact",
+     "milk_rub": "localScuff",
+     "milk_scaling": "shellLoss",
+     "milk_white": "unpigmented"
+    },
+    "aim": "The three brown surfaces describe successive local conditions. Mineral loss and cuticle loss are independent. Pores are a visual aggregate.",
+    "parity": "exterior",
+    "scar": [
+     0.353,
+     0.658,
+     0.219,
+     0.125
+    ],
+    "breach": [
+     0.618,
+     0.451,
+     0.147,
+     0.198
+    ],
+    "layerDepthUm": [
+     70,
+     100,
+     300,
+     5.5,
+     6
+    ],
+    "limits": "Layer order from the inside. Membranes, mammillary, palisade, outer crystals and cuticle. Nominal modern analogue. Do not add this stack to the sub-millimetre surface relief.",
+    "sharedGrain": "sameWornShell"
+   }
+  },
+  "orientation": "The three brown surfaces describe successive local conditions. Mineral loss and cuticle loss are independent. Pores are a visual aggregate.",
+  "digest": "2fd6133552d16f86647f9b53bc4f6142e21e10437713648dad723c46ff5fb729",
+  "maya": {
+   "widthCm": 2.94,
+   "heightCm": 3.83,
+   "depthCm": 0.0193,
+   "specularIOR": 1.527999997138977,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.0729999989271164,
+   "subsurfaceScale": 0.015300000000000001,
+   "specularAnisotropy": 0.061000000685453415,
+   "coat": 0.008999999612569809,
+   "surface": "MaterialShellChip",
+   "pigment": "MaterialShellChipBody.outColor",
+   "parameters": "MaterialShellChipRead.output"
+  }
+ },
+ {
+  "name": "Broken egg, section through wall",
+  "key": "ShellScarp",
+  "book": "Dairy",
+  "family": "Hen egg and break surfaces",
+  "composition": "Dense calcite and inner softer foundation",
+  "structure": "U along a fresh break, V from membrane out to surface",
+  "finish": "Relief of a fractured edge",
+  "process": "milk_cleft",
+  "placement": "Edge geometry only, spanning the mineral wall",
+  "uuid": "42d1529c-26cb-5a22-8fb3-0e4a9fea35ab",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 0.88,
+  "heightCm": 0.041,
+  "depthCm": 0.0075,
+  "cm": [
+   0.88,
+   0.041,
+   0.0075
+  ],
+  "opacity": 1.0,
+  "largeMm": 1.15,
+  "midMm": 0.15,
+  "fineMm": 0.025,
+  "runs": 21,
+  "offset": 0.244,
+  "warpFraction": 0.467,
+  "veinSpan": 0.132,
+  "low": 0.398,
+  "high": 0.854,
+  "ior": 1.548,
+  "settings": {
+   "subsurface": 0.077,
+   "subsurfaceMm": 0.088,
+   "anisotropy": 0.13,
+   "coat": 0.006
+  },
+  "tones": [
+   "866548",
+   "c59e6b",
+   "e2cdac",
+   "f9ead1"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+   "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "trade": {
+   "frame": "wall",
+   "role": "mineralCut",
+   "side": "section",
+   "source": {
+    "use": "Exposed edge of an egg",
+    "id": "wall",
+    "members": {
+     "milk_cleft": "mineralCut"
+    },
+    "aim": "V increases from the inner foundation of the calcified section toward the pigmented outside. Membranes are not extra mineral.",
+    "parity": "section",
+    "layerDepthUm": [
+     100,
+     300,
+     5.5,
+     4.5
+    ]
+   }
+  },
+  "orientation": "V increases from the inner foundation of the calcified section toward the pigmented outside. Membranes are not extra mineral.",
+  "digest": "b63141a2a0f7cde889b064f4de16c0e1f5c7057c20e655d16fef17513315a32c",
+  "maya": {
+   "widthCm": 0.88,
+   "heightCm": 0.041,
+   "depthCm": 0.0075,
+   "specularIOR": 1.5479999780654907,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.07699999958276749,
+   "subsurfaceScale": 0.0088,
+   "specularAnisotropy": 0.12999999523162842,
+   "coat": 0.006000000052154064,
+   "surface": "MaterialShellScarp",
+   "pigment": "MaterialShellScarpBody.outColor",
+   "parameters": "MaterialShellScarpRead.output"
+  }
+ },
+ {
+  "name": "Inner egg surface",
+  "key": "ShellBed",
+  "book": "Dairy",
+  "family": "Hen egg and break surfaces",
+  "composition": "Mammillary region of calcite",
+  "structure": "Short pale irregular cones",
+  "finish": "Inner membrane removed",
+  "process": "milk_bead",
+  "placement": "Mineral face at the membrane interface",
+  "uuid": "90a79fdc-1d9f-5e5c-9ca9-1fee5ed9324b",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 1.2,
+  "heightCm": 1.25,
+  "depthCm": 0.0078000000000000005,
+  "cm": [
+   1.2,
+   1.25,
+   0.0078000000000000005
+  ],
+  "opacity": 1.0,
+  "largeMm": 1.3,
+  "midMm": 0.195,
+  "fineMm": 0.052,
+  "runs": 17,
+  "offset": 0.168,
+  "warpFraction": 0.562,
+  "veinSpan": 0.159,
+  "low": 0.352,
+  "high": 0.814,
+  "ior": 1.549,
+  "settings": {
+   "subsurface": 0.074,
+   "subsurfaceMm": 0.082,
+   "anisotropy": 0.083,
+   "coat": 0.009
+  },
+  "tones": [
+   "af9471",
+   "cfbc9a",
+   "e4d5b7",
+   "f8ead4"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+   "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "3fe7907be4a5ef356e158a0142e2f626b52673fa4a20f5ea69344f972a9111fd",
+  "maya": {
+   "widthCm": 1.2,
+   "heightCm": 1.25,
+   "depthCm": 0.0078000000000000005,
+   "specularIOR": 1.5490000247955322,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.07400000095367432,
+   "subsurfaceScale": 0.0082,
+   "specularAnisotropy": 0.08299999684095383,
+   "coat": 0.008999999612569809,
+   "surface": "MaterialShellBed",
+   "pigment": "MaterialShellBedBody.outColor",
+   "parameters": "MaterialShellBedRead.output"
+  }
+ },
+ {
+  "name": "Shell membrane adhering",
+  "key": "SkinStuck",
+  "book": "Dairy",
+  "family": "Hen egg and break surfaces",
+  "composition": "Mat of interlocked protein filaments",
+  "structure": "Taut network across a fracture",
+  "finish": "Moist lamina",
+  "process": "milk_net",
+  "placement": "Unbroken shell membrane inside the lifted piece",
+  "uuid": "b023306d-bd43-54d5-ab5a-d0c3c11ac638",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 1.86,
+  "heightCm": 1.59,
+  "depthCm": 0.0053,
+  "cm": [
+   1.86,
+   1.59,
+   0.0053
+  ],
+  "opacity": 1.0,
+  "largeMm": 4.81,
+  "midMm": 0.473,
+  "fineMm": 0.077,
+  "runs": 32,
+  "offset": 0.125,
+  "warpFraction": 0.321,
+  "veinSpan": 0.114,
+  "low": 0.218,
+  "high": 0.498,
+  "ior": 1.438,
+  "settings": {
+   "subsurface": 0.201,
+   "subsurfaceMm": 0.047,
+   "anisotropy": 0.214,
+   "coat": 0.058
+  },
+  "tones": [
+   "c0a88a",
+   "d2bfa6",
+   "ede3cf",
+   "fbf4df"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+   "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "f3f11ec790278dd4b6f480fe20b4fe4bcaee419ed14ed68890b23392484bda1e",
+  "maya": {
+   "widthCm": 1.86,
+   "heightCm": 1.59,
+   "depthCm": 0.0053,
+   "specularIOR": 1.437999963760376,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.20100000500679016,
+   "subsurfaceScale": 0.0047,
+   "specularAnisotropy": 0.21400000154972076,
+   "coat": 0.057999998331069946,
+   "surface": "MaterialSkinStuck",
+   "pigment": "MaterialSkinStuckBody.outColor",
+   "parameters": "MaterialSkinStuckRead.output"
+  }
+ },
+ {
+  "name": "Peeled inner membrane",
+  "key": "SkinLoose",
+  "book": "Dairy",
+  "family": "Hen egg and break surfaces",
+  "composition": "Thin fibrous protein lamina",
+  "structure": "Crossing fibres and an irregular roll",
+  "finish": "Loose wrinkles",
+  "process": "milk_net",
+  "placement": "Turned away from the mineral shell at a lifted edge",
+  "uuid": "80da4c92-196e-5ad1-aa0f-066a7e77b49e",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 1.82,
+  "heightCm": 2.58,
+  "depthCm": 0.0419,
+  "cm": [
+   1.82,
+   2.58,
+   0.0419
+  ],
+  "opacity": 1.0,
+  "largeMm": 5.03,
+  "midMm": 0.361,
+  "fineMm": 0.071,
+  "runs": 23,
+  "offset": 0.314,
+  "warpFraction": 0.61,
+  "veinSpan": 0.136,
+  "low": 0.267,
+  "high": 0.633,
+  "ior": 1.439,
+  "settings": {
+   "subsurface": 0.117,
+   "subsurfaceMm": 0.053,
+   "anisotropy": 0.28,
+   "coat": 0.019
+  },
+  "tones": [
+   "a98969",
+   "cdb18f",
+   "e9d5bc",
+   "fbf1d8"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+   "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "cfb54cbeeefcf505be9bf5b19064c3dab296c1a96df7e34928e4e2cb98f6479f",
+  "maya": {
+   "widthCm": 1.82,
+   "heightCm": 2.58,
+   "depthCm": 0.0419,
+   "specularIOR": 1.4390000104904175,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.11699999868869781,
+   "subsurfaceScale": 0.0053,
+   "specularAnisotropy": 0.2800000011920929,
+   "coat": 0.01899999938905239,
+   "surface": "MaterialSkinLoose",
+   "pigment": "MaterialSkinLooseBody.outColor",
+   "parameters": "MaterialSkinLooseRead.output"
+  }
+ },
+ {
+  "name": "Support cord on a cracked egg",
+  "key": "ChalazaCord",
+  "book": "Dairy",
+  "family": "Hen egg and break surfaces",
+  "composition": "Twisted albumen filament bundle",
+  "structure": "Soft curving strands narrowing toward the yolk",
+  "finish": "Wet, unbroken and opalescent",
+  "process": "milk_cord",
+  "placement": "One twisted support on a separate egg assembly",
+  "uuid": "dfa50e1b-c5c4-5f7f-a5f0-c83ea51e9f91",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 0.87,
+  "heightCm": 2.38,
+  "depthCm": 0.0814,
+  "cm": [
+   0.87,
+   2.38,
+   0.0814
+  ],
+  "opacity": 1.0,
+  "largeMm": 7.53,
+  "midMm": 0.46,
+  "fineMm": 0.065,
+  "runs": 8,
+  "offset": -0.162,
+  "warpFraction": 0.492,
+  "veinSpan": 0.18,
+  "low": 0.104,
+  "high": 0.282,
+  "ior": 1.372,
+  "settings": {
+   "subsurface": 0.279,
+   "subsurfaceMm": 0.453,
+   "anisotropy": 0.374,
+   "coat": 0.176
+  },
+  "tones": [
+   "b99659",
+   "dbc288",
+   "e9d99e",
+   "fff5cf"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+   "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "c945a99ca70bed97fde1709ba7d29828e0ffbd63365a4369707256ac604a9868",
+  "maya": {
+   "widthCm": 0.87,
+   "heightCm": 2.38,
+   "depthCm": 0.0814,
+   "specularIOR": 1.371999979019165,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.27900001406669617,
+   "subsurfaceScale": 0.04530000000000001,
+   "specularAnisotropy": 0.37400001287460327,
+   "coat": 0.17599999904632568,
+   "surface": "MaterialChalazaCord",
+   "pigment": "MaterialChalazaCordBody.outColor",
+   "parameters": "MaterialChalazaCordRead.output"
+  }
+ },
+ {
+  "name": "Membrane over intact yolk",
+  "key": "YolkFilm",
+  "book": "Dairy",
+  "family": "Hen egg and break surfaces",
+  "composition": "Thin skin over yellow lipid-rich contents",
+  "structure": "Soft pooling at a low edge",
+  "finish": "Unbroken film",
+  "process": "milk_plane",
+  "placement": "Intact curved outer yolk skin, no independent liquid charge",
+  "uuid": "03c3e07a-e50e-5d4b-a351-3c0cd786d406",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 3.34,
+  "heightCm": 3.25,
+  "depthCm": 0.011700000000000002,
+  "cm": [
+   3.34,
+   3.25,
+   0.011700000000000002
+  ],
+  "opacity": 1.0,
+  "largeMm": 17.8,
+  "midMm": 3.52,
+  "fineMm": 0.183,
+  "runs": 13,
+  "offset": 0.137,
+  "warpFraction": 0.176,
+  "veinSpan": 0.14,
+  "low": 0.076,
+  "high": 0.287,
+  "ior": 1.39,
+  "settings": {
+   "subsurface": 0.417,
+   "subsurfaceMm": 0.864,
+   "anisotropy": 0.071,
+   "coat": 0.132
+  },
+  "tones": [
+   "be6614",
+   "d9890d",
+   "edaa19",
+   "f7cf45"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+   "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "8e5bf5b24cdfadce0a4ac94aeb1e281904c774ca90add7ea087fd191af6e89c8",
+  "maya": {
+   "widthCm": 3.34,
+   "heightCm": 3.25,
+   "depthCm": 0.011700000000000002,
+   "specularIOR": 1.3899999856948853,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.4169999957084656,
+   "subsurfaceScale": 0.0864,
+   "specularAnisotropy": 0.07100000232458115,
+   "coat": 0.13199999928474426,
+   "surface": "MaterialYolkFilm",
+   "pigment": "MaterialYolkFilmBody.outColor",
+   "parameters": "MaterialYolkFilmRead.output"
+  }
+ },
+ {
+  "name": "Firm white, exterior",
+  "key": "SetWhite",
+  "book": "Dairy",
+  "family": "Hen egg and break surfaces",
+  "composition": "Cooked albumen",
+  "structure": "Slightly compressed white surface",
+  "finish": "Moist polished dome",
+  "process": "milk_plane",
+  "placement": "Peeled egg outside under the detached membrane",
+  "uuid": "25370bd1-50c5-5e54-908d-4cf47c3b6a15",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 3.56,
+  "heightCm": 4.65,
+  "depthCm": 0.0293,
+  "cm": [
+   3.56,
+   4.65,
+   0.0293
+  ],
+  "opacity": 1.0,
+  "largeMm": 21.71,
+  "midMm": 1.24,
+  "fineMm": 0.106,
+  "runs": 19,
+  "offset": -0.12,
+  "warpFraction": 0.242,
+  "veinSpan": 0.194,
+  "low": 0.169,
+  "high": 0.421,
+  "ior": 1.385,
+  "settings": {
+   "subsurface": 0.475,
+   "subsurfaceMm": 0.857,
+   "anisotropy": 0.129,
+   "coat": 0.063
+  },
+  "tones": [
+   "b7aba2",
+   "cdc8c4",
+   "e7e4dd",
+   "f4efe5"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+   "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "2a2c9ac4419700a95abdfb32e000b477340877012913912682fe7b2a3df28ea5",
+  "maya": {
+   "widthCm": 3.56,
+   "heightCm": 4.65,
+   "depthCm": 0.0293,
+   "specularIOR": 1.3849999904632568,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.4749999940395355,
+   "subsurfaceScale": 0.0857,
+   "specularAnisotropy": 0.1289999932050705,
+   "coat": 0.06300000101327896,
+   "surface": "MaterialSetWhite",
+   "pigment": "MaterialSetWhiteBody.outColor",
+   "parameters": "MaterialSetWhiteRead.output"
+  }
+ },
+ {
+  "name": "Hard set yolk, exposed interior",
+  "key": "YolkCrumb",
+  "book": "Dairy",
+  "family": "Hen egg and break surfaces",
+  "composition": "Crumbly cooked yolk",
+  "structure": "Granular bright dry centre",
+  "finish": "Powdery broken lamellae",
+  "process": "milk_flake",
+  "placement": "Exposed heart, excluding solid egg white",
+  "uuid": "2897bb10-98b7-5929-b40e-0d7eb5227561",
+  "liquid": false,
+  "domain": "surfaceHeight",
+  "widthCm": 2.81,
+  "heightCm": 2.731,
+  "depthCm": 0.1363,
+  "cm": [
+   2.81,
+   2.731,
+   0.1363
+  ],
+  "opacity": 1.0,
+  "largeMm": 7.61,
+  "midMm": 0.837,
+  "fineMm": 0.264,
+  "runs": 8,
+  "offset": 0.171,
+  "warpFraction": 0.521,
+  "veinSpan": 0.224,
+  "low": 0.437,
+  "high": 0.791,
+  "ior": 1.455,
+  "settings": {
+   "subsurface": 0.151,
+   "subsurfaceMm": 0.342,
+   "anisotropy": 0.102,
+   "coat": 0.012
+  },
+  "tones": [
+   "be6b17",
+   "d79430",
+   "eab746",
+   "f9da8b"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+   "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+   "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html"
+  ],
+  "evidence": "Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.",
+  "units": "Width and height in cm. Positive relief span in cm. Vein, grain and cut scales in mm.",
+  "digest": "ab8322dfe5f50cf28d166281fb00d7e41f2107b0be28a7fa049f52bce98875dd",
+  "maya": {
+   "widthCm": 2.81,
+   "heightCm": 2.731,
+   "depthCm": 0.1363,
+   "specularIOR": 1.4550000429153442,
+   "transmission": 0.0,
+   "transmissionDepth": 0.0,
+   "subsurface": 0.1509999930858612,
+   "subsurfaceScale": 0.0342,
+   "specularAnisotropy": 0.10199999809265137,
+   "coat": 0.012000000104308128,
+   "surface": "MaterialYolkCrumb",
+   "pigment": "MaterialYolkCrumbBody.outColor",
+   "parameters": "MaterialYolkCrumbRead.output"
+  }
+ }
+]

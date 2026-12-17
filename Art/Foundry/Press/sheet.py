@@ -4,6 +4,7 @@ from hashlib import sha256
 import argparse, json, math, os, sys, time, uuid
 from maya import standalone
 from maya import cmds as c
+import index as registry
 
 def identity(x):
     return uuid.UUID(x['uuid'])
@@ -47,8 +48,16 @@ def verify(n,colour,parameters,row,normal):
         return [float(c.getAttr(n+'.plateCm'))]*2+[depth]
     fields=[float(c.getAttr(n+'.'+a))for a in ('widthCm','heightCm')]+[depth]
     if len(row['cm'])!=3 or max(abs(a-b)for a,b in zip(row['cm'],fields))>1.e-4:raise ValueError('dimension mismatch '+n)
-    if row['opacity']<.99999 and source(n+'.opacity').split('.')[0]!=source(reads+'.input1Z').split('.')[0]:
-        raise ValueError('opacity '+n)
+    mode=registry.coverage_mode(row)
+    if mode in ('gradedOpacity','cutout'):
+        addr=source(reads+'.input1Z')
+        layer=addr.split('.')[0]
+        if c.nodeType(layer)!='ramp' or not c.isConnected(layer+'.outColorR',reads+'.input1Z') or not c.isConnected(layer+'.outColor',n+'.opacity'):
+            raise ValueError('opacity '+n)
+        if mode=='cutout':
+            shape=row['maya'].get('shape',n+'CouponShape')
+            if row['maya']['coveragePlug']!=layer+'.outColorR' or c.getAttr(shape+'.aiOpaque'):
+                raise ValueError('Opaque substitution '+n)
     return fields
 def run(opt):
     start=time.monotonic()
@@ -81,6 +90,8 @@ def run(opt):
             plane=row.get('domain','surfaceHeight')
             expected=dict(**summary,scene=scene,key=key,book=src.stem,uuid=str(uid),domain=plane,
                           side=opt.side,registration=row['digest'])
+            if registry.coverage_mode(row)=='cutout':
+                expected.update(coverageMode='cutout',coveragePlug=row['maya']['coveragePlug'])
             dest=folder/(key+'.pnt')
             receipt=dest.with_suffix('.receipt')
             if receipt.exists():

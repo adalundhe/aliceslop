@@ -10,6 +10,8 @@ A greengrocer's cabbage, the dusty bloom on a damson and a glass of porter need 
 | Fruit skin and cut surfaces | `Provisions/Orchard.stock` and `Orchard.ma` | Preserve the distinction between skin and interior. The object supplies the shape and where the cut occurred. |
 | Shell, fracture, lip or seat | `Provisions/Strand.stock` and `Strand.ma` | Centre growth at the hinge, spiral or apex as specified for that part. Keep worn chalk faces, exposed ribs and the sheltered seat separate. |
 | Fish skin, fin or curing surface | `Provisions/Shoal.stock` and `Shoal.ma` | Run V down the body. Keep the mottled and blind faces distinct. Use the exposed pockets only where scales are absent. |
+| Milk products or eggs | `Provisions/Dairy.stock`, `Impressions.json` and `Dairy.ma` | A worked piece and its negative carry the same impression in tool space. Read the cut, fat, membranes and broken shell separately. A mark records one contact. |
+| Rock dove plumage | `Provisions/Pinion.stock`, `Remiges.json` and `Pinion.ma` | Both faces use the quill frame and share their aperture map. A tear shows the material beneath. For the collar use the conditional cortex field and coated fraction on the exposed upper filaments. |
 | Liquid seen through a vessel | `Liquids/Cellar.charge` and `Cellar.ma` | The section stores optical thickness. Its coordinates run from the base up. The vessel, content mass, level and free boundary belong to simulation. |
 | Paper stock, bindery paste and marbling baths | `Liquids/MillVat.charge` and `MillVat.ma` | Orient the tray using the working direction. Keep the fibre suspension, separated surface and incoming tool mark with the bath. |
 | Ceramic slip, print colour and dye work | `Liquids/SlipHouse.charge` and `SlipHouse.ma` | The recipe supplies the channel, carrier components and optical path. The receiving ceramic, paper or cloth has its own surface and identity. |
@@ -47,3 +49,7 @@ cmp Art/Foundry/Air/Suspensions.json Saved/OrraMetal/CheckSuspensions/fine28/Sam
 ```
 
 Treat a plate as issued only after its source and both registrations match. Retain the physical UUID, dimensions and section type during cooking. For a cutout or an open weave, integrate covered area separately from visible colour and relief. A void has no material colour, roughness or surface slope.
+
+## Spatial coatings
+
+Maya reads the occupied area through both the shader opacity and the registration output. A perforated or torn part remains fully opaque on intact material. The amount of area it covers is separate. Retain the measured layer mask during print and texture filtering. For the two neck studies the spectral layer also needs a separate thickness and area signal. The register carries both plugs. Never fill the whole feather with a constant coat or issue a bare two-map bundle as the complete feather. The full head and neck still require placement and native gameplay checks.

@@ -12,6 +12,7 @@ from struct import Struct
 import json
 import math
 import re
+import sys
 import zlib
 
 BOOKS = {
@@ -21,7 +22,7 @@ BOOKS = {
     'Mercery': 'Bindery Haberdashery Market Workshop Tannery',
     'Trades': 'Foundry Glass Painter Compounds Jeweller',
     'Condensates': 'Liquors Accretion Residues',
-    'Provisions': 'Greens Orchard Strand Shoal',
+    'Provisions': 'Greens Orchard Strand Shoal Dairy Pinion',
     'Liquids': 'Cellar MillVat SlipHouse',
 }
 # Explicit standardSurface controls. A missing scalar stays absent.
@@ -75,7 +76,7 @@ def graph(text):
     nodes = {}
     for i, m in enumerate(found):
         stop = found[i+1].start() if i+1 < len(found) else len(text)
-        if m[1] in ('aiStandardSurface', 'bump2d', 'shadingEngine', 'mesh') or m[1] in PIGMENT_OUTPUTS:
+        if m[1] in ('aiStandardSurface', 'bump2d', 'shadingEngine', 'mesh', 'multDL', 'plusMinusAverage') or m[1] in PIGMENT_OUTPUTS:
             require(m[2] not in nodes, 'duplicate ' + m[2])
             nodes[m[2]] = (m[1], text[m.end():stop].split('\nconnectAttr ', 1)[0])
     plugs = {}
@@ -85,7 +86,8 @@ def graph(text):
             plugs[dst] = src
         if dst.endswith(('.ss', '.bv', '.n', '.base_color', '.specular_roughness',
                          '.i1x', '.i1y', '.i1z', '.coat_roughness', '.transmission_color',
-                         '.transmission_scatter', '.v')):
+                         '.transmission_scatter', '.opacity', '.v', '.thin_film_thickness')) or \
+                (dst.endswith(('.i1','.i2')) and dst.split('.')[0].endswith(('TipFacetsBy0','TipFacetsBy1','CortexDepth'))):
             require(dst not in plugs, 'ambiguous ' + dst)
             plugs[dst] = src
     return nodes, plugs
@@ -113,6 +115,77 @@ def scene_names(r):
             m.get('detailPlug', m.get('parameters')))
 
 
+def coverage_mode(row):
+    mode=row.get('coverageMode')
+    trace=row.get('maya',{}).get('coveragePlug')
+    if mode is not None:
+        require(mode=='cutout' and row.get('domain')=='surfaceHeight' and
+                trace and trace.endswith('.outColorR'),'Unregistered silhouette')
+        return mode
+    require(trace is None,'Missing coverage declaration')
+    if row.get('domain')=='opticalThickness':return 'opticalThickness'
+    return 'gradedOpacity' if row.get('opacity',1.)<.99999 else 'opaqueBacked'
+
+def expected_checks(rows):
+    require(rows,'Missing book')
+    base=5 if coverage_mode(rows[0])=='cutout' else 3
+    require(all(coverage_mode(r)==coverage_mode(rows[0]) for r in rows),'Mixed test coverage')
+    return base+sum(1 for r in rows if (r.get('placementRules') or {}).get('film'))
+
+def placed_film(row,node,nodes,plugs,knobs):
+    """Check each interface upstream of the actual shader, including the bare shaft.
+    Keep nanometres conditional on coverage in the print. A scalar IOR belongs
+    to the materials table. The thickness field remains a spatial input.
+    """
+    spec=(row.get('placementRules') or {}).get('film')
+    m=row.get('maya',{})
+    if not spec:
+        require('filmThickness' not in m and 'filmIOR' not in m,'No film record for '+node)
+        return None
+    require(coverage_mode(row)=='cutout' and
+            abs(float(knobs['thinFilmIOR'])-spec['ior'])<1.e-5 and
+            abs(float(knobs['specularIOR'])-spec['underIor'])<1.e-5 and
+            abs(m['filmIOR']-spec['ior'])<1.e-5 and
+            m['filmThickness']==node+'CortexDepth.output','Mismatch in optical boundary '+node)
+    for name in ('CortexDepth','TipFacetsBy1','TipFacetsBy0'):
+        require(nodes[node+name][0]=='multDL','No area product '+node+name)
+    require(nodes[node+'LayerNm'][0]=='plusMinusAverage','Thickness field '+node)
+    for dst,source in film_inputs():
+        require(plugs.get(node+dst)==node+source,'Unbound film '+node+dst)
+    return dict(area=node+'TipFacetsBy1.output',depthNm=node+'LayerNm.output1D',
+                display=m['filmThickness'],specification=spec)
+
+def film_inputs():
+    return (('.thin_film_thickness','CortexDepth.o'),
+            ('CortexDepth.i1','TipFacetsBy1.o'),('CortexDepth.i2','LayerNm.o1'),
+            ('TipFacetsBy1.i1','TipFacetsBy0.o'),('TipFacetsBy1.i2','Cortex.ocr'),
+            ('TipFacetsBy0.i1','Occupied.ocr'),('TipFacetsBy0.i2','OffShaft.o1'))
+
+def check_mask(row,node,mesh,root,nodes,plugs):
+    mode=coverage_mode(row)
+    if mode not in ('gradedOpacity','cutout'):return
+    # The graph reader uses the exact short attribute names serialized by Maya.
+    source=plugs.get(node+'.opacity','')
+    mask=plugs.get(root+'.i1z','')
+    owner=source.removesuffix('.oc')
+    require(owner in nodes and nodes[owner][0]=='ramp' and source==owner+'.oc' and
+            mask==owner+'.ocr','Disconnected coverage '+node)
+    if mode=='cutout':
+        require(row['maya']['coveragePlug']==owner+'.outColorR' and
+                authored(nodes[mesh][1]).get('ai_opaque') is False,
+                'Missing silhouette '+node)
+
+def check_reading(row,reading,n):
+    if coverage_mode(row)!='cutout':return
+    require(type(n) is int and n>0,'Coverage extent')
+    empty=reading.get('bare');full=reading.get('full')
+    a=reading.get('area')
+    require(type(empty) is int and type(full) is int and empty>0 and full>0 and empty+full<=n*n and
+            type(a) in (float,int) and math.isfinite(a) and
+            full*(254/255)/(n*n)<=a<=1-empty*(254/255)/(n*n) and
+            type(reading.get('coverageDigest')) is str and re.fullmatch('[0-9a-f]{64}',reading['coverageDigest']),
+            'Missing mask readback '+row['key'])
+
 def link(r, nodes, plugs):
     n, color, reading = scene_names(r)
     kind, block = nodes[n]
@@ -133,6 +206,7 @@ def link(r, nodes, plugs):
     require(plugs.get(n+'.specular_roughness') == plugs[root+'.i1y'], 'roughness ' + n)
     signal = plugs[root+'.i1x']
     field = r.get('domain', 'surfaceHeight')
+    if 'values' not in r:check_mask(r,n,coupon,root,nodes,plugs)
     if field == 'surfaceHeight':
         bump = plugs[n+'.n'].split('.')[0]
         require(nodes[bump][0] == 'bump2d' and plugs[bump+'.bv'] == signal, 'relief ' + n)
@@ -161,7 +235,13 @@ def link(r, nodes, plugs):
                 require(abs(knobs[k] - r['maya'][k]) < 1e-4, n+' '+k)
             knobs[k] = r['maya'][k]
     require(all(math.isfinite(v) and v>0 for v in size), 'chart ' + n)
-    return dict(material=n, colour=color, detail=reading, cm=size, optics=knobs,
+    optical=placed_film(r,n,nodes,plugs,knobs)
+    terms={}
+    if optical:terms['filmField']=optical
+    if coverage_mode(r)=='cutout':
+        terms['coverageMode']='cutout'
+        terms['coveragePlug']=r['maya']['coveragePlug']
+    return dict(material=n, colour=color, detail=reading, cm=size, optics=knobs,**terms,
                 roughnessLink=plugs[n+'.specular_roughness'], sectionLink=signal, domain=field,
                 coatLink=plugs.get(n+'.coat_roughness'))
 
@@ -199,10 +279,15 @@ def validate_readings(path, rows, receipt, scene):
     spec = spec_from_file_location(parser, path.parent/(parser+'.py'))
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
-    expected = module.book(path.with_suffix('.charge')) if liquid else module.stock(path.with_suffix('.stock'))
+    # Helper modules for named placement rules live next to their own stock data.
+    sys.path.insert(0,str(path.parent.resolve()))
+    try:
+        expected = module.book(path.with_suffix('.charge')) if liquid else module.stock(path.with_suffix('.stock'))
+    finally:
+        sys.path.pop(0)
     require([{k:v for k,v in row.items() if k!='maya'} for row in rows]==expected,
             'Changed material registration '+path.stem)
-    require(receipt['scene']==scene and receipt['book']==path.stem and receipt['negativeChecks']==3 and
+    require(receipt['scene']==scene and receipt['book']==path.stem and receipt['negativeChecks']==expected_checks(rows) and
             receipt['side']>=128 and str(receipt['versions']['maya'])=='2027' and
             len(receipt['outputs'])==len(rows), 'Missing reopen evidence '+path.stem)
     for row, signal in zip(rows,receipt['outputs']):
@@ -210,6 +295,7 @@ def validate_readings(path, rows, receipt, scene):
                 re.fullmatch('[0-9a-f]{64}',signal['digest']), 'Unregistered sample '+row['key'])
         require(row['liquid']==liquid and row['domain']==('opticalThickness' if liquid else 'surfaceHeight'),
                 'Misidentified profile '+row['key'])
+        check_reading(row,signal,receipt['side'])
         limits=signal['quantiles']
         require(len(limits)==5 and all(len(q)==3 and all(math.isfinite(v) for v in q) for q in limits) and
                 all(list(col)==sorted(col) and col[0]<col[-1] for col in zip(*limits)), 'Flat chart '+row['key'])
@@ -265,7 +351,7 @@ def read(root):
                 if room in ('Provisions','Liquids'):
                     card.update({k:row[k] for k in ('sources','family','process','placement',
                                  'evidence','carrierComponentUuids','partNames','phase','hydraulics','calibration',
-                                 'orientation','forbidden','units','transfer') if k in row})
+                                 'orientation','forbidden','units','placementRules','trade','transfer') if k in row})
                 stock.append(card)
             require(not required, 'not assigned '+str(required))
     by_id = unique((row['uuid'],row) for row in stock)

@@ -77,6 +77,18 @@ def run(root,control=None):
             record=by_key[book,row['key']]
             index.require(all(record[k]==v for k,v in view.items()),'Incorrect material view')
             pins=[material+'.base_color',material+'.specular_roughness',probe+'.i1x',probe+'.i1y']
+            if 'filmField' in record:
+                pins.extend(material+input_name for input_name,_ in index.film_inputs())
+                wrong=copy.deepcopy(row)
+                wrong['maya']['filmIOR']+=.11
+                refused+=must_reject(lambda:index.link(wrong,nodes,links))
+            if record.get('coverageMode')=='cutout':
+                pins.extend((material+'.opacity',probe+'.i1z'))
+                for field,wrong in [('coverageDigest',''),('full',0),('bare',0),('area',float('nan'))]:
+                    invalid=copy.deepcopy(seals)
+                    vote=next(s for s in invalid['outputs'] if s['key']==row['key'])
+                    vote[field]=wrong
+                    refused+=must_reject(lambda:index.check_reading(row,vote,seals['side']))
             if row['liquid']:
                 pins.extend([material+'.transmission_color',material+'.transmission_scatter'])
                 bad=dict(record,optics=dict(record['optics'],transmission=0))

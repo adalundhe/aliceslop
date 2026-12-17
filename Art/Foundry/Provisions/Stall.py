@@ -10,28 +10,59 @@ import json, uuid
 here = Path(__file__).resolve().parent
 space = uuid.UUID('4f5baa34-0254-4fe8-ad63-d9b9d0635b0b')
 library = {
-    'clupea':'https://www.fao.org/4/ac482e/ac482e20.pdf#page=1',
-    'attachment':'https://ediss.sub.uni-hamburg.de/bitstream/ediss/3525/1/dissertation.pdf#page=36',
-    'mussel':'https://www.marlin.ac.uk/species/detail/1421',
-    'cockle':'https://www.marlin.ac.uk/species/detail/1384',
-    'whelk':'https://www.marlin.ac.uk/species/detail/1560',
-    'oyster':'https://www.marlin.ac.uk/species/detail/1146',
-    'limpet':'https://www.marlin.ac.uk/species/detail/1371',
-    'periwinkle':'https://www.marlin.ac.uk/species/detail/1328/1000',
-    'herring':'https://www.marlin.ac.uk/species/detail/45',
-    'mackerel':'https://www.marlin.ac.uk/species/detail/44',
-    'plaice':'https://www.marlin.ac.uk/species/detail/2172',
-    'scales':'https://sfi-cybium.fr/sites/default/files/pdfs-cybium/06-Meunier233.pdf#page=3',
-    'catch':'https://www.victorianlondon.org/mayhew/mayhew12.htm',
-    'house': 'https://www.gutenberg.org/cache/epub/10136/pg10136-images.html',
-    'orchard': 'https://academic.oup.com/aobpla/article/doi/10.1093/aobpla/pls048/158986',
-    'currants': 'https://www.rhs.org.uk/fruit/gooseberries/grow-your-own',
-    'costers': 'https://www.victorianlondon.org/publications/mayhew1-3.htm',
-    'fish': 'https://www.victorianlondon.org/publications/mayhew1-2.htm',
-    'greens': 'https://www.victorianlondon.org/publications/mayhew1-8.htm',
-    'plant': 'https://personal.ems.psu.edu/~pwilf/Manual_of_Leaf_Architecture_small.pdf',
-    'blade': 'https://www.anbg.gov.au/cpbr/cd-keys/peakey/key/The%20Pea%20Key/Media/Html/63_leaf_venation.html',
+    "clupea": "https://www.fao.org/4/ac482e/ac482e20.pdf#page=1",
+    "attachment": "https://ediss.sub.uni-hamburg.de/bitstream/ediss/3525/1/dissertation.pdf#page=36",
+    "mussel": "https://www.marlin.ac.uk/species/detail/1421",
+    "cockle": "https://www.marlin.ac.uk/species/detail/1384",
+    "whelk": "https://www.marlin.ac.uk/species/detail/1560",
+    "oyster": "https://www.marlin.ac.uk/species/detail/1146",
+    "limpet": "https://www.marlin.ac.uk/species/detail/1371",
+    "periwinkle": "https://www.marlin.ac.uk/species/detail/1328/1000",
+    "herring": "https://www.marlin.ac.uk/species/detail/45",
+    "mackerel": "https://www.marlin.ac.uk/species/detail/44",
+    "plaice": "https://www.marlin.ac.uk/species/detail/2172",
+    "scales": "https://sfi-cybium.fr/sites/default/files/pdfs-cybium/06-Meunier233.pdf#page=3",
+    "catch": "https://www.victorianlondon.org/mayhew/mayhew12.htm",
+    "house": "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+    "orchard": "https://academic.oup.com/aobpla/article/doi/10.1093/aobpla/pls048/158986",
+    "currants": "https://www.rhs.org.uk/fruit/gooseberries/grow-your-own",
+    "costers": "https://www.victorianlondon.org/publications/mayhew1-3.htm",
+    "fish": "https://www.victorianlondon.org/publications/mayhew1-2.htm",
+    "greens": "https://www.victorianlondon.org/publications/mayhew1-8.htm",
+    "plant": "https://personal.ems.psu.edu/~pwilf/Manual_of_Leaf_Architecture_small.pdf",
+    "blade": "https://www.anbg.gov.au/cpbr/cd-keys/peakey/key/The%20Pea%20Key/Media/Html/63_leaf_venation.html",
+    "egg": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8914949/",
+    "eggparts": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/26416.pdf#page=1",
+    "beeton": "https://www.gutenberg.org/cache/epub/10136/pg10136-images.html",
+    "stamp": "https://museumofthehighlands.org/project/butter-stamp",
+    "hands": "https://foodmuseum.org.uk/ehive/59347/",
+    "scald": "https://assets.publishing.service.gov.uk/media/5fd34e4ee90e076637bb5a3b/pfn-clotted-cream-spec.pdf#page=2",
+    "pan": "https://merl.reading.ac.uk/collections/objects/milk-counter-pan/",
+    "fat": "https://dairyprocessinghandbook.tetrapak.com/chapter/butter",
+    "stilton": "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf#page=4",
+    "wrack": "https://www.marlin.ac.uk/species/detail/1337",
+    "gut": "https://www.marlin.ac.uk/species/detail/1469",
+    "cups": "https://www.bibsbryology.org/wp-content/uploads/2020/12/Lunularia-cruciata.pdf#page=1",
+    "soft": "https://www.bibsbryology.org/learning/species-finder/marchantia-polymorpha/",
+    "crust": "https://britishlichensociety.org.uk/sites/default/files/Protoparmeliopsis%20muralis.pdf#page=1",
+    "algae": "https://www.rhs.org.uk/biodiversity/algae-lichens-liverworts-moss",
+    "leaf": "https://www.bibsbryology.org/wp-content/uploads/2020/12/Tortula-muralis.pdf#page=1",
+    "wall": "https://www.bibsbryology.org/learning/some-common-bryophytes/common-mosses-on-walls/",
+    "screw": "https://www.bibsbryology.org/learning/species-finder/tortula-muralis/",
+    "lichen": "https://britishlichensociety.org.uk/resources/species-accounts/xanthoria-parietina",
+    "stream": "https://www.marlin.ac.uk/habitats/detail/1040/fucus_spiralis_on_sheltered_variable_salinity_upper_eulittoral_rock",
+    "film": "https://historicengland.org.uk/whats-new/research/back-issues/control-of-biological-growth-on-masonry",
+    "dove": "https://animaldiversity.org/accounts/Columba_livia/",
+    "flight": "https://publications.rwth-aachen.de/record/155896/files/1742-9994-4-23.pdf?subformat=pdfa#page=4",
+    "coverts": "https://publications.rwth-aachen.de/record/155896/files/1742-9994-4-23.pdf?subformat=pdfa#page=5",
+    "barbs": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6176616/",
+    "loose": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3899865/",
+    "cortex": "https://plaza.umin.ac.jp/e-jabs/7/7.76.pdf#page=3",
+    "colour": "https://pubmed.ncbi.nlm.nih.gov/17279948/",
+    "gravel": "https://journals.plos.org/plosgenetics/article?id=10.1371%2Fjournal.pgen.1009770",
+    "feral": "https://www.rspb.org.uk/birds-and-wildlife/rock-dove-feral-pigeon"
 }
+
 def digest(r):
     return sha256(json.dumps(r,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
@@ -84,6 +115,18 @@ def stock(file):
                     raise ValueError('Placement count')
                 item['footprints']=seats
             elif footprints:raise ValueError('Unexpected local feature')
+            if method.startswith('milk_'):
+                from Trade import role
+                material=role(item,file.parent)
+                if material:
+                    item.update(trade=material,orientation=material['source']['aim'])
+                item['evidence']='Authored optical study. Separate literature analogues are identified in Impressions.json. No additional liquid inventory or permanent imprint inferred from its appearance.'
+            if method.startswith('vane_'):
+                from VaneProfile import resolve
+                cut=resolve(item, file.parent)
+                item.update(coverageMode='cutout',placementRules=cut,
+                    orientation='In the own-side frame looking down the dorsal face, U crosses the rachis from outer web to inner web. V increases from root to tip on both faces.',
+                    forbidden='Do not mirror the underface in physical space or count two surfaces as two shafts. Do not use an opacity edge for bare support.')
             item['digest']=digest(item)
             bykey[key]=item
         except Exception as e: raise ValueError((str(file),ln,key)) from e

@@ -69,6 +69,12 @@ class Plant(Graph):
         self.u=self.axis('Breadth','u')
         self.v=self.axis('Length','v')
         f=self.r['process']
+        if f.startswith('milk_'):
+            from Dairy import draw
+            return draw(self,f.split('_',1)[-1])
+        if f.startswith('vane_'):
+            from Vane import cut
+            return cut(self)
         fn={'quilt':self.leaf,'down':self.leaf,'spent':self.leaf,'sunken':self.leaf,
             'strings':self.stem,'flute':self.stem,'threads':self.stem,'torn':self.stem}.get(f)
         if f.startswith(('valve_', 'shoal_', 'rack_')):

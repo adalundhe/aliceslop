@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "roles": [
+    {
+      "use": "Working blade",
+      "id": "worker",
+      "members": {
+        "milk_reed": "ribbedFace",
+        "milk_wood": "flatFace",
+        "milk_cast": "uncollapsedPrint"
+      },
+      "aim": "V follows the grain of one reversible tool. A pressed pat receives relief at the contact. The smooth face can erase it.",
+      "parity": "pressed",
+      "pressure": [
+        0.081,
+        0.27,
+        0.081,
+        0.82
+      ],
+      "teeth": [
+        0.024,
+        0.098,
+        0.175,
+        0.248,
+        0.337,
+        0.413,
+        0.496,
+        0.576,
+        0.65,
+        0.722,
+        0.802,
+        0.887,
+        0.963
+      ],
+      "slope": 0.012,
+      "scar": [
+        0.736,
+        0.293,
+        0.118,
+        0.116
+      ],
+      "bladeAxialMm": 96,
+      "edgePitchFraction": 0.0156
+    },
+    {
+      "use": "Carved dairy stamp",
+      "id": "seal",
+      "members": {
+        "milk_die": "carvedFace",
+        "milk_relief": "receivedFace"
+      },
+      "aim": "The design is carved into the tool, proud in the food. U and V are shared contact coordinates after aligning the mating faces.",
+      "parity": "pressed",
+      "centre": [
+        0.47,
+        0.52
+      ],
+      "pressure": [
+        0.125,
+        0.267,
+        0.18,
+        0.821
+      ],
+      "scar": [
+        0.782,
+        0.472,
+        0.15,
+        0.06
+      ],
+      "ring": [
+        0.321,
+        0.357,
+        0.386
+      ],
+      "bough": [
+        0.18,
+        0.23,
+        0.69,
+        0.741,
+        0.0154
+      ],
+      "leaves": [
+        [
+          0.306,
+          0.339,
+          0.198,
+          0.406,
+          0.038
+        ],
+        [
+          0.33,
+          0.367,
+          0.439,
+          0.266,
+          0.045
+        ],
+        [
+          0.396,
+          0.44,
+          0.257,
+          0.531,
+          0.058
+        ],
+        [
+          0.43,
+          0.47,
+          0.571,
+          0.344,
+          0.074
+        ],
+        [
+          0.503,
+          0.543,
+          0.345,
+          0.648,
+          0.059
+        ],
+        [
+          0.564,
+          0.59,
+          0.702,
+          0.479,
+          0.064
+        ],
+        [
+          0.587,
+          0.627,
+          0.484,
+          0.769,
+          0.046
+        ],
+        [
+          0.636,
+          0.676,
+          0.774,
+          0.646,
+          0.045
+        ],
+        [
+          0.66,
+          0.712,
+          0.676,
+          0.826,
+          0.031
+        ]
+      ]
+    },
+    {
+      "use": "Dairy egg",
+      "id": "shell",
+      "members": {
+        "milk_shell": "intact",
+        "milk_rub": "localScuff",
+        "milk_scaling": "shellLoss",
+        "milk_white": "unpigmented"
+      },
+      "aim": "The three brown surfaces describe successive local conditions. Mineral loss and cuticle loss are independent. Pores are a visual aggregate.",
+      "parity": "exterior",
+      "scar": [
+        0.353,
+        0.658,
+        0.219,
+        0.125
+      ],
+      "breach": [
+        0.618,
+        0.451,
+        0.147,
+        0.198
+      ],
+      "layerDepthUm": [
+        70,
+        100,
+        300,
+        5.5,
+        6
+      ],
+      "limits": "Layer order from the inside. Membranes, mammillary, palisade, outer crystals and cuticle. Nominal modern analogue. Do not add this stack to the sub-millimetre surface relief.",
+      "sharedGrain": "sameWornShell"
+    },
+    {
+      "use": "Blue cheese profile",
+      "id": "ray",
+      "members": {
+        "milk_ray": "cutFace"
+      },
+      "aim": "The lower boundary is nearer the centre of the wheel. No gas cavities in this visual procedure.",
+      "parity": "section",
+      "origin": [
+        0.491,
+        -0.019
+      ],
+      "heading": [
+        0.076,
+        0.192,
+        0.389,
+        0.502,
+        0.724,
+        0.817,
+        0.96
+      ],
+      "reach": [
+        0.47,
+        0.913,
+        0.686,
+        0.961,
+        0.869,
+        0.535,
+        0.364
+      ],
+      "spread": [
+        0.019,
+        0.022,
+        0.013,
+        0.025,
+        0.017,
+        0.011,
+        0.026
+      ]
+    },
+    {
+      "use": "Exposed edge of an egg",
+      "id": "wall",
+      "members": {
+        "milk_cleft": "mineralCut"
+      },
+      "aim": "V increases from the inner foundation of the calcified section toward the pigmented outside. Membranes are not extra mineral.",
+      "parity": "section",
+      "layerDepthUm": [
+        100,
+        300,
+        5.5,
+        4.5
+      ]
+    },
+    {
+      "use": "Creamery press",
+      "id": "drain",
+      "members": {
+        "milk_press": "imprint"
+      },
+      "aim": "The cloth has been removed. Lighter pressure towards the upper edge where it was loose during drainage.",
+      "parity": "pressed",
+      "pitch": [
+        1.97,
+        0.843
+      ],
+      "pressure": [
+        0.105,
+        0.025,
+        0.17,
+        0.753
+      ]
+    }
+  ]
+}

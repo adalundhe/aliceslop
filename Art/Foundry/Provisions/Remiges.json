@@ -1,0 +1,1209 @@
+{
+  "schema": 1,
+  "stations": [
+    0,
+    0.025,
+    0.07,
+    0.14,
+    0.24,
+    0.4,
+    0.54,
+    0.6,
+    0.66,
+    0.79,
+    0.9,
+    0.96,
+    0.989,
+    1
+  ],
+  "outlines": {
+    "leading": {
+      "outer": [
+        0,
+        0.06,
+        0.19,
+        0.38,
+        0.64,
+        0.92,
+        1,
+        0.98,
+        0.969,
+        0.87,
+        0.749,
+        0.46,
+        0.17,
+        0
+      ],
+      "inner": [
+        0,
+        0.09,
+        0.36,
+        0.69,
+        0.93,
+        1,
+        0.876,
+        0.657,
+        0.553,
+        0.467,
+        0.358,
+        0.201,
+        0.097,
+        0
+      ]
+    },
+    "second": {
+      "outer": [
+        0,
+        0.17,
+        0.39,
+        0.52,
+        0.76,
+        0.89,
+        0.947,
+        0.986,
+        1,
+        0.97,
+        0.821,
+        0.494,
+        0.195,
+        0
+      ],
+      "inner": [
+        0,
+        0.11,
+        0.44,
+        0.747,
+        0.961,
+        1,
+        0.989,
+        0.91,
+        0.766,
+        0.655,
+        0.497,
+        0.305,
+        0.154,
+        0
+      ]
+    },
+    "trunk": {
+      "outer": [
+        0,
+        0.12,
+        0.3,
+        0.595,
+        0.85,
+        1,
+        0.981,
+        0.963,
+        0.914,
+        0.794,
+        0.596,
+        0.343,
+        0.118,
+        0
+      ],
+      "inner": [
+        0,
+        0.18,
+        0.615,
+        0.868,
+        0.957,
+        1,
+        0.984,
+        0.945,
+        0.891,
+        0.773,
+        0.651,
+        0.394,
+        0.133,
+        0
+      ]
+    },
+    "shoulder": {
+      "outer": [
+        0,
+        0.073,
+        0.29,
+        0.54,
+        0.78,
+        0.915,
+        0.983,
+        1,
+        0.991,
+        0.948,
+        0.767,
+        0.445,
+        0.19,
+        0
+      ],
+      "inner": [
+        0,
+        0.22,
+        0.51,
+        0.745,
+        0.867,
+        0.946,
+        0.995,
+        1,
+        0.987,
+        0.917,
+        0.78,
+        0.517,
+        0.302,
+        0
+      ]
+    },
+    "elbow": {
+      "outer": [
+        0,
+        0.189,
+        0.449,
+        0.744,
+        0.901,
+        0.963,
+        1,
+        0.994,
+        0.98,
+        0.913,
+        0.824,
+        0.629,
+        0.299,
+        0
+      ],
+      "inner": [
+        0,
+        0.128,
+        0.52,
+        0.755,
+        0.89,
+        1,
+        0.979,
+        0.969,
+        0.956,
+        0.909,
+        0.89,
+        0.606,
+        0.355,
+        0
+      ]
+    },
+    "fold": {
+      "outer": [
+        0,
+        0.17,
+        0.32,
+        0.606,
+        0.752,
+        0.839,
+        0.93,
+        0.966,
+        1,
+        0.949,
+        0.867,
+        0.664,
+        0.268,
+        0
+      ],
+      "inner": [
+        0,
+        0.28,
+        0.545,
+        0.731,
+        0.832,
+        0.935,
+        0.985,
+        1,
+        0.994,
+        0.9,
+        0.82,
+        0.58,
+        0.31,
+        0
+      ]
+    },
+    "roof": {
+      "outer": [
+        0,
+        0.293,
+        0.54,
+        0.74,
+        0.812,
+        0.982,
+        0.996,
+        1,
+        0.957,
+        0.88,
+        0.77,
+        0.59,
+        0.317,
+        0
+      ],
+      "inner": [
+        0,
+        0.15,
+        0.41,
+        0.64,
+        0.829,
+        0.964,
+        1,
+        0.991,
+        0.968,
+        0.92,
+        0.823,
+        0.649,
+        0.368,
+        0
+      ]
+    },
+    "tail": {
+      "outer": [
+        0,
+        0.017,
+        0.091,
+        0.35,
+        0.596,
+        0.791,
+        0.869,
+        0.905,
+        0.928,
+        0.98,
+        1,
+        0.89,
+        0.58,
+        0
+      ],
+      "inner": [
+        0,
+        0.085,
+        0.29,
+        0.635,
+        0.816,
+        0.879,
+        0.974,
+        0.99,
+        1,
+        0.992,
+        0.976,
+        0.865,
+        0.491,
+        0
+      ]
+    },
+    "fringe": {
+      "outer": [
+        0,
+        0.027,
+        0.11,
+        0.29,
+        0.385,
+        0.624,
+        0.787,
+        0.831,
+        0.907,
+        0.985,
+        1,
+        0.957,
+        0.66,
+        0
+      ],
+      "inner": [
+        0,
+        0.139,
+        0.363,
+        0.745,
+        0.911,
+        1,
+        0.994,
+        0.989,
+        0.966,
+        0.938,
+        0.845,
+        0.658,
+        0.489,
+        0
+      ]
+    },
+    "pennant": {
+      "outer": [
+        0,
+        0.088,
+        0.187,
+        0.36,
+        0.654,
+        0.825,
+        0.936,
+        0.971,
+        0.991,
+        1,
+        0.866,
+        0.689,
+        0.341,
+        0
+      ],
+      "inner": [
+        0,
+        0.078,
+        0.15,
+        0.271,
+        0.517,
+        0.786,
+        0.919,
+        0.947,
+        0.975,
+        1,
+        0.91,
+        0.692,
+        0.375,
+        0
+      ]
+    },
+    "cot": {
+      "outer": [
+        0,
+        0.017,
+        0.054,
+        0.107,
+        0.289,
+        0.752,
+        0.957,
+        1,
+        0.97,
+        0.828,
+        0.712,
+        0.489,
+        0.226,
+        0
+      ],
+      "inner": [
+        0,
+        0.036,
+        0.14,
+        0.274,
+        0.493,
+        0.779,
+        0.924,
+        0.967,
+        1,
+        0.871,
+        0.665,
+        0.438,
+        0.21,
+        0
+      ]
+    },
+    "tuft": {
+      "outer": [
+        0,
+        0.145,
+        0.397,
+        0.67,
+        0.902,
+        0.95,
+        0.981,
+        0.99,
+        1,
+        0.898,
+        0.688,
+        0.46,
+        0.217,
+        0
+      ],
+      "inner": [
+        0,
+        0.119,
+        0.33,
+        0.646,
+        0.796,
+        0.925,
+        0.974,
+        0.983,
+        1,
+        0.959,
+        0.77,
+        0.468,
+        0.253,
+        0
+      ]
+    }
+  },
+  "members": {
+    "Tenth": {
+      "surfaces": {
+        "EdgeRemex": "upper",
+        "EdgeRemexReverse": "lower"
+      },
+      "tract": "Primary",
+      "model": "leading",
+      "axialCm": 19.31,
+      "widthCm": 2.06,
+      "outerCm2": 4.33,
+      "innerCm2": 17.58,
+      "reference": "Table 1",
+      "mark": null,
+      "bent": 0.018,
+      "fray": 0.16,
+      "shaftMm": 1.75,
+      "anglesDeg": [
+        26,
+        31
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.27,
+          1,
+          0.34,
+          0.007
+        ],
+        [
+          0.724,
+          1,
+          0.21,
+          0.004
+        ],
+        [
+          0.71,
+          1,
+          0.315,
+          0.006
+        ],
+        [
+          0.845,
+          -1,
+          0.38,
+          0.004
+        ]
+      ]
+    },
+    "Ninth": {
+      "surfaces": {
+        "BackingRemex": "upper"
+      },
+      "tract": "Primary",
+      "model": "second",
+      "axialCm": 19.63,
+      "widthCm": 2.39,
+      "outerCm2": 6.87,
+      "innerCm2": 20.25,
+      "reference": "Table 1",
+      "mark": null,
+      "bent": -0.043,
+      "fray": 0.137,
+      "shaftMm": 1.601,
+      "anglesDeg": [
+        28,
+        29
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.19,
+          -1,
+          0.48,
+          0.006
+        ],
+        [
+          0.681,
+          1,
+          0.28,
+          0.014
+        ],
+        [
+          0.847,
+          -1,
+          0.26,
+          0.008
+        ]
+      ]
+    },
+    "Middle": {
+      "surfaces": {
+        "MiddleRemex": "upper"
+      },
+      "tract": "Primary",
+      "model": "trunk",
+      "axialCm": 16.71,
+      "widthCm": 2.71,
+      "outerCm2": 8.39,
+      "innerCm2": 18.565,
+      "reference": "Table 1",
+      "mark": null,
+      "bent": 0.055,
+      "fray": 0.29,
+      "shaftMm": 1.49,
+      "anglesDeg": [
+        31,
+        34
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.25,
+          1,
+          0.34,
+          0.011
+        ],
+        [
+          0.825,
+          1,
+          0.51,
+          0.007
+        ]
+      ]
+    },
+    "First": {
+      "surfaces": {
+        "InboardRemex": "upper"
+      },
+      "tract": "Primary",
+      "model": "shoulder",
+      "axialCm": 11.62,
+      "widthCm": 2.74,
+      "outerCm2": 8,
+      "innerCm2": 11.44,
+      "reference": "Table 1",
+      "mark": null,
+      "bent": -0.033,
+      "fray": 0.13,
+      "shaftMm": 1.073,
+      "anglesDeg": [
+        34,
+        39
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.76,
+          -1,
+          0.16,
+          0.005
+        ]
+      ]
+    },
+    "Cubital": {
+      "surfaces": {
+        "ElbowBar": "upper",
+        "ElbowReverse": "lower"
+      },
+      "tract": "Secondary",
+      "model": "elbow",
+      "axialCm": 11.35,
+      "widthCm": 3.13,
+      "outerCm2": 10.93,
+      "innerCm2": 12.18,
+      "reference": "Table 1",
+      "mark": [
+        0.61,
+        0.116,
+        0.84
+      ],
+      "bent": 0.026,
+      "fray": 0.234,
+      "shaftMm": 1.18,
+      "anglesDeg": [
+        37,
+        38
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.257,
+          -1,
+          0.42,
+          0.008
+        ],
+        [
+          0.819,
+          1,
+          0.44,
+          0.014
+        ],
+        [
+          0.84,
+          1,
+          0.24,
+          0.009
+        ]
+      ]
+    },
+    "Fold": {
+      "surfaces": {
+        "CubitalFold": "upper"
+      },
+      "tract": "Secondary",
+      "model": "fold",
+      "axialCm": 10.33,
+      "widthCm": 2.79,
+      "outerCm2": 9.66,
+      "innerCm2": 10.415,
+      "reference": "Table 1",
+      "mark": [
+        0.56,
+        0.13,
+        0.85
+      ],
+      "bent": -0.012,
+      "fray": 0.16,
+      "shaftMm": 1.23,
+      "anglesDeg": [
+        39,
+        38
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.742,
+          1,
+          0.231,
+          0.008
+        ],
+        [
+          0.913,
+          -1,
+          0.28,
+          0.011
+        ]
+      ]
+    },
+    "Point": {
+      "surfaces": {
+        "FingerCover": "upper"
+      },
+      "tract": "Covert",
+      "model": "leading",
+      "axialCm": 4.455,
+      "widthCm": 0.895,
+      "outerCm2": 0.65,
+      "innerCm2": 1.3,
+      "reference": "Table 2",
+      "mark": null,
+      "bent": 0.05,
+      "fray": 0.246,
+      "shaftMm": 0.536,
+      "anglesDeg": [
+        26,
+        33
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.649,
+          1,
+          0.624,
+          0.012
+        ]
+      ]
+    },
+    "Lesser": {
+      "surfaces": {
+        "GreatPrimaryCover": "upper"
+      },
+      "tract": "Covert",
+      "model": "trunk",
+      "axialCm": 8.36,
+      "widthCm": 1.76,
+      "outerCm2": 3.595,
+      "innerCm2": 5.33,
+      "reference": "Table 2",
+      "mark": null,
+      "bent": -0.055,
+      "fray": 0.197,
+      "shaftMm": 0.88,
+      "anglesDeg": [
+        30,
+        42
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.734,
+          -1,
+          0.34,
+          0.005
+        ]
+      ]
+    },
+    "Hidden": {
+      "surfaces": {
+        "RootCover": "upper"
+      },
+      "tract": "Covert",
+      "model": "fold",
+      "axialCm": 6.91,
+      "widthCm": 1.955,
+      "outerCm2": 4.395,
+      "innerCm2": 5.145,
+      "reference": "Table 2",
+      "mark": null,
+      "bent": -0.015,
+      "fray": 0.25,
+      "shaftMm": 0.51,
+      "anglesDeg": [
+        40,
+        36
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.755,
+          1,
+          0.41,
+          0.011
+        ]
+      ]
+    },
+    "SecondBar": {
+      "surfaces": {
+        "OuterBarCover": "upper"
+      },
+      "tract": "Covert",
+      "model": "roof",
+      "axialCm": 7.465,
+      "widthCm": 2.4,
+      "outerCm2": 6.595,
+      "innerCm2": 6.285,
+      "reference": "Table 2",
+      "mark": [
+        0.81,
+        0.103,
+        0.83
+      ],
+      "bent": 0.017,
+      "fray": 0.29,
+      "shaftMm": 0.82,
+      "anglesDeg": [
+        37,
+        41
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.679,
+          -1,
+          0.21,
+          0.014
+        ],
+        [
+          0.7,
+          -1,
+          0.37,
+          0.008
+        ]
+      ]
+    },
+    "Mantle": {
+      "surfaces": {
+        "ShoulderAsh": "upper"
+      },
+      "tract": "Scapular",
+      "model": "roof",
+      "axialCm": 9.41,
+      "widthCm": 2.11,
+      "outerCm2": 6.23,
+      "innerCm2": 7.03,
+      "reference": "authored",
+      "mark": null,
+      "bent": 0.021,
+      "fray": 0.332,
+      "shaftMm": 0.68,
+      "anglesDeg": [
+        39,
+        42
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.23,
+          -1,
+          0.54,
+          0.009
+        ],
+        [
+          0.87,
+          1,
+          0.176,
+          0.018
+        ]
+      ]
+    },
+    "Fan": {
+      "surfaces": {
+        "TailBand": "upper",
+        "TailBandUnder": "lower"
+      },
+      "tract": "Tail",
+      "model": "tail",
+      "axialCm": 14.79,
+      "widthCm": 1.99,
+      "outerCm2": 7.42,
+      "innerCm2": 9.08,
+      "reference": "authored",
+      "mark": [
+        0.838,
+        0.127,
+        0.91
+      ],
+      "bent": 0.036,
+      "fray": 0.253,
+      "shaftMm": 1.28,
+      "anglesDeg": [
+        28,
+        36
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.868,
+          -1,
+          0.45,
+          0.011
+        ],
+        [
+          0.913,
+          -1,
+          0.53,
+          0.008
+        ],
+        [
+          0.452,
+          1,
+          0.53,
+          0.017
+        ]
+      ]
+    },
+    "OuterFan": {
+      "surfaces": {
+        "TailPennant": "upper"
+      },
+      "tract": "Tail",
+      "model": "fringe",
+      "axialCm": 12.19,
+      "widthCm": 2.03,
+      "outerCm2": 4.24,
+      "innerCm2": 8.36,
+      "reference": "authored",
+      "mark": [
+        0.77,
+        0.18,
+        0.93
+      ],
+      "bent": -0.034,
+      "fray": 0.279,
+      "shaftMm": 0.94,
+      "anglesDeg": [
+        30,
+        34
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.44,
+          -1,
+          0.45,
+          0.009
+        ],
+        [
+          0.54,
+          -1,
+          0.21,
+          0.022
+        ],
+        [
+          0.67,
+          -1,
+          0.38,
+          0.008
+        ],
+        [
+          0.92,
+          1,
+          0.53,
+          0.011
+        ]
+      ]
+    },
+    "Throat": {
+      "surfaces": {
+        "ThroatLift": "upper"
+      },
+      "tract": "Nape",
+      "model": "pennant",
+      "axialCm": 3.645,
+      "widthCm": 0.977,
+      "outerCm2": 0.78,
+      "innerCm2": 0.89,
+      "reference": "authored",
+      "mark": null,
+      "bent": -0.027,
+      "fray": 0.338,
+      "shaftMm": 0.293,
+      "anglesDeg": [
+        42,
+        39
+      ],
+      "film": {
+        "thicknessNm": 480,
+        "ior": 1.6,
+        "underIor": 1.7,
+        "source": "https://plaza.umin.ac.jp/e-jabs/7/7.76.pdf#page=5",
+        "visibleFrom": 0.61
+      },
+      "breaks": [
+        [
+          0.35,
+          1,
+          0.564,
+          0.016
+        ],
+        [
+          0.48,
+          -1,
+          0.58,
+          0.027
+        ],
+        [
+          0.776,
+          -1,
+          0.36,
+          0.013
+        ]
+      ]
+    },
+    "Collar": {
+      "surfaces": {
+        "CollarEdge": "upper"
+      },
+      "tract": "Nape",
+      "model": "cot",
+      "axialCm": 3.19,
+      "widthCm": 1.12,
+      "outerCm2": 0.75,
+      "innerCm2": 0.981,
+      "reference": "authored",
+      "mark": null,
+      "bent": 0.032,
+      "fray": 0.421,
+      "shaftMm": 0.309,
+      "anglesDeg": [
+        45,
+        43
+      ],
+      "film": {
+        "thicknessNm": 480,
+        "ior": 1.6,
+        "underIor": 1.7,
+        "source": "https://plaza.umin.ac.jp/e-jabs/7/7.76.pdf#page=5",
+        "visibleFrom": 0.69
+      },
+      "breaks": [
+        [
+          0.269,
+          -1,
+          0.425,
+          0.02
+        ],
+        [
+          0.47,
+          1,
+          0.623,
+          0.024
+        ],
+        [
+          0.752,
+          1,
+          0.28,
+          0.019
+        ]
+      ]
+    },
+    "Crown": {
+      "surfaces": {
+        "CapDust": "upper"
+      },
+      "tract": "Contour",
+      "model": "cot",
+      "axialCm": 1.26,
+      "widthCm": 0.672,
+      "outerCm2": 0.156,
+      "innerCm2": 0.201,
+      "reference": "authored",
+      "mark": null,
+      "bent": -0.024,
+      "fray": 0.363,
+      "shaftMm": 0.112,
+      "anglesDeg": [
+        48,
+        46
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.446,
+          1,
+          0.63,
+          0.025
+        ],
+        [
+          0.71,
+          -1,
+          0.454,
+          0.023
+        ]
+      ]
+    },
+    "Flank": {
+      "surfaces": {
+        "BodySlate": "upper"
+      },
+      "tract": "Contour",
+      "model": "pennant",
+      "axialCm": 5.51,
+      "widthCm": 2.03,
+      "outerCm2": 3.02,
+      "innerCm2": 2.84,
+      "reference": "authored",
+      "mark": null,
+      "bent": 0.017,
+      "fray": 0.425,
+      "shaftMm": 0.442,
+      "anglesDeg": [
+        41,
+        38
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.24,
+          -1,
+          0.67,
+          0.027
+        ],
+        [
+          0.35,
+          -1,
+          0.69,
+          0.019
+        ],
+        [
+          0.41,
+          1,
+          0.56,
+          0.023
+        ],
+        [
+          0.78,
+          1,
+          0.19,
+          0.012
+        ]
+      ]
+    },
+    "Rump": {
+      "surfaces": {
+        "RumpWhite": "upper"
+      },
+      "tract": "Contour",
+      "model": "roof",
+      "axialCm": 5.72,
+      "widthCm": 1.94,
+      "outerCm2": 3.385,
+      "innerCm2": 3.94,
+      "reference": "authored",
+      "mark": null,
+      "bent": -0.012,
+      "fray": 0.427,
+      "shaftMm": 0.398,
+      "anglesDeg": [
+        41,
+        46
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.235,
+          -1,
+          0.55,
+          0.026
+        ],
+        [
+          0.713,
+          -1,
+          0.35,
+          0.017
+        ],
+        [
+          0.66,
+          1,
+          0.25,
+          0.015
+        ]
+      ]
+    },
+    "After": {
+      "surfaces": {
+        "WaistDown": "upper"
+      },
+      "tract": "Down",
+      "model": "tuft",
+      "axialCm": 3.79,
+      "widthCm": 2.61,
+      "outerCm2": 2.942,
+      "innerCm2": 3.674,
+      "reference": "authored",
+      "mark": null,
+      "bent": -0.039,
+      "fray": 0.823,
+      "shaftMm": 0.19,
+      "anglesDeg": [
+        52,
+        56
+      ],
+      "film": null,
+      "breaks": [
+        [
+          0.25,
+          -1,
+          0.855,
+          0.026
+        ],
+        [
+          0.28,
+          1,
+          0.84,
+          0.034
+        ],
+        [
+          0.42,
+          -1,
+          0.76,
+          0.032
+        ],
+        [
+          0.56,
+          1,
+          0.711,
+          0.033
+        ],
+        [
+          0.641,
+          -1,
+          0.72,
+          0.034
+        ],
+        [
+          0.73,
+          1,
+          0.84,
+          0.03
+        ],
+        [
+          0.816,
+          -1,
+          0.69,
+          0.032
+        ]
+      ]
+    }
+  }
+}
