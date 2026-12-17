@@ -4,6 +4,8 @@
 
 ## Research index
 
+[From impact to a supported rise](Research/Upper.md#from-impact-to-a-supported-rise) follows a protected launch, recontact during the overhead strike, the rolling knee and foot transfer, with a [dressed control](../../Previews/Reviews/Combat/Nell-Fall-03/Shield344.mp4) and [paired histories](../../Previews/Reviews/Combat/Nell-Fall-03/Weight-Wire.html).
+
 [What supports the hand after a guard breaks](Research/Upper.md#what-supports-the-hand-after-a-guard-breaks) compares [the full launch](../../Previews/Reviews/Combat/Nell-Fall-02/Weight-Wire.html) with [an isolated downward hit](../../Previews/Reviews/Combat/Nell-Fall-02/Press/Weight-Wire.html). It traces the fitted Metal contacts, separation, joint impulses and a rejected recording.
 
 [How Nell loses support](Research/Upper.md#when-the-palm-takes-the-support-away) covers the measured exterior, rotary inertia, unexpected falls, support and the first full-body response. The [two movement histories](../../Previews/Reviews/Combat/Nell-Fall-01/Weight-Wire.html) expose a missing contact surface and a floor correction feeding false velocity.
