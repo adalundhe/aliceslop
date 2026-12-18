@@ -150,6 +150,14 @@ $(OUT)/StreamingEngineTest: $(OUT)/tests-StreamingEngineTest.o
 	$(CXX) $^ -o $@ -framework Foundation -framework Metal -lcompression
 -include $(OUT)/tests-MaterialsFluidGasTest.d $(OUT)/tests-GpuVisibilityPlacementTest.d $(OUT)/tests-NubisTerrainGiTest.d $(OUT)/tests-CheckerboardAndRenderTest.d $(OUT)/tests-RenderTier2Test.d $(OUT)/tests-StreamingEngineTest.d
 
+# Exercise the installed Studio worker, including the hydraulic clock and actual Metal output.
+# This needs a cooked worker, which the standalone engine test build does not install.
+.PHONY: check-studio-water
+check-studio-water: $(OUT)/FluidBindingTest
+	Tools/orra test bind
+	Tools/orra test run --binary $(OUT)/FluidBindingTest
+-include $(OUT)/tests-FluidBindingTest.d
+
 # Engine, Frontier, Audit, Streaming, Preset, and Studio API regression suites.
 ENGINE_CPP_TEST_NAMES := AiRuntimeTest CameraTracksAndFollowTest CharacterBeliefsNemesisPresenceTest CharacterPsychologyAndDrivesTest CinemaLabAndControllerTest CinematicsPartitionTest CombatMechanicsToolingTest ComposableSensesTest ConcurrencyLocklessAuditTest DecimaAudioUpgradeTest FrontierAiCoreTest FrontierAnimationTest FrontierNavigationTest FrontierPersistenceTest FrontierRagdollTest FrontierRigidPhysicsTest LivingWorldAiTest NpcChoreographyAndTriggersTest OrraMcpServerTest PhysicsConcurrencyDeadlockAuditTest PresetCatalogScaleTest RiggingGeometryPipelineTest SubsystemPresetsValidationTest SubsystemsConcurrencyAuditTest
 ENGINE_MM_TEST_NAMES := AccessibilityHapticsAndDiegeticUiTest BallisticsAndExplosionsTest BroadGameplaySystemsTest CameraTrackAutomationTest CameraJitterEliminationTest TemporalGridTest DepthContactTest FrontierFootprintTest CinemaCameraFrontierTest CinemaCameraOpticsTest CinemaLightingFrontierTest ClusterLodDagTest CosseratAndElectromagnetismTest CrossPlatformI18nReflectionScriptingTest CrowdsSwarmsAndMultiModalNavTest DecayAndAgingDeformationTest DefaultVisualsReflectionsTest EngineApiErgonomicsTest EngineFrameRendererTest EngineMemoryAuditTest ExoticMaterialsAndSpecialtyColorTest FrameSyncAndPacerTest FrontierAiNextGenTest FrontierAnimationModelingTest FrontierAudioNextGenTest FrontierBiomechanicsTest FrontierCollisionTest FrontierFluidsTest FrontierGpuVfxTest FrontierLightingTest FrontierMaterials2030Test FrontierNetGraphTest FrontierParticlesPhysicsTest FrontierPhysicsTest FrontierRiggingTest FrontierUiInputTest FrontierVisuals2030Test FullEngineStudioApiTest GenerativeAudioAndLipSyncTest GenreCamerasAndCinematicsTest LightStudioTest LightingTrackAndAutomationTest LiquidSpeciesAndOpticsTest LoadBearingArchitectureTest MaterialsSeepageAndDecayTest MultiDomainGraphsAndTelemetryTest NonHumanoidRiggingAndAnimTest OrraDagPipelineBenchTest PhysicalFieldBusTest PlanetaryAndEcologyTest PressureAndBlastPhysicsTest RollbackNetcodeAndStreamingTest RuntimeProceduralGeometryTest SpectralColorMasteringTest Stylized2DPortalXrSensorTest SubstrateMaterialsTest SurfaceLiquidFieldTest UniversalAutomationDirectorTest VehicleAndMachineryTest ViewDependentStreamingTest VisualsLiquidOpticsLightingTest VolumetricBeamsAndFluidDecalsTest VolumetricTerrainDeformationTest
@@ -171,7 +179,7 @@ $(addprefix $(OUT)/tests-,$(addsuffix .o,$(ENGINE_MM_TEST_NAMES) StreamingGpuDir
 $(OUT)/tests-OrraMcpServerTest.o: CXXFLAGS += -IOrraMetal/Studio/MCP
 ENGINE_CPP_EXTRA_FRAMEWORKS :=
 $(OUT)/OrraMcpServerTest: ENGINE_CPP_EXTRA_FRAMEWORKS := -framework JavaScriptCore -framework ImageIO -framework CoreGraphics -framework CoreFoundation
-$(ENGINE_CPP_TEST_BINS): $(OUT)/%: $(OUT)/tests-%.o
+$(ENGINE_CPP_TEST_BINS) $(OUT)/FluidBindingTest: $(OUT)/%: $(OUT)/tests-%.o
 	$(CXX) $^ -o $@ -lz -lcompression -framework Accelerate $(ENGINE_CPP_EXTRA_FRAMEWORKS)
 ENGINE_MM_EXTRA_FRAMEWORKS :=
 $(OUT)/TemporalGridTest $(OUT)/DepthContactTest: | $(OUT)/Glass.metallib

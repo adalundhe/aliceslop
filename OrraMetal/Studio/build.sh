@@ -46,14 +46,15 @@ install_product() {
 }
 
 # The bindings run one subsystem of the engine at a time, for the page it has in Studio. Each file of them is
-# compiled by itself and only when something it includes has changed. One that does not compile is left out, and
-# the program says so; when none can be built the program installed before stays.
+# compiled independently. Only install a complete product. On failure retain the last signed
+# worker and report the failure to callers of both the full build and --bindings.
 build_bindings() {
 	echo "[studio] bindings start $(date +%T)"
-	if nice -n 10 Tools/orra bind --source-dir "$OUT/source/Bench" --out-dir "$OUT/build" --jobs 2; then
+	if nice -n 10 Tools/orra bind --source-dir "$OUT/source/Bench" --out-dir "$OUT/build"; then
 		[[ ! "$OUT/build/orra-bind" -nt "$OUT/orra-bind" ]] || install_product "$OUT/build/orra-bind" "$OUT/orra-bind"
 	else
-		echo "[studio] the bindings were not built; the program installed before stays"
+		echo "[studio] could not build all bindings. The installed worker is unchanged." >&2
+		return 1
 	fi
 	echo "[studio] bindings done $(date +%T)"
 }
