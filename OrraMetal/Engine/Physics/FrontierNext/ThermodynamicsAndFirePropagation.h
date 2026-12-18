@@ -262,7 +262,8 @@ ORRA_TFP_NODISCARD ORRA_TFP_INLINE uint32_t thermoCellIndex( uint32_t x, uint32_
 	return ( z * dimY + y ) * dimX + x;
 }
 
-// Material thermal diffusivity alpha [m^2/s] (effective solid/turbulent gas diffusivity).
+// Material thermal diffusivity alpha [m^2/s] for fluid/gas cells, paired with
+// physical SI solid thermal conductivity k [W/(m*K)] for solid walls/structural members.
 ORRA_TFP_NODISCARD ORRA_TFP_INLINE float thermoMaterialDiffusivity( uint32_t materialKind,
 																	float scale ) ORRA_TFP_NOEXCEPT {
 	ORRA_TFP_NO_FP_CONTRACT
@@ -281,6 +282,36 @@ ORRA_TFP_NODISCARD ORRA_TFP_INLINE float thermoMaterialDiffusivity( uint32_t mat
 		base = 0.006f;
 	}
 	return base * tMax( 0.0f, scale );
+}
+
+// Physical SI solid thermal conductivity k [W/(m*K)] (NIST / EN 1993-1-2).
+ORRA_TFP_NODISCARD ORRA_TFP_INLINE float thermoSolidThermalConductivityWmK( uint32_t materialKind,
+																			float scale ) ORRA_TFP_NOEXCEPT {
+	ORRA_TFP_NO_FP_CONTRACT
+	float k = 1.4f; // Concrete default [W/(m*K)]
+	if ( materialKind == kThermoMatSteel ) {
+		k = 45.0f;
+	} else if ( materialKind == kThermoMatAluminum ) {
+		k = 205.0f;
+	} else if ( materialKind == kThermoMatWood ) {
+		k = 0.15f;
+	} else if ( materialKind == kThermoMatIceWater ) {
+		k = 2.2f;
+	}
+	return k * tMax( 0.0f, scale );
+}
+
+// Cell thermal conductance factor k_cell [W*m^2/K] = k_eff * cellVolM3:
+// - Gas/fluid cells: k_eff = alpha_turb * (C_cell / V) => k_cell = alpha_turb * C_cell
+// - Solid wall/structural cells: physical Fourier k_solid * V (prevents bogus 1000x conductivity).
+ORRA_TFP_NODISCARD ORRA_TFP_INLINE float thermoCellConductanceFactor( ThermoVoxelCell c, float cellCap,
+																	  float cellVolM3,
+																	  float diffScale ) ORRA_TFP_NOEXCEPT {
+	ORRA_TFP_NO_FP_CONTRACT
+	if ( ( c.flags & kThermoFlagSolidWall ) != 0u || ( c.flags & kThermoFlagStructuralSteel ) != 0u ) {
+		return thermoSolidThermalConductivityWmK( c.materialKind, diffScale ) * cellVolM3;
+	}
+	return thermoMaterialDiffusivity( c.materialKind, diffScale ) * cellCap;
 }
 
 // Effective surface/gas emissivity [0..1] for Stefan-Boltzmann radiative transfer.
@@ -428,8 +459,9 @@ thermoStepVoxel( ORRA_TFP_CONST_DEVICE ThermoVoxelCell* srcGrid, uint32_t x, uin
 	const bool isVent = ( cur.flags & kThermoFlagVentOpen ) != 0u;
 	const bool domainSealed = ( p.sealedDomainMask != 0u ) || ( ( cur.flags & kThermoFlagSealedBoundary ) != 0u );
 
-	const float alphaC = thermoMaterialDiffusivity( cur.materialKind, p.thermalDiffusivityScale );
-	float cellCap = thermoCellHeatCapacityJPerK( cur, cellVolM3 );
+	const float cellCap = thermoCellHeatCapacityJPerK( cur, cellVolM3 );
+	const float kC = thermoCellConductanceFactor( cur, cellCap, cellVolM3, p.thermalDiffusivityScale );
+	const float alphaC = tDiv( kC, cellCap );
 
 	// ------------------------------------------------------------------------
 	// 1. 3D Fourier Conduction + Fickian Species Diffusion + Pressure Exchange
@@ -486,10 +518,8 @@ thermoStepVoxel( ORRA_TFP_CONST_DEVICE ThermoVoxelCell* srcGrid, uint32_t x, uin
 		const ThermoVoxelCell nb = srcGrid[thermoCellIndex( uint32_t( nx ), uint32_t( ny ), uint32_t( nz ),
 															p.dimX, p.dimY )];
 		const bool nbSolid = ( nb.flags & kThermoFlagSolidWall ) != 0u;
-		const float alphaN = thermoMaterialDiffusivity( nb.materialKind, p.thermalDiffusivityScale );
 		const float capN = thermoCellHeatCapacityJPerK( nb, cellVolM3 );
-		const float kC = alphaC * cellCap;
-		const float kN = alphaN * capN;
+		const float kN = thermoCellConductanceFactor( nb, capN, cellVolM3, p.thermalDiffusivityScale );
 		const float kSum = kC + kN;
 		const float kFace = ( kSum > 1.0e-8f ) ? tDiv( 2.0f * kC * kN, kSum ) : 0.0f;
 		// Skew-symmetric face thermal conductance conserves sum_i C_i * T_i across heterogeneous interfaces.

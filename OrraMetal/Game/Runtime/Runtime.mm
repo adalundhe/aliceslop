@@ -1,5 +1,6 @@
 #import <AppKit/AppKit.h>
 #import <GameController/GameController.h>
+#import <CoreHaptics/CoreHaptics.h>
 #import <MetalKit/MetalKit.h>
 #import <ImageIO/ImageIO.h>
 #import <QuartzCore/QuartzCore.h>

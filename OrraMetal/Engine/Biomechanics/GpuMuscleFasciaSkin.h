@@ -135,19 +135,22 @@ ORRA_BIO_CONST float kBioShaderPi = 3.14159265358979323846f;
 
 #ifdef __METAL_VERSION__
 inline float bSqrt( float x ) {
-	return metal::sqrt( metal::max( 0.f, x ) );
+	return metal::precise::sqrt( metal::max( 0.f, x ) );
 }
 inline float bRsqrt( float x ) {
-	return metal::rsqrt( metal::max( 1e-20f, x ) );
+	return metal::precise::divide( 1.f, metal::precise::sqrt( metal::max( 1e-20f, x ) ) );
+}
+inline float bDiv( float a, float b ) {
+	return metal::precise::divide( a, b );
 }
 inline float bExp( float x ) {
-	return metal::exp( x );
+	return metal::precise::exp( x );
 }
 inline float bSin( float x ) {
-	return metal::sin( x );
+	return metal::precise::sin( x );
 }
 inline float bCos( float x ) {
-	return metal::cos( x );
+	return metal::precise::cos( x );
 }
 inline float bClamp( float x, float lo, float hi ) {
 	return metal::clamp( x, lo, hi );
@@ -168,7 +171,7 @@ inline BioVec3 bCross( BioVec3 a, BioVec3 b ) {
 	return metal::cross( a, b );
 }
 inline float bLen3( BioVec3 v ) {
-	return metal::length( v );
+	return metal::precise::sqrt( metal::dot( v, v ) );
 }
 #else
 inline float bSqrt( float x ) noexcept {
@@ -176,6 +179,9 @@ inline float bSqrt( float x ) noexcept {
 }
 inline float bRsqrt( float x ) noexcept {
 	return 1.f / std::sqrt( std::max( 1e-20f, x ) );
+}
+inline float bDiv( float a, float b ) noexcept {
+	return a / b;
 }
 inline float bExp( float x ) noexcept {
 	return std::exp( x );
@@ -308,9 +314,9 @@ inline float evalOvalizedCrossSectionRadius( float rLive, BioVec3 radialDir, Bio
 	const float c = bClamp( bAbs( bDot3( radialDir, cNorm ) ), 0.f, 1.f );
 	const float s2 = bMax( 0.f, 1.f - c * c );
 	const float oneMinusD = 1.f - delta;
-	const float invOneMinusD = 1.f / oneMinusD;
+	const float invOneMinusD = bDiv( 1.f, oneMinusD );
 	const float denom = bSqrt( ( c * invOneMinusD ) * ( c * invOneMinusD ) + s2 * ( oneMinusD * oneMinusD ) );
-	return rLive / bMax( 1e-4f, denom );
+	return bDiv( rLive, bMax( 1e-4f, denom ) );
 }
 
 // Pass 1 shared logic: one Jacobi iteration of inter-compartment capsule contact resolution
@@ -509,7 +515,7 @@ inline void deformBioSkinVertexCore( GpuBioSkinVertexInput v, GpuBioSkinTopology
 		const BioVec3 axisPt = closestPointOnSegment( basePos, p0, p1, t );
 		const BioVec3 radVec = basePos - axisPt;
 		const float rho = bLen3( radVec );
-		const BioVec3 radDir = ( rho > 1e-5f ) ? ( radVec * ( 1.f / rho ) ) : baseNorm;
+		const BioVec3 radDir = ( rho > 1e-5f ) ? ( radVec * bDiv( 1.f, rho ) ) : baseNorm;
 
 		const float tendonStartT = bClamp( cap.physState.w, 0.15f, 0.92f );
 		weightSum += w;

@@ -238,13 +238,13 @@ private:
 			View* strong = weak;
 			if ( !strong )
 				return;
-			strong->currentStick.valueChangedHandler = nil;
-			strong->currentStick = nil;
+			if ( strong->inputHost )
+				strong->inputHost->detach();
 		};
 		attachStick_ = [weak] {
 			View* strong = weak;
-			if ( strong )
-				[strong bindController:nil];
+			if ( strong && strong->inputHost && strong->inputHub && !strong->inputHost->isAttached() )
+				strong->inputHost->attach( *strong->inputHub );
 		};
 
 		Remote* owner = this;

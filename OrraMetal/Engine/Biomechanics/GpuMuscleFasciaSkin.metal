@@ -110,9 +110,9 @@ kernel void gpuResolveMuscleContactsSimdKernel( const device GpuMuscleCapsuleSta
 		float3 cB = float3( 0.f );
 		closestPointsSegmentSegment( a0, a1, b0, b1, cA, cB );
 		const float3 diff = cA - cB;
-		const float dist = length( diff );
+		const float dist = bLen3( diff );
 		const float3 fallbackDir = ( cid < j ) ? float3( 1.f, 0.f, 0.f ) : float3( -1.f, 0.f, 0.f );
-		const float3 nDir = ( dist > 1e-3f ) ? ( diff * ( 1.f / dist ) ) : fallbackDir;
+		const float3 nDir = ( dist > 1e-3f ) ? ( diff * bDiv( 1.f, dist ) ) : fallbackDir;
 		const float rAEff = evalOvalizedCrossSectionRadius( rA, nDir, self.contactNormalAndOval );
 		const float rBEff = evalOvalizedCrossSectionRadius( rB, nDir, bNormOval );
 		const float targetDist = rAEff + rBEff + margin;
@@ -253,9 +253,9 @@ kernel void gpuResolveMuscleContactsFusedKernel( const device GpuMuscleCapsuleSt
 				float3 cB = float3( 0.f );
 				closestPointsSegmentSegment( a0, a1, bp0.xyz, bp1.xyz, cA, cB );
 				const float3 diff = cA - cB;
-				const float dist = length( diff );
+				const float dist = bLen3( diff );
 				const float3 fallbackDir = ( i < j ) ? float3( 1.f, 0.f, 0.f ) : float3( -1.f, 0.f, 0.f );
-				const float3 nDir = ( dist > 1e-3f ) ? ( diff * ( 1.f / dist ) ) : fallbackDir;
+				const float3 nDir = ( dist > 1e-3f ) ? ( diff * bDiv( 1.f, dist ) ) : fallbackDir;
 				const float rAEff = evalOvalizedCrossSectionRadius( rA, nDir, curNormOval );
 				const float rBEff = evalOvalizedCrossSectionRadius( rB, nDir, bNormOval );
 				const float targetDist = rAEff + rBEff + margin;
@@ -383,12 +383,12 @@ kernel void gpuComputeBioStrainNormalsKernel( const device GpuBioSkinTopology* i
 	float strainCnt = 0.f;
 	if ( hasA ) {
 		posA = ioVerts[nA].posAndMicroStrain.xyz;
-		strainSum += length( posA - defPos ) / restA;
+		strainSum += bDiv( bLen3( posA - defPos ), restA );
 		strainCnt += 1.f;
 	}
 	if ( hasB ) {
 		posB = ioVerts[nB].posAndMicroStrain.xyz;
-		strainSum += length( posB - defPos ) / restB;
+		strainSum += bDiv( bLen3( posB - defPos ), restB );
 		strainCnt += 1.f;
 	}
 

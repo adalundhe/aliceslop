@@ -261,17 +261,17 @@ void runSuite1ValidationAndSecurity() {
 	// Host-code injection rejections across every attack surface
 	const std::vector<std::string> injectionCases = {
 		// Injection in graph name
-		R"({"version":1,"name":"Evil;system(0)","domain":"gameplay","inputs":{"x":"float"},"nodes":[],"outputs":{"y":"x"}})",
+		R"JSON({"version":1,"name":"Evil;system(0)","domain":"gameplay","inputs":{"x":"float"},"nodes":[],"outputs":{"y":"x"}})JSON",
 		// Injection in input name
-		R"({"version":1,"name":"InjectInput","domain":"gameplay","inputs":{"x; evil()":"float"},"nodes":[],"outputs":{"y":"x"}})",
+		R"JSON({"version":1,"name":"InjectInput","domain":"gameplay","inputs":{"x; evil()":"float"},"nodes":[],"outputs":{"y":"x"}})JSON",
 		// Injection in node id
-		R"({"version":1,"name":"InjectNode","domain":"gameplay","inputs":{"x":"float"},"nodes":[{"id":"n = 0; #include <cstdio>//","op":"neg","args":["x"]}],"outputs":{"y":"x"}})",
+		R"JSON({"version":1,"name":"InjectNode","domain":"gameplay","inputs":{"x":"float"},"nodes":[{"id":"n = 0; #include <cstdio>//","op":"neg","args":["x"]}],"outputs":{"y":"x"}})JSON",
 		// Injection in operator
-		R"({"version":1,"name":"InjectOp","domain":"gameplay","inputs":{"x":"float"},"nodes":[{"id":"n","op":"std::system(\"ls\")","args":["x"]}],"outputs":{"y":"n"}})",
+		R"JSON({"version":1,"name":"InjectOp","domain":"gameplay","inputs":{"x":"float"},"nodes":[{"id":"n","op":"std::system(\"ls\")","args":["x"]}],"outputs":{"y":"n"}})JSON",
 		// Injection in domain
-		R"({"version":1,"name":"InjectDom","domain":"shader\"; evil();//","inputs":{"x":"float"},"nodes":[],"outputs":{"y":"x"}})",
+		R"JSON({"version":1,"name":"InjectDom","domain":"shader\"; evil();//","inputs":{"x":"float"},"nodes":[],"outputs":{"y":"x"}})JSON",
 		// Injection in event type
-		R"({"version":1,"name":"InjectEv","domain":"gameplay","inputs":{"flag":"bool"},"nodes":[],"outputs":{"y":"flag"},"events":[{"id":"e","type":"HtnAlertEvent{}; evil();//","when":"flag","fields":{}}]})",
+		R"JSON({"version":1,"name":"InjectEv","domain":"gameplay","inputs":{"flag":"bool"},"nodes":[],"outputs":{"y":"flag"},"events":[{"id":"e","type":"HtnAlertEvent{}; evil();//","when":"flag","fields":{}}]})JSON",
 	};
 	for ( size_t i = 0u; i < injectionCases.size(); ++i ) {
 		auto r = compiler.compileFromJson( injectionCases[i] );
