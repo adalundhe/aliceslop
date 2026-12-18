@@ -1,6 +1,8 @@
 // Physics: water on a street and in a tank, the sea, and burning gas, each by the engine's own kernels.
 
 #include "Studio/Bench/Gpu.hpp"
+#include "Engine/Core/SystemScheduler.hpp"
+#include "Engine/Core/Units.hpp"
 #include "Engine/Physics/Fluids/FluidGasCompute.hpp"
 #include "Engine/Physics/Fluids/Frontier/ApicFlipLiquid.hpp"
 #include "Engine/Physics/Fluids/Frontier/OceanSpectrumCoupler.hpp"
@@ -65,10 +67,52 @@ constexpr uint32_t streetCells = 64;
 struct Street {
 	float columnDepthM = .3f, columnRadiusM = 1.8f, filmDepthM = .01f;
 	float fallM = .25f, manningN = .015f;
-	float rainRateMps = 0.f;
+	float rainRateMps = 0.f, gravityMps2 = float( engine::units::kStandardGravityMps2 );
+};
+
+// A bench frame may contain several solver steps, or only part of one.
+// Use the engine's rational clock. Carry forcing across the unsolved tail
+// so a short pulse between two solver boundaries is charged exactly once.
+struct FluidClock {
+	using Ns = engine::tick::SimTimeNs;
+	engine::tick::TickRate cadence{};
+	Ns observed = 0, solved = 0;
+	uint64_t ticks = 0;
+
+	void begin( float dt ) {
+		using namespace engine::tick;
+		const auto hz = uint32_t( std::round( 1. / double( dt ) ) );
+		cadence = hz && float( 1. / hz ) == dt
+					  ? TickRate::hz( hz )
+					  : TickRate::rational( uint32_t( kSecondNs ), uint32_t( std::round( double( dt ) * kSecondNs ) ) );
+	}
+	Ns until( orra::bench::Moment frame ) const {
+		const double end = ( frame.seconds + frame.dt ) * engine::tick::kSecondNs;
+		if ( !( end >= double( observed ) - 1. && end < double( engine::tick::kNeverNs ) ) )
+			throw std::runtime_error( "Fluid sample is outside the engine clock" );
+		return std::max( observed, Ns( end + .5 ) );
+	}
+	double seconds() const { return double( solved ) / engine::tick::kSecondNs; }
+	bool due( Ns end ) const { return cadence.timeForTick( ticks + 1 ) <= end; }
+	void advance( Ns end, auto solve ) {
+		while ( due( end ) ) {
+			const Ns next = cadence.timeForTick( ticks + 1 );
+			solve( next - observed, next - solved );
+			observed = solved = next;
+			++ticks;
+		}
+	}
 };
 
 struct Flood {
+	FluidClock clock;
+	double pendingRainM = 0., gravityImpulse = 0.;
+
+	void receive( const Street& in, FluidClock::Ns duration ) {
+		const double seconds = double( duration ) / engine::tick::kSecondNs;
+		pendingRainM += in.rainRateMps * seconds;
+		gravityImpulse += in.gravityMps2 * seconds;
+	}
 	Kernel step = nil;
 	// What the next step reads and what it writes, turned about after each.
 	std::array<Buffer, 2> depth{}, flowX{}, flowY{};
@@ -77,6 +121,8 @@ struct Flood {
 };
 
 struct Sheet {
+	double integratedSeconds = 0., pendingRainM = 0., waterVolumeM3 = 0.;
+	float cellPitchM = 0.f, streetLengthM = 0.f;
 	float centreDepthM = 0.f, lowSideDepthM = 0.f;
 	uint32_t splashEvents = 0;
 	std::vector<float> depthM;
@@ -85,6 +131,7 @@ struct Sheet {
 
 struct Film {
 	float depthM = .002f, dischargeM2S = .01f, manningN = .015f, viscosityM2S = 1.e-6f, dtS = 1.f / 60.f;
+	float gravityMps2 = float( engine::units::kStandardGravityMps2 );
 };
 
 // --- The sea ---------------------------------------------------------------------------------------------
@@ -158,12 +205,15 @@ struct Dam {
 };
 
 struct Tank {
+	FluidClock clock;
 	ApicLiquidGpuRunner runner;
 	ApicSimParams params{};
+	simd_float3 sampleDrag{}, totalDrag{};
 };
 
 struct Splash {
-	simd_float3 buoyancyN{}, dragImpulseNs{};
+	double integratedSeconds = 0.;
+	simd_float3 buoyancyN{}, dragImpulseNs{}, totalDragImpulseNs{};
 	int32_t submergedCellCount = 0, contactCellCount = 0;
 	std::vector<simd_float3> posM;
 };
@@ -176,17 +226,22 @@ const orra::bench::Bound fluids{ []( orra::bench::Bindings& bind ) {
 		.limit( "columnRadiusM", .25, 6. )
 		.limit( "filmDepthM", 0., .2 )
 		.limit( "fallM", 0., 2. )
-		.limit( "manningN", .005, .1 )
+		.limit( "manningN", 0., .1 )
+		.limit( "gravityMps2", 0., 50. )
 		.limit( "rainRateMps", 0., .001 )
 		.make( []( Gpu& gpu, const FluidGasComputeConfig& config, const Street& in ) {
-			constexpr uint32_t tiles = streetCells / SweTileSize, cells = streetCells * streetCells;
+			constexpr uint32_t cells = streetCells * streetCells;
 			Flood made;
+			SweParams& p = made.params;
+			p = config.makeSweParams( streetCells, streetCells, in.gravityMps2 );
+			made.clock.begin( p.dtS );
+			const uint32_t tiles = p.tilesX * p.tilesY;
 			made.step = kernel( gpu, gpu.library( "OrraMetal/Engine/Physics/Fluids/FluidGasCompute.metal" ), "sweFusedStepKernel" );
 			std::vector<float> depth( cells ), still( cells, 0.f );
 			std::vector<Vec4> bed( cells );
 			for ( uint32_t y = 0; y < streetCells; ++y ) {
 				for ( uint32_t x = 0; x < streetCells; ++x ) {
-					const float outM = config.sweDxM * std::hypot( float( x ) - 20.f, float( y ) - streetCells / 2.f );
+					const float outM = p.dxM * std::hypot( float( x ) - 20.f, float( y ) - streetCells / 2.f );
 					depth[y * streetCells + x] = outM < in.columnRadiusM ? std::max( in.columnDepthM, in.filmDepthM ) : in.filmDepthM;
 					bed[y * streetCells + x] = { in.fallM * ( 1.f - float( x ) / float( streetCells - 1 ) ), in.manningN, 0.f, 0.f };
 				}
@@ -198,31 +253,28 @@ const orra::bench::Bound fluids{ []( orra::bench::Bindings& bind ) {
 					each = filled( gpu, still );
 			made.bed = filled( gpu, bed );
 			made.pore = filled( gpu, std::vector<Vec4>( cells, Vec4{} ) );
-			made.mask = filled( gpu, std::vector<uint32_t>( ( tiles * tiles + 31 ) / 32, ~0u ) );
-			made.list = filled( gpu, std::vector<uint32_t>( tiles * tiles, 0u ) );
-			SweParams& p = made.params;
-			p.width = p.height = streetCells;
-			p.tilesX = p.tilesY = tiles;
-			p.dxM = config.sweDxM;
-			p.dtS = config.sweDtS;
-			p.gravityMps2 = 9.80665f;
-			p.viscosityM2S = config.sweViscosityM2S;
-			p.vorticityEps = config.sweVorticityEps;
-			p.wakeDepthTolM = config.sweWakeDepthTolM;
-			p.wakeSpeedTolMps = config.sweWakeSpeedTolMps;
-			p.foamDecayPerS = config.sweFoamDecayPerS;
-			p.splashEmitThreshold = config.sweSplashEmitThreshold;
+			made.mask = filled( gpu, std::vector<uint32_t>( ( tiles + 31 ) / 32, ~0u ) );
+			made.list = filled( gpu, std::vector<uint32_t>( tiles, 0u ) );
 			p.maxSplashEvents = 1024;
 			made.splashes = room( gpu, p.maxSplashEvents * sizeof( FoamSplashEvent ) );
 			made.splashCount = filled( gpu, std::vector<uint32_t>{ 0u } );
 			return made;
 		} )
-		.step( []( Gpu& gpu, Flood& flood, const Street& in, float dt ) {
-			flood.params.rainRateMps = in.rainRateMps;
+		.step( []( Gpu& gpu, Flood& flood, const Street& in, orra::bench::Moment frame ) {
+			const auto end = flood.clock.until( frame );
 			// The kernels add to the count of splashes, and whoever dispatches them begins it anew.
 			*static_cast<uint32_t*>( flood.splashCount.contents ) = 0u;
+			if ( !flood.clock.due( end ) ) {
+				flood.receive( in, end - flood.clock.observed );
+				flood.clock.observed = end;
+				return;
+			}
 			encoded( gpu, [&]( Encoder encoder ) {
-				for ( long left = std::max( 1l, std::lround( dt / flood.params.dtS ) ); left > 0; --left ) {
+				flood.clock.advance( end, [&]( auto interval, auto tick ) {
+					flood.receive( in, interval );
+					flood.params.rainRateMps = float( flood.pendingRainM / flood.clock.cadence.nominalStepSeconds() );
+					flood.params.gravityMps2 = float( flood.gravityImpulse * engine::tick::kSecondNs / double( tick ) );
+					flood.pendingRainM = flood.gravityImpulse = 0.;
 					[encoder setComputePipelineState:flood.step];
 					[encoder setBytes:&flood.params length:sizeof( flood.params ) atIndex:0];
 					NSUInteger at = 1;
@@ -234,13 +286,19 @@ const orra::bench::Bound fluids{ []( orra::bench::Bindings& bind ) {
 					std::swap( flood.depth[0], flood.depth[1] );
 					std::swap( flood.flowX[0], flood.flowX[1] );
 					std::swap( flood.flowY[0], flood.flowY[1] );
-				}
+				} );
 			} );
+			flood.receive( in, end - flood.clock.observed );
+			flood.clock.observed = end;
 		} )
 		.answer( []( const Flood& flood, const Street& in ) {
 			const auto* depth = static_cast<const float*>( flood.depth[0].contents );
 			const auto* middle = depth + streetCells / 2 * streetCells;
 			Sheet out;
+			out.integratedSeconds = flood.clock.seconds();
+			out.cellPitchM = flood.params.dxM;
+			out.streetLengthM = flood.params.width * out.cellPitchM;
+			out.pendingRainM = flood.pendingRainM;
 			out.centreDepthM = middle[20];
 			out.lowSideDepthM = middle[streetCells - 6];
 			out.splashEvents = *static_cast<const uint32_t*>( flood.splashCount.contents );
@@ -248,11 +306,18 @@ const orra::bench::Bound fluids{ []( orra::bench::Bindings& bind ) {
 			out.surface.width = out.surface.height = streetCells;
 			// As bright as it is deep, white where it is as deep as a third of the column was.
 			const float white = std::max( in.columnDepthM / 3.f, .01f );
-			for ( uint32_t i = 0; i < streetCells * streetCells; ++i )
+			out.surface.pixels.reserve( streetCells * streetCells );
+			double sum = 0.;
+			for ( uint32_t i = 0; i < streetCells * streetCells; ++i ) {
+				sum += depth[i];
 				out.surface.pixels.push_back( simd_float4{ depth[i] / white, depth[i] / white, depth[i] / white, 1.f } );
+			}
+			out.waterVolumeM3 = sum * out.cellPitchM * out.cellPitchM;
 			return out;
 		} )
-		.line( "depthM", "alongStreetM", 0., 16. )
+		// The chart axis is static, but a config override can change the pitch.
+		// Sample i lies at (i + 0.5) * cellPitchM, not at either boundary.
+		.line( "depthM", "cellIndex", 0., streetCells - 1. )
 		.during( 8., 60. );
 
 	bind.at( "OrraMetal/Engine/Physics/Fluids/FluidGasCompute.hpp", "Film drag, viscous and by Manning roughness", "Film" )
@@ -262,8 +327,9 @@ const orra::bench::Bound fluids{ []( orra::bench::Bindings& bind ) {
 		.limit( "manningN", 0., .1 )
 		.limit( "viscosityM2S", 0., .01 )
 		.limit( "dtS", .001, .1 )
+		.limit( "gravityMps2", 0., 50. )
 		.answer( "keptDischargeM2S", []( const Film& in ) {
-			return sweResist( in.dischargeM2S, in.dischargeM2S, in.depthM, 9.80665f * in.manningN * in.manningN, in.dtS, in.viscosityM2S );
+			return sweResist( in.dischargeM2S, in.dischargeM2S, in.depthM, in.gravityMps2 * in.manningN * in.manningN, in.dtS, in.viscosityM2S );
 		} )
 		.sweep( "depthM", 2.e-5, .1 );
 
@@ -516,18 +582,28 @@ const orra::bench::Bound fluids{ []( orra::bench::Bindings& bind ) {
 			made->runner.uploadParticles( parts );
 			made->runner.uploadColliders( { makeApicSphereCollider( ApicVec3{ 1.4f, 1.9f, in.ballHeightM }, in.ballRadiusM ) } );
 			made->params = makeApicSimParams( config, ApicVec3{ 0.f, 0.f, 0.f }, uint32_t( parts.size() ), 1u );
+			made->clock.begin( made->params.dtS );
 			return made;
 		} )
-		.step( []( Tank& tank, const ApicFlipLiquidConfig& config, float dt ) {
-			for ( long left = std::max( 1l, std::lround( dt / tank.params.dtS ) ); left > 0; --left ) {
+		.step( []( Tank& tank, const ApicFlipLiquidConfig& config, orra::bench::Moment frame ) {
+			// Feedback is cleared by the engine on every dispatch. Accumulate
+			// impulses over the actual substeps and emit none for a repeated view.
+			tank.sampleDrag = {};
+			const auto end = tank.clock.until( frame );
+			tank.clock.advance( end, [&]( auto, auto ) {
 				(void)tank.runner.step( tank.params, config.pressureIterations );
 				++tank.params.stepIndex;
-			}
+				const auto& ball = *static_cast<const ApicRigidFeedbackGpu*>( tank.runner.bufFeedback.contents );
+				const auto drag = rigidFeedbackDragImpulseNs( ball );
+				tank.sampleDrag += drag;
+				tank.totalDrag += drag;
+			} );
+			tank.clock.observed = end;
 		} )
 		.answer( []( const Tank& tank ) {
-			const auto& ball = *static_cast<const ApicRigidFeedbackGpu*>( tank.runner.bufFeedback.contents );
+			const auto ball = tank.clock.ticks ? *static_cast<const ApicRigidFeedbackGpu*>( tank.runner.bufFeedback.contents ) : ApicRigidFeedbackGpu{};
 			const auto* parts = static_cast<const ApicLiquidParticle*>( tank.runner.bufParticles.contents );
-			Splash out{ rigidFeedbackBuoyancyN( ball ), rigidFeedbackDragImpulseNs( ball ), ball.submergedCellCount, ball.contactCellCount, {} };
+			Splash out{ tank.clock.seconds(), rigidFeedbackBuoyancyN( ball ), tank.sampleDrag, tank.totalDrag, ball.submergedCellCount, ball.contactCellCount, {} };
 			for ( uint32_t i = 0; i < tank.params.particleCount; ++i )
 				out.posM.push_back( simd_float3{ parts[i].posX, parts[i].posY, parts[i].posZ } );
 			return out;

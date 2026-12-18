@@ -1229,12 +1229,16 @@ private:
 			throw Wrong( std::to_string( steps ) + " steps are more than one performance takes, which is " +
 						 std::to_string( mostSteps ) );
 		const uint64_t every = ( steps + mostFrames - 1 ) / mostFrames;
-		const size_t frames = size_t( steps / every );
+		const size_t frames = size_t( ( steps + every - 1 ) / every );
 		const std::vector<Lane> lanes = this->lanes( params.at( "over" ) );
-		// The frame whose whole answer is wanted: the one at this time, or the last.
-		const size_t shown = params.at( "at" ).isNumber()
-								 ? std::min( frames - 1, size_t( std::max( 0., std::round( params.at( "at" ).number() * rate / double( every ) ) - 1. ) ) )
-								 : frames - 1;
+		// The last interval can be shorter. Pick the nearest recorded step, breaking a tie toward the later one.
+		size_t shown = frames - 1;
+		if ( params.at( "at" ).isNumber() && frames > 1 ) {
+			const double target = std::clamp( params.at( "at" ).number() * rate, 0., double( steps ) );
+			const double midpoint = .5 * double( ( frames - 1 ) * every + steps );
+			if ( target < midpoint )
+				shown = size_t( std::max( 0., std::round( target / double( every ) ) - 1. ) );
+		}
 		Columns heard( frames );
 		Everything whole;
 		std::vector<double> at;
@@ -1255,7 +1259,7 @@ private:
 			moment_.step = step;
 			for ( const Lane& lane : lanes )
 				hold( lane.dial, lane.at( moment_.seconds ) );
-			const bool kept = ( step + 1 ) % every == 0 && reached.size() < frames;
+			const bool kept = ( step + 1 ) % every == 0 || step + 1 == steps;
 			const bool full = kept && reached.size() == shown;
 			if ( kept )
 				heard.begin( reached.size() );
@@ -1296,7 +1300,7 @@ private:
 		if ( at.size() < frames )
 			curves.set( "stopped", Json::object()
 									   .set( "reached", Columns::shortened( at.empty() ? 0. : at.back() ) )
-									   .set( "of", Columns::shortened( double( frames * every ) / rate ) ) );
+									   .set( "of", Columns::shortened( double( steps ) / rate ) ) );
 		if ( at.resize( frames, 0. ); true ) {
 			if ( Json faults = heard.faults( reached, at ); faults.size() )
 				curves.set( "faults", std::move( faults ) );
