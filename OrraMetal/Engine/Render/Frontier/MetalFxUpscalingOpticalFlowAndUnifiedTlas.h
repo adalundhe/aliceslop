@@ -672,6 +672,80 @@ inline float3 sampleCatmullRomRgb( Source tex, float2 pos, int2 dims ) {
 	return clamp( sanitizeRgb( sum ), minNeighbor, maxNeighbor );
 }
 
+struct CatmullRomNeighborhood {
+	float3 rgb;
+	float3 lo;
+	float3 hi;
+	float4 diagLuma;
+};
+
+inline float3 tapCatmullRomGrid4x4( const thread float3 grid[4][4], float2 p ) {
+	const float2 q = clamp( p, float2( 0.0f ), float2( 2.9999f ) );
+	const int2 q0 = int2( floor( q ) );
+	const float2 t = q - float2( q0 );
+	const float3 r0 = mix( grid[q0.y][q0.x], grid[q0.y][q0.x + 1], t.x );
+	const float3 r1 = mix( grid[q0.y + 1][q0.x], grid[q0.y + 1][q0.x + 1], t.x );
+	return mix( r0, r1, t.y );
+}
+
+// Reconstructs Catmull-Rom RGB AND computes the 8-tap neighborhood clamp box (lo/hi)
+// plus the 4 diagonal regional luminances at (+-0.848528, +-0.848528) directly from
+// the already-fetched 4x4 register grid (eliminates 8 redundant multi-texture taps/px).
+template <typename Source>
+inline CatmullRomNeighborhood sampleCatmullRomRgbWithNeighborhood( Source tex, float2 pos, int2 dims ) {
+	const float2 clamped = clamp( pos, float2( 0.0f ), float2( dims - int2( 1 ) ) );
+	const int2 base = int2( floor( clamped ) );
+	const float2 f = clamped - float2( base );
+	const float4 wx = catmullRomWeights( f.x );
+	const float4 wy = catmullRomWeights( f.y );
+
+	float3 grid[4][4];
+	float3 sum = float3( 0.0f );
+	float3 min2x2 = float3( 1e30f );
+	float3 max2x2 = float3( 0.0f );
+
+	for ( int j = -1; j <= 2; ++j ) {
+		const float wyj = wy[j + 1];
+		float3 row = float3( 0.0f );
+		for ( int i = -1; i <= 2; ++i ) {
+			const float3 c = readRgbClamped( tex, base + int2( i, j ), dims );
+			grid[j + 1][i + 1] = c;
+			row += c * wx[i + 1];
+			if ( i >= 0 && i <= 1 && j >= 0 && j <= 1 ) {
+				min2x2 = min( min2x2, c );
+				max2x2 = max( max2x2, c );
+			}
+		}
+		sum += row * wyj;
+	}
+
+	const float3 rgb = clamp( sanitizeRgb( sum ), min2x2, max2x2 );
+
+	const float2 centerLocal = f + float2( 1.0f );
+	constexpr float kDiag = 0.84852814f; // 1.2 * cos(pi/4) — exact match to 8-tap ring radius 1.2
+	constexpr float kCard = 1.0f;		 // strictly inside [0, 3] for all f in [0, 1)
+	constexpr float3 kLuma = float3( 0.2126f, 0.7152f, 0.0722f );
+
+	const float3 n0 = tapCatmullRomGrid4x4( grid, centerLocal + float2( kCard, 0.0f ) );
+	const float3 n1 = tapCatmullRomGrid4x4( grid, centerLocal + float2( kDiag, kDiag ) );
+	const float3 n2 = tapCatmullRomGrid4x4( grid, centerLocal + float2( 0.0f, kCard ) );
+	const float3 n3 = tapCatmullRomGrid4x4( grid, centerLocal + float2( -kDiag, kDiag ) );
+	const float3 n4 = tapCatmullRomGrid4x4( grid, centerLocal + float2( -kCard, 0.0f ) );
+	const float3 n5 = tapCatmullRomGrid4x4( grid, centerLocal + float2( -kDiag, -kDiag ) );
+	const float3 n6 = tapCatmullRomGrid4x4( grid, centerLocal + float2( 0.0f, -kCard ) );
+	const float3 n7 = tapCatmullRomGrid4x4( grid, centerLocal + float2( kDiag, -kDiag ) );
+
+	float3 lo = min( rgb, min( min( min( n0, n1 ), min( n2, n3 ) ), min( min( n4, n5 ), min( n6, n7 ) ) ) );
+	float3 hi = max( rgb, max( max( max( n0, n1 ), max( n2, n3 ) ), max( max( n4, n5 ), max( n6, n7 ) ) ) );
+
+	CatmullRomNeighborhood out;
+	out.rgb = rgb;
+	out.lo = lo;
+	out.hi = hi;
+	out.diagLuma = float4( dot( n1, kLuma ), dot( n3, kLuma ), dot( n5, kLuma ), dot( n7, kLuma ) );
+	return out;
+}
+
 } // namespace reconstruction
 #endif
 

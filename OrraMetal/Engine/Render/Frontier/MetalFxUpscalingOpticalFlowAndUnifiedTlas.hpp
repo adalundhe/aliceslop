@@ -1836,6 +1836,7 @@ public:
 		id<MTLTexture> reactiveMaskTexture = nil;
 		id<MTLTexture> exposureTexture = nil;
 		id<MTLTexture> outputTexture = nil; // Must use MTLStorageModePrivate for native MetalFX!
+		id<MTLFence> fence = nil;           // Optional native MetalFX untracked-resource fence
 		Float2 jitterPx = simd_make_float2( 0.0f, 0.0f );
 		Float2 motionVectorScale = simd_make_float2( 1.0f, 1.0f );
 		float preExposure = 1.0f;
@@ -2148,6 +2149,7 @@ public:
 															 : fallbackReactiveTex_;
 						}
 					}
+					scaler.fence = params.fence;
 					[scaler encodeToCommandBuffer:cmd];
 					lastUsedBackend_ = kUpscalerMetalFxTemporal;
 					return true;
@@ -2163,6 +2165,7 @@ public:
 					scaler.outputTexture = params.outputTexture;
 					scaler.inputContentWidth = inputW_;
 					scaler.inputContentHeight = inputH_;
+					scaler.fence = params.fence;
 					[scaler encodeToCommandBuffer:cmd];
 					lastUsedBackend_ = kUpscalerMetalFxSpatial;
 					return true;
@@ -2179,6 +2182,7 @@ public:
 					scaler.outputTexture = params.outputTexture;
 					scaler.inputContentWidth = inputW_;
 					scaler.inputContentHeight = inputH_;
+					scaler.fence = params.fence;
 					[scaler encodeToCommandBuffer:cmd];
 					lastUsedBackend_ = kUpscalerMetalFxSpatial;
 					return true;

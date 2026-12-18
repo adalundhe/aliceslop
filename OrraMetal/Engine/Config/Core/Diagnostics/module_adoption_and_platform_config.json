@@ -7,7 +7,7 @@
   "require_simdgroup_matrix": true,
   "require_stage_boundary_timestamp_counters": true,
   "require_unified_memory": true,
-  "require_raytracing": true,
+  "require_raytracing": false,
   "fail_on_missing_platform_feature": true,
   "max_tracked_ran_modules": 1024,
   "max_session_receipts_read": 40,

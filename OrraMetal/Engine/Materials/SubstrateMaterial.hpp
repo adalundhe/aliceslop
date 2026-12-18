@@ -355,6 +355,7 @@ enum class MaterialCompileError : uint8_t {
 	InvalidRegisterReference = 3u,
 	BytecodeCapacityExceeded = 4u,
 	EmptyGraph = 5u,
+	UnboundTextureSlot = 6u,
 };
 
 struct MaterialCompileErrorInfo {
@@ -389,6 +390,8 @@ struct CompiledMaterialGraph {
 	std::string graphName{};
 	uint32_t basePresetId = kSubstrateGranite;
 	std::vector<MaterialBytecodeOp> bytecode{};
+	std::vector<uint32_t> requiredTextureSlots{};
+	bool usesTextures = false;
 	std::string metalSource{};
 	uint32_t maxRegisterUsed = 0u;
 	uint32_t visitedNodeCount = 0u;
@@ -504,6 +507,11 @@ class MaterialGraphCompiler {
 					break;
 				case MaterialNodeKind::TextureSample:
 					op.opcode = kMatOpTextureSample;
+					out.usesTextures = true;
+					if ( std::find( out.requiredTextureSlots.begin(), out.requiredTextureSlots.end(),
+									static_cast<uint32_t>( node.aux ) ) == out.requiredTextureSlots.end() ) {
+						out.requiredTextureSlots.push_back( static_cast<uint32_t>( node.aux ) );
+					}
 					break;
 				case MaterialNodeKind::WorldPos:
 					op.opcode = kMatOpWorldPos;
@@ -565,9 +573,23 @@ class MaterialGraphCompiler {
 		os << "using namespace metal;\n";
 		os << "using namespace engine::materials;\n\n";
 		os << "inline SubstrateStack evalCompiledGraph_" << fnSuffix
-		   << "( MaterialGraphSampleInput in, SubstratePhysicsParams phys ) {\n";
+		   << "( MaterialGraphSampleInput in, SubstratePhysicsParams phys";
+		if ( compiled.usesTextures ) {
+			os << ", constant MaterialTextureSlotBinding* texBindings, uint32_t texBindingCount, "
+			   << "texture2d_array<float, access::sample> materialTextures, bool inputWorldPosInCm, "
+			   << "thread uint32_t& outStatus, thread uint32_t& outMissingSlot";
+		} else {
+			os << ", bool inputWorldPosInCm = false";
+		}
+		os << " ) {\n";
 		os << "\tusing namespace sub_detail;\n";
+		if ( compiled.usesTextures ) {
+			os << "\toutStatus = kMatEvalOk;\n";
+			os << "\toutMissingSlot = 0xFFFFFFFFu;\n";
+		}
 		os << "\tSubstrateStack stack = makePresetStack( " << compiled.basePresetId << "u );\n";
+		os << "\tconst SubVec3 worldPosM = inputWorldPosInCm ? materialWorldPosCmToMeters( in.worldPosM ) : in.worldPosM;\n";
+		os << "\t(void)worldPosM;\n";
 		os << "\tfloat4 r[" << emittedRegCount << "];\n";
 		os << "\tfor ( uint32_t i = 0u; i < " << emittedRegCount << "u; ++i ) {\n";
 		os << "\t\tr[i] = float4( 0.0f );\n";
@@ -590,7 +612,7 @@ class MaterialGraphCompiler {
 					break;
 				case kMatOpWorldPos:
 					os << "\tr[" << d
-					   << "] = float4( in.worldPosM.x, in.worldPosM.y, in.worldPosM.z, 1.0f );\n";
+					   << "] = float4( worldPosM.x, worldPosM.y, worldPosM.z, 1.0f );\n";
 					break;
 				case kMatOpNormalUp:
 					os << "\tr[" << d << "] = float4( sSaturate( in.surfaceNormal.z ) );\n";
@@ -604,11 +626,18 @@ class MaterialGraphCompiler {
 					   << fmtFloat( op.imm[2] ) << ";\n";
 					os << "\t\tconst float v = r[" << a << "].y * " << fmtFloat( op.imm[1] ) << " + "
 					   << fmtFloat( op.imm[3] ) << ";\n";
-					os << "\t\tconst float sp = " << fmtFloat( static_cast<float>( op.aux ) * 1.37f ) << ";\n";
-					os << "\t\tconst float w0 = 0.5f + 0.5f * sSin( u * 3.1f + sp ) * sCos( v * 2.7f - sp );\n";
-					os << "\t\tconst float w1 = 0.5f + 0.5f * sSin( ( u + v ) * 5.3f + sp * 0.5f );\n";
-					os << "\t\tconst float tv = sSaturate( 0.65f * w0 + 0.35f * w1 );\n";
-					os << "\t\tr[" << d << "] = float4( tv, tv, tv, 1.0f );\n";
+					os << "\t\tuint32_t texSt = kMatEvalOk;\n";
+					os << "\t\tuint32_t missSlot = 0xFFFFFFFFu;\n";
+					os << "\t\tconst float4 sampled = sampleBoundMaterialTextureSlot( texBindings, "
+					   << "texBindingCount, materialTextures, " << op.aux
+					   << "u, float2( u, v ), texSt, missSlot );\n";
+					os << "\t\tif ( texSt != kMatEvalOk ) {\n";
+					os << "\t\t\toutStatus = texSt;\n";
+					os << "\t\t\toutMissingSlot = missSlot;\n";
+					os << "\t\t\tstack.base.presetId = 0xFFFFFFFFu;\n";
+					os << "\t\t\treturn stack;\n";
+					os << "\t\t}\n";
+					os << "\t\tr[" << d << "] = sampled;\n";
 					os << "\t}\n";
 					break;
 				case kMatOpWashburnWetness:
@@ -736,13 +765,36 @@ class MaterialGraphCompiler {
 		os << "kernel void compiledGraphKernel_" << fnSuffix
 		   << "( constant SubstrateBatchUniforms& u [[buffer( 0 )]],\n"
 		   << "\tdevice const MaterialGraphSampleInput* inputs [[buffer( 1 )]],\n"
-		   << "\tdevice GpuMaterialRecord* outRecords [[buffer( 2 )]],\n"
-		   << "\tuint gid [[thread_position_in_grid]] ) {\n"
+		   << "\tdevice GpuMaterialRecord* outRecords [[buffer( 2 )]]";
+		if ( compiled.usesTextures ) {
+			os << ",\n\tconstant MaterialTextureSlotBinding* texBindings [[buffer( 3 )]],\n"
+			   << "\tdevice uint32_t* outEvalStatuses [[buffer( 4 )]],\n"
+			   << "\ttexture2d_array<float, access::sample> materialTextures [[texture( 0 )]]";
+		}
+		os << ",\n\tuint gid [[thread_position_in_grid]] ) {\n"
 		   << "\tif ( gid >= u.count ) { return; }\n"
 		   << "\tconst SubstratePhysicsParams phys = u.phys;\n"
-		   << "\tconst SubstrateStack st = evalCompiledGraph_" << fnSuffix << "( inputs[gid], phys );\n"
-		   << "\toutRecords[gid] = evaluateSubstrateToGpuRecord( st, phys );\n"
-		   << "}\n";
+		   << "\tconst bool worldPosInCm = ( u.evalFlags & kSubEvalFlagSceneUnitsCm ) != 0u;\n";
+		if ( compiled.usesTextures ) {
+			os << "\tuint32_t evalStatus = kMatEvalOk;\n"
+			   << "\tuint32_t missingSlot = 0xFFFFFFFFu;\n"
+			   << "\tconst SubstrateStack st = evalCompiledGraph_" << fnSuffix
+			   << "( inputs[gid], phys, texBindings, u.texBindingCount, materialTextures, worldPosInCm, "
+			   << "evalStatus, missingSlot );\n"
+			   << "\tif ( evalStatus != kMatEvalOk ) {\n"
+			   << "\t\toutEvalStatuses[gid] = evalStatus | ( ( missingSlot & 0xFFFFu ) << 8u );\n"
+			   << "\t\tGpuMaterialRecord emptyRec{};\n"
+			   << "\t\toutRecords[gid] = emptyRec;\n"
+			   << "\t\treturn;\n"
+			   << "\t}\n"
+			   << "\toutEvalStatuses[gid] = kMatEvalOk;\n"
+			   << "\toutRecords[gid] = evaluateSubstrateToGpuRecord( st, phys );\n";
+		} else {
+			os << "\tconst SubstrateStack st = evalCompiledGraph_" << fnSuffix
+			   << "( inputs[gid], phys, worldPosInCm );\n"
+			   << "\toutRecords[gid] = evaluateSubstrateToGpuRecord( st, phys );\n";
+		}
+		os << "}\n";
 		return os.str();
 	}
 
@@ -1225,6 +1277,9 @@ class SubstrateMaterialGpuEngine {
 	id<MTLBuffer> wfOutBuf_ = nil;
 	id<MTLBuffer> bytecodeBuf_ = nil;
 	id<MTLBuffer> graphInputBuf_ = nil;
+	id<MTLBuffer> texBindingBuf_ = nil;
+	id<MTLBuffer> bytecodeStatusBuf_ = nil;
+	id<MTLTexture> unboundGuardTexArray_ = nil; // ONLY bound with texBindingCount=0 for texture-free bytecode
 	id<MTLBuffer> composeBaseBuf_ = nil;
 	id<MTLBuffer> composeLiquidBuf_ = nil;
 	id<MTLBuffer> composeDecayBuf_ = nil;
@@ -1237,6 +1292,7 @@ class SubstrateMaterialGpuEngine {
 	uint32_t maxWfAngles_ = 0u;
 	uint32_t maxWfJobs_ = 0u;
 	uint32_t bytecodeBufCapacity_ = 0u;
+	uint32_t texBindingBufCapacity_ = 0u;
 	uint32_t maxComposeSurfaces_ = 0u;
 	uint32_t maxComposeSpecies_ = 0u;
 	size_t allocatedGpuBytes_ = 0u;
@@ -1289,14 +1345,17 @@ class SubstrateMaterialGpuEngine {
 		const size_t stackBytes = size_t( newMaxSurfaces ) * sizeof( SubstrateStack );
 		const size_t recBytes = size_t( newMaxSurfaces ) * sizeof( GpuMaterialRecord );
 		const size_t inBytes = size_t( newMaxSurfaces ) * sizeof( MaterialGraphSampleInput );
+		const size_t statusBytes = size_t( newMaxSurfaces ) * sizeof( uint32_t );
 		id<MTLBuffer> newStack = [device_ newBufferWithLength:stackBytes options:shared];
 		id<MTLBuffer> newRec = [device_ newBufferWithLength:recBytes options:shared];
 		id<MTLBuffer> newIn = [device_ newBufferWithLength:inBytes options:shared];
-		if ( !newStack || !newRec || !newIn )
+		id<MTLBuffer> newStatus = [device_ newBufferWithLength:statusBytes options:shared];
+		if ( !newStack || !newRec || !newIn || !newStatus )
 			return false;
 		stackBuf_ = newStack;
 		recordBuf_ = newRec;
 		graphInputBuf_ = newIn;
+		bytecodeStatusBuf_ = newStatus;
 		maxSurfaces_ = newMaxSurfaces;
 		allocatedGpuBytes_ = recBytes;
 		return true;
@@ -1394,9 +1453,26 @@ public:
 		bytecodeBuf_ =
 			[device_ newBufferWithLength:size_t( bytecodeBufCapacity_ ) * sizeof( MaterialBytecodeOp )
 								 options:MTLResourceStorageModeShared];
+		texBindingBufCapacity_ = 64u;
+		texBindingBuf_ =
+			[device_ newBufferWithLength:size_t( texBindingBufCapacity_ ) * sizeof( MaterialTextureSlotBinding )
+								 options:MTLResourceStorageModeShared];
+		{
+			MTLTextureDescriptor* td = [MTLTextureDescriptor new];
+			td.textureType = MTLTextureType2DArray;
+			td.pixelFormat = MTLPixelFormatRGBA8Unorm;
+			td.width = 1u;
+			td.height = 1u;
+			td.arrayLength = 1u;
+			td.mipmapLevelCount = 1u;
+			td.usage = MTLTextureUsageShaderRead;
+			td.storageMode = MTLStorageModeShared;
+			unboundGuardTexArray_ = [device_ newTextureWithDescriptor:td];
+		}
 
 		if ( !allocateSurfaceBuffers( initSurfaces ) ||
-			 !allocateWhiteFurnaceBuffers( maxWfRecs, maxWfAngles ) || !bytecodeBuf_ ) {
+			 !allocateWhiteFurnaceBuffers( maxWfRecs, maxWfAngles ) || !bytecodeBuf_ || !texBindingBuf_ ||
+			 !unboundGuardTexArray_ ) {
 			if ( errOut != nullptr ) {
 				*errOut = "Failed allocating SubstrateMaterialGpuEngine Metal buffers";
 			}
@@ -1461,52 +1537,103 @@ public:
 		return ( cmd.GPUEndTime - cmd.GPUStartTime ) * 1e6;
 	}
 
-	// Executes compiled MaterialBytecodeOp program on M5 Max GPU -> 64 B GpuMaterialRecord buffer.
-	double evaluateBytecodeGpu( id<MTLCommandQueue> queue, const CompiledMaterialGraph& compiled,
+	// Strict GPU bytecode execution with real bound textures (Foundry ORCK mip bindings).
+	// Explicitly FAILS with UnboundTextureSlot if compiled.usesTextures and any slot is unbound!
+	[[nodiscard]] engine::fx::Result<double, MaterialCompileErrorInfo>
+	evaluateBytecodeGpuChecked( id<MTLCommandQueue> queue, const CompiledMaterialGraph& compiled,
 								std::span<const MaterialGraphSampleInput> inputs,
-								std::span<GpuMaterialRecord> outRecords ) {
+								std::span<GpuMaterialRecord> outRecords,
+								std::span<const MaterialTextureSlotBinding> texBindings = {},
+								id<MTLTexture> textureArray = nil,
+								std::span<uint32_t> outEvalStatuses = {}, bool inputWorldPosInCm = false ) {
 		if ( inputs.size() > maxSurfaces_ &&
 			 ( cfg_.allowUnboundedTableGrowth || cfg_.maxBindlessRecords == 0u ) ) {
 			(void)ensureSurfaceCapacity( static_cast<uint32_t>( inputs.size() ) );
 		}
 		const uint32_t n = static_cast<uint32_t>( std::min<size_t>( inputs.size(), maxSurfaces_ ) );
 		if ( compiled.bytecode.size() > kMaterialBytecodeMaxOps ) {
-			throw std::invalid_argument(
-				"SubstrateMaterialGpuEngine::evaluateBytecodeGpu: bytecode op count exceeds "
-				"kMaterialBytecodeMaxOps" );
+			return engine::fx::Result<double, MaterialCompileErrorInfo>::failure( MaterialCompileErrorInfo{
+				MaterialCompileError::BytecodeCapacityExceeded, compiled.graphName,
+				"Bytecode op count exceeds kMaterialBytecodeMaxOps" } );
 		}
 		if ( compiled.maxRegisterUsed >= kMaterialBytecodeMaxRegs ) {
-			throw std::invalid_argument(
-				"SubstrateMaterialGpuEngine::evaluateBytecodeGpu: register index exceeds "
-				"kMaterialBytecodeMaxRegs" );
+			return engine::fx::Result<double, MaterialCompileErrorInfo>::failure( MaterialCompileErrorInfo{
+				MaterialCompileError::InvalidRegisterReference, compiled.graphName,
+				"Register index exceeds kMaterialBytecodeMaxRegs" } );
+		}
+		if ( compiled.usesTextures ) {
+			if ( textureArray == nil ) {
+				return engine::fx::Result<double, MaterialCompileErrorInfo>::failure( MaterialCompileErrorInfo{
+					MaterialCompileError::UnboundTextureSlot, compiled.graphName,
+					"Material graph requires bound MTLTexture array (never draws fallback)" } );
+			}
+			for ( uint32_t reqSlot : compiled.requiredTextureSlots ) {
+				if ( reqSlot >= texBindings.size() ) {
+					return engine::fx::Result<double, MaterialCompileErrorInfo>::failure(
+						MaterialCompileErrorInfo{ MaterialCompileError::UnboundTextureSlot, compiled.graphName,
+												  "Required texture slot " + std::to_string( reqSlot ) +
+													  " is missing from MaterialTextureSlotBinding table" } );
+				}
+				const MaterialTextureSlotBinding& b = texBindings[reqSlot];
+				const bool valid =
+					( ( b.flags & kMatTexFlagBoundAndResident ) == kMatTexFlagBoundAndResident ) &&
+					( b.arraySlice < static_cast<uint32_t>( textureArray.arrayLength ) ) && ( b.width > 0u ) &&
+					( b.height > 0u ) && ( b.totalMips == 0u || b.residentMip < b.totalMips );
+				if ( !valid ) {
+					return engine::fx::Result<double, MaterialCompileErrorInfo>::failure(
+						MaterialCompileErrorInfo{ MaterialCompileError::UnboundTextureSlot, compiled.graphName,
+												  "Required texture slot " + std::to_string( reqSlot ) +
+													  " is unbound or non-resident" } );
+				}
+			}
 		}
 		const uint32_t opCount = static_cast<uint32_t>( compiled.bytecode.size() );
 		if ( n == 0u || opCount == 0u || queue == nil || psoEvalBytecode_ == nil ) {
-			return 0.0;
+			return engine::fx::Result<double, MaterialCompileErrorInfo>::success( 0.0 );
 		}
 		if ( opCount > bytecodeBufCapacity_ ) {
 			if ( device_ == nil ) {
-				throw std::runtime_error(
-					"SubstrateMaterialGpuEngine::evaluateBytecodeGpu: bytecode exceeds buffer capacity" );
+				return engine::fx::Result<double, MaterialCompileErrorInfo>::failure( MaterialCompileErrorInfo{
+					MaterialCompileError::BytecodeCapacityExceeded, compiled.graphName,
+					"Bytecode exceeds buffer capacity without MTLDevice" } );
 			}
 			id<MTLBuffer> grownBuf =
 				[device_ newBufferWithLength:size_t( opCount ) * sizeof( MaterialBytecodeOp )
 									 options:MTLResourceStorageModeShared];
 			if ( grownBuf == nil ) {
-				throw std::runtime_error(
-					"SubstrateMaterialGpuEngine::evaluateBytecodeGpu: failed growing Metal bytecode buffer" );
+				return engine::fx::Result<double, MaterialCompileErrorInfo>::failure( MaterialCompileErrorInfo{
+					MaterialCompileError::BytecodeCapacityExceeded, compiled.graphName,
+					"Failed growing Metal bytecode buffer" } );
 			}
 			bytecodeBuf_ = grownBuf;
 			bytecodeBufCapacity_ = opCount;
 		}
+		if ( texBindings.size() > texBindingBufCapacity_ ) {
+			id<MTLBuffer> grownTb =
+				[device_ newBufferWithLength:texBindings.size() * sizeof( MaterialTextureSlotBinding )
+									 options:MTLResourceStorageModeShared];
+			if ( grownTb == nil ) {
+				return engine::fx::Result<double, MaterialCompileErrorInfo>::failure( MaterialCompileErrorInfo{
+					MaterialCompileError::UnboundTextureSlot, compiled.graphName,
+					"Failed growing Metal texture binding buffer" } );
+			}
+			texBindingBuf_ = grownTb;
+			texBindingBufCapacity_ = static_cast<uint32_t>( texBindings.size() );
+		}
 		std::memcpy( bytecodeBuf_.contents, compiled.bytecode.data(),
 					 size_t( opCount ) * sizeof( MaterialBytecodeOp ) );
 		std::memcpy( graphInputBuf_.contents, inputs.data(), size_t( n ) * sizeof( MaterialGraphSampleInput ) );
+		if ( !texBindings.empty() ) {
+			std::memcpy( texBindingBuf_.contents, texBindings.data(),
+						 texBindings.size() * sizeof( MaterialTextureSlotBinding ) );
+		}
 
 		SubstrateBatchUniforms u{};
 		u.count = n;
 		u.bytecodeOpCount = opCount;
 		u.bytecodeBasePreset = compiled.basePresetId;
+		u.texBindingCount = static_cast<uint32_t>( texBindings.size() );
+		u.evalFlags = inputWorldPosInCm ? kSubEvalFlagSceneUnitsCm : kSubEvalFlagNone;
 		u.phys = cfg_.physics;
 
 		id<MTLCommandBuffer> cmd = [queue commandBuffer];
@@ -1517,6 +1644,11 @@ public:
 		[enc setBuffer:bytecodeBuf_ offset:0u atIndex:1u];
 		[enc setBuffer:graphInputBuf_ offset:0u atIndex:2u];
 		[enc setBuffer:recordBuf_ offset:0u atIndex:3u];
+		[enc setBuffer:texBindingBuf_ offset:0u atIndex:4u];
+		[enc setBuffer:bytecodeStatusBuf_ offset:0u atIndex:5u];
+		// Note: unboundGuardTexArray_ is ONLY bound when texBindingCount == 0 for texture-free bytecode;
+		// any TextureSample op immediately fails with kMatEvalErrUnboundTexture!
+		[enc setTexture:( textureArray != nil ? textureArray : unboundGuardTexArray_ ) atIndex:0u];
 		const NSUInteger tg =
 			std::min<NSUInteger>( cfg_.gpuThreadgroupSize, psoEvalBytecode_.maxTotalThreadsPerThreadgroup );
 		[enc dispatchThreads:MTLSizeMake( n, 1u, 1u ) threadsPerThreadgroup:MTLSizeMake( tg, 1u, 1u )];
@@ -1524,10 +1656,39 @@ public:
 		[cmd commit];
 		[cmd waitUntilCompleted];
 
+		const auto* gpuStatuses = static_cast<const uint32_t*>( bytecodeStatusBuf_.contents );
+		if ( outEvalStatuses.size() >= n ) {
+			std::memcpy( outEvalStatuses.data(), gpuStatuses, size_t( n ) * sizeof( uint32_t ) );
+		}
+		for ( uint32_t i = 0u; i < n; ++i ) {
+			if ( gpuStatuses[i] != kMatEvalOk ) {
+				const uint32_t missSlot = ( gpuStatuses[i] >> 8u ) & 0xFFFFu;
+				return engine::fx::Result<double, MaterialCompileErrorInfo>::failure( MaterialCompileErrorInfo{
+					MaterialCompileError::UnboundTextureSlot, compiled.graphName,
+					"GPU bytecode evaluation failed: unbound/non-resident texture slot " +
+						std::to_string( missSlot ) } );
+			}
+		}
 		if ( outRecords.size() >= n ) {
 			std::memcpy( outRecords.data(), recordBuf_.contents, size_t( n ) * sizeof( GpuMaterialRecord ) );
 		}
-		return ( cmd.GPUEndTime - cmd.GPUStartTime ) * 1e6;
+		return engine::fx::Result<double, MaterialCompileErrorInfo>::success(
+			( cmd.GPUEndTime - cmd.GPUStartTime ) * 1e6 );
+	}
+
+	// Convenience wrapper executing compiled MaterialBytecodeOp program on M5 Max GPU.
+	// Throws explicitly if compiled.usesTextures and required textures are unbound.
+	double evaluateBytecodeGpu( id<MTLCommandQueue> queue, const CompiledMaterialGraph& compiled,
+								std::span<const MaterialGraphSampleInput> inputs,
+								std::span<GpuMaterialRecord> outRecords,
+								std::span<const MaterialTextureSlotBinding> texBindings = {},
+								id<MTLTexture> textureArray = nil ) {
+		auto res = evaluateBytecodeGpuChecked( queue, compiled, inputs, outRecords, texBindings, textureArray );
+		if ( !res ) {
+			throw std::invalid_argument( "SubstrateMaterialGpuEngine::evaluateBytecodeGpu: " +
+										 res.error().message );
+		}
+		return res.value();
 	}
 
 	// Executes full Automated White-Furnace Energy-Conservation Audit on live Metal GPU!

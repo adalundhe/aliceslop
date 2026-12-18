@@ -708,17 +708,17 @@ void testRealEngineMirroredConfigs() {
 	expect( schedCfg.allowParallel == schedDefaults.allowParallel &&
 				schedCfg.measureCpuTelemetry == schedDefaults.measureCpuTelemetry &&
 				std::abs( schedCfg.ewmaAlpha - schedDefaults.ewmaAlpha ) < 1e-12 &&
-				schedCfg.inputCombatHz == schedDefaults.inputCombatHz &&
+				schedCfg.inputControlHz == schedDefaults.inputControlHz &&
 				schedCfg.rigidPhysicsHz == schedDefaults.rigidPhysicsHz &&
 				schedCfg.rigidPhysicsSubsteps == schedDefaults.rigidPhysicsSubsteps &&
 				schedCfg.animationIkHz == schedDefaults.animationIkHz &&
-				schedCfg.fluidPavementHz == schedDefaults.fluidPavementHz &&
+				schedCfg.fluidSimulationHz == schedDefaults.fluidSimulationHz &&
 				schedCfg.audioHapticsHz == schedDefaults.audioHapticsHz &&
 				schedCfg.gasAtmosphereHz == schedDefaults.gasAtmosphereHz &&
 				schedCfg.aiHtnPlanningHz == schedDefaults.aiHtnPlanningHz &&
 				schedCfg.proceduralStreamingHz == schedDefaults.proceduralStreamingHz &&
 				schedCfg.weatherCloudsHz == schedDefaults.weatherCloudsHz &&
-				schedCfg.thermalEvaporationHz == schedDefaults.thermalEvaporationHz &&
+				schedCfg.thermalTransferHz == schedDefaults.thermalTransferHz &&
 				schedCfg.defaultMaxCatchUpSteps == schedDefaults.defaultMaxCatchUpSteps &&
 				schedCfg.maxCausalIterations == schedDefaults.maxCausalIterations &&
 				schedCfg.maxDomains == schedDefaults.maxDomains,
@@ -1250,7 +1250,7 @@ void testCoreCapacityOverridesBeyondDefaults() {
 	const auto& schedCfg = *schedCfgRes.value();
 	expect( schedCfg.maxCausalIterations == 16384u && schedCfg.defaultMaxCatchUpSteps == 256u &&
 				schedCfg.maxDomains == 128u && schedCfg.rigidPhysicsHz == 2000u &&
-				schedCfg.rigidPhysicsSubsteps == 32u && schedCfg.inputCombatHz == 120u,
+				schedCfg.rigidPhysicsSubsteps == 32u && schedCfg.inputControlHz == 120u,
 			"overridden SystemSchedulerConfig must apply patches while preserving untouched base defaults" );
 
 	const auto rigidPreset =

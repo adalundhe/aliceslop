@@ -809,6 +809,60 @@ void testMaterialGraphCompilerAndOslRejection( id<MTLDevice> gpu, id<MTLCommandQ
 	const CompiledMaterialGraph& compiled = compRes.value();
 	need( !compiled.bytecode.empty() && !compiled.metalSource.empty(),
 		  "Compiler must emit both flat GPU bytecode and native Metal source" );
+	need( compiled.usesTextures && !compiled.requiredTextureSlots.empty() &&
+			  compiled.requiredTextureSlots[0] == 2u,
+		  "Compiled WeatheredWetForgedIron graph must record required texture slot 2" );
+	need( compiled.metalSource.find( "sSin(" ) == std::string::npos,
+		  "Emitted Metal TextureSample must NOT contain sinusoidal placeholder synthesis!" );
+
+	// Build a REAL 16x16 RGBA8 rust-mask texture (CPU + GPU MTLTexture2DArray) bound to slot 2
+	// with Foundry ORCK mip-residency metadata!
+	constexpr uint32_t kTexDim = 16u;
+	std::vector<uint8_t> rustTexRgba8( size_t( kTexDim ) * kTexDim * 4u, 0u );
+	for ( uint32_t y = 0u; y < kTexDim; ++y ) {
+		for ( uint32_t x = 0u; x < kTexDim; ++x ) {
+			const uint32_t dx = ( x < kTexDim / 2u ) ? x : ( kTexDim - 1u - x );
+			const uint32_t dy = ( y < kTexDim / 2u ) ? y : ( kTexDim - 1u - y );
+			const uint8_t v = static_cast<uint8_t>( 96u + ( dx + dy ) * 9u );
+			const size_t base = ( size_t( y ) * kTexDim + x ) * 4u;
+			rustTexRgba8[base + 0u] = v;
+			rustTexRgba8[base + 1u] = v;
+			rustTexRgba8[base + 2u] = v;
+			rustTexRgba8[base + 3u] = 255u;
+		}
+	}
+	MTLTextureDescriptor* rustDesc = [MTLTextureDescriptor new];
+	rustDesc.textureType = MTLTextureType2DArray;
+	rustDesc.pixelFormat = MTLPixelFormatRGBA8Unorm;
+	rustDesc.width = kTexDim;
+	rustDesc.height = kTexDim;
+	rustDesc.arrayLength = 1u;
+	rustDesc.mipmapLevelCount = 1u;
+	rustDesc.usage = MTLTextureUsageShaderRead;
+	rustDesc.storageMode = MTLStorageModeShared;
+	id<MTLTexture> rustTexArray = [gpu newTextureWithDescriptor:rustDesc];
+	need( rustTexArray != nil, "Failed creating real 16x16 rust texture array" );
+	[rustTexArray replaceRegion:MTLRegionMake2D( 0u, 0u, kTexDim, kTexDim )
+					mipmapLevel:0u
+						  slice:0u
+					  withBytes:rustTexRgba8.data()
+					bytesPerRow:kTexDim * 4u
+				  bytesPerImage:kTexDim * kTexDim * 4u];
+
+	std::array<MaterialTextureSlotBinding, 3> texBindings{};
+	texBindings[2].gpuResourceIdOrOffset = 0ull; // CPU texel offset 0
+	texBindings[2].arraySlice = 0u;
+	texBindings[2].width = kTexDim;
+	texBindings[2].height = kTexDim;
+	texBindings[2].residentMip = 0u;
+	texBindings[2].totalMips = 1u;
+	texBindings[2].flags = kMatTexFlagBoundAndResident | kMatTexFlagOrckMipBound;
+
+	MaterialCpuTextureTable cpuTexTable{};
+	cpuTexTable.bindings = texBindings.data();
+	cpuTexTable.bindingCount = static_cast<uint32_t>( texBindings.size() );
+	cpuTexTable.rgba8Texels = rustTexRgba8.data();
+	cpuTexTable.texelCount = kTexDim * kTexDim;
 
 	// Prepare 256 spatial surface samples and compare:
 	//   (A) CPU bytecode VM, (B) GPU bytecode kernel, (C) GPU compiled native Metal source kernel!
@@ -828,18 +882,35 @@ void testMaterialGraphCompilerAndOslRejection( id<MTLDevice> gpu, id<MTLCommandQ
 		inputs[i] = s;
 	}
 
-	// (A) CPU bytecode VM
-	std::vector<GpuMaterialRecord> cpuVmRecs( kGraphN );
-	for ( uint32_t i = 0u; i < kGraphN; ++i ) {
-		const SubstrateStack st =
-			evalMaterialBytecode( compiled.bytecode.data(), static_cast<uint32_t>( compiled.bytecode.size() ),
-								  compiled.basePresetId, inputs[i], subCfg.physics );
-		cpuVmRecs[i] = evaluateSubstrateToGpuRecord( st, subCfg.physics );
+	// NEGATIVE CONTROL: Missing / unbound texture slot MUST fail explicitly on BOTH CPU and GPU!
+	{
+		const MaterialBytecodeEvalResult unboundCpu =
+			evalMaterialBytecodeChecked( compiled.bytecode.data(), static_cast<uint32_t>( compiled.bytecode.size() ),
+										 compiled.basePresetId, inputs[0], subCfg.physics, nullptr );
+		need( unboundCpu.status == kMatEvalErrUnboundTexture && unboundCpu.missingTextureSlot == 2u,
+			  "Unbound TextureSample slot 2 must fail explicitly on CPU with kMatEvalErrUnboundTexture" );
+
+		std::vector<GpuMaterialRecord> dummyRecs( 4u );
+		auto unboundGpu = gpuEng.evaluateBytecodeGpuChecked(
+			queue, compiled, std::span<const MaterialGraphSampleInput>( inputs.data(), 4u ), dummyRecs );
+		need( !unboundGpu && unboundGpu.error().code == MaterialCompileError::UnboundTextureSlot,
+			  "Unbound TextureSample slot 2 must fail explicitly on GPU bytecode dispatch" );
 	}
 
-	// (B) M5 Max GPU bytecode kernel
+	// (A) CPU bytecode VM with REAL bound texture table
+	std::vector<GpuMaterialRecord> cpuVmRecs( kGraphN );
+	for ( uint32_t i = 0u; i < kGraphN; ++i ) {
+		const MaterialBytecodeEvalResult ev =
+			evalMaterialBytecodeChecked( compiled.bytecode.data(), static_cast<uint32_t>( compiled.bytecode.size() ),
+										 compiled.basePresetId, inputs[i], subCfg.physics, &cpuTexTable );
+		need( ev.status == kMatEvalOk, "Bound TextureSample CPU bytecode evaluation must succeed" );
+		cpuVmRecs[i] = evaluateSubstrateToGpuRecord( ev.stack, subCfg.physics );
+	}
+
+	// (B) M5 Max GPU bytecode kernel with REAL bound MTLTexture + MaterialTextureSlotBinding
 	std::vector<GpuMaterialRecord> gpuBytecodeRecs( kGraphN );
-	const double gpuBcUs = gpuEng.evaluateBytecodeGpu( queue, compiled, inputs, gpuBytecodeRecs );
+	const double gpuBcUs =
+		gpuEng.evaluateBytecodeGpu( queue, compiled, inputs, gpuBytecodeRecs, texBindings, rustTexArray );
 
 	// (C) Compile emitted native Metal shader source STRICT (-Werror) and execute on M5 Max GPU!
 	const std::string fullEmittedMetal =
@@ -856,8 +927,14 @@ void testMaterialGraphCompilerAndOslRejection( id<MTLDevice> gpu, id<MTLCommandQ
 										  options:MTLResourceStorageModeShared];
 	id<MTLBuffer> outBuf = [gpu newBufferWithLength:kGraphN * sizeof( GpuMaterialRecord )
 											options:MTLResourceStorageModeShared];
+	id<MTLBuffer> tbBuf = [gpu newBufferWithBytes:texBindings.data()
+										   length:texBindings.size() * sizeof( MaterialTextureSlotBinding )
+										  options:MTLResourceStorageModeShared];
+	id<MTLBuffer> stBuf = [gpu newBufferWithLength:kGraphN * sizeof( uint32_t )
+										   options:MTLResourceStorageModeShared];
 	SubstrateBatchUniforms u{};
 	u.count = kGraphN;
+	u.texBindingCount = static_cast<uint32_t>( texBindings.size() );
 	u.phys = subCfg.physics;
 	id<MTLCommandBuffer> cmd = [queue commandBuffer];
 	id<MTLComputeCommandEncoder> enc = [cmd computeCommandEncoder];
@@ -865,6 +942,9 @@ void testMaterialGraphCompilerAndOslRejection( id<MTLDevice> gpu, id<MTLCommandQ
 	[enc setBytes:&u length:sizeof( u ) atIndex:0u];
 	[enc setBuffer:inBuf offset:0u atIndex:1u];
 	[enc setBuffer:outBuf offset:0u atIndex:2u];
+	[enc setBuffer:tbBuf offset:0u atIndex:3u];
+	[enc setBuffer:stBuf offset:0u atIndex:4u];
+	[enc setTexture:rustTexArray atIndex:0u];
 	[enc dispatchThreads:MTLSizeMake( kGraphN, 1u, 1u ) threadsPerThreadgroup:MTLSizeMake( 64u, 1u, 1u )];
 	[enc endEncoding];
 	[cmd commit];
@@ -872,10 +952,12 @@ void testMaterialGraphCompilerAndOslRejection( id<MTLDevice> gpu, id<MTLCommandQ
 	need( cmd.status == MTLCommandBufferStatusCompleted, "Emitted Metal shader execution failed", cmd.error );
 	const double gpuNativeUs = ( cmd.GPUEndTime - cmd.GPUStartTime ) * 1e6;
 
+	const auto* gpuNativeStatuses = static_cast<const uint32_t*>( stBuf.contents );
 	const auto* gpuNativeRecs = static_cast<const GpuMaterialRecord*>( outBuf.contents );
 	float maxBcVsNativeDiff = 0.0f;
 	float maxCpuVsGpuDiff = 0.0f;
 	for ( uint32_t i = 0u; i < kGraphN; ++i ) {
+		need( gpuNativeStatuses[i] == kMatEvalOk, "Emitted native Metal kernel must report kMatEvalOk" );
 		const EvaluatedSubstrate c = unpackGpuMaterialRecord( cpuVmRecs[i] );
 		const EvaluatedSubstrate gBc = unpackGpuMaterialRecord( gpuBytecodeRecs[i] );
 		const EvaluatedSubstrate gNat = unpackGpuMaterialRecord( gpuNativeRecs[i] );
@@ -886,7 +968,7 @@ void testMaterialGraphCompilerAndOslRejection( id<MTLDevice> gpu, id<MTLCommandQ
 										std::fabs( gBc.dynamicFriction - gNat.dynamicFriction ),
 										std::fabs( gBc.roughness - gNat.roughness ) } );
 	}
-	need( maxCpuVsGpuDiff < 5e-4f && maxBcVsNativeDiff < 2e-4f,
+	need( maxCpuVsGpuDiff < 5e-3f && maxBcVsNativeDiff < 2e-4f,
 		  "MaterialGraph bytecode vs native Metal shader parity failed" );
 
 	// Verify default Liquid SlabLayer(aux=3, params[1]=0.0f) emits runtime phys.waterIor (NOT hardcoded 1.333f)

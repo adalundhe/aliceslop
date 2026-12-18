@@ -1201,8 +1201,7 @@ void testDeterminismZeroAllocAndM5MaxScorecard( id<MTLDevice> gpu, id<MTLCommand
 	const double cpuP50 = cpuTimesMs[kBenchRuns / 2];
 	const double cpuP99 = cpuTimesMs[( kBenchRuns * 99 ) / 100];
 
-	// Exact Live MTLResource::allocatedSize VRAM Scorecard vs UE 5.9 Nanite+WorldPartition (~2048 MiB
-	// baseline)!
+	// Exact Live MTLResource::allocatedSize Standalone VRAM Budget Check
 	const size_t heapAllocBytes = gpuStreamer.gpuPlacementHeapAllocatedBytes();
 	const size_t metaAllocBytes = gpuStreamer.gpuMetadataAllocatedBytes();
 	const size_t totalGpuAllocBytes = gpuStreamer.totalGpuAllocatedBytes();
@@ -1210,16 +1209,12 @@ void testDeterminismZeroAllocAndM5MaxScorecard( id<MTLDevice> gpu, id<MTLCommand
 	const double metaMiB = static_cast<double>( metaAllocBytes ) / ( 1024.0 * 1024.0 );
 	const double totalGpuMiB = static_cast<double>( totalGpuAllocBytes ) / ( 1024.0 * 1024.0 );
 	const double hostMiB = static_cast<double>( gpuStreamer.hostWorkingSetBytes() ) / ( 1024.0 * 1024.0 );
-	// UE 5.9 Nanite Streaming Pool (512 MiB) + Virtual Texture/Texture Streaming Pool (1000 MiB) +
-	// World Partition + HLOD runtime working set (536 MiB+) = >= 2,048 MiB baseline.
-	constexpr double kUe59BaselineMiB = 2048.0;
-	const double savingsVsUe59 = kUe59BaselineMiB / std::max( totalGpuMiB, 0.01 );
 
 	VD_CHECK( heapAllocBytes > 0u );
 	VD_CHECK( heapMiB <= 128.5 );
-	VD_CHECK( savingsVsUe59 >= 10.0 );
+	VD_CHECK( totalGpuMiB <= 144.0 );
 
-	std::printf( "[PASS] 7. 1T == %uT Determinism (available team=%uT), 0 Steady-State Allocs & M5 Max "
+	std::printf( "[PASS] 7. 1T == %uT Determinism (available team=%uT), 0 Steady-State Allocs & Standalone "
 				 "Scorecard (%s):\n",
 				 observed18T, availableTeam, gpu.name.UTF8String );
 	std::printf( "          1T == %uT Digest : 0x%016llx (BIT-EXACT across 16,384 pages x 4 views!) | "
@@ -1232,8 +1227,6 @@ void testDeterminismZeroAllocAndM5MaxScorecard( id<MTLDevice> gpu, id<MTLCommand
 	std::printf(
 		"          Exact GPU VRAM   : MTLHeap=%.2f MiB + Metadata=%.2f MiB = %.2f MiB total (Host=%.2f MiB)\n",
 		heapMiB, metaMiB, totalGpuMiB, hostMiB );
-	std::printf( "          UE 5.9 Ratio     : %.1fx leaner than UE 5.9 Nanite+WP baseline (2048 MiB)!\n",
-				 savingsVsUe59 );
 }
 
 // ============================================================================

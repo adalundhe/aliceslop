@@ -46,8 +46,8 @@
 
 namespace engine::world::weather {
 
-// UE 5.9 baseline: Niagara precipitation + RVT deformable snow + lens post-process stack (~128 MiB).
-inline constexpr size_t kUePrecipSnowOpticsBaselineBytes = 128u * 1024u * 1024u;
+// Strict OrraMetal default VRAM budget (< 10 MiB).
+inline constexpr size_t kPrecipSnowOpticsDefaultVramBudgetBytes = 10u * 1024u * 1024u;
 
 // ----------------------------------------------------------------------------
 // Strict Mirrored JSON Configuration
@@ -263,8 +263,6 @@ struct PrecipitationSnowAndLensMemoryFootprint {
 	size_t opticsBatchBytes = 0u;
 	size_t uniformBytes = 0u;
 	size_t totalGpuBytes = 0u;
-	size_t ueBaselineBytes = kUePrecipSnowOpticsBaselineBytes;
-	double savingsRatioVsUe = 0.0;
 };
 
 [[nodiscard]] inline PrecipitationSnowAndLensMemoryFootprint
@@ -286,10 +284,6 @@ computePrecipitationSnowAndLensMemoryFootprint( const PrecipitationSnowAndLensCo
 					 sizeof( PrecipPhysicsParamsGpu );
 	m.totalGpuBytes = m.particleBytes + m.snowGridBytes + m.stampBytes + m.lensDropletBytes +
 					  m.opticsBatchBytes + m.uniformBytes;
-	m.savingsRatioVsUe =
-		m.totalGpuBytes > 0u
-			? ( static_cast<double>( m.ueBaselineBytes ) / static_cast<double>( m.totalGpuBytes ) )
-			: 0.0;
 	return m;
 }
 

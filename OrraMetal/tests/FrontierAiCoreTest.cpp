@@ -1070,48 +1070,32 @@ void testStrictOptInComposition() {
 }
 
 // ============================================================================
-// 7. Exact Memory Footprint Summary vs UE 5.9 (>= 20x Lower Memory Proof!)
+// 7. Standalone Memory Footprint Budget Verification
 // ============================================================================
-void testMemoryFootprintVsUe59() {
-	// Conservative UE 5.9 baseline references for equivalent 4 subsystems:
-	//   - Dense 5-layer float Influence/EQS spatial grid (256x256x5x4 B + UObject/TMap): ~1,310,720 B (1.25
-	//   MiB)
-	//   - Per-agent Utility + Opponent Blackboard + BT/StateTree + NNE tensor instance:  ~12,288 B (12
-	//   KiB/agent)
-	//   - MCTS / Search node allocator with heap-allocated UObject / TArray children:    ~262,144 B (256
-	//   KiB/pool)
-	//   - UE NNE / ONNX Runtime FP32 policy + session arena overhead:                    ~524,288 B (512 KiB)
-	constexpr size_t kUe59DistrictGridBytes = 1310720u;
-	constexpr size_t kUe59PerAgentAiBytes = 12288u;
-	constexpr size_t kUe59MctsPoolBytes = 262144u;
-	constexpr size_t kUe59NeuralPolicyBytes = 524288u;
+void testMemoryFootprintBudget() {
+	constexpr size_t kMaxDistrictGridBytes = 64u * 1024u;
+	constexpr size_t kMaxPerAgentAiBytes = 512u;
+	constexpr size_t kMaxMctsPoolBytes = 12u * 1024u;
+	constexpr size_t kMaxNeuralPolicyBytes = 24u * 1024u;
 
 	const size_t orraPerAgentOptInAll = sizeof( UtilitySelectorState ) + sizeof( OpponentHabitModel ) +
-										sizeof( GruHiddenState ); // 24 + 64 + 128 = 216 B!
+										sizeof( GruHiddenState );
 
-	const double districtRatio = double( kUe59DistrictGridBytes ) / double( gBench.districtBytes );
-	const double perAgentRatio = double( kUe59PerAgentAiBytes ) / double( orraPerAgentOptInAll );
-	const double mctsPoolRatio = double( kUe59MctsPoolBytes ) / double( gBench.mctsPoolBytes );
-	const double neuralPolicyRatio = double( kUe59NeuralPolicyBytes ) / double( gBench.gruPolicyBytes );
+	require( gBench.districtBytes <= kMaxDistrictGridBytes, "InfluenceMap district exceeded 64 KiB budget" );
+	require( orraPerAgentOptInAll <= kMaxPerAgentAiBytes, "Per-agent opt-in AI state exceeded 512 B budget" );
+	require( gBench.mctsPoolBytes <= kMaxMctsPoolBytes, "MCTS fixed node pool exceeded 12 KiB budget" );
+	require( gBench.gruPolicyBytes <= kMaxNeuralPolicyBytes, "Shared INT8 neural policy exceeded 24 KiB budget" );
 
-	require( districtRatio >= 20.0, "InfluenceMap district must be >= 20x smaller than UE 5.9!" );
-	require( perAgentRatio >= 20.0, "Per-agent opt-in AI state must be >= 20x smaller than UE 5.9!" );
-	require( mctsPoolRatio >= 20.0, "MCTS fixed node pool must be >= 20x smaller than UE 5.9!" );
-	require( neuralPolicyRatio >= 20.0, "Shared INT8 neural policy must be >= 20x smaller than UE 5.9!" );
-
-	std::printf( "[PASS] 7. Exact Memory Footprint vs UE 5.9 (>= 20x Reduction Verified):\n"
-				 "       bytes/district        = %zu B (%.2f KiB)  vs UE 5.9 ~1,280 KiB  [%.1fx smaller]\n"
-				 "       bytes/agent-habit     = %zu B (UtilityState=%zu B, GruHidden=%zu B, All-3=%zu B vs "
-				 "~12 KiB -> %.1fx smaller)\n"
-				 "       bytes/MCTS-pool       = %zu B (%.2f KiB; MctsNode=%zu B) vs ~256 KiB [%.1fx smaller]\n"
-				 "       bytes/neural-policy   = MLP=%zu B (%.2f KiB), GRU=%zu B (%.2f KiB) shared across "
-				 "1000s of agents [%.1fx smaller]\n",
-				 gBench.districtBytes, double( gBench.districtBytes ) / 1024.0, districtRatio,
-				 gBench.habitModelBytes, sizeof( UtilitySelectorState ), gBench.gruHiddenBytes,
-				 orraPerAgentOptInAll, perAgentRatio, gBench.mctsPoolBytes,
-				 double( gBench.mctsPoolBytes ) / 1024.0, gBench.mctsNodeBytes, mctsPoolRatio,
+	std::printf( "[PASS] 7. Standalone Memory Footprint Budget:\n"
+				 "       bytes/district        = %zu B (%.2f KiB <= 64 KiB)\n"
+				 "       bytes/agent-habit     = %zu B (UtilityState=%zu B, GruHidden=%zu B, All-3=%zu B <= 512 B)\n"
+				 "       bytes/MCTS-pool       = %zu B (%.2f KiB; MctsNode=%zu B <= 12 KiB)\n"
+				 "       bytes/neural-policy   = MLP=%zu B (%.2f KiB), GRU=%zu B (%.2f KiB <= 24 KiB)\n",
+				 gBench.districtBytes, double( gBench.districtBytes ) / 1024.0, gBench.habitModelBytes,
+				 sizeof( UtilitySelectorState ), gBench.gruHiddenBytes, orraPerAgentOptInAll,
+				 gBench.mctsPoolBytes, double( gBench.mctsPoolBytes ) / 1024.0, gBench.mctsNodeBytes,
 				 gBench.mlpPolicyBytes, double( gBench.mlpPolicyBytes ) / 1024.0, gBench.gruPolicyBytes,
-				 double( gBench.gruPolicyBytes ) / 1024.0, neuralPolicyRatio );
+				 double( gBench.gruPolicyBytes ) / 1024.0 );
 }
 
 } // namespace
@@ -1129,7 +1113,7 @@ int main() {
 	testTacticalLookahead();
 	testTinyNeuralAi();
 	testStrictOptInComposition();
-	testMemoryFootprintVsUe59();
+	testMemoryFootprintBudget();
 
 	std::printf( "=== ALL 7 FRONTIER AI CORE SUITES PASSED (0 ERRORS, 0 STEADY-STATE ALLOCS) ===\n" );
 	return 0;

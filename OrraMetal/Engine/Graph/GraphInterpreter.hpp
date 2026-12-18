@@ -1,6 +1,9 @@
 #pragma once
 
+#include "Engine/Core/EventBus.hpp"
+#include "Engine/Core/SystemScheduler.hpp"
 #include "Engine/Graph/GraphCompiler.hpp"
+#include "Engine/Scripting/OrraScriptCompiler.hpp"
 
 #include <algorithm>
 #include <array>
@@ -9,6 +12,8 @@
 #include <cstdint>
 #include <cstring>
 #include <limits>
+#include <memory>
+#include <optional>
 #include <simd/simd.h>
 #include <sstream>
 #include <string>
@@ -112,6 +117,185 @@ struct SingleEvalResult {
 struct ReverseAdResult {
 	std::unordered_map<std::string, LiteralValue> primalOutputs{};
 	std::unordered_map<std::string, LiteralValue> inputGrads{};
+};
+
+// ============================================================================
+// Unified Zero-Allocation SandboxedScriptVm Gameplay Graph Runtime Instance
+// ============================================================================
+
+struct GameplayRuntimeInstance {
+	std::string graphName{};
+	engine::core::extensibility::VmProgram vmProgram{};
+	GameplayVmLayout vmLayout{};
+	engine::core::extensibility::SandboxedScriptVm vm{};
+	engine::core::extensibility::VmContext vmCtx{};
+	std::unique_ptr<const GameplayHostBridge*> activeHostSlot{};
+
+	std::vector<GameplayNodeState> nodeStates{};
+	std::vector<GameplayNodeState> initialNodeStates{};
+	std::vector<LiteralValue> outputs{};
+	std::vector<std::string> inputNames{};
+	std::vector<ValueType> inputTypes{};
+	std::vector<std::string> outputNames{};
+	std::vector<std::string> stateNodeNames{};
+	std::vector<uint32_t> stateNodeIndices{};
+	std::vector<std::string> blendSpringNames{};
+
+	engine::core::extensibility::VmStatus lastVmStatus = engine::core::extensibility::VmStatus::Ready;
+	uint32_t lastFaultPc = 0u;
+	uint64_t lastInstructionsExecuted = 0ull;
+
+	[[nodiscard]] size_t inputCount() const noexcept { return inputNames.size(); }
+	[[nodiscard]] size_t outputCount() const noexcept { return outputNames.size(); }
+	[[nodiscard]] size_t nodeStateCount() const noexcept { return nodeStates.size(); }
+
+	[[nodiscard]] std::optional<uint32_t> findInputIndex( std::string_view name ) const noexcept {
+		for ( size_t i = 0u; i < inputNames.size(); ++i ) {
+			if ( inputNames[i] == name )
+				return static_cast<uint32_t>( i );
+		}
+		return std::nullopt;
+	}
+
+	[[nodiscard]] std::optional<uint32_t> findOutputIndex( std::string_view name ) const noexcept {
+		for ( size_t i = 0u; i < outputNames.size(); ++i ) {
+			if ( outputNames[i] == name )
+				return static_cast<uint32_t>( i );
+		}
+		return std::nullopt;
+	}
+
+	[[nodiscard]] std::optional<uint32_t> findNodeStateIndex( std::string_view nodeName ) const noexcept {
+		for ( size_t i = 0u; i < stateNodeNames.size(); ++i ) {
+			if ( stateNodeNames[i] == nodeName )
+				return stateNodeIndices[i];
+		}
+		return std::nullopt;
+	}
+
+	void writeSlotToMemory( uint32_t byteOffset, const LiteralValue& value ) noexcept {
+		auto& mem = vmCtx.linearMemory;
+		if ( value.type == ValueType::Float3 ) {
+			if ( static_cast<size_t>( byteOffset ) + 24u > mem.size() )
+				return;
+			const double v[3] = { static_cast<double>( value.f32x3[0] ), static_cast<double>( value.f32x3[1] ),
+								  static_cast<double>( value.f32x3[2] ) };
+			std::memcpy( mem.data() + byteOffset, v, 24u );
+		} else if ( value.type == ValueType::Float ) {
+			if ( static_cast<size_t>( byteOffset ) + 8u > mem.size() )
+				return;
+			const double d = static_cast<double>( value.f32 );
+			std::memcpy( mem.data() + byteOffset, &d, 8u );
+		} else if ( value.type == ValueType::Uint ) {
+			if ( static_cast<size_t>( byteOffset ) + 8u > mem.size() )
+				return;
+			const uint64_t u = static_cast<uint64_t>( value.u32 );
+			std::memcpy( mem.data() + byteOffset, &u, 8u );
+		} else {
+			if ( static_cast<size_t>( byteOffset ) + 8u > mem.size() )
+				return;
+			const uint64_t b = value.b ? 1ull : 0ull;
+			std::memcpy( mem.data() + byteOffset, &b, 8u );
+		}
+	}
+
+	[[nodiscard]] LiteralValue readSlotFromMemory( uint32_t byteOffset, ValueType type ) const noexcept {
+		const auto& mem = vmCtx.linearMemory;
+		if ( type == ValueType::Float3 ) {
+			if ( static_cast<size_t>( byteOffset ) + 24u > mem.size() )
+				return LiteralValue::makeFloat3( 0.0f, 0.0f, 0.0f );
+			double v[3] = { 0.0, 0.0, 0.0 };
+			std::memcpy( v, mem.data() + byteOffset, 24u );
+			return LiteralValue::makeFloat3( static_cast<float>( v[0] ), static_cast<float>( v[1] ),
+											 static_cast<float>( v[2] ) );
+		}
+		if ( type == ValueType::Float ) {
+			if ( static_cast<size_t>( byteOffset ) + 8u > mem.size() )
+				return LiteralValue::makeFloat( 0.0f );
+			double d = 0.0;
+			std::memcpy( &d, mem.data() + byteOffset, 8u );
+			return LiteralValue::makeFloat( static_cast<float>( d ) );
+		}
+		if ( type == ValueType::Uint ) {
+			if ( static_cast<size_t>( byteOffset ) + 8u > mem.size() )
+				return LiteralValue::makeUint( 0u );
+			uint64_t u = 0ull;
+			std::memcpy( &u, mem.data() + byteOffset, 8u );
+			return LiteralValue::makeUint( static_cast<uint32_t>( u ) );
+		}
+		if ( static_cast<size_t>( byteOffset ) + 8u > mem.size() )
+			return LiteralValue::makeBool( false );
+		uint64_t b = 0ull;
+		std::memcpy( &b, mem.data() + byteOffset, 8u );
+		return LiteralValue::makeBool( b != 0ull );
+	}
+
+	bool setInput( uint32_t index, const LiteralValue& value ) noexcept {
+		if ( index >= inputTypes.size() || index >= vmLayout.inputs.size() || value.type != inputTypes[index] )
+			return false;
+		writeSlotToMemory( vmLayout.inputs[index].byteOffset, value );
+		return true;
+	}
+
+	// Exact double-precision float input setter (preserves sub-microsecond dt for Delay nodes).
+	bool setInputF64( uint32_t index, double value ) noexcept {
+		if ( index >= inputTypes.size() || index >= vmLayout.inputs.size() || inputTypes[index] != ValueType::Float )
+			return false;
+		const uint32_t off = vmLayout.inputs[index].byteOffset;
+		if ( static_cast<size_t>( off ) + 8u > vmCtx.linearMemory.size() )
+			return false;
+		std::memcpy( vmCtx.linearMemory.data() + off, &value, 8u );
+		return true;
+	}
+
+	[[nodiscard]] const LiteralValue& output( uint32_t index ) const noexcept { return outputs[index]; }
+
+	[[nodiscard]] const GameplayNodeState& nodeState( uint32_t stateIndex ) const noexcept {
+		return nodeStates[stateIndex];
+	}
+
+	[[nodiscard]] GameplayNodeState& mutableNodeState( uint32_t stateIndex ) noexcept {
+		return nodeStates[stateIndex];
+	}
+
+	void resetState() noexcept {
+		for ( size_t i = 0u; i < nodeStates.size() && i < initialNodeStates.size(); ++i )
+			nodeStates[i] = initialNodeStates[i];
+		if ( !nodeStates.empty() &&
+			 static_cast<size_t>( vmLayout.statesBase ) + nodeStates.size() * sizeof( GameplayNodeState ) <=
+				 vmCtx.linearMemory.size() ) {
+			std::memcpy( vmCtx.linearMemory.data() + vmLayout.statesBase, nodeStates.data(),
+						 nodeStates.size() * sizeof( GameplayNodeState ) );
+		}
+	}
+
+	[[nodiscard]] std::optional<double> earliestDelayRemainingSec() const noexcept {
+		bool found = false;
+		double earliest = std::numeric_limits<double>::infinity();
+		for ( size_t i = 0u; i < vmLayout.stateNodeOps.size() && i < vmLayout.stateNodeIndices.size(); ++i ) {
+			if ( vmLayout.stateNodeOps[i] != NodeOp::Delay )
+				continue;
+			const uint32_t sIdx = vmLayout.stateNodeIndices[i];
+			if ( sIdx >= nodeStates.size() || !nodeStates[sIdx].delayActive )
+				continue;
+			const double rem = std::max( 0.0, nodeStates[sIdx].delayTargetSec - nodeStates[sIdx].delayElapsedSec );
+			if ( rem < earliest ) {
+				earliest = rem;
+				found = true;
+			}
+		}
+		return found ? std::optional<double>( earliest ) : std::nullopt;
+	}
+
+	[[nodiscard]] std::string faultNodeName( uint32_t pc ) const {
+		if ( pc < vmLayout.vmPcToNodeId.size() ) {
+			const uint32_t nid = vmLayout.vmPcToNodeId[pc];
+			if ( nid < vmLayout.nodeNamesById.size() ) {
+				return vmLayout.nodeNamesById[nid];
+			}
+		}
+		return "<graph>";
+	}
 };
 
 // Exact IEEE-754 binary32 ULP distance (treats -0.0f == +0.0f; NaN returns UINT32_MAX).
@@ -820,12 +1004,487 @@ public:
 	}
 
 	// ========================================================================
+	// Zero-Allocation Gameplay Graph Runtime (Prepare & Lockless Step)
+	// ========================================================================
+
+	[[nodiscard]] static LiteralValue defaultLiteralFor( ValueType t ) noexcept {
+		switch ( t ) {
+			case ValueType::Float:
+				return LiteralValue::makeFloat( 0.0f );
+			case ValueType::Float3:
+				return LiteralValue::makeFloat3( 0.0f, 0.0f, 0.0f );
+			case ValueType::Uint:
+				return LiteralValue::makeUint( 0u );
+			case ValueType::Bool:
+				return LiteralValue::makeBool( false );
+		}
+		return LiteralValue::makeFloat( 0.0f );
+	}
+
+	// ========================================================================
+	// Unified SandboxedScriptVm Syscall Handlers & Gameplay Graph Runtime
+	// ========================================================================
+
+	[[nodiscard]] static std::string_view readVmStringSlice( std::span<const uint8_t> mem, uint64_t packed ) noexcept {
+		const uint32_t off = static_cast<uint32_t>( packed >> 32u );
+		const uint32_t len = static_cast<uint32_t>( packed & 0xFFFFFFFFull );
+		if ( len == 0u || static_cast<size_t>( off ) + static_cast<size_t>( len ) > mem.size() )
+			return {};
+		return std::string_view( reinterpret_cast<const char*>( mem.data() + off ), len );
+	}
+
+	static engine::core::extensibility::VmStatus
+	onVmEcsHasComponent( engine::core::extensibility::VmSyscallContext& ctx, void* ud ) noexcept {
+		using namespace engine::core::extensibility;
+		const GameplayHostBridge* host = ud ? *static_cast<const GameplayHostBridge**>( ud ) : nullptr;
+		if ( !host ) {
+			ctx.setI64( 0u, 0 );
+			return VmStatus::Ready;
+		}
+		if ( ctx.regs[0] > static_cast<uint64_t>( std::numeric_limits<uint32_t>::max() ) ) {
+			ctx.setI64( 0u, 0 );
+			return VmStatus::Ready;
+		}
+		const uint32_t entId = static_cast<uint32_t>( ctx.regs[0] );
+		const std::string_view comp = readVmStringSlice( ctx.linearMemory, ctx.regs[1] );
+		const std::string_view fld = readVmStringSlice( ctx.linearMemory, ctx.regs[2] );
+		bool hasIt = false;
+		if ( host->hasComponent ) {
+			hasIt = host->hasComponent( host->userData, entId, comp, fld );
+		} else if ( host->getComponentChecked ) {
+			float tmp = 0.0f;
+			hasIt = ( host->getComponentChecked( host->userData, entId, comp, fld, tmp ) == EcsAccessStatus::Ok );
+		} else if ( host->getComponent ) {
+			float tmp = 0.0f;
+			hasIt = host->getComponent( host->userData, entId, comp, fld, tmp );
+		}
+		ctx.setI64( 0u, hasIt ? 1 : 0 );
+		return VmStatus::Ready;
+	}
+
+	static engine::core::extensibility::VmStatus
+	onVmEcsGet( engine::core::extensibility::VmSyscallContext& ctx, void* ud ) noexcept {
+		using namespace engine::core::extensibility;
+		const GameplayHostBridge* host = ud ? *static_cast<const GameplayHostBridge**>( ud ) : nullptr;
+		if ( !host )
+			return VmStatus::HostFault;
+		if ( ctx.regs[0] > static_cast<uint64_t>( std::numeric_limits<uint32_t>::max() ) )
+			return VmStatus::InvalidEntityId;
+		const uint32_t entId = static_cast<uint32_t>( ctx.regs[0] );
+		const std::string_view comp = readVmStringSlice( ctx.linearMemory, ctx.regs[1] );
+		const std::string_view fld = readVmStringSlice( ctx.linearMemory, ctx.regs[2] );
+		float val = 0.0f;
+		if ( host->getComponentChecked ) {
+			const EcsAccessStatus st = host->getComponentChecked( host->userData, entId, comp, fld, val );
+			if ( st == EcsAccessStatus::Ok ) {
+				ctx.setF64( 0u, static_cast<double>( val ) );
+				return VmStatus::Ready;
+			}
+			if ( st == EcsAccessStatus::InvalidEntityId )
+				return VmStatus::InvalidEntityId;
+			if ( st == EcsAccessStatus::MissingEntity )
+				return VmStatus::MissingEntity;
+			if ( st == EcsAccessStatus::MissingComponent || st == EcsAccessStatus::MissingField )
+				return VmStatus::MissingComponent;
+			return VmStatus::HostFault;
+		}
+		if ( host->getComponent ) {
+			if ( host->getComponent( host->userData, entId, comp, fld, val ) ) {
+				ctx.setF64( 0u, static_cast<double>( val ) );
+				return VmStatus::Ready;
+			}
+			return VmStatus::MissingComponent;
+		}
+		return VmStatus::HostFault;
+	}
+
+	static engine::core::extensibility::VmStatus
+	onVmEcsSet( engine::core::extensibility::VmSyscallContext& ctx, void* ud ) noexcept {
+		using namespace engine::core::extensibility;
+		const GameplayHostBridge* host = ud ? *static_cast<const GameplayHostBridge**>( ud ) : nullptr;
+		if ( !host )
+			return VmStatus::HostFault;
+		if ( ctx.regs[0] > static_cast<uint64_t>( std::numeric_limits<uint32_t>::max() ) )
+			return VmStatus::InvalidEntityId;
+		const uint32_t entId = static_cast<uint32_t>( ctx.regs[0] );
+		const std::string_view comp = readVmStringSlice( ctx.linearMemory, ctx.regs[1] );
+		const std::string_view fld = readVmStringSlice( ctx.linearMemory, ctx.regs[2] );
+		const float val = static_cast<float>( ctx.getF64( 3u ) );
+		if ( host->setComponentChecked ) {
+			const EcsAccessStatus st = host->setComponentChecked( host->userData, entId, comp, fld, val );
+			if ( st == EcsAccessStatus::Ok ) {
+				ctx.setI64( 0u, 1 );
+				return VmStatus::Ready;
+			}
+			if ( st == EcsAccessStatus::InvalidEntityId )
+				return VmStatus::InvalidEntityId;
+			if ( st == EcsAccessStatus::MissingEntity )
+				return VmStatus::MissingEntity;
+			if ( st == EcsAccessStatus::MissingComponent || st == EcsAccessStatus::MissingField )
+				return VmStatus::MissingComponent;
+			return VmStatus::HostFault;
+		}
+		if ( host->setComponent ) {
+			if ( host->setComponent( host->userData, entId, comp, fld, val ) ) {
+				ctx.setI64( 0u, 1 );
+				return VmStatus::Ready;
+			}
+			return VmStatus::MissingComponent;
+		}
+		return VmStatus::HostFault;
+	}
+
+	static engine::core::extensibility::VmStatus
+	onVmEventEmit( engine::core::extensibility::VmSyscallContext& ctx, void* ud ) noexcept {
+		using namespace engine::core::extensibility;
+		const GameplayHostBridge* host = ud ? *static_cast<const GameplayHostBridge**>( ud ) : nullptr;
+		if ( !host ) {
+			ctx.setI64( 0u, 0 );
+			return VmStatus::Ready;
+		}
+		if ( ctx.regs[1] > static_cast<uint64_t>( std::numeric_limits<uint32_t>::max() ) )
+			return VmStatus::InvalidEntityId;
+		const std::string_view evName = readVmStringSlice( ctx.linearMemory, ctx.regs[0] );
+		const uint32_t entId = static_cast<uint32_t>( ctx.regs[1] );
+		const double payload = ctx.getF64( 2u );
+		bool ok = false;
+		if ( host->eventRuntime && host->eventRuntime->bus ) {
+			const auto& rt = *host->eventRuntime;
+			const engine::scripting::ScriptSignalEvent sig =
+				engine::scripting::ScriptSignalEvent::make( evName, static_cast<int64_t>( entId ), payload );
+			auto pub = rt.bus->template tryPublish<engine::scripting::ScriptSignalEvent>(
+				rt.simTimeNs, rt.sourceDomain, sig, engine::ecs::Entity{}, rt.nextOrder(), 0u );
+			ok = bool( pub );
+		}
+		if ( host->emitEvent ) {
+			ok = host->emitEvent( host->userData, evName, entId, static_cast<float>( payload ) ) || ok;
+		}
+		ctx.setI64( 0u, ok ? 1 : 0 );
+		return VmStatus::Ready;
+	}
+
+	static engine::core::extensibility::VmStatus
+	onVmApplyImpulse( engine::core::extensibility::VmSyscallContext& ctx, void* ud ) noexcept {
+		using namespace engine::core::extensibility;
+		const GameplayHostBridge* host = ud ? *static_cast<const GameplayHostBridge**>( ud ) : nullptr;
+		if ( !host || !host->applyImpulse ) {
+			ctx.setI64( 0u, 0 );
+			return VmStatus::Ready;
+		}
+		if ( ctx.regs[0] > static_cast<uint64_t>( std::numeric_limits<uint32_t>::max() ) )
+			return VmStatus::InvalidEntityId;
+		const uint32_t entId = static_cast<uint32_t>( ctx.regs[0] );
+		const bool ok = host->applyImpulse( host->userData, entId, static_cast<float>( ctx.getF64( 1u ) ),
+											static_cast<float>( ctx.getF64( 2u ) ),
+											static_cast<float>( ctx.getF64( 3u ) ) );
+		ctx.setI64( 0u, ok ? 1 : 0 );
+		return VmStatus::Ready;
+	}
+
+	static engine::core::extensibility::VmStatus
+	onVmRaycastQuery( engine::core::extensibility::VmSyscallContext& ctx, void* ud ) noexcept {
+		using namespace engine::core::extensibility;
+		const GameplayHostBridge* host = ud ? *static_cast<const GameplayHostBridge**>( ud ) : nullptr;
+		const float maxD = static_cast<float>( ctx.getF64( 6u ) );
+		float hitD = maxD;
+		uint32_t hitE = 0u;
+		bool hit = false;
+		if ( host && host->raycastQuery ) {
+			hit = host->raycastQuery( host->userData, static_cast<float>( ctx.getF64( 0u ) ),
+									  static_cast<float>( ctx.getF64( 1u ) ), static_cast<float>( ctx.getF64( 2u ) ),
+									  static_cast<float>( ctx.getF64( 3u ) ), static_cast<float>( ctx.getF64( 4u ) ),
+									  static_cast<float>( ctx.getF64( 5u ) ), maxD, hitD, hitE );
+		}
+		ctx.setI64( 0u, hit ? 1 : 0 );
+		ctx.setF64( 1u, static_cast<double>( hit ? hitD : maxD ) );
+		ctx.setI64( 2u, static_cast<int64_t>( hit ? hitE : 0u ) );
+		return VmStatus::Ready;
+	}
+
+	static engine::core::extensibility::VmStatus
+	onVmPlayAnimTrigger( engine::core::extensibility::VmSyscallContext& ctx, void* ud ) noexcept {
+		using namespace engine::core::extensibility;
+		const GameplayHostBridge* host = ud ? *static_cast<const GameplayHostBridge**>( ud ) : nullptr;
+		if ( !host || !host->playAnimTrigger ) {
+			ctx.setI64( 0u, 0 );
+			return VmStatus::Ready;
+		}
+		if ( ctx.regs[0] > static_cast<uint64_t>( std::numeric_limits<uint32_t>::max() ) )
+			return VmStatus::InvalidEntityId;
+		const uint32_t entId = static_cast<uint32_t>( ctx.regs[0] );
+		const std::string_view trig = readVmStringSlice( ctx.linearMemory, ctx.regs[1] );
+		const float blend = static_cast<float>( ctx.getF64( 2u ) );
+		const bool ok = host->playAnimTrigger( host->userData, entId, trig, blend );
+		ctx.setI64( 0u, ok ? 1 : 0 );
+		return VmStatus::Ready;
+	}
+
+	static engine::core::extensibility::VmStatus
+	onVmCallScript( engine::core::extensibility::VmSyscallContext& ctx, void* ud ) noexcept {
+		using namespace engine::core::extensibility;
+		const GameplayHostBridge* host = ud ? *static_cast<const GameplayHostBridge**>( ud ) : nullptr;
+		const double fallback = ctx.getF64( 3u );
+		if ( !host || !host->callScript ) {
+			ctx.setF64( 0u, fallback );
+			return VmStatus::Ready;
+		}
+		const std::string_view fnName = readVmStringSlice( ctx.linearMemory, ctx.regs[0] );
+		const uint32_t nArgs = static_cast<uint32_t>( ctx.regs[1] );
+		const uint32_t argOff = static_cast<uint32_t>( ctx.regs[2] );
+		std::array<float, 16u> fArgs{};
+		const uint32_t clampedArgs = std::min<uint32_t>( nArgs, 16u );
+		for ( uint32_t i = 0u; i < clampedArgs; ++i ) {
+			const size_t off = static_cast<size_t>( argOff ) + static_cast<size_t>( i ) * 8u;
+			if ( off + 8u > ctx.linearMemory.size() )
+				return VmStatus::OutOfBounds;
+			double d = 0.0;
+			std::memcpy( &d, ctx.linearMemory.data() + off, 8u );
+			fArgs[i] = static_cast<float>( d );
+		}
+		float outRes = static_cast<float>( fallback );
+		if ( host->callScript( host->userData, fnName, clampedArgs > 0u ? fArgs.data() : nullptr, clampedArgs,
+							   outRes ) ) {
+			ctx.setF64( 0u, static_cast<double>( outRes ) );
+		} else {
+			ctx.setF64( 0u, fallback );
+		}
+		return VmStatus::Ready;
+	}
+
+	[[nodiscard]] GraphResult<GameplayRuntimeInstance>
+	prepareGameplayRuntime( const CompiledGraph& compiled ) const {
+		using namespace engine::core::extensibility;
+		const GraphAst& ast = compiled.ast;
+		const SsaProgram& ssa = compiled.ssa;
+
+		GameplayRuntimeInstance inst{};
+		inst.graphName = ast.name;
+		if ( compiled.gameplayVmLayout.valid && !compiled.gameplayVmProgram.code.empty() ) {
+			inst.vmProgram = compiled.gameplayVmProgram;
+			inst.vmLayout = compiled.gameplayVmLayout;
+		} else {
+			inst.vmProgram = GraphCompiler::emitGameplayVmProgram( ast, ssa, inst.vmLayout );
+		}
+		if ( !inst.vmLayout.valid || inst.vmProgram.code.empty() ) {
+			return graphErr<GameplayRuntimeInstance>(
+				CompileError::make( CompileErrorCode::SchemaError, "failed to lower gameplay graph to VmProgram" ) );
+		}
+
+		ScriptingVmConfig vcfg{};
+		vcfg.enabled = true;
+		vcfg.defaultGasLimit = 1000000ull;
+		vcfg.instructionGasCost = 1u;
+		vcfg.memoryOpGasCost = 1u;
+		vcfg.syscallGasCost = 1u;
+		vcfg.linearMemoryBytes = inst.vmLayout.requiredMemoryBytes;
+		vcfg.maxStackDepth = 1024u;
+		vcfg.maxCallDepth = 64u;
+		vcfg.trapOnNonFiniteFloat = true;
+
+		inst.vm = SandboxedScriptVm( vcfg, vmCapBits( VmCapability::AllGameplay ) );
+		if ( inst.vm.validateProgram( inst.vmProgram ) != VmStatus::Ready ) {
+			return graphErr<GameplayRuntimeInstance>( CompileError::make(
+				CompileErrorCode::SchemaError, "gameplay VmProgram failed SandboxedScriptVm validation" ) );
+		}
+		inst.activeHostSlot = std::make_unique<const GameplayHostBridge*>( nullptr );
+		void* slotPtr = inst.activeHostSlot.get();
+		inst.vm.registerSyscall( VmSyscallBinding{ gameplaySyscallId( GameplaySyscallId::EcsHasComponent ),
+												   vmCapBits( VmCapability::ReadWorldQuery ), &onVmEcsHasComponent,
+												   slotPtr } );
+		inst.vm.registerSyscall( VmSyscallBinding{ gameplaySyscallId( GameplaySyscallId::EcsGet ),
+												   vmCapBits( VmCapability::ReadWorldQuery ), &onVmEcsGet, slotPtr } );
+		inst.vm.registerSyscall( VmSyscallBinding{ gameplaySyscallId( GameplaySyscallId::EcsSet ),
+												   vmCapBits( VmCapability::WriteWorldState ), &onVmEcsSet, slotPtr } );
+		inst.vm.registerSyscall( VmSyscallBinding{ gameplaySyscallId( GameplaySyscallId::EventEmit ),
+												   vmCapBits( VmCapability::EmitGameplayEvent ), &onVmEventEmit,
+												   slotPtr } );
+		inst.vm.registerSyscall( VmSyscallBinding{ gameplaySyscallId( GameplaySyscallId::ApplyImpulse ),
+												   vmCapBits( VmCapability::WriteEntityImpulse ), &onVmApplyImpulse,
+												   slotPtr } );
+		inst.vm.registerSyscall( VmSyscallBinding{ gameplaySyscallId( GameplaySyscallId::RaycastQuery ),
+												   vmCapBits( VmCapability::ReadWorldQuery ), &onVmRaycastQuery,
+												   slotPtr } );
+		inst.vm.registerSyscall( VmSyscallBinding{ gameplaySyscallId( GameplaySyscallId::PlayAnimTrigger ),
+												   vmCapBits( VmCapability::WriteWorldState ), &onVmPlayAnimTrigger,
+												   slotPtr } );
+		inst.vm.registerSyscall( VmSyscallBinding{ gameplaySyscallId( GameplaySyscallId::CallScript ),
+												   vmCapBits( VmCapability::InvokeScriptHost ), &onVmCallScript,
+												   slotPtr } );
+
+		inst.vmCtx.initCapacity( vcfg );
+		inst.vmCtx.loadInitialData( inst.vmProgram );
+
+		inst.inputNames.reserve( ast.inputs.size() );
+		inst.inputTypes.reserve( ast.inputs.size() );
+		for ( size_t i = 0u; i < ast.inputs.size(); ++i ) {
+			inst.inputNames.push_back( ast.inputs[i].first );
+			inst.inputTypes.push_back( ast.inputs[i].second );
+			inst.writeSlotToMemory( inst.vmLayout.inputs[i].byteOffset, defaultLiteralFor( ast.inputs[i].second ) );
+		}
+
+		size_t bsIdx = 0u;
+		for ( const auto& st : ast.states ) {
+			inst.blendSpringNames.push_back( st.id );
+			inst.writeSlotToMemory( inst.vmLayout.blendSprings[bsIdx++].byteOffset,
+									LiteralValue::makeFloat( st.initial ? 1.0f : 0.0f ) );
+		}
+		for ( const auto& sp : ast.springs ) {
+			inst.blendSpringNames.push_back( sp.id );
+			inst.writeSlotToMemory( inst.vmLayout.blendSprings[bsIdx++].byteOffset,
+									LiteralValue::makeFloat( sp.initial ) );
+		}
+
+		inst.initialNodeStates.assign( inst.vmLayout.stateCount, GameplayNodeState{} );
+		inst.nodeStates.assign( inst.vmLayout.stateCount, GameplayNodeState{} );
+		if ( inst.vmLayout.stateCount > 0u ) {
+			const size_t stBytes = static_cast<size_t>( inst.vmLayout.stateCount ) * sizeof( GameplayNodeState );
+			std::memcpy( inst.initialNodeStates.data(), inst.vmCtx.linearMemory.data() + inst.vmLayout.statesBase,
+						 stBytes );
+			std::memcpy( inst.nodeStates.data(), inst.initialNodeStates.data(), stBytes );
+		}
+		inst.stateNodeNames = inst.vmLayout.stateNodeNames;
+		inst.stateNodeIndices = inst.vmLayout.stateNodeIndices;
+
+		inst.outputNames.reserve( inst.vmLayout.outputs.size() );
+		inst.outputs.reserve( inst.vmLayout.outputs.size() );
+		for ( const auto& o : inst.vmLayout.outputs ) {
+			inst.outputNames.push_back( o.name );
+			inst.outputs.push_back( defaultLiteralFor( o.type ) );
+		}
+
+		return graphOk<GameplayRuntimeInstance>( std::move( inst ) );
+	}
+
+	// Executes the compiled Gameplay VmProgram directly on SandboxedScriptVm (0 steady-state heap allocs).
+	static void stepGameplay( GameplayRuntimeInstance& inst, const GameplayHostBridge& host,
+							  std::optional<uint64_t> gasLimitOverride = std::nullopt ) noexcept {
+		using namespace engine::core::extensibility;
+		if ( !inst.activeHostSlot )
+			return;
+		const size_t stateBytes = inst.nodeStates.size() * sizeof( GameplayNodeState );
+		if ( stateBytes > 0u &&
+			 static_cast<size_t>( inst.vmLayout.statesBase ) + stateBytes <= inst.vmCtx.linearMemory.size() ) {
+			std::memcpy( inst.vmCtx.linearMemory.data() + inst.vmLayout.statesBase, inst.nodeStates.data(),
+						 stateBytes );
+		}
+
+		*inst.activeHostSlot = &host;
+		const VmExecutionResult vmRes =
+			inst.vm.executeInContext( inst.vmProgram, inst.vmCtx, false, gasLimitOverride, 0u, {}, true );
+		*inst.activeHostSlot = nullptr;
+
+		inst.lastVmStatus = vmRes.status;
+		inst.lastFaultPc = vmRes.finalPc;
+		inst.lastInstructionsExecuted = vmRes.instructionsExecuted;
+
+		if ( stateBytes > 0u &&
+			 static_cast<size_t>( inst.vmLayout.statesBase ) + stateBytes <= inst.vmCtx.linearMemory.size() ) {
+			std::memcpy( inst.nodeStates.data(), inst.vmCtx.linearMemory.data() + inst.vmLayout.statesBase,
+						 stateBytes );
+		}
+		for ( size_t i = 0u; i < inst.vmLayout.outputs.size() && i < inst.outputs.size(); ++i ) {
+			inst.outputs[i] = inst.readSlotFromMemory( inst.vmLayout.outputs[i].byteOffset, inst.vmLayout.outputs[i].type );
+		}
+	}
+
+	// Checked execution returning structured GameplayRuntimeError on MissingEntity, MissingComponent, OutOfGas, etc.
+	[[nodiscard]] static engine::fx::Result<engine::fx::Unit, GameplayRuntimeError>
+	stepGameplayChecked( GameplayRuntimeInstance& inst, const GameplayHostBridge& host,
+						 std::optional<uint64_t> gasLimitOverride = std::nullopt ) {
+		using engine::core::extensibility::VmStatus;
+		stepGameplay( inst, host, gasLimitOverride );
+		if ( inst.lastVmStatus != VmStatus::Halted ) {
+			GameplayRuntimeError err{};
+			err.vmStatus = inst.lastVmStatus;
+			err.graphName = inst.graphName;
+			err.nodeName = inst.faultNodeName( inst.lastFaultPc );
+			err.faultPc = inst.lastFaultPc;
+			if ( inst.lastVmStatus == VmStatus::MissingEntity ) {
+				err.detail = "ECS access failed: target entity does not exist or is not alive";
+			} else if ( inst.lastVmStatus == VmStatus::MissingComponent ) {
+				err.detail = "ECS access failed: target entity is missing requested component or field";
+			} else if ( inst.lastVmStatus == VmStatus::InvalidEntityId ) {
+				err.detail = "ECS access failed: entity ID is out of valid 32-bit range [0, UINT32_MAX]";
+			} else if ( inst.lastVmStatus == VmStatus::OutOfGas ) {
+				err.detail = "gameplay graph execution exceeded gas/instruction budget";
+			} else {
+				err.detail = "SandboxedScriptVm halted with status " +
+							 std::to_string( static_cast<uint32_t>( inst.lastVmStatus ) );
+			}
+			return engine::fx::Result<engine::fx::Unit, GameplayRuntimeError>::failure( std::move( err ) );
+		}
+		return engine::fx::Result<engine::fx::Unit, GameplayRuntimeError>::success( engine::fx::Unit{} );
+	}
+
+	// Composable typed Effect wrapper for gameplay graph execution on SandboxedScriptVm.
+	[[nodiscard]] static auto stepGameplayEffect( GameplayRuntimeInstance& inst, const GameplayHostBridge& host,
+												  std::optional<uint64_t> gasLimitOverride = std::nullopt ) {
+		return engine::fx::defer<engine::fx::Unit, GameplayRuntimeError, engine::fx::Unit>(
+			[&inst, host, gasLimitOverride](
+				const engine::fx::Unit& ) -> engine::fx::Result<engine::fx::Unit, GameplayRuntimeError> {
+				return stepGameplayChecked( inst, host, gasLimitOverride );
+			} );
+	}
+
+	// ========================================================================
 	// Single-Sample Convenience Evaluation
 	// ========================================================================
 
 	[[nodiscard]] GraphResult<SingleEvalResult>
 	evaluateSingle( const CompiledGraph& compiled,
-					const std::unordered_map<std::string, LiteralValue>& portValues ) const {
+					const std::unordered_map<std::string, LiteralValue>& portValues,
+					const GameplayHostBridge* host = nullptr ) const {
+		if ( compiled.ast.hasGameplayExecNodes ) {
+			auto prep = prepareGameplayRuntime( compiled );
+			if ( !prep )
+				return graphErr<SingleEvalResult>( std::move( prep ).error() );
+			GameplayRuntimeInstance inst = std::move( prep ).value();
+
+			std::unordered_set<std::string> stateSet;
+			for ( const auto& st : compiled.ast.states )
+				stateSet.insert( st.id );
+
+			for ( const auto& [port, lv] : portValues ) {
+				if ( const auto idx = inst.findInputIndex( port ); idx.has_value() ) {
+					if ( auto ok = validatePortLiteral( port, inst.inputTypes[*idx], lv, false ); !ok )
+						return graphErr<SingleEvalResult>( std::move( ok ).error() );
+					(void)inst.setInput( *idx, lv );
+					continue;
+				}
+				bool foundState = false;
+				for ( size_t si = 0u; si < inst.blendSpringNames.size(); ++si ) {
+					if ( inst.blendSpringNames[si] == port ) {
+						if ( auto ok = validatePortLiteral( port, ValueType::Float, lv, stateSet.contains( port ) );
+							 !ok )
+							return graphErr<SingleEvalResult>( std::move( ok ).error() );
+						inst.writeSlotToMemory( inst.vmLayout.blendSprings[si].byteOffset, lv );
+						foundState = true;
+						break;
+					}
+				}
+				if ( !foundState ) {
+					return graphErr<SingleEvalResult>( CompileError::make(
+						CompileErrorCode::SchemaError, "unknown preview input '" + port + "'", port ) );
+				}
+			}
+
+			const GameplayHostBridge emptyHost{};
+			stepGameplay( inst, host != nullptr ? *host : emptyHost );
+
+			SingleEvalResult out{};
+			for ( size_t i = 0u; i < inst.outputNames.size(); ++i )
+				out.outputs.emplace( inst.outputNames[i], inst.outputs[i] );
+			for ( const auto& w : inst.vmLayout.wires ) {
+				out.wireTrace.emplace( w.name, inst.readSlotFromMemory( w.byteOffset, w.type ) );
+			}
+			for ( const auto& [wName, wVal] : compiled.ssa.origin.wireOrder ) {
+				if ( wVal.kind == IrValKind::Const ) {
+					out.wireTrace.emplace( wName, wVal.constVal );
+				}
+			}
+			return graphOk<SingleEvalResult>( std::move( out ) );
+		}
+
 		TraceRequest req{};
 		req.initialValues = portValues;
 		req.sampleCount = 1u;
@@ -1504,6 +2163,234 @@ public:
 			oss << '\n';
 		}
 		return graphOk<std::string>( oss.str() );
+	}
+};
+
+// ============================================================================
+// Event- & Deadline-Driven Gameplay Graph System on SystemScheduler
+// ============================================================================
+
+class GameplayGraphSystem {
+	GameplayRuntimeInstance* instance_ = nullptr;
+	GameplayHostBridge host_{};
+	engine::events::EventCursor<engine::scripting::ScriptSignalEvent> signalCursor_{};
+	engine::scripting::EventFaultPolicy faultPolicy_ = engine::scripting::EventFaultPolicy::QuarantineAndYield;
+	uint64_t triggerEventHash_ = 0ull;
+	bool filterByEventName_ = false;
+	bool ignoreSelfDomainEvents_ = true;
+	std::optional<uint32_t> triggerInputIdx_{};
+	std::optional<uint32_t> entityIdInputIdx_{};
+	std::optional<uint32_t> payloadInputIdx_{};
+	std::optional<uint32_t> dtInputIdx_{};
+	std::optional<uint64_t> gasLimitOverride_{};
+	engine::events::SimTimeNs lastStepNs_ = 0ull;
+	bool hasLastStepNs_ = false;
+	uint64_t ticksExecuted_ = 0ull;
+	uint64_t eventsProcessed_ = 0ull;
+	uint64_t quarantinedEvents_ = 0ull;
+	engine::scripting::FaultedSignalRecord lastFaultedSignal_{};
+
+	[[nodiscard]] static engine::events::SimTimeNs secondsToNs( double sec ) noexcept {
+		if ( !std::isfinite( sec ) || sec <= 0.0 )
+			return 0ull;
+		const double scaled = sec * 1e9;
+		return static_cast<engine::events::SimTimeNs>( std::llround( scaled ) );
+	}
+
+	[[nodiscard]] engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>
+	stepTick( const engine::tick::TickEnv& env ) noexcept {
+		using namespace engine::tick;
+		using engine::core::extensibility::VmStatus;
+		using engine::scripting::EventFaultPolicy;
+		using engine::scripting::FaultedSignalRecord;
+		using engine::scripting::ScriptSignalEvent;
+
+		const auto& clock = env.template get<TickClockView>();
+		const auto& evRt = env.template get<engine::events::EventRuntime>();
+		++ticksExecuted_;
+
+		if ( !instance_ ) {
+			return engine::fx::Result<TickOutcome, TickError>::success( TickOutcome::sleepUntilEvent() );
+		}
+
+		GameplayHostBridge activeHost = host_;
+		activeHost.eventRuntime = &evRt;
+
+		const double elapsedSec = ( hasLastStepNs_ && clock.simTimeNs >= lastStepNs_ )
+									  ? ( static_cast<double>( clock.simTimeNs - lastStepNs_ ) * 1e-9 )
+									  : 0.0;
+		bool ranForEvent = false;
+
+		// Peek EventBus signals and advance cursor ONE envelope at a time so any middle-event
+		// failure preserves the unprocessed suffix without dropping or double-processing events.
+		if ( evRt.bus != nullptr ) {
+			auto peeked = evRt.bus->template tryPeek<ScriptSignalEvent>( signalCursor_ );
+			if ( !peeked ) {
+				return engine::fx::Result<TickOutcome, TickError>::failure(
+					TickError::fromEvent( peeked.error(), clock.domain ) );
+			}
+			const auto& slice = peeked.value();
+			for ( size_t i = 0u; i < slice.size(); ++i ) {
+				const auto& envelope = slice[i];
+				if ( ignoreSelfDomainEvents_ && envelope.sourceDomain == clock.domain ) {
+					++signalCursor_.seen;
+					continue;
+				}
+				if ( filterByEventName_ && envelope.payload.nameHash != triggerEventHash_ ) {
+					++signalCursor_.seen;
+					continue;
+				}
+				// Validate 64-bit entityId range BEFORE narrowing to uint32_t (never silently truncate!).
+				if ( entityIdInputIdx_.has_value() ) {
+					if ( envelope.payload.entityId < 0 ||
+						 static_cast<uint64_t>( envelope.payload.entityId ) >
+							 static_cast<uint64_t>( std::numeric_limits<uint32_t>::max() ) ) {
+						if ( ranForEvent ) {
+							lastStepNs_ = clock.simTimeNs;
+							hasLastStepNs_ = true;
+						}
+						lastFaultedSignal_ = FaultedSignalRecord{
+							envelope.sequence, envelope.payload.nameHash, envelope.payload.entityId,
+							static_cast<uint32_t>( VmStatus::InvalidEntityId ), true };
+						if ( faultPolicy_ == EventFaultPolicy::QuarantineAndYield ) {
+							++signalCursor_.seen;
+							++quarantinedEvents_;
+						}
+						return engine::fx::Result<TickOutcome, TickError>::failure(
+							TickError{ TickErrorKind::DomainFault, engine::events::EventError::HandlerFault,
+									   clock.domain, static_cast<uint32_t>( VmStatus::InvalidEntityId ) } );
+					}
+					(void)instance_->setInput( *entityIdInputIdx_,
+											   LiteralValue::makeUint( static_cast<uint32_t>( envelope.payload.entityId ) ) );
+				}
+				if ( triggerInputIdx_.has_value() )
+					(void)instance_->setInput( *triggerInputIdx_, LiteralValue::makeBool( true ) );
+				if ( payloadInputIdx_.has_value() )
+					(void)instance_->setInputF64( *payloadInputIdx_, envelope.payload.payload );
+				if ( dtInputIdx_.has_value() ) {
+					// First event carries elapsed time since last tick if a Delay was already active; 0.0 otherwise.
+					const double evDt = ( !ranForEvent && instance_->earliestDelayRemainingSec().has_value() )
+											? elapsedSec
+											: 0.0;
+					(void)instance_->setInputF64( *dtInputIdx_, evDt );
+				}
+				GraphInterpreter::stepGameplay( *instance_, activeHost, gasLimitOverride_ );
+				++eventsProcessed_;
+				ranForEvent = true;
+				if ( instance_->lastVmStatus != VmStatus::Halted ) {
+					lastStepNs_ = clock.simTimeNs;
+					hasLastStepNs_ = true;
+					lastFaultedSignal_ = FaultedSignalRecord{
+						envelope.sequence, envelope.payload.nameHash, envelope.payload.entityId,
+						static_cast<uint32_t>( instance_->lastVmStatus ), true };
+					if ( faultPolicy_ == EventFaultPolicy::QuarantineAndYield ) {
+						++signalCursor_.seen;
+						++quarantinedEvents_;
+					}
+					const TickErrorKind kind = ( instance_->lastVmStatus == VmStatus::OutOfGas )
+												   ? TickErrorKind::BudgetExceeded
+												   : TickErrorKind::DomainFault;
+					return engine::fx::Result<TickOutcome, TickError>::failure(
+						TickError{ kind, engine::events::EventError::HandlerFault, clock.domain,
+								   static_cast<uint32_t>( instance_->lastVmStatus ) } );
+				}
+				++signalCursor_.seen;
+			}
+		}
+
+		if ( !ranForEvent && instance_->earliestDelayRemainingSec().has_value() ) {
+			if ( triggerInputIdx_.has_value() )
+				(void)instance_->setInput( *triggerInputIdx_, LiteralValue::makeBool( false ) );
+			if ( dtInputIdx_.has_value() )
+				(void)instance_->setInputF64( *dtInputIdx_, elapsedSec );
+			GraphInterpreter::stepGameplay( *instance_, activeHost, gasLimitOverride_ );
+			if ( instance_->lastVmStatus != VmStatus::Halted ) {
+				lastStepNs_ = clock.simTimeNs;
+				hasLastStepNs_ = true;
+				const TickErrorKind kind = ( instance_->lastVmStatus == VmStatus::OutOfGas )
+											   ? TickErrorKind::BudgetExceeded
+											   : TickErrorKind::DomainFault;
+				return engine::fx::Result<TickOutcome, TickError>::failure(
+					TickError{ kind, engine::events::EventError::HandlerFault, clock.domain,
+							   static_cast<uint32_t>( instance_->lastVmStatus ) } );
+			}
+		}
+
+		lastStepNs_ = clock.simTimeNs;
+		hasLastStepNs_ = true;
+
+		if ( const auto remSec = instance_->earliestDelayRemainingSec(); remSec.has_value() ) {
+			const engine::events::SimTimeNs wakeNs =
+				clock.simTimeNs + std::max<engine::events::SimTimeNs>( 1ull, secondsToNs( *remSec ) );
+			return engine::fx::Result<TickOutcome, TickError>::success( TickOutcome::wakeAt( wakeNs ) );
+		}
+		return engine::fx::Result<TickOutcome, TickError>::success( TickOutcome::sleepUntilEvent() );
+	}
+
+public:
+	explicit GameplayGraphSystem( GameplayRuntimeInstance& instance, GameplayHostBridge host = {} ) noexcept
+		: instance_( &instance ), host_( host ) {}
+
+	void setHostBridge( GameplayHostBridge host ) noexcept { host_ = host; }
+	void setGasLimit( std::optional<uint64_t> limit ) noexcept { gasLimitOverride_ = limit; }
+	void setIgnoreSelfDomainEvents( bool ignore ) noexcept { ignoreSelfDomainEvents_ = ignore; }
+	void setEventFaultPolicy( engine::scripting::EventFaultPolicy policy ) noexcept { faultPolicy_ = policy; }
+	[[nodiscard]] engine::scripting::EventFaultPolicy eventFaultPolicy() const noexcept { return faultPolicy_; }
+
+	void setTriggerEventFilter( std::string_view eventName ) noexcept {
+		triggerEventHash_ = engine::scripting::ScriptSignalEvent::hashName( eventName );
+		filterByEventName_ = true;
+	}
+
+	bool bindTriggerInput( std::string_view inputName ) noexcept {
+		triggerInputIdx_ = instance_ ? instance_->findInputIndex( inputName ) : std::nullopt;
+		return triggerInputIdx_.has_value();
+	}
+
+	bool bindEntityIdInput( std::string_view inputName ) noexcept {
+		entityIdInputIdx_ = instance_ ? instance_->findInputIndex( inputName ) : std::nullopt;
+		return entityIdInputIdx_.has_value();
+	}
+
+	bool bindPayloadInput( std::string_view inputName ) noexcept {
+		payloadInputIdx_ = instance_ ? instance_->findInputIndex( inputName ) : std::nullopt;
+		return payloadInputIdx_.has_value();
+	}
+
+	bool bindDtInput( std::string_view inputName ) noexcept {
+		dtInputIdx_ = instance_ ? instance_->findInputIndex( inputName ) : std::nullopt;
+		return dtInputIdx_.has_value();
+	}
+
+	void registerOn( engine::tick::SystemScheduler& scheduler, engine::events::EventBus& bus,
+					 engine::tick::DomainConfig cfg ) {
+		const std::string_view resolvedName = cfg.name.empty() ? std::string_view( "GameplayGraph" ) : cfg.name;
+		cfg.id = scheduler.resolveApplicationDomain( resolvedName, cfg.id );
+		cfg.name = resolvedName;
+		cfg.mode = engine::tick::TickMode::EventDriven;
+		cfg.rate = engine::tick::TickRate::eventDriven();
+		cfg.startAsleep = true;
+		bus.registerEvent<engine::scripting::ScriptSignalEvent>();
+		signalCursor_ = bus.subscribe<engine::scripting::ScriptSignalEvent>();
+		scheduler.registerEffectDomain(
+			cfg, engine::fx::defer<engine::tick::TickOutcome, engine::tick::TickError, engine::tick::TickEnv>(
+					 [this]( const engine::tick::TickEnv& env ) noexcept { return this->stepTick( env ); } ) );
+		scheduler.wakeOnEvent<engine::scripting::ScriptSignalEvent>( cfg.id );
+	}
+
+	[[nodiscard]] const engine::events::EventCursor<engine::scripting::ScriptSignalEvent>&
+	signalCursor() const noexcept {
+		return signalCursor_;
+	}
+	[[nodiscard]] size_t pendingEventCount( const engine::events::EventBus& bus ) const noexcept {
+		auto peeked = bus.tryPeek<engine::scripting::ScriptSignalEvent>( signalCursor_ );
+		return peeked ? peeked.value().size() : 0u;
+	}
+	[[nodiscard]] uint64_t ticksExecuted() const noexcept { return ticksExecuted_; }
+	[[nodiscard]] uint64_t eventsProcessed() const noexcept { return eventsProcessed_; }
+	[[nodiscard]] uint64_t quarantinedEventCount() const noexcept { return quarantinedEvents_; }
+	[[nodiscard]] const engine::scripting::FaultedSignalRecord& lastFaultedSignal() const noexcept {
+		return lastFaultedSignal_;
 	}
 };
 

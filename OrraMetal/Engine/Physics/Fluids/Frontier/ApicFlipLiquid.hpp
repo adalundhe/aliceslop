@@ -278,11 +278,6 @@ struct ApicLiquidMemoryFootprint {
 	size_t totalGpuBytes = 0u;
 	size_t mgpcgHierarchyBytes = 0u;
 	size_t secondaryAndEventBytes = 0u;
-	size_t ueNiagaraFlipParticleBytes =
-		0u; // UE 5.9 Niagara 3D FLIP (~512 B/particle effective with double-buf attrs & grid)
-	size_t ueNiagaraFlipTotalBytes = 0u;
-	double particleSavingsVsUe = 0.0;
-	double totalSavingsVsUe = 0.0;
 };
 
 [[nodiscard]] inline ApicLiquidMemoryFootprint
@@ -319,18 +314,6 @@ computeApicLiquidMemoryFootprint( const ApicFlipLiquidConfig& cfg ) noexcept {
 			( sizeof( ApicSurfaceDepositEventGpu ) + sizeof( ApicPressureImpulseEventGpu ) ) +
 		size_t( cfg.maxPhases ) * sizeof( ApicLiquidSpeciesGpu ) + sizeof( ApicSecondaryCountersGpu );
 
-	// UE 5.9 Niagara 3D FLIP baseline (Grid3D_FLIP_Fluid_Control_Emitter):
-	//   - Double-buffered GPU particle attributes (Pos, Vel, PrevVel, Color, Scale, Age, ID, Mass,
-	//     CellCoord, Affine/Extra >= 256 B/particle * 2 buffers = 512 B/particle).
-	//   - Dense 128^3+ FP32 MAC staggered grid (u,v,w ping-pong, solid SDF, liquid SDF, pressure
-	//     ping-pong, weight grids, vorticity >= 112 B/cell * 2M cells = 224 MiB).
-	m.ueNiagaraFlipParticleBytes = size_t( cfg.maxParticles ) * 512u;
-	const size_t ueFlipGridBytes = std::max<size_t>( nodes * 8u, 2097152u ) * 112u;
-	m.ueNiagaraFlipTotalBytes = m.ueNiagaraFlipParticleBytes + ueFlipGridBytes;
-	m.particleSavingsVsUe =
-		m.particleBytes > 0u ? double( m.ueNiagaraFlipParticleBytes ) / double( m.particleBytes ) : 0.0;
-	m.totalSavingsVsUe =
-		m.totalGpuBytes > 0u ? double( m.ueNiagaraFlipTotalBytes ) / double( m.totalGpuBytes ) : 0.0;
 	return m;
 }
 

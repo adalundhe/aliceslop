@@ -1083,13 +1083,7 @@ int main() {
 			const size_t totalCombinedBytes = totalGpuBytes + totalCpuBytes;
 			const double totalCombinedMiB = double( totalCombinedBytes ) / ( 1024.0 * 1024.0 );
 
-			// Conservative UE 5.9 baseline:
-			//   - Project Acoustics / Steam Audio baked probe grid + dynamic RT geometry cache: ~48 MiB
-			//   - UE 5.9 MetaSounds Convolution Reverb + PCM IR bank: ~16 MiB
-			//   - Exertion / creature vocal WAV banks (breath/gasp/grunt/roar/bark variations): ~32 MiB
-			//   Total conservative UE 5.9 equivalent = 96 MiB!
-			constexpr double kUe59BaselineMiB = 96.0;
-			const double memorySavingsRatio = kUe59BaselineMiB / std::max( 0.001, totalCombinedMiB );
+			constexpr double kMaxCombinedAudioMiB = 9.6;
 			const double rtBudgetUs = ( 256.0 / 48000.0 ) * 1.0e6; // 5333.33 us
 			const double totalAudioCpuUs = convReport.block384PartUs + vocalReport.singleVoiceBlockUs;
 
@@ -1119,12 +1113,11 @@ int main() {
 						 double( convReport.footprint.totalCpuBytes ) / 1024.0 );
 			std::printf( "    VocalTractSynthesizer (16v x 5 formants)    : %.2f KiB (0 WAV MiB!)\n",
 						 double( vocalReport.footprint.totalCpuBytes ) / 1024.0 );
-			std::printf( "    TOTAL CPU + GPU Footprint                   : %.2f MiB (%.1f KiB) vs UE 5.9 %.0f "
-						 "MiB -> %.1fx LESS MEMORY!\n",
-						 totalCombinedMiB, double( totalCombinedBytes ) / 1024.0, kUe59BaselineMiB,
-						 memorySavingsRatio );
+			std::printf( "    TOTAL CPU + GPU Footprint                   : %.2f MiB (%.1f KiB, budget <= %.1f MiB)\n",
+						 totalCombinedMiB, double( totalCombinedBytes ) / 1024.0, kMaxCombinedAudioMiB );
 
-			need( memorySavingsRatio >= 10.0, "Total memory footprint failed >= 10x savings vs UE 5.9!" );
+			need( totalCombinedMiB > 0.0 && totalCombinedMiB <= kMaxCombinedAudioMiB,
+				  "Total Frontier Audio CPU+GPU footprint exceeded standalone 9.6 MiB budget!" );
 			std::printf( "\nALL FrontierAudioNextGenTest PROOFS PASSED!\n" );
 			return 0;
 		} catch ( const std::exception& e ) {

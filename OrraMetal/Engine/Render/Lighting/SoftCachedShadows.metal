@@ -110,10 +110,30 @@ inline ShadowGridCell fetchShadowGridCell( float2 uv, constant ShadowGridHeader&
 	return gridCells[c.y * gDim + c.x];
 }
 
-// Reads a 2x2 texel footprint from a resident VSM physical page, clamped strictly within page bounds.
-inline float4 readVsmPage2x2( uint16_t physPage, float2 localFrac, uint32_t pDim, uint32_t physX,
-							  texture2d<float, access::read> vsmPool, thread float2& outFrac ) {
-	const uint2 basePx = uint2( ( uint32_t( physPage ) % physX ) * pDim, ( uint32_t( physPage ) / physX ) * pDim );
+// Decodes a 16-bit physical page index [0..65534] into (basePx, arraySlice) within the multi-slice
+// MTLTextureType2DArray VSM physical pool (supports 16,384..65,534+ physical pages without hitting
+// Metal's 16,384-texel 2D texture dimension ceiling!).
+inline void decodeVsmPhysPageCoord( uint32_t physPage, uint32_t slicePagesX, uint32_t slicePagesY,
+									uint32_t pDim, thread uint2& outBasePx, thread uint32_t& outSlice ) {
+	const uint32_t sx = max( slicePagesX, 1u );
+	const uint32_t sy = max( slicePagesY, 1u );
+	const uint32_t pagesPerSlice = sx * sy;
+	outSlice = physPage / pagesPerSlice;
+	const uint32_t inSlice = physPage - outSlice * pagesPerSlice;
+	outBasePx = uint2( ( inSlice % sx ) * pDim, ( inSlice / sx ) * pDim );
+}
+
+// Reads a 2x2 texel footprint from a resident VSM physical page slice, clamped strictly within page bounds.
+inline float4 readVsmPage2x2( uint16_t physPage, float2 localFrac, uint32_t pDim, uint32_t slicePagesX,
+							  uint32_t slicePagesY, texture2d_array<float, access::read> vsmPool,
+							  thread float2& outFrac ) {
+	uint2 basePx = uint2( 0u );
+	uint32_t slice = 0u;
+	decodeVsmPhysPageCoord( uint32_t( physPage ), slicePagesX, slicePagesY, pDim, basePx, slice );
+	if ( slice >= vsmPool.get_array_size() ) {
+		outFrac = float2( 0.0f );
+		return float4( 1.0f );
+	}
 	const float2 fPos = localFrac * float( pDim ) - 0.5f;
 	const int2 p0 = int2( floor( fPos ) );
 	outFrac = clamp( fPos - float2( p0 ), float2( 0.0f ), float2( 1.0f ) );
@@ -122,7 +142,8 @@ inline float4 readVsmPage2x2( uint16_t physPage, float2 localFrac, uint32_t pDim
 	const uint2 c10 = basePx + uint2( clamp( p0 + int2( 1, 0 ), int2( 0 ), maxLocal ) );
 	const uint2 c01 = basePx + uint2( clamp( p0 + int2( 0, 1 ), int2( 0 ), maxLocal ) );
 	const uint2 c11 = basePx + uint2( clamp( p0 + int2( 1, 1 ), int2( 0 ), maxLocal ) );
-	return float4( vsmPool.read( c00 ).r, vsmPool.read( c10 ).r, vsmPool.read( c01 ).r, vsmPool.read( c11 ).r );
+	return float4( vsmPool.read( c00, slice ).r, vsmPool.read( c10, slice ).r, vsmPool.read( c01, slice ).r,
+				   vsmPool.read( c11, slice ).r );
 }
 
 inline float4 readVsmCoarse2x2( float2 clampedUv, uint32_t cDim, texture2d<float, access::read> vsmCoarseTex,
@@ -223,16 +244,17 @@ inline float blendFineCoarseDepth( float fineDepth, float coarseDepth, float coa
 	return 1.0f;
 }
 
-// Reads shadow depth from the compact VSM physical page pool via the 8-byte page table.
+// Reads shadow depth from the dynamically scaled multi-slice VSM physical page pool via the 8-byte page table.
 // Uses sentinel-safe 2x2 bilinear filtering clamped within resident physical pages and a smooth
 // transition margin into the always-resident coarsest-mip VSM atlas (zero hard 16x cliffs!).
 inline float sampleVsmDepth( float2 uv, constant ShadowUniforms& u, device const VsmPageTableEntry* pageTable,
-							 constant ShadowGridHeader& gridHdr, texture2d<float, access::read> vsmPool,
+							 constant ShadowGridHeader& gridHdr, texture2d_array<float, access::read> vsmPool,
 							 texture2d<float, access::read> vsmCoarseTex ) {
 	const float2 clamped = clamp( uv, float2( 0.0f ), float2( 0.99999f ) );
 	const uint32_t vDim = u.vsmDims.x;
 	const uint32_t pDim = u.vsmDims.y;
-	const uint32_t physX = u.vsmDims.z;
+	const uint32_t slicePagesX = u.vsmDims.z;
+	const uint32_t slicePagesY = u.vsmDims.w;
 
 	const float2 vCoord = clamped * float( vDim );
 	const uint2 vPage = min( uint2( vCoord ), uint2( vDim - 1u ) );
@@ -243,7 +265,8 @@ inline float sampleVsmDepth( float2 uv, constant ShadowUniforms& u, device const
 	if ( entry.dynamicPhysPage != kVsmInvalidPage ) {
 		float2 frac = float2( 0.0f );
 		const float fineDepth = evalBilinearDepth2x2(
-			readVsmPage2x2( entry.dynamicPhysPage, localFrac, pDim, physX, vsmPool, frac ), frac );
+			readVsmPage2x2( entry.dynamicPhysPage, localFrac, pDim, slicePagesX, slicePagesY, vsmPool, frac ),
+			frac );
 		if ( hasCoarse ) {
 			const float coarseW = vsmCoarseBorderBlend( vPage, localFrac, vDim, pageTable );
 			if ( coarseW > 1e-4f ) {
@@ -260,7 +283,8 @@ inline float sampleVsmDepth( float2 uv, constant ShadowUniforms& u, device const
 	if ( entry.staticPhysPage != kVsmInvalidPage ) {
 		float2 frac = float2( 0.0f );
 		const float fineDepth = evalBilinearDepth2x2(
-			readVsmPage2x2( entry.staticPhysPage, localFrac, pDim, physX, vsmPool, frac ), frac );
+			readVsmPage2x2( entry.staticPhysPage, localFrac, pDim, slicePagesX, slicePagesY, vsmPool, frac ),
+			frac );
 		if ( hasCoarse ) {
 			if ( ( entry.flags & kVsmPageFallbackCoarse ) != 0u ) {
 				float2 cFrac = float2( 0.0f );
@@ -293,12 +317,13 @@ inline float sampleVsmDepth( float2 uv, constant ShadowUniforms& u, device const
 // with a C1 smooth transition margin when stepping into the coarse VSM fallback atlas.
 inline float sampleVsmPcf( float2 uv, float cmpDepth, constant ShadowUniforms& u,
 						   device const VsmPageTableEntry* pageTable, constant ShadowGridHeader& gridHdr,
-						   texture2d<float, access::read> vsmPool,
+						   texture2d_array<float, access::read> vsmPool,
 						   texture2d<float, access::read> vsmCoarseTex ) {
 	const float2 clamped = clamp( uv, float2( 0.0f ), float2( 0.99999f ) );
 	const uint32_t vDim = u.vsmDims.x;
 	const uint32_t pDim = u.vsmDims.y;
-	const uint32_t physX = u.vsmDims.z;
+	const uint32_t slicePagesX = u.vsmDims.z;
+	const uint32_t slicePagesY = u.vsmDims.w;
 
 	const float2 vCoord = clamped * float( vDim );
 	const uint2 vPage = min( uint2( vCoord ), uint2( vDim - 1u ) );
@@ -309,7 +334,8 @@ inline float sampleVsmPcf( float2 uv, float cmpDepth, constant ShadowUniforms& u
 	if ( entry.dynamicPhysPage != kVsmInvalidPage ) {
 		float2 frac = float2( 0.0f );
 		const float fineVis = evalBilinearPcf2x2(
-			readVsmPage2x2( entry.dynamicPhysPage, localFrac, pDim, physX, vsmPool, frac ), frac, cmpDepth );
+			readVsmPage2x2( entry.dynamicPhysPage, localFrac, pDim, slicePagesX, slicePagesY, vsmPool, frac ),
+			frac, cmpDepth );
 		if ( hasCoarse ) {
 			const float coarseW = vsmCoarseBorderBlend( vPage, localFrac, vDim, pageTable );
 			if ( coarseW > 1e-4f ) {
@@ -326,7 +352,8 @@ inline float sampleVsmPcf( float2 uv, float cmpDepth, constant ShadowUniforms& u
 	if ( entry.staticPhysPage != kVsmInvalidPage ) {
 		float2 frac = float2( 0.0f );
 		const float fineVis = evalBilinearPcf2x2(
-			readVsmPage2x2( entry.staticPhysPage, localFrac, pDim, physX, vsmPool, frac ), frac, cmpDepth );
+			readVsmPage2x2( entry.staticPhysPage, localFrac, pDim, slicePagesX, slicePagesY, vsmPool, frac ),
+			frac, cmpDepth );
 		if ( hasCoarse ) {
 			if ( ( entry.flags & kVsmPageFallbackCoarse ) != 0u ) {
 				float2 cFrac = float2( 0.0f );
@@ -562,6 +589,7 @@ inline float evalFilteredFom( float2 uv, float dRecv, uint32_t harmonics, uint2 
 
 // ============================================================================
 // Kernel 1: Render Dirty VSM Physical Pages (Static Cache OR Dynamic Composite)
+// Supports dynamically scaled multi-slice MTLTextureType2DArray pools (65K pages!)
 // ============================================================================
 kernel void shadowRenderVsmPagesKernel( constant ShadowUniforms& u [[buffer( 0 )]],
 										device const VsmDirtyPageJob* jobs [[buffer( 1 )]],
@@ -569,7 +597,7 @@ kernel void shadowRenderVsmPagesKernel( constant ShadowUniforms& u [[buffer( 0 )
 										constant ShadowGridHeader& gridHdr [[buffer( 3 )]],
 										device const ShadowGridCell* gridCells [[buffer( 4 )]],
 										device const uint32_t* gridIndices [[buffer( 5 )]],
-										texture2d<float, access::read_write> vsmPool [[texture( 0 )]],
+										texture2d_array<float, access::read_write> vsmPool [[texture( 0 )]],
 										uint3 gid [[thread_position_in_grid]] ) {
 	const uint32_t pDim = u.vsmDims.y;
 	if ( gid.x >= pDim || gid.y >= pDim || gid.z >= u.mapAndCounts.w ) {
@@ -578,18 +606,28 @@ kernel void shadowRenderVsmPagesKernel( constant ShadowUniforms& u [[buffer( 0 )
 
 	const VsmDirtyPageJob job = jobs[gid.z];
 	const uint32_t vDim = u.vsmDims.x;
-	const uint32_t physX = u.vsmDims.z;
+	const uint32_t slicePagesX = u.vsmDims.z;
+	const uint32_t slicePagesY = u.vsmDims.w;
 	const bool isDynamicPass = ( u.modeParams.w > 0.5f );
 
-	const uint2 dstBase = uint2( ( job.dstPhysPage % physX ) * pDim, ( job.dstPhysPage / physX ) * pDim );
+	uint2 dstBase = uint2( 0u );
+	uint32_t dstSlice = 0u;
+	shadow_detail::decodeVsmPhysPageCoord( job.dstPhysPage, slicePagesX, slicePagesY, pDim, dstBase, dstSlice );
+	if ( dstSlice >= vsmPool.get_array_size() ) {
+		return;
+	}
 	const uint2 dstPx = dstBase + gid.xy;
 
 	float minDepth = 1.0f;
 	if ( isDynamicPass && job.srcStaticPhysPage != kVsmInvalidPage ) {
 		// Copy cached static depth directly — ZERO re-rasterization of static casters!
-		const uint2 srcBase =
-			uint2( ( job.srcStaticPhysPage % physX ) * pDim, ( job.srcStaticPhysPage / physX ) * pDim );
-		minDepth = vsmPool.read( srcBase + gid.xy ).r;
+		uint2 srcBase = uint2( 0u );
+		uint32_t srcSlice = 0u;
+		shadow_detail::decodeVsmPhysPageCoord( job.srcStaticPhysPage, slicePagesX, slicePagesY, pDim, srcBase,
+											   srcSlice );
+		if ( srcSlice < vsmPool.get_array_size() ) {
+			minDepth = vsmPool.read( srcBase + gid.xy, srcSlice ).r;
+		}
 	}
 
 	const float2 uv =
@@ -623,7 +661,7 @@ kernel void shadowRenderVsmPagesKernel( constant ShadowUniforms& u [[buffer( 0 )
 		}
 	}
 
-	vsmPool.write( float4( minDepth, 0.0f, 0.0f, 1.0f ), dstPx );
+	vsmPool.write( float4( minDepth, 0.0f, 0.0f, 1.0f ), dstPx, dstSlice );
 }
 
 // ============================================================================
@@ -906,7 +944,7 @@ kernel void pcssShadowKernel( constant ShadowUniforms& u [[buffer( 0 )]],
 							  constant ShadowGridHeader& gridHdr [[buffer( 6 )]],
 							  device const ShadowGridCell* gridCells [[buffer( 7 )]],
 							  device const uint32_t* gridIndices [[buffer( 8 )]],
-							  texture2d<float, access::read> vsmPool [[texture( 0 )]],
+							  texture2d_array<float, access::read> vsmPool [[texture( 0 )]],
 							  texture2d<half, access::read> transTex [[texture( 1 )]],
 							  texture2d<half, access::read> fomTex0 [[texture( 2 )]],
 							  texture2d<half, access::read> fomTex1 [[texture( 3 )]],
@@ -1071,4 +1109,94 @@ kernel void pcssShadowKernel( constant ShadowUniforms& u [[buffer( 0 )]],
 	out.rgbVisibility = float4( combined, opaqueVis );
 	out.diagnostics = float4( penumbraUv, avgBlocker, fomTrans, blockerRatio );
 	results[gid] = out;
+}
+
+// ============================================================================
+// Kernel 5: Zero-Loss Dynamic Multi-Slice VSM Pool Expansion Copy
+// ============================================================================
+kernel void shadowCopyVsmPoolSlicesKernel( constant VsmPoolCopyUniforms& u [[buffer( 0 )]],
+										   texture2d_array<float, access::read> srcPool [[texture( 0 )]],
+										   texture2d_array<float, access::write> dstPool [[texture( 1 )]],
+										   uint3 gid [[thread_position_in_grid]] ) {
+	if ( gid.x >= u.sliceWidth || gid.y >= u.sliceHeight || gid.z >= u.sliceCount ) {
+		return;
+	}
+	if ( gid.z >= srcPool.get_array_size() || gid.z >= dstPool.get_array_size() ) {
+		return;
+	}
+	const float d = srcPool.read( gid.xy, gid.z ).r;
+	dstPool.write( float4( d, 0.0f, 0.0f, 1.0f ), gid.xy, gid.z );
+}
+
+// ============================================================================
+// Kernel 6: GPU Screen-Depth -> Virtual Page Request Bitmap + Priority Feedback
+//
+// Reads screen-space depth, reconstructs world position via invCameraViewProj,
+// projects into light space via lightViewProj, and emits SIMD-coalesced
+// virtual page request bits & distance-weighted residency priorities!
+// ============================================================================
+kernel void shadowAnalyzeDepthPageRequestsKernel( constant VsmPageFeedbackUniforms& u [[buffer( 0 )]],
+												  device atomic_uint* pageRequestBitmap [[buffer( 1 )]],
+												  device atomic_uint* pageRequestPriority [[buffer( 2 )]],
+												  texture2d<float, access::read> screenDepthTex [[texture( 0 )]],
+												  uint2 gid [[thread_position_in_grid]],
+												  uint32_t simdLane [[thread_index_in_simdgroup]] ) {
+	const uint32_t screenW = u.dimsAndFlags.x;
+	const uint32_t screenH = u.dimsAndFlags.y;
+	const uint32_t vDim = max( u.dimsAndFlags.z, 1u );
+	const bool depthReversed = ( u.dimsAndFlags.w & kVsmFeedbackDepthReversed ) != 0u;
+	const uint32_t totalVPages = vDim * vDim;
+
+	bool hasReq = false;
+	uint32_t reqVIdx = 0u;
+	uint32_t reqPrio = 0u;
+
+	if ( gid.x < screenW && gid.y < screenH ) {
+		const float depth = screenDepthTex.read( gid ).r;
+		const bool validSurface = depthReversed ? ( depth > 1e-6f && depth <= 1.0f )
+												: ( depth >= 0.0f && depth < 0.99999f );
+		if ( validSurface ) {
+			const float2 screenUv = ( float2( gid ) + 0.5f ) / float2( float( screenW ), float( screenH ) );
+			const float4 clipPos = float4( screenUv.x * 2.0f - 1.0f, 1.0f - screenUv.y * 2.0f, depth, 1.0f );
+			const float4 worldH = u.invCameraViewProj * clipPos;
+			if ( fabs( worldH.w ) > 1e-6f ) {
+				const float3 worldPos = worldH.xyz / worldH.w;
+				const float4 lightClip = u.lightViewProj * float4( worldPos, 1.0f );
+				if ( fabs( lightClip.w ) > 1e-6f ) {
+					const float3 lightNdc = lightClip.xyz / lightClip.w;
+					const float2 lightUv = float2( 0.5f + 0.5f * lightNdc.x, 0.5f - 0.5f * lightNdc.y );
+					if ( lightUv.x >= 0.0f && lightUv.x < 1.0f && lightUv.y >= 0.0f && lightUv.y < 1.0f &&
+						 lightNdc.z >= 0.0f && lightNdc.z <= 1.0f ) {
+						const uint32_t vx = min( uint32_t( lightUv.x * float( vDim ) ), vDim - 1u );
+						const uint32_t vy = min( uint32_t( lightUv.y * float( vDim ) ), vDim - 1u );
+						reqVIdx = vy * vDim + vx;
+						const float distCm = max( length( worldPos - u.cameraPosAndPriority.xyz ), 1.0f );
+						const float prioScale = max( u.cameraPosAndPriority.w, 100.0f );
+						reqPrio = clamp( uint32_t( prioScale / distCm ), 1u, 65535u );
+						hasReq = ( reqVIdx < totalVPages );
+					}
+				}
+			}
+		}
+	}
+
+	// 32-wide Apple Silicon SIMD-group coalescing: deduplicate sibling pixel requests targeting the same VSM page!
+	uint32_t pendingMask = static_cast<uint32_t>( static_cast<simd_vote::vote_t>( simd_ballot( hasReq ) ) );
+	while ( pendingMask != 0u ) {
+		const uint32_t leader = ctz( pendingMask );
+		const uint32_t leaderPage = simd_broadcast( reqVIdx, ushort( leader ) );
+		const bool matchesLeader = hasReq && ( reqVIdx == leaderPage );
+		const uint32_t sameMask =
+			static_cast<uint32_t>( static_cast<simd_vote::vote_t>( simd_ballot( matchesLeader ) ) );
+		const uint32_t maxPrio = simd_max( matchesLeader ? reqPrio : 0u );
+		if ( simdLane == leader && leaderPage < totalVPages ) {
+			const uint32_t wordIdx = leaderPage >> 5u;
+			const uint32_t bitMask = 1u << ( leaderPage & 31u );
+			atomic_fetch_or_explicit( &pageRequestBitmap[wordIdx], bitMask, memory_order_relaxed );
+			if ( maxPrio > 0u ) {
+				atomic_fetch_max_explicit( &pageRequestPriority[leaderPage], maxPrio, memory_order_relaxed );
+			}
+		}
+		pendingMask &= ~sameMask;
+	}
 }

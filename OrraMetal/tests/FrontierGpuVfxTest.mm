@@ -1150,8 +1150,10 @@ BenchScore runThroughputAndVramBenchmark( id<MTLDevice> gpu, id<MTLLibrary> lib,
 	const FrontierVfxMemoryAudit vram = pipe.auditVram();
 	need( vram.particlePoolBytes == size_t( cfg.defaultMaxParticles ) * 32u,
 		  "Particle pool MTLBuffer::allocatedSize must equal exactly N * 32 B" );
-	need( vram.totalVramSavingsVsUe >= 10.0, "Total VRAM savings vs UE 5.9 Niagara must be >= 10.0x (got " +
-												 std::to_string( vram.totalVramSavingsVsUe ) + "x)" );
+	constexpr size_t kStandaloneMaxVramBytes = 48u * 1024u * 1024u;
+	need( vram.totalAllocatedBytes > 0u && vram.totalAllocatedBytes <= kStandaloneMaxVramBytes,
+		  "Total Frontier VFX VRAM exceeded standalone 48 MiB ceiling (got " +
+			  std::to_string( double( vram.totalAllocatedBytes ) / ( 1024.0 * 1024.0 ) ) + " MiB)" );
 
 	BenchScore score{};
 	score.particleCount = cfg.defaultMaxParticles;
@@ -1186,12 +1188,6 @@ void printScorecard( const BenchScore& s ) {
 				 double( s.vram.domTargetsBytes ) / kMiB );
 	std::printf( "    = TOTAL OrraMetal Frontier VFX Allocated VRAM     : %.2f MiB\n",
 				 double( s.vram.totalAllocatedBytes ) / kMiB );
-	std::printf( "    vs. UE 5.9 Niagara Parity Baseline                : %.2f MiB\n",
-				 double( s.vram.ueNiagaraTotalEquivalentBytes ) / kMiB );
-	std::printf( "    => Canonical Particle Pool Reduction vs UE 5.9    : %.2fx leaner\n",
-				 s.vram.canonicalParticleSavingsVsUe );
-	std::printf( "    => Total System VRAM Reduction vs UE 5.9 Niagara  : %.2fx less VRAM (>= 10x VERIFIED)\n",
-				 s.vram.totalVramSavingsVsUe );
 	std::printf( "    => Specialized [[function_constant]] PSOs cached  : %zu\n", s.specializedPsoCount );
 }
 

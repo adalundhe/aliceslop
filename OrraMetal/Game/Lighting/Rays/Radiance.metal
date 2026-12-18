@@ -57,8 +57,12 @@ inline float3 radiance(thread const OrraRayHit& h,float3 ray,float spread,consta
         flux+=light.skylight+light.key*saturate(dot(n,v.bolt.xyz));
     }
     flux+=broadLight.gas;
-    float2 panel=windowLight(p,n,false,v,windowMap,maps,nearWindow);
-    if(panel.x>0.f)flux+=panel.x*panel.y*v.windowTint.rgb*saturate(dot(n,normalize(v.windowSource.xyz-p)));
+    const float3 winDelta=v.windowSource.xyz-p;
+    const float winCos=dot(n,winDelta);
+    if(v.windowSource.w>0.f&&winCos>0.f){
+        float2 panel=windowLight(p,n,false,v,windowMap,maps,nearWindow);
+        if(panel.x>0.f)flux+=panel.x*panel.y*v.windowTint.rgb*(winCos*rsqrt(max(dot(winDelta,winDelta),1e-8f)));
+    }
     uint2 range=fine::range(grid,p);
     float3 gasFlux=0.f;
     for(uint j=range.x;j<range.y;++j){

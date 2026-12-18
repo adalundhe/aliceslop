@@ -306,6 +306,12 @@ enum class VmStatus : uint8_t {
 	InvalidJumpTarget = 12u,
 	InvalidModule = 13u,
 	Disabled = 14u,
+	SuspendedYield = 15u,
+	SuspendedWait = 16u,
+	MissingEntity = 17u,
+	MissingComponent = 18u,
+	HostFault = 19u,
+	InvalidEntityId = 20u,
 };
 
 enum class VmCapability : uint32_t {
@@ -315,6 +321,10 @@ enum class VmCapability : uint32_t {
 	EmitTelemetryLog = 1u << 2u,
 	WriteEntityImpulse = 1u << 3u,
 	ReadLocalization = 1u << 4u,
+	WriteWorldState = 1u << 5u,
+	EmitGameplayEvent = 1u << 6u,
+	InvokeScriptHost = 1u << 7u,
+	AllGameplay = 0xFFu,
 };
 
 [[nodiscard]] constexpr uint32_t vmCapBits( VmCapability cap ) noexcept {
@@ -385,6 +395,45 @@ enum class VmOpcode : uint8_t {
 	LoadF64 = 52u,
 	StoreF64 = 53u,
 	Syscall = 54u,
+	SinF64 = 55u,
+	CosF64 = 56u,
+	FloorF64 = 57u,
+	CeilF64 = 58u,
+	ModF64 = 59u,
+	Yield = 60u,
+	WaitSec = 61u,
+	ExpF64 = 62u,
+	LogF64 = 63u,
+	PowF64 = 64u,
+	RoundF64 = 65u,
+};
+
+inline constexpr VmOpcode kMaxVmOpcode = VmOpcode::RoundF64;
+
+enum class GameplaySyscallId : uint32_t {
+	EcsHasComponent = 0x1001u,
+	EcsGet = 0x1002u,
+	EcsSet = 0x1003u,
+	EventEmit = 0x1004u,
+	ApplyImpulse = 0x1005u,
+	RaycastQuery = 0x1006u,
+	PlayAnimTrigger = 0x1007u,
+	CallScript = 0x1008u,
+	CustomHost = 0x1009u,
+	EventPoll = 0x100Au,
+};
+
+[[nodiscard]] constexpr uint32_t gameplaySyscallId( GameplaySyscallId id ) noexcept {
+	return static_cast<uint32_t>( id );
+}
+
+enum class EcsAccessStatus : uint8_t {
+	Ok = 0u,
+	MissingEntity = 1u,
+	MissingComponent = 2u,
+	MissingField = 3u,
+	HostUnavailable = 4u,
+	InvalidEntityId = 5u,
 };
 
 struct VmInstruction {

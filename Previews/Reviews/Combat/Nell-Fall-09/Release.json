@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "package_id": "SaintOrra.TakingWeight",
+  "version_label": "Fall09",
+  "inventory_filename": "Content.tsv",
+  "inventory_sha256": "e21b0c009bf20e9512a56c4770f2abee0c7ca250122fec80b9b2fafe47268f74",
+  "tree_digest_sha256": "88965834cb1e4274007d5302b885680816b7777f62d9fd7c99b28b63b6bd1af4",
+  "artifact_count": 18,
+  "total_artifact_bytes": 112108889,
+  "metadata": {},
+  "signature_sha256": "86f26d10347c72aba4f632e1ef1aac2432e696296a3a96fada093ef05d1de26a"
+}

@@ -38,9 +38,7 @@
 
 namespace engine::rigging::groom {
 
-// UE 5.9 100K-strand Groom + Deep Opacity Shadow + interpolation baseline (~192 MiB).
-inline constexpr size_t kUeGroom100kBaselineBytes = 192u * 1024u * 1024u;
-// OrraMetal 100K-strand resident GPU VRAM ceiling (< 16 MiB, >= 10x leaner than UE 5.9).
+// OrraMetal 100K-strand resident GPU VRAM ceiling (< 16 MiB).
 inline constexpr size_t kGroomTarget100kVramCeilingBytes = 16u * 1024u * 1024u;
 
 // ============================================================================

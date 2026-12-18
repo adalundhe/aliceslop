@@ -471,8 +471,8 @@ public:
 											 ? ( input.globalExternalPowerW * invTotalMuscleMass )
 											 : 0.0f;
 
-		const float pcrResynthAlpha = 1.0f - std::exp( -dt / std::max( 1.0f, cfg_.atpPcrResynthesisTauSec ) );
-		const float lactClearAlpha = 1.0f - std::exp( -dt / std::max( 5.0f, cfg_.lactateClearanceTauSec ) );
+		const float invPcrTau = 1.0f / std::max( 1.0f, cfg_.atpPcrResynthesisTauSec );
+		const float invLactTau = 1.0f / std::max( 5.0f, cfg_.lactateClearanceTauSec );
 		const float lactSpan = std::max( 1.0f, cfg_.lactateMaxMmolL - kRestingLactateMmolL );
 
 		// Pre-pass: partition whole-body requested aerobic O2 into protected resting basal perfusion
@@ -554,12 +554,14 @@ public:
 					std::min( cfg_.lactateMaxMmolL, cm.glycolyticLactateMmolL + dLactate );
 				totalAnaerobicDeficitJ += anaerobicDemandW * dt;
 			} else {
-				// Aerobic recovery: surplus oxidative supply resynthesizes ATP-PCr first, then clears lactate.
+				// Aerobic recovery: exact exponential integration 1 - exp(-dt * rate) so partial
+				// aerobic surplus recovery is invariant across tick rates (30..240 Hz & variable dt).
 				const float aeroSurplus01 =
 					std::clamp( 1.0f - ( demandW / std::max( 1e-3f, localAeroCapW ) ), 0.0f, 1.0f );
-				cm.atpPcr01 = std::clamp(
-					cm.atpPcr01 + ( 1.0f - cm.atpPcr01 ) * pcrResynthAlpha * aeroSurplus01, 0.0f, 1.0f );
-				const float clearRate = lactClearAlpha * ( 0.35f + 0.65f * aeroSurplus01 );
+				const float pcrAlpha = 1.0f - std::exp( -( dt * aeroSurplus01 ) * invPcrTau );
+				cm.atpPcr01 = std::clamp( cm.atpPcr01 + ( 1.0f - cm.atpPcr01 ) * pcrAlpha, 0.0f, 1.0f );
+				const float clearRate =
+					1.0f - std::exp( -( dt * ( 0.35f + 0.65f * aeroSurplus01 ) ) * invLactTau );
 				cm.glycolyticLactateMmolL =
 					std::max( kRestingLactateMmolL,
 							  cm.glycolyticLactateMmolL -
@@ -615,10 +617,16 @@ public:
 		}
 
 		// 3. Oxygen Debt (EPOC) & Cardiopulmonary Kinetics
+		// Exact inhomogeneous 1st-order ODE solution for dE/dt = r_add - E / tau over step dt.
 		const float epocAddedL = totalAnaerobicDeficitJ / kO2EnergyJPerLiter;
-		const float epocRepayAlpha = 1.0f - std::exp( -dt / std::max( 5.0f, cfg_.oxygenDebtEpocTauSec ) );
-		const float epocRepayL = state_.oxygenDebtLiters * epocRepayAlpha;
-		state_.oxygenDebtLiters = std::clamp( state_.oxygenDebtLiters + epocAddedL - epocRepayL, 0.0f, 18.0f );
+		const float epocTau = std::max( 5.0f, cfg_.oxygenDebtEpocTauSec );
+		const float epocDecay = std::exp( -dt / epocTau );
+		const float epocRepayAlpha = 1.0f - epocDecay;
+		const float epocAddRateLPerSec = epocAddedL / dt;
+		const float nextEpocL =
+			state_.oxygenDebtLiters * epocDecay + ( epocAddRateLPerSec * epocTau ) * epocRepayAlpha;
+		const float epocRepayL = std::max( 0.0f, state_.oxygenDebtLiters + epocAddedL - nextEpocL );
+		state_.oxygenDebtLiters = std::clamp( nextEpocL, 0.0f, 18.0f );
 
 		const float epocPowerW = ( epocRepayL / dt ) * kO2EnergyJPerLiter;
 		const float targetVo2PowerW =

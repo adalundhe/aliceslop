@@ -350,23 +350,21 @@ void testSuite0AbiConfigZeroCostAndVram( id<MTLDevice> gpu, id<MTLCommandQueue> 
 	need( !disabledGpu.isInitialized() && disabledGpu.residentGpuBytes() == 0u,
 		  "Disabled AtmosphericWeatherCoreGpuEngine must allocate 0 B" );
 
-	// 5. VRAM audit: strictly < 12 MiB and >= 10x leaner than UE 5.9 (~128 MiB).
+	// 5. Standalone VRAM audit: strictly < 12 MiB.
 	const AtmosphericWeatherMemoryFootprint fp = computeAtmosphericWeatherMemoryFootprint( cfg );
-	need( fp.totalGpuBytes < kAtmosphericWeatherVramBudgetBytes && fp.savingsRatioVsUe >= 10.0,
-		  "Analytic VRAM footprint failed < 12 MiB and >= 10x leaner than UE 5.9 target" );
+	need( fp.totalGpuBytes > 0u && fp.totalGpuBytes < kAtmosphericWeatherVramBudgetBytes,
+		  "Analytic VRAM footprint exceeded standalone 12 MiB ceiling" );
 
 	AtmosphericWeatherCoreGpuEngine liveGpu;
 	liveGpu.init( gpu, queue, lib, cfg );
 	const size_t liveVram = liveGpu.residentGpuBytes();
-	const double liveRatio = static_cast<double>( kUeVolumetricWeatherBaselineBytes ) /
-							 static_cast<double>( std::max<size_t>( liveVram, 1u ) );
-	need( liveVram > 0u && liveVram < kAtmosphericWeatherVramBudgetBytes && liveRatio >= 10.0,
-		  "Live Metal VRAM footprint exceeded 12 MiB or failed >= 10x savings vs UE 5.9" );
+	need( liveVram > 0u && liveVram < kAtmosphericWeatherVramBudgetBytes,
+		  "Live Metal VRAM footprint exceeded standalone 12 MiB ceiling" );
 	liveGpu.shutdown();
 
 	std::printf( "[PASS] Suite 0: All POD ABI static_asserts, strict JSON config + upward override + "
-				 "7 negative controls, 0 B disabled path, VRAM = %.2f MiB (< 12 MiB, %.1fx leaner than UE 5.9)\n",
-				 static_cast<double>( liveVram ) / ( 1024.0 * 1024.0 ), liveRatio );
+				 "7 negative controls, 0 B disabled path, VRAM = %.2f MiB (< 12.0 MiB standalone)\n",
+				 static_cast<double>( liveVram ) / ( 1024.0 * 1024.0 ) );
 }
 
 // ============================================================================

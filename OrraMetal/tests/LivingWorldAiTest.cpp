@@ -977,9 +977,9 @@ void testOptInEntityComposition() {
 }
 
 // ============================================================================
-// 7. Exact Memory Footprint Summary vs UE 5.9 (>= 20x Lower Memory Proof!)
+// 7. Standalone Memory Budget Verification
 // ============================================================================
-void testMemoryFootprintVsUe59() {
+void testMemoryFootprintBudget() {
 	constexpr size_t kBytesOffscreenNpc = SocialMemoryWorld::bytesPerOffscreenInhabitant();
 	constexpr size_t kBytesEpisodicRing = SocialMemoryWorld::bytesPerEpisodicRing();
 	constexpr size_t kBytesActiveNpc = SocialMemoryWorld::bytesPerActiveNpcTotal();
@@ -988,43 +988,26 @@ void testMemoryFootprintVsUe59() {
 		ContextualResponseDatabase::bytesPerRuleHeader() + 3u * ContextualResponseDatabase::bytesPerCriterion();
 	constexpr size_t kBytesAffordance = EnvironmentalAffordanceRegistry::bytesPerAffordance();
 
-	// Conservative UE 5.9 baseline reference footprints:
-	//   - UE 5.9 Offscreen MassEntity + SmartObject + StateTree citizen: ~1,024 B/NPC
-	//   - UE 5.9 Active AI (AAIController + Blackboard + BT + Perception + Memory): ~12,288 B/NPC
-	//   - UE 5.9 Dynamic Response / GameplayTagQuery dialogue rule entry: ~2,048 B/rule
-	//   - UE 5.9 SmartObject + GameplayEffect + NavModifier affordance volume: ~2,560 B/affordance
-	constexpr double kUeOffscreenNpc = 1024.0;
-	constexpr double kUeActiveNpc = 12288.0;
-	constexpr double kUeResponseRule = 2048.0;
-	constexpr double kUeAffordance = 2560.0;
-
-	const double ratioOffscreen = kUeOffscreenNpc / double( kBytesOffscreenNpc );
-	const double ratioActive = kUeActiveNpc / double( kBytesActiveNpc );
-	const double ratioRule = kUeResponseRule / double( kBytesRuleAvg3Crit );
-	const double ratioAffordance = kUeAffordance / double( kBytesAffordance );
-
 	require( kBytesOffscreenNpc == 32u, "bytes/offscreen-NPC must be exactly 32 B" );
 	require( kBytesEpisodicRing == 384u, "EpisodicMemoryRing (16 x 24 B) must be exactly 384 B" );
 	require( kBytesActiveNpc == 512u, "bytes/active-NPC total must be exactly 512 B" );
 	require( kBytesRuleHeader == 40u, "bytes/response-rule header must be exactly 40 B" );
+	require( kBytesRuleAvg3Crit <= 102u, "bytes/response-rule (avg 3 criteria) must stay <= 102 B" );
 	require( kBytesAffordance == 68u, "bytes/affordance must be exactly 68 B" );
-	require( ratioOffscreen >= 20.0 && ratioActive >= 20.0 && ratioRule >= 20.0 && ratioAffordance >= 20.0,
-			 "every Living-World AI subsystem MUST achieve >= 20x lower memory footprint than UE 5.9!" );
 
 	SocialMemoryWorld world10k;
 	const size_t total10kBytes = world10k.memoryFootprintBytes();
 	require( total10kBytes < 1024u * 1024u, "10,000-inhabitant world must stay strictly < 1 MiB" );
 
 	std::printf(
-		"[PASS] 7. Exact Memory Footprint Summary (>= 20x Lower Than UE 5.9):\n"
-		"       bytes/offscreen-NPC = %zu B   (UE 5.9 ~1,024 B  -> %.1fx smaller!)\n"
-		"       bytes/active-NPC    = %zu B  (384 B ring + 64 B rumors + 32 B base; UE 5.9 ~12,288 B -> "
-		"%.1fx smaller!)\n"
-		"       bytes/response-rule = %zu B header / %zu B avg(3 crit) (UE 5.9 ~2,048 B -> %.1fx smaller!)\n"
-		"       bytes/affordance    = %zu B   (UE 5.9 ~2,560 B  -> %.1fx smaller!)\n"
-		"       10,000-NPC A-Life   = %zu B (%.1f KiB = %.3f MiB < 1.0 MiB!)\n",
-		kBytesOffscreenNpc, ratioOffscreen, kBytesActiveNpc, ratioActive, kBytesRuleHeader, kBytesRuleAvg3Crit,
-		ratioRule, kBytesAffordance, ratioAffordance, total10kBytes, double( total10kBytes ) / 1024.0,
+		"[PASS] 7. Standalone Memory Footprint Budget:\n"
+		"       bytes/offscreen-NPC = %zu B\n"
+		"       bytes/active-NPC    = %zu B  (384 B ring + 64 B rumors + 32 B base)\n"
+		"       bytes/response-rule = %zu B header / %zu B avg(3 crit)\n"
+		"       bytes/affordance    = %zu B\n"
+		"       10,000-NPC A-Life   = %zu B (%.1f KiB = %.3f MiB < 1.0 MiB)\n",
+		kBytesOffscreenNpc, kBytesActiveNpc, kBytesRuleHeader, kBytesRuleAvg3Crit,
+		kBytesAffordance, total10kBytes, double( total10kBytes ) / 1024.0,
 		double( total10kBytes ) / ( 1024.0 * 1024.0 ) );
 }
 
@@ -1043,7 +1026,7 @@ int main() {
 	testEnvironmentalAffordances();
 	testAiArenaHarness();
 	testOptInEntityComposition();
-	testMemoryFootprintVsUe59();
+	testMemoryFootprintBudget();
 
 	std::printf( "=== ALL 7 LIVING-WORLD AI SUITES PASSED (0 ERRORS, 0 STEADY-STATE ALLOCS) ===\n" );
 	return 0;

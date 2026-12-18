@@ -46,14 +46,18 @@
 #include "Engine/Diagnostics/CaptureAndPlateStudio.hpp"
 #include "Engine/Diagnostics/CaptureProofAndVisualRegression.hpp"
 #include "Engine/Graph/GraphAuthoringService.hpp"
+#include "Engine/Import/StandardAssetImporters.hpp"
 #include "Engine/Lighting/LightSurveyReader.hpp"
+#include "Engine/Materials/MaterialGraphCompiler.hpp"
 #include "Engine/Procedural/ProceduralSurfaceBakes.hpp"
+#include "Engine/Scripting/OrraScriptCompiler.hpp"
 #include "Engine/Shaders/OrraCanonicalShaderLibrary.hpp"
 #include "Engine/Shaders/OrraMaterialComposer.hpp"
 #include "Engine/Shaders/OrraShaderChecker.hpp"
 #include "Engine/Shaders/OrraShaderExchange.hpp"
 #include "Engine/Shaders/OrraShaderIR.hpp"
 #include "Engine/Testing/OrraTestRunner.hpp"
+#include "Engine/UI/FontAndTextEngine.hpp"
 
 #include <algorithm>
 #include <array>
@@ -423,13 +427,17 @@ inline int emitTopLevelHelp( const CliDispatchContext& ctx, std::ostream& out ) 
 		{ "scaffold", "Engine module & mirrored config scaffolder (scaffoldModule)" },
 		{ "doctor|adoption", "Workspace/catalog health check & Core vs Frontier module adoption auditor" },
 		{ "presets", "Preset catalog tool (list|search|inspect|validate|stack|diff|compose|stats)" },
-		{ "shader", "Native shader engine (cartridges|compose|check|exchange|osl-check|ir-info)" },
-		{ "graph", "Graph compiler/interpreter/service (check|compile|interpret|shader-check|publish|inspect|diff|list|serve|once)" },
+		{ "shader|material-compile",
+		  "Native shader engine & layered BSDF material graph compiler (shader|material-compile)" },
+		{ "graph|script-compile",
+		  "Node graph compiler/interpreter/service & OrraScript compiler (graph|script-compile)" },
 		{ "htn", "Decima HTN AOT compiler & evaluator (compile|check|eval)" },
-		{ "cook|validate|resources", "Asset cooker, 18-canary validator & ORR1 resource compiler" },
+		{ "cook|validate|resources|import",
+		  "Asset cooker, 18-canary validator, ORR1 compiler & glTF/USD/FBX/Alembic importer" },
 		{ "lock|provenance|bind|package", "Machine lock, provenance guard, binding builder & atomic packager" },
 		{ "bridge", "DCC bridge & live-sync (import|cook|check-osl|live-sync|install)" },
-		{ "capture|test", "Capture/plate/proof/survey/bake studio & native test runner" },
+		{ "capture|test|font-inspect",
+		  "Capture/plate/proof/survey/bake studio, native test runner & SFNT/OpenType font inspector" },
 	} };
 
 	if ( ctx.jsonOutput ) {
@@ -5509,6 +5517,1178 @@ inline int cmdTest( const CliDispatchContext& ctx, const std::vector<std::string
 }
 
 // ============================================================================
+// Wave 1 Subsystem Native CLI Commands:
+//   - `orra import <file>`                (StandardAssetImporters)
+//   - `orra material-compile <graph.json>`(MaterialGraphCompiler)
+//   - `orra script-compile <file.os>`     (OrraScriptCompiler)
+//   - `orra font-inspect <font.ttf>`      (FontAndTextEngine)
+// ============================================================================
+
+[[nodiscard]] inline std::filesystem::path resolveCliInputPath( const CliDispatchContext& ctx,
+																std::string_view raw ) {
+	std::filesystem::path p( raw );
+	std::error_code ec;
+	if ( p.is_absolute() || std::filesystem::exists( p, ec ) ) {
+		return p;
+	}
+	const std::filesystem::path underRepo = ctx.repoRoot / p;
+	if ( std::filesystem::exists( underRepo, ec ) ) {
+		return underRepo;
+	}
+	return p;
+}
+
+[[nodiscard]] inline std::string_view fontErrorCodeName( engine::ui::FontErrorCode code ) noexcept {
+	using engine::ui::FontErrorCode;
+	switch ( code ) {
+		case FontErrorCode::None:
+			return "None";
+		case FontErrorCode::FileNotFound:
+			return "FileNotFound";
+		case FontErrorCode::FileTooSmall:
+			return "FileTooSmall";
+		case FontErrorCode::ReadFailure:
+			return "ReadFailure";
+		case FontErrorCode::InvalidSignature:
+			return "InvalidSignature";
+		case FontErrorCode::InvalidTtcFaceIndex:
+			return "InvalidTtcFaceIndex";
+		case FontErrorCode::CorruptHeader:
+			return "CorruptHeader";
+		case FontErrorCode::MissingRequiredTable:
+			return "MissingRequiredTable";
+		case FontErrorCode::CorruptTableBounds:
+			return "CorruptTableBounds";
+		case FontErrorCode::CorruptChecksum:
+			return "CorruptChecksum";
+		case FontErrorCode::UnsupportedCmap:
+			return "UnsupportedCmap";
+		case FontErrorCode::InvalidFontId:
+			return "InvalidFontId";
+		case FontErrorCode::NoActiveFont:
+			return "NoActiveFont";
+		case FontErrorCode::EventDispatchFailed:
+			return "EventDispatchFailed";
+		case FontErrorCode::GpuEncodeFailed:
+			return "GpuEncodeFailed";
+		case FontErrorCode::GpuExecutionFailed:
+			return "GpuExecutionFailed";
+	}
+	return "Unknown";
+}
+
+inline int cmdImport( const CliDispatchContext& ctx, const std::vector<std::string>& args, std::ostream& out,
+					  std::ostream& err ) {
+	if ( hasHelpFlag( args ) ) {
+		out << "Usage:\n"
+			<< "  orra import <file> [--json]\n\n"
+			<< "Inspects and validates a glTF/GLB/USD/USDA/USDC/USDZ/FBX/Alembic asset via\n"
+			<< "engine::importers::StandardAssetImporter, reporting meshes, primitive ranges,\n"
+			<< "materials, skins, animations, embedded images, and SHA-256 provenance.\n";
+		return 0;
+	}
+
+	std::string rawPath;
+	for ( size_t i = 0u; i < args.size(); ++i ) {
+		const auto& a = args[i];
+		if ( a == "--file" && i + 1u < args.size() ) {
+			rawPath = args[++i];
+		} else if ( !a.empty() && a[0] != '-' && rawPath.empty() ) {
+			rawPath = a;
+		} else {
+			return emitError( ctx, out, err, 2, "import", "unexpected option or argument: " + a );
+		}
+	}
+	if ( rawPath.empty() ) {
+		return emitError( ctx, out, err, 2, "import", "missing required asset file path" );
+	}
+
+	engine::importers::StandardAssetImportersConfig cfg{};
+	{
+		auto reg = cliRegistry( ctx.orraRoot );
+		if ( auto cfgRes = engine::importers::StandardAssetImportersConfig::loadDefaultConfig( reg ); cfgRes ) {
+			cfg = *cfgRes.value();
+		}
+	}
+
+	const std::filesystem::path resolvedPath = resolveCliInputPath( ctx, rawPath );
+	engine::importers::StandardAssetImporter importer( cfg );
+	auto res = importer.importFile( resolvedPath );
+	if ( !res ) {
+		const auto& e = res.error();
+		if ( ctx.jsonOutput ) {
+			JsonBuilder j;
+			j.ch( '{' );
+			j.key( "schema_version" );
+			j.u64( kOrraCliSchemaVersion );
+			j.ch( ',' );
+			j.key( "ok" );
+			j.boolean( false );
+			j.ch( ',' );
+			j.key( "command" );
+			j.str( "import" );
+			j.ch( ',' );
+			j.key( "path" );
+			j.str( resolvedPath.string() );
+			j.ch( ',' );
+			j.key( "error_code" );
+			j.str( engine::importers::importErrorCodeName( e.code ) );
+			j.ch( ',' );
+			j.key( "format" );
+			j.str( engine::importers::importFormatName( e.format ) );
+			j.ch( ',' );
+			j.key( "byte_offset" );
+			j.u64( static_cast<uint64_t>( e.byteOffset ) );
+			j.ch( ',' );
+			j.key( "context" );
+			j.str( e.context );
+			j.ch( ',' );
+			j.key( "error" );
+			j.str( e.formatError() );
+			j.ch( '}' );
+			out << j.take() << '\n';
+		}
+		err << "orra import: error: " << e.formatError() << '\n';
+		return 1;
+	}
+
+	const auto& scene = res.value();
+	uint64_t totalPrimitiveRanges = 0u;
+	uint64_t totalVertices = 0u;
+	uint64_t totalIndices = 0u;
+	for ( const auto& m : scene.meshes ) {
+		totalPrimitiveRanges += static_cast<uint64_t>( m.primitiveRanges.size() );
+		totalVertices += static_cast<uint64_t>( m.positions.size() );
+		totalIndices += static_cast<uint64_t>( m.indices.size() );
+	}
+
+	if ( ctx.jsonOutput ) {
+		JsonBuilder j;
+		j.ch( '{' );
+		j.key( "schema_version" );
+		j.u64( kOrraCliSchemaVersion );
+		j.ch( ',' );
+		j.key( "ok" );
+		j.boolean( true );
+		j.ch( ',' );
+		j.key( "command" );
+		j.str( "import" );
+		j.ch( ',' );
+		j.key( "path" );
+		j.str( resolvedPath.string() );
+		j.ch( ',' );
+		j.key( "provenance" );
+		j.ch( '{' );
+		j.key( "format" );
+		j.str( engine::importers::importFormatName( scene.provenance.format ) );
+		j.ch( ',' );
+		j.key( "format_version" );
+		j.str( scene.provenance.formatVersion );
+		j.ch( ',' );
+		j.key( "generator" );
+		j.str( scene.provenance.generator );
+		j.ch( ',' );
+		j.key( "source_byte_size" );
+		j.u64( scene.provenance.sourceByteSize );
+		j.ch( ',' );
+		j.key( "sha256" );
+		j.str( scene.provenance.sha256Hex );
+		j.ch( ',' );
+		j.key( "combined_dependency_sha256" );
+		j.str( scene.provenance.combinedDependencySha256Hex );
+		j.ch( ',' );
+		j.key( "dependency_count" );
+		j.u64( static_cast<uint64_t>( scene.provenance.dependencies.size() ) );
+		j.ch( ',' );
+		j.key( "dependencies" );
+		j.ch( '[' );
+		for ( size_t i = 0u; i < scene.provenance.dependencies.size(); ++i ) {
+			if ( i > 0u )
+				j.ch( ',' );
+			const auto& dep = scene.provenance.dependencies[i];
+			j.ch( '{' );
+			j.key( "path_or_uri" );
+			j.str( dep.pathOrUri );
+			j.ch( ',' );
+			j.key( "role" );
+			j.str( dep.role );
+			j.ch( ',' );
+			j.key( "byte_size" );
+			j.u64( dep.byteSize );
+			j.ch( ',' );
+			j.key( "sha256" );
+			j.str( dep.sha256Hex );
+			j.ch( ',' );
+			j.key( "embedded" );
+			j.boolean( dep.embedded );
+			j.ch( '}' );
+		}
+		j.raw( "]}" );
+		j.ch( ',' );
+		j.key( "counts" );
+		j.ch( '{' );
+		j.key( "meshes" );
+		j.u64( static_cast<uint64_t>( scene.meshes.size() ) );
+		j.ch( ',' );
+		j.key( "primitive_ranges" );
+		j.u64( totalPrimitiveRanges );
+		j.ch( ',' );
+		j.key( "vertices" );
+		j.u64( totalVertices );
+		j.ch( ',' );
+		j.key( "indices" );
+		j.u64( totalIndices );
+		j.ch( ',' );
+		j.key( "materials" );
+		j.u64( static_cast<uint64_t>( scene.materials.size() ) );
+		j.ch( ',' );
+		j.key( "nodes" );
+		j.u64( static_cast<uint64_t>( scene.nodes.size() ) );
+		j.ch( ',' );
+		j.key( "skeletons" );
+		j.u64( static_cast<uint64_t>( scene.skeletons.size() ) );
+		j.ch( ',' );
+		j.key( "animations" );
+		j.u64( static_cast<uint64_t>( scene.animations.size() ) );
+		j.ch( ',' );
+		j.key( "hair_grooms" );
+		j.u64( static_cast<uint64_t>( scene.hairGrooms.size() ) );
+		j.ch( ',' );
+		j.key( "embedded_images" );
+		j.u64( static_cast<uint64_t>( scene.images.size() ) );
+		j.ch( '}' );
+		j.ch( ',' );
+		j.key( "meshes" );
+		j.ch( '[' );
+		for ( size_t i = 0u; i < scene.meshes.size(); ++i ) {
+			if ( i > 0u )
+				j.ch( ',' );
+			const auto& m = scene.meshes[i];
+			j.ch( '{' );
+			j.key( "name" );
+			j.str( m.name );
+			j.ch( ',' );
+			j.key( "material_index" );
+			j.i64( m.materialIndex );
+			j.ch( ',' );
+			j.key( "vertex_count" );
+			j.u64( static_cast<uint64_t>( m.positions.size() ) );
+			j.ch( ',' );
+			j.key( "index_count" );
+			j.u64( static_cast<uint64_t>( m.indices.size() ) );
+			j.ch( ',' );
+			j.key( "normal_count" );
+			j.u64( static_cast<uint64_t>( m.normals.size() ) );
+			j.ch( ',' );
+			j.key( "tangent_count" );
+			j.u64( static_cast<uint64_t>( m.tangents.size() ) );
+			j.ch( ',' );
+			j.key( "uv0_count" );
+			j.u64( static_cast<uint64_t>( m.uv0.size() ) );
+			j.ch( ',' );
+			j.key( "skin_weight_count" );
+			j.u64( static_cast<uint64_t>( m.skinWeights.size() ) );
+			j.ch( ',' );
+			j.key( "morph_target_count" );
+			j.u64( static_cast<uint64_t>( m.morphTargets.size() ) );
+			j.ch( ',' );
+			j.key( "primitive_ranges" );
+			j.ch( '[' );
+			for ( size_t r = 0u; r < m.primitiveRanges.size(); ++r ) {
+				if ( r > 0u )
+					j.ch( ',' );
+				const auto& pr = m.primitiveRanges[r];
+				j.ch( '{' );
+				j.key( "name" );
+				j.str( pr.name );
+				j.ch( ',' );
+				j.key( "first_index" );
+				j.u64( pr.firstIndex );
+				j.ch( ',' );
+				j.key( "index_count" );
+				j.u64( pr.indexCount );
+				j.ch( ',' );
+				j.key( "first_vertex" );
+				j.u64( pr.firstVertex );
+				j.ch( ',' );
+				j.key( "vertex_count" );
+				j.u64( pr.vertexCount );
+				j.ch( ',' );
+				j.key( "material_index" );
+				j.i64( pr.materialIndex );
+				j.ch( ',' );
+				j.key( "topology_mode" );
+				j.u64( pr.topologyMode );
+				j.ch( '}' );
+			}
+			j.raw( "]}" );
+		}
+		j.ch( ']' );
+		j.ch( ',' );
+		j.key( "materials" );
+		j.ch( '[' );
+		for ( size_t i = 0u; i < scene.materials.size(); ++i ) {
+			if ( i > 0u )
+				j.ch( ',' );
+			const auto& mat = scene.materials[i];
+			j.ch( '{' );
+			j.key( "name" );
+			j.str( mat.name );
+			j.ch( ',' );
+			j.key( "metallic" );
+			j.num( mat.metallicFactor );
+			j.ch( ',' );
+			j.key( "roughness" );
+			j.num( mat.roughnessFactor );
+			j.ch( ',' );
+			j.key( "clearcoat" );
+			j.num( mat.clearcoatFactor );
+			j.ch( ',' );
+			j.key( "transmission" );
+			j.num( mat.transmissionFactor );
+			j.ch( ',' );
+			j.key( "ior" );
+			j.num( mat.ior );
+			j.ch( ',' );
+			j.key( "alpha_mode" );
+			j.str( mat.alphaMode );
+			j.ch( ',' );
+			j.key( "double_sided" );
+			j.boolean( mat.doubleSided );
+			j.ch( '}' );
+		}
+		j.ch( ']' );
+		j.ch( ',' );
+		j.key( "skeletons" );
+		j.ch( '[' );
+		for ( size_t i = 0u; i < scene.skeletons.size(); ++i ) {
+			if ( i > 0u )
+				j.ch( ',' );
+			const auto& sk = scene.skeletons[i];
+			j.ch( '{' );
+			j.key( "name" );
+			j.str( sk.name );
+			j.ch( ',' );
+			j.key( "root_node_index" );
+			j.i64( sk.rootNodeIndex );
+			j.ch( ',' );
+			j.key( "joint_count" );
+			j.u64( static_cast<uint64_t>( sk.jointNodeIndices.size() ) );
+			j.ch( '}' );
+		}
+		j.ch( ']' );
+		j.ch( ',' );
+		j.key( "animations" );
+		j.ch( '[' );
+		for ( size_t i = 0u; i < scene.animations.size(); ++i ) {
+			if ( i > 0u )
+				j.ch( ',' );
+			const auto& anim = scene.animations[i];
+			j.ch( '{' );
+			j.key( "name" );
+			j.str( anim.name );
+			j.ch( ',' );
+			j.key( "duration_sec" );
+			j.num( anim.durationSec );
+			j.ch( ',' );
+			j.key( "channel_count" );
+			j.u64( static_cast<uint64_t>( anim.channels.size() ) );
+			j.ch( '}' );
+		}
+		j.ch( ']' );
+		j.ch( ',' );
+		j.key( "embedded_images" );
+		j.ch( '[' );
+		for ( size_t i = 0u; i < scene.images.size(); ++i ) {
+			if ( i > 0u )
+				j.ch( ',' );
+			const auto& img = scene.images[i];
+			j.ch( '{' );
+			j.key( "name" );
+			j.str( img.name );
+			j.ch( ',' );
+			j.key( "uri" );
+			j.str( img.uri );
+			j.ch( ',' );
+			j.key( "mime_type" );
+			j.str( img.mimeType );
+			j.ch( ',' );
+			j.key( "byte_size" );
+			j.u64( static_cast<uint64_t>( img.bytes.size() ) );
+			j.ch( ',' );
+			j.key( "sha256" );
+			j.str( img.contentSha256Hex );
+			j.ch( '}' );
+		}
+		j.raw( "]}" );
+		out << j.take() << '\n';
+	} else {
+		out << "Import OK: " << resolvedPath.string() << " ("
+			<< engine::importers::importFormatName( scene.provenance.format ) << ", "
+			<< scene.provenance.sourceByteSize << " B, sha256=" << scene.provenance.sha256Hex << ")\n"
+			<< "  meshes=" << scene.meshes.size() << " (primitive_ranges=" << totalPrimitiveRanges
+			<< ", verts=" << totalVertices << ", indices=" << totalIndices
+			<< "), materials=" << scene.materials.size() << ", skins=" << scene.skeletons.size()
+			<< ", animations=" << scene.animations.size() << ", embedded_images=" << scene.images.size() << '\n';
+	}
+	return 0;
+}
+
+inline int cmdMaterialCompile( const CliDispatchContext& ctx, const std::vector<std::string>& args,
+							   std::ostream& out, std::ostream& err ) {
+	if ( hasHelpFlag( args ) ) {
+		out << "Usage:\n"
+			<< "  orra material-compile <graph.json> [--out <file.metal>] [--no-source] [--json]\n\n"
+			<< "Validates a material graph JSON via engine::materials::graph::MaterialGraphCompiler,\n"
+			<< "enforcing recursive OSL script rejection, type/cycle validation, White-Furnace energy\n"
+			<< "conservation audit, and native Metal 3.1 source generation.\n";
+		return 0;
+	}
+
+	std::string rawPath;
+	std::filesystem::path outMetalPath;
+	bool includeSource = true;
+	for ( size_t i = 0u; i < args.size(); ++i ) {
+		const auto& a = args[i];
+		if ( a == "--out" && i + 1u < args.size() ) {
+			outMetalPath = args[++i];
+		} else if ( a == "--no-source" ) {
+			includeSource = false;
+		} else if ( a == "--include-source" ) {
+			includeSource = true;
+		} else if ( !a.empty() && a[0] != '-' && rawPath.empty() ) {
+			rawPath = a;
+		} else {
+			return emitError( ctx, out, err, 2, "material-compile", "unexpected option or argument: " + a );
+		}
+	}
+	if ( rawPath.empty() ) {
+		return emitError( ctx, out, err, 2, "material-compile", "missing required material graph JSON file path" );
+	}
+
+	const std::filesystem::path resolvedPath = resolveCliInputPath( ctx, rawPath );
+	std::string jsonText;
+	std::string ioErr;
+	if ( !readTextFile( resolvedPath, jsonText, ioErr ) ) {
+		return emitError( ctx, out, err, 1, "material-compile", ioErr );
+	}
+
+	engine::materials::graph::MaterialGraphCompilerConfig cfg{};
+	{
+		auto reg = cliRegistry( ctx.orraRoot );
+		auto cfgRes = engine::materials::graph::MaterialGraphCompilerConfig::loadDefaultConfig( reg );
+		if ( !cfgRes ) {
+			return emitError( ctx, out, err, 1, "material-compile",
+							  "failed to load MaterialGraphCompiler config: " + cfgRes.error().format() );
+		}
+		cfg = *cfgRes.value();
+	}
+
+	auto res = engine::materials::graph::MaterialGraphCompiler::compileJson( jsonText, cfg, resolvedPath.string() );
+	if ( !res ) {
+		const auto& d = res.error();
+		const bool oslRejected = ( d.code == engine::materials::graph::GraphErrorCode::ForbiddenOslNode );
+		if ( ctx.jsonOutput ) {
+			JsonBuilder j;
+			j.ch( '{' );
+			j.key( "schema_version" );
+			j.u64( kOrraCliSchemaVersion );
+			j.ch( ',' );
+			j.key( "ok" );
+			j.boolean( false );
+			j.ch( ',' );
+			j.key( "command" );
+			j.str( "material-compile" );
+			j.ch( ',' );
+			j.key( "path" );
+			j.str( resolvedPath.string() );
+			j.ch( ',' );
+			j.key( "error_code" );
+			j.str( engine::materials::graph::graphErrorCodeName( d.code ) );
+			j.ch( ',' );
+			j.key( "node_path" );
+			j.str( d.nodePath );
+			j.ch( ',' );
+			j.key( "osl_rejected" );
+			j.boolean( oslRejected );
+			j.ch( ',' );
+			j.key( "error" );
+			j.str( d.format() );
+			j.ch( '}' );
+			out << j.take() << '\n';
+		}
+		err << "orra material-compile: error: " << d.format() << '\n';
+		return 1;
+	}
+
+	const auto& compiled = res.value();
+	if ( !outMetalPath.empty() ) {
+		if ( !writeTextFile( outMetalPath, compiled.metalSource, ioErr ) ) {
+			return emitError( ctx, out, err, 1, "material-compile", ioErr );
+		}
+	}
+
+	if ( ctx.jsonOutput ) {
+		JsonBuilder j;
+		j.ch( '{' );
+		j.key( "schema_version" );
+		j.u64( kOrraCliSchemaVersion );
+		j.ch( ',' );
+		j.key( "ok" );
+		j.boolean( true );
+		j.ch( ',' );
+		j.key( "command" );
+		j.str( "material-compile" );
+		j.ch( ',' );
+		j.key( "path" );
+		j.str( resolvedPath.string() );
+		j.ch( ',' );
+		j.key( "graph_name" );
+		j.str( compiled.graphName );
+		j.ch( ',' );
+		j.key( "sanitized_name" );
+		j.str( compiled.sanitizedName );
+		j.ch( ',' );
+		j.key( "content_sha256" );
+		j.str( compiled.contentSha256Hex );
+		j.ch( ',' );
+		j.key( "content_hash64" );
+		j.u64( compiled.contentHash64 );
+		j.ch( ',' );
+		j.key( "osl_check_passed" );
+		j.boolean( true );
+		j.ch( ',' );
+		j.key( "entry_points" );
+		j.ch( '{' );
+		j.key( "eval_function" );
+		j.str( compiled.evalFunctionName );
+		j.ch( ',' );
+		j.key( "tile_kernel" );
+		j.str( compiled.kernelFunctionName );
+		j.ch( ',' );
+		j.key( "vis_primary_kernel" );
+		j.str( compiled.visPrimaryKernelName );
+		j.ch( ',' );
+		j.key( "vis_overflow_kernel" );
+		j.str( compiled.visOverflowKernelName );
+		j.ch( '}' );
+		j.ch( ',' );
+		j.key( "stats" );
+		j.ch( '{' );
+		j.key( "total_node_count" );
+		j.u64( compiled.totalNodeCount );
+		j.ch( ',' );
+		j.key( "live_node_count" );
+		j.u64( compiled.liveNodeCount );
+		j.ch( ',' );
+		j.key( "texture_slot_count" );
+		j.u64( compiled.textureSlotCount );
+		j.ch( ',' );
+		j.key( "uses_textures" );
+		j.boolean( compiled.usesTextures );
+		j.ch( ',' );
+		j.key( "metal_source_bytes" );
+		j.u64( static_cast<uint64_t>( compiled.metalSource.size() ) );
+		j.ch( ',' );
+		j.key( "metal_source_lines" );
+		j.u64( static_cast<uint64_t>( countLines( compiled.metalSource ) ) );
+		j.ch( '}' );
+		j.ch( ',' );
+		j.key( "required_texture_slots" );
+		j.ch( '[' );
+		for ( size_t i = 0u; i < compiled.requiredTextureSlots.size(); ++i ) {
+			if ( i > 0u )
+				j.ch( ',' );
+			j.u64( compiled.requiredTextureSlots[i] );
+		}
+		j.ch( ']' );
+		j.ch( ',' );
+		j.key( "white_furnace" );
+		j.ch( '{' );
+		j.key( "passed" );
+		j.boolean( compiled.whiteFurnace.passed );
+		j.ch( ',' );
+		j.key( "evaluated_probes" );
+		j.u64( compiled.whiteFurnace.evaluatedProbes );
+		j.ch( ',' );
+		j.key( "evaluated_angles" );
+		j.u64( compiled.whiteFurnace.evaluatedAngles );
+		j.ch( ',' );
+		j.key( "hemisphere_samples_per_angle" );
+		j.u64( compiled.whiteFurnace.hemisphereSamplesPerAngle );
+		j.ch( ',' );
+		j.key( "max_analytical_albedo" );
+		j.num( compiled.whiteFurnace.maxAnalyticalAlbedo );
+		j.ch( ',' );
+		j.key( "max_numerical_albedo" );
+		j.num( compiled.whiteFurnace.maxNumericalAlbedo );
+		j.ch( ',' );
+		j.key( "max_energy_budget_sum" );
+		j.num( compiled.whiteFurnace.maxEnergyBudgetSum );
+		j.ch( ',' );
+		j.key( "min_observed_radiance" );
+		j.num( compiled.whiteFurnace.minObservedRadiance );
+		j.ch( ',' );
+		j.key( "diagnostic" );
+		j.str( compiled.whiteFurnace.diagnostic );
+		j.ch( '}' );
+		if ( !outMetalPath.empty() ) {
+			j.ch( ',' );
+			j.key( "written_metal_path" );
+			j.str( outMetalPath.string() );
+		}
+		if ( includeSource ) {
+			j.ch( ',' );
+			j.key( "metal_source" );
+			j.str( compiled.metalSource );
+		}
+		j.ch( '}' );
+		out << j.take() << '\n';
+	} else {
+		out << "MaterialGraph OK: " << compiled.graphName << " (" << compiled.evalFunctionName
+			<< ", nodes=" << compiled.liveNodeCount << "/" << compiled.totalNodeCount
+			<< ", white_furnace=" << ( compiled.whiteFurnace.passed ? "PASS" : "FAIL" )
+			<< ", maxEnergy=" << compiled.whiteFurnace.maxEnergyBudgetSum
+			<< ", sha256=" << compiled.contentSha256Hex << ")\n";
+	}
+	return 0;
+}
+
+inline int cmdScriptCompile( const CliDispatchContext& ctx, const std::vector<std::string>& args, std::ostream& out,
+							 std::ostream& err ) {
+	if ( hasHelpFlag( args ) ) {
+		out << "Usage:\n"
+			<< "  orra script-compile <file.os> [--json]\n\n"
+			<< "Compiles an OrraScript (.os) source file through engine::scripting::OrraScriptCompiler\n"
+			<< "(lex, parse, static typecheck, optimization, and VM bytecode lowering) with exact\n"
+			<< "file:line:col diagnostics.\n";
+		return 0;
+	}
+
+	std::string rawPath;
+	for ( size_t i = 0u; i < args.size(); ++i ) {
+		const auto& a = args[i];
+		if ( a == "--file" && i + 1u < args.size() ) {
+			rawPath = args[++i];
+		} else if ( !a.empty() && a[0] != '-' && rawPath.empty() ) {
+			rawPath = a;
+		} else {
+			return emitError( ctx, out, err, 2, "script-compile", "unexpected option or argument: " + a );
+		}
+	}
+	if ( rawPath.empty() ) {
+		return emitError( ctx, out, err, 2, "script-compile", "missing required OrraScript (.os) file path" );
+	}
+
+	const std::filesystem::path resolvedPath = resolveCliInputPath( ctx, rawPath );
+	std::string sourceText;
+	std::string ioErr;
+	if ( !readTextFile( resolvedPath, sourceText, ioErr ) ) {
+		return emitError( ctx, out, err, 1, "script-compile", ioErr );
+	}
+
+	engine::scripting::OrraScriptCompilerConfig cfg{};
+	{
+		auto reg = cliRegistry( ctx.orraRoot );
+		auto cfgRes = engine::scripting::OrraScriptCompilerConfig::loadDefaultConfig( reg );
+		if ( !cfgRes ) {
+			return emitError( ctx, out, err, 1, "script-compile",
+							  "failed to load OrraScriptCompiler config: " + cfgRes.error().format() );
+		}
+		cfg = *cfgRes.value();
+	}
+
+	engine::scripting::OrraScriptCompiler compiler( cfg );
+	const auto compiled = compiler.compile( sourceText, resolvedPath.string() );
+
+	if ( ctx.jsonOutput ) {
+		JsonBuilder j;
+		j.ch( '{' );
+		j.key( "schema_version" );
+		j.u64( kOrraCliSchemaVersion );
+		j.ch( ',' );
+		j.key( "ok" );
+		j.boolean( compiled.ok );
+		j.ch( ',' );
+		j.key( "command" );
+		j.str( "script-compile" );
+		j.ch( ',' );
+		j.key( "path" );
+		j.str( resolvedPath.string() );
+		j.ch( ',' );
+		j.key( "diagnostic_count" );
+		j.u64( static_cast<uint64_t>( compiled.diagnostics.size() ) );
+		j.ch( ',' );
+		j.key( "diagnostics" );
+		j.ch( '[' );
+		for ( size_t i = 0u; i < compiled.diagnostics.size(); ++i ) {
+			if ( i > 0u )
+				j.ch( ',' );
+			const auto& d = compiled.diagnostics[i];
+			j.ch( '{' );
+			j.key( "file" );
+			j.str( d.file );
+			j.ch( ',' );
+			j.key( "line" );
+			j.u64( d.line );
+			j.ch( ',' );
+			j.key( "col" );
+			j.u64( d.col );
+			j.ch( ',' );
+			j.key( "code" );
+			j.str( engine::scripting::diagnosticCodeName( d.code ) );
+			j.ch( ',' );
+			j.key( "message" );
+			j.str( d.message );
+			j.ch( ',' );
+			j.key( "formatted" );
+			j.str( d.format() );
+			j.ch( '}' );
+		}
+		j.ch( ']' );
+		if ( compiled.ok ) {
+			const auto& mod = compiled.module;
+			j.ch( ',' );
+			j.key( "counts" );
+			j.ch( '{' );
+			j.key( "instructions" );
+			j.u64( static_cast<uint64_t>( mod.code.size() ) );
+			j.ch( ',' );
+			j.key( "vm_bytecode_ops" );
+			j.u64( static_cast<uint64_t>( mod.vmProgram.code.size() ) );
+			j.ch( ',' );
+			j.key( "functions" );
+			j.u64( static_cast<uint64_t>( mod.functions.size() ) );
+			j.ch( ',' );
+			j.key( "globals" );
+			j.u64( static_cast<uint64_t>( mod.globals.size() ) );
+			j.ch( ',' );
+			j.key( "structs" );
+			j.u64( static_cast<uint64_t>( mod.structs.size() ) );
+			j.ch( ',' );
+			j.key( "string_pool_entries" );
+			j.u64( static_cast<uint64_t>( mod.stringPool.size() ) );
+			j.ch( ',' );
+			j.key( "required_memory_bytes" );
+			j.u64( mod.vmRequiredMemoryBytes );
+			j.ch( '}' );
+			j.ch( ',' );
+			j.key( "optimizer" );
+			j.ch( '{' );
+			j.key( "constants_folded" );
+			j.u64( mod.optStats.constantsFolded );
+			j.ch( ',' );
+			j.key( "jumps_threaded" );
+			j.u64( mod.optStats.jumpsThreaded );
+			j.ch( ',' );
+			j.key( "dead_jumps_eliminated" );
+			j.u64( mod.optStats.deadJumpsEliminated );
+			j.ch( ',' );
+			j.key( "instructions_before_opt" );
+			j.u64( mod.optStats.instructionsBeforeOpt );
+			j.ch( ',' );
+			j.key( "instructions_after_opt" );
+			j.u64( mod.optStats.instructionsAfterOpt );
+			j.ch( '}' );
+			j.ch( ',' );
+			j.key( "functions" );
+			j.ch( '[' );
+			for ( size_t i = 0u; i < mod.functions.size(); ++i ) {
+				if ( i > 0u )
+					j.ch( ',' );
+				const auto& fn = mod.functions[i];
+				j.ch( '{' );
+				j.key( "name" );
+				j.str( fn.name );
+				j.ch( ',' );
+				j.key( "fn_index" );
+				j.u64( fn.fnIndex );
+				j.ch( ',' );
+				j.key( "entry_pc" );
+				j.u64( fn.entryPc );
+				j.ch( ',' );
+				j.key( "param_count" );
+				j.u64( fn.paramCount );
+				j.ch( ',' );
+				j.key( "local_slot_count" );
+				j.u64( fn.localSlotCount );
+				j.ch( ',' );
+				j.key( "exported" );
+				j.boolean( fn.isExported );
+				j.ch( '}' );
+			}
+			j.ch( ']' );
+			j.ch( ',' );
+			j.key( "globals" );
+			j.ch( '[' );
+			for ( size_t i = 0u; i < mod.globals.size(); ++i ) {
+				if ( i > 0u )
+					j.ch( ',' );
+				const auto& g = mod.globals[i];
+				j.ch( '{' );
+				j.key( "name" );
+				j.str( g.name );
+				j.ch( ',' );
+				j.key( "slot" );
+				j.u64( g.slot );
+				j.ch( ',' );
+				j.key( "is_mutable" );
+				j.boolean( g.isMutable );
+				j.ch( ',' );
+				j.key( "is_const" );
+				j.boolean( g.isConst );
+				j.ch( ',' );
+				j.key( "exported" );
+				j.boolean( g.isExported );
+				j.ch( '}' );
+			}
+			j.ch( ']' );
+			j.ch( ',' );
+			j.key( "structs" );
+			j.ch( '[' );
+			for ( size_t i = 0u; i < mod.structs.size(); ++i ) {
+				if ( i > 0u )
+					j.ch( ',' );
+				const auto& st = mod.structs[i];
+				j.ch( '{' );
+				j.key( "name" );
+				j.str( st.name );
+				j.ch( ',' );
+				j.key( "type_id" );
+				j.u64( st.typeId );
+				j.ch( ',' );
+				j.key( "field_count" );
+				j.u64( static_cast<uint64_t>( st.fields.size() ) );
+				j.ch( '}' );
+			}
+			j.ch( ']' );
+		} else {
+			j.ch( ',' );
+			j.key( "error" );
+			j.str( compiled.diagnostics.empty() ? "script compilation failed" : compiled.diagnostics[0].format() );
+		}
+		j.ch( '}' );
+		out << j.take() << '\n';
+	} else if ( compiled.ok ) {
+		const auto& mod = compiled.module;
+		out << "OrraScript OK: " << resolvedPath.string() << " (functions=" << mod.functions.size()
+			<< ", globals=" << mod.globals.size() << ", structs=" << mod.structs.size()
+			<< ", ir_ops=" << mod.code.size() << ", vm_ops=" << mod.vmProgram.code.size() << ")\n";
+	} else {
+		for ( const auto& d : compiled.diagnostics ) {
+			err << d.format() << '\n';
+		}
+	}
+	return compiled.ok ? 0 : 1;
+}
+
+inline int cmdFontInspect( const CliDispatchContext& ctx, const std::vector<std::string>& args, std::ostream& out,
+						   std::ostream& err ) {
+	if ( hasHelpFlag( args ) ) {
+		out << "Usage:\n"
+			<< "  orra font-inspect <font.ttf|.otf|.ttc> [--face <index>] [--text <utf8>] [--size-px <px>] "
+			   "[--strict-checksums] [--json]\n\n"
+			<< "Inspects OpenType/TrueType SFNT tables, checksums, metrics, and Unicode shaping/layout\n"
+			<< "metrics via engine::ui::SfntFontFace and engine::ui::TextShaperAndLayoutEngine.\n";
+		return 0;
+	}
+
+	std::string rawPath;
+	uint32_t faceIndex = 0u;
+	std::string sampleText = "AV To fi fl 0123 \xE2\x80\x94 OrraMetal";
+	double fontSizePx = 24.0;
+	bool strictChecksums = false;
+
+	for ( size_t i = 0u; i < args.size(); ++i ) {
+		const auto& a = args[i];
+		if ( a == "--face" && i + 1u < args.size() ) {
+			if ( !parseUint32Strict( args[++i], faceIndex ) ) {
+				return emitError( ctx, out, err, 2, "font-inspect", "invalid --face index" );
+			}
+		} else if ( a == "--text" && i + 1u < args.size() ) {
+			sampleText = args[++i];
+		} else if ( a == "--size-px" && i + 1u < args.size() ) {
+			if ( !parseDoubleStrict( args[++i], fontSizePx ) || fontSizePx <= 0.0 || fontSizePx > 1024.0 ) {
+				return emitError( ctx, out, err, 2, "font-inspect", "invalid --size-px value (expected (0, 1024])" );
+			}
+		} else if ( a == "--strict-checksums" ) {
+			strictChecksums = true;
+		} else if ( !a.empty() && a[0] != '-' && rawPath.empty() ) {
+			rawPath = a;
+		} else {
+			return emitError( ctx, out, err, 2, "font-inspect", "unexpected option or argument: " + a );
+		}
+	}
+	if ( rawPath.empty() ) {
+		return emitError( ctx, out, err, 2, "font-inspect", "missing required font file path" );
+	}
+
+	engine::ui::FontAndTextEngineConfig cfg{};
+	{
+		auto reg = cliRegistry( ctx.orraRoot );
+		auto cfgRes = engine::ui::FontAndTextEngineConfig::loadDefaultConfig( reg );
+		if ( !cfgRes ) {
+			return emitError( ctx, out, err, 1, "font-inspect",
+							  "failed to load FontAndTextEngine config: " + cfgRes.error().format() );
+		}
+		cfg = *cfgRes.value();
+	}
+
+	const std::filesystem::path resolvedPath = resolveCliInputPath( ctx, rawPath );
+	engine::ui::SfntFontFace face{};
+	auto loadRes = face.loadFromFileResult( resolvedPath, faceIndex, cfg.enableCoreTextFallback, strictChecksums );
+	if ( !loadRes ) {
+		const auto& e = loadRes.error();
+		if ( ctx.jsonOutput ) {
+			JsonBuilder j;
+			j.ch( '{' );
+			j.key( "schema_version" );
+			j.u64( kOrraCliSchemaVersion );
+			j.ch( ',' );
+			j.key( "ok" );
+			j.boolean( false );
+			j.ch( ',' );
+			j.key( "command" );
+			j.str( "font-inspect" );
+			j.ch( ',' );
+			j.key( "path" );
+			j.str( resolvedPath.string() );
+			j.ch( ',' );
+			j.key( "error_code" );
+			j.str( fontErrorCodeName( e.code ) );
+			j.ch( ',' );
+			j.key( "error" );
+			j.str( e.message );
+			j.ch( '}' );
+			out << j.take() << '\n';
+		}
+		err << "orra font-inspect: error: [" << fontErrorCodeName( e.code ) << "] " << e.message << '\n';
+		return 1;
+	}
+
+	static constexpr std::array<std::pair<const char*, uint32_t>, 15> kStandardSfntTags = { {
+		{ "head", engine::ui::ft_detail::makeTag( 'h', 'e', 'a', 'd' ) },
+		{ "hhea", engine::ui::ft_detail::makeTag( 'h', 'h', 'e', 'a' ) },
+		{ "maxp", engine::ui::ft_detail::makeTag( 'm', 'a', 'x', 'p' ) },
+		{ "hmtx", engine::ui::ft_detail::makeTag( 'h', 'm', 't', 'x' ) },
+		{ "cmap", engine::ui::ft_detail::makeTag( 'c', 'm', 'a', 'p' ) },
+		{ "loca", engine::ui::ft_detail::makeTag( 'l', 'o', 'c', 'a' ) },
+		{ "glyf", engine::ui::ft_detail::makeTag( 'g', 'l', 'y', 'f' ) },
+		{ "CFF ", engine::ui::ft_detail::makeTag( 'C', 'F', 'F', ' ' ) },
+		{ "CFF2", engine::ui::ft_detail::makeTag( 'C', 'F', 'F', '2' ) },
+		{ "OS/2", engine::ui::ft_detail::makeTag( 'O', 'S', '/', '2' ) },
+		{ "name", engine::ui::ft_detail::makeTag( 'n', 'a', 'm', 'e' ) },
+		{ "post", engine::ui::ft_detail::makeTag( 'p', 'o', 's', 't' ) },
+		{ "kern", engine::ui::ft_detail::makeTag( 'k', 'e', 'r', 'n' ) },
+		{ "GPOS", engine::ui::ft_detail::makeTag( 'G', 'P', 'O', 'S' ) },
+		{ "GSUB", engine::ui::ft_detail::makeTag( 'G', 'S', 'U', 'B' ) },
+	} };
+
+	std::vector<std::string> tablesPresent;
+	for ( const auto& [name, tag] : kStandardSfntTags ) {
+		if ( face.findTable( tag ) != nullptr ) {
+			tablesPresent.emplace_back( name );
+		}
+	}
+
+	engine::ui::TextShaperAndLayoutEngine shaper( cfg );
+	engine::ui::TextLayoutStyle style{};
+	style.fontSizePx = static_cast<float>( fontSizePx );
+	style.lineHeightScale = cfg.defaultLineHeightScale;
+	style.enableKerning = cfg.enableKerning;
+	style.enableLigatures = cfg.enableLigatures;
+	style.enableBidi = cfg.enableBidi;
+	style.tabStopSpaces = cfg.tabStopSpaces;
+
+	engine::ui::TextLayoutBuffer layoutBuf{};
+	shaper.layoutTextUtf8( face, sampleText, style, layoutBuf );
+
+	uint64_t ligatureClusters = 0u;
+	uint64_t kernedGlyphs = 0u;
+	uint64_t missingGlyphs = 0u;
+	for ( const auto& g : layoutBuf.glyphs ) {
+		if ( g.clusterLen > 1u )
+			++ligatureClusters;
+		if ( std::fabs( g.kerningPx ) > 1e-5f )
+			++kernedGlyphs;
+		if ( !g.isWhitespace && g.glyphId == 0u )
+			++missingGlyphs;
+	}
+
+	const uint32_t corruptChecksums = face.countCorruptTableChecksums();
+	const auto& m = face.metrics();
+
+	if ( ctx.jsonOutput ) {
+		JsonBuilder j;
+		j.ch( '{' );
+		j.key( "schema_version" );
+		j.u64( kOrraCliSchemaVersion );
+		j.ch( ',' );
+		j.key( "ok" );
+		j.boolean( true );
+		j.ch( ',' );
+		j.key( "command" );
+		j.str( "font-inspect" );
+		j.ch( ',' );
+		j.key( "path" );
+		j.str( resolvedPath.string() );
+		j.ch( ',' );
+		j.key( "face_index" );
+		j.u64( face.faceIndex() );
+		j.ch( ',' );
+		j.key( "ttc_face_count" );
+		j.u64( face.ttcFaceCount() );
+		j.ch( ',' );
+		j.key( "raw_data_bytes" );
+		j.u64( static_cast<uint64_t>( face.rawDataBytes() ) );
+		j.ch( ',' );
+		j.key( "sfnt" );
+		j.ch( '{' );
+		j.key( "table_count" );
+		j.u64( static_cast<uint64_t>( face.tableCount() ) );
+		j.ch( ',' );
+		j.key( "checksums_valid" );
+		j.boolean( corruptChecksums == 0u );
+		j.ch( ',' );
+		j.key( "corrupt_checksum_count" );
+		j.u64( corruptChecksums );
+		j.ch( ',' );
+		j.key( "has_cmap_format4" );
+		j.boolean( face.hasCmapFormat4() );
+		j.ch( ',' );
+		j.key( "has_cmap_format12" );
+		j.boolean( face.hasCmapFormat12() );
+		j.ch( ',' );
+		j.key( "has_glyf" );
+		j.boolean( m.hasGlyf );
+		j.ch( ',' );
+		j.key( "has_cff" );
+		j.boolean( m.hasCff );
+		j.ch( ',' );
+		j.key( "has_os2" );
+		j.boolean( m.hasOs2 );
+		j.ch( ',' );
+		j.key( "kern_pair_count" );
+		j.u64( static_cast<uint64_t>( face.kernPairCount() ) );
+		j.ch( ',' );
+		j.key( "gpos_class_subtable_count" );
+		j.u64( static_cast<uint64_t>( face.gposClassSubtableCount() ) );
+		j.ch( ',' );
+		j.key( "ligature_rule_count" );
+		j.u64( static_cast<uint64_t>( face.ligatureRuleCount() ) );
+		j.ch( ',' );
+		j.key( "tables_present" );
+		j.strArray( tablesPresent );
+		j.ch( '}' );
+		j.ch( ',' );
+		j.key( "metrics" );
+		j.ch( '{' );
+		j.key( "units_per_em" );
+		j.u64( m.unitsPerEm );
+		j.ch( ',' );
+		j.key( "ascent" );
+		j.i64( m.ascent );
+		j.ch( ',' );
+		j.key( "descent" );
+		j.i64( m.descent );
+		j.ch( ',' );
+		j.key( "line_gap" );
+		j.i64( m.lineGap );
+		j.ch( ',' );
+		j.key( "x_min" );
+		j.i64( m.xMin );
+		j.ch( ',' );
+		j.key( "y_min" );
+		j.i64( m.yMin );
+		j.ch( ',' );
+		j.key( "x_max" );
+		j.i64( m.xMax );
+		j.ch( ',' );
+		j.key( "y_max" );
+		j.i64( m.yMax );
+		j.ch( ',' );
+		j.key( "num_glyphs" );
+		j.u64( m.numGlyphs );
+		j.ch( ',' );
+		j.key( "num_hmetrics" );
+		j.u64( m.numHMetrics );
+		j.ch( ',' );
+		j.key( "weight_class" );
+		j.u64( m.weightClass );
+		j.ch( ',' );
+		j.key( "width_class" );
+		j.u64( m.widthClass );
+		j.ch( ',' );
+		j.key( "x_height" );
+		j.i64( m.xHeight );
+		j.ch( ',' );
+		j.key( "cap_height" );
+		j.i64( m.capHeight );
+		j.ch( ',' );
+		j.key( "is_bold" );
+		j.boolean( m.isBold );
+		j.ch( ',' );
+		j.key( "is_italic" );
+		j.boolean( m.isItalic );
+		j.ch( '}' );
+		j.ch( ',' );
+		j.key( "shaping" );
+		j.ch( '{' );
+		j.key( "sample_text" );
+		j.str( sampleText );
+		j.ch( ',' );
+		j.key( "font_size_px" );
+		j.num( fontSizePx );
+		j.ch( ',' );
+		j.key( "total_codepoints" );
+		j.u64( layoutBuf.totalCodepoints );
+		j.ch( ',' );
+		j.key( "glyph_count" );
+		j.u64( static_cast<uint64_t>( layoutBuf.glyphs.size() ) );
+		j.ch( ',' );
+		j.key( "line_count" );
+		j.u64( static_cast<uint64_t>( layoutBuf.lines.size() ) );
+		j.ch( ',' );
+		j.key( "total_width_px" );
+		j.num( layoutBuf.totalWidthPx );
+		j.ch( ',' );
+		j.key( "total_height_px" );
+		j.num( layoutBuf.totalHeightPx );
+		j.ch( ',' );
+		j.key( "ascent_px" );
+		j.num( layoutBuf.ascentPx );
+		j.ch( ',' );
+		j.key( "descent_px" );
+		j.num( layoutBuf.descentPx );
+		j.ch( ',' );
+		j.key( "line_height_px" );
+		j.num( layoutBuf.lineHeightPx );
+		j.ch( ',' );
+		j.key( "paragraph_level" );
+		j.u64( layoutBuf.paragraphLevel );
+		j.ch( ',' );
+		j.key( "ligature_cluster_count" );
+		j.u64( ligatureClusters );
+		j.ch( ',' );
+		j.key( "kerned_glyph_count" );
+		j.u64( kernedGlyphs );
+		j.ch( ',' );
+		j.key( "missing_glyph_count" );
+		j.u64( missingGlyphs );
+		j.ch( '}' );
+		j.ch( '}' );
+		out << j.take() << '\n';
+	} else {
+		out << "Font OK: " << resolvedPath.string() << " (tables=" << face.tableCount()
+			<< ", glyphs=" << m.numGlyphs << ", upem=" << m.unitsPerEm
+			<< ", checksums=" << ( corruptChecksums == 0u ? "valid" : "corrupt" )
+			<< ", shaped_width_px=" << layoutBuf.totalWidthPx << ", shaped_glyphs=" << layoutBuf.glyphs.size()
+			<< ")\n";
+	}
+	return 0;
+}
+
+// ============================================================================
 // Unified Argument Parser & Dispatcher
 // ============================================================================
 
@@ -5714,6 +6894,14 @@ inline int dispatchOrraCli( int argc, const char* const* argv, std::optional<std
 		exitCode = cmdCapture( ctx, subArgs, out, err );
 	} else if ( command == "test" ) {
 		exitCode = cmdTest( ctx, subArgs, out, err );
+	} else if ( command == "import" ) {
+		exitCode = cmdImport( ctx, subArgs, out, err );
+	} else if ( command == "material-compile" ) {
+		exitCode = cmdMaterialCompile( ctx, subArgs, out, err );
+	} else if ( command == "script-compile" ) {
+		exitCode = cmdScriptCompile( ctx, subArgs, out, err );
+	} else if ( command == "font-inspect" ) {
+		exitCode = cmdFontInspect( ctx, subArgs, out, err );
 	} else {
 		exitCode = emitError( ctx, out, err, 2, command,
 							  "unknown subcommand '" + command + "'; run `orra --help` for available commands" );

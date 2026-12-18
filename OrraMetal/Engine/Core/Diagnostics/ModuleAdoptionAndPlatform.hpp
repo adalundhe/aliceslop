@@ -68,7 +68,7 @@ struct ModuleAdoptionAndPlatformConfig {
 	bool requireSimdgroupMatrix = true;
 	bool requireStageBoundaryTimestampCounters = true;
 	bool requireUnifiedMemory = true;
-	bool requireRaytracing = true;
+	bool requireRaytracing = false; // Optional by default; callers requiring RT opt in explicitly.
 	bool failOnMissingPlatformFeature = true;
 	uint32_t maxTrackedRanModules = kModuleUseRegistryCapacity;
 	uint32_t maxSessionReceiptsRead = 40u;
@@ -480,6 +480,10 @@ struct PlatformCheckReport {
 		out.append( capabilities.pod.hasUnifiedMemory ? "true" : "false" );
 		out.append( ",\n    \"raytracing\": " );
 		out.append( capabilities.pod.supportsRaytracing ? "true" : "false" );
+		out.append( ",\n    \"raytracing_api\": " );
+		out.append( capabilities.pod.supportsRaytracing ? "true" : "false" );
+		out.append( ",\n    \"hardware_raytracing_intersector\": " );
+		out.append( capabilities.pod.supportsHardwareRaytracingIntersector ? "true" : "false" );
 		out.append( ",\n    \"recommended_max_working_set_bytes\": " +
 					std::to_string( capabilities.pod.recommendedMaxWorkingSetBytes ) );
 		out.append( ",\n    \"max_buffer_length_bytes\": " +
@@ -495,6 +499,64 @@ struct PlatformCheckReport {
 		return out;
 	}
 };
+
+[[nodiscard]] inline RayTracingResolution
+resolveRayTracingBackend( RayTracingBackendPolicy policy, const PlatformCapabilitiesPod& caps,
+						  bool sceneAccelAvailable, bool softwarePathAvailable = true ) noexcept {
+	RayTracingResolution out{};
+	switch ( policy ) {
+		case RayTracingBackendPolicy::Disabled:
+			out.backend = ActiveRayTracingBackend::None;
+			out.satisfied = true;
+			return out;
+		case RayTracingBackendPolicy::SoftwareOnly:
+			out.backend = softwarePathAvailable ? ActiveRayTracingBackend::Software : ActiveRayTracingBackend::None;
+			out.satisfied = softwarePathAvailable;
+			out.usedSoftwareFallback = softwarePathAvailable;
+			return out;
+		case RayTracingBackendPolicy::HardwareOptIn:
+			if ( caps.supportsHardwareRaytracingIntersector && sceneAccelAvailable ) {
+				out.backend = ActiveRayTracingBackend::HardwareIntersector;
+				out.satisfied = true;
+				out.usedHardwareIntersector = true;
+				out.usedMetalRayApi = true;
+				return out;
+			}
+			if ( caps.supportsRaytracing && sceneAccelAvailable ) {
+				out.backend = ActiveRayTracingBackend::MetalComputeRayApi;
+				out.satisfied = true;
+				out.usedMetalRayApi = true;
+				return out;
+			}
+			if ( softwarePathAvailable ) {
+				out.backend = ActiveRayTracingBackend::Software;
+				out.satisfied = true;
+				out.usedSoftwareFallback = true;
+				return out;
+			}
+			out.backend = ActiveRayTracingBackend::None;
+			out.satisfied = false;
+			return out;
+		case RayTracingBackendPolicy::HardwareRequired:
+			if ( !caps.supportsRaytracing || !sceneAccelAvailable ) {
+				out.backend = ActiveRayTracingBackend::None;
+				out.satisfied = false;
+				return out;
+			}
+			if ( caps.supportsHardwareRaytracingIntersector ) {
+				out.backend = ActiveRayTracingBackend::HardwareIntersector;
+				out.satisfied = true;
+				out.usedHardwareIntersector = true;
+				out.usedMetalRayApi = true;
+				return out;
+			}
+			out.backend = ActiveRayTracingBackend::MetalComputeRayApi;
+			out.satisfied = true;
+			out.usedMetalRayApi = true;
+			return out;
+	}
+	return out;
+}
 
 [[nodiscard]] inline PlatformCheckReport
 evaluatePlatformCapabilities( const PlatformCapabilities& caps,
@@ -643,6 +705,10 @@ probeLivePlatformCapabilities( id<MTLDevice> device, const ModuleAdoptionAndPlat
 		caps.pod.supportsRaytracing = device.supportsRaytracing ? true : false;
 		if ( caps.pod.supportsRaytracing ) {
 			mask |= capabilityBit( PlatformCapabilityFlag::Raytracing );
+		}
+		caps.pod.supportsHardwareRaytracingIntersector = caps.pod.supportsRaytracing && ( family >= 9u );
+		if ( caps.pod.supportsHardwareRaytracingIntersector ) {
+			mask |= capabilityBit( PlatformCapabilityFlag::HardwareRaytracingIntersector );
 		}
 
 		caps.pod.supportsStageBoundaryCounters =

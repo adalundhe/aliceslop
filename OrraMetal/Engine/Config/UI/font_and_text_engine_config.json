@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "default_font_path": "/System/Library/Fonts/Supplemental/Arial.ttf",
+  "fallback_font_paths": [
+    "/System/Library/Fonts/Geneva.ttf",
+    "/System/Library/Fonts/Helvetica.ttc",
+    "/System/Library/Fonts/Supplemental/Verdana.ttf",
+    "/System/Library/Fonts/Supplemental/Trebuchet MS.ttf"
+  ],
+  "atlas_width_px": 1024,
+  "atlas_height_px": 512,
+  "msdf_glyph_px": 32,
+  "msdf_px_range": 4.0,
+  "msdf_edge_angle_threshold_rad": 3.0,
+  "atlas_padding_px": 2,
+  "enable_kerning": true,
+  "enable_ligatures": true,
+  "enable_bidi": true,
+  "enable_coretext_fallback": true,
+  "initial_glyph_cache_capacity": 512,
+  "max_cached_glyphs": 0,
+  "initial_layout_glyph_capacity": 1024,
+  "initial_layout_line_capacity": 64,
+  "max_layout_glyphs": 0,
+  "default_line_height_scale": 1.2,
+  "tab_stop_spaces": 4,
+  "outline_width_px": 0.0,
+  "shadow_offset_px": [0.0, 2.0],
+  "shadow_softness_px": 2.0,
+  "glow_radius_px": 0.0
+}

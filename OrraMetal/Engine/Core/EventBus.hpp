@@ -97,6 +97,20 @@ struct FlushWakeup {
 	uint64_t domainMask = 0;
 	SimTimeNs earliestTimeNs = UINT64_MAX;
 	uint32_t committedCount = 0;
+	std::span<const DomainId> extraDomains{};
+
+	template <class WakeFn> void forEachWakeDomain( WakeFn&& onWake ) const {
+		uint64_t mask = domainMask;
+		while ( mask ) {
+			const DomainId dom = DomainId( std::countr_zero( mask ) );
+			mask &= mask - 1;
+			onWake( dom, earliestTimeNs );
+		}
+		if ( !extraDomains.empty() ) [[unlikely]] {
+			for ( DomainId dom : extraDomains )
+				onWake( dom, earliestTimeNs );
+		}
+	}
 };
 
 enum class OverflowPolicy : uint8_t {
@@ -450,6 +464,7 @@ struct ChannelBase {
 	virtual FlushWakeup flush( uint64_t& globalSequence ) = 0;
 	virtual void reset() noexcept = 0;
 	virtual void addWakeDomain( DomainId domain ) = 0;
+	virtual void removeWakeDomain( DomainId domain ) noexcept = 0;
 	virtual uint64_t wakeMask() const noexcept = 0;
 	virtual std::span<const DomainId> extraWakeDomainList() const noexcept = 0;
 	virtual size_t capacity() const noexcept = 0;
@@ -926,7 +941,7 @@ public:
 						c = chunk.nextChunk;
 					}
 					finishStandalone();
-					return FlushWakeup{ wakeDomains, earliest, total };
+					return FlushWakeup{ wakeDomains, earliest, total, extraWakeDomainList() };
 				}
 
 				// Single lane unsorted or oversized: collect all staged events, causally sort first,
@@ -973,7 +988,7 @@ public:
 					++committedSerial;
 				}
 				finishStandalone();
-				return FlushWakeup{ wakeDomains, earliest, keepN };
+				return FlushWakeup{ wakeDomains, earliest, keepN, extraWakeDomainList() };
 			}
 		}
 
@@ -1121,7 +1136,7 @@ public:
 			++committedSerial;
 		}
 		finishStandalone();
-		return FlushWakeup{ wakeDomains, earliest, keepN };
+		return FlushWakeup{ wakeDomains, earliest, keepN, extraWakeDomainList() };
 	}
 
 	void reset() noexcept override {
@@ -1145,6 +1160,17 @@ public:
 			if ( std::find( extraWakeDomains.begin(), extraWakeDomains.end(), domain ) ==
 				 extraWakeDomains.end() )
 				extraWakeDomains.push_back( domain );
+		}
+	}
+
+	void removeWakeDomain( DomainId domain ) noexcept override {
+		if ( domain < 64u ) {
+			wakeDomains &= ~( uint64_t( 1 ) << domain );
+		} else {
+			auto it = std::find( extraWakeDomains.begin(), extraWakeDomains.end(), domain );
+			if ( it != extraWakeDomains.end() ) {
+				extraWakeDomains.erase( it );
+			}
 		}
 	}
 
@@ -1538,9 +1564,9 @@ public:
 	const EventBusConfig& config() const noexcept { return config_; }
 
 	// Pre-register channel at initialization so runtime ticks perform 0 heap allocs.
+	// Idempotent: never overwrites an already-registered channel's explicit OverflowPolicy.
 	template <class Payload, size_t Capacity = detail::defaultCapacity<Payload>()> void registerEvent() {
-		auto& ch = ensureChannel<Payload, Capacity>( config_.defaultOverflowPolicy, 0u );
-		ch.setOverflowPolicy( config_.defaultOverflowPolicy );
+		(void)ensureChannel<Payload, Capacity>( config_.defaultOverflowPolicy, 0u );
 	}
 
 	template <class Payload, size_t Capacity = detail::defaultCapacity<Payload>()>
@@ -1558,6 +1584,21 @@ public:
 	template <class Payload, size_t Capacity = detail::defaultCapacity<Payload>()>
 	void wakeDomainOn( DomainId domain ) {
 		ensureChannel<Payload, Capacity>().addWakeDomain( domain );
+	}
+
+	template <class Payload> void unwakeDomainOn( DomainId domain ) noexcept {
+		if ( auto* ch = findChannel<Payload>() ) {
+			ch->removeWakeDomain( domain );
+		}
+	}
+
+	// Removes a DomainId from every channel's wake set (called on domain teardown / replacement).
+	void clearDomainWakes( DomainId domain ) noexcept {
+		for ( auto& ch : channels ) {
+			if ( ch ) {
+				ch->removeWakeDomain( domain );
+			}
+		}
 	}
 
 	// Non-throwing typed-effect staging publish (safe from parallel worker threads).
@@ -1586,7 +1627,16 @@ public:
 								  Entity target = {}, uint32_t flags = 0 ) {
 		auto& ch = ensureChannel<Payload, Capacity>();
 		ch.commitImmediate( simTimeNs, sourceDomain, target, payload, globalSequence, flags );
-		return FlushWakeup{ ch.wakeMask(), simTimeNs, 1 };
+		return FlushWakeup{ ch.wakeMask(), simTimeNs, 1, ch.extraWakeDomainList() };
+	}
+
+	// Immediate commit with ordered wake callback covering all subscribed domains (both < 64 and >= 64).
+	template <class Payload, size_t Capacity = detail::defaultCapacity<Payload>(), class WakeFn>
+	uint32_t publishImmediateWithWake( SimTimeNs simTimeNs, DomainId sourceDomain, const Payload& payload,
+									   WakeFn&& onWake, Entity target = {}, uint32_t flags = 0 ) {
+		const FlushWakeup w = publishImmediate<Payload, Capacity>( simTimeNs, sourceDomain, payload, target, flags );
+		w.forEachWakeDomain( onWake );
+		return w.committedCount;
 	}
 
 	// O(dirty) wave-barrier flush: single load returns 0 in ~1 ns on empty waves!
@@ -1608,17 +1658,7 @@ public:
 			if ( w.committedCount == 0 )
 				return;
 			total += w.committedCount;
-			uint64_t mask = w.domainMask;
-			while ( mask ) {
-				const DomainId dom = DomainId( std::countr_zero( mask ) );
-				mask &= mask - 1;
-				onWake( dom, w.earliestTimeNs );
-			}
-			const auto extra = ch.extraWakeDomainList();
-			if ( !extra.empty() ) [[unlikely]] {
-				for ( DomainId dom : extra )
-					onWake( dom, w.earliestTimeNs );
-			}
+			w.forEachWakeDomain( onWake );
 		};
 
 		try {

@@ -1662,6 +1662,12 @@ struct ClusterDagAsset {
 	uint64_t geometryHash = 0ull;
 	uint32_t threadsUsed = 1u;
 	double buildTimeMs = 0.0;
+	uint32_t totalCrossGroupCutEdges = 0u;
+	float meanGroupBoundingRadiusCm = 0.0f;
+	uint32_t multilevelGroupCount = 0u;
+	uint32_t simpleStaticClusterCount = 0u;
+	uint32_t complexDeformingClusterCount = 0u;
+	bool isComplexDeforming = false;
 
 	[[nodiscard]] size_t totalGpuBytes() const noexcept {
 		return nodes.size() * sizeof( ClusterDagNode ) + meshlets.size() * sizeof( ClusterMeshletDesc ) +
@@ -1777,6 +1783,9 @@ struct ClusterDagBuildOptions {
 	bool lockOpenBoundaries = true;
 	bool twoSided = false;
 	uint32_t maxThreads = 0u; // 0 = all 18 M5 Max cores via allCoreTeam()
+	bool complexDeforming = false;
+	bool alphaMasked = false;
+	bool foliage = false;
 };
 
 class ClusterDagBuilder {
@@ -1805,7 +1814,8 @@ class ClusterDagBuilder {
 	// Spatial + connectivity greedy meshlet partitioner (<= 64 verts / <= 126 tris).
 	static std::vector<RawMeshlet> partitionIntoMeshlets( std::span<const QemVertex> verts,
 														  std::span<const QemTriangle> tris, uint32_t maxVerts,
-														  uint32_t maxTris, bool twoSided ) {
+														  uint32_t maxTris, bool twoSided,
+														  uint16_t extraClusterFlags = kDagClusterFlagSimpleStatic ) {
 		std::vector<RawMeshlet> out;
 		if ( verts.empty() || tris.empty() ) {
 			return out;
@@ -1905,7 +1915,7 @@ class ClusterDagBuilder {
 
 			RawMeshlet ml{};
 			ml.materialId = matId;
-			ml.flags = twoSided ? static_cast<uint16_t>( kDagFlagTwoSided ) : 0u;
+			ml.flags = static_cast<uint16_t>( ( twoSided ? kDagFlagTwoSided : 0u ) | extraClusterFlags );
 			ml.vertices.reserve( vLimit );
 			ml.triangles.reserve( tLimit );
 			meshletPts.clear();
@@ -2049,6 +2059,1195 @@ class ClusterDagBuilder {
 		dag_internal::packNormalCone( normals, outCone );
 	}
 
+	// ========================================================================
+	// METIS-Class Multilevel Balanced Cluster Graph Partitioner
+	//   1. Exact topological shared-edge + shared-vertex dual graph construction
+	//   2. Heavy-Edge Matching (HEM) multilevel coarsening with spatial compactness
+	//   3. Multi-start balanced recursive bisection (GGGP + coarse 2-way FM/KL)
+	//   4. Multilevel uncoarsening with k-way FM boundary moves (KL prefix rollback)
+	//      and KL pairwise balanced boundary swaps minimizing BOTH cross-group
+	//      shared edges and cluster bounding-sphere growth!
+	// 100% deterministic (identical on 1T and 18T!).
+	// ========================================================================
+	struct ClusterDualEdge {
+		uint32_t to = 0u;
+		uint32_t weight = 0u;
+		uint32_t topoEdges = 0u;
+	};
+
+	struct ClusterDualGraph {
+		uint32_t numNodes = 0u;
+		std::vector<uint32_t> nodeWeight{};
+		std::vector<uint32_t> meshletCost{};
+		std::vector<simd_float4> boundSphere{};
+		std::vector<uint32_t> morton{};
+		std::vector<std::vector<ClusterDualEdge>> adj{};
+	};
+
+	struct PartitionQualityMetrics {
+		uint32_t cutEdges = 0u;
+		float meanSphereRadiusCm = 0.0f;
+	};
+
+	static ClusterDualGraph buildClusterDualGraph( std::span<const TempDagNode> prevLvl,
+												   std::span<const uint32_t> nodeMorton,
+												   double invPosEps ) {
+		const uint32_t n = static_cast<uint32_t>( prevLvl.size() );
+		ClusterDualGraph g{};
+		g.numNodes = n;
+		g.nodeWeight.assign( n, 1u );
+		g.meshletCost.resize( n, 1u );
+		g.boundSphere.resize( n );
+		g.morton.assign( nodeMorton.begin(), nodeMorton.end() );
+		g.adj.resize( n );
+
+		size_t totalVerts = 0u;
+		size_t totalTris = 0u;
+		for ( uint32_t i = 0u; i < n; ++i ) {
+			g.meshletCost[i] = std::max<uint32_t>( 1u, static_cast<uint32_t>( prevLvl[i].meshlets.size() ) );
+			g.boundSphere[i] = prevLvl[i].boundSphere;
+			totalVerts += prevLvl[i].mergedVerts.size();
+			totalTris += prevLvl[i].mergedTris.size();
+		}
+
+		// Map every unique quantized 3D position across all clusters to a compact position ID.
+		engine::core::FlatHashMap<dag_internal::QuantPosKey, uint32_t, dag_internal::QuantPosKeyHash> posToId(
+			totalVerts * 2u + 64u );
+		uint32_t nextPosId = 0u;
+
+		struct KeyOwner {
+			uint64_t key;
+			uint32_t nodeIdx;
+		};
+		std::vector<KeyOwner> edgeIncidence;
+		edgeIncidence.reserve( totalTris * 3u );
+		std::vector<KeyOwner> vertIncidence;
+		vertIncidence.reserve( totalVerts );
+
+		std::vector<uint32_t> localPosIds;
+		std::vector<uint64_t> localEdges;
+		std::vector<uint32_t> localUniquePos;
+
+		for ( uint32_t i = 0u; i < n; ++i ) {
+			const auto& nd = prevLvl[i];
+			localPosIds.resize( nd.mergedVerts.size() );
+			localUniquePos.clear();
+			localUniquePos.reserve( nd.mergedVerts.size() );
+			for ( size_t v = 0u; v < nd.mergedVerts.size(); ++v ) {
+				const auto pk = dag_internal::QuantPosKey::fromPos( nd.mergedVerts[v].posCm, invPosEps );
+				uint32_t pid = 0u;
+				if ( uint32_t* found = posToId.findPtr( pk ) ) {
+					pid = *found;
+				} else {
+					pid = nextPosId++;
+					posToId.insert_or_assign( pk, pid );
+				}
+				localPosIds[v] = pid;
+				localUniquePos.push_back( pid );
+			}
+			std::sort( localUniquePos.begin(), localUniquePos.end() );
+			localUniquePos.erase( std::unique( localUniquePos.begin(), localUniquePos.end() ),
+								  localUniquePos.end() );
+			for ( const uint32_t pid : localUniquePos ) {
+				vertIncidence.push_back( KeyOwner{ static_cast<uint64_t>( pid ), i } );
+			}
+
+			localEdges.clear();
+			localEdges.reserve( nd.mergedTris.size() * 3u );
+			for ( const auto& t : nd.mergedTris ) {
+				if ( t.i0 >= localPosIds.size() || t.i1 >= localPosIds.size() || t.i2 >= localPosIds.size() ) {
+					continue;
+				}
+				const uint32_t p0 = localPosIds[t.i0];
+				const uint32_t p1 = localPosIds[t.i1];
+				const uint32_t p2 = localPosIds[t.i2];
+				if ( p0 != p1 ) {
+					localEdges.push_back( dag_internal::packEdgeKey( p0, p1 ) );
+				}
+				if ( p1 != p2 ) {
+					localEdges.push_back( dag_internal::packEdgeKey( p1, p2 ) );
+				}
+				if ( p2 != p0 ) {
+					localEdges.push_back( dag_internal::packEdgeKey( p2, p0 ) );
+				}
+			}
+			std::sort( localEdges.begin(), localEdges.end() );
+			localEdges.erase( std::unique( localEdges.begin(), localEdges.end() ), localEdges.end() );
+			for ( const uint64_t ek : localEdges ) {
+				edgeIncidence.push_back( KeyOwner{ ek, i } );
+			}
+		}
+
+		auto sortKeyOwner = []( const KeyOwner& a, const KeyOwner& b ) noexcept {
+			if ( a.key != b.key ) {
+				return a.key < b.key;
+			}
+			return a.nodeIdx < b.nodeIdx;
+		};
+		std::sort( edgeIncidence.begin(), edgeIncidence.end(), sortKeyOwner );
+		std::sort( vertIncidence.begin(), vertIncidence.end(), sortKeyOwner );
+
+		struct PairAcc {
+			uint32_t topoEdges = 0u;
+			uint32_t sharedVerts = 0u;
+		};
+		engine::core::FlatHashMap<uint64_t, PairAcc> pairMap( size_t( n ) * 12u + 64u );
+		std::vector<uint64_t> pairKeys;
+		pairKeys.reserve( size_t( n ) * 8u + 64u );
+
+		auto addPair = [&]( uint32_t u, uint32_t v, bool isEdge ) {
+			if ( u == v ) {
+				return;
+			}
+			const uint64_t pk = dag_internal::packEdgeKey( u, v );
+			if ( PairAcc* acc = pairMap.findPtr( pk ) ) {
+				if ( isEdge ) {
+					++acc->topoEdges;
+				} else {
+					++acc->sharedVerts;
+				}
+			} else {
+				PairAcc init{};
+				if ( isEdge ) {
+					init.topoEdges = 1u;
+				} else {
+					init.sharedVerts = 1u;
+				}
+				pairMap.insert_or_assign( pk, init );
+				pairKeys.push_back( pk );
+			}
+		};
+
+		// Exact pair accumulation with ZERO silent node truncation:
+		//   - For stars up to 64 incident clusters, emit every exact pair (a < b).
+		//   - For extreme high-valence hubs (>64 welded clusters on a single pole/vertex),
+		//     sort all incident clusters by Morton code and connect EVERY node to its k=8
+		//     spatial ring neighbors in O(runLen * k) so zero clusters are dropped!
+		std::vector<uint32_t> hubNodes;
+		auto accumulateRuns = [&]( const std::vector<KeyOwner>& inc, bool isEdge ) {
+			size_t cur = 0u;
+			while ( cur < inc.size() ) {
+				size_t end = cur + 1u;
+				while ( end < inc.size() && inc[end].key == inc[cur].key ) {
+					++end;
+				}
+				const size_t runLen = end - cur;
+				if ( runLen >= 2u ) {
+					if ( runLen <= 64u ) {
+						for ( size_t a = 0u; a < runLen; ++a ) {
+							for ( size_t b = a + 1u; b < runLen; ++b ) {
+								addPair( inc[cur + a].nodeIdx, inc[cur + b].nodeIdx, isEdge );
+							}
+						}
+					} else {
+						hubNodes.clear();
+						hubNodes.reserve( runLen );
+						for ( size_t a = 0u; a < runLen; ++a ) {
+							hubNodes.push_back( inc[cur + a].nodeIdx );
+						}
+						std::sort( hubNodes.begin(), hubNodes.end(), [&]( uint32_t a, uint32_t b ) noexcept {
+							if ( nodeMorton[a] != nodeMorton[b] ) {
+								return nodeMorton[a] < nodeMorton[b];
+							}
+							return a < b;
+						} );
+						constexpr size_t kRingK = 8u;
+						for ( size_t a = 0u; a < runLen; ++a ) {
+							for ( size_t step = 1u; step <= kRingK; ++step ) {
+								const size_t b = ( a + step ) % runLen;
+								addPair( hubNodes[a], hubNodes[b], isEdge );
+							}
+						}
+					}
+				}
+				cur = end;
+			}
+		};
+		accumulateRuns( edgeIncidence, true );
+		accumulateRuns( vertIncidence, false );
+
+		std::sort( pairKeys.begin(), pairKeys.end() );
+
+		for ( const uint64_t pk : pairKeys ) {
+			const uint32_t u = static_cast<uint32_t>( pk >> 32u );
+			const uint32_t v = static_cast<uint32_t>( pk & 0xFFFFFFFFu );
+			const PairAcc* acc = pairMap.findPtr( pk );
+			if ( acc == nullptr ) {
+				continue;
+			}
+			const uint32_t w = acc->topoEdges * 100u + acc->sharedVerts * 8u;
+			if ( w == 0u ) {
+				continue;
+			}
+			g.adj[u].push_back( ClusterDualEdge{ v, w, acc->topoEdges } );
+			g.adj[v].push_back( ClusterDualEdge{ u, w, acc->topoEdges } );
+		}
+
+		// Connect any isolated shell cluster to its nearest spatial neighbor via O(N log N)
+		// Morton-ordered bounded window search (eliminates O(N^2) scan on disconnected props!).
+		if ( n > 1u ) {
+			bool anyIsolated = false;
+			for ( uint32_t i = 0u; i < n; ++i ) {
+				if ( g.adj[i].empty() ) {
+					anyIsolated = true;
+					break;
+				}
+			}
+			if ( anyIsolated ) {
+				std::vector<uint32_t> mortonOrder( n );
+				std::vector<uint32_t> mortonRank( n, 0u );
+				for ( uint32_t i = 0u; i < n; ++i ) {
+					mortonOrder[i] = i;
+				}
+				std::sort( mortonOrder.begin(), mortonOrder.end(), [&]( uint32_t a, uint32_t b ) noexcept {
+					if ( nodeMorton[a] != nodeMorton[b] ) {
+						return nodeMorton[a] < nodeMorton[b];
+					}
+					return a < b;
+				} );
+				for ( uint32_t r = 0u; r < n; ++r ) {
+					mortonRank[mortonOrder[r]] = r;
+				}
+				constexpr uint32_t kSpatialWindow = 32u;
+				for ( uint32_t i = 0u; i < n; ++i ) {
+					if ( !g.adj[i].empty() ) {
+						continue;
+					}
+					const uint32_t rank = mortonRank[i];
+					const uint32_t lo = ( rank > kSpatialWindow ) ? ( rank - kSpatialWindow ) : 0u;
+					const uint32_t hi = std::min<uint32_t>( n - 1u, rank + kSpatialWindow );
+					uint32_t bestNb = UINT32_MAX;
+					float bestDSq = std::numeric_limits<float>::max();
+					for ( uint32_t r = lo; r <= hi; ++r ) {
+						const uint32_t j = mortonOrder[r];
+						if ( j == i ) {
+							continue;
+						}
+						const float dSq = simd_length_squared( g.boundSphere[j].xyz - g.boundSphere[i].xyz );
+						if ( dSq < bestDSq || ( dSq == bestDSq && j < bestNb ) ) {
+							bestDSq = dSq;
+							bestNb = j;
+						}
+					}
+					if ( bestNb != UINT32_MAX ) {
+						g.adj[i].push_back( ClusterDualEdge{ bestNb, 2u, 0u } );
+						g.adj[bestNb].push_back( ClusterDualEdge{ i, 2u, 0u } );
+					}
+				}
+			}
+		}
+
+		for ( auto& list : g.adj ) {
+			std::sort( list.begin(), list.end(),
+					   []( const ClusterDualEdge& a, const ClusterDualEdge& b ) noexcept { return a.to < b.to; } );
+		}
+		return g;
+	}
+
+	static PartitionQualityMetrics
+	evaluatePartitionQuality( const ClusterDualGraph& g,
+							  const std::vector<std::vector<uint32_t>>& groups ) noexcept {
+		PartitionQualityMetrics q{};
+		if ( g.numNodes == 0u || groups.empty() ) {
+			return q;
+		}
+		std::vector<uint32_t> part( g.numNodes, UINT32_MAX );
+		std::vector<simd_float4> sphBuf;
+		double radSum = 0.0;
+		uint32_t nonEmpty = 0u;
+		for ( uint32_t gi = 0u; gi < static_cast<uint32_t>( groups.size() ); ++gi ) {
+			if ( groups[gi].empty() ) {
+				continue;
+			}
+			sphBuf.clear();
+			for ( const uint32_t u : groups[gi] ) {
+				part[u] = gi;
+				sphBuf.push_back( g.boundSphere[u] );
+			}
+			const simd_float4 merged = dag_internal::mergeBoundingSpheres( sphBuf );
+			radSum += static_cast<double>( merged.w );
+			++nonEmpty;
+		}
+		uint64_t doubledCut = 0ull;
+		for ( uint32_t u = 0u; u < g.numNodes; ++u ) {
+			const uint32_t pu = part[u];
+			for ( const auto& e : g.adj[u] ) {
+				if ( part[e.to] != pu ) {
+					doubledCut += e.topoEdges;
+				}
+			}
+		}
+		q.cutEdges = static_cast<uint32_t>( doubledCut / 2ull );
+		q.meanSphereRadiusCm = nonEmpty > 0u ? static_cast<float>( radSum / static_cast<double>( nonEmpty ) ) : 0.0f;
+		return q;
+	}
+
+	static ClusterDualGraph coarsenHeavyEdge( const ClusterDualGraph& fine, uint32_t maxCoarseNodeWeight,
+											  std::vector<uint32_t>& outFineToCoarse ) {
+		const uint32_t n = fine.numNodes;
+		outFineToCoarse.assign( n, UINT32_MAX );
+		std::vector<uint32_t> order( n );
+		double radSum = 0.0;
+		for ( uint32_t i = 0u; i < n; ++i ) {
+			order[i] = i;
+			radSum += static_cast<double>( fine.boundSphere[i].w );
+		}
+		const float avgRad = std::max( static_cast<float>( radSum / std::max<uint32_t>( n, 1u ) ), 1.0f );
+
+		std::sort( order.begin(), order.end(), [&]( uint32_t a, uint32_t b ) noexcept {
+			if ( fine.nodeWeight[a] != fine.nodeWeight[b] ) {
+				return fine.nodeWeight[a] < fine.nodeWeight[b];
+			}
+			if ( fine.morton[a] != fine.morton[b] ) {
+				return fine.morton[a] < fine.morton[b];
+			}
+			return a < b;
+		} );
+
+		ClusterDualGraph coarse{};
+		coarse.nodeWeight.reserve( n );
+		coarse.meshletCost.reserve( n );
+		coarse.boundSphere.reserve( n );
+		coarse.morton.reserve( n );
+
+		for ( const uint32_t u : order ) {
+			if ( outFineToCoarse[u] != UINT32_MAX ) {
+				continue;
+			}
+			uint32_t bestV = UINT32_MAX;
+			double bestScore = -1.0;
+			for ( const auto& e : fine.adj[u] ) {
+				const uint32_t v = e.to;
+				if ( outFineToCoarse[v] != UINT32_MAX ) {
+					continue;
+				}
+				if ( fine.nodeWeight[u] + fine.nodeWeight[v] > maxCoarseNodeWeight ) {
+					continue;
+				}
+				const float dist = simd_length( fine.boundSphere[v].xyz - fine.boundSphere[u].xyz );
+				const double score = static_cast<double>( e.weight ) / ( 1.0 + 0.25 * double( dist ) / double( avgRad ) );
+				if ( score > bestScore || ( score == bestScore && v < bestV ) ) {
+					bestScore = score;
+					bestV = v;
+				}
+			}
+			const uint32_t cid = coarse.numNodes++;
+			outFineToCoarse[u] = cid;
+			if ( bestV != UINT32_MAX ) {
+				outFineToCoarse[bestV] = cid;
+				coarse.nodeWeight.push_back( fine.nodeWeight[u] + fine.nodeWeight[bestV] );
+				coarse.meshletCost.push_back( fine.meshletCost[u] + fine.meshletCost[bestV] );
+				const simd_float4 pairSph[2] = { fine.boundSphere[u], fine.boundSphere[bestV] };
+				coarse.boundSphere.push_back( dag_internal::mergeBoundingSpheres( pairSph ) );
+				coarse.morton.push_back( std::min( fine.morton[u], fine.morton[bestV] ) );
+			} else {
+				coarse.nodeWeight.push_back( fine.nodeWeight[u] );
+				coarse.meshletCost.push_back( fine.meshletCost[u] );
+				coarse.boundSphere.push_back( fine.boundSphere[u] );
+				coarse.morton.push_back( fine.morton[u] );
+			}
+		}
+
+		// Contract edges deterministically into coarse graph adjacency lists.
+		coarse.adj.resize( coarse.numNodes );
+		for ( uint32_t u = 0u; u < n; ++u ) {
+			const uint32_t cu = outFineToCoarse[u];
+			for ( const auto& e : fine.adj[u] ) {
+				const uint32_t cv = outFineToCoarse[e.to];
+				if ( cu == cv ) {
+					continue;
+				}
+				coarse.adj[cu].push_back( ClusterDualEdge{ cv, e.weight, e.topoEdges } );
+			}
+		}
+		for ( auto& list : coarse.adj ) {
+			if ( list.empty() ) {
+				continue;
+			}
+			std::sort( list.begin(), list.end(),
+					   []( const ClusterDualEdge& a, const ClusterDualEdge& b ) noexcept { return a.to < b.to; } );
+			size_t wIdx = 0u;
+			for ( size_t rIdx = 1u; rIdx < list.size(); ++rIdx ) {
+				if ( list[rIdx].to == list[wIdx].to ) {
+					list[wIdx].weight += list[rIdx].weight;
+					list[wIdx].topoEdges += list[rIdx].topoEdges;
+				} else {
+					list[++wIdx] = list[rIdx];
+				}
+			}
+			list.resize( wIdx + 1u );
+		}
+		return coarse;
+	}
+
+	// Balanced recursive bisection (multi-start GGGP + coarse 2-way FM/KL refinement).
+	static void recursiveBisectGraph( const ClusterDualGraph& g, const std::vector<uint32_t>& subNodes,
+									  uint32_t kParts, uint32_t partBase, std::vector<uint32_t>& outPart ) {
+		const uint32_t m = static_cast<uint32_t>( subNodes.size() );
+		if ( m == 0u ) {
+			return;
+		}
+		if ( kParts <= 1u || m <= 1u ) {
+			for ( const uint32_t u : subNodes ) {
+				outPart[u] = partBase;
+			}
+			return;
+		}
+
+		const uint32_t kLeft = kParts / 2u;
+		const uint32_t kRight = kParts - kLeft;
+
+		// Map global node ID -> local index [0..m-1] inside `subNodes`.
+		std::vector<uint32_t> globalToLocal( g.numNodes, UINT32_MAX );
+		uint32_t totalW = 0u;
+		simd_float3 bmin{ std::numeric_limits<float>::max(), std::numeric_limits<float>::max(),
+						  std::numeric_limits<float>::max() };
+		simd_float3 bmax{ -std::numeric_limits<float>::max(), -std::numeric_limits<float>::max(),
+						  -std::numeric_limits<float>::max() };
+		double radSum = 0.0;
+		for ( uint32_t i = 0u; i < m; ++i ) {
+			const uint32_t u = subNodes[i];
+			globalToLocal[u] = i;
+			totalW += g.nodeWeight[u];
+			bmin = simd_min( bmin, g.boundSphere[u].xyz );
+			bmax = simd_max( bmax, g.boundSphere[u].xyz );
+			radSum += static_cast<double>( g.boundSphere[u].w );
+		}
+		const float avgRad = std::max( static_cast<float>( radSum / static_cast<double>( m ) ), 1.0f );
+		const uint32_t targetLeftW =
+			std::clamp<uint32_t>( ( totalW * kLeft + kParts / 2u ) / kParts, 1u, totalW - 1u );
+
+		// Build compact induced local adjacency.
+		std::vector<std::vector<ClusterDualEdge>> localAdj( m );
+		for ( uint32_t i = 0u; i < m; ++i ) {
+			const uint32_t u = subNodes[i];
+			for ( const auto& e : g.adj[u] ) {
+				const uint32_t lv = globalToLocal[e.to];
+				if ( lv != UINT32_MAX ) {
+					localAdj[i].push_back( ClusterDualEdge{ lv, e.weight, e.topoEdges } );
+				}
+			}
+		}
+
+		// Pick 4 deterministic extremal / peripheral seeds.
+		const simd_float3 ext = bmax - bmin;
+		const uint32_t axis = ( ext.x >= ext.y && ext.x >= ext.z ) ? 0u : ( ( ext.y >= ext.z ) ? 1u : 2u );
+		auto axisCoord = [&]( uint32_t localIdx ) noexcept -> float {
+			const simd_float3 c = g.boundSphere[subNodes[localIdx]].xyz;
+			return ( axis == 0u ) ? c.x : ( ( axis == 1u ) ? c.y : c.z );
+		};
+		uint32_t minAxisSeed = 0u;
+		uint32_t maxAxisSeed = 0u;
+		for ( uint32_t i = 1u; i < m; ++i ) {
+			if ( axisCoord( i ) < axisCoord( minAxisSeed ) ) {
+				minAxisSeed = i;
+			}
+			if ( axisCoord( i ) > axisCoord( maxAxisSeed ) ) {
+				maxAxisSeed = i;
+			}
+		}
+		auto bfsFarthest = [&]( uint32_t start ) -> uint32_t {
+			std::vector<uint32_t> dist( m, UINT32_MAX );
+			std::vector<uint32_t> q;
+			q.reserve( m );
+			dist[start] = 0u;
+			q.push_back( start );
+			uint32_t farNode = start;
+			for ( size_t head = 0u; head < q.size(); ++head ) {
+				const uint32_t cur = q[head];
+				farNode = cur;
+				for ( const auto& e : localAdj[cur] ) {
+					if ( dist[e.to] == UINT32_MAX ) {
+						dist[e.to] = dist[cur] + 1u;
+						q.push_back( e.to );
+					}
+				}
+			}
+			return farNode;
+		};
+		const uint32_t periphA = bfsFarthest( minAxisSeed );
+		const uint32_t periphB = bfsFarthest( periphA );
+		const std::array<uint32_t, 4> seeds = { minAxisSeed, maxAxisSeed, periphA, periphB };
+
+		std::vector<uint8_t> bestSide( m, 1u );
+		double bestObj = std::numeric_limits<double>::max();
+		std::vector<simd_float4> sphL;
+		std::vector<simd_float4> sphR;
+		sphL.reserve( m );
+		sphR.reserve( m );
+
+		const uint32_t maxSingleW = [&]() noexcept {
+			uint32_t mw = 1u;
+			for ( const uint32_t u : subNodes ) {
+				mw = std::max( mw, g.nodeWeight[u] );
+			}
+			return mw;
+		}();
+		const uint32_t balTol = std::max<uint32_t>( maxSingleW, ( totalW + 19u ) / 20u );
+		const uint32_t minLeftW = ( targetLeftW > balTol ) ? ( targetLeftW - balTol ) : 1u;
+		const uint32_t maxLeftW = std::min<uint32_t>( totalW - 1u, targetLeftW + balTol );
+
+		for ( uint32_t sIdx = 0u; sIdx < seeds.size(); ++sIdx ) {
+			const uint32_t seed = seeds[sIdx];
+			bool dupSeed = false;
+			for ( uint32_t prev = 0u; prev < sIdx; ++prev ) {
+				if ( seeds[prev] == seed ) {
+					dupSeed = true;
+					break;
+				}
+			}
+			if ( dupSeed ) {
+				continue;
+			}
+
+			// Step 1: GGGP (Greedy Graph Growing Partitioning) from `seed`.
+			std::vector<uint8_t> side( m, 1u ); // 0 = Left, 1 = Right
+			std::vector<int64_t> extGain( m, 0 );
+			std::vector<uint8_t> onFrontier( m, 0u );
+			side[seed] = 0u;
+			uint32_t leftW = g.nodeWeight[subNodes[seed]];
+			uint32_t leftCnt = 1u;
+			simd_float3 leftCenterSum = g.boundSphere[subNodes[seed]].xyz;
+
+			for ( uint32_t i = 0u; i < m; ++i ) {
+				int64_t degSum = 0;
+				for ( const auto& e : localAdj[i] ) {
+					degSum += static_cast<int64_t>( e.weight );
+				}
+				extGain[i] = -degSum;
+			}
+			for ( const auto& e : localAdj[seed] ) {
+				extGain[e.to] += 2 * static_cast<int64_t>( e.weight );
+				onFrontier[e.to] = 1u;
+			}
+
+			while ( leftW < targetLeftW && leftCnt + 1u < m ) {
+				const simd_float3 curCenter = leftCenterSum / static_cast<float>( leftCnt );
+				uint32_t pick = UINT32_MAX;
+				double pickScore = -1e30;
+				for ( uint32_t i = 0u; i < m; ++i ) {
+					if ( side[i] == 0u || !onFrontier[i] ) {
+						continue;
+					}
+					const float dist = simd_length( g.boundSphere[subNodes[i]].xyz - curCenter );
+					const double sc = static_cast<double>( extGain[i] ) - 8.0 * double( dist ) / double( avgRad );
+					if ( sc > pickScore || ( sc == pickScore && i < pick ) ) {
+						pickScore = sc;
+						pick = i;
+					}
+				}
+				if ( pick == UINT32_MAX ) {
+					// Disconnected component: pick spatially closest unassigned node to Left centroid.
+					float bestDSq = std::numeric_limits<float>::max();
+					for ( uint32_t i = 0u; i < m; ++i ) {
+						if ( side[i] == 0u ) {
+							continue;
+						}
+						const float dSq = simd_length_squared( g.boundSphere[subNodes[i]].xyz - curCenter );
+						if ( dSq < bestDSq || ( dSq == bestDSq && i < pick ) ) {
+							bestDSq = dSq;
+							pick = i;
+						}
+					}
+				}
+				if ( pick == UINT32_MAX ) {
+					break;
+				}
+				side[pick] = 0u;
+				leftW += g.nodeWeight[subNodes[pick]];
+				++leftCnt;
+				leftCenterSum += g.boundSphere[subNodes[pick]].xyz;
+				onFrontier[pick] = 0u;
+				for ( const auto& e : localAdj[pick] ) {
+					if ( side[e.to] != 0u ) {
+						extGain[e.to] += 2 * static_cast<int64_t>( e.weight );
+						onFrontier[e.to] = 1u;
+					}
+				}
+			}
+
+			// Step 2: Coarse 2-Way Fiduccia-Mattheyses (FM) boundary refinement with KL prefix rollback!
+			for ( uint32_t pass = 0u; pass < 6u; ++pass ) {
+				std::vector<uint8_t> locked( m, 0u );
+				struct FmStep {
+					uint32_t node;
+					uint8_t oldSide;
+				};
+				std::vector<FmStep> hist;
+				hist.reserve( m );
+				int64_t cumGain = 0;
+				int64_t bestCumGain = 0;
+				size_t bestPrefix = 0u;
+				uint32_t curLeftW = leftW;
+				uint32_t curLeftCnt = leftCnt;
+
+				for ( uint32_t step = 0u; step < std::min<uint32_t>( m, 64u ); ++step ) {
+					uint32_t bestN = UINT32_MAX;
+					int64_t bestG = std::numeric_limits<int64_t>::min();
+					for ( uint32_t i = 0u; i < m; ++i ) {
+						if ( locked[i] ) {
+							continue;
+						}
+						const uint32_t wi = g.nodeWeight[subNodes[i]];
+						if ( side[i] == 0u ) {
+							if ( curLeftCnt <= 1u || curLeftW < wi + minLeftW ) {
+								continue;
+							}
+						} else {
+							if ( m - curLeftCnt <= 1u || curLeftW + wi > maxLeftW ) {
+								continue;
+							}
+						}
+						int64_t intW = 0;
+						int64_t extW = 0;
+						bool isBoundary = false;
+						for ( const auto& e : localAdj[i] ) {
+							if ( side[e.to] == side[i] ) {
+								intW += static_cast<int64_t>( e.weight );
+							} else {
+								extW += static_cast<int64_t>( e.weight );
+								isBoundary = true;
+							}
+						}
+						if ( !isBoundary ) {
+							continue;
+						}
+						const int64_t gain = extW - intW;
+						if ( gain > bestG || ( gain == bestG && i < bestN ) ) {
+							bestG = gain;
+							bestN = i;
+						}
+					}
+					if ( bestN == UINT32_MAX ) {
+						break;
+					}
+					const uint8_t oldS = side[bestN];
+					side[bestN] = oldS ^ 1u;
+					locked[bestN] = 1u;
+					if ( oldS == 0u ) {
+						curLeftW -= g.nodeWeight[subNodes[bestN]];
+						--curLeftCnt;
+					} else {
+						curLeftW += g.nodeWeight[subNodes[bestN]];
+						++curLeftCnt;
+					}
+					hist.push_back( FmStep{ bestN, oldS } );
+					cumGain += bestG;
+					if ( cumGain > bestCumGain ) {
+						bestCumGain = cumGain;
+						bestPrefix = hist.size();
+					}
+				}
+				// Roll back suffix past `bestPrefix`.
+				for ( size_t r = hist.size(); r > bestPrefix; --r ) {
+					const auto& st = hist[r - 1u];
+					side[st.node] = st.oldSide;
+				}
+				// Recompute exact leftW / leftCnt.
+				leftW = 0u;
+				leftCnt = 0u;
+				for ( uint32_t i = 0u; i < m; ++i ) {
+					if ( side[i] == 0u ) {
+						leftW += g.nodeWeight[subNodes[i]];
+						++leftCnt;
+					}
+				}
+				if ( bestCumGain <= 0 ) {
+					break;
+				}
+			}
+
+			// Evaluate exact bisection objective: cutWeight + bounding sphere compactness + balance penalty.
+			uint64_t cutW = 0ull;
+			sphL.clear();
+			sphR.clear();
+			for ( uint32_t i = 0u; i < m; ++i ) {
+				if ( side[i] == 0u ) {
+					sphL.push_back( g.boundSphere[subNodes[i]] );
+					for ( const auto& e : localAdj[i] ) {
+						if ( side[e.to] != 0u ) {
+							cutW += e.weight;
+						}
+					}
+				} else {
+					sphR.push_back( g.boundSphere[subNodes[i]] );
+				}
+			}
+			const float radL = dag_internal::mergeBoundingSpheres( sphL ).w;
+			const float radR = dag_internal::mergeBoundingSpheres( sphR ).w;
+			const double balPen =
+				10.0 * std::fabs( static_cast<double>( leftW ) - static_cast<double>( targetLeftW ) );
+			const double obj = static_cast<double>( cutW ) +
+							   12.0 * static_cast<double>( radL + radR ) / static_cast<double>( avgRad ) + balPen;
+			if ( obj < bestObj ) {
+				bestObj = obj;
+				bestSide = std::move( side );
+			}
+		}
+
+		std::vector<uint32_t> leftSub;
+		std::vector<uint32_t> rightSub;
+		leftSub.reserve( m );
+		rightSub.reserve( m );
+		for ( uint32_t i = 0u; i < m; ++i ) {
+			if ( bestSide[i] == 0u ) {
+				leftSub.push_back( subNodes[i] );
+			} else {
+				rightSub.push_back( subNodes[i] );
+			}
+		}
+		if ( leftSub.empty() || rightSub.empty() ) {
+			leftSub.clear();
+			rightSub.clear();
+			const uint32_t split = std::max<uint32_t>( 1u, ( m * kLeft ) / kParts );
+			for ( uint32_t i = 0u; i < m; ++i ) {
+				if ( i < split ) {
+					leftSub.push_back( subNodes[i] );
+				} else {
+					rightSub.push_back( subNodes[i] );
+				}
+			}
+		}
+		recursiveBisectGraph( g, leftSub, kLeft, partBase, outPart );
+		recursiveBisectGraph( g, rightSub, kRight, partBase + kLeft, outPart );
+	}
+
+	// Multilevel k-Way Boundary FM Moves (with KL prefix rollback) + KL Pairwise Boundary Swaps
+	// jointly minimizing cross-group shared edges AND bounding-sphere growth!
+	static void refineKWayKlFm( const ClusterDualGraph& g, uint32_t kParts, uint32_t minGroupW,
+								uint32_t maxGroupW, uint32_t maxMeshletBudget, uint32_t maxPasses,
+								std::vector<uint32_t>& part ) {
+		const uint32_t n = g.numNodes;
+		if ( n <= 1u || kParts <= 1u ) {
+			return;
+		}
+		double radSum = 0.0;
+		for ( uint32_t i = 0u; i < n; ++i ) {
+			radSum += static_cast<double>( g.boundSphere[i].w );
+		}
+		const double avgRad = std::max( radSum / static_cast<double>( n ), 1.0 );
+		// 1 shared geometric boundary edge = weight 100. Scale sphere compactness weight so edge-cut
+		// minimization is primary while bounding-sphere tightness cleanly eliminates elongated clusters!
+		const double sphereWeight = 16.0 / avgRad;
+
+		std::vector<uint32_t> grpW( kParts, 0u );
+		std::vector<uint32_t> grpMeshlets( kParts, 0u );
+		std::vector<std::vector<uint32_t>> grpMembers( kParts );
+		std::vector<float> grpRadius( kParts, 0.0f );
+		std::vector<simd_float4> sphScratch;
+		sphScratch.reserve( maxGroupW + 4u );
+
+		auto recomputeGroupRadius = [&]( uint32_t gid ) noexcept -> float {
+			sphScratch.clear();
+			for ( const uint32_t m : grpMembers[gid] ) {
+				sphScratch.push_back( g.boundSphere[m] );
+			}
+			return dag_internal::mergeBoundingSpheres( sphScratch ).w;
+		};
+		auto sphereRadiusWithout = [&]( uint32_t gid, uint32_t skipNode ) noexcept -> float {
+			sphScratch.clear();
+			for ( const uint32_t m : grpMembers[gid] ) {
+				if ( m != skipNode ) {
+					sphScratch.push_back( g.boundSphere[m] );
+				}
+			}
+			return dag_internal::mergeBoundingSpheres( sphScratch ).w;
+		};
+		auto sphereRadiusWith = [&]( uint32_t gid, uint32_t addNode ) noexcept -> float {
+			sphScratch.clear();
+			for ( const uint32_t m : grpMembers[gid] ) {
+				sphScratch.push_back( g.boundSphere[m] );
+			}
+			sphScratch.push_back( g.boundSphere[addNode] );
+			return dag_internal::mergeBoundingSpheres( sphScratch ).w;
+		};
+		auto sphereRadiusSwap = [&]( uint32_t gid, uint32_t removeNode, uint32_t addNode ) noexcept -> float {
+			sphScratch.clear();
+			for ( const uint32_t m : grpMembers[gid] ) {
+				if ( m != removeNode ) {
+					sphScratch.push_back( g.boundSphere[m] );
+				}
+			}
+			sphScratch.push_back( g.boundSphere[addNode] );
+			return dag_internal::mergeBoundingSpheres( sphScratch ).w;
+		};
+
+		for ( uint32_t i = 0u; i < n; ++i ) {
+			const uint32_t p = part[i];
+			grpW[p] += g.nodeWeight[i];
+			grpMeshlets[p] += g.meshletCost[i];
+			grpMembers[p].push_back( i );
+		}
+		for ( uint32_t p = 0u; p < kParts; ++p ) {
+			grpRadius[p] = recomputeGroupRadius( p );
+		}
+
+		auto applyMove = [&]( uint32_t v, uint32_t fromG, uint32_t toG ) {
+			part[v] = toG;
+			grpW[fromG] -= g.nodeWeight[v];
+			grpW[toG] += g.nodeWeight[v];
+			grpMeshlets[fromG] -= g.meshletCost[v];
+			grpMeshlets[toG] += g.meshletCost[v];
+			auto& fm = grpMembers[fromG];
+			for ( size_t idx = 0u; idx < fm.size(); ++idx ) {
+				if ( fm[idx] == v ) {
+					fm[idx] = fm.back();
+					fm.pop_back();
+					break;
+				}
+			}
+			grpMembers[toG].push_back( v );
+			grpRadius[fromG] = recomputeGroupRadius( fromG );
+			grpRadius[toG] = recomputeGroupRadius( toG );
+		};
+
+		std::vector<uint32_t> candGroups;
+		std::vector<uint32_t> candConn;
+		candGroups.reserve( 16u );
+		candConn.reserve( 16u );
+
+		for ( uint32_t pass = 0u; pass < maxPasses; ++pass ) {
+			bool improved = false;
+
+			// Phase A: k-Way FM Boundary Move Pass with KL Best-Prefix Rollback!
+			{
+				std::vector<uint8_t> locked( n, 0u );
+				struct MoveRec {
+					uint32_t node;
+					uint32_t fromG;
+					uint32_t toG;
+				};
+				std::vector<MoveRec> hist;
+				const uint32_t maxMoves = std::min<uint32_t>( n, 96u );
+				hist.reserve( maxMoves );
+
+				double cumGain = 0.0;
+				double bestCumGain = 1e-6;
+				size_t bestPrefix = 0u;
+
+				for ( uint32_t step = 0u; step < maxMoves; ++step ) {
+					uint32_t bestV = UINT32_MAX;
+					uint32_t bestTo = UINT32_MAX;
+					double bestScore = -120.0; // Allow small lookahead steps to escape local minima!
+
+					for ( uint32_t v = 0u; v < n; ++v ) {
+						if ( locked[v] ) {
+							continue;
+						}
+						const uint32_t gFrom = part[v];
+						const uint32_t wv = g.nodeWeight[v];
+						if ( grpMembers[gFrom].size() <= 1u || grpW[gFrom] < wv + minGroupW ) {
+							continue;
+						}
+
+						uint32_t intConn = 0u;
+						candGroups.clear();
+						candConn.clear();
+						for ( const auto& e : g.adj[v] ) {
+							const uint32_t gp = part[e.to];
+							if ( gp == gFrom ) {
+								intConn += e.weight;
+							} else {
+								bool found = false;
+								for ( size_t c = 0u; c < candGroups.size(); ++c ) {
+									if ( candGroups[c] == gp ) {
+										candConn[c] += e.weight;
+										found = true;
+										break;
+									}
+								}
+								if ( !found ) {
+									candGroups.push_back( gp );
+									candConn.push_back( e.weight );
+								}
+							}
+						}
+						if ( candGroups.empty() ) {
+							continue; // Interior vertex
+						}
+
+						const float oldRadFrom = grpRadius[gFrom];
+						const float newRadFrom = sphereRadiusWithout( gFrom, v );
+						for ( size_t c = 0u; c < candGroups.size(); ++c ) {
+							const uint32_t gTo = candGroups[c];
+							if ( grpW[gTo] + wv > maxGroupW ) {
+								continue;
+							}
+							if ( grpMeshlets[gTo] + g.meshletCost[v] > maxMeshletBudget &&
+								 grpMeshlets[gFrom] <= maxMeshletBudget ) {
+								continue;
+							}
+							const int64_t cutGain =
+								static_cast<int64_t>( candConn[c] ) - static_cast<int64_t>( intConn );
+							const float oldRadTo = grpRadius[gTo];
+							const float newRadTo = sphereRadiusWith( gTo, v );
+							const double radDelta =
+								static_cast<double>( ( newRadFrom + newRadTo ) - ( oldRadFrom + oldRadTo ) );
+							const double score = static_cast<double>( cutGain ) - sphereWeight * radDelta;
+							if ( score > bestScore ||
+								 ( score == bestScore &&
+								   ( v < bestV || ( v == bestV && gTo < bestTo ) ) ) ) {
+								bestScore = score;
+								bestV = v;
+								bestTo = gTo;
+							}
+						}
+					}
+
+					if ( bestV == UINT32_MAX ) {
+						break;
+					}
+					const uint32_t fromG = part[bestV];
+					applyMove( bestV, fromG, bestTo );
+					locked[bestV] = 1u;
+					hist.push_back( MoveRec{ bestV, fromG, bestTo } );
+					cumGain += bestScore;
+					if ( cumGain > bestCumGain ) {
+						bestCumGain = cumGain;
+						bestPrefix = hist.size();
+					}
+				}
+
+				for ( size_t r = hist.size(); r > bestPrefix; --r ) {
+					const auto& mv = hist[r - 1u];
+					applyMove( mv.node, mv.toG, mv.fromG );
+				}
+				if ( bestPrefix > 0u ) {
+					improved = true;
+				}
+			}
+
+			// Phase B: Kernighan-Lin Pairwise Balanced Boundary Swap Pass!
+			// Preserves exact group sizes even when groups sit right at [minGroupW .. maxGroupW]!
+			{
+				std::vector<uint8_t> swapLocked( n, 0u );
+				auto connToGroup = [&]( uint32_t u, uint32_t targetG ) noexcept -> uint32_t {
+					uint32_t sum = 0u;
+					for ( const auto& e : g.adj[u] ) {
+						if ( part[e.to] == targetG ) {
+							sum += e.weight;
+						}
+					}
+					return sum;
+				};
+
+				for ( uint32_t swapIter = 0u; swapIter < std::min<uint32_t>( n / 2u, 48u ); ++swapIter ) {
+					uint32_t bestU = UINT32_MAX;
+					uint32_t bestV = UINT32_MAX;
+					double bestSwapScore = 1e-4;
+
+					for ( uint32_t u = 0u; u < n; ++u ) {
+						if ( swapLocked[u] ) {
+							continue;
+						}
+						const uint32_t gA = part[u];
+						const uint32_t connUA = connToGroup( u, gA );
+
+						for ( const auto& e : g.adj[u] ) {
+							const uint32_t v = e.to;
+							if ( v <= u || swapLocked[v] ) {
+								continue;
+							}
+							const uint32_t gB = part[v];
+							if ( gA == gB ) {
+								continue;
+							}
+							const uint32_t newWA = grpW[gA] - g.nodeWeight[u] + g.nodeWeight[v];
+							const uint32_t newWB = grpW[gB] - g.nodeWeight[v] + g.nodeWeight[u];
+							if ( newWA < minGroupW || newWA > maxGroupW || newWB < minGroupW || newWB > maxGroupW ) {
+								continue;
+							}
+							const uint32_t connUB = connToGroup( u, gB );
+							const uint32_t connVA = connToGroup( v, gA );
+							const uint32_t connVB = connToGroup( v, gB );
+							const int64_t swapCutGain =
+								( static_cast<int64_t>( connUB ) - static_cast<int64_t>( connUA ) ) +
+								( static_cast<int64_t>( connVA ) - static_cast<int64_t>( connVB ) ) -
+								2 * static_cast<int64_t>( e.weight );
+
+							const float newRadA = sphereRadiusSwap( gA, u, v );
+							const float newRadB = sphereRadiusSwap( gB, v, u );
+							const double radDelta = static_cast<double>(
+								( newRadA + newRadB ) - ( grpRadius[gA] + grpRadius[gB] ) );
+							const double score = static_cast<double>( swapCutGain ) - sphereWeight * radDelta;
+							if ( score > bestSwapScore ||
+								 ( score == bestSwapScore &&
+								   ( u < bestU || ( u == bestU && v < bestV ) ) ) ) {
+								bestSwapScore = score;
+								bestU = u;
+								bestV = v;
+							}
+						}
+					}
+
+					if ( bestU == UINT32_MAX ) {
+						break;
+					}
+					const uint32_t gA = part[bestU];
+					const uint32_t gB = part[bestV];
+					applyMove( bestU, gA, gB );
+					applyMove( bestV, gB, gA );
+					swapLocked[bestU] = 1u;
+					swapLocked[bestV] = 1u;
+					improved = true;
+				}
+			}
+
+			if ( !improved ) {
+				break;
+			}
+		}
+	}
+
+	static std::vector<std::vector<uint32_t>>
+	partitionClustersMultilevel( const ClusterDualGraph& fineGraph, uint32_t minGroup, uint32_t maxGroup,
+								 uint32_t maxMeshletBudget ) {
+		const uint32_t n = fineGraph.numNodes;
+		std::vector<std::vector<uint32_t>> groups;
+		if ( n == 0u ) {
+			return groups;
+		}
+		if ( n <= maxGroup ) {
+			std::vector<uint32_t> all( n );
+			for ( uint32_t i = 0u; i < n; ++i ) {
+				all[i] = i;
+			}
+			groups.push_back( std::move( all ) );
+			return groups;
+		}
+
+		const uint32_t targetGroupSize = std::clamp<uint32_t>( ( minGroup + maxGroup ) / 2u, 4u, maxGroup );
+		uint32_t totalMeshlets = 0u;
+		for ( uint32_t i = 0u; i < n; ++i ) {
+			totalMeshlets += fineGraph.meshletCost[i];
+		}
+		const uint32_t kTarget = ( n + targetGroupSize - 1u ) / targetGroupSize;
+		const uint32_t kMinCap = ( n + maxGroup - 1u ) / maxGroup;
+		const uint32_t kBudget =
+			std::max<uint32_t>( 1u, ( totalMeshlets + std::max( maxMeshletBudget, 2u ) - 1u ) /
+										std::max( maxMeshletBudget, 2u ) );
+		const uint32_t kParts =
+			std::clamp<uint32_t>( std::max( { kTarget, kMinCap, kBudget } ), 2u, std::max<uint32_t>( 2u, n / 2u ) );
+
+		// Stage 1: Multilevel Heavy-Edge Coarsening Hierarchy
+		std::vector<ClusterDualGraph> hierarchy;
+		std::vector<std::vector<uint32_t>> maps;
+		hierarchy.push_back( fineGraph );
+		const uint32_t coarseStopNodes = std::max<uint32_t>( kParts * 2u, 16u );
+		const uint32_t maxCoarseNodeW = std::max<uint32_t>( 2u, maxGroup / 2u );
+
+		while ( hierarchy.back().numNodes > coarseStopNodes && hierarchy.size() < 12u ) {
+			std::vector<uint32_t> f2c;
+			ClusterDualGraph nextG = coarsenHeavyEdge( hierarchy.back(), maxCoarseNodeW, f2c );
+			if ( nextG.numNodes >= ( hierarchy.back().numNodes * 9u ) / 10u || nextG.numNodes < kParts ) {
+				break;
+			}
+			maps.push_back( std::move( f2c ) );
+			hierarchy.push_back( std::move( nextG ) );
+		}
+
+		// Stage 2: Multi-Start Balanced Recursive Bisection on Coarsest Graph
+		const ClusterDualGraph& coarsest = hierarchy.back();
+		std::vector<uint32_t> allCoarse( coarsest.numNodes );
+		for ( uint32_t i = 0u; i < coarsest.numNodes; ++i ) {
+			allCoarse[i] = i;
+		}
+		std::vector<uint32_t> part( coarsest.numNodes, 0u );
+		recursiveBisectGraph( coarsest, allCoarse, kParts, 0u, part );
+
+		const uint32_t minAllowed = std::min<uint32_t>( minGroup, std::max<uint32_t>( 2u, n / kParts ) );
+		refineKWayKlFm( coarsest, kParts, minAllowed, maxGroup, maxMeshletBudget, 6u, part );
+
+		// Stage 3: Uncoarsening Projection + Multilevel k-Way FM/KL Refinement
+		for ( size_t lvl = maps.size(); lvl > 0u; --lvl ) {
+			const auto& f2c = maps[lvl - 1u];
+			const ClusterDualGraph& curG = hierarchy[lvl - 1u];
+			std::vector<uint32_t> finePart( curG.numNodes, 0u );
+			for ( uint32_t u = 0u; u < curG.numNodes; ++u ) {
+				finePart[u] = part[f2c[u]];
+			}
+			part = std::move( finePart );
+			const uint32_t passes = ( lvl == 1u ) ? 10u : 5u;
+			refineKWayKlFm( curG, kParts, minAllowed, maxGroup, maxMeshletBudget, passes, part );
+		}
+
+		// Stage 4: Collect non-empty groups and enforce hard [2 .. maxGroup] invariants.
+		std::vector<std::vector<uint32_t>> rawGroups( kParts );
+		for ( uint32_t u = 0u; u < n; ++u ) {
+			rawGroups[part[u]].push_back( u );
+		}
+		for ( auto& rg : rawGroups ) {
+			if ( rg.empty() ) {
+				continue;
+			}
+			if ( rg.size() <= maxGroup ) {
+				groups.push_back( std::move( rg ) );
+			} else {
+				// Cleanly bisect any oversized group into balanced halves <= maxGroup.
+				const uint32_t subK =
+					static_cast<uint32_t>( ( rg.size() + maxGroup - 1u ) / maxGroup );
+				std::vector<uint32_t> subPart( n, 0u );
+				recursiveBisectGraph( fineGraph, rg, subK, 0u, subPart );
+				std::vector<std::vector<uint32_t>> splitG( subK );
+				for ( const uint32_t u : rg ) {
+					splitG[subPart[u]].push_back( u );
+				}
+				for ( auto& sg : splitG ) {
+					if ( !sg.empty() ) {
+						groups.push_back( std::move( sg ) );
+					}
+				}
+			}
+		}
+
+		// Merge any singleton group into its best-connected neighbor group with capacity < maxGroup.
+		for ( size_t gi = 0u; gi < groups.size(); ) {
+			if ( groups[gi].size() < 2u && groups.size() >= 2u ) {
+				const uint32_t orphan = groups[gi][0];
+				size_t bestTarget = SIZE_MAX;
+				uint32_t bestConn = 0u;
+				float bestDSq = std::numeric_limits<float>::max();
+				for ( size_t tj = 0u; tj < groups.size(); ++tj ) {
+					if ( tj == gi || groups[tj].size() >= maxGroup ) {
+						continue;
+					}
+					uint32_t conn = 0u;
+					simd_float3 center{ 0.0f, 0.0f, 0.0f };
+					for ( const uint32_t m : groups[tj] ) {
+						center += fineGraph.boundSphere[m].xyz;
+						for ( const auto& e : fineGraph.adj[orphan] ) {
+							if ( e.to == m ) {
+								conn += e.weight;
+							}
+						}
+					}
+					center /= static_cast<float>( groups[tj].size() );
+					const float dSq = simd_length_squared( fineGraph.boundSphere[orphan].xyz - center );
+					if ( conn > bestConn || ( conn == bestConn && dSq < bestDSq ) ) {
+						bestConn = conn;
+						bestDSq = dSq;
+						bestTarget = tj;
+					}
+				}
+				if ( bestTarget != SIZE_MAX ) {
+					groups[bestTarget].push_back( orphan );
+					groups.erase( groups.begin() + static_cast<ptrdiff_t>( gi ) );
+					continue;
+				}
+			}
+			++gi;
+		}
+
+		for ( auto& grp : groups ) {
+			std::sort( grp.begin(), grp.end() );
+		}
+		std::sort( groups.begin(), groups.end(),
+				   []( const std::vector<uint32_t>& a, const std::vector<uint32_t>& b ) noexcept {
+					   return a.front() < b.front();
+				   } );
+		return groups;
+	}
+
 public:
 	// Builds a complete Nanite-class bottom-up Meshlet-Cluster DAG in parallel across all 18 M5 Max cores.
 	// Guaranteed 100% bitwise deterministic across 1..18 threads!
@@ -2066,10 +3265,17 @@ public:
 
 		asset.leafVertexCount = static_cast<uint32_t>( inVertices.size() );
 		asset.leafTriangleCount = static_cast<uint32_t>( inTriangles.size() );
+		const bool isComplexAsset = opt.complexDeforming || opt.alphaMasked || opt.foliage;
+		asset.isComplexDeforming = isComplexAsset;
+		const uint16_t clusterClassFlags = static_cast<uint16_t>(
+			( isComplexAsset ? kDagClusterFlagComplexDeforming : kDagClusterFlagSimpleStatic ) |
+			( opt.alphaMasked ? kDagClusterFlagAlphaMasked : 0u ) |
+			( opt.foliage ? kDagClusterFlagFoliage : 0u ) );
 
 		// 1. Partition input mesh into <=64-vert / <=126-tri spatial leaf meshlets (LOD 0).
-		std::vector<RawMeshlet> leafMeshlets = partitionIntoMeshlets(
-			inVertices, inTriangles, cfg.maxMeshletVertices, cfg.maxMeshletTriangles, opt.twoSided );
+		std::vector<RawMeshlet> leafMeshlets =
+			partitionIntoMeshlets( inVertices, inTriangles, cfg.maxMeshletVertices, cfg.maxMeshletTriangles,
+								   opt.twoSided, clusterClassFlags );
 		if ( leafMeshlets.empty() ) {
 			return asset;
 		}
@@ -2110,6 +3316,8 @@ public:
 		const uint32_t maxGroup =
 			std::clamp<uint32_t>( cfg.groupMaxChildren, minGroup, kDagMaxChildrenPerNode );
 		const uint32_t maxMeshletBudget = std::max<uint32_t>( cfg.groupMaxMeshletBudget, 2u );
+		double totalGroupRadiusSumCm = 0.0;
+		uint32_t totalGroupCountAllLevels = 0u;
 
 		for ( uint32_t lvl = 1u; lvl < cfg.maxDagLevels; ++lvl ) {
 			const auto& prevLvl = levels.back();
@@ -2130,149 +3338,29 @@ public:
 			const simd_float3 ext = simd_max( bmax - bmin, simd_float3{ 1e-3f, 1e-3f, 1e-3f } );
 			const simd_float3 invExt{ 1.0f / ext.x, 1.0f / ext.y, 1.0f / ext.z };
 
-			std::vector<uint32_t> nodeOrder( nPrev );
 			std::vector<uint32_t> nodeMorton( nPrev );
 			for ( uint32_t i = 0u; i < nPrev; ++i ) {
 				nodeMorton[i] = dag_internal::morton3D( prevLvl[i].boundSphere.xyz, bmin, invExt );
-				nodeOrder[i] = i;
-			}
-			std::sort( nodeOrder.begin(), nodeOrder.end(), [&]( uint32_t a, uint32_t b ) noexcept {
-				if ( nodeMorton[a] != nodeMorton[b] ) {
-					return nodeMorton[a] < nodeMorton[b];
-				}
-				return a < b;
-			} );
-
-			// Build node-to-node connectivity via shared geometric positions so grouped children maximize
-			// interior edges (minimizing locked exterior perimeter!).
-			engine::core::FlatHashMap<dag_internal::QuantPosKey, uint32_t, dag_internal::QuantPosKeyHash>
-				posFirstNode( nPrev * 64u + 64u );
-			std::vector<std::vector<uint32_t>> adjNodes( nPrev );
-			for ( uint32_t i = 0u; i < nPrev; ++i ) {
-				for ( const auto& v : prevLvl[i].mergedVerts ) {
-					const auto key = dag_internal::QuantPosKey::fromPos( v.posCm, invPosEps );
-					if ( uint32_t* other = posFirstNode.findPtr( key ) ) {
-						if ( *other != i ) {
-							adjNodes[i].push_back( *other );
-							adjNodes[*other].push_back( i );
-						}
-					} else {
-						posFirstNode.insert_or_assign( key, i );
-					}
-				}
 			}
 
-			// Partition prevLvl into balanced spatial/connectivity groups of [minGroup .. maxGroup].
-			std::vector<uint8_t> grouped( nPrev, 0u );
-			std::vector<std::vector<uint32_t>> groups;
-			groups.reserve( ( nPrev + minGroup - 1u ) / minGroup );
-
-			if ( nPrev <= maxGroup ) {
-				groups.push_back( nodeOrder );
-			} else {
-				const uint32_t targetGroupSize =
-					std::clamp<uint32_t>( ( minGroup + maxGroup ) / 2u, 4u, maxGroup );
-				for ( const uint32_t seed : nodeOrder ) {
-					if ( grouped[seed] ) {
-						continue;
-					}
-					std::vector<uint32_t> g;
-					g.reserve( maxGroup );
-					g.push_back( seed );
-					grouped[seed] = 1u;
-					uint32_t groupMeshletBudget = static_cast<uint32_t>( prevLvl[seed].meshlets.size() );
-
-					while ( g.size() < targetGroupSize && groupMeshletBudget < maxMeshletBudget ) {
-						uint32_t bestCand = UINT32_MAX;
-						uint32_t bestShared = 0u;
-						float bestDistSq = std::numeric_limits<float>::max();
-
-						simd_float3 gCenter{ 0.0f, 0.0f, 0.0f };
-						for ( const uint32_t m : g ) {
-							gCenter += prevLvl[m].boundSphere.xyz;
-						}
-						gCenter /= static_cast<float>( g.size() );
-
-						// Prefer directly connected neighbors with highest edge sharing.
-						engine::core::FlatHashMap<uint32_t, uint32_t> candCounts( 32u );
-						for ( const uint32_t m : g ) {
-							for ( const uint32_t nb : adjNodes[m] ) {
-								if ( !grouped[nb] ) {
-									if ( uint32_t* cnt = candCounts.findPtr( nb ) ) {
-										++( *cnt );
-									} else {
-										candCounts.insert_or_assign( nb, 1u );
-									}
-								}
-							}
-						}
-						for ( const uint32_t m : g ) {
-							for ( const uint32_t nb : adjNodes[m] ) {
-								if ( grouped[nb] ) {
-									continue;
-								}
-								const uint32_t shared = *candCounts.findPtr( nb );
-								const float dSq = simd_length_squared( prevLvl[nb].boundSphere.xyz - gCenter );
-								if ( shared > bestShared || ( shared == bestShared && dSq < bestDistSq ) ||
-									 ( shared == bestShared && dSq == bestDistSq && nb < bestCand ) ) {
-									bestShared = shared;
-									bestDistSq = dSq;
-									bestCand = nb;
-								}
-							}
-						}
-
-						// Spatial fallback if disconnected component.
-						if ( bestCand == UINT32_MAX ) {
-							for ( const uint32_t cand : nodeOrder ) {
-								if ( grouped[cand] ) {
-									continue;
-								}
-								const float dSq =
-									simd_length_squared( prevLvl[cand].boundSphere.xyz - gCenter );
-								if ( dSq < bestDistSq || ( dSq == bestDistSq && cand < bestCand ) ) {
-									bestDistSq = dSq;
-									bestCand = cand;
-								}
-							}
-						}
-						if ( bestCand == UINT32_MAX ) {
-							break;
-						}
-						grouped[bestCand] = 1u;
-						groupMeshletBudget += static_cast<uint32_t>( prevLvl[bestCand].meshlets.size() );
-						g.push_back( bestCand );
-					}
-					groups.push_back( std::move( g ) );
-				}
-
-				// Merge tiny singleton leftover group into closest existing group with capacity <= maxGroup.
-				if ( groups.size() >= 2u && groups.back().size() < 2u ) {
-					const uint32_t orphan = groups.back()[0];
-					size_t bestG = SIZE_MAX;
-					float bestDSq = std::numeric_limits<float>::max();
-					for ( size_t gi = 0u; gi + 1u < groups.size(); ++gi ) {
-						if ( groups[gi].size() >= maxGroup ) {
-							continue;
-						}
-						const float dSq = simd_length_squared( prevLvl[groups[gi][0]].boundSphere.xyz -
-															   prevLvl[orphan].boundSphere.xyz );
-						if ( dSq < bestDSq ) {
-							bestDSq = dSq;
-							bestG = gi;
-						}
-					}
-					if ( bestG != SIZE_MAX ) {
-						groups[bestG].push_back( orphan );
-						groups.pop_back();
-					}
-				}
-			}
+			// Build exact topological shared-edge dual graph over previous level's clusters and
+			// partition exclusively via METIS-Class Multilevel Balanced Graph Partitioning
+			// (Heavy-Edge Coarsening -> Multi-Start Balanced Recursive Bisection -> k-Way FM/KL Refinement)!
+			const ClusterDualGraph dualGraph = buildClusterDualGraph( prevLvl, nodeMorton, invPosEps );
+			std::vector<std::vector<uint32_t>> groups =
+				partitionClustersMultilevel( dualGraph, minGroup, maxGroup, maxMeshletBudget );
 
 			// Canonicalize child order inside each group for deterministic 1T == 18T hashing.
 			for ( auto& g : groups ) {
 				std::sort( g.begin(), g.end() );
 			}
+
+			// Record exact cross-group boundary edge-cut & mean group bounding sphere radius!
+			const PartitionQualityMetrics qm = evaluatePartitionQuality( dualGraph, groups );
+			asset.totalCrossGroupCutEdges += qm.cutEdges;
+			totalGroupRadiusSumCm += static_cast<double>( qm.meanSphereRadiusCm ) *
+									 static_cast<double>( groups.size() );
+			totalGroupCountAllLevels += static_cast<uint32_t>( groups.size() );
 
 			// Precompute exact cross-group boundary positions (O(V) read-only table for 18-core parallel
 			// phase!): Any vertex position referenced by >= 2 distinct groups MUST be strictly locked!
@@ -2362,7 +3450,7 @@ public:
 					// (never truncating triangles!).
 					std::vector<RawMeshlet> parentMeshlets =
 						partitionIntoMeshlets( simp.vertices, simp.triangles, cfg.maxMeshletVertices,
-											   cfg.maxMeshletTriangles, opt.twoSided );
+											   cfg.maxMeshletTriangles, opt.twoSided, clusterClassFlags );
 					if ( parentMeshlets.size() > kDagMaxMeshletsPerNode ) {
 						qOpt.targetTriangles = std::max<uint32_t>( 4u, ( kDagMaxMeshletsPerNode - 2u ) *
 																		   ( cfg.maxMeshletTriangles / 2u ) );
@@ -2372,9 +3460,9 @@ public:
 							simp.maxErrorCm = std::max( simp.maxErrorCm, tighter.maxErrorCm );
 							simp.vertices = std::move( tighter.vertices );
 							simp.triangles = std::move( tighter.triangles );
-							parentMeshlets =
-								partitionIntoMeshlets( simp.vertices, simp.triangles, cfg.maxMeshletVertices,
-													   cfg.maxMeshletTriangles, opt.twoSided );
+							parentMeshlets = partitionIntoMeshlets( simp.vertices, simp.triangles,
+																	cfg.maxMeshletVertices, cfg.maxMeshletTriangles,
+																	opt.twoSided, clusterClassFlags );
 						}
 					}
 
@@ -2414,6 +3502,12 @@ public:
 				break;
 			}
 		}
+
+		asset.multilevelGroupCount = totalGroupCountAllLevels;
+		asset.meanGroupBoundingRadiusCm =
+			( totalGroupCountAllLevels > 0u )
+				? static_cast<float>( totalGroupRadiusSumCm / static_cast<double>( totalGroupCountAllLevels ) )
+				: 0.0f;
 
 		// 4. Choose uniform power-of-two DAG vertex lattice step so shared boundary vertices decode
 		//    BIT-FOR-BIT IDENTICALLY across all nodes & LOD levels (zero quantization cracks!).
@@ -2598,6 +3692,11 @@ public:
 					md.triangleCount = static_cast<uint16_t>( ml.triangles.size() );
 					md.materialId = ml.materialId;
 					md.flags = ml.flags;
+					if ( ( md.flags & kDagClusterFlagComplexDeforming ) != 0u ) {
+						++asset.complexDeformingClusterCount;
+					} else if ( ( md.flags & kDagClusterFlagSimpleStatic ) != 0u ) {
+						++asset.simpleStaticClusterCount;
+					}
 					asset.meshlets.push_back( md );
 				}
 
@@ -2866,7 +3965,7 @@ public:
 		const simd_float3 c0 = u.dagToCamRel.columns[0].xyz;
 		const simd_float3 c1 = u.dagToCamRel.columns[1].xyz;
 		const simd_float3 c2 = u.dagToCamRel.columns[2].xyz;
-		const float maxScale = std::max( { simd_length( c0 ), simd_length( c1 ), simd_length( c2 ) } );
+		const float maxScale = dagMatrix3SpectralNorm( c0, c1, c2 );
 
 		uint32_t depth = 0u;
 		while ( !curQ.empty() ) {
@@ -3068,7 +4167,17 @@ public:
 						vd.meshletIndex = mOff + m;
 						vd.materialId =
 							isImpostor ? asset.impostors[mOff].materialId : asset.meshlets[mOff + m].materialId;
-						vd.drawFlags = drawFlags;
+						uint32_t perDrawFlags = drawFlags;
+						if ( !isImpostor ) {
+							const uint16_t mf = asset.meshlets[mOff + m].flags;
+							if ( ( mf & kDagClusterFlagSimpleStatic ) != 0u ) {
+								perDrawFlags |= kDagDrawSimpleStatic;
+							}
+							if ( ( mf & kDagClusterFlagComplexDeforming ) != 0u ) {
+								perDrawFlags |= kDagDrawComplexDeforming;
+							}
+						}
+						vd.drawFlags = perDrawFlags;
 						vd.crossFadeWeight = crossFadeWeight;
 						vd.ditherThreshold = dither;
 						vd.projectedErrorPx = selfErrPx;

@@ -39,8 +39,8 @@
 
 namespace engine::world::openworld {
 
-// UE 5.9 Water Plugin shallow-water + flowmap + foam render target baseline (~100 MiB).
-inline constexpr uint64_t kUeWaterPluginBaselineVramBytes = 100ull * 1024ull * 1024ull;
+// Standalone default hydrology shallow-water + flowmap VRAM ceiling (10 MiB).
+inline constexpr uint64_t kHydrologyDefaultVramCeilingBytes = 10ull * 1024ull * 1024ull;
 
 // ============================================================================
 // Strict Mirrored Configuration Schema (Zero Hard-Coded Policy Caps!)

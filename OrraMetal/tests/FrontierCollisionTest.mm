@@ -6,7 +6,7 @@
 //       Sphere-Convex, Convex-Convex Gauss-Map pruning, 16,384-pair 5x-12x+ vs GJK+EPA, 0 allocs)
 //   2. 40-Core M5 Max Metal GPU 65,536-Debris Collision Pipeline
 //      (100% CPU ground-truth parity on mixed Sphere/OBB/Capsule + oversized cloud,
-//       < 0.25 ms for 65,536 bodies, >= 15x less VRAM than UE 5.9 Chaos)
+//       < 0.25 ms for 65,536 bodies, standalone <= 16 MiB GPU VRAM budget)
 //   3. Rotational Screw-Motion CCD Proof
 //      (spinning 1.2 m blade at 40 rad/s with ZERO center translation clips 2 cm rod at exact
 //       angular TOI: linear-only CCD misses -> Screw CCD catches 100%!)
@@ -14,7 +14,7 @@
 //      doorframe squeeze guard), 18-Core Deterministic Batched Queries (1T == 18T, 0 allocs),
 //      O(N) Dynamic BVH Refit (16K tris < 200 us, 0 allocs), Sub-mm Self-Collision Spatial Hash,
 //      and Automatic Concave V-HACD U-Archway Decomposition + Zero-Expansion Inner Margin Shrinker
-//   5. Apple M5 Max Roofline Latency & >= 15x Less Memory Scorecard vs UE 5.9 Chaos
+//   5. Apple M5 Max Roofline Latency & Standalone GPU VRAM Scorecard
 
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
@@ -274,7 +274,6 @@ struct Scorecard {
 	uint32_t gpu65kContacts = 0u;
 	size_t gpu65kTotalBytes = 0u;
 	double gpu65kBytesPerBody = 0.0;
-	double gpu65kMemReductionVsChaos = 0.0;
 
 	double screwCcdBladeToi = 0.0;
 	double screwCcdExactToi = 0.0;
@@ -362,10 +361,11 @@ LoadedConfigs runSuite0Configs() {
 	require( manUp.colliding && manUp.points.size() == 8u,
 			 "Upward override default_max_manifold_points=8 should emit all 8 octagon contact vertices!" );
 
-	// Verify GPU upward scaling memory efficiency stays >= 15x less than Chaos!
+	// Verify GPU upward scaling stays within strict standalone VRAM budget (<= 32 MiB, <= 256 B/body)!
 	const auto memUp = computeGpuCollisionMemoryFootprint( *gpuUp.value() );
-	require( memUp.memoryReductionVsChaos >= 15.0,
-			 "Upward 131K GPU config must stay >= 15x less VRAM than Chaos" );
+	require( memUp.totalGpuBytes > 0u && memUp.totalGpuBytes <= 32u * 1024u * 1024u &&
+				 memUp.bytesPerBodyAllIn <= 256.0,
+			 "Upward 131K GPU config exceeded standalone 32 MiB (256 B/body) VRAM budget" );
 
 	// Verify fail-loudly on misspelled/unknown config key!
 	ConfigRegistry badReg{};
@@ -377,8 +377,8 @@ LoadedConfigs runSuite0Configs() {
 
 	printf(
 		"  PASS: All 3 mirrored JSON configs loaded, upward overrides verified (128-vert hull, 8-pt manifold, "
-		"131K GPU=%.2f MiB = %.1fx < Chaos), invalid keys rejected loudly.\n",
-		double( memUp.totalGpuBytes ) / ( 1024.0 * 1024.0 ), memUp.memoryReductionVsChaos );
+		"131K GPU=%.2f MiB, %.1f B/body all-in), invalid keys rejected loudly.\n",
+		double( memUp.totalGpuBytes ) / ( 1024.0 * 1024.0 ), memUp.bytesPerBodyAllIn );
 	return out;
 }
 
@@ -1228,14 +1228,12 @@ void runSuite2GpuDebris( id<MTLDevice> gpu, const GpuCollisionPipelineConfig& cf
 		sc.gpu65kContacts = counters->contactCount;
 		sc.gpu65kTotalBytes = mem.totalGpuBytes;
 		sc.gpu65kBytesPerBody = mem.bytesPerBodyAllIn;
-		sc.gpu65kMemReductionVsChaos = mem.memoryReductionVsChaos;
 
 		printf(
 			"  TELEMETRY (65,536 Debris on %s): GPU p50=%.4f ms (p99=%.4f ms) | %u contacts (%u cand pairs) | "
-			"VRAM=%.2f MiB (%.1f B/body all-in = %.1fx LESS than UE 5.9 Chaos!)\n",
+			"VRAM=%.2f MiB (%.1f B/body all-in, budget <= 16.0 MiB)\n",
 			gpu.name.UTF8String, sc.gpu65kP50Ms, sc.gpu65kP99Ms, sc.gpu65kContacts, candidatePairsCount,
-			double( sc.gpu65kTotalBytes ) / ( 1024.0 * 1024.0 ), sc.gpu65kBytesPerBody,
-			sc.gpu65kMemReductionVsChaos );
+			double( sc.gpu65kTotalBytes ) / ( 1024.0 * 1024.0 ), sc.gpu65kBytesPerBody );
 		printf( "  PER-PASS BREAKDOWN (maxTG broad=%lu narrow=%lu): Hash=%.1f us | Scan=%.1f us | "
 				"Scatter=%.1f us | Broad=%.1f us | Narrow=%.1f us\n",
 				(unsigned long)runner.psoBroadphase.maxTotalThreadsPerThreadgroup,
@@ -1243,8 +1241,10 @@ void runSuite2GpuDebris( id<MTLDevice> gpu, const GpuCollisionPipelineConfig& cf
 				pb.pass2ScanUs, pb.pass3ScatterUs, pb.pass4aBroadUs, pb.pass4cNarrowUs );
 
 		require( sc.gpu65kP50Ms < 0.25, "65,536-body GPU broadphase+narrowphase p50 must be < 0.25 ms!" );
-		require( sc.gpu65kMemReductionVsChaos >= 15.0, "GPU VRAM must be >= 15x less than UE 5.9 Chaos!" );
-		printf( "  PASS (65,536 Debris): Met < 0.25 ms GPU budget AND >= 15x VRAM reduction!\n" );
+		require( sc.gpu65kTotalBytes > 0u && sc.gpu65kTotalBytes <= 16u * 1024u * 1024u &&
+					 sc.gpu65kBytesPerBody <= 256.0,
+				 "65,536-body GPU VRAM exceeded standalone 16 MiB (256 B/body) budget!" );
+		printf( "  PASS (65,536 Debris): Met < 0.25 ms GPU budget AND <= 16 MiB standalone VRAM budget!\n" );
 	}
 }
 
@@ -1706,7 +1706,7 @@ void runSuite4SceneQueriesBvhVhacd( const ScrewCcdAndSceneQueriesConfig& cfg,
 }
 
 // ============================================================================
-// Suite 5: Apple M5 Max Roofline Latency & >= 15x Less Memory Scorecard vs UE 5.9 Chaos
+// Suite 5: Apple M5 Max Roofline Latency & Standalone GPU VRAM Scorecard
 // ============================================================================
 void printScorecard( id<MTLDevice> gpu, const Scorecard& sc ) {
 	const auto& topo = cpuTopology();
@@ -1724,10 +1724,8 @@ void printScorecard( id<MTLDevice> gpu, const Scorecard& sc ) {
 	printf( "       GPU p50 / p99        : %7.4f ms / %7.4f ms  (budget < 0.25 ms)\n", sc.gpu65kP50Ms,
 			sc.gpu65kP99Ms );
 	printf( "       Active Contacts      : %u (32 B/proxy, 32 B/contact)\n", sc.gpu65kContacts );
-	printf( "       Total GPU VRAM       : %6.2f MiB (%.1f B/body all-in)\n",
+	printf( "       Total GPU VRAM       : %6.2f MiB (%.1f B/body all-in, budget <= 16.0 MiB)\n",
 			double( sc.gpu65kTotalBytes ) / ( 1024.0 * 1024.0 ), sc.gpu65kBytesPerBody );
-	printf( "       UE 5.9 Chaos Baseline: ~240.00 MiB (~3840 B/body) -> %.1fx LESS MEMORY!\n",
-			sc.gpu65kMemReductionVsChaos );
 	printf( "  3. Rotational Screw-Motion CCD (1.2 m blade @ 40 rad/s, 0 linear vel):\n" );
 	printf( "       Linear-only CCD      : MISSED (100%% tunneling)\n" );
 	printf( "       Screw-Motion CCD     : CAUGHT TOI=%.5f vs exact %.5f (err=%.2e)\n", sc.screwCcdBladeToi,

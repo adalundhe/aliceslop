@@ -29,11 +29,17 @@ using BioVec3 = metal::float3;
 using BioVec4 = metal::float4;
 using BioUint4 = metal::uint4;
 #define ORRA_BIO_CONST constant constexpr
+#define ORRA_BIO_NO_FP_CONTRACT _Pragma( "clang fp contract(off)" )
 #else
 using BioVec3 = simd_float3;
 using BioVec4 = simd_float4;
 using BioUint4 = simd_uint4;
 #define ORRA_BIO_CONST inline constexpr
+#ifdef __clang__
+#define ORRA_BIO_NO_FP_CONTRACT _Pragma( "clang fp contract(off)" )
+#else
+#define ORRA_BIO_NO_FP_CONTRACT
+#endif
 #endif
 
 ORRA_BIO_CONST uint32_t kGpuBioInvalidIndex = 0xFFFFFFFFu;
@@ -165,13 +171,16 @@ inline float bAbs( float x ) {
 	return metal::abs( x );
 }
 inline float bDot3( BioVec3 a, BioVec3 b ) {
-	return metal::dot( a, b );
+	ORRA_BIO_NO_FP_CONTRACT
+	return ( a.x * b.x + a.y * b.y ) + a.z * b.z;
 }
 inline BioVec3 bCross( BioVec3 a, BioVec3 b ) {
-	return metal::cross( a, b );
+	ORRA_BIO_NO_FP_CONTRACT
+	return BioVec3( a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x );
 }
 inline float bLen3( BioVec3 v ) {
-	return metal::precise::sqrt( metal::dot( v, v ) );
+	ORRA_BIO_NO_FP_CONTRACT
+	return bSqrt( bDot3( v, v ) );
 }
 #else
 inline float bSqrt( float x ) noexcept {
@@ -205,19 +214,22 @@ inline float bAbs( float x ) noexcept {
 	return std::fabs( x );
 }
 inline float bDot3( BioVec3 a, BioVec3 b ) noexcept {
-	return simd_dot( a, b );
+	ORRA_BIO_NO_FP_CONTRACT
+	return ( a.x * b.x + a.y * b.y ) + a.z * b.z;
 }
 inline BioVec3 bCross( BioVec3 a, BioVec3 b ) noexcept {
-	return simd_cross( a, b );
+	ORRA_BIO_NO_FP_CONTRACT
+	return BioVec3{ a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x };
 }
 inline float bLen3( BioVec3 v ) noexcept {
-	return simd_length( v );
+	ORRA_BIO_NO_FP_CONTRACT
+	return bSqrt( bDot3( v, v ) );
 }
 #endif
 
 inline float bSmoothstep( float e0, float e1, float x ) {
 	const float denom = e1 - e0;
-	const float t = ( bAbs( denom ) > 1e-6f ) ? bClamp( ( x - e0 ) / denom, 0.f, 1.f ) : 0.f;
+	const float t = ( bAbs( denom ) > 1e-6f ) ? bClamp( bDiv( x - e0, denom ), 0.f, 1.f ) : 0.f;
 	return t * t * ( 3.f - 2.f * t );
 }
 
@@ -237,13 +249,14 @@ inline BioVec3 closestPointOnSegment( BioVec3 p, BioVec3 a, BioVec3 b,
 									  float& outT
 #endif
 ) {
+	ORRA_BIO_NO_FP_CONTRACT
 	const BioVec3 ab = b - a;
 	const float ab2 = bDot3( ab, ab );
 	if ( ab2 <= 1e-10f ) {
 		outT = 0.f;
 		return a;
 	}
-	outT = bClamp( bDot3( p - a, ab ) / ab2, 0.f, 1.f );
+	outT = bClamp( bDiv( bDot3( p - a, ab ), ab2 ), 0.f, 1.f );
 	return a + ab * outT;
 }
 
@@ -255,6 +268,7 @@ inline void closestPointsSegmentSegment( BioVec3 p1, BioVec3 q1, BioVec3 p2, Bio
 										 BioVec3& outC1, BioVec3& outC2
 #endif
 ) {
+	ORRA_BIO_NO_FP_CONTRACT
 	const BioVec3 d1 = q1 - p1;
 	const BioVec3 d2 = q2 - p2;
 	const BioVec3 r = p1 - p2;
@@ -271,29 +285,29 @@ inline void closestPointsSegmentSegment( BioVec3 p1, BioVec3 q1, BioVec3 p2, Bio
 	}
 	if ( a <= 1e-10f ) {
 		s = 0.f;
-		t = bClamp( f / e, 0.f, 1.f );
+		t = bClamp( bDiv( f, e ), 0.f, 1.f );
 	} else {
 		const float c = bDot3( d1, r );
 		if ( e <= 1e-10f ) {
 			t = 0.f;
-			s = bClamp( -c / a, 0.f, 1.f );
+			s = bClamp( bDiv( -c, a ), 0.f, 1.f );
 		} else {
 			const float b = bDot3( d1, d2 );
 			const float denom = a * e - b * b;
 			// Scale-invariant collinearity guard (sin^2(theta) > 1e-4, ~0.57 deg) guarantees identical
 			// parallel/coincident capsule handling across CPU and Metal GPU FMA/reciprocal units.
 			if ( denom > 1e-4f * a * e ) {
-				s = bClamp( ( b * f - c * e ) / denom, 0.f, 1.f );
+				s = bClamp( bDiv( b * f - c * e, denom ), 0.f, 1.f );
 			} else {
 				s = 0.5f;
 			}
-			t = ( b * s + f ) / e;
+			t = bDiv( b * s + f, e );
 			if ( t < 0.f ) {
 				t = 0.f;
-				s = bClamp( -c / a, 0.f, 1.f );
+				s = bClamp( bDiv( -c, a ), 0.f, 1.f );
 			} else if ( t > 1.f ) {
 				t = 1.f;
-				s = bClamp( ( b - c ) / a, 0.f, 1.f );
+				s = bClamp( bDiv( b - c, a ), 0.f, 1.f );
 			}
 		}
 	}
@@ -304,6 +318,7 @@ inline void closestPointsSegmentSegment( BioVec3 p1, BioVec3 q1, BioVec3 p2, Bio
 // Evaluates directional live cross-section radius accounting for volume-preserving contact ovalization:
 //   r_minor = r_live * (1 - d), r_major = r_live / (1 - d)  =>  pi * r_minor * r_major == pi * r_live^2!
 inline float evalOvalizedCrossSectionRadius( float rLive, BioVec3 radialDir, BioVec4 contactNormalAndOval ) {
+	ORRA_BIO_NO_FP_CONTRACT
 	const float delta = bClamp( contactNormalAndOval.w, 0.f, 0.48f );
 	if ( delta <= 1e-5f ) {
 		return rLive;
@@ -331,6 +346,7 @@ inline GpuMuscleCapsuleState resolveSingleCapsuleContactIter( uint32_t idx,
 #endif
 															  uint32_t compartmentCount, float contactMarginCm,
 															  float maxOvalization ) {
+	ORRA_BIO_NO_FP_CONTRACT
 	GpuMuscleCapsuleState self = inCapsules[idx];
 	if ( ( self.meta.w & GpuMuscleFlagAllowContactResolve ) == 0u ) {
 		return self;
@@ -476,6 +492,7 @@ inline void deformBioSkinVertexCore( GpuBioSkinVertexInput v, GpuBioSkinTopology
 									 float& outBoneSlideCm, float& outBulgeCm
 #endif
 ) {
+	ORRA_BIO_NO_FP_CONTRACT
 	const BioVec3 basePos =
 		BioVec3{ v.posedPosAndThicknessCm.x, v.posedPosAndThicknessCm.y, v.posedPosAndThicknessCm.z };
 	const BioVec3 baseNorm = bSafeNormalize(
@@ -559,7 +576,7 @@ inline void deformBioSkinVertexCore( GpuBioSkinVertexInput v, GpuBioSkinTopology
 				const float rCordCore = rRest * 0.35f;
 				const float sigma = bMax( 0.12f, rRest * bMax( 0.08f, p.tendonRidgeSharpness ) );
 				const float excessDist = bMax( 0.f, rho - ( rCordCore + dermisThickCm ) );
-				const float ridgeGauss = bExp( -0.5f * ( excessDist * excessDist ) / ( sigma * sigma ) );
+				const float ridgeGauss = bExp( bDiv( -0.5f * ( excessDist * excessDist ), sigma * sigma ) );
 				const float prominenceScale =
 					( ( cap.meta.w & GpuMuscleFlagTendonProminent ) != 0u ) ? 1.25f : 0.65f;
 				const float ridgeCm = cap.physState.z * cap.tissueParams.y * p.tendonRidgeGain *
@@ -594,7 +611,7 @@ inline void deformBioSkinVertexCore( GpuBioSkinVertexInput v, GpuBioSkinTopology
 			const BioVec3 bonePt = closestPointOnSegment( pos, l0, l1, lt );
 			const BioVec3 q = pos - bonePt;
 			const float d = bLen3( q );
-			const BioVec3 nBone = ( d > 1e-5f ) ? ( q * ( 1.f / d ) ) : baseNorm;
+			const BioVec3 nBone = ( d > 1e-5f ) ? ( q * bDiv( 1.f, d ) ) : baseNorm;
 
 			if ( d < clearR + slideZone ) {
 				const float zoneWeight = 1.f - bSmoothstep( clearR, clearR + slideZone, d );
@@ -610,9 +627,9 @@ inline void deformBioSkinVertexCore( GpuBioSkinVertexInput v, GpuBioSkinTopology
 				// Geodesic tangential glide around the bony landmark curvature (zero sticky-mesh pinching!).
 				if ( effMobility > 1e-4f && tanLen > 1e-5f ) {
 					const float glideStep = tanLen * bMax( 0.f, lm.slideParams.z ) * effMobility;
-					const BioVec3 tanDir = deltaTan * ( 1.f / tanLen );
+					const BioVec3 tanDir = deltaTan * bDiv( 1.f, tanLen );
 					const float shellR = bMax( clearR, d );
-					const float arcAngle = bClamp( glideStep / shellR, 0.f, 1.2f );
+					const float arcAngle = bClamp( bDiv( glideStep, shellR ), 0.f, 1.2f );
 					const BioVec3 sliddenDir =
 						bSafeNormalize( nBone * bCos( arcAngle ) + tanDir * bSin( arcAngle ), nBone );
 					pos = bonePt + sliddenDir * shellR;
@@ -626,7 +643,7 @@ inline void deformBioSkinVertexCore( GpuBioSkinVertexInput v, GpuBioSkinTopology
 				const BioVec3 qPost = pos - bonePtPost;
 				const float dPost = bLen3( qPost );
 				if ( dPost < clearR ) {
-					const BioVec3 nPost = ( dPost > 1e-5f ) ? ( qPost * ( 1.f / dPost ) ) : nBone;
+					const BioVec3 nPost = ( dPost > 1e-5f ) ? ( qPost * bDiv( 1.f, dPost ) ) : nBone;
 					const float pushOut = clearR - dPost;
 					pos = bonePtPost + nPost * clearR;
 					slideDistAccum += pushOut * 0.25f * effMobility;
@@ -636,26 +653,28 @@ inline void deformBioSkinVertexCore( GpuBioSkinVertexInput v, GpuBioSkinTopology
 	}
 
 	outPos = pos;
-	const float avgMuscleBlush = ( weightSum > 1e-5f ) ? ( blushWeighted / weightSum ) : 0.f;
+	const float avgMuscleBlush = ( weightSum > 1e-5f ) ? bDiv( blushWeighted, weightSum ) : 0.f;
 	outBlush = bClamp( ( avgMuscleBlush * 0.65f + p.globalPhysiologyBlush01 * 0.35f ) * topo.blushAffinity *
 						   p.vascularBlushGain,
 					   0.f, 1.f );
-	outTendonPop = bClamp( tendonAccum / 0.8f, 0.f, 1.f );
+	outTendonPop = bClamp( bDiv( tendonAccum, 0.8f ), 0.f, 1.f );
 	outBoneSlideCm = slideDistAccum;
 	outBulgeCm = bulgeAccum;
 }
 
 inline float evalBioWrinkleFromStrain( float strain, float compressRange, float stretchRange ) {
+	ORRA_BIO_NO_FP_CONTRACT
 	if ( strain < 1.f ) {
-		return bClamp( ( 1.f - strain ) / bMax( 1e-4f, compressRange ), 0.f, 1.f );
+		return bClamp( bDiv( 1.f - strain, bMax( 1e-4f, compressRange ) ), 0.f, 1.f );
 	}
-	return -bClamp( ( strain - 1.f ) / bMax( 1e-4f, stretchRange ), 0.f, 1.f );
+	return -bClamp( bDiv( strain - 1.f, bMax( 1e-4f, stretchRange ) ), 0.f, 1.f );
 }
 
 // Symmetrically recompute deformed fascia/skin surface normal from local deformed tangent edges
 // with collinearity & hemisphere alignment gating (preventing flips on 1D rings/collinear creases).
 inline BioVec3 recomputeDeformedBioNormal( BioVec3 baseNorm, BioVec3 defPos, BioVec3 posA, BioVec3 posB,
 										   float normalRecomputeBlend ) {
+	ORRA_BIO_NO_FP_CONTRACT
 	if ( normalRecomputeBlend <= 1e-4f ) {
 		return baseNorm;
 	}
@@ -668,7 +687,7 @@ inline BioVec3 recomputeDeformedBioNormal( BioVec3 baseNorm, BioVec3 defPos, Bio
 	}
 	BioVec3 geoN = bCross( eA, eB );
 	const float geoLen2 = bDot3( geoN, geoN );
-	const float sin2 = geoLen2 / bMax( 1e-12f, lenA2 * lenB2 );
+	const float sin2 = bDiv( geoLen2, bMax( 1e-12f, lenA2 * lenB2 ) );
 	if ( geoLen2 <= 1e-10f || sin2 <= 0.04f ) {
 		return baseNorm;
 	}
@@ -686,6 +705,7 @@ inline BioVec3 recomputeDeformedBioNormal( BioVec3 baseNorm, BioVec3 defPos, Bio
 } // namespace gpu_bio_detail
 
 #undef ORRA_BIO_CONST
+#undef ORRA_BIO_NO_FP_CONTRACT
 
 } // namespace biomechanics
 } // namespace engine

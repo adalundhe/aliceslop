@@ -1756,11 +1756,9 @@ void testConfigsOverridesAndMemoryBudget( const EncryptedDeltaReplicationConfig&
 
 		const size_t orraNetBytes = tx.memoryFootprintBytes() + quant.memoryFootprintBytes() +
 									lod.memoryFootprintBytes() + lag.memoryFootprintBytes();
-		// Conservative UE 5.9 Iris + UNetDriver + 1,000 replicated AActors + LagComp history (~24 MB).
-		constexpr size_t kUe59IrisBaselineBytes = 24u * 1024u * 1024u;
-		const double netMemRatio = double( kUe59IrisBaselineBytes ) / double( orraNetBytes );
-		require( netMemRatio >= 10.0,
-				 "OrraMetal Frontier Network must use >= 10x less memory than UE 5.9 Iris" );
+		constexpr size_t kMaxNetBudgetBytes = 2400u * 1024u;
+		require( orraNetBytes > 0u && orraNetBytes <= kMaxNetBudgetBytes,
+				 "OrraMetal Frontier Network exceeded standalone 2,400 KiB budget" );
 
 		// Build a 256-node GraphIr and compile it (detached debugger = 0 B).
 		GraphIr g256;
@@ -1780,19 +1778,17 @@ void testConfigsOverridesAndMemoryBudget( const EncryptedDeltaReplicationConfig&
 		GraphDebugSession detachedDbg;
 		const size_t orraGraphBytes =
 			g256.memoryFootprintBytes() + comp256.value().memoryFootprintBytes() + detachedDbg.allocatedBytes();
-		// Conservative UE 5.9 Blueprint/MaterialGraph (256 UEdGraphNode + UEdGraphPins + Kismet VM ~2.0 MB).
-		constexpr size_t kUe59BlueprintBaselineBytes = 2u * 1024u * 1024u;
-		const double graphMemRatio = double( kUe59BlueprintBaselineBytes ) / double( orraGraphBytes );
-		require( graphMemRatio >= 10.0,
-				 "OrraMetal Frontier GraphIR must use >= 10x less memory than UE 5.9 Blueprint" );
+		constexpr size_t kMaxGraphBudgetBytes = 200u * 1024u;
+		require( orraGraphBytes > 0u && orraGraphBytes <= kMaxGraphBudgetBytes,
+				 "OrraMetal Frontier GraphIR exceeded standalone 200 KiB budget" );
 
-		std::printf( "[PASS] 6. Upward Config Overrides + Negative Controls + Memory Efficiency:\n"
-					 "          - Network Stack (1,024 ents + Transport + LOD + LagComp): %.2f KB "
-					 "(%.1fx less than UE 5.9 Iris 24 MB baseline)\n"
-					 "          - NodeGraph IR + Compiled (256 nodes, detached dbg=0 B): %.2f KB "
-					 "(%.1fx less than UE 5.9 Blueprint 2 MB baseline)\n",
-					 double( orraNetBytes ) / 1024.0, netMemRatio, double( orraGraphBytes ) / 1024.0,
-					 graphMemRatio );
+		std::printf( "[PASS] 6. Upward Config Overrides + Negative Controls + Standalone Memory Budget:\n"
+					 "          - Network Stack (1,024 ents + Transport + LOD + LagComp): %.2f KiB "
+					 "(budget <= %.0f KiB)\n"
+					 "          - NodeGraph IR + Compiled (256 nodes, detached dbg=0 B): %.2f KiB "
+					 "(budget <= %.0f KiB)\n",
+					 double( orraNetBytes ) / 1024.0, double( kMaxNetBudgetBytes ) / 1024.0,
+					 double( orraGraphBytes ) / 1024.0, double( kMaxGraphBudgetBytes ) / 1024.0 );
 	}
 }
 

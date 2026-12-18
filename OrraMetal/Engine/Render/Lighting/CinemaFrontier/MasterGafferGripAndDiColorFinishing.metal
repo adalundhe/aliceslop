@@ -114,3 +114,33 @@ kernel void diAccumulateTechnicalScopes( const device DiPixelOutputGpu* gradedPi
 	}
 	atomic_fetch_add_explicit( &scopeAccumWords[kScopeAtomTotalPixels], 1u, memory_order_relaxed );
 }
+
+// Pass 3: Async Frame-Graph Texture-Bound DI Color Finishing (zero CPU round-trip!).
+// Evaluates full mgdEvalDiPixel (Lift/Gamma/Gain/Offset, 6-vector hue curves, 3D Power Windows,
+// Chroma Qualifiers, Subtractive Film Density, Dolby L1/L2 trim) directly from HDR frame texture
+// into the LDR presentation texture on the frame's command buffer.
+kernel void diApplyGradeFrameTexture( texture2d<float, access::read> hdrIn [[texture( 0 )]],
+									  texture2d<float, access::write> ldrOut [[texture( 1 )]],
+									  const device PowerWindow3DGpu* windows [[buffer( 0 )]],
+									  const device ChromaQualifierGpu* qualifiers [[buffer( 1 )]],
+									  constant DiGradeUniforms& u [[buffer( 2 )]],
+									  uint2 gid [[thread_position_in_grid]] ) {
+	const uint outW = ldrOut.get_width();
+	const uint outH = ldrOut.get_height();
+	if ( gid.x >= outW || gid.y >= outH ) {
+		return;
+	}
+	const uint2 sc = min( gid, uint2( max( hdrIn.get_width(), 1u ) - 1u, max( hdrIn.get_height(), 1u ) - 1u ) );
+	const float3 hdr = max( hdrIn.read( sc ).xyz, float3( 0.0f ) );
+
+	DiPixelInputGpu pxIn{};
+	pxIn.sceneLinearRgb = mgdMakeVec3( hdr.x, hdr.y, hdr.z );
+	pxIn.alphaOrMask = 1.0f;
+	pxIn.worldPos = mgdMakeVec3( ( float( gid.x ) + 0.5f ) / float( max( outW, 1u ) ),
+								 ( float( gid.y ) + 0.5f ) / float( max( outH, 1u ) ), 0.0f );
+	pxIn.pixelFlags = kDiPixelFlagHasWorldPos;
+
+	const DiPixelOutputGpu pxOut = mgdEvalDiPixel( pxIn, windows, qualifiers, u );
+	const float3 dispRgb = float3( pxOut.displayPreviewRgb.x, pxOut.displayPreviewRgb.y, pxOut.displayPreviewRgb.z );
+	ldrOut.write( float4( clamp( dispRgb, float3( 0.0f ), float3( 1.0f ) ), 1.0f ), gid );
+}

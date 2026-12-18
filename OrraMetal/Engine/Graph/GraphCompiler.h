@@ -2,6 +2,8 @@
 
 #include "Engine/Core/Config.hpp"
 #include "Engine/Core/Effect.hpp"
+#include "Engine/Core/EventBus.hpp"
+#include "Engine/Core/Extensibility/CrossPlatformI18nReflectionAndScripting.hpp"
 #include "Engine/Core/Resource.hpp"
 #include "Engine/Graph/Blend.hpp"
 #include "Engine/Graph/Program.hpp"
@@ -153,12 +155,13 @@ enum class GraphDomain : uint8_t {
 	Combat,
 	Environment,
 	Placement,
+	Behavior,
 };
 
-inline constexpr std::array<GraphDomain, 11> kAllGraphDomains = {
-	GraphDomain::Gameplay, GraphDomain::Ai,      GraphDomain::Animation,   GraphDomain::Audio,
-	GraphDomain::Shader,   GraphDomain::Lighting, GraphDomain::Vfx,         GraphDomain::Physics,
-	GraphDomain::Combat,   GraphDomain::Environment, GraphDomain::Placement,
+inline constexpr std::array<GraphDomain, 12> kAllGraphDomains = {
+	GraphDomain::Gameplay, GraphDomain::Ai,          GraphDomain::Animation, GraphDomain::Audio,
+	GraphDomain::Shader,   GraphDomain::Lighting,    GraphDomain::Vfx,       GraphDomain::Physics,
+	GraphDomain::Combat,   GraphDomain::Environment, GraphDomain::Placement, GraphDomain::Behavior,
 };
 
 [[nodiscard]] constexpr std::string_view graphDomainName( GraphDomain d ) noexcept {
@@ -185,8 +188,14 @@ inline constexpr std::array<GraphDomain, 11> kAllGraphDomains = {
 			return "environment";
 		case GraphDomain::Placement:
 			return "placement";
+		case GraphDomain::Behavior:
+			return "behavior";
 	}
 	return "gameplay";
+}
+
+[[nodiscard]] constexpr bool isGameplayExecDomain( GraphDomain d ) noexcept {
+	return d == GraphDomain::Gameplay || d == GraphDomain::Behavior;
 }
 
 [[nodiscard]] constexpr std::optional<GraphDomain> parseGraphDomain( std::string_view s ) noexcept {
@@ -320,15 +329,35 @@ enum class NodeOp : uint8_t {
 	Fnma,
 	MixConst,
 	SmoothstepConst,
+	// Gameplay control-flow & stateful nodes (7)
+	Branch,
+	Sequence,
+	ForLoop,
+	Gate,
+	DoOnce,
+	Delay,
+	Counter,
+	// Gameplay ECS & engine action nodes (7)
+	GetComponent,
+	SetComponent,
+	EmitEvent,
+	ApplyImpulse,
+	RaycastQuery,
+	PlayAnimTrigger,
+	CallScript,
 };
 
-inline constexpr std::array<NodeOp, 36> kAuthoredNodeOps = {
-	NodeOp::Sat,   NodeOp::Abs,  NodeOp::Neg,   NodeOp::Sqrt,  NodeOp::Exp,   NodeOp::Log,
-	NodeOp::Sin,   NodeOp::Cos,  NodeOp::Not,   NodeOp::X,     NodeOp::Y,     NodeOp::Z,
-	NodeOp::Floor, NodeOp::Ceil, NodeOp::Round, NodeOp::Add,   NodeOp::Sub,   NodeOp::Mul,
-	NodeOp::Div,   NodeOp::Min,  NodeOp::Max,   NodeOp::Pow,   NodeOp::Dot,   NodeOp::Lt,
-	NodeOp::Le,    NodeOp::Gt,   NodeOp::Ge,    NodeOp::Eq,    NodeOp::Ne,    NodeOp::And,
-	NodeOp::Or,    NodeOp::Mix,  NodeOp::Clamp, NodeOp::Smoothstep, NodeOp::Select, NodeOp::Vec3,
+inline constexpr std::array<NodeOp, 50> kAuthoredNodeOps = {
+	NodeOp::Sat,         NodeOp::Abs,          NodeOp::Neg,             NodeOp::Sqrt,         NodeOp::Exp,
+	NodeOp::Log,         NodeOp::Sin,          NodeOp::Cos,             NodeOp::Not,          NodeOp::X,
+	NodeOp::Y,           NodeOp::Z,            NodeOp::Floor,           NodeOp::Ceil,         NodeOp::Round,
+	NodeOp::Add,         NodeOp::Sub,          NodeOp::Mul,             NodeOp::Div,          NodeOp::Min,
+	NodeOp::Max,         NodeOp::Pow,          NodeOp::Dot,             NodeOp::Lt,           NodeOp::Le,
+	NodeOp::Gt,          NodeOp::Ge,           NodeOp::Eq,              NodeOp::Ne,           NodeOp::And,
+	NodeOp::Or,          NodeOp::Mix,          NodeOp::Clamp,           NodeOp::Smoothstep,   NodeOp::Select,
+	NodeOp::Vec3,        NodeOp::Branch,       NodeOp::Sequence,        NodeOp::ForLoop,      NodeOp::Gate,
+	NodeOp::DoOnce,      NodeOp::Delay,        NodeOp::Counter,         NodeOp::GetComponent, NodeOp::SetComponent,
+	NodeOp::EmitEvent,   NodeOp::ApplyImpulse, NodeOp::RaycastQuery,    NodeOp::PlayAnimTrigger, NodeOp::CallScript,
 };
 
 [[nodiscard]] constexpr std::string_view nodeOpName( NodeOp op ) noexcept {
@@ -415,8 +444,63 @@ inline constexpr std::array<NodeOp, 36> kAuthoredNodeOps = {
 			return "mix_const";
 		case NodeOp::SmoothstepConst:
 			return "smoothstep_const";
+		case NodeOp::Branch:
+			return "branch";
+		case NodeOp::Sequence:
+			return "sequence";
+		case NodeOp::ForLoop:
+			return "for_loop";
+		case NodeOp::Gate:
+			return "gate";
+		case NodeOp::DoOnce:
+			return "do_once";
+		case NodeOp::Delay:
+			return "delay";
+		case NodeOp::Counter:
+			return "counter";
+		case NodeOp::GetComponent:
+			return "get_component";
+		case NodeOp::SetComponent:
+			return "set_component";
+		case NodeOp::EmitEvent:
+			return "emit_event";
+		case NodeOp::ApplyImpulse:
+			return "apply_impulse";
+		case NodeOp::RaycastQuery:
+			return "raycast_query";
+		case NodeOp::PlayAnimTrigger:
+			return "play_anim_trigger";
+		case NodeOp::CallScript:
+			return "call_script";
 	}
 	return "unknown";
+}
+
+[[nodiscard]] constexpr bool isGameplayNodeOp( NodeOp op ) noexcept {
+	switch ( op ) {
+		case NodeOp::Branch:
+		case NodeOp::Sequence:
+		case NodeOp::ForLoop:
+		case NodeOp::Gate:
+		case NodeOp::DoOnce:
+		case NodeOp::Delay:
+		case NodeOp::Counter:
+		case NodeOp::GetComponent:
+		case NodeOp::SetComponent:
+		case NodeOp::EmitEvent:
+		case NodeOp::ApplyImpulse:
+		case NodeOp::RaycastQuery:
+		case NodeOp::PlayAnimTrigger:
+		case NodeOp::CallScript:
+			return true;
+		default:
+			return false;
+	}
+}
+
+[[nodiscard]] constexpr bool isStatefulGameplayOp( NodeOp op ) noexcept {
+	return op == NodeOp::Gate || op == NodeOp::DoOnce || op == NodeOp::Delay || op == NodeOp::Counter ||
+		   op == NodeOp::RaycastQuery;
 }
 
 [[nodiscard]] constexpr uint8_t nodeOpArity( NodeOp op ) noexcept {
@@ -436,6 +520,7 @@ inline constexpr std::array<NodeOp, 36> kAuthoredNodeOps = {
 		case NodeOp::Floor:
 		case NodeOp::Ceil:
 		case NodeOp::Round:
+		case NodeOp::GetComponent:
 			return 1u;
 		case NodeOp::Add:
 		case NodeOp::Sub:
@@ -453,6 +538,9 @@ inline constexpr std::array<NodeOp, 36> kAuthoredNodeOps = {
 		case NodeOp::Ne:
 		case NodeOp::And:
 		case NodeOp::Or:
+		case NodeOp::Sequence:
+		case NodeOp::DoOnce:
+		case NodeOp::CallScript:
 			return 2u;
 		case NodeOp::Mix:
 		case NodeOp::Clamp:
@@ -464,9 +552,54 @@ inline constexpr std::array<NodeOp, 36> kAuthoredNodeOps = {
 		case NodeOp::Fnma:
 		case NodeOp::MixConst:
 		case NodeOp::SmoothstepConst:
+		case NodeOp::Branch:
+		case NodeOp::Gate:
+		case NodeOp::Delay:
+		case NodeOp::Counter:
+		case NodeOp::SetComponent:
+		case NodeOp::EmitEvent:
+		case NodeOp::ApplyImpulse:
+		case NodeOp::RaycastQuery:
+		case NodeOp::PlayAnimTrigger:
 			return 3u;
+		case NodeOp::ForLoop:
+			return 4u;
 	}
 	return 0u;
+}
+
+[[nodiscard]] constexpr uint8_t nodeOpMinArity( NodeOp op ) noexcept {
+	switch ( op ) {
+		case NodeOp::Branch:
+			return 2u;
+		case NodeOp::Sequence:
+			return 2u;
+		case NodeOp::ForLoop:
+			return 3u;
+		case NodeOp::Counter:
+			return 2u;
+		case NodeOp::CallScript:
+			return 1u;
+		default:
+			return nodeOpArity( op );
+	}
+}
+
+[[nodiscard]] constexpr uint8_t nodeOpMaxArity( NodeOp op ) noexcept {
+	switch ( op ) {
+		case NodeOp::Branch:
+			return 3u;
+		case NodeOp::Sequence:
+			return 16u;
+		case NodeOp::ForLoop:
+			return 4u;
+		case NodeOp::Counter:
+			return 3u;
+		case NodeOp::CallScript:
+			return 8u;
+		default:
+			return nodeOpArity( op );
+	}
 }
 
 [[nodiscard]] constexpr bool isOptimizerOnlyOp( NodeOp op ) noexcept {
@@ -875,10 +1008,72 @@ struct SpringDecl {
 	std::optional<std::array<float, 2>> xy{};
 };
 
+struct GameplayNodeParams {
+	std::string component{};
+	std::string field{};
+	std::string eventName{};
+	std::string triggerName{};
+	std::string functionName{};
+	uint32_t maxIterations = 1024u;
+	bool startOpen = false;
+	bool startClosed = false;
+
+	[[nodiscard]] bool operator==( const GameplayNodeParams& ) const = default;
+};
+
+// Zero-allocation POD callback table shared by generated C++20 gameplay graphs
+// and SandboxedScriptVm gameplay graph execution.
+struct GameplayHostBridge {
+	void* userData = nullptr;
+	bool ( *getComponent )( void* userData, uint32_t entityId, std::string_view component,
+							std::string_view field, float& outValue ) noexcept = nullptr;
+	bool ( *setComponent )( void* userData, uint32_t entityId, std::string_view component,
+							std::string_view field, float value ) noexcept = nullptr;
+	bool ( *emitEvent )( void* userData, std::string_view eventName, uint32_t entityId,
+						 float payload ) noexcept = nullptr;
+	bool ( *applyImpulse )( void* userData, uint32_t entityId, float x, float y, float z ) noexcept = nullptr;
+	bool ( *raycastQuery )( void* userData, float ox, float oy, float oz, float dx, float dy, float dz,
+							float maxDist, float& outHitDist, uint32_t& outHitEntity ) noexcept = nullptr;
+	bool ( *playAnimTrigger )( void* userData, uint32_t entityId, std::string_view triggerName,
+							   float blendSec ) noexcept = nullptr;
+	bool ( *callScript )( void* userData, std::string_view functionName, const float* args, uint32_t argCount,
+						  float& outResult ) noexcept = nullptr;
+	engine::core::extensibility::EcsAccessStatus ( *getComponentChecked )(
+		void* userData, uint32_t entityId, std::string_view component, std::string_view field,
+		float& outValue ) noexcept = nullptr;
+	engine::core::extensibility::EcsAccessStatus ( *setComponentChecked )(
+		void* userData, uint32_t entityId, std::string_view component, std::string_view field,
+		float value ) noexcept = nullptr;
+	bool ( *hasComponent )( void* userData, uint32_t entityId, std::string_view component,
+							std::string_view field ) noexcept = nullptr;
+	const engine::events::EventRuntime* eventRuntime = nullptr;
+};
+static_assert( std::is_trivially_copyable_v<GameplayHostBridge> );
+
+// Persistent per-node stateful execution slot (trivially copyable 8-byte-aligned POD
+// mapped directly into SandboxedScriptVm linear memory).
+struct GameplayNodeState {
+	bool gateOpen = false;
+	bool doOnceFired = false;
+	bool delayActive = false;
+	uint8_t pad0 = 0u;
+	uint32_t counterValue = 0u;
+	double delayElapsedSec = 0.0;
+	double delayTargetSec = 0.0;
+	double delayResidualSec = 0.0;
+	double lastRayHitDist = 0.0;
+	uint32_t lastRayHitEntity = 0u;
+	uint32_t pad1 = 0u;
+};
+static_assert( std::is_trivially_copyable_v<GameplayNodeState> );
+static_assert( sizeof( GameplayNodeState ) == 48u );
+
 struct NodeDecl {
 	std::string id{};
 	NodeOp op = NodeOp::Add;
 	std::vector<PortArg> args{};
+	GameplayNodeParams params{};
+	bool hasParams = false;
 	std::optional<std::array<float, 2>> xy{};
 	std::string note{};
 	uint32_t line = 0u;
@@ -902,6 +1097,7 @@ struct GraphAst {
 	GraphDomain domain = GraphDomain::Gameplay;
 	bool gpuFlag = false;
 	bool gpuEnabled = false;
+	bool hasGameplayExecNodes = false;
 	std::vector<std::pair<std::string, ValueType>> inputs{};
 	std::vector<std::pair<std::string, PortArg>> outputs{};
 	std::vector<std::pair<std::string, ValueType>> outputTypes{};
@@ -1019,12 +1215,22 @@ struct IrVal {
 	}
 };
 
+struct GameplayBranchGuard {
+	bool hasGuard = false;
+	bool expectTrue = true;
+	IrVal condVal{};
+	int32_t parentNodeId = -1;
+};
+
 struct IrNode {
 	uint32_t irId = 0u;
 	std::string name{};
 	NodeOp op = NodeOp::Add;
 	ValueType type = ValueType::Float;
 	std::vector<IrVal> args{};
+	GameplayNodeParams params{};
+	uint32_t gameplayStateIndex = 0u;
+	bool hasGameplayState = false;
 };
 
 struct IrEvent {
@@ -1067,6 +1273,9 @@ struct SsaProgram {
 	std::vector<std::pair<std::string, IrVal>> outputs{};
 	std::vector<IrEvent> events{};
 	IrOptStats stats{};
+	bool hasGameplayExecNodes = false;
+	uint32_t gameplayStateCount = 0u;
+	std::vector<GameplayBranchGuard> branchGuards{};
 };
 
 // ============================================================================
@@ -1082,10 +1291,52 @@ struct CodegenOutputs {
 	uint64_t schemaHash = 0u;
 };
 
+struct GameplayVmPortSlot {
+	std::string name{};
+	ValueType type = ValueType::Float;
+	uint32_t byteOffset = 0u;
+};
+
+struct GameplayVmLayout {
+	bool valid = false;
+	uint32_t roDataEnd = 0u;
+	uint32_t statesBase = 0u;
+	uint32_t stateCount = 0u;
+	uint32_t inputsBase = 0u;
+	uint32_t blendSpringBase = 0u;
+	uint32_t slotsBase = 0u;
+	uint32_t outputsBase = 0u;
+	uint32_t scratchBase = 0u;
+	uint32_t requiredMemoryBytes = 65536u;
+	std::vector<GameplayVmPortSlot> inputs{};
+	std::vector<GameplayVmPortSlot> blendSprings{};
+	std::vector<GameplayVmPortSlot> outputs{};
+	std::vector<GameplayVmPortSlot> wires{};
+	std::vector<std::string> stateNodeNames{};
+	std::vector<uint32_t> stateNodeIndices{};
+	std::vector<NodeOp> stateNodeOps{};
+	std::vector<std::string> nodeNamesById{};
+	std::vector<uint32_t> vmPcToNodeId{};
+};
+
+struct GameplayRuntimeError {
+	engine::core::extensibility::VmStatus vmStatus = engine::core::extensibility::VmStatus::Ready;
+	std::string graphName{};
+	std::string nodeName{};
+	uint32_t faultPc = 0u;
+	std::string detail{};
+
+	[[nodiscard]] std::string format() const {
+		return graphName + "::" + nodeName + " (pc=" + std::to_string( faultPc ) + "): " + detail;
+	}
+};
+
 struct CompiledGraph {
 	GraphAst ast{};
 	SsaProgram ssa{};
 	CodegenOutputs codegen{};
+	engine::core::extensibility::VmProgram gameplayVmProgram{};
+	GameplayVmLayout gameplayVmLayout{};
 	std::vector<CompileDiagnostic> diagnostics{};
 };
 

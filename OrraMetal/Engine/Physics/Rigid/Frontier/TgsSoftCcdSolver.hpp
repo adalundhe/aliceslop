@@ -74,10 +74,16 @@ struct TgsSoftCcdSolverConfig {
 	float sleepLinearThresholdMps = 0.05f;
 	float sleepAngularThresholdRadS = 0.08f;
 	uint32_t sleepTicksRequired = 30u;
+	float sleepQuietTimeSec = 0.5f;
 	uint32_t initialBodyCapacity = 256u;
 	uint32_t initialContactCapacity = 2048u;
 	bool enableParallel = true;
 	uint32_t maxWorkerThreads = 0u;
+
+	[[nodiscard]] float effectiveSleepQuietTimeSec() const noexcept {
+		return ( sleepQuietTimeSec > 0.f ) ? sleepQuietTimeSec
+										   : ( float( std::max<uint32_t>( 1u, sleepTicksRequired ) ) / 60.f );
+	}
 
 	[[nodiscard]] static engine::core::ConfigResult<TgsSoftCcdSolverConfig>
 	fromConfig( const engine::core::ConfigObject& obj, std::string_view filePath ) {
@@ -108,6 +114,10 @@ struct TgsSoftCcdSolverConfig {
 		c.sleepLinearThresholdMps = r.requireFloat( "sleep_linear_threshold_mps", 0.f, 100.f );
 		c.sleepAngularThresholdRadS = r.requireFloat( "sleep_angular_threshold_rad_s", 0.f, 100.f );
 		c.sleepTicksRequired = r.requireUint( "sleep_ticks_required", 1u, 1000000u );
+		if ( obj.contains( "sleep_quiet_time_sec" ) )
+			c.sleepQuietTimeSec = r.requireFloat( "sleep_quiet_time_sec", 0.001f, 600.f );
+		else
+			c.sleepQuietTimeSec = float( c.sleepTicksRequired ) / 60.f;
 		c.initialBodyCapacity = r.requireUint( "initial_body_capacity", 1u, 10000000u );
 		c.initialContactCapacity = r.requireUint( "initial_contact_capacity", 1u, 50000000u );
 		c.enableParallel = r.requireBool( "enable_parallel" );
@@ -169,13 +179,12 @@ struct TgsCompactShape {
 	collision::ConvexKind kind = collision::ConvexKind::Box;
 };
 
-// Compact 24 B warm-start cache entry (trivially copyable, zero uninitialized padding).
+// Compact 24 B warm-start cache entry storing physical 3D world-space tangent impulse (invariant to
+// tangent basis flips across |n.x| == 0.7; trivially copyable, zero uninitialized padding).
 struct alignas( 8 ) WarmCacheEntry {
 	uint64_t key = 0u;
 	float normalImpulse = 0.f;
-	float tangentImpulse0 = 0.f;
-	float tangentImpulse1 = 0.f;
-	uint32_t pad = 0u;
+	float worldTangentImpulse[3]{ 0.f, 0.f, 0.f };
 };
 static_assert( sizeof( WarmCacheEntry ) == 24 );
 
@@ -413,8 +422,11 @@ class TgsSoftCcdSolver {
 		uint32_t b = 0u;
 	};
 
+	static constexpr size_t kSnapshotHeaderBytes = 28u;
+
 	TgsSoftCcdSolverConfig cfg_{};
 	uint64_t tickCounter_ = 0u;
+	float prevSubstepDt_ = 0.f;
 	TgsStepStats lastStats_{};
 
 	// --- Hot 128 B cache-line-aligned SoA dynamic state (~88 B/body) ---
@@ -424,7 +436,7 @@ class TgsSoftCcdSolver {
 	AlignedBuffer<V4, 128> rot_{};
 	AlignedBuffer<float, 128> invMass_{};
 	AlignedBuffer<float, 128> invIxx_{}, invIxy_{}, invIxz_{}, invIyy_{}, invIyz_{}, invIzz_{};
-	AlignedBuffer<uint32_t, 128> sleepTicks_{};
+	AlignedBuffer<float, 128> sleepQuietSec_{};
 	AlignedBuffer<uint32_t, 128> activeMask_{};
 	AlignedBuffer<uint8_t, 128> asleep_{};
 	AlignedBuffer<uint8_t, 128> wakeFlag_{};
@@ -688,8 +700,10 @@ class TgsSoftCcdSolver {
 				pt.cacheKey = tgs_detail::makeContactCacheKey( ids_[a], ids_[b], oKey );
 				if ( const WarmCacheEntry* warm = findWarmEntry( pt.cacheKey ) ) {
 					pt.normalImpulse = warm->normalImpulse;
-					pt.tangentImpulse0 = warm->tangentImpulse0;
-					pt.tangentImpulse1 = warm->tangentImpulse1;
+					const V3 worldTan{ warm->worldTangentImpulse[0], warm->worldTangentImpulse[1],
+									   warm->worldTangentImpulse[2] };
+					pt.tangentImpulse0 = simd_dot( worldTan, out.tangent0 );
+					pt.tangentImpulse1 = simd_dot( worldTan, out.tangent1 );
 				}
 			}
 			return true;
@@ -715,8 +729,10 @@ class TgsSoftCcdSolver {
 		pt.cacheKey = tgs_detail::makeContactCacheKey( ids_[a], ids_[b], 0u );
 		if ( const WarmCacheEntry* warm = findWarmEntry( pt.cacheKey ) ) {
 			pt.normalImpulse = warm->normalImpulse;
-			pt.tangentImpulse0 = warm->tangentImpulse0;
-			pt.tangentImpulse1 = warm->tangentImpulse1;
+			const V3 worldTan{ warm->worldTangentImpulse[0], warm->worldTangentImpulse[1],
+							   warm->worldTangentImpulse[2] };
+			pt.tangentImpulse0 = simd_dot( worldTan, out.tangent0 );
+			pt.tangentImpulse1 = simd_dot( worldTan, out.tangent1 );
 		}
 		return true;
 	}
@@ -735,17 +751,20 @@ class TgsSoftCcdSolver {
 		std::fill_n( ccdGravityApplied_.data(), n, uint8_t( 0u ) );
 
 		const V3 grav{ 0.f, 0.f, cfg_.gravityMps2 };
-		const float linDamp = 1.f / ( 1.f + cfg_.linearDamping * dt );
-		const float angDamp = 1.f / ( 1.f + cfg_.angularDamping * dt );
+		float linDamp = 1.f;
+		float accelDt = dt;
+		exactLinearAccelDragFactors( cfg_.linearDamping, dt, linDamp, accelDt );
+		const float angDamp =
+			float( std::exp( -std::max( 0.0, double( cfg_.angularDamping ) ) * double( dt ) ) );
 
 		// Apply frame gravity & damping to all initially fast bodies at t = 0 before sweeping.
 		for ( uint32_t bIdx : ccdFastBodies_ ) {
 			ccdHandled_[bIdx] = 1u;
 			ccdGravityApplied_[bIdx] = 1u;
 			++lastStats_.ccdBodiesProcessed;
-			velX_[bIdx] = ( velX_[bIdx] + grav.x * dt ) * linDamp;
-			velY_[bIdx] = ( velY_[bIdx] + grav.y * dt ) * linDamp;
-			velZ_[bIdx] = ( velZ_[bIdx] + grav.z * dt ) * linDamp;
+			velX_[bIdx] = velX_[bIdx] * linDamp + grav.x * accelDt;
+			velY_[bIdx] = velY_[bIdx] * linDamp + grav.y * accelDt;
+			velZ_[bIdx] = velZ_[bIdx] * linDamp + grav.z * accelDt;
 			angVelX_[bIdx] *= angDamp;
 			angVelY_[bIdx] *= angDamp;
 			angVelZ_[bIdx] *= angDamp;
@@ -954,7 +973,7 @@ class TgsSoftCcdSolver {
 
 				wakeFlag_[bestB] = 1u;
 				asleep_[bestB] = 0u;
-				sleepTicks_[bestB] = 0u;
+				sleepQuietSec_[bestB] = 0.f;
 				updateActiveMask( bestB );
 				if ( ccdHandled_[bestB] == 0u ) {
 					ccdHandled_[bestB] = 1u;
@@ -1027,9 +1046,12 @@ class TgsSoftCcdSolver {
 					if ( invMb > 0.f ) {
 						if ( ccdGravityApplied_[bestB] == 0u ) {
 							const float remB = std::max( 0.f, dt - bestT );
-							const float linDampB = 1.f / ( 1.f + cfg_.linearDamping * remB );
-							const float angDampB = 1.f / ( 1.f + cfg_.angularDamping * remB );
-							newVB = ( newVB + grav * remB ) * linDampB;
+							float linDampB = 1.f;
+							float accelDtB = remB;
+							exactLinearAccelDragFactors( cfg_.linearDamping, remB, linDampB, accelDtB );
+							const float angDampB = float(
+								std::exp( -std::max( 0.0, double( cfg_.angularDamping ) ) * double( remB ) ) );
+							newVB = newVB * linDampB + grav * accelDtB;
 							newWB *= angDampB;
 							ccdGravityApplied_[bestB] = 1u;
 						}
@@ -1081,13 +1103,16 @@ class TgsSoftCcdSolver {
 	}
 
 	// Solve one independent contact island across `substeps` TGS-Soft sub-steps (disjoint writes!).
-	void solveIslandTgsSoft( const IslandSlice& isl, float dt ) noexcept {
+	void solveIslandTgsSoft( const IslandSlice& isl, float dt, float warmDtRatio ) noexcept {
 		const uint32_t substeps = std::max<uint32_t>( 1u, cfg_.substepsPerFrame );
 		const float h = dt / float( substeps );
 		const SoftSpringParams soft = SoftSpringParams::make( cfg_.contactHertz, cfg_.contactDampingRatio, h );
-		const float linDamp = 1.f / ( 1.f + cfg_.linearDamping * h );
-		const float angDamp = 1.f / ( 1.f + cfg_.angularDamping * h );
-		const float gZ = cfg_.gravityMps2 * h;
+		float linDamp = 1.f;
+		float accelDt = h;
+		exactLinearAccelDragFactors( cfg_.linearDamping, h, linDamp, accelDt );
+		const float angDamp =
+			float( std::exp( -std::max( 0.0, double( cfg_.angularDamping ) ) * double( h ) ) );
+		const float gZ = cfg_.gravityMps2 * accelDt;
 
 		const uint32_t bBegin = isl.bodyBegin;
 		const uint32_t bEnd = isl.bodyEnd;
@@ -1192,6 +1217,14 @@ class TgsSoftCcdSolver {
 						pt.tangentImpulse1 = newT1;
 						if ( appT0 != 0.f || appT1 != 0.f )
 							applyImpulse( a, b, pt.rAM, pt.rBM, appT0 * t0 + appT1 * t1 );
+					} else if ( pt.tangentImpulse0 != 0.f || pt.tangentImpulse1 != 0.f ) {
+						// Contact unloaded (maxF == 0): project tangent impulse to 0 and apply -oldJt so
+						// warm-started or prior-iteration friction never survives loss of contact.
+						const float appT0 = -pt.tangentImpulse0;
+						const float appT1 = -pt.tangentImpulse1;
+						pt.tangentImpulse0 = 0.f;
+						pt.tangentImpulse1 = 0.f;
+						applyImpulse( a, b, pt.rAM, pt.rBM, appT0 * t0 + appT1 * t1 );
 					}
 				}
 			}
@@ -1205,7 +1238,7 @@ class TgsSoftCcdSolver {
 					continue;
 				velX_[i] *= linDamp;
 				velY_[i] *= linDamp;
-				velZ_[i] = ( velZ_[i] + gZ ) * linDamp;
+				velZ_[i] = velZ_[i] * linDamp + gZ;
 				angVelX_[i] *= angDamp;
 				angVelY_[i] *= angDamp;
 				angVelZ_[i] *= angDamp;
@@ -1283,11 +1316,25 @@ class TgsSoftCcdSolver {
 											  pt.separationM <= 0.005f )
 												? ( -mf.restitution * vn0 )
 												: 0.f;
-						// Warm-start on substep 0 (only for touching/penetrating contacts).
-						if ( pt.separationM <= 0.002f && cfg_.warmStartScale > 0.f ) {
-							pt.normalImpulse *= cfg_.warmStartScale;
-							pt.tangentImpulse0 *= cfg_.warmStartScale;
-							pt.tangentImpulse1 *= cfg_.warmStartScale;
+						// Warm-start on substep 0 (only for touching/penetrating contacts, scaled by step ratio).
+						const float warmScale = cfg_.warmStartScale * warmDtRatio;
+						if ( pt.separationM <= 0.002f && warmScale > 0.f ) {
+							pt.normalImpulse = std::max( 0.f, pt.normalImpulse * warmScale );
+							pt.tangentImpulse0 *= warmScale;
+							pt.tangentImpulse1 *= warmScale;
+							const float maxWarmF = mf.friction * pt.normalImpulse;
+							if ( maxWarmF <= 0.f ) {
+								pt.tangentImpulse0 = 0.f;
+								pt.tangentImpulse1 = 0.f;
+							} else {
+								const float tanMagSq = pt.tangentImpulse0 * pt.tangentImpulse0 +
+													   pt.tangentImpulse1 * pt.tangentImpulse1;
+								if ( tanMagSq > maxWarmF * maxWarmF ) {
+									const float sc = maxWarmF / std::sqrt( tanMagSq );
+									pt.tangentImpulse0 *= sc;
+									pt.tangentImpulse1 *= sc;
+								}
+							}
 							applyImpulse( a, b, pt.rAM, pt.rBM,
 										  pt.normalImpulse * mf.normal + pt.tangentImpulse0 * mf.tangent0 +
 											  pt.tangentImpulse1 * mf.tangent1 );
@@ -1357,9 +1404,9 @@ class TgsSoftCcdSolver {
 
 	size_t mutableStateByteCount() const noexcept {
 		const size_t n = bodyCount_;
-		// Header (24 B) + 16 float arrays (64 B) + V4 rot (16 B) + sleepTicks (4 B) + activeMask (4 B) +
+		// Header (28 B) + 17 float arrays (68 B, incl. sleepQuietSec) + V4 rot (16 B) + activeMask (4 B) +
 		// asleep (1 B) + wakeFlag (1 B) = 90 B/body + warmCache entries (24 B each).
-		return 24u + n * ( 16u * sizeof( float ) + sizeof( V4 ) + 2u * sizeof( uint32_t ) + 2u ) +
+		return kSnapshotHeaderBytes + n * ( 17u * sizeof( float ) + sizeof( V4 ) + sizeof( uint32_t ) + 2u ) +
 			   warmCache_.size() * sizeof( WarmCacheEntry );
 	}
 
@@ -1374,6 +1421,9 @@ public:
 	uint64_t tickCount() const noexcept { return tickCounter_; }
 	size_t bodyCount() const noexcept { return bodyCount_; }
 	const TgsStepStats& lastStats() const noexcept { return lastStats_; }
+	std::span<const TgsContactManifold> lastManifolds() const noexcept { return manifolds_; }
+	std::span<const WarmCacheEntry> warmCacheEntries() const noexcept { return warmCache_; }
+	float bodySleepQuietSec( uint32_t i ) const noexcept { return sleepQuietSec_[i]; }
 
 	void reserve( size_t maxBodies, size_t maxContacts = 0u ) {
 		const size_t mc = maxContacts > 0u ? maxContacts : ( maxBodies * 8u );
@@ -1394,7 +1444,7 @@ public:
 		invIyy_.reserve( maxBodies );
 		invIyz_.reserve( maxBodies );
 		invIzz_.reserve( maxBodies );
-		sleepTicks_.reserve( maxBodies );
+		sleepQuietSec_.reserve( maxBodies );
 		activeMask_.reserve( maxBodies );
 		asleep_.reserve( maxBodies );
 		wakeFlag_.reserve( maxBodies );
@@ -1459,7 +1509,7 @@ public:
 		invIyy_.clear();
 		invIyz_.clear();
 		invIzz_.clear();
-		sleepTicks_.clear();
+		sleepQuietSec_.clear();
 		activeMask_.clear();
 		asleep_.clear();
 		wakeFlag_.clear();
@@ -1479,6 +1529,7 @@ public:
 		nextWarmCache_.clear();
 		bodyCount_ = 0u;
 		tickCounter_ = 0u;
+		prevSubstepDt_ = 0.f;
 		lastStats_ = {};
 	}
 
@@ -1523,7 +1574,7 @@ public:
 		invIyy_.push_back( 0.f );
 		invIyz_.push_back( 0.f );
 		invIzz_.push_back( 0.f );
-		sleepTicks_.push_back( 0u );
+		sleepQuietSec_.push_back( 0.f );
 		activeMask_.push_back( fixed ? 0u : 0xFFFFFFFFu );
 		asleep_.push_back( 0u );
 		wakeFlag_.push_back( 0u );
@@ -1596,12 +1647,24 @@ public:
 		wakeBody( i );
 	}
 
+	void setTransform( uint32_t i, V3 posCm, V4 rot ) noexcept {
+		if ( i >= bodyCount_ )
+			return;
+		posX_[i] = posCm.x;
+		posY_[i] = posCm.y;
+		posZ_[i] = posCm.z;
+		rot_[i] = collision::gjk_math::quatNormalize( rot );
+		if ( ( flags_[i] & kFlagIsotropic ) == 0u )
+			refreshWorldInvInertia( i );
+		wakeBody( i );
+	}
+
 	void wakeBody( uint32_t i ) noexcept {
 		if ( i >= bodyCount_ || invMass_[i] <= 0.f )
 			return;
 		wakeFlag_[i] = 1u;
 		asleep_[i] = 0u;
-		sleepTicks_[i] = 0u;
+		sleepQuietSec_[i] = 0.f;
 		updateActiveMask( i );
 	}
 
@@ -1729,7 +1792,7 @@ public:
 											( aabbMax_[i] + 1.f < aabbMin_[j] ) ) ) {
 								wakeFlag_[i] = 1u;
 								asleep_[i] = 0u;
-								sleepTicks_[i] = 0u;
+								sleepQuietSec_[i] = 0.f;
 								updateActiveMask( i );
 								computeBodyAabb( i, true );
 								propagated = true;
@@ -1851,7 +1914,7 @@ public:
 			for ( uint32_t b : newlyWoken_ ) {
 				wakeFlag_[b] = 1u;
 				asleep_[b] = 0u;
-				sleepTicks_[b] = 0u;
+				sleepQuietSec_[b] = 0.f;
 				updateActiveMask( b );
 				wokeWaveMask_[b] = 1u;
 				// Expand newly woken body's AABB to full active speculative margin before wake sweep &
@@ -2032,7 +2095,7 @@ public:
 					const uint32_t bIdx = islandBodies_[bi];
 					if ( asleep_[bIdx] != 0u ) {
 						asleep_[bIdx] = 0u;
-						sleepTicks_[bIdx] = 0u;
+						sleepQuietSec_[bIdx] = 0.f;
 						updateActiveMask( bIdx );
 					}
 				}
@@ -2043,14 +2106,22 @@ public:
 		}
 
 		// 5. Solve all active islands via sub-stepped TGS-Soft (18-core parallel, bitwise 1T == 18T!).
+		const uint32_t substeps = std::max<uint32_t>( 1u, cfg_.substepsPerFrame );
+		const float substepDt = dt / float( substeps );
+		const float warmDtRatio = ( prevSubstepDt_ > 0.f && substepDt != prevSubstepDt_ )
+									  ? std::clamp( substepDt / prevSubstepDt_, 0.25f, 4.0f )
+									  : 1.f;
 		const size_t nActive = activeIslandIndices_.size();
 		if ( maxW <= 1u || nActive <= 1u ) {
 			for ( size_t k = 0; k < nActive; ++k )
-				solveIslandTgsSoft( islands_[activeIslandIndices_[k]], dt );
+				solveIslandTgsSoft( islands_[activeIslandIndices_[k]], dt, warmDtRatio );
 		} else {
 			core::allCoreTeam().parallelForDeterministic(
 				nActive,
-				[this, dt]( size_t k ) { solveIslandTgsSoft( islands_[activeIslandIndices_[k]], dt ); }, maxW );
+				[this, dt, warmDtRatio]( size_t k ) {
+					solveIslandTgsSoft( islands_[activeIslandIndices_[k]], dt, warmDtRatio );
+				},
+				maxW );
 		}
 
 		// 5b. Commit kinematic body transforms once for tick dt (matching the read-only substep poses
@@ -2067,14 +2138,18 @@ public:
 				rot_[i] = collision::rotate( rot_[i], w * dt );
 		}
 
-		// 6. Save warm-start contact cache (sorted deterministically by key).
+		// 6. Save warm-start contact cache (physical 3D world-space tangent impulse, sorted by key).
 		nextWarmCache_.clear();
 		for ( const TgsContactManifold& mf : manifolds_ ) {
 			for ( uint32_t k = 0; k < mf.pointCount; ++k ) {
 				const TgsContactPoint& pt = mf.points[k];
 				if ( pt.normalImpulse > 0.f ) {
-					nextWarmCache_.push_back( WarmCacheEntry{ pt.cacheKey, pt.normalImpulse, pt.tangentImpulse0,
-															  pt.tangentImpulse1, 0u } );
+					const V3 worldTan = pt.tangentImpulse0 * mf.tangent0 + pt.tangentImpulse1 * mf.tangent1;
+					nextWarmCache_.push_back( WarmCacheEntry{
+						pt.cacheKey,
+						pt.normalImpulse,
+						{ worldTan.x, worldTan.y, worldTan.z },
+					} );
 				}
 			}
 		}
@@ -2082,14 +2157,16 @@ public:
 				   []( const WarmCacheEntry& a, const WarmCacheEntry& b ) { return a.key < b.key; } );
 		warmCache_.swap( nextWarmCache_ );
 
-		// 7. Update island sleep counters & put settled islands to sleep.
+		// 7. Update island physical quiet timers & put settled islands to sleep (tick-rate independent).
 		if ( cfg_.enableSleeping ) {
 			const float linSqMax = cfg_.sleepLinearThresholdMps * cfg_.sleepLinearThresholdMps;
 			const float angSqMax = cfg_.sleepAngularThresholdRadS * cfg_.sleepAngularThresholdRadS;
+			const float quietRequiredSec = cfg_.effectiveSleepQuietTimeSec();
+			const float quietEps = 1e-5f * std::max( 1.f, quietRequiredSec );
 			for ( uint32_t islIdx : activeIslandIndices_ ) {
 				const IslandSlice& isl = islands_[islIdx];
-				bool allCalm = true;
-				uint32_t minSleep = std::numeric_limits<uint32_t>::max();
+				bool allCalm = ( isl.bodyBegin < isl.bodyEnd );
+				float minQuietSec = std::numeric_limits<float>::infinity();
 				for ( uint32_t bi = isl.bodyBegin; bi < isl.bodyEnd; ++bi ) {
 					const uint32_t i = islandBodies_[bi];
 					if ( wakeFlag_[i] != 0u ) {
@@ -2103,16 +2180,14 @@ public:
 						allCalm = false;
 						break;
 					}
-					const uint32_t nextTick =
-						( sleepTicks_[i] < UINT32_MAX - 1u ) ? ( sleepTicks_[i] + 1u ) : sleepTicks_[i];
-					minSleep = std::min( minSleep, nextTick );
+					const float nextQuiet = std::min( quietRequiredSec, sleepQuietSec_[i] + dt );
+					minQuietSec = std::min( minQuietSec, nextQuiet );
 				}
 				if ( allCalm ) {
-					const bool goSleep = ( minSleep >= cfg_.sleepTicksRequired );
+					const bool goSleep = ( minQuietSec + quietEps >= quietRequiredSec );
 					for ( uint32_t bi = isl.bodyBegin; bi < isl.bodyEnd; ++bi ) {
 						const uint32_t i = islandBodies_[bi];
-						if ( sleepTicks_[i] < UINT32_MAX - 1u )
-							++sleepTicks_[i];
+						sleepQuietSec_[i] = std::min( quietRequiredSec, sleepQuietSec_[i] + dt );
 						if ( goSleep ) {
 							asleep_[i] = 1u;
 							activeMask_[i] = 0u;
@@ -2129,13 +2204,14 @@ public:
 					}
 				} else {
 					for ( uint32_t bi = isl.bodyBegin; bi < isl.bodyEnd; ++bi )
-						sleepTicks_[islandBodies_[bi]] = 0u;
+						sleepQuietSec_[islandBodies_[bi]] = 0.f;
 				}
 			}
 		}
 
 		// Clear one-tick wake flags & advance tick counter.
 		std::fill_n( wakeFlag_.data(), n, uint8_t( 0u ) );
+		prevSubstepDt_ = substepDt;
 		++tickCounter_;
 	}
 
@@ -2147,8 +2223,8 @@ public:
 		const size_t n = maxBodies > 0u ? maxBodies : bodyCount_;
 		const size_t w =
 			maxWarmEntries > 0u ? maxWarmEntries : std::max<size_t>( warmCache_.capacity(), n * 16u );
-		const size_t bytesNeeded = 24u +
-								   n * ( 16u * sizeof( float ) + sizeof( V4 ) + 2u * sizeof( uint32_t ) + 2u ) +
+		const size_t bytesNeeded = kSnapshotHeaderBytes +
+								   n * ( 17u * sizeof( float ) + sizeof( V4 ) + sizeof( uint32_t ) + 2u ) +
 								   w * sizeof( WarmCacheEntry );
 		snap.bytes.reserve( bytesNeeded );
 	}
@@ -2177,6 +2253,7 @@ public:
 		writeRaw( &snap.warmCount, sizeof( snap.warmCount ) );
 		writeRaw( &snap.activeIslands, sizeof( snap.activeIslands ) );
 		writeRaw( &snap.sleepingIslands, sizeof( snap.sleepingIslands ) );
+		writeRaw( &prevSubstepDt_, sizeof( prevSubstepDt_ ) );
 
 		const size_t fBytes = n * sizeof( float );
 		writeRaw( posX_.data(), fBytes );
@@ -2196,7 +2273,7 @@ public:
 		writeRaw( invIzz_.data(), fBytes );
 		writeRaw( invMass_.data(), fBytes );
 		writeRaw( rot_.data(), n * sizeof( V4 ) );
-		writeRaw( sleepTicks_.data(), n * sizeof( uint32_t ) );
+		writeRaw( sleepQuietSec_.data(), fBytes );
 		writeRaw( activeMask_.data(), n * sizeof( uint32_t ) );
 		writeRaw( asleep_.data(), n );
 		writeRaw( wakeFlag_.data(), n );
@@ -2208,8 +2285,8 @@ public:
 			return false;
 		const size_t n = bodyCount_;
 		const size_t w = snap.warmCount;
-		const size_t expected = 24u +
-								n * ( 16u * sizeof( float ) + sizeof( V4 ) + 2u * sizeof( uint32_t ) + 2u ) +
+		const size_t expected = kSnapshotHeaderBytes +
+								n * ( 17u * sizeof( float ) + sizeof( V4 ) + sizeof( uint32_t ) + 2u ) +
 								w * sizeof( WarmCacheEntry );
 		if ( snap.bytes.size() != expected )
 			return false;
@@ -2224,11 +2301,13 @@ public:
 
 		uint64_t tickVal = 0u;
 		uint32_t bCnt = 0u, wCnt = 0u, actIsl = 0u, slpIsl = 0u;
+		float prevSubDtVal = 0.f;
 		readRaw( &tickVal, sizeof( tickVal ) );
 		readRaw( &bCnt, sizeof( bCnt ) );
 		readRaw( &wCnt, sizeof( wCnt ) );
 		readRaw( &actIsl, sizeof( actIsl ) );
 		readRaw( &slpIsl, sizeof( slpIsl ) );
+		readRaw( &prevSubDtVal, sizeof( prevSubDtVal ) );
 
 		const size_t fBytes = n * sizeof( float );
 		readRaw( posX_.data(), fBytes );
@@ -2248,7 +2327,7 @@ public:
 		readRaw( invIzz_.data(), fBytes );
 		readRaw( invMass_.data(), fBytes );
 		readRaw( rot_.data(), n * sizeof( V4 ) );
-		readRaw( sleepTicks_.data(), n * sizeof( uint32_t ) );
+		readRaw( sleepQuietSec_.data(), fBytes );
 		readRaw( activeMask_.data(), n * sizeof( uint32_t ) );
 		readRaw( asleep_.data(), n );
 		readRaw( wakeFlag_.data(), n );
@@ -2256,6 +2335,7 @@ public:
 		readRaw( warmCache_.data(), w * sizeof( WarmCacheEntry ) );
 
 		tickCounter_ = tickVal;
+		prevSubstepDt_ = prevSubDtVal;
 		lastStats_.activeIslands = actIsl;
 		lastStats_.sleepingIslands = slpIsl;
 		return true;
@@ -2273,14 +2353,14 @@ public:
 		struct PackedBodyState {
 			uint32_t px, py, pz, vx, vy, vz, wx, wy, wz;
 			uint32_t rx, ry, rz, rw;
-			uint32_t sleepTicks;
+			uint32_t sleepQuietBits;
 			uint32_t activeMask;
 			uint8_t asleep, wakeFlag, pad0, pad1;
 		};
 		static_assert( sizeof( PackedBodyState ) == 64u );
 		static_assert( std::has_unique_object_representations_v<PackedBodyState> );
-		constexpr size_t kHeaderBytes = 24u;
-		constexpr size_t kPerBodyBytes = 16u * sizeof( float ) + sizeof( V4 ) + 2u * sizeof( uint32_t ) + 2u;
+		constexpr size_t kHeaderBytes = kSnapshotHeaderBytes;
+		constexpr size_t kPerBodyBytes = 17u * sizeof( float ) + sizeof( V4 ) + sizeof( uint32_t ) + 2u;
 		const size_t n = bodyCount_;
 		const bool canDiff = ( baseline.bodyCount == uint32_t( n ) &&
 							   baseline.bytes.size() >= kHeaderBytes + n * kPerBodyBytes );
@@ -2296,8 +2376,8 @@ public:
 		const std::byte* baseAngVelY = base ? ( baseAngVelX + fBytes ) : nullptr;
 		const std::byte* baseAngVelZ = base ? ( baseAngVelY + fBytes ) : nullptr;
 		const std::byte* baseRot = base ? ( baseAngVelZ + 8u * fBytes ) : nullptr;
-		const std::byte* baseSleepTicks = base ? ( baseRot + n * sizeof( V4 ) ) : nullptr;
-		const std::byte* baseActiveMask = base ? ( baseSleepTicks + n * sizeof( uint32_t ) ) : nullptr;
+		const std::byte* baseSleepQuiet = base ? ( baseRot + n * sizeof( V4 ) ) : nullptr;
+		const std::byte* baseActiveMask = base ? ( baseSleepQuiet + fBytes ) : nullptr;
 		const std::byte* baseAsleep = base ? ( baseActiveMask + n * sizeof( uint32_t ) ) : nullptr;
 		const std::byte* baseWakeFlag = base ? ( baseAsleep + n ) : nullptr;
 
@@ -2316,7 +2396,7 @@ public:
 						( std::memcmp( &angVelY_[i], baseAngVelY + fOff, sizeof( float ) ) != 0 ) ||
 						( std::memcmp( &angVelZ_[i], baseAngVelZ + fOff, sizeof( float ) ) != 0 ) ||
 						( std::memcmp( &rot_[i], baseRot + size_t( i ) * sizeof( V4 ), sizeof( V4 ) ) != 0 ) ||
-						( std::memcmp( &sleepTicks_[i], baseSleepTicks + uOff, sizeof( uint32_t ) ) != 0 ) ||
+						( std::memcmp( &sleepQuietSec_[i], baseSleepQuiet + fOff, sizeof( float ) ) != 0 ) ||
 						( std::memcmp( &activeMask_[i], baseActiveMask + uOff, sizeof( uint32_t ) ) != 0 ) ||
 						( std::memcmp( &asleep_[i], baseAsleep + i, sizeof( uint8_t ) ) != 0 ) ||
 						( std::memcmp( &wakeFlag_[i], baseWakeFlag + i, sizeof( uint8_t ) ) != 0 );
@@ -2337,7 +2417,7 @@ public:
 					std::bit_cast<uint32_t>( rot_[i].y ),
 					std::bit_cast<uint32_t>( rot_[i].z ),
 					std::bit_cast<uint32_t>( rot_[i].w ),
-					sleepTicks_[i],
+					std::bit_cast<uint32_t>( sleepQuietSec_[i] ),
 					activeMask_[i],
 					asleep_[i],
 					wakeFlag_[i],
@@ -2380,7 +2460,7 @@ public:
 	// Exact active per-body persistent memory bytes (excluding transient scratch).
 	size_t activeBodyMemoryBytes() const noexcept {
 		const size_t n = bodyCount_;
-		const size_t hotBytes = n * ( 16u * sizeof( float ) + sizeof( V4 ) + 2u * sizeof( uint32_t ) + 3u );
+		const size_t hotBytes = n * ( 17u * sizeof( float ) + sizeof( V4 ) + sizeof( uint32_t ) + 3u );
 		const size_t coldBytes =
 			n * ( sizeof( uint64_t ) + 3u * sizeof( float ) + 2u * sizeof( uint32_t ) + sizeof( uint16_t ) +
 				  sizeof( TgsCompactShape ) + 2u * sizeof( std::array<float, 6> ) ) +

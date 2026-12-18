@@ -1279,8 +1279,8 @@ public:
 		if ( dtSec > 0.0f ) {
 			const float rawErr = follow_detail::wrapAngleRad( desiredYaw - currentYawRad_ );
 			const float maxYawStep = cfg_.maxYawRateRadPerSec * dtSec;
-			const float desiredStep =
-				( rawErr * std::min( 1.0f, 8.0f * dtSec ) * zenithYawGain ) + strafeYawBias * dtSec;
+			const float yawAlpha = 1.0f - std::exp( -8.0f * zenithYawGain * dtSec );
+			const float desiredStep = ( rawErr * yawAlpha ) + strafeYawBias * dtSec;
 			const float clampedStep = std::clamp( desiredStep, -maxYawStep, maxYawStep );
 			currentYawRad_ = follow_detail::wrapAngleRad( currentYawRad_ + clampedStep );
 			out.yawRateRadPerSec = std::abs( clampedStep ) / dtSec;
@@ -1373,9 +1373,9 @@ public:
 											   cfg_.minPitchRad, cfg_.maxPitchRad );
 		if ( dtSec > 0.0f ) {
 			const float maxPitchStep = cfg_.maxPitchRateRadPerSec * dtSec;
+			const float pitchAlpha = 1.0f - std::exp( -8.0f * dtSec );
 			const float pitchStep =
-				std::clamp( ( desiredPitch - currentPitchRad_ ) * std::min( 1.0f, 8.0f * dtSec ), -maxPitchStep,
-							maxPitchStep );
+				std::clamp( ( desiredPitch - currentPitchRad_ ) * pitchAlpha, -maxPitchStep, maxPitchStep );
 			currentPitchRad_ = std::clamp( currentPitchRad_ + pitchStep, cfg_.minPitchRad, cfg_.maxPitchRad );
 		} else {
 			currentPitchRad_ = desiredPitch;

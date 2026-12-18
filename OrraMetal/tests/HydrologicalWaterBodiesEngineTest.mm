@@ -217,11 +217,10 @@ void suite0AbiConfigOverridesAndDisabled( HydrologicalWaterConfig& outBaseCfg ) 
 	CHECK( outBaseCfg.budgets.maxObstacles == 512u );
 	CHECK( outBaseCfg.budgets.maxWaterfalls == 128u );
 
-	// Default VRAM budget audit: strictly < 10 MiB and >= 10x leaner than UE 5.9 Water Plugin (100 MiB)!
+	// Standalone default VRAM budget audit: strictly < 10 MiB and within config ceiling.
 	const uint64_t defaultVramBytes = outBaseCfg.estimateGpuVramBytes();
 	CHECK( defaultVramBytes > 0ull );
-	CHECK( defaultVramBytes < 10ull * 1024ull * 1024ull );
-	CHECK( defaultVramBytes * 10ull <= kUeWaterPluginBaselineVramBytes );
+	CHECK( defaultVramBytes < kHydrologyDefaultVramCeilingBytes );
 	CHECK( defaultVramBytes <= uint64_t( outBaseCfg.budgets.maxVramBudgetBytes ) );
 
 	// Upward override proof: raise grid dim, splines, nodes, lakes, obstacles, and waterfalls via ConfigRegistry!
@@ -322,9 +321,8 @@ void suite0AbiConfigOverridesAndDisabled( HydrologicalWaterConfig& outBaseCfg ) 
 	}
 
 	std::printf( "[PASS] Suite 0: ABI sizes verified | Engine config OK | upward override dim=320 | "
-				 "6/6 negative controls rejected | VRAM=%.2f MiB (%.1fx leaner than UE 5.9 100 MiB)\n",
-				 double( defaultVramBytes ) / ( 1024.0 * 1024.0 ),
-				 double( kUeWaterPluginBaselineVramBytes ) / double( defaultVramBytes ) );
+				 "6/6 negative controls rejected | VRAM=%.2f MiB (< 10.0 MiB standalone)\n",
+				 double( defaultVramBytes ) / ( 1024.0 * 1024.0 ) );
 }
 
 // ============================================================================
@@ -980,13 +978,12 @@ void suite5MetalGpuParityAndZeroAlloc( const HydrologicalWaterConfig& baseCfg ) 
 			CHECK( disGpu.vramBytesAllocated() == 0ull );
 		}
 
-		// Enabled GPU engine VRAM audit (< 10 MiB and >= 10x leaner than UE 5.9 Water Plugin).
+		// Enabled GPU engine standalone VRAM audit (< 10 MiB).
 		HydrologyGpuEngine gpuEng;
 		gpuEng.init( gpu, queue, lib, baseCfg );
 		CHECK( gpuEng.isEnabled() );
 		CHECK( gpuEng.vramBytesAllocated() > 0ull );
-		CHECK( gpuEng.vramBytesAllocated() < 10ull * 1024ull * 1024ull );
-		CHECK( gpuEng.vramBytesAllocated() * 10ull <= kUeWaterPluginBaselineVramBytes );
+		CHECK( gpuEng.vramBytesAllocated() < kHydrologyDefaultVramCeilingBytes );
 
 		// Build a comprehensive open-world scene combining ALL hydrological features simultaneously:
 		//  - Coastal beach (west) with intertidal swash

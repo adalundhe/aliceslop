@@ -123,13 +123,12 @@ kernel void orraWhiteFurnaceKernel( constant WhiteFurnaceParams& params [[buffer
 			continue;
 		}
 		const float3 h = shkSafeNormalize3( v + l, n );
-		const float nDotH = shkSaturate( h.z );
 
 		const float pDiff = nDotL * kCheckerInvPi;
-		const float pVndf = g1Base * shkGgxDistribution( nDotH, alpha ) * invFourNv;
+		const float pVndf = g1Base * shkGgxDistributionNH( n, h, alpha ) * invFourNv;
 		float pMix = stratProb * ( pDiff + pVndf );
 		if ( hasCoat ) {
-			const float pCoat = g1Coat * shkGgxDistribution( nDotH, coatAlpha ) * invFourNv;
+			const float pCoat = g1Coat * shkGgxDistributionNH( n, h, coatAlpha ) * invFourNv;
 			pMix += stratProb * pCoat;
 		}
 
@@ -158,12 +157,11 @@ kernel void orraWhiteFurnaceKernel( constant WhiteFurnaceParams& params [[buffer
 			continue;
 		}
 
-		const float nDotH = shkSaturate( h.z );
 		const float pDiff = nDotL * kCheckerInvPi;
-		const float pVndf = g1Base * shkGgxDistribution( nDotH, alpha ) * invFourNv;
+		const float pVndf = g1Base * shkGgxDistributionNH( n, h, alpha ) * invFourNv;
 		float pMix = stratProb * ( pDiff + pVndf );
 		if ( hasCoat ) {
-			const float pCoat = g1Coat * shkGgxDistribution( nDotH, coatAlpha ) * invFourNv;
+			const float pCoat = g1Coat * shkGgxDistributionNH( n, h, coatAlpha ) * invFourNv;
 			pMix += stratProb * pCoat;
 		}
 
@@ -193,10 +191,9 @@ kernel void orraWhiteFurnaceKernel( constant WhiteFurnaceParams& params [[buffer
 				continue;
 			}
 
-			const float nDotH = shkSaturate( h.z );
 			const float pDiff = nDotL * kCheckerInvPi;
-			const float pVndf = g1Base * shkGgxDistribution( nDotH, alpha ) * invFourNv;
-			const float pCoat = g1Coat * shkGgxDistribution( nDotH, coatAlpha ) * invFourNv;
+			const float pVndf = g1Base * shkGgxDistributionNH( n, h, alpha ) * invFourNv;
+			const float pCoat = g1Coat * shkGgxDistributionNH( n, h, coatAlpha ) * invFourNv;
 			const float pMix = stratProb * ( pDiff + pVndf + pCoat );
 
 			const ShkBrdfResult br = shkEvaluateCanonicalBrdf( n, v, l, mat );
@@ -340,8 +337,9 @@ kernel void orraCornerCaseFuzzKernel( device const CornerFuzzCase* cases [[buffe
 		const bool hasNeg = ( !hasNan && !hasInf ) &&
 							( radiance.x < -1.0e-6f || radiance.y < -1.0e-6f || radiance.z < -1.0e-6f ||
 							  br.totalBrdf.x < -1.0e-6f || br.totalBrdf.y < -1.0e-6f || br.totalBrdf.z < -1.0e-6f );
+		// At roughness_min=0.01 (alpha=1e-4), exact analytical GGX mirror peak D*V*NdotL <= 1/(pi*1e-8)*0.5 = 1.592e7.
 		const bool hasOverflow =
-			( !hasNan && !hasInf ) && ( radiance.x > 1.0e6f || radiance.y > 1.0e6f || radiance.z > 1.0e6f );
+			( !hasNan && !hasInf ) && ( radiance.x > 5.0e7f || radiance.y > 5.0e7f || radiance.z > 5.0e7f );
 
 		if ( hasNan ) {
 			localNan = 1u;

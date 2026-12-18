@@ -689,8 +689,16 @@ public:
 			mem.wasGrounded = groundedNow;
 
 			if ( groundedNow ) {
-				// Compute required pelvis drop so this limb stays within its soft reach envelope.
+				// Compute required pelvis drop so this limb stays within its reach envelope,
+				// accounting for horizontal stride offset and softClampReach onset (0.92 * hardMax)
+				// when descending onto lower ground so grounded soles settle flush without hovering.
 				const float distNow = simd_distance( baseHipWorld, desiredAnkle[i] );
+				const float reachCap =
+					( desiredAnkle[i].z < li.animFootPosCm.z - 0.5f ) ? ( maxSafeReach * 0.92f ) : maxSafeReach;
+				const float maxVertAtCap = std::sqrt( std::max( 0.f, reachCap * reachCap - horizDistSq ) );
+				const float vertGap = baseHipWorld.z - desiredAnkle[i].z;
+				if ( vertGap > maxVertAtCap )
+					requiredDropCm = std::max( requiredDropCm, vertGap - maxVertAtCap );
 				if ( distNow > maxSafeReach )
 					requiredDropCm = std::max( requiredDropCm, distNow - maxSafeReach + 1.5f );
 				if ( desiredAnkle[i].z < baseHipWorld.z - maxSafeReach )
@@ -757,6 +765,37 @@ public:
 			collision::rotate( collision::rotate( collision::gjk_math::quatNormalize( pelvisRot ),
 												  smoothedPelvisPitch * charLeft ),
 							   smoothedPelvisRoll * charFwd );
+
+		// Post-tilt/CoM reach verification: ensure pelvic roll/pitch and CoM lateral shift never pull
+		// a grounded descending hip outside its soft reach envelope on asymmetric steps.
+		float postTiltExtraDropCm = 0.f;
+		for ( uint32_t i = 0; i < count; ++i ) {
+			if ( !out.limbs[i].grounded )
+				continue;
+			const auto& lc = configs[i];
+			const auto& li = inputs[i];
+			const float totalLen =
+				lc.upperLenCm + lc.middleLenCm +
+				( lc.topology == LimbTopology::ThreeBoneQuadruped ? lc.lowerLenCm : 0.f );
+			const float maxSafeReach = totalLen * std::clamp( lc.maxReachRatio, 0.85f, 0.998f );
+			const float reachCap =
+				( desiredAnkle[i].z < li.animFootPosCm.z - 0.5f ) ? ( maxSafeReach * 0.92f ) : maxSafeReach;
+			const V3 adjHipWorld = out.adjustedPelvisPosCm +
+								   collision::gjk_math::quatRotate( out.adjustedPelvisRot, lc.hipLocalOffsetCm );
+			const float dx = desiredAnkle[i].x - adjHipWorld.x;
+			const float dy = desiredAnkle[i].y - adjHipWorld.y;
+			const float horizSq = dx * dx + dy * dy;
+			const float maxVertAtCap = std::sqrt( std::max( 0.f, reachCap * reachCap - horizSq ) );
+			const float vertGap = adjHipWorld.z - desiredAnkle[i].z;
+			if ( vertGap > maxVertAtCap )
+				postTiltExtraDropCm = std::max( postTiltExtraDropCm, vertGap - maxVertAtCap );
+		}
+		if ( postTiltExtraDropCm > 0.f ) {
+			const float clampedDrop = std::clamp( finalDropCm + postTiltExtraDropCm, 0.f, cfg.maxPelvisDropCm );
+			out.pelvisDropCm = clampedDrop;
+			out.adjustedPelvisPosCm.z = pelvisPosCm.z - clampedDrop;
+			smoothedPelvisDrop = std::max( smoothedPelvisDrop, clampedDrop );
+		}
 
 		// Pass 3: Solve exact 2-bone analytical or 3-bone FABRIK leg chains + ballet foot/toe articulation.
 		for ( uint32_t i = 0; i < count; ++i ) {

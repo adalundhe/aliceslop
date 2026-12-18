@@ -453,7 +453,7 @@ void testDecimaEntityEffectPipelineAndNegativeControls() {
 
 	const CombatResolveServices svc{ StylizationProfile::cinematicAction(), EnvironmentContactContext{}, 1.0f };
 	const Context<CombatResolveServices> entityCtx{ world, svc };
-	const EventRuntime rt{ &bus, 10'000'000ull, domainId( Domain::InputCombat ), 0 };
+	const EventRuntime rt{ &bus, 10'000'000ull, domainId( Domain::InputControl ), 0 };
 	const auto env = fx::makeEnv( rt, entityCtx );
 
 	// Lethal high-energy cut to RightHand -> triggers MemberDetachedEvent + CombatImpactEvent + HtnAlertEvent +
@@ -747,7 +747,7 @@ void testZeroHzEventDrivenAndFallingDebrisCombat() {
 	preRegisterDestructionEvents( bus );
 
 	SystemScheduler sched( bus, false );
-	sched.wireEvent<CombatImpactEvent>( Domain::InputCombat, Domain::FractureDeformation, "CombatImpact",
+	sched.wireEvent<CombatImpactEvent>( Domain::InputControl, Domain::FractureDeformation, "CombatImpact",
 										true );
 
 	DestructionWorld dWorld;
@@ -764,7 +764,7 @@ void testZeroHzEventDrivenAndFallingDebrisCombat() {
 	SimTimeNs firedTimeNs = 0;
 
 	// 120 Hz InputCombat stays quiet for 0.5 s, then emits ONE heavy impact into the archway pier!
-	sched.registerEffectDomain( Domain::InputCombat, SystemScheduler::preset( Domain::InputCombat ),
+	sched.registerEffectDomain( Domain::InputControl, SystemScheduler::preset( Domain::InputControl ),
 								fx::defer<TickOutcome, TickError, TickEnv>( [&]( const TickEnv& env ) {
 									if ( fireImpactNow ) {
 										fireImpactNow = false;
@@ -798,7 +798,7 @@ void testZeroHzEventDrivenAndFallingDebrisCombat() {
 	// Phase 1: 0.5 seconds idle -> FractureDeformation MUST execute 0 ticks (0 CPU cost!)
 	for ( uint64_t f = 1; f <= 30; ++f )
 		sched.advanceTo( TickRate::hz( 60 ).timeForTick( f ) );
-	assert( sched.stats( Domain::InputCombat ).ticksExecuted == 60 );
+	assert( sched.stats( Domain::InputControl ).ticksExecuted == 60 );
 	assert( sched.stats( Domain::FractureDeformation ).ticksExecuted == 0 );
 	assert( handledImpacts == 0 );
 
@@ -886,7 +886,7 @@ void testZeroHzEventDrivenAndFallingDebrisCombat() {
 		bluntEv.impulseNs = 3500.f;
 		bluntEv.energyJ = 2500.f;
 		bluntEv.modality = static_cast<uint8_t>( HitModality::Blunt );
-		modBus.publishImmediate( 1000, domainId( Domain::InputCombat ), bluntEv );
+		modBus.publishImmediate( 1000, domainId( Domain::InputControl ), bluntEv );
 		assert( fracEff.run( modEnv ) );
 		modBus.flush();
 		assert( modHandled == 1 && modBus.drain( modBreachCur ).empty() );
@@ -907,7 +907,7 @@ void testZeroHzEventDrivenAndFallingDebrisCombat() {
 		// (C) Shockwave CombatImpactEvent at same 70 cm offset -> mapped to HitModality::Shockwave, breaches!
 		CombatImpactEvent blastEv = bluntEv;
 		blastEv.modality = static_cast<uint8_t>( HitModality::Shockwave );
-		modBus.publishImmediate( 3000, domainId( Domain::InputCombat ), blastEv );
+		modBus.publishImmediate( 3000, domainId( Domain::InputControl ), blastEv );
 		assert( fracEff.run( modEnv ) );
 		modBus.flush();
 		assert( modHandled == 3 && !modBus.drain( modBreachCur ).empty() );

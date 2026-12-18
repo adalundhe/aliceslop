@@ -2,6 +2,7 @@
 
 #include "Engine/Core/Config.hpp"
 #include "Engine/Core/FlatHashMap.hpp"
+#include "Engine/UI/FontAndTextEngine.hpp"
 #include "Engine/UI/UiEngine.h"
 
 #include <algorithm>
@@ -27,15 +28,16 @@ namespace engine::ui {
 
 // ============================================================================
 // Declarative Retained Flexbox Layout Engine, Gamepad Focus Graph,
-// Localization Table & Procedural Multi-Channel SDF (MSDF) Glyph Atlas
+// Localization Table & Native TrueType/OpenType MSDF Font Atlas
 //
 // Zero steady-state per-frame heap allocations:
 //  - Flat contiguous node pool with intrusive firstChild/nextSibling indices
-//  - Pre-allocated traversal, child scratch, and UiPrimitive emit buffers
+//  - Pre-allocated traversal, child scratch, text layout & UiPrimitive buffers
 //  - Deterministic 2-pass layout solver (< 20 us for 500 widgets on M5 Max)
 // ============================================================================
 
 inline constexpr uint32_t kInvalidUiNode = UINT32_MAX;
+inline constexpr uint32_t kUiUseActiveFontId = UINT32_MAX;
 
 struct UiNodeId {
 	uint32_t index = kInvalidUiNode;
@@ -128,6 +130,13 @@ struct UiAppearance {
 	float shadowOffsetYPx = 3.0f;
 	float fontSizePx = 22.0f;
 	float opacity = 1.0f;
+	float textOutlineWidthPx = 0.0f;
+	float letterSpacingPx = 0.0f;
+	uint32_t fontId = kUiUseActiveFontId;
+	TextAlignment textAlign = TextAlignment::Left;
+	TextDirection textDirection = TextDirection::Auto;
+	LineBreakMode lineBreakMode = LineBreakMode::Greedy;
+	bool wordWrap = false;
 };
 
 struct UiEngineConfig {
@@ -140,6 +149,7 @@ struct UiEngineConfig {
 	uint32_t msdfCellPx = kUiMsdfCellPx;
 	float msdfPxRange = kUiMsdfPxRange;
 	std::string defaultLocale = "en-US";
+	std::string fontPath{}; // Empty = auto-load system TrueType font via FontAndTextEngine
 	float accessibilityScaleMin = 0.75f;
 	float accessibilityScaleMax = 2.5f;
 	float defaultAccessibilityScale = 1.0f;
@@ -159,6 +169,9 @@ struct UiEngineConfig {
 		cfg.msdfCellPx = r.requireUint( "msdf_cell_px", 8u, 512u );
 		cfg.msdfPxRange = r.requireFloat( "msdf_px_range", 1.0f, 32.0f );
 		cfg.defaultLocale = r.requireString( "default_locale" );
+		if ( obj.contains( "font_path" ) ) {
+			cfg.fontPath = r.requireString( "font_path", true );
+		}
 		cfg.accessibilityScaleMin = r.requireFloat( "accessibility_scale_min", 0.25f, 2.0f );
 		cfg.accessibilityScaleMax = r.requireFloat( "accessibility_scale_max", 0.5f, 4.0f );
 		cfg.defaultAccessibilityScale = r.requireFloat( "default_accessibility_scale", 0.25f, 4.0f );
@@ -266,281 +279,201 @@ private:
 	std::vector<Entry> entries_{};
 };
 
+namespace detail {
+
+// Process-shared default real TrueType system font, loaded lazily ONLY when a text node
+// or default-configured atlas needs typography without an explicit fontPath/registry.
+// Zero cost for text-less UI trees, and zero byte-counting or placeholder box glyphs!
+[[nodiscard]] inline std::shared_ptr<const SfntFontFace> sharedDefaultSystemUiFontFace() {
+	static const std::shared_ptr<const SfntFontFace> sFace = []() {
+		auto face = std::make_shared<SfntFontFace>();
+		FontAndTextEngineConfig cfg{};
+		auto res = loadConfiguredOrSystemFontResult( *face, cfg, false );
+		if ( !res ) {
+			cfg.defaultFontPath.clear();
+			(void)loadConfiguredOrSystemFontResult( *face, cfg, false );
+		}
+		return std::shared_ptr<const SfntFontFace>( std::move( face ) );
+	}();
+	return sFace;
+}
+
+} // namespace detail
+
 // ============================================================================
-// Procedural Multi-Channel Signed Distance Field (MSDF) Font Atlas (ASCII 32..126)
-// Encodes orthogonal edge distances in R (vertical), G (horizontal), B (min)
-// so median(R, G, B) preserves exact 90-degree corners under magnification.
+// Native TrueType / OpenType Multi-Channel Signed Distance Field (MSDF) Atlas
+// Backed by FontAndTextEngine (SfntFontFace + analytical skyline MsdfGlyphAtlas).
 // ============================================================================
 struct MsdfAtlasData {
 	uint32_t width = kUiMsdfAtlasWidth;
 	uint32_t height = kUiMsdfAtlasHeight;
 	uint32_t cellPx = kUiMsdfCellPx;
-	std::vector<uint8_t> rgba8;
+	float pxRange = kUiMsdfPxRange;
+	uint32_t fontId = 0u;
+	std::shared_ptr<const SfntFontFace> font{};
+	MsdfGlyphAtlas glyphAtlas{};
+	std::vector<uint8_t> rgba8{};
 
-	simd_float4 glyphUvRect( char ch ) const noexcept {
-		const uint32_t code =
-			( static_cast<unsigned char>( ch ) >= 32u && static_cast<unsigned char>( ch ) < 127u )
-				? static_cast<uint32_t>( static_cast<unsigned char>( ch ) - 32u )
-				: 0u;
-		const uint32_t cols = width / cellPx;
-		const uint32_t gx = code % cols;
-		const uint32_t gy = code / cols;
-		const float invW = 1.0f / static_cast<float>( width );
-		const float invH = 1.0f / static_cast<float>( height );
-		return simd_float4{
-			static_cast<float>( gx * cellPx ) * invW,
-			static_cast<float>( gy * cellPx ) * invH,
-			static_cast<float>( ( gx + 1u ) * cellPx ) * invW,
-			static_cast<float>( ( gy + 1u ) * cellPx ) * invH,
-		};
+	[[nodiscard]] bool isValid() const noexcept { return font != nullptr && font->isValid(); }
+	[[nodiscard]] const SfntFontFace* fontFace() const noexcept { return font.get(); }
+
+	[[nodiscard]] const AtlasGlyphEntry* findGlyph( uint32_t fId, uint16_t glyphId ) const noexcept {
+		return glyphAtlas.findGlyph( fId, glyphId, kFtRasterModeMtsdf );
+	}
+
+	[[nodiscard]] const AtlasGlyphEntry* findGlyph( uint16_t glyphId ) const noexcept {
+		return glyphAtlas.findGlyph( fontId, glyphId, kFtRasterModeMtsdf );
+	}
+
+	[[nodiscard]] const AtlasGlyphEntry* findCodepoint( char32_t cp ) const noexcept {
+		if ( font == nullptr || !font->isValid() ) {
+			return nullptr;
+		}
+		const uint16_t gid = font->codepointToGlyph( cp );
+		if ( gid == 0u ) {
+			return nullptr;
+		}
+		return findGlyph( gid );
+	}
+
+	[[nodiscard]] simd_float4 glyphUvRect( char ch ) const noexcept {
+		const unsigned char uc = static_cast<unsigned char>( ch );
+		if ( const AtlasGlyphEntry* slot = findCodepoint( static_cast<char32_t>( uc ) );
+			 slot != nullptr && slot->hasInk ) {
+			return slot->uvRect;
+		}
+		return simd_float4{ 0.0f, 0.0f, 0.0f, 0.0f };
+	}
+
+	// Rasterizes any newly requested UTF-8 codepoints for a given face into the skyline MSDF atlas.
+	uint32_t ensureFaceUtf8Glyphs( const SfntFontFace& face, uint32_t fId, std::string_view utf8 ) {
+		if ( !face.isValid() ) {
+			return 0u;
+		}
+		std::vector<DecodedCodepoint> cps;
+		unicode_detail::decodeUtf8( utf8, cps );
+		for ( const DecodedCodepoint& d : cps ) {
+			const uint16_t gid = face.codepointToGlyph( d.cp );
+			if ( gid != 0u ) {
+				(void)glyphAtlas.ensureGlyph( face, fId, gid, kFtRasterModeMtsdf );
+			}
+		}
+		const uint32_t rasterized = glyphAtlas.rasterizePendingCpu();
+		if ( rasterized > 0u ) {
+			const auto pix = glyphAtlas.cpuPixelsRgba8();
+			rgba8.assign( pix.begin(), pix.end() );
+		}
+		return rasterized;
+	}
+
+	// Rasterizes exact shaped glyph IDs (including ligatures, Arabic forms & combining marks!).
+	uint32_t ensureShapedRunGlyphs( const SfntFontFace& face, uint32_t fId, std::span<const LayoutGlyph> glyphs ) {
+		if ( !face.isValid() ) {
+			return 0u;
+		}
+		for ( const LayoutGlyph& g : glyphs ) {
+			if ( !g.isWhitespace && g.glyphId != 0u ) {
+				(void)glyphAtlas.ensureGlyph( face, fId, g.glyphId, kFtRasterModeMtsdf );
+			}
+		}
+		const uint32_t rasterized = glyphAtlas.rasterizePendingCpu();
+		if ( rasterized > 0u ) {
+			const auto pix = glyphAtlas.cpuPixelsRgba8();
+			rgba8.assign( pix.begin(), pix.end() );
+		}
+		return rasterized;
+	}
+
+	uint32_t ensureUtf8Glyphs( std::string_view utf8 ) {
+		if ( font == nullptr || !font->isValid() ) {
+			return 0u;
+		}
+		return ensureFaceUtf8Glyphs( *font, fontId, utf8 );
 	}
 };
 
-inline MsdfAtlasData generateProceduralMsdfAtlas( const UiEngineConfig& cfg = {} ) {
-	struct Box2D {
-		float x0, y0, x1, y1;
-	};
-	// Crisp geometric vector strokes inside normalized [0..1]^2 cell (safe margin [0.16..0.84]).
-	auto buildGlyphStrokes = []( char ch, std::array<Box2D, 8>& out ) -> uint32_t {
-		uint32_t n = 0u;
-		auto add = [&]( float x0, float y0, float x1, float y1 ) {
-			if ( n < out.size() ) {
-				out[n++] = Box2D{ x0, y0, x1, y1 };
-			}
-		};
-		const char u = ( ch >= 'a' && ch <= 'z' ) ? static_cast<char>( ch - 'a' + 'A' ) : ch;
-		constexpr float L = 0.22f, R = 0.78f, T = 0.16f, B = 0.84f, M = 0.50f, W = 0.13f;
-		switch ( u ) {
-			case ' ':
-				break;
-			case 'A':
-				add( L, T, L + W, B );
-				add( R - W, T, R, B );
-				add( L, T, R, T + W );
-				add( L, M - W * 0.5f, R, M + W * 0.5f );
-				break;
-			case 'B':
-			case '8':
-				add( L, T, L + W, B );
-				add( R - W, T, R, B );
-				add( L, T, R, T + W );
-				add( L, M - W * 0.5f, R, M + W * 0.5f );
-				add( L, B - W, R, B );
-				break;
-			case 'C':
-				add( L, T, L + W, B );
-				add( L, T, R, T + W );
-				add( L, B - W, R, B );
-				break;
-			case 'D':
-			case '0':
-			case 'O':
-				add( L, T, L + W, B );
-				add( R - W, T, R, B );
-				add( L, T, R, T + W );
-				add( L, B - W, R, B );
-				break;
-			case 'E':
-				add( L, T, L + W, B );
-				add( L, T, R, T + W );
-				add( L, M - W * 0.5f, R - 0.08f, M + W * 0.5f );
-				add( L, B - W, R, B );
-				break;
-			case 'F':
-				add( L, T, L + W, B );
-				add( L, T, R, T + W );
-				add( L, M - W * 0.5f, R - 0.08f, M + W * 0.5f );
-				break;
-			case 'G':
-				add( L, T, L + W, B );
-				add( L, T, R, T + W );
-				add( L, B - W, R, B );
-				add( R - W, M, R, B );
-				add( M, M, R, M + W );
-				break;
-			case 'H':
-				add( L, T, L + W, B );
-				add( R - W, T, R, B );
-				add( L, M - W * 0.5f, R, M + W * 0.5f );
-				break;
-			case 'I':
-			case '1':
-				add( M - W * 0.5f, T, M + W * 0.5f, B );
-				add( L + 0.06f, T, R - 0.06f, T + W );
-				add( L + 0.06f, B - W, R - 0.06f, B );
-				break;
-			case 'L':
-				add( L, T, L + W, B );
-				add( L, B - W, R, B );
-				break;
-			case 'N':
-			case 'M':
-				add( L, T, L + W, B );
-				add( R - W, T, R, B );
-				add( L, T, R, T + W );
-				if ( u == 'M' ) {
-					add( M - W * 0.5f, T, M + W * 0.5f, M + 0.1f );
-				}
-				break;
-			case 'P':
-				add( L, T, L + W, B );
-				add( L, T, R, T + W );
-				add( R - W, T, R, M + W * 0.5f );
-				add( L, M - W * 0.5f, R, M + W * 0.5f );
-				break;
-			case 'R':
-				add( L, T, L + W, B );
-				add( L, T, R, T + W );
-				add( R - W, T, R, M + W * 0.5f );
-				add( L, M - W * 0.5f, R, M + W * 0.5f );
-				add( M, M, R, B );
-				break;
-			case 'S':
-			case '5':
-				add( L, T, R, T + W );
-				add( L, T, L + W, M + W * 0.5f );
-				add( L, M - W * 0.5f, R, M + W * 0.5f );
-				add( R - W, M - W * 0.5f, R, B );
-				add( L, B - W, R, B );
-				break;
-			case 'T':
-				add( L, T, R, T + W );
-				add( M - W * 0.5f, T, M + W * 0.5f, B );
-				break;
-			case 'U':
-			case 'V':
-				add( L, T, L + W, B );
-				add( R - W, T, R, B );
-				add( L, B - W, R, B );
-				break;
-			case '2':
-				add( L, T, R, T + W );
-				add( R - W, T, R, M + W * 0.5f );
-				add( L, M - W * 0.5f, R, M + W * 0.5f );
-				add( L, M - W * 0.5f, L + W, B );
-				add( L, B - W, R, B );
-				break;
-			case '3':
-				add( L, T, R, T + W );
-				add( R - W, T, R, B );
-				add( L, M - W * 0.5f, R, M + W * 0.5f );
-				add( L, B - W, R, B );
-				break;
-			case '4':
-				add( L, T, L + W, M + W * 0.5f );
-				add( L, M - W * 0.5f, R, M + W * 0.5f );
-				add( R - W, T, R, B );
-				break;
-			case '6':
-				add( L, T, R, T + W );
-				add( L, T, L + W, B );
-				add( L, M - W * 0.5f, R, M + W * 0.5f );
-				add( R - W, M - W * 0.5f, R, B );
-				add( L, B - W, R, B );
-				break;
-			case '7':
-				add( L, T, R, T + W );
-				add( R - W, T, R, B );
-				break;
-			case '9':
-				add( L, T, R, T + W );
-				add( L, T, L + W, M + W * 0.5f );
-				add( L, M - W * 0.5f, R, M + W * 0.5f );
-				add( R - W, T, R, B );
-				add( L, B - W, R, B );
-				break;
-			case '-':
-				add( L, M - W * 0.5f, R, M + W * 0.5f );
-				break;
-			case ':':
-				add( M - W * 0.5f, T + 0.14f, M + W * 0.5f, T + 0.14f + W );
-				add( M - W * 0.5f, B - 0.14f - W, M + W * 0.5f, B - 0.14f );
-				break;
-			case '.':
-				add( M - W * 0.5f, B - W, M + W * 0.5f, B );
-				break;
-			default:
-				// Crisp geometric fallback block glyph for any remaining ASCII symbol
-				add( L, T, L + W, B );
-				add( R - W, T, R, B );
-				add( L, T, R, T + W );
-				add( L, B - W, R, B );
-				break;
-		}
-		return n;
-	};
+// Strict typed builder: returns explicit FontError if cfg.fontPath is set and missing/corrupt
+// (NEVER silently substitutes placeholder box glyphs!).
+[[nodiscard]] inline FontResult<MsdfAtlasData>
+buildFontMsdfAtlasResult( const UiEngineConfig& cfg = {}, std::string_view extraUtf8 = {},
+						  bool strictChecksums = false ) {
+	FontAndTextEngineConfig ftCfg{};
+	ftCfg.atlasWidthPx = std::max( 64u, cfg.msdfAtlasWidth );
+	ftCfg.atlasHeightPx = std::max( 64u, cfg.msdfAtlasHeight );
+	ftCfg.msdfGlyphPx = std::clamp( cfg.msdfCellPx, 8u, std::min( ftCfg.atlasWidthPx, ftCfg.atlasHeightPx ) );
+	ftCfg.msdfPxRange = std::max( 1.0f, cfg.msdfPxRange );
+	ftCfg.atlasPaddingPx = 1u;
+	ftCfg.initialGlyphCacheCapacity = 256u;
 
 	MsdfAtlasData atlas{};
-	atlas.width = std::max( 64u, cfg.msdfAtlasWidth );
-	atlas.height = std::max( 64u, cfg.msdfAtlasHeight );
-	atlas.cellPx = std::clamp( cfg.msdfCellPx, 8u, std::min( atlas.width, atlas.height ) );
-	atlas.rgba8.assign( size_t( atlas.width ) * atlas.height * 4u, 0u );
-	const uint32_t cols = std::max( 1u, atlas.width / atlas.cellPx );
-	const uint32_t rows = std::max( 1u, atlas.height / atlas.cellPx );
-	const float invCell = 1.0f / static_cast<float>( atlas.cellPx );
-	const float rangeNorm = cfg.msdfPxRange * invCell;
+	atlas.width = ftCfg.atlasWidthPx;
+	atlas.height = ftCfg.atlasHeightPx;
+	atlas.cellPx = ftCfg.msdfGlyphPx;
+	atlas.pxRange = ftCfg.msdfPxRange;
+	atlas.fontId = 0u;
 
-	std::array<Box2D, 8> strokes{};
-	for ( uint32_t code = 0u; code < 95u; ++code ) {
-		const char ch = static_cast<char>( 32u + code );
-		const uint32_t strokeCount = buildGlyphStrokes( ch, strokes );
-		const uint32_t gx = code % cols;
-		const uint32_t gy = code / cols;
-		if ( gy >= rows )
-			break;
-		const uint32_t baseX = gx * atlas.cellPx;
-		const uint32_t baseY = gy * atlas.cellPx;
+	if ( !cfg.fontPath.empty() ) {
+		auto explicitFace = std::make_shared<SfntFontFace>();
+		auto loadRes =
+			explicitFace->loadFromFileResult( cfg.fontPath, 0u, ftCfg.enableCoreTextFallback, strictChecksums );
+		if ( !loadRes ) {
+			return FontResult<MsdfAtlasData>::failure( std::move( loadRes ).error() );
+		}
+		atlas.font = std::move( explicitFace );
+	} else {
+		atlas.font = detail::sharedDefaultSystemUiFontFace();
+		if ( atlas.font == nullptr || !atlas.font->isValid() ) {
+			return FontResult<MsdfAtlasData>::failure(
+				FontError{ FontErrorCode::NoActiveFont, "No valid default system TrueType font available", {} } );
+		}
+	}
 
-		for ( uint32_t py = 0u; py < atlas.cellPx; ++py ) {
-			const float v = ( static_cast<float>( py ) + 0.5f ) * invCell;
-			for ( uint32_t px = 0u; px < atlas.cellPx; ++px ) {
-				const float u = ( static_cast<float>( px ) + 0.5f ) * invCell;
-
-				float bestSd = -1e6f;
-				float bestDx = -1e6f;
-				float bestDy = -1e6f;
-
-				for ( uint32_t s = 0u; s < strokeCount; ++s ) {
-					const Box2D& b = strokes[s];
-					const float dx = std::min( u - b.x0, b.x1 - u );
-					const float dy = std::min( v - b.y0, b.y1 - v );
-					const float sd = std::min( dx, dy );
-					if ( sd > bestSd ) {
-						bestSd = sd;
-						bestDx = dx;
-						bestDy = dy;
-					}
-				}
-
-				auto encodeChan = [&]( float d ) -> uint8_t {
-					const float norm = std::clamp( 0.5f + d / ( 2.0f * rangeNorm ), 0.0f, 1.0f );
-					return static_cast<uint8_t>( std::lround( norm * 255.0f ) );
-				};
-
-				const size_t idx = ( size_t( baseY + py ) * atlas.width + ( baseX + px ) ) * 4u;
-				if ( strokeCount == 0u ) {
-					atlas.rgba8[idx + 0u] = 0u;
-					atlas.rgba8[idx + 1u] = 0u;
-					atlas.rgba8[idx + 2u] = 0u;
-					atlas.rgba8[idx + 3u] = 255u;
-				} else {
-					// R = vertical edge distance, G = horizontal edge distance, B = exact corner min(R,G)
-					atlas.rgba8[idx + 0u] = encodeChan( bestDx );
-					atlas.rgba8[idx + 1u] = encodeChan( bestDy );
-					atlas.rgba8[idx + 2u] = encodeChan( bestSd );
-					atlas.rgba8[idx + 3u] = 255u;
-				}
+	atlas.glyphAtlas.configure( ftCfg, true );
+	atlas.glyphAtlas.ensureAsciiRange( *atlas.font, atlas.fontId, kFtRasterModeMtsdf );
+	if ( !extraUtf8.empty() ) {
+		std::vector<DecodedCodepoint> extra;
+		unicode_detail::decodeUtf8( extraUtf8, extra );
+		for ( const DecodedCodepoint& d : extra ) {
+			const uint16_t gid = atlas.font->codepointToGlyph( d.cp );
+			if ( gid != 0u ) {
+				(void)atlas.glyphAtlas.ensureGlyph( *atlas.font, atlas.fontId, gid, kFtRasterModeMtsdf );
 			}
 		}
 	}
-	return atlas;
+	(void)atlas.glyphAtlas.rasterizePendingCpu();
+	const auto pix = atlas.glyphAtlas.cpuPixelsRgba8();
+	atlas.rgba8.assign( pix.begin(), pix.end() );
+	// Release duplicate CPU pixel backing inside glyphAtlas (rgba8 owns the upload buffer until GPU transfer).
+	atlas.glyphAtlas.releaseCpuPixels();
+	return FontResult<MsdfAtlasData>::success( std::move( atlas ) );
+}
+
+// Convenience builder returning MsdfAtlasData (returns invalid empty atlas on error; zero box fallback).
+inline MsdfAtlasData buildFontMsdfAtlas( const UiEngineConfig& cfg = {}, std::string_view extraUtf8 = {} ) {
+	auto res = buildFontMsdfAtlasResult( cfg, extraUtf8, false );
+	if ( res ) {
+		return std::move( res ).value();
+	}
+	return MsdfAtlasData{};
+}
+
+// Backwards-compatible alias forwarding directly to real TrueType MSDF generation.
+inline MsdfAtlasData generateProceduralMsdfAtlas( const UiEngineConfig& cfg = {} ) {
+	return buildFontMsdfAtlas( cfg );
 }
 
 // ============================================================================
 // Retained Flexbox Layout Solver, Focus Navigation & Draw List Emitter
 // ============================================================================
+enum class UiTextSetError : uint8_t {
+	None = 0u,
+	InvalidNode = 1u,
+	ExceedsInlineCapacity = 2u,
+};
+
 class UiLayoutEngine {
 public:
+	static constexpr size_t kMaxInlineTextBytes = 127u;
 	struct UiNode {
 		uint32_t parent = kInvalidUiNode;
 		uint32_t firstChild = kInvalidUiNode;
@@ -555,15 +488,62 @@ public:
 		float intrinsicW = 0.0f;
 		float intrinsicH = 0.0f;
 
-		std::array<char, 64> textBuf{};
+		std::array<char, 128> textBuf{};
 		uint32_t textLen = 0u;
 		bool isLocalizationKey = false;
+
+		// Single-source-of-truth cached shaped text run populated in solveLayout() Pass 3
+		// and shared verbatim by buildPrimitives(), hitTestNodeText(), caretPositionNodeText(),
+		// and selectionRectsNodeText() — ZERO byte counting, ZERO byte-indexed draws!
+		uint32_t shapedGlyphStart = 0u;
+		uint32_t shapedGlyphCount = 0u;
+		uint32_t shapedLineStart = 0u;
+		uint32_t shapedLineCount = 0u;
+		uint32_t shapedDecodedStart = 0u;
+		uint32_t shapedDecodedCount = 0u;
+		uint32_t shapedClusterStart = 0u;
+		uint32_t shapedClusterCount = 0u;
+		uint32_t shapedTotalSrcBytes = 0u;
+		uint32_t shapedFontId = 0u;
+		const SfntFontFace* shapedFontPtr = nullptr;
+		float shapedOriginXPx = 0.0f;
+		float shapedOriginYPx = 0.0f;
+		float shapedFontSizePx = 0.0f;
+		float shapedAscentPx = 0.0f;
+		float shapedLineHeightPx = 0.0f;
+		float shapedTotalWidthPx = 0.0f;
+		float shapedTotalHeightPx = 0.0f;
+		uint8_t shapedParagraphLevel = 0u;
 
 		std::array<uint32_t, 4> explicitFocus{ kInvalidUiNode, kInvalidUiNode, kInvalidUiNode, kInvalidUiNode };
 	};
 
 	UiLayoutEngine() { reserve( 64u ); }
 	explicit UiLayoutEngine( const UiEngineConfig& cfg ) { applyConfig( cfg ); }
+
+	void setFont( const SfntFontFace* font, uint32_t fontId = 0u ) noexcept {
+		if ( font_ != font || activeFontId_ != fontId ) {
+			font_ = font;
+			activeFontId_ = fontId;
+			markTextDirty( UiNodeId{}, UiTextDirtyFlags::FontFace );
+		}
+	}
+	void setFontRegistry( const FontFaceRegistry* registry ) noexcept {
+		if ( fontRegistry_ != registry ) {
+			fontRegistry_ = registry;
+			markTextDirty( UiNodeId{}, UiTextDirtyFlags::FontFace );
+		}
+	}
+	[[nodiscard]] const SfntFontFace* font() const noexcept { return font_; }
+	[[nodiscard]] const FontFaceRegistry* fontRegistry() const noexcept { return fontRegistry_; }
+	[[nodiscard]] uint32_t activeFontId() const noexcept {
+		return ( fontRegistry_ != nullptr && fontRegistry_->activeFontId() != FontFaceRegistry::kInvalidFontId )
+				   ? fontRegistry_->activeFontId()
+				   : activeFontId_;
+	}
+	[[nodiscard]] TextShaperAndLayoutEngine& textShaper() noexcept { return textShaper_; }
+	[[nodiscard]] const TextShaperAndLayoutEngine& textShaper() const noexcept { return textShaper_; }
+	[[nodiscard]] const TextLayoutBuffer& lastTextLayout() const noexcept { return textLayoutScratch_; }
 
 	void applyConfig( const UiEngineConfig& cfg ) {
 		maxPrimitives_ = std::max( 64u, cfg.maxPrimitives );
@@ -592,13 +572,29 @@ public:
 		topoOrder_.reserve( maxNodes );
 		childScratch_.reserve( 128u );
 		primitives_.reserve( std::min<size_t>( maxNodes * 8u, maxPrimitives_ ) );
+		textLayoutScratch_.reserve( 256u, 32u );
+		const size_t textCap = std::clamp<size_t>( maxNodes * 4u, 256u, 2048u );
+		shapedGlyphs_.reserve( textCap );
+		shapedLines_.reserve( std::max<size_t>( 32u, textCap / 8u ) );
+		shapedDecoded_.reserve( textCap );
+		shapedClusters_.reserve( textCap );
 	}
 
 	void clear() noexcept {
 		nodes_.clear();
 		topoOrder_.clear();
 		primitives_.clear();
+		shapedGlyphs_.clear();
+		shapedLines_.clear();
+		shapedDecoded_.clear();
+		shapedClusters_.clear();
 		focusedNode_ = kInvalidUiNode;
+		dirtyGeneration_ = 0u;
+		publishedGeneration_ = 0u;
+		dirtyNodeCount_ = 0u;
+		firstDirtyNode_ = kInvalidUiNode;
+		lastDirtyNode_ = kInvalidUiNode;
+		dirtyFlags_ = 0u;
 	}
 
 	UiNodeId createNode( const FlexStyle& style = {} ) { return createNode( style, defaultAppearance_ ); }
@@ -645,18 +641,160 @@ public:
 		return true;
 	}
 
+	// Explicit error-returning text/key setter: rejects invalid nodes or strings exceeding
+	// inline capacity (127 UTF-8 bytes) WITHOUT mutating existing text or slicing UTF-8!
+	[[nodiscard]] engine::fx::Result<engine::fx::Unit, UiTextSetError>
+	setTextChecked( UiNodeId id, std::string_view text, bool isLocKey = false ) noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return engine::fx::Result<engine::fx::Unit, UiTextSetError>::failure( UiTextSetError::InvalidNode );
+		}
+		auto& n = nodes_[id.index];
+		const size_t maxBytes = n.textBuf.size() - 1u;
+		if ( text.size() > maxBytes ) {
+			return engine::fx::Result<engine::fx::Unit, UiTextSetError>::failure(
+				UiTextSetError::ExceedsInlineCapacity );
+		}
+		if ( !text.empty() ) {
+			std::memcpy( n.textBuf.data(), text.data(), text.size() );
+		}
+		n.textBuf[text.size()] = '\0';
+		n.textLen = static_cast<uint32_t>( text.size() );
+		n.isLocalizationKey = isLocKey;
+		markTextDirty( id, UiTextDirtyFlags::TextContent );
+		return engine::fx::Result<engine::fx::Unit, UiTextSetError>::success( engine::fx::Unit{} );
+	}
+
+	// UTF-8 safe text setter: rejects oversized localization keys cleanly without corruption,
+	// and backs up display text cleanly to the last complete UTF-8 codepoint boundary
+	// (NEVER slices a multi-byte UTF-8 sequence mid-codepoint!).
 	void setText( UiNodeId id, std::string_view text, bool isLocKey = false ) noexcept {
 		if ( !id.valid() || id.index >= nodes_.size() ) {
 			return;
 		}
 		auto& n = nodes_[id.index];
-		const size_t len = std::min( text.size(), n.textBuf.size() - 1u );
+		const size_t maxBytes = n.textBuf.size() - 1u;
+		if ( isLocKey && text.size() > maxBytes ) {
+			return;
+		}
+		const size_t len = unicode_detail::utf8SafePrefixLength( text, maxBytes );
 		if ( len > 0u ) {
 			std::memcpy( n.textBuf.data(), text.data(), len );
 		}
 		n.textBuf[len] = '\0';
 		n.textLen = static_cast<uint32_t>( len );
 		n.isLocalizationKey = isLocKey;
+		markTextDirty( id, UiTextDirtyFlags::TextContent );
+	}
+
+	void setNodeFontId( UiNodeId id, uint32_t fontId ) noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return;
+		}
+		if ( nodes_[id.index].appearance.fontId != fontId ) {
+			nodes_[id.index].appearance.fontId = fontId;
+			markTextDirty( id, UiTextDirtyFlags::FontFace );
+		}
+	}
+
+	void setNodeTypography( UiNodeId id, float fontSizePx, float letterSpacingPx, TextAlignment align,
+							bool wordWrap, TextDirection dir = TextDirection::Auto,
+							LineBreakMode breakMode = LineBreakMode::Greedy ) noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return;
+		}
+		auto& a = nodes_[id.index].appearance;
+		a.fontSizePx = fontSizePx;
+		a.letterSpacingPx = letterSpacingPx;
+		a.textAlign = align;
+		a.wordWrap = wordWrap;
+		a.textDirection = dir;
+		a.lineBreakMode = breakMode;
+		markTextDirty( id, UiTextDirtyFlags::TypographyStyle );
+	}
+
+	void markTextDirty( UiNodeId id, UiTextDirtyFlags flags ) noexcept {
+		++dirtyGeneration_;
+		dirtyFlags_ |= static_cast<uint32_t>( flags );
+		if ( id.valid() && id.index < nodes_.size() ) {
+			++dirtyNodeCount_;
+			if ( firstDirtyNode_ == kInvalidUiNode || id.index < firstDirtyNode_ ) {
+				firstDirtyNode_ = id.index;
+			}
+			if ( lastDirtyNode_ == kInvalidUiNode || id.index > lastDirtyNode_ ) {
+				lastDirtyNode_ = id.index;
+			}
+		}
+	}
+
+	void markViewportResized() noexcept { markTextDirty( UiNodeId{}, UiTextDirtyFlags::ViewportResize ); }
+	void markLocaleChanged() noexcept { markTextDirty( UiNodeId{}, UiTextDirtyFlags::LocaleChanged ); }
+
+	[[nodiscard]] bool hasDirtyTextBatch() const noexcept {
+		return dirtyGeneration_ > publishedGeneration_ && dirtyFlags_ != 0u;
+	}
+	[[nodiscard]] uint64_t dirtyGeneration() const noexcept { return dirtyGeneration_; }
+	[[nodiscard]] uint64_t publishedGeneration() const noexcept { return publishedGeneration_; }
+	[[nodiscard]] uint32_t pendingDirtyNodeCount() const noexcept { return dirtyNodeCount_; }
+	[[nodiscard]] uint32_t pendingDirtyFlags() const noexcept { return dirtyFlags_; }
+
+	// Non-mutating snapshot of the coalesced dirty batch at the current monotonic generation.
+	[[nodiscard]] UiTextDirtyBatchEvent peekDirtyTextBatch( float viewportW = 0.0f,
+															float viewportH = 0.0f ) const noexcept {
+		UiTextDirtyBatchEvent ev{};
+		ev.generation = dirtyGeneration_;
+		ev.batchSequence = dirtyBatchSequence_ + 1u;
+		ev.dirtyNodeCount = dirtyNodeCount_;
+		ev.firstDirtyNode = firstDirtyNode_;
+		ev.lastDirtyNode = lastDirtyNode_;
+		ev.dirtyFlags = dirtyFlags_;
+		ev.activeFontId = activeFontId();
+		ev.viewportWidthPx = viewportW;
+		ev.viewportHeightPx = viewportH;
+		return ev;
+	}
+
+	// Commits a published dirty batch generation; clears dirty state ONLY when caught up to dirtyGeneration_!
+	void commitDirtyTextBatch( uint64_t committedGeneration ) noexcept {
+		++dirtyBatchSequence_;
+		if ( committedGeneration > publishedGeneration_ ) {
+			publishedGeneration_ = committedGeneration;
+		}
+		if ( publishedGeneration_ >= dirtyGeneration_ ) {
+			dirtyNodeCount_ = 0u;
+			firstDirtyNode_ = kInvalidUiNode;
+			lastDirtyNode_ = kInvalidUiNode;
+			dirtyFlags_ = 0u;
+		}
+	}
+
+	// Coalesces and commits all accumulated text/font/style mutations into ONE coarse UiTextDirtyBatchEvent.
+	[[nodiscard]] UiTextDirtyBatchEvent consumeDirtyTextBatch( float viewportW = 0.0f,
+															   float viewportH = 0.0f ) noexcept {
+		const UiTextDirtyBatchEvent ev = peekDirtyTextBatch( viewportW, viewportH );
+		commitDirtyTextBatch( ev.generation );
+		return ev;
+	}
+
+	// Pure Typed Effect: atomically flushes coalesced UI text mutations as ONE UiTextDirtyBatchEvent (0 allocs!).
+	// Preserves ALL dirty flags, node counts & monotonic generation if EventBus::tryPublish fails so
+	// rejected generations retry cleanly on the next flush!
+	[[nodiscard]] auto flushDirtyTextBatchEffect( float viewportW = 0.0f, float viewportH = 0.0f ) noexcept {
+		return engine::fx::defer<bool, engine::events::EventError, engine::events::EventRuntime>(
+			[this, viewportW, viewportH]( const engine::events::EventRuntime& rt )
+				-> engine::fx::Result<bool, engine::events::EventError> {
+				if ( !hasDirtyTextBatch() ) {
+					return engine::fx::Result<bool, engine::events::EventError>::success( false );
+				}
+				const UiTextDirtyBatchEvent batch = peekDirtyTextBatch( viewportW, viewportH );
+				if ( rt.bus != nullptr ) {
+					auto st = engine::events::emit<UiTextDirtyBatchEvent>( batch ).run( rt );
+					if ( !st ) {
+						return engine::fx::Result<bool, engine::events::EventError>::failure( std::move( st ).error() );
+					}
+				}
+				commitDirtyTextBatch( batch.generation );
+				return engine::fx::Result<bool, engine::events::EventError>::success( true );
+			} );
 	}
 
 	void setFocusOverride( UiNodeId from, FocusDir dir, UiNodeId target ) noexcept {
@@ -667,7 +805,11 @@ public:
 	}
 
 	void setAccessibilityScale( float scale ) noexcept {
-		accessibilityScale_ = std::clamp( scale, accessibilityScaleMin_, accessibilityScaleMax_ );
+		const float clamped = std::clamp( scale, accessibilityScaleMin_, accessibilityScaleMax_ );
+		if ( clamped != accessibilityScale_ ) {
+			accessibilityScale_ = clamped;
+			markTextDirty( UiNodeId{}, UiTextDirtyFlags::AccessibilityScale );
+		}
 	}
 	float accessibilityScale() const noexcept { return accessibilityScale_; }
 
@@ -709,12 +851,16 @@ public:
 		return n.isLocalizationKey ? locTable_.resolve( raw ) : raw;
 	}
 
-	// Deterministic 2-pass Flexbox layout solver (ZERO heap allocations at steady state!).
+	// Deterministic Flexbox layout + single-source-of-truth shaped text solver (ZERO allocs at steady state!).
 	void solveLayout( UiNodeId rootId, float viewportW, float viewportH ) noexcept {
 		if ( !rootId.valid() || rootId.index >= nodes_.size() ) {
 			return;
 		}
 		const float s = accessibilityScale_;
+		shapedGlyphs_.clear();
+		shapedLines_.clear();
+		shapedDecoded_.clear();
+		shapedClusters_.clear();
 
 		// Build flat topological BFS order (reuses retained capacity -> 0 allocs)
 		topoOrder_.clear();
@@ -772,11 +918,28 @@ public:
 
 			if ( n.textLen > 0u ) {
 				const std::string_view txt = resolvedText( UiNodeId{ idx } );
-				const float glyphAdvance = n.appearance.fontSizePx * s * 0.60f;
-				const float textW = static_cast<float>( txt.size() ) * glyphAdvance;
-				const float textH = n.appearance.fontSizePx * s * 1.25f;
-				contentW = std::max( contentW, textW );
-				contentH = std::max( contentH, textH );
+				const float fontSize = n.appearance.fontSizePx * s;
+				uint32_t resolvedFId = 0u;
+				const SfntFontFace* activeFont = resolveNodeFont( n, resolvedFId );
+				if ( activeFont != nullptr && activeFont->isValid() ) {
+					TextLayoutStyle tStyle{};
+					tStyle.fontSizePx = fontSize;
+					tStyle.letterSpacingPx = n.appearance.letterSpacingPx * s;
+					if ( n.appearance.wordWrap && n.style.widthMode == SizeMode::FixedPx ) {
+						tStyle.maxWidthPx = std::max( 1.0f, n.style.width * s - padH );
+					} else {
+						tStyle.maxWidthPx = 0.0f;
+					}
+					tStyle.align = n.appearance.textAlign;
+					tStyle.baseDirection = n.appearance.textDirection;
+					tStyle.lineBreakMode = n.appearance.lineBreakMode;
+					tStyle.enableKerning = true;
+					tStyle.enableLigatures = true;
+					tStyle.enableBidi = true;
+					textShaper_.layoutTextUtf8( *activeFont, txt, tStyle, textLayoutScratch_ );
+					contentW = std::max( contentW, textLayoutScratch_.totalWidthPx );
+					contentH = std::max( contentH, textLayoutScratch_.totalHeightPx );
+				}
 			}
 
 			const float autoW = contentW + padH;
@@ -978,6 +1141,264 @@ public:
 				cursor += cc.mStart + cc.main + cc.mEnd + stepGap;
 			}
 		}
+
+		// PASS 3: Single-Source-of-Truth Shaped Text Run Cache for all visible text nodes.
+		// Layout measurement, caret/hit-testing, selection rects, clipping, and GPU primitive
+		// emission ALL consume these exact shaped glyph runs (0 steady-state allocations!).
+		for ( uint32_t idx : topoOrder_ ) {
+			auto& n = nodes_[idx];
+			n.shapedGlyphStart = 0u;
+			n.shapedGlyphCount = 0u;
+			n.shapedLineStart = 0u;
+			n.shapedLineCount = 0u;
+			n.shapedDecodedStart = 0u;
+			n.shapedDecodedCount = 0u;
+			n.shapedClusterStart = 0u;
+			n.shapedClusterCount = 0u;
+			n.shapedTotalSrcBytes = 0u;
+			n.shapedFontPtr = nullptr;
+
+			if ( n.textLen == 0u || !n.style.visible || n.rect.w <= 0.5f || n.rect.h <= 0.5f ) {
+				continue;
+			}
+			uint32_t resolvedFId = 0u;
+			const SfntFontFace* activeFont = resolveNodeFont( n, resolvedFId );
+			if ( activeFont == nullptr || !activeFont->isValid() ) {
+				continue;
+			}
+			const std::string_view txt = resolvedText( UiNodeId{ idx } );
+			const float fontSize = n.appearance.fontSizePx * s;
+			const float padL = n.style.padding[0] * s;
+			const float padT = n.style.padding[1] * s;
+			const float padR = n.style.padding[2] * s;
+			const float padB = n.style.padding[3] * s;
+			const float availW = std::max( 0.0f, n.rect.w - padL - padR );
+			const float availH = std::max( 0.0f, n.rect.h - padT - padB );
+
+			TextLayoutStyle tStyle{};
+			tStyle.fontSizePx = fontSize;
+			tStyle.letterSpacingPx = n.appearance.letterSpacingPx * s;
+			tStyle.maxWidthPx = n.appearance.wordWrap ? availW : 0.0f;
+			tStyle.align = n.appearance.textAlign;
+			tStyle.baseDirection = n.appearance.textDirection;
+			tStyle.lineBreakMode = n.appearance.lineBreakMode;
+			tStyle.enableKerning = true;
+			tStyle.enableLigatures = true;
+			tStyle.enableBidi = true;
+			textShaper_.layoutTextUtf8( *activeFont, txt, tStyle, textLayoutScratch_ );
+
+			float originX = n.rect.x + padL;
+			if ( !n.appearance.wordWrap && availW > textLayoutScratch_.totalWidthPx ) {
+				if ( n.appearance.textAlign == TextAlignment::Center ) {
+					originX += 0.5f * ( availW - textLayoutScratch_.totalWidthPx );
+				} else if ( n.appearance.textAlign == TextAlignment::Right ) {
+					originX += ( availW - textLayoutScratch_.totalWidthPx );
+				}
+			}
+			float originY = n.rect.y + padT;
+			if ( textLayoutScratch_.lines.size() <= 1u ) {
+				const float capH = activeFont->capHeightEm() * fontSize;
+				const float baselineY = n.rect.y + 0.5f * ( n.rect.h + capH );
+				originY = baselineY - textLayoutScratch_.ascentPx;
+			} else {
+				originY = n.rect.y + padT + 0.5f * std::max( 0.0f, availH - textLayoutScratch_.totalHeightPx );
+			}
+
+			n.shapedGlyphStart = static_cast<uint32_t>( shapedGlyphs_.size() );
+			n.shapedGlyphCount = static_cast<uint32_t>( textLayoutScratch_.glyphs.size() );
+			shapedGlyphs_.insert( shapedGlyphs_.end(), textLayoutScratch_.glyphs.begin(),
+								  textLayoutScratch_.glyphs.end() );
+
+			n.shapedLineStart = static_cast<uint32_t>( shapedLines_.size() );
+			n.shapedLineCount = static_cast<uint32_t>( textLayoutScratch_.lines.size() );
+			shapedLines_.insert( shapedLines_.end(), textLayoutScratch_.lines.begin(), textLayoutScratch_.lines.end() );
+
+			n.shapedDecodedStart = static_cast<uint32_t>( shapedDecoded_.size() );
+			n.shapedDecodedCount = static_cast<uint32_t>( textLayoutScratch_.decoded.size() );
+			shapedDecoded_.insert( shapedDecoded_.end(), textLayoutScratch_.decoded.begin(),
+								   textLayoutScratch_.decoded.end() );
+
+			n.shapedClusterStart = static_cast<uint32_t>( shapedClusters_.size() );
+			n.shapedClusterCount = static_cast<uint32_t>( textLayoutScratch_.clusters.size() );
+			shapedClusters_.insert( shapedClusters_.end(), textLayoutScratch_.clusters.begin(),
+									textLayoutScratch_.clusters.end() );
+
+			n.shapedTotalSrcBytes = textLayoutScratch_.totalSrcBytes;
+			n.shapedFontId = resolvedFId;
+			n.shapedFontPtr = activeFont;
+			n.shapedOriginXPx = originX;
+			n.shapedOriginYPx = originY;
+			n.shapedFontSizePx = fontSize;
+			n.shapedAscentPx = textLayoutScratch_.ascentPx;
+			n.shapedLineHeightPx = textLayoutScratch_.lineHeightPx;
+			n.shapedTotalWidthPx = textLayoutScratch_.totalWidthPx;
+			n.shapedTotalHeightPx = textLayoutScratch_.totalHeightPx;
+			n.shapedParagraphLevel = textLayoutScratch_.paragraphLevel;
+		}
+	}
+
+	// =========================================================================
+	// Single-Source-of-Truth Text Inspection, Hit-Test, Caret & Selection APIs
+	// (Operates directly on the exact cached shaped runs emitted by solveLayout!)
+	// =========================================================================
+	[[nodiscard]] std::span<const LayoutGlyph> nodeShapedGlyphs( UiNodeId id ) const noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return {};
+		}
+		const auto& n = nodes_[id.index];
+		if ( n.shapedGlyphCount == 0u || n.shapedGlyphStart + n.shapedGlyphCount > shapedGlyphs_.size() ) {
+			return {};
+		}
+		return std::span<const LayoutGlyph>( shapedGlyphs_.data() + n.shapedGlyphStart, n.shapedGlyphCount );
+	}
+
+	[[nodiscard]] std::span<const LayoutLine> nodeShapedLines( UiNodeId id ) const noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return {};
+		}
+		const auto& n = nodes_[id.index];
+		if ( n.shapedLineCount == 0u || n.shapedLineStart + n.shapedLineCount > shapedLines_.size() ) {
+			return {};
+		}
+		return std::span<const LayoutLine>( shapedLines_.data() + n.shapedLineStart, n.shapedLineCount );
+	}
+
+	[[nodiscard]] std::span<const DecodedCodepoint> nodeShapedDecoded( UiNodeId id ) const noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return {};
+		}
+		const auto& n = nodes_[id.index];
+		if ( n.shapedDecodedCount == 0u || n.shapedDecodedStart + n.shapedDecodedCount > shapedDecoded_.size() ) {
+			return {};
+		}
+		return std::span<const DecodedCodepoint>( shapedDecoded_.data() + n.shapedDecodedStart, n.shapedDecodedCount );
+	}
+
+	[[nodiscard]] std::span<const GraphemeClusterSpan> nodeGraphemeClusters( UiNodeId id ) const noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return {};
+		}
+		const auto& n = nodes_[id.index];
+		if ( n.shapedClusterCount == 0u || n.shapedClusterStart + n.shapedClusterCount > shapedClusters_.size() ) {
+			return {};
+		}
+		return std::span<const GraphemeClusterSpan>( shapedClusters_.data() + n.shapedClusterStart,
+													 n.shapedClusterCount );
+	}
+
+	[[nodiscard]] simd_float2 nodeTextOriginPx( UiNodeId id ) const noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return simd_float2{ 0.0f, 0.0f };
+		}
+		return simd_float2{ nodes_[id.index].shapedOriginXPx, nodes_[id.index].shapedOriginYPx };
+	}
+
+	[[nodiscard]] uint32_t nodeShapedFontId( UiNodeId id ) const noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return 0u;
+		}
+		return nodes_[id.index].shapedFontId;
+	}
+
+	[[nodiscard]] std::span<const uint32_t> visibleTraversalOrder() const noexcept { return topoOrder_; }
+
+	// Screen-space subpixel hit-testing against a node's exact shaped glyph run (0 allocs!).
+	[[nodiscard]] TextHitResult hitTestNodeText( UiNodeId id, float screenXPx, float screenYPx ) const noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return {};
+		}
+		const auto& n = nodes_[id.index];
+		TextHitResult res = TextShaperAndLayoutEngine::hitTestSpan(
+			nodeShapedLines( id ), nodeShapedGlyphs( id ), nodeShapedDecoded( id ), n.shapedTotalSrcBytes,
+			n.shapedParagraphLevel, n.shapedLineHeightPx, screenXPx - n.shapedOriginXPx,
+			screenYPx - n.shapedOriginYPx );
+		res.caretXPx += n.shapedOriginXPx;
+		res.caretTopPx += n.shapedOriginYPx;
+		return res;
+	}
+
+	// Screen-space exact caret rect for logicalCpIndex against a node's exact shaped glyph run (0 allocs!).
+	[[nodiscard]] TextCaretRect caretPositionNodeText( UiNodeId id, uint32_t logicalCpIndex ) const noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return {};
+		}
+		const auto& n = nodes_[id.index];
+		TextCaretRect r = TextShaperAndLayoutEngine::caretPositionSpan(
+			nodeShapedLines( id ), nodeShapedGlyphs( id ), n.shapedDecodedCount, n.shapedParagraphLevel,
+			n.shapedLineHeightPx, logicalCpIndex );
+		r.x += n.shapedOriginXPx;
+		r.y += n.shapedOriginYPx;
+		return r;
+	}
+
+	// Screen-space visual selection rects against a node's exact shaped glyph run (0 allocs!).
+	void selectionRectsNodeText( UiNodeId id, uint32_t selStartCp, uint32_t selEndCp,
+								 std::vector<TextSelectionRect>& outRects ) const {
+		outRects.clear();
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return;
+		}
+		const auto& n = nodes_[id.index];
+		TextShaperAndLayoutEngine::selectionRectsSpan( nodeShapedLines( id ), nodeShapedGlyphs( id ), selStartCp,
+													   selEndCp, outRects );
+		for ( TextSelectionRect& sr : outRects ) {
+			sr.x += n.shapedOriginXPx;
+			sr.y += n.shapedOriginYPx;
+		}
+	}
+
+	[[nodiscard]] uint32_t nextNodeCaretIndex( UiNodeId id, uint32_t logicalCpIndex ) const noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return 0u;
+		}
+		return TextShaperAndLayoutEngine::nextCaretIndexSpan( nodeGraphemeClusters( id ),
+															  nodes_[id.index].shapedDecodedCount, logicalCpIndex );
+	}
+
+	[[nodiscard]] uint32_t prevNodeCaretIndex( UiNodeId id, uint32_t logicalCpIndex ) const noexcept {
+		if ( !id.valid() || id.index >= nodes_.size() ) {
+			return 0u;
+		}
+		return TextShaperAndLayoutEngine::prevCaretIndexSpan( nodeGraphemeClusters( id ),
+															  nodes_[id.index].shapedDecodedCount, logicalCpIndex );
+	}
+
+	// Ensures every shaped glyph across all visible text nodes is resident in `atlas`
+	// (strictly 0 allocations on cache hits; queues uncached glyphs for batched upload!).
+	uint32_t ensureAllVisibleTextGlyphs( MsdfGlyphAtlas& atlas,
+										 const FontFaceRegistry* registry = nullptr ) const {
+		uint32_t queued = 0u;
+		const FontFaceRegistry* reg = ( registry != nullptr ) ? registry : fontRegistry_;
+		for ( uint32_t idx : topoOrder_ ) {
+			const auto& n = nodes_[idx];
+			if ( n.shapedGlyphCount == 0u ) {
+				continue;
+			}
+			const uint32_t fId = n.shapedFontId;
+			const SfntFontFace* face = n.shapedFontPtr;
+			if ( face == nullptr && reg != nullptr ) {
+				face = reg->face( fId );
+			}
+			if ( face == nullptr || !face->isValid() ) {
+				continue;
+			}
+			const auto glyphs = nodeShapedGlyphs( UiNodeId{ idx } );
+			for ( const LayoutGlyph& lg : glyphs ) {
+				if ( lg.isWhitespace || lg.glyphId == 0u ) {
+					continue;
+				}
+				if ( atlas.findGlyph( fId, lg.glyphId, kFtRasterModeMtsdf ) != nullptr ) {
+					atlas.touchGlyph( fId, lg.glyphId, kFtRasterModeMtsdf );
+				} else {
+					const size_t before = atlas.pendingJobs().size();
+					(void)atlas.ensureGlyph( *face, fId, lg.glyphId, kFtRasterModeMtsdf );
+					if ( atlas.pendingJobs().size() > before ) {
+						++queued;
+					}
+				}
+			}
+		}
+		return queued;
 	}
 
 	// Gamepad / Keyboard Directional Nearest-Neighbor Spatial Focus Navigation.
@@ -1052,10 +1473,45 @@ public:
 		return UiNodeId{ focusedNode_ };
 	}
 
-	// Emits flat GPU UiPrimitive instances (SDF boxes + MSDF text glyphs) with zero allocs.
+	// Emits flat GPU UiPrimitive instances (SDF boxes + MSDF text glyphs) directly from the
+	// exact single-source-of-truth shaped glyph runs computed by solveLayout() (0 allocs!).
 	std::span<const UiPrimitive> buildPrimitives( const MsdfAtlasData& atlas ) noexcept {
 		primitives_.clear();
 		const float s = accessibilityScale_;
+
+		auto emitGlyphSlice = [&]( const UiNode& n, std::span<const LayoutGlyph> glyphs, float originX, float originY,
+								   float fontSize, uint32_t lookupFontId ) noexcept {
+			for ( const LayoutGlyph& lg : glyphs ) {
+				if ( lg.isWhitespace || lg.glyphId == 0u || primitives_.size() >= maxPrimitives_ ) {
+					continue;
+				}
+				const AtlasGlyphEntry* slot = atlas.findGlyph( lookupFontId, lg.glyphId );
+				if ( slot == nullptr && fontRegistry_ == nullptr && lookupFontId != atlas.fontId ) {
+					slot = atlas.findGlyph( lg.glyphId );
+				}
+				if ( slot == nullptr || !slot->hasInk ) {
+					continue;
+				}
+				const float gx = originX + lg.penXPx + slot->planeBounds.x * fontSize;
+				const float gy = originY + lg.baselineYPx - slot->planeBounds.w * fontSize;
+				const float gw = ( slot->planeBounds.z - slot->planeBounds.x ) * fontSize;
+				const float gh = ( slot->planeBounds.w - slot->planeBounds.y ) * fontSize;
+				if ( gw <= 0.0f || gh <= 0.0f ) {
+					continue;
+				}
+				UiPrimitive g{};
+				g.rectPx = simd_float4{ gx, gy, gw, gh };
+				g.clipRectPx = n.clipRectPx;
+				g.fillColor = n.appearance.textColor;
+				g.borderColor = n.appearance.borderColor;
+				g.shadowColor = n.appearance.shadowColor;
+				g.uvRect = slot->uvRect;
+				g.styleParams = simd_float4{ 0.0f, n.appearance.textOutlineWidthPx * s, 0.0f, 0.0f };
+				g.msdfParams =
+					simd_float4{ static_cast<float>( kUiPrimMsdfGlyph ), slot->pxRange, 0.5f, n.appearance.opacity };
+				primitives_.push_back( g );
+			}
+		};
 
 		for ( uint32_t idx : topoOrder_ ) {
 			const auto& n = nodes_[idx];
@@ -1086,30 +1542,59 @@ public:
 			}
 
 			if ( n.textLen > 0u ) {
-				const std::string_view txt = resolvedText( UiNodeId{ idx } );
-				const float glyphH = n.appearance.fontSizePx * s;
-				const float glyphW = glyphH * 0.65f;
-				const float advance = glyphH * 0.60f;
-				const float padL = n.style.padding[0] * s;
-				const float startX = n.rect.x + padL;
-				const float startY = n.rect.y + 0.5f * std::max( 0.0f, n.rect.h - glyphH );
+				const SfntFontFace* atlasFont = atlas.fontFace();
+				const bool cachedMatchesAtlas =
+					( n.shapedFontPtr != nullptr && n.shapedGlyphCount > 0u ) &&
+					( fontRegistry_ != nullptr || atlasFont == nullptr || n.shapedFontPtr == atlasFont ||
+					  ( !n.shapedFontPtr->sourcePath().empty() &&
+						n.shapedFontPtr->sourcePath() == atlasFont->sourcePath() &&
+						n.shapedFontPtr->faceIndex() == atlasFont->faceIndex() ) );
 
-				float penX = startX;
-				for ( char ch : txt ) {
-					if ( ch != ' ' && primitives_.size() < maxPrimitives_ ) {
-						UiPrimitive g{};
-						g.rectPx = simd_float4{ penX, startY, glyphW, glyphH };
-						g.clipRectPx = n.clipRectPx;
-						g.fillColor = n.appearance.textColor;
-						g.borderColor = simd_float4{ 0.0f, 0.0f, 0.0f, 0.0f };
-						g.shadowColor = simd_float4{ 0.0f, 0.0f, 0.0f, 0.0f };
-						g.uvRect = atlas.glyphUvRect( ch );
-						g.styleParams = simd_float4{ 0.0f, 0.0f, 0.0f, 0.0f };
-						g.msdfParams = simd_float4{ static_cast<float>( kUiPrimMsdfGlyph ), msdfPxRange_, 0.5f,
-													n.appearance.opacity };
-						primitives_.push_back( g );
+				if ( cachedMatchesAtlas ) {
+					emitGlyphSlice( n, nodeShapedGlyphs( UiNodeId{ idx } ), n.shapedOriginXPx, n.shapedOriginYPx,
+									n.shapedFontSizePx, n.shapedFontId );
+				} else if ( atlasFont != nullptr && atlasFont->isValid() ) {
+					// Caller passed a distinct custom atlas font without binding it to UiLayoutEngine:
+					// still shape strictly through FontAndTextEngine (zero byte indexing!).
+					const std::string_view txt = resolvedText( UiNodeId{ idx } );
+					const float fontSize = n.appearance.fontSizePx * s;
+					const float padL = n.style.padding[0] * s;
+					const float padT = n.style.padding[1] * s;
+					const float padR = n.style.padding[2] * s;
+					const float padB = n.style.padding[3] * s;
+					const float availW = std::max( 0.0f, n.rect.w - padL - padR );
+					const float availH = std::max( 0.0f, n.rect.h - padT - padB );
+
+					TextLayoutStyle tStyle{};
+					tStyle.fontSizePx = fontSize;
+					tStyle.letterSpacingPx = n.appearance.letterSpacingPx * s;
+					tStyle.maxWidthPx = n.appearance.wordWrap ? availW : 0.0f;
+					tStyle.align = n.appearance.textAlign;
+					tStyle.baseDirection = n.appearance.textDirection;
+					tStyle.lineBreakMode = n.appearance.lineBreakMode;
+					tStyle.enableKerning = true;
+					tStyle.enableLigatures = true;
+					tStyle.enableBidi = true;
+					textShaper_.layoutTextUtf8( *atlasFont, txt, tStyle, textLayoutScratch_ );
+
+					float originX = n.rect.x + padL;
+					if ( !n.appearance.wordWrap && availW > textLayoutScratch_.totalWidthPx ) {
+						if ( n.appearance.textAlign == TextAlignment::Center ) {
+							originX += 0.5f * ( availW - textLayoutScratch_.totalWidthPx );
+						} else if ( n.appearance.textAlign == TextAlignment::Right ) {
+							originX += ( availW - textLayoutScratch_.totalWidthPx );
+						}
 					}
-					penX += advance;
+					float originY = n.rect.y + padT;
+					if ( textLayoutScratch_.lines.size() <= 1u ) {
+						const float capH = atlasFont->capHeightEm() * fontSize;
+						const float baselineY = n.rect.y + 0.5f * ( n.rect.h + capH );
+						originY = baselineY - textLayoutScratch_.ascentPx;
+					} else {
+						originY =
+							n.rect.y + padT + 0.5f * std::max( 0.0f, availH - textLayoutScratch_.totalHeightPx );
+					}
+					emitGlyphSlice( n, textLayoutScratch_.glyphs, originX, originY, fontSize, atlas.fontId );
 				}
 			}
 		}
@@ -1129,11 +1614,41 @@ private:
 		float mainMax = 1e6f;
 	};
 
+	[[nodiscard]] const SfntFontFace* resolveNodeFont( const UiNode& n, uint32_t& outFontId ) const noexcept {
+		if ( fontRegistry_ != nullptr ) {
+			const uint32_t reqId =
+				( n.appearance.fontId == kUiUseActiveFontId ) ? fontRegistry_->activeFontId() : n.appearance.fontId;
+			if ( const SfntFontFace* f = fontRegistry_->face( reqId ); f != nullptr && f->isValid() ) {
+				outFontId = reqId;
+				return f;
+			}
+			if ( const SfntFontFace* af = fontRegistry_->activeFace(); af != nullptr && af->isValid() ) {
+				outFontId = fontRegistry_->activeFontId();
+				return af;
+			}
+		}
+		if ( font_ != nullptr && font_->isValid() ) {
+			outFontId = activeFontId_;
+			return font_;
+		}
+		outFontId = 0u;
+		return detail::sharedDefaultSystemUiFontFace().get();
+	}
+
 	std::vector<UiNode> nodes_;
 	std::vector<uint32_t> topoOrder_;
 	std::vector<ChildCalc> childScratch_;
 	std::vector<UiPrimitive> primitives_;
+	std::vector<LayoutGlyph> shapedGlyphs_;
+	std::vector<LayoutLine> shapedLines_;
+	std::vector<DecodedCodepoint> shapedDecoded_;
+	std::vector<GraphemeClusterSpan> shapedClusters_;
 	LocalizationTable locTable_;
+	const SfntFontFace* font_ = nullptr;
+	const FontFaceRegistry* fontRegistry_ = nullptr;
+	uint32_t activeFontId_ = 0u;
+	TextShaperAndLayoutEngine textShaper_{};
+	TextLayoutBuffer textLayoutScratch_{};
 	uint32_t focusedNode_ = kInvalidUiNode;
 	uint32_t maxPrimitives_ = kUiMaxPrimitives;
 	float accessibilityScaleMin_ = 0.75f;
@@ -1141,6 +1656,13 @@ private:
 	float accessibilityScale_ = 1.0f;
 	float msdfPxRange_ = kUiMsdfPxRange;
 	UiAppearance defaultAppearance_{};
+	uint64_t dirtyGeneration_ = 0u;
+	uint64_t publishedGeneration_ = 0u;
+	uint32_t dirtyNodeCount_ = 0u;
+	uint32_t firstDirtyNode_ = kInvalidUiNode;
+	uint32_t lastDirtyNode_ = kInvalidUiNode;
+	uint32_t dirtyFlags_ = 0u;
+	uint32_t dirtyBatchSequence_ = 0u;
 };
 
 #ifdef __OBJC__
@@ -1208,7 +1730,12 @@ public:
 		}
 		uploadPool_ = std::move( pool );
 
-		atlasCpu_ = generateProceduralMsdfAtlas( cfg );
+		auto atlasRes = buildFontMsdfAtlasResult( cfg );
+		if ( !atlasRes ) {
+			setError( errorOut, atlasRes.error().message.c_str() );
+			return false;
+		}
+		atlasCpu_ = std::move( atlasRes ).value();
 		MTLTextureDescriptor* aDesc =
 			[MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm
 															   width:atlasCpu_.width
@@ -1221,11 +1748,13 @@ public:
 			setError( errorOut, "Failed to allocate MSDF font atlas texture" );
 			return false;
 		}
-		[msdfAtlasTex_ replaceRegion:MTLRegionMake2D( 0, 0, atlasCpu_.width, atlasCpu_.height )
-						 mipmapLevel:0
-						   withBytes:atlasCpu_.rgba8.data()
-						 bytesPerRow:atlasCpu_.width * 4u];
-		// Release CPU-side RGBA8 backing once uploaded to Metal; glyphUvRect only uses dims.
+		if ( !atlasCpu_.rgba8.empty() ) {
+			[msdfAtlasTex_ replaceRegion:MTLRegionMake2D( 0, 0, atlasCpu_.width, atlasCpu_.height )
+							 mipmapLevel:0
+							   withBytes:atlasCpu_.rgba8.data()
+							 bytesPerRow:atlasCpu_.width * 4u];
+		}
+		// Release CPU-side RGBA8 backing once uploaded to Metal; glyph entries & font metrics stay resident.
 		std::vector<uint8_t>{}.swap( atlasCpu_.rgba8 );
 		return true;
 	}
@@ -1238,7 +1767,100 @@ public:
 
 	uint32_t maxPrimitives() const noexcept { return maxPrimitives_; }
 	const MsdfAtlasData& atlasData() const noexcept { return atlasCpu_; }
+	MsdfAtlasData& mutableAtlasData() noexcept { return atlasCpu_; }
+	const SfntFontFace* fontFace() const noexcept { return atlasCpu_.fontFace(); }
 	id<MTLTexture> msdfAtlasTexture() const noexcept { return msdfAtlasTex_; }
+
+	// Pre-rasterizes any additional Unicode glyphs into the skyline MSDF atlas and uploads to Metal.
+	uint32_t ensureTextGlyphs( std::string_view utf8 ) {
+		if ( msdfAtlasTex_ == nil || atlasCpu_.fontFace() == nullptr ) {
+			return 0u;
+		}
+		std::vector<uint8_t> existing( static_cast<size_t>( atlasCpu_.width ) * atlasCpu_.height * 4u, 0u );
+		[msdfAtlasTex_ getBytes:existing.data()
+					bytesPerRow:atlasCpu_.width * 4u
+					 fromRegion:MTLRegionMake2D( 0, 0, atlasCpu_.width, atlasCpu_.height )
+					mipmapLevel:0];
+		atlasCpu_.glyphAtlas.setCpuPixelsRgba8( std::move( existing ) );
+		const uint32_t added = atlasCpu_.ensureUtf8Glyphs( utf8 );
+		if ( added > 0u && !atlasCpu_.rgba8.empty() ) {
+			[msdfAtlasTex_ replaceRegion:MTLRegionMake2D( 0, 0, atlasCpu_.width, atlasCpu_.height )
+							 mipmapLevel:0
+							   withBytes:atlasCpu_.rgba8.data()
+							 bytesPerRow:atlasCpu_.width * 4u];
+		}
+		std::vector<uint8_t>{}.swap( atlasCpu_.rgba8 );
+		atlasCpu_.glyphAtlas.releaseCpuPixels();
+		return added;
+	}
+
+	// Synchronizes ALL shaped glyphs from a UiLayoutEngine (+ optional multi-face FontFaceRegistry)
+	// into the live Metal MSDF atlas texture. Strictly 0 allocations & 0 GPU writes when all glyphs
+	// are already cached! Preserves surviving MRU tiles across selective LRU repacks.
+	uint32_t syncAtlasFromShapedLayout( const UiLayoutEngine& ui, const FontFaceRegistry* registry = nullptr,
+										uint32_t* outEvictedDelta = nullptr,
+										uint32_t* outRepackedDelta = nullptr ) {
+		if ( outEvictedDelta != nullptr ) {
+			*outEvictedDelta = 0u;
+		}
+		if ( outRepackedDelta != nullptr ) {
+			*outRepackedDelta = 0u;
+		}
+		if ( msdfAtlasTex_ == nil ) {
+			return 0u;
+		}
+		// Fast zero-alloc check: touch cached glyphs and detect if ANY glyph is missing.
+		bool anyMissing = false;
+		for ( uint32_t idx : ui.visibleTraversalOrder() ) {
+			const UiNodeId id{ idx };
+			const auto glyphs = ui.nodeShapedGlyphs( id );
+			if ( glyphs.empty() ) {
+				continue;
+			}
+			const uint32_t fId = ui.nodeShapedFontId( id );
+			for ( const LayoutGlyph& lg : glyphs ) {
+				if ( lg.isWhitespace || lg.glyphId == 0u ) {
+					continue;
+				}
+				if ( atlasCpu_.glyphAtlas.findGlyph( fId, lg.glyphId, kFtRasterModeMtsdf ) != nullptr ) {
+					atlasCpu_.glyphAtlas.touchGlyph( fId, lg.glyphId, kFtRasterModeMtsdf );
+				} else {
+					anyMissing = true;
+				}
+			}
+		}
+		if ( !anyMissing ) {
+			return 0u;
+		}
+
+		// Cold path: hydrate CPU staging from GPU texture so selective LRU repack preserves surviving tiles!
+		const uint64_t prevEvict = atlasCpu_.glyphAtlas.evictionCount();
+		const uint64_t prevRepack = atlasCpu_.glyphAtlas.repackCount();
+		std::vector<uint8_t> livePixels( static_cast<size_t>( atlasCpu_.width ) * atlasCpu_.height * 4u, 0u );
+		[msdfAtlasTex_ getBytes:livePixels.data()
+					bytesPerRow:atlasCpu_.width * 4u
+					 fromRegion:MTLRegionMake2D( 0, 0, atlasCpu_.width, atlasCpu_.height )
+					mipmapLevel:0];
+		atlasCpu_.glyphAtlas.setCpuPixelsRgba8( std::move( livePixels ) );
+
+		(void)ui.ensureAllVisibleTextGlyphs( atlasCpu_.glyphAtlas, registry );
+		const uint32_t uploaded = atlasCpu_.glyphAtlas.rasterizePendingCpu();
+		const auto pix = atlasCpu_.glyphAtlas.cpuPixelsRgba8();
+		if ( ( uploaded > 0u || atlasCpu_.glyphAtlas.repackCount() > prevRepack ) && !pix.empty() ) {
+			[msdfAtlasTex_ replaceRegion:MTLRegionMake2D( 0, 0, atlasCpu_.width, atlasCpu_.height )
+							 mipmapLevel:0
+							   withBytes:pix.data()
+							 bytesPerRow:atlasCpu_.width * 4u];
+		}
+		atlasCpu_.glyphAtlas.releaseCpuPixels();
+		if ( outEvictedDelta != nullptr ) {
+			*outEvictedDelta = static_cast<uint32_t>( atlasCpu_.glyphAtlas.evictionCount() - prevEvict );
+		}
+		if ( outRepackedDelta != nullptr ) {
+			*outRepackedDelta = static_cast<uint32_t>( atlasCpu_.glyphAtlas.repackCount() - prevRepack );
+		}
+		return uploaded;
+	}
 
 	// Uploads retained UI draw primitives and renders ALL boxes + MSDF glyphs in ONE draw call!
 	void encodeRenderPass( id<MTLCommandBuffer> cmd, id<MTLTexture> targetTex,
@@ -1417,5 +2039,237 @@ private:
 };
 
 #endif // __OBJC__
+
+// ============================================================================
+// Event- & Effect-Driven UI Font/Text Reactive Controller (`SystemScheduler`)
+//   - 0 Hz TickMode::EventDriven domain: sleeps when idle, wakes ONLY on
+//     FontFaceChangedEvent or coarse UiTextDirtyBatchEvent!
+//   - Coalesces all queued updates into ONE layout solve + ONE batched atlas
+//     upload, emitting ONE coarse GlyphAtlasPageUploadedEvent when tiles change.
+//   - Zero polling loops, zero mutexes/locks, zero steady-state allocations!
+// ============================================================================
+using UiFontTextDomainContract =
+	engine::tick::DomainContract<engine::tick::Emits<FontFaceChangedEvent, GlyphAtlasPageUploadedEvent>,
+								 engine::tick::Consumes<FontFaceChangedEvent, UiTextDirtyBatchEvent>>;
+
+inline constexpr engine::tick::DomainId kDefaultUiFontTextDomainId = engine::events::kGlobalDomain;
+
+class UiFontTextReactiveController {
+public:
+	UiFontTextReactiveController() = default;
+
+	void bind( FontFaceRegistry* registry, UiLayoutEngine* layout, MsdfGlyphAtlas* atlas, UiNodeId rootNode,
+			   float viewportW, float viewportH, bool rasterizeCpuOnWake = true ) noexcept {
+		registry_ = registry;
+		layout_ = layout;
+		atlas_ = atlas;
+		rootNode_ = rootNode;
+		viewportW_ = viewportW;
+		viewportH_ = viewportH;
+		rasterizeCpuOnWake_ = rasterizeCpuOnWake;
+		if ( layout_ != nullptr && registry_ != nullptr ) {
+			layout_->setFontRegistry( registry_ );
+		}
+	}
+
+#ifdef __OBJC__
+	void bindMetalRenderer( UiMetalRenderer* renderer ) noexcept { metalRenderer_ = renderer; }
+#endif
+
+	void setRootAndViewport( UiNodeId rootNode, float viewportW, float viewportH ) noexcept {
+		rootNode_ = rootNode;
+		viewportW_ = viewportW;
+		viewportH_ = viewportH;
+	}
+
+	// Registers a 0 Hz EventDriven TickEffect domain on SystemScheduler & wires EventBus wakeups.
+	void registerWithScheduler( engine::tick::SystemScheduler& scheduler, engine::events::EventBus& bus,
+								engine::tick::DomainId domainId = engine::events::kGlobalDomain ) {
+		domainId = scheduler.resolveApplicationDomain( "UiFontTextReactive", domainId );
+		domainId_ = domainId;
+		bus.registerEvent<FontFaceChangedEvent>();
+		bus.registerEvent<UiTextDirtyBatchEvent>();
+		bus.registerEvent<GlyphAtlasPageUploadedEvent>();
+
+		faceChangedCursor_ = bus.subscribe<FontFaceChangedEvent>();
+		dirtyBatchCursor_ = bus.subscribe<UiTextDirtyBatchEvent>();
+
+		bus.wakeDomainOn<FontFaceChangedEvent>( domainId );
+		bus.wakeDomainOn<UiTextDirtyBatchEvent>( domainId );
+
+		engine::tick::DomainConfig cfg{};
+		cfg.id = domainId;
+		cfg.name = "UiFontTextReactive";
+		cfg.mode = engine::tick::TickMode::EventDriven;
+		cfg.rate = engine::tick::TickRate::eventDriven();
+		cfg.maxCatchUpSteps = 4u;
+		cfg.priority = 80u;
+		cfg.reads = engine::tick::mask( engine::tick::Resource::RenderState );
+		cfg.writes = engine::tick::mask( engine::tick::Resource::RenderState );
+		cfg.startAsleep = true;
+		cfg.parallelSafe = true;
+
+		// Single 8-byte pointer capture fits inside TickEffect's 128 B inline SBO (0 heap allocs!).
+		UiFontTextReactiveController* self = this;
+		scheduler.registerEffectDomain(
+			cfg, [self]( const engine::tick::TickEnv& env )
+					 -> engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError> {
+				return self->processTickEffect( env );
+			} );
+	}
+
+	[[nodiscard]] engine::tick::DomainId domainId() const noexcept { return domainId_; }
+	[[nodiscard]] uint64_t wakesProcessed() const noexcept { return wakesProcessed_; }
+	[[nodiscard]] uint64_t faceEventsConsumed() const noexcept { return faceEventsConsumed_; }
+	[[nodiscard]] uint64_t dirtyBatchesConsumed() const noexcept { return dirtyBatchesConsumed_; }
+	[[nodiscard]] uint64_t layoutsSolved() const noexcept { return layoutsSolved_; }
+	[[nodiscard]] uint64_t totalTilesUploaded() const noexcept { return totalTilesUploaded_; }
+	[[nodiscard]] uint64_t pendingGpuTileRequests() const noexcept { return pendingGpuTileRequests_; }
+	[[nodiscard]] uint32_t uploadEventCount() const noexcept { return uploadSequence_; }
+
+private:
+	[[nodiscard]] engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>
+	processTickEffect( const engine::tick::TickEnv& env ) {
+		auto faceRes =
+			engine::tick::inTick( engine::events::drainEffect<FontFaceChangedEvent>( faceChangedCursor_ ) ).run( env );
+		if ( !faceRes ) {
+			return engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>::failure(
+				std::move( faceRes ).error() );
+		}
+		auto batchRes =
+			engine::tick::inTick( engine::events::drainEffect<UiTextDirtyBatchEvent>( dirtyBatchCursor_ ) ).run( env );
+		if ( !batchRes ) {
+			return engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>::failure(
+				std::move( batchRes ).error() );
+		}
+
+		const auto faceSlice = faceRes.value();
+		const auto batchSlice = batchRes.value();
+		if ( faceSlice.empty() && batchSlice.empty() ) {
+			return engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>::success(
+				engine::tick::TickOutcome::sleepUntilEvent() );
+		}
+
+		++wakesProcessed_;
+		faceEventsConsumed_ += static_cast<uint64_t>( faceSlice.size() );
+		dirtyBatchesConsumed_ += static_cast<uint64_t>( batchSlice.size() );
+
+		uint32_t eventFontId = 0u;
+		if ( !faceSlice.empty() ) {
+			eventFontId = faceSlice[faceSlice.size() - 1u].payload.fontId;
+		} else if ( registry_ != nullptr && registry_->activeFontId() != FontFaceRegistry::kInvalidFontId ) {
+			eventFontId = registry_->activeFontId();
+		} else if ( layout_ != nullptr ) {
+			eventFontId = layout_->activeFontId();
+		}
+
+		for ( size_t i = 0u; i < batchSlice.size(); ++i ) {
+			const UiTextDirtyBatchEvent& b = batchSlice[i].payload;
+			if ( b.viewportWidthPx > 0.0f && b.viewportHeightPx > 0.0f ) {
+				viewportW_ = b.viewportWidthPx;
+				viewportH_ = b.viewportHeightPx;
+			}
+		}
+
+		if ( layout_ != nullptr && rootNode_.valid() ) {
+			if ( registry_ != nullptr && layout_->fontRegistry() != registry_ ) {
+				layout_->setFontRegistry( registry_ );
+			}
+			layout_->solveLayout( rootNode_, viewportW_, viewportH_ );
+			++layoutsSolved_;
+
+			++atlasFrameCounter_;
+			bool emitUpload = false;
+			GlyphAtlasPageUploadedEvent upEv{};
+
+#ifdef __OBJC__
+			if ( metalRenderer_ != nullptr ) {
+				metalRenderer_->mutableAtlasData().glyphAtlas.beginFrame( atlasFrameCounter_ );
+				uint32_t repackDelta = 0u;
+				const uint32_t uploaded =
+					metalRenderer_->syncAtlasFromShapedLayout( *layout_, registry_, nullptr, &repackDelta );
+				if ( uploaded > 0u || repackDelta > 0u ) {
+					const auto& ga = metalRenderer_->atlasData().glyphAtlas;
+					upEv.uploadGeneration = ga.latestCompletedGeneration();
+					upEv.uploadSequence = uploadSequence_ + 1u;
+					upEv.fontId = eventFontId;
+					upEv.uploadedTileCount = uploaded;
+					upEv.totalCachedGlyphs = static_cast<uint32_t>( ga.cachedGlyphCount() );
+					upEv.evictedGlyphCount = static_cast<uint32_t>( ga.evictionCount() );
+					upEv.repackCount = static_cast<uint32_t>( ga.repackCount() );
+					upEv.atlasWidthPx = static_cast<uint16_t>( std::min<uint32_t>( ga.width(), 65535u ) );
+					upEv.atlasHeightPx = static_cast<uint16_t>( std::min<uint32_t>( ga.height(), 65535u ) );
+					upEv.usedGpuCompute = 0u;
+					upEv.repackedPage = ( repackDelta > 0u ) ? 1u : 0u;
+					emitUpload = true;
+				}
+			} else
+#endif
+				if ( atlas_ != nullptr ) {
+				atlas_->beginFrame( atlasFrameCounter_ );
+				const uint64_t prevRepack = atlas_->repackCount();
+				(void)layout_->ensureAllVisibleTextGlyphs( *atlas_, registry_ );
+				if ( rasterizeCpuOnWake_ ) {
+					const bool repacked = atlas_->hasPendingRepack() || ( atlas_->repackCount() > prevRepack );
+					const uint32_t uploaded = atlas_->rasterizePendingCpu();
+					pendingGpuTileRequests_ = 0u;
+					if ( uploaded > 0u || repacked ) {
+						upEv.uploadGeneration = atlas_->latestCompletedGeneration();
+						upEv.uploadSequence = uploadSequence_ + 1u;
+						upEv.fontId = eventFontId;
+						upEv.uploadedTileCount = uploaded;
+						upEv.totalCachedGlyphs = static_cast<uint32_t>( atlas_->cachedGlyphCount() );
+						upEv.evictedGlyphCount = static_cast<uint32_t>( atlas_->evictionCount() );
+						upEv.repackCount = static_cast<uint32_t>( atlas_->repackCount() );
+						upEv.atlasWidthPx = static_cast<uint16_t>( std::min<uint32_t>( atlas_->width(), 65535u ) );
+						upEv.atlasHeightPx = static_cast<uint16_t>( std::min<uint32_t>( atlas_->height(), 65535u ) );
+						upEv.usedGpuCompute = 0u;
+						upEv.repackedPage = repacked ? 1u : 0u;
+						emitUpload = true;
+					}
+				} else {
+					// Deferred GPU mode: jobs stay AtlasTileState::Requested until FontMetalPipeline encodes
+					// AND completes them on GPU — NEVER prematurely emit GlyphAtlasPageUploadedEvent!
+					pendingGpuTileRequests_ = static_cast<uint64_t>( atlas_->pendingJobs().size() );
+				}
+			}
+
+			if ( emitUpload ) {
+				auto emRes = engine::tick::inTick( engine::events::emit<GlyphAtlasPageUploadedEvent>( upEv ) ).run( env );
+				if ( !emRes ) {
+					return engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>::failure(
+						std::move( emRes ).error() );
+				}
+				++uploadSequence_;
+				totalTilesUploaded_ += upEv.uploadedTileCount;
+			}
+		}
+
+		return engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>::success(
+			engine::tick::TickOutcome::sleepUntilEvent() );
+	}
+
+	FontFaceRegistry* registry_ = nullptr;
+	UiLayoutEngine* layout_ = nullptr;
+	MsdfGlyphAtlas* atlas_ = nullptr;
+#ifdef __OBJC__
+	UiMetalRenderer* metalRenderer_ = nullptr;
+#endif
+	UiNodeId rootNode_{};
+	float viewportW_ = 1920.0f;
+	float viewportH_ = 1080.0f;
+	bool rasterizeCpuOnWake_ = true;
+	engine::tick::DomainId domainId_ = engine::events::kGlobalDomain;
+	engine::events::EventCursor<FontFaceChangedEvent> faceChangedCursor_{};
+	engine::events::EventCursor<UiTextDirtyBatchEvent> dirtyBatchCursor_{};
+	uint64_t atlasFrameCounter_ = 0u;
+	uint64_t wakesProcessed_ = 0u;
+	uint64_t faceEventsConsumed_ = 0u;
+	uint64_t dirtyBatchesConsumed_ = 0u;
+	uint64_t layoutsSolved_ = 0u;
+	uint64_t totalTilesUploaded_ = 0u;
+	uint64_t pendingGpuTileRequests_ = 0u;
+	uint32_t uploadSequence_ = 0u;
+};
 
 } // namespace engine::ui

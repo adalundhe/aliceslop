@@ -103,6 +103,33 @@ enum class PlatformCapabilityFlag : uint32_t {
 	TimestampCounterSet = 1u << 6u,
 	UnifiedMemory = 1u << 7u,
 	Raytracing = 1u << 8u,
+	HardwareRaytracingIntersector = 1u << 9u,
+};
+
+// Centralized ray-tracing policy vs. capability vs. active backend distinction.
+// Apple Silicon separates Metal compute ray-tracing API (Apple6+/7+ `device.supportsRaytracing`)
+// from the dedicated Apple9+ hardware ray-tracing intersector (Metal Feature Set Tables;
+// Apple Tech Talk 111373, 15m54s). Software traversal remains independently usable.
+enum class RayTracingBackendPolicy : uint8_t {
+	Disabled = 0u,
+	SoftwareOnly = 1u,
+	HardwareOptIn = 2u,
+	HardwareRequired = 3u,
+};
+
+enum class ActiveRayTracingBackend : uint8_t {
+	None = 0u,
+	Software = 1u,
+	MetalComputeRayApi = 2u,
+	HardwareIntersector = 3u,
+};
+
+struct RayTracingResolution {
+	ActiveRayTracingBackend backend = ActiveRayTracingBackend::None;
+	bool satisfied = true;
+	bool usedHardwareIntersector = false;
+	bool usedMetalRayApi = false;
+	bool usedSoftwareFallback = false;
 };
 
 [[nodiscard]] constexpr uint32_t capabilityBit( PlatformCapabilityFlag flag ) noexcept {
@@ -193,7 +220,8 @@ struct PlatformCapabilitiesPod {
 	bool supportsStageBoundaryCounters = false;
 	bool supportsTimestampCounterSet = false;
 	bool hasUnifiedMemory = false;
-	bool supportsRaytracing = false;
+	bool supportsRaytracing = false; // Metal ray-tracing API (Apple6+/7+ compute or Apple9+ hardware)
+	bool supportsHardwareRaytracingIntersector = false; // Dedicated Apple9+ hardware ray intersector
 
 	[[nodiscard]] constexpr bool operator==( const PlatformCapabilitiesPod& ) const noexcept = default;
 };

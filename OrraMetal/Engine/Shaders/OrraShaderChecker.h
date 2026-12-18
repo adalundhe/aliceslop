@@ -466,13 +466,29 @@ struct ShkBrdfResult {
 	float sheenScalar;
 };
 
+// Numerically exact FP32 GGX NDF (Lagarde / Filament form: D = 1 / (pi * (alpha * c^2 + sin^2 / alpha)^2)).
+// Avoids catastrophic cancellation of (a^2 - 1.0f) in FP32 for smooth surfaces (roughness=0.01 -> alpha=1e-4, a^2=1e-8 < FLT_EPSILON/2).
 ORRA_SHK_NODISCARD ORRA_SHK_INLINE float shkGgxDistribution( float nDotH, float alpha ) {
 	ORRA_SHK_NO_FP_CONTRACT
-	const float a2 = alpha * alpha;
+	const float a = shkMax( alpha, 1.0e-4f );
 	const float c = shkSaturate( nDotH );
-	const float denom = ( c * c ) * ( a2 - 1.0f ) + 1.0f;
-	const float d = kCheckerPi * denom * denom;
-	return shkDiv( a2, shkMax( d, 1.0e-12f ) );
+	const float c2 = c * c;
+	const float sin2 = shkMax( 1.0f - c2, 0.0f );
+	const float m = a * c2 + shkDiv( sin2, a );
+	return shkDiv( 1.0f, shkMax( kCheckerPi * m * m, 1.0e-30f ) );
+}
+
+// Vector-form GGX NDF using |N x H|^2 = sin^2(theta_h) to retain full 24-bit FP32 precision near the mirror peak (N.H -> 1).
+ORRA_SHK_NODISCARD ORRA_SHK_INLINE float shkGgxDistributionNH( ORRA_SHK_F3 n, ORRA_SHK_F3 h, float alpha ) {
+	ORRA_SHK_NO_FP_CONTRACT
+	const float a = shkMax( alpha, 1.0e-4f );
+	const float c = shkSaturate( shkDot3( n, h ) );
+	const float cx = n.y * h.z - n.z * h.y;
+	const float cy = n.z * h.x - n.x * h.z;
+	const float cz = n.x * h.y - n.y * h.x;
+	const float sin2 = cx * cx + cy * cy + cz * cz;
+	const float m = a * ( c * c ) + shkDiv( sin2, a );
+	return shkDiv( 1.0f, shkMax( kCheckerPi * m * m, 1.0e-30f ) );
 }
 
 // Height-correlated Smith-GGX visibility term V(nDotV, nDotL) — strictly symmetric in V and L!
@@ -582,7 +598,7 @@ ORRA_SHK_NODISCARD ORRA_SHK_INLINE ShkBrdfResult shkEvaluateCanonicalBrdf( ORRA_
 	const ORRA_SHK_F3 f0 = shkMix3( shkMakeF3( f0Diel, f0Diel, f0Diel ), effBase, metallic );
 
 	// 1. Specular GGX lobe (energy-conserving & strictly Helmholtz-reciprocal).
-	const float dGgx = shkGgxDistribution( nDotH, alpha );
+	const float dGgx = shkGgxDistributionNH( n, h, alpha );
 	const float vGgx = shkSmithGgxVisibility( nDotV, nDotL, alpha );
 	const ORRA_SHK_F3 fSpec = shkSchlickF3( f0, vDotH );
 	const float dvSpec = dGgx * vGgx;
@@ -612,7 +628,7 @@ ORRA_SHK_NODISCARD ORRA_SHK_INLINE ShkBrdfResult shkEvaluateCanonicalBrdf( ORRA_
 	const float coatRough = shkClamp( mat.sheenCoatParams.w, 0.02f, 1.0f );
 	const float coatAlpha = shkMax( coatRough * coatRough, 0.0004f );
 	const float coatF = shkSchlickScalar( 0.04f, vDotH );
-	const float coatDv = shkGgxDistribution( nDotH, coatAlpha ) * shkSmithGgxVisibility( nDotV, nDotL, coatAlpha );
+	const float coatDv = shkGgxDistributionNH( n, h, coatAlpha ) * shkSmithGgxVisibility( nDotV, nDotL, coatAlpha );
 	const float coatVal = coatW * coatDv * coatF;
 	const float baseThroughCoat = 1.0f - coatW * coatF;
 

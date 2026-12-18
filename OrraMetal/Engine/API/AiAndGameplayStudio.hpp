@@ -225,12 +225,384 @@ struct AiStudioTickSummary {
 // ============================================================================
 // Opt-In Runtime Bundles for Multi-Component Subsystems
 // ============================================================================
+struct GpuMassiveCrowdWakeEvent {
+	uint32_t agentCount = 0u;
+	uint32_t threatCount = 0u;
+	float cameraXCm = 0.0f;
+	float cameraZCm = 0.0f;
+	uint32_t flags = 0u;
+};
+
+struct GpuMassiveCrowdStepCompletedEvent {
+	uint64_t stepIndex = 0ull;
+	uint32_t activeGpuAgents = 0u;
+	uint32_t activeCpuHeroes = 0u;
+	uint32_t promotedCount = 0u;
+	uint32_t demotedCount = 0u;
+	uint32_t dualOwnedCount = 0u;
+	float gpuStepMs = 0.0f;
+};
+
+struct GpuMassiveCrowdStepReport {
+	double gpuStepMs = 0.0;
+	uint32_t activeGpuAgents = 0u;
+	uint32_t activeCpuHeroes = 0u;
+	uint32_t promotedThisStep = 0u;
+	uint32_t demotedThisStep = 0u;
+	uint32_t gpuPromotedMaskCount = 0u;
+	uint32_t dualOwnedCount = 0u;
+	bool oneOwnerInvariantVerified = false;
+	uint64_t totalGpuDispatches = 0ull;
+};
+
 struct GpuMassiveCrowdRuntime {
 	engine::ai::frontier::GpuMassiveCrowdSimConfig config{};
 	engine::ai::frontier::CrowdHeroBridge heroBridge;
+#if defined( __OBJC__ ) && defined( __APPLE__ )
+	engine::ai::frontier::GpuMassiveCrowdSimRunner gpuRunner{};
+#endif
+	bool gpuInitialized = false;
+	uint32_t activeGpuAgentCount = 0u;
+	uint32_t pendingThreatCount = 0u;
+	engine::ai::frontier::CrowdFloat2 cameraPosXZ{ 0.0f, 0.0f };
+	float heroMassKg = 75.0f;
+	uint64_t gpuDispatchesCompleted = 0ull;
+	GpuMassiveCrowdStepReport lastStepReport{};
+	engine::ai::CrowdSteeringSystem* boundCpuCrowd = nullptr;
+	engine::tick::DomainId workerDomainId = engine::events::kGlobalDomain;
+	engine::events::EventCursor<GpuMassiveCrowdWakeEvent> wakeCursor{};
+	uint64_t workerTicksExecuted = 0ull;
 
 	explicit GpuMassiveCrowdRuntime( const engine::ai::frontier::GpuMassiveCrowdSimConfig& cfg )
 		: config( cfg ), heroBridge( cfg ) {}
+
+	[[nodiscard]] bool isGpuReady() const noexcept {
+#if defined( __OBJC__ ) && defined( __APPLE__ )
+		return gpuInitialized && gpuRunner.isReady();
+#else
+		return false;
+#endif
+	}
+
+	void setCameraAndCrowdTarget( engine::ai::frontier::CrowdFloat2 camXZ,
+								  engine::ai::CrowdSteeringSystem* cpuCrowd,
+								  float massKg = 75.0f ) noexcept {
+		cameraPosXZ = camXZ;
+		boundCpuCrowd = cpuCrowd;
+		heroMassKg = massKg;
+	}
+
+#if defined( __OBJC__ ) && defined( __APPLE__ )
+	[[nodiscard]] StudioResult<bool> initializeGpu( id<MTLDevice> device, id<MTLCommandQueue> queue = nil,
+													id<MTLLibrary> crowdLibrary = nil,
+													uint32_t maxAgentsOverride = 0u,
+													std::string_view engineRoot = "OrraMetal" ) {
+		if ( device == nil ) {
+			return studioErr<bool>( StudioError{ StudioErrorCode::InvalidArgument,
+												 "AiAndGameplayStudio.GpuMassiveCrowd",
+												 "initializeGpu requires a non-nil MTLDevice" } );
+		}
+		id<MTLCommandQueue> effQueue = ( queue != nil ) ? queue : [device newCommandQueue];
+		if ( effQueue == nil ) {
+			return studioErr<bool>( StudioError{ StudioErrorCode::AiFailure,
+												 "AiAndGameplayStudio.GpuMassiveCrowd",
+												 "Failed to create MTLCommandQueue for GpuMassiveCrowdSimRunner" } );
+		}
+		id<MTLLibrary> effLib = crowdLibrary;
+		if ( effLib == nil ) {
+			const std::string hdrPath =
+				std::string( engineRoot ) + "/Engine/AI/Frontier/GpuMassiveCrowdSim.h";
+			const std::string mtlPath =
+				std::string( engineRoot ) + "/Engine/AI/Frontier/GpuMassiveCrowdSim.metal";
+			NSError* readErr = nil;
+			NSString* hdrSrc = [NSString stringWithContentsOfFile:[NSString stringWithUTF8String:hdrPath.c_str()]
+														 encoding:NSUTF8StringEncoding
+															error:&readErr];
+			NSString* mtlSrc = [NSString stringWithContentsOfFile:[NSString stringWithUTF8String:mtlPath.c_str()]
+														 encoding:NSUTF8StringEncoding
+															error:&readErr];
+			if ( hdrSrc == nil || mtlSrc == nil ) {
+				return studioErr<bool>( StudioError{
+					StudioErrorCode::AiFailure, "AiAndGameplayStudio.GpuMassiveCrowd",
+					"Failed to read GpuMassiveCrowdSim.{h,metal} under " + std::string( engineRoot ) } );
+			}
+			NSString* combined = [NSString
+				stringWithFormat:@"#define ORRA_GPU_MASSIVE_CROWD_SIM_H_INCLUDED 1\n%@\n%@", hdrSrc, mtlSrc];
+			MTLCompileOptions* opts = [[MTLCompileOptions alloc] init];
+			opts.languageVersion = MTLLanguageVersion3_1;
+			NSError* compileErr = nil;
+			effLib = [device newLibraryWithSource:combined options:opts error:&compileErr];
+			if ( effLib == nil ) {
+				const char* msg = ( compileErr != nil && compileErr.localizedDescription != nil )
+									  ? compileErr.localizedDescription.UTF8String
+									  : "Metal compilation error";
+				return studioErr<bool>( StudioError{ StudioErrorCode::AiFailure,
+													 "AiAndGameplayStudio.GpuMassiveCrowd",
+													 std::string( "Failed to compile GpuMassiveCrowdSim.metal: " ) +
+														 msg } );
+			}
+		}
+		if ( !gpuRunner.init( device, effQueue, effLib, config, maxAgentsOverride ) ) {
+			gpuInitialized = false;
+			return studioErr<bool>( StudioError{ StudioErrorCode::AiFailure,
+												 "AiAndGameplayStudio.GpuMassiveCrowd",
+												 "GpuMassiveCrowdSimRunner::init failed" } );
+		}
+		gpuInitialized = true;
+		return studioOk<bool>( true );
+	}
+
+	[[nodiscard]] StudioResult<uint32_t>
+	uploadAgents( std::span<const engine::ai::frontier::FrontierCrowdAgent> agents ) {
+		if ( !isGpuReady() ) {
+			return studioErr<uint32_t>( StudioError{ StudioErrorCode::NotInitialized,
+													 "AiAndGameplayStudio.GpuMassiveCrowd",
+													 "Call initializeGpu() before uploadAgents()" } );
+		}
+		if ( !gpuRunner.uploadAgents( agents ) ) {
+			return studioErr<uint32_t>( StudioError{ StudioErrorCode::InvalidArgument,
+													 "AiAndGameplayStudio.GpuMassiveCrowd",
+													 "Agent count exceeds GpuMassiveCrowdSimRunner capacity" } );
+		}
+		activeGpuAgentCount = static_cast<uint32_t>( agents.size() );
+		return studioOk<uint32_t>( activeGpuAgentCount );
+	}
+
+	[[nodiscard]] StudioResult<bool> uploadFlowField( std::span<const uint32_t> packedHalf2 ) {
+		if ( !isGpuReady() ) {
+			return studioErr<bool>( StudioError{ StudioErrorCode::NotInitialized,
+												 "AiAndGameplayStudio.GpuMassiveCrowd",
+												 "Call initializeGpu() before uploadFlowField()" } );
+		}
+		if ( !gpuRunner.uploadFlowField( packedHalf2 ) ) {
+			return studioErr<bool>( StudioError{ StudioErrorCode::InvalidArgument,
+												 "AiAndGameplayStudio.GpuMassiveCrowd",
+												 "Flow field span size does not match flowGridWidth * flowGridHeight" } );
+		}
+		return studioOk<bool>( true );
+	}
+
+	[[nodiscard]] StudioResult<uint32_t>
+	uploadThreats( std::span<const engine::ai::frontier::CrowdThreatImpulse> threats ) {
+		if ( !isGpuReady() ) {
+			return studioErr<uint32_t>( StudioError{ StudioErrorCode::NotInitialized,
+													 "AiAndGameplayStudio.GpuMassiveCrowd",
+													 "Call initializeGpu() before uploadThreats()" } );
+		}
+		if ( !gpuRunner.uploadThreats( threats ) ) {
+			return studioErr<uint32_t>( StudioError{ StudioErrorCode::InvalidArgument,
+													 "AiAndGameplayStudio.GpuMassiveCrowd",
+													 "Threat count exceeds configured max_threat_impulses" } );
+		}
+		pendingThreatCount = static_cast<uint32_t>( threats.size() );
+		return studioOk<uint32_t>( pendingThreatCount );
+	}
+
+	// Executes live Metal 3.1 GPU massive crowd simulation, applies CPU->GPU demotions,
+	// synchronizes GPU->CPU promotions into `cpuCrowd` via `CrowdHeroBridge`, and verifies
+	// the strict one-owner-per-agent invariant (zero agents simulated by both GPU and CPU!).
+	[[nodiscard]] StudioResult<GpuMassiveCrowdStepReport>
+	stepGpuAndSyncHeroes( float dtSec, engine::ai::frontier::CrowdFloat2 camXZ,
+						  engine::ai::CrowdSteeringSystem& cpuCrowd, float massKg = 75.0f,
+						  uint32_t threatCountOverride = 0xFFFFFFFFu ) {
+		if ( !isGpuReady() ) {
+			return studioErr<GpuMassiveCrowdStepReport>( StudioError{
+				StudioErrorCode::NotInitialized, "AiAndGameplayStudio.GpuMassiveCrowd",
+				"GpuMassiveCrowdSimRunner is not initialized; call enableGpuMassiveCrowdGpu() or initializeGpu()" } );
+		}
+		cameraPosXZ = camXZ;
+		boundCpuCrowd = &cpuCrowd;
+		heroMassKg = massKg;
+
+		// 1. Hand demoted CPU heroes cleanly back to GPU ownership before this step runs.
+		const auto pendingDemotes = heroBridge.pendingDemotions();
+		const uint32_t demoteCount = static_cast<uint32_t>( pendingDemotes.size() );
+		if ( demoteCount > 0u ) {
+			if ( !gpuRunner.uploadDemotions( pendingDemotes, true ) ) {
+				return studioErr<GpuMassiveCrowdStepReport>( StudioError{
+					StudioErrorCode::AiFailure, "AiAndGameplayStudio.GpuMassiveCrowd",
+					"Failed to upload pending hero demotions to GPU crowd runner" } );
+			}
+			heroBridge.clearPendingDemotions();
+		}
+
+		const uint32_t effThreats =
+			( threatCountOverride == 0xFFFFFFFFu ) ? pendingThreatCount : threatCountOverride;
+		const auto params = engine::ai::frontier::makeGpuCrowdSimParams(
+			config, activeGpuAgentCount, dtSec, camXZ, effThreats, demoteCount,
+			engine::ai::frontier::CrowdCorridorBounds{}, engine::ai::frontier::CrowdFloat2{ 0.0f, 0.0f },
+			gpuRunner.maxAgents() );
+
+		// 2. Live Metal 3.1 GPU dispatch (all 8 deterministic crowd passes).
+		const double gpuMs = gpuRunner.stepGpu( params );
+		if ( gpuMs < 0.0 ) {
+			return studioErr<GpuMassiveCrowdStepReport>( StudioError{
+				StudioErrorCode::AiFailure, "AiAndGameplayStudio.GpuMassiveCrowd",
+				"GpuMassiveCrowdSimRunner::stepGpu failed to execute Metal command buffer" } );
+		}
+		++gpuDispatchesCompleted;
+		if ( effThreats > 0u && gpuRunner.submissionStats().lastThreatConsumedCount >= effThreats ) {
+			pendingThreatCount = 0u;
+		}
+
+		// 3. Observable GPU -> CPU promotion handoff and CPU -> GPU demotion staging.
+		const uint32_t promotedBefore = static_cast<uint32_t>( heroBridge.activeHeroes().size() );
+		gpuRunner.syncHeroBridge( heroBridge, cpuCrowd, camXZ, massKg );
+		const uint32_t activeCpuHeroes = static_cast<uint32_t>( heroBridge.activeHeroes().size() );
+		const uint32_t newlyPromoted =
+			( activeCpuHeroes > promotedBefore ) ? ( activeCpuHeroes - promotedBefore ) : 0u;
+
+		// 4. Verify strict one-owner-per-agent invariant in O(activeCpuHeroes) on normal play:
+		//    every CPU-owned hero MUST have kCrowdFlagPromotedHero set in GPU state so GPU skips simulating it!
+		uint32_t dualOwned = 0u;
+		uint32_t gpuMasked = 0u;
+		const auto* gpuAgents = gpuRunner.agentsPtr();
+		const auto* idToSlot = gpuRunner.agentIdToSlotPtr();
+		if ( gpuAgents != nullptr && idToSlot != nullptr ) {
+			for ( const auto& h : heroBridge.activeHeroes() ) {
+				if ( h.agentId < gpuRunner.maxAgents() ) {
+					const uint32_t slot = idToSlot[h.agentId];
+					if ( slot < activeGpuAgentCount &&
+						 ( gpuAgents[slot].flags & engine::ai::frontier::kCrowdFlagPromotedHero ) != 0u ) {
+						++gpuMasked;
+					} else {
+						++dualOwned;
+					}
+				} else {
+					++dualOwned;
+				}
+			}
+		}
+
+		GpuMassiveCrowdStepReport rep{};
+		rep.gpuStepMs = gpuMs;
+		rep.activeGpuAgents = activeGpuAgentCount;
+		rep.activeCpuHeroes = activeCpuHeroes;
+		rep.promotedThisStep = newlyPromoted;
+		rep.demotedThisStep = demoteCount;
+		rep.gpuPromotedMaskCount = gpuMasked;
+		rep.dualOwnedCount = dualOwned;
+		rep.oneOwnerInvariantVerified = ( dualOwned == 0u );
+		rep.totalGpuDispatches = gpuDispatchesCompleted;
+		lastStepReport = rep;
+		return studioOk<GpuMassiveCrowdStepReport>( rep );
+	}
+
+	// Explicit O(N) diagnostic audit scanning every GPU agent slot (kept off normal play hot path!).
+	[[nodiscard]] bool auditAllGpuAgentsOneOwner( uint32_t* outTotalGpuMasked = nullptr,
+												  uint32_t* outDualOwned = nullptr ) const noexcept {
+		uint32_t totalMasked = 0u;
+		uint32_t dualOwned = 0u;
+		const auto* gpuAgents = gpuRunner.agentsPtr();
+		const auto* idToSlot = gpuRunner.agentIdToSlotPtr();
+		if ( gpuAgents != nullptr && idToSlot != nullptr ) {
+			for ( uint32_t i = 0u; i < activeGpuAgentCount; ++i ) {
+				if ( ( gpuAgents[i].flags & engine::ai::frontier::kCrowdFlagPromotedHero ) != 0u ) {
+					++totalMasked;
+				}
+			}
+			for ( const auto& h : heroBridge.activeHeroes() ) {
+				if ( h.agentId < gpuRunner.maxAgents() ) {
+					const uint32_t slot = idToSlot[h.agentId];
+					if ( slot >= activeGpuAgentCount ||
+						 ( gpuAgents[slot].flags & engine::ai::frontier::kCrowdFlagPromotedHero ) == 0u ) {
+						++dualOwned;
+					}
+				} else {
+					++dualOwned;
+				}
+			}
+		}
+		if ( outTotalGpuMasked != nullptr ) {
+			*outTotalGpuMasked = totalMasked;
+		}
+		if ( outDualOwned != nullptr ) {
+			*outDualOwned = dualOwned;
+		}
+		return dualOwned == 0u && totalMasked == static_cast<uint32_t>( heroBridge.activeHeroes().size() );
+	}
+#endif
+
+	// Registers a paced, wake-on-work SystemScheduler worker using the shared application domain allocator.
+	// Sleeps with 0 idle ticks when no GPU agents are active or GPU runner is uninitialized.
+	engine::tick::DomainId registerWorkerWithScheduler(
+		engine::tick::SystemScheduler& scheduler, engine::events::EventBus& bus,
+		engine::ai::CrowdSteeringSystem* cpuCrowd,
+		engine::tick::DomainId domainId = engine::events::kGlobalDomain, uint32_t pumpHz = 60u ) {
+		domainId = scheduler.resolveApplicationDomain( "GpuMassiveCrowdWorker", domainId );
+		workerDomainId = domainId;
+		boundCpuCrowd = cpuCrowd;
+		bus.registerEvent<GpuMassiveCrowdWakeEvent>();
+		bus.registerEvent<GpuMassiveCrowdStepCompletedEvent>();
+		wakeCursor = bus.subscribe<GpuMassiveCrowdWakeEvent>();
+		bus.wakeDomainOn<GpuMassiveCrowdWakeEvent>( domainId );
+
+		engine::tick::DomainConfig dc{};
+		dc.id = domainId;
+		dc.name = "GpuMassiveCrowdWorker";
+		dc.mode = engine::tick::TickMode::FixedRate;
+		dc.rate = engine::tick::TickRate::hz( std::max<uint32_t>( 1u, pumpHz ) );
+		dc.substeps = 1u;
+		dc.maxCatchUpSteps = 2u;
+		dc.priority = 42u;
+		dc.reads = engine::tick::mask( engine::tick::Resource::EntityStructure );
+		dc.writes = engine::tick::mask( engine::tick::Resource::AiWorldState );
+		dc.startAsleep = true;
+		dc.parallelSafe = false;
+
+		GpuMassiveCrowdRuntime* self = this;
+		scheduler.registerEffectDomain(
+			dc, engine::fx::defer<engine::tick::TickOutcome, engine::tick::TickError, engine::tick::TickEnv>(
+					[self]( const engine::tick::TickEnv& env )
+						-> engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError> {
+						const auto& clk = env.template get<engine::tick::TickClockView>();
+						const auto& evRt = env.template get<engine::events::EventRuntime>();
+						(void)clk;
+						if ( evRt.bus != nullptr ) {
+							(void)evRt.bus->drainEach(
+								self->wakeCursor,
+								[self]( const engine::events::EventEnvelope<GpuMassiveCrowdWakeEvent>& w ) noexcept {
+									self->cameraPosXZ = engine::ai::frontier::CrowdFloat2{ w.payload.cameraXCm,
+																						   w.payload.cameraZCm };
+									if ( w.payload.threatCount > 0u ) {
+										self->pendingThreatCount = w.payload.threatCount;
+									}
+								} );
+						}
+						++self->workerTicksExecuted;
+#if defined( __OBJC__ ) && defined( __APPLE__ )
+						if ( !self->isGpuReady() || self->activeGpuAgentCount == 0u ||
+							 self->boundCpuCrowd == nullptr ) {
+							return engine::fx::Result<engine::tick::TickOutcome,
+													  engine::tick::TickError>::success(
+								engine::tick::TickOutcome::sleepUntilEvent() );
+						}
+						const float dtSec = static_cast<float>( clk.dtNs ) * 1e-9f;
+						auto stepRes = self->stepGpuAndSyncHeroes( dtSec, self->cameraPosXZ, *self->boundCpuCrowd,
+																   self->heroMassKg );
+						if ( !stepRes ) {
+							return engine::fx::Result<engine::tick::TickOutcome,
+													  engine::tick::TickError>::failure(
+								engine::tick::TickError::domainFault( self->workerDomainId, 1u ) );
+						}
+						const auto& rep = stepRes.value();
+						if ( evRt.bus != nullptr ) {
+							(void)engine::events::emit<GpuMassiveCrowdStepCompletedEvent>(
+								GpuMassiveCrowdStepCompletedEvent{
+									rep.totalGpuDispatches, rep.activeGpuAgents, rep.activeCpuHeroes,
+									rep.promotedThisStep, rep.demotedThisStep, rep.dualOwnedCount,
+									static_cast<float>( rep.gpuStepMs ) } )
+								.run( evRt );
+						}
+						return engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>::success(
+							engine::tick::TickOutcome::keepRunning() );
+#else
+						return engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>::success(
+							engine::tick::TickOutcome::sleepUntilEvent() );
+#endif
+					} ) );
+		return domainId;
+	}
 };
 
 struct EncounterAuditorRuntime {
@@ -928,6 +1300,27 @@ public:
 		}
 		return studioOk<GpuMassiveCrowdRuntime*>( gpuMassiveCrowd_.get() );
 	}
+#if defined( __OBJC__ ) && defined( __APPLE__ )
+	// Supported Metal 3.1 GPU opt-in: constructs GpuMassiveCrowdRuntime AND initializes live
+	// GpuMassiveCrowdSimRunner on `device`, failing explicitly if Metal compilation/allocation fails.
+	[[nodiscard]] StudioResult<GpuMassiveCrowdRuntime*>
+	enableGpuMassiveCrowdGpu( id<MTLDevice> device, id<MTLCommandQueue> queue = nil,
+							  id<MTLLibrary> crowdLibrary = nil, uint32_t maxAgentsOverride = 0u,
+							  std::string_view engineRoot = "OrraMetal" ) {
+		auto base = enableGpuMassiveCrowd();
+		if ( !base ) {
+			return base;
+		}
+		if ( !base.value()->isGpuReady() ) {
+			auto initRes =
+				base.value()->initializeGpu( device, queue, crowdLibrary, maxAgentsOverride, engineRoot );
+			if ( !initRes ) {
+				return studioErr<GpuMassiveCrowdRuntime*>( std::move( initRes ).error() );
+			}
+		}
+		return base;
+	}
+#endif
 	[[nodiscard]] bool hasGpuMassiveCrowd() const noexcept { return gpuMassiveCrowd_ != nullptr; }
 	[[nodiscard]] GpuMassiveCrowdRuntime* gpuMassiveCrowd() noexcept { return gpuMassiveCrowd_.get(); }
 	[[nodiscard]] const GpuMassiveCrowdRuntime* gpuMassiveCrowd() const noexcept {

@@ -370,6 +370,7 @@ class AudioStudio {
 	engine::audio::ProceduralFoleyConfig foleyCfg_{};
 	engine::audio::DynamicMixAndMusicConfig mixCfg_{};
 	engine::audio::AudioStreamDecoderConfig streamCfg_{};
+	engine::audio::AudioCodecsConfig codecsCfg_{};
 	engine::audio::frontier::HardwareRtAcousticsConfig rtAcousticsCfg_{};
 	engine::audio::frontier::PartitionedConvolutionAndVocalSynthConfig convVocalCfg_{};
 	engine::audio::frontier::GenerativeMusicLipSyncAndMediumAudioConfig genAudioCfg_{};
@@ -398,6 +399,7 @@ class AudioStudio {
 	engine::audio::DynamicMixGraph mixGraph_{};
 	engine::audio::AdaptiveMusicDirector musicDirector_{};
 	engine::audio::AudioStreamPool streamPool_{};
+	engine::audio::DecodedVoicePool decodedVoices_{};
 #ifdef __OBJC__
 	engine::audio::frontier::HardwareRtAcousticsEngine hwRtAcoustics_{};
 #endif
@@ -438,6 +440,12 @@ class AudioStudio {
 	std::vector<float> musicRScratch_{};
 	std::vector<float> dspLScratch_{};
 	std::vector<float> dspRScratch_{};
+	uint32_t maxDecodedChannels_ = 32u;
+	std::vector<float> decodedVoiceInterleavedScratch_{};
+	engine::audio::DynamicHoaSoundfieldBus decodedVoiceHoaBus_{};
+	std::array<float*, engine::audio::kHoaMaxChannels> decodedVoicePlanarPtrs_{};
+	std::vector<float> decodedVoiceLScratch_{};
+	std::vector<float> decodedVoiceRScratch_{};
 
 	// RT-thread owned active foley state (mutated ONLY when draining AudioRtCommandRing!)
 	engine::audio::ScrapeContactInput activeScrape_{};
@@ -449,6 +457,7 @@ class AudioStudio {
 	bool initialized_ = false;
 	uint32_t nextImpactSeed_ = 1u;
 	engine::units::Pos3Meters lastListenerPosM_{};
+	engine::audio::ListenerState lastListenerState_{};
 
 	[[nodiscard]] engine::audio::VoiceSpatialParams
 	makeImpactSpatial( engine::units::Pos3Meters posM, engine::units::Joules energy,
@@ -678,6 +687,15 @@ public:
 		}
 		streamCfg_ = std::move( stmRes ).value();
 
+		auto cdRes = engine::audio::AudioCodecsConfig::loadDefaultConfig( registry );
+		if ( cdRes ) {
+			codecsCfg_ = *cdRes.value();
+		} else if ( cdRes.error().code == engine::core::ConfigErrorCode::FileNotFound ) {
+			codecsCfg_ = engine::audio::AudioCodecsConfig{};
+		} else {
+			return studioConfigErr<engine::fx::Unit>( "AudioStudio.AudioCodecs", std::move( cdRes ).error() );
+		}
+
 		auto rtRes = engine::core::loadConfig<engine::audio::frontier::HardwareRtAcousticsConfig>( registry );
 		if ( !rtRes ) {
 			return studioConfigErr<engine::fx::Unit>( "AudioStudio", std::move( rtRes ).error() );
@@ -710,6 +728,7 @@ public:
 		mixGraph_.init( mixCfg_ );
 		musicDirector_.init( mixCfg_ );
 		streamPool_.init( streamCfg_ );
+		decodedVoices_.init( streamCfg_, codecsCfg_ );
 		if ( studioCfg_.enableConvolutionReverb ) {
 			convReverb_.init( convVocalCfg_ );
 		}
@@ -728,6 +747,18 @@ public:
 		musicRScratch_.assign( maxBlockFrames_, 0.0f );
 		dspLScratch_.assign( maxBlockFrames_, 0.0f );
 		dspRScratch_.assign( maxBlockFrames_, 0.0f );
+		maxDecodedChannels_ = std::max<uint32_t>( 32u, codecsCfg_.maxChannels );
+		decodedVoiceInterleavedScratch_.assign( size_t( maxBlockFrames_ ) * maxDecodedChannels_, 0.0f );
+		decodedVoiceHoaBus_.init( maxBlockFrames_ );
+		for ( uint32_t c = 0u; c < engine::audio::kHoaMaxChannels; ++c ) {
+			decodedVoicePlanarPtrs_[c] = decodedVoiceHoaBus_.channelPtr( c );
+		}
+		decodedVoiceLScratch_.assign( maxBlockFrames_, 0.0f );
+		decodedVoiceRScratch_.assign( maxBlockFrames_, 0.0f );
+		lastListenerState_ = engine::audio::ListenerState{};
+		lastListenerState_.forward = simd_make_float3( 1.0f, 0.0f, 0.0f );
+		lastListenerState_.up = simd_make_float3( 0.0f, 0.0f, 1.0f );
+		lastListenerState_.right = simd_make_float3( 0.0f, -1.0f, 0.0f );
 
 		scrapeActive_ = false;
 		whooshActive_ = false;
@@ -1056,6 +1087,14 @@ public:
 		l.velMps = velMps.raw();
 		l.forward = forward;
 		l.up = up;
+		const float fwdLen = simd_length( forward );
+		const simd_float3 fwdNorm = ( fwdLen > 1e-6f ) ? ( forward / fwdLen ) : simd_make_float3( 1.0f, 0.0f, 0.0f );
+		const float upLen = simd_length( up );
+		const simd_float3 upNorm = ( upLen > 1e-6f ) ? ( up / upLen ) : simd_make_float3( 0.0f, 0.0f, 1.0f );
+		const simd_float3 rawRight = simd_cross( fwdNorm, upNorm );
+		const float rightLen = simd_length( rawRight );
+		l.right = ( rightLen > 1e-6f ) ? ( rawRight / rightLen ) : simd_make_float3( 0.0f, -1.0f, 0.0f );
+		lastListenerState_ = l;
 		auto res = spatialEngine_->setListener( l );
 		if ( !res ) {
 			return studioErr<engine::fx::Unit>( StudioError{
@@ -1357,6 +1396,191 @@ public:
 		(void)rtCmdRing_.push( cmd );
 	}
 
+	// ---- Decoded Multi-Format File / Memory Voices (WAV, FLAC, Ogg/Vorbis, AAC/M4A, ALAC, CAF, AIFF) ----
+	// Wires AudioCodecs -> DecodedVoicePool -> AcousticPropagationEngine / HrtfAmbisonicsDecoder
+	// -> DynamicMixGraph (and direct N-channel processMultichannelDecodedRtBlock) with bit-verified
+	// multichannel unity PCM parity, exact seek/loop boundaries, bounded voice scaling,
+	// and strictly 0 audio-callback heap allocations!
+
+	[[nodiscard]] engine::audio::AudioCodecResult<engine::audio::DecodedVoiceHandle>
+	playDecodedFile( const std::filesystem::path& filePath,
+					 engine::audio::MixBusId bus = engine::audio::MixBusId::Ambient, float gain = 1.0f,
+					 bool looping = false, uint64_t loopStartFrame = 0ull, uint64_t loopEndFrame = 0ull,
+					 bool primeRing = true, engine::events::EventBus* wakeBus = nullptr,
+					 engine::events::SimTimeNs wakeAtNs = 0u,
+					 engine::audio::AudioChannelLayout layoutOverride =
+						 engine::audio::AudioChannelLayout::Unknown ) {
+		if ( !initialized_ ) {
+			return engine::audio::audioCodecErr<engine::audio::DecodedVoiceHandle>(
+				engine::audio::AudioCodecErrorCode::CorruptHeader,
+				engine::audio::AudioContainerFormat::Unknown, 0u, "AudioStudio is not initialized" );
+		}
+		engine::audio::DecodedVoiceParams p{};
+		p.mixBusIndex = static_cast<uint8_t>( bus );
+		p.gain = gain;
+		p.splDb = 76.0f;
+		p.spatialized = false;
+		p.looping = looping;
+		p.loopStartFrame = loopStartFrame;
+		p.loopEndFrame = loopEndFrame;
+		p.primeRing = primeRing;
+		p.layoutOverride = layoutOverride;
+		return decodedVoices_.openVoiceFile( filePath, p, wakeBus, wakeAtNs );
+	}
+
+	[[nodiscard]] engine::audio::AudioCodecResult<engine::audio::DecodedVoiceHandle>
+	playDecodedBytes( std::vector<uint8_t> encodedBytes, std::string_view hint = {},
+					  engine::audio::MixBusId bus = engine::audio::MixBusId::Ambient, float gain = 1.0f,
+					  bool looping = false, uint64_t loopStartFrame = 0ull, uint64_t loopEndFrame = 0ull,
+					  bool primeRing = true, engine::events::EventBus* wakeBus = nullptr,
+					  engine::events::SimTimeNs wakeAtNs = 0u,
+					  engine::audio::AudioChannelLayout layoutOverride =
+						  engine::audio::AudioChannelLayout::Unknown ) {
+		if ( !initialized_ ) {
+			return engine::audio::audioCodecErr<engine::audio::DecodedVoiceHandle>(
+				engine::audio::AudioCodecErrorCode::CorruptHeader,
+				engine::audio::AudioContainerFormat::Unknown, 0u, "AudioStudio is not initialized" );
+		}
+		engine::audio::DecodedVoiceParams p{};
+		p.mixBusIndex = static_cast<uint8_t>( bus );
+		p.gain = gain;
+		p.splDb = 76.0f;
+		p.spatialized = false;
+		p.looping = looping;
+		p.loopStartFrame = loopStartFrame;
+		p.loopEndFrame = loopEndFrame;
+		p.primeRing = primeRing;
+		p.layoutOverride = layoutOverride;
+		return decodedVoices_.openVoiceBytes( std::move( encodedBytes ), hint, p, wakeBus, wakeAtNs );
+	}
+
+	[[nodiscard]] engine::audio::AudioCodecResult<engine::audio::DecodedVoiceHandle>
+	playSpatialDecodedFile( const std::filesystem::path& filePath, engine::units::Pos3Meters posM,
+							engine::audio::MixBusId bus = engine::audio::MixBusId::Ambient,
+							float gain = 1.0f, float refDistanceM = 1.5f, float maxDistanceM = 60.0f,
+							float rolloff = 1.0f, bool looping = false, bool primeRing = true,
+							engine::events::EventBus* wakeBus = nullptr,
+							engine::events::SimTimeNs wakeAtNs = 0u,
+							const engine::audio::DynamicRoomEstimate* roomOpt = nullptr ) {
+		if ( !initialized_ ) {
+			return engine::audio::audioCodecErr<engine::audio::DecodedVoiceHandle>(
+				engine::audio::AudioCodecErrorCode::CorruptHeader,
+				engine::audio::AudioContainerFormat::Unknown, 0u, "AudioStudio is not initialized" );
+		}
+		const simd_float3 posCm = posM.toCm().raw();
+		engine::audio::DecodedVoiceParams p{};
+		p.mixBusIndex = static_cast<uint8_t>( bus );
+		p.gain = gain;
+		p.splDb = 80.0f;
+		p.spatialized = true;
+		p.posCm = { posCm.x, posCm.y, posCm.z };
+		p.refDistanceM = refDistanceM;
+		p.maxDistanceM = maxDistanceM;
+		p.rolloff = rolloff;
+		p.looping = looping;
+		p.primeRing = primeRing;
+		auto res = decodedVoices_.openVoiceFile( filePath, p, wakeBus, wakeAtNs );
+		if ( res ) {
+			(void)updateDecodedVoiceSpatial( res.value(), posM, roomOpt );
+		}
+		return res;
+	}
+
+	[[nodiscard]] engine::audio::AudioCodecResult<engine::audio::DecodedVoiceHandle>
+	playSpatialDecodedBytes( std::vector<uint8_t> encodedBytes, std::string_view hint,
+							 engine::units::Pos3Meters posM,
+							 engine::audio::MixBusId bus = engine::audio::MixBusId::Ambient,
+							 float gain = 1.0f, float refDistanceM = 1.5f, float maxDistanceM = 60.0f,
+							 float rolloff = 1.0f, bool looping = false, bool primeRing = true,
+							 engine::events::EventBus* wakeBus = nullptr,
+							 engine::events::SimTimeNs wakeAtNs = 0u,
+							 const engine::audio::DynamicRoomEstimate* roomOpt = nullptr ) {
+		if ( !initialized_ ) {
+			return engine::audio::audioCodecErr<engine::audio::DecodedVoiceHandle>(
+				engine::audio::AudioCodecErrorCode::CorruptHeader,
+				engine::audio::AudioContainerFormat::Unknown, 0u, "AudioStudio is not initialized" );
+		}
+		const simd_float3 posCm = posM.toCm().raw();
+		engine::audio::DecodedVoiceParams p{};
+		p.mixBusIndex = static_cast<uint8_t>( bus );
+		p.gain = gain;
+		p.splDb = 80.0f;
+		p.spatialized = true;
+		p.posCm = { posCm.x, posCm.y, posCm.z };
+		p.refDistanceM = refDistanceM;
+		p.maxDistanceM = maxDistanceM;
+		p.rolloff = rolloff;
+		p.looping = looping;
+		p.primeRing = primeRing;
+		auto res = decodedVoices_.openVoiceBytes( std::move( encodedBytes ), hint, p, wakeBus, wakeAtNs );
+		if ( res ) {
+			(void)updateDecodedVoiceSpatial( res.value(), posM, roomOpt );
+		}
+		return res;
+	}
+
+	// Evaluates AcousticPropagationEngine (raytraced occlusion + portal diffraction + arrival direction)
+	// and updates the decoded voice's lock-free stereo panning, attenuation & occlusion LPF!
+	engine::audio::AcousticPropagationResult
+	updateDecodedVoiceSpatial( const engine::audio::DecodedVoiceHandle& handle,
+							   engine::units::Pos3Meters posM,
+							   const engine::audio::DynamicRoomEstimate* roomOpt = nullptr ) noexcept {
+		engine::audio::AcousticPropagationResult prop{};
+		if ( !initialized_ || !handle.valid() ) {
+			return prop;
+		}
+		engine::audio::AcousticSourceQuery q{};
+		q.sourceId = handle.slot;
+		q.posCm = posM.toCm().raw();
+		q.sourcePowerDbSpl = decodedVoices_.voiceSplDb( handle.slot );
+		prop = propagationEngine_.evaluateSource( q, lastListenerState_.posCm, roomOpt );
+
+		const simd_float3 arrivalRaw =
+			( simd_length( prop.diffractedDir ) > 1e-4f ) ? prop.diffractedDir : prop.directDir;
+		const float arrivalLen = simd_length( arrivalRaw );
+		const simd_float3 arrivalDir =
+			( arrivalLen > 1e-6f ) ? ( arrivalRaw / arrivalLen ) : simd_make_float3( 1.0f, 0.0f, 0.0f );
+
+		engine::audio::DecodedVoiceSpatialUpdate sp{};
+		sp.distanceM = prop.apparentDistanceM;
+		sp.panMinus1To1 = std::clamp( simd_dot( arrivalDir, lastListenerState_.right ), -1.0f, 1.0f );
+		sp.directTransmission01 = prop.directTransmission01;
+		sp.diffractionGain01 = prop.diffractionGain01;
+		sp.occlusion01 = prop.occlusion01;
+		sp.sampleRateHz = studioCfg_.sampleRateHz;
+		decodedVoices_.updateVoiceSpatial( handle, sp );
+		return prop;
+	}
+
+	bool seekDecodedVoice( const engine::audio::DecodedVoiceHandle& handle, uint64_t targetFrame,
+						   bool immediatePump = true, engine::events::EventBus* wakeBus = nullptr,
+						   engine::events::SimTimeNs wakeAtNs = 0u ) noexcept {
+		return initialized_ &&
+			   decodedVoices_.seekVoice( handle, targetFrame, immediatePump, wakeBus, wakeAtNs );
+	}
+
+	void stopDecodedVoice( const engine::audio::DecodedVoiceHandle& handle ) noexcept {
+		if ( initialized_ ) {
+			decodedVoices_.stopVoice( handle );
+		}
+	}
+
+	engine::audio::DecodedVoicePumpReport
+	pumpDecodedStreams( uint32_t maxFramesPerVoice = 0u,
+						const engine::events::EventRuntime* evRt = nullptr ) noexcept {
+		return initialized_ ? decodedVoices_.pumpIo( maxFramesPerVoice, evRt )
+							: engine::audio::DecodedVoicePumpReport{};
+	}
+
+	void registerStreamWorkerWithScheduler(
+		engine::audio::AudioStreamSchedulerWorker& worker, engine::tick::SystemScheduler& scheduler,
+		engine::events::EventBus& bus,
+		engine::tick::DomainId domainId = engine::events::kGlobalDomain,
+		uint32_t pumpHz = 60u ) {
+		worker.bindPools( &decodedVoices_, &streamPool_ );
+		worker.registerWithScheduler( scheduler, bus, domainId, pumpHz );
+	}
+
 	// ---- Hard Real-Time Audio Block Render (STRICTLY 0 HEAP ALLOCATIONS!) ----
 	// Drains SPSC game-thread commands and chunks arbitrary frame counts (e.g. 512/1024 CoreAudio
 	// callbacks) cleanly across pre-allocated scratch slices with zero silence dropouts!
@@ -1515,6 +1739,64 @@ public:
 				}
 			}
 
+			// 5b. Render active file/memory decoded streaming voices (WAV/FLAC/Ogg-Vorbis/AAC/ALAC/CAF/AIFF)
+			//     into pre-allocated scratch (strictly 0 locks & 0 heap allocs!):
+			//     - Ambisonics (1st/2nd/3rd-order ACN/SN3D) decodes full planar HOA -> HrtfAmbisonicsDecoder
+			//       binaural stereo when studioCfg_.enableHrtfAmbisonics is enabled.
+			//     - Mono/Stereo preserves bit-exact unity PCM; Quad/5.1/7.1 uses ITU-R BS.775-3 fold-down
+			//       into DynamicMixGraph (or full N-channel output via processMultichannelDecodedRtBlock).
+			if ( decodedVoices_.hasActiveVoices() ) {
+				const uint32_t maxV = decodedVoices_.maxVoices();
+				for ( uint32_t slot = 0u; slot < maxV; ++slot ) {
+					bool rendered = false;
+					if ( studioCfg_.enableHrtfAmbisonics && decodedVoices_.isVoiceAmbisonics( slot ) ) {
+						uint32_t vCh = 0u;
+						engine::audio::AudioChannelLayout vLayout =
+							engine::audio::AudioChannelLayout::Unknown;
+						const uint32_t got = decodedVoices_.renderVoicePlanarRt(
+							slot, decodedVoicePlanarPtrs_.data(), engine::audio::kHoaMaxChannels, n,
+							decodedVoiceInterleavedScratch_.data(), decodedVoiceInterleavedScratch_.size(),
+							&vCh, &vLayout, studioCfg_.sampleRateHz );
+						if ( got > 0u && vCh >= 4u ) {
+							engine::audio::HoaOrder hoaOrder = engine::audio::HoaOrder::First;
+							if ( vLayout == engine::audio::AudioChannelLayout::Ambisonics3rdOrder &&
+								 vCh >= 16u ) {
+								hoaOrder = engine::audio::HoaOrder::Third;
+							} else if ( vLayout == engine::audio::AudioChannelLayout::Ambisonics2ndOrder &&
+										vCh >= 9u ) {
+								hoaOrder = engine::audio::HoaOrder::Second;
+							}
+							hrtfDecoder_.decodeBinauralBlock( decodedVoiceHoaBus_,
+															  decodedVoiceLScratch_.data(),
+															  decodedVoiceRScratch_.data(), n, hoaOrder );
+							rendered = true;
+						}
+					} else {
+						rendered = decodedVoices_.renderVoiceStereoRt(
+							slot, decodedVoiceLScratch_.data(), decodedVoiceRScratch_.data(), n,
+							decodedVoiceInterleavedScratch_.data(),
+							decodedVoiceInterleavedScratch_.size(), studioCfg_.sampleRateHz );
+					}
+					if ( !rendered ) {
+						continue;
+					}
+					if ( studioCfg_.enableDynamicMix ) {
+						const uint8_t busIdx = std::min<uint8_t>(
+							decodedVoices_.voiceMixBusIndex( slot ),
+							static_cast<uint8_t>( engine::audio::kMixBusCount - 1u ) );
+						mixGraph_.submitBusAudio( static_cast<engine::audio::MixBusId>( busIdx ),
+												  decodedVoiceLScratch_.data(),
+												  decodedVoiceRScratch_.data(), n,
+												  decodedVoices_.voiceSplDb( slot ) );
+					} else {
+						for ( uint32_t i = 0u; i < n; ++i ) {
+							dstL[i] += decodedVoiceLScratch_[i];
+							dstR[i] += decodedVoiceRScratch_[i];
+						}
+					}
+				}
+			}
+
 			// 6. Final HDR DynamicMixGraph master mix + ITU-R BS.1770-4 LUFS + -1.0 dBTP limiter.
 			if ( studioCfg_.enableDynamicMix ) {
 				const auto chunkMix = mixGraph_.processMixBlock( dstL, dstR, n );
@@ -1572,6 +1854,86 @@ public:
 		return report;
 	}
 
+	// ---- Hard Real-Time Full-Fidelity Multichannel Audio Block Render (0 HEAP ALLOCATIONS!) ----
+	// Renders active decoded file/memory voices (WAV/PCM, FLAC, Ogg/Vorbis, AAC/M4A, ALAC, CAF, AIFF)
+	// directly into an N-channel interleaved float32 output buffer (Mono, Stereo, Quad, 5.1, 7.1,
+	// Ambisonics, or arbitrary authored channel count) — NEVER collapsing through mono ADPCM!
+	// When a single voice matches `outChannels` at unity gain, output is BIT-EXACT float32 PCM.
+	// Returns the peak count of active decoded voices mixed into the block.
+	[[nodiscard]] uint32_t processMultichannelDecodedRtBlock( float* outInterleaved, uint32_t outChannels,
+															  uint32_t frames,
+															  uint32_t targetSampleRateHz = 0u ) noexcept {
+		if ( !initialized_ || outInterleaved == nullptr || outChannels == 0u || frames == 0u ) {
+			return 0u;
+		}
+		std::memset( outInterleaved, 0, size_t( frames ) * size_t( outChannels ) * sizeof( float ) );
+		if ( !decodedVoices_.hasActiveVoices() ) {
+			return 0u;
+		}
+		const uint32_t maxV = decodedVoices_.maxVoices();
+		uint32_t mixedVoices = 0u;
+		uint32_t offset = 0u;
+		while ( offset < frames ) {
+			const uint32_t n = std::min( frames - offset, maxBlockFrames_ );
+			float* chunkDst = outInterleaved + size_t( offset ) * size_t( outChannels );
+			uint32_t chunkVoices = 0u;
+			for ( uint32_t slot = 0u; slot < maxV; ++slot ) {
+				uint32_t vCh = 0u;
+				engine::audio::AudioChannelLayout vLayout = engine::audio::AudioChannelLayout::Unknown;
+				const uint32_t got = decodedVoices_.renderVoiceMultichannelRt(
+					slot, decodedVoiceInterleavedScratch_.data(), n, decodedVoiceInterleavedScratch_.size(),
+					&vCh, &vLayout, nullptr, targetSampleRateHz );
+				if ( vCh == 0u || got == 0u ) {
+					continue;
+				}
+				const float* src = decodedVoiceInterleavedScratch_.data();
+				if ( vCh == outChannels ) {
+					const size_t total = size_t( n ) * size_t( outChannels );
+					if ( chunkVoices == 0u ) {
+						std::memcpy( chunkDst, src, total * sizeof( float ) );
+					} else {
+						for ( size_t i = 0u; i < total; ++i ) {
+							chunkDst[i] += src[i];
+						}
+					}
+				} else if ( outChannels == 2u ) {
+					for ( uint32_t f = 0u; f < n; ++f ) {
+						float l = 0.0f;
+						float r = 0.0f;
+						engine::audio::DecodedVoicePool::foldMultichannelFrameToStereo(
+							src + size_t( f ) * vCh, vCh, vLayout, l, r );
+						chunkDst[size_t( f ) * 2u] += l;
+						chunkDst[size_t( f ) * 2u + 1u] += r;
+					}
+				} else if ( vCh == 1u ) {
+					constexpr float kInvSqrt2 = 0.7071067811865475244f;
+					for ( uint32_t f = 0u; f < n; ++f ) {
+						const float m = src[f];
+						if ( outChannels == 6u || outChannels == 8u ) {
+							chunkDst[size_t( f ) * outChannels + 2u] += m;
+						} else {
+							chunkDst[size_t( f ) * outChannels] += m * kInvSqrt2;
+							if ( outChannels >= 2u ) {
+								chunkDst[size_t( f ) * outChannels + 1u] += m * kInvSqrt2;
+							}
+						}
+					}
+				} else {
+					const uint32_t copyCh = std::min( vCh, outChannels );
+					for ( uint32_t f = 0u; f < n; ++f ) {
+						for ( uint32_t c = 0u; c < copyCh; ++c ) {
+							chunkDst[size_t( f ) * outChannels + c] += src[size_t( f ) * vCh + c];
+						}
+					}
+				}
+				++chunkVoices;
+			}
+			mixedVoices = std::max( mixedVoices, chunkVoices );
+			offset += n;
+		}
+		return mixedVoices;
+	}
+
 	// ---- Direct Access to All 9 Underlying Audio Subsystems ----
 	[[nodiscard]] engine::audio::SpatialAudioEngine& spatial() noexcept { return *spatialEngine_; }
 	[[nodiscard]] engine::audio::AcousticPropagationEngine& propagation() noexcept {
@@ -1588,6 +1950,8 @@ public:
 	[[nodiscard]] engine::audio::DynamicMixGraph& mixGraph() noexcept { return mixGraph_; }
 	[[nodiscard]] engine::audio::AdaptiveMusicDirector& musicDirector() noexcept { return musicDirector_; }
 	[[nodiscard]] engine::audio::AudioStreamPool& streamPool() noexcept { return streamPool_; }
+	[[nodiscard]] engine::audio::DecodedVoicePool& decodedVoices() noexcept { return decodedVoices_; }
+	[[nodiscard]] const engine::audio::AudioCodecsConfig& codecsConfig() const noexcept { return codecsCfg_; }
 	[[nodiscard]] engine::audio::frontier::PartitionedConvolutionEngine& convolutionReverb() noexcept {
 		return convReverb_;
 	}

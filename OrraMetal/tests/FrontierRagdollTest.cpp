@@ -1373,18 +1373,9 @@ void testCrowdPoolAndConfigOverrides( const AnatomicalRagdollConstraintsConfig& 
 // ============================================================================
 
 void printAndVerifyScorecard( const RagdollScorecard& sc ) {
-	std::printf( "[6/6] Apple M5 Max 18-Core Latency & Memory Scorecard vs UE 5.9 Chaos Ragdolls:\n" );
+	std::printf( "[6/6] Apple M5 Max 18-Core Latency & Standalone Memory Scorecard:\n" );
 
-	// Documented UE 5.9 Chaos Ragdoll memory footprint (17-bone humanoid PhysicsAsset):
-	//   Per bone: FBodyInstance (~1,120 B) + Chaos::FPBDRigidParticle (~1,440 B)
-	//           + FConstraintInstance/FPBDJointConstraintHandle (~1,152 B)
-	//           + FImplicitCapsule/broadphase/PhysicalAnimation (~384 B) >= 4,096 B/bone
-	//   17-bone humanoid ragdoll: >= 69,632 B (68.0 KiB) per ragdoll (4.25 MiB for 64 ragdolls)
-	constexpr double kUe59ChaosBytesPerBone = 4096.0;
-	constexpr double kUe59ChaosBytesPerHumanoidRagdoll = kUe59ChaosBytesPerBone * 17.0;
-
-	const double heroMemRatio = kUe59ChaosBytesPerHumanoidRagdoll / std::max( 1.0, sc.heroBytesPerRagdoll );
-	const double mixedMemRatio = kUe59ChaosBytesPerHumanoidRagdoll / std::max( 1.0, sc.mixedBytesPerRagdoll );
+	constexpr double kMaxBytesPerHumanoidRagdoll = 4608.0;
 
 	const auto& topo = cpuTopology();
 	std::printf( "  Hardware              : %u physical cores (%u Super + %u Perf), %u B cache line\n",
@@ -1401,19 +1392,19 @@ void printAndVerifyScorecard( const RagdollScorecard& sc ) {
 	std::printf( "  256 Active Crowd      : 18T p50=%.1f us (config-overridden, 0 allocs)\n",
 				 sc.crowd256_18TP50Us );
 	std::printf(
-		"  Hero Ragdoll Memory   : %.1f B/ragdoll (%.1f B/bone) vs UE 5.9 %.0f B -> %.1fx LESS MEMORY!\n",
-		sc.heroBytesPerRagdoll, sc.heroBytesPerBone, kUe59ChaosBytesPerHumanoidRagdoll, heroMemRatio );
-	std::printf( "  Mixed-LOD Pool Memory : %.1f B/ragdoll vs UE 5.9 %.0f B -> %.1fx LESS MEMORY!\n",
-				 sc.mixedBytesPerRagdoll, kUe59ChaosBytesPerHumanoidRagdoll, mixedMemRatio );
+		"  Hero Ragdoll Memory   : %.1f B/ragdoll (%.1f B/bone, budget <= %.0f B/ragdoll)\n",
+		sc.heroBytesPerRagdoll, sc.heroBytesPerBone, kMaxBytesPerHumanoidRagdoll );
+	std::printf( "  Mixed-LOD Pool Memory : %.1f B/ragdoll (budget <= %.0f B/ragdoll)\n",
+				 sc.mixedBytesPerRagdoll, kMaxBytesPerHumanoidRagdoll );
 	std::printf( "  Biomechanical Proofs  : braceHead=%.2fx limp (<0.50x), dazedDelay=%.1f ms, "
 				 "selfColPen=%.3f mm, maxGetUpJump=%.4f rad\n",
 				 sc.headImpactBracedRatio, sc.dazedLatencyMs, sc.maxSelfCollisionPenMm,
 				 sc.maxGetUpAngularJumpRad );
 
-	require( heroMemRatio >= 15.0,
-			 "Even ALL-Tier0 Hero ragdolls MUST use >= 15x less memory than UE 5.9 Chaos!" );
-	require( mixedMemRatio >= 15.0,
-			 "Mixed-LOD crowd ragdoll pool MUST use >= 15x less memory than UE 5.9 Chaos!" );
+	require( sc.heroBytesPerRagdoll > 0.0 && sc.heroBytesPerRagdoll <= kMaxBytesPerHumanoidRagdoll,
+			 "ALL-Tier0 Hero ragdolls exceeded standalone 4,608 B/ragdoll budget" );
+	require( sc.mixedBytesPerRagdoll > 0.0 && sc.mixedBytesPerRagdoll <= kMaxBytesPerHumanoidRagdoll,
+			 "Mixed-LOD crowd ragdoll pool exceeded standalone 4,608 B/ragdoll budget" );
 }
 
 } // namespace

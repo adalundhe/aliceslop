@@ -108,8 +108,6 @@ struct OceanMemoryFootprint {
 	size_t rgba16fCascadeBytes = 0u;
 	size_t sweCouplerBytes = 0u;
 	size_t totalGpuBytes = 0u;
-	size_t ueNiagaraOceanBytes = 0u;
-	double savingsVsUe = 0.0;
 };
 
 [[nodiscard]] inline OceanMemoryFootprint
@@ -128,11 +126,6 @@ computeOceanMemoryFootprint( const OceanSpectrumCouplerConfig& cfg ) noexcept {
 	m.sweCouplerBytes =
 		size_t( cfg.sweStripWidth ) * size_t( cfg.sweStripHeight ) * sizeof( OceanSweBoundaryCell );
 	m.totalGpuBytes = m.h0SpectrumBytes + m.fftWorkBytes + m.rgba16fCascadeBytes + m.sweCouplerBytes;
-
-	// UE 5.9 Water / Niagara FFT Ocean multi-cascade FP32 RGBA32F butterfly ping-pong + 8 unpacked textures
-	// across 2-4 512^2 cascades (~112 MiB).
-	m.ueNiagaraOceanBytes = 112u * 1024u * 1024u;
-	m.savingsVsUe = m.totalGpuBytes > 0u ? double( m.ueNiagaraOceanBytes ) / double( m.totalGpuBytes ) : 0.0;
 	return m;
 }
 

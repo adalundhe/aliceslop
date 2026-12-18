@@ -208,7 +208,7 @@ struct CoupledOitGpuVfxConfig {
 };
 
 // ============================================================================
-// Live Metal VRAM Audit vs. UE 5.9 Niagara Reference Baseline
+// Live Metal VRAM Audit
 // ============================================================================
 struct FrontierVfxMemoryAudit {
 	uint32_t maxParticles = 0u;
@@ -226,33 +226,12 @@ struct FrontierVfxMemoryAudit {
 	size_t spatialHashAndSolverBytes = 0u;	 // Opt-in Morton hash + DEM/PBF/Weber scratch (0 B when off)
 	size_t surfaceDepositRingBytes = 0u;	 // Opt-in SurfaceDepositEventGpu ring (0 B when off)
 	size_t totalAllocatedBytes = 0u;		 // Exact sum of MTLResource::allocatedSize
-
-	size_t ueNiagaraParticleAndSortBytes = 0u;
-	size_t ueNiagaraOitKBufferBytes = 0u;
-	size_t ueNiagaraVolumetricShadowBytes = 0u;
-	size_t ueNiagaraGrid3dFluidBytes = 0u;
-	size_t ueNiagaraTotalEquivalentBytes = 0u;
-
-	double canonicalParticleSavingsVsUe = 0.0;
-	double totalVramSavingsVsUe = 0.0;
 };
 
 [[nodiscard]] inline FrontierVfxMemoryAudit finalizeMemoryAudit( FrontierVfxMemoryAudit a ) noexcept {
 	a.totalAllocatedBytes = a.particlePoolBytes + a.compactionAndFreeListBytes + a.descriptorsAndIndirectBytes +
 							a.wboitTargetsBytes + a.domTargetsBytes + a.thermoSidebandBytes +
 							a.orientSidebandBytes + a.spatialHashAndSolverBytes + a.surfaceDepositRingBytes;
-	a.ueNiagaraParticleAndSortBytes = size_t( a.maxParticles ) * 336u;
-	a.ueNiagaraOitKBufferBytes = size_t( a.wboitWidth ) * size_t( a.wboitHeight ) * 68u;
-	a.ueNiagaraVolumetricShadowBytes = 3u * 128u * 128u * 128u * 8u;
-	a.ueNiagaraGrid3dFluidBytes = 128u * 128u * 128u * 48u;
-	a.ueNiagaraTotalEquivalentBytes = a.ueNiagaraParticleAndSortBytes + a.ueNiagaraOitKBufferBytes +
-									  a.ueNiagaraVolumetricShadowBytes + a.ueNiagaraGrid3dFluidBytes;
-	a.canonicalParticleSavingsVsUe =
-		a.particlePoolBytes > 0u ? double( a.ueNiagaraParticleAndSortBytes ) / double( a.particlePoolBytes )
-								 : 0.0;
-	a.totalVramSavingsVsUe = a.totalAllocatedBytes > 0u
-								 ? double( a.ueNiagaraTotalEquivalentBytes ) / double( a.totalAllocatedBytes )
-								 : 0.0;
 	return a;
 }
 

@@ -1029,13 +1029,9 @@ void testOptInDeterminismZeroAllocsAndMemoryAudit() {
 	const double relBPerNpc = double( relBytes ) / double( kNumNpcs );
 	const double presBPerNpc = double( presBytes ) / double( kNumNpcs );
 	const double combinedBPerNpc = double( totalBytes ) / double( kNumNpcs );
-	const double ueRefCombined =
-		double( bCfg.ueReferenceBytesPerNpc + rCfg.ueReferenceBytesPerNpc + pCfg.ueReferenceBytesPerNpc );
-	const double ratioVsUe = ueRefCombined / combinedBPerNpc;
 
 	require( presBPerNpc < 80.0, "MicroBehaviorsAndPresence must be < 80 B/NPC!" );
 	require( combinedBPerNpc < 260.0, "Combined character AI memory must be < 260 B/NPC!" );
-	require( ratioVsUe > 45.0, "Combined memory must be > 45x smaller than UE 5.9 baseline!" );
 
 	// D. M5 Max 1T vs 18T Latency Telemetry (median over 40 frames of 2,048 NPCs)!
 	constexpr int kBenchIters = 40;
@@ -1063,9 +1059,8 @@ void testOptInDeterminismZeroAllocsAndMemoryAudit() {
 	std::printf( "    RelationshipsAndNemesis : %zu B (%.2f B/NPC)\n", relBytes, relBPerNpc );
 	std::printf( "    MicroBehaviorsAndPresence: %zu B (%.2f B/NPC, budget < 80 B/NPC)\n", presBytes,
 				 presBPerNpc );
-	std::printf(
-		"    COMBINED TOTAL          : %zu B (%.2f B/NPC, budget < 260 B/NPC -> %.1fx < UE 5.9 %.0f B/NPC)\n",
-		totalBytes, combinedBPerNpc, ratioVsUe, ueRefCombined );
+	std::printf( "    COMBINED TOTAL          : %zu B (%.2f B/NPC, budget < 260 B/NPC)\n", totalBytes,
+				 combinedBPerNpc );
 	std::printf( "  M5 Max Latency (2,048 NPCs combined step, median of %d frames):\n", kBenchIters );
 	std::printf( "    1T = %.1f us | %uT = %.1f us (%.2fx speedup, %.3f us/NPC)\n", us1T, hwThreads, usNT,
 				 speedup, usNT / double( kNumNpcs ) );

@@ -149,18 +149,51 @@ fragment half4 uiQuadFragment( ui_detail::UiVertexOut in [[stage_in]],
 		outColor.a *= clipA * opacity;
 	} else if ( kind == kUiPrimMsdfGlyph ) {
 		constexpr sampler msdfSampler( coord::normalized, address::clamp_to_edge, filter::linear );
-		const float3 sampleRgb = float3( msdfAtlas.sample( msdfSampler, in.uv ).rgb );
-		const float sd = ui_detail::median3( sampleRgb.r, sampleRgb.g, sampleRgb.b );
+		const float4 sampleRgba = float4( msdfAtlas.sample( msdfSampler, in.uv ) );
+		const float sd = ui_detail::median3( sampleRgba.r, sampleRgba.g, sampleRgba.b );
 
 		// Chlumsky (2015) screen-space distance range for razor-sharp 4K/5K vector edges
 		const float2 unitRange = float2( max( prim.msdfParams.y, 1.0f ) ) / max( frame.atlasSizePx, float2( 1.0f ) );
 		const float2 screenTexSize = float2( 1.0f ) / max( fwidth( in.uv ), float2( 1e-6f ) );
 		const float screenPxRange = max( 0.5f * dot( unitRange, screenTexSize ), 1.0f );
-		const float glyphAlpha = saturate( screenPxRange * ( sd - prim.msdfParams.z ) + 0.5f );
-		if ( glyphAlpha <= 1e-4f ) {
-			discard_fragment();
+		const float screenPxDist = screenPxRange * ( sd - prim.msdfParams.z );
+		const float glyphAlpha = saturate( screenPxDist + 0.5f );
+
+		const float outlineW = max( prim.styleParams.y, 0.0f );
+		const float shadowBlur = max( prim.styleParams.z, 0.0f );
+		const bool hasOutline = ( outlineW > 0.01f && prim.borderColor.a > 1e-4f );
+		const bool hasShadow = ( shadowBlur > 0.01f && prim.shadowColor.a > 1e-4f );
+
+		if ( !hasOutline && !hasShadow ) {
+			if ( glyphAlpha <= 1e-4f ) {
+				discard_fragment();
+			}
+			outColor = float4( prim.fillColor.rgb, prim.fillColor.a * glyphAlpha * clipA * opacity );
+		} else {
+			float4 premul = float4( 0.0f );
+			if ( hasShadow ) {
+				const float shadowDist = screenPxRange * ( sampleRgba.a - prim.msdfParams.z );
+				const float shadowMask = smoothstep( -shadowBlur, 0.5f, shadowDist );
+				const float sA = prim.shadowColor.a * shadowMask;
+				premul = float4( prim.shadowColor.rgb * sA, sA );
+			}
+			if ( hasOutline ) {
+				const float outerCov = saturate( screenPxDist + outlineW + 0.5f );
+				const float ringCov = saturate( outerCov - glyphAlpha );
+				const float oA = prim.borderColor.a * ringCov;
+				premul.rgb = prim.borderColor.rgb * oA + premul.rgb * ( 1.0f - oA );
+				premul.a = oA + premul.a * ( 1.0f - oA );
+			}
+			if ( glyphAlpha > 1e-4f ) {
+				const float fA = prim.fillColor.a * glyphAlpha;
+				premul.rgb = prim.fillColor.rgb * fA + premul.rgb * ( 1.0f - fA );
+				premul.a = fA + premul.a * ( 1.0f - fA );
+			}
+			if ( premul.a <= 1e-4f ) {
+				discard_fragment();
+			}
+			outColor = float4( premul.rgb / max( premul.a, 1e-4f ), premul.a * clipA * opacity );
 		}
-		outColor = float4( prim.fillColor.rgb, prim.fillColor.a * glyphAlpha * clipA * opacity );
 	} else {
 		constexpr sampler texSampler( coord::normalized, address::clamp_to_edge, filter::linear );
 		const float4 texCol = float4( msdfAtlas.sample( texSampler, in.uv ) );

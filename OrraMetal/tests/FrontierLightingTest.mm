@@ -1195,18 +1195,11 @@ int main() {
 			const double totalOrraMs =
 				( rcOut.timing.p50Us + restirOut.timing.p50Us + specOut.timing.p50Us ) * 1e-3;
 
-			// Conservative UE 5.9 Lumen baseline (Surface Cache + Radiosity + SDF Clipmaps + Screen Probes +
-			// RT):
-			constexpr double kUe59LumenVram1440pMb = 384.0;
-			constexpr double kUe59LumenVram4kMb = 512.0;
-			constexpr double kUe59LumenGpuMs = 3.50;
+			constexpr double kMaxFrontierLightingVramMb = 38.4;
+			need( totalOrraMb > 0.0 && totalOrraMb <= kMaxFrontierLightingVramMb,
+				  "Combined Frontier Lighting VRAM exceeded standalone 38.4 MiB budget!" );
 
-			const double memRatio1440p = kUe59LumenVram1440pMb / totalOrraMb;
-			const double memRatio4k = kUe59LumenVram4kMb / totalOrraMb;
-			need( memRatio1440p >= 10.0,
-				  "Combined Frontier Lighting VRAM must be >= 10x lower than UE 5.9 Lumen!" );
-
-			std::printf( "\n=== OrraMetal Frontier Lighting vs. UE 5.9 Lumen ===\n" );
+			std::printf( "\n=== OrraMetal Frontier Lighting Standalone Scorecard ===\n" );
 			std::printf( "%-30s | %10s | %10s | %10s\n", "System", "VRAM (MiB)", "GPU p50", "GPU p99" );
 			std::printf( "-------------------------------+------------+------------+-----------\n" );
 			std::printf( "%-30s | %8.2f   | %7.1f us | %7.1f us\n", "1. Radiance Cascades GI (5c)", rcMb,
@@ -1219,10 +1212,7 @@ int main() {
 			std::printf( "%-30s | %8.2f   | %7.3f ms | %7.3f ms\n", "TOTAL OrraMetal Frontier", totalOrraMb,
 						 totalOrraMs,
 						 ( rcOut.timing.p99Us + restirOut.timing.p99Us + specOut.timing.p99Us ) * 1e-3 );
-			std::printf( "%-30s | %8.2f   | %7.2f ms | (4-16f lag)\n", "UE 5.9 Lumen Ref (1440p/4K)",
-						 kUe59LumenVram1440pMb, kUe59LumenGpuMs );
-			std::printf( "Memory Reduction vs UE 5.9 Lumen: %.2fx (vs 384 MiB 1440p) | %.2fx (vs 512 MiB 4K)\n",
-						 memRatio1440p, memRatio4k );
+			std::printf( "Standalone VRAM Budget: %.2f / %.2f MiB\n", totalOrraMb, kMaxFrontierLightingVramMb );
 			std::printf( "=== ALL FRONTIER LIGHTING PROOFS & BENCHMARKS PASSED ===\n" );
 			return 0;
 		} catch ( const std::exception& ex ) {

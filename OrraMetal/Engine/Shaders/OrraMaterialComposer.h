@@ -650,7 +650,7 @@ inline float ggxDistributionAniso( McF3 h, float ax, float ay ) {
 	const float hx = mcDiv( h.x, ax );
 	const float hy = mcDiv( h.y, ay );
 	const float d = hx * hx + hy * hy + h.z * h.z;
-	return mcDiv( 1.0f, mcMax( 3.14159265358979323846f * ax * ay * d * d, 1.0e-10f ) );
+	return mcDiv( 1.0f, mcMax( 3.14159265358979323846f * ax * ay * d * d, 1.0e-30f ) );
 }
 
 inline float ggxLambdaAniso( McF3 v, float ax, float ay ) {
@@ -670,9 +670,12 @@ inline float ggxVisibilityAniso( McF3 v, McF3 l, float ax, float ay ) {
 
 inline float ggxDistributionIso( float ndoth, float a ) {
 	ORRA_MC_NO_FP_CONTRACT
-	const float a2 = a * a;
-	const float d = ndoth * ndoth * ( a2 - 1.0f ) + 1.0f;
-	return mcDiv( a2, mcMax( 3.14159265358979323846f * d * d, 1.0e-10f ) );
+	const float aSafe = mcMax( a, 1.0e-4f );
+	const float c = mcSaturate( ndoth );
+	const float c2 = c * c;
+	const float sin2 = mcMax( 1.0f - c2, 0.0f );
+	const float m = aSafe * c2 + mcDiv( sin2, aSafe );
+	return mcDiv( 1.0f, mcMax( 3.14159265358979323846f * m * m, 1.0e-30f ) );
 }
 
 inline float ggxVisibilityIso( float ndotv, float ndotl, float a ) {
@@ -1005,18 +1008,25 @@ inline ComposedEvalResult evaluateComposedMaterialCore( ComposedMaterialGpuBlock
 	const McF3 specSS =
 		mcF3( fSchlickBase.x * dBase * vBase, fSchlickBase.y * dBase * vBase, fSchlickBase.z * dBase * vBase );
 
+	// Monotonic anisotropic Kulla-Conty multi-scattering bound:
+	// Since GGX E_ss(ax, ay, w) <= E_ss_iso(rMin, w.z) for rMin = sqrt(min(ax, ay)),
+	// evaluating the multi-scattering complement at rMin strictly guarantees
+	// E_ss(ax, ay, w) + f_ms * (1 - E_ss_iso(rMin, w.z)) <= 1.0 for all aniso in [0, 1],
+	// while remaining strictly symmetric in V and L (exact Helmholtz reciprocity) and
+	// identical to isotropic Kulla-Conty when aniso == 0.
+	const float rMin = mcClamp( mcSqrt( mcMin( ax, ay ) ), 0.01f, 1.0f );
 	const float rView = effectiveAzimuthRough( v, ax, ay );
 	const float rLight = effectiveAzimuthRough( l, ax, ay );
-	const float essVLut = sampleLut2D( kMcGgxEssLut, rView, ndotv );
-	const float essLLut = sampleLut2D( kMcGgxEssLut, rLight, ndotl );
-	const float smoothWBaseV = mcSmoothstep( 0.18f, 0.02f, rView );
-	const float smoothWBaseL = mcSmoothstep( 0.18f, 0.02f, rLight );
+	const float essVLut = sampleLut2D( kMcGgxEssLut, rMin, ndotv );
+	const float essLLut = sampleLut2D( kMcGgxEssLut, rMin, ndotl );
+	const float smoothWBaseV = mcSmoothstep( 0.18f, 0.02f, rMin );
+	const float smoothWBaseL = mcSmoothstep( 0.18f, 0.02f, rMin );
 	const float essVForMs = mcMax( essVLut, smoothWBaseV );
 	const float essLForMs = mcMax( essLLut, smoothWBaseL );
-	const float eAvg = sampleLut1D33( kMcGgxEavgLut, baseRough );
-	const float fp5Avg = sampleLut1D33( kMcGgxFp5AvgLut, baseRough );
+	const float eAvg = sampleLut1D33( kMcGgxEavgLut, rMin );
+	const float fp5Avg = sampleLut1D33( kMcGgxFp5AvgLut, rMin );
 
-	const float kMsConserv = mcMix( 0.0f, 0.95f, mcSmoothstep( 0.05f, 0.24f, baseRough ) );
+	const float kMsConserv = mcMix( 0.0f, 0.95f, mcSmoothstep( 0.05f, 0.24f, rMin ) );
 	const float msGeom =
 		mcDiv( ( 1.0f - essVForMs ) * ( 1.0f - essLForMs ) * kInvPi, mcMax( 1.0f - eAvg, 1.0e-4f ) );
 
@@ -1093,7 +1103,7 @@ inline ComposedEvalResult evaluateComposedMaterialCore( ComposedMaterialGpuBlock
 		if ( wCoat > 1.0e-4f ) {
 			const float rCoat = mcClamp( mat.layer2Micro.coatAndSheen.y, 0.01f, 0.8f );
 			const float aCoat = mcMax( rCoat * rCoat, 0.0001f );
-			const float dC = ggxDistributionIso( ndoth, aCoat );
+			const float dC = ggxDistributionAniso( h, aCoat, aCoat );
 			const float vC = ggxVisibilityIso( ndotv, ndotl, aCoat );
 			if ( filmNm > 1.0f ) {
 				float envF0 = 0.04f;
@@ -1129,7 +1139,7 @@ inline ComposedEvalResult evaluateComposedMaterialCore( ComposedMaterialGpuBlock
 		if ( wGlint > 1.0e-4f ) {
 			const float rG = mcClamp( mat.layer2Micro.glintAndThinFilm.y, 0.01f, 0.3f );
 			const float aG = mcMax( rG * rG, 0.0001f );
-			const float dG = ggxDistributionIso( ndoth, aG );
+			const float dG = ggxDistributionAniso( h, aG, aG );
 			const float vG = ggxVisibilityIso( ndotv, ndotl, aG );
 			const float fG = 0.04f + 0.96f * s5;
 			const float gSpec = fG * dG * vG;
@@ -1166,7 +1176,7 @@ inline ComposedEvalResult evaluateComposedMaterialCore( ComposedMaterialGpuBlock
 				0.05f, 1.0f );
 			const float decF0 = mcMix( tr0.f0Target, tr1.f0Target, secMix );
 			const float aDec = mcMax( decRough * decRough, 0.0025f );
-			const float dDec = ggxDistributionIso( ndoth, aDec );
+			const float dDec = ggxDistributionAniso( h, aDec, aDec );
 			const float vDec = ggxVisibilityIso( ndotv, ndotl, aDec );
 			const float fDec = decF0 + ( 1.0f - decF0 ) * s5;
 			const float eDecSpecV = ggxDirectionalAlbedoUpper( decF0, decRough, ndotv );
@@ -1213,7 +1223,7 @@ inline ComposedEvalResult evaluateComposedMaterialCore( ComposedMaterialGpuBlock
 		if ( filmPresence > 1.0e-4f ) {
 			const float rLiq = mcClamp( mat.layer4Liquid.filmWickingMeniscusCov.z, 0.01f, 0.5f );
 			const float aLiq = mcMax( rLiq * rLiq, 0.0001f );
-			const float dL = ggxDistributionIso( ndoth, aLiq );
+			const float dL = ggxDistributionAniso( h, aLiq, aLiq );
 			const float vL = ggxVisibilityIso( ndotv, ndotl, aLiq );
 			const float liqIor = mcClamp( mat.layer4Liquid.liquidIorSigmaStainOil.x, 1.05f, 2.0f );
 
@@ -1400,7 +1410,7 @@ inline WhiteFurnaceEvalOutput integrateComposedWhiteFurnace( ComposedMaterialGpu
 		const float pBase = pdfGgxVndf( v, l, axBase, ayBase );
 		const float pTop = hasTopSpec ? pdfGgxVndf( v, l, aTop, aTop ) : 0.0f;
 		const float pMix = wBase * pBase + wTop * pTop + wHemi * kInvTwoPi;
-		if ( pMix <= 1.0e-12f ) {
+		if ( pMix <= 1.0e-20f ) {
 			continue;
 		}
 

@@ -32,6 +32,7 @@ using namespace metal;
 #define ORRA_DAG_FLOAT4X4 float4x4
 #define ORRA_DAG_INLINE inline
 #else
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -52,6 +53,16 @@ enum DagNodeFlag : uint32_t {
 	kDagFlagImpostor = 1u << 1u,
 	kDagFlagTwoSided = 1u << 2u,
 	kDagFlagRoot = 1u << 3u,
+};
+
+// Explicit simple-static vs complex-deforming cluster classification flags carried in
+// ClusterMeshletDesc::flags (bits 4..7) and propagated to VisibleClusterDraw::drawFlags.
+enum DagClusterClassFlag : uint16_t {
+	kDagClusterFlagNone = 0u,
+	kDagClusterFlagSimpleStatic = 1u << 4u,
+	kDagClusterFlagComplexDeforming = 1u << 5u,
+	kDagClusterFlagAlphaMasked = 1u << 6u,
+	kDagClusterFlagFoliage = 1u << 7u,
 };
 
 enum DagTraversalFlag : uint32_t {
@@ -79,6 +90,8 @@ enum DagDrawFlag : uint32_t {
 	kDagDrawTwoSided = 1u << 2u,
 	kDagDrawCrossFading = 1u << 3u,
 	kDagDrawWorklistFallback = 1u << 4u,
+	kDagDrawSimpleStatic = 1u << 5u,
+	kDagDrawComplexDeforming = 1u << 6u,
 };
 
 enum DagConstants : uint32_t {
@@ -593,6 +606,94 @@ ORRA_DAG_INLINE simd_float3 dagOctUvToDir( simd_float2 uv, uint32_t hemiMode ) n
 }
 
 #endif
+
+// Exact spectral norm sigma_max(A) = sqrt(lambda_max(A^T A)) for 3x3 linear basis (c0, c1, c2).
+// Prevents bounding-sphere underestimation for rotated children under nonuniform/reflected parent scale!
+ORRA_DAG_INLINE float dagMatrix3SpectralNorm( ORRA_DAG_FLOAT3 c0, ORRA_DAG_FLOAT3 c1, ORRA_DAG_FLOAT3 c2 ) {
+#ifdef __METAL_VERSION__
+	const float g00 = dot( c0, c0 );
+	const float g11 = dot( c1, c1 );
+	const float g22 = dot( c2, c2 );
+	const float maxG = max( g00, max( g11, g22 ) );
+	if ( maxG <= 0.0f ) {
+		return 0.0f;
+	}
+	const float invMaxG = 1.0f / maxG;
+	const float h00 = g00 * invMaxG;
+	const float h11 = g11 * invMaxG;
+	const float h22 = g22 * invMaxG;
+	const float h01 = dot( c0, c1 ) * invMaxG;
+	const float h02 = dot( c0, c2 ) * invMaxG;
+	const float h12 = dot( c1, c2 ) * invMaxG;
+	const float p1 = h01 * h01 + h02 * h02 + h12 * h12;
+	if ( p1 <= 1e-12f ) {
+		return sqrt( maxG );
+	}
+	const float q = ( h00 + h11 + h22 ) * ( 1.0f / 3.0f );
+	const float b00 = h00 - q;
+	const float b11 = h11 - q;
+	const float b22 = h22 - q;
+	const float p2 = b00 * b00 + b11 * b11 + b22 * b22 + 2.0f * p1;
+	const float p = sqrt( max( p2 * ( 1.0f / 6.0f ), 0.0f ) );
+	if ( p <= 1e-12f ) {
+		return sqrt( maxG );
+	}
+	const float invP = 1.0f / p;
+	const float m00 = b00 * invP;
+	const float m11 = b11 * invP;
+	const float m22 = b22 * invP;
+	const float m01 = h01 * invP;
+	const float m02 = h02 * invP;
+	const float m12 = h12 * invP;
+	const float detB = m00 * ( m11 * m22 - m12 * m12 ) - m01 * ( m01 * m22 - m12 * m02 ) +
+					   m02 * ( m01 * m12 - m11 * m02 );
+	const float r = clamp( detB * 0.5f, -1.0f, 1.0f );
+	const float phi = acos( r ) * ( 1.0f / 3.0f );
+	const float lambdaH = max( q + 2.0f * p * cos( phi ), 1.0f );
+	return sqrt( maxG * lambdaH ) * ( 1.0f + 1e-6f );
+#else
+	const float g00 = simd_dot( c0, c0 );
+	const float g11 = simd_dot( c1, c1 );
+	const float g22 = simd_dot( c2, c2 );
+	const float maxG = std::max( { g00, g11, g22 } );
+	if ( maxG <= 0.0f ) {
+		return 0.0f;
+	}
+	const float invMaxG = 1.0f / maxG;
+	const float h00 = g00 * invMaxG;
+	const float h11 = g11 * invMaxG;
+	const float h22 = g22 * invMaxG;
+	const float h01 = simd_dot( c0, c1 ) * invMaxG;
+	const float h02 = simd_dot( c0, c2 ) * invMaxG;
+	const float h12 = simd_dot( c1, c2 ) * invMaxG;
+	const float p1 = h01 * h01 + h02 * h02 + h12 * h12;
+	if ( p1 <= 1e-12f ) {
+		return std::sqrt( maxG );
+	}
+	const float q = ( h00 + h11 + h22 ) * ( 1.0f / 3.0f );
+	const float b00 = h00 - q;
+	const float b11 = h11 - q;
+	const float b22 = h22 - q;
+	const float p2 = b00 * b00 + b11 * b11 + b22 * b22 + 2.0f * p1;
+	const float p = std::sqrt( std::max( p2 * ( 1.0f / 6.0f ), 0.0f ) );
+	if ( p <= 1e-12f ) {
+		return std::sqrt( maxG );
+	}
+	const float invP = 1.0f / p;
+	const float m00 = b00 * invP;
+	const float m11 = b11 * invP;
+	const float m22 = b22 * invP;
+	const float m01 = h01 * invP;
+	const float m02 = h02 * invP;
+	const float m12 = h12 * invP;
+	const float detB = m00 * ( m11 * m22 - m12 * m12 ) - m01 * ( m01 * m22 - m12 * m02 ) +
+					   m02 * ( m01 * m12 - m11 * m02 );
+	const float r = std::clamp( detB * 0.5f, -1.0f, 1.0f );
+	const float phi = std::acos( r ) * ( 1.0f / 3.0f );
+	const float lambdaH = std::max( q + 2.0f * p * std::cos( phi ), 1.0f );
+	return std::sqrt( maxG * lambdaH ) * ( 1.0f + 1e-6f );
+#endif
+}
 
 } // namespace world
 } // namespace engine

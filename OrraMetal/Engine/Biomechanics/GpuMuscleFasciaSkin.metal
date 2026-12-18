@@ -7,6 +7,8 @@ using namespace metal;
 using namespace engine::biomechanics;
 using namespace engine::biomechanics::gpu_bio_detail;
 
+#pragma clang fp contract( off )
+
 // ============================================================================
 // 40-Core Metal Compute Kernels for Volumetric Muscle Bulge, Taut Tendon
 // Ridge Emergence, Inter-Compartment Tissue Contact & Bone-Landmark Skin Slide
@@ -73,7 +75,7 @@ kernel void gpuResolveMuscleContactsSimdKernel( const device GpuMuscleCapsuleSta
 	const float3 curNormA = ( curOvalA > 1e-4f )
 								? bSafeNormalize( self.contactNormalAndOval.xyz, float3( 1.f, 0.f, 0.f ) )
 								: float3( 0.f );
-	const float rAMax = rA / max( 0.52f, 1.f - curOvalA );
+	const float rAMax = bDiv( rA, max( 0.52f, 1.f - curOvalA ) );
 	const float rAMin = rA * ( 1.f - maxOval );
 	const float rAMargin = rAMax + margin;
 	const float3 minA = min( a0, a1 ) - float3( rAMargin );
@@ -99,7 +101,7 @@ kernel void gpuResolveMuscleContactsSimdKernel( const device GpuMuscleCapsuleSta
 		const float3 b0 = bp0.xyz;
 		const float3 b1 = bp1.xyz;
 		const float rB = max( 0.05f, bp1.w );
-		const float rBMax = rB / max( 0.52f, 1.f - clamp( bNormOval.w, 0.f, 0.48f ) );
+		const float rBMax = bDiv( rB, max( 0.52f, 1.f - clamp( bNormOval.w, 0.f, 0.48f ) ) );
 		const float3 minB = min( b0, b1 ) - float3( rBMax );
 		const float3 maxB = max( b0, b1 ) + float3( rBMax );
 		if ( any( maxA < minB ) || any( maxB < minA ) ) {
@@ -119,10 +121,10 @@ kernel void gpuResolveMuscleContactsSimdKernel( const device GpuMuscleCapsuleSta
 		if ( dist < targetDist ) {
 			const float pen = targetDist - dist;
 			const float compB = clamp( inCapsules[j].tissueParams.x, 0.05f, 1.0f );
-			const float shareA = compA / max( 1e-4f, compA + compB );
+			const float shareA = bDiv( compA, max( 1e-4f, compA + compB ) );
 			const float penA = pen * shareA;
 			const bool canFlatten =
-				( maxOval > 1e-5f ) && ( curOvalA <= 1e-4f || abs( dot( nDir, curNormA ) ) > 0.85f );
+				( maxOval > 1e-5f ) && ( curOvalA <= 1e-4f || abs( bDot3( nDir, curNormA ) ) > 0.85f );
 			const float flattenRoom = canFlatten ? max( 0.f, rAEff - rAMin ) : 0.f;
 			const float flattenA = min( penA, flattenRoom );
 			const float shiftA = penA - flattenA;
@@ -131,7 +133,7 @@ kernel void gpuResolveMuscleContactsSimdKernel( const device GpuMuscleCapsuleSta
 				shiftCount += 1.f;
 			}
 			const float targetOval =
-				( flattenA > 0.f ) ? clamp( 1.f - ( rAEff - flattenA ) / rA, 0.f, maxOval ) : 0.f;
+				( flattenA > 0.f ) ? clamp( 1.f - bDiv( rAEff - flattenA, rA ), 0.f, maxOval ) : 0.f;
 			if ( targetOval > bestTargetOval ) {
 				bestTargetOval = targetOval;
 				bestJ = j;
@@ -152,7 +154,7 @@ kernel void gpuResolveMuscleContactsSimdKernel( const device GpuMuscleCapsuleSta
 
 	if ( lane == 0u ) {
 		if ( totalShiftCount > 0.f ) {
-			const float3 s = totalShift * ( 1.f / totalShiftCount );
+			const float3 s = totalShift * bDiv( 1.f, totalShiftCount );
 			const float3 newA0 = a0 + s;
 			const float3 newA1 = a1 + s;
 			self.p0AndRestRadiusCm = float4( newA0, self.p0AndRestRadiusCm.w );
@@ -261,10 +263,10 @@ kernel void gpuResolveMuscleContactsFusedKernel( const device GpuMuscleCapsuleSt
 				const float targetDist = rAEff + rBEff + margin;
 				if ( dist < targetDist ) {
 					const float pen = targetDist - dist;
-					const float shareA = myComp / max( 1e-4f, myComp + tgComp[j] );
+					const float shareA = bDiv( myComp, max( 1e-4f, myComp + tgComp[j] ) );
 					const float penA = pen * shareA;
 					const bool canFlatten =
-						( maxOval > 1e-5f ) && ( curOvalA <= 1e-4f || abs( dot( nDir, curNormA ) ) > 0.85f );
+						( maxOval > 1e-5f ) && ( curOvalA <= 1e-4f || abs( bDot3( nDir, curNormA ) ) > 0.85f );
 					const float flattenRoom = canFlatten ? max( 0.f, rAEff - rAMin ) : 0.f;
 					const float flattenA = min( penA, flattenRoom );
 					const float shiftA = penA - flattenA;
@@ -273,7 +275,7 @@ kernel void gpuResolveMuscleContactsFusedKernel( const device GpuMuscleCapsuleSt
 						shiftCount += 1.f;
 					}
 					const float targetOval =
-						( flattenA > 0.f ) ? clamp( 1.f - ( rAEff - flattenA ) / rA, 0.f, maxOval ) : 0.f;
+						( flattenA > 0.f ) ? clamp( 1.f - bDiv( rAEff - flattenA, rA ), 0.f, maxOval ) : 0.f;
 					if ( targetOval > bestTargetOval ) {
 						bestTargetOval = targetOval;
 						strongestNormal = nDir;
@@ -281,7 +283,8 @@ kernel void gpuResolveMuscleContactsFusedKernel( const device GpuMuscleCapsuleSt
 				}
 			}
 
-			tgDelta[i] = ( shiftCount > 0.f ) ? packed_float3( shift * ( 1.f / shiftCount ) ) : packed_float3( 0.f );
+			tgDelta[i] =
+				( shiftCount > 0.f ) ? packed_float3( shift * bDiv( 1.f, shiftCount ) ) : packed_float3( 0.f );
 			tgNextNormOval[i] =
 				( bestTargetOval > curOvalA ) ? float4( strongestNormal, bestTargetOval ) : curNormOval;
 		}
@@ -395,7 +398,7 @@ kernel void gpuComputeBioStrainNormalsKernel( const device GpuBioSkinTopology* i
 	float microStrain = 1.f;
 	float wrinkle = 0.f;
 	if ( strainCnt > 0.f ) {
-		microStrain = strainSum / strainCnt;
+		microStrain = bDiv( strainSum, strainCnt );
 		wrinkle = evalBioWrinkleFromStrain( microStrain, p.wrinkleCompressRange, p.wrinkleStretchRange );
 	}
 

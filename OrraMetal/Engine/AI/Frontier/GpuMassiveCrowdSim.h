@@ -71,6 +71,9 @@ enum : uint32_t {
 	kCrowdScanBlockElements = 512u,
 	kInvalidCrowdSlot = 0xFFFFFFFFu,
 	kCrowdCounterCount = 12u,
+	kCrowdThreatFlagActive = 1u << 0u,	  // Threat is live and evaluated on GPU
+	kCrowdThreatFlagOneShot = 1u << 1u,	  // Discrete impulse: consumed once on verified GPU completion
+	kCrowdThreatFlagSustained = 1u << 2u, // Sustained force/panic rate scaled by dt with optional duration
 };
 
 // Ultra-compact 32-byte GPU crowd agent (8-byte aligned, zero padding).
@@ -137,7 +140,7 @@ struct GpuCrowdCounters {
 	uint32_t activeAgentsProcessed;
 	uint32_t panickedAgentCount;
 	uint32_t overlapPairSamples;
-	uint32_t reserved0;
+	uint32_t overfullCellTruncations;
 	uint32_t lodCounts[4];
 };
 static_assert( sizeof( GpuCrowdCounters ) == 48, "GpuCrowdCounters must be exactly 48 bytes" );
@@ -319,6 +322,26 @@ inline uint32_t mortonSpatialHash2D( int32_t cx, int32_t cz, uint32_t hashMask, 
 	const uint32_t uz = static_cast<uint32_t>( cz ) & 0xFFFFu;
 	const uint32_t low = mortonPart1By1( ux ) | ( mortonPart1By1( uz ) << 1u );
 	return low & hashMask;
+}
+
+// Fair per-ring neighbor budget: when outer rings (ring >= 1) are searched, reserve at least 25% of
+// maxNeighborsPerAgent so an overfull center cell cannot starve all neighboring spatial cells.
+inline uint32_t crowdRing0NeighborCap( uint32_t maxNeighborsPerAgent, int32_t maxRing ) {
+	if ( maxRing <= 0 || maxNeighborsPerAgent <= 1u )
+		return maxNeighborsPerAgent;
+	const uint32_t reservedOuter = ( maxNeighborsPerAgent >= 4u ) ? ( maxNeighborsPerAgent >> 2u ) : 1u;
+	return maxNeighborsPerAgent - reservedOuter;
+}
+
+// Deterministic collision-free strided sampling for an overfull spatial hash bucket of size `cnt`.
+// Because stride = floor(cnt / budget) >= 1 and sampleIdx < budget, sampleIdx * stride < cnt always,
+// guaranteeing distinct uniformly spread samples across [0, cnt) rotated per agentSlot.
+inline uint32_t crowdSampleCellOffset( uint32_t agentSlot, uint32_t cnt, uint32_t budget, uint32_t sampleIdx ) {
+	if ( cnt <= budget || budget == 0u )
+		return sampleIdx;
+	const uint32_t stride = ( cnt / budget ) > 0u ? ( cnt / budget ) : 1u;
+	const uint32_t startOff = ( agentSlot * 2654435761u ) % cnt;
+	return ( startOff + sampleIdx * stride ) % cnt;
 }
 
 } // namespace crowd_detail

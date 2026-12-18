@@ -537,7 +537,16 @@ public:
 		}
 		timeSec_ += dtSec;
 		if ( trauma_ > 0.0f ) {
-			trauma_ = std::max( 0.0f, trauma_ * std::exp( -expDecayRate * dtSec ) - linearDecayRate * dtSec );
+			// Exact analytical integral of dT/dt = -a*T - b so trauma decay is tick-rate invariant
+			// across 30..240 Hz and irregular variable dt (zero operator-splitting drift).
+			const float a = std::max( 0.0f, expDecayRate );
+			const float b = std::max( 0.0f, linearDecayRate );
+			if ( a > 1e-6f ) {
+				const float e = std::exp( -a * dtSec );
+				trauma_ = std::max( 0.0f, trauma_ * e - ( b / a ) * ( 1.0f - e ) );
+			} else {
+				trauma_ = std::max( 0.0f, trauma_ - b * dtSec );
+			}
 		}
 		detail::stepCriticallyDampedSpring3( recoilOffset_, recoilVel_, simd_float3{ 0.0f, 0.0f, 0.0f },
 											 recoilOmega, dtSec );

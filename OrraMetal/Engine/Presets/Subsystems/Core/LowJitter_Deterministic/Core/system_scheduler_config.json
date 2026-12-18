@@ -3,7 +3,7 @@
   "allow_parallel": true,
   "measure_cpu_telemetry": true,
   "ewma_alpha": 0.1,
-  "input_combat_hz": 120,
+  "input_control_hz": 120,
   "rigid_physics_hz": 120,
   "rigid_physics_substeps": 2,
   "animation_ik_hz": 120,

@@ -575,3 +575,52 @@ The native `Tools/orra bind` path discovered `AE.framework` from a header inside
 ### The transient GPU sphere test treated the final count as a peak
 
 The 4,096-body comparison in `OrraMetal/tests/ExactSymplecticAndLargeWorldGpuPhysicsTest.mm` required over 500 contacts at step eight. On the current M5 Max build, the transient burst yielded 4,548, 4,548, 4,548, 4,548, 4,298, 1,524, 175 and 175 contacts. The runner reports the current step. Independent prefix replays now check coverage of every contact, burst density and equality to the original uninterrupted batches. A second, co-moving free-fall case requires exactly 2,048 touching pairs after all eight steps. The original CPU/GPU parity and 100,000-body checks stay in place. Neither the runner nor the launch settings have changed.
+
+---
+
+## Verified Resolution Ledger (`#1–#92`, Apple M5 Max, 2026-12-18)
+
+All 92 numbered engine bug reports (`#1–#92`) were audited directly against source, headers, guides, and physical law before fixing; lockless invariants, zero arbitrary mutexes/constants, and zero hot-path steady-state heap allocations were preserved throughout.
+
+### Verification Evidence (CPU + Metal 3.1 GPU + Studio/CLI)
+- **Core, Scheduling, Persistence, Config & CLI (`#7–#15`, `#68–#70`, `#73`, `#83`, `#89`):**
+  - `CoreArchitectureTest`, `EventTickSchedulerTest` (`#7` negative rvalue-ref/temporary compile check verified via dependent C++20 `requires`), `ConfigSystemTest`, `FrontierPersistenceTest`, `AdoptionPlatformAndBaselineTest`, `CrossPlatformI18nReflectionScriptingTest` (`#13` Bosnian/Croatian/Serbian plural rules), `ConcurrencyLocklessAuditTest`, `AllCoreScalingTest`, `DeterministicResourceBrokerModelCheckTest` (Suites 0–4), and `OrraMetal/Studio/build.sh --test` (`319/319` Studio/MCP checks, `155` compiled bindings, `failed_compile=0`, `#89` lock timeout removed) — **ALL PASS**.
+- **AI, Navigation, Crowds & Perception (`#4–#5`, `#16–#28`, `#75`, `#86–#88`, `#90`):**
+  - `FrontierAiCoreTest`, `FrontierNavigationTest`, `CharacterBeliefsNemesisPresenceTest`, `CharacterPsychologyAndDrivesTest`, `ComposableSensesTest`, `HtnAndGraphTest`, `FrontierAiNextGenTest` (100K GPU crowd `0.246 ms` p50), and `CrowdsSwarmsAndMultiModalNavTest` (`#18`, `#27`, 10K crowd `0.842 ms`, `1T==NT` bitwise) — **ALL PASS**.
+- **Rigid/Articulated Physics, Granular, Thermo/EM/Fire, Cloth & DiffPhys (`#3`, `#29–#48`, `#58–#59`, `#71–#72`, `#74`, `#77`, `#81`, `#84–#85`, `#91–#92`):**
+  - `JoltPhysicsUpgradeTest` (`#29–#33`, `ParallelSolver` 512-stack `1T==18T` bitwise parity), `FrontierRigidPhysicsTest`, `FrontierRagdollTest` (`#85`), `PhysicsConcurrencyDeadlockAuditTest`, `VehicleAndMachineryTest` (`#34–#35`), `CombatDestructionTest` (`#41`, `#45`, `#59`), `GranularFlightAndNavalPhysicsTest` (`#74`, 0 allocs), and `ThermoElectroBioAndNonEuclideanPhysicsTest` (`#3`, `#71`, `#72`, `#81` physical NIST/EN 1993-1-2 solid volumetric heat capacities paired with physical SI solid thermal conductivities `k = 1.4 / 45 / 205 / 0.15 W/(m·K)`, CPU↔GPU parity `maxRelErr=4.20e-05` in `0.500 ms`, 0 allocs) — **ALL PASS**.
+- **Biomechanics, Animation & Audio (`#60–#67`):**
+  - `FrontierAnimationTest` (`#60–#64`), `FrontierAudioNextGenTest` (`#66`, HW-RT `0.134 ms`, UPOLS `1.55e-06`), and `FrontierBiomechanicsTest` (`#65` contact separation/ovalization parity + `#67` generic 70 kg adult base defaults + `biomechanics.ballet_dancer_athletic` curated preset; CPU↔GPU parity unified via `#pragma clang fp contract(off)` + `metal::precise::sqrt/divide` + explicit `bDot3/bCross` yielding `pos=2.87e-04 cm`, `norm=1.57e-03`, 65K×226 GPU `0.0421 ms` p50) — **ALL PASS**.
+- **Rendering, Shaders, Materials, Graphs & Networking (`#1–#2`, `#6`, `#49–#57`, `#69`, `#76`, `#78–#80`, `#82`):**
+  - `GraphCompilerNativeTest` (7/7 suites, `maxUlp=0`), `FrontierMaterials2030Test` (`#82` BRDF white-furnace energy conservation verified, `16.2×` leaner memory), `FrontierNetGraphTest` (266,315/266,315 checks, `#78` & `#80` verified, `0 ULP` Metal GPU IR), and `MultiplayerVoipAoiAndLagCompTest` (`4,884/4,884` checks, `#69`, `#76`, `#79`) — **ALL PASS**.
+- **Governance & Config Mirror:** `Saved/OrraMetal/orra lint OrraMetal/Engine` (`0` errors on Engine Character/Input/Biomechanics/Physics updates), `orra presets validate` (`0` errors), and `orra mirror` (`0` Engine config violations, `0` Engine boundary violations across 316 Engine configs).
+
+---
+
+## Integration Supervision Defects Found & Closed (`2026-12-18`, Apple M5 Max)
+
+### 93. `RG11B10Float` 3-channel alpha loss on `hAtmosphere` and `hOitVfx` produced all-black frames
+- Where: `OrraMetal/Engine/Render/EngineFrameRenderer.hpp:800-802`
+- Observed: `hAtmosphere` (transmittance in `.w`) and `hOitVfx` (OIT alpha in `.w`) were allocated as 3-channel `TextureFormat::RG11B10Float`, causing Metal reads of `.w` to return `1.0f` and `orraHdrComposePass` to multiply scene radiance by `(1.0 - 1.0) = 0.0`, rendering `(0,0,0)` on `SceneClient` and `EngineFrameRendererTest`.
+- Expected & Fix: Allocated both attachments as 4-channel `TextureFormat::RGBA16Float`; verified live RGB output (`221,91,100` / `91,220,100`) and `11/11` `EngineFrameRendererTest` suites.
+
+### 94. `OrraScriptCompiler` coroutine global sync clobbered `vmArgPassBase` arguments
+- Where: `OrraMetal/Engine/Scripting/OrraScriptCompiler.hpp:5867-5897`
+- Observed: `syncGlobalsToCoro` / `syncGlobalsFromCoro` copied the contiguous register span starting at `vmMetaBase`, overwriting `[vmArgPassBase .. vmGlobalsBase)` and zeroing coroutine arguments on resume.
+- Expected & Fix: Split the sync around `[vmArgPassBase .. vmGlobalsBase)`; verified `13/13` `OrraScriptAndGameplayGraphTest` suites (`0` steady allocs).
+
+### 95. `MaterialGraphCompiler` generated MSL preamble failed Metal 3.1 `-Werror` compilation
+- Where: `OrraMetal/Engine/Materials/MaterialGraphCompiler.hpp:4562-4568`, `:6130-6132`
+- Observed: Generated shaders emitted bare program-scope `constexpr float` without `constant` address-space qualifier / `__attribute__((unused))` and mismatched `uint tgIdx` against `uint2 lid`, failing strict `-std=metal3.1 -fmetal-math-mode=safe -Werror`.
+- Expected & Fix: Emitted `__attribute__((unused)) constant constexpr float`, `enum : uint`, and `uint2 tgPos [[threadgroup_position_in_grid]]`.
+
+### 96. `CharacterMovementController` 120 Hz ledge-corner false steep-slope & overhang uncrouch lip embedding
+- Where: `OrraMetal/Engine/Character/CharacterMovementController.hpp`
+- Observed: At 120 Hz, a capsule hemisphere grazing a 90° box ledge corner produced a sloped normal that cleared `coyoteTimerSec` (breaking tick-rate parity), and `hasStandingClearanceAt` shrank the probe radius by `0.5 cm`, allowing uncrouch into an overhang lip and wedging forward motion.
+- Expected & Fix: Added downward center-ray verification (`isTrueSteepSlopeUnderFeet`) and full-radius + skin-width standing clearance probe (`minDistanceToScene > 0`); verified `EngineTickRateIndependenceTest` (30–240 Hz, `0.0057 cm` spread) and `12/12` `CharacterControllerAndPlayerInputTest` suites (`0` allocs).
+
+### 97. `ApplicationShell` 64-bit ns-to-audio overflow, capture callback replacement, `GpuScene` ahead-of-GPU handoff leak, and `SystemScheduler` worker domain collisions
+- Where: `OrraMetal/Engine/App/ApplicationShell.hpp`, `OrraMetal/Engine/Render/Scene/GpuScene.hpp`, `OrraMetal/Engine/Core/SystemScheduler.hpp`, `OrraMetal/Engine/Core/EventBus.hpp`, `OrraMetal/Engine/UI/UiEngine.hpp`, `OrraMetal/Engine/Import/StandardAssetImporters.hpp`, `OrraMetal/Engine/Audio/AudioStreamDecoder.hpp`, `OrraMetal/Engine/API/AudioStudio.hpp`
+- Observed: (a) `(presentationTimeNs * audioSampleRateHz) / 1e9` overflowed `uint64_t` at `432,000,000,000,000 ns` (`2289255926` vs expected `20736000000` @ 48 kHz); (b) starting capture overwrote the caller's `onGpuCompleted` callback; (c) `GpuScene::frameHandoff()` read mutable unfrozen revision/counts after freezing rev `N+1` without GPU upload; (d) `UiFontTextReactive`/`AssetImportCookWorker`/`AudioStreamWorker` hardcoded `Domain::Count + 0/+1/+2`, colliding with `allocateApplicationDomain` in 18/24 registration orders and silently losing `MaterialGraphCompiler`.
+- Expected & Fix: (a) Exact `unsigned __int128` rational conversion in `nsToAudioSampleIndex`; (b) fan-out invokes caller `onGpuCompleted` before capture slot retirement; (c) atomic per-submitted-slot `GpuSceneFrameHandoff` snapshot in `markFrameSubmitted()`; (d) central `SystemScheduler::resolveApplicationDomain` + `unregisterDomain` + `EventBus::clearDomainWakes` across all workers (`0/24` collisions).
+

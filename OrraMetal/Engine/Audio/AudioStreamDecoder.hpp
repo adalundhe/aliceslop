@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Engine/Audio/AudioCodecs.hpp"
 #include "Engine/Core/Config.hpp"
 #include "Engine/Core/CoreFile.hpp"
 
@@ -669,6 +670,43 @@ encodeCompressedAudioAsset( uint32_t assetId, std::span<const float> monoFloat, 
 									   cfg.defaultCodec );
 }
 
+// OPTIONAL Legacy Compressed Mono ADPCM Cook Bridge:
+// Downmixes decoded audio into a lossy mono IMA-ADPCM / SubBand-3bit CompressedAudioAsset for tiny
+// RAM-resident mono SFX banks. Full-fidelity multichannel file playback (Mono, Stereo, Quad, 5.1, 7.1,
+// Ambisonics, arbitrary N channels across WAV/PCM, FLAC, Ogg/Vorbis, AAC/ALAC/MP3/CAF/AIFF) MUST route
+// directly through `DecodedVoicePool` (below) without mono ADPCM transcode!
+[[nodiscard]] inline AudioCodecResult<CompressedAudioAsset>
+decodeAndEncodeCompressedAudioAsset( uint32_t assetId, std::span<const uint8_t> encodedBytes,
+									 std::string_view formatHint, const AudioStreamDecoderConfig& streamCfg,
+									 const AudioCodecsConfig& codecCfg = AudioCodecsConfig{} ) {
+	AudioCodecDecoder decoder( codecCfg );
+	auto decodedRes = decoder.decodeBytes( encodedBytes, formatHint );
+	if ( !decodedRes ) {
+		return audioCodecErr<CompressedAudioAsset>( std::move( decodedRes ).error() );
+	}
+	const DecodedAudioBuffer& buf = decodedRes.value();
+	const std::vector<float> mono = buf.toMono();
+	const uint32_t sr = ( buf.info.sampleRateHz > 0u ) ? buf.info.sampleRateHz : streamCfg.sampleRateHz;
+	return audioCodecOk<CompressedAudioAsset>( encodeCompressedAudioAsset(
+		assetId, mono, sr, streamCfg.residentHeadDurationMs, streamCfg.defaultCodec ) );
+}
+
+[[nodiscard]] inline AudioCodecResult<CompressedAudioAsset>
+decodeFileAndEncodeCompressedAudioAsset( uint32_t assetId, const std::filesystem::path& filePath,
+										 const AudioStreamDecoderConfig& streamCfg,
+										 const AudioCodecsConfig& codecCfg = AudioCodecsConfig{} ) {
+	AudioCodecDecoder decoder( codecCfg );
+	auto decodedRes = decoder.decodeFile( filePath );
+	if ( !decodedRes ) {
+		return audioCodecErr<CompressedAudioAsset>( std::move( decodedRes ).error() );
+	}
+	const DecodedAudioBuffer& buf = decodedRes.value();
+	const std::vector<float> mono = buf.toMono();
+	const uint32_t sr = ( buf.info.sampleRateHz > 0u ) ? buf.info.sampleRateHz : streamCfg.sampleRateHz;
+	return audioCodecOk<CompressedAudioAsset>( encodeCompressedAudioAsset(
+		assetId, mono, sr, streamCfg.residentHeadDurationMs, streamCfg.defaultCodec ) );
+}
+
 // ============================================================================
 // Wait-Free 128B-Aligned SPSC Compressed Block Ring (I/O Thread -> Audio Thread)
 // ============================================================================
@@ -998,6 +1036,23 @@ public:
 		return encodeCompressedAudioAsset( assetId, monoFloat, cfg_ );
 	}
 
+	[[nodiscard]] AudioCodecResult<CompressedAudioAsset>
+	encodeEncodedAsset( uint32_t assetId, std::span<const uint8_t> encodedBytes, std::string_view formatHint = {},
+						const AudioCodecsConfig& codecCfg = AudioCodecsConfig{} ) const {
+		return decodeAndEncodeCompressedAudioAsset( assetId, encodedBytes, formatHint, cfg_, codecCfg );
+	}
+
+	[[nodiscard]] AudioCodecResult<CompressedAudioAsset>
+	encodeAudioFileAsset( uint32_t assetId, const std::filesystem::path& filePath,
+						  const AudioCodecsConfig& codecCfg = AudioCodecsConfig{} ) const {
+		return decodeFileAndEncodeCompressedAudioAsset( assetId, filePath, cfg_, codecCfg );
+	}
+
+	[[nodiscard]] static ZeroAllocAudioStreamDecoder
+	createNativeCodecStream( const AudioCodecsConfig& codecCfg = AudioCodecsConfig{} ) noexcept {
+		return ZeroAllocAudioStreamDecoder( codecCfg );
+	}
+
 	// Zero-latency, zero-alloc stream trigger: plays Sample #0 immediately from resident head!
 	// Returns voice slot index [0..maxVoices-1] or UINT32_MAX if pool is full or asset is invalid.
 	uint32_t triggerStream( const CompressedAudioAsset& asset, float gain = 1.0f, bool loop = false ) noexcept {
@@ -1251,6 +1306,968 @@ public:
 				total += voices_[i].tailRing.slotsMemoryBytes();
 		}
 		return total;
+	}
+};
+
+// ============================================================================
+// DecodedVoicePool: Bounded Lock-Free Full-Fidelity Multichannel Streaming
+// Voice Pool for Native Codecs (WAV/RIFF, RFC 9639 FLAC, Ogg/Vorbis I,
+// Apple AudioToolbox AAC/ALAC/CAF/MP3/Opus/AIFF)
+//
+// Primary runtime consumer of native audio codecs — NEVER collapses decoded
+// files through lossy mono ADPCM transcode! Preserves full authored channel
+// count & layout (Mono, Stereo, Quad, 5.1, 7.1, Ambisonics ACN/SN3D, arbitrary
+// N channels) as full-fidelity float32 PCM frames through wait-free SPSC rings:
+//   - Bit-exact multichannel PCM parity on unity dry pass
+//   - Exact authored sample rate, channel count, channel layout & loop points
+//   - Exact seek & sample-accurate loop boundaries
+//   - Clean truncation & EOF handling
+//   - Strictly 0 audio-callback heap allocations & 0 locks
+//   - Bounded voice capacity driven by AudioStreamDecoderConfig
+// ============================================================================
+
+struct DecodedVoiceParams {
+	uint8_t mixBusIndex = 5u; // Default: Ambient (matches MixBusId::Ambient = 5)
+	float gain = 1.0f;
+	float splDb = 76.0f;
+	bool spatialized = false;
+	std::array<float, 3> posCm{ 0.0f, 0.0f, 0.0f };
+	float refDistanceM = 1.5f;
+	float maxDistanceM = 60.0f;
+	float rolloff = 1.0f;
+	bool looping = false;
+	uint64_t loopStartFrame = 0ull;
+	uint64_t loopEndFrame = 0ull; // 0 = full stream or WAV `smpl` loop points
+	uint64_t startFrame = 0ull;
+	bool primeRing = true;
+	AudioChannelLayout layoutOverride = AudioChannelLayout::Unknown;
+};
+
+struct DecodedVoiceSpatialUpdate {
+	float distanceM = 0.0f;
+	float panMinus1To1 = 0.0f; // -1 = full left, 0 = center, +1 = full right
+	float directTransmission01 = 1.0f;
+	float diffractionGain01 = 0.0f;
+	float occlusion01 = 0.0f;
+	uint32_t sampleRateHz = 48000u;
+};
+
+struct DecodedVoiceHandle {
+	uint32_t slot = UINT32_MAX;
+	uint64_t generation = 0ull;
+	DecodedAudioInfo info{};
+
+	[[nodiscard]] bool valid() const noexcept { return slot != UINT32_MAX && generation > 0ull; }
+};
+
+struct DecodedVoicePumpReport {
+	uint32_t framesPumped = 0u;
+	uint32_t activeVoices = 0u;
+	uint32_t newlyReadyCount = 0u;
+	uint32_t underrunEventsCount = 0u;
+};
+
+class DecodedVoicePool {
+	static constexpr uint64_t kStateMask = 3ull;
+	static constexpr uint64_t kFree = 0ull;
+	static constexpr uint64_t kClaimed = 1ull;
+	static constexpr uint64_t kActive = 2ull;
+	static constexpr uint64_t kNoPendingSeek = UINT64_MAX;
+
+	struct alignas( kStreamCacheLine ) VoiceSlot {
+		std::atomic<uint64_t> voiceCtrl{ kFree };
+		std::atomic<uint32_t> rtReaderActive{ 0u };
+
+		// Lock-free playback, authored format & spatial parameters (Control/IO -> RT)
+		std::atomic<uint8_t> mixBusIndex{ 5u };
+		std::atomic<uint8_t> spatialized{ 0u };
+		std::atomic<uint8_t> channels{ 0u };
+		std::atomic<uint8_t> channelLayout{ 0u };
+		std::atomic<uint8_t> containerFormat{ 0u };
+		std::atomic<uint8_t> looping{ 0u };
+		std::atomic<uint32_t> sampleRateHz{ 48000u };
+		std::atomic<float> gain{ 1.0f };
+		std::atomic<float> splDb{ 76.0f };
+		std::atomic<float> leftGain{ 1.0f };
+		std::atomic<float> rightGain{ 1.0f };
+		std::atomic<float> lpfAlpha{ 1.0f };
+		std::atomic<float> posCmX{ 0.0f };
+		std::atomic<float> posCmY{ 0.0f };
+		std::atomic<float> posCmZ{ 0.0f };
+		std::atomic<float> refDistanceM{ 1.5f };
+		std::atomic<float> maxDistanceM{ 60.0f };
+		std::atomic<float> rolloff{ 1.0f };
+
+		// Lock-free pending seek (Control -> I/O worker -> RT reset epoch)
+		std::atomic<uint64_t> pendingSeekFrame{ kNoPendingSeek };
+		std::atomic<uint64_t> pendingSeekSeq{ 0ull };
+		std::atomic<uint64_t> seekAppliedEpoch{ 0ull };
+
+		// I/O worker-owned telemetry state
+		uint64_t handledSeekSeq = 0ull;
+		uint64_t readyEmittedGen = 0ull;
+		uint64_t lastReportedUnderruns = 0ull;
+
+		// RT-thread-owned DSP & zero-alloc phase-coherent resampler state
+		uint64_t rtSeenGen = 0ull;
+		uint64_t rtSeenSeekEpoch = 0ull;
+		float lpfStateL = 0.0f;
+		float lpfStateR = 0.0f;
+		double resampPhase = 0.0;
+		bool resampPrimed = false;
+		std::array<float, 64> resampPrev{};
+		std::array<float, 64> resampCurr{};
+
+		ZeroAllocAudioStreamDecoder decoder{};
+	};
+
+	AudioCodecsConfig codecsCfg_{};
+	std::unique_ptr<VoiceSlot[]> slots_{};
+	uint32_t maxVoices_ = 0u;
+	std::atomic<uint32_t> activeVoiceCount_{ 0u };
+
+	[[nodiscard]] bool tryClaimFreeSlot( uint32_t& outSlot, uint64_t& outGen ) noexcept {
+		for ( uint32_t i = 0u; i < maxVoices_; ++i ) {
+			auto& s = slots_[i];
+			if ( s.rtReaderActive.load( std::memory_order_acquire ) != 0u ) {
+				continue;
+			}
+			uint64_t cur = s.voiceCtrl.load( std::memory_order_acquire );
+			while ( ( cur & kStateMask ) == kFree ) {
+				const uint64_t nextGen = ( cur >> 2u ) + 1ull;
+				const uint64_t claimed = ( nextGen << 2u ) | kClaimed;
+				if ( s.voiceCtrl.compare_exchange_weak( cur, claimed, std::memory_order_acq_rel,
+														std::memory_order_acquire ) ) {
+					if ( s.rtReaderActive.load( std::memory_order_acquire ) != 0u ) {
+						// RT reader was finishing; release claim cleanly and continue searching.
+						const uint64_t freeCtrl = ( ( nextGen + 1ull ) << 2u ) | kFree;
+						s.voiceCtrl.store( freeCtrl, std::memory_order_release );
+						break;
+					}
+					outSlot = i;
+					outGen = nextGen;
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	void releaseClaimedSlot( uint32_t slot, uint64_t gen ) noexcept {
+		auto& s = slots_[slot];
+		s.decoder.close();
+		const uint64_t freeCtrl = ( ( gen + 1ull ) << 2u ) | kFree;
+		s.voiceCtrl.store( freeCtrl, std::memory_order_release );
+	}
+
+	void publishClaimedSlot( uint32_t slot, uint64_t gen, const DecodedVoiceParams& params,
+							 const DecodedAudioInfo& info ) noexcept {
+		auto& s = slots_[slot];
+		s.mixBusIndex.store( params.mixBusIndex, std::memory_order_relaxed );
+		s.spatialized.store( params.spatialized ? 1u : 0u, std::memory_order_relaxed );
+		s.channels.store( static_cast<uint8_t>( std::min<uint32_t>( info.channels, 255u ) ),
+						  std::memory_order_relaxed );
+		const AudioChannelLayout effLayout =
+			( params.layoutOverride != AudioChannelLayout::Unknown ) ? params.layoutOverride : info.channelLayout;
+		s.channelLayout.store( static_cast<uint8_t>( effLayout ), std::memory_order_relaxed );
+		s.containerFormat.store( static_cast<uint8_t>( info.format ), std::memory_order_relaxed );
+		s.sampleRateHz.store( info.sampleRateHz, std::memory_order_relaxed );
+		s.looping.store( params.looping ? 1u : 0u, std::memory_order_relaxed );
+		s.gain.store( params.gain, std::memory_order_relaxed );
+		s.splDb.store( params.splDb, std::memory_order_relaxed );
+		s.leftGain.store( params.gain, std::memory_order_relaxed );
+		s.rightGain.store( params.gain, std::memory_order_relaxed );
+		s.lpfAlpha.store( 1.0f, std::memory_order_relaxed );
+		s.posCmX.store( params.posCm[0], std::memory_order_relaxed );
+		s.posCmY.store( params.posCm[1], std::memory_order_relaxed );
+		s.posCmZ.store( params.posCm[2], std::memory_order_relaxed );
+		s.refDistanceM.store( std::max( 0.05f, params.refDistanceM ), std::memory_order_relaxed );
+		s.maxDistanceM.store( std::max( 0.1f, params.maxDistanceM ), std::memory_order_relaxed );
+		s.rolloff.store( std::max( 0.0f, params.rolloff ), std::memory_order_relaxed );
+		s.pendingSeekFrame.store( kNoPendingSeek, std::memory_order_relaxed );
+		s.handledSeekSeq = s.pendingSeekSeq.load( std::memory_order_relaxed );
+		s.readyEmittedGen = 0ull;
+		s.lastReportedUnderruns = 0ull;
+
+		if ( params.looping ) {
+			s.decoder.setLoopRange( true, params.loopStartFrame, params.loopEndFrame );
+		}
+		if ( params.startFrame > 0ull ) {
+			(void)s.decoder.seekFrame( params.startFrame );
+		}
+		if ( params.primeRing ) {
+			(void)s.decoder.pumpDecode();
+		}
+
+		activeVoiceCount_.fetch_add( 1u, std::memory_order_acq_rel );
+		const uint64_t activeCtrl = ( gen << 2u ) | kActive;
+		s.voiceCtrl.store( activeCtrl, std::memory_order_release );
+	}
+
+	static void resetRtStateIfNeeded( VoiceSlot& s, uint64_t gen ) noexcept {
+		const uint64_t seekEpoch = s.seekAppliedEpoch.load( std::memory_order_acquire );
+		if ( s.rtSeenGen != gen || s.rtSeenSeekEpoch != seekEpoch ) {
+			s.rtSeenGen = gen;
+			s.rtSeenSeekEpoch = seekEpoch;
+			s.lpfStateL = 0.0f;
+			s.lpfStateR = 0.0f;
+			s.resampPhase = 0.0;
+			s.resampPrimed = false;
+		}
+	}
+
+	// Reads interleaved float32 frames with BIT-EXACT direct bypass when targetSampleRateHz == 0 or
+	// matches streamSr, and zero-allocation phase-coherent linear resampling across all channels when
+	// streamSr != targetSampleRateHz.
+	[[nodiscard]] static uint32_t readFramesMaybeResampledRt( VoiceSlot& s, float* dstInterleaved,
+															  uint32_t frames, uint32_t ch, uint32_t streamSr,
+															  uint32_t targetSampleRateHz,
+															  bool& outFinishedNow ) noexcept {
+		outFinishedNow = false;
+		if ( targetSampleRateHz == 0u || streamSr == 0u || targetSampleRateHz == streamSr || ch > 64u ) {
+			const uint32_t got = s.decoder.readFramesRt( dstInterleaved, frames );
+			outFinishedNow = ( got < frames ) && s.decoder.isEndOfStream() && ( s.decoder.bufferedFrames() == 0u );
+			return got;
+		}
+
+		if ( !s.resampPrimed ) {
+			if ( s.decoder.readFramesRt( s.resampPrev.data(), 1u ) == 0u ) {
+				std::memset( dstInterleaved, 0, size_t( frames ) * ch * sizeof( float ) );
+				outFinishedNow = s.decoder.isEndOfStream() && ( s.decoder.bufferedFrames() == 0u );
+				return 0u;
+			}
+			if ( s.decoder.readFramesRt( s.resampCurr.data(), 1u ) == 0u ) {
+				std::memcpy( s.resampCurr.data(), s.resampPrev.data(), size_t( ch ) * sizeof( float ) );
+			}
+			s.resampPhase = 0.0;
+			s.resampPrimed = true;
+		}
+
+		const double step = static_cast<double>( streamSr ) / static_cast<double>( targetSampleRateHz );
+		uint32_t produced = 0u;
+		bool hitEnd = false;
+		for ( uint32_t i = 0u; i < frames; ++i ) {
+			float* dst = dstInterleaved + size_t( i ) * ch;
+			if ( hitEnd ) {
+				std::memset( dst, 0, size_t( ch ) * sizeof( float ) );
+				continue;
+			}
+			const float frac = static_cast<float>( s.resampPhase );
+			for ( uint32_t c = 0u; c < ch; ++c ) {
+				dst[c] = s.resampPrev[c] + frac * ( s.resampCurr[c] - s.resampPrev[c] );
+			}
+			++produced;
+			s.resampPhase += step;
+			while ( s.resampPhase >= 1.0 ) {
+				s.resampPhase -= 1.0;
+				std::memcpy( s.resampPrev.data(), s.resampCurr.data(), size_t( ch ) * sizeof( float ) );
+				if ( s.decoder.readFramesRt( s.resampCurr.data(), 1u ) == 0u ) {
+					std::memset( s.resampCurr.data(), 0, size_t( ch ) * sizeof( float ) );
+					if ( s.decoder.isEndOfStream() && ( s.decoder.bufferedFrames() == 0u ) ) {
+						hitEnd = true;
+						outFinishedNow = true;
+					}
+					break;
+				}
+			}
+		}
+		return produced;
+	}
+
+	static void transitionActiveToFree( VoiceSlot& s, uint64_t expectedCtrl,
+										std::atomic<uint32_t>& activeCounter ) noexcept {
+		uint64_t expected = expectedCtrl;
+		const uint64_t freeCtrl = ( ( ( expectedCtrl >> 2u ) + 1ull ) << 2u ) | kFree;
+		if ( s.voiceCtrl.compare_exchange_strong( expected, freeCtrl, std::memory_order_acq_rel,
+												  std::memory_order_acquire ) ) {
+			activeCounter.fetch_sub( 1u, std::memory_order_acq_rel );
+		}
+	}
+
+public:
+	DecodedVoicePool() = default;
+
+	void init( uint32_t maxVoices, const AudioCodecsConfig& codecsCfg ) {
+		codecsCfg_ = codecsCfg;
+		maxVoices_ = std::max<uint32_t>( 1u, maxVoices );
+		slots_ = std::make_unique<VoiceSlot[]>( maxVoices_ );
+		for ( uint32_t i = 0u; i < maxVoices_; ++i ) {
+			slots_[i].decoder.setConfig( codecsCfg_ );
+		}
+		activeVoiceCount_.store( 0u, std::memory_order_release );
+	}
+
+	void init( const AudioStreamDecoderConfig& streamCfg, const AudioCodecsConfig& codecsCfg ) {
+		init( streamCfg.maxStreamingVoices, codecsCfg );
+	}
+
+	[[nodiscard]] uint32_t maxVoices() const noexcept { return maxVoices_; }
+	[[nodiscard]] const AudioCodecsConfig& codecsConfig() const noexcept { return codecsCfg_; }
+	[[nodiscard]] uint32_t activeVoiceCount() const noexcept {
+		return activeVoiceCount_.load( std::memory_order_acquire );
+	}
+	[[nodiscard]] bool hasActiveVoices() const noexcept { return activeVoiceCount() > 0u; }
+
+	[[nodiscard]] AudioCodecResult<DecodedVoiceHandle>
+	openVoiceBytes( std::vector<uint8_t> encodedBytes, std::string_view hint = {},
+					const DecodedVoiceParams& params = {}, engine::events::EventBus* wakeBus = nullptr,
+					engine::events::SimTimeNs wakeAtNs = 0u ) {
+		if ( !slots_ || maxVoices_ == 0u ) {
+			return audioCodecErr<DecodedVoiceHandle>( AudioCodecErrorCode::CorruptHeader,
+													  AudioContainerFormat::Unknown, 0u,
+													  "DecodedVoicePool is not initialized" );
+		}
+		uint32_t slot = 0u;
+		uint64_t gen = 0ull;
+		if ( !tryClaimFreeSlot( slot, gen ) ) {
+			return audioCodecErr<DecodedVoiceHandle>( AudioCodecErrorCode::LimitExceeded,
+													  AudioContainerFormat::Unknown, 0u,
+													  "all decoded streaming voice slots are in use" );
+		}
+		auto openRes = slots_[slot].decoder.openOwnedBytes( std::move( encodedBytes ), hint );
+		if ( !openRes ) {
+			releaseClaimedSlot( slot, gen );
+			return audioCodecErr<DecodedVoiceHandle>( std::move( openRes ).error() );
+		}
+		DecodedAudioInfo info = std::move( openRes ).value();
+		if ( params.layoutOverride != AudioChannelLayout::Unknown ) {
+			info.channelLayout = params.layoutOverride;
+		}
+		publishClaimedSlot( slot, gen, params, info );
+		if ( wakeBus ) {
+			(void)wakeBus->tryPublish<AudioStreamWakeEvent>(
+				wakeAtNs, engine::events::kGlobalDomain, AudioStreamWakeEvent{ slot, 1u, gen } );
+		}
+		return audioCodecOk<DecodedVoiceHandle>( DecodedVoiceHandle{ slot, gen, std::move( info ) } );
+	}
+
+	[[nodiscard]] AudioCodecResult<DecodedVoiceHandle>
+	openVoiceFile( const std::filesystem::path& filePath, const DecodedVoiceParams& params = {},
+				   engine::events::EventBus* wakeBus = nullptr,
+				   engine::events::SimTimeNs wakeAtNs = 0u ) {
+		if ( !slots_ || maxVoices_ == 0u ) {
+			return audioCodecErr<DecodedVoiceHandle>( AudioCodecErrorCode::CorruptHeader,
+													  AudioContainerFormat::Unknown, 0u,
+													  "DecodedVoicePool is not initialized" );
+		}
+		uint32_t slot = 0u;
+		uint64_t gen = 0ull;
+		if ( !tryClaimFreeSlot( slot, gen ) ) {
+			return audioCodecErr<DecodedVoiceHandle>( AudioCodecErrorCode::LimitExceeded,
+													  AudioContainerFormat::Unknown, 0u,
+													  "all decoded streaming voice slots are in use" );
+		}
+		auto openRes = slots_[slot].decoder.openFile( filePath );
+		if ( !openRes ) {
+			releaseClaimedSlot( slot, gen );
+			return audioCodecErr<DecodedVoiceHandle>( std::move( openRes ).error() );
+		}
+		DecodedAudioInfo info = std::move( openRes ).value();
+		if ( params.layoutOverride != AudioChannelLayout::Unknown ) {
+			info.channelLayout = params.layoutOverride;
+		}
+		publishClaimedSlot( slot, gen, params, info );
+		if ( wakeBus ) {
+			(void)wakeBus->tryPublish<AudioStreamWakeEvent>(
+				wakeAtNs, engine::events::kGlobalDomain, AudioStreamWakeEvent{ slot, 1u, gen } );
+		}
+		return audioCodecOk<DecodedVoiceHandle>( DecodedVoiceHandle{ slot, gen, std::move( info ) } );
+	}
+
+	// Lock-free seek request (executed on next pumpIo() or immediately when `immediatePump == true`).
+	bool seekVoice( const DecodedVoiceHandle& h, uint64_t targetFrame, bool immediatePump = false,
+					engine::events::EventBus* wakeBus = nullptr,
+					engine::events::SimTimeNs wakeAtNs = 0u ) noexcept {
+		if ( !h.valid() || h.slot >= maxVoices_ || !slots_ ) {
+			return false;
+		}
+		auto& s = slots_[h.slot];
+		const uint64_t ctrl = s.voiceCtrl.load( std::memory_order_acquire );
+		if ( ctrl != ( ( h.generation << 2u ) | kActive ) ) {
+			return false;
+		}
+		s.pendingSeekFrame.store( targetFrame, std::memory_order_release );
+		s.pendingSeekSeq.fetch_add( 1ull, std::memory_order_acq_rel );
+		if ( immediatePump ) {
+			(void)pumpIo();
+		} else if ( wakeBus ) {
+			(void)wakeBus->tryPublish<AudioStreamWakeEvent>(
+				wakeAtNs, engine::events::kGlobalDomain,
+				AudioStreamWakeEvent{ h.slot, 2u, h.generation } );
+		}
+		return true;
+	}
+
+	void stopVoice( const DecodedVoiceHandle& h ) noexcept {
+		if ( !h.valid() || h.slot >= maxVoices_ || !slots_ ) {
+			return;
+		}
+		auto& s = slots_[h.slot];
+		const uint64_t expectedCtrl = ( h.generation << 2u ) | kActive;
+		transitionActiveToFree( s, expectedCtrl, activeVoiceCount_ );
+	}
+
+	[[nodiscard]] bool isVoiceActive( const DecodedVoiceHandle& h ) const noexcept {
+		if ( !h.valid() || h.slot >= maxVoices_ || !slots_ ) {
+			return false;
+		}
+		return slots_[h.slot].voiceCtrl.load( std::memory_order_acquire ) ==
+			   ( ( h.generation << 2u ) | kActive );
+	}
+
+	[[nodiscard]] bool isSlotActive( uint32_t slot ) const noexcept {
+		return slot < maxVoices_ && slots_ &&
+			   ( ( slots_[slot].voiceCtrl.load( std::memory_order_acquire ) & kStateMask ) == kActive );
+	}
+
+	[[nodiscard]] uint8_t voiceMixBusIndex( uint32_t slot ) const noexcept {
+		return ( slot < maxVoices_ && slots_ )
+				   ? slots_[slot].mixBusIndex.load( std::memory_order_relaxed )
+				   : 0u;
+	}
+
+	[[nodiscard]] float voiceSplDb( uint32_t slot ) const noexcept {
+		return ( slot < maxVoices_ && slots_ ) ? slots_[slot].splDb.load( std::memory_order_relaxed )
+											   : 76.0f;
+	}
+
+	[[nodiscard]] std::array<float, 3> voicePositionCm( uint32_t slot ) const noexcept {
+		if ( slot >= maxVoices_ || !slots_ ) {
+			return { 0.0f, 0.0f, 0.0f };
+		}
+		const auto& s = slots_[slot];
+		return { s.posCmX.load( std::memory_order_relaxed ), s.posCmY.load( std::memory_order_relaxed ),
+				 s.posCmZ.load( std::memory_order_relaxed ) };
+	}
+
+	[[nodiscard]] bool voiceIsSpatialized( uint32_t slot ) const noexcept {
+		return slot < maxVoices_ && slots_ &&
+			   slots_[slot].spatialized.load( std::memory_order_relaxed ) != 0u;
+	}
+
+	[[nodiscard]] uint32_t voiceChannelCount( uint32_t slot ) const noexcept {
+		return ( slot < maxVoices_ && slots_ ) ? slots_[slot].channels.load( std::memory_order_relaxed ) : 0u;
+	}
+
+	[[nodiscard]] AudioChannelLayout voiceChannelLayout( uint32_t slot ) const noexcept {
+		return ( slot < maxVoices_ && slots_ )
+				   ? static_cast<AudioChannelLayout>( slots_[slot].channelLayout.load( std::memory_order_relaxed ) )
+				   : AudioChannelLayout::Unknown;
+	}
+
+	[[nodiscard]] uint32_t voiceSampleRateHz( uint32_t slot ) const noexcept {
+		return ( slot < maxVoices_ && slots_ ) ? slots_[slot].sampleRateHz.load( std::memory_order_relaxed ) : 0u;
+	}
+
+	[[nodiscard]] AudioContainerFormat voiceFormat( uint32_t slot ) const noexcept {
+		return ( slot < maxVoices_ && slots_ )
+				   ? static_cast<AudioContainerFormat>(
+						 slots_[slot].containerFormat.load( std::memory_order_relaxed ) )
+				   : AudioContainerFormat::Unknown;
+	}
+
+	[[nodiscard]] bool isVoiceAmbisonics( uint32_t slot ) const noexcept {
+		const AudioChannelLayout l = voiceChannelLayout( slot );
+		return l == AudioChannelLayout::Ambisonics1stOrder || l == AudioChannelLayout::Ambisonics2ndOrder ||
+			   l == AudioChannelLayout::Ambisonics3rdOrder;
+	}
+
+	[[nodiscard]] uint64_t voiceTotalUnderruns( const DecodedVoiceHandle& h ) const noexcept {
+		if ( !h.valid() || h.slot >= maxVoices_ || !slots_ ) {
+			return 0ull;
+		}
+		return slots_[h.slot].decoder.totalUnderruns();
+	}
+
+	[[nodiscard]] uint64_t voiceLoopWrapCount( const DecodedVoiceHandle& h ) const noexcept {
+		if ( !h.valid() || h.slot >= maxVoices_ || !slots_ ) {
+			return 0ull;
+		}
+		return slots_[h.slot].decoder.loopWrapCount();
+	}
+
+	[[nodiscard]] uint32_t voiceBufferedFrames( const DecodedVoiceHandle& h ) const noexcept {
+		if ( !h.valid() || h.slot >= maxVoices_ || !slots_ ) {
+			return 0u;
+		}
+		return slots_[h.slot].decoder.bufferedFrames();
+	}
+
+	// Lock-free spatial attenuation, equal-power stereo panning & physical occlusion LPF update!
+	void updateVoiceSpatial( const DecodedVoiceHandle& h, const DecodedVoiceSpatialUpdate& sp ) noexcept {
+		if ( !h.valid() || h.slot >= maxVoices_ || !slots_ ) {
+			return;
+		}
+		auto& s = slots_[h.slot];
+		if ( s.voiceCtrl.load( std::memory_order_acquire ) != ( ( h.generation << 2u ) | kActive ) ) {
+			return;
+		}
+		const float refD = std::max( 0.05f, s.refDistanceM.load( std::memory_order_relaxed ) );
+		const float maxD = std::max( refD + 0.05f, s.maxDistanceM.load( std::memory_order_relaxed ) );
+		const float roll = std::max( 0.0f, s.rolloff.load( std::memory_order_relaxed ) );
+		const float dist = std::max( 0.0f, sp.distanceM );
+		float distGain = 1.0f;
+		if ( dist >= maxD ) {
+			distGain = 0.0f;
+		} else if ( dist > refD ) {
+			distGain = refD / ( refD + roll * ( dist - refD ) );
+		}
+		const float propGain =
+			std::clamp( sp.directTransmission01 + sp.diffractionGain01, 0.0f, 1.0f );
+		const float totalGain = std::max( 0.0f, s.gain.load( std::memory_order_relaxed ) ) * distGain * propGain;
+
+		const float pan = std::clamp( sp.panMinus1To1, -1.0f, 1.0f );
+		constexpr float kQuarterPi = 0.7853981633974483096f;
+		const float angle = ( pan + 1.0f ) * kQuarterPi;
+		const float gL = totalGain * std::cos( angle );
+		const float gR = totalGain * std::sin( angle );
+
+		const float occ = std::clamp( sp.occlusion01, 0.0f, 1.0f );
+		float alpha = 1.0f;
+		if ( occ > 1e-4f ) {
+			const float sr = static_cast<float>( std::max<uint32_t>( 8000u, sp.sampleRateHz ) );
+			const float fc = 18000.0f * std::pow( 650.0f / 18000.0f, occ );
+			constexpr float kTwoPi = 6.2831853071795864769f;
+			alpha = std::clamp( 1.0f - std::exp( -kTwoPi * fc / sr ), 0.01f, 1.0f );
+		}
+		s.leftGain.store( gL, std::memory_order_relaxed );
+		s.rightGain.store( gR, std::memory_order_relaxed );
+		s.lpfAlpha.store( alpha, std::memory_order_relaxed );
+	}
+
+	// Producer / I/O worker pump: executes pending seeks, refills wait-free SPSC rings,
+	// and optionally emits coarse AudioStreamReadyEvent / AudioStreamUnderrunEvent (NEVER per sample!).
+	DecodedVoicePumpReport pumpIo( uint32_t maxFramesPerVoice = 0u,
+								   const engine::events::EventRuntime* evRt = nullptr ) noexcept {
+		DecodedVoicePumpReport rep{};
+		if ( !slots_ ) {
+			return rep;
+		}
+		for ( uint32_t i = 0u; i < maxVoices_; ++i ) {
+			auto& s = slots_[i];
+			const uint64_t ctrl = s.voiceCtrl.load( std::memory_order_acquire );
+			if ( ( ctrl & kStateMask ) != kActive ) {
+				continue;
+			}
+			const uint64_t gen = ctrl >> 2u;
+			++rep.activeVoices;
+
+			// Execute pending seek request on producer thread (0 heap allocs!).
+			const uint64_t seekSeq = s.pendingSeekSeq.load( std::memory_order_acquire );
+			if ( seekSeq != s.handledSeekSeq ) {
+				const uint64_t targetFrame = s.pendingSeekFrame.load( std::memory_order_acquire );
+				s.handledSeekSeq = seekSeq;
+				if ( targetFrame != kNoPendingSeek ) {
+					(void)s.decoder.seekFrame( targetFrame );
+					s.seekAppliedEpoch.fetch_add( 1ull, std::memory_order_release );
+				}
+			}
+
+			rep.framesPumped += s.decoder.pumpDecode( maxFramesPerVoice );
+
+			// Coarse event: stream became ready for this generation (emitted ONCE per voice open!).
+			if ( s.readyEmittedGen != gen &&
+				 ( s.decoder.bufferedFrames() > 0u || s.decoder.isEndOfStream() ) ) {
+				s.readyEmittedGen = gen;
+				++rep.newlyReadyCount;
+				if ( evRt && evRt->bus ) {
+					const auto& info = s.decoder.info();
+					AudioStreamReadyEvent ev{};
+					ev.voiceSlot = i;
+					ev.sampleRateHz = info.sampleRateHz;
+					ev.channels = info.channels;
+					ev.bufferedFrames = s.decoder.bufferedFrames();
+					ev.totalFrames = info.totalFrames;
+					ev.generation = gen;
+					ev.format = info.format;
+					ev.channelLayout =
+						static_cast<AudioChannelLayout>( s.channelLayout.load( std::memory_order_relaxed ) );
+					ev.mixBusIndex = s.mixBusIndex.load( std::memory_order_relaxed );
+					ev.spatialized = s.spatialized.load( std::memory_order_relaxed );
+					ev.looping = s.looping.load( std::memory_order_relaxed );
+					(void)engine::events::emit<AudioStreamReadyEvent>( ev ).run( *evRt );
+				}
+			}
+
+			// Coarse event: emit ONE summary event if new underruns occurred since last pump tick!
+			const uint64_t curUnderruns = s.decoder.totalUnderruns();
+			if ( curUnderruns > s.lastReportedUnderruns ) {
+				const uint64_t delta = curUnderruns - s.lastReportedUnderruns;
+				s.lastReportedUnderruns = curUnderruns;
+				++rep.underrunEventsCount;
+				if ( evRt && evRt->bus ) {
+					AudioStreamUnderrunEvent uev{};
+					uev.voiceSlot = i;
+					uev.newUnderruns = static_cast<uint32_t>( std::min<uint64_t>( delta, UINT32_MAX ) );
+					uev.totalUnderruns = curUnderruns;
+					uev.generation = gen;
+					uev.bufferedFrames = s.decoder.bufferedFrames();
+					(void)engine::events::emit<AudioStreamUnderrunEvent>( uev ).run( *evRt );
+				}
+			}
+		}
+		return rep;
+	}
+
+	// Hard Real-Time Full-Fidelity Multichannel Audio Callback Render:
+	// Preserves 100% of authored channels (Mono, Stereo, Quad, 5.1, 7.1, Ambisonics, arbitrary N channels)
+	// directly as interleaved float32 PCM (BIT-EXACT at unity gain!).
+	// Strictly ZERO locks, ZERO syscalls, ZERO heap allocations!
+	[[nodiscard]] uint32_t renderVoiceMultichannelRt( uint32_t slot, float* outInterleaved, uint32_t frames,
+													  size_t outFloatCapacity, uint32_t* outChannels = nullptr,
+													  AudioChannelLayout* outLayout = nullptr,
+													  uint32_t* outSampleRateHz = nullptr,
+													  uint32_t targetSampleRateHz = 0u ) noexcept {
+		if ( !slots_ || slot >= maxVoices_ || !outInterleaved || frames == 0u ) {
+			return 0u;
+		}
+		auto& s = slots_[slot];
+		const uint64_t ctrl = s.voiceCtrl.load( std::memory_order_acquire );
+		if ( ( ctrl & kStateMask ) != kActive ) {
+			return 0u;
+		}
+		s.rtReaderActive.fetch_add( 1u, std::memory_order_acq_rel );
+		if ( s.voiceCtrl.load( std::memory_order_acquire ) != ctrl ) {
+			s.rtReaderActive.fetch_sub( 1u, std::memory_order_acq_rel );
+			return 0u;
+		}
+
+		const uint64_t gen = ctrl >> 2u;
+		const uint32_t ch = std::max<uint32_t>( 1u, s.channels.load( std::memory_order_relaxed ) );
+		const auto layout =
+			static_cast<AudioChannelLayout>( s.channelLayout.load( std::memory_order_relaxed ) );
+		const uint32_t sr = s.sampleRateHz.load( std::memory_order_relaxed );
+		if ( outChannels ) {
+			*outChannels = ch;
+		}
+		if ( outLayout ) {
+			*outLayout = layout;
+		}
+		if ( outSampleRateHz ) {
+			*outSampleRateHz = sr;
+		}
+		if ( size_t( frames ) * ch > outFloatCapacity ) {
+			s.rtReaderActive.fetch_sub( 1u, std::memory_order_acq_rel );
+			return 0u;
+		}
+		resetRtStateIfNeeded( s, gen );
+
+		bool finishedNow = false;
+		const uint32_t got =
+			readFramesMaybeResampledRt( s, outInterleaved, frames, ch, sr, targetSampleRateHz, finishedNow );
+
+		const float g = s.gain.load( std::memory_order_relaxed );
+		if ( g != 1.0f ) {
+			const size_t totalSamples = size_t( frames ) * ch;
+			for ( size_t i = 0u; i < totalSamples; ++i ) {
+				outInterleaved[i] *= g;
+			}
+		}
+
+		s.rtReaderActive.fetch_sub( 1u, std::memory_order_acq_rel );
+		if ( finishedNow ) {
+			transitionActiveToFree( s, ctrl, activeVoiceCount_ );
+		}
+		return got;
+	}
+
+	// Hard Real-Time Full-Fidelity Multichannel Planar Render (ideal for Ambisonics HOA & surround beds):
+	// De-interleaves authored channels directly into caller's planar buffers with 0 heap allocations!
+	[[nodiscard]] uint32_t renderVoicePlanarRt( uint32_t slot, float* const* outChannelPtrs,
+												uint32_t maxOutChannels, uint32_t frames,
+												float* interleavedScratch, size_t scratchFloatCapacity,
+												uint32_t* outChannels = nullptr,
+												AudioChannelLayout* outLayout = nullptr,
+												uint32_t targetSampleRateHz = 0u ) noexcept {
+		if ( !outChannelPtrs || maxOutChannels == 0u || !interleavedScratch || frames == 0u ) {
+			return 0u;
+		}
+		uint32_t ch = 0u;
+		AudioChannelLayout layout = AudioChannelLayout::Unknown;
+		const uint32_t got = renderVoiceMultichannelRt( slot, interleavedScratch, frames, scratchFloatCapacity,
+														&ch, &layout, nullptr, targetSampleRateHz );
+		if ( outChannels ) {
+			*outChannels = ch;
+		}
+		if ( outLayout ) {
+			*outLayout = layout;
+		}
+		if ( ch == 0u ) {
+			return 0u;
+		}
+		const uint32_t emitCh = std::min( ch, maxOutChannels );
+		for ( uint32_t c = 0u; c < emitCh; ++c ) {
+			float* dst = outChannelPtrs[c];
+			if ( !dst ) {
+				continue;
+			}
+			for ( uint32_t f = 0u; f < frames; ++f ) {
+				dst[f] = interleavedScratch[size_t( f ) * ch + c];
+			}
+		}
+		return got;
+	}
+
+	// Layout-aware ITU-R BS.775-3 / Ambisonics ACN-SN3D stereo fold-down helper for stereo mix buses.
+	static void foldMultichannelFrameToStereo( const float* frame, uint32_t ch, AudioChannelLayout layout,
+											   float& outL, float& outR ) noexcept {
+		constexpr float kInvSqrt2 = 0.7071067811865475244f;
+		if ( ch == 1u ) {
+			outL = frame[0];
+			outR = frame[0];
+			return;
+		}
+		if ( ch == 2u ) {
+			outL = frame[0];
+			outR = frame[1];
+			return;
+		}
+		if ( layout == AudioChannelLayout::Ambisonics1stOrder ||
+			 layout == AudioChannelLayout::Ambisonics2ndOrder ||
+			 layout == AudioChannelLayout::Ambisonics3rdOrder ) {
+			// ACN/SN3D cardioid stereo fold-down: W = ch0, Y = ch1 (left/right dipole)
+			const float w = frame[0];
+			const float y = ( ch >= 2u ) ? frame[1] : 0.0f;
+			outL = kInvSqrt2 * ( w + y );
+			outR = kInvSqrt2 * ( w - y );
+			return;
+		}
+		if ( layout == AudioChannelLayout::Quad && ch >= 4u ) {
+			// FL, FR, RL, RR
+			outL = kInvSqrt2 * ( frame[0] + frame[2] );
+			outR = kInvSqrt2 * ( frame[1] + frame[3] );
+			return;
+		}
+		if ( layout == AudioChannelLayout::Surround51 && ch >= 6u ) {
+			// ITU-R BS.775-3: FL(0), FR(1), FC(2), LFE(3), RL(4), RR(5)
+			outL = frame[0] + kInvSqrt2 * frame[2] + kInvSqrt2 * frame[4];
+			outR = frame[1] + kInvSqrt2 * frame[2] + kInvSqrt2 * frame[5];
+			return;
+		}
+		if ( layout == AudioChannelLayout::Surround71 && ch >= 8u ) {
+			// ITU-R BS.775-3: FL(0), FR(1), FC(2), LFE(3), RL(4), RR(5), SL(6), SR(7)
+			outL = frame[0] + kInvSqrt2 * ( frame[2] + frame[4] + frame[6] );
+			outR = frame[1] + kInvSqrt2 * ( frame[2] + frame[5] + frame[7] );
+			return;
+		}
+		float accL = 0.0f;
+		float accR = 0.0f;
+		for ( uint32_t c = 0u; c < ch; ++c ) {
+			if ( ( c & 1u ) == 0u ) {
+				accL += frame[c];
+			} else {
+				accR += frame[c];
+			}
+		}
+		const float scale = 2.0f / static_cast<float>( ch );
+		outL = accL * scale;
+		outR = accR * scale;
+	}
+
+	// Hard Real-Time Audio Callback Stereo Render for one voice slot (feeds stereo DynamicMixGraph buses):
+	// Strictly ZERO locks, ZERO syscalls, ZERO heap allocations!
+	// Preserves bit-exact PCM parity on Mono/Stereo unity dry pass and ITU-R BS.775-3 fold-down for 4/6/8ch!
+	[[nodiscard]] bool renderVoiceStereoRt( uint32_t slot, float* outL, float* outR, uint32_t frames,
+											float* interleavedScratch, size_t scratchFloatCapacity,
+											uint32_t targetSampleRateHz = 0u ) noexcept {
+		if ( !slots_ || slot >= maxVoices_ || !outL || !outR || !interleavedScratch || frames == 0u ) {
+			return false;
+		}
+		auto& s = slots_[slot];
+		const uint64_t ctrl = s.voiceCtrl.load( std::memory_order_acquire );
+		if ( ( ctrl & kStateMask ) != kActive ) {
+			return false;
+		}
+		s.rtReaderActive.fetch_add( 1u, std::memory_order_acq_rel );
+		if ( s.voiceCtrl.load( std::memory_order_acquire ) != ctrl ) {
+			s.rtReaderActive.fetch_sub( 1u, std::memory_order_acq_rel );
+			return false;
+		}
+
+		const uint64_t gen = ctrl >> 2u;
+		const uint32_t ch = std::max<uint32_t>( 1u, s.channels.load( std::memory_order_relaxed ) );
+		const auto layout =
+			static_cast<AudioChannelLayout>( s.channelLayout.load( std::memory_order_relaxed ) );
+		const uint32_t sr = s.sampleRateHz.load( std::memory_order_relaxed );
+		if ( size_t( frames ) * ch > scratchFloatCapacity ) {
+			s.rtReaderActive.fetch_sub( 1u, std::memory_order_acq_rel );
+			return false;
+		}
+		resetRtStateIfNeeded( s, gen );
+
+		bool finishedNow = false;
+		(void)readFramesMaybeResampledRt( s, interleavedScratch, frames, ch, sr, targetSampleRateHz, finishedNow );
+
+		const bool isSpat = ( s.spatialized.load( std::memory_order_relaxed ) != 0u );
+		const float gBase = s.gain.load( std::memory_order_relaxed );
+		const float gL = isSpat ? s.leftGain.load( std::memory_order_relaxed ) : gBase;
+		const float gR = isSpat ? s.rightGain.load( std::memory_order_relaxed ) : gBase;
+		const float alpha = s.lpfAlpha.load( std::memory_order_relaxed );
+		const bool bitExactUnity = ( !isSpat && gL == 1.0f && gR == 1.0f && alpha >= 0.9999f );
+
+		if ( bitExactUnity ) {
+			if ( ch == 1u ) {
+				std::memcpy( outL, interleavedScratch, size_t( frames ) * sizeof( float ) );
+				std::memcpy( outR, interleavedScratch, size_t( frames ) * sizeof( float ) );
+			} else if ( ch == 2u ) {
+				for ( uint32_t i = 0u; i < frames; ++i ) {
+					outL[i] = interleavedScratch[size_t( i ) * 2u];
+					outR[i] = interleavedScratch[size_t( i ) * 2u + 1u];
+				}
+			} else {
+				for ( uint32_t i = 0u; i < frames; ++i ) {
+					foldMultichannelFrameToStereo( interleavedScratch + size_t( i ) * ch, ch, layout, outL[i],
+												   outR[i] );
+				}
+			}
+		} else {
+			const bool useLpf = ( alpha < 0.9999f );
+			float zL = s.lpfStateL;
+			float zR = s.lpfStateR;
+			const bool isHoa = ( layout == AudioChannelLayout::Ambisonics1stOrder ||
+								 layout == AudioChannelLayout::Ambisonics2ndOrder ||
+								 layout == AudioChannelLayout::Ambisonics3rdOrder );
+			for ( uint32_t i = 0u; i < frames; ++i ) {
+				float inL = 0.0f;
+				float inR = 0.0f;
+				if ( ch == 1u ) {
+					inL = interleavedScratch[i];
+					inR = inL;
+				} else if ( isSpat ) {
+					float mono = 0.0f;
+					if ( isHoa ) {
+						mono = interleavedScratch[size_t( i ) * ch]; // ACN ch0 = omnidirectional W
+					} else {
+						for ( uint32_t c = 0u; c < ch; ++c ) {
+							mono += interleavedScratch[size_t( i ) * ch + c];
+						}
+						mono /= static_cast<float>( ch );
+					}
+					inL = mono;
+					inR = mono;
+				} else {
+					foldMultichannelFrameToStereo( interleavedScratch + size_t( i ) * ch, ch, layout, inL, inR );
+				}
+				if ( useLpf ) {
+					zL += alpha * ( inL - zL );
+					zR += alpha * ( inR - zR );
+					inL = zL;
+					inR = zR;
+				}
+				outL[i] = inL * gL;
+				outR[i] = inR * gR;
+			}
+			s.lpfStateL = zL;
+			s.lpfStateR = zR;
+		}
+
+		s.rtReaderActive.fetch_sub( 1u, std::memory_order_acq_rel );
+		if ( finishedNow ) {
+			transitionActiveToFree( s, ctrl, activeVoiceCount_ );
+		}
+		return true;
+	}
+};
+
+// ============================================================================
+// Event- & Effect-Driven Audio Stream Scheduler Worker
+// Wakes on AudioStreamWakeEvent, pumps active DecodedVoicePool (+ optional
+// AudioStreamPool) at configurable Hz while voices are playing, emits coarse
+// AudioStreamReadyEvent / AudioStreamUnderrunEvent (NEVER per sample!), and
+// returns TickOutcome::sleepUntilEvent() the instant all voices go idle!
+// ============================================================================
+
+class AudioStreamSchedulerWorker {
+	DecodedVoicePool* decodedPool_ = nullptr;
+	AudioStreamPool* compressedPool_ = nullptr;
+	uint32_t maxFramesPerTick_ = 4096u;
+	uint32_t maxCompressedBlocksPerTick_ = 64u;
+	engine::events::EventCursor<AudioStreamWakeEvent> wakeCursor_{};
+	engine::tick::DomainId domainId_ = engine::events::kGlobalDomain;
+	std::atomic<uint64_t> totalTicksExecuted_{ 0ull };
+
+public:
+	AudioStreamSchedulerWorker() = default;
+	explicit AudioStreamSchedulerWorker( DecodedVoicePool* decodedPool,
+										 AudioStreamPool* compressedPool = nullptr,
+										 uint32_t maxFramesPerTick = 4096u ) noexcept
+		: decodedPool_( decodedPool ),
+		  compressedPool_( compressedPool ),
+		  maxFramesPerTick_( maxFramesPerTick ) {}
+
+	void bindPools( DecodedVoicePool* decodedPool, AudioStreamPool* compressedPool = nullptr ) noexcept {
+		decodedPool_ = decodedPool;
+		compressedPool_ = compressedPool;
+	}
+
+	[[nodiscard]] engine::tick::DomainId domainId() const noexcept { return domainId_; }
+	[[nodiscard]] uint64_t totalTicksExecuted() const noexcept {
+		return totalTicksExecuted_.load( std::memory_order_acquire );
+	}
+
+	[[nodiscard]] engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>
+	processTick( const engine::tick::TickEnv& env ) noexcept {
+		const auto& clk = env.template get<engine::tick::TickClockView>();
+		const auto& evRt = env.template get<engine::events::EventRuntime>();
+		auto drained = engine::events::drainEffect<AudioStreamWakeEvent>( wakeCursor_ ).run( evRt );
+		if ( !drained ) {
+			return engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>::failure(
+				engine::tick::TickError::fromEvent( drained.error(), clk.domain ) );
+		}
+
+		totalTicksExecuted_.fetch_add( 1ull, std::memory_order_relaxed );
+
+		bool anyActive = false;
+		if ( decodedPool_ ) {
+			const auto rep = decodedPool_->pumpIo( maxFramesPerTick_, &evRt );
+			if ( rep.activeVoices > 0u || decodedPool_->hasActiveVoices() ) {
+				anyActive = true;
+			}
+		}
+		if ( compressedPool_ ) {
+			const uint32_t pushed = compressedPool_->pumpStreamingIo( maxCompressedBlocksPerTick_ );
+			if ( pushed > 0u ) {
+				anyActive = true;
+			}
+		}
+
+		if ( anyActive ) {
+			return engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>::success(
+				engine::tick::TickOutcome::keepRunning() );
+		}
+		return engine::fx::Result<engine::tick::TickOutcome, engine::tick::TickError>::success(
+			engine::tick::TickOutcome::sleepUntilEvent() );
+	}
+
+	void registerWithScheduler(
+		engine::tick::SystemScheduler& scheduler, engine::events::EventBus& bus,
+		engine::tick::DomainId domainId = engine::events::kGlobalDomain,
+		uint32_t pumpHz = 60u ) {
+		domainId = scheduler.resolveApplicationDomain( "AudioStreamWorker", domainId );
+		domainId_ = domainId;
+		bus.registerEvent<AudioStreamWakeEvent>();
+		bus.registerEvent<AudioStreamReadyEvent>();
+		bus.registerEvent<AudioStreamUnderrunEvent>();
+
+		engine::tick::DomainConfig dc{};
+		dc.id = domainId;
+		dc.name = "AudioStreamWorker";
+		dc.mode = engine::tick::TickMode::FixedRate;
+		dc.rate = engine::tick::TickRate::hz( std::max<uint32_t>( 1u, pumpHz ) );
+		dc.substeps = 1u;
+		dc.maxCatchUpSteps = 2u;
+		dc.priority = 46u;
+		dc.reads = engine::tick::mask( engine::tick::Resource::None );
+		dc.writes = engine::tick::mask( engine::tick::Resource::AudioState );
+		dc.startAsleep = true;
+		dc.parallelSafe = false;
+		dc.asyncIOLane = false;
+
+		AudioStreamSchedulerWorker* self = this;
+		scheduler.registerEffectDomain(
+			dc, engine::fx::defer<engine::tick::TickOutcome, engine::tick::TickError, engine::tick::TickEnv>(
+					[self]( const engine::tick::TickEnv& env ) { return self->processTick( env ); } ) );
+		scheduler.wakeOnEvent<AudioStreamWakeEvent>( domainId );
 	}
 };
 

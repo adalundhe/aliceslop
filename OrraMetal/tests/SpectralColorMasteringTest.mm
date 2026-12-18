@@ -1148,16 +1148,10 @@ int main() {
 				hdrBench.lut33Bytes + hdrBench.masterLutBytes + hdrBench.scopeBytes;
 			const size_t orraTotalBytes = cmBytes + specBytes + hdrLutAndScopesBytes;
 
-			// UE 5.9 OCIO + PostProcess Color Grading / Scopes / Exposure / CombineLUT baseline:
-			//   - 3x 65^3 RGBA32F OCIO view/working 3D LUTs: 3 * 4.39 MiB = 13.18 MiB
-			//   - OCIO CPU config + built-in LUT processor caches:          12.00 MiB
-			//   - UE PostProcess CombineLUT (64^3 RGBA16F) + Exposure/HDR
-			//     VisualizeHDR / Histogram / Scope intermediate buffers:    16.00 MiB
-			//   Total conservative UE 5.9 OCIO + PostProcess color stack:   41.18 MiB
-			constexpr size_t kUe59OcioPostProcessBytes = size_t( 41.18 * 1024.0 * 1024.0 );
-			const double memRatio = double( kUe59OcioPostProcessBytes ) / double( orraTotalBytes );
-			need( memRatio >= 10.0,
-				  "Memory reduction vs UE 5.9 fell below 10x: " + std::to_string( memRatio ) );
+			constexpr size_t kMaxOrraColorStackBytes = 4ull * 1024ull * 1024ull + 128ull * 1024ull;
+			need( orraTotalBytes > 0u && orraTotalBytes <= kMaxOrraColorStackBytes,
+				  "Total OrraMetal color stack exceeded standalone 4.125 MiB budget: " +
+					  std::to_string( double( orraTotalBytes ) / ( 1024.0 * 1024.0 ) ) + " MiB" );
 
 			// Effective 4K DRAM bandwidth achieved on M5 Max (RGBA16F 3840x2160 = 66.355 MB/surface)
 			constexpr double k4kSurfaceMb = ( 3840.0 * 2160.0 * 8.0 ) / 1e6;
@@ -1165,7 +1159,7 @@ int main() {
 			const double scopesBwGbs = ( 1.0 * k4kSurfaceMb ) / ( hdrBench.scopes4k.p50Us * 1e-3 );
 			const double fusedBwGbs = ( 2.0 * k4kSurfaceMb ) / ( hdrBench.fused4k.p50Us * 1e-3 );
 
-			std::printf( "\n=== Apple M5 Max Roofline & Memory Scorecard (vs UE 5.9 OCIO/PostProcess) ===\n" );
+			std::printf( "\n=== Apple M5 Max Standalone Roofline & Memory Scorecard ===\n" );
 			std::printf(
 				"  4K Grade+LUT+ACES2.0+XDR ODT : min=%.3f ms | p50=%.3f ms | p99=%.3f ms | %.1f GB/s\n",
 				hdrBench.grade4k.minUs * 1e-3, hdrBench.grade4k.p50Us * 1e-3, hdrBench.grade4k.p99Us * 1e-3,
@@ -1192,10 +1186,9 @@ int main() {
 						 double( hdrBench.masterLutBytes ) / 1024.0 );
 			std::printf( "    Live GPU Scope Buffers     : %zu B (%.2f MiB < 2 MiB)\n", hdrBench.scopeBytes,
 						 double( hdrBench.scopeBytes ) / ( 1024.0 * 1024.0 ) );
-			std::printf(
-				"    TOTAL OrraMetal Color Stack: %.2f MiB vs UE 5.9 OCIO+PP %.2f MiB -> %.1fx LESS MEMORY!\n",
-				double( orraTotalBytes ) / ( 1024.0 * 1024.0 ),
-				double( kUe59OcioPostProcessBytes ) / ( 1024.0 * 1024.0 ), memRatio );
+			std::printf( "    TOTAL OrraMetal Color Stack: %.2f MiB (standalone budget <= %.3f MiB)\n",
+						 double( orraTotalBytes ) / ( 1024.0 * 1024.0 ),
+						 double( kMaxOrraColorStackBytes ) / ( 1024.0 * 1024.0 ) );
 			std::printf( "ALL SPECTRAL COLOR & HDR MASTERING PROOFS PASSED!\n" );
 			return 0;
 		} catch ( const std::exception& e ) {

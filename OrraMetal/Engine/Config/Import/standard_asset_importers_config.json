@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "max_file_bytes": 536870912,
+  "max_decompressed_bytes": 536870912,
+  "max_vertices_per_mesh": 0,
+  "max_indices_per_mesh": 0,
+  "max_nodes": 0,
+  "max_meshes": 0,
+  "max_materials": 0,
+  "max_curves": 0,
+  "max_nesting_depth": 128,
+  "generate_missing_normals": true,
+  "triangulate_polygons": true,
+  "normalize_skin_weights": true,
+  "compute_sha256_provenance": true,
+  "allow_external_uris": true,
+  "default_metallic": 0.0,
+  "default_roughness": 0.5,
+  "default_ior": 1.5
+}

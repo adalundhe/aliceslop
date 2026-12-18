@@ -16,6 +16,7 @@
 #include <cassert>
 #include <cstdint>
 #include <cstdio>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -600,6 +601,182 @@ int runAllTests() {
 		std::error_code ec;
 		t.check( std::filesystem::is_regular_file( junitFile, ec ) && std::filesystem::file_size( junitFile, ec ) > 0u,
 				 "test run wrote non-empty JUnit XML file" );
+	}
+
+	// ========================================================================
+	// 16. Wave 1 Asset Importers, MaterialGraph, OrraScript & Font Inspection
+	// ========================================================================
+	{
+		auto encodeB64 = []( const uint8_t* data, size_t len ) -> std::string {
+			static constexpr char kAlpha[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+			std::string out;
+			out.reserve( ( ( len + 2u ) / 3u ) * 4u );
+			for ( size_t i = 0u; i < len; i += 3u ) {
+				const uint32_t b0 = data[i];
+				const uint32_t b1 = ( i + 1u < len ) ? data[i + 1u] : 0u;
+				const uint32_t b2 = ( i + 2u < len ) ? data[i + 2u] : 0u;
+				const uint32_t tri = ( b0 << 16u ) | ( b1 << 8u ) | b2;
+				out.push_back( kAlpha[( tri >> 18u ) & 0x3Fu] );
+				out.push_back( kAlpha[( tri >> 12u ) & 0x3Fu] );
+				out.push_back( ( i + 1u < len ) ? kAlpha[( tri >> 6u ) & 0x3Fu] : '=' );
+				out.push_back( ( i + 2u < len ) ? kAlpha[tri & 0x3Fu] : '=' );
+			}
+			return out;
+		};
+
+		// 16a. `orra import <file>`
+		const auto impHelp = invokeCli( { "import", "--help" } );
+		t.check( impHelp.exitCode == 0 && impHelp.stdoutText.find( "orra import" ) != std::string::npos,
+				 "import --help output" );
+
+		const float verts[9] = { 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f };
+		uint8_t rawVerts[sizeof( verts )]{};
+		std::memcpy( rawVerts, verts, sizeof( verts ) );
+		const std::string gltfText =
+			std::string( R"({"asset":{"version":"2.0","generator":"orra-cli-test"},"buffers":[{"byteLength":36,"uri":"data:application/octet-stream;base64,)" ) +
+			encodeB64( rawVerts, sizeof( rawVerts ) ) +
+			R"("}],"bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":36}],"accessors":[{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3"}],"materials":[{"name":"CliMat","pbrMetallicRoughness":{"metallicFactor":0.2,"roughnessFactor":0.5}}],"meshes":[{"name":"CliTri","primitives":[{"attributes":{"POSITION":0},"material":0}]}]})";
+		const std::filesystem::path gltfFile = tmp.path / "cli_tri.gltf";
+		t.check( writeSimpleFile( gltfFile, gltfText ), "write glTF fixture for orra import" );
+
+		const auto impOk =
+			expectStrictJson( t, "import valid gltf --json", invokeCli( { "import", gltfFile.string(), "--json" } ), 0 );
+		expectJsonBool( t, "import valid gltf --json", impOk, "ok", true );
+		if ( impOk.has_value() ) {
+			const auto* prov = impOk->find( "provenance" );
+			t.check( prov != nullptr && prov->isObject() && prov->asObject().find( "sha256" ) != nullptr &&
+						 prov->asObject().find( "sha256" )->isString() &&
+						 prov->asObject().find( "sha256" )->asString().size() == 64u,
+					 "import valid gltf provenance sha256" );
+			const auto* counts = impOk->find( "counts" );
+			t.check( counts != nullptr && counts->isObject() && counts->asObject().find( "meshes" ) != nullptr &&
+						 counts->asObject().find( "meshes" )->asInt() == 1 &&
+						 counts->asObject().find( "vertices" ) != nullptr &&
+						 counts->asObject().find( "vertices" )->asInt() == 3,
+					 "import valid gltf mesh/vertex counts" );
+		}
+
+		const auto impMiss = expectStrictJson(
+			t, "import missing --json", invokeCli( { "import", ( tmp.path / "missing.glb" ).string(), "--json" } ), 1 );
+		expectJsonBool( t, "import missing --json", impMiss, "ok", false );
+
+		// 16b. `orra material-compile <graph.json>`
+		const auto matHelp = invokeCli( { "material-compile", "--help" } );
+		t.check( matHelp.exitCode == 0 && matHelp.stdoutText.find( "orra material-compile" ) != std::string::npos,
+				 "material-compile --help output" );
+
+		const std::filesystem::path validMatFile = tmp.path / "valid_pbr.json";
+		const std::filesystem::path outMetalFile = tmp.path / "valid_pbr.metal";
+		t.check( writeSimpleFile(
+					 validMatFile,
+					 R"({"schema_version":1,"name":"cli_pbr_probe","nodes":[{"id":"base_ggx","kind":"MicrofacetGGX","params":{"base_color":[0.65,0.5,0.4],"roughness":0.35,"metallic":0.1,"ior":1.5}},{"id":"out","kind":"PhysicalCouplingOutput","inputs":{"bsdf":"base_ggx"},"params":{"friction":0.5,"restitution":0.1}}]})" ),
+				 "write valid material graph fixture" );
+
+		const auto matOk = expectStrictJson(
+			t, "material-compile valid --json",
+			invokeCli( { "material-compile", validMatFile.string(), "--out", outMetalFile.string(), "--json" } ), 0 );
+		expectJsonBool( t, "material-compile valid --json", matOk, "ok", true );
+		expectJsonBool( t, "material-compile valid --json", matOk, "osl_check_passed", true );
+		if ( matOk.has_value() ) {
+			const auto* wf = matOk->find( "white_furnace" );
+			t.check( wf != nullptr && wf->isObject() && wf->asObject().find( "passed" ) != nullptr &&
+						 wf->asObject().find( "passed" )->isBool() && wf->asObject().find( "passed" )->asBool(),
+					 "material-compile white_furnace passed" );
+			std::error_code ec;
+			t.check( std::filesystem::is_regular_file( outMetalFile, ec ) &&
+						 std::filesystem::file_size( outMetalFile, ec ) > 100u,
+					 "material-compile wrote non-empty Metal output file" );
+		}
+
+		const std::filesystem::path oslMatFile = tmp.path / "bad_osl.json";
+		t.check( writeSimpleFile(
+					 oslMatFile,
+					 R"({"schema_version":1,"name":"cli_osl_bad","nodes":[{"id":"evil","kind":"OslScript"},{"id":"base","kind":"DiffuseLambert","params":{"albedo":[0.5,0.5,0.5]}},{"id":"out","kind":"PhysicalCouplingOutput","inputs":{"bsdf":"base"}}]})" ),
+				 "write forbidden OSL material graph fixture" );
+		const auto matOsl = expectStrictJson(
+			t, "material-compile OSL rejection --json",
+			invokeCli( { "material-compile", oslMatFile.string(), "--json" } ), 1 );
+		expectJsonBool( t, "material-compile OSL rejection --json", matOsl, "ok", false );
+		expectJsonBool( t, "material-compile OSL rejection --json", matOsl, "osl_rejected", true );
+		expectJsonStringEq( t, "material-compile OSL rejection --json", matOsl, "error_code", "ForbiddenOslNode" );
+
+		// 16c. `orra script-compile <file.os>`
+		const auto scrHelp = invokeCli( { "script-compile", "--help" } );
+		t.check( scrHelp.exitCode == 0 && scrHelp.stdoutText.find( "orra script-compile" ) != std::string::npos,
+				 "script-compile --help output" );
+
+		const std::filesystem::path okScriptFile = tmp.path / "cli_ok.os";
+		t.check( writeSimpleFile(
+					 okScriptFile,
+					 "const K_MUL: int = 2 + 1;\nfn compute(a: int) -> int {\n    return a * K_MUL;\n}\n" ),
+				 "write valid OrraScript fixture" );
+		const auto scrOk = expectStrictJson(
+			t, "script-compile valid --json", invokeCli( { "script-compile", okScriptFile.string(), "--json" } ), 0 );
+		expectJsonBool( t, "script-compile valid --json", scrOk, "ok", true );
+		expectJsonIntEq( t, "script-compile valid --json", scrOk, "diagnostic_count", 0 );
+
+		const std::filesystem::path badScriptFile = tmp.path / "cli_bad.os";
+		t.check( writeSimpleFile( badScriptFile, "fn broken() -> int {\n    return \"bad_type\";\n}\n" ),
+				 "write invalid OrraScript fixture" );
+		const auto scrBad = expectStrictJson(
+			t, "script-compile type error --json",
+			invokeCli( { "script-compile", badScriptFile.string(), "--json" } ), 1 );
+		expectJsonBool( t, "script-compile type error --json", scrBad, "ok", false );
+		expectJsonIntGe( t, "script-compile type error --json", scrBad, "diagnostic_count", 1 );
+		if ( scrBad.has_value() ) {
+			const auto* diags = scrBad->find( "diagnostics" );
+			t.check( diags != nullptr && diags->isArray() && !diags->asArray().empty() &&
+						 diags->asArray()[0].isObject() &&
+						 diags->asArray()[0].asObject().find( "line" ) != nullptr &&
+						 diags->asArray()[0].asObject().find( "line" )->asInt() >= 2 &&
+						 diags->asArray()[0].asObject().find( "col" ) != nullptr &&
+						 diags->asArray()[0].asObject().find( "col" )->asInt() >= 1,
+					 "script-compile diagnostic carries exact line/col" );
+		}
+
+		// 16d. `orra font-inspect <font.ttf>`
+		const auto fntHelp = invokeCli( { "font-inspect", "--help" } );
+		t.check( fntHelp.exitCode == 0 && fntHelp.stdoutText.find( "orra font-inspect" ) != std::string::npos,
+				 "font-inspect --help output" );
+
+		std::error_code fntEc;
+		std::filesystem::path sysFont;
+		for ( const char* cand : { "/System/Library/Fonts/Supplemental/Arial.ttf", "/System/Library/Fonts/Geneva.ttf" } ) {
+			if ( std::filesystem::is_regular_file( cand, fntEc ) ) {
+				sysFont = cand;
+				break;
+			}
+		}
+		if ( !sysFont.empty() ) {
+			const auto fntOk = expectStrictJson(
+				t, "font-inspect system ttf --json",
+				invokeCli( { "font-inspect", sysFont.string(), "--text", "AV fi fl Orra", "--size-px", "24", "--json" } ),
+				0 );
+			expectJsonBool( t, "font-inspect system ttf --json", fntOk, "ok", true );
+			if ( fntOk.has_value() ) {
+				const auto* sfnt = fntOk->find( "sfnt" );
+				t.check( sfnt != nullptr && sfnt->isObject() && sfnt->asObject().find( "table_count" ) != nullptr &&
+							 sfnt->asObject().find( "table_count" )->asInt() >= 6,
+						 "font-inspect sfnt table_count >= 6" );
+				const auto* sh = fntOk->find( "shaping" );
+				t.check( sh != nullptr && sh->isObject() && sh->asObject().find( "glyph_count" ) != nullptr &&
+							 sh->asObject().find( "glyph_count" )->asInt() > 0,
+						 "font-inspect shaping glyph_count > 0" );
+			}
+		}
+
+		const auto fntMiss = expectStrictJson(
+			t, "font-inspect missing --json",
+			invokeCli( { "font-inspect", ( tmp.path / "missing.ttf" ).string(), "--json" } ), 1 );
+		expectJsonBool( t, "font-inspect missing --json", fntMiss, "ok", false );
+		expectJsonStringEq( t, "font-inspect missing --json", fntMiss, "error_code", "FileNotFound" );
+
+		const std::filesystem::path badFontFile = tmp.path / "corrupt.ttf";
+		t.check( writeSimpleFile( badFontFile, "CORRUPT_SFNT_FONT_BYTES_0123456789" ), "write corrupt font fixture" );
+		const auto fntBad = expectStrictJson(
+			t, "font-inspect corrupt --json", invokeCli( { "font-inspect", badFontFile.string(), "--json" } ), 1 );
+		expectJsonBool( t, "font-inspect corrupt --json", fntBad, "ok", false );
+		expectJsonStringEq( t, "font-inspect corrupt --json", fntBad, "error_code", "InvalidSignature" );
 	}
 
 	// ========================================================================

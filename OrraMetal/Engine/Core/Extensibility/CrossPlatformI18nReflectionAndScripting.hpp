@@ -3310,6 +3310,8 @@ public:
 		}
 	}
 
+	[[nodiscard]] uint32_t currentPc() const noexcept { return static_cast<uint32_t>( code_.size() ); }
+
 	void emit( VmInstruction ins ) { code_.push_back( ins ); }
 
 	void emitNop() { emit( VmInstruction{ VmOpcode::Nop, 0u, 0u, 0u, 0u, 0 } ); }
@@ -3318,6 +3320,10 @@ public:
 	void emitMov( uint8_t dst, uint8_t src ) { emit( VmInstruction{ VmOpcode::Mov, dst, src, 0u, 0u, 0 } ); }
 	void emitPush( uint8_t src ) { emit( VmInstruction{ VmOpcode::Push, 0u, src, 0u, 0u, 0 } ); }
 	void emitPop( uint8_t dst ) { emit( VmInstruction{ VmOpcode::Pop, dst, 0u, 0u, 0u, 0 } ); }
+	void emitYield( uint8_t valReg = 0u ) { emit( VmInstruction{ VmOpcode::Yield, 0u, valReg, 0u, 0u, 0 } ); }
+	void emitWaitSec( uint8_t secReg ) { emit( VmInstruction{ VmOpcode::WaitSec, 0u, secReg, 0u, 0u, 0 } ); }
+	void emitJumpPc( uint32_t targetPc ) { emit( VmInstruction{ VmOpcode::Jump, 0u, 0u, 0u, targetPc, 0 } ); }
+	void emitCallPc( uint32_t targetPc ) { emit( VmInstruction{ VmOpcode::Call, 0u, 0u, 0u, targetPc, 0 } ); }
 
 	void emitLoadImmI64( uint8_t dst, int64_t value ) {
 		emit( VmInstruction{ VmOpcode::LoadImmI64, dst, 0u, 0u, 0u, value } );
@@ -3414,12 +3420,60 @@ struct VmExecutionResult {
 	uint64_t instructionsExecuted = 0ull;
 	uint32_t finalPc = 0u;
 	std::array<uint64_t, kVmRegisterCount> registers{};
+	double waitSeconds = 0.0;
 
 	[[nodiscard]] int64_t regI64( uint8_t r ) const noexcept {
 		return ( r < kVmRegisterCount ) ? static_cast<int64_t>( registers[r] ) : 0;
 	}
 	[[nodiscard]] double regF64( uint8_t r ) const noexcept {
 		return ( r < kVmRegisterCount ) ? std::bit_cast<double>( registers[r] ) : 0.0;
+	}
+};
+
+struct VmContext {
+	std::vector<uint8_t> linearMemory{};
+	std::vector<uint64_t> operandStack{};
+	std::vector<uint32_t> callStack{};
+	std::array<uint64_t, kVmRegisterCount> registers{};
+	uint32_t pc = 0u;
+	VmStatus status = VmStatus::Ready;
+	int64_t waitRemainingNs = 0;
+	int64_t residualCarryNs = 0;
+	uint64_t wakeDeadlineNs = 0ull;
+	bool active = false;
+	bool initialized = false;
+
+	void initCapacity( const ScriptingVmConfig& cfg ) {
+		if ( linearMemory.size() != cfg.linearMemoryBytes ) {
+			linearMemory.assign( cfg.linearMemoryBytes, 0u );
+		} else {
+			std::fill( linearMemory.begin(), linearMemory.end(), static_cast<uint8_t>( 0u ) );
+		}
+		operandStack.clear();
+		operandStack.reserve( std::min<uint32_t>( cfg.maxStackDepth, 65536u ) );
+		callStack.clear();
+		callStack.reserve( std::min<uint32_t>( cfg.maxCallDepth, 65536u ) );
+		registers.fill( 0ull );
+		pc = 0u;
+		status = VmStatus::Ready;
+		waitRemainingNs = 0;
+		residualCarryNs = 0;
+		wakeDeadlineNs = 0ull;
+		active = false;
+		initialized = true;
+	}
+
+	void loadInitialData( const VmProgram& prog ) noexcept {
+		if ( !prog.initialData.empty() && prog.initialData.size() <= linearMemory.size() ) {
+			std::memcpy( linearMemory.data(), prog.initialData.data(), prog.initialData.size() );
+		}
+	}
+
+	void resetStacksAndRegs() noexcept {
+		operandStack.clear();
+		callStack.clear();
+		registers.fill( 0ull );
+		status = VmStatus::Ready;
 	}
 };
 
@@ -3493,7 +3547,7 @@ public:
 			return VmStatus::InvalidModule;
 		}
 		for ( const auto& ins : prog.code ) {
-			if ( static_cast<uint8_t>( ins.op ) > static_cast<uint8_t>( VmOpcode::Syscall ) ) {
+			if ( static_cast<uint8_t>( ins.op ) > static_cast<uint8_t>( kMaxVmOpcode ) ) {
 				return VmStatus::InvalidOpcode;
 			}
 			if ( ins.dst >= kVmRegisterCount || ins.srcA >= kVmRegisterCount || ins.srcB >= kVmRegisterCount ) {
@@ -3551,15 +3605,115 @@ public:
 		operandStack_.clear();
 		callStack_.clear();
 
+		return runLoop( prog, regs, linearMemory_, operandStack_, callStack_, prog.entryPc,
+						gasLimitOverride.value_or( cfg_.defaultGasLimit ) );
+	}
+
+	[[nodiscard]] VmExecutionResult executeInContext(
+		const VmProgram& prog,
+		VmContext& ctx,
+		bool resetLinearMemory = false,
+		std::optional<uint64_t> gasLimitOverride = std::nullopt,
+		std::optional<uint32_t> startPcOverride = std::nullopt,
+		std::span<const std::pair<uint8_t, uint64_t>> initialRegs = {},
+		bool skipValidation = false ) {
+		VmExecutionResult res{};
+		if ( !cfg_.enabled ) {
+			res.status = VmStatus::Disabled;
+			ctx.status = res.status;
+			return res;
+		}
+		if ( !skipValidation ) {
+			const VmStatus valid = validateProgram( prog );
+			if ( valid != VmStatus::Ready ) {
+				res.status = valid;
+				ctx.status = res.status;
+				return res;
+			}
+		}
+		if ( !ctx.initialized || ctx.linearMemory.size() != cfg_.linearMemoryBytes ) {
+			ctx.initCapacity( cfg_ );
+		}
+		if ( resetLinearMemory ) {
+			std::fill( ctx.linearMemory.begin(), ctx.linearMemory.end(), static_cast<uint8_t>( 0u ) );
+			ctx.loadInitialData( prog );
+		}
+		ctx.resetStacksAndRegs();
+		for ( const auto& [regIdx, rawVal] : initialRegs ) {
+			if ( regIdx < kVmRegisterCount ) {
+				ctx.registers[regIdx] = rawVal;
+			}
+		}
+		const uint32_t startPc = startPcOverride.value_or( prog.entryPc );
+		if ( startPc >= prog.code.size() ) {
+			res.status = VmStatus::InvalidJumpTarget;
+			ctx.status = res.status;
+			return res;
+		}
+		res = runLoop( prog, ctx.registers, ctx.linearMemory, ctx.operandStack, ctx.callStack, startPc,
+					   gasLimitOverride.value_or( cfg_.defaultGasLimit ) );
+		ctx.pc = res.finalPc;
+		ctx.status = res.status;
+		ctx.active = ( res.status == VmStatus::SuspendedYield || res.status == VmStatus::SuspendedWait );
+		return res;
+	}
+
+	[[nodiscard]] VmExecutionResult resumeContext( const VmProgram& prog,
+												   VmContext& ctx,
+												   std::optional<uint64_t> gasLimitOverride = std::nullopt,
+												   bool skipValidation = false ) {
+		VmExecutionResult res{};
+		if ( !cfg_.enabled ) {
+			res.status = VmStatus::Disabled;
+			ctx.status = res.status;
+			return res;
+		}
+		if ( !skipValidation ) {
+			const VmStatus valid = validateProgram( prog );
+			if ( valid != VmStatus::Ready ) {
+				res.status = valid;
+				ctx.status = res.status;
+				return res;
+			}
+		}
+		if ( !ctx.active ||
+			 ( ctx.status != VmStatus::SuspendedYield && ctx.status != VmStatus::SuspendedWait ) ) {
+			res.status = VmStatus::InvalidModule;
+			return res;
+		}
+		if ( ctx.pc >= prog.code.size() ) {
+			res.status = VmStatus::InvalidJumpTarget;
+			ctx.status = res.status;
+			ctx.active = false;
+			return res;
+		}
+		res = runLoop( prog, ctx.registers, ctx.linearMemory, ctx.operandStack, ctx.callStack, ctx.pc,
+					   gasLimitOverride.value_or( cfg_.defaultGasLimit ) );
+		ctx.pc = res.finalPc;
+		ctx.status = res.status;
+		ctx.active = ( res.status == VmStatus::SuspendedYield || res.status == VmStatus::SuspendedWait );
+		return res;
+	}
+
+private:
+	[[nodiscard]] VmExecutionResult runLoop( const VmProgram& prog,
+											 std::array<uint64_t, kVmRegisterCount>& regs,
+											 std::vector<uint8_t>& linearMemory,
+											 std::vector<uint64_t>& operandStack,
+											 std::vector<uint32_t>& callStack,
+											 uint32_t startPc,
+											 uint64_t gasLimit ) {
+		VmExecutionResult res{};
 		const uint64_t gasStep = std::max<uint64_t>( 1ull, static_cast<uint64_t>( cfg_.instructionGasCost ) );
 		const uint64_t memGasStep = std::max<uint64_t>( 1ull, static_cast<uint64_t>( cfg_.memoryOpGasCost ) );
 		const uint64_t syscallGasStep =
 			std::max<uint64_t>( 1ull, static_cast<uint64_t>( cfg_.syscallGasCost ) );
 
-		uint32_t pc = prog.entryPc;
-		uint64_t gasRemaining = gasLimitOverride.value_or( cfg_.defaultGasLimit );
+		uint32_t pc = startPc;
+		uint64_t gasRemaining = gasLimit;
 		uint64_t gasUsed = 0ull;
 		uint64_t instructionsExecuted = 0ull;
+		double waitSeconds = 0.0;
 		VmStatus status = VmStatus::Ready;
 
 		auto asI64 = [&]( uint8_t r ) noexcept -> int64_t { return static_cast<int64_t>( regs[r] ); };
@@ -3615,22 +3769,22 @@ public:
 					}
 					break;
 				case VmOpcode::Call:
-					if ( callStack_.size() >= cfg_.maxCallDepth ) {
+					if ( callStack.size() >= cfg_.maxCallDepth ) {
 						status = VmStatus::CallDepthExceeded;
 						nextPc = pc;
 						break;
 					}
-					callStack_.push_back( pc + 1u );
+					callStack.push_back( pc + 1u );
 					nextPc = ins.aux;
 					break;
 				case VmOpcode::Ret:
-					if ( callStack_.empty() ) {
+					if ( callStack.empty() ) {
 						status = VmStatus::StackUnderflow;
 						nextPc = pc;
 						break;
 					}
-					nextPc = callStack_.back();
-					callStack_.pop_back();
+					nextPc = callStack.back();
+					callStack.pop_back();
 					break;
 				case VmOpcode::LoadImmI64:
 					setI64( ins.dst, ins.imm );
@@ -3642,21 +3796,21 @@ public:
 					regs[ins.dst] = regs[ins.srcA];
 					break;
 				case VmOpcode::Push:
-					if ( operandStack_.size() >= cfg_.maxStackDepth ) {
+					if ( operandStack.size() >= cfg_.maxStackDepth ) {
 						status = VmStatus::StackOverflow;
 						nextPc = pc;
 						break;
 					}
-					operandStack_.push_back( regs[ins.srcA] );
+					operandStack.push_back( regs[ins.srcA] );
 					break;
 				case VmOpcode::Pop:
-					if ( operandStack_.empty() ) {
+					if ( operandStack.empty() ) {
 						status = VmStatus::StackUnderflow;
 						nextPc = pc;
 						break;
 					}
-					regs[ins.dst] = operandStack_.back();
-					operandStack_.pop_back();
+					regs[ins.dst] = operandStack.back();
+					operandStack.pop_back();
 					break;
 				case VmOpcode::AddI64:
 					regs[ins.dst] = regs[ins.srcA] + regs[ins.srcB];
@@ -3801,92 +3955,92 @@ public:
 				case VmOpcode::LoadU8: {
 					size_t addr = 0u;
 					if ( !detail::computeSafeMemoryAddress( asI64( ins.srcA ), ins.imm, 1u,
-															linearMemory_.size(), addr ) ) {
+															linearMemory.size(), addr ) ) {
 						status = VmStatus::OutOfBounds;
 						nextPc = pc;
 						break;
 					}
-					regs[ins.dst] = static_cast<uint64_t>( linearMemory_[addr] );
+					regs[ins.dst] = static_cast<uint64_t>( linearMemory[addr] );
 					break;
 				}
 				case VmOpcode::StoreU8: {
 					size_t addr = 0u;
 					if ( !detail::computeSafeMemoryAddress( asI64( ins.srcA ), ins.imm, 1u,
-															linearMemory_.size(), addr ) ) {
+															linearMemory.size(), addr ) ) {
 						status = VmStatus::OutOfBounds;
 						nextPc = pc;
 						break;
 					}
-					linearMemory_[addr] = static_cast<uint8_t>( regs[ins.dst] & 0xFFull );
+					linearMemory[addr] = static_cast<uint8_t>( regs[ins.dst] & 0xFFull );
 					break;
 				}
 				case VmOpcode::LoadI32: {
 					size_t addr = 0u;
 					if ( !detail::computeSafeMemoryAddress( asI64( ins.srcA ), ins.imm, 4u,
-															linearMemory_.size(), addr ) ) {
+															linearMemory.size(), addr ) ) {
 						status = VmStatus::OutOfBounds;
 						nextPc = pc;
 						break;
 					}
 					uint32_t raw = 0u;
-					std::memcpy( &raw, linearMemory_.data() + addr, 4u );
+					std::memcpy( &raw, linearMemory.data() + addr, 4u );
 					setI64( ins.dst, static_cast<int64_t>( static_cast<int32_t>( raw ) ) );
 					break;
 				}
 				case VmOpcode::StoreI32: {
 					size_t addr = 0u;
 					if ( !detail::computeSafeMemoryAddress( asI64( ins.srcA ), ins.imm, 4u,
-															linearMemory_.size(), addr ) ) {
+															linearMemory.size(), addr ) ) {
 						status = VmStatus::OutOfBounds;
 						nextPc = pc;
 						break;
 					}
 					const uint32_t raw = static_cast<uint32_t>( regs[ins.dst] & 0xFFFFFFFFull );
-					std::memcpy( linearMemory_.data() + addr, &raw, 4u );
+					std::memcpy( linearMemory.data() + addr, &raw, 4u );
 					break;
 				}
 				case VmOpcode::LoadI64: {
 					size_t addr = 0u;
 					if ( !detail::computeSafeMemoryAddress( asI64( ins.srcA ), ins.imm, 8u,
-															linearMemory_.size(), addr ) ) {
+															linearMemory.size(), addr ) ) {
 						status = VmStatus::OutOfBounds;
 						nextPc = pc;
 						break;
 					}
 					uint64_t raw = 0ull;
-					std::memcpy( &raw, linearMemory_.data() + addr, 8u );
+					std::memcpy( &raw, linearMemory.data() + addr, 8u );
 					regs[ins.dst] = raw;
 					break;
 				}
 				case VmOpcode::StoreI64: {
 					size_t addr = 0u;
 					if ( !detail::computeSafeMemoryAddress( asI64( ins.srcA ), ins.imm, 8u,
-															linearMemory_.size(), addr ) ) {
+															linearMemory.size(), addr ) ) {
 						status = VmStatus::OutOfBounds;
 						nextPc = pc;
 						break;
 					}
 					const uint64_t raw = regs[ins.dst];
-					std::memcpy( linearMemory_.data() + addr, &raw, 8u );
+					std::memcpy( linearMemory.data() + addr, &raw, 8u );
 					break;
 				}
 				case VmOpcode::LoadF64: {
 					size_t addr = 0u;
 					if ( !detail::computeSafeMemoryAddress( asI64( ins.srcA ), ins.imm, 8u,
-															linearMemory_.size(), addr ) ) {
+															linearMemory.size(), addr ) ) {
 						status = VmStatus::OutOfBounds;
 						nextPc = pc;
 						break;
 					}
 					uint64_t raw = 0ull;
-					std::memcpy( &raw, linearMemory_.data() + addr, 8u );
+					std::memcpy( &raw, linearMemory.data() + addr, 8u );
 					(void)setF64( ins.dst, std::bit_cast<double>( raw ) );
 					break;
 				}
 				case VmOpcode::StoreF64: {
 					size_t addr = 0u;
 					if ( !detail::computeSafeMemoryAddress( asI64( ins.srcA ), ins.imm, 8u,
-															linearMemory_.size(), addr ) ) {
+															linearMemory.size(), addr ) ) {
 						status = VmStatus::OutOfBounds;
 						nextPc = pc;
 						break;
@@ -3898,7 +4052,7 @@ public:
 						break;
 					}
 					const uint64_t raw = std::bit_cast<uint64_t>( v );
-					std::memcpy( linearMemory_.data() + addr, &raw, 8u );
+					std::memcpy( linearMemory.data() + addr, &raw, 8u );
 					break;
 				}
 				case VmOpcode::Syscall: {
@@ -3920,7 +4074,7 @@ public:
 						nextPc = pc;
 						break;
 					}
-					VmSyscallContext ctx{ regs, linearMemory_, ins.dst, ins.srcA, grantedCapabilities_ };
+					VmSyscallContext ctx{ regs, linearMemory, ins.dst, ins.srcA, grantedCapabilities_ };
 					const VmStatus callStatus = binding->handler( ctx, binding->userData );
 					if ( callStatus != VmStatus::Ready ) {
 						status = callStatus;
@@ -3928,9 +4082,70 @@ public:
 					}
 					break;
 				}
+				case VmOpcode::SinF64:
+					(void)setF64( ins.dst, std::sin( asF64( ins.srcA ) ) );
+					break;
+				case VmOpcode::CosF64:
+					(void)setF64( ins.dst, std::cos( asF64( ins.srcA ) ) );
+					break;
+				case VmOpcode::FloorF64:
+					(void)setF64( ins.dst, std::floor( asF64( ins.srcA ) ) );
+					break;
+				case VmOpcode::CeilF64:
+					(void)setF64( ins.dst, std::ceil( asF64( ins.srcA ) ) );
+					break;
+				case VmOpcode::RoundF64:
+					(void)setF64( ins.dst, std::round( asF64( ins.srcA ) ) );
+					break;
+				case VmOpcode::ExpF64:
+					(void)setF64( ins.dst, std::exp( asF64( ins.srcA ) ) );
+					break;
+				case VmOpcode::LogF64: {
+					const double v = asF64( ins.srcA );
+					if ( v <= 0.0 ) {
+						status = VmStatus::NonFiniteFloat;
+						nextPc = pc;
+						break;
+					}
+					(void)setF64( ins.dst, std::log( v ) );
+					break;
+				}
+				case VmOpcode::PowF64:
+					(void)setF64( ins.dst, std::pow( asF64( ins.srcA ), asF64( ins.srcB ) ) );
+					break;
+				case VmOpcode::ModF64: {
+					const double rhs = asF64( ins.srcB );
+					if ( rhs == 0.0 ) {
+						status = VmStatus::DivisionByZero;
+						nextPc = pc;
+						break;
+					}
+					(void)setF64( ins.dst, std::fmod( asF64( ins.srcA ), rhs ) );
+					break;
+				}
+				case VmOpcode::Yield:
+					regs[0] = regs[ins.srcA];
+					status = VmStatus::SuspendedYield;
+					nextPc = pc + 1u;
+					break;
+				case VmOpcode::WaitSec: {
+					const double sec = asF64( ins.srcA );
+					if ( cfg_.trapOnNonFiniteFloat && !std::isfinite( sec ) ) {
+						status = VmStatus::NonFiniteFloat;
+						nextPc = pc;
+						break;
+					}
+					waitSeconds = sec > 0.0 ? sec : 0.0;
+					status = VmStatus::SuspendedWait;
+					nextPc = pc + 1u;
+					break;
+				}
 			}
 
 			if ( status != VmStatus::Ready ) {
+				if ( status == VmStatus::SuspendedYield || status == VmStatus::SuspendedWait ) {
+					pc = nextPc;
+				}
 				break;
 			}
 			pc = nextPc;
@@ -3942,6 +4157,7 @@ public:
 		res.instructionsExecuted = instructionsExecuted;
 		res.finalPc = pc;
 		res.registers = regs;
+		res.waitSeconds = waitSeconds;
 		return res;
 	}
 };

@@ -802,22 +802,17 @@ void testConfigsOverridesDeterminismAndMemory( PersonalityAndEmotionConfig& outP
 	const double avg1TUs = elapsedUs( p1t0, p1t1 ) / double( kPerfIters );
 	const double avgNTUs = elapsedUs( pNt0, pNt1 ) / double( kPerfIters );
 
-	// 5e. Exact Memory Audit (< 80 B personality, < 96 B combat, < 280 B combined, > 40x < UE 5.9).
+	// 5e. Standalone Memory Budget Audit (< 80 B personality, < 96 B combat, < 280 B combined).
 	const double persBytesPerAgent = p18.bytesPerAgentAtCapacity();
 	const double combatBytesPerFighter = c18.bytesPerFighterAtCapacity();
 	const double drivesBytesPerNpcCore = d18.bytesPerNpcAtCapacity();
 	const double totalCombinedBytes =
 		double( p18.allocatedHeapBytes() + c18.allocatedHeapBytes() + d18.totalAllocatedHeapBytes() ) /
 		double( kBatchN );
-	const double ueCombinedRef =
-		double( outPersCfg.ueReferenceBytesPerNpc + outCombatCfg.ueReferenceBytesPerFighter +
-				outDrivesCfg.ueReferenceBytesPerNpc );
-	const double memoryRatioVsUe = ueCombinedRef / totalCombinedBytes;
 
 	require( persBytesPerAgent < 80.0, "PersonalityEmotionSystem must stay < 80 B/agent" );
 	require( combatBytesPerFighter < 96.0, "CombatStyleSystem must stay < 96 B/fighter" );
 	require( totalCombinedBytes < 280.0, "combined 3-subsystem heap footprint must stay < 280 B/character" );
-	require( memoryRatioVsUe > 40.0, "combined memory must be > 40x smaller than UE 5.9 reference" );
 
 	std::printf( "[PASS] 5. Configs, Upward Overrides, 1T==%uT Determinism, 0 Allocs & Memory Audit:\n",
 				 hwThreads );
@@ -828,11 +823,10 @@ void testConfigsOverridesDeterminismAndMemory( PersonalityAndEmotionConfig& outP
 		static_cast<unsigned long long>( steadyAllocs ) );
 	std::printf(
 		"       - Exact memory/char: Personality=%.1f B (core %zu B) + Combat=%.1f B (core %zu B) + "
-		"Drives=%.1f B (total w/ shared schedules=%.1f B/char) => %.1f B/char (%.1fx < UE 5.9 %.0f B)\n",
+		"Drives=%.1f B (total w/ shared schedules=%.1f B/char) => %.1f B/char (budget < 280 B/char)\n",
 		persBytesPerAgent, PersonalityEmotionSystem::persistentBytesPerAgent(), combatBytesPerFighter,
 		CombatStyleSystem::persistentBytesPerFighter(), drivesBytesPerNpcCore,
-		double( d18.totalAllocatedHeapBytes() ) / double( kBatchN ), totalCombinedBytes, memoryRatioVsUe,
-		ueCombinedRef );
+		double( d18.totalAllocatedHeapBytes() ) / double( kBatchN ), totalCombinedBytes );
 }
 
 } // namespace

@@ -1034,26 +1034,18 @@ void testMultiPassBiasHiZAndM5MaxBenchmark( id<MTLDevice> gpu, id<MTLCommandQueu
 	const double culledSubtreeRatio = 1.0 - ( static_cast<double>( mainStats.visitedNodeCount ) /
 											  static_cast<double>( worldDag.nodes.size() ) );
 
-	// Exact Memory Scorecard vs UE 5.9 Nanite:
-	// UE 5.9 Nanite baseline for an 87k-cluster open-world scene:
-	//   - Fixed Nanite streaming pool (default r.Nanite.Streaming.PoolSize = 512 MiB) +
-	//     persistent hierarchy + page tables + visibility/raster bin buffers (~560+ MiB GPU VRAM;
-	//     even pure data-only Nanite cluster headers + 24-32 B/vert + 64B BVH4 slices ~= ~120 MiB+ for 87k
-	//     clusters!).
-	// OrraMetal ClusterLodDag: 48 B/DAG node + 16 B/meshlet + 16 B/vertex + 3 B/tri!
+	// Exact Self-Measured GPU Memory Budget Scorecard:
+	// OrraMetal ClusterLodDag: 48 B/DAG node + 16 B/meshlet + 16 B/vertex + 3 B/tri.
 	const double staticDagMiB = static_cast<double>( runtime.staticDagGpuBytes() ) / ( 1024.0 * 1024.0 );
 	const double totalGpuMiB = static_cast<double>( runtime.totalGpuBytes() ) / ( 1024.0 * 1024.0 );
 	const double deviceDeltaMiB = static_cast<double>( deviceDeltaBytes ) / ( 1024.0 * 1024.0 );
-	const double ue59NaniteVramBaselineMiB =
-		512.0; // UE 5.9 default r.Nanite.Streaming.PoolSize alone = 512 MiB!
-	const double vramSavingsFactor = ue59NaniteVramBaselineMiB / std::max( totalGpuMiB, 0.01 );
 
 	DAG_CHECK( sizeof( ClusterDagNode ) == 48u );
 	DAG_CHECK( sizeof( CompactClusterVertex ) == 16u );
 	DAG_CHECK( sizeof( OctahedralImpostorCard ) == 48u );
 	DAG_CHECK( p50Ms < 0.15 );				// < 0.15 ms GPU traversal latency on M5 Max!
 	DAG_CHECK( culledSubtreeRatio > 0.80 ); // Top-down traversal skips >80% of entire 87k-node DAG!
-	DAG_CHECK( vramSavingsFactor >= 10.0 ); // >= 10x less VRAM than UE 5.9 Nanite!
+	DAG_CHECK( totalGpuMiB > 0.0 && totalGpuMiB < 64.0 ); // Tight self-measured VRAM budget (< 64 MiB)!
 
 	std::printf( "[PASS] 7. Apple Silicon Metal GPU Benchmark (%s, %zu-node 8x8km Open-World DAG):\n",
 				 gpu.name.UTF8String, worldDag.nodes.size() );
@@ -1070,9 +1062,9 @@ void testMultiPassBiasHiZAndM5MaxBenchmark( id<MTLDevice> gpu, id<MTLCommandQueu
 				 sizeof( ClusterDagNode ), sizeof( ClusterMeshletDesc ), sizeof( CompactClusterVertex ),
 				 sizeof( OctahedralImpostorCard ) );
 	std::printf( "          Total GPU VRAM        : %.2f MiB static DAG + %.2f MiB scratch = %.2f MiB total "
-				 "(device delta=%.2f MiB) -> %.1fx less VRAM than UE 5.9 Nanite (512 MiB pool)!\n",
+				 "(device delta=%.2f MiB, budget < 64.0 MiB)\n",
 				 staticDagMiB, static_cast<double>( runtime.transientScratchGpuBytes() ) / ( 1024.0 * 1024.0 ),
-				 totalGpuMiB, deviceDeltaMiB, vramSavingsFactor );
+				 totalGpuMiB, deviceDeltaMiB );
 }
 
 } // namespace

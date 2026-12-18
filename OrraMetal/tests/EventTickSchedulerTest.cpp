@@ -173,7 +173,7 @@ void testExactMultiRateEffectClocks() {
 	SimTimeNs lastCombatNs = 0;
 	SimTimeNs lastFluidNs = 0;
 
-	sched.registerEffectDomain( Domain::InputCombat, SystemScheduler::preset( Domain::InputCombat ),
+	sched.registerEffectDomain( Domain::InputControl, SystemScheduler::preset( Domain::InputControl ),
 								fx::defer<TickOutcome, TickError, TickEnv>( [&]( const TickEnv& env ) {
 									lastCombatNs = env.get<TickClockView>().simTimeNs;
 									return fx::Result<TickOutcome, TickError>::success(
@@ -190,7 +190,7 @@ void testExactMultiRateEffectClocks() {
 										TickOutcome::keepRunning() );
 								} ) );
 
-	sched.registerEffectDomain( Domain::FluidPavement, SystemScheduler::preset( Domain::FluidPavement ),
+	sched.registerEffectDomain( Domain::FluidSimulation, SystemScheduler::preset( Domain::FluidSimulation ),
 								fx::defer<TickOutcome, TickError, TickEnv>( [&]( const TickEnv& env ) {
 									lastFluidNs = env.get<TickClockView>().simTimeNs;
 									return fx::Result<TickOutcome, TickError>::success(
@@ -205,8 +205,8 @@ void testExactMultiRateEffectClocks() {
 								SystemScheduler::preset( Domain::ProceduralStreaming ), keepRunningEffect() );
 	sched.registerEffectDomain( Domain::WeatherClouds, SystemScheduler::preset( Domain::WeatherClouds ),
 								keepRunningEffect() );
-	sched.registerEffectDomain( Domain::ThermalEvaporation,
-								SystemScheduler::preset( Domain::ThermalEvaporation ), keepRunningEffect() );
+	sched.registerEffectDomain( Domain::ThermalTransfer,
+								SystemScheduler::preset( Domain::ThermalTransfer ), keepRunningEffect() );
 
 	// Custom NTSC 24000/1001 film cadence domain verifying rational zero-drift precision.
 	constexpr DomainId kFilmDomain = 20;
@@ -222,20 +222,20 @@ void testExactMultiRateEffectClocks() {
 		sched.advanceTo( TickRate::hz( 60 ).timeForTick( f ) );
 
 	assert( sched.nowNs() == 10 * kSecondNs );
-	assert( sched.stats( Domain::InputCombat ).ticksExecuted == 1200 );
+	assert( sched.stats( Domain::InputControl ).ticksExecuted == 1200 );
 	assert( sched.stats( Domain::RigidPhysics ).ticksExecuted == 1200 );
 	assert( substepsSeen == 2400 );
 	assert( substepDtSum == 10 * kSecondNs );
-	assert( sched.stats( Domain::FluidPavement ).ticksExecuted == 600 );
+	assert( sched.stats( Domain::FluidSimulation ).ticksExecuted == 600 );
 	assert( sched.stats( Domain::GasAtmosphere ).ticksExecuted == 300 );
 	assert( sched.stats( Domain::AiHtnPlanning ).ticksExecuted == 200 );
 	assert( sched.stats( Domain::ProceduralStreaming ).ticksExecuted == 150 );
 	assert( sched.stats( Domain::WeatherClouds ).ticksExecuted == 100 );
-	assert( sched.stats( Domain::ThermalEvaporation ).ticksExecuted == 20 );
+	assert( sched.stats( Domain::ThermalTransfer ).ticksExecuted == 20 );
 	assert( sched.stats( kFilmDomain ).ticksExecuted == 239 );
 	assert( lastCombatNs == 10 * kSecondNs );
 	assert( lastFluidNs == 10 * kSecondNs );
-	assert( sched.stats( Domain::InputCombat ).totalCpuNs > 0 );
+	assert( sched.stats( Domain::InputControl ).totalCpuNs > 0 );
 
 	std::printf(
 		"[PASS] Exact rational multi-rate Effect clocks (120/240/60/30/20/15/10/2/23.976 Hz, 0 ns drift)\n" );
@@ -266,10 +266,10 @@ void testTypedEffectEventPipelinesAndEntityCascade() {
 	using FractureContract = DomainContract<Emits<>, Consumes<MemberDetachedEvent>>;
 	using FluidContract = DomainContract<Emits<>, Consumes<WeatherTransitionEvent>>;
 
-	sched.wireEvent<CombatImpactEvent>( Domain::InputCombat, Domain::AiHtnPlanning, "CombatImpact", true );
+	sched.wireEvent<CombatImpactEvent>( Domain::InputControl, Domain::AiHtnPlanning, "CombatImpact", true );
 	sched.wireEvent<MemberDetachedEvent>( Domain::AiHtnPlanning, Domain::FractureDeformation, "MemberDetached",
 										  true );
-	sched.wireEvent<WeatherTransitionEvent>( Domain::InputCombat, Domain::FluidPavement, "WeatherTransition",
+	sched.wireEvent<WeatherTransitionEvent>( Domain::InputControl, Domain::FluidSimulation, "WeatherTransition",
 											 true );
 
 	auto impactCursor = bus.subscribe<CombatImpactEvent>();
@@ -279,7 +279,7 @@ void testTypedEffectEventPipelinesAndEntityCascade() {
 	// 120 Hz InputCombat emits pure Effectful CombatImpactEvents (lethal on knight, filtered on statue, stale
 	// on ghost).
 	sched.registerContractDomain<CombatContract>(
-		Domain::InputCombat, SystemScheduler::preset( Domain::InputCombat ),
+		Domain::InputControl, SystemScheduler::preset( Domain::InputControl ),
 		fx::defer<TickOutcome, TickError, TickEnv>( [&]( const TickEnv& env ) {
 			const auto& clk = env.get<TickClockView>();
 			if ( clk.domainTick == 12 ) {
@@ -360,11 +360,11 @@ void testTypedEffectEventPipelinesAndEntityCascade() {
 		} ) );
 
 	// 60 Hz FluidPavement starts asleep and wakes ONLY when rain starts at InputCombat tick 30!
-	auto fluidCfg = SystemScheduler::preset( Domain::FluidPavement );
+	auto fluidCfg = SystemScheduler::preset( Domain::FluidSimulation );
 	fluidCfg.startAsleep = true;
 	bool wet = false;
 	sched.registerContractDomain<FluidContract>(
-		Domain::FluidPavement, fluidCfg, fx::defer<TickOutcome, TickError, TickEnv>( [&]( const TickEnv& env ) {
+		Domain::FluidSimulation, fluidCfg, fx::defer<TickOutcome, TickError, TickEnv>( [&]( const TickEnv& env ) {
 			auto r = inTick( events::forEachEvent( weatherCursor,
 												   [&]( const EventEnvelope<WeatherTransitionEvent>& e ) {
 													   if ( e.payload.rainIntensity > 0.f )
@@ -390,8 +390,8 @@ void testTypedEffectEventPipelinesAndEntityCascade() {
 	assert( sched.stats( Domain::FractureDeformation ).ticksExecuted == 1 );
 	assert( sched.stats( Domain::FractureDeformation ).eventWakeups == 1 );
 	assert( wet );
-	assert( sched.stats( Domain::FluidPavement ).ticksExecuted > 40 &&
-			sched.stats( Domain::FluidPavement ).ticksExecuted < 50 );
+	assert( sched.stats( Domain::FluidSimulation ).ticksExecuted > 40 &&
+			sched.stats( Domain::FluidSimulation ).ticksExecuted < 50 );
 
 	const std::string dot = sched.exportTopologyDot();
 	assert( dot.find( "CombatImpact [wake]" ) != std::string::npos );
@@ -415,7 +415,7 @@ uint64_t runDeterministicTopology( bool enableParallel, uint32_t& outParallelWav
 	std::atomic<uint64_t> checksum{ 14695981039346656037ull };
 	std::vector<uint64_t> audioLog;
 
-	sched.registerEffectDomain( Domain::InputCombat, SystemScheduler::preset( Domain::InputCombat ),
+	sched.registerEffectDomain( Domain::InputControl, SystemScheduler::preset( Domain::InputControl ),
 								fx::defer<TickOutcome, TickError, TickEnv>( []( const TickEnv& env ) {
 									const auto& clk = env.get<TickClockView>();
 									if ( ( clk.domainTick % 4 ) == 0 ) {
@@ -444,7 +444,7 @@ uint64_t runDeterministicTopology( bool enableParallel, uint32_t& outParallelWav
 										TickOutcome::keepRunning() );
 								} ) );
 
-	sched.registerEffectDomain( Domain::FluidPavement, SystemScheduler::preset( Domain::FluidPavement ),
+	sched.registerEffectDomain( Domain::FluidSimulation, SystemScheduler::preset( Domain::FluidSimulation ),
 								keepRunningEffect() );
 	sched.registerEffectDomain( Domain::GasAtmosphere, SystemScheduler::preset( Domain::GasAtmosphere ),
 								keepRunningEffect() );
@@ -491,7 +491,7 @@ uint64_t runDeterministicTopology( bool enableParallel, uint32_t& outParallelWav
 		} ) );
 
 	sched.registerEffectDomain(
-		Domain::ThermalEvaporation, SystemScheduler::preset( Domain::ThermalEvaporation ),
+		Domain::ThermalTransfer, SystemScheduler::preset( Domain::ThermalTransfer ),
 		fx::defer<TickOutcome, TickError, TickEnv>( [&]( const TickEnv& env ) {
 			auto r = inTick( events::forEachEvent( thermalCursor,
 												   [&]( const EventEnvelope<WeatherTransitionEvent>& ev ) {
@@ -530,7 +530,7 @@ void testParallelDeterminismAndRollbackSnapshot() {
 	EventBus bus;
 	bus.registerEvent<CombatImpactEvent>();
 	SystemScheduler sched( bus, false );
-	sched.registerEffectDomain( Domain::InputCombat, SystemScheduler::preset( Domain::InputCombat ),
+	sched.registerEffectDomain( Domain::InputControl, SystemScheduler::preset( Domain::InputControl ),
 								fx::defer<TickOutcome, TickError, TickEnv>( []( const TickEnv& env ) {
 									CombatImpactEvent ev{};
 									ev.energyJ = float( env.get<TickClockView>().domainTick );
@@ -568,9 +568,9 @@ void testInterpolationCatchUpAndEffectErrorControls() {
 		++observedFaults;
 	} );
 
-	sched.registerEffectDomain( Domain::InputCombat, SystemScheduler::preset( Domain::InputCombat ),
+	sched.registerEffectDomain( Domain::InputControl, SystemScheduler::preset( Domain::InputControl ),
 								keepRunningEffect() );
-	sched.registerEffectDomain( Domain::FluidPavement, SystemScheduler::preset( Domain::FluidPavement ),
+	sched.registerEffectDomain( Domain::FluidSimulation, SystemScheduler::preset( Domain::FluidSimulation ),
 								keepRunningEffect() );
 
 	double seenFluidAlpha = -1.0;
@@ -579,8 +579,8 @@ void testInterpolationCatchUpAndEffectErrorControls() {
 		Domain::PresentationRender, SystemScheduler::preset( Domain::PresentationRender ),
 		fx::defer<TickOutcome, TickError, TickEnv>( [&]( const TickEnv& env ) {
 			const auto* s = env.get<TickClockView>().scheduler;
-			seenCombatAlpha = s->alpha( Domain::InputCombat );
-			seenFluidAlpha = s->alpha( Domain::FluidPavement );
+			seenCombatAlpha = s->alpha( Domain::InputControl );
+			seenFluidAlpha = s->alpha( Domain::FluidSimulation );
 			return fx::Result<TickOutcome, TickError>::success( TickOutcome::keepRunning() );
 		} ) );
 
@@ -592,7 +592,7 @@ void testInterpolationCatchUpAndEffectErrorControls() {
 
 	// Spiral-of-death catch-up clamp.
 	sched.advanceBy( kSecondNs / 2 );
-	assert( sched.stats( Domain::FluidPavement ).clampedSteps >= 1 );
+	assert( sched.stats( Domain::FluidSimulation ).clampedSteps >= 1 );
 
 	// Typed Effect Error propagation: overrun tightCursor inside a domain Effect -> returns
 	// EventError::ConsumerOverrun!
@@ -952,7 +952,7 @@ void testB5ZeroAllocPublishFlushAndStepFrame() {
 		sched.wakeOnEvent<MemberDetachedEvent>( Domain::FractureDeformation );
 
 		std::atomic<uint64_t> sink{ 0 };
-		sched.registerEffectDomain( Domain::InputCombat, SystemScheduler::preset( Domain::InputCombat ),
+		sched.registerEffectDomain( Domain::InputControl, SystemScheduler::preset( Domain::InputControl ),
 									fx::defer<TickOutcome, TickError, TickEnv>( []( const TickEnv& env ) {
 										CombatImpactEvent ev{};
 										ev.energyJ = 42.f;
@@ -975,7 +975,7 @@ void testB5ZeroAllocPublishFlushAndStepFrame() {
 										return fx::Result<TickOutcome, TickError>::success(
 											TickOutcome::keepRunning() );
 									} ) );
-		sched.registerEffectDomain( Domain::FluidPavement, SystemScheduler::preset( Domain::FluidPavement ),
+		sched.registerEffectDomain( Domain::FluidSimulation, SystemScheduler::preset( Domain::FluidSimulation ),
 									keepRunningEffect() );
 		sched.registerEffectDomain( Domain::GasAtmosphere, SystemScheduler::preset( Domain::GasAtmosphere ),
 									keepRunningEffect() );
@@ -1020,7 +1020,7 @@ void testB5ZeroAllocPublishFlushAndStepFrame() {
 											TickOutcome::keepRunning() );
 									} ) );
 		sched.registerEffectDomain(
-			Domain::ThermalEvaporation, SystemScheduler::preset( Domain::ThermalEvaporation ),
+			Domain::ThermalTransfer, SystemScheduler::preset( Domain::ThermalTransfer ),
 			fx::defer<TickOutcome, TickError, TickEnv>( [&]( const TickEnv& env ) {
 				auto r =
 					inTick( events::forEachEvent( weatherCur,
@@ -1051,7 +1051,7 @@ void testB5ZeroAllocPublishFlushAndStepFrame() {
 			Domain::PresentationRender, SystemScheduler::preset( Domain::PresentationRender ),
 			fx::defer<TickOutcome, TickError, TickEnv>( [&]( const TickEnv& env ) {
 				sink.fetch_add(
-					uint64_t( env.get<TickClockView>().scheduler->alpha( Domain::FluidPavement ) * 1000.0 ),
+					uint64_t( env.get<TickClockView>().scheduler->alpha( Domain::FluidSimulation ) * 1000.0 ),
 					std::memory_order_relaxed );
 				return fx::Result<TickOutcome, TickError>::success( TickOutcome::keepRunning() );
 			} ) );
@@ -1361,7 +1361,7 @@ void benchmarkEventBusAndScheduler() {
 		bus.registerEvent<CheckpointDirtyEvent>();
 
 		SystemScheduler sched( bus, false );
-		sched.registerEffectDomain( Domain::InputCombat, SystemScheduler::preset( Domain::InputCombat ),
+		sched.registerEffectDomain( Domain::InputControl, SystemScheduler::preset( Domain::InputControl ),
 									fx::defer<TickOutcome, TickError, TickEnv>( []( const TickEnv& env ) {
 										CombatImpactEvent ev{};
 										ev.energyJ = 10.f;
@@ -1373,7 +1373,7 @@ void benchmarkEventBusAndScheduler() {
 									} ) );
 		sched.registerEffectDomain( Domain::RigidPhysics, SystemScheduler::preset( Domain::RigidPhysics ),
 									keepRunningEffect() );
-		sched.registerEffectDomain( Domain::FluidPavement, SystemScheduler::preset( Domain::FluidPavement ),
+		sched.registerEffectDomain( Domain::FluidSimulation, SystemScheduler::preset( Domain::FluidSimulation ),
 									keepRunningEffect() );
 		sched.registerEffectDomain( Domain::GasAtmosphere, SystemScheduler::preset( Domain::GasAtmosphere ),
 									keepRunningEffect() );
@@ -1433,7 +1433,7 @@ void benchmarkEventBusAndScheduler() {
 		sched.wakeOnEvent<MemberDetachedEvent>( Domain::FractureDeformation );
 
 		std::atomic<uint64_t> sink{ 0 };
-		sched.registerEffectDomain( Domain::InputCombat, SystemScheduler::preset( Domain::InputCombat ),
+		sched.registerEffectDomain( Domain::InputControl, SystemScheduler::preset( Domain::InputControl ),
 									fx::defer<TickOutcome, TickError, TickEnv>( []( const TickEnv& env ) {
 										if ( ( env.get<TickClockView>().domainTick & 3u ) == 0u ) {
 											CombatImpactEvent ev{};
@@ -1460,7 +1460,7 @@ void benchmarkEventBusAndScheduler() {
 									} ) );
 		sched.registerEffectDomain( Domain::AnimationIK, SystemScheduler::preset( Domain::AnimationIK ),
 									keepRunningEffect() );
-		sched.registerEffectDomain( Domain::FluidPavement, SystemScheduler::preset( Domain::FluidPavement ),
+		sched.registerEffectDomain( Domain::FluidSimulation, SystemScheduler::preset( Domain::FluidSimulation ),
 									keepRunningEffect() );
 		sched.registerEffectDomain(
 			Domain::AudioHaptics, SystemScheduler::preset( Domain::AudioHaptics ),
@@ -1505,7 +1505,7 @@ void benchmarkEventBusAndScheduler() {
 											TickOutcome::keepRunning() );
 									} ) );
 		sched.registerEffectDomain(
-			Domain::ThermalEvaporation, SystemScheduler::preset( Domain::ThermalEvaporation ),
+			Domain::ThermalTransfer, SystemScheduler::preset( Domain::ThermalTransfer ),
 			fx::defer<TickOutcome, TickError, TickEnv>( [&]( const TickEnv& env ) {
 				auto r =
 					inTick( events::forEachEvent( weatherCur,

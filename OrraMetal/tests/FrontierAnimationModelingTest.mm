@@ -984,7 +984,6 @@ struct GpuStudioMetrics {
 	double sixPane1080pP50Ms = 0.0;
 	size_t primBufferBytes = 0u;
 	size_t totalVramBytes = 0u;
-	double vramReductionVsUe59X = 0.0;
 	uint32_t primitiveCount = 0u;
 	uint64_t steadyEmitAllocs = 0u;
 };
@@ -1250,21 +1249,20 @@ GpuStudioMetrics testLiveMetalWireframeStudio( id<MTLDevice> gpu, id<MTLCommandQ
 												std::to_string( m.silhouette1080pP50Ms ) +
 												" ms) exceeded 0.15 ms target!" );
 
-	// 5. Exact VRAM comparison vs UE 5.9 ControlRig viewport (~220 MiB typical conservative baseline).
+	// 5. Standalone VRAM budget check (<= 22 MiB).
 	m.primBufferBytes = renderer.primitiveBufferVramBytes();
 	m.totalVramBytes = renderer.totalAllocatedVramBytes();
-	constexpr double kUe59ControlRigViewportVramBytes = 220.0 * 1024.0 * 1024.0;
-	m.vramReductionVsUe59X =
-		kUe59ControlRigViewportVramBytes / std::max<double>( double( m.totalVramBytes ), 1.0 );
-	require( m.vramReductionVsUe59X >= 10.0, "VRAM reduction (" + std::to_string( m.vramReductionVsUe59X ) +
-												 "x) must be >= 10x smaller than UE 5.9 ControlRig viewport!" );
+	constexpr size_t kMaxStudioVramBytes = 22ull * 1024ull * 1024ull;
+	require( m.totalVramBytes > 0u && m.totalVramBytes <= kMaxStudioVramBytes,
+			 "Studio Metal VRAM (" + std::to_string( double( m.totalVramBytes ) / ( 1024.0 * 1024.0 ) ) +
+				 " MiB) exceeded standalone 22 MiB budget!" );
 
 	std::printf(
 		"[PASS] Suite 3: Live %s Metal GPU 1080p Wireframe p50=%.4f ms (p99=%.4f ms), "
-		"Silhouette p50=%.4f ms, 6-Pane p50=%.4f ms | VRAM=%.2f MiB (prim=%.2f MiB, %.1fx < UE 5.9).\n",
+		"Silhouette p50=%.4f ms, 6-Pane p50=%.4f ms | VRAM=%.2f MiB (prim=%.2f MiB, budget <= 22.0 MiB).\n",
 		m.gpuName.c_str(), m.wireframe1080pP50Ms, m.wireframe1080pP99Ms, m.silhouette1080pP50Ms,
 		m.sixPane1080pP50Ms, double( m.totalVramBytes ) / ( 1024.0 * 1024.0 ),
-		double( m.primBufferBytes ) / ( 1024.0 * 1024.0 ), m.vramReductionVsUe59X );
+		double( m.primBufferBytes ) / ( 1024.0 * 1024.0 ) );
 	return m;
 }
 
@@ -1396,10 +1394,9 @@ int main() {
 						 gpuMetrics.silhouette1080pP50Ms );
 			std::printf( "1080p 6-Pane Contact Sheet : p50 = %.4f ms (Side/Front/3/4/Rear/Top/Sil)\n",
 						 gpuMetrics.sixPane1080pP50Ms );
-			std::printf( "Total Studio Metal VRAM    : %.2f MiB (prim buf %.2f MiB) — %.1fx less than UE 5.9\n",
+			std::printf( "Total Studio Metal VRAM    : %.2f MiB (prim buf %.2f MiB, budget <= 22.0 MiB)\n",
 						 double( gpuMetrics.totalVramBytes ) / ( 1024.0 * 1024.0 ),
-						 double( gpuMetrics.primBufferBytes ) / ( 1024.0 * 1024.0 ),
-						 gpuMetrics.vramReductionVsUe59X );
+						 double( gpuMetrics.primBufferBytes ) / ( 1024.0 * 1024.0 ) );
 			std::printf(
 				"TCB/Squad Graph Eval       : p50 = %.3f us | p99 = %.3f us | allocs = %llu (target < 5 us)\n",
 				modelMetrics.evalP50Us, modelMetrics.evalP99Us,

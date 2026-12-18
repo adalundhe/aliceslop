@@ -1587,9 +1587,9 @@ void testDualTierBridgeAndMultiRateScheduler() {
 		assert( controller.addPackMember( e ) );
 	controller.attachToScheduler( scheduler, bus );
 
-	auto inputCfg = tick::SystemScheduler::preset( tick::Domain::InputCombat );
+	auto inputCfg = tick::SystemScheduler::preset( tick::Domain::InputControl );
 	scheduler.registerEffectDomain(
-		tick::Domain::InputCombat, inputCfg,
+		tick::Domain::InputControl, inputCfg,
 		fx::defer<tick::TickOutcome, tick::TickError, tick::TickEnv>(
 			[&]( const tick::TickEnv& env ) -> fx::Result<tick::TickOutcome, tick::TickError> {
 				const auto& clock = env.get<tick::TickClockView>();
@@ -1736,9 +1736,9 @@ void testMultiEventSingleTickInvalidation() {
 	//   - MemberDetachedEvent detaching Agent 2 (Flanker -> stamina=10)
 	// Stage 2 (domainTick == 3): emit 9 distinct zone alerts in ONE tick -> exercises >8 zone overflow replan!
 	bool emitOverflow = false;
-	auto inputCfg = tick::SystemScheduler::preset( tick::Domain::InputCombat );
+	auto inputCfg = tick::SystemScheduler::preset( tick::Domain::InputControl );
 	scheduler.registerEffectDomain(
-		tick::Domain::InputCombat, inputCfg,
+		tick::Domain::InputControl, inputCfg,
 		fx::defer<tick::TickOutcome, tick::TickError, tick::TickEnv>(
 			[&]( const tick::TickEnv& env ) -> fx::Result<tick::TickOutcome, tick::TickError> {
 				const auto& clock = env.get<tick::TickClockView>();

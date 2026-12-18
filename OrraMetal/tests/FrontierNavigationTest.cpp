@@ -1085,37 +1085,23 @@ void testSwarmFlowField512Rats() {
 }
 
 // ============================================================================
-// 7. Apple M5 Max Roofline Latency & >= 20x Less Memory Scorecard vs. UE 5.9 Recast/Detour
+// 7. Standalone Roofline Latency & Memory Budget Scorecard
 // ============================================================================
-void testMemoryScorecardVsUe59() {
+void testMemoryBudgetScorecard() {
 	// Representative open-world active streaming scenario:
 	//   - 64 resident urban 64m x 64m tiles serving 4 simultaneous agent radii (8, 30, 55, 150 cm)
 	//   - Full 8 km x 8 km HPA* macro graph
 	//   - 128^3 3D Volumetric Nav volume
 	//   - 64 x 64 shared Swarm Flow-Field for 512 agents + 1 Moving Ferry Deck
-	//
-	// UE 5.9 Recast/Detour + Volumetric baseline (conservative engineering lower-bound):
-	//   - 4 separate ARecastNavMesh builds (one per agent radius) x 64 active tiles x ~128 KiB/tile
-	//     (dtMeshTile polys + polyDetails + detailVerts/Tris + dtBVTree + dtLinks + dtTileCache)
-	//     = 4 * 64 * 128 KiB = 32,768 KiB (32.0 MiB)
-	//   - Dense 3D volumetric nav grid (128^3 @ 8 B/voxel minimal) = 16,384 KiB (16.0 MiB)
-	//   - 512 per-agent individual A* path corridor buffers (4 KiB/agent) = 2,048 KiB (2.0 MiB)
-	//   Total UE 5.9 baseline = 51,200 KiB (50.0 MiB)
-	const size_t ue59NavMeshBytes = 4u * 64u * 131072u;		   // 32 MiB
-	const size_t ue59VolumetricBytes = gMetrics.svoDenseBytes; // 16 MiB
-	const size_t ue59SwarmBytes = 512u * 4096u;				   // 2 MiB
-	const size_t ue59TotalBytes = ue59NavMeshBytes + ue59VolumetricBytes + ue59SwarmBytes;
+	constexpr size_t kMaxNavMeshBudgetBytes = 1600u * 1024u; // 1.6 MiB standalone budget
+	constexpr size_t kMaxTotalNavBudgetBytes = 2560u * 1024u; // 2.5 MiB standalone budget
 
-	// OrraMetal Frontier Suite measured footprint for the EXACT SAME scenario:
 	const size_t orra64TilesPlus8KmHpa = gMetrics.hpa8KmTotalBytes + 60u * gMetrics.hpaSingleTileBytes;
 	const size_t orraTotalBytes =
 		orra64TilesPlus8KmHpa + gMetrics.svoBytes + gMetrics.flowOutputBytes + gMetrics.platformBytes;
+	const double svoCompression = double( gMetrics.svoDenseBytes ) / double( std::max<size_t>( 1u, gMetrics.svoBytes ) );
 
-	const double memRatio = double( ue59TotalBytes ) / double( orraTotalBytes );
-	const double navMeshRatio = double( ue59NavMeshBytes ) / double( orra64TilesPlus8KmHpa );
-	const double svoRatio = double( ue59VolumetricBytes ) / double( gMetrics.svoBytes );
-
-	std::printf( "\n=== OrraMetal Frontier Navigation M5 Max Roofline & Memory Scorecard ===\n" );
+	std::printf( "\n=== OrraMetal Frontier Navigation Roofline & Standalone Memory Scorecard ===\n" );
 	std::printf( "  Host CPU: %u physical cores (%u Super + %u Perf), %u B cache line\n",
 				 cpuTopology().totalCores, cpuTopology().superCores, cpuTopology().perfCores,
 				 cpuTopology().cacheLineBytes );
@@ -1136,22 +1122,22 @@ void testMemoryScorecardVsUe59() {
 	std::printf( "  [Scaling] 18-Core Batch Speedup       : HPA*=%.2fx | 3D-SVO=%.2fx | 16-Layer Flow=%.2fx\n",
 				 gMetrics.batchHpaSpeedup18T, gMetrics.batchSvoSpeedup18T, gMetrics.batchFlowLayersSpeedup18T );
 	std::printf(
-		"  [Memory ] NavMesh (4 radii, 64 tiles + 8km HPA*): Orra=%7.1f KiB vs UE5.9=%7.1f KiB (%.1fx less!)\n",
-		double( orra64TilesPlus8KmHpa ) / 1024.0, double( ue59NavMeshBytes ) / 1024.0, navMeshRatio );
+		"  [Memory ] NavMesh (4 radii, 64 tiles + 8km HPA*): %7.1f KiB (budget <= %.1f KiB)\n",
+		double( orra64TilesPlus8KmHpa ) / 1024.0, double( kMaxNavMeshBudgetBytes ) / 1024.0 );
 	std::printf(
-		"  [Memory ] 3D Volumetric (128^3 canyon)          : Orra=%7.1f KiB vs Dense=%7.1f KiB (%.1fx less!)\n",
-		double( gMetrics.svoBytes ) / 1024.0, double( ue59VolumetricBytes ) / 1024.0, svoRatio );
-	std::printf( "  [Memory ] Swarm Flow-Field (64x64 @ 4 B/cell)   : Orra=%7.1f KiB vs 512 A*=%6.1f KiB\n",
-				 double( gMetrics.flowOutputBytes ) / 1024.0, double( ue59SwarmBytes ) / 1024.0 );
-	std::printf( "  [Memory ] TOTAL SUITE FOOTPRINT                 : Orra=%7.1f KiB vs UE5.9=%7.1f KiB (%.1fx "
-				 "LESS RAM!)\n",
-				 double( orraTotalBytes ) / 1024.0, double( ue59TotalBytes ) / 1024.0, memRatio );
+		"  [Memory ] 3D Volumetric (128^3 canyon)          : %7.1f KiB (%.1fx sparse compression vs dense grid)\n",
+		double( gMetrics.svoBytes ) / 1024.0, svoCompression );
+	std::printf( "  [Memory ] Swarm Flow-Field (64x64 @ 4 B/cell)   : %7.1f KiB\n",
+				 double( gMetrics.flowOutputBytes ) / 1024.0 );
+	std::printf( "  [Memory ] TOTAL SUITE FOOTPRINT                 : %7.1f KiB (budget <= %.1f KiB)\n",
+				 double( orraTotalBytes ) / 1024.0, double( kMaxTotalNavBudgetBytes ) / 1024.0 );
 
-	require( navMeshRatio >= 20.0, "MultiRadiusHpaNav must use >= 20x less memory than UE 5.9 Recast/Detour" );
-	require( memRatio >= 20.0, "Total Frontier Navigation suite must use >= 20x less memory than UE 5.9" );
-	std::printf(
-		"[PASS] 7. Memory & Roofline Scorecard verified (%.1fx less memory than UE 5.9 Recast/Detour!)\n",
-		memRatio );
+	require( orra64TilesPlus8KmHpa <= kMaxNavMeshBudgetBytes,
+			 "MultiRadiusHpaNav exceeded standalone 1.6 MiB budget" );
+	require( orraTotalBytes <= kMaxTotalNavBudgetBytes,
+			 "Total Frontier Navigation suite exceeded standalone 2.5 MiB budget" );
+	std::printf( "[PASS] 7. Standalone Memory & Roofline Scorecard verified (%.1f KiB total)\n",
+				 double( orraTotalBytes ) / 1024.0 );
 }
 
 // ============================================================================
@@ -1324,7 +1310,7 @@ int main() {
 	testVolumetricOctree3DFlight();
 	testMovingFerryAndGangplank();
 	testSwarmFlowField512Rats();
-	testMemoryScorecardVsUe59();
+	testMemoryBudgetScorecard();
 	testFrontierNavigationSafetyRegressions();
 	std::printf( "\nALL FRONTIER NAVIGATION PROOFS PASSED (0 ALLOCS, 1T==18T DETERMINISTIC)!\n" );
 	return 0;

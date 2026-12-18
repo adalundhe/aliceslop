@@ -319,27 +319,22 @@ void testAbiConfigOverridesZeroCostAndVram( id<MTLDevice> gpu, id<MTLCommandQueu
 	need( !disabledGpu.isInitialized() && disabledGpu.residentGpuBytes() == 0u,
 		  "Disabled GPU engine allocated non-zero VRAM" );
 
-	// VRAM audit on default config: strictly < 10 MiB and >= 10x leaner than UE 5.9 (~128 MiB).
+	// Standalone VRAM audit on default config: strictly < 10 MiB.
 	const PrecipitationSnowAndLensMemoryFootprint mem =
 		computePrecipitationSnowAndLensMemoryFootprint( cfg );
-	need( mem.totalGpuBytes > 0u && mem.totalGpuBytes < 10u * 1024u * 1024u,
-		  "Default GPU VRAM budget exceeded 10 MiB" );
-	need( mem.savingsRatioVsUe >= 10.0, "VRAM savings ratio vs UE 5.9 must be >= 10x" );
+	need( mem.totalGpuBytes > 0u && mem.totalGpuBytes < kPrecipSnowOpticsDefaultVramBudgetBytes,
+		  "Default GPU VRAM budget exceeded standalone 10 MiB ceiling" );
 
 	PrecipitationSnowAndLensGpuEngine liveGpu;
 	liveGpu.init( gpu, queue, lib, cfg );
 	const size_t residentBytes = liveGpu.residentGpuBytes();
-	need( residentBytes > 0u && residentBytes < 10u * 1024u * 1024u,
-		  "Live Metal resident VRAM exceeded 10 MiB" );
-	const double liveRatio =
-		static_cast<double>( kUePrecipSnowOpticsBaselineBytes ) / static_cast<double>( residentBytes );
-	need( liveRatio >= 10.0, "Live Metal VRAM savings vs UE 5.9 < 10x" );
+	need( residentBytes > 0u && residentBytes < kPrecipSnowOpticsDefaultVramBudgetBytes,
+		  "Live Metal resident VRAM exceeded standalone 10 MiB ceiling" );
 	liveGpu.shutdown();
 
 	std::printf( "[PASS] Suite 0: ABI static_asserts (48/32/32/32/128/160 B), Engine JSON strict load "
-				 "+ upward overrides + 6 negative controls, 0 B disabled path, VRAM=%.2f MiB "
-				 "(%.1fx leaner than 128 MiB UE 5.9 baseline)\n",
-				 static_cast<double>( residentBytes ) / ( 1024.0 * 1024.0 ), liveRatio );
+				 "+ upward overrides + 6 negative controls, 0 B disabled path, VRAM=%.2f MiB (< 10.0 MiB standalone)\n",
+				 static_cast<double>( residentBytes ) / ( 1024.0 * 1024.0 ) );
 }
 
 // ----------------------------------------------------------------------------

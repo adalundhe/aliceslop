@@ -5,7 +5,7 @@
 //      & Strict Negative Controls (fail-loudly schema & range guards)
 //   1. 40-Core Metal 100,000-Agent GPU Crowd Simulation (`GpuMassiveCrowdSim`):
 //      - 100K-agent 4-pass GPU latency (p50/p99 ms, target < 0.6 ms)
-//      - Exact MTLResource::allocatedSize audit (>= 20x less VRAM than UE 5.9 MassEntity)
+//      - Exact MTLResource::allocatedSize standalone VRAM budget audit
 //      - 131,072-agent upward-override live GPU run (zero arbitrary hard caps!)
 //      - Opposite-direction corridor lane formation + avoidance vs unsteered control
 //      - Explosion threat impulse -> radial panic/stampede contagion wave + flee
@@ -212,9 +212,8 @@ struct Scorecard {
 	double crowd131kP99Ms = 0.0;
 	size_t crowd100kCoreAllocBytes = 0u;
 	size_t crowd100kTotalAllocBytes = 0u;
-	double crowd100kCoreRatioVsMass = 0.0;
-	double crowd100kAllInRatioVsMass2560 = 0.0;
-	double crowd100kAllInRatioVsMass2048 = 0.0;
+	double crowd100kCoreBytesPerAgent = 0.0;
+	double crowd100kAllInBytesPerAgent = 0.0;
 
 	double corridorSteeredOverlapFrac = 0.0;
 	double corridorUnsteeredOverlapFrac = 0.0;
@@ -233,7 +232,8 @@ struct Scorecard {
 	double dialogueQueryP50Us = 0.0;
 	double dialogueQueryP99Us = 0.0;
 	uint64_t dialogueHotAllocs = 0u;
-	double dialogueMemReductionVsUe = 0.0;
+	size_t dialogueTotalBytes = 0u;
+	double dialogueBytesPerRule = 0.0;
 
 	double banditStealthCounterPct = 0.0;
 	double banditRushSwitchPct = 0.0;
@@ -479,11 +479,8 @@ void runSuite1GpuCrowdBenchmark( id<MTLDevice> gpu, id<MTLLibrary> lib, const Gp
 		sc.crowd100kCoreAllocBytes = runner.bufAgentsA.allocatedSize;
 		sc.crowd100kTotalAllocBytes = runner.totalAllocatedVramBytes();
 
-		const double mass2560Bytes = double( kN ) * double( cfg100k.ueMassEntityRefBytesPerAgent );
-		const double mass2048Bytes = double( kN ) * 2048.0;
-		sc.crowd100kCoreRatioVsMass = mass2560Bytes / double( sc.crowd100kCoreAllocBytes );
-		sc.crowd100kAllInRatioVsMass2560 = mass2560Bytes / double( sc.crowd100kTotalAllocBytes );
-		sc.crowd100kAllInRatioVsMass2048 = mass2048Bytes / double( sc.crowd100kTotalAllocBytes );
+		sc.crowd100kCoreBytesPerAgent = double( sc.crowd100kCoreAllocBytes ) / double( kN );
+		sc.crowd100kAllInBytesPerAgent = double( sc.crowd100kTotalAllocBytes ) / double( kN );
 
 		const auto& c = runner.counters();
 		const uint32_t lodTotal = c.lodCounts[0] + c.lodCounts[1] + c.lodCounts[2] + c.lodCounts[3];
@@ -500,23 +497,20 @@ void runSuite1GpuCrowdBenchmark( id<MTLDevice> gpu, id<MTLLibrary> lib, const Gp
 		std::printf( "  100,000-Agent 4-Pass GPU Tick : p50 = %.3f ms | p99 = %.3f ms (target < 0.600 ms)\n",
 					 sc.crowd100kP50Ms, sc.crowd100kP99Ms );
 		std::printf(
-			"  Core Agent State VRAM         : %.2f MiB (32 B/agent, %.1fx leaner than UE 5.9 MassEntity)\n",
-			double( sc.crowd100kCoreAllocBytes ) / ( 1024.0 * 1024.0 ), sc.crowd100kCoreRatioVsMass );
+			"  Core Agent State VRAM         : %.2f MiB (%.1f B/agent, standalone budget <= 4.00 MiB)\n",
+			double( sc.crowd100kCoreAllocBytes ) / ( 1024.0 * 1024.0 ), sc.crowd100kCoreBytesPerAgent );
 		std::printf(
-			"  ALL-IN Metal allocatedSize    : %.2f MiB (%.1f B/agent | %.1fx vs 2560 B/agent, %.1fx vs 2048 "
-			"B/agent)\n",
-			double( sc.crowd100kTotalAllocBytes ) / ( 1024.0 * 1024.0 ),
-			double( sc.crowd100kTotalAllocBytes ) / double( kN ), sc.crowd100kAllInRatioVsMass2560,
-			sc.crowd100kAllInRatioVsMass2048 );
+			"  ALL-IN Metal allocatedSize    : %.2f MiB (%.1f B/agent, standalone budget <= 10.00 MiB)\n",
+			double( sc.crowd100kTotalAllocBytes ) / ( 1024.0 * 1024.0 ), sc.crowd100kAllInBytesPerAgent );
 		std::printf( "  LOD Distribution (100K)       : Hero=%u Near=%u Mid=%u Far=%u\n", c.lodCounts[0],
 					 c.lodCounts[1], c.lodCounts[2], c.lodCounts[3] );
 
 		require( sc.crowd100kP50Ms < 0.6, "100,000-agent GPU p50 tick exceeded 0.6 ms target!" );
 		require( sc.crowd100kP99Ms < 0.6, "100,000-agent GPU p99 tick exceeded 0.6 ms target!" );
-		require( sc.crowd100kAllInRatioVsMass2048 >= 20.0,
-				 "ALL-IN Metal allocatedSize must be >= 20x leaner than UE 5.9 MassEntity!" );
-		require( sc.crowd100kCoreRatioVsMass >= 40.0,
-				 "Core agent state must be >= 40x leaner than UE 5.9 MassEntity!" );
+		require( sc.crowd100kTotalAllocBytes <= 10u * 1024u * 1024u && sc.crowd100kAllInBytesPerAgent <= 105.0,
+				 "ALL-IN Metal allocatedSize exceeded standalone 10 MiB (105 B/agent) budget!" );
+		require( sc.crowd100kCoreAllocBytes <= 4u * 1024u * 1024u && sc.crowd100kCoreBytesPerAgent <= 40.0,
+				 "Core agent state exceeded standalone 4 MiB (40 B/agent) budget!" );
 	}
 
 	// 1B. 131,072-Agent Upward Override Live GPU Proof (Zero Arbitrary Hard Caps!)
@@ -1177,13 +1171,16 @@ void runSuite5EmergentDialogue( const EmergentDialogueConfig& cfg, Scorecard& sc
 	sc.dialogueQueryP50Us = percentileVal( querySamplesUs, 0.50 );
 	sc.dialogueQueryP99Us = percentileVal( querySamplesUs, 0.99 );
 	const auto dlgMem = dlg.memoryFootprint();
-	sc.dialogueMemReductionVsUe = dlgMem.reductionVsUe;
+	sc.dialogueTotalBytes = dlgMem.totalBytes;
+	sc.dialogueBytesPerRule = dlgMem.bytesPerRuleAllIn;
 
 	std::printf(
 		"  Query Latency (20K queries) : p50 = %.3f us | p99 = %.3f us (target < 5.0 us) | hotAllocs = %llu\n",
 		sc.dialogueQueryP50Us, sc.dialogueQueryP99Us, static_cast<unsigned long long>( sc.dialogueHotAllocs ) );
-	std::printf( "  Dialogue Memory Footprint   : %.1f KiB total (%.1f B/rule | %.1fx leaner than UE 5.9)\n",
-				 double( dlgMem.totalBytes ) / 1024.0, dlgMem.bytesPerRuleAllIn, dlgMem.reductionVsUe );
+	std::printf( "  Dialogue Memory Footprint   : %.1f KiB total (%.1f B/rule, standalone budget <= 256 B/rule)\n",
+				 double( dlgMem.totalBytes ) / 1024.0, dlgMem.bytesPerRuleAllIn );
+	require( dlgMem.totalBytes > 0u && dlgMem.bytesPerRuleAllIn <= 256.0,
+			 "EmergentDialogueSystem memory footprint exceeded standalone 256 B/rule budget!" );
 
 	require( sc.dialogueHotAllocs == 0u,
 			 "EmergentDialogueSystem hot queries MUST perform 0 heap allocations!" );
@@ -1389,11 +1386,10 @@ void printScorecard( const Scorecard& sc ) {
 				 sc.crowd100kP50Ms, sc.crowd100kP99Ms );
 	std::printf( "  131,072-Agent Override GPU Tick   : p50 = %.3f ms | p99 = %.3f ms   [ZERO HARD CAPS]\n",
 				 sc.crowd131kP50Ms, sc.crowd131kP99Ms );
-	std::printf( "  100K Core Agent VRAM (32 B/agent) : %.2f MiB (%.1fx leaner than UE 5.9 MassEntity)\n",
-				 double( sc.crowd100kCoreAllocBytes ) / ( 1024.0 * 1024.0 ), sc.crowd100kCoreRatioVsMass );
-	std::printf( "  100K ALL-IN Metal allocatedSize   : %.2f MiB (%.1fx vs 2560 B/ag | %.1fx vs 2048 B/ag)\n",
-				 double( sc.crowd100kTotalAllocBytes ) / ( 1024.0 * 1024.0 ), sc.crowd100kAllInRatioVsMass2560,
-				 sc.crowd100kAllInRatioVsMass2048 );
+	std::printf( "  100K Core Agent VRAM (32 B/agent) : %.2f MiB (%.1f B/agent)\n",
+				 double( sc.crowd100kCoreAllocBytes ) / ( 1024.0 * 1024.0 ), sc.crowd100kCoreBytesPerAgent );
+	std::printf( "  100K ALL-IN Metal allocatedSize   : %.2f MiB (%.1f B/agent)\n",
+				 double( sc.crowd100kTotalAllocBytes ) / ( 1024.0 * 1024.0 ), sc.crowd100kAllInBytesPerAgent );
 	std::printf(
 		"  Corridor Lane Formation           : laneSep=+%.1f cm | laneOrder=%.3f | overlap=%.4f vs %.4f ctrl\n",
 		sc.corridorLaneSepCm, sc.corridorLaneOrder, sc.corridorSteeredOverlapFrac,
@@ -1403,9 +1399,9 @@ void printScorecard( const Scorecard& sc ) {
 	std::printf( "  Hero Promotion/Demotion Bridge    : promoted=%u | demoted=%u | maxPop=%.4f cm\n",
 				 sc.heroPromotedExact, sc.heroDemotedExact, sc.heroMaxPopCm );
 	std::printf(
-		"  Emergent Dialogue Matcher         : p50=%.3f us | p99=%.3f us | allocs=%llu | %.1fx vs UE 5.9\n",
+		"  Emergent Dialogue Matcher         : p50=%.3f us | p99=%.3f us | allocs=%llu | %.1f KiB (%.1f B/rule)\n",
 		sc.dialogueQueryP50Us, sc.dialogueQueryP99Us, static_cast<unsigned long long>( sc.dialogueHotAllocs ),
-		sc.dialogueMemReductionVsUe );
+		double( sc.dialogueTotalBytes ) / 1024.0, sc.dialogueBytesPerRule );
 	std::printf(
 		"  Campaign Bandit Adaptation        : Stealth=%.1f%% -> Rush=%.1f%% (cap %.1f%%) | Save=%zu B exact\n",
 		sc.banditStealthCounterPct, sc.banditRushSwitchPct, sc.banditMaxDominanceCap,

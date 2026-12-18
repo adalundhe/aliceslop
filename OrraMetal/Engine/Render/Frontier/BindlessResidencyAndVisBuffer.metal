@@ -174,6 +174,70 @@ inline bool isTopLeftEdgeScreen( float2 a, float2 b ) {
 	return ( b.y > a.y ) || ( ( b.y == a.y ) && ( b.x < a.x ) );
 }
 
+inline VisBufferInstanceGpu identityInstance() {
+	VisBufferInstanceGpu inst;
+	inst.worldFromLocal = float4x4( float4( 1.0f, 0.0f, 0.0f, 0.0f ), float4( 0.0f, 1.0f, 0.0f, 0.0f ),
+									float4( 0.0f, 0.0f, 1.0f, 0.0f ), float4( 0.0f, 0.0f, 0.0f, 1.0f ) );
+	inst.prevWorldFromLocal = inst.worldFromLocal;
+	inst.materialSlotOverride = 0xFFFFFFFFu;
+	inst.flags = kVisInstFlagActive;
+	inst.entityId = 0u;
+	inst.pad0 = 0u;
+	return inst;
+}
+
+inline VisBufferInstanceGpu loadMeshletInstance( constant VisBufferUniforms& u, uint32_t clusterId,
+												 const device VisBufferInstanceGpu* instances,
+												 const device uint32_t* meshletInstanceIds ) {
+	if ( ( u.flags & kVisFlagHasInstanceTable ) == 0u ) {
+		return identityInstance();
+	}
+	const uint32_t instIdx = meshletInstanceIds[clusterId];
+	if ( instIdx == 0xFFFFFFFFu ) {
+		VisBufferInstanceGpu inactive = identityInstance();
+		inactive.flags = 0u;
+		return inactive;
+	}
+	return instances[instIdx];
+}
+
+inline float4 transformSphereWorld( float4x4 m, float4 localSphere ) {
+	const float3 c = ( m * float4( localSphere.xyz, 1.0f ) ).xyz;
+	const float sx = length( m[0].xyz );
+	const float sy = length( m[1].xyz );
+	const float sz = length( m[2].xyz );
+	const float maxScale = max( sx, max( sy, sz ) );
+	return float4( c, localSphere.w * maxScale );
+}
+
+inline float3 transformNormalWorld( float4x4 m, float3 localN ) {
+	const float3x3 lin = float3x3( m[0].xyz, m[1].xyz, m[2].xyz );
+	// Exact cofactor (adjugate transpose) preserves normal perpendicularity even under non-uniform scale.
+	const float3 c0 = cross( lin[1], lin[2] );
+	const float3 c1 = cross( lin[2], lin[0] );
+	const float3 c2 = cross( lin[0], lin[1] );
+	const float3 nW = c0 * localN.x + c1 * localN.y + c2 * localN.z;
+	const float len = length( nW );
+	return ( len > 1e-6f ) ? ( nW / len ) : float3( 0.0f, 0.0f, 1.0f );
+}
+
+inline float4 sampleRealAlbedoTex( constant VisBufferUniforms& u, VisBufferMaterialGpu mat, float2 uv,
+								   float2 duvdx, float2 duvdy,
+								   texture2d_array<float, access::sample> albedoTexArray ) {
+	if ( ( mat.flags & kVisMatFlagHasAlbedoTex ) == 0u ) {
+		return float4( 1.0f );
+	}
+	const uint32_t sliceCount = albedoTexArray.get_array_size();
+	if ( ( u.flags & kVisFlagHasAlbedoTexArray ) == 0u || mat.bindlessTextureIndex >= sliceCount ) {
+		// Never silently substitute white or clamp an invalid slice to the last valid texture.
+		return float4( 1.0f, 0.0f, 1.0f, 1.0f );
+	}
+	constexpr sampler kMatSampler( coord::normalized, address::repeat, filter::linear, mip_filter::linear );
+	const float uvScale = max( mat.uvScale, 1e-4f );
+	return albedoTexArray.sample( kMatSampler, uv * uvScale, mat.bindlessTextureIndex,
+								  gradient2d( duvdx * uvScale, duvdy * uvScale ) );
+}
+
 } // namespace vb_metal
 
 // ============================================================================
@@ -235,6 +299,8 @@ kernel void visCullAndRouteMeshlets( uint gid [[thread_position_in_grid]],
 									 device vb_metal::VisCountersAtomic* counters [[buffer( 8 )]],
 									 device vb_metal::VisOverflowCountersAtomic* overflowCounters [[buffer( 9 )]],
 									 device vb_metal::VisQueueCursorsAtomic* queueCursors [[buffer( 10 )]],
+									 const device VisBufferInstanceGpu* instances [[buffer( 11 )]],
+									 const device uint32_t* meshletInstanceIds [[buffer( 12 )]],
 									 texture2d<float, access::read> hiZTex [[texture( 0 )]] ) {
 	const bool isPass1 = ( u.passIndex == 1u );
 	const uint32_t totalWork = isPass1 ? min( postPassInCount[0], u.clusterCount ) : u.clusterCount;
@@ -251,20 +317,34 @@ kernel void visCullAndRouteMeshlets( uint gid [[thread_position_in_grid]],
 	if ( active ) {
 		meshletIdx = isPass1 ? postPassInQueue[gid] : gid;
 		const VisBufferMeshletGpu m = meshlets[meshletIdx];
+		const VisBufferInstanceGpu inst =
+			vb_metal::loadMeshletInstance( u, meshletIdx, instances, meshletInstanceIds );
+		const float4 worldSphere =
+			( ( u.flags & kVisFlagHasInstanceTable ) != 0u )
+				? vb_metal::transformSphereWorld( inst.worldFromLocal, m.boundSphere )
+				: m.boundSphere;
+		const float4 prevWorldSphere =
+			( ( u.flags & kVisFlagHasInstanceTable ) != 0u )
+				? vb_metal::transformSphereWorld( inst.prevWorldFromLocal, m.boundSphere )
+				: m.boundSphere;
+		const float4 worldCone =
+			( ( u.flags & kVisFlagHasInstanceTable ) != 0u )
+				? float4( vb_metal::transformNormalWorld( inst.worldFromLocal, m.normalCone.xyz ), m.normalCone.w )
+				: m.normalCone;
 
-		if ( m.triCount == 0u || m.vertexCount < 3u ) {
+		if ( m.triCount == 0u || m.vertexCount < 3u || ( inst.flags & kVisInstFlagActive ) == 0u ) {
 			frustumCulled = !isPass1;
 		} else if ( !isPass1 ) {
 			// Pass 0: Frustum -> Normal-Cone -> Sub-Pixel -> Prev-Frame Hi-Z -> Hybrid Route.
 			bool alive = true;
 			if ( ( u.flags & kVisFlagEnableFrustumCull ) != 0u ) {
-				if ( !visTestFrustumSphere( u, m.boundSphere ) ) {
+				if ( !visTestFrustumSphere( u, worldSphere ) ) {
 					frustumCulled = true;
 					alive = false;
 				}
 			}
 			if ( alive && ( u.flags & kVisFlagEnableConeCull ) != 0u ) {
-				if ( !visTestNormalConeVisible( m.boundSphere, m.normalCone, u.cameraPos.xyz, m.flags ) ) {
+				if ( !visTestNormalConeVisible( worldSphere, worldCone, u.cameraPos.xyz, m.flags ) ) {
 					coneCulled = true;
 					alive = false;
 				}
@@ -278,7 +358,7 @@ kernel void visCullAndRouteMeshlets( uint gid [[thread_position_in_grid]],
 			currRect.offScreen = 0u;
 
 			if ( alive ) {
-				currRect = visProjectSphereToScreen( u.viewProj, m.boundSphere );
+				currRect = visProjectSphereToScreen( u.viewProj, worldSphere );
 				if ( currRect.valid != 0u && currRect.offScreen != 0u &&
 					 ( u.flags & kVisFlagEnableFrustumCull ) != 0u ) {
 					frustumCulled = true;
@@ -299,7 +379,7 @@ kernel void visCullAndRouteMeshlets( uint gid [[thread_position_in_grid]],
 
 			if ( alive && ( u.flags & kVisFlagEnableHiZCull ) != 0u &&
 				 ( u.flags & kVisFlagPrevHiZValid ) != 0u && u.hizMipCount > 0u ) {
-				const VisProjectedRect prevRect = visProjectSphereToScreen( u.prevViewProj, m.boundSphere );
+				const VisProjectedRect prevRect = visProjectSphereToScreen( u.prevViewProj, prevWorldSphere );
 				if ( prevRect.valid != 0u && prevRect.offScreen == 0u ) {
 					if ( !vb_metal::visTestHiZRectVisible( hiZTex, prevRect, u.hiZDims, u.hizMipCount,
 														   u.hiZDepthBias ) ) {
@@ -316,7 +396,7 @@ kernel void visCullAndRouteMeshlets( uint gid [[thread_position_in_grid]],
 			}
 		} else {
 			// Pass 1: Re-test Pass-0 Hi-Z-culled candidates against updated current-frame Hi-Z.
-			const VisProjectedRect currRect = visProjectSphereToScreen( u.viewProj, m.boundSphere );
+			const VisProjectedRect currRect = visProjectSphereToScreen( u.viewProj, worldSphere );
 			const bool nowVisible =
 				( u.hizMipCount == 0u ) || ( currRect.valid == 0u ) ||
 				vb_metal::visTestHiZRectVisible( hiZTex, currRect, u.hiZDims, u.hizMipCount, u.hiZDepthBias );
@@ -560,7 +640,9 @@ kernel void visSwRasterizeTriangles( uint tgid [[threadgroup_position_in_grid]],
 									 const device uint32_t* swMeshletQueue [[buffer( 4 )]],
 									 const device VisActiveRangeGpu* activeRange [[buffer( 5 )]],
 									 device atomic_ulong* visBuffer [[buffer( 6 )]],
-									 device vb_metal::VisCountersAtomic* counters [[buffer( 7 )]] ) {
+									 device vb_metal::VisCountersAtomic* counters [[buffer( 7 )]],
+									 const device VisBufferInstanceGpu* instances [[buffer( 8 )]],
+									 const device uint32_t* meshletInstanceIds [[buffer( 9 )]] ) {
 	if ( tgid >= activeRange[0].swCount ) {
 		return;
 	}
@@ -570,6 +652,10 @@ kernel void visSwRasterizeTriangles( uint tgid [[threadgroup_position_in_grid]],
 	}
 	const uint32_t meshletIdx = swMeshletQueue[queueSlot];
 	const VisBufferMeshletGpu m = meshlets[meshletIdx];
+	const VisBufferInstanceGpu inst =
+		vb_metal::loadMeshletInstance( u, meshletIdx, instances, meshletInstanceIds );
+	const float4x4 mvp = ( ( u.flags & kVisFlagHasInstanceTable ) != 0u ) ? ( u.viewProj * inst.worldFromLocal )
+																		 : u.viewProj;
 	const uint32_t vertCount = min( m.vertexCount, uint32_t( kVisMeshletMaxVerts ) );
 	const uint32_t triCount = min( m.triCount, uint32_t( kVisMeshletMaxTris ) );
 
@@ -582,7 +668,7 @@ kernel void visSwRasterizeTriangles( uint tgid [[threadgroup_position_in_grid]],
 
 	for ( uint32_t v = tid; v < vertCount; v += 128u ) {
 		const VisBufferVertexGpu vtx = vertices[m.vertexOffset + v];
-		const float4 clip = u.viewProj * float4( vtx.posU.xyz, 1.0f );
+		const float4 clip = mvp * float4( vtx.posU.xyz, 1.0f );
 		tgClipW[v] = clip.w;
 		if ( clip.w > 1e-5f ) {
 			const float invW = 1.0f / clip.w;
@@ -760,7 +846,9 @@ void visMeshStage( object_data const VisObjectPayload& payload [[payload]],
 				   const device VisBufferMeshletGpu* meshlets [[buffer( 0 )]],
 				   const device VisBufferVertexGpu* vertices [[buffer( 1 )]],
 				   const device uint8_t* localIndices [[buffer( 2 )]],
-				   constant VisBufferUniforms& u [[buffer( 3 )]], VisHwMesh outMesh ) {
+				   constant VisBufferUniforms& u [[buffer( 3 )]],
+				   const device VisBufferInstanceGpu* instances [[buffer( 4 )]],
+				   const device uint32_t* meshletInstanceIds [[buffer( 5 )]], VisHwMesh outMesh ) {
 	if ( payloadIdx >= payload.meshletCount ) {
 		if ( tid == 0u ) {
 			outMesh.set_primitive_count( 0u );
@@ -770,6 +858,10 @@ void visMeshStage( object_data const VisObjectPayload& payload [[payload]],
 
 	const uint32_t meshletIdx = payload.meshletIndices[payloadIdx];
 	const VisBufferMeshletGpu m = meshlets[meshletIdx];
+	const VisBufferInstanceGpu inst =
+		vb_metal::loadMeshletInstance( u, meshletIdx, instances, meshletInstanceIds );
+	const float4x4 mvp = ( ( u.flags & kVisFlagHasInstanceTable ) != 0u ) ? ( u.viewProj * inst.worldFromLocal )
+																		 : u.viewProj;
 	const uint32_t vertCount = min( m.vertexCount, uint32_t( kVisMeshletMaxVerts ) );
 	const uint32_t triCount = min( m.triCount, uint32_t( kVisMeshletMaxTris ) );
 
@@ -780,7 +872,7 @@ void visMeshStage( object_data const VisObjectPayload& payload [[payload]],
 	threadgroup float4 tgClip[kVisMeshletMaxVerts];
 	for ( uint32_t v = tid; v < vertCount; v += 64u ) {
 		const VisBufferVertexGpu src = vertices[m.vertexOffset + v];
-		const float4 clip = u.viewProj * float4( src.posU.xyz, 1.0f );
+		const float4 clip = mvp * float4( src.posU.xyz, 1.0f );
 		tgClip[v] = clip;
 		VisMeshVertexOut vOut;
 		vOut.clipPos = clip;
@@ -924,7 +1016,9 @@ kernel void visClassifyMaterialTiles( uint2 gid [[thread_position_in_grid]],
 									  device MaterialTileBinGpu* outTileBins [[buffer( 3 )]],
 									  device atomic_uint* outTileBinCount [[buffer( 4 )]],
 									  device vb_metal::VisCountersAtomic* counters [[buffer( 5 )]],
-									  device vb_metal::VisOverflowCountersAtomic* overflowCounters [[buffer( 6 )]] ) {
+									  device vb_metal::VisOverflowCountersAtomic* overflowCounters [[buffer( 6 )]],
+									  const device VisBufferInstanceGpu* instances [[buffer( 7 )]],
+									  const device uint32_t* meshletInstanceIds [[buffer( 8 )]] ) {
 	constexpr uint32_t kMaxTileSimdGroups = 8u;
 	threadgroup atomic_uint tgSlotKey[vb_metal::kVisTileMatTableSize];
 	threadgroup atomic_uint tgSlotCount[vb_metal::kVisTileMatTableSize];
@@ -933,9 +1027,7 @@ kernel void visClassifyMaterialTiles( uint2 gid [[thread_position_in_grid]],
 	threadgroup uint32_t tgOutCnt[vb_metal::kVisTileMatTableSize];
 	threadgroup uint32_t tgSimdBins[kMaxTileSimdGroups];
 	threadgroup uint32_t tgSimdBinOff[kMaxTileSimdGroups];
-	threadgroup uint32_t tgTileVisPx;
-	threadgroup uint32_t tgTotalTileBins;
-	threadgroup uint32_t tgGlobalBinBase;
+	threadgroup uint32_t tgTileState[3]; // [0]=tileVisPx, [1]=totalTileBins, [2]=globalBinBase
 
 	const uint32_t linTid = lid.y * u.tileSizePx + lid.x;
 	const uint32_t tgThreads = u.tileSizePx * u.tileSizePx;
@@ -957,7 +1049,10 @@ kernel void visClassifyMaterialTiles( uint2 gid [[thread_position_in_grid]],
 			const uint32_t clusterId = visUnpackClusterId( key );
 			if ( clusterId < u.clusterCount ) {
 				hasPixel = true;
-				matId = meshlets[clusterId].materialId;
+				const VisBufferInstanceGpu inst =
+					vb_metal::loadMeshletInstance( u, clusterId, instances, meshletInstanceIds );
+				matId = ( inst.materialSlotOverride != 0xFFFFFFFFu ) ? inst.materialSlotOverride
+																	 : meshlets[clusterId].materialId;
 			}
 		}
 	}
@@ -988,8 +1083,9 @@ kernel void visClassifyMaterialTiles( uint2 gid [[thread_position_in_grid]],
 		for ( uint32_t sg = 0u; sg < numSgs; ++sg ) {
 			tileVisPx += tgSimdVisPx[sg];
 		}
-		tgTileVisPx = tileVisPx;
-		tgTotalTileBins = 0u;
+		tgTileState[0] = tileVisPx;
+		tgTileState[1] = 0u;
+		tgTileState[2] = 0u;
 		if ( tileVisPx > 0u ) {
 			atomic_fetch_add_explicit( &counters->visiblePixels, tileVisPx, memory_order_relaxed );
 		}
@@ -997,7 +1093,7 @@ kernel void visClassifyMaterialTiles( uint2 gid [[thread_position_in_grid]],
 	threadgroup_barrier( mem_flags::mem_threadgroup );
 
 	// Empty sky tile fast-out (uniform across every thread in tile).
-	if ( tgTileVisPx == 0u ) {
+	if ( tgTileState[0] == 0u ) {
 		return;
 	}
 
@@ -1014,12 +1110,12 @@ kernel void visClassifyMaterialTiles( uint2 gid [[thread_position_in_grid]],
 		threadgroup_barrier( mem_flags::mem_threadgroup );
 
 		if ( linTid == 0u ) {
-			uint32_t running = tgTotalTileBins;
+			uint32_t running = tgTileState[1];
 			for ( uint32_t sg = 0u; sg < numSgs; ++sg ) {
 				tgSimdBinOff[sg] = running;
 				running += tgSimdBins[sg];
 			}
-			tgTotalTileBins = running;
+			tgTileState[1] = running;
 		}
 		threadgroup_barrier( mem_flags::mem_threadgroup );
 
@@ -1033,24 +1129,24 @@ kernel void visClassifyMaterialTiles( uint2 gid [[thread_position_in_grid]],
 
 	// Single global atomic reservation for ALL materials in this tile!
 	if ( linTid == 0u ) {
-		const uint32_t nBins = tgTotalTileBins;
+		const uint32_t nBins = tgTileState[1];
 		if ( nBins > 0u ) {
 			const uint32_t gBase = atomic_fetch_add_explicit( outTileBinCount, nBins, memory_order_relaxed );
-			tgGlobalBinBase = gBase;
+			tgTileState[2] = gBase;
 			const uint32_t gEnd = gBase + nBins;
 			if ( gEnd > u.maxTileBins ) {
 				const uint32_t ovf = gEnd - max( gBase, u.maxTileBins );
 				atomic_fetch_add_explicit( &overflowCounters->tileBinOverflowCount, ovf, memory_order_relaxed );
 			}
 		} else {
-			tgGlobalBinBase = 0u;
+			tgTileState[2] = 0u;
 		}
 	}
 	threadgroup_barrier( mem_flags::mem_threadgroup );
 
 	// Coalesced global writes for this tile's MaterialTileBinGpu records.
-	const uint32_t nBins = tgTotalTileBins;
-	const uint32_t gBase = tgGlobalBinBase;
+	const uint32_t nBins = tgTileState[1];
+	const uint32_t gBase = tgTileState[2];
 	for ( uint32_t b = linTid; b < nBins; b += tgThreads ) {
 		const uint32_t dst = gBase + b;
 		if ( dst < u.maxTileBins ) {
@@ -1079,7 +1175,10 @@ kernel void visShadeDeferredMaterialTile( uint3 tgid [[threadgroup_position_in_g
 										  const device VisBufferMaterialGpu* materials [[buffer( 5 )]],
 										  const device MaterialTileBinGpu* tileBins [[buffer( 6 )]],
 										  const device uint32_t* tileBinCount [[buffer( 7 )]],
-										  texture2d<float, access::write> outColor [[texture( 0 )]] ) {
+										  const device VisBufferInstanceGpu* instances [[buffer( 8 )]],
+										  const device uint32_t* meshletInstanceIds [[buffer( 9 )]],
+										  texture2d<float, access::write> outColor [[texture( 0 )]],
+										  texture2d_array<float, access::sample> albedoTexArray [[texture( 1 )]] ) {
 	const uint32_t binIdx = tgid.x;
 	const uint32_t maxBins = min( tileBinCount[0], u.maxTileBins );
 	if ( binIdx >= maxBins ) {
@@ -1104,7 +1203,10 @@ kernel void visShadeDeferredMaterialTile( uint3 tgid [[threadgroup_position_in_g
 	}
 
 	const VisBufferMeshletGpu m = meshlets[clusterId];
-	if ( m.materialId != bin.materialId || triId >= m.triCount ) {
+	const VisBufferInstanceGpu inst =
+		vb_metal::loadMeshletInstance( u, clusterId, instances, meshletInstanceIds );
+	const uint32_t effMatId = ( inst.materialSlotOverride != 0xFFFFFFFFu ) ? inst.materialSlotOverride : m.materialId;
+	if ( effMatId != bin.materialId || triId >= m.triCount ) {
 		return;
 	}
 
@@ -1113,9 +1215,17 @@ kernel void visShadeDeferredMaterialTile( uint3 tgid [[threadgroup_position_in_g
 	const uint32_t i1 = uint32_t( localIndices[idxBase + 1u] );
 	const uint32_t i2 = uint32_t( localIndices[idxBase + 2u] );
 
-	const VisBufferVertexGpu v0 = vertices[m.vertexOffset + i0];
-	const VisBufferVertexGpu v1 = vertices[m.vertexOffset + i1];
-	const VisBufferVertexGpu v2 = vertices[m.vertexOffset + i2];
+	VisBufferVertexGpu v0 = vertices[m.vertexOffset + i0];
+	VisBufferVertexGpu v1 = vertices[m.vertexOffset + i1];
+	VisBufferVertexGpu v2 = vertices[m.vertexOffset + i2];
+	if ( ( u.flags & kVisFlagHasInstanceTable ) != 0u ) {
+		v0.posU.xyz = ( inst.worldFromLocal * float4( v0.posU.xyz, 1.0f ) ).xyz;
+		v1.posU.xyz = ( inst.worldFromLocal * float4( v1.posU.xyz, 1.0f ) ).xyz;
+		v2.posU.xyz = ( inst.worldFromLocal * float4( v2.posU.xyz, 1.0f ) ).xyz;
+		v0.normalV.xyz = vb_metal::transformNormalWorld( inst.worldFromLocal, v0.normalV.xyz );
+		v1.normalV.xyz = vb_metal::transformNormalWorld( inst.worldFromLocal, v1.normalV.xyz );
+		v2.normalV.xyz = vb_metal::transformNormalWorld( inst.worldFromLocal, v2.normalV.xyz );
+	}
 
 	const float4 c0 = u.viewProj * float4( v0.posU.xyz, 1.0f );
 	const float4 c1 = u.viewProj * float4( v1.posU.xyz, 1.0f );
@@ -1127,9 +1237,18 @@ kernel void visShadeDeferredMaterialTile( uint3 tgid [[threadgroup_position_in_g
 		return;
 	}
 
-	const uint32_t matSlot = min( m.materialId, max( u.maxMaterialSlots, 1u ) - 1u );
+	const float2 uv0 = float2( v0.posU.w, v0.normalV.w );
+	const float2 uv1 = float2( v1.posU.w, v1.normalV.w );
+	const float2 uv2 = float2( v2.posU.w, v2.normalV.w );
+	const float2 uv = visInterpolateFloat2( bary, uv0, uv1, uv2 );
+	const float2 duvdx = visInterpolateFloat2Ddx( bary, uv0, uv1, uv2 );
+	const float2 duvdy = visInterpolateFloat2Ddy( bary, uv0, uv1, uv2 );
+
+	const uint32_t matSlot = min( effMatId, max( u.maxMaterialSlots, 1u ) - 1u );
 	const VisBufferMaterialGpu mat = materials[matSlot];
-	const VisShadedSample sample = visEvaluateDeferredMaterial( bary, v0, v1, v2, mat, u.cameraPos.xyz );
+	const float4 texSample = vb_metal::sampleRealAlbedoTex( u, mat, uv, duvdx, duvdy, albedoTexArray );
+	const VisShadedSample sample =
+		visEvaluateDeferredMaterialWithSample( bary, v0, v1, v2, mat, u.cameraPos.xyz, texSample );
 	outColor.write( sample.colorDepth, px );
 }
 
@@ -1146,7 +1265,10 @@ kernel void visShadeOverflowFallback( uint2 gid [[thread_position_in_grid]],
 									  const device VisBufferVertexGpu* vertices [[buffer( 3 )]],
 									  const device uint8_t* localIndices [[buffer( 4 )]],
 									  const device VisBufferMaterialGpu* materials [[buffer( 5 )]],
-									  texture2d<float, access::write> outColor [[texture( 0 )]] ) {
+									  const device VisBufferInstanceGpu* instances [[buffer( 6 )]],
+									  const device uint32_t* meshletInstanceIds [[buffer( 7 )]],
+									  texture2d<float, access::write> outColor [[texture( 0 )]],
+									  texture2d_array<float, access::sample> albedoTexArray [[texture( 1 )]] ) {
 	if ( gid.x >= u.viewportDims.x || gid.y >= u.viewportDims.y ) {
 		return;
 	}
@@ -1167,14 +1289,26 @@ kernel void visShadeOverflowFallback( uint2 gid [[thread_position_in_grid]],
 		return;
 	}
 
+	const VisBufferInstanceGpu inst =
+		vb_metal::loadMeshletInstance( u, clusterId, instances, meshletInstanceIds );
+	const uint32_t effMatId = ( inst.materialSlotOverride != 0xFFFFFFFFu ) ? inst.materialSlotOverride : m.materialId;
+
 	const uint32_t idxBase = m.primOffset + triId * 3u;
 	const uint32_t i0 = uint32_t( localIndices[idxBase + 0u] );
 	const uint32_t i1 = uint32_t( localIndices[idxBase + 1u] );
 	const uint32_t i2 = uint32_t( localIndices[idxBase + 2u] );
 
-	const VisBufferVertexGpu v0 = vertices[m.vertexOffset + i0];
-	const VisBufferVertexGpu v1 = vertices[m.vertexOffset + i1];
-	const VisBufferVertexGpu v2 = vertices[m.vertexOffset + i2];
+	VisBufferVertexGpu v0 = vertices[m.vertexOffset + i0];
+	VisBufferVertexGpu v1 = vertices[m.vertexOffset + i1];
+	VisBufferVertexGpu v2 = vertices[m.vertexOffset + i2];
+	if ( ( u.flags & kVisFlagHasInstanceTable ) != 0u ) {
+		v0.posU.xyz = ( inst.worldFromLocal * float4( v0.posU.xyz, 1.0f ) ).xyz;
+		v1.posU.xyz = ( inst.worldFromLocal * float4( v1.posU.xyz, 1.0f ) ).xyz;
+		v2.posU.xyz = ( inst.worldFromLocal * float4( v2.posU.xyz, 1.0f ) ).xyz;
+		v0.normalV.xyz = vb_metal::transformNormalWorld( inst.worldFromLocal, v0.normalV.xyz );
+		v1.normalV.xyz = vb_metal::transformNormalWorld( inst.worldFromLocal, v1.normalV.xyz );
+		v2.normalV.xyz = vb_metal::transformNormalWorld( inst.worldFromLocal, v2.normalV.xyz );
+	}
 
 	const float4 c0 = u.viewProj * float4( v0.posU.xyz, 1.0f );
 	const float4 c1 = u.viewProj * float4( v1.posU.xyz, 1.0f );
@@ -1186,8 +1320,364 @@ kernel void visShadeOverflowFallback( uint2 gid [[thread_position_in_grid]],
 		return;
 	}
 
-	const uint32_t matSlot = min( m.materialId, max( u.maxMaterialSlots, 1u ) - 1u );
+	const float2 uv0 = float2( v0.posU.w, v0.normalV.w );
+	const float2 uv1 = float2( v1.posU.w, v1.normalV.w );
+	const float2 uv2 = float2( v2.posU.w, v2.normalV.w );
+	const float2 uv = visInterpolateFloat2( bary, uv0, uv1, uv2 );
+	const float2 duvdx = visInterpolateFloat2Ddx( bary, uv0, uv1, uv2 );
+	const float2 duvdy = visInterpolateFloat2Ddy( bary, uv0, uv1, uv2 );
+
+	const uint32_t matSlot = min( effMatId, max( u.maxMaterialSlots, 1u ) - 1u );
 	const VisBufferMaterialGpu mat = materials[matSlot];
-	const VisShadedSample sample = visEvaluateDeferredMaterial( bary, v0, v1, v2, mat, u.cameraPos.xyz );
+	const float4 texSample = vb_metal::sampleRealAlbedoTex( u, mat, uv, duvdx, duvdy, albedoTexArray );
+	const VisShadedSample sample =
+		visEvaluateDeferredMaterialWithSample( bary, v0, v1, v2, mat, u.cameraPos.xyz, texSample );
 	outColor.write( sample.colorDepth, gid );
+}
+
+// ============================================================================
+// 10. Frame-Connected Clear + Real GBuffer/Depth/Motion Attachment Resolve
+//     Feeds real rasterized geometry, cooked textures, world normals, and
+//     per-pixel camera + instance motion directly into EngineFrameRenderer!
+// ============================================================================
+kernel void visClearFrameAttachments( uint2 gid [[thread_position_in_grid]],
+									  constant VisBufferUniforms& u [[buffer( 0 )]],
+									  device uint64_t* visBuffer [[buffer( 1 )]],
+									  device uint32_t* countersRaw [[buffer( 2 )]],
+									  device uint32_t* postPassCount [[buffer( 3 )]],
+									  device uint32_t* tileBinCount [[buffer( 4 )]],
+									  device VisActiveRangeGpu* activeRange [[buffer( 5 )]],
+									  device uint32_t* overflowCountersRaw [[buffer( 6 )]],
+									  device VisQueueCursorsGpu* queueCursors [[buffer( 7 )]],
+									  texture2d<float, access::write> outDepth [[texture( 0 )]],
+									  texture2d<float, access::write> outGBufA [[texture( 1 )]],
+									  texture2d<float, access::write> outGBufB [[texture( 2 )]],
+									  texture2d<float, access::write> outMotion [[texture( 3 )]] ) {
+	if ( gid.x == 0u && gid.y == 0u ) {
+		for ( uint32_t i = 0u; i < 8u; ++i ) {
+			countersRaw[i] = 0u;
+		}
+		for ( uint32_t i = 0u; i < 4u; ++i ) {
+			overflowCountersRaw[i] = 0u;
+		}
+		postPassCount[0] = 0u;
+		tileBinCount[0] = 0u;
+		activeRange[0].swBase = 0u;
+		activeRange[0].swCount = 0u;
+		activeRange[0].hwBase = 0u;
+		activeRange[0].hwCount = 0u;
+		queueCursors[0].swQueueCount = 0u;
+		queueCursors[0].hwQueueCount = 0u;
+	}
+	if ( gid.x < u.viewportDims.x && gid.y < u.viewportDims.y ) {
+		visBuffer[gid.y * u.viewportDims.x + gid.x] = 0ull;
+	}
+	const uint2 outDims = uint2( outDepth.get_width(), outDepth.get_height() );
+	if ( gid.x >= outDims.x || gid.y >= outDims.y ) {
+		return;
+	}
+	// Canonical OrraMetal GBuffer layout (shared 1:1 with EngineFrameRenderer, ClusteredPBR, RestirGi):
+	//   GBufferA = (albedo.rgb, metallic)
+	//   GBufferB = (worldNormal.xyz, roughness)
+	outDepth.write( float4( 0.0f, 0.0f, 0.0f, 1.0f ), gid );
+	outGBufA.write( float4( 0.0f, 0.0f, 0.0f, 0.0f ), gid );
+	outGBufB.write( float4( 0.0f, 0.0f, 1.0f, 1.0f ), gid );
+
+	// Sky reprojection motion from current camera ray into previous viewProj.
+	const float2 currUv = ( float2( gid ) + 0.5f ) / float2( max( outDims.x, 1u ), max( outDims.y, 1u ) );
+	const float2 ndc = float2( currUv.x * 2.0f - 1.0f, 1.0f - currUv.y * 2.0f );
+	const float4 farW = u.invViewProj * float4( ndc.x, ndc.y, 1e-4f, 1.0f );
+	float2 skyMotion = float2( 0.0f );
+	if ( abs( farW.w ) > 1e-6f ) {
+		const float3 worldFar = farW.xyz / farW.w;
+		const float4 prevClip = u.prevViewProj * float4( worldFar, 1.0f );
+		if ( prevClip.w > 1e-5f ) {
+			const float invW = 1.0f / prevClip.w;
+			const float2 prevUv = float2( 0.5f + 0.5f * prevClip.x * invW, 0.5f - 0.5f * prevClip.y * invW );
+			skyMotion = currUv - prevUv;
+		}
+	}
+	if ( gid.x < outMotion.get_width() && gid.y < outMotion.get_height() ) {
+		outMotion.write( float4( skyMotion.x, skyMotion.y, 0.0f, 1.0f ), gid );
+	}
+}
+
+namespace vb_metal {
+inline void writeResolvedGBufferPixel( uint2 px, constant VisBufferUniforms& u, uint32_t clusterId, uint32_t triId,
+									   VisBufferMeshletGpu m, VisBufferInstanceGpu inst, uint32_t effMatId,
+									   const device VisBufferVertexGpu* vertices,
+									   const device uint8_t* localIndices,
+									   const device VisBufferMaterialGpu* materials,
+									   texture2d_array<float, access::sample> albedoTexArray,
+									   texture2d<float, access::write> outDepth,
+									   texture2d<float, access::write> outGBufA,
+									   texture2d<float, access::write> outGBufB,
+									   texture2d<float, access::write> outMotion ) {
+	(void)clusterId;
+	const uint32_t idxBase = m.primOffset + triId * 3u;
+	const uint32_t i0 = uint32_t( localIndices[idxBase + 0u] );
+	const uint32_t i1 = uint32_t( localIndices[idxBase + 1u] );
+	const uint32_t i2 = uint32_t( localIndices[idxBase + 2u] );
+
+	const VisBufferVertexGpu lv0 = vertices[m.vertexOffset + i0];
+	const VisBufferVertexGpu lv1 = vertices[m.vertexOffset + i1];
+	const VisBufferVertexGpu lv2 = vertices[m.vertexOffset + i2];
+
+	float3 p0 = lv0.posU.xyz;
+	float3 p1 = lv1.posU.xyz;
+	float3 p2 = lv2.posU.xyz;
+	float3 pp0 = p0;
+	float3 pp1 = p1;
+	float3 pp2 = p2;
+	float3 n0 = lv0.normalV.xyz;
+	float3 n1 = lv1.normalV.xyz;
+	float3 n2 = lv2.normalV.xyz;
+	if ( ( u.flags & kVisFlagHasInstanceTable ) != 0u ) {
+		p0 = ( inst.worldFromLocal * float4( lv0.posU.xyz, 1.0f ) ).xyz;
+		p1 = ( inst.worldFromLocal * float4( lv1.posU.xyz, 1.0f ) ).xyz;
+		p2 = ( inst.worldFromLocal * float4( lv2.posU.xyz, 1.0f ) ).xyz;
+		pp0 = ( inst.prevWorldFromLocal * float4( lv0.posU.xyz, 1.0f ) ).xyz;
+		pp1 = ( inst.prevWorldFromLocal * float4( lv1.posU.xyz, 1.0f ) ).xyz;
+		pp2 = ( inst.prevWorldFromLocal * float4( lv2.posU.xyz, 1.0f ) ).xyz;
+		n0 = transformNormalWorld( inst.worldFromLocal, lv0.normalV.xyz );
+		n1 = transformNormalWorld( inst.worldFromLocal, lv1.normalV.xyz );
+		n2 = transformNormalWorld( inst.worldFromLocal, lv2.normalV.xyz );
+	}
+
+	const float4 c0 = u.viewProj * float4( p0, 1.0f );
+	const float4 c1 = u.viewProj * float4( p1, 1.0f );
+	const float4 c2 = u.viewProj * float4( p2, 1.0f );
+
+	const VisBarycentrics bary =
+		visComputePerspectiveBarycentrics( c0, c1, c2, float2( px ) + 0.5f, float2( u.viewportDims ) );
+	if ( bary.valid == 0u ) {
+		return;
+	}
+
+	const float3 N = normalize( visInterpolateFloat3( bary, n0, n1, n2 ) );
+	const float3 prevWorldPos = visInterpolateFloat3( bary, pp0, pp1, pp2 );
+	const float2 uv0 = float2( lv0.posU.w, lv0.normalV.w );
+	const float2 uv1 = float2( lv1.posU.w, lv1.normalV.w );
+	const float2 uv2 = float2( lv2.posU.w, lv2.normalV.w );
+	const float2 uv = visInterpolateFloat2( bary, uv0, uv1, uv2 );
+	const float2 duvdx = visInterpolateFloat2Ddx( bary, uv0, uv1, uv2 );
+	const float2 duvdy = visInterpolateFloat2Ddy( bary, uv0, uv1, uv2 );
+
+	float3 albedo = float3( 1.0f, 0.0f, 1.0f );
+	float roughness = 1.0f;
+	float metallic = 0.0f;
+	if ( effMatId < u.maxMaterialSlots ) {
+		const VisBufferMaterialGpu mat = materials[effMatId];
+		const float4 texSample = sampleRealAlbedoTex( u, mat, uv, duvdx, duvdy, albedoTexArray );
+		albedo = clamp( mat.baseColorRoughness.xyz * texSample.xyz, float3( 0.0f ), float3( 1.0f ) );
+		roughness = clamp( mat.baseColorRoughness.w, 0.04f, 1.0f );
+		metallic = clamp( mat.metallic, 0.0f, 1.0f );
+	}
+	const float2 motionUv =
+		visComputeScreenMotionUv( u.prevViewProj, prevWorldPos, float2( px ) + 0.5f, float2( u.viewportDims ) );
+
+	if ( px.x < outDepth.get_width() && px.y < outDepth.get_height() ) {
+		outDepth.write( float4( clamp( bary.depth, 0.0f, 1.0f ), 0.0f, 0.0f, 1.0f ), px );
+	}
+	if ( px.x < outGBufA.get_width() && px.y < outGBufA.get_height() ) {
+		outGBufA.write( float4( albedo, metallic ), px );
+	}
+	if ( px.x < outGBufB.get_width() && px.y < outGBufB.get_height() ) {
+		const bool castsShadow =
+			( ( u.flags & kVisFlagHasInstanceTable ) == 0u ) || ( ( inst.flags & kVisInstFlagNoCastShadow ) == 0u );
+		outGBufB.write( float4( N, castsShadow ? roughness : -roughness ), px );
+	}
+	if ( px.x < outMotion.get_width() && px.y < outMotion.get_height() ) {
+		outMotion.write( float4( motionUv.x, motionUv.y, 0.0f, 1.0f ), px );
+	}
+}
+} // namespace vb_metal
+
+kernel void visResolveGBufferAndMotionTile( uint3 tgid [[threadgroup_position_in_grid]],
+											uint3 lid [[thread_position_in_threadgroup]],
+											constant VisBufferUniforms& u [[buffer( 0 )]],
+											const device uint64_t* visBuffer [[buffer( 1 )]],
+											const device VisBufferMeshletGpu* meshlets [[buffer( 2 )]],
+											const device VisBufferVertexGpu* vertices [[buffer( 3 )]],
+											const device uint8_t* localIndices [[buffer( 4 )]],
+											const device VisBufferMaterialGpu* materials [[buffer( 5 )]],
+											const device MaterialTileBinGpu* tileBins [[buffer( 6 )]],
+											const device uint32_t* tileBinCount [[buffer( 7 )]],
+											const device VisBufferInstanceGpu* instances [[buffer( 8 )]],
+											const device uint32_t* meshletInstanceIds [[buffer( 9 )]],
+											texture2d<float, access::write> outDepth [[texture( 0 )]],
+											texture2d<float, access::write> outGBufA [[texture( 1 )]],
+											texture2d<float, access::write> outGBufB [[texture( 2 )]],
+											texture2d<float, access::write> outMotion [[texture( 3 )]],
+											texture2d_array<float, access::sample> albedoTexArray [[texture( 4 )]] ) {
+	const uint32_t binIdx = tgid.x;
+	const uint32_t maxBins = min( tileBinCount[0], u.maxTileBins );
+	if ( binIdx >= maxBins ) {
+		return;
+	}
+	const MaterialTileBinGpu bin = tileBins[binIdx];
+	const uint2 px = uint2( bin.tileX * u.tileSizePx + lid.x, bin.tileY * u.tileSizePx + lid.y );
+	if ( px.x >= u.viewportDims.x || px.y >= u.viewportDims.y ) {
+		return;
+	}
+	const uint64_t key = visBuffer[px.y * u.viewportDims.x + px.x];
+	if ( !visKeyIsValid( key ) ) {
+		return;
+	}
+	const uint32_t clusterId = visUnpackClusterId( key );
+	const uint32_t triId = visUnpackTriId( key );
+	if ( clusterId >= u.clusterCount ) {
+		return;
+	}
+	const VisBufferMeshletGpu m = meshlets[clusterId];
+	const VisBufferInstanceGpu inst =
+		vb_metal::loadMeshletInstance( u, clusterId, instances, meshletInstanceIds );
+	const uint32_t effMatId = ( inst.materialSlotOverride != 0xFFFFFFFFu ) ? inst.materialSlotOverride : m.materialId;
+	if ( effMatId != bin.materialId || triId >= m.triCount ) {
+		return;
+	}
+	vb_metal::writeResolvedGBufferPixel( px, u, clusterId, triId, m, inst, effMatId, vertices, localIndices, materials,
+										 albedoTexArray, outDepth, outGBufA, outGBufB, outMotion );
+}
+
+kernel void visResolveGBufferAndMotionOverflow( uint2 gid [[thread_position_in_grid]],
+												constant VisBufferUniforms& u [[buffer( 0 )]],
+												const device uint64_t* visBuffer [[buffer( 1 )]],
+												const device VisBufferMeshletGpu* meshlets [[buffer( 2 )]],
+												const device VisBufferVertexGpu* vertices [[buffer( 3 )]],
+												const device uint8_t* localIndices [[buffer( 4 )]],
+												const device VisBufferMaterialGpu* materials [[buffer( 5 )]],
+												const device VisBufferInstanceGpu* instances [[buffer( 6 )]],
+												const device uint32_t* meshletInstanceIds [[buffer( 7 )]],
+												texture2d<float, access::write> outDepth [[texture( 0 )]],
+												texture2d<float, access::write> outGBufA [[texture( 1 )]],
+												texture2d<float, access::write> outGBufB [[texture( 2 )]],
+												texture2d<float, access::write> outMotion [[texture( 3 )]],
+												texture2d_array<float, access::sample> albedoTexArray [[texture( 4 )]] ) {
+	if ( gid.x >= u.viewportDims.x || gid.y >= u.viewportDims.y ) {
+		return;
+	}
+	const uint64_t key = visBuffer[gid.y * u.viewportDims.x + gid.x];
+	if ( !visKeyIsValid( key ) ) {
+		return;
+	}
+	const uint32_t clusterId = visUnpackClusterId( key );
+	const uint32_t triId = visUnpackTriId( key );
+	if ( clusterId >= u.clusterCount ) {
+		return;
+	}
+	const VisBufferMeshletGpu m = meshlets[clusterId];
+	if ( triId >= m.triCount ) {
+		return;
+	}
+	const VisBufferInstanceGpu inst =
+		vb_metal::loadMeshletInstance( u, clusterId, instances, meshletInstanceIds );
+	const uint32_t effMatId = ( inst.materialSlotOverride != 0xFFFFFFFFu ) ? inst.materialSlotOverride : m.materialId;
+	vb_metal::writeResolvedGBufferPixel( gid, u, clusterId, triId, m, inst, effMatId, vertices, localIndices, materials,
+										 albedoTexArray, outDepth, outGBufA, outGBufB, outMotion );
+}
+
+// ============================================================================
+// GPU-Driven Canonical GpuScene Table Binding & Directional Raster Shadow Pass
+//   - Consumes GpuScene-owned instances, materials, and culled cluster remap
+//     directly on the GPU (zero CPU readback, zero duplicated draw lists!).
+//   - Rasterizes active VisBuffer meshlets into a Reversed-Z directional shadow
+//     map completely independent of hardware ray tracing.
+// ============================================================================
+
+kernel void visBindSceneInstances( uint gid [[thread_position_in_grid]],
+								   constant VisSceneTableBindUniforms& bu [[buffer( 0 )]],
+								   const device VisSceneInstanceAbi* sceneInstances [[buffer( 1 )]],
+								   device VisBufferInstanceGpu* outInstances [[buffer( 2 )]] ) {
+	if ( gid >= bu.sceneInstanceCount ) {
+		return;
+	}
+	const VisSceneInstanceAbi src = sceneInstances[gid];
+	VisBufferInstanceGpu dst{};
+	dst.worldFromLocal = src.worldFromLocal;
+	dst.prevWorldFromLocal = src.prevWorldFromLocal;
+	dst.materialSlotOverride =
+		( src.materialSlotId != 0xFFFFFFFFu && src.materialSlotId < bu.sceneMaterialCount )
+			? src.materialSlotId
+			: 0xFFFFFFFFu;
+	// kGpuInstActive = 1 << 0, kGpuInstVisible = 1 << 1, kGpuInstCastShadow = 1 << 2
+	uint32_t instFlags = ( ( src.flags & 0x3u ) == 0x3u ) ? kVisInstFlagActive : 0u;
+	if ( ( src.flags & 0x4u ) == 0u ) {
+		instFlags |= kVisInstFlagNoCastShadow;
+	}
+	dst.flags = instFlags;
+	dst.entityId = src.entityIndex;
+	dst.pad0 = src.entityGeneration;
+	outInstances[gid] = dst;
+}
+
+kernel void visBindSceneMaterials( uint gid [[thread_position_in_grid]],
+								   constant VisSceneTableBindUniforms& bu [[buffer( 0 )]],
+								   const device VisSceneMaterialAbi* sceneMaterials [[buffer( 1 )]],
+								   device VisBufferMaterialGpu* outMaterials [[buffer( 2 )]] ) {
+	if ( gid >= bu.sceneMaterialCount ) {
+		return;
+	}
+	const VisSceneMaterialAbi src = sceneMaterials[gid];
+	VisBufferMaterialGpu dst{};
+	dst.baseColorRoughness = float4( clamp( src.baseColorFactor.xyz, float3( 0.0f ), float3( 1.0f ) ),
+									 clamp( src.emissiveRoughness.w, 0.04f, 1.0f ) );
+	dst.metallic = clamp( src.metallic, 0.0f, 1.0f );
+	dst.uvScale = 1.0f;
+	const bool hasTex = ( src.textureBindlessBase != 0xFFFFFFFFu );
+	dst.bindlessTextureIndex = hasTex ? src.textureBindlessBase : 0u;
+	dst.flags = hasTex ? kVisMatFlagHasAlbedoTex : 0u;
+	outMaterials[gid] = dst;
+}
+
+kernel void visBindSceneRemap( uint gid [[thread_position_in_grid]],
+							   constant VisSceneTableBindUniforms& bu [[buffer( 0 )]],
+							   const device VisSceneClusterRemapAbi* sceneRemap [[buffer( 1 )]],
+							   const device uint32_t* sceneCountersRaw [[buffer( 2 )]],
+							   device uint32_t* outMeshletInstIds [[buffer( 3 )]] ) {
+	if ( gid >= bu.clusterCount ) {
+		return;
+	}
+	// GpuSceneCounters::remapEntryCount is word index 14 (64 B struct of 16 uint32_t words).
+	const uint32_t liveRemapCount =
+		( bu.hasSceneCounters != 0u ) ? min( sceneCountersRaw[14], bu.remapEntryLimit ) : bu.remapEntryLimit;
+	if ( gid < liveRemapCount ) {
+		const uint32_t instIdx = sceneRemap[gid].instanceIndex;
+		outMeshletInstIds[gid] = ( instIdx < bu.sceneInstanceCount ) ? instIdx : 0xFFFFFFFFu;
+	} else {
+		outMeshletInstIds[gid] = 0xFFFFFFFFu;
+	}
+}
+
+vertex float4 visMeshletShadowVertex( uint vid [[vertex_id]],
+									  uint iid [[instance_id]],
+									  constant VisShadowDepthUniforms& su [[buffer( 0 )]],
+									  const device VisBufferMeshletGpu* meshlets [[buffer( 1 )]],
+									  const device VisBufferVertexGpu* vertices [[buffer( 2 )]],
+									  const device uint8_t* localIndices [[buffer( 3 )]],
+									  const device VisBufferInstanceGpu* instances [[buffer( 4 )]],
+									  const device uint32_t* meshletInstanceIds [[buffer( 5 )]] ) {
+	if ( iid >= su.clusterCount ) {
+		return float4( 0.0f, 0.0f, -1.0f, 1.0f );
+	}
+	const VisBufferMeshletGpu m = meshlets[iid];
+	const uint32_t triIdx = vid / 3u;
+	if ( triIdx >= m.triCount ) {
+		return float4( 0.0f, 0.0f, -1.0f, 1.0f );
+	}
+	const uint32_t corner = vid - triIdx * 3u;
+	const uint32_t localVertIdx = uint32_t( localIndices[m.primOffset + triIdx * 3u + corner] );
+	float3 worldPos = vertices[m.vertexOffset + localVertIdx].posU.xyz;
+	if ( su.hasInstanceTable != 0u ) {
+		const uint32_t instIdx = meshletInstanceIds[iid];
+		if ( instIdx == 0xFFFFFFFFu ) {
+			return float4( 0.0f, 0.0f, -1.0f, 1.0f );
+		}
+		const VisBufferInstanceGpu inst = instances[instIdx];
+		if ( ( inst.flags & kVisInstFlagActive ) == 0u || ( inst.flags & kVisInstFlagNoCastShadow ) != 0u ) {
+			return float4( 0.0f, 0.0f, -1.0f, 1.0f );
+		}
+		worldPos = ( inst.worldFromLocal * float4( worldPos, 1.0f ) ).xyz;
+	}
+	return su.shadowViewProj * float4( worldPos, 1.0f );
 }

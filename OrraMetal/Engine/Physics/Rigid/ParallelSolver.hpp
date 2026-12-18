@@ -188,6 +188,7 @@ struct alignas( 128 ) SoABodies {
 	AlignedBuffer<float, 128> invIxx, invIxy, invIxz, invIyy, invIyz, invIzz;
 	AlignedBuffer<V4, 128> rot;
 	AlignedBuffer<uint16_t, 128> sleepTicks;
+	AlignedBuffer<float, 128> sleepQuietSec;
 	// 0xFFFFFFFFu when active dynamic; 0u when static, kinematic, or sleeping (direct NEON mask!).
 	AlignedBuffer<uint32_t, 128> activeMask;
 
@@ -293,6 +294,7 @@ struct alignas( 128 ) SoABodies {
 		invIzz.reserve( n );
 		rot.reserve( n );
 		sleepTicks.reserve( n );
+		sleepQuietSec.reserve( n );
 		activeMask.reserve( n );
 		ids.reserve( n );
 		massKg.reserve( n );
@@ -330,6 +332,7 @@ struct alignas( 128 ) SoABodies {
 		invIzz.clear();
 		rot.clear();
 		sleepTicks.clear();
+		sleepQuietSec.clear();
 		activeMask.clear();
 		ids.clear();
 		massKg.clear();
@@ -455,6 +458,7 @@ struct alignas( 128 ) SoABodies {
 		invIzz.push_back( 0.f );
 		rot.push_back( q );
 		sleepTicks.push_back( 0u );
+		sleepQuietSec.push_back( 0.f );
 		activeMask.push_back( fixed ? 0u : 0xFFFFFFFFu );
 
 		ids.push_back( id );
@@ -670,6 +674,23 @@ inline void applyImplicitGyroscopicTorque( SoABodies& bodies, size_t i, float dt
 	bodies.setAngularVelocity( i, { float( wWorldNext.x ), float( wWorldNext.y ), float( wWorldNext.z ) } );
 }
 
+// Exact continuous ODE factors for dv/dt = a - c * v over step h:
+//   v(t + h) = exp(-c * h) * v(t) + a * (-expm1(-c * h)) / c
+// Smoothly reduces to v + a * h as c -> 0 without catastrophic cancellation.
+inline void exactLinearAccelDragFactors( float linearDamping, float dt, float& outLinDamp,
+										 float& outAccelDt ) noexcept {
+	const double c = std::max( 0.0, double( linearDamping ) );
+	const double h = std::max( 0.0, double( dt ) );
+	const double x = c * h;
+	if ( x <= 1e-6 ) {
+		outLinDamp = float( 1.0 - x + 0.5 * x * x - ( 1.0 / 6.0 ) * x * x * x );
+		outAccelDt = float( h * ( 1.0 - 0.5 * x + ( 1.0 / 6.0 ) * x * x ) );
+	} else {
+		outLinDamp = float( std::exp( -x ) );
+		outAccelDt = float( -std::expm1( -x ) / c );
+	}
+}
+
 // 4-wide ARM64 NEON velocity integration over [begin, end) (4-aligned slice for parallel dispatch).
 inline void integrateVelocitiesNEONRange( SoABodies& bodies, size_t begin, size_t end, V3 gravityMps2,
 										  float linearDamping, float angularDamping, float dt,
@@ -678,11 +699,18 @@ inline void integrateVelocitiesNEONRange( SoABodies& bodies, size_t begin, size_
 	if ( begin >= n )
 		return;
 
-	const float32x4_t vGx = vdupq_n_f32( gravityMps2.x * dt );
-	const float32x4_t vGy = vdupq_n_f32( gravityMps2.y * dt );
-	const float32x4_t vGz = vdupq_n_f32( gravityMps2.z * dt );
-	const float32x4_t vLinDamp = vdupq_n_f32( std::clamp( 1.f - linearDamping * dt, 0.f, 1.f ) );
-	const float32x4_t vAngDamp = vdupq_n_f32( std::clamp( 1.f - angularDamping * dt, 0.f, 1.f ) );
+	// Exact continuous-time solution to dv/dt = g - c * v:
+	//   v' = exp(-c * dt) * v + g * (-expm1(-c * dt)) / c  (reduces to v + g * dt as c -> 0).
+	// Composes identically across all tick rates (30..240 Hz & variable dt).
+	float linDampF = 1.f;
+	float accelDtF = dt;
+	exactLinearAccelDragFactors( linearDamping, dt, linDampF, accelDtF );
+	const float32x4_t vAx = vdupq_n_f32( gravityMps2.x * accelDtF );
+	const float32x4_t vAy = vdupq_n_f32( gravityMps2.y * accelDtF );
+	const float32x4_t vAz = vdupq_n_f32( gravityMps2.z * accelDtF );
+	const float32x4_t vLinDamp = vdupq_n_f32( linDampF );
+	const float32x4_t vAngDamp =
+		vdupq_n_f32( float( std::exp( -std::max( 0.0, double( angularDamping ) ) * double( dt ) ) ) );
 
 	float* vx = bodies.velX.data();
 	float* vy = bodies.velY.data();
@@ -699,9 +727,9 @@ inline void integrateVelocitiesNEONRange( SoABodies& bodies, size_t begin, size_
 		const float32x4_t curVy = vld1q_f32( vy + i );
 		const float32x4_t curVz = vld1q_f32( vz + i );
 
-		const float32x4_t nextVx = vmulq_f32( vaddq_f32( curVx, vGx ), vLinDamp );
-		const float32x4_t nextVy = vmulq_f32( vaddq_f32( curVy, vGy ), vLinDamp );
-		const float32x4_t nextVz = vmulq_f32( vaddq_f32( curVz, vGz ), vLinDamp );
+		const float32x4_t nextVx = vfmaq_f32( vAx, curVx, vLinDamp );
+		const float32x4_t nextVy = vfmaq_f32( vAy, curVy, vLinDamp );
+		const float32x4_t nextVz = vfmaq_f32( vAz, curVz, vLinDamp );
 
 		vst1q_f32( vx + i, vbslq_f32( mask, nextVx, curVx ) );
 		vst1q_f32( vy + i, vbslq_f32( mask, nextVy, curVy ) );
@@ -2965,6 +2993,7 @@ struct WarmManifoldEntry {
 	Vec3P localACm[4]{};
 	Vec3P localBCm[4]{};
 	float normalImpulse[4]{};
+	Vec3P worldTangentImpulse{};
 	float tangentImpulse1 = 0.f;
 	float tangentImpulse2 = 0.f;
 	float twistImpulse = 0.f;
@@ -3019,6 +3048,10 @@ class WarmContactCache {
 			e.localBCm[k] = h.localBCm[k];
 			e.normalImpulse[k] = imp.lamN[k];
 		}
+		const V3 n = h.normal.toV3();
+		const V3 t1 = collision::gjk_math::anyPerp( n );
+		const V3 t2 = simd_cross( n, t1 );
+		e.worldTangentImpulse = Vec3P( t1 * imp.lamT1 + t2 * imp.lamT2 );
 		e.tangentImpulse1 = imp.lamT1;
 		e.tangentImpulse2 = imp.lamT2;
 		e.twistImpulse = imp.lamTwist;
@@ -3293,6 +3326,9 @@ private:
 	uint32_t cachedLargeConstraintThresh = 0u;
 	WarmContactCache warmCache;
 	SolverTelemetry lastTelemetry{};
+	float prevStepDt = 0.f;
+	float sleepQuietTimeOverrideSec = 0.f;
+	JointsConfig jointDefaults{};
 
 	bool computeBodyAxesAndAABB( uint32_t i, float stepDt = 0.f, V3 gravityMps2 = {} ) noexcept {
 		const V3 pos = bodies.position( i );
@@ -3963,7 +3999,8 @@ private:
 	bool prepareAndPackBatch4Direct( const SpatialSubdomainSplitter::BatchSlot& slot, uint32_t batchIdx,
 									 bool islandHasAniso, const uint32_t* bodyToPerm, uint32_t dummySlot,
 									 const SolverBodyVel* sv, float dt, const ParallelSolverConfig& cfg,
-									 ManifoldBatch4& b, ManifoldAniso4* anisoBatches ) const noexcept {
+									 float warmDtRatio, ManifoldBatch4& b,
+									 ManifoldAniso4* anisoBatches ) const noexcept {
 		static constexpr float kInvCnt[5] = { 0.f, 1.f, 0.5f, 1.f / 3.f, 0.25f };
 		const uint32_t laneCount = slot.laneCount;
 		const BodyBoxCache* boxPtr = bodyBoxCache.data();
@@ -4189,7 +4226,7 @@ private:
 						bias = std::max( bias, -h.restitution * vn );
 				}
 
-				const float lamN = ( enableWarm && depthCm >= 0.f ) ? matchedImp : 0.f;
+				const float lamN = ( enableWarm && depthCm >= 0.f ) ? ( matchedImp * warmDtRatio ) : 0.f;
 				if ( lamN != 0.f )
 					anyWarm = true;
 
@@ -4301,9 +4338,10 @@ private:
 				b.invEffTwist[lane] = invKfArr[2];
 
 				if ( enableWarm && prevWarm && usedWarmMask != 0u && anyPenetrating ) {
-					b.lamT1[lane] = prevWarm->tangentImpulse1;
-					b.lamT2[lane] = prevWarm->tangentImpulse2;
-					b.lamTwist[lane] = ( pc > 1u ) ? prevWarm->twistImpulse : 0.f;
+					const V3 cachedTanWorld = prevWarm->worldTangentImpulse.toV3();
+					b.lamT1[lane] = simd_dot( cachedTanWorld, t1 ) * warmDtRatio;
+					b.lamT2[lane] = simd_dot( cachedTanWorld, t2 ) * warmDtRatio;
+					b.lamTwist[lane] = ( pc > 1u ) ? ( prevWarm->twistImpulse * warmDtRatio ) : 0.f;
 					if ( b.lamT1[lane] != 0.f || b.lamT2[lane] != 0.f || b.lamTwist[lane] != 0.f )
 						anyWarm = true;
 				} else {
@@ -4397,9 +4435,10 @@ private:
 	}
 
 	bool prepareScalarContactForPerm( uint32_t cIdx, const uint32_t* bodyToPerm, uint32_t dummySlot, float dt,
-									  const ParallelSolverConfig& cfg, ContactConstraint& dst ) const noexcept {
+									  const ParallelSolverConfig& cfg, float warmDtRatio,
+									  ContactConstraint& dst ) const noexcept {
 		copyNarrowHitToContact( activeHits[cIdx], dst );
-		prepareContact( dst, dt, cfg );
+		prepareContact( dst, dt, cfg, warmDtRatio );
 		const float mA = bodies.invMass[dst.bodyA];
 		const bool hasB = ( dst.bodyB != kWorldBodySlot );
 		const float mB = hasB ? bodies.invMass[dst.bodyB] : 0.f;
@@ -4415,7 +4454,8 @@ private:
 		return false;
 	}
 
-	void prepareContact( ContactConstraint& c, float dt, const ParallelSolverConfig& cfg ) const noexcept {
+	void prepareContact( ContactConstraint& c, float dt, const ParallelSolverConfig& cfg,
+						 float warmDtRatio = 1.f ) const noexcept {
 		c.t1 = collision::gjk_math::anyPerp( c.normal );
 		c.t2 = simd_cross( c.normal, c.t1 );
 
@@ -4505,7 +4545,7 @@ private:
 					bias = std::max( bias, -c.restitution * vn );
 			}
 			p.velocityBias = bias;
-			p.normalImpulse = ( cfg.enableWarmStart && depthCm >= 0.f ) ? matchedImp : 0.f;
+			p.normalImpulse = ( cfg.enableWarmStart && depthCm >= 0.f ) ? ( matchedImp * warmDtRatio ) : 0.f;
 		}
 
 		auto buildBlock = [&]( uint32_t i0, uint32_t i1 ) noexcept -> ContactBlockPair {
@@ -4572,9 +4612,10 @@ private:
 			}
 
 			if ( cfg.enableWarmStart && prevWarm && usedWarmMask != 0u && anyPenetrating ) {
-				c.tangentImpulse1 = prevWarm->tangentImpulse1;
-				c.tangentImpulse2 = prevWarm->tangentImpulse2;
-				c.twistImpulse = ( c.pointCount > 1u ) ? prevWarm->twistImpulse : 0.f;
+				const V3 cachedTanWorld = prevWarm->worldTangentImpulse.toV3();
+				c.tangentImpulse1 = simd_dot( cachedTanWorld, c.t1 ) * warmDtRatio;
+				c.tangentImpulse2 = simd_dot( cachedTanWorld, c.t2 ) * warmDtRatio;
+				c.twistImpulse = ( c.pointCount > 1u ) ? ( prevWarm->twistImpulse * warmDtRatio ) : 0.f;
 			} else {
 				c.tangentImpulse1 = c.tangentImpulse2 = c.twistImpulse = 0.f;
 			}
@@ -4615,13 +4656,16 @@ private:
 		}
 	}
 
-	void prepareJointRef( const JointRef& ref, float dt ) noexcept {
+	void prepareJointRef( const JointRef& ref, float dt, bool enableWarmStart = true,
+						  float warmDtRatio = 1.f ) noexcept {
 		auto run = [&]( auto& j ) {
+			if ( !enableWarmStart )
+				j.clearImpulses();
 			if ( j.broken )
 				return;
 			const JointBodyState a = bodies.readJointState( j.bodyA );
 			const JointBodyState b = bodies.readJointState( j.bodyB );
-			j.prepare( a, b, dt );
+			j.prepare( a, b, dt, enableWarmStart, warmDtRatio );
 		};
 		switch ( ref.kind ) {
 			case JointKind::Hinge:
@@ -5053,12 +5097,13 @@ private:
 		}
 	}
 
-	void solveSmallIsland( const IslandData& isl, const ParallelSolverConfig& cfg, float dt ) noexcept {
+	void solveSmallIsland( const IslandData& isl, const ParallelSolverConfig& cfg, float dt,
+						   float warmDtRatio ) noexcept {
 		if ( !isl.hasActiveBody )
 			return;
 		for ( uint32_t k = isl.jointBegin; k < isl.jointEnd; ++k ) {
 			const auto& ref = allJoints[islandBuilder.islandJoints[k]];
-			prepareJointRef( ref, dt );
+			prepareJointRef( ref, dt, cfg.enableWarmStart, warmDtRatio );
 			if ( cfg.enableWarmStart )
 				warmStartJointRef( ref );
 		}
@@ -5093,7 +5138,7 @@ private:
 		for ( uint32_t k = 0; k < nC; ++k ) {
 			const uint32_t cIdx = sortedIdx[k];
 			copyNarrowHitToContact( activeHits[cIdx], localC[k] );
-			prepareContact( localC[k], dt, cfg );
+			prepareContact( localC[k], dt, cfg, warmDtRatio );
 			if ( cfg.enableWarmStart )
 				warmStartContact( localC[k] );
 		}
@@ -5219,10 +5264,10 @@ private:
 		}
 	}
 
-	void solveLargeIsland( const IslandData& isl, const ParallelSolverConfig& cfg, float dt, V3 gravityMps2,
-						   bool reuseTopology, bool fusePreVelInt, bool fusePostStep, bool canWarmInPlace,
-						   uint32_t& outNeonBatches, double& outSplitUs, double& outSolveUs, double& outIntUs,
-						   double& outWarmUs, SolverWorkers& workers ) {
+	void solveLargeIsland( const IslandData& isl, const ParallelSolverConfig& cfg, float dt, float warmDtRatio,
+						   V3 gravityMps2, bool reuseTopology, bool fusePreVelInt, bool fusePostStep,
+						   bool canWarmInPlace, uint32_t& outNeonBatches, double& outSplitUs, double& outSolveUs,
+						   double& outIntUs, double& outWarmUs, SolverWorkers& workers ) {
 		if ( !isl.hasActiveBody )
 			return;
 
@@ -5268,7 +5313,7 @@ private:
 		}
 
 		for ( uint32_t k = isl.jointBegin; k < isl.jointEnd; ++k )
-			prepareJointRef( allJoints[islandBuilder.islandJoints[k]], dt );
+			prepareJointRef( allJoints[islandBuilder.islandJoints[k]], dt, cfg.enableWarmStart, warmDtRatio );
 
 		const uint32_t dummySlot = plan.dummySlot;
 		if ( solverVel.size() < plan.totalPermSlots )
@@ -5439,7 +5484,7 @@ private:
 						spatialSplitter.batchSlots[bi] = ownerSc.localSlots[m.slotOff + k];
 						const bool warm = prepareAndPackBatch4Direct(
 							spatialSplitter.batchSlots[bi], bi, plan.islandHasAnisotropic, bodyToPerm,
-							dummySlot, sv, dt, cfg, spatialSplitter.batches[bi], anisoPtr );
+							dummySlot, sv, dt, cfg, warmDtRatio, spatialSplitter.batches[bi], anisoPtr );
 						if ( warm )
 							localWarm = true;
 					}
@@ -5448,6 +5493,7 @@ private:
 						const uint32_t cIdx = ownerSc.localScalars[m.scalarOff + k];
 						spatialSplitter.scalarIndices[si] = cIdx;
 						const bool warm = prepareScalarContactForPerm( cIdx, bodyToPerm, dummySlot, dt, cfg,
+																	   warmDtRatio,
 																	   spatialSplitter.scalarPrepared[si] );
 						if ( warm )
 							localWarm = true;
@@ -5465,7 +5511,7 @@ private:
 							spatialSplitter.batchSlots[bi] = spatialSplitter.resBatchSlots[k];
 							const bool warm = prepareAndPackBatch4Direct(
 								spatialSplitter.batchSlots[bi], bi, plan.islandHasAnisotropic, bodyToPerm,
-								dummySlot, sv, dt, cfg, spatialSplitter.batches[bi], anisoPtr );
+								dummySlot, sv, dt, cfg, warmDtRatio, spatialSplitter.batches[bi], anisoPtr );
 							if ( warm )
 								localWarm = true;
 						}
@@ -5484,6 +5530,7 @@ private:
 							const uint32_t cIdx = spatialSplitter.resScalarIndices[k];
 							spatialSplitter.scalarIndices[si] = cIdx;
 							const bool warm = prepareScalarContactForPerm( cIdx, bodyToPerm, dummySlot, dt, cfg,
+																		   warmDtRatio,
 																		   spatialSplitter.scalarPrepared[si] );
 							if ( warm )
 								localWarm = true;
@@ -5502,7 +5549,7 @@ private:
 					for ( uint32_t bi = bi0; bi < biEnd; ++bi ) {
 						const bool warm = prepareAndPackBatch4Direct(
 							spatialSplitter.batchSlots[bi], bi, plan.islandHasAnisotropic, bodyToPerm,
-							dummySlot, sv, dt, cfg, spatialSplitter.batches[bi], anisoPtr );
+							dummySlot, sv, dt, cfg, warmDtRatio, spatialSplitter.batches[bi], anisoPtr );
 						if ( warm )
 							localWarm = true;
 					}
@@ -5517,6 +5564,7 @@ private:
 					for ( uint32_t si = si0; si < siEnd; ++si ) {
 						const bool warm = prepareScalarContactForPerm( spatialSplitter.scalarIndices[si],
 																	   bodyToPerm, dummySlot, dt, cfg,
+																	   warmDtRatio,
 																	   spatialSplitter.scalarPrepared[si] );
 						if ( warm )
 							localWarm = true;
@@ -5887,11 +5935,13 @@ private:
 		}
 	}
 
-	void updateIslandSleeping( const ParallelSolverConfig& cfg ) noexcept {
-		if ( !cfg.enableSleeping )
+	void updateIslandSleeping( const ParallelSolverConfig& cfg, float dt ) noexcept {
+		if ( !cfg.enableSleeping || dt <= 0.f )
 			return;
 		const float linSqMax = cfg.sleepLinearThresholdMps * cfg.sleepLinearThresholdMps;
 		const float angSqMax = cfg.sleepAngularThresholdRadS * cfg.sleepAngularThresholdRadS;
+		const float quietRequiredSec = sleepQuietTimeSec( cfg );
+		const float quietEps = 1e-5f * std::max( 1.f, quietRequiredSec );
 
 		for ( const auto& isl : islandBuilder.islands ) {
 			if ( !isl.hasActiveBody )
@@ -5909,12 +5959,18 @@ private:
 			bool allReady = true;
 			for ( uint32_t k = isl.bodyBegin; k < isl.bodyEnd; ++k ) {
 				const uint32_t b = islandBuilder.islandBodies[k];
-				if ( islandQuiet )
-					bodies.sleepTicks[b] =
-						uint16_t( std::min<uint32_t>( cfg.sleepTicksRequired, bodies.sleepTicks[b] + 1u ) );
-				else
+				if ( islandQuiet ) {
+					const float nextQuiet = std::min( quietRequiredSec, bodies.sleepQuietSec[b] + dt );
+					bodies.sleepQuietSec[b] = nextQuiet;
+					bodies.sleepTicks[b] = uint16_t( std::min<uint32_t>(
+						cfg.sleepTicksRequired,
+						uint32_t( std::lround( ( nextQuiet / quietRequiredSec ) *
+											   float( cfg.sleepTicksRequired ) ) ) ) );
+				} else {
+					bodies.sleepQuietSec[b] = 0.f;
 					bodies.sleepTicks[b] = 0u;
-				if ( bodies.sleepTicks[b] < cfg.sleepTicksRequired )
+				}
+				if ( bodies.sleepQuietSec[b] + quietEps < quietRequiredSec )
 					allReady = false;
 			}
 			if ( islandQuiet && allReady ) {
@@ -5956,6 +6012,16 @@ public:
 	const collision::QBVH4& broadphaseTree() const noexcept { return broadphase; }
 	SolverTelemetry telemetry() const noexcept { return lastTelemetry; }
 	std::span<const RigidContactEvent> contactEvents() const noexcept { return stepContactEvents; }
+
+	void setDefaultJointConfig( const JointsConfig& cfg ) noexcept { jointDefaults = cfg; }
+	const JointsConfig& defaultJointConfig() const noexcept { return jointDefaults; }
+	void setSleepQuietTimeSec( float sec ) noexcept { sleepQuietTimeOverrideSec = std::max( 0.f, sec ); }
+	float sleepQuietTimeSec( const ParallelSolverConfig& cfg ) const noexcept {
+		if ( sleepQuietTimeOverrideSec > 0.f )
+			return sleepQuietTimeOverrideSec;
+		// Default sleepTicksRequired (45) maps cleanly to 0.5 s physical quiet time across all tick rates.
+		return 0.5f * ( float( std::max<uint16_t>( 1u, cfg.sleepTicksRequired ) ) / 45.f );
+	}
 
 	void reserve( size_t maxBodiesHint ) {
 		const size_t contactHint = maxBodiesHint + ( maxBodiesHint >> 1u );
@@ -6034,6 +6100,7 @@ public:
 			++bodyTopologyVersion;
 		bodies.asleep[slot] = 0u;
 		bodies.sleepTicks[slot] = 0u;
+		bodies.sleepQuietSec[slot] = 0.f;
 		bodies.setActiveFlag( slot );
 	}
 
@@ -6053,6 +6120,7 @@ public:
 		bodies.isKinematic[slot] = 0u;
 		bodies.asleep[slot] = 0u;
 		bodies.sleepTicks[slot] = 0u;
+		bodies.sleepQuietSec[slot] = 0.f;
 		bodies.invMass[slot] = 1.f / std::max( 1e-4f, bodies.massKg[slot] );
 		bodies.refreshWorldInertia( slot );
 		bodies.setVelocity( slot, velMps );
@@ -6066,6 +6134,8 @@ public:
 			return;
 		bodies.isKinematic[slot] = 1u;
 		bodies.asleep[slot] = 0u;
+		bodies.sleepTicks[slot] = 0u;
+		bodies.sleepQuietSec[slot] = 0.f;
 		bodies.invMass[slot] = 0.f;
 		bodies.setPosition( slot, posCm );
 		bodies.rot[slot] = collision::gjk_math::quatNormalize( rot );
@@ -6158,6 +6228,10 @@ public:
 	void step( float dt, V3 gravityMps2 = earth, const ParallelSolverConfig& cfg = {} ) {
 		if ( dt <= 0.f || bodies.count == 0 )
 			return;
+
+		// Bounded step-ratio warm-start rescaling (matches Jolt PhysicsSystem.cpp:203 / AxisConstraintPart.h:240).
+		const float warmDtRatio =
+			( prevStepDt > 0.f && dt != prevStepDt ) ? std::clamp( dt / prevStepDt, 0.25f, 4.0f ) : 1.f;
 
 		using Clock = std::chrono::steady_clock;
 		auto nowIf = [&]() noexcept { return cfg.profilePhases ? Clock::now() : Clock::time_point{}; };
@@ -6777,7 +6851,8 @@ public:
 					if ( wave == 1u ) {
 						if ( cfg.profilePhases && !task )
 							firstIsland = Clock::now();
-						solveSmallIsland( islandBuilder.islands[smallIslandsScratch[task]], cfg, dt );
+						solveSmallIsland( islandBuilder.islands[smallIslandsScratch[task]], cfg, dt,
+										  warmDtRatio );
 						return;
 					}
 					if ( wave == 3u ) {
@@ -6812,10 +6887,10 @@ public:
 		for ( size_t li = 0u; li < largeIslandsScratch.size(); ++li ) {
 			const bool fuseNow = ( li + 1u == largeIslandsScratch.size() );
 			const bool fuseVelNow = ( li == 0u ) && fusePreVelInt;
-			solveLargeIsland( islandBuilder.islands[largeIslandsScratch[li]], cfg, dt, gravityMps2,
-							  canReuseSingleLarge, fuseVelNow, fuseNow, canWarmInPlaceAll && fuseNow,
-							  neonBatchesSolved, timing.splitUs, timing.solveUs, timing.integrateUs,
-							  timing.warmCacheUs, workers );
+			solveLargeIsland( islandBuilder.islands[largeIslandsScratch[li]], cfg, dt, warmDtRatio,
+							  gravityMps2, canReuseSingleLarge, fuseVelNow, fuseNow,
+							  canWarmInPlaceAll && fuseNow, neonBatchesSolved, timing.splitUs, timing.solveUs,
+							  timing.integrateUs, timing.warmCacheUs, workers );
 		}
 
 		// When one or more large islands ran, the final large island integrated all body positions
@@ -6897,7 +6972,8 @@ public:
 			}
 		}
 
-		updateIslandSleeping( cfg );
+		updateIslandSleeping( cfg, dt );
+		prevStepDt = dt;
 
 		uint32_t activeCnt = 0, sleepCnt = 0;
 		for ( size_t i = 0; i < bodies.count; ++i ) {

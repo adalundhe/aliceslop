@@ -30,6 +30,17 @@
 
 namespace engine::ai::frontier {
 
+struct GpuCrowdSubmissionStats {
+	uint32_t lastThreatDroppedCount = 0u;
+	uint64_t totalThreatDroppedCount = 0ull;
+	uint32_t lastDemotionDroppedCount = 0u;
+	uint64_t totalDemotionDroppedCount = 0ull;
+	uint32_t lastThreatConsumedCount = 0u;
+	uint64_t totalThreatConsumedCount = 0ull;
+	uint64_t completedStepCount = 0ull;
+	uint64_t failedStepCount = 0ull;
+};
+
 // ============================================================================
 // Strictly Opt-In Decima Entity Trait (0 B / 0 cycles for non-crowd entities!)
 // ============================================================================
@@ -302,8 +313,29 @@ computeGpuCrowdMemoryFootprint( const GpuMassiveCrowdSimConfig& cfg,
 	t.intensity = intensity;
 	t.falloffPower = falloffPower;
 	t.fleeWeight = fleeWeight;
-	t.flags = 1u;
+	t.flags = kCrowdThreatFlagActive;
 	t.reserved = 0u;
+	return t;
+}
+
+[[nodiscard]] inline CrowdThreatImpulse makeOneShotThreatImpulse( CrowdFloat2 posXZ, float radiusCm,
+																  float intensity = 1.0f,
+																  float falloffPower = 1.25f,
+																  float fleeWeight = 1.0f ) noexcept {
+	CrowdThreatImpulse t = makeThreatImpulse( posXZ, radiusCm, intensity, falloffPower, fleeWeight );
+	t.flags = kCrowdThreatFlagActive | kCrowdThreatFlagOneShot;
+	return t;
+}
+
+[[nodiscard]] inline CrowdThreatImpulse makeSustainedThreat( CrowdFloat2 posXZ, float radiusCm,
+															 float panicRatePerSec = 1.0f,
+															 float durationSec = 0.0f,
+															 float falloffPower = 1.25f,
+															 float fleeWeight = 1.0f ) noexcept {
+	CrowdThreatImpulse t = makeThreatImpulse( posXZ, radiusCm, panicRatePerSec, falloffPower, fleeWeight );
+	t.flags = kCrowdThreatFlagActive | kCrowdThreatFlagSustained;
+	const float safeDur = ( std::isfinite( durationSec ) && durationSec > 0.0f ) ? durationSec : 0.0f;
+	t.reserved = std::bit_cast<uint32_t>( safeDur );
 	return t;
 }
 
@@ -340,7 +372,7 @@ makeGpuCrowdSimParams( const GpuMassiveCrowdSimConfig& cfg, uint32_t activeAgent
 	p.flowGridWidth = cfg.flowGridWidth;
 	p.flowGridHeight = cfg.flowGridHeight;
 
-	p.dt = std::max( dtSec, 1e-4f );
+	p.dt = ( std::isfinite( dtSec ) && dtSec > 0.0f ) ? dtSec : 0.0f;
 	p.cellSizeCm = cfg.cellSizeCm;
 	p.invCellSizeCm = 1.0f / cfg.cellSizeCm;
 	p.agentRadiusCm = cfg.agentRadiusCm;
@@ -411,6 +443,10 @@ struct HeroExtractionDiagnostics {
 	uint32_t currentPromotionCapacity = 0u;
 	uint32_t recommendedPromotionCapacity = 0u;
 	uint32_t currentDemotionCapacity = 0u;
+	uint32_t lastOverfullCellTruncations = 0u;
+	uint64_t totalOverfullCellTruncations = 0ull;
+	uint32_t lastCpuCapacityDeferredCount = 0u;
+	uint64_t totalCpuCapacityDeferredCount = 0ull;
 	bool promotionBufferGrowthNeeded = false;
 };
 
@@ -454,10 +490,12 @@ private:
 	std::vector<uint32_t> pendingCpuReleaseSlots_{};
 	std::vector<uint32_t> recycledCpuSlots_{};
 	std::vector<CachedHeroElevation> cachedHeroElevations_{};
+	std::vector<FrontierHeroPromotionRecord> sortedPromoScratch_{};
 	HeroExtractionDiagnostics diag_{};
 	TerrainHeightMetersFn terrainHeightFn_ = nullptr;
 	void* terrainHeightUserData_ = nullptr;
 	float defaultTerrainElevationM_ = 0.0f;
+	uint32_t maxActiveHeroes_ = 0u; // 0 = uncapped (bounded only by CPU crowd)
 	bool warnOnOverflow_ = true;
 
 	void recordCachedElevation( uint32_t agentId, float elevationM ) noexcept {
@@ -527,13 +565,40 @@ private:
 		return true;
 	}
 
+	void prepareDeterministicPromotions( std::span<const FrontierHeroPromotionRecord> records ) {
+		sortedPromoScratch_.clear();
+		if ( sortedPromoScratch_.capacity() < records.size() )
+			sortedPromoScratch_.reserve( records.size() );
+		for ( const auto& r : records )
+			sortedPromoScratch_.push_back( r );
+		sortPromotionsDeterministic( sortedPromoScratch_ );
+	}
+
 public:
+	[[nodiscard]] static bool promotionRecordLess( const FrontierHeroPromotionRecord& a,
+												   const FrontierHeroPromotionRecord& b ) noexcept {
+		const float da = std::isfinite( a.distToCameraCm ) ? a.distToCameraCm : 1e30f;
+		const float db = std::isfinite( b.distToCameraCm ) ? b.distToCameraCm : 1e30f;
+		if ( da != db )
+			return da < db;
+		if ( a.agentId != b.agentId )
+			return a.agentId < b.agentId;
+		return a.gpuSlot < b.gpuSlot;
+	}
+
+	// In-place deterministic ordering (0 heap allocations!) so GPU threadgroup atomic order
+	// never alters which heroes acquire CPU slots under capacity pressure.
+	static void sortPromotionsDeterministic( std::span<FrontierHeroPromotionRecord> records ) noexcept {
+		std::sort( records.begin(), records.end(), promotionRecordLess );
+	}
+
 	explicit CrowdHeroBridge( const GpuMassiveCrowdSimConfig& cfg = {} ) : cfg_( cfg ) {
 		activeHeroes_.reserve( cfg.maxHeroPromotions );
 		pendingDemotions_.reserve( cfg.maxHeroDemotions );
 		pendingCpuReleaseSlots_.reserve( cfg.maxHeroDemotions );
 		recycledCpuSlots_.reserve( cfg.maxHeroPromotions );
 		cachedHeroElevations_.reserve( std::max( cfg.maxHeroPromotions, cfg.maxHeroDemotions ) );
+		sortedPromoScratch_.reserve( cfg.maxHeroPromotions );
 		diag_.currentPromotionCapacity = cfg.maxHeroPromotions;
 		diag_.recommendedPromotionCapacity = cfg.maxHeroPromotions;
 		diag_.currentDemotionCapacity = cfg.maxHeroDemotions;
@@ -546,11 +611,13 @@ public:
 		pendingCpuReleaseSlots_.clear();
 		recycledCpuSlots_.clear();
 		cachedHeroElevations_.clear();
+		sortedPromoScratch_.clear();
 		activeHeroes_.reserve( cfg.maxHeroPromotions );
 		pendingDemotions_.reserve( cfg.maxHeroDemotions );
 		pendingCpuReleaseSlots_.reserve( cfg.maxHeroDemotions );
 		recycledCpuSlots_.reserve( cfg.maxHeroPromotions );
 		cachedHeroElevations_.reserve( std::max( cfg.maxHeroPromotions, cfg.maxHeroDemotions ) );
+		sortedPromoScratch_.reserve( cfg.maxHeroPromotions );
 		diag_ = HeroExtractionDiagnostics{};
 		diag_.currentPromotionCapacity = cfg.maxHeroPromotions;
 		diag_.recommendedPromotionCapacity = cfg.maxHeroPromotions;
@@ -574,6 +641,8 @@ public:
 	bool observeGpuCounters( const GpuCrowdCounters& counters ) {
 		diag_.lastPromotedCount = counters.promotedCount;
 		diag_.lastOverflowCount = counters.promotionOverflowCount;
+		diag_.lastOverfullCellTruncations = counters.overfullCellTruncations;
+		diag_.totalOverfullCellTruncations += counters.overfullCellTruncations;
 		diag_.currentPromotionCapacity = cfg_.maxHeroPromotions;
 		diag_.currentDemotionCapacity = cfg_.maxHeroDemotions;
 		if ( counters.promotionOverflowCount > 0u ) {
@@ -586,6 +655,7 @@ public:
 			diag_.promotionBufferGrowthNeeded = ( diag_.recommendedPromotionCapacity > cfg_.maxHeroPromotions );
 			activeHeroes_.reserve( diag_.recommendedPromotionCapacity );
 			recycledCpuSlots_.reserve( diag_.recommendedPromotionCapacity );
+			sortedPromoScratch_.reserve( diag_.recommendedPromotionCapacity );
 			if ( warnOnOverflow_ ) {
 				std::fprintf( stderr,
 							  "[WARN] CrowdHeroBridge: GPU hero promotion overflow (%u deferred of %u "
@@ -608,9 +678,12 @@ public:
 		diag_.promotionBufferGrowthNeeded = false;
 		activeHeroes_.reserve( cap );
 		recycledCpuSlots_.reserve( cap );
+		sortedPromoScratch_.reserve( cap );
 	}
 
 	void setWarnOnOverflow( bool enable ) noexcept { warnOnOverflow_ = enable; }
+	void setMaxActiveHeroes( uint32_t maxActive ) noexcept { maxActiveHeroes_ = maxActive; }
+	[[nodiscard]] uint32_t maxActiveHeroes() const noexcept { return maxActiveHeroes_; }
 	[[nodiscard]] const HeroExtractionDiagnostics& diagnostics() const noexcept { return diag_; }
 	[[nodiscard]] const GpuMassiveCrowdSimConfig& config() const noexcept { return cfg_; }
 
@@ -655,8 +728,10 @@ public:
 										  CrowdSteeringSystem& cpuCrowd,
 										  TerrainHeightCallable&& sampleTerrainZM, float heroMassKg = 75.0f ) {
 		flushPendingCpuReleases( cpuCrowd );
+		prepareDeterministicPromotions( records );
+		diag_.lastCpuCapacityDeferredCount = 0u;
 		uint32_t added = 0u;
-		for ( const auto& rec : records ) {
+		for ( const auto& rec : sortedPromoScratch_ ) {
 			bool exists = false;
 			for ( const auto& h : activeHeroes_ ) {
 				if ( h.agentId == rec.agentId ) {
@@ -666,6 +741,13 @@ public:
 			}
 			if ( exists )
 				continue;
+
+			if ( maxActiveHeroes_ > 0u && activeHeroes_.size() >= size_t( maxActiveHeroes_ ) ) {
+				++diag_.lastCpuCapacityDeferredCount;
+				++diag_.totalCpuCapacityDeferredCount;
+				(void)queueExplicitDemotion( rec.agentId, rec.agent );
+				continue;
+			}
 
 			const float terrainZM = sampleTerrainZM( rec.agent.posXZ.x, rec.agent.posXZ.y );
 			const CrowdAgentDesc desc = toCpuCrowdAgentDesc( rec, cfg_, heroMassKg, terrainZM );
@@ -682,6 +764,8 @@ public:
 				cpuSlot = cpuCrowd.addAgent( desc );
 			if ( cpuSlot == UINT32_MAX ) {
 				// Return agent to GPU rather than leaving it frozen with kCrowdFlagPromotedHero!
+				++diag_.lastCpuCapacityDeferredCount;
+				++diag_.totalCpuCapacityDeferredCount;
 				(void)queueExplicitDemotion( rec.agentId, rec.agent );
 				continue;
 			}
@@ -714,8 +798,10 @@ public:
 	uint32_t ingestPromotions( std::span<const FrontierHeroPromotionRecord> records,
 							   CrowdSteeringSystem& cpuCrowd, float heroMassKg = 75.0f ) {
 		flushPendingCpuReleases( cpuCrowd );
+		prepareDeterministicPromotions( records );
+		diag_.lastCpuCapacityDeferredCount = 0u;
 		uint32_t added = 0u;
-		for ( const auto& rec : records ) {
+		for ( const auto& rec : sortedPromoScratch_ ) {
 			bool exists = false;
 			for ( const auto& h : activeHeroes_ ) {
 				if ( h.agentId == rec.agentId ) {
@@ -725,6 +811,13 @@ public:
 			}
 			if ( exists )
 				continue;
+
+			if ( maxActiveHeroes_ > 0u && activeHeroes_.size() >= size_t( maxActiveHeroes_ ) ) {
+				++diag_.lastCpuCapacityDeferredCount;
+				++diag_.totalCpuCapacityDeferredCount;
+				(void)queueExplicitDemotion( rec.agentId, rec.agent );
+				continue;
+			}
 
 			const float terrainZM = resolveTerrainElevationM( rec.agentId, rec.agent.posXZ );
 			const CrowdAgentDesc desc = toCpuCrowdAgentDesc( rec, cfg_, heroMassKg, terrainZM );
@@ -741,6 +834,8 @@ public:
 				cpuSlot = cpuCrowd.addAgent( desc );
 			if ( cpuSlot == UINT32_MAX ) {
 				// Return agent to GPU rather than leaving it frozen with kCrowdFlagPromotedHero!
+				++diag_.lastCpuCapacityDeferredCount;
+				++diag_.totalCpuCapacityDeferredCount;
 				(void)queueExplicitDemotion( rec.agentId, rec.agent );
 				continue;
 			}
@@ -936,8 +1031,11 @@ class GpuMassiveCrowdSimRunner {
 	id<MTLComputePipelineState> psoScan512_ = nil;
 	id<MTLComputePipelineState> psoScanAdd_ = nil;
 	id<MTLComputePipelineState> psoScatter_ = nil;
+	id<MTLComputePipelineState> psoSortCellsSmall_ = nil;
+	id<MTLComputePipelineState> psoSortCellsLarge_ = nil;
 	id<MTLComputePipelineState> psoStep_ = nil;
 	id<MTLComputePipelineState> psoLodPromote_ = nil;
+	id<MTLComputePipelineState> psoSelectPromos_ = nil;
 
 	id<MTLBuffer> bufAgentsA_ = nil;
 	id<MTLBuffer> bufAgentsB_ = nil;
@@ -964,7 +1062,19 @@ class GpuMassiveCrowdSimRunner {
 	uint32_t blocksL2_ = 1u;
 	uint32_t heroPromotionCap_ = 0u;
 	uint32_t heroDemotionCap_ = 0u;
+	uint32_t publishedIdBufferIdx_ = 0u;
+	uint32_t pendingThreatCount_ = 0u;
+	float pendingStepDt_ = 0.0f;
+	bool pendingIdSwap_ = false;
+	GpuCrowdSubmissionStats subStats_{};
 	bool ready_ = false;
+
+	[[nodiscard]] id<MTLBuffer> activeAgentIdsBuf() const noexcept {
+		return ( publishedIdBufferIdx_ == 0u ) ? bufAgentIdsA_ : bufAgentIdsB_;
+	}
+	[[nodiscard]] id<MTLBuffer> stagingAgentIdsBuf() const noexcept {
+		return ( publishedIdBufferIdx_ == 0u ) ? bufAgentIdsB_ : bufAgentIdsA_;
+	}
 
 	[[nodiscard]] static id<MTLComputePipelineState> makePipe( id<MTLDevice> dev, id<MTLLibrary> lib,
 															   const char* fnName ) noexcept {
@@ -1003,10 +1113,14 @@ public:
 		id<MTLComputePipelineState> pScan512 = makePipe( dev, lib, "gpuCrowdPrefixSum512" );
 		id<MTLComputePipelineState> pScanAdd = makePipe( dev, lib, "gpuCrowdPrefixSumAddBlocks" );
 		id<MTLComputePipelineState> pScatter = makePipe( dev, lib, "gpuCrowdScatter" );
+		id<MTLComputePipelineState> pSortSmall = makePipe( dev, lib, "gpuCrowdSortCellsSmall" );
+		id<MTLComputePipelineState> pSortLarge = makePipe( dev, lib, "gpuCrowdSortCellsLarge" );
 		id<MTLComputePipelineState> pStep = makePipe( dev, lib, "gpuCrowdStepAvoidAndPanic" );
 		id<MTLComputePipelineState> pLod = makePipe( dev, lib, "gpuCrowdLodAndPromote" );
+		id<MTLComputePipelineState> pSelectPromos = makePipe( dev, lib, "gpuCrowdSelectPromotions" );
 		if ( pClear == nil || pDemote == nil || pHash == nil || pScan512 == nil || pScanAdd == nil ||
-			 pScatter == nil || pStep == nil || pLod == nil ) {
+			 pScatter == nil || pSortSmall == nil || pSortLarge == nil || pStep == nil || pLod == nil ||
+			 pSelectPromos == nil ) {
 			return false;
 		}
 
@@ -1060,8 +1174,16 @@ public:
 		psoScan512_ = pScan512;
 		psoScanAdd_ = pScanAdd;
 		psoScatter_ = pScatter;
+		psoSortCellsSmall_ = pSortSmall;
+		psoSortCellsLarge_ = pSortLarge;
 		psoStep_ = pStep;
 		psoLodPromote_ = pLod;
+		psoSelectPromos_ = pSelectPromos;
+		publishedIdBufferIdx_ = 0u;
+		pendingThreatCount_ = 0u;
+		pendingStepDt_ = 0.0f;
+		pendingIdSwap_ = false;
+		subStats_ = GpuCrowdSubmissionStats{};
 
 		bufAgentsA_ = bAgentsA;
 		bufAgentsB_ = bAgentsB;
@@ -1108,12 +1230,14 @@ public:
 			return false;
 		if ( !agents.empty() )
 			std::memcpy( bufAgentsA_.contents, agents.data(), agents.size() * sizeof( FrontierCrowdAgent ) );
-		auto* ids = static_cast<uint32_t*>( bufAgentIdsA_.contents );
+		id<MTLBuffer> activeIds = activeAgentIdsBuf();
+		auto* ids = static_cast<uint32_t*>( activeIds.contents );
 		auto* idToSlot = static_cast<uint32_t*>( bufAgentIdToSlot_.contents );
 		for ( uint32_t i = 0u; i < uint32_t( agents.size() ); ++i ) {
 			ids[i] = i;
 			idToSlot[i] = i;
 		}
+		pendingIdSwap_ = false;
 		return true;
 	}
 
@@ -1130,23 +1254,32 @@ public:
 	bool uploadThreats( std::span<const CrowdThreatImpulse> threats ) noexcept {
 		if ( !ready_ )
 			return false;
+		subStats_.lastThreatDroppedCount = 0u;
 		if ( threats.empty() )
 			return true;
-		if ( threats.size() > size_t( cfg_.maxThreatImpulses ) )
+		if ( threats.size() > size_t( cfg_.maxThreatImpulses ) ) {
+			const uint32_t dropped = static_cast<uint32_t>( threats.size() - size_t( cfg_.maxThreatImpulses ) );
+			subStats_.lastThreatDroppedCount = dropped;
+			subStats_.totalThreatDroppedCount += uint64_t( dropped );
 			return false;
+		}
 		std::memcpy( bufThreats_.contents, threats.data(), threats.size() * sizeof( CrowdThreatImpulse ) );
 		return true;
 	}
 
-	bool uploadDemotions( std::span<const FrontierHeroDemotionRecord> demotes, bool autoGrow = false ) noexcept {
+	bool uploadDemotions( std::span<const FrontierHeroDemotionRecord> demotes, bool autoGrow = true ) noexcept {
 		if ( !ready_ )
 			return false;
+		subStats_.lastDemotionDroppedCount = 0u;
 		if ( demotes.empty() )
 			return true;
 		if ( demotes.size() > size_t( heroDemotionCap_ ) ) {
 			if ( !autoGrow ||
 				 !ensureHeroDemotionBufferCapacity( gpu_, bufHeroDemotions_, heroDemotionCap_,
 													static_cast<uint32_t>( demotes.size() ) ) ) {
+				const uint32_t dropped = static_cast<uint32_t>( demotes.size() - size_t( heroDemotionCap_ ) );
+				subStats_.lastDemotionDroppedCount = dropped;
+				subStats_.totalDemotionDroppedCount += uint64_t( dropped );
 				return false;
 			}
 			cfg_.maxHeroDemotions = heroDemotionCap_;
@@ -1174,13 +1307,26 @@ public:
 			   size_t( bufCounters_.allocatedSize );
 	}
 
-	// Encodes all 4 passes (8 Metal compute kernels) into a single MTLComputeCommandEncoder.
+	// Encodes all deterministic passes into a single MTLComputeCommandEncoder.
+	// NEVER swaps published ID buffers at encode time — call finalizeStepGpu(cmd) after verifying
+	// MTLCommandBufferStatusCompleted so a failed or uncommitted step leaves published state intact!
 	bool encodeStepGpu( id<MTLCommandBuffer> cmd, const GpuCrowdSimParams& params ) noexcept {
 		if ( !ready_ || cmd == nil )
 			return false;
 		id<MTLComputeCommandEncoder> enc = [cmd computeCommandEncoder];
 		if ( enc == nil )
 			return false;
+
+		if ( params.demoteCount > heroDemotionCap_ ) {
+			const uint32_t dropped = params.demoteCount - heroDemotionCap_;
+			subStats_.lastDemotionDroppedCount = dropped;
+			subStats_.totalDemotionDroppedCount += uint64_t( dropped );
+		}
+		if ( params.threatCount > cfg_.maxThreatImpulses ) {
+			const uint32_t dropped = params.threatCount - cfg_.maxThreatImpulses;
+			subStats_.lastThreatDroppedCount = dropped;
+			subStats_.totalThreatDroppedCount += uint64_t( dropped );
+		}
 
 		GpuCrowdSimParams eff = params;
 		eff.agentCount = std::min( eff.agentCount, maxAgents_ );
@@ -1192,6 +1338,10 @@ public:
 		eff.maxHeroPromotions = std::min( eff.maxHeroPromotions, heroPromotionCap_ );
 		eff.demoteCount = std::min( eff.demoteCount, heroDemotionCap_ );
 		eff.threatCount = std::min( eff.threatCount, cfg_.maxThreatImpulses );
+		eff.dt = ( std::isfinite( eff.dt ) && eff.dt > 0.0f ) ? eff.dt : 0.0f;
+
+		id<MTLBuffer> curIds = activeAgentIdsBuf();
+		id<MTLBuffer> nextIds = stagingAgentIdsBuf();
 
 		const uint32_t tg = std::clamp<uint32_t>( cfg_.threadgroupSize, 32u, 256u );
 		auto dispatch1D = [&]( id<MTLComputePipelineState> pso, uint32_t threads, uint32_t groupSz ) noexcept {
@@ -1203,17 +1353,18 @@ public:
 				threadsPerThreadgroup:MTLSizeMake( groupSz, 1, 1 )];
 		};
 
-		// Pass 0: Clear cell histogram & counters
+		// Pass 0: Clear cell histogram, counters & auxiliary scratch
 		[enc setBuffer:bufCellCounts_ offset:0 atIndex:0];
 		[enc setBuffer:bufCounters_ offset:0 atIndex:1];
-		[enc setBytes:&eff length:sizeof( eff ) atIndex:2];
+		[enc setBuffer:bufDummySum_ offset:0 atIndex:2];
+		[enc setBytes:&eff length:sizeof( eff ) atIndex:3];
 		dispatch1D( psoClear_, std::max<uint32_t>( buckets_, uint32_t( kCrowdCounterCount ) ), tg );
 
 		// Pass 0b: O(1) CPU -> GPU Hero Demotions
 		if ( eff.demoteCount > 0u ) {
 			[enc setBuffer:bufHeroDemotions_ offset:0 atIndex:0];
 			[enc setBuffer:bufAgentsA_ offset:0 atIndex:1];
-			[enc setBuffer:bufAgentIdsA_ offset:0 atIndex:2];
+			[enc setBuffer:curIds offset:0 atIndex:2];
 			[enc setBuffer:bufAgentIdToSlot_ offset:0 atIndex:3];
 			[enc setBuffer:bufCounters_ offset:0 atIndex:4];
 			[enc setBytes:&eff length:sizeof( eff ) atIndex:5];
@@ -1279,15 +1430,44 @@ public:
 
 			// Pass 2c: Contiguous Morton-Sorted Agent Scatter + O(1) ID->Slot Table Update
 			[enc setBuffer:bufAgentsA_ offset:0 atIndex:0];
-			[enc setBuffer:bufAgentIdsA_ offset:0 atIndex:1];
+			[enc setBuffer:curIds offset:0 atIndex:1];
 			[enc setBuffer:bufAgentCell_ offset:0 atIndex:2];
 			[enc setBuffer:bufAgentRank_ offset:0 atIndex:3];
 			[enc setBuffer:bufCellOffsets_ offset:0 atIndex:4];
 			[enc setBuffer:bufAgentsB_ offset:0 atIndex:5];
-			[enc setBuffer:bufAgentIdsB_ offset:0 atIndex:6];
+			[enc setBuffer:nextIds offset:0 atIndex:6];
 			[enc setBuffer:bufAgentIdToSlot_ offset:0 atIndex:7];
 			[enc setBytes:&eff length:sizeof( eff ) atIndex:8];
 			dispatch1D( psoScatter_, eff.agentCount, tg );
+
+			// Pass 2d-1: Deterministic Within-Cell Canonical Sort by Ascending agentId (cnt <= 16)
+			[enc setBuffer:bufCellCounts_ offset:0 atIndex:0];
+			[enc setBuffer:bufCellOffsets_ offset:0 atIndex:1];
+			[enc setBuffer:bufAgentsB_ offset:0 atIndex:2];
+			[enc setBuffer:nextIds offset:0 atIndex:3];
+			[enc setBuffer:bufAgentIdToSlot_ offset:0 atIndex:4];
+			[enc setBuffer:bufAgentCell_ offset:0 atIndex:5];
+			[enc setBuffer:bufDummySum_ offset:0 atIndex:6];
+			[enc setBytes:&eff length:sizeof( eff ) atIndex:7];
+			dispatch1D( psoSortCellsSmall_, buckets_, tg );
+
+			// Pass 2d-2: Threadgroup-Parallel Deterministic Sort for Overfull Cells (cnt > 16)
+			{
+				const uint32_t largeTgs = std::clamp<uint32_t>( buckets_ / 32u, 1u, 256u );
+				[enc setComputePipelineState:psoSortCellsLarge_];
+				[enc setBuffer:bufCellCounts_ offset:0 atIndex:0];
+				[enc setBuffer:bufCellOffsets_ offset:0 atIndex:1];
+				[enc setBuffer:bufAgentCell_ offset:0 atIndex:2];
+				[enc setBuffer:bufDummySum_ offset:0 atIndex:3];
+				[enc setBuffer:bufAgentsB_ offset:0 atIndex:4];
+				[enc setBuffer:nextIds offset:0 atIndex:5];
+				[enc setBuffer:bufAgentsA_ offset:0 atIndex:6];
+				[enc setBuffer:bufAgentRank_ offset:0 atIndex:7];
+				[enc setBuffer:bufAgentIdToSlot_ offset:0 atIndex:8];
+				[enc setBytes:&eff length:sizeof( eff ) atIndex:9];
+				[enc dispatchThreadgroups:MTLSizeMake( largeTgs, 1, 1 )
+					threadsPerThreadgroup:MTLSizeMake( 256, 1, 1 )];
+			}
 
 			// Pass 3: Coalesced 3x3 Social-Force/VO Avoidance + Lane Formation + Flow + Panic Contagion
 			[enc setBuffer:bufAgentsB_ offset:0 atIndex:0];
@@ -1300,22 +1480,95 @@ public:
 			[enc setBytes:&eff length:sizeof( eff ) atIndex:7];
 			dispatch1D( psoStep_, eff.agentCount, tg );
 
-			// Pass 4: Camera-Proximity LOD & Atomic Hero Promotion Bridge
+			// Pass 4a: Camera-Proximity LOD & Uncapped Hero Candidate Gather
 			[enc setBuffer:bufAgentsA_ offset:0 atIndex:0];
-			[enc setBuffer:bufAgentIdsB_ offset:0 atIndex:1];
-			[enc setBuffer:bufHeroPromotions_ offset:0 atIndex:2];
+			[enc setBuffer:bufAgentCell_ offset:0 atIndex:1];
+			[enc setBuffer:bufAgentRank_ offset:0 atIndex:2];
 			[enc setBuffer:bufCounters_ offset:0 atIndex:3];
 			[enc setBytes:&eff length:sizeof( eff ) atIndex:4];
 			dispatch1D( psoLodPromote_, eff.agentCount, tg );
+
+			// Pass 4b: Deterministic Priority-Ordered Hero Promotion Selection & Commit
+			{
+				[enc setComputePipelineState:psoSelectPromos_];
+				[enc setBuffer:bufAgentsA_ offset:0 atIndex:0];
+				[enc setBuffer:nextIds offset:0 atIndex:1];
+				[enc setBuffer:bufAgentCell_ offset:0 atIndex:2];
+				[enc setBuffer:bufAgentRank_ offset:0 atIndex:3];
+				[enc setBuffer:bufHeroPromotions_ offset:0 atIndex:4];
+				[enc setBuffer:bufCounters_ offset:0 atIndex:5];
+				[enc setBytes:&eff length:sizeof( eff ) atIndex:6];
+				[enc dispatchThreadgroups:MTLSizeMake( 1, 1, 1 )
+					threadsPerThreadgroup:MTLSizeMake( 256, 1, 1 )];
+			}
 		}
 
 		[enc endEncoding];
-		if ( eff.agentCount > 0u )
-			std::swap( bufAgentIdsA_, bufAgentIdsB_ );
+		pendingIdSwap_ = ( eff.agentCount > 0u );
+		pendingThreatCount_ = eff.threatCount;
+		pendingStepDt_ = eff.dt;
 		return true;
 	}
 
-	// Executes all 4 crowd passes synchronously on the runner's queue and returns GPU hardware ms (< 0 on error).
+	// Advances the published ID buffer and consumes one-shot threat impulses ONLY after verifying
+	// GPU command buffer completion (MTLCommandBufferStatusCompleted). Failed/uncommitted command
+	// buffers leave published state completely intact!
+	bool finalizeStepGpu( id<MTLCommandBuffer> cmd ) noexcept {
+		if ( !ready_ || cmd == nil || cmd.status != MTLCommandBufferStatusCompleted ) {
+			pendingIdSwap_ = false;
+			pendingThreatCount_ = 0u;
+			pendingStepDt_ = 0.0f;
+			++subStats_.failedStepCount;
+			return false;
+		}
+		if ( pendingIdSwap_ ) {
+			publishedIdBufferIdx_ ^= 1u;
+			pendingIdSwap_ = false;
+		}
+		subStats_.lastThreatConsumedCount = 0u;
+		if ( pendingThreatCount_ > 0u && bufThreats_ != nil ) {
+			auto* threats = static_cast<CrowdThreatImpulse*>( bufThreats_.contents );
+			const uint32_t n = std::min( pendingThreatCount_, cfg_.maxThreatImpulses );
+			for ( uint32_t t = 0u; t < n; ++t ) {
+				if ( ( threats[t].flags & kCrowdThreatFlagActive ) == 0u )
+					continue;
+				if ( ( threats[t].flags & kCrowdThreatFlagOneShot ) != 0u ) {
+					threats[t].flags &= ~kCrowdThreatFlagActive;
+					++subStats_.lastThreatConsumedCount;
+					++subStats_.totalThreatConsumedCount;
+				} else if ( ( threats[t].flags & kCrowdThreatFlagSustained ) != 0u && pendingStepDt_ > 0.0f ) {
+					float remDur = std::bit_cast<float>( threats[t].reserved );
+					if ( std::isfinite( remDur ) && remDur > 0.0f ) {
+						remDur -= pendingStepDt_;
+						if ( remDur <= 1e-6f ) {
+							threats[t].flags &= ~kCrowdThreatFlagActive;
+							threats[t].reserved = 0u;
+							++subStats_.lastThreatConsumedCount;
+							++subStats_.totalThreatConsumedCount;
+						} else {
+							threats[t].reserved = std::bit_cast<uint32_t>( remDur );
+						}
+					}
+				}
+			}
+		}
+		pendingThreatCount_ = 0u;
+		pendingStepDt_ = 0.0f;
+		++subStats_.completedStepCount;
+		return true;
+	}
+
+	void sortHeroPromotionsInPlace() noexcept {
+		if ( !ready_ || bufHeroPromotions_ == nil )
+			return;
+		const uint32_t count = std::min( counters().promotedCount, heroPromotionCap_ );
+		if ( count > 1u ) {
+			CrowdHeroBridge::sortPromotionsDeterministic( std::span<FrontierHeroPromotionRecord>(
+				static_cast<FrontierHeroPromotionRecord*>( bufHeroPromotions_.contents ), count ) );
+		}
+	}
+
+	// Executes all crowd passes synchronously on the runner's queue and returns GPU hardware ms (< 0 on error).
 	double stepGpu( const GpuCrowdSimParams& params ) noexcept {
 		if ( !ready_ || queue_ == nil )
 			return -1.0;
@@ -1324,7 +1577,7 @@ public:
 			return -1.0;
 		[cmd commit];
 		[cmd waitUntilCompleted];
-		if ( cmd.status != MTLCommandBufferStatusCompleted )
+		if ( !finalizeStepGpu( cmd ) )
 			return -1.0;
 		return ( cmd.GPUEndTime - cmd.GPUStartTime ) * 1000.0;
 	}
@@ -1344,17 +1597,21 @@ public:
 	}
 
 	[[nodiscard]] id<MTLBuffer> agentsBuffer() const noexcept { return bufAgentsA_; }
+	[[nodiscard]] id<MTLBuffer> agentIdsBuffer() const noexcept { return activeAgentIdsBuf(); }
 	[[nodiscard]] const FrontierCrowdAgent* agentsPtr() const noexcept {
 		return ( bufAgentsA_ != nil ) ? static_cast<const FrontierCrowdAgent*>( bufAgentsA_.contents )
 									  : nullptr;
 	}
 	[[nodiscard]] const uint32_t* agentIdsPtr() const noexcept {
-		return ( bufAgentIdsA_ != nil ) ? static_cast<const uint32_t*>( bufAgentIdsA_.contents ) : nullptr;
+		id<MTLBuffer> active = activeAgentIdsBuf();
+		return ( active != nil ) ? static_cast<const uint32_t*>( active.contents ) : nullptr;
 	}
 	[[nodiscard]] const uint32_t* agentIdToSlotPtr() const noexcept {
 		return ( bufAgentIdToSlot_ != nil ) ? static_cast<const uint32_t*>( bufAgentIdToSlot_.contents )
 											: nullptr;
 	}
+	[[nodiscard]] const GpuCrowdSubmissionStats& submissionStats() const noexcept { return subStats_; }
+	[[nodiscard]] bool hasPendingIdSwap() const noexcept { return pendingIdSwap_; }
 	[[nodiscard]] const GpuCrowdCounters& counters() const noexcept {
 		static constexpr GpuCrowdCounters kZeroCounters{};
 		return ( bufCounters_ != nil ) ? *static_cast<const GpuCrowdCounters*>( bufCounters_.contents )
@@ -1458,6 +1715,119 @@ struct CrowdCorridorMetrics {
 	m.overlapFraction = double( m.overlappingPairs ) / double( m.activeAgents );
 	m.meanLaneOrderParam = ( orderDenom > 0u ) ? ( orderSum / double( orderDenom ) ) : 0.0;
 	return m;
+}
+
+// ============================================================================
+// Pure-C++20 Spatial-Hash Pressure & Deterministic Hero Extraction Diagnostics
+// Uses the exact shared Morton spatial hash and strided overfull-cell sampling
+// rules from GpuMassiveCrowdSim.h / GpuMassiveCrowdSim.metal.
+// ============================================================================
+struct CrowdSpatialCellReport {
+	uint32_t occupiedCells = 0u;
+	uint32_t overfullCells = 0u;
+	uint32_t maxCellOccupancy = 0u;
+	uint32_t totalOverfullTruncations = 0u;
+	uint32_t ring0NeighborCap = 0u;
+	uint32_t reservedOuterRingBudget = 0u;
+	uint32_t maxCellTailCoverageCount = 0u;
+};
+
+[[nodiscard]] inline CrowdSpatialCellReport
+evaluateSpatialHashPressure( std::span<const FrontierCrowdAgent> agents,
+							 const GpuMassiveCrowdSimConfig& cfg ) {
+	CrowdSpatialCellReport rep{};
+	const uint32_t buckets =
+		std::has_single_bit( cfg.hashTableBuckets ) ? cfg.hashTableBuckets : std::bit_ceil( cfg.hashTableBuckets );
+	const uint32_t hashMask = buckets - 1u;
+	const uint32_t hashBits = uint32_t( std::countr_zero( buckets ) );
+	const float invCell = 1.0f / std::max( cfg.cellSizeCm, 1.0f );
+	const float nbRad = std::max( cfg.neighborRadiusCm, cfg.panicContagionRadiusCm );
+	const int32_t maxRing = std::max( 0, int32_t( std::ceil( nbRad * invCell ) ) );
+
+	rep.ring0NeighborCap = crowd_detail::crowdRing0NeighborCap( cfg.maxNeighborsPerAgent, maxRing );
+	rep.reservedOuterRingBudget =
+		( cfg.maxNeighborsPerAgent >= rep.ring0NeighborCap ) ? ( cfg.maxNeighborsPerAgent - rep.ring0NeighborCap ) : 0u;
+
+	std::vector<uint32_t> counts( buckets, 0u );
+	for ( const auto& a : agents ) {
+		if ( ( a.flags & kCrowdFlagActive ) == 0u || ( a.flags & kCrowdFlagPromotedHero ) != 0u )
+			continue;
+		const CrowdInt2 cell = crowd_detail::worldPosToCell2D( a.posXZ, invCell );
+		const uint32_t h = crowd_detail::mortonSpatialHash2D( cell.x, cell.y, hashMask, hashBits );
+		++counts[h];
+	}
+
+	uint32_t densestCount = 0u;
+	for ( uint32_t cnt : counts ) {
+		if ( cnt == 0u )
+			continue;
+		++rep.occupiedCells;
+		if ( cnt > densestCount )
+			densestCount = cnt;
+		if ( cnt > rep.ring0NeighborCap ) {
+			++rep.overfullCells;
+			rep.totalOverfullTruncations += cnt;
+		}
+	}
+	rep.maxCellOccupancy = densestCount;
+
+	// Measure distinct tail slots (>= ring0NeighborCap) reached via strided rotated sampling across
+	// agents in the densest overfull bucket, proving tail agents are never starved!
+	if ( densestCount > rep.ring0NeighborCap && rep.ring0NeighborCap > 0u ) {
+		std::vector<uint8_t> visited( densestCount, 0u );
+		for ( uint32_t slot = 0u; slot < densestCount; ++slot ) {
+			for ( uint32_t k = 0u; k < rep.ring0NeighborCap; ++k ) {
+				const uint32_t off =
+					crowd_detail::crowdSampleCellOffset( slot, densestCount, rep.ring0NeighborCap, k );
+				if ( off < densestCount )
+					visited[off] = 1u;
+			}
+		}
+		for ( uint32_t off = rep.ring0NeighborCap; off < densestCount; ++off ) {
+			if ( visited[off] != 0u )
+				++rep.maxCellTailCoverageCount;
+		}
+	}
+	return rep;
+}
+
+// Pure-C++20 deterministic hero extraction matching Pass-4 hero eligibility, explicit overflow
+// counting, and deterministic (distToCameraCm, agentId) promotion selection under capacity pressure.
+inline uint32_t extractDeterministicHeroCandidates( std::span<const FrontierCrowdAgent> agents,
+													CrowdFloat2 cameraPosXZ,
+													const GpuMassiveCrowdSimConfig& cfg,
+													std::vector<FrontierHeroPromotionRecord>& outPromotions,
+													GpuCrowdCounters& outCounters ) {
+	outPromotions.clear();
+	outCounters = GpuCrowdCounters{};
+	const float heroSq = cfg.heroRadiusCm * cfg.heroRadiusCm;
+	for ( uint32_t i = 0u; i < uint32_t( agents.size() ); ++i ) {
+		const auto& a = agents[i];
+		if ( ( a.flags & kCrowdFlagActive ) == 0u || ( a.flags & kCrowdFlagPromotedHero ) != 0u )
+			continue;
+		const float dx = a.posXZ.x - cameraPosXZ.x;
+		const float dz = a.posXZ.y - cameraPosXZ.y;
+		const float dSq = dx * dx + dz * dz;
+		if ( dSq <= heroSq ) {
+			FrontierHeroPromotionRecord rec{};
+			rec.agentId = i;
+			rec.gpuSlot = i;
+			rec.distToCameraCm = std::sqrt( std::max( dSq, 0.0f ) );
+			rec.lodTier = CrowdLodHero;
+			rec.agent = a;
+			rec.agent.flags = uint16_t( rec.agent.flags | kCrowdFlagPromotedHero );
+			rec.agent.state = CrowdStatePromotedHero;
+			outPromotions.push_back( rec );
+		}
+	}
+	CrowdHeroBridge::sortPromotionsDeterministic( outPromotions );
+	const uint32_t totalEligible = uint32_t( outPromotions.size() );
+	outCounters.promotedCount = totalEligible;
+	if ( totalEligible > cfg.maxHeroPromotions ) {
+		outCounters.promotionOverflowCount = totalEligible - cfg.maxHeroPromotions;
+		outPromotions.resize( cfg.maxHeroPromotions );
+	}
+	return uint32_t( outPromotions.size() );
 }
 
 } // namespace engine::ai::frontier

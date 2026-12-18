@@ -459,7 +459,7 @@ thermoStepVoxel( ORRA_TFP_CONST_DEVICE ThermoVoxelCell* srcGrid, uint32_t x, uin
 	const bool isVent = ( cur.flags & kThermoFlagVentOpen ) != 0u;
 	const bool domainSealed = ( p.sealedDomainMask != 0u ) || ( ( cur.flags & kThermoFlagSealedBoundary ) != 0u );
 
-	const float cellCap = thermoCellHeatCapacityJPerK( cur, cellVolM3 );
+	float cellCap = thermoCellHeatCapacityJPerK( cur, cellVolM3 );
 	const float kC = thermoCellConductanceFactor( cur, cellCap, cellVolM3, p.thermalDiffusivityScale );
 	const float alphaC = tDiv( kC, cellCap );
 

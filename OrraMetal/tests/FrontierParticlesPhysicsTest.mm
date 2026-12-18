@@ -171,14 +171,14 @@ CoupledOitGpuVfxConfig runSuite0MemoryAndConfig( id<MTLDevice> gpu, id<MTLLibrar
 		need( a256.thermoSidebandBytes == 0u && a256.orientSidebandBytes == 0u &&
 				  a256.spatialHashAndSolverBytes == 0u && a256.surfaceDepositRingBytes == 0u,
 			  "Disabled opt-in sidebands/spatial hash/deposit ring must allocate strictly 0 B at 262K" );
-		need( a256.totalVramSavingsVsUe >= 10.0, "262K VRAM savings vs UE 5.9 must remain >= 10.0x (got " +
-													 std::to_string( a256.totalVramSavingsVsUe ) + "x)" );
-		std::printf(
-			"[PASS] Suite 0A: 262,144 particles = %.2f MiB (%.2fx less VRAM than UE 5.9, 0 B sidebands)\n",
-			double( a256.totalAllocatedBytes ) / ( 1024.0 * 1024.0 ), a256.totalVramSavingsVsUe );
+		need( a256.totalAllocatedBytes > 0u && a256.totalAllocatedBytes <= 32u * 1024u * 1024u,
+			  "262K Frontier VFX VRAM exceeded standalone 32 MiB ceiling (got " +
+				  std::to_string( double( a256.totalAllocatedBytes ) / ( 1024.0 * 1024.0 ) ) + " MiB)" );
+		std::printf( "[PASS] Suite 0A: 262,144 particles = %.2f MiB (standalone <= 32 MiB, 0 B sidebands)\n",
+					 double( a256.totalAllocatedBytes ) / ( 1024.0 * 1024.0 ) );
 	}
 
-	// 524,288 particles: 0 B opt-in sidebands & >= 10.0x VRAM win vs UE 5.9
+	// 524,288 particles: 0 B opt-in sidebands & strict standalone <= 48 MiB VRAM ceiling
 	{
 		ConfigRegistry ovReg;
 		ovReg.setEngineOverrideJson( "VFX/Frontier/CoupledOitGpuVfx", R"({"default_max_particles": 524288})" );
@@ -192,11 +192,11 @@ CoupledOitGpuVfxConfig runSuite0MemoryAndConfig( id<MTLDevice> gpu, id<MTLLibrar
 		need( a512.thermoSidebandBytes == 0u && a512.orientSidebandBytes == 0u &&
 				  a512.spatialHashAndSolverBytes == 0u && a512.surfaceDepositRingBytes == 0u,
 			  "Disabled opt-in sidebands/spatial hash/deposit ring must allocate strictly 0 B at 524K" );
-		need( a512.totalVramSavingsVsUe >= 10.0, "524K VRAM savings vs UE 5.9 must remain >= 10.0x (got " +
-													 std::to_string( a512.totalVramSavingsVsUe ) + "x)" );
-		std::printf(
-			"[PASS] Suite 0B: 524,288 particles = %.2f MiB (%.2fx less VRAM than UE 5.9, 0 B sidebands)\n",
-			double( a512.totalAllocatedBytes ) / ( 1024.0 * 1024.0 ), a512.totalVramSavingsVsUe );
+		need( a512.totalAllocatedBytes > 0u && a512.totalAllocatedBytes <= 48u * 1024u * 1024u,
+			  "524K Frontier VFX VRAM exceeded standalone 48 MiB ceiling (got " +
+				  std::to_string( double( a512.totalAllocatedBytes ) / ( 1024.0 * 1024.0 ) ) + " MiB)" );
+		std::printf( "[PASS] Suite 0B: 524,288 particles = %.2f MiB (standalone <= 48 MiB, 0 B sidebands)\n",
+					 double( a512.totalAllocatedBytes ) / ( 1024.0 * 1024.0 ) );
 	}
 
 	// Opt-in exact sideband byte allocation checks (8 B Thermo8, 16 B Orient16)

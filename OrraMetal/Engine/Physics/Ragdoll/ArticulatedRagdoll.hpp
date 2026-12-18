@@ -115,7 +115,10 @@ struct BoneJointSpec {
 	float baseMotorStiffness = 180.f;
 	float baseMotorDamping = 24.f;
 	float baseMaxTorqueNm = 85.f;
-	float breakImpulseNs = 0.f;
+	float breakImpulseNs = 0.f;			// 0 = unbreakable (linear shock break impulse, N*s)
+	float breakForceN = 0.f;			// 0 = unbreakable (rate-independent linear break force, N)
+	float breakTorqueNm = 0.f;			// 0 = unbreakable (rate-independent angular break torque, N*m)
+	float breakAngularImpulseNms = 0.f; // 0 = unbreakable (angular shock break impulse, N*m*s)
 };
 
 struct BoneDef {
@@ -391,6 +394,7 @@ struct ArticulatedRig {
 			br.jointType = spec.type;
 			if ( spec.type == RagdollJointType::Hinge ) {
 				rigid::HingeJoint hj{};
+				hj.applyConfig( world.defaultJointConfig() );
 				hj.id = ( uint64_t( rigId ) << 32 ) | ( i + 1u );
 				hj.bodyA = parent.bodySlot;
 				hj.bodyB = br.bodySlot;
@@ -408,10 +412,14 @@ struct ArticulatedRig {
 				hj.motor.stiffness = spec.baseMotorStiffness;
 				hj.motor.damping = spec.baseMotorDamping;
 				hj.motor.maxForceOrTorque = spec.baseMaxTorqueNm;
+				hj.breakForceN = spec.breakForceN;
 				hj.breakImpulseNs = spec.breakImpulseNs;
+				hj.breakTorqueNm = spec.breakTorqueNm;
+				hj.breakAngularImpulseNms = spec.breakAngularImpulseNms;
 				br.jointIndex = world.addHingeJoint( hj );
 			} else if ( spec.type == RagdollJointType::ConeTwist ) {
 				rigid::ConeTwistJoint cj{};
+				cj.applyConfig( world.defaultJointConfig() );
 				cj.id = ( uint64_t( rigId ) << 32 ) | ( i + 1u );
 				cj.bodyA = parent.bodySlot;
 				cj.bodyB = br.bodySlot;
@@ -428,7 +436,10 @@ struct ArticulatedRig {
 				cj.motorStiffness = spec.baseMotorStiffness;
 				cj.motorDamping = spec.baseMotorDamping;
 				cj.maxMotorTorqueNm = spec.baseMaxTorqueNm;
+				cj.breakForceN = spec.breakForceN;
 				cj.breakImpulseNs = spec.breakImpulseNs;
+				cj.breakTorqueNm = spec.breakTorqueNm;
+				cj.breakAngularImpulseNms = spec.breakAngularImpulseNms;
 				br.jointIndex = world.addConeTwistJoint( cj );
 			}
 		}
@@ -548,12 +559,17 @@ struct ArticulatedRig {
 		const V3 extraDv = extraImpulseNs / std::max( 1e-4f, bone.def.massKg );
 		const V3 vPart = vBase + extraDv;
 
-		// Break connecting joint cleanly.
+		// Break connecting joint cleanly and zero accumulated impulses.
 		if ( bone.jointIndex != rigid::kWorldBodySlot ) {
-			if ( bone.jointType == RagdollJointType::Hinge )
-				world.hinge( bone.jointIndex ).broken = true;
-			else if ( bone.jointType == RagdollJointType::ConeTwist )
-				world.coneTwist( bone.jointIndex ).broken = true;
+			if ( bone.jointType == RagdollJointType::Hinge ) {
+				auto& hj = world.hinge( bone.jointIndex );
+				hj.broken = true;
+				hj.clearImpulses();
+			} else if ( bone.jointType == RagdollJointType::ConeTwist ) {
+				auto& cj = world.coneTwist( bone.jointIndex );
+				cj.broken = true;
+				cj.clearImpulses();
+			}
 		}
 
 		// Flip kinematic -> dynamic body inside ParallelPhysicsWorld and restore full world+owner collision!
@@ -816,6 +832,12 @@ struct ArticulatedRig {
 			V3 wInit{};
 			computeInheritedBoneVelocity( i, vInit, wInit );
 			world.setBodyDynamic( b.bodySlot, vInit, wInit, b.def.massKg );
+			if ( b.jointIndex != rigid::kWorldBodySlot ) {
+				if ( b.jointType == RagdollJointType::Hinge )
+					world.hinge( b.jointIndex ).clearImpulses();
+				else if ( b.jointType == RagdollJointType::ConeTwist )
+					world.coneTwist( b.jointIndex ).clearImpulses();
+			}
 			++activeCount;
 		}
 
@@ -961,6 +983,12 @@ struct ArticulatedRig {
 			b.currentPose.rot = world.storage().rot[b.bodySlot];
 			b.snapshotPose = b.currentPose;
 			world.setBodyKinematic( b.bodySlot, b.currentPose.posCm, b.currentPose.rot );
+			if ( b.jointIndex != rigid::kWorldBodySlot ) {
+				if ( b.jointType == RagdollJointType::Hinge )
+					world.hinge( b.jointIndex ).clearImpulses();
+				else if ( b.jointType == RagdollJointType::ConeTwist )
+					world.coneTwist( b.jointIndex ).clearImpulses();
+			}
 		}
 
 		state = RagdollState::GettingUp;

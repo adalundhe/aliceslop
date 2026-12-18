@@ -1437,16 +1437,15 @@ void testZeroSteadyStateAllocsAndMemory( id<MTLCommandQueue> queue, Stylized2DPo
 	CHECK( engine.gpuAllocatedBytes() == engineGpuBytesBefore );
 	CHECK( gpuBytesAfter <= gpuBytesBefore );
 
-	// Memory footprint vs UE 5.9 baseline (>= 10x leaner; conservative UE 5.9 equivalent baseline = 512 MiB).
+	// Standalone GPU VRAM budget check (<= 51.2 MiB across all 6 modes).
 	const double gpuMiB = double( engine.gpuAllocatedBytes() ) / ( 1024.0 * 1024.0 );
-	constexpr double kUe59EquivalentMiB = 512.0;
-	const double leanerRatio = kUe59EquivalentMiB / std::max( gpuMiB, 1e-6 );
-	CHECK( leanerRatio >= 10.0 );
+	constexpr double kMaxAllModesGpuMiB = 51.2;
+	CHECK( gpuMiB > 0.0 && gpuMiB <= kMaxAllModesGpuMiB );
 
 	std::cout << std::fixed << std::setprecision( 2 ) << "[METRICS] GPU VRAM (all 6 modes @ " << w << "x" << h
 			  << "): " << gpuMiB << " MiB (" << engine.gpuAllocatedBytes()
-			  << " B) | Disabled: 0 B | Leaner vs UE 5.9 (" << kUe59EquivalentMiB << " MiB): " << leanerRatio
-			  << "x | Steady-state heap allocs: " << steadyAllocs
+			  << " B) | Standalone budget: <= " << kMaxAllModesGpuMiB
+			  << " MiB | Disabled: 0 B | Steady-state heap allocs: " << steadyAllocs
 			  << " | Non-finite pixels: " << gNonFinitePixels << "\n";
 }
 

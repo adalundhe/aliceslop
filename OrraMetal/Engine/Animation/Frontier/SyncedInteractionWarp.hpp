@@ -161,6 +161,8 @@ class MultiAnchorMotionWarper {
 	uint32_t leftFootBone_ = 3u;
 	uint32_t rightFootBone_ = 6u;
 	float floorAnkleWorldZ_ = 0.0f;
+	float landingFloorWorldZ_ = 0.0f;
+	float landingAnchorTime_ = 1.0f;
 	float endDeltaZ_ = 0.0f;
 	bool prepared_ = false;
 
@@ -312,8 +314,6 @@ public:
 			warp_math::transformPointWorld( startWorldXform, scratchPose.modelPos( leftFootBone_ ) ).z;
 		const float clipEndRightZ =
 			warp_math::transformPointWorld( startWorldXform, scratchPose.modelPos( rightFootBone_ ) ).z;
-		const float clipEndPelvisZ =
-			warp_math::transformPointWorld( startWorldXform, scratchPose.modelPos( pelvisBone_ ) ).z;
 
 		const float restAnkleOffsetCm = std::clamp(
 			std::min( { clipStartLeftZ, clipStartRightZ, clipEndLeftZ, clipEndRightZ } ) - startWorldXform.pos.z,
@@ -416,12 +416,24 @@ public:
 			quatFromAxisAngle( V3{ 0.0f, 0.0f, 1.0f }, last.deltaRootYawRad ), startWorldXform.rot ) );
 		Transform lastBaseXform = startWorldXform;
 		lastBaseXform.rot = lastWorldRot;
-		const float clipEndLowestZ = std::min( { clipEndLeftZ, clipEndRightZ, clipEndPelvisZ } );
+		const float endLeftZ =
+			warp_math::transformPointWorld( lastBaseXform, scratchPose.modelPos( leftFootBone_ ) ).z;
+		const float endRightZ =
+			warp_math::transformPointWorld( lastBaseXform, scratchPose.modelPos( rightFootBone_ ) ).z;
+		const float endPelvisZ =
+			warp_math::transformPointWorld( lastBaseXform, scratchPose.modelPos( pelvisBone_ ) ).z;
+		const float endLowestFootZ = std::min( endLeftZ, endRightZ );
+		const float clipEndLowestZ = std::min( endLowestFootZ, endPelvisZ );
+		landingFloorWorldZ_ = floorAnkleWorldZ_;
+		landingAnchorTime_ = 1.0f;
 		if ( ( last.spec.kind == WarpAnchorKind::LandingFoot || last.spec.kind == WarpAnchorKind::ApproachFoot ) &&
 			 last.spec.effectorBone < skel->boneCount() ) {
 			const float clipEndEffZ =
 				warp_math::transformPointWorld( lastBaseXform, scratchPose.modelPos( last.spec.effectorBone ) ).z;
-			endDeltaZ_ = last.spec.targetWorldPosCm.z - clipEndEffZ;
+			landingFloorWorldZ_ = last.spec.targetWorldPosCm.z;
+			landingAnchorTime_ = last.spec.normalizedTime;
+			endDeltaZ_ = std::max( landingFloorWorldZ_ - std::min( clipEndEffZ, endLowestFootZ ),
+								   floorAnkleWorldZ_ - clipEndLowestZ );
 		} else {
 			endDeltaZ_ = std::max( last.deltaRootPosCm.z, floorAnkleWorldZ_ - clipEndLowestZ );
 		}
@@ -451,6 +463,7 @@ public:
 		computeModelSpaceFK( *skeleton_, outPose );
 
 		// Apply contact limb IK for any active pinned anchor (guarantees < 0.5 mm palm/foot contact!).
+		V3 activeAnimEffModel{};
 		for ( uint32_t i = 0u; i < anchorCount_; ++i ) {
 			const auto& sa = anchors_[i];
 			if ( !sa.spec.pinEffectorIK || !sa.spec.limbIK.valid )
@@ -503,6 +516,7 @@ public:
 
 			res.activeContactAnchor = int32_t( i );
 			res.contactIkWeight = w;
+			activeAnimEffModel = animEffModel;
 			res.effectorWorldPosCm =
 				warp_math::transformPointWorld( res.rootWorldTransform, outPose.modelPos( endB ) );
 			res.contactResidualErrorCm = simd_length( res.effectorWorldPosCm - sa.spec.targetWorldPosCm );
@@ -512,9 +526,12 @@ public:
 		computeModelSpaceFK( *skeleton_, outPose );
 		const uint32_t boneCount = std::min( skeleton_->boneCount(), outPose.boneCount );
 
+		const float activeFloorZ =
+			( t >= landingAnchorTime_ ) ? std::max( floorAnkleWorldZ_, landingFloorWorldZ_ ) : floorAnkleWorldZ_;
+
 		// Floor-clearance 2-bone leg IK: when warping onto a low obstacle lowers the pelvis so the
 		// authored straight legs would pass through the floor, flex the hip/knee chain cleanly to keep
-		// both feet at or above floorAnkleWorldZ_ without disturbing pinned upper-body contact hands!
+		// both feet at or above activeFloorZ without disturbing pinned upper-body contact hands!
 		auto clampFootAboveFloor = [&]( uint32_t footBone ) noexcept {
 			if ( footBone >= boneCount )
 				return;
@@ -528,7 +545,7 @@ public:
 			}
 			const V3 footWorld =
 				warp_math::transformPointWorld( res.rootWorldTransform, outPose.modelPos( footBone ) );
-			if ( footWorld.z >= floorAnkleWorldZ_ )
+			if ( footWorld.z >= activeFloorZ )
 				return;
 
 			const int16_t midIdx = skeleton_->parentIndex[footBone];
@@ -550,7 +567,7 @@ public:
 			if ( totalLeg < 1e-4f )
 				return;
 
-			V3 liftedWorld{ footWorld.x, footWorld.y, floorAnkleWorldZ_ };
+			V3 liftedWorld{ footWorld.x, footWorld.y, activeFloorZ };
 			V3 liftedModel = warp_math::inverseTransformPointWorld( res.rootWorldTransform, liftedWorld );
 			const float minLegLen = std::fabs( l1 - l2 ) + 0.06f * totalLeg;
 			const float curDist = simd_length( liftedModel - hipM );
@@ -582,10 +599,39 @@ public:
 			float pelvZ =
 				warp_math::transformPointWorld( res.rootWorldTransform, outPose.modelPos( pelvisBone_ ) ).z;
 			float lowestZ = std::min( { lFootZ, rFootZ, pelvZ } );
-			if ( lowestZ < floorAnkleWorldZ_ && res.contactIkWeight <= 1e-4f ) {
-				const float lift = floorAnkleWorldZ_ - lowestZ;
-				res.rootWorldTransform.pos.z += lift;
-				lowestZ += lift;
+			if ( lowestZ < activeFloorZ ) {
+				const float lift = activeFloorZ - lowestZ;
+				if ( res.contactIkWeight <= 1e-4f ) {
+					res.rootWorldTransform.pos.z += lift;
+					lowestZ += lift;
+				} else if ( res.activeContactAnchor >= 0 && uint32_t( res.activeContactAnchor ) < anchorCount_ ) {
+					const auto& sa = anchors_[uint32_t( res.activeContactAnchor )];
+					const bool isFootAnchor = ( sa.spec.effectorBone == leftFootBone_ ||
+												sa.spec.effectorBone == rightFootBone_ );
+					if ( !isFootAnchor && sa.spec.pinEffectorIK && sa.spec.limbIK.valid ) {
+						res.rootWorldTransform.pos.z += lift;
+						lowestZ += lift;
+						const uint32_t upperB = sa.spec.limbIK.upperBone;
+						const uint32_t midB = sa.spec.limbIK.midBone;
+						const uint32_t endB = sa.spec.limbIK.endBone;
+						const V3 targetEffModel =
+							warp_math::inverseTransformPointWorld( res.rootWorldTransform, sa.spec.targetWorldPosCm );
+						const V3 blendedTargetModel =
+							activeAnimEffModel + ( targetEffModel - activeAnimEffModel ) * res.contactIkWeight;
+						const Quat targetEffModelRot = quatNormalize(
+							quatMul( quatConj( res.rootWorldTransform.rot ), sa.spec.targetWorldRot ) );
+						(void)warp_math::solveTwoBoneLimbIK(
+							*skeleton_, outPose, upperB, midB, endB, blendedTargetModel,
+							sa.spec.limbIK.poleDirModel, cfg_.maxLimbExtensionRatio,
+							sa.spec.lockEffectorRot && ( res.contactIkWeight > 1e-4f ), targetEffModelRot,
+							res.contactIkWeight );
+						computeModelSpaceFK( *skeleton_, outPose );
+						res.effectorWorldPosCm = warp_math::transformPointWorld(
+							res.rootWorldTransform, outPose.modelPos( endB ) );
+						res.contactResidualErrorCm =
+							simd_length( res.effectorWorldPosCm - sa.spec.targetWorldPosCm );
+					}
+				}
 			}
 			res.lowestBodyWorldZCm = lowestZ;
 		}

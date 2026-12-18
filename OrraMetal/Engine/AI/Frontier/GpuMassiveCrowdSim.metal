@@ -12,16 +12,19 @@ using namespace engine::ai::frontier::crowd_detail;
 // 40-Core Apple Silicon Metal 100,000-Agent GPU Spatial-Hash Crowd Pipeline
 //
 // Executed inside ONE MTLComputeCommandEncoder for minimal dispatch overhead:
-//   Pass 0  (gpuCrowdClear)            : Zero spatial histogram & atomic counters
+//   Pass 0  (gpuCrowdClear)            : Zero spatial histogram, counters & aux scratch
 //   Pass 0b (gpuCrowdApplyDemotions)   : O(1) pop-free CPU->GPU hero re-insertion
 //   Pass 1  (gpuCrowdHashCount)        : 2D Morton spatial hash + atomic cell histogram
 //   Pass 2a (gpuCrowdPrefixSum512)     : Hardware simd_prefix_exclusive_sum multi-block scan
 //   Pass 2b (gpuCrowdPrefixSumAddBlocks): Propagate scanned block offsets
 //   Pass 2c (gpuCrowdScatter)          : Contiguous Morton-sorted scatter + ID->slot map
+//   Pass 2d-1 (gpuCrowdSortCellsSmall) : In-place canonical agentId sort (cnt <= 16) + large-cell gather
+//   Pass 2d-2 (gpuCrowdSortCellsLarge) : Threadgroup Batcher Odd-Even Mergesort for overfull cells (cnt > 16)
 //   Pass 3  (gpuCrowdStepAvoidAndPanic): Coalesced 3x3 social-force / VO avoidance +
 //                                        bidirectional lane formation + flow-field steering +
-//                                        radial panic/stampede contagion wave
-//   Pass 4  (gpuCrowdLodAndPromote)    : Camera-proximity LOD + atomic Hero Promotion bridge
+//                                        radial panic/stampede contagion wave (dt == 0 zero-motion safe)
+//   Pass 4a (gpuCrowdLodAndPromote)    : Camera-proximity LOD + uncapped hero candidate gather
+//   Pass 4b (gpuCrowdSelectPromotions) : Deterministic (dist, agentId, slot) selection before capping/marking
 // ============================================================================
 
 inline float2 sampleFlowFieldBilinear( const device half2* flowField, float2 posXZ,
@@ -58,16 +61,21 @@ inline float2 safeNormalize2( float2 v, float2 fallback ) {
 }
 
 // ============================================================================
-// Pass 0: Clear spatial hash histogram & counters
+// Pass 0: Clear spatial hash histogram, counters & auxiliary scratch
+//   auxScratch[0] = top-level prefix-sum dummy block total
+//   auxScratch[1] = count of large cells (cnt > 16) queued for Pass 2d-2
 // ============================================================================
 kernel void gpuCrowdClear( device uint32_t* cellCounts [[buffer( 0 )]],
 						   device uint32_t* counters [[buffer( 1 )]],
-						   constant GpuCrowdSimParams& params [[buffer( 2 )]],
+						   device uint32_t* auxScratch [[buffer( 2 )]],
+						   constant GpuCrowdSimParams& params [[buffer( 3 )]],
 						   uint gid [[thread_position_in_grid]] ) {
 	if ( gid < params.hashTableSize )
 		cellCounts[gid] = 0u;
 	if ( gid < kCrowdCounterCount )
 		counters[gid] = 0u;
+	if ( gid < 4u )
+		auxScratch[gid] = 0u;
 }
 
 // ============================================================================
@@ -208,6 +216,199 @@ kernel void gpuCrowdScatter(
 }
 
 // ============================================================================
+// Pass 2d-1: Deterministic Within-Cell Canonical Sort by Ascending agentId (cnt <= 16)
+// Eliminates GPU atomic-arrival-order dependence with zero register-array spills!
+// Cells with cnt > 16 are collected into largeCellList for parallel Pass 2d-2.
+// ============================================================================
+kernel void gpuCrowdSortCellsSmall( const device uint32_t* cellCounts [[buffer( 0 )]],
+									const device uint32_t* cellOffsets [[buffer( 1 )]],
+									device FrontierCrowdAgent* agentsSorted [[buffer( 2 )]],
+									device uint32_t* agentIdsSorted [[buffer( 3 )]],
+									device uint32_t* agentIdToSlot [[buffer( 4 )]],
+									device uint32_t* largeCellList [[buffer( 5 )]],
+									device atomic_uint* auxScratch [[buffer( 6 )]],
+									constant GpuCrowdSimParams& params [[buffer( 7 )]],
+									uint h [[thread_position_in_grid]] ) {
+	if ( h >= params.hashTableSize )
+		return;
+	const uint32_t cnt = cellCounts[h];
+	if ( cnt <= 1u )
+		return;
+	if ( cnt > 16u ) {
+		const uint32_t idx = atomic_fetch_add_explicit( &auxScratch[1], 1u, memory_order_relaxed );
+		if ( idx < params.maxAgents )
+			largeCellList[idx] = h;
+		return;
+	}
+
+	const uint32_t start = cellOffsets[h];
+	if ( cnt == 2u ) {
+		const uint32_t id0 = agentIdsSorted[start];
+		const uint32_t id1 = agentIdsSorted[start + 1u];
+		if ( id0 > id1 ) {
+			const FrontierCrowdAgent a0 = agentsSorted[start];
+			agentsSorted[start] = agentsSorted[start + 1u];
+			agentsSorted[start + 1u] = a0;
+			agentIdsSorted[start] = id1;
+			agentIdsSorted[start + 1u] = id0;
+			if ( id1 < params.maxAgents )
+				agentIdToSlot[id1] = start;
+			if ( id0 < params.maxAgents )
+				agentIdToSlot[id0] = start + 1u;
+		}
+		return;
+	}
+
+	bool alreadySorted = true;
+	uint32_t prevId = agentIdsSorted[start];
+	for ( uint32_t i = 1u; i < cnt; ++i ) {
+		const uint32_t curId = agentIdsSorted[start + i];
+		if ( curId < prevId ) {
+			alreadySorted = false;
+			break;
+		}
+		prevId = curId;
+	}
+	if ( alreadySorted )
+		return;
+
+	for ( uint32_t i = 1u; i < cnt; ++i ) {
+		const uint32_t keyId = agentIdsSorted[start + i];
+		const FrontierCrowdAgent keyAgent = agentsSorted[start + i];
+		uint32_t j = i;
+		while ( j > 0u ) {
+			const uint32_t leftId = agentIdsSorted[start + j - 1u];
+			if ( leftId <= keyId )
+				break;
+			agentIdsSorted[start + j] = leftId;
+			agentsSorted[start + j] = agentsSorted[start + j - 1u];
+			--j;
+		}
+		agentIdsSorted[start + j] = keyId;
+		agentsSorted[start + j] = keyAgent;
+	}
+
+	for ( uint32_t i = 0u; i < cnt; ++i ) {
+		const uint32_t id = agentIdsSorted[start + i];
+		if ( id < params.maxAgents )
+			agentIdToSlot[id] = start + i;
+	}
+}
+
+// ============================================================================
+// Pass 2d-2: Threadgroup-Parallel Deterministic Sort for Overfull Cells (cnt > 16)
+// Uses exact arbitrary-N Batcher Odd-Even Mergesort in SRAM (<= 512) or device memory (> 512)
+// with zero extra VRAM allocation so overfull cells produce bit-identical neighbor order!
+// ============================================================================
+kernel void gpuCrowdSortCellsLarge( const device uint32_t* cellCounts [[buffer( 0 )]],
+									const device uint32_t* cellOffsets [[buffer( 1 )]],
+									const device uint32_t* largeCellList [[buffer( 2 )]],
+									const device uint32_t* auxScratch [[buffer( 3 )]],
+									device FrontierCrowdAgent* agentsSorted [[buffer( 4 )]],
+									device uint32_t* agentIdsSorted [[buffer( 5 )]],
+									device FrontierCrowdAgent* agentsScratch [[buffer( 6 )]],
+									device uint32_t* agentRankScratch [[buffer( 7 )]],
+									device uint32_t* agentIdToSlot [[buffer( 8 )]],
+									constant GpuCrowdSimParams& params [[buffer( 9 )]],
+									uint tid [[thread_index_in_threadgroup]],
+									uint tgSize [[threads_per_threadgroup]],
+									uint tgid [[threadgroup_position_in_grid]],
+									uint numTgs [[threadgroups_per_grid]] ) {
+	threadgroup uint32_t sIds[512];
+	threadgroup uint32_t sSrc[512];
+
+	const uint32_t largeCount = min( auxScratch[1], params.maxAgents );
+	for ( uint32_t li = tgid; li < largeCount; li += numTgs ) {
+		const uint32_t h = largeCellList[li];
+		const uint32_t start = cellOffsets[h];
+		const uint32_t cnt = cellCounts[h];
+		if ( cnt <= 1u )
+			continue;
+
+		if ( cnt <= 512u ) {
+			for ( uint32_t i = tid; i < cnt; i += tgSize ) {
+				sIds[i] = agentIdsSorted[start + i];
+				sSrc[i] = start + i;
+			}
+			threadgroup_barrier( mem_flags::mem_threadgroup );
+
+			for ( uint32_t p = 1u; p < cnt; p <<= 1u ) {
+				const uint32_t blockMask = ~( ( p << 1u ) - 1u );
+				for ( uint32_t k = p; k > 0u; k >>= 1u ) {
+					for ( uint32_t a = tid; a < cnt - k; a += tgSize ) {
+						const bool isLeft = ( k == p ) ? ( ( a & k ) == 0u ) : ( ( a & k ) != 0u );
+						if ( isLeft && ( a & blockMask ) == ( ( a + k ) & blockMask ) ) {
+							const uint32_t idA = sIds[a];
+							const uint32_t idB = sIds[a + k];
+							if ( idA > idB ) {
+								sIds[a] = idB;
+								sIds[a + k] = idA;
+								const uint32_t srcA = sSrc[a];
+								sSrc[a] = sSrc[a + k];
+								sSrc[a + k] = srcA;
+							}
+						}
+					}
+					threadgroup_barrier( mem_flags::mem_threadgroup );
+				}
+			}
+
+			for ( uint32_t i = tid; i < cnt; i += tgSize )
+				agentsScratch[start + i] = agentsSorted[sSrc[i]];
+			threadgroup_barrier( mem_flags::mem_device );
+			for ( uint32_t i = tid; i < cnt; i += tgSize ) {
+				const uint32_t slot = start + i;
+				const uint32_t id = sIds[i];
+				agentsSorted[slot] = agentsScratch[slot];
+				agentIdsSorted[slot] = id;
+				if ( id < params.maxAgents )
+					agentIdToSlot[id] = slot;
+			}
+			threadgroup_barrier( mem_flags::mem_threadgroup );
+		} else {
+			for ( uint32_t i = tid; i < cnt; i += tgSize )
+				agentRankScratch[start + i] = start + i;
+			threadgroup_barrier( mem_flags::mem_device );
+
+			for ( uint32_t p = 1u; p < cnt; p <<= 1u ) {
+				const uint32_t blockMask = ~( ( p << 1u ) - 1u );
+				for ( uint32_t k = p; k > 0u; k >>= 1u ) {
+					for ( uint32_t a = tid; a < cnt - k; a += tgSize ) {
+						const bool isLeft = ( k == p ) ? ( ( a & k ) == 0u ) : ( ( a & k ) != 0u );
+						if ( isLeft && ( a & blockMask ) == ( ( a + k ) & blockMask ) ) {
+							const uint32_t ia = start + a;
+							const uint32_t ib = start + a + k;
+							const uint32_t idA = agentIdsSorted[ia];
+							const uint32_t idB = agentIdsSorted[ib];
+							if ( idA > idB ) {
+								agentIdsSorted[ia] = idB;
+								agentIdsSorted[ib] = idA;
+								const uint32_t srcA = agentRankScratch[ia];
+								agentRankScratch[ia] = agentRankScratch[ib];
+								agentRankScratch[ib] = srcA;
+							}
+						}
+					}
+					threadgroup_barrier( mem_flags::mem_device );
+				}
+			}
+
+			for ( uint32_t i = tid; i < cnt; i += tgSize )
+				agentsScratch[start + i] = agentsSorted[agentRankScratch[start + i]];
+			threadgroup_barrier( mem_flags::mem_device );
+			for ( uint32_t i = tid; i < cnt; i += tgSize ) {
+				const uint32_t slot = start + i;
+				const uint32_t id = agentIdsSorted[slot];
+				agentsSorted[slot] = agentsScratch[slot];
+				if ( id < params.maxAgents )
+					agentIdToSlot[id] = slot;
+			}
+			threadgroup_barrier( mem_flags::mem_device );
+		}
+	}
+}
+
+// ============================================================================
 // Pass 3: Coalesced 3x3 Social-Force + Predictive Velocity-Obstacle Avoidance +
 //         Bidirectional Lane Formation + Flow-Field Steering + Radial Panic Wave
 // ============================================================================
@@ -221,6 +422,7 @@ kernel void gpuCrowdStepAvoidAndPanic(
 	uint32_t localActive = 0u;
 	uint32_t localPanicked = 0u;
 	uint32_t localOverlaps = 0u;
+	uint32_t localOverfullTruncs = 0u;
 
 	if ( s < params.agentCount ) {
 		const FrontierCrowdAgent a = agentsSorted[s];
@@ -259,11 +461,14 @@ kernel void gpuCrowdStepAvoidAndPanic(
 				speedFactor = goalDist / max( params.arrivalRadiusCm, 1.0f );
 			}
 
-			// 2. Direct radial threat / explosion impulses
+			// 2. Direct radial threat / explosion impulses & sustained threats
 			float2 threatFleeForce = float2( 0.0f );
-			float threatPanicAdd = 0.0f;
+			float threatPanicImpulse = 0.0f;
+			float threatPanicSustained = 0.0f;
 			for ( uint32_t t = 0u; t < params.threatCount; ++t ) {
 				const CrowdThreatImpulse thr = threats[t];
+				if ( ( thr.flags & kCrowdThreatFlagActive ) == 0u )
+					continue;
 				const float2 d = posA - thr.posXZ;
 				const float dSq = dot( d, d );
 				const float rSq = thr.radiusCm * thr.radiusCm;
@@ -271,12 +476,33 @@ kernel void gpuCrowdStepAvoidAndPanic(
 					const float dist = sqrt( max( dSq, 1e-4f ) );
 					const float norm = clamp( 1.0f - dist / max( thr.radiusCm, 1.0f ), 0.0f, 1.0f );
 					const float falloff = pow( norm, max( thr.falloffPower, 0.25f ) );
-					threatPanicAdd = max( threatPanicAdd, thr.intensity * falloff );
-					const float2 away = ( dist > 1e-2f ) ? ( d / dist ) : fwdA;
-					threatFleeForce += away * ( params.threatFleeStrength * thr.fleeWeight * falloff );
+					if ( ( thr.flags & kCrowdThreatFlagSustained ) != 0u ) {
+						if ( dt > 0.0f )
+							threatPanicSustained += thr.intensity * falloff * dt;
+					} else {
+						threatPanicImpulse = max( threatPanicImpulse, thr.intensity * falloff );
+					}
+					if ( dt > 0.0f ) {
+						const float2 away = ( dist > 1e-2f ) ? ( d / dist ) : fwdA;
+						threatFleeForce += away * ( params.threatFleeStrength * thr.fleeWeight * falloff );
+					}
 				}
 			}
 
+			// Zero-time notification (dt == 0): consume discrete threat panic impulses once
+			// without stepping motion, velocity, heading, or panic decay!
+			if ( dt <= 0.0f ) {
+				FrontierCrowdAgent outA = a;
+				if ( threatPanicImpulse > 0.0f ) {
+					panicA = clamp( panicA + threatPanicImpulse, 0.0f, 1.0f );
+					outA.panicUnorm = packPanicUnorm( panicA );
+					if ( panicA >= params.panicFleeThreshold )
+						outA.state = CrowdStateFlee;
+				}
+				if ( panicA >= params.panicFleeThreshold )
+					localPanicked = 1u;
+				agentsOut[s] = outA;
+			} else {
 			// 3. Coalesced 3x3 neighborhood avoidance, lane formation, & panic contagion wave
 			float2 socialForce = float2( 0.0f );
 			float2 voForce = float2( 0.0f );
@@ -325,6 +551,7 @@ kernel void gpuCrowdStepAvoidAndPanic(
 			const float cellSizeCm = 1.0f / max( params.invCellSizeCm, 1e-6f );
 
 			uint32_t evaluated = 0u;
+			const uint32_t ring0Cap = crowdRing0NeighborCap( params.maxNeighborsPerAgent, maxRing );
 			for ( int32_t ring = 0; ring <= maxRing && evaluated < params.maxNeighborsPerAgent; ++ring ) {
 				const int32_t ringCount = ( ring == 0 ) ? 1 : ( 8 * ring );
 				for ( int32_t step = 0; step < ringCount && evaluated < params.maxNeighborsPerAgent; ++step ) {
@@ -365,9 +592,16 @@ kernel void gpuCrowdStepAvoidAndPanic(
 					if ( cnt == 0u )
 						continue;
 					const uint32_t start = cellOffsets[h];
-					const uint32_t end = start + cnt;
+					const uint32_t remaining = params.maxNeighborsPerAgent - evaluated;
+					const uint32_t cellCap = ( ring == 0 ) ? min( remaining, ring0Cap ) : remaining;
+					const bool overfullCell = ( cnt > cellCap );
+					if ( overfullCell )
+						++localOverfullTruncs;
+					const uint32_t visitCount = overfullCell ? cellCap : cnt;
 
-					for ( uint32_t b = start; b < end && evaluated < params.maxNeighborsPerAgent; ++b ) {
+					for ( uint32_t k = 0u; k < visitCount && evaluated < params.maxNeighborsPerAgent; ++k ) {
+						const uint32_t off = overfullCell ? crowdSampleCellOffset( s, cnt, visitCount, k ) : k;
+						const uint32_t b = start + off;
 						if ( b == s )
 							continue;
 						const FrontierCrowdAgent nb = agentsSorted[b];
@@ -487,8 +721,9 @@ kernel void gpuCrowdStepAvoidAndPanic(
 				const float avgExcess = excessPanicSum / excessPanicWeight;
 				panicA = clamp( panicA + params.panicContagionRate * dt * avgExcess, 0.0f, 1.0f );
 			}
-			if ( threatPanicAdd > 0.0f ) {
-				panicA = clamp( max( panicA, panicA + threatPanicAdd ), 0.0f, 1.0f );
+			const float threatPanicTotal = threatPanicImpulse + threatPanicSustained;
+			if ( threatPanicTotal > 0.0f ) {
+				panicA = clamp( panicA + threatPanicTotal, 0.0f, 1.0f );
 			} else {
 				panicA = max( 0.0f, panicA - params.panicDecayRate * dt );
 			}
@@ -613,6 +848,7 @@ kernel void gpuCrowdStepAvoidAndPanic(
 			outA.panicUnorm = packPanicUnorm( panicA );
 			outA.state = stateNew;
 			agentsOut[s] = outA;
+			}
 		}
 	}
 
@@ -620,6 +856,7 @@ kernel void gpuCrowdStepAvoidAndPanic(
 	const uint32_t sgActive = simd_sum( localActive );
 	const uint32_t sgPanicked = simd_sum( localPanicked );
 	const uint32_t sgOverlaps = simd_sum( localOverlaps );
+	const uint32_t sgOverfull = simd_sum( localOverfullTruncs );
 	if ( lane == 0u ) {
 		if ( sgActive > 0u )
 			atomic_fetch_add_explicit( &counters[4], sgActive, memory_order_relaxed );
@@ -627,17 +864,19 @@ kernel void gpuCrowdStepAvoidAndPanic(
 			atomic_fetch_add_explicit( &counters[5], sgPanicked, memory_order_relaxed );
 		if ( sgOverlaps > 0u )
 			atomic_fetch_add_explicit( &counters[6], sgOverlaps, memory_order_relaxed );
+		if ( sgOverfull > 0u )
+			atomic_fetch_add_explicit( &counters[7], sgOverfull, memory_order_relaxed );
 	}
 }
 
 // ============================================================================
-// Pass 4: Camera-Proximity LOD Classification & TG-Aggregated Hero Promotion Bridge
-// Uses threadgroup-SRAM ballot + prefix aggregation (1 global hero atomic per
-// 256-agent threadgroup instead of 256!) with explicit overflow accounting.
+// Pass 4a: Camera-Proximity LOD Classification & Uncapped Hero Candidate Gather
+// Collects ALL eligible hero candidates into scratch (candSlots / candDistKeys)
+// BEFORE capping or marking kCrowdFlagPromotedHero so Pass 4b selects deterministically!
 // ============================================================================
 kernel void gpuCrowdLodAndPromote( device FrontierCrowdAgent* agents [[buffer( 0 )]],
-								   const device uint32_t* agentIds [[buffer( 1 )]],
-								   device FrontierHeroPromotionRecord* outPromotions [[buffer( 2 )]],
+								   device uint32_t* outCandSlots [[buffer( 1 )]],
+								   device uint32_t* outCandDistKeys [[buffer( 2 )]],
 								   device atomic_uint* counters [[buffer( 3 )]],
 								   constant GpuCrowdSimParams& params [[buffer( 4 )]],
 								   uint s [[thread_position_in_grid]],
@@ -660,7 +899,6 @@ kernel void gpuCrowdLodAndPromote( device FrontierCrowdAgent* agents [[buffer( 0
 	uint32_t c3 = 0u;
 	FrontierCrowdAgent a{};
 	uint16_t oldFlags = 0u;
-	uint8_t oldState = 0u;
 	uint32_t lod = CrowdLodFar;
 	float distSq = 0.0f;
 	bool validActive = false;
@@ -719,7 +957,6 @@ kernel void gpuCrowdLodAndPromote( device FrontierCrowdAgent* agents [[buffer( 0
 			}
 
 			oldFlags = a.flags;
-			oldState = a.state;
 			a.flags = uint16_t( setAgentLod( a.flags, lod ) | kCrowdFlagLodInitialized );
 			wantsPromote = ( lod == CrowdLodHero ) && ( distSq <= heroR * heroR ) &&
 						   ( ( a.flags & kCrowdFlagPromotedHero ) == 0u );
@@ -747,7 +984,7 @@ kernel void gpuCrowdLodAndPromote( device FrontierCrowdAgent* agents [[buffer( 0
 
 	threadgroup_barrier( mem_flags::mem_threadgroup );
 
-	// Cross-SIMD prefix sum & 1 global hero/overflow atomic for the entire 256-agent threadgroup!
+	// Cross-SIMD prefix sum & 1 global gather atomic per threadgroup (uncapped up to agentCount!).
 	if ( sg == 0u ) {
 		const uint32_t tgStart = s - tid;
 		const uint32_t activeThreads =
@@ -768,11 +1005,6 @@ kernel void gpuCrowdLodAndPromote( device FrontierCrowdAgent* agents [[buffer( 0
 			uint32_t globalBase = 0u;
 			if ( tgPromoTotal > 0u ) {
 				globalBase = atomic_fetch_add_explicit( &counters[0], tgPromoTotal, memory_order_relaxed );
-				const uint32_t cap = params.maxHeroPromotions;
-				const uint32_t avail = ( globalBase < cap ) ? ( cap - globalBase ) : 0u;
-				if ( tgPromoTotal > avail ) {
-					atomic_fetch_add_explicit( &counters[1], tgPromoTotal - avail, memory_order_relaxed );
-				}
 			}
 			tgGlobalPromoBase = globalBase;
 			if ( tgL0 > 0u )
@@ -790,22 +1022,146 @@ kernel void gpuCrowdLodAndPromote( device FrontierCrowdAgent* agents [[buffer( 0
 
 	if ( validActive ) {
 		if ( wantsPromote && sg < 32u ) {
-			const uint32_t slot = tgGlobalPromoBase + tgPromoOffsets[sg] + intraSgRank;
-			if ( slot < params.maxHeroPromotions ) {
-				a.flags = uint16_t( a.flags | kCrowdFlagPromotedHero );
-				a.state = CrowdStatePromotedHero;
-				FrontierHeroPromotionRecord rec;
-				rec.agentId = agentIds[s];
-				rec.gpuSlot = s;
-				rec.distToCameraCm = sqrt( max( distSq, 0.0f ) );
-				rec.lodTier = lod;
-				rec.agent = a;
-				outPromotions[slot] = rec;
+			const uint32_t candIdx = tgGlobalPromoBase + tgPromoOffsets[sg] + intraSgRank;
+			if ( candIdx < params.maxAgents ) {
+				const float dist = isfinite( distSq ) ? ( ( distSq > 0.0f ) ? sqrt( distSq ) : 0.0f ) : 1e30f;
+				outCandSlots[candIdx] = s;
+				outCandDistKeys[candIdx] = as_type<uint32_t>( dist );
 			}
 		}
 
-		// Dirty-only writeback avoids unnecessary 32B DRAM writes on steady-state frames!
-		if ( a.flags != oldFlags || a.state != oldState )
+		// Dirty-only LOD flag writeback (promotion flags are committed deterministically in Pass 4b).
+		if ( a.flags != oldFlags )
 			agents[s] = a;
+	}
+}
+
+inline bool promoCandGreater( uint32_t keyA, uint32_t idA, uint32_t slotA, uint32_t keyB, uint32_t idB,
+							  uint32_t slotB ) {
+	if ( keyA != keyB )
+		return keyA > keyB;
+	if ( idA != idB )
+		return idA > idB;
+	return slotA > slotB;
+}
+
+// ============================================================================
+// Pass 4b: Deterministic Priority-Ordered Hero Promotion Selection & Commit
+// Sorts ALL gathered hero candidates by (distToCameraCm ASC, agentId ASC, gpuSlot ASC)
+// BEFORE capping at maxHeroPromotions and BEFORE marking kCrowdFlagPromotedHero!
+// ============================================================================
+kernel void gpuCrowdSelectPromotions( device FrontierCrowdAgent* agents [[buffer( 0 )]],
+									  const device uint32_t* agentIds [[buffer( 1 )]],
+									  device uint32_t* candSlots [[buffer( 2 )]],
+									  device uint32_t* candDistKeys [[buffer( 3 )]],
+									  device FrontierHeroPromotionRecord* outPromotions [[buffer( 4 )]],
+									  device uint32_t* counters [[buffer( 5 )]],
+									  constant GpuCrowdSimParams& params [[buffer( 6 )]],
+									  uint tid [[thread_index_in_threadgroup]],
+									  uint tgSize [[threads_per_threadgroup]] ) {
+	threadgroup uint32_t sKeys[512];
+	threadgroup uint32_t sIds[512];
+	threadgroup uint32_t sSlots[512];
+
+	const uint32_t totalEligible = min( counters[0], params.agentCount );
+	if ( totalEligible == 0u )
+		return;
+
+	const uint32_t admitCount = min( totalEligible, params.maxHeroPromotions );
+	if ( tid == 0u ) {
+		counters[1] = ( totalEligible > params.maxHeroPromotions )
+						  ? ( totalEligible - params.maxHeroPromotions )
+						  : 0u;
+	}
+
+	if ( totalEligible <= 512u ) {
+		for ( uint32_t i = tid; i < totalEligible; i += tgSize ) {
+			const uint32_t slot = candSlots[i];
+			sSlots[i] = slot;
+			sKeys[i] = candDistKeys[i];
+			sIds[i] = agentIds[slot];
+		}
+		threadgroup_barrier( mem_flags::mem_threadgroup );
+
+		for ( uint32_t p = 1u; p < totalEligible; p <<= 1u ) {
+			const uint32_t blockMask = ~( ( p << 1u ) - 1u );
+			for ( uint32_t k = p; k > 0u; k >>= 1u ) {
+				for ( uint32_t a = tid; a < totalEligible - k; a += tgSize ) {
+					const bool isLeft = ( k == p ) ? ( ( a & k ) == 0u ) : ( ( a & k ) != 0u );
+					if ( isLeft && ( a & blockMask ) == ( ( a + k ) & blockMask ) ) {
+						const uint32_t b = a + k;
+						if ( promoCandGreater( sKeys[a], sIds[a], sSlots[a], sKeys[b], sIds[b], sSlots[b] ) ) {
+							const uint32_t tk = sKeys[a];
+							sKeys[a] = sKeys[b];
+							sKeys[b] = tk;
+							const uint32_t ti = sIds[a];
+							sIds[a] = sIds[b];
+							sIds[b] = ti;
+							const uint32_t ts = sSlots[a];
+							sSlots[a] = sSlots[b];
+							sSlots[b] = ts;
+						}
+					}
+				}
+				threadgroup_barrier( mem_flags::mem_threadgroup );
+			}
+		}
+
+		for ( uint32_t i = tid; i < admitCount; i += tgSize ) {
+			const uint32_t s = sSlots[i];
+			FrontierCrowdAgent a = agents[s];
+			a.flags = uint16_t( a.flags | kCrowdFlagPromotedHero );
+			a.state = CrowdStatePromotedHero;
+			agents[s] = a;
+
+			FrontierHeroPromotionRecord rec;
+			rec.agentId = sIds[i];
+			rec.gpuSlot = s;
+			rec.distToCameraCm = as_type<float>( sKeys[i] );
+			rec.lodTier = CrowdLodHero;
+			rec.agent = a;
+			outPromotions[i] = rec;
+		}
+	} else {
+		for ( uint32_t p = 1u; p < totalEligible; p <<= 1u ) {
+			const uint32_t blockMask = ~( ( p << 1u ) - 1u );
+			for ( uint32_t k = p; k > 0u; k >>= 1u ) {
+				for ( uint32_t a = tid; a < totalEligible - k; a += tgSize ) {
+					const bool isLeft = ( k == p ) ? ( ( a & k ) == 0u ) : ( ( a & k ) != 0u );
+					if ( isLeft && ( a & blockMask ) == ( ( a + k ) & blockMask ) ) {
+						const uint32_t b = a + k;
+						const uint32_t keyA = candDistKeys[a];
+						const uint32_t keyB = candDistKeys[b];
+						const uint32_t slotA = candSlots[a];
+						const uint32_t slotB = candSlots[b];
+						const uint32_t idA = agentIds[slotA];
+						const uint32_t idB = agentIds[slotB];
+						if ( promoCandGreater( keyA, idA, slotA, keyB, idB, slotB ) ) {
+							candDistKeys[a] = keyB;
+							candDistKeys[b] = keyA;
+							candSlots[a] = slotB;
+							candSlots[b] = slotA;
+						}
+					}
+				}
+				threadgroup_barrier( mem_flags::mem_device );
+			}
+		}
+
+		for ( uint32_t i = tid; i < admitCount; i += tgSize ) {
+			const uint32_t s = candSlots[i];
+			FrontierCrowdAgent a = agents[s];
+			a.flags = uint16_t( a.flags | kCrowdFlagPromotedHero );
+			a.state = CrowdStatePromotedHero;
+			agents[s] = a;
+
+			FrontierHeroPromotionRecord rec;
+			rec.agentId = agentIds[s];
+			rec.gpuSlot = s;
+			rec.distToCameraCm = as_type<float>( candDistKeys[i] );
+			rec.lodTier = CrowdLodHero;
+			rec.agent = a;
+			outPromotions[i] = rec;
+		}
 	}
 }

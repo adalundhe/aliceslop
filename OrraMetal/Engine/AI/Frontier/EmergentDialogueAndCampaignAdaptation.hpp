@@ -564,8 +564,6 @@ struct DialogueMemoryFootprint {
 	size_t cooldownAndConvBytes = 0u;
 	size_t totalBytes = 0u;
 	double bytesPerRuleAllIn = 0.0;
-	size_t ueReferenceBytes = 0u;
-	double reductionVsUe = 0.0;
 };
 
 class EmergentDialogueSystem {
@@ -1501,9 +1499,6 @@ public:
 		m.totalBytes = m.ruleAndCriteriaBytes + m.factTablesBytes + m.cooldownAndConvBytes;
 		const size_t ruleCap = std::max<size_t>( 1u, size_t( cfg_.defaultMaxRules ) );
 		m.bytesPerRuleAllIn = double( m.totalBytes ) / double( ruleCap );
-		m.ueReferenceBytes = ruleCap * size_t( cfg_.ueReferenceBytesPerRule );
-		m.reductionVsUe =
-			( m.totalBytes > 0u ) ? ( double( m.ueReferenceBytes ) / double( m.totalBytes ) ) : 0.0;
 		return m;
 	}
 };

@@ -3,14 +3,14 @@
 #define ORRA_UI_UI_ENGINE_H_INCLUDED
 
 // ============================================================================
-// Hardware-Accelerated Retained UI, Flexbox Layout & MSDF Vector Text ABI
+// Hardware-Accelerated Retained UI, Flexbox Layout & TrueType MSDF Vector Text
 //
 // Features:
 //  - Single-draw instanced Metal renderer (uiQuadVertex / uiQuadFragment)
 //  - Analytical AA rounded SDF boxes, crisp borders & drop shadows
 //  - Smooth analytical scissor clipping per hierarchy container
-//  - Multi-Channel Signed Distance Field (MSDF) glyph rendering for razor-sharp
-//    resolution-independent text at 4K/5K post-TAA
+//  - Real SFNT TrueType/OpenType Multi-Channel Signed Distance Field (MTSDF)
+//    glyph rendering via FontAndTextEngine for razor-sharp 4K/5K post-TAA text
 // ============================================================================
 
 #ifdef __METAL_VERSION__

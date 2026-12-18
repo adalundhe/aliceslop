@@ -1882,24 +1882,18 @@ void runM5MaxScorecard( id<MTLDevice> gpu, id<MTLCommandQueue> queue,
 
 	const double driverDelta1080Mb = double( vramAfter1080 - vramBefore ) / kMiB;
 
-	// Documented UE 5.9 baseline (Lumen Reflections Surface Cache + Global SDF + Screen Probes +
-	// Substrate Material Slabs + SSS + TSR History/Resurrection/Rejection + GTAO + Volumetric Fog):
-	constexpr double kUe59LumenReflMb = 300.0;
-	constexpr double kUe59Total1080Mb = 640.0;
-	constexpr double kUe59Total4kMb = 1180.0;
+	constexpr double kMaxReflVramMb = 30.0;
+	constexpr double kMaxTotal1080UnaliasedMb = 64.0;
+	constexpr double kMaxTotal4kUnaliasedMb = 118.0;
 
-	const double ratioReflVsUe59 = kUe59LumenReflMb / reflMb;
-	const double ratio1080Unaliased = kUe59Total1080Mb / unaliased1080Mb;
-	const double ratio1080Aliased = kUe59Total1080Mb / aliased1080Mb;
-	const double ratio4kUnaliased = kUe59Total4kMb / unaliased4kMb;
-	const double ratio4kAliased = kUe59Total4kMb / aliased4kMb;
-
-	need( ratioReflVsUe59 >= 10.0,
-		  "HybridReflections must use >= 10x less VRAM than UE 5.9 Lumen Reflections!" );
-	need( ratio1080Unaliased >= 10.0,
-		  "Full 1080p visuals stack must use >= 10x less VRAM than UE 5.9 (even unaliased)!" );
-	need( ratio4kUnaliased >= 10.0,
-		  "Full 4K (1080p->4K TSR) visuals stack must use >= 10x less VRAM than UE 5.9!" );
+	need( reflMb > 0.0 && reflMb <= kMaxReflVramMb,
+		  "HybridReflections VRAM exceeded standalone 30 MiB ceiling!" );
+	need( unaliased1080Mb <= kMaxTotal1080UnaliasedMb,
+		  "Full 1080p visuals stack exceeded standalone 64 MiB unaliased ceiling!" );
+	need( unaliased4kMb <= kMaxTotal4kUnaliasedMb,
+		  "Full 4K (1080p->4K TSR) visuals stack exceeded standalone 118 MiB unaliased ceiling!" );
+	need( aliased1080Mb <= unaliased1080Mb && aliased4kMb <= unaliased4kMb,
+		  "Aliased RenderGraph stack must not exceed unaliased VRAM!" );
 	need( medGtao < 0.15, "Half-res XeGTAO + Bent Normals latency exceeded < 0.15 ms target on M5 Max!" );
 
 	std::printf( "\n================================================================================\n"
@@ -1917,20 +1911,19 @@ void runM5MaxScorecard( id<MTLDevice> gpu, id<MTLCommandQueue> queue,
 				 "    ------------------------------------------------------------------------\n"
 				 "    TOTAL Default Visuals Stack (1080p / 4K TSR)          : %.3f ms / %.3f ms\n"
 				 "================================================================================\n"
-				 "  VRAM Efficiency vs. UE 5.9 (Actual MTLResource::allocatedSize + driver delta):\n"
-				 "    HybridReflections (960x540 RGBA16F/RG16F + 8B RT WL)  : %.2f MiB (%.1fx less than UE 5.9 "
-				 "Lumen Refl ~300 MiB)\n"
+				 "  Standalone VRAM Audit (Actual MTLResource::allocatedSize + driver delta):\n"
+				 "    HybridReflections (960x540 RGBA16F/RG16F + 8B RT WL)  : %.2f MiB (budget <= %.0f MiB)\n"
 				 "    AaaShadingModels  (1920x1080 RG11B10F SSS, 0 slabs)   : %.2f MiB\n"
 				 "    Gtao+Contact+TSR+Froxels (1080p / 4K Display)         : %.2f MiB / %.2f MiB\n"
 				 "    Driver currentAllocatedSize delta (1080p stack)       : %.2f MiB\n"
 				 "    ------------------------------------------------------------------------\n"
-				 "    1080p Stack: %.2f MiB unaliased (%.1fx < UE5.9) | %.2f MiB aliased (%.1fx < UE5.9)\n"
-				 "    4K TSR Stack: %.2f MiB unaliased (%.1fx < UE5.9) | %.2f MiB aliased (%.1fx < UE5.9)\n"
+				 "    1080p Stack: %.2f MiB unaliased (<= %.0f MiB) | %.2f MiB aliased\n"
+				 "    4K TSR Stack: %.2f MiB unaliased (<= %.0f MiB) | %.2f MiB aliased\n"
 				 "================================================================================\n",
 				 gpu.name.UTF8String, kRuns, medRefl, medAaaShade, medSss, medGtao, medContact, medTsr1080,
-				 medTsr4k, medFroxels, total1080Ms, total4kMs, reflMb, ratioReflVsUe59, aaaMb, gtao1080Mb,
-				 gtao4kMb, driverDelta1080Mb, unaliased1080Mb, ratio1080Unaliased, aliased1080Mb,
-				 ratio1080Aliased, unaliased4kMb, ratio4kUnaliased, aliased4kMb, ratio4kAliased );
+				 medTsr4k, medFroxels, total1080Ms, total4kMs, reflMb, kMaxReflVramMb, aaaMb, gtao1080Mb,
+				 gtao4kMb, driverDelta1080Mb, unaliased1080Mb, kMaxTotal1080UnaliasedMb, aliased1080Mb,
+				 unaliased4kMb, kMaxTotal4kUnaliasedMb, aliased4kMb );
 }
 
 } // namespace

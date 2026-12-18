@@ -339,12 +339,11 @@ engine::rigging::groom::GroomAndHairEngineConfig runSuite0() {
 		CHECK( gpuDisabled.residentGpuBytes() == 0u );
 	}
 
-	// Honest resident VRAM budget reconciliation for 100K procedural strands (persistent guides/FOM/voxels
-	// + bounded expanded staging window < 16 MiB, >= 10x leaner than UE 5.9 Groom!).
+	// Honest standalone resident VRAM budget reconciliation for 100K procedural strands (persistent
+	// guides/FOM/voxels + bounded expanded staging window < 16 MiB).
 	const GroomVramBudgetReport vramRep = defCfg.computeVramBudgetReport( 100000u );
 	const size_t vram100k = defCfg.estimateVramBytesForStrands( 100000u );
 	const double vramMiB = static_cast<double>( vram100k ) / ( 1024.0 * 1024.0 );
-	const double ueRatio = static_cast<double>( kUeGroom100kBaselineBytes ) / static_cast<double>( vram100k );
 	CHECK( vram100k == vramRep.residentTotalBytes );
 	CHECK( vramRep.proceduralStrandsRepresented == 100000u );
 	CHECK( vramRep.admittedExpandedStrands == defCfg.maxExpandedRenderedVertices / defCfg.maxVerticesPerStrand );
@@ -352,7 +351,6 @@ engine::rigging::groom::GroomAndHairEngineConfig runSuite0() {
 	CHECK( vramRep.unwindowedFullExpansionBytes > vramRep.residentTotalBytes );
 	CHECK( vram100k > 0u );
 	CHECK( vram100k < kGroomTarget100kVramCeilingBytes );
-	CHECK( ueRatio >= 10.0 );
 
 	// Live Metal 3.1 GPU ABI sizeof verification.
 	@autoreleasepool {
@@ -420,8 +418,8 @@ kernel void verifyGroomPodAbiSizes( device uint32_t* outSizes [[buffer(0)]], uin
 	}
 
 	std::printf( "[PASS] Suite 0: ABI (CPU+Metal 3.1) + Engine Config + Upward Overrides + 8 Negative Controls + "
-				 "Zero-Cost Disabled + 100K Procedural (%u Expanded Window) VRAM = %.2f MiB (%.1fx leaner than UE 5.9)\n",
-				 vramRep.admittedExpandedStrands, vramMiB, ueRatio );
+				 "Zero-Cost Disabled + 100K Procedural (%u Expanded Window) VRAM = %.2f MiB (< 16.0 MiB standalone)\n",
+				 vramRep.admittedExpandedStrands, vramMiB );
 	return defCfg;
 }
 

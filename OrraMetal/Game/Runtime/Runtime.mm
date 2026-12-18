@@ -610,12 +610,25 @@ struct Engine {
 	std::shared_ptr<const StrandStudy> strandStudy;
 	StrandHistory strandHistory;
 	Buf strandLinks = nil;
-	Buf guideFrames[3]{};
-	dispatch_semaphore_t guideReady[3]{};
-	unsigned guideSlot = 0;
-	unsigned activeGuideSlot = 0;
+	static constexpr unsigned kGuideSlots = 5u;
+	static constexpr unsigned kMaxHairSpans = 16u;
+	Buf guideFrames[kGuideSlots]{};
+	uint64_t guideSlotLastSubmit[kGuideSlots]{};
+	std::shared_ptr<std::atomic<uint64_t>> guideCompletedSubmit = std::make_shared<std::atomic<uint64_t>>( 0ull );
+	uint64_t guideSubmitCounter = 0;
+	unsigned guideNowSlot = 0;
+	unsigned guidePriorSlot = 0;
+	uint64_t guideNowGen = 0;
+	uint64_t guidePriorGen = 0;
 	Buf activeGuideBuffer = nil;
+	Buf activePriorGuideBuffer = nil;
 	size_t activeGuideBytes = 0;
+	id<MTLComputePipelineState> hizL1Pipe = nil, hizL2Pipe = nil;
+	id<MTLComputePipelineState> cullHairPipes[RibbonModes]{};
+	Tex hizL1 = nil, hizL2 = nil;
+	Buf culledHairIndices = nil;
+	Buf hairIndirectArgs = nil;
+	Buf hairIndirectTemplate = nil;
 	Tex crowns[3]{}, lengths[3]{};
     id<MTLComputePipelineState> shortArea, resolveShortArea, scatterCrown, resolveCrown;
     Buf shortBins, crownBins, crownSamplesBuf, crownBaseBuf, lengthsBaseBuf;
@@ -747,46 +760,101 @@ struct Engine {
 	}
 	void uploadStrands( Groom& g ) {
 		const size_t n = g.study->samples.size();
-		need( n && n * sizeof( StrandFrame ) <= gpu.maxBufferLength / 2, "Invalid guide count" );
+		need( n && n * sizeof( StrandFrame ) <= gpu.maxBufferLength, "Invalid guide count" );
 		strandLinks = upload( g.links, @"Material station and subdivision per knot" );
-		for ( unsigned i = 0; i < 3; ++i ) {
-			guideFrames[i] = [gpu newBufferWithLength:2 * n * sizeof( StrandFrame )
+		for ( unsigned i = 0; i < kGuideSlots; ++i ) {
+			guideFrames[i] = [gpu newBufferWithLength:n * sizeof( StrandFrame )
 											  options:MTLResourceStorageModeShared];
 			need( guideFrames[i] && guideFrames[i].contents, "Strand upload allocation" );
-			guideFrames[i].label = @"Current and prior material frames";
-			guideReady[i] = dispatch_semaphore_create( 1 );
+			guideFrames[i].label = @"Rotating single-frame strand guides";
+			guideSlotLastSubmit[i] = 0;
 		}
+		guideNowSlot = 0;
+		guidePriorSlot = 0;
+		guideNowGen = 0;
+		guidePriorGen = 0;
 		fprintf( stderr, "Hair %zu guides, %zu stations, %u fine roots, %zu bytes of bindings and poses\n",
 				 g.study->curves.size(), n, g.rootCurves,
-				 size_t( strandLinks.length ) + 3 * size_t( guideFrames[0].length ) );
+				 size_t( strandLinks.length ) + kGuideSlots * size_t( guideFrames[0].length ) );
+	}
+	void waitForGuideSlot( unsigned slot ) {
+		const uint64_t needed = guideSlotLastSubmit[slot];
+		if ( needed == 0 || guideCompletedSubmit->load( std::memory_order_acquire ) >= needed )
+			return;
+		const auto start = Clock::now();
+		while ( guideCompletedSubmit->load( std::memory_order_acquire ) < needed ) {
+			if ( seconds( start ) > 10.0 )
+				throw std::runtime_error( "Timed out awaiting strand upload" );
+			std::this_thread::yield();
+		}
 	}
 	void prepareGuideFrames() {
-		const unsigned slot = guideSlot++ % 3u;
-		const auto buffer = guideFrames[slot];
 		const auto now = strandHistory.current(), prior = strandHistory.previous();
 		const auto bytes = now.size_bytes();
-		need( bytes && bytes == prior.size_bytes() && 2 * bytes == buffer.length, "Incomplete strand sample" );
-		auto open = guideReady[slot];
-		if ( dispatch_semaphore_wait( open, dispatch_time( DISPATCH_TIME_NOW, 10 * NSEC_PER_SEC ) ) )
-			throw std::runtime_error( "Timed out awaiting strand upload" );
-		auto* out = static_cast<StrandFrame*>( buffer.contents );
-		std::memcpy( out, now.data(), bytes );
-		std::memcpy( out + now.size(), prior.data(), bytes );
-		activeGuideSlot = slot;
-		activeGuideBuffer = buffer;
+		need( bytes && bytes == prior.size_bytes() && bytes == guideFrames[0].length, "Incomplete strand sample" );
+		const uint64_t nowG = strandHistory.currentGeneration();
+		const uint64_t priorG = strandHistory.previousGeneration();
+		uint64_t uploadedBytes = 0;
+
+		if ( guideNowGen != 0 && guideNowGen == nowG && guidePriorGen == priorG ) {
+			// Exact same current & prior strand frames already resident on GPU: 0 B upload!
+		} else if ( guideNowGen != 0 && priorG == guideNowGen && nowG != guideNowGen ) {
+			// Normal motion frame: prior is ALREADY in guideFrames[guideNowSlot]! Upload ONLY now (50% cut!).
+			const unsigned nextSlot = ( guideNowSlot + 1u ) % kGuideSlots;
+			waitForGuideSlot( nextSlot );
+			std::memcpy( guideFrames[nextSlot].contents, now.data(), bytes );
+			guidePriorSlot = guideNowSlot;
+			guideNowSlot = nextSlot;
+			guidePriorGen = priorG;
+			guideNowGen = nowG;
+			uploadedBytes = bytes;
+		} else if ( priorG == nowG ) {
+			// Camera cut or first frame where prior == now: upload once and alias both bindings!
+			const unsigned nextSlot = ( guideNowSlot + 1u ) % kGuideSlots;
+			waitForGuideSlot( nextSlot );
+			std::memcpy( guideFrames[nextSlot].contents, now.data(), bytes );
+			guideNowSlot = nextSlot;
+			guidePriorSlot = nextSlot;
+			guideNowGen = nowG;
+			guidePriorGen = priorG;
+			uploadedBytes = bytes;
+		} else {
+			// Non-consecutive history jump: upload both prior and now into consecutive free slots.
+			const unsigned pSlot = ( guideNowSlot + 1u ) % kGuideSlots;
+			const unsigned nSlot = ( pSlot + 1u ) % kGuideSlots;
+			waitForGuideSlot( pSlot );
+			waitForGuideSlot( nSlot );
+			std::memcpy( guideFrames[pSlot].contents, prior.data(), bytes );
+			std::memcpy( guideFrames[nSlot].contents, now.data(), bytes );
+			guidePriorSlot = pSlot;
+			guideNowSlot = nSlot;
+			guidePriorGen = priorG;
+			guideNowGen = nowG;
+			uploadedBytes = 2ull * bytes;
+		}
+
+		activeGuideBuffer = guideFrames[guideNowSlot];
+		activePriorGuideBuffer = guideFrames[guidePriorSlot];
 		activeGuideBytes = bytes;
-		if ( cpuScopeClock && cpuScopeClock->initialized() ) {
-			cpuScopeClock->recordCpuUploadBytes( 2ull * bytes );
+		if ( cpuScopeClock && cpuScopeClock->initialized() && uploadedBytes > 0 ) {
+			cpuScopeClock->recordCpuUploadBytes( uploadedBytes );
 		}
 	}
 	void bindStrands( Command cmd, id<MTLRenderCommandEncoder> e ) {
-		auto open = guideReady[activeGuideSlot];
+		const uint64_t submitId = ++guideSubmitCounter;
+		guideSlotLastSubmit[guideNowSlot] = submitId;
+		guideSlotLastSubmit[guidePriorSlot] = submitId;
+		auto completed = guideCompletedSubmit;
 		[cmd addCompletedHandler:^( id<MTLCommandBuffer> ) {
-		  dispatch_semaphore_signal( open );
+		  uint64_t prev = completed->load( std::memory_order_relaxed );
+		  while ( prev < submitId &&
+				  !completed->compare_exchange_weak( prev, submitId, std::memory_order_release,
+													 std::memory_order_relaxed ) ) {
+		  }
 		}];
 		[e setVertexBuffer:strandLinks offset:0 atIndex:4];
 		[e setVertexBuffer:activeGuideBuffer offset:0 atIndex:8];
-		[e setVertexBuffer:activeGuideBuffer offset:activeGuideBytes atIndex:9];
+		[e setVertexBuffer:activePriorGuideBuffer offset:0 atIndex:9];
 	}
 	void uploadCrown( const Groom& g ) {
         static_assert( CrownSide == 64 );
@@ -1291,7 +1359,10 @@ struct Engine {
 			Constants values{ Constant::makeUInt( 0, mode ) };
 			filaments[mode] = make( @"strandPacked", @"silk", { rgba, rgba, rgba, rgba, rgba, rgba }, true,
 									FibrePass::Accumulate, 1, values );
+			cullHairPipes[mode] = pipelines->compute( @"cullHairRibbonsKernel", values );
 		}
+		hizL1Pipe = pipelines->compute( @"hizMinDepthL1" );
+		hizL2Pipe = pipelines->compute( @"hizMinDepthL2" );
 		brows=make(@"browFibre", @"silk", {rgba,rgba,rgba,rgba,rgba,rgba},true,FibrePass::Accumulate);
         down=make(@"downFibre", @"silk", {rgba,rgba,rgba,rgba,rgba,rgba},true,FibrePass::Accumulate);
         lashes =
@@ -1483,6 +1554,30 @@ struct Engine {
 		hair.indices = upload( g.indices, @"Ribbon connectivity" );
 		farHair.count = uint32_t( g.distant.size() );
 		farHair.indices = upload( g.distant, @"Subpixel ribbon connectivity" );
+		{
+			const size_t maxIdx = std::max<size_t>( hair.count, farHair.count );
+			culledHairIndices = [gpu newBufferWithLength:maxIdx * sizeof( uint32_t )
+												 options:MTLResourceStorageModePrivate];
+			need( culledHairIndices != nil, "GPU culled hair index buffer allocation failed" );
+			culledHairIndices.label = @"Hi-Z culled hair ribbon indices";
+
+			std::array<MTLDrawIndexedPrimitivesIndirectArguments, kMaxHairSpans> tmpl{};
+			for ( auto& a : tmpl ) {
+				a.indexCount = 0u;
+				a.instanceCount = 1u;
+				a.indexStart = 0u;
+				a.baseVertex = 0;
+				a.baseInstance = 0u;
+			}
+			hairIndirectTemplate = [gpu newBufferWithBytes:tmpl.data()
+													length:sizeof( tmpl )
+												   options:MTLResourceStorageModeShared];
+			hairIndirectArgs = [gpu newBufferWithLength:sizeof( tmpl )
+												options:MTLResourceStorageModePrivate];
+			need( hairIndirectTemplate != nil && hairIndirectArgs != nil,
+				  "GPU hair indirect draw buffer allocation failed" );
+			hairIndirectArgs.label = @"Hi-Z culled hair indirect args";
+		}
 		cast.load();
 		casterBounds.build( cast.mesh );
 		actors = uploadMesh( cast.mesh, @"Witnesses" );
@@ -1553,6 +1648,29 @@ struct Engine {
 		height = h;
 		cut = true;
 		depth = texture( z32, @"Camera depth" );
+		{
+			const NSUInteger l1W = ( NSUInteger( w ) + 3u ) / 4u;
+			const NSUInteger l1H = ( NSUInteger( h ) + 3u ) / 4u;
+			const NSUInteger l2W = ( l1W + 3u ) / 4u;
+			const NSUInteger l2H = ( l1H + 3u ) / 4u;
+			MTLTextureDescriptor* hd1 = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatR32Float
+																						   width:l1W
+																						  height:l1H
+																					   mipmapped:NO];
+			hd1.storageMode = MTLStorageModePrivate;
+			hd1.usage = MTLTextureUsageShaderRead | MTLTextureUsageShaderWrite;
+			hizL1 = [gpu newTextureWithDescriptor:hd1];
+			MTLTextureDescriptor* hd2 = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatR32Float
+																						   width:l2W
+																						  height:l2H
+																					   mipmapped:NO];
+			hd2.storageMode = MTLStorageModePrivate;
+			hd2.usage = MTLTextureUsageShaderRead | MTLTextureUsageShaderWrite;
+			hizL2 = [gpu newTextureWithDescriptor:hd2];
+			need( hizL1 != nil && hizL2 != nil, "Hi-Z min-depth pyramid allocation failed" );
+			hizL1.label = @"Reverse-Z Hi-Z L1 (4x4 min)";
+			hizL2.label = @"Reverse-Z Hi-Z L2 (16x16 min)";
+		}
 		if ( samples > 1 ) {
 			sampleDepth = texture( z32, @"Sample depth", 0, false, true, samples );
 			sampleColor = texture( rgba, @"Sample radiance", 0, false, true, samples );
@@ -2944,6 +3062,94 @@ struct Engine {
 		[e setDepthStencilState:writeDepth];
 		[e endEncoding];
 		cmd = split( 3, cmd );
+		const Batch& strands = hairStage == RibbonLayout::wideStage ? farHair : hair;
+		// Include the last contact on the previous pose for motion vectors.
+		const bool loaded = crownActive( temples.now.support ) || crownActive( temples.prev.support );
+		const M4 headNowM = simd_mul( view.now.model, view.now.bones[2] );
+		const V3 headCenter = headNowM.columns[3].xyz;
+		const Visibility camVol( view.now.clip );
+		const bool headVisible = camVol.intersects( headCenter - V3{ 115.f, 115.f, 115.f },
+													headCenter + V3{ 115.f, 115.f, 115.f } );
+		const bool faceVisible = headVisible && camVol.intersects( headCenter - V3{ 28.f, 28.f, 28.f },
+																   headCenter + V3{ 28.f, 28.f, 28.f } );
+
+		struct HairSpanRec {
+			RibbonMotion mode;
+			uint32_t first;
+			uint32_t count;
+		};
+		std::array<HairSpanRec, kMaxHairSpans> activeSpans{};
+		uint32_t activeSpanCount = 0u;
+		if ( headVisible ) {
+			ribbons.visit( hairStage, loaded, [&]( RibbonMotion mode, uint32_t first, uint32_t count ) {
+				need( activeSpanCount < kMaxHairSpans && ( count % 6u ) == 0u, "Invalid hair ribbon span" );
+				activeSpans[activeSpanCount++] = { mode, first, count };
+			} );
+			// Build conservative Reverse-Z Hi-Z min-depth pyramid and GPU-cull off-frustum
+			// and skull/opaque-occluded hair ribbon quads into per-span indirect draw args.
+			{
+				auto resetBlit = [cmd blitCommandEncoder];
+				resetBlit.label = @"Reset hair indirect draw args";
+				[resetBlit copyFromBuffer:hairIndirectTemplate
+							 sourceOffset:0
+								 toBuffer:hairIndirectArgs
+						destinationOffset:0
+									 size:hairIndirectTemplate.length];
+				[resetBlit endEncoding];
+
+				auto cullEnc = [cmd computeCommandEncoder];
+				cullEnc.label = @"Hi-Z pyramid & GPU hair ribbon culling";
+				[cullEnc setComputePipelineState:hizL1Pipe];
+				[cullEnc setTexture:depth atIndex:0];
+				[cullEnc setTexture:hizL1 atIndex:1];
+				[cullEnc dispatchThreads:MTLSizeMake( hizL1.width, hizL1.height, 1 )
+				   threadsPerThreadgroup:MTLSizeMake( 16, 16, 1 )];
+
+				[cullEnc setComputePipelineState:hizL2Pipe];
+				[cullEnc setTexture:hizL1 atIndex:0];
+				[cullEnc setTexture:hizL2 atIndex:1];
+				[cullEnc dispatchThreads:MTLSizeMake( hizL2.width, hizL2.height, 1 )
+				   threadsPerThreadgroup:MTLSizeMake( 8, 8, 1 )];
+
+				struct HairCullParamsHost {
+					uint32_t firstIndex;
+					uint32_t quadCount;
+					uint32_t spanSlot;
+					uint32_t pad0;
+					M4 headNow;
+				};
+				static_assert( sizeof( HairCullParamsHost ) == 80u );
+
+				[cullEnc setBuffer:hair.vertices offset:0 atIndex:0];
+				[cullEnc setBytes:&view length:sizeof view atIndex:1];
+				[cullEnc setBuffer:strandDyes offset:0 atIndex:2];
+				[cullEnc setBytes:static_cast<const TemplePose*>( &temples.now )
+						   length:sizeof( TemplePose )
+						  atIndex:3];
+				[cullEnc setBuffer:strandLinks offset:0 atIndex:4];
+				[cullEnc setBytes:&temples.now.support length:sizeof( CrownPair ) atIndex:6];
+				[cullEnc setBuffer:activeGuideBuffer offset:0 atIndex:8];
+				[cullEnc setBuffer:strands.indices offset:0 atIndex:9];
+				[cullEnc setBuffer:culledHairIndices offset:0 atIndex:10];
+				[cullEnc setBuffer:hairIndirectArgs offset:0 atIndex:11];
+				[cullEnc setTexture:hizL1 atIndex:0];
+				[cullEnc setTexture:hizL2 atIndex:1];
+
+				for ( uint32_t s = 0u; s < activeSpanCount; ++s ) {
+					const auto& sp = activeSpans[s];
+					const uint32_t quads = sp.count / 6u;
+					if ( quads == 0u )
+						continue;
+					const HairCullParamsHost cp{ sp.first, quads, s, 0u, headNowM };
+					[cullEnc setComputePipelineState:cullHairPipes[sp.mode]];
+					[cullEnc setBytes:&cp length:sizeof cp atIndex:12];
+					[cullEnc dispatchThreads:MTLSizeMake( quads, 1, 1 )
+					   threadsPerThreadgroup:MTLSizeMake( 256, 1, 1 )];
+				}
+				[cullEnc endEncoding];
+			}
+		}
+
 		pass = [MTLRenderPassDescriptor renderPassDescriptor];
 		pass.depthAttachment.texture = depth;
 		pass.depthAttachment.loadAction = MTLLoadActionLoad;
@@ -2960,66 +3166,78 @@ struct Engine {
 			passClock->render( passTicket, ::game::orra::runtime::StageFibreIntegrationV, pass );
 		e = encoder( cmd, pass, filaments[RibbonRear], @"Fibre integration" );
 		[e setDepthStencilState:readDepth];
-		[e setVertexBuffer:hair.vertices offset:0 atIndex:0];
-		[e setVertexBuffer:strandDyes offset:0 atIndex:2];
-		[e setVertexBytes:static_cast<const TemplePose*>( &temples.now ) length:sizeof( TemplePose ) atIndex:3];
-		[e setVertexBytes:static_cast<const TemplePose*>( &temples.prev )
-				   length:sizeof( TemplePose )
-				  atIndex:5];
-		[e setVertexBytes:&temples.now.support length:sizeof( CrownPair ) atIndex:6];
-		[e setVertexBytes:&temples.prev.support length:sizeof( CrownPair ) atIndex:7];
-		bindStrands( cmd, e );
-		[e setFragmentTexture:depthLight atIndex:0];
-		[e setFragmentTexture:windowDepth atIndex:1];
-		[e setFragmentTexture:moonDepth atIndex:2];
-		[e setFragmentTexture:otherLight atIndex:3];
-		[e setFragmentTexture:nearMoon atIndex:4];
-		[e setFragmentTexture:nearWindow atIndex:5];
-		[e setFragmentTexture:district.bounce atIndex:6];
-		[e setFragmentBuffer:district.transfer offset:0 atIndex:14];
-		[e setFragmentTexture:district.heavens atIndex:42];
-		[e setFragmentTexture:district.gas atIndex:9];
-		[e setFragmentTexture:dischargeMap() atIndex:10];
-		[e setFragmentTexture:district.cover atIndex:11];
-		[e setFragmentBytes:&localShadows length:sizeof localShadows atIndex:3];
-		const Batch& strands = hairStage == RibbonLayout::wideStage ? farHair : hair;
-		// Include the last contact on the previous pose for motion vectors.
-		const bool loaded = crownActive( temples.now.support ) || crownActive( temples.prev.support );
-		ribbons.visit( hairStage, loaded, [&]( RibbonMotion mode, uint32_t first, uint32_t count ) {
-			[e setRenderPipelineState:filaments[mode]];
-			[e drawIndexedPrimitives:MTLPrimitiveTypeTriangle
-						  indexCount:count
-						   indexType:MTLIndexTypeUInt32
-						 indexBuffer:strands.indices
-				   indexBufferOffset:sizeof( uint32_t ) * first];
-		} );
-		[e setVertexBuffer:surface.solved offset:0 atIndex:2];
-        [e setRenderPipelineState:brows];
-        [e setVertexBuffer:browRows offset:0 atIndex:0];
-        [e setFrontFacingWinding:MTLWindingCounterClockwise];
-        [e setCullMode:MTLCullModeBack];
-        [e drawIndexedPrimitives:MTLPrimitiveTypeTriangle indexCount:browIndices indexType:MTLIndexTypeUInt16 indexBuffer:browRings indexBufferOffset:0 instanceCount:browCount];
-        [e setCullMode:MTLCullModeNone];
-        [e setFrontFacingWinding:MTLWindingClockwise];
-        [e setRenderPipelineState:down];
-        [e setVertexBuffer:downRows offset:0 atIndex:0];
-        [e drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:6 instanceCount:downCount];
-        [e setRenderPipelineState:lashes];
-		[e setVertexBuffer:lashRows offset:0 atIndex:0];
-		[e setVertexBuffer:lashSeeds offset:0 atIndex:3];
-		[e setVertexBuffer:surface.solved offset:0 atIndex:2];
-		[e drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:26 instanceCount:lashCount];
-		[e setRenderPipelineState:fibreLight];
-		const V4 fibreFilm = rig.surface().film();
-		[e setFragmentBytes:&fibreFilm length:sizeof fibreFilm atIndex:13];
-		[e setFragmentTexture:fields.upper atIndex:43];
-		[e setFragmentTexture:fields.outer atIndex:44];
-		// Fibre light is fullscreen. Transparent chords clip against scene Z
-		// explicitly and may straddle the opaque plane.
-		[e setDepthStencilState:noDepth];
+		if ( headVisible ) {
+			[e setVertexBuffer:hair.vertices offset:0 atIndex:0];
+			[e setVertexBuffer:strandDyes offset:0 atIndex:2];
+			[e setVertexBytes:static_cast<const TemplePose*>( &temples.now )
+					   length:sizeof( TemplePose )
+					  atIndex:3];
+			[e setVertexBytes:static_cast<const TemplePose*>( &temples.prev )
+					   length:sizeof( TemplePose )
+					  atIndex:5];
+			[e setVertexBytes:&temples.now.support length:sizeof( CrownPair ) atIndex:6];
+			[e setVertexBytes:&temples.prev.support length:sizeof( CrownPair ) atIndex:7];
+			bindStrands( cmd, e );
+			[e setFragmentTexture:depthLight atIndex:0];
+			[e setFragmentTexture:windowDepth atIndex:1];
+			[e setFragmentTexture:moonDepth atIndex:2];
+			[e setFragmentTexture:otherLight atIndex:3];
+			[e setFragmentTexture:nearMoon atIndex:4];
+			[e setFragmentTexture:nearWindow atIndex:5];
+			[e setFragmentTexture:district.bounce atIndex:6];
+			[e setFragmentBuffer:district.transfer offset:0 atIndex:14];
+			[e setFragmentTexture:district.heavens atIndex:42];
+			[e setFragmentTexture:district.gas atIndex:9];
+			[e setFragmentTexture:dischargeMap() atIndex:10];
+			[e setFragmentTexture:district.cover atIndex:11];
+			[e setFragmentBytes:&localShadows length:sizeof localShadows atIndex:3];
+			for ( uint32_t s = 0u; s < activeSpanCount; ++s ) {
+				const auto& sp = activeSpans[s];
+				[e setRenderPipelineState:filaments[sp.mode]];
+				[e drawIndexedPrimitives:MTLPrimitiveTypeTriangle
+							   indexType:MTLIndexTypeUInt32
+							 indexBuffer:culledHairIndices
+					   indexBufferOffset:sizeof( uint32_t ) * sp.first
+						  indirectBuffer:hairIndirectArgs
+					indirectBufferOffset:sizeof( MTLDrawIndexedPrimitivesIndirectArguments ) * s];
+			}
+			if ( faceVisible ) {
+				[e setVertexBuffer:surface.solved offset:0 atIndex:2];
+				[e setRenderPipelineState:brows];
+				[e setVertexBuffer:browRows offset:0 atIndex:0];
+				[e setFrontFacingWinding:MTLWindingCounterClockwise];
+				[e setCullMode:MTLCullModeBack];
+				[e drawIndexedPrimitives:MTLPrimitiveTypeTriangle
+							  indexCount:browIndices
+							   indexType:MTLIndexTypeUInt16
+							 indexBuffer:browRings
+					   indexBufferOffset:0
+						   instanceCount:browCount];
+				[e setCullMode:MTLCullModeNone];
+				[e setFrontFacingWinding:MTLWindingClockwise];
+				[e setRenderPipelineState:down];
+				[e setVertexBuffer:downRows offset:0 atIndex:0];
+				[e drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:6 instanceCount:downCount];
+				[e setRenderPipelineState:lashes];
+				[e setVertexBuffer:lashRows offset:0 atIndex:0];
+				[e setVertexBuffer:lashSeeds offset:0 atIndex:3];
+				[e setVertexBuffer:surface.solved offset:0 atIndex:2];
+				[e drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:26 instanceCount:lashCount];
+			}
+			[e setRenderPipelineState:fibreLight];
+			const V4 fibreFilm = rig.surface().film();
+			[e setFragmentBytes:&fibreFilm length:sizeof fibreFilm atIndex:13];
+			[e setFragmentTexture:fields.upper atIndex:43];
+			[e setFragmentTexture:fields.outer atIndex:44];
+			// Fibre light is fullscreen. Transparent chords clip against scene Z
+			// explicitly and may straddle the opaque plane.
+			[e setDepthStencilState:noDepth];
 
-		[e setFragmentBytes:&inverse length:sizeof inverse atIndex:2];
-		[e drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
+			[e setFragmentBytes:&inverse length:sizeof inverse atIndex:2];
+			[e drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
+		} else {
+			[e setDepthStencilState:noDepth];
+		}
 		drawVolumes( cmd, e );
 		if ( particleCounts.transparent || physicsPages[physicsSlot].fieldCount ) {
 			[e setRenderPipelineState:orderVolumes];
@@ -3875,6 +4093,46 @@ static void runBenchmarkRoute( Engine& game, int framesPerScene, int w, int h, c
 	const auto useSnap = ::engine::core::platform::ModuleUseRegistry::instance().stats();
 	fprintf( stderr, "=== Live ModuleUseRegistry: %u active ran Engine modules ===\n",
 			 useSnap.activeSlots );
+	{
+		std::error_code ec;
+		const std::filesystem::path receiptDir = "Saved/OrraMetal/AdoptionReceipts";
+		std::filesystem::create_directories( receiptDir, ec );
+		if ( !ec ) {
+			std::ofstream rf( receiptDir / "saint_orra_live.json", std::ios::binary | std::ios::trunc );
+			if ( rf ) {
+				std::string cfgArray = "[";
+				if ( game.configRegistry ) {
+					const auto srcs = game.configRegistry->sourceSnapshot();
+					std::vector<std::string> cfgPaths;
+					cfgPaths.reserve( srcs.size() );
+					for ( const auto& src : srcs ) {
+						if ( !src.module.empty() ) {
+							cfgPaths.push_back( src.module.generic_string() );
+						}
+						for ( const auto& inp : src.inputs ) {
+							if ( !inp.file.empty() ) {
+								cfgPaths.push_back( inp.file.generic_string() );
+							}
+						}
+					}
+					std::sort( cfgPaths.begin(), cfgPaths.end() );
+					cfgPaths.erase( std::unique( cfgPaths.begin(), cfgPaths.end() ), cfgPaths.end() );
+					for ( size_t i = 0u; i < cfgPaths.size(); ++i ) {
+						if ( i > 0u ) {
+							cfgArray.append( ", " );
+						}
+						::engine::core::platform::detail::use_registry::appendEscapedJsonString(
+							cfgArray, cfgPaths[i] );
+					}
+				}
+				cfgArray.push_back( ']' );
+				rf << "{\n  \"schema_version\": 1,\n  \"subject\": \"SaintOrra\",\n  \"configs\": "
+				   << cfgArray << ",\n  \"modules\": "
+				   << ::engine::core::platform::ModuleUseRegistry::instance().exportModulesJsonArray()
+				   << "\n}\n";
+			}
+		}
+	}
 
 	if ( !outJsonPath.empty() ) {
 		BenchmarkBaselineStoreConfig saveCfg = *storeCfg;

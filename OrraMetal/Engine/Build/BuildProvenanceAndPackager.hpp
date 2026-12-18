@@ -2728,7 +2728,7 @@ public:
 
 	// Cached units include inferred link inputs. Changing how those are
 	// computed must invalidate the recipe even when the object is current.
-	static constexpr std::string_view linkDiscoveryVersion = "umbrella-framework-v1";
+	static constexpr std::string_view linkDiscoveryVersion = "umbrella-framework-v2";
 
 	// Clang records paths inside an umbrella, e.g. CoreServices.framework/
 	// Frameworks/AE.framework/Headers/AE.h. Only the outer framework is
@@ -2745,10 +2745,12 @@ public:
 				const size_t slashBefore = path.rfind( '/', fwPos );
 				const size_t nameStart = ( slashBefore == std::string::npos ) ? 0u : ( slashBefore + 1u );
 				std::string fwName = path.substr( nameStart, fwPos - nameStart );
-				// The SDK also exposes direct vecLib and vImage header paths,
-				// but clients link to the public Accelerate umbrella.
+				// The SDK also exposes direct vecLib/vImage and CoreAudioTypes header paths,
+				// but clients link to their public Accelerate / CoreAudio umbrellas.
 				if ( fwName == "vecLib" || fwName == "vImage" )
 					fwName = "Accelerate";
+				else if ( fwName == "CoreAudioTypes" )
+					fwName = "CoreAudio";
 				if ( !fwName.empty() && !kExcludedFrameworks.contains( fwName ) )
 					frameworks.insert( fwName );
 			}

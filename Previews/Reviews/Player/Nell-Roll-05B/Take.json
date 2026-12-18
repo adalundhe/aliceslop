@@ -1,0 +1,31 @@
+{
+  "application": "ed1a415badcde6f00a8349e32ea22be05afcf6c369fda018f8f37d95f4d4a438",
+  "movie": "3eb23134424afb088a5436aeb46b762c6aad49f71b1e12696eac3e3c4d0ffdc2",
+  "evidence": "67bc7942c87a430fd2ffe32e7bf9d4294a0418b8a6228d782d3028a7be25b9fd",
+  "release": "f461ce7443ec709e61a22a975f2fb0bb2975eb5bbf9a8c51680ed88500478e63",
+  "route": "dodge-back",
+  "shot": "81dd294c13fcf2278506266a7cb35596264d55eb539b6d56bf4d1d83145baff4",
+  "take": "41a4d2d17836fcc8fce183da1d968d16100f537ead7e17bb844df6b9b5724370",
+  "arguments": [
+    "--player-route",
+    "dodge-back",
+    "--yaw",
+    "-1.36",
+    "--zoom",
+    "1.26",
+    "--ev",
+    ".17",
+    "--rays",
+    "software",
+    "--width",
+    "1920",
+    "--frames",
+    "300"
+  ],
+  "commandTape": "87854be0c59b36c64ec899ceb338f415b6ebd23c5300db07b50f5649c993e961",
+  "frames": 300,
+  "rate": 60,
+  "stereoPairs": 240000,
+  "wireProof": "4662e99a6f346d004a363548a2c78e9f3c8af0f4576836f61864fabb174ab17b",
+  "matchedMotorAndPoseTicks": 600
+}

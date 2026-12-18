@@ -557,11 +557,16 @@ private:
 // actions, and minimal MTLFence synchronization.
 class PassResources {
 public:
+	static constexpr uint32_t kMaxEventTrackedFences = 512u;
+
 	PassResources( const std::vector<id<MTLTexture>>& textures,
 				   const std::vector<TransientAllocationInfo>& allocs, const std::vector<id<MTLFence>>& fences,
-				   const PassSyncInfo& sync, uint32_t currentSortedIndex ) noexcept
+				   const PassSyncInfo& sync, uint32_t currentSortedIndex,
+				   std::array<uint64_t, 8>* eventSatisfiedFences = nullptr, id<MTLEvent> barrierEvent = nil,
+				   uint64_t* barrierEventValue = nullptr ) noexcept
 		: textures_( textures ), allocs_( allocs ), fences_( fences ), sync_( sync ),
-		  sortedIndex_( currentSortedIndex ) {}
+		  sortedIndex_( currentSortedIndex ), eventSatisfiedFences_( eventSatisfiedFences ),
+		  barrierEvent_( barrierEvent ), barrierEventValue_( barrierEventValue ) {}
 
 	id<MTLTexture> texture( TextureHandle h ) const noexcept {
 		if ( !h.valid() || h.id >= textures_.size() ) {
@@ -618,13 +623,70 @@ public:
 		att.storeAction = recommendedStoreAction( h, isExported );
 	}
 
+	[[nodiscard]] bool isFenceEventSatisfied( uint32_t fenceIdx ) const noexcept {
+		if ( eventSatisfiedFences_ == nullptr || fenceIdx >= kMaxEventTrackedFences ) {
+			return false;
+		}
+		return ( ( *eventSatisfiedFences_ )[fenceIdx >> 6u] & ( 1ull << ( fenceIdx & 63u ) ) ) != 0ull;
+	}
+
+	void markFenceEventSatisfied( uint32_t fenceIdx ) const noexcept {
+		if ( eventSatisfiedFences_ != nullptr && fenceIdx < kMaxEventTrackedFences ) {
+			( *eventSatisfiedFences_ )[fenceIdx >> 6u] |= ( 1ull << ( fenceIdx & 63u ) );
+		}
+	}
+
+	// GPU-only command-buffer memory+execution barrier (MTLEvent signal+wait, 0 CPU stalls, 0 VRAM).
+	// Orders ALL previously encoded commands (compute, render, blit, MetalFX) before subsequent
+	// commands and flushes untracked placement MTLHeap writes to device memory.
+	void encodeEventBarrier( id<MTLCommandBuffer> cmd ) const noexcept {
+		if ( cmd == nil || barrierEvent_ == nil || barrierEventValue_ == nullptr ) {
+			return;
+		}
+		const uint64_t v = ++( *barrierEventValue_ );
+		[cmd encodeSignalEvent:barrierEvent_ value:v];
+		[cmd encodeWaitForEvent:barrierEvent_ value:v];
+	}
+
+	void encodeEventBarrierWait( id<MTLCommandBuffer> cmd ) const noexcept {
+		if ( cmd == nil || barrierEvent_ == nil || barrierEventValue_ == nullptr ) {
+			return;
+		}
+		encodeEventBarrier( cmd );
+		for ( uint32_t i = 0u; i < sync_.waitFenceCount; ++i ) {
+			markFenceEventSatisfied( sync_.waitFenceIndices[i] );
+		}
+	}
+
+	void encodeEventBarrierAndMarkSignaled( id<MTLCommandBuffer> cmd ) const noexcept {
+		if ( cmd == nil || barrierEvent_ == nil || barrierEventValue_ == nullptr ) {
+			return;
+		}
+		encodeEventBarrier( cmd );
+		for ( uint32_t i = 0u; i < sync_.waitFenceCount; ++i ) {
+			markFenceEventSatisfied( sync_.waitFenceIndices[i] );
+		}
+		if ( sync_.signalFenceIndex != UINT32_MAX ) {
+			if ( sync_.signalFenceIndex < kMaxEventTrackedFences ) {
+				markFenceEventSatisfied( sync_.signalFenceIndex );
+			} else if ( sync_.signalFenceIndex < fences_.size() && fences_[sync_.signalFenceIndex] != nil ) {
+				id<MTLComputeCommandEncoder> fb = [cmd computeCommandEncoder];
+				if ( fb != nil ) {
+					[fb updateFence:fences_[sync_.signalFenceIndex]];
+					[fb endEncoding];
+				}
+			}
+			signaled_ = true;
+		}
+	}
+
 	void beginSync( id<MTLComputeCommandEncoder> enc ) const noexcept {
 		if ( enc == nil ) {
 			return;
 		}
 		for ( uint32_t i = 0u; i < sync_.waitFenceCount; ++i ) {
 			const uint32_t fi = sync_.waitFenceIndices[i];
-			if ( fi < fences_.size() && fences_[fi] != nil ) {
+			if ( fi < fences_.size() && fences_[fi] != nil && !isFenceEventSatisfied( fi ) ) {
 				[enc waitForFence:fences_[fi]];
 			}
 		}
@@ -649,7 +711,7 @@ public:
 		}
 		for ( uint32_t i = 0u; i < sync_.waitFenceCount; ++i ) {
 			const uint32_t fi = sync_.waitFenceIndices[i];
-			if ( fi < fences_.size() && fences_[fi] != nil ) {
+			if ( fi < fences_.size() && fences_[fi] != nil && !isFenceEventSatisfied( fi ) ) {
 				[enc waitForFence:fences_[fi] beforeStages:waitStages];
 			}
 		}
@@ -673,7 +735,7 @@ public:
 		}
 		for ( uint32_t i = 0u; i < sync_.waitFenceCount; ++i ) {
 			const uint32_t fi = sync_.waitFenceIndices[i];
-			if ( fi < fences_.size() && fences_[fi] != nil ) {
+			if ( fi < fences_.size() && fences_[fi] != nil && !isFenceEventSatisfied( fi ) ) {
 				[enc waitForFence:fences_[fi]];
 			}
 		}
@@ -696,8 +758,15 @@ public:
 	}
 	bool hasSignalFence() const noexcept { return sync_.signalFenceIndex != UINT32_MAX; }
 	uint32_t signalFenceIndex() const noexcept { return sync_.signalFenceIndex; }
+	[[nodiscard]] id<MTLFence> signalFence() const noexcept {
+		return ( sync_.signalFenceIndex != UINT32_MAX && sync_.signalFenceIndex < fences_.size() )
+				   ? fences_[sync_.signalFenceIndex]
+				   : nil;
+	}
+	void markSignaled() const noexcept { signaled_ = true; }
 	void waitSingleFence( id<MTLComputeCommandEncoder> enc, uint32_t fenceIdx ) const noexcept {
-		if ( enc != nil && fenceIdx < fences_.size() && fences_[fenceIdx] != nil ) {
+		if ( enc != nil && fenceIdx < fences_.size() && fences_[fenceIdx] != nil &&
+			 !isFenceEventSatisfied( fenceIdx ) ) {
 			[enc waitForFence:fences_[fenceIdx]];
 		}
 	}
@@ -709,6 +778,9 @@ private:
 	const std::vector<id<MTLFence>>& fences_;
 	const PassSyncInfo& sync_;
 	uint32_t sortedIndex_ = 0u;
+	std::array<uint64_t, 8>* eventSatisfiedFences_ = nullptr;
+	id<MTLEvent> barrierEvent_ = nil;
+	uint64_t* barrierEventValue_ = nullptr;
 	mutable bool signaled_ = false;
 };
 
@@ -786,6 +858,8 @@ public:
 				slot.cachedTopologyHash = 0ull;
 			}
 			scratchTexDesc_ = nil;
+			barrierEvent_ = nil;
+			barrierEventValue_ = 0ull;
 			sizeAlignCache_.clear();
 			compiled_ = false;
 		}
@@ -1646,6 +1720,9 @@ public:
 
 #ifdef __OBJC__
 		if ( device_ != nil ) {
+			if ( barrierEvent_ == nil ) {
+				barrierEvent_ = [device_ newEvent];
+			}
 			while ( activeSlot.fencePool.size() < fenceCount ) {
 				id<MTLFence> f = [device_ newFence];
 				if ( f == nil ) {
@@ -1706,21 +1783,18 @@ public:
 		report.fencesSignaled = lastReport_.fenceCount;
 
 		const auto& activeSlot = slotPools_[activeFrameSlot_];
+		std::array<uint64_t, 8> eventSatisfiedFences{};
 		for ( uint32_t sIdx = 0u; sIdx < sortedLivePasses_.size(); ++sIdx ) {
 			const uint32_t passId = sortedLivePasses_[sIdx];
 			const auto& pass = passes_[passId];
 			const PassResources view( activeSlot.resolvedTextures, allocInfos_, activeSlot.fencePool,
-									  syncPlans_[sIdx], sIdx );
+									  syncPlans_[sIdx], sIdx, &eventSatisfiedFences, barrierEvent_,
+									  &barrierEventValue_ );
 			if ( pass.execute ) {
 				pass.execute( cmd, view );
 			}
 			if ( view.hasSignalFence() && !view.wasSignaled() && cmd != nil ) {
-				id<MTLComputeCommandEncoder> fb = [cmd computeCommandEncoder];
-				if ( fb != nil ) {
-					view.beginSync( fb );
-					view.endSync( fb );
-					[fb endEncoding];
-				}
+				view.encodeEventBarrierAndMarkSignaled( cmd );
 			}
 		}
 		return fx::Result<ExecuteReport, RenderGraphError>::success( report );
@@ -1792,6 +1866,8 @@ private:
 	id<MTLDevice> device_ = nil;
 	std::array<FrameSlotPool, kMaxFrameSlots> slotPools_{};
 	MTLTextureDescriptor* scratchTexDesc_ = nil;
+	mutable id<MTLEvent> barrierEvent_ = nil;
+	mutable uint64_t barrierEventValue_ = 0ull;
 	std::vector<CachedSizeAlignEntry> sizeAlignCache_;
 #endif
 

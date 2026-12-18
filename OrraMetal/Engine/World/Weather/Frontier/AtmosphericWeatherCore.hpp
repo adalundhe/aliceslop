@@ -50,8 +50,6 @@
 
 namespace engine::world::weather {
 
-// UE 5.9 volumetric weather, froxel fog & cloud-shadow LUT baseline (~128 MiB).
-inline constexpr size_t kUeVolumetricWeatherBaselineBytes = 128u * 1024u * 1024u;
 // Strict OrraMetal default VRAM budget (< 12 MiB).
 inline constexpr size_t kAtmosphericWeatherVramBudgetBytes = 12u * 1024u * 1024u;
 
@@ -332,7 +330,7 @@ struct AtmosphericWeatherCoreConfig {
 };
 
 // ============================================================================
-// Analytic GPU Memory Footprint & UE 5.9 Comparison Audit
+// Analytic GPU Memory Footprint Audit
 // ============================================================================
 
 struct AtmosphericWeatherMemoryFootprint {
@@ -344,8 +342,6 @@ struct AtmosphericWeatherMemoryFootprint {
 	size_t microclimateBytes = 0u;
 	size_t batchProbeBytes = 0u;
 	size_t totalGpuBytes = 0u;
-	size_t ueBaselineBytes = kUeVolumetricWeatherBaselineBytes;
-	double savingsRatioVsUe = 0.0;
 };
 
 [[nodiscard]] inline AtmosphericWeatherMemoryFootprint
@@ -368,10 +364,6 @@ computeAtmosphericWeatherMemoryFootprint( const AtmosphericWeatherCoreConfig& cf
 						( sizeof( WeatherProbeQuery ) + sizeof( WeatherSample3D ) );
 	m.totalGpuBytes = m.shelterBytes + m.terrainBytes + m.shelterAuxBytes + m.grid3dBytes + m.vortexBytes +
 					  m.microclimateBytes + m.batchProbeBytes;
-	m.savingsRatioVsUe =
-		m.totalGpuBytes > 0u
-			? ( static_cast<double>( m.ueBaselineBytes ) / static_cast<double>( m.totalGpuBytes ) )
-			: 0.0;
 	return m;
 }
 

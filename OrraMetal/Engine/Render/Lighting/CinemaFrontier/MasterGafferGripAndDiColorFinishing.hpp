@@ -10,6 +10,7 @@
 // ============================================================================
 
 #include "Engine/Core/Config.hpp"
+#include "Engine/Render/Graph/RenderGraph.hpp"
 #include "Engine/Render/Lighting/CinemaFrontier/MasterGafferGripAndDiColorFinishing.h"
 
 #include <algorithm>
@@ -1248,6 +1249,7 @@ class MasterGafferAndDiGpuEngine {
 	id<MTLComputePipelineState> pGafferEval_ = nil;
 	id<MTLComputePipelineState> pDiGrade_ = nil;
 	id<MTLComputePipelineState> pDiScopes_ = nil;
+	id<MTLComputePipelineState> pDiGradeFrameTex_ = nil;
 
 	id<MTLBuffer> bufPracticals_ = nil;
 	id<MTLBuffer> bufGripMods_ = nil;
@@ -1316,6 +1318,7 @@ public:
 		pGafferEval_ = nil;
 		pDiGrade_ = nil;
 		pDiScopes_ = nil;
+		pDiGradeFrameTex_ = nil;
 		bufPracticals_ = nil;
 		bufGripMods_ = nil;
 		bufMovingHeads_ = nil;
@@ -1350,6 +1353,9 @@ public:
 		pGafferEval_ = makePipeline( gpu_, lib, "gafferEvalGripAndMovingHeads" );
 		pDiGrade_ = makePipeline( gpu_, lib, "diApplyGradeWindowsAndQualifiers" );
 		pDiScopes_ = makePipeline( gpu_, lib, "diAccumulateTechnicalScopes" );
+		if ( [lib newFunctionWithName:@"diApplyGradeFrameTexture"] != nil ) {
+			pDiGradeFrameTex_ = makePipeline( gpu_, lib, "diApplyGradeFrameTexture" );
+		}
 
 		const MTLResourceOptions shrd = MTLResourceStorageModeShared;
 		const size_t waveLen = size_t( cfg_.budgets.scopeWidth ) * size_t( cfg_.budgets.scopeHeight );
@@ -1547,6 +1553,48 @@ public:
 
 		lastScopeSummary_ = mgdFinalizeScopeSummary( *atom );
 		return ( cmd.GPUEndTime - cmd.GPUStartTime ) * 1000.0;
+	}
+
+	// Async, zero-allocation, zero-CPU-stall frame-graph DI Color Finishing encoder.
+	// Consumes live HDR frame texture and writes DI-graded display output directly into ldrOut
+	// on the caller's frame command buffer (never commits or waits synchronously!).
+	[[nodiscard]] bool encodeDiGradeFrameTexture(
+		id<MTLCommandBuffer> cmd, id<MTLTexture> hdrIn, id<MTLTexture> ldrOut, DiGradeUniforms u,
+		const engine::render::graph::PassResources* graphResources = nullptr, bool waitBeginSync = true,
+		bool signalEndSync = true ) const noexcept {
+		if ( !isEnabled() || cmd == nil || hdrIn == nil || ldrOut == nil || pDiGradeFrameTex_ == nil ||
+			 bufPowerWindows_ == nil || bufQualifiers_ == nil ) {
+			return false;
+		}
+		const uint32_t w = static_cast<uint32_t>( ldrOut.width );
+		const uint32_t h = static_cast<uint32_t>( ldrOut.height );
+		if ( w == 0u || h == 0u ) {
+			return false;
+		}
+		u.pixelCount = w * h;
+		u.windowCount = std::min( u.windowCount, uploadedPowerWindows_ );
+		u.qualifierCount = std::min( u.qualifierCount, uploadedQualifiers_ );
+		id<MTLComputeCommandEncoder> enc = [cmd computeCommandEncoder];
+		if ( enc == nil ) {
+			return false;
+		}
+		enc.label = @"OrraMetal.MasterGafferDi.FrameTextureGrade";
+		if ( waitBeginSync && graphResources != nullptr ) {
+			graphResources->beginSync( enc );
+		}
+		[enc setComputePipelineState:pDiGradeFrameTex_];
+		[enc setTexture:hdrIn atIndex:0];
+		[enc setTexture:ldrOut atIndex:1];
+		[enc setBuffer:bufPowerWindows_ offset:0 atIndex:0];
+		[enc setBuffer:bufQualifiers_ offset:0 atIndex:1];
+		[enc setBytes:&u length:sizeof( u ) atIndex:2];
+		const NSUInteger side = ( pDiGradeFrameTex_.maxTotalThreadsPerThreadgroup >= 256u ) ? 16u : 8u;
+		[enc dispatchThreads:MTLSizeMake( w, h, 1u ) threadsPerThreadgroup:MTLSizeMake( side, side, 1u )];
+		if ( signalEndSync && graphResources != nullptr ) {
+			graphResources->endSync( enc );
+		}
+		[enc endEncoding];
+		return true;
 	}
 
 	[[nodiscard]] std::span<const GafferSurfaceLightingResultGpu> gafferResultsSpan() const noexcept {

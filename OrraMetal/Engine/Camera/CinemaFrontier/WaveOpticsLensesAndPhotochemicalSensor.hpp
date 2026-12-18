@@ -21,6 +21,7 @@
 
 #include "Engine/Camera/CinemaFrontier/WaveOpticsLensesAndPhotochemicalSensor.h"
 #include "Engine/Core/Config.hpp"
+#include "Engine/Render/Graph/RenderGraph.hpp"
 
 #include <algorithm>
 #include <array>
@@ -759,6 +760,7 @@ class WaveOpticsAndPhotochemGpuEngine {
 	id<MTLComputePipelineState> pTraceGhosts_ = nil;
 	id<MTLComputePipelineState> pSpecialtyOptics_ = nil;
 	id<MTLComputePipelineState> pSensorPhotochem_ = nil;
+	id<MTLComputePipelineState> pFrameTextureOptics_ = nil;
 
 	id<MTLBuffer> bufElements_ = nil;
 	id<MTLBuffer> bufEmitters_ = nil;
@@ -823,6 +825,9 @@ public:
 		pTraceGhosts_ = makePipe( dev, lib, "opticsTraceSpectralGhosts" );
 		pSpecialtyOptics_ = makePipe( dev, lib, "opticsEvalSpecialtyCocAndMumps" );
 		pSensorPhotochem_ = makePipe( dev, lib, "sensorApplyRollingShutterAndPhotochem" );
+		if ( [lib newFunctionWithName:@"sensorApplyFrameTextureOpticsAndPhotochem"] != nil ) {
+			pFrameTextureOptics_ = makePipe( dev, lib, "sensorApplyFrameTextureOpticsAndPhotochem" );
+		}
 
 		const size_t pixels =
 			static_cast<size_t>( cfg.sensorViewportWidth ) * static_cast<size_t>( cfg.sensorViewportHeight );
@@ -877,6 +882,7 @@ public:
 		pTraceGhosts_ = nil;
 		pSpecialtyOptics_ = nil;
 		pSensorPhotochem_ = nil;
+		pFrameTextureOptics_ = nil;
 		bufElements_ = nil;
 		bufEmitters_ = nil;
 		bufGhostSpots_ = nil;
@@ -1044,6 +1050,45 @@ public:
 		[enc setBytes:&uniforms length:sizeof( uniforms ) atIndex:3];
 		[enc dispatchThreads:MTLSizeMake( w, h, 1u )
 			threadsPerThreadgroup:makeThreadgroup2D( pSensorPhotochem_ )];
+	}
+
+	// Zero-allocation frame-graph texture-bound encoder: reads live HDR scene texture and writes
+	// linear HDR wave-optics + photochemical output directly into opticsOut on the frame command buffer.
+	[[nodiscard]] bool encodeFrameTextureOptics(
+		id<MTLCommandBuffer> cmd, id<MTLTexture> hdrIn, id<MTLTexture> opticsOut, DarkroomPhotochemUniforms uniforms,
+		const engine::render::graph::PassResources* graphResources = nullptr, bool waitBeginSync = true,
+		bool signalEndSync = true ) const noexcept {
+		if ( !initialized_ || cmd == nil || hdrIn == nil || opticsOut == nil || pFrameTextureOptics_ == nil ||
+			 bufFlashes_ == nil ) {
+			return false;
+		}
+		const uint32_t w = static_cast<uint32_t>( opticsOut.width );
+		const uint32_t h = static_cast<uint32_t>( opticsOut.height );
+		if ( w == 0u || h == 0u ) {
+			return false;
+		}
+		uniforms.viewportDims = simd_make_uint2( w, h );
+		uniforms.flashCount = uploadedFlashCount_;
+		id<MTLComputeCommandEncoder> enc = [cmd computeCommandEncoder];
+		if ( enc == nil ) {
+			return false;
+		}
+		enc.label = @"OrraMetal.WaveOptics.FrameTextureOptics";
+		if ( waitBeginSync && graphResources != nullptr ) {
+			graphResources->beginSync( enc );
+		}
+		[enc setComputePipelineState:pFrameTextureOptics_];
+		[enc setTexture:hdrIn atIndex:0];
+		[enc setTexture:opticsOut atIndex:1];
+		[enc setBuffer:bufFlashes_ offset:0 atIndex:0];
+		[enc setBytes:&uniforms length:sizeof( uniforms ) atIndex:1];
+		[enc dispatchThreads:MTLSizeMake( w, h, 1u )
+			threadsPerThreadgroup:makeThreadgroup2D( pFrameTextureOptics_ )];
+		if ( signalEndSync && graphResources != nullptr ) {
+			graphResources->endSync( enc );
+		}
+		[enc endEncoding];
+		return true;
 	}
 
 	double stepAllGpu( const SpectralGhostTraceUniforms& ghostU, const SpecialtyLensParamsGpu& specP,

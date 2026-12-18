@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "allow_parallel": true,
-  "input_combat_hz": 120,
+  "input_control_hz": 120,
   "rigid_physics_hz": 120,
   "rigid_physics_substeps": 2,
   "animation_ik_hz": 120,
-  "fluid_pavement_hz": 60
+  "fluid_simulation_hz": 60
 }

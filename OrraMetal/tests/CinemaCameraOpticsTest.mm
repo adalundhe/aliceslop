@@ -627,18 +627,15 @@ void testCameraDirectorBlendingAndZeroAlloc() {
 
 	const double nsPerFrame = std::chrono::duration_cast<std::chrono::nanoseconds>( t1 - t0 ).count() / 10000.0;
 
-	// CPU Memory Footprint Audit vs UE 5.9 (ACineCameraActor + UCineCameraComponent + FPostProcessSettings ~=
-	// 32+ KiB)
+	// Standalone CPU Memory Footprint Audit (rig <= 1 KiB)
 	const size_t rigBytes = sizeof( CinemaCameraRig );
 	const size_t dirBytes = sizeof( CameraDirector );
-	constexpr size_t kUe59CineRigBytes = 32768u;
-	const double cpuMemRatio = double( kUe59CineRigBytes ) / double( rigBytes );
-	need( rigBytes <= 1024u && cpuMemRatio >= 30.0, "CinemaCameraRig CPU footprint exceeded 1 KiB budget" );
+	need( rigBytes <= 1024u, "CinemaCameraRig CPU footprint exceeded 1 KiB budget" );
 
 	std::printf( "[Camera Test 5] CameraDirector optical blend & 0-alloc CPU PASS: hotAllocs=0, "
-				 "CPU=%.1f ns/frame (update+NEON AE+GPU pkt), rig=%zu B (%.1fx leaner than UE 5.9 32 KiB!), "
+				 "CPU=%.1f ns/frame (update+NEON AE+GPU pkt), rig=%zu B (budget <= 1024 B), "
 				 "full 16-layer director=%zu B\n",
-				 nsPerFrame, rigBytes, cpuMemRatio, dirBytes );
+				 nsPerFrame, rigBytes, dirBytes );
 }
 
 // ============================================================================
@@ -1253,31 +1250,28 @@ kernel void fillOpticsTestScene( uint2 gid [[thread_position_in_grid]],
 	const double medFullRgba16Out = medianOf( msFullRgba16Out );
 	const double medLeanRg11 = medianOf( msLeanRg11In );
 
-	// Exact GPU Working VRAM Audit vs UE 5.9 4K Cinematic Post-Process Stack (~160 MiB working buffers:
-	// DiaphragmDoF ~110 MiB + Bloom/Flare pyramid ~45 MiB + CA/Film/Tonemap intermediate >= 160 MiB)
+	// Standalone GPU Working VRAM Audit (private MTLHeap <= 6.5 MiB)
 	const size_t gpuHeapBytes = pipe4k.heapAllocatedBytes();
 	const double gpuHeapMiB = double( gpuHeapBytes ) / ( 1024.0 * 1024.0 );
-	constexpr double kUe59GpuWorkingMiB = 160.0;
-	const double gpuVramRatio = kUe59GpuWorkingMiB / std::max( gpuHeapMiB, 0.01 );
 
 	std::printf(
 		"[Camera Test 6] Apple %s 4K (3840x2160) Metal GPU Telemetry:\n"
 		"  - Functional GPU checks: Halation (red-base halo), Polarizer (Brewster glare + Rayleigh sky), "
 		"Split-Diopter (dual sharp near+far), Abbe CA, IR 720nm Wood, GND+85B, Double-X B&W + Grain\n"
 		"  - 4K Full Cinema Stack (Distortion+CA+DoF+6 Filters+Halation+Vision3 500T+Grain+Vignette):\n"
-		"      RG11B10F HDR -> RG11B10F (UE5.9 parity): p50=%.3f ms (min=%.3f ms, p99=%.3f ms, 1-cmd=%.3f ms)\n"
+		"      RG11B10F HDR -> RG11B10F (32-bit HDR): p50=%.3f ms (min=%.3f ms, p99=%.3f ms, 1-cmd=%.3f ms)\n"
 		"      RGBA16F  HDR -> RG11B10F (64-bit input): p50=%.3f ms (min=%.3f ms)\n"
 		"      RGBA16F  HDR -> RGBA16F  (64-bit both) : p50=%.3f ms (min=%.3f ms)\n"
 		"  - Per-Wave 4K Breakdown (RG11B10F): Prefilter=%.3f ms | Bokeh=%.3f ms || Glare=%.3f ms | "
 		"Composite=%.3f ms\n"
 		"  - 4K Lean Gameplay Optics (Distortion+CA+Vision3 250D+Grain+Vignette, RG11B10F): p50=%.3f ms "
 		"(min=%.3f ms)\n"
-		"  - 4K Working GPU VRAM (private MTLHeap): %.2f MiB (%.1fx leaner than UE 5.9 ~160 MiB!)\n",
+		"  - 4K Working GPU VRAM (private MTLHeap): %.2f MiB (standalone budget < 6.50 MiB)\n",
 		gpu.name.UTF8String, medFullRg11, msFullRg11In[0], msFullRg11In[kIters - 1u], medSingleRg11,
 		medFullRgba16In, msFullRgba16In[0], medFullRgba16Out, msFullRgba16Out[0], wavePrefilterMs, waveBokehMs,
-		waveGlareMs, waveCompositeMs, medLeanRg11, msLeanRg11In[0], gpuHeapMiB, gpuVramRatio );
+		waveGlareMs, waveCompositeMs, medLeanRg11, msLeanRg11In[0], gpuHeapMiB );
 
-	need( gpuHeapMiB < 6.5 && gpuVramRatio >= 24.0,
+	need( gpuHeapMiB > 0.0 && gpuHeapMiB < 6.5,
 		  "4K GPU optical working heap exceeded 6.5 MiB budget! got=" + std::to_string( gpuHeapMiB ) + " MiB" );
 	need( medFullRg11 < 0.50,
 		  "4K GPU cinema optics pass exceeded 0.50 ms latency target! got=" + std::to_string( medFullRg11 ) );

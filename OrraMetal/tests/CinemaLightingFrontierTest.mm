@@ -1636,24 +1636,16 @@ int main() {
 			const double combinedP99Ms =
 				( stageOut.timing.p99Us + shapingOut.timing.p99Us + opticsOut.timing.p99Us ) * 1e-3;
 
-			// Conservative UE 5.9 feature-film virtual production & volumetric baseline:
-			// - nDisplay ICVFX LED Wall + Inner Frustum HDR targets + SkyLight Cubemap + Light Cards: 162 MiB
-			// - Volumetric Fog (160x90x128 FP16 x3) + 2048^2 Light Function Cookie Atlas + Grid:        82 MiB
-			// - Hero Eye Substrate/SSS + Reflection Capture + Caustic/Iris LUTs:                       20 MiB
-			// Total conservative UE 5.9 baseline = 264 MiB (1440p) / 384 MiB (4K)
-			constexpr double kUe59CinemaVram1440pMb = 264.0;
-			constexpr double kUe59CinemaVram4kMb = 384.0;
-			const double vramRatio1440p = kUe59CinemaVram1440pMb / totalMb;
-			const double vramRatio4k = kUe59CinemaVram4kMb / totalMb;
+			constexpr double kMaxCinemaLightingVramMb = 17.6;
 
 			need( combinedP50Ms < 0.40,
 				  "Combined CinemaLightingFrontier GPU p50 exceeded 0.40 ms target (got " +
 					  std::to_string( combinedP50Ms ) + " ms)!" );
-			need( vramRatio1440p >= 15.0,
-				  "Combined CinemaLightingFrontier VRAM must be >= 15x lower than UE 5.9 (got " +
-					  std::to_string( vramRatio1440p ) + "x)!" );
+			need( totalMb > 0.0 && totalMb <= kMaxCinemaLightingVramMb,
+				  "Combined CinemaLightingFrontier VRAM exceeded standalone 17.6 MiB budget (got " +
+					  std::to_string( totalMb ) + " MiB)!" );
 
-			std::printf( "\n=== OrraMetal CinemaLightingFrontier vs. UE 5.9 M5 Max Scorecard ===\n" );
+			std::printf( "\n=== OrraMetal CinemaLightingFrontier M5 Max Standalone Scorecard ===\n" );
 			std::printf( "%-42s | %10s | %10s | %10s\n", "Subsystem", "VRAM (MiB)", "GPU p50", "GPU p99" );
 			std::printf(
 				"-------------------------------------------+------------+------------+-----------\n" );
@@ -1667,10 +1659,7 @@ int main() {
 				"-------------------------------------------+------------+------------+-----------\n" );
 			std::printf( "%-42s | %8.2f   | %7.3f ms | %7.3f ms\n", "TOTAL OrraMetal CinemaLightingFrontier",
 						 totalMb, combinedP50Ms, combinedP99Ms );
-			std::printf( "%-42s | %8.2f   | %10s | %10s\n", "UE 5.9 ICVFX + VolFog + Eye Ref (1440p)",
-						 kUe59CinemaVram1440pMb, "~3.40 ms", "(1440p/4K)" );
-			std::printf( "VRAM Reduction vs UE 5.9: %.2fx (vs 264 MiB 1440p) | %.2fx (vs 384 MiB 4K)\n",
-						 vramRatio1440p, vramRatio4k );
+			std::printf( "Standalone VRAM Budget: %.2f / %.2f MiB\n", totalMb, kMaxCinemaLightingVramMb );
 			std::printf( "=== ALL CINEMA LIGHTING FRONTIER PROOFS & M5 MAX BENCHMARKS PASSED ===\n" );
 			return 0;
 		} catch ( const std::exception& ex ) {

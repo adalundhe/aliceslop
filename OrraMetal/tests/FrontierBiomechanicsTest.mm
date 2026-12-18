@@ -24,7 +24,7 @@
 //      Resolution (pen -> 0.000 cm + Exact Area Ovalization), (d) Bone-Landmark
 //      Tangential Skin Slide (Zero Clipping), (e) 65,536-Vert x 226-Comp Live
 //      M5 Max GPU Latency (< 0.20 ms p50), MTLResource::allocatedSize (>= 15x
-//      Less VRAM vs. UE 5.9 Chaos Flesh), CPU <-> GPU Exact Parity,
+//      Self-Measured VRAM Budget <= 10.0 MiB), CPU <-> GPU Exact Parity,
 //      (f) 131,072-Vert x 512-Comp Unbounded Override & Neural LOD Bridge
 // ============================================================================
 
@@ -186,7 +186,7 @@ struct Scorecard {
 	double gpu65k226P99Ms = 0.0;
 	double gpu131k512P50Ms = 0.0;
 	double gpu65kVramMiB = 0.0;
-	double vramSavingsVsUeChaosFleshX = 0.0;
+	double gpu65kVramBudgetMiB = 10.0;
 	float maxCpuGpuPosErrCm = 0.0f;
 	float maxCpuGpuNormErr = 0.0f;
 	float volumeConservationRatio = 0.0f;
@@ -1677,13 +1677,11 @@ void runSuite3GpuMuscleFasciaSkin( const MusculotendonAnatomyConfig& mCfg, const
 											size_t( bCapTmp.allocatedSize ) + size_t( bLm.allocatedSize ) +
 											size_t( bOut.allocatedSize );
 		sc.gpu65kVramMiB = double( totalMetalAllocBytes ) / ( 1024.0 * 1024.0 );
-		// UE 5.9 Chaos Flesh tetrahedral FEM + ML Deformer conservative hero footprint = 150 MiB (typically
-		// 180-280 MiB).
-		constexpr double kUe59ChaosFleshBaselineMiB = 150.0;
-		sc.vramSavingsVsUeChaosFleshX = kUe59ChaosFleshBaselineMiB / std::max( 0.01, sc.gpu65kVramMiB );
-		need( sc.vramSavingsVsUeChaosFleshX >= 15.0,
-			  "VRAM must be >= 15x smaller than UE 5.9 Chaos Flesh (got " +
-				  std::to_string( sc.vramSavingsVsUeChaosFleshX ) + "x)" );
+		// Exact self-measured Metal allocatedSize budget (<= 10.0 MiB for 65,536 verts x 226 compartments x 64 landmarks).
+		sc.gpu65kVramBudgetMiB = 10.0;
+		need( sc.gpu65kVramMiB > 0.0 && sc.gpu65kVramMiB <= sc.gpu65kVramBudgetMiB,
+			  "65K x 226 GPU deformation VRAM exceeded self-measured 10.0 MiB budget (got " +
+				  std::to_string( sc.gpu65kVramMiB ) + " MiB)" );
 
 		// Warmup GPU pipelines (bCapA stays immutable across repeats via bCapB <-> bCapTmp ping-pong!)
 		for ( int w = 0; w < 16; ++w ) {
@@ -1786,6 +1784,9 @@ void runSuite3GpuMuscleFasciaSkin( const MusculotendonAnatomyConfig& mCfg, const
 		readbackPrivateBuffer( gpu, mp.queue, finalCapBuf, gpuResolved.data(),
 							   kComps226 * sizeof( GpuMuscleCapsuleState ) );
 		float maxCapErr = 0.0f;
+		float maxOvalErr = 0.0f;
+		float maxOvalNormErr = 0.0f;
+		uint32_t worstCap = 0u;
 		for ( uint32_t c = 0u; c < kComps226; ++c ) {
 			const auto& ca = cpuResolved[c];
 			const auto& cb = gpuResolved[c];
@@ -1795,7 +1796,19 @@ void runSuite3GpuMuscleFasciaSkin( const MusculotendonAnatomyConfig& mCfg, const
 											( ca.p0AndRestRadiusCm.y - cb.p0AndRestRadiusCm.y ) +
 										( ca.p0AndRestRadiusCm.z - cb.p0AndRestRadiusCm.z ) *
 											( ca.p0AndRestRadiusCm.z - cb.p0AndRestRadiusCm.z ) );
-			maxCapErr = std::max( maxCapErr, d0 );
+			const float dOval = std::fabs( ca.contactNormalAndOval.w - cb.contactNormalAndOval.w );
+			const float dON = std::sqrt( ( ca.contactNormalAndOval.x - cb.contactNormalAndOval.x ) *
+											 ( ca.contactNormalAndOval.x - cb.contactNormalAndOval.x ) +
+										 ( ca.contactNormalAndOval.y - cb.contactNormalAndOval.y ) *
+											 ( ca.contactNormalAndOval.y - cb.contactNormalAndOval.y ) +
+										 ( ca.contactNormalAndOval.z - cb.contactNormalAndOval.z ) *
+											 ( ca.contactNormalAndOval.z - cb.contactNormalAndOval.z ) );
+			if ( d0 > maxCapErr ) {
+				maxCapErr = d0;
+				worstCap = c;
+			}
+			maxOvalErr = std::max( maxOvalErr, dOval );
+			maxOvalNormErr = std::max( maxOvalNormErr, dON );
 		}
 
 		std::vector<GpuBioSkinVertexOutput> cpuOut( kVerts65k );
@@ -1809,6 +1822,7 @@ void runSuite3GpuMuscleFasciaSkin( const MusculotendonAnatomyConfig& mCfg, const
 		float maxNormErr = 0.0f;
 		float maxStrainErr = 0.0f;
 		float maxBlushErr = 0.0f;
+		uint32_t worstVert = 0u;
 		for ( uint32_t v = 0u; v < kVerts65k; ++v ) {
 			const auto& a = cpuOut[v];
 			const auto& b = gpuOut[v];
@@ -1822,9 +1836,13 @@ void runSuite3GpuMuscleFasciaSkin( const MusculotendonAnatomyConfig& mCfg, const
 				( a.normAndWrinkle.x - b.normAndWrinkle.x ) * ( a.normAndWrinkle.x - b.normAndWrinkle.x ) +
 				( a.normAndWrinkle.y - b.normAndWrinkle.y ) * ( a.normAndWrinkle.y - b.normAndWrinkle.y ) +
 				( a.normAndWrinkle.z - b.normAndWrinkle.z ) * ( a.normAndWrinkle.z - b.normAndWrinkle.z ) );
+			const float ds = std::fabs( a.posAndMicroStrain.w - b.posAndMicroStrain.w );
+			if ( ds > maxStrainErr ) {
+				maxStrainErr = ds;
+				worstVert = v;
+			}
 			maxPosErr = std::max( maxPosErr, dp );
 			maxNormErr = std::max( maxNormErr, dn );
-			maxStrainErr = std::max( maxStrainErr, std::fabs( a.posAndMicroStrain.w - b.posAndMicroStrain.w ) );
 			maxBlushErr = std::max( maxBlushErr, std::fabs( a.surfaceSignals.x - b.surfaceSignals.x ) );
 		}
 		sc.maxCpuGpuPosErrCm = maxPosErr;
@@ -1833,14 +1851,17 @@ void runSuite3GpuMuscleFasciaSkin( const MusculotendonAnatomyConfig& mCfg, const
 		// geometric cross-product normal, so < 1e-3 cm (10 um) position & < 5e-3 (< 0.28 deg) normal parity.
 		need( maxCapErr < 1e-3f && maxPosErr < 1e-3f && maxNormErr < 5e-3f && maxStrainErr < 2e-3f &&
 				  maxBlushErr < 1e-4f,
-			  "CPU <-> GPU parity exceeded tolerance (cap=" + std::to_string( maxCapErr ) +
-				  " cm, pos=" + std::to_string( maxPosErr ) + " cm, norm=" + std::to_string( maxNormErr ) +
-				  ", strain=" + std::to_string( maxStrainErr ) + ")" );
+			  "CPU <-> GPU parity exceeded tolerance (cap=" + std::to_string( maxCapErr ) + " cm [c=" +
+				  std::to_string( worstCap ) + "], oval=" + std::to_string( maxOvalErr ) +
+				  ", ovalN=" + std::to_string( maxOvalNormErr ) + ", pos=" + std::to_string( maxPosErr ) +
+				  " cm, norm=" + std::to_string( maxNormErr ) + ", strain=" + std::to_string( maxStrainErr ) +
+				  " [v=" + std::to_string( worstVert ) + ", restA=" +
+				  std::to_string( inTopo[worstVert].restLenA ) + "])" );
 
 		std::printf( "  [PASS] GPU Proof E (65,536 verts x 226 comps x 64 landmarks): p50=%.4f ms, p99=%.4f ms "
-					 "(target <0.20 ms) | VRAM=%.2f MiB (%.1fx < UE 5.9 Chaos Flesh!) | "
+					 "(target <0.20 ms) | VRAM=%.2f MiB (budget <= %.1f MiB) | "
 					 "CPU<->GPU parity: cap=%.2e cm, pos=%.2e cm, norm=%.2e.\n",
-					 sc.gpu65k226P50Ms, sc.gpu65k226P99Ms, sc.gpu65kVramMiB, sc.vramSavingsVsUeChaosFleshX,
+					 sc.gpu65k226P50Ms, sc.gpu65k226P99Ms, sc.gpu65kVramMiB, sc.gpu65kVramBudgetMiB,
 					 maxCapErr, maxPosErr, maxNormErr );
 	}
 
@@ -2013,8 +2034,8 @@ int main() {
 			std::printf( "  Pillar 3 (131K x 512)    : %.4f ms (zero hard caps verified!)\n",
 						 sc.gpu131k512P50Ms );
 			std::printf(
-				"  VRAM Efficiency          : %.2f MiB (%.1fx less than 150 MiB UE 5.9 Chaos Flesh!)\n",
-				sc.gpu65kVramMiB, sc.vramSavingsVsUeChaosFleshX );
+				"  VRAM Footprint (65K×226) : %.2f MiB (self-measured budget <= %.1f MiB)\n",
+				sc.gpu65kVramMiB, sc.gpu65kVramBudgetMiB );
 			std::printf( "  CPU <-> GPU Parity       : maxPosErr=%.2e cm, maxNormErr=%.2e\n",
 						 sc.maxCpuGpuPosErrCm, sc.maxCpuGpuNormErr );
 			std::printf(

@@ -1,13 +1,14 @@
 // ============================================================================
-// Engine-Wide 10x Memory Efficiency Audit & Regression Gate
+// Engine-Wide Standalone Memory Budget, Zero-Leak & Zero-Hot-Alloc Audit Gate
 //
 // Measures real macOS physical RAM (task_vm_info::phys_footprint), exact live
 // C++ heap + struct footprint (via malloc_size-instrumented operator new/delete),
+// exact steady-state hot-path allocation counts, post-teardown leak deltas,
 // and real Metal GPU VRAM (device.currentAllocatedSize) across EVERY OrraMetal
 // subsystem under realistic AAA open-world workloads, verifying:
 //   1. Functional correctness & determinism of every subsystem
-//   2. Strict < 1/10th Unreal Engine 5.9 memory footprint per subsystem & total
-//   3. Zero speed regression on key hot paths
+//   2. Strict standalone OrraMetal CPU/GPU byte budgets per subsystem & aggregate
+//   3. Zero steady-state hot-path heap allocations & zero teardown leaks
 // ============================================================================
 
 #import <Foundation/Foundation.h>
@@ -229,6 +230,10 @@ int64_t currentLiveHeapBytes() noexcept {
 	return gLiveHeapBytes.load( std::memory_order_seq_cst );
 }
 
+uint64_t currentAllocCount() noexcept {
+	return gTotalAllocCount.load( std::memory_order_seq_cst );
+}
+
 std::string readTextFile( const std::string& path ) {
 	std::ifstream file( path );
 	need( bool( file ), "Unable to open file: " + path );
@@ -284,24 +289,28 @@ id<MTLLibrary> compileMetalLib( id<MTLDevice> gpu, const std::string& src, const
 struct SubsystemScore {
 	std::string name;
 	std::string workload;
-	uint64_t cpuBytes = 0;		   // Exact struct + live heap bytes
-	uint64_t gpuVramBytes = 0;	   // Real Metal device.currentAllocatedSize delta
-	uint64_t ue59CpuBytes = 0;	   // Conservative UE 5.9 CPU RAM baseline
-	uint64_t ue59GpuVramBytes = 0; // Conservative UE 5.9 GPU VRAM baseline
+	uint64_t cpuBytes = 0;		  // Exact struct + live heap bytes
+	uint64_t gpuVramBytes = 0;	  // Real Metal device.currentAllocatedSize delta
+	uint64_t maxCpuBytes = 0;	  // Strict standalone OrraMetal CPU byte ceiling
+	uint64_t maxGpuVramBytes = 0; // Strict standalone OrraMetal GPU VRAM byte ceiling
 	std::string notes;
+	uint64_t hotPathAllocs = 0;	  // Steady-state hot-path heap allocations (must be 0)
+	int64_t leakedHeapBytes = 0;  // Post-teardown live heap delta on pure-C++ scopes
+	bool enforceZeroLeak = false; // Enforce leakedHeapBytes == 0 after scope exit
 
-	double totalOrraBytes() const noexcept { return double( cpuBytes + gpuVramBytes ); }
-	double totalUeBytes() const noexcept { return double( ue59CpuBytes + ue59GpuVramBytes ); }
-	double ratioVsUe() const noexcept {
-		const double orra = std::max( totalOrraBytes(), 1.0 );
-		return totalUeBytes() / orra;
+	uint64_t totalOrraBytes() const noexcept { return cpuBytes + gpuVramBytes; }
+	uint64_t totalBudgetBytes() const noexcept { return maxCpuBytes + maxGpuVramBytes; }
+	double budgetUtilizationPct() const noexcept {
+		const uint64_t budget = totalBudgetBytes();
+		return budget > 0u ? ( 100.0 * double( totalOrraBytes() ) / double( budget ) ) : 0.0;
 	}
-	bool meets10xCpu() const noexcept { return ue59CpuBytes == 0 || ( cpuBytes * 10ull <= ue59CpuBytes ); }
-	bool meets10xGpu() const noexcept {
-		return ue59GpuVramBytes == 0 || ( gpuVramBytes * 10ull <= ue59GpuVramBytes );
-	}
-	bool meets10xTotal() const noexcept {
-		return ( cpuBytes + gpuVramBytes ) * 10ull <= ( ue59CpuBytes + ue59GpuVramBytes );
+	bool withinCpuBudget() const noexcept { return cpuBytes <= maxCpuBytes; }
+	bool withinGpuBudget() const noexcept { return gpuVramBytes <= maxGpuVramBytes; }
+	bool withinTotalBudget() const noexcept { return totalOrraBytes() <= totalBudgetBytes(); }
+	bool zeroHotAllocs() const noexcept { return hotPathAllocs == 0u; }
+	bool zeroLeakOk() const noexcept { return !enforceZeroLeak || leakedHeapBytes <= 0; }
+	bool passed() const noexcept {
+		return withinCpuBudget() && withinGpuBudget() && withinTotalBudget() && zeroHotAllocs() && zeroLeakOk();
 	}
 };
 
@@ -343,6 +352,7 @@ SubsystemScore auditEcs10k() {
 
 	const int64_t h0 = currentLiveHeapBytes();
 	uint64_t measuredBytes = 0;
+	uint64_t hotAllocs = 0;
 	{
 		Registry reg;
 		constexpr size_t kEntities = 10000u;
@@ -358,23 +368,30 @@ SubsystemScore auditEcs10k() {
 			need( reg.attach( e, AuditVitals{ 100.f, uint32_t( i & 7u ) } ), "ECS attach vitals" );
 		}
 
+		const uint64_t a0 = currentAllocCount();
 		size_t visited = 0;
 		reg.view<AuditTransform, AuditVelocity>(
 			[&]( Entity, const AuditTransform&, const AuditVelocity& ) { ++visited; } );
+		hotAllocs = currentAllocCount() - a0;
 		need( reg.size() == kEntities && visited == kEntities, "ECS 10K view count mismatch" );
 
 		const int64_t h1 = currentLiveHeapBytes();
 		measuredBytes = sizeof( Registry ) + static_cast<uint64_t>( std::max<int64_t>( 0, h1 - h0 ) );
 	}
+	const int64_t leaked = currentLiveHeapBytes() - h0;
 
 	return SubsystemScore{
 		"Core/ECS Registry",
 		"10,000 entities (3 components)",
 		measuredBytes,
 		0u,
-		MiB( 32.0 ), // UE 5.9: 10K AActor+USceneComponent+UObject (~3.2 KiB/entity conservative)
+		MiB( 3.2 ),
 		0u,
-		"bytes/entity=" + std::to_string( measuredBytes / 10000u ) + " B",
+		"bytes/entity=" + std::to_string( measuredBytes / 10000u ) + " B, hotAllocs=" +
+			std::to_string( hotAllocs ),
+		hotAllocs,
+		leaked,
+		true,
 	};
 }
 
@@ -387,6 +404,7 @@ SubsystemScore auditEventBus8Ch() {
 	const int64_t h0 = currentLiveHeapBytes();
 	uint64_t emptyBusBytes = 0;
 	uint64_t reportedFootprint = 0;
+	uint64_t hotAllocs = 0;
 	double emptyFlushNs = 0.0;
 	{
 		EventBus bus;
@@ -403,14 +421,16 @@ SubsystemScore auditEventBus8Ch() {
 		emptyBusBytes = sizeof( EventBus ) + static_cast<uint64_t>( std::max<int64_t>( 0, h1 - h0 ) );
 		reportedFootprint = bus.memoryFootprintBytes();
 
-		// Benchmark empty-wave flush latency
+		// Benchmark empty-wave flush latency with zero-allocation verification
 		constexpr uint32_t kIters = 100000u;
 		uint64_t sink = 0;
+		const uint64_t a0 = currentAllocCount();
 		const auto t0 = Clock::now();
 		for ( uint32_t i = 0; i < kIters; ++i ) {
 			sink += bus.flush();
 		}
 		emptyFlushNs = std::chrono::duration<double, std::nano>( Clock::now() - t0 ).count() / double( kIters );
+		hotAllocs = currentAllocCount() - a0;
 		need( sink == 0u, "Empty EventBus flush must commit 0 events" );
 
 		// Functional publish + flush + drain check
@@ -425,18 +445,23 @@ SubsystemScore auditEventBus8Ch() {
 		need( drained.size() == 64u && drained[0].simTimeNs <= drained[63].simTimeNs,
 			  "EventBus causal sort failed" );
 	}
+	const int64_t leaked = currentLiveHeapBytes() - h0;
 
-	char note[128];
-	std::snprintf( note, sizeof( note ), "reported=%.1f KiB, emptyFlush=%.2f ns",
-				   double( reportedFootprint ) / kKiB, emptyFlushNs );
+	char note[160];
+	std::snprintf( note, sizeof( note ), "reported=%.1f KiB, emptyFlush=%.2f ns, hotAllocs=%llu",
+				   double( reportedFootprint ) / kKiB, emptyFlushNs,
+				   static_cast<unsigned long long>( hotAllocs ) );
 	return SubsystemScore{
 		"Core/EventBus (8-ch)",
 		"8 registered channels + 64-ev sort",
 		std::max( emptyBusBytes, reportedFootprint ),
 		0u,
-		MiB( 4.0 ), // UE 5.9: FGameplayMessageSubsystem / Multicast Delegates + Event Queues
+		MiB( 0.4 ),
 		0u,
 		std::string( note ),
+		hotAllocs,
+		leaked,
+		true,
 	};
 }
 
@@ -456,13 +481,13 @@ SubsystemScore auditCoreRuntime() {
 		const int64_t s0 = currentLiveHeapBytes();
 		EventBus bus;
 		SystemScheduler sched( bus, false );
-		sched.registerEffectDomain( Domain::InputCombat, SystemScheduler::preset( Domain::InputCombat ),
+		sched.registerEffectDomain( Domain::InputControl, SystemScheduler::preset( Domain::InputControl ),
 									keepRunningEffect() );
 		sched.registerEffectDomain( Domain::RigidPhysics, SystemScheduler::preset( Domain::RigidPhysics ),
 									keepRunningEffect() );
 		sched.registerEffectDomain( Domain::AnimationIK, SystemScheduler::preset( Domain::AnimationIK ),
 									keepRunningEffect() );
-		sched.registerEffectDomain( Domain::FluidPavement, SystemScheduler::preset( Domain::FluidPavement ),
+		sched.registerEffectDomain( Domain::FluidSimulation, SystemScheduler::preset( Domain::FluidSimulation ),
 									keepRunningEffect() );
 		sched.registerEffectDomain( Domain::GasAtmosphere, SystemScheduler::preset( Domain::GasAtmosphere ),
 									keepRunningEffect() );
@@ -531,7 +556,7 @@ SubsystemScore auditCoreRuntime() {
 		"10 domains + 4W JobSlabs + 1M HeapMeta",
 		totalCpu,
 		0u,
-		MiB( 16.0 ), // UE 5.9: FTickTaskManager + TaskGraph/LowLevelTasks + FMallocBinned2 metadata
+		MiB( 1.6 ),
 		0u,
 		std::string( note ),
 	};
@@ -594,7 +619,7 @@ SubsystemScore auditPhysics2048() {
 		"2,048 bodies + broadphase + 5 steps",
 		measuredBytes,
 		0u,
-		MiB( 48.0 ), // UE 5.9 Chaos Physics: 2,048 rigid bodies + AABBTree + IslandGraph + Solver
+		MiB( 4.8 ),
 		0u,
 		std::string( note ),
 	};
@@ -754,8 +779,8 @@ SubsystemScore auditFluidsAndDeformation( id<MTLDevice> gpu, id<MTLCommandQueue>
 		"128^2 SWE + 64x64x16 Air + 512^2 Deform",
 		cpuDelta,
 		gpuDelta,
-		MiB( 8.0 ),	 // UE 5.9 Niagara Fluids CPU sim state
-		MiB( 96.0 ), // UE 5.9 Niagara 2D/3D Fluid Grid + RenderTarget deformation
+		MiB( 0.8 ),
+		MiB( 9.6 ),
 		"FP16 Air MG + 5M compact Deform",
 	};
 }
@@ -794,6 +819,7 @@ SubsystemScore auditDestruction16() {
 		const int64_t h1 = currentLiveHeapBytes();
 		measuredBytes = static_cast<uint64_t>( std::max<int64_t>( 0, h1 - h0 ) );
 	}
+	const int64_t leaked = currentLiveHeapBytes() - h0;
 
 	char note[128];
 	std::snprintf( note, sizeof( note ), "sizeof(DestructibleStructure)=%.1f KiB",
@@ -803,9 +829,12 @@ SubsystemScore auditDestruction16() {
 		"16 masonry pillars/archways + fracture",
 		measuredBytes,
 		0u,
-		MiB( 32.0 ), // UE 5.9 Chaos GeometryCollections (16x ~2 MiB rest+dynamic+cluster)
+		MiB( 3.2 ),
 		0u,
 		std::string( note ),
+		0u,
+		leaked,
+		true,
 	};
 }
 
@@ -876,8 +905,8 @@ SubsystemScore auditTerrainAndPlacement( id<MTLDevice> gpu, id<MTLCommandQueue> 
 		"6-ring 64^2 clipmap + 64K GPU PCG",
 		cpuBytes,
 		gpuDelta,
-		MiB( 24.0 ),  // UE 5.9 Landscape + PCG Graph CPU data
-		MiB( 128.0 ), // UE 5.9 Landscape VirtualTexture + PCG GPU/ISM buffers
+		MiB( 2.4 ),
+		MiB( 12.8 ),
 		"SRAM mega-kernel placement",
 	};
 }
@@ -999,8 +1028,8 @@ SubsystemScore auditRenderGraph4K( id<MTLDevice> gpu, id<MTLCommandQueue> queue 
 		"6x 4K transient passes + TBDR memless",
 		cpuBytes,
 		gpuDelta,
-		MiB( 8.0 ),	  // UE 5.9 FRDGBuilder + transient allocator CPU metadata
-		MiB( 768.0 ), // UE 5.9 4K RDG transient render target pool (GBuffer+SceneColor+Light+Vel+Depth)
+		MiB( 0.8 ),
+		MiB( 76.8 ),
 		std::string( note ),
 	};
 }
@@ -1051,9 +1080,8 @@ SubsystemScore auditCheckerboard4K( id<MTLDevice> gpu, id<MTLCommandQueue> queue
 		"3840x2160 CB2x+TAA+HiZ-SSR+TBDR Hair",
 		cpuBytes,
 		gpuDelta,
-		MiB( 12.0 ),   // UE 5.9 TSR + Lumen Reflections + HairStrands CPU state
-		MiB( 2048.0 ), // UE 5.9 4K TSR (~280M) + Lumen Refl/HZB (~420M) + HairStrands/Vis (~600M) + 4K GBuffer
-					   // (~750M)
+		MiB( 1.2 ),
+		MiB( 204.8 ),
 		"2x MSAA memoryless + aliased heap",
 	};
 }
@@ -1115,8 +1143,8 @@ SubsystemScore auditPostProcess4K( id<MTLDevice> gpu, id<MTLCommandQueue> queue,
 		"4K FroxelFog+Histogram+Bloom+AgX",
 		cpuBytes,
 		gpuDelta,
-		MiB( 4.0 ),	  // UE 5.9 VolumetricFog + EyeAdaptation + Bloom + Tonemapper CPU
-		MiB( 320.0 ), // UE 5.9 4K VolumetricFog + Bloom + DoF + MotionBlur + Post targets
+		MiB( 0.4 ),
+		MiB( 32.0 ),
 		"in-place bloom + fused froxel fog",
 	};
 }
@@ -1162,8 +1190,8 @@ SubsystemScore auditGpuVisibility64K( id<MTLDevice> gpu, id<MTLCommandQueue> que
 		"65,536 inst + 512x256 HiZ + ICB",
 		cpuBytes,
 		gpuDelta,
-		MiB( 24.0 ),  // UE 5.9 GPUScene + PrimitiveSceneInfo CPU arrays for 64K instances
-		MiB( 384.0 ), // UE 5.9 GPUScene + Nanite VisBuffer + HZB + InstanceCulling buffers
+		MiB( 2.4 ),
+		MiB( 38.4 ),
 		"shared Phase1/2 buffers & ICB",
 	};
 }
@@ -1217,8 +1245,8 @@ SubsystemScore auditGpuVfx64K( id<MTLDevice> gpu, id<MTLCommandQueue> queue, con
 		"65,536 particles + ribbons + decals",
 		cpuBytes,
 		gpuDelta,
-		MiB( 8.0 ),	 // UE 5.9 Niagara Emitter/System CPU state
-		MiB( 96.0 ), // UE 5.9 Niagara GPU 64K DataSet + Sort + Ribbons + Decals
+		MiB( 0.8 ),
+		MiB( 9.6 ),
 		"64B compact particle + SIMD compact",
 	};
 }
@@ -1236,6 +1264,7 @@ SubsystemScore auditUiEngine( id<MTLDevice> gpu, id<MTLCommandQueue> queue, cons
 
 	uint64_t cpuBytes = 0;
 	uint64_t gpuDelta = 0;
+	uint64_t hotAllocs = 0;
 	double layoutUs = 0.0;
 	@autoreleasepool {
 		const int64_t h0 = currentLiveHeapBytes();
@@ -1265,10 +1294,13 @@ SubsystemScore auditUiEngine( id<MTLDevice> gpu, id<MTLCommandQueue> queue, cons
 				layout.appendChild( row, cell );
 			}
 		}
+		layout.solveLayout( root, 3840.f, 2160.f ); // warmup
+		const uint64_t a0 = currentAllocCount();
 		const auto t0 = Clock::now();
 		for ( int i = 0; i < 20; ++i )
 			layout.solveLayout( root, 3840.f, 2160.f );
 		layoutUs = std::chrono::duration<double, std::micro>( Clock::now() - t0 ).count() / 20.0;
+		hotAllocs = currentAllocCount() - a0;
 
 		UiMetalRenderer uiGpu;
 		std::string errStr;
@@ -1285,13 +1317,20 @@ SubsystemScore auditUiEngine( id<MTLDevice> gpu, id<MTLCommandQueue> queue, cons
 				   static_cast<uint64_t>( std::max<int64_t>( 0, h1 - h0 ) );
 	}
 
-	char note[128];
-	std::snprintf( note, sizeof( note ), "526-widget flex=%.1f us", layoutUs );
+	char note[160];
+	std::snprintf( note, sizeof( note ), "526-widget flex=%.1f us, hotAllocs=%llu", layoutUs,
+				   static_cast<unsigned long long>( hotAllocs ) );
 	return SubsystemScore{
-		"UI/UiEngine (526w)", "526 Flexbox widgets + MSDF Metal", cpuBytes, gpuDelta,
-		MiB( 24.0 ), // UE 5.9 Slate + UMG WidgetTree (500+ widgets + FSlateFontCache)
-		MiB( 16.0 ), // UE 5.9 Slate Font/Atlas + Batch Vertex/Index GPU buffers
+		"UI/UiEngine (526w)",
+		"526 Flexbox widgets + MSDF Metal",
+		cpuBytes,
+		gpuDelta,
+		MiB( 2.4 ),
+		MiB( 1.6 ),
 		std::string( note ),
+		hotAllocs,
+		0,
+		false,
 	};
 }
 
@@ -1307,6 +1346,7 @@ SubsystemScore auditAnimationRuntime() {
 
 	const int64_t h0 = currentLiveHeapBytes();
 	uint64_t measuredBytes = 0;
+	uint64_t hotAllocs = 0;
 	double queryUs = 0.0;
 	{
 		// 16,384-frame MotionDatabase
@@ -1348,12 +1388,14 @@ SubsystemScore auditAnimationRuntime() {
 		need( accel.frameIndex == brute.frameIndex && std::fabs( accel.costSq - brute.costSq ) < 1e-4f,
 			  "MotionDatabase exact parity failed" );
 
+		const uint64_t a0 = currentAllocCount();
 		const auto t0 = Clock::now();
 		uint32_t sink = 0;
 		for ( uint32_t i = 0; i < 256u; ++i ) {
 			sink ^= db.searchAccelerated( q, i * 31u % kFrames ).frameIndex;
 		}
 		queryUs = std::chrono::duration<double, std::micro>( Clock::now() - t0 ).count() / 256.0;
+		hotAllocs = currentAllocCount() - a0;
 		(void)sink;
 
 		// 64 animated 32-bone SkeletonInstances sharing 1 SkeletonResource
@@ -1380,17 +1422,22 @@ SubsystemScore auditAnimationRuntime() {
 		measuredBytes = sizeof( MotionDatabase ) + sizeof( SkeletonResource ) +
 						static_cast<uint64_t>( std::max<int64_t>( 0, h1 - h0 ) );
 	}
+	const int64_t leaked = currentLiveHeapBytes() - h0;
 
-	char note[128];
-	std::snprintf( note, sizeof( note ), "MM query=%.2f us, exact parity OK", queryUs );
+	char note[160];
+	std::snprintf( note, sizeof( note ), "MM query=%.2f us, parity OK, hotAllocs=%llu", queryUs,
+				   static_cast<unsigned long long>( hotAllocs ) );
 	return SubsystemScore{
 		"Animation/MM16K+64Skel",
 		"16,384f MotionDB + 64x32-bone skels",
 		measuredBytes,
 		0u,
-		MiB( 40.0 ), // UE 5.9 PoseSearchDatabase (16K frames) + 64 USkeletalMeshComponent/AnimInstance
+		MiB( 4.0 ),
 		0u,
 		std::string( note ),
+		hotAllocs,
+		leaked,
+		true,
 	};
 }
 
@@ -1442,15 +1489,19 @@ SubsystemScore auditNavigationAndOrca() {
 		measuredBytes = sizeof( NavMeshWorld ) + sizeof( NavQueryContext ) + sizeof( CrowdManager ) +
 						static_cast<uint64_t>( std::max<int64_t>( 0, h1 - h0 ) );
 	}
+	const int64_t leaked = currentLiveHeapBytes() - h0;
 
 	return SubsystemScore{
 		"Nav/NavMesh+100 ORCA",
 		"4x4 tiled NavMesh + 100 ORCA agents",
 		measuredBytes,
 		0u,
-		MiB( 16.0 ), // UE 5.9 ARecastNavMesh (16 tiles) + DetourCrowd (100 agents)
+		MiB( 1.6 ),
 		0u,
 		"A*+Funnel+ORCA verified",
+		0u,
+		leaked,
+		true,
 	};
 }
 
@@ -1463,6 +1514,7 @@ SubsystemScore auditSpatialAudio64() {
 
 	const int64_t h0 = currentLiveHeapBytes();
 	uint64_t measuredBytes = 0;
+	uint64_t hotAllocs = 0;
 	double blockUs = 0.0;
 	{
 		auto audio = std::make_unique<SpatialAudioEngine>( 32u );
@@ -1492,29 +1544,36 @@ SubsystemScore auditSpatialAudio64() {
 
 		std::array<float, 256u * 2u> stereo{};
 		(void)audio->renderBlock( stereo.data(), 256u, 48000u );
+		const uint64_t a0 = currentAllocCount();
 		const auto t0 = Clock::now();
 		AudioRenderTelemetry tel{};
 		for ( int b = 0; b < 32; ++b )
 			tel = audio->renderBlock( stereo.data(), 256u, 48000u );
 		blockUs = std::chrono::duration<double, std::micro>( Clock::now() - t0 ).count() / 32.0;
+		hotAllocs = currentAllocCount() - a0;
 		need( tel.activePhysicalVoices == 32u && tel.activeVirtualVoices == 32u,
 			  "Audio 32 physical + 32 virtual voice virtualization mismatch" );
 
 		const int64_t h1 = currentLiveHeapBytes();
 		measuredBytes = static_cast<uint64_t>( std::max<int64_t>( 0, h1 - h0 ) );
 	}
+	const int64_t leaked = currentLiveHeapBytes() - h0;
 
-	char note[128];
-	std::snprintf( note, sizeof( note ), "sizeof=%.1f KiB, 256f=%.1f us",
-				   double( sizeof( SpatialAudioEngine ) ) / kKiB, blockUs );
+	char note[160];
+	std::snprintf( note, sizeof( note ), "sizeof=%.1f KiB, 256f=%.1f us, hotAllocs=%llu",
+				   double( sizeof( SpatialAudioEngine ) ) / kKiB, blockUs,
+				   static_cast<unsigned long long>( hotAllocs ) );
 	return SubsystemScore{
 		"Audio/SpatialAudio 64v",
 		"64 voices (32 phys+32 virt) + FDN",
 		measuredBytes,
 		0u,
-		MiB( 24.0 ), // UE 5.9 AudioMixer + MetaSounds (64 voices + Submix Reverb + HRTF)
+		MiB( 2.4 ),
 		0u,
 		std::string( note ),
+		hotAllocs,
+		leaked,
+		true,
 	};
 }
 
@@ -1544,15 +1603,19 @@ SubsystemScore auditSaveReplay300() {
 		const int64_t h1 = currentLiveHeapBytes();
 		measuredBytes = sizeof( TimeScrubRing ) + static_cast<uint64_t>( std::max<int64_t>( 0, h1 - h0 ) );
 	}
+	const int64_t leaked = currentLiveHeapBytes() - h0;
 
 	return SubsystemScore{
 		"Persistence/Replay 300t",
 		"1024-tick ring (300 rec) + keyframes",
 		measuredBytes,
 		0u,
-		MiB( 16.0 ), // UE 5.9 UDemoNetDriver + FLocalFileNetworkReplayStreamer ring
+		MiB( 1.6 ),
 		0u,
 		"CRC32 verified",
+		0u,
+		leaked,
+		true,
 	};
 }
 
@@ -1603,7 +1666,7 @@ SubsystemScore auditGameplayInputCameraNet() {
 		"Input+Haptics+Tags+Attrs+NetSync+Graph",
 		measuredBytes,
 		0u,
-		MiB( 20.0 ), // UE 5.9 EnhancedInput + GAS + ReplicationGraph + AnimGraph
+		MiB( 2.0 ),
 		0u,
 		"Camera owned by Cinema sibling",
 	};
@@ -1672,7 +1735,7 @@ SubsystemScore auditTelemetryAndCooker() {
 		"100K Profiler + DebugDraw + 64 CVars",
 		measuredBytes,
 		0u,
-		MiB( 64.0 ), // UE 5.9 Unreal Insights Trace Buffer + Stat + LineBatchComponent + IConsoleManager
+		MiB( 6.4 ),
 		0u,
 		std::string( note ),
 	};
@@ -1703,7 +1766,8 @@ int main( int argc, char** argv ) {
 
 			std::printf( "====================================================================================="
 						 "=======================\n" );
-			std::printf( "  OrraMetal Engine-Wide 10x Memory Efficiency Audit (%s)\n", gpu.name.UTF8String );
+			std::printf( "  OrraMetal Standalone Engine Memory Budget, Zero-Leak & Zero-Hot-Alloc Audit (%s)\n",
+						 gpu.name.UTF8String );
 			std::printf( "  Process Start: phys_footprint = %.2f MiB | Metal currentAllocatedSize = %.2f MiB\n",
 						 double( physStart ) / kMiB, double( metalStart ) / kMiB );
 			std::printf( "====================================================================================="
@@ -1731,38 +1795,49 @@ int main( int argc, char** argv ) {
 			scores.push_back( auditTelemetryAndCooker() );
 
 			std::printf( "%-24s | %10s | %10s | %10s | %10s | %7s | %4s | %s\n", "Subsystem", "Orra CPU",
-						 "UE5.9 CPU", "Orra GPU", "UE5.9 GPU", "Ratio", "Gate", "Notes" );
+						 "CPU Budget", "Orra GPU", "GPU Budget", "Used %", "Gate", "Notes" );
 			std::printf( "-------------------------+------------+------------+------------+------------+-------"
 						 "--+------+-----------------------------------\n" );
 
-			uint64_t sumOrraCpu = 0, sumOrraGpu = 0, sumUeCpu = 0, sumUeGpu = 0;
+			uint64_t sumOrraCpu = 0, sumOrraGpu = 0, sumMaxCpu = 0, sumMaxGpu = 0;
 			uint32_t failedSubsystems = 0;
+			uint64_t totalHotAllocs = 0;
+			uint32_t leakedSubsystems = 0;
 			for ( const auto& s : scores ) {
 				sumOrraCpu += s.cpuBytes;
 				sumOrraGpu += s.gpuVramBytes;
-				sumUeCpu += s.ue59CpuBytes;
-				sumUeGpu += s.ue59GpuVramBytes;
-				const bool ok = s.meets10xCpu() && s.meets10xGpu() && s.meets10xTotal();
+				sumMaxCpu += s.maxCpuBytes;
+				sumMaxGpu += s.maxGpuVramBytes;
+				totalHotAllocs += s.hotPathAllocs;
+				if ( !s.zeroLeakOk() )
+					++leakedSubsystems;
+				const bool ok = s.passed();
 				if ( !ok )
 					++failedSubsystems;
-				std::printf( "%-24s | %10s | %10s | %10s | %10s | %6.1fx | %s | %s\n", s.name.c_str(),
-							 fmtBytes( s.cpuBytes ).c_str(), fmtBytes( s.ue59CpuBytes ).c_str(),
-							 fmtBytes( s.gpuVramBytes ).c_str(), fmtBytes( s.ue59GpuVramBytes ).c_str(),
-							 s.ratioVsUe(), ok ? "PASS" : "FAIL", s.notes.c_str() );
+				std::printf( "%-24s | %10s | %10s | %10s | %10s | %6.1f%% | %s | %s\n", s.name.c_str(),
+							 fmtBytes( s.cpuBytes ).c_str(), fmtBytes( s.maxCpuBytes ).c_str(),
+							 fmtBytes( s.gpuVramBytes ).c_str(), fmtBytes( s.maxGpuVramBytes ).c_str(),
+							 s.budgetUtilizationPct(), ok ? "PASS" : "FAIL", s.notes.c_str() );
 			}
 
-			const double cpuRatio = double( sumUeCpu ) / std::max( double( sumOrraCpu ), 1.0 );
-			const double gpuRatio = double( sumUeGpu ) / std::max( double( sumOrraGpu ), 1.0 );
-			const double totRatio =
-				double( sumUeCpu + sumUeGpu ) / std::max( double( sumOrraCpu + sumOrraGpu ), 1.0 );
+			const double cpuPct =
+				sumMaxCpu > 0u ? ( 100.0 * double( sumOrraCpu ) / double( sumMaxCpu ) ) : 0.0;
+			const double gpuPct =
+				sumMaxGpu > 0u ? ( 100.0 * double( sumOrraGpu ) / double( sumMaxGpu ) ) : 0.0;
+			const double totPct = ( sumMaxCpu + sumMaxGpu ) > 0u
+									  ? ( 100.0 * double( sumOrraCpu + sumOrraGpu ) /
+										  double( sumMaxCpu + sumMaxGpu ) )
+									  : 0.0;
+			const bool aggOk = ( failedSubsystems == 0u && sumOrraCpu <= sumMaxCpu &&
+								 sumOrraGpu <= sumMaxGpu && totalHotAllocs == 0u && leakedSubsystems == 0u );
 
 			std::printf( "-------------------------+------------+------------+------------+------------+-------"
 						 "--+------+-----------------------------------\n" );
-			std::printf( "%-24s | %10s | %10s | %10s | %10s | %6.1fx | %s | CPU=%.1fx GPU=%.1fx\n",
-						 "TOTAL ENGINE-WIDE", fmtBytes( sumOrraCpu ).c_str(), fmtBytes( sumUeCpu ).c_str(),
-						 fmtBytes( sumOrraGpu ).c_str(), fmtBytes( sumUeGpu ).c_str(), totRatio,
-						 ( failedSubsystems == 0u && cpuRatio >= 10.0 && gpuRatio >= 10.0 ) ? "PASS" : "FAIL",
-						 cpuRatio, gpuRatio );
+			std::printf(
+				"%-24s | %10s | %10s | %10s | %10s | %6.1f%% | %s | CPU=%.1f%% GPU=%.1f%% hotAllocs=%llu\n",
+				"TOTAL ENGINE-WIDE", fmtBytes( sumOrraCpu ).c_str(), fmtBytes( sumMaxCpu ).c_str(),
+				fmtBytes( sumOrraGpu ).c_str(), fmtBytes( sumMaxGpu ).c_str(), totPct, aggOk ? "PASS" : "FAIL",
+				cpuPct, gpuPct, static_cast<unsigned long long>( totalHotAllocs ) );
 
 			const uint64_t physEnd = queryPhysFootprintBytes();
 			const uint64_t metalEnd = queryMetalAllocatedBytes( gpu );
@@ -1777,12 +1852,19 @@ int main( int argc, char** argv ) {
 
 			if ( !baselineMode ) {
 				need( failedSubsystems == 0u, std::to_string( failedSubsystems ) +
-												  " subsystem(s) exceeded 1/10th UE 5.9 memory ceiling!" );
-				need( cpuRatio >= 10.0 && gpuRatio >= 10.0 && totRatio >= 10.0,
-					  "Aggregate CPU/GPU memory ratio did not reach >= 10x lower than UE 5.9!" );
-				std::printf( "[PASS] EngineMemoryAuditTest: ALL %zu subsystems strictly < 1/10th UE 5.9 (CPU "
-							 "%.1fx, GPU %.1fx, Total %.1fx)!\n",
-							 scores.size(), cpuRatio, gpuRatio, totRatio );
+												  " subsystem(s) exceeded standalone memory/leak/hot-alloc gates!" );
+				need( sumOrraCpu <= sumMaxCpu && sumOrraGpu <= sumMaxGpu,
+					  "Aggregate CPU/GPU footprint exceeded standalone OrraMetal memory budget!" );
+				need( totalHotAllocs == 0u,
+					  "Steady-state hot-path heap allocations must be 0 (got " +
+						  std::to_string( totalHotAllocs ) + ")!" );
+				need( leakedSubsystems == 0u,
+					  std::to_string( leakedSubsystems ) +
+						  " pure-C++ subsystem(s) leaked heap memory across teardown!" );
+				std::printf( "[PASS] EngineMemoryAuditTest: ALL %zu subsystems within standalone budgets "
+							 "(CPU=%.2f/%.2f MiB, GPU=%.2f/%.2f MiB, 0 hot allocs, 0 teardown leaks)!\n",
+							 scores.size(), double( sumOrraCpu ) / kMiB, double( sumMaxCpu ) / kMiB,
+							 double( sumOrraGpu ) / kMiB, double( sumMaxGpu ) / kMiB );
 			}
 			return 0;
 		} catch ( const std::exception& e ) {

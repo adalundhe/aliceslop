@@ -486,7 +486,16 @@ void testSuite2LiveMetalStartupContract( const ModuleAdoptionAndPlatformConfig& 
 	CHECK( std::find( nilFail.missingCapabilities.begin(), nilFail.missingCapabilities.end(),
 					  "metal_device_unavailable" ) != nilFail.missingCapabilities.end() );
 
-	// Negative control 4: stripped synthetic capabilities report every exact missing feature string.
+	// Negative control 4: default config leaves raytracing optional (device without RT still passes if other caps ok);
+	// explicit requireRaytracing=true rejects missing RT cleanly alongside every other required capability.
+	PlatformCapabilities noRtOnly = liveReport.capabilities;
+	noRtOnly.pod.supportsRaytracing = false;
+	noRtOnly.pod.supportsHardwareRaytracingIntersector = false;
+	PlatformCheckReport optInRtPass = verifyStartupPlatformCapabilities( noRtOnly, platformCfg );
+	CHECK( optInRtPass.passed );
+
+	ModuleAdoptionAndPlatformConfig strictRtCfg = platformCfg;
+	strictRtCfg.requireRaytracing = true;
 	PlatformCapabilities stripped = liveReport.capabilities;
 	stripped.pod.supportsMetal31 = false;
 	stripped.pod.supportsSimdgroupMatrix = false;
@@ -494,7 +503,8 @@ void testSuite2LiveMetalStartupContract( const ModuleAdoptionAndPlatformConfig& 
 	stripped.pod.supportsTimestampCounterSet = false;
 	stripped.pod.hasUnifiedMemory = false;
 	stripped.pod.supportsRaytracing = false;
-	PlatformCheckReport strippedFail = verifyStartupPlatformCapabilities( stripped, platformCfg );
+	stripped.pod.supportsHardwareRaytracingIntersector = false;
+	PlatformCheckReport strippedFail = verifyStartupPlatformCapabilities( stripped, strictRtCfg );
 	CHECK( !strippedFail.passed );
 	auto hasMissing = [&]( std::string_view needle ) {
 		return std::find( strippedFail.missingCapabilities.begin(),
@@ -507,6 +517,20 @@ void testSuite2LiveMetalStartupContract( const ModuleAdoptionAndPlatformConfig& 
 	CHECK( hasMissing( "mtl_common_counter_set_timestamp" ) );
 	CHECK( hasMissing( "unified_memory" ) );
 	CHECK( hasMissing( "metal_raytracing" ) );
+
+	// Verify centralized RayTracingBackendPolicy resolution separates capability, policy, scene accel & software path.
+	const auto resDisabled =
+		resolveRayTracingBackend( RayTracingBackendPolicy::Disabled, liveReport.capabilities.pod, true, true );
+	CHECK( resDisabled.satisfied && resDisabled.backend == ActiveRayTracingBackend::None );
+	const auto resSoft =
+		resolveRayTracingBackend( RayTracingBackendPolicy::SoftwareOnly, noRtOnly.pod, false, true );
+	CHECK( resSoft.satisfied && resSoft.backend == ActiveRayTracingBackend::Software && resSoft.usedSoftwareFallback );
+	const auto resReqMissing =
+		resolveRayTracingBackend( RayTracingBackendPolicy::HardwareRequired, liveReport.capabilities.pod, false, true );
+	CHECK( !resReqMissing.satisfied && resReqMissing.backend == ActiveRayTracingBackend::None );
+	const auto resReqLive =
+		resolveRayTracingBackend( RayTracingBackendPolicy::HardwareRequired, liveReport.capabilities.pod, true, true );
+	CHECK( resReqLive.satisfied && resReqLive.usedMetalRayApi );
 }
 
 void testSuite3LocklessModuleUseRegistry() {

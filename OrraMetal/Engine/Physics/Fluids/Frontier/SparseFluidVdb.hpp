@@ -148,10 +148,7 @@ struct SparseVdbMemoryFootprint {
 	size_t activeWorkingSetBytes = 0u;	   // activeBricks * 24 KiB + page table + active metadata
 	size_t allocatedPoolBytes = 0u;		   // maxActiveBricks * 24 KiB + page table + metadata
 	size_t denseEquivalentHalfBytes = 0u;  // Dense grid @ 16 B/voxel canonical (velDiv+chem)
-	size_t ueNiagaraDenseFp32Bytes =
-		0u; // UE 5.9 Niagara Grid3D Gas (~64 B/voxel: vel+p+div+temp+fuel+soot+pingpong)
 	double activeRatioVsDenseHalf = 0.0;
-	double savingsVsUeNiagara = 0.0;
 };
 
 [[nodiscard]] inline SparseVdbMemoryFootprint
@@ -173,15 +170,10 @@ computeSparseVdbMemoryFootprint( const SparseFluidVdbConfig& cfg, uint32_t curre
 		sizeof( VdbIndirectDispatch ) + sizeof( VdbSimParams );
 	m.allocatedPoolBytes = m.pageTableBytes + size_t( cfg.maxActiveBricks ) * kWorkingBytesPerBrick + metaBytes;
 	m.denseEquivalentHalfBytes = m.virtualVoxels * 16u;
-	// UE 5.9 Niagara 3D Gas Fluid Grid3D allocates FP32 velocity (ping-pong 2*12B) + pressure (2*4B) +
-	// divergence (4B) + temperature/fuel/density/soot (2*16B) >= 64 B/voxel across the full dense volume.
-	m.ueNiagaraDenseFp32Bytes = m.virtualVoxels * 64u;
 	m.activeRatioVsDenseHalf =
 		m.denseEquivalentHalfBytes > 0u
 			? double( m.pageTableBytes + m.canonicalActiveStateBytes ) / double( m.denseEquivalentHalfBytes )
 			: 0.0;
-	m.savingsVsUeNiagara =
-		m.allocatedPoolBytes > 0u ? double( m.ueNiagaraDenseFp32Bytes ) / double( m.allocatedPoolBytes ) : 0.0;
 	return m;
 }
 

@@ -2,6 +2,7 @@
 
 #include "Engine/Core/Config.hpp"
 #include "Engine/Render/Frontier/BindlessResidencyAndVisBuffer.h"
+#include "Engine/Render/Graph/RenderGraph.hpp"
 
 #include <algorithm>
 #include <array>
@@ -1550,11 +1551,21 @@ class VisBufferHybridPipeline {
 	id<MTLComputePipelineState> psoClassifyTiles_ = nil;
 	id<MTLComputePipelineState> psoShadeTiles_ = nil;
 	id<MTLComputePipelineState> psoShadeOverflow_ = nil;
+	id<MTLComputePipelineState> psoClearFrameAttachments_ = nil;
+	id<MTLComputePipelineState> psoResolveGBufTiles_ = nil;
+	id<MTLComputePipelineState> psoResolveGBufOverflow_ = nil;
+	id<MTLComputePipelineState> psoBindSceneInstances_ = nil;
+	id<MTLComputePipelineState> psoBindSceneMaterials_ = nil;
+	id<MTLComputePipelineState> psoBindSceneRemap_ = nil;
+	id<MTLRenderPipelineState> psoShadowDepth_ = nil;
 
 	// Metal 3.1 Hardware Object/Mesh + Fragment VisBuffer PSO & Depth State
 	id<MTLRenderPipelineState> psoHwMesh_ = nil;
 	id<MTLDepthStencilState> hwDepthStencilState_ = nil;
 	MTLRenderPassDescriptor* hwRenderPassDesc_ = nil;
+	id<MTLTexture> shadowMapTex_ = nil;
+	id<MTLFence> clearAttachFence_ = nil;
+	id<MTLFence> handoffFence_ = nil;
 
 	// Core Pipeline GPU Resources (strictly < 24 MiB at 1440p!)
 	id<MTLBuffer> visBufferBuf_ = nil;
@@ -1580,15 +1591,34 @@ class VisBufferHybridPipeline {
 	id<MTLBuffer> shadeDispatchArgsBuf_ = nil;
 	id<MTLBuffer> overflowShadeDispatchArgsBuf_ = nil;
 
-	// Uploaded Scene Geometry & Material Buffers + their Bindless handles (released cleanly on growth)
+	// Uploaded Scene Geometry, Instance & Material Buffers + Cooked Albedo Texture Array
 	id<MTLBuffer> meshletsBuf_ = nil;
 	id<MTLBuffer> verticesBuf_ = nil;
 	id<MTLBuffer> localIndicesBuf_ = nil;
 	id<MTLBuffer> materialsBuf_ = nil;
+	id<MTLBuffer> instancesBuf_ = nil;
+	id<MTLBuffer> meshletInstIdsBuf_ = nil;
+	id<MTLBuffer> sceneBoundMaterialsBuf_ = nil;
+	id<MTLBuffer> sceneBoundInstancesBuf_ = nil;
+	id<MTLBuffer> sceneBoundMeshletInstIdsBuf_ = nil;
+	id<MTLBuffer> dummyInstancesBuf_ = nil;
+	id<MTLBuffer> dummyMeshletInstIdsBuf_ = nil;
+	id<MTLTexture> albedoTexArray_ = nil;
+	id<MTLTexture> dummyAlbedoTexArray_ = nil;
 	BindlessHandle meshletsHandle_ = bindlessNullHandle();
 	BindlessHandle verticesHandle_ = bindlessNullHandle();
 	BindlessHandle localIndicesHandle_ = bindlessNullHandle();
 	BindlessHandle materialsHandle_ = bindlessNullHandle();
+	BindlessHandle instancesHandle_ = bindlessNullHandle();
+	BindlessHandle meshletInstIdsHandle_ = bindlessNullHandle();
+	uint32_t uploadedClusterCount_ = 0u;
+	uint32_t uploadedMaterialCount_ = 0u;
+	uint32_t uploadedInstanceCount_ = 0u;
+	uint32_t sceneBoundInstanceCount_ = 0u;
+	uint32_t sceneBoundMaterialCount_ = 0u;
+	bool useSceneBoundInstances_ = false;
+	bool useSceneBoundMaterials_ = false;
+	bool useSceneBoundRemap_ = false;
 
 	BindlessResidencyManager residency_{};
 	size_t pipelineVramBytes_ = 0u;
@@ -1660,7 +1690,46 @@ class VisBufferHybridPipeline {
 		if ( out.maxHwMeshlets == 0u || out.maxHwMeshlets > cfg_.maxMeshlets ) {
 			out.maxHwMeshlets = cfg_.maxMeshlets;
 		}
+		if ( albedoTexArray_ != nil ) {
+			out.flags |= kVisFlagHasAlbedoTexArray;
+		} else {
+			out.flags &= ~kVisFlagHasAlbedoTexArray;
+		}
+		const bool hasInst =
+			( useSceneBoundInstances_ && sceneBoundInstancesBuf_ != nil && sceneBoundInstanceCount_ > 0u &&
+			  ( ( useSceneBoundRemap_ && sceneBoundMeshletInstIdsBuf_ != nil ) || meshletInstIdsBuf_ != nil ) ) ||
+			( instancesBuf_ != nil && meshletInstIdsBuf_ != nil && uploadedInstanceCount_ > 0u );
+		if ( hasInst ) {
+			out.flags |= kVisFlagHasInstanceTable;
+		} else {
+			out.flags &= ~kVisFlagHasInstanceTable;
+		}
+		if ( useSceneBoundMaterials_ && sceneBoundMaterialCount_ > 0u ) {
+			out.maxMaterialSlots = sceneBoundMaterialCount_;
+		}
 		return out;
+	}
+
+	[[nodiscard]] id<MTLBuffer> effectiveMaterialsBuf() const noexcept {
+		return ( useSceneBoundMaterials_ && sceneBoundMaterialsBuf_ != nil ) ? sceneBoundMaterialsBuf_ : materialsBuf_;
+	}
+
+	[[nodiscard]] id<MTLBuffer> effectiveInstancesBuf() const noexcept {
+		if ( useSceneBoundInstances_ && sceneBoundInstancesBuf_ != nil ) {
+			return sceneBoundInstancesBuf_;
+		}
+		return instancesBuf_ != nil ? instancesBuf_ : dummyInstancesBuf_;
+	}
+
+	[[nodiscard]] id<MTLBuffer> effectiveMeshletInstIdsBuf() const noexcept {
+		if ( useSceneBoundRemap_ && sceneBoundMeshletInstIdsBuf_ != nil ) {
+			return sceneBoundMeshletInstIdsBuf_;
+		}
+		return meshletInstIdsBuf_ != nil ? meshletInstIdsBuf_ : dummyMeshletInstIdsBuf_;
+	}
+
+	[[nodiscard]] id<MTLTexture> effectiveAlbedoTexArray() const noexcept {
+		return albedoTexArray_ != nil ? albedoTexArray_ : dummyAlbedoTexArray_;
 	}
 
 	void releaseMetalResources() noexcept {
@@ -1674,9 +1743,19 @@ class VisBufferHybridPipeline {
 		psoClassifyTiles_ = nil;
 		psoShadeTiles_ = nil;
 		psoShadeOverflow_ = nil;
+		psoClearFrameAttachments_ = nil;
+		psoResolveGBufTiles_ = nil;
+		psoResolveGBufOverflow_ = nil;
+		psoBindSceneInstances_ = nil;
+		psoBindSceneMaterials_ = nil;
+		psoBindSceneRemap_ = nil;
+		psoShadowDepth_ = nil;
 		psoHwMesh_ = nil;
 		hwDepthStencilState_ = nil;
 		hwRenderPassDesc_ = nil;
+		shadowMapTex_ = nil;
+		clearAttachFence_ = nil;
+		handoffFence_ = nil;
 
 		visBufferBuf_ = nil;
 		hiZTex_ = nil;
@@ -1704,10 +1783,29 @@ class VisBufferHybridPipeline {
 		verticesBuf_ = nil;
 		localIndicesBuf_ = nil;
 		materialsBuf_ = nil;
+		instancesBuf_ = nil;
+		meshletInstIdsBuf_ = nil;
+		sceneBoundMaterialsBuf_ = nil;
+		sceneBoundInstancesBuf_ = nil;
+		sceneBoundMeshletInstIdsBuf_ = nil;
+		dummyInstancesBuf_ = nil;
+		dummyMeshletInstIdsBuf_ = nil;
+		albedoTexArray_ = nil;
+		dummyAlbedoTexArray_ = nil;
 		meshletsHandle_ = bindlessNullHandle();
 		verticesHandle_ = bindlessNullHandle();
 		localIndicesHandle_ = bindlessNullHandle();
 		materialsHandle_ = bindlessNullHandle();
+		instancesHandle_ = bindlessNullHandle();
+		meshletInstIdsHandle_ = bindlessNullHandle();
+		uploadedClusterCount_ = 0u;
+		uploadedMaterialCount_ = 0u;
+		uploadedInstanceCount_ = 0u;
+		sceneBoundInstanceCount_ = 0u;
+		sceneBoundMaterialCount_ = 0u;
+		useSceneBoundInstances_ = false;
+		useSceneBoundMaterials_ = false;
+		useSceneBoundRemap_ = false;
 	}
 
 	void encodeClearOn( id<MTLComputeCommandEncoder> enc, const VisBufferUniforms& u,
@@ -1746,6 +1844,8 @@ class VisBufferHybridPipeline {
 		[enc setBuffer:countersBuf_ offset:0 atIndex:8];
 		[enc setBuffer:overflowCountersBuf_ offset:0 atIndex:9];
 		[enc setBuffer:queueCursorsBuf_ offset:0 atIndex:10];
+		[enc setBuffer:effectiveInstancesBuf() offset:0 atIndex:11];
+		[enc setBuffer:effectiveMeshletInstIdsBuf() offset:0 atIndex:12];
 		[enc setTexture:( hiZOverride != nil ? hiZOverride : dummyHiZTex_ ) atIndex:0];
 		if ( uc.passIndex == 0u ) {
 			const uint32_t tgs = ( uc.clusterCount + 255u ) / 256u;
@@ -1795,6 +1895,8 @@ class VisBufferHybridPipeline {
 		[enc setBuffer:activeRangeBuf_ offset:0 atIndex:5];
 		[enc setBuffer:visBufferBuf_ offset:0 atIndex:6];
 		[enc setBuffer:countersBuf_ offset:0 atIndex:7];
+		[enc setBuffer:effectiveInstancesBuf() offset:0 atIndex:8];
+		[enc setBuffer:effectiveMeshletInstIdsBuf() offset:0 atIndex:9];
 		[enc dispatchThreadgroupsWithIndirectBuffer:swDispatchArgsBuf_
 							   indirectBufferOffset:0
 							  threadsPerThreadgroup:MTLSizeMake( 128u, 1u, 1u )];
@@ -1840,6 +1942,8 @@ class VisBufferHybridPipeline {
 		[enc setBuffer:tileBinCountBuf_ offset:0 atIndex:4];
 		[enc setBuffer:countersBuf_ offset:0 atIndex:5];
 		[enc setBuffer:overflowCountersBuf_ offset:0 atIndex:6];
+		[enc setBuffer:effectiveInstancesBuf() offset:0 atIndex:7];
+		[enc setBuffer:effectiveMeshletInstIdsBuf() offset:0 atIndex:8];
 		[enc dispatchThreadgroups:MTLSizeMake( uc.tilesX, uc.tilesY, 1u )
 			threadsPerThreadgroup:MTLSizeMake( uc.tileSizePx, uc.tileSizePx, 1u )];
 	}
@@ -1856,10 +1960,13 @@ class VisBufferHybridPipeline {
 		[enc setBuffer:meshletsBuf_ offset:0 atIndex:2];
 		[enc setBuffer:verticesBuf_ offset:0 atIndex:3];
 		[enc setBuffer:localIndicesBuf_ offset:0 atIndex:4];
-		[enc setBuffer:materialsBuf_ offset:0 atIndex:5];
+		[enc setBuffer:effectiveMaterialsBuf() offset:0 atIndex:5];
 		[enc setBuffer:tileBinsBuf_ offset:0 atIndex:6];
 		[enc setBuffer:tileBinCountBuf_ offset:0 atIndex:7];
+		[enc setBuffer:effectiveInstancesBuf() offset:0 atIndex:8];
+		[enc setBuffer:effectiveMeshletInstIdsBuf() offset:0 atIndex:9];
 		[enc setTexture:outColorTex atIndex:0];
+		[enc setTexture:effectiveAlbedoTexArray() atIndex:1];
 		[enc dispatchThreadgroupsWithIndirectBuffer:shadeDispatchArgsBuf_
 							   indirectBufferOffset:0
 							  threadsPerThreadgroup:MTLSizeMake( uc.tileSizePx, uc.tileSizePx, 1u )];
@@ -1877,8 +1984,95 @@ class VisBufferHybridPipeline {
 		[enc setBuffer:meshletsBuf_ offset:0 atIndex:2];
 		[enc setBuffer:verticesBuf_ offset:0 atIndex:3];
 		[enc setBuffer:localIndicesBuf_ offset:0 atIndex:4];
-		[enc setBuffer:materialsBuf_ offset:0 atIndex:5];
+		[enc setBuffer:effectiveMaterialsBuf() offset:0 atIndex:5];
+		[enc setBuffer:effectiveInstancesBuf() offset:0 atIndex:6];
+		[enc setBuffer:effectiveMeshletInstIdsBuf() offset:0 atIndex:7];
 		[enc setTexture:outColorTex atIndex:0];
+		[enc setTexture:effectiveAlbedoTexArray() atIndex:1];
+		[enc dispatchThreadgroupsWithIndirectBuffer:overflowShadeDispatchArgsBuf_
+							   indirectBufferOffset:0
+							  threadsPerThreadgroup:MTLSizeMake( uc.tileSizePx, uc.tileSizePx, 1u )];
+	}
+
+	void encodeClearFrameAttachmentsOn( id<MTLComputeCommandEncoder> enc, const VisBufferUniforms& u,
+										id<MTLTexture> outDepthTex, id<MTLTexture> outGBufATex,
+										id<MTLTexture> outGBufBTex,
+										id<MTLTexture> outMotionTex ) const noexcept {
+		if ( psoClearFrameAttachments_ == nil || outDepthTex == nil || outGBufATex == nil || outGBufBTex == nil ||
+			 outMotionTex == nil ) {
+			return;
+		}
+		const VisBufferUniforms uc = clampUniformsToCapacity( u );
+		const uint32_t clearW = std::max<uint32_t>( uc.viewportDims.x, static_cast<uint32_t>( outDepthTex.width ) );
+		const uint32_t clearH = std::max<uint32_t>( uc.viewportDims.y, static_cast<uint32_t>( outDepthTex.height ) );
+		[enc setComputePipelineState:psoClearFrameAttachments_];
+		[enc setBytes:&uc length:sizeof( uc ) atIndex:0];
+		[enc setBuffer:visBufferBuf_ offset:0 atIndex:1];
+		[enc setBuffer:countersBuf_ offset:0 atIndex:2];
+		[enc setBuffer:postPassCountBuf_ offset:0 atIndex:3];
+		[enc setBuffer:tileBinCountBuf_ offset:0 atIndex:4];
+		[enc setBuffer:activeRangeBuf_ offset:0 atIndex:5];
+		[enc setBuffer:overflowCountersBuf_ offset:0 atIndex:6];
+		[enc setBuffer:queueCursorsBuf_ offset:0 atIndex:7];
+		[enc setTexture:outDepthTex atIndex:0];
+		[enc setTexture:outGBufATex atIndex:1];
+		[enc setTexture:outGBufBTex atIndex:2];
+		[enc setTexture:outMotionTex atIndex:3];
+		[enc dispatchThreadgroups:MTLSizeMake( ( clearW + 15u ) / 16u, ( clearH + 15u ) / 16u, 1u )
+			threadsPerThreadgroup:MTLSizeMake( 16u, 16u, 1u )];
+	}
+
+	void encodeResolveGBufTilesOn( id<MTLComputeCommandEncoder> enc, const VisBufferUniforms& u,
+								   id<MTLTexture> outDepthTex, id<MTLTexture> outGBufATex,
+								   id<MTLTexture> outGBufBTex, id<MTLTexture> outMotionTex ) const noexcept {
+		if ( meshletsBuf_ == nil || psoResolveGBufTiles_ == nil || outDepthTex == nil || outGBufATex == nil ||
+			 outGBufBTex == nil || outMotionTex == nil ) {
+			return;
+		}
+		const VisBufferUniforms uc = clampUniformsToCapacity( u );
+		[enc setComputePipelineState:psoResolveGBufTiles_];
+		[enc setBytes:&uc length:sizeof( uc ) atIndex:0];
+		[enc setBuffer:visBufferBuf_ offset:0 atIndex:1];
+		[enc setBuffer:meshletsBuf_ offset:0 atIndex:2];
+		[enc setBuffer:verticesBuf_ offset:0 atIndex:3];
+		[enc setBuffer:localIndicesBuf_ offset:0 atIndex:4];
+		[enc setBuffer:effectiveMaterialsBuf() offset:0 atIndex:5];
+		[enc setBuffer:tileBinsBuf_ offset:0 atIndex:6];
+		[enc setBuffer:tileBinCountBuf_ offset:0 atIndex:7];
+		[enc setBuffer:effectiveInstancesBuf() offset:0 atIndex:8];
+		[enc setBuffer:effectiveMeshletInstIdsBuf() offset:0 atIndex:9];
+		[enc setTexture:outDepthTex atIndex:0];
+		[enc setTexture:outGBufATex atIndex:1];
+		[enc setTexture:outGBufBTex atIndex:2];
+		[enc setTexture:outMotionTex atIndex:3];
+		[enc setTexture:effectiveAlbedoTexArray() atIndex:4];
+		[enc dispatchThreadgroupsWithIndirectBuffer:shadeDispatchArgsBuf_
+							   indirectBufferOffset:0
+							  threadsPerThreadgroup:MTLSizeMake( uc.tileSizePx, uc.tileSizePx, 1u )];
+	}
+
+	void encodeResolveGBufOverflowOn( id<MTLComputeCommandEncoder> enc, const VisBufferUniforms& u,
+									  id<MTLTexture> outDepthTex, id<MTLTexture> outGBufATex,
+									  id<MTLTexture> outGBufBTex, id<MTLTexture> outMotionTex ) const noexcept {
+		if ( meshletsBuf_ == nil || psoResolveGBufOverflow_ == nil || outDepthTex == nil || outGBufATex == nil ||
+			 outGBufBTex == nil || outMotionTex == nil ) {
+			return;
+		}
+		const VisBufferUniforms uc = clampUniformsToCapacity( u );
+		[enc setComputePipelineState:psoResolveGBufOverflow_];
+		[enc setBytes:&uc length:sizeof( uc ) atIndex:0];
+		[enc setBuffer:visBufferBuf_ offset:0 atIndex:1];
+		[enc setBuffer:meshletsBuf_ offset:0 atIndex:2];
+		[enc setBuffer:verticesBuf_ offset:0 atIndex:3];
+		[enc setBuffer:localIndicesBuf_ offset:0 atIndex:4];
+		[enc setBuffer:effectiveMaterialsBuf() offset:0 atIndex:5];
+		[enc setBuffer:effectiveInstancesBuf() offset:0 atIndex:6];
+		[enc setBuffer:effectiveMeshletInstIdsBuf() offset:0 atIndex:7];
+		[enc setTexture:outDepthTex atIndex:0];
+		[enc setTexture:outGBufATex atIndex:1];
+		[enc setTexture:outGBufBTex atIndex:2];
+		[enc setTexture:outMotionTex atIndex:3];
+		[enc setTexture:effectiveAlbedoTexArray() atIndex:4];
 		[enc dispatchThreadgroupsWithIndirectBuffer:overflowShadeDispatchArgsBuf_
 							   indirectBufferOffset:0
 							  threadsPerThreadgroup:MTLSizeMake( uc.tileSizePx, uc.tileSizePx, 1u )];
@@ -1944,6 +2138,26 @@ public:
 		psoClassifyTiles_ = buildComputePso( @"visClassifyMaterialTiles" );
 		psoShadeTiles_ = buildComputePso( @"visShadeDeferredMaterialTile" );
 		psoShadeOverflow_ = buildComputePso( @"visShadeOverflowFallback" );
+		psoClearFrameAttachments_ = buildComputePso( @"visClearFrameAttachments" );
+		psoResolveGBufTiles_ = buildComputePso( @"visResolveGBufferAndMotionTile" );
+		psoResolveGBufOverflow_ = buildComputePso( @"visResolveGBufferAndMotionOverflow" );
+		psoBindSceneInstances_ = buildComputePso( @"visBindSceneInstances" );
+		psoBindSceneMaterials_ = buildComputePso( @"visBindSceneMaterials" );
+		psoBindSceneRemap_ = buildComputePso( @"visBindSceneRemap" );
+
+		// Directional Raster Shadow Map Pipeline for VisBuffer meshlets (100% independent of HW RT!)
+		{
+			id<MTLFunction> svFn = [library_ newFunctionWithName:@"visMeshletShadowVertex"];
+			if ( svFn != nil ) {
+				MTLRenderPipelineDescriptor* sd = [MTLRenderPipelineDescriptor new];
+				sd.label = @"OrraFrontier.VisBufferShadowDepthPipe";
+				sd.vertexFunction = svFn;
+				sd.fragmentFunction = nil;
+				sd.depthAttachmentPixelFormat = MTLPixelFormatDepth32Float;
+				psoShadowDepth_ = [device_ newRenderPipelineStateWithDescriptor:sd error:&err];
+				requireOk( psoShadowDepth_ != nil, "Failed to compile VisBuffer directional shadow depth PSO", err );
+			}
+		}
 
 		// Metal 3.1 Hardware Object + Mesh + Fragment VisBuffer Pipeline.
 		if ( @available( macOS 13.0, * ) ) {
@@ -1977,6 +2191,10 @@ public:
 		ds.depthWriteEnabled = YES;
 		hwDepthStencilState_ = [device_ newDepthStencilStateWithDescriptor:ds];
 		requireOk( hwDepthStencilState_ != nil, "Failed to create Reversed-Z depth stencil state" );
+		clearAttachFence_ = [device_ newFence];
+		requireOk( clearAttachFence_ != nil, "Failed to create VisBuffer attachment clear fence" );
+		handoffFence_ = [device_ newFence];
+		requireOk( handoffFence_ != nil, "Failed to create VisBuffer material handoff fence" );
 
 		// Allocate core VisBuffer, Hi-Z, queues, bins, and memoryless HW depth attachment.
 		internalW_ = cfg.internalVisWidth();
@@ -2068,6 +2286,38 @@ public:
 		overflowShadeDispatchArgsBuf_ =
 			makePrivateBuf( sizeof( VisBufferDispatchArgsGpu ), @"OrraFrontier.OverflowShadeDispatchArgs" );
 
+		// Allocate safe 1-entry fallback buffers & 1x1x1 white albedo texture array for untextured / non-instanced scenes.
+		dummyInstancesBuf_ = makeSharedBuf( sizeof( VisBufferInstanceGpu ), @"OrraFrontier.DummyInstances" );
+		{
+			VisBufferInstanceGpu ident{};
+			ident.worldFromLocal = matrix_identity_float4x4;
+			ident.prevWorldFromLocal = matrix_identity_float4x4;
+			ident.materialSlotOverride = 0xFFFFFFFFu;
+			ident.flags = kVisInstFlagActive;
+			std::memcpy( dummyInstancesBuf_.contents, &ident, sizeof( ident ) );
+		}
+		dummyMeshletInstIdsBuf_ = makeSharedBuf( sizeof( uint32_t ), @"OrraFrontier.DummyMeshletInstIds" );
+		{
+			MTLTextureDescriptor* td =
+				[MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm
+																   width:1u
+																  height:1u
+															   mipmapped:NO];
+			td.textureType = MTLTextureType2DArray;
+			td.arrayLength = 1u;
+			td.storageMode = MTLStorageModeShared;
+			td.usage = MTLTextureUsageShaderRead;
+			dummyAlbedoTexArray_ = [device_ newTextureWithDescriptor:td];
+			requireOk( dummyAlbedoTexArray_ != nil, "Failed to allocate VisBuffer fallback albedo texture array" );
+			const uint8_t white[4] = { 255u, 255u, 255u, 255u };
+			[dummyAlbedoTexArray_ replaceRegion:MTLRegionMake2D( 0u, 0u, 1u, 1u )
+									mipmapLevel:0u
+										  slice:0u
+									  withBytes:white
+									bytesPerRow:4u
+								  bytesPerImage:4u];
+		}
+
 		// Register core working buffers in unified bindless residency set!
 		(void)residency_.registerMetalBuffer( visBufferBuf_, sizeof( uint64_t ),
 											  kBindlessFlagReadOnly | kBindlessFlagWriteable );
@@ -2130,7 +2380,221 @@ public:
 					   localIndices.size() * sizeof( uint8_t ), @"OrraFrontier.SceneLocalIndices" );
 		ensureAndCopy( materialsBuf_, materialsHandle_, materials.data(),
 					   materials.size() * sizeof( VisBufferMaterialGpu ), @"OrraFrontier.SceneMaterials" );
+		uploadedClusterCount_ = static_cast<uint32_t>( meshlets.size() );
+		uploadedMaterialCount_ = static_cast<uint32_t>( materials.size() );
 		residency_.commitResidency();
+	}
+
+	void uploadInstances( std::span<const VisBufferInstanceGpu> instances,
+						  std::span<const uint32_t> meshletInstanceIds ) {
+		if ( !initialized_ || !cfg_.enabled ) {
+			return;
+		}
+		if ( instances.empty() || meshletInstanceIds.empty() ) {
+			uploadedInstanceCount_ = 0u;
+			return;
+		}
+		auto ensureAndCopy = [&]( __strong id<MTLBuffer>& buf, BindlessHandle& handle, const void* src,
+								  size_t bytes, NSString* label ) {
+			const size_t req = std::max<size_t>( bytes, 16u );
+			if ( buf == nil || buf.length < req ) {
+				if ( bindlessHandleIsValid( handle ) ) {
+					(void)residency_.releaseMetal( handle );
+					handle = bindlessNullHandle();
+				}
+				buf = makeSharedBuf( req, label );
+				handle = residency_.registerMetalBuffer( buf, 0u, kBindlessFlagReadOnly );
+			}
+			if ( src != nullptr && bytes > 0u ) {
+				std::memcpy( buf.contents, src, bytes );
+			}
+		};
+		ensureAndCopy( instancesBuf_, instancesHandle_, instances.data(),
+					   instances.size() * sizeof( VisBufferInstanceGpu ), @"OrraFrontier.SceneInstances" );
+		ensureAndCopy( meshletInstIdsBuf_, meshletInstIdsHandle_, meshletInstanceIds.data(),
+					   meshletInstanceIds.size() * sizeof( uint32_t ), @"OrraFrontier.MeshletInstanceIds" );
+		uploadedInstanceCount_ = static_cast<uint32_t>( instances.size() );
+		residency_.commitResidency();
+	}
+
+	void setAlbedoTextureArray( id<MTLTexture> texArray ) noexcept { albedoTexArray_ = texArray; }
+
+	void clearCanonicalSceneBinding() noexcept {
+		useSceneBoundInstances_ = false;
+		useSceneBoundMaterials_ = false;
+		useSceneBoundRemap_ = false;
+		sceneBoundInstanceCount_ = 0u;
+		sceneBoundMaterialCount_ = 0u;
+	}
+
+	// Binds canonical GpuScene-owned instances, materials, and culled cluster remap directly on the GPU
+	// so VisBuffer shading & culling consume live ECS transforms/materials instead of stale private copies!
+	void encodeBindCanonicalSceneTables( id<MTLCommandBuffer> cmd, id<MTLBuffer> sceneInstBuf, uint64_t sceneInstOff,
+										 uint32_t sceneInstCount, id<MTLBuffer> sceneMatBuf, uint64_t sceneMatOff,
+										 uint32_t sceneMatCount, id<MTLBuffer> sceneRemapBuf,
+										 id<MTLBuffer> sceneCountersBuf ) noexcept {
+		clearCanonicalSceneBinding();
+		if ( !initialized_ || !cfg_.enabled || cmd == nil ) {
+			return;
+		}
+		const bool bindInst = ( sceneInstBuf != nil && sceneInstCount > 0u && psoBindSceneInstances_ != nil );
+		const bool bindMat = ( sceneMatBuf != nil && sceneMatCount > 0u && psoBindSceneMaterials_ != nil );
+		const bool bindRemap =
+			( bindInst && sceneRemapBuf != nil && uploadedClusterCount_ > 0u && psoBindSceneRemap_ != nil );
+		if ( !bindInst && !bindMat ) {
+			return;
+		}
+		auto ensurePriv = [&]( __strong id<MTLBuffer>& dst, size_t bytes, NSString* label ) noexcept -> bool {
+			const size_t req = std::max<size_t>( bytes, 16u );
+			if ( dst == nil || dst.length < req ) {
+				dst = [device_ newBufferWithLength:req options:MTLResourceStorageModePrivate];
+				if ( dst == nil ) {
+					return false;
+				}
+				dst.label = label;
+			}
+			return true;
+		};
+		if ( bindInst ) {
+			if ( !ensurePriv( sceneBoundInstancesBuf_,
+							  static_cast<size_t>( sceneInstCount ) * sizeof( VisBufferInstanceGpu ),
+							  @"OrraFrontier.SceneBoundInstances" ) ) {
+				return;
+			}
+		}
+		if ( bindMat ) {
+			if ( !ensurePriv( sceneBoundMaterialsBuf_,
+							  static_cast<size_t>( sceneMatCount ) * sizeof( VisBufferMaterialGpu ),
+							  @"OrraFrontier.SceneBoundMaterials" ) ) {
+				return;
+			}
+		}
+		if ( bindRemap ) {
+			if ( !ensurePriv( sceneBoundMeshletInstIdsBuf_,
+							  static_cast<size_t>( uploadedClusterCount_ ) * sizeof( uint32_t ),
+							  @"OrraFrontier.SceneBoundMeshletInstIds" ) ) {
+				return;
+			}
+		}
+
+		id<MTLComputeCommandEncoder> enc = [cmd computeCommandEncoder];
+		if ( enc == nil ) {
+			return;
+		}
+		enc.label = @"OrraFrontier.VisBindCanonicalSceneTables";
+		VisSceneTableBindUniforms bu{};
+		bu.sceneInstanceCount = sceneInstCount;
+		bu.sceneMaterialCount = sceneMatCount;
+		bu.clusterCount = uploadedClusterCount_;
+		bu.remapEntryLimit =
+			( sceneRemapBuf != nil )
+				? static_cast<uint32_t>( static_cast<size_t>( sceneRemapBuf.length ) / sizeof( VisSceneClusterRemapAbi ) )
+				: 0u;
+		bu.hasSceneInstances = bindInst ? 1u : 0u;
+		bu.hasSceneMaterials = bindMat ? 1u : 0u;
+		bu.hasSceneRemap = bindRemap ? 1u : 0u;
+		bu.hasSceneCounters = ( sceneCountersBuf != nil ) ? 1u : 0u;
+
+		if ( bindInst ) {
+			[enc setComputePipelineState:psoBindSceneInstances_];
+			[enc setBytes:&bu length:sizeof( bu ) atIndex:0];
+			[enc setBuffer:sceneInstBuf offset:static_cast<NSUInteger>( sceneInstOff ) atIndex:1];
+			[enc setBuffer:sceneBoundInstancesBuf_ offset:0 atIndex:2];
+			[enc dispatchThreads:MTLSizeMake( sceneInstCount, 1u, 1u )
+				threadsPerThreadgroup:MTLSizeMake( std::min<NSUInteger>( 64u, sceneInstCount ), 1u, 1u )];
+			useSceneBoundInstances_ = true;
+			sceneBoundInstanceCount_ = sceneInstCount;
+		}
+		if ( bindMat ) {
+			[enc setComputePipelineState:psoBindSceneMaterials_];
+			[enc setBytes:&bu length:sizeof( bu ) atIndex:0];
+			[enc setBuffer:sceneMatBuf offset:static_cast<NSUInteger>( sceneMatOff ) atIndex:1];
+			[enc setBuffer:sceneBoundMaterialsBuf_ offset:0 atIndex:2];
+			[enc dispatchThreads:MTLSizeMake( sceneMatCount, 1u, 1u )
+				threadsPerThreadgroup:MTLSizeMake( std::min<NSUInteger>( 64u, sceneMatCount ), 1u, 1u )];
+			useSceneBoundMaterials_ = true;
+			sceneBoundMaterialCount_ = sceneMatCount;
+		}
+		if ( bindRemap ) {
+			[enc setComputePipelineState:psoBindSceneRemap_];
+			[enc setBytes:&bu length:sizeof( bu ) atIndex:0];
+			[enc setBuffer:sceneRemapBuf offset:0 atIndex:1];
+			[enc setBuffer:( sceneCountersBuf != nil ? sceneCountersBuf : dummyMeshletInstIdsBuf_ )
+					offset:0
+				   atIndex:2];
+			[enc setBuffer:sceneBoundMeshletInstIdsBuf_ offset:0 atIndex:3];
+			[enc dispatchThreads:MTLSizeMake( uploadedClusterCount_, 1u, 1u )
+				threadsPerThreadgroup:MTLSizeMake( std::min<NSUInteger>( 64u, uploadedClusterCount_ ), 1u, 1u )];
+			useSceneBoundRemap_ = true;
+		}
+		[enc endEncoding];
+	}
+
+	// Rasterizes all active VisBuffer meshlets into a Reversed-Z directional shadow map (100% independent of HW RT!).
+	[[nodiscard]] id<MTLTexture> encodeMeshletDirectionalShadowMap( id<MTLCommandBuffer> cmd,
+																	const simd_float4x4& shadowViewProj,
+																	uint32_t shadowMapResolution = 1024u ) noexcept {
+		if ( !initialized_ || !cfg_.enabled || cmd == nil || psoShadowDepth_ == nil || hwDepthStencilState_ == nil ||
+			 meshletsBuf_ == nil || verticesBuf_ == nil || localIndicesBuf_ == nil || uploadedClusterCount_ == 0u ) {
+			return nil;
+		}
+		const uint32_t res = std::clamp( shadowMapResolution, 256u, 4096u );
+		if ( shadowMapTex_ == nil || shadowMapTex_.width != res || shadowMapTex_.height != res ) {
+			MTLTextureDescriptor* sd =
+				[MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatDepth32Float
+																   width:res
+																  height:res
+															   mipmapped:NO];
+			sd.storageMode = MTLStorageModePrivate;
+			sd.usage = MTLTextureUsageRenderTarget | MTLTextureUsageShaderRead;
+			shadowMapTex_ = [device_ newTextureWithDescriptor:sd];
+			if ( shadowMapTex_ == nil ) {
+				return nil;
+			}
+			shadowMapTex_.label = @"OrraFrontier.VisBufferDirectionalShadowMap";
+		}
+
+		MTLRenderPassDescriptor* rp = [MTLRenderPassDescriptor renderPassDescriptor];
+		rp.depthAttachment.texture = shadowMapTex_;
+		rp.depthAttachment.loadAction = MTLLoadActionClear;
+		rp.depthAttachment.storeAction = MTLStoreActionStore;
+		rp.depthAttachment.clearDepth = 0.0; // Reversed-Z far = 0
+
+		id<MTLRenderCommandEncoder> renc = [cmd renderCommandEncoderWithDescriptor:rp];
+		if ( renc == nil ) {
+			return nil;
+		}
+		renc.label = @"OrraFrontier.VisBufferShadowDepth";
+		[renc setRenderPipelineState:psoShadowDepth_];
+		[renc setDepthStencilState:hwDepthStencilState_];
+		[renc setCullMode:MTLCullModeNone];
+		MTLViewport vp{};
+		vp.width = static_cast<double>( res );
+		vp.height = static_cast<double>( res );
+		vp.znear = 0.0;
+		vp.zfar = 1.0;
+		[renc setViewport:vp];
+
+		const bool hasInst =
+			( useSceneBoundInstances_ && sceneBoundInstancesBuf_ != nil && sceneBoundInstanceCount_ > 0u ) ||
+			( instancesBuf_ != nil && meshletInstIdsBuf_ != nil && uploadedInstanceCount_ > 0u );
+		VisShadowDepthUniforms su{};
+		su.shadowViewProj = shadowViewProj;
+		su.clusterCount = uploadedClusterCount_;
+		su.maxTrisPerMeshlet = kVisMeshletMaxTris;
+		su.hasInstanceTable = hasInst ? 1u : 0u;
+		[renc setVertexBytes:&su length:sizeof( su ) atIndex:0];
+		[renc setVertexBuffer:meshletsBuf_ offset:0 atIndex:1];
+		[renc setVertexBuffer:verticesBuf_ offset:0 atIndex:2];
+		[renc setVertexBuffer:localIndicesBuf_ offset:0 atIndex:3];
+		[renc setVertexBuffer:effectiveInstancesBuf() offset:0 atIndex:4];
+		[renc setVertexBuffer:effectiveMeshletInstIdsBuf() offset:0 atIndex:5];
+		[renc drawPrimitives:MTLPrimitiveTypeTriangle
+				 vertexStart:0
+				 vertexCount:static_cast<NSUInteger>( kVisMeshletMaxTris ) * 3u
+			   instanceCount:uploadedClusterCount_];
+		[renc endEncoding];
+		return shadowMapTex_;
 	}
 
 	void encodeClear( id<MTLCommandBuffer> cmd, const VisBufferUniforms& u,
@@ -2219,6 +2683,8 @@ public:
 			[enc setMeshBuffer:verticesBuf_ offset:0 atIndex:1];
 			[enc setMeshBuffer:localIndicesBuf_ offset:0 atIndex:2];
 			[enc setMeshBytes:&uc length:sizeof( uc ) atIndex:3];
+			[enc setMeshBuffer:effectiveInstancesBuf() offset:0 atIndex:4];
+			[enc setMeshBuffer:effectiveMeshletInstIdsBuf() offset:0 atIndex:5];
 
 			[enc setFragmentBytes:&uc length:sizeof( uc ) atIndex:0];
 			[enc setFragmentBuffer:visBufferBuf_ offset:0 atIndex:1];
@@ -2371,6 +2837,123 @@ public:
 		flushComputeEnc();
 	}
 
+	// Connected Frame-Renderer Execution: executes the complete 2-pass hybrid VisBuffer
+	// (cull -> SW/HW raster -> Hi-Z -> pass-1 disocclusion -> material-tile classify) and
+	// resolves REAL Depth, textured GBufferA (albedo.rgb, metallic), GBufferB (normal.xyz,
+	// roughness), and per-pixel camera+instance Motion directly into EngineFrameRenderer!
+	// Returns true ONLY when every required GPU encoder & clear/resolve dispatch actually encoded.
+	[[nodiscard]] bool encodeResolveToFrameAttachments(
+		id<MTLCommandBuffer> cmd, const VisBufferUniforms& uMain, id<MTLTexture> outDepthTex,
+		id<MTLTexture> outGBufATex, id<MTLTexture> outGBufBTex, id<MTLTexture> outMotionTex,
+		id<MTLTexture> prevHiZTex = nil, const engine::render::graph::PassResources* graphResources = nullptr,
+		bool waitBeginSync = true, bool signalEndSync = true, id<MTLFence> handoffSignalFence = nil ) noexcept {
+		if ( !initialized_ || !cfg_.enabled || cmd == nil || outDepthTex == nil || outGBufATex == nil ||
+			 outGBufBTex == nil || outMotionTex == nil || psoClearFrameAttachments_ == nil ||
+			 psoResolveGBufTiles_ == nil || psoResolveGBufOverflow_ == nil ) {
+			return false;
+		}
+		VisBufferUniforms u0 = clampUniformsToCapacity( uMain );
+		u0.passIndex = 0u;
+		const bool runHwMesh =
+			cfg_.enableHwMeshShader && ( ( u0.flags & kVisFlagEnableHwMeshShader ) != 0u ) &&
+			( psoHwMesh_ != nil ) && ( meshletsBuf_ != nil );
+		const bool runTwoPass = cfg_.enableTwoPassHiZ && ( ( u0.flags & kVisFlagPrevHiZValid ) != 0u );
+
+		id<MTLComputeCommandEncoder> enc = nil;
+		auto ensureComputeEnc = [&]() noexcept -> id<MTLComputeCommandEncoder> {
+			if ( enc == nil ) {
+				enc = [cmd computeCommandEncoder];
+				if ( enc != nil ) {
+					residency_.encodeFallbackResidency( enc );
+				}
+			}
+			return enc;
+		};
+		auto flushComputeEnc = [&]() noexcept {
+			if ( enc != nil ) {
+				[enc endEncoding];
+				enc = nil;
+			}
+		};
+
+		if ( ensureComputeEnc() == nil ) {
+			return false;
+		}
+		if ( waitBeginSync && graphResources != nullptr ) {
+			graphResources->beginSync( enc );
+		}
+		encodeClearFrameAttachmentsOn( enc, u0, outDepthTex, outGBufATex, outGBufBTex, outMotionTex );
+		[enc memoryBarrierWithScope:MTLBarrierScopeBuffers | MTLBarrierScopeTextures];
+		bool needClearAttachFenceWait = false;
+		if ( meshletsBuf_ != nil && u0.clusterCount > 0u ) {
+			encodeCullAndRouteOn( enc, u0, prevHiZTex );
+			[enc memoryBarrierWithScope:MTLBarrierScopeBuffers];
+			encodeBuildIndirectArgsOn( enc, u0 );
+			[enc memoryBarrierWithScope:MTLBarrierScopeBuffers];
+			encodeSwRasterizeOn( enc, u0 );
+
+			if ( runHwMesh ) {
+				// Synchronize Encoder 1's untracked attachment clear against Encoder 2's resolve across HW mesh!
+				if ( clearAttachFence_ != nil ) {
+					[enc updateFence:clearAttachFence_];
+					needClearAttachFenceWait = true;
+				}
+				flushComputeEnc();
+				encodeHwMeshRasterize( cmd, u0 );
+				if ( ensureComputeEnc() == nil ) {
+					return false;
+				}
+			} else {
+				[enc memoryBarrierWithScope:MTLBarrierScopeBuffers];
+			}
+
+			encodeBuildHiZOn( enc, u0 );
+
+			if ( runTwoPass ) {
+				VisBufferUniforms u1 = u0;
+				u1.passIndex = 1u;
+				[enc memoryBarrierWithScope:MTLBarrierScopeTextures];
+				encodeCullAndRouteOn( enc, u1, hiZTex_ );
+				[enc memoryBarrierWithScope:MTLBarrierScopeBuffers];
+				encodeBuildIndirectArgsOn( enc, u1 );
+				[enc memoryBarrierWithScope:MTLBarrierScopeBuffers];
+				encodeSwRasterizeOn( enc, u1 );
+
+				if ( runHwMesh ) {
+					flushComputeEnc();
+					encodeHwMeshRasterize( cmd, u1 );
+					if ( ensureComputeEnc() == nil ) {
+						return false;
+					}
+				} else {
+					[enc memoryBarrierWithScope:MTLBarrierScopeBuffers];
+				}
+				encodeBuildHiZOn( enc, u1 );
+			}
+
+			[enc memoryBarrierWithScope:MTLBarrierScopeBuffers | MTLBarrierScopeTextures];
+			encodeClassifyMaterialTilesOn( enc, u0 );
+			[enc memoryBarrierWithScope:MTLBarrierScopeBuffers];
+			VisBufferUniforms uShade = u0;
+			uShade.passIndex = 2u;
+			encodeBuildIndirectArgsOn( enc, uShade );
+			[enc memoryBarrierWithScope:MTLBarrierScopeBuffers];
+			if ( needClearAttachFenceWait && clearAttachFence_ != nil ) {
+				[enc waitForFence:clearAttachFence_];
+			}
+			encodeResolveGBufTilesOn( enc, u0, outDepthTex, outGBufATex, outGBufBTex, outMotionTex );
+			encodeResolveGBufOverflowOn( enc, u0, outDepthTex, outGBufATex, outGBufBTex, outMotionTex );
+		}
+		if ( signalEndSync && graphResources != nullptr ) {
+			graphResources->endSync( enc );
+		}
+		if ( handoffSignalFence != nil ) {
+			[enc updateFence:handoffSignalFence];
+		}
+		flushComputeEnc();
+		return true;
+	}
+
 	// Explicit readback helper for GPU-only StorageModePrivate buffers (queues, active ranges, args).
 	void encodeReadbackBuffer( id<MTLCommandBuffer> cmd, id<MTLBuffer> srcPrivate, id<MTLBuffer> dstShared,
 							   size_t bytes ) const noexcept {
@@ -2454,11 +3037,38 @@ public:
 	[[nodiscard]] const BindlessResidencyManager& residency() const noexcept { return residency_; }
 	[[nodiscard]] id<MTLTexture> hiZTexture() const noexcept { return hiZTex_; }
 	[[nodiscard]] id<MTLBuffer> visBuffer() const noexcept { return visBufferBuf_; }
+	[[nodiscard]] id<MTLBuffer> meshletsBuf() const noexcept { return meshletsBuf_; }
+	[[nodiscard]] id<MTLBuffer> verticesBuf() const noexcept { return verticesBuf_; }
+	[[nodiscard]] id<MTLBuffer> localIndicesBuf() const noexcept { return localIndicesBuf_; }
+	[[nodiscard]] id<MTLBuffer> activeInstancesBuf() const noexcept { return effectiveInstancesBuf(); }
+	[[nodiscard]] id<MTLBuffer> activeMeshletInstIdsBuf() const noexcept { return effectiveMeshletInstIdsBuf(); }
+	[[nodiscard]] id<MTLBuffer> tileBinsBuf() const noexcept { return tileBinsBuf_; }
+	[[nodiscard]] id<MTLBuffer> tileBinCountBuf() const noexcept { return tileBinCountBuf_; }
+	[[nodiscard]] id<MTLBuffer> overflowCountersBuf() const noexcept { return overflowCountersBuf_; }
+	[[nodiscard]] id<MTLFence> handoffFence() const noexcept { return handoffFence_; }
+	[[nodiscard]] bool hasActiveInstanceTable() const noexcept {
+		return ( useSceneBoundInstances_ && sceneBoundInstancesBuf_ != nil && sceneBoundInstanceCount_ > 0u &&
+				 ( ( useSceneBoundRemap_ && sceneBoundMeshletInstIdsBuf_ != nil ) || meshletInstIdsBuf_ != nil ) ) ||
+			   ( instancesBuf_ != nil && meshletInstIdsBuf_ != nil && uploadedInstanceCount_ > 0u );
+	}
+	[[nodiscard]] VisBufferUniforms clampedUniforms( const VisBufferUniforms& u ) const noexcept {
+		return clampUniformsToCapacity( u );
+	}
 	[[nodiscard]] id<MTLBuffer> swQueueBuffer() const noexcept { return swMeshletQueueBuf_; }
 	[[nodiscard]] id<MTLBuffer> hwQueueBuffer() const noexcept { return hwMeshletQueueBuf_; }
 	[[nodiscard]] uint32_t effectiveMaxTileBins() const noexcept { return effectiveMaxTileBins_; }
 	[[nodiscard]] size_t pipelineVramBytes() const noexcept { return pipelineVramBytes_; }
 	[[nodiscard]] bool isEnabled() const noexcept { return cfg_.enabled; }
+	[[nodiscard]] bool hasUploadedScene() const noexcept {
+		return initialized_ && cfg_.enabled && meshletsBuf_ != nil && uploadedClusterCount_ > 0u;
+	}
+	[[nodiscard]] uint32_t uploadedClusterCount() const noexcept { return uploadedClusterCount_; }
+	[[nodiscard]] uint32_t uploadedMaterialCount() const noexcept { return uploadedMaterialCount_; }
+	[[nodiscard]] uint32_t uploadedInstanceCount() const noexcept { return uploadedInstanceCount_; }
+	[[nodiscard]] bool hasInstanceTable() const noexcept {
+		return instancesBuf_ != nil && meshletInstIdsBuf_ != nil && uploadedInstanceCount_ > 0u;
+	}
+	[[nodiscard]] bool hasAlbedoTextureArray() const noexcept { return albedoTexArray_ != nil; }
 	[[nodiscard]] uint32_t internalWidth() const noexcept { return internalW_; }
 	[[nodiscard]] uint32_t internalHeight() const noexcept { return internalH_; }
 };

@@ -1070,9 +1070,9 @@ void testArchetypeBuilderAndRuntimeWorld() {
 }
 
 // ============================================================================
-// 8. 10x Less Memory Than UE 5.9 Footprint Verification (512 Agents + 512 Cover + 512 Slots)
+// 8. Standalone Memory Footprint Budget Verification (512 Agents + 512 Cover + 512 Slots)
 // ============================================================================
-void testMemoryCompactnessVsUe59() {
+void testMemoryCompactnessBudget() {
 	AiRuntimeBundleConfig cfg{};
 	cfg.perception.maxAgents = 512u;
 	cfg.perception.maxTargets = 64u;
@@ -1139,7 +1139,7 @@ void testMemoryCompactnessVsUe59() {
 
 	const AiMemoryReport rep = world.memoryReport();
 	require( rep.bytesPerAgentTotal <= 512u,
-			 "per-agent AI instance footprint must be <= 512 B (>20x < UE 5.9)" );
+			 "per-agent AI instance footprint must be <= 512 B" );
 	require( rep.bytesPerCoverSegment == 48u, "CoverSegment must be exactly 48 bytes" );
 	require( rep.bytesPerSmartObjectSlot == 60u, "SmartObject slot must be exactly 60 bytes" );
 	require( rep.tacticalScratchPoolBytes <= 20480u, "shared EQS scratch pool must be <= 20 KiB" );
@@ -1147,7 +1147,7 @@ void testMemoryCompactnessVsUe59() {
 			 "total 512-agent+512-cover+512-slot AI world must fit in < 512 KiB" );
 
 	std::printf(
-		"[PASS] 8. Memory Footprint (10x+ < UE 5.9):\n"
+		"[PASS] 8. Standalone Memory Footprint Budget:\n"
 		"       bytes/agent         = %zu B (Perception=%zu B, Squad=%zu B, Crowd=%zu B, Handle=%zu B)\n"
 		"       bytes/cover-segment = %zu B\n"
 		"       bytes/smart-slot    = %zu B\n"
@@ -1413,7 +1413,7 @@ int main() {
 	testCrowdSteering();
 	testSmartObjects();
 	testArchetypeBuilderAndRuntimeWorld();
-	testMemoryCompactnessVsUe59();
+	testMemoryCompactnessBudget();
 	testConfigCapacityOverrides();
 
 	std::printf( "=== ALL 9 DECIMA AI RUNTIME SUITES PASSED (0 ERRORS, 0 STEADY-STATE ALLOCS) ===\n" );

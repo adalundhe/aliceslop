@@ -456,18 +456,18 @@ void testSuite0AbiConfigOverridesZeroCostAndVram( id<MTLDevice> gpu, id<MTLComma
 												  disabledSys.buildPhysicsParams() ) == 0.0,
 		  "Disabled GPU dispatch must be zero-cost no-op" );
 
-	// Live GPU VRAM audit on full default config (< 10 MiB and >= 10x leaner than UE 5.9 128 MiB).
+	// Standalone live GPU VRAM audit on full default config (< 10 MiB).
 	const FoliageMemoryFootprint fp = defaultCfg.computeMemoryFootprint();
 	FoliageAndVegetationGpuEngine defaultGpu;
 	defaultGpu.init( gpu, queue, lib, defaultCfg );
 	const uint64_t liveVram = defaultGpu.vramBytesAllocated();
 	need( liveVram == fp.totalGpuBytes, "GPU VRAM estimate mismatch vs live MTLBuffer lengths" );
-	need( liveVram < ( 10ull * 1024ull * 1024ull ), "Default foliage GPU VRAM must be strictly < 10 MiB" );
-	need( fp.savingsRatioVsUe >= 10.0, "Default foliage VRAM must be >= 10x leaner than UE 5.9 baseline" );
+	need( liveVram < kFoliageDefaultVramBudgetBytes,
+		  "Default foliage GPU VRAM must be strictly < 10 MiB standalone" );
 
 	std::printf( "[Suite 0 PASS] ABI exact, engine config valid, upward overrides + 6 negative controls OK, "
-				 "disabled=0 B, live VRAM=%.2f MiB (%.1fx leaner than UE 5.9)\n",
-				 static_cast<double>( liveVram ) / ( 1024.0 * 1024.0 ), fp.savingsRatioVsUe );
+				 "disabled=0 B, live VRAM=%.2f MiB (< 10.0 MiB standalone)\n",
+				 static_cast<double>( liveVram ) / ( 1024.0 * 1024.0 ) );
 }
 
 // ============================================================================

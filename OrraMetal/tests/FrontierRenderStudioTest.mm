@@ -520,7 +520,7 @@ void testLiveMetalPipelineAndFrameRendererWiring() {
 													FrontierSubsystemKind::AsyncRenderGraph ) );
 		CHECK( coreWire.stageBindings.hasSubsystem( EngineRenderStage::AsyncComputePrepass,
 													FrontierSubsystemKind::UnifiedTlas ) );
-		CHECK( coreWire.stageBindings.hasSubsystem( EngineRenderStage::GpuVisibility,
+		CHECK( coreWire.stageBindings.hasSubsystem( EngineRenderStage::DepthAndGBuffer,
 													FrontierSubsystemKind::VisibilityBuffer ) );
 		CHECK( coreWire.stageBindings.hasSubsystem( EngineRenderStage::GiRadiance,
 													FrontierSubsystemKind::SpatiotemporalDenoiser ) );
@@ -563,6 +563,10 @@ void testLiveMetalPipelineAndFrameRendererWiring() {
 		const FrontierWiringReport fullWire = fullWireRes.value();
 		CHECK( fullWire.registeredHookCount == 14u );
 		CHECK( fullWire.boundStageCount == 7u );
+		CHECK( fullWire.stageBindings.hasSubsystem( EngineRenderStage::DepthAndGBuffer,
+													FrontierSubsystemKind::VisibilityBuffer ) );
+		CHECK( fullWire.stageReplacesBuiltin[static_cast<size_t>( EngineRenderStage::DepthAndGBuffer )] );
+		CHECK( fullWire.stageReplacesBuiltin[static_cast<size_t>( EngineRenderStage::TaaAndUpscale )] );
 		CHECK( fullWire.stageBindings.hasSubsystem( EngineRenderStage::GiRadiance,
 													FrontierSubsystemKind::NeuralRadianceCache ) );
 		CHECK( fullWire.stageBindings.hasSubsystem( EngineRenderStage::CoupledOitVfx,
@@ -614,7 +618,10 @@ void testLiveMetalPipelineAndFrameRendererWiring() {
 					CHECK( ft.registeredHookCount == 14u );
 					CHECK( ft.executedHookCount == 14u );
 					CHECK( ft.executedStageCount == 7u );
-					CHECK( ft.replacedBuiltinStageCount == 0u );
+					// Real ReplaceBuiltin GPU stage producers: Frontier.VisBuffer (DepthAndGBuffer),
+					// Frontier.WaveOpticsLenses (CinemaOptics), Frontier.MetalFxUpscaling (TaaAndUpscale),
+					// and Frontier.MasterGafferAndDi (HdrGradingAndScopes)!
+					CHECK( ft.replacedBuiltinStageCount == 4u );
 					CHECK( ft.cumulativeHookInvocations == static_cast<uint64_t>( f + 1u ) * 14ull );
 					CHECK( std::isfinite( ft.totalHookCpuEncodeUs ) && ft.totalHookCpuEncodeUs >= 0.0 );
 				}
@@ -625,6 +632,11 @@ void testLiveMetalPipelineAndFrameRendererWiring() {
 		CHECK( studio.frameRenderer()->syncRing().stats().overflowCount == 0ull );
 		const FrontierLiveTelemetry& live = studio.liveTelemetry();
 		CHECK( live.wiredHookInvocations == 42ull );
+		CHECK( live.visBufferAttachmentResolves == 3ull );
+		CHECK( live.metalFxDispatches == 3ull );
+		CHECK( live.liveGpuPassDispatches >= 6ull );
+		CHECK( live.stageReplacedBuiltin[static_cast<size_t>( EngineRenderStage::DepthAndGBuffer )] );
+		CHECK( live.stageReplacedBuiltin[static_cast<size_t>( EngineRenderStage::TaaAndUpscale )] );
 		CHECK( live.last4DGSPlaybackSec > 0.0f );
 		CHECK( live.lastVolumetricVfxTimeSec > 0.0f );
 		CHECK( std::fabs( live.lastWaveOpticsExposure - 1.25f ) < 1e-4f );

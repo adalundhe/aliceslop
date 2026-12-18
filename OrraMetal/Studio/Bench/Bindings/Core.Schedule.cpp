@@ -193,10 +193,10 @@ const orra::bench::Bound schedule{ []( orra::bench::Bindings& bind ) {
 			for ( events::DomainId id = 0; id < tick::domainId( tick::Domain::Count ); ++id ) {
 				const tick::Domain domain{ id };
 				scheduler.registerEffectDomain( domain, scheduler.presetFor( domain ),
-												ticking( from, domain == tick::Domain::InputCombat ? in.impactAtCombatTick : -1 ) );
+												ticking( from, domain == tick::Domain::InputControl ? in.impactAtCombatTick : -1 ) );
 			}
-			scheduler.wireEvent<Impact>( tick::Domain::InputCombat, tick::Domain::FractureDeformation, "Impact" );
-			scheduler.wireEvent<Impact>( tick::Domain::InputCombat, tick::Domain::AudioHaptics, "Impact" );
+			scheduler.wireEvent<Impact>( tick::Domain::InputControl, tick::Domain::FractureDeformation, "Impact" );
+			scheduler.wireEvent<Impact>( tick::Domain::InputControl, tick::Domain::AudioHaptics, "Impact" );
 
 			Scheduled out;
 			out.summary = scheduler.stepFrame( events::SimTimeNs( in.advanceMs * 1e6 ) );
@@ -223,9 +223,9 @@ const orra::bench::Bound schedule{ []( orra::bench::Bindings& bind ) {
 			const tick::SystemScheduler& scheduler = host.engine.scheduler();
 			out.domains = clocksOf( scheduler );
 			out.rigidPhysics = out.domains[tick::domainId( tick::Domain::RigidPhysics )];
-			out.thermalEvaporation = out.domains[tick::domainId( tick::Domain::ThermalEvaporation )];
+			out.thermalEvaporation = out.domains[tick::domainId( tick::Domain::ThermalTransfer )];
 			out.rigidPhysicsAlpha = scheduler.alpha( tick::Domain::RigidPhysics );
-			out.thermalEvaporationAlpha = scheduler.alpha( tick::Domain::ThermalEvaporation );
+			out.thermalEvaporationAlpha = scheduler.alpha( tick::Domain::ThermalTransfer );
 			return out;
 		} )
 		// A display at 72 Hz, three frames of a fifth of a second each, and on.

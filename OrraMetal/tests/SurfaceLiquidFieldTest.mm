@@ -298,21 +298,21 @@ void testAbiConfigZeroCostAndVram( id<MTLDevice> gpu, id<MTLCommandQueue> queue,
 	need( !disabledGpu.isInitialized() && disabledGpu.residentGpuBytes() == 0u,
 		  "Disabled SurfaceLiquidFieldGpuRunner must allocate 0 B" );
 
-	// Default 256x256 VRAM footprint >= 10x leaner than UE 5.9 (~128 MiB fluid/decal baseline).
+	// Default 256x256 standalone VRAM ceiling (<= 12 MiB).
 	const SurfaceLiquidMemoryFootprint fp = computeSurfaceLiquidMemoryFootprint( cfg );
-	need( fp.savingsRatioVsUe >= 10.0, "Analytic VRAM savings vs UE 5.9 below 10x target" );
+	need( fp.totalGpuBytes > 0u && fp.totalGpuBytes <= kSurfaceLiquidDefaultVramCeilingBytes,
+		  "Analytic SurfaceLiquidField VRAM exceeded standalone 12 MiB ceiling" );
 
 	SurfaceLiquidFieldGpuRunner defaultGpu;
 	defaultGpu.init( gpu, queue, lib, cfg );
 	const size_t liveVram = defaultGpu.residentGpuBytes();
-	const double liveRatio = static_cast<double>( kUeSurfaceLiquidBaselineBytes ) /
-							 static_cast<double>( std::max<size_t>( liveVram, 1u ) );
-	need( liveVram > 0u && liveRatio >= 10.0, "Live Metal VRAM footprint failed >= 10x leaner than UE 5.9" );
+	need( liveVram > 0u && liveVram <= kSurfaceLiquidDefaultVramCeilingBytes,
+		  "Live Metal VRAM footprint exceeded standalone 12 MiB ceiling" );
 	defaultGpu.shutdown();
 
 	std::printf( "[PASS] Suite 0: 32 B ABI, strict JSON config + 5 negative overrides, 0 B opt-in, "
-				 "256x256 VRAM = %.2f MiB (%.1fx leaner than UE 5.9 128 MiB)\n",
-				 static_cast<double>( liveVram ) / ( 1024.0 * 1024.0 ), liveRatio );
+				 "256x256 VRAM = %.2f MiB (standalone ceiling <= 12.0 MiB)\n",
+				 static_cast<double>( liveVram ) / ( 1024.0 * 1024.0 ) );
 }
 
 // Verify gravity in the geometry uploaded to Metal, then observe the liquid motion.

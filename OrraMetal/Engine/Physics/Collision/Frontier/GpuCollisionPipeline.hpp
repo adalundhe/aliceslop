@@ -62,7 +62,7 @@ struct GpuCollisionPipelineConfig {
 };
 
 // ============================================================================
-// Exact GPU VRAM Footprint Accounting & Chaos Ratio
+// Exact GPU VRAM Footprint Accounting
 // ============================================================================
 struct GpuCollisionMemoryFootprint {
 	size_t proxiesBytes = 0u;
@@ -72,8 +72,6 @@ struct GpuCollisionMemoryFootprint {
 	size_t contactsBytes = 0u; // compact 32B GpuContactPair output buffer
 	size_t totalGpuBytes = 0u;
 	double bytesPerBodyAllIn = 0.0;
-	size_t chaosEstimatedBytes = 0u;
-	double memoryReductionVsChaos = 0.0;
 };
 
 [[nodiscard]] inline uint32_t gpuPrefixScanThreadgroupSize( uint32_t requestedTgSize ) noexcept {
@@ -112,9 +110,6 @@ computeGpuCollisionMemoryFootprint( const GpuCollisionPipelineConfig& cfg ) noex
 	m.totalGpuBytes =
 		m.proxiesBytes + m.sortedProxiesBytes + m.sortAuxBytes + m.hashGridBytes + m.contactsBytes;
 	m.bytesPerBodyAllIn = ( n > 0u ) ? ( double( m.totalGpuBytes ) / double( n ) ) : 0.0;
-	m.chaosEstimatedBytes = n * size_t( cfg.chaosReferenceBytesPerBody );
-	m.memoryReductionVsChaos =
-		( m.totalGpuBytes > 0u ) ? ( double( m.chaosEstimatedBytes ) / double( m.totalGpuBytes ) ) : 0.0;
 	return m;
 }
 

@@ -1127,13 +1127,7 @@ void printScorecard( double hrtfUs, double graphUs, double foleyUs, double mixUs
 	const size_t bytesStream = streamPool.memoryBytes();
 	const size_t totalBytes = bytesProp + bytesHrtf + bytesDsp + bytesFoley + bytesMix + bytesStream;
 	const double totalKiB = double( totalBytes ) / 1024.0;
-
-	// Reference UE 5.9 Audio + MetaSounds + Steam Audio/HRTF + Stream Cache baseline:
-	//   - Audio Mixer + Submixes + Voice Pool + MetaSounds VM + Buffers: ~16-32 MiB
-	//   - Default Stream Cache (`au.streamcache.SizeInMB` default 32-64 MiB) + HRTF SOFA: ~16 MiB+
-	//   Conservative lower-bound UE 5.9 baseline: 16,384 KiB (16 MiB).
-	constexpr double kUe59AudioBaselineKiB = 16384.0;
-	const double memoryRatio = kUe59AudioBaselineKiB / std::max( 1.0, totalKiB );
+	constexpr double kStandaloneAudioBudgetKiB = 1638.4;
 
 	// Also benchmark 18-core off-audio-thread AcousticPropagation on 64 sources!
 	const uint32_t stoneMat = prop.registerMaterial( acousticSurfaceFromStock( StockWhin, 0.0f ) );
@@ -1156,7 +1150,8 @@ void printScorecard( double hrtfUs, double graphUs, double foleyUs, double mixUs
 	const double prop1TUs = std::chrono::duration<double, std::micro>( tp2 - tp1 ).count() / 20.0;
 	const double propAllUs = std::chrono::duration<double, std::micro>( tp3 - tp2 ).count() / 20.0;
 
-	require( memoryRatio >= 10.0, "Total Decima Audio Engine memory must be >= 10x smaller than UE 5.9 Audio" );
+	require( totalKiB > 0.0 && totalKiB <= kStandaloneAudioBudgetKiB,
+			 "Total Decima Audio Engine memory exceeded standalone 1638.4 KiB budget" );
 	require( rtPct < 10.0, "Combined full audio stack RT callback must stay far under 10% of 5.33 ms budget" );
 
 	std::printf( "\n========================================================================\n" );
@@ -1188,8 +1183,8 @@ void printScorecard( double hrtfUs, double graphUs, double foleyUs, double mixUs
 	std::printf( "   DynamicMixAndMusic (All 5):      %7.2f KiB\n", double( bytesMix ) / 1024.0 );
 	std::printf( "   AudioStreamDecoder (16 voices):  %7.2f KiB\n", double( bytesStream ) / 1024.0 );
 	std::printf( "   --------------------------------------------------------------------\n" );
-	std::printf( "   TOTAL OPT-IN AUDIO STACK RAM:    %7.2f KiB  vs UE 5.9 (~%.0f KiB) => %.1fx LESS RAM!\n",
-				 totalKiB, kUe59AudioBaselineKiB, memoryRatio );
+	std::printf( "   TOTAL OPT-IN AUDIO STACK RAM:    %7.2f KiB  (standalone budget <= %.1f KiB)\n",
+				 totalKiB, kStandaloneAudioBudgetKiB );
 	std::printf( "========================================================================\n" );
 }
 

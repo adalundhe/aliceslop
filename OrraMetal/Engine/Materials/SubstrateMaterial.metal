@@ -56,19 +56,36 @@ kernel void substrateWhiteFurnaceKernel( constant SubstrateBatchUniforms& u [[bu
 
 // ---------------------------------------------------------------------------
 // Kernel 3: Compiled Native Material NodeGraph GPU Bytecode Evaluator
+//           Samples REAL bound textures via MaterialTextureSlotBinding
+//           (Foundry ORCK mip clamp) and fails explicitly in outEvalStatuses
+//           if any TextureSample slot is unbound/non-resident.
 // ---------------------------------------------------------------------------
 kernel void substrateEvalBytecodeKernel( constant SubstrateBatchUniforms& u [[buffer( 0 )]],
 										 constant MaterialBytecodeOp* ops [[buffer( 1 )]],
 										 device const MaterialGraphSampleInput* inputs [[buffer( 2 )]],
 										 device GpuMaterialRecord* outRecords [[buffer( 3 )]],
+										 constant MaterialTextureSlotBinding* texBindings [[buffer( 4 )]],
+										 device uint32_t* outEvalStatuses [[buffer( 5 )]],
+										 texture2d_array<float, access::sample> materialTextures [[texture( 0 )]],
 										 uint gid [[thread_position_in_grid]] ) {
 	if ( gid >= u.count ) {
 		return;
 	}
 	const MaterialGraphSampleInput sampleIn = inputs[gid];
 	const SubstratePhysicsParams phys = u.phys;
-	const SubstrateStack stack =
-		evalMaterialBytecode( ops, u.bytecodeOpCount, u.bytecodeBasePreset, sampleIn, phys );
+	const bool worldPosInCm = ( u.evalFlags & kSubEvalFlagSceneUnitsCm ) != 0u;
+	uint32_t evalStatus = kMatEvalOk;
+	uint32_t missingSlot = 0xFFFFFFFFu;
+	const SubstrateStack stack = evalMaterialBytecodeWithTextures(
+		ops, u.bytecodeOpCount, u.bytecodeBasePreset, sampleIn, phys, texBindings, u.texBindingCount,
+		materialTextures, worldPosInCm, evalStatus, missingSlot );
+	if ( evalStatus != kMatEvalOk ) {
+		outEvalStatuses[gid] = evalStatus | ( ( missingSlot & 0xFFFFu ) << 8u );
+		GpuMaterialRecord emptyRec{};
+		outRecords[gid] = emptyRec;
+		return;
+	}
+	outEvalStatuses[gid] = kMatEvalOk;
 	outRecords[gid] = evaluateSubstrateToGpuRecord( stack, phys );
 }
 

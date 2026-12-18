@@ -1736,3 +1736,105 @@ kernel void hairTileLightingKernel( imageblock<HairTileData, imageblock_layout_e
 	// outHairMotion is RG16Float (4 B/px sub-pixel UV motion in .rg; .ba are ignored by 2-channel write).
 	outHairMotion.write( half4( half2( resolvedMotion ), half( totalTau ), half( frontDepth * 0.5f ) ), gid );
 }
+
+// ============================================================================
+// Frame-Graph Texture-Bound Checkerboard TAA Resolve + RCAS Sharpening Pass
+// Consumes live EngineFrameRenderer HDR + Depth + Motion + History directly,
+// runs rotated checkerboard temporal variance clipping + RCAS edge-aware sharpen,
+// and writes directly into hTaaOutput + next ping-pong history (zero CPU copy!).
+// ============================================================================
+kernel void checkerboardFrameResolveToTarget( constant CheckerboardUniforms& cb [[buffer( 0 )]],
+											  texture2d<float, access::read> srcTex [[texture( 0 )]],
+											  texture2d<float, access::read> depthTex [[texture( 1 )]],
+											  texture2d<float, access::read> motionTex [[texture( 2 )]],
+											  texture2d<float, access::read> prevHistoryTex [[texture( 3 )]],
+											  texture2d<float, access::read> prevDepthTex [[texture( 4 )]],
+											  texture2d<float, access::write> outTaaTex [[texture( 5 )]],
+											  texture2d<float, access::write> nextHistoryTex [[texture( 6 )]],
+											  texture2d<float, access::write> nextPrevDepthTex [[texture( 7 )]],
+											  uint2 gid [[thread_position_in_grid]] ) {
+	const uint tw = outTaaTex.get_width();
+	const uint th = outTaaTex.get_height();
+	if ( gid.x >= tw || gid.y >= th ) {
+		return;
+	}
+	const int2 maxSrc = int2( int( max( srcTex.get_width(), 1u ) ) - 1, int( max( srcTex.get_height(), 1u ) ) - 1 );
+	const uint2 cPx = uint2( clamp( int2( gid ), int2( 0 ), maxSrc ) );
+	const float3 currRgb = sanitizeHdrFloat( srcTex.read( cPx ).xyz );
+	const uint2 dMax = uint2( max( depthTex.get_width(), 1u ) - 1u, max( depthTex.get_height(), 1u ) - 1u );
+	const float currDepth = depthTex.read( min( gid, dMax ) ).x;
+
+	// 3x3 Karis-compressed YCoCg neighborhood moments for chromaticity-preserving history clipping.
+	float3 m1 = float3( 0.0f );
+	float3 m2 = float3( 0.0f );
+	float3 cN = currRgb, cS = currRgb, cW = currRgb, cE = currRgb;
+	for ( int dy = -1; dy <= 1; ++dy ) {
+		for ( int dx = -1; dx <= 1; ++dx ) {
+			const uint2 nPx = uint2( clamp( int2( gid ) + int2( dx, dy ), int2( 0 ), maxSrc ) );
+			const float3 tap = sanitizeHdrFloat( srcTex.read( nPx ).xyz );
+			if ( dx == 0 && dy == -1 ) cN = tap;
+			if ( dx == 0 && dy == 1 ) cS = tap;
+			if ( dx == -1 && dy == 0 ) cW = tap;
+			if ( dx == 1 && dy == 0 ) cE = tap;
+			const float3 ycc = rgbToYCoCgFloat( karisCompressFloat( tap ) );
+			m1 += ycc;
+			m2 += ycc * ycc;
+		}
+	}
+	const float3 mean = m1 * ( 1.0f / 9.0f );
+	const float3 sigma = sqrt( max( m2 * ( 1.0f / 9.0f ) - mean * mean, float3( 0.0f ) ) );
+	const float gamma = max( cb.varianceGamma, 1.0f );
+	const float3 boxMin = mean - sigma * gamma;
+	const float3 boxMax = mean + sigma * gamma;
+
+	// Rotated checkerboard parity weight: even/odd lattice alternates temporal confidence per frame.
+	const bool parityMatch = ( ( ( gid.x + gid.y ) & 1u ) == ( cb.frameParity & 1u ) );
+	float3 resolved = currRgb;
+
+	const bool histValid = ( cb.historyValid != 0u ) && ( prevHistoryTex.get_width() == tw ) &&
+						   ( prevHistoryTex.get_height() == th ) && ( prevDepthTex.get_width() == tw ) &&
+						   ( prevDepthTex.get_height() == th );
+	if ( histValid ) {
+		const float2 uv = ( float2( gid ) + 0.5f ) / float2( float( tw ), float( th ) );
+		const uint2 mMax = uint2( max( motionTex.get_width(), 1u ) - 1u, max( motionTex.get_height(), 1u ) - 1u );
+		const float2 motion = motionTex.read( min( gid, mMax ) ).xy;
+		const float2 prevUv = uv - motion;
+		if ( prevUv.x >= 0.0f && prevUv.x <= 1.0f && prevUv.y >= 0.0f && prevUv.y <= 1.0f ) {
+			const uint2 pPx = min( uint2( prevUv * float2( float( tw ), float( th ) ) ), uint2( tw - 1u, th - 1u ) );
+			const float3 histRgb = sanitizeHdrFloat( prevHistoryTex.read( pPx ).xyz );
+			const float prevDepth = prevDepthTex.read( pPx ).x;
+			const float depthDiff = abs( currDepth - prevDepth );
+			const float depthThresh = max( cb.disocclusionDepthThresh * max( currDepth, prevDepth ), 0.004f );
+			if ( depthDiff <= depthThresh ) {
+				const float3 histYcc = rgbToYCoCgFloat( karisCompressFloat( histRgb ) );
+				const float3 clipped = karisDecompressFloat( yCoCgToRgbFloat(
+					clipToYCoCgAABBFloat( histYcc, boxMin, boxMax, mean ) ) );
+				const float speedPx = length( motion * float2( float( tw ), float( th ) ) );
+				const float minBlend = clamp( cb.historyBlendMin, 0.04f, 0.45f );
+				const float maxBlend = clamp( max( cb.historyBlendMax, minBlend ), minBlend, 0.65f );
+				const float baseAlpha = parityMatch ? minBlend : mix( minBlend, maxBlend, 0.35f );
+				const float alpha = clamp( baseAlpha + speedPx * 0.06f, minBlend, maxBlend );
+				resolved = mix( clipped, currRgb, alpha );
+			}
+		}
+	}
+
+	// Contrast-adaptive RCAS sharpening (honors configured sharpness).
+	const float sharp = clamp( cb.sharpness, 0.0f, 1.0f );
+	if ( sharp > 1e-4f ) {
+		const float3 avgCross = ( cN + cS + cW + cE ) * 0.25f;
+		const float3 hiPass = resolved - avgCross;
+		const float3 minN = min( resolved, min( min( cN, cS ), min( cW, cE ) ) );
+		const float3 maxN = max( resolved, max( max( cN, cS ), max( cW, cE ) ) );
+		resolved = clamp( resolved + hiPass * ( 0.35f * sharp ), minN * 0.85f, maxN * 1.15f );
+	}
+
+	resolved = sanitizeHdrFloat( resolved );
+	outTaaTex.write( float4( resolved, 1.0f ), gid );
+	if ( gid.x < nextHistoryTex.get_width() && gid.y < nextHistoryTex.get_height() ) {
+		nextHistoryTex.write( float4( resolved, 1.0f ), gid );
+	}
+	if ( gid.x < nextPrevDepthTex.get_width() && gid.y < nextPrevDepthTex.get_height() ) {
+		nextPrevDepthTex.write( float4( currDepth, 0.0f, 0.0f, 1.0f ), gid );
+	}
+}

@@ -33,8 +33,9 @@ using engine::core::V3;
 //
 // - Ruthlessly memory-compact Decima Resource/Instance split: immutable
 //   PerceptionProfile shared via 16-bit index across thousands of instances;
-//   32-byte TargetBelief, 8-byte LosCacheEntry, 188-byte PerceptionAgentState
-//   (~296 B/agent total including 4-target belief memory + LOS cache + scratch).
+//   32-byte TargetBelief, 16-byte LosCacheEntry, 188-byte PerceptionAgentState
+//   (376 B/agent total including 4-target belief memory, continuous-time LOS
+//   cache, independent visual sight-age tracking, sub-LSB residuals, and scratch).
 // - Dual-cone Sight (foveal + peripheral frustums with vertical FOV, ambient
 //   light / rain / fog / crouch visibility attenuation, time-sliced LOS
 //   occlusion callback).
@@ -281,6 +282,7 @@ struct AcousticStimulus {
 	SoundCategory category = SoundCategory::Generic;
 	uint16_t sourceTeamId = 0u;
 	AcousticDelivery delivery = AcousticDelivery::Auto;
+	float occurrenceOffsetSec = 0.0f; // Discrete impulse occurrence offset within [0, dt] (0 = start of tick)
 };
 
 struct DamageStimulus {
@@ -308,6 +310,7 @@ struct TouchStimulus {
 struct TargetBelief {
 	static constexpr uint8_t kFlagActive = 1u << 0u;
 	static constexpr uint8_t kFlagVisible = 1u << 1u;
+	static constexpr uint8_t kFlagEverSeen = 1u << 2u;
 
 	uint32_t targetId = 0u;
 	float lastKnownPosRaw[3]{};
@@ -320,6 +323,7 @@ struct TargetBelief {
 
 	[[nodiscard]] bool isActive() const noexcept { return ( flags & kFlagActive ) != 0u; }
 	[[nodiscard]] bool isCurrentlyVisible() const noexcept { return ( flags & kFlagVisible ) != 0u; }
+	[[nodiscard]] bool hasBeenSeen() const noexcept { return ( flags & kFlagEverSeen ) != 0u; }
 	[[nodiscard]] float confidence01() const noexcept { return float( confQ16 ) * ( 1.0f / 65535.0f ); }
 	[[nodiscard]] V3 lastKnownPosM() const noexcept {
 		return V3{ lastKnownPosRaw[0], lastKnownPosRaw[1], lastKnownPosRaw[2] };
@@ -343,6 +347,12 @@ struct TargetBelief {
 			flags |= kFlagVisible;
 		else
 			flags &= static_cast<uint8_t>( ~kFlagVisible );
+	}
+	void setHasBeenSeen( bool v ) noexcept {
+		if ( v )
+			flags |= kFlagEverSeen;
+		else
+			flags &= static_cast<uint8_t>( ~kFlagEverSeen );
 	}
 	void setConfidence01( float c ) noexcept {
 		confQ16 = static_cast<uint16_t>( std::lround( std::clamp( c, 0.0f, 1.0f ) * 65535.0f ) );
@@ -483,25 +493,27 @@ class PerceptionSystem {
 	static_assert( sizeof( LosCandidate ) == 8u );
 
 	struct LosCacheEntry {
+		double lastCheckSec = 0.0;
 		uint32_t targetId = 0u;
-		uint16_t ageMs = 0u;
 		uint8_t flags = 0u; // bit 0: valid, bit 1: visible
-		uint8_t pad = 0u;
+		uint8_t pad[3]{};
 	};
-	static_assert( sizeof( LosCacheEntry ) == 8u );
+	static_assert( sizeof( LosCacheEntry ) == 16u );
 
 	struct PerAgentScratch {
-		static constexpr uint8_t kHasSound = 1u << 0u;
-		static constexpr uint8_t kEmitStimulus = 1u << 1u;
-		static constexpr uint8_t kEmitShare = 1u << 2u;
-		static constexpr uint8_t kSoundImpulse = 1u << 3u;
+		static constexpr uint8_t kHasContSound = 1u << 0u;
+		static constexpr uint8_t kHasImpSound = 1u << 1u;
+		static constexpr uint8_t kHasMultiImpSound = 1u << 2u;
+		static constexpr uint8_t kEmitStimulus = 1u << 3u;
+		static constexpr uint8_t kEmitShare = 1u << 4u;
 
 		std::array<LosCandidate, kMaxLosCandidatesPerAgent> losCandidates{}; // 32 B
-		uint32_t soundSourceId = 0u;
-		float soundPosM[3]{};
 		uint32_t stimSourceId = 0u;
 		float stimPosM[3]{};
-		uint16_t soundStrengthQ16 = 0u;
+		uint32_t contSoundIdx = UINT32_MAX;
+		uint32_t impSoundIdx = UINT32_MAX;
+		uint16_t contSoundStrengthQ16 = 0u;
+		uint16_t impSoundStrengthQ16 = 0u;
 		uint16_t proxTargetIdx = 0xFFFFu;
 		uint16_t proxStrengthQ12 = 0u;
 		uint16_t stimStrengthQ16 = 0u;
@@ -509,8 +521,9 @@ class PerceptionSystem {
 		SoundCategory soundCategory = SoundCategory::Generic;
 		StimulusChannel stimChannel = StimulusChannel::None;
 		uint8_t flags = 0u;
+		uint8_t pad[2]{};
 	};
-	static_assert( sizeof( PerAgentScratch ) == 76u );
+	static_assert( sizeof( PerAgentScratch ) == 72u );
 
 	PerceptionConfig cfg_{};
 	std::vector<PerceptionProfile> profiles_{}; // Shared immutable sensory resources!
@@ -520,8 +533,12 @@ class PerceptionSystem {
 	size_t extraLosCandStride_ = 0u;
 	std::vector<LosCacheEntry> losCachesFlat_{};
 	std::vector<TargetBelief> extraBeliefs_{};
+	std::vector<double> beliefLastSeenAgeSec_{};
+	std::vector<float> beliefConfResid_{};
 	std::vector<LosCandidate> extraLosCandidates_{};
 	std::vector<PerAgentScratch> scratch_{};
+	static constexpr double kNeverSeenAgeSec = -1.0;
+	double simTimeSec_ = 0.0;
 
 	// SoA target buffers padded to multiples of 4 for 4-wide ARM64 NEON sight filtering.
 	std::vector<PerceptionTarget> targets_{};
@@ -595,16 +612,34 @@ class PerceptionSystem {
 				   ? scratch_[agentIdx].losCandidates[cIdx]
 				   : extraLosCandidates_[agentIdx * extraLosCandStride_ + ( cIdx - kMaxLosCandidatesPerAgent )];
 	}
-	std::span<LosCacheEntry> losCacheFor( size_t agentIdx ) noexcept {
-		return std::span<LosCacheEntry>( losCachesFlat_.data() + agentIdx * losCacheStride_, losCacheStride_ );
+	double& beliefLastSeenAgeAt( size_t agentIdx, size_t bIdx ) noexcept {
+		return beliefLastSeenAgeSec_[agentIdx * maxBeliefsPerAgent() + bIdx];
+	}
+	double beliefLastSeenAgeAt( size_t agentIdx, size_t bIdx ) const noexcept {
+		return beliefLastSeenAgeSec_[agentIdx * maxBeliefsPerAgent() + bIdx];
+	}
+	float& beliefConfResidAt( size_t agentIdx, size_t bIdx ) noexcept {
+		return beliefConfResid_[agentIdx * maxBeliefsPerAgent() + bIdx];
+	}
+	float beliefConfResidAt( size_t agentIdx, size_t bIdx ) const noexcept {
+		return beliefConfResid_[agentIdx * maxBeliefsPerAgent() + bIdx];
+	}
+	[[nodiscard]] float exactBeliefConfidence01( size_t agentIdx, size_t bIdx ) const noexcept {
+		return clamp01( beliefAt( agentIdx, bIdx ).confidence01() + beliefConfResidAt( agentIdx, bIdx ) );
+	}
+	void setBeliefConfidence01( size_t agentIdx, size_t bIdx, float conf ) noexcept {
+		const float c = clamp01( conf );
+		auto& b = beliefAt( agentIdx, bIdx );
+		b.setConfidence01( c );
+		beliefConfResidAt( agentIdx, bIdx ) = ( c > 0.0f && c < 1.0f ) ? ( c - b.confidence01() ) : 0.0f;
 	}
 
-	TargetBelief& acquireBeliefSlot( size_t agentIdx, uint32_t targetId ) noexcept {
+	size_t acquireBeliefSlotIndex( size_t agentIdx, uint32_t targetId ) noexcept {
 		const size_t nB = maxBeliefsPerAgent();
 		for ( size_t i = 0u; i < nB; ++i ) {
 			auto& b = beliefAt( agentIdx, i );
 			if ( b.isActive() && b.targetId == targetId )
-				return b;
+				return i;
 		}
 		for ( size_t i = 0u; i < nB; ++i ) {
 			auto& b = beliefAt( agentIdx, i );
@@ -612,7 +647,9 @@ class PerceptionSystem {
 				b = TargetBelief{};
 				b.targetId = targetId;
 				b.setActive( true );
-				return b;
+				beliefLastSeenAgeAt( agentIdx, i ) = kNeverSeenAgeSec;
+				beliefConfResidAt( agentIdx, i ) = 0.0f;
+				return i;
 			}
 		}
 		size_t worst = 0u;
@@ -624,53 +661,78 @@ class PerceptionSystem {
 		dst = TargetBelief{};
 		dst.targetId = targetId;
 		dst.setActive( true );
-		return dst;
+		beliefLastSeenAgeAt( agentIdx, worst ) = kNeverSeenAgeSec;
+		beliefConfResidAt( agentIdx, worst ) = 0.0f;
+		return worst;
 	}
 
-	static LosCacheEntry* findLosCache( std::span<LosCacheEntry> cache, uint32_t targetId ) noexcept {
-		for ( auto& e : cache ) {
+	size_t findLosCacheIndex( size_t agentIdx, uint32_t targetId ) const noexcept {
+		const size_t base = agentIdx * losCacheStride_;
+		for ( size_t i = 0u; i < losCacheStride_; ++i ) {
+			const auto& e = losCachesFlat_[base + i];
 			if ( ( e.flags & 1u ) != 0u && e.targetId == targetId )
-				return &e;
+				return base + i;
 		}
-		return nullptr;
+		return SIZE_MAX;
 	}
 
-	static LosCacheEntry& upsertLosCache( std::span<LosCacheEntry> cache, uint32_t targetId ) noexcept {
-		if ( auto* existing = findLosCache( cache, targetId ) )
-			return *existing;
-		for ( auto& e : cache ) {
+	size_t upsertLosCacheIndex( size_t agentIdx, uint32_t targetId ) noexcept {
+		const size_t existing = findLosCacheIndex( agentIdx, targetId );
+		if ( existing != SIZE_MAX )
+			return existing;
+		const size_t base = agentIdx * losCacheStride_;
+		for ( size_t i = 0u; i < losCacheStride_; ++i ) {
+			auto& e = losCachesFlat_[base + i];
 			if ( ( e.flags & 1u ) == 0u ) {
-				e = LosCacheEntry{ targetId, 0u, 1u, 0u };
-				return e;
+				e = LosCacheEntry{ simTimeSec_, targetId, 1u, {} };
+				return base + i;
 			}
 		}
 		size_t oldest = 0u;
-		for ( size_t i = 1u; i < cache.size(); ++i ) {
-			if ( cache[i].ageMs > cache[oldest].ageMs )
+		for ( size_t i = 1u; i < losCacheStride_; ++i ) {
+			if ( losCachesFlat_[base + i].lastCheckSec < losCachesFlat_[base + oldest].lastCheckSec )
 				oldest = i;
 		}
-		cache[oldest] = LosCacheEntry{ targetId, 0u, 1u, 0u };
-		return cache[oldest];
+		losCachesFlat_[base + oldest] = LosCacheEntry{ simTimeSec_, targetId, 1u, {} };
+		return base + oldest;
 	}
 
-	void evaluateAgentBroadphase( size_t agentIdx, const PerceptionEnvironment& env, float dtSec ) noexcept {
+	[[nodiscard]] static uint16_t evaluateAcousticStrengthQ16( const AcousticStimulus& stim, V3 eyePos,
+															   const PerceptionProfile& prof,
+															   float effectiveThresholdDb,
+															   uint16_t agTeamId ) noexcept {
+		if ( stim.sourceTeamId == agTeamId )
+			return 0u;
+		const V3 diff = stim.posM - eyePos;
+		const float maxR = std::min( stim.maxRangeM, prof.hearingRangeM );
+		const float dSq = simd_length_squared( diff );
+		if ( dSq > maxR * maxR )
+			return 0u;
+		const float distM = std::sqrt( std::max( 0.0f, dSq ) );
+		const float spreadLossDb = 20.0f * std::log10( std::max( 1.0f, distM ) );
+		const float receivedDb = stim.loudnessDb - spreadLossDb - stim.surfaceAttenuationDb;
+		const float snrDb = receivedDb - effectiveThresholdDb;
+		if ( snrDb <= 0.0f )
+			return 0u;
+		const float clampedStrength = clamp01( clamp01( snrDb / 35.0f ) * prof.hearingGainScale );
+		return static_cast<uint16_t>( std::lround( clampedStrength * 65535.0f ) );
+	}
+
+	void evaluateAgentBroadphase( size_t agentIdx, const PerceptionEnvironment& env ) noexcept {
 		const auto& ag = agents_[agentIdx];
 		auto& sc = scratch_[agentIdx];
 		sc.losCandidateCount = 0u;
 		sc.proxTargetIdx = 0xFFFFu;
 		sc.proxStrengthQ12 = 0u;
-		sc.soundStrengthQ16 = 0u;
+		sc.contSoundIdx = UINT32_MAX;
+		sc.impSoundIdx = UINT32_MAX;
+		sc.contSoundStrengthQ16 = 0u;
+		sc.impSoundStrengthQ16 = 0u;
+		sc.soundCategory = SoundCategory::Generic;
 		sc.flags = 0u;
 
 		if ( !ag.isActive() )
 			return;
-
-		const uint32_t dtMs =
-			static_cast<uint32_t>( std::lround( std::clamp( dtSec * 1000.0f, 0.0f, 60000.0f ) ) );
-		for ( auto& e : losCacheFor( agentIdx ) ) {
-			if ( ( e.flags & 1u ) != 0u )
-				e.ageMs = static_cast<uint16_t>( std::min<uint32_t>( 65535u, uint32_t( e.ageMs ) + dtMs ) );
-		}
 
 		const auto& prof = profiles_[ag.profileIdx];
 		const float lightFactor =
@@ -844,53 +906,43 @@ class PerceptionSystem {
 			losCandAt( agentIdx, b ) = key;
 		}
 
-		// Acoustic evaluation: inverse-square + surface + weather noise-floor masking
+		// Acoustic evaluation: inverse-square + surface + weather noise-floor masking.
+		// Track continuous (held-rate) and discrete-impulse acoustic cues independently using
+		// dt-independent physical strength so tick rate NEVER inverts selection or drops either cue!
 		const float weatherNoiseDb = env.ambientNoiseFloorDb +
 									 cfg_.rainHearingNoiseFloorDb * clamp01( env.rainIntensity01 ) +
 									 cfg_.windHearingNoiseFloorDb * clamp01( env.windIntensity01 );
 		const float effectiveThresholdDb = std::max( weatherNoiseDb, prof.hearingSensitivityDb );
 		const V3 eyePos = ag.eyePosM();
 
-		float bestSoundGain = -1.0f;
 		for ( size_t sIdx = 0u; sIdx < acousticCount_; ++sIdx ) {
 			const auto& stim = acousticQueue_[sIdx];
-			if ( stim.sourceTeamId == ag.teamId )
+			const uint16_t sQ16 =
+				evaluateAcousticStrengthQ16( stim, eyePos, prof, effectiveThresholdDb, ag.teamId );
+			if ( sQ16 == 0u )
 				continue;
-			const V3 diff = stim.posM - eyePos;
-			const float maxR = std::min( stim.maxRangeM, prof.hearingRangeM );
-			const float dSq = simd_length_squared( diff );
-			if ( dSq > maxR * maxR )
-				continue;
-			const float distM = std::sqrt( std::max( 0.0f, dSq ) );
-			const float spreadLossDb = 20.0f * std::log10( std::max( 1.0f, distM ) );
-			const float receivedDb = stim.loudnessDb - spreadLossDb - stim.surfaceAttenuationDb;
-			const float snrDb = receivedDb - effectiveThresholdDb;
-			if ( snrDb <= 0.0f )
-				continue;
-			const float strength = clamp01( snrDb / 35.0f ) * prof.hearingGainScale;
-			const float clampedStrength = clamp01( strength );
-			const uint16_t sQ16 = static_cast<uint16_t>( std::lround( clampedStrength * 65535.0f ) );
 			const bool isImpulse = isImpulseAcoustic( stim.category, stim.delivery );
-			const float effGain = isImpulse ? clampedStrength : ( clampedStrength * dtSec );
-			if ( sQ16 > 0u && ( effGain > bestSoundGain ||
-								( effGain == bestSoundGain && sQ16 > sc.soundStrengthQ16 ) ) ) {
-				bestSoundGain = effGain;
-				sc.flags |= PerAgentScratch::kHasSound;
-				if ( isImpulse )
-					sc.flags |= PerAgentScratch::kSoundImpulse;
-				else
-					sc.flags &= static_cast<uint8_t>( ~PerAgentScratch::kSoundImpulse );
-				sc.soundSourceId = stim.sourceId;
-				sc.soundPosM[0] = stim.posM.x;
-				sc.soundPosM[1] = stim.posM.y;
-				sc.soundPosM[2] = stim.posM.z;
-				sc.soundStrengthQ16 = sQ16;
-				sc.soundCategory = stim.category;
+			if ( isImpulse ) {
+				if ( ( sc.flags & PerAgentScratch::kHasImpSound ) != 0u )
+					sc.flags |= PerAgentScratch::kHasMultiImpSound;
+				if ( ( sc.flags & PerAgentScratch::kHasImpSound ) == 0u || sQ16 > sc.impSoundStrengthQ16 ||
+					 ( sQ16 == sc.impSoundStrengthQ16 && stim.sourceId < acousticQueue_[sc.impSoundIdx].sourceId ) ) {
+					sc.flags |= PerAgentScratch::kHasImpSound;
+					sc.impSoundIdx = static_cast<uint32_t>( sIdx );
+					sc.impSoundStrengthQ16 = sQ16;
+				}
+			} else {
+				if ( ( sc.flags & PerAgentScratch::kHasContSound ) == 0u || sQ16 > sc.contSoundStrengthQ16 ||
+					 ( sQ16 == sc.contSoundStrengthQ16 && stim.sourceId < acousticQueue_[sc.contSoundIdx].sourceId ) ) {
+					sc.flags |= PerAgentScratch::kHasContSound;
+					sc.contSoundIdx = static_cast<uint32_t>( sIdx );
+					sc.contSoundStrengthQ16 = sQ16;
+				}
 			}
 		}
 	}
 
-	void integrateAgentBeliefsAndState( size_t agentIdx, float dtSec ) noexcept {
+	void integrateAgentBeliefsAndState( size_t agentIdx, float dtSec, const PerceptionEnvironment& env ) noexcept {
 		auto& ag = agents_[agentIdx];
 		auto& sc = scratch_[agentIdx];
 		if ( !ag.isActive() )
@@ -900,19 +952,25 @@ class PerceptionSystem {
 		ag.previousAlertState = ag.alertState;
 		ag.setFlag( PerceptionAgentState::kFlagHeardThisTick, false );
 
-		const float decayMult = std::exp( -prof.beliefDecayRate * dtSec );
+		const float decayMult = ( dtSec > 0.0f ) ? std::exp( -prof.beliefDecayRate * dtSec ) : 1.0f;
 		const size_t nBeliefs = maxBeliefsPerAgent();
 		for ( size_t bi = 0u; bi < nBeliefs; ++bi ) {
 			auto& b = beliefAt( agentIdx, bi );
 			if ( !b.isActive() )
 				continue;
-			b.setCurrentlyVisible( false );
-			b.ageSec += dtSec;
-			if ( b.lastSeenCs != 65535u ) {
-				const double cs = std::round( static_cast<double>( std::max( 0.0f, b.ageSec ) ) * 100.0 );
-				b.lastSeenCs = static_cast<uint16_t>( std::min( 65535.0, cs ) );
+			if ( dtSec > 0.0f ) {
+				b.setCurrentlyVisible( false );
+				b.ageSec += dtSec;
+				double& sightAge = beliefLastSeenAgeAt( agentIdx, bi );
+				if ( sightAge >= 0.0 ) {
+					sightAge += static_cast<double>( dtSec );
+					const double cs = std::round( sightAge * 100.0 );
+					b.lastSeenCs = static_cast<uint16_t>( std::min( 65534.0, cs ) );
+				} else {
+					b.lastSeenCs = 65535u;
+				}
+				setBeliefConfidence01( agentIdx, bi, exactBeliefConfidence01( agentIdx, bi ) * decayMult );
 			}
-			b.setConfidence01( b.confidence01() * decayMult );
 		}
 
 		float totalAwarenessGain = 0.0f;
@@ -920,78 +978,157 @@ class PerceptionSystem {
 		bool anyDirectSight = false;
 		bool anyStimulus = false;
 		StimulusChannel strongestChannel = StimulusChannel::None;
+		SoundCategory strongestSoundCat = SoundCategory::Generic;
 		uint32_t strongestSourceId = 0u;
 		V3 strongestPosM = ag.eyePosM();
-		float strongestImpulse = 0.0f;
+		float strongestSalience = -1.0f;
 
-		auto noteStimulus = [&]( StimulusChannel ch, uint32_t srcId, V3 posM, float imp ) noexcept {
+		auto noteStimulus = [&]( StimulusChannel ch, uint32_t srcId, V3 posM, float salience,
+								 SoundCategory soundCat = SoundCategory::Generic ) noexcept {
 			anyStimulus = true;
-			if ( imp > strongestImpulse ) {
-				strongestImpulse = imp;
+			if ( salience > strongestSalience ||
+				 ( salience == strongestSalience && srcId < strongestSourceId ) ) {
+				strongestSalience = salience;
 				strongestChannel = ch;
+				strongestSoundCat = soundCat;
 				strongestSourceId = srcId;
 				strongestPosM = posM;
 			}
 		};
 
 		// 1. LOS-confirmed visual observations
-		for ( uint8_t k = 0u; k < sc.losCandidateCount; ++k ) {
-			const auto& cand = losCandAt( agentIdx, k );
-			if ( !cand.losClear )
-				continue;
-			const auto& tgt = targets_[cand.targetIdx];
-			auto& b = acquireBeliefSlot( agentIdx, tgt.targetId );
-			b.setPos( tgt.posM );
-			b.setVel( tgt.velMps );
-			b.ageSec = 0.0f;
-			b.lastSeenCs = 0u;
-			b.setCurrentlyVisible( true );
-			b.lastChannel = cand.channel;
-			const float rawGain = float( cand.gainQ12 ) * ( 1.0f / 4096.0f );
-			const float delta = rawGain * dtSec;
-			b.setConfidence01( b.confidence01() + std::max( delta, 0.35f * dtSec ) );
-			totalAwarenessGain += delta;
-			anyDirectSight = true;
-			noteStimulus( cand.channel, tgt.targetId, tgt.posM, delta );
+		if ( dtSec > 0.0f ) {
+			for ( uint8_t k = 0u; k < sc.losCandidateCount; ++k ) {
+				const auto& cand = losCandAt( agentIdx, k );
+				if ( !cand.losClear )
+					continue;
+				const auto& tgt = targets_[cand.targetIdx];
+				const size_t bi = acquireBeliefSlotIndex( agentIdx, tgt.targetId );
+				auto& b = beliefAt( agentIdx, bi );
+				b.setPos( tgt.posM );
+				b.setVel( tgt.velMps );
+				b.ageSec = 0.0f;
+				b.lastSeenCs = 0u;
+				beliefLastSeenAgeAt( agentIdx, bi ) = 0.0;
+				b.setHasBeenSeen( true );
+				b.setCurrentlyVisible( true );
+				b.lastChannel = cand.channel;
+				const float rawGain = float( cand.gainQ12 ) * ( 1.0f / 4096.0f );
+				const float delta = rawGain * dtSec;
+				setBeliefConfidence01( agentIdx, bi,
+									   exactBeliefConfidence01( agentIdx, bi ) +
+										   std::max( delta, 0.35f * dtSec ) );
+				totalAwarenessGain += delta;
+				anyDirectSight = true;
+				noteStimulus( cand.channel, tgt.targetId, tgt.posM, clamp01( rawGain ) );
+			}
+
+			// 2. Proximity stimulus
+			if ( sc.proxTargetIdx != 0xFFFFu ) {
+				const auto& tgt = targets_[sc.proxTargetIdx];
+				const size_t bi = acquireBeliefSlotIndex( agentIdx, tgt.targetId );
+				auto& b = beliefAt( agentIdx, bi );
+				b.setPos( tgt.posM );
+				b.setVel( tgt.velMps );
+				b.ageSec = 0.0f;
+				b.lastChannel = StimulusChannel::Proximity;
+				const float proxRate = float( sc.proxStrengthQ12 ) * ( 1.0f / 4096.0f );
+				const float delta = proxRate * dtSec;
+				setBeliefConfidence01( agentIdx, bi,
+									   std::max( exactBeliefConfidence01( agentIdx, bi ), 0.65f ) + delta );
+				totalAwarenessGain += delta;
+				noteStimulus( StimulusChannel::Proximity, tgt.targetId, tgt.posM, clamp01( proxRate ) );
+			}
 		}
 
-		// 2. Proximity stimulus
-		if ( sc.proxTargetIdx != 0xFFFFu ) {
-			const auto& tgt = targets_[sc.proxTargetIdx];
-			auto& b = acquireBeliefSlot( agentIdx, tgt.targetId );
-			b.setPos( tgt.posM );
-			b.setVel( tgt.velMps );
-			b.ageSec = 0.0f;
-			b.lastChannel = StimulusChannel::Proximity;
-			const float delta = ( float( sc.proxStrengthQ12 ) * ( 1.0f / 4096.0f ) ) * dtSec;
-			b.setConfidence01( std::max( b.confidence01(), 0.65f ) + delta );
-			totalAwarenessGain += delta;
-			noteStimulus( StimulusChannel::Proximity, tgt.targetId, tgt.posM, delta );
-		}
+		// 3. Acoustic stimuli: integrate held continuous cue AND apply discrete impulse(s) independently
+		// without letting tick length dt invert winner selection or drop retained evidence!
+		const bool hasContSound =
+			( sc.flags & PerAgentScratch::kHasContSound ) != 0u && sc.contSoundIdx < acousticCount_;
+		const bool hasImpSound =
+			( sc.flags & PerAgentScratch::kHasImpSound ) != 0u && sc.impSoundIdx < acousticCount_;
+		const bool hasMultiImp = ( sc.flags & PerAgentScratch::kHasMultiImpSound ) != 0u;
+		float contAcousticRate = 0.0f;
+		float singleImpStrength = 0.0f;
+		float singleImpOffsetSec = 0.0f;
 
-		// 3. Acoustic stimulus
-		if ( ( sc.flags & PerAgentScratch::kHasSound ) != 0u ) {
-			const float sStrength = float( sc.soundStrengthQ16 ) * ( 1.0f / 65535.0f );
-			const V3 sPos{ sc.soundPosM[0], sc.soundPosM[1], sc.soundPosM[2] };
-			ag.setFlag( PerceptionAgentState::kFlagHeardThisTick, true );
-			ag.lastSoundCategory = sc.soundCategory;
-			ag.lastSoundStrengthQ16 = sc.soundStrengthQ16;
-			ag.lastSoundPosRaw[0] = sPos.x;
-			ag.lastSoundPosRaw[1] = sPos.y;
-			ag.lastSoundPosRaw[2] = sPos.z;
-			const uint32_t beliefId = sc.soundSourceId != 0u ? sc.soundSourceId : 0x80000000u;
-			auto& b = acquireBeliefSlot( agentIdx, beliefId );
+		auto applyAcousticBelief = [&]( const AcousticStimulus& stim, float sStrength ) noexcept {
+			const uint32_t beliefId = stim.sourceId != 0u ? stim.sourceId : 0x80000000u;
+			const size_t bi = acquireBeliefSlotIndex( agentIdx, beliefId );
+			auto& b = beliefAt( agentIdx, bi );
 			if ( !b.isCurrentlyVisible() ) {
-				b.setPos( sPos );
+				b.setPos( stim.posM );
 				b.setVel( V3{ 0.f, 0.f, 0.f } );
 				b.ageSec = 0.0f;
 				b.lastChannel = StimulusChannel::Hearing;
-				b.setConfidence01( std::max( b.confidence01(), sStrength * 0.85f ) );
+				setBeliefConfidence01( agentIdx, bi,
+									   std::max( exactBeliefConfidence01( agentIdx, bi ), sStrength * 0.85f ) );
 			}
-			const bool isImpulse = ( sc.flags & PerAgentScratch::kSoundImpulse ) != 0u;
-			const float soundGain = isImpulse ? sStrength : ( sStrength * dtSec );
-			totalAwarenessGain += soundGain;
-			noteStimulus( StimulusChannel::Hearing, sc.soundSourceId, sPos, soundGain );
+		};
+
+		if ( hasContSound || hasImpSound ) {
+			ag.setFlag( PerceptionAgentState::kFlagHeardThisTick, true );
+
+			uint16_t displayQ16 = 0u;
+			uint32_t displaySrcId = UINT32_MAX;
+			SoundCategory displayCat = SoundCategory::Generic;
+			V3 displayPos = ag.eyePosM();
+
+			auto considerDisplaySound = [&]( const AcousticStimulus& stim, uint16_t sQ16 ) noexcept {
+				if ( sQ16 > displayQ16 || ( sQ16 == displayQ16 && stim.sourceId < displaySrcId ) ) {
+					displayQ16 = sQ16;
+					displaySrcId = stim.sourceId;
+					displayCat = stim.category;
+					displayPos = stim.posM;
+				}
+			};
+
+			if ( hasContSound ) {
+				const auto& cStim = acousticQueue_[sc.contSoundIdx];
+				contAcousticRate = float( sc.contSoundStrengthQ16 ) * ( 1.0f / 65535.0f );
+				applyAcousticBelief( cStim, contAcousticRate );
+				considerDisplaySound( cStim, sc.contSoundStrengthQ16 );
+				noteStimulus( StimulusChannel::Hearing, cStim.sourceId, cStim.posM, contAcousticRate,
+							  cStim.category );
+			}
+
+			if ( hasImpSound ) {
+				if ( !hasMultiImp ) {
+					const auto& iStim = acousticQueue_[sc.impSoundIdx];
+					singleImpStrength = float( sc.impSoundStrengthQ16 ) * ( 1.0f / 65535.0f );
+					singleImpOffsetSec = std::clamp( iStim.occurrenceOffsetSec, 0.0f, dtSec );
+					applyAcousticBelief( iStim, singleImpStrength );
+					considerDisplaySound( iStim, sc.impSoundStrengthQ16 );
+					noteStimulus( StimulusChannel::Hearing, iStim.sourceId, iStim.posM, singleImpStrength,
+								  iStim.category );
+				} else {
+					const float weatherNoiseDb =
+						env.ambientNoiseFloorDb + cfg_.rainHearingNoiseFloorDb * clamp01( env.rainIntensity01 ) +
+						cfg_.windHearingNoiseFloorDb * clamp01( env.windIntensity01 );
+					const float effectiveThresholdDb = std::max( weatherNoiseDb, prof.hearingSensitivityDb );
+					const V3 eyePos = ag.eyePosM();
+					for ( size_t sIdx = 0u; sIdx < acousticCount_; ++sIdx ) {
+						const auto& iStim = acousticQueue_[sIdx];
+						if ( !isImpulseAcoustic( iStim.category, iStim.delivery ) )
+							continue;
+						const uint16_t sQ16 =
+							evaluateAcousticStrengthQ16( iStim, eyePos, prof, effectiveThresholdDb, ag.teamId );
+						if ( sQ16 == 0u )
+							continue;
+						const float iStr = float( sQ16 ) * ( 1.0f / 65535.0f );
+						applyAcousticBelief( iStim, iStr );
+						considerDisplaySound( iStim, sQ16 );
+						noteStimulus( StimulusChannel::Hearing, iStim.sourceId, iStim.posM, iStr, iStim.category );
+					}
+				}
+			}
+
+			ag.lastSoundCategory = displayCat;
+			ag.lastSoundStrengthQ16 = displayQ16;
+			ag.lastSoundPosRaw[0] = displayPos.x;
+			ag.lastSoundPosRaw[1] = displayPos.y;
+			ag.lastSoundPosRaw[2] = displayPos.z;
+			sc.soundCategory = displayCat;
 		}
 
 		// 4. Direct damage stimuli
@@ -1002,12 +1139,13 @@ class PerceptionSystem {
 			const float impulse = prof.damageAlertImpulse * std::clamp( dmg.magnitude01, 0.1f, 2.0f );
 			totalAwarenessGain += impulse;
 			if ( dmg.attackerId != 0u ) {
-				auto& b = acquireBeliefSlot( agentIdx, dmg.attackerId );
+				const size_t bi = acquireBeliefSlotIndex( agentIdx, dmg.attackerId );
+				auto& b = beliefAt( agentIdx, bi );
 				b.setPos( dmg.sourcePosM );
 				b.setVel( V3{ 0.f, 0.f, 0.f } );
 				b.ageSec = 0.0f;
 				b.lastChannel = StimulusChannel::Damage;
-				b.setConfidence01( std::max( b.confidence01(), 0.90f ) );
+				setBeliefConfidence01( agentIdx, bi, std::max( exactBeliefConfidence01( agentIdx, bi ), 0.90f ) );
 			}
 			noteStimulus( StimulusChannel::Damage, dmg.attackerId, dmg.sourcePosM, impulse );
 		}
@@ -1031,20 +1169,22 @@ class PerceptionSystem {
 			}
 			totalAwarenessGain += gain;
 			if ( tch.sourceId != 0u ) {
-				auto& b = acquireBeliefSlot( agentIdx, tch.sourceId );
+				const size_t bi = acquireBeliefSlotIndex( agentIdx, tch.sourceId );
+				auto& b = beliefAt( agentIdx, bi );
 				b.setPos( tch.contactPosM );
 				b.setVel( V3{ 0.f, 0.f, 0.f } );
 				b.ageSec = 0.0f;
 				b.lastChannel = StimulusChannel::Touch;
+				const float curConf = exactBeliefConfidence01( agentIdx, bi );
 				if ( tch.delivery == TouchDelivery::Continuous ) {
 					const float nextTouchConf = std::min(
-						beliefTargetConf, b.confidence01() + std::clamp( tch.strength01, 0.0f, 1.5f ) * dtSec );
-					b.setConfidence01( std::max( b.confidence01(), nextTouchConf ) );
+						beliefTargetConf, curConf + std::clamp( tch.strength01, 0.0f, 1.5f ) * dtSec );
+					setBeliefConfidence01( agentIdx, bi, std::max( curConf, nextTouchConf ) );
 				} else {
-					b.setConfidence01( std::max( b.confidence01(), beliefTargetConf ) );
+					setBeliefConfidence01( agentIdx, bi, std::max( curConf, beliefTargetConf ) );
 				}
 			}
-			noteStimulus( StimulusChannel::Touch, tch.sourceId, tch.contactPosM, gain );
+			noteStimulus( StimulusChannel::Touch, tch.sourceId, tch.contactPosM, clamp01( tch.strength01 ) );
 		}
 
 		// 6. Squad-shared alerts (strictly sender's reported belief, never true target pos!)
@@ -1062,13 +1202,14 @@ class PerceptionSystem {
 			const V3 rPos{ sh.reportedPosM[0], sh.reportedPosM[1], sh.reportedPosM[2] };
 			const V3 rVel{ sh.reportedVelMps[0], sh.reportedVelMps[1], sh.reportedVelMps[2] };
 			if ( sh.targetId != 0u ) {
-				auto& b = acquireBeliefSlot( agentIdx, sh.targetId );
-				if ( !b.isCurrentlyVisible() && sh.confidence01 > b.confidence01() ) {
+				const size_t bi = acquireBeliefSlotIndex( agentIdx, sh.targetId );
+				auto& b = beliefAt( agentIdx, bi );
+				if ( !b.isCurrentlyVisible() && sh.confidence01 > exactBeliefConfidence01( agentIdx, bi ) ) {
 					b.setPos( rPos );
 					b.setVel( rVel );
 					b.ageSec = 0.0f;
 					b.lastChannel = StimulusChannel::SharedAlert;
-					b.setConfidence01( sh.confidence01 );
+					setBeliefConfidence01( agentIdx, bi, sh.confidence01 );
 				}
 			}
 			const float shareBoost = clamp01( sh.confidence01 ) * 0.75f;
@@ -1083,9 +1224,13 @@ class PerceptionSystem {
 			auto& b = beliefAt( agentIdx, bi );
 			if ( !b.isActive() )
 				continue;
-			if ( !b.isCurrentlyVisible() && b.ageSec > 0.0f && b.confidence01() < 0.01f ) {
+			if ( !b.isCurrentlyVisible() && b.ageSec > 0.0f && exactBeliefConfidence01( agentIdx, bi ) < 0.01f ) {
 				b.setActive( false );
+				b.setHasBeenSeen( false );
 				b.confQ16 = 0u;
+				b.lastSeenCs = 65535u;
+				beliefLastSeenAgeAt( agentIdx, bi ) = kNeverSeenAgeSec;
+				beliefConfResidAt( agentIdx, bi ) = 0.0f;
 			}
 		}
 
@@ -1093,8 +1238,88 @@ class PerceptionSystem {
 		if ( anyDirectSight )
 			ag.setFlag( PerceptionAgentState::kFlagHadVisualLock, true );
 
+		double awD = static_cast<double>( ag.awareness01 );
+		bool anyAwarenessInput = ( totalAwarenessGain > 0.0f );
+
+		if ( hasContSound || hasImpSound ) {
+			anyAwarenessInput = true;
+			if ( !hasImpSound ) {
+				if ( contAcousticRate > 0.0f && dtSec > 0.0f ) {
+					awD = std::clamp(
+						awD + ( 1.0 - awD ) * ( -std::expm1( -double( contAcousticRate ) * double( dtSec ) ) ),
+						0.0, 1.0 );
+				}
+			} else if ( !hasMultiImp ) {
+				const double tau = static_cast<double>( singleImpOffsetSec );
+				if ( contAcousticRate > 0.0f && tau > 0.0 ) {
+					awD = std::clamp(
+						awD + ( 1.0 - awD ) * ( -std::expm1( -double( contAcousticRate ) * tau ) ), 0.0, 1.0 );
+				}
+				awD = std::clamp( awD + static_cast<double>( singleImpStrength ), 0.0, 1.0 );
+				const double rem = std::max( 0.0, static_cast<double>( dtSec ) - tau );
+				if ( contAcousticRate > 0.0f && rem > 0.0 ) {
+					awD = std::clamp(
+						awD + ( 1.0 - awD ) * ( -std::expm1( -double( contAcousticRate ) * rem ) ), 0.0, 1.0 );
+				}
+			} else {
+				const float weatherNoiseDb =
+					env.ambientNoiseFloorDb + cfg_.rainHearingNoiseFloorDb * clamp01( env.rainIntensity01 ) +
+					cfg_.windHearingNoiseFloorDb * clamp01( env.windIntensity01 );
+				const float effectiveThresholdDb = std::max( weatherNoiseDb, prof.hearingSensitivityDb );
+				const V3 eyePos = ag.eyePosM();
+				double curT = 0.0;
+				size_t lastIdx = SIZE_MAX;
+				while ( true ) {
+					bool found = false;
+					double bestT = 0.0;
+					size_t bestIdx = 0u;
+					double bestStr = 0.0;
+					for ( size_t sIdx = 0u; sIdx < acousticCount_; ++sIdx ) {
+						const auto& iStim = acousticQueue_[sIdx];
+						if ( !isImpulseAcoustic( iStim.category, iStim.delivery ) )
+							continue;
+						const uint16_t sQ16 =
+							evaluateAcousticStrengthQ16( iStim, eyePos, prof, effectiveThresholdDb, ag.teamId );
+						if ( sQ16 == 0u )
+							continue;
+						const double t =
+							static_cast<double>( std::clamp( iStim.occurrenceOffsetSec, 0.0f, dtSec ) );
+						const bool afterLast =
+							( lastIdx == SIZE_MAX ) || ( t > curT ) || ( t == curT && sIdx > lastIdx );
+						if ( !afterLast )
+							continue;
+						if ( !found || t < bestT || ( t == bestT && sIdx < bestIdx ) ) {
+							found = true;
+							bestT = t;
+							bestIdx = sIdx;
+							bestStr = double( sQ16 ) * ( 1.0 / 65535.0 );
+						}
+					}
+					if ( !found )
+						break;
+					const double seg = std::max( 0.0, bestT - curT );
+					if ( contAcousticRate > 0.0f && seg > 0.0 ) {
+						awD = std::clamp(
+							awD + ( 1.0 - awD ) * ( -std::expm1( -double( contAcousticRate ) * seg ) ), 0.0,
+							1.0 );
+					}
+					awD = std::clamp( awD + bestStr, 0.0, 1.0 );
+					curT = bestT;
+					lastIdx = bestIdx;
+				}
+				const double tail = std::max( 0.0, static_cast<double>( dtSec ) - curT );
+				if ( contAcousticRate > 0.0f && tail > 0.0 ) {
+					awD = std::clamp(
+						awD + ( 1.0 - awD ) * ( -std::expm1( -double( contAcousticRate ) * tail ) ), 0.0, 1.0 );
+				}
+			}
+		}
+
 		if ( totalAwarenessGain > 0.0f )
-			ag.awareness01 = clamp01( ag.awareness01 + totalAwarenessGain );
+			awD = std::clamp( awD + static_cast<double>( totalAwarenessGain ), 0.0, 1.0 );
+
+		if ( anyAwarenessInput )
+			ag.awareness01 = static_cast<float>( awD );
 		else
 			ag.awareness01 =
 				std::max( sustainedAwarenessFloor, clamp01( ag.awareness01 - prof.alertnessDecayPerSec * dtSec ) );
@@ -1186,8 +1411,10 @@ class PerceptionSystem {
 			sc.stimPosM[0] = strongestPosM.x;
 			sc.stimPosM[1] = strongestPosM.y;
 			sc.stimPosM[2] = strongestPosM.z;
-			sc.stimStrengthQ16 = static_cast<uint16_t>( std::lround( clamp01( strongestImpulse ) * 65535.0f ) );
+			sc.stimStrengthQ16 = static_cast<uint16_t>( std::lround( clamp01( strongestSalience ) * 65535.0f ) );
 			sc.stimChannel = strongestChannel;
+			if ( strongestChannel == StimulusChannel::Hearing )
+				sc.soundCategory = strongestSoundCat;
 		}
 
 		const bool enteredHighAlert =
@@ -1215,6 +1442,8 @@ public:
 		profiles_.reserve( 32u );
 		agents_.reserve( maxAgents );
 		losCachesFlat_.reserve( maxAgents * losCacheStride_ );
+		beliefLastSeenAgeSec_.reserve( maxAgents * maxBeliefsPerAgent() );
+		beliefConfResid_.reserve( maxAgents * maxBeliefsPerAgent() );
 		if ( extraBeliefStride_ > 0u )
 			extraBeliefs_.reserve( maxAgents * extraBeliefStride_ );
 		if ( extraLosCandStride_ > 0u )
@@ -1276,6 +1505,8 @@ public:
 		st.flags = PerceptionAgentState::kFlagActive;
 		agents_.push_back( st );
 		losCachesFlat_.resize( agents_.size() * losCacheStride_ );
+		beliefLastSeenAgeSec_.resize( agents_.size() * maxBeliefsPerAgent(), kNeverSeenAgeSec );
+		beliefConfResid_.resize( agents_.size() * maxBeliefsPerAgent(), 0.0f );
 		if ( extraBeliefStride_ > 0u )
 			extraBeliefs_.resize( agents_.size() * extraBeliefStride_ );
 		if ( extraLosCandStride_ > 0u )
@@ -1408,7 +1639,11 @@ public:
 			   engine::events::EventBus* bus = nullptr, engine::events::SimTimeNs simTimeNs = 0u,
 			   engine::events::DomainId sourceDomain = engine::events::kGlobalDomain,
 			   uint32_t maxThreads = 0u ) noexcept {
-		if ( dtSec <= 0.0f || agents_.empty() ) {
+		if ( !std::isfinite( dtSec ) || dtSec < 0.0f ) {
+			lastTickLosChecks_ = 0u;
+			return;
+		}
+		if ( agents_.empty() ) {
 			acousticCount_ = 0u;
 			damageCount_ = 0u;
 			touchCount_ = 0u;
@@ -1416,7 +1651,13 @@ public:
 			lastTickLosChecks_ = 0u;
 			return;
 		}
+		if ( dtSec == 0.0f && acousticCount_ == 0u && damageCount_ == 0u && touchCount_ == 0u &&
+			 sharedAlertCount_ == 0u ) {
+			lastTickLosChecks_ = 0u;
+			return;
+		}
 
+		simTimeSec_ += static_cast<double>( dtSec );
 		syncTargetSoA();
 
 		const size_t nAgents = agents_.size();
@@ -1425,58 +1666,63 @@ public:
 		// Phase 1: Parallel 18-core + 4-wide NEON cone/distance/acoustic broadphase
 		if ( effectiveThreads == 1u ) {
 			for ( size_t i = 0u; i < nAgents; ++i )
-				evaluateAgentBroadphase( i, env, dtSec );
+				evaluateAgentBroadphase( i, env );
 		} else {
 			engine::core::allCoreTeam().parallelForDeterministic(
-				nAgents, [&]( size_t i ) noexcept { evaluateAgentBroadphase( i, env, dtSec ); },
-				effectiveThreads );
+				nAgents, [&]( size_t i ) noexcept { evaluateAgentBroadphase( i, env ); }, effectiveThreads );
 		}
 
 		// Phase 2: Deterministic time-sliced LOS occlusion pass (capped by losBudgetPerTick)
 		uint32_t losUsed = 0u;
-		const uint32_t budget = cfg_.losBudgetPerTick;
-		const uint32_t startCursor =
-			nAgents > 0u ? ( losRoundRobinCursor_ % static_cast<uint32_t>( nAgents ) ) : 0u;
-		uint32_t nextCursor = startCursor;
+		if ( dtSec > 0.0f ) {
+			const uint32_t budget = cfg_.losBudgetPerTick;
+			const uint32_t startCursor =
+				nAgents > 0u ? ( losRoundRobinCursor_ % static_cast<uint32_t>( nAgents ) ) : 0u;
+			uint32_t nextCursor = startCursor;
 
-		for ( size_t step = 0u; step < nAgents; ++step ) {
-			const size_t i = ( static_cast<size_t>( startCursor ) + step ) % nAgents;
-			const auto& ag = agents_[i];
-			auto& sc = scratch_[i];
-			if ( !ag.isActive() || sc.losCandidateCount == 0u )
-				continue;
+			for ( size_t step = 0u; step < nAgents; ++step ) {
+				const size_t i = ( static_cast<size_t>( startCursor ) + step ) % nAgents;
+				const auto& ag = agents_[i];
+				auto& sc = scratch_[i];
+				if ( !ag.isActive() || sc.losCandidateCount == 0u )
+					continue;
 
-			const V3 eye = ag.eyePosM();
-			auto cacheSpan = losCacheFor( i );
-			for ( uint8_t k = 0u; k < sc.losCandidateCount; ++k ) {
-				auto& cand = losCandAt( i, k );
-				const auto& tgt = targets_[cand.targetIdx];
-				if ( losUsed < budget ) {
-					const bool clear = los.test( eye, tgt.posM, ag.agentId, tgt.targetId );
-					auto& entry = upsertLosCache( cacheSpan, tgt.targetId );
-					entry.flags = static_cast<uint8_t>( 1u | ( clear ? 2u : 0u ) );
-					entry.ageMs = 0u;
-					cand.losClear = clear ? 1u : 0u;
-					++losUsed;
-					nextCursor = static_cast<uint32_t>( ( i + 1u ) % nAgents );
-				} else {
-					const auto* cached = findLosCache( cacheSpan, tgt.targetId );
-					cand.losClear =
-						( cached != nullptr && cached->ageMs <= 1000u && ( cached->flags & 2u ) != 0u ) ? 1u
-																										: 0u;
+				const V3 eye = ag.eyePosM();
+				for ( uint8_t k = 0u; k < sc.losCandidateCount; ++k ) {
+					auto& cand = losCandAt( i, k );
+					const auto& tgt = targets_[cand.targetIdx];
+					if ( losUsed < budget ) {
+						const bool clear = los.test( eye, tgt.posM, ag.agentId, tgt.targetId );
+						const size_t cacheFlat = upsertLosCacheIndex( i, tgt.targetId );
+						auto& entry = losCachesFlat_[cacheFlat];
+						entry.lastCheckSec = simTimeSec_;
+						entry.flags = static_cast<uint8_t>( 1u | ( clear ? 2u : 0u ) );
+						cand.losClear = clear ? 1u : 0u;
+						++losUsed;
+						nextCursor = static_cast<uint32_t>( ( i + 1u ) % nAgents );
+					} else {
+						const size_t cacheFlat = findLosCacheIndex( i, tgt.targetId );
+						if ( cacheFlat != SIZE_MAX ) {
+							const auto& cached = losCachesFlat_[cacheFlat];
+							const double ageSec = std::max( 0.0, simTimeSec_ - cached.lastCheckSec );
+							cand.losClear = ( ageSec <= 1.0 + 1e-5 && ( cached.flags & 2u ) != 0u ) ? 1u : 0u;
+						} else {
+							cand.losClear = 0u;
+						}
+					}
 				}
 			}
+			losRoundRobinCursor_ = nextCursor;
 		}
-		losRoundRobinCursor_ = nextCursor;
 		lastTickLosChecks_ = losUsed;
 
 		// Phase 3: Parallel 18-core belief integration & alertness state machine
 		if ( effectiveThreads == 1u ) {
 			for ( size_t i = 0u; i < nAgents; ++i )
-				integrateAgentBeliefsAndState( i, dtSec );
+				integrateAgentBeliefsAndState( i, dtSec, env );
 		} else {
 			engine::core::allCoreTeam().parallelForDeterministic(
-				nAgents, [&]( size_t i ) noexcept { integrateAgentBeliefsAndState( i, dtSec ); },
+				nAgents, [&]( size_t i ) noexcept { integrateAgentBeliefsAndState( i, dtSec, env ); },
 				effectiveThreads );
 		}
 
@@ -1587,6 +1833,20 @@ public:
 		return nullptr;
 	}
 
+	[[nodiscard]] double beliefLastSeenAgeSec( size_t agentIdx, uint32_t targetId ) const noexcept {
+		if ( agentIdx >= agents_.size() )
+			return kNeverSeenAgeSec;
+		const size_t nB = maxBeliefsPerAgent();
+		for ( size_t i = 0u; i < nB; ++i ) {
+			const auto& b = beliefAt( agentIdx, i );
+			if ( b.isActive() && b.targetId == targetId )
+				return beliefLastSeenAgeAt( agentIdx, i );
+		}
+		return kNeverSeenAgeSec;
+	}
+
+	[[nodiscard]] double simTimeSec() const noexcept { return simTimeSec_; }
+
 	[[nodiscard]] uint32_t activeAgentBeliefCount( size_t agentIdx ) const noexcept {
 		if ( agentIdx >= agents_.size() )
 			return 0u;
@@ -1602,6 +1862,7 @@ public:
 	// Exact memory footprint telemetry
 	static constexpr size_t bytesPerAgentInstance() noexcept {
 		return sizeof( PerceptionAgentState ) + sizeof( std::array<LosCacheEntry, kMaxLosCachePerAgent> ) +
+			   sizeof( double ) * kMaxBeliefsPerAgent + sizeof( float ) * kMaxBeliefsPerAgent +
 			   sizeof( PerAgentScratch );
 	}
 
@@ -1610,6 +1871,8 @@ public:
 			   agents_.capacity() * sizeof( PerceptionAgentState ) +
 			   losCachesFlat_.capacity() * sizeof( LosCacheEntry ) +
 			   extraBeliefs_.capacity() * sizeof( TargetBelief ) +
+			   beliefLastSeenAgeSec_.capacity() * sizeof( double ) +
+			   beliefConfResid_.capacity() * sizeof( float ) +
 			   extraLosCandidates_.capacity() * sizeof( LosCandidate ) +
 			   scratch_.capacity() * sizeof( PerAgentScratch ) +
 			   targets_.capacity() * sizeof( PerceptionTarget ) + tgtPosX_.capacity() * sizeof( float ) * 4u +

@@ -45,7 +45,8 @@ inline constexpr uint32_t kLongestLine = 64u << 20;
 [[nodiscard]] inline const std::vector<std::string>& staticTools() {
 	static const std::vector<std::string> names = {
 		"status", "search", "execute", "capture", "build", "test", "launch", "stop", "job", "settings", "graph", "bench", "stage",
-		"shaders", "lint", "doctor", "presets", "recipe", "config_explain", "wiring", "assets", "repro", "scaffold", "dag", "suite" };
+		"shaders", "lint", "doctor", "presets", "recipe", "config_explain", "wiring", "assets", "repro", "scaffold", "dag", "suite",
+		"import_asset", "compile_material_graph", "compile_script", "inspect_font" };
 	return names;
 }
 

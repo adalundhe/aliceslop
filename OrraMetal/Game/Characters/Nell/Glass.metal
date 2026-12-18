@@ -2139,20 +2139,27 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
     bool lens=cast&&mat==40&&((feature==21&&part==3&&lidMark>=319.999f&&lidMark<=321.001f)||
         (feature==23&&abs(lidMark-106.f)<.026f));
     FinishLight finish{.034f,0.f,.25f,1.f};
-    float3 key=unit(v.light[0].xyz-p),opposed=unit(v.light[1].xyz-p);
+    float3 key=0.f,opposed=0.f;
     float2 weights=maps.weights.xy;
     float3 cornea=n;
     IrisLight irisLight={};
     float corneaMask=0.f,filmWidth=.055f;
     float3 marginView=0.f,tearView=0.f,globeView=0.f;
-    float2 paneField=windowLight(p,unit(a.n.xyz),portrait,v,windowMap,maps,nearWindow);
-    float3 pane=v.windowTint.rgb*(paneField.x*paneField.y);
+    const bool deferStreetWindow=town&&!debugMaterials;
+    float2 paneField=deferStreetWindow?float2(0.f):windowLight(p,unit(a.n.xyz),portrait,v,windowMap,maps,nearWindow);
+    float3 pane=deferStreetWindow?float3(0.f):v.windowTint.rgb*(paneField.x*paneField.y);
     float3 paneDelta=v.windowSource.xyz-p;
     float3 windowL=unit(paneDelta);
-    M4 head=v.now.model*v.now.bones[2];
-    float3x3 rotation=float3x3(head[0].xyz,head[1].xyz,head[2].xyz);
-    float3x3 local=transpose(rotation);
-    float3 start=local*(p-head[3].xyz);
+    float3x3 rotation=float3x3(1.f),local=float3x3(1.f);
+    float3 start=0.f;
+    if(portrait){
+        key=unit(v.light[0].xyz-p);
+        opposed=unit(v.light[1].xyz-p);
+        M4 head=v.now.model*v.now.bones[2];
+        rotation=float3x3(head[0].xyz,head[1].xyz,head[2].xyz);
+        local=transpose(rotation);
+        start=local*(p-head[3].xyz);
+    }
     if(face){
         float3 pigment=tex[0].sample(chart,uv).rgb;
         float3 detail=tex[1].sample(chart,uv).rgb;
@@ -3248,6 +3255,10 @@ fragment Surface material(Varying a[[stage_in]],constant View& v[[buffer(1)]],
         float3 surround=surroundings*fresnel+wide*(.36f+.64f*grazing);
         sum+=aperture*(surround*(.22f+.78f*open)+
              image*open*v.direct.rgb*saturate(dot(cornea,moon)));
+    }
+    if(deferStreetWindow&&v.windowSource.w>0.f&&dot(n,windowL)>0.f){
+        paneField=windowLight(p,unit(a.n.xyz),false,v,windowMap,maps,nearWindow);
+        pane=v.windowTint.rgb*(paneField.x*paneField.y);
     }
     if(pane.b>0.f){
         float cosine=saturate(dot(n,windowL));
@@ -4721,11 +4732,19 @@ fragment half4 dermalReturn(float4 pixel[[position]],constant View& v[[buffer(1)
     float3 light=0.f,weights=0.f;
     // Two-ring 12-tap depth-aware Burley gather (4 inner at max(0.42*pitch, 0.75) + 8 outer at 1.0*pitch).
     // Stagger inner azimuths between outer spokes while preserving exact total ring weights.
+    constexpr float2 kInnerRing[4]={
+        float2(0.92387953f, 0.38268343f), float2(-0.38268343f, 0.92387953f),
+        float2(-0.92387953f,-0.38268343f), float2(0.38268343f,-0.92387953f)
+    };
+    constexpr float2 kOuterRing[8]={
+        float2(1.0f, 0.0f), float2(0.70710678f, 0.70710678f),
+        float2(0.0f, 1.0f), float2(-0.70710678f, 0.70710678f),
+        float2(-1.0f, 0.0f), float2(-0.70710678f,-0.70710678f),
+        float2(0.0f,-1.0f), float2(0.70710678f,-0.70710678f)
+    };
     const float innerPitch=max(.42f*pitch,.75f);
     for(int i=0;i<4;++i){
-        float angle=(float(i)+.25f)*1.5707963f;
-        float2 d=float2(cos(angle),sin(angle));
-        float2 at=uv+px*d*innerPitch;
+        float2 at=uv+px*kInnerRing[i]*innerPitch;
         float4 s=skinLight.sample(screen,at);
         float dz=abs(distance-depthCm(z.sample(pointDepth,at),v));
         float3 w=float3(.62f,.41f,.33f)*(1.f-smoothstep(.18f,.72f,dz));
@@ -4733,9 +4752,7 @@ fragment half4 dermalReturn(float4 pixel[[position]],constant View& v[[buffer(1)
         weights+=w*s.a;
     }
     for(int i=0;i<8;++i){
-        float angle=float(i)*.78539816f;
-        float2 d=float2(cos(angle),sin(angle));
-        float2 at=uv+px*d*pitch;
+        float2 at=uv+px*kOuterRing[i]*pitch;
         float4 s=skinLight.sample(screen,at);
         float dz=abs(distance-depthCm(z.sample(pointDepth,at),v));
         float3 w=float3(.57f,.255f,.135f)*(1.f-smoothstep(.18f,.72f,dz));
@@ -4879,21 +4896,32 @@ fragment half4 temporal(float4 pixel[[position]],constant View& v[[buffer(1)]],
     }
     // Velocity already excludes the two projection offsets. History stays
     // on the display grid. Reconstruct the new observation AND its clamp box
-    // on the same display grid so 8-phase Halton jitter never wobbles lo/hi!
+    // on the same display grid from the single 4x4 Catmull-Rom register tile
+    // so 8-phase Halton jitter never wobbles lo/hi and zero extra taps occur.
     const bool hasJitter=(diagnostic!=9&&any(gate.sampleOffsetPx.xy!=0.f));
+    float3 lo=pixelRGB,hi=pixelRGB;
+    float4 regionalLuma=0.f;
     if(hasJitter){
         const IncidentLayer incident{skinLight,hair,mask,uint2(pixel.xy),pixelRGB};
         const float2 at=pixel.xy-.5f-gate.sampleOffsetPx.xy;
-        pixelRGB=engine::render::frontier::reconstruction::sampleCatmullRomRgb(incident,at,int2(v.viewport.xy));
-    }
-    const float2 uvDisplay=hasJitter?saturate((pixel.xy-gate.sampleOffsetPx.xy)*px):uv;
-    float3 lo=pixelRGB,hi=pixelRGB;
-    float4 regionalLuma=0.f;
-    for(int i=0;i<8;i++){
-        float2 d=float2(cos(float(i)*.785398f),sin(float(i)*.785398f));
-        float3 neighbor=composed(uvDisplay+px*d*1.2f,skinLight,hair,mask);
-        lo=min(lo,neighbor);hi=max(hi,neighbor);
-        if(i&1)regionalLuma[i>>1]=dot(neighbor,float3(.2126,.7152,.0722));
+        const auto cr=engine::render::frontier::reconstruction::sampleCatmullRomRgbWithNeighborhood(
+            incident,at,int2(v.viewport.xy));
+        pixelRGB=cr.rgb;
+        lo=cr.lo;
+        hi=cr.hi;
+        regionalLuma=cr.diagLuma;
+    }else{
+        constexpr float2 kTemporalRing[8]={
+            float2(1.2f, 0.0f), float2(0.84852814f, 0.84852814f),
+            float2(0.0f, 1.2f), float2(-0.84852814f, 0.84852814f),
+            float2(-1.2f, 0.0f), float2(-0.84852814f,-0.84852814f),
+            float2(0.0f,-1.2f), float2(0.84852814f,-0.84852814f)
+        };
+        for(int i=0;i<8;i++){
+            float3 neighbor=composed(uv+px*kTemporalRing[i],skinLight,hair,mask);
+            lo=min(lo,neighbor);hi=max(hi,neighbor);
+            if(i&1)regionalLuma[i>>1]=dot(neighbor,float3(.2126,.7152,.0722));
+        }
     }
     float3 bounds=(hi-lo)*(.24f*slow);
     float3 stable=clamp(history,max(float3(0),lo-bounds),hi+bounds);
@@ -4986,4 +5014,166 @@ kernel void sampleActor(uint id [[thread_position_in_grid]],
     result[id].point=float4(p.xyz,coverage);
     result[id].normal=float4(n,a.uv.w);
     result[id].prior=old;
+}
+
+// Conservative Reverse-Z Hi-Z min-depth pyramid (4x4 -> 16x16 tiles) + GPU Hair
+// Ribbon Frustum & Occlusion Culling into per-span indirect draw buffers.
+// Reverse-Z stores 1.0 at near plane and 0.0 at far plane, so min(depth) over a
+// tile is the farthest opaque depth in that tile (100% mathematically conservative).
+kernel void hizMinDepthL1(depth2d<float> depth[[texture(0)]],
+                          texture2d<float,access::write> outL1[[texture(1)]],
+                          uint2 gid[[thread_position_in_grid]]){
+    const uint w=outL1.get_width(),h=outL1.get_height();
+    if(gid.x>=w||gid.y>=h)return;
+    const uint srcW=depth.get_width(),srcH=depth.get_height();
+    const uint2 base=gid*4u;
+    float minZ=1.f;
+    for(uint dy=0u;dy<4u;++dy){
+        const uint y=min(base.y+dy,srcH-1u);
+        for(uint dx=0u;dx<4u;++dx){
+            const uint x=min(base.x+dx,srcW-1u);
+            minZ=min(minZ,depth.read(uint2(x,y)));
+        }
+    }
+    outL1.write(float4(minZ,0.f,0.f,0.f),gid);
+}
+
+kernel void hizMinDepthL2(texture2d<float,access::read> inL1[[texture(0)]],
+                          texture2d<float,access::write> outL2[[texture(1)]],
+                          uint2 gid[[thread_position_in_grid]]){
+    const uint w=outL2.get_width(),h=outL2.get_height();
+    if(gid.x>=w||gid.y>=h)return;
+    const uint srcW=inL1.get_width(),srcH=inL1.get_height();
+    const uint2 base=gid*4u;
+    float minZ=1.f;
+    for(uint dy=0u;dy<4u;++dy){
+        const uint y=min(base.y+dy,srcH-1u);
+        for(uint dx=0u;dx<4u;++dx){
+            const uint x=min(base.x+dx,srcW-1u);
+            minZ=min(minZ,inL1.read(uint2(x,y)).r);
+        }
+    }
+    outL2.write(float4(minZ,0.f,0.f,0.f),gid);
+}
+
+struct HairCullParams {
+    uint firstIndex;
+    uint quadCount;
+    uint spanSlot;
+    uint pad0;
+    M4 headNow;
+};
+
+struct DrawIndexedIndirectArgs {
+    atomic_uint indexCount;
+    uint instanceCount;
+    uint indexStart;
+    int baseVertex;
+    uint baseInstance;
+};
+
+kernel void cullHairRibbonsKernel(uint qid[[thread_position_in_grid]],
+                                  uint lane[[thread_index_in_simdgroup]],
+                                  const device FibreKnot* knots[[buffer(0)]],
+                                  constant View& v[[buffer(1)]],
+                                  const device float4* dyes[[buffer(2)]],
+                                  constant TemplePose& looseNow[[buffer(3)]],
+                                  const device uint* guides[[buffer(4)]],
+                                  constant CrownPair& crownNow[[buffer(6)]],
+                                  const device StrandFrame* currentGuide[[buffer(8)]],
+                                  const device uint* inIndices[[buffer(9)]],
+                                  device uint* outIndices[[buffer(10)]],
+                                  device DrawIndexedIndirectArgs* indirectArgs[[buffer(11)]],
+                                  constant HairCullParams& cp[[buffer(12)]],
+                                  texture2d<float,access::read> hizL1[[texture(0)]],
+                                  texture2d<float,access::read> hizL2[[texture(1)]]){
+    bool keep=false;
+    uint idx0=0u,idx1=0u;
+    if(qid<cp.quadCount){
+        const uint baseIdx=cp.firstIndex+qid*6u;
+        idx0=inIndices[baseIdx];
+        idx1=inIndices[baseIdx+1u];
+        const uint kA=idx0>>1u;
+        const uint kB=idx1>>1u;
+
+        const FibreKnot ka=knots[kA];
+        const FibreKnot kb=knots[kB];
+        const FibreSite poseA=poseFibre(ribbonMode,templeBank(ka.dyeAndRoot),templeArcCm(ka.dyeAndRoot),
+            fibreVariant(ka.dyeAndRoot),nellContactShape(),
+            FibreSite{ka.p.xyz,float3(ka.tangent[0],ka.tangent[1],ka.tangent[2])},
+            guides[kA],currentGuide,looseNow,crownNow,ka.p.w);
+        const FibreSite poseB=poseFibre(ribbonMode,templeBank(kb.dyeAndRoot),templeArcCm(kb.dyeAndRoot),
+            fibreVariant(kb.dyeAndRoot),nellContactShape(),
+            FibreSite{kb.p.xyz,float3(kb.tangent[0],kb.tangent[1],kb.tangent[2])},
+            guides[kB],currentGuide,looseNow,crownNow,kb.p.w);
+
+        const float4 wpA=cp.headNow*float4(poseA.p,1.f);
+        const float4 wpB=cp.headNow*float4(poseB.p,1.f);
+        const float4 clipA=v.now.clip*wpA;
+        const float4 clipB=v.now.clip*wpB;
+
+        if(clipA.w<=0.5f||clipB.w<=0.5f){
+            keep=true;
+        }else{
+            const float invWA=1.f/clipA.w;
+            const float invWB=1.f/clipB.w;
+            const float3 ndcA=clipA.xyz*invWA;
+            const float3 ndcB=clipB.xyz*invWB;
+            const uint gA=uint(dyes[fibreDye(ka.dyeAndRoot)].w);
+            const uint gB=uint(dyes[fibreDye(kb.dyeAndRoot)].w);
+            const float halfPxA=max(gA==1u?.94f:.68f,ka.p.w*v.radius[gA]*v.now.eyes.w*invWA);
+            const float halfPxB=max(gB==1u?.94f:.68f,kb.p.w*v.radius[gB]*v.now.eyes.w*invWB);
+            const float padPx=max(halfPxA,halfPxB)+2.5f;
+            const float2 padNdc=(2.f*padPx)/v.viewport.xy;
+            const float2 ndcMin=min(ndcA.xy,ndcB.xy)-padNdc;
+            const float2 ndcMax=max(ndcA.xy,ndcB.xy)+padNdc;
+            const float zMin=min(ndcA.z,ndcB.z);
+            const float zMax=max(ndcA.z,ndcB.z);
+
+            if(ndcMax.x>=-1.f&&ndcMin.x<=1.f&&ndcMax.y>=-1.f&&ndcMin.y<=1.f&&zMax>=0.f&&zMin<=1.f){
+                const float2 vp=v.viewport.xy;
+                const float2 pxA=float2((ndcA.x*.5f+.5f)*vp.x,(.5f-ndcA.y*.5f)*vp.y);
+                const float2 pxB=float2((ndcB.x*.5f+.5f)*vp.x,(.5f-ndcB.y*.5f)*vp.y);
+                const int2 bbMin=clamp(int2(floor(min(pxA,pxB)-padPx)),int2(0),int2(vp)-1);
+                const int2 bbMax=clamp(int2(ceil(max(pxA,pxB)+padPx)),int2(0),int2(vp)-1);
+                const int span=max(bbMax.x-bbMin.x,bbMax.y-bbMin.y);
+                float occluderZ=0.f;
+                if(span<=4){
+                    const uint2 t0=uint2(bbMin)>>2u;
+                    const uint2 t1=uint2(bbMax)>>2u;
+                    const uint2 lim=uint2(hizL1.get_width()-1u,hizL1.get_height()-1u);
+                    const uint2 c0=min(t0,lim),c1=min(t1,lim);
+                    occluderZ=min(min(hizL1.read(uint2(c0.x,c0.y)).r,hizL1.read(uint2(c1.x,c0.y)).r),
+                                  min(hizL1.read(uint2(c0.x,c1.y)).r,hizL1.read(uint2(c1.x,c1.y)).r));
+                }else if(span<=16){
+                    const uint2 t0=uint2(bbMin)>>4u;
+                    const uint2 t1=uint2(bbMax)>>4u;
+                    const uint2 lim=uint2(hizL2.get_width()-1u,hizL2.get_height()-1u);
+                    const uint2 c0=min(t0,lim),c1=min(t1,lim);
+                    occluderZ=min(min(hizL2.read(uint2(c0.x,c0.y)).r,hizL2.read(uint2(c1.x,c0.y)).r),
+                                  min(hizL2.read(uint2(c0.x,c1.y)).r,hizL2.read(uint2(c1.x,c1.y)).r));
+                }
+                // Reverse-Z: larger Z is closer. Keep unless strictly behind conservative min-depth.
+                keep=(zMax+2.e-4f>=occluderZ);
+            }
+        }
+    }
+
+    const uint vote=keep?1u:0u;
+    const uint localOff=simd_prefix_exclusive_sum(vote);
+    const uint groupCount=simd_sum(vote);
+    uint baseQuad=0u;
+    if(lane==0u&&groupCount>0u){
+        baseQuad=atomic_fetch_add_explicit(&indirectArgs[cp.spanSlot].indexCount,groupCount*6u,memory_order_relaxed);
+    }
+    baseQuad=simd_broadcast_first(baseQuad);
+    if(keep){
+        const uint dst=cp.firstIndex+baseQuad+localOff*6u;
+        outIndices[dst+0u]=idx0;
+        outIndices[dst+1u]=idx1;
+        outIndices[dst+2u]=idx0+1u;
+        outIndices[dst+3u]=idx0+1u;
+        outIndices[dst+4u]=idx1;
+        outIndices[dst+5u]=idx1+1u;
+    }
 }

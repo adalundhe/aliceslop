@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "initial_width": 1280,
+  "initial_height": 720,
+  "min_width": 64,
+  "min_height": 64,
+  "max_width": 7680,
+  "max_height": 7680,
+  "target_fps": 60,
+  "enable_frontier_pipeline": false,
+  "enable_input_hub": true,
+  "enable_capture_pipeline": false,
+  "capture_ring_capacity": 3,
+  "audio_sample_rate_hz": 48000,
+  "audio_channels": 2,
+  "allow_headless_fallback": true,
+  "max_consecutive_lost_drawables": 8,
+  "drain_on_resize": true,
+  "drain_on_suspend": true,
+  "drain_on_shutdown": true
+}

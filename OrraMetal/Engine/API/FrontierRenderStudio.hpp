@@ -18,6 +18,7 @@
 #include "Engine/Render/Neural/Dynamic4DGSAndNeuralEngineRuntime.hpp"
 #include "Engine/Render/Neural/NeuralRadianceCache.hpp"
 #include "Engine/Render/Neural/NeuralTextureCompression.hpp"
+#include "Engine/Render/Scene/GpuScene.hpp"
 #include "Engine/Render/TAA/CheckerboardTAA.hpp"
 #include "Engine/Render/VFX/VolumetricBeamsAndFluidDecals.hpp"
 #include "Engine/Render/WaveOptics/GlintPolarizedVrs.hpp"
@@ -150,6 +151,41 @@ struct FrontierRenderStudioConfig {
 	}
 };
 
+// Explicit per-feature opt-in mask so consumers choose ONLY the Frontier capabilities
+// they want (no forced enable-all, no heavyweight dependency, zero cost when false).
+struct FrontierFeatureSelection {
+	bool visibilityBuffer = false;
+	bool asyncRenderGraph = false;
+	bool metalFxAndTlas = false;	// Shorthand enabling both metalFxUpscaling & unifiedTlas
+	bool metalFxUpscaling = false;	// Independent MetalFX temporal/spatial upscaler opt-in
+	bool unifiedTlas = false;		// Independent UnifiedSceneTlasManager opt-in
+	bool denoiser = false;
+	bool dynamic4DGS = false;
+	bool checkerboardTaa = false;
+	bool neuralRadianceCache = false;
+	bool stylizedAndXrModes = false;
+	bool glintPolarizedVrs = false;
+	bool coupledOitVfx = false;
+	bool volumetricBeams = false;
+	bool waveOpticsLenses = false;
+	bool masterGafferAndDi = false;
+
+	[[nodiscard]] constexpr bool wantsMetalFx() const noexcept { return metalFxAndTlas || metalFxUpscaling; }
+	[[nodiscard]] constexpr bool wantsUnifiedTlas() const noexcept { return metalFxAndTlas || unifiedTlas; }
+
+	[[nodiscard]] static constexpr FrontierFeatureSelection coreBundle() noexcept {
+		FrontierFeatureSelection s{};
+		s.visibilityBuffer = true;
+		s.asyncRenderGraph = true;
+		s.metalFxAndTlas = true;
+		s.metalFxUpscaling = true;
+		s.unifiedTlas = true;
+		s.denoiser = true;
+		s.dynamic4DGS = true;
+		return s;
+	}
+};
+
 // ============================================================================
 // Pure-C++20 Wiring & Live Telemetry Snapshots
 // ============================================================================
@@ -171,6 +207,7 @@ struct FrontierWiringReport {
 	bool waveOpticsLensesWired = false;
 	bool masterGafferAndDiWired = false;
 	std::array<bool, engine::render::kEngineRenderStageCount> stageHasLiveGpuEncoder{};
+	std::array<bool, engine::render::kEngineRenderStageCount> stageReplacesBuiltin{};
 	engine::render::FrontierStageBindings stageBindings{};
 };
 
@@ -178,10 +215,15 @@ struct FrontierLiveTelemetry {
 	uint64_t wiredHookInvocations = 0ull;
 	uint64_t liveGpuPassDispatches = 0ull;
 	uint64_t telemetryOnlyHookInvocations = 0ull;
+	uint64_t visBufferAttachmentResolves = 0ull;
+	uint64_t metalFxDispatches = 0ull;
 	std::array<bool, engine::render::kEngineRenderStageCount> stageExecutedGpu{};
 	std::array<bool, engine::render::kEngineRenderStageCount> stageTelemetryOnly{};
+	std::array<bool, engine::render::kEngineRenderStageCount> stageReplacedBuiltin{};
 	engine::render::frontier::VisBufferDrawRouteCounters lastVisCounters{};
 	engine::render::frontier::TlasUpdateAction lastTlasAction = engine::render::frontier::TlasUpdateAction::kNone;
+	engine::render::frontier::UpscalerBackendKind lastMetalFxBackend =
+		engine::render::frontier::kUpscalerOrraTemporalFallback;
 	engine::render::frontier::FrameGenQualityTelemetry lastFrameGenTelemetry{};
 	engine::render::frontier::Float2 lastJitterPx{ 0.0f, 0.0f };
 	float lastMipLodBias = 0.0f;
@@ -233,8 +275,12 @@ struct MetalFxAndTlasSubsystem {
 	engine::render::frontier::MetalFxAndFrameGenPipeline pipeline{};
 	engine::render::frontier::UnifiedSceneTlasManager tlas{};
 #ifdef __OBJC__
+	id<MTLLibrary> gpuLibrary = nil;
+	engine::render::frontier::MetalFxTextureFormats gpuFormats{};
 	bool gpuPipelineInitialized = false;
 	bool gpuTlasInitialized = false;
+	bool enableUpscalerHook = true;
+	bool enableTlasHook = true;
 #endif
 };
 
@@ -561,9 +607,18 @@ class FrontierRenderStudio {
 
 	std::unique_ptr<engine::render::FrameSyncRing> frameSyncRing_{};
 	std::unique_ptr<engine::render::EngineFrameRenderer> frameRenderer_{};
+	engine::render::EngineFrameRenderer* externalFrameRenderer_ = nullptr;
+	engine::render::scene::GpuScene* attachedGpuScene_ = nullptr;
 	std::unique_ptr<engine::render::reflections::HiZPyramid> hiZPyramid_{};
 
 	std::vector<engine::render::FrontierStageHookHandle> ownedStageHooks_{};
+
+	[[nodiscard]] engine::render::EngineFrameRenderer* activeFrameRenderer() noexcept {
+		return ( externalFrameRenderer_ != nullptr ) ? externalFrameRenderer_ : frameRenderer_.get();
+	}
+	[[nodiscard]] const engine::render::EngineFrameRenderer* activeFrameRenderer() const noexcept {
+		return ( externalFrameRenderer_ != nullptr ) ? externalFrameRenderer_ : frameRenderer_.get();
+	}
 #endif
 
 	template <class T>
@@ -831,12 +886,30 @@ public:
 			visibilityBuffer_->gpuPipeline.attachResidencyToQueue( graphicsQueue_ );
 			visResidencyAttachedToQueue_ = true;
 		}
+		// Honor device-dependent config flags parsed during initialize() when device attaches late.
+		if ( studioCfg_.enableFrameSyncRing && frameSyncRing_ == nullptr ) {
+			if ( auto r = enableFrameSyncRing(); !r ) {
+				return studioErr<engine::fx::Unit>( std::move( r ).error() );
+			}
+		}
+		if ( studioCfg_.enableHiZPyramid && hiZPyramid_ == nullptr ) {
+			if ( auto r = enableHiZPyramid(); !r ) {
+				return studioErr<engine::fx::Unit>( std::move( r ).error() );
+			}
+		}
+		if ( studioCfg_.enableFrameRenderer && activeFrameRenderer() == nullptr ) {
+			if ( auto r = enableFrameRenderer(); !r ) {
+				return studioErr<engine::fx::Unit>( std::move( r ).error() );
+			}
+		}
 
 		return studioOk<engine::fx::Unit>( engine::fx::Unit{} );
 	}
 
 	void detachMetalDevice() noexcept {
 		unwireFromFrameRenderer();
+		externalFrameRenderer_ = nullptr;
+		attachedGpuScene_ = nullptr;
 		if ( visibilityBuffer_ != nullptr && visResidencyAttachedToQueue_ && graphicsQueue_ != nil ) {
 			visibilityBuffer_->gpuPipeline.detachResidencyFromQueue( graphicsQueue_ );
 		}
@@ -956,23 +1029,33 @@ public:
 	// ========================================================================
 	// 1. Visibility Buffer & Bindless Residency (Frontier Core #1)
 	// ========================================================================
-	[[nodiscard]] StudioResult<VisibilityBufferSubsystem*> enableVisibilityBuffer() {
+	[[nodiscard]] StudioResult<VisibilityBufferSubsystem*>
+	enableVisibilityBuffer( const engine::render::frontier::BindlessResidencyAndVisBufferConfig* cfgOverride = nullptr ) {
 		if ( !initialized_ ) {
 			return notInitErr<VisibilityBufferSubsystem*>( "FrontierRenderStudio.VisibilityBuffer" );
 		}
 		const bool createdNow = ( visibilityBuffer_ == nullptr );
 		if ( createdNow ) {
-			auto cfgRes =
-				engine::core::loadConfig<engine::render::frontier::BindlessResidencyAndVisBufferConfig>(
-					*registry_ );
-			if ( !cfgRes ) {
-				return studioConfigErr<VisibilityBufferSubsystem*>( "FrontierRenderStudio.VisibilityBuffer",
-																	std::move( cfgRes ).error() );
-			}
 			auto sub = std::make_unique<VisibilityBufferSubsystem>();
-			sub->config = cfgRes.value();
+			if ( cfgOverride != nullptr ) {
+				sub->config = *cfgOverride;
+			} else {
+				auto cfgRes =
+					engine::core::loadConfig<engine::render::frontier::BindlessResidencyAndVisBufferConfig>(
+						*registry_ );
+				if ( !cfgRes ) {
+					return studioConfigErr<VisibilityBufferSubsystem*>( "FrontierRenderStudio.VisibilityBuffer",
+																		std::move( cfgRes ).error() );
+				}
+				sub->config = cfgRes.value();
+			}
 			sub->residency.initialize( sub->config );
 			visibilityBuffer_ = std::move( sub );
+		} else if ( cfgOverride != nullptr ) {
+			visibilityBuffer_->config = *cfgOverride;
+#ifdef __OBJC__
+			visibilityBuffer_->gpuInitialized = false;
+#endif
 		}
 #ifdef __OBJC__
 		if ( device_ != nil && !visibilityBuffer_->gpuInitialized ) {
@@ -1074,60 +1157,74 @@ public:
 
 	// ========================================================================
 	// 3. MetalFX Upscaling, Optical Flow 120 Hz & Unified TLAS (Frontier Core #3)
+	//    Decoupled opt-in: MetalFX upscaling and Hardware-RT Unified TLAS allocate
+	//    independently so upscaler-only clients incur ZERO raytracing/TLAS cost
+	//    and raytracing-only clients incur ZERO MetalFX/upscaler cost!
 	// ========================================================================
 #ifdef __OBJC__
 	[[nodiscard]] StudioResult<MetalFxAndTlasSubsystem*>
-	enableMetalFxAndTlas( uint32_t inputWidth = 0u, uint32_t inputHeight = 0u, uint32_t outputWidth = 0u,
-						  uint32_t outputHeight = 0u, id<MTLLibrary> libraryOverride = nil ) {
+	enableMetalFxUpscaling( uint32_t inputWidth = 0u, uint32_t inputHeight = 0u, uint32_t outputWidth = 0u,
+							uint32_t outputHeight = 0u, id<MTLLibrary> libraryOverride = nil ) {
 #else
 	[[nodiscard]] StudioResult<MetalFxAndTlasSubsystem*>
-	enableMetalFxAndTlas( uint32_t inputWidth = 0u, uint32_t inputHeight = 0u, uint32_t outputWidth = 0u,
-						  uint32_t outputHeight = 0u ) {
+	enableMetalFxUpscaling( uint32_t inputWidth = 0u, uint32_t inputHeight = 0u, uint32_t outputWidth = 0u,
+							uint32_t outputHeight = 0u ) {
 #endif
 		if ( !initialized_ ) {
-			return notInitErr<MetalFxAndTlasSubsystem*>( "FrontierRenderStudio.MetalFxAndTlas" );
+			return notInitErr<MetalFxAndTlasSubsystem*>( "FrontierRenderStudio.MetalFxUpscaling" );
 		}
 		const bool createdNow = ( metalFxAndTlas_ == nullptr );
 		const uint32_t inW = ( inputWidth > 0u )
 								 ? inputWidth
-								 : ( !createdNow ? metalFxAndTlas_->pipeline.inputWidth()
-												 : studioCfg_.defaultRenderWidth );
+								 : ( ( !createdNow && metalFxAndTlas_->pipeline.inputWidth() > 0u )
+										 ? metalFxAndTlas_->pipeline.inputWidth()
+										 : studioCfg_.defaultRenderWidth );
 		const uint32_t inH = ( inputHeight > 0u )
 								 ? inputHeight
-								 : ( !createdNow ? metalFxAndTlas_->pipeline.inputHeight()
-												 : studioCfg_.defaultRenderHeight );
+								 : ( ( !createdNow && metalFxAndTlas_->pipeline.inputHeight() > 0u )
+										 ? metalFxAndTlas_->pipeline.inputHeight()
+										 : studioCfg_.defaultRenderHeight );
 		const uint32_t outW = ( outputWidth > 0u )
 								  ? outputWidth
-								  : ( !createdNow ? metalFxAndTlas_->pipeline.outputWidth()
-												  : studioCfg_.defaultOutputWidth );
+								  : ( ( !createdNow && metalFxAndTlas_->pipeline.outputWidth() > 0u )
+										  ? metalFxAndTlas_->pipeline.outputWidth()
+										  : studioCfg_.defaultOutputWidth );
 		const uint32_t outH = ( outputHeight > 0u )
 								  ? outputHeight
-								  : ( !createdNow ? metalFxAndTlas_->pipeline.outputHeight()
-												  : studioCfg_.defaultOutputHeight );
+								  : ( ( !createdNow && metalFxAndTlas_->pipeline.outputHeight() > 0u )
+										  ? metalFxAndTlas_->pipeline.outputHeight()
+										  : studioCfg_.defaultOutputHeight );
 
 		if ( createdNow ) {
 			auto cfgRes =
 				engine::core::loadConfig<engine::render::frontier::MetalFxUpscalingOpticalFlowAndUnifiedTlasConfig>(
 					*registry_ );
 			if ( !cfgRes ) {
-				return studioConfigErr<MetalFxAndTlasSubsystem*>( "FrontierRenderStudio.MetalFxAndTlas",
+				return studioConfigErr<MetalFxAndTlasSubsystem*>( "FrontierRenderStudio.MetalFxUpscaling",
 																  std::move( cfgRes ).error() );
 			}
 			auto sub = std::make_unique<MetalFxAndTlasSubsystem>();
 			sub->config = cfgRes.value();
-			std::string err{};
-			if ( !sub->pipeline.initialize( sub->config, inW, inH, outW, outH, &err ) ) {
-				return renderErr<MetalFxAndTlasSubsystem*>(
-					"FrontierRenderStudio.MetalFxAndTlas",
-					err.empty() ? "MetalFxAndFrameGenPipeline::initialize failed" : err );
-			}
-			if ( !sub->tlas.initialize( sub->config ) ) {
-				return renderErr<MetalFxAndTlasSubsystem*>( "FrontierRenderStudio.MetalFxAndTlas",
-															"UnifiedSceneTlasManager::initialize failed" );
-			}
+#ifdef __OBJC__
+			sub->enableUpscalerHook = true;
+			sub->enableTlasHook = false;
+#endif
 			metalFxAndTlas_ = std::move( sub );
 		}
+		if ( metalFxAndTlas_->pipeline.inputWidth() != inW || metalFxAndTlas_->pipeline.inputHeight() != inH ||
+			 metalFxAndTlas_->pipeline.outputWidth() != outW || metalFxAndTlas_->pipeline.outputHeight() != outH ) {
+			std::string err{};
+			if ( !metalFxAndTlas_->pipeline.initialize( metalFxAndTlas_->config, inW, inH, outW, outH, &err ) ) {
+				if ( createdNow ) {
+					metalFxAndTlas_.reset();
+				}
+				return renderErr<MetalFxAndTlasSubsystem*>(
+					"FrontierRenderStudio.MetalFxUpscaling",
+					err.empty() ? "MetalFxAndFrameGenPipeline::initialize failed" : err );
+			}
+		}
 #ifdef __OBJC__
+		metalFxAndTlas_->enableUpscalerHook = true;
 		if ( device_ != nil && !metalFxAndTlas_->gpuPipelineInitialized ) {
 			std::string err{};
 			id<MTLLibrary> lib =
@@ -1140,29 +1237,91 @@ public:
 				if ( createdNow ) {
 					metalFxAndTlas_.reset();
 				}
-				return renderErr<MetalFxAndTlasSubsystem*>( "FrontierRenderStudio.MetalFxAndTlas", err );
+				return renderErr<MetalFxAndTlasSubsystem*>( "FrontierRenderStudio.MetalFxUpscaling", err );
 			}
+			engine::render::frontier::MetalFxTextureFormats fmts{};
+			fmts.colorFormat = MTLPixelFormatRGBA16Float;
+			fmts.depthFormat = MTLPixelFormatR32Float;
+			fmts.motionFormat = MTLPixelFormatRG16Float;
+			fmts.outputFormat = MTLPixelFormatRGBA16Float;
 			if ( !metalFxAndTlas_->pipeline.initializeGpu( device_, lib, inW, inH, outW, outH,
-														   metalFxAndTlas_->config,
-														   engine::render::frontier::MetalFxTextureFormats{},
-														   &err ) ) {
+														   metalFxAndTlas_->config, fmts, &err ) ) {
 				if ( createdNow ) {
 					metalFxAndTlas_.reset();
 				}
 				return renderErr<MetalFxAndTlasSubsystem*>(
-					"FrontierRenderStudio.MetalFxAndTlas",
+					"FrontierRenderStudio.MetalFxUpscaling",
 					err.empty() ? "MetalFxAndFrameGenPipeline::initializeGpu failed" : err );
 			}
+			metalFxAndTlas_->gpuLibrary = lib;
+			metalFxAndTlas_->gpuFormats = fmts;
 			metalFxAndTlas_->gpuPipelineInitialized = true;
 		}
-		if ( device_ != nil && !metalFxAndTlas_->gpuTlasInitialized && [device_ supportsRaytracing] ) {
+#endif
+		return studioOk<MetalFxAndTlasSubsystem*>( metalFxAndTlas_.get() );
+	}
+
+	void disableMetalFxUpscaling() noexcept {
+		if ( metalFxAndTlas_ == nullptr ) {
+			return;
+		}
+		std::destroy_at( &metalFxAndTlas_->pipeline );
+		std::construct_at( &metalFxAndTlas_->pipeline );
+#ifdef __OBJC__
+		metalFxAndTlas_->gpuLibrary = nil;
+		metalFxAndTlas_->gpuPipelineInitialized = false;
+		metalFxAndTlas_->enableUpscalerHook = false;
+		if ( !metalFxAndTlas_->enableTlasHook && !metalFxAndTlas_->gpuTlasInitialized ) {
+			metalFxAndTlas_.reset();
+		}
+#endif
+	}
+
+	[[nodiscard]] StudioResult<MetalFxAndTlasSubsystem*> enableUnifiedTlas() {
+		if ( !initialized_ ) {
+			return notInitErr<MetalFxAndTlasSubsystem*>( "FrontierRenderStudio.UnifiedTlas" );
+		}
+#ifdef __OBJC__
+		if ( device_ != nil && ![device_ supportsRaytracing] ) {
+			return renderErr<MetalFxAndTlasSubsystem*>(
+				"FrontierRenderStudio.UnifiedTlas",
+				"Requested UnifiedTlas feature requires Metal raytracing support on this MTLDevice" );
+		}
+#endif
+		const bool createdNow = ( metalFxAndTlas_ == nullptr );
+		if ( createdNow ) {
+			auto cfgRes =
+				engine::core::loadConfig<engine::render::frontier::MetalFxUpscalingOpticalFlowAndUnifiedTlasConfig>(
+					*registry_ );
+			if ( !cfgRes ) {
+				return studioConfigErr<MetalFxAndTlasSubsystem*>( "FrontierRenderStudio.UnifiedTlas",
+																  std::move( cfgRes ).error() );
+			}
+			auto sub = std::make_unique<MetalFxAndTlasSubsystem>();
+			sub->config = cfgRes.value();
+#ifdef __OBJC__
+			sub->enableUpscalerHook = false;
+			sub->enableTlasHook = true;
+#endif
+			metalFxAndTlas_ = std::move( sub );
+		}
+		if ( !metalFxAndTlas_->tlas.initialize( metalFxAndTlas_->config ) ) {
+			if ( createdNow ) {
+				metalFxAndTlas_.reset();
+			}
+			return renderErr<MetalFxAndTlasSubsystem*>( "FrontierRenderStudio.UnifiedTlas",
+														"UnifiedSceneTlasManager::initialize failed" );
+		}
+#ifdef __OBJC__
+		metalFxAndTlas_->enableTlasHook = true;
+		if ( device_ != nil && !metalFxAndTlas_->gpuTlasInitialized ) {
 			std::string err{};
 			if ( !metalFxAndTlas_->tlas.initializeGpu( device_, metalFxAndTlas_->config, &err ) ) {
 				if ( createdNow ) {
 					metalFxAndTlas_.reset();
 				}
 				return renderErr<MetalFxAndTlasSubsystem*>(
-					"FrontierRenderStudio.MetalFxAndTlas",
+					"FrontierRenderStudio.UnifiedTlas",
 					err.empty() ? "UnifiedSceneTlasManager::initializeGpu failed" : err );
 			}
 			metalFxAndTlas_->gpuTlasInitialized = true;
@@ -1170,6 +1329,49 @@ public:
 #endif
 		return studioOk<MetalFxAndTlasSubsystem*>( metalFxAndTlas_.get() );
 	}
+
+	void disableUnifiedTlas() noexcept {
+		if ( metalFxAndTlas_ == nullptr ) {
+			return;
+		}
+		std::destroy_at( &metalFxAndTlas_->tlas );
+		std::construct_at( &metalFxAndTlas_->tlas );
+#ifdef __OBJC__
+		metalFxAndTlas_->gpuTlasInitialized = false;
+		metalFxAndTlas_->enableTlasHook = false;
+		if ( !metalFxAndTlas_->enableUpscalerHook && !metalFxAndTlas_->gpuPipelineInitialized ) {
+			metalFxAndTlas_.reset();
+		}
+#endif
+	}
+
+#ifdef __OBJC__
+	[[nodiscard]] StudioResult<MetalFxAndTlasSubsystem*>
+	enableMetalFxAndTlas( uint32_t inputWidth = 0u, uint32_t inputHeight = 0u, uint32_t outputWidth = 0u,
+						  uint32_t outputHeight = 0u, id<MTLLibrary> libraryOverride = nil ) {
+		auto upRes = enableMetalFxUpscaling( inputWidth, inputHeight, outputWidth, outputHeight, libraryOverride );
+		if ( !upRes ) {
+			return upRes;
+		}
+		if ( device_ == nil || [device_ supportsRaytracing] ) {
+			auto tlRes = enableUnifiedTlas();
+			if ( !tlRes ) {
+				return tlRes;
+			}
+		}
+		return studioOk<MetalFxAndTlasSubsystem*>( metalFxAndTlas_.get() );
+	}
+#else
+	[[nodiscard]] StudioResult<MetalFxAndTlasSubsystem*>
+	enableMetalFxAndTlas( uint32_t inputWidth = 0u, uint32_t inputHeight = 0u, uint32_t outputWidth = 0u,
+						  uint32_t outputHeight = 0u ) {
+		auto upRes = enableMetalFxUpscaling( inputWidth, inputHeight, outputWidth, outputHeight );
+		if ( !upRes ) {
+			return upRes;
+		}
+		return enableUnifiedTlas();
+	}
+#endif
 
 	[[nodiscard]] bool hasMetalFxAndTlas() const noexcept { return metalFxAndTlas_ != nullptr; }
 	[[nodiscard]] MetalFxAndTlasSubsystem* metalFxAndTlas() noexcept { return metalFxAndTlas_.get(); }
@@ -1293,14 +1495,39 @@ public:
 			}
 			dynamic4DGS_->gpuInitialized = true;
 		}
-		if ( device_ != nil && !dynamic4DGS_->mpsInitialized ) {
-			std::string mpsErr{};
-			dynamic4DGS_->mpsInitialized =
-				dynamic4DGS_->mpsRunner.initialize( device_, dynamic4DGS_->config, &mpsErr );
-		}
 #endif
 		return studioOk<Dynamic4DGSSubsystem*>( dynamic4DGS_.get() );
 	}
+
+#ifdef __OBJC__
+	// Explicit opt-in for Apple MPSGraph neural inference (templated so plain clients that do not
+	// call this never incur a link dependency on MetalPerformanceShadersGraph!).
+	template <class = void>
+	[[nodiscard]] StudioResult<Dynamic4DGSSubsystem*> enableDynamic4DGSMpsGraph() {
+		if ( !initialized_ ) {
+			return notInitErr<Dynamic4DGSSubsystem*>( "FrontierRenderStudio.Dynamic4DGS.MpsGraph" );
+		}
+		if ( dynamic4DGS_ == nullptr ) {
+			if ( auto r = enableDynamic4DGS(); !r ) {
+				return r;
+			}
+		}
+		if ( device_ == nil ) {
+			return renderErr<Dynamic4DGSSubsystem*>( "FrontierRenderStudio.Dynamic4DGS.MpsGraph",
+													 "MPSGraph requires an attached MTLDevice" );
+		}
+		if ( !dynamic4DGS_->mpsInitialized ) {
+			std::string mpsErr{};
+			if ( !dynamic4DGS_->mpsRunner.initialize( device_, dynamic4DGS_->config, &mpsErr ) ) {
+				return renderErr<Dynamic4DGSSubsystem*>(
+					"FrontierRenderStudio.Dynamic4DGS.MpsGraph",
+					mpsErr.empty() ? "MpsGraphNeuralRunner::initialize failed" : mpsErr );
+			}
+			dynamic4DGS_->mpsInitialized = true;
+		}
+		return studioOk<Dynamic4DGSSubsystem*>( dynamic4DGS_.get() );
+	}
+#endif
 
 	[[nodiscard]] bool hasDynamic4DGS() const noexcept { return dynamic4DGS_ != nullptr; }
 	[[nodiscard]] Dynamic4DGSSubsystem* dynamic4DGS() noexcept { return dynamic4DGS_.get(); }
@@ -1432,8 +1659,8 @@ public:
 		if ( !initialized_ ) {
 			return notInitErr<engine::render::EngineFrameRenderer*>( "FrontierRenderStudio.FrameRenderer" );
 		}
-		if ( frameRenderer_ != nullptr ) {
-			return studioOk<engine::render::EngineFrameRenderer*>( frameRenderer_.get() );
+		if ( activeFrameRenderer() != nullptr ) {
+			return studioOk<engine::render::EngineFrameRenderer*>( activeFrameRenderer() );
 		}
 		if ( device_ == nil ) {
 			return renderErr<engine::render::EngineFrameRenderer*>(
@@ -1490,10 +1717,96 @@ public:
 		return studioOk<engine::render::EngineFrameRenderer*>( frameRenderer_.get() );
 	}
 
-	[[nodiscard]] bool hasFrameRenderer() const noexcept { return frameRenderer_ != nullptr; }
-	[[nodiscard]] engine::render::EngineFrameRenderer* frameRenderer() noexcept { return frameRenderer_.get(); }
+	// Attaches a caller-owned / shared EngineFrameRenderer (so OrraEngine, FrontierRenderStudio,
+	// and ApplicationShell all wire and submit through ONE authoritative frame renderer!).
+	[[nodiscard]] StudioResult<engine::render::EngineFrameRenderer*>
+	attachSharedFrameRenderer( engine::render::EngineFrameRenderer* sharedRenderer ) {
+		if ( !initialized_ ) {
+			return notInitErr<engine::render::EngineFrameRenderer*>(
+				"FrontierRenderStudio.attachSharedFrameRenderer" );
+		}
+		if ( sharedRenderer == nullptr || !sharedRenderer->isInitialized() ) {
+			return renderErr<engine::render::EngineFrameRenderer*>(
+				"FrontierRenderStudio.attachSharedFrameRenderer",
+				"Shared EngineFrameRenderer must be non-null and initialized" );
+		}
+		unwireFromFrameRenderer();
+		if ( frameRenderer_ != nullptr ) {
+			frameRenderer_->shutdown();
+			frameRenderer_.reset();
+		}
+		externalFrameRenderer_ = sharedRenderer;
+		return studioOk<engine::render::EngineFrameRenderer*>( externalFrameRenderer_ );
+	}
+
+	void detachSharedFrameRenderer() noexcept {
+		unwireFromFrameRenderer();
+		externalFrameRenderer_ = nullptr;
+	}
+
+	// Attaches a live GpuScene producer so Frontier stages and frame inputs read directly
+	// from the canonical frozen scene tables, indirect buffers, remap table, and unified TLAS.
+	void attachGpuScene( engine::render::scene::GpuScene* scene ) noexcept { attachedGpuScene_ = scene; }
+	void detachGpuScene() noexcept { attachedGpuScene_ = nullptr; }
+	[[nodiscard]] engine::render::scene::GpuScene* gpuScene() noexcept { return attachedGpuScene_; }
+	[[nodiscard]] const engine::render::scene::GpuScene* gpuScene() const noexcept { return attachedGpuScene_; }
+
+	// Zero-copy bridge from an attached GpuScene::frameHandoff() directly into EngineFrameInput.
+	// Uses high-water slot bounds for sparse/reusable tables (lights & instances) and forwards ALL
+	// GPU-produced indirect count/range/remap buffers so consumers never read capacity as count!
+	[[nodiscard]] bool populateFrameInputFromGpuScene( engine::render::EngineFrameInput& input ) const noexcept {
+		if ( attachedGpuScene_ == nullptr ) {
+			return false;
+		}
+		const engine::render::scene::GpuSceneFrameHandoff h = attachedGpuScene_->frameHandoff();
+		if ( h.instanceBuffer == nil && h.lightBuffer == nil && h.unifiedTlas == nil ) {
+			return false;
+		}
+		input.hasAttachedGpuScene = true;
+		input.sceneFrameIndex = ( h.frameRevision != 0ull ) ? h.frameRevision : h.frameIndex;
+		if ( h.instanceBuffer != nil ) {
+			input.gpuInstanceBuffer = h.instanceBuffer;
+			input.gpuInstanceCount = h.instanceHighWater;
+		}
+		if ( h.materialSlotBuffer != nil ) {
+			input.gpuMaterialBuffer = h.materialSlotBuffer;
+			input.gpuMaterialCount = static_cast<uint32_t>(
+				static_cast<size_t>( h.materialSlotBuffer.length ) /
+				sizeof( engine::render::scene::GpuMaterialSlotRecord ) );
+		}
+		if ( h.lightBuffer != nil ) {
+			input.gpuLightBuffer = h.lightBuffer;
+			// High-water bound (NOT activeLightCount!) so removing slot 0 never drops live lights at slots 1..N-1!
+			input.gpuLightCount =
+				( h.lightSlotHighWater > 0u ) ? h.lightSlotHighWater
+											  : static_cast<uint32_t>( attachedGpuScene_->lights().size() );
+		}
+		input.gpuVisibleRefsBuffer = h.simpleVisibleRefsBuffer;
+		input.gpuComplexVisibleRefsBuffer = h.complexVisibleRefsBuffer;
+		input.gpuSimpleIndirectDrawsBuffer = h.simpleIndirectDrawsBuffer;
+		input.gpuComplexIndirectDrawsBuffer = h.complexIndirectDrawsBuffer;
+		input.gpuSimpleSummaryArgsBuffer = h.simpleSummaryArgsBuffer;
+		input.gpuComplexSummaryArgsBuffer = h.complexSummaryArgsBuffer;
+		input.gpuSimplePhaseRangeBuffer = h.simplePhaseRangeBuffer;
+		input.gpuComplexPhaseRangeBuffer = h.complexPhaseRangeBuffer;
+		input.gpuInstanceClusterRemapBuffer = h.instanceClusterRemapBuffer;
+		input.gpuRemapDispatchArgsBuffer = h.remapDispatchArgsBuffer;
+		input.gpuSceneCountersBuffer = h.countersBuffer;
+		if ( h.unifiedTlas != nil && input.sceneTlas == nil ) {
+			input.sceneTlas = h.unifiedTlas;
+			input.sceneBlasList = h.blasArray;
+		}
+		if ( h.cameraCut ) {
+			input.camera.cameraCut = true;
+		}
+		return true;
+	}
+
+	[[nodiscard]] bool hasFrameRenderer() const noexcept { return activeFrameRenderer() != nullptr; }
+	[[nodiscard]] bool usesSharedFrameRenderer() const noexcept { return externalFrameRenderer_ != nullptr; }
+	[[nodiscard]] engine::render::EngineFrameRenderer* frameRenderer() noexcept { return activeFrameRenderer(); }
 	[[nodiscard]] const engine::render::EngineFrameRenderer* frameRenderer() const noexcept {
-		return frameRenderer_.get();
+		return activeFrameRenderer();
 	}
 #endif
 
@@ -2156,35 +2469,186 @@ public:
 	// Ergonomic Frontier GPU Pipeline Bundle + Automatic 16-Stage Frame Wiring
 	// ========================================================================
 
-	// One-call setup enabling the 5 Frontier GPU Render Core subsystems +
-	// EngineFrameRenderer, then automatically wiring all active stages when
-	// `auto_wire_frame_renderer` is enabled in `FrontierRenderStudioConfig`.
+	// Selective explicit per-feature opt-in entry point (whole-set replacement):
+	// checks device support & config strictly before activation, tears down any previously enabled
+	// optional features NOT in `selection` (so disabling features frees hooks & allocations cleanly),
+	// allocates 0 B for unselected modules, and wires ONLY the selected producers!
 	[[nodiscard]] StudioResult<FrontierWiringReport>
-	enableFrontierGpuPipeline( id<MTLDevice> device, id<MTLCommandQueue> graphicsQueue = nil,
-							   const engine::render::EngineFrameRendererConfig* renderCfgOverride = nullptr ) {
+	enableSelectedFrontierFeatures( id<MTLDevice> device, const FrontierFeatureSelection& selection,
+									id<MTLCommandQueue> graphicsQueue = nil,
+									const engine::render::EngineFrameRendererConfig* renderCfgOverride = nullptr,
+									engine::render::EngineFrameRenderer* externalSharedRenderer = nullptr ) {
 		if ( !initialized_ ) {
-			return notInitErr<FrontierWiringReport>( "FrontierRenderStudio.enableFrontierGpuPipeline" );
+			return notInitErr<FrontierWiringReport>( "FrontierRenderStudio.enableSelectedFrontierFeatures" );
 		}
 		if ( auto devRes = attachMetalDevice( device, graphicsQueue ); !devRes ) {
 			return studioErr<FrontierWiringReport>( std::move( devRes ).error() );
 		}
-		if ( auto r = enableVisibilityBuffer(); !r ) {
-			return studioErr<FrontierWiringReport>( std::move( r ).error() );
+		const uint32_t targetW =
+			( externalSharedRenderer != nullptr && externalSharedRenderer->isInitialized() )
+				? externalSharedRenderer->config().renderWidth
+				: ( ( renderCfgOverride != nullptr ) ? renderCfgOverride->renderWidth : studioCfg_.defaultRenderWidth );
+		const uint32_t targetH =
+			( externalSharedRenderer != nullptr && externalSharedRenderer->isInitialized() )
+				? externalSharedRenderer->config().renderHeight
+				: ( ( renderCfgOverride != nullptr ) ? renderCfgOverride->renderHeight : studioCfg_.defaultRenderHeight );
+
+		// Validate device support & mutually exclusive stage ownership BEFORE mutating active state!
+		if ( selection.wantsUnifiedTlas() && ![device_ supportsRaytracing] ) {
+			return renderErr<FrontierWiringReport>(
+				"FrontierRenderStudio.UnifiedTlas",
+				"Requested UnifiedTlas feature requires Metal raytracing support on this MTLDevice" );
 		}
-		if ( auto r = enableAsyncRenderGraph(); !r ) {
-			return studioErr<FrontierWiringReport>( std::move( r ).error() );
+		if ( selection.wantsMetalFx() && selection.checkerboardTaa ) {
+			return studioErr<FrontierWiringReport>( StudioError{
+				StudioErrorCode::InvalidArgument, "FrontierRenderStudio.enableSelectedFrontierFeatures",
+				"MetalFxUpscaling and CheckerboardTaa are mutually exclusive TaaAndUpscale producers" } );
 		}
-		if ( auto r = enableMetalFxAndTlas(); !r ) {
-			return studioErr<FrontierWiringReport>( std::move( r ).error() );
+
+		// Cleanly release previously enabled optional features omitted from this whole-set selection.
+		unwireFromFrameRenderer();
+		if ( !selection.visibilityBuffer && visibilityBuffer_ != nullptr ) {
+			if ( visResidencyAttachedToQueue_ && graphicsQueue_ != nil ) {
+				visibilityBuffer_->gpuPipeline.detachResidencyFromQueue( graphicsQueue_ );
+				visResidencyAttachedToQueue_ = false;
+			}
+			visibilityBuffer_.reset();
 		}
-		if ( auto r = enableDenoiser(); !r ) {
-			return studioErr<FrontierWiringReport>( std::move( r ).error() );
+		if ( !selection.asyncRenderGraph ) {
+			asyncRenderGraph_.reset();
 		}
-		if ( auto r = enableDynamic4DGS(); !r ) {
-			return studioErr<FrontierWiringReport>( std::move( r ).error() );
+		if ( !selection.wantsMetalFx() && !selection.wantsUnifiedTlas() ) {
+			metalFxAndTlas_.reset();
+		} else {
+			if ( !selection.wantsMetalFx() ) {
+				disableMetalFxUpscaling();
+			}
+			if ( !selection.wantsUnifiedTlas() ) {
+				disableUnifiedTlas();
+			}
 		}
-		if ( auto r = enableFrameRenderer( renderCfgOverride ); !r ) {
-			return studioErr<FrontierWiringReport>( std::move( r ).error() );
+		if ( !selection.denoiser ) {
+			denoiser_.reset();
+		}
+		if ( !selection.dynamic4DGS ) {
+			dynamic4DGS_.reset();
+		}
+		if ( !selection.checkerboardTaa ) {
+			checkerboardTaa_.reset();
+		}
+		if ( !selection.neuralRadianceCache ) {
+			neuralRadianceCache_.reset();
+		}
+		if ( !selection.stylizedAndXrModes ) {
+			stylizedAndXrModes_.reset();
+		}
+		if ( !selection.glintPolarizedVrs ) {
+			glintPolarizedVrs_.reset();
+		}
+		if ( !selection.coupledOitVfx ) {
+			coupledOitVfx_.reset();
+		}
+		if ( !selection.volumetricBeams ) {
+			volumetricBeams_.reset();
+		}
+		if ( !selection.waveOpticsLenses ) {
+			waveOpticsLenses_.reset();
+		}
+		if ( !selection.masterGafferAndDi ) {
+			masterGafferAndDi_.reset();
+		}
+
+		if ( selection.visibilityBuffer ) {
+			auto vcRes = engine::core::loadConfig<engine::render::frontier::BindlessResidencyAndVisBufferConfig>(
+				*registry_ );
+			if ( !vcRes ) {
+				return studioConfigErr<FrontierWiringReport>( "FrontierRenderStudio.VisibilityBuffer",
+															  std::move( vcRes ).error() );
+			}
+			engine::render::frontier::BindlessResidencyAndVisBufferConfig visCfg = vcRes.value();
+			visCfg.visbufferWidth = targetW;
+			visCfg.visbufferHeight = targetH;
+			visCfg.enableCheckerboardHalfWidth = false;
+			visCfg.hizWidth = std::max<uint32_t>( 1u, targetW / 2u );
+			visCfg.hizHeight = std::max<uint32_t>( 1u, targetH / 2u );
+			if ( auto r = enableVisibilityBuffer( &visCfg ); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.asyncRenderGraph ) {
+			if ( auto r = enableAsyncRenderGraph(); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.wantsMetalFx() ) {
+			if ( auto r = enableMetalFxUpscaling( targetW, targetH, targetW, targetH ); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.wantsUnifiedTlas() ) {
+			if ( auto r = enableUnifiedTlas(); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.denoiser ) {
+			if ( auto r = enableDenoiser(); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.dynamic4DGS ) {
+			if ( auto r = enableDynamic4DGS(); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.checkerboardTaa ) {
+			if ( auto r = enableCheckerboardTaa( targetW, targetH ); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.neuralRadianceCache ) {
+			if ( auto r = enableNeuralRadianceCache(); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.stylizedAndXrModes ) {
+			if ( auto r = enableStylizedAndXrModes(); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.glintPolarizedVrs ) {
+			if ( auto r = enableGlintPolarizedVrs(); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.coupledOitVfx ) {
+			if ( auto r = enableCoupledOitVfx(); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.volumetricBeams ) {
+			if ( auto r = enableVolumetricBeams(); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.waveOpticsLenses ) {
+			if ( auto r = enableWaveOpticsLenses(); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+		if ( selection.masterGafferAndDi ) {
+			if ( auto r = enableMasterGafferAndDi(); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		}
+
+		if ( externalSharedRenderer != nullptr ) {
+			if ( auto r = attachSharedFrameRenderer( externalSharedRenderer ); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
+		} else {
+			if ( auto r = enableFrameRenderer( renderCfgOverride ); !r ) {
+				return studioErr<FrontierWiringReport>( std::move( r ).error() );
+			}
 		}
 		if ( studioCfg_.autoWireFrameRenderer ) {
 			return wireIntoFrameRenderer();
@@ -2192,11 +2656,21 @@ public:
 		return studioOk<FrontierWiringReport>( FrontierWiringReport{} );
 	}
 
+	// Explicit opt-in convenience preset enabling the 5 Frontier GPU Render Core subsystems.
+	[[nodiscard]] StudioResult<FrontierWiringReport>
+	enableFrontierGpuPipeline( id<MTLDevice> device, id<MTLCommandQueue> graphicsQueue = nil,
+							   const engine::render::EngineFrameRendererConfig* renderCfgOverride = nullptr,
+							   engine::render::EngineFrameRenderer* externalSharedRenderer = nullptr ) {
+		return enableSelectedFrontierFeatures( device, FrontierFeatureSelection::coreBundle(), graphicsQueue,
+											   renderCfgOverride, externalSharedRenderer );
+	}
+
 	// Removes only the Frontier stage hooks previously registered by this studio.
 	void unwireFromFrameRenderer() noexcept {
-		if ( frameRenderer_ != nullptr ) {
+		engine::render::EngineFrameRenderer* renderer = activeFrameRenderer();
+		if ( renderer != nullptr ) {
 			for ( const auto& h : ownedStageHooks_ ) {
-				(void)frameRenderer_->unregisterFrontierStageHook( h );
+				(void)renderer->unregisterFrontierStageHook( h );
 			}
 		}
 		ownedStageHooks_.clear();
@@ -2210,23 +2684,27 @@ public:
 		if ( !initialized_ ) {
 			return notInitErr<FrontierWiringReport>( "FrontierRenderStudio.wireIntoFrameRenderer" );
 		}
-		if ( frameRenderer_ == nullptr || !frameRenderer_->isInitialized() ) {
+		engine::render::EngineFrameRenderer* renderer = activeFrameRenderer();
+		if ( renderer == nullptr || !renderer->isInitialized() ) {
 			return renderErr<FrontierWiringReport>(
 				"FrontierRenderStudio.wireIntoFrameRenderer",
-				"EngineFrameRenderer must be enabled before wiring Frontier stages" );
+				"EngineFrameRenderer must be enabled or attached before wiring Frontier stages" );
 		}
 
 		unwireFromFrameRenderer();
 		liveTelemetry_.stageExecutedGpu.fill( false );
 		liveTelemetry_.stageTelemetryOnly.fill( false );
+		liveTelemetry_.stageReplacedBuiltin.fill( false );
 
 		FrontierWiringReport report{};
 		auto registerHook = [&]( engine::render::EngineRenderStage stage,
 								 engine::render::FrontierSubsystemKind kind, std::string_view label,
-								 auto&& fn ) -> StudioResult<engine::fx::Unit> {
-			auto res = frameRenderer_->registerFrontierStageHook(
-				stage, kind, label, std::forward<decltype( fn )>( fn ),
-				engine::render::FrontierStageHookMode::AugmentAfterBuiltin );
+								 auto&& fn,
+								 engine::render::FrontierStageHookMode mode =
+									 engine::render::FrontierStageHookMode::AugmentAfterBuiltin )
+			-> StudioResult<engine::fx::Unit> {
+			auto res = renderer->registerFrontierStageHook( stage, kind, label,
+															std::forward<decltype( fn )>( fn ), mode );
 			if ( !res ) {
 				unwireFromFrameRenderer();
 				return renderErr<engine::fx::Unit>(
@@ -2235,6 +2713,9 @@ public:
 						std::string( engine::render::engineFrameRendererErrorName( res.error() ) ) );
 			}
 			ownedStageHooks_.push_back( res.value() );
+			if ( mode == engine::render::FrontierStageHookMode::ReplaceBuiltin ) {
+				report.stageReplacesBuiltin[static_cast<size_t>( stage )] = true;
+			}
 			return studioOk<engine::fx::Unit>( engine::fx::Unit{} );
 		};
 
@@ -2258,7 +2739,7 @@ public:
 			report.asyncRenderGraphWired = true;
 		}
 
-		if ( metalFxAndTlas_ != nullptr ) {
+		if ( metalFxAndTlas_ != nullptr && metalFxAndTlas_->enableTlasHook ) {
 			auto r = registerHook(
 				engine::render::EngineRenderStage::AsyncComputePrepass,
 				engine::render::FrontierSubsystemKind::UnifiedTlas, "Frontier.UnifiedTlas",
@@ -2269,13 +2750,31 @@ public:
 					engine::render::frontier::TlasUpdateAction action =
 						engine::render::frontier::TlasUpdateAction::kNone;
 					bool dispatchedGpu = false;
-					if ( metalFxAndTlas_->gpuTlasInitialized && ctx.graphExec != nullptr &&
-						 ctx.graphExec->commandBuffer != nil ) {
+					// Authoritative TLAS/BLAS precedence: NEVER overwrite an already-bound frozen scene
+					// TLAS (e.g. from GpuScene::frameHandoff()). Only publish UnifiedSceneTlasManager's
+					// TLAS when it IS the sole TLAS producer for this frame!
+					const bool frozenSceneAlreadyProvidedTlas =
+						( ctx.activeSceneTlas != nullptr && *ctx.activeSceneTlas != nil );
+					if ( !frozenSceneAlreadyProvidedTlas && metalFxAndTlas_->gpuTlasInitialized &&
+						 ctx.graphExec != nullptr && ctx.graphExec->commandBuffer != nil ) {
 						const bool ok = metalFxAndTlas_->tlas.encodeUpdateTlas( ctx.graphExec->commandBuffer,
 																				&action, nullptr );
 						dispatchedGpu = ok && ( action != engine::render::frontier::TlasUpdateAction::kNone );
-					} else {
+						if ( metalFxAndTlas_->tlas.tlas() != nil && ctx.activeSceneTlas != nullptr ) {
+							*ctx.activeSceneTlas = metalFxAndTlas_->tlas.tlas();
+							if ( ctx.activeSceneBlasList != nullptr ) {
+								*ctx.activeSceneBlasList = metalFxAndTlas_->tlas.blasList();
+							}
+						}
+					} else if ( !frozenSceneAlreadyProvidedTlas ) {
 						action = metalFxAndTlas_->tlas.applyCpuUpdate();
+					}
+					if ( ctx.activeSceneTlas != nullptr && *ctx.activeSceneTlas == nil &&
+						 attachedGpuScene_ != nullptr && attachedGpuScene_->tlas() != nil ) {
+						*ctx.activeSceneTlas = attachedGpuScene_->tlas();
+						if ( ctx.activeSceneBlasList != nullptr ) {
+							*ctx.activeSceneBlasList = attachedGpuScene_->blasArray();
+						}
 					}
 					liveTelemetry_.lastTlasAction = action;
 					recordWiredHookOutcome( engine::render::EngineRenderStage::AsyncComputePrepass,
@@ -2292,45 +2791,268 @@ public:
 			}
 		}
 
-		// 2. GpuVisibility -> Bindless Residency & Hybrid 64-bit VisBuffer (residency commit + telemetry)
+		// 2. DepthAndGBuffer -> REAL ReplaceBuiltin Hybrid 64-bit VisBuffer Attachment Producer!
+		//    Reads real meshlets, per-instance transforms, and cooked albedo texture array, and writes
+		//    REAL Depth, GBufferA, GBufferB (world normal + metallic), and per-pixel Motion directly
+		//    into EngineFrameRenderer's live RenderGraph targets (replacing builtin DepthAndGBuffer!).
 		if ( visibilityBuffer_ != nullptr ) {
+			const bool replaceDepthGBuf = visibilityBuffer_->gpuInitialized;
+			const auto visStage = replaceDepthGBuf ? engine::render::EngineRenderStage::DepthAndGBuffer
+												   : engine::render::EngineRenderStage::GpuVisibility;
+			const auto visMode = replaceDepthGBuf ? engine::render::FrontierStageHookMode::ReplaceBuiltin
+												  : engine::render::FrontierStageHookMode::AugmentAfterBuiltin;
 			auto r = registerHook(
-				engine::render::EngineRenderStage::GpuVisibility,
-				engine::render::FrontierSubsystemKind::VisibilityBuffer, "Frontier.VisBuffer",
-				[this]( const engine::render::EngineFrameContext& ) noexcept {
+				visStage, engine::render::FrontierSubsystemKind::VisibilityBuffer, "Frontier.VisBuffer",
+				[this, replaceDepthGBuf, visStage]( const engine::render::EngineFrameContext& ctx ) noexcept {
 					if ( visibilityBuffer_ == nullptr ) {
 						return;
 					}
+					bool dispatchedGpu = false;
 					if ( visibilityBuffer_->gpuInitialized ) {
 						visibilityBuffer_->gpuPipeline.residency().commitResidency();
+						if ( replaceDepthGBuf && ctx.graphExec != nullptr && ctx.graphExec->commandBuffer != nil ) {
+							id<MTLTexture> depthTex = ctx.texture( ctx.hDepth );
+							id<MTLTexture> gbufATex = ctx.texture( ctx.hGBufferA );
+							id<MTLTexture> gbufBTex = ctx.texture( ctx.hGBufferB );
+							id<MTLTexture> motionTex = ctx.texture( ctx.hMotion );
+							if ( depthTex != nil && gbufATex != nil && gbufBTex != nil && motionTex != nil ) {
+								const uint32_t vw = std::min<uint32_t>(
+									static_cast<uint32_t>( depthTex.width ),
+									std::max<uint32_t>( visibilityBuffer_->gpuPipeline.internalWidth(), 1u ) );
+								const uint32_t vh = std::min<uint32_t>(
+									static_cast<uint32_t>( depthTex.height ),
+									std::max<uint32_t>( visibilityBuffer_->gpuPipeline.internalHeight(), 1u ) );
+								engine::render::frontier::VisBufferUniforms u{};
+								u.viewProj = ctx.viewProj;
+								u.prevViewProj = ctx.prevViewProj;
+								u.invViewProj = ctx.invViewProj;
+								const simd_float4 r0{ ctx.viewProj.columns[0].x, ctx.viewProj.columns[1].x,
+													  ctx.viewProj.columns[2].x, ctx.viewProj.columns[3].x };
+								const simd_float4 r1{ ctx.viewProj.columns[0].y, ctx.viewProj.columns[1].y,
+													  ctx.viewProj.columns[2].y, ctx.viewProj.columns[3].y };
+								const simd_float4 r2{ ctx.viewProj.columns[0].z, ctx.viewProj.columns[1].z,
+													  ctx.viewProj.columns[2].z, ctx.viewProj.columns[3].z };
+								const simd_float4 r3{ ctx.viewProj.columns[0].w, ctx.viewProj.columns[1].w,
+													  ctx.viewProj.columns[2].w, ctx.viewProj.columns[3].w };
+								auto normP = []( simd_float4 p ) noexcept -> simd_float4 {
+									const float len = simd_length( p.xyz );
+									return len > 1e-6f ? ( p / len ) : p;
+								};
+								u.frustumPlanes[0] = normP( r3 + r0 );
+								u.frustumPlanes[1] = normP( r3 - r0 );
+								u.frustumPlanes[2] = normP( r3 + r1 );
+								u.frustumPlanes[3] = normP( r3 - r1 );
+								u.frustumPlanes[4] = normP( r3 - r2 );
+								u.frustumPlanes[5] = normP( r2 );
+								const simd_float3 camCm = ctx.camera.positionCm();
+								u.cameraPos = simd_make_float4(
+									camCm.x, camCm.y, camCm.z,
+									std::max( ctx.camera.nearPlane.raw() * engine::render::kEngineMetersToCm, 1.0f ) );
+								u.viewportDims = simd_make_uint2( vw, vh );
+								u.hiZDims = simd_make_uint2( visibilityBuffer_->config.hizWidth,
+															 visibilityBuffer_->config.hizHeight );
+								u.swRasterMaxTriAreaPx2 = visibilityBuffer_->config.swRasterMaxTriAreaPx2;
+								u.subpixelCullThresholdPx = visibilityBuffer_->config.subpixelCullThresholdPx;
+								u.hiZDepthBias = visibilityBuffer_->config.hizDepthBias;
+								u.clusterCount = visibilityBuffer_->gpuPipeline.uploadedClusterCount();
+								u.hizMipCount = visibilityBuffer_->config.effectiveHiZMipCount();
+								u.passIndex = 0u;
+								u.tileSizePx = visibilityBuffer_->config.tileSizePx;
+								u.flags = engine::render::frontier::kVisFlagEnableFrustumCull |
+										  ( visibilityBuffer_->config.enableConeCull
+												? engine::render::frontier::kVisFlagEnableConeCull
+												: 0u ) |
+										  ( visibilityBuffer_->config.enableSwRaster
+												? engine::render::frontier::kVisFlagEnableSwRaster
+												: 0u ) |
+										  ( visibilityBuffer_->config.enableHwMeshShader
+												? engine::render::frontier::kVisFlagEnableHwMeshShader
+												: 0u ) |
+										  ( ( ctx.historyValid && visibilityBuffer_->config.enableTwoPassHiZ )
+												? ( engine::render::frontier::kVisFlagEnableHiZCull |
+													engine::render::frontier::kVisFlagPrevHiZValid )
+												: 0u );
+								u.maxSwMeshlets = visibilityBuffer_->config.maxMeshlets;
+								u.maxHwMeshlets = visibilityBuffer_->config.maxMeshlets;
+								u.maxTileBins = visibilityBuffer_->gpuPipeline.effectiveMaxTileBins();
+								u.maxMaterialSlots =
+									std::max<uint32_t>( visibilityBuffer_->gpuPipeline.uploadedMaterialCount(), 1u );
+								const uint32_t ts = std::max<uint32_t>( u.tileSizePx, 8u );
+								u.tilesX = ( vw + ts - 1u ) / ts;
+								u.tilesY = ( vh + ts - 1u ) / ts;
+								u.frameIndex = ( ctx.uniforms != nullptr ) ? ctx.uniforms->frameIndex : 0u;
+
+								if ( ctx.albedoTextureArray != nil ) {
+									visibilityBuffer_->gpuPipeline.setAlbedoTextureArray( ctx.albedoTextureArray );
+								}
+								const bool hasSceneMeshlets = visibilityBuffer_->gpuPipeline.hasUploadedScene();
+								const uint32_t expectedInstances =
+									( ctx.uniforms != nullptr ) ? ctx.uniforms->instanceCount : 0u;
+								if ( !hasSceneMeshlets &&
+									 ( expectedInstances > 0u || !ctx.standardMeshDraws.empty() ) ) {
+									// Non-empty scene without uploaded VisBuffer meshlets: refuse silent blank output!
+									recordWiredHookOutcome( visStage, false );
+									return;
+								}
+								// When a canonical GpuScene is attached, consume its GPU-owned instances,
+								// materials, and culled cluster remap directly on the GPU!
+								if ( ctx.hasAttachedGpuScene ) {
+									visibilityBuffer_->gpuPipeline.encodeBindCanonicalSceneTables(
+										ctx.graphExec->commandBuffer, ctx.gpuInstanceBuffer, ctx.gpuInstanceOffset,
+										ctx.gpuInstanceCount, ctx.gpuMaterialBuffer, ctx.gpuMaterialOffset,
+										ctx.gpuMaterialCount, ctx.gpuInstanceClusterRemapBuffer,
+										ctx.gpuSceneCountersBuffer );
+								} else {
+									visibilityBuffer_->gpuPipeline.clearCanonicalSceneBinding();
+								}
+								const bool runCompiledMats =
+									( ctx.compiledMaterialProvider != nullptr ) && hasSceneMeshlets;
+								const bool visSignalEnd = !runCompiledMats && !ctx.graphExec->deferEndSync;
+								id<MTLFence> visHandoffFence =
+									runCompiledMats ? visibilityBuffer_->gpuPipeline.handoffFence() : nil;
+								const bool resolvedOk = visibilityBuffer_->gpuPipeline.encodeResolveToFrameAttachments(
+									ctx.graphExec->commandBuffer, u, depthTex, gbufATex, gbufBTex, motionTex,
+									ctx.historyValid ? visibilityBuffer_->gpuPipeline.hiZTexture() : nil,
+									ctx.graphExec->resources, true, visSignalEnd, visHandoffFence );
+								if ( resolvedOk ) {
+									if ( runCompiledMats ) {
+										const auto uClamped = visibilityBuffer_->gpuPipeline.clampedUniforms( u );
+										bool signaledGraphFence = false;
+										engine::materials::CompiledMaterialVisShadeDesc vdesc{};
+										vdesc.commandBuffer = ctx.graphExec->commandBuffer;
+										vdesc.visUniformsBytes = &uClamped;
+										vdesc.visUniformsSize = sizeof( uClamped );
+										vdesc.visBuffer = visibilityBuffer_->gpuPipeline.visBuffer();
+										vdesc.meshletsBuf = visibilityBuffer_->gpuPipeline.meshletsBuf();
+										vdesc.verticesBuf = visibilityBuffer_->gpuPipeline.verticesBuf();
+										vdesc.localIndicesBuf = visibilityBuffer_->gpuPipeline.localIndicesBuf();
+										vdesc.instancesBuf = visibilityBuffer_->gpuPipeline.activeInstancesBuf();
+										vdesc.meshletInstIdsBuf =
+											visibilityBuffer_->gpuPipeline.activeMeshletInstIdsBuf();
+										vdesc.tileBinsBuf = visibilityBuffer_->gpuPipeline.tileBinsBuf();
+										vdesc.tileBinCountBuf = visibilityBuffer_->gpuPipeline.tileBinCountBuf();
+										vdesc.overflowCountersBuf =
+											visibilityBuffer_->gpuPipeline.overflowCountersBuf();
+										vdesc.gpuMaterialsBuf = ctx.gpuMaterialBuffer;
+										vdesc.gpuMaterialsOffset = ctx.gpuMaterialOffset;
+										vdesc.gpuMaterialCount = ctx.gpuMaterialCount;
+										vdesc.activeMaterialIds = ctx.activeMaterialIds;
+										vdesc.activeMaterialFlags = ctx.activeMaterialFlags;
+										vdesc.activeMaterialCount = ctx.activeMaterialCount;
+										vdesc.gbufATex = gbufATex;
+										vdesc.gbufBTex = gbufBTex;
+										vdesc.sunDirAndIntensity =
+											( ctx.uniforms != nullptr )
+												? ctx.uniforms->sunDirAndIntensity
+												: simd_make_float4( 0.4f, 0.3f, 0.8660254f, 3.2f );
+										vdesc.timeSec = static_cast<float>( ctx.elapsedSec );
+										vdesc.viewportWidth = vw;
+										vdesc.viewportHeight = vh;
+										vdesc.maxTileBins = uClamped.maxTileBins;
+										vdesc.tileSizePx = std::max<uint32_t>( uClamped.tileSizePx, 8u );
+										vdesc.frameSlotIndex = ctx.slotIndex;
+										vdesc.hasInstanceTable =
+											visibilityBuffer_->gpuPipeline.hasActiveInstanceTable();
+										vdesc.waitFence = visHandoffFence;
+										vdesc.signalFence =
+											( !ctx.graphExec->deferEndSync && ctx.graphExec->resources != nullptr )
+												? ctx.graphExec->resources->signalFence()
+												: nil;
+										vdesc.outSignaledFence = &signaledGraphFence;
+										if ( !ctx.compiledMaterialProvider->encodeVisGBufferMaterials( vdesc ) ) {
+											ctx.failStage( engine::render::EngineFrameRendererError::MissingMaterialBinding );
+											recordWiredHookOutcome( visStage, false );
+											return;
+										}
+										if ( signaledGraphFence && ctx.graphExec->resources != nullptr ) {
+											ctx.graphExec->resources->markSignaled();
+										} else if ( !ctx.graphExec->deferEndSync &&
+													ctx.graphExec->resources != nullptr &&
+													ctx.graphExec->resources->hasSignalFence() ) {
+											ctx.graphExec->resources->encodeEventBarrierAndMarkSignaled(
+												ctx.graphExec->commandBuffer );
+										}
+									}
+									ctx.markAttachmentWritten( ctx.hDepth );
+									ctx.markAttachmentWritten( ctx.hGBufferA );
+									ctx.markAttachmentWritten( ctx.hGBufferB );
+									ctx.markAttachmentWritten( ctx.hMotion );
+									const auto* curRenderer = activeFrameRenderer();
+									if ( hasSceneMeshlets && curRenderer != nullptr &&
+										 curRenderer->config().enableShadows &&
+										 !curRenderer->config().enableHardwareRayTracing &&
+										 ctx.activeDirectionalShadowMap != nullptr ) {
+										id<MTLTexture> visShadowMap =
+											visibilityBuffer_->gpuPipeline.encodeMeshletDirectionalShadowMap(
+												ctx.graphExec->commandBuffer, ctx.suggestedDirectionalShadowViewProj );
+										if ( visShadowMap != nil ) {
+											*ctx.activeDirectionalShadowMap = visShadowMap;
+											if ( ctx.activeDirectionalShadowViewProj != nullptr ) {
+												*ctx.activeDirectionalShadowViewProj =
+													ctx.suggestedDirectionalShadowViewProj;
+											}
+										}
+									}
+									liveTelemetry_.visBufferAttachmentResolves += 1ull;
+									liveTelemetry_.stageReplacedBuiltin[static_cast<size_t>(
+										engine::render::EngineRenderStage::DepthAndGBuffer )] = true;
+									dispatchedGpu = true;
+								}
+							}
+						}
 						liveTelemetry_.lastVisCounters = visibilityBuffer_->gpuPipeline.readCounters();
 					}
-					recordWiredHookOutcome( engine::render::EngineRenderStage::GpuVisibility, false );
-				} );
+					recordWiredHookOutcome( visStage, dispatchedGpu );
+				},
+				visMode );
 			if ( !r ) {
 				return studioErr<FrontierWiringReport>( std::move( r ).error() );
 			}
 			report.visibilityBufferWired = true;
+			{
+				auto& hasEnc = report.stageHasLiveGpuEncoder[static_cast<size_t>( visStage )];
+				hasEnc = hasEnc || visibilityBuffer_->gpuInitialized;
+			}
 		}
 
-		// 3. GiRadiance -> Spatiotemporal Denoiser + Dynamic 4DGS + Neural Radiance Cache (live inference pass)
+		// 3. GiRadiance -> Spatiotemporal Denoiser + Dynamic 4DGS + Neural Radiance Cache (live GPU passes)
 		if ( denoiser_ != nullptr ) {
 			auto r = registerHook(
 				engine::render::EngineRenderStage::GiRadiance,
 				engine::render::FrontierSubsystemKind::SpatiotemporalDenoiser, "Frontier.Denoiser",
-				[this]( const engine::render::EngineFrameContext& ) noexcept {
+				[this]( const engine::render::EngineFrameContext& ctx ) noexcept {
 					if ( denoiser_ == nullptr ) {
 						return;
 					}
-					if ( denoiser_->gpuInitialized ) {
+					bool dispatchedGpu = false;
+					if ( denoiser_->gpuInitialized && ctx.graphExec != nullptr &&
+						 ctx.graphExec->commandBuffer != nil ) {
+						id<MTLTexture> giTex = ctx.texture( ctx.hGiRadiance );
+						id<MTLTexture> depthTex = ctx.texture( ctx.hDepth );
+						id<MTLTexture> gbufBTex = ctx.texture( ctx.hGBufferB );
+						if ( giTex != nil && depthTex != nil && gbufBTex != nil ) {
+							engine::render::denoising::DenoiserCameraFrame cam{};
+							cam.prevViewProj = ctx.prevViewProj;
+							cam.currInvViewProj = ctx.invViewProj;
+							cam.cameraPos = ctx.camera.position.raw();
+							cam.prevCameraPos = ctx.camera.position.raw();
+							dispatchedGpu = denoiser_->gpuEngine.encodeFrameGiDenoise(
+								ctx.graphExec->commandBuffer, giTex, depthTex, gbufBTex, cam,
+								ctx.graphExec->resources, false, !ctx.graphExec->deferEndSync );
+						}
 						liveTelemetry_.lastDenoiserCounters = denoiser_->gpuEngine.readCounters();
 					}
-					recordWiredHookOutcome( engine::render::EngineRenderStage::GiRadiance, false );
+					recordWiredHookOutcome( engine::render::EngineRenderStage::GiRadiance, dispatchedGpu );
 				} );
 			if ( !r ) {
 				return studioErr<FrontierWiringReport>( std::move( r ).error() );
 			}
 			report.denoiserWired = true;
+			{
+				auto& hasEnc =
+					report.stageHasLiveGpuEncoder[static_cast<size_t>( engine::render::EngineRenderStage::GiRadiance )];
+				hasEnc = hasEnc || denoiser_->gpuInitialized;
+			}
 		}
 
 		if ( dynamic4DGS_ != nullptr ) {
@@ -2343,12 +3065,38 @@ public:
 					}
 					dynamic4DGS_->cpuEngine.advancePlayback( static_cast<float>( ctx.dtSec ) );
 					liveTelemetry_.last4DGSPlaybackSec = dynamic4DGS_->cpuEngine.playbackTimeSec();
-					recordWiredHookOutcome( engine::render::EngineRenderStage::GiRadiance, false );
+					bool dispatchedGpu = false;
+					if ( dynamic4DGS_->gpuInitialized && dynamic4DGS_->gpuEngine.uploadedGaussianCount() > 0u &&
+						 ctx.graphExec != nullptr && ctx.graphExec->commandBuffer != nil ) {
+						engine::render::neural::Dynamic4DGSUniforms u{};
+						u.viewProj = ctx.viewProj;
+						const simd_float3 camCm = ctx.camera.positionCm();
+						u.cameraPosAndTime =
+							simd_make_float4( camCm.x, camCm.y, camCm.z, liveTelemetry_.last4DGSPlaybackSec );
+						u.viewportAndDepthEps = simd_make_float4(
+							static_cast<float>( ctx.graphExec->renderWidth ),
+							static_cast<float>( ctx.graphExec->renderHeight ), 1e-4f, 0.3f );
+						const simd_float3 sunDir = simd_length( ctx.camera.sunDirection ) > 1e-4f
+													   ? simd_normalize( ctx.camera.sunDirection )
+													   : simd_make_float3( 0.4f, 0.3f, 0.8660254f );
+						u.lightDirAndMinAlpha = simd_make_float4( sunDir.x, sunDir.y, sunDir.z, 0.004f );
+						u.lightColorAndEarlyOut = simd_make_float4( 1.0f, 0.96f, 0.90f, 0.005f );
+						u.ambientColorAndMaxAlpha = simd_make_float4( 0.15f, 0.18f, 0.22f, 0.99f );
+						u.gaussianCount = dynamic4DGS_->gpuEngine.uploadedGaussianCount();
+						dispatchedGpu =
+							dynamic4DGS_->gpuEngine.encode4DGSPass( ctx.graphExec->commandBuffer, u );
+					}
+					recordWiredHookOutcome( engine::render::EngineRenderStage::GiRadiance, dispatchedGpu );
 				} );
 			if ( !r ) {
 				return studioErr<FrontierWiringReport>( std::move( r ).error() );
 			}
 			report.dynamic4DGSWired = true;
+			{
+				auto& hasEnc =
+					report.stageHasLiveGpuEncoder[static_cast<size_t>( engine::render::EngineRenderStage::GiRadiance )];
+				hasEnc = hasEnc || dynamic4DGS_->gpuInitialized;
+			}
 		}
 
 		if ( neuralRadianceCache_ != nullptr ) {
@@ -2388,19 +3136,67 @@ public:
 			auto r = registerHook(
 				engine::render::EngineRenderStage::CoupledOitVfx,
 				engine::render::FrontierSubsystemKind::CoupledOitVfx, "Frontier.CoupledOitVfx",
-				[this]( const engine::render::EngineFrameContext& ) noexcept {
+				[this]( const engine::render::EngineFrameContext& ctx ) noexcept {
 					if ( coupledOitVfx_ == nullptr ) {
 						return;
 					}
+					bool dispatchedGpu = false;
 					if ( coupledOitVfx_->gpuInitialized ) {
+						if ( ctx.graphExec != nullptr && ctx.graphExec->commandBuffer != nil ) {
+							engine::vfx::frontier::FrontierRenderUniforms u{};
+							u.viewProj = ctx.viewProj;
+							u.lightViewProj = ctx.viewProj;
+							const simd_float3 fwd = simd_length( ctx.camera.forward ) > 1e-4f
+														? simd_normalize( ctx.camera.forward )
+														: simd_make_float3( 1.0f, 0.0f, 0.0f );
+							const simd_float3 upRef = simd_length( ctx.camera.up ) > 1e-4f
+														  ? simd_normalize( ctx.camera.up )
+														  : simd_make_float3( 0.0f, 0.0f, 1.0f );
+							simd_float3 right = simd_cross( fwd, upRef );
+							right = simd_length( right ) > 1e-4f ? simd_normalize( right )
+																 : simd_make_float3( 0.0f, 1.0f, 0.0f );
+							const simd_float3 up = simd_normalize( simd_cross( right, fwd ) );
+							const simd_float3 camPos = ctx.camera.position.raw();
+							const float halfFovRad =
+								ctx.camera.verticalFov.raw() * ( 3.14159265358979323846f / 360.0f );
+							const float tanHalfFov = std::tan( std::clamp( halfFovRad, 0.05f, 1.45f ) );
+							const float aspect =
+								static_cast<float>( std::max<uint32_t>( ctx.graphExec->renderWidth, 1u ) ) /
+								static_cast<float>( std::max<uint32_t>( ctx.graphExec->renderHeight, 1u ) );
+							u.camRightAndFov = simd_make_float4( right.x, right.y, right.z, tanHalfFov );
+							u.camUpAndAspect = simd_make_float4( up.x, up.y, up.z, aspect );
+							u.camForwardAndNear = simd_make_float4(
+								fwd.x, fwd.y, fwd.z, std::max( ctx.camera.nearPlane.raw(), 0.01f ) );
+							u.camPosAndFar = simd_make_float4(
+								camPos.x, camPos.y, camPos.z, std::max( ctx.camera.farPlane.raw(), 1.0f ) );
+							const simd_float3 sunDir = simd_length( ctx.camera.sunDirection ) > 1e-4f
+														   ? simd_normalize( ctx.camera.sunDirection )
+														   : simd_make_float3( 0.4f, 0.3f, 0.8660254f );
+							const simd_float3 lRef =
+								( std::fabs( sunDir.z ) < 0.9f ) ? simd_make_float3( 0.0f, 0.0f, 1.0f )
+																 : simd_make_float3( 1.0f, 0.0f, 0.0f );
+							const simd_float3 lRight = simd_normalize( simd_cross( lRef, sunDir ) );
+							const simd_float3 lUp = simd_normalize( simd_cross( sunDir, lRight ) );
+							u.lightRightAndNear = simd_make_float4( lRight.x, lRight.y, lRight.z, 0.1f );
+							u.lightUpAndFar = simd_make_float4( lUp.x, lUp.y, lUp.z, 50.0f );
+							u.sunColorAndIntensity = simd_make_float4( 1.0f, 0.96f, 0.90f, 1.0f );
+							coupledOitVfx_->gpuPipeline.encodeDomAndWboit(
+								ctx.graphExec->commandBuffer, u, nil, nil, true );
+							dispatchedGpu = true;
+						}
 						liveTelemetry_.lastCoupledVfxStats = coupledOitVfx_->gpuPipeline.readStats();
 					}
-					recordWiredHookOutcome( engine::render::EngineRenderStage::CoupledOitVfx, false );
+					recordWiredHookOutcome( engine::render::EngineRenderStage::CoupledOitVfx, dispatchedGpu );
 				} );
 			if ( !r ) {
 				return studioErr<FrontierWiringReport>( std::move( r ).error() );
 			}
 			report.coupledOitVfxWired = true;
+			{
+				auto& hasEnc = report.stageHasLiveGpuEncoder[static_cast<size_t>(
+					engine::render::EngineRenderStage::CoupledOitVfx )];
+				hasEnc = hasEnc || coupledOitVfx_->gpuInitialized;
+			}
 		}
 
 		if ( volumetricBeams_ != nullptr ) {
@@ -2501,22 +3297,54 @@ public:
 			}
 		}
 
-		// 5. CinemaOptics -> Wave-Optics Lenses/Sensor + Glint/Polarized/VRS (live VRS tile classification pass)
+		// 5. CinemaOptics -> REAL ReplaceBuiltin Wave-Optics Lenses & Photochemical Sensor + Glint/VRS
 		if ( waveOpticsLenses_ != nullptr ) {
+			const bool replaceOptics = waveOpticsLenses_->gpuInitialized;
+			const auto optMode = replaceOptics ? engine::render::FrontierStageHookMode::ReplaceBuiltin
+											   : engine::render::FrontierStageHookMode::AugmentAfterBuiltin;
 			auto r = registerHook(
 				engine::render::EngineRenderStage::CinemaOptics,
 				engine::render::FrontierSubsystemKind::WaveOpticsLenses, "Frontier.WaveOpticsLenses",
-				[this]( const engine::render::EngineFrameContext& ctx ) noexcept {
+				[this, replaceOptics]( const engine::render::EngineFrameContext& ctx ) noexcept {
 					if ( waveOpticsLenses_ == nullptr ) {
 						return;
 					}
 					liveTelemetry_.lastWaveOpticsExposure = ctx.camera.exposure;
-					recordWiredHookOutcome( engine::render::EngineRenderStage::CinemaOptics, false );
-				} );
+					bool dispatchedGpu = false;
+					if ( replaceOptics && waveOpticsLenses_->gpuInitialized && ctx.graphExec != nullptr &&
+						 ctx.graphExec->commandBuffer != nil ) {
+						id<MTLTexture> hdrIn = ctx.texture( ctx.hHdrScene );
+						id<MTLTexture> opticsOut = ctx.texture( ctx.hOpticsHdr );
+						if ( hdrIn != nil && opticsOut != nil ) {
+							auto u = engine::camera::cinema_frontier::makeDefaultDarkroomPhotochemUniforms(
+								waveOpticsLenses_->config );
+							u.timeSec = static_cast<float>( ctx.elapsedSec );
+							u.frameIndex = ( ctx.uniforms != nullptr ) ? ctx.uniforms->frameIndex : 0u;
+							u.exposureGain = std::max( ctx.camera.exposure, 1e-3f );
+							u.frameDurationMs =
+								( ctx.dtSec > 0.0 ) ? static_cast<float>( ctx.dtSec * 1000.0 ) : 16.6667f;
+							if ( waveOpticsLenses_->gpuEngine.encodeFrameTextureOptics(
+									 ctx.graphExec->commandBuffer, hdrIn, opticsOut, u, ctx.graphExec->resources, true,
+									 !ctx.graphExec->deferEndSync ) ) {
+								ctx.markAttachmentWritten( ctx.hOpticsHdr );
+								liveTelemetry_.stageReplacedBuiltin[static_cast<size_t>(
+									engine::render::EngineRenderStage::CinemaOptics )] = true;
+								dispatchedGpu = true;
+							}
+						}
+					}
+					recordWiredHookOutcome( engine::render::EngineRenderStage::CinemaOptics, dispatchedGpu );
+				},
+				optMode );
 			if ( !r ) {
 				return studioErr<FrontierWiringReport>( std::move( r ).error() );
 			}
 			report.waveOpticsLensesWired = true;
+			{
+				auto& hasEnc = report.stageHasLiveGpuEncoder[static_cast<size_t>(
+					engine::render::EngineRenderStage::CinemaOptics )];
+				hasEnc = hasEnc || waveOpticsLenses_->gpuInitialized;
+			}
 		}
 
 		if ( glintPolarizedVrs_ != nullptr ) {
@@ -2546,72 +3374,237 @@ public:
 			}
 		}
 
-		// 6. TaaAndUpscale -> MetalFX Upscaling/OpticalFlow + Checkerboard TAA (jitter/DRS/telemetry)
-		if ( metalFxAndTlas_ != nullptr ) {
+		// 6. TaaAndUpscale -> REAL ReplaceBuiltin MetalFX Temporal / Spatial / Compute Upscaler!
+		//    Consumes live OptHdr/HdrScene + Depth + Motion attachments and writes directly into
+		//    hTaaOutput (handling cut/FOV/resize invalidation and odd dimensions cleanly!).
+		if ( metalFxAndTlas_ != nullptr && metalFxAndTlas_->enableUpscalerHook ) {
+			const bool replaceTaa = metalFxAndTlas_->gpuPipelineInitialized;
+			const auto mfxMode = replaceTaa ? engine::render::FrontierStageHookMode::ReplaceBuiltin
+											: engine::render::FrontierStageHookMode::AugmentAfterBuiltin;
 			auto r = registerHook(
 				engine::render::EngineRenderStage::TaaAndUpscale,
 				engine::render::FrontierSubsystemKind::MetalFxUpscaling, "Frontier.MetalFxUpscaling",
-				[this]( const engine::render::EngineFrameContext& ctx ) noexcept {
+				[this, replaceTaa]( const engine::render::EngineFrameContext& ctx ) noexcept {
 					if ( metalFxAndTlas_ == nullptr ) {
 						return;
 					}
 					const uint32_t frameIdx = ( ctx.uniforms != nullptr ) ? ctx.uniforms->frameIndex : 0u;
 					liveTelemetry_.lastJitterPx = metalFxAndTlas_->pipeline.jitterPxForFrame( frameIdx );
 					liveTelemetry_.lastMipLodBias = metalFxAndTlas_->pipeline.currentMipLodBias();
+					bool dispatchedGpu = false;
+					if ( replaceTaa && metalFxAndTlas_->gpuPipelineInitialized && ctx.graphExec != nullptr &&
+						 ctx.graphExec->commandBuffer != nil ) {
+						const auto* curRenderer = activeFrameRenderer();
+						const auto srcH =
+							( curRenderer != nullptr && curRenderer->config().enableCinemaOptics )
+								? ctx.hOpticsHdr
+								: ctx.hHdrScene;
+						id<MTLTexture> srcTex = ctx.texture( srcH );
+						id<MTLTexture> depthTex = ctx.texture( ctx.hDepth );
+						id<MTLTexture> motionTex = ctx.texture( ctx.hMotion );
+						id<MTLTexture> outTex = ctx.texture( ctx.hTaaOutput );
+						if ( srcTex != nil && depthTex != nil && motionTex != nil && outTex != nil ) {
+							const uint32_t inW = static_cast<uint32_t>( srcTex.width );
+							const uint32_t inH = static_cast<uint32_t>( srcTex.height );
+							const uint32_t outW = static_cast<uint32_t>( outTex.width );
+							const uint32_t outH = static_cast<uint32_t>( outTex.height );
+							const bool dimsOrFmtMismatch =
+								( metalFxAndTlas_->pipeline.inputWidth() != inW ) ||
+								( metalFxAndTlas_->pipeline.inputHeight() != inH ) ||
+								( metalFxAndTlas_->pipeline.outputWidth() != outW ) ||
+								( metalFxAndTlas_->pipeline.outputHeight() != outH ) ||
+								( metalFxAndTlas_->gpuFormats.colorFormat != srcTex.pixelFormat ) ||
+								( metalFxAndTlas_->gpuFormats.depthFormat != depthTex.pixelFormat ) ||
+								( metalFxAndTlas_->gpuFormats.motionFormat != motionTex.pixelFormat ) ||
+								( metalFxAndTlas_->gpuFormats.outputFormat != outTex.pixelFormat );
+							if ( dimsOrFmtMismatch && device_ != nil && metalFxAndTlas_->gpuLibrary != nil ) {
+								engine::render::frontier::MetalFxTextureFormats newFmts = metalFxAndTlas_->gpuFormats;
+								newFmts.colorFormat = srcTex.pixelFormat;
+								newFmts.depthFormat = depthTex.pixelFormat;
+								newFmts.motionFormat = motionTex.pixelFormat;
+								newFmts.outputFormat = outTex.pixelFormat;
+								std::string reinitErr{};
+								if ( metalFxAndTlas_->pipeline.initializeGpu(
+										 device_, metalFxAndTlas_->gpuLibrary, inW, inH, outW, outH,
+										 metalFxAndTlas_->config, newFmts, &reinitErr ) ) {
+									metalFxAndTlas_->gpuFormats = newFmts;
+								}
+							}
+							engine::render::frontier::MetalFxAndFrameGenPipeline::UpscaleEncodeParams up{};
+							up.colorTexture = srcTex;
+							up.depthTexture = depthTex;
+							up.motionTexture = motionTex;
+							up.outputTexture = outTex;
+							up.jitterPx = ctx.camera.jitterPx;
+							// Convert UV motion (currUv - prevUv) to MetalFX pixel motion (prevPx - currPx).
+							up.motionVectorScale =
+								simd_make_float2( -static_cast<float>( inW ), -static_cast<float>( inH ) );
+							up.preExposure = std::max( ctx.camera.exposure, 1e-3f );
+							up.resetHistory = !ctx.historyValid;
+							std::string mfxErr{};
+							if ( metalFxAndTlas_->pipeline.encodeUpscale( ctx.graphExec->commandBuffer, up, &mfxErr ) ) {
+								if ( !ctx.graphExec->deferEndSync && ctx.graphExec->resources != nullptr ) {
+									ctx.graphExec->resources->encodeEventBarrierAndMarkSignaled(
+										ctx.graphExec->commandBuffer );
+								}
+								ctx.markAttachmentWritten( ctx.hTaaOutput );
+								liveTelemetry_.lastMetalFxBackend = metalFxAndTlas_->pipeline.lastUsedBackend();
+								liveTelemetry_.metalFxDispatches += 1ull;
+								liveTelemetry_.stageReplacedBuiltin[static_cast<size_t>(
+									engine::render::EngineRenderStage::TaaAndUpscale )] = true;
+								dispatchedGpu = true;
+							}
+						}
+					}
 					if ( metalFxAndTlas_->gpuPipelineInitialized ) {
 						liveTelemetry_.lastFrameGenTelemetry =
 							metalFxAndTlas_->pipeline.readQualityTelemetry( &metalFxAndTlas_->tlas );
 					}
-					recordWiredHookOutcome( engine::render::EngineRenderStage::TaaAndUpscale, false );
-				} );
+					recordWiredHookOutcome( engine::render::EngineRenderStage::TaaAndUpscale, dispatchedGpu );
+				},
+				mfxMode );
 			if ( !r ) {
 				return studioErr<FrontierWiringReport>( std::move( r ).error() );
 			}
 			report.metalFxWired = true;
+			{
+				auto& hasEnc = report.stageHasLiveGpuEncoder[static_cast<size_t>(
+					engine::render::EngineRenderStage::TaaAndUpscale )];
+				hasEnc = hasEnc || metalFxAndTlas_->gpuPipelineInitialized;
+			}
 		}
 
 		if ( checkerboardTaa_ != nullptr ) {
+			const bool metalFxOwnsTaa = ( metalFxAndTlas_ != nullptr && metalFxAndTlas_->enableUpscalerHook &&
+										  metalFxAndTlas_->gpuPipelineInitialized );
+			const bool replaceTaa = checkerboardTaa_->gpuInitialized && !metalFxOwnsTaa;
+			const auto cbMode = replaceTaa ? engine::render::FrontierStageHookMode::ReplaceBuiltin
+										   : engine::render::FrontierStageHookMode::AugmentAfterBuiltin;
 			auto r = registerHook(
 				engine::render::EngineRenderStage::TaaAndUpscale,
 				engine::render::FrontierSubsystemKind::CheckerboardTaa, "Frontier.CheckerboardTaa",
-				[this]( const engine::render::EngineFrameContext& ctx ) noexcept {
+				[this, replaceTaa]( const engine::render::EngineFrameContext& ctx ) noexcept {
 					if ( checkerboardTaa_ == nullptr ) {
 						return;
 					}
 					const float frameMs =
 						( ctx.dtSec > 0.0 ) ? static_cast<float>( ctx.dtSec * 1000.0 ) : 16.6667f;
 					liveTelemetry_.lastCheckerboardDrs = checkerboardTaa_->drsController.update( frameMs );
-					recordWiredHookOutcome( engine::render::EngineRenderStage::TaaAndUpscale, false );
-				} );
+					bool dispatchedGpu = false;
+					if ( replaceTaa && checkerboardTaa_->gpuInitialized && ctx.graphExec != nullptr &&
+						 ctx.graphExec->commandBuffer != nil ) {
+						const auto* curRenderer = activeFrameRenderer();
+						const auto srcH =
+							( curRenderer != nullptr && curRenderer->config().enableCinemaOptics )
+								? ctx.hOpticsHdr
+								: ctx.hHdrScene;
+						id<MTLTexture> srcTex = ctx.texture( srcH );
+						id<MTLTexture> depthTex = ctx.texture( ctx.hDepth );
+						id<MTLTexture> motionTex = ctx.texture( ctx.hMotion );
+						id<MTLTexture> outTex = ctx.texture( ctx.hTaaOutput );
+						if ( srcTex != nil && depthTex != nil && motionTex != nil && outTex != nil &&
+							 ctx.nextHistoryColorTexture != nil && ctx.nextPrevDepthTexture != nil ) {
+							const uint32_t tw = static_cast<uint32_t>( outTex.width );
+							const uint32_t th = static_cast<uint32_t>( outTex.height );
+							const uint32_t frameIdx = ( ctx.uniforms != nullptr ) ? ctx.uniforms->frameIndex : 0u;
+							const auto cb = engine::render::taa::buildCheckerboardUniforms(
+								checkerboardTaa_->config, tw, th, tw, th, tw, th, frameIdx & 1u, frameIdx,
+								ctx.historyValid );
+							if ( checkerboardTaa_->gpuRenderer.encodeFrameResolveToTarget(
+									 ctx.graphExec->commandBuffer, cb, srcTex, depthTex, motionTex,
+									 ctx.historyColorTexture, ctx.prevDepthTexture, outTex,
+									 ctx.nextHistoryColorTexture, ctx.nextPrevDepthTexture, ctx.graphExec->resources,
+									 true, !ctx.graphExec->deferEndSync ) ) {
+								ctx.markAttachmentWritten( ctx.hTaaOutput );
+								liveTelemetry_.stageReplacedBuiltin[static_cast<size_t>(
+									engine::render::EngineRenderStage::TaaAndUpscale )] = true;
+								dispatchedGpu = true;
+							}
+						}
+					}
+					recordWiredHookOutcome( engine::render::EngineRenderStage::TaaAndUpscale, dispatchedGpu );
+				},
+				cbMode );
 			if ( !r ) {
 				return studioErr<FrontierWiringReport>( std::move( r ).error() );
 			}
 			report.checkerboardTaaWired = true;
+			{
+				auto& hasEnc = report.stageHasLiveGpuEncoder[static_cast<size_t>(
+					engine::render::EngineRenderStage::TaaAndUpscale )];
+				hasEnc = hasEnc || checkerboardTaa_->gpuInitialized;
+			}
 		}
 
-		// 7. HdrGradingAndScopes -> Master Gaffer/DI Color Finishing + Stylized/XR Modes (live NPR compute)
+		// 7. HdrGradingAndScopes -> REAL ReplaceBuiltin Master Gaffer/DI Color Finishing + Stylized/XR Modes
 		if ( masterGafferAndDi_ != nullptr ) {
+#if defined( __APPLE__ )
+			const bool replaceGrading = masterGafferAndDi_->gpuInitialized;
+#else
+			const bool replaceGrading = false;
+#endif
+			const auto diMode = replaceGrading ? engine::render::FrontierStageHookMode::ReplaceBuiltin
+											   : engine::render::FrontierStageHookMode::AugmentAfterBuiltin;
 			auto r = registerHook(
 				engine::render::EngineRenderStage::HdrGradingAndScopes,
 				engine::render::FrontierSubsystemKind::MasterGafferAndDi, "Frontier.MasterGafferAndDi",
-				[this]( const engine::render::EngineFrameContext& ctx ) noexcept {
+				[this, replaceGrading]( const engine::render::EngineFrameContext& ctx ) noexcept {
 					if ( masterGafferAndDi_ == nullptr ) {
 						return;
 					}
 					masterGafferAndDi_->cpuEngine.stepMovingHeads( static_cast<float>( ctx.dtSec ) );
+					bool dispatchedGpu = false;
 #if defined( __APPLE__ )
 					if ( masterGafferAndDi_->gpuInitialized ) {
 						masterGafferAndDi_->gpuEngine.uploadFromHost( masterGafferAndDi_->cpuEngine );
+						if ( replaceGrading && ctx.graphExec != nullptr && ctx.graphExec->commandBuffer != nil ) {
+							const auto* curRenderer = activeFrameRenderer();
+							const auto srcH =
+								( curRenderer != nullptr && curRenderer->config().enableTaaAndUpscale )
+									? ctx.hTaaOutput
+									: ( ( curRenderer != nullptr && curRenderer->config().enableCinemaOptics )
+											? ctx.hOpticsHdr
+											: ctx.hHdrScene );
+							id<MTLTexture> hdrIn = ctx.texture( srcH );
+							id<MTLTexture> ldrOut = ctx.texture( ctx.hLdrPresent );
+							if ( hdrIn != nil && ldrOut != nil ) {
+								auto u = engine::render::lighting::cinema_frontier::makeNeutralDiGradeUniforms(
+									masterGafferAndDi_->config, static_cast<uint32_t>( ldrOut.width ),
+									static_cast<uint32_t>( ldrOut.height ) );
+								u.globalExposureEv = std::log2( std::max( ctx.camera.exposure, 1e-4f ) );
+								u.windowCount = static_cast<uint32_t>(
+									masterGafferAndDi_->cpuEngine.powerWindows().size() );
+								u.qualifierCount = static_cast<uint32_t>(
+									masterGafferAndDi_->cpuEngine.chromaQualifiers().size() );
+								if ( masterGafferAndDi_->gpuEngine.encodeDiGradeFrameTexture(
+										 ctx.graphExec->commandBuffer, hdrIn, ldrOut, u, ctx.graphExec->resources, true,
+										 !ctx.graphExec->deferEndSync ) ) {
+									ctx.markAttachmentWritten( ctx.hLdrPresent );
+									liveTelemetry_.stageReplacedBuiltin[static_cast<size_t>(
+										engine::render::EngineRenderStage::HdrGradingAndScopes )] = true;
+									dispatchedGpu = true;
+								}
+							}
+						}
 					}
 #endif
 					liveTelemetry_.lastMasterGafferPracticals =
 						static_cast<uint32_t>( masterGafferAndDi_->cpuEngine.practicals().size() );
-					recordWiredHookOutcome( engine::render::EngineRenderStage::HdrGradingAndScopes, false );
-				} );
+					recordWiredHookOutcome( engine::render::EngineRenderStage::HdrGradingAndScopes,
+											dispatchedGpu );
+				},
+				diMode );
 			if ( !r ) {
 				return studioErr<FrontierWiringReport>( std::move( r ).error() );
 			}
 			report.masterGafferAndDiWired = true;
+#if defined( __APPLE__ )
+			{
+				auto& hasEnc = report.stageHasLiveGpuEncoder[static_cast<size_t>(
+					engine::render::EngineRenderStage::HdrGradingAndScopes )];
+				hasEnc = hasEnc || masterGafferAndDi_->gpuInitialized;
+			}
+#endif
 		}
 
 		if ( stylizedAndXrModes_ != nullptr ) {
@@ -2656,7 +3649,7 @@ public:
 			}
 		}
 
-		report.stageBindings = frameRenderer_->frontierStageBindings();
+		report.stageBindings = renderer->frontierStageBindings();
 		report.registeredHookCount = static_cast<uint32_t>( ownedStageHooks_.size() );
 		report.boundStageCount = report.stageBindings.boundStageCount;
 		lastWiringReport_ = report;

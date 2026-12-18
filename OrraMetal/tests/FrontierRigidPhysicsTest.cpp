@@ -1192,19 +1192,10 @@ void testMeshSdfBuoyancy( const MeshSdfBuoyancyColliderConfig& cfg, ScorecardMet
 // ============================================================================
 
 void printAndVerifyScorecard( const ScorecardMetrics& m ) {
-	std::printf( "[5/5] Apple M5 Max 18-Core Throughput & Memory Scorecard vs UE 5.9 Chaos:\n" );
+	std::printf( "[5/5] Apple M5 Max 18-Core Standalone Throughput & Memory Scorecard:\n" );
 
-	// Documented UE 5.9 Chaos per-object footprints:
-	//  - Chaos Articulation Link (FChaosArticulationLink + FPBDRigidClusteredParticle + UObject/handles): >=
-	//  4,096 B/link
-	//  - Chaos Rigid Body (FPBDRigidParticle + FBodyInstance + FPhysicsActorHandle + Chaos::FImplicitObject):
-	//  >= 3,584 B/body
-	//  - Chaos Triangle Mesh (FTriangleMeshImplicitObject + BVH + edge/face mats + metadata): >= 640 B/tri
-	//  (Wait: raw mesh ~96-160 B/tri; full scene ratio dominated by bodies+links)
-	constexpr double kChaosBytesPerArticulationLink = 4096.0;
-	constexpr double kChaosBytesPerRigidBody = 3584.0;
-	const double feathMemRatio = kChaosBytesPerArticulationLink / m.featherstoneBytesPerLink;
-	const double tgsMemRatio = kChaosBytesPerRigidBody / m.tgsBytesPerBody;
+	constexpr double kMaxFeatherstoneBytesPerLink = 272.0;
+	constexpr double kMaxTgsBytesPerBody = 240.0;
 
 	const auto& topo = cpuTopology();
 	std::printf( "  Hardware          : %u physical cores (%u Super + %u Perf), %u B cache line\n",
@@ -1213,15 +1204,13 @@ void printAndVerifyScorecard( const ScorecardMetrics& m ) {
 				 "(%.2fx)\n",
 				 m.featherstone1TUs, m.featherstone18TUs, m.featherstone18TP99Us,
 				 m.featherstone1TUs / std::max( 1e-3, m.featherstone18TUs ) );
-	std::printf(
-		"  Featherstone Mem  : %.1f B/link vs UE 5.9 Chaos %.0f B/link -> %.1fx LESS MEMORY (>= 15x!)\n",
-		m.featherstoneBytesPerLink, kChaosBytesPerArticulationLink, feathMemRatio );
+	std::printf( "  Featherstone Mem  : %.1f B/link (standalone budget <= %.0f B/link)\n",
+				 m.featherstoneBytesPerLink, kMaxFeatherstoneBytesPerLink );
 	std::printf( "  TGS-Soft Solver   : 32 islands x 8 boxes (256 dyn) | 1T=%.1f us | 18T p50=%.1f us p99=%.1f "
 				 "us (%.2fx)\n",
 				 m.tgs1TUs, m.tgs18TUs, m.tgs18TP99Us, m.tgs1TUs / std::max( 1e-3, m.tgs18TUs ) );
-	std::printf(
-		"  TGS-Soft Memory   : %.1f B/body vs UE 5.9 Chaos %.0f B/body -> %.1fx LESS MEMORY (>= 15x!)\n",
-		m.tgsBytesPerBody, kChaosBytesPerRigidBody, tgsMemRatio );
+	std::printf( "  TGS-Soft Memory   : %.1f B/body (standalone budget <= %.0f B/body)\n",
+				 m.tgsBytesPerBody, kMaxTgsBytesPerBody );
 	std::printf(
 		"  Rollback Snapshot : capture=%.2f us, restore=%.2f us (< 20 us target, memcmp==0, 0 allocs!)\n",
 		m.snapshotCaptureUs, m.snapshotRestoreUs );
@@ -1229,8 +1218,10 @@ void printAndVerifyScorecard( const ScorecardMetrics& m ) {
 				 m.triMeshBytesPerTri );
 	std::printf( "  Polyhedral Buoy   : %.2f us/query (0 allocs)\n", m.buoyancyQueryUs );
 
-	require( feathMemRatio >= 15.0, "Featherstone memory savings must be >= 15x vs UE 5.9 Chaos!" );
-	require( tgsMemRatio >= 15.0, "TGS-Soft body memory savings must be >= 15x vs UE 5.9 Chaos!" );
+	require( m.featherstoneBytesPerLink > 0.0 && m.featherstoneBytesPerLink <= kMaxFeatherstoneBytesPerLink,
+			 "Featherstone per-link memory exceeded standalone 272 B/link budget!" );
+	require( m.tgsBytesPerBody > 0.0 && m.tgsBytesPerBody <= kMaxTgsBytesPerBody,
+			 "TGS-Soft per-body memory exceeded standalone 240 B/body budget!" );
 }
 
 } // namespace

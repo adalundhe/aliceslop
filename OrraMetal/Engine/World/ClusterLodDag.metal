@@ -345,9 +345,7 @@ kernel void traverseClusterDagKernel(
 	uint32_t sgCount [[simdgroups_per_threadgroup]] ) {
 	threadgroup uint32_t tgSimdTotals[32];
 	threadgroup uint32_t tgSimdBases[32];
-	threadgroup uint32_t tgGlobalBase;
-	threadgroup uint32_t tgSharedTotal;
-	threadgroup uint32_t tgDrawOverflow;
+	threadgroup uint32_t tgCtrl[3]; // [0]=globalBase, [1]=sharedTotal, [2]=drawOverflow
 	threadgroup uint32_t tgStats[11][32];
 
 	const uint32_t inCount = atomic_load_explicit( &counters->inCount, memory_order_relaxed );
@@ -404,7 +402,7 @@ kernel void traverseClusterDagKernel(
 			const float3 c0 = u.dagToCamRel[0].xyz;
 			const float3 c1 = u.dagToCamRel[1].xyz;
 			const float3 c2 = u.dagToCamRel[2].xyz;
-			maxScale = max( length( c0 ), max( length( c1 ), length( c2 ) ) );
+			maxScale = dagMatrix3SpectralNorm( c0, c1, c2 );
 
 			camRelCenter = ( u.dagToCamRel * float4( node.boundSphere.xyz, 1.0f ) ).xyz;
 			worldRadius = node.boundSphere.w * maxScale;
@@ -487,18 +485,18 @@ kernel void traverseClusterDagKernel(
 			tgSimdBases[simdLane] = ex;
 		}
 		if ( simdLane == 0u ) {
-			tgSharedTotal = tot;
-			tgGlobalBase = ( tot > 0u )
-							   ? atomic_fetch_add_explicit( &counters->outCount, tot, memory_order_relaxed )
-							   : 0u;
+			tgCtrl[1] = tot;
+			tgCtrl[0] = ( tot > 0u )
+							? atomic_fetch_add_explicit( &counters->outCount, tot, memory_order_relaxed )
+							: 0u;
 		}
 	}
 	threadgroup_barrier( mem_flags::mem_threadgroup );
 
-	const uint32_t worklistTgTotal = tgSharedTotal;
+	const uint32_t worklistTgTotal = tgCtrl[1];
 	uint32_t atomicOpsThisTg = ( worklistTgTotal > 0u ) ? 1u : 0u;
 	if ( worklistTgTotal > 0u && doRefine ) {
-		const uint32_t dstBase = tgGlobalBase + tgSimdBases[simdGroup] + sgEnqueueOffset;
+		const uint32_t dstBase = tgCtrl[0] + tgSimdBases[simdGroup] + sgEnqueueOffset;
 		const bool fitsAllChildren =
 			( dstBase <= u.maxWorklistCapacity ) && ( childCount <= ( u.maxWorklistCapacity - dstBase ) );
 		if ( fitsAllChildren ) {
@@ -591,35 +589,35 @@ kernel void traverseClusterDagKernel(
 			tgSimdBases[simdLane] = ex;
 		}
 		if ( simdLane == 0u ) {
-			tgSharedTotal = tot;
+			tgCtrl[1] = tot;
 			if ( tot > 0u ) {
 				const uint32_t base = atomic_fetch_add_explicit( &summaryDrawArgs->instanceCount, tot,
 																 memory_order_relaxed );
-				tgGlobalBase = base;
+				tgCtrl[0] = base;
 				if ( base >= u.maxVisibleDraws ) {
 					atomic_fetch_min_explicit( &summaryDrawArgs->instanceCount, u.maxVisibleDraws,
 											   memory_order_relaxed );
-					tgDrawOverflow = tot;
+					tgCtrl[2] = tot;
 				} else if ( tot > ( u.maxVisibleDraws - base ) ) {
 					atomic_fetch_min_explicit( &summaryDrawArgs->instanceCount, u.maxVisibleDraws,
 											   memory_order_relaxed );
-					tgDrawOverflow = tot - ( u.maxVisibleDraws - base );
+					tgCtrl[2] = tot - ( u.maxVisibleDraws - base );
 				} else {
-					tgDrawOverflow = 0u;
+					tgCtrl[2] = 0u;
 				}
 			} else {
-				tgGlobalBase = 0u;
-				tgDrawOverflow = 0u;
+				tgCtrl[0] = 0u;
+				tgCtrl[2] = 0u;
 			}
 		}
 	}
 	threadgroup_barrier( mem_flags::mem_threadgroup );
 
-	const uint32_t drawTgTotal = tgSharedTotal;
+	const uint32_t drawTgTotal = tgCtrl[1];
 	if ( drawTgTotal > 0u ) {
 		atomicOpsThisTg += 1u;
-		if ( doEmit && tgGlobalBase < u.maxVisibleDraws ) {
-			const uint32_t availDraws = u.maxVisibleDraws - tgGlobalBase;
+		if ( doEmit && tgCtrl[0] < u.maxVisibleDraws ) {
+			const uint32_t availDraws = u.maxVisibleDraws - tgCtrl[0];
 			const uint32_t relStart = tgSimdBases[simdGroup] + sgEmitOffset;
 			const uint32_t baseDrawFlags = ( isImpostor ? kDagDrawImpostor : 0u ) |
 										   ( residencyFallback ? kDagDrawResidencyFallback : 0u ) |
@@ -630,7 +628,7 @@ kernel void traverseClusterDagKernel(
 				if ( relStart + m >= availDraws ) {
 					break;
 				}
-				const uint32_t slot = tgGlobalBase + relStart + m;
+				const uint32_t slot = tgCtrl[0] + relStart + m;
 				VisibleClusterDraw vd;
 				vd.nodeIndex = nodeIdx;
 				vd.meshletIndex = meshletOffset + m;
@@ -652,6 +650,12 @@ kernel void traverseClusterDagKernel(
 				} else {
 					const ClusterMeshletDesc md = meshlets[meshletOffset + m];
 					vd.materialId = uint32_t( md.materialId );
+					if ( ( md.flags & kDagClusterFlagSimpleStatic ) != 0u ) {
+						vd.drawFlags |= kDagDrawSimpleStatic;
+					}
+					if ( ( md.flags & kDagClusterFlagComplexDeforming ) != 0u ) {
+						vd.drawFlags |= kDagDrawComplexDeforming;
+					}
 					ia.indexCount = uint32_t( md.triangleCount ) * 3u;
 					ia.instanceCount = 1u;
 					ia.indexStart = md.triangleOffset;
@@ -739,8 +743,8 @@ kernel void traverseClusterDagKernel(
 						break;
 				}
 			}
-		} else if ( simdLane == 11u && tgDrawOverflow > 0u ) {
-			atomic_fetch_add_explicit( &stats->drawOverflowCount, tgDrawOverflow, memory_order_relaxed );
+		} else if ( simdLane == 11u && tgCtrl[2] > 0u ) {
+			atomic_fetch_add_explicit( &stats->drawOverflowCount, tgCtrl[2], memory_order_relaxed );
 		} else if ( simdLane == 12u && atomicOpsThisTg > 0u ) {
 			atomic_fetch_add_explicit( &stats->simdAtomicBatches, atomicOpsThisTg, memory_order_relaxed );
 		}

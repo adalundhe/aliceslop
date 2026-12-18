@@ -57,6 +57,7 @@ struct ExactIslandAndSymplecticSolverConfig {
 	bool enableCircularFrictionCone = true;
 	bool enableSplitImpulseProjection = true;
 	bool enableImplicitMidpointGyro = true;
+	bool rejectNonConvergedCommit = true;
 
 	[[nodiscard]] static engine::core::ConfigResult<ExactIslandAndSymplecticSolverConfig>
 	fromConfig( const engine::core::ConfigObject& obj, std::string_view filePath ) {
@@ -82,6 +83,9 @@ struct ExactIslandAndSymplecticSolverConfig {
 		c.enableCircularFrictionCone = r.requireBool( "enable_circular_friction_cone" );
 		c.enableSplitImpulseProjection = r.requireBool( "enable_split_impulse_projection" );
 		c.enableImplicitMidpointGyro = r.requireBool( "enable_implicit_midpoint_gyro" );
+		if ( obj.contains( "reject_non_converged_commit" ) ) {
+			c.rejectNonConvergedCommit = r.requireBool( "reject_non_converged_commit" );
+		}
 		if ( auto st = r.finishStrict(); !st ) {
 			return engine::core::configErr<ExactIslandAndSymplecticSolverConfig>( std::move( st ).error() );
 		}
@@ -93,6 +97,26 @@ struct ExactIslandAndSymplecticSolverConfig {
 		return registry.loadEngine<ExactIslandAndSymplecticSolverConfig>(
 			"Physics/FrontierNext/ExactIslandAndSymplecticSolver" );
 	}
+};
+
+enum class ExactIslandStatus : uint8_t {
+	Ok = 0u,
+	InvalidInput = 1u,
+	BodyCapacityExceeded = 2u,
+	ConstraintCapacityExceeded = 3u,
+	ScalarRowCapacityExceeded = 4u,
+	DidNotConverge = 5u,
+};
+
+struct ExactIslandStepResult {
+	ExactIslandStatus status = ExactIslandStatus::Ok;
+	ExactIslandSolveMetrics metrics{};
+	uint32_t requiredBodies = 0u;
+	uint32_t requiredConstraints = 0u;
+	uint32_t requiredScalarRows = 0u;
+	bool stateCommitted = false;
+
+	[[nodiscard]] constexpr bool ok() const noexcept { return status == ExactIslandStatus::Ok; }
 };
 
 // ============================================================================
@@ -608,6 +632,15 @@ struct ExactIslandScratch {
 
 	// Preallocated contact array for stepIsland() (0 steady-state allocations).
 	std::array<ExactIslandConstraint, kExactIslandMaxConstraints> generatedConstraints{};
+
+	// Assembled normalized constraint frames held until commit (prevents partial writes on rejected solves).
+	std::array<Vec3d, kExactIslandMaxConstraints> assembledNormal{};
+	std::array<Vec3d, kExactIslandMaxConstraints> assembledTan1{};
+	std::array<Vec3d, kExactIslandMaxConstraints> assembledTan2{};
+
+	// Saved pre-step velocities for zero-allocation atomic rollback on non-convergence in stepIsland().
+	std::array<Vec3d, kExactIslandMaxBodies> savedLinVel{};
+	std::array<Vec3d, kExactIslandMaxBodies> savedAngVel{};
 };
 
 // Symmetric diagonal-pivoted LDL^T solver for SPSD/SPD n x n systems:
@@ -794,6 +827,25 @@ class ExactIslandAndSymplecticSolver {
 	ExactIslandAndSymplecticSolverConfig cfg_{};
 	std::unique_ptr<exact_internal::ExactIslandScratch> scratch_{};
 	ExactIslandSolveMetrics lastMetrics_{};
+	ExactIslandStepResult lastStepResult_{};
+
+	[[nodiscard]] uint32_t effectiveMaxBodies() const noexcept {
+		return std::min<uint32_t>( cfg_.maxIslandBodies, kExactIslandMaxBodies );
+	}
+
+	[[nodiscard]] uint32_t effectiveMaxConstraints() const noexcept {
+		return std::min<uint32_t>( cfg_.maxIslandConstraints, kExactIslandMaxConstraints );
+	}
+
+	void emitGeneratedConstraint( const ExactIslandConstraint& c,
+								  uint32_t& outCount,
+								  uint32_t& totalNeeded,
+								  uint32_t maxConstraintsCap ) const noexcept {
+		if ( outCount < maxConstraintsCap ) {
+			scratch_->generatedConstraints[outCount++] = c;
+		}
+		++totalNeeded;
+	}
 
 	// Solve only the body-frame implicit midpoint angular velocity equation:
 	//   I * w_{n+1} - I * w_n + dt * (w_mid x I * w_mid) - dt * tau_body = 0
@@ -891,8 +943,10 @@ class ExactIslandAndSymplecticSolver {
 									 double groundZ,
 									 double groundFriction,
 									 double groundRestitution,
-									 uint32_t& outCount ) const noexcept {
-		if ( b.isStatic || outCount >= cfg_.maxIslandConstraints ) {
+									 uint32_t& outCount,
+									 uint32_t& totalNeeded,
+									 uint32_t maxConstraintsCap ) const noexcept {
+		if ( b.isStatic ) {
 			return;
 		}
 		const double combinedMu = std::sqrt( std::max( 0.0, b.friction * groundFriction ) );
@@ -910,7 +964,7 @@ class ExactIslandAndSymplecticSolver {
 				c.pointWorldM = Vec3d{ b.positionM.x, b.positionM.y, 0.5 * ( bottomZ + groundZ ) };
 				c.friction = combinedMu;
 				c.restitution = combinedRest;
-				scratch_->generatedConstraints[outCount++] = c;
+				emitGeneratedConstraint( c, outCount, totalNeeded, maxConstraintsCap );
 			}
 			return;
 		}
@@ -946,7 +1000,7 @@ class ExactIslandAndSymplecticSolver {
 			}
 		}
 		const uint32_t emitCount = std::min<uint32_t>( hitCount, 4u );
-		for ( uint32_t k = 0u; k < emitCount && outCount < cfg_.maxIslandConstraints; ++k ) {
+		for ( uint32_t k = 0u; k < emitCount; ++k ) {
 			ExactIslandConstraint c{};
 			c.kind = ExactConstraintContact;
 			c.bodyA = bodyIdx;
@@ -956,7 +1010,7 @@ class ExactIslandAndSymplecticSolver {
 			c.pointWorldM = Vec3d{ corners[k].x, corners[k].y, 0.5 * ( corners[k].z + groundZ ) };
 			c.friction = combinedMu;
 			c.restitution = combinedRest;
-			scratch_->generatedConstraints[outCount++] = c;
+			emitGeneratedConstraint( c, outCount, totalNeeded, maxConstraintsCap );
 		}
 	}
 
@@ -964,10 +1018,9 @@ class ExactIslandAndSymplecticSolver {
 								 const ExactRigidBody& a,
 								 uint32_t idxB,
 								 const ExactRigidBody& b,
-								 uint32_t& outCount ) const noexcept {
-		if ( outCount >= cfg_.maxIslandConstraints ) {
-			return;
-		}
+								 uint32_t& outCount,
+								 uint32_t& totalNeeded,
+								 uint32_t maxConstraintsCap ) const noexcept {
 		const Mat3d Ra = quatToMat3( a.orientation );
 		const Mat3d Rb = quatToMat3( b.orientation );
 		const Vec3d d = a.positionM - b.positionM; // From B to A
@@ -1089,7 +1142,7 @@ class ExactIslandAndSymplecticSolver {
 			c.pointWorldM = 0.5 * ( pA + pB );
 			c.friction = combinedMu;
 			c.restitution = combinedRest;
-			scratch_->generatedConstraints[outCount++] = c;
+			emitGeneratedConstraint( c, outCount, totalNeeded, maxConstraintsCap );
 			return;
 		}
 
@@ -1225,7 +1278,7 @@ class ExactIslandAndSymplecticSolver {
 			chosenCount = 4u;
 		}
 
-		for ( uint32_t k = 0u; k < chosenCount && outCount < cfg_.maxIslandConstraints; ++k ) {
+		for ( uint32_t k = 0u; k < chosenCount; ++k ) {
 			const uint32_t idx = chosen[k];
 			ExactIslandConstraint c{};
 			c.kind = ExactConstraintContact;
@@ -1236,7 +1289,7 @@ class ExactIslandAndSymplecticSolver {
 			c.pointWorldM = candPts[idx];
 			c.friction = combinedMu;
 			c.restitution = combinedRest;
-			scratch_->generatedConstraints[outCount++] = c;
+			emitGeneratedConstraint( c, outCount, totalNeeded, maxConstraintsCap );
 		}
 	}
 
@@ -1244,8 +1297,10 @@ class ExactIslandAndSymplecticSolver {
 							   const ExactRigidBody& a,
 							   uint32_t idxB,
 							   const ExactRigidBody& b,
-							   uint32_t& outCount ) const noexcept {
-		if ( ( a.isStatic && b.isStatic ) || outCount >= cfg_.maxIslandConstraints ) {
+							   uint32_t& outCount,
+							   uint32_t& totalNeeded,
+							   uint32_t maxConstraintsCap ) const noexcept {
+		if ( a.isStatic && b.isStatic ) {
 			return;
 		}
 		const double spec = cfg_.speculativeMarginM;
@@ -1271,12 +1326,12 @@ class ExactIslandAndSymplecticSolver {
 			c.pointWorldM = 0.5 * ( ( a.positionM - n * a.halfExtentsM.x ) + ( b.positionM + n * b.halfExtentsM.x ) );
 			c.friction = combinedMu;
 			c.restitution = combinedRest;
-			scratch_->generatedConstraints[outCount++] = c;
+			emitGeneratedConstraint( c, outCount, totalNeeded, maxConstraintsCap );
 			return;
 		}
 
 		if ( a.shapeKind == ExactShapeBox && b.shapeKind == ExactShapeBox ) {
-			generateBoxBoxContacts( idxA, a, idxB, b, outCount );
+			generateBoxBoxContacts( idxA, a, idxB, b, outCount, totalNeeded, maxConstraintsCap );
 			return;
 		}
 
@@ -1335,7 +1390,7 @@ class ExactIslandAndSymplecticSolver {
 		c.pointWorldM = 0.5 * ( ptSph + ptBox );
 		c.friction = combinedMu;
 		c.restitution = combinedRest;
-		scratch_->generatedConstraints[outCount++] = c;
+		emitGeneratedConstraint( c, outCount, totalNeeded, maxConstraintsCap );
 	}
 
 public:
@@ -1344,6 +1399,8 @@ public:
 
 	[[nodiscard]] const ExactIslandAndSymplecticSolverConfig& config() const noexcept { return cfg_; }
 	[[nodiscard]] const ExactIslandSolveMetrics& lastMetrics() const noexcept { return lastMetrics_; }
+	[[nodiscard]] ExactIslandStatus lastStatus() const noexcept { return lastStepResult_.status; }
+	[[nodiscard]] const ExactIslandStepResult& lastStepResult() const noexcept { return lastStepResult_; }
 
 	// ========================================================================
 	// 1. Exponential-Map Implicit Midpoint Gyroscopic Integrator on SO(3)
@@ -1392,10 +1449,16 @@ public:
 	//    Sub-Solver with True Circular Coulomb Friction Cone & Baumgarte-Free
 	//    Direct Split-Impulse Position Projection (ZERO heap allocations!)
 	// ========================================================================
+	[[nodiscard]] ExactIslandStepResult trySolveIsland( std::span<ExactRigidBody> bodies,
+														std::span<ExactIslandConstraint> constraints,
+														double dt ) noexcept {
+		return solveImpl( bodies, constraints, dt, nullptr );
+	}
+
 	[[nodiscard]] ExactIslandSolveMetrics solveIsland( std::span<ExactRigidBody> bodies,
 													   std::span<ExactIslandConstraint> constraints,
 													   double dt ) noexcept {
-		return solveImpl( bodies, constraints, dt, nullptr );
+		return trySolveIsland( bodies, constraints, dt ).metrics;
 	}
 
 	// A contact expressed entirely in point space. W = J M^-1 J^T in
@@ -1436,40 +1499,106 @@ public:
 		}
 	};
 
-	[[nodiscard]] ExactIslandSolveMetrics
-	solvePointContact( const PointResponse& point, ExactIslandConstraint& contact, double dt ) noexcept {
+	[[nodiscard]] ExactIslandStepResult
+	trySolvePointContact( const PointResponse& point, ExactIslandConstraint& contact, double dt ) noexcept {
 		// No body indices or position projection in reduced coordinates.
 		const double n2 = lengthSq( contact.normal );
+		const uint32_t maxConstraintsCap = effectiveMaxConstraints();
+		if ( maxConstraintsCap < 1u ) {
+			ExactIslandStepResult res{};
+			res.status = ExactIslandStatus::ConstraintCapacityExceeded;
+			res.requiredConstraints = 1u;
+			res.requiredScalarRows = 3u;
+			res.stateCommitted = false;
+			lastMetrics_ = res.metrics;
+			lastStepResult_ = res;
+			contact.tangent1 = contact.tangent2 = {};
+			contact.normalImpulse = contact.tangentImpulse1 = contact.tangentImpulse2 =
+				contact.splitPositionImpulse = 0.;
+			return res;
+		}
 		if ( contact.kind != ExactConstraintContact || !( dt > 0.0 ) || !std::isfinite( dt ) ||
 			 !( n2 > 1.0e-30 ) || !std::isfinite( n2 ) || !point.valid() ||
 			 !std::isfinite( contact.penetrationM ) || !std::isfinite( contact.friction ) ||
 			 contact.friction < 0.0 || !( contact.restitution >= 0.0 && contact.restitution <= 1.0 ) ||
-			 !std::isfinite( contact.compliance ) || contact.compliance < 0.0 ||
-			 cfg_.maxIslandConstraints < 1u ) {
-			lastMetrics_ = {};
+			 !std::isfinite( contact.compliance ) || contact.compliance < 0.0 ) {
+			ExactIslandStepResult res{};
+			res.status = ExactIslandStatus::InvalidInput;
+			res.requiredConstraints = 1u;
+			res.requiredScalarRows = 3u;
+			res.stateCommitted = false;
+			lastMetrics_ = res.metrics;
+			lastStepResult_ = res;
 			contact.tangent1 = contact.tangent2 = {};
 			contact.normalImpulse = contact.tangentImpulse1 = contact.tangentImpulse2 =
 				contact.splitPositionImpulse = 0.;
-			return lastMetrics_;
+			return res;
 		}
 		return solveImpl( {}, { &contact, 1u }, dt, &point );
 	}
 
+	[[nodiscard]] ExactIslandSolveMetrics
+	solvePointContact( const PointResponse& point, ExactIslandConstraint& contact, double dt ) noexcept {
+		return trySolvePointContact( point, contact, dt ).metrics;
+	}
+
 private:
-	[[nodiscard]] ExactIslandSolveMetrics solveImpl( std::span<ExactRigidBody> bodies,
-													 std::span<ExactIslandConstraint> constraints, double dt,
-													 const PointResponse* point ) noexcept {
+	[[nodiscard]] ExactIslandStepResult solveImpl( std::span<ExactRigidBody> bodies,
+												   std::span<ExactIslandConstraint> constraints, double dt,
+												   const PointResponse* point ) noexcept {
+		ExactIslandStepResult result{};
+		const uint32_t maxBodiesCap = effectiveMaxBodies();
+		const uint32_t maxConstraintsCap = effectiveMaxConstraints();
+		result.requiredBodies = static_cast<uint32_t>(
+			std::min<size_t>( bodies.size(), static_cast<size_t>( std::numeric_limits<uint32_t>::max() ) ) );
+		result.requiredConstraints = static_cast<uint32_t>(
+			std::min<size_t>( constraints.size(), static_cast<size_t>( std::numeric_limits<uint32_t>::max() ) ) );
+
+		// Preflight input validity & capacity BEFORE mutating any body or constraint state.
+		if ( !std::isfinite( dt ) || dt < 0.0 ) {
+			result.status = ExactIslandStatus::InvalidInput;
+			lastMetrics_ = result.metrics;
+			lastStepResult_ = result;
+			return result;
+		}
+		if ( bodies.size() > static_cast<size_t>( maxBodiesCap ) ) {
+			result.status = ExactIslandStatus::BodyCapacityExceeded;
+			lastMetrics_ = result.metrics;
+			lastStepResult_ = result;
+			return result;
+		}
+		if ( constraints.size() > static_cast<size_t>( maxConstraintsCap ) ) {
+			result.status = ExactIslandStatus::ConstraintCapacityExceeded;
+			lastMetrics_ = result.metrics;
+			lastStepResult_ = result;
+			return result;
+		}
+
+		const uint32_t bodyCount = static_cast<uint32_t>( bodies.size() );
+		const uint32_t constraintCount = static_cast<uint32_t>( constraints.size() );
+		uint32_t requiredRows = 0u;
+		for ( uint32_t ci = 0u; ci < constraintCount; ++ci ) {
+			requiredRows += ( constraints[ci].kind == ExactConstraintContact ) ? 3u : 1u;
+		}
+		result.requiredScalarRows = requiredRows;
+		if ( requiredRows > kExactIslandMaxScalarRows ) {
+			result.status = ExactIslandStatus::ScalarRowCapacityExceeded;
+			lastMetrics_ = result.metrics;
+			lastStepResult_ = result;
+			return result;
+		}
+
 		ExactIslandSolveMetrics metrics{};
-		const uint32_t bodyCount =
-			std::min<uint32_t>( static_cast<uint32_t>( bodies.size() ), cfg_.maxIslandBodies );
-		const uint32_t constraintCount =
-			std::min<uint32_t>( static_cast<uint32_t>( constraints.size() ), cfg_.maxIslandConstraints );
 		metrics.constraintCount = constraintCount;
 
 		if ( ( bodyCount == 0u && !point ) || constraintCount == 0u ) {
 			metrics.converged = 1u;
+			result.status = ExactIslandStatus::Ok;
+			result.metrics = metrics;
+			result.stateCommitted = true;
 			lastMetrics_ = metrics;
-			return metrics;
+			lastStepResult_ = result;
+			return result;
 		}
 
 		auto& sc = *scratch_;
@@ -1521,28 +1650,27 @@ private:
 		};
 
 		for ( uint32_t ci = 0u; ci < constraintCount; ++ci ) {
-			ExactIslandConstraint& c = constraints[ci];
-			c.normal = safeNormalize( c.normal );
-			c.normalImpulse = 0.0;
-			c.tangentImpulse1 = 0.0;
-			c.tangentImpulse2 = 0.0;
-			c.splitPositionImpulse = 0.0;
+			const ExactIslandConstraint& c = constraints[ci];
+			const Vec3d n = safeNormalize( c.normal );
+			sc.assembledNormal[ci] = n;
+			sc.assembledTan1[ci] = Vec3d{};
+			sc.assembledTan2[ci] = Vec3d{};
 
 			const Vec3d rA = ( c.bodyA < bodyCount ) ? ( c.pointWorldM - bodies[c.bodyA].positionM ) : Vec3d{};
 			const Vec3d rB = ( c.bodyB < bodyCount ) ? ( c.pointWorldM - bodies[c.bodyB].positionM ) : Vec3d{};
 
 			if ( c.kind == ExactConstraintContact ) {
-				buildOrthonormalBasisD( c.normal, c.tangent1, c.tangent2 );
+				buildOrthonormalBasisD( n, sc.assembledTan1[ci], sc.assembledTan2[ci] );
 				sc.rowNormal[ci] =
-					pushRow( ci, c.bodyA, c.bodyB, 1u, c.normal, rA, rB, false, 0.0, 1.0e30 );
+					pushRow( ci, c.bodyA, c.bodyB, 1u, n, rA, rB, false, 0.0, 1.0e30 );
 				sc.rowTan1[ci] =
-					pushRow( ci, c.bodyA, c.bodyB, 2u, c.tangent1, rA, rB, false, -1.0e30, 1.0e30 );
+					pushRow( ci, c.bodyA, c.bodyB, 2u, sc.assembledTan1[ci], rA, rB, false, -1.0e30, 1.0e30 );
 				sc.rowTan2[ci] =
-					pushRow( ci, c.bodyA, c.bodyB, 3u, c.tangent2, rA, rB, false, -1.0e30, 1.0e30 );
+					pushRow( ci, c.bodyA, c.bodyB, 3u, sc.assembledTan2[ci], rA, rB, false, -1.0e30, 1.0e30 );
 			} else {
 				const bool angOnly = ( c.kind == ExactConstraintBilateralAngular );
 				sc.rowNormal[ci] =
-					pushRow( ci, c.bodyA, c.bodyB, 0u, c.normal, rA, rB, angOnly, c.minImpulse, c.maxImpulse );
+					pushRow( ci, c.bodyA, c.bodyB, 0u, n, rA, rB, angOnly, c.minImpulse, c.maxImpulse );
 				sc.rowTan1[ci] = kExactStaticBodyIndex;
 				sc.rowTan2[ci] = kExactStaticBodyIndex;
 			}
@@ -2334,6 +2462,19 @@ private:
 			}
 		}
 
+		metrics.converged = converged ? 1u : 0u;
+
+		// Non-convergence guard: when strict failure reporting is enabled, reject state commit so
+		// neither body velocities/poses nor constraint impulses are mutated after a failed solve.
+		if ( !converged && cfg_.rejectNonConvergedCommit ) {
+			result.status = ExactIslandStatus::DidNotConverge;
+			result.metrics = metrics;
+			result.stateCommitted = false;
+			lastMetrics_ = metrics;
+			lastStepResult_ = result;
+			return result;
+		}
+
 		// Step 5: Apply exact solved impulses to body velocities & write diagnostics back to constraints.
 		for ( uint32_t r = 0u; r < rowCount; ++r ) {
 			const double lam = sc.bestLambda[r];
@@ -2353,8 +2494,12 @@ private:
 
 		for ( uint32_t ci = 0u; ci < constraintCount; ++ci ) {
 			ExactIslandConstraint& c = constraints[ci];
+			c.normal = sc.assembledNormal[ci];
 			c.normalImpulse = sc.bestLambda[sc.rowNormal[ci]];
+			c.splitPositionImpulse = 0.0;
 			if ( c.kind == ExactConstraintContact ) {
+				c.tangent1 = sc.assembledTan1[ci];
+				c.tangent2 = sc.assembledTan2[ci];
 				c.tangentImpulse1 = sc.bestLambda[sc.rowTan1[ci]];
 				c.tangentImpulse2 = sc.bestLambda[sc.rowTan2[ci]];
 				if ( c.normalImpulse > 0.0 ) {
@@ -2367,9 +2512,11 @@ private:
 						++metrics.stickingContactCount;
 					}
 				}
+			} else {
+				c.tangentImpulse1 = 0.0;
+				c.tangentImpulse2 = 0.0;
 			}
 		}
-		metrics.converged = converged ? 1u : 0u;
 
 		// Step 6: Baumgarte-Free Direct Split-Impulse Position Projection via Pivoted LDL^T!
 		//         Corrects penetration & bilateral drift WITHOUT modifying linear/angular velocities!
@@ -2497,33 +2644,114 @@ private:
 			}
 		}
 
+		result.status = converged ? ExactIslandStatus::Ok : ExactIslandStatus::DidNotConverge;
+		result.metrics = metrics;
+		result.stateCommitted = true;
 		lastMetrics_ = metrics;
-		return metrics;
+		lastStepResult_ = result;
+		return result;
 	}
 
 	// ========================================================================
 public:
 	// 3. Full Self-Contained Zero-Allocation Critical-Island Simulation Step
-	//    Combines Implicit Midpoint Gyroscopic Integration + Analytical Multi-Point
-	//    Contact Detection + Direct Pivoted Block-LDL^T LCP + Baumgarte-Free Split-Impulse
+	//    Combines Preflight Capacity Verification + Analytical Multi-Point Contact
+	//    Detection + Implicit Midpoint Gyroscopic Integration + Direct Pivoted
+	//    Block-LDL^T LCP + Baumgarte-Free Split-Impulse (with atomic rollback on failure)
 	// ========================================================================
-	[[nodiscard]] ExactIslandSolveMetrics stepIsland( std::span<ExactRigidBody> bodies,
-													  double dt,
-													  bool enableGroundPlane = true,
-													  double groundPlaneZ = 0.0,
-													  double groundFriction = 0.6,
-													  double groundRestitution = 0.0,
-													  std::span<const ExactIslandConstraint> bilateralConstraints = {} ) noexcept {
-		const uint32_t bodyCount =
-			std::min<uint32_t>( static_cast<uint32_t>( bodies.size() ), cfg_.maxIslandBodies );
-		if ( bodyCount == 0u || dt <= 0.0 ) {
-			ExactIslandSolveMetrics m{};
-			m.converged = 1u;
-			lastMetrics_ = m;
-			return m;
+	[[nodiscard]] ExactIslandStepResult
+	tryStepIsland( std::span<ExactRigidBody> bodies,
+				   double dt,
+				   bool enableGroundPlane = true,
+				   double groundPlaneZ = 0.0,
+				   double groundFriction = 0.6,
+				   double groundRestitution = 0.0,
+				   std::span<const ExactIslandConstraint> bilateralConstraints = {} ) noexcept {
+		ExactIslandStepResult result{};
+		const uint32_t maxBodiesCap = effectiveMaxBodies();
+		const uint32_t maxConstraintsCap = effectiveMaxConstraints();
+		result.requiredBodies = static_cast<uint32_t>(
+			std::min<size_t>( bodies.size(), static_cast<size_t>( std::numeric_limits<uint32_t>::max() ) ) );
+		result.requiredConstraints = static_cast<uint32_t>(
+			std::min<size_t>( bilateralConstraints.size(),
+							  static_cast<size_t>( std::numeric_limits<uint32_t>::max() ) ) );
+
+		// Preflight input & body/bilateral capacity BEFORE mutating any body state.
+		if ( !std::isfinite( dt ) || dt < 0.0 ) {
+			result.status = ExactIslandStatus::InvalidInput;
+			lastMetrics_ = result.metrics;
+			lastStepResult_ = result;
+			return result;
+		}
+		if ( bodies.size() > static_cast<size_t>( maxBodiesCap ) ) {
+			result.status = ExactIslandStatus::BodyCapacityExceeded;
+			lastMetrics_ = result.metrics;
+			lastStepResult_ = result;
+			return result;
+		}
+		if ( bilateralConstraints.size() > static_cast<size_t>( maxConstraintsCap ) ) {
+			result.status = ExactIslandStatus::ConstraintCapacityExceeded;
+			lastMetrics_ = result.metrics;
+			lastStepResult_ = result;
+			return result;
 		}
 
-		// Step A: Integrate gravity & implicit midpoint gyroscopic velocity update.
+		const uint32_t bodyCount = static_cast<uint32_t>( bodies.size() );
+		if ( bodyCount == 0u || dt == 0.0 ) {
+			result.status = ExactIslandStatus::Ok;
+			result.metrics.converged = 1u;
+			result.stateCommitted = true;
+			lastMetrics_ = result.metrics;
+			lastStepResult_ = result;
+			return result;
+		}
+
+		// Step A (Preflight): Generate contacts & bilaterals BEFORE mutating any body velocity or pose!
+		uint32_t totalConstraints = 0u;
+		uint32_t totalNeededConstraints = 0u;
+		for ( uint32_t k = 0u; k < static_cast<uint32_t>( bilateralConstraints.size() ); ++k ) {
+			emitGeneratedConstraint( bilateralConstraints[k], totalConstraints, totalNeededConstraints,
+									 maxConstraintsCap );
+		}
+		if ( enableGroundPlane ) {
+			for ( uint32_t i = 0u; i < bodyCount; ++i ) {
+				generateBodyGroundContacts( i, bodies[i], groundPlaneZ, groundFriction, groundRestitution,
+											totalConstraints, totalNeededConstraints, maxConstraintsCap );
+			}
+		}
+		for ( uint32_t i = 0u; i < bodyCount; ++i ) {
+			for ( uint32_t j = i + 1u; j < bodyCount; ++j ) {
+				generatePairContacts( i, bodies[i], j, bodies[j], totalConstraints, totalNeededConstraints,
+									  maxConstraintsCap );
+			}
+		}
+		result.requiredConstraints = totalNeededConstraints;
+		if ( totalNeededConstraints > maxConstraintsCap ) {
+			result.status = ExactIslandStatus::ConstraintCapacityExceeded;
+			lastMetrics_ = result.metrics;
+			lastStepResult_ = result;
+			return result;
+		}
+
+		uint32_t totalNeededRows = 0u;
+		for ( uint32_t ci = 0u; ci < totalConstraints; ++ci ) {
+			totalNeededRows += ( scratch_->generatedConstraints[ci].kind == ExactConstraintContact ) ? 3u : 1u;
+		}
+		result.requiredScalarRows = totalNeededRows;
+		if ( totalNeededRows > kExactIslandMaxScalarRows ) {
+			result.status = ExactIslandStatus::ScalarRowCapacityExceeded;
+			lastMetrics_ = result.metrics;
+			lastStepResult_ = result;
+			return result;
+		}
+
+		// Snapshot pre-step velocities into zero-alloc scratch so non-convergence rolls back atomically.
+		for ( uint32_t i = 0u; i < bodyCount; ++i ) {
+			scratch_->savedLinVel[i] = bodies[i].linearVelocityMps;
+			scratch_->savedAngVel[i] = bodies[i].angularVelocityWorldRadS;
+		}
+
+		// Step B: Integrate gravity & implicit midpoint gyroscopic velocity update.
 		for ( uint32_t i = 0u; i < bodyCount; ++i ) {
 			ExactRigidBody& b = bodies[i];
 			if ( b.isStatic ) {
@@ -2538,30 +2766,22 @@ public:
 			}
 		}
 
-		// Step B: Populate preallocated contact + bilateral constraint buffer (ZERO heap allocs!).
-		uint32_t totalConstraints = 0u;
-		for ( uint32_t k = 0u;
-			  k < static_cast<uint32_t>( bilateralConstraints.size() ) && totalConstraints < cfg_.maxIslandConstraints;
-			  ++k ) {
-			scratch_->generatedConstraints[totalConstraints++] = bilateralConstraints[k];
-		}
-		if ( enableGroundPlane ) {
-			for ( uint32_t i = 0u; i < bodyCount; ++i ) {
-				generateBodyGroundContacts( i, bodies[i], groundPlaneZ, groundFriction, groundRestitution,
-											totalConstraints );
-			}
-		}
-		for ( uint32_t i = 0u; i < bodyCount; ++i ) {
-			for ( uint32_t j = i + 1u; j < bodyCount; ++j ) {
-				generatePairContacts( i, bodies[i], j, bodies[j], totalConstraints );
-			}
-		}
-
 		// Step C: Exact Direct Pivoted Block-LDL^T LCP + Baumgarte-Free Split-Impulse Position Projection.
-		const ExactIslandSolveMetrics metrics =
-			solveIsland( bodies.subspan( 0u, bodyCount ),
-						 std::span<ExactIslandConstraint>( scratch_->generatedConstraints.data(), totalConstraints ),
-						 dt );
+		const ExactIslandStepResult solveRes = solveImpl(
+			bodies.subspan( 0u, bodyCount ),
+			std::span<ExactIslandConstraint>( scratch_->generatedConstraints.data(), totalConstraints ), dt,
+			nullptr );
+
+		if ( !solveRes.stateCommitted ) {
+			// Roll back pre-solve velocity integration so rejected steps leave body state untouched.
+			for ( uint32_t i = 0u; i < bodyCount; ++i ) {
+				bodies[i].linearVelocityMps = scratch_->savedLinVel[i];
+				bodies[i].angularVelocityWorldRadS = scratch_->savedAngVel[i];
+			}
+			lastMetrics_ = solveRes.metrics;
+			lastStepResult_ = solveRes;
+			return solveRes;
+		}
 
 		// Step D: Symplectic position & SO(3) exponential-map orientation integration.
 		for ( uint32_t i = 0u; i < bodyCount; ++i ) {
@@ -2575,8 +2795,21 @@ public:
 			b.orientation = quatNormalize( quatMul( b.orientation, dq ) );
 		}
 
-		lastMetrics_ = metrics;
-		return metrics;
+		lastMetrics_ = solveRes.metrics;
+		lastStepResult_ = solveRes;
+		return solveRes;
+	}
+
+	[[nodiscard]] ExactIslandSolveMetrics stepIsland( std::span<ExactRigidBody> bodies,
+													  double dt,
+													  bool enableGroundPlane = true,
+													  double groundPlaneZ = 0.0,
+													  double groundFriction = 0.6,
+													  double groundRestitution = 0.0,
+													  std::span<const ExactIslandConstraint> bilateralConstraints = {} ) noexcept {
+		return tryStepIsland( bodies, dt, enableGroundPlane, groundPlaneZ, groundFriction, groundRestitution,
+							  bilateralConstraints )
+			.metrics;
 	}
 
 	[[nodiscard]] std::span<const ExactIslandConstraint> lastGeneratedConstraints() const noexcept {

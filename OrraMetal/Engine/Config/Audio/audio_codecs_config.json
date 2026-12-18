@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_file_bytes": 536870912,
+  "max_decoded_frames": 0,
+  "max_channels": 16,
+  "ring_capacity_frames": 16384,
+  "decode_chunk_frames": 1024,
+  "verify_flac_crc": true,
+  "enable_apple_audiotoolbox": true,
+  "default_output_sample_rate_hz": 48000
+}

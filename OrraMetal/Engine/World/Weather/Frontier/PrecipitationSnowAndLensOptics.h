@@ -1431,7 +1431,9 @@ inline SnowSurfaceCellGpu stepSnowCellAccumulateDriftMelt( uint32_t x, uint32_t 
 		// Refreeze existing surface meltwater into glaze crust below freezing (exact mass conservation:
 		// deduct refrozen glaze mass cleanly from available liquid runoff pool).
 		if ( c.meltwaterFrac01 > 1.0e-4f ) {
-			const float refreezeRate = pSaturate( ( kPslZeroCelsiusK - step.temperatureK ) * 0.05f * dt );
+			// Exact continuous-time exponential refreeze fraction (invariant across tick rates & variable dt).
+			const float refreezeRate =
+				1.0f - pExp( -pMax( 0.0f, kPslZeroCelsiusK - step.temperatureK ) * 0.05f * dt );
 			const float refrozenFrac = c.meltwaterFrac01 * refreezeRate;
 			c.meltwaterFrac01 = pMax( 0.0f, c.meltwaterFrac01 - refrozenFrac );
 			if ( availableRunoffLitersPerM2 > 1.0e-6f ) {

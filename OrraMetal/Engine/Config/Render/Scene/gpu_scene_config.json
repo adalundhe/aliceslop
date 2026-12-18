@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "initial_instance_capacity": 4096,
+  "max_instance_capacity": 262144,
+  "initial_mesh_batch_capacity": 1024,
+  "max_mesh_batch_capacity": 65536,
+  "initial_material_slot_capacity": 512,
+  "max_material_slot_capacity": 32768,
+  "initial_light_capacity": 256,
+  "max_light_capacity": 16384,
+  "dirty_range_merge_gap_records": 4,
+  "frame_ring_depth": 2,
+  "enable_two_phase_hiz_cull": true,
+  "enable_gpu_bounds_update": true,
+  "enable_unified_tlas": false,
+  "max_tlas_blas_entries": 4096,
+  "tlas_max_consecutive_refits": 16,
+  "tlas_refit_degradation_ratio": 1.35,
+  "hiz_depth_bias": 0.0001,
+  "min_sub_pixel_extent_px": 0.0
+}

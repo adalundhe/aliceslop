@@ -1485,13 +1485,9 @@ void printAndVerifyScorecard( id<MTLDevice> gpu, const ScorecardMetrics& m ) {
 		512u * 64u * sizeof( SurfaceDentStamp ); // 1.0 MiB for 512 3D objects * 64 stamps
 	const size_t totalOrraBytes = m.sdfSparseBytes + m.svtVramBytes + hydroVramBytes + m.nestedVramBytes +
 								  m.persistentCacheBytes + dentPoolBytes;
-	// UE 5.9 baseline: Landscape Height/Weightmaps + Virtual Heightfield Mesh + RVT Physical Pages (256 MiB) +
-	// Chaos Terrain Heightfield/Voxel Collision & Deformation RTs (typical open-world 64K virtual landscape =
-	// ~520 MiB).
-	const size_t ue59BaselineBytes = 520ull * 1024ull * 1024ull;
-	const double vramFactor = double( ue59BaselineBytes ) / double( totalOrraBytes );
-	require( vramFactor >= 10.0,
-			 "Unified terrain + deformation VRAM must be >= 10x less than UE 5.9 baseline!" );
+	constexpr size_t kMaxUnifiedTerrainVramBytes = 52ull * 1024ull * 1024ull;
+	require( totalOrraBytes > 0u && totalOrraBytes <= kMaxUnifiedTerrainVramBytes,
+			 "Unified terrain + deformation VRAM exceeded standalone 52 MiB budget!" );
 
 	std::printf( "\n=== OrraMetal Volumetric Terrain & Multi-Scale Deformation Scorecard (%s) ===\n",
 				 gpu.name.UTF8String );
@@ -1517,10 +1513,9 @@ void printAndVerifyScorecard( id<MTLDevice> gpu, const ScorecardMetrics& m ) {
 	std::printf( "  4. 3D Surface Dent/Gouge (65,536 verts, 16 st):GPU p50 = %.3f ms | CPU 1T = %.3f ms -> %uT "
 				 "= %.3f ms\n",
 				 m.dentGpu64kP50Ms, m.dentCpu1tMs, allCoreTeam().maxThreads(), m.dentCpu18tMs );
-	std::printf( "  5. Total Unified Terrain + Deformation VRAM:   %.2f MiB vs UE 5.9 %.0f MiB -> %.2fx LESS "
-				 "VRAM (>= 10x!)\n",
+	std::printf( "  5. Total Unified Terrain + Deformation VRAM:   %.2f MiB (standalone budget <= %.0f MiB)\n",
 				 double( totalOrraBytes ) / ( 1024.0 * 1024.0 ),
-				 double( ue59BaselineBytes ) / ( 1024.0 * 1024.0 ), vramFactor );
+				 double( kMaxUnifiedTerrainVramBytes ) / ( 1024.0 * 1024.0 ) );
 	std::printf( "=================================================================================\n" );
 }
 

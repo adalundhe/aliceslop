@@ -325,13 +325,15 @@ struct HingeJoint {
 
 	float erp = 0.2f;
 	float cfm = 0.f;
-	float compliance = 0.f; // XPBD inverse stiffness (m/N or rad/(N*m))
+	float compliance = 0.f;		   // XPBD linear inverse stiffness (m/N); also angular fallback if angularCompliance < 0
+	float angularCompliance = -1.f; // Optional independent angular compliance (rad/(N*m)); < 0 uses compliance
 	float ldltPivotEpsilon = 1e-12f;
 
 	void applyConfig( const JointsConfig& cfg ) noexcept {
 		erp = cfg.defaultErp;
 		cfm = cfg.defaultCfm;
 		compliance = cfg.defaultCompliance;
+		angularCompliance = -1.f;
 		ldltPivotEpsilon = cfg.ldltPivotEpsilon;
 		motor.stiffness = cfg.defaultMotorStiffness;
 		motor.damping = cfg.defaultMotorDamping;
@@ -343,9 +345,11 @@ struct HingeJoint {
 	float maxAngleRad = std::numbers::pi_v<float>;
 	MotorConfig motor{};
 
-	float breakForceN = 0.f;	// 0 = unbreakable (rate-independent linear break force, N)
-	float breakImpulseNs = 0.f; // 0 = unbreakable (legacy alias treated as rate-independent linear break force, N)
-	float breakTorqueNms = 0.f; // 0 = unbreakable (rate-independent angular break torque, N*m)
+	float breakForceN = 0.f;			// 0 = unbreakable (rate-independent linear break force, N -> |J| > F * dt)
+	float breakImpulseNs = 0.f;			// 0 = unbreakable (instantaneous linear shock break impulse, N*s -> |J| > J_max)
+	float breakTorqueNm = 0.f;			// 0 = unbreakable (rate-independent angular break torque, N*m -> |L| > tau * dt)
+	float breakAngularImpulseNms = 0.f; // 0 = unbreakable (instantaneous angular shock break impulse, N*m*s -> |L| > L_max)
+	bool includeMotorInBreak = false;	// Policy: structural reaction only by default (excludes motor drive)
 	bool collideConnected = false;
 	bool broken = false;
 
@@ -361,6 +365,7 @@ struct HingeJoint {
 	V3 anchorBiasMps{};
 	Block3x3LDLT anchorSolver{};
 	float anchorGamma = 0.f;
+	float angularGamma = 0.f;
 
 	V3 worldAxis{};
 	V3 alignAxis[2]{};
@@ -372,21 +377,50 @@ struct HingeJoint {
 	float limitBias = 0.f;
 	PreparedMotorRow motorRow{};
 
-	void prepare( const JointBodyState& a, const JointBodyState& b, float dt ) noexcept {
+	void clearImpulses() noexcept {
+		anchorImpulseNs = {};
+		alignImpulse[0] = alignImpulse[1] = 0.f;
+		limitImpulse = 0.f;
+		motorImpulse = 0.f;
+	}
+
+	void scaleImpulses( float ratio ) noexcept {
+		anchorImpulseNs *= ratio;
+		alignImpulse[0] *= ratio;
+		alignImpulse[1] *= ratio;
+		limitImpulse *= ratio;
+		motorImpulse *= ratio;
+	}
+
+	void prepare( const JointBodyState& a, const JointBodyState& b, float dt, bool enableWarmStart = true,
+				  float warmStartRatio = 1.f ) noexcept {
+		if ( !enableWarmStart )
+			clearImpulses();
 		if ( broken || ( !a.isDynamic() && !b.isDynamic() ) || dt <= 0.f )
 			return;
+		if ( enableWarmStart ) {
+			if ( warmStartRatio <= 0.f )
+				clearImpulses();
+			else if ( warmStartRatio != 1.f )
+				scaleImpulses( warmStartRatio );
+		}
 
 		const float invDt = 1.f / dt;
-		const float gamma = cfm + compliance * ( invDt * invDt );
-		const float biasScale = ( compliance > 0.f ) ? invDt : ( erp * invDt );
-		anchorGamma = gamma;
+		const float linComp = std::max( 0.f, compliance );
+		const float angComp = ( angularCompliance >= 0.f ) ? angularCompliance : linComp;
+		const float linGamma = cfm + linComp * ( invDt * invDt );
+		const float angGamma = cfm + angComp * ( invDt * invDt );
+		const float linBiasScale = ( linComp > 0.f ) ? invDt : ( erp * invDt );
+		const float angBiasScale = ( angComp > 0.f ) ? invDt : ( erp * invDt );
+		anchorGamma = linGamma;
+		angularGamma = angGamma;
 
 		raM = 0.01f * collision::gjk_math::quatRotate( a.rot, localAnchorACm );
 		rbM = 0.01f * collision::gjk_math::quatRotate( b.rot, localAnchorBCm );
 		const V3 pA = 0.01f * a.posCm + raM;
 		const V3 pB = 0.01f * b.posCm + rbM;
-		anchorBiasMps = biasScale * ( pA - pB );
-		anchorSolver.factorize( joint_math::pointEffectiveInvMass( a, b, raM, rbM, gamma ), ldltPivotEpsilon );
+		anchorBiasMps = linBiasScale * ( pA - pB );
+		anchorSolver.factorize( joint_math::pointEffectiveInvMass( a, b, raM, rbM, linGamma ), ldltPivotEpsilon );
 
 		const V3 a1 =
 			collision::gjk_math::safeNormalize( collision::gjk_math::quatRotate( a.rot, localAxisA ) );
@@ -400,9 +434,9 @@ struct HingeJoint {
 		// Angular alignment error e = a1 x b1 measures B tilt relative to A around alignAxis[0..1].
 		const V3 tiltErr = simd_cross( a1, b1 );
 		for ( int i = 0; i < 2; ++i ) {
-			const float k = joint_math::angularScalarInvMass( a, b, alignAxis[i] ) + gamma;
+			const float k = joint_math::angularScalarInvMass( a, b, alignAxis[i] ) + angGamma;
 			alignEffMass[i] = k > 1e-12f ? 1.f / k : 0.f;
-			alignBias[i] = biasScale * simd_dot( alignAxis[i], tiltErr );
+			alignBias[i] = angBiasScale * simd_dot( alignAxis[i], tiltErr );
 		}
 
 		// Measure hinge angle of B relative to A around a1.
@@ -415,15 +449,15 @@ struct HingeJoint {
 		const float hingeInvK = joint_math::angularScalarInvMass( a, b, a1 );
 
 		limitState = 0;
-		limitEffMass = hingeInvK + gamma > 1e-12f ? 1.f / ( hingeInvK + gamma ) : 0.f;
+		limitEffMass = hingeInvK + angGamma > 1e-12f ? 1.f / ( hingeInvK + angGamma ) : 0.f;
 		limitBias = 0.f;
 		if ( enableLimits ) {
 			if ( currentAngleRad < minAngleRad ) {
 				limitState = -1;
-				limitBias = biasScale * ( currentAngleRad - minAngleRad );
+				limitBias = angBiasScale * ( currentAngleRad - minAngleRad );
 			} else if ( currentAngleRad > maxAngleRad ) {
 				limitState = 1;
-				limitBias = biasScale * ( currentAngleRad - maxAngleRad );
+				limitBias = angBiasScale * ( currentAngleRad - maxAngleRad );
 			} else {
 				limitImpulse = 0.f;
 			}
@@ -461,7 +495,7 @@ struct HingeJoint {
 		// 2. Angular limit.
 		if ( limitState != 0 && limitEffMass > 0.f ) {
 			const float wRel = simd_dot( worldAxis, b.angVelRadS - a.angVelRadS );
-			const float delta = -limitEffMass * ( wRel + limitBias + anchorGamma * limitImpulse );
+			const float delta = -limitEffMass * ( wRel + limitBias + angularGamma * limitImpulse );
 			const float next = ( limitState < 0 ) ? std::max( 0.f, limitImpulse + delta )
 												  : std::min( 0.f, limitImpulse + delta );
 			const float applied = next - limitImpulse;
@@ -475,7 +509,7 @@ struct HingeJoint {
 			if ( alignEffMass[i] <= 0.f )
 				continue;
 			const float wRel = simd_dot( alignAxis[i], b.angVelRadS - a.angVelRadS );
-			const float delta = -alignEffMass[i] * ( wRel + alignBias[i] + anchorGamma * alignImpulse[i] );
+			const float delta = -alignEffMass[i] * ( wRel + alignBias[i] + angularGamma * alignImpulse[i] );
 			alignImpulse[i] += delta;
 			joint_math::applyAngularImpulseBA( a, b, alignAxis[i] * delta );
 		}
@@ -496,24 +530,24 @@ struct HingeJoint {
 			return true;
 		auto clearOnBreak = [&]() noexcept {
 			broken = true;
-			anchorImpulseNs = {};
-			alignImpulse[0] = alignImpulse[1] = 0.f;
-			limitImpulse = 0.f;
-			motorImpulse = 0.f;
+			clearImpulses();
 		};
-		if ( dt > 0.f ) {
+		if ( breakForceN > 0.f || breakImpulseNs > 0.f ) {
 			const float linMag = simd_length( anchorImpulseNs );
-			if ( ( breakForceN > 0.f && linMag > breakForceN * dt ) ||
-				 ( breakImpulseNs > 0.f && linMag > breakImpulseNs * dt ) ) {
+			if ( ( breakForceN > 0.f && dt > 0.f && linMag > breakForceN * dt ) ||
+				 ( breakImpulseNs > 0.f && linMag > breakImpulseNs ) ) {
 				clearOnBreak();
 				return true;
 			}
-			if ( breakTorqueNms > 0.f ) {
-				const float angMag = std::hypot( alignImpulse[0], alignImpulse[1] ) + std::abs( limitImpulse );
-				if ( angMag > breakTorqueNms * dt ) {
-					clearOnBreak();
-					return true;
-				}
+		}
+		if ( breakTorqueNm > 0.f || breakAngularImpulseNms > 0.f ) {
+			// Orthonormal 3D basis (alignAxis[0], alignAxis[1], worldAxis) -> exact Euclidean vector norm.
+			const float axisLoad = includeMotorInBreak ? ( limitImpulse + motorImpulse ) : limitImpulse;
+			const float angMag = std::hypot( alignImpulse[0], alignImpulse[1], axisLoad );
+			if ( ( breakTorqueNm > 0.f && dt > 0.f && angMag > breakTorqueNm * dt ) ||
+				 ( breakAngularImpulseNms > 0.f && angMag > breakAngularImpulseNms ) ) {
+				clearOnBreak();
+				return true;
 			}
 		}
 		return false;
@@ -538,12 +572,14 @@ struct ConeTwistJoint {
 	float erp = 0.2f;
 	float cfm = 0.f;
 	float compliance = 0.f;
+	float angularCompliance = -1.f; // Optional independent angular compliance (rad/(N*m)); < 0 uses compliance
 	float ldltPivotEpsilon = 1e-12f;
 
 	void applyConfig( const JointsConfig& cfg ) noexcept {
 		erp = cfg.defaultErp;
 		cfm = cfg.defaultCfm;
 		compliance = cfg.defaultCompliance;
+		angularCompliance = -1.f;
 		ldltPivotEpsilon = cfg.ldltPivotEpsilon;
 		swingLimitYRad = cfg.defaultSwingLimitRad;
 		swingLimitZRad = cfg.defaultSwingLimitRad;
@@ -571,7 +607,9 @@ struct ConeTwistJoint {
 
 	float breakForceN = 0.f;
 	float breakImpulseNs = 0.f;
-	float breakTorqueNms = 0.f;
+	float breakTorqueNm = 0.f;
+	float breakAngularImpulseNms = 0.f;
+	bool includeMotorInBreak = false;
 	bool collideConnected = false;
 	bool broken = false;
 
@@ -589,6 +627,7 @@ struct ConeTwistJoint {
 	V3 anchorBiasMps{};
 	Block3x3LDLT anchorSolver{};
 	float gamma = 0.f;
+	float angularGamma = 0.f;
 
 	bool swingActive = false;
 	V3 swingAxisWorld{};
@@ -603,20 +642,47 @@ struct ConeTwistJoint {
 	V3 motorAxes[3]{};
 	PreparedMotorRow motorRows[3]{};
 
-	void prepare( const JointBodyState& a, const JointBodyState& b, float dt ) noexcept {
+	void clearImpulses() noexcept {
+		anchorImpulseNs = {};
+		swingImpulse = 0.f;
+		twistImpulse = 0.f;
+		motorImpulse = {};
+	}
+
+	void scaleImpulses( float ratio ) noexcept {
+		anchorImpulseNs *= ratio;
+		swingImpulse *= ratio;
+		twistImpulse *= ratio;
+		motorImpulse *= ratio;
+	}
+
+	void prepare( const JointBodyState& a, const JointBodyState& b, float dt, bool enableWarmStart = true,
+				  float warmStartRatio = 1.f ) noexcept {
+		if ( !enableWarmStart )
+			clearImpulses();
 		if ( broken || ( !a.isDynamic() && !b.isDynamic() ) || dt <= 0.f )
 			return;
+		if ( enableWarmStart ) {
+			if ( warmStartRatio <= 0.f )
+				clearImpulses();
+			else if ( warmStartRatio != 1.f )
+				scaleImpulses( warmStartRatio );
+		}
 
 		const float invDt = 1.f / dt;
-		gamma = cfm + compliance * ( invDt * invDt );
-		const float biasScale = ( compliance > 0.f ) ? invDt : ( erp * invDt );
+		const float linComp = std::max( 0.f, compliance );
+		const float angComp = ( angularCompliance >= 0.f ) ? angularCompliance : linComp;
+		gamma = cfm + linComp * ( invDt * invDt );
+		angularGamma = cfm + angComp * ( invDt * invDt );
+		const float linBiasScale = ( linComp > 0.f ) ? invDt : ( erp * invDt );
+		const float angBiasScale = ( angComp > 0.f ) ? invDt : ( erp * invDt );
 
 		// 1. 3-DOF ball anchor via exact 3x3 LDLT.
 		raM = 0.01f * collision::gjk_math::quatRotate( a.rot, localAnchorACm );
 		rbM = 0.01f * collision::gjk_math::quatRotate( b.rot, localAnchorBCm );
 		const V3 pA = 0.01f * a.posCm + raM;
 		const V3 pB = 0.01f * b.posCm + rbM;
-		anchorBiasMps = biasScale * ( pA - pB );
+		anchorBiasMps = linBiasScale * ( pA - pB );
 		anchorSolver.factorize( joint_math::pointEffectiveInvMass( a, b, raM, rbM, gamma ), ldltPivotEpsilon );
 
 		// 2. Swing-twist decomposition in joint A frame.
@@ -641,6 +707,7 @@ struct ConeTwistJoint {
 
 		// 3. Elliptical swing cone limit: (sy/limY)^2 + (sz/limZ)^2 <= 1.
 		swingActive = false;
+		swingAxisWorld = {};
 		swingEffMass = 0.f;
 		swingBias = 0.f;
 		if ( enableSwingLimit ) {
@@ -660,9 +727,9 @@ struct ConeTwistJoint {
 				const float excessRad = std::max( 0.f, simd_dot( localGrad, curVec - clamped ) );
 				swingAxisWorld =
 					collision::gjk_math::safeNormalize( collision::gjk_math::quatRotate( qA, localGrad ) );
-				const float k = joint_math::angularScalarInvMass( a, b, swingAxisWorld ) + gamma;
+				const float k = joint_math::angularScalarInvMass( a, b, swingAxisWorld ) + angularGamma;
 				swingEffMass = k > 1e-12f ? 1.f / k : 0.f;
-				swingBias = biasScale * excessRad;
+				swingBias = angBiasScale * excessRad;
 			} else {
 				swingImpulse = 0.f;
 			}
@@ -679,14 +746,14 @@ struct ConeTwistJoint {
 		if ( enableTwistLimit ) {
 			if ( currentTwistRad < twistMinRad ) {
 				twistState = -1;
-				const float k = joint_math::angularScalarInvMass( a, b, twistAxisWorld ) + gamma;
+				const float k = joint_math::angularScalarInvMass( a, b, twistAxisWorld ) + angularGamma;
 				twistEffMass = k > 1e-12f ? 1.f / k : 0.f;
-				twistBias = biasScale * ( currentTwistRad - twistMinRad );
+				twistBias = angBiasScale * ( currentTwistRad - twistMinRad );
 			} else if ( currentTwistRad > twistMaxRad ) {
 				twistState = 1;
-				const float k = joint_math::angularScalarInvMass( a, b, twistAxisWorld ) + gamma;
+				const float k = joint_math::angularScalarInvMass( a, b, twistAxisWorld ) + angularGamma;
 				twistEffMass = k > 1e-12f ? 1.f / k : 0.f;
-				twistBias = biasScale * ( currentTwistRad - twistMaxRad );
+				twistBias = angBiasScale * ( currentTwistRad - twistMaxRad );
 			} else {
 				twistImpulse = 0.f;
 			}
@@ -757,7 +824,7 @@ struct ConeTwistJoint {
 		// 2. Elliptical swing cone limit (one-sided, pushes B back inside cone -> lambda <= 0).
 		if ( swingActive && swingEffMass > 0.f ) {
 			const float wRel = simd_dot( swingAxisWorld, b.angVelRadS - a.angVelRadS );
-			const float delta = -swingEffMass * ( wRel + swingBias + gamma * swingImpulse );
+			const float delta = -swingEffMass * ( wRel + swingBias + angularGamma * swingImpulse );
 			const float next = std::min( 0.f, swingImpulse + delta );
 			const float applied = next - swingImpulse;
 			swingImpulse = next;
@@ -768,7 +835,7 @@ struct ConeTwistJoint {
 		// 3. Twist limit.
 		if ( twistState != 0 && twistEffMass > 0.f ) {
 			const float wRel = simd_dot( twistAxisWorld, b.angVelRadS - a.angVelRadS );
-			const float delta = -twistEffMass * ( wRel + twistBias + gamma * twistImpulse );
+			const float delta = -twistEffMass * ( wRel + twistBias + angularGamma * twistImpulse );
 			const float next = ( twistState < 0 ) ? std::max( 0.f, twistImpulse + delta )
 												  : std::min( 0.f, twistImpulse + delta );
 			const float applied = next - twistImpulse;
@@ -793,24 +860,35 @@ struct ConeTwistJoint {
 			return true;
 		auto clearOnBreak = [&]() noexcept {
 			broken = true;
-			anchorImpulseNs = {};
-			swingImpulse = 0.f;
-			twistImpulse = 0.f;
-			motorImpulse = {};
+			clearImpulses();
 		};
-		if ( dt > 0.f ) {
+		if ( breakForceN > 0.f || breakImpulseNs > 0.f ) {
 			const float linMag = simd_length( anchorImpulseNs );
-			if ( ( breakForceN > 0.f && linMag > breakForceN * dt ) ||
-				 ( breakImpulseNs > 0.f && linMag > breakImpulseNs * dt ) ) {
+			if ( ( breakForceN > 0.f && dt > 0.f && linMag > breakForceN * dt ) ||
+				 ( breakImpulseNs > 0.f && linMag > breakImpulseNs ) ) {
 				clearOnBreak();
 				return true;
 			}
-			if ( breakTorqueNms > 0.f ) {
-				const float angMag = std::abs( swingImpulse ) + std::abs( twistImpulse );
-				if ( angMag > breakTorqueNms * dt ) {
-					clearOnBreak();
-					return true;
+		}
+		if ( breakTorqueNm > 0.f || breakAngularImpulseNms > 0.f ) {
+			const bool hasAxes = ( simd_length_squared( swingAxisWorld ) > 0.25f ) &&
+								 ( simd_length_squared( twistAxisWorld ) > 0.25f );
+			float angMag = 0.f;
+			if ( hasAxes && swingImpulse != 0.f && twistImpulse != 0.f ) {
+				V3 angVec = swingAxisWorld * swingImpulse + twistAxisWorld * twistImpulse;
+				if ( includeMotorInBreak ) {
+					angVec += motorAxes[0] * motorImpulse.x + motorAxes[1] * motorImpulse.y +
+							  motorAxes[2] * motorImpulse.z;
 				}
+				angMag = simd_length( angVec );
+			} else {
+				const float motorMag = includeMotorInBreak ? simd_length( motorImpulse ) : 0.f;
+				angMag = std::hypot( swingImpulse, twistImpulse, motorMag );
+			}
+			if ( ( breakTorqueNm > 0.f && dt > 0.f && angMag > breakTorqueNm * dt ) ||
+				 ( breakAngularImpulseNms > 0.f && angMag > breakAngularImpulseNms ) ) {
+				clearOnBreak();
+				return true;
 			}
 		}
 		return false;
@@ -835,12 +913,14 @@ struct SliderJoint {
 	float erp = 0.2f;
 	float cfm = 0.f;
 	float compliance = 0.f;
+	float angularCompliance = -1.f; // Optional independent angular compliance (rad/(N*m)); < 0 uses compliance
 	float ldltPivotEpsilon = 1e-12f;
 
 	void applyConfig( const JointsConfig& cfg ) noexcept {
 		erp = cfg.defaultErp;
 		cfm = cfg.defaultCfm;
 		compliance = cfg.defaultCompliance;
+		angularCompliance = -1.f;
 		ldltPivotEpsilon = cfg.ldltPivotEpsilon;
 		motor.stiffness = cfg.defaultMotorStiffness;
 		motor.damping = cfg.defaultMotorDamping;
@@ -854,7 +934,9 @@ struct SliderJoint {
 
 	float breakForceN = 0.f;
 	float breakImpulseNs = 0.f;
-	float breakTorqueNms = 0.f;
+	float breakTorqueNm = 0.f;
+	float breakAngularImpulseNms = 0.f;
+	bool includeMotorInBreak = false;
 	bool collideConnected = false;
 	bool broken = false;
 
@@ -872,6 +954,7 @@ struct SliderJoint {
 	float perpEffMass[2]{};
 	float perpBias[2]{};
 	float gamma = 0.f;
+	float angularGamma = 0.f;
 
 	Block3x3LDLT rotSolver{};
 	V3 rotBiasRadS{};
@@ -881,12 +964,40 @@ struct SliderJoint {
 	float limitBias = 0.f;
 	PreparedMotorRow motorRow{};
 
-	void prepare( const JointBodyState& a, const JointBodyState& b, float dt ) noexcept {
+	void clearImpulses() noexcept {
+		perpImpulse[0] = perpImpulse[1] = 0.f;
+		rotImpulseNms = {};
+		limitImpulse = 0.f;
+		motorImpulse = 0.f;
+	}
+
+	void scaleImpulses( float ratio ) noexcept {
+		perpImpulse[0] *= ratio;
+		perpImpulse[1] *= ratio;
+		rotImpulseNms *= ratio;
+		limitImpulse *= ratio;
+		motorImpulse *= ratio;
+	}
+
+	void prepare( const JointBodyState& a, const JointBodyState& b, float dt, bool enableWarmStart = true,
+				  float warmStartRatio = 1.f ) noexcept {
+		if ( !enableWarmStart )
+			clearImpulses();
 		if ( broken || ( !a.isDynamic() && !b.isDynamic() ) || dt <= 0.f )
 			return;
+		if ( enableWarmStart ) {
+			if ( warmStartRatio <= 0.f )
+				clearImpulses();
+			else if ( warmStartRatio != 1.f )
+				scaleImpulses( warmStartRatio );
+		}
 		const float invDt = 1.f / dt;
-		gamma = cfm + compliance * ( invDt * invDt );
-		const float biasScale = ( compliance > 0.f ) ? invDt : ( erp * invDt );
+		const float linComp = std::max( 0.f, compliance );
+		const float angComp = ( angularCompliance >= 0.f ) ? angularCompliance : linComp;
+		gamma = cfm + linComp * ( invDt * invDt );
+		angularGamma = cfm + angComp * ( invDt * invDt );
+		const float linBiasScale = ( linComp > 0.f ) ? invDt : ( erp * invDt );
+		const float angBiasScale = ( angComp > 0.f ) ? invDt : ( erp * invDt );
 
 		raM = 0.01f * collision::gjk_math::quatRotate( a.rot, localAnchorACm );
 		rbM = 0.01f * collision::gjk_math::quatRotate( b.rot, localAnchorBCm );
@@ -902,14 +1013,14 @@ struct SliderJoint {
 		for ( int i = 0; i < 2; ++i ) {
 			const float k = joint_math::linearScalarInvMass( a, b, raM, rbM, perpAxis[i] ) + gamma;
 			perpEffMass[i] = k > 1e-12f ? 1.f / k : 0.f;
-			perpBias[i] = biasScale * simd_dot( perpAxis[i], dBA );
+			perpBias[i] = linBiasScale * simd_dot( perpAxis[i], dBA );
 		}
 
 		// 3-DOF angular lock via exact 3x3 LDLT.
 		const V4 qA = collision::gjk_math::quatNormalize( collision::gjk_math::quatMul( a.rot, localFrameA ) );
 		const V4 qB = collision::gjk_math::quatNormalize( collision::gjk_math::quatMul( b.rot, localFrameB ) );
-		rotBiasRadS = biasScale * joint_math::rotationErrorWorld( qA, qB );
-		rotSolver.factorize( joint_math::angularEffectiveInvMass( a, b, gamma ), ldltPivotEpsilon );
+		rotBiasRadS = angBiasScale * joint_math::rotationErrorWorld( qA, qB );
+		rotSolver.factorize( joint_math::angularEffectiveInvMass( a, b, angularGamma ), ldltPivotEpsilon );
 
 		// 1-DOF linear slide distance & limits / motor.
 		currentDistM = simd_dot( slideAxis, dBA );
@@ -921,10 +1032,10 @@ struct SliderJoint {
 		if ( enableLimits ) {
 			if ( currentDistM < minDistM ) {
 				limitState = -1;
-				limitBias = biasScale * ( currentDistM - minDistM );
+				limitBias = linBiasScale * ( currentDistM - minDistM );
 			} else if ( currentDistM > maxDistM ) {
 				limitState = 1;
-				limitBias = biasScale * ( currentDistM - maxDistM );
+				limitBias = linBiasScale * ( currentDistM - maxDistM );
 			} else {
 				limitImpulse = 0.f;
 			}
@@ -988,7 +1099,7 @@ struct SliderJoint {
 
 		// 4. 3-DOF LDLT angular orientation lock.
 		if ( rotSolver.valid ) {
-			const V3 rhs = -( ( b.angVelRadS - a.angVelRadS ) + rotBiasRadS + gamma * rotImpulseNms );
+			const V3 rhs = -( ( b.angVelRadS - a.angVelRadS ) + rotBiasRadS + angularGamma * rotImpulseNms );
 			const V3 dAng = rotSolver.solve( rhs );
 			rotImpulseNms += dAng;
 			joint_math::applyAngularImpulseBA( a, b, dAng );
@@ -1000,19 +1111,22 @@ struct SliderJoint {
 			return true;
 		auto clearOnBreak = [&]() noexcept {
 			broken = true;
-			perpImpulse[0] = perpImpulse[1] = 0.f;
-			rotImpulseNms = {};
-			limitImpulse = 0.f;
-			motorImpulse = 0.f;
+			clearImpulses();
 		};
-		if ( dt > 0.f ) {
-			const float linMag = std::hypot( perpImpulse[0], perpImpulse[1] ) + std::abs( limitImpulse );
-			if ( ( breakForceN > 0.f && linMag > breakForceN * dt ) ||
-				 ( breakImpulseNs > 0.f && linMag > breakImpulseNs * dt ) ) {
+		if ( breakForceN > 0.f || breakImpulseNs > 0.f ) {
+			// Orthonormal 3D basis (perpAxis[0], perpAxis[1], slideAxis) -> exact Euclidean vector norm.
+			const float slideLoad = includeMotorInBreak ? ( limitImpulse + motorImpulse ) : limitImpulse;
+			const float linMag = std::hypot( perpImpulse[0], perpImpulse[1], slideLoad );
+			if ( ( breakForceN > 0.f && dt > 0.f && linMag > breakForceN * dt ) ||
+				 ( breakImpulseNs > 0.f && linMag > breakImpulseNs ) ) {
 				clearOnBreak();
 				return true;
 			}
-			if ( breakTorqueNms > 0.f && simd_length( rotImpulseNms ) > breakTorqueNms * dt ) {
+		}
+		if ( breakTorqueNm > 0.f || breakAngularImpulseNms > 0.f ) {
+			const float angMag = simd_length( rotImpulseNms );
+			if ( ( breakTorqueNm > 0.f && dt > 0.f && angMag > breakTorqueNm * dt ) ||
+				 ( breakAngularImpulseNms > 0.f && angMag > breakAngularImpulseNms ) ) {
 				clearOnBreak();
 				return true;
 			}
@@ -1050,12 +1164,14 @@ struct SixDofJoint {
 	float erp = 0.2f;
 	float cfm = 0.f;
 	float compliance = 0.f;
+	float angularCompliance = -1.f; // Optional independent angular compliance (rad/(N*m)); < 0 uses compliance
 	float ldltPivotEpsilon = 1e-12f;
 
 	void applyConfig( const JointsConfig& cfg ) noexcept {
 		erp = cfg.defaultErp;
 		cfm = cfg.defaultCfm;
 		compliance = cfg.defaultCompliance;
+		angularCompliance = -1.f;
 		ldltPivotEpsilon = cfg.ldltPivotEpsilon;
 		for ( int i = 0; i < 3; ++i ) {
 			linear[i].motor.stiffness = cfg.defaultMotorStiffness;
@@ -1069,7 +1185,9 @@ struct SixDofJoint {
 
 	float breakForceN = 0.f;
 	float breakImpulseNs = 0.f;
-	float breakTorqueNms = 0.f;
+	float breakTorqueNm = 0.f;
+	float breakAngularImpulseNms = 0.f;
+	bool includeMotorInBreak = false;
 	bool collideConnected = false;
 	bool broken = false;
 
@@ -1083,6 +1201,7 @@ struct SixDofJoint {
 	V3 raM{}, rbM{};
 	V3 axes[3]{};
 	float gamma = 0.f;
+	float angularGamma = 0.f;
 
 	bool allLinLocked = false;
 	Block3x3LDLT linBlock{};
@@ -1102,12 +1221,39 @@ struct SixDofJoint {
 	float angBias[3]{};
 	PreparedMotorRow angMotorRows[3]{};
 
-	void prepare( const JointBodyState& a, const JointBodyState& b, float dt ) noexcept {
+	void clearImpulses() noexcept {
+		linImpulseNs = {};
+		linMotorImpulseNs = {};
+		angImpulseNms = {};
+		angMotorImpulseNms = {};
+	}
+
+	void scaleImpulses( float ratio ) noexcept {
+		linImpulseNs *= ratio;
+		linMotorImpulseNs *= ratio;
+		angImpulseNms *= ratio;
+		angMotorImpulseNms *= ratio;
+	}
+
+	void prepare( const JointBodyState& a, const JointBodyState& b, float dt, bool enableWarmStart = true,
+				  float warmStartRatio = 1.f ) noexcept {
+		if ( !enableWarmStart )
+			clearImpulses();
 		if ( broken || ( !a.isDynamic() && !b.isDynamic() ) || dt <= 0.f )
 			return;
+		if ( enableWarmStart ) {
+			if ( warmStartRatio <= 0.f )
+				clearImpulses();
+			else if ( warmStartRatio != 1.f )
+				scaleImpulses( warmStartRatio );
+		}
 		const float invDt = 1.f / dt;
-		gamma = cfm + compliance * ( invDt * invDt );
-		const float biasScale = ( compliance > 0.f ) ? invDt : ( erp * invDt );
+		const float linComp = std::max( 0.f, compliance );
+		const float angComp = ( angularCompliance >= 0.f ) ? angularCompliance : linComp;
+		gamma = cfm + linComp * ( invDt * invDt );
+		angularGamma = cfm + angComp * ( invDt * invDt );
+		const float linBiasScale = ( linComp > 0.f ) ? invDt : ( erp * invDt );
+		const float angBiasScale = ( angComp > 0.f ) ? invDt : ( erp * invDt );
 
 		raM = 0.01f * collision::gjk_math::quatRotate( a.rot, localAnchorACm );
 		rbM = 0.01f * collision::gjk_math::quatRotate( b.rot, localAnchorBCm );
@@ -1128,7 +1274,7 @@ struct SixDofJoint {
 		allLinLocked = ( linear[0].mode == AxisMode::Locked && linear[1].mode == AxisMode::Locked &&
 						 linear[2].mode == AxisMode::Locked );
 		if ( allLinLocked ) {
-			linBlockBias = biasScale * ( pA - pB );
+			linBlockBias = linBiasScale * ( pA - pB );
 			linBlock.factorize( joint_math::pointEffectiveInvMass( a, b, raM, rbM, gamma ), ldltPivotEpsilon );
 			linMotorImpulseNs = {};
 			for ( int i = 0; i < 3; ++i )
@@ -1145,16 +1291,16 @@ struct SixDofJoint {
 				switch ( linear[i].mode ) {
 					case AxisMode::Locked:
 						linLimitState[i] = 2; // bilateral lock
-						linBias[i] = biasScale * dist;
+						linBias[i] = linBiasScale * dist;
 						linMotorImpulseNs[i] = 0.f;
 						break;
 					case AxisMode::Limited:
 						if ( dist < linear[i].minVal ) {
 							linLimitState[i] = -1;
-							linBias[i] = biasScale * ( dist - linear[i].minVal );
+							linBias[i] = linBiasScale * ( dist - linear[i].minVal );
 						} else if ( dist > linear[i].maxVal ) {
 							linLimitState[i] = 1;
-							linBias[i] = biasScale * ( dist - linear[i].maxVal );
+							linBias[i] = linBiasScale * ( dist - linear[i].maxVal );
 						} else {
 							linImpulseNs[i] = 0.f;
 						}
@@ -1168,10 +1314,10 @@ struct SixDofJoint {
 						if ( linear[i].minVal < linear[i].maxVal ) {
 							if ( dist < linear[i].minVal ) {
 								linLimitState[i] = -1;
-								linBias[i] = biasScale * ( dist - linear[i].minVal );
+								linBias[i] = linBiasScale * ( dist - linear[i].minVal );
 							} else if ( dist > linear[i].maxVal ) {
 								linLimitState[i] = 1;
-								linBias[i] = biasScale * ( dist - linear[i].maxVal );
+								linBias[i] = linBiasScale * ( dist - linear[i].maxVal );
 							} else {
 								linImpulseNs[i] = 0.f;
 							}
@@ -1192,8 +1338,8 @@ struct SixDofJoint {
 		allAngLocked = ( angular[0].mode == AxisMode::Locked && angular[1].mode == AxisMode::Locked &&
 						 angular[2].mode == AxisMode::Locked );
 		if ( allAngLocked ) {
-			angBlockBias = biasScale * angErrWorld;
-			angBlock.factorize( joint_math::angularEffectiveInvMass( a, b, gamma ), ldltPivotEpsilon );
+			angBlockBias = angBiasScale * angErrWorld;
+			angBlock.factorize( joint_math::angularEffectiveInvMass( a, b, angularGamma ), ldltPivotEpsilon );
 			angMotorImpulseNms = {};
 			for ( int i = 0; i < 3; ++i )
 				angMotorRows[i].active = false;
@@ -1201,7 +1347,7 @@ struct SixDofJoint {
 			for ( int i = 0; i < 3; ++i ) {
 				const float angle = simd_dot( axes[i], angErrWorld );
 				const float invK = joint_math::angularScalarInvMass( a, b, axes[i] );
-				angEffMass[i] = ( invK + gamma ) > 1e-12f ? 1.f / ( invK + gamma ) : 0.f;
+				angEffMass[i] = ( invK + angularGamma ) > 1e-12f ? 1.f / ( invK + angularGamma ) : 0.f;
 				angLimitState[i] = 0;
 				angBias[i] = 0.f;
 				angMotorRows[i].active = false;
@@ -1209,16 +1355,16 @@ struct SixDofJoint {
 				switch ( angular[i].mode ) {
 					case AxisMode::Locked:
 						angLimitState[i] = 2;
-						angBias[i] = biasScale * angle;
+						angBias[i] = angBiasScale * angle;
 						angMotorImpulseNms[i] = 0.f;
 						break;
 					case AxisMode::Limited:
 						if ( angle < angular[i].minVal ) {
 							angLimitState[i] = -1;
-							angBias[i] = biasScale * ( angle - angular[i].minVal );
+							angBias[i] = angBiasScale * ( angle - angular[i].minVal );
 						} else if ( angle > angular[i].maxVal ) {
 							angLimitState[i] = 1;
-							angBias[i] = biasScale * ( angle - angular[i].maxVal );
+							angBias[i] = angBiasScale * ( angle - angular[i].maxVal );
 						} else {
 							angImpulseNms[i] = 0.f;
 						}
@@ -1232,10 +1378,10 @@ struct SixDofJoint {
 						if ( angular[i].minVal < angular[i].maxVal ) {
 							if ( angle < angular[i].minVal ) {
 								angLimitState[i] = -1;
-								angBias[i] = biasScale * ( angle - angular[i].minVal );
+								angBias[i] = angBiasScale * ( angle - angular[i].minVal );
 							} else if ( angle > angular[i].maxVal ) {
 								angLimitState[i] = 1;
-								angBias[i] = biasScale * ( angle - angular[i].maxVal );
+								angBias[i] = angBiasScale * ( angle - angular[i].maxVal );
 							} else {
 								angImpulseNms[i] = 0.f;
 							}
@@ -1319,7 +1465,7 @@ struct SixDofJoint {
 		// Angular DOFs.
 		if ( allAngLocked ) {
 			if ( angBlock.valid ) {
-				const V3 rhs = -( ( b.angVelRadS - a.angVelRadS ) + angBlockBias + gamma * angImpulseNms );
+				const V3 rhs = -( ( b.angVelRadS - a.angVelRadS ) + angBlockBias + angularGamma * angImpulseNms );
 				const V3 dAng = angBlock.solve( rhs );
 				angImpulseNms += dAng;
 				joint_math::applyAngularImpulseBA( a, b, dAng );
@@ -1336,7 +1482,7 @@ struct SixDofJoint {
 				}
 				if ( angLimitState[i] != 0 && angEffMass[i] > 0.f ) {
 					const float wRel = simd_dot( axes[i], b.angVelRadS - a.angVelRadS );
-					const float delta = -angEffMass[i] * ( wRel + angBias[i] + gamma * angImpulseNms[i] );
+					const float delta = -angEffMass[i] * ( wRel + angBias[i] + angularGamma * angImpulseNms[i] );
 					float next = angImpulseNms[i] + delta;
 					if ( angLimitState[i] == -1 )
 						next = std::max( 0.f, next );
@@ -1356,19 +1502,22 @@ struct SixDofJoint {
 			return true;
 		auto clearOnBreak = [&]() noexcept {
 			broken = true;
-			linImpulseNs = {};
-			linMotorImpulseNs = {};
-			angImpulseNms = {};
-			angMotorImpulseNms = {};
+			clearImpulses();
 		};
-		if ( dt > 0.f ) {
-			const float linMag = simd_length( linImpulseNs );
-			if ( ( breakForceN > 0.f && linMag > breakForceN * dt ) ||
-				 ( breakImpulseNs > 0.f && linMag > breakImpulseNs * dt ) ) {
+		if ( breakForceN > 0.f || breakImpulseNs > 0.f ) {
+			const V3 linVec = includeMotorInBreak ? ( linImpulseNs + linMotorImpulseNs ) : linImpulseNs;
+			const float linMag = simd_length( linVec );
+			if ( ( breakForceN > 0.f && dt > 0.f && linMag > breakForceN * dt ) ||
+				 ( breakImpulseNs > 0.f && linMag > breakImpulseNs ) ) {
 				clearOnBreak();
 				return true;
 			}
-			if ( breakTorqueNms > 0.f && simd_length( angImpulseNms ) > breakTorqueNms * dt ) {
+		}
+		if ( breakTorqueNm > 0.f || breakAngularImpulseNms > 0.f ) {
+			const V3 angVec = includeMotorInBreak ? ( angImpulseNms + angMotorImpulseNms ) : angImpulseNms;
+			const float angMag = simd_length( angVec );
+			if ( ( breakTorqueNm > 0.f && dt > 0.f && angMag > breakTorqueNm * dt ) ||
+				 ( breakAngularImpulseNms > 0.f && angMag > breakAngularImpulseNms ) ) {
 				clearOnBreak();
 				return true;
 			}

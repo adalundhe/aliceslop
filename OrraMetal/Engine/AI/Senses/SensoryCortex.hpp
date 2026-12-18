@@ -287,6 +287,30 @@ struct CortexHtnRelations {
 	uint16_t avoidsChemical = 24u;	 // arity 2: (entityIdx, chemicalSignatureId)
 };
 
+enum class ObservationAdmission : uint8_t {
+	Accepted = 0u,
+	RejectedInvalid = 1u,
+	RejectedSaturated = 2u,
+};
+
+struct CortexDeliveryStats {
+	uint32_t lastAccepted = 0u;
+	uint32_t lastInvalidRejected = 0u;
+	uint32_t lastSaturationRejected = 0u;
+	uint32_t lastBusSaturationDeferred = 0u;
+	uint32_t lastBusPeekErrors = 0u;
+	uint32_t lastPerEntitySaturationDropped = 0u;
+	uint32_t lastPublishFailures = 0u;
+	uint32_t lastPublishSaturationFailures = 0u;
+	engine::events::EventError lastBusError = engine::events::EventError::StagingOverflow;
+	uint64_t totalInvalidRejected = 0ull;
+	uint64_t totalSaturationRejected = 0ull;
+	uint64_t totalBusSaturationDeferred = 0ull;
+	uint64_t totalBusPeekErrors = 0ull;
+	uint64_t totalPerEntitySaturationDropped = 0ull;
+	uint64_t totalPublishFailures = 0ull;
+};
+
 class SensoryCortexSystem {
 	static constexpr size_t kMaxObsPerEntityPerTick = 8u;
 	static constexpr uint32_t kNoSlot = 0xFFFFFFFFu;
@@ -329,6 +353,7 @@ class SensoryCortexSystem {
 	uint32_t tickEpoch_ = 0u;
 	std::vector<SensoryObservation> stagedObs_{};
 	size_t stagedCount_ = 0u;
+	CortexDeliveryStats deliveryStats_{};
 
 	// Generation-checked pooled sideband belief storage ONLY allocated when cfg_.maxFusedBeliefsPerEntity > 4!
 	std::vector<FusedBelief> extraBeliefsByRow_{};
@@ -1172,42 +1197,92 @@ public:
 
 	void clearStagedObservations() noexcept { stagedCount_ = 0u; }
 
-	bool submitObservation( const SensoryObservation& obs ) noexcept {
-		if ( !obs.isValid() || stagedCount_ >= stagedObs_.size() )
-			return false;
+	[[nodiscard]] ObservationAdmission trySubmitObservation( const SensoryObservation& obs ) noexcept {
+		const bool finitePayload =
+			std::isfinite( obs.estimatedPos[0] ) && std::isfinite( obs.estimatedPos[1] ) &&
+			std::isfinite( obs.estimatedPos[2] ) && std::isfinite( obs.intensity ) &&
+			std::isfinite( obs.confidence ) && std::isfinite( obs.uncertaintyRadiusM );
+		if ( !obs.isValid() || !finitePayload ) {
+			++deliveryStats_.lastInvalidRejected;
+			++deliveryStats_.totalInvalidRejected;
+			return ObservationAdmission::RejectedInvalid;
+		}
+		if ( stagedCount_ >= stagedObs_.size() ) {
+			++deliveryStats_.lastSaturationRejected;
+			++deliveryStats_.totalSaturationRejected;
+			return ObservationAdmission::RejectedSaturated;
+		}
 		stagedObs_[stagedCount_++] = obs;
-		return true;
+		++deliveryStats_.lastAccepted;
+		return ObservationAdmission::Accepted;
+	}
+
+	bool submitObservation( const SensoryObservation& obs ) noexcept {
+		return trySubmitObservation( obs ) == ObservationAdmission::Accepted;
 	}
 
 	void submitObservations( std::span<const SensoryObservation> obsSpan ) noexcept {
-		for ( const auto& obs : obsSpan ) {
-			if ( !submitObservation( obs ) )
+		for ( size_t i = 0u; i < obsSpan.size(); ++i ) {
+			const ObservationAdmission adm = trySubmitObservation( obsSpan[i] );
+			if ( adm == ObservationAdmission::RejectedSaturated ) {
+				const size_t remainingAfter = obsSpan.size() - i - 1u;
+				deliveryStats_.lastSaturationRejected += static_cast<uint32_t>( remainingAfter );
+				deliveryStats_.totalSaturationRejected += static_cast<uint64_t>( remainingAfter );
 				break;
+			}
 		}
 	}
 
-	// Zero-allocation EventBus drain feeding SensoryStimulusEvent directly into Cortex!
+	// Zero-allocation EventBus peek + per-accepted-item cursor advancement feeding SensoryStimulusEvent
+	// into Cortex without ever dropping the unprocessed event tail on staging saturation!
 	size_t drainFromEventBus( engine::events::EventBus& bus,
 							  engine::events::EventCursor<SensoryStimulusEvent>& cursor ) noexcept {
-		size_t count = 0u;
-		auto res = bus.tryDrain<SensoryStimulusEvent>( cursor );
-		if ( !res )
+		deliveryStats_.lastBusPeekErrors = 0u;
+		deliveryStats_.lastBusSaturationDeferred = 0u;
+		auto res = bus.tryPeek<SensoryStimulusEvent>( cursor );
+		if ( !res ) {
+			deliveryStats_.lastBusError = res.error();
+			++deliveryStats_.lastBusPeekErrors;
+			++deliveryStats_.totalBusPeekErrors;
 			return 0u;
-		const auto slice = res.value();
-		for ( size_t i = 0u; i < slice.size(); ++i ) {
-			if ( submitObservation( slice[i].payload.observation ) )
-				++count;
 		}
-		return count;
+		const auto slice = res.value();
+		size_t accepted = 0u;
+		size_t advanced = 0u;
+		for ( size_t i = 0u; i < slice.size(); ++i ) {
+			const ObservationAdmission adm = trySubmitObservation( slice[i].payload.observation );
+			if ( adm == ObservationAdmission::Accepted ) {
+				++accepted;
+				++advanced;
+			} else if ( adm == ObservationAdmission::RejectedInvalid ) {
+				// Advance past corrupt/invalid event so it never wedges valid events behind it.
+				++advanced;
+			} else {
+				// Staging saturated: stop WITHOUT advancing cursor past i so the unprocessed tail stays intact!
+				const size_t deferred = slice.size() - i;
+				deliveryStats_.lastBusSaturationDeferred = static_cast<uint32_t>( deferred );
+				deliveryStats_.totalBusSaturationDeferred += static_cast<uint64_t>( deferred );
+				break;
+			}
+		}
+		cursor.seen += static_cast<uint64_t>( advanced );
+		return accepted;
 	}
 
 	// Evaluate ONLY entities with SensoryCortexComponent attached (0 cycles for tripwires!).
+	// Preserves staged observations on negative/invalid dt and makes same-time dt == 0 observations actionable!
 	void tick( Registry& registry, float dtSec, float simTimeSec, engine::events::EventBus* bus = nullptr,
 			   engine::events::SimTimeNs simTimeNs = 0u,
 			   engine::events::DomainId domain = engine::events::kGlobalDomain,
 			   uint32_t maxThreads = 0u ) noexcept {
-		if ( dtSec <= 0.0f ) {
-			stagedCount_ = 0u;
+		deliveryStats_.lastPerEntitySaturationDropped = 0u;
+		deliveryStats_.lastPublishFailures = 0u;
+		deliveryStats_.lastPublishSaturationFailures = 0u;
+
+		if ( !std::isfinite( dtSec ) || dtSec < 0.0f ) {
+			return;
+		}
+		if ( dtSec == 0.0f && stagedCount_ == 0u ) {
 			return;
 		}
 
@@ -1247,7 +1322,8 @@ public:
 			} );
 
 		if ( workCount_ == 0u ) {
-			stagedCount_ = 0u;
+			if ( dtSec > 0.0f )
+				stagedCount_ = 0u;
 			return;
 		}
 
@@ -1258,8 +1334,14 @@ public:
 			if ( slotIdx == kNoSlot )
 				continue;
 			auto& w = work_[slotIdx];
-			if ( w.entity == obs.observerEntity && w.obsCount < maxObsPerEntity_ )
-				workIncoming( slotIdx )[w.obsCount++] = obs;
+			if ( w.entity == obs.observerEntity ) {
+				if ( w.obsCount < maxObsPerEntity_ ) {
+					workIncoming( slotIdx )[w.obsCount++] = obs;
+				} else {
+					++deliveryStats_.lastPerEntitySaturationDropped;
+					++deliveryStats_.totalPerEntitySaturationDropped;
+				}
+			}
 		}
 
 		// Parallel 18-core Bayesian fusion across all cortex entities!
@@ -1292,7 +1374,14 @@ public:
 					w.entity, []( SightSenseComponent& sight ) noexcept { sight.clearFocusBias(); } );
 			}
 			if ( bus != nullptr && w.hasEvent ) {
-				(void)bus->tryPublish<CortexFusedCueEvent>( simTimeNs, domain, w.outEvent, w.entity, order++ );
+				auto pubRes = bus->tryPublish<CortexFusedCueEvent>( simTimeNs, domain, w.outEvent, w.entity,
+																	order++ );
+				if ( !pubRes ) {
+					++deliveryStats_.lastPublishFailures;
+					++deliveryStats_.totalPublishFailures;
+					if ( pubRes.error() == engine::events::EventError::StagingOverflow )
+						++deliveryStats_.lastPublishSaturationFailures;
+				}
 			}
 		}
 
@@ -1404,6 +1493,8 @@ public:
 		} );
 	}
 
+	[[nodiscard]] const CortexDeliveryStats& deliveryStats() const noexcept { return deliveryStats_; }
+	[[nodiscard]] size_t stagedObservationCount() const noexcept { return stagedCount_; }
 	[[nodiscard]] size_t profileCount() const noexcept { return profiles_.size(); }
 	[[nodiscard]] size_t lastEvaluatedCount() const noexcept { return workCount_; }
 	[[nodiscard]] const SensoryCortexConfig& config() const noexcept { return cfg_; }

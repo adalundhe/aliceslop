@@ -1,5 +1,5 @@
 {
   "schema_version": 1,
-  "input_combat_hz": 240,
+  "input_control_hz": 240,
   "rigid_physics_hz": 120
 }

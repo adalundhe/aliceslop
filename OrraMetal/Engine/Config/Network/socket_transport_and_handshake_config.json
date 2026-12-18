@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "socket": {
+    "send_buffer_bytes": 262144,
+    "recv_buffer_bytes": 262144,
+    "max_datagram_bytes": 1400,
+    "mtu_payload_bytes": 1200,
+    "tx_ring_capacity": 512,
+    "rx_ring_capacity": 512,
+    "kqueue_max_events": 64,
+    "default_poll_timeout_ms": 1,
+    "enable_reuse_addr": true,
+    "ipv6_only": false,
+    "max_batch_recv_per_poll": 64,
+    "max_batch_send_per_poll": 64
+  },
+  "fragmentation": {
+    "max_message_bytes": 65536,
+    "max_fragments_per_message": 64,
+    "reassembly_slot_count": 32,
+    "reassembly_timeout_ms": 2000.0
+  },
+  "pacing": {
+    "bytes_per_second": 4194304.0,
+    "max_burst_bytes": 65536.0,
+    "enabled": true
+  },
+  "handshake": {
+    "require_cookie_challenge": true,
+    "cookie_lifetime_ms": 30000.0,
+    "cookie_secret_rotation_ms": 60000.0,
+    "handshake_timeout_ms": 5000.0,
+    "retransmit_interval_ms": 250.0,
+    "max_handshake_retries": 8,
+    "max_pending_handshakes": 128,
+    "max_handshake_payload_bytes": 256
+  },
+  "session": {
+    "rekey_after_packets": 1000000,
+    "rekey_after_ms": 120000.0,
+    "previous_epoch_grace_ms": 5000.0,
+    "anti_replay_window_bits": 64,
+    "idle_timeout_ms": 30000.0,
+    "keepalive_interval_ms": 5000.0,
+    "max_sessions": 64
+  }
+}

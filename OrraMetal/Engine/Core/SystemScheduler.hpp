@@ -12,6 +12,7 @@
 #include <exception>
 #include <functional>
 #include <limits>
+#include <optional>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -31,25 +32,29 @@ using events::SimTimeNs;
 inline constexpr size_t kMaxDomains = events::kMaxWakeDomains;
 inline constexpr SimTimeNs kNeverNs = std::numeric_limits<SimTimeNs>::max();
 
-// Canonical independent tick domains for Orra's Decima-style architecture.
+// Canonical Engine-generic independent tick domains for Orra's multi-rate scheduler.
 // Each system owns its natural simulation cadence (or 0 Hz event-driven wake)
 // instead of being jammed onto one monolithic 120 Hz lockstep loop.
+// Numeric slot IDs 0..12 remain stable across saves, event streams, and replay tapes;
+// application/product-specific domains register openly at IDs >= kFirstApplicationDomainId.
 enum class Domain : DomainId {
-	InputCombat = 0,		  // 120 Hz fixed: player intent, parry windows, sword arcs
-	RigidPhysics = 1,		  // 120 Hz fixed (w/ 240 Hz substeps): Jolt-beating multi-body solver
-	AnimationIK = 2,		  // 120 Hz fixed: Rig, TerrainIK, NodeGraph springs, powered ragdolls
-	FluidPavement = 3,		  // 60 Hz fixed (sleep-on-calm): SWE water & street film
-	AudioHaptics = 4,		  // 60 Hz fixed + event wakeup: chimes, impacts, ambience
+	InputControl = 0,		  // 120 Hz fixed: device input, control intent, action dispatch
+	RigidPhysics = 1,		  // 120 Hz fixed (w/ 240 Hz substeps): multi-body rigid dynamics
+	AnimationIK = 2,		  // 120 Hz fixed: skeletal animation, IK, procedural pose
+	FluidSimulation = 3,	  // 60 Hz fixed (sleep-on-calm): continuum & shallow-water fluid simulation
+	AudioHaptics = 4,		  // 60 Hz fixed + event wakeup: spatial audio & haptics
 	GasAtmosphere = 5,		  // 30 Hz fixed: 3D Navier-Stokes wind, smoke, vapor advection
-	AiHtnPlanning = 6,		  // 20 Hz fixed + immediate event wakeup: Herd & Individual HTN
-	ProceduralStreaming = 7,  // 15 Hz fixed + cell-crossing wakeup: StaticTiles & GPU placement readback
-	WeatherClouds = 8,		  // 10 Hz fixed + lightning wakeup: climate, Nubis3, Voxel GI ToD blend
-	ThermalEvaporation = 9,	  // 2 Hz fixed: IAPWS thermodynamics, condensation, fabric drying
-	FractureDeformation = 10, // 0 Hz event-driven: fracture bursts, structural collapse, snow/mud stamps
-	CheckpointIO = 11,		  // 0 Hz event-driven: async background checkpoint serialization
-	PresentationRender = 12,  // Variable display rate: camera optics, Hi-Z visibility, DRS, TAA
+	AiHtnPlanning = 6,		  // 20 Hz fixed + immediate event wakeup: AI planning & perception
+	ProceduralStreaming = 7,  // 15 Hz fixed + cell-crossing wakeup: world streaming & placement
+	WeatherClouds = 8,		  // 10 Hz fixed + wakeup: sky, clouds & environment climate
+	ThermalTransfer = 9,	  // 2 Hz fixed: thermodynamics, heat transfer & phase change
+	FractureDeformation = 10, // 0 Hz event-driven: fracture bursts, structural collapse, deformation
+	CheckpointIO = 11,		  // 0 Hz event-driven: async background persistence serialization
+	PresentationRender = 12,  // Variable display rate: camera optics, visibility, DRS, presentation
 	Count = 13
 };
+
+inline constexpr DomainId kFirstApplicationDomainId = static_cast<DomainId>( Domain::Count );
 
 constexpr DomainId domainId( Domain d ) noexcept {
 	return static_cast<DomainId>( d );
@@ -65,11 +70,12 @@ template <class EmitList, class ConsumeList> struct DomainContract {
 
 // Resource access bitmask for conflict-free parallel DAG execution of domains
 // whose independent clocks coincide at the same causal timestamp.
+// Bits 0..15 are Engine-generic resources; bits 16..63 are open for application-registered resources.
 enum class Resource : uint64_t {
 	None = 0,
 	EntityStructure = 1ull << 0,
-	PlayerState = 1ull << 1,
-	CombatState = 1ull << 2,
+	InputState = 1ull << 1,
+	ControlState = 1ull << 2,
 	RigidBodies = 1ull << 3,
 	AnimationPose = 1ull << 4,
 	FluidField = 1ull << 5,
@@ -84,6 +90,14 @@ enum class Resource : uint64_t {
 	RenderState = 1ull << 14,
 	All = ~uint64_t( 0 )
 };
+
+inline constexpr uint32_t kFirstApplicationResourceBit = 16u;
+
+[[nodiscard]] constexpr uint64_t applicationResourceBit( uint32_t appBitIndex ) noexcept {
+	return ( appBitIndex < ( 64u - kFirstApplicationResourceBit ) )
+			   ? ( uint64_t( 1 ) << ( kFirstApplicationResourceBit + appBitIndex ) )
+			   : 0ull;
+}
 
 constexpr uint64_t mask( Resource r ) noexcept {
 	return static_cast<uint64_t>( r );
@@ -130,9 +144,10 @@ enum class TickMode : uint8_t {
 };
 
 enum class TickAction : uint8_t {
-	Continue,	 // Schedule next periodic tick (or return to sleep if EventDriven)
-	Sleep,		 // Put periodic domain to sleep until woken by a subscribed EventBus event or wake()
-	DeferToNext, // Schedule at explicitNextNs
+	Continue,	 // Schedule next periodic tick (or return to sleep if EventDriven; active every frame if VariableFrame)
+	Sleep,		 // Put periodic or VariableFrame domain to sleep until woken by a subscribed EventBus event or wake()
+	DeferToNext, // Schedule at explicitNextNs (absolute simulation timestamp)
+	DeferAfter,	 // Schedule after explicitNextNs delay from the current tick timestamp
 };
 
 struct TickOutcome {
@@ -142,6 +157,9 @@ struct TickOutcome {
 	static constexpr TickOutcome keepRunning() noexcept { return { TickAction::Continue, kNeverNs }; }
 	static constexpr TickOutcome sleepUntilEvent() noexcept { return { TickAction::Sleep, kNeverNs }; }
 	static constexpr TickOutcome wakeAt( SimTimeNs ns ) noexcept { return { TickAction::DeferToNext, ns }; }
+	static constexpr TickOutcome wakeAfter( SimTimeNs delayNs ) noexcept {
+		return { TickAction::DeferAfter, delayNs };
+	}
 };
 
 enum class TickErrorKind : uint8_t {
@@ -184,17 +202,17 @@ struct SystemSchedulerConfig {
 	bool allowParallel = true;
 	bool measureCpuTelemetry = false;
 	double ewmaAlpha = 0.125;
-	uint32_t inputCombatHz = 120u;
+	uint32_t inputControlHz = 120u;
 	uint32_t rigidPhysicsHz = 120u;
 	uint32_t rigidPhysicsSubsteps = 2u;
 	uint32_t animationIkHz = 120u;
-	uint32_t fluidPavementHz = 60u;
+	uint32_t fluidSimulationHz = 60u;
 	uint32_t audioHapticsHz = 60u;
 	uint32_t gasAtmosphereHz = 30u;
 	uint32_t aiHtnPlanningHz = 20u;
 	uint32_t proceduralStreamingHz = 15u;
 	uint32_t weatherCloudsHz = 10u;
-	uint32_t thermalEvaporationHz = 2u;
+	uint32_t thermalTransferHz = 2u;
 	uint32_t defaultMaxCatchUpSteps = 4u;
 	uint32_t maxCausalIterations = 4096u;
 	uint32_t maxDomains = static_cast<uint32_t>( kMaxDomains );
@@ -208,17 +226,17 @@ struct SystemSchedulerConfig {
 		cfg.measureCpuTelemetry = r.requireBool( "measure_cpu_telemetry" );
 		cfg.ewmaAlpha = r.requireDouble( "ewma_alpha", 1e-9, 1.0 );
 		constexpr uint32_t kMaxHz = 1'000'000'000u;
-		cfg.inputCombatHz = r.requireUintAtLeast( "input_combat_hz", 1u, kMaxHz );
+		cfg.inputControlHz = r.requireUintAtLeast( "input_control_hz", 1u, kMaxHz );
 		cfg.rigidPhysicsHz = r.requireUintAtLeast( "rigid_physics_hz", 1u, kMaxHz );
 		cfg.rigidPhysicsSubsteps = r.requireUintAtLeast( "rigid_physics_substeps", 1u );
 		cfg.animationIkHz = r.requireUintAtLeast( "animation_ik_hz", 1u, kMaxHz );
-		cfg.fluidPavementHz = r.requireUintAtLeast( "fluid_pavement_hz", 1u, kMaxHz );
+		cfg.fluidSimulationHz = r.requireUintAtLeast( "fluid_simulation_hz", 1u, kMaxHz );
 		cfg.audioHapticsHz = r.requireUintAtLeast( "audio_haptics_hz", 1u, kMaxHz );
 		cfg.gasAtmosphereHz = r.requireUintAtLeast( "gas_atmosphere_hz", 1u, kMaxHz );
 		cfg.aiHtnPlanningHz = r.requireUintAtLeast( "ai_htn_planning_hz", 1u, kMaxHz );
 		cfg.proceduralStreamingHz = r.requireUintAtLeast( "procedural_streaming_hz", 1u, kMaxHz );
 		cfg.weatherCloudsHz = r.requireUintAtLeast( "weather_clouds_hz", 1u, kMaxHz );
-		cfg.thermalEvaporationHz = r.requireUintAtLeast( "thermal_evaporation_hz", 1u, kMaxHz );
+		cfg.thermalTransferHz = r.requireUintAtLeast( "thermal_transfer_hz", 1u, kMaxHz );
 		cfg.defaultMaxCatchUpSteps = r.requireUintAtLeast( "default_max_catch_up_steps", 1u );
 		cfg.maxCausalIterations = r.requireUintAtLeast( "max_causal_iterations", 1u );
 		cfg.maxDomains = r.requireUintAtLeast( "max_domains", 1u, 65535u );
@@ -271,6 +289,39 @@ template <class T, class F> [[nodiscard]] auto inTick( fx::Effect<T, EventError,
 [[nodiscard]] inline auto wakeAtEffect( SimTimeNs ns ) {
 	return fx::succeed<TickError, TickEnv>( TickOutcome::wakeAt( ns ) );
 }
+[[nodiscard]] inline auto wakeAfterEffect( SimTimeNs delayNs ) {
+	return fx::succeed<TickError, TickEnv>( TickOutcome::wakeAfter( delayNs ) );
+}
+
+inline constexpr size_t kMaxInlineSummaryErrors = 8;
+
+struct PresentationDomainOutcome {
+	DomainId domain = 0;
+	bool executed = false;
+	bool skippedSleeping = false;
+	bool wokenByEvent = false;
+	bool asleepAfter = false;
+	bool failed = false;
+	TickAction action = TickAction::Continue;
+	TickError error{};
+};
+
+struct PresentationSummary {
+	uint32_t domainsExecuted = 0;
+	uint32_t domainsSkippedSleeping = 0;
+	uint32_t eventWakeups = 0;
+	uint32_t eventsCommitted = 0;
+	uint32_t domainsWoken = 0;
+	uint32_t effectErrors = 0;
+	uint32_t outcomeCount = 0;
+	std::array<PresentationDomainOutcome, kMaxInlineSummaryErrors> outcomes{};
+
+	void recordOutcome( const PresentationDomainOutcome& o ) noexcept {
+		if ( outcomeCount < kMaxInlineSummaryErrors )
+			outcomes[outcomeCount] = o;
+		++outcomeCount;
+	}
+};
 
 struct DomainStats {
 	uint64_t ticksExecuted = 0;
@@ -294,6 +345,15 @@ struct AdvanceSummary {
 	uint32_t domainsWoken = 0;
 	uint32_t effectErrors = 0;
 	SimTimeNs simTimeNs = 0;
+	uint32_t failureCount = 0;
+	std::array<TickError, kMaxInlineSummaryErrors> failures{};
+	PresentationSummary presentation{};
+
+	void recordFailure( const TickError& err ) noexcept {
+		if ( failureCount < kMaxInlineSummaryErrors )
+			failures[failureCount] = err;
+		++failureCount;
+	}
 };
 
 struct CausalEdge {
@@ -408,9 +468,10 @@ class SystemScheduler {
 		}
 	};
 
-	// Immutable during waves: domain config and erased effect body.
+	// Immutable during waves: domain config, cold owned name storage, and erased effect body.
 	struct ColdEntry {
 		DomainConfig config{};
+		std::string ownedName{};
 		TickEffect effect{};
 		bool registered = false;
 	};
@@ -439,8 +500,10 @@ class SystemScheduler {
 	std::vector<DomainId> activeList{}; // Lazily sorted by (priority, id) on advanceTo / runPresentation
 	bool tablesDirty_ = false;
 	DomainBitset registeredMask{};
+	DomainBitset allocatedAppMask_{};
 	DomainBitset scheduledMask{};
 	DomainBitset presentationMask{};
+	std::vector<std::string> allocatedAppNames_{};
 	size_t activeCount = 0;
 	SimTimeNs currentTimeNs = 0;
 	EventBus* bus = nullptr;
@@ -489,8 +552,10 @@ class SystemScheduler {
 		activeList.assign( domainCapacity, DomainId( 0 ) );
 		tablesDirty_ = false;
 		registeredMask.init( domainCapacity );
+		allocatedAppMask_.init( domainCapacity );
 		scheduledMask.init( domainCapacity );
 		presentationMask.init( domainCapacity );
+		allocatedAppNames_.assign( domainCapacity, std::string{} );
 		domains.resize( domainCapacity );
 		workers.resize( domainCapacity );
 
@@ -515,7 +580,7 @@ class SystemScheduler {
 
 	SimTimeNs computeEarliestDue( DomainId id ) const noexcept {
 		const auto& e = domains[id];
-		if ( !e.registered || e.config.mode == TickMode::VariableFrame )
+		if ( !e.registered )
 			return kNeverNs;
 		const auto& w = workers[id];
 		// While an asyncIOLane domain executes off-thread, never read its worker-mutated
@@ -523,6 +588,9 @@ class SystemScheduler {
 		// eventWakeNs stay race-free and ensure periodic deadlines are never skipped.
 		if ( inFlightIoMask_.test( id ) )
 			return std::min( inFlightPeriodicDeadline_[id], w.eventWakeNs );
+		// VariableFrame domains are excluded from scheduledMask (so advanceTo() never ticks
+		// them early), while still tracking deferred wake deadlines and EventBus wakeups here
+		// so runPresentation() honours sleepUntilEvent()/wakeAt()/wakeAfter() with zero polling.
 		const SimTimeNs p = w.asleep ? kNeverNs : w.nextPeriodicNs;
 		return std::min( p, w.eventWakeNs );
 	}
@@ -659,6 +727,10 @@ class SystemScheduler {
 		} else if ( outcome.action == TickAction::DeferToNext && outcome.explicitNextNs != kNeverNs ) {
 			w.asleep = false;
 			w.nextPeriodicNs = std::max( outcome.explicitNextNs, atNs + 1 );
+		} else if ( outcome.action == TickAction::DeferAfter ) {
+			const SimTimeNs delay = std::max<SimTimeNs>( 1, outcome.explicitNextNs );
+			w.asleep = false;
+			w.nextPeriodicNs = ( delay >= kNeverNs - atNs ) ? ( kNeverNs - 1 ) : ( atNs + delay );
 		} else {
 			if ( e.config.mode == TickMode::EventDriven ) {
 				w.asleep = true;
@@ -782,7 +854,7 @@ class SystemScheduler {
 		return syncCommitCount;
 	}
 
-	uint32_t commitDomainResult( DomainId id ) const {
+	uint32_t commitDomainResult( DomainId id, AdvanceSummary* summary = nullptr ) const {
 		auto& w = workers[id];
 		const SimTimeNs due = computeEarliestDue( id );
 		dueTime[id] = due;
@@ -792,10 +864,16 @@ class SystemScheduler {
 			const uint32_t stored = w.waveErrorStored;
 			w.waveErrorCount = 0;
 			w.waveErrorStored = 0;
-			if ( errorHandler ) {
-				for ( uint32_t k = 0; k < stored; ++k )
+			for ( uint32_t k = 0; k < stored; ++k ) {
+				if ( summary )
+					summary->recordFailure( w.waveErrors[k] );
+				if ( errorHandler )
 					errorHandler( w.waveErrors[k] );
-				for ( const auto& extraErr : w.overflowWaveErrors )
+			}
+			for ( const auto& extraErr : w.overflowWaveErrors ) {
+				if ( summary )
+					summary->recordFailure( extraErr );
+				if ( errorHandler )
 					errorHandler( extraErr );
 			}
 			w.overflowWaveErrors.clear();
@@ -804,7 +882,8 @@ class SystemScheduler {
 	}
 
 	// Owner-thread post-wave commit: syncs hot dueTime[] and drains errorHandler in exact (priority, id) order.
-	uint32_t commitWaveResults( const DomainId* wave, uint32_t waveCount ) const {
+	uint32_t commitWaveResults( const DomainId* wave, uint32_t waveCount,
+								AdvanceSummary* summary = nullptr ) const {
 		uint32_t waveErrors = 0;
 		for ( uint32_t j = 0; j < waveCount; ++j ) {
 			const DomainId id = wave[j];
@@ -820,10 +899,16 @@ class SystemScheduler {
 				const uint32_t stored = w.waveErrorStored;
 				w.waveErrorCount = 0;
 				w.waveErrorStored = 0;
-				if ( errorHandler ) {
-					for ( uint32_t k = 0; k < stored; ++k )
+				for ( uint32_t k = 0; k < stored; ++k ) {
+					if ( summary )
+						summary->recordFailure( w.waveErrors[k] );
+					if ( errorHandler )
 						errorHandler( w.waveErrors[k] );
-					for ( const auto& extraErr : w.overflowWaveErrors )
+				}
+				for ( const auto& extraErr : w.overflowWaveErrors ) {
+					if ( summary )
+						summary->recordFailure( extraErr );
+					if ( errorHandler )
 						errorHandler( extraErr );
 				}
 				w.overflowWaveErrors.clear();
@@ -874,7 +959,7 @@ class SystemScheduler {
 					outErr = std::current_exception();
 			}
 		}
-		const uint32_t errs = commitDomainResult( id );
+		const uint32_t errs = commitDomainResult( id, summary );
 		if ( summary )
 			summary->effectErrors += errs;
 	}
@@ -1005,13 +1090,13 @@ public:
 
 	~SystemScheduler() noexcept {
 		try {
-			flushAsyncIOImpl();
+			drainPendingWork();
 		} catch ( ... ) {
 		}
 	}
 
 	void flushAsyncIO() { flushAsyncIOImpl(); }
-	void shutdown() { flushAsyncIOImpl(); }
+	void shutdown() { drainPendingWork(); }
 	bool hasInFlightAsyncIO() const noexcept { return activeInFlightIoCount_ > 0u; }
 
 	void setParallelExecution( bool enable ) {
@@ -1044,18 +1129,32 @@ public:
 	template <class EffectOrFn> void registerEffectDomain( const DomainConfig& cfg, EffectOrFn&& tickEffect ) {
 		if ( cfg.id >= domainCapacity )
 			throw std::out_of_range( "DomainId exceeds configured max_domains" );
+		if ( !cfg.name.empty() ) {
+			const std::string_view existingOwner = domainName( cfg.id );
+			if ( cfg.id >= kFirstApplicationDomainId && !existingOwner.empty() && existingOwner != cfg.name ) {
+				throw std::invalid_argument( "DomainId belongs to a different domain" );
+			}
+		}
 		if ( activeInFlightIoCount_ > 0u ) [[unlikely]]
 			flushAsyncIOImpl();
 		auto& e = domains[cfg.id];
+		const bool replacingSameDomain = e.registered && ( e.ownedName == cfg.name );
+		const SimTimeNs preservedEventWakeNs = replacingSameDomain ? workers[cfg.id].eventWakeNs : kNeverNs;
 		if ( !e.registered ) {
 			activeList[activeCount++] = cfg.id;
 		}
 		e = {};
 		e.config = cfg;
+		e.ownedName.assign( cfg.name );
+		e.config.name = e.ownedName;
 		if ( e.config.maxCatchUpSteps == 0u )
 			e.config.maxCatchUpSteps = defaultMaxCatchUpSteps;
 		e.effect = TickEffect( std::forward<EffectOrFn>( tickEffect ) );
 		e.registered = true;
+		if ( cfg.id >= kFirstApplicationDomainId ) {
+			allocatedAppMask_.set( cfg.id );
+			allocatedAppNames_[cfg.id] = e.ownedName;
+		}
 
 		domainAccess[cfg.id] = DomainAccess{
 			e.config.reads,
@@ -1081,6 +1180,7 @@ public:
 		w.epochOriginNs = currentTimeNs;
 		w.lastTickNs = currentTimeNs;
 		w.asleep = cfg.startAsleep || ( cfg.mode == TickMode::EventDriven );
+		w.eventWakeNs = preservedEventWakeNs;
 		if ( !w.asleep && cfg.rate.isPeriodic() && cfg.mode != TickMode::VariableFrame ) {
 			w.periodicStepIndex = 1;
 			w.nextPeriodicNs = w.epochOriginNs + cfg.rate.timeForTick( 1 );
@@ -1099,24 +1199,237 @@ public:
 		registerEffectDomain( cfg, std::forward<EffectOrFn>( tickEffect ) );
 	}
 
+	// Central domain identity resolver: validates explicit IDs before any EventBus channel
+	// subscription or wake-mask mutation, and allocates default worker IDs deterministically
+	// via the scheduler's shared name allocator independent of registration order.
+	[[nodiscard]] DomainId resolveApplicationDomain( std::string_view name,
+													 DomainId requested = engine::events::kGlobalDomain ) {
+		if ( name.empty() )
+			throw std::invalid_argument( "Worker domain name must be non-empty" );
+		if ( requested == engine::events::kGlobalDomain )
+			return allocateApplicationDomain( name );
+		if ( requested >= domainCapacity )
+			throw std::out_of_range( "Worker DomainId exceeds configured max_domains" );
+		const std::string_view owner = domainName( requested );
+		if ( !owner.empty() && owner != name )
+			throw std::invalid_argument( "Worker DomainId belongs to a different domain" );
+		if ( const auto existing = findDomainId( name ); existing.has_value() && *existing != requested )
+			throw std::invalid_argument( "Worker domain name is already bound to a different DomainId" );
+		return requested;
+	}
+
+	// Cleanly unregisters a domain, draining in-flight async I/O and removing its EventBus wake bits
+	// so no orphaned wakeups or stale application domain reservations remain.
+	bool unregisterDomain( DomainId id ) {
+		if ( id >= domainCapacity )
+			return false;
+		if ( activeInFlightIoCount_ > 0u ) [[unlikely]]
+			flushAsyncIOImpl();
+		const bool wasRegistered = registeredMask.test( id );
+		const bool wasAllocated = ( id >= kFirstApplicationDomainId ) && allocatedAppMask_.test( id );
+		if ( !wasRegistered && !wasAllocated )
+			return false;
+		if ( bus != nullptr ) {
+			bus->clearDomainWakes( id );
+		}
+		if ( wasRegistered ) {
+			for ( size_t i = 0u; i < activeCount; ++i ) {
+				if ( activeList[i] == id ) {
+					activeList[i] = activeList[activeCount - 1u];
+					--activeCount;
+					break;
+				}
+			}
+			domains[id] = {};
+			workers[id] = {};
+			domainAccess[id] = {};
+			dueTime[id] = kNeverNs;
+			inFlightPeriodicDeadline_[id] = kNeverNs;
+			registeredMask.reset( id );
+			scheduledMask.reset( id );
+			presentationMask.reset( id );
+			tablesDirty_ = true;
+		}
+		if ( id >= kFirstApplicationDomainId ) {
+			allocatedAppMask_.reset( id );
+			allocatedAppNames_[id].clear();
+		}
+		return true;
+	}
+
+	bool unregisterDomain( Domain d ) { return unregisterDomain( domainId( d ) ); }
+
+	// Open application-boundary domain allocation & registration (IDs >= kFirstApplicationDomainId).
+	// Idempotent by name so application composition roots obtain deterministic, save/replay-stable IDs.
+	[[nodiscard]] DomainId allocateApplicationDomain( std::string_view name ) {
+		if ( name.empty() )
+			throw std::invalid_argument( "Application domain name must be non-empty" );
+		for ( DomainId id = kFirstApplicationDomainId; id < domainCapacity; ++id ) {
+			if ( allocatedAppMask_.test( id ) && allocatedAppNames_[id] == name )
+				return id;
+		}
+		for ( DomainId id = kFirstApplicationDomainId; id < domainCapacity; ++id ) {
+			if ( !allocatedAppMask_.test( id ) && !registeredMask.test( id ) ) {
+				allocatedAppMask_.set( id );
+				allocatedAppNames_[id].assign( name );
+				return id;
+			}
+		}
+		throw std::out_of_range( "No free application domain slots remaining within configured max_domains" );
+	}
+
+	template <class EffectOrFn>
+	DomainId registerApplicationDomain( std::string_view name, DomainConfig cfg, EffectOrFn&& tickEffect ) {
+		if ( name.empty() )
+			throw std::invalid_argument( "Application domain name must be non-empty" );
+		if ( cfg.id == engine::events::kGlobalDomain || cfg.id < kFirstApplicationDomainId ) {
+			cfg.id = allocateApplicationDomain( name );
+		} else {
+			cfg.id = resolveApplicationDomain( name, cfg.id );
+		}
+		cfg.name = name;
+		registerEffectDomain( cfg, std::forward<EffectOrFn>( tickEffect ) );
+		return cfg.id;
+	}
+
 	// Contract-verified registration: pre-registers all Emitted/Consumed channels and
 	// auto-wires event-driven wakeups for EventDriven or startAsleep domains!
 	template <class Contract, class EffectOrFn>
-	void registerContractDomain( Domain d, DomainConfig cfg, EffectOrFn&& tickEffect ) {
-		cfg.id = domainId( d );
+	void registerContractDomain( DomainId id, DomainConfig cfg, EffectOrFn&& tickEffect ) {
+		if ( id >= domainCapacity )
+			throw std::out_of_range( "DomainId exceeds configured max_domains" );
+		if ( !cfg.name.empty() && id >= kFirstApplicationDomainId ) {
+			(void)resolveApplicationDomain( cfg.name, id );
+		}
+		cfg.id = id;
 		registerEmittedChannels( typename Contract::Emitted{} );
 		const bool autoWake = cfg.startAsleep || ( cfg.mode == TickMode::EventDriven );
 		bindConsumedChannels( cfg.id, autoWake, typename Contract::Consumed{} );
 		registerEffectDomain( cfg, std::forward<EffectOrFn>( tickEffect ) );
 	}
 
+	template <class Contract, class EffectOrFn>
+	void registerContractDomain( Domain d, DomainConfig cfg, EffectOrFn&& tickEffect ) {
+		registerContractDomain<Contract>( domainId( d ), std::move( cfg ),
+										  std::forward<EffectOrFn>( tickEffect ) );
+	}
+
+	template <class Contract, class EffectOrFn>
+	DomainId registerApplicationContractDomain( std::string_view name, DomainConfig cfg,
+												EffectOrFn&& tickEffect ) {
+		if ( name.empty() )
+			throw std::invalid_argument( "Application domain name must be non-empty" );
+		if ( cfg.id == engine::events::kGlobalDomain || cfg.id < kFirstApplicationDomainId ) {
+			cfg.id = allocateApplicationDomain( name );
+		} else {
+			cfg.id = resolveApplicationDomain( name, cfg.id );
+		}
+		cfg.name = name;
+		registerContractDomain<Contract>( cfg.id, std::move( cfg ), std::forward<EffectOrFn>( tickEffect ) );
+		return cfg.id;
+	}
+
+	[[nodiscard]] std::optional<DomainId> findDomainId( std::string_view name ) const noexcept {
+		for ( DomainId id = 0; id < domainCapacity; ++id ) {
+			if ( registeredMask.test( id ) && domains[id].config.name == name )
+				return id;
+			if ( id >= kFirstApplicationDomainId && allocatedAppMask_.test( id ) && allocatedAppNames_[id] == name )
+				return id;
+		}
+		return std::nullopt;
+	}
+
+	[[nodiscard]] std::string_view domainName( DomainId id ) const noexcept {
+		if ( id < domainCapacity && registeredMask.test( id ) )
+			return domains[id].config.name;
+		if ( id >= kFirstApplicationDomainId && id < domainCapacity && allocatedAppMask_.test( id ) )
+			return allocatedAppNames_[id];
+		return {};
+	}
+
+	[[nodiscard]] bool isRegistered( DomainId id ) const noexcept {
+		return id < domainCapacity && registeredMask.test( id );
+	}
+	[[nodiscard]] bool isRegistered( Domain d ) const noexcept { return isRegistered( domainId( d ) ); }
+
+	[[nodiscard]] bool isAsleep( DomainId id ) const noexcept {
+		return id < domainCapacity && registeredMask.test( id ) && workers[id].asleep;
+	}
+	[[nodiscard]] bool isAsleep( Domain d ) const noexcept { return isAsleep( domainId( d ) ); }
+
+	[[nodiscard]] SimTimeNs nextDueNs( DomainId id ) const noexcept {
+		return ( id < domainCapacity && registeredMask.test( id ) ) ? dueTime[id] : kNeverNs;
+	}
+	[[nodiscard]] SimTimeNs nextDueNs( Domain d ) const noexcept { return nextDueNs( domainId( d ) ); }
+
 	// Explicit causal event-edge wiring with GraphViz/telemetry introspection.
 	template <class Payload, size_t Capacity = events::detail::defaultCapacity<Payload>()>
-	void wireEvent( Domain producer, Domain consumer, std::string_view label, bool wakeConsumer = true ) {
+	void wireEvent( DomainId producer, DomainId consumer, std::string_view label, bool wakeConsumer = true ) {
 		bus->registerEvent<Payload, Capacity>();
 		if ( wakeConsumer )
-			bus->wakeDomainOn<Payload, Capacity>( domainId( consumer ) );
-		edges.push_back( { domainId( producer ), domainId( consumer ), label, wakeConsumer } );
+			bus->wakeDomainOn<Payload, Capacity>( consumer );
+		edges.push_back( { producer, consumer, label, wakeConsumer } );
+	}
+
+	template <class Payload, size_t Capacity = events::detail::defaultCapacity<Payload>()>
+	void wireEvent( Domain producer, Domain consumer, std::string_view label, bool wakeConsumer = true ) {
+		wireEvent<Payload, Capacity>( domainId( producer ), domainId( consumer ), label, wakeConsumer );
+	}
+
+	// Apply a FlushWakeup returned by EventBus::publishImmediate() (handles both < 64 and >= 64 DomainIds,
+	// including sleeping VariableFrame presentation domains).
+	uint32_t applyWakeup( const events::FlushWakeup& wakeup ) {
+		if ( wakeup.committedCount == 0u )
+			return 0u;
+		uint32_t woken = 0u;
+		wakeup.forEachWakeDomain( [&]( DomainId dom, SimTimeNs eventNs ) {
+			if ( dom >= domainCapacity || !registeredMask.test( dom ) )
+				return;
+			auto& w = workers[dom];
+			const SimTimeNs targetNs = std::max( eventNs, currentTimeNs );
+			if ( targetNs < w.eventWakeNs ) {
+				w.eventWakeNs = targetNs;
+				const SimTimeNs due = computeEarliestDue( dom );
+				dueTime[dom] = due;
+				if ( !inFlightIoMask_.test( dom ) )
+					w.stats.nextDueNs = due;
+				++woken;
+			}
+		} );
+		return woken;
+	}
+
+	// Public scheduler-aware flush for staged EventBus::tryPublish() events.
+	uint32_t flushPendingEvents( uint32_t* outCommitted = nullptr ) {
+		return flushAndWake( currentTimeNs, outCommitted, nullptr );
+	}
+
+	// Deterministic teardown drain: joins all in-flight async I/O lanes and flushes all staged EventBus events.
+	void drainPendingWork() {
+		if ( activeInFlightIoCount_ > 0u ) [[unlikely]]
+			flushAsyncIOImpl( nullptr );
+		(void)flushAndWake( currentTimeNs, nullptr, nullptr );
+	}
+
+	// Immediately commits an event at currentTimeNs AND wakes every subscribed EventDriven / sleeping domain
+	// (including VariableFrame and high DomainIds >= 64) so ordered consumers execute at the causal timestamp.
+	template <class Payload, size_t Capacity = events::detail::defaultCapacity<Payload>()>
+	uint32_t publishImmediateAndWake( DomainId sourceDomain, const Payload& payload, ecs::Entity target = {},
+									  uint32_t flags = 0 ) {
+		if ( !bus )
+			return 0u;
+		if ( activeInFlightBusIoCount_ > 0u ) [[unlikely]]
+			joinBusUsingAsyncIO();
+		const events::FlushWakeup wakeup =
+			bus->publishImmediate<Payload, Capacity>( currentTimeNs, sourceDomain, payload, target, flags );
+		(void)applyWakeup( wakeup );
+		return wakeup.committedCount;
+	}
+
+	template <class Payload, size_t Capacity = events::detail::defaultCapacity<Payload>()>
+	uint32_t publishImmediateAndWake( Domain sourceDomain, const Payload& payload, ecs::Entity target = {},
+									  uint32_t flags = 0 ) {
+		return publishImmediateAndWake<Payload, Capacity>( domainId( sourceDomain ), payload, target, flags );
 	}
 
 	template <class Payload, size_t Capacity = events::detail::defaultCapacity<Payload>()>
@@ -1178,7 +1491,16 @@ public:
 
 	AdvanceSummary stepFrame( SimTimeNs frameDtNs ) {
 		AdvanceSummary summary = advanceBy( frameDtNs );
-		runPresentation( frameDtNs );
+		summary.presentation = runPresentation( frameDtNs );
+		summary.eventsCommitted += summary.presentation.eventsCommitted;
+		summary.domainsWoken += summary.presentation.domainsWoken;
+		summary.effectErrors += summary.presentation.effectErrors;
+		const uint32_t nOut =
+			std::min<uint32_t>( summary.presentation.outcomeCount, uint32_t( kMaxInlineSummaryErrors ) );
+		for ( uint32_t i = 0; i < nOut; ++i ) {
+			if ( summary.presentation.outcomes[i].failed )
+				summary.recordFailure( summary.presentation.outcomes[i].error );
+		}
 		return summary;
 	}
 
@@ -1337,14 +1659,15 @@ public:
 					const uint32_t syncCommitCount =
 						dispatchParallelWave( waveScratch.data(), waveCount, execNs, waveEventWakeMaskScratch );
 					if ( syncCommitCount > 0u )
-						summary.effectErrors += commitWaveResults( syncCommitScratch.data(), syncCommitCount );
+						summary.effectErrors +=
+							commitWaveResults( syncCommitScratch.data(), syncCommitCount, &summary );
 				} else {
 					for ( uint32_t j = 0; j < waveCount; ++j ) {
 						const DomainId id = waveScratch[j];
 						const bool byEvent = waveEventWakeMaskScratch.test( id );
 						executeOneDomain( id, execNs, byEvent );
 					}
-					summary.effectErrors += commitWaveResults( waveScratch.data(), waveCount );
+					summary.effectErrors += commitWaveResults( waveScratch.data(), waveCount, &summary );
 				}
 
 				summary.totalTicks += waveCount;
@@ -1373,10 +1696,12 @@ public:
 		}
 
 		if ( budgetExhausted ) {
+			const TickError budgetErr{ TickErrorKind::BudgetExceeded, EventError::HandlerFault, exhaustedDomain,
+									   maxCausalIters };
 			++summary.effectErrors;
+			summary.recordFailure( budgetErr );
 			if ( errorHandler ) {
-				errorHandler( TickError{ TickErrorKind::BudgetExceeded, EventError::HandlerFault,
-										 exhaustedDomain, maxCausalIters } );
+				errorHandler( budgetErr );
 			}
 			summary.simTimeNs = currentTimeNs;
 			return summary;
@@ -1386,36 +1711,100 @@ public:
 		return summary;
 	}
 
-	void runPresentation( SimTimeNs frameDtNs ) {
+	PresentationSummary runPresentation( SimTimeNs frameDtNs ) {
 		ensureSchedulingTablesReady();
+		PresentationSummary pres{};
 		if ( activeInFlightIoCount_ > 0u ) [[unlikely]]
 			reapCompletedAsyncIO( nullptr );
+
+		// Pre-flush staged EventBus::tryPublish() events so sleeping VariableFrame domains
+		// wake cleanly at the presentation boundary before readiness is evaluated.
+		pres.domainsWoken += flushAndWake( currentTimeNs, &pres.eventsCommitted, nullptr );
+
 		if ( presentationMask.any() ) {
 			for ( size_t i = 0; i < activeCount; ++i ) {
 				const DomainId id = activeList[i];
 				if ( !presentationMask.test( id ) )
 					continue;
-				if ( activeInFlightIoCount_ > 0u ) [[unlikely]]
-					joinConflictingAsyncIO( &id, 1u, nullptr );
 				const auto& e = domains[id];
 				auto& w = workers[id];
+
+				const bool wokenByEvent = ( w.eventWakeNs <= currentTimeNs );
+				const bool deferredDue =
+					( !w.asleep && w.nextPeriodicNs != kNeverNs && w.nextPeriodicNs <= currentTimeNs );
+				const bool activeEveryFrame = ( !w.asleep && w.nextPeriodicNs == kNeverNs );
+				if ( !wokenByEvent && !deferredDue && !activeEveryFrame ) {
+					++pres.domainsSkippedSleeping;
+					pres.recordOutcome( PresentationDomainOutcome{
+						id, false, true, false, w.asleep, false,
+						w.asleep ? TickAction::Sleep : TickAction::DeferToNext, TickError{} } );
+					continue;
+				}
+
+				if ( activeInFlightIoCount_ > 0u ) [[unlikely]]
+					joinConflictingAsyncIO( &id, 1u, nullptr );
+
+				const bool wasAsleep = w.asleep;
+				if ( wokenByEvent )
+					w.eventWakeNs = kNeverNs;
+
 				const TickClockView clockView{
 					e.config.id, currentTimeNs, frameDtNs, double( frameDtNs ) * 1e-9, w.stats.ticksExecuted, 0,
-					1,			 false,			this };
-				const EventRuntime eventRt{ bus, currentTimeNs, e.config.id, 0 };
+					1,			 wokenByEvent,	this };
+				const EventRuntime eventRt{ domainAccess[id].usesEventBus ? bus : nullptr, currentTimeNs,
+											e.config.id, 0 };
 				auto res = e.effect.run( fx::makeEnv( clockView, eventRt ) );
-				if ( !res ) {
+
+				TickOutcome outcome = wasAsleep ? TickOutcome::sleepUntilEvent() : TickOutcome::keepRunning();
+				bool failed = false;
+				TickError err{};
+				if ( res ) {
+					outcome = res.value();
+				} else {
+					failed = true;
+					err = res.error();
 					++w.stats.effectErrors;
+					++pres.effectErrors;
 					if ( errorHandler )
-						errorHandler( res.error() );
+						errorHandler( err );
 				}
+
 				w.lastTickNs = currentTimeNs;
 				w.hasRun = true;
 				++w.stats.ticksExecuted;
 				w.stats.lastTickNs = currentTimeNs;
+				if ( wokenByEvent ) {
+					++w.stats.eventWakeups;
+					++pres.eventWakeups;
+				}
+				++pres.domainsExecuted;
+
+				if ( outcome.action == TickAction::Sleep ) {
+					w.asleep = true;
+					w.nextPeriodicNs = kNeverNs;
+				} else if ( outcome.action == TickAction::DeferToNext && outcome.explicitNextNs != kNeverNs ) {
+					w.asleep = false;
+					w.nextPeriodicNs = std::max( outcome.explicitNextNs, currentTimeNs + 1 );
+				} else if ( outcome.action == TickAction::DeferAfter ) {
+					const SimTimeNs delay = std::max<SimTimeNs>( 1, outcome.explicitNextNs );
+					w.asleep = false;
+					w.nextPeriodicNs = ( delay >= kNeverNs - currentTimeNs ) ? ( kNeverNs - 1 ) : ( currentTimeNs + delay );
+				} else {
+					w.asleep = false;
+					w.nextPeriodicNs = kNeverNs;
+				}
+				w.stats.asleep = w.asleep;
+				const SimTimeNs due = computeEarliestDue( id );
+				dueTime[id] = due;
+				w.stats.nextDueNs = due;
+
+				pres.recordOutcome( PresentationDomainOutcome{
+					id, true, false, wokenByEvent, w.asleep, failed, outcome.action, err } );
 			}
 		}
-		flushAndWake( currentTimeNs );
+
+		pres.domainsWoken += flushAndWake( currentTimeNs, &pres.eventsCommitted, nullptr );
+		return pres;
 	}
 
 	double alpha( DomainId domain ) const {
@@ -1565,16 +1954,16 @@ public:
 			return cfg.defaultMaxCatchUpSteps != 4u ? cfg.defaultMaxCatchUpSteps : domainDefault;
 		};
 		switch ( d ) {
-			case Domain::InputCombat:
+			case Domain::InputControl:
 				return { domainId( d ),
-						 "InputCombat",
+						 "InputControl",
 						 TickMode::FixedRate,
-						 TickRate::hz( cfg.inputCombatHz ),
+						 TickRate::hz( cfg.inputControlHz ),
 						 1,
 						 catchUp( 4u ),
 						 10,
 						 mask( Resource::RigidBodies ),
-						 Resource::PlayerState | Resource::CombatState,
+						 Resource::InputState | Resource::ControlState,
 						 false,
 						 true,
 						 false };
@@ -1586,7 +1975,7 @@ public:
 						 cfg.rigidPhysicsSubsteps,
 						 catchUp( 4u ),
 						 20,
-						 Resource::PlayerState | Resource::FluidField,
+						 Resource::InputState | Resource::FluidField,
 						 mask( Resource::RigidBodies ),
 						 false,
 						 true,
@@ -1599,16 +1988,16 @@ public:
 						 1,
 						 catchUp( 4u ),
 						 30,
-						 Resource::PlayerState | Resource::RigidBodies,
+						 Resource::InputState | Resource::RigidBodies,
 						 mask( Resource::AnimationPose ),
 						 false,
 						 true,
 						 false };
-			case Domain::FluidPavement:
+			case Domain::FluidSimulation:
 				return { domainId( d ),
-						 "FluidPavement",
+						 "FluidSimulation",
 						 TickMode::FixedRate,
-						 TickRate::hz( cfg.fluidPavementHz ),
+						 TickRate::hz( cfg.fluidSimulationHz ),
 						 1,
 						 catchUp( 3u ),
 						 40,
@@ -1625,7 +2014,7 @@ public:
 						 1,
 						 catchUp( 2u ),
 						 45,
-						 Resource::PlayerState | Resource::CombatState,
+						 Resource::InputState | Resource::ControlState,
 						 mask( Resource::AudioState ),
 						 false,
 						 true,
@@ -1651,7 +2040,7 @@ public:
 						 1,
 						 catchUp( 2u ),
 						 60,
-						 Resource::PlayerState | Resource::CombatState,
+						 Resource::InputState | Resource::ControlState,
 						 mask( Resource::AiWorldState ),
 						 false,
 						 true,
@@ -1664,7 +2053,7 @@ public:
 						 1,
 						 catchUp( 2u ),
 						 70,
-						 mask( Resource::PlayerState ),
+						 mask( Resource::InputState ),
 						 mask( Resource::StreamingWorld ),
 						 false,
 						 true,
@@ -1682,11 +2071,11 @@ public:
 						 false,
 						 true,
 						 false };
-			case Domain::ThermalEvaporation:
+			case Domain::ThermalTransfer:
 				return { domainId( d ),
-						 "ThermalEvaporation",
+						 "ThermalTransfer",
 						 TickMode::FixedRate,
-						 TickRate::hz( cfg.thermalEvaporationHz ),
+						 TickRate::hz( cfg.thermalTransferHz ),
 						 1,
 						 catchUp( 1u ),
 						 90,

@@ -43,7 +43,7 @@
           "default_relocatable_heap_bytes": 33554432
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -126,7 +126,7 @@
           "default_relocatable_heap_bytes": 33554432
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -209,7 +209,7 @@
           "default_relocatable_heap_bytes": 33554432
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -292,7 +292,7 @@
           "default_relocatable_heap_bytes": 33554432
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 240,
+          "input_control_hz": 240,
           "rigid_physics_hz": 240,
           "animation_ik_hz": 120
         },
@@ -375,7 +375,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -458,7 +458,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -541,7 +541,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -624,7 +624,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 240,
+          "input_control_hz": 240,
           "rigid_physics_hz": 240,
           "animation_ik_hz": 120
         },
@@ -707,7 +707,7 @@
           "default_relocatable_heap_bytes": 134217728
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -790,7 +790,7 @@
           "default_relocatable_heap_bytes": 134217728
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -873,7 +873,7 @@
           "default_relocatable_heap_bytes": 134217728
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -956,7 +956,7 @@
           "default_relocatable_heap_bytes": 134217728
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -1039,7 +1039,7 @@
           "default_relocatable_heap_bytes": 268435456
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -1122,7 +1122,7 @@
           "default_relocatable_heap_bytes": 268435456
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -1205,7 +1205,7 @@
           "default_relocatable_heap_bytes": 268435456
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -1288,7 +1288,7 @@
           "default_relocatable_heap_bytes": 268435456
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -1371,7 +1371,7 @@
           "default_relocatable_heap_bytes": 33554432
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -1454,7 +1454,7 @@
           "default_relocatable_heap_bytes": 33554432
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -1537,7 +1537,7 @@
           "default_relocatable_heap_bytes": 33554432
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -1620,7 +1620,7 @@
           "default_relocatable_heap_bytes": 33554432
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 240,
+          "input_control_hz": 240,
           "rigid_physics_hz": 240,
           "animation_ik_hz": 120
         },
@@ -1703,7 +1703,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -1786,7 +1786,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -1869,7 +1869,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -1952,7 +1952,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 240,
+          "input_control_hz": 240,
           "rigid_physics_hz": 240,
           "animation_ik_hz": 120
         },
@@ -2035,7 +2035,7 @@
           "default_relocatable_heap_bytes": 134217728
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -2118,7 +2118,7 @@
           "default_relocatable_heap_bytes": 134217728
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -2201,7 +2201,7 @@
           "default_relocatable_heap_bytes": 134217728
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -2284,7 +2284,7 @@
           "default_relocatable_heap_bytes": 134217728
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -2367,7 +2367,7 @@
           "default_relocatable_heap_bytes": 402653184
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -2450,7 +2450,7 @@
           "default_relocatable_heap_bytes": 402653184
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -2533,7 +2533,7 @@
           "default_relocatable_heap_bytes": 402653184
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -2616,7 +2616,7 @@
           "default_relocatable_heap_bytes": 402653184
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -2699,7 +2699,7 @@
           "default_relocatable_heap_bytes": 33554432
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -2782,7 +2782,7 @@
           "default_relocatable_heap_bytes": 33554432
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -2865,7 +2865,7 @@
           "default_relocatable_heap_bytes": 33554432
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -2948,7 +2948,7 @@
           "default_relocatable_heap_bytes": 33554432
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 240,
+          "input_control_hz": 240,
           "rigid_physics_hz": 240,
           "animation_ik_hz": 120
         },
@@ -3031,7 +3031,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -3114,7 +3114,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -3197,7 +3197,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -3280,7 +3280,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 240,
+          "input_control_hz": 240,
           "rigid_physics_hz": 240,
           "animation_ik_hz": 120
         },
@@ -3363,7 +3363,7 @@
           "default_relocatable_heap_bytes": 201326592
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -3446,7 +3446,7 @@
           "default_relocatable_heap_bytes": 201326592
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -3529,7 +3529,7 @@
           "default_relocatable_heap_bytes": 201326592
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -3612,7 +3612,7 @@
           "default_relocatable_heap_bytes": 201326592
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -3695,7 +3695,7 @@
           "default_relocatable_heap_bytes": 402653184
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -3778,7 +3778,7 @@
           "default_relocatable_heap_bytes": 402653184
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -3861,7 +3861,7 @@
           "default_relocatable_heap_bytes": 402653184
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -3944,7 +3944,7 @@
           "default_relocatable_heap_bytes": 402653184
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -4027,7 +4027,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -4110,7 +4110,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -4193,7 +4193,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -4276,7 +4276,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 240,
+          "input_control_hz": 240,
           "rigid_physics_hz": 240,
           "animation_ik_hz": 120
         },
@@ -4359,7 +4359,7 @@
           "default_relocatable_heap_bytes": 100663296
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -4442,7 +4442,7 @@
           "default_relocatable_heap_bytes": 100663296
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -4525,7 +4525,7 @@
           "default_relocatable_heap_bytes": 100663296
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -4608,7 +4608,7 @@
           "default_relocatable_heap_bytes": 100663296
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 240,
+          "input_control_hz": 240,
           "rigid_physics_hz": 240,
           "animation_ik_hz": 120
         },
@@ -4691,7 +4691,7 @@
           "default_relocatable_heap_bytes": 268435456
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -4774,7 +4774,7 @@
           "default_relocatable_heap_bytes": 268435456
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -4857,7 +4857,7 @@
           "default_relocatable_heap_bytes": 268435456
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -4940,7 +4940,7 @@
           "default_relocatable_heap_bytes": 268435456
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -5023,7 +5023,7 @@
           "default_relocatable_heap_bytes": 536870912
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -5106,7 +5106,7 @@
           "default_relocatable_heap_bytes": 536870912
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -5189,7 +5189,7 @@
           "default_relocatable_heap_bytes": 536870912
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -5272,7 +5272,7 @@
           "default_relocatable_heap_bytes": 536870912
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -5355,7 +5355,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -5438,7 +5438,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -5521,7 +5521,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -5604,7 +5604,7 @@
           "default_relocatable_heap_bytes": 67108864
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 240,
+          "input_control_hz": 240,
           "rigid_physics_hz": 240,
           "animation_ik_hz": 120
         },
@@ -5687,7 +5687,7 @@
           "default_relocatable_heap_bytes": 134217728
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -5770,7 +5770,7 @@
           "default_relocatable_heap_bytes": 134217728
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -5853,7 +5853,7 @@
           "default_relocatable_heap_bytes": 134217728
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -5936,7 +5936,7 @@
           "default_relocatable_heap_bytes": 134217728
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 240,
+          "input_control_hz": 240,
           "rigid_physics_hz": 240,
           "animation_ik_hz": 120
         },
@@ -6019,7 +6019,7 @@
           "default_relocatable_heap_bytes": 268435456
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -6102,7 +6102,7 @@
           "default_relocatable_heap_bytes": 268435456
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -6185,7 +6185,7 @@
           "default_relocatable_heap_bytes": 268435456
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -6268,7 +6268,7 @@
           "default_relocatable_heap_bytes": 268435456
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -6351,7 +6351,7 @@
           "default_relocatable_heap_bytes": 536870912
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60,
+          "input_control_hz": 60,
           "rigid_physics_hz": 60,
           "animation_ik_hz": 60
         },
@@ -6434,7 +6434,7 @@
           "default_relocatable_heap_bytes": 536870912
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 120
         },
@@ -6517,7 +6517,7 @@
           "default_relocatable_heap_bytes": 536870912
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -6600,7 +6600,7 @@
           "default_relocatable_heap_bytes": 536870912
         },
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120,
+          "input_control_hz": 120,
           "rigid_physics_hz": 120,
           "animation_ik_hz": 60
         },
@@ -8269,7 +8269,7 @@
       },
       "overrides": {
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 60
+          "input_control_hz": 60
         },
         "Network/Frontier/encrypted_delta_replication_config.json": {
           "lag_compensation": {
@@ -8337,7 +8337,7 @@
       },
       "overrides": {
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 120
+          "input_control_hz": 120
         },
         "Network/Frontier/encrypted_delta_replication_config.json": {
           "transport": {
@@ -8412,7 +8412,7 @@
       },
       "overrides": {
         "Core/system_scheduler_config.json": {
-          "input_combat_hz": 240
+          "input_control_hz": 240
         },
         "Network/Frontier/encrypted_delta_replication_config.json": {
           "lag_compensation": {

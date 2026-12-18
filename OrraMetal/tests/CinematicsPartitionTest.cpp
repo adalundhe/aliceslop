@@ -1249,7 +1249,7 @@ void testWorldPartitionHlodGiAndBudget() {
 	// Print crisp M5 Max 18-core throughput, memory compactness & HLOD reduction telemetry!
 	const WorldMemorySummary memSum = WorldMemorySummary::compute( world.grid, sliceNT, hlodNT, healthyMap );
 	ORRA_CHECK( sizeof( WorldCell ) == 128u );
-	ORRA_CHECK( memSum.bytesPerCellMetadata < 512.0 ); // ~224 B/cell vs UE 5.9 ~128 KiB/cell!
+	ORRA_CHECK( memSum.bytesPerCellMetadata < 512.0 );
 	ORRA_CHECK( memSum.cumulativeVistaMemoryReduction >= 0.90f );
 	ORRA_CHECK( memSum.peakResidentWorldMb < world.cfg.totalMemoryBudgetMb );
 
@@ -1260,7 +1260,6 @@ void testWorldPartitionHlodGiAndBudget() {
 	const double mbPerSec =
 		( static_cast<double>( sliceNT.totalBlobBytes ) / static_cast<double>( kBytesPerMiB ) ) /
 		std::max( sliceNT.wallTimeMs * 1e-3, 1e-6 );
-	const double ue59SavingsFactor = 4096.0 / std::max<double>( memSum.peakResidentWorldMb, 1.0 );
 
 	std::printf( "[PASS] 8. WorldPartition 64-cell (8x8 km) 18-core slicing, StaticTileView, HLOD, GI & Budget "
 				 "Heatmap\n" );
@@ -1294,9 +1293,9 @@ void testWorldPartitionHlodGiAndBudget() {
 		giB.tasks.size(), giB.populatedCellCount,
 		static_cast<double>( giB.totalEstimatedGiBytes ) / static_cast<double>( kBytesPerMiB ),
 		static_cast<unsigned long long>( giB.manifestDigest ) );
-	std::printf( "       Budget Heatmap  : peak=%.1f MiB / %.0f MiB lean cap (%.1fx < UE 5.9 4GiB), "
+	std::printf( "       Budget Heatmap  : peak=%.1f MiB / %.0f MiB standalone budget, "
 				 "maxUtil=%.1f%% (0 violations)\n",
-				 memSum.peakResidentWorldMb, world.cfg.totalMemoryBudgetMb, ue59SavingsFactor,
+				 memSum.peakResidentWorldMb, world.cfg.totalMemoryBudgetMb,
 				 healthyMap.maxMemoryUtilization * 100.0f );
 	std::printf( "       Negative Control: overloaded C(5,3) util=%.1f%% (%u cells flagged, C(0,0) Ok)\n",
 				 rep53.memoryUtilization * 100.0f, overMap.violatingCount );

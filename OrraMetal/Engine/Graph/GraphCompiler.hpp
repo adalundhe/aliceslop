@@ -423,6 +423,26 @@ inline void storeBe32( uint8_t* p, uint32_t v ) noexcept {
 	return CompileErrorCode::None;
 }
 
+[[nodiscard]] inline CompileErrorCode validateGameplaySymbol( std::string_view name, uint32_t maxLen ) noexcept {
+	if ( name.empty() )
+		return CompileErrorCode::InvalidIdentifier;
+	if ( containsHostCodeInjection( name ) )
+		return CompileErrorCode::HostCodeInjection;
+	if ( name.size() > static_cast<size_t>( maxLen ) )
+		return CompileErrorCode::InvalidIdentifier;
+	const unsigned char first = static_cast<unsigned char>( name[0] );
+	if ( !std::isalpha( first ) && first != '_' )
+		return CompileErrorCode::InvalidIdentifier;
+	for ( size_t i = 1u; i < name.size(); ++i ) {
+		const unsigned char u = static_cast<unsigned char>( name[i] );
+		if ( !std::isalnum( u ) && u != '_' )
+			return CompileErrorCode::InvalidIdentifier;
+	}
+	if ( name.find( "__" ) != std::string_view::npos )
+		return CompileErrorCode::ReservedIdentifier;
+	return CompileErrorCode::None;
+}
+
 [[nodiscard]] inline GraphResult<std::vector<std::string>> parseNamespaceString( std::string_view ns,
 																				 uint32_t maxLen ) {
 	if ( ns.empty() ) {
@@ -699,6 +719,95 @@ inline void serializeConfigValueImpl( const engine::core::ConfigValue& val, std:
 			std::string( label ) ) );
 	};
 
+	if ( isGameplayNodeOp( op ) ) {
+		switch ( op ) {
+			case NodeOp::Branch:
+				if ( args.size() == 2u ) {
+					if ( args[0] != ValueType::Bool || args[1] != ValueType::Bool )
+						return fail( "bool, bool" );
+					return graphOk<ValueType>( ValueType::Bool );
+				}
+				if ( args.size() == 3u ) {
+					if ( args[0] != ValueType::Bool || args[1] != args[2] )
+						return fail( "bool, T, T" );
+					return graphOk<ValueType>( args[1] );
+				}
+				return fail( "2 or 3 arguments" );
+			case NodeOp::Sequence:
+				return graphOk<ValueType>( ValueType::Bool );
+			case NodeOp::ForLoop:
+				if ( args.size() == 3u ) {
+					if ( args[0] != ValueType::Bool || args[1] != ValueType::Uint || args[2] != ValueType::Float )
+						return fail( "bool, uint, float" );
+					return graphOk<ValueType>( ValueType::Float );
+				}
+				if ( args.size() == 4u ) {
+					if ( args[0] != ValueType::Bool || args[1] != ValueType::Uint || args[2] != ValueType::Float ||
+						 args[3] != ValueType::Float )
+						return fail( "bool, uint, float, float" );
+					return graphOk<ValueType>( ValueType::Float );
+				}
+				return fail( "bool, uint, float[, float]" );
+			case NodeOp::Gate:
+				if ( args.size() != 3u || args[0] != ValueType::Bool || args[1] != ValueType::Bool ||
+					 args[2] != ValueType::Bool )
+					return fail( "bool, bool, bool" );
+				return graphOk<ValueType>( ValueType::Bool );
+			case NodeOp::DoOnce:
+				if ( args.size() != 2u || args[0] != ValueType::Bool || args[1] != ValueType::Bool )
+					return fail( "bool, bool" );
+				return graphOk<ValueType>( ValueType::Bool );
+			case NodeOp::Delay:
+				if ( args.size() != 3u || args[0] != ValueType::Bool || args[1] != ValueType::Float ||
+					 args[2] != ValueType::Float )
+					return fail( "bool, float, float" );
+				return graphOk<ValueType>( ValueType::Bool );
+			case NodeOp::Counter:
+				if ( args.size() == 2u ) {
+					if ( args[0] != ValueType::Bool || args[1] != ValueType::Bool )
+						return fail( "bool, bool" );
+					return graphOk<ValueType>( ValueType::Uint );
+				}
+				if ( args.size() == 3u ) {
+					if ( args[0] != ValueType::Bool || args[1] != ValueType::Bool || args[2] != ValueType::Uint )
+						return fail( "bool, bool, uint" );
+					return graphOk<ValueType>( ValueType::Uint );
+				}
+				return fail( "bool, bool[, uint]" );
+			case NodeOp::GetComponent:
+				if ( args.size() != 1u || args[0] != ValueType::Uint )
+					return fail( "uint" );
+				return graphOk<ValueType>( ValueType::Float );
+			case NodeOp::SetComponent:
+			case NodeOp::EmitEvent:
+			case NodeOp::PlayAnimTrigger:
+				if ( args.size() != 3u || args[0] != ValueType::Bool || args[1] != ValueType::Uint ||
+					 args[2] != ValueType::Float )
+					return fail( "bool, uint, float" );
+				return graphOk<ValueType>( ValueType::Bool );
+			case NodeOp::ApplyImpulse:
+				if ( args.size() != 3u || args[0] != ValueType::Bool || args[1] != ValueType::Uint ||
+					 args[2] != ValueType::Float3 )
+					return fail( "bool, uint, float3" );
+				return graphOk<ValueType>( ValueType::Bool );
+			case NodeOp::RaycastQuery:
+				if ( args.size() != 3u || args[0] != ValueType::Float3 || args[1] != ValueType::Float3 ||
+					 args[2] != ValueType::Float )
+					return fail( "float3, float3, float" );
+				return graphOk<ValueType>( ValueType::Bool );
+			case NodeOp::CallScript:
+				if ( args.empty() || args[0] != ValueType::Bool )
+					return fail( "bool[, float|uint|bool...]" );
+				for ( size_t i = 1u; i < args.size(); ++i ) {
+					if ( args[i] != ValueType::Float && args[i] != ValueType::Uint && args[i] != ValueType::Bool )
+						return fail( "bool, scalar arguments (float|uint|bool)" );
+				}
+				return graphOk<ValueType>( ValueType::Float );
+			default:
+				break;
+		}
+	}
+
 	if ( op == NodeOp::And || op == NodeOp::Or || op == NodeOp::Not ) {
 		for ( const ValueType t : args ) {
 			if ( t != ValueType::Bool )
@@ -933,6 +1042,8 @@ constInvSpan( const IrVal& lo, const IrVal& hi, ValueType rtype ) noexcept {
 
 [[nodiscard]] inline std::optional<IrVal> foldConstantOp( NodeOp op, ValueType rtype,
 														  const std::vector<IrVal>& args ) noexcept {
+	if ( isGameplayNodeOp( op ) )
+		return std::nullopt;
 	if ( op == NodeOp::Select ) {
 		if ( args[0].kind == IrValKind::Const )
 			return args[0].constVal.b ? args[1] : args[2];
@@ -1701,6 +1812,7 @@ class GraphCompiler {
 
 	[[nodiscard]] SsaProgram buildAndOptimizeIr( const GraphAst& ast ) const {
 		SsaProgram ssa{};
+		ssa.hasGameplayExecNodes = ast.hasGameplayExecNodes;
 		std::unordered_map<std::string, int32_t> inputIndex;
 		for ( size_t i = 0u; i < ast.inputs.size(); ++i )
 			inputIndex.emplace( ast.inputs[i].first, static_cast<int32_t>( i ) );
@@ -1737,6 +1849,11 @@ class GraphCompiler {
 			irn.name = k;
 			irn.op = nd.op;
 			irn.type = ast.allPortTypes.at( k );
+			irn.params = nd.params;
+			if ( isStatefulGameplayOp( nd.op ) ) {
+				irn.hasGameplayState = true;
+				irn.gameplayStateIndex = ssa.gameplayStateCount++;
+			}
 			irn.args.reserve( nd.args.size() );
 			for ( const auto& a : nd.args )
 				irn.args.push_back( argToIrVal( a ) );
@@ -1784,6 +1901,8 @@ class GraphCompiler {
 
 		auto simplifyNode = [&]( const IrNode& node ) -> SimplifyAction {
 			const NodeOp op = node.op;
+			if ( isGameplayNodeOp( op ) )
+				return SimplifyAction{};
 			const ValueType rtype = node.type;
 			const auto& args = node.args;
 
@@ -2023,7 +2142,7 @@ class GraphCompiler {
 					}
 				}
 
-				if ( cfg_.enableCse ) {
+				if ( cfg_.enableCse && !isGameplayNodeOp( node.op ) ) {
 					compiler_detail::CseKey key{ node.op, node.type, node.args };
 					if ( isCommutativeOp( node.op ) )
 						std::sort( key.canonArgs.begin(), key.canonArgs.end(), compiler_detail::IrValLess{} );
@@ -2236,19 +2355,21 @@ class GraphCompiler {
 				IrNode& node = ssa.nodes[irId];
 				for ( auto& a : node.args )
 					a = resolveVal( a, repl );
-				compiler_detail::CseKey key{ node.op, node.type, node.args };
-				if ( isCommutativeOp( node.op ) ) {
-					std::sort( key.canonArgs.begin(), key.canonArgs.end(), compiler_detail::IrValLess{} );
-				} else if ( node.op == NodeOp::Fma || node.op == NodeOp::Fms || node.op == NodeOp::Fnma ) {
-					if ( key.canonArgs.size() == 3u && key.canonArgs[1].keyLess( key.canonArgs[0] ) )
-						std::swap( key.canonArgs[0], key.canonArgs[1] );
+				if ( !isGameplayNodeOp( node.op ) ) {
+					compiler_detail::CseKey key{ node.op, node.type, node.args };
+					if ( isCommutativeOp( node.op ) ) {
+						std::sort( key.canonArgs.begin(), key.canonArgs.end(), compiler_detail::IrValLess{} );
+					} else if ( node.op == NodeOp::Fma || node.op == NodeOp::Fms || node.op == NodeOp::Fnma ) {
+						if ( key.canonArgs.size() == 3u && key.canonArgs[1].keyLess( key.canonArgs[0] ) )
+							std::swap( key.canonArgs[0], key.canonArgs[1] );
+					}
+					if ( const auto prevIt = cseTable.find( key ); prevIt != cseTable.end() ) {
+						++stats.cseEliminated;
+						repl.emplace( irId, IrVal::makeRef( prevIt->second, node.type ) );
+						continue;
+					}
+					cseTable.emplace( std::move( key ), irId );
 				}
-				if ( const auto prevIt = cseTable.find( key ); prevIt != cseTable.end() ) {
-					++stats.cseEliminated;
-					repl.emplace( irId, IrVal::makeRef( prevIt->second, node.type ) );
-					continue;
-				}
-				cseTable.emplace( std::move( key ), irId );
 				newOrder.push_back( irId );
 			}
 			if ( !repl.empty() ) {
@@ -2301,6 +2422,110 @@ class GraphCompiler {
 		stats.dceEliminated = static_cast<uint32_t>( irOrder.size() - liveEval.size() );
 		stats.liveEvalNodes = static_cast<uint32_t>( liveEval.size() );
 		stats.liveTraceNodes = static_cast<uint32_t>( liveTrace.size() );
+
+		// Pass 5 (Gameplay Execution Graphs): Compute branch-arm side-effect guards.
+		// Nodes whose consumers lie exclusively inside one arm of a Branch node inherit
+		// that arm's condition guard so untaken branch actions never execute.
+		if ( ssa.hasGameplayExecNodes ) {
+			ssa.branchGuards.assign( ssa.nodes.size(), GameplayBranchGuard{} );
+			std::unordered_map<uint32_t, size_t> evalPos;
+			evalPos.reserve( ssa.evalOrder.size() );
+			for ( size_t idx = 0u; idx < ssa.evalOrder.size(); ++idx )
+				evalPos.emplace( ssa.evalOrder[idx], idx );
+
+			std::unordered_set<uint32_t> unconditionalRoots;
+			for ( const auto& [_, ov] : ssa.outputs ) {
+				if ( ov.kind == IrValKind::Ref )
+					unconditionalRoots.insert( ov.irId );
+			}
+			for ( const auto& ev : ssa.events ) {
+				if ( ev.when.kind == IrValKind::Ref )
+					unconditionalRoots.insert( ev.when.irId );
+				for ( const auto& [_, fv] : ev.fields ) {
+					if ( fv.kind == IrValKind::Ref )
+						unconditionalRoots.insert( fv.irId );
+				}
+			}
+
+			struct ConsumerEdge {
+				uint32_t consumerId = 0u;
+				size_t argIdx = 0u;
+			};
+			std::unordered_map<uint32_t, std::vector<ConsumerEdge>> consumers;
+			consumers.reserve( ssa.evalOrder.size() );
+			for ( const uint32_t cid : ssa.evalOrder ) {
+				const IrNode& cnode = ssa.nodes[cid];
+				for ( size_t ai = 0u; ai < cnode.args.size(); ++ai ) {
+					if ( cnode.args[ai].kind == IrValKind::Ref )
+						consumers[cnode.args[ai].irId].push_back( ConsumerEdge{ cid, ai } );
+				}
+			}
+
+			auto guardsEqual = []( const GameplayBranchGuard& a, const GameplayBranchGuard& b ) noexcept -> bool {
+				return a.hasGuard == b.hasGuard && a.expectTrue == b.expectTrue && a.parentNodeId == b.parentNodeId &&
+					   a.condVal.keyEquals( b.condVal );
+			};
+
+			auto guardDefinedBefore = [&]( const GameplayBranchGuard& g, size_t targetPos ) noexcept -> bool {
+				const GameplayBranchGuard* cur = &g;
+				uint32_t hops = 0u;
+				while ( cur != nullptr && cur->hasGuard ) {
+					if ( ++hops > 64u )
+						return false;
+					if ( cur->condVal.kind == IrValKind::Ref ) {
+						const auto it = evalPos.find( cur->condVal.irId );
+						if ( it == evalPos.end() || it->second >= targetPos )
+							return false;
+					}
+					if ( cur->parentNodeId >= 0 )
+						cur = &ssa.branchGuards[static_cast<size_t>( cur->parentNodeId )];
+					else
+						cur = nullptr;
+				}
+				return true;
+			};
+
+			for ( auto rit = ssa.evalOrder.rbegin(); rit != ssa.evalOrder.rend(); ++rit ) {
+				const uint32_t nid = *rit;
+				if ( unconditionalRoots.contains( nid ) )
+					continue;
+				const auto cit = consumers.find( nid );
+				if ( cit == consumers.end() || cit->second.empty() )
+					continue;
+
+				GameplayBranchGuard common{};
+				bool validCommon = true;
+				for ( size_t ei = 0u; ei < cit->second.size(); ++ei ) {
+					const ConsumerEdge& edge = cit->second[ei];
+					const IrNode& cnode = ssa.nodes[edge.consumerId];
+					GameplayBranchGuard edgeGuard{};
+					if ( cnode.op == NodeOp::Branch && ( edge.argIdx == 1u || edge.argIdx == 2u ) ) {
+						edgeGuard.hasGuard = true;
+						edgeGuard.expectTrue = ( edge.argIdx == 1u );
+						edgeGuard.condVal = cnode.args[0];
+						if ( ssa.branchGuards[edge.consumerId].hasGuard )
+							edgeGuard.parentNodeId = static_cast<int32_t>( edge.consumerId );
+					} else {
+						edgeGuard = ssa.branchGuards[edge.consumerId];
+					}
+
+					if ( !edgeGuard.hasGuard ) {
+						validCommon = false;
+						break;
+					}
+					if ( ei == 0u ) {
+						common = edgeGuard;
+					} else if ( !guardsEqual( common, edgeGuard ) ) {
+						validCommon = false;
+						break;
+					}
+				}
+
+				if ( validCommon && common.hasGuard && guardDefinedBefore( common, evalPos.at( nid ) ) )
+					ssa.branchGuards[nid] = common;
+			}
+		}
+
 		return ssa;
 	}
 
@@ -4334,6 +4559,244 @@ class GraphCompiler {
 		rows.push_back( "}" );
 	}
 
+	// --- Gameplay Control-Flow & Action Node C++20 Helpers ---
+	[[nodiscard]] static std::string emitGameplayGuardExpr( const SsaProgram& ssa, uint32_t nid, bool stateHoist ) {
+		std::vector<const GameplayBranchGuard*> chain;
+		int32_t curId = static_cast<int32_t>( nid );
+		uint32_t hops = 0u;
+		while ( curId >= 0 && static_cast<size_t>( curId ) < ssa.branchGuards.size() && ++hops <= 64u ) {
+			const GameplayBranchGuard& g = ssa.branchGuards[static_cast<size_t>( curId )];
+			if ( !g.hasGuard )
+				break;
+			chain.push_back( &g );
+			curId = g.parentNodeId;
+		}
+		if ( chain.empty() )
+			return "true";
+		std::reverse( chain.begin(), chain.end() );
+		std::string expr;
+		for ( size_t i = 0u; i < chain.size(); ++i ) {
+			if ( i > 0u )
+				expr += " && ";
+			const std::string cv = emitVal( ssa, chain[i]->condVal, false, stateHoist );
+			expr += chain[i]->expectTrue ? ( "(" + cv + ")" ) : ( "!(" + cv + ")" );
+		}
+		return expr;
+	}
+
+	static void emitGameplayNodeBody( const SsaProgram& ssa, const IrNode& node, bool stateHoist,
+									  std::vector<std::string>& rows, std::string_view indent ) {
+		const std::string ind( indent );
+		const std::string target = "v_" + node.name;
+		const auto& args = node.args;
+		auto val = [&]( const IrVal& v ) { return emitVal( ssa, v, false, stateHoist ); };
+
+		switch ( node.op ) {
+			case NodeOp::Branch: {
+				if ( args.size() == 2u ) {
+					rows.push_back( ind + target + " = (" + val( args[0] ) + " ? " + val( args[1] ) + " : false);" );
+				} else {
+					rows.push_back( ind + target + " = (" + val( args[0] ) + " ? " + val( args[1] ) + " : " +
+									val( args[2] ) + ");" );
+				}
+				break;
+			}
+			case NodeOp::Sequence: {
+				std::string condExpr;
+				for ( const auto& a : args ) {
+					if ( a.type == ValueType::Bool ) {
+						if ( !condExpr.empty() )
+							condExpr += " && ";
+						condExpr += "(" + val( a ) + ")";
+					} else {
+						rows.push_back( ind + "(void)" + val( a ) + ";" );
+					}
+				}
+				rows.push_back( ind + target + " = " + ( condExpr.empty() ? std::string( "true" ) : condExpr ) + ";" );
+				break;
+			}
+			case NodeOp::ForLoop: {
+				const std::string initExpr = ( args.size() == 4u ) ? val( args[2] ) : std::string( "0.0f" );
+				const std::string stepExpr = ( args.size() == 4u ) ? val( args[3] ) : val( args[2] );
+				rows.push_back( ind + "float _acc = " + initExpr + ";" );
+				rows.push_back( ind + "if (" + val( args[0] ) + ") {" );
+				rows.push_back( ind + "    const uint32_t _cnt = " + val( args[1] ) + ";" );
+				rows.push_back( ind + "    const uint32_t _lim = (_cnt < " +
+								std::to_string( node.params.maxIterations ) + "u) ? _cnt : " +
+								std::to_string( node.params.maxIterations ) + "u;" );
+				rows.push_back( ind + "    const float _step = " + stepExpr + ";" );
+				rows.push_back( ind + "    for (uint32_t _i = 0u; _i < _lim; ++_i) {" );
+				if ( !node.params.functionName.empty() ) {
+					rows.push_back( ind + "        if (host.callScript != nullptr) {" );
+					rows.push_back( ind + "            const float _ca[3] = {static_cast<float>(_i), _acc, _step};" );
+					rows.push_back( ind + "            float _next = _acc;" );
+					rows.push_back( ind + "            if (host.callScript(host.userData, std::string_view(\"" +
+									node.params.functionName + "\"), _ca, 3u, _next)) _acc = _next;" );
+					rows.push_back( ind + "        } else {" );
+					rows.push_back( ind + "            _acc += _step;" );
+					rows.push_back( ind + "        }" );
+				} else {
+					rows.push_back( ind + "        _acc += _step;" );
+				}
+				rows.push_back( ind + "    }" );
+				rows.push_back( ind + "}" );
+				rows.push_back( ind + target + " = _acc;" );
+				break;
+			}
+			case NodeOp::Gate: {
+				rows.push_back( ind + "auto& _st = gpState.nodes[" + std::to_string( node.gameplayStateIndex ) + "u];" );
+				rows.push_back( ind + "if (" + val( args[1] ) + ") _st.gateOpen = true;" );
+				rows.push_back( ind + "if (" + val( args[2] ) + ") _st.gateOpen = false;" );
+				rows.push_back( ind + target + " = (" + val( args[0] ) + ") && _st.gateOpen;" );
+				break;
+			}
+			case NodeOp::DoOnce: {
+				rows.push_back( ind + "auto& _st = gpState.nodes[" + std::to_string( node.gameplayStateIndex ) + "u];" );
+				rows.push_back( ind + "if (" + val( args[1] ) + ") _st.doOnceFired = false;" );
+				rows.push_back( ind + "bool _fired = false;" );
+				rows.push_back( ind + "if ((" + val( args[0] ) + ") && !_st.doOnceFired) {" );
+				rows.push_back( ind + "    _st.doOnceFired = true;" );
+				rows.push_back( ind + "    _fired = true;" );
+				rows.push_back( ind + "}" );
+				rows.push_back( ind + target + " = _fired;" );
+				break;
+			}
+			case NodeOp::Delay: {
+				rows.push_back( ind + "auto& _st = gpState.nodes[" + std::to_string( node.gameplayStateIndex ) + "u];" );
+				rows.push_back( ind + "bool _done = false;" );
+				rows.push_back( ind + "const double _dur = static_cast<double>(" + val( args[1] ) + ");" );
+				rows.push_back( ind + "const double _dtRaw = static_cast<double>(" + val( args[2] ) + ");" );
+				rows.push_back( ind + "const double _stepDt = (_dtRaw > 0.0) ? _dtRaw : 0.0;" );
+				rows.push_back( ind + "const bool _trig = (" + val( args[0] ) + ");" );
+				rows.push_back( ind + "if (_trig && !_st.delayActive) {" );
+				rows.push_back( ind + "    if (_dur <= 0.0) {" );
+				rows.push_back( ind + "        _done = true;" );
+				rows.push_back( ind + "    } else {" );
+				rows.push_back( ind + "        _st.delayActive = true;" );
+				rows.push_back( ind + "        _st.delayElapsedSec = _st.delayResidualSec;" );
+				rows.push_back( ind + "        _st.delayResidualSec = 0.0;" );
+				rows.push_back( ind + "        _st.delayTargetSec = _dur;" );
+				rows.push_back( ind + "    }" );
+				rows.push_back( ind + "} else if (!_trig && !_st.delayActive) {" );
+				rows.push_back( ind + "    _st.delayResidualSec = 0.0;" );
+				rows.push_back( ind + "}" );
+				rows.push_back( ind + "if (_st.delayActive) {" );
+				rows.push_back( ind + "    _st.delayElapsedSec += _stepDt;" );
+				rows.push_back( ind + "    if (_st.delayElapsedSec + 1e-7 >= _st.delayTargetSec) {" );
+				rows.push_back( ind + "        const double _over = _st.delayElapsedSec - _st.delayTargetSec;" );
+				rows.push_back( ind + "        _st.delayResidualSec = (_over > 0.0) ? _over : 0.0;" );
+				rows.push_back( ind + "        _st.delayActive = false;" );
+				rows.push_back( ind + "        _st.delayElapsedSec = 0.0;" );
+				rows.push_back( ind + "        _done = true;" );
+				rows.push_back( ind + "    }" );
+				rows.push_back( ind + "}" );
+				rows.push_back( ind + target + " = _done;" );
+				break;
+			}
+			case NodeOp::Counter: {
+				const std::string stepExpr = ( args.size() == 3u ) ? val( args[2] ) : std::string( "1u" );
+				rows.push_back( ind + "auto& _st = gpState.nodes[" + std::to_string( node.gameplayStateIndex ) + "u];" );
+				rows.push_back( ind + "if (" + val( args[1] ) + ") _st.counterValue = 0u;" );
+				rows.push_back( ind + "if (" + val( args[0] ) + ") _st.counterValue += " + stepExpr + ";" );
+				rows.push_back( ind + target + " = _st.counterValue;" );
+				break;
+			}
+			case NodeOp::GetComponent: {
+				rows.push_back( ind + "float _val = 0.0f;" );
+				rows.push_back( ind + "if (host.getComponent != nullptr) {" );
+				rows.push_back( ind + "    (void)host.getComponent(host.userData, " + val( args[0] ) +
+								", std::string_view(\"" + node.params.component + "\"), std::string_view(\"" +
+								node.params.field + "\"), _val);" );
+				rows.push_back( ind + "}" );
+				rows.push_back( ind + target + " = _val;" );
+				break;
+			}
+			case NodeOp::SetComponent: {
+				rows.push_back( ind + "bool _ok = false;" );
+				rows.push_back( ind + "if ((" + val( args[0] ) + ") && host.setComponent != nullptr) {" );
+				rows.push_back( ind + "    _ok = host.setComponent(host.userData, " + val( args[1] ) +
+								", std::string_view(\"" + node.params.component + "\"), std::string_view(\"" +
+								node.params.field + "\"), " + val( args[2] ) + ");" );
+				rows.push_back( ind + "}" );
+				rows.push_back( ind + target + " = _ok;" );
+				break;
+			}
+			case NodeOp::EmitEvent: {
+				rows.push_back( ind + "bool _ok = false;" );
+				rows.push_back( ind + "if ((" + val( args[0] ) + ") && host.emitEvent != nullptr) {" );
+				rows.push_back( ind + "    _ok = host.emitEvent(host.userData, std::string_view(\"" +
+								node.params.eventName + "\"), " + val( args[1] ) + ", " + val( args[2] ) + ");" );
+				rows.push_back( ind + "}" );
+				rows.push_back( ind + target + " = _ok;" );
+				break;
+			}
+			case NodeOp::ApplyImpulse: {
+				rows.push_back( ind + "bool _ok = false;" );
+				rows.push_back( ind + "if ((" + val( args[0] ) + ") && host.applyImpulse != nullptr) {" );
+				rows.push_back( ind + "    const simd_float3 _imp = " + val( args[2] ) + ";" );
+				rows.push_back( ind + "    _ok = host.applyImpulse(host.userData, " + val( args[1] ) +
+								", _imp.x, _imp.y, _imp.z);" );
+				rows.push_back( ind + "}" );
+				rows.push_back( ind + target + " = _ok;" );
+				break;
+			}
+			case NodeOp::RaycastQuery: {
+				rows.push_back( ind + "auto& _st = gpState.nodes[" + std::to_string( node.gameplayStateIndex ) + "u];" );
+				rows.push_back( ind + "const simd_float3 _ro = " + val( args[0] ) + ";" );
+				rows.push_back( ind + "const simd_float3 _rd = " + val( args[1] ) + ";" );
+				rows.push_back( ind + "const float _maxD = " + val( args[2] ) + ";" );
+				rows.push_back( ind + "float _hitD = _maxD;" );
+				rows.push_back( ind + "uint32_t _hitE = 0u;" );
+				rows.push_back( ind + "bool _hit = false;" );
+				rows.push_back( ind + "if (host.raycastQuery != nullptr) {" );
+				rows.push_back( ind + "    _hit = host.raycastQuery(host.userData, _ro.x, _ro.y, _ro.z, _rd.x, _rd.y, _rd.z, _maxD, _hitD, _hitE);" );
+				rows.push_back( ind + "}" );
+				rows.push_back( ind + "_st.lastRayHitDist = _hit ? _hitD : _maxD;" );
+				rows.push_back( ind + "_st.lastRayHitEntity = _hit ? _hitE : 0u;" );
+				rows.push_back( ind + target + " = _hit;" );
+				break;
+			}
+			case NodeOp::PlayAnimTrigger: {
+				rows.push_back( ind + "bool _ok = false;" );
+				rows.push_back( ind + "if ((" + val( args[0] ) + ") && host.playAnimTrigger != nullptr) {" );
+				rows.push_back( ind + "    _ok = host.playAnimTrigger(host.userData, " + val( args[1] ) +
+								", std::string_view(\"" + node.params.triggerName + "\"), " + val( args[2] ) + ");" );
+				rows.push_back( ind + "}" );
+				rows.push_back( ind + target + " = _ok;" );
+				break;
+			}
+			case NodeOp::CallScript: {
+				rows.push_back( ind + "float _res = 0.0f;" );
+				rows.push_back( ind + "if ((" + val( args[0] ) + ") && host.callScript != nullptr) {" );
+				if ( args.size() == 1u ) {
+					rows.push_back( ind + "    (void)host.callScript(host.userData, std::string_view(\"" +
+									node.params.functionName + "\"), nullptr, 0u, _res);" );
+				} else {
+					std::string argInit;
+					for ( size_t i = 1u; i < args.size(); ++i ) {
+						if ( i > 1u )
+							argInit += ", ";
+						if ( args[i].type == ValueType::Float )
+							argInit += val( args[i] );
+						else if ( args[i].type == ValueType::Uint )
+							argInit += "static_cast<float>(" + val( args[i] ) + ")";
+						else
+							argInit += "(" + val( args[i] ) + " ? 1.0f : 0.0f)";
+					}
+					const size_t nArgs = args.size() - 1u;
+					rows.push_back( ind + "    const float _sa[" + std::to_string( nArgs ) + "] = {" + argInit + "};" );
+					rows.push_back( ind + "    (void)host.callScript(host.userData, std::string_view(\"" +
+									node.params.functionName + "\"), _sa, " + std::to_string( nArgs ) + "u, _res);" );
+				}
+				rows.push_back( ind + "}" );
+				rows.push_back( ind + target + " = _res;" );
+				break;
+			}
+			default:
+				break;
+		}
+	}
+
 public:
 	explicit GraphCompiler( GraphCompilerConfig cfg = {} ) : cfg_( std::move( cfg ) ) {}
 
@@ -4378,6 +4841,15 @@ public:
 				ce.column ) );
 		}
 		return compileFromConfigValue( parsed.value(), opts );
+	}
+
+	// Composable typed Effect wrapper for JSON graph compilation.
+	[[nodiscard]] auto compileEffect( std::string jsonText, CompileOptions opts = {} ) const {
+		return engine::fx::defer<CompiledGraph, CompileError, engine::fx::Unit>(
+			[this, text = std::move( jsonText ), options = std::move( opts )](
+				const engine::fx::Unit& ) -> GraphResult<CompiledGraph> {
+				return this->compileFromJson( text, options );
+			} );
 	}
 
 	[[nodiscard]] GraphResult<CompiledGraph> compileFromConfigValue( const engine::core::ConfigValue& rootVal,
@@ -4795,7 +5267,7 @@ public:
 			const auto& nObj = item.asObject();
 			for ( size_t j = 0u; j < nObj.size(); ++j ) {
 				const auto& mk = nObj.memberAt( j ).key;
-				if ( mk != "id" && mk != "op" && mk != "args" && mk != "xy" && mk != "note" ) {
+				if ( mk != "id" && mk != "op" && mk != "args" && mk != "params" && mk != "xy" && mk != "note" ) {
 					return graphErr<CompiledGraph>( CompileError::make(
 						CompileErrorCode::SchemaError, "unknown node field '" + mk + "'", {}, "nodes" ) );
 				}
@@ -4852,15 +5324,32 @@ public:
 					opV->line(),
 					opV->column() ) );
 			}
-			const uint8_t arity = nodeOpArity( *opOpt );
-			if ( argsV->asArray().size() != static_cast<size_t>( arity ) ) {
+			const uint8_t minArity = nodeOpMinArity( *opOpt );
+			const uint8_t maxArity = nodeOpMaxArity( *opOpt );
+			const size_t gotArgs = argsV->asArray().size();
+			if ( gotArgs < static_cast<size_t>( minArity ) || gotArgs > static_cast<size_t>( maxArity ) ) {
+				const std::string expectedStr =
+					( minArity == maxArity )
+						? std::to_string( minArity )
+						: ( std::to_string( minArity ) + ".." + std::to_string( maxArity ) );
 				return graphErr<CompiledGraph>( CompileError::make(
 					CompileErrorCode::ArityMismatch,
-					nid + " needs " + std::to_string( arity ) + " inputs",
+					nid + " needs " + expectedStr + " inputs",
 					nid,
 					"nodes." + nid + ".args",
 					argsV->line(),
 					argsV->column() ) );
+			}
+
+			const auto* paramsV = nObj.find( "params" );
+			if ( !isGameplayNodeOp( *opOpt ) && paramsV != nullptr ) {
+				return graphErr<CompiledGraph>( CompileError::make(
+					CompileErrorCode::SchemaError,
+					nid + " params field is only supported on gameplay execution operators",
+					nid,
+					"nodes." + nid + ".params",
+					paramsV->line(),
+					paramsV->column() ) );
 			}
 
 			NodeDecl nd{};
@@ -4868,7 +5357,181 @@ public:
 			nd.op = *opOpt;
 			nd.line = item.line();
 			nd.column = item.column();
-			nd.args.reserve( arity );
+
+			if ( isGameplayNodeOp( *opOpt ) ) {
+				if ( ast.gpuEnabled ) {
+					return graphErr<CompiledGraph>( CompileError::make(
+						CompileErrorCode::GpuNotSupported,
+						nid + " gameplay operator '" + opStr + "' is CPU-only and unsupported on GPU",
+						nid,
+						"nodes." + nid + ".op",
+						opV->line(),
+						opV->column() ) );
+				}
+				if ( !isGameplayExecDomain( ast.domain ) ) {
+					return graphErr<CompiledGraph>( CompileError::make(
+						CompileErrorCode::SchemaError,
+						nid + " gameplay operator '" + opStr + "' requires domain 'gameplay' or 'behavior'",
+						nid,
+						"nodes." + nid + ".op",
+						opV->line(),
+						opV->column() ) );
+				}
+				ast.hasGameplayExecNodes = true;
+
+				if ( paramsV != nullptr ) {
+					if ( !paramsV->isObject() ) {
+						return graphErr<CompiledGraph>( CompileError::make(
+							CompileErrorCode::SchemaError,
+							nid + " params must be an object",
+							nid,
+							"nodes." + nid + ".params",
+							paramsV->line(),
+							paramsV->column() ) );
+					}
+					nd.hasParams = true;
+					const auto& pObj = paramsV->asObject();
+					auto parseSymbolParam = [&]( const engine::core::ConfigValue& pv, std::string_view key,
+												 std::string& dst ) -> GraphResult<engine::fx::Unit> {
+						if ( !pv.isString() ) {
+							return graphErr<engine::fx::Unit>( CompileError::make(
+								CompileErrorCode::TypeMismatch,
+								nid + ".params." + std::string( key ) + " must be a string",
+								nid,
+								"nodes." + nid + ".params." + std::string( key ),
+								pv.line(),
+								pv.column() ) );
+						}
+						const auto symErr =
+							compiler_detail::validateGameplaySymbol( pv.asString(), cfg_.maxIdentifierLength );
+						if ( symErr != CompileErrorCode::None ) {
+							return graphErr<engine::fx::Unit>( CompileError::make(
+								symErr,
+								nid + ".params." + std::string( key ) + " invalid symbol '" + pv.asString() + "'",
+								nid,
+								"nodes." + nid + ".params." + std::string( key ),
+								pv.line(),
+								pv.column() ) );
+						}
+						dst = pv.asString();
+						return graphOk<engine::fx::Unit>( engine::fx::Unit{} );
+					};
+
+					for ( size_t pi = 0u; pi < pObj.size(); ++pi ) {
+						const auto& pm = pObj.memberAt( pi );
+						if ( pm.key == "component" &&
+							 ( *opOpt == NodeOp::GetComponent || *opOpt == NodeOp::SetComponent ) ) {
+							if ( auto r = parseSymbolParam( pm.value, "component", nd.params.component ); !r )
+								return graphErr<CompiledGraph>( std::move( r ).error() );
+						} else if ( pm.key == "field" &&
+									( *opOpt == NodeOp::GetComponent || *opOpt == NodeOp::SetComponent ) ) {
+							if ( auto r = parseSymbolParam( pm.value, "field", nd.params.field ); !r )
+								return graphErr<CompiledGraph>( std::move( r ).error() );
+						} else if ( pm.key == "event" && *opOpt == NodeOp::EmitEvent ) {
+							if ( auto r = parseSymbolParam( pm.value, "event", nd.params.eventName ); !r )
+								return graphErr<CompiledGraph>( std::move( r ).error() );
+						} else if ( pm.key == "trigger" && *opOpt == NodeOp::PlayAnimTrigger ) {
+							if ( auto r = parseSymbolParam( pm.value, "trigger", nd.params.triggerName ); !r )
+								return graphErr<CompiledGraph>( std::move( r ).error() );
+						} else if ( pm.key == "function" &&
+									( *opOpt == NodeOp::CallScript || *opOpt == NodeOp::ForLoop ) ) {
+							if ( auto r = parseSymbolParam( pm.value, "function", nd.params.functionName ); !r )
+								return graphErr<CompiledGraph>( std::move( r ).error() );
+						} else if ( pm.key == "max_iterations" && *opOpt == NodeOp::ForLoop ) {
+							if ( !pm.value.isInt() ) {
+								return graphErr<CompiledGraph>( CompileError::make(
+									CompileErrorCode::TypeMismatch,
+									nid + ".params.max_iterations must be an integer",
+									nid,
+									"nodes." + nid + ".params.max_iterations",
+									pm.value.line(),
+									pm.value.column() ) );
+							}
+							const int64_t rawMax = pm.value.asInt();
+							if ( rawMax < 1 || rawMax > 1000000 ) {
+								return graphErr<CompiledGraph>( CompileError::make(
+									CompileErrorCode::InvalidRange,
+									nid + ".params.max_iterations must be in [1, 1000000]",
+									nid,
+									"nodes." + nid + ".params.max_iterations",
+									pm.value.line(),
+									pm.value.column() ) );
+							}
+							nd.params.maxIterations = static_cast<uint32_t>( rawMax );
+						} else if ( pm.key == "start_open" && *opOpt == NodeOp::Gate ) {
+							if ( !pm.value.isBool() ) {
+								return graphErr<CompiledGraph>( CompileError::make(
+									CompileErrorCode::TypeMismatch,
+									nid + ".params.start_open must be a boolean",
+									nid,
+									"nodes." + nid + ".params.start_open",
+									pm.value.line(),
+									pm.value.column() ) );
+							}
+							nd.params.startOpen = pm.value.asBool();
+						} else if ( pm.key == "start_closed" && *opOpt == NodeOp::DoOnce ) {
+							if ( !pm.value.isBool() ) {
+								return graphErr<CompiledGraph>( CompileError::make(
+									CompileErrorCode::TypeMismatch,
+									nid + ".params.start_closed must be a boolean",
+									nid,
+									"nodes." + nid + ".params.start_closed",
+									pm.value.line(),
+									pm.value.column() ) );
+							}
+							nd.params.startClosed = pm.value.asBool();
+						} else {
+							return graphErr<CompiledGraph>( CompileError::make(
+								CompileErrorCode::SchemaError,
+								nid + " unknown or unsupported param '" + pm.key + "' for operator '" + opStr + "'",
+								nid,
+								"nodes." + nid + ".params." + pm.key,
+								pm.keyLine,
+								pm.keyColumn ) );
+						}
+					}
+				}
+
+				if ( ( *opOpt == NodeOp::GetComponent || *opOpt == NodeOp::SetComponent ) &&
+					 nd.params.component.empty() ) {
+					return graphErr<CompiledGraph>( CompileError::make(
+						CompileErrorCode::SchemaError,
+						nid + " requires params.component",
+						nid,
+						"nodes." + nid + ".params",
+						item.line(),
+						item.column() ) );
+				}
+				if ( *opOpt == NodeOp::EmitEvent && nd.params.eventName.empty() ) {
+					return graphErr<CompiledGraph>( CompileError::make(
+						CompileErrorCode::SchemaError,
+						nid + " requires params.event",
+						nid,
+						"nodes." + nid + ".params",
+						item.line(),
+						item.column() ) );
+				}
+				if ( *opOpt == NodeOp::PlayAnimTrigger && nd.params.triggerName.empty() ) {
+					return graphErr<CompiledGraph>( CompileError::make(
+						CompileErrorCode::SchemaError,
+						nid + " requires params.trigger",
+						nid,
+						"nodes." + nid + ".params",
+						item.line(),
+						item.column() ) );
+				}
+				if ( *opOpt == NodeOp::CallScript && nd.params.functionName.empty() ) {
+					return graphErr<CompiledGraph>( CompileError::make(
+						CompileErrorCode::SchemaError,
+						nid + " requires params.function",
+						nid,
+						"nodes." + nid + ".params",
+						item.line(),
+						item.column() ) );
+				}
+			}
+
+			nd.args.reserve( gotArgs );
 			for ( size_t ai = 0u; ai < argsV->asArray().size(); ++ai ) {
 				auto argRes = parsePortArg( argsV->asArray()[ai], nid );
 				if ( !argRes )
@@ -5113,6 +5776,8 @@ public:
 				sig += valueTypeName( ast.outputTypes[i].second );
 			}
 			sig += "|st:" + std::to_string( ast.states.size() ) + "|sp:" + std::to_string( ast.springs.size() );
+			if ( ast.hasGameplayExecNodes )
+				sig += "|gp:1";
 			ast.schemaHash = fnv1a64( sig );
 		}
 
@@ -5120,6 +5785,10 @@ public:
 		CompiledGraph compiled{};
 		compiled.ssa = buildAndOptimizeIr( ast );
 		compiled.ast = std::move( ast );
+
+		if ( compiled.ast.hasGameplayExecNodes ) {
+			compiled.gameplayVmProgram = emitGameplayVmProgram( compiled.ast, compiled.ssa, compiled.gameplayVmLayout );
+		}
 
 		if ( opts.emitCode ) {
 			compiled.codegen.contentDigestSha256 = compiled.ast.contentDigestSha256;
@@ -5134,6 +5803,974 @@ public:
 		}
 
 		return graphOk<CompiledGraph>( std::move( compiled ) );
+	}
+
+	// ========================================================================
+	// Unified SandboxedScriptVm Bytecode Emitter for Gameplay NodeGraphs
+	// ========================================================================
+
+	[[nodiscard]] static engine::core::extensibility::VmProgram
+	emitGameplayVmProgram( const GraphAst& ast, const SsaProgram& ssa, GameplayVmLayout& outLayout ) {
+		using namespace engine::core::extensibility;
+
+		outLayout = GameplayVmLayout{};
+		outLayout.stateCount = ssa.gameplayStateCount;
+		outLayout.nodeNamesById.resize( ssa.nodes.size() );
+		for ( size_t i = 0u; i < ssa.nodes.size(); ++i ) {
+			outLayout.nodeNamesById[i] = ssa.nodes[i].name;
+		}
+
+		// 1. Pack read-only symbol strings into initialData
+		std::vector<uint8_t> initialData;
+		std::unordered_map<std::string, uint64_t> strCache;
+		auto internSym = [&]( const std::string& s ) -> uint64_t {
+			if ( s.empty() ) {
+				return 0ull;
+			}
+			if ( const auto it = strCache.find( s ); it != strCache.end() ) {
+				return it->second;
+			}
+			const uint32_t off = static_cast<uint32_t>( initialData.size() );
+			const uint32_t len = static_cast<uint32_t>( s.size() );
+			initialData.insert( initialData.end(), reinterpret_cast<const uint8_t*>( s.data() ),
+								reinterpret_cast<const uint8_t*>( s.data() ) + len );
+			const uint64_t slice = ( static_cast<uint64_t>( off ) << 32u ) | static_cast<uint64_t>( len );
+			strCache.emplace( s, slice );
+			return slice;
+		};
+
+		// Pre-intern all gameplay node symbols so roDataEnd is fixed before statesBase
+		for ( const auto& n : ssa.nodes ) {
+			(void)internSym( n.params.component );
+			(void)internSym( n.params.field );
+			(void)internSym( n.params.eventName );
+			(void)internSym( n.params.triggerName );
+			(void)internSym( n.params.functionName );
+		}
+		while ( ( initialData.size() & 7u ) != 0u ) {
+			initialData.push_back( 0u );
+		}
+		outLayout.roDataEnd = static_cast<uint32_t>( initialData.size() );
+
+		// 2. Place initial GameplayNodeState array right inside initialData at statesBase
+		outLayout.statesBase = outLayout.roDataEnd;
+		const size_t stateBytes = static_cast<size_t>( ssa.gameplayStateCount ) * sizeof( GameplayNodeState );
+		initialData.resize( initialData.size() + stateBytes, 0u );
+		for ( const auto& n : ssa.nodes ) {
+			if ( !n.hasGameplayState || n.gameplayStateIndex >= ssa.gameplayStateCount ) {
+				continue;
+			}
+			GameplayNodeState st{};
+			if ( n.op == NodeOp::Gate ) {
+				st.gateOpen = n.params.startOpen;
+			} else if ( n.op == NodeOp::DoOnce ) {
+				st.doOnceFired = n.params.startClosed;
+			}
+			std::memcpy( initialData.data() + outLayout.statesBase +
+							 static_cast<size_t>( n.gameplayStateIndex ) * sizeof( GameplayNodeState ),
+						 &st, sizeof( GameplayNodeState ) );
+			outLayout.stateNodeNames.push_back( n.name );
+			outLayout.stateNodeIndices.push_back( n.gameplayStateIndex );
+			outLayout.stateNodeOps.push_back( n.op );
+		}
+
+		auto slotWidthBytes = []( ValueType t ) noexcept -> uint32_t {
+			return ( t == ValueType::Float3 ) ? 24u : 8u;
+		};
+
+		uint32_t cursor = static_cast<uint32_t>( initialData.size() );
+		outLayout.inputsBase = cursor;
+		std::unordered_map<std::string, uint32_t> portByteOff;
+		outLayout.inputs.reserve( ast.inputs.size() );
+		for ( const auto& [k, t] : ast.inputs ) {
+			outLayout.inputs.push_back( GameplayVmPortSlot{ k, t, cursor } );
+			portByteOff.emplace( k, cursor );
+			cursor += slotWidthBytes( t );
+		}
+
+		outLayout.blendSpringBase = cursor;
+		for ( const auto& st : ast.states ) {
+			outLayout.blendSprings.push_back( GameplayVmPortSlot{ st.id, ValueType::Float, cursor } );
+			portByteOff.emplace( st.id, cursor );
+			cursor += 8u;
+		}
+		for ( const auto& sp : ast.springs ) {
+			outLayout.blendSprings.push_back( GameplayVmPortSlot{ sp.id, ValueType::Float, cursor } );
+			portByteOff.emplace( sp.id, cursor );
+			cursor += 8u;
+		}
+
+		outLayout.slotsBase = cursor;
+		std::vector<uint32_t> nodeByteOff( ssa.nodes.size(), 0u );
+		std::vector<uint8_t> nodeHasSlot( ssa.nodes.size(), 0u );
+		for ( const uint32_t nid : ssa.evalOrder ) {
+			nodeByteOff[nid] = cursor;
+			nodeHasSlot[nid] = 1u;
+			cursor += slotWidthBytes( ssa.nodes[nid].type );
+		}
+		for ( const uint32_t nid : ssa.traceOnlyOrder ) {
+			if ( nodeHasSlot[nid] == 0u ) {
+				nodeByteOff[nid] = cursor;
+				nodeHasSlot[nid] = 1u;
+				cursor += slotWidthBytes( ssa.nodes[nid].type );
+			}
+		}
+
+		outLayout.outputsBase = cursor;
+		outLayout.outputs.reserve( ssa.outputs.size() );
+		for ( size_t i = 0u; i < ssa.outputs.size(); ++i ) {
+			const ValueType ot = ast.outputTypes[i].second;
+			outLayout.outputs.push_back( GameplayVmPortSlot{ ssa.outputs[i].first, ot, cursor } );
+			cursor += slotWidthBytes( ot );
+		}
+
+		outLayout.scratchBase = cursor;
+		cursor += 256u; // CallScript / ForLoop argument scratch
+		outLayout.requiredMemoryBytes = std::max<uint32_t>( 65536u, cursor );
+
+		// Wire lookup table for inspect/trace
+		for ( const auto& [wName, wVal] : ssa.origin.wireOrder ) {
+			if ( wVal.kind == IrValKind::Port ) {
+				if ( const auto it = portByteOff.find( wVal.portName ); it != portByteOff.end() ) {
+					outLayout.wires.push_back( GameplayVmPortSlot{ wName, wVal.type, it->second } );
+				}
+			} else if ( wVal.kind == IrValKind::Ref && wVal.irId < nodeHasSlot.size() && nodeHasSlot[wVal.irId] != 0u ) {
+				outLayout.wires.push_back( GameplayVmPortSlot{ wName, wVal.type, nodeByteOff[wVal.irId] } );
+			}
+		}
+
+		// 3. Emit SandboxedScriptVm bytecode
+		BytecodeBuilder b;
+		constexpr uint8_t kZeroReg = 14u; // holds 0 throughout execution as linear-memory base!
+		uint32_t activeNodeId = std::numeric_limits<uint32_t>::max();
+		auto trackNodePcs = [&]( uint32_t beforePc ) {
+			const uint32_t afterPc = b.currentPc();
+			for ( uint32_t p = beforePc; p < afterPc; ++p ) {
+				outLayout.vmPcToNodeId.push_back( activeNodeId );
+			}
+		};
+
+		{
+			const uint32_t before = b.currentPc();
+			b.emitLoadImmI64( kZeroReg, 0 );
+			trackNodePcs( before );
+		}
+
+		auto emitLoadScalar = [&]( const IrVal& v, uint8_t dstReg ) {
+			if ( v.kind == IrValKind::Const ) {
+				if ( v.type == ValueType::Float ) {
+					b.emitLoadImmF64( dstReg, static_cast<double>( v.constVal.f32 ) );
+				} else if ( v.type == ValueType::Uint ) {
+					b.emitLoadImmI64( dstReg, static_cast<int64_t>( v.constVal.u32 ) );
+				} else {
+					b.emitLoadImmI64( dstReg, v.constVal.b ? 1 : 0 );
+				}
+				return;
+			}
+			const uint32_t off =
+				( v.kind == IrValKind::Port ) ? portByteOff.at( v.portName ) : nodeByteOff[v.irId];
+			if ( v.type == ValueType::Float ) {
+				b.emitMem( VmOpcode::LoadF64, dstReg, kZeroReg, static_cast<int64_t>( off ) );
+			} else {
+				b.emitMem( VmOpcode::LoadI64, dstReg, kZeroReg, static_cast<int64_t>( off ) );
+			}
+		};
+
+		auto emitLoadVec3 = [&]( const IrVal& v, uint8_t rx, uint8_t ry, uint8_t rz ) {
+			if ( v.type == ValueType::Float ) {
+				emitLoadScalar( v, rx );
+				b.emitMov( ry, rx );
+				b.emitMov( rz, rx );
+				return;
+			}
+			if ( v.kind == IrValKind::Const ) {
+				b.emitLoadImmF64( rx, static_cast<double>( v.constVal.f32x3[0] ) );
+				b.emitLoadImmF64( ry, static_cast<double>( v.constVal.f32x3[1] ) );
+				b.emitLoadImmF64( rz, static_cast<double>( v.constVal.f32x3[2] ) );
+				return;
+			}
+			const uint32_t off =
+				( v.kind == IrValKind::Port ) ? portByteOff.at( v.portName ) : nodeByteOff[v.irId];
+			b.emitMem( VmOpcode::LoadF64, rx, kZeroReg, static_cast<int64_t>( off ) );
+			b.emitMem( VmOpcode::LoadF64, ry, kZeroReg, static_cast<int64_t>( off ) + 8 );
+			b.emitMem( VmOpcode::LoadF64, rz, kZeroReg, static_cast<int64_t>( off ) + 16 );
+		};
+
+		auto emitStoreZero = [&]( uint32_t off, ValueType t ) {
+			if ( t == ValueType::Float3 ) {
+				b.emitLoadImmF64( 13u, 0.0 );
+				b.emitMem( VmOpcode::StoreF64, 13u, kZeroReg, static_cast<int64_t>( off ) );
+				b.emitMem( VmOpcode::StoreF64, 13u, kZeroReg, static_cast<int64_t>( off ) + 8 );
+				b.emitMem( VmOpcode::StoreF64, 13u, kZeroReg, static_cast<int64_t>( off ) + 16 );
+			} else if ( t == ValueType::Float ) {
+				b.emitLoadImmF64( 13u, 0.0 );
+				b.emitMem( VmOpcode::StoreF64, 13u, kZeroReg, static_cast<int64_t>( off ) );
+			} else {
+				b.emitLoadImmI64( 13u, 0 );
+				b.emitMem( VmOpcode::StoreI64, 13u, kZeroReg, static_cast<int64_t>( off ) );
+			}
+		};
+
+		auto emitFloatOp = [&]( NodeOp op, uint8_t dst, uint8_t a, uint8_t bReg, uint8_t cReg, uint8_t tmp ) {
+			switch ( op ) {
+				case NodeOp::Add:
+					b.emitAlu( VmOpcode::AddF64, dst, a, bReg );
+					break;
+				case NodeOp::Sub:
+					b.emitAlu( VmOpcode::SubF64, dst, a, bReg );
+					break;
+				case NodeOp::Mul:
+					b.emitAlu( VmOpcode::MulF64, dst, a, bReg );
+					break;
+				case NodeOp::Div:
+					b.emitAlu( VmOpcode::DivF64, dst, a, bReg );
+					break;
+				case NodeOp::Neg:
+					b.emitAlu( VmOpcode::NegF64, dst, a );
+					break;
+				case NodeOp::Abs:
+					b.emitAlu( VmOpcode::AbsF64, dst, a );
+					break;
+				case NodeOp::Min:
+					b.emitAlu( VmOpcode::MinF64, dst, a, bReg );
+					break;
+				case NodeOp::Max:
+					b.emitAlu( VmOpcode::MaxF64, dst, a, bReg );
+					break;
+				case NodeOp::Clamp:
+					b.emitAlu( VmOpcode::MaxF64, dst, a, bReg );
+					b.emitAlu( VmOpcode::MinF64, dst, dst, cReg );
+					break;
+				case NodeOp::Sat:
+					b.emitLoadImmF64( tmp, 0.0 );
+					b.emitAlu( VmOpcode::MaxF64, dst, a, tmp );
+					b.emitLoadImmF64( tmp, 1.0 );
+					b.emitAlu( VmOpcode::MinF64, dst, dst, tmp );
+					break;
+				case NodeOp::Mix:
+					b.emitAlu( VmOpcode::SubF64, tmp, bReg, a );
+					b.emitAlu( VmOpcode::FmaF64, dst, tmp, cReg, a );
+					break;
+				case NodeOp::MixConst:
+					b.emitAlu( VmOpcode::FmaF64, dst, bReg, cReg, a );
+					break;
+				case NodeOp::Fma:
+					b.emitAlu( VmOpcode::FmaF64, dst, a, bReg, cReg );
+					break;
+				case NodeOp::Fms:
+					b.emitAlu( VmOpcode::NegF64, tmp, cReg );
+					b.emitAlu( VmOpcode::FmaF64, dst, a, bReg, tmp );
+					break;
+				case NodeOp::Fnma:
+					b.emitAlu( VmOpcode::NegF64, tmp, a );
+					b.emitAlu( VmOpcode::FmaF64, dst, tmp, bReg, cReg );
+					break;
+				case NodeOp::Smoothstep:
+					b.emitAlu( VmOpcode::SubF64, tmp, bReg, a );
+					b.emitAlu( VmOpcode::SubF64, dst, cReg, a );
+					b.emitAlu( VmOpcode::DivF64, dst, dst, tmp );
+					b.emitLoadImmF64( tmp, 0.0 );
+					b.emitAlu( VmOpcode::MaxF64, dst, dst, tmp );
+					b.emitLoadImmF64( tmp, 1.0 );
+					b.emitAlu( VmOpcode::MinF64, dst, dst, tmp );
+					b.emitLoadImmF64( tmp, -2.0 );
+					b.emitAlu( VmOpcode::MulF64, tmp, tmp, dst );
+					b.emitLoadImmF64( 11u, 3.0 );
+					b.emitAlu( VmOpcode::AddF64, tmp, tmp, 11u );
+					b.emitAlu( VmOpcode::MulF64, dst, dst, dst );
+					b.emitAlu( VmOpcode::MulF64, dst, dst, tmp );
+					break;
+				case NodeOp::SmoothstepConst:
+					b.emitAlu( VmOpcode::SubF64, dst, cReg, a );
+					b.emitAlu( VmOpcode::MulF64, dst, dst, bReg );
+					b.emitLoadImmF64( tmp, 0.0 );
+					b.emitAlu( VmOpcode::MaxF64, dst, dst, tmp );
+					b.emitLoadImmF64( tmp, 1.0 );
+					b.emitAlu( VmOpcode::MinF64, dst, dst, tmp );
+					b.emitLoadImmF64( tmp, -2.0 );
+					b.emitAlu( VmOpcode::MulF64, tmp, tmp, dst );
+					b.emitLoadImmF64( 11u, 3.0 );
+					b.emitAlu( VmOpcode::AddF64, tmp, tmp, 11u );
+					b.emitAlu( VmOpcode::MulF64, dst, dst, dst );
+					b.emitAlu( VmOpcode::MulF64, dst, dst, tmp );
+					break;
+				case NodeOp::Sqrt:
+					b.emitAlu( VmOpcode::SqrtF64, dst, a );
+					break;
+				case NodeOp::Exp:
+					b.emitAlu( VmOpcode::ExpF64, dst, a );
+					break;
+				case NodeOp::Log:
+					b.emitAlu( VmOpcode::LogF64, dst, a );
+					break;
+				case NodeOp::Sin:
+					b.emitAlu( VmOpcode::SinF64, dst, a );
+					break;
+				case NodeOp::Cos:
+					b.emitAlu( VmOpcode::CosF64, dst, a );
+					break;
+				case NodeOp::Floor:
+					b.emitAlu( VmOpcode::FloorF64, dst, a );
+					break;
+				case NodeOp::Ceil:
+					b.emitAlu( VmOpcode::CeilF64, dst, a );
+					break;
+				case NodeOp::Round:
+					b.emitAlu( VmOpcode::RoundF64, dst, a );
+					break;
+				case NodeOp::Pow:
+					b.emitAlu( VmOpcode::PowF64, dst, a, bReg );
+					break;
+				default:
+					b.emitLoadImmF64( dst, 0.0 );
+					break;
+			}
+		};
+
+		auto emitNode = [&]( uint32_t nid ) {
+			activeNodeId = nid;
+			const uint32_t beforeNode = b.currentPc();
+			const IrNode& node = ssa.nodes[nid];
+			const uint32_t outOff = nodeByteOff[nid];
+
+			// Branch-arm guard check (outermost to innermost)
+			const bool hasGuard = ( nid < ssa.branchGuards.size() && ssa.branchGuards[nid].hasGuard );
+			const auto skipLbl = b.createLabel();
+			const auto endNodeLbl = b.createLabel();
+			if ( hasGuard ) {
+				std::vector<const GameplayBranchGuard*> chain;
+				int32_t cur = static_cast<int32_t>( nid );
+				uint32_t hops = 0u;
+				while ( cur >= 0 && static_cast<size_t>( cur ) < ssa.branchGuards.size() && ++hops <= 64u ) {
+					const GameplayBranchGuard& g = ssa.branchGuards[static_cast<size_t>( cur )];
+					if ( !g.hasGuard ) {
+						break;
+					}
+					chain.push_back( &g );
+					cur = g.parentNodeId;
+				}
+				std::reverse( chain.begin(), chain.end() );
+				for ( const GameplayBranchGuard* gp : chain ) {
+					emitLoadScalar( gp->condVal, 10u );
+					if ( gp->expectTrue ) {
+						b.emitJumpIfZero( 10u, skipLbl );
+					} else {
+						b.emitJumpIfNonZero( 10u, skipLbl );
+					}
+				}
+			}
+
+			if ( !isGameplayNodeOp( node.op ) ) {
+				if ( node.type == ValueType::Bool ) {
+					switch ( node.op ) {
+						case NodeOp::Not:
+							emitLoadScalar( node.args[0], 0u );
+							b.emitLoadImmI64( 1u, 0 );
+							b.emitAlu( VmOpcode::CmpEqI64, 0u, 0u, 1u );
+							break;
+						case NodeOp::And:
+							emitLoadScalar( node.args[0], 0u );
+							emitLoadScalar( node.args[1], 1u );
+							b.emitAlu( VmOpcode::AndI64, 0u, 0u, 1u );
+							break;
+						case NodeOp::Or:
+							emitLoadScalar( node.args[0], 0u );
+							emitLoadScalar( node.args[1], 1u );
+							b.emitAlu( VmOpcode::OrI64, 0u, 0u, 1u );
+							break;
+						case NodeOp::Select: {
+							const auto fLbl = b.createLabel();
+							const auto dLbl = b.createLabel();
+							emitLoadScalar( node.args[0], 2u );
+							b.emitJumpIfZero( 2u, fLbl );
+							emitLoadScalar( node.args[1], 0u );
+							b.emitJump( dLbl );
+							b.bindLabel( fLbl );
+							emitLoadScalar( node.args[2], 0u );
+							b.bindLabel( dLbl );
+							break;
+						}
+						case NodeOp::Lt:
+						case NodeOp::Le:
+						case NodeOp::Gt:
+						case NodeOp::Ge:
+						case NodeOp::Eq:
+						case NodeOp::Ne: {
+							emitLoadScalar( node.args[0], 0u );
+							emitLoadScalar( node.args[1], 1u );
+							if ( node.args[0].type == ValueType::Float ) {
+								if ( node.op == NodeOp::Ne ) {
+									b.emitAlu( VmOpcode::CmpEqF64, 0u, 0u, 1u );
+									b.emitLoadImmI64( 2u, 1 );
+									b.emitAlu( VmOpcode::XorI64, 0u, 0u, 2u );
+								} else {
+									VmOpcode cop = VmOpcode::CmpEqF64;
+									if ( node.op == NodeOp::Lt )
+										cop = VmOpcode::CmpLtF64;
+									else if ( node.op == NodeOp::Le )
+										cop = VmOpcode::CmpLeF64;
+									else if ( node.op == NodeOp::Gt )
+										cop = VmOpcode::CmpGtF64;
+									else if ( node.op == NodeOp::Ge )
+										cop = VmOpcode::CmpGeF64;
+									b.emitAlu( cop, 0u, 0u, 1u );
+								}
+							} else {
+								VmOpcode cop = VmOpcode::CmpEqI64;
+								if ( node.op == NodeOp::Lt )
+									cop = VmOpcode::CmpLtI64;
+								else if ( node.op == NodeOp::Le )
+									cop = VmOpcode::CmpLeI64;
+								else if ( node.op == NodeOp::Gt )
+									cop = VmOpcode::CmpGtI64;
+								else if ( node.op == NodeOp::Ge )
+									cop = VmOpcode::CmpGeI64;
+								else if ( node.op == NodeOp::Ne )
+									cop = VmOpcode::CmpNeI64;
+								b.emitAlu( cop, 0u, 0u, 1u );
+							}
+							break;
+						}
+						default:
+							b.emitLoadImmI64( 0u, 0 );
+							break;
+					}
+					b.emitMem( VmOpcode::StoreI64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+				} else if ( node.type == ValueType::Uint ) {
+					switch ( node.op ) {
+						case NodeOp::Add:
+							emitLoadScalar( node.args[0], 0u );
+							emitLoadScalar( node.args[1], 1u );
+							b.emitAlu( VmOpcode::AddI64, 0u, 0u, 1u );
+							break;
+						case NodeOp::Sub:
+							emitLoadScalar( node.args[0], 0u );
+							emitLoadScalar( node.args[1], 1u );
+							b.emitAlu( VmOpcode::SubI64, 0u, 0u, 1u );
+							break;
+						case NodeOp::Mul:
+							emitLoadScalar( node.args[0], 0u );
+							emitLoadScalar( node.args[1], 1u );
+							b.emitAlu( VmOpcode::MulI64, 0u, 0u, 1u );
+							break;
+						case NodeOp::Min: {
+							const auto keepA = b.createLabel();
+							emitLoadScalar( node.args[0], 0u );
+							emitLoadScalar( node.args[1], 1u );
+							b.emitAlu( VmOpcode::CmpLeI64, 2u, 0u, 1u );
+							b.emitJumpIfNonZero( 2u, keepA );
+							b.emitMov( 0u, 1u );
+							b.bindLabel( keepA );
+							break;
+						}
+						case NodeOp::Max: {
+							const auto keepA = b.createLabel();
+							emitLoadScalar( node.args[0], 0u );
+							emitLoadScalar( node.args[1], 1u );
+							b.emitAlu( VmOpcode::CmpGeI64, 2u, 0u, 1u );
+							b.emitJumpIfNonZero( 2u, keepA );
+							b.emitMov( 0u, 1u );
+							b.bindLabel( keepA );
+							break;
+						}
+						case NodeOp::Clamp: {
+							const auto l1 = b.createLabel();
+							const auto l2 = b.createLabel();
+							emitLoadScalar( node.args[0], 0u );
+							emitLoadScalar( node.args[1], 1u );
+							emitLoadScalar( node.args[2], 2u );
+							b.emitAlu( VmOpcode::CmpGeI64, 3u, 0u, 1u );
+							b.emitJumpIfNonZero( 3u, l1 );
+							b.emitMov( 0u, 1u );
+							b.bindLabel( l1 );
+							b.emitAlu( VmOpcode::CmpLeI64, 3u, 0u, 2u );
+							b.emitJumpIfNonZero( 3u, l2 );
+							b.emitMov( 0u, 2u );
+							b.bindLabel( l2 );
+							break;
+						}
+						case NodeOp::Select: {
+							const auto fLbl = b.createLabel();
+							const auto dLbl = b.createLabel();
+							emitLoadScalar( node.args[0], 2u );
+							b.emitJumpIfZero( 2u, fLbl );
+							emitLoadScalar( node.args[1], 0u );
+							b.emitJump( dLbl );
+							b.bindLabel( fLbl );
+							emitLoadScalar( node.args[2], 0u );
+							b.bindLabel( dLbl );
+							break;
+						}
+						default:
+							b.emitLoadImmI64( 0u, 0 );
+							break;
+					}
+					// Clamp to uint32 range cleanly
+					b.emitLoadImmI64( 3u, static_cast<int64_t>( 0xFFFFFFFFull ) );
+					b.emitAlu( VmOpcode::AndI64, 0u, 0u, 3u );
+					b.emitMem( VmOpcode::StoreI64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+				} else if ( node.type == ValueType::Float ) {
+					if ( node.op == NodeOp::X || node.op == NodeOp::Y || node.op == NodeOp::Z ) {
+						emitLoadVec3( node.args[0], 0u, 1u, 2u );
+						const uint8_t src = ( node.op == NodeOp::X ) ? 0u : ( ( node.op == NodeOp::Y ) ? 1u : 2u );
+						b.emitMem( VmOpcode::StoreF64, src, kZeroReg, static_cast<int64_t>( outOff ) );
+					} else if ( node.op == NodeOp::Dot ) {
+						emitLoadVec3( node.args[0], 0u, 1u, 2u );
+						emitLoadVec3( node.args[1], 3u, 4u, 5u );
+						b.emitAlu( VmOpcode::MulF64, 0u, 0u, 3u );
+						b.emitAlu( VmOpcode::MulF64, 1u, 1u, 4u );
+						b.emitAlu( VmOpcode::AddF64, 0u, 0u, 1u );
+						b.emitAlu( VmOpcode::MulF64, 2u, 2u, 5u );
+						b.emitAlu( VmOpcode::AddF64, 0u, 0u, 2u );
+						b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+					} else if ( node.op == NodeOp::Select ) {
+						const auto fLbl = b.createLabel();
+						const auto dLbl = b.createLabel();
+						emitLoadScalar( node.args[0], 2u );
+						b.emitJumpIfZero( 2u, fLbl );
+						emitLoadScalar( node.args[1], 0u );
+						b.emitJump( dLbl );
+						b.bindLabel( fLbl );
+						emitLoadScalar( node.args[2], 0u );
+						b.bindLabel( dLbl );
+						b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+					} else {
+						emitLoadScalar( node.args[0], 0u );
+						if ( node.args.size() > 1u ) {
+							emitLoadScalar( node.args[1], 1u );
+						}
+						if ( node.args.size() > 2u ) {
+							emitLoadScalar( node.args[2], 2u );
+						}
+						emitFloatOp( node.op, 4u, 0u, 1u, 2u, 3u );
+						b.emitMem( VmOpcode::StoreF64, 4u, kZeroReg, static_cast<int64_t>( outOff ) );
+					}
+				} else {
+					// ValueType::Float3
+					if ( node.op == NodeOp::Vec3 ) {
+						emitLoadScalar( node.args[0], 0u );
+						emitLoadScalar( node.args[1], 1u );
+						emitLoadScalar( node.args[2], 2u );
+						b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						b.emitMem( VmOpcode::StoreF64, 1u, kZeroReg, static_cast<int64_t>( outOff ) + 8 );
+						b.emitMem( VmOpcode::StoreF64, 2u, kZeroReg, static_cast<int64_t>( outOff ) + 16 );
+					} else if ( node.op == NodeOp::Select ) {
+						const auto fLbl = b.createLabel();
+						const auto dLbl = b.createLabel();
+						emitLoadScalar( node.args[0], 10u );
+						b.emitJumpIfZero( 10u, fLbl );
+						emitLoadVec3( node.args[1], 0u, 1u, 2u );
+						b.emitJump( dLbl );
+						b.bindLabel( fLbl );
+						emitLoadVec3( node.args[2], 0u, 1u, 2u );
+						b.bindLabel( dLbl );
+						b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						b.emitMem( VmOpcode::StoreF64, 1u, kZeroReg, static_cast<int64_t>( outOff ) + 8 );
+						b.emitMem( VmOpcode::StoreF64, 2u, kZeroReg, static_cast<int64_t>( outOff ) + 16 );
+					} else {
+						emitLoadVec3( node.args[0], 0u, 1u, 2u );
+						if ( node.args.size() > 1u ) {
+							emitLoadVec3( node.args[1], 3u, 4u, 5u );
+						}
+						if ( node.args.size() > 2u ) {
+							emitLoadVec3( node.args[2], 6u, 7u, 8u );
+						}
+						for ( uint8_t lane = 0u; lane < 3u; ++lane ) {
+							emitFloatOp( node.op, 9u, lane, static_cast<uint8_t>( 3u + lane ),
+										 static_cast<uint8_t>( 6u + lane ), 10u );
+							b.emitMem( VmOpcode::StoreF64, 9u, kZeroReg,
+									   static_cast<int64_t>( outOff ) + static_cast<int64_t>( lane ) * 8 );
+						}
+					}
+				}
+			} else {
+				// Gameplay Control-Flow, Stateful & ECS/Engine Action Nodes
+				const int64_t stBase = static_cast<int64_t>( outLayout.statesBase ) +
+									   static_cast<int64_t>( node.gameplayStateIndex ) *
+										   static_cast<int64_t>( sizeof( GameplayNodeState ) );
+				switch ( node.op ) {
+					case NodeOp::Branch: {
+						const auto fLbl = b.createLabel();
+						const auto dLbl = b.createLabel();
+						emitLoadScalar( node.args[0], 10u );
+						b.emitJumpIfZero( 10u, fLbl );
+						if ( node.type == ValueType::Float3 ) {
+							emitLoadVec3( node.args[1], 0u, 1u, 2u );
+							b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+							b.emitMem( VmOpcode::StoreF64, 1u, kZeroReg, static_cast<int64_t>( outOff ) + 8 );
+							b.emitMem( VmOpcode::StoreF64, 2u, kZeroReg, static_cast<int64_t>( outOff ) + 16 );
+						} else {
+							emitLoadScalar( node.args[1], 0u );
+							b.emitMem( node.type == ValueType::Float ? VmOpcode::StoreF64 : VmOpcode::StoreI64, 0u,
+									   kZeroReg, static_cast<int64_t>( outOff ) );
+						}
+						b.emitJump( dLbl );
+						b.bindLabel( fLbl );
+						if ( node.args.size() == 2u ) {
+							emitStoreZero( outOff, node.type );
+						} else if ( node.type == ValueType::Float3 ) {
+							emitLoadVec3( node.args[2], 0u, 1u, 2u );
+							b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+							b.emitMem( VmOpcode::StoreF64, 1u, kZeroReg, static_cast<int64_t>( outOff ) + 8 );
+							b.emitMem( VmOpcode::StoreF64, 2u, kZeroReg, static_cast<int64_t>( outOff ) + 16 );
+						} else {
+							emitLoadScalar( node.args[2], 0u );
+							b.emitMem( node.type == ValueType::Float ? VmOpcode::StoreF64 : VmOpcode::StoreI64, 0u,
+									   kZeroReg, static_cast<int64_t>( outOff ) );
+						}
+						b.bindLabel( dLbl );
+						break;
+					}
+					case NodeOp::Sequence: {
+						b.emitLoadImmI64( 0u, 1 );
+						for ( const auto& a : node.args ) {
+							if ( a.type == ValueType::Bool ) {
+								emitLoadScalar( a, 1u );
+								b.emitAlu( VmOpcode::AndI64, 0u, 0u, 1u );
+							}
+						}
+						b.emitMem( VmOpcode::StoreI64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					case NodeOp::ForLoop: {
+						const auto loopHdr = b.createLabel();
+						const auto doneLoop = b.createLabel();
+						const auto useMax = b.createLabel();
+						if ( node.args.size() == 4u ) {
+							emitLoadScalar( node.args[2], 9u ); // acc
+							emitLoadScalar( node.args[3], 11u ); // stepDelta
+						} else {
+							b.emitLoadImmF64( 9u, 0.0 );
+							emitLoadScalar( node.args[2], 11u );
+						}
+						emitLoadScalar( node.args[0], 10u ); // exec
+						b.emitJumpIfZero( 10u, doneLoop );
+						emitLoadScalar( node.args[1], 10u ); // count
+						b.emitLoadImmI64( 12u, static_cast<int64_t>( node.params.maxIterations ) );
+						b.emitAlu( VmOpcode::CmpLtI64, 13u, 10u, 12u );
+						b.emitJumpIfNonZero( 13u, useMax );
+						b.emitMov( 10u, 12u );
+						b.bindLabel( useMax );
+						b.emitLoadImmI64( 8u, 0 ); // i = 0
+						const uint64_t fnSlice = internSym( node.params.functionName );
+						b.bindLabel( loopHdr );
+						b.emitAlu( VmOpcode::CmpLtI64, 13u, 8u, 10u );
+						b.emitJumpIfZero( 13u, doneLoop );
+						if ( fnSlice != 0ull ) {
+							b.emitAlu( VmOpcode::I64ToF64, 0u, 8u );
+							b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, static_cast<int64_t>( outLayout.scratchBase ) );
+							b.emitMem( VmOpcode::StoreF64, 9u, kZeroReg,
+									   static_cast<int64_t>( outLayout.scratchBase ) + 8 );
+							b.emitMem( VmOpcode::StoreF64, 11u, kZeroReg,
+									   static_cast<int64_t>( outLayout.scratchBase ) + 16 );
+							b.emitAlu( VmOpcode::AddF64, 3u, 9u, 11u ); // fallback if no script host
+							b.emitLoadImmI64( 0u, static_cast<int64_t>( fnSlice ) );
+							b.emitLoadImmI64( 1u, 3 );
+							b.emitLoadImmI64( 2u, static_cast<int64_t>( outLayout.scratchBase ) );
+							b.emitSyscall( gameplaySyscallId( GameplaySyscallId::CallScript ), 0u, 0u );
+							b.emitMov( 9u, 0u );
+						} else {
+							b.emitAlu( VmOpcode::AddF64, 9u, 9u, 11u );
+						}
+						b.emitLoadImmI64( 13u, 1 );
+						b.emitAlu( VmOpcode::AddI64, 8u, 8u, 13u );
+						b.emitJump( loopHdr );
+						b.bindLabel( doneLoop );
+						b.emitMem( VmOpcode::StoreF64, 9u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					case NodeOp::Gate: {
+						const int64_t offOpen = stBase + static_cast<int64_t>( offsetof( GameplayNodeState, gateOpen ) );
+						const auto skipOpen = b.createLabel();
+						const auto skipClose = b.createLabel();
+						emitLoadScalar( node.args[1], 1u );
+						b.emitJumpIfZero( 1u, skipOpen );
+						b.emitLoadImmI64( 2u, 1 );
+						b.emitMem( VmOpcode::StoreU8, 2u, kZeroReg, offOpen );
+						b.bindLabel( skipOpen );
+						emitLoadScalar( node.args[2], 1u );
+						b.emitJumpIfZero( 1u, skipClose );
+						b.emitLoadImmI64( 2u, 0 );
+						b.emitMem( VmOpcode::StoreU8, 2u, kZeroReg, offOpen );
+						b.bindLabel( skipClose );
+						b.emitMem( VmOpcode::LoadU8, 2u, kZeroReg, offOpen );
+						emitLoadScalar( node.args[0], 0u );
+						b.emitAlu( VmOpcode::AndI64, 0u, 0u, 2u );
+						b.emitMem( VmOpcode::StoreI64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					case NodeOp::DoOnce: {
+						const int64_t offFired =
+							stBase + static_cast<int64_t>( offsetof( GameplayNodeState, doOnceFired ) );
+						const auto skipReset = b.createLabel();
+						const auto doneDoOnce = b.createLabel();
+						emitLoadScalar( node.args[1], 1u );
+						b.emitJumpIfZero( 1u, skipReset );
+						b.emitLoadImmI64( 2u, 0 );
+						b.emitMem( VmOpcode::StoreU8, 2u, kZeroReg, offFired );
+						b.bindLabel( skipReset );
+						b.emitLoadImmI64( 0u, 0 ); // fired = false
+						emitLoadScalar( node.args[0], 1u );
+						b.emitJumpIfZero( 1u, doneDoOnce );
+						b.emitMem( VmOpcode::LoadU8, 2u, kZeroReg, offFired );
+						b.emitJumpIfNonZero( 2u, doneDoOnce );
+						b.emitLoadImmI64( 0u, 1 );
+						b.emitMem( VmOpcode::StoreU8, 0u, kZeroReg, offFired );
+						b.bindLabel( doneDoOnce );
+						b.emitMem( VmOpcode::StoreI64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					case NodeOp::Delay: {
+						const int64_t offAct =
+							stBase + static_cast<int64_t>( offsetof( GameplayNodeState, delayActive ) );
+						const int64_t offEl =
+							stBase + static_cast<int64_t>( offsetof( GameplayNodeState, delayElapsedSec ) );
+						const int64_t offTgt =
+							stBase + static_cast<int64_t>( offsetof( GameplayNodeState, delayTargetSec ) );
+						const int64_t offRes =
+							stBase + static_cast<int64_t>( offsetof( GameplayNodeState, delayResidualSec ) );
+
+						const auto checkActiveLbl = b.createLabel();
+						const auto idleNotTrigLbl = b.createLabel();
+						const auto instantDoneLbl = b.createLabel();
+						const auto storeElapsedLbl = b.createLabel();
+						const auto doneDelayLbl = b.createLabel();
+
+						b.emitLoadImmI64( 9u, 0 );			// done = 0
+						emitLoadScalar( node.args[0], 8u ); // trigger
+						emitLoadScalar( node.args[1], 11u ); // dur
+						emitLoadScalar( node.args[2], 12u ); // dt
+						b.emitLoadImmF64( 13u, 0.0 );
+						b.emitAlu( VmOpcode::MaxF64, 12u, 12u, 13u ); // stepDt = max(dt, 0.0)
+
+						b.emitMem( VmOpcode::LoadU8, 10u, kZeroReg, offAct );
+						b.emitJumpIfNonZero( 10u, checkActiveLbl );
+
+						// !delayActive
+						b.emitJumpIfZero( 8u, idleNotTrigLbl );
+						// trigger && !delayActive
+						b.emitLoadImmF64( 13u, 0.0 );
+						b.emitAlu( VmOpcode::CmpLeF64, 0u, 11u, 13u );
+						b.emitJumpIfNonZero( 0u, instantDoneLbl );
+						b.emitLoadImmI64( 0u, 1 );
+						b.emitMem( VmOpcode::StoreU8, 0u, kZeroReg, offAct );
+						b.emitMem( VmOpcode::LoadF64, 0u, kZeroReg, offRes );
+						b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, offEl );
+						b.emitLoadImmF64( 0u, 0.0 );
+						b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, offRes );
+						b.emitMem( VmOpcode::StoreF64, 11u, kZeroReg, offTgt );
+						b.emitJump( checkActiveLbl );
+
+						b.bindLabel( instantDoneLbl );
+						b.emitLoadImmI64( 9u, 1 );
+						b.emitJump( doneDelayLbl );
+
+						b.bindLabel( idleNotTrigLbl );
+						b.emitLoadImmF64( 0u, 0.0 );
+						b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, offRes );
+						b.emitJump( doneDelayLbl );
+
+						b.bindLabel( checkActiveLbl );
+						b.emitMem( VmOpcode::LoadU8, 0u, kZeroReg, offAct );
+						b.emitJumpIfZero( 0u, doneDelayLbl );
+						b.emitMem( VmOpcode::LoadF64, 0u, kZeroReg, offEl );
+						b.emitAlu( VmOpcode::AddF64, 0u, 0u, 12u ); // elapsed += stepDt
+						b.emitMem( VmOpcode::LoadF64, 1u, kZeroReg, offTgt );
+						b.emitLoadImmF64( 2u, 1e-7 );
+						b.emitAlu( VmOpcode::AddF64, 3u, 0u, 2u );
+						b.emitAlu( VmOpcode::CmpGeF64, 4u, 3u, 1u );
+						b.emitJumpIfZero( 4u, storeElapsedLbl );
+						// Completed: preserve exact residual (elapsed - target)
+						b.emitAlu( VmOpcode::SubF64, 2u, 0u, 1u );
+						b.emitLoadImmF64( 3u, 0.0 );
+						b.emitAlu( VmOpcode::MaxF64, 2u, 2u, 3u );
+						b.emitMem( VmOpcode::StoreF64, 2u, kZeroReg, offRes );
+						b.emitLoadImmI64( 3u, 0 );
+						b.emitMem( VmOpcode::StoreU8, 3u, kZeroReg, offAct );
+						b.emitLoadImmF64( 3u, 0.0 );
+						b.emitMem( VmOpcode::StoreF64, 3u, kZeroReg, offEl );
+						b.emitLoadImmI64( 9u, 1 );
+						b.emitJump( doneDelayLbl );
+
+						b.bindLabel( storeElapsedLbl );
+						b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, offEl );
+
+						b.bindLabel( doneDelayLbl );
+						b.emitMem( VmOpcode::StoreI64, 9u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					case NodeOp::Counter: {
+						const int64_t offCnt =
+							stBase + static_cast<int64_t>( offsetof( GameplayNodeState, counterValue ) );
+						const auto skipRst = b.createLabel();
+						const auto skipInc = b.createLabel();
+						b.emitMem( VmOpcode::LoadI32, 0u, kZeroReg, offCnt );
+						b.emitLoadImmI64( 3u, static_cast<int64_t>( 0xFFFFFFFFull ) );
+						b.emitAlu( VmOpcode::AndI64, 0u, 0u, 3u );
+						emitLoadScalar( node.args[1], 1u );
+						b.emitJumpIfZero( 1u, skipRst );
+						b.emitLoadImmI64( 0u, 0 );
+						b.bindLabel( skipRst );
+						emitLoadScalar( node.args[0], 1u );
+						b.emitJumpIfZero( 1u, skipInc );
+						if ( node.args.size() == 3u ) {
+							emitLoadScalar( node.args[2], 2u );
+						} else {
+							b.emitLoadImmI64( 2u, 1 );
+						}
+						b.emitAlu( VmOpcode::AddI64, 0u, 0u, 2u );
+						b.emitAlu( VmOpcode::AndI64, 0u, 0u, 3u );
+						b.bindLabel( skipInc );
+						b.emitMem( VmOpcode::StoreI32, 0u, kZeroReg, offCnt );
+						b.emitMem( VmOpcode::StoreI64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					case NodeOp::GetComponent: {
+						emitLoadScalar( node.args[0], 0u );
+						b.emitLoadImmI64( 1u, static_cast<int64_t>( internSym( node.params.component ) ) );
+						b.emitLoadImmI64( 2u, static_cast<int64_t>( internSym( node.params.field ) ) );
+						b.emitSyscall( gameplaySyscallId( GameplaySyscallId::EcsGet ), 0u, 0u );
+						b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					case NodeOp::SetComponent: {
+						const auto skipSet = b.createLabel();
+						b.emitLoadImmI64( 0u, 0 );
+						emitLoadScalar( node.args[0], 8u );
+						b.emitJumpIfZero( 8u, skipSet );
+						emitLoadScalar( node.args[1], 0u );
+						b.emitLoadImmI64( 1u, static_cast<int64_t>( internSym( node.params.component ) ) );
+						b.emitLoadImmI64( 2u, static_cast<int64_t>( internSym( node.params.field ) ) );
+						emitLoadScalar( node.args[2], 3u );
+						b.emitSyscall( gameplaySyscallId( GameplaySyscallId::EcsSet ), 0u, 0u );
+						b.bindLabel( skipSet );
+						b.emitMem( VmOpcode::StoreI64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					case NodeOp::EmitEvent: {
+						const auto skipEmit = b.createLabel();
+						b.emitLoadImmI64( 0u, 0 );
+						emitLoadScalar( node.args[0], 8u );
+						b.emitJumpIfZero( 8u, skipEmit );
+						b.emitLoadImmI64( 0u, static_cast<int64_t>( internSym( node.params.eventName ) ) );
+						emitLoadScalar( node.args[1], 1u );
+						emitLoadScalar( node.args[2], 2u );
+						b.emitSyscall( gameplaySyscallId( GameplaySyscallId::EventEmit ), 0u, 0u );
+						b.bindLabel( skipEmit );
+						b.emitMem( VmOpcode::StoreI64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					case NodeOp::ApplyImpulse: {
+						const auto skipImp = b.createLabel();
+						b.emitLoadImmI64( 0u, 0 );
+						emitLoadScalar( node.args[0], 8u );
+						b.emitJumpIfZero( 8u, skipImp );
+						emitLoadScalar( node.args[1], 0u );
+						emitLoadVec3( node.args[2], 1u, 2u, 3u );
+						b.emitSyscall( gameplaySyscallId( GameplaySyscallId::ApplyImpulse ), 0u, 0u );
+						b.bindLabel( skipImp );
+						b.emitMem( VmOpcode::StoreI64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					case NodeOp::RaycastQuery: {
+						const int64_t offDist =
+							stBase + static_cast<int64_t>( offsetof( GameplayNodeState, lastRayHitDist ) );
+						const int64_t offEnt =
+							stBase + static_cast<int64_t>( offsetof( GameplayNodeState, lastRayHitEntity ) );
+						emitLoadVec3( node.args[0], 0u, 1u, 2u );
+						emitLoadVec3( node.args[1], 3u, 4u, 5u );
+						emitLoadScalar( node.args[2], 6u );
+						b.emitSyscall( gameplaySyscallId( GameplaySyscallId::RaycastQuery ), 0u, 0u );
+						b.emitMem( VmOpcode::StoreF64, 1u, kZeroReg, offDist );
+						b.emitMem( VmOpcode::StoreI32, 2u, kZeroReg, offEnt );
+						b.emitMem( VmOpcode::StoreI64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					case NodeOp::PlayAnimTrigger: {
+						const auto skipAnim = b.createLabel();
+						b.emitLoadImmI64( 0u, 0 );
+						emitLoadScalar( node.args[0], 8u );
+						b.emitJumpIfZero( 8u, skipAnim );
+						emitLoadScalar( node.args[1], 0u );
+						b.emitLoadImmI64( 1u, static_cast<int64_t>( internSym( node.params.triggerName ) ) );
+						emitLoadScalar( node.args[2], 2u );
+						b.emitSyscall( gameplaySyscallId( GameplaySyscallId::PlayAnimTrigger ), 0u, 0u );
+						b.bindLabel( skipAnim );
+						b.emitMem( VmOpcode::StoreI64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					case NodeOp::CallScript: {
+						const auto skipCall = b.createLabel();
+						b.emitLoadImmF64( 0u, 0.0 );
+						emitLoadScalar( node.args[0], 8u );
+						b.emitJumpIfZero( 8u, skipCall );
+						const uint32_t nArgs =
+							( node.args.size() > 1u ) ? static_cast<uint32_t>( node.args.size() - 1u ) : 0u;
+						for ( uint32_t i = 0u; i < nArgs && i < 16u; ++i ) {
+							const IrVal& av = node.args[i + 1u];
+							emitLoadScalar( av, 10u );
+							if ( av.type != ValueType::Float ) {
+								b.emitAlu( VmOpcode::I64ToF64, 10u, 10u );
+							}
+							b.emitMem( VmOpcode::StoreF64, 10u, kZeroReg,
+									   static_cast<int64_t>( outLayout.scratchBase ) + static_cast<int64_t>( i ) * 8 );
+						}
+						b.emitLoadImmF64( 3u, 0.0 );
+						b.emitLoadImmI64( 0u, static_cast<int64_t>( internSym( node.params.functionName ) ) );
+						b.emitLoadImmI64( 1u, static_cast<int64_t>( nArgs ) );
+						b.emitLoadImmI64( 2u, static_cast<int64_t>( outLayout.scratchBase ) );
+						b.emitSyscall( gameplaySyscallId( GameplaySyscallId::CallScript ), 0u, 0u );
+						b.bindLabel( skipCall );
+						b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, static_cast<int64_t>( outOff ) );
+						break;
+					}
+					default:
+						emitStoreZero( outOff, node.type );
+						break;
+				}
+			}
+
+			if ( hasGuard ) {
+				b.emitJump( endNodeLbl );
+				b.bindLabel( skipLbl );
+				emitStoreZero( outOff, node.type );
+				b.bindLabel( endNodeLbl );
+			}
+			trackNodePcs( beforeNode );
+		};
+
+		for ( const uint32_t nid : ssa.evalOrder ) {
+			emitNode( nid );
+		}
+
+		// Copy graph outputs into outLayout.outputsBase
+		activeNodeId = std::numeric_limits<uint32_t>::max();
+		{
+			const uint32_t beforeOut = b.currentPc();
+			for ( size_t i = 0u; i < ssa.outputs.size(); ++i ) {
+				const IrVal& ov = ssa.outputs[i].second;
+				const uint32_t dstOff = outLayout.outputs[i].byteOffset;
+				if ( ov.type == ValueType::Float3 ) {
+					emitLoadVec3( ov, 0u, 1u, 2u );
+					b.emitMem( VmOpcode::StoreF64, 0u, kZeroReg, static_cast<int64_t>( dstOff ) );
+					b.emitMem( VmOpcode::StoreF64, 1u, kZeroReg, static_cast<int64_t>( dstOff ) + 8 );
+					b.emitMem( VmOpcode::StoreF64, 2u, kZeroReg, static_cast<int64_t>( dstOff ) + 16 );
+				} else {
+					emitLoadScalar( ov, 0u );
+					b.emitMem( ov.type == ValueType::Float ? VmOpcode::StoreF64 : VmOpcode::StoreI64, 0u, kZeroReg,
+							   static_cast<int64_t>( dstOff ) );
+				}
+			}
+			b.emitHalt();
+			trackNodePcs( beforeOut );
+		}
+
+		auto progOpt = b.finish( 0u, std::move( initialData ) );
+		if ( !progOpt.has_value() ) {
+			return VmProgram{};
+		}
+		outLayout.valid = true;
+		return std::move( *progOpt );
 	}
 
 	// ========================================================================
@@ -5171,6 +6808,10 @@ public:
 				rows.push_back( "#include \"Engine/Graph/Blend.hpp\"" );
 			if ( !ssa.events.empty() )
 				rows.push_back( "#include \"Engine/Core/EventBus.hpp\"" );
+			if ( ast.hasGameplayExecNodes ) {
+				rows.push_back( "#include <string_view>" );
+				rows.push_back( "#include \"Engine/Graph/GraphCompiler.h\"" );
+			}
 		}
 
 		std::string nsOpen;
@@ -5351,6 +6992,29 @@ public:
 			rows.push_back( "};" );
 		}
 
+		if ( ast.hasGameplayExecNodes && !gpu ) {
+			const uint32_t stateCount = ( ssa.gameplayStateCount > 0u ) ? ssa.gameplayStateCount : 1u;
+			rows.push_back( "struct GameplayState {" );
+			rows.push_back( "    static constexpr size_t kNodeStateCount = " + std::to_string( stateCount ) + "u;" );
+			rows.push_back( "    std::array<::engine::graph::GameplayNodeState, kNodeStateCount> nodes{};" );
+			rows.push_back( "    GameplayState() noexcept { reset(); }" );
+			rows.push_back( "    void reset() noexcept {" );
+			rows.push_back( "        nodes.fill(::engine::graph::GameplayNodeState{});" );
+			for ( const auto& n : ssa.nodes ) {
+				if ( !n.hasGameplayState )
+					continue;
+				if ( n.op == NodeOp::Gate && n.params.startOpen ) {
+					rows.push_back( "        nodes[" + std::to_string( n.gameplayStateIndex ) +
+									"u].gateOpen = true;" );
+				} else if ( n.op == NodeOp::DoOnce && n.params.startClosed ) {
+					rows.push_back( "        nodes[" + std::to_string( n.gameplayStateIndex ) +
+									"u].doOnceFired = true;" );
+				}
+			}
+			rows.push_back( "    }" );
+			rows.push_back( "};" );
+		}
+
 		// Emit only required detail helpers
 		std::vector<uint32_t> activeIds = ssa.evalOrder;
 		if ( !gpu )
@@ -5376,7 +7040,7 @@ public:
 			if ( !gpu && n.type == ValueType::Float3 )
 				needSplat3 = true;
 		}
-		if ( !gpu ) {
+		if ( !gpu && !ast.hasGameplayExecNodes ) {
 			for ( const uint32_t nid : ssa.evalOrder ) {
 				const IrNode& n = ssa.nodes[nid];
 				if ( n.op == NodeOp::Smoothstep || n.op == NodeOp::SmoothstepConst )
@@ -5554,14 +7218,23 @@ public:
 
 		const std::string extra = ast.hasState() ? ", const State& state" : "";
 		const std::string names = ast.hasState() ? ", state" : "";
+		const std::string gpParam =
+			( !gpu && ast.hasGameplayExecNodes )
+				? ", GameplayState& gpState, const ::engine::graph::GameplayHostBridge& host"
+				: "";
+		const std::string gpArgs = ( !gpu && ast.hasGameplayExecNodes ) ? ", gpState, host" : "";
 		if ( gpu ) {
 			rows.push_back( "inline Outputs evaluate(Inputs source) {" );
 		} else {
-			rows.push_back( "template<bool Inspect> inline Outputs compute(const Inputs& source" + extra +
+			rows.push_back( "template<bool Inspect> inline Outputs compute(const Inputs& source" + extra + gpParam +
 							", Trace* trace) noexcept {" );
 			rows.push_back( "    (void)trace;" );
 		}
 		rows.push_back( "    (void)source;" );
+		if ( !gpu && ast.hasGameplayExecNodes ) {
+			rows.push_back( "    (void)gpState;" );
+			rows.push_back( "    (void)host;" );
+		}
 
 		std::set<int32_t> traceStates;
 		std::set<int32_t> traceSprings;
@@ -5597,11 +7270,33 @@ public:
 		}
 
 		const bool hoist = ( !gpu ) && ast.hasState();
-		for ( const uint32_t nid : ssa.evalOrder ) {
+		auto emitNodeDecl = [&]( uint32_t nid, std::string_view baseIndent ) {
 			const IrNode& node = ssa.nodes[nid];
-			rows.push_back( "    const " + std::string( typeOf( node.type ) ) + " v_" + node.name + " = " +
-							emitExpr( ssa, node, gpu, hoist ) + ";" );
-		}
+			const std::string ind( baseIndent );
+			const bool hasGuard =
+				( !gpu && ast.hasGameplayExecNodes && nid < ssa.branchGuards.size() && ssa.branchGuards[nid].hasGuard );
+			if ( !hasGuard && !isGameplayNodeOp( node.op ) ) {
+				rows.push_back( ind + "const " + std::string( typeOf( node.type ) ) + " v_" + node.name + " = " +
+								emitExpr( ssa, node, gpu, hoist ) + ";" );
+				return;
+			}
+			rows.push_back( ind + std::string( typeOf( node.type ) ) + " v_" + node.name + "{};" );
+			if ( hasGuard ) {
+				rows.push_back( ind + "if (" + emitGameplayGuardExpr( ssa, nid, hoist ) + ") {" );
+			} else {
+				rows.push_back( ind + "{" );
+			}
+			const std::string innerInd = ind + "    ";
+			if ( isGameplayNodeOp( node.op ) ) {
+				emitGameplayNodeBody( ssa, node, hoist, rows, innerInd );
+			} else {
+				rows.push_back( innerInd + "v_" + node.name + " = " + emitExpr( ssa, node, gpu, hoist ) + ";" );
+			}
+			rows.push_back( ind + "}" );
+		};
+
+		for ( const uint32_t nid : ssa.evalOrder )
+			emitNodeDecl( nid, "    " );
 
 		if ( !gpu ) {
 			rows.push_back( "    if constexpr (Inspect) {" );
@@ -5613,11 +7308,8 @@ public:
 				rows.push_back( "        const float sp_" + std::to_string( idx ) + " = state.springs.value<" +
 								std::to_string( idx ) + ">();" );
 			}
-			for ( const uint32_t nid : ssa.traceOnlyOrder ) {
-				const IrNode& node = ssa.nodes[nid];
-				rows.push_back( "        const " + std::string( typeOf( node.type ) ) + " v_" + node.name + " = " +
-								emitExpr( ssa, node, false, hoist ) + ";" );
-			}
+			for ( const uint32_t nid : ssa.traceOnlyOrder )
+				emitNodeDecl( nid, "        " );
 			for ( const auto& [wireName, wireVal] : ssa.origin.wireOrder ) {
 				rows.push_back( "        trace->" + wireName + " = " + emitVal( ssa, wireVal, false, hoist ) + ";" );
 			}
@@ -5634,45 +7326,47 @@ public:
 		rows.push_back( "}" );
 
 		if ( !gpu ) {
-			rows.push_back( "inline Outputs evaluate(const Inputs& source" + extra + ") noexcept {" );
-			rows.push_back( "    return compute<false>(source" + names + ", nullptr);" );
+			rows.push_back( "inline Outputs evaluate(const Inputs& source" + extra + gpParam + ") noexcept {" );
+			rows.push_back( "    return compute<false>(source" + names + gpArgs + ", nullptr);" );
 			rows.push_back( "}" );
-			rows.push_back( "inline Outputs inspect(const Inputs& source" + extra + ", Trace& trace) noexcept {" );
-			rows.push_back( "    return compute<true>(source" + names + ", &trace);" );
-			rows.push_back( "}" );
-
-			const std::string cap = ast.hasState() ? "source, state" : "source";
-			rows.push_back( "template<class Error = ::engine::fx::Unit, class Services = ::engine::fx::Unit>" );
-			rows.push_back( "inline auto asEffect(Inputs source" + extra + ") {" );
-			rows.push_back( "    return ::engine::fx::defer<Outputs, Error, Services>([" + cap + "](const Services&) {" );
-			rows.push_back( "        return ::engine::fx::Result<Outputs, Error>::success(evaluate(source" + names +
-							"));" );
-			rows.push_back( "    });" );
+			rows.push_back( "inline Outputs inspect(const Inputs& source" + extra + gpParam + ", Trace& trace) noexcept {" );
+			rows.push_back( "    return compute<true>(source" + names + gpArgs + ", &trace);" );
 			rows.push_back( "}" );
 
-			if ( cfg_.emitNeonBatch ) {
-				if ( ast.hasState() ) {
-					emitBatch( ast, ssa, rows, "ref" );
-					emitBatch( ast, ssa, rows, "ptr" );
-				} else {
-					emitBatch( ast, ssa, rows, {} );
+			if ( !ast.hasGameplayExecNodes ) {
+				const std::string cap = ast.hasState() ? "source, state" : "source";
+				rows.push_back( "template<class Error = ::engine::fx::Unit, class Services = ::engine::fx::Unit>" );
+				rows.push_back( "inline auto asEffect(Inputs source" + extra + ") {" );
+				rows.push_back( "    return ::engine::fx::defer<Outputs, Error, Services>([" + cap + "](const Services&) {" );
+				rows.push_back( "        return ::engine::fx::Result<Outputs, Error>::success(evaluate(source" + names +
+								"));" );
+				rows.push_back( "    });" );
+				rows.push_back( "}" );
+
+				if ( cfg_.emitNeonBatch ) {
+					if ( ast.hasState() ) {
+						emitBatch( ast, ssa, rows, "ref" );
+						emitBatch( ast, ssa, rows, "ptr" );
+					} else {
+						emitBatch( ast, ssa, rows, {} );
+					}
 				}
-			}
-			if ( cfg_.emitSoaBatch ) {
-				emitSoaStructs( ast, rows );
-				if ( ast.hasState() ) {
-					emitBatchSoa( ast, ssa, rows, "ref" );
-					emitBatchSoa( ast, ssa, rows, "ptr" );
-				} else {
-					emitBatchSoa( ast, ssa, rows, {} );
+				if ( cfg_.emitSoaBatch ) {
+					emitSoaStructs( ast, rows );
+					if ( ast.hasState() ) {
+						emitBatchSoa( ast, ssa, rows, "ref" );
+						emitBatchSoa( ast, ssa, rows, "ptr" );
+					} else {
+						emitBatchSoa( ast, ssa, rows, {} );
+					}
 				}
+				if ( cfg_.emitForwardAd )
+					emitDual( ast, ssa, rows );
+				if ( cfg_.emitReverseAd )
+					emitReverseAd( ast, ssa, rows );
+				if ( !ssa.events.empty() )
+					emitEventEmitters( ast, ssa, rows );
 			}
-			if ( cfg_.emitForwardAd )
-				emitDual( ast, ssa, rows );
-			if ( cfg_.emitReverseAd )
-				emitReverseAd( ast, ssa, rows );
-			if ( !ssa.events.empty() )
-				emitEventEmitters( ast, ssa, rows );
 		}
 
 		rows.push_back( std::string( ast.namespaceParts.size() + 1u, '}' ) );

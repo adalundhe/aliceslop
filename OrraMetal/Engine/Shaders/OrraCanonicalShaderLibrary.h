@@ -632,7 +632,7 @@ inline float shGgxDAniso( ShF3 h, float ax, float ay ) {
 	const float hx = shDiv( h.x, shMax( ax, kShLibMinAlpha ) );
 	const float hy = shDiv( h.y, shMax( ay, kShLibMinAlpha ) );
 	const float denom = hx * hx + hy * hy + h.z * h.z;
-	return shDiv( 1.0f, shMax( kShLibPi * ax * ay * denom * denom, 1.0e-12f ) );
+	return shDiv( 1.0f, shMax( kShLibPi * ax * ay * denom * denom, 1.0e-30f ) );
 }
 
 inline float shGgxLambdaAniso( ShF3 w, float ax, float ay ) {

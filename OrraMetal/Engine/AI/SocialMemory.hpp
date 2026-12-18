@@ -574,8 +574,8 @@ class SocialMemoryWorld {
 	std::vector<uint16_t> totalEventCursor_{};
 	std::vector<uint16_t> totalEventCount_{};
 	std::vector<RumorPacket> extraRumors_{};
+	std::vector<float> detailRumorResids_{};
 	std::vector<uint16_t> totalRumorCount_{};
-	std::vector<RumorPacket> packetScratch_{};
 
 	// Compact scratch buffers pre-allocated once for deterministic parallel LOD & rumor propagation.
 	struct StatResid {
@@ -584,17 +584,43 @@ class SocialMemoryWorld {
 		float grief = 0.0f;
 		float witness = 0.0f;
 	};
+	struct FrozenCarrierPacket {
+		RumorPacket packet{};
+		float exactConf01 = 0.0f;
+		uint32_t srcSlot = 0u;
+		uint32_t srcId = 0u;
+		uint16_t factionId = 0u;
+		uint16_t pad = 0u;
+	};
+	static_assert( sizeof( FrozenCarrierPacket ) == 32u );
+	static_assert( std::is_trivially_copyable_v<FrozenCarrierPacket> );
+
 	std::vector<uint8_t> desiredTiers_{};
 	std::vector<float> rallyHoldTimers_{};	  // Per-inhabitant rally timer (prevents Tier-2/3 Rallying trap!)
 	std::vector<uint8_t> primaryRumorHops_{}; // Preserves hopCount across Tier-2 relay & LOD transitions
 	std::vector<StatResid> statResids_{};	  // Sub-LSB fractional carry for rate-independent Q8 dynamics
+	std::vector<double> lastIntegratedSimSec_{}; // Exact per-inhabitant last integrated simulation time
+	std::vector<double> nextUpdateSimSec_{};	 // Phase-stable per-inhabitant cadence deadline
 	std::vector<uint32_t> carrierList_{};	  // Slot indices of active witness carriers (bounded)
 	std::vector<uint32_t> activeTierList_{};
+	std::vector<FrozenCarrierPacket> frozenCarrierPackets_{}; // Pre-round immutable rumor snapshot
 	std::array<int32_t, kSocialHashBuckets> hashHead_{};
 	std::vector<int32_t> hashNext_{};
 
+	double simClockSec_ = 0.0;
 	uint64_t tickCounter_ = 0u;
 	uint32_t nextInhabitantId_ = 1u;
+
+	[[nodiscard]] double tierPeriodSec( SimLodTier tier ) const noexcept {
+		float hz = cfg_.tier3UpdateHz;
+		if ( tier == SimLodTier::Tier0_FullCombat )
+			hz = cfg_.tier0UpdateHz;
+		else if ( tier == SimLodTier::Tier1_TacticalNav )
+			hz = cfg_.tier1UpdateHz;
+		else if ( tier == SimLodTier::Tier2_AbstractSchedule )
+			hz = cfg_.tier2UpdateHz;
+		return 1.0 / std::max<double>( 1.0e-3, static_cast<double>( hz ) );
+	}
 
 	static uint32_t hashCell( int32_t cx, int32_t cy ) noexcept {
 		return ( static_cast<uint32_t>( cx ) * 73856093u ^ static_cast<uint32_t>( cy ) * 19349663u ) &
@@ -639,6 +665,9 @@ class SocialMemoryWorld {
 		}
 		if ( !totalRumorCount_.empty() )
 			totalRumorCount_[idx] = 0u;
+		const size_t rBase = size_t( idx ) * maxRumorCap_;
+		for ( uint32_t r = 0u; r < maxRumorCap_; ++r )
+			detailRumorResids_[rBase + r] = 0.0f;
 		++activeDetailCount_;
 		return idx;
 	}
@@ -682,6 +711,18 @@ class SocialMemoryWorld {
 		return extraRumors_[size_t( dIdx ) * stride + ( i - kMaxRumorsPerCarrier )];
 	}
 
+	[[nodiscard]] float& detailRumorResidRef( uint16_t dIdx, uint32_t i ) noexcept {
+		return detailRumorResids_[size_t( dIdx ) * maxRumorCap_ + i];
+	}
+
+	[[nodiscard]] float detailRumorResidRef( uint16_t dIdx, uint32_t i ) const noexcept {
+		return detailRumorResids_[size_t( dIdx ) * maxRumorCap_ + i];
+	}
+
+	[[nodiscard]] float detailRumorExactConf01( uint16_t dIdx, uint32_t i ) const noexcept {
+		return std::clamp( detailRumorRef( dIdx, i ).confidence01() + detailRumorResidRef( dIdx, i ), 0.0f, 1.0f );
+	}
+
 	[[nodiscard]] uint32_t detailRumorCountOf( uint16_t dIdx ) const noexcept {
 		return totalRumorCount_.empty() ? uint32_t( detailPool_[dIdx].rumorCount )
 										: uint32_t( totalRumorCount_[dIdx] );
@@ -693,16 +734,19 @@ class SocialMemoryWorld {
 		det.responseFlags = sum.responseFlags;
 		det.rallyHoldTimerSec = rallyHoldTimers_[slotIdx];
 		if ( sum.primaryRumor != RumorTopic::None && sum.witnessConfQ8 > 0u ) {
+			const float exactConf = std::clamp( sum.witnessConf01() + statResids_[slotIdx].witness, 0.0f, 1.0f );
 			RumorPacket pkt{};
 			pkt.sourceActorId = sum.inhabitantId;
 			pkt.setOriginPosM( V3{ posX_[slotIdx], posY_[slotIdx], posZ_[slotIdx] } );
-			pkt.setConfidence01( sum.witnessConf01() );
+			pkt.setConfidence01( exactConf );
 			pkt.topic = sum.primaryRumor;
 			pkt.hopCount = primaryRumorHops_[slotIdx];
 			pkt.urgencyQ8 = 180u;
 			pkt.flags =
 				RumorPacket::kFlagValid | ( sum.isWitnessCarrier() ? RumorPacket::kFlagEscapingWitness : 0u );
 			det.rumors[0] = pkt;
+			detailRumorResidRef( dIdx, 0u ) =
+				( exactConf > 0.0f && exactConf < 1.0f ) ? ( exactConf - pkt.confidence01() ) : 0.0f;
 			det.rumorCount = 1u;
 			if ( !totalRumorCount_.empty() )
 				totalRumorCount_[dIdx] = 1u;
@@ -733,7 +777,7 @@ class SocialMemoryWorld {
 		sum.responseFlags |= det.responseFlags;
 		rallyHoldTimers_[slotIdx] = det.rallyHoldTimerSec;
 		RumorTopic bestTopic = sum.primaryRumor;
-		uint16_t bestConf = static_cast<uint16_t>( uint32_t( sum.witnessConfQ8 ) * 257u );
+		float bestConfExact = std::clamp( sum.witnessConf01() + statResids_[slotIdx].witness, 0.0f, 1.0f );
 		uint8_t bestHop = primaryRumorHops_[slotIdx];
 		bool anyCarrier = false;
 		const uint32_t rc = detailRumorCountOf( dIdx );
@@ -742,8 +786,9 @@ class SocialMemoryWorld {
 			if ( !pkt.valid() )
 				continue;
 			sum.knownRumorMask |= rumorTopicBit( pkt.topic );
-			if ( pkt.confidenceQ16 >= bestConf ) {
-				bestConf = pkt.confidenceQ16;
+			const float pktExact = detailRumorExactConf01( dIdx, i );
+			if ( pktExact >= bestConfExact ) {
+				bestConfExact = pktExact;
 				bestTopic = pkt.topic;
 				bestHop = pkt.hopCount;
 			}
@@ -751,8 +796,10 @@ class SocialMemoryWorld {
 				anyCarrier = true;
 		}
 		sum.primaryRumor = bestTopic;
-		sum.witnessConfQ8 = static_cast<uint8_t>( bestConf >> 8u );
-		statResids_[slotIdx].witness = 0.0f;
+		const float clampedBest = std::clamp( bestConfExact, 0.0f, 1.0f );
+		sum.setWitnessConf01( clampedBest );
+		statResids_[slotIdx].witness =
+			( clampedBest > 0.0f && clampedBest < 1.0f ) ? ( clampedBest - sum.witnessConf01() ) : 0.0f;
 		primaryRumorHops_[slotIdx] = bestHop;
 		sum.setWitnessCarrier( anyCarrier || ( bestTopic != RumorTopic::None && sum.witnessConfQ8 > 0u &&
 											   bestHop < cfg_.rumorMaxHops ) );
@@ -777,19 +824,23 @@ class SocialMemoryWorld {
 			static_cast<uint8_t>( std::min<uint32_t>( totalEventCount_[dIdx], kEpisodicRingCapacity ) );
 	}
 
-	void upsertRumorPacket( uint16_t dIdx, const RumorPacket& pkt ) noexcept {
+	void upsertRumorPacket( uint16_t dIdx, const RumorPacket& pkt, float confResid = 0.0f ) noexcept {
 		auto& det = detailPool_[dIdx];
 		const uint32_t rc = detailRumorCountOf( dIdx );
+		const float incomingExact = std::clamp( pkt.confidence01() + confResid, 0.0f, 1.0f );
 		for ( uint32_t i = 0u; i < rc && i < maxRumorCap_; ++i ) {
 			auto& slot = detailRumorRef( dIdx, i );
 			if ( slot.valid() && slot.topic == pkt.topic ) {
-				if ( pkt.confidenceQ16 > slot.confidenceQ16 )
+				if ( incomingExact > detailRumorExactConf01( dIdx, i ) ) {
 					slot = pkt;
+					detailRumorResidRef( dIdx, i ) = confResid;
+				}
 				return;
 			}
 		}
 		if ( rc < maxRumorCap_ ) {
 			detailRumorRef( dIdx, rc ) = pkt;
+			detailRumorResidRef( dIdx, rc ) = confResid;
 			const uint32_t nextRc = rc + 1u;
 			if ( !totalRumorCount_.empty() )
 				totalRumorCount_[dIdx] = static_cast<uint16_t>( nextRc );
@@ -798,11 +849,13 @@ class SocialMemoryWorld {
 		}
 		uint32_t weakest = 0u;
 		for ( uint32_t i = 1u; i < maxRumorCap_; ++i ) {
-			if ( detailRumorRef( dIdx, i ).confidenceQ16 < detailRumorRef( dIdx, weakest ).confidenceQ16 )
+			if ( detailRumorExactConf01( dIdx, i ) < detailRumorExactConf01( dIdx, weakest ) )
 				weakest = i;
 		}
-		if ( pkt.confidenceQ16 > detailRumorRef( dIdx, weakest ).confidenceQ16 )
+		if ( incomingExact > detailRumorExactConf01( dIdx, weakest ) ) {
 			detailRumorRef( dIdx, weakest ) = pkt;
+			detailRumorResidRef( dIdx, weakest ) = confResid;
+		}
 	}
 
 	MoraleState evaluateMoraleTransition( InhabitantSummary& sum, float dtSec,
@@ -944,88 +997,110 @@ class SocialMemoryWorld {
 		}
 	}
 
-	void tickStatisticalDynamicsRange( size_t start, size_t end, float dtSec, uint64_t tickNum ) noexcept {
-		const float tickHz = ( dtSec > 1.0e-5f ) ? ( 1.0f / dtSec ) : 60.0f;
-		const uint32_t strideT0 = std::max<uint32_t>(
-			1u, static_cast<uint32_t>( std::lround( tickHz / std::max( 1.0e-3f, cfg_.tier0UpdateHz ) ) ) );
-		const uint32_t strideT1 = std::max<uint32_t>(
-			1u, static_cast<uint32_t>( std::lround( tickHz / std::max( 1.0e-3f, cfg_.tier1UpdateHz ) ) ) );
-		const uint32_t strideT2 = std::max<uint32_t>(
-			1u, static_cast<uint32_t>( std::lround( tickHz / std::max( 1.0e-3f, cfg_.tier2UpdateHz ) ) ) );
-		const uint32_t strideT3 = std::max<uint32_t>(
-			1u, static_cast<uint32_t>( std::lround( tickHz / std::max( 1.0e-3f, cfg_.tier3UpdateHz ) ) ) );
+	void integrateInhabitantDynamics( size_t i, double effDtD ) noexcept {
+		if ( effDtD <= 0.0 )
+			return;
+		auto& sum = summaries_[i];
+		if ( !sum.active() || !sum.alive() )
+			return;
 
+		const auto& prof = profiles_[std::min<size_t>( sum.profileIdx(), profiles_.size() - 1u )];
+		auto& resid = statResids_[i];
+
+		// Natural decay of fear & grief and recovery of morale toward bravery baseline,
+		// using exact elapsed time in double precision and carrying sub-LSB Q8 residuals.
+		const double curF = std::clamp( double( sum.fear01() ) + double( resid.fear ), 0.0, 1.0 );
+		const float f =
+			static_cast<float>( std::max( 0.0, curF - double( cfg_.baseFearDecayPerSec ) * effDtD ) );
+		const double curG = std::clamp( double( sum.grief01() ) + double( resid.grief ), 0.0, 1.0 );
+		const float g =
+			static_cast<float>( std::max( 0.0, curG - double( cfg_.baseGriefDecayPerSec ) * effDtD ) );
+		const double targetMorale =
+			std::clamp( 0.50 + 0.45 * double( sum.bravery01() ) - 0.35 * double( g ), 0.15, 0.95 );
+		double mD = std::clamp( double( sum.morale01() ) + double( resid.morale ), 0.0, 1.0 );
+		if ( mD < targetMorale ) {
+			mD = std::min( targetMorale,
+						   mD + double( cfg_.baseMoraleRecoveryPerSec ) * double( prof.moraleRecoveryScale ) *
+									effDtD );
+		}
+		const float m = static_cast<float>( mD );
+		sum.setFear01( f );
+		sum.setGrief01( g );
+		sum.setMorale01( m );
+		resid.fear = ( f > 0.0f && f < 1.0f ) ? ( f - sum.fear01() ) : 0.0f;
+		resid.grief = ( g > 0.0f && g < 1.0f ) ? ( g - sum.grief01() ) : 0.0f;
+		resid.morale = ( m > 0.0f && m < 1.0f ) ? ( m - sum.morale01() ) : 0.0f;
+
+		// Decay witness rumor freshness gently over time (preserving sub-LSB carry).
+		if ( sum.witnessConfQ8 > 0u ) {
+			const double curC = std::clamp( double( sum.witnessConf01() ) + double( resid.witness ), 0.0, 1.0 );
+			const float c =
+				static_cast<float>( curC - double( cfg_.rumorConfidenceDecayPerSec ) * effDtD );
+			if ( c < cfg_.rumorMinConfidence ) {
+				sum.witnessConfQ8 = 0u;
+				resid.witness = 0.0f;
+				sum.setWitnessCarrier( false );
+			} else {
+				sum.setWitnessConf01( c );
+				resid.witness = c - sum.witnessConf01();
+			}
+		}
+
+		// Update detailed ring rumor decay (preserving sub-LSB Q16 carry so high tick rates never stall).
+		if ( sum.detailPoolIdx != kNoDetailSlot ) {
+			const uint16_t dIdx = sum.detailPoolIdx;
+			const uint32_t rc = detailRumorCountOf( dIdx );
+			for ( uint32_t r = 0u; r < rc && r < maxRumorCap_; ++r ) {
+				auto& rum = detailRumorRef( dIdx, r );
+				float& rResid = detailRumorResidRef( dIdx, r );
+				if ( !rum.valid() ) {
+					rResid = 0.0f;
+					continue;
+				}
+				const double curRc = std::clamp( double( rum.confidence01() ) + double( rResid ), 0.0, 1.0 );
+				const float rcVal =
+					static_cast<float>( curRc - double( cfg_.rumorConfidenceDecayPerSec ) * effDtD );
+				if ( rcVal < cfg_.rumorMinConfidence ) {
+					rum.flags = 0u;
+					rum.confidenceQ16 = 0u;
+					rResid = 0.0f;
+				} else {
+					const float clampedRc = std::clamp( rcVal, 0.0f, 1.0f );
+					rum.setConfidence01( clampedRc );
+					rResid =
+						( clampedRc > 0.0f && clampedRc < 1.0f ) ? ( clampedRc - rum.confidence01() ) : 0.0f;
+				}
+			}
+		}
+	}
+
+	void settleInhabitantToNow( size_t i ) noexcept {
+		const double elapsed = simClockSec_ - lastIntegratedSimSec_[i];
+		if ( elapsed > 0.0 ) {
+			integrateInhabitantDynamics( i, elapsed );
+			lastIntegratedSimSec_[i] = simClockSec_;
+		}
+	}
+
+	void tickStatisticalDynamicsRange( size_t start, size_t end ) noexcept {
+		const double now = simClockSec_;
 		for ( size_t i = start; i < end; ++i ) {
-			auto& sum = summaries_[i];
+			const auto& sum = summaries_[i];
 			if ( !sum.active() || !sum.alive() )
 				continue;
 
-			const SimLodTier tier = sum.tier();
-			uint32_t stride = strideT3;
-			if ( tier == SimLodTier::Tier0_FullCombat )
-				stride = strideT0;
-			else if ( tier == SimLodTier::Tier1_TacticalNav )
-				stride = strideT1;
-			else if ( tier == SimLodTier::Tier2_AbstractSchedule )
-				stride = strideT2;
-
-			if ( stride > 1u && ( ( tickNum + i ) % stride ) != 0u )
+			const double period = tierPeriodSec( sum.tier() );
+			const double eps = std::max( 1.0e-7, period * 1.0e-5 );
+			if ( now + eps < nextUpdateSimSec_[i] )
 				continue;
 
-			const float effDt = dtSec * float( stride );
-			const auto& prof = profiles_[std::min<size_t>( sum.profileIdx(), profiles_.size() - 1u )];
-			auto& resid = statResids_[i];
+			const double effDtD = std::max( 0.0, now - lastIntegratedSimSec_[i] );
+			integrateInhabitantDynamics( i, effDtD );
+			lastIntegratedSimSec_[i] = now;
 
-			// Natural decay of fear & grief and recovery of morale toward bravery baseline,
-			// carrying sub-LSB Q8 residuals so dynamics remain exact and frame-rate independent.
-			const float curF = std::clamp( sum.fear01() + resid.fear, 0.0f, 1.0f );
-			const float f = std::max( 0.0f, curF - cfg_.baseFearDecayPerSec * effDt );
-			const float curG = std::clamp( sum.grief01() + resid.grief, 0.0f, 1.0f );
-			const float g = std::max( 0.0f, curG - cfg_.baseGriefDecayPerSec * effDt );
-			const float targetMorale = std::clamp( 0.50f + 0.45f * sum.bravery01() - 0.35f * g, 0.15f, 0.95f );
-			float m = std::clamp( sum.morale01() + resid.morale, 0.0f, 1.0f );
-			if ( m < targetMorale ) {
-				m = std::min( targetMorale,
-							  m + cfg_.baseMoraleRecoveryPerSec * prof.moraleRecoveryScale * effDt );
-			}
-			sum.setFear01( f );
-			sum.setGrief01( g );
-			sum.setMorale01( m );
-			resid.fear = ( f > 0.0f && f < 1.0f ) ? ( f - sum.fear01() ) : 0.0f;
-			resid.grief = ( g > 0.0f && g < 1.0f ) ? ( g - sum.grief01() ) : 0.0f;
-			resid.morale = ( m > 0.0f && m < 1.0f ) ? ( m - sum.morale01() ) : 0.0f;
-
-			// Decay witness rumor freshness gently over time (preserving sub-LSB carry).
-			if ( sum.witnessConfQ8 > 0u ) {
-				const float curC = std::clamp( sum.witnessConf01() + resid.witness, 0.0f, 1.0f );
-				const float c = curC - cfg_.rumorConfidenceDecayPerSec * effDt;
-				if ( c < cfg_.rumorMinConfidence ) {
-					sum.witnessConfQ8 = 0u;
-					resid.witness = 0.0f;
-					sum.setWitnessCarrier( false );
-				} else {
-					sum.setWitnessConf01( c );
-					resid.witness = c - sum.witnessConf01();
-				}
-			}
-
-			// Update detailed ring rumor decay & rally timer if detailed slot attached.
-			if ( sum.detailPoolIdx != kNoDetailSlot ) {
-				const uint16_t dIdx = sum.detailPoolIdx;
-				const uint32_t rc = detailRumorCountOf( dIdx );
-				for ( uint32_t r = 0u; r < rc && r < maxRumorCap_; ++r ) {
-					auto& rum = detailRumorRef( dIdx, r );
-					if ( !rum.valid() )
-						continue;
-					const float rcVal = rum.confidence01() - cfg_.rumorConfidenceDecayPerSec * effDt;
-					if ( rcVal < cfg_.rumorMinConfidence ) {
-						rum.flags = 0u;
-						rum.confidenceQ16 = 0u;
-					} else {
-						rum.setConfidence01( rcVal );
-					}
-				}
-			}
+			const double overshoot = std::max( 0.0, now - nextUpdateSimSec_[i] + eps );
+			const uint64_t steps = static_cast<uint64_t>( std::floor( overshoot / period ) ) + 1ull;
+			nextUpdateSimSec_[i] += static_cast<double>( steps ) * period;
 		}
 	}
 
@@ -1045,8 +1120,11 @@ public:
 		rallyHoldTimers_.assign( capacity_, 0.0f );
 		primaryRumorHops_.assign( capacity_, 0u );
 		statResids_.assign( capacity_, StatResid{} );
+		lastIntegratedSimSec_.assign( capacity_, 0.0 );
+		nextUpdateSimSec_.assign( capacity_, 0.0 );
 
 		detailPool_.resize( cfg_.maxActiveDetailedNpcs );
+		detailRumorResids_.assign( size_t( cfg_.maxActiveDetailedNpcs ) * maxRumorCap_, 0.0f );
 		freeDetailStack_.resize( cfg_.maxActiveDetailedNpcs );
 		for ( uint32_t i = 0u; i < cfg_.maxActiveDetailedNpcs; ++i ) {
 			freeDetailStack_[i] = static_cast<uint16_t>( cfg_.maxActiveDetailedNpcs - 1u - i );
@@ -1063,14 +1141,17 @@ public:
 			extraRumors_.resize( size_t( cfg_.maxActiveDetailedNpcs ) *
 								 ( maxRumorCap_ - kMaxRumorsPerCarrier ) );
 			totalRumorCount_.assign( cfg_.maxActiveDetailedNpcs, 0u );
-			packetScratch_.resize( maxRumorCap_ );
 		}
 
 		const uint32_t activeListCap = std::min<uint32_t>(
 			cfg_.maxInhabitants, std::max<uint32_t>( 2048u, cfg_.maxActiveDetailedNpcs * 4u ) );
-		carrierList_.reserve(
-			std::min<uint32_t>( activeListCap, std::max<uint32_t>( 512u, cfg_.maxActiveDetailedNpcs * 2u ) ) );
+		const uint32_t carrierListCap =
+			std::min<uint32_t>( activeListCap, std::max<uint32_t>( 512u, cfg_.maxActiveDetailedNpcs * 2u ) );
+		carrierList_.reserve( carrierListCap );
 		activeTierList_.reserve( activeListCap );
+		const size_t frozenPktCap =
+			std::max<size_t>( 64u, size_t( cfg_.maxActiveDetailedNpcs ) * maxRumorCap_ + carrierListCap );
+		frozenCarrierPackets_.reserve( frozenPktCap );
 		hashHead_.fill( -1 );
 		hashNext_.assign( activeListCap, -1 );
 	}
@@ -1122,6 +1203,8 @@ public:
 		rallyHoldTimers_[slot] = 0.0f;
 		primaryRumorHops_[slot] = 0u;
 		statResids_[slot] = StatResid{};
+		lastIntegratedSimSec_[slot] = simClockSec_;
+		nextUpdateSimSec_[slot] = simClockSec_ + tierPeriodSec( initialTier );
 
 		if ( initialTier == SimLodTier::Tier0_FullCombat || initialTier == SimLodTier::Tier1_TacticalNav ) {
 			const uint16_t dIdx = acquireDetailSlot( slot );
@@ -1177,6 +1260,8 @@ public:
 							  engine::events::DomainId sourceDomain = engine::events::kGlobalDomain ) noexcept {
 		if ( slotIdx >= count_ || !summaries_[slotIdx].alive() )
 			return;
+		// Advance pre-event inhabitant dynamics to current simulation time before applying the new event.
+		settleInhabitantToNow( slotIdx );
 		auto& sum = summaries_[slotIdx];
 		const auto& prof = profiles_[std::min<size_t>( sum.profileIdx(), profiles_.size() - 1u )];
 		const float inten = std::clamp( intensity01, 0.0f, 1.0f );
@@ -1313,7 +1398,11 @@ public:
 				RumorPacket pkt{};
 				pkt.sourceActorId = actorId;
 				pkt.setOriginPosM( eventPosM );
-				pkt.setConfidence01( std::max( 0.65f, inten ) );
+				const float initRumorConf = std::clamp( std::max( 0.65f, inten ), 0.0f, 1.0f );
+				pkt.setConfidence01( initRumorConf );
+				const float initRumorResid = ( initRumorConf > 0.0f && initRumorConf < 1.0f )
+												 ? ( initRumorConf - pkt.confidence01() )
+												 : 0.0f;
 				pkt.topic = topic;
 				pkt.hopCount = 0u;
 				pkt.urgencyQ8 = static_cast<uint8_t>( std::lround( inten * 255.0f ) );
@@ -1324,7 +1413,7 @@ public:
 						  : 0u ) |
 					( ( det.responseFlags & rumor_response::kDeployTorches ) ? RumorPacket::kFlagNeedsTorches
 																			 : 0u );
-				upsertRumorPacket( sum.detailPoolIdx, pkt );
+				upsertRumorPacket( sum.detailPoolIdx, pkt, initRumorResid );
 			}
 		}
 	}
@@ -1339,28 +1428,31 @@ public:
 		if ( count_ == 0u )
 			return out;
 		++tickCounter_;
-		const float clampedDt = std::clamp( dtSec, 0.0f, 1.0f );
+		const float clampedDt = std::isfinite( dtSec ) ? std::clamp( dtSec, 0.0f, 1.0f ) : 0.0f;
+		simClockSec_ += static_cast<double>( clampedDt );
 
-		// Phase 1 (Parallel 18-core + 4-wide ARM64 NEON): LOD distance classification + cadence dynamics!
+		// Phase 1 (Parallel 18-core + 4-wide ARM64 NEON): LOD distance classification + exact per-inhabitant
+		// cadence dynamics!
 		const uint32_t effThreads = ( count_ >= cfg_.parallelMinInhabitants ) ? maxThreads : 1u;
 		if ( effThreads == 1u ) {
 			classifyLodRange( 0u, count_, focalPosM );
-			tickStatisticalDynamicsRange( 0u, count_, clampedDt, tickCounter_ );
+			tickStatisticalDynamicsRange( 0u, count_ );
 		} else {
 			engine::core::allCoreTeam().parallelForRangesDynamic(
 				count_, 128u,
 				[&]( size_t start, size_t end, uint32_t ) noexcept {
 					classifyLodRange( start, end, focalPosM );
-					tickStatisticalDynamicsRange( start, end, clampedDt, tickCounter_ );
+					tickStatisticalDynamicsRange( start, end );
 				},
 				effThreads );
 		}
 
-		// Phase 2 (Deterministic sequential commit): apply LOD promotions/demotions (zero-alloc pool swap),
-		// morale hysteresis transitions, and gather active Tier-0/1/2 inhabitants & witness carriers!
+		// Phase 2 (Deterministic sequential commit): settle old tier before LOD promotions/demotions
+		// (zero-alloc pool swap), morale hysteresis transitions, and gather active Tier-0/1/2 inhabitants &
+		// witness carriers!
 		carrierList_.clear();
 		activeTierList_.clear();
-		hashHead_.fill( -1 );
+		frozenCarrierPackets_.clear();
 
 		const float invCell = 1.0f / std::max( 1.0f, cfg_.spatialCellSizeM );
 		uint16_t lodEvOrder = 0u;
@@ -1374,7 +1466,10 @@ public:
 			const SimLodTier oldTier = sum.tier();
 			const SimLodTier newTier = static_cast<SimLodTier>( desiredTiers_[i] );
 			if ( newTier != oldTier ) {
+				// Settle elapsed time accrued under oldTier BEFORE changing tier or hydrating/distilling!
+				settleInhabitantToNow( i );
 				sum.setTier( newTier );
+				nextUpdateSimSec_[i] = simClockSec_ + tierPeriodSec( newTier );
 				const bool oldNeedsDetail =
 					( oldTier == SimLodTier::Tier0_FullCombat || oldTier == SimLodTier::Tier1_TacticalNav );
 				const bool newNeedsDetail =
@@ -1438,175 +1533,236 @@ public:
 				}
 			}
 
-			// Insert Tier-0/1/2 living inhabitants into transient spatial hash for physical rumor contact!
+			// Track Tier-0/1/2 living inhabitants and eligible witness carriers for frozen rumor propagation!
 			if ( sum.alive() && sum.tier() != SimLodTier::Tier3_StatisticalWorld &&
 				 activeTierList_.size() < hashNext_.size() ) {
-				const uint32_t localIdx = static_cast<uint32_t>( activeTierList_.size() );
 				activeTierList_.push_back( i );
-				const int32_t cx = static_cast<int32_t>( std::floor( posX_[i] * invCell ) );
-				const int32_t cy = static_cast<int32_t>( std::floor( posY_[i] * invCell ) );
-				const uint32_t b = hashCell( cx, cy );
-				hashNext_[localIdx] = hashHead_[b];
-				hashHead_[b] = static_cast<int32_t>( localIdx );
-
 				if ( ( sum.isWitnessCarrier() || ( sum.detailPoolIdx != kNoDetailSlot &&
 												   detailRumorCountOf( sum.detailPoolIdx ) > 0u ) ) &&
 					 carrierList_.size() < carrierList_.capacity() ) {
-					carrierList_.push_back( localIdx );
+					carrierList_.push_back( i );
 				}
 			}
 		}
 
-		// Phase 3: Physical Witness & Rumor Propagation (STRICTLY spatial range + friendly faction, 0
-		// telepathy!)
-		const float shareRad = cfg_.rumorShareRadiusM;
-		const float shareRadSq = shareRad * shareRad;
-		const int32_t cellRad = std::max<int32_t>( 1, static_cast<int32_t>( std::ceil( shareRad * invCell ) ) );
-		uint16_t rumorEvOrder = 0u;
-
-		for ( const uint32_t carrierLocalIdx : carrierList_ ) {
-			const uint32_t srcSlot = activeTierList_[carrierLocalIdx];
-			const auto& srcSum = summaries_[srcSlot];
-			const V3 srcPos{ posX_[srcSlot], posY_[srcSlot], posZ_[srcSlot] };
-			const int32_t scx = static_cast<int32_t>( std::floor( srcPos.x * invCell ) );
-			const int32_t scy = static_cast<int32_t>( std::floor( srcPos.y * invCell ) );
-
-			// Gather up to maxRumorCap_ packets from detailed slot (or 1 distilled packet from summary)
-			std::array<RumorPacket, kMaxRumorsPerCarrier> stackPackets{};
-			RumorPacket* packets = packetScratch_.empty() ? stackPackets.data() : packetScratch_.data();
-			uint32_t pktCount = 0u;
-			if ( srcSum.detailPoolIdx != kNoDetailSlot ) {
-				const uint16_t dIdx = srcSum.detailPoolIdx;
-				const uint32_t rc = detailRumorCountOf( dIdx );
-				for ( uint32_t r = 0u; r < rc && r < maxRumorCap_; ++r ) {
-					const auto& p = detailRumorRef( dIdx, r );
-					if ( p.valid() && p.hopCount < cfg_.rumorMaxHops &&
-						 p.confidence01() * cfg_.rumorHopConfidenceDecay >= cfg_.rumorMinConfidence ) {
-						packets[pktCount++] = p;
+		// Phase 3: Frozen Physical Witness & Rumor Propagation (STRICTLY spatial range + friendly faction,
+		// 0 telepathy, 0 intra-round write-order dependence / double-hop!).
+		if ( !carrierList_.empty() ) {
+			// Step 3a: Freeze all eligible carrier packet snapshots BEFORE applying any propagation writes!
+			for ( const uint32_t srcSlot : carrierList_ ) {
+				const auto& srcSum = summaries_[srcSlot];
+				const V3 srcPos{ posX_[srcSlot], posY_[srcSlot], posZ_[srcSlot] };
+				if ( srcSum.detailPoolIdx != kNoDetailSlot ) {
+					const uint16_t dIdx = srcSum.detailPoolIdx;
+					const uint32_t rc = detailRumorCountOf( dIdx );
+					for ( uint32_t r = 0u; r < rc && r < maxRumorCap_; ++r ) {
+						const auto& p = detailRumorRef( dIdx, r );
+						if ( !p.valid() || p.hopCount >= cfg_.rumorMaxHops )
+							continue;
+						const float exactConf = detailRumorExactConf01( dIdx, r );
+						if ( exactConf * cfg_.rumorHopConfidenceDecay < cfg_.rumorMinConfidence )
+							continue;
+						if ( frozenCarrierPackets_.size() < frozenCarrierPackets_.capacity() ) {
+							frozenCarrierPackets_.push_back( FrozenCarrierPacket{
+								p, exactConf, srcSlot, srcSum.inhabitantId, srcSum.factionId, 0u } );
+						}
+					}
+				} else if ( srcSum.primaryRumor != RumorTopic::None &&
+							primaryRumorHops_[srcSlot] < cfg_.rumorMaxHops ) {
+					const float exactConf =
+						std::clamp( srcSum.witnessConf01() + statResids_[srcSlot].witness, 0.0f, 1.0f );
+					if ( exactConf * cfg_.rumorHopConfidenceDecay >= cfg_.rumorMinConfidence &&
+						 frozenCarrierPackets_.size() < frozenCarrierPackets_.capacity() ) {
+						RumorPacket p{};
+						p.sourceActorId = srcSum.inhabitantId;
+						p.setOriginPosM( srcPos );
+						p.setConfidence01( exactConf );
+						p.topic = srcSum.primaryRumor;
+						p.hopCount = primaryRumorHops_[srcSlot];
+						p.urgencyQ8 = 180u;
+						p.flags = RumorPacket::kFlagValid;
+						frozenCarrierPackets_.push_back( FrozenCarrierPacket{
+							p, exactConf, srcSlot, srcSum.inhabitantId, srcSum.factionId, 0u } );
 					}
 				}
-			} else if ( srcSum.primaryRumor != RumorTopic::None &&
-						primaryRumorHops_[srcSlot] < cfg_.rumorMaxHops &&
-						srcSum.witnessConf01() * cfg_.rumorHopConfidenceDecay >= cfg_.rumorMinConfidence ) {
-				RumorPacket p{};
-				p.sourceActorId = srcSum.inhabitantId;
-				p.setOriginPosM( srcPos );
-				p.setConfidence01( srcSum.witnessConf01() );
-				p.topic = srcSum.primaryRumor;
-				p.hopCount = primaryRumorHops_[srcSlot];
-				p.urgencyQ8 = 180u;
-				p.flags = RumorPacket::kFlagValid;
-				packets[pktCount++] = p;
 			}
-			if ( pktCount == 0u )
-				continue;
 
-			for ( int32_t cy = scy - cellRad; cy <= scy + cellRad; ++cy ) {
-				for ( int32_t cx = scx - cellRad; cx <= scx + cellRad; ++cx ) {
-					for ( int32_t li = hashHead_[hashCell( cx, cy )]; li >= 0;
-						  li = hashNext_[static_cast<size_t>( li )] ) {
-						const uint32_t dstSlot = activeTierList_[static_cast<size_t>( li )];
-						if ( dstSlot == srcSlot )
-							continue;
-						if ( static_cast<int32_t>( std::floor( posX_[dstSlot] * invCell ) ) != cx ||
-							 static_cast<int32_t>( std::floor( posY_[dstSlot] * invCell ) ) != cy ) {
-							continue;
-						}
-						auto& dstSum = summaries_[dstSlot];
-						if ( dstSum.factionId != srcSum.factionId )
-							continue; // Only spread to friendly/same-faction agents!
-						const float dx = posX_[dstSlot] - srcPos.x;
-						const float dy = posY_[dstSlot] - srcPos.y;
-						const float dz = posZ_[dstSlot] - srcPos.z;
-						if ( dx * dx + dy * dy + dz * dz > shareRadSq )
-							continue;
+			if ( !frozenCarrierPackets_.empty() ) {
+				// Step 3b: Canonical packet ordering by (exactConf01 DESC, hopCount ASC, topic ASC, srcId ASC)
+				// and canonical spatial hash order by inhabitantId ASC (LIFO prepend from descending sort!) so
+				// propagation is 100% invariant under arbitrary inhabitant slot permutations!
+				std::sort( frozenCarrierPackets_.begin(), frozenCarrierPackets_.end(),
+						   []( const FrozenCarrierPacket& a, const FrozenCarrierPacket& b ) noexcept {
+							   if ( a.exactConf01 != b.exactConf01 )
+								   return a.exactConf01 > b.exactConf01;
+							   if ( a.packet.hopCount != b.packet.hopCount )
+								   return a.packet.hopCount < b.packet.hopCount;
+							   if ( a.packet.topic != b.packet.topic )
+								   return static_cast<uint8_t>( a.packet.topic ) <
+										  static_cast<uint8_t>( b.packet.topic );
+							   return a.srcId < b.srcId;
+						   } );
 
-						for ( uint32_t pIdx = 0u; pIdx < pktCount; ++pIdx ) {
-							const auto& srcPkt = packets[pIdx];
-							const uint16_t bit = rumorTopicBit( srcPkt.topic );
-							const float decayedConf = srcPkt.confidence01() * cfg_.rumorHopConfidenceDecay;
-							if ( decayedConf < cfg_.rumorMinConfidence )
-								continue;
-							if ( ( dstSum.knownRumorMask & bit ) != 0u &&
-								 dstSum.witnessConf01() >= decayedConf - 0.02f ) {
-								continue; // Already knows this rumor at equal or higher confidence
-							}
+				std::sort( activeTierList_.begin(), activeTierList_.end(),
+						   [this]( uint32_t a, uint32_t b ) noexcept {
+							   return summaries_[a].inhabitantId > summaries_[b].inhabitantId;
+						   } );
 
-							dstSum.knownRumorMask |= bit;
-							const uint8_t resp = responseFlagsForTopic( srcPkt.topic );
-							dstSum.responseFlags |= resp;
-							if ( decayedConf > dstSum.witnessConf01() ) {
-								dstSum.primaryRumor = srcPkt.topic;
-								const float clampedConf = std::clamp( decayedConf, 0.0f, 1.0f );
-								dstSum.setWitnessConf01( clampedConf );
-								statResids_[dstSlot].witness = ( clampedConf > 0.0f && clampedConf < 1.0f )
-																   ? ( clampedConf - dstSum.witnessConf01() )
-																   : 0.0f;
-								primaryRumorHops_[dstSlot] = static_cast<uint8_t>(
-									std::min<uint32_t>( 255u, uint32_t( srcPkt.hopCount ) + 1u ) );
-							}
-							if ( srcPkt.hopCount + 1u < cfg_.rumorMaxHops )
-								dstSum.setWitnessCarrier( true );
+				hashHead_.fill( -1 );
+				for ( uint32_t localIdx = 0u; localIdx < static_cast<uint32_t>( activeTierList_.size() );
+					  ++localIdx ) {
+					const uint32_t slot = activeTierList_[localIdx];
+					const int32_t cx = static_cast<int32_t>( std::floor( posX_[slot] * invCell ) );
+					const int32_t cy = static_cast<int32_t>( std::floor( posY_[slot] * invCell ) );
+					const uint32_t b = hashCell( cx, cy );
+					hashNext_[localIdx] = hashHead_[b];
+					hashHead_[b] = static_cast<int32_t>( localIdx );
+				}
 
-							// Apply morale / fear hesitation effect from heard rumor.
-							const auto& dstProf =
-								profiles_[std::min<size_t>( dstSum.profileIdx(), profiles_.size() - 1u )];
-							if ( ( resp & rumor_response::kFearHesitation ) != 0u ) {
-								auto& dstResid = statResids_[dstSlot];
-								const float nextF = std::clamp( dstSum.fear01() + dstResid.fear +
-																	decayedConf * dstProf.rumorFearScale *
-																		dstProf.fearSensitivity,
-																0.0f, 1.0f );
-								const float nextM =
-									std::clamp( dstSum.morale01() + dstResid.morale -
-													decayedConf * 0.12f * ( 1.2f - 0.5f * dstSum.bravery01() ),
-												0.0f, 1.0f );
-								dstSum.setFear01( nextF );
-								dstSum.setMorale01( nextM );
-								dstResid.fear = ( nextF > 0.0f && nextF < 1.0f ) ? ( nextF - dstSum.fear01() ) : 0.0f;
-								dstResid.morale =
-									( nextM > 0.0f && nextM < 1.0f ) ? ( nextM - dstSum.morale01() ) : 0.0f;
-							}
+				const float shareRad = cfg_.rumorShareRadiusM;
+				const float shareRadSq = shareRad * shareRad;
+				const int32_t cellRad =
+					std::max<int32_t>( 1, static_cast<int32_t>( std::ceil( shareRad * invCell ) ) );
+				uint16_t rumorEvOrder = 0u;
 
-							if ( dstSum.detailPoolIdx != kNoDetailSlot ) {
-								auto& dstDet = detailPool_[dstSum.detailPoolIdx];
-								dstDet.responseFlags |= resp;
-								RumorPacket relayed = srcPkt;
-								relayed.hopCount = static_cast<uint8_t>( srcPkt.hopCount + 1u );
-								relayed.setConfidence01( decayedConf );
-								relayed.flags |= RumorPacket::kFlagValid;
-								upsertRumorPacket( dstSum.detailPoolIdx, relayed );
+				// Step 3c: Apply all transfers exclusively from frozenCarrierPackets_ (zero same-round relay!)
+				for ( const auto& frozen : frozenCarrierPackets_ ) {
+					const uint32_t srcSlot = frozen.srcSlot;
+					const auto& srcPkt = frozen.packet;
+					const float decayedConf = frozen.exactConf01 * cfg_.rumorHopConfidenceDecay;
+					if ( decayedConf < cfg_.rumorMinConfidence )
+						continue;
+					const uint16_t bit = rumorTopicBit( srcPkt.topic );
+					const V3 srcPos{ posX_[srcSlot], posY_[srcSlot], posZ_[srcSlot] };
+					const int32_t scx = static_cast<int32_t>( std::floor( srcPos.x * invCell ) );
+					const int32_t scy = static_cast<int32_t>( std::floor( srcPos.y * invCell ) );
 
-								EpisodicEvent heard{};
-								heard.actorId = srcSum.inhabitantId;
-								heard.targetId = srcPkt.sourceActorId;
-								heard.setPosM( srcPkt.originPosM() );
-								heard.timestampDs = static_cast<uint16_t>(
-									std::lround( std::fmod( simTimeSec, 6553.0f ) * 10.0f ) );
-								heard.intensityQ16 = relayed.confidenceQ16;
-								heard.confidenceQ16 = relayed.confidenceQ16;
-								heard.kind = EpisodicEventKind::RumorHeard;
-								heard.rumorTopic = relayed.topic;
-								heard.hopCount = relayed.hopCount;
-								heard.flags = EpisodicEvent::kFlagValid | EpisodicEvent::kFlagPropagatable;
-								pushEventToRing( dstSum.detailPoolIdx, heard );
-							}
+					for ( int32_t cy = scy - cellRad; cy <= scy + cellRad; ++cy ) {
+						for ( int32_t cx = scx - cellRad; cx <= scx + cellRad; ++cx ) {
+							for ( int32_t li = hashHead_[hashCell( cx, cy )]; li >= 0;
+								  li = hashNext_[static_cast<size_t>( li )] ) {
+								const uint32_t dstSlot = activeTierList_[static_cast<size_t>( li )];
+								if ( dstSlot == srcSlot )
+									continue;
+								if ( static_cast<int32_t>( std::floor( posX_[dstSlot] * invCell ) ) != cx ||
+									 static_cast<int32_t>( std::floor( posY_[dstSlot] * invCell ) ) != cy ) {
+									continue;
+								}
+								auto& dstSum = summaries_[dstSlot];
+								if ( dstSum.factionId != frozen.factionId )
+									continue; // Only spread to friendly/same-faction agents!
+								const float dx = posX_[dstSlot] - srcPos.x;
+								const float dy = posY_[dstSlot] - srcPos.y;
+								const float dz = posZ_[dstSlot] - srcPos.z;
+								if ( dx * dx + dy * dy + dz * dz > shareRadSq )
+									continue;
 
-							++out.rumorsPropagated;
-							if ( bus != nullptr ) {
-								const V3 orig = srcPkt.originPosM();
-								(void)bus->tryPublish<RumorSpreadEvent>(
-									simTimeNs, sourceDomain,
-									RumorSpreadEvent{ srcSum.inhabitantId,
-													  dstSum.inhabitantId,
-													  dstSum.factionId,
-													  srcPkt.topic,
-													  static_cast<uint8_t>( srcPkt.hopCount + 1u ),
-													  decayedConf,
-													  { orig.x, orig.y, orig.z },
-													  resp,
-													  {} },
-									{}, rumorEvOrder++ );
+								// Evaluate exact destination confidence (including sub-LSB residual!).
+								const float dstExactWitnessConf = std::clamp(
+									dstSum.witnessConf01() + statResids_[dstSlot].witness, 0.0f, 1.0f );
+								float dstTopicConf = dstExactWitnessConf;
+								if ( dstSum.detailPoolIdx != kNoDetailSlot ) {
+									const uint16_t dIdx = dstSum.detailPoolIdx;
+									const uint32_t rc = detailRumorCountOf( dIdx );
+									bool foundTopic = false;
+									for ( uint32_t r = 0u; r < rc && r < maxRumorCap_; ++r ) {
+										const auto& p = detailRumorRef( dIdx, r );
+										if ( p.valid() && p.topic == srcPkt.topic ) {
+											dstTopicConf = detailRumorExactConf01( dIdx, r );
+											foundTopic = true;
+											break;
+										}
+									}
+									if ( !foundTopic )
+										dstTopicConf = 0.0f;
+								}
+								if ( ( dstSum.knownRumorMask & bit ) != 0u &&
+									 dstTopicConf >= decayedConf - 0.02f ) {
+									continue; // Already knows this rumor at equal or higher confidence
+								}
+
+								dstSum.knownRumorMask |= bit;
+								const uint8_t resp = responseFlagsForTopic( srcPkt.topic );
+								dstSum.responseFlags |= resp;
+								if ( decayedConf > dstExactWitnessConf ) {
+									dstSum.primaryRumor = srcPkt.topic;
+									const float clampedConf = std::clamp( decayedConf, 0.0f, 1.0f );
+									dstSum.setWitnessConf01( clampedConf );
+									statResids_[dstSlot].witness = ( clampedConf > 0.0f && clampedConf < 1.0f )
+																	   ? ( clampedConf - dstSum.witnessConf01() )
+																	   : 0.0f;
+									primaryRumorHops_[dstSlot] = static_cast<uint8_t>(
+										std::min<uint32_t>( 255u, uint32_t( srcPkt.hopCount ) + 1u ) );
+								}
+								if ( srcPkt.hopCount + 1u < cfg_.rumorMaxHops )
+									dstSum.setWitnessCarrier( true );
+
+								// Apply morale / fear hesitation effect from heard rumor.
+								const auto& dstProf =
+									profiles_[std::min<size_t>( dstSum.profileIdx(), profiles_.size() - 1u )];
+								if ( ( resp & rumor_response::kFearHesitation ) != 0u ) {
+									auto& dstResid = statResids_[dstSlot];
+									const float nextF = std::clamp( dstSum.fear01() + dstResid.fear +
+																		decayedConf * dstProf.rumorFearScale *
+																			dstProf.fearSensitivity,
+																	0.0f, 1.0f );
+									const float nextM = std::clamp(
+										dstSum.morale01() + dstResid.morale -
+											decayedConf * 0.12f * ( 1.2f - 0.5f * dstSum.bravery01() ),
+										0.0f, 1.0f );
+									dstSum.setFear01( nextF );
+									dstSum.setMorale01( nextM );
+									dstResid.fear =
+										( nextF > 0.0f && nextF < 1.0f ) ? ( nextF - dstSum.fear01() ) : 0.0f;
+									dstResid.morale = ( nextM > 0.0f && nextM < 1.0f )
+														  ? ( nextM - dstSum.morale01() )
+														  : 0.0f;
+								}
+
+								if ( dstSum.detailPoolIdx != kNoDetailSlot ) {
+									auto& dstDet = detailPool_[dstSum.detailPoolIdx];
+									dstDet.responseFlags |= resp;
+									RumorPacket relayed = srcPkt;
+									relayed.hopCount = static_cast<uint8_t>( srcPkt.hopCount + 1u );
+									const float clampedRelay = std::clamp( decayedConf, 0.0f, 1.0f );
+									relayed.setConfidence01( clampedRelay );
+									const float relayResid = ( clampedRelay > 0.0f && clampedRelay < 1.0f )
+																 ? ( clampedRelay - relayed.confidence01() )
+																 : 0.0f;
+									relayed.flags |= RumorPacket::kFlagValid;
+									upsertRumorPacket( dstSum.detailPoolIdx, relayed, relayResid );
+
+									EpisodicEvent heard{};
+									heard.actorId = frozen.srcId;
+									heard.targetId = srcPkt.sourceActorId;
+									heard.setPosM( srcPkt.originPosM() );
+									heard.timestampDs = static_cast<uint16_t>(
+										std::lround( std::fmod( simTimeSec, 6553.0f ) * 10.0f ) );
+									heard.intensityQ16 = relayed.confidenceQ16;
+									heard.confidenceQ16 = relayed.confidenceQ16;
+									heard.kind = EpisodicEventKind::RumorHeard;
+									heard.rumorTopic = relayed.topic;
+									heard.hopCount = relayed.hopCount;
+									heard.flags = EpisodicEvent::kFlagValid | EpisodicEvent::kFlagPropagatable;
+									pushEventToRing( dstSum.detailPoolIdx, heard );
+								}
+
+								++out.rumorsPropagated;
+								if ( bus != nullptr ) {
+									const V3 orig = srcPkt.originPosM();
+									(void)bus->tryPublish<RumorSpreadEvent>(
+										simTimeNs, sourceDomain,
+										RumorSpreadEvent{ frozen.srcId,
+														  dstSum.inhabitantId,
+														  dstSum.factionId,
+														  srcPkt.topic,
+														  static_cast<uint8_t>( srcPkt.hopCount + 1u ),
+														  decayedConf,
+														  { orig.x, orig.y, orig.z },
+														  resp,
+														  {} },
+										{}, rumorEvOrder++ );
+								}
 							}
 						}
 					}
@@ -1689,6 +1845,27 @@ public:
 	[[nodiscard]] bool hasResponseFlag( uint32_t slotIdx, uint8_t flag ) const noexcept {
 		return slotIdx < count_ && ( summaries_[slotIdx].responseFlags & flag ) != 0u;
 	}
+	[[nodiscard]] double simClockSec() const noexcept { return simClockSec_; }
+	[[nodiscard]] double lastIntegratedSimSec( uint32_t slotIdx ) const noexcept {
+		return slotIdx < count_ ? lastIntegratedSimSec_[slotIdx] : 0.0;
+	}
+	[[nodiscard]] double nextUpdateSimSec( uint32_t slotIdx ) const noexcept {
+		return slotIdx < count_ ? nextUpdateSimSec_[slotIdx] : 0.0;
+	}
+	[[nodiscard]] float exactFear01( uint32_t slotIdx ) const noexcept {
+		return slotIdx < count_ ? std::clamp( summaries_[slotIdx].fear01() + statResids_[slotIdx].fear, 0.0f, 1.0f )
+								: 0.0f;
+	}
+	[[nodiscard]] float exactMorale01( uint32_t slotIdx ) const noexcept {
+		return slotIdx < count_
+				   ? std::clamp( summaries_[slotIdx].morale01() + statResids_[slotIdx].morale, 0.0f, 1.0f )
+				   : 0.0f;
+	}
+	[[nodiscard]] float exactGrief01( uint32_t slotIdx ) const noexcept {
+		return slotIdx < count_
+				   ? std::clamp( summaries_[slotIdx].grief01() + statResids_[slotIdx].grief, 0.0f, 1.0f )
+				   : 0.0f;
+	}
 
 	// Exact per-NPC & total RAM footprint metrics!
 	static constexpr size_t bytesPerOffscreenInhabitant() noexcept {
@@ -1708,12 +1885,16 @@ public:
 			   totalEventCursor_.capacity() * sizeof( uint16_t ) +
 			   totalEventCount_.capacity() * sizeof( uint16_t ) +
 			   extraRumors_.capacity() * sizeof( RumorPacket ) +
+			   detailRumorResids_.capacity() * sizeof( float ) +
 			   totalRumorCount_.capacity() * sizeof( uint16_t ) +
-			   packetScratch_.capacity() * sizeof( RumorPacket ) +
 			   desiredTiers_.capacity() * sizeof( uint8_t ) + rallyHoldTimers_.capacity() * sizeof( float ) +
 			   primaryRumorHops_.capacity() * sizeof( uint8_t ) +
-			   statResids_.capacity() * sizeof( StatResid ) + carrierList_.capacity() * sizeof( uint32_t ) +
-			   activeTierList_.capacity() * sizeof( uint32_t ) + hashNext_.capacity() * sizeof( int32_t );
+			   statResids_.capacity() * sizeof( StatResid ) +
+			   lastIntegratedSimSec_.capacity() * sizeof( double ) +
+			   nextUpdateSimSec_.capacity() * sizeof( double ) + carrierList_.capacity() * sizeof( uint32_t ) +
+			   activeTierList_.capacity() * sizeof( uint32_t ) +
+			   frozenCarrierPackets_.capacity() * sizeof( FrozenCarrierPacket ) +
+			   hashNext_.capacity() * sizeof( int32_t );
 	}
 };
 

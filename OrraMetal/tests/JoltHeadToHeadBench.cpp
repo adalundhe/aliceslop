@@ -1,5 +1,4 @@
-// Exact 1:1 head-to-head benchmark matching JoltPhysics PerformanceTest/PyramidScene.h
-// PLUS Chaotic Dynamic Burst changing-topology stress test across ALL Apple Silicon CPU cores:
+// Standalone & Optional Same-Hardware Baseline Rigid Physics Benchmark:
 //   - Scene 1 (PyramidScene):
 //       Static floor 100 m x 100 m x 2 m at z = -1.0 m (Z-up cm frame) +
 //       15-level pyramid: sum_{n=1}^{15} n^2 = 1,240 dynamic 2 m x 2 m x 2 m boxes
@@ -10,10 +9,12 @@
 //       forcing continuous broadphase dirty refits & SpatialSubdomainSplitter rebuilds
 //       every step across all Super + Performance cores.
 //
-// Build & run serially via Tools/serial-unreal.py:
-//   make -f OrraMetal/Makefile Saved/OrraMetal/JoltHeadToHeadBench && Saved/OrraMetal/JoltHeadToHeadBench
+// Build & run serially via Tools/orra lock:
+//   Tools/orra lock -- make -f OrraMetal/Makefile Saved/OrraMetal/JoltHeadToHeadBench
+//   Tools/orra lock -- Saved/OrraMetal/JoltHeadToHeadBench [--baseline-json=/path/to/baseline.json]
 
 #include "Engine/Core/AllCoreRuntime.hpp"
+#include "Engine/Core/Config.hpp"
 #include "Engine/Physics/Rigid/ParallelSolver.hpp"
 
 #include <algorithm>
@@ -23,7 +24,10 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
+#include <optional>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 using namespace engine::core;
@@ -32,13 +36,52 @@ using namespace engine::physics::collision;
 
 namespace {
 
-constexpr double kJoltPeakPyramidSps = 452.5; // JoltPhysics Distribution peak @ 4T on M5 Max
+struct MeasuredExternalBaseline {
+	std::string source{};
+	std::string hardware{};
+	std::string workload{};
+	uint32_t bodyCount = 0u;
+	uint32_t steps = 0u;
+	double stepsPerSec = 0.0;
+};
 
 void require( bool ok, const char* msg ) {
 	if ( !ok ) {
 		std::fprintf( stderr, "JoltHeadToHeadBench FAILED: %s\n", msg );
 		std::exit( 1 );
 	}
+}
+
+std::optional<MeasuredExternalBaseline> loadBaselineJson( const std::filesystem::path& path ) {
+	auto doc = engine::core::parseConfigFile( path );
+	if ( !doc || !doc.value().isObject() ) {
+		std::fprintf( stderr, "JoltHeadToHeadBench FAILED: cannot parse baseline JSON %s: %s\n",
+					  path.c_str(), doc ? "root must be JSON object" : doc.error().format().c_str() );
+		std::exit( 1 );
+	}
+	engine::core::ConfigReader r( doc.value().asObject(), path.string() );
+	MeasuredExternalBaseline b{};
+	b.source = r.requireString( "source", false );
+	b.hardware = r.requireString( "hardware", false );
+	b.workload = r.requireString( "workload", false );
+	b.bodyCount = r.requireUint( "body_count", 1u, 1000000u );
+	b.steps = r.requireUint( "steps", 1u, 1000000u );
+	b.stepsPerSec = r.requireDouble( "steps_per_sec", 1e-6, 1e9 );
+	auto st = r.finishStrict();
+	if ( !st ) {
+		std::fprintf( stderr, "JoltHeadToHeadBench FAILED: invalid baseline JSON schema %s: %s\n",
+					  path.c_str(), st.error().format().c_str() );
+		std::exit( 1 );
+	}
+	return b;
+}
+
+double percentileMs( std::vector<double>& sorted, double p ) noexcept {
+	if ( sorted.empty() )
+		return 0.0;
+	const size_t idx =
+		std::min( sorted.size() - 1u, static_cast<size_t>( std::floor( p * double( sorted.size() - 1u ) ) ) );
+	return sorted[idx];
 }
 
 void formatTierLabel( uint32_t threads, const engine::core::CpuTopology& topo, char ( &buf )[16] ) {
@@ -177,6 +220,9 @@ struct RunSummary {
 	double totalSec = 0.0;
 	double stepsPerSec = 0.0;
 	double msPerStep = 0.0;
+	double p50Ms = 0.0;
+	double p95Ms = 0.0;
+	double p99Ms = 0.0;
 	SolverPhaseTimingUs avgPhaseUs{};
 	uint32_t finalManifolds = 0;
 	uint32_t finalNeonBatchesPerStep = 0;
@@ -194,7 +240,7 @@ RunSummary runScene( BuildFn&& buildFn, uint32_t threads, uint32_t steps, bool p
 
 	ParallelSolverConfig cfg{};
 	cfg.velocityIterations = 10;
-	cfg.enableSleeping = false; // Exact match to Jolt PyramidScene (mAllowSleeping = false)
+	cfg.enableSleeping = false;
 	cfg.enableWarmStart = true;
 	cfg.enableGyroscopic = true;
 	cfg.enableParallel = ( threads > 1u );
@@ -205,14 +251,18 @@ RunSummary runScene( BuildFn&& buildFn, uint32_t threads, uint32_t steps, bool p
 	constexpr float dt = 1.0f / 60.0f;
 	const V3 gravity{ 0.f, 0.f, -9.81f };
 
-	// Optimize broadphase before timing loop (exact match to Jolt's OptimizeBroadPhase()!).
 	world.optimizeBroadphase( cfg.enableParallel, threads );
 
 	using Clock = std::chrono::high_resolution_clock;
 	SolverPhaseTimingUs sumUs{};
+	std::vector<double> perStepMs;
+	perStepMs.reserve( steps );
 	const auto tStart = Clock::now();
 	for ( uint32_t s = 0; s < steps; ++s ) {
+		const auto s0 = Clock::now();
 		world.step( dt, gravity, cfg );
+		const auto s1 = Clock::now();
+		perStepMs.push_back( std::chrono::duration<double, std::milli>( s1 - s0 ).count() );
 		if ( profilePhases ) {
 			const auto& p = world.telemetry().timingUs;
 			sumUs.broadphaseUs += p.broadphaseUs;
@@ -226,11 +276,16 @@ RunSummary runScene( BuildFn&& buildFn, uint32_t threads, uint32_t steps, bool p
 	}
 	const auto tEnd = Clock::now();
 
+	std::sort( perStepMs.begin(), perStepMs.end() );
+
 	RunSummary out{};
 	out.threads = threads;
 	out.totalSec = std::chrono::duration<double>( tEnd - tStart ).count();
 	out.stepsPerSec = double( steps ) / std::max( out.totalSec, 1e-9 );
 	out.msPerStep = ( out.totalSec * 1000.0 ) / double( steps );
+	out.p50Ms = percentileMs( perStepMs, 0.50 );
+	out.p95Ms = percentileMs( perStepMs, 0.95 );
+	out.p99Ms = percentileMs( perStepMs, 0.99 );
 	const double inv = 1.0 / double( steps );
 	out.avgPhaseUs = { sumUs.broadphaseUs * inv, sumUs.narrowphaseUs * inv, sumUs.islandUs * inv,
 					   sumUs.splitUs * inv,		 sumUs.solveUs * inv,		sumUs.integrateUs * inv,
@@ -262,6 +317,11 @@ int main( int argc, char** argv ) {
 	uint32_t steps = 500u;
 	uint32_t chaoticSteps = 200u;
 	bool runChaotic = true;
+	std::string baselineJsonPath{};
+	if ( const char* envPath = std::getenv( "ORRA_PHYSICS_BASELINE_JSON" );
+		 envPath != nullptr && *envPath != '\0' ) {
+		baselineJsonPath = envPath;
+	}
 	for ( int i = 1; i < argc; ++i ) {
 		if ( std::strncmp( argv[i], "-i=", 3 ) == 0 )
 			steps = uint32_t( std::max( 1, std::atoi( argv[i] + 3 ) ) );
@@ -269,25 +329,37 @@ int main( int argc, char** argv ) {
 			chaoticSteps = uint32_t( std::max( 1, std::atoi( argv[i] + 3 ) ) );
 		else if ( std::strcmp( argv[i], "--no-chaotic" ) == 0 )
 			runChaotic = false;
+		else if ( std::strncmp( argv[i], "--baseline-json=", 16 ) == 0 )
+			baselineJsonPath = argv[i] + 16;
+	}
+
+	std::optional<MeasuredExternalBaseline> extBaseline{};
+	if ( !baselineJsonPath.empty() ) {
+		extBaseline = loadBaselineJson( baselineJsonPath );
+		require( extBaseline->workload == "PyramidScene",
+				 "External baseline workload must match 'PyramidScene' for apples-to-apples comparison" );
+		require( extBaseline->bodyCount == 1240u,
+				 "External baseline body_count must match 1240 dynamic boxes" );
+		require( extBaseline->steps == steps,
+				 "External baseline steps must match benchmark step count (-i)" );
 	}
 
 	const auto& topo = engine::core::cpuTopology();
 	const uint32_t hw = physicsSolverTeam().maxThreads();
 	std::printf(
-		"=== OrraMetal Round-7 All-Core Physics Benchmark (Apple Silicon: %u cores = %u Super @ %u KiB L1D / "
+		"=== OrraMetal All-Core Rigid Physics Benchmark (Apple Silicon: %u cores = %u Super @ %u KiB L1D / "
 		"%u MiB L2 + %u Perf @ %u KiB L1D / %u MiB L2, %u B line, futex=%s) ===\n",
 		topo.totalCores, topo.superCores, topo.superL1DBytes / 1024u, topo.superL2Bytes / ( 1024u * 1024u ),
 		topo.perfCores, topo.perfL1DBytes / 1024u, topo.perfL2Bytes / ( 1024u * 1024u ), topo.cacheLineBytes,
 		topo.hasDarwinFutex ? "Darwin" : "StdAtomic" );
 
 	// ========================================================================
-	// Scene 1: Exact 1:1 JoltPhysics PyramidScene (1,240 boxes, 500 steps)
+	// Scene 1: 15-Level PyramidScene (1,240 dynamic boxes, 500 steps)
 	// ========================================================================
-	std::printf( "\n--- Scene 1: Jolt PyramidScene (%u steps, 1240 boxes, 10 vel iters, allowSleeping=false) "
-				 "---\n",
+	std::printf( "\n--- Scene 1: PyramidScene (%u steps, 1240 boxes, 10 vel iters, allowSleeping=false) ---\n",
 				 steps );
 
-	// 1. Early bitwise determinism parity check: 1T == 6T == 8T == hw (18T) over 40 settling steps.
+	// 1. Early bitwise determinism parity check: 1T == SuperCluster == 8T == hw over 40 settling steps.
 	const auto det1 = runScene( buildJoltPyramidScene, 1u, 40u, false );
 	const auto det6 = runScene( buildJoltPyramidScene, std::min( topo.superCores, hw ), 40u, false );
 	const auto det8 = runScene( buildJoltPyramidScene, std::min( 8u, hw ), 40u, false );
@@ -302,17 +374,17 @@ int main( int argc, char** argv ) {
 					 : "MISMATCH" );
 	require( det1.digest == det6.digest, "1T and SuperCluster PyramidScene must be bitwise identical" );
 	require( det1.digest == det8.digest, "1T and 8T PyramidScene must be bitwise identical" );
-	require( det1.digest == detAll.digest, "1T and All-Core (18T) PyramidScene must be bitwise identical" );
+	require( det1.digest == detAll.digest, "1T and All-Core PyramidScene must be bitwise identical" );
 
 	const uint32_t threadCounts[] = { 1u, 4u, 6u, 8u, 10u, 12u, 14u, 16u, hw };
 	RunSummary best{};
 	double serialStepsPerSec = 0.0;
 	uint64_t serialDigest = 0u;
 
-	std::printf( "\nThreads |  Tier  | Steps/sec | ms/step | Speedup | vs Jolt | BP us | NP us | Isl us | "
-				 "Split us | Solve us | Int us | Warm us | Manifolds | Digest\n" );
-	std::printf( "--------+--------+-----------+---------+---------+---------+-------+-------+--------+--------"
-				 "--+----------+--------+---------+-----------+------------------\n" );
+	std::printf( "\nThreads |  Tier  | Steps/sec | mean ms |  p50 ms |  p95 ms |  p99 ms | vs 1T | BP us | NP us | "
+				 "Isl us | Split us | Solve us | Int us | Warm us | Manifolds | Digest\n" );
+	std::printf( "--------+--------+-----------+---------+---------+---------+---------+-------+-------+-------+-"
+				 "-------+----------+----------+--------+---------+-----------+------------------\n" );
 
 	uint32_t prevT = 0u;
 	for ( uint32_t t : threadCounts ) {
@@ -329,24 +401,35 @@ int main( int argc, char** argv ) {
 		char tier[16]{};
 		formatTierLabel( r.threads, topo, tier );
 		const double speedup = serialStepsPerSec > 0.0 ? ( r.stepsPerSec / serialStepsPerSec ) : 1.0;
-		const double vsJolt = r.stepsPerSec / kJoltPeakPyramidSps;
-		std::printf( "%7u | %6s | %9.1f | %7.3f | %6.2fx | %6.2fx | %5.0f | %5.0f | %6.0f | %8.0f | %8.0f | "
-					 "%6.0f | %7.0f | %9u | 0x%016llx\n",
-					 r.threads, tier, r.stepsPerSec, r.msPerStep, speedup, vsJolt, r.avgPhaseUs.broadphaseUs,
-					 r.avgPhaseUs.narrowphaseUs, r.avgPhaseUs.islandUs, r.avgPhaseUs.splitUs,
-					 r.avgPhaseUs.solveUs, r.avgPhaseUs.integrateUs, r.avgPhaseUs.warmCacheUs, r.finalManifolds,
-					 (unsigned long long)r.digest );
+		std::printf( "%7u | %6s | %9.1f | %7.3f | %7.3f | %7.3f | %7.3f | %4.2fx | %5.0f | %5.0f | %6.0f | "
+					 "%8.0f | %8.0f | %6.0f | %7.0f | %9u | 0x%016llx\n",
+					 r.threads, tier, r.stepsPerSec, r.msPerStep, r.p50Ms, r.p95Ms, r.p99Ms, speedup,
+					 r.avgPhaseUs.broadphaseUs, r.avgPhaseUs.narrowphaseUs, r.avgPhaseUs.islandUs,
+					 r.avgPhaseUs.splitUs, r.avgPhaseUs.solveUs, r.avgPhaseUs.integrateUs,
+					 r.avgPhaseUs.warmCacheUs, r.finalManifolds, (unsigned long long)r.digest );
 		require( r.digest == serialDigest,
 				 "All thread counts must produce identical PyramidScene state digest" );
+		require( r.finalManifolds > 0u, "PyramidScene must maintain active contact manifolds" );
 		require( r.minZCm > 50.f && r.maxZCm > 2000.f, "Pyramid must remain standing stably on floor" );
 	}
 
+	const double bestScaling = serialStepsPerSec > 0.0 ? ( best.stepsPerSec / serialStepsPerSec ) : 1.0;
 	std::printf(
-		"\nPeak OrraMetal PyramidScene: %.1f steps/sec (%.3f ms/step, %.2fx Jolt %.1f sps) on %u threads "
+		"\nPeak Standalone OrraMetal PyramidScene: %.1f steps/sec (mean=%.3f ms, p50=%.3f ms, p95=%.3f ms, "
+		"p99=%.3f ms, %.2fx vs 1T) on %u threads "
 		"(minZ=%.1f cm, maxZ=%.1f cm, islands=%u, large=%u, manifolds=%u, neonBatches/step=%u)\n",
-		best.stepsPerSec, best.msPerStep, best.stepsPerSec / kJoltPeakPyramidSps, kJoltPeakPyramidSps,
-		best.threads, best.minZCm, best.maxZCm, best.finalIslands, best.finalLargeIslands, best.finalManifolds,
+		best.stepsPerSec, best.msPerStep, best.p50Ms, best.p95Ms, best.p99Ms, bestScaling, best.threads,
+		best.minZCm, best.maxZCm, best.finalIslands, best.finalLargeIslands, best.finalManifolds,
 		best.finalNeonBatchesPerStep );
+
+	if ( extBaseline.has_value() ) {
+		const double ratio = best.stepsPerSec / extBaseline->stepsPerSec;
+		std::printf( "Optional Same-Hardware External Baseline (%s on %s, %s, %u bodies, %u steps): "
+					 "baseline=%.1f sps vs OrraMetal=%.1f sps (ratio=%.2fx)\n",
+					 extBaseline->source.c_str(), extBaseline->hardware.c_str(), extBaseline->workload.c_str(),
+					 extBaseline->bodyCount, extBaseline->steps, extBaseline->stepsPerSec, best.stepsPerSec,
+					 ratio );
+	}
 
 	// ========================================================================
 	// Scene 2: Dynamic Chaotic Burst (Changing Topology Every Step!)

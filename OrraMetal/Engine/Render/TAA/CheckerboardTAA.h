@@ -68,7 +68,7 @@ struct CheckerboardUniforms {
 	float pad0;
 	float pad1;
 };
-static_assert( sizeof( CheckerboardUniforms ) == 112 );
+static_assert( sizeof( CheckerboardUniforms ) == 112, "CheckerboardUniforms ABI size" );
 
 // ============================================================================
 // 2. Checkerboard Geometry Input & Draw Uniforms
@@ -79,7 +79,7 @@ struct CbVertexIn {
 	Float4 albedoAlpha; // rgb = linear albedo, a = opacity / foliage alpha
 	Float4 uvAux;		// xy = surface UV, z = wetness [0..1], w = reactive mask [0..1]
 };
-static_assert( sizeof( CbVertexIn ) == 64 );
+static_assert( sizeof( CbVertexIn ) == 64, "CbVertexIn ABI size" );
 
 struct CbDrawUniforms {
 	Float4x4 model;
@@ -91,7 +91,7 @@ struct CbDrawUniforms {
 	Float4 lightColorAmbient; // rgb = key light linear RGB, w = ambient term
 	Float4 flags; // x = pattern mode, y = alpha-to-coverage enable, z = pattern freq, w = reactive boost
 };
-static_assert( sizeof( CbDrawUniforms ) == 320 );
+static_assert( sizeof( CbDrawUniforms ) == 320, "CbDrawUniforms ABI size" );
 
 // ============================================================================
 // 3. Dynamic Resolution Scaling (PID-Smoothed Predictive Budget Controller)
@@ -117,7 +117,7 @@ struct DrsConfig {
 	uint32_t alignmentMultiple;	   // Width alignment (e.g. 16 => even internalW & 8-aligned cbW)
 	uint32_t scaleVertical;		   // 0 = horizontal-only Decima DRS, 1 = isotropic
 };
-static_assert( sizeof( DrsConfig ) == 64 );
+static_assert( sizeof( DrsConfig ) == 64, "DrsConfig ABI size" );
 
 struct PassTimingsMs {
 	float checkerboardMs;
@@ -129,7 +129,7 @@ struct PassTimingsMs {
 	float pad0;
 	float pad1;
 };
-static_assert( sizeof( PassTimingsMs ) == 32 );
+static_assert( sizeof( PassTimingsMs ) == 32, "PassTimingsMs ABI size" );
 
 struct DrsTelemetry {
 	float currentScale;
@@ -154,7 +154,7 @@ struct DrsTelemetry {
 
 	PassTimingsMs lastPasses;
 };
-static_assert( sizeof( DrsTelemetry ) == 96 );
+static_assert( sizeof( DrsTelemetry ) == 96, "DrsTelemetry ABI size" );
 
 // ============================================================================
 // 4. Decoupled Native-4K UI Quad (Composited Strictly AFTER TAA & DRS)
@@ -167,7 +167,7 @@ struct UiQuad {
 				   // opacity
 	Float4 uvRect; // xy = min UV, zw = max UV for textured HUD/glyph mode
 };
-static_assert( sizeof( UiQuad ) == 80 );
+static_assert( sizeof( UiQuad ) == 80, "UiQuad ABI size" );
 
 // ============================================================================
 // 5. Apple Silicon TBDR Tile-Memory K-Buffer Hair & Mesh Shader ABI
@@ -180,14 +180,14 @@ struct HairMeshletDesc {
 	uint32_t knotsPerStrand; // Knots per strand (<= 5)
 	uint32_t flags;			 // Bit 0 = eyelash keratin mode, bits 1..7 = LOD band
 };
-static_assert( sizeof( HairMeshletDesc ) == 48 );
+static_assert( sizeof( HairMeshletDesc ) == 48, "HairMeshletDesc ABI size" );
 
 struct HairStrandKnot {
 	Float4 posWidth;	  // xyz = current world position (cm), w = physical strand radius (cm)
 	Float4 prevPosArc;	  // xyz = previous world position (cm), w = normalized root-to-tip arc [0..1]
 	Float4 tangentUptake; // xyz = unit strand tangent, w = dye uptake / alpha scale
 };
-static_assert( sizeof( HairStrandKnot ) == 48 );
+static_assert( sizeof( HairStrandKnot ) == 48, "HairStrandKnot ABI size" );
 
 struct TileHairUniforms {
 	Float4x4 viewProj;
@@ -207,7 +207,7 @@ struct TileHairUniforms {
 	float transmittanceScale; // Optical extinction multiplier for 4-tap pre-filtered mip query
 	float nearPlaneCm;
 };
-static_assert( sizeof( TileHairUniforms ) == 400 );
+static_assert( sizeof( TileHairUniforms ) == 400, "TileHairUniforms ABI size" );
 
 // ============================================================================
 // 6. Half-Res Stochastic Hi-Z Screen-Space Reflections & Denoiser ABI
@@ -239,7 +239,7 @@ struct HiZReflectUniforms {
 	uint32_t frameIndex;  // Frame index for spatio-temporal GGX VNDF noise
 	uint32_t historyValid;
 };
-static_assert( sizeof( HiZReflectUniforms ) == 384 );
+static_assert( sizeof( HiZReflectUniforms ) == 384, "HiZReflectUniforms ABI size" );
 
 } // namespace taa
 } // namespace render

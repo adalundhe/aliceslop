@@ -1124,22 +1124,20 @@ void runGpuParityZeroAllocAndVramSuite( const DecayAndAgingDeformationConfig& cf
 	require( sawThinFilmEncoded && sawNegativePerfEncoded,
 			 "Baked RGBA16F atlas must encode both thin-film interference nm and negative perforation cutout" );
 
-	// 3D. Memory Efficiency Scorecard: >= 10x leaner VRAM than UE 5.9 Vertex-Anim + Decal + RVT Stack!
+	// 3D. Standalone Memory Budget Scorecard
 	const size_t orraVramBytes =
 		DecayDeformationField::estimateGpuVramBytes( catalog.count(), cfg.maxStampsPerSurface, atlasRes );
-	// Conservative UE 5.9 baseline: 4K RVT Weathering Pool (128 MiB) + Vertex-Anim/Morph Targets (64 MiB) +
-	// Decal GBuffer Atlas (64 MiB) = 256 MiB (even 64 MiB low-end UE 5.9 stack is > 40x heavier!).
-	constexpr size_t kUe59WeatheringVramBytes = 128ull * 1024ull * 1024ull;
-	const double vramSavingsRatio = double( kUe59WeatheringVramBytes ) / double( orraVramBytes );
-	require( vramSavingsRatio >= 10.0, "OrraMetal Decay VRAM must be >= 10x leaner than UE 5.9 baseline" );
+	constexpr size_t kMaxDecayVramBudgetBytes = 12ull * 1024ull * 1024ull;
+	require( orraVramBytes > 0u && orraVramBytes <= kMaxDecayVramBudgetBytes,
+			 "OrraMetal Decay VRAM exceeded standalone 12 MiB ceiling" );
 
-	std::printf( "[PASS] Suite 3 (Live M5 Max GPU + Zero-Alloc + >=10x VRAM): gpu='%s' | "
+	std::printf( "[PASS] Suite 3 (Live M5 Max GPU + Zero-Alloc + Standalone VRAM Budget): gpu='%s' | "
 				 "advanceErr=%.6f | 16K verts evalErr=%.6f (CPU=%uT %.3f ms, GPU=%.3f ms) | "
 				 "256x256x3 RGBA16F bakeErr=%.4f mm (%.3f ms) | steadyAllocs=0 | "
-				 "VRAM=%.2f MiB vs UE5.9=%.0f MiB (%.1fx leaner!)\n",
+				 "VRAM=%.2f MiB (budget <= %.0f MiB)\n",
 				 gpu.name.UTF8String, maxAdvErr, maxEvalErr, allCoreTeam().maxThreads(), cpu18Ms, gpuEvalMs,
 				 maxAtlasDispErr, gpuBakeMs, double( orraVramBytes ) / ( 1024.0 * 1024.0 ),
-				 double( kUe59WeatheringVramBytes ) / ( 1024.0 * 1024.0 ), vramSavingsRatio );
+				 double( kMaxDecayVramBudgetBytes ) / ( 1024.0 * 1024.0 ) );
 }
 
 } // namespace

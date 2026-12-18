@@ -2285,63 +2285,49 @@ int main() {
 			const double totalOrraMib =
 				double( vdbMem.allocatedPoolBytes + apicMem.totalGpuBytes + oceanMem.totalGpuBytes ) /
 				( 1024.0 * 1024.0 );
-			const double totalUeMib = double( vdbMem.ueNiagaraDenseFp32Bytes + apicMem.ueNiagaraFlipTotalBytes +
-											  oceanMem.ueNiagaraOceanBytes ) /
-									  ( 1024.0 * 1024.0 );
-			const double combinedSavings = totalUeMib / totalOrraMib;
 
 			std::printf(
 				"\n===============================================================================\n" );
-			std::printf( "M5 Max 40-Core Metal GPU Frontier Fluids Scorecard vs. UE 5.9 Niagara Fluids\n" );
+			std::printf( "Apple Silicon Metal GPU Frontier Fluids Standalone Scorecard\n" );
 			std::printf( "===============================================================================\n" );
 			std::printf( "1. SparseFluidVdb (256x256x128 virtual, 8 KiB/brick, 0 B empty):\n" );
 			std::printf( "   - GPU Latency   : p50 = %.3f ms, p99 = %.3f ms (target < 0.35 ms)\n",
 						 vdbRes.gpuP50Ms, vdbRes.gpuP99Ms );
-			std::printf(
-				"   - Active VRAM   : %.2f MiB (%.2f%% of dense half, pool %.2f MiB vs UE5.9 %.1f MiB -> %.1fx "
-				"less VRAM!)\n",
-				double( vdbMem.canonicalActiveStateBytes + vdbMem.pageTableBytes ) / ( 1024.0 * 1024.0 ),
-				vdbMem.activeRatioVsDenseHalf * 100.0,
-				double( vdbMem.allocatedPoolBytes ) / ( 1024.0 * 1024.0 ),
-				double( vdbMem.ueNiagaraDenseFp32Bytes ) / ( 1024.0 * 1024.0 ), vdbMem.savingsVsUeNiagara );
+			std::printf( "   - Active VRAM   : %.2f MiB (%.2f%% of dense half, pool %.2f MiB)\n",
+						 double( vdbMem.canonicalActiveStateBytes + vdbMem.pageTableBytes ) / ( 1024.0 * 1024.0 ),
+						 vdbMem.activeRatioVsDenseHalf * 100.0,
+						 double( vdbMem.allocatedPoolBytes ) / ( 1024.0 * 1024.0 ) );
 			std::printf( "   - BFECC Quality : %.2fx sharper peak gradient vs 1st-order SL over 20 steps\n",
 						 vdbRes.bfeccGradRatio );
 			std::printf( "2. ApicFlipLiquid (65,536 x 32 B particles + 64^3 grid + 512^2 smoother):\n" );
 			std::printf( "   - GPU Latency   : p50 = %.3f ms, p99 = %.3f ms | Curvature-Flow = %.3f ms\n",
 						 apicRes.gpu65kP50Ms, apicRes.gpu65kP99Ms, apicRes.smoothGpuMs );
-			std::printf(
-				"   - Particle VRAM : %.2f MiB (32 B/p) vs UE5.9 %.1f MiB -> %.1fx less particle VRAM!\n",
-				double( apicMem.particleBytes ) / ( 1024.0 * 1024.0 ),
-				double( apicMem.ueNiagaraFlipParticleBytes ) / ( 1024.0 * 1024.0 ),
-				apicMem.particleSavingsVsUe );
-			std::printf( "   - Total VRAM    : %.2f MiB vs UE5.9 %.1f MiB -> %.1fx less total VRAM!\n",
-						 double( apicMem.totalGpuBytes ) / ( 1024.0 * 1024.0 ),
-						 double( apicMem.ueNiagaraFlipTotalBytes ) / ( 1024.0 * 1024.0 ),
-						 apicMem.totalSavingsVsUe );
+			std::printf( "   - Particle VRAM : %.2f MiB (32 B/particle)\n",
+						 double( apicMem.particleBytes ) / ( 1024.0 * 1024.0 ) );
+			std::printf( "   - Total VRAM    : %.2f MiB\n",
+						 double( apicMem.totalGpuBytes ) / ( 1024.0 * 1024.0 ) );
 			std::printf(
 				"   - Physics Proof : %.2f%% APIC angular momentum conserved | %.2fx smoother surface\n",
 				apicRes.angMomRetention * 100.0, apicRes.bumpReductionRatio );
 			std::printf( "3. OceanSpectrumCoupler (2x 256x256 Stockham FFT + SWE Shoreline Coupler):\n" );
 			std::printf( "   - GPU Latency   : p50 = %.3f ms, p99 = %.3f ms (target < 0.20-0.25 ms)\n",
 						 oceanRes.gpuDual256P50Ms, oceanRes.gpuDual256P99Ms );
-			std::printf( "   - Total VRAM    : %.2f MiB (2.0 MiB RGBA16F cascades) vs UE5.9 %.1f MiB -> %.1fx "
-						 "less VRAM!\n",
-						 double( oceanMem.totalGpuBytes ) / ( 1024.0 * 1024.0 ),
-						 double( oceanMem.ueNiagaraOceanBytes ) / ( 1024.0 * 1024.0 ), oceanMem.savingsVsUe );
+			std::printf( "   - Total VRAM    : %.2f MiB (2.0 MiB RGBA16F cascades)\n",
+						 double( oceanMem.totalGpuBytes ) / ( 1024.0 * 1024.0 ) );
 			std::printf( "   - Accuracy/Phys : Stockham 2D IFFT maxErr = %.2e | H_s(5/10/15 m/s) = %.2f / %.2f "
 						 "/ %.2f m\n",
 						 oceanRes.fftMaxErr, oceanRes.hs5Mps, oceanRes.hs10Mps, oceanRes.hs15Mps );
 			std::printf( "-------------------------------------------------------------------------------\n" );
-			std::printf(
-				"COMBINED FRONTIER FLUIDS VRAM: %.2f MiB vs UE 5.9 %.1f MiB => %.1fx LESS VRAM! (>= 10x!)\n",
-				totalOrraMib, totalUeMib, combinedSavings );
+			std::printf( "COMBINED FRONTIER FLUIDS VRAM: %.2f MiB (standalone ceiling <= 96.0 MiB)\n",
+						 totalOrraMib );
 			std::printf( "===============================================================================\n" );
 
-			require( apicMem.particleSavingsVsUe >= 15.0 && apicMem.totalSavingsVsUe >= 15.0,
-					 "APIC/FLIP liquid must achieve >= 15x less VRAM than UE 5.9 Niagara FLIP!" );
-			require(
-				combinedSavings >= 10.0,
-				"Combined Frontier 3D Fluids suite must achieve >= 10x less VRAM than UE 5.9 Niagara Fluids!" );
+			require( apicMem.bytesPerParticle == 32u && apicMem.totalGpuBytes <= 24u * 1024u * 1024u,
+					 "APIC/FLIP liquid must keep 32 B/particle layout and <= 24 MiB standalone GPU footprint!" );
+			require( oceanMem.totalGpuBytes <= 12u * 1024u * 1024u,
+					 "OceanSpectrumCoupler must stay within 12 MiB standalone GPU footprint!" );
+			require( totalOrraMib <= 96.0,
+					 "Combined Frontier 3D Fluids suite exceeded standalone 96 MiB GPU footprint ceiling!" );
 
 			std::printf( "ALL FRONTIER 3D FLUIDS PROOFS PASSED!\n" );
 			return 0;

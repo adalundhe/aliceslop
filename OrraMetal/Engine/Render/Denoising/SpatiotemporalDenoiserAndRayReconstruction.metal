@@ -106,3 +106,65 @@ kernel void denoiseNeuralRayReconstruct( constant DenoiserUniforms& u [[buffer( 
 	outSignal[idx] =
 		denoiserEvalNeuralReconstructPixel( gid.x, gid.y, u, weights, currGbuf, currHistory, atrousIn, rawSignal );
 }
+
+// Frame-Graph Texture-Bound Variance-Guided 5x5 B3-Spline A-Trous Edge-Stopping Filter
+// Directly filters live GI radiance attachment on the frame command buffer (zero CPU readback!)
+// using canonical GBufferB (worldNormal.xyz, roughness) and Reversed-Z Depth edge-stopping weights.
+kernel void denoiseFrameGiAtrousTexture( constant DenoiserUniforms& u [[buffer( 0 )]],
+										 texture2d<float, access::read> giIn [[texture( 0 )]],
+										 texture2d<float, access::read> depthTex [[texture( 1 )]],
+										 texture2d<float, access::read> gbufBTex [[texture( 2 )]],
+										 texture2d<float, access::write> giOut [[texture( 3 )]],
+										 uint2 gid [[thread_position_in_grid]] ) {
+	const uint gw = giOut.get_width();
+	const uint gh = giOut.get_height();
+	if ( gid.x >= gw || gid.y >= gh ) {
+		return;
+	}
+	const uint dw = max( depthTex.get_width(), 1u );
+	const uint dh = max( depthTex.get_height(), 1u );
+	const int2 maxG = int2( int( max( giIn.get_width(), 1u ) ) - 1, int( max( giIn.get_height(), 1u ) ) - 1 );
+	const float2 uvC = ( float2( gid ) + 0.5f ) / float2( float( gw ), float( gh ) );
+	const uint2 fcC = min( uint2( uvC * float2( float( dw ), float( dh ) ) ), uint2( dw - 1u, dh - 1u ) );
+	const float dC = depthTex.read( fcC ).x;
+	const float3 cC = max( giIn.read( min( gid, uint2( maxG ) ) ).xyz, float3( 0.0f ) );
+	if ( dC <= 1e-6f ) {
+		giOut.write( float4( cC, 1.0f ), gid );
+		return;
+	}
+	const float3 nC = normalize( gbufBTex.read( fcC ).xyz + float3( 0.0f, 0.0f, 1e-6f ) );
+	const float lC = dot( cC, float3( 0.2126f, 0.7152f, 0.0722f ) );
+	const float phiDepth = max( u.phiDepth, 1e-3f );
+	const float phiNormal = max( u.phiNormal, 1.0f );
+	const float phiLuma = max( u.phiLuminance, 0.05f );
+	const int step = max( int( u.atrousStepSize ), 1 );
+
+	constexpr float kB3[3] = { 0.375f, 0.25f, 0.0625f };
+	float3 sum = float3( 0.0f );
+	float wSum = 0.0f;
+	for ( int dy = -2; dy <= 2; ++dy ) {
+		const float wy = kB3[abs( dy )];
+		for ( int dx = -2; dx <= 2; ++dx ) {
+			const float wk = kB3[abs( dx )] * wy;
+			const uint2 sG = uint2( clamp( int2( gid ) + int2( dx * step, dy * step ), int2( 0 ), maxG ) );
+			const float2 uvS = ( float2( sG ) + 0.5f ) / float2( float( gw ), float( gh ) );
+			const uint2 fcS = min( uint2( uvS * float2( float( dw ), float( dh ) ) ), uint2( dw - 1u, dh - 1u ) );
+			const float dS = depthTex.read( fcS ).x;
+			if ( dS <= 1e-6f ) {
+				continue;
+			}
+			const float3 nS = normalize( gbufBTex.read( fcS ).xyz + float3( 0.0f, 0.0f, 1e-6f ) );
+			const float3 cS = max( giIn.read( sG ).xyz, float3( 0.0f ) );
+			const float lS = dot( cS, float3( 0.2126f, 0.7152f, 0.0722f ) );
+
+			const float wDepth = exp( -abs( dC - dS ) / ( phiDepth * max( dC, 1e-3f ) ) );
+			const float wNormal = pow( clamp( dot( nC, nS ), 0.0f, 1.0f ), phiNormal );
+			const float wLuma = exp( -abs( lC - lS ) / ( phiLuma + 0.1f * max( lC, 0.05f ) ) );
+			const float w = wk * wDepth * wNormal * wLuma;
+			sum += cS * w;
+			wSum += w;
+		}
+	}
+	const float3 filtered = ( wSum > 1e-6f ) ? ( sum / wSum ) : cC;
+	giOut.write( float4( max( filtered, float3( 0.0f ) ), 1.0f ), gid );
+}

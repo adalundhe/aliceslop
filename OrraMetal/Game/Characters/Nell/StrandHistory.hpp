@@ -20,15 +20,23 @@ public:
 			cut = true;
 		}
 		now.swap( prior );
+		priorGen = nowGen;
 		std::copy( sample.begin(), sample.end(), now.begin() );
-		if ( cut )
+		++nextGen;
+		nowGen = nextGen;
+		if ( cut ) {
 			std::copy( now.begin(), now.end(), prior.begin() );
+			priorGen = nowGen;
+		}
 	}
 	std::span<const StrandFrame> current() const { return now; }
 	std::span<const StrandFrame> previous() const { return prior; }
+	uint64_t currentGeneration() const noexcept { return nowGen; }
+	uint64_t previousGeneration() const noexcept { return priorGen; }
 
 private:
 	std::vector<StrandFrame> now, prior;
+	uint64_t nowGen = 0, priorGen = 0, nextGen = 0;
 };
 
 inline uint64_t strandStamp( std::span<const StrandFrame> sample ) {

@@ -1466,47 +1466,32 @@ void testMemoryComparison( const VectorSdfAndBidiUiConfig& uiCfg,
 	const size_t uiTotalBytes = uiCpuBytes + gpuMetrics.gpuTileBufferBytes4k;
 	const size_t inputTotalBytes = inputRt.totalMemoryBytes();
 	const size_t combinedBytes = uiTotalBytes + inputTotalBytes;
-
-	// Documented UE 5.9 baseline:
-	//   - Slate + CommonUI + 4096x4096 RGBA8 FSlateFontCache (64 MB) + UWidget UObjects + RetainerBox RTs: ~96
-	//   MB
-	//   - EnhancedInput + CommonInput + DualSense/Haptics UObjects & PCM buffers: ~24 MB
-	constexpr double kUe59UiMb = 96.0;
-	constexpr double kUe59InputMb = 24.0;
-	constexpr double kUe59TotalMb = kUe59UiMb + kUe59InputMb;
+	constexpr double kMaxUiBudgetMb = 9.6;
+	constexpr double kMaxInputBudgetMb = 2.4;
+	constexpr double kMaxTotalBudgetMb = 12.0;
 
 	const double uiMb = double( uiTotalBytes ) / ( 1024.0 * 1024.0 );
 	const double inMb = double( inputTotalBytes ) / ( 1024.0 * 1024.0 );
 	const double totalMb = double( combinedBytes ) / ( 1024.0 * 1024.0 );
-	const double uiRatio = kUe59UiMb / std::max( 1e-6, uiMb );
-	const double inRatio = kUe59InputMb / std::max( 1e-6, inMb );
-	const double totalRatio = kUe59TotalMb / std::max( 1e-6, totalMb );
 
-	require( uiRatio >= 10.0, "Frontier UI memory must be >= 10x smaller than UE 5.9 Slate/CommonUI" );
-	require( inRatio >= 10.0,
-			 "Frontier Input/Haptics memory must be >= 10x smaller than UE 5.9 EnhancedInput" );
-	require( totalRatio >= 10.0, "Combined Frontier UI+Input memory must be >= 10x smaller than UE 5.9" );
+	require( uiMb > 0.0 && uiMb <= kMaxUiBudgetMb, "Frontier UI memory exceeded standalone 9.6 MiB budget" );
+	require( inMb > 0.0 && inMb <= kMaxInputBudgetMb,
+			 "Frontier Input/Haptics memory exceeded standalone 2.4 MiB budget" );
+	require( totalMb <= kMaxTotalBudgetMb, "Combined Frontier UI+Input memory exceeded standalone 12.0 MiB budget" );
 
 	std::printf( "\n=== Apple M5 Max Frontier UI & Input/Haptics Verification Summary ===\n" );
-	std::printf( "| Subsystem                     | M5 Max Latency              | OrraMetal RAM | UE 5.9 "
-				 "Baseline | Reduction |\n" );
-	std::printf( "|-------------------------------|-----------------------------|---------------|--------------"
-				 "---|-----------|\n" );
-	std::printf( "| VectorSdfAndBidiUi (4K GPU)   | p50 %.3f ms / p99 %.3f ms | %6.3f MB     | %6.1f MB       "
-				 "| %6.1fx    |\n",
-				 gpuMetrics.render4kP50Ms, gpuMetrics.render4kP99Ms, uiMb, kUe59UiMb, uiRatio );
-	std::printf( "| Diegetic 3D Curved MRT + Depth| p50 %.3f ms                | (shared)      | (included)    "
-				 "  |    —      |\n",
+	std::printf( "| Subsystem                     | M5 Max Latency              | OrraMetal RAM | Budget    |\n" );
+	std::printf( "|-------------------------------|-----------------------------|---------------|-----------|\n" );
+	std::printf( "| VectorSdfAndBidiUi (4K GPU)   | p50 %.3f ms / p99 %.3f ms | %6.3f MiB    | <= %4.1fMiB|\n",
+				 gpuMetrics.render4kP50Ms, gpuMetrics.render4kP99Ms, uiMb, kMaxUiBudgetMb );
+	std::printf( "| Diegetic 3D Curved MRT + Depth| p50 %.3f ms                | (shared)      | (shared)  |\n",
 				 gpuMetrics.diegeticP50Ms );
-	std::printf( "| Subframe 8kHz + Kalman Input  | p50 %.2f us / 60Hz frame   | %6.3f MB     | %6.1f MB       "
-				 "| %6.1fx    |\n",
-				 subframeUs, inMb, kUe59InputMb, inRatio );
-	std::printf( "| HD Voice-Coil 48kHz Haptics   | p50 %.2f us / 256-smp blk  | (included)    | (included)    "
-				 "  |    —      |\n",
+	std::printf( "| Subframe 8kHz + Kalman Input  | p50 %.2f us / 60Hz frame   | %6.3f MiB    | <= %4.1fMiB|\n",
+				 subframeUs, inMb, kMaxInputBudgetMb );
+	std::printf( "| HD Voice-Coil 48kHz Haptics   | p50 %.2f us / 256-smp blk  | (included)    | (included)|\n",
 				 hapticsUs );
-	std::printf( "| TOTAL COMBINED                | 0 steady-state hot allocs   | %6.3f MB     | %6.1f MB      "
-				 " | %6.1fx    |\n",
-				 totalMb, kUe59TotalMb, totalRatio );
+	std::printf( "| TOTAL COMBINED                | 0 steady-state hot allocs   | %6.3f MiB    | <= %4.1fMiB|\n",
+				 totalMb, kMaxTotalBudgetMb );
 	std::printf( "=====================================================================\n" );
 }
 

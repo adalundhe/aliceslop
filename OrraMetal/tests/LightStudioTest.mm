@@ -1340,16 +1340,11 @@ int main() {
 			const double studioMb = double( studioTableBytes ) / ( 1024.0 * 1024.0 );
 			const double totalMb = double( totalBytes ) / ( 1024.0 * 1024.0 );
 
-			// Conservative UE 5.9 baseline (VSM Physical Pool 256 MiB + SkyAtmosphere/SkyLight Cubemap 16 MiB +
-			// Rect/IES/Gobo/Hair Deep-Shadow Maps 32 MiB = 304 MiB @ 1440p; 448 MiB @ 4K)
-			constexpr double kUe59LightingVram1440pMb = 304.0;
-			constexpr double kUe59LightingVram4kMb = 448.0;
-			const double memRatio1440p = kUe59LightingVram1440pMb / totalMb;
-			const double memRatio4k = kUe59LightingVram4kMb / totalMb;
-			need( memRatio1440p >= 10.0,
-				  "Complete LightStudio VRAM must be >= 10x lower than UE 5.9 lighting + VSM!" );
+			constexpr double kMaxLightStudioVramMb = 30.4;
+			need( totalMb > 0.0 && totalMb <= kMaxLightStudioVramMb,
+				  "Complete LightStudio VRAM exceeded standalone 30.4 MiB budget!" );
 
-			std::printf( "\n=== OrraMetal Complete LightStudio vs. UE 5.9 Scorecard ===\n" );
+			std::printf( "\n=== OrraMetal Complete LightStudio Standalone Scorecard ===\n" );
 			std::printf( "%-36s | %10s | %10s | %10s\n", "Subsystem", "VRAM (MiB)", "GPU p50", "GPU p99" );
 			std::printf( "-------------------------------------+------------+------------+-----------\n" );
 			std::printf( "%-36s | %8.2f   | %7.1f us | %7.1f us\n", "1. AreaIesGobo (32K LTC+IES+Gobo)", areaMb,
@@ -1369,10 +1364,7 @@ int main() {
 				( areaOut.timing.p99Us + skyOut.todTiming.p99Us + shadowOut.timing.p99Us ) * 1e-3;
 			std::printf( "%-36s | %8.2f   | %7.3f ms | %7.3f ms\n", "TOTAL OrraMetal LightStudio", totalMb,
 						 totalP50Ms, totalP99Ms );
-			std::printf( "%-36s | %8.2f   | %10s | %10s\n", "UE 5.9 VSM + Sky + Area/Hair Ref",
-						 kUe59LightingVram1440pMb, "~2.80 ms", "(1440p/4K)" );
-			std::printf( "VRAM Reduction vs UE 5.9: %.2fx (vs 304 MiB 1440p) | %.2fx (vs 448 MiB 4K)\n",
-						 memRatio1440p, memRatio4k );
+			std::printf( "Standalone VRAM Budget: %.2f / %.2f MiB\n", totalMb, kMaxLightStudioVramMb );
 			std::printf( "=== ALL LIGHTSTUDIO PROOFS & M5 MAX BENCHMARKS PASSED ===\n" );
 			return 0;
 		} catch ( const std::exception& ex ) {

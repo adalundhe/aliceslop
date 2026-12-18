@@ -106,9 +106,29 @@ enum VisBufferUniformFlag : uint32_t {
 	kVisFlagEnableSwRaster = 1u << 4u,
 	kVisFlagEnableHwMeshShader = 1u << 5u,
 	kVisFlagPrevHiZValid = 1u << 6u,
+	kVisFlagHasAlbedoTexArray = 1u << 7u,
+	kVisFlagHasInstanceTable = 1u << 8u,
 	kVisFlagDefault = kVisFlagEnableFrustumCull | kVisFlagEnableHiZCull | kVisFlagEnableConeCull |
 					  kVisFlagEnableSubPixelCull | kVisFlagEnableSwRaster | kVisFlagEnableHwMeshShader,
 };
+
+enum VisBufferMaterialFlag : uint32_t {
+	kVisMatFlagNone = 0u,
+	kVisMatFlagHasAlbedoTex = 1u << 0u,
+	kVisMatFlagTwoSided = 1u << 1u,
+};
+
+enum VisBufferInstanceFlag : uint32_t {
+	kVisInstFlagNone = 0u,
+	kVisInstFlagActive = 1u << 0u,
+	kVisInstFlagNoCastShadow = 1u << 1u,
+};
+
+#ifdef __METAL_VERSION__
+constant float kVisCmToMeters = 0.01f;
+#else
+inline constexpr float kVisCmToMeters = 0.01f;
+#endif
 
 enum VisBufferRouteKind : uint32_t {
 	kVisRouteCulledFrustum = 0u,
@@ -228,6 +248,18 @@ struct alignas( 16 ) VisBufferMaterialGpu {
 };
 static_assert( sizeof( VisBufferMaterialGpu ) == 32, "VisBufferMaterialGpu ABI must be exactly 32 bytes" );
 
+// 144-Byte Per-Instance Transform & Material Override Record (supports shared meshes across distinct entities).
+struct alignas( 16 ) VisBufferInstanceGpu {
+	ORRA_VB_FLOAT4X4 worldFromLocal;	 // 64 B: current frame local -> world (cm)
+	ORRA_VB_FLOAT4X4 prevWorldFromLocal; // 64 B: previous frame local -> world (cm) for motion vectors
+	uint32_t materialSlotOverride;		 // 0xFFFFFFFFu = inherit meshlet materialId
+	uint32_t flags;						 // VisBufferInstanceFlag bitmask
+	uint32_t entityId;					 // caller-assigned entity/proxy identifier
+	uint32_t pad0;
+};
+static_assert( sizeof( VisBufferInstanceGpu ) == 144, "VisBufferInstanceGpu ABI must be exactly 144 bytes" );
+static_assert( alignof( VisBufferInstanceGpu ) == 16, "VisBufferInstanceGpu must be 16-byte aligned" );
+
 // 12-Byte Indirect Dispatch Arguments matching MTLDispatchThreadgroupsIndirectArguments.
 struct VisBufferDispatchArgsGpu {
 	uint32_t threadgroupsPerGridX;
@@ -262,6 +294,82 @@ struct VisQueueCursorsGpu {
 	uint32_t hwQueueCount;
 };
 static_assert( sizeof( VisQueueCursorsGpu ) == 8, "VisQueueCursorsGpu ABI must be exactly 8 bytes" );
+
+// Exact ABI v2 mirrors of GpuScene.h records so BindlessResidencyAndVisBuffer.metal binds
+// canonical scene-owned instances, materials, and culled cluster remaps directly on the GPU!
+struct alignas( 16 ) VisSceneInstanceAbi {
+	ORRA_VB_FLOAT4X4 worldFromLocal;
+	ORRA_VB_FLOAT4X4 prevWorldFromLocal;
+	ORRA_VB_FLOAT4 localBoundSphere;
+	ORRA_VB_FLOAT4 worldBoundSphere;
+	ORRA_VB_FLOAT4 localBoundExtent;
+	ORRA_VB_FLOAT4 worldBoundExtent;
+	uint32_t meshBatchId;
+	uint32_t materialSlotId;
+	uint32_t entityIndex;
+	uint32_t entityGeneration;
+	uint32_t flags;
+	uint32_t blasHandle;
+	uint32_t rayMask;
+	uint32_t customDataOffset;
+	uint32_t clusterDagRootNode;
+	uint32_t clusterDagRootCount;
+	uint32_t motionEpoch;
+	uint32_t dirtyRevision;
+	uint32_t lodGroupId;
+	uint32_t pad0;
+	uint32_t pad1;
+	uint32_t pad2;
+};
+static_assert( sizeof( VisSceneInstanceAbi ) == 256, "VisSceneInstanceAbi must match 256-byte GpuInstanceRecord" );
+
+struct alignas( 16 ) VisSceneMaterialAbi {
+	ORRA_VB_FLOAT4 baseColorFactor;
+	ORRA_VB_FLOAT4 emissiveRoughness;
+	uint32_t materialId;
+	uint32_t surfaceDomain;
+	uint32_t flags;
+	uint32_t textureBindlessBase;
+	float metallic;
+	float alphaCutoff;
+	float displacementScaleCm;
+	uint32_t pad0;
+};
+static_assert( sizeof( VisSceneMaterialAbi ) == 64, "VisSceneMaterialAbi must match 64-byte GpuMaterialSlotRecord" );
+
+struct alignas( 16 ) VisSceneClusterRemapAbi {
+	uint32_t instanceIndex;
+	uint32_t clusterNodeId;
+	uint32_t meshletId;
+	uint32_t materialSlotId;
+	uint32_t customDataOffset;
+	uint32_t meshBatchId;
+	uint32_t drawFlags;
+	uint32_t entityGeneration;
+};
+static_assert( sizeof( VisSceneClusterRemapAbi ) == 32,
+			   "VisSceneClusterRemapAbi must match 32-byte GpuInstanceClusterRemap" );
+
+struct alignas( 16 ) VisSceneTableBindUniforms {
+	uint32_t sceneInstanceCount;
+	uint32_t sceneMaterialCount;
+	uint32_t clusterCount;
+	uint32_t remapEntryLimit;
+	uint32_t hasSceneInstances;
+	uint32_t hasSceneMaterials;
+	uint32_t hasSceneRemap;
+	uint32_t hasSceneCounters;
+};
+static_assert( sizeof( VisSceneTableBindUniforms ) == 32, "VisSceneTableBindUniforms must be 32 bytes" );
+
+struct alignas( 16 ) VisShadowDepthUniforms {
+	ORRA_VB_FLOAT4X4 shadowViewProj;
+	uint32_t clusterCount;
+	uint32_t maxTrisPerMeshlet;
+	uint32_t hasInstanceTable;
+	uint32_t reserved0;
+};
+static_assert( sizeof( VisShadowDepthUniforms ) == 80, "VisShadowDepthUniforms must be 80 bytes" );
 
 // ============================================================================
 // Portable Math Primitives (C++20 <-> Metal 3.1 Bit-Exact Parity)
@@ -838,11 +946,13 @@ struct VisShadedSample {
 };
 
 // Evaluates deferred surface shading from reconstructed perspective-correct
-// barycentrics and exact analytical UV partial derivatives (zero G-Buffer!).
-ORRA_VB_INLINE VisShadedSample visEvaluateDeferredMaterial( VisBarycentrics bary, VisBufferVertexGpu v0,
-															VisBufferVertexGpu v1, VisBufferVertexGpu v2,
-															VisBufferMaterialGpu mat,
-															ORRA_VB_FLOAT3 cameraPosCm ) {
+// barycentrics, exact analytical UV partial derivatives, and a real bound texture sample
+// (zero sinusoidal albedo fabrication!).
+ORRA_VB_INLINE VisShadedSample visEvaluateDeferredMaterialWithSample( VisBarycentrics bary, VisBufferVertexGpu v0,
+																	  VisBufferVertexGpu v1, VisBufferVertexGpu v2,
+																	  VisBufferMaterialGpu mat,
+																	  ORRA_VB_FLOAT3 cameraPosCm,
+																	  ORRA_VB_FLOAT4 sampledAlbedo ) {
 	VisShadedSample out;
 	out.colorDepth = detail::vbMake4( 0.0f, 0.0f, 0.0f, 0.0f );
 	out.uvGradients = detail::vbMake4( 0.0f, 0.0f, 0.0f, 0.0f );
@@ -864,22 +974,12 @@ ORRA_VB_INLINE VisShadedSample visEvaluateDeferredMaterial( VisBarycentrics bary
 
 	const ORRA_VB_FLOAT3 worldPos = visInterpolateFloat3( bary, p0, p1, p2 );
 	const ORRA_VB_FLOAT3 N = detail::vbSafeNormalize( visInterpolateFloat3( bary, n0, n1, n2 ) );
-	const ORRA_VB_FLOAT2 uv = visInterpolateFloat2( bary, uv0, uv1, uv2 );
 	const ORRA_VB_FLOAT2 duvdx = visInterpolateFloat2Ddx( bary, uv0, uv1, uv2 );
 	const ORRA_VB_FLOAT2 duvdy = visInterpolateFloat2Ddy( bary, uv0, uv1, uv2 );
 
-	// Analytical anti-aliased procedural micro-detail filtered by exact ddx/ddy footprint!
-	const float freq = detail::vbMax( mat.uvScale, 1.0f );
-	const float rho = detail::vbMax( detail::vbLen2( duvdx ), detail::vbLen2( duvdy ) );
-	const float mipAtten = 1.0f / ( 1.0f + rho * freq * 4.0f );
-	const float wave =
-		0.5f + 0.5f * detail::vbSin( uv.x * freq * 6.2831853f ) * detail::vbSin( uv.y * freq * 6.2831853f );
-	const float pattern = 0.5f + ( wave - 0.5f ) * mipAtten;
-	const float albedoScale = 0.75f + 0.25f * pattern;
-
 	const ORRA_VB_FLOAT3 albedo =
-		detail::vbMake3( mat.baseColorRoughness.x, mat.baseColorRoughness.y, mat.baseColorRoughness.z ) *
-		albedoScale;
+		detail::vbMake3( mat.baseColorRoughness.x * sampledAlbedo.x, mat.baseColorRoughness.y * sampledAlbedo.y,
+						 mat.baseColorRoughness.z * sampledAlbedo.z );
 	const float roughness = detail::vbClamp( mat.baseColorRoughness.w, 0.04f, 1.0f );
 	const float metallic = detail::vbClamp( mat.metallic, 0.0f, 1.0f );
 
@@ -892,7 +992,6 @@ ORRA_VB_INLINE VisShadedSample visEvaluateDeferredMaterial( VisBarycentrics bary
 	const float ndoth = detail::vbClamp( detail::vbDot3( N, H ), 0.0f, 1.0f );
 	const float specExp = 2.0f / ( roughness * roughness * roughness * roughness ) - 2.0f;
 	const float cappedExp = detail::vbClamp( specExp, 2.0f, 128.0f );
-	// Stable rational approximation of Blinn-Phong lobe (avoids pow(0,0) NaN edge cases).
 	const float oneMinusH = 1.0f - ndoth;
 	const float specLobe = ndotl > 0.0f ? ( 1.0f / ( 1.0f + cappedExp * oneMinusH * oneMinusH * 4.0f ) ) : 0.0f;
 	const float fresnelBase = 0.04f + 0.96f * metallic;
@@ -908,6 +1007,33 @@ ORRA_VB_INLINE VisShadedSample visEvaluateDeferredMaterial( VisBarycentrics bary
 									  detail::vbMax( lit.z, 0.0f ), detail::vbClamp( bary.depth, 0.0f, 1.0f ) );
 	out.uvGradients = detail::vbMake4( duvdx.x, duvdx.y, duvdy.x, duvdy.y );
 	return out;
+}
+
+ORRA_VB_INLINE VisShadedSample visEvaluateDeferredMaterial( VisBarycentrics bary, VisBufferVertexGpu v0,
+															VisBufferVertexGpu v1, VisBufferVertexGpu v2,
+															VisBufferMaterialGpu mat,
+															ORRA_VB_FLOAT3 cameraPosCm ) {
+	return visEvaluateDeferredMaterialWithSample( bary, v0, v1, v2, mat, cameraPosCm,
+												  detail::vbMake4( 1.0f, 1.0f, 1.0f, 1.0f ) );
+}
+
+// Computes exact per-pixel screen-space motion vector (currUv - prevUv) from previous-frame
+// world position and previous-frame view-projection matrix.
+ORRA_VB_INLINE ORRA_VB_FLOAT2 visComputeScreenMotionUv( ORRA_VB_FLOAT4X4 prevViewProj,
+														ORRA_VB_FLOAT3 prevWorldPosCm,
+														ORRA_VB_FLOAT2 pixelCenterPx,
+														ORRA_VB_FLOAT2 viewportDimsPx ) {
+	const ORRA_VB_FLOAT2 currUv = detail::vbMake2( pixelCenterPx.x / detail::vbMax( viewportDimsPx.x, 1.0f ),
+												   pixelCenterPx.y / detail::vbMax( viewportDimsPx.y, 1.0f ) );
+	const ORRA_VB_FLOAT4 prevClip =
+		detail::vbMulMat4( prevViewProj, detail::vbMake4( prevWorldPosCm.x, prevWorldPosCm.y, prevWorldPosCm.z, 1.0f ) );
+	if ( prevClip.w <= 1e-5f ) {
+		return detail::vbMake2( 0.0f, 0.0f );
+	}
+	const float invW = 1.0f / prevClip.w;
+	const ORRA_VB_FLOAT2 prevUv =
+		detail::vbMake2( 0.5f + 0.5f * prevClip.x * invW, 0.5f - 0.5f * prevClip.y * invW );
+	return detail::vbMake2( currUv.x - prevUv.x, currUv.y - prevUv.y );
 }
 
 } // namespace frontier

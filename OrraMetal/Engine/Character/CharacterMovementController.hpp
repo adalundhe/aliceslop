@@ -299,6 +299,21 @@ namespace movement_detail {
 	return wrapAnglePi( currentYawRad + delta );
 }
 
+// Exact piecewise-linear displacement integral for constant-acceleration horizontal velocity ramp
+// v0 -> v1 over dtSec (invariant under arbitrary dt subdivision when cruising or accelerating).
+[[nodiscard]] inline V2 exactRampDeltaXY( V2 v0, V2 v1, float accelCmS2, float dtSec ) noexcept {
+	if ( dtSec <= 0.0f ) {
+		return V2{ 0.0f, 0.0f };
+	}
+	const float dvLen = simd_length( v1 - v0 );
+	if ( accelCmS2 <= 1e-6f || dvLen <= 1e-6f ) {
+		return v1 * dtSec;
+	}
+	const float tRamp = std::min( dtSec, dvLen / accelCmS2 );
+	const float tCruise = dtSec - tRamp;
+	return ( v0 + v1 ) * ( 0.5f * tRamp ) + v1 * tCruise;
+}
+
 [[nodiscard]] inline V3 evalQuadraticAnchorArc( V3 p0, V3 apex, V3 p2, float u ) noexcept {
 	// Quadratic Bezier passing exactly through p0 (u=0), apex (u=0.5), and p2 (u=1).
 	const V3 control = 2.0f * apex - 0.5f * ( p0 + p2 );
@@ -336,6 +351,7 @@ class CharacterMovementController {
 	bool crouchToggled_ = false;
 	bool launchedByJump_ = false;
 	bool jumpCutActive_ = false;
+	bool pendingBufferedJumpOnLand_ = false;
 	V3 traversalStartPosCm_{};
 	float traversalStartYawRad_ = 0.0f;
 	float vaultEntrySpeedCmS_ = 0.0f;
@@ -368,6 +384,27 @@ class CharacterMovementController {
 	};
 
 	// Zero-allocation downward support probe identifying supportColliderId, exact normal, and contact gap.
+	[[nodiscard]] bool isTrueSteepSlopeUnderFeet( const SceneQueryWorld& world, V3 feetPosCm, float radiusCm,
+												  float cosMaxSlope, const SupportProbeResult& probe,
+												  uint32_t layerMask ) const noexcept {
+		if ( !probeContactsSurface( probe ) || probe.hit.normal.z <= 0.05f ||
+			 probe.hit.normal.z >= cosMaxSlope ) {
+			return false;
+		}
+		// Distinguish a real steep ramp from a capsule hemisphere grazing a sharp 90-degree ledge corner:
+		// a genuine sloped face continues beneath the foot center with a steep face normal, whereas
+		// stepping past a horizontal ledge drops a center ray into empty air (or onto the flat top).
+		const float rayOffsetCm = std::max( 4.0f, radiusCm );
+		const float maxDropCm = std::max( 16.0f, radiusCm * 3.0f );
+		RayQuery centerRay{};
+		centerRay.originCm = feetPosCm + V3{ 0.0f, 0.0f, rayOffsetCm };
+		centerRay.dir = V3{ 0.0f, 0.0f, -1.0f };
+		centerRay.maxDistCm = rayOffsetCm + maxDropCm;
+		centerRay.layerMask = layerMask;
+		const SceneQueryHit centerHit = world.raycastClosest( centerRay );
+		return centerHit.hit && centerHit.normal.z > 0.05f && centerHit.normal.z < cosMaxSlope;
+	}
+
 	[[nodiscard]] SupportProbeResult probeSupportBelow( const SceneQueryWorld& world, V3 feetPosCm,
 														float radiusCm, uint32_t layerMask ) const noexcept {
 		constexpr float kProbeDropCm = 14.0f;
@@ -417,6 +454,8 @@ class CharacterMovementController {
 	}
 
 	// Zero-allocation ceiling clearance check at an arbitrary candidate feet position.
+	// Uses full standing capsule radius + skinWidth so uncrouching past an overhang lip
+	// can never embed the standing capsule into the doorway/ceiling corner.
 	[[nodiscard]] bool hasStandingClearanceAt( const SceneQueryWorld& world, V3 feetPosCm,
 											   float currentHalfHeightCm, uint32_t layerMask ) const noexcept {
 		const float deltaTopCm = 2.0f * ( body_.standingHalfHeightCm - currentHalfHeightCm );
@@ -424,13 +463,22 @@ class CharacterMovementController {
 			return true;
 		}
 		const float radius = body_.capsuleRadiusCm;
-		const float radialInset = std::min( 0.5f, 0.05f * radius );
-		const float probeRadius = std::max( 1.0f, radius - radialInset );
+		const float skin = std::max( 0.05f, world.config().characterSkinWidthCm );
+		const float probeRadius = radius + skin;
 		const float startSphereZ = feetPosCm.z + radius + 2.0f * currentHalfHeightCm;
-		const float sweepDist = deltaTopCm + cfg_.uncrouchClearanceMarginCm + radialInset;
+		const float sweepDist = deltaTopCm + cfg_.uncrouchClearanceMarginCm;
 		const SceneQueryHit hit = world.sphereCastClosest(
 			V3{ feetPosCm.x, feetPosCm.y, startSphereZ }, probeRadius, V3{ 0.0f, 0.0f, sweepDist }, layerMask );
-		return !hit.hit;
+		if ( hit.hit ) {
+			return false;
+		}
+		CharacterCapsule standingCap{};
+		standingCap.radiusCm = radius;
+		standingCap.halfHeightCm = body_.standingHalfHeightCm;
+		standingCap.upAxis = V3{ 0.0f, 0.0f, 1.0f };
+		standingCap.centerCm = movement_detail::capsuleCenterFromFeet(
+			feetPosCm + V3{ 0.0f, 0.0f, skin }, radius, body_.standingHalfHeightCm );
+		return world.minDistanceToScene( standingCap, layerMask ) > 0.0f;
 	}
 
 	// Computes moving-platform world displacement and applies it safely via capsule sweep.
@@ -714,7 +762,10 @@ class CharacterMovementController {
 		}
 
 		// 6. Buffered jump takeoff (checks overhead clearance if crouched)
-		if ( state_.jumpBufferTimerSec > 0.0f && !state_.onSteepSlope ) {
+		const bool consumeBufferedJump =
+			( state_.jumpBufferTimerSec > 0.0f || pendingBufferedJumpOnLand_ ) && !state_.onSteepSlope;
+		pendingBufferedJumpOnLand_ = false;
+		if ( consumeBufferedJump ) {
 			bool jumpClear = true;
 			if ( state_.crouched ) {
 				if ( canStandUp( world, input.collisionLayerMask ) ) {
@@ -728,7 +779,13 @@ class CharacterMovementController {
 			}
 			if ( jumpClear ) {
 				const float jumpSpeedCmS = body_.jumpTakeoffSpeedCmS * jumpExertionScale;
-				state_.velocityCmS = V3{ nextVelXY.x, nextVelXY.y, jumpSpeedCmS };
+				const float vzPrev = jumpSpeedCmS;
+				const float vzNext = std::max( -cfg_.terminalFallSpeedCmS, vzPrev - cfg_.gravityCmS2 * dtSec );
+				const float launchDz = 0.5f * ( vzPrev + vzNext ) * dtSec;
+				const V2 launchDeltaXY =
+					movement_detail::exactRampDeltaXY( curVelXY, nextVelXY, accelCmS2, dtSec );
+
+				state_.velocityCmS = V3{ nextVelXY.x, nextVelXY.y, vzNext };
 				state_.grounded = false;
 				state_.onSteepSlope = false;
 				state_.supportColliderId = 0u;
@@ -736,11 +793,11 @@ class CharacterMovementController {
 				state_.jumpLaunchedThisTick = true;
 				state_.jumpBufferTimerSec = 0.0f;
 				state_.coyoteTimerSec = 0.0f;
-				state_.airborneTimeSec = 0.0f;
+				state_.airborneTimeSec = dtSec;
 				launchedByJump_ = true;
 				jumpCutActive_ = false;
 
-				const V3 launchDelta = state_.velocityCmS * dtSec;
+				const V3 launchDelta{ launchDeltaXY.x, launchDeltaXY.y, launchDz };
 				const CharacterCapsule launchCap =
 					ensureCapsuleSeparated( world, activeCapsule(), input.collisionLayerMask );
 				const CharacterMoveResult launchRes = world.moveCharacterCapsule(
@@ -761,8 +818,9 @@ class CharacterMovementController {
 			}
 		}
 
-		// 7. Build requested capsule delta (with optional partial root-motion blending)
-		V3 requestedDeltaCm{ nextVelXY.x * dtSec, nextVelXY.y * dtSec, 0.0f };
+		// 7. Build requested capsule delta (exact ramp integral + optional partial root-motion blending)
+		const V2 rampDeltaXY = movement_detail::exactRampDeltaXY( curVelXY, nextVelXY, accelCmS2, dtSec );
+		V3 requestedDeltaCm{ rampDeltaXY.x, rampDeltaXY.y, 0.0f };
 		const float tAuth = movement_detail::clamp01( input.rootMotion.translationAuthority01 );
 		if ( tAuth > 0.0f ) {
 			requestedDeltaCm = requestedDeltaCm * ( 1.0f - tAuth ) + input.rootMotion.deltaWorldCm * tAuth;
@@ -806,8 +864,8 @@ class CharacterMovementController {
 			// Check whether the character stepped onto a non-walkable steep slope or off a ledge
 			const SupportProbeResult probe =
 				probeSupportBelow( world, state_.feetPositionCm, state_.currentRadiusCm, input.collisionLayerMask );
-			if ( probeContactsSurface( probe ) && probe.hit.normal.z > 0.05f &&
-				 probe.hit.normal.z < cosMaxSlope ) {
+			if ( isTrueSteepSlopeUnderFeet( world, state_.feetPositionCm, state_.currentRadiusCm, cosMaxSlope, probe,
+											input.collisionLayerMask ) ) {
 				state_.grounded = false;
 				state_.onSteepSlope = true;
 				state_.groundNormal = probe.hit.normal;
@@ -910,7 +968,9 @@ class CharacterMovementController {
 										: movement_detail::clamp01( rawLen ) );
 		const V2 moveDirXY = ( rawLen > 1e-6f ) ? ( intent.moveWorldXY * ( 1.0f / rawLen ) ) : V2{ 0.0f, 0.0f };
 
-		V2 horizVel{ state_.velocityCmS.x, state_.velocityCmS.y };
+		const V2 prevHorizVel{ state_.velocityCmS.x, state_.velocityCmS.y };
+		V2 horizVel = prevHorizVel;
+		const float airAccelCmS2 = cfg_.groundAccelCmS2 * cfg_.airControlFactor;
 		if ( mag01 >= cfg_.minAnalogMoveThreshold ) {
 			const float baseAirSpeed = body_.runSpeedCmS * mag01 * speedExertionScale;
 			const float alongSpeed = std::min( body_.dashSpeedCmS, simd_dot( horizVel, moveDirXY ) );
@@ -918,7 +978,7 @@ class CharacterMovementController {
 			const V2 desiredVel = moveDirXY * desiredSpeed;
 			const V2 dv = desiredVel - horizVel;
 			const float dvLen = simd_length( dv );
-			const float maxAirStep = cfg_.groundAccelCmS2 * cfg_.airControlFactor * dtSec;
+			const float maxAirStep = airAccelCmS2 * dtSec;
 			horizVel = ( dvLen <= maxAirStep ) ? desiredVel : ( horizVel + dv * ( maxAirStep / dvLen ) );
 		}
 
@@ -1004,7 +1064,11 @@ class CharacterMovementController {
 
 		// 5. Sweep capsule & resolve landing / ceiling contact
 		const float preImpactDownSpeed = std::max( 0.0f, -state_.velocityCmS.z );
-		const V3 airDelta{ state_.velocityCmS.x * dtSec, state_.velocityCmS.y * dtSec, dz };
+		const V2 airDeltaXY =
+			state_.onSteepSlope
+				? V2{ state_.velocityCmS.x * dtSec, state_.velocityCmS.y * dtSec }
+				: movement_detail::exactRampDeltaXY( prevHorizVel, horizVel, airAccelCmS2, dtSec );
+		const V3 airDelta{ airDeltaXY.x, airDeltaXY.y, dz };
 		const CharacterMoveResult moveRes = world.moveCharacterCapsule(
 			airCap, airDelta, false, workspace_, input.collisionLayerMask );
 		state_.feetPositionCm = movement_detail::feetFromCapsuleCenter(
@@ -1031,7 +1095,9 @@ class CharacterMovementController {
 			jumpCutActive_ = false;
 
 			if ( state_.jumpBufferTimerSec > 0.0f ) {
-				// Preserve non-zero buffer for immediate takeoff on the next grounded tick.
+				// Latch buffered jump across the landing tick boundary so a subsequent variable-dt
+				// frame cannot decrement away an already-earned buffered jump before grounded takeoff.
+				pendingBufferedJumpOnLand_ = true;
 				state_.jumpBufferTimerSec = std::max( state_.jumpBufferTimerSec, dtSec * 1.25f );
 			}
 
@@ -1059,8 +1125,8 @@ class CharacterMovementController {
 			}
 			const SupportProbeResult postProbe =
 				probeSupportBelow( world, state_.feetPositionCm, state_.currentRadiusCm, input.collisionLayerMask );
-			if ( probeContactsSurface( postProbe ) && postProbe.hit.normal.z > 0.05f &&
-				 postProbe.hit.normal.z < cosMaxSlope ) {
+			if ( isTrueSteepSlopeUnderFeet( world, state_.feetPositionCm, state_.currentRadiusCm, cosMaxSlope,
+											postProbe, input.collisionLayerMask ) ) {
 				state_.onSteepSlope = true;
 				state_.groundNormal = postProbe.hit.normal;
 				state_.groundSlopeRad = std::acos( std::clamp( postProbe.hit.normal.z, -1.0f, 1.0f ) );
@@ -1635,6 +1701,7 @@ public:
 		crouchToggled_ = false;
 		launchedByJump_ = false;
 		jumpCutActive_ = false;
+		pendingBufferedJumpOnLand_ = false;
 		traversalStartPosCm_ = feetPosCm;
 		traversalStartYawRad_ = state_.yawRad;
 		vaultEntrySpeedCmS_ = 0.0f;

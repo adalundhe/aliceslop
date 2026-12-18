@@ -455,6 +455,12 @@ class CoreStudio {
 	bool initialized_ = false;
 	bool streamingReady_ = false;
 	bool networkSessionReady_ = false;
+	bool streamCfgLoaded_ = false;
+	bool journalCfgLoaded_ = false;
+	bool deltaStoreCfgLoaded_ = false;
+	bool replayCfgLoaded_ = false;
+	bool netCfgLoaded_ = false;
+	bool graphCfgLoaded_ = false;
 
 	void resetOptInSubsystems() noexcept {
 		viewStreamer_.reset();
@@ -517,6 +523,12 @@ public:
 		initialized_ = false;
 		streamingReady_ = false;
 		networkSessionReady_ = false;
+		streamCfgLoaded_ = false;
+		journalCfgLoaded_ = false;
+		deltaStoreCfgLoaded_ = false;
+		replayCfgLoaded_ = false;
+		netCfgLoaded_ = false;
+		graphCfgLoaded_ = false;
 #ifdef __OBJC__
 		// Tear down ResourceStreamEngine and SystemScheduler BEFORE replacing eventBus_
 		// so neither ever retains a dangling EventBus* across re-initialization.
@@ -570,46 +582,61 @@ public:
 		schedulerCfg_ = std::move( schRes ).value();
 		schedulerCfg_.allowParallel = schedulerCfg_.allowParallel && studioCfg_.enableParallelScheduler;
 
-		auto strRes = engine::core::loadConfig<engine::streaming::ResourceStreamEngineConfig>( registry );
-		if ( !strRes ) {
-			return studioConfigErr<engine::fx::Unit>( "CoreStudio", std::move( strRes ).error() );
+		// Load optional subsystem configs ONLY when selected at startup (unselected optional
+		// configs never block startup and can be loaded lazily when later opted into).
+		if ( studioCfg_.enableStreamingEngine ) {
+			auto strRes = engine::core::loadConfig<engine::streaming::ResourceStreamEngineConfig>( registry );
+			if ( !strRes ) {
+				return studioConfigErr<engine::fx::Unit>( "CoreStudio.Streaming", std::move( strRes ).error() );
+			}
+			streamCfg_ = std::move( strRes ).value();
+			streamCfgLoaded_ = true;
 		}
-		streamCfg_ = std::move( strRes ).value();
-
-		auto jrnRes =
-			engine::core::loadConfig<engine::persistence::frontier::AtomicSaveJournalConfig>( registry );
-		if ( !jrnRes ) {
-			return studioConfigErr<engine::fx::Unit>( "CoreStudio", std::move( jrnRes ).error() );
+		if ( studioCfg_.enableSaveJournal ) {
+			auto jrnRes =
+				engine::core::loadConfig<engine::persistence::frontier::AtomicSaveJournalConfig>( registry );
+			if ( !jrnRes ) {
+				return studioConfigErr<engine::fx::Unit>( "CoreStudio.SaveJournal", std::move( jrnRes ).error() );
+			}
+			journalCfg_ = std::move( jrnRes ).value();
+			journalCfgLoaded_ = true;
 		}
-		journalCfg_ = std::move( jrnRes ).value();
-
-		auto dltRes =
-			engine::core::loadConfig<engine::persistence::frontier::StreamingWorldDeltaStoreConfig>( registry );
-		if ( !dltRes ) {
-			return studioConfigErr<engine::fx::Unit>( "CoreStudio", std::move( dltRes ).error() );
+		if ( studioCfg_.enableDeltaStore ) {
+			auto dltRes =
+				engine::core::loadConfig<engine::persistence::frontier::StreamingWorldDeltaStoreConfig>( registry );
+			if ( !dltRes ) {
+				return studioConfigErr<engine::fx::Unit>( "CoreStudio.DeltaStore", std::move( dltRes ).error() );
+			}
+			deltaStoreCfg_ = std::move( dltRes ).value();
+			deltaStoreCfgLoaded_ = true;
 		}
-		deltaStoreCfg_ = std::move( dltRes ).value();
-
-		auto rplRes =
-			engine::core::loadConfig<engine::persistence::frontier::LongReplayDesyncBisectorConfig>( registry );
-		if ( !rplRes ) {
-			return studioConfigErr<engine::fx::Unit>( "CoreStudio", std::move( rplRes ).error() );
+		if ( studioCfg_.enableReplayRecorder ) {
+			auto rplRes =
+				engine::core::loadConfig<engine::persistence::frontier::LongReplayDesyncBisectorConfig>( registry );
+			if ( !rplRes ) {
+				return studioConfigErr<engine::fx::Unit>( "CoreStudio.ReplayRecorder", std::move( rplRes ).error() );
+			}
+			replayCfg_ = std::move( rplRes ).value();
+			replayCfgLoaded_ = true;
 		}
-		replayCfg_ = std::move( rplRes ).value();
-
-		auto netRes =
-			engine::core::loadConfig<engine::network::frontier::EncryptedDeltaReplicationConfig>( registry );
-		if ( !netRes ) {
-			return studioConfigErr<engine::fx::Unit>( "CoreStudio", std::move( netRes ).error() );
+		if ( studioCfg_.enableEncryptedTransport ) {
+			auto netRes =
+				engine::core::loadConfig<engine::network::frontier::EncryptedDeltaReplicationConfig>( registry );
+			if ( !netRes ) {
+				return studioConfigErr<engine::fx::Unit>( "CoreStudio.Network", std::move( netRes ).error() );
+			}
+			netCfg_ = std::move( netRes ).value();
+			netCfgLoaded_ = true;
 		}
-		netCfg_ = std::move( netRes ).value();
-
-		auto grpRes =
-			engine::core::loadConfig<engine::graph::frontier::NodeGraphDebuggerAndGpuBackendConfig>( registry );
-		if ( !grpRes ) {
-			return studioConfigErr<engine::fx::Unit>( "CoreStudio", std::move( grpRes ).error() );
+		if ( studioCfg_.enableGraphDebugger ) {
+			auto grpRes =
+				engine::core::loadConfig<engine::graph::frontier::NodeGraphDebuggerAndGpuBackendConfig>( registry );
+			if ( !grpRes ) {
+				return studioConfigErr<engine::fx::Unit>( "CoreStudio.GraphDebugger", std::move( grpRes ).error() );
+			}
+			graphCfg_ = std::move( grpRes ).value();
+			graphCfgLoaded_ = true;
 		}
-		graphCfg_ = std::move( grpRes ).value();
 
 		// Pre-reserve ECS pools & core memory arenas so steady-state ticks stay zero-allocation!
 		ecsRegistry_ = engine::ecs::Registry( entityCfg_ );
@@ -808,7 +835,7 @@ public:
 			return false;
 		}
 		eventBus_->registerEvent<Payload>();
-		return eventBus_->publishImmediate( scheduler_->nowNs(), domain, ev ).committedCount > 0u;
+		return scheduler_->publishImmediateAndWake( domain, ev ) > 0u;
 	}
 
 	engine::tick::AdvanceSummary advance( engine::units::Seconds dt ) {
@@ -816,12 +843,13 @@ public:
 	}
 
 	engine::tick::AdvanceSummary stepFrame( engine::units::Seconds dt ) {
-		const engine::events::SimTimeNs beforeNs = scheduler_->nowNs();
-		auto summary = scheduler_->advanceBySeconds( static_cast<double>( dt.raw() ) );
-		const engine::events::SimTimeNs frameDtNs =
-			summary.simTimeNs >= beforeNs ? ( summary.simTimeNs - beforeNs ) : 0u;
-		scheduler_->runPresentation( frameDtNs );
-		return summary;
+		const double sec = static_cast<double>( dt.raw() );
+		if ( !std::isfinite( sec ) || sec < 0.0 ) {
+			throw std::invalid_argument( "Invalid or negative stepFrame dt" );
+		}
+		const double scaled = sec * double( engine::tick::kSecondNs ) + 0.5;
+		const engine::events::SimTimeNs frameDtNs = static_cast<engine::events::SimTimeNs>( scaled );
+		return scheduler_->stepFrame( frameDtNs );
 	}
 
 	// ---- AllCoreTeam & Zero-Alloc Pooled Memory ----
@@ -917,6 +945,14 @@ public:
 				StudioError{ StudioErrorCode::StreamingFailure, "CoreStudio.Streaming",
 							 "Streaming engine is disabled in CoreAndStreamingStudioConfig" } );
 		}
+		if ( !streamCfgLoaded_ && configRegistry_ != nullptr ) {
+			auto strRes = engine::core::loadConfig<engine::streaming::ResourceStreamEngineConfig>( *configRegistry_ );
+			if ( !strRes ) {
+				return studioConfigErr<engine::fx::Unit>( "CoreStudio.Streaming", std::move( strRes ).error() );
+			}
+			streamCfg_ = std::move( strRes ).value();
+			streamCfgLoaded_ = true;
+		}
 		auto res = streamEngine_.initialize( gpu, feedbackLib, streamCfg_, eventBus_.get() );
 		if ( !res ) {
 			return studioErr<engine::fx::Unit>( StudioError{ StudioErrorCode::StreamingFailure,
@@ -967,6 +1003,15 @@ public:
 				StudioError{ StudioErrorCode::PersistenceFailure, "CoreStudio.SaveJournal",
 							 "Save journal is disabled in CoreAndStreamingStudioConfig" } );
 		}
+		if ( !journalCfgLoaded_ && configRegistry_ != nullptr ) {
+			auto jrnRes =
+				engine::core::loadConfig<engine::persistence::frontier::AtomicSaveJournalConfig>( *configRegistry_ );
+			if ( !jrnRes ) {
+				return studioConfigErr<engine::fx::Unit>( "CoreStudio.SaveJournal", std::move( jrnRes ).error() );
+			}
+			journalCfg_ = std::move( jrnRes ).value();
+			journalCfgLoaded_ = true;
+		}
 		saveJournal_ = std::make_unique<engine::persistence::frontier::AtomicSaveJournal>(
 			std::move( saveRootDir ), journalCfg_, authKey );
 		return studioOk<engine::fx::Unit>( engine::fx::Unit{} );
@@ -1009,6 +1054,50 @@ public:
 		return studioOk<engine::persistence::frontier::JournalManifest>( res.value() );
 	}
 
+	[[nodiscard]] StudioResult<engine::persistence::frontier::StreamingWorldDeltaStore*>
+	enableWorldDeltaStore( uint32_t worldId = 1u, uint32_t regionEpoch = 0u ) {
+		if ( !initialized_ || configRegistry_ == nullptr ) {
+			return studioErr<engine::persistence::frontier::StreamingWorldDeltaStore*>(
+				StudioError{ StudioErrorCode::NotInitialized, "CoreStudio.DeltaStore",
+							 "CoreStudio must be initialized before enableWorldDeltaStore()" } );
+		}
+		if ( deltaStore_ == nullptr ) {
+			auto dltRes = engine::core::loadConfig<engine::persistence::frontier::StreamingWorldDeltaStoreConfig>(
+				*configRegistry_ );
+			if ( !dltRes ) {
+				return studioConfigErr<engine::persistence::frontier::StreamingWorldDeltaStore*>(
+					"CoreStudio.DeltaStore", std::move( dltRes ).error() );
+			}
+			deltaStoreCfg_ = std::move( dltRes ).value();
+			deltaStoreCfgLoaded_ = true;
+			deltaStore_ = std::make_unique<engine::persistence::frontier::StreamingWorldDeltaStore>(
+				deltaStoreCfg_, worldId, regionEpoch, studioCfg_.defaultWorldSeed );
+		}
+		return studioOk<engine::persistence::frontier::StreamingWorldDeltaStore*>( deltaStore_.get() );
+	}
+
+	[[nodiscard]] StudioResult<engine::persistence::frontier::LongReplayRecorder*>
+	enableReplayRecorder( uint32_t sessionId = 1u ) {
+		if ( !initialized_ || configRegistry_ == nullptr ) {
+			return studioErr<engine::persistence::frontier::LongReplayRecorder*>(
+				StudioError{ StudioErrorCode::NotInitialized, "CoreStudio.ReplayRecorder",
+							 "CoreStudio must be initialized before enableReplayRecorder()" } );
+		}
+		if ( replayRecorder_ == nullptr ) {
+			auto rplRes = engine::core::loadConfig<engine::persistence::frontier::LongReplayDesyncBisectorConfig>(
+				*configRegistry_ );
+			if ( !rplRes ) {
+				return studioConfigErr<engine::persistence::frontier::LongReplayRecorder*>(
+					"CoreStudio.ReplayRecorder", std::move( rplRes ).error() );
+			}
+			replayCfg_ = std::move( rplRes ).value();
+			replayCfgLoaded_ = true;
+			replayRecorder_ = std::make_unique<engine::persistence::frontier::LongReplayRecorder>(
+				replayCfg_, studioCfg_.defaultWorldSeed, sessionId );
+		}
+		return studioOk<engine::persistence::frontier::LongReplayRecorder*>( replayRecorder_.get() );
+	}
+
 	[[nodiscard]] engine::persistence::frontier::StreamingWorldDeltaStore* worldDeltaStore() noexcept {
 		return deltaStore_.get();
 	}
@@ -1033,6 +1122,21 @@ public:
 		if ( !initialized_ ) {
 			return studioErr<engine::fx::Unit>( StudioError{
 				StudioErrorCode::NotInitialized, "CoreStudio.Network", "CoreStudio is not initialized" } );
+		}
+		if ( !netCfgLoaded_ && configRegistry_ != nullptr ) {
+			auto netRes = engine::core::loadConfig<engine::network::frontier::EncryptedDeltaReplicationConfig>(
+				*configRegistry_ );
+			if ( !netRes ) {
+				return studioConfigErr<engine::fx::Unit>( "CoreStudio.Network", std::move( netRes ).error() );
+			}
+			netCfg_ = std::move( netRes ).value();
+			auto qInit = netQuantizer_.init( netCfg_.quantization, netCfg_.replication );
+			if ( !qInit ) {
+				return studioErr<engine::fx::Unit>( StudioError{
+					StudioErrorCode::NetworkFailure, "CoreStudio.NetQuantizer",
+					"failed to initialize DeltaSnapshotQuantizer from config" } );
+			}
+			netCfgLoaded_ = true;
 		}
 		std::vector<engine::network::frontier::ChannelMode> defaultModes;
 		std::span<const engine::network::frontier::ChannelMode> effectiveModes = channelModes;
@@ -1064,8 +1168,37 @@ public:
 
 	// ---- Frontier NodeGraph Debugger ----
 
+	[[nodiscard]] StudioResult<engine::graph::frontier::GraphDebugSession*> enableGraphDebugger() {
+		if ( !initialized_ || configRegistry_ == nullptr ) {
+			return studioErr<engine::graph::frontier::GraphDebugSession*>(
+				StudioError{ StudioErrorCode::NotInitialized, "CoreStudio.GraphDebugger",
+							 "CoreStudio must be initialized before enableGraphDebugger()" } );
+		}
+		if ( !graphCfgLoaded_ ) {
+			auto grpRes = engine::core::loadConfig<engine::graph::frontier::NodeGraphDebuggerAndGpuBackendConfig>(
+				*configRegistry_ );
+			if ( !grpRes ) {
+				return studioConfigErr<engine::graph::frontier::GraphDebugSession*>(
+					"CoreStudio.GraphDebugger", std::move( grpRes ).error() );
+			}
+			graphCfg_ = std::move( grpRes ).value();
+			graphCfgLoaded_ = true;
+		}
+		graphDebugSession_.attach( graphCfg_.debugger );
+		return studioOk<engine::graph::frontier::GraphDebugSession*>( &graphDebugSession_ );
+	}
+
 	void attachGraphDebugger() {
 		if ( initialized_ && studioCfg_.enableGraphDebugger ) {
+			if ( !graphCfgLoaded_ && configRegistry_ != nullptr ) {
+				auto grpRes = engine::core::loadConfig<engine::graph::frontier::NodeGraphDebuggerAndGpuBackendConfig>(
+					*configRegistry_ );
+				if ( !grpRes ) {
+					return;
+				}
+				graphCfg_ = std::move( grpRes ).value();
+				graphCfgLoaded_ = true;
+			}
 			graphDebugSession_.attach( graphCfg_.debugger );
 		}
 	}

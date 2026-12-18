@@ -1,0 +1,4 @@
+Saint Orra build 391ff04f5accb25945d233ee03464008d3e41bab1247652b3c327849d7439b85 shot 7d2d4f1ba2450fb11b1d6a9e901733818328b4ce249538cedd398b31a838c73a take a259557d0ee525ba8eb6f48b1a0993850d0ac6bdb6a89cf735616d40b79ecdca
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--bake": "5f61b7fa3b0adcb0bfe51dde05f465e4abb2b8782c74f312fa9ee3620105413b", "--contact-trace": true, "--lighting": "hybrid", "--player-route": "return", "--rays": "software", "--width": 1920, "--yaw": "2.74", "--zoom": "1.10"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  214 assets
+Movie SHA-256 2de1356fee4796cba6b55e217812e5ce20a173640a0403c362760a77b3936602
+Saved/OrraMetal/Review/Capture655.mp4  1920 × 1080 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.07215

@@ -2143,29 +2143,28 @@ kernel void synthCinemaScene( uint2 gid [[thread_position_in_grid]],
 		[enc endEncoding];
 	} );
 
-	// Total combined 4K working GPU VRAM (Private MTLHeaps + GhostPairGpu MTLBuffer) vs UE 5.9 (~160 MiB)
+	// Total combined 4K working GPU VRAM (Private MTLHeaps + GhostPairGpu MTLBuffer)
 	const size_t totalGpuVramBytes = lensPipe4k.heapAllocatedBytes() + sensPipe4k.heapAllocatedBytes();
 	const double totalGpuVramMiB = double( totalGpuVramBytes ) / ( 1024.0 * 1024.0 );
-	constexpr double kUe59WorkingVramMiB = 160.0;
-	const double vramRatio = kUe59WorkingVramMiB / std::max( totalGpuVramMiB, 0.01 );
+	constexpr double kMaxCinemaFrontier4kVramMiB = 10.5;
 
 	std::printf(
-		"[Frontier Test 5] Apple %s 4K (3840x2160) CinemaFrontier Scorecard vs UE 5.9:\n"
+		"[Frontier Test 5] Apple %s 4K (3840x2160) CinemaFrontier Standalone Scorecard:\n"
 		"  - Full Combined 4K Cinema Pass (4D Multi-Element Optics + LoCA Bokeh + Cat's-Eye + 12 Pairwise\n"
 		"    Ghosts + Veiling Glare + Anamorphic Streaks + 17-Stop Dual-Gain Sensor + K445 Texture +\n"
 		"    Dual-Layer Halation + Kodak 5219->DIR->BleachBypass->2383 Print + Selwyn Grain):\n"
 		"      p50 = %.3f ms (min = %.3f ms, p99 = %.3f ms) [target < 0.50 ms]\n"
 		"  - Per-Wave 4K Breakdown: Prefilter=%.3f ms | Bokeh=%.3f ms || Ghosts=%.3f ms || Halation=%.3f ms | "
 		"Composite=%.3f ms\n"
-		"  - 4K Working GPU VRAM (private MTLHeaps + Ghost buffer): %.2f MiB (%.1fx leaner than UE 5.9 "
-		"~160 MiB, target >= 15x!)\n",
+		"  - 4K Working GPU VRAM (private MTLHeaps + Ghost buffer): %.2f MiB (standalone budget <= %.2f MiB)\n",
 		gpu.name.UTF8String, p50Ms, minMs, p99Ms, wavePrefilterMs, waveBokehMs, waveGhostsMs, waveHalationMs,
-		waveCompositeMs, totalGpuVramMiB, vramRatio );
+		waveCompositeMs, totalGpuVramMiB, kMaxCinemaFrontier4kVramMiB );
 
 	need( p50Ms < 0.50,
 		  "4K combined CinemaFrontier GPU pass exceeded 0.50 ms target! got=" + std::to_string( p50Ms ) );
-	need( vramRatio >= 15.0,
-		  "4K working GPU VRAM failed >= 15x leaner target vs UE 5.9! ratio=" + std::to_string( vramRatio ) );
+	need( totalGpuVramMiB > 0.0 && totalGpuVramMiB <= kMaxCinemaFrontier4kVramMiB,
+		  "4K working GPU VRAM exceeded standalone 10.5 MiB budget! got=" + std::to_string( totalGpuVramMiB ) +
+			  " MiB" );
 }
 
 // ============================================================================

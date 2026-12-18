@@ -1303,25 +1303,16 @@ int main() {
 			const double ntc32MiB = ntcSingleMiB * double( kSceneMaterialStacks );
 			const double woMiB = double( woOut.vramBytes ) / ( 1024.0 * 1024.0 );
 			const double totalOrraMiB = nrcMiB + ntc32MiB + woMiB;
-
-			// Conservative UE 5.9 equivalent baseline (1440p/4K):
-			//   - Lumen Radiance Cache + Surface Cache + RT Reflections: 384 MiB
-			//   - 32x 12-channel 512x512 PBR material stacks (uncompressed RGBA8 = 96 MiB;
-			//     ASTC 4x4/BC7 = 24-32 MiB; typical 1K/2K UE material pool = 192+ MiB)
-			//   - Full-rate unpolarized G-Buffer + RT Reflection History: 96 MiB
-			// Conservative apples-to-apples UE 5.9 total: 384 + 32 + 96 = 512 MiB (and 640+ MiB at 4K)
-			constexpr double kUe59EquivalentMiB = 512.0;
-			constexpr double kUe594kEquivalentMiB = 768.0;
-			const double vramRatio = kUe59EquivalentMiB / std::max( totalOrraMiB, 1e-6 );
-			const double vramRatio4k = kUe594kEquivalentMiB / std::max( totalOrraMiB, 1e-6 );
-			need( vramRatio >= 10.0, "Combined Frontier Visuals 2030 VRAM must be >= 10x lower than UE 5.9!" );
+			constexpr double kStandaloneVisuals2030VramBudgetMiB = 51.2;
+			need( totalOrraMiB > 0.0 && totalOrraMiB <= kStandaloneVisuals2030VramBudgetMiB,
+				  "Combined Frontier Visuals 2030 VRAM exceeded standalone 51.2 MiB budget" );
 
 			const double totalFrameGpuMs =
 				( nrcOut.trainTiming.p50Us + nrcOut.inferTiming.p50Us + woOut.polTiming.p50Us +
 				  woOut.rtTiming.p50Us + woOut.vrsClassifyTiming.p50Us ) *
 				1e-3;
 
-			std::printf( "\n=== Suite 7: Apple M5 Max Frontier Visuals 2030 vs. UE 5.9 Scorecard ===\n" );
+			std::printf( "\n=== Suite 7: Apple M5 Max Frontier Visuals 2030 Standalone Scorecard ===\n" );
 			std::printf( "%-36s | %11s | %10s | %10s\n", "Subsystem", "VRAM", "GPU p50", "GPU p99" );
 			std::printf( "-------------------------------------+-------------+------------+-----------\n" );
 			std::printf( "%-36s | %7.2f KiB | %7.1f us | %7.1f us\n", "1a. NRC Online Train (2K samples)",
@@ -1345,13 +1336,10 @@ int main() {
 						 double( ( woCfg.screenWidth / 16u ) * ( woCfg.screenHeight / 16u ) ) / 1024.0,
 						 woOut.vrsClassifyTiming.p50Us, woOut.vrsClassifyTiming.p99Us );
 			std::printf( "-------------------------------------+-------------+------------+-----------\n" );
-			std::printf( "%-36s | %7.2f MiB | %7.3f ms | (w/ 32 NTC)\n", "TOTAL OrraMetal Visuals 2030",
-						 totalOrraMiB, totalFrameGpuMs );
-			std::printf( "%-36s | %7.2f MiB | %7.2f ms | (Ref 1440p)\n", "UE 5.9 Lumen+RT+Materials Ref",
-						 kUe59EquivalentMiB, 5.50 );
-			std::printf( "VRAM Reduction vs UE 5.9: %.2fx (vs 512 MiB 1440p) | %.2fx (vs 768 MiB 4K)\n",
-						 vramRatio, vramRatio4k );
-			std::printf( "NTC 12ch Texture Reduction: %.2fx vs RGBA8 | %.2fx vs ASTC 4x4 | GPU PSNR=%.2f dB\n",
+			std::printf( "%-36s | %7.2f MiB | %7.3f ms | (w/ 32 NTC, budget <= %.1f MiB)\n",
+						 "TOTAL OrraMetal Visuals 2030", totalOrraMiB, totalFrameGpuMs,
+						 kStandaloneVisuals2030VramBudgetMiB );
+			std::printf( "NTC 12ch Texture Compression: %.2fx vs RGBA8 | %.2fx vs ASTC 4x4 | GPU PSNR=%.2f dB\n",
 						 ntcOut.ratioVsRgba8, ntcOut.ratioVsAstc, ntcOut.quality.overallPsnrDb );
 			std::printf( "=== ALL 7 FRONTIER VISUALS 2030 PROOFS & BENCHMARKS PASSED ===\n" );
 			return 0;

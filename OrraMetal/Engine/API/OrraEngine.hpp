@@ -1,23 +1,18 @@
 #pragma once
 
-#include "Engine/API/AiAndGameplayStudio.hpp"
-#include "Engine/API/AudioStudio.hpp"
-#include "Engine/API/CharacterMotionAndBioStudio.hpp"
-#include "Engine/API/CinemaAndAutomationStudio.hpp"
+// Thin backward-compatible aggregator over OrraMetal's 9 modular domain umbrellas.
+// Standalone products should include only the modular umbrella(s) they actually use
+// (e.g. `Engine/API/OrraCore.hpp`, `Engine/API/OrraPhysics.hpp`, `Engine/API/OrraNetwork.hpp`).
+#include "Engine/API/OrraCore.hpp"
 #include "Engine/API/CoreAndStreamingStudio.hpp"
-#include "Engine/API/FrontierRenderStudio.hpp"
-#include "Engine/API/PhysicsStudio.hpp"
-#include "Engine/API/ProductionAndPlatformStudio.hpp"
-#include "Engine/API/VisualsAndMaterialsStudio.hpp"
-#include "Engine/API/WorldAndWeatherStudio.hpp"
-#include "Engine/Camera/TracksAndFollow/CameraTrackAutomation.hpp"
-#include "Engine/Core/Automation/UniversalAutomationDirector.hpp"
-#include "Engine/Core/ConfigBootstrap.hpp"
-#include "Engine/Core/PhysicalFieldBus.hpp"
-#include "Engine/Core/Units.hpp"
-#include "Engine/Render/EngineFrameRenderer.hpp"
-#include "Engine/Render/FramePacer.hpp"
-#include "Engine/Render/Lighting/TracksAndAutomation/LightingTrackAndAutomation.hpp"
+#include "Engine/API/OrraRender.hpp"
+#include "Engine/API/OrraPhysics.hpp"
+#include "Engine/API/OrraAudio.hpp"
+#include "Engine/API/OrraAi.hpp"
+#include "Engine/API/OrraCharacter.hpp"
+#include "Engine/API/OrraWorld.hpp"
+#include "Engine/API/OrraNetwork.hpp"
+#include "Engine/API/OrraUiScripting.hpp"
 
 #include <algorithm>
 #include <cmath>

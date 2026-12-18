@@ -391,19 +391,14 @@ BindlessResidencyAndVisBufferConfig runSuite0ConfigAndVram( id<MTLDevice> gpu ) 
 		VIS_CHECK( transitionPipe.residency().gpuResourceTableBuffer() == nil );
 	}
 
-	// Exact 1440p VRAM Budget Proof (< 24 MiB, >= 10x leaner than UE 5.9 Nanite ~256+ MiB)!
+	// Self-measured 1440p VRAM Budget Proof (< 24 MiB internal pipeline target).
 	const size_t vramBytes1440p = cfg.estimatePipelineVramBytes();
 	const double vramMiB1440p = static_cast<double>( vramBytes1440p ) / ( 1024.0 * 1024.0 );
-	const double ue59NaniteVramMiB = 256.0;
-	const double savingsFactor = ue59NaniteVramMiB / std::max( vramMiB1440p, 0.001 );
 	VIS_CHECK( vramBytes1440p < 24u * 1024u * 1024u );
-	VIS_CHECK( savingsFactor >= 10.0 );
 
 	std::printf( "[PASS] Suite 0: Exact ABI static_asserts, byte-identical mirrored configs, upward overrides, "
 				 "5 negative controls, zero-cost disabled path\n" );
-	std::printf( "                1440p Pipeline VRAM = %.2f MiB (< 24 MiB target; %.1fx leaner than UE 5.9 "
-				 "256 MiB Nanite VisBuffer+GBuffer)\n",
-				 vramMiB1440p, savingsFactor );
+	std::printf( "                1440p Pipeline VRAM = %.2f MiB (< 24 MiB target)\n", vramMiB1440p );
 	return cfg;
 }
 

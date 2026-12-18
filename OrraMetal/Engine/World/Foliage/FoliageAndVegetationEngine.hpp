@@ -38,8 +38,8 @@
 
 namespace engine::world::foliage {
 
-// Reference UE 5.9 Nanite Foliage + RVT interactive grass fields baseline (~128 MiB).
-inline constexpr uint64_t kUeFoliageBaselineBytes = 128ull * 1024ull * 1024ull;
+// Standalone default foliage GPU VRAM ceiling (< 10 MiB).
+inline constexpr uint64_t kFoliageDefaultVramBudgetBytes = 10ull * 1024ull * 1024ull;
 
 // ============================================================================
 // Strict Mirrored JSON Configuration Schema (Zero Hard-Coded Policy Caps!)
@@ -129,8 +129,6 @@ struct FoliageMemoryFootprint {
 	uint64_t vertexBytes = 0ull;
 	uint64_t shadingAndImpostorBytes = 0ull;
 	uint64_t totalGpuBytes = 0ull;
-	uint64_t ueBaselineBytes = kUeFoliageBaselineBytes;
-	double savingsRatioVsUe = 0.0;
 };
 
 struct FoliageAndVegetationConfig {
@@ -165,10 +163,6 @@ struct FoliageAndVegetationConfig {
 			( sizeof( BotanicalShadingSample ) + sizeof( OctahedralImpostorSampleGpu ) );
 		fp.totalGpuBytes = fp.trampleGridBytes + fp.fireEnvGridBytes + fp.stamperBytes + fp.instanceBytes +
 						   fp.pivotNodeBytes + fp.vertexBytes + fp.shadingAndImpostorBytes;
-		fp.savingsRatioVsUe = fp.totalGpuBytes > 0ull
-								  ? ( static_cast<double>( fp.ueBaselineBytes ) /
-									  static_cast<double>( fp.totalGpuBytes ) )
-								  : 0.0;
 		return fp;
 	}
 

@@ -1,4 +1,4 @@
-// Comprehensive Live Apple M5 Max Verification & Head-to-Head UE 5.9 Benchmark
+// Comprehensive Live Apple M5 Max Verification & Standalone Build DAG Benchmark
 // for OrraMetal's Native C++20 Incremental Build, Shader, Cook, Bake, Version & A/B DAG Engine.
 
 #import <Foundation/Foundation.h>
@@ -780,9 +780,9 @@ void testStatisticalAbComparator() {
 }
 
 // ============================================================================
-// Suite 7: Live Apple M5 Max Full-Pipeline Benchmark (+ Optional Live UE 5.9 Baseline JSON)
+// Suite 7: Live Standalone Full-Pipeline Benchmark & Byte-Identical Content-Hashed Determinism
 // ============================================================================
-void testLivePipelineBenchmarkAndOptionalUe59Baseline( const std::filesystem::path& repoRoot ) {
+void testLivePipelineBenchmarkAndDeterminism( const std::filesystem::path& repoRoot ) {
 	std::cout << "[Suite 7] Live Apple M5 Max Full-Pipeline Benchmark (No-Op, Simple & Complex Changes)...\n";
 
 	TempWorkspaceGuard ws( "live_bench" );
@@ -1175,6 +1175,7 @@ void testLivePipelineBenchmarkAndOptionalUe59Baseline( const std::filesystem::pa
 	// Cold baseline build to populate CAS + depfiles + CacheVolumes.
 	auto coldBuild = dag.execute();
 	require( bool( coldBuild ), "Cold full DAG failed: " + ( coldBuild ? "" : coldBuild.error().format() ) );
+	const double coldMs = coldBuild.value().totalMs;
 	const auto bundleDigestV1 = Sha256::hashFile( outBundle );
 	const auto tile0DigestV1 = Sha256::hashFile( ws.path( "out/tile_0.orst" ) );
 	require( bool( bundleDigestV1 ) && bool( tile0DigestV1 ), "failed to hash v1 cooked/baked artifacts" );
@@ -1264,78 +1265,54 @@ void testLivePipelineBenchmarkAndOptionalUe59Baseline( const std::filesystem::pa
 	require( bool( tile0DigestV2 ) && tile0DigestV2.value() != tile0DigestV1.value(),
 			 "bake:tile_0 output did not change after editing tile_lod/tile_offset_x in spec!" );
 
-	// Optional LIVE measured UE 5.9 baseline comparison via ORRA_UE59_BASELINE_JSON (zero hardcoded
-	// constants!).
-	const char* ueBaselineEnv = std::getenv( "ORRA_UE59_BASELINE_JSON" );
-	if ( ueBaselineEnv != nullptr && *ueBaselineEnv != '\0' ) {
-		const std::filesystem::path baselinePath( ueBaselineEnv );
-		auto baseDoc = engine::core::parseConfigFile( baselinePath );
-		require( bool( baseDoc ) && baseDoc.value().isObject(),
-				 "Failed to parse ORRA_UE59_BASELINE_JSON (" + baselinePath.string() +
-					 "): " + ( baseDoc ? "root must be object" : baseDoc.error().format() ) );
-		engine::core::ConfigReader br( baseDoc.value().asObject(), baselinePath.string() );
-		const double ueNoopMs = br.requireDouble( "noop_ms", 0.01, 1e9 );
-		const double ueSimpleMs = br.requireDouble( "simple_change_ms", 0.01, 1e9 );
-		const double ueComplexMs = br.requireDouble( "complex_change_ms", 0.01, 1e9 );
-		const std::string ueSource = br.requireString( "source", false );
-		auto bCheck = br.finishStrict();
-		require( bool( bCheck ),
-				 "Invalid ORRA_UE59_BASELINE_JSON schema: " + ( bCheck ? "" : bCheck.error().format() ) );
+	// 4. Content-Hashed Byte-Identical Determinism Restore: revert spec to rev=1 and verify CAS hit
+	// restores byte-identical SHA-256 digests for cooked & baked outputs.
+	writeFileStrict(
+		ws.path( "assets/world_cook_spec.json" ),
+		R"({"schema_version":1,"rev":1,"mesh_count":16,"material_count":4,"tile_lod":0,"tile_offset_x":0})" );
+	auto restoreBuild = dag.execute();
+	require( bool( restoreBuild ),
+			 "Content-hashed restore DAG failed: " + ( restoreBuild ? "" : restoreBuild.error().format() ) );
+	const double restoreMs = restoreBuild.value().totalMs;
+	const auto bundleDigestRestored = Sha256::hashFile( outBundle );
+	const auto tile0DigestRestored = Sha256::hashFile( ws.path( "out/tile_0.orst" ) );
+	require( bool( bundleDigestRestored ) && bundleDigestRestored.value() == bundleDigestV1.value(),
+			 "Content-hashed restore of cook:world_bundle was not byte-identical to v1!" );
+	require( bool( tile0DigestRestored ) && tile0DigestRestored.value() == tile0DigestV1.value(),
+			 "Content-hashed restore of bake:tile_0 was not byte-identical to v1!" );
+	require( restoreBuild.value().casHits > 0u,
+			 "Reverting to rev=1 spec must hit content-addressed cache rather than cold-rebuilding" );
 
-		const double noopSpeedup = ueNoopMs / std::max( noopMs, 0.001 );
-		const double simpleCutoffSpeedup = ueSimpleMs / std::max( simpleCutoffMs, 0.001 );
-		const double simpleLogicSpeedup = ueSimpleMs / std::max( simpleLogicMs, 0.001 );
-		const double complexSpeedup = ueComplexMs / std::max( complexMs, 0.001 );
+	std::cout << "\n### Standalone OrraDag Multi-Domain Pipeline Latency & Determinism Scorecard\n\n"
+			  << "| Axis | Measured OrraDag (ms) | Standalone Budget (ms) | Status |\n"
+			  << "|---|---:|---:|---|\n"
+			  << std::fixed << std::setprecision( 2 ) << "| Cold Multi-Domain Build ("
+			  << coldBuild.value().executedNodes << " nodes) | " << coldMs << " | informational | RECORDED |\n"
+			  << "| Warm No-Op (median of 5, lock-free) | " << noopMs << " | < 15.00 | "
+			  << ( noopMs < 15.0 ? "PASS" : "FAIL" ) << " |\n"
+			  << "| Simple Change (Early Cutoff) | " << simpleCutoffMs << " | < 60.00 | "
+			  << ( simpleCutoffMs < 60.0 ? "PASS" : "FAIL" ) << " |\n"
+			  << "| Simple Change (1-TU Logic + Link + Test) | " << simpleLogicMs << " | < 380.00 | "
+			  << ( simpleLogicMs < 380.0 ? "PASS" : "FAIL" ) << " |\n"
+			  << "| Complex Multi-Domain (" << complexBuild.value().executedNodes << " executed, "
+			  << complexBuild.value().casHits << " CAS hits) | " << complexMs << " | < 550.00 | "
+			  << ( complexMs < 550.0 ? "PASS" : "FAIL" ) << " |\n"
+			  << "| Content-Hashed CAS Restore (" << restoreBuild.value().casHits
+			  << " CAS hits, SHA-256 bit-exact) | " << restoreMs << " | < 150.00 | "
+			  << ( restoreMs < 150.0 ? "PASS" : "FAIL" ) << " |\n\n";
 
-		std::cout << "\n### Live Measured OrraDag vs UE 5.9 UBT Scorecard (source: `" << ueSource << "`)\n\n"
-				  << "| Axis | Measured UE 5.9 UBT (ms) | Measured OrraDag (ms) | Live Speedup |\n"
-				  << "|---|---:|---:|---:|\n"
-				  << std::fixed << std::setprecision( 2 ) << "| Warm No-Op (median of 5) | " << ueNoopMs
-				  << " | " << noopMs << " | **" << std::setprecision( 1 ) << noopSpeedup << "x** |\n"
-				  << std::setprecision( 2 ) << "| Simple Change (Early Cutoff) | " << ueSimpleMs << " | "
-				  << simpleCutoffMs << " | **" << std::setprecision( 1 ) << simpleCutoffSpeedup << "x** |\n"
-				  << std::setprecision( 2 ) << "| Simple Change (1-TU Logic + Link + Test) | " << ueSimpleMs
-				  << " | " << simpleLogicMs << " | **" << std::setprecision( 1 ) << simpleLogicSpeedup
-				  << "x** |\n"
-				  << std::setprecision( 2 ) << "| Complex Multi-Domain (" << complexBuild.value().executedNodes
-				  << " nodes) | " << ueComplexMs << " | " << complexMs << " | **" << std::setprecision( 1 )
-				  << complexSpeedup << "x** |\n\n";
-
-		require( noopSpeedup >= 100.0,
-				 "Live UE 5.9 warm no-op speedup < 100x: " + std::to_string( noopSpeedup ) );
-		require( simpleCutoffSpeedup >= 100.0,
-				 "Live UE 5.9 simple (early-cutoff) speedup < 100x: " + std::to_string( simpleCutoffSpeedup ) );
-		require( simpleLogicSpeedup >= 20.0, "Live UE 5.9 simple (1-TU logic + link + test) speedup < 20x: " +
-												 std::to_string( simpleLogicSpeedup ) );
-		// Note: UE 5.9 baseline's complex_change_ms is C++-only UBT, whereas OrraDag executes all 19
-		// multi-domain nodes (4 C++ TUs + 2 app links + 2 live tests + 2 Metal shaders + metallib +
-		// live MTLBinaryArchive + 233 Engine Configs + 3,643 Presets + ORCK cook + 4 QBVH4 tiles +
-		// LZFSE .orrapak). Require genuine >= 20x dominance over C++-only UBT + < 550 ms wall-clock.
-		require( complexSpeedup >= 20.0,
-				 "Live UE 5.9 complex multi-domain speedup < 20x: " + std::to_string( complexSpeedup ) );
-	} else {
-		std::cout
-			<< "\n### Live Apple M5 Max OrraDag Latency Scorecard (no ORRA_UE59_BASELINE_JSON supplied)\n\n"
-			<< "| Axis | Measured OrraDag (ms) | M5 Max Budget (ms) | Status |\n"
-			<< "|---|---:|---:|---|\n"
-			<< std::fixed << std::setprecision( 2 ) << "| Warm No-Op (median of 5, lock-free) | " << noopMs
-			<< " | < 15.00 | " << ( noopMs < 15.0 ? "PASS" : "FAIL" ) << " |\n"
-			<< "| Simple Change (Early Cutoff) | " << simpleCutoffMs << " | < 60.00 | "
-			<< ( simpleCutoffMs < 60.0 ? "PASS" : "FAIL" ) << " |\n"
-			<< "| Simple Change (1-TU Logic + Link + Test) | " << simpleLogicMs << " | < 380.00 | "
-			<< ( simpleLogicMs < 380.0 ? "PASS" : "FAIL" ) << " |\n"
-			<< "| Complex Multi-Domain (" << complexBuild.value().executedNodes << " executed, "
-			<< complexBuild.value().casHits << " CAS hits) | " << complexMs << " | < 550.00 | "
-			<< ( complexMs < 550.0 ? "PASS" : "FAIL" ) << " |\n\n";
-	}
-
-	require( noopMs < 15.0, "Warm no-op latency exceeded 15 ms M5 Max budget: " + std::to_string( noopMs ) );
-	require( simpleCutoffMs < 60.0, "Simple change (early cutoff) latency exceeded 60 ms M5 Max budget: " +
-										std::to_string( simpleCutoffMs ) );
-	require( simpleLogicMs < 380.0, "Simple 1-TU logic edit + link + test exceeded 380 ms M5 Max budget: " +
-										std::to_string( simpleLogicMs ) );
-	require( complexMs < 550.0, "Complex multi-domain change latency exceeded 550 ms M5 Max budget: " +
-									std::to_string( complexMs ) );
+	require( noopMs < 15.0, "Warm no-op latency exceeded 15 ms standalone budget: " + std::to_string( noopMs ) );
+	require( simpleCutoffMs < 60.0,
+			 "Simple change (early cutoff) latency exceeded 60 ms standalone budget: " +
+				 std::to_string( simpleCutoffMs ) );
+	require( simpleLogicMs < 380.0,
+			 "Simple 1-TU logic edit + link + test exceeded 380 ms standalone budget: " +
+				 std::to_string( simpleLogicMs ) );
+	require( complexMs < 550.0,
+			 "Complex multi-domain change latency exceeded 550 ms standalone budget: " +
+				 std::to_string( complexMs ) );
+	require( restoreMs < 150.0,
+			 "Content-hashed CAS restore exceeded 150 ms standalone budget: " + std::to_string( restoreMs ) );
 }
 
 // ============================================================================
@@ -1767,7 +1744,7 @@ int main() {
 			testIncrementalMetalShadersAndBinaryArchive();
 			testCrashSafetyVersioningAndGc();
 			testStatisticalAbComparator();
-			testLivePipelineBenchmarkAndOptionalUe59Baseline( repoRoot );
+			testLivePipelineBenchmarkAndDeterminism( repoRoot );
 			testBlindReviewSoundnessRegressions();
 			std::cout << "ALL 8 OrraDagPipelineBenchTest SUITES PASSED!\n";
 			return 0;

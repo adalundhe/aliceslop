@@ -1304,31 +1304,24 @@ void testLongReplayAndDesyncBisector( const LongReplayDesyncBisectorConfig& cfg,
 }
 
 // ============================================================================
-// Phase 5: Apple M5 Max Roofline Telemetry & >= 20x-100x UE 5.9 Scorecard
+// Phase 5: Apple M5 Max Roofline Telemetry & Standalone Footprint Scorecard
 // ============================================================================
 void printScorecard( const BenchmarkSummary& b ) {
 	const auto& topo = cpuTopology();
 
-	// Industry-documented UE 5.9 baselines (USaveGame full-actor reflection dump &
-	// UDemoNetDriver + FLocalFileNetworkReplayStreamer 1-hour 60 Hz replay):
-	constexpr double kUe59SaveDiskBytes = 16.0 * 1024.0 * 1024.0; // 16 MiB (32,768 actors * 512 B FProperty)
-	constexpr double kUe59SaveRamBytes = 48.0 * 1024.0 * 1024.0;  // 48 MiB USaveGame UObject + FArchive staging
-	constexpr double kUe59ReplayDiskBytes =
-		64.0 * 1024.0 * 1024.0; // 64 MiB 1-hour UDemoNetDriver network replay
-	constexpr double kUe59ReplayRamBytes = 24.0 * 1024.0 * 1024.0; // 24 MiB UDemoNetDriver + streamer ring
+	constexpr uint64_t kMaxSaveDiskBytes = 160ull * 1024ull;
+	constexpr uint64_t kMaxSaveRamBytes = 2400ull * 1024ull;
+	constexpr uint64_t kMaxReplayDiskBytes = 640ull * 1024ull;
+	constexpr uint64_t kMaxReplayRamBytes = 1200ull * 1024ull;
 
-	const double saveDiskRatio =
-		kUe59SaveDiskBytes / double( std::max<uint64_t>( 1u, b.sparseLz4ArchiveBytes ) );
-	const double saveRamRatio = kUe59SaveRamBytes / double( std::max<uint64_t>( 1u, b.deltaStoreHeapBytes ) );
-	const double replayDiskRatio =
-		kUe59ReplayDiskBytes / double( std::max<uint64_t>( 1u, b.replayArchiveBytes ) );
-	const double replayRamRatio =
-		kUe59ReplayRamBytes / double( std::max<uint64_t>( 1u, b.replayReaderHeapBytes ) );
-
-	requireCheck( saveDiskRatio >= 100.0, "Save disk savings vs UE 5.9 fell below 100x" );
-	requireCheck( saveRamRatio >= 20.0, "Save RAM savings vs UE 5.9 fell below 20x" );
-	requireCheck( replayDiskRatio >= 100.0, "Replay disk savings vs UE 5.9 fell below 100x" );
-	requireCheck( replayRamRatio >= 20.0, "Replay RAM savings vs UE 5.9 fell below 20x" );
+	requireCheck( b.sparseLz4ArchiveBytes > 0u && b.sparseLz4ArchiveBytes <= kMaxSaveDiskBytes,
+				  "Save disk archive exceeded standalone 160 KiB budget" );
+	requireCheck( b.deltaStoreHeapBytes > 0u && b.deltaStoreHeapBytes <= kMaxSaveRamBytes,
+				  "Save delta store RAM exceeded standalone 2,400 KiB budget" );
+	requireCheck( b.replayArchiveBytes > 0u && b.replayArchiveBytes <= kMaxReplayDiskBytes,
+				  "Replay archive disk exceeded standalone 640 KiB budget" );
+	requireCheck( b.replayReaderHeapBytes > 0u && b.replayReaderHeapBytes <= kMaxReplayRamBytes,
+				  "Replay reader RAM exceeded standalone 1,200 KiB budget" );
 
 	std::cout << "\n================================================================================\n";
 	std::cout << " OrraMetal Frontier Persistence — Apple M5 Max (" << topo.totalCores
@@ -1356,22 +1349,22 @@ void printScorecard( const BenchmarkSummary& b ) {
 	std::cout << "  Per-Subsystem CRC Desync Bisector   : " << b.replayBisectProbes << " probes (<= 18) | "
 			  << std::setprecision( 2 ) << b.replayBisectUs << " us\n";
 	std::cout << "--------------------------------------------------------------------------------\n";
-	std::cout << "  FOOTPRINT vs UE 5.9 (USaveGame / UDemoNetDriver):\n";
+	std::cout << "  STANDALONE MEMORY & ARCHIVE FOOTPRINT:\n";
 	std::cout << "    64-Cell Save Disk (LZ4)           : " << ( double( b.sparseLz4ArchiveBytes ) / 1024.0 )
 			  << " KiB  (LZFSE: " << ( double( b.sparseLzfseArchiveBytes ) / 1024.0 )
-			  << " KiB) vs 16.0 MiB UE 5.9 -> " << std::setprecision( 1 ) << saveDiskRatio << "x smaller! (vs "
+			  << " KiB, budget <= " << ( double( kMaxSaveDiskBytes ) / 1024.0 ) << " KiB; vs "
 			  << ( double( b.naiveFullWorldBytes ) / ( 1024.0 * 1024.0 ) )
-			  << " MiB naive dump: " << ( double( b.naiveFullWorldBytes ) / double( b.sparseLz4ArchiveBytes ) )
-			  << "x)\n";
+			  << " MiB raw dump: " << std::setprecision( 1 )
+			  << ( double( b.naiveFullWorldBytes ) / double( b.sparseLz4ArchiveBytes ) ) << "x)\n";
 	std::cout << "    64-Cell Delta Store RAM           : " << std::setprecision( 2 )
-			  << ( double( b.deltaStoreHeapBytes ) / 1024.0 ) << " KiB vs 48.0 MiB UE 5.9 -> "
-			  << std::setprecision( 1 ) << saveRamRatio << "x smaller!\n";
+			  << ( double( b.deltaStoreHeapBytes ) / 1024.0 ) << " KiB (budget <= "
+			  << ( double( kMaxSaveRamBytes ) / 1024.0 ) << " KiB)\n";
 	std::cout << "    1-Hour Replay Archive Disk        : " << std::setprecision( 2 )
-			  << ( double( b.replayArchiveBytes ) / 1024.0 ) << " KiB vs 64.0 MiB UE 5.9 -> "
-			  << std::setprecision( 1 ) << replayDiskRatio << "x smaller!\n";
+			  << ( double( b.replayArchiveBytes ) / 1024.0 ) << " KiB (budget <= "
+			  << ( double( kMaxReplayDiskBytes ) / 1024.0 ) << " KiB)\n";
 	std::cout << "    1-Hour Replay Reader RAM          : " << std::setprecision( 2 )
-			  << ( double( b.replayReaderHeapBytes ) / 1024.0 ) << " KiB vs 24.0 MiB UE 5.9 -> "
-			  << std::setprecision( 1 ) << replayRamRatio << "x smaller!\n";
+			  << ( double( b.replayReaderHeapBytes ) / 1024.0 ) << " KiB (budget <= "
+			  << ( double( kMaxReplayRamBytes ) / 1024.0 ) << " KiB)\n";
 	std::cout << "  Process Peak RSS Snapshot           : " << std::setprecision( 2 )
 			  << ( double( currentResidentBytes() ) / ( 1024.0 * 1024.0 ) ) << " MiB\n";
 	std::cout << "================================================================================\n";

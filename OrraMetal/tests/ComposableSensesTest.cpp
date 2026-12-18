@@ -1364,9 +1364,8 @@ void testDeterminismZeroAllocMemoryAndBenchmarks() {
 	require( steadyAllocsNT == 0u,
 			 "steady-state 18T sensory pipeline + HTN sync must perform 0 heap allocations" );
 
-	// 9c. Exact bytes/component memory scorecard (>= 20x smaller than UE 5.9 ~16 KiB/actor!)
-	constexpr size_t kUe59PerceptionActorBytes =
-		16384u; // UE 5.9 UAIPerceptionComponent + configs + TMap + UObject
+	// 9c. Exact bytes/component standalone memory budget scorecard
+	constexpr size_t kMaxAll5PlusCortexBytes = 819u;
 	constexpr size_t bObs = sizeof( SensoryObservation );
 	constexpr size_t bPuff = sizeof( ScentPuff );
 	constexpr size_t bPose = sizeof( SensoryPoseComponent );
@@ -1386,8 +1385,8 @@ void testDeterminismZeroAllocMemoryAndBenchmarks() {
 
 	static_assert( bObs <= 64u );
 	static_assert( bPuff <= 48u );
-	static_assert( bFullAll5PlusCortex * 20u <= kUe59PerceptionActorBytes,
-				   "Even ALL 5 senses + Cortex MUST be >= 20x smaller than UE 5.9!" );
+	static_assert( bFullAll5PlusCortex <= kMaxAll5PlusCortexBytes,
+				   "ALL 5 senses + Cortex component footprint must stay within standalone 819 B budget" );
 
 	// 9d. 18-core M5 Max throughput benchmark (2048 heterogeneous sensory entities, 50 ticks)
 	BenchWorld bench1T;
@@ -1413,12 +1412,6 @@ void testDeterminismZeroAllocMemoryAndBenchmarks() {
 			 "2048-entity benchmark 1T and 18T digests must match bitwise" );
 
 	const double speedup = us1T / std::max( 1e-6, usNT );
-	const double ueRatioFull =
-		static_cast<double>( kUe59PerceptionActorBytes ) / static_cast<double>( bFullAll5PlusCortex );
-	const double ueRatioGuard =
-		static_cast<double>( kUe59PerceptionActorBytes ) / static_cast<double>( bHumanGuard );
-	const double ueRatioTrip =
-		static_cast<double>( kUe59PerceptionActorBytes ) / static_cast<double>( bTripwire );
 
 	std::printf( "[PASS] 9. Determinism, 0-Alloc, Memory Scorecard & %u-Core M5 Max Benchmark:\n"
 				 "       1T == %uT bitwise digest : 0x%016llx (EXACT MATCH)\n"
@@ -1431,23 +1424,20 @@ void testDeterminismZeroAllocMemoryAndBenchmarks() {
 				 "       SmellSenseComponent      : %zu B | TouchSenseComponent  : %zu B\n"
 				 "       TasteSenseComponent      : %zu B (incl. 8-entry learned aversion ring)\n"
 				 "       SensoryCortexComponent   : %zu B (incl. 4 Bayesian cross-modal beliefs)\n"
-				 "       --- Archetype Footprint vs UE 5.9 (~16 KiB/actor) ---\n"
-				 "       Acoustic Tripwire (Hear) : %zu B (%.1fx less than UE 5.9; 0 B unused senses)\n"
-				 "       Foraging Rodent (5 sens) : %zu B (%.1fx less than UE 5.9)\n"
-				 "       Blind Hunter (+Cortex)   : %zu B (%.1fx less than UE 5.9; 0 B Sight/Taste)\n"
-				 "       Human Guard (+Cortex)    : %zu B (%.1fx less than UE 5.9; 0 B Smell/Taste)\n"
-				 "       ALL 5 Senses + Cortex    : %zu B (%.1fx less than UE 5.9!)\n"
+				 "       --- Archetype Component Footprints (Zero Unused Senses) ---\n"
+				 "       Acoustic Tripwire (Hear) : %zu B (0 B unused senses)\n"
+				 "       Foraging Rodent (5 sens) : %zu B\n"
+				 "       Blind Hunter (+Cortex)   : %zu B (0 B Sight/Taste)\n"
+				 "       Human Guard (+Cortex)    : %zu B (0 B Smell/Taste)\n"
+				 "       ALL 5 Senses + Cortex    : %zu B (<= %zu B budget)\n"
 				 "       --- %u-Entity Full 5-Sense + Cortex Benchmark (%u ticks avg) ---\n"
 				 "       1T  : %.1f us/tick (%.2fM entities/sec)\n"
 				 "       %uT : %.1f us/tick (%.2fM entities/sec) | Speedup = %.2fx\n",
 				 hwThreads, hwThreads, static_cast<unsigned long long>( d1T ),
 				 static_cast<unsigned long long>( steadyAllocs1T ), hwThreads,
 				 static_cast<unsigned long long>( steadyAllocsNT ), bObs, bPuff, bPose, bEmitter, bSight, bHear,
-				 bSmell, bTouch, bTaste, bCortex, bTripwire, ueRatioTrip, bRodent,
-				 static_cast<double>( kUe59PerceptionActorBytes ) / static_cast<double>( bRodent ),
-				 bBlindHunter,
-				 static_cast<double>( kUe59PerceptionActorBytes ) / static_cast<double>( bBlindHunter ),
-				 bHumanGuard, ueRatioGuard, bFullAll5PlusCortex, ueRatioFull, kBenchEntities, kBenchTicks, us1T,
+				 bSmell, bTouch, bTaste, bCortex, bTripwire, bRodent, bBlindHunter, bHumanGuard,
+				 bFullAll5PlusCortex, kMaxAll5PlusCortexBytes, kBenchEntities, kBenchTicks, us1T,
 				 ( static_cast<double>( kBenchEntities ) / std::max( 1.0, us1T ) ), hwThreads, usNT,
 				 ( static_cast<double>( kBenchEntities ) / std::max( 1.0, usNT ) ), speedup );
 }

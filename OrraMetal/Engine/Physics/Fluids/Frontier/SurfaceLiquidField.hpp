@@ -36,8 +36,8 @@
 
 namespace engine::physics::fluids::frontier {
 
-// UE 5.9 fluid surface + deferred wetness/stain decal atlas baseline (~128 MiB).
-inline constexpr size_t kUeSurfaceLiquidBaselineBytes = 128u * 1024u * 1024u;
+// Standalone default 256x256 surface liquid VRAM ceiling (12 MiB).
+inline constexpr size_t kSurfaceLiquidDefaultVramCeilingBytes = 12u * 1024u * 1024u;
 
 // Bidirectional mapping between LiquidSpeciesCatalog IDs and PhysicalFieldBus::LiquidSpeciesId.
 [[nodiscard]] inline constexpr uint32_t toBusLiquidSpeciesId( uint32_t thermoSpeciesId ) noexcept {
@@ -265,8 +265,6 @@ struct SurfaceLiquidMemoryFootprint {
 	size_t opticalBytes = 0u;
 	size_t tableBytes = 0u;
 	size_t totalGpuBytes = 0u;
-	size_t ueBaselineBytes = kUeSurfaceLiquidBaselineBytes;
-	double savingsRatioVsUe = 0.0;
 };
 
 [[nodiscard]] inline SurfaceLiquidMemoryFootprint
@@ -285,10 +283,6 @@ computeSurfaceLiquidMemoryFootprint( const SurfaceLiquidFieldConfig& cfg, uint32
 				   static_cast<size_t>( substrateSlots ) * sizeof( PorousSubstrateDesc ) +
 				   sizeof( SurfaceLiquidSimParams );
 	m.totalGpuBytes = m.cellBytes + m.geometryBytes + m.forcingBytes + m.opticalBytes + m.tableBytes;
-	m.savingsRatioVsUe =
-		m.totalGpuBytes > 0u
-			? ( static_cast<double>( m.ueBaselineBytes ) / static_cast<double>( m.totalGpuBytes ) )
-			: 0.0;
 	return m;
 }
 

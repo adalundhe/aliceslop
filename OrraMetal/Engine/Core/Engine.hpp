@@ -134,13 +134,13 @@ class DecimaEngineHost {
 		engine::tick::SystemSchedulerConfig scfg{};
 		scfg.allowParallel = cfg.enableParallel;
 		scfg.rigidPhysicsHz = cfg.physicsRigidHz;
-		scfg.inputCombatHz = cfg.combatHz;
+		scfg.inputControlHz = cfg.combatHz;
 		scfg.animationIkHz = cfg.animationIkHz;
-		scfg.fluidPavementHz = cfg.visibilityPlacementHz;
+		scfg.fluidSimulationHz = cfg.visibilityPlacementHz;
 		scfg.gasAtmosphereHz = cfg.fluidGasHz;
 		scfg.aiHtnPlanningHz = cfg.htnAiHz;
 		scfg.weatherCloudsHz = cfg.environmentWeatherHz;
-		scfg.thermalEvaporationHz = cfg.streamingDefragHz;
+		scfg.thermalTransferHz = cfg.streamingDefragHz;
 		scfg.proceduralStreamingHz = cfg.streamingDefragHz;
 		return scfg;
 	}

@@ -1363,10 +1363,51 @@ public:
 		const float pendulumDestab =
 			omega0Sq * cfg_.loadPendulumGain * loadRatio * std::sin( state_.lateralTiltRad );
 
-		const float tiltAccel = extTorqueRadS2 + braceTorqueRadS2 + pendulumDestab -
-								stiffness * state_.lateralTiltRad - damping * state_.lateralTiltVelRadS;
-		state_.lateralTiltVelRadS += tiltAccel * dt;
-		state_.lateralTiltRad += state_.lateralTiltVelRadS * dt;
+		// Exact analytical damped harmonic oscillator integration for x'' + c*x' + k*x = f_ext
+		// so posture sway/recovery is unconditionally stable and invariant across tick rates.
+		const float fExt = extTorqueRadS2 + braceTorqueRadS2 + pendulumDestab;
+		const float x0 = state_.lateralTiltRad;
+		const float v0 = state_.lateralTiltVelRadS;
+		if ( stiffness > 1e-5f ) {
+			const float xEq = fExt / stiffness;
+			const float u0 = x0 - xEq;
+			const float gamma = 0.5f * damping;
+			const float disc = stiffness - gamma * gamma;
+			float u1 = u0;
+			float v1 = v0;
+			if ( disc > 1e-6f ) {
+				const float w = std::sqrt( disc );
+				const float e = std::exp( -gamma * dt );
+				const float cw = std::cos( w * dt );
+				const float sw = std::sin( w * dt );
+				u1 = e * ( u0 * cw + ( ( v0 + gamma * u0 ) / w ) * sw );
+				v1 = e * ( v0 * cw - ( ( gamma * v0 + stiffness * u0 ) / w ) * sw );
+			} else if ( disc < -1e-6f ) {
+				const float r = std::sqrt( -disc );
+				const float r1 = -gamma + r;
+				const float r2 = -gamma - r;
+				const float c1 = ( v0 - r2 * u0 ) / ( 2.0f * r );
+				const float c2 = u0 - c1;
+				const float e1 = std::exp( r1 * dt );
+				const float e2 = std::exp( r2 * dt );
+				u1 = c1 * e1 + c2 * e2;
+				v1 = c1 * r1 * e1 + c2 * r2 * e2;
+			} else {
+				const float e = std::exp( -gamma * dt );
+				u1 = e * ( u0 + ( v0 + gamma * u0 ) * dt );
+				v1 = e * ( v0 - ( gamma * v0 + gamma * gamma * u0 ) * dt );
+			}
+			state_.lateralTiltRad = xEq + u1;
+			state_.lateralTiltVelRadS = v1;
+		} else if ( damping > 1e-5f ) {
+			const float vEq = fExt / damping;
+			const float e = std::exp( -damping * dt );
+			state_.lateralTiltVelRadS = vEq + ( v0 - vEq ) * e;
+			state_.lateralTiltRad = x0 + vEq * dt + ( v0 - vEq ) * ( 1.0f - e ) / damping;
+		} else {
+			state_.lateralTiltRad = x0 + v0 * dt + 0.5f * fExt * dt * dt;
+			state_.lateralTiltVelRadS = v0 + fExt * dt;
+		}
 
 		if ( state_.lateralTiltRad > cfg_.maxLateralTiltRad ) {
 			state_.lateralTiltRad = cfg_.maxLateralTiltRad;

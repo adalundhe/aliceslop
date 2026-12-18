@@ -439,8 +439,8 @@ void verifyConcretePresetEffect( const ConfigRegistry& reg, std::string_view pre
 		expect( reg.get<engine::render::lighting::RestirGiConfig>().bufferWidth == 1280u,
 				"M5Max_4K60_Ultra must set ReSTIR buffer_width=1280" );
 	} else if ( presetId == "Performance/Competitive_120Hz_LowLatency" ) {
-		expect( reg.get<engine::tick::SystemSchedulerConfig>().inputCombatHz == 240u,
-				"Competitive_120Hz must set input_combat_hz=240" );
+		expect( reg.get<engine::tick::SystemSchedulerConfig>().inputControlHz == 240u,
+				"Competitive_120Hz must set input_control_hz=240" );
 		expect( approx( reg.get<engine::render::taa::CheckerboardTaaConfig>().drs.targetFrameMs, 7.4f ),
 				"Competitive_120Hz must set target_frame_ms=7.4" );
 		expect( !reg.get<engine::render::visuals::HybridReflectionsConfig>().enableHardwareRt,

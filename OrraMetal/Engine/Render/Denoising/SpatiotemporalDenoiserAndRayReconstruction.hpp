@@ -2,6 +2,7 @@
 
 #include "Engine/Core/Config.hpp"
 #include "Engine/Render/Denoising/SpatiotemporalDenoiserAndRayReconstruction.h"
+#include "Engine/Render/Graph/RenderGraph.hpp"
 
 #include <algorithm>
 #include <array>
@@ -636,6 +637,9 @@ public:
 			 !buildPipeline( @"denoiseNeuralRayReconstruct", psoNeural_, errorOut ) ) {
 			return false;
 		}
+		if ( [library_ newFunctionWithName:@"denoiseFrameGiAtrousTexture"] != nil ) {
+			(void)buildPipeline( @"denoiseFrameGiAtrousTexture", psoFrameGiAtrous_, errorOut );
+		}
 
 		const size_t pixelCount = size_t( width_ ) * size_t( height_ );
 		const NSUInteger gbufBytes = NSUInteger( pixelCount * sizeof( DenoiserGBufferSample ) );
@@ -942,6 +946,78 @@ public:
 		++frameIndex_;
 	}
 
+	// Frame-graph texture-bound 5x5 B3-spline A-Trous edge-stopping GI denoiser.
+	// Filters `giTex` in-place via a lazily allocated private ping-pong scratch texture matching
+	// `giTex` dimensions/format, using live depth & GBufferB normals on the frame command buffer.
+	[[nodiscard]] bool encodeFrameGiDenoise(
+		id<MTLCommandBuffer> cmd, id<MTLTexture> giTex, id<MTLTexture> depthTex, id<MTLTexture> gbufBTex,
+		const DenoiserCameraFrame& camera, const engine::render::graph::PassResources* graphResources = nullptr,
+		bool waitBeginSync = false, bool signalEndSync = false ) noexcept {
+		if ( !initialized_ || !cfg_.enabled || cmd == nil || psoFrameGiAtrous_ == nil || giTex == nil ||
+			 depthTex == nil || gbufBTex == nil ) {
+			return false;
+		}
+		const uint32_t gw = static_cast<uint32_t>( giTex.width );
+		const uint32_t gh = static_cast<uint32_t>( giTex.height );
+		if ( gw == 0u || gh == 0u ) {
+			return false;
+		}
+		if ( frameGiScratchTex_ == nil || frameGiScratchTex_.width != gw || frameGiScratchTex_.height != gh ||
+			 frameGiScratchTex_.pixelFormat != giTex.pixelFormat ) {
+			MTLTextureDescriptor* td = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:giTex.pixelFormat
+																						  width:gw
+																						 height:gh
+																					  mipmapped:NO];
+			td.storageMode = MTLStorageModePrivate;
+			td.usage = MTLTextureUsageShaderRead | MTLTextureUsageShaderWrite;
+			frameGiScratchTex_ = [device_ newTextureWithDescriptor:td];
+			if ( frameGiScratchTex_ == nil ) {
+				return false;
+			}
+			frameGiScratchTex_.label = @"OrraMetal.Denoiser.FrameGiScratch";
+		}
+
+		id<MTLComputeCommandEncoder> enc = [cmd computeCommandEncoder];
+		if ( enc == nil ) {
+			return false;
+		}
+		enc.label = @"OrraMetal.Denoiser.FrameGiAtrous";
+		if ( waitBeginSync && graphResources != nullptr ) {
+			graphResources->beginSync( enc );
+		}
+		const MTLSize tg = MTLSizeMake( 8u, 8u, 1u );
+		const MTLSize groups = MTLSizeMake( ( gw + 7u ) / 8u, ( gh + 7u ) / 8u, 1u );
+
+		// Pass 1 (step = 1): giTex -> frameGiScratchTex_
+		const DenoiserUniforms u0 =
+			makeDenoiserUniforms( cfg_, gw, gh, camera, frameIndex_, hasHistory_, 1u, 0u );
+		[enc setComputePipelineState:psoFrameGiAtrous_];
+		[enc setBytes:&u0 length:sizeof( u0 ) atIndex:0];
+		[enc setTexture:giTex atIndex:0];
+		[enc setTexture:depthTex atIndex:1];
+		[enc setTexture:gbufBTex atIndex:2];
+		[enc setTexture:frameGiScratchTex_ atIndex:3];
+		[enc dispatchThreadgroups:groups threadsPerThreadgroup:tg];
+		[enc memoryBarrierWithScope:MTLBarrierScopeTextures];
+
+		// Pass 2 (step = 2): frameGiScratchTex_ -> giTex
+		const DenoiserUniforms u1 =
+			makeDenoiserUniforms( cfg_, gw, gh, camera, frameIndex_, hasHistory_, 2u, 1u );
+		[enc setBytes:&u1 length:sizeof( u1 ) atIndex:0];
+		[enc setTexture:frameGiScratchTex_ atIndex:0];
+		[enc setTexture:depthTex atIndex:1];
+		[enc setTexture:gbufBTex atIndex:2];
+		[enc setTexture:giTex atIndex:3];
+		[enc dispatchThreadgroups:groups threadsPerThreadgroup:tg];
+		if ( signalEndSync && graphResources != nullptr ) {
+			graphResources->endSync( enc );
+		}
+		[enc endEncoding];
+
+		++frameIndex_;
+		return true;
+	}
+
 	[[nodiscard]] std::span<const DenoiserSignalSample> outputSpan() const noexcept {
 		if ( !cfg_.enabled || lastOutputBuf_ == nil ) {
 			return {};
@@ -1005,6 +1081,8 @@ private:
 		psoTemporal_ = nil;
 		psoAtrous_ = nil;
 		psoNeural_ = nil;
+		psoFrameGiAtrous_ = nil;
+		frameGiScratchTex_ = nil;
 		for ( uint32_t s = 0u; s < kMaxStagingSlots; ++s ) {
 			gbufPool_[s] = nil;
 			signalInPool_[s] = nil;
@@ -1064,6 +1142,8 @@ private:
 	id<MTLComputePipelineState> psoTemporal_ = nil;
 	id<MTLComputePipelineState> psoAtrous_ = nil;
 	id<MTLComputePipelineState> psoNeural_ = nil;
+	id<MTLComputePipelineState> psoFrameGiAtrous_ = nil;
+	id<MTLTexture> frameGiScratchTex_ = nil;
 
 	std::array<id<MTLBuffer>, kMaxStagingSlots> gbufPool_{ nil, nil, nil, nil };
 	std::array<id<MTLBuffer>, kMaxStagingSlots> signalInPool_{ nil, nil, nil, nil };

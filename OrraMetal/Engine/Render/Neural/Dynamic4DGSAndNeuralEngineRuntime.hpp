@@ -1526,6 +1526,8 @@ public:
 		return v;
 	}
 
+	[[nodiscard]] uint32_t uploadedGaussianCount() const noexcept { return uploadedGaussianCount_; }
+
 	[[nodiscard]] NeuralRuntimeTelemetry telemetry( const MpsGraphNeuralRunner* neuralRunner = nullptr,
 													float maxParityErr = 0.0f ) const noexcept {
 		NeuralRuntimeTelemetry t{};

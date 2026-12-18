@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Engine/Core/Config.hpp"
+#include "Engine/Render/Graph/RenderGraph.hpp"
 #include "Engine/Render/TAA/CheckerboardTAA.h"
 #include "Engine/Render/Visuals/FilmSurface.h"
 
@@ -533,6 +534,52 @@ public:
 		signalTransientAlias( cmd );
 	}
 
+	// Encodes frame-graph texture-bound Checkerboard TAA Resolve + RCAS directly into external RenderGraph targets.
+	[[nodiscard]] bool encodeFrameResolveToTarget(
+		id<MTLCommandBuffer> cmd, const CheckerboardUniforms& cb, id<MTLTexture> srcTex, id<MTLTexture> depthTex,
+		id<MTLTexture> motionTex, id<MTLTexture> prevHistoryTex, id<MTLTexture> prevDepthTex, id<MTLTexture> outTaaTex,
+		id<MTLTexture> nextHistoryTex, id<MTLTexture> nextPrevDepthTex,
+		const engine::render::graph::PassResources* graphResources = nullptr, bool waitBeginSync = true,
+		bool signalEndSync = true ) noexcept {
+		if ( cmd == nil || frameResolvePipe_ == nil || srcTex == nil || depthTex == nil || motionTex == nil ||
+			 outTaaTex == nil || nextHistoryTex == nil || nextPrevDepthTex == nil ) {
+			return false;
+		}
+		const uint32_t tw = static_cast<uint32_t>( outTaaTex.width );
+		const uint32_t th = static_cast<uint32_t>( outTaaTex.height );
+		if ( tw == 0u || th == 0u ) {
+			return false;
+		}
+		id<MTLTexture> safePrevHist = ( prevHistoryTex != nil ) ? prevHistoryTex : srcTex;
+		id<MTLTexture> safePrevDepth = ( prevDepthTex != nil ) ? prevDepthTex : depthTex;
+		id<MTLComputeCommandEncoder> enc = [cmd computeCommandEncoder];
+		if ( enc == nil ) {
+			return false;
+		}
+		enc.label = @"OrraCheckerboardFrameResolveToTarget";
+		if ( waitBeginSync && graphResources != nullptr ) {
+			graphResources->beginSync( enc );
+		}
+		[enc setComputePipelineState:frameResolvePipe_];
+		[enc setBytes:&cb length:sizeof( cb ) atIndex:0];
+		[enc setTexture:srcTex atIndex:0];
+		[enc setTexture:depthTex atIndex:1];
+		[enc setTexture:motionTex atIndex:2];
+		[enc setTexture:safePrevHist atIndex:3];
+		[enc setTexture:safePrevDepth atIndex:4];
+		[enc setTexture:outTaaTex atIndex:5];
+		[enc setTexture:nextHistoryTex atIndex:6];
+		[enc setTexture:nextPrevDepthTex atIndex:7];
+		const MTLSize tg = MTLSizeMake( 16u, 16u, 1u );
+		const MTLSize tgGrid = MTLSizeMake( ( tw + 15u ) / 16u, ( th + 15u ) / 16u, 1u );
+		[enc dispatchThreadgroups:tgGrid threadsPerThreadgroup:tg];
+		if ( signalEndSync && graphResources != nullptr ) {
+			graphResources->endSync( enc );
+		}
+		[enc endEncoding];
+		return true;
+	}
+
 	// Encodes Checkerboard TAA Resolve + Decoupled Native-4K Composite.
 	// When targeting an external swapchain texture, both passes fuse into ONE compute encoder;
 	// when targeting the aliased internal displayOutput_, an MTLEvent cleanly transitions the
@@ -955,6 +1002,7 @@ private:
 			return true;
 		};
 		if ( !makeCompute( cbLib, @"checkerboardTAAResolve", cbResolvePipe_ ) ||
+			 !makeCompute( cbLib, @"checkerboardFrameResolveToTarget", frameResolvePipe_ ) ||
 			 !makeCompute( cbLib, @"compositeNative4K", composite4KPipe_ ) ||
 			 !nearest_.initialize( hizLib, makeCompute ) ||
 			 !makeCompute( hizLib, @"hiZReflectKernel", hiZReflectPipe_ ) ||
@@ -1205,6 +1253,7 @@ private:
 	id<MTLRenderPipelineState> cbRenderPipe_ = nil;
 	id<MTLRenderPipelineState> cbExtractTilePipe_ = nil;
 	id<MTLComputePipelineState> cbResolvePipe_ = nil;
+	id<MTLComputePipelineState> frameResolvePipe_ = nil;
 	id<MTLComputePipelineState> composite4KPipe_ = nil;
 	DepthPyramid nearest_;
 	id<MTLComputePipelineState> hiZReflectPipe_ = nil;

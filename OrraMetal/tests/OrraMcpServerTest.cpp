@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <limits>
@@ -235,9 +236,9 @@ void testServerDualEraToolsPromptsResourcesCompletion() {
 	Workspace ws = Workspace::discover();
 	Server server( ws, "/bin/false" );
 
-	// 1. Validate all 25 static tool definitions (ported + expanded from toolDefinitionsFitWhatClientsAccept).
+	// 1. Validate all 29 static tool definitions (ported + expanded from toolDefinitionsFitWhatClientsAccept).
 	const auto& tools = server.staticTools();
-	CHECK( tools.size() == 25 );
+	CHECK( tools.size() == 29 );
 	std::set<std::string> names;
 	std::vector<std::string> alwaysLoad;
 	for ( const auto& t : tools ) {
@@ -355,6 +356,241 @@ void testServerDualEraToolsPromptsResourcesCompletion() {
 	CHECK( ( *scaffCall )["result"]["structuredContent"]["files"][0]["written"].boolValue() == std::optional<bool>( false ) );
 }
 
+void testWave1SubsystemMcpTools() {
+	namespace fs = std::filesystem;
+	Workspace ws = Workspace::discover();
+	Server server( ws, "/bin/false" );
+
+	std::error_code ec;
+	const fs::path tmpDir = fs::temp_directory_path( ec ) / ( "orra-mcp-wave1-test-" + std::to_string( ::getpid() ) );
+	fs::remove_all( tmpDir, ec );
+	fs::create_directories( tmpDir, ec );
+
+	auto writeStr = []( const fs::path& p, std::string_view s ) {
+		std::ofstream ofs( p, std::ios::binary | std::ios::trunc );
+		ofs.write( s.data(), static_cast<std::streamsize>( s.size() ) );
+	};
+
+	// 1. import_asset: valid glTF 2.0 triangle + material, plus missing & corrupt negative controls.
+	{
+		const float verts[9] = { 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f };
+		std::vector<uint8_t> raw( sizeof( verts ) );
+		std::memcpy( raw.data(), verts, sizeof( verts ) );
+		const std::string b64 = base64Encode( raw );
+		const std::string gltfJson =
+			std::string( R"({"asset":{"version":"2.0","generator":"orra-mcp-test"},"buffers":[{"byteLength":36,"uri":"data:application/octet-stream;base64,)" ) +
+			b64 +
+			R"("}],"bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":36}],"accessors":[{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3"}],"materials":[{"name":"ProbeStone","pbrMetallicRoughness":{"metallicFactor":0.1,"roughnessFactor":0.6}}],"meshes":[{"name":"ProbeTri","primitives":[{"attributes":{"POSITION":0},"material":0}]}]})";
+		const fs::path gltfPath = tmpDir / "probe_tri.gltf";
+		writeStr( gltfPath, gltfJson );
+
+		auto okRes = server.respond( "tools/call", Json::pairs( {
+			{ "_meta", modernMeta() },
+			{ "name", "import_asset" },
+			{ "arguments", Json::pairs( { { "path", gltfPath.string() } } ) },
+		} ), 101, nullptr );
+		CHECK( okRes.has_value() );
+		if ( okRes ) {
+			const Json& r = ( *okRes )["result"];
+			CHECK( r["isError"].boolValue() == std::optional<bool>( false ) );
+			const Json& sc = r["structuredContent"];
+			CHECK( sc["ok"].boolValue() == std::optional<bool>( true ) );
+			CHECK( sc["provenance"]["sha256"].stringValue().value_or( "" ).size() == 64u );
+			CHECK( sc["counts"]["meshes"].intValue() == std::optional<int64_t>( 1 ) );
+			CHECK( sc["counts"]["vertices"].intValue() == std::optional<int64_t>( 3 ) );
+			CHECK( sc["counts"]["materials"].intValue() == std::optional<int64_t>( 1 ) );
+			CHECK( sc["meshes"][0]["name"].stringValue() == std::optional<std::string>( "ProbeTri" ) );
+		}
+
+		auto missRes = server.respond( "tools/call", Json::pairs( {
+			{ "_meta", modernMeta() },
+			{ "name", "import_asset" },
+			{ "arguments", Json::pairs( { { "path", ( tmpDir / "does_not_exist.glb" ).string() } } ) },
+		} ), 102, nullptr );
+		CHECK( missRes.has_value() );
+		if ( missRes ) {
+			CHECK( ( *missRes )["result"]["isError"].boolValue() == std::optional<bool>( true ) );
+			CHECK( ( *missRes )["result"]["structuredContent"]["ok"].boolValue() == std::optional<bool>( false ) );
+			CHECK( !( *missRes )["result"]["structuredContent"]["error_code"].stringValue().value_or( "" ).empty() );
+		}
+
+		const fs::path badGlb = tmpDir / "corrupt.glb";
+		writeStr( badGlb, "NOT_A_VALID_GLB_FILE_0123456789" );
+		auto badRes = server.respond( "tools/call", Json::pairs( {
+			{ "_meta", modernMeta() },
+			{ "name", "import_asset" },
+			{ "arguments", Json::pairs( { { "path", badGlb.string() } } ) },
+		} ), 103, nullptr );
+		CHECK( badRes.has_value() );
+		if ( badRes ) {
+			CHECK( ( *badRes )["result"]["isError"].boolValue() == std::optional<bool>( true ) );
+			CHECK( ( *badRes )["result"]["structuredContent"]["ok"].boolValue() == std::optional<bool>( false ) );
+		}
+	}
+
+	// 2. compile_material_graph: valid layered PBR graph + OSL rejection negative control.
+	{
+		const std::string validGraph = R"({
+			"schema_version": 1,
+			"name": "mcp_pbr_probe",
+			"nodes": [
+				{ "id": "base_ggx", "kind": "MicrofacetGGX", "params": { "base_color": [0.7, 0.55, 0.45], "roughness": 0.35, "metallic": 0.1, "ior": 1.5 } },
+				{ "id": "coat", "kind": "ClearcoatSlab", "params": { "ior": 1.5, "roughness": 0.08, "weight": 0.6 } },
+				{ "id": "layered", "kind": "SlabOver", "inputs": { "top": "coat", "bottom": "base_ggx" } },
+				{ "id": "out", "kind": "PhysicalCouplingOutput", "inputs": { "bsdf": "layered" }, "params": { "friction": 0.55, "restitution": 0.1 } }
+			]
+		})";
+		auto okRes = server.respond( "tools/call", Json::pairs( {
+			{ "_meta", modernMeta() },
+			{ "name", "compile_material_graph" },
+			{ "arguments", Json::pairs( { { "graph_json", validGraph }, { "include_source", true } } ) },
+		} ), 104, nullptr );
+		CHECK( okRes.has_value() );
+		if ( okRes ) {
+			const Json& r = ( *okRes )["result"];
+			CHECK( r["isError"].boolValue() == std::optional<bool>( false ) );
+			const Json& sc = r["structuredContent"];
+			CHECK( sc["ok"].boolValue() == std::optional<bool>( true ) );
+			CHECK( sc["osl_check_passed"].boolValue() == std::optional<bool>( true ) );
+			CHECK( sc["white_furnace"]["passed"].boolValue() == std::optional<bool>( true ) );
+			CHECK( sc["content_sha256"].stringValue().value_or( "" ).size() == 64u );
+			CHECK( sc["metal_source"].stringValue().value_or( "" ).find( "evalMaterial_" ) != std::string::npos );
+		}
+
+		const std::string oslGraph = R"({
+			"schema_version": 1,
+			"name": "mcp_osl_reject",
+			"nodes": [
+				{ "id": "evil_osl", "kind": "OslScript" },
+				{ "id": "base", "kind": "DiffuseLambert", "params": { "albedo": [0.5, 0.5, 0.5] } },
+				{ "id": "out", "kind": "PhysicalCouplingOutput", "inputs": { "bsdf": "base" } }
+			]
+		})";
+		auto oslRes = server.respond( "tools/call", Json::pairs( {
+			{ "_meta", modernMeta() },
+			{ "name", "compile_material_graph" },
+			{ "arguments", Json::pairs( { { "graph_json", oslGraph } } ) },
+		} ), 105, nullptr );
+		CHECK( oslRes.has_value() );
+		if ( oslRes ) {
+			const Json& r = ( *oslRes )["result"];
+			CHECK( r["isError"].boolValue() == std::optional<bool>( true ) );
+			const Json& sc = r["structuredContent"];
+			CHECK( sc["ok"].boolValue() == std::optional<bool>( false ) );
+			CHECK( sc["osl_rejected"].boolValue() == std::optional<bool>( true ) );
+			CHECK( sc["error_code"].stringValue() == std::optional<std::string>( "ForbiddenOslNode" ) );
+		}
+	}
+
+	// 3. compile_script: valid OrraScript module + exact file:line:col type-error diagnostic.
+	{
+		const std::string validScript =
+			"const K_TWO: int = 1 + 1;\n"
+			"struct Pair { a: int, b: int }\n"
+			"fn add_scaled(x: int, y: int) -> int {\n"
+			"    return x + y * K_TWO;\n"
+			"}\n";
+		auto okRes = server.respond( "tools/call", Json::pairs( {
+			{ "_meta", modernMeta() },
+			{ "name", "compile_script" },
+			{ "arguments", Json::pairs( { { "source", validScript }, { "file_name", "probe_ok.os" } } ) },
+		} ), 106, nullptr );
+		CHECK( okRes.has_value() );
+		if ( okRes ) {
+			const Json& r = ( *okRes )["result"];
+			CHECK( r["isError"].boolValue() == std::optional<bool>( false ) );
+			const Json& sc = r["structuredContent"];
+			CHECK( sc["ok"].boolValue() == std::optional<bool>( true ) );
+			CHECK( sc["diagnostic_count"].intValue() == std::optional<int64_t>( 0 ) );
+			CHECK( sc["counts"]["functions"].intValue() == std::optional<int64_t>( 1 ) );
+			CHECK( sc["counts"]["vm_bytecode_ops"].intValue().value_or( 0 ) > 0 );
+		}
+
+		const std::string badScript =
+			"fn broken(x: int) -> int {\n"
+			"    return \"not_an_int\";\n"
+			"}\n";
+		auto badRes = server.respond( "tools/call", Json::pairs( {
+			{ "_meta", modernMeta() },
+			{ "name", "compile_script" },
+			{ "arguments", Json::pairs( { { "source", badScript }, { "file_name", "probe_err.os" } } ) },
+		} ), 107, nullptr );
+		CHECK( badRes.has_value() );
+		if ( badRes ) {
+			const Json& r = ( *badRes )["result"];
+			CHECK( r["isError"].boolValue() == std::optional<bool>( true ) );
+			const Json& sc = r["structuredContent"];
+			CHECK( sc["ok"].boolValue() == std::optional<bool>( false ) );
+			CHECK( sc["diagnostic_count"].intValue().value_or( 0 ) >= 1 );
+			CHECK( sc["diagnostics"][0]["file"].stringValue() == std::optional<std::string>( "probe_err.os" ) );
+			CHECK( sc["diagnostics"][0]["line"].intValue().value_or( 0 ) >= 2 );
+			CHECK( sc["diagnostics"][0]["col"].intValue().value_or( 0 ) >= 1 );
+		}
+	}
+
+	// 4. inspect_font: real macOS SFNT font inspection + missing/corrupt negative controls.
+	{
+		std::string fontPath;
+		for ( const char* cand : { "/System/Library/Fonts/Supplemental/Arial.ttf", "/System/Library/Fonts/Geneva.ttf" } ) {
+			if ( fs::is_regular_file( cand, ec ) ) {
+				fontPath = cand;
+				break;
+			}
+		}
+		if ( !fontPath.empty() ) {
+			auto okRes = server.respond( "tools/call", Json::pairs( {
+				{ "_meta", modernMeta() },
+				{ "name", "inspect_font" },
+				{ "arguments", Json::pairs( {
+					{ "path", fontPath },
+					{ "sample_text", "AV To fi fl OrraMetal" },
+					{ "font_size_px", 24.0 },
+				} ) },
+			} ), 108, nullptr );
+			CHECK( okRes.has_value() );
+			if ( okRes ) {
+				const Json& r = ( *okRes )["result"];
+				CHECK( r["isError"].boolValue() == std::optional<bool>( false ) );
+				const Json& sc = r["structuredContent"];
+				CHECK( sc["ok"].boolValue() == std::optional<bool>( true ) );
+				CHECK( sc["sfnt"]["table_count"].intValue().value_or( 0 ) >= 6 );
+				CHECK( sc["metrics"]["units_per_em"].intValue().value_or( 0 ) > 0 );
+				CHECK( sc["metrics"]["num_glyphs"].intValue().value_or( 0 ) > 0 );
+				CHECK( sc["shaping"]["glyph_count"].intValue().value_or( 0 ) > 0 );
+				CHECK( sc["shaping"]["total_width_px"].doubleValue().value_or( 0.0 ) > 0.0 );
+			}
+		}
+
+		auto missRes = server.respond( "tools/call", Json::pairs( {
+			{ "_meta", modernMeta() },
+			{ "name", "inspect_font" },
+			{ "arguments", Json::pairs( { { "path", ( tmpDir / "missing.ttf" ).string() } } ) },
+		} ), 109, nullptr );
+		CHECK( missRes.has_value() );
+		if ( missRes ) {
+			CHECK( ( *missRes )["result"]["isError"].boolValue() == std::optional<bool>( true ) );
+			CHECK( ( *missRes )["result"]["structuredContent"]["ok"].boolValue() == std::optional<bool>( false ) );
+			CHECK( ( *missRes )["result"]["structuredContent"]["error_code"].stringValue() == std::optional<std::string>( "FileNotFound" ) );
+		}
+
+		const fs::path badFont = tmpDir / "corrupt.ttf";
+		writeStr( badFont, "NOT_A_VALID_SFNT_FONT_HEADER_0123456789" );
+		auto badRes = server.respond( "tools/call", Json::pairs( {
+			{ "_meta", modernMeta() },
+			{ "name", "inspect_font" },
+			{ "arguments", Json::pairs( { { "path", badFont.string() } } ) },
+		} ), 110, nullptr );
+		CHECK( badRes.has_value() );
+		if ( badRes ) {
+			CHECK( ( *badRes )["result"]["isError"].boolValue() == std::optional<bool>( true ) );
+			CHECK( ( *badRes )["result"]["structuredContent"]["ok"].boolValue() == std::optional<bool>( false ) );
+			CHECK( ( *badRes )["result"]["structuredContent"]["error_code"].stringValue() == std::optional<std::string>( "InvalidSignature" ) );
+		}
+	}
+
+	fs::remove_all( tmpDir, ec );
+}
+
 } // namespace
 
 int main() {
@@ -364,6 +600,7 @@ int main() {
 	testStagePathStepsAndEvents();
 	testEngineMethodSchemaGeneration();
 	testServerDualEraToolsPromptsResourcesCompletion();
+	testWave1SubsystemMcpTools();
 
 	if ( gFailures > 0 ) {
 		std::fprintf( stderr, "OrraMcpServerTest: %d FAILURE(S)\n", gFailures );

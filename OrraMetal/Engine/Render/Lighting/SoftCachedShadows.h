@@ -10,9 +10,13 @@
 // Features:
 //  - PCSS blocker search + proportional penumbra estimation using rotated
 //    Vogel-disk Poisson samples (razor-sharp at contact, soft at height)
-//  - Compact 8-byte VsmPageTableEntry & physical page atlas (64 x 128x128
-//    R32F = 4.0 MiB -> >40x smaller than UE 5.9 VSM!), proving 0 static
-//    page redraws when only dynamic actors move
+//  - Compact 8-byte VsmPageTableEntry + dynamically scalable multi-slice
+//    MTLTextureType2DArray physical page pool (default 1,024 pages,
+//    configurable up to 65,534 pages via mirrored JSON config with zero
+//    64-page hardcoded ceiling and demand-grown slices!)
+//  - GPU screen-depth -> virtual page request bitmap + priority feedback
+//    table driving O(1) free-list + LRU/priority physical page allocation
+//  - Selective dirty-instance page invalidation integrated with GpuScene bounds
 //  - Beer-Lambert colored transmissive shadow maps (stained glass / foliage)
 //  - 4-harmonic Fejer-windowed half-range cosine Fourier Opacity Maps (FOM)
 //    in RGBA16F: mathematically guaranteed monotonic transmittance with depth!
@@ -59,6 +63,7 @@ namespace lighting {
 using ShF2 = float2;
 using ShF3 = float3;
 using ShF4 = float4;
+using ShF4x4 = float4x4;
 using ShU4 = uint4;
 #define ORRA_SH_CONST constant
 #define ORRA_SH_THREAD thread
@@ -66,6 +71,7 @@ using ShU4 = uint4;
 using ShF2 = simd_float2;
 using ShF3 = simd_float3;
 using ShF4 = simd_float4;
+using ShF4x4 = simd_float4x4;
 using ShU4 = simd_uint4;
 #define ORRA_SH_CONST inline constexpr
 #define ORRA_SH_THREAD
@@ -151,7 +157,7 @@ static_assert( sizeof( ShadowEvalResult ) == 32, "ShadowEvalResult must be 32 by
 
 // Shared shadow uniforms (64 bytes).
 struct ShadowUniforms {
-	ShU4 vsmDims;	   // x = virtualPagesDim, y = pageTexelDim, z = physPagesX, w = physPagesY
+	ShU4 vsmDims;	   // x = virtualPagesDim, y = pageTexelDim, z = slicePagesX, w = slicePagesY
 	ShU4 mapAndCounts; // x = transMapDim, y = fomMapDim, z = casterCount, w = queryOrJobCount
 	ShF4 pcssParams;   // x = lightSizeUv, y = depthBias, z = blockerSamples, w = pcfSamples
 	ShF4 modeParams;   // x = isPerspective (1/0), y = nearDepth, z = fomHarmonics (4), w = enableFom (1/0)
@@ -174,6 +180,29 @@ struct ShadowGridHeader {
 	ShU4 coarseAndOverflow;		  // x = overflowCellCount, y = hasCoarseFallback (1/0), z = 0, w = 0
 };
 static_assert( sizeof( ShadowGridHeader ) == 64, "ShadowGridHeader must be 64 bytes" );
+
+enum VsmFeedbackFlag : uint32_t {
+	kVsmFeedbackNone = 0u,
+	kVsmFeedbackDepthReversed = 1u << 0u,
+};
+
+// 160-Byte Uniforms for GPU Screen-Depth -> Virtual Page Request Bitmap + Priority Feedback.
+struct alignas( 16 ) VsmPageFeedbackUniforms {
+	ShF4x4 invCameraViewProj;	 // 64 B: screen clip NDC -> world position (cm)
+	ShF4x4 lightViewProj;		 // 64 B: world position (cm) -> light clip space
+	ShU4 dimsAndFlags;			 // x = screenW, y = screenH, z = virtualPagesDim, w = VsmFeedbackFlag
+	ShF4 cameraPosAndPriority;	 // xyz = camera world pos (cm), w = priorityScaleCm (e.g. 500000.0)
+};
+static_assert( sizeof( VsmPageFeedbackUniforms ) == 160, "VsmPageFeedbackUniforms must be 160 bytes" );
+
+// 16-Byte Uniforms for zero-loss multi-slice VSM physical pool expansion copy kernel.
+struct VsmPoolCopyUniforms {
+	uint32_t sliceWidth;
+	uint32_t sliceHeight;
+	uint32_t sliceCount;
+	uint32_t pad0;
+};
+static_assert( sizeof( VsmPoolCopyUniforms ) == 16, "VsmPoolCopyUniforms must be 16 bytes" );
 
 // ============================================================================
 // Shared Portable Math: Vogel Disk, Beer-Lambert, & Fejer-Monotonic FOM

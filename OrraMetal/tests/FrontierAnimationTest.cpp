@@ -1442,35 +1442,28 @@ void testCrowdAnimBatcher( const HumanoidRig& hr, const CrowdAnimBatcherConfig& 
 }
 
 // ============================================================================
-// Proof 7: Apple M5 Max 18-Core Memory & Latency Scorecard vs UE 5.9
+// Proof 7: Standalone Memory Budget & Latency Scorecard
 // ============================================================================
 void printScorecard( const Scorecard& sc ) {
 	const auto& topo = engine::core::cpuTopology();
-	// Reference UE 5.9 budgets (documented shipping baseline):
-	//   - UE 5.9 PoseSearch Motion Matching (30 min multi-gait DB + clips): ~96 MiB (98,304 KiB)
-	//   - UE 5.9 AnimGraph Class + VM Bytecode + Instance (per complex loco graph): ~256 KiB
-	//   - UE 5.9 1,024 SkeletalMeshComponents + UAnimInstances (~200 KiB/char): ~200 MiB (204,800 KiB)
-	constexpr double kUeLmmBytes = 96.0 * 1024.0 * 1024.0;
-	constexpr double kUeAnimGraphBytes = 256.0 * 1024.0;
-	constexpr double kUeCrowd1024Bytes = 200.0 * 1024.0 * 1024.0;
+	constexpr size_t kMaxLmmBytes = 2u * 1024u * 1024u;
+	constexpr size_t kMaxAnimGraphBytes = 12u * 1024u;
+	constexpr size_t kMaxCrowd1024Bytes = 2u * 1024u * 1024u;
 
-	const double lmmRatio = kUeLmmBytes / double( std::max<size_t>( 1u, sc.lmmNetworkBytes ) );
-	const double graphRatio = kUeAnimGraphBytes / double( std::max<size_t>( 1u, sc.animGraphBytes ) );
-	const double crowdRatio = kUeCrowd1024Bytes / double( std::max<size_t>( 1u, sc.crowd1024Bytes ) );
-
-	require( lmmRatio >= 50.0, "LMM memory ratio vs UE 5.9 must be >= 50x!" );
-	require( graphRatio >= 20.0, "AnimGraph memory ratio vs UE 5.9 must be >= 20x!" );
-	require( crowdRatio >= 100.0, "1,024-char Crowd memory ratio vs UE 5.9 must be >= 100x!" );
+	require( sc.lmmNetworkBytes > 0u && sc.lmmNetworkBytes <= kMaxLmmBytes,
+			 "LMM memory exceeded standalone 2 MiB budget" );
+	require( sc.animGraphBytes > 0u && sc.animGraphBytes <= kMaxAnimGraphBytes,
+			 "AnimGraph memory exceeded standalone 12 KiB budget" );
+	require( sc.crowd1024Bytes > 0u && sc.crowd1024Bytes <= kMaxCrowd1024Bytes,
+			 "1,024-char Crowd memory exceeded standalone 2 MiB budget" );
 
 	std::printf( "\n================ OrraMetal Frontier Animation Scorecard (Apple M5 Max %uC: %uS + %uP) "
 				 "================\n",
 				 topo.totalCores, topo.superCores, topo.perfCores );
-	std::printf( "  1. Compiled AnimGraph Tape:   %6.2f KiB vs UE 5.9 ~256 KiB  (%6.1fx smaller) | eval %.2f "
-				 "us | 0 allocs\n",
-				 double( sc.animGraphBytes ) / 1024.0, graphRatio, sc.animGraphUs );
-	std::printf( "  2. Learned Motion Matching:   %6.2f KiB vs UE 5.9  ~96 MiB  (%6.0fx smaller) | step %.2f "
-				 "us (p99 %.2f us) | err %.2f deg\n",
-				 double( sc.lmmNetworkBytes ) / 1024.0, lmmRatio, sc.lmmStepP50Us, sc.lmmStepP99Us,
+	std::printf( "  1. Compiled AnimGraph Tape:   %6.2f KiB (<= 12 KiB) | eval %.2f us | 0 allocs\n",
+				 double( sc.animGraphBytes ) / 1024.0, sc.animGraphUs );
+	std::printf( "  2. Learned Motion Matching:   %6.2f KiB (<= 2 MiB)  | step %.2f us (p99 %.2f us) | err %.2f deg\n",
+				 double( sc.lmmNetworkBytes ) / 1024.0, sc.lmmStepP50Us, sc.lmmStepP99Us,
 				 sc.lmmMeanAngleErrDeg );
 	std::printf( "  3. Foot-Lock / Stride / Ori:  drift %.4f mm (neg %.1f mm) | 0.5x/1.4x stride | 45 deg "
 				 "chest locked | 0 allocs\n",
@@ -1478,9 +1471,9 @@ void printScorecard( const Scorecard& sc ) {
 	std::printf( "  4. Vault & Synced Parry:      0.65m rail %.4f mm | 1.45m wall %.4f mm | 2-actor parry sep "
 				 "%.4f mm | 0 allocs\n",
 				 sc.vaultLowRailErrMm, sc.vaultHighWallErrMm, sc.parryBladeSepMm );
-	std::printf( "  5. 1,024-Char 4-Tier Crowd:   %6.2f KiB vs UE 5.9 ~200 MiB  (%6.1fx smaller) | 18T %.1f us "
+	std::printf( "  5. 1,024-Char 4-Tier Crowd:   %6.2f KiB (<= 2 MiB)  | 18T %.1f us "
 				 "(p99 %.1f us, 1T %.1f us) | Tier3 %.2f ns/char\n",
-				 double( sc.crowd1024Bytes ) / 1024.0, crowdRatio, sc.crowd18TP50Us, sc.crowd18TP99Us,
+				 double( sc.crowd1024Bytes ) / 1024.0, sc.crowd18TP50Us, sc.crowd18TP99Us,
 				 sc.crowd1TUs, sc.tier3NsPerChar );
 	std::printf( "============================================================================================="
 				 "========\n" );

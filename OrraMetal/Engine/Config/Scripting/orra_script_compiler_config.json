@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "max_instructions_per_call": 100000,
+  "max_call_depth": 128,
+  "initial_stack_capacity": 2048,
+  "initial_heap_slots": 1024,
+  "max_ast_depth": 256,
+  "enable_constant_folding": true,
+  "enable_dead_jump_elimination": true,
+  "trap_on_non_finite_float": true,
+  "preserve_live_state_on_hot_reload": true
+}

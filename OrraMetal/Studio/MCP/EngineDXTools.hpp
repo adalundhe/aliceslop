@@ -6,9 +6,16 @@
 #include "Wire.hpp"
 #include "Workspace.hpp"
 
+#include "Engine/Import/StandardAssetImporters.hpp"
+#include "Engine/Materials/MaterialGraphCompiler.hpp"
+#include "Engine/Scripting/OrraScriptCompiler.hpp"
+#include "Engine/UI/FontAndTextEngine.hpp"
+
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 #include <filesystem>
 #include <functional>
@@ -44,6 +51,10 @@ struct EngineDXHooks {
 	HookFn scaffold;
 	HookFn dag;
 	HookFn suite;
+	HookFn importAsset;
+	HookFn compileMaterialGraph;
+	HookFn compileScript;
+	HookFn inspectFont;
 
 	static EngineDXHooks& global() noexcept {
 		static EngineDXHooks instance{};
@@ -52,9 +63,63 @@ struct EngineDXHooks {
 };
 
 // ============================================================================
-// 12 Engine DX MCP Tools (Pure C++20 Native + CLI-Backed + Hook Seam)
+// 16 Engine DX MCP Tools (Pure C++20 Native + CLI-Backed + Hook Seam)
 // ============================================================================
 class EngineDXTools {
+	static std::filesystem::path resolveInputPath( const Workspace& ws, std::string_view raw ) {
+		std::filesystem::path p( raw );
+		if ( p.is_absolute() ) {
+			return p;
+		}
+		std::error_code ec;
+		std::filesystem::path underWs( ws.path( std::string( raw ) ) );
+		if ( std::filesystem::exists( underWs, ec ) ) {
+			return underWs;
+		}
+		if ( std::filesystem::exists( p, ec ) ) {
+			return p;
+		}
+		return underWs;
+	}
+
+	static std::string_view fontErrorCodeName( engine::ui::FontErrorCode code ) noexcept {
+		using engine::ui::FontErrorCode;
+		switch ( code ) {
+			case FontErrorCode::None: return "None";
+			case FontErrorCode::FileNotFound: return "FileNotFound";
+			case FontErrorCode::FileTooSmall: return "FileTooSmall";
+			case FontErrorCode::ReadFailure: return "ReadFailure";
+			case FontErrorCode::InvalidSignature: return "InvalidSignature";
+			case FontErrorCode::InvalidTtcFaceIndex: return "InvalidTtcFaceIndex";
+			case FontErrorCode::CorruptHeader: return "CorruptHeader";
+			case FontErrorCode::MissingRequiredTable: return "MissingRequiredTable";
+			case FontErrorCode::CorruptTableBounds: return "CorruptTableBounds";
+			case FontErrorCode::CorruptChecksum: return "CorruptChecksum";
+			case FontErrorCode::UnsupportedCmap: return "UnsupportedCmap";
+			case FontErrorCode::InvalidFontId: return "InvalidFontId";
+			case FontErrorCode::NoActiveFont: return "NoActiveFont";
+			case FontErrorCode::EventDispatchFailed: return "EventDispatchFailed";
+			case FontErrorCode::GpuEncodeFailed: return "GpuEncodeFailed";
+			case FontErrorCode::GpuExecutionFailed: return "GpuExecutionFailed";
+		}
+		return "Unknown";
+	}
+
+	static std::string formatHex64( uint64_t v ) {
+		char buf[32]{};
+		std::snprintf( buf, sizeof( buf ), "0x%016llx", static_cast<unsigned long long>( v ) );
+		return std::string( buf );
+	}
+
+	static int64_t countTextLines( std::string_view text ) noexcept {
+		if ( text.empty() ) return 0;
+		int64_t lines = 1;
+		for ( size_t i = 0; i < text.size(); ++i ) {
+			if ( text[i] == '\n' && i + 1 < text.size() ) ++lines;
+		}
+		return lines;
+	}
+
 	static std::optional<Json> tryRunOrraCli( const Workspace& ws, const std::vector<std::string>& subArgs, double timeoutSec = 30.0 ) {
 		auto tryCli = [&]( const std::string& bin ) -> std::optional<Json> {
 			if ( ::access( bin.c_str(), X_OK ) != 0 ) return std::nullopt;
@@ -1201,7 +1266,674 @@ public:
 		}
 	}
 
-	// ---- Registration of All 12 New DX Tools ----
+	// 13. import_asset (Native engine::importers::StandardAssetImporter)
+	static CallOutcome runImportAsset( CoreServices& svc, const CallContext& ctx ) {
+		if ( auto& h = EngineDXHooks::global().importAsset ) {
+			if ( auto r = h( svc, ctx ) ) return std::move( *r );
+		}
+		auto rawPath = ctx.arguments["path"].stringValue();
+		if ( !rawPath || rawPath->empty() ) {
+			JsonObject errObj;
+			errObj.set( "ok", false );
+			errObj.set( "tool", "import_asset" );
+			errObj.set( "error_code", "InvalidArgument" );
+			errObj.set( "error", "path is required (path to glTF, GLB, USD/USDA/USDC/USDZ, FBX, or Alembic asset)." );
+			ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+			tr.isError = true;
+			return CallOutcome::fromResult( std::move( tr ) );
+		}
+
+		engine::importers::StandardAssetImportersConfig cfg{};
+		{
+			engine::core::ConfigRegistry reg( std::filesystem::path( svc.workspace.path( "OrraMetal" ) ) );
+			if ( auto cfgRes = engine::importers::StandardAssetImportersConfig::loadDefaultConfig( reg ); cfgRes ) {
+				cfg = *cfgRes.value();
+			} else if ( cfgRes.error().code != engine::core::ConfigErrorCode::FileNotFound ) {
+				JsonObject errObj;
+				errObj.set( "ok", false );
+				errObj.set( "tool", "import_asset" );
+				errObj.set( "error_code", "ConfigError" );
+				errObj.set( "error", cfgRes.error().format() );
+				ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+				tr.isError = true;
+				return CallOutcome::fromResult( std::move( tr ) );
+			}
+		}
+
+		const std::filesystem::path resolvedPath = resolveInputPath( svc.workspace, *rawPath );
+		engine::importers::StandardAssetImporter importer( cfg );
+		auto res = importer.importFile( resolvedPath );
+		if ( !res ) {
+			const auto& e = res.error();
+			JsonObject errObj;
+			errObj.set( "ok", false );
+			errObj.set( "tool", "import_asset" );
+			errObj.set( "path", resolvedPath.string() );
+			errObj.set( "error_code", std::string( engine::importers::importErrorCodeName( e.code ) ) );
+			errObj.set( "format", std::string( engine::importers::importFormatName( e.format ) ) );
+			errObj.set( "byte_offset", Json::integer( static_cast<int64_t>( e.byteOffset ) ) );
+			errObj.set( "context", e.context );
+			errObj.set( "error", e.formatError() );
+			ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+			tr.isError = true;
+			return CallOutcome::fromResult( std::move( tr ) );
+		}
+
+		const auto& scene = res.value();
+		int64_t totalPrimitiveRanges = 0;
+		int64_t totalVertices = 0;
+		int64_t totalIndices = 0;
+
+		std::vector<Json> meshesJson;
+		meshesJson.reserve( scene.meshes.size() );
+		for ( const auto& m : scene.meshes ) {
+			totalPrimitiveRanges += static_cast<int64_t>( m.primitiveRanges.size() );
+			totalVertices += static_cast<int64_t>( m.positions.size() );
+			totalIndices += static_cast<int64_t>( m.indices.size() );
+
+			std::vector<Json> rangesJson;
+			rangesJson.reserve( m.primitiveRanges.size() );
+			for ( const auto& pr : m.primitiveRanges ) {
+				JsonObject rObj;
+				rObj.set( "name", pr.name );
+				rObj.set( "first_index", Json::integer( static_cast<int64_t>( pr.firstIndex ) ) );
+				rObj.set( "index_count", Json::integer( static_cast<int64_t>( pr.indexCount ) ) );
+				rObj.set( "first_vertex", Json::integer( static_cast<int64_t>( pr.firstVertex ) ) );
+				rObj.set( "vertex_count", Json::integer( static_cast<int64_t>( pr.vertexCount ) ) );
+				rObj.set( "material_index", Json::integer( static_cast<int64_t>( pr.materialIndex ) ) );
+				rObj.set( "topology_mode", Json::integer( static_cast<int64_t>( pr.topologyMode ) ) );
+				rangesJson.push_back( Json::object( std::move( rObj ) ) );
+			}
+
+			JsonObject mObj;
+			mObj.set( "name", m.name );
+			mObj.set( "material_index", Json::integer( static_cast<int64_t>( m.materialIndex ) ) );
+			mObj.set( "vertex_count", Json::integer( static_cast<int64_t>( m.positions.size() ) ) );
+			mObj.set( "index_count", Json::integer( static_cast<int64_t>( m.indices.size() ) ) );
+			mObj.set( "normal_count", Json::integer( static_cast<int64_t>( m.normals.size() ) ) );
+			mObj.set( "tangent_count", Json::integer( static_cast<int64_t>( m.tangents.size() ) ) );
+			mObj.set( "uv0_count", Json::integer( static_cast<int64_t>( m.uv0.size() ) ) );
+			mObj.set( "skin_weight_count", Json::integer( static_cast<int64_t>( m.skinWeights.size() ) ) );
+			mObj.set( "morph_target_count", Json::integer( static_cast<int64_t>( m.morphTargets.size() ) ) );
+			mObj.set( "primitive_ranges", Json::array( std::move( rangesJson ) ) );
+			meshesJson.push_back( Json::object( std::move( mObj ) ) );
+		}
+
+		std::vector<Json> depsJson;
+		depsJson.reserve( scene.provenance.dependencies.size() );
+		for ( const auto& dep : scene.provenance.dependencies ) {
+			JsonObject dObj;
+			dObj.set( "path_or_uri", dep.pathOrUri );
+			dObj.set( "role", dep.role );
+			dObj.set( "byte_size", Json::integer( static_cast<int64_t>( dep.byteSize ) ) );
+			dObj.set( "sha256", dep.sha256Hex );
+			dObj.set( "embedded", Json::boolean( dep.embedded ) );
+			depsJson.push_back( Json::object( std::move( dObj ) ) );
+		}
+
+		std::vector<Json> matsJson;
+		matsJson.reserve( scene.materials.size() );
+		for ( const auto& mat : scene.materials ) {
+			JsonObject matObj;
+			matObj.set( "name", mat.name );
+			matObj.set( "metallic", Json::number( static_cast<double>( mat.metallicFactor ) ) );
+			matObj.set( "roughness", Json::number( static_cast<double>( mat.roughnessFactor ) ) );
+			matObj.set( "clearcoat", Json::number( static_cast<double>( mat.clearcoatFactor ) ) );
+			matObj.set( "transmission", Json::number( static_cast<double>( mat.transmissionFactor ) ) );
+			matObj.set( "ior", Json::number( static_cast<double>( mat.ior ) ) );
+			matObj.set( "alpha_mode", mat.alphaMode );
+			matObj.set( "double_sided", Json::boolean( mat.doubleSided ) );
+			matsJson.push_back( Json::object( std::move( matObj ) ) );
+		}
+
+		std::vector<Json> skelsJson;
+		skelsJson.reserve( scene.skeletons.size() );
+		for ( const auto& sk : scene.skeletons ) {
+			JsonObject sObj;
+			sObj.set( "name", sk.name );
+			sObj.set( "root_node_index", Json::integer( static_cast<int64_t>( sk.rootNodeIndex ) ) );
+			sObj.set( "joint_count", Json::integer( static_cast<int64_t>( sk.jointNodeIndices.size() ) ) );
+			skelsJson.push_back( Json::object( std::move( sObj ) ) );
+		}
+
+		std::vector<Json> animsJson;
+		animsJson.reserve( scene.animations.size() );
+		for ( const auto& anim : scene.animations ) {
+			JsonObject aObj;
+			aObj.set( "name", anim.name );
+			aObj.set( "duration_sec", Json::number( static_cast<double>( anim.durationSec ) ) );
+			aObj.set( "channel_count", Json::integer( static_cast<int64_t>( anim.channels.size() ) ) );
+			animsJson.push_back( Json::object( std::move( aObj ) ) );
+		}
+
+		std::vector<Json> imgsJson;
+		imgsJson.reserve( scene.images.size() );
+		for ( const auto& img : scene.images ) {
+			JsonObject iObj;
+			iObj.set( "name", img.name );
+			iObj.set( "uri", img.uri );
+			iObj.set( "mime_type", img.mimeType );
+			iObj.set( "byte_size", Json::integer( static_cast<int64_t>( img.bytes.size() ) ) );
+			iObj.set( "sha256", img.contentSha256Hex );
+			imgsJson.push_back( Json::object( std::move( iObj ) ) );
+		}
+
+		JsonObject provObj;
+		provObj.set( "format", std::string( engine::importers::importFormatName( scene.provenance.format ) ) );
+		provObj.set( "format_version", scene.provenance.formatVersion );
+		provObj.set( "generator", scene.provenance.generator );
+		provObj.set( "source_byte_size", Json::integer( static_cast<int64_t>( scene.provenance.sourceByteSize ) ) );
+		provObj.set( "sha256", scene.provenance.sha256Hex );
+		provObj.set( "combined_dependency_sha256", scene.provenance.combinedDependencySha256Hex );
+		provObj.set( "dependency_count", Json::integer( static_cast<int64_t>( scene.provenance.dependencies.size() ) ) );
+		provObj.set( "dependencies", Json::array( std::move( depsJson ) ) );
+
+		JsonObject countsObj;
+		countsObj.set( "meshes", Json::integer( static_cast<int64_t>( scene.meshes.size() ) ) );
+		countsObj.set( "primitive_ranges", Json::integer( totalPrimitiveRanges ) );
+		countsObj.set( "vertices", Json::integer( totalVertices ) );
+		countsObj.set( "indices", Json::integer( totalIndices ) );
+		countsObj.set( "materials", Json::integer( static_cast<int64_t>( scene.materials.size() ) ) );
+		countsObj.set( "nodes", Json::integer( static_cast<int64_t>( scene.nodes.size() ) ) );
+		countsObj.set( "skeletons", Json::integer( static_cast<int64_t>( scene.skeletons.size() ) ) );
+		countsObj.set( "animations", Json::integer( static_cast<int64_t>( scene.animations.size() ) ) );
+		countsObj.set( "hair_grooms", Json::integer( static_cast<int64_t>( scene.hairGrooms.size() ) ) );
+		countsObj.set( "embedded_images", Json::integer( static_cast<int64_t>( scene.images.size() ) ) );
+
+		JsonObject out;
+		out.set( "ok", true );
+		out.set( "tool", "import_asset" );
+		out.set( "path", resolvedPath.string() );
+		out.set( "provenance", Json::object( std::move( provObj ) ) );
+		out.set( "counts", Json::object( std::move( countsObj ) ) );
+		out.set( "meshes", Json::array( std::move( meshesJson ) ) );
+		out.set( "materials", Json::array( std::move( matsJson ) ) );
+		out.set( "skeletons", Json::array( std::move( skelsJson ) ) );
+		out.set( "animations", Json::array( std::move( animsJson ) ) );
+		out.set( "embedded_images", Json::array( std::move( imgsJson ) ) );
+		return CallOutcome::fromResult( ToolResult::value( Json::object( std::move( out ) ) ) );
+	}
+
+	// 14. compile_material_graph (Native engine::materials::graph::MaterialGraphCompiler)
+	static CallOutcome runCompileMaterialGraph( CoreServices& svc, const CallContext& ctx ) {
+		if ( auto& h = EngineDXHooks::global().compileMaterialGraph ) {
+			if ( auto r = h( svc, ctx ) ) return std::move( *r );
+		}
+		auto pathArg = ctx.arguments["path"].stringValue();
+		auto jsonArg = ctx.arguments["graph_json"].stringValue();
+		const bool includeSource = ctx.arguments["include_source"].boolValue().value_or( true );
+
+		std::string jsonText;
+		std::string sourceLabel;
+		if ( jsonArg && !jsonArg->empty() ) {
+			jsonText = *jsonArg;
+			sourceLabel = ( pathArg && !pathArg->empty() ) ? *pathArg : std::string( "<inline_graph.json>" );
+		} else if ( pathArg && !pathArg->empty() ) {
+			const std::filesystem::path resolvedPath = resolveInputPath( svc.workspace, *pathArg );
+			sourceLabel = resolvedPath.string();
+			auto txt = readTextFile( sourceLabel );
+			if ( !txt ) {
+				JsonObject errObj;
+				errObj.set( "ok", false );
+				errObj.set( "tool", "compile_material_graph" );
+				errObj.set( "source", sourceLabel );
+				errObj.set( "error_code", "IoError" );
+				errObj.set( "osl_rejected", false );
+				errObj.set( "error", "Failed to read material graph JSON file: " + sourceLabel );
+				ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+				tr.isError = true;
+				return CallOutcome::fromResult( std::move( tr ) );
+			}
+			jsonText = std::move( *txt );
+		} else {
+			JsonObject errObj;
+			errObj.set( "ok", false );
+			errObj.set( "tool", "compile_material_graph" );
+			errObj.set( "error_code", "InvalidArgument" );
+			errObj.set( "osl_rejected", false );
+			errObj.set( "error", "Provide either 'path' (material graph JSON file) or 'graph_json' (inline JSON text)." );
+			ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+			tr.isError = true;
+			return CallOutcome::fromResult( std::move( tr ) );
+		}
+
+		engine::materials::graph::MaterialGraphCompilerConfig cfg{};
+		{
+			engine::core::ConfigRegistry reg( std::filesystem::path( svc.workspace.path( "OrraMetal" ) ) );
+			if ( auto cfgRes = engine::materials::graph::MaterialGraphCompilerConfig::loadDefaultConfig( reg ); cfgRes ) {
+				cfg = *cfgRes.value();
+			} else if ( cfgRes.error().code != engine::core::ConfigErrorCode::FileNotFound ) {
+				JsonObject errObj;
+				errObj.set( "ok", false );
+				errObj.set( "tool", "compile_material_graph" );
+				errObj.set( "source", sourceLabel );
+				errObj.set( "error_code", "ConfigError" );
+				errObj.set( "osl_rejected", false );
+				errObj.set( "error", cfgRes.error().format() );
+				ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+				tr.isError = true;
+				return CallOutcome::fromResult( std::move( tr ) );
+			}
+		}
+
+		auto res = engine::materials::graph::MaterialGraphCompiler::compileJson( jsonText, cfg, sourceLabel );
+		if ( !res ) {
+			const auto& d = res.error();
+			const bool oslRejected = ( d.code == engine::materials::graph::GraphErrorCode::ForbiddenOslNode );
+			JsonObject errObj;
+			errObj.set( "ok", false );
+			errObj.set( "tool", "compile_material_graph" );
+			errObj.set( "source", sourceLabel );
+			errObj.set( "error_code", std::string( engine::materials::graph::graphErrorCodeName( d.code ) ) );
+			errObj.set( "node_path", d.nodePath );
+			errObj.set( "osl_rejected", Json::boolean( oslRejected ) );
+			errObj.set( "error", d.format() );
+			ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+			tr.isError = true;
+			return CallOutcome::fromResult( std::move( tr ) );
+		}
+
+		const auto& compiled = res.value();
+		JsonObject entriesObj;
+		entriesObj.set( "eval_function", compiled.evalFunctionName );
+		entriesObj.set( "tile_kernel", compiled.kernelFunctionName );
+		entriesObj.set( "vis_primary_kernel", compiled.visPrimaryKernelName );
+		entriesObj.set( "vis_overflow_kernel", compiled.visOverflowKernelName );
+
+		JsonObject statsObj;
+		statsObj.set( "total_node_count", Json::integer( static_cast<int64_t>( compiled.totalNodeCount ) ) );
+		statsObj.set( "live_node_count", Json::integer( static_cast<int64_t>( compiled.liveNodeCount ) ) );
+		statsObj.set( "texture_slot_count", Json::integer( static_cast<int64_t>( compiled.textureSlotCount ) ) );
+		statsObj.set( "uses_textures", Json::boolean( compiled.usesTextures ) );
+		statsObj.set( "metal_source_bytes", Json::integer( static_cast<int64_t>( compiled.metalSource.size() ) ) );
+		statsObj.set( "metal_source_lines", Json::integer( countTextLines( compiled.metalSource ) ) );
+
+		std::vector<Json> slotsJson;
+		slotsJson.reserve( compiled.requiredTextureSlots.size() );
+		for ( uint32_t slot : compiled.requiredTextureSlots ) {
+			slotsJson.push_back( Json::integer( static_cast<int64_t>( slot ) ) );
+		}
+
+		JsonObject wfObj;
+		wfObj.set( "passed", Json::boolean( compiled.whiteFurnace.passed ) );
+		wfObj.set( "evaluated_probes", Json::integer( static_cast<int64_t>( compiled.whiteFurnace.evaluatedProbes ) ) );
+		wfObj.set( "evaluated_angles", Json::integer( static_cast<int64_t>( compiled.whiteFurnace.evaluatedAngles ) ) );
+		wfObj.set( "hemisphere_samples_per_angle", Json::integer( static_cast<int64_t>( compiled.whiteFurnace.hemisphereSamplesPerAngle ) ) );
+		wfObj.set( "max_analytical_albedo", Json::number( static_cast<double>( compiled.whiteFurnace.maxAnalyticalAlbedo ) ) );
+		wfObj.set( "max_numerical_albedo", Json::number( static_cast<double>( compiled.whiteFurnace.maxNumericalAlbedo ) ) );
+		wfObj.set( "max_energy_budget_sum", Json::number( static_cast<double>( compiled.whiteFurnace.maxEnergyBudgetSum ) ) );
+		wfObj.set( "min_observed_radiance", Json::number( static_cast<double>( compiled.whiteFurnace.minObservedRadiance ) ) );
+		wfObj.set( "diagnostic", compiled.whiteFurnace.diagnostic );
+
+		JsonObject out;
+		out.set( "ok", true );
+		out.set( "tool", "compile_material_graph" );
+		out.set( "source", sourceLabel );
+		out.set( "graph_name", compiled.graphName );
+		out.set( "sanitized_name", compiled.sanitizedName );
+		out.set( "content_sha256", compiled.contentSha256Hex );
+		out.set( "content_hash64_hex", formatHex64( compiled.contentHash64 ) );
+		out.set( "osl_check_passed", true );
+		out.set( "entry_points", Json::object( std::move( entriesObj ) ) );
+		out.set( "stats", Json::object( std::move( statsObj ) ) );
+		out.set( "required_texture_slots", Json::array( std::move( slotsJson ) ) );
+		out.set( "white_furnace", Json::object( std::move( wfObj ) ) );
+		if ( includeSource ) {
+			out.set( "metal_source", compiled.metalSource );
+		}
+		return CallOutcome::fromResult( ToolResult::value( Json::object( std::move( out ) ) ) );
+	}
+
+	// 15. compile_script (Native engine::scripting::OrraScriptCompiler)
+	static CallOutcome runCompileScript( CoreServices& svc, const CallContext& ctx ) {
+		if ( auto& h = EngineDXHooks::global().compileScript ) {
+			if ( auto r = h( svc, ctx ) ) return std::move( *r );
+		}
+		auto pathArg = ctx.arguments["path"].stringValue();
+		auto srcArg = ctx.arguments["source"].stringValue();
+		auto fileNameArg = ctx.arguments["file_name"].stringValue();
+
+		std::string sourceText;
+		std::string fileLabel;
+		if ( srcArg.has_value() ) {
+			sourceText = *srcArg;
+			if ( fileNameArg && !fileNameArg->empty() ) {
+				fileLabel = *fileNameArg;
+			} else if ( pathArg && !pathArg->empty() ) {
+				fileLabel = *pathArg;
+			} else {
+				fileLabel = "<inline>.os";
+			}
+		} else if ( pathArg && !pathArg->empty() ) {
+			const std::filesystem::path resolvedPath = resolveInputPath( svc.workspace, *pathArg );
+			fileLabel = ( fileNameArg && !fileNameArg->empty() ) ? *fileNameArg : resolvedPath.string();
+			auto txt = readTextFile( resolvedPath.string() );
+			if ( !txt ) {
+				JsonObject errObj;
+				errObj.set( "ok", false );
+				errObj.set( "tool", "compile_script" );
+				errObj.set( "file", resolvedPath.string() );
+				errObj.set( "error_code", "IoError" );
+				errObj.set( "diagnostic_count", Json::integer( 0 ) );
+				errObj.set( "diagnostics", Json::array() );
+				errObj.set( "error", "Failed to read OrraScript source file: " + resolvedPath.string() );
+				ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+				tr.isError = true;
+				return CallOutcome::fromResult( std::move( tr ) );
+			}
+			sourceText = std::move( *txt );
+		} else {
+			JsonObject errObj;
+			errObj.set( "ok", false );
+			errObj.set( "tool", "compile_script" );
+			errObj.set( "error_code", "InvalidArgument" );
+			errObj.set( "diagnostic_count", Json::integer( 0 ) );
+			errObj.set( "diagnostics", Json::array() );
+			errObj.set( "error", "Provide either 'path' (OrraScript .os file) or 'source' (inline OrraScript code)." );
+			ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+			tr.isError = true;
+			return CallOutcome::fromResult( std::move( tr ) );
+		}
+
+		engine::scripting::OrraScriptCompilerConfig cfg{};
+		{
+			engine::core::ConfigRegistry reg( std::filesystem::path( svc.workspace.path( "OrraMetal" ) ) );
+			if ( auto cfgRes = engine::scripting::OrraScriptCompilerConfig::loadDefaultConfig( reg ); cfgRes ) {
+				cfg = *cfgRes.value();
+			} else if ( cfgRes.error().code != engine::core::ConfigErrorCode::FileNotFound ) {
+				JsonObject errObj;
+				errObj.set( "ok", false );
+				errObj.set( "tool", "compile_script" );
+				errObj.set( "file", fileLabel );
+				errObj.set( "error_code", "ConfigError" );
+				errObj.set( "diagnostic_count", Json::integer( 0 ) );
+				errObj.set( "diagnostics", Json::array() );
+				errObj.set( "error", cfgRes.error().format() );
+				ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+				tr.isError = true;
+				return CallOutcome::fromResult( std::move( tr ) );
+			}
+		}
+
+		engine::scripting::OrraScriptCompiler compiler( cfg );
+		const auto compiled = compiler.compile( sourceText, fileLabel );
+
+		std::vector<Json> diagsJson;
+		diagsJson.reserve( compiled.diagnostics.size() );
+		for ( const auto& d : compiled.diagnostics ) {
+			JsonObject dObj;
+			dObj.set( "file", d.file );
+			dObj.set( "line", Json::integer( static_cast<int64_t>( d.line ) ) );
+			dObj.set( "col", Json::integer( static_cast<int64_t>( d.col ) ) );
+			dObj.set( "code", std::string( engine::scripting::diagnosticCodeName( d.code ) ) );
+			dObj.set( "message", d.message );
+			dObj.set( "formatted", d.format() );
+			diagsJson.push_back( Json::object( std::move( dObj ) ) );
+		}
+
+		JsonObject out;
+		out.set( "ok", Json::boolean( compiled.ok ) );
+		out.set( "tool", "compile_script" );
+		out.set( "file", fileLabel );
+		out.set( "diagnostic_count", Json::integer( static_cast<int64_t>( compiled.diagnostics.size() ) ) );
+		out.set( "diagnostics", Json::array( std::move( diagsJson ) ) );
+
+		if ( compiled.ok ) {
+			const auto& mod = compiled.module;
+			JsonObject countsObj;
+			countsObj.set( "instructions", Json::integer( static_cast<int64_t>( mod.code.size() ) ) );
+			countsObj.set( "vm_bytecode_ops", Json::integer( static_cast<int64_t>( mod.vmProgram.code.size() ) ) );
+			countsObj.set( "functions", Json::integer( static_cast<int64_t>( mod.functions.size() ) ) );
+			countsObj.set( "globals", Json::integer( static_cast<int64_t>( mod.globals.size() ) ) );
+			countsObj.set( "structs", Json::integer( static_cast<int64_t>( mod.structs.size() ) ) );
+			countsObj.set( "string_pool_entries", Json::integer( static_cast<int64_t>( mod.stringPool.size() ) ) );
+			countsObj.set( "required_memory_bytes", Json::integer( static_cast<int64_t>( mod.vmRequiredMemoryBytes ) ) );
+
+			JsonObject optObj;
+			optObj.set( "constants_folded", Json::integer( static_cast<int64_t>( mod.optStats.constantsFolded ) ) );
+			optObj.set( "jumps_threaded", Json::integer( static_cast<int64_t>( mod.optStats.jumpsThreaded ) ) );
+			optObj.set( "dead_jumps_eliminated", Json::integer( static_cast<int64_t>( mod.optStats.deadJumpsEliminated ) ) );
+			optObj.set( "instructions_before_opt", Json::integer( static_cast<int64_t>( mod.optStats.instructionsBeforeOpt ) ) );
+			optObj.set( "instructions_after_opt", Json::integer( static_cast<int64_t>( mod.optStats.instructionsAfterOpt ) ) );
+
+			std::vector<Json> fnsJson;
+			fnsJson.reserve( mod.functions.size() );
+			for ( const auto& fn : mod.functions ) {
+				JsonObject fObj;
+				fObj.set( "name", fn.name );
+				fObj.set( "fn_index", Json::integer( static_cast<int64_t>( fn.fnIndex ) ) );
+				fObj.set( "entry_pc", Json::integer( static_cast<int64_t>( fn.entryPc ) ) );
+				fObj.set( "param_count", Json::integer( static_cast<int64_t>( fn.paramCount ) ) );
+				fObj.set( "local_slot_count", Json::integer( static_cast<int64_t>( fn.localSlotCount ) ) );
+				fObj.set( "exported", Json::boolean( fn.isExported ) );
+				fnsJson.push_back( Json::object( std::move( fObj ) ) );
+			}
+
+			std::vector<Json> globalsJson;
+			globalsJson.reserve( mod.globals.size() );
+			for ( const auto& g : mod.globals ) {
+				JsonObject gObj;
+				gObj.set( "name", g.name );
+				gObj.set( "slot", Json::integer( static_cast<int64_t>( g.slot ) ) );
+				gObj.set( "is_mutable", Json::boolean( g.isMutable ) );
+				gObj.set( "is_const", Json::boolean( g.isConst ) );
+				gObj.set( "exported", Json::boolean( g.isExported ) );
+				globalsJson.push_back( Json::object( std::move( gObj ) ) );
+			}
+
+			std::vector<Json> structsJson;
+			structsJson.reserve( mod.structs.size() );
+			for ( const auto& st : mod.structs ) {
+				JsonObject sObj;
+				sObj.set( "name", st.name );
+				sObj.set( "type_id", Json::integer( static_cast<int64_t>( st.typeId ) ) );
+				sObj.set( "field_count", Json::integer( static_cast<int64_t>( st.fields.size() ) ) );
+				structsJson.push_back( Json::object( std::move( sObj ) ) );
+			}
+
+			out.set( "counts", Json::object( std::move( countsObj ) ) );
+			out.set( "optimizer", Json::object( std::move( optObj ) ) );
+			out.set( "functions", Json::array( std::move( fnsJson ) ) );
+			out.set( "globals", Json::array( std::move( globalsJson ) ) );
+			out.set( "structs", Json::array( std::move( structsJson ) ) );
+			return CallOutcome::fromResult( ToolResult::value( Json::object( std::move( out ) ) ) );
+		}
+
+		out.set( "error", compiled.diagnostics.empty() ? std::string( "script compilation failed" )
+													   : compiled.diagnostics[0].format() );
+		ToolResult tr = ToolResult::value( Json::object( std::move( out ) ) );
+		tr.isError = true;
+		return CallOutcome::fromResult( std::move( tr ) );
+	}
+
+	// 16. inspect_font (Native engine::ui::SfntFontFace + TextShaperAndLayoutEngine)
+	static CallOutcome runInspectFont( CoreServices& svc, const CallContext& ctx ) {
+		if ( auto& h = EngineDXHooks::global().inspectFont ) {
+			if ( auto r = h( svc, ctx ) ) return std::move( *r );
+		}
+		auto rawPath = ctx.arguments["path"].stringValue();
+		if ( !rawPath || rawPath->empty() ) {
+			JsonObject errObj;
+			errObj.set( "ok", false );
+			errObj.set( "tool", "inspect_font" );
+			errObj.set( "error_code", "InvalidArgument" );
+			errObj.set( "error", "path is required (path to .ttf, .otf, or .ttc font file)." );
+			ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+			tr.isError = true;
+			return CallOutcome::fromResult( std::move( tr ) );
+		}
+
+		const int64_t faceIdxInt = ctx.arguments["face_index"].intValue().value_or( 0 );
+		if ( faceIdxInt < 0 || faceIdxInt > 1024 ) {
+			JsonObject errObj;
+			errObj.set( "ok", false );
+			errObj.set( "tool", "inspect_font" );
+			errObj.set( "error_code", "InvalidArgument" );
+			errObj.set( "error", "face_index must be in [0, 1024]." );
+			ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+			tr.isError = true;
+			return CallOutcome::fromResult( std::move( tr ) );
+		}
+		const double fontSizePx = ctx.arguments["font_size_px"].doubleValue().value_or( 24.0 );
+		if ( !std::isfinite( fontSizePx ) || fontSizePx <= 0.0 || fontSizePx > 1024.0 ) {
+			JsonObject errObj;
+			errObj.set( "ok", false );
+			errObj.set( "tool", "inspect_font" );
+			errObj.set( "error_code", "InvalidArgument" );
+			errObj.set( "error", "font_size_px must be finite and in (0, 1024]." );
+			ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+			tr.isError = true;
+			return CallOutcome::fromResult( std::move( tr ) );
+		}
+		const std::string sampleText =
+			ctx.arguments["sample_text"].stringValue().value_or( "AV To fi fl 0123 \xE2\x80\x94 OrraMetal" );
+		const bool strictChecksums = ctx.arguments["strict_checksums"].boolValue().value_or( false );
+
+		engine::ui::FontAndTextEngineConfig cfg{};
+		{
+			engine::core::ConfigRegistry reg( std::filesystem::path( svc.workspace.path( "OrraMetal" ) ) );
+			if ( auto cfgRes = engine::ui::FontAndTextEngineConfig::loadDefaultConfig( reg ); cfgRes ) {
+				cfg = *cfgRes.value();
+			} else if ( cfgRes.error().code != engine::core::ConfigErrorCode::FileNotFound ) {
+				JsonObject errObj;
+				errObj.set( "ok", false );
+				errObj.set( "tool", "inspect_font" );
+				errObj.set( "error_code", "ConfigError" );
+				errObj.set( "error", cfgRes.error().format() );
+				ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+				tr.isError = true;
+				return CallOutcome::fromResult( std::move( tr ) );
+			}
+		}
+
+		const std::filesystem::path resolvedPath = resolveInputPath( svc.workspace, *rawPath );
+		engine::ui::SfntFontFace face{};
+		auto loadRes = face.loadFromFileResult(
+			resolvedPath, static_cast<uint32_t>( faceIdxInt ), cfg.enableCoreTextFallback, strictChecksums );
+		if ( !loadRes ) {
+			const auto& e = loadRes.error();
+			JsonObject errObj;
+			errObj.set( "ok", false );
+			errObj.set( "tool", "inspect_font" );
+			errObj.set( "path", resolvedPath.string() );
+			errObj.set( "error_code", std::string( fontErrorCodeName( e.code ) ) );
+			errObj.set( "error", e.message );
+			ToolResult tr = ToolResult::value( Json::object( std::move( errObj ) ) );
+			tr.isError = true;
+			return CallOutcome::fromResult( std::move( tr ) );
+		}
+
+		static constexpr std::array<std::pair<const char*, uint32_t>, 15> kStandardSfntTags = { {
+			{ "head", engine::ui::ft_detail::makeTag( 'h', 'e', 'a', 'd' ) },
+			{ "hhea", engine::ui::ft_detail::makeTag( 'h', 'h', 'e', 'a' ) },
+			{ "maxp", engine::ui::ft_detail::makeTag( 'm', 'a', 'x', 'p' ) },
+			{ "hmtx", engine::ui::ft_detail::makeTag( 'h', 'm', 't', 'x' ) },
+			{ "cmap", engine::ui::ft_detail::makeTag( 'c', 'm', 'a', 'p' ) },
+			{ "loca", engine::ui::ft_detail::makeTag( 'l', 'o', 'c', 'a' ) },
+			{ "glyf", engine::ui::ft_detail::makeTag( 'g', 'l', 'y', 'f' ) },
+			{ "CFF ", engine::ui::ft_detail::makeTag( 'C', 'F', 'F', ' ' ) },
+			{ "CFF2", engine::ui::ft_detail::makeTag( 'C', 'F', 'F', '2' ) },
+			{ "OS/2", engine::ui::ft_detail::makeTag( 'O', 'S', '/', '2' ) },
+			{ "name", engine::ui::ft_detail::makeTag( 'n', 'a', 'm', 'e' ) },
+			{ "post", engine::ui::ft_detail::makeTag( 'p', 'o', 's', 't' ) },
+			{ "kern", engine::ui::ft_detail::makeTag( 'k', 'e', 'r', 'n' ) },
+			{ "GPOS", engine::ui::ft_detail::makeTag( 'G', 'P', 'O', 'S' ) },
+			{ "GSUB", engine::ui::ft_detail::makeTag( 'G', 'S', 'U', 'B' ) },
+		} };
+
+		std::vector<std::string> tablesPresent;
+		for ( const auto& [name, tag] : kStandardSfntTags ) {
+			if ( face.findTable( tag ) != nullptr ) {
+				tablesPresent.emplace_back( name );
+			}
+		}
+
+		engine::ui::TextShaperAndLayoutEngine shaper( cfg );
+		engine::ui::TextLayoutStyle style{};
+		style.fontSizePx = static_cast<float>( fontSizePx );
+		style.lineHeightScale = cfg.defaultLineHeightScale;
+		style.enableKerning = cfg.enableKerning;
+		style.enableLigatures = cfg.enableLigatures;
+		style.enableBidi = cfg.enableBidi;
+		style.tabStopSpaces = cfg.tabStopSpaces;
+
+		engine::ui::TextLayoutBuffer layoutBuf{};
+		shaper.layoutTextUtf8( face, sampleText, style, layoutBuf );
+
+		int64_t ligatureClusters = 0;
+		int64_t kernedGlyphs = 0;
+		int64_t missingGlyphs = 0;
+		for ( const auto& g : layoutBuf.glyphs ) {
+			if ( g.clusterLen > 1u ) ++ligatureClusters;
+			if ( std::fabs( g.kerningPx ) > 1e-5f ) ++kernedGlyphs;
+			if ( !g.isWhitespace && g.glyphId == 0u ) ++missingGlyphs;
+		}
+
+		const uint32_t corruptChecksums = face.countCorruptTableChecksums();
+		const auto& m = face.metrics();
+
+		JsonObject sfntObj;
+		sfntObj.set( "table_count", Json::integer( static_cast<int64_t>( face.tableCount() ) ) );
+		sfntObj.set( "checksums_valid", Json::boolean( corruptChecksums == 0u ) );
+		sfntObj.set( "corrupt_checksum_count", Json::integer( static_cast<int64_t>( corruptChecksums ) ) );
+		sfntObj.set( "has_cmap_format4", Json::boolean( face.hasCmapFormat4() ) );
+		sfntObj.set( "has_cmap_format12", Json::boolean( face.hasCmapFormat12() ) );
+		sfntObj.set( "has_glyf", Json::boolean( m.hasGlyf ) );
+		sfntObj.set( "has_cff", Json::boolean( m.hasCff ) );
+		sfntObj.set( "has_os2", Json::boolean( m.hasOs2 ) );
+		sfntObj.set( "kern_pair_count", Json::integer( static_cast<int64_t>( face.kernPairCount() ) ) );
+		sfntObj.set( "gpos_class_subtable_count", Json::integer( static_cast<int64_t>( face.gposClassSubtableCount() ) ) );
+		sfntObj.set( "ligature_rule_count", Json::integer( static_cast<int64_t>( face.ligatureRuleCount() ) ) );
+		sfntObj.set( "tables_present", Json::stringArray( tablesPresent ) );
+
+		JsonObject metricsObj;
+		metricsObj.set( "units_per_em", Json::integer( static_cast<int64_t>( m.unitsPerEm ) ) );
+		metricsObj.set( "ascent", Json::integer( static_cast<int64_t>( m.ascent ) ) );
+		metricsObj.set( "descent", Json::integer( static_cast<int64_t>( m.descent ) ) );
+		metricsObj.set( "line_gap", Json::integer( static_cast<int64_t>( m.lineGap ) ) );
+		metricsObj.set( "x_min", Json::integer( static_cast<int64_t>( m.xMin ) ) );
+		metricsObj.set( "y_min", Json::integer( static_cast<int64_t>( m.yMin ) ) );
+		metricsObj.set( "x_max", Json::integer( static_cast<int64_t>( m.xMax ) ) );
+		metricsObj.set( "y_max", Json::integer( static_cast<int64_t>( m.yMax ) ) );
+		metricsObj.set( "num_glyphs", Json::integer( static_cast<int64_t>( m.numGlyphs ) ) );
+		metricsObj.set( "num_hmetrics", Json::integer( static_cast<int64_t>( m.numHMetrics ) ) );
+		metricsObj.set( "weight_class", Json::integer( static_cast<int64_t>( m.weightClass ) ) );
+		metricsObj.set( "width_class", Json::integer( static_cast<int64_t>( m.widthClass ) ) );
+		metricsObj.set( "x_height", Json::integer( static_cast<int64_t>( m.xHeight ) ) );
+		metricsObj.set( "cap_height", Json::integer( static_cast<int64_t>( m.capHeight ) ) );
+		metricsObj.set( "is_bold", Json::boolean( m.isBold ) );
+		metricsObj.set( "is_italic", Json::boolean( m.isItalic ) );
+
+		JsonObject shapingObj;
+		shapingObj.set( "sample_text", sampleText );
+		shapingObj.set( "font_size_px", Json::number( fontSizePx ) );
+		shapingObj.set( "total_codepoints", Json::integer( static_cast<int64_t>( layoutBuf.totalCodepoints ) ) );
+		shapingObj.set( "glyph_count", Json::integer( static_cast<int64_t>( layoutBuf.glyphs.size() ) ) );
+		shapingObj.set( "line_count", Json::integer( static_cast<int64_t>( layoutBuf.lines.size() ) ) );
+		shapingObj.set( "total_width_px", Json::number( static_cast<double>( layoutBuf.totalWidthPx ) ) );
+		shapingObj.set( "total_height_px", Json::number( static_cast<double>( layoutBuf.totalHeightPx ) ) );
+		shapingObj.set( "ascent_px", Json::number( static_cast<double>( layoutBuf.ascentPx ) ) );
+		shapingObj.set( "descent_px", Json::number( static_cast<double>( layoutBuf.descentPx ) ) );
+		shapingObj.set( "line_height_px", Json::number( static_cast<double>( layoutBuf.lineHeightPx ) ) );
+		shapingObj.set( "paragraph_level", Json::integer( static_cast<int64_t>( layoutBuf.paragraphLevel ) ) );
+		shapingObj.set( "ligature_cluster_count", Json::integer( ligatureClusters ) );
+		shapingObj.set( "kerned_glyph_count", Json::integer( kernedGlyphs ) );
+		shapingObj.set( "missing_glyph_count", Json::integer( missingGlyphs ) );
+
+		JsonObject out;
+		out.set( "ok", true );
+		out.set( "tool", "inspect_font" );
+		out.set( "path", resolvedPath.string() );
+		out.set( "face_index", Json::integer( static_cast<int64_t>( face.faceIndex() ) ) );
+		out.set( "ttc_face_count", Json::integer( static_cast<int64_t>( face.ttcFaceCount() ) ) );
+		out.set( "raw_data_bytes", Json::integer( static_cast<int64_t>( face.rawDataBytes() ) ) );
+		out.set( "sfnt", Json::object( std::move( sfntObj ) ) );
+		out.set( "metrics", Json::object( std::move( metricsObj ) ) );
+		out.set( "shaping", Json::object( std::move( shapingObj ) ) );
+		return CallOutcome::fromResult( ToolResult::value( Json::object( std::move( out ) ) ) );
+	}
+
+	// ---- Registration of All 16 Engine DX Tools ----
 	static std::vector<StaticTool> all() {
 		Json waitSchema = Schema::integer(
 			0, 600, "How long to wait for the suite before returning the job id. Clients declaring tasks get a task immediately." );
@@ -1443,6 +2175,70 @@ public:
 					} ) ),
 				std::nullopt,
 				[]( CoreServices& svc, const CallContext& ctx ) { return runSuite( svc, ctx ); },
+			},
+			StaticTool{
+				"import_asset",
+				Schema::defineTool(
+					"import_asset", "Import and inspect standard 3D assets",
+					"Inspects and validates a standard 3D asset file (glTF 2.0, GLB, OpenUSD USDA/USDC/USDZ, FBX, or "
+					"Alembic .abc) natively in-process via engine::importers::StandardAssetImporter, returning meshes, "
+					"primitive ranges, materials, skeletons, animations, embedded images, and SHA-256 provenance.",
+					Schema::object( {
+						{ "path", Schema::string( "Absolute or workspace-relative path to the glTF, GLB, USD, FBX, or Alembic asset file." ) },
+					}, { "path" } ),
+					true, false, false ),
+				std::nullopt,
+				[]( CoreServices& svc, const CallContext& ctx ) { return runImportAsset( svc, ctx ); },
+			},
+			StaticTool{
+				"compile_material_graph",
+				Schema::defineTool(
+					"compile_material_graph", "Validate and compile MaterialGraph JSON to Metal 3.1",
+					"Validates and compiles a MaterialGraph JSON document natively in-process via "
+					"engine::materials::graph::MaterialGraphCompiler, enforcing recursive OSL script node rejection, "
+					"cycle/type checks, White-Furnace energy conservation audit, and deterministic Metal 3.1 source generation.",
+					Schema::object( {
+						{ "path", Schema::string( "Optional absolute or workspace-relative path to a MaterialGraph JSON file." ) },
+						{ "graph_json", Schema::string( "Optional inline RFC 8259 JSON MaterialGraph document text (takes precedence over path)." ) },
+						{ "include_source", Schema::boolean( "Include generated Metal 3.1 shader source string in the JSON response. Defaults to true." ) },
+					} ),
+					true, false, false ),
+				std::nullopt,
+				[]( CoreServices& svc, const CallContext& ctx ) { return runCompileMaterialGraph( svc, ctx ); },
+			},
+			StaticTool{
+				"compile_script",
+				Schema::defineTool(
+					"compile_script", "Compile OrraScript source with exact diagnostics",
+					"Compiles an OrraScript (.os) source file or inline snippet natively in-process via "
+					"engine::scripting::OrraScriptCompiler (lexing, parsing, static typechecking, constant folding, "
+					"and VM bytecode lowering), returning module metadata or exact file:line:col structured diagnostics.",
+					Schema::object( {
+						{ "path", Schema::string( "Optional absolute or workspace-relative path to an OrraScript (.os) source file." ) },
+						{ "source", Schema::string( "Optional inline OrraScript source text (takes precedence over path)." ) },
+						{ "file_name", Schema::string( "Optional diagnostic filename label reported in file:line:col diagnostics." ) },
+					} ),
+					true, false, false ),
+				std::nullopt,
+				[]( CoreServices& svc, const CallContext& ctx ) { return runCompileScript( svc, ctx ); },
+			},
+			StaticTool{
+				"inspect_font",
+				Schema::defineTool(
+					"inspect_font", "Inspect SFNT font tables and Unicode shaping",
+					"Inspects a TrueType/OpenType/TTC font file natively in-process via engine::ui::SfntFontFace and "
+					"engine::ui::TextShaperAndLayoutEngine, reporting SFNT table directory, table checksum validity, "
+					"cmap/kern/GPOS/GSUB counts, typographic metrics, and Unicode shaping layout metrics.",
+					Schema::object( {
+						{ "path", Schema::string( "Absolute or workspace-relative path to a .ttf, .otf, or .ttc font file." ) },
+						{ "face_index", Schema::integer( 0, 1024, "Zero-based face index inside a TrueType Collection (.ttc). Defaults to 0." ) },
+						{ "sample_text", Schema::string( "Optional UTF-8 sample string shaped through TextShaperAndLayoutEngine for layout metrics." ) },
+						{ "font_size_px", Schema::number( "Font size in pixels used for sample shaping metrics (0, 1024]. Defaults to 24.0." ) },
+						{ "strict_checksums", Schema::boolean( "Fail font load if any SFNT table directory checksum is invalid. Defaults to false." ) },
+					}, { "path" } ),
+					true, false, false ),
+				std::nullopt,
+				[]( CoreServices& svc, const CallContext& ctx ) { return runInspectFont( svc, ctx ); },
 			},
 		};
 	}

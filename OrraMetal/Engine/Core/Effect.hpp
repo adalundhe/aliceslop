@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <functional>
@@ -75,6 +76,67 @@ template <class... Args>
 constexpr Env<std::remove_cvref_t<Args>...> makeEnv( Args&&... svc ) noexcept {
 	return Env<std::remove_cvref_t<Args>...>( svc... );
 }
+
+// Value-owning capability environment for delayed effects that outlive their origin scope.
+// Satisfies HasCapability identically to Env while storing every service by value (0 dangling pointers!).
+template <class... Services> class OwnedEnv {
+	std::tuple<Services...> values;
+
+	template <class Target, size_t I = 0> constexpr const Target& find() const noexcept {
+		static_assert( I < sizeof...( Services ), "Requested service capability not present in fx::OwnedEnv" );
+		using Elem = std::tuple_element_t<I, std::tuple<Services...>>;
+		if constexpr ( std::is_same_v<Elem, Target> )
+			return std::get<I>( values );
+		else
+			return find<Target, I + 1>();
+	}
+
+	template <size_t... Is> constexpr Env<Services...> viewImpl( std::index_sequence<Is...> ) const noexcept {
+		return Env<Services...>( std::get<Is>( values )... );
+	}
+
+public:
+	constexpr OwnedEnv( const OwnedEnv& ) = default;
+	constexpr OwnedEnv( OwnedEnv&& ) = default;
+	constexpr OwnedEnv& operator=( const OwnedEnv& ) = default;
+	constexpr OwnedEnv& operator=( OwnedEnv&& ) = default;
+
+	template <class... Args>
+		requires( sizeof...( Args ) == sizeof...( Services ) &&
+				  !( sizeof...( Args ) == 1u && ( std::is_same_v<std::remove_cvref_t<Args>, OwnedEnv> && ... ) ) &&
+				  ( std::is_constructible_v<Services, Args> && ... ) )
+	constexpr explicit OwnedEnv( Args&&... svc ) noexcept( ( std::is_nothrow_constructible_v<Services, Args> &&
+															 ... ) )
+		: values( std::forward<Args>( svc )... ) {}
+
+	template <class Target> constexpr const Target& get() const noexcept { return find<Target>(); }
+	constexpr Env<Services...> view() const noexcept {
+		return viewImpl( std::index_sequence_for<Services...>{} );
+	}
+
+	template <class Target> static constexpr bool has = ( std::is_same_v<Target, Services> || ... );
+};
+
+template <class... Args>
+constexpr OwnedEnv<std::remove_cvref_t<Args>...> makeOwnedEnv( Args&&... svc ) noexcept(
+	( std::is_nothrow_constructible_v<std::remove_cvref_t<Args>, Args> && ... ) ) {
+	return OwnedEnv<std::remove_cvref_t<Args>...>( std::forward<Args>( svc )... );
+}
+
+namespace detail {
+template <class T> struct IsEnvView : std::false_type {};
+template <class... Services> struct IsEnvView<Env<Services...>> : std::true_type {};
+template <class T> inline constexpr bool is_env_view_v = IsEnvView<std::remove_cvref_t<T>>::value;
+} // namespace detail
+
+// Lockless, zero-allocation cooperative cancellation token for delayed effects.
+struct CancelFlag {
+	std::atomic<bool> cancelled{ false };
+
+	void cancel() noexcept { cancelled.store( true, std::memory_order_release ); }
+	void reset() noexcept { cancelled.store( false, std::memory_order_release ); }
+	[[nodiscard]] bool isCancelled() const noexcept { return cancelled.load( std::memory_order_acquire ); }
+};
 
 template <class E, class Service>
 concept HasCapability = requires( const E& env ) {
@@ -246,12 +308,24 @@ public:
 		} else if ( !ok && !other.ok ) {
 			storage.err = std::move( other.storage.err );
 		} else if ( other.ok ) {
-			std::destroy_at( std::addressof( storage.err ) );
-			std::construct_at( std::addressof( storage.val ), std::move( other.storage.val ) );
+			if constexpr ( std::is_nothrow_move_constructible_v<T> ) {
+				std::destroy_at( std::addressof( storage.err ) );
+				std::construct_at( std::addressof( storage.val ), std::move( other.storage.val ) );
+			} else {
+				T tmp( std::move( other.storage.val ) );
+				std::destroy_at( std::addressof( storage.err ) );
+				std::construct_at( std::addressof( storage.val ), std::move( tmp ) );
+			}
 			ok = true;
 		} else {
-			std::destroy_at( std::addressof( storage.val ) );
-			std::construct_at( std::addressof( storage.err ), std::move( other.storage.err ) );
+			if constexpr ( std::is_nothrow_move_constructible_v<E> ) {
+				std::destroy_at( std::addressof( storage.val ) );
+				std::construct_at( std::addressof( storage.err ), std::move( other.storage.err ) );
+			} else {
+				E tmp( std::move( other.storage.err ) );
+				std::destroy_at( std::addressof( storage.val ) );
+				std::construct_at( std::addressof( storage.err ), std::move( tmp ) );
+			}
 			ok = false;
 		}
 		return *this;
@@ -332,6 +406,17 @@ template <class T, class E, class R, class Fn> [[nodiscard]] constexpr auto from
 		[f = std::move( fn )]( const R& r ) { return Result<T, E>::success( std::invoke( f, r ) ); } );
 }
 
+// Constructs a delayed effect that owns its captured state by value so it safely outlives origin scope exit.
+template <class T, class E, class R, class State, class Fn>
+[[nodiscard]] constexpr auto delayWith( State ownedState, Fn plan ) {
+	using S = std::remove_cvref_t<State>;
+	static_assert( std::is_same_v<std::invoke_result_t<const Fn&, const S&, const R&>, Result<T, E>>,
+				   "delayWith plan must return Result<T, E> from (const State&, const R&)" );
+	return defer<T, E, R>( [state = std::move( ownedState ), fn = std::move( plan )]( const R& r ) {
+		return std::invoke( fn, state, r );
+	} );
+}
+
 // ============================================================================
 // Core Zero-Allocation Effect<T, E, R, F>
 // ============================================================================
@@ -406,6 +491,92 @@ public:
 		} );
 	}
 
+	// Bind an owned service value directly into the effect so delayed execution safely outlives origin scope.
+	// Compile-time rejects non-owning fx::Env views so stack pointers can never be captured across scopes.
+	template <class NewEnv = Unit> [[nodiscard]] auto provideValue( R ownedService ) const& {
+		static_assert( !detail::is_env_view_v<R>,
+					   "provideValue() cannot store non-owning fx::Env views across scopes; use provideOwned(fx::OwnedEnv<...>) instead" );
+		return defer<T, E, NewEnv>(
+			[self = *this, svc = std::move( ownedService )]( const NewEnv& ) { return self.run( svc ); } );
+	}
+	template <class NewEnv = Unit> [[nodiscard]] auto provideValue( R ownedService ) && {
+		static_assert( !detail::is_env_view_v<R>,
+					   "provideValue() cannot store non-owning fx::Env views across scopes; use provideOwned(fx::OwnedEnv<...>) instead" );
+		return defer<T, E, NewEnv>( [self = std::move( *this ), svc = std::move( ownedService )]( const NewEnv& ) {
+			return self.run( svc );
+		} );
+	}
+
+	// Bind a value-owning fx::OwnedEnv<Services...> into an effect requiring fx::Env<Services...>,
+	// constructing the non-owning view strictly inside run() with zero dangling pointers across scopes.
+	template <class NewEnv = Unit, class... Services>
+		requires std::is_same_v<R, Env<Services...>>
+	[[nodiscard]] auto provideOwned( OwnedEnv<Services...> ownedEnv ) const& {
+		return defer<T, E, NewEnv>(
+			[self = *this, env = std::move( ownedEnv )]( const NewEnv& ) { return self.run( env.view() ); } );
+	}
+	template <class NewEnv = Unit, class... Services>
+		requires std::is_same_v<R, Env<Services...>>
+	[[nodiscard]] auto provideOwned( OwnedEnv<Services...> ownedEnv ) && {
+		return defer<T, E, NewEnv>( [self = std::move( *this ), env = std::move( ownedEnv )]( const NewEnv& ) {
+			return self.run( env.view() );
+		} );
+	}
+
+	// Cooperative lockless cancellation gate checked before invoking this effect.
+	[[nodiscard]] auto withCancel( const CancelFlag* flag, E cancelError ) const& {
+		return defer<T, E, R>( [self = *this, flag, err = std::move( cancelError )]( const R& r ) {
+			if ( flag != nullptr && flag->isCancelled() )
+				return Result<T, E>::failure( err );
+			return self.run( r );
+		} );
+	}
+	[[nodiscard]] auto withCancel( const CancelFlag* flag, E cancelError ) && {
+		return defer<T, E, R>( [self = std::move( *this ), flag, err = std::move( cancelError )]( const R& r ) {
+			if ( flag != nullptr && flag->isCancelled() )
+				return Result<T, E>::failure( err );
+			return self.run( r );
+		} );
+	}
+
+	// Zero-pointer cancellation gate reading CancelFlag from the execution environment capability.
+	template <class EnvT = R>
+		requires HasCapability<EnvT, CancelFlag>
+	[[nodiscard]] auto withCapabilityCancel( E cancelError ) const& {
+		return defer<T, E, R>( [self = *this, err = std::move( cancelError )]( const R& r ) {
+			if ( r.template get<CancelFlag>().isCancelled() )
+				return Result<T, E>::failure( err );
+			return self.run( r );
+		} );
+	}
+	template <class EnvT = R>
+		requires HasCapability<EnvT, CancelFlag>
+	[[nodiscard]] auto withCapabilityCancel( E cancelError ) && {
+		return defer<T, E, R>( [self = std::move( *this ), err = std::move( cancelError )]( const R& r ) {
+			if ( r.template get<CancelFlag>().isCancelled() )
+				return Result<T, E>::failure( err );
+			return self.run( r );
+		} );
+	}
+
+	// Generalized value-captured cancellation predicate gate (zero raw pointers, zero heap allocations).
+	template <class Pred> [[nodiscard]] auto cancelIf( Pred pred, E cancelError ) const& {
+		return defer<T, E, R>(
+			[self = *this, pred = std::move( pred ), err = std::move( cancelError )]( const R& r ) {
+				if ( std::invoke( pred, r ) )
+					return Result<T, E>::failure( err );
+				return self.run( r );
+			} );
+	}
+	template <class Pred> [[nodiscard]] auto cancelIf( Pred pred, E cancelError ) && {
+		return defer<T, E, R>(
+			[self = std::move( *this ), pred = std::move( pred ), err = std::move( cancelError )]( const R& r ) {
+				if ( std::invoke( pred, r ) )
+					return Result<T, E>::failure( err );
+				return self.run( r );
+			} );
+	}
+
 	// Automatically lift an Effect requiring capability R into any fx::Env superset.
 	template <class BigEnv>
 		requires HasCapability<BigEnv, R>
@@ -452,6 +623,8 @@ public:
 	template <class Fn> [[nodiscard]] auto recover( Fn f ) const& {
 		using Next = std::remove_cvref_t<std::invoke_result_t<const Fn&, const E&>>;
 		using B = typename Next::Error;
+		static_assert( std::is_same_v<T, typename Next::Value>, "recover handler must return matching Value type" );
+		static_assert( std::is_same_v<R, typename Next::Services>, "recover handler must use matching Services" );
 		return defer<T, B, R>( [self = *this, f = std::move( f )]( const R& r ) {
 			auto a = self.run( r );
 			if ( !a )
@@ -462,6 +635,8 @@ public:
 	template <class Fn> [[nodiscard]] auto recover( Fn f ) && {
 		using Next = std::remove_cvref_t<std::invoke_result_t<const Fn&, const E&>>;
 		using B = typename Next::Error;
+		static_assert( std::is_same_v<T, typename Next::Value>, "recover handler must return matching Value type" );
+		static_assert( std::is_same_v<R, typename Next::Services>, "recover handler must use matching Services" );
 		return defer<T, B, R>( [self = std::move( *this ), f = std::move( f )]( const R& r ) {
 			auto a = self.run( r );
 			if ( !a )
@@ -641,7 +816,13 @@ template <class T, class E, class R, std::size_t kBuffer = 96> class SmallEffect
 				return std::invoke( *std::launder( static_cast<const F*>( p ) ), r );
 			},
 			[]( void* dst, const void* src ) {
-				::new ( dst ) F( *std::launder( static_cast<const F*>( src ) ) );
+				if constexpr ( std::is_copy_constructible_v<F> ) {
+					::new ( dst ) F( *std::launder( static_cast<const F*>( src ) ) );
+				} else {
+					(void)dst;
+					(void)src;
+					throw std::logic_error( "Cannot copy SmallEffect storing a move-only callable" );
+				}
 			},
 			[]( void* dst, void* src ) noexcept {
 				auto* s = std::launder( static_cast<F*>( src ) );

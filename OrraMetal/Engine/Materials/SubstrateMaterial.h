@@ -88,6 +88,21 @@ ORRA_SUB_CONST float kSubZeroCelsiusK = 273.15f;
 ORRA_SUB_CONST float kSubAirAcousticImpedance = 413.0f;
 ORRA_SUB_CONST uint32_t kSubstratePresetCount = 16u;
 ORRA_SUB_CONST uint32_t kSubstrateAcousticBands = 8u;
+ORRA_SUB_CONST float kMaterialCmToMeters = 0.01f;
+ORRA_SUB_CONST float kMaterialMetersToCm = 100.0f;
+
+// Explicit GpuScene (cm) -> Material Evaluation (m) unit boundary helpers.
+// Used identically by CPU and Metal 3.1 paths so world-space noise, triplanar
+// coordinates, and optical/thermal/acoustic thicknesses share one SI meter basis.
+inline SubVec3 materialWorldPosCmToMeters( SubVec3 posCm ) {
+	return SubVec3{ posCm.x * kMaterialCmToMeters, posCm.y * kMaterialCmToMeters, posCm.z * kMaterialCmToMeters };
+}
+inline float materialDistCmToMeters( float distCm ) {
+	return distCm * kMaterialCmToMeters;
+}
+inline float materialThicknessCmToMeters( float thickCm ) {
+	return thickCm * kMaterialCmToMeters;
+}
 ORRA_SUB_CONST uint32_t kMaterialBytecodeDefaultRegs = 16u;
 ORRA_SUB_CONST uint32_t kMaterialBytecodeDefaultOps = 128u;
 ORRA_SUB_CONST uint32_t kMaterialBytecodeMaxRegs = 64u;
@@ -2377,6 +2392,16 @@ inline float effectiveAzimuthRoughness( SubF3 dir, float ax, float ay ) {
 	return sub_detail::sSaturate( sub_detail::sSqrt( aPhi ) );
 }
 
+// 4-point azimuthal roughness quadrature (phi = 0, pi/4, pi/2) matching effectiveAzimuthRoughness
+// and respecting ax, ay >= 0.0025 so Kulla-Conty (1 - eAvg) never underestimates anisotropic loss.
+inline void anisoEffectiveRoughnesses( float ax, float ay, ORRA_SUB_THREAD float& outRX,
+									   ORRA_SUB_THREAD float& outRY, ORRA_SUB_THREAD float& outRDiag ) {
+	using namespace sub_detail;
+	outRX = sSaturate( sSqrt( ax ) );
+	outRY = sSaturate( sSqrt( ay ) );
+	outRDiag = sSaturate( sSqrt( sSqrt( 0.5f * ( ax * ax + ay * ay ) ) ) );
+}
+
 // Heitz (2018) GGX VNDF importance sampling in tangent space (+Z normal)
 inline SubF3 sampleGgxVndf( SubF3 v, float ax, float ay, float u1, float u2 ) {
 	using namespace sub_detail;
@@ -2454,11 +2479,18 @@ inline SubF3 evaluateSubstrateBrdf( ORRA_SUB_THREAD const EvaluatedSubstrate& m,
 	const float essL = sampleLut2D( kGgxEssLut, rLight, ndotl );
 	const float fp5V = sampleLut2D( kGgxFp5Lut, rView, ndotv );
 	const float fp5L = sampleLut2D( kGgxFp5Lut, rLight, ndotl );
-	const float eAvg = sampleLut1D33( kGgxEavgLut, m.roughness );
-	const float fp5Avg = sampleLut1D33( kGgxFp5AvgLut, m.roughness );
+	float rX = 0.05f;
+	float rY = 0.05f;
+	float rDiag = 0.05f;
+	anisoEffectiveRoughnesses( ax, ay, rX, rY, rDiag );
+	const float eAvg = 0.25f * ( sampleLut1D33( kGgxEavgLut, rX ) + sampleLut1D33( kGgxEavgLut, rY ) +
+								 2.0f * sampleLut1D33( kGgxEavgLut, rDiag ) );
+	const float fp5Avg = 0.25f * ( sampleLut1D33( kGgxFp5AvgLut, rX ) + sampleLut1D33( kGgxFp5AvgLut, rY ) +
+								   2.0f * sampleLut1D33( kGgxFp5AvgLut, rDiag ) );
 
-	const float kMsConserv = sMix( 0.80f, 0.985f, sSmoothstep( 0.04f, 0.24f, m.roughness ) );
-	const float oneMinusEavg = sMax( 1.0f - eAvg, 1e-4f );
+	const float rEffIso = sSaturate( sSqrt( sSqrt( ax * ay ) ) );
+	const float kMsConserv = sMix( 0.80f, 0.985f, sSmoothstep( 0.04f, 0.24f, rEffIso ) );
+	const float oneMinusEavg = sMax( 1.0f - eAvg, 1e-3f );
 	const float msGeom = ( ( 1.0f - essV ) * ( 1.0f - essL ) ) * ( kSubInvPi / oneMinusEavg );
 
 	SubF3 fMs{};
@@ -2518,10 +2550,11 @@ inline SubF3 evaluateSubstrateBrdf( ORRA_SUB_THREAD const EvaluatedSubstrate& m,
 		const float wC = sSaturate( m.clearcoatWeight );
 		const float rC = sClamp( m.clearcoatRoughness, 0.02f, 1.0f );
 		const float aC = sMax( rC * rC, 0.0025f );
+		const float rEffC = sSqrt( aC );
 		const float dC = ggxDistributionIso( ndoth, aC );
 		const float visC = ggxVisibilityIso( ndotv, ndotl, aC );
-		const float essCV = sampleLut2D( kGgxEssLut, rC, ndotv );
-		const float essCL = sampleLut2D( kGgxEssLut, rC, ndotl );
+		const float essCV = sampleLut2D( kGgxEssLut, rEffC, ndotv );
+		const float essCL = sampleLut2D( kGgxEssLut, rEffC, ndotl );
 
 		if ( m.thinFilmThicknessNm > 1.0f ) {
 			// Exact Airy wave-optics thin-film interference!
@@ -2537,7 +2570,7 @@ inline SubF3 evaluateSubstrateBrdf( ORRA_SUB_THREAD const EvaluatedSubstrate& m,
 				evalThinFilmAiryRgb( ndotl, m.thinFilmThicknessNm, m.thinFilmIor, n3Sub, k3Sub );
 			const float boundV = airyConstructiveBound( ndotv, m.thinFilmIor, n3Sub, k3Sub );
 			const float boundL = airyConstructiveBound( ndotl, m.thinFilmIor, n3Sub, k3Sub );
-			const float roughBlend = sSaturate( rC * 3.0f );
+			const float roughBlend = sSaturate( rEffC * 3.0f );
 			const float eMaxV = sMax( sMax( fAiryV.x, fAiryV.y ), fAiryV.z );
 			const float eMaxL = sMax( sMax( fAiryL.x, fAiryL.y ), fAiryL.z );
 			const float eCoatV = sMix( eMaxV, boundV, roughBlend ) * essCV;
@@ -2549,8 +2582,8 @@ inline SubF3 evaluateSubstrateBrdf( ORRA_SUB_THREAD const EvaluatedSubstrate& m,
 		} else {
 			const float f0C = sClamp( m.clearcoatF0, 0.015f, 0.20f );
 			const float fC = f0C + ( 1.0f - f0C ) * fPow;
-			const float fp5CV = sampleLut2D( kGgxFp5Lut, rC, ndotv );
-			const float fp5CL = sampleLut2D( kGgxFp5Lut, rC, ndotl );
+			const float fp5CV = sampleLut2D( kGgxFp5Lut, rEffC, ndotv );
+			const float fp5CL = sampleLut2D( kGgxFp5Lut, rEffC, ndotl );
 			const float eCoatV = f0C * essCV + ( 1.0f - f0C ) * fp5CV;
 			const float eCoatL = f0C * essCL + ( 1.0f - f0C ) * fp5CL;
 			const float atten = sSaturate( 1.0f - wC * sMax( eCoatV, eCoatL ) );
@@ -2925,10 +2958,11 @@ inline SubF3 evaluateSubstrateWithLiquidStainBrdf( ORRA_SUB_THREAD const Evaluat
 						: baseMat.clearcoatRoughness,
 					0.02f, 1.0f );
 		const float aC = sMax( rC * rC, 0.0025f );
+		const float rEffC = sSqrt( aC );
 		const float dC = ggxDistributionIso( ndoth, aC );
 		const float visC = ggxVisibilityIso( ndotv, ndotl, aC );
-		const float essCV = sampleLut2D( kGgxEssLut, rC, ndotv );
-		const float essCL = sampleLut2D( kGgxEssLut, rC, ndotl );
+		const float essCV = sampleLut2D( kGgxEssLut, rEffC, ndotv );
+		const float essCL = sampleLut2D( kGgxEssLut, rEffC, ndotl );
 
 		const float effThinFilmNm = ls.thinFilmNm > 1.0f ? ls.thinFilmNm : baseMat.thinFilmThicknessNm;
 		const float effFilmIor = ls.thinFilmNm > 1.0f ? ls.liquidIor : baseMat.thinFilmIor;
@@ -2941,7 +2975,7 @@ inline SubF3 evaluateSubstrateWithLiquidStainBrdf( ORRA_SUB_THREAD const Evaluat
 			const SubF3 fAiryL = evalThinFilmAiryRgb( ndotl, effThinFilmNm, effFilmIor, n3Sub, k3Sub );
 			const float boundV = airyConstructiveBound( ndotv, effFilmIor, n3Sub, k3Sub );
 			const float boundL = airyConstructiveBound( ndotl, effFilmIor, n3Sub, k3Sub );
-			const float roughBlend = sSaturate( rC * 3.0f );
+			const float roughBlend = sSaturate( rEffC * 3.0f );
 			const float eMaxV = sMax( sMax( fAiryV.x, fAiryV.y ), fAiryV.z );
 			const float eMaxL = sMax( sMax( fAiryL.x, fAiryL.y ), fAiryL.z );
 			const float eCoatV = sMix( eMaxV, boundV, roughBlend ) * essCV;
@@ -2953,8 +2987,8 @@ inline SubF3 evaluateSubstrateWithLiquidStainBrdf( ORRA_SUB_THREAD const Evaluat
 		} else {
 			const float f0C = sClamp( dielectricF0FromIor( ls.liquidIor ), 0.015f, 0.20f );
 			const float fC = f0C + ( 1.0f - f0C ) * fPow;
-			const float fp5CV = sampleLut2D( kGgxFp5Lut, rC, ndotv );
-			const float fp5CL = sampleLut2D( kGgxFp5Lut, rC, ndotl );
+			const float fp5CV = sampleLut2D( kGgxFp5Lut, rEffC, ndotv );
+			const float fp5CL = sampleLut2D( kGgxFp5Lut, rEffC, ndotl );
 			const float eCoatV = f0C * essCV + ( 1.0f - f0C ) * fp5CV;
 			const float eCoatL = f0C * essCL + ( 1.0f - f0C ) * fp5CL;
 			const float atten = sSaturate( 1.0f - coatW * sMax( eCoatV, eCoatL ) );
@@ -3115,7 +3149,7 @@ inline WhiteFurnaceSampleResult integrateWhiteFurnaceWithLiquidStain( GpuMateria
 enum MaterialBytecodeOpcode : uint16_t {
 	kMatOpNop = 0u,
 	kMatOpConstant = 1u,		// reg[dst] = imm
-	kMatOpTextureSample = 2u,	// reg[dst] = procedural/sampled tex(slot=aux, uv=reg[srcA].xy * imm.xy)
+	kMatOpTextureSample = 2u,	// reg[dst] = real bound tex(slot=aux, uv=reg[srcA].xy * imm.xy + imm.zw); fails if unbound
 	kMatOpWorldPos = 3u,		// reg[dst] = float4(worldPosM, 1)
 	kMatOpNormalUp = 4u,		// reg[dst] = float4(saturate(normal.z))
 	kMatOpCurvature = 5u,		// reg[dst] = float4(curvature)
@@ -3128,6 +3162,45 @@ enum MaterialBytecodeOpcode : uint16_t {
 	kMatOpWeatheringMask = 12u, // reg[dst] = spatial weathering mask (aux = mask channel)
 	kMatOpSlabLayer = 13u, // applies slab layer (aux = slab slot: 0=Base,1=Oxide,2=Deposit,3=Liquid,4=Frost)
 };
+
+// ============================================================================
+// Real Bound Texture-Slot Descriptor & Explicit Missing-Texture Status ABI
+// Supports Foundry ORCK mip residency bindings (TextureResidencyEntry parity).
+// Missing/unbound textures MUST fail explicitly (NEVER synthesize fake waves!).
+// ============================================================================
+enum MaterialTextureSlotFlag : uint32_t {
+	kMatTexFlagNone = 0u,
+	kMatTexFlagBound = 1u << 0u,
+	kMatTexFlagResident = 1u << 1u,
+	kMatTexFlagOrckMipBound = 1u << 2u,
+	kMatTexFlagSrgb = 1u << 3u,
+	kMatTexFlagBoundAndResident = kMatTexFlagBound | kMatTexFlagResident,
+};
+
+enum MaterialEvalStatus : uint32_t {
+	kMatEvalOk = 0u,
+	kMatEvalErrUnboundTexture = 1u,
+	kMatEvalErrInvalidSlice = 2u,
+	kMatEvalErrNonResidentMip = 3u,
+	kMatEvalErrInvalidOp = 4u,
+};
+
+enum SubstrateEvalFlags : uint32_t {
+	kSubEvalFlagNone = 0u,
+	kSubEvalFlagSceneUnitsCm = 1u << 0u, // Convert input worldPos cm -> m via kMaterialCmToMeters
+};
+
+// 32-Byte Shared CPU <-> Metal 3.1 Bound Texture Slot Record (1:1 ORCK mip metadata).
+struct alignas( 16 ) MaterialTextureSlotBinding {
+	uint64_t gpuResourceIdOrOffset; // GPU MTLResourceID/ORCK handle OR CPU base texel offset
+	uint32_t arraySlice;			// Texture2DArray slice index (0xFFFFFFFFu = unbound)
+	uint32_t width;					// Resident mip width in texels (> 0 when valid)
+	uint32_t height;				// Resident mip height in texels (> 0 when valid)
+	uint32_t residentMip;			// Finest resident mip level (Foundry ORCK mip clamp)
+	uint32_t totalMips;				// Total mip chain levels (>= 1 when valid)
+	uint32_t flags;					// MaterialTextureSlotFlag bitmask
+};
+static_assert( sizeof( MaterialTextureSlotBinding ) == 32, "MaterialTextureSlotBinding ABI must be 32 bytes" );
 
 struct MaterialBytecodeOp {
 	uint16_t opcode;
@@ -3153,14 +3226,132 @@ struct MaterialGraphSampleInput {
 };
 static_assert( sizeof( MaterialGraphSampleInput ) == 48, "MaterialGraphSampleInput ABI" );
 
-// Shared CPU <-> Metal deterministic bytecode evaluator producing a full SubstrateStack!
-inline SubstrateStack evalMaterialBytecode( ORRA_SUB_CONST_PTR MaterialBytecodeOp* ops, uint32_t opCount,
-											uint32_t basePresetId,
-											ORRA_SUB_THREAD const MaterialGraphSampleInput& in,
-											ORRA_SUB_THREAD const SubstratePhysicsParams& phys ) {
+#ifndef __METAL_VERSION__
+// CPU Texture Table for deterministic real texel sampling (bilinear repeat wrap, zero fake waves).
+struct MaterialCpuTextureTable {
+	const MaterialTextureSlotBinding* bindings = nullptr;
+	uint32_t bindingCount = 0u;
+	const SubF4* rgba32fTexels = nullptr;
+	const uint8_t* rgba8Texels = nullptr;
+	uint32_t texelCount = 0u;
+
+	[[nodiscard]] bool isSlotResident( uint32_t slot ) const noexcept {
+		if ( bindings == nullptr || slot >= bindingCount ) {
+			return false;
+		}
+		const MaterialTextureSlotBinding& b = bindings[slot];
+		if ( ( b.flags & kMatTexFlagBoundAndResident ) != kMatTexFlagBoundAndResident ) {
+			return false;
+		}
+		if ( b.arraySlice == 0xFFFFFFFFu || b.width == 0u || b.height == 0u ) {
+			return false;
+		}
+		if ( b.totalMips > 0u && b.residentMip >= b.totalMips ) {
+			return false;
+		}
+		const uint64_t required = b.gpuResourceIdOrOffset + uint64_t( b.width ) * uint64_t( b.height );
+		if ( rgba32fTexels != nullptr ) {
+			return required <= uint64_t( texelCount );
+		}
+		if ( rgba8Texels != nullptr ) {
+			return required * 4ull <= uint64_t( texelCount ) * 4ull;
+		}
+		return false;
+	}
+};
+
+inline SubF4 readCpuTexelAt( const MaterialCpuTextureTable& tbl, uint64_t baseTexel, uint32_t x, uint32_t y,
+							 uint32_t w, bool isSrgb ) noexcept {
+	const uint64_t idx = baseTexel + uint64_t( y ) * uint64_t( w ) + uint64_t( x );
+	SubF4 c{};
+	if ( tbl.rgba32fTexels != nullptr ) {
+		c = tbl.rgba32fTexels[idx];
+	} else {
+		const uint8_t* p = tbl.rgba8Texels + idx * 4ull;
+		constexpr float kInv255 = 1.0f / 255.0f;
+		c = SubF4{ float( p[0] ) * kInv255, float( p[1] ) * kInv255, float( p[2] ) * kInv255,
+				   float( p[3] ) * kInv255 };
+	}
+	if ( isSrgb ) {
+		auto srgbToLin = []( float v ) noexcept -> float {
+			const float s = sub_detail::sSaturate( v );
+			return s <= 0.04045f ? ( s / 12.92f ) : sub_detail::sPowPos( ( s + 0.055f ) / 1.055f, 2.4f );
+		};
+		c.x = srgbToLin( c.x );
+		c.y = srgbToLin( c.y );
+		c.z = srgbToLin( c.z );
+	}
+	return c;
+}
+
+inline uint32_t sampleCpuTextureSlot( const MaterialCpuTextureTable* tbl, uint32_t slot, float uIn, float vIn,
+									  SubF4& outColor ) noexcept {
+	outColor = SubF4{ 0.0f, 0.0f, 0.0f, 0.0f };
+	if ( tbl == nullptr || tbl->bindings == nullptr || slot >= tbl->bindingCount ) {
+		return kMatEvalErrUnboundTexture;
+	}
+	const MaterialTextureSlotBinding& b = tbl->bindings[slot];
+	if ( ( b.flags & kMatTexFlagBoundAndResident ) != kMatTexFlagBoundAndResident ) {
+		return kMatEvalErrUnboundTexture;
+	}
+	if ( b.arraySlice == 0xFFFFFFFFu || b.width == 0u || b.height == 0u ) {
+		return kMatEvalErrInvalidSlice;
+	}
+	if ( b.totalMips > 0u && b.residentMip >= b.totalMips ) {
+		return kMatEvalErrNonResidentMip;
+	}
+	const uint64_t neededTexels = b.gpuResourceIdOrOffset + uint64_t( b.width ) * uint64_t( b.height );
+	if ( ( tbl->rgba32fTexels == nullptr && tbl->rgba8Texels == nullptr ) ||
+		 neededTexels > uint64_t( tbl->texelCount ) ) {
+		return kMatEvalErrUnboundTexture;
+	}
+	const float u = uIn - std::floor( uIn );
+	const float v = vIn - std::floor( vIn );
+	const float fx = u * float( b.width ) - 0.5f;
+	const float fy = v * float( b.height ) - 0.5f;
+	const int32_t ix0 = static_cast<int32_t>( std::floor( fx ) );
+	const int32_t iy0 = static_cast<int32_t>( std::floor( fy ) );
+	const float tx = fx - float( ix0 );
+	const float ty = fy - float( iy0 );
+	const int32_t iw = static_cast<int32_t>( b.width );
+	const int32_t ih = static_cast<int32_t>( b.height );
+	const uint32_t x0 = static_cast<uint32_t>( ( ( ix0 % iw ) + iw ) % iw );
+	const uint32_t y0 = static_cast<uint32_t>( ( ( iy0 % ih ) + ih ) % ih );
+	const uint32_t x1 = ( x0 + 1u ) % b.width;
+	const uint32_t y1 = ( y0 + 1u ) % b.height;
+	const bool isSrgb = ( b.flags & kMatTexFlagSrgb ) != 0u;
+	const SubF4 c00 = readCpuTexelAt( *tbl, b.gpuResourceIdOrOffset, x0, y0, b.width, isSrgb );
+	const SubF4 c10 = readCpuTexelAt( *tbl, b.gpuResourceIdOrOffset, x1, y0, b.width, isSrgb );
+	const SubF4 c01 = readCpuTexelAt( *tbl, b.gpuResourceIdOrOffset, x0, y1, b.width, isSrgb );
+	const SubF4 c11 = readCpuTexelAt( *tbl, b.gpuResourceIdOrOffset, x1, y1, b.width, isSrgb );
+	auto bilerp = [&]( float v00, float v10, float v01, float v11 ) noexcept -> float {
+		const float a = v00 + ( v10 - v00 ) * tx;
+		const float bb = v01 + ( v11 - v01 ) * tx;
+		return a + ( bb - a ) * ty;
+	};
+	outColor = SubF4{ bilerp( c00.x, c10.x, c01.x, c11.x ), bilerp( c00.y, c10.y, c01.y, c11.y ),
+					  bilerp( c00.z, c10.z, c01.z, c11.z ), bilerp( c00.w, c10.w, c01.w, c11.w ) };
+	return kMatEvalOk;
+}
+
+struct MaterialBytecodeEvalResult {
+	SubstrateStack stack{};
+	uint32_t status = kMatEvalOk;
+	uint32_t missingTextureSlot = 0xFFFFFFFFu;
+};
+
+// Strict CPU bytecode evaluator: samples REAL bound textures via MaterialCpuTextureTable
+// and returns kMatEvalErrUnboundTexture on any missing/unbound TextureSample slot.
+inline MaterialBytecodeEvalResult
+evalMaterialBytecodeChecked( const MaterialBytecodeOp* ops, uint32_t opCount, uint32_t basePresetId,
+							 const MaterialGraphSampleInput& in, const SubstratePhysicsParams& phys,
+							 const MaterialCpuTextureTable* texTable = nullptr,
+							 bool inputWorldPosInCm = false ) {
 	using namespace sub_detail;
 
+	MaterialBytecodeEvalResult res{};
 	SubstrateStack stack = makePresetStack( basePresetId );
+	const SubVec3 worldPosM = inputWorldPosInCm ? materialWorldPosCmToMeters( in.worldPosM ) : in.worldPosM;
 	SubF4 regs[kMaterialBytecodeMaxRegs];
 	for ( uint32_t r = 0u; r < kMaterialBytecodeMaxRegs; ++r ) {
 		regs[r] = SubF4{ 0.0f, 0.0f, 0.0f, 0.0f };
@@ -3171,7 +3362,8 @@ inline SubstrateStack evalMaterialBytecode( ORRA_SUB_CONST_PTR MaterialBytecodeO
 		const MaterialBytecodeOp op = ops[i];
 		if ( op.dstReg >= kMaterialBytecodeMaxRegs || op.srcA >= kMaterialBytecodeMaxRegs ||
 			 op.srcB >= kMaterialBytecodeMaxRegs || op.srcC >= kMaterialBytecodeMaxRegs ) {
-			continue;
+			res.status = kMatEvalErrInvalidOp;
+			return res;
 		}
 		const uint32_t d = op.dstReg;
 		const uint32_t a = op.srcA;
@@ -3181,7 +3373,7 @@ inline SubstrateStack evalMaterialBytecode( ORRA_SUB_CONST_PTR MaterialBytecodeO
 		if ( op.opcode == kMatOpConstant ) {
 			regs[d] = SubF4{ op.imm[0], op.imm[1], op.imm[2], op.imm[3] };
 		} else if ( op.opcode == kMatOpWorldPos ) {
-			regs[d] = SubF4{ in.worldPosM.x, in.worldPosM.y, in.worldPosM.z, 1.0f };
+			regs[d] = SubF4{ worldPosM.x, worldPosM.y, worldPosM.z, 1.0f };
 		} else if ( op.opcode == kMatOpNormalUp ) {
 			const float up = sSaturate( in.surfaceNormal.z );
 			regs[d] = SubF4{ up, up, up, up };
@@ -3189,14 +3381,18 @@ inline SubstrateStack evalMaterialBytecode( ORRA_SUB_CONST_PTR MaterialBytecodeO
 			const float cv = sClamp( in.curvature, -1.0f, 1.0f );
 			regs[d] = SubF4{ cv, cv, cv, cv };
 		} else if ( op.opcode == kMatOpTextureSample ) {
-			// Deterministic continuous procedural pattern keyed to slot & scaled UV
 			const float u = regs[a].x * op.imm[0] + op.imm[2];
 			const float v = regs[a].y * op.imm[1] + op.imm[3];
-			const float slotPhase = static_cast<float>( op.aux ) * 1.37f;
-			const float w0 = 0.5f + 0.5f * sSin( u * 3.1f + slotPhase ) * sCos( v * 2.7f - slotPhase );
-			const float w1 = 0.5f + 0.5f * sSin( ( u + v ) * 5.3f + slotPhase * 0.5f );
-			const float val = sSaturate( 0.65f * w0 + 0.35f * w1 );
-			regs[d] = SubF4{ val, val, val, 1.0f };
+			SubF4 sampled{};
+			const uint32_t st = sampleCpuTextureSlot( texTable, op.aux, u, v, sampled );
+			if ( st != kMatEvalOk ) {
+				res.status = st;
+				res.missingTextureSlot = op.aux;
+				res.stack = SubstrateStack{};
+				res.stack.base.presetId = 0xFFFFFFFFu;
+				return res;
+			}
+			regs[d] = sampled;
 		} else if ( op.opcode == kMatOpWashburnWetness ) {
 			const float por = sClamp( regs[a].x > 0.0f ? regs[a].x : op.imm[0], 0.0f, 0.95f );
 			const float sec = sMax( regs[b].x > 0.0f ? regs[b].x : op.imm[1], 0.0f );
@@ -3230,18 +3426,14 @@ inline SubstrateStack evalMaterialBytecode( ORRA_SUB_CONST_PTR MaterialBytecodeO
 			const float timeF = 1.0f - sExp( -sMax( in.elapsedHours, 0.0f ) / sMax( op.imm[0], 1.0f ) );
 			float mask = 0.0f;
 			if ( op.aux == 0u ) {
-				// Moisture / runoff mask
 				mask = sSaturate( in.wetnessHint01 * 0.6f + in.drainageFlow01 * 0.7f );
 			} else if ( op.aux == 1u ) {
-				// Oxidation / rust mask (moisture * exposure time * crevice retention)
 				mask = sSaturate( ( 0.25f + 0.75f * in.wetnessHint01 + 0.4f * in.drainageFlow01 ) * timeF *
 								  ( 1.2f - 0.4f * in.ambientOcclusion01 ) );
 			} else if ( op.aux == 2u ) {
-				// Shaded moss mask
 				mask = sSaturate( ( 1.0f - in.sunExposure01 ) * in.wetnessHint01 *
 								  ( 0.4f + 0.6f * sSaturate( in.surfaceNormal.z ) ) * timeF );
 			} else {
-				// UV exposure bleach mask
 				mask = sSaturate( in.sunExposure01 * timeF );
 			}
 			regs[d] = SubF4{ mask, timeF, in.wetnessHint01, in.drainageFlow01 };
@@ -3253,7 +3445,6 @@ inline SubstrateStack evalMaterialBytecode( ORRA_SUB_CONST_PTR MaterialBytecodeO
 			stack.liquid.thicknessMm = sMax( op.imm[3], 0.02f );
 		} else if ( op.opcode == kMatOpSlabLayer ) {
 			if ( op.aux == 0u ) {
-				// Base slab tint & roughness override
 				stack.base.albedoTint[0] = sClamp( regs[a].x, 0.05f, 2.0f );
 				stack.base.albedoTint[1] = sClamp( regs[a].y, 0.05f, 2.0f );
 				stack.base.albedoTint[2] = sClamp( regs[a].z, 0.05f, 2.0f );
@@ -3261,7 +3452,6 @@ inline SubstrateStack evalMaterialBytecode( ORRA_SUB_CONST_PTR MaterialBytecodeO
 					stack.base.roughnessOverride = sSaturate( regs[b].x );
 				}
 			} else if ( op.aux == 1u ) {
-				// OxideOrPatinaSlab
 				stack.oxide.kind = op.flags != 0u ? op.flags : kOxideRust;
 				stack.oxide.coverage01 = sSaturate( regs[a].x );
 				stack.oxide.thicknessUm = sMax( regs[b].x > 0.0f ? regs[b].x : op.imm[3], 0.0f );
@@ -3271,20 +3461,206 @@ inline SubstrateStack evalMaterialBytecode( ORRA_SUB_CONST_PTR MaterialBytecodeO
 				stack.oxide.albedo[1] = op.imm[2] > 0.0f ? op.imm[2] : 0.095f;
 				stack.oxide.albedo[2] = 0.038f;
 			} else if ( op.aux == 2u ) {
-				// DepositSlab
 				stack.deposit.kind = op.flags != 0u ? op.flags : kDepositMud;
 				stack.deposit.coverage01 = sSaturate( regs[a].x );
 				stack.deposit.thicknessMm = sMax( regs[b].x > 0.0f ? regs[b].x : op.imm[0], 0.0f );
 				stack.deposit.moisture01 = sSaturate( regs[c].x );
 			} else if ( op.aux == 3u ) {
-				// LiquidFilmSlab
 				stack.liquid.kind = op.flags != 0u ? op.flags : kLiquidRainwater;
 				stack.liquid.coverage01 = sSaturate( regs[a].x );
 				stack.liquid.thicknessMm = sMax( regs[b].x > 0.0f ? regs[b].x : op.imm[0], 0.0f );
 				stack.liquid.ior = op.imm[1] > 1.0f ? op.imm[1] : phys.waterIor;
 				stack.liquid.contactSeconds = sMax( op.imm[2], 60.0f );
 			} else if ( op.aux == 4u ) {
-				// FrostCrustSlab
+				stack.frost.surfaceTempK =
+					sClamp( regs[a].x > 100.0f ? regs[a].x : op.imm[0], 150.0f, 1500.0f );
+				stack.frost.rimeCover01 = sSaturate( regs[b].x );
+				stack.frost.thermalChar01 = sSaturate( regs[c].x );
+			}
+		}
+	}
+	res.stack = stack;
+	res.status = kMatEvalOk;
+	return res;
+}
+
+// Convenience overload for texture-free graphs (or explicit texture table).
+// NEVER synthesizes fake sinusoidal waves when texTable is missing!
+inline SubstrateStack evalMaterialBytecode( const MaterialBytecodeOp* ops, uint32_t opCount,
+											uint32_t basePresetId, const MaterialGraphSampleInput& in,
+											const SubstratePhysicsParams& phys,
+											const MaterialCpuTextureTable* texTable = nullptr ) {
+	const MaterialBytecodeEvalResult res =
+		evalMaterialBytecodeChecked( ops, opCount, basePresetId, in, phys, texTable, false );
+	return res.stack;
+}
+#else
+// Metal 3.1 Real Bound Texture-Slot Sampler (ORCK mip clamp, explicit unbound failure — ZERO fake waves!)
+inline float4 sampleBoundMaterialTextureSlot( constant MaterialTextureSlotBinding* texBindings,
+											  uint32_t texBindingCount,
+											  texture2d_array<float, access::sample> materialTextures,
+											  uint32_t slot, float2 uv, thread uint32_t& outStatus,
+											  thread uint32_t& outMissingSlot ) {
+	if ( slot >= texBindingCount ) {
+		outStatus = kMatEvalErrUnboundTexture;
+		outMissingSlot = slot;
+		return float4( 0.0f );
+	}
+	const MaterialTextureSlotBinding b = texBindings[slot];
+	if ( ( b.flags & kMatTexFlagBoundAndResident ) != kMatTexFlagBoundAndResident ) {
+		outStatus = kMatEvalErrUnboundTexture;
+		outMissingSlot = slot;
+		return float4( 0.0f );
+	}
+	if ( b.arraySlice >= materialTextures.get_array_size() || b.width == 0u || b.height == 0u ) {
+		outStatus = kMatEvalErrInvalidSlice;
+		outMissingSlot = slot;
+		return float4( 0.0f );
+	}
+	if ( b.totalMips > 0u && b.residentMip >= b.totalMips ) {
+		outStatus = kMatEvalErrNonResidentMip;
+		outMissingSlot = slot;
+		return float4( 0.0f );
+	}
+	constexpr sampler kSubTexSamp( coord::normalized, address::repeat, filter::linear, mip_filter::linear );
+	const float mipLevel = float( b.residentMip );
+	return materialTextures.sample( kSubTexSamp, uv, b.arraySlice, level( mipLevel ) );
+}
+
+// Metal 3.1 strict bytecode evaluator with real bound textures & explicit error status reporting.
+inline SubstrateStack evalMaterialBytecodeWithTextures(
+	constant MaterialBytecodeOp* ops, uint32_t opCount, uint32_t basePresetId,
+	thread const MaterialGraphSampleInput& in, thread const SubstratePhysicsParams& phys,
+	constant MaterialTextureSlotBinding* texBindings, uint32_t texBindingCount,
+	texture2d_array<float, access::sample> materialTextures, bool inputWorldPosInCm,
+	thread uint32_t& outStatus, thread uint32_t& outMissingSlot ) {
+	using namespace sub_detail;
+
+	outStatus = kMatEvalOk;
+	outMissingSlot = 0xFFFFFFFFu;
+	SubstrateStack stack = makePresetStack( basePresetId );
+	const SubVec3 worldPosM = inputWorldPosInCm ? materialWorldPosCmToMeters( in.worldPosM ) : in.worldPosM;
+	SubF4 regs[kMaterialBytecodeMaxRegs];
+	for ( uint32_t r = 0u; r < kMaterialBytecodeMaxRegs; ++r ) {
+		regs[r] = SubF4{ 0.0f, 0.0f, 0.0f, 0.0f };
+	}
+
+	const uint32_t n = opCount < kMaterialBytecodeMaxOps ? opCount : kMaterialBytecodeMaxOps;
+	for ( uint32_t i = 0u; i < n; ++i ) {
+		const MaterialBytecodeOp op = ops[i];
+		if ( op.dstReg >= kMaterialBytecodeMaxRegs || op.srcA >= kMaterialBytecodeMaxRegs ||
+			 op.srcB >= kMaterialBytecodeMaxRegs || op.srcC >= kMaterialBytecodeMaxRegs ) {
+			outStatus = kMatEvalErrInvalidOp;
+			return stack;
+		}
+		const uint32_t d = op.dstReg;
+		const uint32_t a = op.srcA;
+		const uint32_t b = op.srcB;
+		const uint32_t c = op.srcC;
+
+		if ( op.opcode == kMatOpConstant ) {
+			regs[d] = SubF4{ op.imm[0], op.imm[1], op.imm[2], op.imm[3] };
+		} else if ( op.opcode == kMatOpWorldPos ) {
+			regs[d] = SubF4{ worldPosM.x, worldPosM.y, worldPosM.z, 1.0f };
+		} else if ( op.opcode == kMatOpNormalUp ) {
+			const float up = sSaturate( in.surfaceNormal.z );
+			regs[d] = SubF4{ up, up, up, up };
+		} else if ( op.opcode == kMatOpCurvature ) {
+			const float cv = sClamp( in.curvature, -1.0f, 1.0f );
+			regs[d] = SubF4{ cv, cv, cv, cv };
+		} else if ( op.opcode == kMatOpTextureSample ) {
+			const float u = regs[a].x * op.imm[0] + op.imm[2];
+			const float v = regs[a].y * op.imm[1] + op.imm[3];
+			uint32_t texSt = kMatEvalOk;
+			uint32_t missSlot = 0xFFFFFFFFu;
+			const float4 sampled = sampleBoundMaterialTextureSlot(
+				texBindings, texBindingCount, materialTextures, op.aux, float2( u, v ), texSt, missSlot );
+			if ( texSt != kMatEvalOk ) {
+				outStatus = texSt;
+				outMissingSlot = missSlot;
+				stack.base.presetId = 0xFFFFFFFFu;
+				return stack;
+			}
+			regs[d] = sampled;
+		} else if ( op.opcode == kMatOpWashburnWetness ) {
+			const float por = sClamp( regs[a].x > 0.0f ? regs[a].x : op.imm[0], 0.0f, 0.95f );
+			const float sec = sMax( regs[b].x > 0.0f ? regs[b].x : op.imm[1], 0.0f );
+			const float film = sMax( regs[c].x > 0.0f ? regs[c].x : op.imm[2], 0.0f );
+			const float rPore = sMax( op.imm[3], 1e-6f );
+			const float wCoeff =
+				( phys.waterSurfaceTensionNm * rPore * 0.5f ) / sMax( phys.waterViscosityPaS, 1e-5f );
+			const float hW = sSqrt( wCoeff * sec );
+			const float maxStore = sMax( phys.washburnSkinDepthM * por * phys.waterDensityKgM3, 1e-5f );
+			const float avail = film * 1e-3f * phys.waterDensityKgM3;
+			const float sat =
+				por > 1e-4f ? sSaturate( sMin( hW * por * phys.waterDensityKgM3, avail ) / maxStore ) : 0.0f;
+			regs[d] = SubF4{ sat, film, hW * 1000.0f, 1.0f };
+		} else if ( op.opcode == kMatOpMix ) {
+			const float t = sSaturate( regs[c].x );
+			regs[d] = SubF4{ sMix( regs[a].x, regs[b].x, t ), sMix( regs[a].y, regs[b].y, t ),
+							 sMix( regs[a].z, regs[b].z, t ), sMix( regs[a].w, regs[b].w, t ) };
+		} else if ( op.opcode == kMatOpMultiply ) {
+			regs[d] = SubF4{ regs[a].x * regs[b].x, regs[a].y * regs[b].y, regs[a].z * regs[b].z,
+							 regs[a].w * regs[b].w };
+		} else if ( op.opcode == kMatOpClamp ) {
+			regs[d] =
+				SubF4{ sClamp( regs[a].x, op.imm[0], op.imm[1] ), sClamp( regs[a].y, op.imm[0], op.imm[1] ),
+					   sClamp( regs[a].z, op.imm[0], op.imm[1] ), sClamp( regs[a].w, op.imm[0], op.imm[1] ) };
+		} else if ( op.opcode == kMatOpSmoothstep ) {
+			regs[d] = SubF4{ sSmoothstep( op.imm[0], op.imm[1], regs[a].x ),
+							 sSmoothstep( op.imm[0], op.imm[1], regs[a].y ),
+							 sSmoothstep( op.imm[0], op.imm[1], regs[a].z ),
+							 sSmoothstep( op.imm[0], op.imm[1], regs[a].w ) };
+		} else if ( op.opcode == kMatOpWeatheringMask ) {
+			const float timeF = 1.0f - sExp( -sMax( in.elapsedHours, 0.0f ) / sMax( op.imm[0], 1.0f ) );
+			float mask = 0.0f;
+			if ( op.aux == 0u ) {
+				mask = sSaturate( in.wetnessHint01 * 0.6f + in.drainageFlow01 * 0.7f );
+			} else if ( op.aux == 1u ) {
+				mask = sSaturate( ( 0.25f + 0.75f * in.wetnessHint01 + 0.4f * in.drainageFlow01 ) * timeF *
+								  ( 1.2f - 0.4f * in.ambientOcclusion01 ) );
+			} else if ( op.aux == 2u ) {
+				mask = sSaturate( ( 1.0f - in.sunExposure01 ) * in.wetnessHint01 *
+								  ( 0.4f + 0.6f * sSaturate( in.surfaceNormal.z ) ) * timeF );
+			} else {
+				mask = sSaturate( in.sunExposure01 * timeF );
+			}
+			regs[d] = SubF4{ mask, timeF, in.wetnessHint01, in.drainageFlow01 };
+		} else if ( op.opcode == kMatOpThinFilm ) {
+			stack.liquid.kind = kLiquidOilSlick;
+			stack.liquid.thinFilmNm = sClamp( regs[a].x > 0.0f ? regs[a].x : op.imm[0], 0.0f, 2000.0f );
+			stack.liquid.ior = sClamp( op.imm[1] > 1.0f ? op.imm[1] : phys.oilDefaultIor, 1.05f, 3.0f );
+			stack.liquid.coverage01 = sSaturate( regs[b].x > 0.0f ? regs[b].x : op.imm[2] );
+			stack.liquid.thicknessMm = sMax( op.imm[3], 0.02f );
+		} else if ( op.opcode == kMatOpSlabLayer ) {
+			if ( op.aux == 0u ) {
+				stack.base.albedoTint[0] = sClamp( regs[a].x, 0.05f, 2.0f );
+				stack.base.albedoTint[1] = sClamp( regs[a].y, 0.05f, 2.0f );
+				stack.base.albedoTint[2] = sClamp( regs[a].z, 0.05f, 2.0f );
+				if ( op.flags != 0u ) {
+					stack.base.roughnessOverride = sSaturate( regs[b].x );
+				}
+			} else if ( op.aux == 1u ) {
+				stack.oxide.kind = op.flags != 0u ? op.flags : kOxideRust;
+				stack.oxide.coverage01 = sSaturate( regs[a].x );
+				stack.oxide.thicknessUm = sMax( regs[b].x > 0.0f ? regs[b].x : op.imm[3], 0.0f );
+				stack.oxide.roughness = sSaturate( op.imm[0] > 0.0f ? op.imm[0] : 0.84f );
+				stack.oxide.f0 = 0.045f;
+				stack.oxide.albedo[0] = op.imm[1] > 0.0f ? op.imm[1] : 0.28f;
+				stack.oxide.albedo[1] = op.imm[2] > 0.0f ? op.imm[2] : 0.095f;
+				stack.oxide.albedo[2] = 0.038f;
+			} else if ( op.aux == 2u ) {
+				stack.deposit.kind = op.flags != 0u ? op.flags : kDepositMud;
+				stack.deposit.coverage01 = sSaturate( regs[a].x );
+				stack.deposit.thicknessMm = sMax( regs[b].x > 0.0f ? regs[b].x : op.imm[0], 0.0f );
+				stack.deposit.moisture01 = sSaturate( regs[c].x );
+			} else if ( op.aux == 3u ) {
+				stack.liquid.kind = op.flags != 0u ? op.flags : kLiquidRainwater;
+				stack.liquid.coverage01 = sSaturate( regs[a].x );
+				stack.liquid.thicknessMm = sMax( regs[b].x > 0.0f ? regs[b].x : op.imm[0], 0.0f );
+				stack.liquid.ior = op.imm[1] > 1.0f ? op.imm[1] : phys.waterIor;
+				stack.liquid.contactSeconds = sMax( op.imm[2], 60.0f );
+			} else if ( op.aux == 4u ) {
 				stack.frost.surfaceTempK =
 					sClamp( regs[a].x > 100.0f ? regs[a].x : op.imm[0], 150.0f, 1500.0f );
 				stack.frost.rimeCover01 = sSaturate( regs[b].x );
@@ -3294,9 +3670,10 @@ inline SubstrateStack evalMaterialBytecode( ORRA_SUB_CONST_PTR MaterialBytecodeO
 	}
 	return stack;
 }
+#endif
 
-// Uniforms for GPU compute kernels in SubstrateMaterial.metal
-struct SubstrateBatchUniforms {
+// Uniforms for GPU compute kernels in SubstrateMaterial.metal (128 B = 1 Apple Silicon cache line)
+struct alignas( 16 ) SubstrateBatchUniforms {
 	uint32_t count;
 	uint32_t bytecodeOpCount;
 	uint32_t bytecodeBasePreset;
@@ -3305,9 +3682,13 @@ struct SubstrateBatchUniforms {
 	uint32_t speciesCount;
 	uint32_t composeFlags; // bit 0 = hasLiquidStates, bit 1 = hasDecayEvals
 	float maxOilTranslucency;
+	uint32_t texBindingCount;
+	uint32_t evalFlags; // SubstrateEvalFlags (bit 0 = scene units cm -> m)
+	uint32_t pad0;
+	uint32_t pad1;
 	SubstratePhysicsParams phys;
 };
-static_assert( sizeof( SubstrateBatchUniforms ) == 112, "SubstrateBatchUniforms ABI" );
+static_assert( sizeof( SubstrateBatchUniforms ) == 128, "SubstrateBatchUniforms ABI" );
 
 } // namespace materials
 } // namespace engine

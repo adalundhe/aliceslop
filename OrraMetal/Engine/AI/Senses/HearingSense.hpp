@@ -291,6 +291,25 @@ struct AcousticEvent {
 	}
 };
 
+struct HearingDeliveryStats {
+	uint32_t lastSubmitAccepted = 0u;
+	uint32_t lastSubmitRejectedSaturation = 0u;
+	uint32_t lastSubmitRejectedInvalid = 0u;
+	uint32_t lastObservationsEmitted = 0u;
+	uint32_t lastObservationsDroppedSaturation = 0u;
+	uint32_t lastPublishedCount = 0u;
+	uint32_t lastPublishFailures = 0u;
+	uint32_t lastPublishSaturationFailures = 0u;
+	uint32_t lastPublishUnregisteredFailures = 0u;
+	uint32_t pendingPublishCount = 0u;
+	uint32_t lastPendingPublishOverflow = 0u;
+	uint64_t totalPublishFailures = 0ull;
+	uint64_t totalPublishSaturationFailures = 0ull;
+	uint64_t totalSubmitRejectedSaturation = 0ull;
+	uint64_t totalSubmitRejectedInvalid = 0ull;
+	uint64_t totalPendingPublishOverflow = 0ull;
+};
+
 class HearingSenseSystem {
 	struct ListenerWork {
 		Entity entity{};
@@ -300,6 +319,15 @@ class HearingSenseSystem {
 		SensoryObservation overloadObs{};
 		uint8_t hasOverloadObs = 0u;
 		uint8_t pad[3]{};
+	};
+
+	struct PendingPublish {
+		engine::events::SimTimeNs simTimeNs = 0u;
+		engine::events::DomainId domain = engine::events::kGlobalDomain;
+		uint16_t localOrder = 0u;
+		uint32_t pad = 0u;
+		Entity target{};
+		SensoryObservation obs{};
 	};
 
 	HearingSenseConfig cfg_{};
@@ -315,6 +343,34 @@ class HearingSenseSystem {
 	alignas( 16 ) std::vector<float> evMaxRangeSq_{};
 
 	ObservationStream observations_{};
+	std::vector<PendingPublish> pendingPublish_{};
+	size_t pendingPublishCount_ = 0u;
+	HearingDeliveryStats stats_{};
+
+	void recordPublishError( engine::events::EventError err ) noexcept {
+		++stats_.lastPublishFailures;
+		++stats_.totalPublishFailures;
+		if ( err == engine::events::EventError::StagingOverflow ) {
+			++stats_.lastPublishSaturationFailures;
+			++stats_.totalPublishSaturationFailures;
+		} else if ( err == engine::events::EventError::ChannelUnregistered ) {
+			++stats_.lastPublishUnregisteredFailures;
+		}
+	}
+
+	void enqueuePendingPublish( const PendingPublish& item ) noexcept {
+		if ( pendingPublishCount_ < pendingPublish_.size() ) {
+			pendingPublish_[pendingPublishCount_++] = item;
+		} else {
+			++stats_.lastPendingPublishOverflow;
+			++stats_.totalPendingPublishOverflow;
+		}
+		stats_.pendingPublishCount = static_cast<uint32_t>( pendingPublishCount_ );
+	}
+
+	static bool isFiniteV3( V3 v ) noexcept {
+		return std::isfinite( v.x ) && std::isfinite( v.y ) && std::isfinite( v.z );
+	}
 
 	static float dbPowerSum( float aDb, float bDb ) noexcept {
 		if ( aDb <= -80.0f )
@@ -677,6 +733,9 @@ public:
 		evPosZ_.resize( padEv, 1e9f );
 		evMaxRangeSq_.resize( padEv, 0.0f );
 		observations_.reserve( maxListeners * 2u );
+		pendingPublish_.resize( std::max<size_t>( 16u, maxListeners * 2u ) );
+		pendingPublishCount_ = 0u;
+		stats_.pendingPublishCount = 0u;
 	}
 
 	uint16_t registerProfile( const HearingProfile& prof ) {
@@ -690,24 +749,76 @@ public:
 	}
 
 	bool submitEvent( const AcousticEvent& ev ) noexcept {
-		if ( eventCount_ >= events_.size() )
+		if ( !isFiniteV3( ev.sourcePosM ) || !isFiniteV3( ev.apparentEntryPosM ) ||
+			 !std::isfinite( ev.maxRangeM ) || ev.maxRangeM < 0.0f || !std::isfinite( ev.pathLengthM ) ||
+			 ev.pathLengthM < 0.0f ) {
+			++stats_.lastSubmitRejectedInvalid;
+			++stats_.totalSubmitRejectedInvalid;
 			return false;
+		}
+		if ( eventCount_ >= events_.size() ) {
+			++stats_.lastSubmitRejectedSaturation;
+			++stats_.totalSubmitRejectedSaturation;
+			return false;
+		}
 		events_[eventCount_++] = ev;
+		++stats_.lastSubmitAccepted;
 		return true;
 	}
 
 	void clearEvents() noexcept { eventCount_ = 0u; }
 
+	// Attempts to publish retained unaccepted SensoryStimulusEvents in strict FIFO order (0 heap allocs!).
+	// Stops on first failure so unaccepted items remain intact and ordered for subsequent retries.
+	size_t flushPendingPublications( engine::events::EventBus& bus ) noexcept {
+		size_t published = 0u;
+		while ( published < pendingPublishCount_ ) {
+			const auto& item = pendingPublish_[published];
+			auto res = bus.tryPublish<SensoryStimulusEvent>(
+				item.simTimeNs, item.domain, SensoryStimulusEvent{ item.obs }, item.target, item.localOrder );
+			if ( !res ) {
+				recordPublishError( res.error() );
+				break;
+			}
+			++published;
+			++stats_.lastPublishedCount;
+		}
+		if ( published > 0u ) {
+			const size_t remaining = pendingPublishCount_ - published;
+			for ( size_t i = 0u; i < remaining; ++i )
+				pendingPublish_[i] = pendingPublish_[published + i];
+			pendingPublishCount_ = remaining;
+		}
+		stats_.pendingPublishCount = static_cast<uint32_t>( pendingPublishCount_ );
+		return published;
+	}
+
 	// Evaluate ONLY entities with HearingSenseComponent attached (0 cycles for deaf/unattached!).
+	// Preserves queued sounds on negative/invalid dt and makes same-time dt == 0 notifications actionable!
 	void tick( Registry& registry, float dtSec, const SensoryEnvironment& env,
 			   engine::events::EventBus* bus = nullptr, engine::events::SimTimeNs simTimeNs = 0u,
 			   engine::events::DomainId domain = engine::events::kGlobalDomain,
 			   uint32_t maxThreads = 0u ) noexcept {
-		observations_.clear();
-		if ( dtSec <= 0.0f ) {
-			eventCount_ = 0u;
+		stats_.lastObservationsEmitted = 0u;
+		stats_.lastObservationsDroppedSaturation = 0u;
+		stats_.lastPublishedCount = 0u;
+		stats_.lastPublishFailures = 0u;
+		stats_.lastPublishSaturationFailures = 0u;
+		stats_.lastPublishUnregisteredFailures = 0u;
+		stats_.lastPendingPublishOverflow = 0u;
+
+		if ( !std::isfinite( dtSec ) || dtSec < 0.0f ) {
 			return;
 		}
+
+		if ( dtSec == 0.0f && eventCount_ == 0u ) {
+			if ( bus != nullptr && pendingPublishCount_ > 0u )
+				(void)flushPendingPublications( *bus );
+			stats_.pendingPublishCount = static_cast<uint32_t>( pendingPublishCount_ );
+			return;
+		}
+
+		observations_.clear();
 
 		workCount_ = 0u;
 		registry.view<HearingSenseComponent, SensoryPoseComponent>(
@@ -721,7 +832,11 @@ public:
 			} );
 
 		if ( workCount_ == 0u ) {
-			eventCount_ = 0u;
+			if ( dtSec > 0.0f )
+				eventCount_ = 0u;
+			if ( bus != nullptr && pendingPublishCount_ > 0u )
+				(void)flushPendingPublications( *bus );
+			stats_.pendingPublishCount = static_cast<uint32_t>( pendingPublishCount_ );
 			return;
 		}
 
@@ -741,32 +856,67 @@ public:
 				effectiveThreads );
 		}
 
+		engine::events::EventError blockedErr = engine::events::EventError::StagingOverflow;
+		bool busBlocked = false;
+		if ( bus != nullptr && pendingPublishCount_ > 0u ) {
+			const uint32_t prevFails = stats_.lastPublishFailures;
+			const uint32_t prevUnreg = stats_.lastPublishUnregisteredFailures;
+			(void)flushPendingPublications( *bus );
+			if ( pendingPublishCount_ > 0u ) {
+				busBlocked = true;
+				if ( stats_.lastPublishUnregisteredFailures > prevUnreg )
+					blockedErr = engine::events::EventError::ChannelUnregistered;
+				else if ( stats_.lastPublishFailures > prevFails )
+					blockedErr = engine::events::EventError::StagingOverflow;
+			}
+		}
+
+		auto emitAndPublish = [&]( const SensoryObservation& obs, Entity target, uint16_t orderVal ) noexcept {
+			if ( observations_.push( obs ) ) {
+				++stats_.lastObservationsEmitted;
+			} else {
+				++stats_.lastObservationsDroppedSaturation;
+			}
+			if ( bus == nullptr )
+				return;
+			const PendingPublish item{ simTimeNs, domain, orderVal, 0u, target, obs };
+			if ( busBlocked ) {
+				recordPublishError( blockedErr );
+				enqueuePendingPublish( item );
+				return;
+			}
+			auto res = bus->tryPublish<SensoryStimulusEvent>(
+				simTimeNs, domain, SensoryStimulusEvent{ obs }, target, orderVal );
+			if ( res ) {
+				++stats_.lastPublishedCount;
+			} else {
+				blockedErr = res.error();
+				busBlocked = true;
+				recordPublishError( blockedErr );
+				enqueuePendingPublish( item );
+			}
+		};
+
 		uint16_t order = 0u;
 		for ( size_t i = 0u; i < workCount_; ++i ) {
 			const auto& w = work_[i];
 			(void)registry.replace<HearingSenseComponent>( w.entity, w.comp );
-			if ( w.primaryObs.isValid() ) {
-				(void)observations_.push( w.primaryObs );
-				if ( bus != nullptr ) {
-					(void)bus->tryPublish<SensoryStimulusEvent>(
-						simTimeNs, domain, SensoryStimulusEvent{ w.primaryObs }, w.entity, order++ );
-				}
-			}
-			if ( w.hasOverloadObs ) {
-				(void)observations_.push( w.overloadObs );
-				if ( bus != nullptr ) {
-					(void)bus->tryPublish<SensoryStimulusEvent>(
-						simTimeNs, domain, SensoryStimulusEvent{ w.overloadObs }, w.entity, order++ );
-				}
-			}
+			if ( w.primaryObs.isValid() )
+				emitAndPublish( w.primaryObs, w.entity, order++ );
+			if ( w.hasOverloadObs )
+				emitAndPublish( w.overloadObs, w.entity, order++ );
 		}
 
+		stats_.pendingPublishCount = static_cast<uint32_t>( pendingPublishCount_ );
 		eventCount_ = 0u;
 	}
 
 	[[nodiscard]] std::span<const SensoryObservation> observations() const noexcept {
 		return observations_.span();
 	}
+	[[nodiscard]] const HearingDeliveryStats& deliveryStats() const noexcept { return stats_; }
+	[[nodiscard]] size_t pendingEventCount() const noexcept { return eventCount_; }
+	[[nodiscard]] size_t pendingPublishCount() const noexcept { return pendingPublishCount_; }
 	[[nodiscard]] size_t profileCount() const noexcept { return profiles_.size(); }
 	[[nodiscard]] size_t lastEvaluatedCount() const noexcept { return workCount_; }
 	[[nodiscard]] const HearingSenseConfig& config() const noexcept { return cfg_; }

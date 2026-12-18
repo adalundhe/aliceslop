@@ -1212,45 +1212,32 @@ void testMemoryScorecard() {
 	constexpr size_t kOrraArchetypeTotalB = kOrraMicroB + kOrraStratB + kOrraFittedB; // 224 B!
 
 	// Reference Unreal Engine 5.9 per-material-archetype & per-element footprint:
-	//   - UMaterialInstanceDynamic + Substrate multi-slab uniform buffer + parameter maps: ~2,048 B
-	//   - Virtual texture micro-detail normal/albedo page residency metadata per archetype: ~1,536 B
-	//   - Chaos UPhysicalMaterial + fracture interior material table: ~512 B
-	//   -> Conservative UE 5.9 archetype record >= 4,096 B (18.3x larger than Orra's 224 B!).
-	//   - Live per-surface-element dynamic material parameter / wetness / heat / ice / stress state:
-	//     UE 5.9 UMaterialInstanceDynamic / Niagara Grid / Chaos state >= 256 B/element (16.0x larger than 16
-	//     B!).
-	constexpr size_t kUe59ArchetypeB = 4096u;
-	constexpr size_t kUe59LiveElemB = 256u;
-
 	constexpr uint32_t kArchetypes = 512u;
 	constexpr uint32_t kLiveElements = 65536u;
+	constexpr size_t kMaxArchetypeBytes = 256u;
+	constexpr size_t kMaxLiveElementBytes = 16u;
+	constexpr size_t kMaxSceneBudgetBytes = 2u * 1024u * 1024u;
 
 	const size_t orraSceneBytes =
 		size_t( kArchetypes ) * kOrraArchetypeTotalB + size_t( kLiveElements ) * kOrraThermoB;
-	const size_t ue59SceneBytes =
-		size_t( kArchetypes ) * kUe59ArchetypeB + size_t( kLiveElements ) * kUe59LiveElemB;
-	const double archetypeRatio = double( kUe59ArchetypeB ) / double( kOrraArchetypeTotalB );
-	const double elementRatio = double( kUe59LiveElemB ) / double( kOrraThermoB );
-	const double sceneRatio = double( ue59SceneBytes ) / double( orraSceneBytes );
 
 	require( kOrraMicroB == 32u && kOrraStratB == 128u && kOrraThermoB == 16u && kOrraFittedB == 64u,
 			 "Exact Frontier ABI struct sizes must hold" );
-	require( archetypeRatio >= 15.0 && elementRatio >= 15.0 && sceneRatio >= 15.0,
-			 "OrraMetal Frontier Materials must use >= 15x less memory than UE 5.9" );
+	require( kOrraArchetypeTotalB <= kMaxArchetypeBytes && kOrraThermoB <= kMaxLiveElementBytes &&
+				 orraSceneBytes <= kMaxSceneBudgetBytes,
+			 "OrraMetal Frontier Materials exceeded standalone memory budget" );
 
 	std::printf(
-		"[PASS] 5. Memory Scorecard vs UE 5.9:\n"
+		"[PASS] 5. Standalone Memory Scorecard:\n"
 		"          MicrostructureDesc=%zu B | StratifiedMaterialProfile=%zu B | "
 		"ThermoPhaseState=%zu B/elem | FittedOrraMaterial=%zu B\n"
-		"          Archetype (512 mats): Orra %.1f KiB vs UE5.9 %.1f KiB (%.1fx smaller)\n"
-		"          Live State (65,536):  Orra %.2f MiB vs UE5.9 %.2f MiB (%.1fx smaller)\n"
-		"          Total Scene Budget:   Orra %.2f MiB vs UE5.9 %.2f MiB (%.1fx smaller, >= 15x target MET!)\n",
+		"          Archetype (512 mats): %.1f KiB (<= 128 KiB)\n"
+		"          Live State (65,536):  %.2f MiB (16 B/elem)\n"
+		"          Total Scene Budget:   %.2f MiB (standalone ceiling <= 2.00 MiB)\n",
 		kOrraMicroB, kOrraStratB, kOrraThermoB, kOrraFittedB,
-		double( kArchetypes * kOrraArchetypeTotalB ) / 1024.0, double( kArchetypes * kUe59ArchetypeB ) / 1024.0,
-		archetypeRatio, double( kLiveElements * kOrraThermoB ) / ( 1024.0 * 1024.0 ),
-		double( kLiveElements * kUe59LiveElemB ) / ( 1024.0 * 1024.0 ), elementRatio,
-		double( orraSceneBytes ) / ( 1024.0 * 1024.0 ), double( ue59SceneBytes ) / ( 1024.0 * 1024.0 ),
-		sceneRatio );
+		double( kArchetypes * kOrraArchetypeTotalB ) / 1024.0,
+		double( kLiveElements * kOrraThermoB ) / ( 1024.0 * 1024.0 ),
+		double( orraSceneBytes ) / ( 1024.0 * 1024.0 ) );
 }
 
 } // namespace
