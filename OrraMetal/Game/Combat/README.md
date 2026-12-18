@@ -4,6 +4,8 @@
 
 ## Research index
 
+[A moving catch and a separate rise](Research/Upper.md#a-moving-catch-and-a-separate-rise) follows the [cooked exchange](../../../Previews/Reviews/Combat/Nell-Fall-09/Capture655.mp4) through a guard break, a miss and two later blows. The [wire study](../../../Previews/Reviews/Combat/Nell-Fall-09/Weight-Wire.html) shows how a raised sword can keep the palm off the torso.
+
 [After the guard breaks](Research/Upper.md#after-the-guard-breaks) compares a [separate overhead press](../../../Previews/Reviews/Combat/Nell-Fall-08/Upper.mp4) with the [whole exchange](../../../Previews/Reviews/Combat/Nell-Fall-08/Exchange.mp4). The [offline study](../../../Previews/Reviews/Combat/Nell-Fall-08/Receiving-a-blow.zip) links original sources and separates what was viewed from leads awaiting review.
 
 [Where the blow landed](Research/Upper.md#where-the-blow-landed) follows the same sword, shield and head contacts through a cooked game launch, tape replay and [frame viewer](../../../Previews/Reviews/Combat/Nell-Fall-07/Impact.html). The [impact notebook](../../../Previews/Reviews/Combat/Impact-library/Impact-notebook.html) separates observed movement from material awaiting review. The footage is a diagnostic with a faulty rise.

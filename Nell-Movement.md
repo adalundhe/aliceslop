@@ -2,6 +2,8 @@
 
 ## Reading the shoulders and retreat in the upper movement
 
+The [dressed recording](Previews/Reviews/Combat/Nell-Fall-09/Capture655.mp4) and its input replay decoded to the same 360 pictures. The [two wire sequences](Previews/Reviews/Combat/Nell-Fall-09/Weight-Wire.html) separate the full exchange from a fresh entry under the final palm. The loaded sword and the curled digits are still taking too much of the pressure in different cases. [Contact evidence and new viewing record](OrraMetal/Game/Combat/Research/Upper.md#a-moving-catch-and-a-separate-rise).
+
 [After the guard breaks](OrraMetal/Game/Combat/Research/Upper.md#after-the-guard-breaks) compares the [cooked play and tape control](Previews/Reviews/Combat/Nell-Fall-08/Replay604.mp4) with a later [multi-angle blocking study](Previews/Reviews/Combat/Nell-Fall-08/Shield-and-floor/Weight-Wire.html). Check the upper strike by itself, then in the sweep sequence. The head turns too abruptly at the transfer, and the old close-up sometimes shows space after a valid crossing. The [new motion references](Previews/Reviews/Combat/Nell-Fall-08/Impact-library/Impact-notebook.html) include failed catches and the continuation of a fall on the floor.
 
 [Where the blow landed](OrraMetal/Game/Combat/Research/Upper.md#where-the-blow-landed) traces a broken guard and a later head strike into the [cooked return sequence](Previews/Reviews/Combat/Nell-Fall-07/Impact.html). The hand hides several contacts. Nell rises on the blade and live playback loses most of the intermediate motion. This is the reference failure for the next pass. The [movement notebook](Previews/Reviews/Combat/Impact-library/Impact-notebook.html) includes catches, failed recoveries and interrupted rises.
