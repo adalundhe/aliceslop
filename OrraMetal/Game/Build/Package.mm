@@ -187,11 +187,47 @@ void build( const fs::path& tool, const fs::path& list, const fs::path& out, con
 						"Art/Foundry/Fittings.orra", "Art/Foundry/Quarry.orra" };
 	bake.outputFiles = { atlas };
 	bake.toolFingerprint = fingerprint;
-	bake.inputFiles.emplace_back( "OrraMetal/Game/Build/Bake.py" );
-	bake.argv = { "/usr/bin/python3", "-B", bake.inputFiles.back().string(), bake.inputFiles.front().string(),
-				  atlas.string() };
+	// Preserve the exact baker and the ordered sites in the node fingerprint.
+	// A cache miss can replace a managed output. The ordinary baker still
+	// publishes exclusively, including when the command itself is retried.
+	require( out.parent_path() == "Saved/OrraDag/SaintOrra" && atlas.filename() == "Districts.orb",
+			 "Expected the managed Saint Orra district cache" );
+	bake.argv = { bake.inputFiles.front().string(), atlas.string() };
 	for ( const auto* coordinate : sites )
 		bake.argv.emplace_back( coordinate );
+	bake.inProcessFn = [command = bake.argv]( const DagExecutionContext& ctx ) -> DagResult<engine::fx::Unit> {
+		const fs::path result = ctx.repoRoot / command[1];
+		try {
+			fs::create_directories( ctx.nodeOutputDir );
+			std::string pattern = ( ctx.nodeOutputDir / ".district.XXXXXX" ).string();
+			if ( !::mkdtemp( pattern.data() ) )
+				throw std::system_error( errno, std::generic_category(), "Stage lighting atlas" );
+			struct Stage {
+				fs::path directory, artifact;
+				~Stage() {
+					std::error_code ec;
+					fs::remove( artifact, ec );
+					fs::remove( directory, ec );
+				}
+			};
+			const fs::path dir( pattern.c_str() );
+			const Stage fresh{ dir, dir / result.filename() };
+			auto argv = command;
+			argv[1] = fresh.artifact.string();
+			const auto run =
+				checked( ProcessRunner::run( argv, ctx.repoRoot, {}, ctx.config->processTimeoutMs ) );
+			require( run.exitCode == 0 && !run.timedOut, "District bake failed\n" + run.stderrText );
+			require( fs::is_regular_file( fs::symlink_status( fresh.artifact ) ) &&
+						 fs::file_size( fresh.artifact ) > 0u,
+					 "Baker returned without a district atlas" );
+			// The baker reopens and checks its output before returning.
+			fs::rename( fresh.artifact, result );
+			std::cout << run.stdoutText;
+			return dagOk( engine::fx::Unit{} );
+		} catch ( const std::exception& error ) {
+			return dagErr<engine::fx::Unit>( DagStatus::ExecutionFailed, result.string(), error.what() );
+		}
+	};
 	checked( dag.addNode( std::move( bake ) ) );
 	checked( dag.addNode( std::move( cook ) ) );
 	const auto stats = checked( dag.execute() );
@@ -216,7 +252,7 @@ int main( int argc, char** argv ) {
 	@autoreleasepool {
 		try {
 			require( std::getenv( "ORRA_JOB_FD" ) && argc >= 6 && !( argc % 2 ),
-					 "Use Package.py under the project job lock" );
+					 "Run SaintOrraPack INVENTORY CACHE STAGE X_CM Y_CM [X_CM Y_CM ...] under Tools/orra lock" );
 			build( argv[0], argv[1], argv[2], argv[3], { argv + 4, size_t( argc - 4 ) } );
 			return 0;
 		} catch ( const std::exception& error ) {

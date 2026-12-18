@@ -1,40 +1,43 @@
-# Saint Orra package on macOS
+# Saint Orra district bake and content cook
 
-From the checkout root, choose a fresh folder under `Saved`. District arguments are signed X and Y coordinates in centimetres. These two cover the openings of the South and Kerb routes.
+Run the native tools from the checkout root. The input is a newline-delimited list of project-relative files. The example cooks the palm and impact settings with two city parcels. Replace the inventory with the product's complete file list to cook a different payload. An inventory containing only settings and an atlas has no playable executable.
 
-```sh
-python3 -B OrraMetal/Game/Build/Package.py Saved/Reviews/City --district 0 0 --district 10000 2500
-```
-
-The entry point holds the shared project lock, runs the existing checked game and Metal build, records its version 2 receipt and links the game packaging tool. It uses the project registry and the engine's OrraDag settings. Session configuration remains external to the installation.
-
-* **District lighting.** The bake node calls `BakeDistricts` on actual city parcels. The game snaps to a 2,500 cm half-block grid. The publisher rejects repeated sites and reads the atlas back. Each miss writes to a new temporary file before publication. The solver keeps its own guard districts, source signatures and units.
-* **Content.** The cook node reads the bake result, recording asset inventory, configuration trees, presets, sparse project overrides, game binary, Metal library, receipt, launchers and verification tools. It packs original bytes through OrraDag. A table maps each relative name to a full SHA-256 and size. An identical payload has one entry, even when it has several names. The native reader verifies the stored checksums, decodes every entry and compares all bytes by length and SHA-256 before the installer publishes the directory.
-* **Output.** OrraDag tags the inventory, archive and lighting atlas together, pins their blobs in its content store and restores them under `Saved/OrraDag/SaintOrra/Releases/<version>`. A change to any of those three files creates a different tag. `Release.json` records the game build, requested sites, tag, artifact directory relative to the build checkout, sizes through the inventory and artifact hashes. The game opens the restored files at its usual paths. Keep the whole install together with writable space for receipts and recordings.
-
-Use `Play.command` for ordinary game settings. `Play Baked.command` enables hybrid lighting and selects the installed atlas. Look for the exact `Baked district` coordinate in the log. Unlisted districts can still solve at stream time. The standard launcher accepts an explicit session override, a different named atlas or dynamic lighting. Both launchers use the same installed game and shaders.
-
-## Verify a release
-
-Save the printed `Release SHA-256` independently of the installation. Use that value for `RELEASE_SHA256` below. The game build ID identifies the executable, shaders and their source record. Different sets of content or settings can share one game build ID.
+## Build and install a fresh payload
 
 ```sh
-python3 -B OrraMetal/Game/Build/Check.py Saved/Reviews/City "$RELEASE_SHA256" --products-from .
-python3 -B OrraMetal/Game/Build/PackageTest.py -v
+Tools/orra lock --backend flock --class exclusive -- /bin/bash -eu <<'RUN'
+make -f OrraMetal/Makefile -f OrraMetal/Game/Build/Package.mk \
+  Saved/OrraMetal/SaintOrraPack Saved/OrraMetal/BakeDistricts
+mkdir -p Saved/Reviews Saved/OrraDag/SaintOrra/South
+mkdir Saved/Reviews/South
+printf '%s\n' \
+  OrraMetal/Game/Config/Characters/Garments/palmar_drive_config.json \
+  OrraMetal/Game/Config/Combat/hit_motion_config.json > Saved/Reviews/South/Inventory
+Saved/OrraMetal/SaintOrraPack Saved/Reviews/South/Inventory \
+  Saved/OrraDag/SaintOrra/South Saved/Reviews/South/City 0 0 10000 2500
+RUN
 ```
 
-The independent check covers each installed path, the launchers, build record, executable permissions and all project settings. It rejects unexpected JSON files and redirected settings directories. The optional `--products-from` argument points to the original build checkout to check all three restored files against the tag and release hashes. Omit it for a standalone installation. Recordings and external session overrides can vary. Check their provenance separately with the recording tools.
+Use a new review directory for each install. Reuse the same cache to exercise warm builds. Each coordinate pair is a signed X and Y in centimetres. The game snaps to a 2,500 cm half-block grid. Two requested sites on the same snapped parcel fail the bake. Each cache miss runs the project baker against a fresh file. Only a completed, reopened atlas replaces the prior output.
 
-## Check live play and replay
+OrraDag tracks the baker, lighting inputs and ordered coordinates. The cook depends on the atlas, packing tool, inventory and listed content. It keeps full hashes and original names for aliases. The version tag in `Saved/Reviews/South/Version.txt` ties the archive, inventory and atlas to stored blobs. The installer restores from `Saved/OrraDag/SaintOrra/Releases/<tag>` and checks every decoded entry by length and SHA-256. Keep the version tag with the output.
 
-Start in the checkout root. Use new destinations for each pair and keep display size, rendering options, build, configuration and assets identical for both launches. A covered window can invalidate the live presentation check.
+## Publish and verify the three artifacts
 
 ```sh
-project="$PWD"
-cd Saved/Reviews/City
-bash "Play Baked.command" --live-test 6 --yaw -.971 --write-tape South.ortp --movie South-source.mp4 --width 1920 --rays software >South-source.log 2>&1
-bash "Play Baked.command" --play-tape South.ortp --movie South-again.mp4 --width 1920 --rays software >South-again.log 2>&1
-python3 -B "$project/Tools/serial-unreal.py" python3 -B OrraMetal/tests/Playback.py South 360 --save-proofs
+Tools/orra lock --backend flock --class exclusive -- /bin/bash -eu <<'RUN'
+tag=$(cat Saved/Reviews/South/Version.txt)
+src="Saved/OrraDag/SaintOrra/Releases/$tag"
+Tools/orra package publish --dir Saved/Reviews/South/Output \
+  --staging Saved/Reviews/South/Staging --package-id SaintOrra.DistrictStudy \
+  --version-label "$tag" --artifact "Cooked/Content.orrapak=$src/Content.orrapak" \
+  --artifact "Cooked/Content.tsv=$src/Content.tsv" \
+  --artifact "Cooked/Districts.orb=$src/Districts.orb" --json
+Tools/orra package verify --dir Saved/Reviews/South/Output --json
+for f in Content.orrapak Content.tsv Districts.orb; do
+  cmp "$src/$f" "Saved/Reviews/South/Output/Cooked/$f"
+done
+RUN
 ```
 
-The playback verifier requires the tape as the first retained playback option. It verifies both streams and the recording origin. Check the presented window counts and decoded video and audio separately. A 60 Hz movie alone does not establish a 60 Hz display rate.
+Keep the cook's `Content.tsv` under `Cooked`. The native publisher reserves the top-level name for its own manifest. For game releases, also check executable permissions, launch with the expected atlas, record the build and override provenance, and verify actual presentation and replay separately.
