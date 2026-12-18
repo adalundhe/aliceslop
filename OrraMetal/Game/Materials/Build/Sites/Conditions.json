@@ -1,0 +1,763 @@
+{
+ "schema": 1,
+ "independent": {
+  "25519df8-1385-54f1-afb9-f070803407f8": "earth",
+  "58e68cd8-026c-5b5c-840c-bd5188964e7b": "wood",
+  "2dea05a9-21a3-56be-9576-8a464b35b38e": "wood"
+ },
+ "evidence": [
+  "damp",
+  "shelter",
+  "joint",
+  "adjoiningWood",
+  "shade",
+  "reveal",
+  "dry",
+  "fold",
+  "seam",
+  "bend",
+  "corner",
+  "formerlyWet",
+  "deadWood",
+  "overlapped",
+  "litter",
+  "chips",
+  "fallen",
+  "freeEdge",
+  "decay",
+  "adjoiningStone",
+  "wetNeighbour",
+  "dressed",
+  "stored",
+  "clearOfWear",
+  "porous",
+  "clearOfStream",
+  "sun",
+  "bark",
+  "openAir",
+  "earthHeld",
+  "untreated",
+  "mature",
+  "crevice",
+  "adjacentFrond",
+  "brackish",
+  "commissioned"
+ ],
+ "materials": [
+  "masonry",
+  "lime",
+  "mineral",
+  "earth",
+  "wood",
+  "plant"
+ ],
+ "driver": [
+  "mossLichen",
+  "growthSupport",
+  "attachedMarine"
+ ],
+ "anchor": [
+  "pocket",
+  "ledge",
+  "crevice",
+  "exterior",
+  "seep",
+  "bank",
+  "frond"
+ ],
+ "exposure": [
+  "damp",
+  "aboveSplash",
+  "seeping",
+  "intermittent",
+  "upperTide",
+  "tide"
+ ],
+ "entry": [
+  "registeredhost",
+  "selectside",
+  "originalstock",
+  "hostcategory",
+  "unverifiedplane",
+  "placedface",
+  "selectstate",
+  "plate",
+  "bed"
+ ],
+ "admission": {
+  "3cf65730-950b-52cc-9ea8-f8de801740ad": {
+   "require": [
+    "damp",
+    "shelter"
+   ]
+  },
+  "6d9fcea6-9502-5691-ab62-3424c6e7619e": {
+   "require": [
+    "joint",
+    "adjoiningWood"
+   ]
+  },
+  "d999a5e6-245a-5d76-96ff-366539897e27": {
+   "require": [
+    "shelter",
+    "adjoiningWood"
+   ]
+  },
+  "e9061a3c-67b3-5709-9121-42b739877a18": {
+   "require": [
+    "shade",
+    "reveal"
+   ]
+  },
+  "861f77f5-ab52-5bed-ac4d-1691de3b1046": {
+   "require": [
+    "damp"
+   ]
+  },
+  "38def68b-ab4d-5f08-81be-0c463a0a4ebe": {
+   "require": [
+    "dry",
+    "fold"
+   ]
+  },
+  "5417e3c1-760e-5126-a788-b5c840c0001d": {
+   "require": [
+    "shade"
+   ]
+  },
+  "1b1d44e6-e79b-5dbc-aaf3-d2c27f509f68": {
+   "require": [
+    "dry",
+    "fold"
+   ]
+  },
+  "d50d9669-0bc0-5f40-8b15-aac3823e82f3": {
+   "require": [
+    "damp",
+    "seam"
+   ]
+  },
+  "fe8364fb-1ba0-5ff4-8a41-11d56d38c559": {
+   "require": [
+    "shade",
+    "shelter"
+   ]
+  },
+  "6547ba1b-291c-5922-a52d-d6092713dd69": {
+   "require": [
+    "bend"
+   ]
+  },
+  "2d1b49d4-dd1a-51fc-b65f-93c29f52158d": {
+   "require": [
+    "shelter"
+   ]
+  },
+  "272ea6c1-9c82-5239-8c88-80e1afd821f1": {
+   "require": [
+    "corner"
+   ]
+  },
+  "06f109c7-e99c-51be-850b-2d670c5e6118": {
+   "require": [
+    "fold",
+    "formerlyWet"
+   ]
+  },
+  "0c0eafc8-bcaf-53d2-bf7c-4c3e2d05bfdc": {
+   "require": [
+    "damp",
+    "seam",
+    "shelter"
+   ]
+  },
+  "1f010c4b-7601-58e3-87a6-40f24dc74514": {
+   "require": [
+    "dry",
+    "deadWood"
+   ]
+  },
+  "0aedf105-10a0-5159-83bf-bd18b9deb5be": {
+   "require": [
+    "dry",
+    "deadWood"
+   ]
+  },
+  "5c28d3b4-0f33-501b-86b1-551a36e2ea94": {
+   "require": [
+    "dry",
+    "deadWood",
+    "overlapped"
+   ]
+  },
+  "61d00ce6-e55f-5bb9-974b-7882e826a004": {
+   "require": [
+    "dry",
+    "deadWood",
+    "overlapped"
+   ]
+  },
+  "f49739dc-daf6-594b-baec-9a8235124b35": {
+   "require": [
+    "damp",
+    "deadWood"
+   ]
+  },
+  "84d8503e-44f1-58eb-babb-939b3c2df3bf": {
+   "require": [
+    "damp",
+    "deadWood"
+   ]
+  },
+  "2ab315cf-59e5-5388-a0c6-30727720576e": {
+   "require": [
+    "damp",
+    "litter"
+   ]
+  },
+  "00546025-aa1b-5b4b-bb1d-401cda7967dd": {
+   "require": [
+    "damp",
+    "litter"
+   ]
+  },
+  "e6072a51-c756-5536-b560-dc43c6ee5978": {
+   "require": [
+    "damp",
+    "shade"
+   ]
+  },
+  "85a0fc25-452f-5789-b46a-9050b8063593": {
+   "require": [
+    "damp",
+    "shade"
+   ]
+  },
+  "b2c50a18-a344-59d6-b975-adbec8d04889": {
+   "require": [
+    "chips"
+   ]
+  },
+  "5f4d7b34-1a34-57ae-ba60-b1e5982b3830": {
+   "require": [
+    "chips"
+   ]
+  },
+  "acf84e8d-8738-51d3-9bfa-3b8a0724b57d": {
+   "require": [
+    "damp",
+    "fallen"
+   ]
+  },
+  "c7697a8a-f54b-505d-ba4a-c9eace498c22": {
+   "require": [
+    "damp",
+    "fallen"
+   ]
+  },
+  "94642ef1-d7c3-53a0-91b7-6932784e59df": {
+   "require": [
+    "damp",
+    "freeEdge"
+   ]
+  },
+  "b510dfd5-bf63-5824-a6f3-4c917becc762": {
+   "require": [
+    "damp",
+    "freeEdge"
+   ]
+  },
+  "938af26d-e645-5893-aa40-1d34e592101c": {
+   "require": [
+    "damp",
+    "fallen",
+    "litter"
+   ]
+  },
+  "96a94fea-5f6a-5921-8d1e-39e47a904d20": {
+   "require": [
+    "damp",
+    "fallen",
+    "litter"
+   ]
+  },
+  "ff6120db-ea59-5e27-9828-02a6a0508a09": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "2e50f573-4e75-5a99-bdb9-30458ee5f0a0": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "84abc128-5e11-5598-b366-8728fce77b25": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "1bbd2ed6-17c4-5f36-a475-f10c068e7f46": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "18fda538-913a-5baa-8920-ea1c03368510": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "75087eb2-75bb-5d30-bdd1-7e8c5560d0db": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "bacea22a-1848-5a97-b13b-77a51aa30757": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "86758b5a-48f6-5b8b-970d-161584b092b2": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "0f7fb2c6-e239-55d6-b553-bbcff970bb06": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "3097923e-bd2a-53d2-8320-5ab59ad8b9f2": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "d1e8b239-4d2f-5bfe-901d-4354d5812aec": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "7db22e44-9f13-5d22-a5d2-b81ab4074b58": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "12aa9773-f2a8-5b91-b31f-043e2de17325": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "f2de21fa-2d7f-5ea0-a1f9-7b13477c4739": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "2b658b1a-a5c4-50ee-bc2a-f4ad3185888b": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "09c787e0-51c7-5469-96c3-dbbbdc17ec05": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "6e617643-944c-5b5b-a3f0-9432a76c99cc": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "becc4145-0015-52b5-9965-90af5d6734ae": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "10eb16ed-1df4-5fe8-97b4-01df79c3f55a": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "f6923919-a4a9-5b2e-9fb9-ee788a065a2d": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "ef7f3afb-cf36-5c70-848e-ed65ffa9838c": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "48580291-8a7a-50b3-b9f3-04c00187dd1b": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "aed00ae4-4317-5b37-9c96-ffc00b8d9303": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "4fc69dd1-fdaa-5de6-8f17-2e65aeb432ed": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "514244da-2ec5-501d-8627-fb1a44b14421": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "c20f544d-3c9d-5f76-ad56-d4b65f09ff52": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "22f0b6f8-6b71-5714-a19b-506623af084b": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "20d14840-29e4-5a71-8a7e-55d431b104ed": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "64c06d4f-58a8-528f-b1fd-16303fdfc647": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "e1d232c9-8399-5fbe-9c04-dfd11ca51abf": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "79770345-e046-5d5f-863e-cffe1e11fcfe": {
+   "require": [
+    "clearOfWear",
+    "damp"
+   ]
+  },
+  "472e669c-0f9d-55b7-a7f4-1eb195c0414b": {
+   "require": [
+    "shelter",
+    "damp"
+   ]
+  },
+  "eccb764d-67b5-5189-954e-73fe273045e7": {
+   "require": [
+    "joint",
+    "adjoiningStone"
+   ]
+  },
+  "cf59410b-a39d-51f9-b4a2-f40ed4292fe4": {
+   "require": [
+    "seam",
+    "joint"
+   ],
+   "only": "lime"
+  },
+  "a2dfd4c5-6a35-5b9a-8670-10e300af7454": {
+   "require": [
+    "shade",
+    "porous",
+    "clearOfStream",
+    "damp"
+   ]
+  },
+  "a39c2268-5817-5780-8d31-a00d348c31dc": {
+   "require": [
+    "porous",
+    "damp"
+   ]
+  },
+  "5462d99f-91a8-5181-81b2-5f12c6fa919a": {
+   "require": [
+    "sun",
+    "clearOfWear"
+   ]
+  },
+  "0d63b4f0-badf-5df0-b988-0a5372d4604e": {
+   "require": [
+    "freeEdge"
+   ]
+  },
+  "bd8b7461-76d6-52b3-bc69-e1986bf0b9c1": {
+   "require": [
+    "bark"
+   ],
+   "only": "wood"
+  },
+  "4ba4d1d7-706c-56fc-b137-8aeae73817dd": {
+   "require": [
+    "openAir"
+   ],
+   "only": "masonry"
+  },
+  "03a448ee-4dc2-5a24-8230-2f7545444a3d": {
+   "require": [
+    "seam"
+   ],
+   "only": "lime"
+  },
+  "661fe241-59a3-5948-b042-928db37c22b9": {
+   "require": [
+    "porous",
+    "clearOfWear"
+   ]
+  },
+  "f242ebf5-d227-5d3d-ac9d-771db3c3d771": {
+   "require": [
+    "earthHeld",
+    "damp"
+   ],
+   "only": "earth"
+  },
+  "bcc35cd3-9e4b-50f6-9f58-2f7e09739eb4": {
+   "require": [
+    "earthHeld",
+    "damp"
+   ],
+   "only": "earth"
+  },
+  "9c29d26f-22ab-5854-8914-24a3a41f510b": {
+   "require": [
+    "earthHeld",
+    "clearOfStream",
+    "damp"
+   ],
+   "only": "earth"
+  },
+  "39e4f1a2-4eeb-5ef3-8f2a-0ff9e3b799bd": {
+   "require": [
+    "earthHeld",
+    "seam",
+    "damp"
+   ]
+  },
+  "20becb19-f02f-59a2-a62d-bd5a609f2621": {
+   "require": [
+    "joint",
+    "damp"
+   ],
+   "only": "lime"
+  },
+  "c65606a1-5265-5f14-b41a-d95f8db33c89": {
+   "require": [
+    "clearOfWear",
+    "shade",
+    "damp"
+   ],
+   "only": "mineral"
+  },
+  "3ce77581-d4ab-5673-9619-18a0b372c980": {
+   "require": [
+    "untreated",
+    "damp"
+   ],
+   "only": "wood"
+  },
+  "2615ce61-009c-560d-a801-bce7f807c6e3": {
+   "require": [
+    "clearOfWear",
+    "damp"
+   ]
+  },
+  "6be9a3a2-bf29-5d6a-a7da-433e3a8d619a": {
+   "require": [
+    "openAir"
+   ],
+   "only": "mineral"
+  },
+  "8014e764-4b69-5de0-99e6-29256a9697c4": {
+   "require": [
+    "reveal"
+   ]
+  },
+  "0029f5a6-ca6a-5c1a-8564-2c8d5dcf1917": {
+   "require": [
+    "shelter"
+   ],
+   "only": "masonry"
+  },
+  "e3b605bd-9b8d-56a3-abdb-1982dafebd1d": {
+   "require": [
+    "shelter"
+   ],
+   "only": "mineral"
+  },
+  "8960e0c1-34d3-59a2-bc5c-4021afa46c12": {
+   "require": [
+    "mature"
+   ]
+  },
+  "ad4d0a7c-766e-5bc7-868d-4907b5c0f874": {
+   "require": [
+    "mature",
+    "freeEdge"
+   ]
+  },
+  "fbe5deaa-8c4a-5c17-b7f2-54681e9886a2": {
+   "require": [
+    "crevice"
+   ]
+  },
+  "b30fd973-074a-5c34-82ed-d98d91feae5b": {
+   "require": [
+    "adjacentFrond"
+   ]
+  },
+  "4d16ebe6-7f9a-5c1f-a231-c3e3f2ef4206": {
+   "require": [
+    "brackish"
+   ]
+  },
+  "3844af88-2e6b-562e-88c5-eaef3fb0cc96": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "d625075e-3dac-58c2-8163-82ea49d7f507": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "7df272f7-e54a-5345-9c43-e1004213fc01": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "20db1810-37e9-5ea4-8e7d-933d153330aa": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "ec5b5fba-290b-534a-ab5f-7dc0cc63fa4b": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "be8c2327-7b33-5b9c-895b-b0667cb6d147": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "243b1dd2-98d3-5fe3-b285-470b53ef5da2": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "c4849d73-9488-5204-a4a0-269709349002": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "eb9bc32b-47f6-5dc9-a649-1ffc70155278": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "e6699663-92f9-5c8e-a180-371b7fe1c80a": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "3b4d14e2-cab6-5cfb-a92e-dba4545ebd5d": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "e21d75b8-ee76-52fe-986c-90e83aa773c9": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "7204e19f-8bc6-50cf-b61d-43642dce3a8f": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "c0330e2f-6729-598b-82e6-0a3d0fdc1500": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "a4b4f012-7de9-532b-bead-a95c1aa76393": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "77925a91-4f0b-5299-8caa-382f4d998da8": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "43813dff-480b-5e42-a237-f262ae487a16": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "0a69a5c5-cb92-5260-a3f5-3e644700b78c": {
+   "require": [
+    "commissioned"
+   ]
+  },
+  "b307dc3a-bf4f-5c2d-9f30-41e3386bc1ea": {
+   "require": [
+    "dry",
+    "shelter",
+    "decay"
+   ]
+  },
+  "149feadb-5f3a-5e80-9138-49f3a0f558b4": {
+   "require": [
+    "shelter",
+    "adjoiningStone",
+    "decay"
+   ]
+  },
+  "16223201-fbbf-57a1-b470-b9530a0a3d9d": {
+   "require": [
+    "shelter",
+    "formerlyWet",
+    "decay"
+   ]
+  },
+  "13b2d7ea-eac8-5b03-beca-390ad521c4f3": {
+   "require": [
+    "wetNeighbour",
+    "decay"
+   ]
+  },
+  "f168f6cf-ff9b-5820-8a04-cfac6ca6d5fe": {
+   "require": [
+    "wetNeighbour",
+    "decay"
+   ]
+  },
+  "c779bfee-3dc6-5a92-9208-5cb504ee3f9d": {
+   "require": [
+    "shade",
+    "fallen",
+    "decay"
+   ]
+  },
+  "15119adc-a545-5a32-92ab-5c2ad4155e30": {
+   "require": [
+    "formerlyWet",
+    "decay"
+   ]
+  },
+  "d10fa74c-391c-5586-b6d6-d64213314bbf": {
+   "require": [
+    "dressed",
+    "decay"
+   ]
+  },
+  "9ab4cb99-2dbd-599a-b5d9-10c190faf2bf": {
+   "require": [
+    "stored",
+    "decay"
+   ]
+  }
+ }
+}

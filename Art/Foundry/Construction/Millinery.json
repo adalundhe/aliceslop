@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "schedules": [
+    {
+      "key": "hat_band",
+      "role": "covered_hat",
+      "face": "trim_line",
+      "process": "Keep the liner slack above the lower edge. At the head band stitch a separate strip tightly over the finished cover. When the band tears, the covered crown remains.",
+      "evidence": "The Workwoman’s Guide, on bonnets. Gene Allen Martin, Make Your Own Hats, pp. 10–27, used as a later comparator for wrapped edge wire, crown tension, lining and velvet.",
+      "scope": "proposed_construction",
+      "limits": "Stitches attach the cover and its return. Active only across the specified solid field. Never bridge air between loose flowers, veil, trim and frame. Wire, pin and stitch paths are distinct. Stock alternatives are proposed.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "a47017c6-307a-5405-9b2d-5bc38e8496c8",
+            "a94f8e7d-4514-5af5-91be-7b9fa945402c",
+            "9b593b26-88c6-500e-9082-0c8810f8c728",
+            "a12df8e2-6807-56b7-aec1-63ed01063d6e",
+            "95f9a8ab-44ac-5ad6-b881-65c41274c7e6",
+            "1cb741ab-262c-5fa0-907d-0cec64527283",
+            "f7c073a7-7c50-59a9-802d-e8f5be931ef4"
+          ]
+        },
+        {
+          "role": "frame",
+          "options": [
+            "9e119724-91a8-5b0a-b61a-f6e5046e4ca8",
+            "3b284ccd-77d1-5387-9ee3-3911accd8ad1"
+          ]
+        },
+        {
+          "role": "face",
+          "options": [
+            "b2b1950a-55bc-5c9f-b22e-ca975599f57c",
+            "53a5dff1-3b81-5a62-bf71-8404482027cd",
+            "576cab50-cfd4-5fa5-ba6c-5bb870999d5d",
+            "c8fe114e-79ea-5449-80f1-9a7813da022d",
+            "1cb741ab-262c-5fa0-907d-0cec64527283",
+            "ac4a525e-9a61-5d95-86ce-8676ca8328dd",
+            "de0ce8db-4d2d-5d36-8baf-2d2d166880e8",
+            "83cd8e35-15d4-53ba-8bff-0c935a82a0ba",
+            "86c10958-d2f6-5da6-9c81-71b5d58242c5",
+            "d980813b-5287-5dc9-ac3f-f8f483c94afd",
+            "7c19945f-22ce-5a52-9875-fefd6ebae412",
+            "70a0295b-88e4-546d-af7f-4d4b8fbe94c2"
+          ]
+        },
+        {
+          "role": "band",
+          "options": [
+            "a98cf1e6-50b3-534f-9db1-cb5d054d9f94",
+            "b6be4e16-a04c-5476-9e8f-4ef66fc265ed",
+            "3fc39e78-6a90-5923-8e64-550f3217e662",
+            "0c38ee9d-b741-5b82-8d4d-8ac7313da541",
+            "73e2b6fb-67bd-5081-a20b-d0f100ffad40",
+            "b2b1950a-55bc-5c9f-b22e-ca975599f57c",
+            "d980813b-5287-5dc9-ac3f-f8f483c94afd"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hat_brim",
+      "role": "covered_hat",
+      "face": "bound_brim",
+      "process": "Place the brim facing on an independent grain. On the narrow bound field, lay the edge braid above the outer cover. Stop the braid short of the plain brim field.",
+      "evidence": "The Workwoman’s Guide, on bonnets. Gene Allen Martin, Make Your Own Hats, pp. 10–27, used as a later comparator for wrapped edge wire, crown tension, lining and velvet.",
+      "scope": "proposed_construction",
+      "limits": "Stitches attach the cover and its return. Active only across the specified solid field. Never bridge air between loose flowers, veil, trim and frame. Wire, pin and stitch paths are distinct. Stock alternatives are proposed.",
+      "layers": [
+        {
+          "role": "underbrim",
+          "options": [
+            "b2b1950a-55bc-5c9f-b22e-ca975599f57c",
+            "c8fe114e-79ea-5449-80f1-9a7813da022d",
+            "7c19945f-22ce-5a52-9875-fefd6ebae412",
+            "53a5dff1-3b81-5a62-bf71-8404482027cd",
+            "576cab50-cfd4-5fa5-ba6c-5bb870999d5d",
+            "aa54a7d7-4d99-5598-ab00-10b127965670",
+            "0c38ee9d-b741-5b82-8d4d-8ac7313da541"
+          ]
+        },
+        {
+          "role": "frame",
+          "options": [
+            "9e119724-91a8-5b0a-b61a-f6e5046e4ca8",
+            "3b284ccd-77d1-5387-9ee3-3911accd8ad1"
+          ]
+        },
+        {
+          "role": "face",
+          "options": [
+            "b2b1950a-55bc-5c9f-b22e-ca975599f57c",
+            "53a5dff1-3b81-5a62-bf71-8404482027cd",
+            "576cab50-cfd4-5fa5-ba6c-5bb870999d5d",
+            "c8fe114e-79ea-5449-80f1-9a7813da022d",
+            "1cb741ab-262c-5fa0-907d-0cec64527283",
+            "ac4a525e-9a61-5d95-86ce-8676ca8328dd",
+            "de0ce8db-4d2d-5d36-8baf-2d2d166880e8",
+            "83cd8e35-15d4-53ba-8bff-0c935a82a0ba",
+            "86c10958-d2f6-5da6-9c81-71b5d58242c5",
+            "d980813b-5287-5dc9-ac3f-f8f483c94afd",
+            "7c19945f-22ce-5a52-9875-fefd6ebae412",
+            "70a0295b-88e4-546d-af7f-4d4b8fbe94c2"
+          ]
+        },
+        {
+          "role": "binding",
+          "options": [
+            "a98cf1e6-50b3-534f-9db1-cb5d054d9f94",
+            "b6be4e16-a04c-5476-9e8f-4ef66fc265ed",
+            "3fc39e78-6a90-5923-8e64-550f3217e662",
+            "0c38ee9d-b741-5b82-8d4d-8ac7313da541"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hat_wire",
+      "role": "covered_hat",
+      "face": "wired_edge",
+      "process": "Cover the wire with bias muslin and close it inside the folded braid. From the centreline, the cut runs outward through the upper wrap and the binding. Adjacent brim cuts omit the metal.",
+      "evidence": "The Workwoman’s Guide, on bonnets. Gene Allen Martin, Make Your Own Hats, pp. 10–27, used as a later comparator for wrapped edge wire, crown tension, lining and velvet.",
+      "scope": "proposed_construction",
+      "limits": "Stitches attach the cover and its return. Active only across the specified solid field. Never bridge air between loose flowers, veil, trim and frame. Wire, pin and stitch paths are distinct. Stock alternatives are proposed.",
+      "layers": [
+        {
+          "role": "core",
+          "options": [
+            "e14b11f5-53fc-5526-9783-995a4219ebad"
+          ]
+        },
+        {
+          "role": "wrap",
+          "options": [
+            "95f9a8ab-44ac-5ad6-b881-65c41274c7e6"
+          ]
+        },
+        {
+          "role": "binding",
+          "options": [
+            "a98cf1e6-50b3-534f-9db1-cb5d054d9f94",
+            "b6be4e16-a04c-5476-9e8f-4ef66fc265ed",
+            "0c38ee9d-b741-5b82-8d4d-8ac7313da541",
+            "3fc39e78-6a90-5923-8e64-550f3217e662"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hat_bonnet",
+      "role": "bonnet",
+      "face": "bonnet_lining",
+      "process": "Stretch a lining at the edge of the bonnet. Work the ribbon over the outside only where the trim crosses its foundation. Straw remains strand geometry between stitches.",
+      "evidence": "The Workwoman’s Guide, on bonnets. Gene Allen Martin, Make Your Own Hats, pp. 10–27, used as a later comparator for wrapped edge wire, crown tension, lining and velvet.",
+      "scope": "proposed_construction",
+      "limits": "Stitches attach the cover and its return. Active only across the specified solid field. Never bridge air between loose flowers, veil, trim and frame. Wire, pin and stitch paths are distinct. Stock alternatives are proposed.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "a47017c6-307a-5405-9b2d-5bc38e8496c8",
+            "a94f8e7d-4514-5af5-91be-7b9fa945402c",
+            "9b593b26-88c6-500e-9082-0c8810f8c728",
+            "a12df8e2-6807-56b7-aec1-63ed01063d6e",
+            "95f9a8ab-44ac-5ad6-b881-65c41274c7e6",
+            "1cb741ab-262c-5fa0-907d-0cec64527283",
+            "f7c073a7-7c50-59a9-802d-e8f5be931ef4"
+          ]
+        },
+        {
+          "role": "frame",
+          "options": [
+            "7968d272-f6ac-5939-827d-2c0fe44e4c32",
+            "9e119724-91a8-5b0a-b61a-f6e5046e4ca8"
+          ]
+        },
+        {
+          "role": "band",
+          "options": [
+            "a98cf1e6-50b3-534f-9db1-cb5d054d9f94",
+            "b6be4e16-a04c-5476-9e8f-4ef66fc265ed",
+            "3fc39e78-6a90-5923-8e64-550f3217e662",
+            "0c38ee9d-b741-5b82-8d4d-8ac7313da541",
+            "73e2b6fb-67bd-5081-a20b-d0f100ffad40",
+            "b2b1950a-55bc-5c9f-b22e-ca975599f57c",
+            "d980813b-5287-5dc9-ac3f-f8f483c94afd"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hat_pleat",
+      "role": "covered_bonnet",
+      "face": "band_overlay",
+      "process": "A separately sewn outside trim catches the crown edge. Cross one band and one overlay under tension. The moving free tail has no such backing.",
+      "evidence": "The Workwoman’s Guide, on bonnets. Gene Allen Martin, Make Your Own Hats, pp. 10–27, used as a later comparator for wrapped edge wire, crown tension, lining and velvet.",
+      "scope": "proposed_construction",
+      "limits": "Stitches attach the cover and its return. Active only across the specified solid field. Never bridge air between loose flowers, veil, trim and frame. Wire, pin and stitch paths are distinct. Stock alternatives are proposed.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "a47017c6-307a-5405-9b2d-5bc38e8496c8",
+            "a94f8e7d-4514-5af5-91be-7b9fa945402c",
+            "9b593b26-88c6-500e-9082-0c8810f8c728",
+            "a12df8e2-6807-56b7-aec1-63ed01063d6e",
+            "95f9a8ab-44ac-5ad6-b881-65c41274c7e6",
+            "1cb741ab-262c-5fa0-907d-0cec64527283",
+            "f7c073a7-7c50-59a9-802d-e8f5be931ef4"
+          ]
+        },
+        {
+          "role": "frame",
+          "options": [
+            "9e119724-91a8-5b0a-b61a-f6e5046e4ca8"
+          ]
+        },
+        {
+          "role": "face",
+          "options": [
+            "b2b1950a-55bc-5c9f-b22e-ca975599f57c",
+            "53a5dff1-3b81-5a62-bf71-8404482027cd",
+            "576cab50-cfd4-5fa5-ba6c-5bb870999d5d",
+            "c8fe114e-79ea-5449-80f1-9a7813da022d",
+            "1cb741ab-262c-5fa0-907d-0cec64527283",
+            "ac4a525e-9a61-5d95-86ce-8676ca8328dd",
+            "de0ce8db-4d2d-5d36-8baf-2d2d166880e8",
+            "83cd8e35-15d4-53ba-8bff-0c935a82a0ba",
+            "86c10958-d2f6-5da6-9c81-71b5d58242c5",
+            "d980813b-5287-5dc9-ac3f-f8f483c94afd",
+            "7c19945f-22ce-5a52-9875-fefd6ebae412",
+            "70a0295b-88e4-546d-af7f-4d4b8fbe94c2"
+          ]
+        },
+        {
+          "role": "band",
+          "options": [
+            "a98cf1e6-50b3-534f-9db1-cb5d054d9f94",
+            "b6be4e16-a04c-5476-9e8f-4ef66fc265ed",
+            "0c38ee9d-b741-5b82-8d4d-8ac7313da541",
+            "b2b1950a-55bc-5c9f-b22e-ca975599f57c"
+          ]
+        },
+        {
+          "role": "overlay",
+          "options": [
+            "3fc39e78-6a90-5923-8e64-550f3217e662",
+            "73e2b6fb-67bd-5081-a20b-d0f100ffad40",
+            "383f3767-a65b-5a67-887b-342ec950ee3f",
+            "8375b5ea-d240-51e9-8505-7e3aac8ae28d"
+          ]
+        }
+      ]
+    }
+  ]
+}

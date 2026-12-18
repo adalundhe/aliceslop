@@ -1,0 +1,598 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "key": "SlipColdPlate",
+      "role": "sheet",
+      "face": "bright",
+      "process": "Exposed tin face of a rolled mild steel sheet",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "e14b11f5-53fc-5526-9783-995a4219ebad"
+        },
+        {
+          "role": "mantle",
+          "uuid": "a59b04bc-d801-5983-a50b-6569cdad0655"
+        }
+      ],
+      "evidence": "Series566A Game/Config/Materials/surface_affinities_config.json finished.FoundryTinplate.seats endorses FoundryMildSteel. Explicit mantle footprint required. No inferred occupancy, depth or charge."
+    },
+    {
+      "key": "SlipShedEaves",
+      "role": "roof",
+      "face": "weather",
+      "process": "Dipped corrugated sheet in the local rib frame, with the crest supplied by geometry",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "686b2d38-ee64-5ce3-8783-3a995ce0de23"
+        },
+        {
+          "role": "mantle",
+          "uuid": "cb33c162-96f7-5fc0-a8a7-9dfbe4801926"
+        }
+      ],
+      "evidence": "Series566A Game/Config/Materials/surface_affinities_config.json finished.FoundryCorrugatedGalvanisedSheet.seats endorses FoundryWroughtIron. Explicit mantle footprint required. No inferred occupancy, depth or charge."
+    },
+    {
+      "key": "SlipPanLining",
+      "role": "pan",
+      "face": "inside",
+      "process": "Wiped tin lining over the formed copper wall",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "187680e3-dc08-537a-a8d5-4ad2bbcc0842"
+        },
+        {
+          "role": "mantle",
+          "uuid": "5a1778b4-bb02-5d46-93e4-2ab96a7b41d8"
+        }
+      ],
+      "evidence": "Series566A Game/Config/Materials/surface_affinities_config.json finished.FoundryTinnedCopper.seats endorses FoundryCopperSheet. Explicit mantle footprint required. No inferred occupancy, depth or charge."
+    },
+    {
+      "key": "SlipButton",
+      "role": "fitting",
+      "face": "front",
+      "process": "Electrodeposited silver on nickel silver core",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "38ad08e6-430c-50c7-a7cb-007d1612863e"
+        },
+        {
+          "role": "mantle",
+          "uuid": "79446132-522b-555b-9238-1e63033e1395"
+        }
+      ],
+      "evidence": "Series566A Game/Config/Materials/surface_affinities_config.json finished.JewellerElectroplatedSilver.seats endorses FoundryNickelSilver. Explicit mantle footprint required. No inferred occupancy, depth or charge."
+    },
+    {
+      "key": "SlipPlateReturn",
+      "role": "hollowware",
+      "face": "outside",
+      "process": "Rolled fused silver at the outer copper return only where the silver survives",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "187680e3-dc08-537a-a8d5-4ad2bbcc0842"
+        },
+        {
+          "role": "piece",
+          "uuid": "9ba5284e-4d11-58bb-a7b8-f04d5c698286"
+        }
+      ],
+      "evidence": "Series566A Game/Config/Materials/surface_affinities_config.json finished.JewellerSheffieldPlate.seats endorses FoundryCopperSheet. Explicit piece footprint required. No inferred occupancy, depth or charge."
+    },
+    {
+      "key": "SlipTrim",
+      "role": "fitting",
+      "face": "front",
+      "process": "Rolled gold face bonded to brass",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "7a75d71e-f31f-5630-a910-c67cd877e63d"
+        },
+        {
+          "role": "mantle",
+          "uuid": "d7c39772-e3c4-5ab7-9623-38ba021f54d3"
+        }
+      ],
+      "evidence": "Series566A Game/Config/Materials/surface_affinities_config.json finished.JewellerRolledGold.seats endorses FoundryBrass. Explicit mantle footprint required. No inferred occupancy, depth or charge."
+    },
+    {
+      "key": "SlipLampRing",
+      "role": "lamp",
+      "face": "rim",
+      "process": "Nickel plate on a surviving brass ring face",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "7a75d71e-f31f-5630-a910-c67cd877e63d"
+        },
+        {
+          "role": "mantle",
+          "uuid": "2d1c0e28-fd99-50fc-928e-17c2faf89ec6"
+        }
+      ],
+      "evidence": "Series566A Game/Config/Materials/surface_affinities_config.json finished.JewellerPolishedNickel.seats endorses FoundryBrass. Explicit mantle footprint required. No inferred occupancy, depth or charge."
+    },
+    {
+      "key": "SlipEnamelBody",
+      "role": "fixture",
+      "face": "face",
+      "process": "Vitreous enamel on wrought iron inside the fired outline",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "686b2d38-ee64-5ce3-8783-3a995ce0de23"
+        },
+        {
+          "role": "piece",
+          "uuid": "4a3ad649-170d-55e3-808f-add34913f3c1"
+        }
+      ],
+      "evidence": "Series566A Game/Config/Materials/surface_affinities_config.json finished.JewellerEnamelledIron.seats endorses FoundryWroughtIron. Explicit piece footprint required. No inferred occupancy, depth or charge."
+    },
+    {
+      "key": "SlipCabinetEnamel",
+      "role": "fitting",
+      "face": "front",
+      "process": "Fused translucent enamel in a silver recess",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "26fcea4d-daf7-5cd5-9fbd-62b33cbe0d37"
+        },
+        {
+          "role": "mantle",
+          "uuid": "d2b7e323-f454-5e16-b402-a4fe62223ff9"
+        }
+      ],
+      "evidence": "Series566A Game/Config/Materials/surface_affinities_config.json finished.JewellerJewellersEnamel.seats endorses JewellerSterlingSilver. Explicit mantle footprint required. No inferred occupancy, depth or charge."
+    },
+    {
+      "key": "SlipBronzeCell",
+      "role": "fitting",
+      "face": "recess",
+      "process": "Fired enamel inside the recessed bronze lands only",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "7ce1347d-686b-5d66-bdcb-aa3cdb34ff01"
+        },
+        {
+          "role": "piece",
+          "uuid": "ca600bd2-db25-5aac-886f-d2fb3df7e826"
+        }
+      ],
+      "evidence": "Series566A Game/Config/Materials/surface_affinities_config.json finished.JewellerChampleveBrooch.seats endorses FoundryGunmetalBronze. Explicit piece footprint required. No inferred occupancy, depth or charge."
+    },
+    {
+      "key": "SlipStoveBlack",
+      "role": "range",
+      "face": "outer",
+      "process": "Stoved black lacquer on a prepared iron face",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "23d0083b-5d52-5384-b06a-cc9edb0f0a70"
+        },
+        {
+          "role": "finish",
+          "uuid": "864f027e-92d1-56ba-b34b-79d469e99383"
+        }
+      ],
+      "evidence": "Series566A Foundry/FoundrySandCastGreyIron > Painter/PainterBerlinBlack. Proposed dry section only. Requires baked-finish."
+    },
+    {
+      "key": "SlipHobPolish",
+      "role": "range",
+      "face": "upper",
+      "process": "Graphite burnish on broad cast hob",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "23d0083b-5d52-5384-b06a-cc9edb0f0a70"
+        },
+        {
+          "role": "polish",
+          "uuid": "dc9d4b06-03cd-5cdb-a6c5-dc626d244134"
+        }
+      ],
+      "evidence": "Series566A Foundry/FoundrySandCastGreyIron > Foundry/FoundryBlackleadStovePolish. Proposed dry section only. Requires cold, polish-present."
+    },
+    {
+      "key": "SlipHotWorked",
+      "role": "smithy",
+      "face": "hammered",
+      "process": "Adherent layered oxide at the foot of a forged scroll",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "686b2d38-ee64-5ce3-8783-3a995ce0de23"
+        },
+        {
+          "role": "scale",
+          "uuid": "d1a83e23-bd7f-581c-97a5-d94918bacf63"
+        }
+      ],
+      "evidence": "Series566A Foundry/FoundryWroughtIron > Foundry/FoundryForgeScale. Proposed dry section only. Requires attached-scale, active-charge."
+    },
+    {
+      "key": "SlipMillFace",
+      "role": "smithy",
+      "face": "rolled",
+      "process": "Residual adherent oxide on a steel plate before descaling",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "e14b11f5-53fc-5526-9783-995a4219ebad"
+        },
+        {
+          "role": "scale",
+          "uuid": "d1a83e23-bd7f-581c-97a5-d94918bacf63"
+        }
+      ],
+      "evidence": "Series566A Foundry/FoundryMildSteel > Foundry/FoundryForgeScale. Proposed dry section only. Requires undescaled-zone, active-charge."
+    },
+    {
+      "key": "SlipHoopRust",
+      "role": "barrel",
+      "face": "outer",
+      "process": "Attached iron oxide on a hammered hoop",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "686b2d38-ee64-5ce3-8783-3a995ce0de23"
+        },
+        {
+          "role": "scale",
+          "uuid": "569170d9-169d-5d26-8a8e-9097eedef690"
+        }
+      ],
+      "evidence": "Series566A Foundry/FoundryWroughtIron > Courses/RustScale. Proposed dry section only. Requires confirmed-oxide, active-charge."
+    },
+    {
+      "key": "SlipZincWhite",
+      "role": "roof",
+      "face": "seam",
+      "process": "Pale zinc product at a sheet fold",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "30fc3c43-cd80-5ec5-9a5d-02a29106ec2c"
+        },
+        {
+          "role": "patina",
+          "uuid": "bc28de87-6868-5f8b-a530-2b44704266f8"
+        }
+      ],
+      "evidence": "Series566A Foundry/FoundryRolledZinc > Foundry/FoundryZincBloom. Proposed dry section only. Requires verified-product, active-charge."
+    },
+    {
+      "key": "SlipZincFrieze",
+      "role": "shopfront",
+      "face": "recess",
+      "process": "White product isolated in the stamped valley",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "981a1a7c-a84b-5622-98b3-0e3c03bafe34"
+        },
+        {
+          "role": "patina",
+          "uuid": "bc28de87-6868-5f8b-a530-2b44704266f8"
+        }
+      ],
+      "evidence": "Series566A Foundry/FoundryLozengeEmbossedZinc > Foundry/FoundryZincBloom. Proposed dry section only. Requires recess-only, verified-product, active-charge."
+    },
+    {
+      "key": "SlipCameJoint",
+      "role": "chapel",
+      "face": "joint",
+      "process": "Solder flowed over a meeting between two lead webs",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "c7b1077f-7fe1-56c2-ac7b-c501e15f7e10"
+        },
+        {
+          "role": "cap",
+          "uuid": "3a038429-a9bb-57c3-a614-d57146c6b024"
+        }
+      ],
+      "evidence": "Series566A Foundry/FoundryLeadCame > Foundry/FoundrySolder. Proposed dry section only. Requires joint-spot-only."
+    },
+    {
+      "key": "SlipSheetJoint",
+      "role": "roof",
+      "face": "lap",
+      "process": "Solder fillet across a dressed zinc joint",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "30fc3c43-cd80-5ec5-9a5d-02a29106ec2c"
+        },
+        {
+          "role": "cap",
+          "uuid": "3a038429-a9bb-57c3-a614-d57146c6b024"
+        }
+      ],
+      "evidence": "Series566A Foundry/FoundryRolledZinc > Foundry/FoundrySolder. Proposed dry section only. Requires joined-seam-only."
+    },
+    {
+      "key": "SlipCopperJoint",
+      "role": "plumber",
+      "face": "seam",
+      "process": "Soldered lap at a formed copper return",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "187680e3-dc08-537a-a8d5-4ad2bbcc0842"
+        },
+        {
+          "role": "cap",
+          "uuid": "3a038429-a9bb-57c3-a614-d57146c6b024"
+        }
+      ],
+      "evidence": "Series566A Foundry/FoundryCopperSheet > Foundry/FoundrySolder. Proposed dry section only. Requires joined-seam-only."
+    },
+    {
+      "key": "SlipScaleSeat",
+      "role": "works",
+      "face": "shoe",
+      "process": "Oxidised sand-cast shoe at an unpainted base",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "23d0083b-5d52-5384-b06a-cc9edb0f0a70"
+        },
+        {
+          "role": "scale",
+          "uuid": "569170d9-169d-5d26-8a8e-9097eedef690"
+        }
+      ],
+      "evidence": "Series566A Foundry/FoundrySandCastGreyIron > Courses/RustScale. Proposed dry section only. Requires confirmed-oxide, active-charge."
+    },
+    {
+      "key": "SlipIronRebate",
+      "role": "factory-window",
+      "face": "rebate-base",
+      "process": "Putty on a forged glazing bar seen from the bar side",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "686b2d38-ee64-5ce3-8783-3a995ce0de23"
+        },
+        {
+          "role": "bedding",
+          "uuid": "3ffd622f-4d5e-55a7-a7eb-4ecadf1eff78"
+        }
+      ],
+      "evidence": "Series566A Foundry/FoundryWroughtIron > Painter/PainterGlaziersPutty. Proposed dry section only. Requires putty-contact, edge-only, no-painted-ground."
+    },
+    {
+      "key": "SlipCarvedLeaf",
+      "role": "carved-panel",
+      "face": "raised",
+      "process": "Bole and leaf over a polished gesso ground",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "b0ebcc6a-5711-520f-9903-fef40d1a0b60"
+        },
+        {
+          "role": "ground",
+          "uuid": "66dcc304-80e5-54a7-8bc7-45c904bc0de8"
+        },
+        {
+          "role": "leaf",
+          "uuid": "2fc67f6b-e79b-53c0-a1aa-0f5bcef99086"
+        }
+      ],
+      "evidence": "Series566A Joiner/Pearwood > Painter/PainterGesso > Jeweller/JewellerGoldLeaf. Proposed dry section only. Requires bole-in-leaf, raised-only."
+    },
+    {
+      "key": "SlipMoulding",
+      "role": "carved-panel",
+      "face": "face",
+      "process": "Mineral ground over a carved panel",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "b0ebcc6a-5711-520f-9903-fef40d1a0b60"
+        },
+        {
+          "role": "ground",
+          "uuid": "66dcc304-80e5-54a7-8bc7-45c904bc0de8"
+        }
+      ],
+      "evidence": "Series566A Joiner/Pearwood > Painter/PainterGesso. Proposed dry section only. Requires gesso-present."
+    },
+    {
+      "key": "SlipGiltPanel",
+      "role": "cabinet",
+      "face": "raised",
+      "process": "Bronzing in oil size over gesso",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13"
+        },
+        {
+          "role": "ground",
+          "uuid": "66dcc304-80e5-54a7-8bc7-45c904bc0de8"
+        },
+        {
+          "role": "finish",
+          "uuid": "c7c52cb3-2d78-5a92-a117-c2cd1bf6467f"
+        }
+      ],
+      "evidence": "Series566A Joiner/Beech > Painter/PainterGesso > Painter/PainterBronzingPaint. Proposed dry section only. Requires size-in-paint, motif-footprint."
+    },
+    {
+      "key": "metal_tread_hollows",
+      "role": "engineStep",
+      "face": "recess",
+      "process": "rollReliefOxide",
+      "evidence": "Patterned steel contains the ridges. Permit attached iron oxide only in a confirmed hollow of the steel plate. A worn crown remains WorksStepCrown. [Tread,CCI]",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "bc9f9e99-0fe2-524f-baa1-c6049714c1dc"
+        },
+        {
+          "role": "product",
+          "uuid": "569170d9-169d-5d26-8a8e-9097eedef690"
+        }
+      ]
+    },
+    {
+      "key": "metal_set_collar",
+      "role": "rivetedFrame",
+      "face": "shoulder",
+      "process": "upsetOxide",
+      "evidence": "The cold-set iron owns its own mark at the skirt. Confirm attached oxide there. Keep head and underlying sheet separate from this contact. [Set,CCI]",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "aadf97d2-8ab9-5539-9d3d-20a5c1343ffd"
+        },
+        {
+          "role": "product",
+          "uuid": "569170d9-169d-5d26-8a8e-9097eedef690"
+        }
+      ]
+    },
+    {
+      "key": "metal_shoe_return",
+      "role": "tieStrap",
+      "face": "wetSide",
+      "process": "paintAsphalt",
+      "evidence": "Worked iron over the concealed return of a tie. Accept only a surveyed dry bituminous coating where a fitted strap enters the wall. The bearing and visible bar remain separate. [Iron,Bitumen]",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "686b2d38-ee64-5ce3-8783-3a995ce0de23"
+        },
+        {
+          "role": "mastic",
+          "uuid": "d63a8699-432d-566e-b5bb-d85db6ac2efb"
+        }
+      ]
+    },
+    {
+      "key": "metal_cast_rosette",
+      "role": "castBaluster",
+      "face": "chased",
+      "process": "bronzeBrush",
+      "evidence": "Bronzed cast ornament. Residual oil bronzing on the relief, with the metal pigment in its binder. Requires a confirmed prepared, directly coated face. [Cast,Bronze]",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "23d0083b-5d52-5384-b06a-cc9edb0f0a70"
+        },
+        {
+          "role": "metalPaint",
+          "uuid": "c7c52cb3-2d78-5a92-a117-c2cd1bf6467f"
+        }
+      ]
+    },
+    {
+      "key": "metal_cast_glaze",
+      "role": "castFigure",
+      "face": "inside",
+      "process": "glazeFlake",
+      "evidence": "Interior bronzed iron ornament. The tinted spirit finish over flake is a single issued preparation. No second coat of metallic paint, rust or copper patina. [Cast,Green]",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "23d0083b-5d52-5384-b06a-cc9edb0f0a70"
+        },
+        {
+          "role": "composite",
+          "uuid": "f6170c68-aec8-5c44-b93c-4ab65a7d3927"
+        }
+      ]
+    },
+    {
+      "key": "metal_cast_letter",
+      "role": "nameplate",
+      "face": "raised",
+      "process": "dustStovedLetter",
+      "evidence": "Factory mark on an ornamental cast housing. Bronze dust transferred at a sized raised letter on a stoved black ground. Excludes the counter, recess, polished cooking surface and any later overpaint. [Notice,Cast,Size]",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "23d0083b-5d52-5384-b06a-cc9edb0f0a70"
+        },
+        {
+          "role": "finish",
+          "uuid": "864f027e-92d1-56ba-b34b-79d469e99383"
+        },
+        {
+          "role": "stroke",
+          "uuid": "5f4f4b86-537d-5530-a4de-d8da27e58364"
+        },
+        {
+          "role": "flake",
+          "uuid": "0018e124-db3a-55ba-b00e-8855a3de3060"
+        }
+      ]
+    },
+    {
+      "key": "metal_sign_dust",
+      "role": "sign",
+      "face": "stroke",
+      "process": "dustTinSign",
+      "evidence": "Satin bronze dust on a separately surveyed tacky oil-size stroke, now fixed on painted tin. The four lower owners are WorksLetterSize. Dust is retained platelet area only. No second size in the flake material. [Size,Tin]",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "e14b11f5-53fc-5526-9783-995a4219ebad"
+        },
+        {
+          "role": "skin",
+          "uuid": "a59b04bc-d801-5983-a50b-6569cdad0655"
+        },
+        {
+          "role": "coating",
+          "uuid": "4a155620-0c57-5522-908b-7d6b4ef2a200"
+        },
+        {
+          "role": "adhesive",
+          "uuid": "5f4f4b86-537d-5530-a4de-d8da27e58364"
+        },
+        {
+          "role": "flake",
+          "uuid": "0018e124-db3a-55ba-b00e-8855a3de3060"
+        }
+      ]
+    },
+    {
+      "key": "metal_band_seam",
+      "role": "tinnedCopper",
+      "face": "lap",
+      "process": "tinSeam",
+      "evidence": "Cooled solder at the narrow joined lap over an actually tinned face. Confirm surviving tin at this point. A bare copper solder join uses SlipCopperJoint. [Solder,Pan]",
+      "layers": [
+        {
+          "role": "base",
+          "uuid": "187680e3-dc08-537a-a8d5-4ad2bbcc0842"
+        },
+        {
+          "role": "mantle",
+          "uuid": "5a1778b4-bb02-5d46-93e4-2ab96a7b41d8"
+        },
+        {
+          "role": "cap",
+          "uuid": "3a038429-a9bb-57c3-a614-d57146c6b024"
+        }
+      ]
+    }
+  ]
+}

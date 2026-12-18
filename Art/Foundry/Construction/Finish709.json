@@ -1,0 +1,825 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "key": "finish_box_line",
+      "role": "case",
+      "face": "inside",
+      "process": "inlay",
+      "layers": [
+        {
+          "role": "bed",
+          "uuid": "19a3dd18-920e-5d6f-a933-0240ff40d39b"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "line",
+          "uuid": "4e209371-1597-5796-a430-fc24f3881b1b"
+        }
+      ],
+      "evidence": "Boxwood fillet in a recess through the ebony field into a cut mahogany core. This cut replaces the field locally. No adjacent ebony glued underneath. [Ebony, Veneer, Grain]"
+    },
+    {
+      "key": "finish_carved_beech",
+      "role": "case",
+      "face": "inside",
+      "process": "cutGround",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13"
+        },
+        {
+          "role": "ground",
+          "uuid": "66dcc304-80e5-54a7-8bc7-45c904bc0de8"
+        }
+      ],
+      "evidence": "Carved close-grained frame rail at the intermediate white ground. Conditional beech choice, exposed ground only. [Frame, Finish]"
+    },
+    {
+      "key": "finish_case_elm",
+      "role": "case",
+      "face": "inside",
+      "process": "spirit",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "02c4e037-e248-5515-aa85-6e89674bc145"
+        },
+        {
+          "role": "spirit_coat",
+          "uuid": "6c8680e4-5661-5b1d-8566-31d65fe159c2"
+        }
+      ],
+      "evidence": "Planed elm case face retaining a clear brush varnish over wavy channels. Only a finished exterior of the indoor cabinet, no floor or window exposure. [Resin, Finish]"
+    },
+    {
+      "key": "finish_chair_enamel",
+      "role": "case",
+      "face": "working",
+      "process": "flowEnamel",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13"
+        },
+        {
+          "role": "enamel",
+          "uuid": "ff3539dd-d89b-53ff-9e14-840148d53d14"
+        }
+      ],
+      "evidence": "Planed beech seat rim before assembly. Require an enamelled rail, exclude the cane inset and all drilled openings. [Chair, House, Finish]"
+    },
+    {
+      "key": "finish_chalk_spruce",
+      "role": "case",
+      "face": "inside",
+      "process": "cutGround",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "ground",
+          "uuid": "66dcc304-80e5-54a7-8bc7-45c904bc0de8"
+        }
+      ],
+      "evidence": "Softwood slip in a shop mirror or small frame. Only the exposed preparatory gesso is represented. Do not carry across the mirror rebate. [Frame, Shop, Finish]"
+    },
+    {
+      "key": "finish_ebony_field",
+      "role": "case",
+      "face": "inside",
+      "process": "veneer",
+      "layers": [
+        {
+          "role": "bed",
+          "uuid": "19a3dd18-920e-5d6f-a933-0240ff40d39b"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "dark_leaf",
+          "uuid": "c2ef078c-169f-5161-b170-baab5e35bdca"
+        }
+      ],
+      "evidence": "London cabinet on a prepared mahogany ground. Use polish only on the display side of the leaf. The hidden mahogany bond is unpolished and has no issued fracture-face chart. [Ebony, Bed, Veneer]"
+    },
+    {
+      "key": "finish_inside_spruce",
+      "role": "panel",
+      "face": "inside",
+      "process": "warmStain",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "absorbed",
+          "uuid": "2941de14-71c1-5a08-af8b-405145c225eb"
+        },
+        {
+          "role": "spirit_coat",
+          "uuid": "6c8680e4-5661-5b1d-8566-31d65fe159c2"
+        }
+      ],
+      "evidence": "Straight softwood frieze rail made to imitate costlier timber by coloured pores under varnish. Mask the tenon cheeks. [DoorWork, House, Resin]"
+    },
+    {
+      "key": "finish_lac_beech",
+      "role": "case",
+      "face": "working",
+      "process": "brushLac",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13"
+        },
+        {
+          "role": "brushed_lac",
+          "uuid": "979c8b27-2170-5ab4-970c-e6b157092b83"
+        }
+      ],
+      "evidence": "Smoothed bent beech back hoop, continuous longitudinal grain around the curve. Seat webbing, pins and feet are separate. [Chair, Finish, Resin]"
+    },
+    {
+      "key": "finish_liner_sycamore",
+      "role": "case",
+      "face": "inside",
+      "process": "veneer",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "pale_leaf",
+          "uuid": "f360ecf5-e4ba-5331-b5d0-c8734930ace7"
+        }
+      ],
+      "evidence": "A pale scraped leaf on a dry prepared pine field before the separate finishing operation. Use the exposed scraped state only where present. [Case, Bed, Veneer]"
+    },
+    {
+      "key": "finish_oak_board",
+      "role": "panel",
+      "face": "working",
+      "process": "dress",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "0d09f121-0ee2-5aca-ae5f-6c734f8787ea"
+        }
+      ],
+      "evidence": "Dressed uncoated long face at a repair or wear-through with explicit clean timber evidence. No open grain assigned to adjacent wax. [Resin, Grain, Failure]"
+    },
+    {
+      "key": "finish_oak_copal",
+      "role": "panel",
+      "face": "outside",
+      "process": "oilResin",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "0d09f121-0ee2-5aca-ae5f-6c734f8787ea"
+        },
+        {
+          "role": "hard_coat",
+          "uuid": "b9faaa30-e904-5a47-b076-d2d6137ebf86"
+        }
+      ],
+      "evidence": "Sheltered solid oak public entrance surround with documented hard oil varnish. Do not extend over a bevel to the cut end. [Resin, Failure, Grain]"
+    },
+    {
+      "key": "finish_oak_ground",
+      "role": "case",
+      "face": "inside",
+      "process": "cutGround",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "0d09f121-0ee2-5aca-ae5f-6c734f8787ea"
+        },
+        {
+          "role": "ground",
+          "uuid": "66dcc304-80e5-54a7-8bc7-45c904bc0de8"
+        }
+      ],
+      "evidence": "Carved hardwood picture frame at exposed preparatory ground. No metallic skin, double priming or assumed gilding added. [Frame, Grain]"
+    },
+    {
+      "key": "finish_oak_rail",
+      "role": "panel",
+      "face": "working",
+      "process": "wax",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "0d09f121-0ee2-5aca-ae5f-6c734f8787ea"
+        },
+        {
+          "role": "wax",
+          "uuid": "b4555540-b9e3-5013-9ed2-b1710e110c9e"
+        }
+      ],
+      "evidence": "Solid oak handrail on its long convex face. Keep pore-held wax distinct from complete removal at a repair. [House, Resin, Finish]"
+    },
+    {
+      "key": "finish_outer_pine_oil",
+      "role": "window",
+      "face": "outside",
+      "process": "brushOil",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "paint",
+          "uuid": "f8654ab0-4a78-5805-a6d2-0fe030eeba42"
+        }
+      ],
+      "evidence": "Outer sash, lower rail and bearing-free stile of a painted frontage. Follow the working cut around a stopped moulding, keep the sliding rebate independent. [Shop, Sash, House, Failure]"
+    },
+    {
+      "key": "finish_pine_blind_burr",
+      "role": "case",
+      "face": "inside",
+      "process": "counterVeneer",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "inner_paste",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "lining",
+          "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13"
+        },
+        {
+          "role": "outer_paste",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "burr_leaf",
+          "uuid": "87db91fa-f9ad-596d-9c27-81f02628e56b"
+        }
+      ],
+      "evidence": "Burr cabinet panel with a separately registered transverse fine beech barrier leaf between two bonded interfaces. Face carries its own polish. [Burl, Blind, Bed, Veneer]"
+    },
+    {
+      "key": "finish_pine_blind_match",
+      "role": "case",
+      "face": "inside",
+      "process": "counterMatch",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "inner_paste",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "lining",
+          "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13"
+        },
+        {
+          "role": "outer_paste",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "paired_leaf",
+          "uuid": "76e10576-74c7-5b30-aa17-5a2c9e5f60ca"
+        }
+      ],
+      "evidence": "Large paired-walnut field with a transverse beech lining leaf between separate glue films. The book fold and both glue beds occupy different addresses. [Burl, Blind, Bed, Veneer]"
+    },
+    {
+      "key": "finish_pine_blind_rose",
+      "role": "case",
+      "face": "inside",
+      "process": "counterVeneer",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "inner_paste",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "lining",
+          "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13"
+        },
+        {
+          "role": "outer_paste",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "rose_leaf",
+          "uuid": "f5db9a52-1e86-551f-aa5c-8af6e2ea17bc"
+        }
+      ],
+      "evidence": "Longitudinal polished rosewood over a transverse beech lining and pine core. No second gloss applied to the embedded finish. [Case, Blind, Bed, Veneer]"
+    },
+    {
+      "key": "finish_pine_block",
+      "role": "case",
+      "face": "working",
+      "process": "scrub",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        }
+      ],
+      "evidence": "Uncoated dressed long face of a scrubbed kitchen dresser top. This placement cannot stand in for a stripped entrance door or a butcher block end. [House, Grain]"
+    },
+    {
+      "key": "finish_pine_burr",
+      "role": "case",
+      "face": "inside",
+      "process": "burr",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "burr_leaf",
+          "uuid": "87db91fa-f9ad-596d-9c27-81f02628e56b"
+        }
+      ],
+      "evidence": "Varnished walnut burr leaf over pine in a retained cabinet field. The folded figure belongs to this one veneer, with no imposed seam. [Burl, Bed, Veneer]"
+    },
+    {
+      "key": "finish_pine_comb",
+      "role": "panel",
+      "face": "inside",
+      "process": "grainPanel",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "graining",
+          "uuid": "59615438-bb64-59cb-b00e-8ba7ef2e21bf"
+        }
+      ],
+      "evidence": "Entrance lobby door divided into separately combed panels and rails. The ochre ground and finishing glaze belong to the painted stock. [DoorWork, Graining, GrainPaint]"
+    },
+    {
+      "key": "finish_pine_door_repair",
+      "role": "panel",
+      "face": "outside",
+      "process": "renewOil",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "retained_paint",
+          "uuid": "f8654ab0-4a78-5805-a6d2-0fe030eeba42"
+        },
+        {
+          "role": "renewal",
+          "uuid": "f8654ab0-4a78-5805-a6d2-0fe030eeba42"
+        }
+      ],
+      "evidence": "Second drying-oil coat on a sound existing green film retained at the shoulder of a documented repair. Require two distinct current layer identities and the overpaint boundary. [Failure, DoorWork, Resin]"
+    },
+    {
+      "key": "finish_pine_enamel",
+      "role": "panel",
+      "face": "inside",
+      "process": "flowEnamel",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "enamel",
+          "uuid": "ff3539dd-d89b-53ff-9e14-840148d53d14"
+        }
+      ],
+      "evidence": "Planed door panel or inner stair trim, with levelled gloss stopping at the panel shoulder. No claim on the weather face. [DoorWork, House, Finish]"
+    },
+    {
+      "key": "finish_pine_frame",
+      "role": "case",
+      "face": "inside",
+      "process": "cutGround",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "ground",
+          "uuid": "66dcc304-80e5-54a7-8bc7-45c904bc0de8"
+        }
+      ],
+      "evidence": "Carved softwood frame with chalk showing in a lost ornament or uncompleted slip. Cut the corner mitre as a separate piece. [Frame, Grain]"
+    },
+    {
+      "key": "finish_pine_letter",
+      "role": "panel",
+      "face": "outside",
+      "process": "letterSize",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "paint",
+          "uuid": "f8654ab0-4a78-5805-a6d2-0fe030eeba42"
+        },
+        {
+          "role": "size",
+          "uuid": "5f4f4b86-537d-5530-a4de-d8da27e58364"
+        }
+      ],
+      "evidence": "Narrow exposed size on lettering lands of a painted timber fascia before the leaf is laid. Stop at the outline and do not create a brass or leaf skin. [Shop, Size, House]"
+    },
+    {
+      "key": "finish_pine_marble",
+      "role": "panel",
+      "face": "inside",
+      "process": "scumbleStone",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "scumble",
+          "uuid": "87709b90-7ea9-5f5c-92b5-ed56402ce19f"
+        }
+      ],
+      "evidence": "Painted lower shop counter or pilaster field. Require a pale ground integrated in the scumble stock. Do not treat the imitation veins as substrate grain. [Shop, House, Finish]"
+    },
+    {
+      "key": "finish_pine_rose",
+      "role": "case",
+      "face": "edge",
+      "process": "crossBorder",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "edging",
+          "uuid": "f5db9a52-1e86-551f-aa5c-8af6e2ea17bc"
+        }
+      ],
+      "evidence": "Cross-cut rosewood edging, with the long axis crossing the narrow band and the decorated field stopping beside it. Retain the existing polished face. [Case, Border, Bed, Veneer]"
+    },
+    {
+      "key": "finish_pine_rose_pad",
+      "role": "case",
+      "face": "inside",
+      "process": "pad",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "rose_leaf",
+          "uuid": "f5db9a52-1e86-551f-aa5c-8af6e2ea17bc"
+        },
+        {
+          "role": "padded_lac",
+          "uuid": "b1d24e99-a0b3-5b8d-9f5f-bedbce0e082b"
+        }
+      ],
+      "evidence": "Pine-backed lengthwise rosewood panel with the named padded shellac finish. The published polish is the finished appearance of this face, never an added thickness on the dry plate. [Case, Veneer, Finish]"
+    },
+    {
+      "key": "finish_pine_stain_lac",
+      "role": "panel",
+      "face": "inside",
+      "process": "warmStain",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "absorbed",
+          "uuid": "2941de14-71c1-5a08-af8b-405145c225eb"
+        },
+        {
+          "role": "spirit_coat",
+          "uuid": "6c8680e4-5661-5b1d-8566-31d65fe159c2"
+        }
+      ],
+      "evidence": "Work on a pale face of a confirmed pine rail only. The pigmented earlywood remains after loss of the spirit varnish. [House, Resin, Finish]"
+    },
+    {
+      "key": "finish_pine_sycamore_gloss",
+      "role": "case",
+      "face": "inside",
+      "process": "leafSpirit",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "pale_leaf",
+          "uuid": "f360ecf5-e4ba-5331-b5d0-c8734930ace7"
+        },
+        {
+          "role": "spirit_coat",
+          "uuid": "6c8680e4-5661-5b1d-8566-31d65fe159c2"
+        }
+      ],
+      "evidence": "Scraped light veneer over pine with a documented short-brush spirit coat. The polished edging cannot inherit this coating. [Case, Bed, Veneer, Resin]"
+    },
+    {
+      "key": "finish_pine_walnut",
+      "role": "case",
+      "face": "inside",
+      "process": "match",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d7db0b-0297-5e41-9e67-ca16881af9f0"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "paired_leaf",
+          "uuid": "76e10576-74c7-5b30-aa17-5a2c9e5f60ca"
+        }
+      ],
+      "evidence": "Matched varnished walnut pair over a flat pine door field. Use its actual central seam, distinct from cut burr inlay. [Burl, Bed, Veneer]"
+    },
+    {
+      "key": "finish_spruce_border",
+      "role": "case",
+      "face": "edge",
+      "process": "crossBorder",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "edging",
+          "uuid": "f5db9a52-1e86-551f-aa5c-8af6e2ea17bc"
+        }
+      ],
+      "evidence": "Cross-cut rosewood edging on clear prepared spruce in an interior carcase. Its fibre follows the short direction across the border. [Case, Border, Bed, Veneer]"
+    },
+    {
+      "key": "finish_spruce_burr",
+      "role": "case",
+      "face": "inside",
+      "process": "burr",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "burr_leaf",
+          "uuid": "87db91fa-f9ad-596d-9c27-81f02628e56b"
+        }
+      ],
+      "evidence": "Prepared straight-grained softwood chest with a single figured walnut leaf. Only a verified spruce carcase admits this alternative. [Burl, Bed, Veneer]"
+    },
+    {
+      "key": "finish_spruce_counter",
+      "role": "case",
+      "face": "inside",
+      "process": "counterMatch",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "inner_paste",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "lining",
+          "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13"
+        },
+        {
+          "role": "outer_paste",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "paired_leaf",
+          "uuid": "76e10576-74c7-5b30-aa17-5a2c9e5f60ca"
+        }
+      ],
+      "evidence": "Broad bookmatched walnut field on a transverse beech lining and spruce core. Require both distinct hide glue interfaces. [Burl, Blind, Bed, Veneer]"
+    },
+    {
+      "key": "finish_spruce_leaf",
+      "role": "case",
+      "face": "inside",
+      "process": "leafSpirit",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "pale_leaf",
+          "uuid": "f360ecf5-e4ba-5331-b5d0-c8734930ace7"
+        },
+        {
+          "role": "spirit_coat",
+          "uuid": "6c8680e4-5661-5b1d-8566-31d65fe159c2"
+        }
+      ],
+      "evidence": "Wavy scraped veneer under an independently present alcohol varnish on the straight long-grain drawer face. Stop at the pull and hardware. [Case, Bed, Veneer, Resin]"
+    },
+    {
+      "key": "finish_spruce_letter",
+      "role": "panel",
+      "face": "outside",
+      "process": "letterSize",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "paint",
+          "uuid": "f8654ab0-4a78-5805-a6d2-0fe030eeba42"
+        },
+        {
+          "role": "size",
+          "uuid": "5f4f4b86-537d-5530-a4de-d8da27e58364"
+        }
+      ],
+      "evidence": "Painted straight-grained fascia under the sheltered return, with adhesive only on the gilding stroke. Require the uncompleted stage and measured support. [Shop, Size, Finish]"
+    },
+    {
+      "key": "finish_spruce_repair",
+      "role": "window",
+      "face": "outside",
+      "process": "renewOil",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "retained_paint",
+          "uuid": "f8654ab0-4a78-5805-a6d2-0fe030eeba42"
+        },
+        {
+          "role": "renewal",
+          "uuid": "f8654ab0-4a78-5805-a6d2-0fe030eeba42"
+        }
+      ],
+      "evidence": "Retained brush oil and separate renewal over the sound weather face of a sash. A break in the renewal reveals the first paint before it can reveal wood. [Sash, Failure, Shop]"
+    },
+    {
+      "key": "finish_spruce_rose_pad",
+      "role": "case",
+      "face": "inside",
+      "process": "pad",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "rose_leaf",
+          "uuid": "f5db9a52-1e86-551f-aa5c-8af6e2ea17bc"
+        },
+        {
+          "role": "padded_lac",
+          "uuid": "b1d24e99-a0b3-5b8d-9f5f-bedbce0e082b"
+        }
+      ],
+      "evidence": "Long-grain polished rosewood panel bonded to a straight spruce base with an identified pad finish. Require the named host directly under the polish. [Case, Bed, Veneer, Finish]"
+    },
+    {
+      "key": "finish_sycamore_inset",
+      "role": "case",
+      "face": "inside",
+      "process": "inlay",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "f360ecf5-e4ba-5331-b5d0-c8734930ace7"
+        },
+        {
+          "role": "bond",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "dark_leaf",
+          "uuid": "c2ef078c-169f-5161-b170-baab5e35bdca"
+        }
+      ],
+      "evidence": "Prepared recessed slot in a scraped light panel, occupied by separately fitted and polished dark inlay only. Outside the channel retain the surrounding member. [Ebony, Veneer, Grain]"
+    },
+    {
+      "key": "finish_sycamore_stain",
+      "role": "case",
+      "face": "inside",
+      "process": "warmLac",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "f360ecf5-e4ba-5331-b5d0-c8734930ace7"
+        },
+        {
+          "role": "absorbed",
+          "uuid": "2941de14-71c1-5a08-af8b-405145c225eb"
+        },
+        {
+          "role": "brushed_lac",
+          "uuid": "979c8b27-2170-5ab4-970c-e6b157092b83"
+        }
+      ],
+      "evidence": "Fine scraped sycamore fitted drawer front stained darker under brushed lac. Stop at the dovetail and use a separate lining. [Case, Finish, Resin]"
+    },
+    {
+      "key": "finish_tinted_beech",
+      "role": "case",
+      "face": "working",
+      "process": "warmLac",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13"
+        },
+        {
+          "role": "absorbed",
+          "uuid": "2941de14-71c1-5a08-af8b-405145c225eb"
+        },
+        {
+          "role": "brushed_lac",
+          "uuid": "979c8b27-2170-5ab4-970c-e6b157092b83"
+        }
+      ],
+      "evidence": "Stained bentwood chair rail with a separately confirmed brushed lac film. The timber and dark penetrating finish remain after a film break. [Chair, Finish, Resin]"
+    }
+  ]
+}

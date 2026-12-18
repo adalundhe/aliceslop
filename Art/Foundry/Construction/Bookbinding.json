@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "schedules": [
+    {
+      "key": "bind_back_side",
+      "role": "half_binding",
+      "face": "pared_edge",
+      "process": "At the pared edge set the skin just below the side paper or cloth. Only their overlap carries both. Lift the decorative side to expose its glue line and then the buried skived skin.",
+      "evidence": "Nicholson, A Manual of the Art of Bookbinding, 1856, Half-binding and Cloth-work, pp. 146–150 and 174–177.",
+      "scope": "proposed_construction",
+      "limits": "Only where a cut crosses this overlap. Leave the hollow, hinges, square beyond the text and exposed edge separate. Adhesive is dry. Gauge and full recipe are design choices.",
+      "layers": [
+        {
+          "role": "pastedown",
+          "options": [
+            "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+            "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e",
+            "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+            "816aece4-6704-56a4-8652-e959c0188c4a",
+            "bada0dd7-5e24-545c-8251-21431c8e3726",
+            "96707d03-0bfc-5a38-8199-18eed59092b3"
+          ]
+        },
+        {
+          "role": "lining_paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "board",
+          "options": [
+            "6a7179c2-d777-5942-8799-d767293542be",
+            "9e4fe627-3da9-573c-92cf-07cbac5d62ad",
+            "33600583-9a96-5818-9865-1e378d4e4e60"
+          ]
+        },
+        {
+          "role": "skin_paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "pared_skin",
+          "options": [
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+            "329c8705-a35d-550a-adf4-78337c7d9323",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "6f68251b-fca6-5da3-ba38-c72c467a7cfd",
+            "06447d59-8dd1-506d-9eb5-fa1cb3db5090"
+          ]
+        },
+        {
+          "role": "side_glue",
+          "options": [
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "side",
+          "options": [
+            "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+            "816aece4-6704-56a4-8652-e959c0188c4a",
+            "bada0dd7-5e24-545c-8251-21431c8e3726",
+            "d37c4b7d-5107-5b40-9900-ae9e4ada49b2",
+            "2a4bcefa-9433-5a29-a460-2b9b47a407d3",
+            "652e1960-ae80-5a3f-bf4d-5b7f3bc07544"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bind_account_side",
+      "role": "half_binding",
+      "face": "pared_edge",
+      "process": "At the pared edge set the skin just below the side paper or cloth. Only their overlap carries both. Lift the decorative side to expose its glue line and then the buried skived skin.",
+      "evidence": "Nicholson, A Manual of the Art of Bookbinding, 1856, Half-binding and Cloth-work, pp. 146–150 and 174–177.",
+      "scope": "proposed_construction",
+      "limits": "Only where a cut crosses this overlap. Leave the hollow, hinges, square beyond the text and exposed edge separate. Adhesive is dry. Gauge and full recipe are design choices.",
+      "layers": [
+        {
+          "role": "pastedown",
+          "options": [
+            "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+            "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e",
+            "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+            "816aece4-6704-56a4-8652-e959c0188c4a",
+            "bada0dd7-5e24-545c-8251-21431c8e3726",
+            "96707d03-0bfc-5a38-8199-18eed59092b3"
+          ]
+        },
+        {
+          "role": "lining_paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "board",
+          "options": [
+            "6a7179c2-d777-5942-8799-d767293542be",
+            "9e4fe627-3da9-573c-92cf-07cbac5d62ad",
+            "33600583-9a96-5818-9865-1e378d4e4e60"
+          ]
+        },
+        {
+          "role": "skin_paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "pared_skin",
+          "options": [
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "93dbf416-9778-59f7-90af-7c03a5841c67",
+            "92d760b0-4d46-5b83-b47e-36a5cfb82c48",
+            "c674ff30-9cc1-5c27-8b85-c6b43b90ca79"
+          ]
+        },
+        {
+          "role": "side_glue",
+          "options": [
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "side",
+          "options": [
+            "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+            "816aece4-6704-56a4-8652-e959c0188c4a",
+            "bada0dd7-5e24-545c-8251-21431c8e3726",
+            "d37c4b7d-5107-5b40-9900-ae9e4ada49b2",
+            "2a4bcefa-9433-5a29-a460-2b9b47a407d3",
+            "652e1960-ae80-5a3f-bf4d-5b7f3bc07544"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bind_silk_case",
+      "role": "cloth_case",
+      "face": "paper_backed_silk",
+      "process": "Dry the silk against pasted paper before attaching the backed face to a rigid board. Grain, velvet pile and glued paper are separate layers. End the cloth before the flexible joint.",
+      "evidence": "Nicholson, A Manual of the Art of Bookbinding, 1856, Half-binding and Cloth-work, pp. 146–150 and 174–177.",
+      "scope": "proposed_construction",
+      "limits": "Only where a cut crosses this overlap. Leave the hollow, hinges, square beyond the text and exposed edge separate. Adhesive is dry. Gauge and full recipe are design choices.",
+      "layers": [
+        {
+          "role": "pastedown",
+          "options": [
+            "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+            "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e",
+            "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+            "816aece4-6704-56a4-8652-e959c0188c4a",
+            "bada0dd7-5e24-545c-8251-21431c8e3726",
+            "96707d03-0bfc-5a38-8199-18eed59092b3"
+          ]
+        },
+        {
+          "role": "lining_paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "board",
+          "options": [
+            "6a7179c2-d777-5942-8799-d767293542be",
+            "9e4fe627-3da9-573c-92cf-07cbac5d62ad",
+            "33600583-9a96-5818-9865-1e378d4e4e60"
+          ]
+        },
+        {
+          "role": "case_glue",
+          "options": [
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "backing",
+          "options": [
+            "c0f591f6-1363-56c1-867f-b73df9b9d88b",
+            "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e",
+            "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d"
+          ]
+        },
+        {
+          "role": "mounting_paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "face",
+          "options": [
+            "1cb741ab-262c-5fa0-907d-0cec64527283",
+            "c8fe114e-79ea-5449-80f1-9a7813da022d",
+            "70a0295b-88e4-546d-af7f-4d4b8fbe94c2",
+            "7c19945f-22ce-5a52-9875-fefd6ebae412",
+            "aa54a7d7-4d99-5598-ab00-10b127965670",
+            "de0ce8db-4d2d-5d36-8baf-2d2d166880e8",
+            "fe4fb548-52e1-5b0d-bf7b-893214b8c808",
+            "aab2e229-911e-5680-b2b7-d68957324bfc",
+            "b2b1950a-55bc-5c9f-b22e-ca975599f57c"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bind_case_joint",
+      "role": "cloth_case",
+      "face": "hinge_lap",
+      "process": "A strip from the book back extends onto the inside shoulder of the board. The endpaper conceals the strip. Crossing into the joint removes the rigid board from the cut.",
+      "evidence": "Nicholson, A Manual of the Art of Bookbinding, 1856, Half-binding and Cloth-work, pp. 146–150 and 174–177.",
+      "scope": "proposed_construction",
+      "limits": "Only where a cut crosses this overlap. Leave the hollow, hinges, square beyond the text and exposed edge separate. Adhesive is dry. Gauge and full recipe are design choices.",
+      "layers": [
+        {
+          "role": "pastedown",
+          "options": [
+            "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+            "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e",
+            "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+            "816aece4-6704-56a4-8652-e959c0188c4a",
+            "bada0dd7-5e24-545c-8251-21431c8e3726",
+            "96707d03-0bfc-5a38-8199-18eed59092b3"
+          ]
+        },
+        {
+          "role": "lining_paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "hinge",
+          "options": [
+            "95f9a8ab-44ac-5ad6-b881-65c41274c7e6",
+            "2a4bcefa-9433-5a29-a460-2b9b47a407d3",
+            "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+            "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e"
+          ]
+        },
+        {
+          "role": "joint_glue",
+          "options": [
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "board",
+          "options": [
+            "6a7179c2-d777-5942-8799-d767293542be",
+            "9e4fe627-3da9-573c-92cf-07cbac5d62ad",
+            "33600583-9a96-5818-9865-1e378d4e4e60"
+          ]
+        },
+        {
+          "role": "case_glue",
+          "options": [
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "case_cloth",
+          "options": [
+            "d37c4b7d-5107-5b40-9900-ae9e4ada49b2",
+            "15e7d588-e0e3-5b3b-9cff-e4c7ff475faf",
+            "2a4bcefa-9433-5a29-a460-2b9b47a407d3",
+            "6865a8b4-9fe3-5f6b-8b5d-84ce5b7e9f42",
+            "3b68bede-5fe4-50cf-8a72-115f6a7d8290"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bind_whole_skin",
+      "role": "leather_case",
+      "face": "board_centre",
+      "process": "The pasted leather covers the plane of the board past the shoulder. A blind tool impression cuts the face without a second hide. The pastedown closes the inside.",
+      "evidence": "Nicholson, A Manual of the Art of Bookbinding, 1856, Half-binding and Cloth-work, pp. 146–150 and 174–177.",
+      "scope": "proposed_construction",
+      "limits": "Only where a cut crosses this overlap. Leave the hollow, hinges, square beyond the text and exposed edge separate. Adhesive is dry. Gauge and full recipe are design choices.",
+      "layers": [
+        {
+          "role": "pastedown",
+          "options": [
+            "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+            "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e",
+            "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511",
+            "816aece4-6704-56a4-8652-e959c0188c4a",
+            "bada0dd7-5e24-545c-8251-21431c8e3726",
+            "96707d03-0bfc-5a38-8199-18eed59092b3"
+          ]
+        },
+        {
+          "role": "lining_paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "board",
+          "options": [
+            "6a7179c2-d777-5942-8799-d767293542be",
+            "9e4fe627-3da9-573c-92cf-07cbac5d62ad",
+            "33600583-9a96-5818-9865-1e378d4e4e60"
+          ]
+        },
+        {
+          "role": "face_paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "outer",
+          "options": [
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "93dbf416-9778-59f7-90af-7c03a5841c67",
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "329c8705-a35d-550a-adf4-78337c7d9323",
+            "6f68251b-fca6-5da3-ba38-c72c467a7cfd",
+            "06447d59-8dd1-506d-9eb5-fa1cb3db5090",
+            "92d760b0-4d46-5b83-b47e-36a5cfb82c48",
+            "457af160-9faf-5870-90fc-9ce351af8048"
+          ]
+        }
+      ]
+    }
+  ]
+}

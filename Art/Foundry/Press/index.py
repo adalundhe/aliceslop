@@ -86,8 +86,10 @@ def graph(text):
             plugs[dst] = src
         if dst.endswith(('.ss', '.bv', '.n', '.base_color', '.specular_roughness',
                          '.i1x', '.i1y', '.i1z', '.coat_roughness', '.transmission_color',
-                         '.transmission_scatter', '.opacity', '.v', '.thin_film_thickness')) or \
-                (dst.endswith(('.i1','.i2')) and dst.split('.')[0].endswith(('TipFacetsBy0','TipFacetsBy1','CortexDepth'))):
+                         '.transmission_scatter', '.opacity', '.opacityR', '.opacityG', '.opacityB',
+                         '.v', '.thin_film_thickness')) or \
+                (dst.endswith(('.i1','.i2','.op','.i2z')) and dst.split('.')[0] in nodes and
+                 nodes[dst.split('.')[0]][0] in ('multiplyDivide','multDL')):
             require(dst not in plugs, 'ambiguous ' + dst)
             plugs[dst] = src
     return nodes, plugs
@@ -224,19 +226,141 @@ def film_inputs():
             ('TipFacetsBy1.i1','TipFacetsBy0.o'),('TipFacetsBy1.i2','Cortex.ocr'),
             ('TipFacetsBy0.i1','Occupied.ocr'),('TipFacetsBy0.i2','OffShaft.o1'))
 
+# Aperture is independent of absorption. The thumbnail scalar is a register
+# cross-check. It never supplies a pixel or establishes a physical cutout.
+_AREA_FEEDS = ('endsCm','picksCm','warpTex','weftTex')
+_AREA_KEYS = ('coverageMode','coveragePlug')
+_AREA_GRAPH = ('gradedOpacity','cutout')
+_AREA_PROOF = frozenset(('schema_version','plane','n','zero','partial','full',
+                         'aboveHalf','sum','crc32'))
+
+
+def requested_area(row):
+    """What the recipe obliges us to find on the master, before the graph check."""
+    if 'values' in row or row.get('mineralChart') or row.get('domain')=='opticalThickness':
+        return None
+    intent=coverage_mode(row)
+    if intent=='cutout':return intent
+    drawing=('warp','weft','draft','ends','picks','warpTex','weftTex','mark')
+    if 'warp' in row or 'weft' in row:
+        require(all(k in row for k in drawing) and all(k in row['maya'] for k in _AREA_FEEDS),
+                'Partial textile registration')
+        # Art/Foundry/Weaving/loom.py. A later strand drawing with the
+        # same registration still has to prove its own geometric opening.
+        mask=row['mark'] in ('eye','open') or row['draft']=='leno'
+        require(mask or intent!='gradedOpacity','Missing opening in weaving recipe')
+        return 'gradedOpacity' if mask else 'opaqueBacked'
+    p=row.get('profile')
+    if isinstance(p,dict) and 'coverage' in p and 'technique' in p:
+        require(0<p['coverage']<=1,'Invalid stock coverage requirement')
+        return 'gradedOpacity' if p['coverage']<1 else 'opaqueBacked'
+    # Preserve earlier validation for other charts whose nominal reading
+    # flags a required aperture. They also have to present a real owner.
+    return 'gradedOpacity' if intent=='gradedOpacity' else None
+
+
+def aperture(row,ramp,detail,opaque):
+    """Same evidence required from Maya ASCII and the live, reopened DAG."""
+    mode=requested_area(row)
+    if not mode:return {}
+    require(detail.endswith('.output'),'Unregistered detail output')
+    if mode=='opaqueBacked':
+        require(ramp is None and opaque,'Missing unit opacity on '+detail)
+        return dict(coverageMode=mode)
+    require(not opaque and isinstance(ramp,str) and bool(ramp) and '.' not in ramp,
+            'Missing common coverage source on '+detail)
+    plug=ramp+'.outColorR'
+    if mode=='cutout':
+        require(row['maya']['coveragePlug']==plug,'Wrong registered cutout')
+    return dict(coverageMode=mode,coveragePlug=plug)
+
+
+def area_record(card):
+    """Validate the issuer contract only. STK1 keeps the nominal value for lookup."""
+    mode=card.get('coverageMode')
+    optics=card['optics']
+    feeds=set(_AREA_FEEDS).intersection(optics)
+    if feeds or 'warp' in card or 'weft' in card:
+        require(len(feeds)==len(_AREA_FEEDS) and mode in ('opaqueBacked','gradedOpacity'),
+                'Missing cloth graph proof')
+    if mode is None:
+        require('coveragePlug' not in card and 'coverageMode' not in card,'Missing area kind')
+        return
+    require(card['domain']=='surfaceHeight' and mode in ('opaqueBacked',*_AREA_GRAPH),
+            'Unsupported Maya aperture kind')
+    if mode in _AREA_GRAPH:
+        plug=card.get('coveragePlug')
+        require(isinstance(plug,str) and re.fullmatch(r'[^.\s]+\.outColorR',plug),
+                'Missing area ramp')
+    else:
+        require('coveragePlug' not in card and abs(card['opacity']-1.)<1.e-6,
+                'Unexpected opaque chart source')
+
+
+def area_stamp(row,issued,side):
+    """Verify the *measured* native PNT2 report. Shelf rechecks the cooked pixels."""
+    require(all((k in row)==(k in issued) and issued.get(k)==row.get(k) for k in _AREA_KEYS),
+            'Coverage registration changed')
+    mode=row.get('coverageMode')
+    if mode is None:
+        require('coverageProof' not in issued,'Unregistered plate proof')
+        return
+    require(mode in ('opaqueBacked',*_AREA_GRAPH) and issued['domain']=='surfaceHeight' and
+            issued.get('producer') is None,'Wrong source of chart coverage')
+    q=issued.get('coverageProof')
+    n=side*side
+    require(isinstance(q,dict) and set(q)==_AREA_PROOF and
+            all(type(i) is int and i>=0 for i in q.values()) and
+            side in (2048,4096,8192) and issued['side']==side and q['schema_version']==1 and
+            q['plane']==6 and q['n']==n and q['crc32']<=0xffffffff and
+            q['zero']+q['partial']+q['full']==n and q['full']<=q['aboveHalf']<=n-q['zero'],
+            'Invalid aperture statistics')
+    lo=n-q['aboveHalf']-q['zero']
+    hi=q['aboveHalf']-q['full']
+    full=q['full']*255
+    require(full+lo+128*hi<=q['sum']<=full+127*lo+254*hi,'Invalid aperture integral')
+    if mode=='opaqueBacked':require(q['full']==n,'Masked opaque plate')
+    if mode=='gradedOpacity':require(q['partial']>0,'Missing graded readings')
+    if mode=='cutout':require(q['zero']>0 and q['full']>0,'Missing cutout or body')
+
+
+def triple(block,key):
+    pattern=r'^\s*setAttr "\.'+key+r'"\s+-type "(?:float|double)3"\s+([^;]+);'
+    rows=re.findall(pattern,block,re.M)
+    require(len(rows)<=1,'Multiple constant reads '+key)
+    if not rows:return None
+    values=tuple(map(float,rows[0].split()))
+    require(len(values)==3 and all(map(math.isfinite,values)),'Bad reading tuple')
+    return values
+
+
 def check_mask(row,node,mesh,root,nodes,plugs):
-    mode=coverage_mode(row)
-    if mode not in ('gradedOpacity','cutout'):return
-    # The graph reader uses the exact short attribute names serialized by Maya.
-    source=plugs.get(node+'.opacity','')
-    mask=plugs.get(root+'.i1z','')
-    owner=source.removesuffix('.oc')
+    mode=requested_area(row)
+    if mode is None:return {}
+    detail=scene_names(row)[2]
+    source=plugs.get(node+'.opacity')
+    mask=plugs.get(root+'.i1z')
+    kind,block=nodes[root]
+    attrs=authored(block)
+    inputs=triple(block,'i2')
+    require(kind=='multiplyDivide' and detail==root+'.output' and
+            not any(root+k in plugs for k in ('.i1','.i2','.i2z','.op')) and
+            not any(node+'.opacity'+k in plugs for k in ('R','G','B')) and
+            attrs.get('op',1)==1 and attrs.get('i2z',1)==1 and
+            (inputs is None or inputs[2]==1),'Changed opacity reader '+root)
+    if source is None and mask is None:
+        first=triple(block,'i1')
+        colour=triple(nodes[node][1],'opacity')
+        solid=(attrs.get('i1z',first[2] if first else None)==1 and
+               (first is None or first[2]==1) and (colour is None or colour==(1.,1.,1.)) and
+               all(authored(nodes[node][1]).get('opacity'+c,1)==1 for c in 'RGB'))
+        return aperture(row,None,detail,solid)
+    owner=(source or '').removesuffix('.oc')
     require(owner in nodes and nodes[owner][0]=='ramp' and source==owner+'.oc' and
             mask==owner+'.ocr','Disconnected coverage '+node)
     if mode=='cutout':
-        require(row['maya']['coveragePlug']==owner+'.outColorR' and
-                authored(nodes[mesh][1]).get('ai_opaque') is False,
-                'Missing silhouette '+node)
+        require(authored(nodes[mesh][1]).get('ai_opaque') is False,'Missing silhouette '+node)
+    return aperture(row,owner,detail,False)
 
 def check_reading(row,reading,n):
     if coverage_mode(row)!='cutout':return
@@ -270,7 +394,7 @@ def link(r, nodes, plugs):
     require(plugs.get(n+'.specular_roughness') == plugs[root+'.i1y'], 'roughness ' + n)
     signal = plugs[root+'.i1x']
     field = r.get('domain', 'surfaceHeight')
-    if 'values' not in r:check_mask(r,n,coupon,root,nodes,plugs)
+    terms=check_mask(r,n,coupon,root,nodes,plugs)
     if field == 'surfaceHeight':
         bump = plugs[n+'.n'].split('.')[0]
         require(nodes[bump][0] == 'bump2d' and plugs[bump+'.bv'] == signal, 'relief ' + n)
@@ -300,11 +424,7 @@ def link(r, nodes, plugs):
             knobs[k] = r['maya'][k]
     require(all(math.isfinite(v) and v>0 for v in size), 'chart ' + n)
     optical=placed_film(r,n,nodes,plugs,knobs)
-    terms={}
     if optical:terms['filmField']=optical
-    if coverage_mode(r)=='cutout':
-        terms['coverageMode']='cutout'
-        terms['coveragePlug']=r['maya']['coveragePlug']
     return dict(material=n, colour=color, detail=reading, cm=size, optics=knobs,**terms,
                 roughnessLink=plugs[n+'.specular_roughness'], sectionLink=signal, domain=field,
                 coatLink=plugs.get(n+'.coat_roughness'))

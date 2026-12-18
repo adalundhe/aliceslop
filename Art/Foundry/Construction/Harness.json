@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "schedules": [
+    {
+      "key": "harness_pad",
+      "role": "padded_harness",
+      "face": "load_pad",
+      "process": "Place loose padding behind a softer lining, away from the projecting edge of the backing. Abrasion can expose the stuffing. The firm securing strap crosses just this part of the pad.",
+      "evidence": "Harness Making, collar bodies, forewales, welts and flap binding. The Harness-makers’ Illustrated Manual, padded harness and turned linings.",
+      "scope": "proposed_construction",
+      "limits": "Use only the named load-bearing or contact location. Needle tracks, buckle slots, gaps and the edge of a folded strap have separate contacts. Gauge and substitution grades are proposed.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "bc3ddc45-fabf-5020-97c1-13de482889e1",
+            "c674ff30-9cc1-5c27-8b85-c6b43b90ca79",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "c9273685-e2fc-535c-b605-22185dfc019c"
+          ]
+        },
+        {
+          "role": "padding",
+          "options": [
+            "b4d332a9-d87a-51a7-8b4d-143715126fbb",
+            "a2a0bc17-16cd-5032-a807-7f49d26c1278",
+            "e43fbdc8-c1a6-532c-835c-17a0d2f3bf8b"
+          ]
+        },
+        {
+          "role": "back",
+          "options": [
+            "48c7c876-688f-5d40-a080-cf6360a32922",
+            "ac7de435-30de-5081-af99-b353ef177830",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "20e8950e-e17a-5b9e-a376-f6be03208773"
+          ]
+        },
+        {
+          "role": "strap",
+          "options": [
+            "48c7c876-688f-5d40-a080-cf6360a32922",
+            "ac7de435-30de-5081-af99-b353ef177830",
+            "b5cc471d-60de-508a-b39e-7afe2be3f30a"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "harness_binder",
+      "role": "harness",
+      "face": "bound_flap",
+      "process": "Pare and turn the binder over a lined leather flap. Continue the same binding on both sides of the rolled edge. The outside cut runs through its upper return once.",
+      "evidence": "Harness Making, collar bodies, forewales, welts and flap binding. The Harness-makers’ Illustrated Manual, padded harness and turned linings.",
+      "scope": "proposed_construction",
+      "limits": "Use only the named load-bearing or contact location. Needle tracks, buckle slots, gaps and the edge of a folded strap have separate contacts. Gauge and substitution grades are proposed.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "bc3ddc45-fabf-5020-97c1-13de482889e1",
+            "c674ff30-9cc1-5c27-8b85-c6b43b90ca79",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "c9273685-e2fc-535c-b605-22185dfc019c"
+          ]
+        },
+        {
+          "role": "body",
+          "options": [
+            "48c7c876-688f-5d40-a080-cf6360a32922",
+            "ac7de435-30de-5081-af99-b353ef177830",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "20e8950e-e17a-5b9e-a376-f6be03208773"
+          ]
+        },
+        {
+          "role": "binding",
+          "options": [
+            "48c7c876-688f-5d40-a080-cf6360a32922",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "harness_welt",
+      "role": "harness",
+      "face": "piped_seam",
+      "process": "The turned lining bears on a padded edge. At the join, a narrow welt separates two layers of skin. Stop the welt at the end of the joint.",
+      "evidence": "Harness Making, collar bodies, forewales, welts and flap binding. The Harness-makers’ Illustrated Manual, padded harness and turned linings.",
+      "scope": "proposed_construction",
+      "limits": "Use only the named load-bearing or contact location. Needle tracks, buckle slots, gaps and the edge of a folded strap have separate contacts. Gauge and substitution grades are proposed.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "bc3ddc45-fabf-5020-97c1-13de482889e1",
+            "c674ff30-9cc1-5c27-8b85-c6b43b90ca79",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "c9273685-e2fc-535c-b605-22185dfc019c"
+          ]
+        },
+        {
+          "role": "padding",
+          "options": [
+            "b4d332a9-d87a-51a7-8b4d-143715126fbb",
+            "a2a0bc17-16cd-5032-a807-7f49d26c1278"
+          ]
+        },
+        {
+          "role": "welt",
+          "options": [
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "8439034b-2757-509f-8db9-ce91e110e37f"
+          ]
+        },
+        {
+          "role": "outer",
+          "options": [
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "20e8950e-e17a-5b9e-a376-f6be03208773"
+          ]
+        }
+      ]
+    }
+  ]
+}

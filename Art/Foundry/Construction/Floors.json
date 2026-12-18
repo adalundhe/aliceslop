@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "schedules": [
+    {
+      "key": "floor_runner",
+      "role": "passage",
+      "face": "removable_run",
+      "process": "On a hard floor finish lie loose strips that can be taken up. Wear the exposed strip at its crease. A scuff beyond the loose edge reaches the floorcloth first.",
+      "evidence": "Cassell’s Household Guide, Furniture I and the passage runner over oilcloth. See also Corelli, The Sorrows of Satan, on a loose protective drugget. The latter is a literary reference only.",
+      "scope": "proposed_construction",
+      "limits": "Floor interior only, under removable furnishings. Require an actual coincident covering. No exterior wheel wear. Underfelt, material grade and binding choices are proposed.",
+      "layers": [
+        {
+          "role": "boards",
+          "options": [
+            "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+            "fac98a3c-f214-5a43-b97f-fb2f81be0c32",
+            "dc602da8-334a-5794-b559-8b63289a97d8",
+            "02c4e037-e248-5515-aa85-6e89674bc145",
+            "71821224-5cc5-5abb-b0c9-f643739a5e2b",
+            "2c340cc3-f9a5-5206-b733-a566a03a0d89"
+          ]
+        },
+        {
+          "role": "floor",
+          "options": [
+            "a1aa7614-c0d2-554e-86f8-279ba42b1139",
+            "8f22960b-bebe-54a3-8f3d-552b082cebc2",
+            "bf80b354-0495-52d5-8192-7c7a224044e2",
+            "bd7e04f7-3268-51ca-aae2-30b7a3b0e5cd"
+          ]
+        },
+        {
+          "role": "runner",
+          "options": [
+            "75314b8d-cae5-5f96-9e23-c6dd8f19bff9",
+            "97f625c1-da90-5f02-859b-f71eef9fb627",
+            "802ae553-3c17-505f-8a4d-243e5a127f62",
+            "e43fbdc8-c1a6-532c-835c-17a0d2f3bf8b"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "floor_runner_binding",
+      "role": "passage",
+      "face": "bound_margin",
+      "process": "Cross the sewn binding at a turned runner edge. Use the same tape on both sides of the return. Loading compresses the tape before the runner backing.",
+      "evidence": "Cassell’s Household Guide, Furniture I and the passage runner over oilcloth. See also Corelli, The Sorrows of Satan, on a loose protective drugget. The latter is a literary reference only.",
+      "scope": "proposed_construction",
+      "limits": "Floor interior only, under removable furnishings. Require an actual coincident covering. No exterior wheel wear. Underfelt, material grade and binding choices are proposed.",
+      "layers": [
+        {
+          "role": "boards",
+          "options": [
+            "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+            "fac98a3c-f214-5a43-b97f-fb2f81be0c32",
+            "dc602da8-334a-5794-b559-8b63289a97d8",
+            "02c4e037-e248-5515-aa85-6e89674bc145",
+            "71821224-5cc5-5abb-b0c9-f643739a5e2b",
+            "2c340cc3-f9a5-5206-b733-a566a03a0d89"
+          ]
+        },
+        {
+          "role": "floor",
+          "options": [
+            "a1aa7614-c0d2-554e-86f8-279ba42b1139",
+            "8f22960b-bebe-54a3-8f3d-552b082cebc2",
+            "bf80b354-0495-52d5-8192-7c7a224044e2"
+          ]
+        },
+        {
+          "role": "return_strip",
+          "options": [
+            "30d36f8c-7a15-5cfc-9620-7718efd0c362"
+          ]
+        },
+        {
+          "role": "runner",
+          "options": [
+            "75314b8d-cae5-5f96-9e23-c6dd8f19bff9",
+            "802ae553-3c17-505f-8a4d-243e5a127f62",
+            "e43fbdc8-c1a6-532c-835c-17a0d2f3bf8b"
+          ]
+        },
+        {
+          "role": "top_strip",
+          "options": [
+            "30d36f8c-7a15-5cfc-9620-7718efd0c362"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "floor_protector",
+      "role": "carpeted_floor",
+      "face": "walking_line",
+      "process": "Cut down through a loose patterned or glazed protector, the carpet with its backing, a separate underlayer and the board. Only the overlap gets the protector. Lifting it leaves the pile in place.",
+      "evidence": "Cassell’s Household Guide, Furniture I and the passage runner over oilcloth. See also Corelli, The Sorrows of Satan, on a loose protective drugget. The latter is a literary reference only.",
+      "scope": "proposed_construction",
+      "limits": "Floor interior only, under removable furnishings. Require an actual coincident covering. No exterior wheel wear. Underfelt, material grade and binding choices are proposed.",
+      "layers": [
+        {
+          "role": "boards",
+          "options": [
+            "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+            "fac98a3c-f214-5a43-b97f-fb2f81be0c32",
+            "dc602da8-334a-5794-b559-8b63289a97d8",
+            "02c4e037-e248-5515-aa85-6e89674bc145",
+            "71821224-5cc5-5abb-b0c9-f643739a5e2b",
+            "2c340cc3-f9a5-5206-b733-a566a03a0d89"
+          ]
+        },
+        {
+          "role": "underlay",
+          "options": [
+            "eea9f0d6-d4f7-5b06-9de6-0ce6ee873e45",
+            "6c18d68c-eab1-5bbc-80d8-32da8318fb4c",
+            "321ae037-89d3-5728-b5d8-9e81361fd04b",
+            "e43fbdc8-c1a6-532c-835c-17a0d2f3bf8b"
+          ]
+        },
+        {
+          "role": "carpet",
+          "options": [
+            "1484572b-c185-5daf-bddd-53444ac3700d",
+            "fcfe9e07-3724-51bb-b1d1-59e03783ae43",
+            "4177203a-4348-531c-aa01-4ae980fd1bdf",
+            "a7b69abf-3e75-5936-a9b0-7c9058b1c2cd",
+            "03a1366e-4abf-51c4-9771-cb8decf09bca"
+          ]
+        },
+        {
+          "role": "protector",
+          "options": [
+            "3b68bede-5fe4-50cf-8a72-115f6a7d8290",
+            "6865a8b4-9fe3-5f6b-8b5d-84ce5b7e9f42",
+            "ab86b080-0ccc-56d3-b886-0e6bbec86c1d",
+            "6c18d68c-eab1-5bbc-80d8-32da8318fb4c",
+            "75314b8d-cae5-5f96-9e23-c6dd8f19bff9"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "floor_seam",
+      "role": "carpeted_floor",
+      "face": "edge_tape",
+      "process": "At a flat rug edge, stitch a separate tape over the top selvedge without turning it under. The underlayer stays in the room when the bound rug is lifted.",
+      "evidence": "Cassell’s Household Guide, Furniture I and the passage runner over oilcloth. See also Corelli, The Sorrows of Satan, on a loose protective drugget. The latter is a literary reference only.",
+      "scope": "proposed_construction",
+      "limits": "Floor interior only, under removable furnishings. Require an actual coincident covering. No exterior wheel wear. Underfelt, material grade and binding choices are proposed.",
+      "layers": [
+        {
+          "role": "boards",
+          "options": [
+            "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+            "fac98a3c-f214-5a43-b97f-fb2f81be0c32",
+            "dc602da8-334a-5794-b559-8b63289a97d8",
+            "02c4e037-e248-5515-aa85-6e89674bc145",
+            "71821224-5cc5-5abb-b0c9-f643739a5e2b",
+            "2c340cc3-f9a5-5206-b733-a566a03a0d89"
+          ]
+        },
+        {
+          "role": "underlay",
+          "options": [
+            "eea9f0d6-d4f7-5b06-9de6-0ce6ee873e45",
+            "6c18d68c-eab1-5bbc-80d8-32da8318fb4c",
+            "321ae037-89d3-5728-b5d8-9e81361fd04b",
+            "e43fbdc8-c1a6-532c-835c-17a0d2f3bf8b"
+          ]
+        },
+        {
+          "role": "carpet",
+          "options": [
+            "1484572b-c185-5daf-bddd-53444ac3700d",
+            "fcfe9e07-3724-51bb-b1d1-59e03783ae43",
+            "4177203a-4348-531c-aa01-4ae980fd1bdf",
+            "a7b69abf-3e75-5936-a9b0-7c9058b1c2cd",
+            "03a1366e-4abf-51c4-9771-cb8decf09bca"
+          ]
+        },
+        {
+          "role": "top_binding",
+          "options": [
+            "30d36f8c-7a15-5cfc-9620-7718efd0c362",
+            "1e1c9575-232d-5216-94e8-0ec0c25052f3",
+            "dfb6cf9f-82f5-57c4-90c9-a920a64ffa40"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "floor_plain",
+      "role": "carpeted_floor",
+      "face": "plain_field",
+      "process": "Keep backing and pile on the same occupied carpet. A separate underlayer stops at the edge of the rug. This path contains neither the binding nor any second rug.",
+      "evidence": "Cassell’s Household Guide, Furniture I and the passage runner over oilcloth. See also Corelli, The Sorrows of Satan, on a loose protective drugget. The latter is a literary reference only.",
+      "scope": "proposed_construction",
+      "limits": "Floor interior only, under removable furnishings. Require an actual coincident covering. No exterior wheel wear. Underfelt, material grade and binding choices are proposed.",
+      "layers": [
+        {
+          "role": "boards",
+          "options": [
+            "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+            "fac98a3c-f214-5a43-b97f-fb2f81be0c32",
+            "dc602da8-334a-5794-b559-8b63289a97d8",
+            "02c4e037-e248-5515-aa85-6e89674bc145",
+            "71821224-5cc5-5abb-b0c9-f643739a5e2b",
+            "2c340cc3-f9a5-5206-b733-a566a03a0d89"
+          ]
+        },
+        {
+          "role": "underlay",
+          "options": [
+            "eea9f0d6-d4f7-5b06-9de6-0ce6ee873e45",
+            "6c18d68c-eab1-5bbc-80d8-32da8318fb4c",
+            "321ae037-89d3-5728-b5d8-9e81361fd04b",
+            "e43fbdc8-c1a6-532c-835c-17a0d2f3bf8b"
+          ]
+        },
+        {
+          "role": "carpet",
+          "options": [
+            "1484572b-c185-5daf-bddd-53444ac3700d",
+            "fcfe9e07-3724-51bb-b1d1-59e03783ae43",
+            "4177203a-4348-531c-aa01-4ae980fd1bdf",
+            "a7b69abf-3e75-5936-a9b0-7c9058b1c2cd",
+            "03a1366e-4abf-51c4-9771-cb8decf09bca"
+          ]
+        }
+      ]
+    }
+  ]
+}

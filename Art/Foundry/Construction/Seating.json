@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "schedules": [
+    {
+      "key": "pad_well",
+      "role": "upholstered_seat",
+      "face": "plain_field",
+      "process": "Stretch the deck over the springs and hold the coarse stuffing below the scrim. The fine stuffing levels its surface under a separate taut cloth. The show cover can part at the edge and expose intact calico.",
+      "evidence": "The Practical Upholsterer, PDF pp. 17, 25–27, 36, 44 and 60. Compare Cassell’s Household Guide, The Furniture of the House, on seat covers and couches.",
+      "scope": "proposed_construction",
+      "limits": "Cut above the spring head or open foundation, between ties. The ties and spring are neighbours with separate paths. Replacement fibres, conservation state, weaves and trade grades are proposed.",
+      "layers": [
+        {
+          "role": "deck",
+          "options": [
+            "60597c23-e532-51d5-8248-aac361543eeb",
+            "6a7a8be8-5beb-5a5e-be4c-8e508374c80e",
+            "0aa60fb9-c3ca-5ca9-b12d-b9052ace05c5"
+          ]
+        },
+        {
+          "role": "first_pad",
+          "options": [
+            "b4d332a9-d87a-51a7-8b4d-143715126fbb",
+            "0da531b4-53d3-5261-a917-08c47dcbf87a",
+            "10820973-3f70-5b3b-bd6a-606d414e611a"
+          ]
+        },
+        {
+          "role": "scrim",
+          "options": [
+            "cf159591-d8d3-591e-b783-49c2773105a6",
+            "321ae037-89d3-5728-b5d8-9e81361fd04b",
+            "5ef33868-56cd-57f4-895f-f545d7311014"
+          ]
+        },
+        {
+          "role": "second_pad",
+          "options": [
+            "b4d332a9-d87a-51a7-8b4d-143715126fbb",
+            "eef4af67-5b07-5fac-9ce8-d8862d26582b",
+            "a2a0bc17-16cd-5032-a807-7f49d26c1278"
+          ]
+        },
+        {
+          "role": "lining",
+          "options": [
+            "af87cf3f-3db0-51dd-bb9a-8d96731da321",
+            "3b68bede-5fe4-50cf-8a72-115f6a7d8290",
+            "a2036b6b-860e-5d10-b4ec-df95d9b20d88"
+          ]
+        },
+        {
+          "role": "cover",
+          "options": [
+            "b8e0b287-dd7b-5914-ab84-a2339bc551ad",
+            "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+            "8c6843be-bab4-5ced-90a8-dc75166578ef",
+            "b8f3f347-0a18-5224-b58c-e387705ea114",
+            "c9638545-4b94-5ac6-8635-ed0764307bbb",
+            "db072860-d88b-5022-bc84-a30810ead435",
+            "9d095838-9167-5f4b-9aee-7bcbfa59d560",
+            "c727b7e4-17a5-5e8b-8865-582ae1af5e1d",
+            "53a5dff1-3b81-5a62-bf71-8404482027cd",
+            "8d3b805e-7e05-5cf6-b0aa-1b65069deec7",
+            "03258087-1750-575c-89be-18a7cdb86355",
+            "7eec912e-d709-5946-8c85-30f13d27fd15"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pad_hide",
+      "role": "upholstered_seat",
+      "face": "hide_field",
+      "process": "Stretch a pared hide over a restrained layer of fine hair. Keep the hide edge and its fold separate from the foundation scrim. Wear first exposes hair trapped under the grain.",
+      "evidence": "The Practical Upholsterer, PDF pp. 17, 25–27, 36, 44 and 60. Compare Cassell’s Household Guide, The Furniture of the House, on seat covers and couches.",
+      "scope": "proposed_construction",
+      "limits": "Cut above the spring head or open foundation, between ties. The ties and spring are neighbours with separate paths. Replacement fibres, conservation state, weaves and trade grades are proposed.",
+      "layers": [
+        {
+          "role": "deck",
+          "options": [
+            "60597c23-e532-51d5-8248-aac361543eeb",
+            "6a7a8be8-5beb-5a5e-be4c-8e508374c80e",
+            "0aa60fb9-c3ca-5ca9-b12d-b9052ace05c5"
+          ]
+        },
+        {
+          "role": "first_pad",
+          "options": [
+            "b4d332a9-d87a-51a7-8b4d-143715126fbb",
+            "0da531b4-53d3-5261-a917-08c47dcbf87a",
+            "10820973-3f70-5b3b-bd6a-606d414e611a"
+          ]
+        },
+        {
+          "role": "scrim",
+          "options": [
+            "cf159591-d8d3-591e-b783-49c2773105a6",
+            "321ae037-89d3-5728-b5d8-9e81361fd04b",
+            "5ef33868-56cd-57f4-895f-f545d7311014"
+          ]
+        },
+        {
+          "role": "second_pad",
+          "options": [
+            "b4d332a9-d87a-51a7-8b4d-143715126fbb"
+          ]
+        },
+        {
+          "role": "cover",
+          "options": [
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+            "329c8705-a35d-550a-adf4-78337c7d9323",
+            "93dbf416-9778-59f7-90af-7c03a5841c67",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "b3eb93e9-ec72-51d1-b290-93417c763eec"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pad_welt",
+      "role": "upholstered_seat",
+      "face": "piped_edge",
+      "process": "Wrap the edge strip around the cord. This normal intersects the centre of the piping across the compressed border seam. Both sides of the wrap must be the same piece.",
+      "evidence": "The Practical Upholsterer, PDF pp. 17, 25–27, 36, 44 and 60. Compare Cassell’s Household Guide, The Furniture of the House, on seat covers and couches.",
+      "scope": "proposed_construction",
+      "limits": "Cut above the spring head or open foundation, between ties. The ties and spring are neighbours with separate paths. Replacement fibres, conservation state, weaves and trade grades are proposed.",
+      "layers": [
+        {
+          "role": "border",
+          "options": [
+            "c9638545-4b94-5ac6-8635-ed0764307bbb",
+            "db072860-d88b-5022-bc84-a30810ead435",
+            "c727b7e4-17a5-5e8b-8865-582ae1af5e1d",
+            "8c6843be-bab4-5ced-90a8-dc75166578ef",
+            "b8e0b287-dd7b-5914-ab84-a2339bc551ad",
+            "9d095838-9167-5f4b-9aee-7bcbfa59d560",
+            "c9273685-e2fc-535c-b605-22185dfc019c",
+            "b8f3f347-0a18-5224-b58c-e387705ea114"
+          ]
+        },
+        {
+          "role": "seam_return",
+          "options": [
+            "af87cf3f-3db0-51dd-bb9a-8d96731da321",
+            "3b68bede-5fe4-50cf-8a72-115f6a7d8290"
+          ]
+        },
+        {
+          "role": "welt_under",
+          "options": [
+            "dfb6cf9f-82f5-57c4-90c9-a920a64ffa40"
+          ]
+        },
+        {
+          "role": "cord",
+          "options": [
+            "175e01ef-3f47-5bbf-bd2d-834c35674f88",
+            "2f4eadc8-af88-513e-bb0e-d9e7bbd25e42",
+            "d46e88af-761a-5cd7-a65c-54351c72029a"
+          ]
+        },
+        {
+          "role": "welt_face",
+          "options": [
+            "dfb6cf9f-82f5-57c4-90c9-a920a64ffa40"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pad_rail",
+      "role": "back_pad",
+      "face": "rigid_rail",
+      "process": "Above a solid rail only, the foundation bends over the edge beneath the compressed pad. This section ends at the inner arris. A through tear can reveal rail wood at the fastener line.",
+      "evidence": "The Practical Upholsterer, PDF pp. 17, 25–27, 36, 44 and 60. Compare Cassell’s Household Guide, The Furniture of the House, on seat covers and couches.",
+      "scope": "proposed_construction",
+      "limits": "Cut above the spring head or open foundation, between ties. The ties and spring are neighbours with separate paths. Replacement fibres, conservation state, weaves and trade grades are proposed.",
+      "layers": [
+        {
+          "role": "rail",
+          "options": [
+            "dc602da8-334a-5794-b559-8b63289a97d8",
+            "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13",
+            "19a3dd18-920e-5d6f-a933-0240ff40d39b",
+            "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+            "02c4e037-e248-5515-aa85-6e89674bc145"
+          ]
+        },
+        {
+          "role": "deck",
+          "options": [
+            "60597c23-e532-51d5-8248-aac361543eeb",
+            "6a7a8be8-5beb-5a5e-be4c-8e508374c80e"
+          ]
+        },
+        {
+          "role": "padding",
+          "options": [
+            "b4d332a9-d87a-51a7-8b4d-143715126fbb",
+            "eef4af67-5b07-5fac-9ce8-d8862d26582b",
+            "a2a0bc17-16cd-5032-a807-7f49d26c1278"
+          ]
+        },
+        {
+          "role": "lining",
+          "options": [
+            "af87cf3f-3db0-51dd-bb9a-8d96731da321",
+            "3b68bede-5fe4-50cf-8a72-115f6a7d8290",
+            "a2036b6b-860e-5d10-b4ec-df95d9b20d88"
+          ]
+        },
+        {
+          "role": "cover",
+          "options": [
+            "b8e0b287-dd7b-5914-ab84-a2339bc551ad",
+            "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+            "8c6843be-bab4-5ced-90a8-dc75166578ef",
+            "b8f3f347-0a18-5224-b58c-e387705ea114",
+            "c9638545-4b94-5ac6-8635-ed0764307bbb",
+            "db072860-d88b-5022-bc84-a30810ead435",
+            "9d095838-9167-5f4b-9aee-7bcbfa59d560",
+            "c727b7e4-17a5-5e8b-8865-582ae1af5e1d",
+            "53a5dff1-3b81-5a62-bf71-8404482027cd",
+            "8d3b805e-7e05-5cf6-b0aa-1b65069deec7",
+            "03258087-1750-575c-89be-18a7cdb86355",
+            "7eec912e-d709-5946-8c85-30f13d27fd15",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+            "329c8705-a35d-550a-adf4-78337c7d9323",
+            "93dbf416-9778-59f7-90af-7c03a5841c67",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "b3eb93e9-ec72-51d1-b290-93417c763eec"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pad_boost",
+      "role": "loose_squab",
+      "face": "loose_cover",
+      "process": "A removable slip is pulled over a separately stuffed and closed squab. The wear face and washable slip are two pieces. No nail, frame or spring is attached to this path.",
+      "evidence": "The Practical Upholsterer, PDF pp. 17, 25–27, 36, 44 and 60. Compare Cassell’s Household Guide, The Furniture of the House, on seat covers and couches.",
+      "scope": "proposed_construction",
+      "limits": "Cut above the spring head or open foundation, between ties. The ties and spring are neighbours with separate paths. Replacement fibres, conservation state, weaves and trade grades are proposed.",
+      "layers": [
+        {
+          "role": "core",
+          "options": [
+            "b4d332a9-d87a-51a7-8b4d-143715126fbb",
+            "a2a0bc17-16cd-5032-a807-7f49d26c1278",
+            "e84a1aa6-c417-55d7-b680-8ef10971def9",
+            "eef4af67-5b07-5fac-9ce8-d8862d26582b"
+          ]
+        },
+        {
+          "role": "tick",
+          "options": [
+            "1f05d6c9-9fed-5c68-8632-823ff8ccb4bc",
+            "630a8ec4-8fa9-590b-8a2a-94dc10c672e5",
+            "ef930e20-4fc8-5d2c-b3c8-0951650bfe6f",
+            "0d7e3f8e-98ab-51d8-be43-1a9b5e870c12"
+          ]
+        },
+        {
+          "role": "cover",
+          "options": [
+            "c9638545-4b94-5ac6-8635-ed0764307bbb",
+            "db072860-d88b-5022-bc84-a30810ead435",
+            "c727b7e4-17a5-5e8b-8865-582ae1af5e1d",
+            "8c6843be-bab4-5ced-90a8-dc75166578ef",
+            "b8e0b287-dd7b-5914-ab84-a2339bc551ad",
+            "9d095838-9167-5f4b-9aee-7bcbfa59d560",
+            "c9273685-e2fc-535c-b605-22185dfc019c",
+            "b8f3f347-0a18-5224-b58c-e387705ea114"
+          ]
+        },
+        {
+          "role": "slip",
+          "options": [
+            "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+            "b8e0b287-dd7b-5914-ab84-a2339bc551ad",
+            "3b68bede-5fe4-50cf-8a72-115f6a7d8290",
+            "af87cf3f-3db0-51dd-bb9a-8d96731da321",
+            "6865a8b4-9fe3-5f6b-8b5d-84ce5b7e9f42",
+            "ab86b080-0ccc-56d3-b886-0e6bbec86c1d"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pad_takeoff",
+      "role": "chair_back",
+      "face": "washable_headrest",
+      "process": "At the headrest only, model the pinned antimacassar on top of the finished upholstery. The loose cover owns hair oil first. Cloth below stays in the chair when the loose piece is removed.",
+      "evidence": "The Practical Upholsterer, PDF pp. 17, 25–27, 36, 44 and 60. Compare Cassell’s Household Guide, The Furniture of the House, on seat covers and couches.",
+      "scope": "proposed_construction",
+      "limits": "Cut above the spring head or open foundation, between ties. The ties and spring are neighbours with separate paths. Replacement fibres, conservation state, weaves and trade grades are proposed.",
+      "layers": [
+        {
+          "role": "padding",
+          "options": [
+            "b4d332a9-d87a-51a7-8b4d-143715126fbb",
+            "eef4af67-5b07-5fac-9ce8-d8862d26582b",
+            "a2a0bc17-16cd-5032-a807-7f49d26c1278"
+          ]
+        },
+        {
+          "role": "lining",
+          "options": [
+            "af87cf3f-3db0-51dd-bb9a-8d96731da321",
+            "3b68bede-5fe4-50cf-8a72-115f6a7d8290",
+            "a2036b6b-860e-5d10-b4ec-df95d9b20d88"
+          ]
+        },
+        {
+          "role": "cover",
+          "options": [
+            "b8e0b287-dd7b-5914-ab84-a2339bc551ad",
+            "27a17703-7bb0-5d21-9e4e-23f2253cea6a",
+            "8c6843be-bab4-5ced-90a8-dc75166578ef",
+            "b8f3f347-0a18-5224-b58c-e387705ea114",
+            "c9638545-4b94-5ac6-8635-ed0764307bbb",
+            "db072860-d88b-5022-bc84-a30810ead435",
+            "9d095838-9167-5f4b-9aee-7bcbfa59d560",
+            "c727b7e4-17a5-5e8b-8865-582ae1af5e1d",
+            "53a5dff1-3b81-5a62-bf71-8404482027cd",
+            "8d3b805e-7e05-5cf6-b0aa-1b65069deec7",
+            "03258087-1750-575c-89be-18a7cdb86355",
+            "7eec912e-d709-5946-8c85-30f13d27fd15"
+          ]
+        },
+        {
+          "role": "protector",
+          "options": [
+            "4c6aa5be-5345-5d15-b95a-16c9e45689dc",
+            "ab86b080-0ccc-56d3-b886-0e6bbec86c1d",
+            "3d937a8f-6d0a-50fe-bd4a-f14d79434aaa",
+            "a12df8e2-6807-56b7-aec1-63ed01063d6e",
+            "54c3ae00-923d-5bf9-ba3d-89437dffa20b",
+            "4710cc55-fc01-58c0-a5c3-8518f43eb214"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pad_bed",
+      "role": "mattress",
+      "face": "sheeted",
+      "process": "Use a centred hair charge between wool faces. A single tick encloses the whole, with each upper sheet or underblanket a separately removable layer.",
+      "evidence": "The Practical Upholsterer, PDF pp. 17, 25–27, 36, 44 and 60. Compare Cassell’s Household Guide, The Furniture of the House, on seat covers and couches.",
+      "scope": "proposed_construction",
+      "limits": "The upper half is occupied to the hair centre. Covers are removable. Thickness and tension must come from the bed.",
+      "layers": [
+        {
+          "role": "core",
+          "options": [
+            "b4d332a9-d87a-51a7-8b4d-143715126fbb"
+          ]
+        },
+        {
+          "role": "face",
+          "options": [
+            "a2a0bc17-16cd-5032-a807-7f49d26c1278"
+          ]
+        },
+        {
+          "role": "tick",
+          "options": [
+            "1f05d6c9-9fed-5c68-8632-823ff8ccb4bc",
+            "630a8ec4-8fa9-590b-8a2a-94dc10c672e5",
+            "ef930e20-4fc8-5d2c-b3c8-0951650bfe6f",
+            "0d7e3f8e-98ab-51d8-be43-1a9b5e870c12"
+          ]
+        },
+        {
+          "role": "protector",
+          "options": [
+            "e43fbdc8-c1a6-532c-835c-17a0d2f3bf8b",
+            "f116c30e-adef-5735-a38e-dedac3729f31",
+            "3ead0a7c-fb33-5bca-9afa-53300cf7e0a2",
+            "b6d31177-a4b4-5f5b-8ed7-be08b81d8910"
+          ]
+        },
+        {
+          "role": "sheet",
+          "options": [
+            "3d937a8f-6d0a-50fe-bd4a-f14d79434aaa",
+            "ab86b080-0ccc-56d3-b886-0e6bbec86c1d",
+            "3b68bede-5fe4-50cf-8a72-115f6a7d8290",
+            "af87cf3f-3db0-51dd-bb9a-8d96731da321",
+            "73a488b2-adcd-58dc-91df-727fd6e89fd1",
+            "a12df8e2-6807-56b7-aec1-63ed01063d6e"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "schedules": [
+    {
+      "key": "shoe_plain",
+      "role": "boot_upper",
+      "face": "plain_vamp",
+      "process": "Cut a flexible lined vamp clear of the toe box. Paler lining is exposed only at an abrasion through the outer skin. Keep the grain and flesh directions independent of the sole.",
+      "evidence": "Golding, Boots and Shoes VI, Linings, pp. 31–32. Dooley, A Manual of Shoemaking, shoe assembly and cutting, pp. 114–121. Later construction comparators.",
+      "scope": "proposed_construction",
+      "limits": "Occupied cross section between stitch holes. Period styling, gauge and shade are separate decisions. Cuts use possible replacement stock. No claim of a specific historical shoemaker’s pattern.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "7b412944-c25f-52d3-a945-f6be16dbab4d",
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "c674ff30-9cc1-5c27-8b85-c6b43b90ca79"
+          ]
+        },
+        {
+          "role": "face",
+          "options": [
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "20e8950e-e17a-5b9e-a376-f6be03208773",
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+            "efccbf16-e4ab-50a5-b187-3d3a199a6901",
+            "bc3ddc45-fabf-5020-97c1-13de482889e1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "shoe_drill",
+      "role": "boot_upper",
+      "face": "plain_vamp",
+      "process": "Cut a flexible lined vamp clear of the toe box. Paler lining is exposed only at an abrasion through the outer skin. Cotton drill under kip reuses the registered boot quarter. Keep the grain and flesh directions independent of the sole.",
+      "evidence": "Golding, Boots and Shoes VI, Linings, pp. 31–32. Dooley, A Manual of Shoemaking, shoe assembly and cutting, pp. 114–121. Later construction comparators.",
+      "scope": "proposed_construction",
+      "limits": "Occupied cross section between stitch holes. Period styling, gauge and shade are separate decisions. Cuts use possible replacement stock. No claim of a specific historical shoemaker’s pattern.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "a2036b6b-860e-5d10-b4ec-df95d9b20d88"
+          ]
+        },
+        {
+          "role": "face",
+          "options": [
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "20e8950e-e17a-5b9e-a376-f6be03208773",
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+            "efccbf16-e4ab-50a5-b187-3d3a199a6901",
+            "bc3ddc45-fabf-5020-97c1-13de482889e1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "shoe_heel",
+      "role": "boot_upper",
+      "face": "reinforced_panel",
+      "process": "Enclose a stiffener between the lining and outer skin. The back stay at the heel or separate cap over a toe takes abrasion first. Step beyond it to expose the upper.",
+      "evidence": "Golding, Boots and Shoes VI, Linings, pp. 31–32. Dooley, A Manual of Shoemaking, shoe assembly and cutting, pp. 114–121. Later construction comparators.",
+      "scope": "proposed_construction",
+      "limits": "Occupied cross section between stitch holes. Period styling, gauge and shade are separate decisions. Cuts use possible replacement stock. No claim of a specific historical shoemaker’s pattern. Only a cut crossing an overlaid reinforcement near its edge.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "a2036b6b-860e-5d10-b4ec-df95d9b20d88",
+            "7b412944-c25f-52d3-a945-f6be16dbab4d",
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "c674ff30-9cc1-5c27-8b85-c6b43b90ca79"
+          ]
+        },
+        {
+          "role": "counter",
+          "options": [
+            "b41b3c1a-b080-5fc2-aee9-fdee3715af38",
+            "18e951b5-0bcc-5a82-8228-830edc285a6b",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "6a7179c2-d777-5942-8799-d767293542be"
+          ]
+        },
+        {
+          "role": "quarter",
+          "options": [
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "20e8950e-e17a-5b9e-a376-f6be03208773",
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+            "efccbf16-e4ab-50a5-b187-3d3a199a6901",
+            "bc3ddc45-fabf-5020-97c1-13de482889e1"
+          ]
+        },
+        {
+          "role": "stay",
+          "options": [
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "efccbf16-e4ab-50a5-b187-3d3a199a6901",
+            "48c7c876-688f-5d40-a080-cf6360a32922",
+            "20e8950e-e17a-5b9e-a376-f6be03208773"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "shoe_toecap",
+      "role": "boot_upper",
+      "face": "separate_cap",
+      "process": "A sewn cap overlaps the vamp over a stiffened cloth box. For the same cut in leather or board reuse the matching counter construction. Keep perforated caps separate.",
+      "evidence": "Golding, Boots and Shoes VI, Linings, pp. 31–32. Dooley, A Manual of Shoemaking, shoe assembly and cutting, pp. 114–121. Later construction comparators.",
+      "scope": "proposed_construction",
+      "limits": "Occupied cross section between stitch holes. Period styling, gauge and shade are separate decisions. Cuts use possible replacement stock. No claim of a specific historical shoemaker’s pattern.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "a2036b6b-860e-5d10-b4ec-df95d9b20d88",
+            "7b412944-c25f-52d3-a945-f6be16dbab4d",
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "c674ff30-9cc1-5c27-8b85-c6b43b90ca79"
+          ]
+        },
+        {
+          "role": "box",
+          "options": [
+            "9e119724-91a8-5b0a-b61a-f6e5046e4ca8"
+          ]
+        },
+        {
+          "role": "vamp",
+          "options": [
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "20e8950e-e17a-5b9e-a376-f6be03208773",
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+            "efccbf16-e4ab-50a5-b187-3d3a199a6901",
+            "bc3ddc45-fabf-5020-97c1-13de482889e1"
+          ]
+        },
+        {
+          "role": "cap",
+          "options": [
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "efccbf16-e4ab-50a5-b187-3d3a199a6901",
+            "20e8950e-e17a-5b9e-a376-f6be03208773"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "shoe_quarter",
+      "role": "boot_upper",
+      "face": "lace_guard",
+      "process": "Under a run of laces, reinforce the facing with an inside stay. Continue the contact surface over the lace rather than imprinting eyelets onto solid leather. This path ends at the hole.",
+      "evidence": "Golding, Boots and Shoes VI, Linings, pp. 31–32. Dooley, A Manual of Shoemaking, shoe assembly and cutting, pp. 114–121. Later construction comparators.",
+      "scope": "proposed_construction",
+      "limits": "Occupied cross section between stitch holes. Period styling, gauge and shade are separate decisions. Cuts use possible replacement stock. No claim of a specific historical shoemaker’s pattern. No longitudinal connection is assumed between a lace and the upper.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "a2036b6b-860e-5d10-b4ec-df95d9b20d88",
+            "7b412944-c25f-52d3-a945-f6be16dbab4d",
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "c674ff30-9cc1-5c27-8b85-c6b43b90ca79"
+          ]
+        },
+        {
+          "role": "inside_stay",
+          "options": [
+            "1e1c9575-232d-5216-94e8-0ec0c25052f3",
+            "8439034b-2757-509f-8db9-ce91e110e37f"
+          ]
+        },
+        {
+          "role": "quarter",
+          "options": [
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "b3eb93e9-ec72-51d1-b290-93417c763eec",
+            "20e8950e-e17a-5b9e-a376-f6be03208773",
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+            "efccbf16-e4ab-50a5-b187-3d3a199a6901",
+            "bc3ddc45-fabf-5020-97c1-13de482889e1"
+          ]
+        },
+        {
+          "role": "facing",
+          "options": [
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "20e8950e-e17a-5b9e-a376-f6be03208773",
+            "efccbf16-e4ab-50a5-b187-3d3a199a6901"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "shoe_button",
+      "role": "boot_upper",
+      "face": "cloth_top",
+      "process": "At the cloth side of a button boot the leather counter terminates. Follow a button reinforcement through the stiff cloth top, outside the button head.",
+      "evidence": "Golding, Boots and Shoes VI, Linings, pp. 31–32. Dooley, A Manual of Shoemaking, shoe assembly and cutting, pp. 114–121. Later construction comparators.",
+      "scope": "proposed_construction",
+      "limits": "Occupied cross section between stitch holes. Period styling, gauge and shade are separate decisions. Cuts use possible replacement stock. No claim of a specific historical shoemaker’s pattern.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "a2036b6b-860e-5d10-b4ec-df95d9b20d88",
+            "7b412944-c25f-52d3-a945-f6be16dbab4d",
+            "af87cf3f-3db0-51dd-bb9a-8d96731da321",
+            "87f276ef-0430-5075-8807-3b3829f1e054"
+          ]
+        },
+        {
+          "role": "stay",
+          "options": [
+            "1e1c9575-232d-5216-94e8-0ec0c25052f3",
+            "9e119724-91a8-5b0a-b61a-f6e5046e4ca8"
+          ]
+        },
+        {
+          "role": "top",
+          "options": [
+            "c9273685-e2fc-535c-b605-22185dfc019c",
+            "c116659b-e78d-50c8-8c1c-723bc2505e3e",
+            "602c6edc-cdce-553a-b70c-3ed1847789f1",
+            "53a5dff1-3b81-5a62-bf71-8404482027cd",
+            "576cab50-cfd4-5fa5-ba6c-5bb870999d5d",
+            "5f34d967-8db3-5fa6-ab6b-cdccb98576b7"
+          ]
+        },
+        {
+          "role": "edge",
+          "options": [
+            "3fc39e78-6a90-5923-8e64-550f3217e662",
+            "1e1c9575-232d-5216-94e8-0ec0c25052f3",
+            "30d36f8c-7a15-5cfc-9620-7718efd0c362",
+            "8439034b-2757-509f-8db9-ce91e110e37f"
+          ]
+        }
+      ]
+    }
+  ]
+}

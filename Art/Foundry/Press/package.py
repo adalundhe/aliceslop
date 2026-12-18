@@ -4,7 +4,7 @@ from struct import Struct
 from uuid import UUID
 from zlib import crc32
 import argparse
-from index import read, require
+from index import read, require, area_record
 
 LANES = (
     'specularIOR', 'specularAnisotropy', 'metalness', 'coat',
@@ -27,6 +27,7 @@ def bind(stock):
         require(u.int and u not in ids,'duplicate identity '+str(u))
         ids.add(u)
         require(item['domain'] in ('surfaceHeight','opticalThickness'),'invalid domain')
+        area_record(item)
         knobs=item['optics']
         require(not set(knobs).difference(LANES),'unread Maya input')
         mask=sum(1<<i for i,k in enumerate(LANES) if k in knobs)

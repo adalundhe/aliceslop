@@ -13,8 +13,8 @@
   "Art/Foundry/Liquids/Cellar.check.json": "76ccf05d21ac98cfeff5c3d975bf086f640c7bee723815c7048bcdd0b90c00ae",
   "Art/Foundry/Liquids/Cellar.heads.json": "701ac13ef7a9ad73d32f24e09cfa9ef2d9110042a9250dd61b8562fcadcc9f3e",
   "Art/Foundry/Liquids/Charge.py": "81b0d860b480a002870db73b6041d33fc10ca6d9ecb65f6208afd2b08a3cef8e",
-  "Art/Foundry/Press/Press.cpp": "9c4283f78d4a4677ad3a78daf94cfb7c248d1627216d738199c7b5f0fbcb3ca0",
-  "Art/Foundry/Press/sheet.py": "a9d1181c73d2a52886e5c5cd59242a4f5ec2d2265b1fab8c948c11e458d5e08c",
+  "Art/Foundry/Press/Press.cpp": "0d6c0c736128e94a97dbd2c9fa9703fd3b71325022f176e1ccf773ccfc85a55a",
+  "Art/Foundry/Press/sheet.py": "39cec33209318b9044eb10c10b364aa38fba23b6ed610f241e4d2292428a8f80",
   "OrraMetal/Engine/Physics/Thermo/LiquidProperties.hpp": "c56643e73d13deaa69ff46c9d7a9328fa7db4a3651ec38033eaa544587491389",
   "OrraMetal/Engine/Physics/Thermo/LiquidSpecies.h": "c1cccc5260b4d158b993aa951d22182f6837aa7fc63ed6aed914678168f05c0d",
   "OrraMetal/Engine/Physics/Thermo/LiquidSpecies.hpp": "f6b023f0b42f7f9a1969c8f31dfe89fc60560ef2fa50bd4443532202878d3160",
@@ -33,7 +33,8 @@
   "Art/Foundry/Liquids/Vat.py": "0bac0c03795310a560fb2082e2eeb1ee768b7f34071e33799611ca2667b15027",
   "OrraMetal/Resources/ParticleOptics.json": "0c2885445c0e48720d3129d4d450ac4be109ce12a282c979faececb19da00a89",
   "OrraMetal/Resources/Matter.json": "ef0e3194b8aedfb51912dfce38b3d1f41a61c133352b9ca703520d0fada7db32",
-  "Art/Foundry/Press/index.py": "114afaf32c3421d0b4176452a6e468431f67c94b55567efa55ad2e16d80ddd8e"
+  "Art/Foundry/Press/index.py": "226c7c8f20a8e95cee683479bfde1e1527a72b5214e44dd11b30b9d121b8ac25",
+  "Art/Foundry/Press/Scatter.py": "c1c472297cfd5168552989f33a90caf7109e3088972bad0a13ca5692ae873d5d"
  },
  "notes": {
   "maya": "https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/ac-surface-shaders/ac-standard-surface/arnold_user_guide_ac_standard_surface_ac_transmission_html.html",

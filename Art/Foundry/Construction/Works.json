@@ -1,0 +1,1769 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "key": "WorksStrapScarf",
+      "role": "fitting",
+      "face": "outside",
+      "process": "planish",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "686b2d38-ee64-5ce3-8783-3a995ce0de23"
+        }
+      ],
+      "evidence": "Series566A. Planished wrought strap hinge between the knuckles. Require bare worked iron. Exclude pin, paint and separate rivet heads. [Trades, Iron]"
+    },
+    {
+      "key": "WorksPlateWindow",
+      "role": "panel",
+      "face": "outside",
+      "process": "rollBrush",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "e14b11f5-53fc-5526-9783-995a4219ebad"
+        }
+      ],
+      "evidence": "Series566A. Descaled bare steel at the floor of a primer loss. Expose only the verified unprimed island on rolled steel. Preserve adjacent primer and original grain. [Iron, Patina]"
+    },
+    {
+      "key": "WorksLapFlat",
+      "role": "tool",
+      "face": "working",
+      "process": "lap",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "1888ffdb-26f6-5f88-9bf7-bc4e0b36ec84"
+        }
+      ],
+      "evidence": "Series566A. Lapped steel face of a flat hand tool. Excludes cast sides and the separate abrasive support. No remaining liquid charge is implied. [Trades, Watch]"
+    },
+    {
+      "key": "WorksClockSpring",
+      "role": "instrument",
+      "face": "working",
+      "process": "drawPolish",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "a205de79-f3f3-5125-9fbe-d75b049ae388"
+        }
+      ],
+      "evidence": "Series566A. Longitudinal polish along tempered clock spring stock. Use the actual developed strip and stop at the end hook. Oxide bloom is integral. [Trades, Watch]"
+    },
+    {
+      "key": "WorksStoveBreak",
+      "role": "fitting",
+      "face": "outside",
+      "process": "sandCast",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "23d0083b-5d52-5384-b06a-cc9edb0f0a70"
+        }
+      ],
+      "evidence": "Series566A. Exposed fettled iron on a stove door away from the polished front. Expose only sound as-cast stock. Exclude firebrick, attached fittings and polish. [Works, Iron]"
+    },
+    {
+      "key": "WorksStepCrown",
+      "role": "fitting",
+      "face": "working",
+      "process": "rollRelief",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "bc9f9e99-0fe2-524f-baa1-c6049714c1dc"
+        }
+      ],
+      "evidence": "Series566A. Bare high chequers on a carriage step. Top wear follows occupied relief. No primer seat on this rolled pattern and no implied slip coefficient. [Works, Iron]"
+    },
+    {
+      "key": "WorksSetHead",
+      "role": "fitting",
+      "face": "outside",
+      "process": "upset",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "aadf97d2-8ab9-5539-9d3d-20a5c1343ffd"
+        }
+      ],
+      "evidence": "Series566A. Exposed upset dome of a round iron fastener. Separate head and plate identities. The upset face does not describe the shank. [Rivet, Works]"
+    },
+    {
+      "key": "WorksBushing",
+      "role": "fitting",
+      "face": "working",
+      "process": "turnLap",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fd124fe7-fc7a-54a2-b1b9-06d95e74ded2"
+        }
+      ],
+      "evidence": "Series566A. Turned phosphor bronze bearing beside the lubricant groove. Use only on a bored bearing. Require the groove as geometry and account for lubricant separately. [Works, Drive]"
+    },
+    {
+      "key": "WorksPanCopper",
+      "role": "vessel",
+      "face": "outside",
+      "process": "roll",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "187680e3-dc08-537a-a8d5-4ad2bbcc0842"
+        }
+      ],
+      "evidence": "Series566A. Exposed exterior copper of a lined vessel. Same sheet owner through the wall. Tin on the working side never wraps without a witnessed return. [Works, Trades]"
+    },
+    {
+      "key": "WorksSpindle",
+      "role": "instrument",
+      "face": "seat",
+      "process": "turnBurnish",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "7a75d71e-f31f-5630-a910-c67cd877e63d"
+        }
+      ],
+      "evidence": "Series566A. Brass turned shoulder at a dial spindle. Retain concentric tool path. A fitted sleeve owns the opposite contact. [Works, Watch]"
+    },
+    {
+      "key": "WorksBoss",
+      "role": "fitting",
+      "face": "outside",
+      "process": "sandCast",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "7ce1347d-686b-5d66-bdcb-aa3cdb34ff01"
+        }
+      ],
+      "evidence": "Series566A. Fettled gunmetal boss in a worked handle. Stop at chased marks and bearing seat. Pure copper oxide is not registered on this alloy. [Works, Metal]"
+    },
+    {
+      "key": "WorksBellSkirt",
+      "role": "instrument",
+      "face": "outside",
+      "process": "turnChase",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "ea8899dc-f721-5f15-a2b8-30e06b4c6fd2"
+        }
+      ],
+      "evidence": "Series566A. Turned bell bronze over the loam impression. Use actual skirt surface. This does not prescribe a clapper or a copper corrosion product. [Metal, Trades]"
+    },
+    {
+      "key": "WorksWhiteReserve",
+      "role": "vessel",
+      "face": "outside",
+      "process": "buff",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "38ad08e6-430c-50c7-a7cb-007d1612863e"
+        }
+      ],
+      "evidence": "Series566A. Buffed nickel silver exposed at plating loss. Only where the base actually breaks through. No silver film over the bare patch. [Metal, Patina]"
+    },
+    {
+      "key": "WorksPewterSeam",
+      "role": "vessel",
+      "face": "outside",
+      "process": "castScour",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "a94b2390-b595-591a-b090-82b6996efd3f"
+        }
+      ],
+      "evidence": "Series566A. Scoured cast pewter measure with a surviving mould seam. Mould parting and separately attached handle are different boundaries. [Works, Metal]"
+    },
+    {
+      "key": "WorksBritannia",
+      "role": "vessel",
+      "face": "outside",
+      "process": "spin",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "f135f286-ebb8-55bd-8885-e4baa942fd30"
+        }
+      ],
+      "evidence": "Series566A. Burnished Britannia-metal shoulder of spun ware. Requires a turned form. No silver coating or cast seam inferred from shine. [Works, Metal]"
+    },
+    {
+      "key": "WorksBadge",
+      "role": "ornament",
+      "face": "outside",
+      "process": "raiseChase",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "68752138-268e-5305-8752-440090fd3111"
+        }
+      ],
+      "evidence": "Series566A. Raised copper border chased from the front. Follow its physical relief. The corresponding hollow back lacks a registered reverse here. [Metal]"
+    },
+    {
+      "key": "WorksEscutcheon",
+      "role": "fitting",
+      "face": "outside",
+      "process": "engrave",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fc326e8b-6fce-5361-8043-7be4817e40e5"
+        }
+      ],
+      "evidence": "Series566A. Engraved brass escutcheon outside the keyway. Exclude the open slot and steel lock. Bright facets belong to the graver cuts. [Works, Metal]"
+    },
+    {
+      "key": "WorksLocket",
+      "role": "case",
+      "face": "outside",
+      "process": "engineTurn",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "8d66c854-6d21-5833-a8c3-ba67353685d8"
+        }
+      ],
+      "evidence": "Series566A. Rose-engine gold locket cover. Use centres and stops on the article. Do not assign rolled gold from a similar colour. [Works, Watch]"
+    },
+    {
+      "key": "WorksReserve",
+      "role": "ornament",
+      "face": "outside",
+      "process": "raiseBurnish",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "26fcea4d-daf7-5cd5-9fbd-62b33cbe0d37"
+        }
+      ],
+      "evidence": "Series566A. Sterling field surrounding an engraved reserve. Bare planished portion only. No inlay or blackening on the metal lands. [Metal]"
+    },
+    {
+      "key": "WorksInlay",
+      "role": "ornament",
+      "face": "outside",
+      "process": "niello",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "26fcea4d-daf7-5cd5-9fbd-62b33cbe0d37"
+        },
+        {
+          "role": "inset",
+          "uuid": "ca607f7e-fe68-58b5-991a-a907c138ac0f"
+        }
+      ],
+      "evidence": "Series566A. Niello in a recessed silver line. Require independent evidence for the cut and occupied infill. Exclude bare adjacent raised silver. [Niello, Metal]"
+    },
+    {
+      "key": "WorksWireBed",
+      "role": "ornament",
+      "face": "outside",
+      "process": "damascene",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "e281e26c-479c-586e-919d-b634969f8820"
+        }
+      ],
+      "evidence": "Series566A. Flush metal wire in an incised steel fitting. Registered piece already contains the wire and ground. Never add a leaf overlay for the same mark. [Metal]"
+    },
+    {
+      "key": "WorksGiltMount",
+      "role": "ornament",
+      "face": "outside",
+      "process": "chaseGild",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "6f652a86-f327-5bcc-a1bc-0a3a2c49bbbb"
+        }
+      ],
+      "evidence": "Series566A. Gilt bronze mount on a cabinet. Independent mount at the timber joint. Existing gilding belongs to the integral piece. [Metal, Works]"
+    },
+    {
+      "key": "WorksSignTin",
+      "role": "panel",
+      "face": "outside",
+      "process": "bakeOil",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "e14b11f5-53fc-5526-9783-995a4219ebad"
+        },
+        {
+          "role": "skin",
+          "uuid": "a59b04bc-d801-5983-a50b-6569cdad0655"
+        },
+        {
+          "role": "coating",
+          "uuid": "4a155620-0c57-5522-908b-7d6b4ef2a200"
+        }
+      ],
+      "evidence": "Series566A. Painted tin sign with an occupied baked oil-colour face. Require a continuous tinned zone under the paint. Retain the actual paint stop at the return. [Works, Trades]"
+    },
+    {
+      "key": "WorksLetterSize",
+      "role": "panel",
+      "face": "outside",
+      "process": "sizeStroke",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "e14b11f5-53fc-5526-9783-995a4219ebad"
+        },
+        {
+          "role": "skin",
+          "uuid": "a59b04bc-d801-5983-a50b-6569cdad0655"
+        },
+        {
+          "role": "coating",
+          "uuid": "4a155620-0c57-5522-908b-7d6b4ef2a200"
+        },
+        {
+          "role": "adhesive",
+          "uuid": "5f4f4b86-537d-5530-a4de-d8da27e58364"
+        }
+      ],
+      "evidence": "Series566A. Separate size stroke on the retained painted tin face before gilding. Require direct evidence for exposed size and its brush trajectory. No implied leaf, tack, ageing or fictitious continuous coat. [Size, Works]"
+    },
+    {
+      "key": "WorksCanJoint",
+      "role": "vessel",
+      "face": "edge",
+      "process": "seamJoin",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "e14b11f5-53fc-5526-9783-995a4219ebad"
+        },
+        {
+          "role": "skin",
+          "uuid": "a59b04bc-d801-5983-a50b-6569cdad0655"
+        },
+        {
+          "role": "inset",
+          "uuid": "3a038429-a9bb-57c3-a614-d57146c6b024"
+        }
+      ],
+      "evidence": "Series566A. Local solder on a joined tinplate can seam. Only the observed bead over continuous tin. Each lip keeps its own geometry. No inferred fluid seal. [Works, Trades]"
+    },
+    {
+      "key": "WorksZincChalk",
+      "role": "panel",
+      "face": "outside",
+      "process": "surfaceAlter",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "686b2d38-ee64-5ce3-8783-3a995ce0de23"
+        },
+        {
+          "role": "skin",
+          "uuid": "cb33c162-96f7-5fc0-a8a7-9dfbe4801926"
+        },
+        {
+          "role": "residue",
+          "uuid": "bc28de87-6868-5f8b-a530-2b44704266f8"
+        }
+      ],
+      "evidence": "Series566A. Local zinc bloom in a trough on corrugated galvanised sheet. Require a witnessed alteration region over intact spangle. Wetness alone does not create a deposit. [Works, Patina]"
+    },
+    {
+      "key": "WorksPailBloom",
+      "role": "vessel",
+      "face": "inside",
+      "process": "surfaceAlter",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "686b2d38-ee64-5ce3-8783-3a995ce0de23"
+        },
+        {
+          "role": "skin",
+          "uuid": "990d1bcf-3408-5b72-9f22-aafd832e848a"
+        },
+        {
+          "role": "residue",
+          "uuid": "bc28de87-6868-5f8b-a530-2b44704266f8"
+        }
+      ],
+      "evidence": "Series566A. White deposit on a dipped iron pail after use. Only a dry recorded deposit on flat zinc-coated wall. Exclude exposed base and the solder seam. [Works, Patina]"
+    },
+    {
+      "key": "WorksTinScale",
+      "role": "vessel",
+      "face": "inside",
+      "process": "mineralDeposit",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "187680e3-dc08-537a-a8d5-4ad2bbcc0842"
+        },
+        {
+          "role": "skin",
+          "uuid": "5a1778b4-bb02-5d46-93e4-2ab96a7b41d8"
+        },
+        {
+          "role": "residue",
+          "uuid": "bc6459c8-099b-5984-9e48-c38c2651bb38"
+        }
+      ],
+      "evidence": "Series566A. Local scale over the retained tin lining of a copper vessel. Require intact lining and actual mineral residue. Use bare tinned surface where absent. No liquid budget inferred. [Works, Patina]"
+    },
+    {
+      "key": "WorksCopperGreen",
+      "role": "panel",
+      "face": "outside",
+      "process": "surfaceAlter",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "187680e3-dc08-537a-a8d5-4ad2bbcc0842"
+        },
+        {
+          "role": "residue",
+          "uuid": "a5466990-4186-509e-9edd-6294459ba8cb"
+        }
+      ],
+      "evidence": "Series566A. Observed green accretion on rolled copper. Only an identified copper alteration on the assigned host. Underlying red oxide requires independent stratigraphy. [Patina]"
+    },
+    {
+      "key": "WorksCellWire",
+      "role": "ornament",
+      "face": "outside",
+      "process": "cloisonne",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c0d46ec6-ea6f-5cc4-bafb-a506ba290886"
+        }
+      ],
+      "evidence": "Series566A. Fused cloisonné with raised metal dividers. Composite piece includes its own cells. Keep the backing alloy unspecified and the setting separate. [WireCell, Enamel]"
+    },
+    {
+      "key": "WorksCrown",
+      "role": "window",
+      "face": "outside",
+      "process": "spinOpen",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "92607fee-7336-586f-917f-2447756b30e1"
+        }
+      ],
+      "evidence": "Series566A. Annular crown light away from the bullseye. Follow the original spin centre. Keep putty, deposits and the raised centre out of this face. [Manufacture, Glass]"
+    },
+    {
+      "key": "WorksBullion",
+      "role": "window",
+      "face": "inside",
+      "process": "breakPontil",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "9f9548de-8218-588a-b7b5-709c5e26dabc"
+        }
+      ],
+      "evidence": "Series566A. Pontil boss on a retained crown centre. Requires actual raised central thickness and the scar on this side. No replicated boss within ordinary panes. [Manufacture, Glass]"
+    },
+    {
+      "key": "WorksClearStrip",
+      "role": "window",
+      "face": "outside",
+      "process": "slitFlatten",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "37415683-d117-525d-ac80-b56eb6950a08"
+        }
+      ],
+      "evidence": "Series566A. Flattened cylinder sheet in a plain window. The sole clear sheet can also be the unflashed reserve on a compatible light. No red skin or colour mask implied. [Manufacture]"
+    },
+    {
+      "key": "WorksPlateBack",
+      "role": "instrument",
+      "face": "reverse",
+      "process": "polish",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "1a5bbb4a-c2c1-53e5-8cb0-e42692d97483"
+        }
+      ],
+      "evidence": "Series566A. Clear polished reverse of a camera plate. Require this plate grade on both faces. The image-bearing layer belongs only to the front. [Manufacture, Plate]"
+    },
+    {
+      "key": "WorksCameraFace",
+      "role": "instrument",
+      "face": "working",
+      "process": "silverGelatin",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "1a5bbb4a-c2c1-53e5-8cb0-e42692d97483"
+        },
+        {
+          "role": "coating",
+          "uuid": "a7fdb738-feb6-58b1-85f5-69705381441b"
+        }
+      ],
+      "evidence": "Series566A. Image-bearing gelatin layer on the front glass face. Require observed emulsion extent. Preserve clean margins and opaque holder. No photographic image or exposure inferred. [Photograph, Plate]"
+    },
+    {
+      "key": "WorksRollFace",
+      "role": "window",
+      "face": "inside",
+      "process": "castRoll",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "e09672c6-cdc5-56db-a172-d1b1ca942d38"
+        }
+      ],
+      "evidence": "Series566A. Dull tooling side of a cast rolled light. Requires roller lands on this side. The opposite face has no guarantee of the same relief. [Glass, Manufacture]"
+    },
+    {
+      "key": "WorksPavementOptic",
+      "role": "window",
+      "face": "inside",
+      "process": "pressPrism",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "523a6a8e-fdc2-5b2f-90a3-f95c692f7a14"
+        }
+      ],
+      "evidence": "Series566A. Prismatic underside of a pressed daylight light. Require physical teeth and the article orientation. Do not regenerate the profile from relief or assign a daylight gain. [Manufacture, Glass]"
+    },
+    {
+      "key": "WorksRipple",
+      "role": "window",
+      "face": "inside",
+      "process": "ridgeRoll",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "45231cd7-80cb-5f46-963d-c6faffab47e0"
+        }
+      ],
+      "evidence": "Series566A. Rippled roll marks on a patterned internal light. Apply on the impressed side only. Preserve cast ridges and local opaline phase. [Glass, Manufacture]"
+    },
+    {
+      "key": "WorksScreen",
+      "role": "window",
+      "face": "inside",
+      "process": "grind",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "38f38b31-929f-5cc7-aa69-e95c253444dd"
+        }
+      ],
+      "evidence": "Series566A. Ground privacy face of a partition light. Only the cut side is frosted. Unground return requires its own grade. [Cut, Glass]"
+    },
+    {
+      "key": "WorksCartouche",
+      "role": "window",
+      "face": "inside",
+      "process": "etchReserve",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "a9f0968a-3928-54db-9f84-6bd224137e09"
+        }
+      ],
+      "evidence": "Series566A. Etched bright and matt reserves in a plate door panel. The piece contains both regions. No stencil layer, masking film or painted insert remains. [Cut]"
+    },
+    {
+      "key": "WorksCobalt",
+      "role": "window",
+      "face": "outside",
+      "process": "blowColour",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "2eb8f1bc-14e9-5c6a-abec-107602c60dfa"
+        }
+      ],
+      "evidence": "Series566A. Deep-colour glass cut to a leaded opening. Through colour stops at the cut. Keep lead and the adjacent flashed sheet on separate owners. [Glass, Manufacture]"
+    },
+    {
+      "key": "WorksOpal",
+      "role": "lamp",
+      "face": "outside",
+      "process": "formOpal",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "71b03965-5eb5-569f-94cc-fcc32e1195fb"
+        }
+      ],
+      "evidence": "Series566A. Opal diffuser wall outside the burner. Register only a cloudy glass body. Lamp source and heat state remain separate. [Manufacture, Glass]"
+    },
+    {
+      "key": "WorksDecanter",
+      "role": "vessel",
+      "face": "outside",
+      "process": "wheelCut",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "2be7bdfe-1296-5b5c-8167-34088f937a23"
+        }
+      ],
+      "evidence": "Series566A. Wheel-cut lead crystal decanter shoulder. Preserve actual facet normals, missing edges and cut depth. No painted highlights or moulded substitutes. [Crystal, Cut]"
+    },
+    {
+      "key": "WorksPressCup",
+      "role": "vessel",
+      "face": "outside",
+      "process": "press",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "eedb0934-1cba-51ab-8d87-5a6e134d48bc"
+        }
+      ],
+      "evidence": "Series566A. Pressed table glass at a rounded flute. Requires the rounded press form. Tool marks belong to the mould side only. [Manufacture, Glass]"
+    },
+    {
+      "key": "WorksBottle",
+      "role": "vessel",
+      "face": "outside",
+      "process": "mouldBlow",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "903b4449-1f07-5d52-b337-f89199cd5714"
+        }
+      ],
+      "evidence": "Series566A. Exposed green bottle beside a fired inscription. Use the same glass owner through the inscription. Require a distinct mask for the lettering. [Glass, Enamel]"
+    },
+    {
+      "key": "WorksAmberHeel",
+      "role": "vessel",
+      "face": "outside",
+      "process": "mouldBlow",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "f80843d6-14cd-5de9-9be5-0cba814099f2"
+        }
+      ],
+      "evidence": "Series566A. Rolled heel of an amber bottle. Exclude the free standing base ring, stopper and contents. Colour belongs to the body. [Glass]"
+    },
+    {
+      "key": "WorksFoilMirror",
+      "role": "panel",
+      "face": "outside",
+      "process": "foilMirror",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "74944d83-343e-5fbd-be36-ea2b437598f6"
+        }
+      ],
+      "evidence": "Series566A. Earlier foil-backed mirror retained in service. Composite observation through the front. No second foil or clear plate. Back abrasion cannot be inferred here. [Manufacture]"
+    },
+    {
+      "key": "WorksSilverMirror",
+      "role": "panel",
+      "face": "outside",
+      "process": "silverMirror",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "5f72c9b2-ca87-5818-9ea5-3116b7122823"
+        }
+      ],
+      "evidence": "Series566A. Silvered looking glass viewed through the clear plate. The registered plate includes metal and protective skin. Do not expose the reverse as bare silver or add a second reflector. [Manufacture]"
+    },
+    {
+      "key": "WorksFlint",
+      "role": "instrument",
+      "face": "working",
+      "process": "pitchPolish",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "dde20c5f-9905-5646-b40a-03399a57e996"
+        }
+      ],
+      "evidence": "Series566A. Rouged dense-flint optical component. Retain physical ground figure and optical axis. No optical prescription follows from the stock preview. [Prism, Watch]"
+    },
+    {
+      "key": "WorksPaste",
+      "role": "ornament",
+      "face": "outside",
+      "process": "diePress",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "095683ed-f581-5897-a755-896a4d0e8d57"
+        }
+      ],
+      "evidence": "Series566A. Faceted lead-glass paste in a small dress fitting. Require die-formed glass and an independent setting. No mineral identity or backing foil implied. [Glass, Trades]"
+    },
+    {
+      "key": "WorksChimney",
+      "role": "lamp",
+      "face": "outside",
+      "process": "blowLip",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "e0179c45-f753-5a5a-a260-adb95b8617c9"
+        }
+      ],
+      "evidence": "Series566A. Clear fire-polished lip of a lamp chimney. Follow the actual open rim. No soot placed by default, no emitting face and no doubled inner shell. [Glass, Manufacture]"
+    },
+    {
+      "key": "WorksWireLight",
+      "role": "window",
+      "face": "outside",
+      "process": "embedRoll",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "3932346f-c44b-5f90-9a7b-096fef46b113"
+        }
+      ],
+      "evidence": "Series566A. Rolled skylight panel with enclosed mesh. Require enclosed wire in the article. The outside face has no exposed steel without a witnessed fracture. [Glass]"
+    },
+    {
+      "key": "WorksSaltStar",
+      "role": "vessel",
+      "face": "outside",
+      "process": "pressBuff",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "a1c3ebd7-8d3a-50b8-b6fa-ac09f6606017"
+        }
+      ],
+      "evidence": "Series566A. Pressed radial star at the foot of a flint salt cellar. Rounded mould relief and buffed summits are integral. No cut wheel facets or mineral deposits inferred. [Manufacture, Glass]"
+    },
+    {
+      "key": "WorksSignalRib",
+      "role": "lamp",
+      "face": "outside",
+      "process": "pressPrism",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "d6550112-a84b-5b4c-9866-3f2d2827faea"
+        }
+      ],
+      "evidence": "Series566A. Ribbed warning pane on a signal lamp. Use actual warning glass and housing. The source documents a signal article only. No calibrated colour law or radiance. [Signal, Glass]"
+    },
+    {
+      "key": "WorksOakRay",
+      "role": "panel",
+      "face": "outside",
+      "process": "quarterSaw",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "dc602da8-334a-5794-b559-8b63289a97d8"
+        }
+      ],
+      "evidence": "Series566A. Waxed quarter-sawn oak cabinet front. Follow the broad ray flecks and stop before the end cut. No additional wax film. [Grain, Finish]"
+    },
+    {
+      "key": "WorksOakEnd",
+      "role": "panel",
+      "face": "cut",
+      "process": "crossCut",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "726f8aa6-e85c-5953-9f24-73f1bcf4601d"
+        }
+      ],
+      "evidence": "Series566A. Waxed oak end of an exposed rail. Require transverse wood on a real board end. Share board owner with the long face only where the cut is registered. [Grain, Finish]"
+    },
+    {
+      "key": "WorksDeskEdge",
+      "role": "panel",
+      "face": "outside",
+      "process": "plane",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "02c4e037-e248-5515-aa85-6e89674bc145"
+        }
+      ],
+      "evidence": "Series566A. Planed elm drawer side at an exposed shoulder. Exclude the lock, joint and finish if present. Do not apply end grain by rotating this section. [Grain, Manufacture]"
+    },
+    {
+      "key": "WorksHandle",
+      "role": "tool",
+      "face": "working",
+      "process": "turnOil",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "d7d95590-455a-5cd9-93f4-a37e0a715356"
+        }
+      ],
+      "evidence": "Series566A. Oiled ash handle with a turned shoulder. Stop at the ferrule and embedded tenon. Hand contact does not add a second oil film. [Grain, Iron]"
+    },
+    {
+      "key": "WorksRule",
+      "role": "instrument",
+      "face": "working",
+      "process": "planePolish",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "4e209371-1597-5796-a430-fc24f3881b1b"
+        }
+      ],
+      "evidence": "Series566A. Fine polished boxwood rule between incisions. Use only unmarked flats. Engraved lines and hinges require independent registration. [Grain, Manufacture]"
+    },
+    {
+      "key": "WorksBright",
+      "role": "instrument",
+      "face": "outside",
+      "process": "scrape",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "f360ecf5-e4ba-5331-b5d0-c8734930ace7"
+        }
+      ],
+      "evidence": "Series566A. Scraped sycamore stock before a finishing coat. No varnish or stain assumed on this face. Stop at the matching edge. [Grain, Manufacture]"
+    },
+    {
+      "key": "WorksRail",
+      "role": "fitting",
+      "face": "inside",
+      "process": "plane",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        }
+      ],
+      "evidence": "Series566A. Exposed planed spruce at a scraped paint loss. No coating in the bare window. Maintain the same continuous long grain through the adjacent covered region. [Grain, Finish]"
+    },
+    {
+      "key": "WorksTaper",
+      "role": "vessel",
+      "face": "seat",
+      "process": "pare",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "7e0fa48b-0ffb-512b-b26e-142d35994a99"
+        }
+      ],
+      "evidence": "Series566A. Pared natural cork at a stopper contact land. Require natural lenticels, seated circumference and separate receiver. No invented seal or compression. [Grain, Trades]"
+    },
+    {
+      "key": "WorksStave",
+      "role": "vessel",
+      "face": "outside",
+      "process": "cooper",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c458caba-6c7d-5422-a00e-561d130fb97c"
+        }
+      ],
+      "evidence": "Series566A. Riven oak staves at a shaved bevel meeting. Use only the timber face between hoops and do not add an unregistered seam compound. [Grain, Manufacture]"
+    },
+    {
+      "key": "WorksLining",
+      "role": "case",
+      "face": "inside",
+      "process": "beadWax",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "d63e8203-9ce4-5f65-a5cc-8d23aabaceaa"
+        }
+      ],
+      "evidence": "Series566A. Waxed tongue and bead lining in a fitted case. Retain each sunk quirk and the exposed bead. Exclude concealed tongues from the outer mask. [Grain, Finish]"
+    },
+    {
+      "key": "WorksSeam",
+      "role": "panel",
+      "face": "working",
+      "process": "caulk",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "ec14f467-767f-57eb-b5a1-f43fcce027f1"
+        }
+      ],
+      "evidence": "Series566A. Scraped deck planking with a compressed seam. Use a deck section with a verified seam. The piece includes caulking and pitch. No separate black strip. [Deck]"
+    },
+    {
+      "key": "WorksVeneer",
+      "role": "case",
+      "face": "outside",
+      "process": "pressVeneer",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "adhesive",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "skin",
+          "uuid": "76e10576-74c7-5b30-aa17-5a2c9e5f60ca"
+        }
+      ],
+      "evidence": "Series566A. Bookmatched walnut facing over a glued spruce carcass. Require animal glue at the interface. Turn the paired leaves at the seam and preserve their own grain. Finish is integral. [Manufacture, Finish]"
+    },
+    {
+      "key": "WorksEnamelPaint",
+      "role": "panel",
+      "face": "inside",
+      "process": "flowOil",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "coating",
+          "uuid": "ff3539dd-d89b-53ff-9e14-840148d53d14"
+        }
+      ],
+      "evidence": "Series566A. Levelled oil enamel on a planed spruce rail. Require the occupied paint face. Gloss belongs to the dried binder, independent of fired glass. [Finish, Graining]"
+    },
+    {
+      "key": "WorksStainedRail",
+      "role": "fitting",
+      "face": "outside",
+      "process": "stain",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "finish",
+          "uuid": "2941de14-71c1-5a08-af8b-405145c225eb"
+        }
+      ],
+      "evidence": "Series566A. Walnut-colour stain penetrating pale spruce. Use a stain witness in the wood. No discrete veneer, bulk walnut or second gauge. [Finish]"
+    },
+    {
+      "key": "WorksFalseOak",
+      "role": "panel",
+      "face": "inside",
+      "process": "combGlaze",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "finish",
+          "uuid": "59615438-bb64-59cb-b00e-8ba7ef2e21bf"
+        }
+      ],
+      "evidence": "Series566A. Combed imitation oak over planed spruce. The stock includes ochre ground and glaze. Painted figure has a separate direction from actual fibres on a loss. [Graining]"
+    },
+    {
+      "key": "WorksFalseStone",
+      "role": "panel",
+      "face": "inside",
+      "process": "scumble",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "finish",
+          "uuid": "87709b90-7ea9-5f5c-92b5-ed56402ce19f"
+        }
+      ],
+      "evidence": "Series566A. Scumbled stone imitation over a prepared wooden panel. Register the pale ground as integral. Veins stop at the decorated end. No marble stock or implied void. [Graining, Finish]"
+    },
+    {
+      "key": "WorksSycamoreGloss",
+      "role": "instrument",
+      "face": "outside",
+      "process": "brushResin",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "f360ecf5-e4ba-5331-b5d0-c8734930ace7"
+        },
+        {
+          "role": "coating",
+          "uuid": "6c8680e4-5661-5b1d-8566-31d65fe159c2"
+        }
+      ],
+      "evidence": "Series566A. Brushed spirit varnish on a figured sycamore case. Use only a witnessed finish footprint on prepared wood. No dyed pigment or thickness inferred. [Manufacture, Finish]"
+    },
+    {
+      "key": "WorksFold",
+      "role": "panel",
+      "face": "outside",
+      "process": "brushOil",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "b7913458-bf51-5ff3-879f-b1efb4087cd0"
+        },
+        {
+          "role": "coating",
+          "uuid": "f8654ab0-4a78-5805-a6d2-0fe030eeba42"
+        }
+      ],
+      "evidence": "Series566A. Green oil face of painted lapped shutter boards. Stop at the observed lay, preserve the recessed overlap and any unpainted underside. No hidden paint on the return. [Finish]"
+    },
+    {
+      "key": "WorksHeel",
+      "role": "leatherwork",
+      "face": "working",
+      "process": "hammerSet",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "b41b3c1a-b080-5fc2-aee9-fdee3715af38"
+        }
+      ],
+      "evidence": "Series566A. Compressed oak-tanned ox butt at a sole bearing land. Use the occupied underside only. Exclude the welt, heel nails and free bevel. [TradeSkin, Leather]"
+    },
+    {
+      "key": "WorksRein",
+      "role": "leatherwork",
+      "face": "outside",
+      "process": "waxCrease",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "48c7c876-688f-5d40-a080-cf6360a32922"
+        }
+      ],
+      "evidence": "Series566A. Burnished bridle strap grain between parallel creases. Use the dressed grain on the long run. A turned return changes the observed face. [TradeSkin, Coach]"
+    },
+    {
+      "key": "WorksTrace",
+      "role": "leatherwork",
+      "face": "contact",
+      "process": "stuff",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "ac7de435-30de-5081-af99-b353ef177830"
+        }
+      ],
+      "evidence": "Series566A. Oiled harness grain at a turned bearing. Require an actual grain-side bearing. Buckle and reverse lining are separate. No new grease charge. [TradeSkin, Coach]"
+    },
+    {
+      "key": "WorksDressShoe",
+      "role": "leatherwork",
+      "face": "outside",
+      "process": "oilVarnish",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "efccbf16-e4ab-50a5-b187-3d3a199a6901"
+        }
+      ],
+      "evidence": "Series566A. Patent calf vamp with a continuous pigmented oil varnish. Integral lacquer belongs to the upper alone. Bare damaged calf needs positive substrate evidence. [TradeSkin]"
+    },
+    {
+      "key": "WorksWipe",
+      "role": "tool",
+      "face": "working",
+      "process": "stake",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "d3c7ed38-de4c-5bf6-902e-cb78d9d65840"
+        }
+      ],
+      "evidence": "Series566A. Buffed chamois flesh in a polishing cloth. Use dry raised islands and exclude the receiver. No retained polish assumed. [Leather, TradeSkin]"
+    },
+    {
+      "key": "WorksSplit",
+      "role": "leatherwork",
+      "face": "outside",
+      "process": "sandNap",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "bc3ddc45-fabf-5020-97c1-13de482889e1"
+        }
+      ],
+      "evidence": "Series566A. Raised nap of a split-suede case insert. Must be flesh rather than grain at the observed side. The nap changes direction across a turned seam. [Leather, TradeSkin]"
+    },
+    {
+      "key": "WorksStrapRule",
+      "role": "leatherwork",
+      "face": "outside",
+      "process": "blindTool",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "0284ff51-9db2-54f2-9ef9-e617b1150b61"
+        }
+      ],
+      "evidence": "Series566A. Blind rolled decoration on a bark-tanned strap. Require recessed tooling and keep the adjacent plain strap distinct. No gilt pigment. [Book, TradeSkin]"
+    },
+    {
+      "key": "WorksBeltScarf",
+      "role": "fitting",
+      "face": "working",
+      "process": "skiveLace",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "b5cc471d-60de-508a-b39e-7afe2be3f30a"
+        }
+      ],
+      "evidence": "Series566A. Scarfed leather drive belt with lace impressions. Require a real joined strip. Impressions do not substitute for actual projecting laces. No tension or friction assigned. [Drive, TradeSkin]"
+    },
+    {
+      "key": "WorksBuff",
+      "role": "tool",
+      "face": "working",
+      "process": "chargeBuff",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "fac98a3c-f214-5a43-b97f-fb2f81be0c32"
+        },
+        {
+          "role": "adhesive",
+          "uuid": "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+        },
+        {
+          "role": "skin",
+          "uuid": "56a0d4b4-5ff6-5904-bf21-3380aa674dea"
+        }
+      ],
+      "evidence": "Series566A. Rouge-charged leather pasted to a planed polishing stick. Require separate evidence of the glue and solid support. Powder is already held in the nap and is not a second free deposit. [Watch, Leather]"
+    },
+    {
+      "key": "WorksParchment",
+      "role": "document",
+      "face": "working",
+      "process": "tensionDry",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "457af160-9faf-5870-90fc-9ce351af8048"
+        }
+      ],
+      "evidence": "Series566A. Scraped sheep parchment on a folded document. Expose scraped skin, separate from writing or seal. No inferred calf reverse. [Leather, Book]"
+    },
+    {
+      "key": "WorksVellum",
+      "role": "document",
+      "face": "outside",
+      "process": "pumice",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "92d760b0-4d46-5b83-b47e-36a5cfb82c48"
+        }
+      ],
+      "evidence": "Series566A. Pumiced calf vellum hair side of a loose sheet. Do not reuse this pore pattern on the opposing flesh side. Require a distinct witness for ink. [Leather, Book]"
+    },
+    {
+      "key": "WorksBoard",
+      "role": "binding",
+      "face": "cut",
+      "process": "laminate",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "6a7179c2-d777-5942-8799-d767293542be"
+        }
+      ],
+      "evidence": "Series566A. Hard rolled millboard at a split cover corner. Only an open loss with the board exposed. A surviving turn-in or paste film owns its own area. [Book, Paper]"
+    },
+    {
+      "key": "WorksCalfBoard",
+      "role": "binding",
+      "face": "outside",
+      "process": "pasteCover",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "6a7179c2-d777-5942-8799-d767293542be"
+        },
+        {
+          "role": "adhesive",
+          "uuid": "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+        },
+        {
+          "role": "skin",
+          "uuid": "8439034b-2757-509f-8db9-ce91e110e37f"
+        }
+      ],
+      "evidence": "Series566A. Glass-slicked calf pasted over millboard. Require retained starch paste. Exclude corner overlaps, raised bands and separate tooling. [Book, Leather]"
+    },
+    {
+      "key": "WorksMorocco",
+      "role": "binding",
+      "face": "outside",
+      "process": "boardGrain",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "6a7179c2-d777-5942-8799-d767293542be"
+        },
+        {
+          "role": "adhesive",
+          "uuid": "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+        },
+        {
+          "role": "skin",
+          "uuid": "08fc8a78-a5bb-5b22-98b6-1316185495aa"
+        }
+      ],
+      "evidence": "Series566A. Cross-boarded goatskin on a pasted leather binding. Require the paste layer and natural boarded skin. Stop at the turn-in. No applied stamp inferred. [Book, Goat]"
+    },
+    {
+      "key": "WorksImitation",
+      "role": "binding",
+      "face": "outside",
+      "process": "embossGrain",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "6a7179c2-d777-5942-8799-d767293542be"
+        },
+        {
+          "role": "adhesive",
+          "uuid": "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+        },
+        {
+          "role": "skin",
+          "uuid": "93dbf416-9778-59f7-90af-7c03a5841c67"
+        }
+      ],
+      "evidence": "Series566A. Embossed roan on a pasted trade binding. Require the sheepskin and paste, independently of an imitation goat grain appearance. [Book, Goat, Leather]"
+    },
+    {
+      "key": "WorksTree",
+      "role": "binding",
+      "face": "outside",
+      "process": "treeMarble",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "6a7179c2-d777-5942-8799-d767293542be"
+        },
+        {
+          "role": "adhesive",
+          "uuid": "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+        },
+        {
+          "role": "skin",
+          "uuid": "6f68251b-fca6-5da3-ba38-c72c467a7cfd"
+        }
+      ],
+      "evidence": "Series566A. Branching tree calf on a polished full binding. Require an identified decorated skin and starch adhesive. Branches are inherent to this finished leather. [Tree, Book]"
+    },
+    {
+      "key": "WorksSprinkle",
+      "role": "binding",
+      "face": "outside",
+      "process": "sprinkle",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "6a7179c2-d777-5942-8799-d767293542be"
+        },
+        {
+          "role": "adhesive",
+          "uuid": "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+        },
+        {
+          "role": "skin",
+          "uuid": "06447d59-8dd1-506d-9eb5-fa1cb3db5090"
+        }
+      ],
+      "evidence": "Series566A. Sprinkled calf on a pasted board face. Require a pasted cover and discrete stain impressions. Exclude the edge block, which receives a different operation. [Book]"
+    },
+    {
+      "key": "WorksPasteDown",
+      "role": "binding",
+      "face": "inside",
+      "process": "pasteDown",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "6a7179c2-d777-5942-8799-d767293542be"
+        },
+        {
+          "role": "adhesive",
+          "uuid": "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+        },
+        {
+          "role": "skin",
+          "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511"
+        }
+      ],
+      "evidence": "Series566A. Pasted marbled endpaper on the inner board field. Require starch and direct board contact. Stop before the leather turn-in and any recessed joint. [Book, Decor]"
+    },
+    {
+      "key": "WorksTurnIn",
+      "role": "binding",
+      "face": "inside",
+      "process": "turnPaste",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "6a7179c2-d777-5942-8799-d767293542be"
+        },
+        {
+          "role": "inner_paste",
+          "uuid": "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+        },
+        {
+          "role": "skin",
+          "uuid": "8439034b-2757-509f-8db9-ce91e110e37f"
+        },
+        {
+          "role": "outer_paste",
+          "uuid": "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+        },
+        {
+          "role": "facing",
+          "uuid": "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511"
+        }
+      ],
+      "evidence": "Series566A. Endpaper laid over the calf return at the inner edge. Require both distinct starch interfaces, turned continuous cover, surviving endpaper overlap and no corner mitre in this section. [Book, Decor]"
+    },
+    {
+      "key": "WorksSpine",
+      "role": "binding",
+      "face": "outside",
+      "process": "goldRoll",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "fa47503b-cf03-574f-8e98-38dbd2011cd2"
+        }
+      ],
+      "evidence": "Series566A. Gold-tooled goat spine between the raised bands. The prepared leaf and impressions are integral. No board, buried hollow or extra adhesive inferred on a spine. [Book, Goat]"
+    },
+    {
+      "key": "WorksGiltBlock",
+      "role": "binding",
+      "face": "edge",
+      "process": "edgeGild",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "0c85ecde-5fde-5fee-9439-fc16a55886b8"
+        }
+      ],
+      "evidence": "Series566A. Gilt cut edge on a closed book. Preserve leaf strata and gold over bole within this single piece. Do not spread leaf onto open pages. [Book]"
+    },
+    {
+      "key": "WorksSpotBlock",
+      "role": "binding",
+      "face": "edge",
+      "process": "sprinkle",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "1cb75858-0a19-591c-bd21-0d2eee6b22fb"
+        }
+      ],
+      "evidence": "Series566A. Sprinkled cut edge crossing many closed leaves. Use the closed edge only. Colour specks spanning adjacent leaves require their registered order. [Book]"
+    },
+    {
+      "key": "WorksCardLoss",
+      "role": "document",
+      "face": "cut",
+      "process": "pressCard",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "9a934ef0-49d8-5579-a073-a9ef88b64212"
+        }
+      ],
+      "evidence": "Series566A. Exposed white rag card at a lifted enamel-paper face. Require actual fibre exposure. No visible enamel or printing material on the bare patch. [Card, Paper]"
+    },
+    {
+      "key": "WorksWhiteCard",
+      "role": "document",
+      "face": "outside",
+      "process": "burnishCard",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "9a934ef0-49d8-5579-a073-a9ef88b64212"
+        },
+        {
+          "role": "coating",
+          "uuid": "fb394028-5b19-53de-b8bc-8df9eb3b3ebd"
+        }
+      ],
+      "evidence": "Series566A. White burnished calling-card coating in an unprinted reserve. Registered paper coat only. Restrict to retained area on the cotton card. No vitreous layer or inferred pigment species. [Card]"
+    },
+    {
+      "key": "WorksCardType",
+      "role": "document",
+      "face": "outside",
+      "process": "impressType",
+      "layers": [
+        {
+          "role": "core",
+          "uuid": "9a934ef0-49d8-5579-a073-a9ef88b64212"
+        },
+        {
+          "role": "coating",
+          "uuid": "fb394028-5b19-53de-b8bc-8df9eb3b3ebd"
+        },
+        {
+          "role": "print",
+          "uuid": "2e846f20-63c6-5037-b1da-4c554cdd12f7"
+        }
+      ],
+      "evidence": "Series566A. Letterpress impression over sound enamel-paper coating. Require a separately witnessed black impression, surviving coating and actual pressure footprint. No ink on open picks. [Card, Print]"
+    },
+    {
+      "key": "WorksLaid",
+      "role": "document",
+      "face": "working",
+      "process": "mouldSheet",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d"
+        }
+      ],
+      "evidence": "Series566A. Laid rag paper at the clear margin. Preserve chain and laid wire directions through inked areas. No watermark inferred. [Wire, Paper]"
+    },
+    {
+      "key": "WorksNote",
+      "role": "document",
+      "face": "working",
+      "process": "penWrite",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d"
+        },
+        {
+          "role": "print",
+          "uuid": "78e0c73d-6c10-51b4-8a9f-c3e79840b03b"
+        }
+      ],
+      "evidence": "Series566A. Dry iron gall pen stroke on laid rag. Require actual ink extent and independent pen direction. No bleeding or corrosion rate assigned. [Wire, Paper]"
+    },
+    {
+      "key": "WorksEnvelope",
+      "role": "document",
+      "face": "outside",
+      "process": "pressSeal",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d"
+        },
+        {
+          "role": "inset",
+          "uuid": "e3d55379-9d02-54ce-b065-534557b4900d"
+        }
+      ],
+      "evidence": "Series566A. Impressed resin seal locally over a laid folded sheet. Require an intact impressed portion and independent raised rim. No assumed adhesion across an open fold. [Paper, Trades]"
+    },
+    {
+      "key": "WorksLithograph",
+      "role": "document",
+      "face": "outside",
+      "process": "stonePrint",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e"
+        },
+        {
+          "role": "print",
+          "uuid": "e8a02689-6d8f-5e1b-a401-848ec208c15f"
+        }
+      ],
+      "evidence": "Series566A. Greasy stone-transfer ink on fine wove paper. Require a planographic impression. Do not add a letterpress indentation or a free oil layer. [Litho, Print]"
+    },
+    {
+      "key": "WorksNews",
+      "role": "document",
+      "face": "outside",
+      "process": "impressType",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "83776f99-e29e-5a27-9d52-8557f09ef940"
+        },
+        {
+          "role": "print",
+          "uuid": "2e846f20-63c6-5037-b1da-4c554cdd12f7"
+        }
+      ],
+      "evidence": "Series566A. Relief ink on a machine-pulp news sheet. Preserve web and impression independently. Exclude blank margins and any verso impression. [Print, Paper]"
+    },
+    {
+      "key": "WorksLedger",
+      "role": "document",
+      "face": "working",
+      "process": "ruleSheet",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c06e08b8-b762-5ae3-b219-f38400bdf910"
+        }
+      ],
+      "evidence": "Series566A. Ruled account leaf before handwritten entries. The coloured rulings are integral. Neither additions nor mirrored verso rules are inferred. [Rule]"
+    },
+    {
+      "key": "WorksLedgerEntry",
+      "role": "document",
+      "face": "working",
+      "process": "penWrite",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "c06e08b8-b762-5ae3-b219-f38400bdf910"
+        },
+        {
+          "role": "print",
+          "uuid": "78e0c73d-6c10-51b4-8a9f-c3e79840b03b"
+        }
+      ],
+      "evidence": "Series566A. Dark ledger entry crossing a rule. Require real dry ink over the already ruled stock and an independent pen-path trace. Underlying ruling remains continuous. [Rule, Paper]"
+    },
+    {
+      "key": "WorksBlotter",
+      "role": "document",
+      "face": "contact",
+      "process": "feltPress",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "8b49e571-a1c4-5fe1-a846-29dfdfbcfb9a"
+        }
+      ],
+      "evidence": "Series566A. Open unsized blotting paper at a writing contact. The stock describes a dry felt side only. No pickup, stain, water or ink assumed. [Paper]"
+    },
+    {
+      "key": "WorksLaminate",
+      "role": "case",
+      "face": "edge",
+      "process": "laminate",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "9e4fe627-3da9-573c-92cf-07cbac5d62ad"
+        }
+      ],
+      "evidence": "Series566A. Flush overlapped pasteboard edge on a small case. Integral paste and strata. Do not add another starch layer for the same laminated sheets. [Book, Paper]"
+    },
+    {
+      "key": "WorksTray",
+      "role": "vessel",
+      "face": "outside",
+      "process": "japan",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "353b0833-9a44-534b-bbae-8d4ee52b61e7"
+        }
+      ],
+      "evidence": "Series566A. Japanned papier-mâché tray field. The registered stock includes dark varnish and decorative flake. Do not add a second transparent finish. [Works]"
+    },
+    {
+      "key": "WorksComb",
+      "role": "binding",
+      "face": "inside",
+      "process": "combPaste",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "bada0dd7-5e24-545c-8251-21431c8e3726"
+        }
+      ],
+      "evidence": "Series566A. Combed starch-colour on a free flyleaf. Integral combed paste. No board underneath the free portion and no independent paste-down charge. [Decor, Book]"
+    },
+    {
+      "key": "WorksStormont",
+      "role": "binding",
+      "face": "inside",
+      "process": "floatTransfer",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "816aece4-6704-56a4-8652-e959c0188c4a"
+        }
+      ],
+      "evidence": "Series566A. Stormont marbling on a loose decorative guard. Use only the transferred stock. No additional floating film or inferred adhesive. [Decor, Book]"
+    },
+    {
+      "key": "WorksBrocade",
+      "role": "binding",
+      "face": "outside",
+      "process": "heatedStamp",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "652e1960-ae80-5a3f-bf4d-5b7f3bc07544"
+        }
+      ],
+      "evidence": "Series566A. Stamped gilt decorative paper on retained older goods. Integral dyed sheet, adhesive and leaf. Use as older retained decoration only. No fresh Victorian supply claimed. [Decor]"
+    },
+    {
+      "key": "WorksAlbumen",
+      "role": "document",
+      "face": "outside",
+      "process": "floatCoat",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "75ac43fb-17b4-551a-8faa-66dd0cd79fe5"
+        }
+      ],
+      "evidence": "Series566A. Smooth albumen photograph stock. Keep the integrated image binder over paper. No baryta layer beneath this datum and no portrait implied. [Photograph, Baryta]"
+    },
+    {
+      "key": "WorksSalt",
+      "role": "document",
+      "face": "outside",
+      "process": "fibreImage",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "2eb218bb-6ddf-55e5-b073-2390b8fdfea7"
+        }
+      ],
+      "evidence": "Series566A. Matte salted-paper print surface. Image-bearing material belongs in the fibres. No gelatin overcoat, pigment image or mineral bed assumed. [Photograph]"
+    },
+    {
+      "key": "WorksPlan",
+      "role": "document",
+      "face": "outside",
+      "process": "fibreImage",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "2c5455f0-2f28-5060-b34d-dcb047e4eba4"
+        }
+      ],
+      "evidence": "Series566A. Cyanotype copying stock with a brushed margin. Include only the measured paper area. A coloured sheet cannot supply drafting marks or evidence of exposure age. [Photograph]"
+    },
+    {
+      "key": "WorksMineralBed",
+      "role": "document",
+      "face": "working",
+      "process": "baryta",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "34671937-4417-5478-a000-0d1147985de7"
+        }
+      ],
+      "evidence": "Series566A. Commercial baryta paper before sensitising. Late period only. Use the mineral underlayer on prepared stock where the emulsion is absent. [Baryta]"
+    },
+    {
+      "key": "WorksSilverPaper",
+      "role": "document",
+      "face": "outside",
+      "process": "silverGelatin",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "34671937-4417-5478-a000-0d1147985de7"
+        },
+        {
+          "role": "coating",
+          "uuid": "a7fdb738-feb6-58b1-85f5-69705381441b"
+        }
+      ],
+      "evidence": "Series566A. Commercial silver gelatin layer on mineral-faced photographic paper. Require a confirmed late gelatin paper and actual coated region. Binder belongs to the registered emulsion. No second image layer. [Baryta, Photograph]"
+    },
+    {
+      "key": "WorksLift",
+      "role": "instrument",
+      "face": "working",
+      "process": "punch",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "4a1df919-d2d8-504f-a77a-3e15b541c344"
+        }
+      ],
+      "evidence": "Series566A. Compressed lands of a Jacquard lift card. Holes must be real absent support. The stock sample supplies neither a woven article nor an operating program. [Punch]"
+    },
+    {
+      "key": "WorksTape",
+      "role": "instrument",
+      "face": "working",
+      "process": "punch",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "48c8bbbb-c8ad-56e6-a4c8-71cf85c1f277"
+        }
+      ],
+      "evidence": "Series566A. Prepared Wheatstone slip at the feed. Preserve distinct feed and paired slots as apertures. No message, instrument rate or contact inferred. [Tape]"
+    },
+    {
+      "key": "WorksValentine",
+      "role": "document",
+      "face": "outside",
+      "process": "embossLace",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "3954178e-a231-5bae-9581-e4faebe97125"
+        }
+      ],
+      "evidence": "Series566A. Embossed lace paper of a hand-finished card. Keep pierced openings unsupported, apply no underlying colour to the holes and omit separate ornaments. [Lace]"
+    },
+    {
+      "key": "WorksCrimp",
+      "role": "case",
+      "face": "contact",
+      "process": "crimp",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "00b75088-8d85-50d6-936b-5ebac7c3eb83"
+        }
+      ],
+      "evidence": "Series566A. Crimped single-sheet bottle sleeve at the folded lands. Require actual flutes and occupied intersections. Valleys have no bottle contact unless independently witnessed. [Wrap]"
+    },
+    {
+      "key": "WorksGlasspaper",
+      "role": "tool",
+      "face": "working",
+      "process": "sizeGrit",
+      "layers": [
+        {
+          "role": "body",
+          "uuid": "0bf2b0fc-2aa3-5f7c-b13e-2ebb80712a3f"
+        }
+      ],
+      "evidence": "Series566A. Sized glass abrasive on paper backing. The piece includes glass particles and adhesive. No loose grit stock or new work inferred from the image. [Watch, Paper]"
+    }
+  ]
+}

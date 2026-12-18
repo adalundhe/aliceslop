@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "schedules": [
+    {
+      "key": "trunk_deck",
+      "role": "trunk",
+      "face": "open_flat_side",
+      "process": "Pull the canvas over a boarded body. The inner cloth belongs to the storage compartment. Wear through a scuff on the outside exposes wood before the inner lining.",
+      "evidence": "Victorian Collections, Suitcase/Trunk 521605f319403a17c4ba09d8 and Steamer Trunk 5216034319403a17c4b9fd6c, 1880–1925. The frame and skins are construction analogues.",
+      "scope": "proposed_construction",
+      "limits": "Only on the occupied side. Exclude voids, handles, trays and lock furniture. Wood choice, lining, bands, specific pairing and gauge are proposals, independent of the age of the case.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "ab86b080-0ccc-56d3-b886-0e6bbec86c1d",
+            "3b68bede-5fe4-50cf-8a72-115f6a7d8290",
+            "a2036b6b-860e-5d10-b4ec-df95d9b20d88",
+            "af87cf3f-3db0-51dd-bb9a-8d96731da321",
+            "6865a8b4-9fe3-5f6b-8b5d-84ce5b7e9f42",
+            "27a17703-7bb0-5d21-9e4e-23f2253cea6a"
+          ]
+        },
+        {
+          "role": "body",
+          "options": [
+            "fac98a3c-f214-5a43-b97f-fb2f81be0c32",
+            "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+            "e7b8a971-fb2b-5b7f-9f29-d2adb986d48a",
+            "71821224-5cc5-5abb-b0c9-f643739a5e2b",
+            "02c4e037-e248-5515-aa85-6e89674bc145",
+            "f360ecf5-e4ba-5331-b5d0-c8734930ace7"
+          ]
+        },
+        {
+          "role": "outer",
+          "options": [
+            "60597c23-e532-51d5-8248-aac361543eeb",
+            "6a7a8be8-5beb-5a5e-be4c-8e508374c80e",
+            "0aa60fb9-c3ca-5ca9-b12d-b9052ace05c5",
+            "378ef833-6a14-509a-a437-80b945037ad6",
+            "a91e9515-96e4-59b5-a785-05b84552ea45",
+            "d4995326-367f-5fa9-955a-55092773b0ea",
+            "dd35400d-c8d9-56bf-b0cf-d12d5caa7987",
+            "b97eb00d-aa6d-574a-aa06-f0c02c932bd3",
+            "8439034b-2757-509f-8db9-ce91e110e37f",
+            "329c8705-a35d-550a-adf4-78337c7d9323",
+            "ac7de435-30de-5081-af99-b353ef177830",
+            "48c7c876-688f-5d40-a080-cf6360a32922"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "trunk_rib",
+      "role": "trunk",
+      "face": "slat",
+      "process": "A separate sacrificial wooden buffer slat sits above the canvas. It takes the floor impact first. Beyond the rim of the slat the contact is with the canvas. Exclude nail heads.",
+      "evidence": "Victorian Collections, Suitcase/Trunk 521605f319403a17c4ba09d8 and Steamer Trunk 5216034319403a17c4b9fd6c, 1880–1925. The frame and skins are construction analogues.",
+      "scope": "proposed_construction",
+      "limits": "Only on the occupied side. Exclude voids, handles, trays and lock furniture. Wood choice, lining, bands, specific pairing and gauge are proposals, independent of the age of the case.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "ab86b080-0ccc-56d3-b886-0e6bbec86c1d",
+            "3b68bede-5fe4-50cf-8a72-115f6a7d8290",
+            "a2036b6b-860e-5d10-b4ec-df95d9b20d88",
+            "af87cf3f-3db0-51dd-bb9a-8d96731da321",
+            "6865a8b4-9fe3-5f6b-8b5d-84ce5b7e9f42",
+            "27a17703-7bb0-5d21-9e4e-23f2253cea6a"
+          ]
+        },
+        {
+          "role": "body",
+          "options": [
+            "fac98a3c-f214-5a43-b97f-fb2f81be0c32",
+            "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+            "e7b8a971-fb2b-5b7f-9f29-d2adb986d48a",
+            "71821224-5cc5-5abb-b0c9-f643739a5e2b",
+            "02c4e037-e248-5515-aa85-6e89674bc145",
+            "f360ecf5-e4ba-5331-b5d0-c8734930ace7"
+          ]
+        },
+        {
+          "role": "outer",
+          "options": [
+            "60597c23-e532-51d5-8248-aac361543eeb",
+            "6a7a8be8-5beb-5a5e-be4c-8e508374c80e",
+            "0aa60fb9-c3ca-5ca9-b12d-b9052ace05c5",
+            "378ef833-6a14-509a-a437-80b945037ad6",
+            "a91e9515-96e4-59b5-a785-05b84552ea45",
+            "d4995326-367f-5fa9-955a-55092773b0ea",
+            "dd35400d-c8d9-56bf-b0cf-d12d5caa7987"
+          ]
+        },
+        {
+          "role": "slat",
+          "options": [
+            "dc602da8-334a-5794-b559-8b63289a97d8",
+            "7ef6fd3f-4a98-52d4-9560-4fc36ced1e13",
+            "02c4e037-e248-5515-aa85-6e89674bc145",
+            "550efc7e-eb64-5c3e-81c6-f049af508010"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "trunk_band",
+      "role": "trunk",
+      "face": "edge_band",
+      "process": "A reinforcing strip of heavy leather protects the canvas close to a seam. End the strip before the exposed side. The handles attach through independent rivet paths.",
+      "evidence": "Victorian Collections, Suitcase/Trunk 521605f319403a17c4ba09d8 and Steamer Trunk 5216034319403a17c4b9fd6c, 1880–1925. The frame and skins are construction analogues.",
+      "scope": "proposed_construction",
+      "limits": "Only on the occupied side. Exclude voids, handles, trays and lock furniture. Wood choice, lining, bands, specific pairing and gauge are proposals, independent of the age of the case.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "ab86b080-0ccc-56d3-b886-0e6bbec86c1d",
+            "3b68bede-5fe4-50cf-8a72-115f6a7d8290",
+            "a2036b6b-860e-5d10-b4ec-df95d9b20d88",
+            "af87cf3f-3db0-51dd-bb9a-8d96731da321",
+            "6865a8b4-9fe3-5f6b-8b5d-84ce5b7e9f42",
+            "27a17703-7bb0-5d21-9e4e-23f2253cea6a"
+          ]
+        },
+        {
+          "role": "body",
+          "options": [
+            "fac98a3c-f214-5a43-b97f-fb2f81be0c32",
+            "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+            "e7b8a971-fb2b-5b7f-9f29-d2adb986d48a",
+            "71821224-5cc5-5abb-b0c9-f643739a5e2b",
+            "02c4e037-e248-5515-aa85-6e89674bc145",
+            "f360ecf5-e4ba-5331-b5d0-c8734930ace7"
+          ]
+        },
+        {
+          "role": "outer",
+          "options": [
+            "60597c23-e532-51d5-8248-aac361543eeb",
+            "6a7a8be8-5beb-5a5e-be4c-8e508374c80e",
+            "0aa60fb9-c3ca-5ca9-b12d-b9052ace05c5",
+            "378ef833-6a14-509a-a437-80b945037ad6",
+            "a91e9515-96e4-59b5-a785-05b84552ea45",
+            "d4995326-367f-5fa9-955a-55092773b0ea",
+            "dd35400d-c8d9-56bf-b0cf-d12d5caa7987"
+          ]
+        },
+        {
+          "role": "band",
+          "options": [
+            "48c7c876-688f-5d40-a080-cf6360a32922",
+            "ac7de435-30de-5081-af99-b353ef177830",
+            "b5cc471d-60de-508a-b39e-7afe2be3f30a",
+            "b41b3c1a-b080-5fc2-aee9-fdee3715af38"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "trunk_paper",
+      "role": "box",
+      "face": "lined_case",
+      "process": "Close the inside of a light timber box with pasted paper. Turn a cloth or leather cover over the outside. The paste belongs to the inside only.",
+      "evidence": "Victorian Collections, Suitcase/Trunk 521605f319403a17c4ba09d8 and Steamer Trunk 5216034319403a17c4b9fd6c, 1880–1925. The frame and skins are construction analogues.",
+      "scope": "proposed_construction",
+      "limits": "Only on the occupied side. Exclude voids, handles, trays and lock furniture. Wood choice, lining, bands, specific pairing and gauge are proposals, independent of the age of the case.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d",
+            "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e",
+            "42b7fc66-800c-5589-8555-6bdf91ba62e9",
+            "37a3d7ca-ab04-55ef-b2c0-8d6a41f62511"
+          ]
+        },
+        {
+          "role": "paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "body",
+          "options": [
+            "fac98a3c-f214-5a43-b97f-fb2f81be0c32",
+            "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+            "e7b8a971-fb2b-5b7f-9f29-d2adb986d48a",
+            "71821224-5cc5-5abb-b0c9-f643739a5e2b",
+            "02c4e037-e248-5515-aa85-6e89674bc145",
+            "f360ecf5-e4ba-5331-b5d0-c8734930ace7"
+          ]
+        },
+        {
+          "role": "outer",
+          "options": [
+            "d37c4b7d-5107-5b40-9900-ae9e4ada49b2",
+            "15e7d588-e0e3-5b3b-9cff-e4c7ff475faf",
+            "2a4bcefa-9433-5a29-a460-2b9b47a407d3",
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+            "93dbf416-9778-59f7-90af-7c03a5841c67",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "60597c23-e532-51d5-8248-aac361543eeb"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "trunk_fitted",
+      "role": "fitted_case",
+      "face": "padded_lid",
+      "process": "Suspend a close lining over a separate pad inside the lid. Produce the lid and exterior from a rigid core covered with a flexible facing. This section stops before the hinge.",
+      "evidence": "Victorian Collections, Suitcase/Trunk 521605f319403a17c4ba09d8 and Steamer Trunk 5216034319403a17c4b9fd6c, 1880–1925. The frame and skins are construction analogues.",
+      "scope": "proposed_construction",
+      "limits": "Only on the occupied side. Exclude voids, handles, trays and lock furniture. Wood choice, lining, bands, specific pairing and gauge are proposals, independent of the age of the case.",
+      "layers": [
+        {
+          "role": "lining",
+          "options": [
+            "c8fe114e-79ea-5449-80f1-9a7813da022d",
+            "b2b1950a-55bc-5c9f-b22e-ca975599f57c",
+            "1cb741ab-262c-5fa0-907d-0cec64527283",
+            "9b593b26-88c6-500e-9082-0c8810f8c728",
+            "a47017c6-307a-5405-9b2d-5bc38e8496c8",
+            "53a5dff1-3b81-5a62-bf71-8404482027cd",
+            "576cab50-cfd4-5fa5-ba6c-5bb870999d5d"
+          ]
+        },
+        {
+          "role": "pad",
+          "options": [
+            "eef4af67-5b07-5fac-9ce8-d8862d26582b",
+            "e43fbdc8-c1a6-532c-835c-17a0d2f3bf8b",
+            "a2a0bc17-16cd-5032-a807-7f49d26c1278"
+          ]
+        },
+        {
+          "role": "core",
+          "options": [
+            "6a7179c2-d777-5942-8799-d767293542be",
+            "9e4fe627-3da9-573c-92cf-07cbac5d62ad",
+            "e7b8a971-fb2b-5b7f-9f29-d2adb986d48a",
+            "fac98a3c-f214-5a43-b97f-fb2f81be0c32",
+            "ed962d90-4c5b-54d6-adde-5f2fcc6596d7"
+          ]
+        },
+        {
+          "role": "outer",
+          "options": [
+            "08fc8a78-a5bb-5b22-98b6-1316185495aa",
+            "329c8705-a35d-550a-adf4-78337c7d9323",
+            "93dbf416-9778-59f7-90af-7c03a5841c67",
+            "b2992232-eb6c-546d-a9f6-f2e6dd6d835e",
+            "d37c4b7d-5107-5b40-9900-ae9e4ada49b2",
+            "15e7d588-e0e3-5b3b-9cff-e4c7ff475faf",
+            "df60a9df-ef07-57a6-905d-4b1be9a66de5"
+          ]
+        }
+      ]
+    }
+  ]
+}

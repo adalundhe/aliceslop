@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "schedules": [
+    {
+      "key": "wall_paste",
+      "role": "paperhanging",
+      "face": "flush_wall",
+      "process": "Apply a weak size on the dry finishing coat. Press the pasted hanging onto the size. A tear in the hanging exposes the adhesive, then the plaster below. The background is continuous away from seams.",
+      "evidence": "An Old Hand, Hints for Painters, Decorators, and Paper-hangers, pp. 54–58. Compare V&A, A brief history of wallpaper, Flocks and Reliefs.",
+      "scope": "proposed_construction",
+      "limits": "Cut on a sound, dry, sized vertical wall, out of contact with the floor. Dry paste only. The adjoining return is registered separately. Both wall covering and glue thickness depend on the installation.",
+      "layers": [
+        {
+          "role": "ground",
+          "options": [
+            "176299e0-cb6e-5cda-916d-b47e367f3abf",
+            "d11335bd-bcb9-5afc-ae42-a4bf62f5f045",
+            "e521e5c3-edc8-5032-ac72-96393e245673"
+          ]
+        },
+        {
+          "role": "finish",
+          "options": [
+            "4f766f18-8fcc-5484-bc49-824b8839168a",
+            "bffdb1b1-e526-5e6e-8480-0bbf18b0bac7",
+            "a9ea1ae8-d397-5e1f-854c-330908bab28e",
+            "ba419eeb-5cbe-54f1-9b36-8d6697c3abc2"
+          ]
+        },
+        {
+          "role": "size",
+          "options": [
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "paper",
+          "options": [
+            "bdd80a65-3468-5597-a028-9a62e6478770",
+            "7adc3f01-1058-5753-8dbd-e09d8bd2582a",
+            "3b06c1cf-34f7-5ffb-8f7f-f041fef19747",
+            "1f1d9d37-f14f-5b51-b196-e3bdf20bb7f0",
+            "652e1960-ae80-5a3f-bf4d-5b7f3bc07544"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wall_reline",
+      "role": "paperhanging",
+      "face": "lined_wall",
+      "process": "Use a separate paper liner across a cracked or renewed field. Treat it as a second sheet that can stay behind when a damp join opens. Avoid aligning its seams with the final sheet.",
+      "evidence": "An Old Hand, Hints for Painters, Decorators, and Paper-hangers, pp. 54–58. Compare V&A, A brief history of wallpaper, Flocks and Reliefs.",
+      "scope": "proposed_construction",
+      "limits": "Cut on a sound, dry, sized vertical wall, out of contact with the floor. Dry paste only. The adjoining return is registered separately. Both wall covering and glue thickness depend on the installation.",
+      "layers": [
+        {
+          "role": "ground",
+          "options": [
+            "176299e0-cb6e-5cda-916d-b47e367f3abf",
+            "d11335bd-bcb9-5afc-ae42-a4bf62f5f045",
+            "e521e5c3-edc8-5032-ac72-96393e245673"
+          ]
+        },
+        {
+          "role": "finish",
+          "options": [
+            "4f766f18-8fcc-5484-bc49-824b8839168a",
+            "bffdb1b1-e526-5e6e-8480-0bbf18b0bac7",
+            "a9ea1ae8-d397-5e1f-854c-330908bab28e",
+            "ba419eeb-5cbe-54f1-9b36-8d6697c3abc2"
+          ]
+        },
+        {
+          "role": "size",
+          "options": [
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "underpaste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "liner",
+          "options": [
+            "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e",
+            "42b7fc66-800c-5589-8555-6bdf91ba62e9",
+            "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d"
+          ]
+        },
+        {
+          "role": "paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "paper",
+          "options": [
+            "bdd80a65-3468-5597-a028-9a62e6478770",
+            "7adc3f01-1058-5753-8dbd-e09d8bd2582a",
+            "3b06c1cf-34f7-5ffb-8f7f-f041fef19747",
+            "1f1d9d37-f14f-5b51-b196-e3bdf20bb7f0",
+            "652e1960-ae80-5a3f-bf4d-5b7f3bc07544",
+            "59a5f936-7c43-5616-9dbf-caae1ccc692b"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wall_dado",
+      "role": "paperhanging",
+      "face": "washable_dado",
+      "process": "Saturate an installed printed dado with two separate rounds of size before varnishing. Edge loss strips the hard finish before exposing the size-bound print.",
+      "evidence": "An Old Hand, Hints for Painters, Decorators, and Paper-hangers, pp. 54–58. Compare V&A, A brief history of wallpaper, Flocks and Reliefs.",
+      "scope": "proposed_construction",
+      "limits": "Cut on a sound, dry, sized vertical wall, out of contact with the floor. Dry paste only. The adjoining return is registered separately. Both wall covering and glue thickness depend on the installation. Varnish belongs to the high traffic dado only and does not extend over tufted flock.",
+      "layers": [
+        {
+          "role": "ground",
+          "options": [
+            "176299e0-cb6e-5cda-916d-b47e367f3abf",
+            "d11335bd-bcb9-5afc-ae42-a4bf62f5f045",
+            "e521e5c3-edc8-5032-ac72-96393e245673"
+          ]
+        },
+        {
+          "role": "finish",
+          "options": [
+            "4f766f18-8fcc-5484-bc49-824b8839168a",
+            "bffdb1b1-e526-5e6e-8480-0bbf18b0bac7",
+            "a9ea1ae8-d397-5e1f-854c-330908bab28e",
+            "ba419eeb-5cbe-54f1-9b36-8d6697c3abc2"
+          ]
+        },
+        {
+          "role": "size",
+          "options": [
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "paper",
+          "options": [
+            "bdd80a65-3468-5597-a028-9a62e6478770",
+            "1f1d9d37-f14f-5b51-b196-e3bdf20bb7f0",
+            "3b06c1cf-34f7-5ffb-8f7f-f041fef19747"
+          ]
+        },
+        {
+          "role": "soak",
+          "options": [
+            "a1c8fbce-34f9-5326-80a1-0471d6a10865",
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "isolation",
+          "options": [
+            "a1c8fbce-34f9-5326-80a1-0471d6a10865",
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "varnish",
+          "options": [
+            "b9faaa30-e904-5a47-b076-d2d6137ebf86",
+            "6c8680e4-5661-5b1d-8566-31d65fe159c2"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wall_repaired_dado",
+      "role": "paperhanging",
+      "face": "repaired_dado",
+      "process": "Under a washable paper finish, lining isolates a repaired wall. The varnish bears handling. Exposed liner retains the earlier paste and can wick in a different direction.",
+      "evidence": "An Old Hand, Hints for Painters, Decorators, and Paper-hangers, pp. 54–58. Compare V&A, A brief history of wallpaper, Flocks and Reliefs.",
+      "scope": "proposed_construction",
+      "limits": "Cut on a sound, dry, sized vertical wall, out of contact with the floor. Dry paste only. The adjoining return is registered separately. Both wall covering and glue thickness depend on the installation. Only where a repair liner is installed below a double-sized print.",
+      "layers": [
+        {
+          "role": "ground",
+          "options": [
+            "176299e0-cb6e-5cda-916d-b47e367f3abf",
+            "d11335bd-bcb9-5afc-ae42-a4bf62f5f045",
+            "e521e5c3-edc8-5032-ac72-96393e245673"
+          ]
+        },
+        {
+          "role": "finish",
+          "options": [
+            "4f766f18-8fcc-5484-bc49-824b8839168a",
+            "bffdb1b1-e526-5e6e-8480-0bbf18b0bac7",
+            "a9ea1ae8-d397-5e1f-854c-330908bab28e",
+            "ba419eeb-5cbe-54f1-9b36-8d6697c3abc2"
+          ]
+        },
+        {
+          "role": "size",
+          "options": [
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "underpaste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "liner",
+          "options": [
+            "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e",
+            "42b7fc66-800c-5589-8555-6bdf91ba62e9",
+            "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d"
+          ]
+        },
+        {
+          "role": "paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "paper",
+          "options": [
+            "bdd80a65-3468-5597-a028-9a62e6478770",
+            "1f1d9d37-f14f-5b51-b196-e3bdf20bb7f0",
+            "3b06c1cf-34f7-5ffb-8f7f-f041fef19747"
+          ]
+        },
+        {
+          "role": "soak",
+          "options": [
+            "a1c8fbce-34f9-5326-80a1-0471d6a10865",
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "isolation",
+          "options": [
+            "a1c8fbce-34f9-5326-80a1-0471d6a10865",
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "varnish",
+          "options": [
+            "b9faaa30-e904-5a47-b076-d2d6137ebf86",
+            "6c8680e4-5661-5b1d-8566-31d65fe159c2"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wall_overlay",
+      "role": "paperhanging",
+      "face": "overpapered_patch",
+      "process": "An earlier, sound paper remains at a local patch. A later paper lies over the first. Wear through it can reveal the old print only within that patch.",
+      "evidence": "An Old Hand, Hints for Painters, Decorators, and Paper-hangers, pp. 54–58. Compare V&A, A brief history of wallpaper, Flocks and Reliefs.",
+      "scope": "proposed_construction",
+      "limits": "Cut on a sound, dry, sized vertical wall, out of contact with the floor. Dry paste only. The adjoining return is registered separately. Both wall covering and glue thickness depend on the installation. This is a proposed repair history. Keep both sheets out of the clean neighbouring bay.",
+      "layers": [
+        {
+          "role": "ground",
+          "options": [
+            "176299e0-cb6e-5cda-916d-b47e367f3abf",
+            "d11335bd-bcb9-5afc-ae42-a4bf62f5f045",
+            "e521e5c3-edc8-5032-ac72-96393e245673"
+          ]
+        },
+        {
+          "role": "finish",
+          "options": [
+            "4f766f18-8fcc-5484-bc49-824b8839168a",
+            "bffdb1b1-e526-5e6e-8480-0bbf18b0bac7",
+            "a9ea1ae8-d397-5e1f-854c-330908bab28e",
+            "ba419eeb-5cbe-54f1-9b36-8d6697c3abc2"
+          ]
+        },
+        {
+          "role": "size",
+          "options": [
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "underpaste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "underpaper",
+          "options": [
+            "bdd80a65-3468-5597-a028-9a62e6478770",
+            "3b06c1cf-34f7-5ffb-8f7f-f041fef19747",
+            "1f1d9d37-f14f-5b51-b196-e3bdf20bb7f0"
+          ]
+        },
+        {
+          "role": "paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "paper",
+          "options": [
+            "bdd80a65-3468-5597-a028-9a62e6478770",
+            "7adc3f01-1058-5753-8dbd-e09d8bd2582a",
+            "3b06c1cf-34f7-5ffb-8f7f-f041fef19747",
+            "1f1d9d37-f14f-5b51-b196-e3bdf20bb7f0",
+            "652e1960-ae80-5a3f-bf4d-5b7f3bc07544"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wall_mounted",
+      "role": "paperhanging",
+      "face": "timber_partition",
+      "process": "Hang the paper on a textile carried across the board joints. At the fixing line the cloth bears against the timber. Keep loose spans separate so they can yield under pressure.",
+      "evidence": "An Old Hand, Hints for Painters, Decorators, and Paper-hangers, pp. 54–58. Compare V&A, A brief history of wallpaper, Flocks and Reliefs.",
+      "scope": "proposed_construction",
+      "limits": "Cut on a sound, dry, sized vertical wall, out of contact with the floor. Dry paste only. The adjoining return is registered separately. Both wall covering and glue thickness depend on the installation. This path is confined to the backed strip of the stretched lining.",
+      "layers": [
+        {
+          "role": "panelling",
+          "options": [
+            "ed962d90-4c5b-54d6-adde-5f2fcc6596d7",
+            "fac98a3c-f214-5a43-b97f-fb2f81be0c32",
+            "71821224-5cc5-5abb-b0c9-f643739a5e2b",
+            "d63e8203-9ce4-5f65-a5cc-8d23aabaceaa",
+            "02c4e037-e248-5515-aa85-6e89674bc145"
+          ]
+        },
+        {
+          "role": "cloth",
+          "options": [
+            "6a7a8be8-5beb-5a5e-be4c-8e508374c80e",
+            "321ae037-89d3-5728-b5d8-9e81361fd04b",
+            "af87cf3f-3db0-51dd-bb9a-8d96731da321",
+            "3b68bede-5fe4-50cf-8a72-115f6a7d8290"
+          ]
+        },
+        {
+          "role": "size",
+          "options": [
+            "1da0ccdc-ffb6-5e98-be1f-728e3ba3d8f8"
+          ]
+        },
+        {
+          "role": "underpaste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "liner",
+          "options": [
+            "563e7d57-2f14-5e4d-b7d9-afe9bb78f44e",
+            "42b7fc66-800c-5589-8555-6bdf91ba62e9",
+            "bfe237c2-4acd-5339-8ae3-fbc8d7f0d89d"
+          ]
+        },
+        {
+          "role": "paste",
+          "options": [
+            "fef14fff-e969-5df9-b9c3-bf4d682689cc"
+          ]
+        },
+        {
+          "role": "paper",
+          "options": [
+            "bdd80a65-3468-5597-a028-9a62e6478770",
+            "7adc3f01-1058-5753-8dbd-e09d8bd2582a",
+            "3b06c1cf-34f7-5ffb-8f7f-f041fef19747",
+            "1f1d9d37-f14f-5b51-b196-e3bdf20bb7f0",
+            "652e1960-ae80-5a3f-bf4d-5b7f3bc07544"
+          ]
+        }
+      ]
+    }
+  ]
+}

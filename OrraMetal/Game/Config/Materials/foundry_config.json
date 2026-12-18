@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "maya_root": "/Applications/Autodesk/maya2027",
+  "arnold_root": "/Applications/Autodesk/Arnold/mtoa/2027",
+  "print_side": 2048,
+  "charts": [
+    "Glass:GlassCrownGlass",
+    "Glass:GlassCylinderSheetGlass",
+    "Glass:GlassFlashedGlass",
+    "Foundry:FoundryMildSteel",
+    "Foundry:FoundryTinplate",
+    "Painter:PainterRedOxidePrimer",
+    "Residues:BlackSoot",
+    "Margin:MortarThread",
+    "Margin:SunRosette"
+  ],
+  "charts_per_session": 3,
+  "scatter_intervals": 1000,
+  "scatter_tolerance_steps": 8,
+  "section_registry": "Approved.sha256"
+}

@@ -1,10 +1,16 @@
 #!/bin/bash
+# Build only the Maya plug-in for asset authors using the game's own cook graph.
 set -euo pipefail
-if [[ -z ${ORRA_JOB_FD:-} ]];then echo "Use Tools/serial-unreal.py to reserve this Mac" >&2; exit 2;fi
-root=${1:-$PWD}
-dst=${2:-$root/Saved/OrraMetal/Maya}
-maya=${MAYA_LOCATION:-/Applications/Autodesk/maya2027}
-lib="$maya/Maya.app/Contents/MacOS"
-test -e "$maya/include/maya/MRenderUtil.h"
+: "${ORRA_JOB_FD:?Run with Tools/orra lock}"
+cd "${1:-$PWD}"
+work=Saved/OrraMetal/Materials
+dst=${2:-$work/Foundry/Tools}
+make -f OrraMetal/Makefile -f OrraMetal/Game/Materials/Build/Cook.mk Saved/OrraMetal/OrraFoundry
+Saved/OrraMetal/OrraFoundry "$work" foundry:press
+src="$work/Foundry/Tools/orraPrint.bundle"
 mkdir -p "$dst"
-xcrun clang++ -std=c++20 -arch arm64 -O2 -ffp-contract=off -Wall -Wextra -Werror -bundle -DMAC_PLUGIN -D_BOOL -DOSMac_ -DREQUIRE_IOSTREAM -isystem "$maya/include" -I"$root/OrraMetal" "$root/Art/Foundry/Press/Press.cpp" -L"$lib" -lOpenMaya -lOpenMayaRender -lcompression -lz -lFoundation -Wl,-rpath,"$lib" -o "$dst/orraPrint.bundle"
+if [[ ! "$src" -ef "$dst/orraPrint.bundle" ]]; then
+    cp "$src" "$dst/orraPrint.bundle"
+    cmp "$src" "$dst/orraPrint.bundle"
+fi
+printf '%s\n' "$dst/orraPrint.bundle"

@@ -5,6 +5,7 @@ import argparse, json, math, os, sys, time, uuid
 from maya import standalone
 from maya import cmds as c
 import index as registry
+from Scatter import transmission
 
 def identity(x):
     return uuid.UUID(x['uuid'])
@@ -45,7 +46,7 @@ def verify(n,colour,parameters,row,normal):
         depth=float(c.getAttr(n+'.depthCm'))
     if row.get('mineralChart'):
         if not source(reads+'.input1Z'):raise ValueError('Missing matrix '+n)
-        return [float(c.getAttr(n+'.plateCm'))]*2+[depth]
+        return [float(c.getAttr(n+'.plateCm'))]*2+[depth],{}
     fields=[float(c.getAttr(n+'.'+a))for a in ('widthCm','heightCm')]+[depth]
     if len(row['cm'])!=3 or max(abs(a-b)for a,b in zip(row['cm'],fields))>1.e-4:raise ValueError('dimension mismatch '+n)
     spec=registry.solid_interval(row)
@@ -54,17 +55,26 @@ def verify(n,colour,parameters,row,normal):
                 abs(c.getAttr(n+'.transmission')-spec['amount'])>=1.e-6 or
                 abs(10.*c.getAttr(n+'.transmissionDepth')-spec['referenceMm'])>=1.e-5):
             raise ValueError('Unbound solid transmission '+n)
-    mode=registry.coverage_mode(row)
-    if mode in ('gradedOpacity','cutout'):
-        addr=source(reads+'.input1Z')
-        layer=addr.split('.')[0]
-        if c.nodeType(layer)!='ramp' or not c.isConnected(layer+'.outColorR',reads+'.input1Z') or not c.isConnected(layer+'.outColor',n+'.opacity'):
-            raise ValueError('opacity '+n)
-        if mode=='cutout':
-            shape=row['maya'].get('shape',n+'CouponShape')
-            if row['maya']['coveragePlug']!=layer+'.outColorR' or c.getAttr(shape+'.aiOpaque'):
-                raise ValueError('Opaque substitution '+n)
-    return fields
+    mode=registry.requested_area(row)
+    if mode is None:return fields,{}
+    if (c.nodeType(reads)!='multiplyDivide' or parameters!=reads+'.output' or
+            c.getAttr(reads+'.operation')!=1 or c.getAttr(reads+'.input2Z')!=1. or
+            any(c.listConnections(reads+k,s=True,d=False) for k in ('.input2Z','.operation'))):
+        raise ValueError('Unsupported opacity arithmetic '+reads)
+    if mode=='opaqueBacked':
+        solid=(not any(c.listConnections(pin,s=True,d=False) for pin in (n+'.opacity',reads+'.input1Z')) and
+               tuple(c.getAttr(n+'.opacity')[0])==(1.,1.,1.) and c.getAttr(reads+'.input1Z')==1.)
+        return fields,registry.aperture(row,None,parameters,solid)
+    layer=source(reads+'.input1Z').split('.')[0]
+    if (c.nodeType(layer)!='ramp' or not c.isConnected(layer+'.outColorR',reads+'.input1Z') or
+            not c.isConnected(layer+'.outColor',n+'.opacity')):
+        raise ValueError('Disconnected opacity '+n)
+    if mode=='cutout':
+        shape=row['maya'].get('shape',n+'CouponShape')
+        if c.getAttr(shape+'.aiOpaque'):raise ValueError('Opaque substitution '+n)
+    return fields,registry.aperture(row,layer,parameters,False)
+
+
 def run(opt):
     start=time.monotonic()
     c.loadPlugin('xgenToolkit',quiet=True)
@@ -96,12 +106,22 @@ def run(opt):
             plane=row.get('domain','surfaceHeight')
             expected=dict(**summary,scene=scene,key=key,book=src.stem,uuid=str(uid),domain=plane,
                           side=opt.side,registration=row['digest'])
-            if registry.coverage_mode(row)=='cutout':
-                expected.update(coverageMode='cutout',coveragePlug=row['maya']['coveragePlug'])
             dest=folder/(key+'.pnt')
             receipt=dest.with_suffix('.receipt')
+            if plane=='opticalThickness':
+                expected.update(scatterIntervals=opt.scatter_intervals,scatterToleranceSteps=opt.scatter_tolerance_steps)
+            if not loaded:
+                c.file(new=True,force=True)
+                c.file(str(src),open=True,force=True,prompt=False,executeScriptNodes=False)
+                loaded=True
+            n,a,b=names(row)
+            dimensions,area=verify(n,a,b,row,plane=='surfaceHeight')
+            expected.update(area)
             if receipt.exists():
-                checked=json.loads(receipt.read_text())
+                checked=registry.document(receipt)
+                registry.area_stamp(expected,checked,opt.side)
+                if any(checked.get(k)!=v for k,v in [('colour',a),('detail',b),('cm',dimensions)]):
+                    raise ValueError('Changed graph output '+key)
                 if not dest.exists() or not all(checked.get(k)==v for k,v in expected.items()):
                     raise ValueError('Stale output '+str(dest))
                 if dest.stat().st_size!=checked['size'] or sha256(dest.read_bytes()).hexdigest()!=checked['digest']:
@@ -112,16 +132,40 @@ def run(opt):
             if emitted and (time.monotonic()-start>=opt.seconds or emitted>=opt.count):
                 print('Batch complete',completed,emitted,'next',src.stem,key,flush=True)
                 return
-            if not loaded:
-                c.file(new=True,force=True)
-                c.file(str(src),open=True,force=True,prompt=False)
-                loaded=True
-            n,a,b=names(row)
-            dimensions=verify(n,a,b,row,plane=='surfaceHeight')
-            record=json.loads(c.orraPrint(a,b,str(dest.resolve()),uid.hex,opt.side,*dimensions,int(not row.get('mineralChart'))))
+            # The independent reading is an actual Maya ramp at the same UVs.
+            # A constant is admitted only after both unconnected pins read one.
+            extra=[]
+            if area:extra=[area['coveragePlug'][:-1] if 'coveragePlug' in area else 'unit']
+            if plane=='opticalThickness':
+                curve=transmission(n,a,b,opt.scatter_intervals)
+                if curve['sectionCm']!=dimensions[2] or curve['nodeUuid']!=c.ls(n,uuid=True)[0]:
+                    raise ValueError('Transmission on the wrong physical section')
+                expected['transmission']=dict(curve, rgb=[v for rgb in curve['rgb'] for v in rgb])
+                encoded=' '.join(format(v,'.9g') for rgb in curve['rgb'] for v in rgb)
+                extra=[curve['scatter'],opt.scatter_tolerance_steps,encoded]
+            # Single evaluation of six source channels. The transient nodes
+            # are never assigned to an object or written into the source.
+            shader=c.shadingNode('surfaceShader',asShader=True,skipSelect=True)
+            sg=c.sets(renderable=True,noSurfaceShader=True,empty=True)
+            try:
+                c.connectAttr(a,shader+'.outColor')
+                c.connectAttr(b,shader+'.outTransparency')
+                c.connectAttr(shader+'.outColor',sg+'.surfaceShader')
+                if not (c.isConnected(a,shader+'.outColor') and
+                        c.isConnected(b,shader+'.outTransparency') and
+                        c.isConnected(shader+'.outColor',sg+'.surfaceShader')):
+                    raise ValueError('Incomplete emission wiring on '+key)
+                record=json.loads(c.orraPrint(sg,'MayaSourcePair',str(dest.resolve()),uid.hex,
+                                              opt.side,*dimensions,int(not row.get('mineralChart')),*extra))
+            finally:
+                c.delete(sg,shader)
+            if plane=='opticalThickness' and (record['scatterSamples']!=opt.side**2 or
+                not 0<=record['scatterPeakError']<=opt.scatter_tolerance_steps/65535.):
+                raise ValueError('Incomplete transmission response on '+key)
             if dest.stat().st_size!=record['size'] or record['side']!=opt.side:
                 raise ValueError('Output extent')
             entry=dict(expected,**record,colour=a,detail=b,cm=dimensions,digest=sha256(dest.read_bytes()).hexdigest())
+            registry.area_stamp(expected,entry,opt.side)
             with receipt.open('x') as f:f.write(json.dumps(entry,sort_keys=True,indent=2)+'\n')
             emitted+=1
             print('Printed',key,opt.side,record['size'],record['checksum'],record['graphSeconds'],flush=True)
@@ -132,6 +176,8 @@ if __name__=='__main__':
     p.add_argument('dest',type=Path)
     p.add_argument('books',nargs='+')
     p.add_argument('--side',type=int,choices=(2048,4096,8192),default=2048)
+    p.add_argument('--scatter-intervals',type=int,default=256)
+    p.add_argument('--scatter-tolerance-steps',type=int,default=8)
     p.add_argument('--seconds',type=float,default=36.)
     p.add_argument('--count',type=int,default=10)
     opt=p.parse_args()

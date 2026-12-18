@@ -16,7 +16,6 @@ from uuid import UUID
 HERE = Path(__file__).resolve().parent
 CONTACTS = 'surface_affinities_config.json'
 COLUMNS = 'alcohol emulsion ink mineral oil blood polyol silicone size surfactant'.split()
-ROOMS = {'Stonework', 'Mercery', 'Condensates', 'Trades'}
 BASES = set('glass stone sandstone timber linen leather limestone clay painted_metal'.split())
 FORMS = set('bundle crust facing film finish inlay leaf loose phase pieces print seam tuft unit'.split())
 PASSAGES = set('dense aggregate powder scale network mineral joint fibre cells moisture decay '
@@ -63,9 +62,9 @@ def books(root):
     book = index.read(root)
     by_id = unique(book['stock'],'uuid')
     solids = {r['key']: r for r in by_id.values()
-              if book['scenes'][r['book']]['folder'] in ROOMS and r['domain']=='surfaceHeight'}
+              if r['book']!='Courses' and r['domain']=='surfaceHeight'}
     require(len(solids) == sum(1 for r in by_id.values()
-                if book['scenes'][r['book']]['folder'] in ROOMS and r['domain']=='surfaceHeight'),
+                if r['book']!='Courses' and r['domain']=='surfaceHeight'),
             'A source key belongs to two books')
     def resources(name):
         return unique(index.document(root/'OrraMetal/Resources'/(name+'.json'))['resources'],'id')
@@ -210,6 +209,11 @@ def challenge(db, sources):
             n += 1
             return
         raise AssertionError('Accepted changed '+table)
+    # Exercise the complete scope even when an entire valid group disappears.
+    for book in sorted({x['book'] for x in db['faces']}):
+        deny('faces', lambda r: r.__setitem__(slice(None), [x for x in r if x['book']!=book]))
+    for term in sorted({x['condition'] for x in db['faces'] if x['application']=='survey'}):
+        deny('faces', lambda r: next(x for x in r if x['condition']==term).update(application='body'))
     deny('faces', lambda r: r.pop())
     deny('faces', lambda r: r.append(r[0]))
     deny('faces', lambda r: r[0].update(uuid=r[1]['uuid']))

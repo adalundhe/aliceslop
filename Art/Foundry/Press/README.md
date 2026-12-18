@@ -1,15 +1,14 @@
-# Surface masters
+# Maya surface masters
 
-The Foundry keeps one physical chart per material, in centimetres. The Maya scene is the editable source. The .orra previews in the books are small catalogues. These masters sample the source graph again at the requested resolution. Setting a smaller preview size never changes their input.
-
-Build the command from the repository root on Apple silicon with Maya 2027 and MtoA installed.
+Start at the repository root on Apple silicon with Maya 2027 and MtoA installed. The material cook uses the game project registry and the engine build graph.
 
 ```sh
-python3 Tools/serial-unreal.py bash Art/Foundry/Press/build.sh
-python3 Tools/serial-unreal.py /Applications/Autodesk/maya2027/Maya.app/Contents/bin/mayapy -B Art/Foundry/Press/sheet.py Saved/OrraMetal/Maya/orraPrint.bundle Saved/OrraMetal/Environment/Press Art/Foundry/Stonework/Quarry.ma:PortlandRoach Art/Foundry/Trades/Glass.ma:GlassCrownGlass --side 2048
+Tools/orra lock --class exclusive --backend flock --lock "$PWD/AliceSlop/Saved/UnrealJob.lock" -- make -f OrraMetal/Makefile -f OrraMetal/Game/Materials/Build/Cook.mk foundry
 ```
 
-Omit the material suffix to print a whole book. The launcher pauses production between plates after a batch to share the machine. It resumes by verifying the source, registration, sampler and output checksums. Use a separate destination for a revision. A missing receipt, damaged file or changed registration stops the batch. Do not publish these working directories.
+The default destination is `Saved/OrraMetal/Materials/Foundry`. The output inventory `Foundry.tsv` lists each deliverable by SHA-256, byte length and relative path. Edit the Maya scene to change a material. The press samples it again at the requested side. The small catalogue previews supply no pixels to a master.
+
+See [the cook guide](../../../OrraMetal/Game/Materials/Build/README.md) for chart selection, registered textiles and construction layers. The separate authoring command `bash Art/Foundry/Press/build.sh` calls the same graph through its plug-in target. It needs the same job lock and accepts the project root and the author's plug-in destination.
 
 ## Storage
 
@@ -19,5 +18,5 @@ The command reads a full-resolution grid of UV samples in bounded stripes, rever
 
 ## Inspection
 
-Run PrintTest through the normal engine check for damaged inputs and aspect ratios. Build Inspect.cpp with the project include path, C++20, libcompression and zlib. Supply a .pnt file, 32 lowercase UUID hex digits, the chart key and 1 for the malformed-input checks. Optional output path, x, y and side extract an exact interleaved seven-byte crop. CSV columns are key, extent x and y, standard deviation of height, local high-frequency residual, long-baseline difference, internal U and V steps, border U and V steps, encoded luminance variation, number of distinct high-byte height regions in a 16 by 16 partition, roughness variation and mean coverage. The first seven height metrics use millimetres. Large seam jumps, one dominant direction or duplicated areas call for direct inspection of the graph and native material at scale. The report does not measure appearance in the live renderer.
+Run `bash Art/Foundry/Press/check.sh` inside the project lock for malformed input, aspect, physical stock and wet surface checks. Pass any master paths as additional arguments. Build Inspect.cpp with the project include path, C++20, libcompression and zlib. Supply a .pnt file, 32 lowercase UUID hex digits, the chart key and 1 for the malformed-input checks. Optional output path, x, y and side extract an exact interleaved seven-byte crop. CSV columns are key, extent x and y, standard deviation of height, local high-frequency residual, long-baseline difference, internal U and V steps, border U and V steps, encoded luminance variation, number of distinct high-byte height regions in a 16 by 16 partition, roughness variation and mean coverage. The first seven height metrics use millimetres. Large seam jumps, one dominant direction or duplicated areas call for direct inspection of the graph and native material at scale. The report does not measure appearance in the live renderer.
 
