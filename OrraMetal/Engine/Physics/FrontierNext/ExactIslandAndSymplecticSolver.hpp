@@ -1395,6 +1395,70 @@ public:
 	[[nodiscard]] ExactIslandSolveMetrics solveIsland( std::span<ExactRigidBody> bodies,
 													   std::span<ExactIslandConstraint> constraints,
 													   double dt ) noexcept {
+		return solveImpl( bodies, constraints, dt, nullptr );
+	}
+
+	// A contact expressed entirely in point space. W = J M^-1 J^T in
+	// world coordinates includes BOTH endpoints and any articulated
+	// constraints eliminated by the caller. Velocity is A minus B in m/s.
+	// Supply positive definite mobility in 1/kg. The caller applies the
+	// returned impulse on A once, together with its opposite on B.
+	struct PointResponse {
+		Mat3d inverseMass;
+		Vec3d velocity;
+
+		[[nodiscard]] bool valid() const noexcept {
+			if ( !std::isfinite( lengthSq( velocity ) ) )
+				return false;
+			// Check the physical operator before numerical regularization.
+			// An invalid axis or singular/unpaid endpoint cannot be made
+			// into a contact by adding an epsilon to its diagonal.
+			double scale = 0.0;
+			for ( const auto& row : inverseMass.m )
+				for ( double x : row ) {
+					if ( !std::isfinite( x ) )
+						return false;
+					scale = std::max( scale, std::abs( x ) );
+				}
+			if ( !( scale > 0.0 ) )
+				return false;
+			const auto& m = inverseMass.m;
+			const double tolerance = 64.0 * std::numeric_limits<double>::epsilon() * scale;
+			if ( std::abs( m[0][1] - m[1][0] ) > tolerance || std::abs( m[1][2] - m[2][1] ) > tolerance ||
+				 std::abs( m[2][0] - m[0][2] ) > tolerance )
+				return false;
+			// Sylvester criterion in scaled coordinates (no units or
+			// absolute mass cutoff). The input must be positive definite.
+			const double a = m[0][0] / scale, b = m[1][0] / scale, c = m[2][0] / scale;
+			const double d = m[1][1] / scale, e = m[2][1] / scale, f = m[2][2] / scale;
+			const double det = a * ( d * f - e * e ) - b * ( b * f - e * c ) + c * ( b * e - d * c );
+			return a > 0.0 && a * d - b * b > 0.0 && det > 0.0;
+		}
+	};
+
+	[[nodiscard]] ExactIslandSolveMetrics
+	solvePointContact( const PointResponse& point, ExactIslandConstraint& contact, double dt ) noexcept {
+		// No body indices or position projection in reduced coordinates.
+		const double n2 = lengthSq( contact.normal );
+		if ( contact.kind != ExactConstraintContact || !( dt > 0.0 ) || !std::isfinite( dt ) ||
+			 !( n2 > 1.0e-30 ) || !std::isfinite( n2 ) || !point.valid() ||
+			 !std::isfinite( contact.penetrationM ) || !std::isfinite( contact.friction ) ||
+			 contact.friction < 0.0 || !( contact.restitution >= 0.0 && contact.restitution <= 1.0 ) ||
+			 !std::isfinite( contact.compliance ) || contact.compliance < 0.0 ||
+			 cfg_.maxIslandConstraints < 1u ) {
+			lastMetrics_ = {};
+			contact.tangent1 = contact.tangent2 = {};
+			contact.normalImpulse = contact.tangentImpulse1 = contact.tangentImpulse2 =
+				contact.splitPositionImpulse = 0.;
+			return lastMetrics_;
+		}
+		return solveImpl( {}, { &contact, 1u }, dt, &point );
+	}
+
+private:
+	[[nodiscard]] ExactIslandSolveMetrics solveImpl( std::span<ExactRigidBody> bodies,
+													 std::span<ExactIslandConstraint> constraints, double dt,
+													 const PointResponse* point ) noexcept {
 		ExactIslandSolveMetrics metrics{};
 		const uint32_t bodyCount =
 			std::min<uint32_t>( static_cast<uint32_t>( bodies.size() ), cfg_.maxIslandBodies );
@@ -1402,7 +1466,7 @@ public:
 			std::min<uint32_t>( static_cast<uint32_t>( constraints.size() ), cfg_.maxIslandConstraints );
 		metrics.constraintCount = constraintCount;
 
-		if ( bodyCount == 0u || constraintCount == 0u ) {
+		if ( ( bodyCount == 0u && !point ) || constraintCount == 0u ) {
 			metrics.converged = 1u;
 			lastMetrics_ = metrics;
 			return metrics;
@@ -1489,7 +1553,7 @@ public:
 		for ( uint32_t i = 0u; i < rowCount; ++i ) {
 			const auto& ri = sc.rows[i];
 			// Free velocity J_i * v^-
-			double jv = 0.0;
+			double jv = point ? dot( ri.jvA, point->velocity ) : 0.0;
 			if ( ri.bodyA != kExactStaticBodyIndex ) {
 				jv += dot( ri.jvA, bodies[ri.bodyA].linearVelocityMps ) +
 					  dot( ri.jwA, bodies[ri.bodyA].angularVelocityWorldRadS );
@@ -1519,7 +1583,7 @@ public:
 
 			for ( uint32_t j = 0u; j <= i; ++j ) {
 				const auto& rj = sc.rows[j];
-				double aij = 0.0;
+				double aij = point ? dot( ri.jvA, matMulVec( point->inverseMass, rj.jvA ) ) : 0.0;
 				if ( ri.bodyA != kExactStaticBodyIndex ) {
 					if ( ri.bodyA == rj.bodyA ) {
 						aij += dot( ri.jvA, rj.wvA ) + dot( ri.jwA, rj.wwA );
@@ -1554,6 +1618,61 @@ public:
 				w += sc.delassusA[rowIdx][j] * lam[j];
 			}
 			return w;
+		};
+
+		// Hold the other contacts fixed. A circular friction limit is a
+		// disk in impulse space, but Euclidean scaling of A_tt^-1 v_t
+		// only gives the sliding direction for an isotropic tangent block.
+		// Eliminate the normal velocity equation first. Find s >= 0 with
+		// (S + s I) lambda_t = q and |lambda_t| = mu lambda_n. Then
+		// w_t = -s lambda_t even for a rotated, off-centre inertia.
+		auto circularPoint = [&]( uint32_t ci ) noexcept {
+			const double mu = constraints[ci].friction;
+			const uint32_t n = sc.rowNormal[ci], x = sc.rowTan1[ci], y = sc.rowTan2[ci];
+			const auto& A = sc.delassusA;
+			const double a = A[n][n], cx = A[n][x], cy = A[n][y];
+			sc.lambda[n] = sc.lambda[x] = sc.lambda[y] = 0.0;
+			const double approach = -evalVelocityRow( n, sc.lambda );
+			if ( approach <= 0.0 || !( a > 0.0 ) )
+				return false;
+			const double h11 = A[x][x] - cx * cx / a;
+			const double h12 = A[x][y] - cx * cy / a;
+			const double h22 = A[y][y] - cy * cy / a;
+			if ( !( h11 > 0.0 && h11 * h22 > h12 * h12 ) )
+				return false;
+			const double qx = -evalVelocityRow( x, sc.lambda ) - cx * approach / a;
+			const double qy = -evalVelocityRow( y, sc.lambda ) - cy * approach / a;
+			const auto update = [&]( double s ) noexcept {
+				const double d = ( h11 + s ) * ( h22 + s ) - h12 * h12;
+				const double u = ( ( h22 + s ) * qx - h12 * qy ) / d;
+				const double v = ( ( h11 + s ) * qy - h12 * qx ) / d;
+				const double l = ( approach - cx * u - cy * v ) / a;
+				sc.lambda[n] = l;
+				sc.lambda[x] = u;
+				sc.lambda[y] = v;
+				return std::hypot( u, v ) - mu * l;
+			};
+			if ( update( 0.0 ) <= 0.0 )
+				return true;
+			// S is the positive definite Schur complement. |lambda_t|
+			// <= |q|/s gives an upper bracket even with normal coupling.
+			double lo = 0.0;
+			double hi = std::hypot( qx, qy ) * ( a / mu + std::hypot( cx, cy ) ) / approach;
+			for ( uint32_t k = 0u; k < cfg_.activeSetMaxIterations; ++k ) {
+				const double mid = lo + ( hi - lo ) * 0.5;
+				if ( mid == lo || mid == hi )
+					break;
+				const double f = update( mid );
+				if ( f == 0.0 )
+					return false;
+				if ( f > 0.0 )
+					lo = mid;
+				else
+					hi = mid;
+			}
+			// Stay on the feasible side even with a short iteration budget.
+			update( hi );
+			return false;
 		};
 
 		// Step 3: Initialize active sets & feasible initial impulse vector.
@@ -2036,6 +2155,15 @@ public:
 				const uint32_t rn = sc.rowNormal[ci];
 				const uint32_t rt1 = sc.rowTan1[ci];
 				const uint32_t rt2 = sc.rowTan2[ci];
+				if ( cfg_.enableCircularFrictionCone ) {
+					const double oldN = sc.lambda[rn], oldU = sc.lambda[rt1], oldV = sc.lambda[rt2];
+					sc.tangentStick[ci] = circularPoint( ci ) ? 1u : 0u;
+					if ( sc.tangentStick[ci] || std::abs( oldN - sc.lambda[rn] ) > cfg_.lcpResidualTolerance ||
+						 std::hypot( oldU - sc.lambda[rt1], oldV - sc.lambda[rt2] ) >
+							 cfg_.lcpResidualTolerance )
+						activeSetChanged = true;
+					continue;
+				}
 				const double maxF = std::max( 0.0, c.friction * sc.lambda[rn] );
 				if ( maxF <= 1.0e-15 ) {
 					sc.lambda[rt1] = 0.0;
@@ -2065,26 +2193,11 @@ public:
 				const double trial2 = sc.lambda[rt2] + slipRelax * dl2;
 				double new1 = trial1;
 				double new2 = trial2;
-				if ( cfg_.enableCircularFrictionCone ) {
-					const double mag = std::hypot( trial1, trial2 );
-					if ( mag <= maxF * ( 1.0 - 1.0e-10 ) ) {
-						sc.tangentStick[ci] = 1u; // Re-stuck inside cone!
-						activeSetChanged = true;
-					} else if ( mag > 1.0e-20 ) {
-						const double scale = maxF / mag;
-						new1 = trial1 * scale;
-						new2 = trial2 * scale;
-					} else {
-						new1 = 0.0;
-						new2 = 0.0;
-					}
-				} else {
-					new1 = std::clamp( trial1, -maxF, maxF );
-					new2 = std::clamp( trial2, -maxF, maxF );
-					if ( std::abs( trial1 ) < maxF && std::abs( trial2 ) < maxF ) {
-						sc.tangentStick[ci] = 1u;
-						activeSetChanged = true;
-					}
+				new1 = std::clamp( trial1, -maxF, maxF );
+				new2 = std::clamp( trial2, -maxF, maxF );
+				if ( std::abs( trial1 ) < maxF && std::abs( trial2 ) < maxF ) {
+					sc.tangentStick[ci] = 1u;
+					activeSetChanged = true;
 				}
 				const double diff = std::hypot( new1 - sc.lambda[rt1], new2 - sc.lambda[rt2] );
 				sc.lambda[rt1] = new1;
@@ -2159,6 +2272,11 @@ public:
 				for ( uint32_t ci = 0u; ci < constraintCount; ++ci ) {
 					const ExactIslandConstraint& c = constraints[ci];
 					const uint32_t rn = sc.rowNormal[ci];
+					if ( cfg_.enableCircularFrictionCone && c.kind == ExactConstraintContact &&
+						 c.friction > 0.0 ) {
+						circularPoint( ci );
+						continue;
+					}
 					const double wn = evalVelocityRow( rn, sc.lambda );
 					const double ann = sc.delassusA[rn][rn];
 					if ( ann > 1.0e-18 ) {
@@ -2184,40 +2302,34 @@ public:
 							t1 -= ( a22 * wt1 - a12 * wt2 ) * invDet;
 							t2 -= ( -a12 * wt1 + a11 * wt2 ) * invDet;
 						}
-						if ( cfg_.enableCircularFrictionCone ) {
-							const double mag = std::hypot( t1, t2 );
-							if ( mag > maxF && mag > 1.0e-20 ) {
-								const double s = maxF / mag;
-								t1 *= s;
-								t2 *= s;
-							} else if ( maxF <= 0.0 ) {
-								t1 = 0.0;
-								t2 = 0.0;
-							}
-						} else {
-							t1 = std::clamp( t1, -maxF, maxF );
-							t2 = std::clamp( t2, -maxF, maxF );
-						}
+						t1 = std::clamp( t1, -maxF, maxF );
+						t2 = std::clamp( t2, -maxF, maxF );
 						sc.lambda[rt1] = t1;
 						sc.lambda[rt2] = t2;
 					}
 				}
-			}
-			double polishVel = 0.0;
-			double polishComp = 0.0;
-			double polishCone = 0.0;
-			evalNcpResiduals( sc.lambda, polishVel, polishComp, polishCone );
-			const double polishMerit = std::max( { polishVel, polishComp, polishCone } );
-			if ( polishMerit < bestResidual ) {
-				bestResidual = polishMerit;
-				for ( uint32_t r = 0u; r < rowCount; ++r ) {
-					sc.bestLambda[r] = sc.lambda[r];
+				// A long configured upper bound should not penalize easy
+				// contacts. Audit powers of two and the final sweep.
+				const uint32_t done = sweep + 1u;
+				if ( done != cfg_.frictionPolishIterations && ( done & sweep ) != 0u )
+					continue;
+				double polishVel = 0.0;
+				double polishComp = 0.0;
+				double polishCone = 0.0;
+				evalNcpResiduals( sc.lambda, polishVel, polishComp, polishCone );
+				const double polishMerit = std::max( { polishVel, polishComp, polishCone } );
+				if ( polishMerit < bestResidual ) {
+					bestResidual = polishMerit;
+					for ( uint32_t r = 0u; r < rowCount; ++r ) {
+						sc.bestLambda[r] = sc.lambda[r];
+					}
+					metrics.maxVelocityResidual = static_cast<float>( polishVel );
+					metrics.maxComplementarityResidual = static_cast<float>( polishComp );
+					metrics.maxFrictionConeViolation = static_cast<float>( polishCone );
 				}
-				metrics.maxVelocityResidual = static_cast<float>( polishVel );
-				metrics.maxComplementarityResidual = static_cast<float>( polishComp );
-				metrics.maxFrictionConeViolation = static_cast<float>( polishCone );
-				if ( polishMerit <= cfg_.lcpResidualTolerance ) {
+				if ( bestResidual <= cfg_.lcpResidualTolerance ) {
 					converged = true;
+					break;
 				}
 			}
 		}
@@ -2261,7 +2373,7 @@ public:
 
 		// Step 6: Baumgarte-Free Direct Split-Impulse Position Projection via Pivoted LDL^T!
 		//         Corrects penetration & bilateral drift WITHOUT modifying linear/angular velocities!
-		if ( cfg_.enableSplitImpulseProjection ) {
+		if ( !point && cfg_.enableSplitImpulseProjection ) {
 			uint32_t posCount = 0u;
 			double maxPosErr = 0.0;
 			for ( uint32_t ci = 0u; ci < constraintCount; ++ci ) {
@@ -2390,6 +2502,7 @@ public:
 	}
 
 	// ========================================================================
+public:
 	// 3. Full Self-Contained Zero-Allocation Critical-Island Simulation Step
 	//    Combines Implicit Midpoint Gyroscopic Integration + Analytical Multi-Point
 	//    Contact Detection + Direct Pivoted Block-LDL^T LCP + Baumgarte-Free Split-Impulse
