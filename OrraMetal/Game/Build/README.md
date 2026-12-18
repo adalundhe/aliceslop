@@ -41,3 +41,9 @@ RUN
 ```
 
 Keep the cook's `Content.tsv` under `Cooked`. The native publisher reserves the top-level name for its own manifest. For game releases, also check executable permissions, launch with the expected atlas, record the build and override provenance, and verify actual presentation and replay separately.
+
+## Run the installed game
+
+A playable payload also needs the executable, shaders, data and build record. Stage `Play.command` and `Play Baked.command` at the installation root and retain execute permission on `Saved/OrraMetal/SaintOrra`. The first line of `Saved/OrraMetal/Build.id` must contain the corresponding 64-character lowercase build digest. Run `bash "Play Baked.command"` inside the installation to use hybrid lighting and the restored atlas. The startup log names each baked district.
+
+For a standalone install include executable copies of `Tools/orra` and `Saved/OrraMetal/orra`, the engine CLI settings and the game's sparse CLI override. Inside a checkout's `Saved` directory the launcher uses that checkout's CLI. Both routes enter the native exclusive job slot and run the installed executable from the installation directory. Preserve the complete contents of the application and its project config roots on an independent machine.
