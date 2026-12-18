@@ -286,6 +286,84 @@ void pondStorage() {
 	closed( rest );
 }
 
+// The game bank and the engineering bench use different integrators.
+// Drive the same signed pressure experiment through the public film API.
+void headGradient() {
+	double worstSpeed = 0., worstDrift = 0., areaError = 0.;
+	double weakest = 1.e9, strongest = 0.;
+	for ( int axis = 0; axis < 2; ++axis )
+		for ( int sign : { -1, 1 } )
+			for ( int mode = 0; mode < 4; ++mode ) {
+				Site site;
+				if ( axis )
+					site.road( 0, 50, -800, 800 );
+				else
+					site.road( -800, 800, 0, 50 );
+				const auto z = [=]( V2 p ) { return -float( sign ) * p[axis] / 1024.f; };
+				const auto slope = [=]( V2 p ) {
+					auto bed = Bed{}( p );
+					if ( mode != 1 ) {
+						bed.heightCm = z( p );
+						bed.grade[axis] = -float( sign ) / 1024.f;
+					}
+					return bed;
+				};
+				StreetFilm w;
+				load( w, site, slope );
+				w.setWeather( air(), mode == 3 ? V3{} : earth );
+				const auto point = [=]( int i ) {
+					V3 p{ 25, 25, 0 };
+					p[axis] = float( 50 * i - 775 );
+					return p;
+				};
+				auto initial = [&]( V3 p ) {
+					return .01 + ( mode == 1 ? .01 : mode == 2 ? -.01 : 0. ) * z( p.xy );
+				};
+				const auto retained = .001 * w.source().data.baseRetentionMm;
+				for ( int i = 0; i < 32; ++i ) {
+					auto p = point( i );
+					require( w.deposit( p, ( initial( p ) + retained ) * sf::area ), "Missing slope receiver" );
+				}
+				const double amount = w.balance().storedM3;
+				advance( w );
+				const auto speed = w.sample( point( 15 ) ).velocityMps;
+				if ( mode < 2 ) {
+					require( sign * speed[axis] > 0 && std::abs( speed[1 - axis] ) < 1.e-8,
+							 "Initial acceleration across wrong face" );
+				}
+				ticks( w, 8 * SimulationHz - StreetFilm::intervals );
+				closed( w );
+				double upper = 0., lower = 0.;
+				for ( int i = 0; i < 32; ++i ) {
+					auto p = point( i );
+					auto result = w.sample( p );
+					require( result.valid && std::isfinite( result.depthCm ),
+							 "Missing receiver after eight seconds" );
+					double depth = .01 * result.depthCm;
+					if ( mode >= 2 ) {
+						worstSpeed = std::max( worstSpeed, double( simd_length( result.velocityMps ) ) );
+						worstDrift = std::max( worstDrift, std::abs( depth - initial( p ) ) );
+					}
+					int ordinal = sign > 0 ? i : 31 - i;
+					if ( ordinal < 5 )
+						upper += depth - initial( p );
+					if ( ordinal >= 27 )
+						lower += depth - initial( p );
+				}
+				areaError = std::max( areaError, std::abs( w.balance().storedM3 - amount ) );
+				if ( mode < 2 ) {
+					require( upper < 0 && lower > 0, "Runoff failed the end-to-end grade test" );
+					weakest = std::min( weakest, std::min( -upper, lower ) / 5. );
+					strongest = std::max( strongest, std::max( -upper, lower ) / 5. );
+				}
+			}
+	std::printf( "Bank 16 m, 8s, signed axes, mean end changes %.8g to %.8g mm, speed control %.8g m/s, drift "
+				 "%.8g m, mass residual %.8g m3\n",
+				 1000. * weakest, 1000. * strongest, worstSpeed, worstDrift, areaError );
+	require( weakest > .0001 && worstSpeed < 1.e-6 && worstDrift < 1.e-7 && areaError < 1.e-9,
+			 "Pressure or storage drift over a sloping lane" );
+}
+
 void momentum() {
 	Site site;
 	site.road( -100, 150, 0, 50 );
@@ -1500,6 +1578,7 @@ int main() {
 	check( "coveredEntrance", coveredEntrance );
 	check( "storage", pondStorage );
 	check( "momentum", momentum );
+	check( "headGradient", headGradient );
 	check( "sinks", sinks );
 	check( "signedPages", signedPages );
 	check( "renderAndStream", renderAndStream );
