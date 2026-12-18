@@ -2744,7 +2744,11 @@ public:
 			if ( const size_t fwPos = path.find( ".framework/" ); fwPos != std::string::npos ) {
 				const size_t slashBefore = path.rfind( '/', fwPos );
 				const size_t nameStart = ( slashBefore == std::string::npos ) ? 0u : ( slashBefore + 1u );
-				const std::string fwName = path.substr( nameStart, fwPos - nameStart );
+				std::string fwName = path.substr( nameStart, fwPos - nameStart );
+				// The SDK also exposes direct vecLib and vImage header paths,
+				// but clients link to the public Accelerate umbrella.
+				if ( fwName == "vecLib" || fwName == "vImage" )
+					fwName = "Accelerate";
 				if ( !fwName.empty() && !kExcludedFrameworks.contains( fwName ) )
 					frameworks.insert( fwName );
 			}
@@ -2882,8 +2886,11 @@ public:
 				upToDate.objectPath = objPath;
 				upToDate.depfilePath = depPath;
 				upToDate.dependencies = std::move( cached.value().dependencies );
-				upToDate.frameworks = std::move( cached.value().frameworks );
-				upToDate.libraries = std::move( cached.value().libraries );
+				// Reuse the validated object. The current linker policy owns the
+				// translation from its dependency paths to public frameworks.
+				auto [frameworks, libraries] = discoverLinkDepsFromHeaders( upToDate.dependencies );
+				upToDate.frameworks = std::move( frameworks );
+				upToDate.libraries = std::move( libraries );
 				return buildGuardOk<BindingUnitResult>( std::move( upToDate ) );
 			}
 		}

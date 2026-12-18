@@ -1211,6 +1211,12 @@ void runSuite8ProvenanceAndBindingBuilder( const BuildProvenanceAndPackagerConfi
 	require( discLibs.size() == 2u && discLibs[0] == "compression" && discLibs[1] == "z",
 			 "Library discovery must map zlib.h->z and compression.h->compression" );
 
+	for ( const auto& name : { "vecLib", "vImage" } ) {
+		const auto [top, libs] = BindingBuilder::discoverLinkDepsFromHeaders(
+			{ "/SDK/System/Library/Frameworks/" + std::string( name ) + ".framework/Headers/types.h" } );
+		require( top == std::vector<std::string>{ "Accelerate" } && libs.empty(),
+				 "Direct component headers must also link through Accelerate" );
+	}
 	const auto [umbrella, indirect] = BindingBuilder::discoverLinkDepsFromHeaders( {
 		"/SDK/System/Library/Frameworks/CoreServices.framework/Frameworks/AE.framework/Headers/AE.h",
 		"/SDK/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Headers/CarbonCore.h",
