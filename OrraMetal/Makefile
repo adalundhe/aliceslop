@@ -161,6 +161,7 @@ ENGINE_MM_TEST_NAMES += AssetProvenanceAndTimeTravelReproTest ConfigProvenanceAn
 ENGINE_MM_TEST_NAMES += AdoptionPlatformAndBaselineTest CaptureAndPlateStudioNativeTest CaptureProofSurveyAndProceduralBakesTest DccBridgeEngineNativeTest FramePassTelemetryAndSceneHostTest GraphCompilerNativeTest NativeCookerAndBuildPackagerTest OrraCliNativeTest
 ENGINE_CORE_CI_BINS := $(addprefix $(OUT)/,ConcurrencyLocklessAuditTest PhysicsConcurrencyDeadlockAuditTest SubsystemsConcurrencyAuditTest PresetCatalogScaleTest SubsystemPresetsValidationTest EngineApiErgonomicsTest FullEngineStudioApiTest EngineMemoryAuditTest ViewDependentStreamingTest ClusterLodDagTest FrameSyncAndPacerTest EngineFrameRendererTest OrraDagPipelineBenchTest)
 ENGINE_CPP_TEST_NAMES += ExactPointContactTest
+ENGINE_MM_TEST_NAMES += ExactSymplecticAndLargeWorldGpuPhysicsTest
 ENGINE_CPP_TEST_BINS := $(addprefix $(OUT)/,$(ENGINE_CPP_TEST_NAMES))
 ENGINE_MM_TEST_BINS := $(addprefix $(OUT)/,$(ENGINE_MM_TEST_NAMES))
 ENGINE_EXTRA_TEST_BINS := $(ENGINE_CPP_TEST_BINS) $(ENGINE_MM_TEST_BINS)

@@ -856,8 +856,50 @@ void runSuite4LiveMetalGpuDeterminismAnd100kBodies( id<MTLDevice> gpu,
 		A2_CHECK( std::memcmp( r1.bodyContents().data(), r2.bodyContents().data(),
 							   4096u * sizeof( GpuRigidBodyState ) ) == 0,
 				  "4k GPU state arrays must be bit-exact 0 ULP identical across runs" );
-		A2_CHECK( c1.activeContactCount > 500u && c1.contactOverflowCount == 0u,
-				  "4k GPU pipeline must solve real contacts with 0 overflows" );
+		// A counter describes one solver step. Read each prefix of the
+		// transient scene separately and keep both full batches above free
+		// from readbacks. A dispersed scene need not sustain peak density.
+		DeterministicLargeWorldGpuRunner probe;
+		A2_CHECK( probe.initialize( gpu, qCfg, sharedLib, err1 ), err1 );
+		uint32_t peak = 0u;
+		for ( unsigned k = 1; k <= 8; ++k ) {
+			A2_CHECK( probe.uploadInitialState( initBodies, initShapes ), "prefix upload failed" );
+			A2_CHECK( probe.runStepsZeroRoundtrip( queue, k, 1.0f / 60.0f ), "prefix dispatch failed" );
+			const auto c = probe.readCounters();
+			const auto hash = probe.readStateHash();
+			A2_CHECK( c.contactOverflowCount == 0u && hash.nonFiniteCount == 0u,
+					  "4k burst overflowed or produced a nonfinite prefix" );
+			A2_CHECK( c.activeContactCount == c.coloredContactCount+c.jacobiFallbackCount,
+					  "all contacts need a solver lane" );
+			peak = std::max( peak, c.activeContactCount );
+			if ( k == 8u ) {
+				A2_CHECK( hash.stateHash64 == h1.stateHash64 && c.activeContactCount == c1.activeContactCount,
+						  "prefix replay diverged from uninterrupted batch" );
+			}
+		}
+		A2_CHECK( peak > 500u && c1.activeContactCount > 0u && c1.contactOverflowCount == 0u,
+				  "4k burst must encounter dense contacts without overflows" );
+
+		// Keep a second, analytic eight-step density check. Exactly 2048
+		// distinct pairs share a vertex of contact in free fall. Members
+		// have the same velocity, no spin and exactly representable radii
+		// and separations. Pairs are at least 1.5 m apart, above ground.
+		for ( uint32_t i = 0u; i < qCfg.maxBodies; ++i ) {
+			const uint32_t p = i / 2u;
+			const float x = -64.f + float( p % 64u ) * 2.f + float( i % 2u ) * .5f;
+			const float y = -32.f + float( p / 64u ) * 2.f;
+			initBodies[i] = makeGpuSphereState( simd_make_float3( x, y, 5.f ), .25f, 1.f );
+			initShapes[i] = makeGpuSphereShape( .25f, 1.f, .1f );
+		}
+		A2_CHECK( probe.uploadInitialState( initBodies, initShapes ), "pair upload failed" );
+		A2_CHECK( probe.runStepsZeroRoundtrip( queue, 8u, 1.0f / 60.0f ), "pair dispatch failed" );
+		const auto bearing = probe.readCounters();
+		std::printf( "4k burst peak %u, end %u, steady end %u\n", peak, c1.activeContactCount,
+					 bearing.activeContactCount );
+		A2_CHECK( bearing.activeContactCount == 2048u && bearing.contactOverflowCount == 0u &&
+					  bearing.coloredContactCount == bearing.activeContactCount &&
+					  probe.readStateHash().nonFiniteCount == 0u,
+				  "4k co-moving pairs must retain all 2048 independent contacts at step eight" );
 
 		std::printf( "[PASS] Suite 4A: 4,096-Body GPU-Resident Parity & Determinism (hash=0x%016llx, contacts=%u, "
 					 "colored=%u, jacobi=%u, 0 ULP diff)\n",
