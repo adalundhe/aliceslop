@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/NavAnimAndRigging/HyperSnappy_CombatAnim",
+  "category": "Packs",
+  "domain": "NavAnimAndRigging",
+  "title": "Hyper-Snappy Combat Animation — 30 ms Motion Matching & 90 ms Blends",
+  "summary": "Zero-sluggishness melee responsiveness: 30 ms motion-matching re-query cadence, crisp 90 ms inertialization, 120 Hz clip evaluation, 80 ms anim-graph transitions, fast 70-80 ms facing/trajectory response, and immediate 40 ms interaction contact IK lead-in.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "animation",
+    "snappy",
+    "combat",
+    "motion-matching",
+    "responsive",
+    "low-latency"
+  ],
+  "overridden_modules": [
+    "Animation/Frontier/anim_graph_compiler_config.json",
+    "Animation/Frontier/locomotion_warping_config.json",
+    "Animation/Frontier/procedural_animation_modifiers_config.json",
+    "Animation/Frontier/synced_interaction_warp_config.json",
+    "Animation/animation_runtime_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (+0.2 ms for 120 Hz clip sampling & frequent motion-matching queries)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Eliminates start/stop mushiness during rapid directional feints, sidesteps, and dodge-cancels."
+  }
+}

@@ -1,0 +1,6 @@
+Worker team 18 threads, barrier spin 20 us, task scheduler 18 threads
+Reflection and transmission backend software
+4x MSAA, 8-phase temporal sampling, dynamic direct light and static diffuse bounce
+Reflection interval 1..4500 cm, wet 1, scene queries 1
+Hybrid reflections enabled=1 software=1 hardware=0 steps=32 sampling=2 filter=3
+Street grain glints base 0.24 micro 0.025 density 512 levels 14 anisotropy 0; medium 1.333

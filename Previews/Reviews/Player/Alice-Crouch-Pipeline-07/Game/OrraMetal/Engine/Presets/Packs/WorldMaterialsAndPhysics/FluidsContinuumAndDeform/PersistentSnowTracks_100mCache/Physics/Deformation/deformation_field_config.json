@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "pitch_cm": 8.0,
+  "elastic_relax_tau_s": 3.5,
+  "snow_sinter_rate_per_s": 0.12,
+  "rain_wash_rate_per_s": 0.0,
+  "snow_fill_mm_per_s": 0.02,
+  "ambient_temp_k": 263.15,
+  "relax_substeps": 4,
+  "use_active_tiles": true
+}

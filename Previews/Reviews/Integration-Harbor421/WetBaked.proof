@@ -1,0 +1,4 @@
+Saint Orra build dcdd39bd4abc0e45d7730a3ccd629d9328451e822dab9cc3e735f091f8879e9c shot 080e0756278ae63aec8232e7f0612b41654c751681a9d537176930237d2880bb take e76c28b99dd206e8e966c1d8c79b4921430919f6b8cdc4ba5596c062734d41e8
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--bake": "de74e1db30f0ae15936e0eb26b8b5721c69ba95d9ccc88d39a507025ada00b80", "--climate": "104", "--frames": 360, "--lighting": "hybrid", "--player-route": "kerb", "--rays": "software", "--width": 1920, "--yaw": "3.1415926"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  110 assets
+Movie SHA-256 f40c239cbf9ce70a62bb97e2b52fb269089fe5fd07667df7161996cc65e76c17
+/Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-Harbor421/WetBaked.mp4  1920 × 1080 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.08858

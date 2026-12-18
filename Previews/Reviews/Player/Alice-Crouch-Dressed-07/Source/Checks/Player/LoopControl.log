@@ -1,0 +1,13 @@
+Waiting for the current project job to finish.
+../../../Previews/Reviews/Player/Alice-Crouch-Dressed-07/ArmStudy.html: OK
+Loop439.mm:140:17: warning: 'auto' deduced as 'id' in declaration of 'f' [-Wauto-var-id]
+  140 |                 auto f=js(@"active");
+      |                 ^~~~~~
+1 warning generated.
+[390,390,"Loading the two takes…","F355   ·   5.92 s",4,false,1.8555,5,"2","hidden",1,"blob:null/b5e9805a-4c65-42ee-a",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null]]]
+pixels [4,1.8555,true,false,355,"hidden",[[70,72,72,255,899619411],[68,71,70,255,900373599]]]
+pixels [4,1.8555,true,false,355,"hidden",[[70,72,72,255,899619411],[68,71,70,255,900373599]]]
+[390,390,"Loading the two takes…","F256   ·   4.27 s",4,false,0.20520820366870612,5,"2","hidden",1,"blob:null/b5e9805a-4c65-42ee-a",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null],["play",null]]]
+View 390 first 244 peak 540 observed labels 84 loop 1
+[390,390,"Loading the two takes…","F273   ·   4.55 s",4,false,0.5897519003287993,5,"2","hidden",1,"blob:null/b5e9805a-4c65-42ee-a",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null],["play",null]]]
+FAILED Third step

@@ -1,0 +1,36 @@
+Waiting for the current project job to finish.
+Wed Dec 16 22:48:58 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    25Gi   100%     15M  261M    5%   /System/Volumes/Data
+Maya
+Blender
+UnrealEditorServices
+Function writeOnce layer Sum flat 1 trial 2 status 0
+6 groups 0 errors Probe GPU 1 submission 2.345583 ms
+Function writeOnce layer Sum flat 1 trial 3 status 0
+6 groups 0 errors Probe GPU 1 submission 2.401417 ms
+Wed Dec 16 22:49:04 PST 2026
+Coarse After rc 0
+near street 1 intact 178 of 256, changed channels 0
+Joint Sum rc 1
+mode 5 transitions 0 controls 24576 invalid 24576 pigment 0.00000 -> 0.00000 roughness 0.00000 -> 0.00000
+Coarse Sum rc 0
+near street 1 intact 178 of 256, changed channels 0
+Verified d0a3458e d0a3458e2788e3083e96caa1a290651b234543a4e7b1e210deba97a63384c251
+Verified stamp and continuous support inputs 9
+Private surface area trial included False
+b22be94d2749dbd36b2b70c4d4e0c5af0e5598e2e301e7b36e7827eb4fb597bc
+settled isolated white pixels [0, 0, 0, 0, 0, 0, 0, 0] total 0 worst None
+Startup GPU submissions 1 sum 1.093 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback
+Ridge GPU submissions 1 sum 0.635 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0
+Offline GPU submissions 25 sum 1929.877 ms (overlap possible), render 25/1929.877 ms, stream 0/0.000 ms, 
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Feather/settled  25 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.151   0.227    1.311     1.403    1.556         1   4.295       0.00
+right        0.156   0.309    1.106     1.340    1.585         7   3.503       0.00
+upper        0.179   0.334    1.406     1.392    1.714         2   2.843       0.00
+bridge       0.252   0.215    1.036     1.168    1.373         3   1.966       0.00
+Wed Dec 16 22:52:27 PST 2026

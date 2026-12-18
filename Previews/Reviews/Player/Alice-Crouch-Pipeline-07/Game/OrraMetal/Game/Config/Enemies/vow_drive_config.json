@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "gaze_track_rate_per_sec": 17.1,
+  "sight_cutoff_phase": 0.466,
+  "feet_lock_phase": 0.321,
+  "joint_mix_weight": 0.17,
+  "pace_min_cm": -85.0,
+  "pace_max_cm": 8.0,
+  "side_min_cm": -38.0,
+  "side_max_cm": 46.0,
+  "rise_min_cm": -32.0,
+  "rise_max_cm": 37.0,
+  "miss_pressure_scale": -0.414,
+  "probe_count": 7,
+  "shape_mass_kg": 5.1
+}

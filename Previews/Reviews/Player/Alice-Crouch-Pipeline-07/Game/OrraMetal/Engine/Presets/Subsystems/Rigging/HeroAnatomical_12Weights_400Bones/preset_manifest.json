@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Rigging/HeroAnatomical_12Weights_400Bones",
+  "category": "Subsystems",
+  "domain": "Rigging",
+  "title": "Hero Anatomical 12-Weight 512-Bone Film Rig",
+  "summary": "Uncompromised hero-character deformation: 12 skin weights, 512 bones, 24-iter full-body IK, 64-mode Neural Tissue Deformer, 12-substep RK4 Powered Animation Rig, 1,024 RBF corrective poses, self-contact bulge, and edge-strain wrinkles.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "rigging",
+    "hero",
+    "12-weights",
+    "anatomical",
+    "neural-tissue",
+    "rbf",
+    "dqs"
+  ],
+  "overridden_modules": [
+    "Rigging/Frontier/anatomical_skeleton_rig_config.json",
+    "Rigging/Frontier/auto_rig_builder_config.json",
+    "Rigging/Frontier/gpu_skinning_and_micro_deform_config.json",
+    "Rigging/Frontier/neural_tissue_deformer_config.json",
+    "Rigging/Frontier/powered_animation_rig_config.json",
+    "Rigging/control_rig_config.json",
+    "Rigging/full_body_ik_config.json",
+    "Rigging/rbf_correctives_config.json",
+    "Rigging/retargeter_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium-high (24-iter IK + 12-substep RK4 powered rig + 1024 RBF poses)",
+    "gpu_impact": "medium (12-weight DQS skinning + self-contact + strain wrinkles)",
+    "memory_impact": "medium (512 KiB neural tissue budget + 1024 RBF pose tables)",
+    "notes": "Preserves delicate clavicle/scapula glide, rib-cage breathing, demi-pointe windlass arches, and finger DIP/PIP coupling."
+  }
+}

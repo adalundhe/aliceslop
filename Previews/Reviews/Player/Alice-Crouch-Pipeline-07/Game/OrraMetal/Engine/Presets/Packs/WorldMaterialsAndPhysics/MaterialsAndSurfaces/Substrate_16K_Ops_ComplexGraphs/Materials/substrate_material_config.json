@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "initial_table_capacity": 4096,
+  "max_bindless_records": 262144,
+  "allow_unbounded_table_growth": true,
+  "gpu_threadgroup_size": 256,
+  "compiler": {
+    "reject_osl_nodes": true,
+    "max_subgraph_depth": 64,
+    "max_bytecode_ops": 16384,
+    "max_registers": 64
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "anchor_return_rate": 7.0,
+  "anchor_max_travel_cm": 18.0,
+  "max_advance_seconds": 60.0,
+  "min_body_mass_kg": 0.01,
+  "max_body_mass_kg": 1000000.0,
+  "max_recoil_speed_cmps": 10000.0,
+  "settle_offset_sq_cm2": 0.000001,
+  "settle_velocity_sq_cmps2": 0.0001
+}

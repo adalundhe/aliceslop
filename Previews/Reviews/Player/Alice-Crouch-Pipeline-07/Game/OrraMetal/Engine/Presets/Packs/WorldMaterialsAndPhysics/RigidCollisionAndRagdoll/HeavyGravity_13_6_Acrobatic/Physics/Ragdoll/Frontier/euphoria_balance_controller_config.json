@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "gravity_mps2": 13.6,
+  "step_swing_duration_s": 0.17,
+  "stance_support_kp_n_per_m": 4600.0,
+  "stance_support_kd_ns_per_m": 560.0,
+  "stance_max_force_n": 2600.0,
+  "upright_torque_kp_nm": 360.0,
+  "upright_max_torque_nm": 340.0,
+  "brace_reach_speed_mps": 7.2
+}

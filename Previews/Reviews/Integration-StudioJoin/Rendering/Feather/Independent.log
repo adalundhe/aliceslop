@@ -1,0 +1,101 @@
+Wed Dec 16 22:36:05 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Flat 0 weighted 0 repeat 1 status 1
+Group 0 144 crossings, 1 wrong, peak 0.00538539281
+Group 1 144 crossings, 144 wrong, peak 0.00931688398
+Group 2 144 crossings, 144 wrong, peak 0.0069877631
+Group 3 144 crossings, 144 wrong, peak 0.00465855701
+Group 4 144 crossings, 144 wrong, peak 0.00232929317
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 7.828958 ms
+Flat 0 weighted 0 repeat 2 status 1
+Group 0 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 1 144 crossings, 144 wrong, peak 0.00931688398
+Group 2 144 crossings, 144 wrong, peak 0.0069877631
+Group 3 144 crossings, 144 wrong, peak 0.00465855701
+Group 4 144 crossings, 144 wrong, peak 0.00232929317
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 2.364750 ms
+Flat 0 weighted 0 repeat 3 status 1
+Group 0 144 crossings, 2 wrong, peak 0.0154474536
+Group 1 144 crossings, 144 wrong, peak 0.00931688398
+Group 2 144 crossings, 144 wrong, peak 0.0069877631
+Group 3 144 crossings, 144 wrong, peak 0.00465855701
+Group 4 144 crossings, 144 wrong, peak 0.00232929317
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 2.329375 ms
+Flat 0 weighted 1 repeat 1 status 1
+Group 0 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 1 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 2 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 3 144 crossings, 1 wrong, peak 0.00215179077
+Group 4 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 7.470042 ms
+Flat 0 weighted 1 repeat 2 status 1
+Group 0 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 1 144 crossings, 1 wrong, peak 0.0019126361
+Group 2 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 3 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 4 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 2.373708 ms
+Flat 0 weighted 1 repeat 3 status 1
+Group 0 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 1 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 2 144 crossings, 1 wrong, peak 0.00158007699
+Group 3 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 4 144 crossings, 1 wrong, peak 0.00253563444
+Group 5 144 crossings, 1 wrong, peak 0.00215570047
+Probe GPU 1 submission 2.357542 ms
+Flat 1 weighted 0 repeat 1 status 1
+Group 0 144 crossings, 1 wrong, peak 0.00129874481
+Group 1 144 crossings, 144 wrong, peak 0.0093168905
+Group 2 144 crossings, 144 wrong, peak 0.00698776823
+Group 3 144 crossings, 144 wrong, peak 0.00465855934
+Group 4 144 crossings, 144 wrong, peak 0.00232929387
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 2.382375 ms
+Flat 1 weighted 0 repeat 2 status 1
+Group 0 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 1 144 crossings, 144 wrong, peak 0.0093168905
+Group 2 144 crossings, 144 wrong, peak 0.00698776823
+Group 3 144 crossings, 144 wrong, peak 0.00465855934
+Group 4 144 crossings, 144 wrong, peak 0.00232929387
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 2.362375 ms
+Flat 1 weighted 0 repeat 3 status 1
+Group 0 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 1 144 crossings, 144 wrong, peak 0.0093168905
+Group 2 144 crossings, 144 wrong, peak 0.00698776823
+Group 3 144 crossings, 144 wrong, peak 0.00465855934
+Group 4 144 crossings, 144 wrong, peak 0.00232929387
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 2.882958 ms
+Flat 1 weighted 1 repeat 1 status 1
+Group 0 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 1 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 2 144 crossings, 3 wrong, peak 0.00144250796
+Group 3 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 4 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 3.789500 ms
+Flat 1 weighted 1 repeat 2 status 0
+Group 0 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 1 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 2 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 3 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 4 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 3.627833 ms
+Flat 1 weighted 1 repeat 3 status 1
+Group 0 144 crossings, 2 wrong, peak 0.00171177031
+Group 1 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 2 144 crossings, 0 wrong, peak 1.19872002e-05
+Group 3 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 4 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 2.358417 ms
+Wed Dec 16 22:36:08 PST 2026

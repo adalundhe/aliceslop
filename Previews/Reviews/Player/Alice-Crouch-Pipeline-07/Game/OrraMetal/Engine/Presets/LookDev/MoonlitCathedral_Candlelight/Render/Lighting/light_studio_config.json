@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "default_preset": "candlelit_interior",
+  "default_exposure_ev100": 3.5,
+  "default_ambient_nits": 0.12,
+  "default_sky_portal_gain": 1.8,
+  "enable_light_linking": true
+}

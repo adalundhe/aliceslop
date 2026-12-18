@@ -1,0 +1,4 @@
+Saint Orra build 124a870747124f1c64974330381f08dff85519307e27977d208990cf1111a624 shot 075f92749e76ea6aeb57967cb55ab144717917e623924cb4b9df59a818e1d830 take fc2ebca9c98c38ff722445476b59a714feef093e87002eaa49d53a983f1e8ef4
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--live-test": 3, "--width": 1280}, "ray_mode": "software", "scripted": true, "start_tick": 0}  90 assets
+Movie SHA-256 8c9b530755a490e94a6d2529d5d3c98e0687b63b4ad55072b9623d92080ac13d
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/live.YuElpK/live.mp4  1280 × 720 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.02436

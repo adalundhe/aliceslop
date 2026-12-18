@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "default_width": 3840,
+  "default_height": 2160,
+  "window_width": 1280,
+  "window_height": 720,
+  "default_msaa_samples": 4,
+  "preferred_fps": 60,
+  "render_origin_snap_cm": 2500.0,
+  "exposure_compensation": 0.48,
+  "initial_yaw_rad": 3.131592654,
+  "initial_pitch_rad": 0.048,
+  "portrait_pitch_rad": 0.048,
+  "travel_pitch_rad": 0.128,
+  "shadow_gas_size": 3072,
+  "shadow_moon_size": 2048,
+  "shadow_window_size": 1536,
+  "shadow_near_size": 768,
+  "shadow_storm_size": 1536,
+  "ray_backend": "software",
+  "baked_lighting": true
+}

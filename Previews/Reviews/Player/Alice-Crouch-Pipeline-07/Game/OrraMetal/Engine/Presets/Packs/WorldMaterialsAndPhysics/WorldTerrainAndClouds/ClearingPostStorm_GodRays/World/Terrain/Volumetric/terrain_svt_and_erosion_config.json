@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "rain_rate_cm_per_s": 0.008,
+  "evaporation_rate_per_s": 0.12,
+  "puddle_full_wet_mm": 1.1,
+  "puddle_reflect_min_mm": 0.25,
+  "puddle_reflect_full_mm": 1.8
+}

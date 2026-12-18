@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "gjk_max_iterations": 96,
+  "epa_max_iterations": 96,
+  "ccd_max_steps": 128
+}

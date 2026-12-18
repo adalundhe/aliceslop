@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "input_combat_hz": 120,
+  "rigid_physics_hz": 120,
+  "animation_ik_hz": 120,
+  "default_max_catch_up_steps": 2
+}

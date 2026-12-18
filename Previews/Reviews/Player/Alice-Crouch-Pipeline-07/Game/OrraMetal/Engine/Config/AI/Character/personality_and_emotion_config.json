@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "max_npcs": 4096,
+  "max_appraisal_events_per_tick": 16,
+  "pad_baseline_decay_rate": 0.14,
+  "adrenaline_decay_rate": 0.22,
+  "cortisol_accumulation_rate": 0.035,
+  "cortisol_decay_rate": 0.008,
+  "cortisol_trigger_stress": 0.45,
+  "emotion_hysteresis_hold_sec": 0.65,
+  "fear_stress_threshold": 0.42,
+  "panic_stress_threshold": 0.74,
+  "panic_dominance_threshold": -0.35,
+  "anger_arousal_threshold": 0.35,
+  "anger_pleasure_threshold": -0.20,
+  "alert_arousal_threshold": 0.22,
+  "confident_dominance_threshold": 0.30,
+  "triumph_pleasure_threshold": 0.42,
+  "default_variation_radius": 0.18,
+  "parallel_min_npcs": 64,
+  "ue_reference_bytes_per_npc": 4096
+}

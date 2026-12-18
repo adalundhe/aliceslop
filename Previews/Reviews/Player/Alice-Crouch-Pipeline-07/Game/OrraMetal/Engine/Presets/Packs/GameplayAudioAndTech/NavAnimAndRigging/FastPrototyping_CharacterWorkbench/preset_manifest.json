@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/NavAnimAndRigging/FastPrototyping_CharacterWorkbench",
+  "category": "Packs",
+  "domain": "NavAnimAndRigging",
+  "title": "Fast Prototyping — Character Workbench & Blocking Defect Linter",
+  "summary": "Artist-first animation blocking & rigging studio: 512-entry pose book, 1920x1080 6-panel orthographic/3/4 anatomical wireframe studio with 32K primitives & 512-sample motion arcs, strict foot-slide (0.3 cm) & waist-hinge linting, and 12-substep ROM sweep audits.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "tools",
+    "workbench",
+    "wireframe",
+    "blocking",
+    "prototyping",
+    "rigging",
+    "authoring"
+  ],
+  "overridden_modules": [
+    "Rigging/Frontier/auto_rig_builder_config.json",
+    "Tools/anatomical_wireframe_studio_config.json",
+    "Tools/animation_modeling_graph_config.json",
+    "Tools/character_workbench_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (offline/viewport diagnostic rendering & ROM sweeps)",
+    "gpu_impact": "low (1920x1080 6-panel wireframe studio)",
+    "memory_impact": "low (~12 MiB pose book & 32K studio primitives)",
+    "notes": "Stack as Layer 4 during animation blocking reviews to generate numbered contact sheets and offline multi-angle HTML wireframes."
+  }
+}

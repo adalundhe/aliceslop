@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "perfect_deflect_window_sec": 0.075,
+  "timed_parry_window_sec": 0.165,
+  "clash_simultaneity_window_sec": 0.085,
+  "hitstop_min_time_scale": 0.025,
+  "hitstop_max_duration_sec": 0.3,
+  "ragdoll_recoil_impulse_scale": 1.65
+}

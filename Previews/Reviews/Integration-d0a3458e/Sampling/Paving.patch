@@ -1,0 +1,189 @@
+--- a/OrraMetal/Game/City/Paving.metal
++++ b/OrraMetal/Game/City/Paving.metal
+@@ -266,7 +266,15 @@
+ } // namespace orra::issued_surface
+ 
+ namespace street {
++// Positive on the stone. The outer edge of this half-joint is the
++// extent of our knowledge of the bedding, not the adjacent stone.
++struct Joint {
++    float2 inward;
++    float distanceCm,halfGapCm,visibility;
++};
+ struct Bed {
++    Joint edge{};
++    float unresolved=0.f;
+     orra::material_frame::Frame original;
+     float recessCm = 0.f;
+     float localPocketCm = 0.f;
+@@ -311,7 +319,80 @@
+ // coursed across travel, the channel and flags along it. All anchor
+ // arithmetic uses world cm. The two street directions meet on a mitre.
+ inline float2 orient(float2 v,bool swap) { return swap?v.yx:v; }
+-inline Bed paving(float2 xyCm,float pitchCm) {
++// Only a change of exposed stock needs another material evaluation.
++// Continuous road, missing blocks and unresolved courses have no local edge.
++inline Joint jointAt(orra::street::course::Stone s,float2 position,float pitch,float visible) {
++    namespace c=orra::street::course;
++    namespace fab=orra::fabrication;
++    namespace chart=orra::material_frame;
++    const auto m=c::margin(s);
++    if(!(visible>0.f&&pitch>0.f)||(abs(m.distanceCm)>=pitch&&!(s.fracture>0.f)))return {};
++    const float2 lo=.5f*s.spanCm+s.offsetCm-m.negativeCm;
++    const float2 hi=.5f*s.spanCm-s.offsetCm-m.positiveCm;
++    const float2 nearest=min(lo,hi),corner=max(float2(0.f),m.radiusCm-nearest);
++    const float2 axis=nearest.x<nearest.y?float2(1,0):float2(0,1);
++    float2 n=(any(corner>0.f)?normalize(corner):axis)*select(float2(1),float2(-1),hi<lo);
++    float d=m.distanceCm,gap=m.halfGapCm;
++    if(s.fracture>0.f){
++        const auto cut=fab::fracture(s);
++        if(cut.valid&&cut.distanceCm<d){
++            // The physical query owns the aperture, including joined cuts.
++            // The same deployed fissure supplies the local transverse direction.
++            const auto here=c::opening(s.kind,s.id,s.spanCm.x,s.offsetCm.x,s.offsetCm.y);
++            const bool fork=c::strength(here.branch)>c::strength(here.root);
++            const float offset=fork?here.branch.offsetCm:here.root.offsetCm;
++            const auto a=c::opening(s.kind,s.id,s.spanCm.x,s.offsetCm.x,s.offsetCm.y-.5f*pitch);
++            const auto b=c::opening(s.kind,s.id,s.spanCm.x,s.offsetCm.x,s.offsetCm.y+.5f*pitch);
++            const float along=fork?b.branch.offsetCm-a.branch.offsetCm:b.root.offsetCm-a.root.offsetCm;
++            n=(offset<0.f?-1.f:1.f)*float2(1.f,along/pitch);
++            d=cut.distanceCm;
++            gap=abs(offset)-d;
++        }
++    }
++    if(!(gap>0.f))return {};
++    // A surveyed boundary follows the laid course. Print flips and
++    // texture phase belong only to the finish evaluated on each side.
++    const float k=chart::rowSlope(s,position);
++    const float y=n.y+chart::headLean(s)*n.x;
++    return {orient(float2(n.x-k*y,y),s.swap),d,gap,visible};
++}
++struct Portion {
++    float2 stepCm;
++    float fraction;
++};
++// Integrate the part of a unit pixel on the far side of a local straight
++// cut. The projection of the square is a trapezoid, triangular at the ends.
++// Return its first moment too, so the other chart samples the exposed area.
++inline Portion beyond(float2 x,float2 y,float a,float b,float d) {
++    const float r=.5f*(a+b)-d;
++    if(!(r>0.f))return {};
++    if(r<=b)return {x*(.5f-r/(3.f*a))+y*(.5f-r/(3.f*b)),.5f*(r/a)*(r/b)};
++    const float width=r-.5f*b;
++    const float centred=b/(12.f*width);
++    return {x*(.5f-.5f*(width+b*centred)/a)+y*centred,width/a};
++}
++inline Portion crossing(Joint edge,float2 dx,float2 dy) {
++    if(!(edge.visibility>0.f))return {};
++    const float2 projection=float2(dot(edge.inward,dx),dot(edge.inward,dy));
++    const float2 span=abs(projection);
++    const float d=edge.distanceCm;
++    if(!(abs(d)<.5f*(span.x+span.y)))return {};
++    const float2 x=dx*sign(projection.x),y=dy*sign(projection.y);
++    const bool swap=span.x<span.y;
++    const float2 u=swap?y:x,v=swap?x:y;
++    const float a=max(span.x,span.y),b=min(span.x,span.y);
++    const auto other=beyond(u,v,a,b,abs(d));
++    const auto outside=beyond(u,v,a,b,max(0.f,d+edge.halfGapCm));
++    // Restrict the integral to the half owned by this address. Never
++    // extrapolate one stone's print or capillary state onto its neighbour.
++    const float trim=d>=0.f?outside.fraction:0.f;
++    const float area=other.fraction-trim;
++    if(!(area>0.f))return {};
++    const float2 stepCm=d<0.f?other.stepCm:
++        (outside.stepCm*trim-other.stepCm*other.fraction)/area;
++    return {stepCm,edge.visibility*area/(1.f-outside.fraction)};
++}
++inline Bed paving(float2 xyCm,float pitchCm,bool resolveBoundary=true) {
+     Bed b;
+     namespace fab=orra::fabrication;
+     const auto profile=orra::street::profile(xyCm);
+@@ -377,6 +458,20 @@
+         const auto path=orra::street::course::tracks(xyCm);
+         const auto scar=orra::street::course::wear(s);
+         const bool empty=!bound&&fab::missing(s);
++        // The same scale at which individual arrises disappear also
++        // transfers the material selection to an area measurement.
++        if(resolveBoundary&&!bound){
++            // An interior farther from the nearest edge than the pixel
++            // span stays on this print. Its own mip chain covers this case.
++            if(fade<1.f){
++                // Keep the transition continuous outside the circumscribed
++                // half diagonal of a square and across a blind fissure.
++                const float reach=1.f-smoothstep(.70710678f*pitchCm,pitchCm,abs(profileEdge.distanceCm));
++                const float opening=smoothstep(0.f,fab::openCut(),s.fracture);
++                b.unresolved=(1.f-fade)*max(reach,opening);
++            }
++            if(!empty)b.edge=jointAt(s,xyCm,pitchCm,fade);
++        }
+         const float placeWarp=cloud(float2(strake.x*.0062f,path.lateralCm*.0084f)+float2(17.3f,54.6f));
+         const float side=path.lateralCm;
+         // Scratches and compressed fines run through laid joints. The
+--- a/OrraMetal/Game/Lighting/Weather/Deposit.metal
++++ b/OrraMetal/Game/Lighting/Weather/Deposit.metal
+@@ -88,7 +88,7 @@
+ }
+ 
+ 
+-inline float3 paintedCourse(const device float4* film,float3 datum,
++inline float3 paintedSite(const device float4* film,float3 datum,
+                             float2 dx,float2 dy,float ior,bool charged,
+                             thread street::Bed& bed,thread float3& normal,float3 base,
+                             thread float& rough,constant orra::stockroom::SurfacePage& directory,
+@@ -106,6 +106,56 @@
+     quarry::fines(bed,foundation,normal,base,rough,dx,dy,
+                   water.coverValid?water.cover:0.f,ior,directory,pool,swatchFilter);
+     return base;
++}
++// A plate has its own mips. The identity of the plate under a pixel
++// does not. Resolve that choice in centimetres before lighting. Keep
++// the centre bed for subsequent weather, contact and liquid queries.
++inline float3 paintedCourse(const device float4* film,float3 datum,
++                            float2 dx,float2 dy,float ior,bool charged,
++                            thread street::Bed& bed,thread float3& normal,float3 base,
++                            thread float& rough,constant orra::stockroom::SurfacePage& directory,
++                            device const orra::stockroom::Resident* pool,sampler swatchFilter){
++    const float3 incident=normal;
++    const float originalRough=rough;
++    const auto edge=street::crossing(bed.edge,dx,dy);
++    const float coarse=bed.unresolved;
++    // The three strips partition the actual pixel parallelogram. Within
++    // each strip the texture footprint is narrower along its long side.
++    // Keep the authored course fade at the full *display* pixel size.
++    const bool alongX=dot(dx,dx)>=dot(dy,dy);
++    const float2 stepCm=(alongX?dx:dy)/3.f;
++    const float2 sx=alongX?mix(dx,stepCm,coarse):dx;
++    const float2 sy=alongX?dy:mix(dy,stepCm,coarse);
++    const float3 main=paintedSite(film,datum,sx,sy,ior,charged,bed,normal,base,rough,directory,pool,swatchFilter);
++    if(!(edge.fraction>0.f||coarse>0.f))return main;
++    const float2 centreSlope=normal.xy/max(1.e-4f,normal.z);
++    const float alpha=rough*rough;
++    float4 mixed=float4(main,alpha*alpha);
++    float2 tilt=centreSlope;
++    // Centre plus two strip midpoints. The near joint contribution
++    // decreases with the same fade, so total coverage stays at unity.
++    const bool fitted=all(bed.slope==0.f);
++    const int count=coarse>0.f?3:1;
++    #pragma clang loop unroll(disable)
++    for(int i=edge.fraction>0.f?0:1;i<count;++i){
++        const float2 delta=i==0?edge.stepCm:(i==1?stepCm:-stepCm);
++        auto site=street::paving(bed.absolute+delta,bed.pitchCm,false);
++        if(i==0&&(site.address.first!=bed.address.first||site.address.second!=bed.address.second||
++                  site.soil==bed.soil||site.missing>0.f))continue;
++        if(i!=0&&!site.carriage)continue;
++        if(fitted)site.slope=0.f;
++        float3 adjacent=incident;
++        float spread=originalRough;
++        const float3 side=paintedSite(film,datum+float3(delta,0.f),sx,sy,ior,charged,
++                                     site,adjacent,base,spread,directory,pool,swatchFilter);
++        const float f=i==0?edge.fraction:coarse/3.f;
++        const float r=spread*spread;
++        mixed+=f*float4(side-main,r*r-alpha*alpha);
++        tilt+=f*(adjacent.xy/max(1.e-4f,adjacent.z)-centreSlope);
++    }
++    normal=normalize(float3(tilt,1.f));
++    rough=sqrt(sqrt(max(0.f,mixed.w)));
++    return mixed.rgb;
+ }
+ // Evaluate only a wave funded by the contributing receiver. The
+ // hydrostatic solve advects the resolved water. The two observations

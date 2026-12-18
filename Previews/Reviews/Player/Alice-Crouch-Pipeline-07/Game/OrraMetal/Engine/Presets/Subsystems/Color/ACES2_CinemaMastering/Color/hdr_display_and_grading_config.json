@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "default_display_target": "dci_p3_theater",
+  "default_tonemapper": "aces_2_0",
+  "hdr10_mastering_peak_nits": 1000.0,
+  "dci_p3_gamma": 2.6,
+  "enable_aces_rgc_pre_grade": true,
+  "enable_3d_lut": true,
+  "scope_width": 512,
+  "scope_height": 512,
+  "cie_scope_resolution": 512
+}

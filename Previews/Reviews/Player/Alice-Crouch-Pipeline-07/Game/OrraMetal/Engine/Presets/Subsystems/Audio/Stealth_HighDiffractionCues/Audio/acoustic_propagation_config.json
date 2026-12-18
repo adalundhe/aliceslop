@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "edge_probe_min_radius_cm": 40.0,
+  "edge_probe_max_radius_cm": 340.0,
+  "max_diffraction_loss_db": 18.0,
+  "default_wet_gain_scale": 0.32
+}

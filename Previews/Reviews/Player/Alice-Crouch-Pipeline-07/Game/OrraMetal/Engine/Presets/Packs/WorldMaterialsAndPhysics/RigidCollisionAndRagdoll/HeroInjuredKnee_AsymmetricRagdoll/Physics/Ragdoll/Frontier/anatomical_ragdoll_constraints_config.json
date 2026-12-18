@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "injury_max_stiffness_drop": 0.94,
+  "injury_max_torque_drop": 0.92,
+  "exertion_min_stiffness_scale": 0.22,
+  "ligament_soft_onset_ratio": 0.72,
+  "ligament_viscous_damping_nms": 19.0
+}

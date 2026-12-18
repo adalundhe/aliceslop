@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "velocity_iterations": 28,
+  "baumgarte_factor": 0.16,
+  "penetration_slop_cm": 0.01,
+  "restitution_threshold_mps": 1.5,
+  "sleep_linear_threshold_mps": 0.03,
+  "sleep_angular_threshold_rad_s": 0.05,
+  "sleep_ticks_required": 24,
+  "enable_warm_start": true
+}

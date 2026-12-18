@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "ray_count": 6144,
+  "max_bounces": 6,
+  "max_early_taps": 96,
+  "diffraction_probe_count": 24,
+  "diffraction_probe_radius_m": 2.2,
+  "early_reflection_window_ms": 110.0,
+  "min_tap_delay_delta_ms": 0.65,
+  "rir_duration_sec": 2.2
+}

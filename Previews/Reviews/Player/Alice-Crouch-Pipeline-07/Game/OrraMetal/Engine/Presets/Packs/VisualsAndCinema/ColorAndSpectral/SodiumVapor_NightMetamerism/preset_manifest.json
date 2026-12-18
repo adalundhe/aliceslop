@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/ColorAndSpectral/SodiumVapor_NightMetamerism",
+  "category": "Packs",
+  "domain": "ColorAndSpectral",
+  "title": "Sodium Vapor 589nm Night Metamerism",
+  "summary": "True narrowband 589 nm low/high-pressure sodium streetlamp metamerism powered by 64-bin spectral quadrature, 6-bounce integration, and 16 GPU Gauss-Newton polish iterations.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "spectral",
+    "sodium-vapor",
+    "metamerism",
+    "night",
+    "streetlamp"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Color/spectral_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (24^3 spectral seed LUT build)",
+    "gpu_impact": "low-medium (64-bin 6-bounce spectral + 16 polish iters)",
+    "memory_impact": "low (+24^3 spectral seed LUT)",
+    "notes": "Reveals authentic amber-ochre color collapse on blues and reds that naive RGB lighting cannot reproduce."
+  }
+}

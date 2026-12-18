@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "default_max_agents": 100000,
+  "hash_table_buckets": 131072,
+  "cell_size_cm": 180.0,
+  "max_neighbors_per_agent": 40,
+  "max_hero_promotions": 512,
+  "max_hero_demotions": 512,
+  "flow_grid_width": 256,
+  "flow_grid_height": 256,
+  "safety_margin_scale": 1.2,
+  "lane_right_bias_strength": 360.0,
+  "lane_alignment_strength": 165.0,
+  "panic_contagion_radius_cm": 600.0,
+  "panic_contagion_rate": 6.2,
+  "hero_radius_cm": 2200.0,
+  "lod_near_radius_cm": 5500.0,
+  "lod_mid_radius_cm": 15000.0
+}

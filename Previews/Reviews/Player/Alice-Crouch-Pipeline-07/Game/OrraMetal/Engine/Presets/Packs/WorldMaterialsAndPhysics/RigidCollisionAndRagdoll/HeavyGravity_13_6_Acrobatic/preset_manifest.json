@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/HeavyGravity_13_6_Acrobatic",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Heavy 13.6 m/s^2 Snappy Acrobatic Action Gravity",
+  "summary": "Heightened 13.6 m/s^2 (~1.39g) action-game gravity eliminating floaty jump arcs and delivering punchy landings: 6-substep stiff 160 Hz TGS contacts, agile 0.17 s Euphoria catch-steps with boosted 4,600 N/m stance support, and crisp 10-substep weighted cloth settle.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "heavy-gravity",
+    "acrobatic",
+    "action",
+    "snappy",
+    "platforming"
+  ],
+  "overridden_modules": [
+    "Physics/Frontier/xpbd_soft_body_cloth_config.json",
+    "Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.json",
+    "Physics/Ragdoll/Frontier/euphoria_balance_controller_config.json",
+    "Physics/Rigid/Frontier/featherstone_articulation_config.json",
+    "Physics/Rigid/Frontier/tgs_soft_ccd_solver_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (6 TGS substeps, 3 ragdoll substeps, 10 XPBD substeps)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Classic AAA melee/parkour gravity calibration; stacks cleanly with CharacterPlatformer_SnappySlide and QuickRecovery_AgileGetUp."
+  }
+}

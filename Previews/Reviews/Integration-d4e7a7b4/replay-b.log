@@ -1,0 +1,26 @@
+Thu Dec 17 00:50:27 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 91%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Maya
+Blender
+UnrealEditorServices
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    29Gi   100%     15M  303M    5%   /System/Volumes/Data
+Verified 42 mounted sources
+Source --replay-test
+Startup GPU submissions 1 sum 0.819 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.819 ms, invalid 0, failed 0
+ShaderPipelineStreamer 46 render 24 compute, 0 reused, 70 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Movie SHA-256 9b5cc4f99ab9e9767008d786339e93278362a4bb2b0a7b19ce1e748a766b8dc7
+Offline GPU submissions 180 sum 3231.213 ms (overlap possible), render 180/3231.213 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Startup GPU submissions 1 sum 0.514 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.514 ms, invalid 0, failed 0
+ShaderPipelineStreamer 46 render 24 compute, 0 reused, 70 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Movie SHA-256 3e7d9e2ea9d78f8210f552ebb0b9a3176d2cb0d2d84c4c42d7805d7160f78ffe
+Offline GPU submissions 180 sum 3258.984 ms (overlap possible), render 180/3258.984 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Verified 360 ticks, tape SHA-256 98f6300e08e9f26f5e33ca34fe4392ca2677f54363bb7892c13f6dcb79ae8999, rejected false recording shot
+Native frames, decoded pictures and stereo verified
+Thu Dec 17 00:51:03 PST 2026

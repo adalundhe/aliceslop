@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "au_channel_count": 128,
+  "max_combo_rules": 256,
+  "au_smooth_rate_hz": 36.0,
+  "vor_gain": 0.95,
+  "brow_gaze_coupling": 0.32
+}

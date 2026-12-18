@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "black_ice_friction": 0.05,
+  "black_ice_roughness": 0.035,
+  "ref_liquid_film_mm": 0.35
+}

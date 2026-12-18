@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "velocity_iterations": 10,
+  "large_island_body_threshold": 48,
+  "large_island_constraint_threshold": 64,
+  "max_worker_threads": 0,
+  "baumgarte_factor": 0.22,
+  "penetration_slop_cm": 0.05,
+  "restitution_threshold_mps": 0.5,
+  "linear_damping": 0.05,
+  "angular_damping": 0.05,
+  "sleep_linear_threshold_mps": 0.04,
+  "sleep_angular_threshold_rad_s": 0.06,
+  "sleep_ticks_required": 45,
+  "enable_warm_start": true,
+  "enable_sleeping": true,
+  "enable_gyroscopic": true,
+  "enable_parallel": true,
+  "emit_contact_events": true,
+  "profile_phases": false
+}

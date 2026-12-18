@@ -1,0 +1,18 @@
+Waiting for the current project job to finish.
+../../../Previews/Reviews/Player/Alice-Crouch-Dressed-07/ArmStudy.html: OK
+[390,390,"Loading the two takes…","F355   ·   5.92 s",4,false,1.8555,5,"2","hidden",1,"blob:null/74f88720-d19d-4447-a",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null]]]
+pixels [4,1.8555,true,false,355,"hidden",[[70,72,72,255,899619411],[68,71,70,255,900373599]]]
+pixels [4,1.8555,true,false,355,"hidden",[[70,72,72,255,899619411],[68,71,70,255,900373599]]]
+[390,390,"Loading the two takes…","F256   ·   4.27 s",4,false,0.20192944422957954,5,"2","hidden",1,"blob:null/74f88720-d19d-4447-a",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null],["play",null]]]
+View 390 first 244 peak 539 observed labels 89 loop 1
+[390,390,"Loading the two takes…","F274   ·   4.57 s",4,false,0.5922714253355924,5,"2","hidden",1,"blob:null/74f88720-d19d-4447-a",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null],["play",null]]]
+settle [true,0.5922714253355924,279,274,274,false,4,false,false,null,1,[]]
+settle [true,2.1555000000000004,373,274,373,false,4,true,false,null,1,[["seeking",2.1555000000000004,373,274,373,false,4,true]]]
+settle [true,2.1555000000000004,373,274,373,false,4,true,false,null,1,[["seeking",2.1555000000000004,373,274,373,false,4,true]]]
+[390,390,"Loading the two takes…","F274   ·   4.57 s",4,true,2.1555000000000004,5,"2","hidden",1,"blob:null/74f88720-d19d-4447-a",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null],["play",null],["pause",null]]]
+settle [true,2.1555000000000004,373,274,373,false,4,true,false,null,1,[["seeking",2.1555000000000004,373,274,373,false,4,true]]]
+settle [true,2.1555000000000004,373,373,373,false,4,false,false,null,2,[["seeking",2.1555000000000004,373,274,373,false,4,true],["seeking",2.1555000000000004,373,274,373,false,4,false],["timeupdate",2.1555000000000004,373,274,373,false,4,false],["seeked",2.1555000000000004,373,373,373,false,4,false]]]
+settle [true,2.1555000000000004,373,373,373,false,4,false,false,null,3,[["seeking",2.1555000000000004,373,274,373,false,4,true],["seeking",2.1555000000000004,373,274,373,false,4,false],["timeupdate",2.1555000000000004,373,274,373,false,4,false],["seeked",2.1555000000000004,373,373,373,false,4,false],["seeking",2.1555000000000004,373,373,373,false,4,false],["seeked",2.1555000000000004,373,373,373,false,4,false]]]
+settle [true,2.1555000000000004,373,373,373,false,4,false,false,null,3,[["seeking",2.1555000000000004,373,274,373,false,4,true],["seeking",2.1555000000000004,373,274,373,false,4,false],["timeupdate",2.1555000000000004,373,274,373,false,4,false],["seeked",2.1555000000000004,373,373,373,false,4,false],["seeking",2.1555000000000004,373,373,373,false,4,false],["seeked",2.1555000000000004,373,373,373,false,4,false]]]
+settle [true,2.422166666666667,389,373,389,false,4,true,false,null,3,[["seeking",2.1555000000000004,373,274,373,false,4,true],["seeking",2.1555000000000004,373,274,373,false,4,false],["timeupdate",2.1555000000000004,373,274,373,false,4,false],["seeked",2.1555000000000004,373,373,373,false,4,false],["seeking",2.1555000000000004,373,373,373,false,4,false],["seeked",2.1555000000000004,373,373,373,false,4,false],["seeking",2.422166666666667,389,373,389,false,4,true]]]
+FAILED Release

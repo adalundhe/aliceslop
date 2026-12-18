@@ -1,0 +1,450 @@
+{
+  "engine.status": {
+    "ticks": 133,
+    "seconds": 1.108,
+    "frame": 42,
+    "paused": false,
+    "stepping": 0,
+    "drawing": true,
+    "session": "review",
+    "recording": false,
+    "district": "Bell Street",
+    "place": "Bell Street",
+    "framesPerSecond": 28.9,
+    "drawable": {
+      "width": 1280,
+      "height": 720
+    },
+    "samples": 4,
+    "clients": 1,
+    "studio": false
+  },
+  "player.get": {
+    "name": "Nell",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "yaw": 0,
+    "speed": 0,
+    "verticalSpeed": 0,
+    "supportZ": 0,
+    "district": "Bell Street",
+    "airborne": false,
+    "freeStanding": true,
+    "dashing": false,
+    "parrying": false,
+    "evading": false,
+    "gearStowed": false,
+    "actions": [],
+    "gaitPhase": 0,
+    "breath": 0,
+    "flush": 0,
+    "effort": {
+      "burst": 1,
+      "legs": 0,
+      "form": 1,
+      "oxygen": 0,
+      "lactate": 0,
+      "warmth": 0.7997,
+      "breath": 0,
+      "burstDebt": 0,
+      "pulse": 0,
+      "heartReserve": 0,
+      "glycolytic": 0,
+      "fuelUsed": 0,
+      "neuralLoad": 0,
+      "thermalLoad": 0,
+      "localLeg": 0,
+      "localCore": 0,
+      "localArm": 0
+    }
+  },
+  "camera.get": {
+    "yaw": 3.1316,
+    "pitch": 0.048,
+    "zoom": 0,
+    "portrait": true,
+    "levelCm": 0
+  },
+  "world.places": {
+    "current": "Bell Street",
+    "movable": true,
+    "places": [
+      {
+        "place": 0,
+        "name": "Bell Street",
+        "kind": "place"
+      },
+      {
+        "place": 1,
+        "name": "Lantern Steps",
+        "kind": "place"
+      },
+      {
+        "place": 2,
+        "name": "Blind Cistern",
+        "kind": "place"
+      },
+      {
+        "place": 3,
+        "name": "Deep Sewer",
+        "kind": "place"
+      },
+      {
+        "place": 4,
+        "name": "Chapel",
+        "kind": "place"
+      },
+      {
+        "place": 5,
+        "name": "Choir stair",
+        "kind": "place"
+      },
+      {
+        "place": 6,
+        "name": "Choir gallery",
+        "kind": "place"
+      },
+      {
+        "place": 7,
+        "name": "Widow stair",
+        "kind": "place"
+      },
+      {
+        "place": 8,
+        "name": "Winter Gardens mews",
+        "kind": "place"
+      },
+      {
+        "place": 9,
+        "name": "Lily Quay",
+        "kind": "place"
+      },
+      {
+        "place": 100,
+        "name": "West churchyard",
+        "kind": "place"
+      },
+      {
+        "place": 10,
+        "name": "Night Beadle",
+        "kind": "encounter",
+        "position": [
+          870,
+          0,
+          0
+        ]
+      },
+      {
+        "place": 11,
+        "name": "Usher",
+        "kind": "encounter",
+        "position": [
+          199370,
+          0,
+          0
+        ]
+      },
+      {
+        "place": 12,
+        "name": "Stitchling",
+        "kind": "encounter",
+        "position": [
+          399570,
+          0,
+          0
+        ]
+      },
+      {
+        "place": 13,
+        "name": "Uninvited",
+        "kind": "encounter",
+        "position": [
+          399390,
+          200000,
+          0
+        ]
+      },
+      {
+        "place": 14,
+        "name": "Drowned",
+        "kind": "encounter",
+        "position": [
+          399570,
+          347500,
+          -1024
+        ]
+      },
+      {
+        "place": 15,
+        "name": "Bell Widow",
+        "kind": "encounter",
+        "position": [
+          197980,
+          348370,
+          384
+        ]
+      },
+      {
+        "place": 16,
+        "name": "False Coffin",
+        "kind": "encounter",
+        "position": [
+          -385,
+          350000,
+          0
+        ]
+      },
+      {
+        "place": 17,
+        "name": "Bearer",
+        "kind": "encounter",
+        "position": [
+          -200760,
+          350000,
+          0
+        ]
+      },
+      {
+        "place": 18,
+        "name": "Choir of Wax",
+        "kind": "encounter",
+        "position": [
+          -425700,
+          350000,
+          0
+        ]
+      },
+      {
+        "place": 19,
+        "name": "Penitent",
+        "kind": "encounter",
+        "position": [
+          -425840,
+          150000,
+          0
+        ]
+      },
+      {
+        "place": 20,
+        "name": "Chimney Sweep",
+        "kind": "encounter",
+        "position": [
+          -425640,
+          -50000,
+          0
+        ]
+      },
+      {
+        "place": 21,
+        "name": "Bridal Veil",
+        "kind": "encounter",
+        "position": [
+          -425510,
+          -297500,
+          -1024
+        ]
+      },
+      {
+        "place": 22,
+        "name": "Photographer",
+        "kind": "encounter",
+        "position": [
+          -200530,
+          -300000,
+          0
+        ]
+      },
+      {
+        "place": 23,
+        "name": "Lamplighter",
+        "kind": "encounter",
+        "position": [
+          -720,
+          -300000,
+          0
+        ]
+      },
+      {
+        "place": 24,
+        "name": "Sexton",
+        "kind": "encounter",
+        "position": [
+          199390,
+          -300000,
+          0
+        ]
+      },
+      {
+        "place": 25,
+        "name": "Eavesdropper",
+        "kind": "encounter",
+        "position": [
+          399430,
+          -300000,
+          0
+        ]
+      },
+      {
+        "place": 26,
+        "name": "Mrs. Vale",
+        "kind": "encounter",
+        "position": [
+          -751320,
+          550000,
+          0
+        ]
+      },
+      {
+        "place": 27,
+        "name": "Miss Bell",
+        "kind": "encounter",
+        "position": [
+          749035,
+          550000,
+          0
+        ]
+      },
+      {
+        "place": 28,
+        "name": "The Late Hearse",
+        "kind": "encounter",
+        "position": [
+          -751520,
+          -550000,
+          0
+        ]
+      },
+      {
+        "place": 29,
+        "name": "Edmund Vesper & the Understudy",
+        "kind": "encounter",
+        "position": [
+          749340,
+          -550000,
+          0
+        ]
+      },
+      {
+        "place": 30,
+        "name": "The Bell Provost",
+        "kind": "encounter",
+        "position": [
+          549345,
+          -300000,
+          0
+        ]
+      }
+    ]
+  },
+  "world.here": {
+    "district": "Bell Street",
+    "place": "Bell Street",
+    "clockSeconds": 0,
+    "daySeconds": 4320,
+    "climate": {
+      "rain": 0,
+      "sleet": 0,
+      "snow": 0,
+      "fog": 0,
+      "wetness": 0,
+      "snowCover": 0,
+      "airC": 18,
+      "relativeHumidity": 0.65,
+      "windMps": [
+        0,
+        0,
+        0
+      ],
+      "daylight": 0,
+      "storm": 0,
+      "lightning": 0,
+      "sheltered": false
+    }
+  },
+  "world.actors": {
+    "actors": [
+      {
+        "family": "player",
+        "name": "Nell",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 0
+      },
+      {
+        "family": "cast",
+        "name": "Night Beadle",
+        "instance": 120401,
+        "position": [
+          1440,
+          0,
+          0.19
+        ],
+        "yaw": 3.1416,
+        "action": -1,
+        "phase": 0
+      }
+    ]
+  },
+  "render.get": {
+    "compensation": 0.48,
+    "stops": 0,
+    "view": "beauty",
+    "views": [
+      "beauty",
+      "depth",
+      "coverage",
+      "source",
+      "history",
+      "vectors",
+      "current"
+    ],
+    "inspection": false,
+    "width": 1280,
+    "height": 720,
+    "samples": 4
+  },
+  "frame.stats": {
+    "submitted": 49,
+    "presented": 44,
+    "dropped": 4,
+    "missingDrawable": 0,
+    "display": {
+      "samples": 43,
+      "medianMs": 25,
+      "p95Ms": 33.333,
+      "p99Ms": 58.333,
+      "peakMs": 58.333,
+      "overBudget": 42,
+      "overFloor": 2
+    },
+    "gpu": {
+      "samples": 48,
+      "medianMs": 20.515,
+      "p95Ms": 30.151,
+      "p99Ms": 68.197,
+      "peakMs": 68.197,
+      "overBudget": 48,
+      "overFloor": 2
+    },
+    "processPeakBytes": 5918167216,
+    "metalPeakBytes": 2567913472,
+    "metalBytes": 2567913472
+  },
+  "rpc.clients": {
+    "clients": [
+      {
+        "id": 1,
+        "name": "mcp-check (MCP)",
+        "kind": "agent",
+        "version": "0.1.0",
+        "joinedMillis": 1018
+      }
+    ]
+  }
+}

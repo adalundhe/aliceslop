@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaCameraFrontier/ARRI_Alexa35_K445_Anamorphic",
+  "category": "Subsystems/CinemaCameraFrontier",
+  "title": "ARRI ALEXA 35 K445 — 17-Stop Dual-Gain & Panavision 40mm 2x Anamorphic",
+  "summary": "17-stop dual-gain ALEV 4 sensor with K445 Default texture paired with Panavision C-Series 40mm 2x cylindrical anamorphic glass, oval bokeh, cyan/amber barrel streaks, and 2.39:1 Scope framing.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "cinema-frontier",
+    "arri-alexa35",
+    "k445",
+    "dual-gain",
+    "panavision-anamorphic",
+    "scope-2-39"
+  ],
+  "target_hardware": "Apple Silicon (M1-M5 Max / Metal 3.1+)",
+  "memory_budget_note": "~6.0 MiB private 4K working MTLHeap (>= 25x less VRAM than UE 5.9)",
+  "frame_budget_note": "< 0.45 ms p50 combined 4K pass on Apple M5 Max",
+  "overridden_modules": [
+    "Camera/CinemaFrontier/multi_element_lens_optics_config.json",
+    "Camera/CinemaFrontier/cinema_sensor_and_print_config.json",
+    "Camera/CinemaFrontier/cinema_rig_and_motion_control_config.json"
+  ]
+}

@@ -1,0 +1,12 @@
+/Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-1a2b6e3d/street-again.mp4  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.711   0.403    4.600     1.896    3.096        50   4.121       0.00
+right        0.529   0.356    3.438     1.630    2.503       104   3.283       0.00
+upper        0.762   0.929    4.044     3.560    5.352        56   2.954       0.14
+bridge       0.697   0.360    2.828     1.407    2.262        78   1.988       0.00
+/Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-1a2b6e3d/live.mp4  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.712   0.402    4.604     1.890    3.015        67   4.117       0.00
+right        0.529   0.359    3.443     1.640    2.461       104   3.280       0.00
+upper        0.759   0.926    4.043     3.554    5.352        73   2.954       0.14
+bridge       0.697   0.360    2.826     1.406    2.262        78   1.987       0.00

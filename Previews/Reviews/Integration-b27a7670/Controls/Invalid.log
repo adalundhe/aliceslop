@@ -1,0 +1,2 @@
+Worker team 18 threads, barrier spin 20 us, task scheduler 18 threads
+Saint Orra: [RangeViolation] /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Stage146/Veil/Controls/Invalid/Engine/Config/Camera/CinemaFrontier/multi_element_lens_optics_config.json:1:72: key 'ghosts_and_glare.veiling_glare_sigma_fraction': value 0 out of allowed range [0.025, 0.5]

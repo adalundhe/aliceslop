@@ -1,0 +1,4 @@
+Saint Orra build 48caf942377d088bfbdb8cbde084fa86c6e59ac0837e79f38f87703dde97d512 shot 5b824c427ef0696989f4fbd95c8d0ee3279ed56846955c609ccf66a136aa7cfb take e5d7acd453457028ec33f210d4ee1043efde76afb960c478d09d9249d563dff3
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--contact-trace": true, "--player-route": "return", "--rays": "software", "--width": 3840, "--yaw": "1.57", "--zoom": "1.10"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  198 assets
+Movie SHA-256 02c06ed6dc8d5d7875a61048857ebb9f87977eb5ed6dadf13e9aa96ee4758491
+Saved/OrraMetal/Review/Shield344.mp4  3840 × 2160 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.06747

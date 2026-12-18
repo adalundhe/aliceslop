@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/M5Max_18Core_ZeroSpin",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "M5 Max 18-Core — Zero-Spin Energy-Efficient All-Core Dispatch",
+  "summary": "Calibrated for Apple M5 Max (6 Super + 12 Performance cores): all-cores execution tier pinned to 18 threads, 0 us busy-spin (instant futex park eliminating idle thermal burn), 6x SuperCluster slice weighting, 120 Hz parallel scheduler, and M5 Max roofline telemetry.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "core",
+    "m5-max",
+    "18-core",
+    "zero-spin",
+    "jobs",
+    "apple-silicon",
+    "thermal"
+  ],
+  "overridden_modules": [
+    "Core/all_core_runtime_config.json",
+    "Core/jobs_config.json",
+    "Core/system_scheduler_config.json",
+    "Telemetry/profiler_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "optimal (full 18-core burst fan-out with zero idle busy-wait burn)",
+    "gpu_impact": "negligible (frees thermal headroom for sustained GPU clocks)",
+    "memory_impact": "low (~4 MiB for enlarged 2K/8K work-stealing queues)",
+    "notes": "Trades ~15 us wake latency on sparse micro-jobs for dramatically cooler acoustics and higher sustained GPU boost."
+  }
+}

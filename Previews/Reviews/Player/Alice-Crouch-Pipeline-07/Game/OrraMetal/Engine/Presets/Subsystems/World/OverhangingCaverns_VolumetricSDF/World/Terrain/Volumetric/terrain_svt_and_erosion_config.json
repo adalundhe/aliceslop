@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "svt_physical_tiles_x": 16,
+  "svt_physical_tiles_y": 16,
+  "triplanar_sharpness": 10.0,
+  "steep_cliff_threshold_deg": 48.0,
+  "erosion_grid_width": 512,
+  "erosion_grid_height": 512,
+  "erosion_cell_size_cm": 12.5,
+  "dissolve_rate_per_s": 0.4,
+  "deposit_rate_per_s": 0.45
+}

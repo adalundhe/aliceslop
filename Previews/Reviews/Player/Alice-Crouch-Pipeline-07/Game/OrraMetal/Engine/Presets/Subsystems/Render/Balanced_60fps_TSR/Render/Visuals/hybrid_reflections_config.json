@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "half_res_mode": true,
+  "enable_hardware_rt": true,
+  "max_ssr_steps": 32,
+  "atrous_iterations": 2,
+  "roughness_cutoff": 0.52
+}

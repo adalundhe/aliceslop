@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "follow_spring_arm": {
+    "lens": {
+      "sensor_width_mm": 37.72
+    }
+  },
+  "cinema_optics": {
+    "sensor_format": "vista_vision",
+    "default_film_stock": "red_ipp2",
+    "film_blend_weight": 1.0
+  }
+}

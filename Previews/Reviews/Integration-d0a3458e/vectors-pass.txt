@@ -1,0 +1,2 @@
+vectors median display red in stationary road on cut and two following frames [0.0, 0.0, 0.0]
+vectors1 median display red in stationary road on cut and two following frames [0.0, 0.0, 0.0]

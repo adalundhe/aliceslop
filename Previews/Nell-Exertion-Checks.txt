@@ -1,0 +1,100 @@
+A recovery value of -1 means the threshold was not reached during observation.
+== 1. Sustained run at 540 cm/s (work .52, core .25): duration sweep ==
+run 10 s                           Burst 1.000 Legs 0.075 Form 0.976 O2 0.433 Lac 0.036 Warm 0.807 Breath 0.697 Heavy 0.073 Imb 0.023 Jump 1.000 Vault 0.998  HR 102.3 Fuel 0.998 Central 0.003 Heat 0.001 Sprint 1.000 Debt 0.000
+run 30 s                           Burst 1.000 Legs 0.204 Form 0.949 O2 0.793 Lac 0.174 Warm 0.819 Breath 0.789 Heavy 0.203 Imb 0.051 Jump 1.000 Vault 0.995  HR 150.1 Fuel 0.994 Central 0.009 Heat 0.002 Sprint 1.000 Debt 0.000
+run 60 s                           Burst 1.000 Legs 0.356 Form 0.932 O2 0.918 Lac 0.340 Warm 0.835 Breath 0.839 Heavy 0.355 Imb 0.068 Jump 0.983 Vault 0.968  HR 174.9 Fuel 0.989 Central 0.019 Heat 0.004 Sprint 0.978 Debt 0.000
+run 120 s                          Burst 1.000 Legs 0.555 Form 0.923 O2 0.941 Lac 0.480 Warm 0.860 Breath 0.862 Heavy 0.554 Imb 0.077 Jump 0.917 Vault 0.867  HR 182.1 Fuel 0.978 Central 0.038 Heat 0.007 Sprint 0.913 Debt 0.000
+run 600 s                          Burst 1.000 Legs 0.812 Form 0.902 O2 0.943 Lac 0.525 Warm 0.909 Breath 0.884 Heavy 0.812 Imb 0.098 Jump 0.816 Vault 0.718  HR 183.0 Fuel 0.889 Central 0.184 Heat 0.026 Sprint 0.817 Debt 0.000
+run 3600 s                         Burst 1.000 Legs 0.885 Form 0.827 O2 0.947 Lac 0.525 Warm 0.911 Breath 0.915 Heavy 0.885 Imb 0.173 Jump 0.757 Vault 0.683  HR 183.6 Fuel 0.336 Central 0.787 Heat 0.049 Sprint 0.505 Debt 0.000
+
+== 2. Recovery time to near-baseline after 60 s vs 3600 s of that run ==
+after    60 s run: Legs<.05 at 193.0 s, Breath<.05 at 110.0 s, Lactate<.05 at 2415.2 s, O2<.05 at 66.2 s
+after  3600 s run: Legs<.05 at -1.0 s, Breath<.05 at 769.3 s, Lactate<.05 at 2672.4 s, O2<.05 at 513.1 s
+
+== 3. AllOut drive at 620 cm/s (work .8, core .4) ==
+all-out 5 s                        Burst 0.200 Legs 0.193 Form 0.857 O2 0.266 Lac 0.011 Warm 0.804 Breath 0.698 Heavy 0.185 Imb 0.138 Jump 0.984 Vault 0.987  HR 84.5 Fuel 0.999 Central 0.002 Heat 0.000 Sprint 0.875 Debt 0.749
+all-out 15 s                       Burst 0.000 Legs 0.474 Form 0.640 O2 0.604 Lac 0.071 Warm 0.811 Breath 0.774 Heavy 0.469 Imb 0.357 Jump 0.865 Vault 0.888  HR 121.8 Fuel 0.997 Central 0.005 Heat 0.001 Sprint 0.762 Debt 1.000
+all-out 60 s                       Burst 0.000 Legs 0.920 Form 0.250 O2 0.975 Lac 0.350 Warm 0.838 Breath 0.891 Heavy 0.919 Imb 0.749 Jump 0.711 Vault 0.622  HR 182.1 Fuel 0.988 Central 0.021 Heat 0.004 Sprint 0.624 Debt 1.000
+all-out 600 s                      Burst 0.000 Legs 0.994 Form 0.157 O2 1.000 Lac 0.530 Warm 0.913 Breath 0.937 Heavy 0.994 Imb 0.843 Jump 0.701 Vault 0.604  HR 190.0 Fuel 0.875 Central 0.206 Heat 0.029 Sprint 0.607 Debt 1.000
+
+== 4. Steady state after 20 min at fixed speed (work/core guessed proportional) ==
+speed 0                            Burst 1.000 Legs 0.000 Form 1.000 O2 0.000 Lac 0.000 Warm 0.681 Breath 0.000 Heavy 0.000 Imb 0.000 Jump 1.000 Vault 1.000  HR 60.0 Fuel 1.000 Central 0.000 Heat 0.000 Sprint 1.000 Debt 0.000
+speed 118                          Burst 1.000 Legs 0.000 Form 0.997 O2 0.166 Lac 0.000 Warm 0.776 Breath 0.145 Heavy 0.000 Imb 0.003 Jump 1.000 Vault 1.000  HR 81.6 Fuel 1.000 Central 0.000 Heat 0.000 Sprint 1.000 Debt 0.000
+speed 200                          Burst 1.000 Legs 0.001 Form 0.990 O2 0.300 Lac 0.000 Warm 0.821 Breath 0.261 Heavy 0.001 Imb 0.010 Jump 1.000 Vault 0.999  HR 99.0 Fuel 1.000 Central 0.005 Heat 0.001 Sprint 1.000 Debt 0.000
+speed 300                          Burst 1.000 Legs 0.049 Form 0.976 O2 0.400 Lac 0.000 Warm 0.845 Breath 0.349 Heavy 0.049 Imb 0.024 Jump 1.000 Vault 0.998  HR 111.9 Fuel 0.989 Central 0.016 Heat 0.002 Sprint 1.000 Debt 0.000
+speed 400                          Burst 1.000 Legs 0.412 Form 0.948 O2 0.631 Lac 0.037 Warm 0.882 Breath 0.557 Heavy 0.412 Imb 0.052 Jump 0.968 Vault 0.947  HR 141.8 Fuel 0.930 Central 0.090 Heat 0.012 Sprint 0.962 Debt 0.000
+speed 540                          Burst 1.000 Legs 0.831 Form 0.880 O2 0.945 Lac 0.525 Warm 0.911 Breath 0.897 Heavy 0.831 Imb 0.120 Jump 0.803 Vault 0.708  HR 183.3 Fuel 0.779 Central 0.349 Heat 0.039 Sprint 0.761 Debt 0.000
+
+== 5. Seconds to refill Burst 0 -> 1 while travelling ==
+speed   0: 2.52 s
+speed 118: 2.52 s
+speed 210: 2.51 s
+speed 300: 2.60 s
+speed 400: 4.10 s
+speed 480: 11.33 s
+speed 540: 35.98 s
+
+== 6. Dash attempt every 1.5 s while travelling at 300 cm/s ==
+rep  1 paid    Burst 0.750 Legs 0.065 Form 0.955 Breath 0.000 Lac 0.000
+rep  2 paid    Burst 0.750 Legs 0.130 Form 0.911 Breath 0.328 Lac 0.000
+rep  3 paid    Burst 0.750 Legs 0.194 Form 0.870 Breath 0.441 Lac 0.001
+rep  4 paid    Burst 0.750 Legs 0.256 Form 0.831 Breath 0.497 Lac 0.003
+rep  5 denied  Burst 1.000 Legs 0.254 Form 0.840 Breath 0.529 Lac 0.005
+rep  6 paid    Burst 0.750 Legs 0.316 Form 0.803 Breath 0.493 Lac 0.007
+rep  7 denied  Burst 1.000 Legs 0.312 Form 0.813 Breath 0.518 Lac 0.009
+rep  8 denied  Burst 1.000 Legs 0.308 Form 0.823 Breath 0.485 Lac 0.012
+rep  9 denied  Burst 1.000 Legs 0.305 Form 0.832 Breath 0.454 Lac 0.014
+rep 10 denied  Burst 1.000 Legs 0.301 Form 0.841 Breath 0.430 Lac 0.016
+rep 11 denied  Burst 1.000 Legs 0.298 Form 0.849 Breath 0.410 Lac 0.017
+rep 12 denied  Burst 1.000 Legs 0.294 Form 0.856 Breath 0.395 Lac 0.019
+
+== 7. FLocalFatigue isometric hold: Load at 5/15/60/300/1800 s, by activation (fast share .46) ==
+act 0.05: 0.002 0.007 0.028 0.127 0.429   (Fast 0.545 Slow 0.330 at 30 min)
+act 0.10: 0.005 0.014 0.056 0.254 0.829   (Fast 0.931 Slow 0.742 at 30 min)
+act 0.15: 0.007 0.022 0.085 0.381 0.910   (Fast 0.931 Slow 0.891 at 30 min)
+act 0.20: 0.009 0.029 0.113 0.509 0.910   (Fast 0.931 Slow 0.891 at 30 min)
+act 0.30: 0.014 0.043 0.169 0.740 0.910   (Fast 0.931 Slow 0.891 at 30 min)
+act 0.50: 0.024 0.072 0.282 0.844 0.910   (Fast 0.931 Slow 0.891 at 30 min)
+act 0.70: 0.033 0.100 0.386 0.859 0.910   (Fast 0.931 Slow 0.891 at 30 min)
+act 0.90: 0.043 0.128 0.421 0.862 0.910   (Fast 0.931 Slow 0.891 at 30 min)
+act 1.00: 0.046 0.133 0.424 0.863 0.910   (Fast 0.931 Slow 0.891 at 30 min)
+
+== 8. Local recovery after 60 s at activation 1.0 (isometric) ==
+fast share 0.26: peak 0.393, half at 53.8 s, <.05 at -1.0 s
+fast share 0.46: peak 0.424, half at 53.8 s, <.05 at -1.0 s
+fast share 0.57: peak 0.442, half at 53.8 s, <.05 at -1.0 s
+
+== 9. Intermittent 6 s on (act .5) / 4 s off: Load at end of on-phase per minute ==
+cycle   1 (t=   6 s): Load 0.029
+cycle   6 (t=  56 s): Load 0.150
+cycle  12 (t= 116 s): Load 0.255
+cycle  60 (t= 596 s): Load 0.475
+cycle 180 (t=1796 s): Load 0.485
+
+== 10. 30 s at activation .6, force .6: lengthening vs isometric vs shortening (rate +-2 Lo/s) ==
+rate +2.0: Fast 0.177 Slow 0.107 Load 0.141
+rate +0.0: Fast 0.218 Slow 0.132 Load 0.172
+rate -2.0: Fast 0.256 Slow 0.155 Load 0.201
+
+== 11. Thermal clock ==
+dry 18 C rest: Warmth .80 -> within .01 of .662 at -1.0 s (final 0.713, Cold 0.000)
+wet -5 C rest 120 s: Warmth 0.559 Cold 0.048
+then jog 400 in the same weather: Cold<.05 at 0.0 s (final Warmth 0.525)
+10 min sprint at 40 C dry: Warmth 0.988 Cold 0.000 Jump 0.768 Heat 0.471
+
+== 12. Breath after a 10 s sprint, sampled during standing recovery ==
+t=0 0.697  t=1 0.622  t=3 0.499  t=5 0.404  t=10 0.252  t=20 0.124  t=30 0.078  t=60 0.038  t=120 0.019
+after 600 s sprint: t=0 0.884  t=1 0.815  t=3 0.701  t=5 0.610  t=10 0.454  t=20 0.297  t=30 0.222  t=60 0.130  t=120 0.081
+
+== 13. Floors ==
+max everything, wet -20 C          Burst 0.000 Legs 0.998 Form 0.008 O2 1.000 Lac 0.529 Warm 0.697 Breath 0.924 Heavy 1.000 Imb 1.000 Jump 0.649 Vault 0.511  HR 190.0 Fuel 0.950 Central 0.085 Heat 0.014 Sprint 0.620 Debt 1.000
+
+== 14. Time to failure at half fresh force in seconds ==
+general 109.25
+shoulder 58.28
+elbow 116.79
+hand 106.47
+trunk 140.73
+hip 109.25
+knee 70.94
+ankle 180.26

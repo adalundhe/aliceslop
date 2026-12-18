@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "sim_hz": 240.0,
+  "max_substeps_per_frame": 16,
+  "initial_muscle_capacity": 384,
+  "specific_tension_pa": 275000.0,
+  "co_contraction_stiffness_gain": 1.08,
+  "achilles_reference_stiffness_n_per_m": 245000.0,
+  "equilibrium_newton_iters": 8
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "default_enabled": true,
+  "half_res_mode": false,
+  "enable_hardware_rt": true,
+  "enable_water_film_optics": true,
+  "enable_virtual_hit_reprojection": true,
+  "enable_svgf_atrous": true,
+  "max_ssr_steps": 64,
+  "atrous_iterations": 4,
+  "max_rt_materials": 2048,
+  "roughness_cutoff": 0.72,
+  "wetness_floor": 0.35,
+  "max_ray_dist_cm": 9000.0,
+  "ssr_confidence_threshold": 0.9,
+  "temporal_weight": 0.93,
+  "rain_ripple_intensity": 0.85,
+  "default_puddle_depth_cm": 2.5
+}

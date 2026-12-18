@@ -1,0 +1,4 @@
+Saint Orra build f9bf854c6e0a0d207c609243f64a67cf9d84fb08182116972ec9f28599e1f637 shot 1faf98d1d95e702941bcadcba2bb05513b8644dd5993a5feee22ead460a4405b take 33ac989187d80d56b279f8da8e0a8390139273a919ea271fb6d3caa0f05878f6
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--live-test": 3, "--width": 1280}, "ray_mode": "software", "scripted": true, "start_tick": 0}  86 assets
+Movie SHA-256 3075bc08ecebfcea625305e487773ca6a14a84d6340d48f003ac070de8a0280e
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Smoke.UZqKIt/live.mp4  1280 × 720 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.02436

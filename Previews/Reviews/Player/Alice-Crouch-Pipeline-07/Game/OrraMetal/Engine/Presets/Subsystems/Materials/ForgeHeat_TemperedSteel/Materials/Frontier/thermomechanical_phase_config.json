@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "global_dt_scale": 1.5,
+  "blackbody_radiance_scale": 2.2,
+  "incandescence_min_k": 680.0,
+  "steel_oxide_pre_exp_nm2_s": 24000000000.0,
+  "steel_critical_quench_rate_k_per_s": 35.0,
+  "timber_ignition_temp_k": 540.0,
+  "timber_pyrolysis_rate_per_s": 0.28
+}

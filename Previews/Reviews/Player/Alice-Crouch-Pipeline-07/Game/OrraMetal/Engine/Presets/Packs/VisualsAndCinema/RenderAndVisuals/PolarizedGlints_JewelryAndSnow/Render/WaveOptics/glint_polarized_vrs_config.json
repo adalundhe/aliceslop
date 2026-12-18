@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "screen_width": 1920,
+  "screen_height": 1080,
+  "glint_base_roughness": 0.18,
+  "glint_micro_roughness": 0.014,
+  "glint_density_per_uv": 2048.0,
+  "glint_max_lod_levels": 16,
+  "glint_anisotropy": 0.25,
+  "polarizer_enabled": true,
+  "polarizer_angle_deg": 45.0,
+  "rt_width": 1280,
+  "rt_height": 720,
+  "rt_max_bounces": 4,
+  "rt_specular_roughness_cutoff": 0.45,
+  "rt_restir_spatial_neighbors": 6,
+  "vrs_tile_size_px": 16
+}

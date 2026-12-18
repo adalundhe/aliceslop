@@ -1,0 +1,340 @@
+{
+  "take": "65b5f9f41747cd8f49cb22150ead24b303bfd8e9f11738e9449e51830052336f",
+  "film": "e9baa698f549779b30414ef2e372d433d982eb49f9dfb9936c8bb626d10e1b8c",
+  "index": "b0b87718777504ea12054f33333929cc8e7f4b72363df2844fb88598792b825f",
+  "command_stamps": 1680,
+  "motion": {
+    "motor_matches": 1680,
+    "pose_matches": 1680,
+    "motor_pose_stream": "5c1749d53b80e6a701f8cdd8d013cb2ad7cb0a5e2b3f528095ad31c731bacb4d",
+    "perception": "cb66c60da96c50c13ae685e652c89c62b740870ac4893a6e4d24107218a786b2",
+    "attending": 0
+  },
+  "checks": {
+    "observed_inputs": 1680,
+    "clock_hz": 120,
+    "picture_record": "2*f+1, with zero-based movie frame f",
+    "space": "Actor-relative centimetres. Rotate by yaw and add position for world points. For floor-relative heights add position.z minus supportZ.",
+    "encoding": "IEEE 754 float32 little endian, no headers or padding, one record per input tick.",
+    "carried": "16 floats, column-major M4 from Rig::carried. The local endpoints below are transformed as points.",
+    "digits": "114 floats, 38 XYZ positions from Rig::digitCm. Tip is the terminal skeletal tail. The thumb map begins beyond the saddle joint.",
+    "points": [
+      {
+        "point": 0,
+        "floatIndex": 0,
+        "side": "left",
+        "digit": "thumb",
+        "joint": "MCP"
+      },
+      {
+        "point": 1,
+        "floatIndex": 3,
+        "side": "left",
+        "digit": "thumb",
+        "joint": "IP"
+      },
+      {
+        "point": 2,
+        "floatIndex": 6,
+        "side": "left",
+        "digit": "thumb",
+        "joint": "tip"
+      },
+      {
+        "point": 3,
+        "floatIndex": 9,
+        "side": "left",
+        "digit": "index",
+        "joint": "MCP"
+      },
+      {
+        "point": 4,
+        "floatIndex": 12,
+        "side": "left",
+        "digit": "index",
+        "joint": "PIP"
+      },
+      {
+        "point": 5,
+        "floatIndex": 15,
+        "side": "left",
+        "digit": "index",
+        "joint": "DIP"
+      },
+      {
+        "point": 6,
+        "floatIndex": 18,
+        "side": "left",
+        "digit": "index",
+        "joint": "tip"
+      },
+      {
+        "point": 7,
+        "floatIndex": 21,
+        "side": "left",
+        "digit": "middle",
+        "joint": "MCP"
+      },
+      {
+        "point": 8,
+        "floatIndex": 24,
+        "side": "left",
+        "digit": "middle",
+        "joint": "PIP"
+      },
+      {
+        "point": 9,
+        "floatIndex": 27,
+        "side": "left",
+        "digit": "middle",
+        "joint": "DIP"
+      },
+      {
+        "point": 10,
+        "floatIndex": 30,
+        "side": "left",
+        "digit": "middle",
+        "joint": "tip"
+      },
+      {
+        "point": 11,
+        "floatIndex": 33,
+        "side": "left",
+        "digit": "ring",
+        "joint": "MCP"
+      },
+      {
+        "point": 12,
+        "floatIndex": 36,
+        "side": "left",
+        "digit": "ring",
+        "joint": "PIP"
+      },
+      {
+        "point": 13,
+        "floatIndex": 39,
+        "side": "left",
+        "digit": "ring",
+        "joint": "DIP"
+      },
+      {
+        "point": 14,
+        "floatIndex": 42,
+        "side": "left",
+        "digit": "ring",
+        "joint": "tip"
+      },
+      {
+        "point": 15,
+        "floatIndex": 45,
+        "side": "left",
+        "digit": "little",
+        "joint": "MCP"
+      },
+      {
+        "point": 16,
+        "floatIndex": 48,
+        "side": "left",
+        "digit": "little",
+        "joint": "PIP"
+      },
+      {
+        "point": 17,
+        "floatIndex": 51,
+        "side": "left",
+        "digit": "little",
+        "joint": "DIP"
+      },
+      {
+        "point": 18,
+        "floatIndex": 54,
+        "side": "left",
+        "digit": "little",
+        "joint": "tip"
+      },
+      {
+        "point": 19,
+        "floatIndex": 57,
+        "side": "right",
+        "digit": "thumb",
+        "joint": "MCP"
+      },
+      {
+        "point": 20,
+        "floatIndex": 60,
+        "side": "right",
+        "digit": "thumb",
+        "joint": "IP"
+      },
+      {
+        "point": 21,
+        "floatIndex": 63,
+        "side": "right",
+        "digit": "thumb",
+        "joint": "tip"
+      },
+      {
+        "point": 22,
+        "floatIndex": 66,
+        "side": "right",
+        "digit": "index",
+        "joint": "MCP"
+      },
+      {
+        "point": 23,
+        "floatIndex": 69,
+        "side": "right",
+        "digit": "index",
+        "joint": "PIP"
+      },
+      {
+        "point": 24,
+        "floatIndex": 72,
+        "side": "right",
+        "digit": "index",
+        "joint": "DIP"
+      },
+      {
+        "point": 25,
+        "floatIndex": 75,
+        "side": "right",
+        "digit": "index",
+        "joint": "tip"
+      },
+      {
+        "point": 26,
+        "floatIndex": 78,
+        "side": "right",
+        "digit": "middle",
+        "joint": "MCP"
+      },
+      {
+        "point": 27,
+        "floatIndex": 81,
+        "side": "right",
+        "digit": "middle",
+        "joint": "PIP"
+      },
+      {
+        "point": 28,
+        "floatIndex": 84,
+        "side": "right",
+        "digit": "middle",
+        "joint": "DIP"
+      },
+      {
+        "point": 29,
+        "floatIndex": 87,
+        "side": "right",
+        "digit": "middle",
+        "joint": "tip"
+      },
+      {
+        "point": 30,
+        "floatIndex": 90,
+        "side": "right",
+        "digit": "ring",
+        "joint": "MCP"
+      },
+      {
+        "point": 31,
+        "floatIndex": 93,
+        "side": "right",
+        "digit": "ring",
+        "joint": "PIP"
+      },
+      {
+        "point": 32,
+        "floatIndex": 96,
+        "side": "right",
+        "digit": "ring",
+        "joint": "DIP"
+      },
+      {
+        "point": 33,
+        "floatIndex": 99,
+        "side": "right",
+        "digit": "ring",
+        "joint": "tip"
+      },
+      {
+        "point": 34,
+        "floatIndex": 102,
+        "side": "right",
+        "digit": "little",
+        "joint": "MCP"
+      },
+      {
+        "point": 35,
+        "floatIndex": 105,
+        "side": "right",
+        "digit": "little",
+        "joint": "PIP"
+      },
+      {
+        "point": 36,
+        "floatIndex": 108,
+        "side": "right",
+        "digit": "little",
+        "joint": "DIP"
+      },
+      {
+        "point": 37,
+        "floatIndex": 111,
+        "side": "right",
+        "digit": "little",
+        "joint": "tip"
+      }
+    ],
+    "rim": "28 floats. Centre XYZ, unit normal XYZ, radius, half-height, authored endpoints posed with forearm bone 4 (six floats), errors to rim A/B/centre, two wrong-parent errors, two bone-8-to-blade errors, actual blade first and last points XYZ, right fitting radius.",
+    "localBladeCm": [
+      [
+        19.1,
+        23.77,
+        78.51
+      ],
+      [
+        87.92,
+        23.77,
+        66.39
+      ]
+    ],
+    "localRimCm": [
+      [
+        4.271608829498291,
+        -31.75265884399414,
+        97.75267791748047
+      ],
+      [
+        3.92916202545166,
+        -34.066444396972656,
+        97.75932312011719
+      ]
+    ],
+    "radiusCm": 14.50469970703125,
+    "bladeLiveResidualCm": 1.901288061701595e-05,
+    "rimLiveResidualCm": 3.784345306002586e-05,
+    "rejectedWrongWristResidualCm": 4.174821853637695,
+    "maxCarriedToBone8EndpointCm": 0.0,
+    "fingerSegmentRangeCm": [
+      1.4575640895848458,
+      3.1658116591612337
+    ],
+    "bindings": {
+      "carried": "811cae0e251b980357c79c041b24931b341d5b631a0de5405acb302ba3131924",
+      "digits": "5b13202907bc14d0e20add9c4318a2a84b1df351ac17433d5363b50b7e91c4cd",
+      "rim": "1739fd0a94d13c8c6253daace5c8aabbbcaa2e7766f8e9410f080ec03385eece"
+    },
+    "matchedLoadedActorStreams": {
+      "body": "a4fa5229bb5f3f5cb9eb127953c4c099d07cab33052de4c3c7de92dd0229efc8",
+      "events": "562895bce9c514da685b37d48b10057a14fa1a8e556f7feda05d08ce53522025",
+      "eyes": "ca927d24057fc08916b130fff1cc0602b185ed06a7b8449eb4e20f30a3903aba",
+      "palette": "12cb01e251fd7281503733911fd9c04ebbf18894ab973024b7df308a6b9f239a",
+      "stamps": "5c1749d53b80e6a701f8cdd8d013cb2ad7cb0a5e2b3f528095ad31c731bacb4d",
+      "perception": "cb66c60da96c50c13ae685e652c89c62b740870ac4893a6e4d24107218a786b2"
+    },
+    "build": "b3932c36c81d6efce72da42157595787e930b4a9a63e98b07908003537345244",
+    "signedObserver": "89cfeab06a2c4e76be5dd04890d496f86a3862be45b819f96b7638936bb56d9f",
+    "mainPoseStream": "crouch-pace.stamps records committed motor and render pose. See Correspondence.json for the playback match."
+  }
+}

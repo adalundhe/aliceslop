@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/PowderSnow_DeepFootprints",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Deep Alpine Powder Snow MPM & Crisp Footprints",
+  "summary": "Fluffy 220 kg/m^3 freshly fallen powder snow: fine 3.5 cm 96x96x64 MPM continuum (196K particles) with soft elasto-plastic compaction (0.018 compression, 0.0045 stretch, 6.5 hardening), coupled to razor-sharp 1 cm near-cascade nested deformation clipmaps (-7 C) with gentle live snowfall track fill.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "mpm",
+    "snow",
+    "powder",
+    "footprints",
+    "deformation",
+    "winter"
+  ],
+  "overridden_modules": [
+    "Physics/Deformation/MultiScale/nested_deformation_clipmap_config.json",
+    "Physics/Deformation/deformation_field_config.json",
+    "Physics/Frontier/mpm_continuum_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low",
+    "gpu_impact": "high (196K MPM particles x 6 substeps + 4-substep 1 cm clipmap deformation)",
+    "memory_impact": "medium-high (196K MPM particles + 8192 deformation pages)",
+    "notes": "Stacks with FreshFrost_Hoarfrost_270K or GlacialPermafrost_250K for tactile deep-winter wading."
+  }
+}

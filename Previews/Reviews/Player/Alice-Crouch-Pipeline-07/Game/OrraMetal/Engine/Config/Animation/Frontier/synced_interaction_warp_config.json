@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "min_obstacle_height_cm": 60.0,
+  "max_obstacle_height_cm": 180.0,
+  "clearance_margin_cm": 8.0,
+  "contact_ik_lead_in": 0.08,
+  "contact_ik_lead_out": 0.08,
+  "max_limb_extension_ratio": 0.995,
+  "max_warp_anchors": 8,
+  "max_synced_actors": 4,
+  "sync_approach_blend_window": 0.35,
+  "sync_contact_ik_window": 0.14
+}

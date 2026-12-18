@@ -1,0 +1,27 @@
+Thu Dec 17 00:25:26 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Maya
+Blender
+UnrealEditorServices
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    38Gi   100%     15M  394M    4%   /System/Volumes/Data
+Verified 42 mounted sources
+Startup GPU submissions 1 sum 0.510 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.510 ms, invalid 0, failed 0
+ShaderPipelineStreamer 46 render 22 compute, 0 reused, 0 archive hits, 68 misses, dirty 0, 0 fallbacks, p99 cold compile 3330.4 us
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Offline GPU submissions 3 sum 89.638 ms (overlap possible), render 3/89.638 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Startup GPU submissions 1 sum 0.522 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.522 ms, invalid 0, failed 0
+ShaderPipelineStreamer 46 render 22 compute, 0 reused, 68 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+CinemaFrontier CookeSpeedPanchro_50mm_T2 48.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Offline GPU submissions 3 sum 84.329 ms (overlap possible), render 3/84.329 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+CinemaFrontier CookeSpeedPanchro_50mm_T2 48.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Startup GPU submissions 1 sum 0.628 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.628 ms, invalid 0, failed 0
+ShaderPipelineStreamer 46 render 22 compute, 0 reused, 68 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Offline GPU submissions 3 sum 85.242 ms (overlap possible), render 3/85.242 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Rendered focal length and exact reset verified
+Thu Dec 17 00:25:49 PST 2026

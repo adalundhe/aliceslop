@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/WaterAndGlass_SpectralCaustics",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Water & Glass Dispersive Spectral Caustics",
+  "summary": "High-resolution 512x512 photon-splatted spectral caustics into 1024x1024 ACEScg receivers with Fresnel transmission, full prismatic chromatic dispersion, and coupled water-film reflections.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "caustics",
+    "spectral",
+    "dispersion",
+    "water",
+    "glass"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/spectral_caustics_config.json",
+    "Render/Visuals/hybrid_reflections_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium-high (512^2 dispersive photon splatting + 1024^2 caustic map)",
+    "memory_impact": "medium (+1024x1024 fixed-point caustic receiver)",
+    "notes": "Creates shimmering rainbow refractive caustic networks across pools, fountains, and leaded glass."
+  }
+}

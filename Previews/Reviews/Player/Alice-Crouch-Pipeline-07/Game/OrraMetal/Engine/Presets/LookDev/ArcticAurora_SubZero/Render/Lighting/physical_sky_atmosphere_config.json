@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_ozone_multiplier": 2.2,
+  "default_mie_turbidity": 0.45,
+  "aerial_max_distance_km": 80.0,
+  "sky_raymarch_steps": 40,
+  "enable_multi_scattering": true,
+  "enable_live_ibl": true
+}

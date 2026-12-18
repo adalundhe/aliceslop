@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "polarizer_enabled": true,
+  "polarizer_angle_deg": 90.0,
+  "polarizer_max_transmittance": 0.98,
+  "polarizer_min_transmittance": 0.0005,
+  "water_ior": 1.333,
+  "rayleigh_turbidity_depol": 0.98
+}

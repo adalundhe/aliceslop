@@ -1,0 +1,23 @@
+{
+  "firstInRange": 625,
+  "rawSame": 769,
+  "matched": 1680,
+  "headerSha": [
+    "878c388eb9019929bca7ecccda6bdeb36717d5dc733d37b5e26f3fd811211a5c",
+    "ad55b154da971c382ba4d18a63f3a9a4c6ed80387272c0872106e8d135c27c06"
+  ],
+  "pan": [
+    [
+      -127,
+      115
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "predictedRows": "cf38978106eff881e7ac46f00323b77d03b967036d478fcf5ea1a0bf04ab98bb",
+  "bothSidesSha": "46e4ea58ba270e19093d132b241a27a648eaba15f0dd396cd81c078d5ac3698b",
+  "audio": "Shield-side AAC only",
+  "metadata": "Two cameras, centre crop 1416x1080 per pane, 840 frames per camera at native 60 Hz. Predicted delta in listener byte follows the fixed centreline and persistent first chime. Raw input tapes remain sealed."
+}

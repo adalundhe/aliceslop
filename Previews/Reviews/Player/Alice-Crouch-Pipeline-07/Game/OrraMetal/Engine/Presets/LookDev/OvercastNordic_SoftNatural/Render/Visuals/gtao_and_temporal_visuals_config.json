@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "enable_multi_bounce": true,
+  "enable_bent_normals": true,
+  "gtao_slices": 4,
+  "gtao_steps_per_side": 4,
+  "gtao_world_radius_cm": 62.0,
+  "contact_strength": 0.78,
+  "fog_base_density_m": 0.024,
+  "fog_anisotropy_g": 0.45
+}

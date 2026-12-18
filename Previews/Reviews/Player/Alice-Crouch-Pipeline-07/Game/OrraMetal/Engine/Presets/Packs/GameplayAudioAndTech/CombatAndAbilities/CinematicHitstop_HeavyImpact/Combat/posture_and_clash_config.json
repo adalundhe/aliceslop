@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "hitstop_min_time_scale": 0.015,
+  "hitstop_max_duration_sec": 0.34,
+  "ragdoll_recoil_impulse_scale": 1.9,
+  "guard_break_stagger_sec": 2.2,
+  "riposte_damage_multiplier": 2.8
+}

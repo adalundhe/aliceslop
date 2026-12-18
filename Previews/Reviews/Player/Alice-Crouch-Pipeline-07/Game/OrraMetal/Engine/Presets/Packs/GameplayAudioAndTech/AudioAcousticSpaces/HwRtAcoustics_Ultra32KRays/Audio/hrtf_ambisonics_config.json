@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_order": 3,
+  "hrir_taps": 64,
+  "use_max_re_weights": true,
+  "enable_near_field_ild_boost": true
+}

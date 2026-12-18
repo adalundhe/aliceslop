@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/CrispContact_XeGtaoAndMicroShadows",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Crisp Contact Full-Res XeGTAO & Micro-Shadows",
+  "summary": "Full-resolution multi-bounce XeGTAO (6 slices x 6 steps/side) with bent normals and 12-step screen-space contact micro-shadows (0.95 strength) grounding footwear, fingers, pleats, and fine stonework.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "gtao",
+    "contact-shadows",
+    "bent-normals",
+    "grounding",
+    "micro-detail"
+  ],
+  "overridden_modules": [
+    "Render/Visuals/gtao_and_temporal_visuals_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium-high (full-res 36-tap GTAO + 12-step contact raymarch)",
+    "memory_impact": "low-medium (full-res bent-normal + AO targets)",
+    "notes": "Eliminates floating-foot artifacts and anchors small props and cloth folds crisply into diffuse light."
+  }
+}

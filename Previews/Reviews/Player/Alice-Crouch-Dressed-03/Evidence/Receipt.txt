@@ -1,0 +1,4 @@
+Saint Orra build b3932c36c81d6efce72da42157595787e930b4a9a63e98b07908003537345244 shot 9c0f0391c84731e0ea2395f3c8e037addc8d56cc8dac16b555d46046945abf81 take 65b5f9f41747cd8f49cb22150ead24b303bfd8e9f11738e9449e51830052336f
+Settings {"gpu": "Apple M5 Max", "input_ticks": 1680, "options": {"--ev": ".17", "--frames": 840, "--player-route": "crouch-pace", "--rays": "software", "--width": 1920, "--yaw": "1.57079632679", "--zoom": ".97"}, "ray_mode": "software", "scripted": true, "start_tick": 0}  115 assets
+Movie SHA-256 e9baa698f549779b30414ef2e372d433d982eb49f9dfb9936c8bb626d10e1b8c
+Pace.mp4  1920 × 1080 h264 840 consecutive pictures at 60 Hz, aac 672000 stereo frames, peak 0.06842

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_tasters": 1024,
+  "blood_oxidation_half_life_sec": 480.0,
+  "toxin_learn_threshold": 0.18,
+  "aversion_warn_threshold": 0.25
+}

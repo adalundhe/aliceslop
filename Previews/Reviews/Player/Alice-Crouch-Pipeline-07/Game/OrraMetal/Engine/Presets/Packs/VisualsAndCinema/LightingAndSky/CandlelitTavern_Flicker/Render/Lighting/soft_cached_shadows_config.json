@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "pcss_light_size_uv": 0.04,
+  "pcss_pcf_samples": 32,
+  "enable_fom_hair_shadows": true
+}

@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "threat_decay_per_sec": 0.14,
+  "acoustic_decay_per_sec": 0.5
+}

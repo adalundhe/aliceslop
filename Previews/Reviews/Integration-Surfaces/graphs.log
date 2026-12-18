@@ -1,0 +1,15 @@
+test_dependencies (__main__.Native) ... ok
+test_ir_pass3a_dual_curve3_fma_fold_and_namespace (__main__.Native) ... ok
+test_native_state_and_types (__main__.Native) ... ok
+test_packed_resources (__main__.Native) ... ok
+test_save_and_conflict (__main__.Native) ... ok
+test_spring_only_preview_and_gpu_opt_in (__main__.Native) ... ok
+test_working_assets (__main__.Native) ... ok
+test_compiler_lock (__main__.SerializedCompiler) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 22.993s
+
+OK
+Cooked Follow.orr
+Cooked Follow.hpp

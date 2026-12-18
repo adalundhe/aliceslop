@@ -1,0 +1,41 @@
+{
+  "host": "Safe433",
+  "variant": "5bbe7d8cd1bec0a725441d88dfc4279b61cfa7273f54b59c79c9c3caa37ee47b",
+  "oldMovie": "eb63a131bb7437931294106b6a3dcdea4f9e8304461944ad354431cb0d80ae7f",
+  "newMovie": "ba25916e6bda9b02fef92a4ea7fcebda2a595391d89ca60bf9f013c226d1cbb5",
+  "shot": "ef650a242bc3e15bd36f63427e4d5dd67f3f68b25ae1eeab6a0010995c7804f9",
+  "build": "edd5c63af21a40e90ed82f7afc36a6bfc38712e594149672214dbe24031fac6a",
+  "sameCommandBytesSHA256": "19b6aa832a25a05bd5d0b63b026d38c92b0b1f9fc5c17c6cd7d048fadfd7bff1",
+  "matchedInputs": 1680,
+  "sameLens": [
+    "--player-route",
+    "crouch-pace",
+    "--yaw",
+    "1.57079632679",
+    "--zoom",
+    ".97",
+    "--ev",
+    ".17",
+    "--rays",
+    "software",
+    "--width",
+    "1920",
+    "--frames",
+    "840"
+  ],
+  "sameAssetCount": 115,
+  "mesh": "a8db3a826c10252ee17484ffd0d44d30e3f27d36897aa87d9d07e5933c868f42",
+  "scope": [
+    "OrraMetal/Game/Characters/Locomotion/Traversal.hpp",
+    "OrraMetal/Game/Characters/Locomotion/GearPose.inl",
+    "OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp",
+    "OrraMetal/Game/Config/Characters/Locomotion/gear_pose_config.json"
+  ],
+  "applied": {
+    "OrraMetal/Game/Characters/Locomotion/Traversal.hpp": "b260fbbb76023997f2d5903a01ccd8b906ce4d5cb97362b0e5364283d06f4673",
+    "OrraMetal/Game/Characters/Locomotion/GearPose.inl": "0cbdb3b3dab0b070ba806f4ac4c414749404401d0682b5f3cce38838525c4e4e",
+    "OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp": "f934185ab9c7419360040532c13332fff504dc90d5adf125f193d0a7146cc919",
+    "OrraMetal/Game/Config/Characters/Locomotion/gear_pose_config.json": "c678ec92e77640e050d4c302b0696e2f32c934073dea1e55773c785e52c6df36"
+  },
+  "notes": "The whole native shot matches the earlier take except for the new program and its resolved gear profile. The camera, recorded inputs, actor geometry and every other registered asset are exact."
+}

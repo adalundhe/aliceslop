@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/HoneyAndOil_ViscousPour",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Viscous Honey, Syrup & Heavy Oil Coiling Pour",
+  "summary": "Silky viscous liquid-rope coiling and clinging oil ribbons: 96^3 3 cm APIC grid (131K particles), laminar 0.32 FLIP blend, 28 pressure iterations + 42 curvature-flow passes at 1024^2 for mirror-smooth menisci, strong wall adhesion (3.2 dx reach, 32 deg wetting angle), and warm golden amber Beer-Lambert translucency.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "fluids",
+    "honey",
+    "oil",
+    "viscous",
+    "coiling",
+    "apic",
+    "laminar"
+  ],
+  "overridden_modules": [
+    "Physics/Fluids/Frontier/apic_flip_liquid_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low",
+    "gpu_impact": "high (96^3 grid, 28 pressure iters, 42 curvature smoothing passes)",
+    "memory_impact": "medium",
+    "notes": "Showcases OrraMetal's multi-phase APIC adhesion, contact angle, and viscosity curves for close-up culinary or industrial pours."
+  }
+}

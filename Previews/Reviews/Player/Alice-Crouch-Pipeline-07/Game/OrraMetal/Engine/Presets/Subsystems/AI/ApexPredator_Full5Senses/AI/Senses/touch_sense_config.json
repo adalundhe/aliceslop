@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_entities": 1024,
+  "seismic_attenuation_scale": 0.65,
+  "air_wake_shear_threshold_pa": 0.22,
+  "radiant_heat_threshold_wm2": 22.0
+}

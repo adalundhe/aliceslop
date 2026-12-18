@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "motor_decay_rate": 2.0,
+  "active_balance_gain": 0.0,
+  "settle_duration_required_s": 0.25,
+  "settle_lin_threshold_mps": 0.15,
+  "settle_ang_threshold_rad_s": 0.35,
+  "recovery_duration_s": 0.45,
+  "recoil_pos_stiffness": 140.0,
+  "recoil_pos_damping": 20.0,
+  "recoil_rot_stiffness": 160.0,
+  "recoil_rot_damping": 22.0,
+  "recoil_max_pos_cm": 12.0,
+  "recoil_max_rot_rad": 0.65,
+  "recoil_parent_propagation_decay": 0.55
+}

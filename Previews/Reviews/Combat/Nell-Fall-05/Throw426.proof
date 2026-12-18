@@ -1,0 +1,4 @@
+Saint Orra build 837af8a74507bf7c0d44d27be8a2927eb2c2eb4d91607c103daa1898d773b5d4 shot de70d4797255aeb65a624aebd4d1e1ae514196fdad6988a9341f43061a0978ac take 9d3c8c7c9c6add3a2e827d336dc9a194bff73033ccd336406d8d02b5df83cd7e
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--contact-trace": true, "--player-route": "return", "--rays": "software", "--width": 3840, "--yaw": "2.74", "--zoom": "1.10"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  198 assets
+Movie SHA-256 b1a88ec4294a53d3edcdc7c130e1c80b1a98d3961c143fce2b68543e1ff5d151
+Saved/OrraMetal/Review/Throw426.mp4  3840 × 2160 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.07742

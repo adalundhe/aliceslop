@@ -1,0 +1,4 @@
+Saint Orra build bc3c67be5563c6ab179071b0b54d1ce7ac536ee0f2eaafab8a7bc6b742698f42 shot 28f6e6479821d4d17295c952b4dc44eb3714816d721241ae81861008c017cd8b take 434244732acf95ed57ab2595b978c7293c4510b3ea3285dd1cedab14c205a49a
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--replay-test": 3, "--width": 1280}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  191 assets
+Movie SHA-256 d20dd838e218fd116915b6076f5a85fca7c6eb3a21ec7f59e33b84b8a09e20d2
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Walk/Glare/street-source.mp4  1280 × 720 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.02436

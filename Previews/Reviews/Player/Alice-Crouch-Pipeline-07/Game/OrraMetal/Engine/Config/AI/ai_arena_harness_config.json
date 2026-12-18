@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "max_encounters_per_batch": 1024,
+  "fixed_dt_sec": 0.05,
+  "max_ticks_per_encounter": 600,
+  "max_simultaneous_attacks": 2,
+  "dogpile_early_ticks": 2,
+  "dogpile_window_sec": 0.25,
+  "stuck_window_sec": 2.0,
+  "stuck_min_displacement_m": 0.35,
+  "oscillation_window_sec": 2.0,
+  "oscillation_reversal_limit": 5,
+  "oscillation_min_net_progress_m": 0.65,
+  "pacing_stall_limit_sec": 10.0,
+  "retreat_rally_window_sec": 4.0,
+  "max_retreat_rally_transitions": 4,
+  "default_arena_radius_m": 24.0,
+  "parallel_min_encounters": 4,
+  "max_agents_per_encounter": 16
+}

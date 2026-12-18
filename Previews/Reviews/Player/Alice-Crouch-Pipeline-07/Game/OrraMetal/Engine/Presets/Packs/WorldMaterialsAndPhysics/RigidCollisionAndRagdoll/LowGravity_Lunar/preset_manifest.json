@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/LowGravity_Lunar",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Low-Gravity Lunar 1.62 m/s^2 Surface Physics",
+  "summary": "True lunar 1/6th-Earth gravity (-1.62 m/s^2) synchronized across rigid solvers, Featherstone chains, anatomical ragdolls, Euphoria inverted-pendulum balance (slower 0.42 s loping strides, high 24 cm clearance, scaled stance force), and billowing low-weight XPBD cloth.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "low-gravity",
+    "lunar",
+    "moon",
+    "ballistics",
+    "ragdoll"
+  ],
+  "overridden_modules": [
+    "Physics/Frontier/xpbd_soft_body_cloth_config.json",
+    "Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.json",
+    "Physics/Ragdoll/Frontier/euphoria_balance_controller_config.json",
+    "Physics/Rigid/Frontier/featherstone_articulation_config.json",
+    "Physics/Rigid/Frontier/tgs_soft_ccd_solver_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Keeps rigid bodies, cloth, and Euphoria capture-point stride timing physically locked to 1.62 m/s^2."
+  }
+}

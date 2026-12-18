@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "drs": {
+    "target_frame_ms": 15.2,
+    "min_scale": 0.85,
+    "max_scale": 1.0,
+    "up_hysteresis_frames": 6,
+    "down_hysteresis_frames": 2
+  },
+  "sharpness": 0.28,
+  "variance_gamma": 1.3
+}

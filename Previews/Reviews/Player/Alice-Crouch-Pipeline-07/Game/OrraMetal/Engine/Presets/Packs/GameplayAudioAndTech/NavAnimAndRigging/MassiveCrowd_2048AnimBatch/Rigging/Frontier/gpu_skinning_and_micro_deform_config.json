@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_bones": 192,
+  "max_bone_influences": 4,
+  "enable_self_contact": false
+}

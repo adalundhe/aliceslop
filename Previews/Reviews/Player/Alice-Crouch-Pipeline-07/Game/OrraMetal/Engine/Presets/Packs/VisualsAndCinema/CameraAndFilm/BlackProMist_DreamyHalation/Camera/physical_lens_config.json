@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "optics": {
+    "aperture_fstop": 1.8,
+    "natural_vignette_strength": 0.75,
+    "longitudinal_ca_strength": 0.22
+  }
+}

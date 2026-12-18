@@ -1,0 +1,2353 @@
+{
+ "analog": {
+  "samples": 1080,
+  "factColumns": 24,
+  "eyes": "aec271003f507e75b66d92423bbc7fc4dc40e03d8a97134a8ec21afb56fbbfc8",
+  "bootSites": 23760,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "a7b251ac9142f266c7dd2bb5a28659c8ca8f02081f7ae24d985aad2041069b3a",
+   "a7b251ac9142f266c7dd2bb5a28659c8ca8f02081f7ae24d985aad2041069b3a",
+   "1fa7335b3e43a2e0fb7ff09448f22e4115f4f560de265303e208712710eaa7d1"
+  ]
+ },
+ "backstep": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "d1450c3114c92ea9166d45642167d35d6d3a2b9ee0455e96ad9dcb659fb3f143",
+   "d1450c3114c92ea9166d45642167d35d6d3a2b9ee0455e96ad9dcb659fb3f143",
+   "2cb1706b3cd8c89e290a0eb25a46e5b6fefea92e8aa3e3b882850578a0480f82"
+  ]
+ },
+ "burst-back": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "6de1ea46882ea3b3018f30d51d59cc521bc6a3593a2255737178363863da3f2f",
+   "6de1ea46882ea3b3018f30d51d59cc521bc6a3593a2255737178363863da3f2f",
+   "1d0c5c6d8a3492236d3b1399ba0d4a3f5486c322c5532db6874b58298f8dc402"
+  ]
+ },
+ "burst-back-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "f279f07c957be7fde174dea615ce67d677686715d6ddcbbb45836979806ae037",
+   "f279f07c957be7fde174dea615ce67d677686715d6ddcbbb45836979806ae037",
+   "b8ca7a127e2574cefb9be14588ca6a50a0b8342ea4422841f6b536b101a67000"
+  ]
+ },
+ "burst-back-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "ce83691f550e2b09006b77d78b6c96904406e2095edcbb0c15257776b74837c2",
+   "ce83691f550e2b09006b77d78b6c96904406e2095edcbb0c15257776b74837c2",
+   "9371808535c7b7714a054a578043af6115ad192f302b426f23933e8ec2a265e0"
+  ]
+ },
+ "burst-front": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "9ab2ab9a95b07b722e40c48360d6a93d7bb0183f72dc4f2f09baf4e04111ca2c",
+   "9ab2ab9a95b07b722e40c48360d6a93d7bb0183f72dc4f2f09baf4e04111ca2c",
+   "9620b975b8878ba78433d948234cc1aaa5af0dea617034ae81ee224344e98266"
+  ]
+ },
+ "burst-front-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "9aa9fa1bb28020ee3bbf1e956626a04449b94d3bb3a86ca2128ca79dc118327b",
+   "9aa9fa1bb28020ee3bbf1e956626a04449b94d3bb3a86ca2128ca79dc118327b",
+   "15395e7f1a96e2c1320fb791dc865815584d68bdde97a266e5abfaf31dec16f9"
+  ]
+ },
+ "burst-front-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "4ce1e76dfd7db1c557fc21d6cf609e8b1466743f8654c6fd14025d811497da7a",
+   "4ce1e76dfd7db1c557fc21d6cf609e8b1466743f8654c6fd14025d811497da7a",
+   "cc4b56e1ebe73882eb4d1ccae84949499fcb2838279cb6c27114e0d1e5f0cc1b"
+  ]
+ },
+ "burst-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "0b32110606216cd19271d5d4b663f387b515036380082bc1fc0dc6e91d1fa71b",
+   "0b32110606216cd19271d5d4b663f387b515036380082bc1fc0dc6e91d1fa71b",
+   "c74279b124dce708b00ac9213fa06cb5c0ceabeb07e07d1b7477febe81bc0d86"
+  ]
+ },
+ "burst-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "6337f86ac25b6a61f34baa0de6df5c985e97df4692de36cace3836ab8e6fa42e",
+   "6337f86ac25b6a61f34baa0de6df5c985e97df4692de36cace3836ab8e6fa42e",
+   "754944e3a678e5a3c4a529451adfdb35f96e3fb75f0125debd12637ccdcb88b5"
+  ]
+ },
+ "climb": {
+  "samples": 960,
+  "factColumns": 24,
+  "eyes": "3dd1b47dd95350a891906a22913dcfd6dd2dcf1c1a297b6b5321c1d66eed9c2c",
+  "bootSites": 21120,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "d48e51027b7743de8c6a637da5ebe8748ec64a73e6e7efec41ee27e9c844f0eb",
+   "d48e51027b7743de8c6a637da5ebe8748ec64a73e6e7efec41ee27e9c844f0eb",
+   "bdb2dcf08cee49a70e4e8f139dc87fef34208d9f73b32156b667d47438eac799"
+  ]
+ },
+ "crouch": {
+  "samples": 960,
+  "factColumns": 24,
+  "eyes": "bb396b567c0c357a20468d7fdf805e384ce4fbeebec2f9b5c188279cdbedd77e",
+  "bootSites": 21120,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "492b51d2f5ca11c6855d162188e08a9606e1b2fbba771ac6dba16ac5195822ba",
+   "492b51d2f5ca11c6855d162188e08a9606e1b2fbba771ac6dba16ac5195822ba",
+   "971569715910471065e527835f4c560f13a57a5097dc15a361284ad222b086fa"
+  ],
+  "bodyVsFormerSolver": [],
+  "bodyVsUpdatedSolver": [],
+  "solverBeforeMotion": "492b51d2f5ca11c6855d162188e08a9606e1b2fbba771ac6dba16ac5195822ba",
+  "moving": [
+   [
+    203,
+    609
+   ]
+  ],
+  "different": [
+   [
+    0,
+    73
+   ],
+   [
+    95,
+    159
+   ],
+   [
+    653,
+    959
+   ]
+  ]
+ },
+ "crouch-pace": {
+  "samples": 1680,
+  "factColumns": 24,
+  "eyes": "41bb89a82c8d436415fdb5bde9287213e43de9534be2a4eca40eb02fccb0a21b",
+  "bootSites": 36960,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "0e0a0f45333610782f1bfbf5dc6efa685232992032ebca6861890935b2dd3331",
+   "3a55266bf0d5f80d0e02a1a077d8e4e2446fa8f1d0bd44f7fd4a11763d7c5434",
+   "0286b8a7f16a33f7f074d9f1b569d78fe097d0d6bc831a995611d37e9c825783"
+  ],
+  "bodyVsFormerSolver": [],
+  "bodyVsUpdatedSolver": [],
+  "solverBeforeMotion": "0e0a0f45333610782f1bfbf5dc6efa685232992032ebca6861890935b2dd3331",
+  "moving": [
+   [
+    186,
+    1331
+   ]
+  ],
+  "different": [
+   [
+    0,
+    73
+   ],
+   [
+    95,
+    159
+   ],
+   [
+    499,
+    1165
+   ],
+   [
+    1167,
+    1167
+   ],
+   [
+    1169,
+    1173
+   ],
+   [
+    1175,
+    1181
+   ],
+   [
+    1183,
+    1191
+   ],
+   [
+    1193,
+    1229
+   ],
+   [
+    1231,
+    1234
+   ],
+   [
+    1236,
+    1288
+   ],
+   [
+    1290,
+    1317
+   ],
+   [
+    1319,
+    1320
+   ],
+   [
+    1323,
+    1333
+   ],
+   [
+    1336,
+    1336
+   ],
+   [
+    1338,
+    1340
+   ],
+   [
+    1342,
+    1382
+   ],
+   [
+    1384,
+    1386
+   ],
+   [
+    1388,
+    1679
+   ]
+  ],
+  "beforePeak": [
+   [
+    186,
+    497
+   ]
+  ],
+  "crest": {
+   "first": 607,
+   "last": 929,
+   "previous": {
+    "shield": {
+     "profileAngle": 49.748574300980856,
+     "totalDegrees3D": 468.7934951689521,
+     "peakStep": 2.2401217395243904,
+     "reversals": 8,
+     "extremes": [
+      635,
+      673,
+      709,
+      747,
+      784,
+      822,
+      858,
+      897
+     ]
+    },
+    "sword": {
+     "profileAngle": 41.34527974704589,
+     "totalDegrees3D": 419.82199320226744,
+     "peakStep": 2.6365029623206766,
+     "reversals": 8,
+     "extremes": [
+      636,
+      672,
+      711,
+      747,
+      785,
+      821,
+      860,
+      896
+     ]
+    },
+    "bladeDegrees": 30.439260974307814
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 13.534349118078609,
+     "totalDegrees3D": 140.7449244104394,
+     "peakStep": 0.6771407973443748,
+     "reversals": 4,
+     "extremes": [
+      668,
+      728,
+      817,
+      877
+     ]
+    },
+    "sword": {
+     "profileAngle": 15.913286981774258,
+     "totalDegrees3D": 96.72997953576339,
+     "peakStep": 0.4977809333769668,
+     "reversals": 4,
+     "extremes": [
+      679,
+      737,
+      828,
+      886
+     ]
+    },
+    "bladeDegrees": 10.512483058566758
+   }
+  },
+  "through": {
+   "first": 498,
+   "last": 1039,
+   "previous": {
+    "shield": {
+     "profileAngle": 57.12820391341699,
+     "totalDegrees3D": 611.0527402952338,
+     "peakStep": 2.2401217395243904,
+     "reversals": 12,
+     "extremes": [
+      549,
+      599,
+      635,
+      673,
+      709,
+      747,
+      784,
+      822,
+      858,
+      897,
+      932,
+      956
+     ]
+    },
+    "sword": {
+     "profileAngle": 53.0977475000658,
+     "totalDegrees3D": 599.0124066749818,
+     "peakStep": 2.6365029623206766,
+     "reversals": 13,
+     "extremes": [
+      528,
+      542,
+      597,
+      636,
+      672,
+      711,
+      747,
+      785,
+      821,
+      860,
+      896,
+      940,
+      986
+     ]
+    },
+    "bladeDegrees": 43.053665209631745
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 37.255325133560206,
+     "totalDegrees3D": 242.54897985484263,
+     "peakStep": 1.3476853847614712,
+     "reversals": 7,
+     "extremes": [
+      579,
+      668,
+      728,
+      817,
+      877,
+      929,
+      943
+     ]
+    },
+    "sword": {
+     "profileAngle": 46.06883667097396,
+     "totalDegrees3D": 218.82664672113353,
+     "peakStep": 1.8029922118770054,
+     "reversals": 9,
+     "extremes": [
+      527,
+      566,
+      588,
+      679,
+      737,
+      828,
+      886,
+      946,
+      1011
+     ]
+    },
+    "bladeDegrees": 23.365559079658155
+   }
+  }
+ },
+ "descend": {
+  "samples": 1080,
+  "factColumns": 24,
+  "eyes": "aec271003f507e75b66d92423bbc7fc4dc40e03d8a97134a8ec21afb56fbbfc8",
+  "bootSites": 23760,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "b8a8f4b67c3dd02b8deb5eea93e2ddf040bf2fca5902a1c626dcd5728340f3d8",
+   "b8a8f4b67c3dd02b8deb5eea93e2ddf040bf2fca5902a1c626dcd5728340f3d8",
+   "5f9a8db03f74d487cee08c721b75fbbd028e44fd17009a629f582b709f711d45"
+  ]
+ },
+ "dodge-back": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "1eeeec4367c51151ec9030c76750318de9c53882ea4b45137659c6931e8b862b",
+   "1eeeec4367c51151ec9030c76750318de9c53882ea4b45137659c6931e8b862b",
+   "698b9e3e2f322e5e76a9f05972c4be7578771d14b1dd2c2068bdde07b0330958"
+  ]
+ },
+ "dodge-back-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "07c48e0216ae92f33f4813690b4f7a2cb2424a1b0b14a379a5af79a8cf45eaec",
+   "07c48e0216ae92f33f4813690b4f7a2cb2424a1b0b14a379a5af79a8cf45eaec",
+   "b37e72329270e05a856ecbfd72064e0c4c89f31839a30611d0013b7cb58a8a48"
+  ]
+ },
+ "dodge-back-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "dbb94d37c5d9f6c5718c3c18937f1a4defd2e9827838ff3eb485685a49d5b361",
+   "dbb94d37c5d9f6c5718c3c18937f1a4defd2e9827838ff3eb485685a49d5b361",
+   "75fe88eba7ea66afded21f89636d4f1d662be3263c9e34b86cb5ecefead1ef29"
+  ]
+ },
+ "dodge-front": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 34,
+  "maxBootCm": 0.00027789257001131773,
+  "poseDigests": [
+   "70c323c52328663babaf7c0a80cd0a354647d4e0a654b94c78180cda2664ae4a",
+   "70c323c52328663babaf7c0a80cd0a354647d4e0a654b94c78180cda2664ae4a",
+   "93eb087c407a896788e49fc363a6698eb978a77e6dd982c20f42b71db3738759"
+  ]
+ },
+ "dodge-front-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "5b3d2e4d0a34cd61aa75e3c392219fa3fdb66c429874d290b30b53f65c5ceb88",
+   "5b3d2e4d0a34cd61aa75e3c392219fa3fdb66c429874d290b30b53f65c5ceb88",
+   "c067db975b247de5293fed4cb3cc728e2634c95e7c7a22eee2bb493696955542"
+  ]
+ },
+ "dodge-front-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 33,
+  "maxBootCm": 0.0003516576252877712,
+  "poseDigests": [
+   "3d415ffe9bd51c53b49463a02f28de5b86edbfc06c9bc0262daee1101f81abf7",
+   "3d415ffe9bd51c53b49463a02f28de5b86edbfc06c9bc0262daee1101f81abf7",
+   "eeec1009d4f6e5724e051393723dc8c625d9d2687e8d159c33be0d4145ba8cd7"
+  ]
+ },
+ "dodge-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "cc963d1dcda6cee547ca359b89adbae5440a98a282a6f2445a056edf1c506d38",
+   "cc963d1dcda6cee547ca359b89adbae5440a98a282a6f2445a056edf1c506d38",
+   "3a4387c5c26b2864299948ffcba2bb43a6b184114a075fd08fe85c91f1c40b50"
+  ]
+ },
+ "dodge-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 33,
+  "maxBootCm": 0.0003452301025390625,
+  "poseDigests": [
+   "803d8b22979e3a29ea2f3928315fc0d38ae90fc584f30cc9301671b67780a096",
+   "803d8b22979e3a29ea2f3928315fc0d38ae90fc584f30cc9301671b67780a096",
+   "0ff9a5bd0e3d0534d8625022296348b2d48c704a79793810e280c979f2767bd1"
+  ]
+ },
+ "hang": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "d526a043340acddd3da8095395106270eb6826f7f713d90fe373dc06ab8399b7",
+   "d526a043340acddd3da8095395106270eb6826f7f713d90fe373dc06ab8399b7",
+   "e17ff45fd4bf2eb7d09085071cfe3ce94dc946bd0cc3adb2be05c1254bbc32ca"
+  ]
+ },
+ "jump-run-back": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "606aaebc5c6799a89b629bb5f2b2b334477f185409459ac23963ec76ff07f31e",
+   "606aaebc5c6799a89b629bb5f2b2b334477f185409459ac23963ec76ff07f31e",
+   "cb3da83154c034635b3b34625b943d5203e0c084ca0c618a507adc5680cc653e"
+  ]
+ },
+ "jump-run-back-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "3335bde3c37ec914314d58cfca4cf941ac7b9a97cd617c4e540dab81cf64e7fe",
+   "3335bde3c37ec914314d58cfca4cf941ac7b9a97cd617c4e540dab81cf64e7fe",
+   "e9ee683e0dd7d88045db2e728e5404d08329d197c52c9f9526a761dc95b92d61"
+  ]
+ },
+ "jump-run-back-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "7ec2357d40478cad6737aadf8d4b66c5d65249b147cc4845b951ea8844b50d41",
+   "7ec2357d40478cad6737aadf8d4b66c5d65249b147cc4845b951ea8844b50d41",
+   "ff08dcd53c9d23c89864b606e14d25a062c16d7d97410f18d9ff86e58b13c893"
+  ]
+ },
+ "jump-run-front": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "cbdeafa105dd2017928935f6aef53c9b9d00be4fb705b70ee8a0f694f2396b06",
+   "cbdeafa105dd2017928935f6aef53c9b9d00be4fb705b70ee8a0f694f2396b06",
+   "b125706c37ce267c051bf0ce71ec3880b53ca9c839636bc211d211cb3611326b"
+  ]
+ },
+ "jump-run-front-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "1e5cf6f404a42c8904d0026b7fb930d186d2c868cb36e9d974966f41dcf0c33a",
+   "1e5cf6f404a42c8904d0026b7fb930d186d2c868cb36e9d974966f41dcf0c33a",
+   "5aef4749b1b6067e996e734cfb73849e9fc845e8bbd0a627d58d7e762d87a963"
+  ]
+ },
+ "jump-run-front-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "55e18414fd114d19cfcbe753e3897639ebb63871fb6c21fde101c42678b17cba",
+   "55e18414fd114d19cfcbe753e3897639ebb63871fb6c21fde101c42678b17cba",
+   "d7d69ba735ac496266577ce37153bc3260a062751ef5490d68427a48feb07ecc"
+  ]
+ },
+ "jump-run-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "fb41eba429d8307226476de65673edfe99737afc384a70be7e8afe3e78c8d684",
+   "fb41eba429d8307226476de65673edfe99737afc384a70be7e8afe3e78c8d684",
+   "d96727d2ef2583a052aa864af794722d4d37eec48602c2f2e0e4f7f3de4137a9"
+  ]
+ },
+ "jump-run-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "b229e14fdbacaa18122a69f4feee6be58c7ca6bbf70eeb06d4ec28457ba469fc",
+   "b229e14fdbacaa18122a69f4feee6be58c7ca6bbf70eeb06d4ec28457ba469fc",
+   "4a833e6eb6af4d0989c6d611f61f7a2b123bf74ea31b50a321dfffef98cd5fc9"
+  ]
+ },
+ "jump-up": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "2aa25c917c88da73e90eee2f21f460c1613d4f274fb865be6266f6508be4dcbe",
+   "2aa25c917c88da73e90eee2f21f460c1613d4f274fb865be6266f6508be4dcbe",
+   "aaf56bf0e92f39e8a16e0d3488761a5b566c9635d6aee0a47184f7e92db4ee8a"
+  ]
+ },
+ "jump-walk-back": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "05c084703c1efd861651c134af61f0ca30ae4a7c7da3e748614f24d0bc9e7c16",
+   "05c084703c1efd861651c134af61f0ca30ae4a7c7da3e748614f24d0bc9e7c16",
+   "5995885f169bf64e9a49f5e3d9aa7696b5bd1842d689219a1b701aeeea615e0d"
+  ]
+ },
+ "jump-walk-back-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "0b98a571ac8cb62818ed66ab323dd329fad6a34f0520680e520234ec15d3f003",
+   "0b98a571ac8cb62818ed66ab323dd329fad6a34f0520680e520234ec15d3f003",
+   "de5e84c356cc1a1f05d296f4d0eeeccd7d7dab834c3139ae79707d62bc91c1a4"
+  ]
+ },
+ "jump-walk-back-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "f63e76c74f074785caa9e0d1b2679248b970aec98fc8116a09d3253470d943a9",
+   "f63e76c74f074785caa9e0d1b2679248b970aec98fc8116a09d3253470d943a9",
+   "d208ee1d1adead847d9e5aac8bb5f21950172092848452790e0f0cfa4df8e337"
+  ]
+ },
+ "jump-walk-front": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "232cdea9b6d039010dc2b5b8d84ed0ba91d02f9593fe59a127d477a02ac37481",
+   "232cdea9b6d039010dc2b5b8d84ed0ba91d02f9593fe59a127d477a02ac37481",
+   "2121a6f8c654be2ceb166d4cc464d0c1e6984a70510bc3cad3ec8cc121508ad6"
+  ]
+ },
+ "jump-walk-front-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "f1a8bf89d6c27236ebe0a1ea86a0eae475d2d61b1ca7bd46aae1fb9da25e1476",
+   "f1a8bf89d6c27236ebe0a1ea86a0eae475d2d61b1ca7bd46aae1fb9da25e1476",
+   "7c47466037cbebaf8db52dcd68505b89c57bd62475f1b15d5b23926df1900fdc"
+  ]
+ },
+ "jump-walk-front-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "b2a2356b256114a99b72b49256331626ba1fe93068ffa60c7affbdf6c410cc2a",
+   "b2a2356b256114a99b72b49256331626ba1fe93068ffa60c7affbdf6c410cc2a",
+   "47cb5fc0e71b816fdb46e20b04de553b1ca0f66d4d36af484dc6e9baa5b8336d"
+  ]
+ },
+ "jump-walk-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "2c1bfb43ef1ce2117af5bcbf09d0085f70b8b9d00e0228e7ca079b7abab95971",
+   "2c1bfb43ef1ce2117af5bcbf09d0085f70b8b9d00e0228e7ca079b7abab95971",
+   "190b35c32fe873c7f33417f440fbcc47ca2582b5d1fc42fa8f8a9f1526f03dd5"
+  ]
+ },
+ "jump-walk-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "d35a366f0b30cf1635750e50e98fb79829e7757a2724f6d08ccc081262863554",
+   "d35a366f0b30cf1635750e50e98fb79829e7757a2724f6d08ccc081262863554",
+   "ced6ae0c37fb29dc486882444f4f5ec18b03e329b0ff0ebbb8415f937d9f6822"
+  ]
+ },
+ "lower": {
+  "samples": 720,
+  "factColumns": 24,
+  "eyes": "9e2813d897f68fd2b72c0d956fc589706049cdecece0665de1efb8818dd6946e",
+  "bootSites": 15840,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "42c2e68e66b2802e5bae1c09e9f31bffd8db2d49660c6ebe41bf2885c8ea2b67",
+   "42c2e68e66b2802e5bae1c09e9f31bffd8db2d49660c6ebe41bf2885c8ea2b67",
+   "429186f1695ec782269a475e133974b7d7d1cea770196abd0fb2f5b70f7287b9"
+  ]
+ },
+ "pull-up": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "d3cf60ec5aa2ca5018c472cf0d22b3906d73affc7c4aa3397d729888a773d4b6",
+   "d3cf60ec5aa2ca5018c472cf0d22b3906d73affc7c4aa3397d729888a773d4b6",
+   "4eb5ca7d8695b8fc76a8510bec5cc4b879c07eef6b38614fca0f9813bd18b9be"
+  ]
+ },
+ "sneak-back": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "cbee61a93b5e77d2358af8c5aefdd3f36cce4fc4bc905371802386f521fb9a91",
+   "5b2b4ffbfba4bda9055186839f0bbba4aadb4f7d0ffff032202d6ce602457128",
+   "05e3074637e4c404afa7154a690fecb274cac0912c91797897e0ba2108a36ddb"
+  ],
+  "bodyVsFormerSolver": [],
+  "bodyVsUpdatedSolver": [],
+  "solverBeforeMotion": "cbee61a93b5e77d2358af8c5aefdd3f36cce4fc4bc905371802386f521fb9a91",
+  "moving": [
+   [
+    175,
+    541
+   ]
+  ],
+  "different": [
+   [
+    0,
+    41
+   ],
+   [
+    63,
+    127
+   ],
+   [
+    292,
+    554
+   ],
+   [
+    556,
+    559
+   ],
+   [
+    561,
+    561
+   ],
+   [
+    563,
+    563
+   ],
+   [
+    565,
+    565
+   ],
+   [
+    568,
+    568
+   ],
+   [
+    572,
+    572
+   ],
+   [
+    576,
+    577
+   ],
+   [
+    579,
+    579
+   ],
+   [
+    581,
+    839
+   ]
+  ],
+  "beforePeak": [
+   [
+    175,
+    275
+   ]
+  ],
+  "crest": {
+   "first": 349,
+   "last": 382,
+   "previous": {
+    "shield": {
+     "profileAngle": 32.42164206180432,
+     "totalDegrees3D": 34.33555477473602,
+     "peakStep": 1.5917998065283143,
+     "reversals": 0,
+     "extremes": []
+    },
+    "sword": {
+     "profileAngle": 37.90252466554654,
+     "totalDegrees3D": 42.940838824069125,
+     "peakStep": 2.4869768061449133,
+     "reversals": 0,
+     "extremes": []
+    },
+    "bladeDegrees": 21.988014685540392
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 2.6598726750137764,
+     "totalDegrees3D": 13.385346945126278,
+     "peakStep": 0.6235839576016212,
+     "reversals": 1,
+     "extremes": [
+      364
+     ]
+    },
+    "sword": {
+     "profileAngle": 4.196287825162315,
+     "totalDegrees3D": 8.527058863072435,
+     "peakStep": 0.413218774323474,
+     "reversals": 1,
+     "extremes": [
+      366
+     ]
+    },
+    "bladeDegrees": 3.971221322557497
+   }
+  },
+  "through": {
+   "first": 250,
+   "last": 479,
+   "previous": {
+    "shield": {
+     "profileAngle": 40.89037088021767,
+     "totalDegrees3D": 147.74971185274097,
+     "peakStep": 1.7673269015366857,
+     "reversals": 4,
+     "extremes": [
+      308,
+      349,
+      385,
+      418
+     ]
+    },
+    "sword": {
+     "profileAngle": 40.32471161771495,
+     "totalDegrees3D": 146.31981854524736,
+     "peakStep": 2.4869768061449133,
+     "reversals": 4,
+     "extremes": [
+      308,
+      344,
+      383,
+      423
+     ]
+    },
+    "bladeDegrees": 28.25223681263033
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 19.866735698226986,
+     "totalDegrees3D": 99.35465638520631,
+     "peakStep": 1.1331752620114137,
+     "reversals": 4,
+     "extremes": [
+      300,
+      364,
+      428,
+      444
+     ]
+    },
+    "sword": {
+     "profileAngle": 21.14634788781476,
+     "totalDegrees3D": 88.47205583158924,
+     "peakStep": 1.1999069910066178,
+     "reversals": 4,
+     "extremes": [
+      312,
+      344,
+      366,
+      431
+     ]
+    },
+    "bladeDegrees": 31.339728275085136
+   }
+  }
+ },
+ "sneak-back-left": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "bf85d949e785c39ad1396abddba3d91ffcc69191e6dd48dfd63334b9c12ca296",
+   "86175ade6a3d8ade02757529ef64bffd28241c3447c2a4fe025f204e326d024e",
+   "ee7d37dbdbcc1554a15818b2d524db484d66f106349a263a964121f1a4d79e47"
+  ],
+  "bodyVsFormerSolver": [],
+  "bodyVsUpdatedSolver": [],
+  "solverBeforeMotion": "bf85d949e785c39ad1396abddba3d91ffcc69191e6dd48dfd63334b9c12ca296",
+  "moving": [
+   [
+    175,
+    541
+   ]
+  ],
+  "different": [
+   [
+    0,
+    41
+   ],
+   [
+    63,
+    127
+   ],
+   [
+    292,
+    839
+   ]
+  ],
+  "beforePeak": [
+   [
+    175,
+    275
+   ]
+  ],
+  "crest": {
+   "first": 349,
+   "last": 382,
+   "previous": {
+    "shield": {
+     "profileAngle": 39.01032071532943,
+     "totalDegrees3D": 39.68482604427645,
+     "peakStep": 2.2528275734218894,
+     "reversals": 0,
+     "extremes": []
+    },
+    "sword": {
+     "profileAngle": 35.35335100583143,
+     "totalDegrees3D": 48.22604740975267,
+     "peakStep": 3.9284208701400414,
+     "reversals": 0,
+     "extremes": []
+    },
+    "bladeDegrees": 21.012210747396836
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 5.726436055776173,
+     "totalDegrees3D": 19.0412785181245,
+     "peakStep": 0.9347995127321885,
+     "reversals": 1,
+     "extremes": [
+      367
+     ]
+    },
+    "sword": {
+     "profileAngle": 4.620556394689331,
+     "totalDegrees3D": 12.79651632834107,
+     "peakStep": 0.6425613514412235,
+     "reversals": 0,
+     "extremes": []
+    },
+    "bladeDegrees": 1.6396208439851137
+   }
+  },
+  "through": {
+   "first": 250,
+   "last": 479,
+   "previous": {
+    "shield": {
+     "profileAngle": 46.65439444074567,
+     "totalDegrees3D": 176.9901625801677,
+     "peakStep": 2.2528275734218894,
+     "reversals": 6,
+     "extremes": [
+      288,
+      325,
+      350,
+      382,
+      417,
+      459
+     ]
+    },
+    "sword": {
+     "profileAngle": 42.740986138925436,
+     "totalDegrees3D": 229.10175719284516,
+     "peakStep": 4.205734869833961,
+     "reversals": 6,
+     "extremes": [
+      292,
+      320,
+      353,
+      383,
+      407,
+      452
+     ]
+    },
+    "bladeDegrees": 34.10802343616869
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 21.073117108919078,
+     "totalDegrees3D": 119.60482104279805,
+     "peakStep": 1.8448954131185897,
+     "reversals": 6,
+     "extremes": [
+      288,
+      312,
+      347,
+      367,
+      429,
+      459
+     ]
+    },
+    "sword": {
+     "profileAngle": 17.843908056401936,
+     "totalDegrees3D": 117.1186390490433,
+     "peakStep": 1.8240700401367056,
+     "reversals": 6,
+     "extremes": [
+      293,
+      311,
+      335,
+      380,
+      401,
+      454
+     ]
+    },
+    "bladeDegrees": 19.005437736485007
+   }
+  }
+ },
+ "sneak-back-right": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "7bcbf02e487411c94a238476bb795107aea6738ea8b9041378a22af0004eaa2c",
+   "7ad3578bd5e8328ed4c2ab8496ce9af636d3337b86660ab6b7ec162814ae5634",
+   "43286e5f98e50bf3d01e70dd9f4e4e4096062270a02a5d1c05fa0e2f2df771ae"
+  ],
+  "bodyVsFormerSolver": [],
+  "bodyVsUpdatedSolver": [],
+  "solverBeforeMotion": "7bcbf02e487411c94a238476bb795107aea6738ea8b9041378a22af0004eaa2c",
+  "moving": [
+   [
+    175,
+    541
+   ]
+  ],
+  "different": [
+   [
+    0,
+    41
+   ],
+   [
+    63,
+    127
+   ],
+   [
+    292,
+    839
+   ]
+  ],
+  "beforePeak": [
+   [
+    175,
+    275
+   ]
+  ],
+  "crest": {
+   "first": 349,
+   "last": 382,
+   "previous": {
+    "shield": {
+     "profileAngle": 37.10402511412971,
+     "totalDegrees3D": 41.54350874311931,
+     "peakStep": 2.241213941895516,
+     "reversals": 0,
+     "extremes": []
+    },
+    "sword": {
+     "profileAngle": 34.51132746323613,
+     "totalDegrees3D": 36.838552388135625,
+     "peakStep": 2.684062915209289,
+     "reversals": 0,
+     "extremes": []
+    },
+    "bladeDegrees": 17.97799640054471
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 5.332476431448853,
+     "totalDegrees3D": 18.967088066830403,
+     "peakStep": 0.9457237187587151,
+     "reversals": 0,
+     "extremes": []
+    },
+    "sword": {
+     "profileAngle": 8.3838417789255,
+     "totalDegrees3D": 12.738707320872154,
+     "peakStep": 0.6738530243009621,
+     "reversals": 1,
+     "extremes": [
+      369
+     ]
+    },
+    "bladeDegrees": 6.145124254658455
+   }
+  },
+  "through": {
+   "first": 250,
+   "last": 479,
+   "previous": {
+    "shield": {
+     "profileAngle": 47.670675538256546,
+     "totalDegrees3D": 217.81239950304283,
+     "peakStep": 2.785446423249572,
+     "reversals": 6,
+     "extremes": [
+      293,
+      320,
+      354,
+      383,
+      406,
+      452
+     ]
+    },
+    "sword": {
+     "profileAngle": 37.184201987834314,
+     "totalDegrees3D": 141.05271574001222,
+     "peakStep": 2.684062915209289,
+     "reversals": 6,
+     "extremes": [
+      283,
+      324,
+      350,
+      382,
+      417,
+      453
+     ]
+    },
+    "bladeDegrees": 21.800009878884126
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 23.58062513608188,
+     "totalDegrees3D": 126.80565164515852,
+     "peakStep": 1.6198937221441516,
+     "reversals": 4,
+     "extremes": [
+      295,
+      315,
+      336,
+      451
+     ]
+    },
+    "sword": {
+     "profileAngle": 15.183943416139666,
+     "totalDegrees3D": 97.82420500620506,
+     "peakStep": 1.5525990389705817,
+     "reversals": 6,
+     "extremes": [
+      283,
+      315,
+      349,
+      369,
+      411,
+      425
+     ]
+    },
+    "bladeDegrees": 26.63426760680612
+   }
+  }
+ },
+ "sneak-front": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "35b0f4c0379a9543fa18af467bf6e81a35c100598b367a4ef9d8d54dcb0baf3d",
+   "318890e3999e64c8f8ef0a7fd1d26fa98ee9d1061e512b61bd6cec1469811106",
+   "557012b6e100c00bf1c0e5cca307a5e9ebbdde0c94261440b9b75eb161d50e74"
+  ],
+  "bodyVsFormerSolver": [],
+  "bodyVsUpdatedSolver": [],
+  "solverBeforeMotion": "35b0f4c0379a9543fa18af467bf6e81a35c100598b367a4ef9d8d54dcb0baf3d",
+  "moving": [
+   [
+    175,
+    547
+   ]
+  ],
+  "different": [
+   [
+    0,
+    41
+   ],
+   [
+    63,
+    127
+   ],
+   [
+    278,
+    839
+   ]
+  ],
+  "beforePeak": [
+   [
+    175,
+    263
+   ]
+  ],
+  "crest": {
+   "first": 349,
+   "last": 382,
+   "previous": {
+    "shield": {
+     "profileAngle": 32.58218863544094,
+     "totalDegrees3D": 41.56531170446891,
+     "peakStep": 2.1332514344520703,
+     "reversals": 1,
+     "extremes": [
+      374
+     ]
+    },
+    "sword": {
+     "profileAngle": 28.807974871576867,
+     "totalDegrees3D": 37.20428127610935,
+     "peakStep": 2.237002869352291,
+     "reversals": 1,
+     "extremes": [
+      373
+     ]
+    },
+    "bladeDegrees": 14.133393020453354
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 4.618808898063591,
+     "totalDegrees3D": 14.089320198849627,
+     "peakStep": 0.604908019766487,
+     "reversals": 0,
+     "extremes": []
+    },
+    "sword": {
+     "profileAngle": 7.387366848849725,
+     "totalDegrees3D": 11.952779250389607,
+     "peakStep": 0.5597827930561622,
+     "reversals": 1,
+     "extremes": [
+      361
+     ]
+    },
+    "bladeDegrees": 5.240631020281143
+   }
+  },
+  "through": {
+   "first": 250,
+   "last": 479,
+   "previous": {
+    "shield": {
+     "profileAngle": 52.63418506431461,
+     "totalDegrees3D": 152.39630399725814,
+     "peakStep": 2.1332514344520703,
+     "reversals": 7,
+     "extremes": [
+      269,
+      294,
+      319,
+      335,
+      374,
+      427,
+      457
+     ]
+    },
+    "sword": {
+     "profileAngle": 47.20415640890207,
+     "totalDegrees3D": 244.58525827110572,
+     "peakStep": 4.350941908423656,
+     "reversals": 9,
+     "extremes": [
+      264,
+      276,
+      288,
+      301,
+      316,
+      340,
+      373,
+      408,
+      460
+     ]
+    },
+    "bladeDegrees": 33.38053467262445
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 34.95001752205703,
+     "totalDegrees3D": 104.81061265794278,
+     "peakStep": 1.2871009098057409,
+     "reversals": 3,
+     "extremes": [
+      269,
+      288,
+      351
+     ]
+    },
+    "sword": {
+     "profileAngle": 55.88794787741985,
+     "totalDegrees3D": 188.94901865348385,
+     "peakStep": 4.252597378806803,
+     "reversals": 7,
+     "extremes": [
+      264,
+      276,
+      288,
+      320,
+      361,
+      393,
+      461
+     ]
+    },
+    "bladeDegrees": 23.939901964457675
+   }
+  }
+ },
+ "sneak-front-left": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "e70f15a0cfb941043cf4afbd996657e481160c7627b230bb7134bf2314d98d94",
+   "de13bc1d55fec5bfed1e8b105fc69fe2d94fdd9a58737617da0ab68cd658c482",
+   "7bea0db34b46182cbbc3fe02ee30bd507ce76615e38e1796e1c713020c31af67"
+  ],
+  "bodyVsFormerSolver": [
+   [
+    338,
+    350
+   ],
+   [
+    389,
+    410
+   ],
+   [
+    607,
+    615
+   ]
+  ],
+  "bodyVsUpdatedSolver": [],
+  "solverBeforeMotion": "da233300fc55f0c26df806f83188ae746514de5de478196c4cd0fdb8af2a7b68",
+  "moving": [
+   [
+    175,
+    547
+   ]
+  ],
+  "different": [
+   [
+    0,
+    41
+   ],
+   [
+    63,
+    127
+   ],
+   [
+    280,
+    839
+   ]
+  ],
+  "beforePeak": [
+   [
+    175,
+    265
+   ]
+  ],
+  "crest": {
+   "first": 349,
+   "last": 382,
+   "previous": {
+    "shield": {
+     "profileAngle": 42.79852031254025,
+     "totalDegrees3D": 51.11482976981803,
+     "peakStep": 2.1427427667036993,
+     "reversals": 0,
+     "extremes": []
+    },
+    "sword": {
+     "profileAngle": 41.37226978259923,
+     "totalDegrees3D": 58.54704451619493,
+     "peakStep": 2.88194300815809,
+     "reversals": 1,
+     "extremes": [
+      355
+     ]
+    },
+    "bladeDegrees": 29.071921149995347
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 6.603182403953856,
+     "totalDegrees3D": 19.020504540965405,
+     "peakStep": 1.0115159271590755,
+     "reversals": 1,
+     "extremes": [
+      361
+     ]
+    },
+    "sword": {
+     "profileAngle": 4.516191597802852,
+     "totalDegrees3D": 13.433462976446929,
+     "peakStep": 0.9454238793002082,
+     "reversals": 0,
+     "extremes": []
+    },
+    "bladeDegrees": 1.5059985688031787
+   }
+  },
+  "through": {
+   "first": 250,
+   "last": 479,
+   "previous": {
+    "shield": {
+     "profileAngle": 57.633936350736214,
+     "totalDegrees3D": 234.6879976686588,
+     "peakStep": 2.488361157102611,
+     "reversals": 6,
+     "extremes": [
+      286,
+      326,
+      353,
+      385,
+      423,
+      452
+     ]
+    },
+    "sword": {
+     "profileAngle": 67.05577727142044,
+     "totalDegrees3D": 327.3737504673129,
+     "peakStep": 5.31339109192764,
+     "reversals": 6,
+     "extremes": [
+      286,
+      320,
+      355,
+      384,
+      412,
+      452
+     ]
+    },
+    "bladeDegrees": 46.950845660092995
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 25.654040813367192,
+     "totalDegrees3D": 140.9196825021085,
+     "peakStep": 2.150967530299666,
+     "reversals": 4,
+     "extremes": [
+      283,
+      361,
+      412,
+      429
+     ]
+    },
+    "sword": {
+     "profileAngle": 28.941734715395004,
+     "totalDegrees3D": 148.09606613201078,
+     "peakStep": 2.2897952659159904,
+     "reversals": 6,
+     "extremes": [
+      290,
+      307,
+      329,
+      357,
+      396,
+      453
+     ]
+    },
+    "bladeDegrees": 30.898802781962402
+   }
+  }
+ },
+ "sneak-front-right": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "f62a0ed7cef2427e1ce469dd5841d39629dbf7bc134830052ff33a6444837d4e",
+   "cd9de5f76696575f50cc48bc4456738e6ad597718ea56cd8013b82bb2f921b5e",
+   "832fec2ec19274f6917eed065ecf788cbeb636090b4fd5d845f1619686a1d0b1"
+  ],
+  "bodyVsFormerSolver": [
+   [
+    365,
+    381
+   ],
+   [
+    607,
+    615
+   ]
+  ],
+  "bodyVsUpdatedSolver": [],
+  "solverBeforeMotion": "f962665e14d2d9ac8afbde9416a8d84e3f4b8fcfa9adec59232a02f215ede5c2",
+  "moving": [
+   [
+    175,
+    547
+   ]
+  ],
+  "different": [
+   [
+    0,
+    41
+   ],
+   [
+    63,
+    127
+   ],
+   [
+    280,
+    839
+   ]
+  ],
+  "beforePeak": [
+   [
+    175,
+    265
+   ]
+  ],
+  "crest": {
+   "first": 349,
+   "last": 382,
+   "previous": {
+    "shield": {
+     "profileAngle": 51.82317990077537,
+     "totalDegrees3D": 57.98606331848256,
+     "peakStep": 2.538948148657569,
+     "reversals": 0,
+     "extremes": []
+    },
+    "sword": {
+     "profileAngle": 35.67708722941213,
+     "totalDegrees3D": 49.316087865717925,
+     "peakStep": 1.927310021874294,
+     "reversals": 1,
+     "extremes": [
+      354
+     ]
+    },
+    "bladeDegrees": 25.780505236426933
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 6.295807730728402,
+     "totalDegrees3D": 17.726346056277514,
+     "peakStep": 1.0887665399491868,
+     "reversals": 1,
+     "extremes": [
+      361
+     ]
+    },
+    "sword": {
+     "profileAngle": 3.675166630078202,
+     "totalDegrees3D": 10.792233704289025,
+     "peakStep": 0.6594311118158596,
+     "reversals": 0,
+     "extremes": []
+    },
+    "bladeDegrees": 1.283588659292846
+   }
+  },
+  "through": {
+   "first": 250,
+   "last": 479,
+   "previous": {
+    "shield": {
+     "profileAngle": 66.93505336546562,
+     "totalDegrees3D": 273.89893146565436,
+     "peakStep": 2.738240143087574,
+     "reversals": 6,
+     "extremes": [
+      286,
+      326,
+      352,
+      386,
+      422,
+      451
+     ]
+    },
+    "sword": {
+     "profileAngle": 51.92857775368126,
+     "totalDegrees3D": 237.35706372144108,
+     "peakStep": 2.6886807392719776,
+     "reversals": 6,
+     "extremes": [
+      287,
+      319,
+      354,
+      385,
+      411,
+      453
+     ]
+    },
+    "bladeDegrees": 37.74476214306942
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 27.752880064106083,
+     "totalDegrees3D": 156.64345241971438,
+     "peakStep": 2.511854924650504,
+     "reversals": 4,
+     "extremes": [
+      284,
+      361,
+      412,
+      428
+     ]
+    },
+    "sword": {
+     "profileAngle": 25.559842688694367,
+     "totalDegrees3D": 116.94610523110927,
+     "peakStep": 1.6524645037428418,
+     "reversals": 6,
+     "extremes": [
+      294,
+      308,
+      331,
+      358,
+      396,
+      453
+     ]
+    },
+    "bladeDegrees": 29.439614906028865
+   }
+  }
+ },
+ "sneak-left": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "a456d646ddd2ed73afc69201da0208f4df5d51e3fbd33e65a9953361ce56e77c",
+   "19ca1066212e2f114d46e832f03f9ba09dcb3d0d735809e39591e96d36dc3f4d",
+   "a33accb68d84314fe1f5928a43062b2d653dc954568e8096492263cc829bffec"
+  ],
+  "bodyVsFormerSolver": [
+   [
+    355,
+    367
+   ],
+   [
+    399,
+    419
+   ]
+  ],
+  "bodyVsUpdatedSolver": [],
+  "solverBeforeMotion": "82b0ea809b71c9b9922075a597c77564da13d3f90c22fd8d685e19b3d2ad911e",
+  "moving": [
+   [
+    175,
+    542
+   ]
+  ],
+  "different": [
+   [
+    0,
+    41
+   ],
+   [
+    63,
+    127
+   ],
+   [
+    290,
+    839
+   ]
+  ],
+  "beforePeak": [
+   [
+    175,
+    273
+   ]
+  ],
+  "crest": {
+   "first": 349,
+   "last": 382,
+   "previous": {
+    "shield": {
+     "profileAngle": 5.510881164908973,
+     "totalDegrees3D": 16.629114973320096,
+     "peakStep": 0.8979169860902226,
+     "reversals": 1,
+     "extremes": [
+      361
+     ]
+    },
+    "sword": {
+     "profileAngle": 12.336123899257128,
+     "totalDegrees3D": 46.82133249855316,
+     "peakStep": 6.7332129164533185,
+     "reversals": 0,
+     "extremes": []
+    },
+    "bladeDegrees": 4.799226835802557
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 5.143827767532137,
+     "totalDegrees3D": 8.849413448736268,
+     "peakStep": 0.47523788977878156,
+     "reversals": 0,
+     "extremes": []
+    },
+    "sword": {
+     "profileAngle": 4.109537700975999,
+     "totalDegrees3D": 12.640118761245036,
+     "peakStep": 1.3288609035773946,
+     "reversals": 1,
+     "extremes": [
+      372
+     ]
+    },
+    "bladeDegrees": 3.120303111225951
+   }
+  },
+  "through": {
+   "first": 250,
+   "last": 479,
+   "previous": {
+    "shield": {
+     "profileAngle": 23.825735548593645,
+     "totalDegrees3D": 87.74439967233073,
+     "peakStep": 1.150268938787141,
+     "reversals": 3,
+     "extremes": [
+      314,
+      361,
+      437
+     ]
+    },
+    "sword": {
+     "profileAngle": 34.65719969311463,
+     "totalDegrees3D": 213.25359913814665,
+     "peakStep": 6.7332129164533185,
+     "reversals": 4,
+     "extremes": [
+      281,
+      328,
+      343,
+      394
+     ]
+    },
+    "bladeDegrees": 16.051965071784252
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 16.756364457072436,
+     "totalDegrees3D": 71.12439268611105,
+     "peakStep": 0.9002960665010923,
+     "reversals": 4,
+     "extremes": [
+      356,
+      408,
+      420,
+      440
+     ]
+    },
+    "sword": {
+     "profileAngle": 17.01089371986621,
+     "totalDegrees3D": 133.93401539477478,
+     "peakStep": 2.644185070112586,
+     "reversals": 6,
+     "extremes": [
+      281,
+      319,
+      341,
+      355,
+      372,
+      393
+     ]
+    },
+    "bladeDegrees": 22.0172730817456
+   }
+  }
+ },
+ "sneak-right": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "a9aebe1b1cd6e9485c9312aa53c1da46cf5d694654dfba7c8eee001f7e388ae4",
+   "095919867ecdd96b3ff5910407d7c2abd22c75071e09dc39e7e8338c63b80373",
+   "529a605ec9997fa95266f8cab6e4acb0313c391fded9157507c75942ffa23552"
+  ],
+  "bodyVsFormerSolver": [
+   [
+    355,
+    367
+   ],
+   [
+    399,
+    419
+   ]
+  ],
+  "bodyVsUpdatedSolver": [],
+  "solverBeforeMotion": "fdcf897e3fe57d92b18916b954c89c46ae4b358251d56d5176812307d65dd730",
+  "moving": [
+   [
+    175,
+    542
+   ]
+  ],
+  "different": [
+   [
+    0,
+    41
+   ],
+   [
+    63,
+    127
+   ],
+   [
+    290,
+    839
+   ]
+  ],
+  "beforePeak": [
+   [
+    175,
+    273
+   ]
+  ],
+  "crest": {
+   "first": 349,
+   "last": 382,
+   "previous": {
+    "shield": {
+     "profileAngle": 11.799596293354357,
+     "totalDegrees3D": 13.981934621376842,
+     "peakStep": 0.7534826974724331,
+     "reversals": 0,
+     "extremes": []
+    },
+    "sword": {
+     "profileAngle": 5.1344338011241355,
+     "totalDegrees3D": 15.406286453255305,
+     "peakStep": 1.0495426211744958,
+     "reversals": 1,
+     "extremes": [
+      361
+     ]
+    },
+    "bladeDegrees": 1.3720869123335433
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 6.377689622806386,
+     "totalDegrees3D": 9.385188987474846,
+     "peakStep": 0.493246951108354,
+     "reversals": 0,
+     "extremes": []
+    },
+    "sword": {
+     "profileAngle": 4.488878765327662,
+     "totalDegrees3D": 7.105549324183647,
+     "peakStep": 0.44161195468479325,
+     "reversals": 0,
+     "extremes": []
+    },
+    "bladeDegrees": 2.476073801178387
+   }
+  },
+  "through": {
+   "first": 250,
+   "last": 479,
+   "previous": {
+    "shield": {
+     "profileAngle": 35.804463514291534,
+     "totalDegrees3D": 91.4718073760508,
+     "peakStep": 1.5241754315150948,
+     "reversals": 2,
+     "extremes": [
+      392,
+      439
+     ]
+    },
+    "sword": {
+     "profileAngle": 20.20667947855442,
+     "totalDegrees3D": 68.43616156030134,
+     "peakStep": 1.0683220399084703,
+     "reversals": 3,
+     "extremes": [
+      289,
+      315,
+      361
+     ]
+    },
+    "bladeDegrees": 16.50250270644574
+   },
+   "current": {
+    "shield": {
+     "profileAngle": 16.86611286239412,
+     "totalDegrees3D": 90.26769942264542,
+     "peakStep": 1.6654895922174722,
+     "reversals": 6,
+     "extremes": [
+      306,
+      338,
+      355,
+      408,
+      419,
+      438
+     ]
+    },
+    "sword": {
+     "profileAngle": 12.831165851654525,
+     "totalDegrees3D": 73.9932908549639,
+     "peakStep": 1.1492619268937123,
+     "reversals": 5,
+     "extremes": [
+      324,
+      344,
+      390,
+      406,
+      420
+     ]
+    },
+    "bladeDegrees": 14.882653029280405
+   }
+  }
+ },
+ "standing-pace": {
+  "samples": 1320,
+  "factColumns": 24,
+  "eyes": "616e1ccbe99a940f92681125c9df8d70f3b5f934ce21279d59bdd3064f1e7143",
+  "bootSites": 29040,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "8f2c70ebb97d0c16ceb7c2c8fb083ae7a5b883188ff9c90f67040c26bf8aebde",
+   "8f2c70ebb97d0c16ceb7c2c8fb083ae7a5b883188ff9c90f67040c26bf8aebde",
+   "45024aa67208756bb8e4acfcd6fc95d752ba86f27621c68f18c87be82c963170"
+  ]
+ },
+ "step-back": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "d1450c3114c92ea9166d45642167d35d6d3a2b9ee0455e96ad9dcb659fb3f143",
+   "d1450c3114c92ea9166d45642167d35d6d3a2b9ee0455e96ad9dcb659fb3f143",
+   "2cb1706b3cd8c89e290a0eb25a46e5b6fefea92e8aa3e3b882850578a0480f82"
+  ]
+ },
+ "step-back-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "d97747f65b609837d3b239362bf910cf836266dc9a003cb0aadfd9410ce88d2b",
+   "d97747f65b609837d3b239362bf910cf836266dc9a003cb0aadfd9410ce88d2b",
+   "2d1640ee20cb87087f138cb7e15d2e3a731759db85903a661dd5c4801838f490"
+  ]
+ },
+ "step-back-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "ee629897fcd724e8246b681118b31ff17190855257f4cada69fb8660aba6206b",
+   "ee629897fcd724e8246b681118b31ff17190855257f4cada69fb8660aba6206b",
+   "ef65f086ea83e9be25fd2bf4f9079089dc56a7dd9e1deeae7395a1497d48f288"
+  ]
+ },
+ "step-front": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "1b45fbc6e0b125f521828ffbfa2645f2ab93838db75e38ef0e2cc9beb17a2db2",
+   "1b45fbc6e0b125f521828ffbfa2645f2ab93838db75e38ef0e2cc9beb17a2db2",
+   "ad14ba0ac6723dd87fca167bacead2948e9ec4b8272e441f771f050101affee6"
+  ]
+ },
+ "step-front-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "177a15efc7ae797225270c76dc5b6261ecdfe794909ed3904fc391050d4642b5",
+   "177a15efc7ae797225270c76dc5b6261ecdfe794909ed3904fc391050d4642b5",
+   "972c696e80dc795fda413ab1473e3f535752c284039788759894b01ae46d55ba"
+  ]
+ },
+ "step-front-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "81bc7b9c67f60bb7b23411fd82886e08c427c737aef1cba5b884e3233120dca8",
+   "81bc7b9c67f60bb7b23411fd82886e08c427c737aef1cba5b884e3233120dca8",
+   "36dac7a2f8f08c6c76f2b0123744b24742e748a35b255dfa707e99aeac2c9dd9"
+  ]
+ },
+ "step-left": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "898da49d403e171e5e20d9daf7d497759bfc1bc5730e29ea1c17d9e9c9e27e2a",
+   "898da49d403e171e5e20d9daf7d497759bfc1bc5730e29ea1c17d9e9c9e27e2a",
+   "537de8479f9305ca50d00feb6332f3c6b9289c91dacde3a0baf54daa049c11c4"
+  ]
+ },
+ "step-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "a6b0693c15bf283a0beb6c69b80507b76a9a91cb703c83563a371be73168c582",
+   "a6b0693c15bf283a0beb6c69b80507b76a9a91cb703c83563a371be73168c582",
+   "f0b3c1f95230ad91c01e8e26a5b9a9679751354aed5c638c099c6b19ce441e14"
+  ]
+ },
+ "stow": {
+  "samples": 720,
+  "factColumns": 24,
+  "eyes": "9e2813d897f68fd2b72c0d956fc589706049cdecece0665de1efb8818dd6946e",
+  "bootSites": 15840,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "f13610890f34591284b9336671e7e9eceec9cfd15872ba637b4f6aad418ac737",
+   "f13610890f34591284b9336671e7e9eceec9cfd15872ba637b4f6aad418ac737",
+   "9403d45bd8b280ecdc2fcda41701295d94ff0fa483498918c3b5b5b997eccee3"
+  ]
+ },
+ "stride-back": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "0d2f21f664e52ef9e2801595360775c94eb872171d082cb32c51ba0e82c5f446",
+   "0d2f21f664e52ef9e2801595360775c94eb872171d082cb32c51ba0e82c5f446",
+   "890b5e1f28e5de854d68bb2eed2de3bc3490542dbbd54a9e1b112ccb62cb9565"
+  ]
+ },
+ "stride-back-left": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "e312208fed68841013cf6f0dbccddafe933b80e9cc7d83febe968dd523f29c9b",
+   "e312208fed68841013cf6f0dbccddafe933b80e9cc7d83febe968dd523f29c9b",
+   "538c7274a6cc58444e77e99af0e5e4a10603f0aad1649f1d1634227dab8a9fcf"
+  ]
+ },
+ "stride-back-right": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "9ad5b419f4c6a6da5e5cd1d2401c6c07254764692c3ec9189781dedc9e10e306",
+   "9ad5b419f4c6a6da5e5cd1d2401c6c07254764692c3ec9189781dedc9e10e306",
+   "e226cee0a8e0c20833c237a707ac0c21240f279aaf25b275f064b57b4e4ef26d"
+  ]
+ },
+ "stride-front": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "ff60ba3b18737a14f8b562fae504661a4380dc4b3af2cb7294efbde973a3aab1",
+   "ff60ba3b18737a14f8b562fae504661a4380dc4b3af2cb7294efbde973a3aab1",
+   "1588854dcd5adf6cdc35c540dd3beb6c726c826024e8e014b5973d56b3e7ca3b"
+  ]
+ },
+ "stride-front-left": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "ff800a3a24be4e5027d5eaad7b05276811caecdc6f14b3a21e129147dbc6710b",
+   "ff800a3a24be4e5027d5eaad7b05276811caecdc6f14b3a21e129147dbc6710b",
+   "665385438f01ed017ee0cb50852de8c23fc367be5ff3ef7c96af277971ad35aa"
+  ]
+ },
+ "stride-front-right": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "66fee3ade2e530067077183fcd55b53f75764d8f1d357f7031357c223916e403",
+   "66fee3ade2e530067077183fcd55b53f75764d8f1d357f7031357c223916e403",
+   "c42158eabcd68443e99127c1e6686f517cc27370b9e337112a6786ba9ee49969"
+  ]
+ },
+ "stride-left": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "9e8e012e742f3212a93842a5eac1d2c2bd56684c95606ebf9dca1adb3d193f86",
+   "9e8e012e742f3212a93842a5eac1d2c2bd56684c95606ebf9dca1adb3d193f86",
+   "219dc47c8095fc19e20e1c25d7942d54a64f8ea3e785d56558e42fd14f33f6c9"
+  ]
+ },
+ "stride-right": {
+  "samples": 840,
+  "factColumns": 24,
+  "eyes": "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65",
+  "bootSites": 18480,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "573875b18b8f16cae3266ea0a4067840536e1c61a9cfb62bf3e300ed32e14002",
+   "573875b18b8f16cae3266ea0a4067840536e1c61a9cfb62bf3e300ed32e14002",
+   "44362586aa529008cd754b6b22c7af52525f56b341f7c8488c809c40bbb44ef7"
+  ]
+ },
+ "turns": {
+  "samples": 960,
+  "factColumns": 24,
+  "eyes": "3dd1b47dd95350a891906a22913dcfd6dd2dcf1c1a297b6b5321c1d66eed9c2c",
+  "bootSites": 21120,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "2dd2af5f7a8c77c0121adfd803cfe122c04f5e00f3ff92d5ad986ba7a203128c",
+   "2dd2af5f7a8c77c0121adfd803cfe122c04f5e00f3ff92d5ad986ba7a203128c",
+   "f4d0a5490b00f2ccedcb2649cccf207472258556f710ea52ff42943c74af72d8"
+  ]
+ },
+ "vault": {
+  "samples": 480,
+  "factColumns": 24,
+  "eyes": "010928b46bb6bf8bb3cee61ac400e2d808ef5064a1eb9e6a83ceb008d68b80a7",
+  "bootSites": 10560,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "c5768395e5e892c3f76273b07eb61ed78dcfe9bb2bef1e38f382fa2022d5ba20",
+   "c5768395e5e892c3f76273b07eb61ed78dcfe9bb2bef1e38f382fa2022d5ba20",
+   "9f0ce52f92780c1877d7cda0693c610fe8e85425f93603662b224bb01824a80f"
+  ]
+ },
+ "vault-close": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "3c2738c265b469a61410c89f4177eeb348a4a3e405fc046204c5d3df3aef1180",
+   "3c2738c265b469a61410c89f4177eeb348a4a3e405fc046204c5d3df3aef1180",
+   "71ee9632e6558540183d07d4ff7c2b0e1a8d34e44c048bcdcc822b5c94b5dc01"
+  ]
+ },
+ "vault-free": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "c0cedf45fbd738048164f54a99b23a7b36c836c475a1fd589cc2cc249fbb58bf",
+   "c0cedf45fbd738048164f54a99b23a7b36c836c475a1fd589cc2cc249fbb58bf",
+   "b5d7965a521d7a84ade84cbe83a56df93ceea335796a51d99d825207660f3e87"
+  ]
+ },
+ "vault-right": {
+  "samples": 600,
+  "factColumns": 24,
+  "eyes": "c84915d58f2cde58af67d9d2d689c93f08b991e0d041e77444a8d5162e2942a5",
+  "bootSites": 13200,
+  "bootChanged": 0,
+  "maxBootCm": 0.0,
+  "poseDigests": [
+   "94c4f765491147f6613043f6c6b5c3bb1d1ad59add3ddeb0a3b32b8e8adef34e",
+   "94c4f765491147f6613043f6c6b5c3bb1d1ad59add3ddeb0a3b32b8e8adef34e",
+   "17a85e44efb0d75fca6e211066a6c6b169d87c892161946f400784882f4d01e9"
+  ]
+ }
+}

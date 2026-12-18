@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_active_effects_per_actor": 24,
+  "wet_shock_damage_multiplier": 2.2,
+  "oil_fire_damage_multiplier": 2.8
+}

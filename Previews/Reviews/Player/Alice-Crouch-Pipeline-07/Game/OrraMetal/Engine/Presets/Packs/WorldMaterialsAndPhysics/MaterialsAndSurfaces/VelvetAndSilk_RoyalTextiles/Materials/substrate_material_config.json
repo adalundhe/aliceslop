@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "physics": {
+    "washburn_skin_depth_m": 0.004,
+    "porous_darken_power": 1.55,
+    "glint_max_weight": 0.26
+  }
+}

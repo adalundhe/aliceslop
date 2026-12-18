@@ -1,0 +1,74 @@
+{
+ "AliceSlop/Source/AliceSlop/OrraSpine.h": {
+  "expected": "d53e6635267a38e0455cded94fccedbc39aa8b3f16d6c7ab461cb5851a5fcb8a",
+  "current": "3b4ea747165ac7a0b1bb77a6accbc8303979b9ad78677ac489539c6b1137fec9"
+ },
+ "OrraMetal/Engine/Animation/Frontier/LocomotionWarping.hpp": {
+  "expected": "6ead551072624750e6b51f7ea97aa469d1b89e631cfed07e9e282aee3da2a602",
+  "current": "7cc2dd9af2d3ff89689cec0f33ad2d0a932f8df4be320cd653d1d724e7b48281"
+ },
+ "OrraMetal/Engine/Physics/Ragdoll/Frontier/AnatomicalRagdollConstraints.hpp": {
+  "expected": "0d68a3cef52abb452862e370c8aaaab268b6f026ac841a2c38b29282d20ecfdf",
+  "current": "f4c285f85ad32b1ec2f0c01ff02f169172c55bdcc4385302bf9228965c340f1a"
+ },
+ "OrraMetal/Engine/Rigging/Frontier/SpineCurve.hpp": {
+  "expected": "ed7534899d0befbce2c959499b925323ad44619a6a8b62a7faeed8eaf7ccb394",
+  "current": "-"
+ },
+ "OrraMetal/Engine/Tools/AnimationModelingGraph.hpp": {
+  "expected": "1308b1db2c888051fcb0950c4344bdefe287c1184ff2a6f262b581692dd62f26",
+  "current": "320f1336a699a1f473e8f6c5e5e0c28ed23c0684fdbb5d38b98984c3a9a2802e"
+ },
+ "OrraMetal/Game/Characters/Locomotion/EvasionPose.inl": {
+  "expected": "d0d2402b7913045a5716101c95f533ed61f9fad7604ecbd98bed4d71fb87d675",
+  "current": "be717e10344a4908b9d7c137873b906468b8dd32b573b084359cd9db2839ee31"
+ },
+ "OrraMetal/Game/Characters/Locomotion/LowCarriage.hpp": {
+  "expected": "8d45867ff5e60b44bf77721d63184af3b74d043dd2d8e96d2dbc6e6d27720c62",
+  "current": "77735c3033b0b8e04fc77b30377661b87f7daf6bb8239e601db0870ef74de8f6"
+ },
+ "OrraMetal/Game/Characters/Locomotion/Traversal.hpp": {
+  "expected": "54ee9357a00bacb9c18ba9f6a0d20f2f90651f60e5eef085b1c3527eb20a5276",
+  "current": "790e145214a05b928b301ddd1bec370ea89a61bc4eec52ff8488da87f6677185"
+ },
+ "OrraMetal/Game/Characters/Locomotion/TraversalPose.inl": {
+  "expected": "89f758dc80a28a605e146f41d4e390f9a6489affbd5ccaa3b36e0f80d1fec55c",
+  "current": "708b109f45e3ef44193edec529dc4c21a49719c834facadf460a9d6bfda9ed93"
+ },
+ "OrraMetal/Game/Characters/Nell/CharacterSetup.hpp": {
+  "expected": "7ffc96d2c9072348c40d18399489db0120e82bd0d147cdc1c0b45eb98797771a",
+  "current": "-"
+ },
+ "OrraMetal/Game/Characters/Nell/FaceDrive.inl": {
+  "expected": "5cce703f8d0b1b94115e2efeba66edb71fabcd01263753b2ee094c098e240db4",
+  "current": "80cb0ff5b783b34e45b09db44bb532f1be8a9971168c15f3c9eca91d469da7d2"
+ },
+ "OrraMetal/Game/Characters/Nell/PlayerRoute.hpp": {
+  "expected": "f24e5a66b14821637019972cfcb31c45125844988bebf58ff646c753674a96fe",
+  "current": "8f1d3a83b03301d16bae2e647f5a4c0142234b8d4b335a10a0361aa26b74f8a2"
+ },
+ "OrraMetal/Game/Characters/Nell/Rig.cpp": {
+  "expected": "8a9df956102a7ea68d34bfa8b2fcac726d26cce075dcf87fffed6cd941c17a84",
+  "current": "c6c27b8d709e1fade739370b75659151781f02853c83d4f59ea330ccfd88c45e"
+ },
+ "OrraMetal/Game/Characters/Nell/Rig.hpp": {
+  "expected": "bcff52645cb8fcf2005cf4bb9e9abe22815cb53c1da0929725f09de6e806592f",
+  "current": "9365be414b62538c616004847ca293dd503bdc0430d52f61697a93c19b685dd5"
+ },
+ "OrraMetal/Makefile": {
+  "expected": "1a699877f075f5d4d7a82ce6d6b6368b30a242e14b0244fb70b55cdd05c52600",
+  "current": "dd3650d5f9634e57eaba81e9f82c06d349b6f1d4109fdab0cea8529f267960e0"
+ },
+ "OrraMetal/tests/EngineTest.cpp": {
+  "expected": "ce06ece43d623f71d388e05ae1e9bcaf61fbdbe214555470322f2720081def18",
+  "current": "ec08454bfd6ec96385fb5d4549cac3409ee254b7fdedc90817d725d5253c0fab"
+ },
+ "OrraMetal/tests/Still.py": {
+  "expected": "bda51dca82026ae7520d540a02504e463d8acf176cf518de1fca7d7eebecbf1d",
+  "current": "34ff367cfa7236070df90887b6d3370db2bb972c3a37691ae53c8e66e9637b0c"
+ },
+ "OrraMetal/tests/TraversalTest.cpp": {
+  "expected": "72e21f104f9b053b79b3662b565ef5487dea90dc7c71af5557b705edbf681979",
+  "current": "35b24f5889fd24c56d1d4a29ec46614bc1981e3586604fe7eb2a9c6bf707a15a"
+ }
+}

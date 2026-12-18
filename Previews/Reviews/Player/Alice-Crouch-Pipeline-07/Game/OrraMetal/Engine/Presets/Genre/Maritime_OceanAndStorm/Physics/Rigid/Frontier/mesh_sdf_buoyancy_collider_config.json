@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "max_mesh_contacts": 16,
+  "max_sdf_contacts": 16,
+  "fluid_density_kg_m3": 1025.0,
+  "normal_drag_coeff": 1.18,
+  "suction_drag_coeff": 0.52,
+  "added_mass_coeff": 0.62
+}

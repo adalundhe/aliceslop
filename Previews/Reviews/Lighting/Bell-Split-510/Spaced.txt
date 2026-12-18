@@ -1,0 +1,4 @@
+Saint Orra build 85cd6b4f08381a985ac043d4d3e73cb12deccbffde90c80e58798737b83dbf36 shot acfb7c8d31d6f11d724f7ab15ed82d0588a51842bd6f5e4d137babd789a43f18 take a146b497def30bed5b7d1cbb9c940f48ad3661091df288476e9fac445b5e1c47
+Settings {"gpu": "Apple M5 Max", "input_ticks": 0, "options": {"--climate": "104", "--contact-trace": true, "--frames": 286, "--rays": "software", "--samples": "4", "--site": "0", "--walk": true, "--width": 1280, "--yaw": "-1.50"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  113 assets
+Movie SHA-256 2dec656288ded4ecea069d342cbf3d9492264fd4dd1cb26804a209aa5159f411
+Saved/OrraMetal/Lighting/Alone510.mp4  1280 × 720 h264 286 consecutive pictures at 60 Hz, aac 228800 stereo frames, peak 0.09438

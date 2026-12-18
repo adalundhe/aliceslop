@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "enable_kulla_conty_ms": true,
+  "enable_anisotropic_ggx": true,
+  "enable_belcour_thin_film": true,
+  "thin_film_default_ior": 2.35,
+  "thin_film_min_nm": 25.0,
+  "thin_film_max_nm": 320.0
+}

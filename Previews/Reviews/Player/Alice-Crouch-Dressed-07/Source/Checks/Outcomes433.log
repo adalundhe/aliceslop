@@ -1,0 +1,14 @@
+crouch-pace 607 929 upper arms 49.75 13.53 41.35 15.91 blade with change of speed 43.05 23.37 early differences vs 04 0
+sneak-back 349 382 upper arms 32.42 2.66 37.9 4.2 blade with change of speed 28.25 31.34 early differences vs 04 0
+sneak-back-left 349 382 upper arms 39.01 5.73 35.35 4.62 blade with change of speed 34.11 19.01 early differences vs 04 0
+sneak-back-right 349 382 upper arms 37.1 5.33 34.51 8.38 blade with change of speed 21.8 26.63 early differences vs 04 0
+sneak-front 349 382 upper arms 32.58 4.62 28.81 7.39 blade with change of speed 33.38 23.94 early differences vs 04 0
+Prior support solve sneak-front-left [[338, 350], [389, 410], [607, 615]] 44
+sneak-front-left 349 382 upper arms 42.8 6.6 41.37 4.52 blade with change of speed 46.95 30.9 early differences vs 04 0
+Prior support solve sneak-front-right [[365, 381], [607, 615]] 26
+sneak-front-right 349 382 upper arms 51.82 6.3 35.68 3.68 blade with change of speed 37.74 29.44 early differences vs 04 0
+Prior support solve sneak-left [[355, 367], [399, 419]] 34
+sneak-left 349 382 upper arms 5.51 5.14 12.34 4.11 blade with change of speed 16.05 22.02 early differences vs 04 0
+Prior support solve sneak-right [[355, 367], [399, 419]] 34
+sneak-right 349 382 upper arms 11.8 6.38 5.13 4.49 blade with change of speed 16.5 14.88 early differences vs 04 0
+routes, steps, shoe sites, changed 73 51840 1140480 100

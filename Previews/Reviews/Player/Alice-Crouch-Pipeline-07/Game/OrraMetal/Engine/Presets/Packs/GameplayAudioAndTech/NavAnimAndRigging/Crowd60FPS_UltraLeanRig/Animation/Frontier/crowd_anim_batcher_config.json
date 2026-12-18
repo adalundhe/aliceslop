@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "tier0_hero_max_dist_cm": 900.0,
+  "tier1_mid_max_dist_cm": 2400.0,
+  "tier0_max_active_slots": 24,
+  "tier1_max_active_slots": 192,
+  "tier1_reduced_bone_count": 12,
+  "tier1_update_hz": 24.0,
+  "tier2_update_hz": 12.0
+}

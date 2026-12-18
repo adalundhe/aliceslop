@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saint Orra · Street and lighting review</title>
+<style>
+:root{color-scheme:dark;--gold:#f2c58a;--ink:#e7e6e4;--dim:#aab4be;--line:#36404b}
+*{box-sizing:border-box}body{background:#101419;color:var(--ink);font:15px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1420px;padding:20px clamp(12px,3vw,48px) 44px;margin:auto}
+header,nav,.bar,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header,.row{justify-content:space-between}h1{font:400 clamp(27px,3vw,41px)/1.18 Georgia,serif;margin:6px 0 12px}
+small,.mono,output{font:13px/1.45 ui-monospace,monospace;color:var(--dim)}
+small{letter-spacing:.1em;color:var(--gold)}a{color:var(--gold);text-underline-offset:4px}
+button,select{font:inherit;color:inherit;background:#1d242c;border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#8c9bab}button[aria-pressed=true]{color:#1f1a15;background:var(--gold);border-color:var(--gold)}
+:focus-visible{outline:3px solid #91ccff;outline-offset:2px}nav{margin:12px 0}
+.viewport{background:#080a0d;overflow:auto;border:1px solid var(--line);border-radius:8px}
+video{width:100%;max-height:67vh;aspect-ratio:16/9;display:block;margin:auto}
+.native video{width:var(--w);max-height:none;height:var(--h)}
+.bar{margin:12px 0}input[type=range]{flex:1;min-width:85px;accent-color:var(--gold)}output{color:#fff;font-variant-numeric:tabular-nums}
+p{max-width:85ch;color:var(--dim);margin:8px 0}strong{font-weight:550}footer{margin-top:24px;border-top:1px solid var(--line);padding-top:15px}
+#desc{color:var(--ink)}.sep{flex:1}.bar button{padding:6px 12px}
+@media(max-width:680px){select{width:100%}nav button{font-size:14px}nav .sep{display:none}video{max-height:none}}
+</style>
+<main>
+<header><div><small>SAINT ORRA &nbsp; / &nbsp; HARBOR 421</small><h1>Street and lighting review</h1></div>
+<div class="mono"><span id="dimensions">1920 × 1080</span> &nbsp;·&nbsp; 60 fps<br>4× MSAA &nbsp;·&nbsp; software rays</div></header>
+<nav aria-label="Compare recordings">
+<select id="route" aria-label="Comparison"><option>Bell Street · moving paving</option><option>Wet street · Kerb</option><option>Dry street · South</option><option>Baked lighting · tape check</option><option>Dynamic lighting · tape check</option><option>Kerb · worker check</option></select>
+<button id="a" aria-pressed="true"></button><button id="b" aria-pressed="false"></button>
+<span class="sep"></span><button id="actual" aria-pressed="false">Native size</button>
+</nav>
+<div class="viewport"><video id="film" controls playsinline preload="metadata" loop></video></div>
+<div class="bar">
+<button id="prev" aria-label="Previous frame">−1</button>
+<button id="next" aria-label="Next frame">+1</button>
+<input type="range" id="seek" aria-label="Seek to frame" min="0" max="359" step="1" value="0">
+<output id="position">000 / 359</output><button id="jump">Frame 30</button>
+</div>
+<div class="row"><strong id="name"></strong><a id="direct">Open original movie</a></div>
+<p id="desc"></p>
+<p>Switch A and B to keep the same time in a pair. Pause and use the frame buttons to inspect the moving road near frames 30–37. Frame numbers are estimates from the player clock. The original PNGs and take receipts provide exact frame evidence.</p>
+<footer>
+<div class="row"><span class="mono">dcdd39bd4abc &nbsp;·&nbsp; 17 Dec 2026 &nbsp;·&nbsp; work in progress</span>
+<nav><a href="README.md">Run notes</a><a href="Avenue-motion.log">Bell Street</a><a href="Street.log">Wet frames</a><a href="Presentation.tsv">Live pacing</a><a href="GPU.tsv">GPU submissions</a></nav></div>
+<p>All films are original game exports. Live session exports use recorded commands at a fixed cadence. Display intervals are measured separately. The wet route uses climate 104 with a lightning flash near frame 31.</p>
+</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('film'),sel=$('route'),scrub=$('seek');
+const pairs=[
+ [['Avenue-again','Current','Bell Street · packaged replay'],['PreviousBell','Earlier','Bell Street · earlier paving trial'],'Two dry walks at the original 1280 × 720 review size. Watch the stones left of the hem and the transition to the distant road. The earlier film is bc3c67be from 16 December. The shared road lacks the earlier surveyed cobble detail. Right-side variation rose on this run.'],
+ [['WetBaked','Baked','Kerb · hybrid lighting'],['Kerb','Dynamic','Kerb · dynamic lighting'],'Same six-second route, yaw and wet surface simulation. Compare the lower right paving as the camera moves.'],
+ [['Baked-source','Baked','South · installed live take'],['Live-source','Dynamic','South · working build live take'],'Two live test exports on the same dry route. The installed version selects the district atlas at the origin.'],
+ [['Baked-source','Live take','South · installed live take'],['Baked-again','Tape replay','South · installed tape replay'],'The installed game read the recorded commands using the same atlas and camera settings.'],
+ [['Live-source','Live take','South · working build live take'],['Live-again','Tape replay','South · working build tape replay'],'The dynamic lighting control uses identical launch settings on both runs.'],
+ [['Kerb','18 workers','Kerb · default worker grant'],['KerbSolo','1 worker','Kerb · one worker'],'The one-worker session uses the same city and lighting with a different scheduler grant.']
+];
+let generation=0;
+function position(){let f=Math.max(0,Math.min(+scrub.max,Math.floor(v.currentTime*60+0.00001)));scrub.value=f;$('position').textContent=String(f).padStart(3,'0')+' / '+scrub.max}
+function load(side,reset=false){
+ const token=++generation,p=pairs[sel.selectedIndex],time=reset?0:v.currentTime,playing=!v.paused;
+ const bell=sel.selectedIndex===0;
+ scrub.max=bell?'179':'359';
+ $('dimensions').textContent=bell?'1280 × 720':'1920 × 1080';
+ v.style.setProperty('--w',bell?'1280px':'1920px');
+ v.style.setProperty('--h',bell?'720px':'1080px');
+ for(let i=0;i<2;++i){let button=$(i?'b':'a');button.textContent=(i?'B  ·  ':'A  ·  ')+p[i][1];button.setAttribute('aria-pressed',i===side)}
+ $('desc').textContent=p[2];$('name').textContent=p[side][2];
+ const url=p[side][0]+'.mp4';$('direct').href=url;
+ v.onloadedmetadata=()=>{if(token!==generation)return;v.currentTime=Math.min(time,v.duration-1/120);position();if(playing)v.play().catch(()=>{})};
+ v.src=url;
+}
+function jump(f){v.pause();v.currentTime=(Math.max(0,Math.min(+scrub.max,f))+.25)/60;position()}
+v.ontimeupdate=position;v.onseeked=position;$('prev').onclick=()=>jump(+scrub.value-1);$('next').onclick=()=>jump(+scrub.value+1);
+scrub.oninput=()=>jump(+scrub.value);$('jump').onclick=()=>jump(30);
+$('actual').onclick=()=>$('actual').setAttribute('aria-pressed',v.parentElement.classList.toggle('native'));
+sel.onchange=()=>load(0,true);$('a').onclick=()=>load(0);$('b').onclick=()=>load(1);
+document.addEventListener('keydown',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&['a','b'].includes(e.key))load(e.key==='a'?0:1)});
+load(0,true);
+</script>
+</html>

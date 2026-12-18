@@ -1,0 +1,20 @@
+Format 65536 patterns in three channels, 0 errors
+Scatter reference 452736 components, peak 0.00045990399, L1 0.00043261508
+Flat field 18874368 RGB readings, worst relative 0.00040394301, halo 110592, worst relative 0.011268512
+Packed highlight maximum distance 0.49923543 quantization steps
+Print toe to shoulder, 4608 RGB readings, absolute error 0.0020069057
+Sensor response 786432 RGB readouts, worst relative RMS error 0.0020498183
+Lens flat 1572864 RGB readings, defocus relative 0, veiling relative 0.00010851872
+Glare impulse ratio 0.9883984 centroid 0.066269 0.004725 sigma 34.8135 px near 0.2939453 far 0.03131104
+Glare impulse ratio 0.9885073 centroid 0.053408 -0.0053046 sigma 19.989 px near 0.4921061 far 0.0008823077
+Glare impulse ratio 0.9882649 centroid 0.051809 -0.0013656 sigma 28.1701 px near 0.3810221 far 0.01338196
+[Frontier Test 2C] Live GPU Pairwise (i,j) Ghosts & Veiling Glare PASS
+Glare impulse 160x90 spread 1.00009 1.00937, integrated 0.9991566, drift 0.00678221 -0.00288215
+Glare impulse 163x93 spread 1.01218 1.00063, integrated 1.002061, drift -0.00310483 -0.00332404
+Glare impulse 377x219 spread 1.00218 1.00164, integrated 0.9996873, drift -0.00350817 -0.00182553
+Prepared camera 14 x 3840 x 2160 packed pixels identical
+    Ghosts + Veiling Glare + Anamorphic Streaks + 17-Stop Dual-Gain Sensor + K445 Texture +
+      p50 = 0.485 ms (min = 0.482 ms, p99 = 0.555 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.026 ms | Bokeh=0.050 ms || Ghosts=0.078 ms || Halation=0.016 ms | Composite=0.318 ms
+[CinemaCameraFrontierTest] ALL MULTI-ELEMENT OPTICS, DUAL-GAIN SENSOR, NEGATIVE->PRINT FILM, SCHEIMPFLUG, PRESETS & 4K M5 MAX GPU SUITES PASSED!
+Fixture GPU submissions 357 sum 71.653125 ms

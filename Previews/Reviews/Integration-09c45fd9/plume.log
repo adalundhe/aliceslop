@@ -1,0 +1,309 @@
+Worker team 18 threads, barrier spin 20 us, task scheduler 18 threads
+Reflection and transmission backend software
+4x MSAA, 8-phase temporal sampling, dynamic direct light and static diffuse bounce
+Reflection interval 1..4500 cm, wet 1, scene queries 1
+Hybrid reflections enabled=1 software=1 hardware=0 steps=32 sampling=2 filter=3
+Street grain glints base 0.24 micro 0.025 density 512 levels 14 anisotropy 0; medium 1.333
+Fibre imageblock clear sample 64 tile 16384
+Fibre imageblock light sample 64 tile 16384
+Fibre imageblock brow sample 64 tile 16384
+Fibre imageblock vellus sample 64 tile 16384
+Fibre imageblock lash sample 64 tile 16384
+Fibre imageblock groom sample 64 tile 16384
+Fibre imageblock groom sample 64 tile 16384
+Fibre imageblock groom sample 64 tile 16384
+Fibre tile stride 64 required 16384 bytes
+Startup GPU submissions 1 sum 0.893 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.893 ms, invalid 0, failed 0
+NTF5: 136635 distinct sites, 1102383 active corrective links, neutral fields 0 and 13 baked
+NLF2 17969 fitted sites, 17969 submitted, 17969 material frames
+Labial fit 27029 sites, 23 shared facets, maximum 0.19061 mm
+NY01 40653 + OF01 26230 sites, NC01/NC02 95735 rows
+NB02 f8fc915e 141324 fitted lower corners
+SF01 1024380 corners, 20 garment cuts, packed range 3fffff
+Couching 50647 fitted ORR2 sites
+Silk facing 810 sites rebound, 5991 layer supports
+Dress 21 cuts, 343203 bound sites, 1863/2284 active guides, 7102 constraints, 889 sewn spans
+Bound 74973 pressure sites in 1765 patches
+Jewelry: 135 links, 5 mounts, 3718 NY01 sites, 166 contact tracks, 4534 pinned comb triangles
+Face: 1705553 links, 1685461 bent normals, 29817176 bytes GPU
+NS01 1704 sites, 3360 triangles. Linear red 0.0669 to 0.7121
+NH01 89465 + 89465 sites, 189846 split, 47336 HC01, 134090 NG01 displacement and normal fields
+NP01 material 11: 565758 / 565758 corners
+NP01 material 13: 406038 / 406038 corners
+NP01 material 14: 71232 / 71232 corners
+NP01 material 5: 19194 / 19194 corners
+NP01 material 12: 88704 / 88704 corners
+Nell: 823632 vertices 1205480 triangles, 260712 active rows x 192
+Facial strands 570 brow shafts of 192 triangles, 17805 cheek and jaw roots
+Fine hair 1167 shafts, 48796 knots on fitted follicles
+Brow bindings 13680 sites, 437760 bytes
+Sewn trim 7725 ties, 40500 vertices, 425258 bytes
+Nell fitted hands 189846 corners, 47336 skin and nail corners, 9459052 static and 3029504 scratch GPU bytes
+Nell poses 823632 sites and reorients 526979 using 3058427 indexed edges
+Trim 5712→22848 faces, 0 plies, 7948 displacement samples, min area ratio 0.3600 peak 0.340 mm
+Trim 5292→21168 faces, 0 plies, 7302 displacement samples, min area ratio 0.7460 peak 0.428 mm
+Trim 14952→256872 faces, 546 plies, 7525 displacement samples, min area ratio 0.3002 peak 0.280 mm
+Trim 2020→42688 faces, 4 plies, 8550 displacement samples, min area ratio 0.6508 peak 0.280 mm
+Nell 3 material spans, 323932 complexion triangles
+Groom 5891222 knots, 111486 dye runs, 190302880 bytes with pigments
+Temple 84491 paths, 438080 mobile optical samples
+Hair 1103 guides, 31640 stations, 4052 fine roots, 29639768 bytes of bindings and poses
+Saint Orra cast: 21 models, 1371608 distinct vertices, 2188706 triangles
+Procession: 36 apparitions, 5834679 triangles
+COURSE page=-2,-2 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-1,-2 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=0,-2 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=1,-2 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-2,-1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-1,-1 at=0.00,0.00 faces=114090 cuts=1 tiles=214 area=640000 actual=640000 low=-2.98 high=2.98
+QUADRANTS x=-1 y=-1 count=54784 bytes=2612904 faces=114090 candidates=43
+COURSE page=0,-1 at=0.00,0.00 faces=109675 cuts=1 tiles=238 area=635584 actual=635584 low=-2.98 high=2.98
+QUADRANTS x=0 y=-1 count=54349 bytes=2565600 faces=109675 candidates=39
+COURSE page=1,-1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-2,0 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-1,0 at=0.00,0.00 faces=112762 cuts=2 tiles=226 area=640000 actual=640000 low=-2.97676 high=2.962839
+QUADRANTS x=-1 y=0 count=54784 bytes=2600968 faces=112762 candidates=43
+COURSE page=0,0 at=0.00,0.00 faces=105989 cuts=5 tiles=267 area=556528 actual=556528 low=-2.98 high=2.979995
+QUADRANTS x=0 y=0 count=53033 bytes=2503912 faces=105989 candidates=42
+COURSE page=1,0 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-2,1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-1,1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=0,1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=1,1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+GRADE_RES near=16/16 triangles=980208/1048576
+Street light grid 128 side budget, 512 cm pitch, 0.001953125 per cm, 9608 words
+District 1 at 0 0: 100 active, 222.91 MiB mesh upload, 495.72 ms host
+Stream CPU ms district 1 tick 0 misses 100 terrain 67.8356 capture 5.3066 bind 384.5431 service 0.0259 rays 21.2348 skyline 10.3510 solve 4.6162 atlas 1.8117 total 495.7249
+Apple M5 Max | startup 7.95s | hair 11552710 triangles (wide 2905540) | cast 2188706 | city 1399958 | 3637.8 MiB Metal
+Saint Orra build 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059 shot fbc7ad7398e0b94b50228c3870800ec6efd629fc732d6f3903727d8ebced5712
+Session registry 60 modules, 6 presets, scene 1280 x 720, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Saint Orra build 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059 shot fbc7ad7398e0b94b50228c3870800ec6efd629fc732d6f3903727d8ebced5712 take 60f509d714a70c5215897f23c26da9f17b7cc8facd4c21cb993c373678719cfa
+Hybrid data 640 x 360 traces, 115200 misses, 5963776 resident, 3981360 scratch, 4056352 refit bytes
+Glass archive opened 1 in 4.460 ms, saved 0 in 0.000 ms
+ShaderPipelineStreamer 49 render 34 compute, 0 reused, 83 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+Shadow maps gas 3072/3072 moon 2048 window 1536 near 768/768, storm on demand 1536 px
+Optics 20 reaches, 1 media, 1 windows. First 1153178341503664129 T 293.1500 K p 101325.0 Pa rho 998.20715 kg/m3 n 1.33298671 origin 0 0 reach -5000.0 -2561.0 -1023.900 cm
+Liquid surfaces 84 resident, 20 active, 64 at authored fill
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/79 gain 0.48 pipeline 0 scene 1
+Hybrid frame 0 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 1 feedback 1 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 1 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 2 feedback 2 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 2 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 3 feedback 3 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 3 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 4 feedback 4 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 4 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 5 feedback 5 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 5 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 6 feedback 6 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 6 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 7 feedback 7 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 7 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 8 feedback 8 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 8 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 9 feedback 9 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 9 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 10 feedback 10 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 10 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 11 feedback 11 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 11 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 12 feedback 12 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 12 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 13 feedback 13 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 13 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 14 feedback 14 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 14 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 15 feedback 15 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 15 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 16 feedback 16 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 16 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 17 feedback 17 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 17 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 18 feedback 18 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 18 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 19 feedback 19 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 19 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 20 feedback 20 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 20 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 21 feedback 21 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 21 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 22 feedback 22 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 22 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 23 feedback 23 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 23 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 24 feedback 24 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 24 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 25 feedback 25 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 25 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 26 feedback 26 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 26 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 27 feedback 27 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 27 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 28 feedback 28 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 28 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 29 feedback 29 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 29 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 30 feedback 30 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 30 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 31 feedback 31 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 31 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 32 feedback 32 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 32 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 33 feedback 33 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 33 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 34 feedback 34 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 34 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 35 feedback 35 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 35 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 36 feedback 36 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 36 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 37 feedback 37 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 37 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 38 feedback 38 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 38 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 39 feedback 39 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 39 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 40 feedback 40 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 40 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 41 feedback 41 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 41 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 42 feedback 42 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 42 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 43 feedback 43 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 43 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 44 feedback 44 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 44 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 45 feedback 45 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 45 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 46 feedback 46 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 46 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 47 feedback 47 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 47 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 48 feedback 48 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 48 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 49 feedback 49 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 49 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 50 feedback 50 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 50 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 51 feedback 51 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 51 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 52 feedback 52 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 52 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 53 feedback 53 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 53 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 54 feedback 54 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 54 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 55 feedback 55 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 55 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 56 feedback 56 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 56 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 57 feedback 57 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 57 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 58 feedback 58 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 58 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 59 feedback 59 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 59 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 60 feedback 60 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 60 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 61 feedback 61 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 61 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 62 feedback 62 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 62 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 63 feedback 63 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 63 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 64 feedback 64 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 64 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 65 feedback 65 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 65 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 66 feedback 66 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 66 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 67 feedback 67 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 67 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 68 feedback 68 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 68 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 69 feedback 69 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 69 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 70 feedback 70 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 70 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 71 feedback 71 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 71 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 72 feedback 72 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 72 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 73 feedback 73 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 73 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 74 feedback 74 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 74 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 75 feedback 75 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 75 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 76 feedback 76 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 76 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 77 feedback 77 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 77 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 78 feedback 78 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 78 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 79 feedback 79 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Hybrid frame 79 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Stock submitted 80 feedback 80 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+Stills SHA-256 34d850f19ef4651a797c43e1303c3f9c4a3cdabfcfe208ce28891810ebc7fa12
+Character coating rain 0.0000000 spray 0.0000000 immersion 0.0000000 sheltered 0 water 0.0000000 sediment 0.3400000 drops 0.0000000 exertion 0.0000000 tracks 0 samples 0
+Street runtime workers=18 super=6 tier=0 subdivisions=8 pitch_cm=6.250000
+Physics atmosphere peak 57 moving blocks
+Physics outlets 2 hot, 2250 carrier births, 2125 peak, 331 contacts, 0 refused, 0 lifted, kg entered/declined/retained/retired 0.012042013 0.000000000 0.000070918 0.000200588 and cooled 6651.928358 J
+Catchments 16714.533 m2 initial 0.000000000 m3 + 0.000000000 direct + 0.000000000 routed, stored 0.000000000 shed 0.000000000 departed 0.000000000 evaporated 0.000000000 balance 0
+Roof flight 0 peak 0 accepted 0 deferred 0 breaks 0 sprays 0 limited, 0.000000000 m3 accepted 0.000000000 airborne 0.000000000 film 0.000000000 channel 0.000000000 roof 0.000000000 other 0.000000000 departed 0.000000000 spray 0.000000000 J of 0.000000000 balance 0
+Moving supports patches 0 pairs 0 held 0 swept 0 displaced 0 extracted 0 admitted 0 m3 work 0 shear 0 launch 0 J reaction 0 0 0 Ns
+Paving m3 initial 0.000000000 received 0.000000000 runoff 0.000000000 stored 0.000000000 mobile 0.000000000 pores 0.000000000 coat 0.000000000 change 0.000000000 evaporated 0.000000000 percolated 0.000000000 drained 0.000000000 overflow 0.000000000 departed 0.000000000 ejected 0.000000000 balance 0.000000000000 shear 0 0.000000000 J
+Physics tick CPU n=158 mean 0.4313 ms p50/p95 histogram 0.44/0.55 ms (5.12 ms cap) peak 1.6831 ms tick 7
+Physics pack CPU excl buffer wait n=80 mean 0.1741 ms p50/p95 histogram 0.06/0.11 ms (5.12 ms cap) peak 5.3234 ms tick 0
+Physics render page wait n=80 mean 0.0011 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0021 ms tick 0
+Physics scene 574 static, 159 driven, 207 linked, 0 peak free, 0 released, 0 births, 0 peak active particles, 0 solid and 0 water contacts, 0 refused releases, 0 denied emissions, 4941 peak fluid words
+Camera cover diverted 0 of 0 approaching drops
+Camera glass taps 0, arrival capacity loss 0
+Camera cover 0 impacts, 0 merges, 0 exits, 0 overflow, 0 retained. Water mm3 in 0.00000 held 0.00000 evaporated 0.00000 out 0.00000. 0 wet pictures peak 0 caps, stamp 0000000000000000
+Offline GPU durations, whole frames, zero-based indices, no display timing
+Offline GPU submissions 80 sum 3021.050 ms (overlap possible), render 80/3021.050 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+All frames n=80 median 37.257 ms p95 38.904 ms p99 74.720 ms over 1/60 s 80 peak 74.720 ms at frame 0 tick 0 p99.9 74.720 ms total 3021.050 ms
+GPU over 1/30 s 80 of 80, longest run 80 frames starting at frame 0
+Hair stage at peak 4, longest run over 1/60 s 80 frames starting at frame 0
+Hair stage 0 n=0
+Hair stage 1 n=0
+Hair stage 2 n=0
+Hair stage 3 n=0
+Hair stage 4 n=80 median 37.257 ms p95 38.904 ms p99 74.720 ms over 1/60 s 80 peak 74.720 ms at frame 0 tick 0 p99.9 74.720 ms total 3021.050 ms
+Export host Wait for offline render n=80 inclusive ms sum 3105.236 p50 37.942 p95 39.748 max 102.592
+Export host SaintOrra.Render n=80 inclusive ms sum 1421.752 p50 17.401 p95 19.433 max 38.720
+Export host SaintOrra.Tick n=158 inclusive ms sum 641.485 p50 4.041 p95 4.411 max 6.225
+Export host Steering and rig n=158 inclusive ms sum 568.914 p50 3.578 p95 3.917 max 5.563
+Export host Contacts and world n=158 inclusive ms sum 70.796 p50 0.452 p95 0.565 max 1.695
+Export host Physics.World.Step n=158 inclusive ms sum 67.964 p50 0.435 p95 0.542 max 1.682
+Export host Physics.Page.Pack n=80 inclusive ms sum 13.923 p50 0.055 p95 0.105 max 5.323
+Export host Lighting.HybridReflections.Encode n=80 inclusive ms sum 5.755 p50 0.069 p95 0.088 max 0.167
+Export host Physics.Street.Step n=8 inclusive ms sum 1.400 p50 0.000 p95 0.908 max 1.394
+Export host Physics.Street.Carriers n=1 inclusive ms sum 1.193 p50 1.193 p95 1.193 max 1.193
+Export host Physics.Street.Setup n=1 inclusive ms sum 0.129 p50 0.129 p95 0.129 max 0.129
+Export host Nell.ColumnTarget n=158 inclusive ms sum 0.120 p50 0.001 p95 0.001 max 0.002
+Export host Physics.Page.Wait n=80 inclusive ms sum 0.083 p50 0.001 p95 0.001 max 0.002
+Export host Nell.ColumnPose n=238 inclusive ms sum 0.049 p50 0.000 p95 0.000 max 0.000
+Export host Nell.Offer n=158 inclusive ms sum 0.045 p50 0.000 p95 0.000 max 0.001
+Export host Physics.Street.Exchange n=1 inclusive ms sum 0.024 p50 0.024 p95 0.024 max 0.024
+Export host Physics.Street.Flux n=1 inclusive ms sum 0.008 p50 0.008 p95 0.008 max 0.008
+Export host Physics.Street.Merge n=1 inclusive ms sum 0.001 p50 0.001 p95 0.001 max 0.001
+Export host Physics.Street.Pressure n=1 inclusive ms sum 0.000 p50 0.000 p95 0.000 max 0.000
+Export host samples retained 1600 of 1600
+Mean street triangles key 1022632, moon 762792, camera 499202, clerestory 789017. 100 meshed, slowest restream 0.00 ms
+Reflection and transmission backend software, 980208 triangles, 24694032 resident acceleration bytes, 24567952 uploads in bytes, 16 parcel builds
+Current static occlusion cones in 80 of 80 rebuilt camera plans
+Street camera material calls 6880, plain triangles 26738240, query triangles 13197920
+Immutable 1 m tile bytes 2338272 near, 3328368 far, 96384 plan bytes. Camera 80 builds / 80 uses. 860 visibility jobs in 80 batches
+Receiver selections 1, shadow draw-list changes 6 of 480 uses
+Rendered 80 at 1280x720 in 7.877s incl. export, GPU median 37.257 ms p95 38.904 ms; Metal 3955.0 MiB process peak sample 6851.1 MiB; position 0.0 0.0 0.0
+Physics layers 90 occupied, 0 storage refusals, 0 peak off page, 0.0000000 J, 0.000070918 kg retained, 0.000000000 kg scoured
+Physics surface selection 49 peak outside guarded lens, 0 peak in-view overflow
+Physics visible charts 41 peak, 166 index entries, 0 peak unbound
+Surface grants 94 town 0 linked 0 released, 4 merged 88 partial. Returned 237 no adhesion 0 local full 0 no family 0 no target 0 invalid. Storage refused 0 material 0 kg 0 J and 0 work records
+Surface all packets 331 incidents 94 captures, accepted 7.0918385289e-05 of 0.000635499881871 kg and 42.9811488819 of 399.219564496 J
+Surface carrier Ash 137 incidents 66 captures, accepted 2.1869540338e-05 of 0.00021236278644 kg and 10.721520222 of 115.530726029 J
+Surface carrier Ember 194 incidents 28 captures, accepted 4.9048844951e-05 of 0.000423137095431 kg and 32.25962866 of 283.688838467 J
+Surface receiver Limestone 35 incidents 8 captures, accepted 8.61856555953e-06 of 6.64909431413e-05 kg and 3.05301345221 of 27.6885603186 J
+Surface receiver Iron 296 incidents 86 captures, accepted 6.22998197295e-05 of 0.00056900893873 kg and 39.9281354297 of 371.531004177 J

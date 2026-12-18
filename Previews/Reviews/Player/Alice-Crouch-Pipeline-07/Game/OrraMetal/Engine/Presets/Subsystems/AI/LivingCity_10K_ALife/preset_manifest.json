@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/AI/LivingCity_10K_ALife",
+  "category": "Subsystems",
+  "domain": "AI",
+  "title": "Living City 20K A-Life & Emergent Dialogue",
+  "summary": "Simulates a bustling living metropolis: 20,000 off-screen A-Life inhabitants, 512 active detailed NPCs, 6-hop rumor networks, 4,096 smart-object routines with storm-shelter seeking, and expanded emergent conversation graphs.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "a-life",
+    "city",
+    "social-memory",
+    "smart-objects",
+    "dialogue"
+  ],
+  "overridden_modules": [
+    "AI/Frontier/emergent_dialogue_and_campaign_adaptation_config.json",
+    "AI/archetype_builder_config.json",
+    "AI/environmental_affordances_config.json",
+    "AI/smart_objects_config.json",
+    "AI/social_memory_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (tiered 30/10/1/0.1 Hz A-Life LOD schedule)",
+    "gpu_impact": "negligible",
+    "memory_impact": "medium (20K inhabitant records + 4096 smart object slots)",
+    "notes": "NPCs share rumors across 6 social hops, shelter indoors when storms hit, and remember episodic events."
+  }
+}

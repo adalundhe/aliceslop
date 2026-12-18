@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "half_res_gtao": true,
+  "enable_reactive_tsr": true,
+  "gtao_slices": 2,
+  "gtao_steps_per_side": 3
+}

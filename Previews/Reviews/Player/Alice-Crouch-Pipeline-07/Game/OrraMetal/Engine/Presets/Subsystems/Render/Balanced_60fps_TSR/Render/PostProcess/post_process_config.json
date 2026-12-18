@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "composite": {
+    "bloom_intensity": 0.035,
+    "vignette_strength": 0.08
+  }
+}

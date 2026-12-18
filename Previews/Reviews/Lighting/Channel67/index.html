@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saint Orra · Light under water</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#111314;color:#ecece7;font:16px/1.45 system-ui}body{max-width:1480px;padding:2.5vh 3vw 3em;margin:auto}
+header,nav,.tools,.bar,.key{display:flex;align-items:center;gap:.55em;flex-wrap:wrap}header,.key{justify-content:space-between}
+h1{font:500 clamp(1.7rem,3.4vw,3rem) Georgia,serif;margin:.2em 0}.small{color:#b9beba;font-size:.86em}.gold{color:#efcc94}
+nav{margin:.9em 0 .65em}button,a{font:inherit;color:inherit}button{background:#1d2020;border:1px solid #3e4343;border-radius:.35em;cursor:pointer;padding:.42em .9em}
+button[aria-pressed=true]{background:#efd6a8;color:#141819;border-color:#efd6a8}button:focus-visible,input:focus-visible{outline:3px solid #80cced}
+.tools{margin-left:auto}.key{margin:.25em 0 .5em}a{color:#f0cea0;text-underline-offset:.22em}
+#plate{position:relative;overflow:hidden;background:#090a0b;aspect-ratio:16/9;width:100%;touch-action:pan-y;cursor:ew-resize;--edge:50%}
+.layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}img{position:absolute;display:block;width:100%;height:auto;user-select:none}
+#after{clip-path:inset(0 0 0 var(--edge))}#divider{position:absolute;left:var(--edge);background:#f2deae;width:1px;height:100%;opacity:.8;pointer-events:none}
+.bar{padding:.8em 0;gap:1em}.bar input{flex:auto;min-width:100px;accent-color:#f3d9a5}.bar span{min-width:4em;font-variant-numeric:tabular-nums}
+#memo{margin:0 0 .25em;max-width:84ch}footer{margin-top:.8em;border-top:1px solid #3e4343;padding-top:.65em}
+@media(max-width:760px){.tools{margin-left:0}button{font-size:14px;padding:.5em .74em}header{gap:0}#plate{margin-top:.6em}.key{font-size:.86em}}
+</style>
+<header><div><div class="small gold">SAINT ORRA &nbsp; / &nbsp; LIGHTING STUDY 67</div><h1>Light under water</h1></div>
+<div class="small">Native 3840 × 2160 &nbsp;·&nbsp; Software rays &nbsp;·&nbsp; Work in progress<br><a class="gold" href="motion.html">Compare the four movies ↗</a></div></header>
+<nav aria-label="Passes"><button data-mode="Lock">Drain</button><button data-mode="Wet">Quay</button><button data-mode="Trans">Drain transmission</button><button data-mode="Return">Quay reflections</button>
+<div class="tools"><span class="small">Frame</span><button data-frame="31">31</button><button data-frame="32">32</button><button data-frame="33">33</button><button data-frame="34">34</button><button id="zoom">Detail</button></div></nav>
+<nav aria-label="Versions"><button data-pair="65-68">Original to current</button><button data-pair="65-66">Direct light only</button><button data-pair="66-68">Stone detail only</button></nav>
+<div class="key"><a id="rawL">Original · ff3d9fe3 ↗</a><a id="rawR">Direct light through water · 6b4698fb ↗</a></div>
+<div id="plate"><div class="layer"><img alt="Prior lighting" id="left"></div><div id="after" class="layer"><img alt="New lighting" id="right"></div><div id="divider"></div></div>
+<div class="bar"><button id="onlyL">Left</button><input aria-label="Wipe position" type="range" min="0" max="100" value="50" id="wipe"><button id="onlyR">Right</button></div>
+<p id="memo" aria-live="polite"></p><div id="meter" class="small"></div>
+<footer class="small">Drag across the picture to compare. Use the arrow keys on the slider or comma and period for adjacent frames. Select either build to open the full PNG. These consecutive stills cover four samples at 60 Hz in the same scripted storm. The diagnostic passes isolate terms inside the renderer. Export GPU times do not measure live presentation.</footer>
+<script>
+const el=id=>document.getElementById(id);
+const info={
+ Lock:["Look just below the heels. The floor is visible beneath a millimetre of water, but the shadow is sharp and the stone still lacks texture.","Site 3 · GPU median / p95 in ms &nbsp; 35.21 / 46.58 → 42.84 / 60.01"],
+ Wet:["Look around the quay piles. The repeating rows of glints remain visible as the flash brightens.","Site 9 · GPU median / p95 in ms &nbsp; 44.04 / 61.35 → 46.29 / 71.42"],
+ Trans:["The transmitted light is faint in this diagnostic. The crop directly below the boots gained light at every sampled pixel.","Site 3 · Region x1710, y1970, 360 × 146 · Mean green on frame 33 &nbsp; 0 → 2.60 / 255"],
+ Return:["The two reflection passes match exactly. The change to direct light below the surface leaves this part of the quay image intact.","Site 9 · Verified byte-identical PNGs across frames 31–34"]
+};
+let mode="Lock", frame=33, detail=true, pair="65-68";
+const builds={"65":"Original · ff3d9fe3","66":"Direct light · 6b4698fb","68":"Light + stone · 24438075"};
+function split(x){x=Math.max(0,Math.min(100,Math.round(x)));el("wipe").value=x;el("plate").style.setProperty("--edge",x+"%");el("divider").hidden=x===0||x===100;}
+function show(){
+ const quay=mode==="Wet"||mode==="Return";
+ const [x,y,w]=detail?(quay?[2070,900,1280]:[1100,1170,1760]):[0,0,3840];
+ const [l,r]=pair.split("-");
+ document.querySelectorAll("[data-pair]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pair===pair));
+ for (const [id,link,b] of [["left","rawL",l],["right","rawR",r]]){
+   el(link).textContent=builds[b]+" ↗";
+   const img=el(id), path=mode+b+"/00"+frame+".png";
+   if(img.getAttribute("src")!==path){img.src=path;el(link).href=path;}
+   img.style.width=(384000/w)+"%";img.style.left=(-100*x/w)+"%";img.style.top=(-100*y/(w*9/16))+"%";
+ }
+ document.querySelectorAll("[data-frame]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.frame===frame));
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ el("zoom").setAttribute("aria-pressed",detail);el("memo").textContent=info[mode][0];el("meter").innerHTML=info[mode][1];
+ if(r==="68"){
+   const measurements={65:["35.21 / 46.58","44.04 / 61.35","0"],66:["42.84 / 60.01","46.29 / 71.42","2.60"],68:["36.92 / 49.10","50.32 / 72.48","1.39"]};
+   if(mode==="Lock")el("memo").textContent="Follow the paving joints to the right of the heels. Texture and grain are back under the water. The wide foreground shadow still has a hard edge.";
+   if(mode==="Lock"||mode==="Wet") el("meter").textContent="Site "+(quay?9:3)+" · Single export GPU median / p95 in ms   "+measurements[l][+quay]+" → "+measurements[r][+quay];
+   if(mode==="Trans"){
+     el("memo").textContent=l==="65"?"Direct light now reaches the bed. The transmission pass is intentionally shown at its original exposure.":"The stone absorbs some light, darkening the floor in the submerged part of the shot.";
+     el("meter").textContent="Site 3 · Region x1710, y1970, 360 × 146 · Mean green on frame 33   "+measurements[l][2]+" → "+measurements[r][2]+" / 255";
+   }
+ }
+}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;show()});
+document.querySelectorAll("[data-frame]").forEach(b=>b.onclick=()=>{frame=+b.dataset.frame;show()});
+document.querySelectorAll("[data-pair]").forEach(b=>b.onclick=()=>{pair=b.dataset.pair;show()});
+el("zoom").onclick=()=>{detail=!detail;show()};el("onlyL").onclick=()=>split(100);el("onlyR").onclick=()=>split(0);el("wipe").oninput=e=>split(+e.target.value);
+function drag(e){let p=el("plate").getBoundingClientRect();split(100*(e.clientX-p.x)/p.width);}
+el("plate").onpointerdown=e=>{el("plate").setPointerCapture(e.pointerId);drag(e)};el("plate").onpointermove=e=>{if(el("plate").hasPointerCapture(e.pointerId))drag(e)};
+document.onkeydown=e=>{if(e.key===","||e.key==="."){frame=Math.min(34,Math.max(31,frame+(e.key===","?-1:1)));show();}};
+show();split(50);
+</script></html>

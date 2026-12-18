@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 8,
+  "integrator": "rk4",
+  "default_armature": 0.04,
+  "joint_damping": 2.5,
+  "max_links_per_articulation": 128
+}

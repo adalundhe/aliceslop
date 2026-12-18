@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_temp_c": 32.0,
+  "default_relative_humidity": 0.98
+}

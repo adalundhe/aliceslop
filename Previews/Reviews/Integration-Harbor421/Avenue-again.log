@@ -1,0 +1,296 @@
+Worker team 18 threads, barrier spin 20 us, task scheduler 18 threads
+Reflection and transmission backend software
+4x MSAA, 8-phase temporal sampling, dynamic direct light and static diffuse bounce
+Startup GPU submissions 1 sum 0.797 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.797 ms, invalid 0, failed 0
+NTF5: 136635 distinct sites, 1102383 active corrective links, neutral fields 0 and 13 baked
+NLF2 17969 fitted sites, 17969 submitted, 17969 material frames
+Labial fit 27029 sites, 23 shared facets, maximum 0.19061 mm
+NY01 40653 + OF01 26230 sites, NC01/NC02 95735 rows
+NB02 f8fc915e 141324 fitted lower corners
+SF01 1024380 corners, 20 garment cuts, packed range 3fffff
+Couching 50647 fitted ORR2 sites
+Silk facing 810 sites rebound, 5991 layer supports
+Dress 21 cuts, 343203 bound sites, 1863/2284 active guides, 7102 constraints, 889 sewn spans
+Bound 74973 pressure sites in 1765 patches
+Jewelry: 135 links, 5 mounts, 3718 NY01 sites, 166 contact tracks, 4534 pinned comb triangles
+Face: 1705553 links, 1685461 bent normals, 29817176 bytes GPU
+NS01 1704 sites, 3360 triangles. Linear red 0.0669 to 0.7121
+NH01 89465 + 89465 sites, 189846 split, 47336 HC01, 134090 NG01 displacement and normal fields
+NP01 material 11: 565758 / 565758 corners
+NP01 material 13: 406038 / 406038 corners
+NP01 material 14: 71232 / 71232 corners
+NP01 material 5: 19194 / 19194 corners
+NP01 material 12: 88704 / 88704 corners
+Nell: 823632 vertices 1205480 triangles, 260712 active rows x 192
+Facial strands 570 brow shafts of 192 triangles, 17805 cheek and jaw roots
+Fine hair 1167 shafts, 48796 knots on fitted follicles
+Brow bindings 13680 sites, 437760 bytes
+Sewn trim 7725 ties, 40500 vertices, 425258 bytes
+Nell fitted hands 189846 corners, 47336 skin and nail corners, 9459052 static and 3029504 scratch GPU bytes
+Nell poses 823632 sites and reorients 526979 using 3058427 indexed edges
+Trim 5712→22848 faces, 0 plies, 7948 displacement samples, min area ratio 0.3600 peak 0.340 mm
+Trim 5292→21168 faces, 0 plies, 7302 displacement samples, min area ratio 0.7460 peak 0.428 mm
+Trim 14952→326256 faces, 273 plies, 57532 displacement samples, min area ratio 0.3000 peak 0.280 mm
+Trim 2020→42688 faces, 4 plies, 8550 displacement samples, min area ratio 0.6508 peak 0.280 mm
+Nell 3 material spans, 323932 complexion triangles
+Groom 5891222 knots, 111486 dye runs, 190302880 bytes with pigments
+Temple 84491 paths, 429223 mobile optical samples
+Hair 1103 guides, 31640 stations, 4052 fine roots, 29639768 bytes of bindings and poses
+Saint Orra cast: 21 models, 1371608 distinct vertices, 2188706 triangles
+Procession: 36 apparitions, 5834679 triangles
+Street light grid 128 side budget, 512 cm pitch, 0.001953125 per cm, 9608 words
+District 1 at 0 0: 100 active, 127.09 MiB mesh upload, 127.89 ms host
+Stream CPU ms district 1 tick 0 misses 100 terrain 55.6698 capture 3.6177 bind 35.5422 service 0.0198 rays 14.2032 skyline 12.4155 solve 4.4680 atlas 1.9577 total 127.8938
+Apple M5 Max | startup 6.77s | hair 11552710 triangles (wide 2897612) | cast 2188706 | city 958402 | 2352.8 MiB Metal
+Saint Orra build dcdd39bd4abc0e45d7730a3ccd629d9328451e822dab9cc3e735f091f8879e9c shot c8192efdd9ec77571ab070f23a83e16d64a5881885694d34d4085d892abeee81
+Session registry 32 modules, 4 presets, scene 1280 x 720, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Playback 78e65fba572433234c89d34011acd24a01d8f6a0183b7ecc01bffc944485fdc5, claimed source Saint Orra build dcdd39bd4abc0e45d7730a3ccd629d9328451e822dab9cc3e735f091f8879e9c shot cd3a0b76e19c704b5a7ce9dca85bcd9740f93f492ad234e1acf2827743176bc7
+Saint Orra build dcdd39bd4abc0e45d7730a3ccd629d9328451e822dab9cc3e735f091f8879e9c shot c8192efdd9ec77571ab070f23a83e16d64a5881885694d34d4085d892abeee81 take 5735afcb56de28b61ae3074ed71c06ce2cb4b499bc093e91608ef3134d835b3a
+Glass archive opened 1 in 3.668 ms, saved 0 in 0.000 ms
+ShaderPipelineStreamer 46 render 24 compute, 0 reused, 70 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+Shadow maps gas 3072/3072 moon 2048 window 1536 near 768/768, storm on demand 1536 px
+Optics 20 reaches, 1 media, 1 windows. First 1153178341503664129 T 293.1500 K p 101325.0 Pa rho 998.20715 kg/m3 n 1.33298671 origin 0 0 reach -5000.0 -2561.0 -1023.900 cm
+Liquid surfaces 84 resident, 20 active, 64 at authored fill
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+BGRA 0 d2d6fa4c844de92ab309c6ee62051f97674f3c3ba5f46cee353bf63076e81881
+BGRA 1 782f1118ee345364ee03bedbed3874f2ca6721ebe8dd000561949495aa670d1d
+BGRA 2 3401f088297c2998c68a1f76a80ab5a56f1dc791235115d14818e1e31f4f3de2
+BGRA 3 17de5635a15cc767c47c124c4c2f6ad47b13bc99e2afe3ce993c95b5879f826e
+BGRA 4 28abdca91b9ef6a2b7ea2bcf1b9771819e12ca77fdce3f323b18a341bce13373
+BGRA 5 b8ba767dc20d4f4492c45e0b0066446ef8b83d0c6762b44492fab88d33bbce99
+BGRA 6 9cedc6a01b9596df695d60430942069cd24be0d7f1cb551bbb3bb8e0d70c52e7
+BGRA 7 5c85d6c88b872f087c7dfd558805c3187a8ae9f6f124ea6b44172d5ce749cd80
+BGRA 8 9597c976c91e9baa31d37f2e6db147a0655bbaab97a5e1a8ccc356adf7de368f
+BGRA 9 738febab261e06e2a97b68f19831d8668151ada89b03e3da6664938d418ba64f
+BGRA 10 9f9631b438c6a1aa818a4c92939984ed7d9aa46dc87554d73a59ff067567451b
+BGRA 11 60e26c672fa1db6d8148cc626f8c8108404f6e423805c45c072aef85eacf6731
+BGRA 12 8954f684e3bd7ee2aa3c35397731d9a7e53def817a9fb42f88aba8b4efcf930d
+BGRA 13 3dc9608fbde96cd8ef6c0a94120f4846c29beca8b7a7feeb0f6f988089aea4d9
+BGRA 14 9daf34e6f0b505c373c589fddb1c25d3812bf61e38121821f90a6afa90e951e3
+BGRA 15 36073ba5251a1da8779a9eb20d90a05972559cb6e69188a4cdcaea9ee2c1ea0f
+BGRA 16 9ee473a40b07f1daab0b3e5ccabe2b689cc6a34ad7811ed1365f1d99190f650d
+BGRA 17 031d0dfd9701f63423aa4622038e7dc0386930313fe4bcfdb6f893c864cf8f06
+BGRA 18 64f37b3873dc0c6696ac72fb99afeea9c5f9dd00ecc847ac607da7639403aced
+BGRA 19 fac3d604e93eec0b14e7935019afa0e8e6bfe0d59f9a84fdcde354826058bfd8
+BGRA 20 4d380505a9d02655a4950158ff68d56d2b5b092a929544109d775177798b09fc
+BGRA 21 383005fbd66b3c67fe311cc7e813a8e0ff6467bb07eec6047c980580d841ba26
+BGRA 22 52a583fb42c59a156078682b84d04288dfa40e4e47a318e13a205c93d56f65f3
+BGRA 23 08896d30ddb8e9385f868abeded75f422387888c55c145fb52df78c51f0c4e86
+BGRA 24 9a3f462e26c153c453a096dd1380262498cbddba5dee53241f66c263274140ee
+BGRA 25 c7c86b218b2e345d300d7efd57d52d09e75ffa30b5f1239f0bdacbf16aa36b04
+BGRA 26 3975835236baf348b2199411b90c83bb5146df2fc53b6b410b89ee3cdaa7482a
+BGRA 27 7cb77252f808b970ac2e09d417d6ffd660e316f2146706e540d9cb2a5f170105
+BGRA 28 2c7c56b8e3ea04921d0c3b682555af477c2455935bcf5e8d66286b5aad4c3c3a
+BGRA 29 6de0b928bb377544e4964d4260e7b509bc71c78099974313219e16bd79b19f5f
+BGRA 30 8093fb5849893c7e4f56ea1974b1d6a1519fcfba3d52b251562d1742cc2c03a9
+BGRA 31 cd627e41eb49b4c14d5b62449e84d50ad0f81ed1e5db997d55252db914d928e0
+BGRA 32 9f58c23fd5ba92300dea90580869ad8932402e9855a91eed6a3a6378ab778d2d
+BGRA 33 51d07643a99c580063ec69245f9f0ec9f5502dc51b14ae4a8dab7ee4f7fdbba0
+BGRA 34 2d14e5d82fad7877dfcf9932ebdd8f28b70c8bc623818864f45c8a8bf128031d
+BGRA 35 2ec461c2aea8d23708342ec65e54e1ed9aa29920cc67065f9443732fba7f9a30
+BGRA 36 c58ac27002159ff8e4437c4272660a79049288fbf3724da90bf684ad7419ea9e
+BGRA 37 ea1e9e3a1967a3e6e3112dec07eaeb0b77029ab0c79c459c321e900b00a3f70e
+BGRA 38 ade7119c43f8d6d58025274cdff1c7ae83fe2e110633f806f61b4a2ba3a86ed6
+BGRA 39 60fc88f0f00e4ed1e2a6a7f08149cf8c9e81086012851a96c17681c3abd01547
+BGRA 40 dae1356b28bd3de672fcdc3dfb1f4d28f4532493e503f3b5d57deb2ca634a474
+BGRA 41 ca200416c30f704337ea51a2cfba7d3fe8ba218fcb22a5e977b852fc87666788
+BGRA 42 a5279a703b283141aa7e3c39beb5d6f8b69e3ff5f80ac9b68eed56bc4d1fbbcf
+BGRA 43 2ce98f371d5d70ef570993b7a0b8d37f6235bcf101b695d206ed0f31413a4c4a
+BGRA 44 7f5fae709db11f2acd8622aa62bc41b8a3bf94369ddad5a5aa0645984c8dc74b
+BGRA 45 2646030b84524939d93b6194ed64945f8dec44a4995def368e3a025b0ab51286
+BGRA 46 1276baee1afcb977f5d2787ee7eaa361406cccb08d070d0f69c5538e0959e3b0
+BGRA 47 c5cdacee771019569c9b33263c90c9ac9bcbffdd495ba274ca3a4d6f3c24dd8c
+BGRA 48 c399f96a20a83e033fa79c9296bd2724208e9e9dacc0becfcdcc703289c2f870
+BGRA 49 4c94776a42984afe18a470746749d50d9959c8e6df1a9f460f88d60f54a40630
+BGRA 50 f56536688decdd367d6f75e85c494ff2225e2f74756f22adf5c9ee08f5c8c688
+BGRA 51 261073f811549efed3fed5afa2f472ad03a540caf35cfc289b7c8da4c2688392
+BGRA 52 f8f7a27cbb8548ef803c0d01ea3109fb5ac9267b3c2ec3c5a775e7d1b1232965
+BGRA 53 32f19aa2f9bf889a2c7947ae4aa6cd156309d1aae51a35bad9a786245122339e
+BGRA 54 673ae1575a5e5f7c0b6814ab520f3b01ed0709243803092fc4bfb7360a2435cf
+BGRA 55 6941adcc9fe607e93251287c8381921cd0f83bb799b1ceef2a08fa8d7906bdc2
+BGRA 56 58c2369cb2a2059067a2e0e1d93edc3153cc3451e156629d4186130ece2a6a6e
+BGRA 57 e5ab9f4c70eb7a396c98bf6d6c1b6201e0dfb9c9631172c45e5f1e01f74f1414
+BGRA 58 b1785d5cb54a4a6d7ca481fa821d47a97e911009e21a6198d44df2af9c4707be
+BGRA 59 180b5cb4abbb48e55868053eabb3549a620c6ffdf671e5d363dd79a4c0e9a8ab
+BGRA 60 a3cd92de2e8cc0ec8aee8196c7dab2ec225efae75ecaa6f7b580bb921b4caa10
+BGRA 61 84684f81ae22cc29e7e9e62663158fa965cd25c59a902bf3bbae6911297cd778
+BGRA 62 914d11192f36ea13b11717dfb9ea264d5b22c6d79d8758d2b02015cb8aab26a7
+BGRA 63 bdf1aebb1686223de7b8347b9602ce1acb406cf0c7a9308e77e688301dd0e59c
+BGRA 64 eb62463ab51d390cf8313db6698ee7c48f56f8724b26537b90086679fae23ee4
+BGRA 65 be9cd75ea4a5c1612ed7f6d3f6680ca6acb717e9929ecf850df6980b8e353aa6
+BGRA 66 0719f0c2063ffb4ffccc1e1b62e16c1bb194fb3d634ea77e56d64f7fd57e88e5
+BGRA 67 359959aaca1d913bd46852c94851c43911830328d395cccadf4811da9d88f0e9
+BGRA 68 a0a1d5bc66e14076d970513bdde6e3e9be927727ed2b8bd6f1b78c2b4ee1188f
+BGRA 69 4494a3a88c7bb35e3efad469b68e35d8b9e96f4287e93db616d2947ac457d98c
+BGRA 70 f8261008bf72aad88b8cb437c89bb126f20cf702b5dabc24facdd0cd4c39a8d9
+BGRA 71 c5a5648148c41bb3b2a6b9a5ccf36a740f3ce52a689184882fa4d36f565535c5
+BGRA 72 0c7579f50d59928111a1246cdc9e2d9f20ab8e13b8c128d7fa002f08eeea3bf0
+BGRA 73 209ab1fe30d87f5faa2bac444605ee773bd35ce807fcba14e9d62b4516108c0c
+BGRA 74 5c46e30a47e36e825baa94853bcda8cf870263d5ab45ba7d0bff39620e7c5222
+BGRA 75 64020fc23be53310f3cfe8e742c960a7305260c5b53d1ed0f9690738b1ad889f
+BGRA 76 b805acd82396962cc83b665c78bb9875e109333ba0ee377d55a656b20fca872c
+BGRA 77 9c6140e48ff71d90165fb069ec83be76aa8d1bf3fca59f94707f38f210384aa1
+BGRA 78 59d30d82ae6e00591f9e526b4451526a86c2644c978b09aa05f444622279079d
+BGRA 79 6558d8ad31e820a58abc84fa195408b9ad713402d0b52415a9b552696ee2c280
+BGRA 80 331fad52eafe3f49bf0e1e1eaea7c8b47885333a68e82360327ef391107f6deb
+BGRA 81 8faa5ef4ebaa26e3e6355f65015b7bb50fdb862496fd166b222233046ff9830d
+BGRA 82 020e12b7e1c98b7d9b042b1583e496cb4d56e2c8209f47b4cfac9a950fac1205
+BGRA 83 b8b56619b5c54d20043fa8abaaafb92be6bdeb0a21e665ab4907c7aba747ffa5
+BGRA 84 78e161b466a0af61765657151a117219d96c3cb1912893f0606d1a2868890c2f
+BGRA 85 ea86851bb0d4c27cd819c6fb4546d04484579c123c7a0e335d0b103019ee9819
+BGRA 86 a204454566c869007532e162bc3e5e219e7e13bb07ed4bda7d16b9f25c537913
+BGRA 87 af3334f95eb84c5ec058cbdfe9a539fc53b52eabdd882f789b45d632e3c5f851
+BGRA 88 8f27865ef106d74ca079fa25be79cf291b7ad222eb6c21c58eed1b495d8bb065
+BGRA 89 7ffef5c78d0e3165f65d7d06e1cd259ff25055cd3f18c8165cac2bc3dc5966a0
+BGRA 90 78c21e015a2b2a696c03ba5879f3c0cb75192d036e48edb61146910fea84adbe
+BGRA 91 043b0f0dc837bd92da4651c8edb7d7235930974adb6d6abd604efd0d137b8b65
+BGRA 92 ba415f7e8bd80193179b8ce83470a6caa2791c696744020bd1acca50a7536638
+BGRA 93 c8903da5efd6e24955f16f987f299397c37136ef81b73f513a03ad9a8cf8e133
+BGRA 94 2ae5d73d72b4398de86042ecdbe39a925b9db50969f7867cc20151434bbc580d
+BGRA 95 b57242b2dc4dd710691e5e8c4d58c37a9e1a14874431e12ad08a174a86c1767a
+BGRA 96 86b8ab5da8904a7c6827e9b4b4ae61afc35a2e74d7fb3a6ec1c0aa0cbe5d3d76
+BGRA 97 539ce4910263701764bc484c4e0fd4112f8a77255d89c7618c199e020526c07d
+BGRA 98 fee62e805805b34d9cb82daf278fe6b0b74cf9ef9ac813502c3a19809727cb92
+BGRA 99 31c8fcb03f82e020607d9aca8d369b70ca9587e35b4e1517d59fb1ccdf27922c
+BGRA 100 6618b8606b8cb6ea5dbb056b1807e6fc4d6d8991f1d2a4a5ceea60f8451ee707
+BGRA 101 8a6a1534f21fd4a6526a4ea761255c8dedfd0f9893c802cb566d3a9b791c1912
+BGRA 102 d206b4bebd17ea94ccdb0f7678cce822e4d86407444f8f058586e7c38ea1244b
+BGRA 103 a11599e4eb910b23a6da10ddc340e2401cdaafc18181235749264cf28d47ec5d
+BGRA 104 bae18b022eff374d165829182755d26538be4d4f58ebfd5af95ba9ef6bd1fdb7
+BGRA 105 6fc91bb0e23a34aef6a1e680fbafaa3dc5f283f9dfef077440ff006ee915da95
+BGRA 106 b4cc0ac2ba09cff380589856c62a8ee224b86bf6057fdaf5458845b6ab937ccf
+BGRA 107 6c33a5e5c3eef6c100ba08332bf89237e281773221d74d6cd9fb2d8a33c816be
+BGRA 108 b7537da98a917a12c94372f0c513ef2d218765c8966d217bef9b9005e5e8ebd2
+BGRA 109 0d0df1ecb5466615cfa559f0e6a865890bfb549ce3779c36bb490413bd26bd6e
+BGRA 110 6680da4679033bc3159f5c39f6e94c440135baa8802a99328e61ab561435c378
+BGRA 111 95816d9910292198e12f57283a6c6c52c46049b4763d903a44275f2e9cd2e1e2
+BGRA 112 efa819720b6b517ba28384154fa000fd11c88f3c9ac0d91a573442e01ab07214
+BGRA 113 fa31b222d9409ef81adcf059659a28b18ae046f26f214b41b94c2bd8d812be8a
+BGRA 114 c0dcc7869c649b770c820994a90314543e35be50e3729ef7800fc34635bf82ba
+BGRA 115 6efe1c15c81ee99dd3cbc813b2a5d803b174127e1c86651c3e384cd0e259734f
+BGRA 116 f6d2a1a8a224bde9f5b4f93636ac482407b8bd7bb2326b968e06b750c065b8e2
+BGRA 117 3a86629f4fd4f41fa2afbfd532f62019a13f142c3056acacc2b265fad09ffbd2
+BGRA 118 0a7f3b4b94e53fad293030fd0475c03b78528cf0e83024a39732d69ea75e9d89
+BGRA 119 6357c04c60c2bb8f7d801a324f64326db5a1630c98e144ec924a5121f44a7149
+BGRA 120 89ec4192f78a51689fc921afc0f5396ece998de722727e3b86ca863af15d84c5
+BGRA 121 14f23106965e790fe039e6cc9554a2f69e8c1aba72895e6f54f10ec8fcc39d97
+BGRA 122 89852dc4116bf30d5ec02c5e0c61a5d97ea40881dd4215cb5731ce1e3938a6eb
+BGRA 123 a82eb2d2640670dd96884f990b80095f46396dffb7a29bc93929fe8665a2162a
+BGRA 124 2d0899202ccbfac1c2d33260bc182c31a393dff070e6672f9bf7546baff0e76b
+BGRA 125 e6e3863607f2fdeb26a144714ed9901247bb25aba3694b5fab6a6953dd0c82a4
+BGRA 126 d23706eb3e19c99bafec7dfd3df74d247b20deb871b5b1d5d658d53299e5f6df
+BGRA 127 75d43bc7ef11b4228d6af1ed8121f5acb9570c5fd41bf5c3c9184e4ea8983b1b
+BGRA 128 78e6f538448929029d031d669f67c3ef9b6b591920bed4d953d6775d79896721
+BGRA 129 cebc961aece815d07bacaab7508afd23116d14424e074bf9ce1183176afbe511
+BGRA 130 c0bd1c37c09f916596da5e59bbb801a7d72e0124b71c66b9255af54be6a5c315
+BGRA 131 dae42ae793607d6508b62f9e531600e71607ecf1c791f42cc708ffb81717572b
+BGRA 132 4d3b20015a545c4ffdf2244e48dba0985286707ff0a6ef5790684e8569a0260d
+BGRA 133 162be79a3a5fe5de3fbc3b4667f02833bf553ce48070e124f18694041ed0fc60
+BGRA 134 f8e556c5967fc21a22633a15d1b3d09966487208c6c5755cc75e93fb97e4a6e1
+BGRA 135 5afcefb01668353d986a81bc3eeb77aa36304937f6b2106663358f655224a15f
+BGRA 136 463eeb375a0596bad86cad041440e3995c8d2d1fa0fa5483ae206ad8c8af6b90
+BGRA 137 fddbb978d0a454f69c8bab23efe20b07a91e241c9c1a27ad17f4eb402b5cdc6d
+BGRA 138 d0d3dac2a9527ace120058cd05ddfba6723b7de637f3ebd44a85bc7bc6907e75
+BGRA 139 eb597f22f556659030c932fa071f41c52e6ca28ee05817e2febec75061a59213
+BGRA 140 0799f174444a6462342fda1d2d95d4b5ccb49efafe18e52d03bd08bd5ced8fd8
+BGRA 141 523e91e5adc460b9252fdc0910638f64f4e17dda4224dec648ae6cdf72015c13
+BGRA 142 240caef8bc7a9c778e2d74e7a383442ff2cbebc7a06ccdf3ffd6e0fbf4755258
+BGRA 143 92c2c3b21296652f3c31f1696b5118cc46286859efaddcb392b38b7117dbc17c
+BGRA 144 a757e1ff719550eae313464a78f44c335acc8c730041fa1c791be036d554eb71
+BGRA 145 ea2f2772d22c999d07d4d7a53752abc45df84dc22c01331ecfdc3ad357013bc7
+BGRA 146 30ec41710024942e861eeeb8bf20092cc74b5e32d1dacac2590517a7f4a69515
+BGRA 147 19f7278e6140406b3a4c589181bf94bbec234beaa1074e5512a412a13a9e5006
+BGRA 148 eb813df04d091ec1f7fee8212d86b1b75b9b11b649f69504d05f89a536aac6c8
+BGRA 149 0cb104564984aaf34398276021f7a3cbbfa1e24a7c9dad8bba8308aeb229fce3
+BGRA 150 74fcf27225bdc54f9475feb3a672544d9f03a8a7cb236ed6f8d671b3eb8faebb
+BGRA 151 82d4937010086d900987a0ca6f5111412c65a79df35945e8d162a10b8c70ff7f
+BGRA 152 2bb5966b29ae5226c5b1bde2b206c4985d972e42b4554a8d36dbe2d3f32f0c0e
+BGRA 153 7c9a0cdd5b16342080d365422bd8a4bb5d575f4aab87a28f868a34f3164389c0
+BGRA 154 e6ba40c2531669974e70944df409f964b0bac30c89ba27ed395993c6a0e5522b
+BGRA 155 c687b8350311c7ce1e3d81f41dd326fbc92870cc4891c13bf33d18b3a3669562
+BGRA 156 b7f882fbcdb5b2d67e18e07a0f3d7f3669e8808c196942d6ac810177f41484a6
+BGRA 157 2ebb85f337c9e159bfc3a664591fd60b297f7d85383586665b631304bfe9fddf
+BGRA 158 3cfa2141cf038f3025b8c057a674150cafd287d19ade670d64a4d81c35205fc4
+BGRA 159 d632577d7e09b06ad8dc8689de9322e76a94a1841d9c2f08ed73a5917e2a0f44
+BGRA 160 9cd1b6025defb1a46e892066108b34b3329fde1fd34ea50956485e3977ab9855
+BGRA 161 f493272899d21fa220d378c36827a8b3e83c623824fae120736020332020cc9d
+BGRA 162 12667f5cf9aee6fa2ce8c5f2bed30e9d98b44fc3684ca0db605ed8c6935f0aff
+BGRA 163 daae6a453752e9dc9b9973e71898e22a4dcdbb1bd59f92ab9cdd61588ecb5537
+BGRA 164 e597d96e3edc432365172ca3f8638d0e7dee85621a14431ac23fe92fa23e7a13
+BGRA 165 17ae76f13250a0725c2892cfab36b823ae2144c1bf2937fa48a989df74f258cc
+BGRA 166 6152fb20c5c98c3ea2cdb6fec31f3e10333a3c1d2d63a90dc2a52e04b7466154
+BGRA 167 377d451d17406330e6ddc551bc9c0b5a88b5485395c97aed29b2a552013a9e08
+BGRA 168 3a18d3890c473b47ea912af45870bfa879b2f3895f8f4d013373a1f7f35ae2a1
+BGRA 169 b88fef2a6ac354bc448b0bc39d3484bd4e64ea64abcb47a440fcb080f0876914
+BGRA 170 6ab398578685bd90b6055cae740bcd2411155e81fabd91a981368fe4dc845464
+BGRA 171 32e04d1403c9e92279bf457559359fb9ab68b0cad671ad14630e0d83891c7328
+BGRA 172 56ee0ac240b895e82a209b3410152db1a7f331449e3e07e2a5593a76fd36f21a
+BGRA 173 e8a48ea92917907e25d46fe2adc0ae93c99781119dd66e38b39ed31ce7a32b30
+BGRA 174 3e187645d5c146755ae4a36010e67bae09e7d5f6cd332d1e294c4ebce1b2928c
+BGRA 175 848ad3d7f79865b0a89269920a2cfb0ac447c983dc7c26a1978d5878f8ae66aa
+BGRA 176 4cfb571668399bea146fa3842c53f5006925a498751a4830f8d467573cd3b3f0
+BGRA 177 59b6008ef59c50d0cfba3ef9335287175c4dd21a1e95262200bb4c8a3a656788
+BGRA 178 f1c4cdd0e6625c91d94896385e4bde278856f85e1650a7554b434c9514eb15ba
+BGRA 179 693f161376fbfd049fedfffa7e4ff5e28e239a23ab93426fc837e55f398d818b
+Recorded audio 144000 stereo frames, 1 spatial commands, peak 0.02514734
+Movie SHA-256 6b06348986875d4d333229c0550ba5bf533f44ae9b49ef4370d41e8e9fe76f12
+Movie /Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-Harbor421/Avenue-again.mp4, 180 frames at 60 fps, 144000 stereo frames at 48000 Hz
+Stills SHA-256 209496288e258069e4ef39974b859693c22e8324560dbba3671e84fa457f9034
+Physics atmosphere peak 59 moving blocks
+Physics outlets 2 hot, 5400 carrier births, 4958 peak, 1047 contacts, 0 refused, 0 lifted, kg entered/declined/retained/retired 0.028900831 0.000000000 0.000263200 0.000556355 and cooled 16889.010808 J
+Catchments 16714.533 m2 initial 0.000000000 m3 + 0.000000000 direct + 0.000000000 routed, stored 0.000000000 shed 0.000000000 departed 0.000000000 evaporated 0.000000000 balance 0
+Roof flight 0 peak 0 accepted 0 deferred 0 breaks 0 sprays 0 limited, 0.000000000 m3 accepted 0.000000000 airborne 0.000000000 film 0.000000000 channel 0.000000000 roof 0.000000000 other 0.000000000 departed 0.000000000 spray 0.000000000 J of 0.000000000 balance 0
+Moving supports patches 0 pairs 0 held 0 swept 0 displaced 0 extracted 0 admitted 0 m3 work 0 shear 0 launch 0 J reaction 0 0 0 Ns
+Paving m3 initial 0.000000000 received 0.000000000 runoff 0.000000000 stored 0.000000000 mobile 0.000000000 pores 0.000000000 coat 0.000000000 change 0.000000000 evaporated 0.000000000 percolated 0.000000000 drained 0.000000000 overflow 0.000000000 departed 0.000000000 ejected 0.000000000 balance 0.000000000000 shear 0 0.000000000 J
+Physics tick CPU n=360 mean 1.1723 ms p50/p95 histogram 0.51/5.12 ms (5.12 ms cap) peak 24.7289 ms tick 41
+Physics pack CPU excl buffer wait n=180 mean 0.0658 ms p50/p95 histogram 0.07/0.10 ms (5.12 ms cap) peak 0.1990 ms tick 68
+Physics render page wait n=180 mean 0.0004 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0008 ms tick 20
+Physics scene 574 static, 159 driven, 207 linked, 0 peak free, 0 released, 0 births, 0 peak active particles, 0 solid and 0 water contacts, 0 refused releases, 0 denied emissions, 4941 peak fluid words
+Camera cover diverted 0 of 0 approaching drops
+Camera glass taps 0, arrival capacity loss 0
+Camera cover 0 impacts, 0 merges, 0 exits, 0 overflow, 0 retained. Water mm3 in 0.00000 held 0.00000 evaporated 0.00000 out 0.00000. 0 wet pictures peak 0 caps, stamp 0000000000000000
+Offline GPU durations, whole frames, zero-based indices, no display timing
+Offline GPU submissions 180 sum 3965.288 ms (overlap possible), render 180/3965.288 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+All frames n=180 median 21.952 ms p95 24.985 ms p99 28.072 ms over 1/60 s 180 peak 63.970 ms at frame 0 tick 2 p99.9 63.970 ms total 3965.288 ms
+GPU over 1/30 s 1 of 180, longest run 1 frames starting at frame 0
+Hair stage at peak 4, longest run over 1/60 s 180 frames starting at frame 0
+Hair stage 0 n=0
+Hair stage 1 n=0
+Hair stage 2 n=0
+Hair stage 3 n=0
+Hair stage 4 n=180 median 21.952 ms p95 24.985 ms p99 28.072 ms over 1/60 s 180 peak 63.970 ms at frame 0 tick 2 p99.9 63.970 ms total 3965.288 ms
+Export host Wait for offline render n=180 inclusive ms sum 4076.085 p50 22.256 p95 25.613 max 76.403
+Export host SaintOrra.Render n=180 inclusive ms sum 3403.062 p50 17.854 p95 23.190 max 57.529
+Export host SaintOrra.Tick n=360 inclusive ms sum 1580.625 p50 3.391 p95 10.081 max 30.665
+Export host Steering and rig n=360 inclusive ms sum 1145.967 p50 2.862 p95 5.530 max 15.762
+Export host Audio plan tick n=360 inclusive ms sum 1145.523 p50 3.170 p95 3.634 max 4.286
+Export host Audio plan steering n=360 inclusive ms sum 967.700 p50 2.679 p95 3.023 max 3.598
+Export host Physics.World.Step n=720 inclusive ms sum 589.484 p50 0.479 p95 0.833 max 24.727
+Export host Contacts and world n=360 inclusive ms sum 429.121 p50 0.527 p95 5.362 max 24.935
+Export host Physics.Fluid.Step n=720 inclusive ms sum 287.215 p50 0.189 p95 0.372 max 17.683
+Export host Audio plan contacts n=360 inclusive ms sum 173.583 p50 0.463 p95 0.724 max 0.868
+Export host Physics.Air.Traces n=702 inclusive ms sum 161.923 p50 0.112 p95 0.380 max 6.877
+Export host Physics.Street.Step n=16 inclusive ms sum 0.099 p50 0.000 p95 0.043 max 0.057
+Export host Physics.Street.Exchange n=2 inclusive ms sum 0.083 p50 0.042 p95 0.050 max 0.051
+Export host Physics.Street.Setup n=2 inclusive ms sum 0.001 p50 0.001 p95 0.001 max 0.001
+Export host Physics.Street.Merge n=2 inclusive ms sum 0.001 p50 0.000 p95 0.000 max 0.001
+Export host Physics.Street.Carriers n=2 inclusive ms sum 0.000 p50 0.000 p95 0.000 max 0.000
+Export host Physics.Street.Flux n=2 inclusive ms sum 0.000 p50 0.000 p95 0.000 max 0.000
+Export host Physics.Street.Pressure n=2 inclusive ms sum 0.000 p50 0.000 p95 0.000 max 0.000
+Export host samples retained 4690 of 4690
+Mean street triangles key 182710, moon 291263, camera 301046, clerestory 231494. 0 meshed, slowest restream 0.00 ms
+Reflection and transmission backend software, 538652 triangles, 13880592 resident acceleration bytes, 13752896 uploads in bytes, 16 parcel builds
+Current static occlusion cones in 180 of 180 rebuilt camera plans
+Street camera material calls 14202, plain triangles 26906586, query triangles 27281792
+Immutable 1 m tile bytes 1891320 near, 3328368 far, 96384 plan bytes. Camera 180 builds / 180 uses. 6910 visibility jobs in 180 batches
+Receiver selections 119, shadow draw-list changes 511 of 962 uses
+Rendered 180 at 1280x720 in 17.819s incl. export, GPU median 21.952 ms p95 24.985 ms; Metal 2513.0 MiB process peak sample 5361.3 MiB; position 155.7 6.1 0.0
+Physics layers 272 occupied, 0 storage refusals, 0 peak off page, 0.0000000 J, 0.000263200 kg retained, 0.000000000 kg scoured
+Physics surface selection 272 peak outside guarded lens, 0 peak in-view overflow
+Physics visible charts 33 peak, 138 index entries, 0 peak unbound
+Surface grants 322 town 0 linked 0 released, 50 merged 291 partial. Returned 725 no adhesion 0 local full 0 no family 0 no target 0 invalid. Storage refused 0 material 0 kg 0 J and 0 work records
+Surface all packets 1047 incidents 322 captures, accepted 0.00026320037128 of 0.00195661106294 kg and 153.652186806 of 1194.20180013 J
+Surface carrier Ash 455 incidents 217 captures, accepted 7.8077161376e-05 of 0.000665380568895 kg and 35.3129364424 of 345.451858915 J
+Surface carrier Ember 592 incidents 105 captures, accepted 0.000185123209904 of 0.00129123049405 kg and 118.339250364 of 848.749941215 J
+Surface receiver Limestone 185 incidents 59 captures, accepted 5.0207370287e-05 of 0.00030282670703 kg and 16.6286723339 of 115.926954429 J
+Surface receiver Iron 862 incidents 263 captures, accepted 0.000212993000993 of 0.00165378435591 kg and 137.023514473 of 1078.2748457 J

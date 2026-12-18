@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "sidechain_duck_max_db": 24.0,
+  "hdr_attack_ms": 3.0,
+  "hdr_window_range_db": 38.0
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/TotalSolarEclipse_Corona",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Total Solar Eclipse Totality & Corona",
+  "summary": "Surreal solar eclipse totality at EV100 1.2 featuring 3.6x ozone zenith darkening, 64-step 512x128 transmittance atmosphere raymarching, pearlescent corona bloom, and 360-degree horizon twilight.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "sky",
+    "eclipse",
+    "corona",
+    "totality",
+    "surreal"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium-high (64-step sky raymarch + 512x128 transmittance + 64^3 MS LUT)",
+    "memory_impact": "low (+high-res sky LUTs & 128px IBL)",
+    "notes": "Creates an unmistakable eerie silver-violet twilight world for mythic boss arenas and astronomical events."
+  }
+}

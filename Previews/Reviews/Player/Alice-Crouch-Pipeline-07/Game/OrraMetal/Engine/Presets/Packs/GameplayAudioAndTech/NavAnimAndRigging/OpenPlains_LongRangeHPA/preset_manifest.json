@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/NavAnimAndRigging/OpenPlains_LongRangeHPA",
+  "category": "Packs",
+  "domain": "NavAnimAndRigging",
+  "title": "Open Plains — Long-Range 256x256 Hierarchical HPA* Navigation",
+  "summary": "Expansive open-world pathfinding: 256x256 HPA* tile grid at 128 m extent (8x8 clusters), 512 resident tiles, 384 m direct detailed planning, 4,096 corridor capacity, wide 32 m dynamic nav tiles for high-speed travel, and 128x128 macro 2.0 m flow fields.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "navigation",
+    "open-world",
+    "plains",
+    "hpa",
+    "long-range",
+    "macro-pathfinding"
+  ],
+  "overridden_modules": [
+    "Navigation/Frontier/moving_platform_and_flow_field_config.json",
+    "Navigation/Frontier/multi_radius_hpa_nav_config.json",
+    "Navigation/dynamic_nav_mesh_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (hierarchical 8x8 clusters slash long-distance A* expansions)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low-medium (~16 MiB for 512 resident HPA tiles & 128x128 flow grid)",
+    "notes": "Built for sweeping plains, cavalry chases, and multi-kilometer open-world migration routes."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Physics/Fluids_SparseVdb_Combustion",
+  "category": "Subsystems",
+  "domain": "Physics",
+  "title": "Sparse VDB Combustion, APIC-FLIP Liquid & Aero Vortices",
+  "summary": "High-detail volumetric fire, soot, and steam-quench combustion (1,024 active VDB bricks @ 16 cm voxels), 131K APIC-FLIP liquid particles, coupled SWE water/air compute, and 8K blade/body aero vortices.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "fluids",
+    "vdb",
+    "combustion",
+    "apic-flip",
+    "aero-vortex"
+  ],
+  "overridden_modules": [
+    "Physics/Fluids/Frontier/apic_flip_liquid_config.json",
+    "Physics/Fluids/Frontier/sparse_fluid_vdb_config.json",
+    "Physics/Fluids/fluid_gas_compute_config.json",
+    "Physics/Frontier/aero_vortex_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (emitter & probe scheduling)",
+    "gpu_impact": "high (1024 sparse VDB bricks + 131K APIC-FLIP + SWE)",
+    "memory_impact": "high (sparse VDB brick pool + 131K liquid particles)",
+    "notes": "Produces billowing Arrhenius fireballs, water-to-steam quench blasts, swirling sword wakes, and viscous splashes."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "cdl_power_rgb": [
+    1.08,
+    1.08,
+    1.08
+  ],
+  "cdl_saturation": 1.1
+}

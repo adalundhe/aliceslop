@@ -1,0 +1,31 @@
+{
+  "application": "fb2f25ca818843057e34a49fd3a13dc3ef661a1d0ddf295dac2db7731d92957b",
+  "movie": "21554f1a87960d682288043d7549e42dc9606278515b70752d56b43338b84c92",
+  "evidence": "16280017e56944c81e47d22120208d41c43721dc6654a06dc7f4b730419cff6f",
+  "release": "3e39350fcbb06c230c3d9c27449d9d350ce7bce22198358792a465b9c6824b43",
+  "route": "dodge-front",
+  "shot": "4920a1cb078c8b8f87a43b3ead74620a9202d011bf40d639fd0e492a6bff53a0",
+  "take": "8a3d1b707805d7dccabfd491ede734bfc365d30a04dfe87329c8f96a65fd6e93",
+  "arguments": [
+    "--player-route",
+    "dodge-front",
+    "--yaw",
+    "1.31",
+    "--zoom",
+    "1.26",
+    "--ev",
+    ".17",
+    "--rays",
+    "software",
+    "--width",
+    "1920",
+    "--frames",
+    "300"
+  ],
+  "commandTape": "1a9e1ac9fc392764911ccb7726a2566fbeac9e0253a325bcded9136e4ac6a8f5",
+  "frames": 300,
+  "rate": 60,
+  "stereoPairs": 240000,
+  "wireProof": "e108f8477d9da661ce787fe231974f5703ee91808c3a234623faf27b22d49a88",
+  "matchedMotorAndPoseTicks": 600
+}

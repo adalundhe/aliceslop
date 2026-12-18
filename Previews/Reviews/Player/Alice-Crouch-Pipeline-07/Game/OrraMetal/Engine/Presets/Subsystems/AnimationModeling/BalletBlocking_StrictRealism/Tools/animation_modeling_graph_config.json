@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "default_tcb_tension": 0.0,
+  "default_tcb_continuity": 0.0,
+  "default_tcb_bias": 0.0,
+  "default_timing_snap_strength": 0.0,
+  "default_arc_exaggeration": 0.0,
+  "default_smear_stretch_factor": 0.0,
+  "default_muscle_pop_gain": 0.0,
+  "foot_contact_height_threshold_cm": 3.0,
+  "foot_slide_max_step_cm": 0.25,
+  "foot_slide_max_speed_cm_per_sec": 12.0,
+  "root_height_pop_max_delta_cm": 1.6,
+  "root_height_pop_max_accel_cm_s2": 6200.0,
+  "hinged_waist_min_total_bend_deg": 10.0,
+  "hinged_waist_max_share_ratio": 0.55,
+  "hinged_waist_max_single_joint_deg": 20.0,
+  "limb_overstretch_max_ratio": 0.015,
+  "joint_range_tolerance_deg": 0.5,
+  "loop_seam_max_pos_jump_cm": 1.5,
+  "loop_seam_max_rot_jump_deg": 8.0,
+  "mirrored_timing_min_phase_offset_cycles": 0.1
+}

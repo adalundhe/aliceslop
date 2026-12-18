@@ -1,0 +1,11 @@
+Default Startup GPU submissions 1 sum 0.902 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.902 ms, invalid 0, failed 0
+Default Offline GPU submissions 3 sum 95.565 ms (overlap possible), render 3/95.565 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Tele Startup GPU submissions 1 sum 0.871 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.871 ms, invalid 0, failed 0
+Tele Offline GPU submissions 3 sum 90.894 ms (overlap possible), render 3/90.894 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Return Startup GPU submissions 1 sum 0.792 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.792 ms, invalid 0, failed 0
+Return Offline GPU submissions 3 sum 93.571 ms (overlap possible), render 3/93.571 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+studio-source Startup GPU submissions 1 sum 0.819 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.819 ms, invalid 0, failed 0
+studio-source Offline GPU submissions 180 sum 3231.213 ms (overlap possible), render 180/3231.213 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+studio-again Startup GPU submissions 1 sum 0.514 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.514 ms, invalid 0, failed 0
+studio-again Offline GPU submissions 180 sum 3258.984 ms (overlap possible), render 180/3258.984 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+All 374 GPU submissions, 6774.125 summed ms, zero invalid or failed. Durations can overlap.

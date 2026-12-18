@@ -1,0 +1,577 @@
+diff --git a/Before/OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp b/After/OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp
+index 01e2a56915b76f858918572ddf92dff72ffb1b3f..4bfa1834d60dedd05e2a0802e49cd9ec47605978 100644
+--- a/Before/OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp
++++ b/After/OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp
+@@ -39,6 +39,34 @@ struct SideClearance {
+         const double rise = peak + anticipation;
+         return rise * rise / (4. * anticipation);
+     }
++    // Open a rigid chain around a fixed socket. The caller supplies
++    // the current supports at each trial angle in radians. A rising
++    // guard can meet another part of the same obstacle, so evaluate
++    // the full interval of each span again after every rotation.
++    // The supplied range must stay on the outward branch of the arc.
++    static double opening( double lead, double limit, const auto& projected ) {
++        if ( !std::isfinite( limit ) || limit < 0. )
++            throw std::invalid_argument( "Invalid opening range" );
++        const auto initial = projected( 0. );
++        const auto shift = initial.outward( lead );
++        if ( !( shift > 0. ) || limit == 0. )
++            return 0.;
++        const double target = initial.peak - shift;
++        if ( projected( limit ).peak >= target )
++            return limit;
++        double low = 0., high = limit;
++        // The final palette is float. Avoid a discontinuous handover
++        // between constraint sites by resolving to its angular precision.
++        while ( high - low > double( std::numeric_limits<float>::epsilon() ) ) {
++            const double mid = low + ( high - low ) * .5;
++            if ( projected( mid ).peak > target )
++                low = mid;
++            else
++                high = mid;
++        }
++        return high;
++    }
++
+     // The socket stays fixed. Clear by abduction while keeping the direction
+     // of the transverse projection and the length of the upper link. The
+     // carriage beyond this joint is translated with no axial roll.
+diff --git a/Before/OrraMetal/Game/Characters/Locomotion/Brace.inl b/After/OrraMetal/Game/Characters/Locomotion/Brace.inl
+index e15037c805c03eb3f169e42e5e3250976f856f6b..f8a5cd44453a684e5e87d2b2f57470794e18fb28 100644
+--- a/Before/OrraMetal/Game/Characters/Locomotion/Brace.inl
++++ b/After/OrraMetal/Game/Characters/Locomotion/Brace.inl
+@@ -339,11 +339,11 @@ std::optional<ArmReach::Pose> reach( const M4 ( &bone )[18], int side, float mob
+ 	const double inner = std::max( 0., double( posture.reachInnerMinCm ) - r );
+ 	double distance =
+ 		r - out + out / std::hypot( 1., out / zone ) + inner - inner / std::hypot( 1., inner / 4.8 );
+-	// Keep the exact incoming wrist until the new constraint owns it.
+-	if ( task > 0.f ) {
+-		double mix = unit( ( task + pull + fold + carryLoad + fan ) / .17f );
+-		distance = std::min( a + b - .001, r + mix * ( distance - r ) );
+-	}
++	// Even a tiny change in attention can wake the arm solve.
++	// Bring the reach limit in with the actual demand, including
++	// passive support. Keep the original wrist at zero demand.
++	const double recruit = unit( ( task + pull + fold + carryLoad + fan + offer + shrug ) / .17f );
++	distance = std::min( a + b - .001, r + recruit * ( distance - r ) );
+ 	tip = raised + ray * distance;
+ 	double projection = ( a * a - b * b + distance * distance ) / ( 2. * distance );
+ 	auto base = ( w - s ).GetSafeNormal();
+diff --git a/After/OrraMetal/Game/Characters/Locomotion/CarriedStep.hpp b/After/OrraMetal/Game/Characters/Locomotion/CarriedStep.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..e41708d7c42fc311df4a85db53d5a230ef983de5
+--- /dev/null
++++ b/After/OrraMetal/Game/Characters/Locomotion/CarriedStep.hpp
+@@ -0,0 +1,74 @@
++#pragma once
++#include "CoreMinimal.h"
++#include "Engine/Animation/Frontier/TcbSpline.hpp"
++#include "Engine/Animation/Frontier/LocomotionWarping.hpp"
++#include "Game/Characters/Locomotion/LowLine.hpp"
++#include "Game/Characters/Nell/SkeletonBind.hpp"
++
++namespace orra::gesture {
++// Measure travel in the same support phase that placed the shoes. Crossing
++// zero is ordinary progression, a stalled support advances neither arm.
++// Only the simulation advances the arc, never pose reads or a render pass.
++struct CarriedStep {
++    double cycle = 0.;
++    float lastSupport = 0.f;
++    bool tracking = false;
++    static double share( const LowLine& p, float pace, float compression ) {
++        using ::engine::animation::frontier::warp_math::smoothstep01;
++        const auto& speed = p.armExchange;
++        return smoothstep01( ( pace - speed[0] ) / ( speed[1] - speed[0] ) ) * smoothstep01( compression );
++    }
++    void advance( const LowLine& p, float support, double weight ) {
++        if ( !( weight > 0. ) ) {
++            *this = {};
++            return;
++        }
++        namespace warp = ::engine::animation::frontier::warp_math;
++        if ( tracking ) {
++            const double arc = warp::wrapAnglePi( support - lastSupport );
++            cycle += arc / ( 2. * M_PI * p.armStrides );
++            cycle -= std::floor( cycle );
++        }
++        lastSupport = support;
++        tracking = true;
++    }
++    void visit( const auto& add ) const {
++        add( tracking );
++        if ( tracking ) {
++            add( cycle );
++            add( lastSupport );
++        }
++    }
++    // The carrying elbow stays close to the ribs. The other forearm
++    // holds its blade forward of the garment. Preserve the link lengths,
++    // then pass the grip through normal wrist and fitted-surface checks.
++    void target( const LowLine& p, int i, const FQuat& chest, double weight,
++                 FQuat& upper, FQuat& elbow, FQuat& wrist ) const {
++        const ::engine::animation::frontier::TcbSpan arc( p.armKnots, float( cycle ), p.armTension );
++        const auto key = arc.sample( i ? p.sword : p.shield );
++        const auto& bind = skeleton::side<FVector>( i );
++        const auto u = ( bind.elbow - bind.shoulder ).GetSafeNormal();
++        const auto v = ( bind.wrist - bind.elbow ).GetSafeNormal();
++        constexpr double rad = M_PI / 180.;
++        auto aim = [i]( double angle, double out ) {
++            const double pitch = angle * rad, open = out * rad;
++            return FVector( std::sin( pitch ) * std::cos( open ), ( i ? 1. : -1. ) * std::sin( open ),
++                            -std::cos( pitch ) * std::cos( open ) );
++        };
++        const auto arm = FQuat::FindBetweenNormals( u, aim( key.x, p.opening[i * 2] ) );
++        const auto fore = FQuat::FindBetweenNormals( v, aim( key.y, p.opening[i * 2 + 1] ) );
++        const auto first = chest.Inverse() * arm;
++        const auto second = arm.Inverse() * fore;
++        const FQuat grip( v, key.z * rad );
++        if ( weight >= 1. ) {
++            upper = first;
++            elbow = second;
++            wrist = grip;
++        } else {
++            upper = FQuat::Slerp( upper, first, weight );
++            elbow = FQuat::Slerp( elbow, second, weight );
++            wrist = FQuat::Slerp( wrist, grip, weight );
++        }
++    }
++};
++} // namespace orra::gesture
+diff --git a/Before/OrraMetal/Game/Characters/Locomotion/GearPose.inl b/After/OrraMetal/Game/Characters/Locomotion/GearPose.inl
+index 42763855a01850e709e4d6f93cebea01adf0d6a5..247db8249785b00d5f3db26553e77aa24981850f 100644
+--- a/Before/OrraMetal/Game/Characters/Locomotion/GearPose.inl
++++ b/After/OrraMetal/Game/Characters/Locomotion/GearPose.inl
+@@ -11,7 +11,10 @@ struct Sash {
+ 		  endSite( point( spec.sashEndSiteCm ) ), catchPoint( point( spec.sashCatchPointCm ) ),
+ 		  swivelZ( spec.sashSwivelClearZCm ), gateZ( spec.sashSupportGateZCm ), floorCm( spec.sashFloorClearanceCm ),
+ 		  installed( transform( anchor, centre,
+-				FaceDrive::alignPalm( { 1., 0., -.175 }, { 0., 1., 0. }, { -.92, .31, -.33 }, { 0., 0., 1. } ) ) ) {}
++				FaceDrive::alignPalm( { 1., 0., -.175 }, { 0., 1., 0. }, { -.92, .31, -.33 }, { 0., 0., 1. } ) ) ) {
++        if ( spec.carryPassage.empty() || spec.carrySpans.empty() )
++            throw std::invalid_argument( "The carried object and hanging garment both need fitted shapes" );
++    }
+ 	static constexpr FVector shoulder{ -1, 15.75, 135.6 }, elbow{ -3.88, 21.915, 107.7 },
+ 		wrist{ 8.015, 26.673, 88.668 };
+ 	// The roll frame comes from the same angular sample as the pelvis.
+@@ -389,16 +392,17 @@ void gatherLowArm( M4 ( &bone )[18], int i ) const {
+     const double upper = u.Size(), lower = v.Size();
+     // Retain the folded side until the new upper carriage takes
+     // its weight. The occupied hand can start its longer swing first.
+-    const double quiet = 1. - FMath::SmoothStep( i ? 80. : 116., i ? 160. : 184., pace );
+-    const double brisk = FMath::SmoothStep( 80., 173., pace );
++    const double loose = 1. - fastCarry();
++    const double quiet = loose * ( 1. - FMath::SmoothStep( i ? 80. : 116., i ? 160. : 184., pace ) );
++    const double brisk = loose * FMath::SmoothStep( 80., 173., pace );
+     const double lead = FMath::SmoothStep( 9., 32., knee.X - hip.X ) * quiet;
+     // In retreat a tightly flexed elbow can otherwise come up behind
+     // the shoulder. Take the high return down towards the lower ribs.
+     const double high = FMath::SmoothStep( .44, .93, -u.X / std::max( 1., upper ) );
+     const double bent = 1. - FMath::SmoothStep( .05, .50, ( u | v ) / std::max( 1., upper * lower ) );
+-    const double give = i ? high * bent * ( 8.2 + 1.8 * quiet ) : 0.;
++    const double give = i ? loose * high * bent * ( 8.2 + 1.8 * quiet ) : 0.;
+     const double back = quiet * ( i ? 1.35 + 1.45 * lead : 7.15 ) - give;
+-    const double tuck = .85 * excess( s * u.Y - 1.65 );
++    const double tuck = loose * .85 * excess( s * u.Y - 1.65 );
+     const auto joint = a + ( u - FVector( back, s * tuck, .64 * give * quiet ) ).GetSafeNormal() * upper;
+     // Take the reach out of the occupied wrist only while the thigh
+     // comes under it. Keep room outside the shin through the pass.
+@@ -406,7 +410,7 @@ void gatherLowArm( M4 ( &bone )[18], int i ) const {
+     const double fore = std::max( 6., std::min( v.X + 2., x - joint.X ) );
+     const double beside = lead * ( 1. - FMath::SmoothStep( 7., 21., std::abs( x - knee.X ) ) );
+     const double edge = 5.4 + beside * std::max( 0., s * ( knee.Y - a.Y ) + 4.9 );
+-    const double y = c.Y - s * .93 * excess( s * ( c.Y - a.Y ) - edge );
++    const double y = c.Y - s * loose * .93 * excess( s * ( c.Y - a.Y ) - edge );
+     // The left elbow gathers underneath the ribs. Fold the
+     // shield forearm up while the other hand stays below the knee.
+     // The existing side and reverse carriage is already bent. Fade out
+@@ -418,7 +422,7 @@ void gatherLowArm( M4 ( &bone )[18], int i ) const {
+     // wrist has more reach available than one already beside the knee.
+     const double reach = brisk * ( 1. - FMath::SmoothStep( -.37, .37, opening ) ) *
+                          ( .39 + .44 * FMath::SmoothStep( -.78, 0., level ) );
+-    const double draw = .21 * ( 1. - quiet ) * FMath::SmoothStep( -.65, -.29, opening ) *
++    const double draw = loose * .21 * ( 1. - quiet ) * FMath::SmoothStep( -.65, -.29, opening ) *
+                         ( 1. - FMath::SmoothStep( -.38, 0., level ) );
+     const double curl = i ? -reach : foldRoom * quiet * ( .70 + .34 * lead ) + draw;
+     const double cs = std::cos( curl ), sn = std::sin( curl );
+@@ -653,6 +657,57 @@ void fitLowGrip( const Rig& rig, M4 ( &bone )[18] ) const {
+     bone[8] = level( simd_mul( swing, bone[8] ) );
+ }
+ 
++// The descending grip meets the front pleat before the long guard
++// reaches the side panel. Measure the entire fitted tool against both
++// in the facing frame. The final hand and fingers share this shoulder
++// rotation. No wrist correction, feedback from a previous draw or
++// independent attachment translation is needed.
++void passHangingCut( M4 ( &bone )[18], double grip ) const {
++    if ( !( grip > 0. ) || traversal.low >= 1.f )
++        return;
++    const auto& e = expression;
++    const auto demand = std::max( { e.brace, e.action.amount, e.receipt, float( e.injury.tension() ) } );
++    // Use the same settled stride drive that steers the shoulders. A
++    // surface can arrest the root before the arm has finished the step.
++    // The low posture independently controls the handover over a knee.
++    const double weight = grip * ( 1. - FMath::SmoothStep( 0.f, 1.f, travel ) ) *
++        ( 1. - FMath::SmoothStep( 0.f, fittings.supportTransferFade, e.transfer.support ) ) *
++        ( 1. - FMath::SmoothStep( 0.f, fittings.carryRelease, demand ) ) *
++        ( 1. - FMath::SmoothStep( fittings.lowCarriageFoldEnd, 1.f, traversal.low ) ) *
++        ( 1. - jump.weight( flights ) ) * ( 1. - traversal.shape().weight );
++    if ( !( weight > 0. ) || !( fittings.carryOpeningDeg > 0.f ) )
++        return;
++    using Clearance = ::engine::rigging::frontier::SideClearance;
++    const auto joint = FaceDrive::at( bone[6], Sash::shoulder );
++    const auto waist = FaceDrive::at( bone[0], hipCentre );
++    const FVector axis{ 1., 0., 0. };
++    const auto project = [&]( double angle ) {
++        const FQuat swing( axis, angle );
++        const auto moved = [&]( const auto& bind ) {
++            return joint - waist + swing.RotateVector( FaceDrive::at( bone[8], Sash::point( bind ) ) - joint );
++        };
++        Clearance lane;
++        for ( const auto& part : fittings.carrySpans ) {
++            const auto a = moved( part.a ), b = moved( part.b );
++            for ( const auto& panel : fittings.carryPassage ) {
++                const auto centre = Sash::point( panel.centre );
++                const auto site = [&]( const FVector& p ) {
++                    const auto v = p - centre;
++                    return Clearance::Site{ v.Y, v.X, v.Z };
++                };
++                lane.include( site( a ), site( b ), panel.radius + part.radius + fittings.carryEaseCm );
++            }
++        }
++        return lane;
++    };
++    const double angle = Clearance::opening( fittings.carryApproachCm, fittings.carryOpeningDeg * degree, project );
++    if ( angle > 0. ) {
++        const auto swing = transform( joint, joint, FQuat( axis, angle * weight ) );
++        for ( int i = 6; i <= 8; ++i )
++            bone[i] = simd_mul( swing, bone[i] );
++    }
++}
++
+ void gearHand( Rig& rig, M4 ( &bone )[18], int i, HandKey& key ) const {
+ 
+ 	if ( !i ) {
+@@ -667,6 +722,7 @@ void gearHand( Rig& rig, M4 ( &bone )[18], int i, HandKey& key ) const {
+ 		fitCarriedArm( bone );
+ 		gatherLowArm( bone, i );
+ 		fitLowGrip( rig, bone );
++		passHangingCut( bone, part.grip );
+ 		// Vary pressure within the existing loaded fit. Releasing,
+ 		// receiving and active hand tasks keep their own authority.
+ 		const auto& e = expression;
+@@ -699,6 +755,11 @@ void gearHand( Rig& rig, M4 ( &bone )[18], int i, HandKey& key ) const {
+ 	}
+ 	if ( gear.stowed() && !gear.busy() )
+ 		gatherLowArm( bone, i );
++    // Open the departing carry before interpolating to the fitted
++    // socket. The socket remains the only owner at the handover.
++	if ( part.dock <= 0.f ) {
++		passHangingCut( bone, part.grip );
++	}
+ 	if ( w > 0 ) {
+ 		const auto shoulder = Sash::shoulder, elbow = Sash::elbow, wrist = Sash::wrist;
+ 		const auto a = FaceDrive::at( bone[6], shoulder ), b = FaceDrive::at( bone[7], elbow ),
+diff --git a/Before/OrraMetal/Game/Characters/Locomotion/LowLine.hpp b/After/OrraMetal/Game/Characters/Locomotion/LowLine.hpp
+index 163540b504a84383ecfcbc32f7e99e8e5904341d..777b757f29d81a85dfdbb55e9e3b215ca4ada45c 100644
+--- a/Before/OrraMetal/Game/Characters/Locomotion/LowLine.hpp
++++ b/After/OrraMetal/Game/Characters/Locomotion/LowLine.hpp
+@@ -1,6 +1,8 @@
+ #pragma once
+ #include "Engine/Core/Config.hpp"
+ #include <array>
++#include <algorithm>
++#include <functional>
+ #include <cmath>
+ #include <limits>
+ #include <span>
+@@ -14,6 +16,16 @@ struct LowLine {
+     // Body carriage is indexed by resolved travel in cm/s. The two
+     // nonzero knots are independent of stride lengths and the input cap.
+     Pair speeds{76.f, 208.f};
++    // Equipment carry in the facing plane. Each three-channel key holds
++    // the upper arm and forearm angles from down and roll about the forearm.
++    // Outward angles are upper, lower for left followed by upper, lower for right.
++    float armStrides = 2.0f;
++    float armTension = 0.21f;
++    std::array<float, 2> armExchange{ 76.0f, 154.0f };
++    std::array<float, 5> armKnots{ 0.0f, 0.21f, 0.49f, 0.79f, 1.0f };
++    std::array<float, 15> shield{ -18.0f, 111.0f, 1.0f, -11.0f, 121.0f, 2.0f, -5.0f, 126.0f, 3.0f, -14.0f, 118.0f, 1.0f, -18.0f, 111.0f, 1.0f };
++    std::array<float, 15> sword{ 14.0f, 53.0f, 0.0f, 6.0f, 48.0f, -1.0f, 0.0f, 43.0f, -2.0f, 7.0f, 49.0f, -1.0f, 14.0f, 53.0f, 0.0f };
++    std::array<float, 4> opening{ 8.0f, 6.0f, 14.0f, 21.0f };
+     // Signed ankle stations on the direction of facing, leading foot first.
+     // Measured on the ankle joint. Convert to the planted mark through the
+     // same articulated boot used for floor contact and roll.
+@@ -52,6 +64,24 @@ struct LowLine {
+         if ( speeds[0] <= 0.f || speeds[1] <= speeds[0] )
+             r.fail( ::engine::core::ConfigErrorCode::RangeViolation, "low_pose_speeds_cm_s",
+                     "careful and fast speeds must be positive and strictly increasing" );
++        armStrides = r.requireFloat( "low_arm_strides", 1.f, std::numeric_limits<float>::max() );
++        armTension = r.requireFloat( "low_arm_tension", 0.f, 1.f );
++        r.requireFloatArray( "low_arm_exchange_cm_s", armExchange, 0.f, std::numeric_limits<float>::max() );
++        r.requireFloatArray( "low_arm_knots", armKnots, 0.f, 1.f );
++        r.requireFloatArray( "low_arm_shield_deg", shield, -180.f, 180.f );
++        r.requireFloatArray( "low_arm_sword_deg", sword, -180.f, 180.f );
++        r.requireFloatArray( "low_arm_open_deg", opening, -90.f, 90.f );
++        if ( armExchange[0] < speeds[0] || armExchange[1] <= armExchange[0] )
++            r.fail( ::engine::core::ConfigErrorCode::RangeViolation, "low_arm_exchange_cm_s",
++                    "Arm exchange must start no earlier than the careful mark and finish above it" );
++        if ( armKnots.front() != 0.f || armKnots.back() != 1.f ||
++             std::adjacent_find( armKnots.begin(), armKnots.end(), std::greater_equal<float>{} ) != armKnots.end() )
++            r.fail( ::engine::core::ConfigErrorCode::RangeViolation, "low_arm_knots",
++                    "Arm cycle must progress strictly from zero to one" );
++        for ( const auto* curve : { &shield, &sword } )
++            if ( !std::equal( curve->begin(), curve->begin() + 3, curve->end() - 3 ) )
++                r.fail( ::engine::core::ConfigErrorCode::RangeViolation, curve == &shield ?
++                        "low_arm_shield_deg" : "low_arm_sword_deg", "Final carry must meet the initial key" );
+         r.requireFloatArray( "low_hip_cm", std::span<float>(height), 30.f, 90.f );
+         r.requireFloatArray( "low_belt_deg", std::span<float>(belt), 0.f, 88.f );
+         r.requireFloatArray( "low_waist_deg", std::span<float>(waist), 0.f, 95.f );
+@@ -61,6 +91,13 @@ struct LowLine {
+         r.requireFloatArray( "low_sight_cm", std::span<float>(sightCm), 1.f, 100000.f );
+     }
+     void visit( const auto& add ) const {
++        add( armStrides );
++        add( armTension );
++        for ( float a : armExchange ) add( a );
++        for ( float a : armKnots ) add( a );
++        for ( float a : opening ) add( a );
++        for ( const auto* curve : { &shield, &sword } )
++            for ( float a : *curve ) add( a );
+         add( rearRollDeg );
+         add( strideHeadingDeg );
+         for ( const auto& pair : { ankleCm, stepMarksCm, speeds } )
+diff --git a/Before/OrraMetal/Game/Characters/Locomotion/Traversal.hpp b/After/OrraMetal/Game/Characters/Locomotion/Traversal.hpp
+index 7fcebdf8feb3464f5f6141c6e36146ce3da50f82..6d4c554facc355010d65ffffd19bff5506cb17ef 100644
+--- a/Before/OrraMetal/Game/Characters/Locomotion/Traversal.hpp
++++ b/After/OrraMetal/Game/Characters/Locomotion/Traversal.hpp
+@@ -19,6 +19,7 @@
+ #include <stdexcept>
+ #include <string>
+ #include <string_view>
++#include <vector>
+ 
+ namespace game::orra::characters::locomotion {
+ 
+@@ -140,7 +141,7 @@ struct TraversalConfig {
+ 	[[nodiscard]] static ::engine::core::ConfigResult<TraversalConfig>
+ 	fromConfig( const ::engine::core::ConfigObject& obj, std::string_view filePath ) {
+ 		::engine::core::ConfigReader r( obj, filePath );
+-		(void)r.requireSchemaVersion( 2u );
++		(void)r.requireSchemaVersion( 3u );
+ 		TraversalConfig cfg{};
+ 		cfg.lowLine.read( r );
+ 		cfg.standingHeightCm = r.requireFloat( "standing_height_cm", 80.f, 260.f );
+@@ -468,6 +469,14 @@ struct EvasionPoseConfig {
+ };
+ 
+ struct GearPoseConfig {
++    // Facing coordinates for the garment. The object is in its own
++    // registered bind frame. Keep the physical fit with the equipment.
++    struct Span { ::engine::core::ConfigVec3 a, b; float radius; };
++    struct Panel { ::engine::core::ConfigVec3 centre; float radius; };
++    std::vector<Span> carrySpans;
++    std::vector<Panel> carryPassage;
++    float carryApproachCm = 3.f, carryEaseCm = .7f, carryOpeningDeg = 20.f, carryRelease = .55f;
++
+ 	::engine::core::ConfigVec3 sashAnchorCm{ 18.5f, 23.77f, 78.86f };
+ 	::engine::core::ConfigVec3 sashCentreCm{ -4.996245f, 23.013865f, 103.001011f };
+ 	::engine::core::ConfigVec3 sashEndSiteCm{ 88.04f, 23.77f, 66.41f };
+@@ -508,6 +517,21 @@ struct GearPoseConfig {
+ 		add( lowCarriageFoldEnd );
+ 		add( neckCollarShare );
+ 		add( neckSkullShare );
++        add( carryApproachCm );
++        add( carryEaseCm );
++        add( carryOpeningDeg );
++        add( carryRelease );
++        add( uint64_t( carrySpans.size() ) );
++        for ( const auto& span : carrySpans ) {
++            for ( int i : { 0, 1, 2 } ) add( span.a[i] );
++            for ( int i : { 0, 1, 2 } ) add( span.b[i] );
++            add( span.radius );
++        }
++        add( uint64_t( carryPassage.size() ) );
++        for ( const auto& panel : carryPassage ) {
++            for ( int i : { 0, 1, 2 } ) add( panel.centre[i] );
++            add( panel.radius );
++        }
+ 		add( lowShieldHold );
+ 		add( lowGripTiltDeg );
+ 		add( kneeRadiusCm );
+@@ -524,6 +548,19 @@ struct GearPoseConfig {
+ 		::engine::core::ConfigReader r( obj, filePath );
+ 		(void)r.requireSchemaVersion( 1u );
+ 		GearPoseConfig cfg{};
++        cfg.carryApproachCm = r.requireFloat( "carry_approach_cm", 0.f, 25.f );
++        cfg.carryEaseCm = r.requireFloat( "carry_ease_cm", 0.f, 15.f );
++        cfg.carryRelease = r.requireFloat( "carry_release", std::numeric_limits<float>::epsilon(), 1.f );
++        cfg.carryOpeningDeg = r.requireFloat( "carry_opening_deg", 0.f, 90.f );
++        r.requireObjectArray( "carry_spans", 1, cfg.carrySpans.max_size(), [&]( size_t, auto& item ) {
++            cfg.carrySpans.push_back( Span{ item.requireVec3( "a_cm", -200.f, 200.f ),
++                                            item.requireVec3( "b_cm", -200.f, 200.f ),
++                                            item.requireFloat( "radius_cm", .01f, 100.f ) } );
++        } );
++        r.requireObjectArray( "carry_passage", 1, cfg.carryPassage.max_size(), [&]( size_t, auto& item ) {
++            cfg.carryPassage.push_back( Panel{ item.requireVec3( "centre_cm", -200.f, 200.f ),
++                                               item.requireFloat( "radius_cm", .01f, 100.f ) } );
++        } );
+ 		cfg.sashAnchorCm = r.requireVec3( "sash_anchor_cm", -200.f, 200.f );
+ 		cfg.sashCentreCm = r.requireVec3( "sash_centre_cm", -200.f, 200.f );
+ 		cfg.sashEndSiteCm = r.requireVec3( "sash_end_site_cm", -200.f, 200.f );
+diff --git a/Before/OrraMetal/Game/Characters/Nell/Rig.cpp b/After/OrraMetal/Game/Characters/Nell/Rig.cpp
+index 9f64803f9d196f7cac5f973c70ad04bca169fb46..5b18996080a48d2d36bde17ca6c02227c92d2817 100644
+--- a/Before/OrraMetal/Game/Characters/Nell/Rig.cpp
++++ b/After/OrraMetal/Game/Characters/Nell/Rig.cpp
+@@ -44,6 +44,7 @@
+ #include "Game/Characters/Garments/Jewellery.hpp"
+ #include "Game/Characters/Garments/DressMotion.hpp"
+ #include "Game/Characters/Locomotion/LowCarriage.hpp"
++#include "Game/Characters/Locomotion/CarriedStep.hpp"
+ #include "Game/Characters/Locomotion/Jete.hpp"
+ #include "Game/City/City.hpp"
+ #include "Game/Enemies/Cast.hpp"
+@@ -899,6 +900,12 @@ struct Rig::Impl : FOrraSim {
+ 	FVector centre, lowShift{};
+ 	Orra::FResponse unfolding;
+ 	gesture::LowPace lowPace;
++    gesture::CarriedStep carriedStep;
++    double fastCarry() const {
++        if ( jump.active() || traversal.engaged() || escape.active() )
++            return 0.;
++        return gesture::CarriedStep::share( traversalProfile.lowLine, lowPace.carried.Value, traversal.low );
++    }
+ 	float travel = 0, bodyWeight = 0, armWeight = 0;
+ 	gesture::Handoff handoff{};
+ 	bool initialized = false;
+@@ -1107,6 +1114,7 @@ struct Rig::Impl : FOrraSim {
+ 		if ( cut ) {
+ 			traversal.reset();
+ 			lowPace = {};
++            carriedStep = {};
+ 			approach = {};
+ 			walk = {};
+ 			residue = {};
+@@ -2025,34 +2033,41 @@ void Rig::Impl::integrate( const Footfall& cycle, FVector v, FVector shove ) {
+ 	traversalSpine( pelvisPose, chest, pose, low );
+ 	column.Solve( spinal.request( wearer.anatomy ), pelvisPose.Quaternion(), chest.Quaternion(), leap * .58f, tick, init, pose, nullptr, pose.Sternum );
+ 
++    const double carryShare = fastCarry();
++    carriedStep.advance( traversalProfile.lowLine, contactPhase, carryShare );
+ 	const float rate = std::lerp( 23.f + 9.f * cycle.Jog, flights.armRatePerSecond, leap );
+ 	for ( int i = 0; i < 2; i++ ) {
+ 		const float sign = i ? -1 : 1;
+-		const float balance = Effort.Imbalance() * ( 3.5f + 3 * travel );
+-		float elbow = ground.flexion[i];
+-		auto upper = ground.humerus[i];
+-		if ( jump.active() ) {
+-			const auto& arm = jumpKey.arm[i];
+-			const double lateral = flights.lateralSpread * lateralJump;
+-			const double across = sign * ( arm.y + balance ) - lateral * liftArm;
+-			const FRotator reach( arm.x, .28 * across - .35 * lateral, across );
+-			upper = upper * ( 1. - leap );
+-			upper += reach * leap;
+-			elbow = std::lerp( elbow, arm.z, leap );
+-		}
+-		traversalArm( i, upper, elbow, low );
+-		auto bend = FRotator( elbow, .15 * sign * elbow, -sign * .075 * elbow ).Quaternion();
+-		auto wrist = FRotator( -.21 * elbow + 3.8 * ground.hand[i], sign * ( 3 + 2.4 * ground.hand[i] ),
+-							   -sign * ( 4. + 4.7 * ground.hand[i] ) )
+-						 .Quaternion();
+-		const FVector joint( 8.015, -26.673 * sign, 88.668 );
+-		const auto palm = wrist.RotateVector( OrraGlove::Bones[i][2][1].Head - joint );
+-		const auto forearm = joint - FVector( -3.88, -21.915 * sign, 107.7 );
+-		wrist = FQuat::Slerp( FQuat::Identity, FQuat::FindBetweenVectors( palm, forearm ),
+-							  .68 * std::max( travel, leap ) ) *
+-				wrist;
+-		auto rotation = upper.Quaternion();
+-        low.fold.arm( i, column.Sternum, rotation, bend );
++        FQuat rotation{}, bend{}, wrist{};
++        if ( carryShare < 1. ) {
++            const float balance = Effort.Imbalance() * ( 3.5f + 3 * travel );
++            float elbow = ground.flexion[i];
++            auto upper = ground.humerus[i];
++            if ( jump.active() ) {
++                const auto& arm = jumpKey.arm[i];
++                const double lateral = flights.lateralSpread * lateralJump;
++                const double across = sign * ( arm.y + balance ) - lateral * liftArm;
++                const FRotator reach( arm.x, .28 * across - .35 * lateral, across );
++                upper = upper * ( 1. - leap );
++                upper += reach * leap;
++                elbow = std::lerp( elbow, arm.z, leap );
++            }
++            traversalArm( i, upper, elbow, low );
++            bend = FRotator( elbow, .15 * sign * elbow, -sign * .075 * elbow ).Quaternion();
++            wrist = FRotator( -.21 * elbow + 3.8 * ground.hand[i], sign * ( 3 + 2.4 * ground.hand[i] ),
++                                   -sign * ( 4. + 4.7 * ground.hand[i] ) )
++                             .Quaternion();
++            const FVector joint( 8.015, -26.673 * sign, 88.668 );
++            const auto palm = wrist.RotateVector( OrraGlove::Bones[i][2][1].Head - joint );
++            const auto forearm = joint - FVector( -3.88, -21.915 * sign, 107.7 );
++            wrist = FQuat::Slerp( FQuat::Identity, FQuat::FindBetweenVectors( palm, forearm ),
++                                  .68 * std::max( travel, leap ) ) *
++                    wrist;
++            rotation = upper.Quaternion();
++            low.fold.arm( i, column.Sternum, rotation, bend );
++        }
++        if ( carryShare > 0. )
++            carriedStep.target( traversalProfile.lowLine, i, column.Sternum, carryShare, rotation, bend, wrist );
+         r.Upper[i].Step( rotation, rate, tick, init );
+ 		r.Forearm[i].Step( bend, rate * .93f, tick, init );
+ 		if ( low.weight > 0. && !traversal.engaged() && !escape.active() && !jump.active() &&
+@@ -2940,6 +2955,7 @@ uint64_t Rig::digest() const {
+ 		add( s.lowPace.request.Rate );
+ 		add( s.lowPace.carried.Value );
+ 		add( s.lowPace.carried.Rate );
++        s.carriedStep.visit( add );
+ 	}
+ 	if ( s.unfolding.Value != 0.f || s.unfolding.Rate != 0.f ) {
+ 		add( s.unfolding.Value );
+diff --git a/Before/OrraMetal/Game/Config/Characters/Locomotion/gear_pose_config.json b/After/OrraMetal/Game/Config/Characters/Locomotion/gear_pose_config.json
+index ace82fffcc70b32188c44177ff6cbda9038e7529..e67a2c484b18079192be6dbeeaaa919e379c9cd7 100644
+--- a/Before/OrraMetal/Game/Config/Characters/Locomotion/gear_pose_config.json
++++ b/After/OrraMetal/Game/Config/Characters/Locomotion/gear_pose_config.json
+@@ -29,6 +29,25 @@
+   "low_carriage_fold_end": 0.79,
+   "neck_collar_share": 0.39,
+   "neck_skull_share": 0.61,
++  "carry_approach_cm": 3.0,
++  "carry_ease_cm": 0.7,
++  "carry_opening_deg": 20.0,
++  "carry_release": 0.55,
++  "carry_spans": [
++    {"a_cm": [1.77464807, 23.4512634, 81.59935], "b_cm": [1.79576075, 24.0994473, 81.5895538], "radius_cm": 2.50732589},
++    {"a_cm": [3.13987637, 23.6885643, 81.2680969], "b_cm": [16.4609928, 23.8013763, 78.9720764], "radius_cm": 1.73940206},
++    {"a_cm": [17.5260792, 23.949194, 71.6197128], "b_cm": [17.561758, 24.3429909, 75.7187195], "radius_cm": 2.71756268},
++    {"a_cm": [18.8560524, 23.8913631, 78.5598373], "b_cm": [24.873621, 23.8229847, 77.5351486], "radius_cm": 3.60546255},
++    {"a_cm": [18.507576, 23.325285, 82.6179123], "b_cm": [19.8571548, 23.5941544, 85.429512], "radius_cm": 2.83307862},
++    {"a_cm": [23.3078365, 23.7729549, 77.6307907], "b_cm": [85.8587265, 23.773035, 66.8560791], "radius_cm": 2.37359571}
++  ],
++  "carry_passage": [
++    {"centre_cm": [-4.0, 12.2, -9.0], "radius_cm": 19.0},
++    {"centre_cm": [-10.5, 21.85, -22.0], "radius_cm": 12.6},
++    {"centre_cm": [-12.0, 18.0, -46.0], "radius_cm": 25.0},
++    {"centre_cm": [15.6, 10.36, -13.6], "radius_cm": 26.0},
++    {"centre_cm": [1.7, 18.65, -20.0], "radius_cm": 16.0}
++  ],
+   "low_grip_tilt_deg": 0.0,
+   "low_shield_hold": 0.8,
+   "knee_radius_cm": 6.8,
+diff --git a/Before/OrraMetal/Game/Config/Characters/Locomotion/traversal_config.json b/After/OrraMetal/Game/Config/Characters/Locomotion/traversal_config.json
+index 7c45f502009f143822fec0a0e88a7c707cb2b088..9caaf2270924e9d8ace0714fde38761672ddf240 100644
+--- a/Before/OrraMetal/Game/Config/Characters/Locomotion/traversal_config.json
++++ b/After/OrraMetal/Game/Config/Characters/Locomotion/traversal_config.json
+@@ -1,5 +1,12 @@
+ {
+-  "schema_version": 2,
++  "schema_version": 3,
++  "low_arm_exchange_cm_s": [76.0, 154.0],
++  "low_arm_strides": 2.0,
++  "low_arm_knots": [0.0, 0.21, 0.49, 0.79, 1.0],
++  "low_arm_tension": 0.21,
++  "low_arm_shield_deg": [-18.0, 111.0, 1.0, -11.0, 121.0, 2.0, -5.0, 126.0, 3.0, -14.0, 118.0, 1.0, -18.0, 111.0, 1.0],
++  "low_arm_sword_deg": [14.0, 53.0, 0.0, 6.0, 48.0, -1.0, 0.0, 43.0, -2.0, 7.0, 49.0, -1.0, 14.0, 53.0, 0.0],
++  "low_arm_open_deg": [8, 6, 14, 21],
+   "low_pose_speeds_cm_s": [76.0, 208.0],
+   "low_step_marks_cm": [34, -23],
+   "low_ankle_cm": [33, -26.5],

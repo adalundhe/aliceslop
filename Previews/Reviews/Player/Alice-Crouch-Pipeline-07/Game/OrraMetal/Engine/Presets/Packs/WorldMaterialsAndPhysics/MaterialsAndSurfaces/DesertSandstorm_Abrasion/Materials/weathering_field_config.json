@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 0.0,
+    "ambient_temp_k": 318.15,
+    "relative_humidity_01": 0.12,
+    "salinity_g_kg": 0.2,
+    "snowfall_rate_mm_hr": 0.0,
+    "wind_speed_mps": 28.0,
+    "storm_duration_s": 10800.0
+  },
+  "rates": {
+    "moss_growth_tau_hours": 12000.0,
+    "moss_sun_inhibition": 0.99,
+    "uv_bleach_tau_hours": 240.0,
+    "uv_max_bleach_01": 0.88,
+    "wear_polish_roughness_reduction": 0.22,
+    "wear_deposit_scrub_strength": 0.98,
+    "scratch_patina_carve_gain": 2.8
+  }
+}

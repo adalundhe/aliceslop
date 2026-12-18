@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/DryDesertSand_DruckerPrager",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Dry Desert Sand Drucker-Prager Granular Dunes",
+  "summary": "Authentic cohesionless quartz dune sand (1,600 kg/m^3): Drucker-Prager 33.5 deg internal friction angle with 0.0 cohesion across 196K MPM grains, rapid 0.12 s dry slumping deformation clipmaps at 43 C, and synchronized 33.5 deg terrain dune avalanche relaxation (14/s).",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "mpm",
+    "sand",
+    "desert",
+    "drucker-prager",
+    "granular",
+    "dunes"
+  ],
+  "overridden_modules": [
+    "Physics/Deformation/MultiScale/nested_deformation_clipmap_config.json",
+    "Physics/Frontier/mpm_continuum_config.json",
+    "World/Terrain/Volumetric/terrain_svt_and_erosion_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low",
+    "gpu_impact": "high (196K Drucker-Prager MPM grains x 6 substeps)",
+    "memory_impact": "medium-high",
+    "notes": "Stacks directly with DesertSandstorm_Abrasion for cascading footprints down sunlit desert slip-faces."
+  }
+}

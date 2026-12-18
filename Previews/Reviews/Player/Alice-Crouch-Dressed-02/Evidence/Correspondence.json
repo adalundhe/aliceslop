@@ -1,0 +1,175 @@
+{
+  "route": "crouch-pace",
+  "frames": 840,
+  "input_ticks": 1680,
+  "build": "dbfd795c43bfbe3885edeb188e9ac312f3142fcd34ed1826fb2c3f5253615141",
+  "shot": "8e0e49b7e8544f1a67a65fd454992e99efdfd078282e6ebf32ea622425c8d015",
+  "asset_manifest": "7707705a55794d7b71fe4bcd68376b5ba5e54a61bb917c6b422c2fe56cb3386f",
+  "input_sha256": "f625ad6f536d597a1ed6a48c48b2cad427ceb9670ff6630514133148cdbf3384",
+  "field_files": {
+    "body": "9a8c17971382ace33b1d9e680ef05dd634a878fc1e6e2eaaaf2e5c4cdc84d5dc",
+    "eyes": "d6315a2236b98fca940b03515c0bf885ea38e6c5249c3aeb36dbd33b3999c480",
+    "palette": "4cb34038f5681278b5e09b391cc625bf6084ab30f767ae807b381f5a893c7cb4"
+  },
+  "variant": "bf6ee0d067474026916526854e37cb8ba8debac1990ea5878b49a6a6162a4d77",
+  "law": {
+    "OrraMetal/Game/Physics/HangingCarrier.hpp": "7881b453c23dca30a4bf55767aadfcdf510cccd096f292081238bb40d925cef0",
+    "OrraMetal/Game/Physics/PanelWarp.hpp": "208d335c44bc511f6357bf21280c6d3f249b64c9c72a776b7f1d719032f9cbd2",
+    "OrraMetal/Game/Physics/Skirt.inl": "95a0d9d3e0718423ddbd4581125e9a6df34f540c280a2455c9e18e2b27177d60"
+  },
+  "motion": {
+    "OrraMetal/Game/Characters/Nell/CervicalBinding.hpp": "c8ca12a73655945a40e16d5b2c78ca5807801851dad4c45b33408623a345d854",
+    "OrraMetal/Game/Characters/Nell/Rig.cpp": "0106e94d7a3034f7dc4153c952520a1ce8b2f718d7adc29e8c43e9ee7633bc47",
+    "OrraMetal/Game/Characters/Locomotion/TraversalPose.inl": "357476ad9960d3c929d4e2384d4c6688de5d65c8e6d947104cb896263ba053de",
+    "OrraMetal/Game/Characters/Locomotion/LowPace.hpp": "b739170bccab87f7deb2e09ce53909ece4768b65c8d8b325e0ba25587db42bec"
+  },
+  "settings": {
+    "low_ankle_cm": [
+      38.5,
+      -31.0
+    ],
+    "low_rear_roll_deg": 28.0,
+    "low_stride_heading_deg": 15.0,
+    "low_hip_cm": [
+      70.25,
+      72.0
+    ],
+    "low_belt_deg": [
+      72.5,
+      71.5
+    ],
+    "low_waist_deg": [
+      76,
+      75
+    ],
+    "low_ribs_deg": [
+      74.0,
+      73.0
+    ],
+    "low_sternum_deg": [
+      78.25,
+      77.25
+    ],
+    "low_neck_extension_deg": [
+      36.0,
+      35.0
+    ],
+    "low_sight_cm": [
+      330.0,
+      410.0
+    ],
+    "low_settle_eps": 0.001,
+    "low_rate_settle_eps": 0.019
+  },
+  "asset_count": 115,
+  "options": [
+    "--player-route",
+    "crouch-pace",
+    "--yaw",
+    "1.57079632679",
+    "--zoom",
+    ".97",
+    "--ev",
+    ".17",
+    "--rays",
+    "software",
+    "--width",
+    "1920",
+    "--frames",
+    "840"
+  ],
+  "verified_command_stamps": 1680,
+  "original_input_word_matches": 1680,
+  "camera": [
+    [
+      1.5707963705062866,
+      0.12800000607967377,
+      0.9700000286102295
+    ]
+  ],
+  "cuts": [
+    0
+  ],
+  "control_changes": [
+    [
+      0,
+      [
+        0.0,
+        0.0,
+        0,
+        0
+      ]
+    ],
+    [
+      54,
+      [
+        0.0,
+        0.0,
+        0,
+        1
+      ]
+    ],
+    [
+      185,
+      [
+        1.0,
+        0.0,
+        0,
+        1
+      ]
+    ],
+    [
+      498,
+      [
+        1.0,
+        0.0,
+        1,
+        1
+      ]
+    ],
+    [
+      918,
+      [
+        1.0,
+        0.0,
+        0,
+        1
+      ]
+    ],
+    [
+      1280,
+      [
+        0.0,
+        0.0,
+        0,
+        1
+      ]
+    ],
+    [
+      1390,
+      [
+        0.0,
+        0.0,
+        0,
+        0
+      ]
+    ]
+  ],
+  "bit_identical_root_gait_ticks": 1680,
+  "max_abs_root_yaw_speed_phase_breath": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "changed_pose_hashes_vs_first_take": 1680,
+  "distinct_pose_checksums": 1680,
+  "actor_only_terminal": "ad23745c5ade5624",
+  "observed_terminal_digest": "75fae9def9517bdb",
+  "independently_computed_take_stamps": "761ebb3fe466522aa891e82882fc46ab04dc9241e3cbcb1916a71983511d40f5",
+  "take": "d8a817900b6f4bb659b552f662e1ea8d05f975aa25d8be1cef5c65cda41e7dae",
+  "movie_sha256": "6e57ced9a5396a1076e7e222c46049d9410f54fa72bcb6394a9cb752929047d0"
+}

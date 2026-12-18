@@ -1,0 +1,27 @@
+Level 0.00 144 crossing missing seats, 0 wrong, peak 0.00001549
+Station 321 normal 0.00173511 colour 0.00000000 rough 0.00000000
+Station 699 normal 0.00176377 colour 0.00000000 rough 0.00000012
+Station 732 normal 0.00141683 colour 0.00000000 rough 0.00000000
+Station 1322 normal 0.00136301 colour 0.00000000 rough 0.00000000
+Station 1428 normal 0.00123643 colour 0.00000000 rough 0.00000000
+Fitted 0.00 144 crossing missing seats, 144 wrong, peak 0.00931689
+Station 321 normal 0.00130133 colour 0.00000000 rough 0.00000000
+Station 699 normal 0.00132283 colour 0.00000000 rough 0.00000012
+Station 732 normal 0.00106262 colour 0.00000000 rough 0.00000000
+Station 1322 normal 0.00102226 colour 0.00000000 rough 0.00000000
+Station 1428 normal 0.00092732 colour 0.00000000 rough 0.00000000
+Fitted 0.25 144 crossing missing seats, 144 wrong, peak 0.00698777
+Station 321 normal 0.00086756 colour 0.00000000 rough 0.00000000
+Station 699 normal 0.00088189 colour 0.00000000 rough 0.00000012
+Station 732 normal 0.00070842 colour 0.00000000 rough 0.00000000
+Station 1322 normal 0.00068151 colour 0.00000000 rough 0.00000000
+Station 1428 normal 0.00061822 colour 0.00000000 rough 0.00000000
+Fitted 0.50 144 crossing missing seats, 144 wrong, peak 0.00465856
+Station 321 normal 0.00043378 colour 0.00000000 rough 0.00000000
+Station 699 normal 0.00044094 colour 0.00000000 rough 0.00000012
+Station 732 normal 0.00035421 colour 0.00000000 rough 0.00000000
+Station 1322 normal 0.00034075 colour 0.00000000 rough 0.00000000
+Station 1428 normal 0.00030911 colour 0.00000000 rough 0.00000000
+Fitted 0.75 144 crossing missing seats, 144 wrong, peak 0.00232929
+Fitted 1.00 144 crossing missing seats, 0 wrong, peak 0.00000012
+Probe GPU 1 submission 1.213708 ms

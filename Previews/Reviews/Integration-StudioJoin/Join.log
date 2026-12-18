@@ -1,0 +1,27 @@
+Camera 41 1a6daed04f63aecaf435e673f5458a773798c5a24ddac21ad1b8abd6bc1ba4cc
+Stamp 5 551a2f39ddf32d15851bde4a01419db4ddf2b0b690e0846bf493cd06af9f6f61
+pass land and water share one contact axis
+pass stamps use the support elevation
+pass rays recognize street charts only
+pass measured hits have independent identity
+pass primary fitted flag instead of zero slope
+pass ray passes explicit mesh flag
+pass level material keeps its own grade
+pass wet material keyed to hit
+pass transmitted stamps match the bed
+pass known material and unrelated receiver fixtures
+pass MSAA velocity depth preserved
+pass masked branches removed
+Candidate 45 be120bb8c5a9bf890fe9bccec396363cee8ff6c004aee66e6864d4dc36fccbc8
+pass land and water share one contact axis
+pass stamps use the support elevation
+pass rays recognize street charts only
+pass measured hits have independent identity
+pass primary fitted flag instead of zero slope
+pass ray passes explicit mesh flag
+pass level material keeps its own grade
+pass wet material keyed to hit
+pass transmitted stamps match the bed
+pass known material and unrelated receiver fixtures
+pass MSAA velocity depth preserved
+pass masked branches removed

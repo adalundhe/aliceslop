@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "allow_parallel": false,
+  "measure_cpu_telemetry": false,
+  "default_max_catch_up_steps": 1,
+  "max_causal_iterations": 8192
+}

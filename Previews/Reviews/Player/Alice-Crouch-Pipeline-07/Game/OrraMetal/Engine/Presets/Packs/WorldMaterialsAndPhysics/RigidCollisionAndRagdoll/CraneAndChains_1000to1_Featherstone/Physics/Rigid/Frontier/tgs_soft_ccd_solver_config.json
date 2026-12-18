@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 8,
+  "velocity_iterations": 12,
+  "relax_iterations": 4,
+  "contact_hertz": 200.0,
+  "contact_damping_ratio": 3.5,
+  "warm_start_scale": 1.0,
+  "enable_gyroscopic": true,
+  "gyro_newton_iterations": 8
+}

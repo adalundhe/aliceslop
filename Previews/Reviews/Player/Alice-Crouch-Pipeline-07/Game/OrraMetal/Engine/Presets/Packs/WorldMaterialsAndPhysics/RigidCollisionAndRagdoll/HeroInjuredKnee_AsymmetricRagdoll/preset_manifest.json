@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/HeroInjuredKnee_AsymmetricRagdoll",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Localized Knee/Limb Injury Asymmetric Ragdoll & Brace",
+  "summary": "Physicalized limb-trauma response and protective limping recovery: 94% stiffness & 92% torque inhibition inside injured joint zones, deep exertion softening (0.22 floor), shortened 48 cm compensatory steps, boosted 3,400 N/m protective arm-bracing & 75 cm wall/railing grabs, deliberate 2.1 s braced push-off get-up, and asymmetric pelvis drop.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "ragdoll",
+    "injury",
+    "asymmetric",
+    "brace",
+    "euphoria",
+    "biomechanics"
+  ],
+  "overridden_modules": [
+    "Physics/IK/terrain_ik_config.json",
+    "Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.json",
+    "Physics/Ragdoll/Frontier/euphoria_balance_controller_config.json",
+    "Physics/Ragdoll/Frontier/pose_matched_get_up_and_crowd_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (zone injury queries & extended 155 cm wall-brace probes)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Brings localized wound mechanics into live balance, falling, grabbing, and recovery without canned limp clips."
+  }
+}

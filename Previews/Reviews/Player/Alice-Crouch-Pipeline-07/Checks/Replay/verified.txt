@@ -1,0 +1,4 @@
+Saint Orra build 2472ddcb2b7d9323a130cc60b4cf188fd231fc841031abf721ef324da0eff23e shot 97c736212b1bbf11b3dfbb8fd6e5b635aa354b6f23abe00c66d9e0cb6058e765 take 827a9d7eddc346cc9cd6806e9a38d3eb83ec8e18eb00969287a90f4799663719
+Settings {"gpu": "Apple M5 Max", "input_ticks": 1680, "options": {"--ev": ".17", "--play-tape": "a99a5ba576bdf37c3643e3b0353e1b839cdf9c8b56110ef5c28993e143f1c935", "--rays": "software", "--width": 1920}, "ray_mode": "software", "scripted": true, "start_tick": 0}  116 assets
+Movie SHA-256 0d5bb8fd4637054d35ec9764d760d83c43009c27af9e73c6594a8e81fd781ec3
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Movement203/Hero469/Pace-Output-Checks/Replay/Pace.mp4  1920 × 1080 h264 840 consecutive pictures at 60 Hz, aac 672000 stereo frames, peak 0.06842

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saint Orra · Light under water in motion</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#111314;color:#ecece7;font:16px/1.45 system-ui}
+body{max-width:1620px;padding:2.5vh 3vw 3em;margin:auto}
+header,nav,.row,.key,.buttons{display:flex;align-items:center;gap:.55em;flex-wrap:wrap} header,.key{justify-content:space-between}
+h1{font:500 clamp(1.65rem,3.2vw,3rem) Georgia,serif;margin:.22em 0}
+small,.sub{color:#b9beba;font-size:.85em}.gold{color:#efcc94}
+nav{margin:1em 0 .65em}button,a,select{font:inherit;color:inherit}
+button,select{background:#1d2020;border:1px solid #474b4b;border-radius:.35em;cursor:pointer;padding:.42em .9em}button[aria-pressed=true],button#play{background:#efd6a8;color:#141819;border-color:#efd6a8}button:disabled{opacity:.4;cursor:wait}
+a{text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #f4c681;outline-offset:2px}
+.key{margin:.65em 0 .5em;font-size:.84em}
+input{min-width:8em;flex:auto;accent-color:#efcc94}
+.row{margin:.7em 0;font-variant-numeric:tabular-nums}
+#scene{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;touch-action:none;background:#070808}
+video,.layer{position:absolute;display:block;left:0;top:0;width:100%;height:100%}
+video{object-fit:fill}
+#compare{clip-path:inset(0 0 0 var(--split))}
+#edge{position:absolute;height:100%;left:var(--split);border-left:1px solid #f6d996;pointer-events:none}
+#hint{max-width:88ch;margin-bottom:.4em}
+#read{min-width:10em;font-variant-numeric:tabular-nums}.right{margin-left:auto}
+#status{display:inline-block}
+footer{margin-top:1em;border-top:1px solid #3e4343;padding-top:.6em}
+@media(max-width:760px){.right{margin-left:0}button,select{font-size:14px;padding:.5em .72em}.key{font-size:.78em}}
+</style>
+<header><div><div class="sub gold">SAINT ORRA &nbsp; / &nbsp; LIGHTING STUDY 67</div>
+<h1>Light under water in motion</h1></div><a href="index.html">Inspect native stills ↗</a></header>
+<div class="sub">4K · 60 Hz scripted input · Software rays · Unaltered captures · Work in progress</div>
+<nav aria-label="Scenes">
+<button id="drain">Drain</button><button id="quay">Quay</button>
+<div class="right buttons">
+<button id="detail">Detail</button>
+<select id="rate" aria-label="Playback rate"><option value="1">Full speed</option><option value=".5">Half speed</option><option value=".25">Quarter speed</option></select>
+<button id="restart">Restart</button><button id="play" disabled>Play</button></div></nav>
+<div class="key"><a id="before">Original · ff3d9fe3 ↗</a><a id="after">Light and stone detail · 24438075 ↗</a></div>
+<div id="scene" style="--split:50%">
+<div class="layer"><video id="left" muted playsinline preload="auto" aria-label="Original light"></video></div>
+<div class="layer" id="compare"><video id="right" muted playsinline preload="auto" aria-label="Light and stone detail"></video></div><div id="edge"></div></div>
+<div class="row"><button id="first">Original</button><input id="split" type="range" min="0" max="100" value="50" aria-label="Comparison divider"><button id="last">Trial</button></div>
+<div class="row"><button id="prev" aria-label="Previous frame">−1</button><input id="cursor" type="range" min="0" step="1" value="0" aria-label="Source frame"><button id="next" aria-label="Next frame">+1</button><span id="read"></span></div>
+<div class="sub" id="status">Reading both movies…</div>
+<p id="hint"></p>
+<div class="sub" id="cost"></div>
+<footer class="sub">Drag the divider or use the original and trial buttons. Space toggles playback. Comma and period step both paused movies. Frame numbers start at zero. During playback the two decoders can drift. Pause to seek both to one source frame. For the sound or a single full-resolution take, open the corresponding film above.</footer>
+<script>
+const el=id=>document.getElementById(id), pair=[el('left'),el('right')];
+const takes={
+Drain:{frames:120,crop:[1088,1392,1664],cost:'34.624 / 41.417 → 38.375 / 49.006',hint:'On the floor between and below the boots, compare the submerged stone in the moving light. The sawtooth shadow cast by the high hem is still too sharp.'},
+Quay:{frames:84,crop:[0,930,1420],cost:'41.897 / 56.234 → 42.038 / 55.816',hint:'Watch the flash run across the left side at frames 29–36. The glints line up in rows. The band beneath the hull remains dark in both versions.'}
+};
+let take, last, scene, ready=false, playing=false, zoom=false, frame=0, version=0, action=0, delivered=[null,null];
+const clamp=n=>Math.max(0,Math.min(last,Math.round(n)));
+function render(){
+  const values=pair.map((v,i)=>clamp((delivered[i]??v.currentTime)*60));
+  el('cursor').value=playing?values[0]:frame;
+  el('read').textContent=playing?'Left '+values[0]+' · Right '+values[1]:'Frame '+frame+' of 0–'+last;
+  if(!ready)return;
+  const gap=Math.abs(values[0]-values[1]);
+  el('status').textContent=playing?
+   (gap>1?'Playback differs by '+gap+' frames. Pause for a matched view.':'Playing both files · '+el('rate').value+'×'):
+   pair.some(v=>v.seeking)?'Seeking both files…': 'Paused · Source time '+(frame/60).toFixed(3)+' s';
+}
+function pause(){
+  action++;playing=false;pair.forEach(v=>v.pause());el('play').textContent='Play';
+}
+function seek(n){
+  if(!ready)return;
+  pause(); frame=clamp(n); delivered=[null,null];
+  pair.forEach(v=>v.currentTime=(frame+.25)/60);render();
+}
+function advance(){
+  if(!playing)return;
+  render();
+  if(pair.some(v=>v.ended)){seek(last);return}
+  requestAnimationFrame(advance);
+}
+async function play(){
+  if(!ready)return;
+  if(playing){seek(Math.floor(pair[0].currentTime*60));return}
+  if(frame===last)seek(0);
+  const token=++action;
+  playing=true;el('play').textContent='Pause';
+  delivered=[null,null];
+  pair.forEach((v,i)=>{
+    v.muted=true;v.playbackRate=+el('rate').value;
+    if(v.requestVideoFrameCallback){
+      const present=(t,m)=>{if(action===token&&playing){delivered[i]=m.mediaTime;v.requestVideoFrameCallback(present)}};
+      v.requestVideoFrameCallback(present);
+    }
+  });
+  try{await Promise.all(pair.map(v=>v.play()));if(action===token)advance()}
+  catch(e){if(action===token){pause();el('status').textContent='Paired playback unavailable. Open the original movies above.'}}
+}
+function split(p){
+  p=Math.min(100,Math.max(0,p));el('split').value=p; el('scene').style.setProperty('--split',p+'%');
+}
+function view(){
+  const [x,y,w]=zoom?take.crop:[0,0,3840];
+  for(const v of pair)Object.assign(v.style,{width:(3840/w*100)+'%',height:(3840/w*100)+'%',left:(-x/w*100)+'%',top:(-y*16/(9*w)*100)+'%'});
+  el('detail').textContent=zoom?'Whole frame':'Detail';el('detail').setAttribute('aria-pressed',zoom);
+}
+function choose(s){
+  pause();const token=++version;take=takes[s];last=take.frames-1;scene=s;ready=false;frame=0;el('cursor').max=last;el('cursor').value=0;el('play').disabled=true;
+  el('read').textContent='';el('status').textContent='Reading both movies…';
+  el('drain').setAttribute('aria-pressed',s==='Drain');el('quay').setAttribute('aria-pressed',s==='Quay');
+  el('hint').textContent=take.hint;el('cost').textContent='GPU export median / p95 in ms · '+take.cost+' · Both over budget';
+  let loaded=0;
+  pair.forEach((v,i)=>{
+    const file=s+(i?'68':'65')+'.mp4';el(i?'after':'before').href=file;
+    v.onloadeddata=()=>{if(version!==token)return;if(Math.round(v.duration*60)!==take.frames){el('status').textContent='Unexpected movie length.';return}
+      if(++loaded===2){ready=true;el('play').disabled=false;seek(0)}
+    };
+    v.onerror=()=>{if(version===token){pause();ready=false;el('play').disabled=true;el('status').textContent='Could not decode '+file+'. Open the individual movies above.'}};
+    v.onseeked=()=>{if(ready&&!playing)render()};v.src=file;v.load();
+  });
+  view();
+}
+el('quay').onclick=()=>choose('Quay');el('drain').onclick=()=>choose('Drain');
+el('restart').onclick=()=>seek(0);el('play').onclick=play;
+el('prev').onclick=()=>seek(+el('cursor').value-1);el('next').onclick=()=>seek(+el('cursor').value+1);
+el('rate').onchange=()=>pair.forEach(v=>v.playbackRate=+el('rate').value);
+el('detail').onclick=()=>{zoom=!zoom;view()};
+el('cursor').oninput=e=>seek(+e.target.value);el('split').oninput=e=>split(+e.target.value);
+el('first').onclick=()=>split(100);el('last').onclick=()=>split(0);
+function drag(e){const b=el("scene").getBoundingClientRect();split(100*(e.clientX-b.left)/b.width)}
+el('scene').onpointerdown=e=>{el('scene').setPointerCapture(e.pointerId);drag(e)};
+el('scene').onpointermove=e=>{if(el('scene').hasPointerCapture(e.pointerId))drag(e)};
+document.onkeydown=e=>{if(e.target.matches('select,input,button'))return;
+  if(e.code==='Space'){e.preventDefault();play()}
+  if(e.key===','||e.key==='.')seek(+el('cursor').value+(e.key===','?-1:1))};
+choose('Drain');
+</script>
+</html>

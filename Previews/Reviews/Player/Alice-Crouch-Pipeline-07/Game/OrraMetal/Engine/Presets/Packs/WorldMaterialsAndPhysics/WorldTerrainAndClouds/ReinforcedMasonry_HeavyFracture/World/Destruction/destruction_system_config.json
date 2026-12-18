@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "style": {
+    "debris_velocity_scale": 0.68,
+    "cascade_drama_scale": 1.25,
+    "dust_plume_scale": 3.4,
+    "angular_spin_scale": 0.45,
+    "hang_time_gravity_scale": 1.15
+  },
+  "debris_budget": {
+    "max_active_rigid_islands": 96,
+    "max_dust_events_per_impact": 28,
+    "lod0_distance_m": 30.0,
+    "lod1_distance_m": 75.0,
+    "lod2_distance_m": 180.0
+  }
+}

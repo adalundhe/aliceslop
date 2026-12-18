@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "enable_active_edge_clamping": true,
+  "max_mesh_contacts": 12,
+  "max_sdf_contacts": 12,
+  "sdf_contact_margin_m": 0.001
+}

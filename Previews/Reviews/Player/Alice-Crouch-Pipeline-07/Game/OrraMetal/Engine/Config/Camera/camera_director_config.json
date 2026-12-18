@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "default_blend_rate": 8.0,
+  "default_fps": 60,
+  "follow_spring_arm": {
+    "desired_arm_length_cm": 320.0,
+    "min_arm_length_cm": 45.0,
+    "probe_radius_cm": 18.0,
+    "pivot_height_cm": 145.0,
+    "shoulder_right_cm": 28.0,
+    "pitch_rad": -0.18,
+    "follow_omega": 14.0,
+    "arm_recover_omega": 10.0,
+    "lens": {
+      "focal_length_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "aperture_fstop": 2.8,
+      "focus_distance_cm": 320.0,
+      "near_plane_cm": 2.0,
+      "far_plane_cm": 100000.0
+    }
+  },
+  "combat_lock_on": {
+    "base_arm_length_cm": 340.0,
+    "max_arm_length_cm": 520.0,
+    "camera_height_offset_cm": 185.0,
+    "rule_of_thirds_right_cm": 65.0,
+    "probe_radius_cm": 18.0,
+    "lens": {
+      "focal_length_mm": 32.0,
+      "sensor_width_mm": 36.0,
+      "aperture_fstop": 2.8,
+      "focus_distance_cm": 400.0,
+      "near_plane_cm": 2.0,
+      "far_plane_cm": 100000.0
+    }
+  },
+  "aim_over_shoulder": {
+    "back_offset_cm": 135.0,
+    "right_offset_cm": 52.0,
+    "height_offset_cm": 158.0,
+    "probe_radius_cm": 14.0,
+    "lens": {
+      "focal_length_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "aperture_fstop": 2.0,
+      "focus_distance_cm": 600.0,
+      "near_plane_cm": 2.0,
+      "far_plane_cm": 100000.0
+    }
+  },
+  "trauma_shake": {
+    "max_pitch_rad": 0.045,
+    "max_yaw_rad": 0.04,
+    "max_roll_rad": 0.055,
+    "max_translate_cm": 6.5,
+    "frequency_hz": 14.0,
+    "exp_decay_rate": 2.4,
+    "linear_decay_rate": 0.35,
+    "recoil_omega": 26.0,
+    "event_falloff_radius_cm": 1500.0
+  },
+  "cinema_optics": {
+    "sensor_format": "full_frame_36x24",
+    "default_film_stock": "neutral_linear",
+    "film_blend_weight": 0.0,
+    "shutter_angle_deg": 180.0,
+    "iso": 800.0,
+    "optical_transmission": 0.92,
+    "focus_breathing_strength": 0.65,
+    "anamorphic_squeeze": 1.0,
+    "nd_optical_density": 0.0,
+    "autofocus_omega": 14.0,
+    "autofocus_damping_ratio": 1.0
+  }
+}

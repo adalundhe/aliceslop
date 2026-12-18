@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "motor_decay_rate": 0.9,
+  "active_balance_gain": 0.55,
+  "recoil_pos_stiffness": 95.0,
+  "recoil_pos_damping": 6.0,
+  "recoil_rot_stiffness": 110.0,
+  "recoil_rot_damping": 7.5,
+  "recoil_max_pos_cm": 28.0,
+  "recoil_max_rot_rad": 1.35,
+  "recoil_parent_propagation_decay": 0.82
+}

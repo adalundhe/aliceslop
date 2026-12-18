@@ -1,0 +1,4 @@
+Saint Orra build 9f88afade31d1167ecca756dc41ec612fe5d1be3a6563725952fc1e9a38b6914 shot d9dfc30ba4e12dc4f9493ec4c27bffe51785bc67bc93b855ae4169d37bf41349 take 0a298d1834fd52176be32b3d1fa4f252e017983b4bbfc7619eb03c4d6e08659d
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--replay-test": 3, "--width": 1280}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  190 assets
+Movie SHA-256 ca11476779070014a70d1ea7c538dbcc2be36fd557c247a8dd1fb1f03783a836
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/TakeStream/Saved/OrraMetal/Integration/replay.qRBEgv/street-source.mp4  1280 × 720 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.02436

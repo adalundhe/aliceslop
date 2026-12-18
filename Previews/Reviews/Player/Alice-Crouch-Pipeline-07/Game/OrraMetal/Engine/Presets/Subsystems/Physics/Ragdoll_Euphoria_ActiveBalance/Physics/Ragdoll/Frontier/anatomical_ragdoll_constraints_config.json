@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 4,
+  "solver_iterations": 5,
+  "ligament_soft_onset_ratio": 0.74,
+  "ligament_exp_rate": 4.8,
+  "ligament_max_torque_nm": 360.0,
+  "self_collision_iterations": 3,
+  "alert_reflex_latency_s": 0.025,
+  "dazed_reflex_latency_s": 0.16,
+  "enable_neon_screening": true
+}

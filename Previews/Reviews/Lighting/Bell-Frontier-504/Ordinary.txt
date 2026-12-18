@@ -1,0 +1,4 @@
+Saint Orra build 85cd6b4f08381a985ac043d4d3e73cb12deccbffde90c80e58798737b83dbf36 shot 9eb9dc53cfb63646378a4a2e36c7820ea909f695b8bd4564dfa4e6a16d7eb13a take 7caf8e77126ff768a1f78ed4d9c8aa1561a832570583615631497a46fb5d3870
+Settings {"gpu": "Apple M5 Max", "input_ticks": 0, "options": {"--climate": "104", "--contact-trace": true, "--frames": 286, "--rays": "software", "--samples": "4", "--site": "0", "--walk": true, "--width": 1280, "--yaw": "-1.50"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  112 assets
+Movie SHA-256 13baac2f4bf12dd8f9b246ec0f674583008a2bbb0c4df872fd36b6707a503dc0
+Saved/OrraMetal/Lighting/Wind504.mp4  1280 × 720 h264 286 consecutive pictures at 60 Hz, aac 228800 stereo frames, peak 0.09438

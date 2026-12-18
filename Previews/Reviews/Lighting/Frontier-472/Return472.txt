@@ -1,0 +1,9 @@
+Saint Orra build a4dbded34d7c50584adb7fd1ec43cb8dfabfb1e404e10850c67cb8e4c4e248c9 shot 11bfb6f2c9274b5e3e9a67f909e75084434f6e90d49bd2e1f16e5858ff0f4499 take 4b6923cdec9b2b6adbba8f54f2d5a12fc6b1541b457d27e7bae63be6de75b8ea
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--play-tape": "3716692215ff7dc7840b116e483a5acdccda8cd609adb15e6e097d23edde1d95", "--rays": "software", "--samples": "1", "--width": 960}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 1, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  113 assets
+Movie SHA-256 bcaedf1925d00863572b4d2d6197ee9f935dacba5ebb2a80527d384d06803dc7
+Saved/OrraMetal/Lighting/Return472.mp4  960 × 540 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.07520
+
+Camera exposure 0.008333333768 seconds, 180 deg at 60 Hz
+CinemaFrontier CookeSpeedPanchro_50mm_T2 35.9817mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Rendered 180 at 960x540 in 11.321s incl. export, GPU median 21.392 ms p95 24.732 ms; Metal 2513.5 MiB process peak sample 5406.6 MiB; position -4.5 -5.1 0.0
+Frontier take reconstructed 360 commands 90 keys checked 180 submitted views peak 0.0002449783 px SHA-256 0bf3f874e411b091ddf35bceb18b9e1dccdb481f82e0093796c33aca7e91fcdf

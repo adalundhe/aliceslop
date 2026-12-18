@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/FujiEterna_500T_Pastel",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "Fujifilm Eterna 500T Soft Pastel",
+  "summary": "Velvety low-contrast Fujifilm Eterna 500T motion picture stock with lyrical cyan-emerald shadow pastel tones, gentle print contrast (0.86), and delicate highlight shoulder rolloff.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "film-stock",
+    "fuji",
+    "eterna-500t",
+    "pastel",
+    "low-contrast",
+    "soft"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json",
+    "Color/hdr_display_and_grading_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (standard halation + smooth grain)",
+    "memory_impact": "negligible",
+    "notes": "Celebrated for contemplative character drama, misty landscapes, and gentle pastel highlights."
+  }
+}

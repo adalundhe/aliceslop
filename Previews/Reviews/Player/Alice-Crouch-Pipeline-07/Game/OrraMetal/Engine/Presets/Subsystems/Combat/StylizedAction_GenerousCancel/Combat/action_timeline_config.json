@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "default_input_buffer_sec": 0.24,
+  "default_max_stride_stretch": 1.55,
+  "default_min_stride_scale": 0.45,
+  "default_max_warp_yaw_rate_rad_s": 14.0,
+  "default_max_warp_distance_cm": 320.0,
+  "default_hit_confirm_cancel_bonus_frames": 4.0,
+  "max_combo_branches_per_move": 24,
+  "max_buffered_inputs": 16
+}

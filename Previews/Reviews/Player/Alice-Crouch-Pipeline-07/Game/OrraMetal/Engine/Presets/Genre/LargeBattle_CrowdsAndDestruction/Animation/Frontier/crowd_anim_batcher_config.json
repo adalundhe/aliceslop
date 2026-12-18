@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "tier0_hero_max_dist_cm": 1600.0,
+  "tier1_mid_max_dist_cm": 4200.0,
+  "tier2_crowd_max_dist_cm": 12000.0,
+  "tier0_max_active_slots": 128,
+  "tier1_max_active_slots": 768,
+  "default_agent_capacity": 8192,
+  "parallel_chunk_size": 32
+}

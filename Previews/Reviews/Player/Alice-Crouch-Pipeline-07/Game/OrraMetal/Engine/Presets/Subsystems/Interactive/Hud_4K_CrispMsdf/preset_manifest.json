@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Interactive/Hud_4K_CrispMsdf",
+  "category": "Subsystems",
+  "domain": "Interactive",
+  "title": "4K Crisp MSDF & Vector-SDF BiDi HUD",
+  "summary": "Razor-sharp Retina/4K UI rendering with 2048x1024 MSDF & SDF glyph atlases, 64 px MSDF cells, 6.0 px distance range, 4 subpixel phases, high-contrast 1.5x accessibility gain, and dense diegetic mesh tessellation.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "interactive",
+    "ui",
+    "hud",
+    "4k",
+    "msdf",
+    "vector-sdf",
+    "accessibility"
+  ],
+  "overridden_modules": [
+    "UI/Frontier/vector_sdf_and_bidi_ui_config.json",
+    "UI/ui_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (16px tile-binned vector SDF + reactive TSR mask)",
+    "memory_impact": "low (+8 MiB 2048x1024 glyph atlases)",
+    "notes": "Eliminates text shimmer under TSR and scales cleanly from 75% to 250% accessibility sizes."
+  }
+}

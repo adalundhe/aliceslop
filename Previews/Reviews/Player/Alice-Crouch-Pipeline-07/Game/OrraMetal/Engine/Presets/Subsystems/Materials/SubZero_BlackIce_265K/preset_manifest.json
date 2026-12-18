@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Materials/SubZero_BlackIce_265K",
+  "category": "Subsystems",
+  "domain": "Materials",
+  "title": "Sub-Zero 265 K Black Ice & Rime Frost",
+  "summary": "Freezing -8 C (265.15 K) winter regime with snowfall accumulation, ultra-slick 0.05 black-ice friction and 0.035 specular roughness, stiff frozen textiles, and sparkling ice-crystal micro-glints.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "ice",
+    "black-ice",
+    "winter",
+    "subzero",
+    "frost"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Materials/material_traits_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (enhanced micro-facet crystal glint gain)",
+    "memory_impact": "negligible",
+    "notes": "Couples directly with footing friction and cloth stiffness so icy cobbles look and behave treacherously slick."
+  }
+}

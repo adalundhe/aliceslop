@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saint Orra · Camera review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3vw;max-width:1250px;background:#141617;color:#eeece5;font:16px/1.5 system-ui}main{max-width:1100px;margin:auto}small,a{color:#e2b981}h1{font:clamp(32px,5vw,58px) Georgia,serif;margin:8px 0}h2{font:27px Georgia,serif;margin:24px 0 8px}p{margin:8px 0 16px;max-width:78ch;color:#cccac3}
+video{width:100%;background:black;border:1px solid #474745;aspect-ratio:16/9;display:block}button,select{font:inherit;border:1px solid #706556;border-radius:5px;padding:6px 12px;background:#222;color:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#f2d3a3;color:#171511}section,nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}output,table{font-variant-numeric:tabular-nums}output{margin-left:auto}table{border-collapse:collapse;text-align:right;min-width:730px;width:100%}th,td{padding:9px;border-bottom:1px solid #4f4d48}th:first-child,td:first-child{text-align:left}th{font-size:14px;color:#c1b5a6}tr.active{background:#302c26}div{overflow:auto}a{margin-right:12px}small{letter-spacing:2px}#warning{color:#ffb494}
+</style>
+<main><small>SAINT ORRA &nbsp; / &nbsp; WORK IN PROGRESS</small>
+<h1>Shifts and turns</h1>
+<p>The turn runs from 1 to 4.5 seconds. Switch builds at the same instant, or pause and step through adjacent pictures. Each film reconstructs the commands at 60 fps. The table below measures the separate live window.</p>
+<nav id="tabs"></nav>
+<video id="film" controls playsinline preload="metadata"></video>
+<section><button id="back">−1 frame</button><button id="next">+1 frame</button><button id="turn">Start of turn</button>
+<select aria-label="Speed" id="rate"><option value="1">Full speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select><output id="count"></output></section>
+<p id="warning" role="alert"></p>
+<p id="description"></p>
+<h2>Live window at 1920 × 1080</h2><p>Shorter intervals mean smoother motion. A 60 Hz display needs a new frame every 16.67 ms. The slowest 5% of intervals start at the p95 column. GPU execution can overlap CPU work.</p>
+<div><table><thead><tr><th>Build</th><th>Presented / sent</th><th>Median ms</th><th>p95 ms</th><th>Peak ms</th><th>GPU median ms</th><th>GPU p95 ms</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Recording and replay</h2><p>All builds shown here use the same six-second route, baked districts and software rays. Each replay matches its own source across 720 commands, 360 raw and decoded pictures and 288,000 stereo sample pairs. These checks establish repeatability. The films do not reproduce dropped live frames.</p>
+<section id="proofs"></section><div id="water"><h2>Wet street in motion</h2>
+<p>The wet route uses a separate camera angle and weather setting. This fixed-rate recording resolved 168,791,678 rays with space for 129,600 at a time. The live run resolved 12,106,009 with space for 518,400. The window presented 26 of 27 pictures. These counts check work coverage. They cannot verify visual stability on their own.</p>
+<video controls playsinline preload="none" src="Turn/WetBaked.mp4" poster="Turn/WetBaked/0036.png"></video>
+<section><a href="Turn/Water.json">Reflection check</a><a href="Turn/WetLive.log">Live log</a><a href="Turn/WetBaked.log">Recording log</a><a href="Turn/WetBaked/0036.png">Frame 36</a><a href="Turn/WetBaked/0037.png">Frame 37</a><a href="GPU.tsv">All submissions</a><a href="Presentation.tsv">Display timing</a></section></div>
+</main>
+<script>
+const entries=[{"path": "Control/", "title": "Earlier route", "note": "Earlier packaged game and camera", "build": "b8e69d4c139d", "present": "121 / 122", "med": "45.833", "tail": "70.833", "peak": "83.333", "gpu": "24.698", "tailgpu": "29.816"}, {"path": "./", "title": "Frontier", "note": "Combined lighting, reflections and wet surfaces", "build": "5da9d15572ef", "present": "62 / 63", "med": "75.003", "tail": "216.666", "peak": "266.666", "gpu": "29.725", "tailgpu": "33.696"}, {"path": "Turn/", "title": "Camera revision", "note": "Camera changes and fitted equipment", "build": "0766c92c671e", "present": "149 / 151", "med": "41.666", "tail": "54.166", "peak": "62.500", "gpu": "30.168", "tailgpu": "35.581"}],el=id=>document.getElementById(id),v=el('film'),buttons=[],rows=[];
+let active=-1;
+function update(){el('count').textContent='Frame '+Math.min(360,1+Math.floor(v.currentTime*60+.0001))+' / 360'}
+function jump(n){v.pause();v.currentTime=Math.min(359,Math.max(0,n)+.05)/60;update()}
+function choose(i){
+ if(active===i)return;
+ const e=entries[i],playing=active>=0&&!v.paused,where=active>=0?v.currentTime:0;
+ active=i;el('warning').textContent='';
+ v.onloadedmetadata=()=>{v.currentTime=Math.min(where,v.duration-.01);v.playbackRate=+el('rate').value;if(playing)v.play();update()};
+ v.src=e.path+'Baked-source.mp4';buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));rows.forEach((r,k)=>r.classList.toggle('active',k===i));
+ el('description').textContent=e.note+' · '+e.build;
+ el('proofs').replaceChildren();
+ for(const [label,file] of [['Source film','Baked-source.mp4'],['Replay film','Baked-again.mp4'],['Comparison','Baked.json'],['Live log','Baked-source.log'],['Replay log','Baked-again.log'],['Command tape','Baked.ortp']]){
+ const a=document.createElement('a');a.href=e.path+file;a.textContent=label;el('proofs').append(a)}
+}
+entries.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e.title;b.onclick=()=>choose(i);el('tabs').append(b);buttons.push(b);
+const r=el('rows').insertRow();for(const c of [e.title,e.present,e.med,e.tail,e.peak,e.gpu,e.tailgpu]) r.insertCell().textContent=c;rows.push(r)});
+el('turn').onclick=()=>jump(60);
+for(const [name,step] of [['back',-1],['next',1]])el(name).onclick=()=>jump(Math.floor(v.currentTime*60+.0001)+step);
+el('rate').onchange=()=>v.playbackRate=+el('rate').value;
+v.ontimeupdate=v.onseeked=update;v.onerror=()=>el('warning').textContent='Keep the extracted review folder together. If your browser cannot play this file, use the source film link below.';
+choose(entries.length-1);
+</script></html>

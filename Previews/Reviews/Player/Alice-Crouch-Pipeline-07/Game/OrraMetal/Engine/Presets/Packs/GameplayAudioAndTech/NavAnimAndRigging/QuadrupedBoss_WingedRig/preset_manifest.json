@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/NavAnimAndRigging/QuadrupedBoss_WingedRig",
+  "category": "Packs",
+  "domain": "NavAnimAndRigging",
+  "title": "Quadruped & Winged Boss — 768-Bone Multi-Limb Articulated Rig",
+  "summary": "Multi-limb creature & dragon rigging envelope: 768 bones & 128 physics motors in AutoRig, 64 IK effectors / 256 task rows / 768 active DoFs (96-link tail & wing chains), 128 retarget chains up to 4.5x stride scale, 128 spring slots, and 4,500 N powered motors.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "rigging",
+    "quadruped",
+    "boss",
+    "winged",
+    "creature",
+    "multi-limb",
+    "ik"
+  ],
+  "overridden_modules": [
+    "Rigging/Frontier/auto_rig_builder_config.json",
+    "Rigging/Frontier/powered_animation_rig_config.json",
+    "Rigging/control_rig_config.json",
+    "Rigging/full_body_ik_config.json",
+    "Rigging/retargeter_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (multi-chain 64-effector IK & 128-link powered Featherstone rig)",
+    "gpu_impact": "low",
+    "memory_impact": "low-medium (~8 MiB for expanded 768-bone & 128-chain rig workspaces)",
+    "notes": "Accommodates four-legged beasts, articulated wings, long tails, and multi-armed colossi without hitting humanoid caps."
+  }
+}

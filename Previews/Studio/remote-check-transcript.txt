@@ -1,0 +1,63 @@
+queued at 11:04:48
+Waiting for the current project job to finish.
+lock acquired 11:10:16
+input md5 613717c148c90483960886b3961fce0a -> all 7 anchors found once
+wrote /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Studio/lab/OrraMetal/Game/Runtime/Runtime.mm
+build start 11:10:17
+build exit 0 at 11:11:07
+run start 11:11:07
+connected to /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Studio/lab/Saved/OrraMetal/Remote/engine.sock
+  ok  rpc.hello: protocol 1, pid 65476
+  ok  rpc.describe: 26 methods
+  ok  engine.status: Bell Street, ticks 3 -> 75, 1280x720
+  ok  sim.pause: ticks hold at 78
+  ok  sim.step 12: ticks 78 -> 90
+  ok  sim.step 75: ticks 90 -> 165 (spans several draws)
+  ok  camera.set while paused: yaw 3.1316 -> 3.5316; out-of-range pitch refused (params.pitch must be at least -0.7200000286102295 and at most 0.9800000190734863)
+  ok  frame.capture: /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Studio/lab/Saved/OrraMetal/Remote/Captures/frame-81.png 1280x720, 1031437 bytes
+  ok  player.get: Nell at [0, 0, 0] in Bell Street, burst 1, actions []
+  ok  world.here: Bell Street, rain 0, air 18 C, wind [0, 0, 0]
+  ok  world.places: 32 places; world.actors: ['Nell', 'Night Beadle']
+  ok  render.get: view beauty, compensation 0.48, views ['beauty', 'depth', 'coverage', 'source', 'history', 'vectors', 'current']; frame.stats: 82 presented, median 25 ms
+  ok  render.set: one stop up gives 0.96, restored; view 'materials' -> That view needs inspection pipelines, which are only compiled when the game is launched with --inspect followed by a view name.
+  ok  sim.resume: ticks 165 -> 308; 11 frame.tick events, 40 fps
+  ok  input.move forward for 1.5 s: moved 171 cm, peak speed 118 cm/s, now at [170.53, 0, 0]
+  ok  input.press jump: airborne observed = True
+  ok  world.goto 1: now at Lantern Steps [420, 720, 0]; unknown place refused
+  ok  engine.status: Bell Street, 39.9 fps, 1 client(s)
+  ok  engine.quit: connection closed
+REMOTE CHECK PASSED
+check exit 0, game exit 0 at 11:11:23
+Saved/OrraMetal/Studio/stage/lab.sh: line 55: 66366 Terminated: 15          ( sleep 30 && kill -9 $game 2> /dev/null )
+--- game log, last lines ---
+Live time 9.232s, memory 5689.8 MiB process, 2452.8 MiB Metal
+Physics atmosphere peak 130 moving blocks
+Physics outlets 2 hot, 1050 carrier births, 1038 peak, 57 contacts, 0 refused, 0 lifted, kg entered/declined/retained/retired 0.005619606 0.000000000 0.000008914 0.000026529 and cooled 2671.607642 J
+Catchments 16714.533 m2 initial 0.000000000 m3 + 0.000000000 direct + 0.000000000 routed, stored 0.000000000 shed 0.000000000 departed 0.000000000 evaporated 0.000000000 balance 0
+Roof flight 0 peak 0 accepted 0 deferred 0 breaks 0 sprays 0 limited, 0.000000000 m3 accepted 0.000000000 airborne 0.000000000 film 0.000000000 channel 0.000000000 roof 0.000000000 other 0.000000000 departed 0.000000000 spray 0.000000000 J of 0.000000000 balance 0
+Moving supports patches 0 pairs 0 held 0 swept 0 displaced 0 extracted 0 admitted 0 m3 work 0 shear 0 launch 0 J reaction 0 0 0 Ns
+Paving m3 initial 0.000000000 received 0.000000000 runoff 0.000000000 stored 0.000000000 mobile 0.000000000 pores 0.000000000 coat 0.000000000 change 0.000000000 evaporated 0.000000000 percolated 0.000000000 drained 0.000000000 overflow 0.000000000 departed 0.000000000 ejected 0.000000000 balance 0.000000000000 shear 0 0.000000000 J
+Physics tick CPU n=996 mean 0.4325 ms p50/p95 histogram 0.44/0.56 ms (5.12 ms cap) peak 3.2142 ms tick 30
+Physics pack CPU excl buffer wait n=358 mean 0.0811 ms p50/p95 histogram 0.10/0.14 ms (5.12 ms cap) peak 0.1791 ms tick 824
+Physics render page wait n=358 mean 0.0004 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0010 ms tick 90
+Physics scene 574 static, 159 driven, 207 linked, 0 peak free, 0 released, 0 births, 0 peak active particles, 0 solid and 0 water contacts, 0 refused releases, 0 denied emissions, 4941 peak fluid words
+Camera cover diverted 0 of 0 approaching drops
+Camera glass taps 0, arrival capacity loss 0
+Camera cover 0 impacts, 0 merges, 0 exits, 0 overflow, 0 retained. Water mm3 in 0.00000 held 0.00000 evaporated 0.00000 out 0.00000. 0 wet pictures peak 0 caps, stamp 0000000000000000
+Window submitted 358, completed 358, failed 0, presented 356, missing drawable 0
+Presentation dropped 2, invalid 0, nonmonotonic 0, reordered 0, expired 0, late 0, recovered after gaps 0, pending 0, resumes 0. GPU invalid 0, pending 0
+Peak samples at submission, process 5689.9 MiB (358 valid), Metal 2452.8 MiB
+Presentation intervals n=355 median 25.000 ms p95 33.333 ms p99 58.333 ms. Lifetime n=355 over 1/60 s 307 peak 100.000 ms at frame 63 tick 120
+Presentation intervals p99.9 100.000 ms. Lifetime over 1/30 s 15 of 355
+GPU command durations n=358 median 19.546 ms p95 25.023 ms p99 30.442 ms. Lifetime n=358 over 1/60 s 323 peak 65.372 ms at frame 1 tick 0
+GPU command durations p99.9 65.372 ms. Lifetime over 1/30 s 2 of 358
+Presented motion starts at tick 6, repeats 64, regressions 0. Largest step 30 ticks at frame 63, longest hold 566.665 ms at frame 51, peak clock drift 891.648 ms at frame 264
+Physics layers 13 occupied, 0 storage refusals, 0 peak off page, 0.0000000 J, 0.000008914 kg retained, 0.000000000 kg scoured
+Physics surface selection 837 peak outside guarded lens, 0 peak in-view overflow
+Physics visible charts 148 peak, 692 index entries, 0 peak unbound
+Surface grants 14 town 0 linked 0 released, 1 merged 13 partial. Returned 43 no adhesion 0 local full 0 no family 0 no target 0 invalid. Storage refused 0 material 0 kg 0 J and 0 work records
+Surface all packets 57 incidents 14 captures, accepted 8.91354107612e-06 of 0.000107928823984 kg and 5.58006133247 of 70.1006733315 J
+Surface carrier Ash 27 incidents 11 captures, accepted 3.4158546498e-06 of 4.25230457254e-05 kg and 1.85143913055 of 24.0787145501 J
+Surface carrier Ember 30 incidents 3 captures, accepted 5.49768642633e-06 of 6.5405778259e-05 kg and 3.72862220192 of 46.0219587814 J
+Surface receiver Iron 57 incidents 14 captures, accepted 8.91354107612e-06 of 0.000107928823984 kg and 5.58006133247 of 70.1006733315 J
+job exit 0 at 11:11:23

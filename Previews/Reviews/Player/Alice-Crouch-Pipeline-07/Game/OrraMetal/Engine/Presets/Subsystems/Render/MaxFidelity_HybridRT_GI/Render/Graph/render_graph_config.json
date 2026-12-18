@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "initial_pass_capacity": 128,
+  "initial_resource_capacity": 128,
+  "enable_dead_pass_culling": true,
+  "enable_heap_aliasing": true,
+  "enable_memoryless_promotion": true
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "synthesis": {
+    "frost_freeze_ramp_upper_k": 0.4,
+    "frost_freeze_ramp_lower_k": 1.2,
+    "frost_rime_friction": 0.22,
+    "frost_glaze_friction": 0.045,
+    "frost_stiffness_boost_scale": 14.0
+  }
+}

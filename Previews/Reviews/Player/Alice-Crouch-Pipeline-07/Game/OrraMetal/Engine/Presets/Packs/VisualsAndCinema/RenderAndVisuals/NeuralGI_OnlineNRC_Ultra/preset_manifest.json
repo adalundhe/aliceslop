@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/NeuralGI_OnlineNRC_Ultra",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Online Neural Radiance Cache Ultra GI",
+  "summary": "High-resolution 1280x720 online Neural Radiance Cache training 16,384 path samples/frame across 4 mini-batches with 512-resolution multi-resolution hash grid and self-bootstrapping infinite-bounce convergence.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "neural",
+    "nrc",
+    "neural-gi",
+    "online-training",
+    "multi-bounce"
+  ],
+  "overridden_modules": [
+    "Render/Neural/neural_radiance_cache_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (dispatch orchestration)",
+    "gpu_impact": "high (1280x720 MLP inference + 4 online training mini-batches/frame)",
+    "memory_impact": "low-medium (compact 6-level hash table + MLP weights)",
+    "notes": "Delivers fast-adapting multi-bounce diffuse and glossy GI when doors open or dynamic lights move."
+  }
+}

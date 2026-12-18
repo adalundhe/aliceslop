@@ -1,0 +1,16 @@
+Waiting for the current project job to finish.
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 92%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Missing 2
+2026-12-16 21:22:41.443 Slope[97546:30486874] Missing required shader Missing/Game/City/Paving.metal Error Domain=NSCocoaErrorDomain Code=260 "The file “Pa
+Before 1
+Level 144 crossing missing seats, 144 wrong, peak 0.00931688
+Fitted 144 crossing missing seats, 0 wrong, peak 0.00000012
+Probe GPU 1 submission 2.120875 ms
+Level 144 crossing missing seats, 144 wrong, peak 0.00931688
+Fitted 144 crossing missing seats, 0 wrong, peak 0.00000012
+After 0
+Level 144 crossing missing seats, 0 wrong, peak 0.00000012
+Fitted 144 crossing missing seats, 0 wrong, peak 0.00000012
+Probe GPU 1 submission 1.384125 ms

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "max_input_dim": 128,
+  "max_hidden_dim": 128,
+  "max_pca_modes": 64,
+  "default_hidden1_dim": 48,
+  "default_hidden2_dim": 48,
+  "default_pca_modes": 12,
+  "max_memory_budget_bytes": 262144,
+  "train_epochs": 450,
+  "train_learning_rate": 0.012,
+  "train_weight_decay": 0.0001,
+  "default_global_blend": 1.0,
+  "use_neon_acceleration": true
+}

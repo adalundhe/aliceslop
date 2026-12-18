@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "clutch_engage_rate_per_sec": 24.0,
+  "stop_decay_rate_per_sec": 12.8,
+  "clutch_availability_limit": 0.82,
+  "commit_phase": 0.414,
+  "release_phase": 0.469,
+  "strike_phase": 0.65,
+  "strike_window_end_phase": 0.754,
+  "rack_retract_rate": 6.9,
+  "rack_advance_rate": 7.8,
+  "spring_retreat_rate": 10.6,
+  "spring_active_base_rate": 19.2,
+  "spring_effort_gain": 2.1,
+  "spring_retreat_drag": 1.14,
+  "spring_active_drag": 0.45,
+  "impact_momentum_scale_ns": 82.0,
+  "rack_tooth_pitch_cm": 9.5
+}

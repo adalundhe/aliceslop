@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/CraneAndChains_1000to1_Featherstone",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "1000:1 Mass-Ratio Cranes & Chains (Featherstone ABA)",
+  "summary": "Zero-stretch extreme mass-ratio multibodies (wrecking balls, port cranes, drawbridge chains, heavy towed trailers): 16-substep RK4 Featherstone ABA up to 256 links/articulation, 0.08 rotor armature inertia, 1e-14 Cholesky/LDLT precision, 12,000 Nm zero-compliance motors, and 8-substep TGS coupling.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "featherstone",
+    "crane",
+    "chains",
+    "mass-ratio",
+    "articulation",
+    "rk4"
+  ],
+  "overridden_modules": [
+    "Physics/Rigid/Frontier/featherstone_articulation_config.json",
+    "Physics/Rigid/Frontier/tgs_soft_ccd_solver_config.json",
+    "Physics/Rigid/joints_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium-high (16 RK4 Featherstone substeps + 8 TGS substeps x 12 vel iters)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (256 links/articulation)",
+    "notes": "Eliminates joint separation and explosive oscillation when light chain links suspend multi-ton payloads."
+  }
+}

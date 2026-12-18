@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "resting_heart_rate_bpm": 52.0,
+  "max_heart_rate_bpm": 198.0,
+  "vo2_max_ml_kg_min": 58.0,
+  "resting_resp_rate_bpm": 11.5,
+  "atp_pcr_capacity_j_per_kg_muscle": 445.0,
+  "atp_pcr_resynthesis_tau_sec": 21.0,
+  "lactate_clearance_tau_sec": 155.0,
+  "blush_response_gain": 1.05
+}

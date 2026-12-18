@@ -1,0 +1,1 @@
+bash ./Play\ Saint\ Orra\ Metal.command --play-tape /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Movement203/Pace448/Proof/Pace.ortp --ev .17 --rays software --width 1920 --movie /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Movement203/Pace448/Proof/Replay/Pace.mp4 

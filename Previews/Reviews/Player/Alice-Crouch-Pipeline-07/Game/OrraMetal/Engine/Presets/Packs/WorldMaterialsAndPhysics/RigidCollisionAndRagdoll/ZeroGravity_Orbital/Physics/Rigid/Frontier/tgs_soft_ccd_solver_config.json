@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "gravity_mps2": 0.0,
+  "linear_damping": 0.001,
+  "angular_damping": 0.001,
+  "restitution_threshold_mps": 0.15,
+  "enable_gyroscopic": true,
+  "gyro_newton_iterations": 8,
+  "gyro_implicit_theta": 1.0,
+  "enable_sleeping": false
+}

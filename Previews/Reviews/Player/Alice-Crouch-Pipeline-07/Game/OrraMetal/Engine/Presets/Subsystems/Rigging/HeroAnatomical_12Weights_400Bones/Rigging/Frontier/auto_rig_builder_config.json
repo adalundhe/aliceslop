@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "max_bones_per_rig": 512,
+  "rom_audit_ring_segments": 48,
+  "min_volume_det": 0.78,
+  "max_self_intersection_cm": 0.05,
+  "rom_sweep_substeps": 12
+}

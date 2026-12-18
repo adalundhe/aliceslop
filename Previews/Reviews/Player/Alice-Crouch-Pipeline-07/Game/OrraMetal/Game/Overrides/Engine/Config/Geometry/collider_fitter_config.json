@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "capsule_radius_padding_cm": 0.15,
+  "obb_padding_cm": 0.1
+}

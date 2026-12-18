@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "resting_heart_rate_bpm": 48.0,
+  "hr_recovery_tau_sec": 24.0,
+  "vo2_max_ml_kg_min": 66.0,
+  "atp_pcr_capacity_j_per_kg_muscle": 520.0,
+  "atp_pcr_resynthesis_tau_sec": 18.0,
+  "lactate_onset_threshold_01": 0.48,
+  "lactate_clearance_tau_sec": 135.0,
+  "oxygen_debt_epoc_tau_sec": 72.0,
+  "fatigue_force_floor": 0.36,
+  "tremor_onset_fatigue_01": 0.58,
+  "tremor_max_amplitude": 0.055,
+  "sweat_evap_cooling_gain": 1.2
+}

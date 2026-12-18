@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 12,
+  "default_gravity_comp_weight": 0.92,
+  "use_rk4_integrator": true
+}

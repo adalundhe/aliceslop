@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaCameraFrontier/Hasselblad_MediumFormat_HNCS",
+  "category": "Subsystems/CinemaCameraFrontier",
+  "title": "Hasselblad Medium Format 645 — HNCS & Apodized 80mm f/2.8",
+  "summary": "Medium-format 53.4x40mm HC 80mm f/2.8 apodized Gaussian bokeh lens paired with central leaf shutter (zero rolling skew) and chromaticity-locked Hasselblad Natural Color Solution (HNCS).",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "cinema-frontier",
+    "hasselblad",
+    "medium-format",
+    "hncs",
+    "apodized-bokeh",
+    "leaf-shutter"
+  ],
+  "target_hardware": "Apple Silicon (M1-M5 Max / Metal 3.1+)",
+  "memory_budget_note": "~6.0 MiB private 4K working MTLHeap (>= 25x less VRAM than UE 5.9)",
+  "frame_budget_note": "< 0.45 ms p50 combined 4K pass on Apple M5 Max",
+  "overridden_modules": [
+    "Camera/CinemaFrontier/multi_element_lens_optics_config.json",
+    "Camera/CinemaFrontier/cinema_sensor_and_print_config.json",
+    "Camera/CinemaFrontier/cinema_rig_and_motion_control_config.json"
+  ]
+}

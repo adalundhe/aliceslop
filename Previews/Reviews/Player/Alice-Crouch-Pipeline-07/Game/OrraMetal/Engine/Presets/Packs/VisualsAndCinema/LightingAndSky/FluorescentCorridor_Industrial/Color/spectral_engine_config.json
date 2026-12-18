@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_illuminant": "cie_f11",
+  "quadrature_bins": 48
+}

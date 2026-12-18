@@ -1,0 +1,4 @@
+Saint Orra build 21ec4d6c0693189cae956a5ae7f07918c9e0ca0ed066b6a51263118a1d7b730c shot 9531e0237cab6cab27111dbb3c47f2cff94459c0b1fdd9c8597ef1321faf24dc take ef7bddb42cd6cbee936a3ae31c94462da09157a04852f58777a631eb5334eedc
+Settings {"gpu": "Apple M5 Max", "input_ticks": 4560, "options": {"--climate": "2180", "--frames": 2280, "--player-route": "metered", "--rays": "software", "--width": 1920, "--yaw": ".32"}, "ray_mode": "software", "scripted": true, "start_tick": 0}  63 assets
+Movie SHA-256 1f2b96e5cd57081ab7344ed202fe521c2e03af4f8f53b03ce0c010bfa1750d23
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Physics/CitySeries/Nozzle22/Previews/Reviews/Physics/Pass22.mp4  1920 × 1080 h264 2280 consecutive pictures at 60 Hz, aac 1824000 stereo frames, peak 0.05061

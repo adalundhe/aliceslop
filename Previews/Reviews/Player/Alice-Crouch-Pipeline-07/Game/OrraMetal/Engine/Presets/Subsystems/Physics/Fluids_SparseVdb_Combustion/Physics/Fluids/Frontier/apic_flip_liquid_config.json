@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "grid_dim_x": 96,
+  "grid_dim_y": 96,
+  "grid_dim_z": 96,
+  "max_particles": 131072,
+  "pressure_iterations": 18,
+  "curvature_smooth_iterations": 28,
+  "grid_dx_m": 0.045,
+  "flip_blend": 0.9
+}

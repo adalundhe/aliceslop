@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/Cold8TB_NvmeDirect_ORGT",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "Cold 8 TB NVMe Direct — High-Bandwidth ORGT Tile Streaming",
+  "summary": "Massive multi-terabyte cold-disk streaming pipeline: 256 MiB/frame texture I/O, 64 MiB/frame asset mounts, 512 MiB asset heap & 1 GiB high-mip texture pool, 2.0 s lookahead prediction, wide ORGT static tile rings (2/5/9) at 16 commits/frame, and multi-threaded LZ4 world deltas.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "streaming",
+    "nvme",
+    "orgt",
+    "8tb",
+    "open-world",
+    "high-bandwidth",
+    "io"
+  ],
+  "overridden_modules": [
+    "Core/memory_config.json",
+    "Core/static_tile_blob_config.json",
+    "Persistence/Frontier/streaming_world_delta_store_config.json",
+    "Streaming/resource_stream_engine_config.json",
+    "Streaming/texture_stream_pool_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (multi-threaded LZ4/asset decompression & 16 tile commits/frame)",
+    "gpu_impact": "low (rapid high-mip residency prevents blurry textures on fast camera pans)",
+    "memory_impact": "high (~1.75 GiB combined asset, texture & relocatable streaming heaps)",
+    "notes": "Designed for Apple Silicon NVMe SSDs (6-7 GB/s) streaming huge multi-kilometer ORGT worlds from cold storage."
+  }
+}

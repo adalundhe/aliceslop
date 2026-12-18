@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "linear_damping": 0.001,
+  "angular_damping": 0.001,
+  "restitution_threshold_mps": 0.15,
+  "enable_gyroscopic": true,
+  "enable_sleeping": false
+}

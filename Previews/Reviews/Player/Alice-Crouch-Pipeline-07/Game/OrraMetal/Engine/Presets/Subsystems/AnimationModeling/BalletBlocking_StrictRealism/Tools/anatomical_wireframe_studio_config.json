@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "default_ortho_half_height_cm": 110.0,
+  "bone_line_radius_cm": 0.48,
+  "joint_sphere_radius_cm": 1.35,
+  "muscle_fiber_radius_cm": 0.6,
+  "tendon_segment_radius_cm": 0.45,
+  "motion_arc_radius_cm": 0.4,
+  "spacing_tick_length_cm": 2.0,
+  "capsule_ring_segments": 16,
+  "capsule_stations": 4,
+  "aa_feather_px": 1.15,
+  "default_silhouette_only": false,
+  "default_layer_mask": 31
+}

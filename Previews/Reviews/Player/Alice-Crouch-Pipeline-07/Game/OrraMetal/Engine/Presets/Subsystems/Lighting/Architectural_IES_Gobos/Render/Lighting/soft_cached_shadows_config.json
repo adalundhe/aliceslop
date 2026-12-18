@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "vsm_virtual_pages_dim": 64,
+  "vsm_physical_pages_x": 16,
+  "vsm_physical_pages_y": 16,
+  "transmissive_map_dim": 512,
+  "max_casters": 512,
+  "enable_static_page_cache": true,
+  "enable_colored_transmissive": true
+}

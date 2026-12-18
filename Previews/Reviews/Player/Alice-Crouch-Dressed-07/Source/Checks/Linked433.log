@@ -1,0 +1,7 @@
+Waiting for the current project job to finish.
+3216000 points, 36150 endpoint-only misses, max length error 2.8422e-14
+Neck, spine, both hips and shoulders 32400 tests, 8690 unconstrained, 0 repeated failures, worst 4.80166136e-07 rad
+75a3b5f7ba1ea020d6191b1a2b3dd913b9f7087f255de7efc41754ec4e0ffea7
+span 4 corners 2052 max 2.68308 cm reserve 0.149998
+span 5 corners 4392 max 2.2236 cm reserve 0.149999
+34770 carried corners

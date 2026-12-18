@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "worker_spin_us": 0,
+  "join_spin_us": 0,
+  "barrier_spin_us": 0,
+  "max_team_threads": 1,
+  "default_execution_tier": "super_cluster"
+}

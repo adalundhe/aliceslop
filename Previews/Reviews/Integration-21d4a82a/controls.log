@@ -1,0 +1,8 @@
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1599/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Startup GPU submissions 1 sum 1.135 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.135 ms, invalid 0, failed 0
+Offline GPU submissions 3 sum 93.585 ms (overlap possible), render 3/93.585 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+With veiling glare disabled, the two builds match at all three frames
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Startup GPU submissions 1 sum 0.901 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.901 ms, invalid 0, failed 0
+Offline GPU submissions 3 sum 95.278 ms (overlap possible), render 3/95.278 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Saint Orra: [RangeViolation] /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Stage146/Spread/Controls/Invalid/Engine/Config/Camera/CinemaFrontier/multi_elemen

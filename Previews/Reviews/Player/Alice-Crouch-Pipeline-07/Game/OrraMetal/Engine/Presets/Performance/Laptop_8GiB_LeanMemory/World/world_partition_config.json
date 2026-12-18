@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "total_memory_budget_mb": 160.0,
+  "total_io_budget_mb_per_sec": 128.0,
+  "dynamic_reserve_mb": 16.0,
+  "gi_cascade0_brick_budget_bytes": 131072,
+  "gi_rays_per_probe": 32,
+  "rings": {
+    "near": {
+      "radius_cells": 1,
+      "memory_budget_mb": 80.0,
+      "io_budget_mb_per_sec": 64.0
+    },
+    "mid": {
+      "radius_cells": 2,
+      "memory_budget_mb": 44.0,
+      "io_budget_mb_per_sec": 36.0
+    },
+    "far": {
+      "radius_cells": 2,
+      "memory_budget_mb": 24.0,
+      "io_budget_mb_per_sec": 18.0
+    },
+    "vista": {
+      "radius_cells": 3,
+      "memory_budget_mb": 12.0,
+      "io_budget_mb_per_sec": 10.0
+    }
+  }
+}

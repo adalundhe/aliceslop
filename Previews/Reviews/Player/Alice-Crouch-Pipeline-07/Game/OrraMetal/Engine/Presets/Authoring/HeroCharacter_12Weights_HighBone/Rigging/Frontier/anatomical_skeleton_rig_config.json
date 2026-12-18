@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "ellipsoid_newton_iters": 14,
+  "breath_exertion_gain": 1.45,
+  "max_demi_pointe_deg": 76.0
+}

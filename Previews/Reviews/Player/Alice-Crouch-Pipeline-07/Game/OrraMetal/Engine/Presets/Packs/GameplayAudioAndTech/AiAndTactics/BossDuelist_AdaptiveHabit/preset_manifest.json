@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AiAndTactics/BossDuelist_AdaptiveHabit",
+  "category": "Packs",
+  "domain": "AiAndTactics",
+  "title": "Boss Duelist — Fast Habit-Learning & Counter-Adaptation",
+  "summary": "Relentless learning rival boss: rapid 0.42 EMA habit tracking reaching full confidence in 5 observations, maximum 0.85 global adaptation cap, 0.72 feint / 0.68 delayed-swing / 0.75 guard-break & heal-punish counters, 6-ply MCTS lookahead, and campaign Thompson bandits.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "boss",
+    "adaptive",
+    "habit-learning",
+    "duelist",
+    "feints",
+    "mcts"
+  ],
+  "overridden_modules": [
+    "AI/Frontier/emergent_dialogue_and_campaign_adaptation_config.json",
+    "AI/squad_director_config.json",
+    "AI/tactical_lookahead_config.json",
+    "AI/utility_adaptive_ai_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (6-ply 80-iteration MCTS for boss actor)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Punishes repetitive dodge-spam, turtling, and unsafe healing while preserving anti-frustration mercy bounds."
+  }
+}

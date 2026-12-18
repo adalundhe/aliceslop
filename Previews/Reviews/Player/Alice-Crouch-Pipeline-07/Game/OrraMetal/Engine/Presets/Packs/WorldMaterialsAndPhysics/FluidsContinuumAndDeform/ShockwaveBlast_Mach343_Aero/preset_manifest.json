@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/ShockwaveBlast_Mach343_Aero",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Supersonic Mach 1 (343 m/s) Friedlander Blast & Blade Aero",
+  "summary": "Concussive explosions, cannon muzzle blasts, and whipping blade wakes: 128 simultaneous Mach 343 m/s Friedlander blast waves (sharp 2.8 positive-phase decay, 1.85 shockwave punch), 16,384 vortex particles down to 1.5 cm tight cores, strong 0.95 sword-shed circulation, and 60 Hz 30 cm baroclinic air-grid coupling.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "aero",
+    "shockwave",
+    "mach343",
+    "friedlander",
+    "vortex",
+    "blast"
+  ],
+  "overridden_modules": [
+    "Physics/Fluids/fluid_gas_compute_config.json",
+    "Physics/Frontier/aero_vortex_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (16K vortex particles + 128 active shockwave fronts)",
+    "gpu_impact": "medium (60 Hz 0.30 m baroclinic air compute grid)",
+    "memory_impact": "low-medium",
+    "notes": "Drives dust, capes, foliage, and light debris simultaneously on every detonation or high-speed sword slash."
+  }
+}

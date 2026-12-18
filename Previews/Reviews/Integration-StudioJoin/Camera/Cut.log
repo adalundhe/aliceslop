@@ -1,0 +1,16 @@
+Waiting for the current project job to finish.
+Zero-time custom cut position error 4582289.50000000 cm
+Zero-time custom cut position error 0.00000000 cm
+Cut, unchanged zero-time transition, invalid handle, deactivation and positive-time transition passed
+Invalid focal length rejected [RangeViolation] <override:Game/Lighting/Framing>:1:20: key 'travel_focal_mm': value -1 out of allowed range [12, 600]
+Frontier CookeSpeedPanchro_50mm_T2 36.000 mm, 1280.0000 px, flags 67f/4f
+Frontier CookeSpeedPanchro_50mm_T2 48.000 mm, 1706.6669 px, flags 67f/4f
+Frontier CookeSpeedPanchro_50mm_T2 36.000 mm, 1280.0000 px, flags 67f/4f
+[FileNotFound] /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Print/Missing.r7V9nz/Game/Config/Lighting/framing_config.json: failed to stat config file
+Camera profile Cooke_SpeedPanchro_SoapBubble: CookeSpeedPanchro_50mm_T2 36.0000 mm tilt -0.000000 px 1280.0000 flags 67f/10ef
+Camera profile Hasselblad_MediumFormat_HNCS: HasselbladHC_80mm_F2_8_Apodized 53.4000 mm tilt -0.000000 px 1280.0000 flags 67f/1f
+Camera profile Hoytema_Scheimpflug_BleachBypass: Imax15Perf_40mm_65mmFormat 70.4100 mm tilt 0.007130 px 1280.0000 flags 77f/10ef
+Camera profile IMAX_15Perf_70mm_Print2383: Imax15Perf_40mm_65mmFormat 70.4100 mm tilt -0.000000 px 1280.0000 flags 67f/10ef
+Signed boom, obstacle, clear, repeated draws, cut and radius override passed
+Controller EV angular gain 0.5/180 = 0.002777777 and frame rate controls passed
+Studio current camera CPU tests passed

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "solver": {
+    "default_defender_mass_kg": 88.0,
+    "default_global_damage_scale": 1.45,
+    "attacker_wall_rebound_cm": 320.0,
+    "defender_back_wall_crush_cm": 42.0
+  },
+  "stylization_presets": {
+    "cinematic_action": {
+      "hitstop_scale": 2.25,
+      "impulse_exaggeration": 1.9,
+      "recoil_exaggeration": 1.75,
+      "camera_shake_scale": 1.85
+    }
+  }
+}

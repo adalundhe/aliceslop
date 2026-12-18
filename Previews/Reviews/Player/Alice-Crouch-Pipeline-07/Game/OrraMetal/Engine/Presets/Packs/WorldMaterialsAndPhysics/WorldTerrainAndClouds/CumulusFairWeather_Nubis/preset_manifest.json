@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/CumulusFairWeather_Nubis",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Fair-Weather Summer Cumulus Nubis Sky",
+  "summary": "Crisp fair-weather cumulus humilis & mediocris puffs (36% coverage, 1.6-4.4 km deck, bright 1.35 silver-lining and 1.25 powder effect), gentle 8.5 m/s trade breeze, clean azure horizon (low Mie turbidity 0.85), and bright sunlit Voxel GI sky bounce.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "world",
+    "clouds",
+    "nubis",
+    "cumulus",
+    "fair-weather",
+    "sky",
+    "daylight"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "World/Clouds/nubis_clouds_config.json",
+    "World/GI/voxel_irradiance_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (64 far cloud raymarch steps + 32-step sky multi-scattering)",
+    "memory_impact": "negligible",
+    "notes": "Clean sunlit default atmospheric look for pastoral, coastal, and alpine daytime levels."
+  }
+}

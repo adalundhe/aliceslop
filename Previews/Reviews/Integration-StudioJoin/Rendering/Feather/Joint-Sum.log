@@ -1,0 +1,7 @@
+Probe GPU 1 submission 3.561250 ms
+mode 0 transitions 114 controls 10931 invalid 0 pigment 61.71036 -> 1.16957 roughness 48.51516 -> 2.04301
+mode 1 transitions 116 controls 11568 invalid 0 pigment 66.27381 -> 1.35747 roughness 49.69353 -> 2.09006
+mode 2 transitions 114 controls 6927 invalid 0 pigment 61.30357 -> 2.35319 roughness 48.36095 -> 0.77814
+mode 3 transitions 116 controls 7624 invalid 0 pigment 65.77735 -> 2.62922 roughness 49.50913 -> 0.75490
+mode 4 transitions 0 controls 24576 invalid 24576 pigment 0.00000 -> 0.00000 roughness 0.00000 -> 0.00000
+mode 5 transitions 0 controls 24576 invalid 24576 pigment 0.00000 -> 0.00000 roughness 0.00000 -> 0.00000

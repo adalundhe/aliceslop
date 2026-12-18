@@ -1,0 +1,10 @@
+Unit offsets [(-1, -1), (1, 1)]
+Energy on constant 1.0 reversed quadrants 0.0 forward quadrants 1.0
+[0.125, 0.125, 0.0, 0.0]
+[0.125, 0.125, 0.0, 0.0]
+[0.0, 0.0, 0.125, 0.125]
+[0.0, 0.0, 0.125, 0.125]
+Traceback (most recent call last):
+  File "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/LensCell/weights.py", line 12, in <module>
+    assert all(w==1/16 for w in weights)
+AssertionError

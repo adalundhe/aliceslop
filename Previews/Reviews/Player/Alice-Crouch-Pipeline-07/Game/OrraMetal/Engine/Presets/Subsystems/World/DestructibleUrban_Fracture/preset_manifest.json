@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/World/DestructibleUrban_Fracture",
+  "category": "Subsystems",
+  "domain": "World",
+  "title": "Destructible Urban Voronoi Fracture",
+  "summary": "Expands active rigid fracture islands to 128, amplifies cascade drama and dust plumes, retains close/mid rubble detail out to 140 m, and upgrades Voxel GI brick capacity for live wall breaches.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "destruction",
+    "fracture",
+    "urban",
+    "debris",
+    "voxel-gi"
+  ],
+  "overridden_modules": [
+    "World/Destruction/destruction_system_config.json",
+    "World/GI/voxel_irradiance_config.json",
+    "World/cluster_lod_dag_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium-high during cascading structural collapses",
+    "gpu_impact": "medium (2048 Voxel GI bricks + dense debris meshlets)",
+    "memory_impact": "medium (128 rigid islands + expanded GI brick pool)",
+    "notes": "Pairs seamlessly with Physics/Collision_65K_GpuLbvh_Debris and Interactive/Vfx_256K_DenseParticles."
+  }
+}

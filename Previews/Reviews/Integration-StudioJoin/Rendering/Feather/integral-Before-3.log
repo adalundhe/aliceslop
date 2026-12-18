@@ -1,0 +1,33 @@
+Station 3705 normal 0.00054424 colour 0.00000000 rough 0.00000006
+Station 4494 normal 0.00100047 colour 0.00000000 rough 0.00000006
+Station 5883 normal 0.00716106 colour 0.00000000 rough 0.00000006
+Station 6276 normal 0.00153214 colour 0.00000001 rough 0.00000000
+Station 9502 normal 0.00047741 colour 0.00000000 rough 0.00000000
+Level 0.00 144 crossing missing seats, 7 wrong, peak 0.00716106
+Station 321 normal 0.00173511 colour 0.00000001 rough 0.00000000
+Station 699 normal 0.00176375 colour 0.00000000 rough 0.00000012
+Station 732 normal 0.00141681 colour 0.00000000 rough 0.00000000
+Station 1322 normal 0.00136301 colour 0.00000000 rough 0.00000000
+Station 1428 normal 0.00123643 colour 0.00000001 rough 0.00000000
+Fitted 0.00 144 crossing missing seats, 144 wrong, peak 0.00931688
+Station 321 normal 0.00130133 colour 0.00000001 rough 0.00000000
+Station 699 normal 0.00132282 colour 0.00000000 rough 0.00000012
+Station 732 normal 0.00106261 colour 0.00000000 rough 0.00000000
+Station 1322 normal 0.00102225 colour 0.00000000 rough 0.00000000
+Station 1428 normal 0.00092732 colour 0.00000001 rough 0.00000000
+Fitted 0.25 144 crossing missing seats, 144 wrong, peak 0.00698776
+Station 321 normal 0.00086756 colour 0.00000001 rough 0.00000000
+Station 699 normal 0.00088188 colour 0.00000000 rough 0.00000012
+Station 732 normal 0.00070841 colour 0.00000000 rough 0.00000000
+Station 1322 normal 0.00068150 colour 0.00000000 rough 0.00000000
+Station 1428 normal 0.00061821 colour 0.00000001 rough 0.00000000
+Fitted 0.50 144 crossing missing seats, 144 wrong, peak 0.00544586
+Station 321 normal 0.00043378 colour 0.00000001 rough 0.00000000
+Station 699 normal 0.00044094 colour 0.00000000 rough 0.00000012
+Station 732 normal 0.00035420 colour 0.00000000 rough 0.00000000
+Station 1322 normal 0.00034075 colour 0.00000000 rough 0.00000000
+Station 1428 normal 0.00030911 colour 0.00000001 rough 0.00000000
+Fitted 0.75 144 crossing missing seats, 144 wrong, peak 0.00354958
+Station 14727 normal 0.00102768 colour 0.00000001 rough 0.00000000
+Fitted 1.00 144 crossing missing seats, 1 wrong, peak 0.00102768
+Probe GPU 1 submission 1.431375 ms

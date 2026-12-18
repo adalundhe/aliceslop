@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "buffer_width": 1920,
+  "buffer_height": 1080,
+  "max_lights": 131072,
+  "initial_candidates": 96,
+  "temporal_m_clamp": 64,
+  "spatial_neighbors": 8,
+  "spatial_radius_px": 24.0,
+  "enable_visibility_pass": true,
+  "enable_unbiased_mis": true
+}

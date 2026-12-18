@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CameraTracksAndFollow/ResidentEvilRequiem_ClaustrophobicOTS_FP",
+  "category": "Subsystems/CameraTracksAndFollow",
+  "title": "Resident Evil Requiem — Claustrophobic OTS & Seamless First-Person",
+  "summary": "Intimate survival-horror over-the-shoulder camera with zero-seam continuous blending into true first-person eye mount, weighted flashlight/aim micro-lag, heart-rate breathing sway, tension Dutch cant, corridor shoulder compression, corner peek, and 9-whisker closet fade.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "survival-horror",
+    "over-the-shoulder",
+    "first-person",
+    "aim-lag",
+    "corridor-compression",
+    "corner-lean"
+  ],
+  "target_hardware": "Apple Silicon (M1-M5 Max)",
+  "memory_budget_note": "0 B unattached; < 24 KiB attached with 9 occlusion whiskers & corridor zones (0 steady-state allocs)",
+  "frame_budget_note": "< 3.2 us/frame full 9-whisker horror camera stack on Apple M5 Max",
+  "overridden_modules": [
+    "Camera/TracksAndFollow/camera_track_system_config.json",
+    "Camera/TracksAndFollow/camera_zones_and_one_shot_director_config.json",
+    "Camera/TracksAndFollow/smart_follow_and_framing_config.json"
+  ]
+}

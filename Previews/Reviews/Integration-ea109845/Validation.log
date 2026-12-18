@@ -1,0 +1,4 @@
+Default = Return, three images. Tele differs in exactly one camera input and three outputs
+Recorded commands and replay 180 pictures, 141 stereo blocks
+Hold 12 GPU submissions, 260.869 summed ms, zero invalid or failed. Durations can overlap.
+All 458 GPU submissions, 8534.310 summed ms, zero invalid or failed. Durations can overlap.

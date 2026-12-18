@@ -1,0 +1,705 @@
+Worker team 18 threads, barrier spin 20 us, task scheduler 18 threads
+Reflection and transmission backend software
+4x MSAA, 8-phase temporal sampling, dynamic direct light and static diffuse bounce
+Reflection interval 1..4500 cm, wet 1, scene queries 1
+Hybrid reflections enabled=1 software=1 hardware=0 steps=32 sampling=2 filter=3
+Street grain glints base 0.24 micro 0.025 density 512 levels 14 anisotropy 0; medium 1.333
+Fibre imageblock clear sample 64 tile 16384
+Fibre imageblock light sample 64 tile 16384
+Fibre imageblock brow sample 64 tile 16384
+Fibre imageblock vellus sample 64 tile 16384
+Fibre imageblock lash sample 64 tile 16384
+Fibre imageblock groom sample 64 tile 16384
+Fibre imageblock groom sample 64 tile 16384
+Fibre imageblock groom sample 64 tile 16384
+Fibre tile stride 64 required 16384 bytes
+Startup GPU submissions 1 sum 1.175 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.175 ms, invalid 0, failed 0
+Stock Metal IO cumulative startup submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Ridge GPU submissions 1 sum 0.645 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.645 ms, invalid 0, failed 0
+NTF5: 136635 distinct sites, 1102383 active corrective links, neutral fields 0 and 13 baked
+NLF2 17969 fitted sites, 17969 submitted, 17969 material frames
+Labial fit 27029 sites, 23 shared facets, maximum 0.19061 mm
+NY01 40653 + OF01 26230 sites, NC01/NC02 95735 rows
+NB02 f8fc915e 141324 fitted lower corners
+SF01 1024380 corners, 20 garment cuts, packed range 3fffff
+Couching 50647 fitted ORR2 sites
+Silk facing 810 sites rebound, 5991 layer supports
+Dress 21 cuts, 343203 bound sites, 1863/2284 active guides, 7102 constraints, 889 sewn spans
+Bound 74973 pressure sites in 1765 patches
+Jewelry: 135 links, 5 mounts, 3718 NY01 sites, 166 contact tracks, 4534 pinned comb triangles
+Face: 1705553 links, 1685461 bent normals, 29817176 bytes GPU
+NS01 1704 sites, 3360 triangles. Linear red 0.0669 to 0.7121
+NH01 89465 + 89465 sites, 189846 split, 47336 HC01, 134090 NG01 displacement and normal fields
+NP01 material 11: 565758 / 565758 corners
+NP01 material 13: 406038 / 406038 corners
+NP01 material 14: 71232 / 71232 corners
+NP01 material 5: 19194 / 19194 corners
+NP01 material 12: 88704 / 88704 corners
+Nell: 823632 vertices 1205480 triangles, 260712 active rows x 192
+Facial strands 570 brow shafts of 192 triangles, 17805 cheek and jaw roots
+Fine hair 1167 shafts, 48796 knots on fitted follicles
+Brow bindings 13680 sites, 437760 bytes
+Sewn trim 7725 ties, 40500 vertices, 425258 bytes
+Nell fitted hands 189846 corners, 47336 skin and nail corners, 9459052 static and 3029504 scratch GPU bytes
+Nell poses 823632 sites and reorients 526979 using 3058427 indexed edges
+Trim 5712→22848 faces, 0 plies, 7948 displacement samples, min area ratio 0.3600 peak 0.340 mm
+Trim 5292→21168 faces, 0 plies, 7302 displacement samples, min area ratio 0.7460 peak 0.428 mm
+Trim 14952→256872 faces, 546 plies, 7525 displacement samples, min area ratio 0.3002 peak 0.280 mm
+Trim 2020→42688 faces, 4 plies, 8550 displacement samples, min area ratio 0.6508 peak 0.280 mm
+Nell 3 material spans, 323932 complexion triangles
+Groom 5891222 knots, 111486 dye runs, 190302880 bytes with pigments
+Temple 84491 paths, 438080 mobile optical samples
+Hair 1103 guides, 31640 stations, 4052 fine roots, 29639768 bytes of bindings and poses
+Saint Orra cast: 21 models, 1371608 distinct vertices, 2188706 triangles
+Procession: 36 apparitions, 5834679 triangles
+COURSE page=-2,-2 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-1,-2 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=0,-2 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=1,-2 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-2,-1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-1,-1 at=0.00,0.00 faces=114090 cuts=1 tiles=214 area=640000 actual=640000 low=-2.98 high=2.98
+QUADRANTS x=-1 y=-1 count=54784 bytes=2612904 faces=114090 candidates=43
+COURSE page=0,-1 at=0.00,0.00 faces=109675 cuts=1 tiles=238 area=635584 actual=635584 low=-2.98 high=2.98
+QUADRANTS x=0 y=-1 count=54349 bytes=2565600 faces=109675 candidates=39
+COURSE page=1,-1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-2,0 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-1,0 at=0.00,0.00 faces=112762 cuts=2 tiles=226 area=640000 actual=640000 low=-2.97676 high=2.962839
+QUADRANTS x=-1 y=0 count=54784 bytes=2600968 faces=112762 candidates=43
+COURSE page=0,0 at=0.00,0.00 faces=105989 cuts=5 tiles=267 area=556528 actual=556528 low=-2.98 high=2.979995
+QUADRANTS x=0 y=0 count=53033 bytes=2503912 faces=105989 candidates=42
+COURSE page=1,0 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-2,1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-1,1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=0,1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=1,1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+GRADE_RES near=16/16 triangles=980208/1048576
+Street light grid 128 side budget, 512 cm pitch, 0.001953125 per cm, 9608 words
+District 1 at 0 0: 100 active, 222.91 MiB mesh upload, 484.17 ms host
+Stream CPU ms district 1 tick 0 misses 100 terrain 68.9702 capture 3.3005 bind 376.0490 service 0.0251 rays 20.2547 skyline 9.9687 solve 3.9506 atlas 1.6480 total 484.1668
+Apple M5 Max | startup 8.08s | hair 11552710 triangles (wide 2905540) | cast 2188706 | city 1399958 | 3638.3 MiB Metal
+Saint Orra build d0a3458e2788e3083e96caa1a290651b234543a4e7b1e210deba97a63384c251 shot 81d9961efbbd878b83a04a0f0fc9b006272a2ffa7cb756843ef4699a89e432ee
+Session registry 60 modules, 6 presets, scene 1280 x 720, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Playback b0fcdb48309c52d8d82b7866d5037ce4ea78036c924bc3bdb59c3bf30eb18cda, claimed source Saint Orra build d0a3458e2788e3083e96caa1a290651b234543a4e7b1e210deba97a63384c251 shot 925ee0d64fbe6535a6da6e55c766d7dc2843f7ed9341ccb99b056b2674940e02
+Saint Orra build d0a3458e2788e3083e96caa1a290651b234543a4e7b1e210deba97a63384c251 shot 81d9961efbbd878b83a04a0f0fc9b006272a2ffa7cb756843ef4699a89e432ee take 7e153f9ea69fae8e9e0989aef779b1385cf652552b94236d8f0529c5e0daecb0
+Hybrid data 640 x 360 traces, 115200 misses, 5963776 resident, 3981360 scratch, 4056352 refit bytes
+Glass archive opened 1 in 4.944 ms, saved 0 in 0.000 ms
+ShaderPipelineStreamer 49 render 35 compute, 0 reused, 84 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+Shadow maps gas 3072/3072 moon 2048 window 1536 near 768/768, storm on demand 1536 px
+Engine CPU audio Physics.World.Step retained 360 p50/p95/peak 0.497990/0.753908/1.919566 ms
+Engine CPU audio Physics.Street.Step retained 8 p50/p95/peak 0.000375/1.104208/1.697884 ms
+Engine CPU audio Physics.Street.Carriers retained 1 p50/p95/peak 1.269488/1.269488/1.269488 ms
+Engine CPU audio Physics.Street.Setup retained 1 p50/p95/peak 0.351027/0.351027/0.351027 ms
+Engine CPU audio Physics.Street.Exchange retained 1 p50/p95/peak 0.034309/0.034309/0.034309 ms
+Engine CPU audio Physics.Street.Flux retained 1 p50/p95/peak 0.007542/0.007542/0.007542 ms
+Engine CPU audio Physics.Street.Merge retained 1 p50/p95/peak 0.001250/0.001250/0.001250 ms
+Engine CPU audio Physics.Street.Pressure retained 1 p50/p95/peak 0.000042/0.000042/0.000042 ms
+Optics 20 reaches, 1 media, 1 windows. First 1153178341503664129 T 293.1500 K p 101325.0 Pa rho 998.20715 kg/m3 n 1.33298671 origin 0 0 reach -5000.0 -2561.0 -1023.900 cm
+Liquid surfaces 84 resident, 20 active, 64 at authored fill
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/79 gain 0.48 pipeline 0 scene 1
+BGRA 0 b41022c425b78c118ddb60bed037ef6ca4947daab009ae6f23498dbf276ae372
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 1 feedback 1 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 1 e4d3d0f0cdb3168a2aed82ade23aa7431ce42dda858c9cbb31a3799ac0a7bf29
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 2 feedback 2 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 2 2662a6b796812e87e476f8d60ae6ae9704a942c2956b11f8c80383d6fdb3bd7e
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 3 feedback 3 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 3 7411c5686af5ad5253737993187d8325dd8ac8bd37aab6b0190cbc22f0219e5c
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 4 feedback 4 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 4 8d30177ff1020613c7c8c73e2fb04ca34b88d8f11fb89e1498828a23fd644bd9
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 5 feedback 5 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 5 2df7bdd8b34a1672bafd54a19661285b7e8abe2da785d83153526b0f28558dfc
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 6 feedback 6 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 6 d104024946e13b05a86af6a0f1e43c9c6cd60284403e153d68eda3e9899e12f5
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 7 feedback 7 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 7 88dc49bdacf55714389880fbb9dc1f928b22dbb1c00c6d22e9b46276e962cd1c
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 8 feedback 8 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 8 4ec2ce64a3162366054e62674de4df89d5940877811a5ac74cb1a37d9790506c
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 9 feedback 9 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 9 bfbb85100fbae5b2a7ab407115de1cb73671c14e75d4fad21ad2d7da4111c33b
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 10 feedback 10 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 10 e1e605352790eafa185d4aa8753b595e543c2ecb904fff2f5657ad54017307c8
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 11 feedback 11 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 11 7f5f7e311486d90994593510193d7d577a8e0bf84ede9432beac6e3e2087d88d
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 12 feedback 12 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 12 ee19f9895bcc7df32c57a78ad63b318f36d57f57e3bf0ac4890d8c519583b704
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 13 feedback 13 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 13 70b57bb86ea5da71ede7d39acd4168ebd2e2b03a6567179ba1788f3481fd8a47
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 14 feedback 14 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 14 8c929445cb504d7b4596f848f8c7fd95d3577f9e2dc0b05b65133ddeaccfa460
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 15 feedback 15 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 15 46df729bf18f8756a0be69b6bf694fba51b064a630a03b1a3e39720cceb8b64c
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 16 feedback 16 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 16 7ef8d1071c48d2373f4218bc464db2484d1ecc829d7107affa81d6a879304678
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 17 feedback 17 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 17 4a697f9b9e3382bcc99a797787790d147efb57a67d855024133d7ce6382b246c
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 18 feedback 18 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 18 47dbc0f61a8ba4352ad3f942b0cadb5ddd179e35b7f78caef1f05edf42661dcd
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 19 feedback 19 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 19 a56dd4934636622a4dadb5591621c6123238216cc69bc9909a8629e150121a3b
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 20 feedback 20 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 20 ca4f7cab05617479b8ef9f4d28c719f19d7535e0acec8ecd91da7c2b7c57bd68
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 21 feedback 21 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 21 64f895d2b05f20d1587faeda62e642c34f5620b2092c33434245f8fbaa695638
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 22 feedback 22 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 22 6278a831c91d28b07ade5b259a3efb1f1f3d4176feccc67575effaf31f25e278
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 23 feedback 23 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 23 8a2627cca5ab471c285394252acc127ec960d477dfa1da22e52aa82a58ecde5e
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 24 feedback 24 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 24 e49d2573bfcfeafe2aed563d245a91f8215955f2cdc242faff2d3ed39ff8ecf9
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 25 feedback 25 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 25 477768b87da4720e0528af9fb946e819ba2ea888aa2b04a85513a326dbbf269b
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 26 feedback 26 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 26 e3405a6c088cd4c8131f3df5c416a8037df571c1197249c257c18f4cd6d32615
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 27 feedback 27 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 27 0b3aa04ed4a94c9ba92b12ff179a7a1dd1c3a5d264b2b9f7451e28b0fda19ab2
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 28 feedback 28 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 28 882ca7a8645765046b3b0e744371fa810e85d4a48955e02c3d123b6ce745bb94
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 29 feedback 29 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 29 5d1f940332910aad5cd84a91b2cfbcca769d5461c8343bced8c6ad729c0391ff
+Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 23.379199 ms (overlap possible)
+Stock submitted 30 feedback 30 scheduled 0 promoted 0 evicted 0 high 0 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 30 7b1edafe258d04fb051d55bbc48f7fe81c4b72dcebc7f5059b612bb0a01e11da
+Stock Metal IO cumulative session submitted 76 completed 76 pending 0 failed 0 invalid 0 logical bytes 9786608 host-to-callback sum 29.231173 ms (overlap possible)
+Stock submitted 31 feedback 31 scheduled 12 promoted 0 evicted 0 high 4233216 tail 5668864 0=4,4 1=4,4 2=4,4 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=4,4 13=4,4 14=4,4 15=4,4 16=4,4 17=4,4 18=4,4 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 31 bc02ce9aa4a4ed9bf47c392a6687daf0164d724f64ad0244a1a4a4d5ed4a7bbe
+Stock Metal IO cumulative session submitted 76 completed 76 pending 0 failed 0 invalid 0 logical bytes 9786608 host-to-callback sum 29.231173 ms (overlap possible)
+Stock submitted 32 feedback 32 scheduled 12 promoted 12 evicted 0 high 4233216 tail 5668864 0=4,4 1=4,4 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=4,4 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 32 c36d98c3682e8c07443cd948164c7d942a86a1513d81c7c7e6319fb4e9a7022b
+Stock Metal IO cumulative session submitted 76 completed 76 pending 0 failed 0 invalid 0 logical bytes 9786608 host-to-callback sum 29.231173 ms (overlap possible)
+Stock submitted 33 feedback 33 scheduled 12 promoted 12 evicted 0 high 4233216 tail 5668864 0=4,4 1=4,4 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=4,4 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 33 72a2804758c1a1e46098b6ff7b1ef4412f40447e17a4c10766fc081611b8e68c
+Stock Metal IO cumulative session submitted 76 completed 76 pending 0 failed 0 invalid 0 logical bytes 9786608 host-to-callback sum 29.231173 ms (overlap possible)
+Stock submitted 34 feedback 34 scheduled 12 promoted 12 evicted 0 high 4233216 tail 5668864 0=4,4 1=4,4 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=4,4 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 34 0d9fa5ea5f0d2227b45b7fb2626ba28c0bb9c42e5665c6214a375ccb70701f42
+Stock Metal IO cumulative session submitted 76 completed 76 pending 0 failed 0 invalid 0 logical bytes 9786608 host-to-callback sum 29.231173 ms (overlap possible)
+Stock submitted 35 feedback 35 scheduled 12 promoted 12 evicted 0 high 4233216 tail 5668864 0=4,4 1=4,4 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=4,4 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 35 4b6dac605fd4d293c6d070cba99781050a79c84a292a9780d89cb2c31e6f3698
+Stock Metal IO cumulative session submitted 78 completed 78 pending 0 failed 0 invalid 0 logical bytes 10485656 host-to-callback sum 29.776805 ms (overlap possible)
+Stock submitted 36 feedback 36 scheduled 14 promoted 12 evicted 0 high 4938752 tail 5668864 0=4,4 1=4,4 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=4,4 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=4,4 30=4,4 31=4,4
+BGRA 36 7ddce9658b31408459a13eeae36ddfce40dcfb98971b124e2502c048d12bcd4b
+Stock Metal IO cumulative session submitted 78 completed 78 pending 0 failed 0 invalid 0 logical bytes 10485656 host-to-callback sum 29.776805 ms (overlap possible)
+Stock submitted 37 feedback 37 scheduled 14 promoted 14 evicted 0 high 4938752 tail 5668864 0=4,4 1=4,4 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=4,4 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 37 847aab8c2c56a8e2078d4e64fcdaed13892776f7bf91526fa0b13b381f742251
+Stock Metal IO cumulative session submitted 78 completed 78 pending 0 failed 0 invalid 0 logical bytes 10485656 host-to-callback sum 29.776805 ms (overlap possible)
+Stock submitted 38 feedback 38 scheduled 14 promoted 14 evicted 0 high 4938752 tail 5668864 0=4,4 1=4,4 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=4,4 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 38 d0d55eccb889160b70eef36724a8e62b12c3a2bf7c594000d6fbc627773f351c
+Stock Metal IO cumulative session submitted 78 completed 78 pending 0 failed 0 invalid 0 logical bytes 10485656 host-to-callback sum 29.776805 ms (overlap possible)
+Stock submitted 39 feedback 39 scheduled 14 promoted 14 evicted 0 high 4938752 tail 5668864 0=4,4 1=4,4 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=4,4 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 39 b262b8ad5e4e9e151874870059bca33b044d58e2a753fb54154f40e0a52497c3
+Stock Metal IO cumulative session submitted 78 completed 78 pending 0 failed 0 invalid 0 logical bytes 10485656 host-to-callback sum 29.776805 ms (overlap possible)
+Stock submitted 40 feedback 40 scheduled 14 promoted 14 evicted 0 high 4938752 tail 5668864 0=4,4 1=4,4 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=4,4 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 40 e7118f67a8f6d97d45a7e99c5cd830bb6108f7d8635a8835f30aaa75ae856e9c
+Stock Metal IO cumulative session submitted 80 completed 80 pending 0 failed 0 invalid 0 logical bytes 11184704 host-to-callback sum 30.253901 ms (overlap possible)
+Stock submitted 41 feedback 41 scheduled 16 promoted 14 evicted 0 high 5644288 tail 5668864 0=4,4 1=4,4 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=4,4 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 41 feb8066208118940de221e9a59fb1e9eb4205c3c108b30ac7c0c77dffaf5b566
+Stock Metal IO cumulative session submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 30.780093 ms (overlap possible)
+Stock submitted 42 feedback 42 scheduled 18 promoted 16 evicted 0 high 6349824 tail 5668864 0=4,4 1=4,4 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 42 bc474f99710ccce63feb5ae640ac5e1a0c99a2b18212a19288ffc15a2b9fd117
+Stock Metal IO cumulative session submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 30.780093 ms (overlap possible)
+Stock submitted 43 feedback 43 scheduled 18 promoted 18 evicted 0 high 6349824 tail 5668864 0=4,4 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 43 e531c7dbbb58664e2aa3584fcbac3af08d074452ff51c4456b3fb5c151a63965
+Stock Metal IO cumulative session submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 30.780093 ms (overlap possible)
+Stock submitted 44 feedback 44 scheduled 18 promoted 18 evicted 0 high 6349824 tail 5668864 0=4,4 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 44 28200d118b11f2e0428dc5463e586d02a67bdd239e7e56f3378878168e299d85
+Stock Metal IO cumulative session submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 30.780093 ms (overlap possible)
+Stock submitted 45 feedback 45 scheduled 18 promoted 18 evicted 0 high 6349824 tail 5668864 0=4,4 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 45 6056a5a6890da2c6ad2d2f28fe5b5fc00a2a492d04cd40a2b2133d08b6be81ba
+Stock Metal IO cumulative session submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 30.780093 ms (overlap possible)
+Stock submitted 46 feedback 46 scheduled 18 promoted 18 evicted 0 high 6349824 tail 5668864 0=4,4 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 46 9aa3a4c9cc1664a5f7c49fd6f6d59bed319a9f3622b3590df0e4f36a7097b08f
+Stock Metal IO cumulative session submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 30.780093 ms (overlap possible)
+Stock submitted 47 feedback 47 scheduled 18 promoted 18 evicted 0 high 6349824 tail 5668864 0=4,4 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 47 233f6f6c1d14c986cfcab180499abbfbed1ef6f9db42acab46403cf890fd2090
+Stock Metal IO cumulative session submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 30.780093 ms (overlap possible)
+Stock submitted 48 feedback 48 scheduled 18 promoted 18 evicted 0 high 6349824 tail 5668864 0=4,4 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 48 7240cf4c53d8298851965841e1db24338aa789f90084f1b64b66a44db490b94f
+Stock Metal IO cumulative session submitted 84 completed 84 pending 0 failed 0 invalid 0 logical bytes 12582800 host-to-callback sum 32.558196 ms (overlap possible)
+Stock submitted 49 feedback 49 scheduled 20 promoted 18 evicted 0 high 7055360 tail 5668864 0=4,4 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 49 9737fd4324cc9b76eaad4174db9ceed92e27821f8d98c09cf37016b85225e77e
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 50 feedback 50 scheduled 22 promoted 20 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=4,4
+BGRA 50 b43dac8b8942a56214cf4927b700c7b48d779c3ec9d9fa96c4752c173be7b2fd
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 51 feedback 51 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 51 df6fc7430217574a96647dbbb18e4d6dea2303ad567de116b33d0b0a4e254166
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 52 feedback 52 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 52 707796dec46d2ce9cbc28c0f1d72a43cc950659ea9a31fffaa5270ed6f290ff1
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 53 feedback 53 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 53 10c0cdbd53d57686ea9c7f3f1a835e315ea845c5b9c078241a4fff8f039508b3
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 54 feedback 54 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 54 d268d9cda153d28dec42dcda7b4439fbbd63bdb8f1bcf2cef2b796df6e124591
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 55 feedback 55 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 55 1d8e63abb9b5c376bfe1c850ead7e2430419a2d86b375138477c5028b611b310
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 56 feedback 56 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 56 8bc7dffd2f6d1e215d7b0305a8ef012f85847dd710c0fc669a4ae5d2cd8098a5
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 57 feedback 57 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 57 68706d97c53817fc955e6accddacd953966f15a71e0ca5db225d36a30d17be25
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 58 feedback 58 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 58 8733c6c129d20ed7c9b2138083fb08c35a174c8970ef86c948c0071650f7165a
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 59 feedback 59 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 59 19c6c479fdb151663061da1fcee1c3ed3d0c55de1974a483ed3aa33c17b90271
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 60 feedback 60 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 60 0f5d52785af69c63c3a6ad2d527ac7b4fe3ddb6300a053b072bedbe22dc7f5aa
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 61 feedback 61 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 61 aec9ea4e3634a9b682c14875e7dcf4579a39ebe090476f75ee990c46f28b1b83
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 62 feedback 62 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 62 349248a3caf17e784ef862786c8d29a00a8d2cafcb596ec19d0d4754836fe153
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 63 feedback 63 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 63 fc38f9640845669a46e4018e292a634ab3d956052f1c4410d492c1fba17c7459
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 64 feedback 64 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 64 0c3066f6959b4d7825e03c92c7440eb212e0eb021ff2eab38f65dcf62f684e38
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 65 feedback 65 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 65 ec4f99d8abb142459fa7ce1dea22d05f6f4c20fbe53bc75fc46f990778a324fa
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 66 feedback 66 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 66 c8bb3e57cc48e0eb162fa97b1c41deb40594b8037101f60094a0bdba002c5f69
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 67 feedback 67 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 67 506ecccabeca1ceac381bb8b44e2bb12c9e3bed280350cf844b04b10debf2f49
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 68 feedback 68 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 68 daf5d75e47d0dec2e687be857b1f531ac814e20e38cd3d8f2197ca22458b4ad2
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 69 feedback 69 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 69 1808db4ddf503159f1ce2b7b8d0fb098d013e74330ce1516b71d69cd949f0063
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 70 feedback 70 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 70 e008935f7d35abac350efe767a7bd4489fcdbfd01f627f08e36b1661035fc0e9
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 71 feedback 71 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 71 56b4d45fddf60c2047902de7c76dbaaa0fdb9a0cf619e86c23e5a85294dbcfd8
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 72 feedback 72 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 72 2b5ed2f0bbc181bd19e4ec51590084be3de16b04a8c23b73176ce36578ba7f0b
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 73 feedback 73 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 73 96a299cc6c0e6e0e3cbe3fffe01f6bdbc6820de2d1be6f38bc352ba4d106e93e
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 74 feedback 74 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 74 b8077f5eda0168572919660086059545a62f63342cd257f4277b962b41a9a264
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 75 feedback 75 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 75 eef008f8182bced146e535c839c1fb62c91f39c86088542c45992fe7f1091d34
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 76 feedback 76 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 76 bd63798d9022268ab15754b0e2fa01359845abb1c9762dd54cdc8daec8ebc875
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 77 feedback 77 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 77 5f5d3748505c0af53e41ed545839514aa1c4c9686ee18a8e4eee5f905be50a50
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 78 feedback 78 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 78 15da8f0c4df1abbbeb74935f9b9c3788be298154e67eb463b31cd894e41caba6
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 79 feedback 79 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 79 f064cd93a58866c290af3427348ce711b15a38a53c9fc8e7ecf7523a74fc196c
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 80 feedback 80 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 80 897d8650033425686d9de08c4bb1973aa5ddd5503426089d9e75d289890322fe
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 81 feedback 81 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 81 7fdfe108c33c16c6b0e2ebefd0c3e968aa4f8097118c3db2d412367050a537b1
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 82 feedback 82 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 82 aa04571e45ee603527dd68cd281db7b009a5ccf3f617fb2ceb022d3aeae976b0
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 83 feedback 83 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 83 bdf778b395e4903b7c7d444e95694f93fcaaa2f72ddf29823988e55c72aef4d0
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 84 feedback 84 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 84 c13c4b73c98372bb09eb0ed55de715cb03913838635ca60b305cf30d6202e27b
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 85 feedback 85 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 85 94e0811959a7bcb0dab11e9c89948f1c6544f7cdafbb796e024a48a5055a092d
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 86 feedback 86 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 86 a5e7cabc8453037b3fd67483b9c31ae8ddd00de713c504bd46c7b35f72555173
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 87 feedback 87 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 87 c153ebdb840675174c26dc55d61c9f3c9203b8daec7c3297016c2232821b26cf
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 88 feedback 88 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 88 9cc233e0907b73c05bf49b432058199d92c30bcec13b6897eb637b283dd9adb6
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 89 feedback 89 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 89 e4aef46b935be3a7320f64a0f4894452628295be3e00bd420004fd5c64d27707
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 90 feedback 90 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 90 aa6e7c3d8b012a50b69168c20a40a4c94b19510ca142cdb86d4bbe45e32fb422
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 91 feedback 91 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 91 77cc2fb877413f488433e429ac3b58dfe4308d1d46af62a3bb17674777fa48ee
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 92 feedback 92 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 92 66ac51434e7c377efa2b231da967f83782cf011c58804c2251ed182d959065c2
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 93 feedback 93 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 93 0fb94a8c8e4fb2bb0b1c7f61f1e85b190abb93abc7764116be113c984be15bf5
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 94 feedback 94 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 94 5be872c66e5c7326a0924d97bb4cc5e9f8e908f56bfb593bc567ab6b634a312a
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 95 feedback 95 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 95 45771c04d3964cfe114bd9e586ffe9f29b46a47b36a67807e9fb409970ff1f2e
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 96 feedback 96 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 96 1c46bde501680e82e2a595a9ab8c5693baa71589ebd9f4adef619aaccae9c5f0
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 97 feedback 97 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 97 7ae81b8cfab431e6ecb67ea29aa67e49ad53f50fcb951e67ef7f05bfaf583a97
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 98 feedback 98 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 98 a7d6d94c33d377131c2c949172836a9087de09e57207333fbaf2a71bafe4b960
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 99 feedback 99 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 99 365f785536fbdc62e6e2e52ab93cac5de31356adfec39c32deeedf0c443c9293
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 100 feedback 100 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 100 88c073149d6fe6ed7313a94f196986360b3d8cda43ace0a848b7acb280fe3a04
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 101 feedback 101 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 101 fe5504665b5b2176914f2eb3cb0e50f5d9180e36e473399d4daf48f77dffa797
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 102 feedback 102 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 102 40ac6dc882a8166ad3c561792f45c5a907f18642b1ab7f0395e2e83e375a6038
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 103 feedback 103 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 103 18c5a3c2f83ed30698302af74c38bcc0598710017ba6d55dbf8e23c515a72d7a
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 104 feedback 104 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 104 d35e43c1a83e908f556c9fa9f91d26909903d6d16335cb7620a9bb06c2eac00c
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 105 feedback 105 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 105 f644f903ea8a52648f5324bd284a090437b1fa8bdbb2a99160bcb07eb09d56b7
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 106 feedback 106 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 106 fed5d3d6757ffc284d2006f563c58729a4834eb3274085ded63019e43aee892b
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 107 feedback 107 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 107 1a9cb28e2a71c5c89291b07a644760aa7461a824faa791fc38f43331ba3f3e80
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 108 feedback 108 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 108 f083e7f8763296a1593699c6b4f592bcaacbed65303bca97906ed800488bbdac
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 109 feedback 109 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 109 0c8111c3f5dc5eb1ff87120fdd86201c4f5d1fc02e77964454e646f1271bf942
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 110 feedback 110 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 110 8cc3bafd7305763cc6d39ddec13351f2f13c8141726101b9252759bcdacde911
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 111 feedback 111 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 111 ee33232238d8c3924fbdef49ec5a600a529d098fc2f30690653448f52e8717db
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 112 feedback 112 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 112 ab4f4e1518cee2143c6591b93faf49cff99da61522cf60202fd36c452dec8d54
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 113 feedback 113 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 113 01fd8dfde2ef55b8aac7787c95727af59c2ee8c2411ed89d0c4b9d7512bebb82
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 114 feedback 114 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 114 12fdf99be80f3bb649bd9bd8ff679ef85b9ac5b5e2a580b6b2ffe590b153778d
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 115 feedback 115 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 115 d2c5e6e906411da5f57c2e121defce95ea573acd68ffbfc9d0e5c9307f630f81
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 116 feedback 116 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 116 018a62a2f8a5940878596c221cb3e4369362f83bf16857a90173cc0ec9a848c2
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 117 feedback 117 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 117 d2ae21c6fda7dba5b536c5b6834eb41723470760ff2eebecf7482c8bcdf737c0
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 118 feedback 118 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 118 fb504f8af3467729c78d9df9a3e96bbbdf3d1eb396d55d9e5f74d174423534f8
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 119 feedback 119 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 119 ba7092db63d95361180c03b438a198574723e233b97d245de26ac30e9659d0f6
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 120 feedback 120 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 120 2084968efa461ab067347f140ee4544eb45d31c5eecbf486fdd8fb266ed7edbc
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 121 feedback 121 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 121 2bbbdd0402898942f7b5003f0ed42375a515f8d394c81ee4b2d64be37a743fb8
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 122 feedback 122 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 122 06e2daf0d53a84730fd260d7789c1a58f9cfce413395394f2ba607dfb21a5e42
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 123 feedback 123 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 123 94fd8814ebe9d29c307f158d15a004d68c0d05e63c693b4b915032dd1598f37f
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 124 feedback 124 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 124 619e91e2976a91838dd4d70bcb07242c4e5660896a1713dcf32c1a0dbe47c1fa
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 125 feedback 125 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 125 511a0a0d49f11380aa73984a02964d72b0fc2224a5d4ef126967ee2d6e9f9cc3
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 126 feedback 126 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 126 6ff8cae6f6010acf12c3e65163a1fa40f3857e74adac14fa3065137f3239b85e
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 127 feedback 127 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 127 709e2d2379713dcbc5e2d1a981be3d661a71e586ecff1498cc9a13d61401bfe0
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 128 feedback 128 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 128 847170b32d1379617768436d4b5e83372fcf92835d677879d47060a87a30fb9f
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 129 feedback 129 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 129 0b9c61f413a5a1e378f28a6eb87718eb513c77531f52d221ec50a419249b802f
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 130 feedback 130 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 130 dc2ef2fdb580508b821c0d053c5902e224f218320a6e746568d373e638ea8978
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 131 feedback 131 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 131 57c4c0a1684e2b4d3953e16ea4d5d345136329dafd13eb1831d6808412ef3b46
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 132 feedback 132 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 132 df66c98dce129d4e411c6e448dec8386460525983d2ab63f944d6e92b02229c5
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 133 feedback 133 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 133 0894d97b77910affe738808a093281f0058eb0411f06253be56f7997772d0b5f
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 134 feedback 134 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 134 33ed8b9df2ebdf9e6257e876da26fd4e25159879886c17c8b68a35ed71ea107c
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 135 feedback 135 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 135 aed7d2ad5f0798d41a564ac5770262813a811fdfe193e34578e889b392b7d1e6
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 136 feedback 136 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 136 fb178666250b63969fa2ae9d973c235f39425769ea8d621104bfa488eacc76ca
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 137 feedback 137 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 137 f1319d494406d1d0ff84696e09715dd8f231f41a79a86b66a6d63319425a3472
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 138 feedback 138 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 138 1d97e673013dbfbbe2cbf308558f04d0e074e7f83a73232fee32d4a0f0fc5cca
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 139 feedback 139 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 139 9805acfc31bd036388870074800439acd31830743bdbc3442ac8cfb686722409
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 140 feedback 140 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 140 407cc9e78e533e45b4c569b423acd14c452f114b1528f6d9ca9c9e88892d04db
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 141 feedback 141 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 141 f2e6ac9dcf7fa5045eff506798bb03eeaed4265e6510e04b3d29088c9707fe3c
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 142 feedback 142 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 142 8b6062286b9c54731da0368cc12c1f5287bd43582fa1b56dc7bcf05a5479204a
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 143 feedback 143 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 143 f40a947be69e4f019e7e25a3af307ddedb84254321da04f386cf6cf8a95989e7
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 144 feedback 144 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 144 facdbe38ab51930557475518b6f37290f8a918f7f48534dc4da1b5874cf43d12
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 145 feedback 145 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 145 6304362da11cff5f3fc2ce5d174cad04dcbd869e28d99cad68abedd4afa6b71e
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 146 feedback 146 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 146 0272ac1c5c6b286c78f603db7f142934bb67d2870f82a0c2876b81501c211868
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 147 feedback 147 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 147 180682a0e482def5a64a72a43e1f53feaf1c11605dc58d7b957998964fab8648
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 148 feedback 148 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 148 9225aa7548a3fc1262dff31b2140c9a2042b51d542cd82578e3298d7399478b0
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 149 feedback 149 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 149 4fc666ed74837f9c45c7389c6a76da85dfd0f178211bddb54f7be105a566f74f
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 150 feedback 150 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 150 b3de48dfb26f1e88cdd8c8c7f82dd5bfe1dd9a0ba254baabab3d1c75e70e76a0
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 151 feedback 151 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 151 c53d595f7e52e955061b67cf1d8d699ac8f37dc22ea09e8cae9c6f4a092dd41d
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 152 feedback 152 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 152 90d14ceb48cbba9af862369c97f9ad2cf3e4451981746aeab42b1d23a90bb219
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 153 feedback 153 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 153 709aeaf01d10d6507efc8a5705065d88ce96b681d67ecd6eeb03865a9ed1636c
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 154 feedback 154 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 154 6f76bc4f3d37aa964f5d762e00b827222bc8cc9234229a3f33b5bfc9501669e6
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 155 feedback 155 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 155 d15876c9379ac03de4ebca3896fcad20a4d2df1b1e4de2d4791474b959f92f27
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 156 feedback 156 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 156 3a6b0d78769365a221e59441de723c4b9601ab35acb4c9ca503d8e7efb765f39
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 157 feedback 157 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 157 0f31fa95a01be2b5154cd19ef880fc91c360280ae21cd7c7bf582d7e8e38223b
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 158 feedback 158 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 158 f661ff5f562ee915d370d8b0512d961638a9c767d64316da16b5540851fc8a5b
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 159 feedback 159 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 159 552e9ddcf512c5c66fd2e92eebb09e0ae1ba3d4e1b1d6422109e3004a21b81c0
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 160 feedback 160 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 160 c0f1857c270b9490b614c114f61cbc0d671260d715acbb723df736dc1aa78af9
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 161 feedback 161 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 161 c11c39d52ac6f35e9335359ac22b0aa0f41fabe2a39dcf9e3e96f44ddd522c32
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 162 feedback 162 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 162 bac546912ff81a178dcddf65e17a2d199f6033b6341f9398b11546cb24a98760
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 163 feedback 163 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 163 939802eef8144897c4459c9157bb3668bac9d905dedeb9473b21b1990b1db453
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 164 feedback 164 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 164 bcb6ee7e7c7f1ee892e4023aba77b9a43137ef03d6836d1f9c3f4a7908d1a3ab
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 165 feedback 165 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 165 0d5f8955bebb69e1f96d5341229ad05198d62b49d87080bac521981daae59333
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 166 feedback 166 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 166 c49cec7ee7c4a84464ff791dfb8789c727188f42b17513e1b7994d7f04a7decf
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 167 feedback 167 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 167 227f5ed5bd8e4ce9a0785bc82bc4eab77f364091263077d363237dbddf5f7ba6
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 168 feedback 168 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 168 95e69fcf9516b10c7a9d185d3497427f2635047296d99dc508db5a89f0c38941
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 169 feedback 169 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 169 3cb623ebd0ea6e34c4537711b424f3dd2a39016c231326185924fb29dd2100c5
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 170 feedback 170 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 170 4520b79a9a037888f109714d332460c00012c7ab644ac5314ae8f16675a7eec7
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 171 feedback 171 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 171 da99502ee112ef6103f9210eabdfe9cc2bc65b4e286070aa3ad4c0a1a3c1635a
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 172 feedback 172 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 172 dab8845fc6b6a6335cd85ebe52d90ca5599931cb711584e01dc21ba85b599134
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 173 feedback 173 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 173 6a44fffafa77d05960f2bf2f630567dd5f792a845f33e4295b7f95b1f9d48ef6
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 174 feedback 174 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 174 f822681276b87983253706b2a71b96285cccb5704271a00bc9988e81177e031e
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 175 feedback 175 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 175 d468eb5be1e7ec96bffe1fc7caf58c479d34ba19e2ade0f9a7ce16d61be653ca
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 176 feedback 176 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 176 d3fd06704aee9f38f240348687f12ecf0296ee1585903acfd4027d642ace0064
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 177 feedback 177 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 177 28dbcf69078c2ec2b4a770356e1f33e46033d2e473ee10ca7a43516d588aff05
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 178 feedback 178 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 178 dd3264f6301cd4cf31e5df38d4a10830ada10f664d2dcb5433c6ba9053d0278f
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 179 feedback 179 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+BGRA 179 9c7c5d494666e2fd9becc76a4eee7038d5f6dee00b3944722cc2721138b7dacd
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 180 feedback 180 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+Recorded audio 144000 stereo frames, 1 spatial commands, peak 0.02514734
+Movie SHA-256 cdf0af1257377a358e630c96773b2177a08ca2dee45d4326c336913c1824b025
+Movie /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Course/street-again.mp4, 180 frames at 60 fps, 144000 stereo frames at 48000 Hz
+Stills SHA-256 51a9afcf659958cf0503d85721a02f50b74a5ce7b49af510175470be7d7fb5d7
+Character coating rain 0.0000000 spray 0.0000000 immersion 0.0000000 sheltered 0 water 0.0000000 sediment 0.3400000 drops 0.0000000 exertion 0.0047423 tracks 0 samples 0
+Street runtime workers=18 super=6 tier=0 subdivisions=8 pitch_cm=6.250000
+Physics atmosphere peak 57 moving blocks
+Physics outlets 2 hot, 5400 carrier births, 4957 peak, 1048 contacts, 0 refused, 0 lifted, kg entered/declined/retained/retired 0.028900831 0.000000000 0.000263200 0.000559031 and cooled 16889.010804 J
+Catchments 16714.533 m2 initial 0.000000000 m3 + 0.000000000 direct + 0.000000000 routed, stored 0.000000000 shed 0.000000000 departed 0.000000000 evaporated 0.000000000 balance 0
+Roof flight 0 peak 0 accepted 0 deferred 0 breaks 0 sprays 0 limited, 0.000000000 m3 accepted 0.000000000 airborne 0.000000000 film 0.000000000 channel 0.000000000 roof 0.000000000 other 0.000000000 departed 0.000000000 spray 0.000000000 J of 0.000000000 balance 0
+Moving supports patches 0 pairs 0 held 0 swept 0 displaced 0 extracted 0 admitted 0 m3 work 0 shear 0 launch 0 J reaction 0 0 0 Ns
+Paving m3 initial 0.000000000 received 0.000000000 runoff 0.000000000 stored 0.000000000 mobile 0.000000000 pores 0.000000000 coat 0.000000000 change 0.000000000 evaporated 0.000000000 percolated 0.000000000 drained 0.000000000 overflow 0.000000000 departed 0.000000000 ejected 0.000000000 balance 0.000000000000 shear 0 0.000000000 J
+Physics tick CPU n=360 mean 0.5220 ms p50/p95 histogram 0.52/0.70 ms (5.12 ms cap) peak 1.6800 ms tick 7
+Physics pack CPU excl buffer wait n=180 mean 0.1094 ms p50/p95 histogram 0.07/0.09 ms (5.12 ms cap) peak 4.3260 ms tick 8
+Physics render page wait n=180 mean 0.0010 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0100 ms tick 360
+Physics scene 574 static, 159 driven, 207 linked, 0 peak free, 0 released, 0 births, 0 peak active particles, 0 solid and 0 water contacts, 0 refused releases, 0 denied emissions, 4941 peak fluid words
+Camera cover diverted 0 of 0 approaching drops
+Camera glass taps 0, arrival capacity loss 0
+Camera cover 0 impacts, 0 merges, 0 exits, 0 overflow, 0 retained. Water mm3 in 0.00000 held 0.00000 evaporated 0.00000 out 0.00000. 0 wet pictures peak 0 caps, stamp 0000000000000000
+Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.283055 ms (overlap possible)
+Stock submitted 180 feedback 180 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864 0=3,3 1=3,3 2=3,3 3=3,3 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+Offline GPU durations, whole frames, zero-based indices, no display timing
+Offline GPU submissions 180 sum 13440.894 ms (overlap possible), render 180/13440.894 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+All frames n=180 median 73.856 ms p95 84.400 ms p99 86.073 ms over 1/60 s 180 peak 91.494 ms at frame 0 tick 2 p99.9 91.494 ms total 13440.894 ms
+GPU over 1/30 s 180 of 180, longest run 180 frames starting at frame 0
+Hair stage at peak 4, longest run over 1/60 s 180 frames starting at frame 0
+Hair stage 0 n=0
+Hair stage 1 n=0
+Hair stage 2 n=0
+Hair stage 3 n=0
+Hair stage 4 n=180 median 73.856 ms p95 84.400 ms p99 86.073 ms over 1/60 s 180 peak 91.494 ms at frame 0 tick 2 p99.9 91.494 ms total 13440.894 ms
+Export host Wait for offline render n=180 inclusive ms sum 13529.039 p50 74.248 p95 84.877 max 115.930
+Export host SaintOrra.Render n=180 inclusive ms sum 3337.530 p50 18.267 p95 22.271 max 30.195
+Export host SaintOrra.Tick n=360 inclusive ms sum 1443.857 p50 4.115 p95 4.915 max 6.053
+Export host Steering and rig n=360 inclusive ms sum 1243.867 p50 3.550 p95 4.341 max 4.959
+Export host Contacts and world n=360 inclusive ms sum 194.794 p50 0.533 p95 0.710 max 1.700
+Export host Physics.World.Step n=360 inclusive ms sum 187.345 p50 0.512 p95 0.691 max 1.678
+Export host Physics.Page.Pack n=180 inclusive ms sum 19.687 p50 0.062 p95 0.084 max 4.326
+Export host Lighting.HybridReflections.Encode n=180 inclusive ms sum 5.919 p50 0.029 p95 0.058 max 0.084
+Export host Physics.Street.Step n=8 inclusive ms sum 1.393 p50 0.000 p95 0.904 max 1.390
+Export host Physics.Street.Carriers n=1 inclusive ms sum 1.215 p50 1.215 p95 1.215 max 1.215
+Export host Nell.ColumnTarget n=360 inclusive ms sum 0.297 p50 0.001 p95 0.001 max 0.008
+Export host Physics.Page.Wait n=180 inclusive ms sum 0.168 p50 0.001 p95 0.001 max 0.009
+Export host Nell.ColumnPose n=540 inclusive ms sum 0.148 p50 0.000 p95 0.000 max 0.016
+Export host Physics.Street.Setup n=1 inclusive ms sum 0.143 p50 0.143 p95 0.143 max 0.143
+Export host Nell.Offer n=360 inclusive ms sum 0.119 p50 0.000 p95 0.001 max 0.003
+Export host Physics.Street.Exchange n=1 inclusive ms sum 0.017 p50 0.017 p95 0.017 max 0.017
+Export host Physics.Street.Merge n=1 inclusive ms sum 0.001 p50 0.001 p95 0.001 max 0.001
+Export host Physics.Street.Flux n=1 inclusive ms sum 0.000 p50 0.000 p95 0.000 max 0.000
+Export host Physics.Street.Pressure n=1 inclusive ms sum 0.000 p50 0.000 p95 0.000 max 0.000
+Export host samples retained 3614 of 3614
+Mean street triangles key 681588, moon 759029, camera 464972, clerestory 789668. 0 meshed, slowest restream 0.00 ms
+Reflection and transmission backend software, 980208 triangles, 24694032 resident acceleration bytes, 24567952 uploads in bytes, 16 parcel builds
+Current static occlusion cones in 180 of 180 rebuilt camera plans
+Street camera material calls 14952, plain triangles 54977068, query triangles 28718032
+Immutable 1 m tile bytes 2338272 near, 3328368 far, 96384 plan bytes. Camera 180 builds / 180 uses. 6910 visibility jobs in 180 batches
+Receiver selections 119, shadow draw-list changes 511 of 962 uses
+Rendered 180 at 1280x720 in 27.421s incl. export, GPU median 73.856 ms p95 84.400 ms; Metal 3965.6 MiB process peak sample 9331.1 MiB; position 155.7 6.1 0.0
+Physics layers 272 occupied, 0 storage refusals, 0 peak off page, 0.0000000 J, 0.000263200 kg retained, 0.000000000 kg scoured
+Physics surface selection 272 peak outside guarded lens, 0 peak in-view overflow
+Physics visible charts 32 peak, 0 index entries, 0 peak unbound
+Surface grants 322 town 0 linked 0 released, 50 merged 291 partial. Returned 725 no adhesion 0 local full 0 no family 0 no target 0 invalid. Storage refused 0 material 0 kg 0 J and 0 work records
+Surface all packets 1047 incidents 322 captures, accepted 0.00026320037128 of 0.00195661106294 kg and 153.652186806 of 1194.20180013 J
+Surface carrier Ash 455 incidents 217 captures, accepted 7.8077161376e-05 of 0.000665380568895 kg and 35.3129364424 of 345.451858915 J
+Surface carrier Ember 592 incidents 105 captures, accepted 0.000185123209904 of 0.00129123049405 kg and 118.339250364 of 848.749941215 J
+Surface receiver Limestone 185 incidents 59 captures, accepted 5.0207370287e-05 of 0.00030282670703 kg and 16.6286723339 of 115.926954429 J
+Surface receiver Iron 862 incidents 263 captures, accepted 0.000212993000993 of 0.00165378435591 kg and 137.023514473 of 1078.2748457 J

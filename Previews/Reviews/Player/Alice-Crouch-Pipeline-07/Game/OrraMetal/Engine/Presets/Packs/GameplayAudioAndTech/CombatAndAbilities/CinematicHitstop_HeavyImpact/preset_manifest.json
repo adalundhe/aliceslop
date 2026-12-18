@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CombatAndAbilities/CinematicHitstop_HeavyImpact",
+  "category": "Packs",
+  "domain": "CombatAndAbilities",
+  "title": "Cinematic Hitstop — Visceral Freeze-Frame & Camera Trauma",
+  "summary": "Maximum tactile impact sell: deep 0.015x freeze-frame hitstop up to 340 ms, 1.9x ragdoll recoil, boosted parry spark yields & shockwaves, high-frequency camera trauma shake, and 22 dB HDR audio sidechain ducking on crushing blows.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "combat",
+    "hitstop",
+    "cinematic",
+    "impact",
+    "camera-shake",
+    "game-feel"
+  ],
+  "overridden_modules": [
+    "Audio/dynamic_mix_and_music_config.json",
+    "Camera/camera_director_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/posture_and_clash_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Dramatizes single-player melee impacts; avoid in ultra-fast esports lobbies where freeze-frames disrupt timing."
+  }
+}

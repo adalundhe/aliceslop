@@ -1,0 +1,6 @@
+Recorded and stalled replay commands agree over 360 ticks at caps 1, 3, 30, 67, 68, 240
+Frontier 5 ms tap, bounded spill, cubic engine, linear project and quadratic session passed
+Controls session 73 slots, 316 events, reassigned action, camera, stick, key turn, 10 rejections
+Exact-boundary callback after consume, future input and fresh paused rebase passed
+Quit drained long sessions, capped batches, partial ticks and late recording edges
+Fixed input at 10/30/60/120 Hz, delayed events, focus, camera, backlog and bounds passed

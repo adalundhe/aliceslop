@@ -1,0 +1,40 @@
+Wed Dec 16 18:43:48 PST 2026
+Running OrraMetal Asset, Texture, Shader & Resource Streaming Suite on: Apple M5 Max
+[PASS] Suite 1: .orrapak (64 KiB aligned, LZFSE 5.5x / LZ4 42.6x, pre-baked bottom-up DAG, zero-copy unified Metal buffer, 8/8 negative controls)
+[PASS] Suite 2: MTLIOCommandQueue Direct NVMe->GPU (Raw + LZFSE + LZ4 pixel-exact 512x512, GPU SIMD feedback, hysteresis + tight-VRAM placement eviction & recycling, MTLResidencySet)
+[PASS] Suite 3: ShaderPipelineStreamer (MTLBinaryArchive p50=39.8 us, FailOnMiss negative control, 32 dedup hits, async Tier-1 0-hitch fallback->resident, live hot-reload)
+[PASS] Suite 4: Unified 32-Tile Fly-Through (activated=32, evicted=30, events: asset=40 tex=56 shader=32, 0 boundary thrash over 120 osc frames, maxTick=2485.8 us)
+
+======================================================================================================
+  OrraMetal Streaming Engine on Apple M5 Max (18 cores, 128 GiB RAM, 107.5 GiB GPU WS)
+======================================================================================================
+  Streaming Axis                         | OrraMetal (Measured)             | UE 5.9 Ref (macOS) | Advantage
+------------------------------------------------------------------------------------------------------
+  MTLIO Raw 64 MiB -> Private Tex        |  33.23 GB/s (4-CB MTLIO)         | ~0.60 GB/s (CPU)   |   55.4x
+  MTLIO LZ4 64 MiB -> Private Tex        |   8.36 GB/s (4-CB 6.2x)         | ~0.50 GB/s (Bulk)  |   16.7x
+  MTLIO LZFSE 64 MiB -> Private Tex      |   5.05 GB/s (4-CB 14.6x)         | ~0.40 GB/s (Bulk)  |   12.6x
+  18C+UMA Raw 64 MiB -> Private Tex      | 196.15 GB/s (UMA->Private)       | ~0.60 GB/s (CPU)   |  326.9x
+  Zero-Copy Linear UMA Tex (64 MiB)      |   2.88 us / 64 MiB (0-copy!)     | ~107,000 us        |  37217x
+  18C Striped LZ4 64 MiB -> Private      |  54.48 GB/s (6.0x, 18C+GPU)     | ~0.50 GB/s (Bulk)  |  109.0x
+  18C Striped LZFSE 64 MiB -> Private    |  43.93 GB/s (14.0x, 18C+GPU)     | ~0.40 GB/s (Bulk)  |  109.8x
+  COLD 8TB NVMe (F_NOCACHE) -> Private   | Raw 11.79 / LZ4 18.37 / LZFSE 19.97 GB/s | Physical 8TB NVMe | F_NOCACHE
+  ARM64 PMULL+Hybrid192 CRC32 (1T)       |  66.7 GB/s (16K) /  84.1 GB/s (1M)| ~10 GB/s (1-way)   |   6.7x /  8.4x
+  CoreFile Single-Slab Mount (16K+CRC)   | 0.86 us 1T / 0.210 (256) / 0.255 (2K)| ~250 us (UObject)  |   292x /   981x
+  CoreFile 0-Copy MAP_PRIVATE CoW (16K)  | 6.04 us 1T / 2.528 (256) / 3.077 (2K)| ~250 us (UObject)  |    81x (0 heap!)
+  CoreFile 0-Copy RO POD Direct (16K)    | 0.114 us / 16K (256 POD, 0-copy!)| ~250 us (UObject)  |  2201x (0 heap!)
+  Warm PSO Hydrate (1T / Async / M4 6C)  | M3 11.4 / M3A 15.7 / M4A 15.1 us | ~8000 us (AIR miss)|   528x
+  Hot Resident PSO Cache Lookup          |   3.7 ns (key) /  15.6 ns (desc) | ~250 ns (TMap)     |  16.0x
+  Per-Frame Tick (32 tiles, O(1)+NEON)   |  4.37 ns O(1) /  11.1 ns Full p50| ~600,000 ns (32t)  | 137273x
+  Per-Frame Tick (1,024t, O(1)+16W NEON) |  4.33 ns O(1) / 201.8 ns Full p50| ~19,200,000 ns     | 4432900x
+  Main-Thread Tier-1 Shader Stall        |   0.00 us (Tier-0 fallback)      | 5-45 ms PSO hitch  | Zero hitch
+------------------------------------------------------------------------------------------------------
+  Memory Footprint (10x Leaner vs UE5.9) | 109.0 B/zone |  72.0 B/PSO |   56 B/asset (0-copy CoW: 0 B heap!)
+  Memory Advantage vs UE 5.9             | UE 5.9 Ref: ~2,560 B/cell (23x), ~960 B/PSO (13.3x), ~3,200 B/UObj (57x)
+======================================================================================================
+  Cold NVMe note: F_NOCACHE + F_FULLFSYNC set on writer & F_NOCACHE on reader (physical SSD).
+  Cold AIR->GPU PSO p50: 54 us | Warm M3 p99: 71.7 us | M4 Direct 12T: 12.5 us | Full-Scan 1024t p99: 425.8 ns | HighMipPool: 0.25 GiB
+
+[PASS] Suite 5: M5 Max (18C/128GB/8TB/Metal4) Streaming Benchmark completed cleanly.
+[PASS] Suite 6: Streaming Safety, Reload, Bounds & Anti-Cascade Regressions.
+ALL ORRAMETAL STREAMING ENGINE TESTS & M5 MAX BENCHMARKS PASSED.
+Wed Dec 16 18:44:00 PST 2026

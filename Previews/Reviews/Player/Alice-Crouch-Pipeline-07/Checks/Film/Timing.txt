@@ -1,0 +1,4 @@
+Player route requests 001 committed 001 hip 55.6..84.9 cm speed 208.0 cm/s end 1129.56 0.00 0.00
+Movie SHA-256 a34768d9342b531532c12f4095c12a220f1fca3d8b6cce1af19db6b9727c0f58
+GPU over 1/30 s 667 of 840, longest run 129 frames starting at frame 709
+Rendered 840 at 1920x1080 in 66.886s incl. export, GPU median 36.331 ms p95 41.842 ms; Metal 2568.7 MiB process peak sample 5361.7 MiB; position 1129.6 0.0 0.0

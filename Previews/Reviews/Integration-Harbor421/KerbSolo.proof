@@ -1,0 +1,4 @@
+Saint Orra build dcdd39bd4abc0e45d7730a3ccd629d9328451e822dab9cc3e735f091f8879e9c shot fb46cd70ac220d28d2d9bfffc66dfb3795b4a7646313dedc5d5e033f71319405 take dc3ff57bc07d8d30d9c7e94fcd01ce2277ac9194a371e24707425839b5b26318
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--climate": "104", "--frames": 360, "--player-route": "kerb", "--rays": "software", "--width": 1920, "--yaw": "3.1415926"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  111 assets
+Movie SHA-256 ca9698fd3bbd122f00384753b7e2e872d95675dca2773d96efbb8db24dccc93e
+Previews/Reviews/Integration-Harbor421/KerbSolo.mp4  1920 × 1080 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.08858

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "streaming_heap_bytes": 8388608,
+  "defrag_copy_budget_bytes": 16384,
+  "physics_rigid_hz": 60,
+  "combat_hz": 60,
+  "animation_ik_hz": 60,
+  "visibility_placement_hz": 30,
+  "fluid_gas_hz": 15,
+  "htn_ai_hz": 10,
+  "environment_weather_hz": 5
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "cell_size_m": 1024,
+  "grid_cells_x": 16,
+  "grid_cells_y": 16,
+  "hlod_max_levels": 4,
+  "hlod_base_switch_dist_cm": 120000.0,
+  "max_traversal_speed_mps": 38.0,
+  "total_memory_budget_mb": 768.0,
+  "total_io_budget_mb_per_sec": 512.0,
+  "dynamic_reserve_mb": 64.0,
+  "rings": {
+    "near": {
+      "radius_cells": 1,
+      "memory_budget_mb": 320.0,
+      "io_budget_mb_per_sec": 224.0
+    },
+    "mid": {
+      "radius_cells": 3,
+      "memory_budget_mb": 224.0,
+      "io_budget_mb_per_sec": 144.0
+    },
+    "far": {
+      "radius_cells": 5,
+      "memory_budget_mb": 144.0,
+      "io_budget_mb_per_sec": 96.0
+    },
+    "vista": {
+      "radius_cells": 7,
+      "memory_budget_mb": 80.0,
+      "io_budget_mb_per_sec": 48.0
+    }
+  }
+}

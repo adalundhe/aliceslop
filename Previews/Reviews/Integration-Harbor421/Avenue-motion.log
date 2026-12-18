@@ -1,0 +1,12 @@
+/Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-Harbor421/Avenue-again  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.745   0.394    2.288     1.577    2.488        75   1.657       0.14
+right        0.786   0.617    2.731     2.184    3.491         1   1.828       0.70
+upper        1.130   0.190    1.100     0.919    1.891        68   1.146       0.00
+bridge       0.753   0.315    2.858     1.362    1.991        82   1.921       0.00
+/Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-Harbor421/Avenue-again.mp4  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.746   0.365    2.159     1.437    2.196         1   1.623       0.07
+right        0.753   0.561    2.602     2.051    3.202         1   1.783       0.56
+upper        0.795   0.198    0.992     0.806    1.671        68   1.063       0.21
+bridge       0.724   0.335    2.837     1.318    1.933        82   1.923       0.00

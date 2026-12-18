@@ -1,0 +1,12 @@
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Mortar/held  8 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.156   0.258    1.435     1.459    1.737         1   4.514       0.00
+right        0.155   0.317    1.204     1.381    1.652         7   3.635       0.00
+upper        0.335   1.921    5.339     4.906    6.369         1   3.761       0.00
+bridge       0.247   0.236    1.043     1.208    1.399         3   1.992       0.00
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Mortar/single  8 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.189   0.480    2.575     2.552    3.564         1   5.426       0.00
+right        0.166   0.408    1.911     1.989    2.684         1   4.374       0.00
+upper        0.387   1.917    5.581     5.126    6.954         1   3.917       0.00
+bridge       0.257   0.592    2.653     2.445    3.121         7   2.362       0.00

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "gobo_tex_dim": 512,
+  "volumetric_raymarch_steps": 64,
+  "enable_barn_doors": true,
+  "enable_volumetric_gobos": true
+}

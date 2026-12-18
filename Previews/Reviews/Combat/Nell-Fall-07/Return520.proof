@@ -1,0 +1,4 @@
+Saint Orra build 22d34c803486199b6bc2b5c36ce061ad566c9ae4d777f78bef5ddffdb780eefc shot ea37ac048db91ee5be2c4bff706965d74afe3c467845e1c787342e3fc3e5fef2 take 42cb3a1ce5d29cdf82e7e63c4b2d98e3b7384ebfba6cc82703daedb58dc2dc78
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--bake": "5f61b7fa3b0adcb0bfe51dde05f465e4abb2b8782c74f312fa9ee3620105413b", "--contact-trace": true, "--lighting": "hybrid", "--player-route": "return", "--rays": "software", "--width": 1920, "--yaw": "2.74", "--zoom": "1.10"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  211 assets
+Movie SHA-256 095f5c26766aaa9c5d54f9299d52291ecb12979c7037f1850dbe8b72f69cf24e
+Saved/OrraMetal/Review/Return520.mp4  1920 × 1080 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.07076

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_history_entries": 256,
+  "initial_cvar_capacity": 128,
+  "initial_command_capacity": 64,
+  "max_string_cvar_bytes": 127
+}

@@ -1,0 +1,628 @@
+--- a/Engine/Camera/CinemaFrontier/MultiElementLensOptics.hpp
++++ b/Engine/Camera/CinemaFrontier/MultiElementLensOptics.hpp
+@@ -11,6 +11,7 @@
+ #include <stdexcept>
+ #include <cstdint>
+ #include <limits>
++#include <numeric>
+ #include <simd/simd.h>
+ #include <span>
+ #include <string>
+@@ -1389,6 +1390,9 @@
+ //   Engine/Config/Camera/CinemaFrontier/multi_element_lens_optics_config.json
+ // ============================================================================
+ struct MultiElementLensOpticsConfig {
++	static constexpr float minVeilSigmaFraction = .025f;
++	static constexpr float maxVeilSigmaFraction = .5f;
++	static constexpr float defaultVeilSigmaFraction = .068f;
+ 	uint32_t schemaVersion = 1u;
+ 
+ 	// Zero arbitrary hard caps: configurable upward limits
+@@ -1419,7 +1423,7 @@
+ 	bool enableVeilingGlare = true;
+ 	float veilingGlareStrength = 0.14f;
+ 	float veilingGlareThreshold = 1.2f;
+-	float veilingGlareSigmaFraction = .068f;
++	float veilingGlareSigmaFraction = MultiElementLensOpticsConfig::defaultVeilSigmaFraction;
+ 
+ 	bool enableAnamorphicStreaks = false;
+ 	float anamorphicStreakStrength = 0.35f;
+@@ -1512,7 +1516,8 @@
+ 			cfg.enableVeilingGlare = g.requireBool( "enable_veiling_glare" );
+ 			cfg.veilingGlareStrength = g.requireFloat( "veiling_glare_strength", 0.0f, 4.0f );
+ 			cfg.veilingGlareThreshold = g.requireFloat( "veiling_glare_threshold", 0.05f, 100.0f );
+-			cfg.veilingGlareSigmaFraction = g.requireFloat( "veiling_glare_sigma_fraction", .025f, .5f );
++			cfg.veilingGlareSigmaFraction =
++				g.requireFloat( "veiling_glare_sigma_fraction", minVeilSigmaFraction, maxVeilSigmaFraction );
+ 			cfg.enableAnamorphicStreaks = g.requireBool( "enable_anamorphic_streaks" );
+ 			cfg.anamorphicStreakStrength = g.requireFloat( "anamorphic_streak_strength", 0.0f, 4.0f );
+ 			const auto tint = g.requireVec3( "anamorphic_streak_tint_rgb", 0.0f, 4.0f );
+@@ -1554,7 +1559,7 @@
+ 	float ghostThreshold = 1.4f;
+ 	float veilingGlareStrength = 0.14f;
+ 	float veilingGlareThreshold = 1.2f;
+-	float veilingGlareSigmaFraction = .068f;
++	float veilingGlareSigmaFraction = MultiElementLensOpticsConfig::defaultVeilSigmaFraction;
+ 	float anamorphicStreakStrength = 0.0f;
+ 	simd_float3 anamorphicStreakTintRgb = simd_make_float3( 0.35f, 0.78f, 1.0f );
+ 	uint32_t frameIndex = 0u;
+@@ -1606,6 +1611,27 @@
+ 	return std::clamp( std::min( w, h ) / 64u, 1u, 8u );
+ }
+ 
++// Each linear transfer contributes d(1-d) to the axis variance in
++// units of the destination lattice, where d is the fractional tap phase.
++// On a regular sensor the phases repeat over a reduced integer ratio.
++// Removing the average contribution keeps one supported optical width
++// across the gate, even on small and non-divisible views.
++inline float veilKernelSigma( float fraction, uint32_t gate, uint32_t pixels, uint32_t quarter, uint32_t eighth,
++							  uint32_t pitch ) noexcept {
++	const auto tent = []( uint32_t a, uint32_t b, bool centred ) {
++		const auto period = std::gcd( a, b );
++		const auto n = b / period;
++		const bool halfShift = ( ( a / period ) & 1u ) != ( centred && ( n & 1u ) );
++		return 1. / 6. + ( halfShift ? 1. / 12. : -1. / 6. ) / ( double( n ) * n );
++	};
++	const double perPixel = double( quarter ) / ( double( pixels ) * pitch );
++	const double step = double( quarter ) / ( double( eighth ) * pitch );
++	const double blur = perPixel * fraction * gate;
++	const double reconstruction = tent( 1u, pitch, false ) + tent( quarter, eighth * pitch, false ) +
++								  step * step * tent( eighth, pixels, true );
++	return float( std::sqrt( std::max( 0., blur * blur - reconstruction ) ) );
++}
++
+ struct MultiElementLensGpuPacket {
+ 	MultiElementLensPrefilterUniforms prefilter{};
+ 	MultiElementLensUniforms uniforms{};
+@@ -1901,6 +1927,18 @@
+ 
+ 	// Keep the configured capacity separate from the currently published table.
+ 	// A new setting can shrink and later grow again without exposing retired pairs.
++	// The grid is allocated for one physical gate. A stale packet must not
++	// drive a different threadgroup size or sample another gate after resize.
++	bool acceptsVeil( const MultiElementLensGpuPacket& pkt ) const noexcept {
++		const auto& u = pkt.uniforms;
++		return !( u.activeFlags & kLensFlagVeilingGlare ) ||
++			   ( u.width == width_ && u.height == height_ && pkt.prefilter.dstWidth == quarterW_ &&
++				 pkt.prefilter.dstHeight == quarterH_ &&
++				 u.sampling.z == float( veilPitch( quarterW_, quarterH_ ) ) &&
++				 u.sampling.y >= MultiElementLensOpticsConfig::minVeilSigmaFraction &&
++				 u.sampling.y <= MultiElementLensOpticsConfig::maxVeilSigmaFraction );
++	}
++
+ 	bool acceptsGhosts( const MultiElementLensGpuPacket& pkt ) const noexcept {
+ 		return !( pkt.uniforms.activeFlags & kLensFlagPairwiseGhosts ) ||
+ 			   ( pkt.uniforms.ghostPairCount <= residentGhosts_ &&
+@@ -1914,6 +1952,8 @@
+ 		if ( enc == nil || !pkt.needsQuarterPass ) {
+ 			return;
+ 		}
++		if ( !acceptsVeil( pkt ) )
++			throw std::invalid_argument( "Incompatible optical scatter grid" );
+ 		if ( !acceptsGhosts( pkt ) )
+ 			throw std::invalid_argument( "Unpublished ghost pairs" );
+ 		encodePrefilter( enc, pkt, texHdrIn, texDepthIn );
+@@ -1933,6 +1973,8 @@
+ 		if ( cmd == nil || texHdrIn == nil || texDepthIn == nil || texOut == nil ) {
+ 			return;
+ 		}
++		if ( !acceptsVeil( pkt ) )
++			throw std::invalid_argument( "Incompatible optical scatter grid" );
+ 		if ( !acceptsGhosts( pkt ) )
+ 			throw std::invalid_argument( "Unpublished ghost pairs" );
+ 		id<MTLComputeCommandEncoder> enc =
+@@ -1976,7 +2018,9 @@
+ 	// The gathering, horizontal and vertical dispatches use two disjoint
+ 	// film-plane textures on the existing placement heap. Limit hazards to
+ 	// this chain so quarter bokeh and halation can issue independently.
+-	void encodeVeil( id<MTLComputeCommandEncoder> enc, const MultiElementLensGpuPacket& pkt ) const noexcept {
++	void encodeVeil( id<MTLComputeCommandEncoder> enc, const MultiElementLensGpuPacket& pkt ) const {
++		if ( !acceptsVeil( pkt ) || !( pkt.uniforms.activeFlags & kLensFlagVeilingGlare ) )
++			throw std::invalid_argument( "Inactive or incompatible optical scatter grid" );
+ 		const auto w = flux_.width, h = flux_.height;
+ 		const auto& u = pkt.uniforms;
+ 		const uint32_t pitch = uint32_t( u.sampling.z );
+@@ -1991,8 +2035,8 @@
+ 		[enc setComputePipelineState:psoVeilIntegrate_];
+ 		for ( uint32_t vertical = 0u; vertical < 2u; ++vertical ) {
+ 			const float sigma =
+-				u.sampling.y * float( std::min( u.width, u.height ) ) / float( pitch ) *
+-				( vertical ? float( quarterH_ ) / float( u.height ) : float( quarterW_ ) / float( u.width ) );
++				veilKernelSigma( u.sampling.y, std::min( u.width, u.height ), vertical ? u.height : u.width,
++								 vertical ? quarterH_ : quarterW_, vertical ? eighthH_ : eighthW_, pitch );
+ 			id<MTLResource> needing[] = { flux_, scattering_ };
+ 			[enc memoryBarrierWithResources:needing count:2];
+ 			[enc setBytes:&sigma length:sizeof( sigma ) atIndex:0];
+@@ -2006,6 +2050,8 @@
+ 	}
+ 
+ 	void encodeGhostsAndGlare( id<MTLComputeCommandEncoder> enc, const MultiElementLensGpuPacket& pkt ) const {
++		if ( !acceptsVeil( pkt ) )
++			throw std::invalid_argument( "Incompatible optical scatter grid" );
+ 		if ( !acceptsGhosts( pkt ) )
+ 			throw std::invalid_argument( "Unpublished ghost pairs" );
+ 		if ( pkt.uniforms.activeFlags & kLensFlagVeilingGlare )
+--- a/Engine/Camera/CinemaFrontier/MultiElementLensOptics.metal
++++ b/Engine/Camera/CinemaFrontier/MultiElementLensOptics.metal
+@@ -53,22 +53,24 @@
+ // The quarter pass has already sanitized the incoming scene and bounded
+ // its linear RGB. Ghost and bokeh taps share that immutable texture.
+ // Soft highlight knee extraction for pairwise (i,j) ghosts and veiling glare
++inline float highlightKnee( float threshold ) { return max( threshold * 0.35f, 1e-4f ); }
++
+ inline float3 highlightFlux( float3 c, float threshold ) {
+ 	const float peak = max( c.r, max( c.g, c.b ) );
+-	const float knee = max( threshold * 0.35f, 1e-4f );
++	const float knee = highlightKnee( threshold );
+ 	float soft = clamp( peak - threshold + knee, 0.0f, 2.0f * knee );
+ 	soft = ( soft * soft ) / ( 4.0f * knee );
+ 	const float gain = max( soft, peak - threshold ) / max( peak, 1e-4f );
+ 	return c * max( gain, 0.0f );
+ }
+ 
++inline float3 irisSample( texture2d<half, access::sample> src, sampler linear, float2 uv, float gain ) {
++	return all( uv >= 0.f ) && all( uv <= 1.f ) ? float3( src.sample( linear, uv ).rgb ) * gain : float3( 0.f );
++}
++
+ inline float3 extractBrightFlux( texture2d<half, access::sample> texSrc, sampler linSampler, float2 uv,
+ 								float exposureGain, float threshold ) {
+-	if ( uv.x < 0.0f || uv.x > 1.0f || uv.y < 0.0f || uv.y > 1.0f ) {
+-		return float3( 0.0f );
+-	}
+-	const float3 c = float3( texSrc.sample( linSampler, uv ).rgb ) * exposureGain;
+-	return highlightFlux( c, threshold );
++	return highlightFlux( irisSample( texSrc, linSampler, uv, exposureGain ), threshold );
+ }
+ 
+ // Concentric inner 4-tap ring (r = 0.48) and outer 8-tap ring (r = 0.90) unit directions (0 GPU trig!)
+@@ -344,6 +346,10 @@
+ 	if ( any( at >= span ) ) return;
+ 	const int2 stepAxis = vertical ? int2( 0, 1 ) : int2( 1, 0 );
+ 	const int left = at[vertical], right = span[vertical] - 1 - left;
++	if ( sigma <= 0.f ) {
++		outputField.write( inputField.read( gid ), gid );
++		return;
++	}
+ 	const int radius = int( ceil( 4.f * sigma ) );
+ 	const float decay = -.5f / ( sigma * sigma );
+ 	float sum = 1.f;
+@@ -402,17 +408,20 @@
+ 			const float invAnam = 1.0f / max( gp.geom0.z, 1.0f );
+ 			const float2 stepScale = float2( ( radUv * invAnam ) / aspect, radUv );
+ 
+-			float3 irisFlux =
+-				( lens_frontier_detail::extractBrightFlux( texQuarterColorCoc, linSampler,
+-														   srcCenter + lens_frontier_detail::kGhostIris3[0] * stepScale,
+-														   expGain, gThresh ) +
+-				  lens_frontier_detail::extractBrightFlux( texQuarterColorCoc, linSampler,
+-														   srcCenter + lens_frontier_detail::kGhostIris3[1] * stepScale,
+-														   expGain, gThresh ) +
+-				  lens_frontier_detail::extractBrightFlux( texQuarterColorCoc, linSampler,
+-														   srcCenter + lens_frontier_detail::kGhostIris3[2] * stepScale,
+-														   expGain, gThresh ) ) *
+-				float( ( 1.0f / 3.0f ) * ( 1.0f + gp.meta.z ) );
++			// No tap can contribute if the largest channel in the whole footprint
++			// lies below the start of the soft knee.
++			const float3 a = lens_frontier_detail::irisSample( texQuarterColorCoc, linSampler,
++				srcCenter + lens_frontier_detail::kGhostIris3[0] * stepScale, expGain );
++			const float3 b = lens_frontier_detail::irisSample( texQuarterColorCoc, linSampler,
++				srcCenter + lens_frontier_detail::kGhostIris3[1] * stepScale, expGain );
++			const float3 c = lens_frontier_detail::irisSample( texQuarterColorCoc, linSampler,
++				srcCenter + lens_frontier_detail::kGhostIris3[2] * stepScale, expGain );
++			const float3 peak = max( max( a, b ), c );
++			if ( all( peak - gThresh + lens_frontier_detail::highlightKnee( gThresh ) <= 0.f ) )
++				continue;
++			const float3 irisFlux = ( lens_frontier_detail::highlightFlux( a, gThresh ) +
++				lens_frontier_detail::highlightFlux( b, gThresh ) + lens_frontier_detail::highlightFlux( c, gThresh ) ) *
++				( ( 1.f / 3.f ) * ( 1.f + gp.meta.z ) );
+ 			accum = fma( irisFlux, float3( gp.spectralTint.xyz ) * ( gIntensity * vig ), accum );
+ 		}
+ 	}
+--- a/tests/CinemaCameraFrontierTest.mm
++++ b/tests/CinemaCameraFrontierTest.mm
+@@ -91,6 +91,25 @@
+ 	}
+ }
+ 
++// Include readbacks, setup, warmup and every dispatch in this fixture.
++struct SubmissionTotals {
++	unsigned count = 0;
++	double elapsedMs = 0.;
++	~SubmissionTotals() {
++		std::printf( "Fixture GPU submissions %u sum %.6f ms\n", count, elapsedMs );
++	}
++};
++
++void submitAndWait( id<MTLCommandBuffer> cmd ) {
++	static SubmissionTotals cost;
++	[cmd commit];
++	[cmd waitUntilCompleted];
++	need( cmd.status == MTLCommandBufferStatusCompleted, "Camera submission failed", cmd.error );
++	need( cmd.GPUStartTime > 0. && cmd.GPUEndTime >= cmd.GPUStartTime, "Invalid GPU timestamps" );
++	++cost.count;
++	cost.elapsedMs += ( cmd.GPUEndTime - cmd.GPUStartTime ) * 1000.;
++}
++
+ bool nearF( double a, double b, double tol = 1e-4 ) noexcept {
+ 	return std::isfinite( a ) && std::isfinite( b ) && std::abs( a - b ) <= tol;
+ }
+@@ -173,8 +192,7 @@
+ 		  destinationBytesPerRow:bpr
+ 		destinationBytesPerImage:total];
+ 	[blit endEncoding];
+-	[cmd commit];
+-	[cmd waitUntilCompleted];
++	submitAndWait( cmd );
+ 	need( cmd.status == MTLCommandBufferStatusCompleted, "Texture readback failed", cmd.error );
+ 	return staging;
+ }
+@@ -182,8 +200,7 @@
+ template <class Fn> double measureGpuMs( id<MTLCommandQueue> queue, Fn&& encodeFn ) {
+ 	id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 	encodeFn( cmd );
+-	[cmd commit];
+-	[cmd waitUntilCompleted];
++	submitAndWait( cmd );
+ 	need( cmd.status == MTLCommandBufferStatusCompleted, "Timed GPU command buffer failed", cmd.error );
+ 	return ( cmd.GPUEndTime - cmd.GPUStartTime ) * 1000.0;
+ }
+@@ -382,8 +399,7 @@
+ 	[enc setTexture:out atIndex:2];
+ 	[enc dispatchThreads:MTLSizeMake( 4, 4, 1 ) threadsPerThreadgroup:MTLSizeMake( 4, 4, 1 )];
+ 	[enc endEncoding];
+-	[cmd commit];
+-	[cmd waitUntilCompleted];
++	submitAndWait( cmd );
+ 	need( cmd.status == MTLCommandBufferStatusCompleted, "Prefilter command failed", cmd.error );
+ 	[out getBytes:output
+ 		bytesPerRow:sizeof( output[0] )
+@@ -434,8 +450,7 @@
+ 		[in replaceRegion:region mipmapLevel:0 withBytes:ramp.data() bytesPerRow:pitch];
+ 		auto command = [queue commandBuffer];
+ 		pipeline.encodeStandalone( command, packet, in, out );
+-		[command commit];
+-		[command waitUntilCompleted];
++		submitAndWait( command );
+ 		need( command.status == MTLCommandBufferStatusCompleted, "Standalone transfer failed", command.error );
+ 		[out getBytes:result.data() bytesPerRow:pitch fromRegion:region mipmapLevel:0];
+ 	};
+@@ -493,8 +508,7 @@
+ 				  destinationBytesPerRow:haloPitch
+ 				destinationBytesPerImage:edge * haloPitch];
+ 			[blit endEncoding];
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			need( cmd.status == MTLCommandBufferStatusCompleted, "Halo readback failed", cmd.error );
+ 			const uint32_t* pixels = static_cast<const uint32_t*>( read.contents );
+ 			// RG11B10 has unsigned floats with a 5-bit exponent and 6/6/5 fraction bits.
+@@ -626,8 +640,7 @@
+ 	[pass setBuffer:bytes offset:0 atIndex:0];
+ 	[pass dispatchThreads:MTLSizeMake( n, 1, 1 ) threadsPerThreadgroup:MTLSizeMake( 128, 1, 1 )];
+ 	[pass endEncoding];
+-	[command commit];
+-	[command waitUntilCompleted];
++	submitAndWait( command );
+ 	need( command.status == MTLCommandBufferStatusCompleted, "Format check failed", command.error );
+ 	const auto values = static_cast<const uint16_t*>( bytes.contents );
+ 	unsigned wrong = 0;
+@@ -804,8 +817,7 @@
+ 		[enc dispatchThreadgroups:MTLSizeMake( kTW / 16u, kTH / 16u, 1u )
+ 			threadsPerThreadgroup:MTLSizeMake( 16u, 16u, 1u )];
+ 		[enc endEncoding];
+-		[cmd commit];
+-		[cmd waitUntilCompleted];
++		submitAndWait( cmd );
+ 		need( cmd.status == MTLCommandBufferStatusCompleted, "Scene render failed", cmd.error );
+ 	};
+ 
+@@ -852,8 +864,7 @@
+ 					  "No optical dose" );
+ 				auto cmd = [queue commandBuffer];
+ 				lensPipe512.encodeStandalone( cmd, packet, texHdr512, texDepth512, texOut512 );
+-				[cmd commit];
+-				[cmd waitUntilCompleted];
++				submitAndWait( cmd );
+ 				need( cmd.status == MTLCommandBufferStatusCompleted, "High light pass failed", cmd.error );
+ 				auto image = readbackTex2D( gpu, queue, texOut512, 8u );
+ 				const double expected = radiance + veil * std::max( 0.f, radiance - ctx.veilingGlareThreshold );
+@@ -899,8 +910,7 @@
+ 				buildMultiElementLensGpuPacket( cooke, fit, 0u, kTW, kTH, ctx );
+ 			id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 			lensPipe512.encodeStandalone( cmd, pkt, texHdr512, texDepth512, texOut512 );
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			need( cmd.status == MTLCommandBufferStatusCompleted, "LoCA pass failed", cmd.error );
+ 
+ 			id<MTLBuffer> rb = readbackTex2D( gpu, queue, texOut512, 8u );
+@@ -973,8 +983,7 @@
+ 			const auto packet = buildMultiElementLensGpuPacket( lens, calibration, 0u, kTW, kTH, ctx );
+ 			id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 			lensPipe512.encodeStandalone( cmd, packet, texHdr512, texDepth512, texOut512 );
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			need( cmd.status == MTLCommandBufferStatusCompleted, "Lens subpixel sampling failed" );
+ 			const auto sample = readPx512( readbackTex2D( gpu, queue, texOut512, 8u ), 379u, 256u );
+ 			need( sample.y == 0.f && sample.z == 0.f, "Lateral shift changed untargeted channels" );
+@@ -1022,8 +1031,7 @@
+ 				buildMultiElementLensGpuPacket( lens, fit, 0u, kTW, kTH, ctx );
+ 			id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 			lensPipe512.encodeStandalone( cmd, pkt, texHdr512, texDepth512, texOut512 );
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			id<MTLBuffer> rb = readbackTex2D( gpu, queue, texOut512, 8u );
+ 
+ 			// Center average (r <= 3 px) vs outer bokeh caustic rim (r in [17, 22] px around 0.90*22 = 19.8 px)
+@@ -1107,8 +1115,7 @@
+ 			buildMultiElementLensGpuPacket( cooke, fitCooke, 0u, kTW, kTH, ctxCe );
+ 		id<MTLCommandBuffer> cmdCe = [queue commandBuffer];
+ 		lensPipe512.encodeStandalone( cmdCe, pktCe, texHdr512, texDepth512, texOut512 );
+-		[cmdCe commit];
+-		[cmdCe waitUntilCompleted];
++		submitAndWait( cmdCe );
+ 		id<MTLBuffer> rbCe = readbackTex2D( gpu, queue, texOut512, 8u );
+ 		const uint32_t cx = uint32_t( 0.86f * kTW );
+ 		const uint32_t cy = kTH / 2u;
+@@ -1153,8 +1160,14 @@
+ 				  lensPipe512.uploadGhostPairs( ghosts ) && lensPipe512.acceptsGhosts( tableCheck ),
+ 			  "Lost the registered limit or retained a rejected pair while changing lenses" );
+ 
+-		auto runGhostPass = [&]( bool enGhosts, bool enVeil ) -> id<MTLBuffer> {
+-			MultiElementLensSceneContext ctx{};
++		auto runGhostPass = [&]( bool enGhosts, bool enVeil, const char* trial = nullptr ) -> id<MTLBuffer> {
++			ConfigRegistry settings( base );
++			if ( trial )
++				settings.setEngineOverrideJson( "Camera/CinemaFrontier/MultiElementLensOptics", trial );
++			const auto optics = MultiElementLensOpticsConfig::loadDefaultConfig( settings );
++			need( bool( optics ), "Invalid veiling profile" );
++			auto ctx = MultiElementLensSceneContext::fromConfig( *optics.value() );
++			ctx.enableAnamorphicStreaks = false;
+ 			ctx.focusDistanceM = 3.5f;
+ 			ctx.enableDofBokeh = false;
+ 			ctx.enableLoCA = false;
+@@ -1172,8 +1185,7 @@
+ 				cooke, fit, enGhosts ? static_cast<uint32_t>( ghosts.size() ) : 0u, kTW, kTH, ctx );
+ 			id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 			lensPipe512.encodeStandalone( cmd, pkt, texHdr512, texDepth512, texOut512 );
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			need( cmd.status == MTLCommandBufferStatusCompleted, "Ghost pass failed", cmd.error );
+ 			return readbackTex2D( gpu, queue, texOut512, 8u );
+ 		};
+@@ -1221,7 +1233,23 @@
+ 		};
+ 		const auto blur = measureSpread( rbVeil, rbOff, double( sp.p1 ) * kTW, double( sp.p2 ) * kTH,
+ 										 sp.color0.x, sp.color0.y, 1., .22 );
+-		need( blur > 0., "Missing lens scatter" );
++		auto impulse = [&]( const char* profile ) {
++			const auto response = runGhostPass( false, true, profile );
++			return measureSpread( response, rbOff, double( sp.p1 ) * kTW, double( sp.p2 ) * kTH, sp.color0.x,
++								  sp.color0.y, 1., .22 );
++		};
++		const double narrow = impulse( R"({"ghosts_and_glare":{"veiling_glare_sigma_fraction":0.039}})" );
++		const double middle = impulse( R"({"ghosts_and_glare":{"veiling_glare_sigma_fraction":0.055}})" );
++		need( std::abs( blur / kTH - .068 ) < .002 && std::abs( narrow / kTH - .039 ) < .002 &&
++				  std::abs( middle / kTH - .055 ) < .002,
++			  "Registered optical spread did not reach the film" );
++		for ( auto bad : { R"({"ghosts_and_glare":{"veiling_glare_sigma_fraction":0.024}})",
++						   R"({"ghosts_and_glare":{"veiling_glare_sigma_fraction":0.501}})" } ) {
++			ConfigRegistry invalid( base );
++			invalid.setEngineOverrideJson( "Camera/CinemaFrontier/MultiElementLensOptics", bad );
++			need( !MultiElementLensOpticsConfig::loadDefaultConfig( invalid ),
++				  "Accepted invalid optical spread" );
++		}
+ 		float peakGhostLum = 0.0f;
+ 		simd_float3 peakGhostRgb = simd_make_float3( 0.0f, 0.0f, 0.0f );
+ 		float maxOffLum = 0.0f;
+@@ -1293,8 +1321,7 @@
+ 				kColorPipelineLinearBypass, sens, hncs, film, kTW, kTH, sctx );
+ 			id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 			sensPipe512.encodeStandalone( cmd, pkt, texHdr512, texOut512 );
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			id<MTLBuffer> rb = readbackTex2D( gpu, queue, texOut512, 8u );
+ 
+ 			double sum = 0.0, sumSq = 0.0;
+@@ -1338,8 +1365,7 @@
+ 				kColorPipelineLinearBypass, sens, hncs, film, kTW, kTH, sctx );
+ 			id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 			sensPipe512.encodeStandalone( cmd, pkt, texHdr512, texOut512 );
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			id<MTLBuffer> rb = readbackTex2D( gpu, queue, texOut512, 8u );
+ 			float minV = 1e9f, maxV = -1e9f;
+ 			for ( uint32_t x = 128u; x < 256u; ++x ) {
+@@ -1413,8 +1439,7 @@
+ 				} else {
+ 					sensPipe512.encodeStandalone( cmd, pkt, texHdr512, texOut512 );
+ 				}
+-				[cmd commit];
+-				[cmd waitUntilCompleted];
++				submitAndWait( cmd );
+ 				need( cmd.status == MTLCommandBufferStatusCompleted, "Sensor axis dispatch failed", cmd.error );
+ 				const auto pixels = readbackTex2D( gpu, queue, texOut512, 8u );
+ 				for ( uint32_t y : { 0u, 52u, 159u, 255u, 256u, 377u, 489u, kTH - 1u } ) {
+@@ -1469,8 +1494,7 @@
+ 			id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 			sensPipe512.encodeCombinedWithLens( cmd, lensPipe512, optics, pkt, texHdr512, texDepth512,
+ 												texOut512 );
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			need( cmd.status == MTLCommandBufferStatusCompleted, "Coating scan failed", cmd.error );
+ 			return readbackTex2D( gpu, queue, texOut512, 8u );
+ 		};
+@@ -1544,8 +1568,7 @@
+ 				kColorPipelineHncs, cleanSens, hncs, noFilm, kTW, kTH, sctx );
+ 			id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 			sensPipe512.encodeStandalone( cmd, pkt, texHdr512, texOut512 );
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			id<MTLBuffer> rb = readbackTex2D( gpu, queue, texOut512, 8u );
+ 			const simd_float3 px = readPx512( rb, kTW / 2u, kTH / 2u );
+ 
+@@ -1599,8 +1622,7 @@
+ 				kColorPipelineNegativeToPrint, sens, HncsColorState{}, film, kTW, kTH, sctx );
+ 			id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 			sensPipe512.encodeStandalone( cmd, pkt, texHdr512, texOut512 );
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			return readbackTex2D( gpu, queue, texOut512, 8u );
+ 		};
+ 
+@@ -1684,8 +1706,7 @@
+ 				kColorPipelineNegativeToPrint, sens, HncsColorState{}, film, kTW, kTH, sctx );
+ 			id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 			sensPipe512.encodeStandalone( cmd, pkt, texHdr512, texOut512 );
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			id<MTLBuffer> rb = readbackTex2D( gpu, queue, texOut512, 8u );
+ 
+ 			double sum = 0.0, sumSq = 0.0;
+@@ -1753,8 +1774,7 @@
+ 				buildMultiElementLensGpuPacket( lens50, fit50, 0u, kTW, kTH, ctx );
+ 			id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 			lensPipe512.encodeStandalone( cmd, pkt, texHdr512, texDepth512, texOut512 );
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			id<MTLBuffer> rb = readbackTex2D( gpu, queue, texOut512, 8u );
+ 
+ 			auto stripContrastAtRow = [&]( uint32_t y ) -> float {
+@@ -1807,6 +1827,97 @@
+ 			  "sens programs failed to reuse all resident variants after resize" );
+ 	}
+ 
++	// Check the angular width relative to the light actually measured by
++	// the quarter pass. This separates the optical spread from the area of
++	// a single synthetic source and from subpixel coverage of that source.
++	for ( const auto size : { std::array{ 160u, 90u }, std::array{ 163u, 93u }, std::array{ 377u, 219u } } ) {
++		const auto [w, h] = size;
++		MultiElementLensPipeline tiny;
++		need( tiny.initialize( lensPrograms, w, h, 1u, &errStr ), "Small lens: " + errStr );
++		const auto flux = tiny.veilFluxTexture();
++		const auto spread = tiny.veilSpreadTexture();
++		const auto pitch = veilPitch( tiny.quarterWidth(), tiny.quarterHeight() );
++		need( flux && spread && flux != spread && flux.width == spread.width && flux.height == spread.height &&
++				  flux.width == ( tiny.quarterWidth() + pitch - 1u ) / pitch + 1u &&
++				  flux.height == ( tiny.quarterHeight() + pitch - 1u ) / pitch + 1u,
++			  "Studio must expose both optical fields at the current lens size" );
++		auto hdr = makePrivateTex2D( gpu, MTLPixelFormatRGBA16Float, w, h );
++		auto depth = makePrivateTex2D( gpu, MTLPixelFormatR32Float, w, h );
++		auto out = makePrivateTex2D( gpu, MTLPixelFormatRGBA16Float, w, h );
++		TestSceneParams disc{
++			w, h, 0u, 5.f, 50000.f, 350.f, .5f, .5f, simd_make_float4( 6.f, 80.f, 0.f, 0.f ) };
++		const auto lens = LensPrescriptionLibrary::cookeSpeedPanchro_50mm_T2();
++		const auto fit = fitOpticalTransfer4D( lens, 10u );
++		MultiElementLensSceneContext ctx{};
++		ctx.enableDofBokeh = ctx.enableLoCA = ctx.enableDistortion4D = ctx.enableLateralCa = false;
++		ctx.enablePairwiseGhosts = ctx.enableCatsEye = ctx.enableAnamorphicStreaks = false;
++		ctx.naturalVignetteStrength = 0.f;
++		ctx.veilingGlareStrength = .25f;
++		ctx.veilingGlareThreshold = 1.f;
++		auto render = [&]( bool active ) {
++			ctx.enableVeilingGlare = active;
++			const auto pkt = buildMultiElementLensGpuPacket( lens, fit, 0u, w, h, ctx );
++			if ( active ) {
++				need( tiny.acceptsVeil( pkt ), "Rejected current optical field" );
++				auto invalid = pkt;
++				invalid.uniforms.sampling.z = 0.f;
++				need( !tiny.acceptsVeil( invalid ), "Rejected stride was accepted" );
++				invalid = pkt;
++				invalid.uniforms.sampling.y = std::numeric_limits<float>::quiet_NaN();
++				need( !tiny.acceptsVeil( invalid ), "Non-finite spread admitted" );
++				need( !lensPipe512.acceptsVeil( pkt ), "Stale optical field after resize" );
++			}
++			auto cmd = [queue commandBuffer];
++			auto enc = [cmd computeCommandEncoder];
++			[enc setComputePipelineState:psoScene];
++			[enc setBytes:&disc length:sizeof( disc ) atIndex:0];
++			[enc setTexture:hdr atIndex:0];
++			[enc setTexture:depth atIndex:1];
++			[enc dispatchThreadgroups:MTLSizeMake( ( w + 15u ) / 16u, ( h + 15u ) / 16u, 1u )
++				threadsPerThreadgroup:MTLSizeMake( 16u, 16u, 1u )];
++			[enc endEncoding];
++			tiny.encodeStandalone( cmd, pkt, hdr, depth, out );
++			submitAndWait( cmd );
++			need( cmd.status == MTLCommandBufferStatusCompleted, "Small lens impulse", cmd.error );
++			return readbackTex2D( gpu, queue, out, 8u );
++		};
++		auto off = render( false ), on = render( true );
++		auto source = readbackTex2D( gpu, queue, tiny.quarterColorTexture(), 8u );
++		auto moments = [&]( uint32_t nx, uint32_t ny, id<MTLBuffer> a, id<MTLBuffer> b ) {
++			double energy = 0., x1 = 0., y1 = 0., x2 = 0., y2 = 0.;
++			const double sx = double( w ) / nx, sy = double( h ) / ny;
++			for ( uint32_t y = 0; y < ny; ++y )
++				for ( uint32_t x = 0; x < nx; ++x ) {
++					const int offset = int( 4 * ( x + y * nx ) );
++					const double bright = static_cast<const __fp16*>( a.contents )[offset];
++					const double z = b ? bright - static_cast<const __fp16*>( b.contents )[offset]
++									   : std::max( 0., bright - ctx.veilingGlareThreshold ) *
++											 ctx.veilingGlareStrength * sx * sy;
++					const double dx = ( x + .5 ) * sx - w * .5, dy = ( y + .5 ) * sy - h * .5;
++					energy += z;
++					x1 += dx * z;
++					y1 += dy * z;
++					x2 += dx * dx * z;
++					y2 += dy * dy * z;
++				}
++			need( energy > 0., "Source disappeared" );
++			x1 /= energy;
++			y1 /= energy;
++			return std::array{ energy, x1, y1, x2 / energy - x1 * x1, y2 / energy - y1 * y1 };
++		};
++		const auto measured = moments( tiny.quarterWidth(), tiny.quarterHeight(), source, nil );
++		const auto seen = moments( w, h, on, off );
++		const double scale = ctx.veilingGlareSigmaFraction * std::min( w, h );
++		const double sx = std::sqrt( seen[3] - measured[3] ) / scale,
++					 sy = std::sqrt( seen[4] - measured[4] ) / scale;
++		std::printf( "Glare impulse %ux%u spread %.6g %.6g, integrated %.7g, drift %.6g %.6g\n", w, h, sx, sy,
++					 seen[0] / measured[0], seen[1] - measured[1], seen[2] - measured[2] );
++		need( std::abs( sx - 1. ) < .05 && std::abs( sy - 1. ) < .05, "Scatter changed width with resolution" );
++		need( std::abs( seen[0] / measured[0] - 1. ) < .025 &&
++				  std::hypot( seen[1] - measured[1], seen[2] - measured[2] ) < .4,
++			  "Resampling moved or duplicated source energy" );
++	}
++
+ 	id<MTLTexture> hdr4kRg11 = makePrivateTex2D( gpu, MTLPixelFormatRG11B10Float, kDisplayW, kDisplayH );
+ 	id<MTLTexture> depth4k = makePrivateTex2D( gpu, MTLPixelFormatR32Float, kDisplayW, kDisplayH );
+ 	id<MTLTexture> out4kRg11 = makePrivateTex2D( gpu, MTLPixelFormatRG11B10Float, kDisplayW, kDisplayH );
+@@ -1823,8 +1934,7 @@
+ 		[enc dispatchThreadgroups:MTLSizeMake( ( kDisplayW + 15u ) / 16u, ( kDisplayH + 15u ) / 16u, 1u )
+ 			threadsPerThreadgroup:MTLSizeMake( 16u, 16u, 1u )];
+ 		[enc endEncoding];
+-		[cmd commit];
+-		[cmd waitUntilCompleted];
++		submitAndWait( cmd );
+ 	}
+ 
+ 	const LensPrescription benchLens = LensPrescriptionLibrary::panavisionCSeries_40mm_Anamorphic();
+@@ -1873,8 +1983,7 @@
+ 						  const CinemaSensorAndPrintGpuPacket& film ) {
+ 			id<MTLCommandBuffer> cmd = [queue commandBuffer];
+ 			pipe.encodeCombinedWithLens( cmd, lensPipe4k, lens, film, hdr4kRg11, depth4k, out4kRg11 );
+-			[cmd commit];
+-			[cmd waitUntilCompleted];
++			submitAndWait( cmd );
+ 			need( cmd.status == MTLCommandBufferStatusCompleted, "Feature test failed", cmd.error );
+ 			return readbackTex2D( gpu, queue, out4kRg11, 4u );
+ 		};
+@@ -1979,8 +2088,7 @@
+ 			sensPipe4k.encodeCombinedWithLens( warmCmd, lensPipe4k, lensPkt4k, sensPkt4k, hdr4kRg11, depth4k,
+ 											   out4kRg11 );
+ 		}
+-		[warmCmd commit];
+-		[warmCmd waitUntilCompleted];
++		submitAndWait( warmCmd );
+ 	}
+ 
+ 	auto measureSteadyPerFrameMs = [&]( auto&& encodeOnce ) -> double {

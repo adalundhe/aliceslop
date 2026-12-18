@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "light_tailored_coat": {
+    "layers": [
+      {
+        "kind": "outer_coat",
+        "material_id": 2,
+        "present": true,
+        "thickness_mm": 3.2,
+        "density_kg_m3": 780.0,
+        "yield_strength_mpa": 18.0,
+        "cut_toughness_j_m2": 42000.0,
+        "blunt_damping": 0.18,
+        "restitution": 0.08,
+        "surface_friction": 0.42,
+        "thermal_conductivity_w_mk": 0.045,
+        "acoustic_coupling": 0.05,
+        "wetness": 0.0,
+        "integrity": 1.0,
+        "dent_depth_mm": 0.0
+      },
+      {
+        "kind": "padding",
+        "material_id": 2,
+        "present": true,
+        "thickness_mm": 6.5,
+        "density_kg_m3": 420.0,
+        "yield_strength_mpa": 14.0,
+        "cut_toughness_j_m2": 32000.0,
+        "blunt_damping": 0.42,
+        "restitution": 0.1,
+        "surface_friction": 0.48,
+        "thermal_conductivity_w_mk": 0.04,
+        "acoustic_coupling": 0.06,
+        "wetness": 0.0,
+        "integrity": 1.0,
+        "dent_depth_mm": 0.0
+      },
+      {
+        "kind": "tissue_bone",
+        "material_id": 1,
+        "present": true,
+        "thickness_mm": 45.0,
+        "density_kg_m3": 1060.0,
+        "yield_strength_mpa": 12.0,
+        "cut_toughness_j_m2": 1800.0,
+        "blunt_damping": 0.3,
+        "restitution": 0.06,
+        "surface_friction": 0.45,
+        "thermal_conductivity_w_mk": 0.48,
+        "acoustic_coupling": 0.12,
+        "wetness": 0.0,
+        "integrity": 1.0,
+        "dent_depth_mm": 0.0
+      }
+    ]
+  },
+  "watch_mail_and_gambeson": {
+    "layers": [
+      {
+        "kind": "outer_coat",
+        "material_id": 2,
+        "present": true,
+        "thickness_mm": 3.5,
+        "density_kg_m3": 760.0,
+        "yield_strength_mpa": 16.0,
+        "cut_toughness_j_m2": 38000.0,
+        "blunt_damping": 0.15,
+        "restitution": 0.08,
+        "surface_friction": 0.44,
+        "thermal_conductivity_w_mk": 0.045,
+        "acoustic_coupling": 0.05,
+        "wetness": 0.0,
+        "integrity": 1.0,
+        "dent_depth_mm": 0.0
+      },
+      {
+        "kind": "mail",
+        "material_id": 13,
+        "present": true,
+        "thickness_mm": 3.8,
+        "density_kg_m3": 4200.0,
+        "yield_strength_mpa": 420.0,
+        "cut_toughness_j_m2": 120000.0,
+        "blunt_damping": 0.14,
+        "restitution": 0.22,
+        "surface_friction": 0.28,
+        "thermal_conductivity_w_mk": 18.0,
+        "acoustic_coupling": 0.35,
+        "wetness": 0.0,
+        "integrity": 1.0,
+        "dent_depth_mm": 0.0
+      },
+      {
+        "kind": "padding",
+        "material_id": 2,
+        "present": true,
+        "thickness_mm": 14.0,
+        "density_kg_m3": 380.0,
+        "yield_strength_mpa": 18.0,
+        "cut_toughness_j_m2": 36000.0,
+        "blunt_damping": 0.62,
+        "restitution": 0.12,
+        "surface_friction": 0.5,
+        "thermal_conductivity_w_mk": 0.04,
+        "acoustic_coupling": 0.05,
+        "wetness": 0.0,
+        "integrity": 1.0,
+        "dent_depth_mm": 0.0
+      },
+      {
+        "kind": "tissue_bone",
+        "material_id": 1,
+        "present": true,
+        "thickness_mm": 45.0,
+        "density_kg_m3": 1060.0,
+        "yield_strength_mpa": 12.0,
+        "cut_toughness_j_m2": 1800.0,
+        "blunt_damping": 0.3,
+        "restitution": 0.06,
+        "surface_friction": 0.45,
+        "thermal_conductivity_w_mk": 0.48,
+        "acoustic_coupling": 0.12,
+        "wetness": 0.0,
+        "integrity": 1.0,
+        "dent_depth_mm": 0.0
+      }
+    ]
+  }
+}

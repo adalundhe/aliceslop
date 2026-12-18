@@ -1,0 +1,66 @@
+{
+  "Film": {
+    "before": "d6c13c61bcc7085325822c778a396f3f092f4d536743f9a294444f358c1c1fa6",
+    "listener": "d838e0e09ef833020625de7f9408dc01bf8a8482437950fcf6df489e7f3045fd",
+    "fixed": "5293fa6a0a9e94d38359632532cabb7f98df9cf35e582a5493f2e172183ae94c",
+    "combined_patch": "fce679828a82de783d4f7dbfffb8a5c9e322c53bbb5e9170f482120ea3b4f5b5",
+    "changed_source_rows_identical": true,
+    "full_context_forward_and_reverse": true,
+    "adjusted_context": [
+      "Context reduced to (1/1) to apply fragment at 3061",
+      "Context reduced to (1/1) to apply fragment at 3083"
+    ]
+  },
+  "Combined": {
+    "before": "051c47138852968f0872fb0023e8c7a403d48dcd84e5da964654285aa98b8e45",
+    "listener": "5c60a9e6f6c85baffc4844070f9864526bddd08c9656af27cbe12fabddca6042",
+    "fixed": "0eab43233306a015bbd7af0cc8f63cdea27e53782dfec21842fdadc174d53ed8",
+    "combined_patch": "9ed91d46e6d4e40e602fdde059b81f67dd742d184c121b2763485b6ab1d2a748",
+    "changed_source_rows_identical": true,
+    "full_context_forward_and_reverse": true,
+    "adjusted_context": [
+      "Context reduced to (1/1) to apply fragment at 3378"
+    ]
+  },
+  "Metered": {
+    "before": "051c47138852968f0872fb0023e8c7a403d48dcd84e5da964654285aa98b8e45",
+    "listener": "5c60a9e6f6c85baffc4844070f9864526bddd08c9656af27cbe12fabddca6042",
+    "fixed": "0eab43233306a015bbd7af0cc8f63cdea27e53782dfec21842fdadc174d53ed8",
+    "combined_patch": "9ed91d46e6d4e40e602fdde059b81f67dd742d184c121b2763485b6ab1d2a748",
+    "changed_source_rows_identical": true,
+    "full_context_forward_and_reverse": true,
+    "adjusted_context": [
+      "Context reduced to (1/1) to apply fragment at 3378"
+    ]
+  },
+  "BellStamp": {
+    "before": "4bde21ccd75d727a605fd8f6f5754949cc90c3d9dee7d599a6d13938205b1a0a",
+    "listener": "13f4fa1f6108eb10edfa4f12315e3669f8abab6fc3fe8a18ce581b05533962ae",
+    "fixed": "3ab6f6265c16e3a4ee68da3bddfc1b948a53347a67ac6670afff5ccf19c03afa",
+    "combined_patch": "31bf26661548899e636a2ad32b0b87feca008d638a588ca4dab38ea428dbf8d6",
+    "changed_source_rows_identical": true,
+    "full_context_forward_and_reverse": true,
+    "adjusted_context": [
+      "Context reduced to (1/1) to apply fragment at 3380",
+      "Context reduced to (1/1) to apply fragment at 4119"
+    ]
+  },
+  "Stream": {
+    "before": "4443f08a0666ac3f89cb56920260027501acb0c0397d8aec196fbb43ec4b288a",
+    "listener": "cd2b7db2770e2e7bdbd5d3cd464301de9e06ae710f0652642461028287383fd1",
+    "fixed": "2e94869a48faa4fbf7f0d82152c8c27e9a5e0fef8340b9b94e4a2a3b494359f8",
+    "combined_patch": "1f74447832f619c00dfba9ad4bef4bf0143b36c4cc22998c177058da82398fed",
+    "changed_source_rows_identical": true,
+    "full_context_forward_and_reverse": true,
+    "adjusted_context": []
+  },
+  "Working": {
+    "before": "91358b167f64e798807131f1991f9c210aba25f050c04d38f19daa2656672226",
+    "listener": "f127f1f1d6871a7f62045e2eb709556683d03912b9f336fbe3ffb76f08414c7a",
+    "fixed": "79a2bbceeb4b72b47ee5205fea92690953b0c036ec8eb60368d91de9d9597b60",
+    "combined_patch": "13928385625faccb87152a4589471da58d9a807b143293aea27102758984a414",
+    "changed_source_rows_identical": true,
+    "full_context_forward_and_reverse": true,
+    "adjusted_context": []
+  }
+}

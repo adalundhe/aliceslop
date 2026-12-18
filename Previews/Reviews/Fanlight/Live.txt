@@ -1,0 +1,11 @@
+[2026.12.14-05.03.00:890][  0]LogTemp: Display: FANLIGHT world=16 glass=NellFanlight contact=M_YardContact mist=0.0110
+[2026.12.14-05.03.00:988][  0]LogTemp: Display: FANLIGHT cache 399 blocks, 188 panes, 98 materials
+[2026.12.14-05.03.08:965][  6]LogRenderer: Warning: [VSM] Non-Nanite Marking Job Queue overflow. Performance may be affected. This occurs when many non-nanite meshes cover a large area of the shadow map.
+[2026.12.14-05.03.24:468][ 66]LogTemp: Display: YARD_PLAY_PHASE idle frames=45 fps=4.03 wall_ms=248.432 peak_ms=270.889 tick_ms=169.019
+[2026.12.14-05.03.24:470][ 66]LogTemp: Display: YARD_PLAY_SCENE idle viewport=1600x1000 zoom_cm=70.00 boom_cm=143.00 eyes_cm=142.84 fov=21.24 exposure_bias=0.31 recent_head=0 triangles=34645576 head_triangles=33564534 hair_material_triangles=33194610 hair_sections=9 ng03=94570 nl01=5192 lights=18 head_lights=10 head_shadow=9 head_rect=8
+[2026.12.14-05.03.38:938][116]LogTemp: Display: YARD_PLAY_PHASE move frames=45 fps=3.89 wall_ms=257.022 peak_ms=356.042 tick_ms=196.414
+[2026.12.14-05.03.38:940][116]LogTemp: Display: YARD_PLAY_SCENE move viewport=1600x1000 zoom_cm=70.00 boom_cm=143.00 eyes_cm=142.99 fov=21.24 exposure_bias=0.31 recent_head=0 triangles=34645576 head_triangles=33564534 hair_material_triangles=33194610 hair_sections=9 ng03=94570 nl01=5192 lights=18 head_lights=10 head_shadow=9 head_rect=8
+[2026.12.14-05.03.54:860][178]LogTemp: Display: YARD_PLAY_PHASE close frames=45 fps=3.92 wall_ms=255.378 peak_ms=287.768 tick_ms=208.846
+[2026.12.14-05.03.54:863][178]LogTemp: Display: YARD_PLAY_SCENE close viewport=1600x1000 zoom_cm=56.00 boom_cm=129.00 eyes_cm=129.04 fov=17.06 exposure_bias=0.31 recent_head=0 triangles=34645576 head_triangles=33564534 hair_material_triangles=33194610 hair_sections=9 ng03=94570 nl01=5192 lights=18 head_lights=10 head_shadow=9 head_rect=8
+[2026.12.14-05.03.56:409][182]LogTemp: Display: YARD_PLAY_DONE
+[2026.12.14-05.04.07:327][  0]LogTemp: Display: ORRA TEST RESULT 433 passed, 0 failed

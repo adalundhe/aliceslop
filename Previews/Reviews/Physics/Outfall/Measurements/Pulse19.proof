@@ -1,0 +1,4 @@
+Saint Orra build 43c68f7218afa01817d7e30f5c95dbb31f390a5c69ad38880b6545901fda4384 shot bd67706ccde43d64da97834e3bf428696d683e9f2a6ce49567bb334b7a73c1b1 take 778c91e15db6550c9b2f55a17c173eedeca4ac39644fd57e668d695487468238
+Settings {"gpu": "Apple M5 Max", "input_ticks": 4560, "options": {"--climate": "2180", "--frames": 2280, "--player-route": "metered", "--rays": "software", "--width": 1920, "--yaw": ".32"}, "ray_mode": "software", "scripted": true, "start_tick": 0}  63 assets
+Movie SHA-256 33709a606140772cced557de25e25fd895553a12db8a5311ab6aeb6d1312205d
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Physics/CitySeries/Nozzle19/Previews/Reviews/Physics/Pulse19.mp4  1920 × 1080 h264 2280 consecutive pictures at 60 Hz, aac 1824000 stereo frames, peak 0.05061

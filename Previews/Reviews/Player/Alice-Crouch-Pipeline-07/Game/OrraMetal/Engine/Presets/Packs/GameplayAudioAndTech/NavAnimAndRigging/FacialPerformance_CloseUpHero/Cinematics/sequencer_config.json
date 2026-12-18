@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_facs_channels": 96,
+  "default_viseme_anticipation_sec": 0.06,
+  "bilabial_dominance_boost": 1.8
+}

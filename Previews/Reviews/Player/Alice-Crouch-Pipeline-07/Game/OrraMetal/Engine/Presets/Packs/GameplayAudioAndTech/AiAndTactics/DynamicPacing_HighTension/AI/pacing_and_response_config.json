@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "intensity_rise_rate": 2.2,
+  "intensity_decay_rate": 0.14,
+  "weight_near_miss": 0.28,
+  "weight_environment_tension": 0.22,
+  "buildup_enter_threshold": 0.14,
+  "peak_enter_threshold": 0.58,
+  "sustain_peak_enter_sec": 0.8,
+  "sustain_peak_min_sec": 6.0,
+  "sustain_peak_max_sec": 18.0,
+  "sustain_exit_fatigue_threshold": 0.92,
+  "relax_min_sec": 2.5,
+  "relax_max_sec": 7.0,
+  "relax_exit_threshold": 0.18,
+  "buildup_patrol_proximity_bias": 0.65,
+  "relax_patrol_proximity_bias": -0.2,
+  "relax_reinforcement_cooldown_mult": 1.4,
+  "peak_reinforcement_cooldown_mult": 0.6,
+  "default_global_bark_cooldown_sec": 0.8
+}

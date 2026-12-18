@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "kodak_vision3_500t",
+    "blend_weight": 1.0,
+    "enable_halation": true,
+    "halation_strength": 1.0,
+    "halation_threshold": 1.15,
+    "enable_grain": true,
+    "grain_strength": 1.0,
+    "grain_scale": 1.0,
+    "gate_weave_strength": 0.0,
+    "print_contrast_scale": 1.0,
+    "saturation_scale": 1.0,
+    "edr_headroom": 1.0,
+    "output_display_p3": false
+  },
+  "matte_box_defaults": {
+    "nd_optical_density": 0.0,
+    "polarizer_efficiency": 0.94,
+    "polarizer_sky_strength": 0.65,
+    "polarizer_glare_strength": 0.9,
+    "polarizer_surface_ior": 1.333,
+    "split_diopter_power": 2.0,
+    "split_diopter_seam_softness": 0.06
+  },
+  "gpu_budget": {
+    "dof_max_coc_px": 12.0,
+    "glare_pyramid_divisor": 4
+  }
+}

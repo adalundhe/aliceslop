@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "cascade_pitches_cm": [
+    1.0,
+    4.0,
+    16.0
+  ],
+  "elastic_relax_tau_s": 0.65,
+  "vertical_drain_rate_per_s": 0.9,
+  "snow_sinter_rate_per_s": 0.75,
+  "rain_wash_rate_per_s": 0.0,
+  "relax_substeps": 4,
+  "max_persistent_pages": 16384,
+  "page_nonempty_threshold_mm": 0.01,
+  "cascade_blend_tiles": 1.25
+}

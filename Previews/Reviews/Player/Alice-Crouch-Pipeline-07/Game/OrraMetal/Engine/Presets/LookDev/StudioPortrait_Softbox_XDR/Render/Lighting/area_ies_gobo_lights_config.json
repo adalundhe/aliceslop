@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "ltc_lut_width": 128,
+  "ltc_lut_height": 64,
+  "ies_lut_dim": 128,
+  "gobo_tex_dim": 256,
+  "enable_barn_doors": true,
+  "enable_textured_emitters": true
+}

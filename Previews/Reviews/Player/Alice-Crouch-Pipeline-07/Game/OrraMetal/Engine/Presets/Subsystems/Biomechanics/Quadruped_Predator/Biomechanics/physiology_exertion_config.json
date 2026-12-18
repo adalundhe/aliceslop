@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "resting_heart_rate_bpm": 68.0,
+  "max_heart_rate_bpm": 240.0,
+  "vo2_max_ml_kg_min": 78.0,
+  "resting_resp_rate_bpm": 18.0,
+  "max_resp_rate_bpm": 95.0,
+  "atp_pcr_capacity_j_per_kg_muscle": 540.0,
+  "glycolytic_max_power_w_per_kg": 42.0,
+  "max_sweat_rate_l_per_hr": 0.35,
+  "blush_response_gain": 0.35
+}

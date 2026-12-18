@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "aerial_froxel_dim": 48,
+  "sky_raymarch_steps": 48,
+  "default_ozone_multiplier": 1.45,
+  "default_mie_turbidity": 3.2,
+  "enable_multi_scattering": true,
+  "enable_live_ibl": true
+}

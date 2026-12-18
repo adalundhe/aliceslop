@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Color/NeutralLookDev_Linear",
+  "category": "Subsystems",
+  "domain": "Color",
+  "title": "Neutral LookDev Khronos PBR-Neutral",
+  "summary": "Uncolored asset-verification color pipeline using Khronos PBR Neutral tone mapping on sRGB IEC with 3D LUTs and pre-grade RGC bypassed so albedo and roughness errors show immediately.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "lookdev",
+    "neutral",
+    "khronos-pbr-neutral",
+    "calibration"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Color/spectral_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "very low",
+    "memory_impact": "negligible",
+    "notes": "Ideal for texture artists verifying physical albedo calibration and skin/fabric hue accuracy."
+  }
+}

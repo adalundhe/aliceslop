@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Animation/SnappyCombat_MotionWarping",
+  "category": "Subsystems",
+  "domain": "Animation",
+  "title": "Snappy Combat Transitions & Synced Interaction Warping",
+  "summary": "Immediate-response combat & traversal animation: 40 ms min switch interval, 90 ms inertialization, trajectory-weighted matching, wide orientation warping, and 16-anchor synced vault/finisher warping.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "animation",
+    "combat",
+    "motion-warping",
+    "snappy",
+    "synced-interaction"
+  ],
+  "overridden_modules": [
+    "Animation/Frontier/anim_graph_compiler_config.json",
+    "Animation/Frontier/locomotion_warping_config.json",
+    "Animation/Frontier/procedural_animation_modifiers_config.json",
+    "Animation/Frontier/synced_interaction_warp_config.json",
+    "Animation/animation_runtime_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Eliminates sluggish turn-in-place delay during parries, dodges, vaults, and multi-actor takedowns."
+  }
+}

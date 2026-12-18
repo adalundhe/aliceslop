@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "default_fps": 30,
+  "follow_spring_arm": {
+    "desired_arm_length_cm": 220.0,
+    "follow_omega": 16.0,
+    "lens": {
+      "focal_length_mm": 17.0,
+      "sensor_width_mm": 17.3,
+      "aperture_fstop": 2.8,
+      "focus_distance_cm": 300.0
+    }
+  },
+  "cinema_optics": {
+    "sensor_format": "micro_four_thirds",
+    "default_film_stock": "neutral_linear",
+    "film_blend_weight": 0.35,
+    "iso": 400.0
+  }
+}

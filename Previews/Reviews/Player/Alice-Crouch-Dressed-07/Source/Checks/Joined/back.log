@@ -1,0 +1,80 @@
+NTF5: 136635 distinct sites, 1102383 active corrective links, neutral fields 0 and 13 baked
+NLF2 17969 fitted sites, 17969 submitted, 17969 material frames
+Labial fit 27029 sites, 23 shared facets, maximum 0.19061 mm
+NY01 40653 + OF01 26230 sites, NC01/NC02 95735 rows
+NB02 f8fc915e 141324 fitted lower corners
+SF01 1024380 corners, 20 garment cuts, packed range 3fffff
+Couching 50647 fitted ORR2 sites
+Silk facing 810 sites rebound, 5991 layer supports
+Dress 21 cuts, 343203 bound sites, 1863/2284 active guides, 7102 constraints, 889 sewn spans
+Bound 74973 pressure sites in 1765 patches
+Jewelry: 135 links, 5 mounts, 3718 NY01 sites, 166 contact tracks, 4534 pinned comb triangles
+Face: 1705553 links, 1685461 bent normals, 29817176 bytes GPU
+NS01 1704 sites, 3360 triangles. Linear red 0.0669 to 0.7121
+NH01 89465 + 89465 sites, 189846 split, 47336 HC01, 134090 NG01 displacement and normal fields
+NP01 material 11: 565758 / 565758 corners
+NP01 material 13: 406038 / 406038 corners
+NP01 material 14: 71232 / 71232 corners
+NP01 material 5: 19194 / 19194 corners
+NP01 material 12: 88704 / 88704 corners
+Nell: 823632 vertices 1205480 triangles, 260712 active rows x 192
+Fine hair 1167 shafts, 48796 knots on fitted follicles
+Saint Orra cast: 21 models, 1371608 distinct vertices, 2188706 triangles
+pace-4 lift 55/98 unsupported 0 floor -0.00366 near 0.65616@617 contact 0.03356 knee 2.6789@637 ankle 3.4567@633 wrist 3.8246@1208 head 3.0957
+ 0: 57.07 cm/s hip 56.90 chest -67.85 gaze -26.06 skull 100.92 stride 34.88
+ 1: 81.97 cm/s hip 56.29 chest -67.84 gaze -25.77 skull 100.20 stride 40.42
+ 2: 157.16 cm/s hip 64.05 chest -60.25 gaze -19.60 skull 113.52 stride 55.54
+ 3: 82.31 cm/s hip 56.60 chest -67.74 gaze -25.58 skull 100.62 stride 38.64
+ 4: 57.79 cm/s hip 56.85 chest -67.94 gaze -26.20 skull 100.84 stride 33.16
+   requested 57.76 actual 57.07 knee 76.82 tilt 42.10 range 41.34..42.64 arc 2.09 extension 42.09
+   upper arm -43.43..-28.44 travel 27.03 turns 1
+   upper arm -49.31..-41.53 travel 11.57 turns 1
+   requested 82.20 actual 81.97 knee 77.43 tilt 41.81 range 40.81..43.18 arc 2.24 extension 42.78
+   upper arm -47.59..-22.67 travel 34.09 turns 2
+   upper arm -51.68..-37.55 travel 20.35 turns 2
+   requested 158.08 actual 157.16 knee 96.12 tilt 49.18 range 47.59..50.70 arc 2.24 extension 41.48
+   upper arm -30.68..-22.92 travel 12.91 turns 0
+   upper arm -41.62..-33.27 travel 18.55 turns 2
+   requested 82.20 actual 82.31 knee 76.14 tilt 42.00 range 40.76..43.15 arc 2.29 extension 43.44
+   upper arm -47.52..-24.51 travel 40.14 turns 1
+   upper arm -49.94..-37.47 travel 20.07 turns 1
+   requested 57.76 actual 57.79 knee 76.04 tilt 42.05 range 41.22..42.74 arc 2.20 extension 41.74
+   upper arm -42.77..-26.92 travel 24.18 turns 1
+   upper arm -50.19..-41.25 travel 14.10 turns 1
+pace-5 lift 55/98 unsupported 0 floor -0.00366 near 0.52677@726 contact 0.02953 knee 2.4112@628 ankle 3.7222@625 wrist 3.8233@1208 head 3.0957
+ 0: 57.07 cm/s hip 56.75 chest -68.10 gaze -26.42 skull 100.44 stride 49.49
+ 1: 81.97 cm/s hip 56.51 chest -67.63 gaze -25.50 skull 100.28 stride 56.48
+ 2: 157.16 cm/s hip 63.90 chest -60.44 gaze -19.11 skull 112.99 stride 75.62
+ 3: 82.31 cm/s hip 56.61 chest -67.64 gaze -25.82 skull 100.33 stride 50.33
+ 4: 57.79 cm/s hip 56.86 chest -68.05 gaze -26.44 skull 100.63 stride 45.84
+   requested 57.76 actual 57.07 knee 79.55 tilt 41.97 range 41.35..42.75 arc 2.11 extension 41.50
+   upper arm -40.72..-29.29 travel 17.14 turns 2
+   upper arm -51.04..-44.44 travel 11.02 turns 1
+   requested 82.20 actual 81.97 knee 79.54 tilt 42.06 range 40.79..43.29 arc 2.16 extension 43.41
+   upper arm -45.50..-26.43 travel 37.81 turns 2
+   upper arm -52.71..-39.98 travel 26.02 turns 1
+   requested 158.08 actual 157.16 knee 100.48 tilt 48.96 range 47.16..50.58 arc 2.18 extension 42.53
+   upper arm -34.07..-24.52 travel 17.27 turns 2
+   upper arm -44.22..-32.41 travel 22.59 turns 3
+   requested 82.20 actual 82.31 knee 78.00 tilt 42.07 range 40.87..43.28 arc 2.13 extension 43.38
+   upper arm -45.08..-27.66 travel 40.47 turns 2
+   upper arm -52.83..-39.70 travel 30.71 turns 2
+   requested 57.76 actual 57.79 knee 77.90 tilt 42.09 range 41.34..42.86 arc 2.13 extension 41.31
+   upper arm -41.25..-29.32 travel 21.35 turns 1
+   upper arm -50.96..-44.00 travel 11.73 turns 1
+low-4 pitch belt-to-neck 46.72 sternum -70.01 face -28.10 ankleForeAft 59.50 hip 0.0,57.7 knees 49.1/24.6 hand 52.4/43.0
+low-4 support at 181, L 66..97, R 109..135, gaps 0.000 0.000, unsupported 0
+  hip 57.75 sagittal 40.45 arc 2.188 knees 98.8/82.3 neck 8.05 cm 41.69 deg head -28.10 sight -20.03
+  rib 2.19 lumbar 1.80 wrists 4.63 / 0.00
+regathered pitch belt-to-neck 46.76 sternum -70.05 face -28.00 ankleForeAft 59.50 hip -0.0,57.7 knees 49.1/24.6 hand 52.4/43.0
+  hip 57.75 sagittal 40.44 arc 2.192 knees 98.8/82.3 neck 8.05 cm 42.07 deg head -28.00 sight -20.03
+  rib 2.19 lumbar 1.80 wrists 4.63 / 0.00
+low-4 lift 66/109 unsupported 0 floor -0.00366 near 0.25995@264 contact 0.02128 knee 1.7226@63 ankle 1.4426@340 wrist 3.8026@445 head 3.0953
+low-5 pitch belt-to-neck 46.72 sternum -70.01 face -28.10 ankleForeAft 59.50 hip 0.0,57.7 knees 49.1/24.6 hand 52.4/43.0
+low-5 support at 181, L 66..97, R 109..135, gaps 0.000 0.000, unsupported 0
+  hip 57.75 sagittal 40.45 arc 2.188 knees 98.8/82.3 neck 8.05 cm 41.69 deg head -28.10 sight -20.03
+  rib 2.19 lumbar 1.80 wrists 4.63 / 0.00
+regathered pitch belt-to-neck 46.76 sternum -70.04 face -27.99 ankleForeAft 59.50 hip -0.0,57.7 knees 49.1/24.6 hand 52.4/43.0
+  hip 57.75 sagittal 40.45 arc 2.190 knees 98.8/82.3 neck 8.05 cm 42.07 deg head -27.99 sight -20.03
+  rib 2.19 lumbar 1.80 wrists 4.63 / 0.00
+low-5 lift 66/109 unsupported 0 floor -0.00366 near 0.27616@253 contact 0.02953 knee 1.7226@63 ankle 1.4519@324 wrist 3.8019@445 head 3.0953

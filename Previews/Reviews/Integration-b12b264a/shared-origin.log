@@ -1,0 +1,261 @@
+Worker team 18 threads, barrier spin 20 us, task scheduler 18 threads
+Reflection and transmission backend software
+4x MSAA, 8-phase temporal sampling, dynamic direct light and static diffuse bounce
+Startup GPU submissions 1 sum 0.791 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.791 ms, invalid 0, failed 0
+NTF5: 136635 distinct sites, 1102383 active corrective links, neutral fields 0 and 13 baked
+NLF2 17969 fitted sites, 17969 submitted, 17969 material frames
+Labial fit 27029 sites, 23 shared facets, maximum 0.19061 mm
+NY01 40653 + OF01 26230 sites, NC01/NC02 95735 rows
+NB02 f8fc915e 141324 fitted lower corners
+SF01 1024380 corners, 20 garment cuts, packed range 3fffff
+Couching 50647 fitted ORR2 sites
+Silk facing 810 sites rebound, 5991 layer supports
+Dress 21 cuts, 343203 bound sites, 1863/2284 active guides, 7102 constraints, 889 sewn spans
+Bound 74973 pressure sites in 1765 patches
+Jewelry: 135 links, 5 mounts, 3718 NY01 sites, 166 contact tracks, 4534 pinned comb triangles
+Face: 1705553 links, 1685461 bent normals, 29817176 bytes GPU
+NS01 1704 sites, 3360 triangles. Linear red 0.0669 to 0.7121
+NH01 89465 + 89465 sites, 189846 split, 47336 HC01, 134090 NG01 displacement and normal fields
+NP01 material 11: 565758 / 565758 corners
+NP01 material 13: 406038 / 406038 corners
+NP01 material 14: 71232 / 71232 corners
+NP01 material 5: 19194 / 19194 corners
+NP01 material 12: 88704 / 88704 corners
+Nell: 823632 vertices 1205480 triangles, 260712 active rows x 192
+Facial strands 570 brow shafts of 192 triangles, 17805 cheek and jaw roots
+Fine hair 1167 shafts, 48796 knots on fitted follicles
+Brow bindings 13680 sites, 437760 bytes
+Sewn trim 7725 ties, 40500 vertices, 425258 bytes
+Nell fitted hands 189846 corners, 47336 skin and nail corners, 9459052 static and 3029504 scratch GPU bytes
+Nell poses 823632 sites and reorients 526979 using 3058427 indexed edges
+Trim 5712→22848 faces, 0 plies, 7948 displacement samples, min area ratio 0.3600 peak 0.340 mm
+Trim 5292→21168 faces, 0 plies, 7302 displacement samples, min area ratio 0.7460 peak 0.428 mm
+Trim 14952→326256 faces, 273 plies, 57532 displacement samples, min area ratio 0.3000 peak 0.280 mm
+Trim 2020→42688 faces, 4 plies, 8550 displacement samples, min area ratio 0.6508 peak 0.280 mm
+Nell 3 material spans, 323932 complexion triangles
+Groom 5891222 knots, 111486 dye runs, 190302880 bytes with pigments
+Temple 84491 paths, 429223 mobile optical samples
+Glass archive write failed (BinaryArchiveError)
+Glass archive opened 1 in 3.439 ms, saved 0 in 501.153 ms
+ShaderPipelineStreamer 47 render 12 compute, 0 reused, 43 archive hits, 16 misses, dirty 1, 0 fallbacks, p99 cold compile 501.3 us
+Hair 1103 guides, 31640 stations, 4052 fine roots, 29639768 bytes of bindings and poses
+Saint Orra cast: 21 models, 1371608 distinct vertices, 2188706 triangles
+Procession: 36 apparitions, 5834679 triangles
+Street light grid 128 side budget, 512 cm pitch, 0.001953125 per cm, 9608 words
+District 1 at 0 0: 100 active, 127.09 MiB mesh upload, 128.37 ms host
+Stream CPU ms district 1 tick 0 misses 100 terrain 56.0209 capture 3.8754 bind 34.2511 service 0.0276 rays 15.2601 skyline 11.5704 solve 4.9278 atlas 2.4322 total 128.3654
+Apple M5 Max | startup 6.84s | hair 11552710 triangles (wide 2897612) | cast 2188706 | city 958402 | 2349.6 MiB Metal
+Saint Orra build b12b264a9364d1a7b758c75d62193f2c68ab5758ed2192c2b22d784596c147f7 shot c77c1c69df6476dd37498322078c45b5ab90a5dadba823557e422c5227c5a385
+Shadow maps gas 3072/3072 moon 2048 window 1536 near 768/768, storm on demand 1536 px
+Optics 20 reaches, 1 media, 1 windows. First 1153178341503664129 T 293.1500 K p 101325.0 Pa rho 998.20715 kg/m3 n 1.33298671 origin 0 0 reach -5000.0 -2561.0 -1023.900 cm
+Liquid surfaces 84 resident, 20 active, 64 at authored fill
+Diagnostic GPU submissions 1 sum 51.576 ms (overlap possible), render 1/51.576 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 2 at 0 0: 110 active, 9.01 MiB mesh upload, 14.59 ms host
+Stream CPU ms district 2 tick 0 misses 22 terrain 1.4667 capture 0.4062 bind 4.7627 service 0.0122 rays 2.3697 skyline 0.0041 solve 4.0591 atlas 1.5100 total 14.5907
+Diagnostic GPU submissions 1 sum 30.018 ms (overlap possible), render 1/30.018 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 3 at 0 0: 100 active, 0.00 MiB mesh upload, 0.72 ms host
+Stream CPU ms district 3 tick 0 misses 0 terrain 0.6949 capture 0.0000 bind 0.0000 service 0.0113 rays 0.0128 skyline 0.0022 solve 0.0000 atlas 0.0009 total 0.7221
+Diagnostic GPU submissions 1 sum 26.456 ms (overlap possible), render 1/26.456 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 4 at 0 0: 110 active, 0.00 MiB mesh upload, 0.60 ms host
+Stream CPU ms district 4 tick 0 misses 0 terrain 0.5683 capture 0.0000 bind 0.0000 service 0.0140 rays 0.0150 skyline 0.0024 solve 0.0000 atlas 0.0011 total 0.6008
+Diagnostic GPU submissions 1 sum 26.700 ms (overlap possible), render 1/26.700 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 5 at 0 0: 100 active, 0.00 MiB mesh upload, 0.75 ms host
+Stream CPU ms district 5 tick 0 misses 0 terrain 0.7087 capture 0.0000 bind 0.0000 service 0.0168 rays 0.0168 skyline 0.0025 solve 0.0000 atlas 0.0011 total 0.7459
+Diagnostic GPU submissions 1 sum 25.377 ms (overlap possible), render 1/25.377 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.003 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.003 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 6 at 0 0: 110 active, 0.00 MiB mesh upload, 0.50 ms host
+Stream CPU ms district 6 tick 0 misses 0 terrain 0.4791 capture 0.0000 bind 0.0000 service 0.0099 rays 0.0107 skyline 0.0021 solve 0.0000 atlas 0.0010 total 0.5028
+Diagnostic GPU submissions 1 sum 22.501 ms (overlap possible), render 1/22.501 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 7 at 0 0: 100 active, 0.00 MiB mesh upload, 0.61 ms host
+Stream CPU ms district 7 tick 0 misses 0 terrain 0.5875 capture 0.0000 bind 0.0000 service 0.0108 rays 0.0117 skyline 0.0029 solve 0.0000 atlas 0.0008 total 0.6137
+Diagnostic GPU submissions 1 sum 24.950 ms (overlap possible), render 1/24.950 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 8 at 0 0: 110 active, 0.00 MiB mesh upload, 0.62 ms host
+Stream CPU ms district 8 tick 0 misses 0 terrain 0.5575 capture 0.0000 bind 0.0000 service 0.0119 rays 0.0479 skyline 0.0027 solve 0.0000 atlas 0.0011 total 0.6211
+Diagnostic GPU submissions 1 sum 25.993 ms (overlap possible), render 1/25.993 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.003 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.003 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 9 at 0 0: 100 active, 0.00 MiB mesh upload, 0.67 ms host
+Stream CPU ms district 9 tick 0 misses 0 terrain 0.6430 capture 0.0000 bind 0.0000 service 0.0105 rays 0.0115 skyline 0.0021 solve 0.0000 atlas 0.0010 total 0.6681
+Diagnostic GPU submissions 1 sum 23.429 ms (overlap possible), render 1/23.429 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 10 at 0 0: 110 active, 0.00 MiB mesh upload, 0.56 ms host
+Stream CPU ms district 10 tick 0 misses 0 terrain 0.5207 capture 0.0000 bind 0.0000 service 0.0100 rays 0.0276 skyline 0.0025 solve 0.0000 atlas 0.0011 total 0.5620
+Diagnostic GPU submissions 1 sum 20.867 ms (overlap possible), render 1/20.867 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 11 at 0 0: 100 active, 0.00 MiB mesh upload, 0.73 ms host
+Stream CPU ms district 11 tick 0 misses 0 terrain 0.7035 capture 0.0000 bind 0.0000 service 0.0121 rays 0.0119 skyline 0.0022 solve 0.0000 atlas 0.0008 total 0.7305
+Diagnostic GPU submissions 1 sum 26.926 ms (overlap possible), render 1/26.926 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 12 at 0 0: 110 active, 0.00 MiB mesh upload, 0.50 ms host
+Stream CPU ms district 12 tick 0 misses 0 terrain 0.4808 capture 0.0000 bind 0.0000 service 0.0087 rays 0.0094 skyline 0.0020 solve 0.0000 atlas 0.0009 total 0.5017
+Diagnostic GPU submissions 1 sum 19.820 ms (overlap possible), render 1/19.820 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 13 at 0 0: 100 active, 0.00 MiB mesh upload, 0.65 ms host
+Stream CPU ms district 13 tick 0 misses 0 terrain 0.6299 capture 0.0000 bind 0.0000 service 0.0104 rays 0.0111 skyline 0.0020 solve 0.0000 atlas 0.0011 total 0.6545
+Diagnostic GPU submissions 1 sum 19.548 ms (overlap possible), render 1/19.548 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 14 at 0 0: 110 active, 0.00 MiB mesh upload, 0.52 ms host
+Stream CPU ms district 14 tick 0 misses 0 terrain 0.4925 capture 0.0000 bind 0.0000 service 0.0106 rays 0.0107 skyline 0.0023 solve 0.0000 atlas 0.0008 total 0.5169
+Diagnostic GPU submissions 1 sum 19.960 ms (overlap possible), render 1/19.960 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 15 at 0 0: 100 active, 0.00 MiB mesh upload, 0.58 ms host
+Stream CPU ms district 15 tick 0 misses 0 terrain 0.5590 capture 0.0000 bind 0.0000 service 0.0108 rays 0.0110 skyline 0.0024 solve 0.0000 atlas 0.0008 total 0.5840
+Diagnostic GPU submissions 1 sum 24.182 ms (overlap possible), render 1/24.182 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 16 at 0 0: 110 active, 0.00 MiB mesh upload, 0.48 ms host
+Stream CPU ms district 16 tick 0 misses 0 terrain 0.4579 capture 0.0000 bind 0.0000 service 0.0097 rays 0.0105 skyline 0.0020 solve 0.0000 atlas 0.0010 total 0.4812
+Diagnostic GPU submissions 1 sum 29.442 ms (overlap possible), render 1/29.442 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 17 at 0 0: 100 active, 0.00 MiB mesh upload, 0.59 ms host
+Stream CPU ms district 17 tick 0 misses 0 terrain 0.5609 capture 0.0000 bind 0.0000 service 0.0103 rays 0.0112 skyline 0.0020 solve 0.0000 atlas 0.0008 total 0.5852
+Diagnostic GPU submissions 1 sum 19.761 ms (overlap possible), render 1/19.761 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 18 at 0 0: 110 active, 0.00 MiB mesh upload, 0.60 ms host
+Stream CPU ms district 18 tick 0 misses 0 terrain 0.5714 capture 0.0000 bind 0.0000 service 0.0189 rays 0.0110 skyline 0.0016 solve 0.0000 atlas 0.0008 total 0.6038
+Diagnostic GPU submissions 1 sum 21.971 ms (overlap possible), render 1/21.971 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 19 at 0 0: 100 active, 0.00 MiB mesh upload, 0.80 ms host
+Stream CPU ms district 19 tick 0 misses 0 terrain 0.7710 capture 0.0000 bind 0.0000 service 0.0131 rays 0.0140 skyline 0.0025 solve 0.0000 atlas 0.0010 total 0.8016
+Diagnostic GPU submissions 1 sum 19.841 ms (overlap possible), render 1/19.841 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 20 at 0 0: 110 active, 0.00 MiB mesh upload, 0.47 ms host
+Stream CPU ms district 20 tick 0 misses 0 terrain 0.4517 capture 0.0000 bind 0.0000 service 0.0088 rays 0.0103 skyline 0.0017 solve 0.0000 atlas 0.0009 total 0.4733
+Diagnostic GPU submissions 1 sum 20.687 ms (overlap possible), render 1/20.687 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+District 21 at 0 0: 100 active, 0.00 MiB mesh upload, 0.61 ms host
+Stream CPU ms district 21 tick 0 misses 0 terrain 0.5778 capture 0.0000 bind 0.0000 service 0.0106 rays 0.0113 skyline 0.0061 solve 0.0000 atlas 0.0008 total 0.6066
+Diagnostic GPU submissions 1 sum 19.970 ms (overlap possible), render 1/19.970 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.004 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.004 ms, upload 0/0.000 ms, invalid 0, failed 0
+Worst street reprojection p95 0.00339 px over 20 crossings
+10 round trips, 122 builds, 6.894 MiB lighting uploads, worst host stream 14.591 ms, 2590.0 MiB Metal
+Diagnostic GPU submissions 1 sum 27.219 ms (overlap possible), render 1/27.219 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.031 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.031 ms, upload 0/0.000 ms, invalid 0, failed 0
+Actor turn 0.0000 rad, 72769 solid pixels, 0 move >2px, reset 1
+Motion p95 at nearest depth 0.00000 px, at shaded depth 0.00000 px (p99 0.00000)
+Diagnostic GPU submissions 1 sum 28.724 ms (overlap possible), render 1/28.724 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.032 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.032 ms, upload 0/0.000 ms, invalid 0, failed 0
+Actor turn 0.0000 rad, 72712 solid pixels, 0 move >2px, reset 0
+Motion p95 at nearest depth 0.00190 px, at shaded depth 0.00190 px (p99 0.00229)
+Diagnostic GPU submissions 1 sum 25.919 ms (overlap possible), render 1/25.919 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.032 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.032 ms, upload 0/0.000 ms, invalid 0, failed 0
+Actor turn 0.2361 rad, 71941 solid pixels, 71461 move >2px, reset 0
+Motion p95 at nearest depth 2.22952 px, at shaded depth 0.02263 px (p99 0.23181)
+Diagnostic GPU submissions 1 sum 23.270 ms (overlap possible), render 1/23.270 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.029 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.029 ms, upload 0/0.000 ms, invalid 0, failed 0
+Actor turn 0.0000 rad, 71901 solid pixels, 0 move >2px, reset 0
+Motion p95 at nearest depth 0.00190 px, at shaded depth 0.00190 px (p99 0.00232)
+Diagnostic GPU submissions 1 sum 19.088 ms (overlap possible), render 1/19.088 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 0.027 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 1/0.027 ms, upload 0/0.000 ms, invalid 0, failed 0
+Actor turn 0.0000 rad, 71925 solid pixels, 0 move >2px, reset 1
+Motion p95 at nearest depth 0.00000 px, at shaded depth 0.00000 px (p99 0.00000)
+Worst actor reprojection p95 0.02263 px over five draws
+Diagnostic GPU submissions 1 sum 32.622 ms (overlap possible), render 1/32.622 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 45.349 ms (overlap possible), render 1/45.349 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 93.8 196.6 253.5 and 91.0 236.6 251.9
+Bell -30 cm keys -475.0 385.0, cheeks 106.829 107.514
+Diagnostic GPU submissions 1 sum 30.145 ms (overlap possible), render 1/30.145 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 28.748 ms (overlap possible), render 1/28.748 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 93.2 195.0 253.7 and 94.9 234.9 252.0
+Bell -29 cm keys -475.0 385.0, cheeks 106.846 107.550
+Diagnostic GPU submissions 1 sum 27.761 ms (overlap possible), render 1/27.761 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 40.433 ms (overlap possible), render 1/40.433 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 98.7 190.8 253.7 and 97.9 233.5 252.0
+Bell -28 cm keys -475.0 385.0, cheeks 106.592 107.602
+Diagnostic GPU submissions 1 sum 37.634 ms (overlap possible), render 1/37.634 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 36.953 ms (overlap possible), render 1/36.953 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 101.7 191.4 253.6 and 100.9 237.3 251.9
+Bell -27 cm keys -475.0 385.0, cheeks 106.805 108.228
+Diagnostic GPU submissions 1 sum 41.157 ms (overlap possible), render 1/41.157 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 32.403 ms (overlap possible), render 1/32.403 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 101.1 186.7 253.6 and 104.8 236.6 252.0
+Bell -26 cm keys -475.0 385.0, cheeks 106.298 108.347
+Diagnostic GPU submissions 1 sum 35.874 ms (overlap possible), render 1/35.874 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 36.361 ms (overlap possible), render 1/36.361 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 103.8 192.8 253.6 and 107.8 234.7 251.0
+Bell -25 cm keys -475.0 385.0, cheeks 107.068 108.297
+Diagnostic GPU submissions 1 sum 37.221 ms (overlap possible), render 1/37.221 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 40.250 ms (overlap possible), render 1/40.250 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 108.9 194.0 253.6 and 110.9 234.2 251.2
+Bell -24 cm keys -475.0 385.0, cheeks 107.208 108.483
+Diagnostic GPU submissions 1 sum 34.353 ms (overlap possible), render 1/34.353 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 40.867 ms (overlap possible), render 1/40.867 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 111.4 194.8 253.7 and 113.9 237.5 251.3
+Bell -23 cm keys -475.0 385.0, cheeks 107.477 109.033
+Diagnostic GPU submissions 1 sum 39.066 ms (overlap possible), render 1/39.066 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 38.670 ms (overlap possible), render 1/38.670 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 113.2 191.0 253.7 and 117.9 235.5 251.3
+Bell -22 cm keys -475.0 385.0, cheeks 107.224 109.055
+Diagnostic GPU submissions 1 sum 38.533 ms (overlap possible), render 1/38.533 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 37.732 ms (overlap possible), render 1/37.732 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 115.4 189.7 253.6 and 120.9 234.1 251.3
+Bell -21 cm keys -475.0 385.0, cheeks 107.237 109.116
+Diagnostic GPU submissions 1 sum 32.579 ms (overlap possible), render 1/32.579 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 39.656 ms (overlap possible), render 1/39.656 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 118.1 190.4 253.6 and 124.8 236.5 251.0
+Bell -20 cm keys -475.0 385.0, cheeks 107.465 109.542
+Diagnostic GPU submissions 1 sum 32.539 ms (overlap possible), render 1/32.539 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 30.542 ms (overlap possible), render 1/30.542 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 120.8 193.5 253.6 and 127.8 236.8 250.8
+Bell -19 cm keys 385.0 -475.0, cheeks 107.960 109.788
+Diagnostic GPU submissions 1 sum 34.071 ms (overlap possible), render 1/34.071 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 39.487 ms (overlap possible), render 1/39.487 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 114.4 196.6 253.6 and 130.9 235.7 250.9
+Bell -18 cm keys 385.0 -475.0, cheeks 108.035 109.876
+Diagnostic GPU submissions 1 sum 34.519 ms (overlap possible), render 1/34.519 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 36.158 ms (overlap possible), render 1/36.158 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 117.5 192.6 253.7 and 134.8 233.8 251.0
+Bell -17 cm keys 385.0 -475.0, cheeks 107.820 109.918
+Diagnostic GPU submissions 1 sum 33.684 ms (overlap possible), render 1/33.684 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 29.410 ms (overlap possible), render 1/29.410 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 120.8 193.3 253.7 and 137.8 237.3 251.1
+Bell -16 cm keys 385.0 -475.0, cheeks 108.034 110.502
+Diagnostic GPU submissions 1 sum 38.126 ms (overlap possible), render 1/38.126 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 42.272 ms (overlap possible), render 1/42.272 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 123.8 188.7 253.7 and 140.9 237.0 251.1
+Bell -15 cm keys 385.0 -475.0, cheeks 107.764 110.668
+Diagnostic GPU submissions 1 sum 31.338 ms (overlap possible), render 1/31.338 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 40.754 ms (overlap possible), render 1/40.754 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 127.1 194.2 253.7 and 144.8 235.4 251.1
+Bell -14 cm keys 385.0 -475.0, cheeks 108.455 110.723
+Diagnostic GPU submissions 1 sum 31.035 ms (overlap possible), render 1/31.035 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 40.328 ms (overlap possible), render 1/40.328 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 130.4 195.9 253.8 and 147.8 233.4 251.2
+Bell -13 cm keys 385.0 -475.0, cheeks 108.823 110.738
+Diagnostic GPU submissions 1 sum 43.449 ms (overlap possible), render 1/43.449 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 36.974 ms (overlap possible), render 1/36.974 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 121.3 191.9 253.8 and 150.9 237.8 251.4
+Bell -12 cm keys 385.0 -475.0, cheeks 108.043 111.419
+Diagnostic GPU submissions 1 sum 37.969 ms (overlap possible), render 1/37.969 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 39.110 ms (overlap possible), render 1/39.110 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 124.6 193.0 253.7 and 154.8 236.7 251.6
+Bell -11 cm keys 385.0 -475.0, cheeks 108.303 111.528
+Diagnostic GPU submissions 1 sum 40.253 ms (overlap possible), render 1/40.253 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 40.108 ms (overlap possible), render 1/40.108 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Visibility RGB lamp/moon/pane 128.7 191.5 253.7 and 157.7 235.2 251.6
+Bell -10 cm keys 385.0 -475.0, cheeks 108.318 111.572
+Diagnostic GPU submissions 1 sum 35.945 ms (overlap possible), render 1/35.945 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 33.159 ms (overlap possible), render 1/33.159 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 30.831 ms (overlap possible), render 1/30.831 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 39.485 ms (overlap possible), render 1/39.485 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 31.443 ms (overlap possible), render 1/31.443 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 40.853 ms (overlap possible), render 1/40.853 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 41.126 ms (overlap possible), render 1/41.126 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 31.625 ms (overlap possible), render 1/31.625 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 40.085 ms (overlap possible), render 1/40.085 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 29.426 ms (overlap possible), render 1/29.426 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 34.739 ms (overlap possible), render 1/34.739 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 35.495 ms (overlap possible), render 1/35.495 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 35.959 ms (overlap possible), render 1/35.959 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 41.265 ms (overlap possible), render 1/41.265 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 38.456 ms (overlap possible), render 1/38.456 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 39.006 ms (overlap possible), render 1/39.006 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 39.239 ms (overlap possible), render 1/39.239 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 40.932 ms (overlap possible), render 1/40.932 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 36.264 ms (overlap possible), render 1/36.264 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 33.999 ms (overlap possible), render 1/33.999 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Diagnostic GPU submissions 1 sum 41.548 ms (overlap possible), render 1/41.548 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Bell handoff across 20 cm both ways, 2 lamp exchanges, 0 changes at fixed position with zoom. Worst one cm step 0.780 luma codes

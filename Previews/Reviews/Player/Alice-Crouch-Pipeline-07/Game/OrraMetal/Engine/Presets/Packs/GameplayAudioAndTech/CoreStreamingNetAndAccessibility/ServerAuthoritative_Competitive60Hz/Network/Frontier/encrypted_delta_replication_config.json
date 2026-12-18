@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "transport": {
+    "fast_retransmit_gap": 2,
+    "initial_rtt_ms": 35.0,
+    "min_rto_ms": 15.0,
+    "pacing_gain": 1.35
+  },
+  "quantization": {
+    "pos_bits": 20,
+    "vel_bits": 14,
+    "quat_comp_bits": 12,
+    "pos_delta_eps_m": 0.002,
+    "vel_delta_eps_mps": 0.005
+  },
+  "replication": {
+    "max_entities": 2048,
+    "baseline_history_ticks": 32,
+    "bandwidth_budget_bytes_per_tick": 4096,
+    "owner_affinity_boost": 8.0
+  },
+  "lag_compensation": {
+    "max_tracked_entities": 128,
+    "history_ring_ticks": 128,
+    "max_rewind_ms": 180.0,
+    "server_tick_rate_hz": 60.0
+  }
+}

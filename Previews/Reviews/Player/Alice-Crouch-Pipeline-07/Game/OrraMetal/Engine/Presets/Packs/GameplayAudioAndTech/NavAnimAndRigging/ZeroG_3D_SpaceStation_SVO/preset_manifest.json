@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/NavAnimAndRigging/ZeroG_3D_SpaceStation_SVO",
+  "category": "Packs",
+  "domain": "NavAnimAndRigging",
+  "title": "Zero-G Space Station — 3D Volumetric SVO & Micro-Gravity Rig",
+  "summary": "Full 6-DoF 3D volumetric navigation for zero-G stations, drones, and aerial interiors: 128 m depth-8 Sparse Voxel Octree (262,144 nodes), symmetric 1.0 climb/dive cost across 89-deg pitch, 3-pass string-pull smoothing, 1,024 LOS steps, and zero-gravity rig springs.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "navigation",
+    "3d",
+    "svo",
+    "zero-g",
+    "space-station",
+    "volumetric",
+    "flight"
+  ],
+  "overridden_modules": [
+    "Navigation/Frontier/volumetric_nav_octree_config.json",
+    "Rigging/Frontier/powered_animation_rig_config.json",
+    "Rigging/control_rig_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (depth-8 octree & 3-pass 3D string-pull path smoothing)",
+    "gpu_impact": "negligible",
+    "memory_impact": "medium (~20 MiB for 262K SVO octree nodes)",
+    "notes": "Removes ground-plane assumptions for orbital bays, underwater labs, and hovering drones."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_max_particles": 524288,
+  "max_emitters": 256,
+  "max_ribbon_points": 512,
+  "max_decals": 512
+}

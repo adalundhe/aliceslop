@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "max_ply_depth": 6,
+  "root_parallel_trees": 24,
+  "iterations_per_root": 80,
+  "posture_eval_weight": 1.35,
+  "kill_bonus": 5.5
+}

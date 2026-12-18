@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:">
+<title>Nell • Contact and recovery</title>
+<style>
+:root{font:15px/1.44 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:dark;color:#f9f2e4;background:#131c23;--line:#39454c;--gold:#f7bd86;--mist:#b8cacd;--mint:#91d5c7}
+*{box-sizing:border-box}body{max-width:1550px;margin:auto;padding:1.4vw 3vw 4rem}header,.tabs,.row,.flex{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}header{justify-content:space-between;padding:1.1rem 0}small,.meta,dt{color:var(--mist)}h1,h2,p,dl{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(28px,3vw,48px);line-height:1.16}h2{font-size:1.52rem}.kicker,dt{font-size:.73rem;font-weight:600;text-transform:uppercase;letter-spacing:.135em}.kicker{color:var(--gold);margin-bottom:.35rem}
+button,select{font:inherit;font-weight:560;cursor:pointer;border:1px solid #51626c;background:#1c2832;color:inherit;border-radius:6px;min-height:40px;padding:6px 12px}button:hover,select:hover{background:#293944}button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#382c23}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}button:disabled{opacity:.5;cursor:default}.tabs:empty{display:none}.tabs{margin:0 0 1rem}
+main{display:grid;grid-template-columns:minmax(0,1fr) 307px;gap:1.35rem}aside{padding:1rem;border:1px solid var(--line);border-radius:8px;background:#19242c}video{display:block;aspect-ratio:16/9;width:100%;background:#05080d;border-radius:5px}a{color:var(--mint)}.meta,output,dd,.number,.mark{font-variant-numeric:tabular-nums}.meta{font-size:.88rem}.row{justify-content:space-between;margin:1.05rem 0 .55rem}#toggle{color:#17262a;background:var(--mint);min-width:82px}input{display:block;width:100%;accent-color:var(--gold);margin:0;cursor:ew-resize}#ticks{position:relative;height:14px;pointer-events:none;margin:0 7px}i{position:absolute;width:2px;height:11px;background:var(--gold)}i.paid{background:var(--mint);height:8px}
+p{color:#d5e1e2;max-width:79ch;margin:.65rem 0}.label{color:var(--mint);margin:0}.legend{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mist)}.meter{display:grid;grid-template-columns:1fr 1fr;gap:1rem;border-block:1px solid var(--line);padding:.9rem 0;margin:.8rem 0}dd{font-size:1.25rem;margin:.18rem 0 0}.two{grid-column:1/-1}#events{display:grid;grid-template-columns:1fr;gap:.36rem;font-size:.9rem}.mark{display:flex;align-items:center;justify-content:space-between;border-color:transparent;border-left:3px solid var(--gold);border-radius:0;min-height:36px}.mark.protected{border-left-color:var(--mint)}.mark[aria-pressed=true]{border-width:1px 1px 1px 3px}.mark span{color:var(--mist);font-weight:400}.fine{font-size:.84rem;color:var(--mist);margin:.5rem 0}#foot{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}details{border-top:1px solid var(--line);margin-top:1.5rem;padding-top:.8rem}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 ui-monospace,monospace;color:var(--mist)}.explain{margin:.9rem 0 0;color:var(--mist);font-size:.86rem}
+@media(max-width:935px){main{grid-template-columns:100%}#events{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}body{padding:1.1rem}.meta{font-size:.82rem}}@media(max-width:550px){.row{gap:.6rem}.flex{gap:.4rem}button,select{min-height:42px;padding:.32rem .6rem}#events{grid-template-columns:1fr 1fr}.mark{font-size:.82rem;gap:.28rem}#commands{width:100%;justify-content:space-between}.row output{font-size:.9rem}}
+</style>
+<header><div><div class="kicker">Saint Orra &nbsp; / &nbsp; Combat study</div><h1>Contact and recovery</h1></div><div class="meta">Bell Street &nbsp; · &nbsp; 6 s &nbsp; · &nbsp; 1920 × 1080 &nbsp; · &nbsp; 60 fps</div></header>
+<nav id="tabs" class="tabs" aria-label="Take"></nav>
+<main><section><video id="v" playsinline preload="auto" aria-label="Nell faces two giant hands. Use the contact controls to inspect the entire native recording."></video>
+<div class="row"><div class="flex" id="commands"><button id="toggle">Play</button><button id="back" aria-label="Previous picture">−1</button><button id="next" aria-label="Next picture">+1</button><select id="rate" aria-label="Playback speed"><option>1×</option><option>0.5×</option><option>0.25×</option><option>0.1×</option></select><button id="sound">Mute</button></div><output id="clock"></output></div>
+<input id="head" type="range" min="0" max="359" step="1" value="0" aria-label="Picture number"><div id="ticks"></div>
+<div class="legend"><span style="color:var(--mint)">Shield or sword</span><span>← → step &nbsp; · &nbsp; Space plays</span><span style="color:var(--gold)">Body contact</span></div>
+<div id="foot"><p id="caption"></p><a id="raw">Original movie ↗</a></div>
+<p class="fine">The numbered stops mark the picture reporting each contact. A crossing may happen between pictures. Pause and step around it to see the approach and separation. The movie runs on its recorded clock. It does not measure live frame rate.</p></section>
+<aside><div class="kicker">Measured contacts</div><div id="events"></div>
+<p class="fine" id="label"></p><h2 id="site"></h2><dl class="meter"><div><dt>Contact tick</dt><dd id="time"></dd></div><div><dt>Normal impulse</dt><dd id="normal"></dd></div>
+<div class="two"><dt>Impulse on Nell &nbsp; · &nbsp; N·s &nbsp; / &nbsp; x, y, z</dt><dd id="impulse"></dd></div>
+<div class="two"><dt>Root shift from start &nbsp; · &nbsp; current picture</dt><dd id="root"></dd></div></dl>
+<p id="depth" class="fine"></p><p class="explain">The depth value measures occlusion from this camera. It cannot tell you the gap between two surfaces. A contact impulse also excludes any subsequent sustained pressure.</p></aside></main>
+<details><summary>Build and file checks</summary><pre id="proof"></pre></details>
+<script>
+'use strict';
+const shots=[{"title":"01   •   Original","file":"Return520.mp4","caption":"First shield break, then the hand catches the head. At the last blow the close hand hides much of the contact. The blade tip appears to carry the rise before the film ends.","frames":[[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[-0.0096,-0.6544,0.0],[-0.0382,-2.6005,0.0],[-0.1018,-5.0498,0.0],[-0.1959,-7.723,0.0],[-0.2912,-10.5598,0.0],[-0.3854,-13.4598,0.0],[-0.4763,-16.3347,0.0],[-0.5626,-19.1281,0.0],[-0.6435,-21.8079,0.0],[-0.7178,-24.3108,0.0],[-0.7849,-26.5719,0.0],[-0.8451,-28.6034,0.0],[-0.8987,-30.414,0.0],[-0.9459,-32.0076,0.0],[-0.9868,-33.386,0.0],[-1.0212,-34.55,0.0],[-1.0493,-35.4999,0.0],[-1.0711,-36.2361,0.0],[-1.087,-36.771,0.0],[-1.0978,-37.138,0.0],[-1.1049,-37.3763,0.0],[-1.1092,-37.5223,0.0],[-1.1117,-37.6056,0.0],[-1.113,-37.6487,0.0],[-1.1135,-37.6675,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.1137,-37.6726,0.0],[-1.229,-37.7039,0.0],[-1.564,-37.8441,0.0],[-2.1034,-38.1382,0.0],[-2.7356,-38.505,0.0],[-3.3389,-38.8553,0.0],[-3.9025,-39.1827,0.0],[-4.4193,-39.4831,0.0],[-4.8871,-39.7549,0.0],[-5.305,-39.9978,0.0],[-5.6727,-40.2116,0.0],[-5.9902,-40.3961,0.0],[-6.2585,-40.5523,0.0],[-6.4838,-40.6847,0.0],[-6.6588,-40.7876,0.0],[-6.7862,-40.8626,0.0],[-6.8737,-40.9142,0.0],[-6.9307,-40.9478,0.0],[-6.9656,-40.9684,0.0],[-6.9856,-40.9802,0.0],[-6.996,-40.9864,0.0],[-7.0005,-40.9891,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0018,-40.9899,0.0],[-7.0197,-40.9681,0.0],[-7.0654,-40.9072,0.0],[-7.117,-40.8354,0.0],[-7.1653,-40.7681,0.0],[-7.2067,-40.7104,0.0],[-7.2392,-40.665,0.0],[-7.2631,-40.6317,0.0],[-7.2796,-40.6087,0.0],[-7.2904,-40.5936,0.0],[-7.2971,-40.5843,0.0],[-7.3009,-40.5789,0.0],[-7.303,-40.5761,0.0],[-7.3039,-40.5748,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.3041,-40.5745,0.0],[-7.4126,-40.7914,0.0],[-7.9112,-41.9342,0.0],[-8.6086,-43.4732,0.0],[-9.4135,-45.2242,0.0],[-10.4278,-47.3901,0.0],[-12.3841,-50.967,0.0],[-14.3549,-54.5422,0.0],[-16.3427,-58.1439,0.0],[-18.361,-61.7514,0.0],[-20.4343,-65.4215,0.0],[-22.5588,-69.1538,0.0],[-24.7178,-72.9121,0.0],[-26.9019,-76.6892,0.0],[-29.1036,-80.4767,0.0],[-31.3156,-84.2675,0.0],[-33.5293,-88.0551,0.0],[-35.7406,-91.8361,0.0],[-37.945,-95.6088,0.0],[-40.1453,-99.371,0.0],[-42.3497,-103.121,0.0],[-44.1949,-106.8619,0.0],[-45.4334,-110.6983,0.0],[-46.6134,-114.5277,0.0],[-47.7183,-118.3332,0.0],[-48.7743,-122.1143,0.0],[-49.7584,-125.8824,0.0],[-50.2173,-129.2251,0.0],[-50.1764,-131.8801,0.0],[-50.0189,-133.9839,0.0],[-49.8267,-135.9401,0.0],[-49.5448,-137.7168,0.0],[-49.2276,-139.345,0.0],[-48.8602,-140.7431,0.0],[-48.448,-141.9306,0.0],[-48.0444,-142.9119,0.0],[-47.6522,-143.7193,0.0],[-47.2702,-144.3531,0.0],[-46.8883,-144.828,0.0],[-46.514,-145.1861,0.0],[-46.1831,-145.4776,0.0],[-45.9286,-145.679,0.0],[-45.7399,-145.7803,0.0],[-45.6204,-145.8018,0.0],[-45.5707,-145.7569,0.0],[-45.5842,-145.6549,0.0],[-45.6563,-145.5278,0.0],[-45.7734,-145.3867,0.0],[-45.9212,-145.2226,0.0],[-46.0963,-145.0392,0.0],[-46.295,-144.844,0.0],[-46.5133,-144.6427,0.0],[-46.7453,-144.4352,0.0],[-46.9678,-144.2346,0.0],[-47.1662,-144.08,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0],[-47.3622,-143.966,0.0]],"events":[{"f":52,"id":1,"t":104.720825,"k":104,"site":"Shield side","guard":true,"ns":46.4286,"pt":[7.4364,12.8119,138.801],"j":[-0.68062,-46.33,-2.94611],"gap":11.4196,"close":18.17274,"px":[906.688,364.061]},{"f":54,"id":5,"t":108.571662,"k":109,"site":"Head","guard":false,"ns":9.3901,"pt":[-17.863,-12.2206,138.5057],"j":[-2.08083,-8.66221,-2.96819],"gap":5.5106,"close":9.50145,"px":[1032.92,364.296]},{"f":110,"id":19,"t":220.937282,"k":221,"site":"Left hand","guard":false,"ns":8.0298,"pt":[30.3401,-55.0256,111.1734],"j":[-8.16758,-2.21054,-1.62136],"gap":72.5709,"close":3.48,"px":[894.913,458.022]},{"f":220,"id":27,"t":440.801281,"k":440,"site":"Sword","guard":true,"ns":2.2681,"pt":[64.8428,-23.3326,64.2914],"j":[-1.26924,1.53674,-1.51713],"gap":96.7847,"close":10.21866,"px":[673.423,655.047]},{"f":277,"id":32,"t":555.745022,"k":555,"site":"Shield side","guard":true,"ns":20.4253,"pt":[19.2129,-32.8552,140.7152],"j":[-3.05487,-6.10738,-19.2499],"gap":71.0607,"close":15.80158,"px":[856.865,349.206]},{"f":279,"id":34,"t":557.000001,"k":558,"site":"Head","guard":false,"ns":77.0578,"pt":[1.6483,-27.4,138.8162],"j":[-7.83045,-20.82452,-74.98452],"gap":96.0403,"close":12.26595,"px":[897.858,364.23]}],"build":"22d34c803486199b6bc2b5c36ce061ad566c9ae4d777f78bef5ddffdb780eefc","take":"42cb3a1ce5d29cdf82e7e63c4b2d98e3b7384ebfba6cc82703daedb58dc2dc78","shot":"ea37ac048db91ee5be2c4bff706965d74afe3c467845e1c787342e3fc3e5fef2","movie":"095f5c26766aaa9c5d54f9299d52291ecb12979c7037f1850dbe8b72f69cf24e","log":"14720371aa9391f7723e676423f1edad6f6fccdf948034e88d18661ad852401d"}];
+const by=id=>document.getElementById(id), field=(id,text)=>by(id).textContent=text;
+const v=by('v'),clamp=x=>Math.max(0,Math.min(359,x)),digits=x=>String(x).padStart(3,'0');
+let take=shots[0],target=0,shown=0,selected=-1,frameCall=0,epoch=0;
+function draw(f){
+  f=shown=target=clamp(f);
+  const a=take.frames[f], b=take.frames[0], d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+  field('clock','F'+digits(f)+'   /   '+(f/60).toFixed(3)+' s');
+  by('head').value=f;
+  field('root', d.toFixed(1)+' cm across ground');
+  const i=take.events.reduce((k,e,t)=>e.f<=f?t:k,-1),n=Math.max(0,i),e=take.events[n];
+  if(!e){field('label','No receipts');return}
+  const stage=(i<0?'Next':e.f===f?'This picture':'Most recent');
+  field('label',stage+'  ·  F'+digits(e.f)+'  ·  event '+e.id);
+  if(n===selected)return;
+  selected=n;
+  [...by('events').children].forEach((el,k)=>el.setAttribute('aria-pressed',String(k===n)));
+  field('site',e.site);field('time',e.t.toFixed(3));field('normal',e.ns.toFixed(1)+' N·s');
+  field('impulse',e.j.map(x=>x.toFixed(1).replace('-','−')).join('   /   '));
+  field('depth','At F'+digits(e.f)+', the measured contact was '+Math.abs(e.gap).toFixed(1)+' cm '+(e.gap>=0?'behind':'in front of')+' the visible depth at its screen position.');
+}
+function jump(i){
+  v.pause();target=clamp(i);
+  if(v.readyState>=1)v.currentTime=(target+.05)/60;
+  draw(target);
+}
+function sample(t){if(!v.seeking&&!v.paused&&Number.isFinite(t))draw(Math.floor(t*60+.001))}
+function watch(){
+  const id=++epoch;
+  const seen=(_,info)=>{
+    if(id!==epoch||v.paused)return;
+    sample(info?info.mediaTime:v.currentTime);
+    frameCall=v.requestVideoFrameCallback?v.requestVideoFrameCallback(seen):requestAnimationFrame(seen)
+  };
+  seen();
+}
+function play(){
+  if(!v.paused){v.pause();return}
+  if(target===359)jump(0);
+  v.play().catch(e=>{if(e.name!=='AbortError')field('caption','Open the original MP4 using the link below. '+e.message)});
+}
+function view(t){
+  v.pause();take=t;selected=-1;
+  by('events').replaceChildren();by('ticks').replaceChildren();
+  for(const [i,e] of t.events.entries()){
+    let mark=document.createElement('i');mark.style.left=e.f/359*100+'%';if(e.guard)mark.className='paid';by('ticks').append(mark);
+    let button=document.createElement('button');button.className='mark'+(e.guard?' protected':'');
+    button.textContent=e.site;let at=document.createElement('span');at.textContent='F'+digits(e.f);
+    button.append(at);button.onclick=()=>jump(e.f);by('events').append(button);
+  }
+  [...by('tabs').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(shots[i]===t)));
+  by('raw').href=t.file;field('caption',t.caption);
+  field('proof',['Build  '+t.build,'Shot   '+t.shot,'Take   '+t.take,'Video  '+t.movie,'Log    '+t.log].join('\n'));
+  v.src=t.file;v.load();draw(target)
+}
+v.onloadedmetadata=()=>{v.playbackRate=parseFloat(by('rate').value);jump(target)};
+v.onplay=()=>{field('toggle','Pause');watch()};
+v.onpause=()=>{++epoch;field('toggle','Play')};
+v.onended=()=>draw(359);
+v.onerror=()=>field('caption','Keep this page and its original movie files in the same folder. You can also open the movie directly.');
+by('toggle').onclick=play;v.onclick=play;
+by('back').onclick=()=>jump(target-1);by('next').onclick=()=>jump(target+1);
+by('sound').onclick=()=>{v.muted=!v.muted;field('sound',v.muted?'Unmute':'Mute')};
+by('rate').onchange=e=>v.playbackRate=parseFloat(e.target.value);
+by('head').oninput=e=>jump(+e.target.value);
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+  if(e.key==='ArrowRight')jump(target+1);else if(e.key==='ArrowLeft')jump(target-1);
+  else if(e.code==='Space'&&e.target.tagName!=='BUTTON')play();else return;e.preventDefault()
+});
+if(shots.length>1)for(const t of shots){const b=document.createElement('button');b.textContent=t.title;b.onclick=()=>view(t);by('tabs').append(b)}
+view(take);
+</script></html>

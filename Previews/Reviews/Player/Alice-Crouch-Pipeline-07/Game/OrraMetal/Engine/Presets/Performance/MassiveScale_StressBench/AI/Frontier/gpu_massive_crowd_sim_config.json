@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_max_agents": 250000,
+  "hash_table_buckets": 131072,
+  "max_neighbors_per_agent": 24,
+  "max_hero_promotions": 512,
+  "max_hero_demotions": 512,
+  "threadgroup_size": 256
+}

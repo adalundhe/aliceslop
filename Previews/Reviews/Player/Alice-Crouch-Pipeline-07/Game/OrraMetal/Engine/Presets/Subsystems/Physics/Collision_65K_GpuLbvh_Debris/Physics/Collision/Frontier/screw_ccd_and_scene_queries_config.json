@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "ccd_max_iterations": 160,
+  "ccd_tolerance_cm": 0.0025,
+  "ccd_enable_bilateral_angular_bound": true,
+  "default_max_query_hits": 128,
+  "default_batch_query_capacity": 16384,
+  "parallel_query_threshold": 32,
+  "self_collision_hash_table_buckets": 131072,
+  "default_max_self_collision_pairs": 32768
+}

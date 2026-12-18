@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saint Orra · Reflected timber and the submerged bed</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#111314;color:#ecece7;font:16px/1.45 system-ui}
+body{max-width:1620px;padding:1.5vh 3vw 3em;margin:auto}
+header,nav,.row,.key,.buttons{display:flex;align-items:center;gap:.55em;flex-wrap:wrap} header,.key{justify-content:space-between}
+h1{font:500 clamp(1.65rem,3.2vw,3rem) Georgia,serif;margin:.22em 0}
+small,.sub{color:#b9beba;font-size:.85em}.gold{color:#efcc94}
+nav{margin:1em 0 .65em}button,a,select{font:inherit;color:inherit}
+button,select{background:#1d2020;border:1px solid #474b4b;border-radius:.35em;cursor:pointer;padding:.42em .9em}button[aria-pressed=true],button#play{background:#efd6a8;color:#141819;border-color:#efd6a8}button:disabled{opacity:.4;cursor:wait}
+a{text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #f4c681;outline-offset:2px}
+.key{margin:.65em 0 .5em;font-size:.84em}
+input{min-width:8em;flex:auto;accent-color:#efcc94}
+.row{margin:.7em 0;font-variant-numeric:tabular-nums}
+#scene{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;touch-action:none;background:#070808}
+video,.layer{position:absolute;display:block;left:0;top:0;width:100%;height:100%}
+video{object-fit:fill}
+#compare{clip-path:inset(0 0 0 var(--split))}
+#edge{position:absolute;height:100%;left:var(--split);border-left:1px solid #f6d996;pointer-events:none}
+#hint{max-width:88ch;margin-bottom:.4em}
+#read{min-width:10em;font-variant-numeric:tabular-nums}.right{margin-left:auto}
+#status{display:inline-block}
+footer{margin-top:1em;border-top:1px solid #3e4343;padding-top:.6em}
+@media(max-width:760px){.right{margin-left:0}button,select{font-size:14px;padding:.5em .72em}.key{font-size:.78em}}
+.list{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(min(28em,100%),1fr))}
+figure{margin:0}figcaption{padding-bottom:.6em}.map{position:relative;cursor:crosshair}.map:focus-visible{outline:1px solid #f2c487}
+.map img{width:100%;display:block}.map i{position:absolute;pointer-events:none;box-shadow:inset 0 0 0 1.5px #f6d996}
+details{margin:1.4em 0}summary{cursor:pointer;font-size:1.12em;color:#efcc94}
+#scene{border-radius:.22em}#play{min-width:6em}#film{max-width:min(100%,90em);margin:auto}
+#hint{max-width:100ch}#cost{font-variant-numeric:tabular-nums}
+body{background:linear-gradient(135deg,#181c20,transparent 40em)}#read{min-width:9em}.sub{line-height:1.5}
+@media(min-width:920px) and (max-aspect-ratio:24/9){
+  #film{max-width:min(100%,max(840px,calc((100vh - 19rem)*16/9)))}
+  h1{font-size:clamp(1.65rem,2.7vw,2.65rem)}
+  nav{margin:.45em 0}
+  button,select{font-size:.92em;padding:.38em .7em}
+  .row{margin:.45em 0}
+}
+@media(max-width:650px){
+  .right{margin-left:0}
+  .key{gap:.4em}
+  .row{gap:.3em}
+  button,select{font-size:14px;padding:.48em .65em}
+  input{min-width:5em;width:20%}
+}
+</style>
+<div id="film"><header><div><div class="sub gold">SAINT ORRA &nbsp; / &nbsp; LIGHTING STUDY 85–88</div>
+<h1>Reflected timber and the submerged bed</h1></div><a href="evidence.json">View capture records ↗</a></header>
+<div class="sub">4K · 60 Hz scripted input · Software rays · Unaltered captures · Work in progress</div>
+<nav aria-label="Scenes">
+<button id="quay">Quay</button><button id="drain">Drain</button>
+<select id="version" aria-label="Lighting trial"></select>
+<div class="right buttons">
+<button id="detail">Detail</button>
+<select id="rate" aria-label="Playback rate"><option value="1">Full speed</option><option value=".5">Half speed</option><option value=".25">Quarter speed</option></select>
+<button id="restart">Restart</button><button id="play" disabled>Play</button></div></nav>
+<div class="key"><a id="before">Control ↗</a><a id="after">Trial ↗</a></div>
+<div id="scene" style="--split:50%">
+<div class="layer"><video id="left" muted playsinline preload="auto" aria-label="Original light"></video></div>
+<div class="layer" id="compare"><video id="right" muted playsinline preload="auto" aria-label="Selected trial"></video></div><div id="edge"></div></div>
+<div class="row"><button id="first">Control</button><input id="split" type="range" min="0" max="100" value="50" aria-label="Comparison divider"><button id="last">Trial</button></div>
+<div class="row"><button id="prev" aria-label="Previous frame">−1</button><input id="cursor" type="range" min="0" step="1" value="0" aria-label="Source frame"><button id="next" aria-label="Next frame">+1</button><span id="read"></span></div>
+<div class="sub" id="status">Reading both movies…</div>
+<p id="hint"></p>
+<div class="sub" id="cost"></div>
+<footer class="sub">Drag the divider or use the Control and Trial buttons. Space toggles playback. Comma and period step both paused movies. Frame numbers start at zero. During playback the two decoders can drift. Pause to seek both to one source frame. For the sound or a single full-resolution take, open the corresponding film above.</footer>
+<details open><summary>Every frame in order</summary>
+<p class="sub" id="legend"></p>
+<div class="list">
+<figure><figcaption id="cap0"></figcaption><div id="sheet0" class="map"><img alt="Waterline from every control frame in order"><i></i></div></figure>
+<figure><figcaption id="cap1"></figcaption><div id="sheet1" class="map"><img alt="Waterline from every trial frame in order"><i></i></div></figure>
+</div></details>
+<p class="sub">Both sides of each pair use the same inputs, assets and city geometry in Saint Orra. Only lighting code and its supporting data change. The visible sky trial uses a newer city build on both sides. Compare only within the selected pair. The figures above measure isolated GPU passes during export. All ten films take longer on the GPU than the 16.67 ms available at 60 fps. In a separate six-second live towpath run, build d57fa743 showed 149 of 153 frames at 4K. The median and 95th percentile display intervals were both 41.67 ms.</p></div>
+<script src="./films.js"></script>
+<script>
+const el=id=>document.getElementById(id), pair=[el('left'),el('right')];
+const takes=films, messages={
+Quay:'Follow the moving edge of the pile as the sky flashes across the water. The glints still form rows and the lower hull largely disappears between flashes. The camera is still moving as the film ends.',
+Drain:'Watch the space between the kerbs under cover. In the lamp trial, paving joints appear and a broad, jagged shadow moves with the hem. The boots still look dry.'
+};
+const trialLabel={
+85:'The ray now reads the opposite bank’s timber, joints and changing waterline.',
+87:'The same bank remains in place. Light from windows and gas lamps now bends through the water and falls on the actual bed.',
+86:'In the updated city, cloud light follows the visible sky at the surface. The cover still shelters the channel from direct rain.'};
+const bases={85:80,87:85,86:88},choices=['86','85','87'];
+for(const k of choices)el('version').add(new Option(takes.Quay.variants[k].label,k));
+el('version').value=choices.at(-1);
+let take, last, scene, ready=false, playing=false, zoom=true, frame=0, version=0, action=0, delivered=[null,null];
+const clamp=n=>Math.max(0,Math.min(last,Math.round(n)));
+function render(){
+  const values=pair.map((v,i)=>clamp((delivered[i]??v.currentTime)*60));
+  el('cursor').value=playing?values[0]:frame;
+  el('read').textContent=playing?'Left '+values[0]+' · Right '+values[1]:'Frame '+frame+' of 0–'+last;
+  for(const i of [0,1]){
+    const n=playing?values[i]:frame, cols=take.columns, rows=take.frames/cols;
+    const marker=el('sheet'+i).querySelector('i');
+    Object.assign(marker.style,{width:(100/cols)+'%',height:(100/rows)+'%',left:(100*(n%cols)/cols)+'%',top:(100*Math.floor(n/cols)/rows)+'%'});
+  }
+  if(!ready)return;
+  const gap=Math.abs(values[0]-values[1]);
+  el('status').textContent=playing?
+   (gap>1?'Playback differs by '+gap+' frames. Pause for a matched view.':'Playing both files · '+el('rate').value+'×'):
+   pair.some(v=>v.seeking)?'Seeking both files…': 'Paused · Source time '+(frame/60).toFixed(3)+' s';
+}
+function pause(){
+  action++;playing=false;pair.forEach(v=>v.pause());el('play').textContent='Play';
+}
+function seek(n){
+  if(!ready)return;
+  pause(); frame=clamp(n); delivered=[null,null];
+  pair.forEach(v=>v.currentTime=(frame+.25)/60);render();
+}
+function advance(){
+  if(!playing)return;
+  render();
+  if(pair.every(v=>v.ended)){seek(last);return}
+  requestAnimationFrame(advance);
+}
+async function play(){
+  if(!ready)return;
+  if(playing){seek(Math.floor(pair[0].currentTime*60));return}
+  if(frame===last)seek(0);
+  const token=++action;
+  playing=true;el('play').textContent='Pause';
+  delivered=[null,null];
+  pair.forEach((v,i)=>{
+    v.muted=true;v.playbackRate=+el('rate').value;
+    if(v.requestVideoFrameCallback){
+      const present=(t,m)=>{if(action===token&&playing){delivered[i]=m.mediaTime;v.requestVideoFrameCallback(present)}};
+      v.requestVideoFrameCallback(present);
+    }
+  });
+  try{await Promise.all(pair.map(v=>v.play()));if(action===token)advance()}
+  catch(e){if(action===token){pause();el('status').textContent='Paired playback unavailable. Open the original movies above.'}}
+}
+function split(p){
+  p=Math.min(100,Math.max(0,p));el('split').value=p; el('scene').style.setProperty('--split',p+'%');
+}
+function view(){
+  const [x,y,w]=zoom?(scene==='Drain'?[1280,1440,1280]:[0,906,1376]):[0,0,3840];
+  for(const v of pair)Object.assign(v.style,{width:(3840/w*100)+'%',height:(3840/w*100)+'%',left:(-x/w*100)+'%',top:(-y*16/(9*w)*100)+'%'});
+  el('detail').textContent=zoom?'Whole frame':'Detail';el('detail').setAttribute('aria-pressed',zoom);
+}
+function choose(s){
+  pause();const token=++version;take=takes[s];last=take.frames-1;scene=s;ready=false;frame=0;el('cursor').max=last;el('cursor').value=0;el('play').disabled=true;
+  el('read').textContent='';el('status').textContent='Reading both movies…';
+  el('drain').setAttribute('aria-pressed',s==='Drain');el('quay').setAttribute('aria-pressed',s==='Quay');
+  const k=el('version').value, sides=[take.variants[bases[k]],take.variants[k]];
+  el('hint').textContent=messages[s]+' '+trialLabel[k];
+  el('cost').textContent='Export GPU median / p95 in ms  ·  '+sides.map(v=>v.median+' / '+v.p95).join('   →   ');
+  el('legend').textContent=take.frames+' images per film, left to right, '+take.columns+' per row. Select a tile to pause both films on its source frame. The crops are reduced for this overview.';
+  let loaded=0;
+  pair.forEach((v,i)=>{
+    const film=sides[i],file=film.file,link=el(i?'after':'before');
+    link.href=file;link.textContent=film.label+' · '+film.build.slice(0,8)+' ↗';
+    el('cap'+i).textContent=film.label;
+    const map=el('sheet'+i);map.querySelector('img').src=file.replace('.mp4','.jpg');
+    map.onclick=e=>{
+      const r=map.getBoundingClientRect(), cols=take.columns;
+      const x=Math.floor((e.clientX-r.x)*cols/r.width),y=Math.floor((e.clientY-r.y)*take.frames/cols/r.height);
+      seek(y*cols+x);
+    };
+    v.onloadeddata=()=>{if(version!==token)return;if(Math.round(v.duration*60)!==take.frames){el('status').textContent='Unexpected movie length.';return}
+      if(++loaded===2){ready=true;el('play').disabled=false;seek(0)}
+    };
+    v.onerror=()=>{if(version===token){pause();ready=false;el('play').disabled=true;el('status').textContent='Could not decode '+file+'. Open the individual movies above.'}};
+    v.onseeked=()=>{if(ready&&!playing)render()};v.src=file;v.load();
+  });
+  view();
+}
+el('quay').onclick=()=>choose('Quay');el('drain').onclick=()=>choose('Drain');
+el('restart').onclick=()=>seek(0);el('play').onclick=play;
+el('prev').onclick=()=>seek(+el('cursor').value-1);el('next').onclick=()=>seek(+el('cursor').value+1);
+el('rate').onchange=()=>pair.forEach(v=>v.playbackRate=+el('rate').value);
+el('detail').onclick=()=>{zoom=!zoom;view()};
+el('cursor').oninput=e=>seek(+e.target.value);el('split').oninput=e=>split(+e.target.value);
+el('first').onclick=()=>split(100);el('last').onclick=()=>split(0);
+function drag(e){const b=el("scene").getBoundingClientRect();split(100*(e.clientX-b.left)/b.width)}
+el('scene').onpointerdown=e=>{el('scene').setPointerCapture(e.pointerId);drag(e)};
+el('scene').onpointermove=e=>{if(el('scene').hasPointerCapture(e.pointerId))drag(e)};
+document.onkeydown=e=>{if(e.target.matches('select,input,button'))return;
+  if(e.code==='Space'){e.preventDefault();play()}
+  if(e.key===','||e.key==='.')seek(+el('cursor').value+(e.key===','?-1:1))};
+el('version').onchange=()=>choose(scene);
+choose('Drain');
+</script>
+</html>
+
+

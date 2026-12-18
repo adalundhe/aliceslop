@@ -1,0 +1,7 @@
+Level 0.00 144 crossing missing seats, 3 wrong, peak 0.00271568
+Fitted 0.00 144 crossing missing seats, 144 wrong, peak 0.00931688
+Fitted 0.25 144 crossing missing seats, 144 wrong, peak 0.00698776
+Fitted 0.50 144 crossing missing seats, 144 wrong, peak 0.00465856
+Fitted 0.75 144 crossing missing seats, 144 wrong, peak 0.00232929
+Fitted 1.00 144 crossing missing seats, 0 wrong, peak 0.00000012
+Probe GPU 1 submission 4.265833 ms

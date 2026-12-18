@@ -1,0 +1,16 @@
+vectors median display red at rest, frames 0 to 2
+left [0.0, 0.0, 0.0]
+right [0.0, 0.0, 0.0]
+upper [0.0, 0.0, 0.0]
+bridge [0.0, 0.0, 0.0]
+vectors1 median display red at rest, frames 0 to 2
+left [0.0, 0.0, 0.0]
+right [0.0, 0.0, 0.0]
+upper [0.0, 0.0, 0.0]
+bridge [0.0, 0.0, 0.0]
+Held frames 16 through 24. Full-region display luma, 8-bit levels
+region   adjacent_RMS   median_RMS    abs_p99   vs_8_frames_ago_RMS
+left          1.32365      1.23489          4              0.76011
+right         1.07974      1.03903          3              0.74020
+upper         4.52466      4.58331         22              0.78745
+bridge        1.40874      1.37098          5              0.72246

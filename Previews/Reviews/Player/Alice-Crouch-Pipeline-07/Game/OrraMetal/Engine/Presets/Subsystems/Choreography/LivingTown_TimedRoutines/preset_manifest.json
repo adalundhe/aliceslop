@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Choreography/LivingTown_TimedRoutines",
+  "category": "Subsystems",
+  "domain": "Choreography",
+  "title": "Living Town Timed Daily Routines & 2,048-Actor District Schedule",
+  "summary": "High-capacity district choreography tuned for 2,048 concurrent townspeople and watchmen, WorldTimeOfDay shift handovers, storm-shelter path preferences, relaxed civilian pacing, and 18-core parallel dispatch.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "choreography",
+    "town",
+    "schedule",
+    "tod",
+    "ambient"
+  ],
+  "overridden_modules": [
+    "AI/Choreography/encounter_choreographer_config.json",
+    "AI/Choreography/encounter_templates_and_auditor_config.json",
+    "AI/Choreography/npc_path_and_blocking_system_config.json",
+    "AI/Choreography/universal_trigger_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (18-core AllCoreTeam parallel dispatch from 32+ actors)",
+    "gpu_impact": "none",
+    "memory_impact": "low (~520 KiB total for 2,048 active town actors)",
+    "notes": "Ideal for bustling districts with dawn/dusk shift changes, rain-shelter rerouting, and street etiquette."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/ReinforcedMasonry_HeavyFracture",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Reinforced Masonry & Heavy Concrete Slab Fracture",
+  "summary": "Weighty architectural collapse for castle walls, stone pillars, and concrete bunkers: low-velocity 0.68x slab fall, heavy 0.45x tumble spin, billowing 3.4x mortar dust plumes (28 events/impact), high 580 MPa brittle spall hardness, and dead-weight high-damping TGS rubble stacking.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "destruction",
+    "masonry",
+    "concrete",
+    "stone",
+    "heavy",
+    "rubble"
+  ],
+  "overridden_modules": [
+    "Physics/Deformation/MultiScale/surface_dent_gouge_config.json",
+    "Physics/Rigid/Frontier/tgs_soft_ccd_solver_config.json",
+    "World/Destruction/destruction_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (6 substeps & 10 velocity iterations for jitter-free rubble piles)",
+    "gpu_impact": "medium (heavy mortar dust plumes & 180 m LOD2 rubble visibility)",
+    "memory_impact": "low",
+    "notes": "Gives falling columns and ramparts unmistakable multi-ton mass rather than floaty light-plastic debris."
+  }
+}

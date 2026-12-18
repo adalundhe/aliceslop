@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vsm_virtual_pages_dim": 64,
+  "vsm_page_texel_dim": 256,
+  "pcss_light_size_uv": 0.028,
+  "pcss_pcf_samples": 32,
+  "enable_static_page_cache": true
+}

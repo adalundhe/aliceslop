@@ -1,0 +1,13 @@
+Waiting for the current project job to finish.
+Wed Dec 16 23:53:06 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Maya
+Blender
+UnrealEditorServices
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    42Gi   100%     15M  442M    3%   /System/Volumes/Data
+Verified 41 mounted sources
+c612c5141f5f6994ac2a6db5e848304c55e4e17b7574b44f843248c442615b5a
+Wed Dec 16 23:55:39 PST 2026

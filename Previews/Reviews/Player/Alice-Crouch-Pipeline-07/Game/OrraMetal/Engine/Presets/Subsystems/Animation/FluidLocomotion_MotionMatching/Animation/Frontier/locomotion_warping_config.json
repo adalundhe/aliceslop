@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "foot_plant_height_cm": 3.0,
+  "foot_plant_speed_cm_s": 24.0,
+  "lock_blend_in_sec": 0.025,
+  "unlock_blend_out_sec": 0.09,
+  "pelvis_warp_ratio": 0.92,
+  "spine_counter_rotation_ratio": 1.0
+}

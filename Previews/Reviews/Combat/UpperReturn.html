@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upper return · Saint Orra</title>
+<style>
+:root{--night:#132328;--ink:#182d31;--paper:#f8f6f1;--grey:#4e656a;--rule:#c7cfcc;--rust:#9c4128;--teal:#13695f;--gold:#ffcd87}
+*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body{margin:0}body,output{font-variant-numeric:tabular-nums}header,main>section,footer{padding:clamp(23px,3vw,48px) 0}
+.wrap{margin:0 auto;width:min(1260px,92%)}header{background:var(--night);color:#f6f3e9;padding-bottom:0}header a{color:#e4c9a7}
+a{color:var(--teal);text-underline-offset:3px}.mast,.bar,.controls,.caption,.labels{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mast,.eyebrow,figcaption,.label{font-weight:650;font-size:.75rem;text-transform:uppercase;letter-spacing:.11em}
+.mast{color:#bad4d1;border-bottom:1px solid #ffffff38;padding-bottom:14px}
+h1,h2{font:normal clamp(2.15rem,4.6vw,4rem)/1.07 Georgia,serif;margin:.44em 0 .23em;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(2rem,3vw,3rem);margin:.21em 0 .4em}p{max-width:76ch;margin:0 0 1em}header p{color:#cee0e1}
+.bar{margin:17px 0 11px}button,select{border:1px solid #aec7c74a;background:#193137;color:#e6efea;font:inherit;font-size:.9rem;border-radius:5px;padding:.48em .97em;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#e6f0ec;color:#152d2e}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ef9d55;outline-offset:4px}
+#start{background:var(--gold);color:var(--night);min-width:7.5em;font-weight:700}#pictures{display:grid;grid-template-columns:1fr 1fr;gap:1px}figure{margin:0;min-width:0;position:relative}
+video{display:block;width:100%;height:auto;aspect-ratio:1.38;object-fit:cover;background:#10171a}#pictures.full video{aspect-ratio:16/9;object-fit:contain}
+figcaption{display:flex;justify-content:space-between;align-items:center;background:#071213;padding:8px 13px;gap:.4em;font-size:.72rem}
+figcaption a{text-transform:none;letter-spacing:0;font-weight:500}#pictures figure+figure figcaption{color:var(--gold)}
+.controls{justify-content:flex-start;padding-top:13px}.controls output{margin-left:auto;white-space:nowrap}
+input[type=range]{width:100%;cursor:pointer;accent-color:#d79455;min-height:25px;margin:0}
+#markers{display:flex;flex-wrap:wrap;gap:6px}#markers button{font-size:.81rem;border-color:#456168;padding:.4em .85em}
+#state{font-size:.88rem;color:#dce6e3;padding:.9rem 0 1.5rem;margin:0;min-height:3em;max-width:none}
+#state.warning{color:#ffb197}main>section+section{border-top:1px solid var(--rule)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:23px;margin:1.35em 0}
+.facts article{border-top:3px solid var(--ink);padding-top:.55em}.facts p{color:var(--grey);font-size:.96rem}.facts strong{font:normal 2.15rem/1.45 Georgia,serif;display:block}
+.eyebrow{color:var(--rust)}.small,footer{font-size:.9em;color:var(--grey)}
+.plotGrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(325px,1fr);gap:36px;align-items:center}
+#plot{width:100%;max-height:380px;display:block;overflow:visible}svg text{font:13.5px system-ui,sans-serif;fill:var(--grey)}#summary{font-size:.9em;color:var(--grey);min-height:2.8em;margin:.7em 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{text-align:right;padding:10px 7px}th:first-child,td:first-child{text-align:left}tr{border-bottom:1px solid var(--rule)}td:first-child{font-weight:660}
+th{font-size:.78rem;color:var(--grey);text-transform:uppercase;letter-spacing:.02em}#dataRows td:first-child:before{content:"";display:inline-block;width:.8rem;height:.8rem;background:var(--tone);border-radius:50%;margin-right:.4rem}
+#instant{font-weight:640}.caption{font-size:.89rem}.key{border-bottom:1px solid var(--rule);padding:.65em 0}.key:last-child{border:0}
+footer{border-top:1px solid var(--rule)}footer p{max-width:none}
+@media(max-width:850px){.plotGrid{grid-template-columns:1fr;gap:16px}.facts{grid-template-columns:1fr;gap:8px}.facts strong{font-size:1.7rem}video{aspect-ratio:.91}figcaption{padding:.4em .55em;font-size:.61rem}.controls button{font-size:.83rem}.mast,.eyebrow{font-size:.67em}.key{display:block}#pictures.full{grid-template-columns:1fr}h1{font-size:2.7rem}td,th{padding:.6em .2em}select,button{font-size:.8rem}.wrap{width:94%}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="mast"><span>Saint Orra &nbsp; / &nbsp; Nell</span><span>Movement review &nbsp; · &nbsp; Work in progress</span></div>
+<h1>Upper return</h1>
+<p>Watch the rear boot clear the ground and settle as the shoulders open. Compare the long hold, the separate side motion and the short tap, then watch Nell collect her feet.</p>
+<div class="bar"><div class="labels" id="angles"></div><button id="framing" aria-pressed="false">Show full frames</button></div>
+<div id="pictures">
+<figure><figcaption>Previous <a href="#" id="oldLink">Open 4K ↗</a></figcaption><video muted playsinline preload="auto" id="old"></video></figure>
+<figure><figcaption>Revised <a href="#" id="newLink">Open 4K ↗</a></figcaption><video muted playsinline preload="auto" id="new"></video></figure>
+</div>
+<div class="controls">
+<button id="start">Play both</button><button id="prior" aria-label="Previous frame">−1 frame</button><button id="next" aria-label="Next frame">+1 frame</button>
+<select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<output id="stamp" for="film">0 / 419</output></div>
+<input id="film" type="range" aria-label="Video frame" min="0" max="419" value="0" step="1">
+<div id="markers"></div>
+<p id="state" aria-live="polite">Opening the original recordings…</p>
+</div></header>
+<main class="wrap">
+<section>
+<span class="eyebrow">01 &nbsp; / &nbsp; A held command without a hit</span>
+<h2>Settling into the stance</h2>
+<div class="facts" id="facts"></div>
+<p id="assessment"></p>
+<p class="small" id="geometry"></p>
+</section>
+<section>
+<span class="eyebrow">02 &nbsp; / &nbsp; A separate simulation test</span>
+<h2>What the load changes</h2>
+<p>Four runs begin with the same visible approach and the same input. One passes clear. Three reach the same moving surface. Drag through the comparison to see when the hips yield and when the rear boot leaves the floor again.</p>
+<div class="plotGrid"><div>
+<svg id="plot" viewBox="0 0 650 286" role="img" aria-label="Hip height over the full simulation for the miss and three contact trials"></svg>
+<div style="margin:0 2.2% 0 7.7%"><input aria-label="Simulation tick" type="range" id="when" step="1" min="0" max="305" value="110"></div>
+<div class="caption"><span id="instant"></span><span>120 simulation steps per second</span></div>
+</div><div>
+<table><thead><tr><th>Trial</th><th>Hip cm</th><th>Boot</th><th>Step starts</th></tr></thead><tbody id="dataRows"></tbody></table>
+<p id="summary"></p><p id="outcome"></p>
+</div></div>
+<p id="qualification" class="small"></p>
+</section>
+</main>
+<footer><div class="wrap">
+<div class="caption key"><span id="credits"></span><a href="RecoveryStudy.html">Earlier motion studies ↗</a></div>
+<p class="key">The front view and the gameplay view use existing player commands. Playback here can fall behind on two simultaneous 4K streams. Use frame stepping to compare the same instant, or open either full video separately.</p>
+<p id="limits" class="key"></p>
+</div></footer>
+<script type="application/json" id="data">{"frames":420,"rate":60,"angles":[{"label":"Front","note":"The camera faces Nell. The far sleeve and tip overlap in this view. The fitted triangle test found no crossing there.","assessment":"Before, the line across the face rose steeply from below the chin. In the new motion the elbow opens to the side while the forearm rises. The opposite arm can stay high and Nell settles into her step. The low hem still masks most of the knee motion.","paths":["Diagnostics/Service49A/front.mp4","Diagnostics/Apex55A/front.mp4"]},{"label":"Player camera","note":"From behind Nell, watch the right boot against the paving. The dark sleeve sometimes merges into the far arch.","assessment":"The right boot lifts and moves towards the player as the upper arms open. The other heel stays over the same stone. Both hands remain high during the hold, the skirt covers the knees and the boot collects as the arms lower. The second tap gives a shorter glimpse of the same transfer.","paths":["Diagnostics/Service49A/guards.mp4","Diagnostics/Apex55A/guards.mp4"]}],"initial":87,"impact":96,"compareTick":110,"rows":[{"hip":[84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8612,84.8612,84.8612,84.8611,84.8611,84.861,84.8609,84.8608,84.8607,84.8606,84.8605,84.8604,84.8602,84.8601,84.8599,84.8352,84.7622,84.6398,84.4757,84.2263,83.8829,83.468,83.0107,82.5586,82.1493,81.8042,81.5287,81.3134,81.155,81.0203,80.8689,80.6495,80.391,80.1055,79.7896,79.4399,79.0533,78.6286,78.168,77.6898,77.206,76.7252,76.2553,75.8035,75.3758,74.9772,74.6119,74.2834,73.9942,73.7458,73.5383,73.3705,73.24,73.1432,73.0754,73.0317,73.0066,72.9936,72.9796,72.9608,72.9366,72.9071,72.8738,72.8381,72.7998,72.7513,72.6778,72.5676,72.4127,72.2082,71.9587,71.6717,71.3534,71.0125,70.662,70.3176,69.9928,69.6977,69.4349,69.2045,69.0069,68.8419,68.7085,68.604,68.5239,68.4637,68.419,68.3862,68.3624,68.3454,68.3306,68.3136,68.2901,68.2525,68.1912,68.0984,67.9712,67.8136,67.637,67.4596,67.304,67.1936,67.1484,67.1802,67.2929,67.4849,67.7516,68.0856,68.4778,68.9176,69.3939,69.8954,70.4124,70.9323,71.4334,71.9079,72.3521,72.7641,73.1499,73.5174,73.8762,74.2364,74.6102,74.9977,75.4042,75.8235,76.2482,76.675,77.0945,77.499,77.8839,78.2457,78.5831,78.8947,79.1764,79.4261,79.6439,79.8306,79.9872,80.1159,80.2178,80.294,80.3483,80.3884,80.4182,80.4487,80.4891,80.5499,80.6581,80.8338,81.0832,81.3956,81.756,82.1392,82.5087,82.8174,83.0941,83.3616,83.6124,83.8402,84.0402,84.2096,84.3481,84.4578,84.5429,84.6079,84.6569,84.6938,84.7215,84.7422,84.7578,84.7696,84.7788,84.7859,84.7915,84.7961,84.7999,84.8032,84.806,84.8085,84.8107,84.8128,84.8147,84.8165,84.8182,84.8199,84.8214,84.8229,84.8243,84.8257,84.827,84.8283,84.8296,84.8308,84.8319,84.8331,84.8342,84.8353,84.8363,84.8373,84.8383,84.8393,84.8402,84.8412,84.8421,84.843,84.8438,84.8446,84.8454,84.8462,84.847,84.8477,84.8485,84.8492,84.8498,84.8505,84.8511,84.8517,84.8523,84.8529,84.8534,84.8539,84.8544,84.8549,84.8554,84.8558,84.8562,84.8566,84.8569,84.8573,84.8576,84.8579,84.8582,84.8584,84.8587,84.8589,84.8591,84.8593,84.8594,84.8596,84.8597,84.8599,84.86,84.8601,84.8601,84.8602,84.8603,84.8603,84.8604,84.8604,84.8605,84.8605,84.8606,84.8606,84.8606,84.8607,84.8607,84.8607,84.8608,84.8608,84.8608,84.8608,84.8609,84.8609,84.8609,84.8609,84.861,84.861,84.861,84.861,84.861,84.861,84.8611,84.8611,84.8611,84.8611,84.8611,84.8611,84.8612,84.8612,84.8613,84.8614,84.8616,84.8618,84.8621,84.8624,84.8628,84.8633,84.8638,84.8644,84.865,84.8658,84.8666,84.8674,84.8683,84.8692],"feet":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],"label":"Miss","next":139},{"hip":[84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8612,84.8612,84.8612,84.8611,84.8611,84.861,84.8609,84.8608,84.8607,84.8606,84.8605,84.8604,84.8602,84.8601,84.8599,84.8352,84.7622,84.6398,84.4757,84.2263,83.8829,83.468,83.0107,82.5586,82.1493,81.8042,81.5287,81.3134,81.155,81.0203,80.8689,80.6495,80.391,80.1055,79.7896,79.4399,79.0533,78.6286,78.168,77.6898,77.206,76.7252,76.2553,75.8035,75.3758,74.9772,74.6119,74.2834,73.9942,73.7458,73.5383,73.3705,73.24,73.1432,73.0754,73.0317,73.0066,72.9936,72.9796,72.9608,72.9366,72.9071,72.8738,72.8381,72.7998,72.7513,72.6778,72.5676,72.4127,72.2082,71.9587,71.6717,71.3534,71.0125,70.662,70.3176,69.9928,69.6977,69.4349,69.2045,69.0069,68.8419,68.7085,68.604,68.5239,68.4637,68.419,68.3789,68.3355,68.2934,68.2595,68.2435,68.2577,68.3135,68.4194,68.5812,68.8014,69.0714,69.3833,69.7294,70.1014,70.4899,70.8857,71.2808,71.6682,72.0427,72.4004,72.7386,73.056,73.3544,73.6378,73.9093,74.1718,74.4327,74.6973,74.9645,75.22,75.4377,75.61,75.7337,75.8161,75.8588,75.8635,75.8603,75.8743,75.9246,76.0237,76.1693,76.3365,76.5121,76.6894,76.8689,77.0537,77.2403,77.4308,77.6389,77.88,78.1815,78.5634,79.0015,79.4475,79.8427,80.1443,80.3371,80.4295,80.472,80.5019,80.5305,80.5683,80.6261,80.7292,80.897,81.1353,81.434,81.7782,82.1428,82.4912,82.7845,83.0628,83.3316,83.5837,83.8128,84.0141,84.1848,84.3245,84.4355,84.5218,84.588,84.6383,84.6763,84.7051,84.7268,84.7435,84.7563,84.7663,84.7743,84.7807,84.7861,84.7906,84.7945,84.798,84.8011,84.8039,84.8065,84.8089,84.8112,84.8133,84.8153,84.8173,84.8191,84.8209,84.8226,84.8242,84.8257,84.8272,84.8287,84.8301,84.8314,84.8327,84.834,84.8352,84.8364,84.8375,84.8386,84.8397,84.8407,84.8417,84.8427,84.8436,84.8445,84.8454,84.8462,84.8471,84.8479,84.8486,84.8494,84.85,84.8507,84.8514,84.852,84.8526,84.8532,84.8537,84.8542,84.8548,84.8552,84.8557,84.8561,84.8565,84.8569,84.8572,84.8575,84.8578,84.8581,84.8584,84.8586,84.8588,84.859,84.8592,84.8594,84.8595,84.8597,84.8598,84.8599,84.86,84.8601,84.8601,84.8602,84.8602,84.8603,84.8604,84.8604,84.8605,84.8605,84.8606,84.8606,84.8606,84.8607,84.8607,84.8607,84.8608,84.8608,84.8608,84.8608,84.8609,84.8609,84.8609,84.8609,84.861,84.861,84.861,84.861,84.861,84.8611,84.8611,84.8611,84.8611,84.8611,84.8612,84.8612,84.8613,84.8614,84.8616,84.8618,84.8621,84.8624,84.8628,84.8633,84.8638,84.8644,84.865,84.8658,84.8666,84.8674,84.8683,84.8692],"feet":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],"label":"Light","next":141},{"hip":[84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8612,84.8612,84.8612,84.8611,84.8611,84.861,84.8609,84.8608,84.8607,84.8606,84.8605,84.8604,84.8602,84.8601,84.8599,84.8352,84.7622,84.6398,84.4757,84.2263,83.8829,83.468,83.0107,82.5586,82.1493,81.8042,81.5287,81.3134,81.155,81.0203,80.8689,80.6495,80.391,80.1055,79.7896,79.4399,79.0533,78.6286,78.168,77.6898,77.206,76.7252,76.2553,75.8035,75.3758,74.9772,74.6119,74.2834,73.9942,73.7458,73.5383,73.3705,73.24,73.1432,73.0754,73.0317,73.0066,72.9936,72.9796,72.9608,72.9366,72.9071,72.8738,72.8381,72.7998,72.7513,72.6778,72.5676,72.4127,72.2082,71.9587,71.6717,71.3534,71.0125,70.662,70.3176,69.9928,69.6977,69.4349,69.2045,69.0069,68.8419,68.7085,68.604,68.5239,68.4637,68.419,68.3558,68.2443,68.0881,67.901,67.6991,67.5001,67.319,67.1674,67.0536,66.9835,66.961,66.9894,67.071,67.2082,67.4019,67.6524,67.959,68.3202,68.734,69.1965,69.6944,70.2178,70.7571,71.3012,71.8378,72.3546,72.8419,73.2931,73.7059,74.082,74.4238,74.7191,74.9464,75.1111,75.221,75.2852,75.314,75.3174,75.305,75.2845,75.2618,75.2408,75.2239,75.2119,75.2046,75.2014,75.2016,75.2049,75.2113,75.222,75.2377,75.2563,75.2769,75.3425,75.4709,75.672,75.944,76.2717,76.6202,76.9738,77.3242,77.6694,78.0096,78.3404,78.661,78.974,79.2764,79.5645,79.8225,80.0163,80.1406,80.2433,80.3255,80.3867,80.4296,80.461,80.4845,80.5104,80.5472,80.6051,80.7108,80.8843,81.1318,81.4425,81.8015,82.1836,82.5526,82.8607,83.1323,83.3947,83.6408,83.8645,84.0609,84.2275,84.3637,84.4717,84.5555,84.6196,84.6682,84.7047,84.7322,84.7528,84.7685,84.7804,84.7896,84.7968,84.8026,84.8073,84.8113,84.8147,84.8176,84.8202,84.8226,84.8247,84.8267,84.8286,84.8303,84.832,84.8336,84.8351,84.8365,84.8378,84.8391,84.8404,84.8415,84.8427,84.8438,84.8448,84.8458,84.8467,84.8476,84.8485,84.8493,84.8501,84.8508,84.8515,84.8522,84.8528,84.8534,84.854,84.8545,84.855,84.8555,84.856,84.8564,84.8567,84.8571,84.8574,84.8577,84.858,84.8583,84.8585,84.8587,84.8589,84.8591,84.8593,84.8594,84.8595,84.8596,84.8597,84.8598,84.8599,84.86,84.8601,84.8601,84.8602,84.8602,84.8603,84.8604,84.8604,84.8605,84.8605,84.8606,84.8606,84.8607,84.8607,84.8607,84.8608,84.8608,84.8608,84.8608,84.8609,84.8609,84.8609,84.861,84.861,84.861,84.861,84.861,84.8611,84.8611,84.8611,84.8611,84.8612,84.8613,84.8615,84.8618,84.862,84.8624,84.8628,84.8632,84.8638,84.8644,84.865,84.8658,84.8665,84.8674,84.8682,84.8692],"feet":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],"label":"Medium","next":158},{"hip":[84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8613,84.8612,84.8612,84.8612,84.8611,84.8611,84.861,84.8609,84.8608,84.8607,84.8606,84.8605,84.8604,84.8602,84.8601,84.8599,84.8352,84.7622,84.6398,84.4757,84.2263,83.8829,83.468,83.0107,82.5586,82.1493,81.8042,81.5287,81.3134,81.155,81.0203,80.8689,80.6495,80.391,80.1055,79.7896,79.4399,79.0533,78.6286,78.168,77.6898,77.206,76.7252,76.2553,75.8035,75.3758,74.9772,74.6119,74.2834,73.9942,73.7458,73.5383,73.3705,73.24,73.1432,73.0754,73.0317,73.0066,72.9936,72.9796,72.9608,72.9366,72.9071,72.8738,72.8381,72.7998,72.7513,72.6778,72.5676,72.4127,72.2082,71.9587,71.6717,71.3534,71.0125,70.662,70.3176,69.9928,69.6977,69.4349,69.2045,69.0069,68.8419,68.7085,68.604,68.5239,68.4637,68.419,68.3286,68.135,67.8347,67.44,66.9671,66.4353,65.8652,65.2792,64.7018,64.1591,63.6777,63.282,62.991,62.8144,62.7537,62.8058,62.9647,63.2229,63.5715,63.9998,64.4959,65.0472,65.6409,66.2648,66.907,67.5568,68.2051,68.8447,69.4701,70.0774,70.6635,71.2267,71.7536,72.2291,72.655,73.0339,73.3685,73.6621,73.9183,74.1406,74.3327,74.4982,74.6405,74.7627,74.8678,74.9586,75.0376,75.1068,75.1678,75.2219,75.2703,75.314,75.3535,75.3896,75.4225,75.4527,75.4805,75.5061,75.5297,75.5516,75.5717,75.5904,75.6077,75.6238,75.6387,75.6525,75.6653,75.6773,75.6884,75.6987,75.7083,75.7173,75.7257,75.7335,75.7407,75.7475,75.7538,75.7601,75.7846,75.8365,75.9226,76.0535,76.2405,76.4746,76.7579,77.075,77.4066,77.7448,78.0763,78.3929,78.6914,78.9699,79.2295,79.4722,79.6934,79.8878,80.0509,80.1904,80.307,80.4026,80.4774,80.5312,80.5673,80.5925,80.6099,80.6299,80.6609,80.7131,80.8139,80.9837,81.2287,81.5379,81.897,82.2811,82.6552,82.9713,83.2357,83.4912,83.7309,83.9486,84.1396,84.3012,84.433,84.537,84.6172,84.6781,84.7237,84.7575,84.7824,84.8007,84.8142,84.824,84.8313,84.8367,84.8408,84.8439,84.8463,84.8481,84.8496,84.8508,84.8519,84.8528,84.8535,84.8542,84.8548,84.8553,84.8558,84.8562,84.8566,84.857,84.8573,84.8576,84.8579,84.8582,84.8584,84.8586,84.8588,84.8589,84.8591,84.8592,84.8594,84.8595,84.8596,84.8597,84.8598,84.8599,84.8599,84.86,84.8601,84.8602,84.8602,84.8603,84.8604,84.8604,84.8605,84.8605,84.8606,84.8606,84.8607,84.8607,84.8607,84.8608,84.8608,84.8608,84.8609,84.8609,84.8609,84.8609,84.861,84.861,84.861,84.8611,84.8611,84.8612,84.8613,84.8615,84.8617,84.862,84.8624,84.8628,84.8632,84.8637,84.8643,84.865,84.8657,84.8665,84.8673,84.8682,84.8692],"feet":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],"label":"Heavy","next":186}],"facts":[["Right hand side","+4.1 cm","Height of the start of the carried line above the fitted brow."],["Left hand side","+5.5 cm","Clearance from the lowest shield surface to the crown of the fitted head."],["Hips","\u22127.3 cm","Change from the opening stance. The upper command was held without a warning or a hit."]],"tickRate":120,"events":[["Lift",39,-1],["Input",73,-1],["Arrival",96,1]],"markers":[["Start",0],["Upper",34],["Hold",87],["Collect",131],["Side",184],["Tap",281],["Top",295],["Finish",419]],"geometry":"Recorded at simulation step 174 in the revised upper motion. These positions are in the character frame, measured independently of the lens. The head surface excludes loose hair.","credits":"Saint Orra Metal   \u00b7   6e504b2f338e  \u2192  261298c1efbb   \u00b7   3840 \u00d7 2160 at 60 fps","qualification":"The separate controlled runs use the same game rig and simulated contact, with an earlier visible cue than the films. A boot counts here when a fitted sole patch is down. This measures position and contact, not pressure. These loads have no physiological calibration.","outcome":"The light and medium trials held. In the heavy trial the stance broke and the later recovery step stayed visible in the data. Direct health remained unchanged in all four.","limits":"This is a work in progress. The carried model still intersects the loose hip chains on 21 of 840 sampled steps. Cloth and hem contact also need work. The charts use a separate contact test. It does not measure live presentation speed. The source still shows the upper body. Footwork comes from Nell\u2019s own fitted support and movement system."}</script>
+<script>'use strict';
+const get=id=>document.getElementById(id);
+const d=JSON.parse(get('data').textContent);
+const films=[get('old'),get('new')], angles=[], max=d.frames-1;
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
+const set=(id,t)=>get(id).textContent=t;
+function tag(t,word,parent){
+  const v=document.createElement(t); v.textContent=word; parent.appendChild(v); return v;
+}
+function button(label,container,action) {
+  const b=tag('button',label,get(container)); b.type='button'; b.addEventListener('click',action); return b;
+}
+const stamp=n=>{
+  now=clamp(n,0,max);get('film').value=now;
+  set('stamp',now+' / '+max+'   ·   '+(now/d.rate).toFixed(2)+' s');
+};
+const state=(msg,warn=false)=>{set('state',msg);get('state').classList.toggle('warning',warn)};
+const tFrame=t=>clamp(Math.floor(t*d.rate+.0001),0,max);
+let now=0,play=false,sequence=0,ticket=0,index=-1,lag=0,metadata=[false,false];
+function point(f) {return (f+.2)/d.rate}
+function idle() {
+  for(const v of films)v.pause();
+  play=false;set('start','Play both');
+  sequence++;cancelAnimationFrame(ticket);
+}
+function seek(n){
+  idle();stamp(n);
+  films.forEach((v,i)=>{if(metadata[i])v.currentTime=point(now)});
+  if(metadata.every(Boolean))state(d.angles[index].note);
+}
+function angle(i){
+  idle();index=i;metadata=[false,false];
+  const view=d.angles[i];
+  state('Opening '+view.label.toLowerCase()+' films…');
+  angles.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  set('assessment',view.assessment);
+  get('start').disabled=true;
+  films.forEach((v,j)=>{
+    const file=view.paths[j];get(j?'newLink':'oldLink').href=file;
+    v.onloadedmetadata=()=>{
+      if(v.getAttribute('src')!==file || index!==i)return;
+      if(!Number.isFinite(v.duration)||Math.abs(v.duration-d.frames/d.rate)>1/d.rate){
+        state('One recording has the wrong duration. Open the full recordings to check the pair.',true);return;
+      }
+      v.currentTime=point(now);metadata[j]=true;
+      if(metadata.every(Boolean)){state(view.note);get('start').disabled=false}
+    };
+    v.onerror=()=>{
+      if(index!==i)return;
+      idle();metadata[j]=false;get('start').disabled=true;
+      state((j?'Revised':'Previous')+' recording failed to open. Check the linked file or use a player with H.264 support.',true);
+    };
+    v.src=file;v.load();
+  });
+}
+get('framing').addEventListener('click',()=>{
+  const show=get('pictures').classList.toggle('full');
+  set('framing',show?'Centre on Nell':'Show full frames');
+  get('framing').setAttribute('aria-pressed',String(show));
+});
+function speed(){
+  const rate=+get('speed').value;
+  for(const v of films)v.playbackRate=rate;
+}
+async function toggle(){
+  if(play){seek(now);return;}
+  if(!metadata.every(Boolean))return;
+  if(now===max)seek(0);
+  const run=++sequence;play=true;lag=0;
+  speed();set('start','Pause');
+  try{
+    await Promise.all(films.map(v=>v.play()));
+    if(sequence!==run)return;
+    const refresh=()=>{
+      if(sequence!==run || !play)return;
+      const f=films.map(v=>tFrame(v.currentTime));
+      stamp(f[0]);
+      if(films.some(v=>v.ended)){seek(max);return}
+      const apart=Math.abs(f[1]-f[0]);
+      lag=apart>2?lag+1:0;
+      if(lag>=4){
+        const earlier=Math.min(...f);
+        seek(earlier);
+        state('Paused at a common frame because one stream fell behind. Try ½× or use frame stepping.', true);
+        return;
+      }
+      ticket=requestAnimationFrame(refresh);
+    };
+    refresh();
+  }catch(e){
+    if(run!==sequence)return;
+    idle();state('Unable to play both recordings. Open the linked 4K files separately.',true);
+  }
+}
+get('start').addEventListener('click',toggle);
+get('film').addEventListener('input',e=>seek(Number(e.target.value)));
+get('prior').addEventListener('click',()=>seek(now-1));
+get('next').addEventListener('click',()=>seek(now+1));
+get('speed').addEventListener('change',speed);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&play)seek(now)});
+document.addEventListener('keydown',e=>{
+  if(e.target!==document.body||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    seek(now+(e.key==='ArrowLeft'?-1:1));e.preventDefault();
+  }
+  if(e.key===' '){toggle();e.preventDefault();}
+});
+d.angles.forEach((v,i)=>angles.push(button(v.label,'angles',()=>angle(i))));
+d.markers.forEach(([t,n])=>button(t,'markers',()=>seek(n)));
+d.facts.forEach(([a,b,c])=>{
+  const box=tag('article','',get('facts'));
+  tag('span',a,box).className='label';
+  tag('strong',b,box);tag('p',c,box);
+});
+['geometry','qualification','outcome','limits','credits'].forEach(k=>set(k,d[k]));
+stamp(d.initial);angle(0);
+const plot=get('plot'), palettes=['#647782','#137762','#895cb0','#b04418'];
+const {events,rows}=d;
+const values=rows.flatMap(r=>r.hip);
+const bottom=Math.floor(Math.min(...values)/2)*2-2,top=Math.ceil(Math.max(...values)/2)*2+1;
+const x=i=>50+585*i/(values.length/rows.length-1),y=cm=>233-(cm-bottom)*191/(top-bottom);
+function figure(name,attrs,caption){
+  const n=document.createElementNS("http://www.w3.org/2000/svg",name);
+  for (const [key,value] of Object.entries(attrs))n.setAttribute(key,value);
+  if(caption!==undefined)n.textContent=caption;
+  plot.appendChild(n);return n;
+}
+function line(x1,y1,x2,y2,stroke,width=1) {
+  return figure('line',{x1,y1,x2,y2,stroke,'stroke-width':width});
+}
+const textAt=(x,y,t,anchor='middle')=>figure('text',{x,y,'text-anchor':anchor},t);
+const grid=(top-bottom>20?5:2);
+for(let tick=grid*Math.ceil(bottom/grid);tick<top;tick+=grid){
+  line(50,y(tick),635,y(tick),'#d0dad9');textAt(40,y(tick)+4,tick,'end');
+}
+textAt(8,18,'Hip cm','start');
+for (const t of [0,60,120,180,240,300]){
+  textAt(x(t),255,t);
+  line(x(t),232,x(t),237,'#758888');
+}
+textAt(344,279,'Simulation tick');
+for (const [name,t,side] of events){
+  const p=x(t);
+  line(p,33,p,233,'#91a09c').setAttribute('stroke-dasharray','4,4');
+  textAt(p+side*4,25,name,side===1?'start':'end');
+}
+const mark=line(0,35,0,233,'#1e3032',1.4);
+const active=rows.map((r,j)=>{
+  figure('polyline',{points:r.hip.map((v,i)=>x(i).toFixed(2)+','+y(v).toFixed(2)).join(' '),
+    fill:'none',stroke:palettes[j],'stroke-width':2.3,'stroke-dasharray':j===0?'5,3':'none'});
+  const marker=figure('circle',{cx:0,cy:0,r:4.5,fill:palettes[j],stroke:'#fff','stroke-width':1.6});
+  const row=tag('tr','',get('dataRows'));row.style.setProperty('--tone',palettes[j]);
+  tag('td',r.label,row);const cm=tag('td','',row),foot=tag('td','',row);tag('td',r.next,row);
+  return t=>{
+    cm.textContent=r.hip[t].toFixed(2);
+    foot.textContent=['Neither','Left','Right','Both'][r.feet[t]];
+    marker.setAttribute('cx',x(t));marker.setAttribute('cy',y(r.hip[t]));
+  };
+});
+function pick(t){
+  t=clamp(t,0,rows[0].hip.length-1);
+  get('when').value=t;
+  for(const f of active)f(t);
+  mark.setAttribute('x1',x(t));mark.setAttribute('x2',x(t));
+  set('instant','Tick '+t+'  ·  '+(t/d.tickRate).toFixed(3)+' s');
+  const delta=rows[0].hip[t]-rows.at(-1).hip[t];
+  set('summary',t<=d.impact?
+    (t===d.impact?'First crossing in the three contact runs. Physical response starts on the next tick.':
+                 'The approach is still identical in all four runs.') :
+    Math.abs(delta)<.01?'The largest load and the miss are at the same hip height to within 0.01 cm.':
+    'With the largest load, the hips are '+Math.abs(delta).toFixed(2)+' cm '+(delta<0?'higher':'lower')+' than on the miss.');
+}
+get('when').max=rows[0].hip.length-1;
+get('when').addEventListener('input',e=>pick(+e.target.value));
+function cursor(e){
+  if(!plot.getScreenCTM())return;
+  const point=plot.createSVGPoint();point.x=e.clientX;point.y=e.clientY;
+  const local=point.matrixTransform(plot.getScreenCTM().inverse());
+  pick(Math.round((local.x-50)/585*(rows[0].hip.length-1)));
+}
+plot.addEventListener('pointerdown',e=>{plot.setPointerCapture(e.pointerId);cursor(e)});
+plot.addEventListener('pointermove',e=>{if(plot.hasPointerCapture(e.pointerId))cursor(e)});
+pick(d.compareTick);
+</script>
+</body></html>

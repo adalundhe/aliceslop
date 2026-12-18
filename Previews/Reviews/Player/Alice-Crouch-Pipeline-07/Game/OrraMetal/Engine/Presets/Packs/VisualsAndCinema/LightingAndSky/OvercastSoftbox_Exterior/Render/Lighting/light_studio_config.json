@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "default_preset": "overcast_rain_storm",
+  "default_exposure_ev100": 11.2,
+  "default_ambient_nits": 18.0,
+  "default_bounce_card_reflectance": 0.82,
+  "default_negative_fill_absorption": 0.55
+}

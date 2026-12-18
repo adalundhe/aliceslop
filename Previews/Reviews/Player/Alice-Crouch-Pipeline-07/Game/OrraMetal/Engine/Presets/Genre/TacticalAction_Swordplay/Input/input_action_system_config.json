@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "default_stick": {
+    "dead_zone_mode": "scaled_radial",
+    "response_curve": "quadratic",
+    "inner_dead_zone": 0.1,
+    "outer_dead_zone": 0.97,
+    "exponent": 1.75,
+    "sensitivity": 1.1
+  },
+  "default_analog_threshold": 0.32,
+  "haptic_soft_mix_gain": 1.5
+}

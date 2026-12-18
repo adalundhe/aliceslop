@@ -1,0 +1,22 @@
+Ramp output /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Walk/Ramp/run.JDyvZd
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 91%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+71e1e2fa20d3145091cd16f8ff851e451a0018923348c6e3618a60c7e7f755cd /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/FeatherTrial/OrraMetal/Game/Characters/Nell/Glass.metal
+4bde21ccd75d727a605fd8f6f5754949cc90c3d9dee7d599a6d13938205b1a0a /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/FeatherTrial/OrraMetal/Game/Runtime/Runtime.mm
+Runtime offsets { { 0, -.1667 }, { -.25, .1667 }, { .25, -.389 }, { -.375, -.0556 }, { .125, .2778 }, { -.125, -.2778 }, { .375, .0556 }, { -.4375, .389 } }
+Absolute raster displacement input absent
+53cb0bceeb6b95df83614bf5dfb927d4d53bef6781c674523a6a9784ee741abb /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/FeatherTrial/OrraMetal/Game/Runtime/Shared.h
+3ab98e094255e86586ac1a6d6c11fb4400c2d05ee06b5a2f896003a021ddb6c1 /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/FeatherTrial/OrraMetal/Game/Lighting/LayerHistory.h
+fdab084ff853ecffbe4b5289de4c201c094da26b56f0f9b056174285f8932e11 /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/FeatherTrial/OrraMetal/Engine/Render/PostProcess/FiniteAperture.h
+49a73a5920298f398eb75d28b579d68040fa7f96ca28f1e54024878694e336a9 /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/FeatherTrial/OrraMetal/Game/Characters/Nell/History.metal
+Missing required shader
+No jitter X phase errors in px +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 rms 0.000000 peak 0.000000
+No jitter Y phase errors in px +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 rms 0.000000 peak 0.000000
+Held X phase errors in px +0.00000 +0.04688 -0.06445 +0.19141 -0.02344 +0.02344 -0.21875 +0.29297 rms 0.149067 peak 0.292969
+Moving X phase errors in px +0.00000 +0.14453 -0.14062 +0.19922 -0.07422 +0.06641 -0.22461 +0.24414 rms 0.158242 peak 0.244141
+Moving Y phase errors in px -0.09766 +0.08594 -0.24219 -0.03125 +0.14062 -0.17188 +0.03125 +0.19531 rms 0.143611 peak 0.242188
+Cut, unpaired, occluded and light-step peak 0.000000
+Held stripes successive RMS 0.0153764, spatial RMS 0.2286729, reference 0.2487834, retained 0.9192
+Metal 60 submissions, total 12.096792 ms, 0 invalid durations, 0 signed depth errors
+FAIL moving ramp has phase-dependent displacement

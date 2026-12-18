@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/DazedStumble_LongNeuralDelay",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Concussed Dazed Stumble & Long Neural Reflex Delay",
+  "summary": "Believable stunned, concussed, or exhausted staggering via delayed vestibular-motor feedback: 0.34 s dazed neural delay (0.26-0.44 s jitter band), up to 12 wide overshooting recovery steps (28 cm overshoot, sluggish 0.34 s swing), softened upright torque, frantic arm windmilling & 72 cm railing grabs, and groggy 2.6 s get-up.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "ragdoll",
+    "euphoria",
+    "dazed",
+    "stumble",
+    "concussion",
+    "neural-delay"
+  ],
+  "overridden_modules": [
+    "Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.json",
+    "Physics/Ragdoll/Frontier/euphoria_balance_controller_config.json",
+    "Physics/Ragdoll/Frontier/pose_matched_get_up_and_crowd_config.json",
+    "Physics/Ragdoll/articulated_ragdoll_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (larger neural delay ring buffer & active balance evaluation)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Ideal for guard-break staggers, concussion blasts, and heavy-blunt combat knockdowns."
+  }
+}

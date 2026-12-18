@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "los_budget_per_tick": 192,
+  "los_cache_ttl_sec": 0.35,
+  "backlit_silhouette_boost": 0.95,
+  "motion_contrast_boost": 2.85,
+  "detection_contrast_threshold": 0.18,
+  "focus_attention_boost": 0.62,
+  "max_candidates_per_observer": 8
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_preset": "studio_3point_lookdev",
+  "default_exposure_ev100": 8.2,
+  "default_ambient_nits": 1.6,
+  "default_bounce_card_reflectance": 0.94,
+  "default_sky_portal_gain": 3.2,
+  "enable_gaffer_tools": true
+}

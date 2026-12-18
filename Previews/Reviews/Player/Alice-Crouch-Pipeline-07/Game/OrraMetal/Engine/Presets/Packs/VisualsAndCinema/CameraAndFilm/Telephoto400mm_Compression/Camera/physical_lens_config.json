@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "optics": {
+    "focal_length_mm": 400.0,
+    "min_focal_mm": 400.0,
+    "max_focal_mm": 400.0,
+    "focus_distance_m": 18.0,
+    "focus_breathing_strength": 0.3,
+    "aperture_fstop": 2.8,
+    "optical_transmission": 0.86,
+    "iris_blade_count": 11,
+    "iris_blade_curvature": 0.65,
+    "distortion_k1": 0.024,
+    "abbe_number_vd": 86.0,
+    "lateral_ca_strength": 0.12,
+    "longitudinal_ca_strength": 0.18,
+    "natural_vignette_strength": 0.35,
+    "mechanical_vignette_strength": 0.4,
+    "exit_pupil_offset_mm": 55.0
+  },
+  "autofocus": {
+    "natural_omega": 10.0,
+    "damping_ratio": 1.15
+  }
+}

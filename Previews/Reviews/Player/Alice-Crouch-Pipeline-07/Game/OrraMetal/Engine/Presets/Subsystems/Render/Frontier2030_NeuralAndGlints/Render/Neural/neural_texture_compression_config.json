@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "texture_width": 1024,
+  "texture_height": 1024,
+  "train_steps": 384,
+  "batch_texels_per_step": 65536,
+  "qat_start_fraction": 0.75,
+  "target_min_psnr_db": 32.0,
+  "use_all_cores": true
+}

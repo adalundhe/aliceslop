@@ -1,0 +1,4 @@
+Saint Orra build ea10984568359f01e9f8d5d95f0114b3ca16adf73963c6c2abd338e6ed84a7f4 shot f720040be1c21363316eac0a692e02015d4e3ac2f2ae50207a654fa5c9b01c68 take 5a5629f768bba0cf9586e9ddd3f9e33bcf87d668a3e94467cd0590dfdb276126
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--live-test": 3, "--width": 1280}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  106 assets
+Movie SHA-256 5b66cb3b264b689105d05135c5803ce18b211a6ea022b61ed87980262f8d0991
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Stage146/Launch/Checks-b/studio-source.mp4  1280 × 720 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.02436

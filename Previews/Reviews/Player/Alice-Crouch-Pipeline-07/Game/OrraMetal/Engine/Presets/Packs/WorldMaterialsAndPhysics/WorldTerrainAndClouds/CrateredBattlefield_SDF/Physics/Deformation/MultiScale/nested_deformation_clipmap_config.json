@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "cascade_pitches_cm": [
+    1.5,
+    6.0,
+    24.0
+  ],
+  "elastic_relax_tau_s": 0.65,
+  "vertical_drain_rate_per_s": 0.6,
+  "max_persistent_pages": 8192
+}

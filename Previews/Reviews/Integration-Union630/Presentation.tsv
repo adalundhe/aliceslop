@@ -1,0 +1,7 @@
+Run	Submitted	Completed	Presented	Median_ms	P95_ms	Slow_30Hz	Intervals	GPU_median_ms	GPU_p95_ms	CPU_physics_tick_ms	Process_MiB	Metal_MiB	Render_atmosphere_peak	Offline_atmosphere_peak
+Control/Baked-source	122	122	121	45.833	70.833	115	120	24.698	29.816	0.6314	6896.8	2654.6	146	146
+Baked-source	63	63	62	75.003	216.666	61	61	29.725	33.696	0.7882	8046.3	2738.9	146	146
+WetLive	27	27	26	433.332	487.498	25	25	27.350	32.252	10.3972	7266.4	2953.5	2339	-
+WetFullLive	28	28	26	399.999	441.665	25	25	27.362	40.117	9.4789	7284.6	2964.7	2336	-
+Turn/Baked-source	151	151	149	41.666	54.166	110	148	30.168	35.581	0.6058	8121.5	2802.8	146	146
+Turn/WetLive	27	27	26	408.332	441.665	25	25	27.445	35.163	9.6795	7239.5	2964.7	2353	-

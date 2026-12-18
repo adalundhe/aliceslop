@@ -1,0 +1,18 @@
+Waiting for the current project job to finish.
+Thu Dec 17 00:27:45 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    37Gi   100%     15M  392M    4%   /System/Volumes/Data
+360 tick records 60480 60480 equal True
+Applied private tests/CinemaCameraFrontierTest.mm
+[CinemaCameraFrontierTest FAIL] Scatter repeated a sharp source away from its origin
+Glare impulse ratio 0.9688296 centroid -0.37394 -0.037104 sigma 64.2142 px near 0 far 1
+Regression exit 1
+Applied private Engine/Camera/CinemaFrontier/MultiElementLensOptics.h
+Applied private Engine/Camera/CinemaFrontier/MultiElementLensOptics.hpp
+Applied private Engine/Camera/CinemaFrontier/MultiElementLensOptics.metal
+Applied private Engine/Config/Camera/CinemaFrontier/multi_element_lens_optics_config.json
+[CinemaCameraFrontierTest FAIL] lens programs failed to reuse all resident variants after resize
+Glare impulse ratio 0.9813503 centroid 0.069785 -0.0045123 sigma 35.359 px near 0.2861328 far 0.03253174

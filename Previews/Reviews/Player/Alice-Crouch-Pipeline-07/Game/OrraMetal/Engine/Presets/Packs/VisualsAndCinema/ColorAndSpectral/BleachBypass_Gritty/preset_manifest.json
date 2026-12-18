@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/ColorAndSpectral/BleachBypass_Gritty",
+  "category": "Packs",
+  "domain": "ColorAndSpectral",
+  "title": "Bleach Bypass Silver-Retention Gritty",
+  "summary": "Photochemical skip-bleach silver-retention grade with crushed ink shadows, steely high-contrast speculars, 42% desaturated midtones, and pronounced 1.35x film grain.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "grading",
+    "bleach-bypass",
+    "gritty",
+    "desaturated",
+    "war-cinema"
+  ],
+  "overridden_modules": [
+    "Camera/optical_filters_and_film_config.json",
+    "Color/hdr_display_and_grading_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (CDL + log wheels + silver-retention film contrast)",
+    "memory_impact": "negligible",
+    "notes": "Delivers stark visceral intensity for grimdark battlefields, rain-soaked crime thrillers, and survival arcs."
+  }
+}

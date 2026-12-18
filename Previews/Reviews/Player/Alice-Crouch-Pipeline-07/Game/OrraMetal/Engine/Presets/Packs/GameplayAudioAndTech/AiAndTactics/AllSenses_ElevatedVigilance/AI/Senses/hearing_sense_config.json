@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_events_per_tick": 1024,
+  "min_snr_db": 1.0,
+  "snr_full_scale_db": 28.0
+}

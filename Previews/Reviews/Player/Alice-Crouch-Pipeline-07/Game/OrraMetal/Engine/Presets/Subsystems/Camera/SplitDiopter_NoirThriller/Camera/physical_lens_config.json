@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "optics": {
+    "focal_length_mm": 32.0,
+    "focus_distance_m": 6.5,
+    "aperture_fstop": 4.0,
+    "iris_blade_count": 9,
+    "natural_vignette_strength": 0.85,
+    "mechanical_vignette_strength": 0.38,
+    "shutter_angle_deg": 180.0
+  }
+}

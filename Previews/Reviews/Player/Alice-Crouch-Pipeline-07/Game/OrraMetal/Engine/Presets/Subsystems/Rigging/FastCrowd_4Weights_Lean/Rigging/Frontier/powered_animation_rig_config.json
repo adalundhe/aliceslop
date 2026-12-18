@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 4,
+  "use_rk4_integrator": false
+}

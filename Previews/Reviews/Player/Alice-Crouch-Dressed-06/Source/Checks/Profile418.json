@@ -1,0 +1,375 @@
+{
+  "accepted": {
+    "oblique_finish_cm_s": {
+      "crouch-pace": false,
+      "sneak-front-left": {
+        "begin": 280,
+        "end": 655,
+        "largestCm": [
+          1.9679294207847486,
+          1.5491939307893046,
+          2.4991000387061257,
+          2.704314254424162
+        ]
+      },
+      "sneak-right": {
+        "begin": 290,
+        "end": 647,
+        "largestCm": [
+          2.7588601936315653,
+          1.7642259258955026,
+          1.695278340237361,
+          3.6274299783872617
+        ]
+      },
+      "crouch": false,
+      "standing-pace": false
+    },
+    "strides": {
+      "crouch-pace": {
+        "begin": 500,
+        "end": 1469,
+        "largestCm": [
+          5.809065453535156,
+          4.645109341450319,
+          6.029638085524397,
+          8.690285640439862
+        ]
+      },
+      "sneak-front-left": {
+        "begin": 281,
+        "end": 649,
+        "largestCm": [
+          3.5015699922785446,
+          3.1824130926952465,
+          3.487661833496159,
+          3.6591517119045163
+        ]
+      },
+      "sneak-right": {
+        "begin": 291,
+        "end": 647,
+        "largestCm": [
+          3.12742102737882,
+          2.8866221286186473,
+          3.052091026272724,
+          3.140655245625297
+        ]
+      },
+      "crouch": false,
+      "standing-pace": false
+    },
+    "knots": {
+      "crouch-pace": {
+        "begin": 501,
+        "end": 1469,
+        "largestCm": [
+          0.9364891526121156,
+          0.7030933096486094,
+          0.9820013304937746,
+          1.3564399460330387
+        ]
+      },
+      "sneak-front-left": {
+        "begin": 281,
+        "end": 649,
+        "largestCm": [
+          0.5466274665584112,
+          0.4989289541436682,
+          0.5286934475499272,
+          0.5627623565956904
+        ]
+      },
+      "sneak-right": {
+        "begin": 291,
+        "end": 647,
+        "largestCm": [
+          0.4933859607419959,
+          0.4567138393552175,
+          0.48858716280832165,
+          0.4948205823616011
+        ]
+      },
+      "crouch": false,
+      "standing-pace": false
+    },
+    "tension": {
+      "crouch-pace": {
+        "begin": 505,
+        "end": 1469,
+        "largestCm": [
+          0.16732688843855292,
+          0.14285117789242358,
+          0.17034309794965916,
+          0.23754526691987138
+        ]
+      },
+      "sneak-front-left": {
+        "begin": 281,
+        "end": 654,
+        "largestCm": [
+          0.09296498977245418,
+          0.0857685623818935,
+          0.09313577928918437,
+          0.09752198436678258
+        ]
+      },
+      "sneak-right": {
+        "begin": 291,
+        "end": 647,
+        "largestCm": [
+          0.08238818081059515,
+          0.07659584775518975,
+          0.08177522067588737,
+          0.08265953286751597
+        ]
+      },
+      "crouch": false,
+      "standing-pace": false
+    },
+    "shield_deg": {
+      "crouch-pace": {
+        "begin": 508,
+        "end": 1458,
+        "largestCm": [
+          1.4198801378136179,
+          1.414963276816748,
+          0.0,
+          0.0
+        ]
+      },
+      "sneak-front-left": {
+        "begin": 282,
+        "end": 644,
+        "largestCm": [
+          0.12882903389135875,
+          0.12826790445238123,
+          0.0,
+          0.0
+        ]
+      },
+      "sneak-right": false,
+      "crouch": false,
+      "standing-pace": false
+    },
+    "sword_deg": {
+      "crouch-pace": {
+        "begin": 501,
+        "end": 1456,
+        "largestCm": [
+          0.0,
+          0.0,
+          0.3651715936864889,
+          1.7165586624550857
+        ]
+      },
+      "sneak-front-left": {
+        "begin": 281,
+        "end": 654,
+        "largestCm": [
+          0.0,
+          0.0,
+          0.06292829040933591,
+          0.13819863441629499
+        ]
+      },
+      "sneak-right": false,
+      "crouch": false,
+      "standing-pace": false
+    },
+    "open_deg": {
+      "crouch-pace": {
+        "begin": 500,
+        "end": 1456,
+        "largestCm": [
+          0.0,
+          0.0,
+          1.003194805971813,
+          1.0043249558329392
+        ]
+      },
+      "sneak-front-left": {
+        "begin": 280,
+        "end": 647,
+        "largestCm": [
+          0.0,
+          0.0,
+          0.0948591152864494,
+          0.09412090373925452
+        ]
+      },
+      "sneak-right": false,
+      "crouch": false,
+      "standing-pace": false
+    },
+    "oblique_deg": {
+      "crouch-pace": false,
+      "sneak-front-left": {
+        "begin": 280,
+        "end": 649,
+        "largestCm": [
+          8.921236614732855,
+          8.513938823845981,
+          20.19940367722789,
+          22.20329590383774
+        ]
+      },
+      "sneak-right": false,
+      "crouch": false,
+      "standing-pace": false
+    },
+    "oblique_shield_deg": {
+      "crouch-pace": false,
+      "sneak-front-left": {
+        "begin": 281,
+        "end": 641,
+        "largestCm": [
+          0.8293935413420939,
+          0.8258748910438591,
+          0.0,
+          0.0
+        ]
+      },
+      "sneak-right": {
+        "begin": 291,
+        "end": 631,
+        "largestCm": [
+          0.8921859777955019,
+          0.8872256597201853,
+          0.0,
+          0.0
+        ]
+      },
+      "crouch": false,
+      "standing-pace": false
+    },
+    "oblique_sword_deg": {
+      "crouch-pace": false,
+      "sneak-front-left": {
+        "begin": 281,
+        "end": 658,
+        "largestCm": [
+          0.0,
+          0.0,
+          0.3418570887796335,
+          0.789592107824829
+        ]
+      },
+      "sneak-right": {
+        "begin": 291,
+        "end": 647,
+        "largestCm": [
+          0.0,
+          0.0,
+          0.2184246109304964,
+          0.8830912907601887
+        ]
+      },
+      "crouch": false,
+      "standing-pace": false
+    },
+    "oblique_open_deg": {
+      "crouch-pace": false,
+      "sneak-front-left": {
+        "begin": 280,
+        "end": 641,
+        "largestCm": [
+          0.0,
+          0.0,
+          0.35186760373871623,
+          0.725672874089488
+        ]
+      },
+      "sneak-right": {
+        "begin": 290,
+        "end": 647,
+        "largestCm": [
+          0.0,
+          0.0,
+          0.33314974408684855,
+          0.8008096594321364
+        ]
+      },
+      "crouch": false,
+      "standing-pace": false
+    },
+    "exchange_cm_s": {
+      "crouch-pace": {
+        "begin": 499,
+        "end": 1469,
+        "largestCm": [
+          1.6207022092305903,
+          2.7678326829122883,
+          2.6571426964836555,
+          2.728524171474552
+        ]
+      },
+      "sneak-front-left": {
+        "begin": 280,
+        "end": 647,
+        "largestCm": [
+          1.648116733037367,
+          1.4114439517539572,
+          2.3061525653144495,
+          2.8226697862172223
+        ]
+      },
+      "sneak-right": {
+        "begin": 290,
+        "end": 647,
+        "largestCm": [
+          3.159868593892333,
+          1.743928805918657,
+          2.0452447919381487,
+          3.026014457432487
+        ]
+      },
+      "crouch": false,
+      "standing-pace": false
+    }
+  },
+  "refused": {
+    "oblique_finish_cm_s": "low_arm_oblique_finish_cm_s': Crossing arms must finish the exchange above the shared onset speed",
+    "oblique_deg": "low_arm_oblique_deg': Oblique travel must reach full weight beyond the forward bearing",
+    "oblique_shield_deg": "low_arm_oblique_shield_deg': Final carry must meet the initial key",
+    "oblique_sword_deg": "low_arm_oblique_sword_deg': Final carry must meet the initial key",
+    "oblique_open_deg": "low_arm_oblique_open_deg[2]': array element 91 out of allowed range [-90, 90]",
+    "strides": "low_arm_strides': value 0 out of allowed range [1, 3.40282e+38]",
+    "knots": "low_arm_knots': Arm cycle must progress strictly from zero to one",
+    "sword_deg": "low_arm_sword_deg': Final carry must meet the initial key",
+    "exchange_cm_s": "low_arm_exchange_cm_s': Arm exchange must start no earlier than the careful mark and finish above it",
+    "tension": "low_arm_tension': value 1.01 out of allowed range [0, 1]"
+  },
+  "baseline": {
+    "crouch-pace": [
+      "250f550610259f7a7cf2c78f510001ed25b11673593da1850ca032a206c827b7",
+      "562895bce9c514da685b37d48b10057a14fa1a8e556f7feda05d08ce53522025",
+      "3a55266bf0d5f80d0e02a1a077d8e4e2446fa8f1d0bd44f7fd4a11763d7c5434",
+      "41bb89a82c8d436415fdb5bde9287213e43de9534be2a4eca40eb02fccb0a21b"
+    ],
+    "sneak-front-left": [
+      "2c85eedaccee8ad07fa233a738d88818024480e3853077cfade5693a096923f7",
+      "cca88556ca9ebe2a08e13b76dd192b2f0d64f7c019e3b8e4525605b3b6c56200",
+      "de13bc1d55fec5bfed1e8b105fc69fe2d94fdd9a58737617da0ab68cd658c482",
+      "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65"
+    ],
+    "sneak-right": [
+      "69f8ea50eaf967ad1519f642119c9c79bfbd0a06732fc651c0209a3a979199b6",
+      "8eecfeb63a3a2965e9872c5a590fd1bd2a6547ea5d4d91d6cab0da4a52a26892",
+      "095919867ecdd96b3ff5910407d7c2abd22c75071e09dc39e7e8338c63b80373",
+      "bbc9857af176a03424e3a077242af400cbd8f6a566fdd0c363e8c30671b07e65"
+    ],
+    "crouch": [
+      "148f6f000cd201876d3cc74be383fc8541dc420b33691330532b28a143946568",
+      "148d8e2d93840ccba8d2b8f29080b18253e7efd975d38c990551f8a1b2d2f06a",
+      "492b51d2f5ca11c6855d162188e08a9606e1b2fbba771ac6dba16ac5195822ba",
+      "bb396b567c0c357a20468d7fdf805e384ce4fbeebec2f9b5c188279cdbedd77e"
+    ],
+    "standing-pace": [
+      "9ab78ffd52ae20564aa5e6e3cac204ae3e8ea7d0db4e6edfd430d5b4bec4c10d",
+      "879aaea13fd176c43ffc82b59541c780bd4de4c7608dcfddc7af7eb01ed4eea0",
+      "8f2c70ebb97d0c16ceb7c2c8fb083ae7a5b883188ff9c90f67040c26bf8aebde",
+      "616e1ccbe99a940f92681125c9df8d70f3b5f934ce21279d59bdd3064f1e7143"
+    ]
+  }
+}

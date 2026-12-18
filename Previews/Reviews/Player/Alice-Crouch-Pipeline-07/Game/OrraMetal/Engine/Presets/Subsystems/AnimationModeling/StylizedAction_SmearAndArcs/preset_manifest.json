@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/AnimationModeling/StylizedAction_SmearAndArcs",
+  "category": "Subsystems/AnimationModeling",
+  "title": "Stylized Action — Smear Frames & Exaggerated Arcs",
+  "summary": "Reversible action stylization profile layered on the physical skeleton with bold motion-arc ribbons, pronounced spacing ticks, snappy TCB timing holds, controlled smear stretch, and heroic muscle pop.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "animation-modeling",
+    "stylized",
+    "smear",
+    "motion-arcs",
+    "action"
+  ],
+  "target_hardware": "Apple Silicon (M1-M5 Max / Metal 3.1+)",
+  "memory_budget_note": "< 14 MiB full 1080p studio target + 0.5 MiB primitive buffer (>= 10x less VRAM than UE 5.9 ControlRig viewport)",
+  "frame_budget_note": "< 0.15 ms GPU wireframe & silhouette rasterization at 1080p",
+  "overridden_modules": [
+    "Tools/anatomical_wireframe_studio_config.json",
+    "Tools/animation_modeling_graph_config.json"
+  ]
+}

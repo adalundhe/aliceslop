@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_erp": 0.25,
+  "default_max_torque_nm": 35.0
+}

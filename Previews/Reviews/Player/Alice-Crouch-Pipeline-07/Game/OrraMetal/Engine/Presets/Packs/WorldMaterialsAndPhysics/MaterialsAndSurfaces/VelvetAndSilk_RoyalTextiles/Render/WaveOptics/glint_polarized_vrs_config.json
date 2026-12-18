@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "glint_base_roughness": 0.24,
+  "glint_micro_roughness": 0.025,
+  "glint_density_per_uv": 4096.0,
+  "glint_anisotropy": 0.72
+}

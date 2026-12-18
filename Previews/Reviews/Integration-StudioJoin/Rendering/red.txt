@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Slope/ownership.py", line 16, in <module>
+    assert 'all(bed.slope==0.f)' not in body, 'A flat off-mesh socket discards the grade of both neighbouring strips'
+AssertionError: A flat off-mesh socket discards the grade of both neighbouring strips

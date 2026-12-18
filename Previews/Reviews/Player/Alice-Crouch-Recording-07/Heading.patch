@@ -1,0 +1,15 @@
+--- a/OrraMetal/Game/Runtime/Runtime.mm
++++ b/OrraMetal/Game/Runtime/Runtime.mm
+@@ -256,9 +256,10 @@
+ 	std::vector<SoundMix> sound;
+ 	size_t size() const noexcept { return inputs.size(); }
+ 	void hear( const auto& game ) {
++		// A paused orbit after the last command must not repan a partial picture.
+ 		if ( listener )
+-			sound.push_back( listener->Scene( game.city, game.rig.position, game.yaw, game.chime, game.impacts,
+-											  game.filterTrack ) );
++			sound.push_back( listener->Scene( game.city, game.rig.position, inputs.back().yaw, game.chime,
++											  game.impacts, game.filterTrack ) );
+ 	}
+ 	void finish( auto& game ) {
+ 		need( game.log == this, "Recording owner mismatch" );

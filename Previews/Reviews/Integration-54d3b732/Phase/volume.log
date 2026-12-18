@@ -1,0 +1,17 @@
+History GPU 1 submission 0.389500 ms
+Signed extinction 2048 filtered Metal samples, peak absolute error 0.00163555
+History GPU 1 submission 0.438250 ms
+History GPU 1 submission 0.130167 ms
+Case 0 retained 0.1528 of impulse, history depth 150.000
+Case 1 retained 0.1899 of impulse, history depth 150.000
+Case 2 retained 0.2596 of impulse, history depth 150.000
+Case 3 retained 0.9645 of impulse, history depth -150.000
+Case 4 retained 1.0000 of impulse, history depth 150.000
+Case 5 retained 0.9590 of impulse, history depth -150.000
+Case 6 retained 0.1900 of impulse, history depth 150.000
+Case 7 retained 0.9645 of impulse, history depth -150.000
+History GPU 1 submission 0.123500 ms
+History GPU 1 submission 0.121500 ms
+History GPU 1 submission 0.124500 ms
+Metal step 0.559570 rotated 0.559570, motion 0.487305 mixed 0.487305 break 0.500000 departed 0.500000 missing 0.500000 sustained 0.487305
+History GPU 1 submission 0.127583 ms

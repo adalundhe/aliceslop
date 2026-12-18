@@ -1,0 +1,4 @@
+Saint Orra build 0c201e60915849ae37dc70e370882067e3e7fb4fdf42c3630df50c16c6146c41 shot 999547a0389e198d092060ef75ca919ca6dde69f50b36e732fd402fd1be3aa1e take a23d2deed2009434e4b5c51d5381c4c1f411496298e191724184c72d1aec5495
+Settings {"gpu": "Apple M5 Max", "input_ticks": 0, "options": {"--climate": "104", "--contact-trace": true, "--frames": 424, "--rays": "software", "--samples": "4", "--site": "0", "--walk": true, "--width": 1280, "--yaw": "-1.50"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  113 assets
+Movie SHA-256 c5cce0534da744dbc8167f3a247225052406289e450e77521940c6217896cd03
+Saved/OrraMetal/Lighting/LateFingers511.mp4  1280 × 720 h264 424 consecutive pictures at 60 Hz, aac 339200 stereo frames, peak 0.09438

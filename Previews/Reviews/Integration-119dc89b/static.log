@@ -1,0 +1,12 @@
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/CombinedFix/held  8 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.159   0.272    1.477     1.500    1.795         1   4.655       0.00
+right        0.157   0.323    1.211     1.402    1.674         7   3.683       0.00
+upper        0.335   1.920    5.338     4.907    6.369         1   3.761       0.00
+bridge       0.247   0.236    1.043     1.208    1.399         3   1.992       0.00
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/CombinedFix/single  8 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.192   0.537    2.704     2.678    3.908         1   5.553       0.00
+right        0.166   0.395    1.909     1.987    2.574         1   4.423       0.00
+upper        0.387   1.916    5.581     5.126    6.954         1   3.917       0.00
+bridge       0.257   0.592    2.653     2.445    3.121         7   2.362       0.00

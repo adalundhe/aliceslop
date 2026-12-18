@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "motion_weights": {
+    "trajectory_pos": 1.6,
+    "trajectory_facing": 1.15,
+    "foot_pos": 1.1,
+    "foot_vel": 1.25,
+    "hip_vel": 1.2
+  },
+  "min_switch_interval_sec": 0.08,
+  "switch_cost_benefit_ratio": 0.86,
+  "default_inertialize_duration_sec": 0.2,
+  "default_clip_sample_rate_hz": 60.0
+}

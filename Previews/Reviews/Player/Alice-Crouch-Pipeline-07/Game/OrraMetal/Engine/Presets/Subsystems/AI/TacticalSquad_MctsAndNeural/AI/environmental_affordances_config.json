@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "shock_avoidance_priority": 3.1,
+  "fire_avoidance_priority": 2.9,
+  "rubble_kick_priority": 2.25,
+  "shadow_ambush_priority": 2.1
+}

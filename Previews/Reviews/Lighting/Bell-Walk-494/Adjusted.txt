@@ -1,0 +1,4 @@
+Saint Orra build b5a75b973390b4d0faa743899af33fa91c193a58b7b41f68f6b93aea7efc1220 shot b90dfeb2d4aa3901b8464b1c0fb95d04ca07be06e3989143532ac2b1ba8d1fea take caa8e85ad52d52d1a4b1bd38a444be29233e23a4d8b934efbf45ffc64f580da5
+Settings {"gpu": "Apple M5 Max", "input_ticks": 0, "options": {"--climate": "104", "--contact-trace": true, "--frames": 286, "--rays": "software", "--samples": "4", "--site": "0", "--walk": true, "--width": 1280, "--yaw": ".635"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  115 assets
+Movie SHA-256 4435aed78ff46e12cfca38167c7c7c54678e8330a2ed60d444bd1b5c739582da
+Saved/OrraMetal/Lighting/New494.mp4  1280 × 720 h264 286 consecutive pictures at 60 Hz, aac 228800 stereo frames, peak 0.08680

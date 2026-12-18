@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "biomechanics.heavy_armored_knight",
+  "category": "Biomechanics",
+  "title": "Heavy Armored Knight",
+  "summary": "Heavy humanoid combatant separating high unladen skeletal muscle mass (88 kg) from carried plate armor load (+25 kg), with high joint co-contraction bracing, elevated heat retention, and robust contact resolution.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "biomechanics",
+    "heavy",
+    "armored",
+    "combat",
+    "humanoid"
+  ],
+  "target_hardware": "Apple Silicon M-Series (18C CPU / 40C Metal GPU)",
+  "memory_budget_note": "~8.0 MiB GPU VRAM for 65K vertices x 226 compartments",
+  "frame_budget_note": "< 0.06 ms CPU 240 Hz musculotendon + < 0.005 ms physiology + < 0.16 ms Metal GPU skin deform",
+  "overridden_modules": [
+    "Biomechanics/musculotendon_anatomy_config.json",
+    "Biomechanics/physiology_exertion_config.json",
+    "Biomechanics/gpu_muscle_fascia_skin_config.json"
+  ]
+}

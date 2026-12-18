@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_assemblies": 1024,
+  "max_parts_per_assembly": 8,
+  "parallel_batch_min_chunk": 32
+}

@@ -1,0 +1,4 @@
+Saint Orra build 4ebaea44067540e39afb5ab5638618efc2155d5b636a268abf1591d92316c114 shot 65b1cd147f6ac13318d13b03c308c4b8f51816725ff2202e2cb50dda3f856959 take 0a6105d2ec80cd8bf3fa3cdacb46d320516a1925eb17a07921560b5feba5de5c
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--contact-trace": true, "--player-route": "applause-watch", "--rays": "software", "--width": 3840, "--yaw": "1.57", "--zoom": "1.10"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  200 assets
+Movie SHA-256 b7f6580b54b9b17a6a5ecc546fe0ec9f265bdcd7b9979f1f2de89446e052b559
+Saved/OrraMetal/Review/Weight360.mp4  3840 × 2160 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.06808

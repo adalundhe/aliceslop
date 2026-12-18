@@ -1,0 +1,106 @@
+Waiting for the current project job to finish.
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Runtime offsets { { 0, -.1667 }, { -.25, .1667 }, { .25, -.389 }, { -.375, -.0556 }, { .125, .2778 }, { -.125, -.2778 }, { .375, .0556 }, { -.4375, .389 } }
+2026-12-16 23:48:36.408 coverage-probe[65839:32679722] Missing required shader /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Stud
+Setup GPU ms 0.008875
+Linear RMS vs matching level quad, adjacent-phase luma RMS and lateral contrast. 1x coverage repeats the unchanged production path.
+Axis X zero-height surveyed triangles 12206
+Device Apple M5 Max 1x top-left XY (0.500000,0.500000)
+Axis X 1x footprint 0.6667 x 4.0000 cm, 8 jitter phases per method and mesh
+baseline level     gpu_ms 7.557583 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.03985688 contrast 0.02568910 vs_baseline 0.00000000 invalid 0
+baseline tag-only  gpu_ms 2.049000 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.03985688 contrast 0.02568910 vs_baseline 0.00000000 invalid 0
+baseline split     gpu_ms 6.123000 rgb 0.00146620 normal 0.00226508 rough 0.00224277 shift_cm 0.000000 phase 0.03984550 contrast 0.02568318 vs_baseline 0.00000000 invalid 0
+centre   level     gpu_ms 3.111500 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.03985688 contrast 0.02568910 vs_baseline 0.00000000 invalid 0
+centre   tag-only  gpu_ms 2.058792 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.03985688 contrast 0.02568910 vs_baseline 0.00000000 invalid 0
+centre   split     gpu_ms 6.100583 rgb 0.00146620 normal 0.00226508 rough 0.00224277 shift_cm 0.000000 phase 0.03984550 contrast 0.02568318 vs_baseline 0.00000000 invalid 0
+coverage level     gpu_ms 2.085958 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.03985688 contrast 0.02568910 vs_baseline 0.00000000 invalid 0
+coverage tag-only  gpu_ms 2.087750 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.03985688 contrast 0.02568910 vs_baseline 0.00000000 invalid 0
+coverage split     gpu_ms 6.082083 rgb 0.00146620 normal 0.00226508 rough 0.00224277 shift_cm 0.000000 phase 0.03984550 contrast 0.02568318 vs_baseline 0.00000000 invalid 0
+Axis X 1x footprint 1.3333 x 8.0000 cm, 8 jitter phases per method and mesh
+baseline level     gpu_ms 1.980917 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.05178021 contrast 0.03982476 vs_baseline 0.00000000 invalid 0
+baseline tag-only  gpu_ms 1.919667 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.05178021 contrast 0.03982476 vs_baseline 0.00000000 invalid 0
+baseline split     gpu_ms 7.634833 rgb 0.00341006 normal 0.00030885 rough 0.00763911 shift_cm 0.000000 phase 0.05178186 contrast 0.03985544 vs_baseline 0.00000000 invalid 0
+centre   level     gpu_ms 1.971875 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.05178021 contrast 0.03982476 vs_baseline 0.00000000 invalid 0
+centre   tag-only  gpu_ms 1.927292 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.05178021 contrast 0.03982476 vs_baseline 0.00000000 invalid 0
+centre   split     gpu_ms 7.647125 rgb 0.00341006 normal 0.00030885 rough 0.00763911 shift_cm 0.000000 phase 0.05178186 contrast 0.03985544 vs_baseline 0.00000000 invalid 0
+coverage level     gpu_ms 1.951875 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.05178021 contrast 0.03982476 vs_baseline 0.00000000 invalid 0
+coverage tag-only  gpu_ms 1.935125 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.05178021 contrast 0.03982476 vs_baseline 0.00000000 invalid 0
+coverage split     gpu_ms 8.041250 rgb 0.00341006 normal 0.00030885 rough 0.00763911 shift_cm 0.000000 phase 0.05178186 contrast 0.03985544 vs_baseline 0.00000000 invalid 0
+Device Apple M5 Max 4x top-left XY (0.375000,0.125000) (0.875000,0.375000) (0.125000,0.625000) (0.625000,0.875000)
+Axis X 4x footprint 0.6667 x 4.0000 cm, 8 jitter phases per method and mesh
+baseline level     gpu_ms 2.866000 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.316617 phase 0.03947558 contrast 0.02616861 vs_baseline 0.00000000 invalid 0
+baseline tag-only  gpu_ms 2.849375 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.316617 phase 0.03947558 contrast 0.02616861 vs_baseline 0.00000000 invalid 0
+baseline split     gpu_ms 21.203375 rgb 0.03304508 normal 0.05056205 rough 0.06956517 shift_cm 1.064248 phase 0.02831323 contrast 0.02109764 vs_baseline 0.00000000 invalid 0
+centre   level     gpu_ms 2.843375 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.316617 phase 0.03985688 contrast 0.02568908 vs_baseline 0.00605214 invalid 0
+centre   tag-only  gpu_ms 2.809542 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.316617 phase 0.03985688 contrast 0.02568908 vs_baseline 0.00605214 invalid 0
+centre   split     gpu_ms 20.889000 rgb 0.00129773 normal 0.00224673 rough 0.00218244 shift_cm 1.064248 phase 0.03984487 contrast 0.02568271 vs_baseline 0.01814020 invalid 0
+coverage level     gpu_ms 2.517375 rgb 0.00000000 normal 0.00000000 rough 0.00000000 lanes_rms 3.916320 phase 0.04135836 contrast 0.02862490 vs_baseline 0.02424101 invalid 0
+coverage tag-only  gpu_ms 2.534500 rgb 0.00000000 normal 0.00000000 rough 0.00000000 lanes_rms 3.916320 phase 0.04135836 contrast 0.02862490 vs_baseline 0.02424101 invalid 0
+coverage split     gpu_ms 11.701458 rgb 0.14000888 normal 0.08409165 rough 0.26204887 lanes_rms 1.754502 phase 0.04771360 contrast 0.03534713 vs_baseline 0.06485576 invalid 0
+Coverage vs baseline split RMS ratios RGB 4.236906 phase 1.685205 contrast 1.675406 GPU 0.551868
+Axis X 4x footprint 1.3333 x 8.0000 cm, 8 jitter phases per method and mesh
+baseline level     gpu_ms 2.896083 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.633234 phase 0.05112641 contrast 0.03998939 vs_baseline 0.00000000 invalid 0
+baseline tag-only  gpu_ms 2.856542 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.633234 phase 0.05112641 contrast 0.03998939 vs_baseline 0.00000000 invalid 0
+baseline split     gpu_ms 32.863250 rgb 0.05272392 normal 0.00342737 rough 0.12709898 shift_cm 2.073412 phase 0.03160860 contrast 0.02884858 vs_baseline 0.00000000 invalid 0
+centre   level     gpu_ms 2.918375 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.633234 phase 0.05178022 contrast 0.03982477 vs_baseline 0.00919085 invalid 0
+centre   tag-only  gpu_ms 2.849000 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.633234 phase 0.05178022 contrast 0.03982477 vs_baseline 0.00919085 invalid 0
+centre   split     gpu_ms 32.070125 rgb 0.00359391 normal 0.00030806 rough 0.00829751 shift_cm 2.073412 phase 0.05178538 contrast 0.03985382 vs_baseline 0.02713209 invalid 0
+coverage level     gpu_ms 2.578750 rgb 0.00000000 normal 0.00000000 rough 0.00000000 lanes_rms 3.916320 phase 0.04940790 contrast 0.03662122 vs_baseline 0.02813242 invalid 0
+coverage tag-only  gpu_ms 2.543833 rgb 0.00000000 normal 0.00000000 rough 0.00000000 lanes_rms 3.916320 phase 0.04940790 contrast 0.03662122 vs_baseline 0.02813242 invalid 0
+coverage split     gpu_ms 13.545375 rgb 0.12800050 normal 0.00846237 rough 0.23833539 lanes_rms 1.190840 phase 0.05339827 contrast 0.04015773 vs_baseline 0.06022758 invalid 0
+Coverage vs baseline split RMS ratios RGB 2.427750 phase 1.689359 contrast 1.392017 GPU 0.412174
+Axis Y zero-height surveyed triangles 12177
+Device Apple M5 Max 1x top-left XY (0.500000,0.500000)
+Axis Y 1x footprint 0.6667 x 4.0000 cm, 8 jitter phases per method and mesh
+baseline level     gpu_ms 2.021417 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.04377182 contrast 0.02879396 vs_baseline 0.00000000 invalid 0
+baseline tag-only  gpu_ms 2.018792 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.04377182 contrast 0.02879396 vs_baseline 0.00000000 invalid 0
+baseline split     gpu_ms 6.355667 rgb 0.00100142 normal 0.00050976 rough 0.00239813 shift_cm 0.000000 phase 0.04378885 contrast 0.02878973 vs_baseline 0.00000000 invalid 0
+centre   level     gpu_ms 2.095375 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.04377182 contrast 0.02879396 vs_baseline 0.00000000 invalid 0
+centre   tag-only  gpu_ms 2.021042 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.04377182 contrast 0.02879396 vs_baseline 0.00000000 invalid 0
+centre   split     gpu_ms 6.363917 rgb 0.00100142 normal 0.00050976 rough 0.00239813 shift_cm 0.000000 phase 0.04378885 contrast 0.02878973 vs_baseline 0.00000000 invalid 0
+coverage level     gpu_ms 2.010167 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.04377182 contrast 0.02879396 vs_baseline 0.00000000 invalid 0
+coverage tag-only  gpu_ms 2.024375 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.04377182 contrast 0.02879396 vs_baseline 0.00000000 invalid 0
+coverage split     gpu_ms 6.429167 rgb 0.00100142 normal 0.00050976 rough 0.00239813 shift_cm 0.000000 phase 0.04378885 contrast 0.02878973 vs_baseline 0.00000000 invalid 0
+Axis Y 1x footprint 1.3333 x 8.0000 cm, 8 jitter phases per method and mesh
+baseline level     gpu_ms 1.931500 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.04830381 contrast 0.03983353 vs_baseline 0.00000000 invalid 0
+baseline tag-only  gpu_ms 1.924042 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.04830381 contrast 0.03983353 vs_baseline 0.00000000 invalid 0
+baseline split     gpu_ms 7.571083 rgb 0.00526119 normal 0.00027092 rough 0.01208934 shift_cm 0.000000 phase 0.04838298 contrast 0.03985942 vs_baseline 0.00000000 invalid 0
+centre   level     gpu_ms 1.951833 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.04830381 contrast 0.03983353 vs_baseline 0.00000000 invalid 0
+centre   tag-only  gpu_ms 1.934042 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.04830381 contrast 0.03983353 vs_baseline 0.00000000 invalid 0
+centre   split     gpu_ms 7.551875 rgb 0.00526119 normal 0.00027092 rough 0.01208934 shift_cm 0.000000 phase 0.04838298 contrast 0.03985942 vs_baseline 0.00000000 invalid 0
+coverage level     gpu_ms 1.953375 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.04830381 contrast 0.03983353 vs_baseline 0.00000000 invalid 0
+coverage tag-only  gpu_ms 1.964667 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.000000 phase 0.04830381 contrast 0.03983353 vs_baseline 0.00000000 invalid 0
+coverage split     gpu_ms 7.631500 rgb 0.00526119 normal 0.00027092 rough 0.01208934 shift_cm 0.000000 phase 0.04838298 contrast 0.03985942 vs_baseline 0.00000000 invalid 0
+Device Apple M5 Max 4x top-left XY (0.375000,0.125000) (0.875000,0.375000) (0.125000,0.625000) (0.625000,0.875000)
+Axis Y 4x footprint 0.6667 x 4.0000 cm, 8 jitter phases per method and mesh
+baseline level     gpu_ms 2.851542 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.316617 phase 0.04323628 contrast 0.02880903 vs_baseline 0.00000000 invalid 0
+baseline tag-only  gpu_ms 2.817875 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.316617 phase 0.04323628 contrast 0.02880903 vs_baseline 0.00000000 invalid 0
+baseline split     gpu_ms 21.995750 rgb 0.03710014 normal 0.05025969 rough 0.07729880 shift_cm 1.055330 phase 0.03138873 contrast 0.02422391 vs_baseline 0.00000000 invalid 0
+centre   level     gpu_ms 2.928917 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.316617 phase 0.04377184 contrast 0.02879396 vs_baseline 0.00736003 invalid 0
+centre   tag-only  gpu_ms 2.805583 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.316617 phase 0.04377184 contrast 0.02879396 vs_baseline 0.00736003 invalid 0
+centre   split     gpu_ms 21.699083 rgb 0.00098669 normal 0.00050981 rough 0.00222053 shift_cm 1.055330 phase 0.04378809 contrast 0.02879112 vs_baseline 0.01996022 invalid 0
+coverage level     gpu_ms 2.469042 rgb 0.00000000 normal 0.00000000 rough 0.00000000 lanes_rms 3.916320 phase 0.04198668 contrast 0.02967918 vs_baseline 0.02378792 invalid 0
+coverage tag-only  gpu_ms 2.522667 rgb 0.00000000 normal 0.00000000 rough 0.00000000 lanes_rms 3.916320 phase 0.04198668 contrast 0.02967918 vs_baseline 0.02378792 invalid 0
+coverage split     gpu_ms 11.989625 rgb 0.15110928 normal 0.09085059 rough 0.29272087 lanes_rms 1.741348 phase 0.04694518 contrast 0.03653872 vs_baseline 0.05943847 invalid 0
+Coverage vs baseline split RMS ratios RGB 4.073011 phase 1.495606 contrast 1.508375 GPU 0.545088
+Axis Y 4x footprint 1.3333 x 8.0000 cm, 8 jitter phases per method and mesh
+baseline level     gpu_ms 2.885167 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.633234 phase 0.04766632 contrast 0.03962550 vs_baseline 0.00000000 invalid 0
+baseline tag-only  gpu_ms 2.833750 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.633234 phase 0.04766632 contrast 0.03962550 vs_baseline 0.00000000 invalid 0
+baseline split     gpu_ms 32.996125 rgb 0.05835913 normal 0.00290056 rough 0.14410578 shift_cm 2.068098 phase 0.02957096 contrast 0.02925141 vs_baseline 0.00000000 invalid 0
+centre   level     gpu_ms 2.823625 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.633234 phase 0.04830171 contrast 0.03982752 vs_baseline 0.00924256 invalid 0
+centre   tag-only  gpu_ms 2.866292 rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift_cm 0.633234 phase 0.04830171 contrast 0.03982752 vs_baseline 0.00924256 invalid 0
+centre   split     gpu_ms 32.612250 rgb 0.00527357 normal 0.00027256 rough 0.01209560 shift_cm 2.068098 phase 0.04838803 contrast 0.03986210 vs_baseline 0.02664627 invalid 0
+coverage level     gpu_ms 2.507333 rgb 0.00000000 normal 0.00000000 rough 0.00000000 lanes_rms 3.916320 phase 0.04621623 contrast 0.03679664 vs_baseline 0.02806069 invalid 0
+coverage tag-only  gpu_ms 2.506667 rgb 0.00000000 normal 0.00000000 rough 0.00000000 lanes_rms 3.916320 phase 0.04621623 contrast 0.03679664 vs_baseline 0.02806069 invalid 0
+coverage split     gpu_ms 13.710250 rgb 0.13317533 normal 0.01008547 rough 0.25541149 lanes_rms 1.169194 phase 0.05089926 contrast 0.04033176 vs_baseline 0.05646424 invalid 0
+Coverage vs baseline split RMS ratios RGB 2.281997 phase 1.721259 contrast 1.378797 GPU 0.415511
+Cost 1x baseline draws 96 GPU ms level 13.491417 tag 7.911500 split 27.684583 all 49.087500
+Cost 1x centre   draws 96 GPU ms level 9.130583 tag 7.941167 split 27.663500 all 44.735250
+Cost 1x coverage draws 96 GPU ms level 8.001375 tag 8.011917 split 28.184000 all 44.197292
+Cost 4x baseline draws 96 GPU ms level 11.498792 tag 11.357542 split 109.058500 all 131.914833
+Cost 4x centre   draws 96 GPU ms level 11.514292 tag 11.330417 split 107.270458 all 130.115167
+Cost 4x coverage draws 96 GPU ms level 10.072500 tag 10.107667 split 50.946708 all 71.126875
+Input, coverage and control checks passed. The RMS and cost measurements decide suitability separately.
+All GPU submissions 73, 471.185792 ms total, 0 invalid timings, 0 failed

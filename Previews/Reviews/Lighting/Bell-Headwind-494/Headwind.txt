@@ -1,0 +1,4 @@
+Saint Orra build b5a75b973390b4d0faa743899af33fa91c193a58b7b41f68f6b93aea7efc1220 shot 1960843882f858e5a6c2b58e769e920e569c15f51aa85ddab9ee70d52a9a04b2 take 1d9fc95813674ed54b53c4fc6c9826bd46d4aa2b663746b94e8bb95d0c8a0f30
+Settings {"gpu": "Apple M5 Max", "input_ticks": 0, "options": {"--climate": "104", "--contact-trace": true, "--frames": 286, "--rays": "software", "--samples": "4", "--site": "0", "--walk": true, "--width": 1280, "--yaw": "-1.50"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  115 assets
+Movie SHA-256 14713caaa380e4ae7f062cf7a64da4db66a25eafd99d5a5adc0cad1d419b5762
+Saved/OrraMetal/Lighting/Headwind494.mp4  1280 × 720 h264 286 consecutive pictures at 60 Hz, aac 228800 stereo frames, peak 0.09438

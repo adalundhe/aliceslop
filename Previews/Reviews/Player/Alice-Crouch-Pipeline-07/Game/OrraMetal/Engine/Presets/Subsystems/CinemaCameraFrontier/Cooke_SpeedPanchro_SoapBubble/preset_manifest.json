@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaCameraFrontier/Cooke_SpeedPanchro_SoapBubble",
+  "category": "Subsystems/CinemaCameraFrontier",
+  "title": "Cooke Speed Panchro 50mm T/2.0 — Soap-Bubble Bokeh & 5219 Tungsten",
+  "summary": "Vintage single-layer MgF2 coated Double-Gauss 50mm T/2.0 producing warm soap-bubble caustic bokeh, authentic LoCA secondary spectrum, magenta-amber coating ghosts, and Kodak 5219 -> 2383 D55 print.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "cinema-frontier",
+    "cooke-speed-panchro",
+    "soap-bubble-bokeh",
+    "vintage-glass",
+    "kodak-5219",
+    "steadicam"
+  ],
+  "target_hardware": "Apple Silicon (M1-M5 Max / Metal 3.1+)",
+  "memory_budget_note": "~6.0 MiB private 4K working MTLHeap (>= 25x less VRAM than UE 5.9)",
+  "frame_budget_note": "< 0.45 ms p50 combined 4K pass on Apple M5 Max",
+  "overridden_modules": [
+    "Camera/CinemaFrontier/multi_element_lens_optics_config.json",
+    "Camera/CinemaFrontier/cinema_sensor_and_print_config.json",
+    "Camera/CinemaFrontier/cinema_rig_and_motion_control_config.json"
+  ]
+}

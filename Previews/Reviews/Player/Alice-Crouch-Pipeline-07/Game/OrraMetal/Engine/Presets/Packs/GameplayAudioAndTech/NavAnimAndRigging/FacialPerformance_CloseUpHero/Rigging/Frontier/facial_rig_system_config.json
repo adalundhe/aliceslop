@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "au_channel_count": 96,
+  "max_combo_rules": 128,
+  "au_smooth_rate_hz": 42.0,
+  "cheek_squint_lower_lid_coupling": 0.76,
+  "saccade_overshoot_ratio": 0.05,
+  "smooth_pursuit_max_deg_per_sec": 110.0,
+  "vor_gain": 0.96,
+  "upper_lid_pitch_track_gain": 0.92,
+  "lower_lid_pitch_track_gain": 0.58,
+  "micro_saccade_interval_min_sec": 0.85,
+  "micro_saccade_interval_max_sec": 2.4,
+  "nostril_speech_flare_gain": 0.42
+}

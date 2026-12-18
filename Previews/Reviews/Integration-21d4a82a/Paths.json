@@ -1,0 +1,170 @@
+{
+  "Engine/Camera/CameraOptics.h": [
+    "a9cf4de4e68f61428efa0c283dbd17a356c5a31aa0035b14f16d34740386b408",
+    "9016470abf83f2429118dfe757159d462824eff5b02a38cddb35fc542be5ecdf"
+  ],
+  "Engine/Camera/CameraOptics.metal": [
+    "d477e6e76a8432a9c388da2054b528821c69c6c6e22277bfc1b88907318d380f",
+    "9e073d4fd64518d302a81fd2e84c6908bcae57e59f5404de49b6f14be042fd66"
+  ],
+  "Engine/Camera/CinemaFrontier/CinemaSensorAndPrint.h": [
+    "8982e7a893ac407632acc42a9aa4c3d73694e18937dc0ba41019db2a734fd71f",
+    "99148b219cc2456d10930e37268866a018e5f6a395f5b8c046ead1c3727fc5ae"
+  ],
+  "Engine/Camera/CinemaFrontier/CinemaSensorAndPrint.hpp": [
+    "0c8197ecf6e89c420609227810c1323cb5c19a75ff397b0d61133cd9542ab673",
+    "354a8165c7c5711194de65325be8c948695a52bd5d6a329ff2c981a3b5e3e0da"
+  ],
+  "Engine/Camera/CinemaFrontier/CinemaSensorAndPrint.metal": [
+    "a3d7c15e0539b2153c96a2631b1cb991218af49077d81b3b142511c86750cddc",
+    "16e9317481fcbc19ce2299bee2fc64fec3a7fdab38bf6112da8feb477337beb4"
+  ],
+  "Engine/Camera/CinemaFrontier/MultiElementLensOptics.h": [
+    "0bdbb272f2ec73842f970f6c9a3a6f73378fbd7089a32f3948483c5aec0767f8",
+    "b9a1292c0bfb35d4b0041b60bedd67f39bedaa831b735b6c701c97302af3d3b5"
+  ],
+  "Engine/Camera/CinemaFrontier/MultiElementLensOptics.hpp": [
+    "a1db7083b39f0ef6b2b0458b89fbab6514e9bb497d0f7de6031d3d93a5dae755",
+    "a5eb274518c9174f525f6d14eaef6ac99fd559fdaeacb64396f54b3c884f9d2f"
+  ],
+  "Engine/Camera/CinemaFrontier/MultiElementLensOptics.metal": [
+    "94ca1e5073b0fa73b6a5e4602bbdcf3b936a3e5a922b2eecd17266b20b520e77",
+    "4082d7d71bbe3ee25a1ae3497c2878c1402748f94c9aad0faeb31b59845f0f31"
+  ],
+  "Engine/Camera/CinemaLab/CinemaCameraController.hpp": [
+    "6ea49134fbf3a2c8126ffed46e9c6cf53994c3e947690527dfeb7ee45472407b",
+    "781119d7e606f6896b48a0c779e068bb6aefd7ab419de21acf8ef4a6a2cdae5e"
+  ],
+  "Engine/Camera/OpticalFiltersAndFilm.hpp": [
+    "0acdceff1a9c6af27f2502f058b4255f21b948514a1271105e629531d4548633",
+    "7de9f5a93d1a3d6e5886fd20093c9a5ed4ea8ebd81eafe2ac29a29f9f333bc02"
+  ],
+  "Engine/Config/Camera/CinemaFrontier/multi_element_lens_optics_config.json": [
+    "9327b87dc5f5536b7af9d3e119f6093ff2e888f2944dd6a63730842cc0da784c",
+    "59d078078c867f347072bb8829d4b0b585d4e38d6b15272b97080311042ffdba"
+  ],
+  "Engine/Docs/Camera/CinemaFrontierLensSensorPrintAndRigs.md": [
+    "1f20dac0e3b9ef4fe409167f0073b736c522f508e8e73bfc62489848836254d8",
+    "1312bde7d2648884f9355d8a4ab1d7168e0a8c486d7afc697bf8eb63b1669292"
+  ],
+  "Engine/Render/PostProcess/FiniteAperture.h": [
+    null,
+    "fdab084ff853ecffbe4b5289de4c201c094da26b56f0f9b056174285f8932e11"
+  ],
+  "Game/Characters/Nell/Glass.metal": [
+    "11f37ee4a33ac6e32a5ebb9701ad595df5ff11c44a5691772c2b4622d9174b65",
+    "b408da45a719987cdbdb55493feeb657144ba68f60785660163a2a96c7e6d568"
+  ],
+  "Game/Config/Lighting/framing_config.json": [
+    null,
+    "de2ec223c5f841cd131411a9713938036c405aaba106296536b300664a49530e"
+  ],
+  "Game/Config/Runtime/studio_profiles_config.json": [
+    "0e05931ec5c8b46cfa7f7cc1f76c8c3d4df3fe82b7baa85261a85a655778cc4d",
+    "6f5ced50ce38e633a2d0a75e31a4b727a11bb6674d94a2a16f19ee543f9235db"
+  ],
+  "Game/Lighting/CinemaFrontier.hpp": [
+    null,
+    "db97ae34f0558fb149c928d858e2961d0ca215f3c75f634376a356799e06f395"
+  ],
+  "Game/Lighting/DropImage.metal": [
+    "99c3e88d7c181af8fea0d591e067fed453910f8cfe1a4bffc77dae9f6e667211",
+    "de44a87f8f35871432e2994ecf25ca54a5828c9dd68b91b98298eca18e5ecd7d"
+  ],
+  "Game/Lighting/DropLens.h": [
+    "a0a66f53cac51da9f90d008d19e11c7600b348ee89079dc21ba3e65f31d1d5a8",
+    "a63b8b2b3a7abfecae7247ce7e40c1bfd15a12e53d8b5521422ad7e61277a236"
+  ],
+  "Game/Lighting/ParticleLight.metal": [
+    "3db0f47c5c3ae837684e8c2d01e9b646c780d83424fb23b47920d5aa6a5da8cc",
+    "bf45028d0a3f9ab4b6e53b906bbc8833ff6bb65e493f376f9de715a75a906555"
+  ],
+  "Game/Lighting/SceneCamera.hpp": [
+    null,
+    "86f391bcc9714ac5d23f662bfe6129556396ef7e4394ea29d9edf6e6811268ab"
+  ],
+  "Game/Overrides/Engine/Config/Camera/CinemaFrontier/cinema_sensor_and_print_config.json": [
+    null,
+    "26c4f3e1dddef7f286dc1b31528c58b56f20a5a46bdeb7b291e5d1ce320e8742"
+  ],
+  "Game/Overrides/Engine/Config/Camera/CinemaLab/cinema_camera_controller_config.json": [
+    null,
+    "78138be5ad954d9daa7a4956a6d1cc5154148fe4acec9791e908c116387012df"
+  ],
+  "Game/Physics/ContactReadback.inl": [
+    "3d87447a140255ebf38db814a43b4a1271b297b7153d9984e3e00c4c5b1709f5",
+    "e11b8946ba8468da930daa9bdcd2b36bcc228ae304fb69b39da4d51ddf236568"
+  ],
+  "Game/Physics/ContactTrace.hpp": [
+    "ce17e83cb8bbd97ce9cb16cecab4a3c550ba7e15d576b248c3c636a0b6a0a4ed",
+    "3e17e361aed1108fad981e588ede613a2c93f77ec56ab5dafaf9f9263f5f2fc9"
+  ],
+  "Game/Physics/Field.metal": [
+    "67169fc4eac5fe123ede8bdeb5119ceca05a461336dbc33bd4d43e845442a092",
+    "0c7bd9110b2be817a908ed7871249ceb24dbbb43fa247ae387d9ad9d3d0e6553"
+  ],
+  "Game/Physics/Particles.metal": [
+    "828c2e05bf0ca99df3fe80df4e38eeb0bd2283b2a61ea650ef7cdf45eb94fa1e",
+    "8a68f1dc811d45bfeb9898ce6bda0fc2ad44040dd21ca51d74917125ac452ce7"
+  ],
+  "Game/Runtime/RemoteTools.hpp": [
+    "f1f18932626c437c0c3c36b5e0c8354a558b9794f42f03ce518c57f0a5fdde41",
+    "2afef69449173fc3c7b1872a13c8f50214425c303f4ca0bab74b1c4c452e941a"
+  ],
+  "Game/Runtime/RemoteViews.hpp": [
+    "73bbbffc8b039dbab583b9531c5c3b051a264fc206280a4b54e037c17ee4bcf6",
+    "ff1dc9ade5a6cd821bb6911baac458c09a83066546703ed4e9b04ebd0a7ac921"
+  ],
+  "Game/Runtime/Runtime.mm": [
+    "016c2ce5603050a47ca063682a2dba86436c8bb041fbb42890eceb12c2051f17",
+    "91358b167f64e798807131f1991f9c210aba25f050c04d38f19daa2656672226"
+  ],
+  "Lighting/FrontGlass.metal": [
+    "e1e43bf1c187ae217a809b3d3438cf56b1588e13689d5afb8c6c65eec297ed7a",
+    "3daff79c52464b67259f4911912fc82fc8bbfd3621ba4807d12597585cbb6f27"
+  ],
+  "Makefile": [
+    "bebaf7abbaaa3115810976dea91ba9742f1ac37b22c9e41ba3d2e09fee6a4628",
+    "dd3650d5f9634e57eaba81e9f82c06d349b6f1d4109fdab0cea8529f267960e0"
+  ],
+  "tests/CameraClearanceTest.cpp": [
+    null,
+    "32045cc3978feeee5f33d4a02a0a0e03a4eef45821c4c1ef453b11bd06ce83b5"
+  ],
+  "tests/CinemaCameraFrontierTest.mm": [
+    "e355c3878035729faf1e493437c99cd820a6c1abc7199161ff2bf70b54bd15a7",
+    "d336a57f433ad4c5d7029c3a62e1e7d45adb0d580f536774b670efaec9dfe0b7"
+  ],
+  "tests/CinemaCameraOpticsTest.mm": [
+    "9c838d3cba9b5aae3ec961ccb31e4346df8885ae9c54c12ddba5d26a9fddf108",
+    "48fd1846b4a7b9596cbbb18167e6f0d396a55d5a985b893b99fee1005cd4ed19"
+  ],
+  "tests/ContactTraceTest.cpp": [
+    "249467c83e9fd202edfbd0a3bd4ed298205482a19665e5d032ef8606d6364db5",
+    "9e30cdbd911dcfe73911274d967ec97b56a32730614853ff5670d75b9a5aabbd"
+  ],
+  "tests/DropLensTest.cpp": [
+    "b19592a00f056e1ff79237d9e3e2ad54d68d0020d74a09139129df12c511a0eb",
+    "d55da180856dda8eb8c9acea13f78e9134dfe629666ef7c470e731cb6f5e69b0"
+  ],
+  "tests/LensPrescriptionTest.cpp": [
+    null,
+    "0688947b2f8fac54e492528b399995ce49ac4dbfa47b153213fd9152e8ca8822"
+  ],
+  "tests/SceneCameraTest.cpp": [
+    null,
+    "5f5d479fb60f114355f07d25efff565ab9019c6b4a1173eb4b55e7681b7b494b"
+  ],
+  "tests/Still.py": [
+    "82db76f698d00824cc85e469e0fcdcfb728b71448cb0a9a731043e8932859361",
+    "34ff367cfa7236070df90887b6d3370db2bb972c3a37691ae53c8e66e9637b0c"
+  ],
+  "tests/VolumeHistory.mm": [
+    "28e63fa1beaf43b1024af80d0c26ac671dda6a8199ff40ee5884fe97adf6e3b5",
+    "625c1316c703f860ce0da6f8b8d40dd8e622c01e63cf82b9d5dcbd0ce137647b"
+  ],
+  "Game/Runtime/Capture.hpp": [
+    "a8f639015db0b35cd9d2cf115ca3235cbe3a7d57df0981d45abc85e8a478b72c",
+    "06d75cf7fbe6d2454217a972ba1615cacbdedea2702ac8f1561cf668d521a69d"
+  ]
+}

@@ -1,0 +1,9 @@
+Group 0 144 crossings, 0 wrong, peak 1.1920929e-07
+Station 9879 predicted -2.062451e-05/0.001912635, actual 0/0; dn 0.001912747 dc 2.980232e-08 dr 0
+Group 1 144 crossings, 1 wrong, peak 0.00191274728
+Group 2 144 crossings, 0 wrong, peak 1.1920929e-07
+Station 11702 predicted 0.0007960444/0.005423834, actual 0.0007960561/0; dn 0.005423854 dc 2.980232e-08 dr 0
+Group 3 144 crossings, 1 wrong, peak 0.00542385364
+Group 4 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 7.573750 ms

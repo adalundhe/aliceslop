@@ -1,0 +1,65 @@
+Waiting for the current project job to finish.
+Wed Dec 16 23:04:32 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    22Gi   100%     15M  231M    6%   /System/Volumes/Data
+Maya
+Blender
+UnrealEditorServices
+JointArea After rc 0
+Probe GPU 1 submission 5.475458 ms
+mode 0 transitions 114 controls 10931 invalid 0 pigment 61.71036 -> 1.16957 roughness 48.51516 -> 2.04301
+mode 1 transitions 116 controls 11568 invalid 0 pigment 66.27381 -> 1.35747 roughness 49.69353 -> 2.09006
+mode 2 transitions 114 controls 6927 invalid 0 pigment 61.30357 -> 2.35319 roughness 48.36095 -> 0.77814
+mode 3 transitions 116 controls 7624 invalid 0 pigment 65.77735 -> 2.62922 roughness 49.50913 -> 0.75491
+mode 4 transitions 0 controls 24576 invalid 0 pigment 0.00000 -> 0.00000 roughness 0.00000 -> 0.00000
+mode 5 transitions 0 controls 24576 invalid 0 pigment 0.00000 -> 0.00000 roughness 0.00000 -> 0.00000
+JointArea Sum rc 0
+Probe GPU 1 submission 5.540750 ms
+mode 0 transitions 114 controls 10931 invalid 0 pigment 61.71036 -> 1.16957 roughness 48.51516 -> 2.04301
+mode 1 transitions 116 controls 11568 invalid 0 pigment 66.27381 -> 1.35747 roughness 49.69353 -> 2.09006
+mode 2 transitions 114 controls 6927 invalid 0 pigment 61.30357 -> 2.35319 roughness 48.36095 -> 0.77814
+mode 3 transitions 116 controls 7624 invalid 0 pigment 65.77735 -> 2.62922 roughness 49.50913 -> 0.75490
+mode 4 transitions 0 controls 24576 invalid 0 pigment 0.00000 -> 0.00000 roughness 0.00000 -> 0.00000
+mode 5 transitions 0 controls 24576 invalid 0 pigment 0.00000 -> 0.00000 roughness 0.00000 -> 0.00000
+All paired, coarse and independent reference checks passed for summed shader
+bc3c67be5563c6ab179071b0b54d1ce7ac536ee0f2eaafab8a7bc6b742698f42
+settled isolated white pixels [0, 0, 0, 0, 0, 0, 0, 0] total 0 worst None
+Startup GPU submissions 1 sum 1.286 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback
+Ridge GPU submissions 1 sum 0.913 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0
+Offline GPU submissions 25 sum 1899.903 ms (overlap possible), render 25/1899.903 ms, stream 0/0.000 ms, 
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Feather/settled  25 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.151   0.227    1.311     1.403    1.556         1   4.295       0.00
+right        0.156   0.309    1.106     1.340    1.585         7   3.503       0.00
+upper        0.179   0.334    1.406     1.392    1.714         2   2.843       0.00
+bridge       0.252   0.215    1.036     1.168    1.373         3   1.966       0.00
+Source --live-test
+Startup GPU submissions 1 sum 1.171 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 
+Ridge GPU submissions 1 sum 0.706 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/
+Window submitted 41, completed 41, failed 0, presented 39, missing drawable 0
+Presentation intervals n=38 median 70.833 ms p95 87.500 ms p99 91.666 ms. Lifetime n=38 over 1/60 s 38 peak 91.666 ms at fram
+Window GPU submissions 41 sum 3572.215 ms (overlap possible), render 41/3572.215 ms, stream 0/0.000 ms, readback 0/0.000 ms, 
+Movie SHA-256 5691d89fe0a8e980dd80db6b31c51d3761709887fdb584d42fc56fcfdc3c266a
+Offline GPU submissions 180 sum 12958.236 ms (overlap possible), render 180/12958.236 ms, stream 0/0.000 ms, readback 0/0.000
+Startup GPU submissions 1 sum 1.719 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 
+Ridge GPU submissions 1 sum 0.648 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/
+Movie SHA-256 6dc3078abf577fc1b88ff8ba2c96d89ae1e67430fc751fc8f98474f509fa6f47
+Offline GPU submissions 180 sum 13181.731 ms (overlap possible), render 180/13181.731 ms, stream 0/0.000 ms, readback 0/0.000
+Verified 360 ticks, tape SHA-256 a1bd9368c820a6fc5d7ac3743c53fb27fa19c7fd20a705f81174c6783ed2d4e5, rejected false recording shot
+Submitted pictures, decoded video and audio identical
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Feather/street-again  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.713   0.314    4.584     1.838    2.864        50   3.972       0.00
+right        0.547   0.306    3.570     1.690    2.516       114   3.272       0.00
+upper        0.594   0.289    1.878     1.426    2.634        73   2.351       0.00
+bridge       0.740   0.362    2.908     1.481    2.367        81   1.954       0.00
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Feather/street-again.mp4  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.712   0.340    4.324     1.673    2.654        68   3.805       0.00
+right        0.538   0.331    3.401     1.590    2.417       101   3.204       0.00
+upper        0.580   0.282    1.698     1.258    2.197        74   2.258       0.00
+bridge       0.706   0.360    2.897     1.421    2.259        81   1.972       0.00
+Wed Dec 16 23:06:59 PST 2026

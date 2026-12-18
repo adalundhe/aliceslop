@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "default_input_buffer_sec": 0.22,
+  "default_max_stride_stretch": 1.25,
+  "default_max_warp_yaw_rate_rad_s": 5.5,
+  "default_max_warp_distance_cm": 280.0,
+  "default_min_contact_gap_cm": 72.0
+}

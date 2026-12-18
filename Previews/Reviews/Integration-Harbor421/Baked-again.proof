@@ -1,0 +1,4 @@
+Saint Orra build dcdd39bd4abc0e45d7730a3ccd629d9328451e822dab9cc3e735f091f8879e9c shot c7ea11ff1a9c3f4bfd1a17393ad7ceed57e18d6ba82d1509b57e733596c55f4c take 437e7241bdc8f4496bf0aaf51088cab8fd861139f8ef1f5f12467e9d0f55e113
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--bake": "de74e1db30f0ae15936e0eb26b8b5721c69ba95d9ccc88d39a507025ada00b80", "--lighting": "hybrid", "--play-tape": "348df19897b9b969d0951dc127773be02b81c50451be663350a8593ddc20a0c7", "--rays": "software", "--width": 1920}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  110 assets
+Movie SHA-256 80aed5dc426534a318354e354c762a4d6c324701ba0bf96138f79b3434067324
+/Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-Harbor421/Baked-again.mp4  1920 × 1080 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.02534

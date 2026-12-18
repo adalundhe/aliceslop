@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 8,
+  "enable_ccd": true,
+  "ccd_speed_threshold_ratio": 0.12,
+  "max_toi_substeps": 16,
+  "ccd_tolerance_cm": 0.0002,
+  "speculative_distance_m": 0.12
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "sky_raymarch_steps": 40,
+  "aerial_max_distance_km": 48.0,
+  "ibl_cube_dim": 128,
+  "ibl_mip_count": 7,
+  "default_ozone_multiplier": 1.4,
+  "default_mie_turbidity": 1.65,
+  "enable_multi_scattering": true,
+  "enable_live_ibl": true
+}

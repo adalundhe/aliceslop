@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/QuickRecovery_AgileGetUp",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Agile Martial-Artist Quick Knockdown Recovery & Kip-Up",
+  "summary": "Trained dancer/acrobat knockdown resilience: lightning 15 ms alert reflex latency, wide 135 cm capture-point save envelope with explosive 0.16 s recovery strides, tight chin-tuck breakfalls (0.92 rad), brisk 0.78 s pose-matched kip-up with crisp 0.12 s inertialization blends, and 0.82 active balance gain.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "ragdoll",
+    "agile",
+    "get-up",
+    "recovery",
+    "euphoria",
+    "martial-arts"
+  ],
+  "overridden_modules": [
+    "Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.json",
+    "Physics/Ragdoll/Frontier/euphoria_balance_controller_config.json",
+    "Physics/Ragdoll/Frontier/pose_matched_get_up_and_crowd_config.json",
+    "Physics/Ragdoll/articulated_ragdoll_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (active balance & rapid pose-matched get-up evaluation)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Keeps player heroes and elite duelists feeling responsive, graceful, and never trapped in sluggish ragdoll locks."
+  }
+}

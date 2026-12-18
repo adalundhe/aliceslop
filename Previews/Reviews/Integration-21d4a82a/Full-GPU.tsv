@@ -1,0 +1,22 @@
+Run	Path	Stage	GPU submissions	Summed ms
+Checks-b	Default	Startup	1	0.805
+Checks-b	Default	Offline	3	96.534
+Checks-b	Tele	Startup	1	0.799
+Checks-b	Tele	Offline	3	86.899
+Checks-b	Return	Startup	1	0.902
+Checks-b	Return	Offline	3	85.649
+Checks-b	VeilOff	Startup	1	1.135
+Checks-b	VeilOff	Offline	3	93.585
+Checks-b	Wide	Startup	1	0.901
+Checks-b	Wide	Offline	3	95.278
+Checks-b	studio-source	Startup	1	0.933
+Checks-b	studio-source	Offline	180	3234.405
+Checks-b	studio-again	Startup	1	0.969
+Checks-b	studio-again	Offline	180	3334.276
+Shared	Shared	Startup	1	0.82
+Shared	Shared	Offline	3	87.867
+Shared	studio-again	Startup	1	0.769
+Shared	studio-again	Offline	180	3890.876
+Shared	studio-source	Startup	1	0.513
+Shared	studio-source	Window	94	1710.683
+Total	All	All	662	12724.598

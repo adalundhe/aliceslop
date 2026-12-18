@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_enabled": true,
+  "ring_capacity": 4096,
+  "format_buffer_bytes": 16384
+}

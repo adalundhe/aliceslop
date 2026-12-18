@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saint Orra · The camera turn</title>
+<style>
+:root{color-scheme:dark;--ink:#f2efe7;--dim:#bbbdb8;--line:#383c3d;--gold:#efc58e;--sea:#a6d9cc}
+*{box-sizing:border-box}
+body{margin:0;background:#111516;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1116px;margin:auto;padding:36px clamp(16px,3vw,36px) 60px}
+header,footer,.row,nav,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.row{justify-content:space-between}
+header,footer{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+header strong{color:var(--gold);font-weight:550}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08;letter-spacing:-.028em}
+h1{font-size:clamp(38px,5.4vw,64px);margin:26px 0 10px}
+h2{font-size:29px;margin:0 0 14px}h3{font-size:16px;margin:12px 0}
+p{color:var(--dim);margin:0 0 18px;max-width:75ch}
+.intro{font-size:17px;margin-bottom:27px}
+.pair,.proofs{display:grid;gap:clamp(22px,3.4vw,44px);grid-template-columns:600px minmax(0,1fr)}
+.pair{border-block:1px solid var(--line);padding:24px 0 26px}
+section,aside{min-width:0}
+button,select{font:inherit;font-size:14px;color:inherit;background:#1a2021;border:1px solid #44494a;border-radius:5px;padding:7px 12px;cursor:pointer;min-height:38px}
+button:hover,select:hover{border-color:var(--dim)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button[aria-pressed=true],#play{background:var(--ink);border-color:var(--ink);color:#121616}
+button#viewA[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+button#viewB[aria-pressed=true]{background:var(--sea);border-color:var(--sea)}
+button:disabled{opacity:.6;cursor:wait}
+.stage,.scroll{overflow:auto}
+.stage{margin:14px 0 12px;background:#060809}
+.glass{width:600px;height:320px;position:relative;margin:auto}
+.glass>*{position:absolute;inset:0;width:600px;height:320px;pointer-events:none}
+.glass video{width:2px;height:2px}
+canvas{background:#060809}
+.glass canvas[hidden]{display:none}
+output,#bounds{font:13px/1.6 ui-monospace,monospace;color:var(--dim)}
+input[type=range]{width:100%;margin:9px 0 12px;accent-color:var(--sea);cursor:pointer}
+.controls{gap:6px}.controls select{margin-left:auto}
+#play{min-width:84px;font-weight:600}#notice{margin:9px 0 0;color:var(--gold)}
+.note{font-size:13px;color:var(--dim);margin:12px 0 0}
+table{font-size:14px;border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{text-align:right;font-weight:400;padding:10px 5px;border-bottom:1px solid var(--line)}
+thead th{color:var(--dim);font-size:12px;font-weight:500;letter-spacing:.02em}
+tr>:first-child{text-align:left;padding-left:0}tr>:last-child{padding-right:0}
+.phase tr>:nth-child(2){text-align:left;color:var(--dim)}
+.phase tr>:nth-child(3),.a{color:var(--gold)}
+.phase tr>:nth-child(4),.b{color:var(--sea)}
+aside{padding-top:5px}aside p{font-size:14px}
+aside .key{margin:15px 0 8px}
+.shelf{padding:28px 0;border-bottom:1px solid var(--line)}
+.proofs{grid-template-columns:1fr 1fr;gap:18px 48px}
+a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#707577}
+a:hover{color:var(--gold);text-decoration-color:currentColor}
+nav{font-size:14px;gap:8px 18px}
+code{font-size:12px;color:var(--dim);font-weight:400;overflow-wrap:anywhere;margin-left:4px}
+footer{margin-top:18px;letter-spacing:.06em;text-transform:none}
+@media(max-width:1030px){main{max-width:690px}.pair,.proofs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:630px){.controls select{margin-left:0}main{padding-top:20px}#bounds{display:block}.glass{margin:0}.stage{border-bottom:2px solid var(--line)}}
+</style>
+</head>
+<body><main>
+<header><strong>Saint Orra</strong><span>Camera study &nbsp; / &nbsp; Work in progress</span></header>
+<h1>Shimmer during the turn</h1>
+<p class="intro">Watch the window bars as the camera pans, then follow the planter beneath the lamp.
+Switch between A and B to inspect the same frame in both recordings.</p>
+<div class="pair">
+<section aria-label="Paired film viewer">
+<div class="row">
+<div class="controls" role="group" aria-label="Recording">
+<button id="viewA" aria-pressed="true">A · Turn</button>
+<button id="viewB" aria-pressed="false">B · Stable</button>
+</div>
+<div class="controls" role="group" aria-label="Fixed crop">
+<button id="windows" aria-pressed="true">Windows</button>
+<button id="planter" aria-pressed="false">Planter</button>
+</div></div>
+<div class="stage" id="stage" tabindex="0" aria-label="Native crop. Scroll horizontally on narrow screens.">
+<div class="glass">
+<video id="clipA" muted playsinline preload="auto" src="Turn/Baked-source.mp4" aria-hidden="true"></video>
+<video id="clipB" muted playsinline preload="auto" src="Stable/Baked-source.mp4" aria-hidden="true"></video>
+<canvas id="a" width="600" height="320" aria-label="Turn film crop"></canvas>
+<canvas id="b" width="600" height="320" aria-label="Stable film crop" hidden></canvas>
+</div></div>
+<div class="row"><output id="position" for="scrub">Loading films</output><span id="bounds"></span></div>
+<input type="range" min="70" max="190" value="110" step="1" id="scrub" aria-label="Frame number" disabled>
+<div class="controls">
+<button id="play" disabled>Play</button><button id="prev" disabled>−1 frame</button>
+<button id="next" disabled>+1 frame</button><button id="start" disabled>Start</button>
+<select id="speed" aria-label="Playback speed"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select>
+</div>
+<p id="notice" role="status"></p>
+<p class="note">Press A or B to switch. Use the arrow keys to step and Space to play or pause.
+Each crop stays fixed at 600 × 320 with one source pixel per canvas pixel. Scroll sideways on small screens.</p>
+<noscript>Enable JavaScript for matched playback or open the original films below.</noscript>
+</section>
+<aside>
+<h2>Motion in the image</h2>
+<p>These values estimate how much a tracked detail moves in step with the camera’s eight-frame sampling pattern. Smaller values mean less motion tied to that pattern.</p>
+<div class="scroll"><table class="phase" aria-label="Phase component in pixels RMS">
+<thead><tr><th>Detail</th><th>Axis</th><th>A · px</th><th>B · px</th><th>Pairs</th></tr></thead>
+<tbody><tr><th scope="row">Windows</th><td>Horizontal</td><td>0.4568</td><td>0.0076</td><td>130</td></tr><tr><th scope="row">Windows</th><td>Vertical</td><td>0.3455</td><td>0.0103</td><td>130</td></tr><tr><th scope="row">Planter</th><td>Horizontal</td><td>0.2147</td><td>0.0157</td><td>66</td></tr><tr><th scope="row">Planter</th><td>Vertical</td><td>0.1406</td><td>0.0086</td><td>66</td></tr></tbody></table></div>
+<p class="key"><span class="a">A · Turn</span> &nbsp; <span class="b">B · Stable</span></p>
+<p>The analysis removes the local trend from the tracked motion and measures the root mean square (RMS) of the component that follows the sampling pattern. It uses all eligible moving frame pairs in the films.</p>
+<p>Other shimmer, changing reflections and compression can still affect what you see. The player shows the original frames without motion correction.</p>
+<a href="Stable/Phase.log">Open the measurements</a>
+</aside></div>
+<section class="shelf"><h2>Live display timing</h2>
+<p>The films reconstruct the route at 60 frames per second. The live game presented frames at the intervals below. Longer gaps can make a turn feel uneven even when the recording looks smooth.</p>
+<div class="scroll"><table><thead><tr><th>Run</th><th>Presented / submitted</th><th>Median ms</th><th>95th percentile ms</th></tr></thead>
+<tbody><tr><th scope='row'>A · Turn</th><td>149 / 151</td><td>41.67</td><td>54.17</td></tr><tr><th scope='row'>B · Stable</th><td>152 / 153</td><td>41.67</td><td>58.33</td></tr></tbody></table></div>
+<p class="note">A 60 Hz display refreshes every 16.67 ms. Your browser may skip frames during playback. Pause and step to check adjacent pictures.</p></section>
+<section class="shelf"><h2>Original films and records</h2>
+<p>Both runs used the same 720 input commands. For each build, a fresh tape replay matched all 360 submitted images, 360 decoded frames and 288,000 stereo sample pairs from its own source film.</p>
+<div class="proofs"><section><h3>A · Turn <code>0766c92c671e</code></h3><nav><a href="Turn/Baked-source.mp4">Source film</a><a href="Turn/Baked-again.mp4">Replay film</a><a href="Turn/Baked.json">Frame comparison</a><a href="Turn/Baked.verify">Tape check</a><a href="Turn/Baked.ortp">Command tape</a><a href="Turn/Baked-source.log">Live and source log</a><a href="Turn/Baked-again.log">Replay log</a><a href="Turn/Baked-source.framemd5">Source frame hashes</a><a href="Turn/Baked-source.proof">Source receipt</a><a href="Turn/Baked-again.framemd5">Replay frame hashes</a><a href="Turn/Baked-again.proof">Replay receipt</a></nav></section><section><h3>B · Stable <code>219ee97aa5bb</code></h3><nav><a href="Stable/Baked-source.mp4">Source film</a><a href="Stable/Baked-again.mp4">Replay film</a><a href="Stable/Baked.json">Frame comparison</a><a href="Stable/Baked.verify">Tape check</a><a href="Stable/Baked.ortp">Command tape</a><a href="Stable/Baked-source.log">Live and source log</a><a href="Stable/Baked-again.log">Replay log</a><a href="Stable/Baked-source.framemd5">Source frame hashes</a><a href="Stable/Baked-source.proof">Source receipt</a><a href="Stable/Baked-again.framemd5">Replay frame hashes</a><a href="Stable/Baked-again.proof">Replay receipt</a></nav></section></div>
+<p class="note">Command payload SHA-256 <code>60befbc3cb71e57603212276e93f3faf361a787adfe941857b023cce01328c69</code></p></section>
+<footer><span>1920 × 1080 &nbsp; · &nbsp; 60 fps &nbsp; · &nbsp; 6 seconds</span><span>Frame numbering starts at zero</span></footer>
+</main>
+<script>
+(() => {
+  "use strict";
+  const el = id => document.getElementById(id);
+  const vids = [el("clipA"),el("clipB")], displays = [el("a"),el("b")];
+  const segments = [
+    {x:1000,y:116,first:70,last:190,focus:110},
+    {x:1320,y:160,first:195,last:359,focus:237}
+  ];
+  const fps = 60, W = 600, H = 320, scrub = el("scrub"), play = el("play");
+  const supported = vids.every(v => typeof v.requestVideoFrameCallback === "function");
+  const context = c => {
+    const g = c.getContext("2d",{alpha:false});
+    g.imageSmoothingEnabled = false;
+    return g;
+  };
+  const screens = displays.map(context);
+  const rings = vids.map(() => Array.from({length:8},() => {
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    return {n:-1,ctx:context(c)};
+  }));
+  let part = segments[0], frame = part.focus, playing = false, ready = false, epoch = 0;
+  let timer, cycle, seekTimer;
+  function select(i) {
+    displays.forEach((c,j) => {c.hidden = j !== i});
+    ["viewA","viewB"].forEach((id,j) => el(id).setAttribute("aria-pressed", String(j === i)));
+  }
+  function stamp(n) {
+    frame = n;
+    scrub.value = n;
+    el("position").textContent = "Frame " + n + " · " + (n/fps).toFixed(3) + " s";
+  }
+  function draw(ctx,video) {
+    ctx.drawImage(video,part.x,part.y,W,H,0,0,W,H);
+  }
+  function stop() {
+    epoch++;
+    clearTimeout(timer); clearTimeout(cycle); clearTimeout(seekTimer);
+    playing = false;
+    play.textContent = "Play";
+    for (const v of vids) {
+      v.onseeked = v.oncanplay = v.onended = null;
+      v.pause();
+    }
+  }
+  function message(text) {
+    stop();
+    el("notice").textContent = text;
+  }
+  function roll(id) {
+    if (id !== epoch) return;
+    const latest = [frame,frame];
+    let wrapping = false;
+    function wrap() {
+      if (wrapping || id !== epoch) return;
+      wrapping = true;
+      cycle = setTimeout(() => seek(part.first,true),1000/(fps*Number(el("speed").value)));
+    }
+    function watch() {
+      clearTimeout(timer);
+      timer = setTimeout(() => message("Playback paused because the films lost sync. Step a frame or try half speed."),2500);
+    }
+    for (const ring of rings) for (const cell of ring) cell.n = -1;
+    function receive(i,info) {
+      if (id !== epoch || wrapping) return;
+      // Match the two presented timestamps. An unmatched picture never replaces the displayed pair.
+      const n = Math.round(info.mediaTime * fps);
+      latest[i] = Math.max(latest[i], n);
+      if (n > frame && n <= part.last) {
+        const slot = n % rings[i].length, cell = rings[i][slot];
+        draw(cell.ctx,vids[i]);
+        cell.n = n;
+        if (rings[1-i][slot].n === n) {
+          screens.forEach((g,j) => g.drawImage(rings[j][slot].ctx.canvas,0,0));
+          stamp(n);
+          watch();
+        }
+      }
+      if (latest.every(k => k >= part.last)) wrap();
+      else if (n < part.last) vids[i].requestVideoFrameCallback((_,data) => receive(i,data));
+    }
+    watch();
+    vids.forEach((v,i) => {
+      v.playbackRate = Number(el("speed").value);
+      v.onended = () => {latest[i] = part.last; if (latest.every(k => k >= part.last)) wrap()};
+      v.requestVideoFrameCallback((_,data) => receive(i,data));
+    });
+    Promise.all(vids.map(v => v.play())).catch(() => {
+      if (epoch === id) message("The browser paused the films. Press Play or use the frame controls.");
+    });
+  }
+  function seek(n,resume=false) {
+    if (!ready) return;
+    stop();
+    const id = epoch;
+    n = Math.min(part.last,Math.max(part.first,n));
+    playing = resume && supported;
+    play.textContent = playing ? "Pause" : "Play";
+    if (supported) el("notice").textContent = "";
+    // Land inside a frame, away from timestamp boundaries. Wait for both decoders.
+    const goal = (n + .4) / fps;
+    let shown = false;
+    function settled() {
+      if (shown || epoch !== id || vids.some(v => v.seeking || v.readyState < 2 ||
+          Math.abs(v.currentTime - goal) > .5 / fps)) return;
+      shown = true;
+      clearTimeout(seekTimer);
+      vids.forEach((v,i) => {
+        v.onseeked = v.oncanplay = null;
+        draw(screens[i],v);
+      });
+      stamp(n);
+      if (playing) roll(id);
+    }
+    seekTimer = setTimeout(() => message("Seeking stalled. Check the original films below."),8000);
+    for (const v of vids) {
+      v.onseeked = v.oncanplay = settled;
+      v.currentTime = goal;
+    }
+    settled();
+  }
+  function region(i) {
+    part = segments[i];
+    scrub.min = part.first; scrub.max = part.last; scrub.value = part.focus;
+    el("bounds").textContent = "Frames " + part.first + "–" + part.last;
+    ["windows","planter"].forEach((id,j) => el(id).setAttribute("aria-pressed",String(i===j)));
+    const stage = el("stage");
+    stage.scrollLeft = Math.max(0,(W-stage.clientWidth)/2);
+    seek(part.focus);
+  }
+  function toggle() {
+    if (playing) stop();
+    else if (supported) seek(frame >= part.last ? part.first : frame,true);
+  }
+  function loaded() {
+    if (ready || vids.some(v => v.readyState < 1)) return;
+    if (vids.some(v => v.videoWidth !== 1920 || v.videoHeight !== 1080 || Math.abs(v.duration-6)>.05))
+      return message("The films have unexpected dimensions or duration. Open the source files below.");
+    ready = true;
+    for (const id of ["scrub","prev","next","start"]) el(id).disabled = false;
+    play.disabled = !supported;
+    if (!supported) el("notice").textContent = "Use the frame controls here or open the full films for playback.";
+    region(part === segments[0] ? 0 : 1);
+  }
+  el("viewA").onclick = () => select(0);
+  el("viewB").onclick = () => select(1);
+  el("windows").onclick = () => region(0);
+  el("planter").onclick = () => region(1);
+  el("prev").onclick = () => seek(frame-1);
+  el("next").onclick = () => seek(frame+1);
+  el("start").onclick = () => seek(part.first);
+  play.onclick = toggle;
+  el("speed").onchange = () => {for (const v of vids) v.playbackRate = Number(el("speed").value)};
+  scrub.oninput = () => seek(Number(scrub.value));
+  document.addEventListener("keydown",e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.tagName === "SELECT") return;
+    if (e.key.toLowerCase() === "a") select(0);
+    else if (e.key.toLowerCase() === "b") select(1);
+    else if (e.key === "ArrowLeft") seek(frame-1);
+    else if (e.key === "ArrowRight") seek(frame+1);
+    else if (e.code === "Space" && !e.repeat) toggle();
+    else return;
+    e.preventDefault();
+  });
+  document.addEventListener("visibilitychange",() => {if (document.hidden && playing) stop()});
+  for (const v of vids) {
+    v.muted = true;
+    v.onloadedmetadata = loaded;
+    v.onerror = () => message("Cannot load both films. Extract the whole archive, then open Window.html.");
+    if (v.error) v.onerror();
+  }
+  loaded();
+})();
+</script>
+</body></html>

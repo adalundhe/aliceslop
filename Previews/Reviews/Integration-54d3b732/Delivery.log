@@ -1,0 +1,30 @@
+Waiting for the current project job to finish.
+Feather GPU submissions and summed ms 432 31618.528000000002
+Scatter GPU submissions and summed ms 443 26416.104999999996
+road 95th percentile 1.8607 1.1660 detail 1.1495 1.1552
+bridge 95th percentile 2.7551 2.7493 detail 2.8547 2.8555
+held_road 95th percentile 1.1451 1.1614 detail 1.2608 1.2610
+Offline review Previews/Reviews/Integration-54d3b732/Walk.html 38273989
+Embedded movie, both 180-cell sheets, timebase, wrap and synchronized crop navigation verified.
+peakY 10.055 15.1934 17.404
+peakXpx 395 420.0 516
+peakYpx 251 252.0 254
+excess 1616.9786 2185.4476 2791.454
+dx -2.2614 0.5393 4.1663
+dy -0.6913 0.5036 1.7488
+centroidError 0.1954 1.5184 4.1754
+maxRed 16 23.0 26
+nRedOver4 121 246.0 355
+nRedBelow0 0 0.0 0
+125: 125 220.566 148.621 399.766 249.421 17.119 396 251 2705.869 0.548 0.756 0.933 25 320 0
+peakY 0.7152 0.9278 1.0
+peakXpx 382 422.5 524
+peakYpx 233 248.0 270
+excess 0.0 0.0 0.0
+dx 0.0 0.0 0.0
+dy 0.0 0.0 0.0
+centroidError 0.0 0.0 0.0
+maxRed 1 1.0 1
+nRedOver4 0 0.0 0
+nRedBelow0 0 0.0 0
+125: 125 220.547 148.6 399.747 249.4 1.0 401 235 0.0 0.0 0.0 0.0 1 0 0

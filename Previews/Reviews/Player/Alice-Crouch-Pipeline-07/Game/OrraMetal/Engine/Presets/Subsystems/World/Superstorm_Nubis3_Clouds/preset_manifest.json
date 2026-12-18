@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/World/Superstorm_Nubis3_Clouds",
+  "category": "Subsystems",
+  "domain": "World",
+  "title": "Cyclonic Nubis3 Volumetric Superstorm",
+  "summary": "Unleashes a towering cyclonic anvil superstorm: 92% cloud coverage, 88% precipitation, 0.85 superstorm vortex intensity, 38 m/s gale winds, 96 raymarch steps, lightning-coupled Voxel GI, and rain-puddled erosion.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "clouds",
+    "nubis3",
+    "superstorm",
+    "lightning",
+    "weather"
+  ],
+  "overridden_modules": [
+    "World/Clouds/nubis_clouds_config.json",
+    "World/GI/voxel_irradiance_config.json",
+    "World/Terrain/Volumetric/terrain_svt_and_erosion_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "high (96 far cloud raymarch steps + full temporal detail)",
+    "memory_impact": "low",
+    "notes": "Stack with Materials/StormWet_Capillary and Physics/Ocean_RoughStorm_JONSWAP for cohesive storm scenes."
+  }
+}

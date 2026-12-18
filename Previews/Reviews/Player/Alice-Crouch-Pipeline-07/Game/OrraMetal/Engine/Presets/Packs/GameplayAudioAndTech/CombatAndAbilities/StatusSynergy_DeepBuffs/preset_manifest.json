@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CombatAndAbilities/StatusSynergy_DeepBuffs",
+  "category": "Packs",
+  "domain": "CombatAndAbilities",
+  "title": "Status Synergy — Deep Elemental & Buff Combos",
+  "summary": "Build-crafting RPG & systemic elemental synergy: 64 active effects and 48 abilities per actor (12 modifiers/effect), 2,048 gameplay tags, 96 attributes, and supercharged Wet+Shock (2.85x), Oil+Fire (3.6x, +7.5 s burn), and Frost+Brittleness (2.15x) chains.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "combat",
+    "abilities",
+    "status-effects",
+    "elemental",
+    "synergy",
+    "rpg",
+    "buffs"
+  ],
+  "overridden_modules": [
+    "Combat/combat_inspector_config.json",
+    "Gameplay/ability_system_config.json",
+    "Gameplay/gameplay_framework_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (+0.2 ms for larger per-actor modifier stacks)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (~4 MiB for 2,048 gameplay tags & 64-effect actor tables)",
+    "notes": "Pairs naturally with rainy/stormy weather presets where Wet+Shock and rain extinguish rates interact dynamically."
+  }
+}

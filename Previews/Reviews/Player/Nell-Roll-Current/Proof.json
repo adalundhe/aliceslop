@@ -1,0 +1,77 @@
+{
+  "route": "dodge-front",
+  "build": "6ab1996385dec515ac03ef29ada7873c992876a5cd1fbf162027fd659cccbabc",
+  "release": "66b4421d16ce752eafda4259324b0cd09c3b3b80c31fb8258c5765f969280d48",
+  "movie": "baca339fa6bcf2b8e56e6a7a08a1f757adf6e56856f2ef7e0cc29645587a3155",
+  "tape": "e93cd772e78797d206f030c64af2d996bd7b112d158662f2823a1c2a1d801c6e",
+  "shot": "ed7cd0635742cc8770135265dd11c1a1d6e5e16a04d71ced1e59c4a0ec600a5e",
+  "take": "ae102ae870b6d69c5b1e1b1f0ed9d93b3d9d2c8b2656e2b22447588e15a50546",
+  "stamps": "ec3d8fbbaca78c1e5b2f795b57540a67d4f4c9f510f47cfb4e7b365511fae5a1",
+  "frames": 300,
+  "rate": 60,
+  "stereo_pairs": 240000,
+  "ticks": 600,
+  "station": 1,
+  "requested": 8,
+  "committed": 8,
+  "attributes": [
+    "--player-route",
+    "dodge-front",
+    "--yaw",
+    "1.31",
+    "--zoom",
+    "1.26",
+    "--ev",
+    ".17",
+    "--rays",
+    "software",
+    "--width",
+    "1920",
+    "--frames",
+    "300"
+  ],
+  "action_changes": [
+    [
+      99,
+      8,
+      8
+    ],
+    [
+      211,
+      0,
+      0
+    ]
+  ],
+  "hip_range": [
+    13.4,
+    84.9
+  ],
+  "peak": 237.53662109375,
+  "end": [
+    -598.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_distance_cm": 167.0,
+  "gpu": [
+    "Session registry 38 modules, 4 presets, scene 1920 x 1080, 4 samples, exposure 0.5400281, origin snap 2500 cm, simulation 120 Hz, display 60 Hz",
+    "Player route requests 008 committed 008 hip 13.4..84.9 cm speed 237.5 cm/s end -598.00 0.00 0.00",
+    "Recorded audio 240000 stereo frames, 2 spatial commands, peak 0.02894717",
+    "All frames n=300 median 30.205 ms p95 37.819 ms p99 39.551 ms over 1/60 s 300 peak 57.097 ms at frame 0 tick 2 p99.9 57.097 ms total 9163.809 ms",
+    "GPU over 1/30 s 71 of 300, longest run 6 frames starting at frame 244",
+    "Hair stage at peak 4, longest run over 1/60 s 300 frames starting at frame 0",
+    "Rendered 300 at 1920x1080 in 19.238s incl. export, GPU median 30.205 ms p95 37.819 ms; Metal 2569.0 MiB process peak sample 5384.9 MiB; position -598.0 0.0 0.0"
+  ],
+  "transfers": {
+    "launched": 0,
+    "landed": 0,
+    "dashes": 0,
+    "gear": 0,
+    "space": []
+  },
+  "movement": "5a358e702de9bc169112836449c2e3ab364cbb96c0730cc3b469457fa68da6da",
+  "log": "9be3107b90573314dd1e400802614cdd6e4746a6468fa29eb2637e924b9b0b0e"
+}

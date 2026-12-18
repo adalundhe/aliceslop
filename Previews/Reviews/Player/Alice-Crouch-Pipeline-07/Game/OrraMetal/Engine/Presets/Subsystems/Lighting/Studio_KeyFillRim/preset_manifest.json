@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Lighting/Studio_KeyFillRim",
+  "category": "Subsystems",
+  "domain": "Lighting",
+  "title": "Studio 3-Point Key / Fill / Rim LookDev",
+  "summary": "Calibrated neutral 3-point look-development lighting studio with bounce cards, controlled negative fill, high-resolution PCSS shadows, and FOM hair self-shadowing.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "studio",
+    "3-point",
+    "lookdev",
+    "pcss",
+    "fom"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/area_ies_gobo_lights_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/radiance_cascades_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low",
+    "gpu_impact": "medium (high-sample PCSS + 512px FOM hair maps)",
+    "memory_impact": "low-medium (expanded VSM physical shadow pool)",
+    "notes": "Preserves accurate skin, hair, and material roughness readability under neutral EV100=11.0 studio key lighting."
+  }
+}

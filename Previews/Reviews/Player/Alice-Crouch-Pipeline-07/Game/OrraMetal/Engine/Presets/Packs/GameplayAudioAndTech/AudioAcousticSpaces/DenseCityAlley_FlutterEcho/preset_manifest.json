@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/DenseCityAlley_FlutterEcho",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "Dense City Alley — Parallel-Wall Flutter Echo & Diffraction",
+  "summary": "Tight urban canyon acoustics: dense early slapback reflections (48 propagation / 96 RT taps at 0.65 ms minimum delta), 6-bounce parallel-wall flutter, 6-hop corner portal diffraction, and crisp 35-320 cm edge-diffraction probes.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "acoustics",
+    "urban",
+    "alley",
+    "flutter-echo",
+    "slapback",
+    "diffraction"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/hardware_rt_acoustics_config.json",
+    "Audio/acoustic_propagation_config.json",
+    "Audio/audio_dsp_graph_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (dense early-tap cluster & 6-hop street portals)",
+    "gpu_impact": "medium (6,144 6-bounce RT rays)",
+    "memory_impact": "low (~6 MiB)",
+    "notes": "Captures sharp urban gunshot/footstep slapback between narrow stone facades and around blind alleys."
+  }
+}

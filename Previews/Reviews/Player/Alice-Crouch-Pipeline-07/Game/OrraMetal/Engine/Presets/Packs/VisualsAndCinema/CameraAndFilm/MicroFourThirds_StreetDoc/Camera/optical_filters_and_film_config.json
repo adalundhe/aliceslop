@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "neutral_linear",
+    "blend_weight": 0.35,
+    "enable_halation": false,
+    "halation_strength": 0.0,
+    "enable_grain": true,
+    "grain_strength": 0.6,
+    "grain_scale": 0.9
+  },
+  "gpu_budget": {
+    "dof_max_coc_px": 7.0,
+    "glare_pyramid_divisor": 4
+  }
+}

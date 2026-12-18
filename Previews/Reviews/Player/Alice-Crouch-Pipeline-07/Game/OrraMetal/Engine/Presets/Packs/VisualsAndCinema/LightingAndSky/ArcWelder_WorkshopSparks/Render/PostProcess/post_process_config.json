@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "fog": {
+    "base_density": 0.032,
+    "anisotropy_g": 0.84,
+    "albedo": [
+      0.76,
+      0.86,
+      1.0
+    ]
+  },
+  "exposure": {
+    "adapt_speed_up": 8.5,
+    "adapt_speed_down": 2.8,
+    "max_ev100": 19.0
+  },
+  "composite": {
+    "edr_headroom": 4.0,
+    "bloom_intensity": 0.34
+  }
+}

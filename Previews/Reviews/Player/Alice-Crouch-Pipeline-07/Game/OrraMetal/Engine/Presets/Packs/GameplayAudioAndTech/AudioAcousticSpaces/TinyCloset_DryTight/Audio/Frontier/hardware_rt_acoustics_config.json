@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "ray_count": 1024,
+  "max_bounces": 2,
+  "max_ray_distance_m": 18.0,
+  "early_reflection_window_ms": 24.0,
+  "rir_duration_sec": 0.35,
+  "min_rt60_sec": 0.04,
+  "max_rt60_sec": 0.55
+}

@@ -1,0 +1,56 @@
+Waiting for the current project job to finish.
+Same 360 tick inputs as windowed b27a7670 and d4e7a7b4
+[CinemaCameraFrontierTest] ALL MULTI-ELEMENT OPTICS, DUAL-GAIN SENSOR, NEGATIVE->PRINT FILM, SCHEIMPFLUG, PRESETS & 4K M5 MAX GPU SUITES PASSED!
+Window b27a7670 submitted 88, presented 86. Combined d4e7a7b4 ran offscreen.
+All 360 command, camera and state records match the live control.
+bgra 5c8f3bd2ba050b4bf8aa5cb84729d31a00ae29e50c47b238fa893b071dd5a430
+md5 1a45fd9157c0f34e06369917423eff5cacb403e6aef5ecd11df0eb75b8cff263
+Two camera hosts match on all submitted, decoded and sound frames
+Preimages 38 Already current 4
+Current build dependencies match 21d4a82ab6f03e0b166f9e1e5b6459e23257232876a1dd2ccb12d01ae8d6cd41
+Verified 36 mm, 48 mm, return, disabled, wide and zero with matched input
+Thu Dec 17 01:29:36 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 91%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Maya
+Blender
+UnrealEditorServices
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    19Gi   100%     16M  198M    7%   /System/Volumes/Data
+Window b27a7670 submitted 88, presented 86. Combined d4e7a7b4 ran offscreen.
+All 360 command, camera and state records match the live control.
+bgra 5c8f3bd2ba050b4bf8aa5cb84729d31a00ae29e50c47b238fa893b071dd5a430
+md5 1a45fd9157c0f34e06369917423eff5cacb403e6aef5ecd11df0eb75b8cff263
+Two camera hosts match on all submitted, decoded and sound frames
+Preimages 38 Already current 4
+Current build dependencies match 21d4a82ab6f03e0b166f9e1e5b6459e23257232876a1dd2ccb12d01ae8d6cd41
+Verified 36 mm, 48 mm, return, disabled, wide and zero with matched input
+Verified all mounted camera files. Staged list unchanged.
+21d4a82ab6f03e0b166f9e1e5b6459e23257232876a1dd2ccb12d01ae8d6cd41
+Build product differences []
+Matched all production inputs, compiler, source lists and assembled Metal
+Startup GPU submissions 1 sum 0.820 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.820 ms, invalid 0, failed 0
+ShaderPipelineStreamer 46 render 24 compute, 0 reused, 0 archive hits, 70 misses, dirty 0, 0 fallbacks, p99 cold compile 2738.5 us
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Offline GPU submissions 3 sum 87.867 ms (overlap possible), render 3/87.867 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Public build, projection, stills verified
+Thu Dec 17 01:31:37 PST 2026
+Matched all production inputs, compiler, source lists and assembled Metal
+Startup GPU submissions 1 sum 0.769 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.769 ms, invalid 0, failed 0
+ShaderPipelineStreamer 46 render 24 compute, 0 reused, 70 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Offline GPU submissions 180 sum 3890.876 ms (overlap possible), render 180/3890.876 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Shared game matched all 180 submitted and decoded frames, 141 stereo blocks
+Screen locked at start. Requesting only the normal bounded window test. Presentation must be confirmed by the renderer.
+Windowed verification incomplete
+Startup GPU submissions 1 sum 0.513 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.513 ms, invalid 0, failed 0
+Display state NSWindowDidChangeScreenNotification after 0 submitted, app active 0 window visible 0 exposed 0 miniaturized 0 screen attached 1 active 1 asleep 0
+Display state begin after 0 submitted, app active 0 window visible 1 exposed 0 miniaturized 0 screen attached 1 active 1 asleep 0
+Display state end after 94 submitted, app active 0 window visible 1 exposed 0 miniaturized 0 screen attached 1 active 1 asleep 0
+Live audio 145408 stereo frames, 1 spatial commands, peak 0.02513643, errors 0
+Window submitted 94, completed 94, failed 0, presented 0, missing drawable 0
+Presentation intervals n=0, no valid samples
+Window GPU submissions 94 sum 1710.683 ms (overlap possible), render 94/1710.683 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+No confirmed presentation. All 94 drawable callbacks supplied zero presentedTime. GPU completion does not establish display.
+Incomplete timed test, last presented frame 0 tick 0

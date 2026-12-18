@@ -1,0 +1,4 @@
+Saint Orra build 207f4acf3d66fd9c3a14b912a80f677eeb20af138e1aa0dd8d339485a5a33d7e shot 93e674337d0e2bcca35b44ce39c8b3f096bc03eaf8d214a2454ddb23545886f7 take cc097209db7b947460092c36dddc8f73016f8673b63d4ea68e64178034312269
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--contact-trace": true, "--player-route": "applause-cover", "--rays": "software", "--width": 3840, "--yaw": "1.57", "--zoom": "1.10"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  201 assets
+Movie SHA-256 377d63d71839db4fafcf4733db08b5f08ad98c9428c62464b85f987e71b95084
+Saved/OrraMetal/Review/Guard369.mp4  3840 × 2160 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.07619

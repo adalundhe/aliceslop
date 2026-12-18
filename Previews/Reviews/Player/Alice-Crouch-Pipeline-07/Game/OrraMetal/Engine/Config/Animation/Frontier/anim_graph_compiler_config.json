@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "max_instructions": 256,
+  "max_pose_registers": 16,
+  "max_parameters": 32,
+  "max_blend_space_samples": 32,
+  "max_sync_groups": 8,
+  "max_states": 32,
+  "max_transitions": 64,
+  "default_transition_duration_sec": 0.18,
+  "sync_phase_lock_stiffness": 1.0,
+  "enable_cycle_validation": true
+}

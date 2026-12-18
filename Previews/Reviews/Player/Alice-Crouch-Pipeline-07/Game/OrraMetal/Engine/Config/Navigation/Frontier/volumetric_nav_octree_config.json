@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "root_extent_m": 64.0,
+  "min_depth": 2,
+  "max_depth": 7,
+  "surface_band_factor": 0.65,
+  "max_nodes": 131072,
+  "heuristic_weight": 1.25,
+  "climb_cost_multiplier": 1.15,
+  "dive_cost_multiplier": 1.02,
+  "default_agent_radius_m": 0.35,
+  "default_max_climb_angle_deg": 55.0,
+  "default_max_dive_angle_deg": 65.0,
+  "default_min_altitude_m": 0.25,
+  "default_max_altitude_m": 60.0,
+  "string_pull_relax_passes": 1,
+  "max_los_steps": 512,
+  "initial_neighbor_scratch": 256,
+  "parallel_min_batch_queries": 16
+}

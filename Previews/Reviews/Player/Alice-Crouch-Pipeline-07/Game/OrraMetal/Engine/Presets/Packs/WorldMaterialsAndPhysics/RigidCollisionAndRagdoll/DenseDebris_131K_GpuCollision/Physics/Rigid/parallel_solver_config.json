@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "velocity_iterations": 6,
+  "large_island_body_threshold": 64,
+  "large_island_constraint_threshold": 128,
+  "sleep_linear_threshold_mps": 0.12,
+  "sleep_angular_threshold_rad_s": 0.18,
+  "sleep_ticks_required": 20,
+  "enable_parallel": true
+}

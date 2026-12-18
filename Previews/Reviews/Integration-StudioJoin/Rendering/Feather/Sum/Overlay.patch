@@ -1,0 +1,32 @@
+--- a/Game/Lighting/Weather/Deposit.metal
++++ b/Game/Lighting/Weather/Deposit.metal
+@@ -130,8 +130,10 @@
+     if(!(edge.fraction>0.f||coarse>0.f))return main;
+     const float2 centreSlope=normal.xy/max(1.e-4f,normal.z);
+     const float alpha=rough*rough;
+-    float4 mixed=float4(main,alpha*alpha);
+-    float2 tilt=centreSlope;
++    // Accumulate covered strips once. A rejected strip leaves its
++    // entire area with the central site. Keep normal and area together.
++    float4 mixed=0.f;
++    float3 moments=0.f;
+     // Centre plus two strip midpoints. The near joint contribution
+     // decreases with the same fade, so total coverage stays at unity.
+     const int count=coarse>0.f?3:1;
+@@ -149,10 +151,12 @@
+                                      site,adjacent,base,spread,directory,pool,swatchFilter);
+         const float f=i==0?edge.fraction:coarse/3.f;
+         const float r=spread*spread;
+-        mixed+=f*float4(side-main,r*r-alpha*alpha);
+-        tilt+=f*(adjacent.xy/max(1.e-4f,adjacent.z)-centreSlope);
+-    }
+-    normal=normalize(float3(tilt,1.f));
++        mixed+=f*float4(side,r*r);
++        moments+=f*float3(adjacent.xy/max(1.e-4f,adjacent.z),1.f);
++    }
++    const float centreArea=1.f-moments.z;
++    mixed+=centreArea*float4(main,alpha*alpha);
++    normal=normalize(float3(moments.xy+centreArea*centreSlope,1.f));
+     rough=sqrt(sqrt(max(0.f,mixed.w)));
+     return mixed.rgb;
+ }

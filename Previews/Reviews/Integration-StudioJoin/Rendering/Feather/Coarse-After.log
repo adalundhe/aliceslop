@@ -1,0 +1,12 @@
+Probe GPU 1 submission 2.197667 ms
+Probe GPU 1 submission 0.989500 ms
+8x1.000 cm along street 0 RGB RMS 0.121894 -> 0.049041 roughness RMS 0.215866 -> 0.091257
+8x1.000 cm along street 1 RGB RMS 0.126329 -> 0.053697 roughness RMS 0.238309 -> 0.102905
+8x1.000 cm across street 0 RGB RMS 0.083429 -> 0.047454 roughness RMS 0.147920 -> 0.071867
+8x1.000 cm across street 1 RGB RMS 0.096978 -> 0.055813 roughness RMS 0.178210 -> 0.103302
+15x1.875 cm along street 0 RGB RMS 0.158923 -> 0.063874 roughness RMS 0.280950 -> 0.137950
+15x1.875 cm along street 1 RGB RMS 0.161321 -> 0.068079 roughness RMS 0.288835 -> 0.157610
+15x1.875 cm across street 0 RGB RMS 0.107838 -> 0.059413 roughness RMS 0.197464 -> 0.116597
+15x1.875 cm across street 1 RGB RMS 0.117430 -> 0.062572 roughness RMS 0.224777 -> 0.135034
+near street 0 intact 178 of 256, changed channels 0
+near street 1 intact 178 of 256, changed channels 0

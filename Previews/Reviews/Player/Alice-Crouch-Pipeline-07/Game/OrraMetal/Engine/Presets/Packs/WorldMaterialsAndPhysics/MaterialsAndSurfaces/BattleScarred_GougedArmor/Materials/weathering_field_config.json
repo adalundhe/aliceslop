@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "rates": {
+    "oxidation_tau_hours": 140.0,
+    "oxidation_max_thickness_um": 190.0,
+    "wear_polish_roughness_reduction": 0.62,
+    "wear_deposit_scrub_strength": 0.96,
+    "soot_max_thickness_mm": 3.8,
+    "scratch_patina_carve_gain": 5.2
+  }
+}

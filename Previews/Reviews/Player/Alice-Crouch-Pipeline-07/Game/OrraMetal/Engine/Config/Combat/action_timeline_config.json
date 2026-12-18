@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "nominal_fps": 60,
+  "default_sweep_substeps": 8,
+  "default_input_buffer_sec": 0.16,
+  "default_max_stride_stretch": 1.35,
+  "default_min_stride_scale": 0.55,
+  "default_max_warp_yaw_rate_rad_s": 9.0,
+  "default_max_warp_slope_deg": 38.0,
+  "default_max_warp_distance_cm": 240.0,
+  "default_min_contact_gap_cm": 55.0,
+  "default_hit_confirm_cancel_bonus_frames": 2.0,
+  "max_action_windows": 24,
+  "max_strike_profiles_per_move": 4,
+  "max_combo_branches_per_move": 12,
+  "max_moves_per_set": 64,
+  "max_buffered_inputs": 8,
+  "max_swing_immunity_entries": 16,
+  "max_swept_hits_per_step": 32
+}

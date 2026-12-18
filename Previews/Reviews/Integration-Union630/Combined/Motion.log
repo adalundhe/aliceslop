@@ -1,0 +1,50 @@
+No adjacent tape, command equality unverified for Combined
+Reading /Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-Union630/Turn/Baked-source.mp4
+Reading /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Union630/Defocus/Noise.mp4
+Reading /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Union630/Defocus/Sharp.mp4
+Reading /Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-Union630/Combined/Baked-source.mp4
+bars hold 123 of 123 pairs
+  Turn p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0651 0.9986 11.1193 9.3034 2.2494 2.1344 1.3754
+  Noise p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0698 0.9985 11.1728 9.2767 2.3356 2.1498 1.4226
+  Sharp p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0641 0.9984 14.0597 11.3889 2.6327 2.4889 1.5564
+  Combined p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0151 0.9995 7.303 7.2373 1.494 1.5006 1.1385
+bars move 146 of 146 pairs
+  Turn p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 2.5814 0.9834 9.9361 8.9773 4.0813 4.0502 2.6922
+  Noise p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 2.5831 0.9831 9.9249 9.0035 3.9958 4.0259 2.704
+  Sharp p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 2.5783 0.9805 11.8495 11.2017 4.8917 5.0278 3.1753
+  Combined p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 2.7744 0.9943 6.9914 6.9309 4.2358 3.5808 5.4166
+bars transition 15 of 15 pairs
+  Turn p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.2691 0.9945 6.3618 9.6632 2.4578 3.0423 1.7323
+  Noise p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.2739 0.9939 6.333 9.6922 2.3806 3.0085 1.696
+  Sharp p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.274 0.9932 8.3203 12.7976 2.8969 3.9501 1.9589
+  Combined p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.2545 0.9963 5.6783 6.7311 2.0378 1.998 1.7995
+pane hold 123 of 123 pairs
+  Turn p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0651 0.9986 10.6357 11.6276 2.731 2.2494 1.5734
+  Noise p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0698 0.9985 10.6591 11.6309 2.8875 2.0684 1.6096
+  Sharp p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0641 0.9984 14.031 14.8421 3.6718 2.624 2.0092
+  Combined p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0151 0.9995 7.9951 7.971 1.5295 1.571 1.0121
+pane move 146 of 146 pairs
+  Turn p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 2.5814 0.9834 9.4746 8.6537 3.5683 3.3006 2.4405
+  Noise p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 2.5831 0.9831 9.6804 8.7379 3.7096 3.193 2.4392
+  Sharp p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 2.5783 0.9805 12.4069 10.8644 4.5637 4.0314 2.9499
+  Combined p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 2.7744 0.9943 7.2932 6.6648 4.2285 3.0596 3.4105
+pane transition 15 of 15 pairs
+  Turn p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.2691 0.9945 5.5303 8.5062 1.9978 1.8586 1.1525
+  Noise p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.2739 0.9939 5.4885 8.3223 2.2195 2.0354 1.2767
+  Sharp p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.274 0.9932 7.4019 11.5086 2.4838 2.2415 1.5076
+  Combined p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.2545 0.9963 4.9683 6.2878 1.9523 1.8458 1.3485
+planter hold 88 of 88 pairs
+  Turn p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0323 0.9995 12.7234 18.8146 2.5928 3.3989 1.5699
+  Noise p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0362 0.9994 12.7635 18.8153 2.7031 3.6138 1.6228
+  Sharp p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0279 0.999 24.0058 35.2612 4.212 5.7984 2.5528
+  Combined p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0085 0.9998 11.6798 14.5889 1.5605 1.5515 1.2588
+planter move 74 of 74 pairs
+  Turn p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 4.1229 0.995 11.6237 16.3853 4.2469 4.7668 2.6503
+  Noise p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 4.1196 0.9951 11.7582 16.4414 4.3437 4.8766 2.6677
+  Sharp p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 4.1222 0.9888 21.822 29.9083 8.1161 9.4736 4.573
+  Combined p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 4.2442 0.9967 10.5335 14.3864 3.7279 3.7343 4.0455
+planter transition 2 of 2 pairs
+  Turn p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.3268 0.9935 12.8285 20.5903 5.0303 6.4094 2.9434
+  Noise p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.3187 0.9937 12.9897 20.5016 4.8129 6.0882 2.8895
+  Sharp p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.3077 0.9854 24.7752 39.5134 10.4782 12.891 5.7763
+  Combined p50 speed/ncc/shapeX,Y/ΔHFx,y/Δluma 0.0152 0.9987 11.2524 14.8596 4.7484 4.1719 5.1236

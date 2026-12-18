@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/UnevenRocks_HighPrecisionTerrainIK",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Uneven Boulders & Scree High-Precision Terrain IK",
+  "summary": "Zero foot-hover and zero ankle-clipping over talus scree, boulders, and ruined stone steps: deep 95 cm above / 125 cm below terrain probes, 0.20 s predictive stride lookahead, 62 cm pelvis drop with 0.52 rad natural pelvic tilt, crisp 32/s foot convergence, 2-triangle BVH leaves, and strict active-edge clamping.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "terrain-ik",
+    "rocks",
+    "scree",
+    "foot-placement",
+    "boulders",
+    "locomotion"
+  ],
+  "overridden_modules": [
+    "Physics/Collision/Frontier/screw_ccd_and_scene_queries_config.json",
+    "Physics/IK/terrain_ik_config.json",
+    "Physics/Rigid/Frontier/mesh_sdf_buoyancy_collider_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (deeper ray/capsule foot probes + fine 2-triangle BVH leaves)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Essential for rocky alpine trails, ruins, and caves; stacks cleanly with AlpinePeaks_ErodedRidges and KarstCaves_DeepOverhangs."
+  }
+}

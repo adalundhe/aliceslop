@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "glint_base_roughness": 0.22,
+  "glint_micro_roughness": 0.02,
+  "glint_density_per_uv": 1024.0,
+  "glint_max_lod_levels": 14,
+  "polarizer_enabled": true,
+  "rayleigh_turbidity_depol": 0.98
+}

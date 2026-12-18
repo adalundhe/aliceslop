@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Render/CleanReference_Debug",
+  "category": "Subsystems",
+  "domain": "Render",
+  "title": "Clean Unfiltered A/B Reference Mode",
+  "summary": "Strips bloom, vignette, grain, chromatic aberration, motion blur, fog, and aggressive temporal blending while locking 1.0x native resolution for pixel-exact lookdev and reference plate comparison.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "reference",
+    "debug",
+    "a-b-comparison",
+    "unfiltered"
+  ],
+  "overridden_modules": [
+    "Render/PostProcess/post_process_config.json",
+    "Render/TAA/checkerboard_taa_config.json",
+    "Render/Visuals/gtao_and_temporal_visuals_config.json",
+    "Render/Visuals/hybrid_reflections_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low",
+    "gpu_impact": "medium (native 1.0x locked resolution, reduced post-process)",
+    "memory_impact": "low",
+    "notes": "Ideal for dry reference comparison against offline path-traced renders without temporal smearing or post-process bias."
+  }
+}

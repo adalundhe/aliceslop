@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/NodeGraph_LiveDebugger_Attached",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "Node Graph Live Debugger — Breakpoints, Trace Ring & Remote Attach",
+  "summary": "Live shader/behavior graph inspection workbench: 8,192 IR nodes & 16,384 edges, readable Metal codegen debug comments with mandatory OSL rejection, 8,192-entry trace ring, 256 breakpoints, 32-client remote server (6 ms pump), 1,024 console history, and 32K profiler samples.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "graph",
+    "debugger",
+    "live-dev",
+    "remote",
+    "telemetry",
+    "shaders",
+    "authoring"
+  ],
+  "overridden_modules": [
+    "Graph/Frontier/node_graph_debugger_and_gpu_backend_config.json",
+    "Remote/server_config.json",
+    "Telemetry/console_config.json",
+    "Telemetry/profiler_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (+0.5-1.5 ms when actively stepping breakpoints & pumping remote JSON-RPC)",
+    "gpu_impact": "negligible (OSL script nodes remain strictly rejected for native Metal)",
+    "memory_impact": "low-medium (~20 MiB for 8K graph trace, 32K profiler samples & remote buffers)",
+    "notes": "Stack as Layer 4 during live shader graph authoring and remote inspector attachment."
+  }
+}

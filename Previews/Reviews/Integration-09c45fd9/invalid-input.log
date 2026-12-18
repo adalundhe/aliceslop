@@ -1,0 +1,2 @@
+Worker team 18 threads, barrier spin 20 us, task scheduler 18 threads
+Saint Orra: [RangeViolation] /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Combined/Saved/OrraMetal/Integration/controls.PlEQp9/bad/Game/Config/Runtime/runtime_config.json:1:25: key 'default_msaa_samples': Expected a power-of-two sample count supported by the device

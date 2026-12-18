@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/adalundhe/Projects/aliceslop/OrraMetal/tests/ProvenanceTest.py", line 132, in <module>
+    large_id = check(root, "--record")
+  File "/Users/adalundhe/Projects/aliceslop/OrraMetal/tests/ProvenanceTest.py", line 68, in check
+    assert job.returncode == 0 and match, job
+AssertionError: CompletedProcess(args=['/Applications/Xcode.app/Contents/Developer/usr/bin/python3', '-B', PosixPath('/Users/adalundhe/Projects/aliceslop/OrraMetal/Provenance.py'), '--record'], returncode=1, stdout='', stderr='Saint Orra build rejected — input budget exceeded at Saved/OrraMetal/SaintOrra\n')

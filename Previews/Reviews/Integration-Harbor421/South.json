@@ -1,0 +1,43 @@
+{
+  "decoded": {
+    "count": [
+      360,
+      360
+    ],
+    "mismatches": 0,
+    "first": []
+  },
+  "presented_pcm24": true,
+  "decoded_pcm24": true,
+  "decoded_pairs": [
+    288000,
+    288000
+  ],
+  "pcm24_sha256": [
+    "827e9fe04113fe5ec5b56054c2e8c4e6de48c6f4ca4a2d2378d7bf44cabfaff9",
+    "827e9fe04113fe5ec5b56054c2e8c4e6de48c6f4ca4a2d2378d7bf44cabfaff9"
+  ],
+  "submitted": {
+    "count": [
+      360,
+      360
+    ],
+    "mismatches": 0,
+    "first": []
+  },
+  "contacts": {
+    "left_observations": 1,
+    "right_observations": 1,
+    "to_final_replay": [
+      {
+        "count": [
+          15,
+          15
+        ],
+        "mismatches": 0,
+        "first": []
+      }
+    ]
+  },
+  "command_sha256": "e121eab02b83d662ce007469e053911e2c59be684200fcdf2945015fb49760a9"
+}

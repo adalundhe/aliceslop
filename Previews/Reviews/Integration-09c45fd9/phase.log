@@ -1,0 +1,15 @@
+{"assets": 190, "gpu": "Apple M5 Max", "height": 360, "manifest_sha256": "89702b82636b909e92070ecd1093e021cdb438666daf38bd6d5ddc7bf22f2c25", "options": ["--review", "--frames", "16", "--capture-from", "14", "--site", "0", "--zoom", "1", "--yaw", ".635", "--climate", "2264", "--width", "640", "--rays", "software"], "pictures": 16, "pngs": 2, "ray_mode": "software", "receipt": "Saint Orra build 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059 shot 0c8c3f818df978de26f2c77fe57a1fa6b690e2c1520fc8899a1b8d8137c0bc62 take 2a97065291c820044b2add8f43021adc27c0a0409ab6e498fb075f8332aba5b4", "rejected_swap_index": null, "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "width": 640}
+Hybrid frame 14 active 18624 screen 5130 rays 13494 hits 11124 environment 2370 overflow 0 moving 563 panes 953
+Hybrid frame 15 active 18713 screen 4995 rays 13718 hits 11337 environment 2381 overflow 0 moving 587 panes 1046
+0014 changed receiver pixels 93322 of 230400 peak absolute RGB delta 0.755126953125
+0015 changed receiver pixels 93555 of 230400 peak absolute RGB delta 0.7978515625
+{"assets": 190, "gpu": "Apple M5 Max", "height": 360, "manifest_sha256": "8c2f2a9392126e2dedef050446e82948f7080fdcff2a6691fc288b47bdea335d", "options": ["--review", "--frames", "16", "--capture-from", "14", "--site", "0", "--zoom", "1", "--yaw", ".635", "--climate", "2900", "--width", "640", "--rays", "software"], "pictures": 16, "pngs": 2, "ray_mode": "software", "receipt": "Saint Orra build 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059 shot 16690beeeafacf73a924a15618172581a28ef894fe20691f6ec1228bcd53b058 take 16ed92346a5470b6682ba3cee6f99152e683eddef105b0dab4747fe027759f1e", "rejected_swap_index": null, "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "width": 640}
+Hybrid frame 14 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Hybrid frame 15 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+0014 changed receiver pixels 0 of 230400 peak absolute RGB delta 0.0
+0015 changed receiver pixels 0 of 230400 peak absolute RGB delta 0.0
+Traceback (most recent call last):
+  File "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/CombinedParts/returns.py", line 22, in <module>
+    if not primaries:raise ValueError('No changed receiver pixels')
+ValueError: No changed receiver pixels
+No observed change on phase2900

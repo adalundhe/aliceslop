@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/ColorAndSpectral/ColorblindQA_DeuteranopiaSim",
+  "category": "Packs",
+  "domain": "ColorAndSpectral",
+  "title": "Colorblind QA: Deuteranopia Simulation",
+  "summary": "Accessibility verification look compressing red-green M-cone separation with 512px CIE chromaticity scopes and weighted Delta-E2000 tolerances to verify HUD, telegraph, and silhouette readability.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "accessibility",
+    "qa",
+    "deuteranopia",
+    "colorblind",
+    "scopes"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (CDL simulation + 512px QA scopes)",
+    "memory_impact": "low (+512px scopes)",
+    "notes": "Drop onto any gameplay stack to audit whether red/green cues remain distinguishable by luminance and blue-yellow contrast."
+  }
+}

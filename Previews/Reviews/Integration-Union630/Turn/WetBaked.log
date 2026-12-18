@@ -1,0 +1,853 @@
+Worker team 18 threads, barrier spin 20 us, task scheduler 18 threads
+Light atlas 1311516 bytes, SHA-256 de74e1db30f0ae15936e0eb26b8b5721c69ba95d9ccc88d39a507025ada00b80
+Hydraulic package 2 resident districts, 1114256 archive bytes mapped, 0 additional mapped, 0 heap bytes, 28816 registry and metadata bytes
+Reflection and transmission backend software
+Reflection interval 1..4500 cm, wet 1, scene queries 1
+Hybrid reflections enabled=1 software=1 hardware=0 steps=32 sampling=2 filter=3
+Paving film 0.0450000018 flow RMS 0.180000007 at 0.800000012 m/s
+4x MSAA, 8-phase temporal sampling, dynamic direct light and static diffuse bounce
+Startup GPU submissions 1 sum 0.815 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.815 ms, invalid 0, failed 0
+NTF5: 136635 distinct sites, 1102383 active corrective links, neutral fields 0 and 13 baked
+NLF2 17969 fitted sites, 17969 submitted, 17969 material frames
+Labial fit 27029 sites, 23 shared facets, maximum 0.19061 mm
+NY01 40653 + OF01 26230 sites, NC01/NC02 95735 rows
+NB02 f8fc915e 141324 fitted lower corners
+SF01 1024380 corners, 20 garment cuts, packed range 3fffff
+Couching 50647 fitted ORR2 sites
+Silk facing 810 sites rebound, 5991 layer supports
+Dress 21 cuts, 343203 bound sites, 1863/2284 active guides, 7102 constraints, 889 sewn spans
+Bound 74973 pressure sites in 1765 patches
+Jewelry: 135 links, 5 mounts, 3718 NY01 sites, 166 contact tracks, 4534 pinned comb triangles
+Face: 1705553 links, 1685461 bent normals, 29817176 bytes GPU
+NS01 1704 sites, 3360 triangles. Linear red 0.0669 to 0.7121
+NH01 89465 + 89465 sites, 189846 split, 47336 HC01, 134090 NG01 displacement and normal fields
+NP01 material 11: 565758 / 565758 corners
+NP01 material 13: 406038 / 406038 corners
+NP01 material 14: 71232 / 71232 corners
+NP01 material 5: 19194 / 19194 corners
+NP01 material 12: 88704 / 88704 corners
+Nell: 823632 vertices 1205480 triangles, 260712 active rows x 192
+Facial strands 570 brow shafts of 192 triangles, 17805 cheek and jaw roots
+Fine hair 1167 shafts, 48796 knots on fitted follicles
+Brow bindings 13680 sites, 437760 bytes
+Sewn trim 7725 ties, 40500 vertices, 425258 bytes
+Nell fitted hands 189846 corners, 47336 skin and nail corners, 9459052 static and 3029504 scratch GPU bytes
+Nell poses 823632 sites and reorients 526979 using 3058427 indexed edges
+Trim 5712→22848 faces, 0 plies, 7948 displacement samples, min area ratio 0.3600 peak 0.340 mm
+Trim 5292→21168 faces, 0 plies, 7302 displacement samples, min area ratio 0.7460 peak 0.428 mm
+Trim 14952→326256 faces, 273 plies, 57532 displacement samples, min area ratio 0.3000 peak 0.280 mm
+Trim 2020→42688 faces, 4 plies, 8550 displacement samples, min area ratio 0.6508 peak 0.280 mm
+Nell 3 material spans, 323932 complexion triangles
+Ray receiver 1085031 sites including 261399 ornaments, 1590464 triangles, stride 3 V4
+Groom 5891222 knots, 111486 dye runs, 190302880 bytes with pigments
+Temple 84491 paths, 429223 mobile optical samples
+Hair 1103 guides, 31640 stations, 4052 fine roots, 29639768 bytes of bindings and poses
+Saint Orra cast: 21 models, 1371608 distinct vertices, 2188706 triangles
+Procession: 36 apparitions, 5834679 triangles
+Bound baked collision surfaces, 29938944 + 7838328 bytes
+Street light grid 128 side budget, 512 cm pitch, 0.001953125 per cm, 9008 words
+Baked district 10000 2500 from 3072 paths/fixture
+District 1 at 10000 2500: 110 active, 122.16 MiB mesh upload, 121.98 ms host
+Stream CPU ms district 1 tick 0 misses 110 terrain 57.5107 capture 3.4787 bind 33.4577 service 0.0192 rays 11.4456 skyline 11.0345 solve 3.0798 atlas 1.9583 total 121.9844
+Hydraulic district 10000 2500 cm, 14101 mapped samples, 13 placed openings, fitted order 8
+Apple M5 Max | startup 7.19s | hair 11552710 triangles (wide 2897612) | cast 2188706 | city 939767 | 2351.8 MiB Metal
+Saint Orra build 0766c92c671e35fd00dd8c41a86f015fa2136aa06af9766b83b4131a636b047f shot 9c23d25fe6cfb5236680d4d793ecb6bce5f41d35efd18287c0c1a5af90dfcdc3
+Session registry 39 modules, 5 presets, scene 1920 x 1080, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Player route requests 000 committed 000 hip 77.4..84.9 cm speed 118.0 cm/s end 10434.99 2911.08 0.00
+Saint Orra build 0766c92c671e35fd00dd8c41a86f015fa2136aa06af9766b83b4131a636b047f shot 9c23d25fe6cfb5236680d4d793ecb6bce5f41d35efd18287c0c1a5af90dfcdc3 take 28beb86aca65a682eb9491333c51f567214a2f5214b65b917933bce8396b9dca
+Hybrid data 960 x 540 traces, 129600 misses, 12910592 resident, 7572416 scratch, 4241408 refit bytes
+Glass archive opened 1 in 4.316 ms, saved 0 in 0.000 ms
+ShaderPipelineStreamer 46 render 38 compute, 0 reused, 84 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+Shadow maps gas 3072/3072 moon 2048 window 1536 near 768/768, storm on demand 1536 px
+Optics 15 reaches, 1 media, 1 windows. First 1153178350093598724 T 293.1500 K p 101325.0 Pa rho 998.20715 kg/m3 n 1.33298671 origin 10000 2500 reach -1401.0 -4939.0 -1023.900 cm
+Liquid surfaces 68 resident, 15 active, 53 at authored fill
+Surface lobes mask 1023 cloth sheen 1
+Reflection proof mode=0 near=2 far=100000 sigmaNormal=16 sigmaDepth=0.0299999993 maxDistance=4500
+Camera exposure 0.008333333768 seconds, 180 deg at 60 Hz
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Hybrid frame 0 active 266356 screen 45718 rays 220638 hits 211360 environment 9278 overflow 0 moving 7219 panes 31284
+BGRA 0 1b7346c1f6264c05416e70ba509eeb0782fa65609bc52b665e781d2dcfea7e76
+Hybrid frame 1 active 266242 screen 45762 rays 220480 hits 211265 environment 9215 overflow 0 moving 7336 panes 31180
+BGRA 1 628b0788041bc8399d9cea92ead79d5e45f60d1389e7b35b44073f40e57951d5
+Hybrid frame 2 active 266171 screen 46093 rays 220078 hits 210953 environment 9125 overflow 0 moving 7254 panes 30889
+BGRA 2 3e3b42dffe2b68cabda2190bc344ea16ef64d9a54bdae0222cb4d42f8633d43f
+Hybrid frame 3 active 266329 screen 45796 rays 220533 hits 211209 environment 9324 overflow 0 moving 7318 panes 31225
+BGRA 3 419481b2f6193e1763d7db10b890895091726f4e9f8818629919ff2c0b595aa1
+Hybrid frame 4 active 272913 screen 45084 rays 227829 hits 218368 environment 9461 overflow 0 moving 7512 panes 32495
+BGRA 4 d1525482d2974316fb7001dd5eb7ed3b54389d3103dff2e76468f523f5a5f9d7
+Hybrid frame 5 active 278220 screen 45174 rays 233046 hits 223413 environment 9633 overflow 0 moving 7732 panes 34250
+BGRA 5 66fc773bed46def5879c837d39ce8ea582b7f0b824ca15adb6fc694a6df1b857
+Hybrid frame 6 active 284231 screen 45213 rays 239018 hits 228986 environment 10032 overflow 0 moving 7870 panes 35324
+BGRA 6 e117793f1a7c14aae27bfd39e56be3ac0829b0abce1de5fd8ff0873aff6bde53
+Hybrid frame 7 active 290909 screen 46121 rays 244788 hits 234513 environment 10275 overflow 0 moving 8185 panes 36729
+BGRA 7 9cad6cfde293dcf175e63f920277b47fe2bb7939bab8ca05ef99bf9c5cd8fcc6
+Hybrid frame 8 active 296326 screen 46998 rays 249328 hits 238794 environment 10534 overflow 0 moving 8321 panes 38160
+BGRA 8 2dc8cfc65ad758ac59e1e76730a16a52a97ed1842bc5625c15d2f86cc75dfdbb
+Hybrid frame 9 active 302787 screen 47957 rays 254830 hits 244102 environment 10728 overflow 0 moving 8493 panes 40058
+BGRA 9 dfdae28348480911e903216c3f62c402c9f204ec0d2efbe65424ef2e19aa486c
+Hybrid frame 10 active 308221 screen 45656 rays 262565 hits 251494 environment 11071 overflow 0 moving 8668 panes 42061
+BGRA 10 970b62d6afa9b6171550868a08ef9e63d0521069c4e18a0798594a4ad3bdaef3
+Hybrid frame 11 active 314919 screen 45986 rays 268933 hits 257508 environment 11425 overflow 0 moving 8800 panes 43027
+BGRA 11 c301e71aabf89fb1fe2345da118af46596eab5c19b1b86da9d647500e457f8a1
+Hybrid frame 12 active 321256 screen 45466 rays 275790 hits 264108 environment 11682 overflow 0 moving 8960 panes 45192
+BGRA 12 c75a58c9148a4ee3ebbd4a4fa87458a8fe0b1d8117d99bcee3c273e3dbe1058c
+Hybrid frame 13 active 327750 screen 44482 rays 283268 hits 271364 environment 11904 overflow 0 moving 9109 panes 46788
+BGRA 13 b0425bd8a121417edd6adc22090831c5695683c2574c4306751bc7534f960402
+Hybrid frame 14 active 334327 screen 46175 rays 288152 hits 276070 environment 12082 overflow 0 moving 9224 panes 47628
+BGRA 14 9bac1343b7382898d22c1608ac3cc65fde620d0ed91ee33111720aff2ab764fe
+Hybrid frame 15 active 341166 screen 43563 rays 297603 hits 284887 environment 12716 overflow 0 moving 9422 panes 48520
+BGRA 15 8fbbbc159ba7089564a0ed7a933f37267b5c0dc535807b9fc256618b93768094
+Hybrid frame 16 active 347805 screen 43866 rays 303939 hits 290999 environment 12940 overflow 0 moving 9548 panes 50361
+BGRA 16 e31d4972a4150fe285a128be2ea2f1e69832f805c8e6cec5768cc0cb0d0b7480
+Hybrid frame 17 active 354769 screen 41018 rays 313751 hits 300627 environment 13124 overflow 0 moving 9527 panes 54708
+BGRA 17 7990d84f3c2d38933a3b214205717891bca7514bf17176bb3a82181516c6c6fa
+Hybrid frame 18 active 361936 screen 37332 rays 324604 hits 311012 environment 13592 overflow 0 moving 9416 panes 58821
+BGRA 18 9697c78532392330bbefd6795b1b36b11a077371377cb00523ade5664ecce922
+Hybrid frame 19 active 369668 screen 33336 rays 336332 hits 322426 environment 13906 overflow 0 moving 9480 panes 62621
+BGRA 19 b0c5f46b37bd269ca9c46ef0ed48ed9a3065670ef010dfa34ec08621a1fae95f
+Hybrid frame 20 active 376788 screen 30404 rays 346384 hits 332119 environment 14265 overflow 0 moving 9383 panes 64558
+BGRA 20 91edd491fc35f6d2a4ec43d584bd550f0894ebb9d610d822e5639186a80670a7
+Hybrid frame 21 active 383866 screen 27908 rays 355958 hits 341453 environment 14505 overflow 0 moving 9330 panes 66178
+BGRA 21 e096c4f97b27f0b08aa8dd94cec84709cf7bbdcd24101557388ba6846161a2b8
+Hybrid frame 22 active 391432 screen 27043 rays 364389 hits 349399 environment 14990 overflow 0 moving 9648 panes 67775
+BGRA 22 ab3067a539558b2b1747bd2ebd37996e82bc4a3a5c7a269e85640b58f75d9bdf
+Hybrid frame 23 active 398914 screen 25930 rays 372984 hits 357844 environment 15140 overflow 0 moving 10273 panes 69486
+BGRA 23 dc3542e98f97602ed833e86f253080f754b63fe70a9122561ee73b2f76daf8af
+Hybrid frame 24 active 405799 screen 24736 rays 381063 hits 365514 environment 15549 overflow 0 moving 10665 panes 71117
+BGRA 24 85d52626f64156f7e6f0e74ca05ef68764f6255304b506c1f62c1f1d3946685c
+Hybrid frame 25 active 413145 screen 24195 rays 388950 hits 373014 environment 15936 overflow 0 moving 10836 panes 71775
+BGRA 25 70a1c2508456644f231393ffbc359a65908bbc230b8ef3b397772050bcad203f
+Hybrid frame 26 active 420044 screen 23902 rays 396142 hits 379798 environment 16344 overflow 0 moving 10978 panes 73088
+BGRA 26 2708d5d613109bbc71c2ed53f38465b2a11daeba23a7349c8470904f2a754b7c
+Hybrid frame 27 active 427515 screen 21491 rays 406024 hits 389220 environment 16804 overflow 0 moving 11098 panes 73541
+BGRA 27 f90da14d2ee72a46733bdcf775aabc696a03a3524f37f19039419c61d8b1990d
+Hybrid frame 28 active 434984 screen 14977 rays 420007 hits 402682 environment 17325 overflow 0 moving 11289 panes 74294
+BGRA 28 bde8f55ecd4e06a2d44ab69e86867fc8678d2db8b23335f3f2b62604b4d44dff
+Hybrid frame 29 active 441916 screen 8742 rays 433174 hits 415359 environment 17815 overflow 0 moving 11486 panes 74698
+BGRA 29 1c04163e136fd98e7dd43aaca512c914d35b52bc9d07aa96f59172cdcbda7737
+Storm shadow allocated 1536 px
+Hybrid frame 30 active 449289 screen 2584 rays 446705 hits 428866 environment 17839 overflow 0 moving 11764 panes 74531
+BGRA 30 5a68dd05e2657efca878bc7f5af15d47890f4c32463034b1a50325533aa4cb43
+Hybrid frame 31 active 456800 screen 2393 rays 454407 hits 435767 environment 18640 overflow 0 moving 12009 panes 73973
+BGRA 31 0531c24b2ed54cf2fe9c96784231e7946403e55b8db1d3bce89f7754ae44a3ac
+Hybrid frame 32 active 463620 screen 2309 rays 461311 hits 442414 environment 18897 overflow 0 moving 12260 panes 73989
+BGRA 32 4c56be8f072fc0ae3d8d08fca7ea69cfffa3dd3d677489b922d8d680a94c02bd
+Hybrid frame 33 active 471344 screen 2185 rays 469159 hits 449603 environment 19556 overflow 0 moving 12574 panes 74944
+BGRA 33 0db5a1db92943ea0d754529d457e37da855e25ea5bf3c7ae5cbc51607488d651
+Hybrid frame 34 active 478104 screen 2091 rays 476013 hits 456000 environment 20013 overflow 0 moving 12769 panes 76810
+BGRA 34 41e9fed701fd18a1c5aa692382af40577bce3e9ce9dcc1c004c168132b8424d0
+Hybrid frame 35 active 485489 screen 2064 rays 483425 hits 462896 environment 20529 overflow 0 moving 12891 panes 77851
+BGRA 35 6e171010a62b79c2d0b2310a5f82fcfb89d3acde698b53c0c1fc71a27a657b6a
+Hybrid frame 36 active 487919 screen 2042 rays 485877 hits 464873 environment 21004 overflow 0 moving 12886 panes 79654
+BGRA 36 a23a8431e63327bcefe60851c6d5a8dcc294f36a364f2966f49553eb9cd07c4c
+Hybrid frame 37 active 487692 screen 2026 rays 485666 hits 464302 environment 21364 overflow 0 moving 12788 panes 81490
+BGRA 37 99615ae2cd436320422d5264fd7140f4053d126e6654eea31cac30b31cb89a8c
+Hybrid frame 38 active 487441 screen 1969 rays 485472 hits 463492 environment 21980 overflow 0 moving 12896 panes 83953
+BGRA 38 888fc39fc775139246c6d8a686f7170d5f68dce6e6bfbc7ce731aa0e42a33b49
+Hybrid frame 39 active 487234 screen 1906 rays 485328 hits 463137 environment 22191 overflow 0 moving 12962 panes 86637
+BGRA 39 3eadddf0bb9ca7d5bed687585b06a94c1e0c467367d50706ec7a2be4acb13ed9
+Hybrid frame 40 active 487093 screen 1855 rays 485238 hits 462202 environment 23036 overflow 0 moving 12880 panes 89076
+BGRA 40 fd8dbc24ede438b9309068b85a0f2358393af567185596dfc8fcb8167c08883a
+Hybrid frame 41 active 486982 screen 1878 rays 485104 hits 462041 environment 23063 overflow 0 moving 12761 panes 90928
+BGRA 41 a4c8ea6c6f8234a3fee9c935d56cf6ea49f7077e5f409b48b51c84e85fc7b2fb
+Hybrid frame 42 active 486858 screen 1851 rays 485007 hits 461257 environment 23750 overflow 0 moving 12611 panes 92342
+BGRA 42 3120b70175ad13c044107282d79b97c7cdbc584f6a83edac11bc18834e91dc62
+Hybrid frame 43 active 486749 screen 1791 rays 484958 hits 460885 environment 24073 overflow 0 moving 12591 panes 92684
+BGRA 43 30f148d0e2d48dc020b140e3ce84b09b50b9ae164a903310759b6406661a25e6
+Hybrid frame 44 active 486641 screen 1704 rays 484937 hits 461064 environment 23873 overflow 0 moving 12614 panes 91751
+BGRA 44 08c5291cdd38950aea77199d361864471c06924d813941b9f63c6582c5277947
+Hybrid frame 45 active 486475 screen 1643 rays 484832 hits 460759 environment 24073 overflow 0 moving 12554 panes 89770
+BGRA 45 57878dcb297198c5b92c4057e0ed6f53fecd5d686cd1e3ece5e6bb2b8ccfc7e7
+Hybrid frame 46 active 486123 screen 1296 rays 484827 hits 460319 environment 24508 overflow 0 moving 12765 panes 89452
+BGRA 46 74f06d0ec65baa1dc5ce9392b9e16432ac36e5457e49652cb214136caf3c8ce4
+Hybrid frame 47 active 485640 screen 997 rays 484643 hits 460167 environment 24476 overflow 0 moving 12945 panes 89510
+BGRA 47 0e43d40e0c8457bcc11fa0146d576071b09c944abc97108a55c1078948a5a2dc
+Hybrid frame 48 active 485153 screen 656 rays 484497 hits 459793 environment 24704 overflow 0 moving 13094 panes 89136
+BGRA 48 b0d4e32bb8685f47879362bc4195bf3a51b0dbde8604101f97e717dbc80f7622
+Hybrid frame 49 active 484834 screen 502 rays 484332 hits 459369 environment 24963 overflow 0 moving 13330 panes 88662
+BGRA 49 712abdff0bdf26d037fad2a919d2088e937a20f7c109eee57a0350cfd1c0d5df
+Hybrid frame 50 active 484665 screen 474 rays 484191 hits 459137 environment 25054 overflow 0 moving 13537 panes 88472
+BGRA 50 90ef4683e7ad9464d67d81eb9b689066fe425ab5151dec8ea8ef7a40d4ba4c0e
+Hybrid frame 51 active 484606 screen 458 rays 484148 hits 458822 environment 25326 overflow 0 moving 13964 panes 88690
+BGRA 51 f78c3e30ce04c77263eaed370b896c5c561d65f88de4ef3becd73a3bc41b8065
+Hybrid frame 52 active 484532 screen 519 rays 484013 hits 458547 environment 25466 overflow 0 moving 14365 panes 88400
+BGRA 52 30d871fcbe8657b96c6be5165f8492b9d707ca68606e9f07034c085304c3f420
+Hybrid frame 53 active 484362 screen 520 rays 483842 hits 458231 environment 25611 overflow 0 moving 14635 panes 88382
+BGRA 53 f203c8185ce6a1b112001bb7347c7bbbb3e57f4c7d3293984ed9ff0e26113457
+Hybrid frame 54 active 484077 screen 599 rays 483478 hits 457889 environment 25589 overflow 0 moving 14983 panes 88361
+BGRA 54 500118f2c9fbaddf03d2d1e48d0d9e9c462eae181b577fdc71ed76ee7af51643
+Hybrid frame 55 active 483894 screen 818 rays 483076 hits 457061 environment 26015 overflow 0 moving 15361 panes 88515
+BGRA 55 f62e8f84ceb71fea4c8dde84281a6771699cdb956735a59c9b19b57419b860db
+Hybrid frame 56 active 483882 screen 928 rays 482954 hits 456947 environment 26007 overflow 0 moving 16176 panes 88298
+BGRA 56 371f21a4f3d46b6fd8c1cb2639ade6d07290dbf765a25b5cec2d87b591038663
+Hybrid frame 57 active 484153 screen 1410 rays 482743 hits 456373 environment 26370 overflow 0 moving 16832 panes 87762
+BGRA 57 7cca774d62cff617078d8885dd07701d9b4024b87356df8c5406cb8c4b0052b3
+Hybrid frame 58 active 484702 screen 2057 rays 482645 hits 456080 environment 26565 overflow 0 moving 16804 panes 87287
+BGRA 58 ff1068901c34e101b6306d97d0ae386f7b44d9a4b5820de92de5b1115f7c0824
+Hybrid frame 59 active 485279 screen 3126 rays 482153 hits 455417 environment 26736 overflow 0 moving 16150 panes 86922
+BGRA 59 329e3abe219595079301e6b3ebf87cf3e4fd1e13fe9ddb1f55ee0909fdab351e
+Hybrid frame 60 active 485893 screen 4461 rays 481432 hits 454673 environment 26759 overflow 0 moving 15002 panes 86688
+BGRA 60 ba22ecf362b8f01a3028c34f5d10a57019f402d0cc141b2e95a38ef4e69725ec
+Hybrid frame 61 active 486302 screen 5299 rays 481003 hits 454062 environment 26941 overflow 0 moving 14278 panes 86562
+BGRA 61 ff9d400e9d6d0ef333ab74acaf3812da3941ae9c0f406498bd8f4994aa1db9b4
+Hybrid frame 62 active 486848 screen 5889 rays 480959 hits 453355 environment 27604 overflow 0 moving 13769 panes 86229
+BGRA 62 75bcf0fbb4b9cdbbc2ae9e5b24246214e2460026743665fbebd23b687704c401
+Hybrid frame 63 active 487040 screen 5970 rays 481070 hits 453319 environment 27751 overflow 0 moving 13396 panes 86473
+BGRA 63 7067f97f04559e7f702bf83094d3505daf86b409434ece1c958886cfa5a6595a
+Hybrid frame 64 active 486860 screen 5435 rays 481425 hits 453744 environment 27681 overflow 0 moving 13630 panes 86736
+BGRA 64 f65cf68b3d2f872c58cae5b59fce39c20a5fd188a5a89964bfde0e00c0a69b35
+Hybrid frame 65 active 486474 screen 4267 rays 482207 hits 454269 environment 27938 overflow 0 moving 14469 panes 85850
+BGRA 65 167efe049b7f617e81915028d782b2d0a2c84424c79e7c41cc30adf133d095bb
+Hybrid frame 66 active 485742 screen 3476 rays 482266 hits 454254 environment 28012 overflow 0 moving 15027 panes 85953
+BGRA 66 8cbf6664b25e65359727ddfd4c93e5c54044c41ff73aa24305e1d2a04f92e0be
+Hybrid frame 67 active 484862 screen 2965 rays 481897 hits 453934 environment 27963 overflow 0 moving 14955 panes 86037
+BGRA 67 282c22e7fc28b9603b656d73de47596fc53bec812a7b6cb0fab8c70780d289e1
+Hybrid frame 68 active 483972 screen 2541 rays 481431 hits 452995 environment 28436 overflow 0 moving 14626 panes 85023
+BGRA 68 939d478e28b40ae3ac3a8eb9d622bb4fe5c1ef728d1cdbb6483bc24b322e962c
+Hybrid frame 69 active 483553 screen 2080 rays 481473 hits 453020 environment 28453 overflow 0 moving 14403 panes 84645
+BGRA 69 85ba9c1516d417a72681f84d2b509f37097d665075e6be265bf24391d61785c4
+Hybrid frame 70 active 483663 screen 2017 rays 481646 hits 452550 environment 29096 overflow 0 moving 13711 panes 84929
+BGRA 70 974ab3eb855f88bdc09e001766c1b1ffa88b93acd6659931134dce1334524e76
+Hybrid frame 71 active 484067 screen 1935 rays 482132 hits 452724 environment 29408 overflow 0 moving 13099 panes 84486
+BGRA 71 6c25ec3b03c54a57d10219d2f66d6a12f91b59639a5c23e59d925c43ad478652
+Hybrid frame 72 active 484494 screen 2016 rays 482478 hits 452762 environment 29716 overflow 0 moving 12419 panes 84342
+BGRA 72 6e47412bd68b1628ea95bf1929cc6a5ebb15a379589c68548f0353a9aac3e4e8
+Hybrid frame 73 active 484815 screen 1979 rays 482836 hits 452699 environment 30137 overflow 0 moving 12110 panes 84448
+BGRA 73 6aabbe92f8dddc8593816e17cdb8665be80c3124471df5dee5c0565e748a3255
+Hybrid frame 74 active 484951 screen 1921 rays 483030 hits 452785 environment 30245 overflow 0 moving 11873 panes 84503
+BGRA 74 018499e1492715a31ba63f793a2a0eb0832f7f51796e60d5d6c52d5f6b93ae4c
+Hybrid frame 75 active 484837 screen 1798 rays 483039 hits 452495 environment 30544 overflow 0 moving 11835 panes 85094
+BGRA 75 8865089bb70860753c6b4ebaa9c34659825d91cdb72f78edb59143b2990eae34
+Hybrid frame 76 active 484601 screen 1658 rays 482943 hits 452322 environment 30621 overflow 0 moving 11980 panes 84674
+BGRA 76 f140bef1dfe2ad152b9bbafb8089c28d2b83224fa29511f002ecc8dc8527ef21
+Hybrid frame 77 active 484616 screen 1411 rays 483205 hits 452126 environment 31079 overflow 0 moving 12240 panes 85107
+BGRA 77 8d130b3621c7d6f0899bf2e0f4b420266697b2f97b3ead4227093f2e41cc3b0a
+Hybrid frame 78 active 484667 screen 1196 rays 483471 hits 452365 environment 31106 overflow 0 moving 12525 panes 85084
+BGRA 78 79c92d1b32ecde67b2f7df8652eeb217c6736def2b9f70582c20762e3317f134
+Hybrid frame 79 active 484713 screen 1070 rays 483643 hits 452371 environment 31272 overflow 0 moving 12833 panes 85084
+BGRA 79 a8e0bc54bbe0dc794fe764561dca6ff6e8e6b88cf6fc0463fcbfc782318d50d2
+Hybrid frame 80 active 484538 screen 1096 rays 483442 hits 451962 environment 31480 overflow 0 moving 12906 panes 84741
+BGRA 80 16dc0ae8645c86490c4d5e2a48581c8c8ab39dc8ccb4bff7872a8d482d7e65a4
+Hybrid frame 81 active 483668 screen 1106 rays 482562 hits 450799 environment 31763 overflow 0 moving 13395 panes 83960
+BGRA 81 6cae9ae81e2b11ee1ad1af0929cf971817cd7d2bfad5956718c10b70eaee9fb4
+Hybrid frame 82 active 482179 screen 1148 rays 481031 hits 449170 environment 31861 overflow 0 moving 14148 panes 83254
+BGRA 82 20b49c8eff919aa4077042fe6f729daaa6556076ae2f5f2fe29f6c52cf8c2665
+Hybrid frame 83 active 481145 screen 1266 rays 479879 hits 448330 environment 31549 overflow 0 moving 14952 panes 82903
+BGRA 83 85c06ea3924772193c500416310ece348cde235a23feb11afe011b122355bf11
+Hybrid frame 84 active 480680 screen 1317 rays 479363 hits 447376 environment 31987 overflow 0 moving 15830 panes 82066
+BGRA 84 941b963e04849dd7ce3c2e6cfdc06cae92837c3418d76ebe3a823869ad8d3a3c
+Hybrid frame 85 active 480343 screen 1239 rays 479104 hits 446963 environment 32141 overflow 0 moving 16487 panes 81882
+BGRA 85 2947ecbba36effd14f2616dae89855e3744f6d1df6ffdc62f9c2a692c49eaeaa
+Hybrid frame 86 active 480154 screen 1360 rays 478794 hits 446628 environment 32166 overflow 0 moving 16852 panes 81332
+BGRA 86 1da7272d2fdc5f230dcb24131192ae70566ee0ff7674a4b5446700c74afde259
+Hybrid frame 87 active 480242 screen 1507 rays 478735 hits 446558 environment 32177 overflow 0 moving 16941 panes 81137
+BGRA 87 9f353fdd5333d94b80951109c0ffed926ed373a37e1c04d01da16f69d0a01100
+Hybrid frame 88 active 480822 screen 1378 rays 479444 hits 446820 environment 32624 overflow 0 moving 16831 panes 80686
+BGRA 88 51c55cbddd7f44912d2c19dfd6d53cedae088c8477e4482ad4d45ce1e4133fcd
+Hybrid frame 89 active 481794 screen 1331 rays 480463 hits 448045 environment 32418 overflow 0 moving 16695 panes 81233
+BGRA 89 4edba600ff25c4b90bc554cfa11457e998af6fd86f0599f4dfb8d8a8b9aef3d2
+Hybrid frame 90 active 482911 screen 1495 rays 481416 hits 448381 environment 33035 overflow 0 moving 16384 panes 81311
+BGRA 90 9e30d5e68c2f999069f3042d7054644c1cee36416cac9c3fad5bc2765a2968c6
+Hybrid frame 91 active 484341 screen 1321 rays 483020 hits 449707 environment 33313 overflow 0 moving 16307 panes 81920
+BGRA 91 b3eb73b06037009e7c00973845719427113c576ede16321f8d8e3d3f0f4f76eb
+Hybrid frame 92 active 485597 screen 1615 rays 483982 hits 450053 environment 33929 overflow 0 moving 15715 panes 81739
+BGRA 92 8ddadf07b706347004e90d2c85c8c479008efa5f9a49877ce6c768a95e98a145
+Hybrid frame 93 active 486671 screen 1793 rays 484878 hits 450931 environment 33947 overflow 0 moving 15198 panes 82710
+BGRA 93 b2bf9ccb3e8ed88f10bb7bc2e6ecb03cd1428ae23415fc8d94364519226f3ea7
+Hybrid frame 94 active 487544 screen 2201 rays 485343 hits 451494 environment 33849 overflow 0 moving 14825 panes 82365
+BGRA 94 574792fb2183692d0efa8f2344427d0e9f7350f0b8cd8e22325b8353c24f4ed3
+Hybrid frame 95 active 488003 screen 2550 rays 485453 hits 451009 environment 34444 overflow 0 moving 14547 panes 82112
+BGRA 95 67117a127d46adda666530561e94ec16fdcf885c092f42f180867963621db19c
+Hybrid frame 96 active 488287 screen 2875 rays 485412 hits 450925 environment 34487 overflow 0 moving 14419 panes 82120
+BGRA 96 0d93ec85dd4f0627f5cf7865601f103653c45fb3e87b75f43b6fbd5e68b19ebf
+Hybrid frame 97 active 488436 screen 3258 rays 485178 hits 450911 environment 34267 overflow 0 moving 14133 panes 82615
+BGRA 97 0755a537654eae8e9c037c0375f6881f876539820e3b693ceac6c313e3889513
+Hybrid frame 98 active 488608 screen 3767 rays 484841 hits 450323 environment 34518 overflow 0 moving 13727 panes 82402
+BGRA 98 9279f12cdb7b70ae0177e8506f2d662e9f1e8353f00a9560df4e40c3ad6e58cf
+Hybrid frame 99 active 488799 screen 4174 rays 484625 hits 450045 environment 34580 overflow 0 moving 13264 panes 82800
+BGRA 99 4eaeb13b629fef33fde78e725856c6347b6c00a941ccccd84c714dc011a0cda0
+Hybrid frame 100 active 488941 screen 4402 rays 484539 hits 449553 environment 34986 overflow 0 moving 13050 panes 82016
+BGRA 100 cc8abda854b0c8566b48d35db18506d537ec0854eb26b9e2bdc90face032e911
+Hybrid frame 101 active 488901 screen 4588 rays 484313 hits 449699 environment 34614 overflow 0 moving 13200 panes 82207
+BGRA 101 e19bf8fd10763b76c9d7992b27761afb9973b7a96928628e7ce3d6823d12bf86
+Hybrid frame 102 active 488871 screen 4797 rays 484074 hits 449482 environment 34592 overflow 0 moving 13264 panes 81601
+BGRA 102 afaac2aa6b9964c6d0135c406a96942a86b5ed6187b8bbf25626f6aad3967760
+Hybrid frame 103 active 488695 screen 4806 rays 483889 hits 449276 environment 34613 overflow 0 moving 13530 panes 82055
+BGRA 103 57b59f6c899c6380450da30e8fd835bc632fe6e86a41d3e9e42ac3134c427af1
+Hybrid frame 104 active 488761 screen 5015 rays 483746 hits 449006 environment 34740 overflow 0 moving 13325 panes 81730
+BGRA 104 b3b71de55c0af171c2a5c9187ab4b77b4e277b80ae4f15695c8e151f8d383849
+Hybrid frame 105 active 488897 screen 5162 rays 483735 hits 449056 environment 34679 overflow 0 moving 13066 panes 81903
+BGRA 105 ef4e47857f24b90581ae1499d8bac55a1fcedb7dcaf4386c0849368e9021e4c1
+Hybrid frame 106 active 489164 screen 5166 rays 483998 hits 449160 environment 34838 overflow 0 moving 12798 panes 81894
+BGRA 106 2b002e440f3a04fde95732a28fc596d4e70d57ee5ad83802447306c964dc8a08
+Hybrid frame 107 active 489513 screen 5243 rays 484270 hits 449575 environment 34695 overflow 0 moving 12575 panes 81620
+BGRA 107 284ff69fcb22d793401442fa3855af0ddc54deb6e633750ba5fd05df74bdd2d3
+Hybrid frame 108 active 489773 screen 5193 rays 484580 hits 449722 environment 34858 overflow 0 moving 12278 panes 81999
+BGRA 108 ee99ca6d01d57804a6a25f673a8e27e101a3256ddbc1c93501afaf79cbb25b32
+Hybrid frame 109 active 490124 screen 5023 rays 485101 hits 449883 environment 35218 overflow 0 moving 12112 panes 82249
+BGRA 109 1f74caefd60af4de604f390de871c89e64fc5b7c49775f03c4d0ae1cfa2bd4b3
+Hybrid frame 110 active 490546 screen 4998 rays 485548 hits 450401 environment 35147 overflow 0 moving 11884 panes 82184
+BGRA 110 23aeada7673260a9fe6d27b55e098b7adacb1a86967bda55b563f9dbdbe14b7b
+Hybrid frame 111 active 490887 screen 5235 rays 485652 hits 450320 environment 35332 overflow 0 moving 11532 panes 82303
+BGRA 111 d65cc8a6d8276941ed69f87166cb938aa8a4957329f1e0ec4aac693b60abe011
+Hybrid frame 112 active 491140 screen 5328 rays 485812 hits 450602 environment 35210 overflow 0 moving 11464 panes 82225
+BGRA 112 defd67f9f83415d9e78c9b89f5754c9a0bcccc3efb9b6ddbc459debbf65ba319
+Hybrid frame 113 active 491079 screen 5383 rays 485696 hits 450782 environment 34914 overflow 0 moving 11777 panes 81914
+BGRA 113 e3d2f37d2582c4ee3b7ff64c1665e2c116f264cc80ab2fe2e660ffcf86bab800
+Hybrid frame 114 active 490539 screen 5447 rays 485092 hits 450149 environment 34943 overflow 0 moving 12242 panes 81288
+BGRA 114 f35c3c4bcdf52208445c35add3404b68227fd21e43e0f643d3f08791182e5d3b
+Hybrid frame 115 active 489647 screen 5363 rays 484284 hits 449637 environment 34647 overflow 0 moving 13002 panes 80809
+BGRA 115 672c8d56223705b4d400b62b07af4d4fbfe7acca44ea5ddf6822590a44e5b528
+Hybrid frame 116 active 488563 screen 5406 rays 483157 hits 448588 environment 34569 overflow 0 moving 13776 panes 79811
+BGRA 116 808d15d06c048c3d2a72dfbaa76c3cdc0143dc896275784e3eddbb25ccb370b1
+Hybrid frame 117 active 487755 screen 5479 rays 482276 hits 447831 environment 34445 overflow 0 moving 14260 panes 79346
+BGRA 117 e6414d1310c91f74fc0534056f3bc464a10fbd19291cdb6f4f81df2825aec911
+Hybrid frame 118 active 487297 screen 5483 rays 481814 hits 447260 environment 34554 overflow 0 moving 14547 panes 78888
+BGRA 118 19ee3e668ab420910bd647d30b7af08a1400ab69b6bfe89dff76629303f7fec4
+Hybrid frame 119 active 487158 screen 5423 rays 481735 hits 447252 environment 34483 overflow 0 moving 14637 panes 79065
+BGRA 119 10a6eccc902f1d0cb4400743d04b1f18ae87d2ae089a276d62b64a1eca9f2396
+Hybrid frame 120 active 487192 screen 5309 rays 481883 hits 447744 environment 34139 overflow 0 moving 14490 panes 78845
+BGRA 120 8cb3cb6d6149c79c2efb75c1fc3584164a9036cfe96cc23f318c33c915433588
+Hybrid frame 121 active 487257 screen 5278 rays 481979 hits 448032 environment 33947 overflow 0 moving 14301 panes 79391
+BGRA 121 9abcd095f00d56aa29d7de390b59581e9bce58ec743a75559e6687a890901a3b
+Hybrid frame 122 active 487187 screen 5016 rays 482171 hits 447756 environment 34415 overflow 0 moving 14218 panes 79025
+BGRA 122 7f909aefa0a4dd657a6dc945f4df6c6906b14718177833e68e53bc8d4251c5e5
+Hybrid frame 123 active 487313 screen 4717 rays 482596 hits 448287 environment 34309 overflow 0 moving 14206 panes 79529
+BGRA 123 652134dd6197a6044240f3645caab60f3a340486e0b436b6f34f85376f92356d
+Hybrid frame 124 active 487315 screen 4551 rays 482764 hits 448541 environment 34223 overflow 0 moving 14050 panes 79489
+BGRA 124 48177c54be7ac6d255343dcd46220c507b9b2ae3f816d04691285c17ff30cda5
+Hybrid frame 125 active 487369 screen 4331 rays 483038 hits 448624 environment 34414 overflow 0 moving 14021 panes 78871
+BGRA 125 9b4a04320d373575ece1612acac6b02b6df6bcb84983730b31e3baa9eae3d215
+Hybrid frame 126 active 487252 screen 4261 rays 482991 hits 448459 environment 34532 overflow 0 moving 13879 panes 79248
+BGRA 126 1e10baac8fe06f9a09a3ec5cb743878108601f55597194e08c4b714b8eec3520
+Hybrid frame 127 active 487242 screen 4049 rays 483193 hits 448689 environment 34504 overflow 0 moving 13868 panes 79694
+BGRA 127 0425730949a6fe3e8298bef7f8d09753e2e7fa961e99cea6af0b03b280c3de80
+Hybrid frame 128 active 487396 screen 3838 rays 483558 hits 449402 environment 34156 overflow 0 moving 13854 panes 80152
+BGRA 128 e224ba7e1afbda78c5059120691cade76c35e03727b7cc105709a80dddd14f0b
+Hybrid frame 129 active 487663 screen 3751 rays 483912 hits 449629 environment 34283 overflow 0 moving 13746 panes 80198
+BGRA 129 b334e079a865c0f5a07c1641f83ed507ee84397c02b48ee1db7f777fbabf32da
+Hybrid frame 130 active 488021 screen 3581 rays 484440 hits 450351 environment 34089 overflow 0 moving 13668 panes 80177
+BGRA 130 16eff353488697917bcdd3a37473f23abf90151af1020ae3e8d240437f4975ce
+Hybrid frame 131 active 488464 screen 3417 rays 485047 hits 450954 environment 34093 overflow 0 moving 13748 panes 80194
+BGRA 131 c7aacd102bc1ea167739ef896497d86f039e1d495c7d9b3c6b890b35356e1011
+Hybrid frame 132 active 488902 screen 3298 rays 485604 hits 451147 environment 34457 overflow 0 moving 13712 panes 80456
+BGRA 132 a3ff8cfb25ce51852d2ff32eae753978ea015aca94be9cd41efb8d1e66393af3
+Hybrid frame 133 active 489379 screen 3227 rays 486152 hits 451581 environment 34571 overflow 0 moving 13607 panes 80605
+BGRA 133 c295ade6963f4a92c1661c53b3f79cc3c8808d7e50faca4bb70a54bd3a8086a0
+Hybrid frame 134 active 489806 screen 3246 rays 486560 hits 452293 environment 34267 overflow 0 moving 13377 panes 80708
+BGRA 134 d9b8b8e79c9721ae00609826522276254c37d8310b48610bc0f80daa7b090a99
+Hybrid frame 135 active 490229 screen 3242 rays 486987 hits 452568 environment 34419 overflow 0 moving 13237 panes 81095
+BGRA 135 8d24804fec84079dae27a50ded14eea1e0f03a77ba8c05aa484c4e1896e7f86c
+Hybrid frame 136 active 490635 screen 3141 rays 487494 hits 452941 environment 34553 overflow 0 moving 13148 panes 80917
+BGRA 136 cac1be089c7cfd94933d385c4f42bfb1d68e98bf4e8b23efb22fcdd705767104
+Hybrid frame 137 active 490963 screen 3018 rays 487945 hits 453438 environment 34507 overflow 0 moving 13074 panes 80985
+BGRA 137 896a90ed44c8496271ee33cde9eca1ffd7888d09c7afe7ea0699c74729f58b8d
+Hybrid frame 138 active 491169 screen 2856 rays 488313 hits 453561 environment 34752 overflow 0 moving 12979 panes 80853
+BGRA 138 59e73b2ffbe2cb2fd11121e83f1b7dc683010ce0bf924c8b22501bf29bdd2384
+Hybrid frame 139 active 491194 screen 2979 rays 488215 hits 453571 environment 34644 overflow 0 moving 12811 panes 80692
+BGRA 139 ff907edc394e6ba5aa93c945b11b40c1c0b75ac89d1f6773a2a999d42288b2d0
+Hybrid frame 140 active 491100 screen 2976 rays 488124 hits 453786 environment 34338 overflow 0 moving 12816 panes 80776
+BGRA 140 7e659da9b64c7519c4b6c7e056190729d216122ae238211b67ef0d49bcf2b193
+Hybrid frame 141 active 490807 screen 2947 rays 487860 hits 453263 environment 34597 overflow 0 moving 12877 panes 80505
+BGRA 141 a1090a1d0a1218cddcf0fbc00916c004d3dbb0682f58d30a65fd689050e34eea
+Hybrid frame 142 active 490473 screen 3104 rays 487369 hits 453062 environment 34307 overflow 0 moving 13050 panes 80616
+BGRA 142 7e391100dfafdfc30d23cb73e9458cca866ec89445f8616651f12057b239132e
+Hybrid frame 143 active 489944 screen 3145 rays 486799 hits 452568 environment 34231 overflow 0 moving 13357 panes 79949
+BGRA 143 825cc44ae51fdd0fd06741ad0f05dd83da91fc46f023440c912daac444246942
+Hybrid frame 144 active 489273 screen 3349 rays 485924 hits 451766 environment 34158 overflow 0 moving 13553 panes 79417
+BGRA 144 e3f8ff5c531a5db62732372679e76c606f222084144314c1b79fb3e22cb1c11b
+Hybrid frame 145 active 488571 screen 3494 rays 485077 hits 451034 environment 34043 overflow 0 moving 13855 panes 78708
+BGRA 145 a9a7151a52eff7b885e4f904c0a245892b7d0580643d6785d739659cc009a4b4
+Hybrid frame 146 active 487826 screen 3690 rays 484136 hits 450282 environment 33854 overflow 0 moving 14168 panes 78707
+BGRA 146 40cb45d8e9c2963cb042380c0c0308a771b70ad2b225bec6b8fcfc378b8f728f
+Hybrid frame 147 active 487203 screen 4080 rays 483123 hits 449297 environment 33826 overflow 0 moving 14195 panes 77943
+BGRA 147 8d5ece4034ad5d0e569397a174440aff2c6c138c54457a085bd4e1009434f00f
+Hybrid frame 148 active 486813 screen 4352 rays 482461 hits 449028 environment 33433 overflow 0 moving 14246 panes 78314
+BGRA 148 0112b08985a0ebd068871a96b93b961083ed3f4ab3cf67d81d915d5c31b539a3
+Hybrid frame 149 active 486538 screen 4601 rays 481937 hits 448541 environment 33396 overflow 0 moving 14192 panes 78376
+BGRA 149 167e53cd43aeccad616f55776a45a535c11d157349b2346c8f7ef85a27cd3204
+Hybrid frame 150 active 486366 screen 4768 rays 481598 hits 447939 environment 33659 overflow 0 moving 14120 panes 77985
+BGRA 150 724429494048a52b08740b25d066921ab72fd9e4107c384ea8c7f3791f80e471
+Hybrid frame 151 active 486274 screen 4850 rays 481424 hits 447939 environment 33485 overflow 0 moving 14097 panes 78477
+BGRA 151 b18cc5c6dc5ba78e2160577aed16316d2a23c38f00b9796aa693c17d8371278a
+Hybrid frame 152 active 486194 screen 5070 rays 481124 hits 447534 environment 33590 overflow 0 moving 13773 panes 77805
+BGRA 152 bc4598dddec16f2cb08f97c1b3cc1adfe3f21f88f8f2d4b2b78015bf67ec6d35
+Hybrid frame 153 active 486108 screen 5101 rays 481007 hits 447615 environment 33392 overflow 0 moving 13778 panes 77684
+BGRA 153 be8edb7ab6f99ea00671c5d005de7a86549564d9e68d9f4d22d99f30e6412519
+Hybrid frame 154 active 486051 screen 5086 rays 480965 hits 447637 environment 33328 overflow 0 moving 13794 panes 77844
+BGRA 154 eefeedb800fde17d95a0fa1162fdb235240384912a8d3ede84a033cb272983b6
+Hybrid frame 155 active 486070 screen 4984 rays 481086 hits 447503 environment 33583 overflow 0 moving 13889 panes 77606
+BGRA 155 eaf067b428f7b72fd4e369e72478a70a96b6ab2382b865029c564b0ccab7b133
+Hybrid frame 156 active 486034 screen 4964 rays 481070 hits 447697 environment 33373 overflow 0 moving 14069 panes 77817
+BGRA 156 9ee44a78eaa25a1d365ab1aeaecef354438bbe82a8925f5bf28b2a45653a75af
+Hybrid frame 157 active 485960 screen 5068 rays 480892 hits 447659 environment 33233 overflow 0 moving 14173 panes 77996
+BGRA 157 1b7d8d7f595bec091d26ef9dd3fec68a2e11904a911777e58c4d15a95df16f4d
+Hybrid frame 158 active 485952 screen 4952 rays 481000 hits 447676 environment 33324 overflow 0 moving 14546 panes 77659
+BGRA 158 a8135c6607bd194657ab5fe0a287bff2de80a84888825348423b902282a3fb2d
+Hybrid frame 159 active 486174 screen 4892 rays 481282 hits 448090 environment 33192 overflow 0 moving 14629 panes 77348
+BGRA 159 bbec140bf472c544085c4066a2e1c08811484ee6999ae634840c55e74cbd9c4f
+Hybrid frame 160 active 486518 screen 4780 rays 481738 hits 448488 environment 33250 overflow 0 moving 14506 panes 77853
+BGRA 160 7a514eed6732fc69104ed144c0c5d1be75cb1df0f50d6a289aa42671763e8c1f
+Hybrid frame 161 active 486921 screen 4703 rays 482218 hits 448731 environment 33487 overflow 0 moving 14320 panes 78134
+BGRA 161 153f393c0452dd49bbd969f6b8edcb52dedc765a39a7a821476cd403acaddc34
+Hybrid frame 162 active 487262 screen 4559 rays 482703 hits 449393 environment 33310 overflow 0 moving 14183 panes 77954
+BGRA 162 e8fc6e0aaf76e58468f06f57cbf01676eaeeb9e1e2d9fed1984684de540da25a
+Hybrid frame 163 active 487600 screen 4551 rays 483049 hits 449549 environment 33500 overflow 0 moving 13941 panes 77215
+BGRA 163 9a068487c305682e8891b744a052c8c037f26ad0676b291fcff1318d5565d023
+Hybrid frame 164 active 488000 screen 4409 rays 483591 hits 450191 environment 33400 overflow 0 moving 13791 panes 77414
+BGRA 164 fb9e28908185ae769cfe347de15fd1f7e8b75e8cd9422b6affed0744aed6d765
+Hybrid frame 165 active 488371 screen 4326 rays 484045 hits 450579 environment 33466 overflow 0 moving 13475 panes 77762
+BGRA 165 15d713159eac7dba04c5d503006017b409e766485eafae11968b55e9ed2d5b15
+Hybrid frame 166 active 488803 screen 4245 rays 484558 hits 450931 environment 33627 overflow 0 moving 13263 panes 77591
+BGRA 166 dfee7af8b8ce42bd694cf77d79d4f9e690e696a89a0257cbc66d4662a9ff3b2d
+Hybrid frame 167 active 489402 screen 4270 rays 485132 hits 451219 environment 33913 overflow 0 moving 12899 panes 77411
+BGRA 167 3eb1d46b84ace111d050da8d24d5cc979c933e725008d712712c3c81f262bb72
+Hybrid frame 168 active 489954 screen 4331 rays 485623 hits 452078 environment 33545 overflow 0 moving 12503 panes 77959
+BGRA 168 c0f44e9955ba21c4732d2a106168215ba41c1e23dadc96bc72bf0bce026d713a
+Hybrid frame 169 active 490532 screen 4493 rays 486039 hits 452223 environment 33816 overflow 0 moving 12076 panes 77863
+BGRA 169 71b7b9e8a8585f96d0af78b257e1e4c5aff782503170b0f6cd25cd4ff5f9fe1f
+Hybrid frame 170 active 491020 screen 4637 rays 486383 hits 452944 environment 33439 overflow 0 moving 11784 panes 77696
+BGRA 170 54130be98f3687719ebe51e8a59a6fb1d7ffd9c6fa3c0f9c087c725c2aaa83ce
+Hybrid frame 171 active 491243 screen 4752 rays 486491 hits 452833 environment 33658 overflow 0 moving 11647 panes 77282
+BGRA 171 4d71ac33c7f353372aff7720611f7ebeb2dc34338e1696a9b330e268bc0a1b40
+Hybrid frame 172 active 491196 screen 4874 rays 486322 hits 452662 environment 33660 overflow 0 moving 11682 panes 77026
+BGRA 172 31ca548bf54b4aaa0694c65f2cc6a30985f2209c2c14affcc77b2ed35bca100b
+Hybrid frame 173 active 490898 screen 5070 rays 485828 hits 452093 environment 33735 overflow 0 moving 11625 panes 76972
+BGRA 173 b3efca47fe6696a44e72665b417ae50abcc65209a579de91fa936b4f76a65eb6
+Hybrid frame 174 active 490245 screen 5312 rays 484933 hits 451148 environment 33785 overflow 0 moving 11726 panes 76252
+BGRA 174 cb6abec5abfd329b19eec12fe1fc4805eed1813e17e19aee35cdaaaed0584096
+Hybrid frame 175 active 489531 screen 5380 rays 484151 hits 450500 environment 33651 overflow 0 moving 12114 panes 76484
+BGRA 175 dc246128d47032a16eb33a805f5a69b4f06d573fb145dddf3293e6eda37ff612
+Hybrid frame 176 active 488691 screen 5352 rays 483339 hits 449996 environment 33343 overflow 0 moving 12657 panes 75627
+BGRA 176 f80e408edb5d0399e9deb927b54035537709625dd0b4c396fb08042f4cae29f7
+Hybrid frame 177 active 487874 screen 5601 rays 482273 hits 449059 environment 33214 overflow 0 moving 12960 panes 75883
+BGRA 177 618d6fa4636d9b1912ba2ee1f69a89810580f653dcb18d4983ab06c7c042030e
+Hybrid frame 178 active 487042 screen 5681 rays 481361 hits 448478 environment 32883 overflow 0 moving 13370 panes 76062
+BGRA 178 c727b22bdf1a8eb3423aaf24443e921756ea4403c3fc7ede9e070f3946fbc772
+Hybrid frame 179 active 486497 screen 5677 rays 480820 hits 448110 environment 32710 overflow 0 moving 13881 panes 75648
+BGRA 179 29d965a0b83b876acf99ef52b9572a0c6c4c4f07e2cf9557c3ff2fff7517d289
+Hybrid frame 180 active 486259 screen 5858 rays 480401 hits 447594 environment 32807 overflow 0 moving 14004 panes 75223
+BGRA 180 748c6d6dbad93073c650aeb1a416d6f58f862558d3da337146a15d3baec2711b
+Hybrid frame 181 active 486152 screen 5769 rays 480383 hits 447859 environment 32524 overflow 0 moving 14156 panes 75506
+BGRA 181 50a06580ed42a4374691a5f459e3580858f18750c1b6c0aee820fd514134d3af
+Hybrid frame 182 active 486254 screen 5706 rays 480548 hits 447736 environment 32812 overflow 0 moving 14144 panes 75474
+BGRA 182 0a5bad4e3f896f80e1b3b3b6edf8b1a823543fae515840232cf96b5c8b9447d3
+Hybrid frame 183 active 486411 screen 5618 rays 480793 hits 447844 environment 32949 overflow 0 moving 14085 panes 75625
+BGRA 183 b8c1a019191d8ab29d84b4f6c1f6f63af08b3fb76cb7833dfc0006a99ae4e67a
+Hybrid frame 184 active 486591 screen 5412 rays 481179 hits 448625 environment 32554 overflow 0 moving 14027 panes 75249
+BGRA 184 aae2086c60a6f26b130eb7bf59d3f69d1e6a6832bbed0a19a25d966180221060
+Hybrid frame 185 active 486521 screen 5382 rays 481139 hits 448294 environment 32845 overflow 0 moving 14046 panes 75310
+BGRA 185 56bef0edc4f67c3c1758dcebf9706fcb3f941180084bf1ef2e715c5a3cb63a88
+Hybrid frame 186 active 486358 screen 5205 rays 481153 hits 448680 environment 32473 overflow 0 moving 14144 panes 75383
+BGRA 186 f94d6914a151d0d804148d9ac38ef3630d8430e847540e60e033a2e4d2176dbc
+Hybrid frame 187 active 486292 screen 5054 rays 481238 hits 448533 environment 32705 overflow 0 moving 14277 panes 75027
+BGRA 187 75f10ddd35a3e1499114006d75699606415320a1f55687bd804222ca871c1901
+Hybrid frame 188 active 486129 screen 4987 rays 481142 hits 448266 environment 32876 overflow 0 moving 14252 panes 74502
+BGRA 188 9a9d53cf6ead3cb0382419090b16987d67e23360e7f722c2833de9c0fe44042f
+Hybrid frame 189 active 485927 screen 4802 rays 481125 hits 448676 environment 32449 overflow 0 moving 14431 panes 74431
+BGRA 189 ac3ffe2da757ed132ce2417638216ad80bcdeffe1c665b99e772ec880aadd9e2
+Hybrid frame 190 active 485748 screen 4755 rays 480993 hits 448401 environment 32592 overflow 0 moving 14580 panes 74805
+BGRA 190 2f0fd8cecc55270da8b8919e16a7e9fa62bc18c54faffca41c533450ee4c4247
+Hybrid frame 191 active 485934 screen 4491 rays 481443 hits 449083 environment 32360 overflow 0 moving 14694 panes 75160
+BGRA 191 f9df8d18d3156737890458ca5316109f62f9f0f9a9853c4f927606d9909049bc
+Hybrid frame 192 active 486295 screen 4226 rays 482069 hits 449912 environment 32157 overflow 0 moving 14629 panes 75303
+BGRA 192 21a1f84e8ee5fd3d3103adfd3024dba6cd2a5047042e5cf67f82df668c49650e
+Hybrid frame 193 active 486719 screen 4090 rays 482629 hits 449999 environment 32630 overflow 0 moving 14471 panes 75138
+BGRA 193 c49b620660e16d5215938988b9890e54de5c534e22d173018ad406ba9ec3f375
+Hybrid frame 194 active 487175 screen 3839 rays 483336 hits 450765 environment 32571 overflow 0 moving 14449 panes 74752
+BGRA 194 2191d5331d95c251f3d24def770f08d7b84e39f6f86a885872158e49b8a414ba
+Hybrid frame 195 active 487608 screen 3669 rays 483939 hits 451360 environment 32579 overflow 0 moving 14327 panes 75000
+BGRA 195 24473e8e223796219e1606c938ed7d796279934ea2802b18ca5a0a9033768052
+Hybrid frame 196 active 488158 screen 3654 rays 484504 hits 451799 environment 32705 overflow 0 moving 14068 panes 74848
+BGRA 196 6b3699f70072da568435f48298ce4c6f5cb0c75d4a55fb8671ed163e8ca23fa1
+Hybrid frame 197 active 488668 screen 3389 rays 485279 hits 452724 environment 32555 overflow 0 moving 14004 panes 75245
+BGRA 197 284e0d509f9b5bbdd280a6e3f3dfe29b6f38cb44ff55a12bb4d0051ba41a15a2
+Hybrid frame 198 active 489178 screen 3200 rays 485978 hits 453360 environment 32618 overflow 0 moving 13931 panes 74880
+BGRA 198 25bd8330f078abcc315a84ba3a9ba86f66499edfc35c3a6fc1edb3261f5b4b58
+Hybrid frame 199 active 489680 screen 3164 rays 486516 hits 453755 environment 32761 overflow 0 moving 13657 panes 74917
+BGRA 199 f93962ca6083e01a2e7d9709b2d94020c31833bf0eea9e192cc98c55905f076a
+Hybrid frame 200 active 490161 screen 3050 rays 487111 hits 454332 environment 32779 overflow 0 moving 13460 panes 75435
+BGRA 200 6571de1ac64c176f09358168ded5ac2af411e749396c2f3873cfec169c471262
+Hybrid frame 201 active 490653 screen 2958 rays 487695 hits 454749 environment 32946 overflow 0 moving 13313 panes 74994
+BGRA 201 ce6ae780bff0d0771955f28c19ba7284ff1f58106c670d14a3a39220cb06e32e
+Hybrid frame 202 active 490958 screen 2914 rays 488044 hits 455225 environment 32819 overflow 0 moving 13042 panes 74916
+BGRA 202 d24a58bd4c4d2b8212b461c76071968cc1110a7f210e272d6eb9b44eb75de50d
+Hybrid frame 203 active 491175 screen 2904 rays 488271 hits 455141 environment 33130 overflow 0 moving 12866 panes 75001
+BGRA 203 4e92fef1b49b701ca2c67a5151f08f32a68c8c99a7dd4efa0f141dd1dd824f4c
+Hybrid frame 204 active 491127 screen 2970 rays 488157 hits 454969 environment 33188 overflow 0 moving 12797 panes 74689
+BGRA 204 70fd5512d31861d3bedd108089290d6c88704d7176006ddfe980740063b09a3c
+Hybrid frame 205 active 490868 screen 2970 rays 487898 hits 455054 environment 32844 overflow 0 moving 12707 panes 74879
+BGRA 205 9fa3484b6aed0e27b23631b46d56986f673d7c6af9a888c58aa765dc81f612a6
+Hybrid frame 206 active 490474 screen 3026 rays 487448 hits 454228 environment 33220 overflow 0 moving 12831 panes 74493
+BGRA 206 c490e561d15af6cf9087f191fa34dda05dc73ce6bdaf711fcba443f741bc8866
+Hybrid frame 207 active 489928 screen 3194 rays 486734 hits 453819 environment 32915 overflow 0 moving 13069 panes 74605
+BGRA 207 9413c4248a3c547842da2cf2808425084280cb64d70ccac7f10f05ceb0bf9f73
+Hybrid frame 208 active 489182 screen 3279 rays 485903 hits 453423 environment 32480 overflow 0 moving 13427 panes 74617
+BGRA 208 1f3a379b6b8498f7a0919b19c3bf94a467e073fb2f5f2ecabe5c29dade841a4a
+Hybrid frame 209 active 488503 screen 3468 rays 485035 hits 452391 environment 32644 overflow 0 moving 13741 panes 74239
+BGRA 209 30a82b72c799b33434effe58509ef646c9c67d1821b5098a2230228ad54cdf77
+Hybrid frame 210 active 487742 screen 3597 rays 484145 hits 451832 environment 32313 overflow 0 moving 14122 panes 74653
+BGRA 210 2ffe8d546c01b412b37378881c8835d5e251c1e08a63ebb18f00f895866e1a25
+Hybrid frame 211 active 487087 screen 3968 rays 483119 hits 450758 environment 32361 overflow 0 moving 14181 panes 74323
+BGRA 211 68a4780bdde08f3d3279af1aa29706472ea6f3eb34434322cf34cfb3c967b15b
+Hybrid frame 212 active 486690 screen 4246 rays 482444 hits 450030 environment 32414 overflow 0 moving 14167 panes 74448
+BGRA 212 ae662a286c83e958ee1da350a44ce496308027cb5bc5bbbd317e228398c1cb73
+Hybrid frame 213 active 486385 screen 4544 rays 481841 hits 449759 environment 32082 overflow 0 moving 14090 panes 73973
+BGRA 213 b20445ac726c230895f73b47eaf3a0e349c61f1ca6736275dec7c45aeabb9308
+Hybrid frame 214 active 486241 screen 4723 rays 481518 hits 449003 environment 32515 overflow 0 moving 14092 panes 74108
+BGRA 214 8f8b77c9d94f1228208658cfe8080f98178d72872a3c085e5ebf7cfbf9536131
+Hybrid frame 215 active 486177 screen 4767 rays 481410 hits 449066 environment 32344 overflow 0 moving 14050 panes 73837
+BGRA 215 bed978e354f1b663000255a42cc1ed44269fe84ad2cf3f5bdbd3768321c10131
+Hybrid frame 216 active 486123 screen 4961 rays 481162 hits 448925 environment 32237 overflow 0 moving 13811 panes 74048
+BGRA 216 d89ead5376cf9722d4d9bcdedc294993453c37c7c34fde78a3a9ea2b78f2cf01
+Hybrid frame 217 active 486054 screen 5001 rays 481053 hits 448685 environment 32368 overflow 0 moving 13839 panes 74514
+BGRA 217 acd90b9d2962693b32d4b8251951e2c0a4f70d9cfc7dbc7d549c645d1d5ea9d4
+Hybrid frame 218 active 486050 screen 5005 rays 481045 hits 448935 environment 32110 overflow 0 moving 13797 panes 74233
+BGRA 218 5ab9baba4b3c5d37115545076f2642ada438deff5cb3005bda4c5cede3c891c2
+Hybrid frame 219 active 486054 screen 4871 rays 481183 hits 448701 environment 32482 overflow 0 moving 13979 panes 74266
+BGRA 219 4aa61a881507347aa3baf602823ed5debf8d66be815bc301912dd4861a1c8278
+Hybrid frame 220 active 486015 screen 4917 rays 481098 hits 448557 environment 32541 overflow 0 moving 14146 panes 74311
+BGRA 220 fe643d3af553aad26310c331eafbb68855d9ab736b74d05426f99e9aca7324fc
+Hybrid frame 221 active 485947 screen 5041 rays 480906 hits 448679 environment 32227 overflow 0 moving 14352 panes 74454
+BGRA 221 e910238994a646a97e605b83a058dafc3d7d8e173c08983962f6defe3093b088
+Hybrid frame 222 active 485999 screen 4875 rays 481124 hits 448822 environment 32302 overflow 0 moving 14559 panes 74780
+BGRA 222 d6049aa097116f1598bac0be4469daa28589cfaad643124c96b5ed55043884b1
+Hybrid frame 223 active 486325 screen 4800 rays 481525 hits 449078 environment 32447 overflow 0 moving 14474 panes 74513
+BGRA 223 bd0759e8863606194ab9e855b43aef1ec56a85af8a7ce3c65b86cea0c25c802c
+Hybrid frame 224 active 486703 screen 4794 rays 481909 hits 449454 environment 32455 overflow 0 moving 14219 panes 74736
+BGRA 224 05822fd3793720a6eb412b9fc258f4d315b5f95a00af8cbd62c515a0c5daad7f
+Hybrid frame 225 active 487037 screen 4647 rays 482390 hits 449837 environment 32553 overflow 0 moving 14162 panes 75066
+BGRA 225 e4e89734957f55d2cdc24bd6f32b94a5b1386a8ce98e066b4fcee5f8362adb34
+Hybrid frame 226 active 487403 screen 4483 rays 482920 hits 450606 environment 32314 overflow 0 moving 14070 panes 75208
+BGRA 226 e258c76d0353532002d1167951324802c5e51141f06f166881b8824a3a3b16eb
+Hybrid frame 227 active 487763 screen 4364 rays 483399 hits 450711 environment 32688 overflow 0 moving 13876 panes 75474
+BGRA 227 f05fb542537b53b8727f6bdd5f2f609bd1222c446c888cf60b87b679d04b2544
+Hybrid frame 228 active 488145 screen 4368 rays 483777 hits 451079 environment 32698 overflow 0 moving 13604 panes 75077
+BGRA 228 dce83a70db18fdf77a940bc4cd87e99e94bfb71945cceb764e72910b9fdd53dc
+Hybrid frame 229 active 488581 screen 4261 rays 484320 hits 451678 environment 32642 overflow 0 moving 13369 panes 75576
+BGRA 229 a42502d3c616412a55083858361f189edb47e198d2dd7768b6fc71de10d998c5
+Hybrid frame 230 active 489059 screen 4207 rays 484852 hits 452033 environment 32819 overflow 0 moving 13048 panes 75798
+BGRA 230 a57f02720aaab6b85c32935a614b71c2df071baad32394039c0e07b6e33b1a11
+Hybrid frame 231 active 489641 screen 4327 rays 485314 hits 452377 environment 32937 overflow 0 moving 12688 panes 76368
+BGRA 231 cc567fa9929794aca70a432e129af7b5fda1fe60aa43c2cce2ee888c72915f29
+Hybrid frame 232 active 490211 screen 4435 rays 485776 hits 452561 environment 33215 overflow 0 moving 12256 panes 76153
+BGRA 232 9d5cc74ca22b08405a89bf59adf34274aca1b01d76b2255e637b61a2839d1e53
+Hybrid frame 233 active 490770 screen 4511 rays 486259 hits 452836 environment 33423 overflow 0 moving 11932 panes 76450
+BGRA 233 435c99258e6a1b1e697ec761b0d1edd0a761390146215db780ae3b3306e131ae
+Hybrid frame 234 active 491151 screen 4674 rays 486477 hits 453360 environment 33117 overflow 0 moving 11712 panes 76336
+BGRA 234 262941b5b0abe2546b9e59659f3dbc206b2c6335c374fee6fd67fc764a7de45d
+Hybrid frame 235 active 491252 screen 4751 rays 486501 hits 453284 environment 33217 overflow 0 moving 11621 panes 77033
+BGRA 235 f65ebe989219949df684b0d289b8176ce36717639ec2acee390c7a0f40819453
+Hybrid frame 236 active 491108 screen 5034 rays 486074 hits 452714 environment 33360 overflow 0 moving 11522 panes 77056
+BGRA 236 caccc0e0511974af9c7d45a0b25df93d8afabae4fd361b9c3c6963456aac0a3e
+Hybrid frame 237 active 490674 screen 5192 rays 485482 hits 452299 environment 33183 overflow 0 moving 11663 panes 76558
+BGRA 237 614a80869ac99b6acb05eb8e3f1ea289ba7ee347e77e592bfa32de2cd90f1439
+Hybrid frame 238 active 489970 screen 5325 rays 484645 hits 451274 environment 33371 overflow 0 moving 11989 panes 76602
+BGRA 238 ee065695b8c4df8aed85fd3c2899c91a9fd8c45b3d567a01bb55c06bdd3a31f1
+Hybrid frame 239 active 489219 screen 5327 rays 483892 hits 450638 environment 33254 overflow 0 moving 12485 panes 76538
+BGRA 239 ac09e5b9ea30db0f7b755c24368cd7c23b954b0f346fca61df6fb3c164f146f2
+Hybrid frame 240 active 488331 screen 5416 rays 482915 hits 449960 environment 32955 overflow 0 moving 12878 panes 76766
+BGRA 240 171cfa2203b42a7577be857b5b87f39f120b2f640009e44b4c117f66ca432181
+Hybrid frame 241 active 487536 screen 5606 rays 481930 hits 449157 environment 32773 overflow 0 moving 13185 panes 77005
+BGRA 241 f83e6ac6e729e9ad04305dac7e373bf73696024a6ac84aeb1b03638cdc765e4e
+Hybrid frame 242 active 486777 screen 5622 rays 481155 hits 448502 environment 32653 overflow 0 moving 13716 panes 77034
+BGRA 242 0e2f89b9656e02206cabee0324cacd70df7293481fc8f37e18e07d3e9dbd27a6
+Hybrid frame 243 active 486338 screen 5653 rays 480685 hits 447961 environment 32724 overflow 0 moving 14052 panes 77060
+BGRA 243 1b265ee513b1913c0641474edfa197989567538d4681ba02c6f236fc53cc8e3a
+Hybrid frame 244 active 486114 screen 5750 rays 480364 hits 447605 environment 32759 overflow 0 moving 14122 panes 76929
+BGRA 244 e6a3e1af94f7a5bd9db18a6f32196771a0c3bea93059a71bdae86a7c91078c21
+Hybrid frame 245 active 486078 screen 5851 rays 480227 hits 447694 environment 32533 overflow 0 moving 13960 panes 77061
+BGRA 245 f72dafbe8c0b31836b8e4a6b4cf4b7d5c55e7d927dafcc3420460b25a06b19b2
+Hybrid frame 246 active 486220 screen 5736 rays 480484 hits 447805 environment 32679 overflow 0 moving 14051 panes 77204
+BGRA 246 7927013ec55d8ffe629172bffc67dbc95c591c8b564c224b8081237c3acb212b
+Hybrid frame 247 active 486440 screen 5546 rays 480894 hits 448128 environment 32766 overflow 0 moving 14012 panes 77522
+BGRA 247 437d01000ac86de288c5a6321b634e3903c53fb9353f7407b54b11edcf63227d
+Hybrid frame 248 active 486602 screen 5355 rays 481247 hits 448653 environment 32594 overflow 0 moving 13974 panes 77781
+BGRA 248 78c6d814f30cf04cdb33a74e562fd37ae0267a2e3fababac966eb7e256c87c74
+Hybrid frame 249 active 486519 screen 5307 rays 481212 hits 448368 environment 32844 overflow 0 moving 13969 panes 78224
+BGRA 249 ba0da2a0f24c44d24f3eeda6f97e561d3aa4928c60513c3491d7d3337e39b3c1
+Hybrid frame 250 active 486404 screen 5161 rays 481243 hits 448572 environment 32671 overflow 0 moving 14019 panes 78047
+BGRA 250 8bb931993a59c901856280b2424821335502462d10df4580935a6a446d940324
+Hybrid frame 251 active 486280 screen 4941 rays 481339 hits 448787 environment 32552 overflow 0 moving 14156 panes 78372
+BGRA 251 e4ec289d976868700af6a3b88aa80122e7c29e10e594cabdb1b9187494cb4912
+Hybrid frame 252 active 486099 screen 4892 rays 481207 hits 448578 environment 32629 overflow 0 moving 14159 panes 78334
+BGRA 252 f6c5bc3dc83fbf037a35de8f45dd78593d8863bd18a158288f6821fc83cac18b
+Hybrid frame 253 active 485899 screen 4804 rays 481095 hits 448525 environment 32570 overflow 0 moving 14332 panes 78244
+BGRA 253 6449a5fbb732af7148f715a03870aced9afb7ada06871bef6f9e64d783a0b026
+Hybrid frame 254 active 485891 screen 4654 rays 481237 hits 448422 environment 32815 overflow 0 moving 14470 panes 78552
+BGRA 254 382048ff71a39af69361ce96ed604e17d15652cd8705e80e9e0efe02f2d3be6c
+Hybrid frame 255 active 486223 screen 4409 rays 481814 hits 448973 environment 32841 overflow 0 moving 14432 panes 78742
+BGRA 255 a4939f8b40338300d4e06fa99bd5670a137a64e7d98171e224a3a14a169d21d9
+Hybrid frame 256 active 486578 screen 4128 rays 482450 hits 449650 environment 32800 overflow 0 moving 14395 panes 78807
+BGRA 256 0db3e8642db78318f5a5de569df18f570641490bf3ed05d9837c24422b44f753
+Hybrid frame 257 active 486961 screen 4015 rays 482946 hits 449663 environment 33283 overflow 0 moving 14260 panes 78701
+BGRA 257 bf2fa7297593e3d6aefd8fc2d8afb4da8bdc72f26b1926aa205935adf716c860
+Hybrid frame 258 active 487402 screen 3810 rays 483592 hits 450506 environment 33086 overflow 0 moving 14211 panes 78871
+BGRA 258 85a607b7094279c058f3baca34b7c7e98ea3533b9e3f4d04ced884c323cab957
+Hybrid frame 259 active 487866 screen 3777 rays 484089 hits 450939 environment 33150 overflow 0 moving 13920 panes 79415
+BGRA 259 06bca2bd060c5b0dd81aa04c706141e7f907064c2f60b3a7e8fd5ca5311f1593
+Hybrid frame 260 active 488372 screen 3691 rays 484681 hits 451516 environment 33165 overflow 0 moving 13760 panes 79457
+BGRA 260 7a3fd86902cc523855daa07a85a753c33e0f5e644a4000235166a14bb443c75e
+Hybrid frame 261 active 488857 screen 3596 rays 485261 hits 452153 environment 33108 overflow 0 moving 13526 panes 79592
+BGRA 261 58f6e2c6d887b7e465eb0beeb31fab1c737a9160ab86d7ec20ed8b605bc5a5c0
+Hybrid frame 262 active 489331 screen 3321 rays 486010 hits 452673 environment 33337 overflow 0 moving 13558 panes 79830
+BGRA 262 c6062d993d8d8d3f72436cfbce813c4a1bd23f4cd580352c327b9bb9eff1bca3
+Hybrid frame 263 active 489836 screen 3203 rays 486633 hits 452945 environment 33688 overflow 0 moving 13402 panes 79847
+BGRA 263 f99fbdadf6756813642b6d139b410fca20679a5af88631a4918e7e85c28319c1
+Hybrid frame 264 active 490307 screen 3044 rays 487263 hits 453733 environment 33530 overflow 0 moving 13236 panes 80196
+BGRA 264 fddabe8ab68a997e5c71d3baa195db472eea82cff8df9f1b3eacea1c4f1b1868
+Hybrid frame 265 active 490738 screen 3000 rays 487738 hits 454055 environment 33683 overflow 0 moving 13002 panes 80466
+BGRA 265 1899bc62f5e7def2d72b3968cf4865e3737d1d7f82ada9ef2149cc8872da8d86
+Hybrid frame 266 active 491008 screen 3028 rays 487980 hits 454439 environment 33541 overflow 0 moving 12781 panes 80998
+BGRA 266 6b6935c6002c66a2d5917f4ca875bf52fc433fa18779ce1bcacc8363992c09bf
+Hybrid frame 267 active 491102 screen 3042 rays 488060 hits 454462 environment 33598 overflow 0 moving 12596 panes 80740
+BGRA 267 69d99d4a9ae71e0ec73dc88625d32fec3476e9bdc45ea7d266c9630e4e9a03f0
+Hybrid frame 268 active 491006 screen 3063 rays 487943 hits 454431 environment 33512 overflow 0 moving 12539 panes 81134
+BGRA 268 3858cadd79149796957023a7de43237adf9e2cf8e49fbfe17a0b1d1276629aa4
+Hybrid frame 269 active 490678 screen 3080 rays 487598 hits 454288 environment 33310 overflow 0 moving 12546 panes 81398
+BGRA 269 ec67b88627036c18e2be21bc8fd8f3c14ca04a1d224df01a63f7e7e960ff4911
+Hybrid frame 270 active 490278 screen 3134 rays 487144 hits 453665 environment 33479 overflow 0 moving 12771 panes 81630
+BGRA 270 3ee5cea5b883d91c68f7ecbe68a03867676f12f6647ffffc5f6f32d55b9250bf
+Hybrid frame 271 active 489683 screen 3188 rays 486495 hits 453059 environment 33436 overflow 0 moving 13166 panes 80959
+BGRA 271 5b11367f6a36b98ab9f639481396e754bd3aaff9217a3916e8c701cae690f99f
+Hybrid frame 272 active 488923 screen 3409 rays 485514 hits 452373 environment 33141 overflow 0 moving 13389 panes 81562
+BGRA 272 e9673faf04986be420d4171857f7b4d4f8f388bfcd4043b43898adb0feec53d8
+Hybrid frame 273 active 488246 screen 3494 rays 484752 hits 451483 environment 33269 overflow 0 moving 13824 panes 81390
+BGRA 273 29f3849f4359567e54667ccecf458809e8a385e51d57d772c3d42207e703c4bf
+Hybrid frame 274 active 487469 screen 3888 rays 483581 hits 450910 environment 32671 overflow 0 moving 13977 panes 81178
+BGRA 274 f5425369393f08984d2ce728a6dd988923625a82e12bc37c399db6ec62d2ffde
+Hybrid frame 275 active 486934 screen 4117 rays 482817 hits 450038 environment 32779 overflow 0 moving 14101 panes 81182
+BGRA 275 37722bfcff03496a8766ede55ce950c4209528c78194a98cead8c5e3731e0287
+Hybrid frame 276 active 486547 screen 4455 rays 482092 hits 449334 environment 32758 overflow 0 moving 14082 panes 81433
+BGRA 276 8eaa6424f37c3a438462cf5a5c29d648a3f0fd2431f2716f8aa7e794c999165c
+Hybrid frame 277 active 486338 screen 4643 rays 481695 hits 449120 environment 32575 overflow 0 moving 14102 panes 80853
+BGRA 277 724bef8742bcf189b0e8c6146ce70a7cb9e188364ef912014ee785d316fc042a
+Hybrid frame 278 active 486223 screen 4711 rays 481512 hits 448561 environment 32951 overflow 0 moving 14140 panes 80900
+BGRA 278 df5337d1b2fea013b830de82afa719ef5a2dba7a5ba9c0a80d556b21986866e0
+Hybrid frame 279 active 486162 screen 4920 rays 481242 hits 448193 environment 33049 overflow 0 moving 13943 panes 80680
+BGRA 279 3f96366542d96b109eedc6961190a473d784ca632ab65a0a4ff48d4813e2c529
+Hybrid frame 280 active 486122 screen 4933 rays 481189 hits 448399 environment 32790 overflow 0 moving 13804 panes 80598
+BGRA 280 e0368e7ac6b983a5a5f7cc6824f185b7f04c89de8c5043984ba9c8c0c7f4cf6f
+Hybrid frame 281 active 486020 screen 5037 rays 480983 hits 447770 environment 33213 overflow 0 moving 13759 panes 80592
+BGRA 281 c7d1044bf7d504b57cd5a49c1b763fd061c76d405a9d5f221084e0f3ead402ab
+Hybrid frame 282 active 485996 screen 5073 rays 480923 hits 447900 environment 33023 overflow 0 moving 13771 panes 80706
+BGRA 282 1c56ac70ea513c2de8f838d9dabdfafa16ab77491f15d307152431dfe5ee2bc5
+Hybrid frame 283 active 485961 screen 4968 rays 480993 hits 447866 environment 33127 overflow 0 moving 13967 panes 80654
+BGRA 283 1ff5db17f1930f3c0a07ed3a644051997676a6f7d186b531fc83e804dc185a3a
+Hybrid frame 284 active 485962 screen 4965 rays 480997 hits 447924 environment 33073 overflow 0 moving 14106 panes 80337
+BGRA 284 952d3efe59fd1f7f8b5b00fdf6df040a6967f6a282f786012acdc41696b77308
+Hybrid frame 285 active 485917 screen 5028 rays 480889 hits 447751 environment 33138 overflow 0 moving 14297 panes 80184
+BGRA 285 a8e4a49016ab02755351645985ea99beca48076b6e7f369d01eb28e48a19d5d5
+Hybrid frame 286 active 486012 screen 4937 rays 481075 hits 448102 environment 32973 overflow 0 moving 14463 panes 80183
+BGRA 286 0488b775e25bb747f9cda0b424b5e45c6d29fae3664d5abfee96ed4a98c98aa5
+Hybrid frame 287 active 486343 screen 4815 rays 481528 hits 448639 environment 32889 overflow 0 moving 14379 panes 80081
+BGRA 287 1cdeaa0ce194c3b8e007c44c254b085810431e8bbcb0d822d144e34ac7edd61d
+Hybrid frame 288 active 486740 screen 4649 rays 482091 hits 449346 environment 32745 overflow 0 moving 14422 panes 80570
+BGRA 288 4d428858f91a35c440355b4409565685ec07e4c6baca5395c06afb5e2182a858
+Hybrid frame 289 active 487094 screen 4590 rays 482504 hits 449498 environment 33006 overflow 0 moving 14201 panes 80747
+BGRA 289 002351d67cd571362cff35aba1e9f9bbb0266ad1255d9555c534ed44e9e0a929
+Hybrid frame 290 active 487430 screen 4485 rays 482945 hits 449951 environment 32994 overflow 0 moving 14001 panes 80626
+BGRA 290 c5057032735ceb68470685346e0455244132b408697ec951e2e327ad085c642a
+Hybrid frame 291 active 487785 screen 4501 rays 483284 hits 450191 environment 33093 overflow 0 moving 13672 panes 80715
+BGRA 291 256f4fcd9cdaffc899d296c3e33975452e7646db476ef7e2c41c690145fbb95f
+Hybrid frame 292 active 488179 screen 4400 rays 483779 hits 450558 environment 33221 overflow 0 moving 13586 panes 81372
+BGRA 292 2437ee0791d4a11a1ab1413be1a255a0d45c895a52a3499750303d745af3953b
+Hybrid frame 293 active 488569 screen 4356 rays 484213 hits 451076 environment 33137 overflow 0 moving 13356 panes 81102
+BGRA 293 1445f1cb909bfafccc09b54fd53c7e647da9c12ede9a1484a2014ba8608630ff
+Hybrid frame 294 active 489149 screen 4287 rays 484862 hits 451341 environment 33521 overflow 0 moving 13265 panes 81816
+BGRA 294 1cd2b3f58b8cc44fb36af19fc54fd07e934a573751056156ca3023a81c06523d
+Hybrid frame 295 active 489731 screen 4319 rays 485412 hits 451699 environment 33713 overflow 0 moving 13003 panes 81709
+BGRA 295 4a12e6ef3870b5938f672ac3e7fca2985db6793257c7c6a6cbeeba71b3edca37
+Hybrid frame 296 active 490263 screen 4427 rays 485836 hits 452084 environment 33752 overflow 0 moving 12810 panes 82089
+BGRA 296 60a5810a881dc7a1a87c126d6629fe37e4944fa8e446d74ba02fac864c3dcd20
+Hybrid frame 297 active 490619 screen 4498 rays 486121 hits 452118 environment 34003 overflow 0 moving 12695 panes 82169
+BGRA 297 11af052674bba45873ba6ddfb71b3f3c2a584bb9af58375fc50d736cd50d5ecf
+Hybrid frame 298 active 490850 screen 4516 rays 486334 hits 452454 environment 33880 overflow 0 moving 12455 panes 81715
+BGRA 298 7a9d8df2ddd077c46040ec003c52fcb21e334bfef03f07398b6685f76d795589
+Hybrid frame 299 active 490973 screen 4637 rays 486336 hits 452526 environment 33810 overflow 0 moving 12273 panes 82299
+BGRA 299 6b73aa3707af021f2d2b7ab5e0ad6f0eea610ebf8648854dc8083432dab22caa
+Hybrid frame 300 active 490926 screen 4563 rays 486363 hits 452425 environment 33938 overflow 0 moving 12226 panes 82439
+BGRA 300 9b2556fe5981d8975affea1e655e40c73fb8a402641a794b0949e1cb4524a14d
+Hybrid frame 301 active 490835 screen 4655 rays 486180 hits 452473 environment 33707 overflow 0 moving 12094 panes 82378
+BGRA 301 ca74d4471b036c255f6e52e4cdd205e822d4a0bfa551738e21746a199af78592
+Hybrid frame 302 active 490562 screen 4856 rays 485706 hits 451716 environment 33990 overflow 0 moving 11781 panes 82410
+BGRA 302 d15f5c21706945b6c212023fa257866742a90c32c20a251693c8343312e8820f
+Hybrid frame 303 active 490313 screen 4936 rays 485377 hits 451321 environment 34056 overflow 0 moving 11617 panes 82295
+BGRA 303 6330e65bbd43f91b5f04cb2ab7a4aafd43b43ff3f03d84bce46de5e62bd36951
+Hybrid frame 304 active 490082 screen 5011 rays 485071 hits 451240 environment 33831 overflow 0 moving 11478 panes 82066
+BGRA 304 79b41cb2d846a08b657da848474d138830a65955869a2a958cf3902ca08cea29
+Hybrid frame 305 active 489899 screen 5061 rays 484838 hits 450879 environment 33959 overflow 0 moving 11418 panes 82562
+BGRA 305 72619a69c16ae2cef8ab99e75e3c7f79add5b2b0a48f06f1151ce8ec3763e856
+Hybrid frame 306 active 489778 screen 5178 rays 484600 hits 450881 environment 33719 overflow 0 moving 11355 panes 82307
+BGRA 306 3926d517d4daf3833b9d571a0ba2915af5a6d95f7698e22a552c70fb65475daa
+Hybrid frame 307 active 489655 screen 5390 rays 484265 hits 450333 environment 33932 overflow 0 moving 11253 panes 82235
+BGRA 307 403b26282b915390abc60c715293404d1d2ce3551d38462b9c02e20a45984e78
+Hybrid frame 308 active 489632 screen 5539 rays 484093 hits 450023 environment 34070 overflow 0 moving 11132 panes 82345
+BGRA 308 66f50ae7ad711b209c11938b449416dfeab939f88747965c66e45bf39c481a99
+Hybrid frame 309 active 489746 screen 5487 rays 484259 hits 450306 environment 33953 overflow 0 moving 11136 panes 82561
+BGRA 309 2face7db359e880b65458a07344f3ab9ffe0a42e703bf7564d39b53f80f8ca1e
+Hybrid frame 310 active 489858 screen 5410 rays 484448 hits 450289 environment 34159 overflow 0 moving 11159 panes 82368
+BGRA 310 af697e882ad7ce68461356431684823035ee8a5a77f557f0748173e61a84c099
+Hybrid frame 311 active 490066 screen 5619 rays 484447 hits 450400 environment 34047 overflow 0 moving 10876 panes 82547
+BGRA 311 1799ff29090fa671b30e64e04a24092cd07ceef6173e6ad1c429ce3809dcecd3
+Hybrid frame 312 active 490272 screen 5728 rays 484544 hits 450494 environment 34050 overflow 0 moving 10699 panes 82437
+BGRA 312 8221859a29b83063b25c023eb6339d9e14de8fffa8626e8c6d0d3f6668611076
+Hybrid frame 313 active 490429 screen 5579 rays 484850 hits 450705 environment 34145 overflow 0 moving 10745 panes 82599
+BGRA 313 50c591697c9c0ff01e2ba39552692464951edfa98b8fc2d3734dc784217b3823
+Hybrid frame 314 active 490520 screen 5423 rays 485097 hits 451038 environment 34059 overflow 0 moving 10850 panes 81991
+BGRA 314 2e51416deda7acca7879fca97514d80d593f2dc060f5f44f1784cdbce68d54a3
+Hybrid frame 315 active 490635 screen 5328 rays 485307 hits 451086 environment 34221 overflow 0 moving 10936 panes 82479
+BGRA 315 0c266104f91b33b4592f06b97dfa015cb8c5f7e97a8a82efc9f47254aa9f37b8
+Hybrid frame 316 active 490748 screen 5155 rays 485593 hits 451454 environment 34139 overflow 0 moving 11070 panes 82288
+BGRA 316 3d0195034c541c424992ff63425ac8dc42e923be11a9d3ec40ad6d0a3f6540ed
+Hybrid frame 317 active 490961 screen 4998 rays 485963 hits 451824 environment 34139 overflow 0 moving 11180 panes 82450
+BGRA 317 21384b33169565362bd2b37424fae7b26f3d5b22639051385ffcd289caadba5b
+Hybrid frame 318 active 491180 screen 5010 rays 486170 hits 451945 environment 34225 overflow 0 moving 11081 panes 82643
+BGRA 318 49a6d46def4ab1365b2e8a586023362fe798ae240a824cee94a24ec1a33604ed
+Hybrid frame 319 active 491408 screen 4987 rays 486421 hits 452196 environment 34225 overflow 0 moving 11141 panes 82959
+BGRA 319 c0753b74d2088d083ebeb823573a5272aba80849de4cfd4d61c364539c1d2e3b
+Hybrid frame 320 active 491602 screen 4932 rays 486670 hits 452483 environment 34187 overflow 0 moving 11151 panes 82678
+BGRA 320 27f4ff92e64f9ba8d208e5e72559f8eeb1b5ee613de6b1affa3c703ed5fe4437
+Hybrid frame 321 active 491798 screen 4826 rays 486972 hits 452716 environment 34256 overflow 0 moving 11226 panes 83215
+BGRA 321 1d53e877480e40612d43c85d33be113490c79b015db5f8e0a3a67a8bf9d4f280
+Hybrid frame 322 active 491943 screen 4932 rays 487011 hits 452875 environment 34136 overflow 0 moving 11099 panes 82990
+BGRA 322 d681602b10b9a8a79510f86615e865ab9b776a92e6ff4f7cd45f7677babd10e0
+Hybrid frame 323 active 492102 screen 4955 rays 487147 hits 452905 environment 34242 overflow 0 moving 11038 panes 83300
+BGRA 323 1629fb756c1ba14c35601a77ad52c030f699b203698414ca71755146e295ab7b
+Hybrid frame 324 active 492242 screen 4968 rays 487274 hits 452942 environment 34332 overflow 0 moving 10973 panes 82923
+BGRA 324 ad5f27ac3d3770b8c327a212014663b936c6aa193fe72b0b3de18a02cfcfdc4d
+Hybrid frame 325 active 492330 screen 4995 rays 487335 hits 453124 environment 34211 overflow 0 moving 10920 panes 82990
+BGRA 325 c844557106b8554199851050d1dc35ce624b708268d0c8bb46dbaba380eb815f
+Hybrid frame 326 active 492393 screen 5004 rays 487389 hits 453079 environment 34310 overflow 0 moving 10866 panes 83136
+BGRA 326 7437ef8f1941de11096046fbfe73f4bd92484f9b078069f6ee8ee51a83003bb9
+Hybrid frame 327 active 492439 screen 4992 rays 487447 hits 453240 environment 34207 overflow 0 moving 10874 panes 83134
+BGRA 327 65b57aa96eef6edd3213a8af9affe30946a659bb18e6dd3ca319b5978074ec77
+Hybrid frame 328 active 492483 screen 4899 rays 487584 hits 453402 environment 34182 overflow 0 moving 10866 panes 83108
+BGRA 328 36c3974738737da4bf1766d3666eb76acf3e46c33bf95f4116550cd2742801ae
+Hybrid frame 329 active 492429 screen 4943 rays 487486 hits 453316 environment 34170 overflow 0 moving 10803 panes 82830
+BGRA 329 5c6c6627fa29f4e73045f97d35dd118a49e7e2dc9eccc6d862c09149c53d1b7c
+Hybrid frame 330 active 492428 screen 4925 rays 487503 hits 453567 environment 33936 overflow 0 moving 10806 panes 82949
+BGRA 330 842f931378337e9459a70288fdb8e694f9a05d2465c8ef985fa3788c734d7c09
+Hybrid frame 331 active 492366 screen 4911 rays 487455 hits 453193 environment 34262 overflow 0 moving 10750 panes 83223
+BGRA 331 4a38ca51de1a0478efc980a6df65df43f0c234cb887a1ccd18ac98c9e9e64f54
+Hybrid frame 332 active 492339 screen 4856 rays 487483 hits 453280 environment 34203 overflow 0 moving 10831 panes 82798
+BGRA 332 2e9408e6515344cf207ffaa88a54d445f869dee96d8182c41bd86b8f898c7257
+Hybrid frame 333 active 492315 screen 4849 rays 487466 hits 453525 environment 33941 overflow 0 moving 10804 panes 83088
+BGRA 333 3e4fbfec96f58668187a1904a666cb34eaf507d919194eefbd81165382ac40b1
+Hybrid frame 334 active 492297 screen 4815 rays 487482 hits 453372 environment 34110 overflow 0 moving 10869 panes 83002
+BGRA 334 d62bfb2bc5a591eded731bfa9545e1d51946b7dfa13e8b02b72bb6bb396b5c2a
+Hybrid frame 335 active 492284 screen 4807 rays 487477 hits 453316 environment 34161 overflow 0 moving 10832 panes 83174
+BGRA 335 3539ca84cd4238f24fba528504543a48d6c3584856a15c37b07bbe244105a239
+Hybrid frame 336 active 492262 screen 4835 rays 487427 hits 453291 environment 34136 overflow 0 moving 10814 panes 83032
+BGRA 336 33d531896b880873b605ec48a3b2752efdcb295525599887759b2294eb363e05
+Hybrid frame 337 active 492265 screen 4823 rays 487442 hits 453226 environment 34216 overflow 0 moving 10833 panes 82795
+BGRA 337 9286587a6506bc76b59c9b67820ae99a3ff594da0807942094f45cbb21680230
+Hybrid frame 338 active 492227 screen 4772 rays 487455 hits 453364 environment 34091 overflow 0 moving 10842 panes 82850
+BGRA 338 ac596d22472202ec45ce9d32d33184ef8ade5042928f29fd90272a9499553a6f
+Hybrid frame 339 active 492223 screen 4784 rays 487439 hits 453206 environment 34233 overflow 0 moving 10887 panes 82945
+BGRA 339 0f84c76ceba27173e1da172e68ea1f9373477877e128dd1656a1bf92f097dde9
+Hybrid frame 340 active 492223 screen 4836 rays 487387 hits 453035 environment 34352 overflow 0 moving 10863 panes 82905
+BGRA 340 ebf1e9d6241b3414241d04cd93703835728334ae865c248023703458b0e344b4
+Hybrid frame 341 active 492197 screen 4783 rays 487414 hits 453107 environment 34307 overflow 0 moving 10871 panes 82755
+BGRA 341 59f53f4d0c7515bef4ec9cefc813c7b732ba8a79ad5c567a24faa73ca7b58d71
+Hybrid frame 342 active 492201 screen 4768 rays 487433 hits 453044 environment 34389 overflow 0 moving 10923 panes 82985
+BGRA 342 9d58a3addd2b0c20884daca25340b974d393c28260ed7de19fb77d16a194e7ad
+Hybrid frame 343 active 492184 screen 4804 rays 487380 hits 453219 environment 34161 overflow 0 moving 10923 panes 82516
+BGRA 343 86782aa18ebab8cd913136218f0bf81118d91a7984b7c819021337523d897b45
+Hybrid frame 344 active 492169 screen 4813 rays 487356 hits 453218 environment 34138 overflow 0 moving 10904 panes 82907
+BGRA 344 44c729c648b58fdc2c41b735f3043db4ec76a3576153dca0dbae3b390972cc86
+Hybrid frame 345 active 492168 screen 4860 rays 487308 hits 453064 environment 34244 overflow 0 moving 10846 panes 82877
+BGRA 345 05ce327c2d92696111b49e0efe418421e7d2093ee98f5afd98a1749966846584
+Hybrid frame 346 active 492165 screen 4859 rays 487306 hits 453149 environment 34157 overflow 0 moving 10879 panes 82889
+BGRA 346 e4032c647c453343ac2a190ba41e77326fb2fe5cf8972b0513bf9323b5dae285
+Hybrid frame 347 active 492157 screen 4888 rays 487269 hits 453181 environment 34088 overflow 0 moving 10817 panes 82646
+BGRA 347 20488ebce794793cbcaba9eb7c920cef43baf7d421e89efb981dbcc00b4c3b17
+Hybrid frame 348 active 492164 screen 4916 rays 487248 hits 453030 environment 34218 overflow 0 moving 10808 panes 83069
+BGRA 348 2dc3ae1bfe7aed35bb7a5e34959e46ca81d18980f74480ca2df02affc13d4560
+Hybrid frame 349 active 492160 screen 4907 rays 487253 hits 453341 environment 33912 overflow 0 moving 10819 panes 82736
+BGRA 349 8c192d3954e49985f0fd6edf953f1917000ad8b0791f1d1c6a939e692638a7c0
+Hybrid frame 350 active 492181 screen 4919 rays 487262 hits 452997 environment 34265 overflow 0 moving 10776 panes 82851
+BGRA 350 b36a77d45c06b4a3e3f20b83638c59b6b7842dac212ee0f8d7767be7a7ccd1bd
+Hybrid frame 351 active 492168 screen 4909 rays 487259 hits 453002 environment 34257 overflow 0 moving 10835 panes 82337
+BGRA 351 a2ae5b66fcc4aa366990908360f0662e1873076acb78ca6e8e164e6fc60867ac
+Hybrid frame 352 active 492159 screen 4883 rays 487276 hits 453170 environment 34106 overflow 0 moving 10817 panes 82688
+BGRA 352 0a18ae887f10ecc3b2a661c524382692bd61ed8f30c1f02baedae706290d8717
+Hybrid frame 353 active 492165 screen 4909 rays 487256 hits 452897 environment 34359 overflow 0 moving 10799 panes 82967
+BGRA 353 98b72096425e8ff499195093b1a81c99d9bfe61c41e4635a2f57a8859b2ba34a
+Hybrid frame 354 active 492143 screen 4850 rays 487293 hits 453148 environment 34145 overflow 0 moving 10851 panes 82595
+BGRA 354 850aad9074c9e0396bb81908aa1f8cdbf6e90e1103ce9271b13abc2079d9d817
+Hybrid frame 355 active 492168 screen 4871 rays 487297 hits 453057 environment 34240 overflow 0 moving 10796 panes 82622
+BGRA 355 1ac49c150372cd47e51dddc5a188f0fcc7cf2ed9af586c7f160f2925881ce2a7
+Hybrid frame 356 active 492143 screen 4910 rays 487233 hits 452879 environment 34354 overflow 0 moving 10806 panes 82762
+BGRA 356 cd76ab4140eb0abcef047537ea8ad8dca7d4b2468ae5bf95afbebe97940d7873
+Hybrid frame 357 active 492147 screen 4868 rays 487279 hits 453138 environment 34141 overflow 0 moving 10823 panes 82711
+BGRA 357 5e1b8a106c46ccac99112d2a41ef636e0b39f2b18175ce4b6453b09bd3f48669
+Hybrid frame 358 active 492146 screen 4915 rays 487231 hits 453115 environment 34116 overflow 0 moving 10848 panes 82780
+BGRA 358 a75d6274ffebf37b7202b0ba597cbd3e0496a86d8b556fff891eb5ec2a88aeac
+Hybrid frame 359 active 492139 screen 4930 rays 487209 hits 453134 environment 34075 overflow 0 moving 10843 panes 82625
+BGRA 359 6972e319ae05025677db3869cba55dbc3bf685d4cb4c33b6856a1d854d26942d
+Recorded audio 288000 stereo frames, 1 spatial commands, peak 0.08771403
+Movie SHA-256 eb166d1945257a5dee7c052c4bda5ba06a7ac179b8a64ef283b42badf35aec55
+Movie /Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-Union630/Turn/WetBaked.mp4, 360 frames at 60 fps, 288000 stereo frames at 48000 Hz
+Stills SHA-256 d7d5d0e7c849e1d371428583001981f1b3eaaf4266b935a95a945973b2f9deb5
+Physics atmosphere peak 2359 moving blocks
+Physics outlets 4 hot, 8064 carrier births, 6636 peak, 1830 contacts, 0 refused, 0 lifted, kg entered/declined/retained/retired 0.773745576 0.000000000 0.000317091 0.159919837 and cooled 465997.528107 J
+Catchments 11429.104 m2 initial 6.948507905 m3 + 0.480022376 direct + 0.017639898 routed, stored 7.232737722 shed 0.209647280 departed 0.000000000 evaporated 0.002767261 balance -1.73194791842e-13
+Roof flight 8829 peak 8704 accepted 0 deferred 15789 breaks 748 sprays 0 limited, 0.209647280 m3 accepted 0.096019539 airborne 0.002429693 film 0.000366335 channel 0.017639898 roof 0.068872771 other 0.024319044 departed 0.000085355 spray 0.240458651 J of 63.609687799 balance 2.77555756156e-17
+Moving supports patches 410 pairs 0 held 0 swept 4.09459718237e-05 displaced 4.09459544802e-05 extracted 0 admitted 0 m3 work 0.0998272271 shear 0.000339658036 launch 0 J reaction 3.746977e-05 0.0003352407 0 Ns
+Paving m3 initial 9.768034840 received 2.767124148 runoff 0.002429693 stored 12.530962711 mobile 11.463140130 pores 0.634645502 coat 0.433177078 change 0.002045810 evaporated 0.000423154 percolated 0.000000000 drained 0.008248627 overflow 0.000000000 departed 0.000000000 ejected 0.000000000 balance 0.000000000000 shear 0 0.000000000 J
+Physics tick CPU n=720 mean 10.0677 ms p50/p95 histogram 1.55/5.12 ms (5.12 ms cap) peak 92.3003 ms tick 511
+Physics pack CPU excl buffer wait n=360 mean 1.3563 ms p50/p95 histogram 1.44/1.77 ms (5.12 ms cap) peak 5.1939 ms tick 8
+Physics render page wait n=360 mean 0.0004 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0079 ms tick 190
+Physics scene 693 static, 165 driven, 207 linked, 0 peak free, 0 released, 21611 births, 2035 peak active particles, 18075 solid and 1497 water contacts, 0 refused releases, 0 denied emissions, 9155 peak fluid words
+Camera samples 0 interpolated, 0 constrained, 360 endpoints, Frontier fit generation 1
+Camera cover diverted 0 of 0 approaching drops
+Camera glass taps 0, arrival capacity loss 0
+Camera cover 0 impacts, 0 merges, 0 exits, 0 overflow, 0 retained. Water mm3 in 0.00000 held 0.00000 evaporated 0.00000 out 0.00000. 0 wet pictures peak 0 caps, stamp d6e420b7c0a7d216
+Offline GPU durations, whole frames, zero-based indices, no display timing
+Offline GPU submissions 360 sum 11183.812 ms (overlap possible), render 360/11183.812 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+All frames n=360 median 30.828 ms p95 35.879 ms p99 37.971 ms over 1/60 s 360 peak 60.762 ms at frame 0 tick 2 p99.9 60.762 ms total 11183.812 ms
+GPU over 1/30 s 63 of 360, longest run 11 frames starting at frame 30
+Hair stage at peak 4, longest run over 1/60 s 360 frames starting at frame 0
+Hair stage 0 n=0
+Hair stage 1 n=0
+Hair stage 2 n=0
+Hair stage 3 n=0
+Hair stage 4 n=360 median 30.828 ms p95 35.879 ms p99 37.971 ms over 1/60 s 360 peak 60.762 ms at frame 0 tick 2 p99.9 60.762 ms total 11183.812 ms
+Export host Wait for offline render n=360 inclusive ms sum 11523.909 p50 31.336 p95 36.538 max 109.310
+Export host SaintOrra.Tick n=720 inclusive ms sum 9423.859 p50 4.618 p95 74.618 max 95.532
+Export host Contacts and world n=720 inclusive ms sum 7264.255 p50 1.563 p95 71.625 max 92.321
+Export host Physics.World.Step n=720 inclusive ms sum 7247.439 p50 1.541 p95 71.601 max 92.299
+Export host SaintOrra.Render n=360 inclusive ms sum 7067.592 p50 19.630 p95 21.008 max 31.720
+Export host Physics.Street.Step n=720 inclusive ms sum 6178.060 p50 0.007 p95 70.139 max 90.199
+Export host Physics.Street.Exchange n=90 inclusive ms sum 3639.998 p50 40.236 p95 44.009 max 58.600
+Export host Steering and rig n=720 inclusive ms sum 2123.063 p50 2.952 p95 3.379 max 4.047
+Export host Physics.Street.Carriers n=90 inclusive ms sum 1151.183 p50 13.136 p95 16.042 max 17.478
+Export host Physics.Street.Flux n=90 inclusive ms sum 669.205 p50 7.338 p95 8.442 max 11.406
+Export host Physics.Air.Traces n=720 inclusive ms sum 330.047 p50 0.503 p95 0.698 max 0.927
+Export host Physics.Street.Pressure n=90 inclusive ms sum 285.726 p50 3.081 p95 4.152 max 4.590
+Export host Physics.Fluid.Step n=720 inclusive ms sum 224.866 p50 0.313 p95 0.408 max 0.696
+Export host Physics.Street.Setup n=90 inclusive ms sum 191.400 p50 2.109 p95 2.461 max 2.871
+Export host Physics.Particles.Step n=720 inclusive ms sum 118.297 p50 0.161 p95 0.200 max 0.279
+Export host Lighting.HybridReflections.Encode n=360 inclusive ms sum 26.147 p50 0.059 p95 0.119 max 1.593
+Export host Physics.Street.Merge n=90 inclusive ms sum 0.144 p50 0.002 p95 0.002 max 0.003
+Export host samples retained 7380 of 7380
+Mean street triangles key 200209, moon 191721, camera 8051, clerestory 90386. 0 meshed, slowest restream 0.00 ms
+Reflection and transmission backend software, 528629 triangles, 13638176 resident acceleration bytes, 13509572 uploads in bytes, 12 parcel builds
+Current static occlusion cones in 357 of 357 rebuilt camera plans
+Street camera material calls 3097, plain triangles 260352, query triangles 2638144
+Immutable 1 m tile bytes 1873480 near, 3328368 far, 96384 plan bytes. Camera 357 builds / 360 uses. 17963 visibility jobs in 360 batches
+Receiver selections 351, shadow draw-list changes 1276 of 1697 uses
+Rendered 360 at 1920x1080 in 31.612s incl. export, GPU median 30.828 ms p95 35.879 ms; Metal 2946.0 MiB process peak sample 9981.9 MiB; position 10435.0 2911.1 0.0
+Frontier take matched 720 commands 720 keys checked 360 submitted views peak 0.0006103846 px SHA-256 32977538a8740a9006cfcddebd286cf1bb1ded7f020070320a8b80e183a3cf52
+Physics layers 376 occupied, 0 storage refusals, 0 peak off page, 0.0000000 J, 0.000317091 kg retained, 0.000000000 kg scoured
+Physics surface selection 376 peak outside guarded lens, 0 peak in-view overflow
+Physics visible charts 0 peak, 0 index entries, 0 peak unbound
+Surface grants 530 town 0 linked 0 released, 154 merged 365 partial. Returned 874 no adhesion 0 local full 0 no family 0 no target 0 invalid. Storage refused 0 material 0 kg 0 J and 0 work records
+Surface all packets 1404 incidents 530 captures, accepted 0.000317090908519 of 0.00168975693247 kg and 43.5516488035 of 243.315301785 J
+Surface carrier Ash 830 incidents 381 captures, accepted 0.000174990309238 of 0.000697426456154 kg and 11.2645092869 of 44.7259029659 J
+Surface carrier Soot 70 incidents 1 captures, accepted 1.7994395278e-07 of 4.15435706307e-05 kg and 0.000341558711698 of 0.211480715026 J
+Surface carrier Ember 504 incidents 148 captures, accepted 0.000141920655328 of 0.000950786905689 kg and 32.2867979579 of 198.377918104 J
+Surface receiver Limestone 1133 incidents 431 captures, accepted 0.000240355182154 of 0.00130475324201 kg and 9.81168709713 of 75.4757203652 J
+Surface receiver Iron 237 incidents 98 captures, accepted 7.65557824124e-05 of 0.000371400513859 kg and 33.7396201477 of 167.704708453 J
+Surface receiver Wood 34 incidents 1 captures, accepted 1.7994395278e-07 of 1.36031766046e-05 kg and 0.000341558711698 of 0.134872966042 J

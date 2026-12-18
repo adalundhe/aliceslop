@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_transition_duration_sec": 0.08,
+  "sync_phase_lock_stiffness": 0.85
+}

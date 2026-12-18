@@ -1,0 +1,5 @@
+Paving input extrapolated beyond triangle
+paving 1x: 23 covered, 0 centre violations, 0 material violations
+paving 2x: 42 covered, 15 centre violations, 15 material violations
+paving 4x: 49 covered, 17 centre violations, 17 material violations
+paving 8x: 77 covered, 38 centre violations, 38 material violations

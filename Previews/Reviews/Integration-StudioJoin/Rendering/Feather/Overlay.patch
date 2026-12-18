@@ -1,0 +1,302 @@
+--- /dev/null
++++ b/Game/Environment/SurveyWeight.h
+@@ -0,0 +1,9 @@
++#pragma once
++// Material 41 on the street chart (-3). The remaining coordinate
++// carries both membership and the fraction of relief in the geometry.
++// A surveyed vertex at the outer edge is distinct from a level quad.
++namespace orra::survey {
++inline float encode( float weight ) { return -5.f + weight; }
++inline bool marked( float tag ) { return tag >= -5.f && tag <= -4.f; }
++inline float weight( float tag ) { return tag + 5.f; }
++} // namespace orra::survey
+--- a/Game/Environment/StreetTriangles.hpp
++++ b/Game/Environment/StreetTriangles.hpp
+@@ -1,4 +1,5 @@
+ #pragma once
++#include "Game/Environment/SurveyWeight.h"
+ #include "Engine/Core/Scene.hpp"
+ #include "Game/Environment/StreetSeat.hpp"
+ #include "Game/Environment/Shoulder.hpp"
+@@ -152,29 +153,36 @@
+             cheek(point(sign>0?lo:hi),point(sign>0?hi:lo),m.top);
+         }
+     }
+-    uint32_t add(V3 p, V3 normal, bool detailed){
++    struct Point { V3 p; float tag; };
++    Point fitted(V3 p)const{
++        const float weight=window.weight(p.xy);
++        p.z*=weight;
++        return {p,survey::encode(weight)};
++    }
++    uint32_t add(V3 p, V3 normal, float tag=0.f){
+         Vertex v=material;
+         v.p.xyz=p; v.n.xyz=normal;
+         v.uv.xy=(p.xy+anchor)*.01f;
+-        if(detailed)v.uv.z=-4;
++        v.uv.z=tag;
+         auto index=uint32_t(mesh.vertices.size());mesh.vertices.push_back(v);return index;
+     }
+     void level(Rect r){
+         if(!r.positive())return;
+         const V3 up{0,0,1};
+-        auto a=add(V3{r.low.x,r.low.y,0},up,false);
+-        add(V3{r.high.x,r.low.y,0},up,false);
+-        add(V3{r.high.x,r.high.y,0},up,false);
+-        add(V3{r.low.x,r.high.y,0},up,false);
++        auto a=add(V3{r.low.x,r.low.y,0},up);
++        add(V3{r.high.x,r.low.y,0},up);
++        add(V3{r.high.x,r.high.y,0},up);
++        add(V3{r.low.x,r.high.y,0},up);
+         mesh.indices.insert(mesh.indices.end(),{a,a+1,a+2,a,a+2,a+3});
+         for(int k=0;k<4;++k)edge(mesh.vertices[a+k].p.xyz,mesh.vertices[a+(k+1)%4].p.xyz);
+     }
+-    void triangle(V3 a,V3 b,V3 c){
++    void triangle(Point x,Point y,Point z){
++        const auto a=x.p,b=y.p,c=z.p;
+         auto v=simd_cross(b-a,c-a);
+         if(v.z<0.f)throw std::logic_error("Reversed paving");
+         if(v.z==0.f)return;
+         const V3 n=simd_normalize(v);
+-        auto first=add(a,n,true);add(b,n,true);add(c,n,true);
++        auto first=add(a,n,x.tag);add(b,n,y.tag);add(c,n,z.tag);
+         mesh.indices.insert(mesh.indices.end(),{first,first+1,first+2});
+         smooth.add(mesh,first,anchor);
+         if(atLip){edge(a,b);edge(b,c);edge(c,a);}
+@@ -219,7 +227,7 @@
+             ++use.pages;
+             use.patches.push_back({p+.5f*w,placedMask(anchor+p)});
+             const bool partial=simd_any(p<u)||simd_any(p+w>v);
+-            auto place=[&](V3 q){q.xy+=p;q.z*=window.weight(q.xy);return q;};
++            auto place=[&](V3 q){q.xy+=p;return fitted(q);};
+             smooth.start(960);
+             paviors::visit(anchor+p,[&](V3 lo,V3 mid,V3 hi){
+                 if(!partial){triangle(place(lo),place(mid),place(hi));return;}
+--- a/Game/Environment/WaterSkin.hpp
++++ b/Game/Environment/WaterSkin.hpp
+@@ -1,4 +1,5 @@
+ #pragma once
++#include "Game/Environment/SurveyWeight.h"
+ #include "Engine/Core/Scene.hpp"
+ #include "Game/Physics/StreetFilm.h"
+ #include <algorithm>
+@@ -85,7 +86,7 @@
+         }
+     };
+     static bool mapped(const Vertex& a){
+-        return a.p.w==41.f&&a.uv.z==-4.f&&a.uv.w==-3.f;
++        return a.p.w==41.f&&survey::marked(a.uv.z)&&a.uv.w==-3.f;
+     }
+     static WaterSkin collect(const Mesh& mesh,int order){
+         if(order<2||order>physics::street_film::maximumSide()||order%2||mesh.indices.size()%3||
+--- a/Makefile
++++ b/Makefile
+@@ -9,7 +9,7 @@
+ .NOTPARALLEL:
+ all: $(OUT)/Glass.metallib $(OUT)/SaintOrra
+ 
+-$(OUT)/Glass.metallib: OrraMetal/Engine/Render/PBR/Microfacet.h OrraMetal/Engine/Render/PBR/DiffuseExchange.h OrraMetal/Engine/Render/PostProcess/FiniteAperture.h OrraMetal/Engine/Materials/Frontier/ProceduralMicrostructure.h OrraMetal/Game/Characters/Nell/ActorMicrostructure.h OrraMetal/Engine/Render/WaveOptics/Interface.h OrraMetal/Engine/Render/WaveOptics/GlintPolarizedVrs.h OrraMetal/Engine/Render/Visuals/AaaShadingModels.h OrraMetal/Engine/Render/Visuals/AaaShadingModels.metal OrraMetal/Engine/Rigging/Frontier/GpuSkinningAndMicroDeform.h OrraMetal/Engine/Camera/CameraOptics.h OrraMetal/Engine/Camera/CameraOptics.metal OrraMetal/Engine/Camera/CinemaFrontier/MultiElementLensOptics.h OrraMetal/Engine/Camera/CinemaFrontier/CinemaSensorAndPrint.h OrraMetal/Engine/Camera/CinemaFrontier/MultiElementLensOptics.metal OrraMetal/Engine/Camera/CinemaFrontier/CinemaSensorAndPrint.metal OrraMetal/Game/Runtime/Shared.h OrraMetal/Engine/Render/TAA/CheckerboardTAA.h OrraMetal/Game/Characters/Nell/FilmTracks.h OrraMetal/Game/Characters/Nell/FineFibre.h OrraMetal/Game/Characters/Nell/TrimAnchor.h OrraMetal/Game/Characters/Nell/Furrow.h $(wildcard OrraMetal/Game/Graphs/Generated/*.metal) OrraMetal/Game/Characters/Garments/ClothSurface.h OrraMetal/Game/Characters/Nell/AxialSurface.h OrraMetal/Game/Characters/Garments/ThreadSurface.h OrraMetal/Game/Characters/Nell/MarkSite.h OrraMetal/Game/Characters/Nell/HandSkin.h OrraMetal/Game/Characters/Garments/SettingPose.h OrraMetal/Game/Characters/Nell/LidContact.h OrraMetal/Game/Characters/Nell/FaceFlex.h OrraMetal/Game/Enemies/ApplauseSkin.h OrraMetal/Game/Enemies/KilnSkin.h OrraMetal/Game/Enemies/KilnFinish.metal OrraMetal/Game/Characters/Garments/PalmarFinish.metal OrraMetal/Game/Characters/Nell/SkinFilm.metal OrraMetal/Game/Characters/Nell/IrisLight.metal OrraMetal/Game/Characters/Nell/Flesh.metal OrraMetal/Game/Enemies/FerrySkin.h OrraMetal/Game/Enemies/FerryFinish.metal OrraMetal/Game/Enemies/AshSites.h OrraMetal/Game/Enemies/AshSkin.h OrraMetal/Game/Enemies/AshFinish.metal OrraMetal/Game/Enemies/PillarSkin.h OrraMetal/Game/Enemies/VowSkin.h OrraMetal/Game/Enemies/VowFinish.metal OrraMetal/Game/Enemies/PillarFinish.metal OrraMetal/Game/Enemies/RookSkin.h OrraMetal/Game/Enemies/RookFinish.metal OrraMetal/Game/Enemies/GallerySkin.h OrraMetal/Game/Enemies/CourtSkin.h OrraMetal/Game/Enemies/CourtFinish.metal OrraMetal/Game/Characters/Nell/Tissue.hpp OrraMetal/Game/Characters/Nell/LoadSkin.h OrraMetal/Game/Characters/Nell/HairMotion.hpp OrraMetal/Game/Characters/Nell/StrandFrame.h OrraMetal/Game/Characters/Nell/RadialSurface.h OrraMetal/Game/Characters/Nell/Generated/NellScalpData.h OrraMetal/Game/Characters/Nell/NellScalp.h OrraMetal/Game/Characters/Nell/NellContact.h OrraMetal/Game/Characters/Nell/FaceSurface.h OrraMetal/Resources/Generated/NailContour.hpp OrraMetal/Game/Characters/Nell/NailPlate.h OrraMetal/Game/Characters/Nell/Temple.h OrraMetal/Game/Characters/Garments/FibreMotion.h $(OPTICS)/NellEyeOptics.ush $(OPTICS)/NellSkinOptics.ush OrraMetal/Game/Characters/Nell/Marks.metal OrraMetal/Game/Characters/Nell/History.metal OrraMetal/Game/Lighting/LayerHistory.h OrraMetal/Game/Lighting/LayerOrder.metal OrraMetal/Game/Lighting/Transport.h OrraMetal/Game/Lighting/Incandescence.h OrraMetal/Game/Lighting/Weather/OpticalRain.h OrraMetal/Game/Lighting/Atmosphere.metal OrraMetal/Game/Lighting/Bake/Bounce.h OrraMetal/Game/Lighting/Sky/Access.h OrraMetal/Game/Lighting/Sky/SkyField.metal OrraMetal/Game/Lighting/Fixture.h OrraMetal/Game/Lighting/Beam.h OrraMetal/Game/Physics/FluidFilter.h OrraMetal/Game/Physics/FluidGravity.h OrraMetal/Game/Physics/FluidMargin.h OrraMetal/Game/Physics/Fluid.metal OrraMetal/Game/Physics/SurfaceFrame.h OrraMetal/Game/Physics/SurfaceAtlas.h OrraMetal/Game/Physics/SurfaceDraw.h OrraMetal/Game/Physics/Surface.metal OrraMetal/Game/Visibility/GasVisibility.h OrraMetal/Game/Visibility/LightBins.hpp OrraMetal/Game/Lighting/Weather/Shelter.h OrraMetal/Game/Lighting/Storm.metal OrraMetal/Game/City/StreetBed.h OrraMetal/Game/Environment/Fabrication.h OrraMetal/Environment/Coursing.h OrraMetal/Game/Environment/Laid.h OrraMetal/Engine/Materials/GrainCover.h OrraMetal/Engine/Materials/Meniscus.h OrraMetal/Game/Environment/Installed.h OrraMetal/Game/Environment/CrystalFinish.h OrraMetal/Game/Environment/Stock/Page.h OrraMetal/Game/Environment/SurfaceStream.metal OrraMetal/Engine/Streaming/StreamingFeedback.metal OrraMetal/Game/City/Paving.metal OrraMetal/Game/City/Joiner.h OrraMetal/Game/City/TideMark.h OrraMetal/Game/City/TideFilm.metal OrraMetal/Game/City/Quarry.metal OrraMetal/Game/Physics/StreetFilm.h OrraMetal/Game/Physics/WetPath.h OrraMetal/Game/Physics/StreetReach.h OrraMetal/Game/Lighting/Weather/Pond.h OrraMetal/Game/Lighting/Weather/Deposit.metal OrraMetal/Game/Lighting/Rays/WaterColumn.h OrraMetal/Game/Lighting/Rays/Media.h OrraMetal/Game/Lighting/Casement.h OrraMetal/Game/Lighting/Casement.metal OrraMetal/Engine/Render/Rays/SceneRay.metal OrraMetal/Engine/Render/Rays/FittedMesh.metal OrraMetal/Game/Lighting/Rays/StreetRays.metal OrraMetal/Game/Lighting/Rays/Radiance.metal OrraMetal/Game/Lighting/Emitter.metal OrraMetal/Game/Lighting/GrainReflection.metal OrraMetal/Lighting/LampPath.h OrraMetal/Game/Characters/Nell/Glass.metal OrraMetal/Lighting/Pupil.h OrraMetal/Game/Lighting/CapOptics.h OrraMetal/Lighting/FrontGlass.metal OrraMetal/Game/Lighting/SphereLens.h OrraMetal/Game/Lighting/DropImage.metal OrraMetal/Game/Lighting/ParticleLight.metal OrraMetal/Game/Lighting/FieldLight.metal OrraMetal/Game/Physics/ParticleFrame.h OrraMetal/Game/Physics/ParticleExposure.h OrraMetal/Game/Lighting/DropLens.h OrraMetal/Game/Physics/Particles.metal OrraMetal/Game/Physics/FieldFrame.h OrraMetal/Engine/Physics/Thermo/CloudSample.h OrraMetal/Game/Physics/FieldHash.h OrraMetal/Game/Physics/CarrierCloud.h OrraMetal/Game/Physics/Gust.h OrraMetal/Game/Physics/RainPath.h OrraMetal/Game/Physics/Field.metal OrraMetal/Engine/Render/Reflections/HiZBuild.metal OrraMetal/Engine/Render/Reflections/HiZGrid.h OrraMetal/Engine/Render/Visuals/HybridReflections.h OrraMetal/Engine/Render/Visuals/HybridReflections.metal OrraMetal/Game/Lighting/Rays/StreetReturn.metal
++$(OUT)/Glass.metallib: OrraMetal/Engine/Render/PBR/Microfacet.h OrraMetal/Engine/Render/PBR/DiffuseExchange.h OrraMetal/Engine/Render/PostProcess/FiniteAperture.h OrraMetal/Engine/Materials/Frontier/ProceduralMicrostructure.h OrraMetal/Game/Characters/Nell/ActorMicrostructure.h OrraMetal/Engine/Render/WaveOptics/Interface.h OrraMetal/Engine/Render/WaveOptics/GlintPolarizedVrs.h OrraMetal/Engine/Render/Visuals/AaaShadingModels.h OrraMetal/Engine/Render/Visuals/AaaShadingModels.metal OrraMetal/Engine/Rigging/Frontier/GpuSkinningAndMicroDeform.h OrraMetal/Engine/Camera/CameraOptics.h OrraMetal/Engine/Camera/CameraOptics.metal OrraMetal/Engine/Camera/CinemaFrontier/MultiElementLensOptics.h OrraMetal/Engine/Camera/CinemaFrontier/CinemaSensorAndPrint.h OrraMetal/Engine/Camera/CinemaFrontier/MultiElementLensOptics.metal OrraMetal/Engine/Camera/CinemaFrontier/CinemaSensorAndPrint.metal OrraMetal/Game/Runtime/Shared.h OrraMetal/Engine/Render/TAA/CheckerboardTAA.h OrraMetal/Game/Characters/Nell/FilmTracks.h OrraMetal/Game/Characters/Nell/FineFibre.h OrraMetal/Game/Characters/Nell/TrimAnchor.h OrraMetal/Game/Characters/Nell/Furrow.h $(wildcard OrraMetal/Game/Graphs/Generated/*.metal) OrraMetal/Game/Characters/Garments/ClothSurface.h OrraMetal/Game/Characters/Nell/AxialSurface.h OrraMetal/Game/Characters/Garments/ThreadSurface.h OrraMetal/Game/Characters/Nell/MarkSite.h OrraMetal/Game/Characters/Nell/HandSkin.h OrraMetal/Game/Characters/Garments/SettingPose.h OrraMetal/Game/Characters/Nell/LidContact.h OrraMetal/Game/Characters/Nell/FaceFlex.h OrraMetal/Game/Enemies/ApplauseSkin.h OrraMetal/Game/Enemies/KilnSkin.h OrraMetal/Game/Enemies/KilnFinish.metal OrraMetal/Game/Characters/Garments/PalmarFinish.metal OrraMetal/Game/Characters/Nell/SkinFilm.metal OrraMetal/Game/Characters/Nell/IrisLight.metal OrraMetal/Game/Characters/Nell/Flesh.metal OrraMetal/Game/Enemies/FerrySkin.h OrraMetal/Game/Enemies/FerryFinish.metal OrraMetal/Game/Enemies/AshSites.h OrraMetal/Game/Enemies/AshSkin.h OrraMetal/Game/Enemies/AshFinish.metal OrraMetal/Game/Enemies/PillarSkin.h OrraMetal/Game/Enemies/VowSkin.h OrraMetal/Game/Enemies/VowFinish.metal OrraMetal/Game/Enemies/PillarFinish.metal OrraMetal/Game/Enemies/RookSkin.h OrraMetal/Game/Enemies/RookFinish.metal OrraMetal/Game/Enemies/GallerySkin.h OrraMetal/Game/Enemies/CourtSkin.h OrraMetal/Game/Enemies/CourtFinish.metal OrraMetal/Game/Characters/Nell/Tissue.hpp OrraMetal/Game/Characters/Nell/LoadSkin.h OrraMetal/Game/Characters/Nell/HairMotion.hpp OrraMetal/Game/Characters/Nell/StrandFrame.h OrraMetal/Game/Characters/Nell/RadialSurface.h OrraMetal/Game/Characters/Nell/Generated/NellScalpData.h OrraMetal/Game/Characters/Nell/NellScalp.h OrraMetal/Game/Characters/Nell/NellContact.h OrraMetal/Game/Characters/Nell/FaceSurface.h OrraMetal/Resources/Generated/NailContour.hpp OrraMetal/Game/Characters/Nell/NailPlate.h OrraMetal/Game/Characters/Nell/Temple.h OrraMetal/Game/Characters/Garments/FibreMotion.h $(OPTICS)/NellEyeOptics.ush $(OPTICS)/NellSkinOptics.ush OrraMetal/Game/Characters/Nell/Marks.metal OrraMetal/Game/Characters/Nell/History.metal OrraMetal/Game/Lighting/LayerHistory.h OrraMetal/Game/Lighting/LayerOrder.metal OrraMetal/Game/Lighting/Transport.h OrraMetal/Game/Lighting/Incandescence.h OrraMetal/Game/Lighting/Weather/OpticalRain.h OrraMetal/Game/Lighting/Atmosphere.metal OrraMetal/Game/Lighting/Bake/Bounce.h OrraMetal/Game/Lighting/Sky/Access.h OrraMetal/Game/Lighting/Sky/SkyField.metal OrraMetal/Game/Lighting/Fixture.h OrraMetal/Game/Lighting/Beam.h OrraMetal/Game/Physics/FluidFilter.h OrraMetal/Game/Physics/FluidGravity.h OrraMetal/Game/Physics/FluidMargin.h OrraMetal/Game/Physics/Fluid.metal OrraMetal/Game/Physics/SurfaceFrame.h OrraMetal/Game/Physics/SurfaceAtlas.h OrraMetal/Game/Physics/SurfaceDraw.h OrraMetal/Game/Physics/Surface.metal OrraMetal/Game/Visibility/GasVisibility.h OrraMetal/Game/Visibility/LightBins.hpp OrraMetal/Game/Lighting/Weather/Shelter.h OrraMetal/Game/Lighting/Storm.metal OrraMetal/Game/City/StreetBed.h OrraMetal/Game/Environment/Fabrication.h OrraMetal/Environment/Coursing.h OrraMetal/Game/Environment/Laid.h OrraMetal/Engine/Materials/GrainCover.h OrraMetal/Engine/Materials/Meniscus.h OrraMetal/Game/Environment/Installed.h OrraMetal/Game/Environment/CrystalFinish.h OrraMetal/Game/Environment/Stock/Page.h OrraMetal/Game/Environment/SurfaceStream.metal OrraMetal/Engine/Streaming/StreamingFeedback.metal OrraMetal/Game/City/Paving.metal OrraMetal/Game/City/Joiner.h OrraMetal/Game/City/TideMark.h OrraMetal/Game/City/TideFilm.metal OrraMetal/Game/City/Quarry.metal OrraMetal/Game/Physics/StreetFilm.h OrraMetal/Game/Physics/WetPath.h OrraMetal/Game/Physics/StreetReach.h OrraMetal/Game/Lighting/Weather/Pond.h OrraMetal/Game/Lighting/Weather/Deposit.metal OrraMetal/Game/Lighting/Rays/WaterColumn.h OrraMetal/Game/Lighting/Rays/Media.h OrraMetal/Game/Lighting/Casement.h OrraMetal/Game/Lighting/Casement.metal OrraMetal/Engine/Render/Rays/SceneRay.metal OrraMetal/Engine/Render/Rays/FittedMesh.metal OrraMetal/Game/Environment/SurveyWeight.h OrraMetal/Game/Lighting/Rays/StreetRays.metal OrraMetal/Game/Lighting/Rays/Radiance.metal OrraMetal/Game/Lighting/Emitter.metal OrraMetal/Game/Lighting/GrainReflection.metal OrraMetal/Lighting/LampPath.h OrraMetal/Game/Characters/Nell/Glass.metal OrraMetal/Lighting/Pupil.h OrraMetal/Game/Lighting/CapOptics.h OrraMetal/Lighting/FrontGlass.metal OrraMetal/Game/Lighting/SphereLens.h OrraMetal/Game/Lighting/DropImage.metal OrraMetal/Game/Lighting/ParticleLight.metal OrraMetal/Game/Lighting/FieldLight.metal OrraMetal/Game/Physics/ParticleFrame.h OrraMetal/Game/Physics/ParticleExposure.h OrraMetal/Game/Lighting/DropLens.h OrraMetal/Game/Physics/Particles.metal OrraMetal/Game/Physics/FieldFrame.h OrraMetal/Engine/Physics/Thermo/CloudSample.h OrraMetal/Game/Physics/FieldHash.h OrraMetal/Game/Physics/CarrierCloud.h OrraMetal/Game/Physics/Gust.h OrraMetal/Game/Physics/RainPath.h OrraMetal/Game/Physics/Field.metal OrraMetal/Engine/Render/Reflections/HiZBuild.metal OrraMetal/Engine/Render/Reflections/HiZGrid.h OrraMetal/Engine/Render/Visuals/HybridReflections.h OrraMetal/Engine/Render/Visuals/HybridReflections.metal OrraMetal/Game/Lighting/Rays/StreetReturn.metal
+ 	sed '/^#pragma once/d' $^ > $(OUT)/Glass.metal
+ 	xcrun -sdk macosx metal -fmodules-cache-path=$(OUT)/Cache -fmetal-math-mode=safe -fmetal-math-fp32-functions=fast -Werror $(OUT)/Glass.metal -o $@
+ 
+--- a/Game/City/Paving.metal
++++ b/Game/City/Paving.metal
+@@ -303,13 +303,13 @@
+     float line=0.f,rut=0.f,bank=0.f,rubble=0.f,splint=0.f,missing=0.f;
+ 
+     bool turn = false;
+-    bool fitted = false;
++    float supportWeight = 0.f;
+ };
+-// A flat socket can be part of the analytic street. Only the mesh
+-// supplies its own grade for every covered material in the footprint.
+-inline void fit(thread Bed& b) {
+-    b.fitted=true;
+-    b.slope=0.f;
++// Restore just the analytic grade missing from the tapered mesh.
++// A flat socket carries no local slope, but its neighbours can.
++inline void fit(thread Bed& b,float weight) {
++    b.supportWeight=saturate(weight);
++    b.slope*=1.f-b.supportWeight;
+ }
+ inline float fleck(float2 key) {
+     float3 v=fract(key.xyx*float3(.1031f,.1030f,.0973f));
+--- a/Game/Lighting/Weather/Deposit.metal
++++ b/Game/Lighting/Weather/Deposit.metal
+@@ -142,7 +142,7 @@
+         if(i==0&&(site.address.first!=bed.address.first||site.address.second!=bed.address.second||
+                   site.soil==bed.soil||site.missing>0.f))continue;
+         if(i!=0&&!site.carriage)continue;
+-        if(bed.fitted)street::fit(site);
++        street::fit(site,bed.supportWeight);
+         float3 adjacent=incident;
+         float spread=originalRough;
+         const float3 side=paintedSite(film,datum+float3(delta,0.f),sx,sy,ior,charged,
+--- a/Game/Lighting/Rays/StreetRays.metal
++++ b/Game/Lighting/Rays/StreetRays.metal
+@@ -21,6 +21,7 @@
+     ushort emitter;
+     bool valid, front;
+     bool paving, surveyed;
++    float supportWeight;
+ };
+ 
+ #ifndef ORRA_ENGINE_RENDER_SCENE_RAY_INCLUDED
+@@ -75,7 +76,9 @@
+     // A ray can leave the fitted tile while staying on the same material.
+     // A level bearing, a vertical side and a measured facet all carry 41.
+     h.paving=h.material==41u&&a.uv.w==-3.f;
+-    h.surveyed=h.paving&&a.uv.z==-4.f;
++    h.surveyed=h.paving&&orra::survey::marked(a.uv.z);
++    if(h.surveyed)h.supportWeight=dot(w,float3(orra::survey::weight(a.uv.z),
++        orra::survey::weight(b.uv.z),orra::survey::weight(d.uv.z)));
+     if(h.material==45u&&a.uv.w<0.f)h.emitter=ushort(cell.offset.w-a.uv.w);
+     if(h.material==45u&&a.uv.z<=-65536.f){
+         const uint3 tags=uint3(-float3(a.uv.z,b.uv.z,d.uv.z));
+--- a/Game/Characters/Nell/Glass.metal
++++ b/Game/Characters/Nell/Glass.metal
+@@ -28,6 +28,7 @@
+     half4 creases [[centroid_perspective]];
+     half oil [[centroid_perspective]];
+     float ashCm [[centroid_perspective]];
++    float supportWeight [[centroid_perspective]];
+ };
+ struct Out {
+     float4 clip [[position]],prev;
+@@ -47,6 +48,7 @@
+     half4 creases;
+     half oil;
+     float ashCm;
++    float supportWeight;
+     float retained [[clip_distance]] [1];
+ };
+ struct Surface {
+@@ -933,7 +935,11 @@
+         }
+     }
+     o.piece=float2(kind==2.f?rigAction:0.f,a.uv.w);
+-    if(domain==StreetDomain&&a.p.w==41.f&&a.uv.w== -3.f&&a.uv.z== -4.f)o.piece.x=-4.f;
++    o.supportWeight=0.f;
++    if(domain==StreetDomain&&a.p.w==41.f&&a.uv.w==-3.f&&orra::survey::marked(a.uv.z)){
++        o.piece.x=-4.f;
++        o.supportWeight=orra::survey::weight(a.uv.z);
++    }
+     if(domain==StreetDomain&&a.p.w==47.f&&a.uv.w==10.f&&a.uv.z!=0.f){
+         const auto fitted=orra::joiner::decode(a.uv.z);
+         o.piece.x=fitted.key;
+@@ -1113,7 +1119,9 @@
+         foot.axis=normalize(cross(b,c));
+         foot.dx=float2(wedge(stepX,c.xy),wedge(b.xy,stepX))*inv;
+         foot.dy=float2(wedge(stepY,c.xy),wedge(b.xy,stepY))*inv;
+-        a.piece.x=-4.f; // the rest of the pass consumes the same measured chart
++        a.piece.x=-4.f;
++        a.supportWeight=dot(l,float3(orra::survey::weight(f[0].uv.z),
++            orra::survey::weight(f[1].uv.z),orra::survey::weight(f[2].uv.z)));
+         a.recipients=0u;
+         return true;
+     }
+@@ -1142,7 +1150,7 @@
+     Out o=projectSurface(a,s,v,obj,fingers,locks,surfaceRig,int(surfaceDomain));
+     // The solid remains at its fitted elevation. A separate upper
+     // boundary occludes these pixels using the same signed depth.
+-    if(surfaceDomain==StreetDomain&&a.p.w==41.f&&a.uv.w==-3.f&&a.uv.z==-4.f)
++    if(surfaceDomain==StreetDomain&&o.piece.x==-4.f&&a.p.w==41.f&&a.uv.w==-3.f)
+         o.bindCm.xy=float2(id%3u==1u?1.f:0.f,id%3u==2u?1.f:0.f);
+     // The flat lane is the datum tag on street stock only. A cast
+     // vertex continues to carry its independent response here.
+@@ -3329,7 +3337,7 @@
+     const float bedPitch=town?max(length(bedStepX),length(bedStepY)):0.f;
+     if(laidStone){
+         bed=street::paving(uv*100.f,bedPitch);
+-        if(a.piece.x==-4.f)street::fit(bed);
++        if(a.piece.x==-4.f)street::fit(bed,a.supportWeight);
+         albedo=paintedCourse(film,float3(p.xy,film[0].z),bedStepX,bedStepY,medium.scatterIor.w,
+                    a.piece.x==-4.f&&v.climate.w<=0.f,bed,n,albedo,rough,directory,pool,swatchFilter);
+     }
+@@ -3438,7 +3446,7 @@
+                             // full hit determines exposed mineral, so a ray can
+                             // cross a material boundary without smearing the seam.
+                             auto rock=street::paving(lower.uv*100.f,bedPitch);
+-                            if(lower.surveyed)street::fit(rock);
++                            if(lower.surveyed)street::fit(rock,lower.supportWeight);
+                             float3 rn=lower.normal;
+                             float rr=lower.roughness,rm=0.f;
+                             float3 body=paintedCourse(film,to,bedStepX,bedStepY,medium.scatterIor.w,
+--- a/tests/RayTraceTest.mm
++++ b/tests/RayTraceTest.mm
+@@ -3,6 +3,7 @@
+ #import <Foundation/Foundation.h>
+ #include "Game/Runtime/MetalPipelines.hpp"
+ #include "Game/Runtime/ProjectConfig.hpp"
++#include "Game/Environment/SurveyWeight.h"
+ #include "Game/Lighting/Rays/StreetRays.hpp"
+ #include "Game/Environment/HungIron.hpp"
+ #include <cstdio>
+@@ -19,7 +20,7 @@
+ 	V4 interfaceZ{ INFINITY, 0, 0, 0 };
+ };
+ struct Result {
+-	V4 position, normal, geometric, base, emission, uv, bearing;
++	V4 position, normal, geometric, base, emission, uv, bearing, survey;
+ 	bool valid() const { return uv.z != 0; }
+ };
+ struct Probe {
+@@ -44,7 +45,7 @@
+ 
+ constexpr auto consumers = R"METAL(
+ struct Request { float4 eye, direction, interfaceZ; };
+-struct Result { float4 position, normal, geometric, base, emission, uv, bearing; };
++struct Result { float4 position, normal, geometric, base, emission, uv, bearing, survey; };
+ kernel void rayRead(ORRA_RAY_ARGUMENTS,constant Request* requests[[buffer(0)]],
+                     device Result* output[[buffer(1)]],uint i[[thread_position_in_grid]]) {
+     Request r=requests[i];
+@@ -67,7 +68,7 @@
+     const float4 bearing=float4(float(h.paving),float(h.surveyed),axis.z,length(bed-h.position));
+     output[i]={float4(h.position,h.distanceCm),float4(h.normal,h.front?1.f:0.f),
+                float4(h.geometric,h.roughness),float4(h.base,float(h.material)),
+-               float4(h.emission,float(h.emitter)),float4(h.uv,h.valid?1.f:0.f,blocked?1.f:0.f),bearing};
++               float4(h.emission,float(h.emitter)),float4(h.uv,h.valid?1.f:0.f,blocked?1.f:0.f),bearing,float4(h.supportWeight,0.f,0.f,0.f)};
+ }
+ vertex float4 rayTriangle(uint id[[vertex_id]]) {
+     return float4(id==1?3:-1,id==2?3:-1,0,1);
+@@ -92,7 +93,11 @@
+ 										   encoding:NSUTF8StringEncoding
+ 											  error:&error];
+ 	check( scene != nil, "Reading SceneRay.metal ", error );
+-	source = [[scene stringByAppendingString:@"\n"] stringByAppendingString:source];
++	auto tag = [NSString stringWithContentsOfFile:@"OrraMetal/Game/Environment/SurveyWeight.h"
++                                      encoding:NSUTF8StringEncoding error:&error];
++    check( tag != nil, "Reading SurveyWeight.h ", error );
++    tag = [tag stringByReplacingOccurrencesOfString:@"#pragma once" withString:@""];
++    source = [NSString stringWithFormat:@"%@\n%@\n%@",scene,tag,source];
+ 	auto options = [MTLCompileOptions new];
+ 	options.mathMode = MTLMathModeSafe;
+ 	options.mathFloatingPointFunctions = MTLMathFloatingPointFunctionsFast;
+@@ -179,7 +184,7 @@
+ 			 !( simd_distance( x.position, y.position ) < .01f && simd_distance( x.normal, y.normal ) < .001f &&
+ 				simd_distance( x.geometric, y.geometric ) < .001f && simd_distance( x.base, y.base ) < .001f &&
+ 				simd_distance( x.emission, y.emission ) < .001f && simd_distance( x.uv, y.uv ) < .002f &&
+-				simd_distance( x.bearing, y.bearing ) < .001f ) ) {
++				simd_distance( x.bearing, y.bearing ) < .001f && simd_distance( x.survey, y.survey ) < .001f ) ) {
+ 			std::fprintf( stderr, "Ray %zu differed, distance cm %g/%g material %g/%g\n", i, x.position.w,
+ 						  y.position.w, x.base.w, y.base.w );
+ 			throw std::runtime_error( "Different intersections" );
+@@ -421,7 +426,7 @@
+ 		const V3 expected = simd_normalize( tilted ? V3{ -.25f, .125f, 1 } : V3{ 0, 0, 1 } );
+ 		for ( auto& v : mesh.vertices ) {
+ 			v.p.z = tilted ? ( v.p.x*.25f-v.p.y*.125f ) : 0.f;
+-			v.uv.z = mode==2 ? 0.f : -4.f;
++			v.uv.z = mode==2 ? 0.f : ::orra::survey::encode(mode==1 ? v.uv.x : 1.f);
+ 			v.uv.w = mode==3 ? 0.f : -3.f;
+ 			if ( mode==2 ) v.n.xyz = V3{0,0,1};
+ 		}
+@@ -444,6 +449,8 @@
+ 				if (!laid) { ++rejected; continue; }
+ 				check(simd_distance(h.geometric.xyz,expected)<1.e-4f,"Wrong signed bed normal");
+ 				const V3 at=h.position.xyz+delta;
++                const float expectedFit = mode==0 ? 1.f : mode==1 ? at.x*.1f : 0.f;
++                check(std::abs(h.survey.x-expectedFit)<.0001f,"Lost interpolated paving support");
+ 				const V3 smooth=simd_normalize(mode==2 ? V3{0,0,1} : V3{at.x*.1f,at.y*.1f,1.f});
+ 				check(simd_distance(h.normal.xyz,smooth)<.0001f,"Lost shading normal");
+ 				check(std::abs(h.bearing.z-expected.z)<.0001f&&h.bearing.w<.0001f,

@@ -1,0 +1,5 @@
+ShaderPipelineStreamer 5 render 1 compute, 3 reused, 0 archive hits, 6 misses, dirty 1, 0 fallbacks, p99 cold compile 2699.2 us
+ShaderPipelineStreamer 5 render 1 compute, 3 reused, 0 archive hits, 6 misses, dirty 0, 0 fallbacks, p99 cold compile 109.4 us
+ShaderPipelineStreamer 1 render 1 compute, 0 reused, 2 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+ShaderPipelineStreamer 2 render 1 compute, 0 reused, 2 archive hits, 1 misses, dirty 0, 0 fallbacks, p99 cold compile 80.5 us
+MetalPipelinesTest: ALL PASSED

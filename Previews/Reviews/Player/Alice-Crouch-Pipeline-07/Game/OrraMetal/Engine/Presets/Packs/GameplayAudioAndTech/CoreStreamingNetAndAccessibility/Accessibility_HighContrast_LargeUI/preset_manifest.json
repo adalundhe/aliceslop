@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/Accessibility_HighContrast_LargeUI",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "Accessibility — High-Contrast 150% Large UI & Screen-Reader Queue",
+  "summary": "Low-vision readability preset: 150% default UI scale (up to 250%), 30 px bold typography, 2.2x vector SDF contrast gain, high-opacity obsidian fills with 5 px vivid yellow focus rings, expanded 128-slot / 384-byte screen-reader announcement ring, and clear dialogue mix.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "accessibility",
+    "high-contrast",
+    "large-ui",
+    "low-vision",
+    "ui",
+    "screen-reader"
+  ],
+  "overridden_modules": [
+    "Audio/dynamic_mix_and_music_config.json",
+    "UI/Frontier/vector_sdf_and_bidi_ui_config.json",
+    "UI/ui_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible (larger 2048x1024 MSDF/vector glyph atlas stays < 8 MiB)",
+    "memory_impact": "very low (~6 MiB for expanded crisp MSDF glyph cache)",
+    "notes": "Stacks cleanly on top of ANY game or lookdev stack as Layer 5 without altering world rendering or combat rules."
+  }
+}

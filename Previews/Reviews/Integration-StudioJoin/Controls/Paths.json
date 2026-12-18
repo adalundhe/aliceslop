@@ -1,0 +1,10 @@
+{
+  "tests/ControlsTest.cpp": [
+    "454e8142f5acc0c757fc3859cc60b829374a5843a0f1cdbb60b7419a15d26d6a",
+    "945f9faf63146045c02ef18276e835d8c52ef96a20802b9ecb80adb3e583c09e"
+  ],
+  "Game/Runtime/Controls.hpp": [
+    "7428867da57623710e04ee6a7d61d7ebe854695f639ec9cc658cbea6a31aa163",
+    "6ed030a07d511754814a736c424f9c471c11eb15b880bcdee8a3cc43369919ca"
+  ]
+}

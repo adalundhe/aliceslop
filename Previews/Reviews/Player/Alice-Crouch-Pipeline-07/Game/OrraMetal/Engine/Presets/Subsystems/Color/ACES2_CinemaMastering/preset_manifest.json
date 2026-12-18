@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Color/ACES2_CinemaMastering",
+  "category": "Subsystems",
+  "domain": "Color",
+  "title": "ACES 2.0 DCI-P3 Cinema Mastering",
+  "summary": "Theatrical grading & HDR10/DCI-P3 mastering pipeline with ACES 2065-1 AP0 archival working space, DCI-P3 2.6 theater gamma, high-precision 64-bin 6-bounce spectral integration, and 512px scopes.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "aces-2",
+    "dci-p3",
+    "cinema",
+    "mastering",
+    "spectral"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Color/spectral_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium during spectral seed LUT build (32^3 seed LUT)",
+    "gpu_impact": "low-medium (6-bounce spectral polish + 512px video scopes)",
+    "memory_impact": "low (+32^3 spectral seed LUT)",
+    "notes": "Targets calibrated DCI-P3 theatrical projectors and HDR10 PQ reference mastering workflows."
+  }
+}

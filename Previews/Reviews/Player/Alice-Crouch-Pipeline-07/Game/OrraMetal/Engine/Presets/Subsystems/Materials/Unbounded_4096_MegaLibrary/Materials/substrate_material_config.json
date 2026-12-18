@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "initial_table_capacity": 4096,
+  "max_bindless_records": 262144,
+  "allow_unbounded_table_growth": true,
+  "white_furnace": {
+    "hemisphere_samples": 2048,
+    "max_gpu_records": 4096
+  },
+  "compiler": {
+    "max_subgraph_depth": 32,
+    "max_bytecode_ops": 512,
+    "max_registers": 32
+  }
+}

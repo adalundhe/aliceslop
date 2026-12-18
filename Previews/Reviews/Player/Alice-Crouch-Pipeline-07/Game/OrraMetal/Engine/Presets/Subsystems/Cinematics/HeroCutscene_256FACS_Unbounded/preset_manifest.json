@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Cinematics/HeroCutscene_256FACS_Unbounded",
+  "category": "Subsystems",
+  "domain": "Cinematics",
+  "title": "Hero Cutscene 256-FACS Unbounded Sequencer",
+  "summary": "Feature-film cutscene sequencer: 256 FACS channels, unbounded actors/clips/events (0=unbounded), 1,024-slot event ring, silky 0.85 s/0.95 s gameplay handoffs, and heightened bilabial/eyelid performance fidelity.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "cinematics",
+    "cutscene",
+    "sequencer",
+    "256-facs",
+    "unbounded"
+  ],
+  "overridden_modules": [
+    "Cinematics/sequencer_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (pre-reserved 64 actors x 8 clips)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low",
+    "notes": "Never clips ensemble scenes or dense facial blendshape tracks during dramatic story sequences."
+  }
+}

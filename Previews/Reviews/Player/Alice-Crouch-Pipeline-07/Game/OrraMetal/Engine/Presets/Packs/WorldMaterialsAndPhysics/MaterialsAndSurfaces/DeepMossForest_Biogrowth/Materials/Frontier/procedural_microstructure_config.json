@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "glint_gain_scale": 0.45,
+  "slope_variance_cap": 0.56
+}

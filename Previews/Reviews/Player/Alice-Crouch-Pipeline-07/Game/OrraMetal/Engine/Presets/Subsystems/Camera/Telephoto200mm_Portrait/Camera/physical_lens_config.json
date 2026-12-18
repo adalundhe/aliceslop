@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "arri_alexa_65",
+    "width_mm": 54.12,
+    "height_mm": 25.58,
+    "base_iso": 800.0,
+    "dynamic_range_stops": 16.5,
+    "shutter_readout_mode": "global"
+  },
+  "optics": {
+    "focal_length_mm": 200.0,
+    "focus_distance_m": 4.2,
+    "focus_breathing_strength": 0.25,
+    "aperture_fstop": 2.0,
+    "optical_transmission": 0.94,
+    "iris_blade_count": 11,
+    "iris_blade_curvature": 0.45,
+    "anamorphic_squeeze": 1.0,
+    "distortion_k1": 0.004,
+    "abbe_number_vd": 81.6,
+    "lateral_ca_strength": 0.08,
+    "longitudinal_ca_strength": 0.12,
+    "natural_vignette_strength": 0.35,
+    "mechanical_vignette_strength": 0.1
+  },
+  "autofocus": {
+    "max_speed_diopters_per_sec": 3.0,
+    "natural_omega": 9.0,
+    "damping_ratio": 1.05,
+    "contrast_hunt_amp": 0.005
+  }
+}

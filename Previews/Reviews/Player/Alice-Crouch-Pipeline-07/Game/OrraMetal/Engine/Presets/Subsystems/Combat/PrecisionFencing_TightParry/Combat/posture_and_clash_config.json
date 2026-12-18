@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "base_posture_regen_per_sec": 16.0,
+  "posture_regen_delay_sec": 0.7,
+  "perfect_deflect_window_sec": 0.04,
+  "timed_parry_window_sec": 0.095,
+  "clash_simultaneity_window_sec": 0.05,
+  "guard_break_stagger_sec": 1.45,
+  "riposte_window_sec": 1.25,
+  "riposte_damage_multiplier": 2.8,
+  "deflect_posture_transfer_scale": 1.55,
+  "hitstop_max_duration_sec": 0.14
+}

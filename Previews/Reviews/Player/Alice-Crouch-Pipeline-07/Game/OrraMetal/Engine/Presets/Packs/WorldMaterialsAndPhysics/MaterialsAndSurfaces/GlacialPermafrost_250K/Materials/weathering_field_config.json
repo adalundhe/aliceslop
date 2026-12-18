@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 0.0,
+    "ambient_temp_k": 250.15,
+    "relative_humidity_01": 0.62,
+    "snowfall_rate_mm_hr": 14.0,
+    "wind_speed_mps": 18.0,
+    "storm_duration_s": 21600.0
+  }
+}

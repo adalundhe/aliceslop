@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Navigation/SwarmHorde_NeonFlowField",
+  "category": "Subsystems",
+  "domain": "Navigation",
+  "title": "Swarm Horde NEON Multi-Layer Flow Field",
+  "summary": "Massive 256x256 4-layer height-aware flow field with 48 Dijkstra sweep iterations and aggressive NEON/AllCore parallelization for tens of thousands of simultaneous horde agents.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "navigation",
+    "flow-field",
+    "horde",
+    "swarm",
+    "neon"
+  ],
+  "overridden_modules": [
+    "Navigation/Frontier/moving_platform_and_flow_field_config.json",
+    "Navigation/dynamic_nav_mesh_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (NEON-vectorized multi-core sweep)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low-medium (256x256x4 multi-layer cost/vector fields)",
+    "notes": "Replaces per-agent A* with O(1) bilinear flow-field lookups across bridges and multi-story walkways."
+  }
+}

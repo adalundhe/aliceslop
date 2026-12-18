@@ -1,0 +1,4 @@
+Saint Orra build d0a3458e2788e3083e96caa1a290651b234543a4e7b1e210deba97a63384c251 shot 81d9961efbbd878b83a04a0f0fc9b006272a2ffa7cb756843ef4699a89e432ee take 7e153f9ea69fae8e9e0989aef779b1385cf652552b94236d8f0529c5e0daecb0
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--play-tape": "b0fcdb48309c52d8d82b7866d5037ce4ea78036c924bc3bdb59c3bf30eb18cda", "--width": 1280}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  190 assets
+Movie SHA-256 cdf0af1257377a358e630c96773b2177a08ca2dee45d4326c336913c1824b025
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Course/street-again.mp4  1280 × 720 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.02436

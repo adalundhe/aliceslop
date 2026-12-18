@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "surfaces": [
+    {
+      "id": 6,
+      "metallic": 0.0
+    },
+    {
+      "id": 7,
+      "metallic": 0.82
+    },
+    {
+      "id": 8,
+      "metallic": 0.35
+    }
+  ],
+  "zlib_level": 5
+}

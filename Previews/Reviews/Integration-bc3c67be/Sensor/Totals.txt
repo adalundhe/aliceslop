@@ -1,0 +1,5 @@
+NoSensor changed 25 of 25 images vs bc3c67be hold
+Single changed 25 of 25 images vs bc3c67be hold
+Return changed 0 of 25 images vs bc3c67be hold
+GPU 81 commands in 4775.685000 summed ms
+Stock I/O 192 commands in 123.324179 summed ms

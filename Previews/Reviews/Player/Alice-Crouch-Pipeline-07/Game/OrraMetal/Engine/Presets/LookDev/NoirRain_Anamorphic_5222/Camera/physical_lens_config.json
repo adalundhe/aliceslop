@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "super35_3perf",
+    "width_mm": 24.89,
+    "height_mm": 13.86,
+    "base_iso": 800.0
+  },
+  "optics": {
+    "focal_length_mm": 40.0,
+    "aperture_fstop": 2.0,
+    "iris_blade_count": 7,
+    "anamorphic_squeeze": 2.0,
+    "anamorphic_mumps": 0.18,
+    "distortion_k1": -0.06,
+    "lateral_ca_strength": 0.45,
+    "natural_vignette_strength": 0.88,
+    "mechanical_vignette_strength": 0.45,
+    "shutter_angle_deg": 180.0,
+    "iso": 1600.0,
+    "exposure_bias_ev": -0.35
+  }
+}

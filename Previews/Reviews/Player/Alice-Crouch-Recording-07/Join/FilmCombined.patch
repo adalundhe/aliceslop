@@ -1,0 +1,258 @@
+--- a/OrraMetal/Game/Runtime/Runtime.mm
++++ b/OrraMetal/Game/Runtime/Runtime.mm
+@@ -247,7 +247,29 @@
+ 	}
+ };
+ 
++// Each distinct command interval is simulated once while recording. The
++// listener observes the completed command just like the export verifier.
++// An input-only tape loaded from disk has no such first observation.
++struct CommandCapture {
++	std::vector<::orra::InputFrame> inputs;
++	std::optional<::orra::SoundListener> listener;
++	std::vector<::orra::SoundMix> sound;
++	size_t size() const noexcept { return inputs.size(); }
++	void hear( const auto& game ) {
++		// A paused orbit after the last command must not repan a partial picture.
++		if ( listener )
++			sound.push_back( listener->Scene( game.city, game.rig.position, inputs.back().yaw, game.chime,
++											  game.impacts, game.filterTrack ) );
++	}
++	void finish( auto& game ) {
++		need( game.log == this, "Recording owner mismatch" );
++		game.log = nullptr;
++		if ( inputs.size() % ::orra::recording::ticksPerFrame )
++			hear( game );
++	}
++};
+ } // namespace game::orra::runtime
++
+ struct Engine {
+ 	StartMark startMark = StartMark::Street;
+ 	std::optional<PlayerRoute> exercise;
+@@ -302,7 +324,7 @@
+ 
+ 	NSString* receipt = nil;
+ 	string assetDigest, saveTape;
+-	std::vector<InputFrame>* log = nullptr;
++	::game::orra::runtime::CommandCapture* log = nullptr;
+ 	int answers = 0;
+ 	std::shared_ptr<FrameStats> stats;
+ 	// The Rig constructs and evaluates a rest pose. Bind the session first.
+@@ -1508,31 +1530,34 @@
+ 	void recordInput( const player::Command& raw ) {
+ 		const auto& [wish, sprint, jumpPulse, dashPulse, parryPulse, focus, actions] = raw;
+ 		if ( log && log->size() < maxTicks ) {
+-			log->push_back( { wish,
+-							  yaw,
+-							  pitch,
+-							  zoom,
+-							  cameraLevelCm,
+-							  sprint,
+-							  jumpPulse,
+-							  dashPulse,
+-							  logCut,
+-							  rig.dashing(),
+-							  rig.longJump(),
+-							  answers,
+-							  RootSample(),
+-							  GaitSample(),
+-							  rig.digest(),
+-							  witnessStamp(),
+-							  commandStamp( ticks, wish, sprint, jumpPulse, dashPulse, answers, yaw, pitch,
+-											zoom, logCut, parryPulse, focus, actions ),
+-							  poseStamp( rig.bones, rig.muscles, rig.skirt, rig.hair, rig.face, rig.neckline,
+-										 rig.hands, rig.settings, clothStamp( rig.clothField() ), rig.temple,
+-										 strandStamp( rig.strandFrames() ), rig.carried ),
+-							  procession.Snapshot(),
+-							  parryPulse,
+-							  focus,
+-							  actions } );
++			log->inputs.push_back(
++				{ wish,
++				  yaw,
++				  pitch,
++				  zoom,
++				  cameraLevelCm,
++				  sprint,
++				  jumpPulse,
++				  dashPulse,
++				  logCut,
++				  rig.dashing(),
++				  rig.longJump(),
++				  answers,
++				  RootSample(),
++				  GaitSample(),
++				  rig.digest(),
++				  witnessStamp(),
++				  commandStamp( ticks, wish, sprint, jumpPulse, dashPulse, answers, yaw, pitch, zoom, logCut,
++								parryPulse, focus, actions ),
++				  poseStamp( rig.bones, rig.muscles, rig.skirt, rig.hair, rig.face, rig.neckline, rig.hands,
++							 rig.settings, clothStamp( rig.clothField() ), rig.temple,
++							 strandStamp( rig.strandFrames() ), rig.carried ),
++				  procession.Snapshot(),
++				  parryPulse,
++				  focus,
++				  actions } );
++			if ( log->size() % recording::ticksPerFrame == 0 )
++				log->hear( *this );
+ 			logCut = false;
+ 			answers = 0;
+ 		}
+@@ -3036,8 +3061,8 @@
+ // Scripted shots and recordings share one render, measurement and
+ // publication path. Verify each completed image before writing either format.
+ static void renderSequence( Engine& game, int count, int w, int h, const string& folder, const string& movie,
+-							bool sparse, auto advance, auto verify,
+-							const std::vector<InputFrame>& inputs = {} ) {
++							bool sparse, auto advance, auto verify, const std::vector<InputFrame>& inputs = {},
++							std::vector<SoundMix>* observed = nullptr ) {
+ 	need( count > 0 && count <= recording::maxFrames, "frame count out of range" );
+ 	if ( !folder.empty() )
+ 		fs::create_directories( folder );
+@@ -3058,8 +3083,12 @@
+ 							  game.witnessStamp(), game.procession.Snapshot(), inputs );
+ 	}
+ 	game.resize( w, h, true );
+-	if ( !movie.empty() )
+-		writer.open( movie, w, h, planAudio( game, count, advance ), receipt, game.soundConfig );
++	if ( !movie.empty() ) {
++		if ( observed )
++			need( observed->size() == size_t( count ), "Incomplete command sound record" );
++		writer.open( movie, w, h, observed ? std::move( *observed ) : planAudio( game, count, advance ),
++					 receipt, game.soundConfig );
++	}
+ 	ExportStats cost( count, game.frameConfig );
+     ::engine::telemetry::PassClock stamp;
+     const char* archive = std::getenv("ORRA_CAPTURE_STAGE_CLOCK");
+@@ -3240,9 +3269,8 @@
+ 	renderSequence( game, count, w, h, folder, movie, batch || catalogue, advance, []( int ) {} );
+ }
+ // Replay is isolated from campaign progress and the player's live rig.
+-struct Take {
++struct Take : ::game::orra::runtime::CommandCapture {
+ 	Engine replay;
+-	std::vector<InputFrame> inputs;
+ 	string name;
+ 	Take( Engine& game, string path ) : replay( game ), name( std::move( path ) ) {
+ 		replay.checkpoint = {};
+@@ -3257,7 +3285,11 @@
+ 		replay.width = 0; // allocate separate history even at the live resolution
+ 		inputs.reserve( maxTicks );
+ 		game.answers = 0;
+-		game.log = &inputs;
++		if ( !name.empty() ) {
++			listener.emplace( game.chime, game.impacts, game.filterTrack, game.soundConfig );
++			sound.reserve( recording::maxFrames );
++		}
++		game.log = this;
+ 	}
+ 	TapeStart opening() const {
+ 		const auto& r = replay.rig;
+@@ -3281,6 +3313,7 @@
+ 			Tape::load( path, replay.receipt.UTF8String, replay.assetDigest, opening(), replay.inputConfig );
+ 		need( tape.sha256 == expected, "Input tape changed during load" );
+ 		fprintf( stderr, "Playback %s, claimed source %s\n", expected.c_str(), tape.launch.c_str() );
++		listener.reset(); // Playback has a command tape, with no captured sound.
+ 		inputs = std::move( tape.frames );
+ 	}
+ 	void exportMovie( int width, int height, const string& folder = {} ) {
+@@ -3359,7 +3392,7 @@
+ 			history.emitted();
+ 		};
+ 		renderSequence( replay, int( recording::pictures( inputs.size() ) ), width, height, folder, name, false,
+-						advance, verify, inputs );
++						advance, verify, inputs, listener ? &sound : nullptr );
+ 	}
+ };
+ // Produce the tape before rendering. All cases use the same input
+@@ -3397,7 +3430,7 @@
+ 				landing = tick;
+ 		}
+ 	} );
+-	game.log = nullptr;
++	take.finish( game );
+ 	need( take.inputs.size() == size_t( count ) * recording::ticksPerFrame, "Incomplete jump recording" );
+ 	if ( route.isDash() ) {
+ 		need( dashed, "Dash did not engage before the jump" );
+@@ -3468,7 +3501,7 @@
+ 			}
+ 		}
+ 	} );
+-	game.log = nullptr;
++	take.finish( game );
+ 	fprintf( stderr, "Return %d up %d down, held %d ticks at %.1f cm, travel %.2f cm, %.3f cm/s, %llu ticks\n",
+ 			 up, down, held, rest.z, game.rig.position.x - start.x, game.rig.speed, game.ticks );
+ 	need( done && up >= 12 && down == up && held == 120 && simd_distance( start, game.rig.position ) < 30.f &&
+@@ -3522,7 +3555,7 @@
+ 		}
+ 		prior = event;
+ 	}
+-	game.log = nullptr;
++	take.finish( game );
+ 	need( answered == 4 && impact == 0 && !game.procession.victories() && !game.cast.dirty() &&
+ 			  game.procession.CampaignVictories().none() &&
+ 			  take.inputs.size() == size_t( count ) * recording::ticksPerFrame,
+@@ -3601,7 +3634,7 @@
+ 		game.advanceCommand( controls.consume( tick, game ), game.yaw );
+ 		need( !game.rig.airborne() && game.rig.position.z == 0, "Reply test lost street contact" );
+ 	}
+-	game.log = nullptr;
++	take.finish( game );
+ 	need( replies == 2 && game.procession.victories() == 1 && !game.cast.dirty() &&
+ 			  game.procession.Snapshot().reviewedMask == ( 1ull << type ) &&
+ 			  take.inputs.size() == size_t( count ) * recording::ticksPerFrame,
+@@ -3657,7 +3690,7 @@
+ 				need( simd_length( p - stopped ) < .5f, "Unplanted during a reply" );
+ 		}
+ 	} );
+-	game.log = nullptr;
++	take.finish( game );
+ 	fprintf( stderr,
+ 			 "Choir %d steps, %d replies, %.2f cm from start, %.2f cm above nave, %.3f cm/s, %llu ticks\n",
+ 			 steps, replies, game.rig.position.x - start.x, game.rig.position.z, game.rig.speed, game.ticks );
+@@ -3700,7 +3733,7 @@
+ 			}
+ 		}
+ 	} );
+-	game.log = nullptr;
++	take.finish( game );
+ 	need( fastest > 500 && fabsf( walking - 118.f ) < 2 && game.rig.speed == 0 &&
+ 			  take.inputs.size() == size_t( count ) * recording::ticksPerFrame,
+ 		  "Incomplete stride exit" );
+@@ -3745,7 +3778,7 @@
+ 	TestRoute route( plan.plan.seconds, TestRoute::Action::Player );
+ 	controls.recordFrames( plan.frames(),
+ 						   [&]( uint64_t due ) { driveTestBatch( game, controls, route, due ); } );
+-	game.log = nullptr;
++	take.finish( game );
+ 	need( take.inputs.size() == route.durationTicks, "Incomplete player route" );
+ 	take.exportMovie( w, h, folder );
+ }
+@@ -3758,7 +3791,7 @@
+ 	Take take( game, movie );
+ 	route.replay( controls, [&]( uint64_t due ) { driveTestBatch( game, controls, route, due ); } );
+ 	need( take.inputs.size() == route.durationTicks, "incomplete offscreen test" );
+-	game.log = nullptr;
++	take.finish( game );
+ 	fprintf( stderr, "Offscreen route, %llu ticks, no display timing\n", game.ticks );
+ 	take.exportMovie( w, h );
+ }
+@@ -3831,7 +3864,7 @@
+ }
+ - (void)finishCapture {
+ 	if ( recording ) {
+-		game->log = nullptr;
++		recording->finish( *game );
+ 		game->cut = true;
+ 		auto take = std::move( recording );
+ 		lastGuidance.reset();
+@@ -4720,7 +4753,7 @@
+ 					 ::engine::core::SimulationHz, runtimeConfig.preferredFps );
+ 			if ( !playTape.empty() ) {
+ 				Take take( game, movie );
+-				game.log = nullptr;
++				take.finish( game );
+ 				take.restore( playTape, source.sha256 );
+ 				take.exportMovie( w, h, path );
+ 			} else if ( exercise && exporting )

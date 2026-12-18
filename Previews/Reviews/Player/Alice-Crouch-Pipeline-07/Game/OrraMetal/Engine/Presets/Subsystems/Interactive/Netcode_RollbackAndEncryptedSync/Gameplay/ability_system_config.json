@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_active_effects_per_actor": 32,
+  "max_abilities_per_actor": 32,
+  "max_mods_per_effect": 8
+}

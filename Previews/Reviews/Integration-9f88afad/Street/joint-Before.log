@@ -1,0 +1,6 @@
+mode 0 transitions 114 controls 10931 invalid 0 pigment 61.71036 -> 61.71036 roughness 48.51516 -> 48.51516
+mode 1 transitions 116 controls 11568 invalid 0 pigment 66.27381 -> 66.27381 roughness 49.69353 -> 49.69353
+mode 2 transitions 114 controls 6927 invalid 0 pigment 61.30357 -> 61.30357 roughness 48.36095 -> 48.36095
+mode 3 transitions 116 controls 7624 invalid 0 pigment 65.77735 -> 65.77735 roughness 49.50913 -> 49.50913
+mode 4 transitions 0 controls 24576 invalid 0 pigment 0.00000 -> 0.00000 roughness 0.00000 -> 0.00000
+mode 5 transitions 0 controls 24576 invalid 0 pigment 0.00000 -> 0.00000 roughness 0.00000 -> 0.00000

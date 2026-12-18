@@ -1,0 +1,435 @@
+diff --git a/Before/OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp b/After/OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp
+index 01e2a56915b76f858918572ddf92dff72ffb1b3f..4bfa1834d60dedd05e2a0802e49cd9ec47605978 100644
+--- a/Before/OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp
++++ b/After/OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp
+@@ -39,6 +39,34 @@ struct SideClearance {
+         const double rise = peak + anticipation;
+         return rise * rise / (4. * anticipation);
+     }
++    // Open a rigid chain around a fixed socket. The caller supplies
++    // the current supports at each trial angle in radians. A rising
++    // guard can meet another part of the same obstacle, so evaluate
++    // the full interval of each span again after every rotation.
++    // The supplied range must stay on the outward branch of the arc.
++    static double opening( double lead, double limit, const auto& projected ) {
++        if ( !std::isfinite( limit ) || limit < 0. )
++            throw std::invalid_argument( "Invalid opening range" );
++        const auto initial = projected( 0. );
++        const auto shift = initial.outward( lead );
++        if ( !( shift > 0. ) || limit == 0. )
++            return 0.;
++        const double target = initial.peak - shift;
++        if ( projected( limit ).peak >= target )
++            return limit;
++        double low = 0., high = limit;
++        // The final palette is float. Avoid a discontinuous handover
++        // between constraint sites by resolving to its angular precision.
++        while ( high - low > double( std::numeric_limits<float>::epsilon() ) ) {
++            const double mid = low + ( high - low ) * .5;
++            if ( projected( mid ).peak > target )
++                low = mid;
++            else
++                high = mid;
++        }
++        return high;
++    }
++
+     // The socket stays fixed. Clear by abduction while keeping the direction
+     // of the transverse projection and the length of the upper link. The
+     // carriage beyond this joint is translated with no axial roll.
+diff --git a/Before/OrraMetal/Game/Characters/Locomotion/GearPose.inl b/After/OrraMetal/Game/Characters/Locomotion/GearPose.inl
+index a357c93e5e4a7c2251b560962b88d7341c7e0f02..247db8249785b00d5f3db26553e77aa24981850f 100644
+--- a/Before/OrraMetal/Game/Characters/Locomotion/GearPose.inl
++++ b/After/OrraMetal/Game/Characters/Locomotion/GearPose.inl
+@@ -11,7 +11,10 @@ struct Sash {
+ 		  endSite( point( spec.sashEndSiteCm ) ), catchPoint( point( spec.sashCatchPointCm ) ),
+ 		  swivelZ( spec.sashSwivelClearZCm ), gateZ( spec.sashSupportGateZCm ), floorCm( spec.sashFloorClearanceCm ),
+ 		  installed( transform( anchor, centre,
+-				FaceDrive::alignPalm( { 1., 0., -.175 }, { 0., 1., 0. }, { -.92, .31, -.33 }, { 0., 0., 1. } ) ) ) {}
++				FaceDrive::alignPalm( { 1., 0., -.175 }, { 0., 1., 0. }, { -.92, .31, -.33 }, { 0., 0., 1. } ) ) ) {
++        if ( spec.carryPassage.empty() || spec.carrySpans.empty() )
++            throw std::invalid_argument( "The carried object and hanging garment both need fitted shapes" );
++    }
+ 	static constexpr FVector shoulder{ -1, 15.75, 135.6 }, elbow{ -3.88, 21.915, 107.7 },
+ 		wrist{ 8.015, 26.673, 88.668 };
+ 	// The roll frame comes from the same angular sample as the pelvis.
+@@ -654,6 +657,57 @@ void fitLowGrip( const Rig& rig, M4 ( &bone )[18] ) const {
+     bone[8] = level( simd_mul( swing, bone[8] ) );
+ }
+ 
++// The descending grip meets the front pleat before the long guard
++// reaches the side panel. Measure the entire fitted tool against both
++// in the facing frame. The final hand and fingers share this shoulder
++// rotation. No wrist correction, feedback from a previous draw or
++// independent attachment translation is needed.
++void passHangingCut( M4 ( &bone )[18], double grip ) const {
++    if ( !( grip > 0. ) || traversal.low >= 1.f )
++        return;
++    const auto& e = expression;
++    const auto demand = std::max( { e.brace, e.action.amount, e.receipt, float( e.injury.tension() ) } );
++    // Use the same settled stride drive that steers the shoulders. A
++    // surface can arrest the root before the arm has finished the step.
++    // The low posture independently controls the handover over a knee.
++    const double weight = grip * ( 1. - FMath::SmoothStep( 0.f, 1.f, travel ) ) *
++        ( 1. - FMath::SmoothStep( 0.f, fittings.supportTransferFade, e.transfer.support ) ) *
++        ( 1. - FMath::SmoothStep( 0.f, fittings.carryRelease, demand ) ) *
++        ( 1. - FMath::SmoothStep( fittings.lowCarriageFoldEnd, 1.f, traversal.low ) ) *
++        ( 1. - jump.weight( flights ) ) * ( 1. - traversal.shape().weight );
++    if ( !( weight > 0. ) || !( fittings.carryOpeningDeg > 0.f ) )
++        return;
++    using Clearance = ::engine::rigging::frontier::SideClearance;
++    const auto joint = FaceDrive::at( bone[6], Sash::shoulder );
++    const auto waist = FaceDrive::at( bone[0], hipCentre );
++    const FVector axis{ 1., 0., 0. };
++    const auto project = [&]( double angle ) {
++        const FQuat swing( axis, angle );
++        const auto moved = [&]( const auto& bind ) {
++            return joint - waist + swing.RotateVector( FaceDrive::at( bone[8], Sash::point( bind ) ) - joint );
++        };
++        Clearance lane;
++        for ( const auto& part : fittings.carrySpans ) {
++            const auto a = moved( part.a ), b = moved( part.b );
++            for ( const auto& panel : fittings.carryPassage ) {
++                const auto centre = Sash::point( panel.centre );
++                const auto site = [&]( const FVector& p ) {
++                    const auto v = p - centre;
++                    return Clearance::Site{ v.Y, v.X, v.Z };
++                };
++                lane.include( site( a ), site( b ), panel.radius + part.radius + fittings.carryEaseCm );
++            }
++        }
++        return lane;
++    };
++    const double angle = Clearance::opening( fittings.carryApproachCm, fittings.carryOpeningDeg * degree, project );
++    if ( angle > 0. ) {
++        const auto swing = transform( joint, joint, FQuat( axis, angle * weight ) );
++        for ( int i = 6; i <= 8; ++i )
++            bone[i] = simd_mul( swing, bone[i] );
++    }
++}
++
+ void gearHand( Rig& rig, M4 ( &bone )[18], int i, HandKey& key ) const {
+ 
+ 	if ( !i ) {
+@@ -668,6 +722,7 @@ void gearHand( Rig& rig, M4 ( &bone )[18], int i, HandKey& key ) const {
+ 		fitCarriedArm( bone );
+ 		gatherLowArm( bone, i );
+ 		fitLowGrip( rig, bone );
++		passHangingCut( bone, part.grip );
+ 		// Vary pressure within the existing loaded fit. Releasing,
+ 		// receiving and active hand tasks keep their own authority.
+ 		const auto& e = expression;
+@@ -700,6 +755,11 @@ void gearHand( Rig& rig, M4 ( &bone )[18], int i, HandKey& key ) const {
+ 	}
+ 	if ( gear.stowed() && !gear.busy() )
+ 		gatherLowArm( bone, i );
++    // Open the departing carry before interpolating to the fitted
++    // socket. The socket remains the only owner at the handover.
++	if ( part.dock <= 0.f ) {
++		passHangingCut( bone, part.grip );
++	}
+ 	if ( w > 0 ) {
+ 		const auto shoulder = Sash::shoulder, elbow = Sash::elbow, wrist = Sash::wrist;
+ 		const auto a = FaceDrive::at( bone[6], shoulder ), b = FaceDrive::at( bone[7], elbow ),
+diff --git a/Before/OrraMetal/Game/Characters/Locomotion/Traversal.hpp b/After/OrraMetal/Game/Characters/Locomotion/Traversal.hpp
+index 2464e28576fccd0132383dfaf7ae8d983d00dd98..cd69ae9cb2105167871cbcaf684c32711c8de3de 100644
+--- a/Before/OrraMetal/Game/Characters/Locomotion/Traversal.hpp
++++ b/After/OrraMetal/Game/Characters/Locomotion/Traversal.hpp
+@@ -19,6 +19,7 @@
+ #include <stdexcept>
+ #include <string>
+ #include <string_view>
++#include <vector>
+ 
+ namespace game::orra::characters::locomotion {
+ 
+@@ -484,6 +485,14 @@ struct EvasionPoseConfig {
+ };
+ 
+ struct GearPoseConfig {
++    // Facing coordinates for the garment. The object is in its own
++    // registered bind frame. Keep the physical fit with the equipment.
++    struct Span { ::engine::core::ConfigVec3 a, b; float radius; };
++    struct Panel { ::engine::core::ConfigVec3 centre; float radius; };
++    std::vector<Span> carrySpans;
++    std::vector<Panel> carryPassage;
++    float carryApproachCm = 3.f, carryEaseCm = .7f, carryOpeningDeg = 20.f, carryRelease = .55f;
++
+ 	::engine::core::ConfigVec3 sashAnchorCm{ 18.5f, 23.77f, 78.86f };
+ 	::engine::core::ConfigVec3 sashCentreCm{ -4.996245f, 23.013865f, 103.001011f };
+ 	::engine::core::ConfigVec3 sashEndSiteCm{ 88.04f, 23.77f, 66.41f };
+@@ -524,6 +533,21 @@ struct GearPoseConfig {
+ 		add( lowCarriageFoldEnd );
+ 		add( neckCollarShare );
+ 		add( neckSkullShare );
++        add( carryApproachCm );
++        add( carryEaseCm );
++        add( carryOpeningDeg );
++        add( carryRelease );
++        add( uint64_t( carrySpans.size() ) );
++        for ( const auto& span : carrySpans ) {
++            for ( int i : { 0, 1, 2 } ) add( span.a[i] );
++            for ( int i : { 0, 1, 2 } ) add( span.b[i] );
++            add( span.radius );
++        }
++        add( uint64_t( carryPassage.size() ) );
++        for ( const auto& panel : carryPassage ) {
++            for ( int i : { 0, 1, 2 } ) add( panel.centre[i] );
++            add( panel.radius );
++        }
+ 		add( lowShieldHold );
+ 		add( lowGripTiltDeg );
+ 		add( kneeRadiusCm );
+@@ -540,6 +564,19 @@ struct GearPoseConfig {
+ 		::engine::core::ConfigReader r( obj, filePath );
+ 		(void)r.requireSchemaVersion( 1u );
+ 		GearPoseConfig cfg{};
++        cfg.carryApproachCm = r.requireFloat( "carry_approach_cm", 0.f, 25.f );
++        cfg.carryEaseCm = r.requireFloat( "carry_ease_cm", 0.f, 15.f );
++        cfg.carryRelease = r.requireFloat( "carry_release", std::numeric_limits<float>::epsilon(), 1.f );
++        cfg.carryOpeningDeg = r.requireFloat( "carry_opening_deg", 0.f, 90.f );
++        r.requireObjectArray( "carry_spans", 1, cfg.carrySpans.max_size(), [&]( size_t, auto& item ) {
++            cfg.carrySpans.push_back( Span{ item.requireVec3( "a_cm", -200.f, 200.f ),
++                                            item.requireVec3( "b_cm", -200.f, 200.f ),
++                                            item.requireFloat( "radius_cm", .01f, 100.f ) } );
++        } );
++        r.requireObjectArray( "carry_passage", 1, cfg.carryPassage.max_size(), [&]( size_t, auto& item ) {
++            cfg.carryPassage.push_back( Panel{ item.requireVec3( "centre_cm", -200.f, 200.f ),
++                                               item.requireFloat( "radius_cm", .01f, 100.f ) } );
++        } );
+ 		cfg.sashAnchorCm = r.requireVec3( "sash_anchor_cm", -200.f, 200.f );
+ 		cfg.sashCentreCm = r.requireVec3( "sash_centre_cm", -200.f, 200.f );
+ 		cfg.sashEndSiteCm = r.requireVec3( "sash_end_site_cm", -200.f, 200.f );
+diff --git a/After/OrraMetal/Game/Config/Characters/Locomotion/carry_fit_config.json b/After/OrraMetal/Game/Config/Characters/Locomotion/carry_fit_config.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..8029765f90e61d073df822e9d7b8577175fb16f7
+--- /dev/null
++++ b/After/OrraMetal/Game/Config/Characters/Locomotion/carry_fit_config.json
+@@ -0,0 +1,5 @@
++{
++  "schema_version": 1,
++  "sash_stations_cm": [-15.3, -2.6, 7.0],
++  "guard_stations_cm": [-3.0, 3.0]
++}
+diff --git a/Before/OrraMetal/Game/Config/Characters/Locomotion/gear_pose_config.json b/After/OrraMetal/Game/Config/Characters/Locomotion/gear_pose_config.json
+index ace82fffcc70b32188c44177ff6cbda9038e7529..e67a2c484b18079192be6dbeeaaa919e379c9cd7 100644
+--- a/Before/OrraMetal/Game/Config/Characters/Locomotion/gear_pose_config.json
++++ b/After/OrraMetal/Game/Config/Characters/Locomotion/gear_pose_config.json
+@@ -29,6 +29,25 @@
+   "low_carriage_fold_end": 0.79,
+   "neck_collar_share": 0.39,
+   "neck_skull_share": 0.61,
++  "carry_approach_cm": 3.0,
++  "carry_ease_cm": 0.7,
++  "carry_opening_deg": 20.0,
++  "carry_release": 0.55,
++  "carry_spans": [
++    {"a_cm": [1.77464807, 23.4512634, 81.59935], "b_cm": [1.79576075, 24.0994473, 81.5895538], "radius_cm": 2.50732589},
++    {"a_cm": [3.13987637, 23.6885643, 81.2680969], "b_cm": [16.4609928, 23.8013763, 78.9720764], "radius_cm": 1.73940206},
++    {"a_cm": [17.5260792, 23.949194, 71.6197128], "b_cm": [17.561758, 24.3429909, 75.7187195], "radius_cm": 2.71756268},
++    {"a_cm": [18.8560524, 23.8913631, 78.5598373], "b_cm": [24.873621, 23.8229847, 77.5351486], "radius_cm": 3.60546255},
++    {"a_cm": [18.507576, 23.325285, 82.6179123], "b_cm": [19.8571548, 23.5941544, 85.429512], "radius_cm": 2.83307862},
++    {"a_cm": [23.3078365, 23.7729549, 77.6307907], "b_cm": [85.8587265, 23.773035, 66.8560791], "radius_cm": 2.37359571}
++  ],
++  "carry_passage": [
++    {"centre_cm": [-4.0, 12.2, -9.0], "radius_cm": 19.0},
++    {"centre_cm": [-10.5, 21.85, -22.0], "radius_cm": 12.6},
++    {"centre_cm": [-12.0, 18.0, -46.0], "radius_cm": 25.0},
++    {"centre_cm": [15.6, 10.36, -13.6], "radius_cm": 26.0},
++    {"centre_cm": [1.7, 18.65, -20.0], "radius_cm": 16.0}
++  ],
+   "low_grip_tilt_deg": 0.0,
+   "low_shield_hold": 0.8,
+   "knee_radius_cm": 6.8,
+diff --git a/Before/OrraMetal/Makefile b/After/OrraMetal/Makefile
+index 2366c19c065716bc7892dc4e526f33b6548535a3..c1b5c5af365e43d3ec63335685b72b4eab7a417c 100644
+--- a/Before/OrraMetal/Makefile
++++ b/After/OrraMetal/Makefile
+@@ -40,7 +40,7 @@ TEST_NAMES += RedemptionTest ResidentCampaignTest ResidentDigestTest ResidentReu
+ TEST_NAMES += ArmEffortTest
+ TEST_NAMES += ContactContinuityTest ContactStampTest MarkExpiryTest ResidentMarkClockTest ResidentMarkSleepTest WriteRevisionTest
+ TEST_NAMES += ReceiverSeamTest
+-TEST_NAMES += CrouchTest RecoveryStepTest CervicalTest JointEnvelopeTest SideClearanceTest
++TEST_NAMES += CrouchTest RecoveryStepTest CervicalTest JointEnvelopeTest SideClearanceTest CarryFit
+ TEST_NAMES += WaterEquationTest LiquidPropertiesTest LiquidBindingTest WaveModesTest EnthalpyTest BasinExchangeTest
+ TEST_NAMES += LaminaTest ImmersionTest
+ TEST_NAMES += ScalpTest ArmResponseTest VisualIntentTest MovementTest VoluntaryTest TraversalGripTest TransferContactTest VisualResponseTest SupportStepTest MovementCoverageTest
+@@ -89,7 +89,7 @@ $(OUT)/TravelWitness $(OUT)/StormPortTest $(OUT)/HungIronTest $(OUT)/ReliefTest:
+ $(OUT)/BenchFloodTest $(OUT)/DrainContinuityTest $(OUT)/DrainageTest $(OUT)/HydraulicResolutionTest $(OUT)/RoofHeatTest $(OUT)/StormService $(OUT)/PavingSlotTest $(OUT)/PavementCatchmentTest $(OUT)/PavementContactTest $(OUT)/StreetDryTest $(OUT)/StreetInventoryTest: $(OUT)/City.o
+ $(OUT)/EnvironmentDriveTest: $(OUT)/Physics.o
+ $(OUT)/GuardWallTest: $(OUT)/Groom.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)
+-$(OUT)/EnvironmentDriveTest $(OUT)/ArrivalSurfaceTest $(OUT)/RestResumeTest $(OUT)/CrouchTest $(OUT)/RecoveryStepTest: $(OUT)/Groom.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)
++$(OUT)/EnvironmentDriveTest $(OUT)/ArrivalSurfaceTest $(OUT)/RestResumeTest $(OUT)/CrouchTest $(OUT)/RecoveryStepTest $(OUT)/CarryFit: $(OUT)/Groom.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)
+ 
+ $(OUT)/TreadBindingTest $(OUT)/PhysicsTest $(OUT)/DriveTest: $(OUT)/Physics.o $(OUT)/Rig.o $(OUT)/Nell.o $(OUT)/Lids.o $(ENCOUNTER_OBJECTS)
+ 
+diff --git a/After/OrraMetal/tests/CarryFit.cpp b/After/OrraMetal/tests/CarryFit.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..178fb6333dc19f04742353977d3b00bbe9718817
+--- /dev/null
++++ b/After/OrraMetal/tests/CarryFit.cpp
+@@ -0,0 +1,126 @@
++// Cook the actual fitted object's six material regions in the authored
++// grip frame. Every triangle belongs to one convex span, including the
++// guard trim, the reverse gem, and faces crossing a boundary.
++#include "Game/Characters/Nell/CharacterSetup.hpp"
++#include "Game/Characters/Nell/Nell.hpp"
++#include "Game/Combat/ReceivingSkin.hpp"
++#include "Game/Runtime/ProjectConfig.hpp"
++#include "Engine/Geometry/ColliderFitter.hpp"
++#include <cstdio>
++#include <iostream>
++#include <iomanip>
++
++namespace {
++using engine::core::V3;
++struct CarryFit {
++    std::array<float, 3> splits;
++    std::array<float, 2> guard;
++    static engine::core::ConfigResult<CarryFit> fromConfig( const engine::core::ConfigObject& obj, std::string_view file ) {
++        using namespace engine::core;
++        ConfigReader r( obj, file );
++        (void)r.requireSchemaVersion( 1u );
++        CarryFit cfg{};
++        r.requireFloatArray( "sash_stations_cm", cfg.splits, -200.f, 200.f );
++        r.requireFloatArray( "guard_stations_cm", cfg.guard, -200.f, 200.f );
++        if ( !( cfg.splits[0] < cfg.splits[1] && cfg.splits[1] < cfg.splits[2] ) )
++            r.fail( ConfigErrorCode::RangeViolation, "sash_stations_cm", "Stations must increase along the blade" );
++        if ( !( cfg.guard[0] < 0 && cfg.guard[1] > 0 ) )
++            r.fail( ConfigErrorCode::RangeViolation, "guard_stations_cm", "Both quillons must be present" );
++        if ( auto st = r.finishStrict(); !st )
++            return configErr<CarryFit>( std::move( st ).error() );
++        return configOk<CarryFit>( cfg );
++    }
++    size_t station( float x, float z ) const {
++        if ( x < splits[0] ) return 0;
++        if ( x < splits[1] ) return 1;
++        if ( x >= splits[2] ) return 5;
++        return z < guard[0] ? 2 : z >= guard[1] ? 4 : 3;
++    }
++};
++auto column( engine::core::ConfigVec3 v ) { return V3{ v.x, v.y, v.z }; }
++void array( V3 p ) {
++    std::cout << "[" << p.x << ", " << p.y << ", " << p.z << "]";
++}
++} // namespace
++int main( int argc, char** argv ) try {
++    const bool emit = argc == 2 && std::string_view( argv[1] ) == "--emit";
++    if ( argc > 1 && !emit )
++        throw std::runtime_error( "Usage: CarryFit [--emit]" );
++    auto reg = game::orra::runtime::projectRegistry();
++    using engine::core::requireConfigOrThrow;
++    using engine::geometry::ColliderFitterConfig;
++    const auto& settings = *requireConfigOrThrow( ColliderFitterConfig::loadDefaultConfig( *reg ) );
++    const auto& bands = *requireConfigOrThrow( reg->loadGame<CarryFit>( "Characters/Locomotion/CarryFit" ) );
++    const auto& rig = *requireConfigOrThrow( reg->loadGame<orra::CharacterSetup::Fittings>( "Characters/Locomotion/GearPose" ) );
++    const auto bind = column( rig.sashAnchorCm );
++    const auto axis = simd_normalize( column( rig.sashEndSiteCm ) - bind );
++    const auto up = simd_normalize( simd_cross( axis, V3{ 0, 1, 0 } ) );
++    if ( !std::isfinite( simd_length( up ) ) )
++        throw std::runtime_error( "The bind axis does not define the guard" );
++    auto actor = std::make_shared<orra::Nell>();
++    actor->load();
++    orra::EyeStudy eyes;
++    eyes.baseline = actor->prepareEyes( &eyes );
++    auto fitted = orra::combat::ReceivingSkin::fit( actor );
++    std::array<std::vector<V3>, 6> bins;
++    for ( const auto& f : fitted->faces ) {
++        if ( f.site != orra::anatomy::Carried ) continue;
++        const auto a = fitted->bind( f.v[0] ), b = fitted->bind( f.v[1] ), c = fitted->bind( f.v[2] );
++        const auto offset = ( a + b + c ) / 3.f - bind;
++        const auto i = bands.station( simd_dot( offset, axis ), simd_dot( offset, up ) );
++        bins[i].insert( bins[i].end(), { a, b, c } );
++    }
++    // The compositor consumes cooked spans. Catch an edited scene,
++    // unbound module, or missing end of the guard at content build time.
++    if ( !emit && rig.carrySpans.size() != bins.size() )
++        throw std::runtime_error( "Carry regions and registered spans disagree" );
++    size_t corners = 0;
++    if ( emit ) std::cout << std::setprecision( std::numeric_limits<float>::max_digits10 ) << "{\"carry_spans\":[\n";
++    for ( size_t i = 0; i < bins.size(); ++i ) {
++        auto& pts = bins[i];
++        if ( pts.size() < settings.minVerticesPerBone )
++            throw std::runtime_error( "Missing a region in the carried mesh" );
++        auto result = engine::geometry::fitCapsulePca( pts, settings.capsuleRadiusPaddingCm,
++                                                        settings.jacobiMaxIterations, settings.minColliderExtentCm );
++        if ( !result ) throw std::runtime_error( "Could not fit the registered object" );
++        const auto& span = result.value();
++        const auto a = span.pointA, b = span.pointB, ab = b - a;
++        float outer = 0;
++        for ( auto v : pts ) {
++            const auto u = v - a;
++            const auto d = simd_dot( ab, ab );
++            const auto pos = d > 0 ? std::clamp( simd_dot( ab, u ) / d, 0.f, 1.f ) : 0.f;
++            const auto radial = simd_length( u - ab * pos );
++            if ( !( radial <= span.radius + std::numeric_limits<float>::epsilon() * simd_length( v ) ) )
++                throw std::runtime_error( "Incomplete coverage" );
++            outer = std::max( outer, radial );
++        }
++        if ( !emit ) {
++            const auto& entry = rig.carrySpans[i];
++            const auto ca = column( entry.a ), cb = column( entry.b );
++            // Both orientations describe the same segment. Compare in
++            // centimetres using the precision of the uploaded endpoints.
++            const float err = 8.f * std::numeric_limits<float>::epsilon() *
++                              std::max( { 1.f, simd_length( a ), simd_length( b ), span.radius } );
++            const auto same = [&]( V3 x, V3 y ) {
++                return simd_length( x - a ) <= err && simd_length( y - b ) <= err;
++            };
++            if ( ( !same( ca, cb ) && !same( cb, ca ) ) || std::abs( entry.radius - span.radius ) > err )
++                throw std::runtime_error( "Carry profile does not match the installed mesh at span " + std::to_string( i ) );
++        }
++        corners += pts.size();
++        std::cerr << "span " << i << " corners " << pts.size() << " max " << outer << " cm reserve " << span.radius - outer << "\n";
++        if ( !emit ) continue;
++        std::cout << ( i ? ", " : "" ) << "{\"a_cm\":";
++        array( a );
++        std::cout << ",\"b_cm\":";
++        array( b );
++        std::cout << ",\"radius_cm\":" << span.radius << "}\n";
++    }
++    if ( emit ) std::cout << "]}\n";
++    std::cerr << corners << " carried corners\n";
++    return 0;
++} catch ( const std::exception& e ) {
++    std::cerr << "Carry fit refused. " << e.what() << '\n';
++    return 1;
++}
+diff --git a/Before/OrraMetal/tests/SideClearanceTest.cpp b/After/OrraMetal/tests/SideClearanceTest.cpp
+index f864cf24066d74118b2cbebd5f3d8732b0610e2f..e232a0bf8c25ea1e731dac15e2ab83b6b258f652 100644
+--- a/Before/OrraMetal/tests/SideClearanceTest.cpp
++++ b/After/OrraMetal/tests/SideClearanceTest.cpp
+@@ -40,5 +40,33 @@ int main(){
+     if(v.outward(1.)!=0.)return 7;
+     try{v.include({},{},0.);return 8;}catch(const std::invalid_argument&){}
+     try{(void)v.outward(-1.);return 9;}catch(const std::invalid_argument&){}
++    // A long guard can touch with both ends clear. Starting from a
++    // known tangent angle, derive the offset in the socket frame.
++    double worst = 0.;
++    for ( int i = 1; i <= 24; ++i ) {
++        const auto target = i * .0125;
++        const double drop = 38. + i, radius = 4. + .2 * i;
++        const double rise = drop * ( 1. - std::cos( target ) );
++        const double middle = drop * std::sin( target ) - radius + .5 * rise * rise / radius;
++        const auto cross = [&]( double theta ) {
++            Path obstacle;
++            const auto dz = drop * ( 1. - std::cos( theta ) );
++            const auto du = drop * std::sin( theta ) - middle;
++            obstacle.include( {du, -48., dz}, {du, 48., dz}, radius );
++            return obstacle;
++        };
++        const auto arc = Path::opening( 0., .45, cross );
++        if ( std::abs( arc - target ) > std::numeric_limits<float>::epsilon() || cross(arc).peak > 1.e-10 ) return 10;
++        if ( Path::opening( 0., target * .5, cross ) != target * .5 ) return 11;
++        if ( Path::opening( 0., 0., cross ) != 0. ) return 12;
++        if ( Path::opening( 3., .45, cross ) < arc ) return 13;
++        worst = std::max( worst, std::abs( arc - target ) );
++    }
++    const auto empty = [](double) { return Path{}; };
++    if ( Path::opening( 1., .5, empty ) != 0. ) return 14;
++    try { (void)Path::opening( 0., -1., empty ); return 15; } catch (const std::invalid_argument&) {}
++    try { (void)Path::opening( -1., .5, empty ); return 16; } catch (const std::invalid_argument&) {}
++    try { (void)Path::opening( 0., std::numeric_limits<double>::infinity(), empty ); return 17; } catch (const std::invalid_argument&) {}
++    std::printf("24 rotating centres, worst arc difference %.8g rad\n",worst);
+     std::printf("%zu points, %zu endpoint-only misses, max length error %.5g\n",checked,naive,most);
+ }

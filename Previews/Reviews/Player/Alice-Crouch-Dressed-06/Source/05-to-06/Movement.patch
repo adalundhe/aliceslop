@@ -1,0 +1,21 @@
+diff --git a/Before/OrraMetal/Game/Characters/Locomotion/Brace.inl b/After/OrraMetal/Game/Characters/Locomotion/Brace.inl
+index e15037c805c03eb3f169e42e5e3250976f856f6b..f8a5cd44453a684e5e87d2b2f57470794e18fb28 100644
+--- a/Before/OrraMetal/Game/Characters/Locomotion/Brace.inl
++++ b/After/OrraMetal/Game/Characters/Locomotion/Brace.inl
+@@ -339,11 +339,11 @@ std::optional<ArmReach::Pose> reach( const M4 ( &bone )[18], int side, float mob
+ 	const double inner = std::max( 0., double( posture.reachInnerMinCm ) - r );
+ 	double distance =
+ 		r - out + out / std::hypot( 1., out / zone ) + inner - inner / std::hypot( 1., inner / 4.8 );
+-	// Keep the exact incoming wrist until the new constraint owns it.
+-	if ( task > 0.f ) {
+-		double mix = unit( ( task + pull + fold + carryLoad + fan ) / .17f );
+-		distance = std::min( a + b - .001, r + mix * ( distance - r ) );
+-	}
++	// Even a tiny change in attention can wake the arm solve.
++	// Bring the reach limit in with the actual demand, including
++	// passive support. Keep the original wrist at zero demand.
++	const double recruit = unit( ( task + pull + fold + carryLoad + fan + offer + shrug ) / .17f );
++	distance = std::min( a + b - .001, r + recruit * ( distance - r ) );
+ 	tip = raised + ray * distance;
+ 	double projection = ( a * a - b * b + distance * distance ) / ( 2. * distance );
+ 	auto base = ( w - s ).GetSafeNormal();

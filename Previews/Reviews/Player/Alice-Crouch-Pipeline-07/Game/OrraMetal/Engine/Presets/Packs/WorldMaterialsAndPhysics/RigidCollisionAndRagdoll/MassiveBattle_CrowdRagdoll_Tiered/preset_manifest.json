@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/MassiveBattle_CrowdRagdoll_Tiered",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Massive Battle 1,024-Pool Tiered Crowd Ragdolls",
+  "summary": "Large-scale siege and pitched-battle crowd ragdoll budget: 1,024 pooled ragdolls dynamically tiered into 96 full-anatomy Tier-0 heroes (<30 m) and 512 simplified 8-bone Tier-1 bodies (<95 m), NEON SIMD screening, single-substep fast solving, and rapid 0.22 s sleep settling.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "ragdoll",
+    "crowd",
+    "battle",
+    "tiered-lod",
+    "simd",
+    "scale"
+  ],
+  "overridden_modules": [
+    "Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.json",
+    "Physics/Ragdoll/Frontier/pose_matched_get_up_and_crowd_config.json",
+    "Physics/Ragdoll/articulated_ragdoll_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (up to 608 live tiered ragdolls parallelized across all P/E cores)",
+    "gpu_impact": "negligible",
+    "memory_impact": "medium (1024-entry ragdoll pool)",
+    "notes": "Pairs with Subsystems/AI/HighDensity_ORCA_Crowd and DenseDebris_131K_GpuCollision for epic siege battles at 60 fps."
+  }
+}

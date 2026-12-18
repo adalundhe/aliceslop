@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "default_max_manifold_points": 4,
+  "axis_relative_bias": 0.98,
+  "axis_absolute_bias_cm": 0.001,
+  "coplanar_merge_cos": 0.9999,
+  "speculative_margin_cm": 0.015
+}

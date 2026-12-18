@@ -1,0 +1,27 @@
+# Bell Street · Moving light
+
+[Open the offline comparison](Walk.html) for two 1280 × 720 takes. Frame 125 matches the [reference at left](Locate/run.Las3gR/pair.png) with a fitted scale of 0.9993 and brightness correlation of 0.99885. The rectangle spans columns 336–496 and rows 195–271. We followed [the paving beyond the post](Locate/run.Las3gR/frames.csv) for measurement. Playback uses the native images with no brightness adjustment.
+
+## What moved
+
+The street was dry. The laid stones received sky and lamp reflections. The water pass had no film to trace there. The Frontier camera made additional images of the lamp through fixed diagonal reads at 14% of the image dimensions. The original [reflection](Inspect/reflections.png) and [roughness](Inspect/roughness.png) draws precede that camera pass. The first long diagnostic exceeded the optional per-stage profiler ring. We repeated the diagnostic without the per-stage clock and kept all command submission measurements.
+
+At frame 125 the original lamp was at (220.57, 148.62). The old shader predicted a copy at (399.77, 249.42). Subtracting an otherwise identical session with glare disabled found its centre within one pixel there. [Original](Feather-glare.csv) and [revised](Scatter-glare.csv) each cover all 180 pictures relative to that same disabled session. Maximum red difference fell from 25 to 1 in the tracked region at the matched picture. There were 320 pixels more than four red levels above the control before and none afterwards. The maximum positive luma difference stayed within one code value at the displaced lamp in every new frame.
+
+The revised lens measures highlight energy on a sensor grid and integrates it along both axes before compositing. It preserves the coating reflections. The [before and after crops](Light/strip-0125.png) are stacked above four times their signed RGB difference relative to grey 128. The earlier [diagnostic](Glare/Light/strip-0125.png) disabled glare. The correction keeps it enabled with the original 1663/79 flags. The game requested 49 render and 37 compute states. All 86 hit the warm archive with zero fallbacks.
+
+## What remains
+
+Across [179 registered transitions](Track.log), the 95th percentile of residual display luma fell from 1.8607 to 1.1660. Mean residual fell from 1.0915 to 0.9583. Detail stayed at 1.15. The view has nearly stopped by frame 125. Over frames 113–137 the residual was nearly unchanged at 0.9165 and 0.9152. For the stationary test the 95th percentile rose from 1.1451 to 1.1614. Sensor noise, surface detail and a separate distant contrast boundary remain.
+
+The [window](street-source.log) presented 50 of 52 submitted frames in three seconds. Median interval was 54.167 ms and p95 was 70.833 ms. All 360 recorded ticks match the earlier walk, including state and camera. Submitted BGRA, decoded video and decoded sound matched the replay. The [recording proof](street-again.proof) covers 180 pictures at 60 Hz and 144,000 stereo sample frames. The [three launches](GPU.tsv) used 443 GPU submissions totaling 26,416.105 ms. Times can overlap. The older 432 submissions totaled 31,618.528 ms. Concurrent machine activity and different presentation counts prevent attributing the time difference to the glare pass.
+
+The [ramp](Ramp/After.log) and [long paving footprint](Span/After.log) changes are separate experiments. Neither change is in these pictures. The ramp tests linear light, signed depth and history validity. The second test uses diagnostic plates on the real courses. All 576 close samples held. The far fixture improved at the cost of up to nine evaluations per footprint. Wet surfaces and the cost on actual geometry remain unverified.
+
+## Direct camera checks
+
+The [original Metal test](Optical/Red.log) detected the duplicate source. The [first revision](Optical/Green.log) passed the impulse check and stopped on an obsolete count of four lens programs. The [updated test](Optical/CinemaCameraFrontierTest.mm) expects six, including measurement and integration. The sensor still uses five. On the [survey camera](Optical/SurveyTest.log) the measured energy was 98.14% of the input and the centroid was within 0.07 pixel. On the [Studio trial](Optical/HostTest.log) it was 98.85%, within 0.055 pixel. Neither camera met the separate 0.50 ms median budget for the complete 4K pass on this run. The survey version took 0.777 ms and the Studio trial took 0.507 ms. The timed test uses 24 warm draws, then twelve batches of four. The playback measurements above cover the complete game.
+
+## Independent motion test
+
+A [second comparison](Phase/Track.log) exercised the sample-position correction in the temporal resolve. Each comparison fits a common motion field to its own pair of takes. Its absolute measurements can therefore differ slightly from the glare comparison. Here the moving road's 95th percentile was 1.1696 with the existing resolve and 1.1696 with the experimental correction. The held result was 1.1614 for both. That change stays out of the shared game. [Input and replay checks](Phase/Pair2.log) cover all 360 ticks and 180 frames offscreen. The [three launches](Phase/GPU.log) used 466 GPU submissions totaling 26,753.8 ms, including diagnostic submissions. The [independent history test](Phase/volume.log) used seven submissions totaling 1.455 ms after isolating the temporal fragment from an unrelated skin shader in the private fixture.

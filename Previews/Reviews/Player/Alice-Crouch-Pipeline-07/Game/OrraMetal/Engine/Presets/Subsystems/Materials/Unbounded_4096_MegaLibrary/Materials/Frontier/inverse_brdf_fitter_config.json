@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "max_iterations": 120,
+  "coarse_start_iterations": 24,
+  "target_rmse": 0.0005,
+  "parallel_chunk_count": 128,
+  "energy_audit_theta_steps": 16,
+  "energy_audit_phi_steps": 32,
+  "enable_thin_film_search": true
+}

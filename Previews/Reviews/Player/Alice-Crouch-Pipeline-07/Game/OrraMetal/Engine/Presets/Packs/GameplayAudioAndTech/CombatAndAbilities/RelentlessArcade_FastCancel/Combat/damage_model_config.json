@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "solver": {
+    "default_global_damage_scale": 1.15,
+    "perfect_deflect_window_sec": 0.085,
+    "timed_parry_window_sec": 0.18
+  },
+  "stylization_presets": {
+    "cinematic_action": {
+      "hitstop_scale": 0.9,
+      "impulse_exaggeration": 1.55,
+      "stagger_arc_scale": 1.65
+    }
+  }
+}

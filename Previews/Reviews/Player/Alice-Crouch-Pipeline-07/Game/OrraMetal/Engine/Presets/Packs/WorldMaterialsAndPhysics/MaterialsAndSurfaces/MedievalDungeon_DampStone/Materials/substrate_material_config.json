@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "physics": {
+    "washburn_skin_depth_m": 0.024,
+    "porous_darken_power": 1.85
+  }
+}

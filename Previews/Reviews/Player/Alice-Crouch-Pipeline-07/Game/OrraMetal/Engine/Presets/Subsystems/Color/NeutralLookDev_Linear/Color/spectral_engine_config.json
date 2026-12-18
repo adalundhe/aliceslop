@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_illuminant": "cie_d65",
+  "default_uplift_space": "rec709_srgb",
+  "enable_fluorescence": false
+}

@@ -1,0 +1,49 @@
+{
+  "release": "66b4421d16ce752eafda4259324b0cd09c3b3b80c31fb8258c5765f969280d48",
+  "build": "6ab1996385dec515ac03ef29ada7873c992876a5cd1fbf162027fd659cccbabc",
+  "media": {
+    "crouch-pace": {
+      "movie": "7c27b1a8fc2fc2ec88a8b25917108d0b72c0fdbc212f11303c5314d29cf3d7dd",
+      "frames": 840,
+      "ticks": 1680,
+      "source": "9f63b73b379241b1c237ff1b6d963eb667ca7f1689502df0892d752023d4a7ac",
+      "take": "bc2c194f1c48b5124d666391e0c0bd1c96b47618e26742d8d88f95f0b3a26971",
+      "tape": "456f9a88382463d6f7cf4406699aae375964f7802410dc3fb21df4880fa0b5cb",
+      "events": {
+        "launched": 0,
+        "landed": 0,
+        "dashes": 0,
+        "gear": 0,
+        "space": []
+      },
+      "bytes": 87015968,
+      "live": false
+    },
+    "jump-up": {
+      "movie": "908a83d8c30313b2e98ccf4d2a24e968b4dd3cf9ebe143baebc26e0be4702060",
+      "frames": 300,
+      "ticks": 600,
+      "source": "23c5541f3cad656534628560341e9526ca8345837b0082e3c8bf109b1ef9a62c",
+      "take": "6bdd06dd26f7391e02b6db33fcab843652f26d79616751b1f47647d6a5f943c7",
+      "tape": "60cc9634612bf272d46a47808c375767fc04c864913bc53d43fd3a3f90dbbd40",
+      "events": {
+        "launched": 1,
+        "landed": 1,
+        "dashes": 0,
+        "gear": 0,
+        "space": [
+          138
+        ],
+        "takeoff": 192,
+        "touchdown": 243,
+        "apex": 217,
+        "peak_relative_cm": 20.757813453674316,
+        "floor_delta_cm": -1.715937614440918,
+        "flight_horizontal_cm": 0.0
+      },
+      "bytes": 31118427,
+      "live": true
+    }
+  },
+  "total_frames": 1140
+}

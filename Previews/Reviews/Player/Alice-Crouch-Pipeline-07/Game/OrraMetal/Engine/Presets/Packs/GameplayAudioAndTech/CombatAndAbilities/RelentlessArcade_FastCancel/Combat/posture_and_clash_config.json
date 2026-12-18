@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "base_posture_regen_per_sec": 26.0,
+  "posture_regen_delay_sec": 0.45,
+  "poise_regen_per_sec": 30.0,
+  "perfect_deflect_window_sec": 0.085,
+  "timed_parry_window_sec": 0.18,
+  "hitstop_min_time_scale": 0.12,
+  "hitstop_max_duration_sec": 0.11
+}

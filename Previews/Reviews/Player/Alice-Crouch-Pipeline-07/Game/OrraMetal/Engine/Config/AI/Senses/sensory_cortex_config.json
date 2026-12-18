@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "max_entities": 512,
+  "max_incoming_observations": 4096,
+  "belief_decay_rate_per_sec": 0.25,
+  "fusion_cluster_radius_m": 6.0,
+  "cross_modal_synergy_log_odds": 1.35,
+  "sight_bayes_weight": 1.25,
+  "hearing_bayes_weight": 0.95,
+  "smell_bayes_weight": 0.85,
+  "touch_bayes_weight": 1.15,
+  "taste_bayes_weight": 1.10,
+  "attention_decay_per_sec": 0.45,
+  "sight_focus_routing_gain": 0.90,
+  "overload_coincidence_window_sec": 0.65,
+  "overload_recovery_per_sec": 0.35,
+  "overload_confidence_penalty": 0.65,
+  "fire_fusion_max_distance_m": 12.0,
+  "parallel_min_entities": 32,
+  "max_fused_beliefs_per_entity": 4,
+  "max_obs_per_entity_per_tick": 8
+}

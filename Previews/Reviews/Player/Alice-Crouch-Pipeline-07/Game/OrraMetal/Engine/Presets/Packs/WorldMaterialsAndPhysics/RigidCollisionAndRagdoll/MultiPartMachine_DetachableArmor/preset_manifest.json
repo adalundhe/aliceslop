@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/MultiPartMachine_DetachableArmor",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Multi-Part Armored Machine & Detachable Plate Assemblies",
+  "summary": "Boss automatons, armored mechs, and war machines with breakable sub-assemblies: 512 assemblies x 48 detachable parts, 84% outer armor absorption, 3.25x exposed weakpoint multiplier, punchy 6.4 m/s pneumatic plate ejection, 4,500 Nm stiff Featherstone limb actuators, and hardened 2,200 MPa dentable steel plates.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "combat",
+    "part-break",
+    "armor",
+    "mech",
+    "machine",
+    "articulation"
+  ],
+  "overridden_modules": [
+    "Combat/part_break_system_config.json",
+    "Physics/Deformation/MultiScale/surface_dent_gouge_config.json",
+    "Physics/Rigid/Frontier/featherstone_articulation_config.json",
+    "Physics/Rigid/joints_config.json",
+    "World/Destruction/destruction_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (8-substep RK4 Featherstone + 48-part break assemblies + 128 debris islands)",
+    "gpu_impact": "low",
+    "memory_impact": "low-medium (512 assemblies & 1024 dent-tracked plates)",
+    "notes": "Pairs naturally with BattleScarred_GougedArmor and BrushedTitanium_SciFi for mechanical boss encounters."
+  }
+}

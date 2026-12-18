@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "super35_3perf",
+    "width_mm": 24.89,
+    "height_mm": 13.86,
+    "pixel_pitch_um": 6.48,
+    "base_iso": 800.0,
+    "dynamic_range_stops": 15.0,
+    "readout_time_ms": 6.9,
+    "shutter_readout_mode": "rolling"
+  },
+  "optics": {
+    "focal_length_mm": 28.0,
+    "min_focal_mm": 28.0,
+    "max_focal_mm": 28.0,
+    "focus_distance_m": 2.6,
+    "focus_breathing_strength": 0.55,
+    "aperture_fstop": 2.2,
+    "optical_transmission": 0.9,
+    "iris_blade_count": 7,
+    "iris_blade_curvature": 0.25,
+    "distortion_k1": -0.022,
+    "lateral_ca_strength": 0.3,
+    "natural_vignette_strength": 0.65,
+    "shutter_angle_deg": 180.0,
+    "iso": 800.0
+  }
+}

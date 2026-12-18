@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "enable_active_edge_clamping": true,
+  "flat_edge_cos_threshold": 0.9995,
+  "concave_height_epsilon_m": 1e-5,
+  "max_triangles_per_bvh_leaf": 4,
+  "bvh_traversal_stack_depth": 64,
+  "max_mesh_contacts": 8,
+  "max_sdf_contacts": 8,
+  "sdf_contact_margin_m": 0.002,
+  "sdf_normal_merge_cos": 0.92,
+  "fluid_density_kg_m3": 1000.0,
+  "gravity_mps2": 9.80665,
+  "normal_drag_coeff": 1.05,
+  "suction_drag_coeff": 0.45,
+  "skin_friction_coeff": 0.08,
+  "linear_viscous_drag": 0.35,
+  "added_mass_coeff": 0.5,
+  "angular_drag_coeff": 0.4
+}

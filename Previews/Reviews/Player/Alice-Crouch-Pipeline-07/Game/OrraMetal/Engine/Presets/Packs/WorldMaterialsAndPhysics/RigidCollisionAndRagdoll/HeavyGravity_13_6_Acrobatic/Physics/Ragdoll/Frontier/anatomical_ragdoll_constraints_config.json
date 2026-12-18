@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "gravity_mps2": -13.6,
+  "substeps_per_frame": 3,
+  "solver_iterations": 4
+}

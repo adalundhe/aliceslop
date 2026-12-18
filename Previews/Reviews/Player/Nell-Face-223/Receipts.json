@@ -1,0 +1,267 @@
+[
+  {
+    "scene": "Rain \u00b7 Front",
+    "frame": 179,
+    "recipe": [
+      "--yaw",
+      ".065",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "180",
+      "--capture-from",
+      "178",
+      "--rain-test"
+    ],
+    "xywh": [
+      1352,
+      164,
+      1192,
+      1598
+    ],
+    "state": "b5c294c18a2415f947aa7703dea77bd76717c8407bccbd8ba345c96153166e50",
+    "A": {
+      "build": "a02728f136bfb388e3940bde16642324553a271bbe30f5c63a4f982aec6b1be1",
+      "tape": "c520900e6943e51025dad00ea3967ce288a1dc8f8ef6e43118901349ca8f136e",
+      "manifest": "421ea797a2b3bdebbe66d5991fa425ac9f14ad36b06f35ae9bf887e7fd51ef6f",
+      "sha": {
+        "rgb": "96d00a33e37ba8a5b75d7826472b713718f6aa93b92c22b5f36b0447cfeac91c",
+        "png": "b86772e571b9a6a53ca9c878c5ca1acb44fcf559781be9bb438d28c79f30ffc7"
+      }
+    },
+    "B": {
+      "build": "2992b9ebea62c05e03c912e54d77d195c165cf25d9f705214170a6a2d5a054ff",
+      "tape": "c0f0710b53dfba254c7c025c96449a234a27427e6f38290daa1ab1addee59ce0",
+      "manifest": "aca2ad37a28b1a122c3f6c43d760e079417e139fb36971f629cd1d7f4a84c8ff",
+      "sha": {
+        "rgb": "0c773bfa3359f6d95ddfb210e0c915ae32628637ccc084f07fd710e64b761c49",
+        "png": "df7a94ce7edc019ecc7c300e869154f794752dc57557415e16c4217f2c3a803f"
+      }
+    }
+  },
+  {
+    "scene": "Rain \u00b7 Front",
+    "frame": 179,
+    "recipe": [
+      "--yaw",
+      ".065",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "180",
+      "--capture-from",
+      "178",
+      "--rain-test"
+    ],
+    "xywh": [
+      1880,
+      635,
+      503,
+      350
+    ],
+    "state": "b5c294c18a2415f947aa7703dea77bd76717c8407bccbd8ba345c96153166e50",
+    "A": {
+      "build": "a02728f136bfb388e3940bde16642324553a271bbe30f5c63a4f982aec6b1be1",
+      "tape": "c520900e6943e51025dad00ea3967ce288a1dc8f8ef6e43118901349ca8f136e",
+      "manifest": "421ea797a2b3bdebbe66d5991fa425ac9f14ad36b06f35ae9bf887e7fd51ef6f",
+      "sha": {
+        "rgb": "3b5e03b5b58668f3d558baba647edf0c6b22cf8229d7b06ef3e67d94600b0984",
+        "png": "a352b42d33a357ecae2d5922b695c6dbab8c07a7b5715dea584b79626842814e"
+      }
+    },
+    "B": {
+      "build": "2992b9ebea62c05e03c912e54d77d195c165cf25d9f705214170a6a2d5a054ff",
+      "tape": "c0f0710b53dfba254c7c025c96449a234a27427e6f38290daa1ab1addee59ce0",
+      "manifest": "aca2ad37a28b1a122c3f6c43d760e079417e139fb36971f629cd1d7f4a84c8ff",
+      "sha": {
+        "rgb": "8b0a01768ae1a026b28122876bab9cfdad37320b5f4d1ee316bd27650c91b92e",
+        "png": "07c52ff50ac151529800f413166e262048308d27ee0602be9a62534658c1fb65"
+      }
+    }
+  },
+  {
+    "scene": "Rain \u00b7 Front",
+    "frame": 179,
+    "recipe": [
+      "--yaw",
+      ".065",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "180",
+      "--capture-from",
+      "178",
+      "--rain-test"
+    ],
+    "xywh": [
+      1540,
+      250,
+      860,
+      372
+    ],
+    "state": "b5c294c18a2415f947aa7703dea77bd76717c8407bccbd8ba345c96153166e50",
+    "A": {
+      "build": "a02728f136bfb388e3940bde16642324553a271bbe30f5c63a4f982aec6b1be1",
+      "tape": "c520900e6943e51025dad00ea3967ce288a1dc8f8ef6e43118901349ca8f136e",
+      "manifest": "421ea797a2b3bdebbe66d5991fa425ac9f14ad36b06f35ae9bf887e7fd51ef6f",
+      "sha": {
+        "rgb": "be424d3f7c7caeb4790ed698dff95607027a4f21f32f0e907b30ecea0cfa4c36",
+        "png": "eecdae275e9e46a2a72e19038ca39504a4a7067a1a59fd255c5e2ea6f3e33a51"
+      }
+    },
+    "B": {
+      "build": "2992b9ebea62c05e03c912e54d77d195c165cf25d9f705214170a6a2d5a054ff",
+      "tape": "c0f0710b53dfba254c7c025c96449a234a27427e6f38290daa1ab1addee59ce0",
+      "manifest": "aca2ad37a28b1a122c3f6c43d760e079417e139fb36971f629cd1d7f4a84c8ff",
+      "sha": {
+        "rgb": "67d219208fdf3ad47495f5b519836d8ba0c9943cc97a49a594dedebe0815e132",
+        "png": "ce29c3b6b4900de407ef3c0c037ffc6b7bb5023706ed14aee93557f605af71a9"
+      }
+    }
+  },
+  {
+    "scene": "Rain \u00b7 Front",
+    "frame": 179,
+    "recipe": [
+      "--yaw",
+      ".065",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "180",
+      "--capture-from",
+      "178",
+      "--rain-test"
+    ],
+    "xywh": [
+      1696,
+      1140,
+      512,
+      242
+    ],
+    "state": "b5c294c18a2415f947aa7703dea77bd76717c8407bccbd8ba345c96153166e50",
+    "A": {
+      "build": "a02728f136bfb388e3940bde16642324553a271bbe30f5c63a4f982aec6b1be1",
+      "tape": "c520900e6943e51025dad00ea3967ce288a1dc8f8ef6e43118901349ca8f136e",
+      "manifest": "421ea797a2b3bdebbe66d5991fa425ac9f14ad36b06f35ae9bf887e7fd51ef6f",
+      "sha": {
+        "rgb": "88c3d9f06c1c77493116ee1b536b529a93ae09b0f36fc3a719e46214a82e5864",
+        "png": "6182f05fa9a715f1bc054fa7546ecff7885669f18d71b7c3d092580de16a033f"
+      }
+    },
+    "B": {
+      "build": "2992b9ebea62c05e03c912e54d77d195c165cf25d9f705214170a6a2d5a054ff",
+      "tape": "c0f0710b53dfba254c7c025c96449a234a27427e6f38290daa1ab1addee59ce0",
+      "manifest": "aca2ad37a28b1a122c3f6c43d760e079417e139fb36971f629cd1d7f4a84c8ff",
+      "sha": {
+        "rgb": "9523812f517eafa4d98d6e9d2e8c5cb8311278b803d1b8f6f90a48b989542713",
+        "png": "5f9a530f669dfb4614efb5f53e565f26494f0758938a633b6cbbd2830a7a6792"
+      }
+    }
+  },
+  {
+    "scene": "Rain \u00b7 Front",
+    "frame": 179,
+    "recipe": [
+      "--yaw",
+      ".065",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "180",
+      "--capture-from",
+      "178",
+      "--rain-test"
+    ],
+    "xywh": [
+      2010,
+      1063,
+      364,
+      446
+    ],
+    "state": "b5c294c18a2415f947aa7703dea77bd76717c8407bccbd8ba345c96153166e50",
+    "A": {
+      "build": "a02728f136bfb388e3940bde16642324553a271bbe30f5c63a4f982aec6b1be1",
+      "tape": "c520900e6943e51025dad00ea3967ce288a1dc8f8ef6e43118901349ca8f136e",
+      "manifest": "421ea797a2b3bdebbe66d5991fa425ac9f14ad36b06f35ae9bf887e7fd51ef6f",
+      "sha": {
+        "rgb": "6ca3fbf516a0fc64859342807ae4a09d11c4a4450bc17c92af7c52c619bc3a1b",
+        "png": "d7f9ac13712e732e9ff7347d155c83fe52eb9eff1e5c98346de82f953f1955db"
+      }
+    },
+    "B": {
+      "build": "2992b9ebea62c05e03c912e54d77d195c165cf25d9f705214170a6a2d5a054ff",
+      "tape": "c0f0710b53dfba254c7c025c96449a234a27427e6f38290daa1ab1addee59ce0",
+      "manifest": "aca2ad37a28b1a122c3f6c43d760e079417e139fb36971f629cd1d7f4a84c8ff",
+      "sha": {
+        "rgb": "16ba5efa2f462e6dd2f5f197503216feb9b26f8b5a79ce67b2681c63a3f68dac",
+        "png": "63fc86113bcdde7980a1d6b4ac19939d69a7a3fbae07e51be2f5b2a27556ac9e"
+      }
+    }
+  },
+  {
+    "scene": "Daylight \u00b7 Profile",
+    "frame": 12,
+    "recipe": [
+      "--yaw",
+      "-.79",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "13",
+      "--capture-from",
+      "11",
+      "--climate",
+      "2264"
+    ],
+    "xywh": [
+      1964,
+      944,
+      876,
+      724
+    ],
+    "state": "4b86ba93c2b9ee9376ddcc5d079cc683e9b7fa40f17c465f24e4f9d15812386b",
+    "A": {
+      "build": "b289fe9726ea2df772990151ca8e38993f1c1d252073336286e745cc811b4081",
+      "tape": "c3bbb6b5e86013c87b76f29cfebf5c1e83f841c952314b25ce43f72d034fed77",
+      "manifest": "0264d902cd9ddc6e10ea83bd5328cd8d2418155d081fa395464e9519967c6519",
+      "sha": {
+        "rgb": "7a41783a4b15f60cfdbfb8d54e86de7495c9be4f74b780ec126c2a151f2c39f8",
+        "png": "a05d580f7596b226d30aa27fd36baa8c500c49d9d10e0bd8b2e8cc22242def24"
+      }
+    },
+    "B": {
+      "build": "2992b9ebea62c05e03c912e54d77d195c165cf25d9f705214170a6a2d5a054ff",
+      "tape": "07cb9e927be8280fe04f7665b94c06d29779f9bb7aa218422f3c46ec95b84c6e",
+      "manifest": "a30d871f98fb78e55f2bad95809025c1a43ed3a00d8071d5a361bfccc6fe81e5",
+      "sha": {
+        "rgb": "0682044f88e6bfe6626c09a40de1a1009cab13ea7e863b8922423f84171a7336",
+        "png": "c7b1a49ae806dbaf6703b39a7c72153a4343636c5fa0f5a346cb5f39c29c0090"
+      }
+    }
+  }
+]

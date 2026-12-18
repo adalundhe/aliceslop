@@ -1,0 +1,28 @@
+{
+  "assets": 63,
+  "gpu": "Apple M5 Max",
+  "height": 2160,
+  "manifest_sha256": "ed22f1878eda0a7b61ae237a2dd736d2731cbc0f2fdd731454829e849495b392",
+  "options": [
+    "--traverse",
+    "--climate",
+    "104",
+    "--site",
+    "9",
+    "--width",
+    "3840",
+    "--frames",
+    "9",
+    "--capture-from",
+    "8",
+    "--rays",
+    "software",
+    "--profile"
+  ],
+  "pictures": 9,
+  "pngs": 1,
+  "ray_mode": "software",
+  "receipt": "Saint Orra build 62c041187177b0bc1ccc6a8681b71a102c0c6b8388baf1433cd5f3cea36e0b03 shot d89220274ef1cdad8911ce12229789b4996c0dd543c318e2e5758ec0263aeb5a take 06677488ef4ae1db6d4ea33e687f4cd04a423826dc83213b6b2a3b6b3b52cac1",
+  "rejected_swap_index": null,
+  "width": 3840
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "max_primitives": 8192,
+  "initial_node_reserve": 1024,
+  "msdf_atlas_width": 512,
+  "msdf_atlas_height": 256,
+  "msdf_cell_px": 32,
+  "msdf_px_range": 4.0,
+  "default_locale": "en-US",
+  "accessibility_scale_min": 0.75,
+  "accessibility_scale_max": 2.5,
+  "default_accessibility_scale": 1.0,
+  "default_appearance": {
+    "fill_color": [0.12, 0.14, 0.18, 0.92],
+    "border_color": [0.35, 0.42, 0.52, 0.85],
+    "focused_border_color": [0.95, 0.78, 0.32, 1.0],
+    "shadow_color": [0.0, 0.0, 0.0, 0.45],
+    "text_color": [0.95, 0.96, 0.98, 1.0],
+    "corner_radius_px": 6.0,
+    "border_width_px": 1.5,
+    "focused_border_width_px": 3.0,
+    "shadow_blur_px": 8.0,
+    "shadow_offset_y_px": 3.0,
+    "font_size_px": 22.0,
+    "opacity": 1.0
+  }
+}

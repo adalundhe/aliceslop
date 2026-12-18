@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "half_res_mode": true,
+  "max_ssr_steps": 24,
+  "atrous_iterations": 2
+}

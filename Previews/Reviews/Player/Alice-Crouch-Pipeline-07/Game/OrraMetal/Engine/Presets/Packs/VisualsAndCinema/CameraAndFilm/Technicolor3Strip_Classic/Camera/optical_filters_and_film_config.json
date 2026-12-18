@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "technicolor_3strip",
+    "blend_weight": 1.0,
+    "enable_halation": true,
+    "halation_strength": 0.45,
+    "enable_grain": true,
+    "grain_strength": 0.65,
+    "grain_scale": 0.85,
+    "gate_weave_strength": 0.28,
+    "print_contrast_scale": 1.32,
+    "saturation_scale": 1.42
+  }
+}

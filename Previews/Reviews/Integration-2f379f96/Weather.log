@@ -1,0 +1,40 @@
+Waiting for the current project job to finish.
+Wed Dec 16 22:36:03 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    28Gi   100%     15M  295M    5%   /System/Volumes/Data
+Maya
+Blender
+UnrealEditorServices
+Independent scan returned 1
+Startup GPU submissions 1 sum 0.995 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 
+Ridge GPU submissions 1 sum 0.883 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/
+Offline GPU submissions 16 sum 1224.099 ms (overlap possible), render 16/1224.099 ms, stream 0/0.000 ms, readback 0/0.000 ms,
+Startup GPU submissions 1 sum 1.293 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 
+Ridge GPU submissions 1 sum 1.299 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/
+Offline GPU submissions 16 sum 3773.275 ms (overlap possible), render 16/3773.275 ms, stream 0/0.000 ms, readback 0/0.000 ms,
+After · 5 launches, 475 GPU submissions, 33216.197 ms in total, 0 invalid, 0 failed
+6 pools, 486 Metal IO commands, 486 completed, 0 pending, 0 failed, 0 invalid, 69205368 logical bytes, 407.011298 summed ms
+/Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-2f379f96
+Held frames 16 through 24. Full-region display luma, 8-bit levels
+region   adjacent_RMS   median_RMS    abs_p99   vs_8_frames_ago_RMS
+left          1.31565      1.22623          4              0.75973
+right         1.07549      1.03437          3              0.74045
+upper         1.23346      1.21833          4              0.75845
+bridge        1.40874      1.37098          5              0.72246
+
+Path	First	Last	Before_peak_y	After_peak_y	Before_step	After_step	Changed_pixels_per_frame	Delta_luma_rms
+settled	0	7	359	359	2.5583	2.5583	1.62	0.011042
+settled	16	24	382	382	2.4888	2.4888	1.33	0.010002
+street-again	0	39	382	382	2.475	2.475	1.45	0.01043
+street-again	40	79	363	363	2.09935	2.09935	1.5	0.010609
+street-again	80	119	379	379	2.02174	2.02174	0.0	0.0
+street-again	120	179	388	388	2.17867	2.17867	0.0	0.0
+
+street-again 180 pictures, 180 changed
+settled 25 pictures, 25 changed
+rain-2264 2 pictures, 2 changed
+rain-2900 2 pictures, 2 changed
+Wed Dec 16 22:36:44 PST 2026

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_bricks": 2048,
+  "weather": {
+    "glossy_max_dist_cm": 2400.0
+  }
+}

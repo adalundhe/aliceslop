@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "base_haze_density_per_m": 0.014,
+  "base_haze_albedo": [0.98, 0.92, 0.82],
+  "mie_g_forward": 0.78,
+  "mie_g_back": -0.22,
+  "multi_scatter_octaves": 3,
+  "enable_ground_mist_banks": false,
+  "enable_dust_motes": true,
+  "dust_mote_density": 0.42,
+  "dust_mote_sparkle_gain": 4.0,
+  "default_fresnel_beam_deg": 28.0,
+  "default_egg_crate_deg": 20.0,
+  "default_scrim_cut_ev": -1.0,
+  "enable_branchaloris_cookie": true
+}

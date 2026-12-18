@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/HighSpeedProjectiles_StrictCCD",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "High-Speed Projectiles & Blade Tips Strict Bilateral Screw CCD",
+  "summary": "Zero-tunneling ballistic arrows, supersonic rounds, and fast fencing blades against thin walls and shields: 256-iteration bilateral-angular Screw CCD with 16 bisection steps and 5 um tolerance, early 0.12x CCD speed trigger with 16 TOI substeps, and 128-iteration GJK/EPA precision.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "ccd",
+    "projectiles",
+    "screw-ccd",
+    "ballistics",
+    "zero-tunneling"
+  ],
+  "overridden_modules": [
+    "Physics/Collision/Frontier/screw_ccd_and_scene_queries_config.json",
+    "Physics/Collision/gjk_epa_config.json",
+    "Physics/Rigid/Frontier/tgs_soft_ccd_solver_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium-high (early 0.12x CCD trigger, up to 16 TOI substeps, 256 Screw CCD iters)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Guarantees thin-blade parries and fast bolts never skip through shields or thin architectural panels."
+  }
+}

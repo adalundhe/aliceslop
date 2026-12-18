@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "max_stamps_per_object": 64,
+  "max_tracked_objects": 512,
+  "default_rim_width_scale": 0.65,
+  "max_dent_depth_mm": 120.0,
+  "max_stress_concentration_kt": 24.0,
+  "steel_rim_ratio": 0.55,
+  "timber_rim_ratio": 0.28,
+  "stone_rim_ratio": 0.08,
+  "tissue_rim_ratio": 0.42,
+  "steel_hardness_mpa": 1800.0,
+  "timber_hardness_mpa": 65.0,
+  "stone_hardness_mpa": 420.0,
+  "tissue_hardness_mpa": 2.5,
+  "plastic_strain_depth_ref_mm": 8.0,
+  "cpu_parallel_chunk": 128
+}

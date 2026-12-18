@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Physics/Ragdoll_Euphoria_ActiveBalance",
+  "category": "Subsystems",
+  "domain": "Physics",
+  "title": "Euphoria Active-Balance & Anatomical Ragdoll",
+  "summary": "Full neuromuscular active-balance characters: responsive capture-point stepping (up to 8 stumble steps), arm bracing & ledge grabs, 25 ms alert reflexes, exponential ligament limits, pose-matched get-up, and terrain IK.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "ragdoll",
+    "euphoria",
+    "active-balance",
+    "ligaments",
+    "terrain-ik"
+  ],
+  "overridden_modules": [
+    "Physics/IK/terrain_ik_config.json",
+    "Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.json",
+    "Physics/Ragdoll/Frontier/euphoria_balance_controller_config.json",
+    "Physics/Ragdoll/Frontier/pose_matched_get_up_and_crowd_config.json",
+    "Physics/Ragdoll/articulated_ragdoll_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (128 Tier-0 active ragdolls + 4-substep anatomical limits)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low",
+    "notes": "Characters stumble, windmill arms, grab railings, tuck heads on impact, and smoothly rise from any slump."
+  }
+}

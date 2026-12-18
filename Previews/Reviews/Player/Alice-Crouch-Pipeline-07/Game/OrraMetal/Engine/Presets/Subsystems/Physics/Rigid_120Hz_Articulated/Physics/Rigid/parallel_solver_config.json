@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "velocity_iterations": 16,
+  "baumgarte_factor": 0.25,
+  "penetration_slop_cm": 0.025,
+  "enable_warm_start": true,
+  "enable_gyroscopic": true,
+  "enable_parallel": true
+}

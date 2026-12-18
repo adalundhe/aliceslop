@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_listeners": 256,
+  "max_events_per_tick": 256,
+  "reverb_cone_widen_rad": 0.42,
+  "bounce_cone_widen_rad": 0.16,
+  "occlusion_cone_widen_per_db": 0.008,
+  "diffraction_cone_widen_per_db": 0.01,
+  "min_snr_db": 1.0,
+  "snr_full_scale_db": 28.0
+}

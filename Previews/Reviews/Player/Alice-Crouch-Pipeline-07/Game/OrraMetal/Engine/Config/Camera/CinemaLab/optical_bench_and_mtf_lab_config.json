@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "analyzer": {
+    "pupil_grid_resolution": 17,
+    "psf_histogram_bins": 128,
+    "off_axis_field_angle_deg": 7.5,
+    "design_wavelength_nm": 550.0,
+    "include_diffraction_envelope": true,
+    "default_coating_preset": "broadband_ar_3layer_qhq"
+  },
+  "vintage_flaws": {
+    "decenter_x_mm": 0.0,
+    "decenter_y_mm": 0.0,
+    "tilt_x_rad": 0.0,
+    "tilt_y_rad": 0.0,
+    "internal_balsam_haze": 0.0,
+    "micro_scratch_flare": 0.0,
+    "micro_scratch_angle_rad": 0.0,
+    "aperture_blade_asymmetry": 0.0,
+    "aperture_asymmetry_angle_rad": 0.0,
+    "decentered_surface_index": 0
+  }
+}

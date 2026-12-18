@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Genre/OpenWorld_Exploration",
+  "category": "Genre",
+  "title": "Open-World Exploration \u2014 Seamless Streaming & Vistas",
+  "summary": "Expansive seamless-world profile with 16x16 km world partition, 7-cell vista HLOD rings, 256x256 multi-radius HPA navigation, wide 28 mm exploration follow camera, deep terrain clipmap horizons, and LZ4 streaming world-delta saves.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "genre",
+    "open-world",
+    "streaming",
+    "terrain",
+    "exploration",
+    "hlod",
+    "navigation"
+  ],
+  "target_hardware": "Apple Silicon (32+ GiB Unified Memory recommended; stack after Laptop_8GiB_LeanMemory on 8-16 GiB)",
+  "memory_budget_note": "768 MiB world partition + 256 MiB streaming asset heap + 512 resident HPA nav tiles.",
+  "frame_budget_note": "High async I/O throughput (512 MB/s partition budget, 12 tile commits/frame) for hitch-free fast traversal up to 38 m/s.",
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Core/static_tile_blob_config.json",
+    "Navigation/Frontier/multi_radius_hpa_nav_config.json",
+    "Persistence/Frontier/streaming_world_delta_store_config.json",
+    "Streaming/resource_stream_engine_config.json",
+    "World/Clouds/nubis_clouds_config.json",
+    "World/Terrain/terrain_clipmap_config.json",
+    "World/world_partition_config.json"
+  ]
+}

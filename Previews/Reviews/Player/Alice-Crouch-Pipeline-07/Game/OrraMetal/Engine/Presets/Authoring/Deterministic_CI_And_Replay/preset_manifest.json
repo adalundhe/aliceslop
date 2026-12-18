@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Authoring/Deterministic_CI_And_Replay",
+  "category": "Authoring",
+  "title": "Deterministic CI \u2014 Bit-Exact Replay & Desync Bisection",
+  "summary": "Bit-reproducible verification profile for headless CI, soak tests, and desync bisection: forces deterministic single-lane scheduling/jobs/physics, 0 us busy-spin, 22-bit net quantization, HMAC-authenticated atomic save journals, and per-subsystem replay digests every 600 ticks.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "authoring",
+    "ci",
+    "deterministic",
+    "replay",
+    "desync-bisector",
+    "qa",
+    "verification"
+  ],
+  "target_hardware": "Any Apple Silicon Mac or CI runner",
+  "memory_budget_note": "+64 MiB for 65k-tick replay input rings, 512 keyframes, and 4-slot atomic backup journal.",
+  "frame_budget_note": "Prioritizes bit-exact determinism and zero thread-order variance over multi-core wall-clock speed.",
+  "overridden_modules": [
+    "Core/all_core_runtime_config.json",
+    "Core/jobs_config.json",
+    "Core/system_scheduler_config.json",
+    "Gameplay/deterministic_net_sync_config.json",
+    "Persistence/Frontier/atomic_save_journal_config.json",
+    "Persistence/Frontier/long_replay_desync_bisector_config.json",
+    "Persistence/save_replay_system_config.json",
+    "Physics/Rigid/parallel_solver_config.json"
+  ]
+}

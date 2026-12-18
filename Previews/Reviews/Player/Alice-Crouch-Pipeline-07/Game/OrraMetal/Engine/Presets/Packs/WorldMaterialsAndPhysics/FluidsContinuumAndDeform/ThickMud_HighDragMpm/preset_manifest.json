@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/ThickMud_HighDragMpm",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Saturated Bog & Trench Thick High-Drag Mud (MPM)",
+  "summary": "Heavy 1,780 kg/m^3 clay-bog mud and rain-soaked trenches: cohesive visco-plastic MPM (0.032 cohesion, 4.5 Pa*s viscosity, 1.15 sticky boundary friction, 0.982 high drag), waterlogged slow-draining deformation fields (0.25/s drainage, 4.5 s rebound tau), and thick clinging APIC mud splashes.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "mpm",
+    "mud",
+    "bog",
+    "trench",
+    "viscoplastic",
+    "deformation"
+  ],
+  "overridden_modules": [
+    "Physics/Deformation/MultiScale/nested_deformation_clipmap_config.json",
+    "Physics/Deformation/deformation_field_config.json",
+    "Physics/Fluids/Frontier/apic_flip_liquid_config.json",
+    "Physics/Frontier/mpm_continuum_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low",
+    "gpu_impact": "medium-high (131K MPM particles x 6 substeps + 4-substep pore-pressure clipmap)",
+    "memory_impact": "medium",
+    "notes": "Pairs cleanly with CrateredBattlefield_SDF and MonsoonDownpour_Saturated for muddy siege approaches."
+  }
+}

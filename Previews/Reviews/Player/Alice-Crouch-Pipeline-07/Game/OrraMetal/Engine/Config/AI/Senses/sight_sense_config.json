@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "max_observers": 512,
+  "max_targets": 256,
+  "max_flashes_per_tick": 32,
+  "los_budget_per_tick": 64,
+  "los_cache_ttl_sec": 0.75,
+  "fog_extinction_per_m": 0.14,
+  "rain_extinction_per_m": 0.055,
+  "thermal_extinction_scale": 0.20,
+  "backlit_silhouette_boost": 0.72,
+  "motion_contrast_boost": 2.40,
+  "motion_ref_rad_per_sec": 0.18,
+  "detection_contrast_threshold": 0.24,
+  "focus_attention_boost": 0.45,
+  "glare_overload_threshold": 0.65,
+  "parallel_min_observers": 32,
+  "max_candidates_per_observer": 4,
+  "los_cache_slots_per_entity": 4
+}

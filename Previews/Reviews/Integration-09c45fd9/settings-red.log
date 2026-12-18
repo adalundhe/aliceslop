@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/CombinedParts/settings.py", line 5, in <module>
+    inventory = installed_inputs()
+  File "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Combined/OrraMetal/tests/Still.py", line 276, in installed_inputs
+    inventory(name, defaults + roots)
+  File "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Combined/OrraMetal/tests/Still.py", line 221, in inventory
+    require(config == "Config" and domain in ("Game", "Engine"), "invalid local configuration inventory")
+  File "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Combined/OrraMetal/tests/Still.py", line 132, in require
+    raise ValueError(message)
+ValueError: invalid local configuration inventory

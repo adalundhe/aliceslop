@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/Accessibility_OneHanded_HoldToggle",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "Accessibility — One-Handed Ergonomics, Hold-Toggle & Assist Buffer",
+  "summary": "Motor-accessibility control ergonomics: 85 ms hold-to-toggle debounce, gentle 6 Hz rapid-tap assist, reduced 5 N adaptive trigger resistance, 32 remap profiles / 256 bindings, forgiving 0.18 stick dead zone with quadratic ramp, and extended 280 ms combat input buffering.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "accessibility",
+    "one-handed",
+    "hold-toggle",
+    "motor-assist",
+    "input",
+    "remap"
+  ],
+  "overridden_modules": [
+    "Combat/action_timeline_config.json",
+    "Input/Frontier/adaptive_haptics_and_subframe_input_config.json",
+    "Input/input_action_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Reduces finger fatigue and chording demands while keeping full action expressiveness via remappable toggles."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "cascade0": {
+    "origin_cm": [-1600.0, -1600.0, -200.0],
+    "voxel_size_cm": 50.0,
+    "brick_dims": [8, 8, 4]
+  },
+  "cascade1": {
+    "origin_cm": [-6400.0, -6400.0, -800.0],
+    "voxel_size_cm": 200.0,
+    "brick_dims": [8, 8, 4]
+  },
+  "max_bricks": 1024,
+  "weather": {
+    "overcast": 0.0,
+    "wetness": 0.0,
+    "overcast_tint": [0.72, 0.8, 0.92],
+    "ambient_scale": 1.0,
+    "dynamic_lightning_rgb": [0.0, 0.0, 0.0],
+    "lightning_active": 0.0,
+    "lightning_dir": [0.0, 0.0, 1.0],
+    "lightning_directionality": 0.55,
+    "normal_offset_frac": 0.25,
+    "glossy_max_dist_cm": 1800.0,
+    "glossy_step_scale": 0.75,
+    "glossy_sky_gain": 0.85
+  }
+}

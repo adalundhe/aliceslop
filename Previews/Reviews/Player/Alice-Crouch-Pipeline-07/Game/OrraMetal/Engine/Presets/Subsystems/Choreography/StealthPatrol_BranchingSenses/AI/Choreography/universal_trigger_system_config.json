@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "default_debounce_sec": 0.12,
+  "default_hysteresis_band": 0.18,
+  "default_predictive_horizon_sec": 1.8,
+  "default_sight_min_confidence": 0.3,
+  "default_sound_min_db": 34.0,
+  "default_scent_min_concentration": 0.08,
+  "default_suspicion_threshold": 0.35
+}

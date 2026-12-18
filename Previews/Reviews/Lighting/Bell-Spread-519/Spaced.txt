@@ -1,0 +1,4 @@
+Saint Orra build 424a545d5fef6ca8b9505e0fc63be92cd1a30b9b17c585f89e649e75ffb47c1e shot fa5fd3bc93904463838d7a1a58b5e12dcc65cf7fc4c971e058e0b53cda41df5c take c44be14aed8af60c511f9d8ac4c983d1f88d52106bb725bd2a4eb8623179963a
+Settings {"gpu": "Apple M5 Max", "input_ticks": 0, "options": {"--climate": "104", "--contact-trace": true, "--frames": 424, "--rays": "software", "--samples": "4", "--site": "0", "--walk": true, "--width": 1280, "--yaw": "-1.50"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  113 assets
+Movie SHA-256 26c079aeb7eb6d88f5539127e93af9613ccf363d64dd26f0c0a97c5f9b372d63
+Saved/OrraMetal/Lighting/FirstSpread519.mp4  1280 × 720 h264 424 consecutive pictures at 60 Hz, aac 339200 stereo frames, peak 0.09438

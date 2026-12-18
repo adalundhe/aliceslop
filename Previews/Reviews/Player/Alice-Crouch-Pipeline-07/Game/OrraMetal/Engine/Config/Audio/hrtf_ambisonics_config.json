@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "default_order": 3,
+  "sample_rate_hz": 48000,
+  "hrir_taps": 48,
+  "max_block_size": 256,
+  "head_radius_m": 0.0875,
+  "speed_of_sound_mps": 343.0,
+  "pinna_notch_depth_db": 11.0,
+  "front_back_contrast_db": 7.5,
+  "overhead_boost_db": 5.5,
+  "head_shadow_max_db": 14.0,
+  "use_max_re_weights": true,
+  "enable_near_field_ild_boost": true
+}

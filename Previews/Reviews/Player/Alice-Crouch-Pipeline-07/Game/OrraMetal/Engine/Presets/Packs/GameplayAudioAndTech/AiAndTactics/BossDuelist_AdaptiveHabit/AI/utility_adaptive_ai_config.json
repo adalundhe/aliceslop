@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "habit_ema_alpha": 0.42,
+  "habit_decay_rate_per_sec": 0.012,
+  "min_observations_for_adaptation": 2,
+  "full_confidence_observations": 5,
+  "max_global_adaptation_cap": 0.85,
+  "max_feint_rate": 0.72,
+  "max_delayed_swing_prob": 0.68,
+  "max_flank_bias": 0.55,
+  "max_guard_break_bonus": 0.75,
+  "max_heal_punish_bonus": 0.75,
+  "max_anti_ranged_bonus": 0.7
+}

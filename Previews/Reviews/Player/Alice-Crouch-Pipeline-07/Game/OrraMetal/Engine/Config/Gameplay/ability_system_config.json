@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "max_active_effects_per_actor": 16,
+  "max_abilities_per_actor": 16,
+  "max_mods_per_effect": 4,
+  "wet_shock_damage_multiplier": 1.85,
+  "metal_shock_bonus_multiplier": 1.25,
+  "cloth_wet_shock_bonus_multiplier": 1.15,
+  "oil_fire_damage_multiplier": 2.4,
+  "oil_ignition_bonus_duration_sec": 4.0,
+  "frost_stiffness_multiplier": 1.65,
+  "frost_brittleness_damage_multiplier": 1.45,
+  "rain_extinguish_rate_per_sec": 2.5,
+  "min_rain_extinguish_intensity": 0.25,
+  "periodic_tick_precision_sec": 1e-5
+}

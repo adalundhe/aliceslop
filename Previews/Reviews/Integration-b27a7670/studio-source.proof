@@ -1,0 +1,4 @@
+Saint Orra build b27a767046e10231a74cf72608c324080bbaa1ecc21ce332f61005c1d812e538 shot 965bdf3663b12d5da8c9112662344f309ed52a78848be8c58455ffc7f84751b4 take bfc74a32f3fd75b6fc018908094a59e847f593ada979b9d8106fe5c50716b065
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--live-test": 3, "--width": 1280}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  106 assets
+Movie SHA-256 496d4203285d92e008a916ad21f701fc80a042b79868bca4e116502e0d1c84ce
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Stage146/Veil/Checks-b/studio-source.mp4  1280 × 720 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.02436

@@ -1,0 +1,23 @@
+Dressed executable 2831bea75504810919b3b30223f6227edf1a90f91c26f68fb2b14ac0857480e9
+Live receipt 4c8ed66594156b2eddfbfcf0914ba659a23897b5f8ae5e91e4ce324c891ae87b
+Movie receipt 1e480727ed9e83bb301312e2ab54f0916e8af1406518aaf8500c4466562dbdc8
+Changed descriptor fields ['options']
+Executable, shader, game assets from receipt 115
+Displayed input command --live-player crouch-pace --yaw 1.57079632679 --zoom .97 --ev .17 --rays software --width 1920
+Live time 18.053s, memory 4669.8 MiB process, 2592.6 MiB Metal
+Window submitted 75, completed 75, failed 0, presented 0, missing drawable 0
+Presentation dropped 75, invalid 0, nonmonotonic 0, reordered 0, expired 0, late 0, recovered after gaps 0, pending 0, resumes 0. GPU invalid 0, pending 0
+Presentation intervals n=0, no valid samples
+GPU command durations n=75 median 32.157 ms p95 37.725 ms p99 56.205 ms. Lifetime n=75 over 1/60 s 75 peak 56.205 ms at frame 1 tick 0
+GPU command durations p99.9 56.205 ms. Lifetime over 1/30 s 26 of 75
+No confirmed presentation. All 75 drawable callbacks supplied zero presentedTime. GPU completion does not establish display.
+Window evidence incomplete, continuous 30 Hz floor unproven or missed, continuous 60 Hz budget unproven or missed
+Incomplete timed test, last presented frame 0 tick 0
+Traceback (most recent call last):
+  File "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Traversal203/CrouchDressed01/SideCheck/Live.py", line 8, in <module>
+    LiveProof.main()
+  File "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Traversal203/CrouchDressed01/Dressed326/LiveProof.py", line 27, in main
+    check('Window evidence complete,' in raw,'display proof incomplete')
+  File "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Traversal203/CrouchDressed01/Inspect.py", line 20, in check
+    if not ok: raise ValueError(why)
+ValueError: display proof incomplete

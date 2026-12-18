@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "history_capacity": 7200,
+  "callback_queue_depth": 32,
+  "target_fps": 60.0,
+  "simulation_hz": 120.0,
+  "floor_fps": 30.0,
+  "tolerance_ms": 0.000001,
+  "max_ticks_per_frame_budget": 2,
+  "max_ticks_per_frame_floor": 4,
+  "shutdown_wait_ms": 100
+}

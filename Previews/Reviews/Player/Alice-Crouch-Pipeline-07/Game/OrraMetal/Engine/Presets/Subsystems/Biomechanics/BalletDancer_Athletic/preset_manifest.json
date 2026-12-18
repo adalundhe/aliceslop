@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "biomechanics.ballet_dancer_athletic",
+  "category": "Biomechanics",
+  "title": "Ballet Dancer Athletic",
+  "summary": "Trained classical dancer biomechanics grounded in Moltubakk Achilles stiffness (230 N/mm @ 54 kg), Betancourt Leon proportions, high aerobic VO2max, rapid PCr resynthesis, and crisp tendon definition.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "biomechanics",
+    "ballet",
+    "athletic",
+    "humanoid",
+    "physical"
+  ],
+  "target_hardware": "Apple Silicon M-Series (18C CPU / 40C Metal GPU)",
+  "memory_budget_note": "~8.0 MiB GPU VRAM for 65K vertices x 226 compartments (>= 18x smaller than Chaos Flesh)",
+  "frame_budget_note": "< 0.05 ms CPU 240 Hz musculotendon + < 0.005 ms physiology + < 0.15 ms Metal GPU skin deform",
+  "overridden_modules": [
+    "Biomechanics/musculotendon_anatomy_config.json",
+    "Biomechanics/physiology_exertion_config.json",
+    "Biomechanics/gpu_muscle_fascia_skin_config.json"
+  ]
+}

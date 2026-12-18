@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "max_bodies": 65536,
+  "max_contacts": 131072,
+  "hash_table_buckets": 131072,
+  "max_oversized_bodies": 1024,
+  "cell_size_cm": 32.0,
+  "speculative_margin_cm": 0.0,
+  "parallel_tolerance": 0.00001,
+  "threadgroup_size": 256,
+  "enable_layer_filtering": false,
+  "chaos_reference_bytes_per_body": 3840
+}

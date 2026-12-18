@@ -1,0 +1,2 @@
+xcrun clang++ -std=c++20 -O3 -Wall -Wextra -Werror -IOrraMetal/Engine/Compat -IAliceSlop/Source/AliceSlop -IOrraMetal -IOrraMetal/Engine/Core -IOrraMetal/Game -IOrraMetal/Game/City -IOrraMetal/Game/Environment -IArt -MMD -MP -c OrraMetal/tests/DropLensTest.cpp -o Saved/OrraMetal/tests-DropLensTest.o
+xcrun clang++ Saved/OrraMetal/tests-DropLensTest.o -o Saved/OrraMetal/DropLensTest -lz 

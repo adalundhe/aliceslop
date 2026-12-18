@@ -1,0 +1,38 @@
+{
+  "Game/Runtime/Runtime.mm": [
+    "a5fa585a91518e14620477a32de65f4a5a43195a4e8060ca62afec00faeef331",
+    "016c2ce5603050a47ca063682a2dba86436c8bb041fbb42890eceb12c2051f17"
+  ],
+  "Game/Runtime/Controls.hpp": [
+    "343fd38829d511e5aaf8cd49c3980f2b9a2bb1e121b10e9bd88d88fb447ec5eb",
+    "7428867da57623710e04ee6a7d61d7ebe854695f639ec9cc658cbea6a31aa163"
+  ],
+  "tests/ControlsTest.cpp": [
+    "99bc78ba5c528fdc0846863cf4e3b627f0af575bc25a587d348500c191ead86b",
+    "454e8142f5acc0c757fc3859cc60b829374a5843a0f1cdbb60b7419a15d26d6a"
+  ],
+  "Game/Runtime/MetalPipelines.hpp": [
+    "38fe0b8a63c957e5330b273706f5a23c8037372165a33bba6622d7baf087dab0",
+    "db3cb523ef168c4bbb0b9bf75cb3346b32cbe428c56efed44a92efb86b3ef8d5"
+  ],
+  "Engine/Streaming/ResidentPrograms.hpp": [
+    null,
+    "36d1e5a69beb364b70fd161a764048790df7aaa1045930fafed7b77e60be8777"
+  ],
+  "tests/MetalPipelinesTest.mm": [
+    "4b906b3133229440ad64b8dbc33465eee3daf4adb9f57077d2c4bc0c30038b49",
+    "a77202096abb250e4ad8c8a69f84474a5129b3890c04039f4f7e34338f6de645"
+  ],
+  "Engine/Camera/CameraDirector.hpp": [
+    "ce84e13720b0d5045f1e27725faa756357abdbd53de02bf23c95df852b35df9d",
+    "bbefb4bb909e9ca858c7b2a7bb316c8b08ae463f3fbd8e9cb335aeda0bf06d2b"
+  ],
+  "tests/CameraCutTest.cpp": [
+    null,
+    "b005a9c42d7f62ea785e51d6e76194ba972fb9db52cdf39102326b9c88bdfefb"
+  ],
+  "Makefile": [
+    "292b8f9e9354761858a1108143e51fa56add2cfb0f74343d88b1c37258859156",
+    "2dc56e72c57a09ee8f5b05ddfa962ee81c7325b453617fd1daffb4017360df0d"
+  ]
+}

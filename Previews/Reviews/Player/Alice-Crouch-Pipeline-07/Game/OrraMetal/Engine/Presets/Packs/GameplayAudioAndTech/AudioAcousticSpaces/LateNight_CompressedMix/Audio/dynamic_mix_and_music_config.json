@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "target_integrated_lufs": -12.0,
+  "limiter_ceiling_dbtp": -0.6,
+  "limiter_release_ms": 35.0,
+  "hdr_window_floor_db": 74.0,
+  "hdr_window_ceiling_db": 112.0,
+  "hdr_window_range_db": 16.0,
+  "hdr_attack_ms": 2.5,
+  "hdr_release_ms": 280.0,
+  "sidechain_duck_max_db": 22.0,
+  "dialogue_mid_duck_db": 14.0,
+  "masking_margin_db": 8.0
+}

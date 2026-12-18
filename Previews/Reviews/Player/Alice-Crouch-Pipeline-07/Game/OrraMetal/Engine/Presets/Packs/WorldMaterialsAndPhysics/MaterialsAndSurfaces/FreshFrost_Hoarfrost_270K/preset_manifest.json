@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/FreshFrost_Hoarfrost_270K",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Fresh Pre-Dawn Hoarfrost 270 K Crystal Rime",
+  "summary": "Crisp -3 C radiative frost (270.15 K, 88% RH, calm 1.5 m/s air): feathery dendritic rime crystals with gripping 0.36 rime traction (distinct from black ice), fragile 1.1 J/m2 breakable frost crust, wide freeze ramp, and dazzling 2.4x micro-needle diamond glints.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "frost",
+    "hoarfrost",
+    "rime",
+    "270k",
+    "winter",
+    "glints"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/material_traits_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json",
+    "Physics/Thermo/condensation_config.json",
+    "Render/WaveOptics/glint_polarized_vrs_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (dense 1536/uv crystalline frost wave-optics glints)",
+    "memory_impact": "negligible",
+    "notes": "Distinct from Subsystems/Materials/SubZero_BlackIce_265K (which targets treacherous glaze ice); emphasizes sparkling fragile rime."
+  }
+}

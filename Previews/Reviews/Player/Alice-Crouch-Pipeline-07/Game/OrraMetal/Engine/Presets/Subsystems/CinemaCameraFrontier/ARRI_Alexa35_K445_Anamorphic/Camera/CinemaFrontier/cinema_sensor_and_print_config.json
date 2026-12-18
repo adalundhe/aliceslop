@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "color_pipeline_mode": "arri_reveal_dual_gain",
+    "sensor_texture": "k445_default",
+    "shutter_type": "rotary_180",
+    "full_well_capacity_e": 160000.0,
+    "low_gain_read_noise_e": 1.2,
+    "high_gain_read_noise_e": 7.8,
+    "iso": 800.0,
+    "base_iso": 800.0,
+    "enable_dual_gain": true,
+    "enable_sensor_texture": true
+  },
+  "photochemical": {
+    "film_format_gate": "super35_3perf",
+    "enable_halation": false,
+    "enable_silver_grain": false
+  }
+}

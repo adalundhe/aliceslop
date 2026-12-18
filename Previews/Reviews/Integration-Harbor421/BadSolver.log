@@ -1,0 +1,2 @@
+Worker team 18 threads, barrier spin 20 us, task scheduler 18 threads
+Saint Orra: [RangeViolation] /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Harbor421/BadSolver/Engine/Config/Physics/Rigid/parallel_solver_config.json:1:24: key 'position_iterations': value 0 out of allowed range [1, 128]

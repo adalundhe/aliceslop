@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/UndergroundCavern_HugeTail",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "Underground Cavern — 24,000 m^3 Deep Subterranean Tail",
+  "summary": "Vast damp limestone cavern: 24,000 m^3 chamber volume, 0.09 stone absorption, 48 ms predelay, 0.68 wet mix, 8-bounce 260 m rays, 92% cave humidity (rolling off brittle highs), 6.0 s convolution IR (1,152 partitions), and 32K DSP delay lines.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "acoustics",
+    "cavern",
+    "cave",
+    "underground",
+    "long-reverb",
+    "ambient"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/hardware_rt_acoustics_config.json",
+    "Audio/Frontier/partitioned_convolution_and_vocal_synth_config.json",
+    "Audio/acoustic_propagation_config.json",
+    "Audio/audio_dsp_graph_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium-high (1,152-partition convolution & 8-bounce rays)",
+    "gpu_impact": "medium (8,192 8-bounce long-range RT rays)",
+    "memory_impact": "medium (~18 MiB IR & 32K delay buffers)",
+    "notes": "Delivers haunting, cavernous low-mid blooms for echoing drips, shouts, and monster roars."
+  }
+}

@@ -1,0 +1,70 @@
+Waiting for the current project job to finish.
+Thu Dec 17 00:30:18 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 91%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    37Gi   100%     15M  390M    4%   /System/Volumes/Data
+Maya
+Blender
+UnrealEditorServices
+settled isolated white pixels [0, 0, 0, 0, 0, 0, 0, 0] total 0 worst None
+Startup GPU submissions 1 sum 1.134 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback
+Ridge GPU submissions 1 sum 0.647 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0
+Offline GPU submissions 25 sum 1503.395 ms (overlap possible), render 25/1503.395 ms, stream 0/0.000 ms, 
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Scatter/settled  25 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.151   0.227    1.311     1.403    1.556         1   4.295       0.00
+right        0.156   0.309    1.106     1.340    1.585         7   3.503       0.00
+upper        0.179   0.337    1.403     1.390    1.721         2   2.840       0.00
+bridge       0.265   0.223    1.028     1.160    1.360         3   1.965       0.00
+Source --live-test
+Startup GPU submissions 1 sum 1.090 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 
+Ridge GPU submissions 1 sum 0.642 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/
+Window submitted 52, completed 52, failed 0, presented 50, missing drawable 0
+Presentation intervals n=49 median 54.167 ms p95 70.833 ms p99 75.000 ms. Lifetime n=49 over 1/60 s 49 peak 75.000 ms at fram
+Window GPU submissions 52 sum 3373.001 ms (overlap possible), render 52/3373.001 ms, stream 0/0.000 ms, readback 0/0.000 ms, 
+Movie SHA-256 1366e27342c45657df6f69a1d3f9a33a71d8824397835c1bbc0875debe5165e0
+Offline GPU submissions 180 sum 10774.515 ms (overlap possible), render 180/10774.515 ms, stream 0/0.000 ms, readback 0/0.000
+Startup GPU submissions 1 sum 1.184 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 
+Ridge GPU submissions 1 sum 0.651 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/
+Movie SHA-256 d28703762eab6aa0efa19c3341997a63dedc0e3f675e5f5b5c1c6b2d040edee3
+Offline GPU submissions 180 sum 10759.846 ms (overlap possible), render 180/10759.846 ms, stream 0/0.000 ms, readback 0/0.000
+Verified 360 ticks, tape SHA-256 c4e9332e11f4c96d96f2c4d8130220d016194fc5c8d8c5816fac0f85a553fed3, rejected false recording shot
+Submitted pictures, decoded video and audio identical
+All command, camera and state bytes in 360 records match original
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/79 gain 0.48 pipeline 0 scene 1
+Output /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Walk/Locate/motion.vUtRVE
+Tracking /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Walk/Locate/run.Las3gR/frames.csv
+Old /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Feather
+New /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Scatter
+region	first	last	build	px	raw	dc	residual	p95	detail	worst	limit_pct
+road	1	179	old	0.6266	1.2368	0.1839	1.0915	1.8607	1.1495	90	0.00
+road	1	179	new	0.6266	1.1795	0.1635	0.9583	1.1660	1.1552	90	0.00
+bridge	1	179	old	0.6732	3.3598	0.3701	1.8794	2.7551	2.8547	93	0.00
+bridge	1	179	new	0.6732	3.3594	0.3668	1.8768	2.7493	2.8555	93	0.00
+road	113	137	old	0.2125	1.0013	0.1723	0.9165	1.1721	1.0382	114	0.00
+road	113	137	new	0.2125	0.9958	0.1664	0.9152	1.1660	1.0449	114	0.00
+bridge	113	137	old	0.2649	1.8205	0.3405	1.7580	2.5298	2.8100	137	0.00
+bridge	113	137	new	0.2649	1.8212	0.3229	1.7481	2.5476	2.8117	137	0.00
+held_road	17	24	old	0.0000	1.0228	0.1492	1.0100	1.1451	1.2608	21	0.00
+held_road	17	24	new	0.0000	1.0378	0.1570	1.0235	1.1614	1.2610	21	0.00
+held_bridge	17	24	old	0.0000	1.7591	0.4244	1.7003	2.8145	3.2573	22	0.00
+held_bridge	17	24	new	0.0000	1.7618	0.4242	1.7032	2.8254	3.2554	22	0.00
+First is baseline, second is trial. Equal 360 tick records.
+At best match (125, 0.8168695022624439, 1.9663450033780205, 9.914600000000007, -0.7874000000000052, 0.6735373377161908, 436, 245)
+Peak spread (92, 1.4414284162895932, 3.2117119204346762, 16.616600000000005, -0.71520000000001, 0.6976990071263205, 439, 245)
+Average spread, average correlation with original lamp image at (-179,-101) px 2.041373060962512 0.7155071685592769
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Scatter/street-again  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.713   0.314    4.584     1.838    2.864        50   3.972       0.00
+right        0.547   0.306    3.570     1.690    2.516       114   3.272       0.00
+upper        0.594   0.291    1.875     1.420    2.631        73   2.352       0.00
+bridge       0.758   0.331    2.884     1.385    2.009        81   1.957       0.00
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Scatter/street-again.mp4  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.710   0.341    4.326     1.673    2.495        68   3.802       0.00
+right        0.528   0.339    3.405     1.589    2.390       101   3.212       0.00
+upper        0.582   0.288    1.697     1.262    2.108        73   2.261       0.00
+bridge       0.722   0.340    2.865     1.329    1.921        82   1.982       0.00
+Thu Dec 17 00:31:52 PST 2026

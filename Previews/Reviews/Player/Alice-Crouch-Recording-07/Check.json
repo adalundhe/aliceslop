@@ -1,0 +1,21 @@
+{
+  "round_trips": {
+    "Audio368": [
+      "4443f08a0666ac3f89cb56920260027501acb0c0397d8aec196fbb43ec4b288a",
+      "cd2b7db2770e2e7bdbd5d3cd464301de9e06ae710f0652642461028287383fd1"
+    ],
+    "Heading": [
+      "cd2b7db2770e2e7bdbd5d3cd464301de9e06ae710f0652642461028287383fd1",
+      "af258a1d5c78311f5e9a74c3811c9127d89bdf5d824f89ba0757dfc6589a4bae"
+    ],
+    "Scope": [
+      "af258a1d5c78311f5e9a74c3811c9127d89bdf5d824f89ba0757dfc6589a4bae",
+      "2e94869a48faa4fbf7f0d82152c8c27e9a5e0fef8340b9b94e4a2a3b494359f8"
+    ],
+    "Repair": [
+      "cd2b7db2770e2e7bdbd5d3cd464301de9e06ae710f0652642461028287383fd1",
+      "2e94869a48faa4fbf7f0d82152c8c27e9a5e0fef8340b9b94e4a2a3b494359f8"
+    ]
+  },
+  "stale_or_duplicate_heading_rejected": true
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "aa_width_px": 1.25,
+  "atlas_width_px": 2048,
+  "atlas_height_px": 1024,
+  "accessibility_initial_node_capacity": 512,
+  "announcement_ring_capacity": 128,
+  "announcement_max_bytes": 384,
+  "high_contrast_gain": 2.2
+}

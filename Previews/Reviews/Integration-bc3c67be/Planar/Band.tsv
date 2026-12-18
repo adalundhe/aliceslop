@@ -1,0 +1,7 @@
+Input	From	Through	Previous_RMS	Trial_RMS	Previous_detail	Trial_detail	Previous_pct_at_limit	Trial_pct_at_limit
+street-again	1	39	1.539759	1.537767	3.784243	3.786285	0.0	0.0
+street-again	40	79	1.912079	1.912926	3.348813	3.351155	0.0	0.0
+street-again	80	119	1.684875	1.685058	3.028224	3.028665	0.0	0.0
+street-again	120	179	1.431786	1.43173	3.346756	3.3536	0.0	0.0
+street-again	1	179	1.619195	1.618972	3.371354	3.374715	0.0	0.0
+settled	17	24	1.507289	1.502558	3.771488	3.772382	0.0	0.0

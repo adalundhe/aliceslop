@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/CandlelitTavern_Flicker",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Candlelit Tavern & Hearth Flicker",
+  "summary": "Intimate 1900K beeswax candlelight and hearth interior at EV100 2.0 using true candle-flame spectral illuminant, 5-bounce warm color bleeding, cozy woodsmoke haze, and FOM hair shadows.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "interior",
+    "candlelight",
+    "tavern",
+    "hearth",
+    "flicker"
+  ],
+  "overridden_modules": [
+    "Color/spectral_engine_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (32-tap soft shadows + 5-bounce spectral uplift)",
+    "memory_impact": "negligible",
+    "notes": "Evokes warm period interiors with rich skin subsurface warmth and natural draft-flicker contrast."
+  }
+}

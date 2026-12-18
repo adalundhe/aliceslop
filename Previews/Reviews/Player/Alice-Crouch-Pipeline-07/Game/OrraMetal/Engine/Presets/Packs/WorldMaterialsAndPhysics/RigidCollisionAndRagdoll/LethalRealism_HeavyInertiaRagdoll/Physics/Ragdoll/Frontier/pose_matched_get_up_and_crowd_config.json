@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "sleep_linear_threshold_mps": 0.05,
+  "sleep_angular_threshold_rad_s": 0.1,
+  "sleep_settle_time_s": 0.55,
+  "wall_slump_max_dist_cm": 55.0,
+  "stair_drape_min_height_span_cm": 12.0
+}

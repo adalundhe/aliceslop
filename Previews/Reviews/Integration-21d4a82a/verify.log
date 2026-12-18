@@ -1,0 +1,9 @@
+Waiting for the current project job to finish.
+[CinemaCameraFrontierTest] ALL MULTI-ELEMENT OPTICS, DUAL-GAIN SENSOR, NEGATIVE->PRINT FILM, SCHEIMPFLUG, PRESETS & 4K M5 MAX GPU SUITES PASSED!
+With veiling glare disabled, the two builds match at all three frames
+Saint Orra: [RangeViolation] /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Stage146/Spread/Controls/Invalid/Engine/Config/Camera/CinemaFrontier
+Default = Return, three images. Tele differs in exactly one camera input and three outputs
+Recorded commands and replay 180 pictures, 141 stereo blocks
+Hold 12 GPU submissions, 271.588 summed ms, zero invalid or failed. Durations can overlap.
+All 374 GPU submissions, 6842.171 summed ms, zero invalid or failed. Durations can overlap.
+Same 360 tick inputs as windowed b27a7670 and d4e7a7b4

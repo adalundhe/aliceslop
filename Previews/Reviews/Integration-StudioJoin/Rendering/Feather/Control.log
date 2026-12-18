@@ -1,0 +1,8 @@
+Joint After rc 1
+mode 5 transitions 0 controls 24576 invalid 24576 pigment 0.00000 -> 0.00000 roughness 0.00000 -> 0.00000
+Coarse After rc 0
+near street 1 intact 178 of 256, changed channels 0
+Joint Sum rc 1
+mode 5 transitions 0 controls 24576 invalid 24576 pigment 0.00000 -> 0.00000 roughness 0.00000 -> 0.00000
+Coarse Sum rc 0
+near street 1 intact 178 of 256, changed channels 0

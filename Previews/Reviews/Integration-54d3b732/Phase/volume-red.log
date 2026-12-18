@@ -1,0 +1,31 @@
+History test shader program_source:658:54: error: unknown type name 'AaaShadingUniforms'
+                           depth2d<float> z,constant AaaShadingUniforms& u) {
+                                                     ^
+program_source:667:20: error: use of undeclared identifier 'aaa_detail'
+    const float cm=aaa_detail::reversedZToLinearCm(depth,nearCm,farCm);
+                   ^
+program_source:678:21: error: use of undeclared identifier 'aaa_detail'
+    const float3 w0=aaa_detail::burleyNormalizedProfile1D(0.f,d);
+                    ^
+program_source:679:21: error: no member named 'pbr' in namespace 'engine::render'
+    engine::render::pbr::DiffuseExchange sum={};
+    ~~~~~~~~~~~~~~~~^
+program_source:682:24: error: use of undeclared identifier 'aaa_detail'
+        const float3 w=aaa_detail::burleyNormalizedProfile1D(float(delta)*mmPerPixel,d)/w0;
+                       ^
+program_source:690:32: error: use of undeclared identifier 'aaa_detail'
+            const float dz=abs(aaa_detail::reversedZToLinearCm(zq,nearCm,farCm)-cm);
+                               ^
+program_source:692:29: error: no member named 'pbr' in namespace 'engine::render'
+            engine::render::pbr::receiveDiffuse(sum,there,w*exp(-dz/sigma));
+            ~~~~~~~~~~~~~~~~^
+program_source:695:28: error: no member named 'pbr' in namespace 'engine::render'
+    return engine::render::pbr::deliveredLight(here.rgb,here.rgb,here.a,sum);
+           ~~~~~~~~~~~~~~~~^
+program_source:699:65: error: unknown type name 'AaaShadingUniforms'
+              texture2d<float> skinLight[[texture(2)]],constant AaaShadingUniforms& u[[buffer(18)]]){
+                                                                ^
+program_source:706:61: error: unknown type name 'AaaShadingUniforms'
+              texture2d<float> layer[[texture(3)]],constant AaaShadingUniforms& u[[buffer(18)]]){
+                                                            ^
+

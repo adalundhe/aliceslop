@@ -1,0 +1,4 @@
+Saint Orra build 5830fa44edbd44361a278111dd188792791df7f8f1def464cee799a130cc8963 shot f42d87020ac6b9400f5131f8a93aae0004948c2fa653a0880073395da68dde84 take f74b9ed0c04250380ad9687b5df56c0055fbc192011d36ba3387fb4593526543
+Settings {"gpu": "Apple M5 Max", "input_ticks": 4560, "options": {"--climate": "2180", "--frames": 2280, "--player-route": "metered", "--rays": "software", "--width": 1920, "--yaw": ".32"}, "ray_mode": "software", "scripted": true, "start_tick": 0}  63 assets
+Movie SHA-256 63f0de3161bd5d0352938de2b11d77629def40f73cd50096d241d6b059139273
+Previews/Reviews/Environment/Rest68B.mp4  1920 × 1080 h264 2280 consecutive pictures at 60 Hz, aac 1824000 stereo frames, peak 0.05061

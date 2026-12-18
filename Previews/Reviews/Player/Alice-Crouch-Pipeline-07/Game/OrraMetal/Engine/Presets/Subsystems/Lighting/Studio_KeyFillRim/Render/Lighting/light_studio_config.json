@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "default_exposure_ev100": 11.0,
+  "default_ambient_nits": 1.2,
+  "default_bounce_card_reflectance": 0.88,
+  "default_negative_fill_absorption": 0.82,
+  "default_sky_portal_gain": 0.75,
+  "default_preset": "studio_3point_lookdev",
+  "enable_light_linking": true,
+  "enable_gaffer_tools": true
+}

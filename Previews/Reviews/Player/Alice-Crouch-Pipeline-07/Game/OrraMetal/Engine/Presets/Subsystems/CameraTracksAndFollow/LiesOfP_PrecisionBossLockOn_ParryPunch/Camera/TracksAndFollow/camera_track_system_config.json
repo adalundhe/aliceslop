@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "crane_vista_rig": {
+    "base_arm_length_cm": 320.0,
+    "vista_arm_length_cm": 680.0,
+    "base_focal_length_mm": 34.0,
+    "vista_focal_length_mm": 26.0
+  }
+}

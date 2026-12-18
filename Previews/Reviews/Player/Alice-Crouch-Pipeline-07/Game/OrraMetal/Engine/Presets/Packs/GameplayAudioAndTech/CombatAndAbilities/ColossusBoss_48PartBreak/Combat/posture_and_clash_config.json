@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_max_posture": 420.0,
+  "default_max_poise": 320.0,
+  "hyper_armor_poise_multiplier": 4.5,
+  "guard_break_stagger_sec": 3.5,
+  "riposte_window_sec": 3.0,
+  "riposte_damage_multiplier": 3.2
+}

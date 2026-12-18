@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "max_squads": 64,
+  "max_members_per_squad": 16,
+  "max_hungarian_members": 16,
+  "max_token_holders_per_kind": 16,
+  "max_token_cooldowns": 128,
+  "min_role_hold_sec": 2.5,
+  "role_switch_hysteresis_bonus": 0.45,
+  "role_hold_lock_bonus": 1.25,
+  "regroup_casualty_ratio": 0.45,
+  "regroup_spread_radius_m": 28.0,
+  "difficulty_scale": 1.0,
+  "melee_token_base_capacity": 2,
+  "ranged_token_base_capacity": 2,
+  "heavy_token_base_capacity": 1,
+  "token_default_hold_sec": 3.0,
+  "token_post_release_cooldown_sec": 2.0,
+  "token_global_reissue_delay_sec": 0.45,
+  "preempt_priority_margin": 0.35,
+  "telegraphed_priority_bonus": 0.40,
+  "boss_priority_bonus": 2.50
+}

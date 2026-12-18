@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "tiles_x": 4,
+  "tiles_y": 4,
+  "tile_extent_m": 16.0,
+  "origin_x_m": 0.0,
+  "origin_y_m": 0.0,
+  "orca_cell_size_m": 3.0,
+  "default_agent_radius_m": 0.4,
+  "default_agent_max_speed_mps": 3.2,
+  "default_neighbor_dist_m": 6.0,
+  "default_time_horizon_sec": 2.5,
+  "default_max_neighbors": 16
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/HyperStylized_ExaggeratedShatter",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Hyper-Stylized Anime & Arcade Exaggerated Shatter",
+  "summary": "High-impact stylized action spectacle: 2.85x explosive ejecta velocity, 3.8x dramatic shard spin, 0.48x low-gravity hang-time airtime, 4.5x comic dust billows across 256 debris islands, 3.5x MPM fracture gain, and 3.2x amplified aerodynamic shockwave rings.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "destruction",
+    "stylized",
+    "arcade",
+    "anime",
+    "shatter",
+    "spectacle"
+  ],
+  "overridden_modules": [
+    "Physics/Frontier/aero_vortex_field_config.json",
+    "Physics/Frontier/mpm_continuum_config.json",
+    "World/Destruction/destruction_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (256 rigid islands + amplified aero vortex shedding)",
+    "gpu_impact": "medium-high (32 dust events/impact + stylized MPM fracture burst)",
+    "memory_impact": "low-medium",
+    "notes": "Pairs with Genre/LargeBattle_CrowdsAndDestruction or SlapstickBouncy_CartoonRagdoll for bold stylized combat read."
+  }
+}

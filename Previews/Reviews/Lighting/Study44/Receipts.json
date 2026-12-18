@@ -1,0 +1,45 @@
+{
+  "Point40b": {
+    "receipt": "Saint Orra build f808f85977a463cec9383e35157253954c1418faf77b19a9f97d8ac5b42a9a9e shot d46bba2c2b643ac2cbae59ec9a98ea57cafbdcaa2cfa33f678a04defb19f86e6 take e281b4f3b496f5cb29f06cd606edf54f0e0e4c6ae3a193093930ff42fc129806",
+    "diagnosticGain": null,
+    "files": {
+      "Point40b-0029.png": "df2b9fd167379a3c649db5dc7a513a9d6bfb5f2fc28182cd7c17ba686fc5fbc7",
+      "Point40b-0031.png": "ac0e97e80be25e2a3799ea8dd07d5cf5dcb9366ed050839217eaf39df1f3e258",
+      "Point40b-0032.png": "7370d692c41aa89e3738bee43ec2b4353113b2f794380c1061b503f04c1c2378",
+      "Point40b-0033.png": "b125998d0de8b45ebd931c72ca603d3dd80be4594cfada02a7ea93d2449d99e3",
+      "Point40b-0039.png": "de94335ed560e847ee3a3136c1da2f5fe494921c7e60ec0956d0821661cc265d"
+    }
+  },
+  "Beam40b": {
+    "receipt": "Saint Orra build f8d258057ad0159c1f2496a5bc49f6931cec7aa3e5f1ba4bcf8e1a652860f8db shot c9b2bb47f1b6bc839682f2cd1b22b340d6c08947dc75d36969026b46e3bd7129 take 92f0f455c431c35c6d60a50fe586cea35c1c67e2c61e4d0055870647d44aeb1c",
+    "diagnosticGain": null,
+    "files": {
+      "Beam40b-0029.png": "6bf7eddb69d22d39280296eaa9243310df6760ab3a57273c6aa0c2e6ae4926af",
+      "Beam40b-0031.png": "10d65abdead7369d5b2f37932eb04fc3e8d022f079ad272b230d0a3cdf167085",
+      "Beam40b-0032.png": "a7ce7b445062a35076fceed09e98af4d252e3b37cef498cc9a96e633946ed49a",
+      "Beam40b-0033.png": "a54eba0aae6ed9d57c6bc5de15bd25f049010bcf5dc02509da65d2e36c3be12f",
+      "Beam40b-0039.png": "10898572ec76f0eb5fdd6f7942ebaea6190ae337b8f5c5155bb2ef53f7bfe665"
+    }
+  },
+  "Level39-0": {
+    "receipt": "Saint Orra build aa027895f263652ae91fe92e0e1ae9e98cdcfa33ae5f68f57748495bff3d734f shot 7b15f661d9d38009a842c0c926e6c07a0c35390f9b97c14746d42f394e68ec46 take 16c0f90e58f3561e93ee28995b1b86b03c1815e1edc630b4d012fd7c105eda1c",
+    "diagnosticGain": "0",
+    "files": {
+      "Level39-0-0008.png": "8e101779309c87016ee8612c7d8db945925021977e455786378174a28ce1d136"
+    }
+  },
+  "Level39-0.5": {
+    "receipt": "Saint Orra build aa027895f263652ae91fe92e0e1ae9e98cdcfa33ae5f68f57748495bff3d734f shot 7b15f661d9d38009a842c0c926e6c07a0c35390f9b97c14746d42f394e68ec46 take 16c0f90e58f3561e93ee28995b1b86b03c1815e1edc630b4d012fd7c105eda1c",
+    "diagnosticGain": "0.5",
+    "files": {
+      "Level39-0.5-0008.png": "fa3fae24490066e1192f43250f80aab03248ae5075dc814c6d9c17a7a228fd9e"
+    }
+  },
+  "Level39-1": {
+    "receipt": "Saint Orra build aa027895f263652ae91fe92e0e1ae9e98cdcfa33ae5f68f57748495bff3d734f shot 7b15f661d9d38009a842c0c926e6c07a0c35390f9b97c14746d42f394e68ec46 take 16c0f90e58f3561e93ee28995b1b86b03c1815e1edc630b4d012fd7c105eda1c",
+    "diagnosticGain": "1",
+    "files": {
+      "Level39-1-0008.png": "06ce1d531aabc7c871bf9f1708fe6f2e4c1429ab8329b70c5775627dad1e7595"
+    }
+  }
+}

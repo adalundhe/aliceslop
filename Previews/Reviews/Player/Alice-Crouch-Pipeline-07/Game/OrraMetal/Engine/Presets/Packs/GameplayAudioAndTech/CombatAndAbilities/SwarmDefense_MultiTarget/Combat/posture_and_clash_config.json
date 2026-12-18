@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "default_max_posture": 130.0,
+  "base_posture_regen_per_sec": 24.0,
+  "posture_regen_delay_sec": 0.5,
+  "poise_regen_per_sec": 28.0,
+  "hyper_armor_poise_multiplier": 2.6,
+  "hitstop_min_time_scale": 0.15,
+  "hitstop_max_duration_sec": 0.1
+}

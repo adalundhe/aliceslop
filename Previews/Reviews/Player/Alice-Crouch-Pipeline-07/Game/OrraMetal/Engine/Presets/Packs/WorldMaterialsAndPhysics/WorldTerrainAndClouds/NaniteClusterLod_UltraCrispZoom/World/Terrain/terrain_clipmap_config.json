@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "focal_pixels": 2160.0,
+  "target_pixel_error": 0.55,
+  "max_tess_factor": 48.0
+}

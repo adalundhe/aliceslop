@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "default_display_target": "apple_xdr_edr",
+  "default_tonemapper": "khronos_pbr_neutral",
+  "xdr_peak_nits": 1600.0,
+  "exposure_ev": 0.0,
+  "cdl_slope_rgb": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "cdl_offset_rgb": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "cdl_power_rgb": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "cdl_saturation": 1.0,
+  "enable_3d_lut": false
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 18.0,
+    "ambient_temp_k": 281.15,
+    "relative_humidity_01": 0.94,
+    "wind_speed_mps": 7.5
+  },
+  "rates": {
+    "runoff_film_gain_mm": 1.45,
+    "runoff_streak_contrast": 0.55
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/ZeroGravity_Orbital",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Zero-Gravity Orbital Free-Fall Physics",
+  "summary": "Authentic 0.0 m/s^2 orbital microgravity across TGS rigid bodies, Featherstone articulations, anatomical ragdolls, and XPBD cloth: ultra-low vacuum drag (0.001), full implicit gyroscopic torque conservation (8 Newton iterations, theta=1.0), and disabled sleeping so drifting tools and astronauts tumble indefinitely.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "zero-g",
+    "orbital",
+    "space",
+    "gyroscopic",
+    "microgravity"
+  ],
+  "overridden_modules": [
+    "Physics/Frontier/xpbd_soft_body_cloth_config.json",
+    "Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.json",
+    "Physics/Rigid/Frontier/featherstone_articulation_config.json",
+    "Physics/Rigid/Frontier/tgs_soft_ccd_solver_config.json",
+    "Physics/Rigid/parallel_solver_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (sleeping disabled & 8 implicit gyroscopic Newton iterations)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Stacks seamlessly with BrushedTitanium_SciFi for EVA spacewalks and orbital station interiors."
+  }
+}

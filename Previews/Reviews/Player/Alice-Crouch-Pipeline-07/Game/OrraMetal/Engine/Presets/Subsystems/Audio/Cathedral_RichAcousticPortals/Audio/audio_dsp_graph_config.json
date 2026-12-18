@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_nodes_per_graph": 256,
+  "max_delay_line_samples": 16384
+}

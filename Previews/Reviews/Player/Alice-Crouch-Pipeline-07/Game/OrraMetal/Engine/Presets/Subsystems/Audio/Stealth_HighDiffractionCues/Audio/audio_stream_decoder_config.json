@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "max_streaming_voices": 32,
+  "resident_head_duration_ms": 110,
+  "spsc_ring_blocks": 32,
+  "io_prefetch_low_watermark_blocks": 10,
+  "default_codec": "ima_adpcm_4bit"
+}

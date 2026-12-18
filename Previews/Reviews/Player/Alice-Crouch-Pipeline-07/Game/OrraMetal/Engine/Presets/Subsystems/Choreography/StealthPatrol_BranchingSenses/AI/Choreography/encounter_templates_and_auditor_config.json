@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_ambush_predictive_horizon_sec": 1.8,
+  "error_on_deadlocked_barriers": true,
+  "error_on_zero_cooldown_feedback_loops": true
+}

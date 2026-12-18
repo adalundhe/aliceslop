@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "ray_count": 2048,
+  "max_bounces": 3,
+  "speed_of_sound_mps": 1480.0,
+  "air_humidity_01": 1.0,
+  "early_reflection_window_ms": 45.0,
+  "rir_duration_sec": 1.6,
+  "max_diffraction_loss_db": 10.0
+}

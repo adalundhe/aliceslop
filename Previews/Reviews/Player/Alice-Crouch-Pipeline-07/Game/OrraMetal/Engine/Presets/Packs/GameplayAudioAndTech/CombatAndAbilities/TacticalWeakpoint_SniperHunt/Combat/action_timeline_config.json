@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_sweep_substeps": 24,
+  "max_swept_hits_per_step": 64
+}

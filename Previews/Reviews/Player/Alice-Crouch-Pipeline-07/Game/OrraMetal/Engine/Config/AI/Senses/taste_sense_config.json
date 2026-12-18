@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_tasters": 512,
+  "max_contacts_per_tick": 256,
+  "blood_oxidation_half_life_sec": 300.0,
+  "toxin_learn_threshold": 0.28,
+  "aversion_warn_threshold": 0.35,
+  "aversion_decay_per_hour": 0.02,
+  "parallel_min_tasters": 32,
+  "aversion_ring_capacity": 8
+}

@@ -1,0 +1,94 @@
+Reflection and transmission backend software
+4x MSAA, 8-phase temporal sampling, dynamic direct light and static diffuse bounce
+Maya paving 9 stock, 2048 squared, 402653160 data bytes, 203014144+203014144 resident bytes
+NTF5: 136635 distinct sites, 1102383 active corrective links, neutral fields 0 and 13 baked
+NY01 40653 + OF01 26230 sites, NC01/NC02 95735 rows
+NB02 f8fc915e 141324 fitted lower corners
+SF01 1024380 corners, 20 garment cuts, packed range 3fffff
+Couching 50647 fitted ORR2 sites
+Silk facing 810 sites rebound, 5991 layer supports
+Dress 21 cuts, 343203 bound sites, 1863/2284 active guides, 7102 constraints, 889 sewn spans
+Bound 74973 pressure sites in 1765 patches
+Jewelry: 135 links, 5 mounts, 3718 NY01 sites, 166 contact tracks, 4534 pinned comb triangles
+Face: 1705553 links, 1685458 bent normals, 29817176 bytes GPU
+NS01 1704 sites, 3360 triangles. Linear red 0.0669 to 0.7121
+NH01 89465 + 89465 sites, 189846 split, 47336 HC01, 134090 NG01 displacement and normal fields
+NP01 material 11: 565758 / 565758 corners
+NP01 material 13: 406038 / 406038 corners
+NP01 material 14: 71232 / 71232 corners
+NP01 material 5: 19194 / 19194 corners
+NP01 material 12: 88704 / 88704 corners
+Nell: 823632 vertices 1205480 triangles, 260712 active rows x 192
+Brow bindings 13680 sites, 437760 bytes
+Sewn trim 7725 ties, 40500 vertices, 425258 bytes
+Nell fitted hands 189846 corners, 47336 skin and nail corners, 9459052 static and 3029504 scratch GPU bytes
+Nell poses 823632 sites and reorients 526979 using 3058427 indexed edges
+Nell 3 material spans, 323932 complexion triangles
+Groom 5731527 knots, 109893 dye runs, 185167152 bytes with pigments
+Temple 83163 paths, 385933 mobile optical samples
+Hair 1103 guides, 31640 stations, 4052 fine roots, 29000988 bytes of bindings and poses
+Saint Orra cast: 21 models, 1371608 distinct vertices, 2188706 triangles
+Procession: 36 apparitions, 5834679 triangles
+COURSE page=0,-1 at=10545.00,2470.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=1,-1 at=10545.00,2470.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=2,-1 at=10545.00,2470.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=0,0 at=10545.00,2470.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=1,0 at=10545.00,2470.00 faces=62915 cuts=1 tiles=120 area=480000 actual=480000 low=-2.919238 high=2.846943
+COURSE page=2,0 at=10545.00,2470.00 faces=159134 cuts=2 tiles=531 area=1337500 actual=1337500 low=-2.977339 high=2.843741
+COURSE page=0,1 at=10545.00,2470.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=1,1 at=10545.00,2470.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=2,1 at=10545.00,2470.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=3,1 at=10545.00,2470.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+GRADE_RES near=12/16 triangles=749550/1048576
+District 1 at 10000 2500: 110 active, 165.21 MiB mesh upload, 274.49 ms host
+Stream CPU ms district 1 tick 0 misses 110 terrain 53.8059 capture 3.0580 bind 105.4337 service 0.0412 rays 63.1247 skyline 39.7748 solve 3.1315 atlas 6.1230 total 274.4928
+Apple M5 Max | startup 8.28s | hair 11236570 triangles (wide 2689716) | cast 2188706 | city 1160688 | 2721.4 MiB Metal
+Saint Orra build 34229dbe1daff8d99c768ec4931e638e2ee1eeac4b2df130a4a3bed61f4ea123 shot aee4568645b5da4e47846859e14f58e7146f4b9dacba0a9f89af40b06a6dfce3
+Player route requests 000 committed 000 hip 77.4..84.9 cm speed 118.0 cm/s end 10434.99 2911.08 0.00
+Saint Orra build 34229dbe1daff8d99c768ec4931e638e2ee1eeac4b2df130a4a3bed61f4ea123 shot aee4568645b5da4e47846859e14f58e7146f4b9dacba0a9f89af40b06a6dfce3 take 51e58262929e8d28643af9c6dfdb23d36b67f963661eaff1b7d7086f92c98ca2
+Optics 15 reaches, 1 media, 1 windows. First 1153178350093598724 T 293.1500 K p 101325.0 Pa rho 998.20715 kg/m3 n 1.33298671 origin 10000 2500 reach -1401.0 -4939.0 -1023.900 cm
+Liquid surfaces 68 resident, 15 active, 53 at authored fill
+Movie SHA-256 ac45be94d7799b966434fd504edb548b6ef60f31f02608ecf724d21c6dd33871
+Movie /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Lighting/Iteration150/Edge179/Saved/OrraMetal/Lighting/KerbBase179.mp4, 360 frames at 60 fps, 288000 stereo frames at 48000 Hz
+Physics atmosphere peak 1983 moving blocks
+Physics outlets 4 hot, 8064 carrier births, 6924 peak, 1983 contacts, 0 refused, 0 lifted, kg entered/declined/retained/retired 0.397384032 0.000000000 0.000667372 0.073917567 and cooled 217582.577075 J
+Catchments 11429.104 m2 initial 6.949260692 m3 + 0.480022376 direct + 0.034299311 routed, stored 7.250243836 shed 0.212959906 departed 0.000000000 evaporated 0.000583795 balance -1.50102152929e-13
+Roof flight 8501 peak 8712 accepted 0 deferred 15836 breaks 1060 sprays 0 limited, 0.212959906 m3 accepted 0.094019196 airborne 0.001901617 film 0.000510453 channel 0.034299311 roof 0.055659503 other 0.026569825 departed 0.000066852 spray 0.197130401 J of 54.769357309 balance -3.60822483003e-16
+Moving supports patches 400 pairs 0 held 0 swept 2.54000618232e-05 displaced 2.53999661249e-05 extracted 0 admitted 0 m3 work 0.0771878061 shear 0.000261604416 launch 0 J reaction 0.0001119559 -2.096313e-05 0 Ns
+Paving m3 initial 8.386240826 received 2.766914148 runoff 0.001901617 stored 11.164117630 mobile 8.396020025 evaporated 0.000282103 absorbed 0.000000000 drained 0.003665378 overflow 0.000000000 departed 0.000000000 balance 0.000000000000 shear 0 0.000000000 J
+Physics tick CPU n=720 mean 27.6107 ms p50/p95 histogram 2.08/5.12 ms (5.12 ms cap) peak 229.5349 ms tick 319
+Physics pack CPU excl buffer wait n=360 mean 2.7091 ms p50/p95 histogram 2.65/3.07 ms (5.12 ms cap) peak 8.7340 ms tick 2
+Physics render page wait n=360 mean 0.0004 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0116 ms tick 2
+Physics scene 693 static, 165 driven, 207 linked, 0 peak free, 0 released, 20810 births, 2065 peak active particles, 16445 solid and 2290 water contacts, 0 refused releases, 0 denied emissions, 8721 peak fluid words
+Camera cover diverted 0 of 0 approaching drops
+Camera glass taps 0, arrival capacity loss 0
+Camera cover 0 impacts, 0 merges, 0 exits, 0 overflow, 0 retained. Water mm3 in 0.00000 held 0.00000 evaporated 0.00000 out 0.00000. 0 wet pictures peak 0 caps, stamp e3caf144564cbdbb
+Offline GPU durations, whole frames, zero-based indices, no display timing
+All frames n=360 median 56.622 ms p95 64.151 ms p99 66.785 ms over 1/60 s 360 peak 71.715 ms at frame 28 tick 58 p99.9 71.715 ms total 20033.889 ms
+GPU over 1/30 s 360 of 360, longest run 360 frames starting at frame 0
+Hair stage at peak 4, longest run over 1/60 s 360 frames starting at frame 0
+Hair stage 0 n=0
+Hair stage 1 n=0
+Hair stage 2 n=0
+Hair stage 3 n=0
+Hair stage 4 n=360 median 56.622 ms p95 64.151 ms p99 66.785 ms over 1/60 s 360 peak 71.715 ms at frame 28 tick 58 p99.9 71.715 ms total 20033.889 ms
+Mean street triangles key 581236, moon 465997, camera 143246, clerestory 0. 0 meshed, slowest restream 0.00 ms
+Reflection and transmission backend software, 749550 triangles, 18979360 resident acceleration bytes, 18848296 uploads in bytes, 12 parcel builds
+Current static occlusion cones in 327 of 327 rebuilt camera plans
+Street camera material calls 5127, plain triangles 479289, query triangles 51089274
+Immutable 1 m tile bytes 2110512 near, 3328368 far, 74160 plan bytes. Camera 327 builds / 360 uses. 17776 visibility jobs in 360 batches
+Receiver selections 313, shadow draw-list changes 1289 of 1351 uses
+Rendered 360 at 1920x1080 in 73.116s incl. export, GPU median 56.622 ms p95 64.151 ms; Metal 3376.9 MiB process peak sample 8800.8 MiB; position 10435.0 2911.1 0.0
+Physics layers 483 occupied, 0 storage refusals, 0 peak off page, 0.0000000 J, 0.000667372 kg retained, 0.000000000 kg scoured
+Physics surface selection 483 peak outside guarded lens, 0 peak in-view overflow
+Physics visible charts 0 peak, 0 index entries, 0 peak unbound
+Surface grants 1004 town 0 linked 0 released, 521 merged 605 partial. Returned 882 no adhesion 27 local full 0 no family 0 no target 0 invalid. Storage refused 0 material 0 kg 0 J and 0 work records
+Surface all packets 1913 incidents 1004 captures, accepted 0.000667372016288 of 0.00225251312663 kg and 279.270213894 of 970.114127583 J
+Surface carrier Ash 1086 incidents 630 captures, accepted 0.000295023379555 of 0.00090272714583 kg and 80.4694140849 of 241.498295222 J
+Surface carrier Ember 827 incidents 374 captures, accepted 0.000372348636733 of 0.0013497859808 kg and 198.800799809 of 728.615832361 J
+Surface receiver Limestone 1005 incidents 541 captures, accepted 0.000244674988082 of 0.000872380286731 kg and 47.7631940216 of 188.094701557 J
+Surface receiver Iron 908 incidents 463 captures, accepted 0.000422697028206 of 0.0013801328399 kg and 231.507019873 of 782.019426026 J
+Saint Orra build 34229dbe1daff8d99c768ec4931e638e2ee1eeac4b2df130a4a3bed61f4ea123 shot aee4568645b5da4e47846859e14f58e7146f4b9dacba0a9f89af40b06a6dfce3 take 51e58262929e8d28643af9c6dfdb23d36b67f963661eaff1b7d7086f92c98ca2
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--climate": "2264", "--frames": 360, "--player-route": "kerb", "--rays": "software", "--width": 1920, "--yaw": "2.55"}, "ray_mode": "software", "scripted": true, "start_tick": 0}  84 assets
+Movie SHA-256 ac45be94d7799b966434fd504edb548b6ef60f31f02608ecf724d21c6dd33871
+Saved/OrraMetal/Lighting/KerbBase179.mp4  1920 × 1080 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.04825

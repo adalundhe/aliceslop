@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Materials/StormWet_Capillary",
+  "category": "Subsystems",
+  "domain": "Materials",
+  "title": "Storm-Wet Capillary Imbibition Regime",
+  "summary": "Saturates porous masonry, wood, and textiles under a 42 mm/hr cloudburst (96% RH, 8 C) with deep Washburn darkening, glossy water-film roughness floors, strong runoff streaking, and wet acoustic muting.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "wet",
+    "storm",
+    "capillary",
+    "washburn",
+    "rain"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/stratified_interior_config.json",
+    "Materials/material_traits_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (same substrate shader path, active capillary film terms)",
+    "memory_impact": "negligible",
+    "notes": "Keep conditional on rainy scenes or explicit wet test fixtures; drives coherent visual, friction, and acoustic wetting."
+  }
+}

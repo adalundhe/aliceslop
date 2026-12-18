@@ -1,0 +1,7 @@
+Path	First	Last	Before_peak_y	After_peak_y	Before_step	After_step	Changed_pixels_per_frame	Delta_luma_rms
+settled	0	7	359	359	2.5583	2.61418	684.75	0.340486
+settled	16	24	382	382	2.4888	2.4888	697.44	0.312379
+street-again	0	39	382	359	2.475	2.48412	697.83	0.320798
+street-again	40	79	363	363	2.09935	2.11372	795.35	0.353598
+street-again	80	119	379	379	2.02174	1.95613	1000.02	0.519781
+street-again	120	179	388	388	2.17867	2.1249	1088.48	0.68456

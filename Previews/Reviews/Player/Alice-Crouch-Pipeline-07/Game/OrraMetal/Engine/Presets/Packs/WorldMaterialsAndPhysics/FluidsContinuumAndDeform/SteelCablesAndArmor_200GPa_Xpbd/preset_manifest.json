@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/SteelCablesAndArmor_200GPa_Xpbd",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "200 GPa Steel Cables, Chainmail & Cosserat Rods (32-Substep XPBD)",
+  "summary": "Zero-sag ultra-stiff steel rigging, suspension cables, and chainmail hauberks: 32 XPBD substeps x 4 iterations eliminating rubber-band elongation, expanded 65K Cosserat rod & 262K stretch constraint pools, minimal wet-softening (0.05), high 1.8 tear strain, damped metallic flutter (0.2), and tight 5 mm self-collision spatial hashing.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "xpbd",
+    "cables",
+    "chainmail",
+    "cosserat",
+    "stiff",
+    "200gpa"
+  ],
+  "overridden_modules": [
+    "Physics/Collision/Frontier/screw_ccd_and_scene_queries_config.json",
+    "Physics/Frontier/xpbd_soft_body_cloth_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "high (32 substeps x 4 XPBD iterations + 65K self-collision pairs)",
+    "gpu_impact": "medium",
+    "memory_impact": "medium (65K particles, 262K stretch constraints, 65K Cosserat rods)",
+    "notes": "Demonstrates true substepped XPBD convergence for stiff steel ropes and metallic mail without spring explosion."
+  }
+}

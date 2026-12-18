@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Interactive/BlockingStudio_WireframeAndGraph",
+  "category": "Subsystems",
+  "domain": "Interactive",
+  "title": "Animation Blocking Wireframe Studio & Modeling Graph",
+  "summary": "Dedicated animation-blocking and defect-audit studio: 1920x1080 multi-angle anatomical wireframe panels (skeleton, muscle fibers, tendons, motion arcs, GRF arrows), strict foot-slide & hinged-waist audits, and 1280x720 offline HTML viewer exports.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "interactive",
+    "tools",
+    "animation-blocking",
+    "wireframe",
+    "modeling-graph",
+    "audit"
+  ],
+  "overridden_modules": [
+    "Tools/anatomical_wireframe_studio_config.json",
+    "Tools/animation_modeling_graph_config.json",
+    "Tools/character_workbench_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (offline/interactive blocking evaluation & audit pass)",
+    "gpu_impact": "low (anti-aliased 32K wireframe primitives)",
+    "memory_impact": "low",
+    "notes": "Enforces zero-foot-slide (<0.35 cm/step), strict waist bend distribution, and clean multi-angle offline review exports."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/World/DenseProcedural_Forest",
+  "category": "Subsystems",
+  "domain": "World",
+  "title": "Dense Procedural Forest & Micro-Detail Terrain",
+  "summary": "Scales GPU procedural placement to 524,288 instances across 512 cells, tightens Cluster LOD DAG to 0.75 px error, raises World Partition memory to 512 MiB, and refines terrain clipmap micro-relief.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "forest",
+    "foliage",
+    "procedural-placement",
+    "cluster-lod",
+    "open-world"
+  ],
+  "overridden_modules": [
+    "World/Placement/procedural_placement_config.json",
+    "World/Terrain/terrain_clipmap_config.json",
+    "World/cluster_lod_dag_config.json",
+    "World/world_partition_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (GPU-driven placement & LOD DAG)",
+    "gpu_impact": "high (524K foliage instances + 0.75px cluster error threshold)",
+    "memory_impact": "high (512 MiB world partition streaming rings)",
+    "notes": "Eliminates distant tree popping via hemisphere impostors and 256K visible draw capacity."
+  }
+}

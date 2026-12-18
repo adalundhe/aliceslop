@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "gjk_max_iterations": 64,
+  "gjk_tolerance_cm": 0.0001,
+  "epa_max_iterations": 64,
+  "epa_tolerance_cm": 0.0001,
+  "ccd_max_steps": 96,
+  "ccd_tolerance_cm": 0.001,
+  "max_hull_vertices": 64,
+  "max_compound_children": 16
+}

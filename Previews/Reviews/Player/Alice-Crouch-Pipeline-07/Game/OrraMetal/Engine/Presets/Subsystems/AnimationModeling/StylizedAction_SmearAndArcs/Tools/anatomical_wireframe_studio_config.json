@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "bone_line_radius_cm": 0.65,
+  "joint_sphere_radius_cm": 1.6,
+  "muscle_fiber_radius_cm": 0.85,
+  "tendon_segment_radius_cm": 0.58,
+  "motion_arc_radius_cm": 0.85,
+  "spacing_tick_length_cm": 3.4,
+  "capsule_ring_segments": 12,
+  "capsule_stations": 3,
+  "aa_feather_px": 1.35,
+  "default_layer_mask": 31,
+  "palette_silhouette_fg_rgba": [250, 250, 255, 255],
+  "palette_silhouette_bg_rgba": [6, 10, 16, 255]
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 12,
+  "solver_iterations": 2,
+  "max_particles": 65536,
+  "max_stretch_constraints": 196608,
+  "max_bend_constraints": 98304,
+  "max_rod_elements": 32768,
+  "max_hill_muscles": 2048
+}

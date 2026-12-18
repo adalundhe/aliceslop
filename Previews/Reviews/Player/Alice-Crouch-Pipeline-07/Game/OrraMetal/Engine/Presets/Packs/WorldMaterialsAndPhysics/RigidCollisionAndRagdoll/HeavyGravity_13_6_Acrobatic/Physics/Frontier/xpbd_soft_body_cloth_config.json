@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "gravity_mps2": -13.6,
+  "substeps_per_frame": 10,
+  "global_damping_per_s": 0.45
+}

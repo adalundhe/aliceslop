@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "archive_schema_version": 1,
+  "max_migration_hops": 64,
+  "input_ring_capacity_pow2": 4096,
+  "keyframe_capacity": 64,
+  "max_keyframe_bytes": 4096,
+  "verify_checksum_on_load": true
+}

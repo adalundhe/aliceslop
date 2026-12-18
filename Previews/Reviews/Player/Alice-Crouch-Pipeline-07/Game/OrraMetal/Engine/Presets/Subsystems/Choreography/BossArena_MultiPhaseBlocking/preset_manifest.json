@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Choreography/BossArena_MultiPhaseBlocking",
+  "category": "Subsystems",
+  "domain": "Choreography",
+  "title": "Boss Arena Multi-Phase Statechart & Theatrical Blocking",
+  "summary": "Zero-debounce multi-phase combat choreography tuned for tight synchronized blocking beats, high-agility arena repositioning, music-beat quantized signature cues, and deep phase-transition cascades.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "choreography",
+    "boss",
+    "statechart",
+    "blocking",
+    "combat"
+  ],
+  "overridden_modules": [
+    "AI/Choreography/encounter_choreographer_config.json",
+    "AI/Choreography/encounter_templates_and_auditor_config.json",
+    "AI/Choreography/npc_path_and_blocking_system_config.json",
+    "AI/Choreography/universal_trigger_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low (only active boss phase triggers evaluate)",
+    "gpu_impact": "none",
+    "memory_impact": "low (256 synced beats, compact phase tables)",
+    "notes": "Built for 3+ phase encounters with part-break, posture-break, and musical beat cues."
+  }
+}

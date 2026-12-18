@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "quantization": {
+    "pos_bits": 20,
+    "vel_bits": 14,
+    "quat_comp_bits": 12,
+    "pos_dirty_eps_cm": 0.2,
+    "vel_dirty_eps_mps": 0.01
+  },
+  "rollback": {
+    "peer_count": 4,
+    "local_peer_id": 0,
+    "input_delay_frames": 1,
+    "max_rollback_frames": 12
+  },
+  "interest": {
+    "max_relevancy_dist_cm": 25000.0,
+    "initial_tracked_entities": 512
+  }
+}

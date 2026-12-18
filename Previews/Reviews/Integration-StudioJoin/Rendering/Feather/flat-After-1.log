@@ -1,0 +1,10 @@
+Level 0.00 144 crossing missing seats, 0 wrong, peak 0.00000012
+Station 21097 normal 0.00175916 colour 0.00000000 rough 0.00000000
+Fitted 0.00 144 crossing missing seats, 1 wrong, peak 0.00175916
+Station 25777 normal 0.00136059 colour 0.00000000 rough 0.00000000
+Fitted 0.25 144 crossing missing seats, 1 wrong, peak 0.00136059
+Station 20355 normal 0.00035139 colour 0.00000000 rough 0.00000000
+Fitted 0.50 144 crossing missing seats, 1 wrong, peak 0.00035139
+Fitted 0.75 144 crossing missing seats, 0 wrong, peak 0.00000012
+Fitted 1.00 144 crossing missing seats, 0 wrong, peak 0.00000012
+Probe GPU 1 submission 1.178875 ms

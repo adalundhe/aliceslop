@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_omega": 18.0,
+  "default_zeta": 1.0,
+  "default_exp_rate_per_sec": 12.0
+}

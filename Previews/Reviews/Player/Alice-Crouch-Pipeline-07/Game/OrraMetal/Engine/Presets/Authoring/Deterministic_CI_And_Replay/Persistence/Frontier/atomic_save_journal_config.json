@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "backup_ring_count": 4,
+  "require_full_fsync": true,
+  "require_hmac_verification": true,
+  "verify_backup_on_rotate": true,
+  "allow_legacy_unauthenticated": false
+}

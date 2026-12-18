@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "cell_size_m": 1.5,
+  "acoustic_decay_per_sec": 0.45,
+  "search_diffusion_max_alpha": 0.78
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "full_frame_36x24",
+    "width_mm": 36.0,
+    "height_mm": 24.0,
+    "base_iso": 250.0,
+    "readout_time_ms": 11.5,
+    "shutter_readout_mode": "rolling"
+  },
+  "optics": {
+    "focal_length_mm": 50.0,
+    "focus_distance_m": 3.5,
+    "focus_breathing_strength": 0.35,
+    "aperture_fstop": 2.8,
+    "optical_transmission": 0.95,
+    "iris_blade_count": 9,
+    "anamorphic_squeeze": 1.0,
+    "distortion_k1": -0.008,
+    "lateral_ca_strength": 0.14,
+    "longitudinal_ca_strength": 0.1,
+    "natural_vignette_strength": 0.48,
+    "mechanical_vignette_strength": 0.12,
+    "shutter_angle_deg": 172.8,
+    "iso": 250.0
+  },
+  "autofocus": {
+    "natural_omega": 11.0,
+    "damping_ratio": 0.95,
+    "contrast_hunt_amp": 0.02
+  }
+}

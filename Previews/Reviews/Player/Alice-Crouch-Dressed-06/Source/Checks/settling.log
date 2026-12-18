@@ -1,0 +1,69 @@
+NTF5: 136635 distinct sites, 1102383 active corrective links, neutral fields 0 and 13 baked
+NLF2 17969 fitted sites, 17969 submitted, 17969 material frames
+Labial fit 27029 sites, 23 shared facets, maximum 0.19061 mm
+NY01 40653 + OF01 26230 sites, NC01/NC02 95735 rows
+NB02 f8fc915e 141324 fitted lower corners
+SF01 1024380 corners, 20 garment cuts, packed range 3fffff
+Couching 50647 fitted ORR2 sites
+Silk facing 810 sites rebound, 5991 layer supports
+Dress 21 cuts, 343203 bound sites, 1863/2284 active guides, 7102 constraints, 889 sewn spans
+Bound 74973 pressure sites in 1765 patches
+Jewelry: 135 links, 5 mounts, 3718 NY01 sites, 166 contact tracks, 4534 pinned comb triangles
+Face: 1705553 links, 1685461 bent normals, 29817176 bytes GPU
+NS01 1704 sites, 3360 triangles. Linear red 0.0669 to 0.7121
+NH01 89465 + 89465 sites, 189846 split, 47336 HC01, 134090 NG01 displacement and normal fields
+NP01 material 11: 565758 / 565758 corners
+NP01 material 13: 406038 / 406038 corners
+NP01 material 14: 71232 / 71232 corners
+NP01 material 5: 19194 / 19194 corners
+NP01 material 12: 88704 / 88704 corners
+Nell: 823632 vertices 1205480 triangles, 260712 active rows x 192
+Fine hair 1167 shafts, 48796 knots on fitted follicles
+Saint Orra cast: 21 models, 1371608 distinct vertices, 2188706 triangles
+sustain pitch belt-to-neck 46.72 sternum -70.01 face -28.10 ankleForeAft 59.50 hip 0.0,57.7 knees 49.1/24.6 hand 52.4/43.0
+sustain support at 181, L 66..97, R 109..135, gaps 0.000 0.000, unsupported 0
+  hip 57.75 sagittal 40.45 arc 2.188 knees 98.8/82.3 neck 8.05 cm 41.69 deg head -28.10 sight -20.03
+  rib 2.19 lumbar 1.80 wrists 4.63 / 0.00
+regathered pitch belt-to-neck 46.75 sternum -70.01 face -27.96 ankleForeAft 59.50 hip 0.0,57.7 knees 49.1/24.6 hand 52.4/43.0
+  hip 57.75 sagittal 40.45 arc 2.187 knees 98.8/82.3 neck 8.05 cm 42.07 deg head -27.96 sight -20.03
+  rib 2.19 lumbar 1.80 wrists 4.63 / 0.00
+sustain lift 66/109 unsupported 0 floor -0.00366 near 0.24321@460 contact 0.00774 knee 1.7226@63 ankle 1.2902@446 wrist 3.6403@446 head 3.0953
+release-55 lift 66/-1 unsupported 0 floor -0.00369 near 0.17852@65 contact 0.01278 knee 1.7226@63 ankle 1.4808@111 wrist 2.8088@67 head 3.0953
+release-63 lift 66/-1 unsupported 0 floor -0.00369 near 0.17852@65 contact 0.01278 knee 1.7226@63 ankle 1.4808@111 wrist 2.8088@67 head 3.0953
+release-74 lift 66/-1 unsupported 0 floor -0.00369 near 0.17852@65 contact 0.01278 knee 1.7226@63 ankle 1.4808@111 wrist 2.8088@67 head 3.0953
+release-83 lift 66/-1 unsupported 0 floor -0.00369 near 0.17852@65 contact 0.01278 knee 1.7226@63 ankle 1.4808@111 wrist 2.8088@67 head 3.0953
+release-94 lift 66/-1 unsupported 0 floor -0.00369 near 0.27428@127 contact 0.00007 knee 1.7226@63 ankle 1.4632@114 wrist 2.8088@67 head 3.0953
+release-110 lift 66/109 unsupported 0 floor -0.00369 near 0.25214@165 contact 0.00772 knee 1.7226@63 ankle 1.5037@153 wrist 2.8088@67 head 3.0953
+release-134 lift 66/109 unsupported 0 floor -0.00367 near 0.27707@166 contact 0.00772 knee 2.1920@166 ankle 1.5042@192 wrist 3.9796@155 head 3.0953
+reverse-64 pitch belt-to-neck 46.72 sternum -70.01 face -28.10 ankleForeAft 59.50 hip 0.0,57.7 knees 49.1/24.6 hand 52.4/43.0
+reverse-64 support at 181, L 66..97, R 109..135, gaps 0.000 0.000, unsupported 0
+  transfer knee L 98.84 R 82.33, arc 2.19
+reverse-64 pitch belt-to-neck 46.72 sternum -70.01 face -28.11 ankleForeAft 59.50 hip 0.0,57.7 knees 49.1/24.6 hand 52.4/43.0
+reverse-64 support at 204, L 66..97, R 109..135, gaps 0.000 0.000, unsupported 0
+  hip 57.75 sagittal 40.45 arc 2.188 knees 98.8/82.3 neck 8.05 cm 41.69 deg head -28.11 sight -20.03
+  rib 2.19 lumbar 1.80 wrists 4.63 / 0.00
+reverse-64 lift 66/109 unsupported 0 floor -0.00366 near 0.24321@286 contact 0.00774 knee 1.7226@63 ankle 1.2902@272 wrist 3.6710@272 head 3.0953
+reverse-75 pitch belt-to-neck 46.72 sternum -70.01 face -28.10 ankleForeAft 59.50 hip 0.0,57.7 knees 49.1/24.6 hand 52.4/43.0
+reverse-75 support at 181, L 66..97, R 109..135, gaps 0.000 0.000, unsupported 0
+  transfer knee L 98.84 R 82.33, arc 2.19
+reverse-75 pitch belt-to-neck 46.72 sternum -70.01 face -28.11 ankleForeAft 59.50 hip 0.0,57.7 knees 49.1/24.6 hand 52.4/43.0
+reverse-75 support at 215, L 66..97, R 109..135, gaps 0.000 0.000, unsupported 0
+  hip 57.75 sagittal 40.45 arc 2.188 knees 98.8/82.3 neck 8.05 cm 41.69 deg head -28.11 sight -20.03
+  rib 2.19 lumbar 1.80 wrists 4.63 / 0.00
+reverse-75 lift 66/109 unsupported 0 floor -0.00366 near 0.24321@286 contact 0.00774 knee 1.7226@63 ankle 1.2902@272 wrist 3.6710@272 head 3.0953
+reverse-87 pitch belt-to-neck 46.56 sternum -69.87 face -28.11 ankleForeAft 39.47 hip 4.4,57.1 knees 48.4/32.7 hand 58.8/50.5
+reverse-87 support at 181, L 66..122, R 175..-1, gaps 0.000 1.436, unsupported 0
+  transfer knee L 91.16 R 76.00, arc 2.10
+reverse-87 pitch belt-to-neck 46.72 sternum -70.01 face -28.10 ankleForeAft 59.50 hip 0.0,57.7 knees 49.1/24.6 hand 52.5/43.0
+reverse-87 support at 227, L 66..122, R 175..201, gaps 0.000 0.000, unsupported 0
+  hip 57.75 sagittal 40.45 arc 2.187 knees 98.8/82.3 neck 8.05 cm 41.68 deg head -28.10 sight -20.03
+  rib 2.19 lumbar 1.80 wrists 4.60 / 0.00
+reverse-87 lift 66/175 unsupported 0 floor -0.00366 near 0.34564@123 contact 0.01278 knee 1.7226@63 ankle 1.4824@111 wrist 3.6715@272 head 3.0953
+reverse-109 pitch belt-to-neck 46.09 sternum -69.67 face -27.89 ankleForeAft 14.53 hip 3.5,56.4 knees 41.2/34.1 hand 59.1/57.7
+reverse-109 support at 181, L 66..97, R 112..123, gaps 1.619 0.000, unsupported 0
+  transfer knee L 71.77 R 78.38, arc 2.00
+reverse-109 pitch belt-to-neck 46.71 sternum -69.97 face -28.07 ankleForeAft 59.50 hip 0.0,57.8 knees 49.1/24.6 hand 53.4/43.5
+reverse-109 support at 249, L 66..97, R 112..123, gaps 0.000 0.000, unsupported 0
+  hip 57.75 sagittal 40.46 arc 2.180 knees 98.8/82.3 neck 8.05 cm 41.67 deg head -28.07 sight -20.04
+  rib 2.18 lumbar 1.79 wrists 4.33 / 0.00
+reverse-109 lift 66/112 unsupported 0 floor -0.00366 near 0.25214@164 contact 0.01493 knee 1.7226@63 ankle 1.5035@152 wrist 3.6497@272 head 3.0953

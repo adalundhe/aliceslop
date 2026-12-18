@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vsm_virtual_pages_dim": 32,
+  "vsm_physical_pages_x": 8,
+  "vsm_physical_pages_y": 8,
+  "pcss_blocker_samples": 8,
+  "pcss_pcf_samples": 12,
+  "enable_static_page_cache": true,
+  "enable_colored_transmissive": false,
+  "enable_fom_hair_shadows": false
+}

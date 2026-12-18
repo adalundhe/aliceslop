@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_seismic_events": 512,
+  "max_air_wakes": 512,
+  "seismic_attenuation_scale": 0.35,
+  "air_wake_shear_threshold_pa": 0.15
+}

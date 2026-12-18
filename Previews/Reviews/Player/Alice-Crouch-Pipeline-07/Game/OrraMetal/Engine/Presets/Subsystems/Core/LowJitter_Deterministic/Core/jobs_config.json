@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "worker_spin_us": 80,
+  "wait_spin_us": 25,
+  "worker_wait_timeout_us": 60,
+  "super_cluster_slice_multiplier": 8
+}

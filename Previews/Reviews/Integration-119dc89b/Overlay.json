@@ -1,0 +1,13 @@
+{
+  "OrraMetal/Game/Characters/Nell/Glass.metal": [
+    "069d4f7855cfafe53af0461909a58c0b1cf9628d9ff10c5c8f64ae86467cb35e",
+    "c3fc00d3bb2ec11777cf3f5b830e02821556b0bab10c4a9e4c4a953648981e23",
+    "centroid and centre derivatives",
+    "diagonals and signed depth"
+  ],
+  "OrraMetal/Game/Characters/Nell/History.metal": [
+    "c9f1d6bac01436374b0d8cf7ff5856d9ef2976466fe6031d8f9ab1c881394e34",
+    "49a73a5920298f398eb75d28b579d68040fa7f96ca28f1e54024878694e336a9",
+    "diagonals and signed depth"
+  ]
+}

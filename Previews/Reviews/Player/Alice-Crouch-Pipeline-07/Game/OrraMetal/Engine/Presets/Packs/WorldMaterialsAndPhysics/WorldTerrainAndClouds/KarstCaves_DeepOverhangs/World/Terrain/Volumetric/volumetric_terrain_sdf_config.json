@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "voxel_size_cm": 15.0,
+  "narrow_band_cm": 75.0,
+  "max_bricks": 8192,
+  "hash_table_capacity": 32768,
+  "max_extracted_vertices": 2097152,
+  "max_extracted_triangles": 4194304,
+  "portal_grid_origin_brick_x": -128,
+  "portal_grid_origin_brick_y": -128,
+  "portal_grid_width_bricks": 256,
+  "portal_grid_height_bricks": 256,
+  "default_smooth_blend_cm": 45.0,
+  "qef_projection_iterations": 6,
+  "bisection_iterations": 20,
+  "surface_search_half_range_cm": 1800.0
+}

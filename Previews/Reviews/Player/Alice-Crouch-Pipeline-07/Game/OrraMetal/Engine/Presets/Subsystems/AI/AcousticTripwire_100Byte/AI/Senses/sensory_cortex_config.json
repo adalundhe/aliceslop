@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "max_entities": 256,
+  "max_incoming_observations": 1024,
+  "sight_bayes_weight": 0.75,
+  "hearing_bayes_weight": 1.75,
+  "max_fused_beliefs_per_entity": 2,
+  "max_obs_per_entity_per_tick": 4
+}

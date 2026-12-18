@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "super35_3perf",
+    "width_mm": 24.89,
+    "height_mm": 13.86,
+    "base_iso": 250.0,
+    "dynamic_range_stops": 12.5
+  },
+  "optics": {
+    "focal_length_mm": 35.0,
+    "aperture_fstop": 2.4,
+    "optical_transmission": 0.84,
+    "iris_blade_count": 7,
+    "iris_blade_curvature": 0.12,
+    "distortion_k1": -0.032,
+    "abbe_number_vd": 48.0,
+    "lateral_ca_strength": 0.65,
+    "longitudinal_ca_strength": 0.45,
+    "natural_vignette_strength": 0.95,
+    "mechanical_vignette_strength": 0.45,
+    "shutter_angle_deg": 180.0,
+    "frame_rate_fps": 24.0,
+    "iso": 250.0
+  }
+}

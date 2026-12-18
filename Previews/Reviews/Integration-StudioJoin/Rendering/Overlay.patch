@@ -1,0 +1,259 @@
+--- a/Game/Characters/Nell/Glass.metal
++++ b/Game/Characters/Nell/Glass.metal
+@@ -3329,21 +3329,22 @@
+     const float bedPitch=town?max(length(bedStepX),length(bedStepY)):0.f;
+     if(laidStone){
+         bed=street::paving(uv*100.f,bedPitch);
+-        if(a.piece.x==-4.f)bed.slope=0.f;
++        if(a.piece.x==-4.f)street::fit(bed);
+         albedo=paintedCourse(film,float3(p.xy,film[0].z),bedStepX,bedStepY,medium.scatterIor.w,
+                    a.piece.x==-4.f&&v.climate.w<=0.f,bed,n,albedo,rough,directory,pool,swatchFilter);
+     }
++    const bool mapped=raised||(laidStone&&a.piece.x==-4.f);
++    const float3 normal=orra_ray::contactAxis(mapped,bankPlane,unit(a.n.xyz));
+     float3 layerEmission=0.f;
+     if(town&&mat!=48&&layers.page.count!=0u&&(layers.page.spare[0]!=0u||layers.atlas.town!=0u))
+-        layerEmission=applySurface(layers,0u,p,unit(a.n.xyz),n,albedo,rough,metal);
++        layerEmission=applySurface(layers,0u,
++            orra_ray::contactPosition(raised,p,raised?film[0].z+a.bindCm.z:0.f),normal,n,albedo,rough,metal);
+     float2 deposit=0.f;
+     float grainCover=0.f;
+     StreetWater facing={};
+     float3 bedDiagnostic=0.f;
+     float3 streetPoint=p;
+     if(town&&mat!=48&&(laidStone||v.climate.z>0.f||v.climate.w>0.f)){
+-        const bool mapped=raised||(laidStone&&a.piece.x==-4.f);
+-        const float3 normal=mapped&&bankPlane.z>1.e-10f ? normalize(bankPlane) : unit(a.n.xyz);
+         street_film::Sample water={};
+         if(raised)water=upperColumn;
+         else if(mapped)water=street_film::sampleAt(film,float3(p.xy,film[0].z),a.bindCm.z);
+@@ -3422,7 +3423,7 @@
+                     const auto lower=orraTrace(ORRA_RAY_SCENE,streetPoint,T,0.f,limit);
+                     const float2 delta=lower.position.xy-streetPoint.xy;
+                     const float2 chartError=(lower.uv-uv)*100.f-delta;
+-                    if(lower.valid&&lower.front&&lower.material==41u&&lower.geometric.z>0.f&&
++                    if(lower.valid&&lower.front&&lower.paving&&lower.geometric.z>0.f&&
+                        lower.distanceCm>0.f&&max(abs(chartError.x),abs(chartError.y))<.025f){
+                         const float3 from=float3(streetPoint.xy,film[0].z);
+                         const float3 to=float3(lower.position.xy,film[0].z);
+@@ -3437,13 +3438,14 @@
+                             // full hit determines exposed mineral, so a ray can
+                             // cross a material boundary without smearing the seam.
+                             auto rock=street::paving(lower.uv*100.f,bedPitch);
+-                            rock.slope=0.f;
++                            if(lower.surveyed)street::fit(rock);
+                             float3 rn=lower.normal;
+                             float rr=lower.roughness,rm=0.f;
+                             float3 body=paintedCourse(film,to,bedStepX,bedStepY,medium.scatterIor.w,
+-                                true,rock,rn,lower.base,rr,directory,pool,swatchFilter);
++                                lower.surveyed,rock,rn,lower.base,rr,directory,pool,swatchFilter);
+                             if(layers.page.count!=0u&&(layers.page.spare[0]!=0u||layers.atlas.town!=0u))
+-                                applySurface(layers,0u,lower.position,lower.geometric,rn,body,rr,rm);
++                                applySurface(layers,0u,lower.position,
++                                    orra_ray::contactAxis(lower.surveyed,lower.geometric,lower.normal),rn,body,rr,rm);
+                             source={body,rn,lower.distanceCm,length(delta)};
+                         }
+                     }
+--- a/Game/City/Paving.metal
++++ b/Game/City/Paving.metal
+@@ -303,7 +303,14 @@
+     float line=0.f,rut=0.f,bank=0.f,rubble=0.f,splint=0.f,missing=0.f;
+ 
+     bool turn = false;
++    bool fitted = false;
+ };
++// A flat socket can be part of the analytic street. Only the mesh
++// supplies its own grade for every covered material in the footprint.
++inline void fit(thread Bed& b) {
++    b.fitted=true;
++    b.slope=0.f;
++}
+ inline float fleck(float2 key) {
+     float3 v=fract(key.xyx*float3(.1031f,.1030f,.0973f));
+     v+=dot(v,v.yzx+33.33f);
+--- a/Game/Lighting/Rays/StreetRays.metal
++++ b/Game/Lighting/Rays/StreetRays.metal
+@@ -20,6 +20,7 @@
+     half2 site;
+     ushort emitter;
+     bool valid, front;
++    bool paving, surveyed;
+ };
+ 
+ #ifndef ORRA_ENGINE_RENDER_SCENE_RAY_INCLUDED
+@@ -43,6 +44,14 @@
+ static_assert(sizeof(OrraRayParcel)==80 && sizeof(OrraRayFixture)==128 && sizeof(OrraRayDistrict)==3344);
+ 
+ namespace orra_ray {
++// The surface ledger attaches to the unraised facet. The interpolated
++// shading normal still owns the stone grain and all optical responses.
++inline float3 contactAxis(bool surveyed,float3 face,float3 smooth) {
++    return surveyed&&face.z>1.e-10f?normalize(face):smooth;
++}
++inline float3 contactPosition(bool raised,float3 position,float supportZ) {
++    return raised?float3(position.xy,supportZ):position;
++}
+ using Candidate = ::engine::render::rays::Hit;
+ using ::engine::render::rays::alignRay;
+ using ::engine::render::rays::walk;
+@@ -63,6 +72,10 @@
+     h.emission=tint.rgb*max(tint.a,0.f);
+     h.uv=a.uv.xy*w.x+b.uv.xy*w.y+d.uv.xy*w.z;
+     h.material=uint(a.p.w+.5f);
++    // A ray can leave the fitted tile while staying on the same material.
++    // A level bearing, a vertical side and a measured facet all carry 41.
++    h.paving=h.material==41u&&a.uv.w==-3.f;
++    h.surveyed=h.paving&&a.uv.z==-4.f;
+     if(h.material==45u&&a.uv.w<0.f)h.emitter=ushort(cell.offset.w-a.uv.w);
+     if(h.material==45u&&a.uv.z<=-65536.f){
+         const uint3 tags=uint3(-float3(a.uv.z,b.uv.z,d.uv.z));
+--- a/Game/Lighting/Weather/Deposit.metal
++++ b/Game/Lighting/Weather/Deposit.metal
+@@ -134,7 +134,6 @@
+     float2 tilt=centreSlope;
+     // Centre plus two strip midpoints. The near joint contribution
+     // decreases with the same fade, so total coverage stays at unity.
+-    const bool fitted=all(bed.slope==0.f);
+     const int count=coarse>0.f?3:1;
+     #pragma clang loop unroll(disable)
+     for(int i=edge.fraction>0.f?0:1;i<count;++i){
+@@ -143,7 +142,7 @@
+         if(i==0&&(site.address.first!=bed.address.first||site.address.second!=bed.address.second||
+                   site.soil==bed.soil||site.missing>0.f))continue;
+         if(i!=0&&!site.carriage)continue;
+-        if(fitted)site.slope=0.f;
++        if(bed.fitted)street::fit(site);
+         float3 adjacent=incident;
+         float spread=originalRough;
+         const float3 side=paintedSite(film,datum+float3(delta,0.f),sx,sy,ior,charged,
+--- a/tests/RayTraceTest.mm
++++ b/tests/RayTraceTest.mm
+@@ -19,7 +19,7 @@
+ 	V4 interfaceZ{ INFINITY, 0, 0, 0 };
+ };
+ struct Result {
+-	V4 position, normal, geometric, base, emission, uv;
++	V4 position, normal, geometric, base, emission, uv, bearing;
+ 	bool valid() const { return uv.z != 0; }
+ };
+ struct Probe {
+@@ -44,7 +44,7 @@
+ 
+ constexpr auto consumers = R"METAL(
+ struct Request { float4 eye, direction, interfaceZ; };
+-struct Result { float4 position, normal, geometric, base, emission, uv; };
++struct Result { float4 position, normal, geometric, base, emission, uv, bearing; };
+ kernel void rayRead(ORRA_RAY_ARGUMENTS,constant Request* requests[[buffer(0)]],
+                     device Result* output[[buffer(1)]],uint i[[thread_position_in_grid]]) {
+     Request r=requests[i];
+@@ -62,9 +62,12 @@
+         if(orraHardwareRays)blocked=engine::render::rays::occluded(orraStructures,r.eye.xyz,d,r.eye.w,r.direction.w);
+         else blocked=engine::render::rays::closest(orraDistrict.parcels,orraDistrict.count,r.eye.xyz,d,r.eye.w,r.direction.w).hit;
+     }
++    const float3 axis=orra_ray::contactAxis(h.surveyed,h.geometric,h.normal);
++    const float3 bed=orra_ray::contactPosition(true,h.position+float3(0,0,.5f),h.position.z);
++    const float4 bearing=float4(float(h.paving),float(h.surveyed),axis.z,length(bed-h.position));
+     output[i]={float4(h.position,h.distanceCm),float4(h.normal,h.front?1.f:0.f),
+                float4(h.geometric,h.roughness),float4(h.base,float(h.material)),
+-               float4(h.emission,float(h.emitter)),float4(h.uv,h.valid?1.f:0.f,blocked?1.f:0.f)};
++               float4(h.emission,float(h.emitter)),float4(h.uv,h.valid?1.f:0.f,blocked?1.f:0.f),bearing};
+ }
+ vertex float4 rayTriangle(uint id[[vertex_id]]) {
+     return float4(id==1?3:-1,id==2?3:-1,0,1);
+@@ -175,7 +178,8 @@
+ 		if ( x.valid() != y.valid() ||
+ 			 !( simd_distance( x.position, y.position ) < .01f && simd_distance( x.normal, y.normal ) < .001f &&
+ 				simd_distance( x.geometric, y.geometric ) < .001f && simd_distance( x.base, y.base ) < .001f &&
+-				simd_distance( x.emission, y.emission ) < .001f && simd_distance( x.uv, y.uv ) < .002f ) ) {
++				simd_distance( x.emission, y.emission ) < .001f && simd_distance( x.uv, y.uv ) < .002f &&
++				simd_distance( x.bearing, y.bearing ) < .001f ) ) {
+ 			std::fprintf( stderr, "Ray %zu differed, distance cm %g/%g material %g/%g\n", i, x.position.w,
+ 						  y.position.w, x.base.w, y.base.w );
+ 			throw std::runtime_error( "Different intersections" );
+@@ -397,6 +401,69 @@
+ // Enter through a real water panel above an actual bed. Keep a second
+ // receiver in the first few microns and a lowered duplicate plane. The
+ // old .018 cm cut lost every bed below it and the submerged lip.
++// The same material occurs on fitted paving, level approaches, other
++// stone objects, and a deliberately smoothed fitted face. Transmit across
++// each chart with the same signed view and two rendering origins.
++std::vector<Result> supportTrace( id<MTLCommandQueue> queue, Probe probe ) {
++	std::vector<Result> all;
++	const V3 anchor{ -21300, 6400, 0 };
++	const bool disabled=probe.rays.mode()==RayMode::Off;
++	Streets streets{};
++	std::array<City::Parcel, 1> parcel{};
++	parcel[0].origin = anchor;
++	parcel[0].slot = 0;
++	unsigned rejected = 0, surveyed = 0, level = 0, softened = 0;
++	float angle = 0;
++	for ( int mode : { 0, 1, 2, 3, 4 } ) {
++		const bool laid = mode < 3, fitted = mode == 0 || mode == 1;
++		const bool tilted = mode == 0;
++		auto mesh = panel( mode == 4 ? 45 : 41 );
++		const V3 expected = simd_normalize( tilted ? V3{ -.25f, .125f, 1 } : V3{ 0, 0, 1 } );
++		for ( auto& v : mesh.vertices ) {
++			v.p.z = tilted ? ( v.p.x*.25f-v.p.y*.125f ) : 0.f;
++			v.uv.z = mode==2 ? 0.f : -4.f;
++			v.uv.w = mode==3 ? 0.f : -3.f;
++			if ( mode==2 ) v.n.xyz = V3{0,0,1};
++		}
++		streets[0] = upload( queue.device, mesh );
++		for ( const V3 delta : { V3{}, V3{ 27.f, -150.f, 120.f } } ) {
++			probe.rays.stream( queue, parcel, anchor+delta, streets );
++			std::vector<Request> candidates;
++			for ( float y=.25f; y<10.f; y+=.5f ) {
++				for ( float x=.375f; x<10.f; x+=.5f ) {
++					const float z=tilted ? (x*.25f-y*.125f) : 0.f;
++					const V3 origin=V3{x-.375f,y,z+.5f}-delta;
++					candidates.push_back({simd_make_float4(origin,0.f),{.6f,0.f,-.8f,2.f}});
++				}
++			}
++			const auto hits=run( queue, probe, candidates );
++			for ( const auto& h : hits ) {
++				if ( disabled ){check(!h.valid(),"Disabled contact hit");continue;}
++				check(h.valid() && h.normal.w==1.f,"Missing registered face");
++				check(h.bearing.x==float(laid) && h.bearing.y==float(fitted),"Incorrect pavement ownership");
++				if (!laid) { ++rejected; continue; }
++				check(simd_distance(h.geometric.xyz,expected)<1.e-4f,"Wrong signed bed normal");
++				const V3 at=h.position.xyz+delta;
++				const V3 smooth=simd_normalize(mode==2 ? V3{0,0,1} : V3{at.x*.1f,at.y*.1f,1.f});
++				check(simd_distance(h.normal.xyz,smooth)<.0001f,"Lost shading normal");
++				check(std::abs(h.bearing.z-expected.z)<.0001f&&h.bearing.w<.0001f,
++					  "Wrong chart orientation or height under the water");
++				const float difference=simd_length(h.normal.xyz-h.geometric.xyz);
++				angle=std::max(angle,difference);
++				if ( fitted && difference>.1f ) ++softened;
++				if ( fitted ) ++surveyed; else ++level;
++				all.push_back(h);
++			}
++		}
++	}
++	if (!disabled) {
++		check(surveyed==1600 && level==800 && rejected==1600 && softened>0,"Insufficient support coverage");
++		std::printf("Supports %u surveyed %u level %u unrelated %u smoothed peak chord %.6f\n",
++					surveyed,level,rejected,softened,angle);
++	}
++	return all;
++}
++
+ std::vector<Result> filmTrace( id<MTLCommandQueue> queue, Probe probe ) {
+ 	std::vector<Result> result;
+ 	size_t oldMiss = 0, wet = 0, dry = 0;
+@@ -636,6 +703,8 @@
+ 			waterTrace( queue, off );
+ 			auto tide = waterTrace( queue, sw );
+ 			filmTrace( queue, off );
++			supportTrace( queue, off );
++			const auto support = supportTrace( queue, sw );
+ 			auto films = filmTrace( queue, sw );
+ 			auto hits = traceFixture( queue, sw, batch );
+ 			auto poses = movingFixtures( queue, sw, sw );
+@@ -644,6 +713,7 @@
+ 				compare( hits, traceFixture( queue, hw, batch ) );
+ 				compare( tide, waterTrace( queue, hw ) );
+ 				compare( films, filmTrace( queue, hw ) );
++				compare( support, supportTrace( queue, hw ) );
+ 				compare( poses, movingFixtures( queue, hw, sw ) );
+ 			} else {
+ 				reject( [&] { hw.rays.configure( gpu, RayMode::Hardware, false ); } );

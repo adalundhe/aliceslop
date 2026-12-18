@@ -1,0 +1,53 @@
+{
+  "reference": "ba25916e6bda9b02fef92a4ea7fcebda2a595391d89ca60bf9f013c226d1cbb5",
+  "installed": "38eae66075c95f0b2140c68e595a8ce3acbae4a16c178a86d68567ea438d5fc4",
+  "build": "2472ddcb2b7d9323a130cc60b4cf188fd231fc841031abf721ef324da0eff23e",
+  "results": {
+    "Film": {
+      "movie": "a34768d9342b531532c12f4095c12a220f1fca3d8b6cce1af19db6b9727c0f58",
+      "presentation_count": 840,
+      "stereo_samples": 672000,
+      "draws": 840,
+      "audio": "d025bdcfacfb31ae97bc726a2b84e3558e8fce25e1d1b10774f7c82820ef4476",
+      "pictures": "f7bcf9eb1ec231ff1d8a132253145fc5fa15b78a019f13560ebec8f219b90cd1",
+      "records": "2a7ec4b371e13fe8151c062a42ee7a1333de46648ea167fd70edda37c8003d6c",
+      "assetDigest": "75c0822260cf12f423bbb7977501666710a81320a8a2947bc0b28e353ee13cf5",
+      "tape": "a99a5ba576bdf37c3643e3b0353e1b839cdf9c8b56110ef5c28993e143f1c935",
+      "ticks": 1680,
+      "sameOpening": true,
+      "assetIdentity": false,
+      "differentTicks": [],
+      "differentFrames": [],
+      "sameAudio": true,
+      "timings": [
+        "Player route requests 001 committed 001 hip 55.6..84.9 cm speed 208.0 cm/s end 1129.56 0.00 0.00",
+        "Recorded audio 672000 stereo frames, 5 spatial commands, peak 0.06749573",
+        "GPU over 1/30 s 667 of 840, longest run 129 frames starting at frame 709",
+        "Rendered 840 at 1920x1080 in 66.886s incl. export, GPU median 36.331 ms p95 41.842 ms; Metal 2568.7 MiB process peak sample 5361.7 MiB; position 1129.6 0.0 0.0"
+      ]
+    },
+    "Replay": {
+      "movie": "0d5bb8fd4637054d35ec9764d760d83c43009c27af9e73c6594a8e81fd781ec3",
+      "presentation_count": 840,
+      "stereo_samples": 672000,
+      "draws": 840,
+      "audio": "d025bdcfacfb31ae97bc726a2b84e3558e8fce25e1d1b10774f7c82820ef4476",
+      "pictures": "f7bcf9eb1ec231ff1d8a132253145fc5fa15b78a019f13560ebec8f219b90cd1",
+      "records": "2a7ec4b371e13fe8151c062a42ee7a1333de46648ea167fd70edda37c8003d6c",
+      "assetDigest": "75c0822260cf12f423bbb7977501666710a81320a8a2947bc0b28e353ee13cf5",
+      "tape": "a99a5ba576bdf37c3643e3b0353e1b839cdf9c8b56110ef5c28993e143f1c935",
+      "ticks": 1680,
+      "sameOpening": true,
+      "assetIdentity": false,
+      "differentTicks": [],
+      "differentFrames": [],
+      "sameAudio": true,
+      "timings": [
+        "Engine CPU audio SaintOrra.Tick retained 1680 p50/p95/peak 8.309174/20.140491/22.667685 ms",
+        "Recorded audio 672000 stereo frames, 5 spatial commands, peak 0.06749573",
+        "GPU over 1/30 s 614 of 840, longest run 69 frames starting at frame 766",
+        "Rendered 840 at 1920x1080 in 83.252s incl. export, GPU median 35.731 ms p95 41.727 ms; Metal 2568.7 MiB process peak sample 5491.5 MiB; position 1129.6 0.0 0.0"
+      ]
+    }
+  }
+}

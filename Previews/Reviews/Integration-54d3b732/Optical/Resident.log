@@ -1,0 +1,13 @@
+Waiting for the current project job to finish.
+Thu Dec 17 00:43:16 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 91%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+[CinemaCameraFrontierTest FAIL] 4K combined CinemaFrontier GPU pass exceeded 0.50 ms target! got=0.776839
+Glare impulse ratio 0.9813503 centroid 0.069785 -0.0045123 sigma 35.359 px near 0.2861328 far 0.03253174
+      p50 = 0.777 ms (min = 0.774 ms, p99 = 0.820 ms) [target < 0.50 ms]
+  - 4K Working GPU VRAM (private MTLHeaps + Ghost buffer): 7.63 MiB (21.0x leaner than UE 5.9 ~160 MiB, target >= 15x!)
+[CinemaCameraFrontierTest FAIL] 4K combined CinemaFrontier GPU pass exceeded 0.50 ms target! got=0.507005
+Glare impulse ratio 0.9885085 centroid 0.05449 -0.0041464 sigma 35.3544 px near 0.2871094 far 0.03276571
+      p50 = 0.507 ms (min = 0.506 ms, p99 = 0.552 ms) [target < 0.50 ms]
+  - 4K Working GPU VRAM (private MTLHeaps + Ghost buffer): 7.63 MiB (21.0x leaner than UE 5.9 ~160 MiB, target >= 15x!)

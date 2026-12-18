@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "subject_projected_cart": {
+    "search_window_cm": 220.0,
+    "max_step_per_frame_cm": 28.0,
+    "tracking_omega": 8.0,
+    "subject_look_blend": 0.85
+  }
+}

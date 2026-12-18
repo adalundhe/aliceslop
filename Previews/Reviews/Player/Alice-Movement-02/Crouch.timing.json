@@ -1,0 +1,13 @@
+{
+  "crouch-pace": [
+    0,
+    840
+  ],
+  "crouch": [
+    840,
+    1320
+  ],
+  "frames": 1320,
+  "sha256": "8092ada2e177d4a88b5f11d912c344fdfd66570b99209daf1771ae3182ef66fd",
+  "source": "9ea22bb7614e3a20ef116abc2703c07599445535d65fd6282cd226a6e47f5708"
+}

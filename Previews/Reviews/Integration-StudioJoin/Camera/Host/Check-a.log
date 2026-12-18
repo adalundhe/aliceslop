@@ -1,0 +1,81 @@
+Waiting for the current project job to finish.
+Wed Dec 16 23:20:03 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    19Gi   100%     15M  203M    7%   /System/Volumes/Data
+Maya
+Blender
+UnrealEditorServices
+Verified 40 mounted sources
+Running Runtime
+Failed Runtime
+In file included from OrraMetal/Game/Runtime/Runtime.mm:89:
+In file included from OrraMetal/Game/Runtime/Remote.hpp:26:
+OrraMetal/Game/Runtime/RemoteTools.hpp:359:21: error: no member named 'apertureField' in 'Engine'
+  359 |                                         g->farPath, g->apertureField, g->history[0], g->history[1], g->result } )
+      |                                                     ~  ^
+OrraMetal/Game/Runtime/RemoteTools.hpp:351:36: note: while substituting into a lambda expression here
+  351 |                 [g]( const Json& params, Call& ) {
+      |                                                  ^
+OrraMetal/Game/Runtime/RemoteTools.hpp:961:17: note: in instantiation of function template specialization 'game::orra::runtime::detail::tools::pictureMethods<Engine>' requested here
+  961 |         detail::tools::pictureMethods( methods, g );
+      |                        ^
+OrraMetal/Game/Runtime/Remote.hpp:982:4: note: in instantiation of function template specialization 'game::orra::runtime::bindTools<Engine>' requested here
+  982 |                         bindTools( methods, g, c, &desk_ );
+      |                         ^
+OrraMetal/Game/Runtime/Remote.hpp:120:4: note: in instantiation of function template specialization 'game::orra::runtime::Remote::bind<Engine>' requested here
+  120 |                         bind( game, controls );
+      |                         ^
+OrraMetal/Game/Runtime/Runtime.mm:4081:29: note: in instantiation of function template specialization 'game::orra::runtime::Remote::admit<Engine>' requested here
+Running Assembly
+sed '/^#pragma once/d' OrraMetal/Engine/Render/PostProcess/FiniteAperture.h OrraMetal/Engine/Camera/CameraOptics.h OrraMetal/Engine/Camera/CameraOptics.metal OrraMetal/
+xcrun -sdk macosx metal -fmodules-cache-path=Saved/OrraMetal/Cache -fmetal-math-mode=safe -fmetal-math-fp32-functions=fast -Werror Saved/OrraMetal/Glass.metal -o Saved/
+Running ContactTraceTest-build
+xcrun clang++ -std=c++20 -O3 -Wall -Wextra -Werror -IOrraMetal/Engine/Compat -IAliceSlop/Source/AliceSlop -IOrraMetal -IOrraMetal/Engine/Core -IOrraMetal/Game -IOrraMet
+xcrun clang++ Saved/OrraMetal/tests-ContactTraceTest.o -o Saved/OrraMetal/ContactTraceTest -lz 
+Running ContactTraceTest
+Envelope 285441 in-frustum opaque controls, complete and intersecting chords
+Depth / motion / camera rejection / oblique ellipsoid / rotated box / delayed endpoint controls passed
+Running DropLensTest-build
+xcrun clang++ -std=c++20 -O3 -Wall -Wextra -Werror -IOrraMetal/Engine/Compat -IAliceSlop/Source/AliceSlop -IOrraMetal -IOrraMetal/Engine/Core -IOrraMetal/Game -IOrraMet
+xcrun clang++ Saved/OrraMetal/tests-DropLensTest.o -o Saved/OrraMetal/DropLensTest -lz 
+Running DropLensTest
+35 finite aperture mass and variance integrals, max relative error 2.30700519e-07
+630 analytical shutter weights vs 32768 steps, max absolute error 2.90572643e-05
+759423 visible swept boundary points retained, 5800 empty projected spans
+Running CameraClearanceTest-build
+xcrun clang++ -std=c++20 -O3 -Wall -Wextra -Werror -IOrraMetal/Engine/Compat -IAliceSlop/Source/AliceSlop -IOrraMetal -IOrraMetal/Engine/Core -IOrraMetal/Game -IOrraMet
+xcrun clang++ Saved/OrraMetal/tests-CameraClearanceTest.o -o Saved/OrraMetal/CameraClearanceTest -lz 
+Running CameraClearanceTest
+Camera boom 28080 steps, 13440 hard contacts (11608 slid), 54 thin exemptions, 270 open max error 0.00000000 cm, worst missed clearance 0.00009155 cm
+Running SceneCameraTest-build
+xcrun clang++ -std=c++20 -O3 -Wall -Wextra -Werror -IOrraMetal/Engine/Compat -IAliceSlop/Source/AliceSlop -IOrraMetal -IOrraMetal/Engine/Core -IOrraMetal/Game -IOrraMet
+xcrun clang++ Saved/OrraMetal/tests-SceneCameraTest.o -o Saved/OrraMetal/SceneCameraTest -lz 
+Running SceneCameraTest
+Camera profile IMAX_15Perf_70mm_Print2383: Imax15Perf_40mm_65mmFormat 70.4100 mm tilt -0.000000 px 1280.0000 flags 67f/10ef
+Signed boom, obstacle, clear, repeated draws, cut and radius override passed
+Controller EV angular gain 0.5/180 = 0.002777777 and frame rate controls passed
+Running LensPrescriptionTest-build
+xcrun clang++ -std=c++20 -O3 -Wall -Wextra -Werror -IOrraMetal/Engine/Compat -IAliceSlop/Source/AliceSlop -IOrraMetal -IOrraMetal/Engine/Core -IOrraMetal/Game -IOrraMet
+xcrun clang++ Saved/OrraMetal/tests-LensPrescriptionTest.o -o Saved/OrraMetal/LensPrescriptionTest -lz 
+Running LensPrescriptionTest
+Imax15Perf_40mm_65mmFormat 40.00000 mm, 13 surfaces, 24 pairs, 64 rings shape 0.995923 -0.180000 -0.080000
+Fitted 35 prescriptions, changed post 64 = 15/15
+iris change 0.044543 clip 4.990000 signed 0.125
+Running VolumeHistory-build
+xcrun clang++ -std=c++20 -O3 -Wall -Wextra -Werror -IOrraMetal/Engine/Compat -IAliceSlop/Source/AliceSlop -IOrraMetal -IOrraMetal/Engine/Core -IOrraMetal/Game -IOrraMet
+xcrun clang++ Saved/OrraMetal/tests-VolumeHistory.o -o Saved/OrraMetal/VolumeHistory -framework Foundation -framework Metal
+Running VolumeHistory
+History GPU 1 submission 0.121750 ms
+Metal step 0.559570 rotated 0.559570, motion 0.487305 mixed 0.487305 break 0.500000 departed 0.500000 missing 0.500000 sustained 0.487305
+History GPU 1 submission 0.119833 ms
+Running Project
+Running settings
+Frontier CookeSpeedPanchro_50mm_T2 36.000 mm, 1280.0000 px, flags 67f/47
+Frontier CookeSpeedPanchro_50mm_T2 48.000 mm, 1706.6669 px, flags 67f/47
+Frontier CookeSpeedPanchro_50mm_T2 36.000 mm, 1280.0000 px, flags 67f/47
+[FileNotFound] /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Stage146/Checks-a/Missing/Game/Config/Lighting/framing_config.json: failed to stat config file
+Wed Dec 16 23:20:40 PST 2026
+Camera host checks status 1

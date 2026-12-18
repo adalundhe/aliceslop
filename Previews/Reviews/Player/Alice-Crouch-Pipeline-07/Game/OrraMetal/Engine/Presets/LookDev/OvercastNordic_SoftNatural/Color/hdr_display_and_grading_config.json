@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "default_tonemapper": "agx",
+  "exposure_ev": 0.0,
+  "cdl_slope_rgb": [
+    0.96,
+    1.0,
+    1.04
+  ],
+  "cdl_offset_rgb": [
+    0.004,
+    0.006,
+    0.008
+  ],
+  "cdl_power_rgb": [
+    0.96,
+    0.98,
+    1.0
+  ],
+  "cdl_saturation": 0.86
+}

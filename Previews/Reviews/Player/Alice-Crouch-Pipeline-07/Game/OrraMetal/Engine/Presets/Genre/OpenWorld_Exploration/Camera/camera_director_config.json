@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "default_blend_rate": 6.5,
+  "follow_spring_arm": {
+    "desired_arm_length_cm": 380.0,
+    "pivot_height_cm": 155.0,
+    "follow_omega": 10.5,
+    "lens": {
+      "focal_length_mm": 28.0,
+      "far_plane_cm": 250000.0
+    }
+  }
+}

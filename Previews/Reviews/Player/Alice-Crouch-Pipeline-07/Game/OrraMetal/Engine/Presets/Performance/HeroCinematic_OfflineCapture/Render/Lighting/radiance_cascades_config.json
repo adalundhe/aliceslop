@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "probe_grid_x": 256,
+  "probe_grid_y": 256,
+  "probe_grid_z": 2,
+  "cascade0_angular_dim": 8,
+  "num_cascades": 6,
+  "multi_bounce_gain": 0.92,
+  "enable_bilinear_fix": true,
+  "enable_multi_bounce": true
+}

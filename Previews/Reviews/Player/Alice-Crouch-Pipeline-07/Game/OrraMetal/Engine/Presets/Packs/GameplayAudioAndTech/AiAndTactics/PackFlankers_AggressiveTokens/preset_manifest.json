@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AiAndTactics/PackFlankers_AggressiveTokens",
+  "category": "Packs",
+  "domain": "AiAndTactics",
+  "title": "Pack Flankers — Aggressive Attack Tokens & Envelopment",
+  "summary": "Coordinated wolfpack skirmishers: doubled melee/ranged/heavy attack tokens (4/4/2), rapid 0.65 s token cooldown & 0.15 s reissue delay, 1.45x squad difficulty, 0.75 flank utility bias, 0.65 MCTS flank weight, and 1,024-candidate tactical cover/flank queries.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "squad",
+    "flanking",
+    "aggressive",
+    "tokens",
+    "tactics",
+    "pack"
+  ],
+  "overridden_modules": [
+    "AI/squad_director_config.json",
+    "AI/tactical_lookahead_config.json",
+    "AI/tactical_query_config.json",
+    "AI/utility_adaptive_ai_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (1,024 tactical query candidates & higher token turnover)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low",
+    "notes": "Multiple enemies actively pressure simultaneously and circle behind the player's guard arc."
+  }
+}

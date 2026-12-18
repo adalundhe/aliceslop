@@ -1,0 +1,327 @@
+{
+  "observed_inputs": 1680,
+  "clock_hz": 120,
+  "picture_record": "2*f+1, with zero-based movie frame f",
+  "space": "Actor-relative centimetres. Rotate by yaw and add position for world points. For floor-relative heights add position.z minus supportZ.",
+  "encoding": "IEEE 754 float32 little endian, no headers or padding, one record per input tick.",
+  "carried": "16 floats, column-major M4 from Rig::carried. The local endpoints below are transformed as points.",
+  "digits": "114 floats, 38 XYZ positions from Rig::digitCm. Tip is the terminal skeletal tail. The thumb map begins beyond the saddle joint.",
+  "points": [
+    {
+      "point": 0,
+      "floatIndex": 0,
+      "side": "left",
+      "digit": "thumb",
+      "joint": "MCP"
+    },
+    {
+      "point": 1,
+      "floatIndex": 3,
+      "side": "left",
+      "digit": "thumb",
+      "joint": "IP"
+    },
+    {
+      "point": 2,
+      "floatIndex": 6,
+      "side": "left",
+      "digit": "thumb",
+      "joint": "tip"
+    },
+    {
+      "point": 3,
+      "floatIndex": 9,
+      "side": "left",
+      "digit": "index",
+      "joint": "MCP"
+    },
+    {
+      "point": 4,
+      "floatIndex": 12,
+      "side": "left",
+      "digit": "index",
+      "joint": "PIP"
+    },
+    {
+      "point": 5,
+      "floatIndex": 15,
+      "side": "left",
+      "digit": "index",
+      "joint": "DIP"
+    },
+    {
+      "point": 6,
+      "floatIndex": 18,
+      "side": "left",
+      "digit": "index",
+      "joint": "tip"
+    },
+    {
+      "point": 7,
+      "floatIndex": 21,
+      "side": "left",
+      "digit": "middle",
+      "joint": "MCP"
+    },
+    {
+      "point": 8,
+      "floatIndex": 24,
+      "side": "left",
+      "digit": "middle",
+      "joint": "PIP"
+    },
+    {
+      "point": 9,
+      "floatIndex": 27,
+      "side": "left",
+      "digit": "middle",
+      "joint": "DIP"
+    },
+    {
+      "point": 10,
+      "floatIndex": 30,
+      "side": "left",
+      "digit": "middle",
+      "joint": "tip"
+    },
+    {
+      "point": 11,
+      "floatIndex": 33,
+      "side": "left",
+      "digit": "ring",
+      "joint": "MCP"
+    },
+    {
+      "point": 12,
+      "floatIndex": 36,
+      "side": "left",
+      "digit": "ring",
+      "joint": "PIP"
+    },
+    {
+      "point": 13,
+      "floatIndex": 39,
+      "side": "left",
+      "digit": "ring",
+      "joint": "DIP"
+    },
+    {
+      "point": 14,
+      "floatIndex": 42,
+      "side": "left",
+      "digit": "ring",
+      "joint": "tip"
+    },
+    {
+      "point": 15,
+      "floatIndex": 45,
+      "side": "left",
+      "digit": "little",
+      "joint": "MCP"
+    },
+    {
+      "point": 16,
+      "floatIndex": 48,
+      "side": "left",
+      "digit": "little",
+      "joint": "PIP"
+    },
+    {
+      "point": 17,
+      "floatIndex": 51,
+      "side": "left",
+      "digit": "little",
+      "joint": "DIP"
+    },
+    {
+      "point": 18,
+      "floatIndex": 54,
+      "side": "left",
+      "digit": "little",
+      "joint": "tip"
+    },
+    {
+      "point": 19,
+      "floatIndex": 57,
+      "side": "right",
+      "digit": "thumb",
+      "joint": "MCP"
+    },
+    {
+      "point": 20,
+      "floatIndex": 60,
+      "side": "right",
+      "digit": "thumb",
+      "joint": "IP"
+    },
+    {
+      "point": 21,
+      "floatIndex": 63,
+      "side": "right",
+      "digit": "thumb",
+      "joint": "tip"
+    },
+    {
+      "point": 22,
+      "floatIndex": 66,
+      "side": "right",
+      "digit": "index",
+      "joint": "MCP"
+    },
+    {
+      "point": 23,
+      "floatIndex": 69,
+      "side": "right",
+      "digit": "index",
+      "joint": "PIP"
+    },
+    {
+      "point": 24,
+      "floatIndex": 72,
+      "side": "right",
+      "digit": "index",
+      "joint": "DIP"
+    },
+    {
+      "point": 25,
+      "floatIndex": 75,
+      "side": "right",
+      "digit": "index",
+      "joint": "tip"
+    },
+    {
+      "point": 26,
+      "floatIndex": 78,
+      "side": "right",
+      "digit": "middle",
+      "joint": "MCP"
+    },
+    {
+      "point": 27,
+      "floatIndex": 81,
+      "side": "right",
+      "digit": "middle",
+      "joint": "PIP"
+    },
+    {
+      "point": 28,
+      "floatIndex": 84,
+      "side": "right",
+      "digit": "middle",
+      "joint": "DIP"
+    },
+    {
+      "point": 29,
+      "floatIndex": 87,
+      "side": "right",
+      "digit": "middle",
+      "joint": "tip"
+    },
+    {
+      "point": 30,
+      "floatIndex": 90,
+      "side": "right",
+      "digit": "ring",
+      "joint": "MCP"
+    },
+    {
+      "point": 31,
+      "floatIndex": 93,
+      "side": "right",
+      "digit": "ring",
+      "joint": "PIP"
+    },
+    {
+      "point": 32,
+      "floatIndex": 96,
+      "side": "right",
+      "digit": "ring",
+      "joint": "DIP"
+    },
+    {
+      "point": 33,
+      "floatIndex": 99,
+      "side": "right",
+      "digit": "ring",
+      "joint": "tip"
+    },
+    {
+      "point": 34,
+      "floatIndex": 102,
+      "side": "right",
+      "digit": "little",
+      "joint": "MCP"
+    },
+    {
+      "point": 35,
+      "floatIndex": 105,
+      "side": "right",
+      "digit": "little",
+      "joint": "PIP"
+    },
+    {
+      "point": 36,
+      "floatIndex": 108,
+      "side": "right",
+      "digit": "little",
+      "joint": "DIP"
+    },
+    {
+      "point": 37,
+      "floatIndex": 111,
+      "side": "right",
+      "digit": "little",
+      "joint": "tip"
+    }
+  ],
+  "rim": "28 floats. Centre XYZ, unit normal XYZ, radius, half-height, authored endpoints posed with forearm bone 4 (six floats), errors to rim A/B/centre, two wrong-parent errors, two bone-8-to-blade errors, actual blade first and last points XYZ, right fitting radius.",
+  "localBladeCm": [
+    [
+      19.1,
+      23.77,
+      78.51
+    ],
+    [
+      87.92,
+      23.77,
+      66.39
+    ]
+  ],
+  "localRimCm": [
+    [
+      4.271608829498291,
+      -31.75265884399414,
+      97.75267791748047
+    ],
+    [
+      3.92916202545166,
+      -34.066444396972656,
+      97.75932312011719
+    ]
+  ],
+  "radiusCm": 14.50469970703125,
+  "bladeLiveResidualCm": 1.6740514566885845e-05,
+  "rimLiveResidualCm": 4.2945549895054414e-05,
+  "rejectedWrongWristResidualCm": 4.174824237823486,
+  "maxCarriedToBone8EndpointCm": 0.0,
+  "fingerSegmentRangeCm": [
+    1.4575631106805373,
+    3.1658179109419633
+  ],
+  "bindings": {
+    "carried": "b4a678c2cf7730b8d350998ae861f95145420d0d76653dd957dccdd2b0a09b8c",
+    "digits": "5faed4aa3cab97f363949c29178733854be8995a72966206c6cc3ba7bd6f741b",
+    "rim": "d4253739c0d07f513fa3b1983df6ae6a21c1d7f4a7f71c7a5521b01879ffd618"
+  },
+  "matchedLoadedActorStreams": {
+    "body": "911334daa65c83acccd5ce114e6c09063417e83a6d98ab5fc4f1320a2f32fc29",
+    "events": "562895bce9c514da685b37d48b10057a14fa1a8e556f7feda05d08ce53522025",
+    "eyes": "387225667be18d0fafaf3540edde64c5dc6c48bee2ecffec9823374baf046e0f",
+    "palette": "3c875cd6b9854213572f37761639fe58b698cae1a5e3243d8581e7ff6b4ce725",
+    "stamps": "92652f74ac6f003328ebe9115f8443b3d32a3ff1a8c2e3dcfb3fb94370f1cefd",
+    "perception": "746974a48423d1801e0a64f53f43920d2e3d7526775773e11290644606e7e474"
+  },
+  "build": "edd5c63af21a40e90ed82f7afc36a6bfc38712e594149672214dbe24031fac6a",
+  "signedObserver": "89cfeab06a2c4e76be5dd04890d496f86a3862be45b819f96b7638936bb56d9f",
+  "mainPoseStream": "crouch-pace.stamps records committed motor and render pose. See Correspondence.json for the playback match."
+}

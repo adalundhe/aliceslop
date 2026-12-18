@@ -1,0 +1,2 @@
+Zero-based 60 Hz presentation frames, decoded directly from the unaltered player route.
+Movie SHA-256 ba25916e6bda9b02fef92a4ea7fcebda2a595391d89ca60bf9f013c226d1cbb5

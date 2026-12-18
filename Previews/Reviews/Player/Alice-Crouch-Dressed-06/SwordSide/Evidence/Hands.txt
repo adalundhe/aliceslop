@@ -1,0 +1,9 @@
+The four pairs show frames 0, 355, 705 and 839. Numbering starts at zero.
+
+Side files come from the original view. Frame files come from the sword side.
+Both movies use the same body and the same 1,680 controls.
+
+The contact sheets show unscaled crops around the right wrist. Each row shows three consecutive pictures. Read across each row in order.
+The rows begin at frames 0, 354, 704 and 837.
+The crop records in Regions.json give the upper left corner of each 312 by 220 region in the original 1920 by 1080 picture.
+These are decoded views. Screen overlap alone cannot establish whether two surfaces touch.

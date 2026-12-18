@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_pose_book_entries": 512,
+  "joint_warn_threshold": 0.65,
+  "joint_error_threshold": 0.92
+}

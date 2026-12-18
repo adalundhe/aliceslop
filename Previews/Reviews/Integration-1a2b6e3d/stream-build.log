@@ -1,0 +1,264 @@
+OrraMetal/tests/StreamingEngineTest.mm:2199:19: error: use of undeclared identifier 'makeDeterministicUuid'
+ 2199 |                 const Uuid id = makeDeterministicUuid( 9101u );
+      |                                 ^~~~~~~~~~~~~~~~~~~~~
+OrraMetal/tests/StreamingEngineTest.mm:2201:3: error: unknown type name 'AssetBundleBuilder'
+ 2201 |                 AssetBundleBuilder b;
+      |                 ^
+OrraMetal/tests/StreamingEngineTest.mm:2214:18: error: use of undeclared identifier 'core'; did you mean 'engine::core'?
+ 2214 |                 hdr.tocCrc32 = core::fastCrc32Update( 0u, raw.data() + hdr.tocOffset, size_t( hdr.tocByteSize ) );
+      |                                ^~~~
+      |                                engine::core
+OrraMetal/Engine/Core/StaticTileBlob.hpp:21:19: note: 'engine::core' declared here
+   21 | namespace engine::core {
+      |                   ^
+OrraMetal/tests/StreamingEngineTest.mm:2216:21: error: use of undeclared identifier 'core'; did you mean 'engine::core'?
+ 2216 |                 hdr.headerCrc32 = core::fastCrc32Update( 0u, &hdr, offsetof( OrraPakHeader, headerCrc32 ) );
+      |                                   ^~~~
+      |                                   engine::core
+OrraMetal/Engine/Core/StaticTileBlob.hpp:21:19: note: 'engine::core' declared here
+   21 | namespace engine::core {
+      |                   ^
+OrraMetal/tests/StreamingEngineTest.mm:2230:3: error: use of undeclared identifier 'StripedTexturePackBuilder'
+ 2230 |                 StripedTexturePackBuilder sb( TextureCompressionCodec::Uncompressed, 2048u );
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~
+OrraMetal/tests/StreamingEngineTest.mm:2231:18: error: use of undeclared identifier 'sb'
+ 2231 |                 require( bool( sb.addTexture( 32u, 32u, 32u * 4u, px ) ), "Striped addTexture failed" );
+      |                                ^~
+OrraMetal/tests/StreamingEngineTest.mm:2232:18: error: use of undeclared identifier 'sb'
+ 2232 |                 require( bool( sb.writeToFile( orstPath ) ), "Striped writeToFile failed" );
+      |                                ^~
+OrraMetal/tests/StreamingEngineTest.mm:2242:21: error: use of undeclared identifier 'core'; did you mean 'engine::core'?
+ 2242 |                 uint32_t tocCrc = core::fastCrc32Update( 0u, raw.data() + hdr.texTableOffset,
+      |                                   ^~~~
+      |                                   engine::core
+OrraMetal/Engine/Core/StaticTileBlob.hpp:21:19: note: 'engine::core' declared here
+   21 | namespace engine::core {
+      |                   ^
+OrraMetal/tests/StreamingEngineTest.mm:2244:12: error: use of undeclared identifier 'core'; did you mean 'engine::core'?
+ 2244 |                 tocCrc = core::fastCrc32Update( tocCrc, raw.data() + hdr.stripeTableOffset,
+      |                          ^~~~
+      |                          engine::core
+OrraMetal/Engine/Core/StaticTileBlob.hpp:21:19: note: 'engine::core' declared here
+   21 | namespace engine::core {
+      |                   ^
+OrraMetal/tests/StreamingEngineTest.mm:2248:21: error: use of undeclared identifier 'core'; did you mean 'engine::core'?
+ 2248 |                 hdr.headerCrc32 = core::fastCrc32Update( 0u, &hdr, offsetof( StripedTexHeader, headerCrc32 ) );
+      |                                   ^~~~
+      |                                   engine::core
+OrraMetal/Engine/Core/StaticTileBlob.hpp:21:19: note: 'engine::core' declared here
+   21 | namespace engine::core {
+      |                   ^
+OrraMetal/tests/StreamingEngineTest.mm:2324:18: error: use of undeclared identifier 'writeUncompressedMipChain'
+ 2324 |                         mipsList[i] = writeUncompressedMipChain( files[i], dim, dim, i + 1u );
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+OrraMetal/tests/StreamingEngineTest.mm:2341:14: error: use of undeclared identifier 'makeDeterministicUuid'
+ 2341 |                         td.uuid = makeDeterministicUuid( 9200u + i );
+      |                                   ^~~~~~~~~~~~~~~~~~~~~
+OrraMetal/tests/StreamingEngineTest.mm:2353:15: error: unknown type name 'TextureStreamHint'; did you mean 'TextureStreamPool'?
+ 2353 |                 std::vector<TextureStreamHint> hFill = { { ids[0], 0u, 10.f }, { ids[1], 0u, 10.f } };
+      |                             ^~~~~~~~~~~~~~~~~
+      |                             TextureStreamPool
+OrraMetal/Engine/Streaming/TextureStreamPool.hpp:3214:7: note: 'TextureStreamPool' declared here
+ 3214 | class TextureStreamPool {
+      |       ^
+OrraMetal/tests/StreamingEngineTest.mm:2353:34: error: no matching constructor for initialization of 'std::vector<TextureStreamPool>'
+ 2353 |                 std::vector<TextureStreamHint> hFill = { { ids[0], 0u, 10.f }, { ids[1], 0u, 10.f } };
+      |                                                ^       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:157:64: note: candidate constructor not viable: cannot convert initializer list argument to 'size_type' (aka 'unsigned long')
+  157 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI explicit vector(size_type __n, const allocator_type& __a)
+      |                                                                ^      ~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:168:55: note: candidate constructor not viable: cannot convert initializer list argument to 'size_type' (aka 'unsigned long')
+  168 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector(size_type __n, const value_type& __x) {
+      |                                                       ^      ~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:269:3: note: candidate constructor not viable: cannot convert initializer list argument to 'const vector<engine::streaming::TextureStreamPool>'
+  269 |   vector(const vector& __x, const __type_identity_t<allocator_type>& __a)
+      |   ^      ~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:281:3: note: candidate constructor not viable: no known conversion from 'value_type' (aka 'unsigned int') to 'value_type' (aka 'engine::streaming::TextureStreamPool') for 1st argument
+  281 |   vector(initializer_list<value_type> __il, const allocator_type& __a)
+      |   ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:300:3: note: candidate constructor not viable: cannot convert initializer list argument to 'vector<engine::streaming::TextureStreamPool>'
+  300 |   vector(vector&& __x, const __type_identity_t<allocator_type>& __a);
+      |   ^      ~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:193:55: note: candidate template ignored: couldn't infer template argument '_InputIterator'
+  193 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector(_InputIterator __first, _InputIterator __last) {
+      |                                                       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:212:55: note: candidate template ignored: couldn't infer template argument '_ForwardIterator'
+  212 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector(_ForwardIterator __first, _ForwardIterator __last) {
+      |                                                       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:138:64: note: candidate constructor not viable: requires single argument '__a', but 2 arguments were provided
+  138 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI explicit vector(const allocator_type& __a)
+      |                                                                ^      ~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:147:64: note: candidate constructor not viable: requires single argument '__n', but 2 arguments were provided
+  147 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI explicit vector(size_type __n) {
+      |                                                                ^      ~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:264:55: note: candidate constructor not viable: requires single argument '__x', but 2 arguments were provided
+  264 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector(const vector& __x)
+      |                                                       ^      ~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:276:55: note: candidate constructor not viable: requires single argument '__il', but 2 arguments were provided
+  276 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector(initializer_list<value_type> __il) {
+      |                                                       ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:292:55: note: candidate constructor not viable: requires single argument '__x', but 2 arguments were provided
+  292 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector(vector&& __x)
+      |                                                       ^      ~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:179:3: note: candidate constructor template not viable: requires 3 arguments, but 2 were provided
+  179 |   vector(size_type __n, const value_type& __x, const allocator_type& __a)
+      |   ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:202:3: note: candidate constructor template not viable: requires 3 arguments, but 2 were provided
+  202 |   vector(_InputIterator __first, _InputIterator __last, const allocator_type& __a)
+      |   ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:223:3: note: candidate constructor template not viable: requires 3 arguments, but 2 were provided
+  223 |   vector(_ForwardIterator __first, _ForwardIterator __last, const allocator_type& __a)
+      |   ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:136:55: note: candidate constructor not viable: requires 0 arguments, but 2 were provided
+  136 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector()
+      |                                                       ^
+OrraMetal/tests/StreamingEngineTest.mm:2354:29: error: no viable conversion from 'std::vector<TextureStreamPool>' to 'std::span<const TextureCpuHint>'
+ 2354 |                 require( bool( pool.tick( hFill ) ), "Fill tick failed" );
+      |                                           ^~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:444:13: note: candidate constructor not viable: no known conversion from 'std::vector<TextureStreamPool>' to 'const span<const engine::streaming::TextureCpuHint> &' for 1st argument
+  444 |   constexpr span(const span&) noexcept            = default;
+      |             ^    ~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:461:35: note: candidate template ignored: could not match 'engine::streaming::TextureCpuHint[_Sz]' against 'std::vector<TextureStreamPool>'
+  461 |   _LIBCPP_HIDE_FROM_ABI constexpr span(type_identity_t<element_type> (&__arr)[_Sz]) noexcept
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:465:35: note: candidate template ignored: could not match 'array' against 'std::vector'
+  465 |   _LIBCPP_HIDE_FROM_ABI constexpr span(array<_OtherElementType, _Sz>& __arr) noexcept
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:470:35: note: candidate template ignored: could not match 'array' against 'std::vector'
+  470 |   _LIBCPP_HIDE_FROM_ABI constexpr span(const array<_OtherElementType, _Sz>& __arr) noexcept
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:474:35: note: candidate template ignored: constraints not satisfied [with _Range = std::vector<TextureStreamPool> &]
+  474 |   _LIBCPP_HIDE_FROM_ABI constexpr span(_Range&& __r) : __data_(ranges::data(__r)), __size_{ranges::size(__r)} {}
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:473:13: note: because '__span_compatible_range<std::vector<engine::streaming::TextureStreamPool> &, element_type>' evaluated to false
+  473 |   template <__span_compatible_range<element_type> _Range>
+      |             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:219:5: note: because 'is_convertible_v<remove_reference_t<ranges::range_reference_t<std::vector<engine::streaming::TextureStreamPool, std::allocator<engine::streaming::TextureStreamPool>> &>> (*)[], const engine::streaming::TextureCpuHint (*)[]>' evaluated to false
+  219 |     is_convertible_v<remove_reference_t<ranges::range_reference_t<_Range>> (*)[], _ElementType (*)[]>;
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:477:35: note: candidate template ignored: could not match 'span' against 'std::vector'
+  477 |   _LIBCPP_HIDE_FROM_ABI constexpr span(const span<_OtherElementType, _OtherExtent>& __other) noexcept
+      |                                   ^
+OrraMetal/Engine/Streaming/TextureStreamPool.hpp:4000:83: note: passing argument to parameter 'cpuHints' here
+ 4000 |         fx::Result<TextureTickReport, StreamError> tick( std::span<const TextureCpuHint> cpuHints = {},
+      |                                                                                          ^
+OrraMetal/tests/StreamingEngineTest.mm:2360:15: error: unknown type name 'TextureStreamHint'; did you mean 'TextureStreamPool'?
+ 2360 |                 std::vector<TextureStreamHint> hNeed2 = { { ids[2], 0u, 100.f } };
+      |                             ^~~~~~~~~~~~~~~~~
+      |                             TextureStreamPool
+OrraMetal/Engine/Streaming/TextureStreamPool.hpp:3214:7: note: 'TextureStreamPool' declared here
+ 3214 | class TextureStreamPool {
+      |       ^
+OrraMetal/tests/StreamingEngineTest.mm:2360:34: error: no matching constructor for initialization of 'std::vector<TextureStreamPool>'
+ 2360 |                 std::vector<TextureStreamHint> hNeed2 = { { ids[2], 0u, 100.f } };
+      |                                                ^        ~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:138:64: note: candidate constructor not viable: cannot convert initializer list argument to 'const allocator_type' (aka 'const std::allocator<engine::streaming::TextureStreamPool>')
+  138 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI explicit vector(const allocator_type& __a)
+      |                                                                ^      ~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:147:64: note: candidate constructor not viable: cannot convert initializer list argument to 'size_type' (aka 'unsigned long')
+  147 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI explicit vector(size_type __n) {
+      |                                                                ^      ~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:264:55: note: candidate constructor not viable: cannot convert initializer list argument to 'const vector<engine::streaming::TextureStreamPool>'
+  264 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector(const vector& __x)
+      |                                                       ^      ~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:276:55: note: candidate constructor not viable: no known conversion from 'value_type' (aka 'unsigned int') to 'value_type' (aka 'engine::streaming::TextureStreamPool') for 1st argument
+  276 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector(initializer_list<value_type> __il) {
+      |                                                       ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:292:55: note: candidate constructor not viable: cannot convert initializer list argument to 'vector<engine::streaming::TextureStreamPool>'
+  292 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector(vector&& __x)
+      |                                                       ^      ~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:136:55: note: candidate constructor not viable: requires 0 arguments, but 1 was provided
+  136 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector()
+      |                                                       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:157:64: note: candidate constructor not viable: requires 2 arguments, but 1 was provided
+  157 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI explicit vector(size_type __n, const allocator_type& __a)
+      |                                                                ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:168:55: note: candidate constructor not viable: requires 2 arguments, but 1 was provided
+  168 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector(size_type __n, const value_type& __x) {
+      |                                                       ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:269:3: note: candidate constructor not viable: requires 2 arguments, but 1 was provided
+  269 |   vector(const vector& __x, const __type_identity_t<allocator_type>& __a)
+      |   ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:281:3: note: candidate constructor not viable: requires 2 arguments, but 1 was provided
+  281 |   vector(initializer_list<value_type> __il, const allocator_type& __a)
+      |   ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:300:3: note: candidate constructor not viable: requires 2 arguments, but 1 was provided
+  300 |   vector(vector&& __x, const __type_identity_t<allocator_type>& __a);
+      |   ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:193:55: note: candidate constructor template not viable: requires 2 arguments, but 1 was provided
+  193 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector(_InputIterator __first, _InputIterator __last) {
+      |                                                       ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:212:55: note: candidate constructor template not viable: requires 2 arguments, but 1 was provided
+  212 |   _LIBCPP_CONSTEXPR_SINCE_CXX20 _LIBCPP_HIDE_FROM_ABI vector(_ForwardIterator __first, _ForwardIterator __last) {
+      |                                                       ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:179:3: note: candidate constructor template not viable: requires 3 arguments, but 1 was provided
+  179 |   vector(size_type __n, const value_type& __x, const allocator_type& __a)
+      |   ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:202:3: note: candidate constructor template not viable: requires 3 arguments, but 1 was provided
+  202 |   vector(_InputIterator __first, _InputIterator __last, const allocator_type& __a)
+      |   ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:223:3: note: candidate constructor template not viable: requires 3 arguments, but 1 was provided
+  223 |   vector(_ForwardIterator __first, _ForwardIterator __last, const allocator_type& __a)
+      |   ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+OrraMetal/tests/StreamingEngineTest.mm:2361:24: error: no viable conversion from 'std::vector<TextureStreamPool>' to 'std::span<const TextureCpuHint>'
+ 2361 |                 auto t1 = pool.tick( hNeed2 );
+      |                                      ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:444:13: note: candidate constructor not viable: no known conversion from 'std::vector<TextureStreamPool>' to 'const span<const engine::streaming::TextureCpuHint> &' for 1st argument
+  444 |   constexpr span(const span&) noexcept            = default;
+      |             ^    ~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:461:35: note: candidate template ignored: could not match 'engine::streaming::TextureCpuHint[_Sz]' against 'std::vector<TextureStreamPool>'
+  461 |   _LIBCPP_HIDE_FROM_ABI constexpr span(type_identity_t<element_type> (&__arr)[_Sz]) noexcept
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:465:35: note: candidate template ignored: could not match 'array' against 'std::vector'
+  465 |   _LIBCPP_HIDE_FROM_ABI constexpr span(array<_OtherElementType, _Sz>& __arr) noexcept
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:470:35: note: candidate template ignored: could not match 'array' against 'std::vector'
+  470 |   _LIBCPP_HIDE_FROM_ABI constexpr span(const array<_OtherElementType, _Sz>& __arr) noexcept
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:474:35: note: candidate template ignored: constraints not satisfied [with _Range = std::vector<TextureStreamPool> &]
+  474 |   _LIBCPP_HIDE_FROM_ABI constexpr span(_Range&& __r) : __data_(ranges::data(__r)), __size_{ranges::size(__r)} {}
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:473:13: note: because '__span_compatible_range<std::vector<engine::streaming::TextureStreamPool> &, element_type>' evaluated to false
+  473 |   template <__span_compatible_range<element_type> _Range>
+      |             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:219:5: note: because 'is_convertible_v<remove_reference_t<ranges::range_reference_t<std::vector<engine::streaming::TextureStreamPool, std::allocator<engine::streaming::TextureStreamPool>> &>> (*)[], const engine::streaming::TextureCpuHint (*)[]>' evaluated to false
+  219 |     is_convertible_v<remove_reference_t<ranges::range_reference_t<_Range>> (*)[], _ElementType (*)[]>;
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:477:35: note: candidate template ignored: could not match 'span' against 'std::vector'
+  477 |   _LIBCPP_HIDE_FROM_ABI constexpr span(const span<_OtherElementType, _OtherExtent>& __other) noexcept
+      |                                   ^
+OrraMetal/Engine/Streaming/TextureStreamPool.hpp:4000:83: note: passing argument to parameter 'cpuHints' here
+ 4000 |         fx::Result<TextureTickReport, StreamError> tick( std::span<const TextureCpuHint> cpuHints = {},
+      |                                                                                          ^
+OrraMetal/tests/StreamingEngineTest.mm:2362:24: error: no viable conversion from 'std::vector<TextureStreamPool>' to 'std::span<const TextureCpuHint>'
+ 2362 |                 auto t2 = pool.tick( hNeed2 );
+      |                                      ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:444:13: note: candidate constructor not viable: no known conversion from 'std::vector<TextureStreamPool>' to 'const span<const engine::streaming::TextureCpuHint> &' for 1st argument
+  444 |   constexpr span(const span&) noexcept            = default;
+      |             ^    ~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:461:35: note: candidate template ignored: could not match 'engine::streaming::TextureCpuHint[_Sz]' against 'std::vector<TextureStreamPool>'
+  461 |   _LIBCPP_HIDE_FROM_ABI constexpr span(type_identity_t<element_type> (&__arr)[_Sz]) noexcept
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:465:35: note: candidate template ignored: could not match 'array' against 'std::vector'
+  465 |   _LIBCPP_HIDE_FROM_ABI constexpr span(array<_OtherElementType, _Sz>& __arr) noexcept
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:470:35: note: candidate template ignored: could not match 'array' against 'std::vector'
+  470 |   _LIBCPP_HIDE_FROM_ABI constexpr span(const array<_OtherElementType, _Sz>& __arr) noexcept
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:474:35: note: candidate template ignored: constraints not satisfied [with _Range = std::vector<TextureStreamPool> &]
+  474 |   _LIBCPP_HIDE_FROM_ABI constexpr span(_Range&& __r) : __data_(ranges::data(__r)), __size_{ranges::size(__r)} {}
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:473:13: note: because '__span_compatible_range<std::vector<engine::streaming::TextureStreamPool> &, element_type>' evaluated to false
+  473 |   template <__span_compatible_range<element_type> _Range>
+      |             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:219:5: note: because 'is_convertible_v<remove_reference_t<ranges::range_reference_t<std::vector<engine::streaming::TextureStreamPool, std::allocator<engine::streaming::TextureStreamPool>> &>> (*)[], const engine::streaming::TextureCpuHint (*)[]>' evaluated to false
+  219 |     is_convertible_v<remove_reference_t<ranges::range_reference_t<_Range>> (*)[], _ElementType (*)[]>;
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:477:35: note: candidate template ignored: could not match 'span' against 'std::vector'
+  477 |   _LIBCPP_HIDE_FROM_ABI constexpr span(const span<_OtherElementType, _OtherExtent>& __other) noexcept
+      |                                   ^
+OrraMetal/Engine/Streaming/TextureStreamPool.hpp:4000:83: note: passing argument to parameter 'cpuHints' here
+ 4000 |         fx::Result<TextureTickReport, StreamError> tick( std::span<const TextureCpuHint> cpuHints = {},
+      |                                                                                          ^
+19 errors generated.
+make: *** [Saved/OrraMetal/tests-StreamingEngineTest.o] Error 1

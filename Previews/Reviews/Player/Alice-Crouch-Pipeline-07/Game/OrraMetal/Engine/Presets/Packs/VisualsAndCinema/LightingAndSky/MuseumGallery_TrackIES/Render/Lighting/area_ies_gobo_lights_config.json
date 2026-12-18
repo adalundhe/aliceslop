@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_lights": 512,
+  "max_ies_profiles": 64,
+  "ltc_lut_width": 128,
+  "ltc_lut_height": 64,
+  "ies_lut_dim": 256,
+  "enable_barn_doors": true,
+  "enable_textured_emitters": true,
+  "enable_volumetric_gobos": false
+}

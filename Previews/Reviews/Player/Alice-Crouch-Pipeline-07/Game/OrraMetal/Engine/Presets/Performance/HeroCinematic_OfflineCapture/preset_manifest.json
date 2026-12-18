@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Performance/HeroCinematic_OfflineCapture",
+  "category": "Performance",
+  "title": "Hero Cinematic \u2014 Offline / Film Capture",
+  "summary": "Uncompromised reference quality for offline film captures, trailers, and plate comparisons. Locks DRS at 1.0x native resolution, enables full-res RT reflections, 96-candidate ReSTIR GI, 6-cascade Radiance Cascades, 24x24 VSM, and 128-step Nubis clouds.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "performance",
+    "cinematic",
+    "offline",
+    "capture",
+    "24fps",
+    "reference-quality"
+  ],
+  "target_hardware": "Apple M4 Max / M5 Max Workstation (64-128 GiB Unified Memory)",
+  "memory_budget_note": "~2.8 GiB GPU render-target & shadow/GI working set (1080p ReSTIR, 24x24x256 VSM pool, 256x256x6 Radiance Cascades).",
+  "frame_budget_note": "Offline / 24 fps capture (41.6 ms nominal target, DRS locked to 1.0x, zero temporal cloud shortcuts).",
+  "overridden_modules": [
+    "Cinematics/sequencer_config.json",
+    "Render/Lighting/radiance_cascades_config.json",
+    "Render/Lighting/restir_gi_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/TAA/checkerboard_taa_config.json",
+    "Render/Visuals/aaa_shading_models_config.json",
+    "Render/Visuals/gtao_and_temporal_visuals_config.json",
+    "Render/Visuals/hybrid_reflections_config.json",
+    "World/Clouds/nubis_clouds_config.json"
+  ]
+}

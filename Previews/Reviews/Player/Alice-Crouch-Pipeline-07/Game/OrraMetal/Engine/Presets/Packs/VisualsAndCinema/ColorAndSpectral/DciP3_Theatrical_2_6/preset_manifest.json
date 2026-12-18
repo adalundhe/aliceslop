@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/ColorAndSpectral/DciP3_Theatrical_2_6",
+  "category": "Packs",
+  "domain": "ColorAndSpectral",
+  "title": "DCI-P3 D63 Theatrical 2.6 Gamma",
+  "summary": "Digital Cinema Package (DCP) projection workflow calibrated to DCI-P3 D63 whitepoint, pure 2.6 theater gamma, 48-nit dark-room reference white, and ACES 2.0 cinema transform.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "dci-p3",
+    "d63",
+    "theatrical",
+    "dcp",
+    "gamma-2-6"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (ACES 2.0 DCI-P3 ODT + 512px scopes)",
+    "memory_impact": "negligible",
+    "notes": "Authentic dark-room theatrical projection mastering without consumer TV contrast inflation."
+  }
+}

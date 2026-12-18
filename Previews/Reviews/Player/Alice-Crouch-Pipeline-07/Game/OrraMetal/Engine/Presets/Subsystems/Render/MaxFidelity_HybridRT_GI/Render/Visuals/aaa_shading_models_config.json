@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "enable_kulla_conty_ms": true,
+  "enable_anisotropic_ggx": true,
+  "enable_burley_sss": true,
+  "enable_marschner_hair": true,
+  "enable_belcour_thin_film": true,
+  "enable_clearcoat": true,
+  "enable_fabric_sheen": true,
+  "sss_tap_radius": 11,
+  "hair_glint_weight": 0.45
+}

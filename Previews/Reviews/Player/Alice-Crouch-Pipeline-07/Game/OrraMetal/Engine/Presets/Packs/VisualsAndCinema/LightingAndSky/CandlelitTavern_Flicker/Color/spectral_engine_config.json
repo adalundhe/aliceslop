@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_illuminant": "candle_flame",
+  "default_multi_bounce_count": 5
+}

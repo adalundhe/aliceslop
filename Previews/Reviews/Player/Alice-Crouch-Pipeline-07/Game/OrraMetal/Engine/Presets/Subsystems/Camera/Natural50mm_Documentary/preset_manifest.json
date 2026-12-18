@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Camera/Natural50mm_Documentary",
+  "category": "Subsystems",
+  "domain": "Camera",
+  "title": "Natural 50mm f/2.8 Documentary Rig",
+  "summary": "Human-eye 50mm spherical full-frame prime on Kodak Vision3 250D daylight stock with realistic rolling-shutter cadence, restrained distortion, and organic handheld spring-arm follow.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "50mm",
+    "documentary",
+    "natural",
+    "kodak-250d",
+    "full-frame"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (restrained 10px CoC and minimal glare)",
+    "memory_impact": "negligible",
+    "notes": "Neutral perspective without wide-angle distortion or heavy cinema stylization; great for grounded movement studies."
+  }
+}

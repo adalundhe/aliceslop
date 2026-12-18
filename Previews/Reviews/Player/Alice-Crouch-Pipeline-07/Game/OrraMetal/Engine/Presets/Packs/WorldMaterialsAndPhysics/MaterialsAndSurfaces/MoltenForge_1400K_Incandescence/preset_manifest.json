@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/MoltenForge_1400K_Incandescence",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Molten Forge 1400 K Blackbody Incandescence",
+  "summary": "Bright yellow-orange blacksmith hearths, smelters, and foundry ingots (~1400 K): 4.2x blackbody radiance emission above 640 K, accelerated steel mill-scale oxide kinetics, rapid 42 K/s martensitic quench calibration, iron-oxide blue/straw temper iridescence (IOR 2.4), and radiant hearth soot & char.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "forge",
+    "incandescence",
+    "blackbody",
+    "1400k",
+    "metallurgy",
+    "foundry"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Materials/weathering_field_config.json",
+    "Render/Visuals/aaa_shading_models_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (thermomechanical blackbody & thin-film temper colors)",
+    "memory_impact": "negligible",
+    "notes": "Hotter, brighter foundry profile than Subsystems/Materials/ForgeHeat_TemperedSteel; pairs with SteamVent_QuenchPlume."
+  }
+}

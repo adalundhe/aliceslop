@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "tendon_ridge_gain": 1.35,
+  "tendon_ridge_sharpness": 0.36,
+  "vascular_blush_gain": 1.55
+}

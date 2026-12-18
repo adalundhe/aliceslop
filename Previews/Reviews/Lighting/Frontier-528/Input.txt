@@ -1,0 +1,4 @@
+Saint Orra build 2a23538f59245b588dcd1cfc2daca74a2aa5abeafb55982944811f186e02fc4c shot 779f1f7c5f86668975d958a69dfddbe860ce43476198237fa45b17928b1d3f01 take 2e75bf32e6277a039f3ec22a960262924959bfd7d1f5e917b44ab0109f6ba51d
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--frames": 180, "--player-route": "applause-rest", "--rays": "software", "--samples": "1", "--width": 960, "--yaw": ".635"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 1, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  117 assets
+Movie SHA-256 c916fd02e8a70a56dd452500dddd55039a1520f81a818c22224e5712aa9261a2
+Saved/OrraMetal/Lighting/Joint528.mp4  960 × 540 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.07520

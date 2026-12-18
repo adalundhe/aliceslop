@@ -1,0 +1,104 @@
+Kerb ROI x=1150 y=704 w=680 h=360, frames 30–37.
+verified reflections 8 frames d655cc6ff431ef7a8debfa36e89238b8a242c4503a9fd92398c3a89f12197685
+build dcdd39bd4abc0e45d7730a3ccd629d9328451e822dab9cc3e735f091f8879e9c stamps 2fbe4af26e868aaf292d7c2fb2c486f9bbab04add42a24859eb9e4fcc9e3a07e asset entries 110 render {'compensation': 0.47999998927116394, 'samples': 4, 'unculled': False}
+verified skyOnly 8 frames 94e248fd8f20f0b62be9ccba6d31c0c00384d2f5ce0745fcbf60d38a80b5301f
+verified rays 8 frames fdfadee3fccdcc39c716847fc6ca3dc1619d84970ff8264be7040ba7e58d2885
+verified roughness 8 frames a043b014a9643e5f15694f9be566f54ab581615d3e054f7609d18982149cae12
+verified deposit 8 frames 540a6c1877c663364f50f636583ca3f37b9b0fe8c211425837e247748f9d5044
+verified normals 8 frames e0ef2a46c1e2c23591e9b2e28eb388171aad1656acad9e18ac312bcec16ee187
+absent surface-normal
+absent pigment
+verified beauty 8 frames c364c0aaeeec0fa3a1465ad49781f5461f8915c7aa53e60683986fdebdd5653f
+verified baseOnly 8 frames 4e59d2db40b8988955eb662a90d53b6da03dd011fe2881fcfa164835f3aa3503
+RGB8 levels. Rec.709 weighted RGB for light and beauty, R for deposit and roughness.
+Rays R is attenuated hit weight, B is strength times (1 - hit weight). Normal change is the Euclidean distance in three encoded channels.
+Diagnostics bypass lens and history. Beauty includes the camera. Pixel correspondence across those groups is not assumed.
+Registration uses 32px templates, ±32px search and an independent checkerboard for validation. Sky or self registration can bias results when independent surface controls are missing.
+A warp attenuates fine detail. This short ROI has no visibility mask and can include moving objects. Coincidence is diagnostic and does not prove a cause. Thresholds are code values.
+
+ INSPECTION fixed screen, full ROI
+delta reflections	n=1713600	mean=-0.03316	rms=0.56687	abs_p95=1.0000	abs_p99=2.0000	abs_p999=3.8596	abs_max=8.9278	ge2=19209	ge5=248
+delta skyOnly	n=1713600	mean=-0.03325	rms=0.56588	abs_p95=1.0000	abs_p99=2.0000	abs_p999=3.8596	abs_max=6.6470	ge2=19158	ge5=221
+delta hitWeight	n=1713600	mean=-0.03552	rms=5.13693	abs_p95=0.0000	abs_p99=0.0000	abs_p999=1.0000	abs_max=245.0000	ge2=1707	ge5=1679
+delta missProxy	n=1713600	mean=-0.01892	rms=2.41406	abs_p95=0.0000	abs_p99=0.0000	abs_p999=3.0000	abs_max=108.0000	ge2=1728	ge5=1706
+delta roughness	n=1713600	mean=-0.04937	rms=3.60443	abs_p95=4.0000	abs_p99=17.0000	abs_p999=31.0000	abs_max=115.0000	ge2=427517	ge5=82913
+delta deposit	n=1713600	mean=-0.08778	rms=7.30934	abs_p95=0.0000	abs_p99=0.0000	abs_p999=160.0000	abs_max=255.0000	ge2=2363	ge5=2347
+same_frame(reflections-skyOnly)	n=1958400	mean=-0.00002	rms=0.02971	abs_p95=0.0000	abs_p99=0.0000	abs_p999=0.0000	abs_max=7.9278	ge2=39	ge5=14
+same_frame max_channel nonzero 859 of 1958400 ge5 17 clipped_pixels_on 0
+delta(reflections-skyOnly)	n=1713600	mean=0.00008	rms=0.04375	abs_p95=0.0000	abs_p99=0.0000	abs_p999=0.0000	abs_max=7.9278	ge2=79	ge5=28
+mean_square reflections=0.321336 skyOnly=0.320222 difference=0.001914 cross=-0.000800
+coincidence hitWeight>=2 n=1707/1713600 paired_ge2=79/79 rms_if_changed=1.386153098798068 rms_other=0.0
+coincidence hitWeight>=10 n=1652/1713600 paired_ge2=79/79 rms_if_changed=1.40828816640151 rms_other=0.0014284997858720566
+coincidence deposit>=2 n=2363/1713600 paired_ge2=79/79 rms_if_changed=1.1779582106910769 rms_other=0.0007644426671040971
+coincidence deposit>=10 n=2314/1713600 paired_ge2=79/79 rms_if_changed=1.1900978378999691 rms_other=0.001201495725520198
+coincidence roughness>=2 n=427517/1713600 paired_ge2=79/79 rms_if_changed=0.08755635008018386 rms_other=0.0013859546822197863
+coincidence roughness>=10 n=37044/1713600 paired_ge2=79/79 rms_if_changed=0.2974209197877065 rms_other=0.0013336388461680085
+registration columns: earlier frame, control, held-out matches within 1px / viable, median and p90 error px, median dx dy, compared pixels, control RMS raw -> warped
+30	roughness	25/25	0.079	0.292	-1.143	-0.716	242046	4.3004 -> 2.4207
+  paired delta rms=0.0557 peak=5.8875 at midpoint x=1170 y=706
+31	roughness	25/25	0.076	0.180	0.121	0.205	241368	3.2625 -> 0.5028
+  paired delta rms=0.0000 peak=0.0000 at midpoint x=1151 y=706
+32	roughness	25/25	0.129	0.323	-0.300	-0.320	242046	3.0222 -> 0.5007
+  paired delta rms=0.0000 peak=0.0000 at midpoint x=1151 y=706
+33	roughness	25/25	0.172	0.354	0.420	0.588	242046	2.6498 -> 0.5111
+  paired delta rms=0.0000 peak=0.0000 at midpoint x=1151 y=705
+34	roughness	24/25	0.093	0.312	-0.713	-0.214	241368	2.5815 -> 0.5401
+  paired delta rms=0.0000 peak=0.0000 at midpoint x=1151 y=706
+35	roughness	25/25	0.076	0.209	0.430	-0.060	241368	2.5817 -> 0.5151
+  paired delta rms=0.0000 peak=0.0000 at midpoint x=1151 y=706
+36	roughness	25/25	0.105	0.173	-0.232	1.157	242046	2.6847 -> 0.5185
+  paired delta rms=0.0000 peak=0.0000 at midpoint x=1151 y=705
+registered 7/7 transitions. Symmetric bilinear midpoint, no exterior samples.
+same pixels before warp reflections rms=0.55922
+registered reflections	n=1692288	mean=-0.03177	rms=0.42970	abs_p95=0.8890	abs_p99=1.0973	abs_p999=1.8238	abs_max=6.5153	ge2=459	ge5=10
+same pixels before warp skyOnly rms=0.55906
+registered skyOnly	n=1692288	mean=-0.03184	rms=0.42908	abs_p95=0.8886	abs_p99=1.0944	abs_p999=1.8111	abs_max=4.6989	ge2=382	ge5=0
+same pixels before warp hitWeight rms=2.38222
+registered hitWeight	n=1692288	mean=0.03636	rms=1.95650	abs_p95=0.0000	abs_p99=0.0000	abs_p999=0.0000	abs_max=153.9147	ge2=622	ge5=618
+same pixels before warp missProxy rms=1.24728
+registered missProxy	n=1692288	mean=0.01555	rms=0.93556	abs_p95=0.0000	abs_p99=0.0000	abs_p999=0.0000	abs_max=80.4911	ge2=617	ge5=603
+same pixels before warp roughness rms=3.06690
+registered roughness	n=1692288	mean=-0.01777	rms=1.03211	abs_p95=0.7286	abs_p99=2.1417	abs_p999=6.1639	abs_max=70.2800	ge2=18724	ge5=3259
+same pixels before warp deposit rms=3.96618
+registered deposit	n=1692288	mean=0.04602	rms=2.31326	abs_p95=0.0000	abs_p99=0.0000	abs_p999=0.0000	abs_max=152.9377	ge2=678	ge5=678
+registered normalChange	n=1692288	mean=0.73955	rms=1.18009	abs_p95=1.8635	abs_p99=4.7409	abs_p999=10.9280	abs_max=22.8346	ge2=73906	ge5=15376
+delta(reflections-skyOnly)	n=1692288	mean=0.00006	rms=0.02106	abs_p95=0.0000	abs_p99=0.0000	abs_p999=0.0000	abs_max=5.8875	ge2=30	ge5=2
+mean_square reflections=0.184646 skyOnly=0.184112 difference=0.000443 cross=0.000091
+coincidence hitWeight>=2 n=622/1692288 paired_ge2=30/30 rms_if_changed=1.098321169651917 rms_other=0.0
+coincidence hitWeight>=10 n=614/1692288 paired_ge2=30/30 rms_if_changed=1.1053968295845833 rms_other=0.00021268263148932322
+coincidence deposit>=2 n=678/1692288 paired_ge2=30/30 rms_if_changed=1.0519853695557624 rms_other=0.0
+coincidence deposit>=10 n=678/1692288 paired_ge2=30/30 rms_if_changed=1.0519853695557624 rms_other=0.0
+coincidence roughness>=2 n=18724/1692288 paired_ge2=30/30 rms_if_changed=0.20018209527578965 rms_other=0.0
+coincidence roughness>=10 n=752/1692288 paired_ge2=30/30 rms_if_changed=0.9988343742656163 rms_other=0.0002126913069193918
+coincidence normalChange>=2 n=73906/1692288 paired_ge2=30/30 rms_if_changed=0.0988850397095223 rms_other=0.004133621848824952
+coincidence normalChange>=10 n=2327/1692288 paired_ge2=1/30 rms_if_changed=0.13099755800450402 rms_other=0.020502686755592678
+
+ BEAUTY fixed screen, full ROI
+delta beauty	n=1713600	mean=-0.90368	rms=14.53241	abs_p95=34.6378	abs_p99=40.4252	abs_p999=50.4315	abs_max=78.5106	ge2=1538933	ge5=1273078
+delta baseOnly	n=1713600	mean=-0.90383	rms=14.53192	abs_p95=34.6378	abs_p99=40.4252	abs_p999=50.4292	abs_max=78.5106	ge2=1538936	ge5=1273082
+same_frame(beauty-baseOnly)	n=1958400	mean=-0.00002	rms=0.03837	abs_p95=0.0000	abs_p99=0.0000	abs_p999=0.0722	abs_max=9.3530	ge2=197	ge5=11
+same_frame max_channel nonzero 2272 of 1958400 ge5 28 clipped_pixels_on 0
+delta(beauty-baseOnly)	n=1713600	mean=0.00015	rms=0.05555	abs_p95=0.0000	abs_p99=0.0000	abs_p999=0.7152	abs_max=9.3530	ge2=346	ge5=22
+mean_square beauty=211.190821 baseOnly=211.176636 difference=0.003086 cross=0.011100
+registration columns: earlier frame, control, held-out matches within 1px / viable, median and p90 error px, median dx dy, compared pixels, control RMS raw -> warped
+30	baseOnly	23/23	0.293	0.507	-1.162	-0.670	242046	32.9900 -> 32.6579
+  paired delta rms=0.0731 peak=6.9205 at midpoint x=1164 y=706
+31	baseOnly	25/25	0.143	0.376	-0.067	0.216	241368	4.7355 -> 1.5427
+  paired delta rms=0.0109 peak=-0.6867 at midpoint x=1195 y=740
+32	baseOnly	25/25	0.317	0.608	-0.208	-0.405	241669	6.1603 -> 4.6538
+  paired delta rms=0.0088 peak=0.6327 at midpoint x=1243 y=1037
+33	baseOnly	25/25	0.172	0.342	0.560	0.706	242046	7.7682 -> 6.9044
+  paired delta rms=0.0068 peak=0.6612 at midpoint x=1483 y=985
+34	baseOnly	25/25	0.159	0.369	-0.638	-0.187	242046	8.9567 -> 8.3725
+  paired delta rms=0.0053 peak=0.5188 at midpoint x=1590 y=768
+35	baseOnly	25/25	0.148	0.342	0.540	0.039	241368	9.6933 -> 9.3398
+  paired delta rms=0.0042 peak=-0.5342 at midpoint x=1568 y=1017
+36	baseOnly	25/25	0.154	0.423	-0.235	1.149	242046	9.7295 -> 9.5011
+  paired delta rms=0.0055 peak=-0.5667 at midpoint x=1717 y=834
+registered 7/7 transitions. Symmetric bilinear midpoint, no exterior samples.
+same pixels before warp beauty rms=14.53621
+registered beauty	n=1692589	mean=-0.98816	rms=14.07661	abs_p95=34.4610	abs_p99=39.0486	abs_p999=43.9680	abs_max=52.2373	ge2=1481925	ge5=1270011
+same pixels before warp baseOnly rms=14.53583
+registered baseOnly	n=1692589	mean=-0.98835	rms=14.07624	abs_p95=34.4605	abs_p99=39.0486	abs_p999=43.9718	abs_max=53.2078	ge2=1481928	ge5=1270010
+delta(beauty-baseOnly)	n=1692589	mean=0.00019	rms=0.02844	abs_p95=0.0000	abs_p99=0.0000	abs_p999=0.1592	abs_max=6.9205	ge2=40	ge5=5
+mean_square beauty=198.150851 baseOnly=198.140523 difference=0.000809 cross=0.009519

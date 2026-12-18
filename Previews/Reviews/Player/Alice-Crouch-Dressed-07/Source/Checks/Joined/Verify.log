@@ -1,0 +1,7 @@
+approach_cm [('crouch-pace', [0.341312, 1400]), ('guards', [0.066997, 324]), ('standing-pace', [0.0, 0])]
+opening_deg [('crouch-pace', [5.41564, 53]), ('guards', [5.417697, 64]), ('standing-pace', [8.1766, 964])]
+ease_cm [('crouch-pace', [1.448523, 1402]), ('guards', [1.202446, 839]), ('standing-pace', [1.202802, 1060])]
+release [('crouch-pace', [0.0, 0]), ('guards', [4.182071, 322]), ('standing-pace', [0.0, 0])]
+spans [('crouch-pace', [1.091918, 1402]), ('guards', [0.908214, 839]), ('standing-pace', [0.908463, 1062])]
+passage [('crouch-pace', [1.091918, 1402]), ('guards', [0.908214, 839]), ('standing-pace', [0.908463, 1062])]
+23040 controller poses, all unrelated observations fixed. Original paths and withdrawals reproduced.

@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Saint Orra · After the flash</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--white:#eee8df;--honey:#e7b571;--rule:#3b3936;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#141616;color:var(--white)}
+*{box-sizing:border-box}body{margin:auto;width:min(95%,1440px);padding:2vw 0 4rem;line-height:1.48}main{margin:auto;width:min(100%,1200px)}
+nav,header,.controls,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav,.tag{font:600 11px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.16em;color:var(--honey)}
+nav{padding:0 0 18px;border-bottom:1px solid var(--rule)}nav span:last-child{color:#aba99f}header{margin:30px 0 16px;align-items:end}
+h1,h2{font:normal clamp(32px,4vw,54px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:8px 0}
+h2{font-size:clamp(28px,3vw,44px)}p{font-size:15px;max-width:67ch;margin:8px 0;color:#bebbb4}a{color:var(--honey);text-underline-offset:4px;text-decoration-color:#84623d}
+button{font:inherit;cursor:pointer;color:var(--white);padding:5px 13px;border:1px solid var(--rule);border-radius:3px;background:transparent}
+button:hover{border-color:#b99b67}button[aria-pressed=true]{background:#e7b571;color:#191915;border-color:var(--honey)}button:focus-visible,input:focus-visible,a:focus-visible{outline-offset:3px;outline:2px solid white}
+#frames{display:flex;gap:5px;font-size:13px}.pair{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#090909;--at:60%;touch-action:pan-y}
+.pair img{width:100%;display:block;height:100%;object-fit:contain;position:absolute;inset:0;pointer-events:none;user-select:none}
+#before{clip-path:inset(0 calc(100% - var(--at)) 0 0)}.line{position:absolute;left:var(--at);bottom:0;top:0;width:1px;background:#f8e2bb;pointer-events:none}
+.line::after{content:"‹  ›";letter-spacing:1px;position:absolute;top:50%;transform:translate(-50%,-50%);background:#1a1c1cca;border:1px solid #f8e2bb;width:37px;line-height:36px;text-align:center;border-radius:50%;font-size:18px}
+.pair input{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;opacity:0;margin:0}.pair:focus-within{outline:1px solid var(--honey)}
+.images{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:1rem 0}.images a{display:block;aspect-ratio:1;overflow:hidden;position:relative;background:#0d0f0e}.images img{position:absolute;width:800%;height:auto;left:-207.0833%;top:-135%}
+.images span,.label{position:absolute;z-index:1;background:#121311db;bottom:12px;left:12px;padding:4px 9px;color:var(--white);font:12px/1.5 ui-monospace,monospace;pointer-events:none}.label{bottom:auto;top:12px}.label.right{left:auto;right:12px}
+.controls,footer{font-size:13px;color:#afa99f;margin:12px 0 26px}.controls a{font-size:13px}.pair+.controls{padding-bottom:1.4em;border-bottom:1px solid var(--rule)}footer{margin-top:36px;border-top:1px solid var(--rule);padding-top:1.3em}
+@media(max-width:600px){.label,.images span{font-size:10px;left:4px;top:4px}.label.right{right:4px}.images span{top:auto;bottom:4px;padding:1px 5px}.line::after{width:30px;line-height:30px}button{padding:6px 10px}}
+</style></head><body><nav><span>Saint Orra &nbsp;/&nbsp; Lighting studies</span><span>Work in progress &nbsp;·&nbsp; 3840 × 2160</span></nav>
+<main>
+<header><div><div class="tag">01 &nbsp; Bell Street</div><h1>After the flash</h1><p>Drag the divider across the right lane. The new reflection preserves the stone joints through the flash, but the road loses too much of its wet sheen.</p></div>
+<div><div id="frames" role="group" aria-label="Choose recorded frame"></div><div id="time" class="tag" aria-live="polite"></div></div></header>
+<div class="pair" id="compare">
+<img id="after" src="Beam40b-0032.png" alt="New calculation on the right lane">
+<img id="before" src="Point40b-0032.png" alt="Original broad white reflection">
+<span class="label">Original</span><span class="label right">Test</span><div class="line"></div>
+<input id="slider" value="60" type="range" aria-label="Fraction of original visible" min="0" max="100" step="0.1">
+</div>
+<div class="controls"><a id="orig" href="Point40b-0032.png">Full original · f808f859</a><span>Same walk, camera and climate · Software rays · 60 Hz offline</span><a id="test" href="Beam40b-0032.png">Full test · f8d25805</a></div>
+<header><div><div class="tag">02 &nbsp; Eleven fixtures</div><h2>Light outside the frame</h2></div><p>Follow the brass edge beside the blue stone. In this diagnostic the lamps are behind the camera or outside its view. Only their service gain changes. Select a crop to inspect the full portrait.</p></header>
+<div class="images">
+<a href="Level39-0-0008.png"><img src="Level39-0-0008.png" alt="Brass setting with variable lights off"><span>Off</span></a>
+<a href="Level39-0.5-0008.png"><img src="Level39-0.5-0008.png" alt="Setting at half lamp output"><span>Half</span></a>
+<a href="Level39-1-0008.png"><img src="Level39-1-0008.png" alt="Setting at full lamp output"><span>Full</span></a>
+</div><div class="controls"><span>Diagnostic aa027895 · Frame 8 · Fixed yaw 0.32 rad</span><span>Static lights continue to contribute</span></div>
+<p>The left and right sides of the street comparison are separate private builds. The lower study holds the same city and varies its light supply. All images are original engine output with no grading. Capture rate does not establish live performance.</p>
+<footer><a href="../L38-Storm.mp4">Open the separate 3 s storm film</a><span>74c007b0 · Earlier reflection model</span><a href="Receipts.json">Source hashes</a></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id), units=[29,31,32,33,39];
+function choose(n){
+  const id=String(n).padStart(4,'0')+'.png';
+  get('before').src=get('orig').href='Point40b-'+id;
+  get('after').src=get('test').href='Beam40b-'+id;
+  for(const b of get('frames').children)b.setAttribute('aria-pressed',b.value==n?'true':'false');
+  get('time').textContent='Frame '+n+' · '+(n/60).toFixed(3)+' s'
+}
+for(const n of units){const b=document.createElement('button');b.value=n;b.textContent=n;b.onclick=()=>choose(n);get('frames').append(b)}
+const s=get('slider'), view=get('compare');
+function split(value){view.style.setProperty('--at',value+'%');s.setAttribute('aria-valuetext',value+' percent original')}
+s.oninput=()=>split(s.value);split(s.value);choose(32);
+</script></body></html>

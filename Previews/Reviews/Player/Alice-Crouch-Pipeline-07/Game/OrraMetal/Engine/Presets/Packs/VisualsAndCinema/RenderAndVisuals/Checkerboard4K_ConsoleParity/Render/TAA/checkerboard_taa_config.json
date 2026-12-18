@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "drs": {
+    "target_frame_ms": 14.2,
+    "min_scale": 0.7,
+    "max_scale": 1.0,
+    "ema_alpha": 0.22,
+    "downstep_rate": 0.05,
+    "upstep_rate": 0.018,
+    "down_threshold_ratio": 1.03,
+    "up_threshold_ratio": 0.86,
+    "pid_kp": 0.15,
+    "pid_ki": 0.01,
+    "pid_kd": 0.32,
+    "spike_bypass_ratio": 1.28,
+    "up_hysteresis_frames": 10,
+    "down_hysteresis_frames": 2,
+    "alignment_multiple": 16,
+    "scale_vertical": false
+  },
+  "sharpness": 0.32,
+  "history_blend_max": 0.95
+}

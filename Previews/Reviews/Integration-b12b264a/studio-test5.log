@@ -1,0 +1,43 @@
+[0/1] Planning build
+Building for production...
+[0/9] Write sources
+[4/9] Write swift-version--58304C5D6DBC2206.txt
+[6/10] Compiling OrraKit Catalogs.swift
+[7/16] Compiling OrraScript ScriptRunner.swift
+[8/17] Compiling OrraMCP CodeMode.swift
+[9/18] Compiling orra_mcp main.swift
+[9/18] Write Objects.LinkFileList
+[10/18] Linking orra-mcp
+[12/18] Compiling OrraStudioUI AgentsEditor.swift
+[13/21] Compiling OrraStudioOverlay Attach.swift
+[13/21] Write Objects.LinkFileList
+[15/21] Compiling OrraStudio main.swift
+[15/21] Write Objects.LinkFileList
+[16/21] Linking libOrraStudioOverlay.dylib
+[17/21] Linking OrraStudio
+[19/21] Compiling OrraStudioTests StudioTests.swift
+[19/21] Write Objects.LinkFileList
+[20/21] Linking OrraStudioPackageTests
+Build complete! (30.06s)
+Test Suite 'Selected tests' started at 2026-12-16 16:29:10.418.
+Test Suite 'OrraStudioPackageTests.xctest' started at 2026-12-16 16:29:10.419.
+Test Suite 'OrraStudioPackageTests.xctest' passed at 2026-12-16 16:29:10.419.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-16 16:29:10.419.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test launchOptionsShareAnExistingJobAcrossStudioAndMCP() started.
+◇ Test launchOptionsUseGuardedProjectCommands() started.
+◇ Test launchOptionsRefuseWhatTheGameWould() started.
+◇ Test theProjectOverridesOneKeyAndTakesItBack() started.
+◇ Test launchOptionsBecomeTheGamesFlags() started.
+◇ Test theStudioStackKeepsAuthoredOrderAcrossLaunchers() started.
+✔ Test launchOptionsBecomeTheGamesFlags() passed after 0.001 seconds.
+✔ Test launchOptionsRefuseWhatTheGameWould() passed after 0.001 seconds.
+✔ Test launchOptionsUseGuardedProjectCommands() passed after 0.001 seconds.
+✔ Test launchOptionsShareAnExistingJobAcrossStudioAndMCP() passed after 0.003 seconds.
+✔ Test theProjectOverridesOneKeyAndTakesItBack() passed after 0.017 seconds.
+✔ Test theStudioStackKeepsAuthoredOrderAcrossLaunchers() passed after 0.021 seconds.
+✔ Test run with 6 tests in 0 suites passed after 0.021 seconds.

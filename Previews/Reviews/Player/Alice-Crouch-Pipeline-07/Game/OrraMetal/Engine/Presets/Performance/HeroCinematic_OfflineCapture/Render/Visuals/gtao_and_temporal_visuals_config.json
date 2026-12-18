@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "half_res_gtao": false,
+  "enable_multi_bounce": true,
+  "enable_bent_normals": true,
+  "enable_contact_micro_shadows": true,
+  "enable_cloud_god_rays": true,
+  "gtao_slices": 6,
+  "gtao_steps_per_side": 6,
+  "contact_shadow_steps": 12,
+  "froxel_dim_x": 256,
+  "froxel_dim_y": 144,
+  "froxel_dim_z": 128
+}

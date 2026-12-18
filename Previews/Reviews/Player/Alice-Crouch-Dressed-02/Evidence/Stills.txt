@@ -1,0 +1,2 @@
+Frame numbers start at zero. These full-size PNGs are direct decodes of the native H.264 export.
+Original movie SHA-256 6e57ced9a5396a1076e7e222c46049d9410f54fa72bcb6394a9cb752929047d0

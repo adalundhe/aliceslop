@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "optics": {
+    "default_prescription": "imax_15perf_40mm_65mm",
+    "bokeh_character": "neutral_modern",
+    "aperture_fstop": 2.8,
+    "iris_blade_count": 11,
+    "iris_blade_curvature": 0.6,
+    "loca_strength": 0.2,
+    "cats_eye_strength": 0.35,
+    "natural_vignette_strength": 0.38
+  },
+  "ghosts_and_glare": {
+    "ghost_intensity": 0.45,
+    "veiling_glare_strength": 0.08,
+    "enable_anamorphic_streaks": false
+  }
+}

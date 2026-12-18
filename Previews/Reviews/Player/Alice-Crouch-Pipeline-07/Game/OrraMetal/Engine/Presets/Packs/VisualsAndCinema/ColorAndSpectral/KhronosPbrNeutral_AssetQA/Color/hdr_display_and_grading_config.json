@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "default_display_target": "srgb_iec",
+  "default_tonemapper": "khronos_pbr_neutral",
+  "sdr_reference_white_nits": 100.0,
+  "exposure_ev": 0.0,
+  "cdl_saturation": 1.0,
+  "enable_aces_rgc_pre_grade": false,
+  "enable_3d_lut": false,
+  "enable_false_color_overlay": false
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/BlackProMist_DreamyHalation",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "Black Pro-Mist 1/2 Dreamy Halation",
+  "summary": "Tiffen Black Pro-Mist 1/2 optical diffusion filter look that wraps practical lights and speculars in a luminous dreamy halo while keeping shadow blacks deep and crisp.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "black-pro-mist",
+    "diffusion",
+    "halation",
+    "dreamy",
+    "glow"
+  ],
+  "overridden_modules": [
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (half-res glare pyramid + elevated bloom)",
+    "memory_impact": "negligible",
+    "notes": "Softens digital clinical sharpness and elevates practical streetlamps, candles, and backlit hair."
+  }
+}

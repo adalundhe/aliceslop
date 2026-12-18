@@ -1,0 +1,31 @@
+Waiting for the current project job to finish.
+ArmStudy443.html: OK
+[390,390,"Loading the two takes…","F355   ·   5.92 s",4,false,1.8555,5,"2","hidden",1,"blob:null/ed136bb1-8e7b-41cb-b",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null]]]
+pixels [4,1.8555,true,false,355,"hidden",[[70,72,72,255,899619411],[68,71,70,255,900373599]]]
+pixels [4,1.8555,true,false,355,"hidden",[[70,72,72,255,899619411],[68,71,70,255,900373599]]]
+Comparison [712161511,710406891]
+[390,390,"Loading the two takes…","F255   ·   4.25 s",4,false,0.1856181155460654,5,"2","hidden",1,"blob:null/ed136bb1-8e7b-41cb-b",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null],["play",null]]]
+View 390 first 244 peak 534 observed labels 81 loop 1
+[390,390,"Loading the two takes…","F275   ·   4.58 s",4,false,0.6162179006769627,5,"2","hidden",1,"blob:null/ed136bb1-8e7b-41cb-b",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null],["play",null]]]
+Pause [4,2.1555,true,false,373,"hidden",[[8,5,4,255,712161511],[19,15,16,255,710406891]]]
+After [4,2.1555,true,false,373,"hidden",[[8,5,4,255,712161511],[19,15,16,255,710406891]]]
+[1280,1280,"Loading the two takes…","F355   ·   5.92 s",4,false,1.8555,5,"0","hidden",1,"blob:null/c57df4a0-7818-4015-8",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null]]]
+pixels [4,1.8555,true,false,355,"hidden",[[70,72,72,255,899619411],[68,71,70,255,900373599]]]
+pixels [4,1.8555,true,false,355,"hidden",[[70,72,72,255,899619411],[68,71,70,255,900373599]]]
+Comparison [712161511,710406891]
+[1280,1280,"Loading the two takes…","F253   ·   4.22 s",4,false,0.20599383600570156,5,"0","hidden",1,"blob:null/c57df4a0-7818-4015-8",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null],["play",null]]]
+View 1280 first 244 peak 538 observed labels 82 loop 1
+[1280,1280,"Loading the two takes…","F274   ·   4.57 s",4,false,0.6104748406646879,5,"0","hidden",1,"blob:null/c57df4a0-7818-4015-8",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null],["play",null]]]
+Pause [4,2.1555,true,false,373,"hidden",[[8,5,4,255,712161511],[19,15,16,255,710406891]]]
+After [4,2.1555,true,false,373,"hidden",[[8,5,4,255,712161511],[19,15,16,255,710406891]]]
+Both 390 and 1280 layouts played at 1x through the loop, paused on a registered frame and advanced at quarter speed
+[1280,1280,"Loading the two takes…","F355   ·   5.92 s",4,false,1.8555,5,"0","hidden",1,"blob:null/30b8f2ee-0bda-48aa-a",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null]]]
+pixels [4,1.8555,true,false,355,"hidden",[[70,72,72,255,899619411],[68,71,70,255,900373599]]]
+pixels [4,1.8555,true,false,355,"hidden",[[70,72,72,255,899619411],[68,71,70,255,900373599]]]
+Prev [4,1.8388333,true,false,354,"hidden",[[65,67,70,255,891355417],[57,62,64,255,891831492]]]
+[1280,1280,"Loading the two takes…","F419   ·   6.98 s",4,false,2.9435184674985506,5,"0","hidden",1,"blob:null/30b8f2ee-0bda-48aa-a",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null],["play",null]]]
+[390,390,"Loading the two takes…","F355   ·   5.92 s",4,false,1.8555,5,"2","hidden",1,"blob:null/63adba38-0605-49e8-9",[["loadedmetadata",null],["suspend",null],["loadeddata",null],["canplay",null]]]
+pixels [4,1.8555,true,false,355,"hidden",[[70,72,72,255,899619411],[68,71,70,255,900373599]]]
+pixels [4,1.8555,true,false,355,"hidden",[[70,72,72,255,899619411],[68,71,70,255,900373599]]]
+2 sizes, six exact jumps, frame and scrub, hold and overlay checks passed, playback advanced
+ArmStudy443.html: OK

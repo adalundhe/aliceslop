@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_assemblies": 512,
+  "max_parts_per_assembly": 48,
+  "default_weakpoint_multiplier": 3.25,
+  "default_armor_absorption_ratio": 0.84,
+  "default_detach_eject_speed_mps": 6.4,
+  "default_detach_spin_rad_s": 11.5,
+  "fracture_wear_threshold_01": 0.38,
+  "parallel_batch_min_chunk": 8
+}

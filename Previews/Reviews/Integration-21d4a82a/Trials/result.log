@@ -1,0 +1,27 @@
+Waiting for the current project job to finish.
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 91%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Thu Dec 17 00:59:31 PST 2026
+Schedule
+Test Schedule exit 1
+[CinemaCameraFrontierTest FAIL] 4K combined CinemaFrontier GPU pass exceeded 0.50 ms target! got=0.504292
+Glare impulse ratio 0.9885085 centroid 0.05449 -0.0041464 sigma 35.3544 px near 0.2871094 far 0.03276571
+      p50 = 0.504 ms (min = 0.503 ms, p99 = 0.579 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.026 ms | Bokeh=0.049 ms || Ghosts=0.100 ms || Halation=0.016 ms | Composite=0.318 ms
+Fixture GPU submissions 284 sum 71.952500 ms
+Wave
+Test Wave exit 1
+[CinemaCameraFrontierTest FAIL] 4K combined CinemaFrontier GPU pass exceeded 0.50 ms target! got=0.504255
+Glare impulse ratio 0.9885085 centroid 0.05449 -0.0041464 sigma 35.3544 px near 0.2871094 far 0.03276571
+      p50 = 0.504 ms (min = 0.503 ms, p99 = 0.578 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.027 ms | Bokeh=0.049 ms || Ghosts=0.099 ms || Halation=0.016 ms | Composite=0.355 ms
+Fixture GPU submissions 284 sum 74.177208 ms
+Uniform
+Test Uniform exit 1
+[CinemaCameraFrontierTest FAIL] 4K combined CinemaFrontier GPU pass exceeded 0.50 ms target! got=0.501188
+Glare impulse ratio 0.9885085 centroid 0.05449 -0.0041464 sigma 35.3544 px near 0.2871094 far 0.03276571
+      p50 = 0.501 ms (min = 0.501 ms, p99 = 0.541 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.026 ms | Bokeh=0.118 ms || Ghosts=0.096 ms || Halation=0.016 ms | Composite=0.318 ms
+Fixture GPU submissions 284 sum 69.258917 ms
+Thu Dec 17 00:59:47 PST 2026

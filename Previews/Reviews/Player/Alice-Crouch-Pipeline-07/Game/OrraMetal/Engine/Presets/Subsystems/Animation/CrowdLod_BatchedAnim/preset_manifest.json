@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Animation/CrowdLod_BatchedAnim",
+  "category": "Subsystems",
+  "domain": "Animation",
+  "title": "Tiered Crowd LOD Batched Animation",
+  "summary": "Scales animation evaluation to 4,096 simultaneous agents via tight 10 m / 25 m / 75 m LOD bands, 128 Tier-0 + 512 Tier-1 active slots, 12-bone Tier-1 skeleton reduction, 32-agent parallel chunks, and 64 KiB compact latent networks.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "animation",
+    "crowd",
+    "lod",
+    "batching",
+    "4096-agents"
+  ],
+  "overridden_modules": [
+    "Animation/Frontier/crowd_anim_batcher_config.json",
+    "Animation/Frontier/learned_motion_matching_config.json",
+    "Animation/animation_runtime_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low per agent (30 Hz Tier-1 / 12 Hz Tier-2 decimation)",
+    "gpu_impact": "low",
+    "memory_impact": "low (64 KiB compact motion matching network)",
+    "notes": "Pairs cleanly with Rigging/FastCrowd_4Weights_Lean and AI/HighDensity_ORCA_Crowd."
+  }
+}

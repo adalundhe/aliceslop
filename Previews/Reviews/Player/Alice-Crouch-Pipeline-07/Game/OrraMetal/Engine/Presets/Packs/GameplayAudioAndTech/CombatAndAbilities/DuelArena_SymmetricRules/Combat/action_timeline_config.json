@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "nominal_fps": 120,
+  "default_sweep_substeps": 16,
+  "default_input_buffer_sec": 0.12,
+  "default_max_stride_stretch": 1.18,
+  "default_min_stride_scale": 0.7,
+  "default_max_warp_distance_cm": 160.0,
+  "default_min_contact_gap_cm": 62.0,
+  "default_hit_confirm_cancel_bonus_frames": 2.0
+}

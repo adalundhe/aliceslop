@@ -1,0 +1,65 @@
+Saint Orra   /   Nell   /   Live movement
+The times below are in game seconds. Each route ends automatically.
+
+Crouch review
+ 1. crouch-pace            14s
+
+Crouched travel
+ 2. crouch                  8s    3. sneak-front             7s
+ 4. sneak-front-right       7s    5. sneak-right             7s
+ 6. sneak-back-right        7s    7. sneak-back              7s
+ 8. sneak-back-left         7s    9. sneak-left              7s
+10. sneak-front-left        7s
+
+Upright travel
+11. analog                  9s   12. turns                   8s
+13. standing-pace          11s   14. stride-front            7s
+15. stride-front-right      7s   16. stride-right            7s
+17. stride-back-right       7s   18. stride-back             7s
+19. stride-back-left        7s   20. stride-left             7s
+21. stride-front-left       7s   22. burst-front             5s
+23. burst-front-right       5s   24. burst-right             5s
+25. burst-back-right        5s   26. burst-back              5s
+27. burst-back-left         5s   28. burst-left              5s
+29. burst-front-left        5s
+
+Jump and traverse
+30. vault                   4s   31. vault-free              5s
+32. hang                    7s   33. pull-up                 5s
+34. climb                   8s   35. descend                 9s
+36. lower                   6s   37. jump-walk-front         5s
+38. jump-walk-front-right   5s   39. jump-walk-right         5s
+40. jump-walk-back-right    5s   41. jump-walk-back          5s
+42. jump-walk-back-left     5s   43. jump-walk-left          5s
+44. jump-walk-front-left    5s   45. jump-run-front          5s
+46. jump-run-front-right    5s   47. jump-run-right          5s
+48. jump-run-back-right     5s   49. jump-run-back           5s
+50. jump-run-back-left      5s   51. jump-run-left           5s
+52. jump-run-front-left     5s   53. jump-up                 5s
+54. vault-right             5s   55. vault-close             5s
+
+Evasion
+56. footwork                7s   57. roll                    5s
+58. retreat                 5s   59. lateral                 6s
+60. dodge-front             5s   61. dodge-front-right       5s
+62. dodge-right             5s   63. dodge-back-right        5s
+64. dodge-back              5s   65. dodge-back-left         5s
+66. dodge-left              5s   67. dodge-front-left        5s
+68. step-front              5s   69. step-front-right        5s
+70. step-right              5s   71. step-back-right         5s
+72. step-back               5s   73. step-back-left          5s
+74. step-left               5s   75. step-front-left         5s
+76. backstep                5s
+
+Equipment and encounters
+77. stow                    6s   78. phrasing               10s
+79. guards                  7s   80. return                  6s
+81. applause-none           6s   82. applause-j              6s
+83. applause-k              6s   84. applause-recall         3s
+85. applause-rest           3s   86. applause-other          3s
+87. applause-release        3s
+
+Street routes
+88. wharf                   8s   89. staith                 11s
+90. towpath                 6s   91. kerb                    6s
+92. promenade              24s

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "steel_oxide_pre_exp_nm2_s": 38000000000.0,
+  "steel_oxide_activation_k": 8200.0,
+  "stone_wet_friction": 0.44
+}

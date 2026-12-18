@@ -1,0 +1,6 @@
+Controls 2 consumed, 0 late, 0 superseded, 0 pending (peak 2), 0 invalid, 0 overflow. 0 capped draws, 0 ticks outstanding, peak 0 deferred, 1.000000 s excluded on rebase
+Frontier input 2 button events, 2048 slots, 98040 bytes, 0 dropped
+Assertion failed: (edges == unsigned( delayed ) && game.answers == 0 && input.stats().consumed == edges), function shutdownInput, file ControlsTest.cpp, line 525.
+Recorded and stalled replay commands agree over 360 ticks at caps 1, 3, 30, 67, 68, 240
+Frontier 5 ms tap, bounded spill, cubic engine, linear project and quadratic session passed
+Controls session 73 slots, 316 events, reassigned action, camera, stick, key turn, 10 rejections

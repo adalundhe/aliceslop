@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/CoopLan_LowDelay_GGPO",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "Co-Op / LAN GGPO — 1-Frame Input Delay & 12-Frame Rollback",
+  "summary": "Ultra-responsive 4-player co-op & LAN peer-to-peer rollback: 1-frame input delay, 12-frame GGPO rollback horizon, 20-bit position / 12-bit rotation quantization, low 15 ms LAN RTT tuning with 8 KB/tick bursts, and 16,384-frame rollback input ring.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "network",
+    "coop",
+    "lan",
+    "ggpo",
+    "rollback",
+    "low-delay",
+    "p2p"
+  ],
+  "overridden_modules": [
+    "Gameplay/deterministic_net_sync_config.json",
+    "Network/Frontier/encrypted_delta_replication_config.json",
+    "Persistence/save_replay_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (up to 12-frame deterministic resimulation bursts on packet jitter)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (~6 MiB for 16K input ring & rollback snapshots)",
+    "notes": "Delivers near-offline fighting/action feel across local networks and low-ping broadband co-op."
+  }
+}

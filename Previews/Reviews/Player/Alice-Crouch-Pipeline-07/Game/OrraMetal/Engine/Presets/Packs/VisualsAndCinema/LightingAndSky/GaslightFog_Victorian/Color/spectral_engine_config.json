@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_illuminant": "gas_mantle_welsbach",
+  "default_multi_bounce_count": 4
+}

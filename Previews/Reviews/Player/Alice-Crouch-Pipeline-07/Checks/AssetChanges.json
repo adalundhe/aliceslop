@@ -1,0 +1,10 @@
+{
+  "OrraMetal/Game/Config/Runtime/studio_profiles_config.json": {
+    "before": "0e05931ec5c8b46cfa7f7cc1f76c8c3d4df3fe82b7baa85261a85a655778cc4d",
+    "now": "56c1853c68510051455f0533f12c2df882b7eca7dc327a02eac82d4c9c0b6ed8"
+  },
+  "OrraMetal/Game/Config/Runtime/studio_profiles_config.json#preset/4": {
+    "before": null,
+    "now": "5a8ca14bce0f1227ad34149961dae966fbfe13485ba937c0293dafc3f74f4a68"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Performance/MassiveScale_StressBench",
+  "category": "Performance",
+  "title": "Massive-Scale \u2014 18-Core Throughput & Stress Bench",
+  "summary": "Unlocks full 18-core AllCoreRuntime wave saturation, high-capacity lock-free EventBus/Jobs rings, 65k pre-reserved ECS pools, 250k GPU crowd agents, 2M VFX particles, and phase-profiled parallel rigid physics.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "performance",
+    "benchmark",
+    "stress-test",
+    "18-core",
+    "massive-scale",
+    "throughput"
+  ],
+  "target_hardware": "Apple M5 Max (18-core CPU, 64-128 GiB Unified Memory)",
+  "memory_budget_note": "~1.2 GiB pre-reserved ECS/EventBus/Heap/Crowd/VFX buffers to guarantee zero steady-state reallocations under extreme load.",
+  "frame_budget_note": "Throughput-maximized all_cores dispatch with extended spin windows (500 us) and CPU telemetry enabled.",
+  "overridden_modules": [
+    "AI/Frontier/gpu_massive_crowd_sim_config.json",
+    "Core/all_core_runtime_config.json",
+    "Core/entity_config.json",
+    "Core/event_bus_config.json",
+    "Core/jobs_config.json",
+    "Core/memory_config.json",
+    "Core/system_scheduler_config.json",
+    "Physics/Rigid/parallel_solver_config.json",
+    "VFX/gpu_vfx_config.json"
+  ]
+}

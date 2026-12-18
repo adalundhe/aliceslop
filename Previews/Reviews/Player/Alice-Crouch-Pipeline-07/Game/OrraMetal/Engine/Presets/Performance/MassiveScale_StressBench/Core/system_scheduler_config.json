@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "allow_parallel": true,
+  "measure_cpu_telemetry": true,
+  "max_causal_iterations": 16384,
+  "default_max_catch_up_steps": 16,
+  "max_domains": 128
+}

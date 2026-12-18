@@ -1,0 +1,167 @@
+{
+  "route": "crouch-pace",
+  "frames": 840,
+  "input_ticks": 1680,
+  "build": "16c7ca47b260638194b59cb00f948c784669c3f36bb50ba5ecfda6d86b6b6ed1",
+  "shot": "4186db7f55918dad915608bf20326c050a3aed8fe8acfc5bbeed204795e7ff27",
+  "asset_manifest": "a9176e54a44a22890a989929226695ca31b700d4d8265cdab1bd74581df49603",
+  "input_sha256": "9ecd6d0cc4eb26479aec08966181f567d47ff7981c6231393987580199a097c4",
+  "field_files": {
+    "body": "f486a33a6270b507a5043822cd2e92a1b9333c520d5b29a4b0e9a118abc99b1e",
+    "eyes": "387225667be18d0fafaf3540edde64c5dc6c48bee2ecffec9823374baf046e0f",
+    "palette": "d1826dedfa968532559238f390f35d543f9fe082de4cccd01e8fce85578f93f1"
+  },
+  "variant": "99dcef867c245e4c8a5f0764b1c2a1a2972bd55d5ef10b67733a81ab1c5f24b5",
+  "with_camera": "7495c6eee9a30317a9f799ca5fe2b5c5f1ed743d425a8a0e297b66b4f84d1e0a",
+  "law": {
+    "OrraMetal/Game/Physics/HangingCarrier.hpp": "7881b453c23dca30a4bf55767aadfcdf510cccd096f292081238bb40d925cef0",
+    "OrraMetal/Game/Physics/PanelWarp.hpp": "208d335c44bc511f6357bf21280c6d3f249b64c9c72a776b7f1d719032f9cbd2",
+    "OrraMetal/Game/Physics/Skirt.inl": "95a0d9d3e0718423ddbd4581125e9a6df34f540c280a2455c9e18e2b27177d60"
+  },
+  "motion": {
+    "OrraMetal/Game/Runtime/Runtime.mm": "d6c13c61bcc7085325822c778a396f3f092f4d536743f9a294444f358c1c1fa6",
+    "OrraMetal/Game/Characters/Nell/CervicalBinding.hpp": "c8ca12a73655945a40e16d5b2c78ca5807801851dad4c45b33408623a345d854",
+    "OrraMetal/Game/Characters/Nell/Rig.cpp": "662a7d086988e1f232b20ae3ffa42b8a83bad0584f4c101571c1b85db5a22d49",
+    "OrraMetal/Game/Characters/Locomotion/LowLine.hpp": "a456d73786d18d5815f94ec2ac022b2e65ce3a351733ea0ad3e6464498466ee5",
+    "OrraMetal/Game/Characters/Locomotion/LowSupport.inl": "0c5f1d4a7782bc324d88e67704af8498eef3d38b512ac0eefe526845c0d7dfa0",
+    "OrraMetal/Game/Characters/Locomotion/TraversalPose.inl": "357476ad9960d3c929d4e2384d4c6688de5d65c8e6d947104cb896263ba053de",
+    "OrraMetal/Game/Characters/Locomotion/LowPace.hpp": "b739170bccab87f7deb2e09ce53909ece4768b65c8d8b325e0ba25587db42bec",
+    "OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp": "4af6cb8ccc65e31727d019c51d377e67558ffe151c1e5d4a888c6ee133003ad3",
+    "OrraMetal/Game/Characters/Locomotion/EvasionPose.inl": "6ccadf090563ef92979b0c3ddf3b974ab2eb7aa588d2aa91d0f96b5598047ee8",
+    "OrraMetal/Game/Characters/Locomotion/GearPose.inl": "15d89892c3415173e8abe5c3521ecd979681651dc5a89bdbb75719949a9318d7",
+    "OrraMetal/Game/Characters/Locomotion/Traversal.hpp": "39597305fad12b74bb08bf92442e41d3c4cfe7ee38258ecc88ce04d20f0b4b68"
+  },
+  "body_profile": "-",
+  "registered_layer": "-",
+  "asset_count": 115,
+  "changed_build_files": [
+    "OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp",
+    "OrraMetal/Game/Characters/Locomotion/EvasionPose.inl",
+    "OrraMetal/Game/Characters/Locomotion/GearPose.inl",
+    "OrraMetal/Game/Characters/Locomotion/LowLine.hpp",
+    "OrraMetal/Game/Characters/Locomotion/LowPose.hpp",
+    "OrraMetal/Game/Characters/Locomotion/LowSupport.inl",
+    "OrraMetal/Game/Characters/Locomotion/Traversal.hpp",
+    "OrraMetal/Game/Characters/Nell/Rig.cpp",
+    "OrraMetal/Game/Runtime/Runtime.mm",
+    "Saved/OrraMetal/SaintOrra"
+  ],
+  "options": [
+    "--player-route",
+    "crouch-pace",
+    "--yaw",
+    "1.57079632679",
+    "--zoom",
+    ".97",
+    "--ev",
+    ".17",
+    "--rays",
+    "software",
+    "--width",
+    "1920",
+    "--frames",
+    "840"
+  ],
+  "gear_pose_sha256": "101e4dbe52406173e261077aecf01d9cf9988db814ba4f59024a1dbed902518d",
+  "verified_command_stamps": 1680,
+  "original_input_word_matches": 1680,
+  "camera": [
+    [
+      1.5707963705062866,
+      0.12800000607967377,
+      0.9700000286102295
+    ]
+  ],
+  "cuts": [
+    0
+  ],
+  "control_changes": [
+    [
+      0,
+      [
+        0.0,
+        0.0,
+        0,
+        0
+      ]
+    ],
+    [
+      54,
+      [
+        0.0,
+        0.0,
+        0,
+        1
+      ]
+    ],
+    [
+      185,
+      [
+        1.0,
+        0.0,
+        0,
+        1
+      ]
+    ],
+    [
+      498,
+      [
+        1.0,
+        0.0,
+        1,
+        1
+      ]
+    ],
+    [
+      918,
+      [
+        1.0,
+        0.0,
+        0,
+        1
+      ]
+    ],
+    [
+      1280,
+      [
+        0.0,
+        0.0,
+        0,
+        1
+      ]
+    ],
+    [
+      1390,
+      [
+        0.0,
+        0.0,
+        0,
+        0
+      ]
+    ]
+  ],
+  "bit_identical_root_gait_ticks": 1680,
+  "max_abs_root_yaw_speed_phase_breath": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "changed_pose_hashes_vs_first_take": 1680,
+  "distinct_pose_checksums": 1680,
+  "actor_only_terminal": "010cd38520098a32",
+  "observed_terminal_digest": "010cd38520098a32",
+  "independently_computed_take_stamps": "20916665f4ea735cb5a647398b42714c237f4701de66d18c4a7696968c64d3ab",
+  "take": "33a2633aa0f03357884a338a479d0d2d2c78d7db90e172870f6c0d4ac0b4207d",
+  "movie_sha256": "1d196553674f00d0e5167ba0e443a6ab0b3b91a22c45c006365325785eb7793c",
+  "loaded": {
+    "motor_matches": 1680,
+    "pose_matches": 1680,
+    "motor_pose_stream": "a447d2297702ffe070fbf274a6b9c03974b4615f6e65822fe264fcaaac05b418",
+    "perception": "746974a48423d1801e0a64f53f43920d2e3d7526775773e11290644606e7e474",
+    "attending": 0
+  }
+}

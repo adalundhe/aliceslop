@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "swe_dx_m": 0.2,
+  "swe_foam_decay_per_s": 0.85,
+  "swe_splash_emit_threshold": 2.2
+}

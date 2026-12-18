@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "pcss_blocker_samples": 12,
+  "pcss_pcf_samples": 16,
+  "enable_static_page_cache": true
+}

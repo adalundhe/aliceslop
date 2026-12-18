@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "los_budget_per_tick": 192,
+  "curious_threshold": 0.08,
+  "investigating_threshold": 0.24,
+  "alert_threshold": 0.48,
+  "combat_threshold": 0.78,
+  "search_duration_sec": 12.0,
+  "return_duration_sec": 6.0,
+  "crouch_visibility_factor": 0.75,
+  "squad_share_confidence_scale": 0.95,
+  "squad_share_radius_m": 45.0
+}

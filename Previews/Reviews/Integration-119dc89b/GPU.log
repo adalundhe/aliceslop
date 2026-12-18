@@ -1,0 +1,87 @@
+tape Startup GPU submissions 1 sum 1.098 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.098 ms, invalid 0, failed 0
+tape Ridge GPU submissions 1 sum 0.645 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.645 ms, invalid 0, failed 0
+tape Offline GPU submissions 180 sum 8316.351 ms (overlap possible), render 180/8316.351 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+normals Startup GPU submissions 1 sum 1.275 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.275 ms, invalid 0, failed 0
+normals Ridge GPU submissions 1 sum 1.430 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.430 ms, invalid 0, failed 0
+normals Offline GPU submissions 8 sum 435.664 ms (overlap possible), render 8/435.664 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+pigment Startup GPU submissions 1 sum 1.038 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.038 ms, invalid 0, failed 0
+pigment Ridge GPU submissions 1 sum 0.622 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.622 ms, invalid 0, failed 0
+pigment Offline GPU submissions 8 sum 427.493 ms (overlap possible), render 8/427.493 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+surface-normal Startup GPU submissions 1 sum 1.124 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.124 ms, invalid 0, failed 0
+surface-normal Ridge GPU submissions 1 sum 0.631 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.631 ms, invalid 0, failed 0
+surface-normal Offline GPU submissions 8 sum 427.301 ms (overlap possible), render 8/427.301 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+facet-normal Startup GPU submissions 1 sum 1.067 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.067 ms, invalid 0, failed 0
+facet-normal Ridge GPU submissions 1 sum 0.931 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.931 ms, invalid 0, failed 0
+facet-normal Offline GPU submissions 8 sum 411.585 ms (overlap possible), render 8/411.585 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+current Startup GPU submissions 1 sum 0.972 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.972 ms, invalid 0, failed 0
+current Ridge GPU submissions 1 sum 1.097 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.097 ms, invalid 0, failed 0
+current Offline GPU submissions 8 sum 394.057 ms (overlap possible), render 8/394.057 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+specular Startup GPU submissions 1 sum 1.236 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.236 ms, invalid 0, failed 0
+specular Ridge GPU submissions 1 sum 0.646 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.646 ms, invalid 0, failed 0
+specular Offline GPU submissions 8 sum 431.101 ms (overlap possible), render 8/431.101 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+single Startup GPU submissions 1 sum 1.066 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.066 ms, invalid 0, failed 0
+single Ridge GPU submissions 1 sum 0.783 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.783 ms, invalid 0, failed 0
+single Offline GPU submissions 8 sum 316.749 ms (overlap possible), render 8/316.749 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+settled Startup GPU submissions 1 sum 1.062 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.062 ms, invalid 0, failed 0
+settled Ridge GPU submissions 1 sum 1.149 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.149 ms, invalid 0, failed 0
+settled Offline GPU submissions 25 sum 1181.644 ms (overlap possible), render 25/1181.644 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+vectors Startup GPU submissions 1 sum 1.158 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.158 ms, invalid 0, failed 0
+vectors Ridge GPU submissions 1 sum 0.967 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.967 ms, invalid 0, failed 0
+vectors Offline GPU submissions 3 sum 142.790 ms (overlap possible), render 3/142.790 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+vectors1 Startup GPU submissions 1 sum 0.842 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.842 ms, invalid 0, failed 0
+vectors1 Ridge GPU submissions 1 sum 0.658 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.658 ms, invalid 0, failed 0
+vectors1 Offline GPU submissions 3 sum 124.154 ms (overlap possible), render 3/124.154 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+tape Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.065610 ms (overlap possible)
+normals Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 37.767517 ms (overlap possible)
+pigment Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 34.750439 ms (overlap possible)
+surface-normal Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 33.060348 ms (overlap possible)
+facet-normal Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 36.226430 ms (overlap possible)
+current Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 36.544792 ms (overlap possible)
+specular Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 35.866045 ms (overlap possible)
+single Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 31.211242 ms (overlap possible)
+settled Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 29.615581 ms (overlap possible)
+vectors Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 27.842947 ms (overlap possible)
+vectors1 Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 43.854961 ms (overlap possible)
+Before · 11 launches, 289 GPU submissions, 12630.386 ms in total, 0 invalid, 0 failed
+11 pools, 726 Metal IO commands, 726 completed, 0 pending, 0 failed, 0 invalid, 69205048 logical bytes, 380.805912 summed ms
+held Startup GPU submissions 1 sum 1.245 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.245 ms, invalid 0, failed 0
+held Ridge GPU submissions 1 sum 0.656 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.656 ms, invalid 0, failed 0
+held Offline GPU submissions 8 sum 384.913 ms (overlap possible), render 8/384.913 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+single Startup GPU submissions 1 sum 0.930 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.930 ms, invalid 0, failed 0
+single Ridge GPU submissions 1 sum 0.922 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.922 ms, invalid 0, failed 0
+single Offline GPU submissions 8 sum 313.772 ms (overlap possible), render 8/313.772 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+street-source Startup GPU submissions 1 sum 1.109 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.109 ms, invalid 0, failed 0
+street-source Ridge GPU submissions 1 sum 0.698 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.698 ms, invalid 0, failed 0
+street-source Window GPU submissions 58 sum 2810.662 ms (overlap possible), render 58/2810.662 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+street-source Offline GPU submissions 180 sum 8032.782 ms (overlap possible), render 180/8032.782 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+street-again Startup GPU submissions 1 sum 1.218 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.218 ms, invalid 0, failed 0
+street-again Ridge GPU submissions 1 sum 0.927 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.927 ms, invalid 0, failed 0
+street-again Offline GPU submissions 180 sum 8298.379 ms (overlap possible), render 180/8298.379 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+settled Startup GPU submissions 1 sum 1.026 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.026 ms, invalid 0, failed 0
+settled Ridge GPU submissions 1 sum 0.957 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.957 ms, invalid 0, failed 0
+settled Offline GPU submissions 25 sum 1226.852 ms (overlap possible), render 25/1226.852 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+vectors Startup GPU submissions 1 sum 1.101 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.101 ms, invalid 0, failed 0
+vectors Ridge GPU submissions 1 sum 0.644 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.644 ms, invalid 0, failed 0
+vectors Offline GPU submissions 3 sum 163.678 ms (overlap possible), render 3/163.678 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+vectors1 Startup GPU submissions 1 sum 1.037 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.037 ms, invalid 0, failed 0
+vectors1 Ridge GPU submissions 1 sum 1.417 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.417 ms, invalid 0, failed 0
+vectors1 Offline GPU submissions 3 sum 127.791 ms (overlap possible), render 3/127.791 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+rain-2900 Startup GPU submissions 1 sum 1.149 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.149 ms, invalid 0, failed 0
+rain-2900 Ridge GPU submissions 1 sum 0.644 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.644 ms, invalid 0, failed 0
+rain-2900 Offline GPU submissions 16 sum 757.784 ms (overlap possible), render 16/757.784 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+rain-2264 Startup GPU submissions 1 sum 1.014 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.014 ms, invalid 0, failed 0
+rain-2264 Ridge GPU submissions 1 sum 0.632 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.632 ms, invalid 0, failed 0
+rain-2264 Offline GPU submissions 16 sum 1921.970 ms (overlap possible), render 16/1921.970 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+held Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 26.153431 ms (overlap possible)
+single Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 27.689900 ms (overlap possible)
+street-source Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 71.878331 ms (overlap possible)
+street-source Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 31.341462 ms (overlap possible)
+street-again Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 36.306414 ms (overlap possible)
+settled Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 24.335512 ms (overlap possible)
+vectors Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 27.024674 ms (overlap possible)
+vectors1 Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 27.163336 ms (overlap possible)
+rain-2900 Stock Metal IO cumulative session submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 33.279336 ms (overlap possible)
+rain-2264 Stock Metal IO cumulative session submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 34.188303 ms (overlap possible)
+After · 9 launches, 515 GPU submissions, 24055.909 ms in total, 0 invalid, 0 failed
+10 pools, 742 Metal IO commands, 742 completed, 0 pending, 0 failed, 0 invalid, 91574648 logical bytes, 339.360699 summed ms
+Includes startup, Ridge, window, offline work and the last cumulative IO receipt per pool. Durations may overlap. Excludes prior review, build, separate probe and other candidate runs.

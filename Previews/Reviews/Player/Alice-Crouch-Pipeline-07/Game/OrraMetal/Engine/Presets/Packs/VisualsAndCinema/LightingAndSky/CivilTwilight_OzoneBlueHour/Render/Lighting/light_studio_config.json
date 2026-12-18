@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_preset": "blue_hour_ozone",
+  "default_exposure_ev100": 4.5,
+  "default_ambient_nits": 0.85,
+  "default_sky_portal_gain": 1.4
+}

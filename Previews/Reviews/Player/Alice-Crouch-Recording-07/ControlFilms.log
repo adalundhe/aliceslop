@@ -1,0 +1,11 @@
+Waiting for the current project job to finish.
+MarkerNorth353 yuv420p 60/1 aac 48000 2 6.000000
+MarkerNorth353 frames 360 SHA256(frame hashes) 71cf98ce125fdb1c4b2987c64135d6990ad27ef04a1dfbb1196a8395f091719a audio pairs 288000 PCM24 650730d9376b02bb98d2f053ed92074ae6f83341fb3279de0cbc3e6a9115a46d program only 650730d9376b02bb98d2f053ed92074ae6f83341fb3279de0cbc3e6a9115a46d
+MarkerNorth368 yuv420p 60/1 aac 48000 2 6.000000
+MarkerNorth368 frames 360 SHA256(frame hashes) 71cf98ce125fdb1c4b2987c64135d6990ad27ef04a1dfbb1196a8395f091719a audio pairs 288000 PCM24 650730d9376b02bb98d2f053ed92074ae6f83341fb3279de0cbc3e6a9115a46d program only 650730d9376b02bb98d2f053ed92074ae6f83341fb3279de0cbc3e6a9115a46d
+yaw .676 images unequal 0 PCM unequal bytes 0 physics totals equal True command match True
+MarkerSouth353 yuv420p 60/1 aac 48000 2 6.000000
+MarkerSouth353 frames 360 SHA256(frame hashes) f75ac0b994898a88061a566e6ffbf9dc8f147259c6a38da572b6358fceabd61d audio pairs 288000 PCM24 827e9fe04113fe5ec5b56054c2e8c4e6de48c6f4ca4a2d2378d7bf44cabfaff9 program only 827e9fe04113fe5ec5b56054c2e8c4e6de48c6f4ca4a2d2378d7bf44cabfaff9
+South368 yuv420p 60/1 aac 48000 2 6.000000
+South368 frames 360 SHA256(frame hashes) f75ac0b994898a88061a566e6ffbf9dc8f147259c6a38da572b6358fceabd61d audio pairs 288000 PCM24 827e9fe04113fe5ec5b56054c2e8c4e6de48c6f4ca4a2d2378d7bf44cabfaff9 program only 827e9fe04113fe5ec5b56054c2e8c4e6de48c6f4ca4a2d2378d7bf44cabfaff9
+yaw -.971 images unequal 0 PCM unequal bytes 0 physics totals equal True command match True

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "max_spline_knots": 128,
+  "arc_length_lut_substeps_per_segment": 32,
+  "arc_length_newton_iterations": 6,
+  "arc_length_tolerance_cm": 0.005,
+  "default_spline_type": "centripetal_catmull_rom",
+  "default_tcb_tension": 0.0,
+  "default_tcb_continuity": 0.0,
+  "default_tcb_bias": 0.0,
+  "dolly": {
+    "default_speed_cm_per_sec": 180.0,
+    "ease_in_fraction": 0.15,
+    "ease_out_fraction": 0.15,
+    "default_sensor_width_mm": 36.0,
+    "default_optical_transmission": 0.92,
+    "default_near_plane_cm": 2.0,
+    "default_far_plane_cm": 100000.0
+  },
+  "subject_projected_cart": {
+    "search_window_cm": 350.0,
+    "coarse_window_samples": 24,
+    "golden_section_iterations": 12,
+    "max_step_per_frame_cm": 45.0,
+    "tracking_omega": 10.0,
+    "hysteresis_deadband_cm": 4.0,
+    "subject_look_blend": 0.75
+  },
+  "dual_path_rail": {
+    "sync_by_arc_length_ratio": true,
+    "aim_lead_distance_cm": 0.0,
+    "roll_damping_omega": 10.0
+  },
+  "crane_vista_rig": {
+    "base_arm_length_cm": 260.0,
+    "vista_arm_length_cm": 780.0,
+    "base_elevation_cm": 155.0,
+    "vista_elevation_cm": 340.0,
+    "base_pitch_rad": -0.14,
+    "vista_pitch_rad": -0.05,
+    "base_focal_length_mm": 35.0,
+    "vista_focal_length_mm": 24.0,
+    "min_ground_clearance_cm": 45.0,
+    "vista_blend_omega": 2.5,
+    "vista_cue_threshold": 0.65,
+    "vista_cue_hysteresis": 0.15,
+    "vista_cue_id": 1001
+  }
+}

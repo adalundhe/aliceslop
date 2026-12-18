@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/ZeroStall_WarmPsoArchive",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "Zero-Stall Warm PSO Archive — Pre-Warmed Concurrent Metal Pipelines",
+  "summary": "Eliminates first-encounter shader compilation hitches: 32 concurrent Metal PSO compilers, 32 submits/tick, mandatory binary archive auto-population, sticky 180-frame zone residency, 16 static tile commits/frame, and 128 MiB warmed relocatable streaming memory.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "streaming",
+    "pso",
+    "shader-cache",
+    "zero-stall",
+    "hitch-free",
+    "metal",
+    "warmup"
+  ],
+  "overridden_modules": [
+    "Core/memory_config.json",
+    "Core/static_tile_blob_config.json",
+    "Streaming/resource_stream_engine_config.json",
+    "Streaming/shader_pipeline_streamer_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium during initial warm-up burst; near-zero once binary PSO archive is hot",
+    "gpu_impact": "negligible (eliminates runtime pipeline compile stalls)",
+    "memory_impact": "low-medium (~144 MiB warmed streaming & PSO residency footprint)",
+    "notes": "Stack at Layer 1 on every workstation or shipping build to guarantee hitch-free first camera pans and combat effects."
+  }
+}

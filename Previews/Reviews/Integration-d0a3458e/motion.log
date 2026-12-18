@@ -1,0 +1,12 @@
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Course/street-again  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.713   0.314    4.584     1.838    2.864        50   3.972       0.00
+right        0.547   0.306    3.570     1.690    2.516       114   3.272       0.00
+upper        0.594   0.289    1.878     1.426    2.634        73   2.351       0.00
+bridge       0.740   0.362    2.908     1.481    2.367        81   1.954       0.00
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Course/street-again.mp4  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.707   0.339    4.324     1.660    2.515        68   3.826       0.00
+right        0.534   0.349    3.396     1.604    2.436       112   3.209       0.00
+upper        0.580   0.286    1.697     1.250    2.153        74   2.260       0.00
+bridge       0.711   0.358    2.892     1.426    2.241        82   1.976       0.00

@@ -1,0 +1,4 @@
+Playback a99a5ba576bdf37c3643e3b0353e1b839cdf9c8b56110ef5c28993e143f1c935, claimed source Saint Orra build 2472ddcb2b7d9323a130cc60b4cf188fd231fc841031abf721ef324da0eff23e shot 17d4bc5e3f8bb639b6204606faac253db810bc87d5b6f77463bb5c7fa308ddcb
+Movie SHA-256 0d5bb8fd4637054d35ec9764d760d83c43009c27af9e73c6594a8e81fd781ec3
+GPU over 1/30 s 614 of 840, longest run 69 frames starting at frame 766
+Rendered 840 at 1920x1080 in 83.252s incl. export, GPU median 35.731 ms p95 41.727 ms; Metal 2568.7 MiB process peak sample 5491.5 MiB; position 1129.6 0.0 0.0

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/OilSlick_ThinFilmIridescence",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Oil-Slick Belcour Thin-Film Spectral Iridescence",
+  "summary": "Rainbow interference films across wet petroleum puddles, iridescent beetle carapaces, and anodized optics: Belcour spectral thin-film swept across 140-1450 nm at hydrocarbon IOR 1.52 (460 nm default film), razor-glossy 0.025 liquid roughness floor, clearcoat layering, and prioritized thin-film BRDF fitting.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "oil-slick",
+    "thin-film",
+    "iridescence",
+    "belcour",
+    "interference"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/inverse_brdf_fitter_config.json",
+    "Materials/Frontier/stratified_interior_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json",
+    "Render/Visuals/aaa_shading_models_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (analytic Belcour Airy summation thin-film lobe)",
+    "memory_impact": "negligible",
+    "notes": "Pairs with neon urban rain scenes or stylized sci-fi armor coatings; preserves energy conservation via Substrate."
+  }
+}

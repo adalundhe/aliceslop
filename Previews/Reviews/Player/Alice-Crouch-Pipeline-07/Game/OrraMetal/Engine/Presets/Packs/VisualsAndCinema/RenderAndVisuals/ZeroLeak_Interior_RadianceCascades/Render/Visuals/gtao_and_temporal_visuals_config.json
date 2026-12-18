@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "enable_multi_bounce": true,
+  "enable_bent_normals": true,
+  "contact_ray_length_cm": 14.0,
+  "contact_strength": 0.9
+}

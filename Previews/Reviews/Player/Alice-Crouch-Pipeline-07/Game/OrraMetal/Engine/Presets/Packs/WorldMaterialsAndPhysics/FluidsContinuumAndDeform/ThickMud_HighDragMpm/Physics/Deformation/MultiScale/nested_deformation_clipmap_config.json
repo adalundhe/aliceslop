@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "cascade_pitches_cm": [
+    1.5,
+    6.0,
+    24.0
+  ],
+  "elastic_relax_tau_s": 4.5,
+  "pore_diffusivity_m2_s": 0.008,
+  "vertical_drain_rate_per_s": 0.25,
+  "storage_mm_per_kpa": 0.16,
+  "rain_wash_rate_per_s": 0.04,
+  "relax_substeps": 4
+}

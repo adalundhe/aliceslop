@@ -1,0 +1,6 @@
+In file included from OrraMetal/tests/StreamingEngineTest.mm:15:
+In file included from OrraMetal/Engine/Core/CoreFile.hpp:6:
+OrraMetal/Engine/Core/Resource.hpp:2:10: fatal error: 'OrraResources/OrraResource.h' file not found
+    2 | #include "OrraResources/OrraResource.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.

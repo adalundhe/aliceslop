@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "transmittance_width": 512,
+  "transmittance_height": 128,
+  "multi_scatter_dim": 64,
+  "sky_view_width": 384,
+  "sky_view_height": 216,
+  "sky_raymarch_steps": 64,
+  "multi_scatter_dirs": 64,
+  "ibl_cube_dim": 128,
+  "ibl_mip_count": 7,
+  "default_ozone_multiplier": 3.6,
+  "default_mie_turbidity": 0.35
+}

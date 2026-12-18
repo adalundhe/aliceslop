@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/VolcanicAsh_Charred",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Volcanic Pyroclastic Ash & Charred Timber",
+  "summary": "Scorched caldera and tephra fallout (315 K ambient, 24% RH): early 430 K char onset, thick 18 mm matte soot blanket, accelerated timber pyrolysis (0.55/s at 510 K), glowing ember incandescence threshold (680 K), rough porous ash boundaries, and heavily damped specular glints.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "volcanic",
+    "ash",
+    "char",
+    "soot",
+    "pyrolysis",
+    "ember"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/stratified_interior_config.json",
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (thermomechanical char & blackbody ember shading)",
+    "memory_impact": "negligible",
+    "notes": "Stack with MoltenLava_HighViscosityApic or WildfireInferno_VdbCombustion for active volcanic calderas."
+  }
+}

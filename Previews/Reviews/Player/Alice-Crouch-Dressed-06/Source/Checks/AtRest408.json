@@ -1,0 +1,91 @@
+{
+ "masked": [
+  499,
+  1469
+ ],
+ "arm": {
+  "body": [
+   499,
+   1469
+  ],
+  "palette": [
+   499,
+   1469
+  ],
+  "rim": [
+   499,
+   1469
+  ],
+  "digits": [
+   499,
+   1469
+  ],
+  "eyes": [],
+  "perception": [],
+  "events": [],
+  "carried": [
+   499,
+   1456
+  ]
+ },
+ "recruitment": {
+  "body": [
+   650,
+   1679
+  ],
+  "palette": [
+   650,
+   1679
+  ],
+  "rim": [
+   650,
+   1679
+  ],
+  "digits": [
+   650,
+   1679
+  ],
+  "eyes": [],
+  "perception": [],
+  "events": [],
+  "carried": [
+   650,
+   1679
+  ]
+ },
+ "recruitmentWithOldSwing": {
+  "body": [
+   657,
+   1679
+  ],
+  "palette": [
+   657,
+   1679
+  ],
+  "rim": [
+   657,
+   1679
+  ],
+  "digits": [
+   657,
+   1679
+  ],
+  "eyes": [],
+  "perception": [],
+  "events": [],
+  "carried": [
+   1042,
+   1679
+  ]
+ },
+ "finalComparedTo04": {
+  "rightElbowCm": 1.1576024446231268,
+  "rightWristCm": 0.8127334336337296,
+  "tipCm": 4.814614764965913
+ },
+ "finalSameReach": {
+  "rightElbowCm": 0.0,
+  "rightWristCm": 0.0,
+  "tipCm": 0.0
+ }
+}

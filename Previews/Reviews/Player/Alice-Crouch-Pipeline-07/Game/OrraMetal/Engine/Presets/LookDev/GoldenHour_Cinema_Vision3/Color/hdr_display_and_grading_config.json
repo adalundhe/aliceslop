@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "default_display_target": "apple_xdr_edr",
+  "default_tonemapper": "aces_2_0",
+  "exposure_ev": 0.15,
+  "cdl_slope_rgb": [
+    1.06,
+    1.0,
+    0.91
+  ],
+  "cdl_offset_rgb": [
+    0.006,
+    0.002,
+    -0.005
+  ],
+  "cdl_power_rgb": [
+    0.98,
+    1.0,
+    1.04
+  ],
+  "cdl_saturation": 1.07
+}

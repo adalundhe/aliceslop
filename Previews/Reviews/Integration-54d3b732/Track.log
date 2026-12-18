@@ -1,0 +1,17 @@
+Output /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Walk/Locate/motion.vUtRVE
+Tracking /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Walk/Locate/run.Las3gR/frames.csv
+Old /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Feather
+New /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Scatter
+region	first	last	build	px	raw	dc	residual	p95	detail	worst	limit_pct
+road	1	179	old	0.6266	1.2368	0.1839	1.0915	1.8607	1.1495	90	0.00
+road	1	179	new	0.6266	1.1795	0.1635	0.9583	1.1660	1.1552	90	0.00
+bridge	1	179	old	0.6732	3.3598	0.3701	1.8794	2.7551	2.8547	93	0.00
+bridge	1	179	new	0.6732	3.3594	0.3668	1.8768	2.7493	2.8555	93	0.00
+road	113	137	old	0.2125	1.0013	0.1723	0.9165	1.1721	1.0382	114	0.00
+road	113	137	new	0.2125	0.9958	0.1664	0.9152	1.1660	1.0449	114	0.00
+bridge	113	137	old	0.2649	1.8205	0.3405	1.7580	2.5298	2.8100	137	0.00
+bridge	113	137	new	0.2649	1.8212	0.3229	1.7481	2.5476	2.8117	137	0.00
+held_road	17	24	old	0.0000	1.0228	0.1492	1.0100	1.1451	1.2608	21	0.00
+held_road	17	24	new	0.0000	1.0378	0.1570	1.0235	1.1614	1.2610	21	0.00
+held_bridge	17	24	old	0.0000	1.7591	0.4244	1.7003	2.8145	3.2573	22	0.00
+held_bridge	17	24	new	0.0000	1.7618	0.4242	1.7032	2.8254	3.2554	22	0.00

@@ -1,0 +1,4 @@
+Saint Orra build 2f379f96e7d8ab53ed1ace5735a9003b0b4dbc9038897ccbde254adcda1fbe95 shot 59ddd53b342f20f3a4d5a189109a757d7bbb9cee1e0ce7e6604704b7b5bf02fd take 241100aa2caddee45d6ceff627f9ad0ef55d98562cd45af081d16ab431df835d
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--play-tape": "9b59e36b5d3770e8445a273050a4c7c19ab07af530f660a1e8a2b60c8c66e023", "--width": 1280}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  190 assets
+Movie SHA-256 c5c65b3fa0e75ec31ffce3f19725094a20b8a110c6686c7d05932ac6e659a53d
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Bell/street-again.mp4  1280 × 720 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.02436

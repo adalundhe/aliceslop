@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "steel_oxide_activation_k": 14500.0,
+  "steel_melt_temp_k": 1941.0,
+  "steel_austenitize_temp_k": 1155.0
+}

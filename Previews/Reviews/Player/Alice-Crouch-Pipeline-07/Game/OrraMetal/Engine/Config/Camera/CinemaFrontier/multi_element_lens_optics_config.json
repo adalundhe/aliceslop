@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "max_surfaces_per_lens": 32,
+    "max_ghost_pairs": 24,
+    "ray_grid_rings": 10
+  },
+  "optics": {
+    "default_prescription": "cooke_speed_panchro_50mm_t2",
+    "bokeh_character": "soap_bubble",
+    "focus_distance_m": 3.5,
+    "aperture_fstop": 2.0,
+    "iris_blade_count": 9,
+    "iris_blade_curvature": 0.28,
+    "iris_rotation_rad": 0.0,
+    "max_coc_px": 18.0,
+    "loca_strength": 1.0,
+    "lateral_ca_strength": 1.0,
+    "distortion_strength": 1.0,
+    "cats_eye_strength": 1.0,
+    "natural_vignette_strength": 0.55,
+    "scheimpflug_tilt_deg": 0.0,
+    "scheimpflug_swing_deg": 0.0
+  },
+  "ghosts_and_glare": {
+    "enable_pairwise_ghosts": true,
+    "ghost_intensity": 1.0,
+    "ghost_threshold": 1.4,
+    "enable_veiling_glare": true,
+    "veiling_glare_strength": 0.14,
+    "veiling_glare_threshold": 1.2,
+    "enable_anamorphic_streaks": false,
+    "anamorphic_streak_strength": 0.35,
+    "anamorphic_streak_tint_rgb": [0.35, 0.78, 1.0]
+  }
+}

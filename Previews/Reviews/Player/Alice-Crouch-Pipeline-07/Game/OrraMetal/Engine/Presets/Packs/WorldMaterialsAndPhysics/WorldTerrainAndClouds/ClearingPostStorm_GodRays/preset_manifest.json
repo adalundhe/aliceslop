@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/ClearingPostStorm_GodRays",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Clearing Post-Storm Crepuscular God Rays",
+  "summary": "Heroic post-squall sunbreaks piercing broken storm clouds: 62% broken deck with dramatic 3.4x silver-lining forward scatter and 1.65 powder rim contrast, 48-froxel golden humid Mie crepuscular shafts, glistening wet Voxel GI bounce (1.45 glossy gain), and evaporating mirror-smooth terrain puddles.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "world",
+    "clouds",
+    "god-rays",
+    "crepuscular",
+    "post-storm",
+    "silver-lining",
+    "puddles"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "World/Clouds/nubis_clouds_config.json",
+    "World/GI/voxel_irradiance_config.json",
+    "World/Terrain/Volumetric/terrain_svt_and_erosion_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "high (96 cloud steps + 48 sky steps + 48^3 aerial froxel volume)",
+    "memory_impact": "low",
+    "notes": "Signature cinematic beauty look for key art, vistas, and dramatic chapter transitions."
+  }
+}

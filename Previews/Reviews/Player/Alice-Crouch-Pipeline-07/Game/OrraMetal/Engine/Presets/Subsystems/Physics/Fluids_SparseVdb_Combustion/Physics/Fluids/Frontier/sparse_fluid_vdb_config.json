@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "max_active_bricks": 1024,
+  "max_emitters": 64,
+  "max_radiant_probes": 128,
+  "pressure_iterations": 18,
+  "use_bfecc": true,
+  "enable_combustion": true,
+  "enable_vorticity": true,
+  "voxel_dx_m": 0.16,
+  "vorticity_eps": 0.48,
+  "arrhenius_pre_exp_per_s": 24.0,
+  "combustion_heat_release_k": 1650.0,
+  "combustion_expansion_scale": 1.65,
+  "steam_yield_per_water": 3.2,
+  "steam_expansion_scale": 2.6
+}

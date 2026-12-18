@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "physics": {
+    "washburn_skin_depth_m": 0.026,
+    "porous_darken_power": 1.72,
+    "hydroplane_film_scale_mm": 1.15
+  }
+}

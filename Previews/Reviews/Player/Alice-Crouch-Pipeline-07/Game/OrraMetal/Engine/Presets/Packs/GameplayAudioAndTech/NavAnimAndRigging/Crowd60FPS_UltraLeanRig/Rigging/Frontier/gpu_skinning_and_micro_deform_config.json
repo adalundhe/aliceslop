@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "max_bones": 128,
+  "max_bone_influences": 4,
+  "max_contact_pairs": 16,
+  "max_rbf_targets": 64,
+  "enable_multi_segment_twist": false,
+  "enable_self_contact": false,
+  "enable_edge_strain_wrinkles": false
+}

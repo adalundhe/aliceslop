@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/KodakVision3_250D_Daylight",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "Kodak Vision3 250D Daylight Negative",
+  "summary": "5500K daylight-balanced 250 ISO color negative with fine T-grain microstructure, natural foliage greens, generous sun-bleached highlight shoulder, and ND 0.6 exterior exposure control.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "film-stock",
+    "kodak",
+    "vision3-250d",
+    "daylight",
+    "exterior",
+    "natural"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (fine grain + subtle daylight halation)",
+    "memory_impact": "negligible",
+    "notes": "Ideal all-purpose daylight exterior emulsion preserving sky gradients and crisp fabric micro-textures."
+  }
+}

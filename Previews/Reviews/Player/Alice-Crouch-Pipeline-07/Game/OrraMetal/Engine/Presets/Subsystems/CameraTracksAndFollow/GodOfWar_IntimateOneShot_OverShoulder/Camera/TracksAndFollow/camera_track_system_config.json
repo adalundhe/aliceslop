@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "dual_path_rail": {
+    "sync_by_arc_length_ratio": true,
+    "roll_damping_omega": 12.0
+  },
+  "crane_vista_rig": {
+    "base_arm_length_cm": 195.0,
+    "vista_arm_length_cm": 560.0,
+    "base_focal_length_mm": 40.0,
+    "vista_focal_length_mm": 28.0,
+    "vista_blend_omega": 2.2
+  }
+}

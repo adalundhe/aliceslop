@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "resting_heart_rate_bpm": 52.0,
+  "max_heart_rate_bpm": 198.0,
+  "vo2_max_ml_kg_min": 60.0,
+  "stroke_volume_rest_ml": 82.0,
+  "stroke_volume_max_ml": 136.0,
+  "atp_pcr_capacity_j_per_kg_muscle": 450.0,
+  "lactate_onset_threshold_01": 0.42,
+  "blush_response_gain": 1.0
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Interactive/DevTools_PerfettoAndDebugDraw",
+  "category": "Subsystems",
+  "domain": "Interactive",
+  "title": "Developer Telemetry, Perfetto, Debug Draw & Workbench",
+  "summary": "Full studio instrumentation: 65K per-thread Perfetto profiler rings, 131K debug-draw lines, 32 remote RPC clients (4 ms pump budget), Metal shader debug comments, 512 console entries, and strict Character Workbench joint audits.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "interactive",
+    "devtools",
+    "perfetto",
+    "profiler",
+    "debug-draw",
+    "remote",
+    "workbench"
+  ],
+  "overridden_modules": [
+    "Graph/Frontier/node_graph_debugger_and_gpu_backend_config.json",
+    "Remote/server_config.json",
+    "Telemetry/console_config.json",
+    "Telemetry/debug_draw_config.json",
+    "Telemetry/profiler_config.json",
+    "Tools/character_workbench_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (expanded trace rings + 4 ms remote RPC pump)",
+    "gpu_impact": "low (debug line/tri overlay when visible)",
+    "memory_impact": "medium (~32 MiB profiling rings + debug draw buffers)",
+    "notes": "Safe Layer-4 overlay for profiling, lookdev inspection, and remote automation; strip before shipping."
+  }
+}

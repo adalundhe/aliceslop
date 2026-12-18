@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "ligament_soft_onset_ratio": 0.62,
+  "ligament_exp_rate": 1.8,
+  "ligament_base_stiffness_nm": 10.0,
+  "ligament_max_torque_nm": 140.0,
+  "ligament_viscous_damping_nms": 4.5,
+  "limit_compliance": 0.0025,
+  "self_collision_friction": 0.12,
+  "linear_damping": 0.03,
+  "angular_damping": 0.05
+}

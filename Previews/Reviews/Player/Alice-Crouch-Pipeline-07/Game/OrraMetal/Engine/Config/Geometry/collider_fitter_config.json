@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "min_dominant_weight": 0.35,
+  "min_vertices_per_bone": 4,
+  "capsule_radius_padding_cm": 0.15,
+  "obb_padding_cm": 0.1,
+  "max_hull_vertices": 32,
+  "quickhull_epsilon_cm": 1e-3,
+  "coplanar_angle_tolerance_rad": 0.03,
+  "default_bone_density_kg_m3": 1050.0,
+  "jacobi_max_iterations": 32,
+  "min_collider_extent_cm": 0.05,
+  "prefer_tightest_volume": true
+}

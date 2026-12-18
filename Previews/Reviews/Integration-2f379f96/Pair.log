@@ -1,0 +1,37 @@
+Waiting for the current project job to finish.
+Wed Dec 16 22:24:30 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    29Gi   100%     15M  301M    5%   /System/Volumes/Data
+Maya
+Blender
+UnrealEditorServices
+Source --live-test
+Startup GPU submissions 1 sum 0.894 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 
+Ridge GPU submissions 1 sum 0.630 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/
+Window submitted 48, completed 48, failed 0, presented 46, missing drawable 0
+Presentation intervals n=45 median 58.333 ms p95 79.166 ms p99 87.500 ms. Lifetime n=45 over 1/60 s 45 peak 87.500 ms at fram
+Window GPU submissions 48 sum 3351.181 ms (overlap possible), render 48/3351.181 ms, stream 0/0.000 ms, readback 0/0.000 ms, 
+Movie SHA-256 1be6b30b57e3e10ce293ab960545e02c98ee333bdbe3869ca6951edd9a9f1032
+Offline GPU submissions 180 sum 11694.547 ms (overlap possible), render 180/11694.547 ms, stream 0/0.000 ms, readback 0/0.000
+Startup GPU submissions 1 sum 0.640 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 
+Ridge GPU submissions 1 sum 0.634 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/
+Movie SHA-256 c5c65b3fa0e75ec31ffce3f19725094a20b8a110c6686c7d05932ac6e659a53d
+Offline GPU submissions 180 sum 11210.813 ms (overlap possible), render 180/11210.813 ms, stream 0/0.000 ms, readback 0/0.000
+Verified 360 ticks, tape SHA-256 9b59e36b5d3770e8445a273050a4c7c19ab07af530f660a1e8a2b60c8c66e023, rejected false recording shot
+Submitted pictures, decoded video and audio identical
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Bell/street-again  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.713   0.314    4.584     1.838    2.864        50   3.972       0.00
+right        0.547   0.306    3.570     1.690    2.516       114   3.272       0.00
+upper        0.594   0.289    1.878     1.426    2.634        73   2.351       0.00
+bridge       0.740   0.362    2.908     1.481    2.367        81   1.954       0.00
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Bell/street-again.mp4  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.710   0.339    4.325     1.675    2.559        68   3.832       0.00
+right        0.529   0.337    3.398     1.570    2.290        54   3.197       0.00
+upper        0.583   0.286    1.694     1.268    2.179        73   2.256       0.00
+bridge       0.710   0.361    2.895     1.421    2.241        81   1.979       0.00
+Wed Dec 16 22:25:47 PST 2026

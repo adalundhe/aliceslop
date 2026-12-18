@@ -1,0 +1,22 @@
+After · 5 launches, 468 GPU submissions, 36530.462 ms in total, 0 invalid, 0 failed
+6 pools, 486 Metal IO commands, 486 completed, 0 pending, 0 failed, 0 invalid, 69205368 logical bytes, 350.846771 summed ms
+/Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-bc3c67be
+Held frames 16 through 24. Full-region display luma, 8-bit levels
+region   adjacent_RMS   median_RMS    abs_p99   vs_8_frames_ago_RMS
+left          1.31565      1.22623          4              0.75973
+right         1.07549      1.03437          3              0.74045
+upper         1.23346      1.21833          4              0.75845
+bridge        1.40874      1.37098          5              0.72246
+
+Path	First	Last	Before_peak_y	After_peak_y	Before_step	After_step	Changed_pixels_per_frame	Delta_luma_rms
+settled	0	7	359	359	2.5583	2.61418	684.75	0.340486
+settled	16	24	382	382	2.4888	2.4888	697.44	0.312379
+street-again	0	39	382	359	2.475	2.48412	697.83	0.320798
+street-again	40	79	363	363	2.09935	2.11372	795.35	0.353598
+street-again	80	119	379	379	2.02174	1.95613	1000.02	0.519781
+street-again	120	179	388	388	2.17867	2.1249	1088.48	0.68456
+
+street-again 180 pictures, 180 changed
+settled 25 pictures, 25 changed
+rain-2264 2 pictures, 2 changed
+rain-2900 2 pictures, 2 changed

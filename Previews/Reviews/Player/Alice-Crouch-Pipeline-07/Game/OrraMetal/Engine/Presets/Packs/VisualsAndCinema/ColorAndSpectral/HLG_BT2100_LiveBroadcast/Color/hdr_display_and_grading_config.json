@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_display_target": "hlg_rec2020",
+  "default_tonemapper": "agx",
+  "sdr_reference_white_nits": 203.0,
+  "hlg_system_peak_nits": 1000.0,
+  "scope_width": 384,
+  "scope_height": 384
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CombatAndAbilities/SwarmDefense_MultiTarget",
+  "category": "Packs",
+  "domain": "CombatAndAbilities",
+  "title": "Swarm Defense — 128-Hit Multi-Target Cleave",
+  "summary": "Horde-defense & crowd-cleaving combat profile: 128 swept hits per step, 64 per-swing immunity entries, 1,024 breakable enemy assemblies, rapid 16 rad/s target-switching yaw, high posture/poise regen, minimal hitstop stall, and amplified AoE elemental synergy.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "combat",
+    "swarm",
+    "horde",
+    "multi-target",
+    "cleave",
+    "crowd-combat"
+  ],
+  "overridden_modules": [
+    "Combat/action_timeline_config.json",
+    "Combat/part_break_system_config.json",
+    "Combat/posture_and_clash_config.json",
+    "Gameplay/ability_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (scales cleanly via 32-item parallel part-break chunks)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (~3 MiB for 1,024 breakable assemblies & 128-hit buffers)",
+    "notes": "Prevents multi-enemy hitstop lockup when cleaving through dense 20+ enemy waves."
+  }
+}

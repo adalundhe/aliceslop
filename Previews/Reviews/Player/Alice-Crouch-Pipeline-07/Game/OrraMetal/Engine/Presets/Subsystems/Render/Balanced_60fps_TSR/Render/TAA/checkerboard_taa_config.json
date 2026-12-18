@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "drs": {
+    "target_frame_ms": 13.5,
+    "min_scale": 0.72,
+    "max_scale": 1.0,
+    "downstep_rate": 0.05,
+    "upstep_rate": 0.02,
+    "up_hysteresis_frames": 10,
+    "down_hysteresis_frames": 2
+  },
+  "sharpness": 0.28,
+  "history_blend_max": 0.96,
+  "variance_gamma": 1.25
+}

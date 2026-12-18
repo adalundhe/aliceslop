@@ -1,0 +1,8 @@
+Metered-dry last cumulative IO submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 43.211730 ms (overlap possible)
+Metered-framing last cumulative IO submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 32.891777 ms (overlap possible)
+Metered-moving last cumulative IO submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 47.103775 ms (overlap possible)
+Metered-wet last cumulative IO submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 41.514480 ms (overlap possible)
+Combined reported commands 109, sum 5476.339 ms, invalid 0, failed 0
+Metered reported commands 113, sum 5463.649 ms, invalid 0, failed 0
+First three pictures excluded for static views, final 13 used in 60-picture walk. GPU stages can overlap. No reflection proof readbacks.
+The Combined host lacks Ridge telemetry and Metal IO receipts. Totals above include the entire warmup.

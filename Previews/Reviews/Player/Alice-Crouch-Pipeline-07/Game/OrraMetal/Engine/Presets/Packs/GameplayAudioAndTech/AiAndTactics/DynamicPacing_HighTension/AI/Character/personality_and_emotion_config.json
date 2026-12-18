@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "adrenaline_decay_rate": 0.12,
+  "alert_arousal_threshold": 0.14
+}

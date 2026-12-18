@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "max_actors": 256,
+  "max_formations": 64,
+  "max_walk_and_talk_pairs": 64,
+  "formation_catch_up_speed_scale": 1.55,
+  "formation_slow_down_band_cm": 160.0,
+  "formation_narrow_corridor_threshold_cm": 240.0,
+  "formation_in_position_tolerance_cm": 35.0,
+  "formation_slot_spacing_cm": 115.0,
+  "doorway_etiquette_radius_cm": 185.0,
+  "doorway_yield_lateral_cm": 75.0,
+  "walk_and_talk_lead_cm": 140.0,
+  "walk_and_talk_max_ahead_cm": 260.0,
+  "walk_and_talk_player_stop_pause_sec": 0.35,
+  "camera_cheat_open_angle_deg": 120.0
+}

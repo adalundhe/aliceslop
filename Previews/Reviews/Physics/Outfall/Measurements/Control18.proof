@@ -1,0 +1,4 @@
+Saint Orra build 124f510a68f2f24b256e387f30125e6b2814ae3acdd8d0f647d46f6ecbc8462f shot 7907ad14bbc1ecf18ac4ad334d69f2209f3fd1e65fc3a2c4942c31c2937564e7 take 4c6bd57e64451ffda62ca18629085bb09ad56a2684cb48ce3356ad239815d581
+Settings {"gpu": "Apple M5 Max", "input_ticks": 4560, "options": {"--climate": "2180", "--frames": 2280, "--player-route": "metered", "--rays": "software", "--width": 1920, "--yaw": ".32"}, "ray_mode": "software", "scripted": true, "start_tick": 0}  63 assets
+Movie SHA-256 0aff14eca2c3171d8882bb8e9feeb6e38f0bb945f58d39d2decf1ed19c1237c4
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Physics/CitySeries/Nozzle18/Previews/Reviews/Physics/Control18.mp4  1920 × 1080 h264 2280 consecutive pictures at 60 Hz, aac 1824000 stereo frames, peak 0.05061

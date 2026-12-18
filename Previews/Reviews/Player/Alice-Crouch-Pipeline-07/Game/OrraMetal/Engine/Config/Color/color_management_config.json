@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "default_working_space": "acescg_ap1",
+  "default_adaptation_method": "cat16",
+  "enable_aces_rgc": true,
+  "rgc_threshold_rgb": [0.815, 0.803, 0.880],
+  "rgc_limit_rgb": [1.147, 1.264, 1.312],
+  "rgc_power": 1.2,
+  "jzazbz_reference_peak_nits": 10000.0,
+  "delta_e2000_k_l": 1.0,
+  "delta_e2000_k_c": 1.0,
+  "delta_e2000_k_h": 1.0,
+  "gpu_batch_threadgroup_size": 256,
+  "default_gpu_batch_capacity": 4096
+}

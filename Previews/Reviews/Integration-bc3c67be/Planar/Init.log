@@ -1,0 +1,30 @@
+Waiting for the current project job to finish.
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Runtime offsets { { 0, -.1667 }, { -.25, .1667 }, { .25, -.389 }, { -.375, -.0556 }, { .125, .2778 }, { -.125, -.2778 }, { .375, .0556 }, { -.4375, .389 } }
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/PatchProbe/Patch.mm:37:23: error: no matching function for call to 'orient'
+   37 |     const V2 halfSpan=orient({100,150},turn);
+      |                       ^~~~~~
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/PatchProbe/Patch.mm:28:11: note: candidate function not viable: cannot convert initializer list argument to 'V2' (aka 'simd_float2')
+   28 | static V2 orient(V2 lateralForward,int turn){ return turn?lateralForward:lateralForward.yx; }
+      |           ^      ~~~~~~~~~~~~~~~~~
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/PatchProbe/Patch.mm:50:17: error: no matching function for call to 'visit'
+   50 |                 street::paviors::visit({x,y},[&](V3 a,V3 b,V3 c){
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/FeatherTrial/OrraMetal/Game/Environment/Paviors.hpp:282:28: note: candidate function template not viable: cannot convert initializer list argument to 'V2' (aka 'simd_float2')
+  282 | template <class Emit> void visit( V2 lowWorldCm, Emit&& emit ) {
+      |                            ^      ~~~~~~~~~~~~~
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/PatchProbe/Patch.mm:207:28: error: no matching function for call to 'orient'
+  207 |                 const V2 p=orient({55.5f+x*7.7f,709.5f+y*9.8f},t);
+      |                            ^~~~~~
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/PatchProbe/Patch.mm:28:11: note: candidate function not viable: cannot convert initializer list argument to 'V2' (aka 'simd_float2')
+   28 | static V2 orient(V2 lateralForward,int turn){ return turn?lateralForward:lateralForward.yx; }
+      |           ^      ~~~~~~~~~~~~~~~~~
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/PatchProbe/Patch.mm:208:31: error: no matching function for call to 'orient'
+  208 |                 const V2 size=orient({pitch/6.f,pitch},t);
+      |                               ^~~~~~
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/PatchProbe/Patch.mm:28:11: note: candidate function not viable: cannot convert initializer list argument to 'V2' (aka 'simd_float2')
+   28 | static V2 orient(V2 lateralForward,int turn){ return turn?lateralForward:lateralForward.yx; }
+      |           ^      ~~~~~~~~~~~~~~~~~
+4 errors generated.

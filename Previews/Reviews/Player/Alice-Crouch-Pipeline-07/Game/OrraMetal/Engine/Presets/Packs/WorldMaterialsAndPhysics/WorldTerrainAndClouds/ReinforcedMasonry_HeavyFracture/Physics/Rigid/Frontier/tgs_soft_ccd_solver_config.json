@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 6,
+  "velocity_iterations": 10,
+  "contact_hertz": 150.0,
+  "contact_damping_ratio": 3.0,
+  "restitution_threshold_mps": 2.4,
+  "linear_damping": 0.06,
+  "angular_damping": 0.14
+}

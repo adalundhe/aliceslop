@@ -1,0 +1,19 @@
+Before 1
+Case 6 retained 0.1900 of impulse, history depth 150.000
+Case 7 retained 0.9645 of impulse, history depth -150.000
+Metal step 0.559570 rotated 0.511719, motion 0.487305 mixed 0.500000 break 0.500000 departed 0.500000 missing 0.500000 sustained 0.487305
+After 0
+Case 6 retained 0.1900 of impulse, history depth 150.000
+Case 7 retained 0.9645 of impulse, history depth -150.000
+Metal step 0.559570 rotated 0.559570, motion 0.487305 mixed 0.487305 break 0.500000 departed 0.500000 missing 0.500000 sustained 0.487305
+Coverage 0
+surface 1x: 23 covered, 0 centre violations, 0 material violations
+surface 2x: 42 covered, 15 centre violations, 0 material violations
+surface 4x: 49 covered, 17 centre violations, 0 material violations
+surface 8x: 77 covered, 38 centre violations, 0 material violations
+solid 1x: 23 covered, 0 centre violations, 0 material violations
+solid 2x: 42 covered, 15 centre violations, 0 material violations
+solid 4x: 49 covered, 17 centre violations, 0 material violations
+solid 8x: 77 covered, 38 centre violations, 0 material violations
+Checkerboard sample 0 alpha 0.666504
+Checkerboard sample 1 alpha 0.666504

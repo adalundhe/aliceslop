@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "speed_of_sound_mps": 590.0,
+  "pinna_notch_depth_db": 2.5,
+  "front_back_contrast_db": 2.0,
+  "overhead_boost_db": 1.5,
+  "head_shadow_max_db": 4.0,
+  "enable_near_field_ild_boost": false
+}

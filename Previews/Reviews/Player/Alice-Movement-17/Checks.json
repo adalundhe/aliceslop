@@ -1,0 +1,42 @@
+{
+  "steps": 1680,
+  "rotation": 12.0314,
+  "wrist": 10.2846,
+  "ranges": [
+    [
+      0,
+      77
+    ],
+    [
+      83,
+      86
+    ],
+    [
+      93,
+      159
+    ],
+    [
+      1390,
+      1679
+    ]
+  ],
+  "projections": 5994127,
+  "draws": 5637,
+  "matches": [
+    "3a55266bf0d5f80d0e02a1a077d8e4e2446fa8f1d0bd44f7fd4a11763d7c5434",
+    "c400ec37816e56908c6ff27cf6e4dacc3a29cefe9840d2e578aae4bb0be9f9c0"
+  ],
+  "speeds": [
+    1,
+    0.5,
+    0.25
+  ],
+  "angles": [
+    -90,
+    90,
+    -50,
+    35,
+    0
+  ],
+  "controller": "block"
+}

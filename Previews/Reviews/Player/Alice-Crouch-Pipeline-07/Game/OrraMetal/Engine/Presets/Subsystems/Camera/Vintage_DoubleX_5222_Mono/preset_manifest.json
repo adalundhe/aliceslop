@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Camera/Vintage_DoubleX_5222_Mono",
+  "category": "Subsystems",
+  "domain": "Camera",
+  "title": "Vintage Eastman Double-X 5222 Monochrome",
+  "summary": "Authentic 1960s 35mm black-and-white cinema emulation using Kodak Double-X 5222 stock, vintage uncoated glass aberrations, strong silver-halide grain, halation, and mechanical gate weave.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "monochrome",
+    "black-and-white",
+    "double-x-5222",
+    "vintage",
+    "film-grain"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (grain + halation + CA)",
+    "memory_impact": "negligible",
+    "notes": "Zeroes chroma saturation and boosts print contrast for stark silver-gelatin tonal separation."
+  }
+}

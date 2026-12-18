@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "enable_cloud_god_rays": true,
+  "froxel_dim_x": 256,
+  "froxel_dim_y": 144,
+  "froxel_dim_z": 128,
+  "froxel_near_cm": 15.0,
+  "froxel_far_cm": 16000.0,
+  "cloud_altitude_cm": 10000.0,
+  "cloud_extent_cm": 24000.0,
+  "fog_base_density_m": 0.036,
+  "fog_height_falloff_m": 0.025,
+  "fog_anisotropy_g": 0.86
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/ServerAuthoritative_Competitive60Hz",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "Server-Authoritative — 60 Hz Competitive Delta Replication & Lag Comp",
+  "summary": "Dedicated-server competitive multiplayer profile: 60 Hz lag-compensation rewind (128-tick history, 180 ms max rewind, 128 tracked actors), 20-bit position / 14-bit velocity / 12-bit quaternion quantization, 4 KB/tick bandwidth budget, and fast 2-gap retransmission.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "network",
+    "server-authoritative",
+    "competitive",
+    "60hz",
+    "lag-comp",
+    "replication"
+  ],
+  "overridden_modules": [
+    "Core/system_scheduler_config.json",
+    "Gameplay/deterministic_net_sync_config.json",
+    "Network/Frontier/encrypted_delta_replication_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (128-actor capsule rewind history & 20-bit delta packing)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (~8 MiB for 128-tick lag-compensation & baseline history rings)",
+    "notes": "Built for fair competitive arenas where the server arbitrates hits with sub-centimeter precision."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_utility_axes": 64,
+  "max_considerations_per_action": 16,
+  "max_utility_actions_per_set": 32
+}

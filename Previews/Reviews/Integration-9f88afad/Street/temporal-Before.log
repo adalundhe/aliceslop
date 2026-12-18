@@ -1,0 +1,13 @@
+Orientation-dependent light step
+History lost where only motion tag changed
+Temporal resolve changed on an equivalent surface
+Signed extinction 2048 filtered Metal samples, peak absolute error 0.00163555
+Case 0 retained 0.1528 of impulse, history depth 150.000
+Case 1 retained 0.1899 of impulse, history depth 150.000
+Case 2 retained 0.2596 of impulse, history depth 150.000
+Case 3 retained 0.9645 of impulse, history depth -150.000
+Case 4 retained 1.0000 of impulse, history depth 150.000
+Case 5 retained 0.9590 of impulse, history depth -150.000
+Case 6 retained 0.1900 of impulse, history depth 150.000
+Case 7 retained 0.9645 of impulse, history depth -150.000
+Metal step 0.559570 rotated 0.511719, motion 0.487305 mixed 0.500000 break 0.500000 departed 0.500000 missing 0.500000 sustained 0.487305

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "haltere_rate_per_sec": 82.0,
+  "muscle_rise_rate_per_sec": 28.0,
+  "muscle_fall_rate_per_sec": 13.0,
+  "roll_steer_gain": 1660.0,
+  "roll_haltere_damping": 34.0,
+  "roll_wing_drag": 31.0,
+  "light_body_scale": 0.53,
+  "heavy_body_scale": 2.14,
+  "effort_recovery_rate": 0.58,
+  "effort_burn_rate": 0.23,
+  "effort_reserve_floor": 0.42,
+  "recoil_stiffness": 611.0,
+  "recoil_damping": 31.0,
+  "touch_window_seconds": 0.082
+}

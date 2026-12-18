@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/Sunset_LongShadows",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Sunset Crimson Horizon & Long Shadows",
+  "summary": "Dramatic late-afternoon crimson-amber sunset at EV100 9.0 with heavy 2.8x Mie horizon glow, 1.65x Chappuis magenta-violet zenith, 384x216 sky LUT, expanded VSM cache, and strong forward-scattered light.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "sky",
+    "sunset",
+    "golden-hour",
+    "long-shadows",
+    "amber"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (48-step sky + 384x216 sky LUT + 12x12 VSM pool)",
+    "memory_impact": "low-medium (+larger physical VSM shadow pool)",
+    "notes": "Sculpts silhouettes and relief textures with grazing fiery directional light and soft extended shadow falls."
+  }
+}

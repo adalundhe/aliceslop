@@ -1,0 +1,19 @@
+Group 0 144 crossings, 0 wrong, peak 1.1920929e-07
+Station 321 predicted -0.0003287255/-0.001703686, actual 0/0; dn 0.001735111 dc 1.862645e-09 dr 5.960464e-08
+Station 699 predicted -0.0003886944/-0.001720408, actual 0/0; dn 0.001763771 dc 2.634178e-09 dr 5.960464e-08
+Station 732 predicted 1.348856e-05/-0.001416766, actual 0/0; dn 0.001416831 dc 1.862645e-09 dr 5.960464e-08
+Group 1 144 crossings, 144 wrong, peak 0.0093168905
+Station 321 predicted -0.0002465443/-0.001277765, actual 0/0; dn 0.001301334 dc 1.862645e-09 dr 5.960464e-08
+Station 699 predicted -0.000291521/-0.001290307, actual 0/0; dn 0.001322829 dc 2.634178e-09 dr 5.960464e-08
+Station 732 predicted 1.011642e-05/-0.001062575, actual 0/0; dn 0.001062623 dc 1.862645e-09 dr 5.960464e-08
+Group 2 144 crossings, 144 wrong, peak 0.00698776823
+Station 321 predicted -0.000164363/-0.0008518441, actual 0/0; dn 0.0008675561 dc 1.862645e-09 dr 5.960464e-08
+Station 699 predicted -0.0001943474/-0.0008602049, actual 0/0; dn 0.0008818863 dc 2.634178e-09 dr 5.960464e-08
+Station 732 predicted 6.744283e-06/-0.0007083836, actual 0/0; dn 0.0007084157 dc 1.862645e-09 dr 5.960464e-08
+Group 3 144 crossings, 144 wrong, peak 0.00465855934
+Station 321 predicted -8.21815e-05/-0.0004259221, actual 0/0; dn 0.0004337781 dc 1.862645e-09 dr 5.960464e-08
+Station 699 predicted -9.717373e-05/-0.0004301026, actual 0/0; dn 0.0004409433 dc 2.634178e-09 dr 5.960464e-08
+Station 732 predicted 3.372142e-06/-0.0003541919, actual 0/0; dn 0.0003542079 dc 1.862645e-09 dr 5.960464e-08
+Group 4 144 crossings, 144 wrong, peak 0.00232929387
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 2.882958 ms

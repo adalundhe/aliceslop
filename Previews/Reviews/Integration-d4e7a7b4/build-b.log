@@ -1,0 +1,26 @@
+Combined Engine/Core/AllCoreRuntime.hpp
+Combined Engine/Core/Jobs.hpp
+Combined Engine/Physics/Rigid/ParallelSolver.hpp
+Combined Engine/Animation/Frontier/CrowdAnimBatcher.hpp
+Combined tests/AllCoreScalingTest.cpp
+Combined tests/JoltPhysicsUpgradeTest.cpp
+Combined Engine/Config/Core/jobs_config.json
+Combined Engine/Physics/Collision/QBVH4.hpp
+Combined Engine/Config/Physics/Rigid/parallel_solver_config.json
+Combined Engine/Docs/Core/JobsAllCoreAndMemory.md
+Combined Engine/Docs/Physics/Rigid/RigidSolverJointsAndArticulations.md
+Combined Engine/Docs/Physics/Collision/CollisionBroadphaseSatAndGpuLbvh.md
+Thu Dec 17 00:48:08 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 91%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Maya
+Blender
+UnrealEditorServices
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    29Gi   100%     15M  307M    5%   /System/Volumes/Data
+Verified 42 mounted sources
+d4e7a7b4c131e6848ebed44dc61caccace607b361240f04b69776866ec94c077
+Thu Dec 17 00:50:04 PST 2026
+Preimages 38 Already current 4
+Current build dependencies match d4e7a7b4c131e6848ebed44dc61caccace607b361240f04b69776866ec94c077

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "arri_alexa_65",
+    "width_mm": 54.12,
+    "height_mm": 25.58,
+    "base_iso": 800.0
+  },
+  "optics": {
+    "focal_length_mm": 24.0,
+    "aperture_fstop": 1.8,
+    "natural_vignette_strength": 0.42,
+    "iso": 1250.0,
+    "exposure_bias_ev": 0.1
+  }
+}

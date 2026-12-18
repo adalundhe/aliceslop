@@ -1,0 +1,149 @@
+{
+  "Bell-short": {
+    "frames": [
+      [
+        14,
+        "0014.png",
+        "c9a282794e18875c45cbdb8c45ccee0470350fc1607c0dbed69dabac1f1d196d"
+      ],
+      [
+        15,
+        "0015.png",
+        "64940b8c9a250a7dbd1df442b0bb48bb3a5399caec2e325355e349a91e5c257d"
+      ]
+    ],
+    "build": "a4dbded34d7c50584adb7fd1ec43cb8dfabfb1e404e10850c67cb8e4c4e248c9",
+    "options": [
+      "--frames",
+      "16",
+      "--capture-from",
+      "14",
+      "--site",
+      "0",
+      "--zoom",
+      "1",
+      "--yaw",
+      ".635",
+      "--width",
+      "1280",
+      "--rays",
+      "software",
+      "--climate",
+      "104",
+      "--samples",
+      "4"
+    ],
+    "render": {
+      "compensation": 0.47999998927116394,
+      "samples": 4,
+      "unculled": false,
+      "view": "beauty"
+    },
+    "trace": [
+      "Camera exposure 0.008333333768 seconds, 180 deg at 60 Hz",
+      "Hybrid frame 15 active 88228 screen 18146 rays 70082 hits 63112 environment 6970 overflow 0 moving 2571 panes 4778",
+      "Paving m3 initial 0.418497357 received 0.003068323 runoff 0.000000000 stored 0.421678207 mobile 0.005327743 pores 0.341358320 coat 0.074992144 change 0.000743454 evaporated 0.000026854 percolated 0.000603748 drained 0.000000325 overflow 0.000000000 departed 0.000000000 ejected 0.000000000 balance 0.000000000000 shear 0 0.000000000 J",
+      "Camera cover diverted 10 of 10 approaching drops",
+      "Camera glass taps 0, arrival capacity loss 0",
+      "Rendered 16 at 1280x720 in 1.369s incl. export, GPU median 21.378 ms p95 47.328 ms; Metal 2552.8 MiB process peak sample 5324.0 MiB; position 0.0 0.0 0.0"
+    ]
+  },
+  "Bell-accumulated": {
+    "frames": [
+      [
+        14,
+        "0014.png",
+        "4657d5d78a3f34e8f06aae4f81db2e06c846f524b72b3c00562c45f6e842e37d"
+      ],
+      [
+        15,
+        "0015.png",
+        "e8ad17023e567df78ac32b1cb2e93cf070177ea691998a20b51762da8ee14ca8"
+      ]
+    ],
+    "build": "bd4da5dc888f4c1d7940cc182728682abba1098e92f0196dd03700bcf3f5536e",
+    "options": [
+      "--frames",
+      "16",
+      "--capture-from",
+      "14",
+      "--site",
+      "0",
+      "--zoom",
+      "1",
+      "--yaw",
+      ".635",
+      "--width",
+      "1280",
+      "--rays",
+      "software",
+      "--climate",
+      "104",
+      "--samples",
+      "4"
+    ],
+    "render": {
+      "compensation": 0.47999998927116394,
+      "samples": 4,
+      "unculled": false,
+      "view": "beauty"
+    },
+    "trace": [
+      "Camera exposure 0.008333333768 seconds, 180 deg at 60 Hz",
+      "Hybrid frame 15 active 93198 screen 29439 rays 63759 hits 56874 environment 6885 overflow 0 moving 2271 panes 3907",
+      "Paving m3 initial 6.480190992 received 0.061336408 runoff 0.000000000 stored 6.542756371 mobile 6.036212336 pores 0.294404124 coat 0.212139912 change 0.001358778 evaporated 0.000007651 percolated 0.000000000 drained 0.000122156 overflow 0.000000000 departed 0.000000000 ejected 0.000000000 balance -0.000000000000 shear 0 0.000000000 J",
+      "Camera cover diverted 10 of 10 approaching drops",
+      "Camera glass taps 0, arrival capacity loss 0",
+      "Rendered 16 at 1280x720 in 1.664s incl. export, GPU median 26.434 ms p95 48.498 ms; Metal 2673.8 MiB process peak sample 6880.4 MiB; position 0.0 0.0 0.0"
+    ]
+  },
+  "Bell-accumulated-r020": {
+    "frames": [
+      [
+        14,
+        "0014.png",
+        "2ba393fb20401f9b0568e625f690aa867778c4fc16c0dd7734525dd1f5f93cbd"
+      ],
+      [
+        15,
+        "0015.png",
+        "f2cdae0e4fa4a0c0220a26f9fbc472c5f67116e80d90876c78b4a6edcb12c877"
+      ]
+    ],
+    "build": "bd4da5dc888f4c1d7940cc182728682abba1098e92f0196dd03700bcf3f5536e",
+    "options": [
+      "--frames",
+      "16",
+      "--capture-from",
+      "14",
+      "--site",
+      "0",
+      "--zoom",
+      "1",
+      "--yaw",
+      ".635",
+      "--width",
+      "1280",
+      "--rays",
+      "software",
+      "--climate",
+      "104",
+      "--samples",
+      "4"
+    ],
+    "render": {
+      "compensation": 0.47999998927116394,
+      "samples": 4,
+      "unculled": false,
+      "view": "beauty"
+    },
+    "trace": [
+      "Camera exposure 0.008333333768 seconds, 180 deg at 60 Hz",
+      "Hybrid frame 15 active 93198 screen 29439 rays 63759 hits 56874 environment 6885 overflow 0 moving 2271 panes 3907",
+      "Paving m3 initial 6.480190992 received 0.061336408 runoff 0.000000000 stored 6.542756371 mobile 6.036212336 pores 0.294404124 coat 0.212139912 change 0.001358778 evaporated 0.000007651 percolated 0.000000000 drained 0.000122156 overflow 0.000000000 departed 0.000000000 ejected 0.000000000 balance -0.000000000000 shear 0 0.000000000 J",
+      "Camera cover diverted 10 of 10 approaching drops",
+      "Camera glass taps 0, arrival capacity loss 0",
+      "Rendered 16 at 1280x720 in 1.718s incl. export, GPU median 26.319 ms p95 50.184 ms; Metal 2673.3 MiB process peak sample 6786.3 MiB; position 0.0 0.0 0.0"
+    ]
+  }
+}

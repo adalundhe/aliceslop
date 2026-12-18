@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_enter_sec": 0.08,
+  "default_exit_sec": 0.12
+}

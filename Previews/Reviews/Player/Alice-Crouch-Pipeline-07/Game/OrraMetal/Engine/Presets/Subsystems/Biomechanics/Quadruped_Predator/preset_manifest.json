@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "biomechanics.quadruped_predator",
+  "category": "Biomechanics",
+  "title": "Quadruped Predator",
+  "summary": "Explosive digitigrade quadruped biomechanics featuring fast-twitch activation kinetics, elastic calcaneal tendon catapult storage, elevated cardiopulmonary ceiling, and high subcutaneous skin glide mobility.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "biomechanics",
+    "quadruped",
+    "creature",
+    "predator",
+    "elastic"
+  ],
+  "target_hardware": "Apple Silicon M-Series (18C CPU / 40C Metal GPU)",
+  "memory_budget_note": "~8.0 MiB GPU VRAM for 65K vertices x 96-226 compartments",
+  "frame_budget_note": "< 0.04 ms CPU 240 Hz musculotendon + < 0.004 ms physiology + < 0.14 ms Metal GPU skin deform",
+  "overridden_modules": [
+    "Biomechanics/musculotendon_anatomy_config.json",
+    "Biomechanics/physiology_exertion_config.json",
+    "Biomechanics/gpu_muscle_fascia_skin_config.json"
+  ]
+}

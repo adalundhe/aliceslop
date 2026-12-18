@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/CoastalSaltSpray_Corrosion",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Coastal Salt-Spray Chloride Corrosion",
+  "summary": "Maritime littoral cliffside & dockyard exposure (36 g/kg brine spray, 14 m/s onshore wind, 84% RH): 6.5x maritime oxidation boost, rapid 42 hr metal pitting up to 480 um scale, elevated brine electrical conductivity (6.2 S/m), seawater IOR 1.339, and crystalline salt-crust microfacet glints.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "coastal",
+    "salt",
+    "corrosion",
+    "rust",
+    "maritime",
+    "oxidation"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json",
+    "Physics/Thermo/condensation_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (microstructure glints and weathering field evaluation)",
+    "memory_impact": "negligible",
+    "notes": "Ideal for coastal fortresses, ship hulls, harbor cranes, and sea-eroded ironwork; pairs with Ocean presets."
+  }
+}

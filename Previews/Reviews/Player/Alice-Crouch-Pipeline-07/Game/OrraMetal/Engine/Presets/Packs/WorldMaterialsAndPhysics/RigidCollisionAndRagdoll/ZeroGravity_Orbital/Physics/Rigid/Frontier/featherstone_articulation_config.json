@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "gravity_mps2": 0.0,
+  "integrator": "rk4",
+  "joint_damping": 0.02
+}

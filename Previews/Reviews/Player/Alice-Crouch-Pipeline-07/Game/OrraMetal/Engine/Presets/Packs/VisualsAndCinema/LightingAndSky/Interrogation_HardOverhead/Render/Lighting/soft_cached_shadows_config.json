@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "vsm_page_texel_dim": 256,
+  "pcss_light_size_uv": 0.006,
+  "pcss_depth_bias": 0.0008
+}

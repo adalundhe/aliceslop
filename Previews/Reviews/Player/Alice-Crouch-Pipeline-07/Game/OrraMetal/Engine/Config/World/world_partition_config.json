@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "cell_size_m": 1024,
+  "grid_cells_x": 8,
+  "grid_cells_y": 8,
+  "world_origin_cm": [
+    -409600.0,
+    -409600.0,
+    0.0
+  ],
+  "max_triangles_per_cluster": 512,
+  "min_occluder_area_cm2": 40000.0,
+  "lod_screen_error_scale": 14.0,
+  "hlod_max_levels": 3,
+  "hlod_target_triangle_ratio": 0.22,
+  "hlod_base_switch_dist_cm": 90000.0,
+  "hlod_cross_fade_margin_cm": 8000.0,
+  "gi_probe_pitch_cm": 3200.0,
+  "gi_probe_height_layers": 4,
+  "gi_bytes_per_probe": 24,
+  "gi_cascade0_brick_budget_bytes": 262144,
+  "gi_rays_per_probe": 64,
+  "gi_bounces": 2,
+  "max_traversal_speed_mps": 24.0,
+  "warning_utilization_threshold": 0.85,
+  "total_memory_budget_mb": 384.0,
+  "total_io_budget_mb_per_sec": 256.0,
+  "dynamic_reserve_mb": 32.0,
+  "rings": {
+    "near": {
+      "radius_cells": 1,
+      "lod_level": 0,
+      "memory_budget_mb": 192.0,
+      "io_budget_mb_per_sec": 144.0
+    },
+    "mid": {
+      "radius_cells": 2,
+      "lod_level": 1,
+      "memory_budget_mb": 104.0,
+      "io_budget_mb_per_sec": 64.0
+    },
+    "far": {
+      "radius_cells": 3,
+      "lod_level": 2,
+      "memory_budget_mb": 56.0,
+      "io_budget_mb_per_sec": 32.0
+    },
+    "vista": {
+      "radius_cells": 4,
+      "lod_level": 3,
+      "memory_budget_mb": 32.0,
+      "io_budget_mb_per_sec": 16.0
+    }
+  }
+}

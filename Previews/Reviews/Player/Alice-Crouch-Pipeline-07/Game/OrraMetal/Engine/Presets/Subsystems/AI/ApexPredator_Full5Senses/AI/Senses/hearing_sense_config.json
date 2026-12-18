@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_listeners": 1024,
+  "max_events_per_tick": 1024,
+  "min_snr_db": 1.0,
+  "snr_full_scale_db": 30.0
+}

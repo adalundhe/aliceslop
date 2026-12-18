@@ -1,0 +1,27 @@
+{
+  "build": "2472ddcb2b7d9323a130cc60b4cf188fd231fc841031abf721ef324da0eff23e",
+  "release": "38eae66075c95f0b2140c68e595a8ce3acbae4a16c178a86d68567ea438d5fc4",
+  "argv": [
+    "bash",
+    "Play.command",
+    "--player-route",
+    "crouch-pace",
+    "--yaw",
+    "1.57079632679",
+    "--zoom",
+    ".97",
+    "--ev",
+    ".17",
+    "--rays",
+    "software",
+    "--width",
+    "1920",
+    "--frames",
+    "840",
+    "--write-tape",
+    "<sessions>/Film/Pace.ortp",
+    "--movie",
+    "<sessions>/Film/Pace.mp4"
+  ],
+  "actor": "a8db3a826c10252ee17484ffd0d44d30e3f27d36897aa87d9d07e5933c868f42"
+}

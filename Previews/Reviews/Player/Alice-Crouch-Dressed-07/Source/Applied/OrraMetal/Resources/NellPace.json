@@ -1,0 +1,2442 @@
+{
+  "version": 1,
+  "name": "NellPace",
+  "fields": {
+    "riseCm": "float",
+    "returnCm": "float",
+    "lumbarUpDeg": "float",
+    "ribsUpDeg": "float",
+    "sternumUpDeg": "float",
+    "unbankDeg": "float",
+    "chinDownDeg": "float",
+    "neckRelease": "float",
+    "collarDeg": "float",
+    "freeBackDeg": "float",
+    "farBackDeg": "float",
+    "freeLiftDeg": "float",
+    "farLiftDeg": "float",
+    "swingDeg": "float"
+  },
+  "resources": [
+    {
+      "id": "Sample000",
+      "uuid": "c09e52f8-f09b-5ae7-9f54-789ceb767299",
+      "values": {
+        "riseCm": 0.0,
+        "returnCm": 0.0,
+        "lumbarUpDeg": 0.0,
+        "ribsUpDeg": 0.0,
+        "sternumUpDeg": 0.0,
+        "unbankDeg": 0.0,
+        "chinDownDeg": 0.0,
+        "neckRelease": 0.0,
+        "collarDeg": 0.0,
+        "freeBackDeg": 0.0,
+        "farBackDeg": 0.0,
+        "freeLiftDeg": 0.0,
+        "farLiftDeg": 0.0,
+        "swingDeg": 0.0
+      }
+    },
+    {
+      "id": "Sample001",
+      "uuid": "04cd017b-5a57-5a67-ae63-6410120a7d62",
+      "values": {
+        "riseCm": -0.009787499904632568,
+        "returnCm": -0.007212622091174126,
+        "lumbarUpDeg": -0.0017722800839692354,
+        "ribsUpDeg": -0.010512500070035458,
+        "sternumUpDeg": -0.020061727613210678,
+        "unbankDeg": -0.0019555555190891027,
+        "chinDownDeg": -0.0012021036818623543,
+        "neckRelease": 6.08363234277931e-06,
+        "collarDeg": -0.0025318285916000605,
+        "freeBackDeg": -0.008215748704969883,
+        "farBackDeg": -0.0026147959288209677,
+        "freeLiftDeg": -0.005603134166449308,
+        "farLiftDeg": 0.0005555555690079927,
+        "swingDeg": 0.0006087847286835313
+      }
+    },
+    {
+      "id": "Sample002",
+      "uuid": "e79693e2-b0bc-516e-967d-85b7de7ad897",
+      "values": {
+        "riseCm": -0.03779999911785126,
+        "returnCm": -0.027948910370469093,
+        "lumbarUpDeg": -0.006886573974043131,
+        "ribsUpDeg": -0.0406000018119812,
+        "sternumUpDeg": -0.07716049253940582,
+        "unbankDeg": -0.007644444238394499,
+        "chinDownDeg": -0.004658151883631945,
+        "neckRelease": 2.4781267711659893e-05,
+        "collarDeg": -0.009837962687015533,
+        "freeBackDeg": -0.031998179852962494,
+        "farBackDeg": -0.010204081423580647,
+        "freeLiftDeg": -0.02186588943004608,
+        "farLiftDeg": 0.0022605364210903645,
+        "swingDeg": 0.002456076443195343
+      }
+    },
+    {
+      "id": "Sample003",
+      "uuid": "2ede43d3-dd6d-51df-86aa-c039a3ffcf7d",
+      "values": {
+        "riseCm": -0.08201249688863754,
+        "returnCm": -0.060856498777866364,
+        "lumbarUpDeg": -0.01503906212747097,
+        "ribsUpDeg": -0.08808749914169312,
+        "sternumUpDeg": -0.1666666716337204,
+        "unbankDeg": -0.01679999940097332,
+        "chinDownDeg": -0.010142750106751919,
+        "neckRelease": 5.676300861523487e-05,
+        "collarDeg": -0.021484375,
+        "freeBackDeg": -0.07005006819963455,
+        "farBackDeg": -0.02238520421087742,
+        "freeLiftDeg": -0.047968294471502304,
+        "farLiftDeg": 0.005172413773834705,
+        "swingDeg": 0.005573281552642584
+      }
+    },
+    {
+      "id": "Sample004",
+      "uuid": "3a5d3685-f343-5fec-9852-8789316a8bce",
+      "values": {
+        "riseCm": -0.1404000073671341,
+        "returnCm": -0.1045830175280571,
+        "lumbarUpDeg": -0.025925925001502037,
+        "ribsUpDeg": -0.15080000460147858,
+        "sternumUpDeg": -0.2839506268501282,
+        "unbankDeg": -0.029155556112527847,
+        "chinDownDeg": -0.01743050292134285,
+        "neckRelease": 0.00010269896301906556,
+        "collarDeg": -0.03703703731298447,
+        "freeBackDeg": -0.12107419222593307,
+        "farBackDeg": -0.03877551108598709,
+        "freeLiftDeg": -0.08309037983417511,
+        "farLiftDeg": 0.009348658844828606,
+        "swingDeg": 0.00999180693179369
+      }
+    },
+    {
+      "id": "Sample005",
+      "uuid": "16436231-f324-567b-a9e2-8c674b11a343",
+      "values": {
+        "riseCm": -0.2109375,
+        "returnCm": -0.1577761024236679,
+        "lumbarUpDeg": -0.039243344217538834,
+        "ribsUpDeg": -0.2265625,
+        "sternumUpDeg": -0.4243827164173126,
+        "unbankDeg": -0.04444444552063942,
+        "chinDownDeg": -0.026296017691493034,
+        "neckRelease": 0.00016325924661941826,
+        "collarDeg": -0.056061919778585434,
+        "freeBackDeg": -0.18377332389354706,
+        "farBackDeg": -0.05899234861135483,
+        "freeLiftDeg": -0.12641216814517975,
+        "farLiftDeg": 0.0148467430844903,
+        "swingDeg": 0.015743058174848557
+      }
+    },
+    {
+      "id": "Sample006",
+      "uuid": "d07671b7-78b0-54ff-82f7-d314b2fa0783",
+      "values": {
+        "riseCm": -0.29159998893737793,
+        "returnCm": -0.21908339858055115,
+        "lumbarUpDeg": -0.0546875,
+        "ribsUpDeg": -0.3131999969482422,
+        "sternumUpDeg": -0.5833333134651184,
+        "unbankDeg": -0.06239999830722809,
+        "chinDownDeg": -0.03651389852166176,
+        "neckRelease": 0.00023911394237075,
+        "collarDeg": -0.078125,
+        "freeBackDeg": -0.2568502426147461,
+        "farBackDeg": -0.08265306055545807,
+        "freeLiftDeg": -0.17711369693279266,
+        "farLiftDeg": 0.021724138408899307,
+        "swingDeg": 0.02285844273865223
+      }
+    },
+    {
+      "id": "Sample007",
+      "uuid": "c4733089-760d-559a-a4aa-191b53208122",
+      "values": {
+        "riseCm": -0.38036251068115234,
+        "returnCm": -0.2871525287628174,
+        "lumbarUpDeg": -0.07195457071065903,
+        "ribsUpDeg": -0.40853750705718994,
+        "sternumUpDeg": -0.7561728358268738,
+        "unbankDeg": -0.08275555819272995,
+        "chinDownDeg": -0.04785875231027603,
+        "neckRelease": 0.0003309331659693271,
+        "collarDeg": -0.10279224812984467,
+        "freeBackDeg": -0.33900773525238037,
+        "farBackDeg": -0.109375,
+        "freeLiftDeg": -0.234375,
+        "farLiftDeg": 0.030038313940167427,
+        "swingDeg": 0.03136936575174332
+      }
+    },
+    {
+      "id": "Sample008",
+      "uuid": "e3ba0ad3-697f-5753-8fb1-24172828e055",
+      "values": {
+        "riseCm": -0.47519999742507935,
+        "returnCm": -0.3606311082839966,
+        "lumbarUpDeg": -0.09074074029922485,
+        "ribsUpDeg": -0.5103999972343445,
+        "sternumUpDeg": -0.9382715821266174,
+        "unbankDeg": -0.10524444282054901,
+        "chinDownDeg": -0.060105182230472565,
+        "neckRelease": 0.00043938704766333103,
+        "collarDeg": -0.12962962687015533,
+        "freeBackDeg": -0.4289485514163971,
+        "farBackDeg": -0.1387755125761032,
+        "freeLiftDeg": -0.2973760962486267,
+        "farLiftDeg": 0.039846744388341904,
+        "swingDeg": 0.0413072369992733
+      }
+    },
+    {
+      "id": "Sample009",
+      "uuid": "db7aa09f-e5be-5e50-8102-1869321c1399",
+      "values": {
+        "riseCm": -0.5740875005722046,
+        "returnCm": -0.4381667971611023,
+        "lumbarUpDeg": -0.11074218899011612,
+        "ribsUpDeg": -0.6166124939918518,
+        "sternumUpDeg": -1.125,
+        "unbankDeg": -0.12960000336170197,
+        "chinDownDeg": -0.07302779704332352,
+        "neckRelease": 0.000565145630389452,
+        "collarDeg": -0.158203125,
+        "freeBackDeg": -0.525375485420227,
+        "farBackDeg": -0.1704719364643097,
+        "freeLiftDeg": -0.36529701948165894,
+        "farLiftDeg": 0.05120689794421196,
+        "swingDeg": 0.052703458815813065
+      }
+    },
+    {
+      "id": "Sample010",
+      "uuid": "2d6e088c-1cb4-5068-a0ef-4bcdabcf8b20",
+      "values": {
+        "riseCm": -0.675000011920929,
+        "returnCm": -0.5184072256088257,
+        "lumbarUpDeg": -0.13165509700775146,
+        "ribsUpDeg": -0.7250000238418579,
+        "sternumUpDeg": -1.3117283582687378,
+        "unbankDeg": -0.15555556118488312,
+        "chinDownDeg": -0.08640120178461075,
+        "neckRelease": 0.0007088790880516171,
+        "collarDeg": -0.18807870149612427,
+        "freeBackDeg": -0.626991331577301,
+        "farBackDeg": -0.20408163964748383,
+        "freeLiftDeg": -0.43731778860092163,
+        "farLiftDeg": 0.06417624652385712,
+        "swingDeg": 0.06558944284915924
+      }
+    },
+    {
+      "id": "Sample011",
+      "uuid": "07988120-23b7-522d-8bc0-ec4a4702d402",
+      "values": {
+        "riseCm": -0.7759125232696533,
+        "returnCm": -0.6000000238418579,
+        "lumbarUpDeg": -0.15317563712596893,
+        "ribsUpDeg": -0.8333874940872192,
+        "sternumUpDeg": -1.4938271045684814,
+        "unbankDeg": -0.18284444510936737,
+        "chinDownDeg": -0.10000000149011612,
+        "neckRelease": 0.0008712575072422624,
+        "collarDeg": -0.21882234513759613,
+        "freeBackDeg": -0.7324988842010498,
+        "farBackDeg": -0.2392219454050064,
+        "freeLiftDeg": -0.5126184225082397,
+        "farLiftDeg": 0.07881226390600204,
+        "swingDeg": 0.07999658584594727
+      }
+    },
+    {
+      "id": "Sample012",
+      "uuid": "b7f87aff-a246-5b02-bfdb-410fb72e3a57",
+      "values": {
+        "riseCm": -0.8748000264167786,
+        "returnCm": -0.6815927624702454,
+        "lumbarUpDeg": -0.17499999701976776,
+        "ribsUpDeg": -0.9395999908447266,
+        "sternumUpDeg": -1.6666666269302368,
+        "unbankDeg": -0.21119999885559082,
+        "chinDownDeg": -0.11359880119562149,
+        "neckRelease": 0.0010529509745538235,
+        "collarDeg": -0.25,
+        "freeBackDeg": -0.840600848197937,
+        "farBackDeg": -0.27551019191741943,
+        "freeLiftDeg": -0.590378999710083,
+        "farLiftDeg": 0.09517241269350052,
+        "swingDeg": 0.09595630317926407
+      }
+    },
+    {
+      "id": "Sample013",
+      "uuid": "94be4508-3c90-5edd-92c4-be160cea7dab",
+      "values": {
+        "riseCm": -0.9696375131607056,
+        "returnCm": -0.7618331909179688,
+        "lumbarUpDeg": -0.1968243569135666,
+        "ribsUpDeg": -1.0414625406265259,
+        "sternumUpDeg": -1.8256173133850098,
+        "unbankDeg": -0.24035555124282837,
+        "chinDownDeg": -0.12697219848632812,
+        "neckRelease": 0.0012546295765787363,
+        "collarDeg": -0.28117766976356506,
+        "freeBackDeg": -0.949999988079071,
+        "farBackDeg": -0.31256377696990967,
+        "freeLiftDeg": -0.6697795391082764,
+        "farLiftDeg": 0.1133141741156578,
+        "swingDeg": 0.11349999904632568
+      }
+    },
+    {
+      "id": "Sample014",
+      "uuid": "bbd4c93d-1f1c-5a24-958f-7e9e1499371f",
+      "values": {
+        "riseCm": -1.05840003490448,
+        "returnCm": -0.8393688797950745,
+        "lumbarUpDeg": -0.21834491193294525,
+        "ribsUpDeg": -1.1368000507354736,
+        "sternumUpDeg": -1.9660494327545166,
+        "unbankDeg": -0.2700444459915161,
+        "chinDownDeg": -0.13989481329917908,
+        "neckRelease": 0.0014769635163247585,
+        "collarDeg": -0.31192129850387573,
+        "freeBackDeg": -1.059399127960205,
+        "farBackDeg": -0.3499999940395355,
+        "freeLiftDeg": -0.75,
+        "farLiftDeg": 0.13329501450061798,
+        "swingDeg": 0.13265907764434814
+      }
+    },
+    {
+      "id": "Sample015",
+      "uuid": "a8f55ef2-5d6b-54ba-b5ef-9d9f1b7f0975",
+      "values": {
+        "riseCm": -1.139062523841858,
+        "returnCm": -0.9128474593162537,
+        "lumbarUpDeg": -0.2392578125,
+        "ribsUpDeg": -1.2234375476837158,
+        "sternumUpDeg": -2.0833332538604736,
+        "unbankDeg": -0.30000001192092896,
+        "chinDownDeg": -0.1521412432193756,
+        "neckRelease": 0.0017206227639690042,
+        "collarDeg": -0.341796875,
+        "freeBackDeg": -1.1675010919570923,
+        "farBackDeg": -0.3874362111091614,
+        "freeLiftDeg": -0.8302204608917236,
+        "farLiftDeg": 0.1551724076271057,
+        "swingDeg": 0.15346495807170868
+      }
+    },
+    {
+      "id": "Sample016",
+      "uuid": "c7ed65b2-88dd-54b9-8900-644aa9671fd7",
+      "values": {
+        "riseCm": -1.2095999717712402,
+        "returnCm": -0.9809166193008423,
+        "lumbarUpDeg": -0.25925925374031067,
+        "ribsUpDeg": -1.2992000579833984,
+        "sternumUpDeg": -2.172839403152466,
+        "unbankDeg": -0.3299555480480194,
+        "chinDownDeg": -0.16348609328269958,
+        "neckRelease": 0.001986277522519231,
+        "collarDeg": -0.37037035822868347,
+        "freeBackDeg": -1.2730087041854858,
+        "farBackDeg": -0.4244897961616516,
+        "freeLiftDeg": -0.909621000289917,
+        "farLiftDeg": 0.17900383472442627,
+        "swingDeg": 0.17594902217388153
+      }
+    },
+    {
+      "id": "Sample017",
+      "uuid": "6c22d2e4-eea9-516c-98ec-63ca7f20466a",
+      "values": {
+        "riseCm": -1.2679874897003174,
+        "returnCm": -1.0422239303588867,
+        "lumbarUpDeg": -0.2780454158782959,
+        "ribsUpDeg": -1.361912488937378,
+        "sternumUpDeg": -2.229938268661499,
+        "unbankDeg": -0.35964444279670715,
+        "chinDownDeg": -0.17370398342609406,
+        "neckRelease": 0.0022745979949831963,
+        "collarDeg": -0.39720776677131653,
+        "freeBackDeg": -1.374624490737915,
+        "farBackDeg": -0.46077805757522583,
+        "freeLiftDeg": -0.9873815774917603,
+        "farLiftDeg": 0.20484673976898193,
+        "swingDeg": 0.20014269649982452
+      }
+    },
+    {
+      "id": "Sample018",
+      "uuid": "cdaccfed-61b9-5fe5-a170-ec93062cf3ba",
+      "values": {
+        "riseCm": -1.3121999502182007,
+        "returnCm": -1.0954170227050781,
+        "lumbarUpDeg": -0.2953124940395355,
+        "ribsUpDeg": -1.4093999862670898,
+        "sternumUpDeg": -2.25,
+        "unbankDeg": -0.3887999951839447,
+        "chinDownDeg": -0.1825695037841797,
+        "neckRelease": 0.0025862539187073708,
+        "collarDeg": -0.421875,
+        "freeBackDeg": -1.4710514545440674,
+        "farBackDeg": -0.4959183633327484,
+        "freeLiftDeg": -1.0626822710037231,
+        "farLiftDeg": 0.23275862634181976,
+        "swingDeg": 0.2260773777961731
+      }
+    },
+    {
+      "id": "Sample019",
+      "uuid": "a4302437-1c23-5cae-9d0d-2df0951ac687",
+      "values": {
+        "riseCm": -1.3402124643325806,
+        "returnCm": -1.139143466949463,
+        "lumbarUpDeg": -0.310756653547287,
+        "ribsUpDeg": -1.4394874572753906,
+        "sternumUpDeg": -2.248734712600708,
+        "unbankDeg": -0.41715556383132935,
+        "chinDownDeg": -0.18985724449157715,
+        "neckRelease": 0.0029219158459454775,
+        "collarDeg": -0.44393807649612427,
+        "freeBackDeg": -1.5609922409057617,
+        "farBackDeg": -0.5295280814170837,
+        "freeLiftDeg": -1.1347030401229858,
+        "farLiftDeg": 0.26279693841934204,
+        "swingDeg": 0.2537844777107239
+      }
+    },
+    {
+      "id": "Sample020",
+      "uuid": "dc7749e4-f063-583e-9cef-72b1d1d16806",
+      "values": {
+        "riseCm": -1.350000023841858,
+        "returnCm": -1.1720510721206665,
+        "lumbarUpDeg": -0.32407405972480774,
+        "ribsUpDeg": -1.4500000476837158,
+        "sternumUpDeg": -2.2441112995147705,
+        "unbankDeg": -0.4444444477558136,
+        "chinDownDeg": -0.19534185528755188,
+        "neckRelease": 0.0032822536304593086,
+        "collarDeg": -0.46296295523643494,
+        "freeBackDeg": -1.643149733543396,
+        "farBackDeg": -0.5612244606018066,
+        "freeLiftDeg": -1.202623963356018,
+        "farLiftDeg": 0.29501914978027344,
+        "swingDeg": 0.2832953929901123
+      }
+    },
+    {
+      "id": "Sample021",
+      "uuid": "6545d066-94ff-5aa0-a641-7686c5c14122",
+      "values": {
+        "riseCm": -1.3487637042999268,
+        "returnCm": -1.1927874088287354,
+        "lumbarUpDeg": -0.3349609375,
+        "ribsUpDeg": -1.4472098350524902,
+        "sternumUpDeg": -2.2348875999450684,
+        "unbankDeg": -0.47040000557899475,
+        "chinDownDeg": -0.19879789650440216,
+        "neckRelease": 0.0036679373588413,
+        "collarDeg": -0.478515625,
+        "freeBackDeg": -1.7162266969680786,
+        "farBackDeg": -0.590624988079071,
+        "freeLiftDeg": -1.265625,
+        "farLiftDeg": 0.329482764005661,
+        "swingDeg": 0.3146415650844574
+      }
+    },
+    {
+      "id": "Sample022",
+      "uuid": "8b0695ca-8129-54df-b359-32bb36f4c904",
+      "values": {
+        "riseCm": -1.344650149345398,
+        "returnCm": -1.2000000476837158,
+        "lumbarUpDeg": -0.34311342239379883,
+        "ribsUpDeg": -1.4385416507720947,
+        "sternumUpDeg": -2.2198216915130615,
+        "unbankDeg": -0.4947555661201477,
+        "chinDownDeg": -0.20000000298023224,
+        "neckRelease": 0.0040796371176838875,
+        "collarDeg": -0.49016204476356506,
+        "freeBackDeg": -1.7789257764816284,
+        "farBackDeg": -0.6173469424247742,
+        "freeLiftDeg": -1.322886347770691,
+        "farLiftDeg": 0.36624521017074585,
+        "swingDeg": 0.347854346036911
+      }
+    },
+    {
+      "id": "Sample023",
+      "uuid": "b961f473-295b-50c7-b4e4-339b88440d22",
+      "values": {
+        "riseCm": -1.3370527029037476,
+        "returnCm": -1.1995038986206055,
+        "lumbarUpDeg": -0.34822770953178406,
+        "ribsUpDeg": -1.4235490560531616,
+        "sternumUpDeg": -2.19767165184021,
+        "unbankDeg": -0.5172444581985474,
+        "chinDownDeg": -0.19837498664855957,
+        "neckRelease": 0.0045180232264101505,
+        "collarDeg": -0.49746817350387573,
+        "freeBackDeg": -1.829949975013733,
+        "farBackDeg": -0.641007661819458,
+        "freeLiftDeg": -1.3735878467559814,
+        "farLiftDeg": 0.4053639769554138,
+        "swingDeg": 0.38296517729759216
+      }
+    },
+    {
+      "id": "Sample024",
+      "uuid": "bf83763c-f085-5889-b0e8-c0d869bcbab5",
+      "values": {
+        "riseCm": -1.3253644704818726,
+        "returnCm": -1.1979647874832153,
+        "lumbarUpDeg": -0.3499999940395355,
+        "ribsUpDeg": -1.4017857313156128,
+        "sternumUpDeg": -2.1671957969665527,
+        "unbankDeg": -0.5375999808311462,
+        "chinDownDeg": -0.19354692101478577,
+        "neckRelease": 0.004983765538781881,
+        "collarDeg": -0.5,
+        "freeBackDeg": -1.8680018186569214,
+        "farBackDeg": -0.6612244844436646,
+        "freeLiftDeg": -1.4169095754623413,
+        "farLiftDeg": 0.4468965530395508,
+        "swingDeg": 0.4200054705142975
+      }
+    },
+    {
+      "id": "Sample025",
+      "uuid": "8f2c3802-3027-5fa2-b764-1c3215cfab4d",
+      "values": {
+        "riseCm": -1.3089786767959595,
+        "returnCm": -1.195306420326233,
+        "lumbarUpDeg": -0.348349004983902,
+        "ribsUpDeg": -1.372805118560791,
+        "sternumUpDeg": -2.1271519660949707,
+        "unbankDeg": -0.5555555820465088,
+        "chinDownDeg": -0.18558628857135773,
+        "neckRelease": 0.005477534607052803,
+        "collarDeg": -0.49717408418655396,
+        "freeBackDeg": -1.8917843103408813,
+        "farBackDeg": -0.6776148080825806,
+        "freeLiftDeg": -1.4520317316055298,
+        "farLiftDeg": 0.4909003973007202,
+        "swingDeg": 0.4590066075325012
+      }
+    },
+    {
+      "id": "Sample026",
+      "uuid": "2521ba81-bcd2-52d1-bd2a-f0d9b571cc9f",
+      "values": {
+        "riseCm": -1.2872886657714844,
+        "returnCm": -1.1914526224136353,
+        "lumbarUpDeg": -0.34348931908607483,
+        "ribsUpDeg": -1.336160659790039,
+        "sternumUpDeg": -2.076298236846924,
+        "unbankDeg": -0.5708444714546204,
+        "chinDownDeg": -0.17456355690956116,
+        "neckRelease": 0.006000000052154064,
+        "collarDeg": -0.48884087800979614,
+        "freeBackDeg": -1.899999976158142,
+        "farBackDeg": -0.6897959113121033,
+        "freeLiftDeg": -1.4781341552734375,
+        "farLiftDeg": 0.5374329686164856,
+        "swingDeg": 0.5
+      }
+    },
+    {
+      "id": "Sample027",
+      "uuid": "1d86655c-f24e-5cab-b137-4991b70ddf52",
+      "values": {
+        "riseCm": -1.2596875429153442,
+        "returnCm": -1.1863272190093994,
+        "lumbarUpDeg": -0.33556094765663147,
+        "ribsUpDeg": -1.291406273841858,
+        "sternumUpDeg": -2.013392925262451,
+        "unbankDeg": -0.5831999778747559,
+        "chinDownDeg": -0.16054920852184296,
+        "neckRelease": 0.006530666723847389,
+        "collarDeg": -0.4752172529697418,
+        "freeBackDeg": -1.88735830783844,
+        "farBackDeg": -0.6973851919174194,
+        "freeLiftDeg": -1.4943969249725342,
+        "farLiftDeg": 0.5865517258644104,
+        "swingDeg": 0.5422539114952087
+      }
+    },
+    {
+      "id": "Sample028",
+      "uuid": "5e3cdde4-0080-5e81-bb64-b3b9f7a48f28",
+      "values": {
+        "riseCm": -1.2255685329437256,
+        "returnCm": -1.1798540353775024,
+        "lumbarUpDeg": -0.3247038722038269,
+        "ribsUpDeg": -1.2380952835083008,
+        "sternumUpDeg": -1.937193751335144,
+        "unbankDeg": -0.5923555493354797,
+        "chinDownDeg": -0.14361372590065002,
+        "neckRelease": 0.007051041815429926,
+        "collarDeg": -0.45652005076408386,
+        "freeBackDeg": -1.8502000570297241,
+        "farBackDeg": -0.699999988079071,
+        "freeLiftDeg": -1.5,
+        "farLiftDeg": 0.6383141875267029,
+        "swingDeg": 0.5851501226425171
+      }
+    },
+    {
+      "id": "Sample029",
+      "uuid": "9885e85c-bc7c-5d81-b351-c1642445c903",
+      "values": {
+        "riseCm": -1.184324860572815,
+        "returnCm": -1.1719567775726318,
+        "lumbarUpDeg": -0.3110581040382385,
+        "ribsUpDeg": -1.17578125,
+        "sternumUpDeg": -1.846459150314331,
+        "unbankDeg": -0.5980444550514221,
+        "chinDownDeg": -0.12382757663726807,
+        "neckRelease": 0.00756479799747467,
+        "collarDeg": -0.4329661428928375,
+        "freeBackDeg": -1.789674997329712,
+        "farBackDeg": -0.6951078772544861,
+        "freeLiftDeg": -1.4957865476608276,
+        "farLiftDeg": 0.6927777528762817,
+        "swingDeg": 0.6288906335830688
+      }
+    },
+    {
+      "id": "Sample030",
+      "uuid": "0f65fb81-54d2-5435-a633-0e2e768d17a8",
+      "values": {
+        "riseCm": -1.1353498697280884,
+        "returnCm": -1.1625593900680542,
+        "lumbarUpDeg": -0.29476356506347656,
+        "ribsUpDeg": -1.1040178537368774,
+        "sternumUpDeg": -1.7399470806121826,
+        "unbankDeg": -0.6000000238418579,
+        "chinDownDeg": -0.10126125067472458,
+        "neckRelease": 0.008075607009232044,
+        "collarDeg": -0.40477240085601807,
+        "freeBackDeg": -1.7069333791732788,
+        "farBackDeg": -0.6807407736778259,
+        "freeLiftDeg": -1.4833495616912842,
+        "farLiftDeg": 0.75,
+        "swingDeg": 0.6736772656440735
+      }
+    },
+    {
+      "id": "Sample031",
+      "uuid": "4ffdcc32-f035-5e6d-a37d-bc0fe00ce3d7",
+      "values": {
+        "riseCm": -1.0780366659164429,
+        "returnCm": -1.1515854597091675,
+        "lumbarUpDeg": -0.2759603261947632,
+        "ribsUpDeg": -1.0223586559295654,
+        "sternumUpDeg": -1.6164156198501587,
+        "unbankDeg": -0.59458327293396,
+        "chinDownDeg": -0.07598521560430527,
+        "neckRelease": 0.008587143383920193,
+        "collarDeg": -0.37215569615364075,
+        "freeBackDeg": -1.603124976158142,
+        "farBackDeg": -0.6573628187179565,
+        "freeLiftDeg": -1.4629943370819092,
+        "farLiftDeg": 0.8089913725852966,
+        "swingDeg": 0.7197118997573853
+      }
+    },
+    {
+      "id": "Sample032",
+      "uuid": "686adfb7-5d6d-570f-80e9-1f4971b61645",
+      "values": {
+        "riseCm": -1.011778473854065,
+        "returnCm": -1.1389589309692383,
+        "lumbarUpDeg": -0.2547883093357086,
+        "ribsUpDeg": -0.9303571581840515,
+        "sternumUpDeg": -1.4746227264404297,
+        "unbankDeg": -0.5786540508270264,
+        "chinDownDeg": -0.04806995019316673,
+        "neckRelease": 0.009103077463805676,
+        "collarDeg": -0.33533281087875366,
+        "freeBackDeg": -1.4794000387191772,
+        "farBackDeg": -0.6254380941390991,
+        "freeLiftDeg": -1.4350260496139526,
+        "farLiftDeg": 0.8688597679138184,
+        "swingDeg": 0.7671964168548584
+      }
+    },
+    {
+      "id": "Sample033",
+      "uuid": "a05a5975-7f26-5720-9bb0-5d4a0be86845",
+      "values": {
+        "riseCm": -0.9359684586524963,
+        "returnCm": -1.1246036291122437,
+        "lumbarUpDeg": -0.23138752579689026,
+        "ribsUpDeg": -0.8275669813156128,
+        "sternumUpDeg": -1.3133267164230347,
+        "unbankDeg": -0.5526939034461975,
+        "chinDownDeg": -0.017585931345820427,
+        "neckRelease": 0.00962708331644535,
+        "collarDeg": -0.29452067613601685,
+        "freeBackDeg": -1.3369083404541016,
+        "farBackDeg": -0.5854306221008301,
+        "freeLiftDeg": -1.399749755859375,
+        "farLiftDeg": 0.9298086762428284,
+        "swingDeg": 0.8163327574729919
+      }
+    },
+    {
+      "id": "Sample034",
+      "uuid": "811515cb-d25b-562d-bd9b-5da08d0d1fcc",
+      "values": {
+        "riseCm": -0.8500000238418579,
+        "returnCm": -1.1084433794021606,
+        "lumbarUpDeg": -0.2058979719877243,
+        "ribsUpDeg": -0.7135416865348816,
+        "sternumUpDeg": -1.131285548210144,
+        "unbankDeg": -0.5171844363212585,
+        "chinDownDeg": 0.015396361239254475,
+        "neckRelease": 0.010162833146750927,
+        "collarDeg": -0.24993614852428436,
+        "freeBackDeg": -1.176800012588501,
+        "farBackDeg": -0.537804365158081,
+        "freeLiftDeg": -1.3574707508087158,
+        "farLiftDeg": 0.9920417070388794,
+        "swingDeg": 0.8673227429389954
+      }
+    },
+    {
+      "id": "Sample035",
+      "uuid": "5ffe0c64-9082-52aa-a4f2-2de8b9fe2eb8",
+      "values": {
+        "riseCm": -0.7571840882301331,
+        "returnCm": -1.0904017686843872,
+        "lumbarUpDeg": -0.17845961451530457,
+        "ribsUpDeg": -0.5878348350524902,
+        "sternumUpDeg": -0.927257239818573,
+        "unbankDeg": -0.47260722517967224,
+        "chinDownDeg": 0.050806451588869095,
+        "neckRelease": 0.010714000090956688,
+        "collarDeg": -0.2017960399389267,
+        "freeBackDeg": -1.0002249479293823,
+        "farBackDeg": -0.4830235540866852,
+        "freeLiftDeg": -1.3084940910339355,
+        "farLiftDeg": 1.0557622909545898,
+        "swingDeg": 0.9203683137893677
+      }
+    },
+    {
+      "id": "Sample036",
+      "uuid": "4bff064e-7eca-5ae2-842c-747390f77cee",
+      "values": {
+        "riseCm": -0.6613028049468994,
+        "returnCm": -1.0704028606414795,
+        "lumbarUpDeg": -0.14921244978904724,
+        "ribsUpDeg": -0.44999998807907104,
+        "sternumUpDeg": -0.699999988079071,
+        "unbankDeg": -0.4194437861442566,
+        "chinDownDeg": 0.08857385814189911,
+        "neckRelease": 0.011284256353974342,
+        "collarDeg": -0.1503172367811203,
+        "freeBackDeg": -0.8083333373069763,
+        "farBackDeg": -0.4215521216392517,
+        "freeLiftDeg": -1.2531249523162842,
+        "farLiftDeg": 1.1211739778518677,
+        "swingDeg": 0.9756712913513184
+      }
+    },
+    {
+      "id": "Sample037",
+      "uuid": "f89cdee5-551a-50c9-b58c-c268d09bb764",
+      "values": {
+        "riseCm": -0.562455952167511,
+        "returnCm": -1.0483702421188354,
+        "lumbarUpDeg": -0.11829646676778793,
+        "ribsUpDeg": -0.30360147356987,
+        "sternumUpDeg": -0.45402613282203674,
+        "unbankDeg": -0.358175665140152,
+        "chinDownDeg": 0.12862811982631683,
+        "neckRelease": 0.011877275072038174,
+        "collarDeg": -0.09571660310029984,
+        "freeBackDeg": -0.602275013923645,
+        "farBackDeg": -0.35385414958000183,
+        "freeLiftDeg": -1.1916687488555908,
+        "farLiftDeg": 1.188480257987976,
+        "swingDeg": 1.0334335565567017
+      }
+    },
+    {
+      "id": "Sample038",
+      "uuid": "06996aa1-ee12-510c-b838-33c6ed1fd929",
+      "values": {
+        "riseCm": -0.46074336767196655,
+        "returnCm": -1.0242278575897217,
+        "lumbarUpDeg": -0.08585165441036224,
+        "ribsUpDeg": -0.15256844460964203,
+        "sternumUpDeg": -0.1950066089630127,
+        "unbankDeg": -0.28928446769714355,
+        "chinDownDeg": 0.17089873552322388,
+        "neckRelease": 0.01249672845005989,
+        "collarDeg": -0.03821098431944847,
+        "freeBackDeg": -0.3831999897956848,
+        "farBackDeg": -0.28039371967315674,
+        "freeLiftDeg": -1.1244302988052368,
+        "farLiftDeg": 1.2578847408294678,
+        "swingDeg": 1.0938571691513062
+      }
+    },
+    {
+      "id": "Sample039",
+      "uuid": "360a220c-dc26-5c83-9671-ba4c47035fd1",
+      "values": {
+        "riseCm": -0.35626477003097534,
+        "returnCm": -0.9978994131088257,
+        "lumbarUpDeg": -0.052017997950315475,
+        "ribsUpDeg": 0.0029981022235006094,
+        "sternumUpDeg": 0.07656250149011612,
+        "unbankDeg": -0.21325170993804932,
+        "chinDownDeg": 0.21531523764133453,
+        "neckRelease": 0.013146288692951202,
+        "collarDeg": 0.02198275923728943,
+        "freeBackDeg": -0.15225833654403687,
+        "farBackDeg": -0.20163486897945404,
+        "freeLiftDeg": -1.0517151355743408,
+        "farLiftDeg": 1.3295907974243164,
+        "swingDeg": 1.1571437120437622
+      }
+    },
+    {
+      "id": "Sample040",
+      "uuid": "0c8562d3-4a9f-5163-8379-44278f7a668b",
+      "values": {
+        "riseCm": -0.24912001192569733,
+        "returnCm": -0.9693087935447693,
+        "lumbarUpDeg": -0.01693548448383808,
+        "ribsUpDeg": 0.16299715638160706,
+        "sternumUpDeg": 0.3601851761341095,
+        "unbankDeg": -0.13055899739265442,
+        "chinDownDeg": 0.2618071436882019,
+        "neckRelease": 0.013829629868268967,
+        "collarDeg": 0.0846477672457695,
+        "freeBackDeg": 0.08940000087022781,
+        "farBackDeg": -0.11804164946079254,
+        "freeLiftDeg": -0.973828136920929,
+        "farLiftDeg": 1.4038020372390747,
+        "swingDeg": 1.223495364189148
+      }
+    },
+    {
+      "id": "Sample041",
+      "uuid": "10f9668c-88f7-57c9-966f-6eba3d30bcdb",
+      "values": {
+        "riseCm": -0.13940884172916412,
+        "returnCm": -0.9383797645568848,
+        "lumbarUpDeg": 0.019255902618169785,
+        "ribsUpDeg": 0.32732775807380676,
+        "sternumUpDeg": 0.6553654074668884,
+        "unbankDeg": -0.041687868535518646,
+        "chinDownDeg": 0.31030401587486267,
+        "neckRelease": 0.014550423249602318,
+        "collarDeg": 0.14956717193126678,
+        "freeBackDeg": 0.34062498807907104,
+        "farBackDeg": -0.03007812425494194,
+        "freeLiftDeg": -0.8910745978355408,
+        "farLiftDeg": 1.4807219505310059,
+        "swingDeg": 1.2931138277053833
+      }
+    },
+    {
+      "id": "Sample042",
+      "uuid": "4a37d207-448b-5603-a454-a90cb17cca37",
+      "values": {
+        "riseCm": -0.02723107300698757,
+        "returnCm": -0.9050360918045044,
+        "lumbarUpDeg": 0.05641617253422737,
+        "ribsUpDeg": 0.495888888835907,
+        "sternumUpDeg": 0.9616071581840515,
+        "unbankDeg": 0.05288011580705643,
+        "chinDownDeg": 0.36073532700538635,
+        "neckRelease": 0.01531234197318554,
+        "collarDeg": 0.216524139046669,
+        "freeBackDeg": 0.600266695022583,
+        "farBackDeg": 0.06179164722561836,
+        "freeLiftDeg": -0.803759753704071,
+        "farLiftDeg": 1.5605541467666626,
+        "swingDeg": 1.3662010431289673
+      }
+    },
+    {
+      "id": "Sample043",
+      "uuid": "716b3271-3534-5330-90fb-70bd1dafe9ff",
+      "values": {
+        "riseCm": 0.08731352537870407,
+        "returnCm": -0.8692016005516052,
+        "lumbarUpDeg": 0.09440533816814423,
+        "ribsUpDeg": 0.6685795783996582,
+        "sternumUpDeg": 1.2784143686294556,
+        "unbankDeg": 0.15266339480876923,
+        "chinDownDeg": 0.41303059458732605,
+        "neckRelease": 0.016119059175252914,
+        "collarDeg": 0.2853017747402191,
+        "freeBackDeg": 0.8671749830245972,
+        "farBackDeg": 0.15710361301898956,
+        "freeLiftDeg": -0.712188720703125,
+        "farLiftDeg": 1.6435019969940186,
+        "swingDeg": 1.442958950996399
+      }
+    },
+    {
+      "id": "Sample044",
+      "uuid": "ee1a112a-2807-5f92-b836-dbdf92de08d6",
+      "values": {
+        "riseCm": 0.20412515103816986,
+        "returnCm": -0.8308001160621643,
+        "lumbarUpDeg": 0.13308341801166534,
+        "ribsUpDeg": 0.8452987670898438,
+        "sternumUpDeg": 1.6052910089492798,
+        "unbankDeg": 0.257180392742157,
+        "chinDownDeg": 0.46711939573287964,
+        "neckRelease": 0.016974246129393578,
+        "collarDeg": 0.35568326711654663,
+        "freeBackDeg": 1.1402000188827515,
+        "farBackDeg": 0.25539371371269226,
+        "freeLiftDeg": -0.6166666746139526,
+        "farLiftDeg": 1.729769229888916,
+        "swingDeg": 1.5235892534255981
+      }
+    },
+    {
+      "id": "Sample045",
+      "uuid": "8bd33971-fe73-5c66-8bdf-4b49831c4ec3",
+      "values": {
+        "riseCm": 0.32310402393341064,
+        "returnCm": -0.7897554039955139,
+        "lumbarUpDeg": 0.17231041193008423,
+        "ribsUpDeg": 1.0259455442428589,
+        "sternumUpDeg": 1.9417411088943481,
+        "unbankDeg": 0.3659495711326599,
+        "chinDownDeg": 0.5229312181472778,
+        "neckRelease": 0.01788157783448696,
+        "collarDeg": 0.4274517297744751,
+        "freeBackDeg": 1.41819167137146,
+        "farBackDeg": 0.35619789361953735,
+        "freeLiftDeg": -0.517498791217804,
+        "farLiftDeg": 1.819559097290039,
+        "swingDeg": 1.6082940101623535
+      }
+    },
+    {
+      "id": "Sample046",
+      "uuid": "c9cc336d-07ba-56d2-acd9-f83fb008ce96",
+      "values": {
+        "riseCm": 0.4441503584384918,
+        "returnCm": -0.7459912896156311,
+        "lumbarUpDeg": 0.21194635331630707,
+        "ribsUpDeg": 1.210418939590454,
+        "sternumUpDeg": 2.2872684001922607,
+        "unbankDeg": 0.47848933935165405,
+        "chinDownDeg": 0.5803955793380737,
+        "neckRelease": 0.0188447255641222,
+        "collarDeg": 0.5003902912139893,
+        "freeBackDeg": 1.7000000476837158,
+        "farBackDeg": 0.45905211567878723,
+        "freeLiftDeg": -0.41499024629592896,
+        "farLiftDeg": 1.9130752086639404,
+        "swingDeg": 1.697275161743164
+      }
+    },
+    {
+      "id": "Sample047",
+      "uuid": "617ad4b8-4d62-5d16-8145-649df15c8b9e",
+      "values": {
+        "riseCm": 0.5671643614768982,
+        "returnCm": -0.6994315385818481,
+        "lumbarUpDeg": 0.25185123085975647,
+        "ribsUpDeg": 1.3986179828643799,
+        "sternumUpDeg": 2.6413772106170654,
+        "unbankDeg": 0.5943182110786438,
+        "chinDownDeg": 0.639441967010498,
+        "neckRelease": 0.019867360591888428,
+        "collarDeg": 0.5742821097373962,
+        "freeBackDeg": 2.01171875,
+        "farBackDeg": 0.5634922981262207,
+        "freeLiftDeg": -0.30944621562957764,
+        "farLiftDeg": 2.010521173477173,
+        "swingDeg": 1.7907344102859497
+      }
+    },
+    {
+      "id": "Sample048",
+      "uuid": "7b2bb414-03f7-5974-bf8d-e34fad022370",
+      "values": {
+        "riseCm": 0.6920462250709534,
+        "returnCm": -0.6499999761581421,
+        "lumbarUpDeg": 0.2918850779533386,
+        "ribsUpDeg": 1.5904414653778076,
+        "sternumUpDeg": 3.0035715103149414,
+        "unbankDeg": 0.7129545211791992,
+        "chinDownDeg": 0.699999988079071,
+        "neckRelease": 0.020953157916665077,
+        "collarDeg": 0.6489103436470032,
+        "freeBackDeg": 2.3747916221618652,
+        "farBackDeg": 0.669054388999939,
+        "freeLiftDeg": -0.201171875,
+        "farLiftDeg": 2.112100601196289,
+        "swingDeg": 1.8888736963272095
+      }
+    },
+    {
+      "id": "Sample049",
+      "uuid": "ab0aa318-e7af-551b-a995-5163f0ba360a",
+      "values": {
+        "riseCm": 0.8186962008476257,
+        "returnCm": -0.5967820286750793,
+        "lumbarUpDeg": 0.33190789818763733,
+        "ribsUpDeg": 1.785788655281067,
+        "sternumUpDeg": 3.373354911804199,
+        "unbankDeg": 0.8339167237281799,
+        "chinDownDeg": 0.7624582648277283,
+        "neckRelease": 0.022105788812041283,
+        "collarDeg": 0.7240580916404724,
+        "freeBackDeg": 2.7810938358306885,
+        "farBackDeg": 0.7752743363380432,
+        "freeLiftDeg": -0.09047241508960724,
+        "farLiftDeg": 2.2180166244506836,
+        "swingDeg": 1.9918949604034424
+      }
+    },
+    {
+      "id": "Sample050",
+      "uuid": "f328ae40-52d8-58f3-9c33-408b1c071790",
+      "values": {
+        "riseCm": 0.9470144510269165,
+        "returnCm": -0.5391160249710083,
+        "lumbarUpDeg": 0.3717797100543976,
+        "ribsUpDeg": 1.9845584630966187,
+        "sternumUpDeg": 3.7502315044403076,
+        "unbankDeg": 0.9567233324050903,
+        "chinDownDeg": 0.8271801471710205,
+        "neckRelease": 0.023328928276896477,
+        "collarDeg": 0.7995085716247559,
+        "freeBackDeg": 3.2225000858306885,
+        "farBackDeg": 0.881688117980957,
+        "freeLiftDeg": 0.02234700508415699,
+        "farLiftDeg": 2.3284730911254883,
+        "swingDeg": 2.0999999046325684
+      }
+    },
+    {
+      "id": "Sample051",
+      "uuid": "f21d33ae-de31-520d-9503-b2ee1007e767",
+      "values": {
+        "riseCm": 1.0769011974334717,
+        "returnCm": -0.4773053526878357,
+        "lumbarUpDeg": 0.411360502243042,
+        "ribsUpDeg": 2.186649799346924,
+        "sternumUpDeg": 4.133705139160156,
+        "unbankDeg": 1.08089280128479,
+        "chinDownDeg": 0.8940570950508118,
+        "neckRelease": 0.024626245722174644,
+        "collarDeg": 0.8750448226928711,
+        "freeBackDeg": 3.690885305404663,
+        "farBackDeg": 0.9878315925598145,
+        "freeLiftDeg": 0.13698120415210724,
+        "farLiftDeg": 2.443673610687256,
+        "swingDeg": 2.2226409912109375
+      }
+    },
+    {
+      "id": "Sample052",
+      "uuid": "0a388a97-48a3-5ae9-8657-30bbecca485b",
+      "values": {
+        "riseCm": 1.208256721496582,
+        "returnCm": -0.4116532504558563,
+        "lumbarUpDeg": 0.45051032304763794,
+        "ribsUpDeg": 2.3919620513916016,
+        "sternumUpDeg": 4.523280620574951,
+        "unbankDeg": 1.2059434652328491,
+        "chinDownDeg": 0.9629806876182556,
+        "neckRelease": 0.02600141428411007,
+        "collarDeg": 0.95045006275177,
+        "freeBackDeg": 4.178124904632568,
+        "farBackDeg": 1.093240737915039,
+        "freeLiftDeg": 0.25312501192092896,
+        "farLiftDeg": 2.563821315765381,
+        "swingDeg": 2.3671252727508545
+      }
+    },
+    {
+      "id": "Sample053",
+      "uuid": "8bc63d7e-6478-5ee0-8a4e-f3463cc726c4",
+      "values": {
+        "riseCm": 1.340981125831604,
+        "returnCm": -0.34246307611465454,
+        "lumbarUpDeg": 0.4890891909599304,
+        "ribsUpDeg": 2.600393772125244,
+        "sternumUpDeg": 4.918460845947266,
+        "unbankDeg": 1.3313937187194824,
+        "chinDownDeg": 1.0338423252105713,
+        "neckRelease": 0.027458108961582184,
+        "collarDeg": 1.0255074501037598,
+        "freeBackDeg": 4.676093578338623,
+        "farBackDeg": 1.1974515914916992,
+        "freeLiftDeg": 0.3704732358455658,
+        "farLiftDeg": 2.689120054244995,
+        "swingDeg": 2.530437469482422
+      }
+    },
+    {
+      "id": "Sample054",
+      "uuid": "d323cb1a-13db-5415-984a-5636b3443d42",
+      "values": {
+        "riseCm": 1.4749747514724731,
+        "returnCm": -0.27003809809684753,
+        "lumbarUpDeg": 0.5269570350646973,
+        "ribsUpDeg": 2.8118441104888916,
+        "sternumUpDeg": 5.318749904632568,
+        "unbankDeg": 1.4567621946334839,
+        "chinDownDeg": 1.1065337657928467,
+        "neckRelease": 0.028999999165534973,
+        "collarDeg": 1.100000023841858,
+        "freeBackDeg": 5.176666736602783,
+        "farBackDeg": 1.2999999523162842,
+        "freeLiftDeg": 0.48872071504592896,
+        "farLiftDeg": 2.819772958755493,
+        "swingDeg": 2.709562301635742
+      }
+    },
+    {
+      "id": "Sample055",
+      "uuid": "75dde460-2bcc-5360-a0c4-dfe20db0502a",
+      "values": {
+        "riseCm": 1.6101375818252563,
+        "returnCm": -0.19468162953853607,
+        "lumbarUpDeg": 0.5639740228652954,
+        "ribsUpDeg": 3.026212215423584,
+        "sternumUpDeg": 5.723652362823486,
+        "unbankDeg": 1.5815671682357788,
+        "chinDownDeg": 1.1809463500976562,
+        "neckRelease": 0.03132762759923935,
+        "collarDeg": 1.1756830215454102,
+        "freeBackDeg": 5.671718597412109,
+        "farBackDeg": 1.428640604019165,
+        "freeLiftDeg": 0.607562243938446,
+        "farLiftDeg": 2.955984115600586,
+        "swingDeg": 2.901484251022339
+      }
+    },
+    {
+      "id": "Sample056",
+      "uuid": "58f03098-da1e-5039-ab01-b29654a1647b",
+      "values": {
+        "riseCm": 1.7463700771331787,
+        "returnCm": -0.11669699847698212,
+        "lumbarUpDeg": 0.6000000238418579,
+        "ribsUpDeg": 3.243396759033203,
+        "sternumUpDeg": 6.13267183303833,
+        "unbankDeg": 1.7053272724151611,
+        "chinDownDeg": 1.2569715976715088,
+        "neckRelease": 0.03490445762872696,
+        "collarDeg": 1.254345417022705,
+        "freeBackDeg": 6.153124809265137,
+        "farBackDeg": 1.6022499799728394,
+        "freeLiftDeg": 0.7266927361488342,
+        "farLiftDeg": 3.097956657409668,
+        "swingDeg": 3.1031885147094727
+      }
+    },
+    {
+      "id": "Sample057",
+      "uuid": "84ee36df-e853-516b-86a9-2e11517e0324",
+      "values": {
+        "riseCm": 1.8835724592208862,
+        "returnCm": -0.036387499421834946,
+        "lumbarUpDeg": 0.6473349332809448,
+        "ribsUpDeg": 3.4632973670959473,
+        "sternumUpDeg": 6.545312404632568,
+        "unbankDeg": 1.8275606632232666,
+        "chinDownDeg": 1.334501028060913,
+        "neckRelease": 0.03937854245305061,
+        "collarDeg": 1.3358205556869507,
+        "freeBackDeg": 6.612760543823242,
+        "farBackDeg": 1.807046890258789,
+        "freeLiftDeg": 0.845806896686554,
+        "farLiftDeg": 3.245893955230713,
+        "swingDeg": 3.311659574508667
+      }
+    },
+    {
+      "id": "Sample058",
+      "uuid": "96368193-ffd3-5933-935a-37d1700a0afe",
+      "values": {
+        "riseCm": 2.0216445922851562,
+        "returnCm": 0.04594356194138527,
+        "lumbarUpDeg": 0.7132560610771179,
+        "ribsUpDeg": 3.685812473297119,
+        "sternumUpDeg": 6.96107816696167,
+        "unbankDeg": 1.9477859735488892,
+        "chinDownDeg": 1.413426160812378,
+        "neckRelease": 0.04439794272184372,
+        "collarDeg": 1.419942021369934,
+        "freeBackDeg": 7.042500019073486,
+        "farBackDeg": 2.029249906539917,
+        "freeLiftDeg": 0.964599609375,
+        "farLiftDeg": 3.4000000953674316,
+        "swingDeg": 3.5238821506500244
+      }
+    },
+    {
+      "id": "Sample059",
+      "uuid": "30758cf9-114d-5570-85f9-4eeeb3b85220",
+      "values": {
+        "riseCm": 2.160487174987793,
+        "returnCm": 0.12999287247657776,
+        "lumbarUpDeg": 0.79008948802948,
+        "ribsUpDeg": 3.910841226577759,
+        "sternumUpDeg": 7.379472732543945,
+        "unbankDeg": 2.065521717071533,
+        "chinDownDeg": 1.4936386346817017,
+        "neckRelease": 0.04961071535944939,
+        "collarDeg": 1.506543517112732,
+        "freeBackDeg": 7.434218883514404,
+        "farBackDeg": 2.255078077316284,
+        "freeLiftDeg": 1.0827656984329224,
+        "farLiftDeg": 3.6004390716552734,
+        "swingDeg": 3.7368409633636475
+      }
+    },
+    {
+      "id": "Sample060",
+      "uuid": "73099a77-96de-5df5-ad57-19cfcae3cbc6",
+      "values": {
+        "riseCm": 2.299999952316284,
+        "returnCm": 0.21545714139938354,
+        "lumbarUpDeg": 0.8701612949371338,
+        "ribsUpDeg": 4.138282775878906,
+        "sternumUpDeg": 7.800000190734863,
+        "unbankDeg": 2.180286169052124,
+        "chinDownDeg": 1.5750298500061035,
+        "neckRelease": 0.054664913564920425,
+        "collarDeg": 1.5954583883285522,
+        "freeBackDeg": 7.779791831970215,
+        "farBackDeg": 2.470750093460083,
+        "freeLiftDeg": 1.2000000476837158,
+        "farLiftDeg": 3.875840902328491,
+        "swingDeg": 3.9475207328796387
+      }
+    },
+    {
+      "id": "Sample061",
+      "uuid": "783b2670-8435-51ea-97a1-dd69fbc240b6",
+      "values": {
+        "riseCm": 2.441563367843628,
+        "returnCm": 0.30203303694725037,
+        "lumbarUpDeg": 0.9457976222038269,
+        "ribsUpDeg": 4.368035793304443,
+        "sternumUpDeg": 8.399537086486816,
+        "unbankDeg": 2.291597604751587,
+        "chinDownDeg": 1.6574913263320923,
+        "neckRelease": 0.05920860171318054,
+        "collarDeg": 1.6865203380584717,
+        "freeBackDeg": 8.071093559265137,
+        "farBackDeg": 2.6624844074249268,
+        "freeLiftDeg": 1.3416625261306763,
+        "farLiftDeg": 4.209105968475342,
+        "swingDeg": 4.1529059410095215
+      }
+    },
+    {
+      "id": "Sample062",
+      "uuid": "6d37d76d-4b90-5a28-ac80-dfedd40a51fe",
+      "values": {
+        "riseCm": 2.586456537246704,
+        "returnCm": 0.38941729068756104,
+        "lumbarUpDeg": 1.009324550628662,
+        "ribsUpDeg": 4.599999904632568,
+        "sternumUpDeg": 9.248677253723145,
+        "unbankDeg": 2.398974895477295,
+        "chinDownDeg": 1.7409147024154663,
+        "neckRelease": 0.06288982927799225,
+        "collarDeg": 1.7795629501342773,
+        "freeBackDeg": 8.300000190734863,
+        "farBackDeg": 2.816499948501587,
+        "freeLiftDeg": 1.5268000364303589,
+        "farLiftDeg": 4.583135604858398,
+        "swingDeg": 4.349981784820557
+      }
+    },
+    {
+      "id": "Sample063",
+      "uuid": "51e4e75e-356c-541b-b12c-30412a3f1301",
+      "values": {
+        "riseCm": 2.734428644180298,
+        "returnCm": 0.4773065447807312,
+        "lumbarUpDeg": 1.0530682802200317,
+        "ribsUpDeg": 5.034375190734863,
+        "sternumUpDeg": 10.1875,
+        "unbankDeg": 2.501936197280884,
+        "chinDownDeg": 1.8251913785934448,
+        "neckRelease": 0.06535665690898895,
+        "collarDeg": 1.8744195699691772,
+        "freeBackDeg": 8.476149559020996,
+        "farBackDeg": 2.919015645980835,
+        "freeLiftDeg": 1.7456375360488892,
+        "farLiftDeg": 4.980830192565918,
+        "swingDeg": 4.535732269287109
+      }
+    },
+    {
+      "id": "Sample064",
+      "uuid": "1081ec01-5307-5350-ae23-5793b51b2227",
+      "values": {
+        "riseCm": 2.885228395462036,
+        "returnCm": 0.5653975605964661,
+        "lumbarUpDeg": 1.0693548917770386,
+        "ribsUpDeg": 5.687053680419922,
+        "sternumUpDeg": 11.056084632873535,
+        "unbankDeg": 2.5999999046325684,
+        "chinDownDeg": 1.9102128744125366,
+        "neckRelease": 0.06625714153051376,
+        "collarDeg": 1.970923900604248,
+        "freeBackDeg": 8.617199897766113,
+        "farBackDeg": 2.956249952316284,
+        "freeLiftDeg": 1.9883999824523926,
+        "farLiftDeg": 5.385090351104736,
+        "swingDeg": 4.7071428298950195
+      }
+    },
+    {
+      "id": "Sample065",
+      "uuid": "a65d5514-3980-5343-a1a4-b2140ca5c282",
+      "values": {
+        "riseCm": 3.038604736328125,
+        "returnCm": 0.6533869504928589,
+        "lumbarUpDeg": 1.0044296979904175,
+        "ribsUpDeg": 6.281473159790039,
+        "sternumUpDeg": 11.694510459899902,
+        "unbankDeg": 2.6959338188171387,
+        "chinDownDeg": 1.9958707094192505,
+        "neckRelease": 0.06576842069625854,
+        "collarDeg": 2.0689094066619873,
+        "freeBackDeg": 8.727049827575684,
+        "farBackDeg": 2.934258222579956,
+        "freeLiftDeg": 2.245312452316284,
+        "farLiftDeg": 5.778817176818848,
+        "swingDeg": 4.86718225479126
+      }
+    },
+    {
+      "id": "Sample066",
+      "uuid": "c19ddf70-1492-52fc-9db9-9f06abe4b2cf",
+      "values": {
+        "riseCm": 3.1943068504333496,
+        "returnCm": 0.7409714460372925,
+        "lumbarUpDeg": 0.8189470171928406,
+        "ribsUpDeg": 6.54107141494751,
+        "sternumUpDeg": 11.942856788635254,
+        "unbankDeg": 2.7927703857421875,
+        "chinDownDeg": 2.0820565223693848,
+        "neckRelease": 0.06437830626964569,
+        "collarDeg": 2.1682097911834717,
+        "freeBackDeg": 8.809599876403809,
+        "farBackDeg": 2.867584705352783,
+        "freeLiftDeg": 2.5065999031066895,
+        "farLiftDeg": 6.144911766052246,
+        "swingDeg": 5.021333694458008
+      }
+    },
+    {
+      "id": "Sample067",
+      "uuid": "47a08194-efc4-5af2-b61b-d854a1ccb815",
+      "values": {
+        "riseCm": 3.352083444595337,
+        "returnCm": 0.8278477191925049,
+        "lumbarUpDeg": 0.5268455147743225,
+        "ribsUpDeg": 6.528494358062744,
+        "sternumUpDeg": 11.942716598510742,
+        "unbankDeg": 2.890424966812134,
+        "chinDownDeg": 2.168661594390869,
+        "neckRelease": 0.062200892716646194,
+        "collarDeg": 2.268658399581909,
+        "freeBackDeg": 8.868749618530273,
+        "farBackDeg": 2.7551822662353516,
+        "freeLiftDeg": 2.7624874114990234,
+        "farLiftDeg": 6.466274738311768,
+        "swingDeg": 5.170351982116699
+      }
+    },
+    {
+      "id": "Sample068",
+      "uuid": "c4413016-2fce-565d-9cd8-ccc0fa22edc7",
+      "values": {
+        "riseCm": 3.511683464050293,
+        "returnCm": 0.9137125015258789,
+        "lumbarUpDeg": 0.1420641541481018,
+        "ribsUpDeg": 6.4890594482421875,
+        "sternumUpDeg": 11.941732406616211,
+        "unbankDeg": 2.988813877105713,
+        "chinDownDeg": 2.255577564239502,
+        "neckRelease": 0.05935026332736015,
+        "collarDeg": 2.370088815689087,
+        "freeBackDeg": 8.90839958190918,
+        "farBackDeg": 2.596003770828247,
+        "freeLiftDeg": 3.003200054168701,
+        "farLiftDeg": 6.72580623626709,
+        "swingDeg": 5.3149919509887695
+      }
+    },
+    {
+      "id": "Sample069",
+      "uuid": "b4a30afd-8754-5b79-97c3-6b61ac703a41",
+      "values": {
+        "riseCm": 3.672855854034424,
+        "returnCm": 0.9982625246047974,
+        "lumbarUpDeg": -0.32145828008651733,
+        "ribsUpDeg": 6.420210361480713,
+        "sternumUpDeg": 11.939062118530273,
+        "unbankDeg": 3.087852716445923,
+        "chinDownDeg": 2.342696189880371,
+        "neckRelease": 0.05594050884246826,
+        "collarDeg": 2.472334623336792,
+        "freeBackDeg": 8.932450294494629,
+        "farBackDeg": 2.3890023231506348,
+        "freeLiftDeg": 3.2189624309539795,
+        "farLiftDeg": 6.940321445465088,
+        "swingDeg": 5.456009387969971
+      }
+    },
+    {
+      "id": "Sample070",
+      "uuid": "863d0953-5efd-50a0-8a34-b039e56ffd7e",
+      "values": {
+        "riseCm": 3.8353497982025146,
+        "returnCm": 1.0811944007873535,
+        "lumbarUpDeg": -0.8497828841209412,
+        "ribsUpDeg": 6.319392204284668,
+        "sternumUpDeg": 11.933862686157227,
+        "unbankDeg": 3.18745756149292,
+        "chinDownDeg": 2.4299087524414062,
+        "neckRelease": 0.05208571255207062,
+        "collarDeg": 2.5752296447753906,
+        "freeBackDeg": 8.94480037689209,
+        "farBackDeg": 2.1331307888031006,
+        "freeLiftDeg": 3.4000000953674316,
+        "farLiftDeg": 7.138896465301514,
+        "swingDeg": 5.594159126281738
+      }
+    },
+    {
+      "id": "Sample071",
+      "uuid": "f8e2a741-1498-5525-b527-a20e1653dd6b",
+      "values": {
+        "riseCm": 3.9989142417907715,
+        "returnCm": 1.1622047424316406,
+        "lumbarUpDeg": -1.4289708137512207,
+        "ribsUpDeg": 6.184048652648926,
+        "sternumUpDeg": 11.925289154052734,
+        "unbankDeg": 3.287543773651123,
+        "chinDownDeg": 2.517106533050537,
+        "neckRelease": 0.047899965196847916,
+        "collarDeg": 2.6786069869995117,
+        "freeBackDeg": 8.949350357055664,
+        "farBackDeg": 1.8273417949676514,
+        "freeLiftDeg": 3.5532073974609375,
+        "farLiftDeg": 7.322827339172363,
+        "swingDeg": 5.730195999145508
+      }
+    },
+    {
+      "id": "Sample072",
+      "uuid": "619c8163-f2cd-5638-910c-8f108eda4d3c",
+      "values": {
+        "riseCm": 4.163297653198242,
+        "returnCm": 1.2409905195236206,
+        "lumbarUpDeg": -2.0450832843780518,
+        "ribsUpDeg": 6.011624336242676,
+        "sternumUpDeg": 11.912500381469727,
+        "unbankDeg": 3.3880276679992676,
+        "chinDownDeg": 2.6041815280914307,
+        "neckRelease": 0.04349735379219055,
+        "collarDeg": 2.7823004722595215,
+        "freeBackDeg": 8.949999809265137,
+        "farBackDeg": 1.4705884456634521,
+        "freeLiftDeg": 3.6932790279388428,
+        "farLiftDeg": 7.493408679962158,
+        "swingDeg": 5.864875316619873
+      }
+    },
+    {
+      "id": "Sample073",
+      "uuid": "ab5c2f27-9fc3-54b4-b299-bdcd31a8cfc3",
+      "values": {
+        "riseCm": 4.328249454498291,
+        "returnCm": 1.3172481060028076,
+        "lumbarUpDeg": -2.6841812133789062,
+        "ribsUpDeg": 5.799562931060791,
+        "sternumUpDeg": 11.894651412963867,
+        "unbankDeg": 3.4888246059417725,
+        "chinDownDeg": 2.6910250186920166,
+        "neckRelease": 0.03899196535348892,
+        "collarDeg": 2.886143684387207,
+        "freeBackDeg": 8.909623146057129,
+        "farBackDeg": 1.0618236064910889,
+        "freeLiftDeg": 3.8221395015716553,
+        "farLiftDeg": 7.6519365310668945,
+        "swingDeg": 5.998952388763428
+      }
+    },
+    {
+      "id": "Sample074",
+      "uuid": "aad31133-ba30-5a5c-8060-b53713cd0425",
+      "values": {
+        "riseCm": 4.493518352508545,
+        "returnCm": 1.3906744718551636,
+        "lumbarUpDeg": -3.3323259353637695,
+        "ribsUpDeg": 5.545308589935303,
+        "sternumUpDeg": 11.870899200439453,
+        "unbankDeg": 3.589850664138794,
+        "chinDownDeg": 2.7775285243988037,
+        "neckRelease": 0.034497883170843124,
+        "collarDeg": 2.9899699687957764,
+        "freeBackDeg": 8.794000625610352,
+        "farBackDeg": 0.6000000238418579,
+        "freeLiftDeg": 3.9417126178741455,
+        "farLiftDeg": 7.799705982208252,
+        "swingDeg": 6.133182048797607
+      }
+    },
+    {
+      "id": "Sample075",
+      "uuid": "8a28e15e-9a1d-5dd4-8b36-15f9e95286da",
+      "values": {
+        "riseCm": 4.658853530883789,
+        "returnCm": 1.4609661102294922,
+        "lumbarUpDeg": -3.9755783081054688,
+        "ribsUpDeg": 5.246306419372559,
+        "sternumUpDeg": 11.840401649475098,
+        "unbankDeg": 3.691021680831909,
+        "chinDownDeg": 2.863583564758301,
+        "neckRelease": 0.030129199847579002,
+        "collarDeg": 3.0936129093170166,
+        "freeBackDeg": 8.611391067504883,
+        "farBackDeg": 0.0855201929807663,
+        "freeLiftDeg": 4.0539231300354,
+        "farLiftDeg": 7.938012599945068,
+        "swingDeg": 6.268319606781006
+      }
+    },
+    {
+      "id": "Sample076",
+      "uuid": "00d96e48-5d7a-5429-a72f-0d8d0c6769d2",
+      "values": {
+        "riseCm": 4.82400369644165,
+        "returnCm": 1.5278197526931763,
+        "lumbarUpDeg": -4.599999904632568,
+        "ribsUpDeg": 4.900000095367432,
+        "sternumUpDeg": 11.802314758300781,
+        "unbankDeg": 3.7922534942626953,
+        "chinDownDeg": 2.9490818977355957,
+        "neckRelease": 0.026000000536441803,
+        "collarDeg": 3.196906089782715,
+        "freeBackDeg": 8.370055198669434,
+        "farBackDeg": -0.4762774705886841,
+        "freeLiftDeg": 4.1606950759887695,
+        "farLiftDeg": 8.068151473999023,
+        "swingDeg": 6.405119895935059
+      }
+    },
+    {
+      "id": "Sample077",
+      "uuid": "cf273d71-76b5-5f51-b0ef-2fd24b65530a",
+      "values": {
+        "riseCm": 4.988718032836914,
+        "returnCm": 1.5909321308135986,
+        "lumbarUpDeg": -5.231855392456055,
+        "ribsUpDeg": 4.510127544403076,
+        "sternumUpDeg": 11.7557954788208,
+        "unbankDeg": 3.8934617042541504,
+        "chinDownDeg": 3.033914566040039,
+        "neckRelease": 0.02193807065486908,
+        "collarDeg": 3.299683094024658,
+        "freeBackDeg": 8.078252792358398,
+        "farBackDeg": -1.0790362358093262,
+        "freeLiftDeg": 4.263952732086182,
+        "farLiftDeg": 8.191417694091797,
+        "swingDeg": 6.544338226318359
+      }
+    },
+    {
+      "id": "Sample078",
+      "uuid": "50a75ec4-ab61-5b29-b5b6-5045181eb46c",
+      "values": {
+        "riseCm": 5.152745246887207,
+        "returnCm": 1.649999976158142,
+        "lumbarUpDeg": -5.90268611907959,
+        "ribsUpDeg": 4.085061073303223,
+        "sternumUpDeg": 11.699999809265137,
+        "unbankDeg": 3.9945623874664307,
+        "chinDownDeg": 3.1179733276367188,
+        "neckRelease": 0.017711371183395386,
+        "collarDeg": 3.401777505874634,
+        "freeBackDeg": 7.74424409866333,
+        "farBackDeg": -1.7163991928100586,
+        "freeLiftDeg": 4.3656206130981445,
+        "farLiftDeg": 8.309106826782227,
+        "swingDeg": 6.686729907989502
+      }
+    },
+    {
+      "id": "Sample079",
+      "uuid": "c79b6e1d-af34-5d36-99b3-a4a27e9e83c1",
+      "values": {
+        "riseCm": 5.3158345222473145,
+        "returnCm": 1.707277774810791,
+        "lumbarUpDeg": -6.606468200683594,
+        "ribsUpDeg": 3.6291956901550293,
+        "sternumUpDeg": 11.608509063720703,
+        "unbankDeg": 4.095470905303955,
+        "chinDownDeg": 3.2011499404907227,
+        "neckRelease": 0.013344242237508297,
+        "collarDeg": 3.5030229091644287,
+        "freeBackDeg": 7.376288890838623,
+        "farBackDeg": -2.382009506225586,
+        "freeLiftDeg": 4.467622756958008,
+        "farLiftDeg": 8.422513961791992,
+        "swingDeg": 6.833049297332764
+      }
+    },
+    {
+      "id": "Sample080",
+      "uuid": "e49a42a2-5667-55da-a251-d668f9afa786",
+      "values": {
+        "riseCm": 5.477734565734863,
+        "returnCm": 1.7651567459106445,
+        "lumbarUpDeg": -7.337177276611328,
+        "ribsUpDeg": 3.1469264030456543,
+        "sternumUpDeg": 11.460795402526855,
+        "unbankDeg": 4.196104049682617,
+        "chinDownDeg": 3.2833354473114014,
+        "neckRelease": 0.008861030451953411,
+        "collarDeg": 3.60325288772583,
+        "freeBackDeg": 6.982646942138672,
+        "farBackDeg": -3.0695104598999023,
+        "freeLiftDeg": 4.571883678436279,
+        "farLiftDeg": 8.53293514251709,
+        "swingDeg": 6.984052658081055
+      }
+    },
+    {
+      "id": "Sample081",
+      "uuid": "9161b8ad-f607-59ab-b327-a74f52a81eb5",
+      "values": {
+        "riseCm": 5.638194561004639,
+        "returnCm": 1.8235392570495605,
+        "lumbarUpDeg": -8.088789939880371,
+        "ribsUpDeg": 2.642648458480835,
+        "sternumUpDeg": 11.264852523803711,
+        "unbankDeg": 4.296376705169678,
+        "chinDownDeg": 3.364421844482422,
+        "neckRelease": 0.0042860787361860275,
+        "collarDeg": 3.702300548553467,
+        "freeBackDeg": 6.5715789794921875,
+        "farBackDeg": -3.772545099258423,
+        "freeLiftDeg": 4.680327415466309,
+        "farLiftDeg": 8.6416654586792,
+        "swingDeg": 7.140493869781494
+      }
+    },
+    {
+      "id": "Sample082",
+      "uuid": "092c647f-2dfe-57ff-9f27-0cba74e8741f",
+      "values": {
+        "riseCm": 5.796963214874268,
+        "returnCm": 1.8823273181915283,
+        "lumbarUpDeg": -8.855281829833984,
+        "ribsUpDeg": 2.1207568645477295,
+        "sternumUpDeg": 11.02867317199707,
+        "unbankDeg": 4.396204948425293,
+        "chinDownDeg": 3.444300413131714,
+        "neckRelease": -0.0003562682250048965,
+        "collarDeg": 3.799999952316284,
+        "freeBackDeg": 6.151344299316406,
+        "farBackDeg": -4.484756946563721,
+        "freeLiftDeg": 4.794878959655762,
+        "farLiftDeg": 8.75,
+        "swingDeg": 7.303129196166992
+      }
+    },
+    {
+      "id": "Sample083",
+      "uuid": "9a003613-0683-54c9-9d35-b5a4d5456a96",
+      "values": {
+        "riseCm": 5.953789234161377,
+        "returnCm": 1.9414231777191162,
+        "lumbarUpDeg": -9.630629539489746,
+        "ribsUpDeg": 1.585646390914917,
+        "sternumUpDeg": 10.760251998901367,
+        "unbankDeg": 4.495504379272461,
+        "chinDownDeg": 3.522862672805786,
+        "neckRelease": -0.0050416667945683,
+        "collarDeg": 3.8994853496551514,
+        "freeBackDeg": 5.730203151702881,
+        "farBackDeg": -5.199788570404053,
+        "freeLiftDeg": 4.917461395263672,
+        "farLiftDeg": 8.8568696975708,
+        "swingDeg": 7.472712516784668
+      }
+    },
+    {
+      "id": "Sample084",
+      "uuid": "a9714111-0467-5865-9809-ec5475b41bbd",
+      "values": {
+        "riseCm": 6.10842227935791,
+        "returnCm": 2.0007288455963135,
+        "lumbarUpDeg": -10.408808708190918,
+        "ribsUpDeg": 1.0417124032974243,
+        "sternumUpDeg": 10.467582702636719,
+        "unbankDeg": 4.594191551208496,
+        "chinDownDeg": 3.5999999046325684,
+        "neckRelease": -0.009745772927999496,
+        "collarDeg": 4.003730773925781,
+        "freeBackDeg": 5.316415309906006,
+        "farBackDeg": -5.911283493041992,
+        "freeLiftDeg": 5.050000190734863,
+        "farLiftDeg": 8.96037483215332,
+        "swingDeg": 7.650000095367432
+      }
+    },
+    {
+      "id": "Sample085",
+      "uuid": "d1f7152d-37f3-5b5b-a1a2-2da4f770a453",
+      "values": {
+        "riseCm": 6.260611057281494,
+        "returnCm": 2.0601465702056885,
+        "lumbarUpDeg": -11.183794975280762,
+        "ribsUpDeg": 0.49334999918937683,
+        "sternumUpDeg": 10.158658027648926,
+        "unbankDeg": 4.692181587219238,
+        "chinDownDeg": 3.6781110763549805,
+        "neckRelease": -0.014444242231547832,
+        "collarDeg": 4.112330913543701,
+        "freeBackDeg": 4.918241500854492,
+        "farBackDeg": -6.612884998321533,
+        "freeLiftDeg": 5.191120624542236,
+        "farLiftDeg": 9.060565948486328,
+        "swingDeg": 7.838635444641113
+      }
+    },
+    {
+      "id": "Sample086",
+      "uuid": "7cf22523-59f9-5862-b390-d2cdf1c68dba",
+      "values": {
+        "riseCm": 6.410104274749756,
+        "returnCm": 2.1195785999298096,
+        "lumbarUpDeg": -11.949564933776855,
+        "ribsUpDeg": -0.05504592880606651,
+        "sternumUpDeg": 9.841473579406738,
+        "unbankDeg": 4.789390563964844,
+        "chinDownDeg": 3.7594563961029053,
+        "neckRelease": -0.019112730398774147,
+        "collarDeg": 4.224878787994385,
+        "freeBackDeg": 4.543940544128418,
+        "farBackDeg": -7.298235893249512,
+        "freeLiftDeg": 5.337737560272217,
+        "farLiftDeg": 9.157492637634277,
+        "swingDeg": 8.040552139282227
+      }
+    },
+    {
+      "id": "Sample087",
+      "uuid": "f275ef00-c85c-55c2-9d96-e18917048ce4",
+      "values": {
+        "riseCm": 6.556650638580322,
+        "returnCm": 2.178926706314087,
+        "lumbarUpDeg": -12.700094223022461,
+        "ribsUpDeg": -0.5990802049636841,
+        "sternumUpDeg": 9.52402114868164,
+        "unbankDeg": 4.8857340812683105,
+        "chinDownDeg": 3.8437211513519287,
+        "neckRelease": -0.023726895451545715,
+        "collarDeg": 4.340968132019043,
+        "freeBackDeg": 4.201773643493652,
+        "farBackDeg": -7.96097993850708,
+        "freeLiftDeg": 5.489206314086914,
+        "farLiftDeg": 9.251206398010254,
+        "swingDeg": 8.253939628601074
+      }
+    },
+    {
+      "id": "Sample088",
+      "uuid": "f445b0b3-d908-5b02-84e4-d2a99e4dc516",
+      "values": {
+        "riseCm": 6.699999809265137,
+        "returnCm": 2.238093376159668,
+        "lumbarUpDeg": -13.429359436035156,
+        "ribsUpDeg": -1.1343578100204468,
+        "sternumUpDeg": 9.214296340942383,
+        "unbankDeg": 4.981128215789795,
+        "chinDownDeg": 3.9305899143218994,
+        "neckRelease": -0.028262389823794365,
+        "collarDeg": 4.460193157196045,
+        "freeBackDeg": 3.9000000953674316,
+        "farBackDeg": -8.594759941101074,
+        "freeLiftDeg": 5.644883155822754,
+        "farLiftDeg": 9.341757774353027,
+        "swingDeg": 8.4769868850708
+      }
+    },
+    {
+      "id": "Sample089",
+      "uuid": "94e6e902-17d7-54b2-a38a-c89479f17d4a",
+      "values": {
+        "riseCm": 6.844712257385254,
+        "returnCm": 2.296980619430542,
+        "lumbarUpDeg": -14.131336212158203,
+        "ribsUpDeg": -1.6564836502075195,
+        "sternumUpDeg": 8.92029094696045,
+        "unbankDeg": 5.075489044189453,
+        "chinDownDeg": 4.019747734069824,
+        "neckRelease": -0.032694872468709946,
+        "collarDeg": 4.582147121429443,
+        "freeBackDeg": 3.6208150386810303,
+        "farBackDeg": -9.193218231201172,
+        "freeLiftDeg": 5.804123401641846,
+        "farLiftDeg": 9.42919635772705,
+        "swingDeg": 8.707884788513184
+      }
+    },
+    {
+      "id": "Sample090",
+      "uuid": "948381fb-9ed1-572b-82b0-feff28b2b5db",
+      "values": {
+        "riseCm": 6.995068550109863,
+        "returnCm": 2.3554906845092773,
+        "lumbarUpDeg": -14.800000190734863,
+        "ribsUpDeg": -2.161062717437744,
+        "sternumUpDeg": 8.649999618530273,
+        "unbankDeg": 5.168731689453125,
+        "chinDownDeg": 4.110879421234131,
+        "neckRelease": -0.03700000047683716,
+        "collarDeg": 4.706424236297607,
+        "freeBackDeg": 3.3414201736450195,
+        "farBackDeg": -9.75,
+        "freeLiftDeg": 5.966282844543457,
+        "farLiftDeg": 9.513572692871094,
+        "swingDeg": 8.944820404052734
+      }
+    },
+    {
+      "id": "Sample091",
+      "uuid": "e0b87b0f-6fac-5966-9639-1d19cd72a424",
+      "values": {
+        "riseCm": 7.150396823883057,
+        "returnCm": 2.4135255813598633,
+        "lumbarUpDeg": -15.452197074890137,
+        "ribsUpDeg": -2.643699884414673,
+        "sternumUpDeg": 8.387929916381836,
+        "unbankDeg": 5.260772228240967,
+        "chinDownDeg": 4.203670501708984,
+        "neckRelease": -0.04126952961087227,
+        "collarDeg": 4.832618236541748,
+        "freeBackDeg": 3.062584161758423,
+        "farBackDeg": -10.279438972473145,
+        "freeLiftDeg": 6.130717754364014,
+        "farLiftDeg": 9.594937324523926,
+        "swingDeg": 9.18598461151123
+      }
+    },
+    {
+      "id": "Sample092",
+      "uuid": "3a985768-28a6-5bfe-9925-405b8e442779",
+      "values": {
+        "riseCm": 7.310026168823242,
+        "returnCm": 2.470987558364868,
+        "lumbarUpDeg": -16.107057571411133,
+        "ribsUpDeg": -3.0999999046325684,
+        "sternumUpDeg": 8.115166664123535,
+        "unbankDeg": 5.351527214050293,
+        "chinDownDeg": 4.297805309295654,
+        "neckRelease": -0.04559791833162308,
+        "collarDeg": 4.960322380065918,
+        "freeBackDeg": 2.7850759029388428,
+        "farBackDeg": -10.79982852935791,
+        "freeLiftDeg": 6.296783447265625,
+        "farLiftDeg": 9.67333984375,
+        "swingDeg": 9.429566383361816
+      }
+    },
+    {
+      "id": "Sample093",
+      "uuid": "83d86073-bdcd-50ea-b2f2-d948877ec0f6",
+      "values": {
+        "riseCm": 7.473284721374512,
+        "returnCm": 2.5277788639068604,
+        "lumbarUpDeg": -16.761981964111328,
+        "ribsUpDeg": -3.541247606277466,
+        "sternumUpDeg": 7.834573745727539,
+        "unbankDeg": 5.440911293029785,
+        "chinDownDeg": 4.392968654632568,
+        "neckRelease": -0.049964845180511475,
+        "collarDeg": 5.089130878448486,
+        "freeBackDeg": 2.509664297103882,
+        "farBackDeg": -11.31074333190918,
+        "freeLiftDeg": 6.463836193084717,
+        "farLiftDeg": 9.748832702636719,
+        "swingDeg": 9.673754692077637
+      }
+    },
+    {
+      "id": "Sample094",
+      "uuid": "46ae5420-e9bf-5b20-aad4-058ffc45b646",
+      "values": {
+        "riseCm": 7.639502048492432,
+        "returnCm": 2.58380126953125,
+        "lumbarUpDeg": -17.41437530517578,
+        "ribsUpDeg": -3.980320692062378,
+        "sternumUpDeg": 7.549013137817383,
+        "unbankDeg": 5.528841018676758,
+        "chinDownDeg": 4.4888458251953125,
+        "neckRelease": -0.054349999874830246,
+        "collarDeg": 5.218637943267822,
+        "freeBackDeg": 2.237118721008301,
+        "farBackDeg": -11.811761856079102,
+        "freeLiftDeg": 6.631231784820557,
+        "farLiftDeg": 9.821463584899902,
+        "swingDeg": 9.916739463806152
+      }
+    },
+    {
+      "id": "Sample095",
+      "uuid": "a4e1f98a-420f-5de3-974d-90be0cf7bea4",
+      "values": {
+        "riseCm": 7.8080058097839355,
+        "returnCm": 2.6389572620391846,
+        "lumbarUpDeg": -18.06163787841797,
+        "ribsUpDeg": -4.415215015411377,
+        "sternumUpDeg": 7.261347770690918,
+        "unbankDeg": 5.615231990814209,
+        "chinDownDeg": 4.585122108459473,
+        "neckRelease": -0.05873307213187218,
+        "collarDeg": 5.34843635559082,
+        "freeBackDeg": 1.9682077169418335,
+        "farBackDeg": -12.302461624145508,
+        "freeLiftDeg": 6.798325538635254,
+        "farLiftDeg": 9.891284942626953,
+        "swingDeg": 10.156709671020508
+      }
+    },
+    {
+      "id": "Sample096",
+      "uuid": "c06270b1-ceab-59b9-a819-bdca78cb2bfd",
+      "values": {
+        "riseCm": 7.978125095367432,
+        "returnCm": 2.693148612976074,
+        "lumbarUpDeg": -18.701171875,
+        "ribsUpDeg": -4.843925952911377,
+        "sternumUpDeg": 6.974440574645996,
+        "unbankDeg": 5.699999809265137,
+        "chinDownDeg": 4.68148136138916,
+        "neckRelease": -0.06309375166893005,
+        "collarDeg": 5.47812032699585,
+        "freeBackDeg": 1.7037004232406616,
+        "farBackDeg": -12.782418251037598,
+        "freeLiftDeg": 6.964473724365234,
+        "farLiftDeg": 9.958346366882324,
+        "swingDeg": 10.391854286193848
+      }
+    },
+    {
+      "id": "Sample097",
+      "uuid": "433d9eb2-96cd-5e2a-9fca-140e17634b4d",
+      "values": {
+        "riseCm": 8.149188041687012,
+        "returnCm": 2.7462780475616455,
+        "lumbarUpDeg": -19.330381393432617,
+        "ribsUpDeg": -5.264449596405029,
+        "sternumUpDeg": 6.6911540031433105,
+        "unbankDeg": 5.785181999206543,
+        "chinDownDeg": 4.777609348297119,
+        "neckRelease": -0.06741172075271606,
+        "collarDeg": 5.607283592224121,
+        "freeBackDeg": 1.4443658590316772,
+        "farBackDeg": -13.251209259033203,
+        "freeLiftDeg": 7.129031658172607,
+        "farLiftDeg": 10.022697448730469,
+        "swingDeg": 10.62036418914795
+      }
+    },
+    {
+      "id": "Sample098",
+      "uuid": "76051d24-eb80-581c-ae16-0d62b4950be4",
+      "values": {
+        "riseCm": 8.320524215698242,
+        "returnCm": 2.7982470989227295,
+        "lumbarUpDeg": -19.946666717529297,
+        "ribsUpDeg": -5.674781322479248,
+        "sternumUpDeg": 6.414350986480713,
+        "unbankDeg": 5.872528076171875,
+        "chinDownDeg": 4.873190879821777,
+        "neckRelease": -0.0716666653752327,
+        "collarDeg": 5.735520362854004,
+        "freeBackDeg": 1.1909726858139038,
+        "farBackDeg": -13.708412170410156,
+        "freeLiftDeg": 7.291356086730957,
+        "farLiftDeg": 10.084390640258789,
+        "swingDeg": 10.840426445007324
+      }
+    },
+    {
+      "id": "Sample099",
+      "uuid": "32cce4ea-d0a9-59f7-b32f-596685bb5a24",
+      "values": {
+        "riseCm": 8.491460800170898,
+        "returnCm": 2.8489582538604736,
+        "lumbarUpDeg": -20.54743194580078,
+        "ribsUpDeg": -6.072916507720947,
+        "sternumUpDeg": 6.1468939781188965,
+        "unbankDeg": 5.961523532867432,
+        "chinDownDeg": 4.9679107666015625,
+        "neckRelease": -0.07583828270435333,
+        "collarDeg": 5.862423419952393,
+        "freeBackDeg": 0.9442901611328125,
+        "farBackDeg": -14.153602600097656,
+        "freeLiftDeg": 7.450801849365234,
+        "farLiftDeg": 10.143474578857422,
+        "swingDeg": 11.05023193359375
+      }
+    },
+    {
+      "id": "Sample100",
+      "uuid": "2660d21e-317e-57a6-9862-66cb3fe0823d",
+      "values": {
+        "riseCm": 8.661328315734863,
+        "returnCm": 2.8983137607574463,
+        "lumbarUpDeg": -21.130077362060547,
+        "ribsUpDeg": -6.456851482391357,
+        "sternumUpDeg": 5.891645908355713,
+        "unbankDeg": 6.0516533851623535,
+        "chinDownDeg": 5.061453819274902,
+        "neckRelease": -0.07990624755620956,
+        "collarDeg": 5.9875874519348145,
+        "freeBackDeg": 0.7050871253013611,
+        "farBackDeg": -14.586359024047852,
+        "freeLiftDeg": 7.606725215911865,
+        "farLiftDeg": 10.199999809265137,
+        "swingDeg": 11.247970581054688
+      }
+    },
+    {
+      "id": "Sample101",
+      "uuid": "dd350889-6bea-5a49-829a-167a2a7d0c55",
+      "values": {
+        "riseCm": 8.829453468322754,
+        "returnCm": 2.9462153911590576,
+        "lumbarUpDeg": -21.69200897216797,
+        "ribsUpDeg": -6.824580669403076,
+        "sternumUpDeg": 5.651470184326172,
+        "unbankDeg": 6.142403602600098,
+        "chinDownDeg": 5.153505325317383,
+        "neckRelease": -0.08385025709867477,
+        "collarDeg": 6.1106061935424805,
+        "freeBackDeg": 0.47413256764411926,
+        "farBackDeg": -15.006258010864258,
+        "freeLiftDeg": 7.758481979370117,
+        "farLiftDeg": 10.254587173461914,
+        "swingDeg": 11.431829452514648
+      }
+    },
+    {
+      "id": "Sample102",
+      "uuid": "f608daf2-f35d-50fd-98e1-b612728fd01e",
+      "values": {
+        "riseCm": 8.995165824890137,
+        "returnCm": 2.992565631866455,
+        "lumbarUpDeg": -22.23062515258789,
+        "ribsUpDeg": -7.174100875854492,
+        "sternumUpDeg": 5.42922830581665,
+        "unbankDeg": 6.2332587242126465,
+        "chinDownDeg": 5.243750095367432,
+        "neckRelease": -0.08765000104904175,
+        "collarDeg": 6.231072425842285,
+        "freeBackDeg": 0.2521953880786896,
+        "farBackDeg": -15.41287612915039,
+        "freeLiftDeg": 7.9054274559021,
+        "farLiftDeg": 10.30772590637207,
+        "swingDeg": 11.600000381469727
+      }
+    },
+    {
+      "id": "Sample103",
+      "uuid": "18bb756e-f5ee-50b4-8a3a-49f293dc0724",
+      "values": {
+        "riseCm": 9.157793998718262,
+        "returnCm": 3.037266492843628,
+        "lumbarUpDeg": -22.743330001831055,
+        "ribsUpDeg": -7.5034074783325195,
+        "sternumUpDeg": 5.227784156799316,
+        "unbankDeg": 6.323705196380615,
+        "chinDownDeg": 5.331872463226318,
+        "neckRelease": -0.09128515422344208,
+        "collarDeg": 6.348581314086914,
+        "freeBackDeg": 0.040044594556093216,
+        "farBackDeg": -15.805789947509766,
+        "freeLiftDeg": 8.046918869018555,
+        "farLiftDeg": 10.359270095825195,
+        "swingDeg": 11.758517265319824
+      }
+    },
+    {
+      "id": "Sample104",
+      "uuid": "13d9b003-41f1-58b3-805f-67788d43a3d9",
+      "values": {
+        "riseCm": 9.316666603088379,
+        "returnCm": 3.0802199840545654,
+        "lumbarUpDeg": -23.22752571105957,
+        "ribsUpDeg": -7.810495853424072,
+        "sternumUpDeg": 5.050000190734863,
+        "unbankDeg": 6.413227558135986,
+        "chinDownDeg": 5.417558193206787,
+        "neckRelease": -0.09473541378974915,
+        "collarDeg": 6.4627251625061035,
+        "freeBackDeg": -0.1615508794784546,
+        "farBackDeg": -16.18457794189453,
+        "freeLiftDeg": 8.182310104370117,
+        "farLiftDeg": 10.409073829650879,
+        "swingDeg": 11.914129257202148
+      }
+    },
+    {
+      "id": "Sample105",
+      "uuid": "77720336-ea8d-500a-9de3-48ee10aa0826",
+      "values": {
+        "riseCm": 9.471112251281738,
+        "returnCm": 3.121328353881836,
+        "lumbarUpDeg": -23.680614471435547,
+        "ribsUpDeg": -8.093360900878906,
+        "sternumUpDeg": 4.889819145202637,
+        "unbankDeg": 6.501311302185059,
+        "chinDownDeg": 5.500492095947266,
+        "neckRelease": -0.09798046946525574,
+        "collarDeg": 6.573099136352539,
+        "freeBackDeg": -0.35182204842567444,
+        "farBackDeg": -16.54881477355957,
+        "freeLiftDeg": 8.310957908630371,
+        "farLiftDeg": 10.456990242004395,
+        "swingDeg": 12.06608772277832
+      }
+    },
+    {
+      "id": "Sample106",
+      "uuid": "c61b4ced-942e-5147-87e5-24a4dcec756c",
+      "values": {
+        "riseCm": 9.620458602905273,
+        "returnCm": 3.160493850708008,
+        "lumbarUpDeg": -24.100000381469727,
+        "ribsUpDeg": -8.350000381469727,
+        "sternumUpDeg": 4.739336013793945,
+        "unbankDeg": 6.587441921234131,
+        "chinDownDeg": 5.580358505249023,
+        "neckRelease": -0.10100000351667404,
+        "collarDeg": 6.679296016693115,
+        "freeBackDeg": -0.5299999713897705,
+        "farBackDeg": -16.898080825805664,
+        "freeLiftDeg": 8.432218551635742,
+        "farLiftDeg": 10.502873420715332,
+        "swingDeg": 12.213648796081543
+      }
+    },
+    {
+      "id": "Sample107",
+      "uuid": "57d71b48-9da9-5726-bec9-3e49d22044a9",
+      "values": {
+        "riseCm": 9.764036178588867,
+        "returnCm": 3.1976184844970703,
+        "lumbarUpDeg": -24.486421585083008,
+        "ribsUpDeg": -8.58199691772461,
+        "sternumUpDeg": 4.598637580871582,
+        "unbankDeg": 6.671104907989502,
+        "chinDownDeg": 5.6568427085876465,
+        "neckRelease": -0.10383578389883041,
+        "collarDeg": 6.780910015106201,
+        "freeBackDeg": -0.6937960386276245,
+        "farBackDeg": -17.231948852539062,
+        "freeLiftDeg": 8.54544734954834,
+        "farLiftDeg": 10.546578407287598,
+        "swingDeg": 12.35606575012207
+      }
+    },
+    {
+      "id": "Sample108",
+      "uuid": "c6f7077d-9e66-5537-963a-654acf2bb8de",
+      "values": {
+        "riseCm": 9.901171684265137,
+        "returnCm": 3.232604503631592,
+        "lumbarUpDeg": -24.84253692626953,
+        "ribsUpDeg": -8.79271125793457,
+        "sternumUpDeg": 4.467812538146973,
+        "unbankDeg": 6.751785755157471,
+        "chinDownDeg": 5.7296295166015625,
+        "neckRelease": -0.10653527826070786,
+        "collarDeg": 6.87753438949585,
+        "freeBackDeg": -0.8418221473693848,
+        "farBackDeg": -17.549999237060547,
+        "freeLiftDeg": 8.649999618530273,
+        "farLiftDeg": 10.587958335876465,
+        "swingDeg": 12.492592811584473
+      }
+    },
+    {
+      "id": "Sample109",
+      "uuid": "f361f511-a854-5399-82d3-4a47658c9dec",
+      "values": {
+        "riseCm": 10.031194686889648,
+        "returnCm": 3.2653539180755615,
+        "lumbarUpDeg": -25.168611526489258,
+        "ribsUpDeg": -8.98279857635498,
+        "sternumUpDeg": 4.346948146820068,
+        "unbankDeg": 6.828969478607178,
+        "chinDownDeg": 5.798404216766357,
+        "neckRelease": -0.10908666253089905,
+        "collarDeg": 6.968763828277588,
+        "freeBackDeg": -0.9746606349945068,
+        "farBackDeg": -17.84000015258789,
+        "freeLiftDeg": 8.741898536682129,
+        "farLiftDeg": 10.626866340637207,
+        "swingDeg": 12.622483253479004
+      }
+    },
+    {
+      "id": "Sample110",
+      "uuid": "04ac178c-c839-552c-b447-d6b0d7d95af6",
+      "values": {
+        "riseCm": 10.153433799743652,
+        "returnCm": 3.295768976211548,
+        "lumbarUpDeg": -25.46491813659668,
+        "ribsUpDeg": -9.152915000915527,
+        "sternumUpDeg": 4.236132621765137,
+        "unbankDeg": 6.902141094207764,
+        "chinDownDeg": 5.862851619720459,
+        "neckRelease": -0.11147813498973846,
+        "collarDeg": 7.0541911125183105,
+        "freeBackDeg": -1.0928936004638672,
+        "farBackDeg": -18.09166717529297,
+        "freeLiftDeg": 8.81851863861084,
+        "farLiftDeg": 10.66315746307373,
+        "swingDeg": 12.744993209838867
+      }
+    },
+    {
+      "id": "Sample111",
+      "uuid": "27bca218-f821-5121-bade-257068197b50",
+      "values": {
+        "riseCm": 10.267217636108398,
+        "returnCm": 3.323751926422119,
+        "lumbarUpDeg": -25.73172378540039,
+        "ribsUpDeg": -9.303717613220215,
+        "sternumUpDeg": 4.135454177856445,
+        "unbankDeg": 6.970787048339844,
+        "chinDownDeg": 5.922656059265137,
+        "neckRelease": -0.11369788646697998,
+        "collarDeg": 7.133410453796387,
+        "freeBackDeg": -1.1971032619476318,
+        "farBackDeg": -18.3075008392334,
+        "freeLiftDeg": 8.881250381469727,
+        "farLiftDeg": 10.696685791015625,
+        "swingDeg": 12.859375
+      }
+    },
+    {
+      "id": "Sample112",
+      "uuid": "b7baf4d0-0412-52b8-89e3-64129bfd9945",
+      "values": {
+        "riseCm": 10.371874809265137,
+        "returnCm": 3.3492045402526855,
+        "lumbarUpDeg": -25.969301223754883,
+        "ribsUpDeg": -9.435859680175781,
+        "sternumUpDeg": 4.045000076293945,
+        "unbankDeg": 7.034391403198242,
+        "chinDownDeg": 5.977503299713135,
+        "neckRelease": -0.11573410779237747,
+        "collarDeg": 7.2060160636901855,
+        "freeBackDeg": -1.2878717184066772,
+        "farBackDeg": -18.489999771118164,
+        "freeLiftDeg": 8.93148136138916,
+        "farLiftDeg": 10.72730541229248,
+        "swingDeg": 12.964883804321289
+      }
+    },
+    {
+      "id": "Sample113",
+      "uuid": "59372d7a-0822-5605-87db-b1a4f2a81b8c",
+      "values": {
+        "riseCm": 10.466733932495117,
+        "returnCm": 3.3720293045043945,
+        "lumbarUpDeg": -26.17791748046875,
+        "ribsUpDeg": -9.550000190734863,
+        "sternumUpDeg": 3.964858293533325,
+        "unbankDeg": 7.092440605163574,
+        "chinDownDeg": 6.027078151702881,
+        "neckRelease": -0.11757499724626541,
+        "collarDeg": 7.271600723266602,
+        "freeBackDeg": -1.365781307220459,
+        "farBackDeg": -18.641666412353516,
+        "freeLiftDeg": 8.970602035522461,
+        "farLiftDeg": 10.75486946105957,
+        "swingDeg": 13.060772895812988
+      }
+    },
+    {
+      "id": "Sample114",
+      "uuid": "cabc08f0-dbe8-56f1-8d1e-55f7f887f462",
+      "values": {
+        "riseCm": 10.551122665405273,
+        "returnCm": 3.3921282291412354,
+        "lumbarUpDeg": -26.35784339904785,
+        "ribsUpDeg": -9.646793365478516,
+        "sternumUpDeg": 3.8951172828674316,
+        "unbankDeg": 7.1444196701049805,
+        "chinDownDeg": 6.0710649490356445,
+        "neckRelease": -0.11920874565839767,
+        "collarDeg": 7.329759120941162,
+        "freeBackDeg": -1.431414008140564,
+        "farBackDeg": -18.764999389648438,
+        "freeLiftDeg": 9.0,
+        "farLiftDeg": 10.779232025146484,
+        "swingDeg": 13.146296501159668
+      }
+    },
+    {
+      "id": "Sample115",
+      "uuid": "2a1d789c-f9e7-533e-ae53-0f59d8285836",
+      "values": {
+        "riseCm": 10.624371528625488,
+        "returnCm": 3.4094035625457764,
+        "lumbarUpDeg": -26.509347915649414,
+        "ribsUpDeg": -9.726895332336426,
+        "sternumUpDeg": 3.835864305496216,
+        "unbankDeg": 7.189813613891602,
+        "chinDownDeg": 6.109148979187012,
+        "neckRelease": -0.12062354385852814,
+        "collarDeg": 7.38008451461792,
+        "freeBackDeg": -1.4853521585464478,
+        "farBackDeg": -18.862499237060547,
+        "freeLiftDeg": 9.021064758300781,
+        "farLiftDeg": 10.800246238708496,
+        "swingDeg": 13.220708847045898
+      }
+    },
+    {
+      "id": "Sample116",
+      "uuid": "e15163d1-8606-5dae-aa77-427609df6416",
+      "values": {
+        "riseCm": 10.685807228088379,
+        "returnCm": 3.423757314682007,
+        "lumbarUpDeg": -26.632701873779297,
+        "ribsUpDeg": -9.790962219238281,
+        "sternumUpDeg": 3.7871875762939453,
+        "unbankDeg": 7.2281084060668945,
+        "chinDownDeg": 6.14101505279541,
+        "neckRelease": -0.12180758267641068,
+        "collarDeg": 7.422170639038086,
+        "freeBackDeg": -1.5281778573989868,
+        "farBackDeg": -18.93666648864746,
+        "freeLiftDeg": 9.035184860229492,
+        "farLiftDeg": 10.817768096923828,
+        "swingDeg": 13.283265113830566
+      }
+    },
+    {
+      "id": "Sample117",
+      "uuid": "1df45ead-ee8d-5605-92a2-e336009d0abf",
+      "values": {
+        "riseCm": 10.734759330749512,
+        "returnCm": 3.435091733932495,
+        "lumbarUpDeg": -26.728174209594727,
+        "ribsUpDeg": -9.83965015411377,
+        "sternumUpDeg": 3.7491748332977295,
+        "unbankDeg": 7.2587890625,
+        "chinDownDeg": 6.166348457336426,
+        "neckRelease": -0.12274905294179916,
+        "collarDeg": 7.455611705780029,
+        "freeBackDeg": -1.5604733228683472,
+        "farBackDeg": -18.989999771118164,
+        "freeLiftDeg": 9.043749809265137,
+        "farLiftDeg": 10.831650733947754,
+        "swingDeg": 13.33321762084961
+      }
+    },
+    {
+      "id": "Sample118",
+      "uuid": "e29a2fe8-5ec4-571b-88ea-9ef85c454798",
+      "values": {
+        "riseCm": 10.770556449890137,
+        "returnCm": 3.4433088302612305,
+        "lumbarUpDeg": -26.796035766601562,
+        "ribsUpDeg": -9.873615264892578,
+        "sternumUpDeg": 3.721914052963257,
+        "unbankDeg": 7.281341075897217,
+        "chinDownDeg": 6.184833526611328,
+        "neckRelease": -0.12343615293502808,
+        "collarDeg": 7.480000972747803,
+        "freeBackDeg": -1.5828206539154053,
+        "farBackDeg": -19.024999618530273,
+        "freeLiftDeg": 9.048148155212402,
+        "farLiftDeg": 10.841747283935547,
+        "swingDeg": 13.369821548461914
+      }
+    },
+    {
+      "id": "Sample119",
+      "uuid": "c9563ab6-cda4-50fe-ba62-a59ddd1dad0e",
+      "values": {
+        "riseCm": 10.792527198791504,
+        "returnCm": 3.4483108520507812,
+        "lumbarUpDeg": -26.8365535736084,
+        "ribsUpDeg": -9.893512725830078,
+        "sternumUpDeg": 3.705493211746216,
+        "unbankDeg": 7.2952494621276855,
+        "chinDownDeg": 6.196156024932861,
+        "neckRelease": -0.12385707348585129,
+        "collarDeg": 7.494932651519775,
+        "freeBackDeg": -1.5958021879196167,
+        "farBackDeg": -19.044166564941406,
+        "freeLiftDeg": 9.049768447875977,
+        "farLiftDeg": 10.847912788391113,
+        "swingDeg": 13.39233112335205
+      }
+    },
+    {
+      "id": "Sample120",
+      "uuid": "57bef7ea-654f-5b84-909d-df799d0871c3",
+      "values": {
+        "riseCm": 10.800000190734863,
+        "returnCm": 3.450000047683716,
+        "lumbarUpDeg": -26.850000381469727,
+        "ribsUpDeg": -9.899999618530273,
+        "sternumUpDeg": 3.700000047683716,
+        "unbankDeg": 7.300000190734863,
+        "chinDownDeg": 6.199999809265137,
+        "neckRelease": -0.12399999797344208,
+        "collarDeg": 7.5,
+        "freeBackDeg": -1.600000023841858,
+        "farBackDeg": -19.049999237060547,
+        "freeLiftDeg": 9.050000190734863,
+        "farLiftDeg": 10.850000381469727,
+        "swingDeg": 13.399999618530273
+      }
+    }
+  ]
+}

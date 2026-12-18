@@ -1,0 +1,4 @@
+Saint Orra build 230be3a17f0c6d0a725dc9529c7baa987ba4858c58157de2670b756a56134e2e shot 8a0a5127be5dfbe579fd4c2b9c3035d42e087fecb16db62499487f3e2b30c0f7 take cc4445606865cc16ef02eb3e78c9c2137492d32efdd2d53535b415c2cdc7237d
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--replay-test": 3, "--width": 1280}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  190 assets
+Movie SHA-256 f112c41888cc2628ed74857bf07130e401a2eb7e1ef24f9255b7a7968fbc2b9f
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Phase/street-source.mp4  1280 × 720 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.02436

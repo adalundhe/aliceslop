@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/NaniteClusterLod_UltraCrispZoom",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Nanite-Class Cluster LOD DAG Sub-Pixel Ultra-Crisp Zoom",
+  "summary": "Zero-pop virtualized meshlet geometry for telephoto lenses, close-up photogrammetry, and 4K look-dev: 0.35 px default error floor, 0.65 main-pass bias, strict UV/material/normal-crease QEM seam preservation, 12 DAG levels, 262K draw/worklist capacity, and 0.55 px 48x terrain tessellation.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "cluster-lod",
+    "nanite",
+    "meshlets",
+    "zoom",
+    "subpixel",
+    "photogrammetry"
+  ],
+  "overridden_modules": [
+    "World/Terrain/terrain_clipmap_config.json",
+    "World/cluster_lod_dag_config.json",
+    "World/world_partition_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (GPU meshlet culling DAG traversal)",
+    "gpu_impact": "high (sub-pixel 0.35 px threshold & 48x terrain tessellation at 2160p focal)",
+    "memory_impact": "medium-high (262K visible draw/worklist + 42% HLOD triangle retention)",
+    "notes": "Essential for telephoto cinematic zooms and architectural showcases where LOD pops cannot be tolerated."
+  }
+}

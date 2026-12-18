@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "ambient_temp_k": 340.0,
+  "thermal_buoyancy_mps2_per_k": 0.032,
+  "max_temp_excess_k": 1600.0,
+  "radiative_cooling_rate_per_s": 0.08
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "heightfield_dim": 512,
+  "photon_grid_dim": 512,
+  "receiver_width": 1024,
+  "receiver_height": 1024,
+  "optical_medium": "flint_glass",
+  "color_space": "acescg",
+  "enable_fresnel_transmission": true,
+  "enable_chromatic_dispersion": true
+}

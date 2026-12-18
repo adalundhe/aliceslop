@@ -1,0 +1,6 @@
+{
+  "Engine/Color/SpectralEngine.h": "2e7dac82983f060e42eb5e57f35a2f1d9b17c404d3893765b2691300690e53d9",
+  "Engine/Color/SpectralOptics.h": "fbfbf802a04d212e997601863084310b655ed317692a0a44eeaa4fa95e98b96f",
+  "Engine/Physics/Thermo/LiquidProperties.hpp": "c56643e73d13deaa69ff46c9d7a9328fa7db4a3651ec38033eaa544587491389",
+  "Engine/Physics/Thermo/LiquidSpecies.h": "c1cccc5260b4d158b993aa951d22182f6837aa7fc63ed6aed914678168f05c0d"
+}

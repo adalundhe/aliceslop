@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "kodak_vision3_500t",
+    "blend_weight": 0.95,
+    "enable_halation": true,
+    "halation_strength": 1.35,
+    "enable_grain": true,
+    "grain_strength": 0.9,
+    "print_contrast_scale": 1.22,
+    "saturation_scale": 0.82
+  },
+  "matte_box_defaults": {
+    "polarizer_efficiency": 0.96,
+    "polarizer_glare_strength": 0.95,
+    "split_diopter_power": 3.5,
+    "split_diopter_seam_softness": 0.035
+  },
+  "gpu_budget": {
+    "dof_max_coc_px": 14.0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/LushJungle_CanopyDensity",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Lush Multi-Tier Equatorial Jungle Canopy",
+  "summary": "Maximum 16-layer GPU procedural foliage density (1,048,576 instances across 512 active cells at 64x64 grid resolution), 262K Cluster LOD visible draws with 0.75 px error threshold and 12x12 octahedral canopy impostors, humid understory Voxel GI bounce, and rich damp topsoil micro-relief.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "jungle",
+    "foliage",
+    "canopy",
+    "placement",
+    "dense",
+    "rainforest"
+  ],
+  "overridden_modules": [
+    "World/GI/voxel_irradiance_config.json",
+    "World/Placement/procedural_placement_config.json",
+    "World/Terrain/terrain_clipmap_config.json",
+    "World/cluster_lod_dag_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (GPU-driven scatter evaluation with 16K readback budget)",
+    "gpu_impact": "high (1M instances, 262K visible meshlet draws, 2048 GI bricks)",
+    "memory_impact": "high (1M instance transforms + dense 16-layer foliage tables)",
+    "notes": "Pairs with DeepMossForest_Biogrowth and MonsoonDownpour_Saturated; recommended on M-series Pro/Max GPUs."
+  }
+}

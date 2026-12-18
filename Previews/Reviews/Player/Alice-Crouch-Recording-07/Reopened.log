@@ -1,0 +1,4 @@
+Saint Orra build 2472ddcb2b7d9323a130cc60b4cf188fd231fc841031abf721ef324da0eff23e shot 6b3b9e4903ca15bc101220d9252e665cb8a1db58cd26820bcf7dd7aa835ef6de take 1e44ceff8e1649e08fff58c4c89133fd832c2f5836ce4b3bac497dd0b98e64fe
+Settings {"gpu": "Apple M5 Max", "input_ticks": 1680, "options": {"--ev": ".17", "--play-tape": "d5e3cba06aba434c51a96a67a47ac4ba143b804d4f59751d6022967748303ebf", "--rays": "software", "--width": 1920}, "ray_mode": "software", "scripted": true, "start_tick": 0}  115 assets
+Movie SHA-256 8f8a54ba79c248b0bb218a39fb841a9a905bf602c4b70b311bbe493e50b5a07c
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Movement203/Pace448/Proof/Replay/Pace.mp4  1920 × 1080 h264 840 consecutive pictures at 60 Hz, aac 672000 stereo frames, peak 0.06842

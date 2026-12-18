@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "probe_above_cm": 95.0,
+  "probe_below_cm": 125.0,
+  "lookahead_time_s": 0.2,
+  "max_pelvis_drop_cm": 62.0,
+  "max_pelvis_tilt_rad": 0.52,
+  "pelvis_smooth_speed": 18.0,
+  "foot_smooth_speed": 32.0,
+  "com_balance_gain": 0.55
+}

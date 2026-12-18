@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "target_integrated_lufs": -18.0,
+  "hdr_window_floor_db": 42.0,
+  "hdr_window_ceiling_db": 126.0,
+  "hdr_window_range_db": 42.0,
+  "hdr_attack_ms": 4.0,
+  "hdr_release_ms": 650.0,
+  "masking_margin_db": 6.0,
+  "dialogue_mid_duck_db": 12.0
+}

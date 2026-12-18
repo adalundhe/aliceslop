@@ -1,0 +1,44 @@
+[CinemaCameraFrontierTest FAIL] 4K combined CinemaFrontier GPU pass exceeded 0.50 ms target! got=0.504255
+[Frontier Test 1] Multi-Element Ray Trace, Sellmeier & Thin-Film AR PASS
+  - N-BK7 550nm reflectance: uncoated=4.24% | MgF2=1.27% (<1.5%) | MgF2/ZrO2=0.56%
+  - All 5 Prescriptions verified (Panavision squeeze=2.00x, Cooke secSpec=0.0250mm, 4D Fit=1152 B)
+[Frontier Test 4] Scheimpflug, Bolt Robot, Steadicam & 0-Alloc PASS
+  - Scheimpflug CoC: near(1.5m)=0.00000mm, far(40m)=0.00000mm (<0.005mm) vs planar=(0.291mm, 0.291mm)
+  - Bolt Robot 2-pass diff=0.000000mm (bit-exact) | Steadicam jitter RMS 0.0566m -> 0.0014m | hotAllocs=0
+[Frontier Test 6] Strict Mirrored Configs, Upward Overrides & All 5 Curated DP Presets PASS
+Format 65536 patterns in three channels, 0 errors
+Prefilter impulse 16/16 diagonal 16/16 flat 8/8 HDR 8/8 GPU 1 submission 0.012583 ms
+Flat field 18874368 RGB readings, worst relative 0.00040394301, halo 110592, worst relative 0.011268512
+Packed highlight maximum distance 0.49923543 quantization steps
+Print toe to shoulder, 4608 RGB readings, absolute error 0.0020069057
+Sensor response 786432 RGB readouts, worst relative RMS error 0.0020498183
+Lens flat 1572864 RGB readings, defocus relative 0, veiling relative 0.00010851872
+[Frontier Test 2A] Live GPU LoCA PASS (backFocus G-M=+0.3215 green, foreFocus G-M=-0.2376 magenta, ctrl=-0.00028)
+Rendered lateral sample default, resolved, above threshold 0 0.125 0.4902344
+Frontier aperture, fourth moment unrotated/rotated 0.4168271 -0.2783791, circular 0.08450689 0.08450689
+[Frontier Test 2B] Live GPU Bokeh Character & Cat's-Eye PASS
+  - Cooke SoapBubble: rim=0.408 > center=0.090 | Hasselblad Apodized: center=1.870 > rim=0.097 | Cat's-Eye tang=2.164 > rad=0.000
+Glare impulse ratio 0.9885085 centroid 0.05449 -0.0041464 sigma 35.3544 px near 0.2871094 far 0.03276571
+[Frontier Test 2C] Live GPU Pairwise (i,j) Ghosts & Veiling Glare PASS
+  - Opposite-quadrant spectral ghost RGB=(0.287, 0.107, 0.157) [MgF2 R+B>G tint], veilSum=1.35, ctrl=0.000000
+[Frontier Test 3A] Live GPU Dual-Gain Sensor & 4 Textures PASS
+  - 17-Stop Dual-Gain DR=17.02 stops | Shadow SNR: DualGain=9.03 dB vs SingleGain=2.34 dB (+6.70 dB)
+  - Textures micro-contrast: P429=0.1217 < K445=0.1600 < G522=0.2032 < F568=0.2225
+Readout 480 Metal samples on two paths, worst UV 0.0002441
+Scan ghost supports 4796 max normalized error 0
+Scan halation supports 417 max normalized error 0
+[Frontier Test 3B] Live GPU Hasselblad HNCS PASS (max skin hue drift across 8 stops = 0.2526 deg < 1.5 deg)
+[Frontier Test 3C] Live GPU Negative->DIR->BleachBypass->Print & Halation PASS
+  - Contrast ratio: Std2383=15.8x -> BleachBypass=54.5x | Chroma: 0.894 -> 0.663 | Halation RGB=(0.474,0.017,0.004)
+[Frontier Test 3D] Live GPU Selwyn Film Grain Ordering PASS (IMAX65=0.00381 < S35=0.01077 < S16=0.02150, off=0.000000)
+[Frontier Test 4A-GPU] Live GPU Scheimpflug Simultaneous 1.5m + 40m Focus PASS
+  - Planar (0 deg): farTop=0.123, nearBot=0.205 | Tilted (-5.45 deg): farTop=0.900, nearBot=0.900
+Prepared camera 14 x 3840 x 2160 packed pixels identical
+[Frontier Test 5] Apple Apple M5 Max 4K (3840x2160) CinemaFrontier Scorecard vs UE 5.9:
+  - Full Combined 4K Cinema Pass (4D Multi-Element Optics + LoCA Bokeh + Cat's-Eye + 12 Pairwise
+    Ghosts + Veiling Glare + Anamorphic Streaks + 17-Stop Dual-Gain Sensor + K445 Texture +
+    Dual-Layer Halation + Kodak 5219->DIR->BleachBypass->2383 Print + Selwyn Grain):
+      p50 = 0.504 ms (min = 0.503 ms, p99 = 0.578 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.027 ms | Bokeh=0.049 ms || Ghosts=0.099 ms || Halation=0.016 ms | Composite=0.355 ms
+  - 4K Working GPU VRAM (private MTLHeaps + Ghost buffer): 7.63 MiB (21.0x leaner than UE 5.9 ~160 MiB, target >= 15x!)
+Fixture GPU submissions 284 sum 74.177208 ms

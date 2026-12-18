@@ -1,0 +1,17 @@
+Display state NSApplicationDidBecomeActiveNotification after 0 submitted, app active 1 window visible 1 exposed 0 miniaturized 0 screen attached 1 active 1 asleep 0
+Display state begin after 0 submitted, app active 1 window visible 1 exposed 0 miniaturized 0 screen attached 1 active 1 asleep 0
+Live drawable 1920 x 1080, native rendering, target 60 Hz, floor 30 Hz
+Display state NSWindowDidChangeOcclusionStateNotification after 1 submitted, app active 1 window visible 1 exposed 1 miniaturized 0 screen attached 1 active 1 asleep 0
+Display state NSWindowDidChangeScreenNotification after 4 submitted, app active 1 window visible 1 exposed 1 miniaturized 0 screen attached 1 active 1 asleep 0
+Player route requests 001 committed 001 hip 55.6..84.9 cm speed 208.0 cm/s end 1129.56 0.00 0.00
+Display state end after 73 submitted, app active 1 window visible 1 exposed 1 miniaturized 0 screen attached 1 active 1 asleep 0
+Live audio 857600 stereo frames, 5 spatial commands, peak 0.06976794, errors 0
+Live time 17.910s, memory 4672.3 MiB process, 2584.7 MiB Metal
+Window submitted 73, completed 73, failed 0, presented 71, missing drawable 0
+Presentation dropped 2, invalid 0, nonmonotonic 0, reordered 0, expired 0, late 0, recovered after gaps 0, pending 0, resumes 0. GPU invalid 0, pending 0
+Presentation intervals n=70 median 299.995 ms p95 450.002 ms p99 566.661 ms. Lifetime n=70 over 1/60 s 70 peak 566.661 ms at frame 51 tick 1025
+Presentation intervals p99.9 566.661 ms. Lifetime over 1/30 s 62 of 70
+GPU command durations n=73 median 35.289 ms p95 42.285 ms p99 64.372 ms. Lifetime n=73 over 1/60 s 73 peak 64.372 ms at frame 1 tick 0
+GPU command durations p99.9 64.372 ms. Lifetime over 1/30 s 51 of 73
+Presented motion starts at tick 5, repeats 0, regressions 0. Largest step 30 ticks at frame 21, longest hold 566.661 ms at frame 51, peak clock drift 5108.264 ms at frame 64
+Window evidence complete, continuous 30 Hz floor unproven or missed, continuous 60 Hz budget unproven or missed

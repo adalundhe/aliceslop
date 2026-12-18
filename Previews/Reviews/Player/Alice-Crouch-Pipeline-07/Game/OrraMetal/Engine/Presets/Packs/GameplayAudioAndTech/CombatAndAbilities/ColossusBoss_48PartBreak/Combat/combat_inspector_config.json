@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_hurtboxes_per_frame": 48,
+  "max_detached_parts_per_frame": 16
+}

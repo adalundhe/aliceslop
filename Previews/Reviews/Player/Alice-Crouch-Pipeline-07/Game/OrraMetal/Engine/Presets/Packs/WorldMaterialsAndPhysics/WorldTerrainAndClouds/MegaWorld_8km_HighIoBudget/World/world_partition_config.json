@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "cell_size_m": 1024,
+  "grid_cells_x": 8,
+  "grid_cells_y": 8,
+  "world_origin_cm": [
+    -409600.0,
+    -409600.0,
+    0.0
+  ],
+  "hlod_max_levels": 4,
+  "hlod_base_switch_dist_cm": 140000.0,
+  "hlod_cross_fade_margin_cm": 14000.0,
+  "max_traversal_speed_mps": 65.0,
+  "total_memory_budget_mb": 2048.0,
+  "total_io_budget_mb_per_sec": 1536.0,
+  "dynamic_reserve_mb": 256.0,
+  "rings": {
+    "near": {
+      "radius_cells": 1,
+      "lod_level": 0,
+      "memory_budget_mb": 896.0,
+      "io_budget_mb_per_sec": 768.0
+    },
+    "mid": {
+      "radius_cells": 2,
+      "lod_level": 1,
+      "memory_budget_mb": 512.0,
+      "io_budget_mb_per_sec": 448.0
+    },
+    "far": {
+      "radius_cells": 4,
+      "lod_level": 2,
+      "memory_budget_mb": 384.0,
+      "io_budget_mb_per_sec": 224.0
+    },
+    "vista": {
+      "radius_cells": 6,
+      "lod_level": 3,
+      "memory_budget_mb": 256.0,
+      "io_budget_mb_per_sec": 96.0
+    }
+  }
+}

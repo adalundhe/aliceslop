@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/ColorAndSpectral/HDR10_PQ_1000Nit_Master",
+  "category": "Packs",
+  "domain": "ColorAndSpectral",
+  "title": "HDR10 ST.2084 PQ 1000-Nit Master",
+  "summary": "Consumer OLED & MiniLED HDR10 PQ Rec.2020 delivery pipeline anchored to ITU-R BT.2408 203-nit reference diffuse white, 1000-nit mastering peak, ACES 2.0 ODT, and 512px scopes.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "hdr10",
+    "pq",
+    "1000-nit",
+    "rec2020",
+    "aces-2"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (ACES 2.0 PQ ODT + 512px scopes)",
+    "memory_impact": "low (+512px scope render targets)",
+    "notes": "Target mastering baseline for modern HDR10 televisions and desktop OLED reference monitors."
+  }
+}

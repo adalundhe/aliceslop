@@ -1,0 +1,2 @@
+Decoded 1920 × 1080 frames from the new sword-side film. Zero-based at 60 Hz.
+SHA-256 93e5e9cf2cd721420cfda56ebbc6520ea0bd9cba90d71fbba42f417d70fe63a5

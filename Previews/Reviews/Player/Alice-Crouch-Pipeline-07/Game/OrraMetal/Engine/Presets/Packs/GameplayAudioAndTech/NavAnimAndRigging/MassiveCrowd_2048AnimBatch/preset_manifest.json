@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/NavAnimAndRigging/MassiveCrowd_2048AnimBatch",
+  "category": "Packs",
+  "domain": "NavAnimAndRigging",
+  "title": "Massive Crowd — 2,048-Agent Batched Animation & Latent Stepper",
+  "summary": "Army-scale skeletal animation batching: 2,048 active animated agents (96 hero tier-0 / 512 mid tier-1 slots), extended 18/48/140 m LOD shells, 32-agent parallel SIMD chunks, lean 20-bone neural motion-matching latent stepper, and 4-weight GPU skinning.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "animation",
+    "crowd",
+    "2048",
+    "batching",
+    "motion-matching",
+    "army",
+    "lod"
+  ],
+  "overridden_modules": [
+    "Animation/Frontier/crowd_anim_batcher_config.json",
+    "Animation/Frontier/learned_motion_matching_config.json",
+    "Rigging/Frontier/gpu_skinning_and_micro_deform_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (parallel 32-agent chunks across all cores for 2,048 actors)",
+    "gpu_impact": "medium (2,048 batched 4-weight skinned meshes)",
+    "memory_impact": "medium (~36 MiB batched pose & matrix buffers)",
+    "notes": "Pair with Genre/LargeBattle_CrowdsAndDestruction or DenseSquad_40Members for battlefields."
+  }
+}

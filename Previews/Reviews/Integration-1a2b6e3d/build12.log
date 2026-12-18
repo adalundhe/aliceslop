@@ -1,0 +1,46 @@
+Waiting for the current project job to finish.
+Wed Dec 16 19:20:06 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 91%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Combined dry 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059
+{"assets": 190, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "cc50f8bb273aa1668c231855b6d114bd49656a14f
+Stage clock 16 frames 256 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Stage clock 16 frames 80 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Offline GPU submissions 16 sum 676.535 ms (overlap possible), render 16/676.535 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Metered dry 1a2b6e3defd4c12249412237b01464bf63732e3b1f705965b80483bdb09229cc
+{"assets": 190, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "d35ded2368fad29f5e3ffa06a6bd73bfcbc7001b1
+Stage clock 16 frames 256 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Stage clock 16 frames 80 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Offline GPU submissions 16 sum 652.965 ms (overlap possible), render 16/652.965 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Metered wet 1a2b6e3defd4c12249412237b01464bf63732e3b1f705965b80483bdb09229cc
+{"assets": 190, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "54ac29d037cf75cb2570d825fdd074d6ae5f7d886
+Stage clock 16 frames 256 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Stage clock 16 frames 80 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Offline GPU submissions 16 sum 1657.271 ms (overlap possible), render 16/1657.271 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Combined wet 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059
+{"assets": 190, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "9e46bbecce4b36d7b82bbaa1c2c940c3b001fe407
+Stage clock 16 frames 256 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Stage clock 16 frames 80 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Offline GPU submissions 16 sum 1704.752 ms (overlap possible), render 16/1704.752 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Metered framing 1a2b6e3defd4c12249412237b01464bf63732e3b1f705965b80483bdb09229cc
+{"assets": 190, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "3b7241c00162604297b8dcbbcc54b8568f70944a9
+Stage clock 13 frames 208 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Stage clock 13 frames 65 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Offline GPU submissions 13 sum 570.557 ms (overlap possible), render 13/570.557 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Combined framing 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059
+{"assets": 190, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "986d3d1858377050757c9c7bcbe333ebc1d4cd4dc
+Stage clock 13 frames 208 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Stage clock 13 frames 65 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Offline GPU submissions 13 sum 568.432 ms (overlap possible), render 13/568.432 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Combined moving 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059
+{"assets": 190, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "ae635139dc6188d40375452d425e2ee5a49977544
+Stage clock 60 frames 960 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Stage clock 60 frames 300 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Offline GPU submissions 60 sum 2523.080 ms (overlap possible), render 60/2523.080 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Metered moving 1a2b6e3defd4c12249412237b01464bf63732e3b1f705965b80483bdb09229cc
+{"assets": 190, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "c659d73d6307c7208414a31dbc067528846351bc3
+Stage clock 60 frames 960 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Stage clock 60 frames 300 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Offline GPU submissions 60 sum 2575.893 ms (overlap possible), render 60/2575.893 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Wed Dec 16 19:22:02 PST 2026

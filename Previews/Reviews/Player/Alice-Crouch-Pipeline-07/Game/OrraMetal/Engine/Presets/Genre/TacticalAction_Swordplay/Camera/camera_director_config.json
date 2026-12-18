@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "default_blend_rate": 11.0,
+  "combat_lock_on": {
+    "base_arm_length_cm": 310.0,
+    "max_arm_length_cm": 480.0,
+    "camera_height_offset_cm": 175.0,
+    "rule_of_thirds_right_cm": 58.0,
+    "lens": {
+      "focal_length_mm": 34.0
+    }
+  },
+  "trauma_shake": {
+    "max_pitch_rad": 0.032,
+    "max_yaw_rad": 0.028,
+    "max_roll_rad": 0.038,
+    "max_translate_cm": 4.5,
+    "exp_decay_rate": 3.4
+  }
+}

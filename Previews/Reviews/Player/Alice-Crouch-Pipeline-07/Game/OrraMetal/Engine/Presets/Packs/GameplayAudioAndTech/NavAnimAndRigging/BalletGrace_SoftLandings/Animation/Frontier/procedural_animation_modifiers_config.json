@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "bank_angle_scale": 0.85,
+  "max_bank_angle_deg": 22.0,
+  "accel_lean_scale": 0.65,
+  "max_accel_lean_deg": 14.0,
+  "lean_half_life_sec": 0.15,
+  "fatigue_slump_threshold": 0.55,
+  "max_fatigue_slump_deg": 7.5
+}

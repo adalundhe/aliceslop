@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_preset": "moonlit_harbor",
+  "default_exposure_ev100": -4.8,
+  "default_ambient_nits": 0.008,
+  "default_negative_fill_absorption": 0.94
+}

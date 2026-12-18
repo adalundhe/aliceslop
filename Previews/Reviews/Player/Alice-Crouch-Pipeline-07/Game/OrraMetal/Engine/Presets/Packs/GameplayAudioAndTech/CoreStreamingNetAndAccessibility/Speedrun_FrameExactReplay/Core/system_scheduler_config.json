@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "allow_parallel": false,
+  "default_max_catch_up_steps": 1
+}

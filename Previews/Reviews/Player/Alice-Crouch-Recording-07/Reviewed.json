@@ -1,0 +1,17 @@
+{
+  "correctedSourcePatch": "d9379edc9474b2de8a80d8a96580839ea39f4c73abcad3e984aedd7d04595cfd",
+  "issues": {
+    "standards": {
+      "documented": 1,
+      "advice": 3
+    },
+    "spec": 1
+  },
+  "reproduction": "paused orbit after odd last tick",
+  "controls": {
+    "total": 40,
+    "earlierMismatches": 10,
+    "correctedMismatches": 0,
+    "mixesPerMethod": 60516
+  }
+}

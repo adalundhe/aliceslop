@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "default_tcb_tension": 0.25,
+  "default_tcb_continuity": 0.1,
+  "default_tcb_bias": 0.0,
+  "default_timing_snap_strength": 0.45,
+  "default_arc_exaggeration": 0.35,
+  "default_smear_stretch_factor": 0.28,
+  "default_muscle_pop_gain": 0.55,
+  "max_smear_stretch_scale": 1.65,
+  "limb_overstretch_max_ratio": 0.12,
+  "root_height_pop_max_delta_cm": 3.2,
+  "root_height_pop_max_accel_cm_s2": 9800.0
+}

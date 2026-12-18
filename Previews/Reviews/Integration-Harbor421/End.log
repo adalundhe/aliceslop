@@ -1,0 +1,36 @@
+1920x1080 decoded H264. Camera output. beauty = dynamic, baseOnly = installed hybrid. Software rays active on both.
+x=1150 y=704 w=680 h=360, pictures 352–359. RGB8 after normal video decode. Includes encoding differences.
+Kerb cd633a0ba4777908c8ca2922bd2350841f9fce50cdaf2da5590b001c4666b856 5875200
+8 consecutive distinct pictures
+WetBaked f40c239cbf9ce70a62bb97e2b52fb269089fe5fd07667df7161996cc65e76c17 5875200
+8 consecutive distinct pictures
+
+ BEAUTY fixed screen, full ROI
+delta beauty	n=1713600	mean=0.00205	rms=0.93691	abs_p95=2.0000	abs_p99=3.0722	abs_p999=5.7152	abs_max=14.0000	ge2=92152	ge5=2548
+delta baseOnly	n=1713600	mean=0.00183	rms=0.93408	abs_p95=2.0000	abs_p99=3.0722	abs_p999=5.2848	abs_max=11.2848	ge2=91476	ge5=2337
+same_frame(beauty-baseOnly)	n=1958400	mean=-0.02794	rms=0.93418	abs_p95=1.9278	abs_p99=2.7152	abs_p999=3.3530	abs_max=5.0774	ge2=92538	ge5=3
+same_frame max_channel nonzero 1156079 of 1958400 ge5 8350 clipped_pixels_on 0
+delta(beauty-baseOnly)	n=1713600	mean=0.00023	rms=1.04396	abs_p95=2.0722	abs_p99=3.1444	abs_p999=4.4304	abs_max=7.6430	ge2=128209	ge5=280
+mean_square beauty=0.877809 baseOnly=0.872497 difference=1.089851 cross=-1.084539
+registration columns: earlier frame, control, held-out matches within 1px / viable, median and p90 error px, median dx dy, compared pixels, control RMS raw -> warped
+352	baseOnly	25/25	0.133	0.392	-0.016	-0.048	242724	0.7913 -> 0.7478
+  paired delta rms=0.9152 peak=-7.0158 at midpoint x=1396 y=1007
+353	baseOnly	24/25	0.303	0.720	0.299	0.162	242724	1.0120 -> 0.7910
+  paired delta rms=0.8893 peak=-5.5650 at midpoint x=1368 y=1042
+354	baseOnly	25/25	0.145	0.395	-0.148	-0.030	242724	0.8252 -> 0.7552
+  paired delta rms=0.9183 peak=-6.2909 at midpoint x=1231 y=924
+355	baseOnly	23/25	0.303	0.725	0.384	-0.231	242724	1.0389 -> 0.7540
+  paired delta rms=0.8620 peak=-6.0979 at midpoint x=1688 y=708
+356	baseOnly	25/25	0.176	0.399	-0.167	0.206	242724	0.9246 -> 0.7500
+  paired delta rms=0.8941 peak=7.3691 at midpoint x=1211 y=744
+357	baseOnly	25/25	0.206	0.372	0.243	-0.004	242724	0.9000 -> 0.7834
+  paired delta rms=0.9458 peak=-7.0998 at midpoint x=1425 y=809
+358	baseOnly	25/25	0.275	0.598	-0.196	-0.165	242724	1.0140 -> 0.7892
+  paired delta rms=0.8880 peak=-5.8841 at midpoint x=1394 y=919
+registered 7/7 transitions. Symmetric bilinear midpoint, no exterior samples.
+same pixels before warp beauty rms=0.93651
+registered beauty	n=1699068	mean=0.00239	rms=0.76916	abs_p95=1.6624	abs_p99=2.5087	abs_p999=4.0981	abs_max=10.4765	ge2=39737	ge5=592
+same pixels before warp baseOnly rms=0.93377
+registered baseOnly	n=1699068	mean=0.00214	rms=0.76743	abs_p95=1.6619	abs_p99=2.5031	abs_p999=4.0282	abs_max=10.6845	ge2=39821	ge5=489
+delta(beauty-baseOnly)	n=1699068	mean=0.00025	rms=0.90216	abs_p95=1.8712	abs_p99=2.6795	abs_p999=3.7108	abs_max=7.3691	ge2=61418	ge5=71
+mean_square beauty=0.591603 baseOnly=0.588944 difference=0.813897 cross=-0.811237

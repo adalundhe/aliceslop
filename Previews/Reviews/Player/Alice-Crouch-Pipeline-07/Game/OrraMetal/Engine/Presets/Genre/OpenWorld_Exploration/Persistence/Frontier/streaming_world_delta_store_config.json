@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_cells": 16384,
+  "initial_cell_capacity": 256,
+  "compression_codec": "lz4",
+  "quick_load_budget_ms": 35
+}

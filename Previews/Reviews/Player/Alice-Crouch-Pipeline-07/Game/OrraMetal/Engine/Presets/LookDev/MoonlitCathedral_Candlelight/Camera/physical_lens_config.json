@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "full_frame_36x24",
+    "base_iso": 1600.0,
+    "dynamic_range_stops": 16.5
+  },
+  "optics": {
+    "focal_length_mm": 28.0,
+    "aperture_fstop": 1.4,
+    "iris_blade_count": 11,
+    "natural_vignette_strength": 0.68,
+    "iso": 1600.0,
+    "exposure_bias_ev": -0.2
+  }
+}

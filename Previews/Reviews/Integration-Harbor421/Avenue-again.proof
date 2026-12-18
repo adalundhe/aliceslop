@@ -1,0 +1,4 @@
+Saint Orra build dcdd39bd4abc0e45d7730a3ccd629d9328451e822dab9cc3e735f091f8879e9c shot c8192efdd9ec77571ab070f23a83e16d64a5881885694d34d4085d892abeee81 take 5735afcb56de28b61ae3074ed71c06ce2cb4b499bc093e91608ef3134d835b3a
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--play-tape": "78e65fba572433234c89d34011acd24a01d8f6a0183b7ecc01bffc944485fdc5", "--rays": "software", "--width": 1280}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  110 assets
+Movie SHA-256 6b06348986875d4d333229c0550ba5bf533f44ae9b49ef4370d41e8e9fe76f12
+/Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-Harbor421/Avenue-again.mp4  1280 × 720 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.02436

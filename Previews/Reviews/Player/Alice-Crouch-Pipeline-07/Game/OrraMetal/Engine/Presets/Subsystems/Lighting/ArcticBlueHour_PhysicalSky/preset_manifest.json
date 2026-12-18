@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Lighting/ArcticBlueHour_PhysicalSky",
+  "category": "Subsystems",
+  "domain": "Lighting",
+  "title": "Arctic Blue-Hour Ozone Physical Sky",
+  "summary": "High-latitude twilight atmosphere with 2.2x Chappuis ozone absorption, ultra-clear 0.45 Mie turbidity, 384x216 sky-view LUT, 128px live IBL cubemap, and icy water caustics.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "sky",
+    "atmosphere",
+    "blue-hour",
+    "arctic",
+    "ozone",
+    "ibl"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "Render/Lighting/spectral_caustics_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (48-step sky raymarch + 128px IBL + 512px caustics)",
+    "memory_impact": "low (+sky LUT & cubemap mip chain)",
+    "notes": "Produces authentic deep cobalt twilight gradients and crisp cool skylight reflection probes."
+  }
+}

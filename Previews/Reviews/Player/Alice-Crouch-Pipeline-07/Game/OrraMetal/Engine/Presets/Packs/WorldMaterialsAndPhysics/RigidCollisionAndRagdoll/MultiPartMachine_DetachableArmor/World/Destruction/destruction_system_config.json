@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "style": {
+    "debris_velocity_scale": 1.45,
+    "angular_spin_scale": 1.75
+  },
+  "debris_budget": {
+    "max_active_rigid_islands": 128
+  }
+}

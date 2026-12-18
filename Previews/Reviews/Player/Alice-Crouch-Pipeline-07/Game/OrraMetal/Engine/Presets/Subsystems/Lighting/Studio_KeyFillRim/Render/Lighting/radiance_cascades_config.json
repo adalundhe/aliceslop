@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "multi_bounce_gain": 0.82,
+  "enable_bilinear_fix": true,
+  "enable_multi_bounce": true
+}

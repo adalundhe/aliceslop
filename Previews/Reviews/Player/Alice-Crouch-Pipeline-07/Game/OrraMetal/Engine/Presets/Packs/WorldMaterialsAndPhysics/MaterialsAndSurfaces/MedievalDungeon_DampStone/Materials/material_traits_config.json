@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "synthesis": {
+    "washburn_skin_depth_m": 0.024,
+    "acoustic_wet_mute_scale": 0.42
+  }
+}

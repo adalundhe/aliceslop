@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "max_iterations": 180,
+  "coarse_start_iterations": 48,
+  "initial_damping": 0.002,
+  "min_damping": 1e-08,
+  "max_damping": 10000000.0,
+  "finite_diff_step": 1e-05,
+  "target_rmse": 0.0002,
+  "convergence_rel_tol": 1e-07,
+  "thin_film_accept_ratio": 0.92,
+  "parallel_chunk_count": 128,
+  "energy_audit_theta_steps": 24,
+  "energy_audit_phi_steps": 48,
+  "enable_thin_film_search": true
+}

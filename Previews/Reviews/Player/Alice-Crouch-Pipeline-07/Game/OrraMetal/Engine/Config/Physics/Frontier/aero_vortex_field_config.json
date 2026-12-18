@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "max_vortex_particles": 4096,
+  "max_shockwaves": 32,
+  "air_density_kg_m3": 1.225,
+  "air_kinematic_viscosity_m2_s": 0.000015,
+  "eddy_viscosity_m2_s": 0.008,
+  "speed_of_sound_mps": 343.0,
+  "min_core_radius_m": 0.04,
+  "max_core_radius_m": 2.5,
+  "vortex_stretching_scale": 1.0,
+  "vortex_decay_rate_per_s": 0.18,
+  "curl_noise_amplitude_mps": 0.35,
+  "curl_noise_frequency_inv_m": 0.85,
+  "curl_noise_time_scale": 0.6,
+  "friedlander_decay_b": 1.6,
+  "shock_reference_radius_m": 1.0,
+  "sword_shed_circulation_coeff": 0.42,
+  "body_shed_circulation_coeff": 0.28,
+  "stylize_vortex_gain": 1.0,
+  "stylize_shockwave_exaggeration": 1.0,
+  "stylize_curl_turbulence_scale": 1.0
+}

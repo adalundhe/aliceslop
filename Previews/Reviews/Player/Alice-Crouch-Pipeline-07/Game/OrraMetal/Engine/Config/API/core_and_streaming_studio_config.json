@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "default_entity_reserve": 1024,
+  "default_relocatable_heap_mib": 16,
+  "default_frame_arena_kib": 256,
+  "enable_parallel_scheduler": true,
+  "enable_all_core_team": true,
+  "enable_streaming_engine": true,
+  "enable_save_journal": true,
+  "enable_delta_store": true,
+  "enable_replay_recorder": true,
+  "enable_encrypted_transport": true,
+  "enable_graph_debugger": true,
+  "default_streaming_budget_ms": 1.5,
+  "default_world_seed": 1337
+}

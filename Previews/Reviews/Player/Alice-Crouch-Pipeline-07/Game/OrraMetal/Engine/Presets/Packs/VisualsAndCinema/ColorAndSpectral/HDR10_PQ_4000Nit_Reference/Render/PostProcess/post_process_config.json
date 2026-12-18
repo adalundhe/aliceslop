@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "composite": {
+    "tone_mapper_mode": 1,
+    "color_space_mode": 2,
+    "edr_headroom": 16.0
+  }
+}

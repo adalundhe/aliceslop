@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "coverage": 0.88,
+  "precipitation": 0.28,
+  "cloud_type": 0.22,
+  "cloud_bottom_m": 950.0,
+  "cloud_top_m": 3400.0,
+  "silver_lining_boost": 0.35,
+  "aerial_horizon_color": [
+    0.62,
+    0.69,
+    0.76
+  ]
+}

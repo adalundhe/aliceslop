@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "weather": {
+    "overcast": 0.94,
+    "wetness": 0.55,
+    "overcast_tint": [
+      0.68,
+      0.72,
+      0.78
+    ],
+    "ambient_scale": 0.82,
+    "glossy_sky_gain": 0.55
+  }
+}

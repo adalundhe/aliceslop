@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "sample_rate_hz": 48000,
+  "fft_block_size": 256,
+  "max_ir_seconds": 2.0,
+  "max_partitions": 384,
+  "crossfade_samples": 512,
+  "convolution_wet_gain": 1.0,
+  "convolution_dry_gain": 0.0,
+  "max_vocal_voices": 16,
+  "formant_count": 5,
+  "default_fundamental_hz": 175.0,
+  "exertion_pitch_boost_hz": 45.0,
+  "fatigue_jitter_ratio": 0.018,
+  "aspiration_noise_gain": 0.42,
+  "lip_radiation_coeff": 0.94,
+  "param_slew_time_ms": 8.0,
+  "vocal_master_gain": 0.85
+}

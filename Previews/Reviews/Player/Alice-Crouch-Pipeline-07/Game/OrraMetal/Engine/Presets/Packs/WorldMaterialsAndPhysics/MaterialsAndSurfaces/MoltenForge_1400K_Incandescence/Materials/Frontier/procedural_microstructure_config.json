@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "close_footprint_mm": 0.16,
+  "far_footprint_mm": 16.0,
+  "glint_gain_scale": 1.45
+}

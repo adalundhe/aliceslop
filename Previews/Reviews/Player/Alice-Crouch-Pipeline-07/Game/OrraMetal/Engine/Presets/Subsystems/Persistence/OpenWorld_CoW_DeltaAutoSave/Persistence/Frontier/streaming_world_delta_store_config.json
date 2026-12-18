@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_cells": 16384,
+  "initial_cell_capacity": 256,
+  "compression_codec": "lz4",
+  "max_migration_hops": 64,
+  "max_fields_per_entity": 256,
+  "max_entity_record_bytes": 131072,
+  "cow_snapshot_budget_us": 30,
+  "quick_load_budget_ms": 35
+}

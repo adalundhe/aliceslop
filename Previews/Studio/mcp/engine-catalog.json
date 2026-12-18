@@ -1,0 +1,542 @@
+{
+  "game": {
+    "running": true,
+    "catalog": "live",
+    "about": {
+      "engine": "OrraMetal",
+      "game": "Saint Orra",
+      "pid": 60886,
+      "root": "/Users/adalundhe/Projects/aliceslop",
+      "socket": "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Remote/engine.sock"
+    }
+  },
+  "methods": [
+    {
+      "name": "camera.get",
+      "summary": "Reads the orbit camera: yaw and pitch in radians, zoom, and whether it is in the close portrait framing.",
+      "access": "read",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "camera.set",
+      "summary": "Moves the orbit camera. Give only the fields to change. The camera always orbits the player; there is no free camera.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {
+          "portrait": {
+            "type": "boolean",
+            "description": "Switch between the close portrait and the travel framing. This resets yaw, pitch and zoom, so it is applied first."
+          },
+          "yaw": {
+            "type": "number",
+            "minimum": -1000,
+            "maximum": 1000,
+            "description": "Heading in radians."
+          },
+          "pitch": {
+            "type": "number",
+            "minimum": -0.72,
+            "maximum": 0.98,
+            "description": "Elevation in radians."
+          },
+          "zoom": {
+            "type": "number",
+            "minimum": -0.65,
+            "maximum": 1.75,
+            "description": "Boom length. Below 0.5 is portrait."
+          },
+          "cut": {
+            "type": "boolean",
+            "description": "Treat the move as a hard cut, which resets temporal history."
+          }
+        },
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "engine.quit",
+      "summary": "Ends the session cleanly, as the Escape key does.",
+      "access": "destructive",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "engine.status",
+      "summary": "Reports the running game: tick count, place, session kind, whether it is paused, recording or drawing, frame rate and drawable size. Start here.",
+      "access": "read",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "frame.capture",
+      "summary": "Saves the next drawn frame as a full-size PNG and returns its path, size, frame number and tick. Only the most recent few captures are kept.",
+      "access": "read",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "frame.stats",
+      "summary": "Reports frame pacing since launch: frames submitted, presented and dropped, the spread of display intervals and GPU times in milliseconds, and peak memory.",
+      "access": "read",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "input.move",
+      "summary": "Pushes the movement stick, through the input queue. Forward and side run from -1 to 1 relative to the camera. With a duration the stick returns to rest afterwards; without one it stays until changed or released.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {
+          "forward": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Away from the camera is positive."
+          },
+          "side": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "To the camera's right is positive."
+          },
+          "sprint": {
+            "type": "boolean",
+            "description": "Hold the sprint control as well."
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60,
+            "description": "How long to hold. Leave out to hold until changed."
+          }
+        },
+        "required": [
+          "forward",
+          "side"
+        ],
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "input.press",
+      "summary": "Presses a player action through the same input queue the keyboard uses, so it lands on the command tape. With no duration it is a tap; with one the control is held for that long.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "jump",
+              "dash",
+              "parry",
+              "focus",
+              "answer",
+              "sprint",
+              "crouch",
+              "traverse",
+              "stow",
+              "roll",
+              "step",
+              "cut",
+              "backCut",
+              "sweep",
+              "lunge",
+              "point",
+              "guardLeft",
+              "guardRight"
+            ],
+            "description": "Which control to press."
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30,
+            "description": "How long to hold it. Leave out for a tap."
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "input.release",
+      "summary": "Lets go of every held control and centres the stick.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "player.get",
+      "summary": "Reads the player character: position in centimetres, heading, speed, support, the actions in their committed phase, and the exertion model (burst, legs, oxygen, lactate and so on, each 0 to 1).",
+      "access": "read",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "render.get",
+      "summary": "Reads the picture settings that can change while running: exposure, the diagnostic view, and which views this launch can show.",
+      "access": "read",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "render.set",
+      "summary": "Changes exposure or the diagnostic view. Neither affects the simulation. A view that needs inspection pipelines is only available when the game was launched with --inspect.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {
+          "stops": {
+            "type": "number",
+            "minimum": -12,
+            "maximum": 12,
+            "description": "Exposure in stops from the default."
+          },
+          "compensation": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 16,
+            "description": "Exposure as the raw multiplier."
+          },
+          "view": {
+            "type": "string",
+            "description": "A view name from render.get, such as beauty or depth."
+          }
+        },
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "rpc.clients",
+      "summary": "Lists the attached clients.",
+      "access": "read",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "rpc.describe",
+      "summary": "Lists every method and topic with its schema, plus facts about this host.",
+      "access": "read",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "rpc.hello",
+      "summary": "Names the calling client so other clients can see who is attached.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Short product name."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "editor",
+              "agent",
+              "tool",
+              "test"
+            ],
+            "description": "What sort of client this is."
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Client version."
+          }
+        },
+        "required": [
+          "name",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "rpc.ping",
+      "summary": "Answers from the host's main loop, so a reply proves it is turning.",
+      "access": "read",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "rpc.subscribe",
+      "summary": "Starts sending the named topics to the calling client.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Topic names from rpc.describe."
+          }
+        },
+        "required": [
+          "topics"
+        ],
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "rpc.unsubscribe",
+      "summary": "Stops sending the named topics to the calling client.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Topic names from rpc.describe."
+          }
+        },
+        "required": [
+          "topics"
+        ],
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "sim.pause",
+      "summary": "Stops simulation ticks. Frames keep drawing and the camera can still be moved. Held keys are let go.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "sim.resume",
+      "summary": "Lets simulation ticks run again in real time.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "sim.step",
+      "summary": "Runs an exact number of 120 Hz simulation ticks and pauses again, pausing first if needed. Ticks run no faster than real time, so 120 ticks take about a second. Replies once they have run.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {
+          "ticks": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1200,
+            "description": "How many ticks to run. 120 is one second."
+          }
+        },
+        "required": [
+          "ticks"
+        ],
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "studio.open",
+      "summary": "Loads the Studio panels into the game window, if they are not already there.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "world.actors",
+      "summary": "Lists the characters currently present near the player: the cast of witnesses and the apparitions, each with its instance number, position, heading and action.",
+      "access": "read",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "world.goto",
+      "summary": "Moves the player to a place from world.places. Only a review session allows it, and not while a recording is running.",
+      "access": "write",
+      "params": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "The place number from world.places."
+          }
+        },
+        "required": [
+          "place"
+        ],
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "world.here",
+      "summary": "Reads where the player is and the weather there: rain, sleet, snow, fog and wetness from 0 to 1, wind in metres per second, air temperature, daylight, storm strength and shelter.",
+      "access": "read",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    {
+      "name": "world.places",
+      "summary": "Lists the named places and encounter sites the player can be moved to in a review session.",
+      "access": "read",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {}
+    }
+  ],
+  "topics": [
+    {
+      "name": "rpc.clients",
+      "summary": "Sent when a client joins, leaves or names itself.",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "clients": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "clients"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rpc.activity",
+      "summary": "Sent after each call another client makes, with who called what.",
+      "payload": {
+        "type": "object",
+        "properties": {
+          "client": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "micros": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "client",
+          "name",
+          "kind",
+          "method",
+          "ok",
+          "micros"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "frame.tick",
+      "summary": "Sent about ten times a second while frames are drawn.",
+      "payload": {
+        "description": "frame, ticks, framesPerSecond and paused."
+      }
+    },
+    {
+      "name": "sim.state",
+      "summary": "Sent when the simulation pauses, resumes or finishes a step.",
+      "payload": {
+        "description": "paused and ticks."
+      }
+    }
+  ]
+}

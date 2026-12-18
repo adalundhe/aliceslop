@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "max_pack_size": 8,
+  "max_invalidated_zones": 8,
+  "default_max_speed_cmps": 460.0,
+  "block_scale": 0.35,
+  "resist_at": 0.60,
+  "form_floor": 0.25,
+  "leg_floor": 0.25,
+  "core_floor": 0.25,
+  "arm_floor": 0.20,
+  "default_lateral_cm": 45.0,
+  "default_range_cm": 180.0,
+  "default_stamina": 80,
+  "impact_threat_delta": 0.45,
+  "impact_stamina_cost": 15,
+  "min_stamina_after_impact": 5,
+  "detached_stamina": 10,
+  "strike_base_impulse_ns": 25.0,
+  "strike_impulse_arg_scale": 0.5
+}

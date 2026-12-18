@@ -1,0 +1,4 @@
+116 GPU submissions totaling 6537.159 ms, 0 invalid and 0 failed. The seam test reports startup IO only. Overlap possible.
+Stock Metal IO cumulative startup submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 31.832046 ms (overlap possible)
+Worst street reprojection p95 0.00337 px over 20 crossings
+Worst actor reprojection p95 0.02607 px over five draws

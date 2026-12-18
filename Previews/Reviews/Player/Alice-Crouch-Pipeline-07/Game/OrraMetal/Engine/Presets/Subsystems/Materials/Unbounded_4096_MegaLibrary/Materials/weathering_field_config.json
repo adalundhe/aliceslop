@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_gpu_surfaces": 262144,
+  "allow_unbounded_gpu_growth": true
+}

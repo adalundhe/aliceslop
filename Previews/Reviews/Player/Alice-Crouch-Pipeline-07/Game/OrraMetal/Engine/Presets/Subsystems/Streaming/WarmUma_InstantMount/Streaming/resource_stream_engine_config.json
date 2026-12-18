@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "asset_heap_bytes": 2147483648,
+  "decode_scratch_bytes": 134217728,
+  "max_resident_assets": 65536,
+  "max_zones": 4096,
+  "default_load_radius_cm": 32000.0,
+  "hysteresis_band_cm": 16000.0,
+  "prediction_lead_sec": 2.0,
+  "min_zone_residency_frames": 300,
+  "texture_pool": {
+    "max_textures": 16384,
+    "max_feedback_items": 65536,
+    "tail_max_dim": 256,
+    "tail_heap_bytes": 268435456,
+    "high_mip_pool_bytes": 4294967296,
+    "max_io_bytes_per_frame": 268435456,
+    "max_loads_per_frame": 64,
+    "hysteresis_frames": 240,
+    "eviction_hysteresis_margin": 0.35
+  },
+  "shader_streamer": {
+    "max_concurrent_compiles": 32,
+    "max_submits_per_tick": 32,
+    "maximize_concurrent_compilation": true,
+    "auto_populate_archive": true
+  },
+  "frame_budget": {
+    "max_asset_heap_bytes": 2147483648,
+    "max_asset_bytes_per_frame": 134217728,
+    "max_asset_mounts_per_frame": 32,
+    "max_texture_io_bytes_per_frame": 268435456,
+    "max_texture_loads_per_frame": 64,
+    "max_pso_submits_per_frame": 32,
+    "defrag_bytes_per_frame": 4194304
+  }
+}

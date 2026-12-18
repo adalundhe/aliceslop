@@ -1,0 +1,69 @@
+Startup GPU submissions 1 sum 0.748 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.748 ms, invalid 0, failed 0
+Glass archive opened 0 in 0.000 ms, saved 0 in 0.000 ms
+Session registry 21 modules, 3 presets, scene 1280 x 720, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Stills SHA-256 1f665ad7b1377e72eb0a80b1547523db1013fde9f26160cf6343c7e4c9ce7587
+Physics pack CPU excl buffer wait n=8 mean 0.0323 ms p50/p95 histogram 0.02/0.12 ms (5.12 ms cap) peak 0.1103 ms tick 0
+Physics render page wait n=8 mean 0.0006 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0007 ms tick 0
+Offline GPU submissions 8 sum 197.376 ms (overlap possible), render 8/197.376 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Startup GPU submissions 1 sum 0.851 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.851 ms, invalid 0, failed 0
+Glass archive opened 0 in 0.000 ms, saved 0 in 0.000 ms
+Session registry 21 modules, 3 presets, scene 1280 x 720, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Stills SHA-256 cd01814337ccb1b8c68b4ca298c15f5d9fc4889971981a15f91cca0fc62baf56
+Physics pack CPU excl buffer wait n=8 mean 0.0285 ms p50/p95 histogram 0.02/0.10 ms (5.12 ms cap) peak 0.0983 ms tick 0
+Physics render page wait n=8 mean 0.0005 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0007 ms tick 0
+Offline GPU submissions 8 sum 197.353 ms (overlap possible), render 8/197.353 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Startup GPU submissions 1 sum 0.924 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.924 ms, invalid 0, failed 0
+Glass archive opened 0 in 0.000 ms, saved 0 in 0.000 ms
+Session registry 21 modules, 3 presets, scene 1280 x 720, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Stills SHA-256 c70bba1403f0d3f9495dcd5aa694b548027764fcfc0ba51e7d4a3822a1c173d4
+Physics tick CPU n=158 mean 0.4256 ms p50/p95 histogram 0.41/0.58 ms (5.12 ms cap) peak 1.8062 ms tick 0
+Physics pack CPU excl buffer wait n=80 mean 0.0596 ms p50/p95 histogram 0.06/0.10 ms (5.12 ms cap) peak 0.2275 ms tick 0
+Physics render page wait n=80 mean 0.0003 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0008 ms tick 132
+Offline GPU submissions 80 sum 1762.616 ms (overlap possible), render 80/1762.616 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Startup GPU submissions 1 sum 0.578 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.578 ms, invalid 0, failed 0
+Glass archive opened 0 in 0.000 ms, saved 0 in 0.000 ms
+Session registry 21 modules, 3 presets, scene 1280 x 720, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Stills SHA-256 1d476e9731d3e6151f57221bdc3f2f55cd6cba9ab9486366824521cd51905c8c
+Physics pack CPU excl buffer wait n=8 mean 0.0459 ms p50/p95 histogram 0.03/0.21 ms (5.12 ms cap) peak 0.2041 ms tick 0
+Physics render page wait n=8 mean 0.0005 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0007 ms tick 0
+Offline GPU submissions 8 sum 217.757 ms (overlap possible), render 8/217.757 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Startup GPU submissions 1 sum 0.868 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.868 ms, invalid 0, failed 0
+Glass archive opened 0 in 0.000 ms, saved 0 in 0.000 ms
+Session registry 21 modules, 3 presets, scene 1280 x 720, 1 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Stills SHA-256 e3f8fff17262fe4f2cdcedbed8d2a8eaebc1be584ced33ded7dff5c9ba829418
+Physics pack CPU excl buffer wait n=8 mean 0.0265 ms p50/p95 histogram 0.02/0.08 ms (5.12 ms cap) peak 0.0793 ms tick 0
+Physics render page wait n=8 mean 0.0004 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0005 ms tick 0
+Offline GPU submissions 8 sum 176.289 ms (overlap possible), render 8/176.289 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Startup GPU submissions 1 sum 0.874 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.874 ms, invalid 0, failed 0
+Glass archive opened 0 in 0.005 ms, saved 1 in 265.055 ms
+Session registry 21 modules, 3 presets, scene 1280 x 720, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Stills SHA-256 481bf04595e407edd1b56a31211bd96a106288eecd93700c7c4c0cd2d1a03b5b
+Physics pack CPU excl buffer wait n=8 mean 0.0348 ms p50/p95 histogram 0.02/0.14 ms (5.12 ms cap) peak 0.1316 ms tick 0
+Physics render page wait n=8 mean 0.0004 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0005 ms tick 0
+Offline GPU submissions 8 sum 219.135 ms (overlap possible), render 8/219.135 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Startup GPU submissions 1 sum 0.894 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.894 ms, invalid 0, failed 0
+Glass archive opened 1 in 3.090 ms, saved 0 in 0.000 ms
+Session registry 21 modules, 3 presets, scene 1280 x 720, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Stills SHA-256 a1d6d757f8bb29a966c96e951438b961f72fe9cf5f8d2ea93ca35594b84b9d6f
+Physics tick CPU n=158 mean 0.4735 ms p50/p95 histogram 0.49/0.62 ms (5.12 ms cap) peak 0.6790 ms tick 50
+Physics pack CPU excl buffer wait n=80 mean 0.0653 ms p50/p95 histogram 0.07/0.12 ms (5.12 ms cap) peak 0.1798 ms tick 0
+Physics render page wait n=80 mean 0.0005 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0080 ms tick 114
+Offline GPU submissions 80 sum 1982.186 ms (overlap possible), render 80/1982.186 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Startup GPU submissions 1 sum 1.028 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.028 ms, invalid 0, failed 0
+Glass archive opened 1 in 3.494 ms, saved 0 in 0.000 ms
+Session registry 21 modules, 3 presets, scene 3840 x 2160, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Stills SHA-256 f551f8b9a356509a5ca9e1c1cca66c7ab18af6fe110b23827f6a5b741ed1220d
+Physics pack CPU excl buffer wait n=8 mean 0.0328 ms p50/p95 histogram 0.02/0.11 ms (5.12 ms cap) peak 0.1055 ms tick 0
+Physics render page wait n=8 mean 0.0005 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0012 ms tick 0
+Offline GPU submissions 8 sum 397.197 ms (overlap possible), render 8/397.197 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Startup GPU submissions 1 sum 0.917 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.917 ms, invalid 0, failed 0
+Glass archive opened 1 in 12.906 ms, saved 0 in 0.000 ms
+Session registry 21 modules, 3 presets, scene 1280 x 720, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Physics tick CPU n=360 mean 0.4130 ms p50/p95 histogram 0.41/0.52 ms (5.12 ms cap) peak 0.5935 ms tick 199
+Physics pack CPU excl buffer wait n=82 mean 0.0756 ms p50/p95 histogram 0.08/0.11 ms (5.12 ms cap) peak 0.1694 ms tick 309
+Physics render page wait n=82 mean 0.0003 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0008 ms tick 72
+Window GPU submissions 82 sum 2011.808 ms (overlap possible), render 82/2011.808 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+Physics tick CPU n=360 mean 0.4190 ms p50/p95 histogram 0.42/0.54 ms (5.12 ms cap) peak 0.6336 ms tick 276
+Physics pack CPU excl buffer wait n=180 mean 0.0704 ms p50/p95 histogram 0.08/0.10 ms (5.12 ms cap) peak 0.1305 ms tick 2
+Physics render page wait n=180 mean 0.0003 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0009 ms tick 196
+Offline GPU submissions 180 sum 4294.381 ms (overlap possible), render 180/4294.381 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0

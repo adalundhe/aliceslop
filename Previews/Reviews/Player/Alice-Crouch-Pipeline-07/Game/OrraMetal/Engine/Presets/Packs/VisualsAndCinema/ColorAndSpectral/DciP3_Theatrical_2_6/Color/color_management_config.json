@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_working_space": "dci_p3_d63",
+  "default_adaptation_method": "cat16",
+  "enable_aces_rgc": true
+}

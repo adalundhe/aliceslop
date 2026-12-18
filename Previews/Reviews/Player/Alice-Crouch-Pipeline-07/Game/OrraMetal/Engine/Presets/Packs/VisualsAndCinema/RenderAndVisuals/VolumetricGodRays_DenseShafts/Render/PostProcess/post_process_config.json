@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "fog": {
+    "near_cm": 30.0,
+    "far_cm": 18000.0,
+    "base_density": 0.034,
+    "height_falloff": 0.035,
+    "anisotropy_g": 0.86,
+    "sun_intensity": 6.5,
+    "ambient_intensity": 0.16
+  }
+}

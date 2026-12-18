@@ -1,0 +1,15 @@
+ALL ORRAMETAL STREAMING ENGINE TESTS & M5 MAX BENCHMARKS PASSED.
+before passed
+      p50 = 0.484 ms (min = 0.483 ms, p99 = 0.529 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.025 ms | Bokeh=0.050 ms || Ghosts=0.068 ms || Halation=0.008 ms | Composite=0.351 ms
+after passed
+Prefilter impulse 16/16 diagonal 16/16 flat 8/8 HDR 8/8 GPU 1 submission 0.005625 ms
+      p50 = 0.486 ms (min = 0.485 ms, p99 = 0.526 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.026 ms | Bokeh=0.050 ms || Ghosts=0.053 ms || Halation=0.008 ms | Composite=0.351 ms
+after2 passed
+Prefilter impulse 16/16 diagonal 16/16 flat 8/8 HDR 8/8 GPU 1 submission 0.005333 ms
+      p50 = 0.486 ms (min = 0.485 ms, p99 = 0.486 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.026 ms | Bokeh=0.050 ms || Ghosts=0.052 ms || Halation=0.008 ms | Composite=0.394 ms
+before2 passed
+      p50 = 0.485 ms (min = 0.484 ms, p99 = 0.527 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.026 ms | Bokeh=0.050 ms || Ghosts=0.052 ms || Halation=0.008 ms | Composite=0.350 ms

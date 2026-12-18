@@ -1,0 +1,22 @@
+{
+  "Game/Characters/Nell/Glass.metal": [
+    "192f4dcf7910ecc8d1e982b445e0b11ded4d5a7539b965b7810d9052b3c00417",
+    "6a2221f483679de0badf07a439d18c5ead2d59b8866a839778c3a5ca545542bf"
+  ],
+  "Game/City/Paving.metal": [
+    "967f6ca6e1a9f9abef67914930d02f03bbf93bdb373186ebb1da7e3e193dade4",
+    "885611f64966ecccae34e7ea3d68b46069517d90641c5baadd0ff62d88142262"
+  ],
+  "Game/Lighting/Rays/StreetRays.metal": [
+    "c5de005f264d63af0a1b17a98cd3d962261f42470d25ab2d5580310cf8e51e2e",
+    "2eae1b2a1507a2eaccc12845fd950cfd833990433447074e1a37a171aae25464"
+  ],
+  "Game/Lighting/Weather/Deposit.metal": [
+    "2bfbc1fe133ca375413c5b9567705da07fef562a456052ddd69bfb2cb8fa4eec",
+    "bd4e3d61943130e3f871fa44fbde571305aa567801c90f701487c30ccfa9399c"
+  ],
+  "tests/RayTraceTest.mm": [
+    "baedde7c7b6d34a3e4697c9f537739f19c328036bd3f7c2623a7637b5070f59e",
+    "af3e9ecbdb2652e64e281ac57b0c00412e60a7852f5a48be92cb4f8e47e4bacb"
+  ]
+}

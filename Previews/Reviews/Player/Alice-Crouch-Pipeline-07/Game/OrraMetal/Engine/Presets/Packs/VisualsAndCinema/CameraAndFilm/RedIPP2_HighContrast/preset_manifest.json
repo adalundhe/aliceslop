@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/RedIPP2_HighContrast",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "RED VistaVision IPP2 High Contrast",
+  "summary": "Large-format 37.72x25.17mm VistaVision global-shutter sensor with REDWideGamutRGB color space, crisp IPP2 high-contrast output transform, apochromatic glass, and razor-clean shadows.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "red",
+    "ipp2",
+    "vistavision",
+    "high-contrast",
+    "digital-cinema"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json",
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (clean digital IPP2 rolloff without halation)",
+    "memory_impact": "negligible",
+    "notes": "Modern ultra-sharp action-cinema look with rich specular micro-detail and punchy dark-frame clarity."
+  }
+}

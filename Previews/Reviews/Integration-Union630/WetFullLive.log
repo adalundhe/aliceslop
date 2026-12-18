@@ -1,0 +1,157 @@
+Worker team 18 threads, barrier spin 20 us, task scheduler 18 threads
+Light atlas 1311516 bytes, SHA-256 de74e1db30f0ae15936e0eb26b8b5721c69ba95d9ccc88d39a507025ada00b80
+Hydraulic package 2 resident districts, 1114256 archive bytes mapped, 0 additional mapped, 0 heap bytes, 28816 registry and metadata bytes
+Reflection and transmission backend software
+Reflection interval 1..4500 cm, wet 1, scene queries 1
+Hybrid reflections enabled=1 software=1 hardware=0 steps=32 sampling=2 filter=3
+Paving film 0.0450000018 flow RMS 0.180000007 at 0.800000012 m/s
+4x MSAA, 8-phase temporal sampling, dynamic direct light and static diffuse bounce
+Startup GPU submissions 1 sum 0.882 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.882 ms, invalid 0, failed 0
+NTF5: 136635 distinct sites, 1102383 active corrective links, neutral fields 0 and 13 baked
+NLF2 17969 fitted sites, 17969 submitted, 17969 material frames
+Labial fit 27029 sites, 23 shared facets, maximum 0.19061 mm
+NY01 40653 + OF01 26230 sites, NC01/NC02 95735 rows
+NB02 f8fc915e 141324 fitted lower corners
+SF01 1024380 corners, 20 garment cuts, packed range 3fffff
+Couching 50647 fitted ORR2 sites
+Silk facing 810 sites rebound, 5991 layer supports
+Dress 21 cuts, 343203 bound sites, 1863/2284 active guides, 7102 constraints, 889 sewn spans
+Bound 74973 pressure sites in 1765 patches
+Jewelry: 135 links, 5 mounts, 3718 NY01 sites, 166 contact tracks, 4534 pinned comb triangles
+Face: 1705553 links, 1685461 bent normals, 29817176 bytes GPU
+NS01 1704 sites, 3360 triangles. Linear red 0.0669 to 0.7121
+NH01 89465 + 89465 sites, 189846 split, 47336 HC01, 134090 NG01 displacement and normal fields
+NP01 material 11: 565758 / 565758 corners
+NP01 material 13: 406038 / 406038 corners
+NP01 material 14: 71232 / 71232 corners
+NP01 material 5: 19194 / 19194 corners
+NP01 material 12: 88704 / 88704 corners
+Nell: 823632 vertices 1205480 triangles, 260712 active rows x 192
+Facial strands 570 brow shafts of 192 triangles, 17805 cheek and jaw roots
+Fine hair 1167 shafts, 48796 knots on fitted follicles
+Brow bindings 13680 sites, 437760 bytes
+Sewn trim 7725 ties, 40500 vertices, 425258 bytes
+Nell fitted hands 189846 corners, 47336 skin and nail corners, 9459052 static and 3029504 scratch GPU bytes
+Nell poses 823632 sites and reorients 526979 using 3058427 indexed edges
+Trim 5712→22848 faces, 0 plies, 7948 displacement samples, min area ratio 0.3600 peak 0.340 mm
+Trim 5292→21168 faces, 0 plies, 7302 displacement samples, min area ratio 0.7460 peak 0.428 mm
+Trim 14952→326256 faces, 273 plies, 57532 displacement samples, min area ratio 0.3000 peak 0.280 mm
+Trim 2020→42688 faces, 4 plies, 8550 displacement samples, min area ratio 0.6508 peak 0.280 mm
+Nell 3 material spans, 323932 complexion triangles
+Ray receiver 1085031 sites including 261399 ornaments, 1590464 triangles, stride 3 V4
+Groom 5891222 knots, 111486 dye runs, 190302880 bytes with pigments
+Temple 84491 paths, 429223 mobile optical samples
+Hair 1103 guides, 31640 stations, 4052 fine roots, 29639768 bytes of bindings and poses
+Saint Orra cast: 21 models, 1371608 distinct vertices, 2188706 triangles
+Procession: 36 apparitions, 5834679 triangles
+Bound baked collision surfaces, 29938944 + 7838328 bytes
+Street light grid 128 side budget, 512 cm pitch, 0.001953125 per cm, 9008 words
+Baked district 10000 2500 from 3072 paths/fixture
+District 1 at 10000 2500: 110 active, 122.16 MiB mesh upload, 126.61 ms host
+Stream CPU ms district 1 tick 0 misses 110 terrain 58.3248 capture 3.8069 bind 34.8792 service 0.0238 rays 11.9352 skyline 11.9119 solve 3.5181 atlas 2.2101 total 126.6100
+Hydraulic district 10000 2500 cm, 14101 mapped samples, 13 placed openings, fitted order 8
+Apple M5 Max | startup 7.51s | hair 11552710 triangles (wide 2897612) | cast 2188706 | city 939767 | 2351.8 MiB Metal
+Saint Orra build 5da9d15572eff79dbd9fdd3f0398dbbb98dd5d05c82819e8f47dfa623b316d07 shot 9474adfde36f07a6cfc182a72b5e36ee0448c934f912340e82bbd9f6a10163b8
+Session registry 38 modules, 5 presets, scene 1920 x 1080, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Display state NSWindowDidChangeScreenNotification after 0 submitted, app active 0 window visible 0 exposed 0 miniaturized 0 screen attached 1 active 1 asleep 0
+Display state NSApplicationDidBecomeActiveNotification after 0 submitted, app active 1 window visible 1 exposed 0 miniaturized 0 screen attached 1 active 1 asleep 0
+Display state NSWindowDidChangeOcclusionStateNotification after 0 submitted, app active 1 window visible 1 exposed 1 miniaturized 0 screen attached 1 active 1 asleep 0
+Hybrid data 960 x 540 traces, 518400 misses, 12910592 resident, 10685360 scratch, 4241408 refit bytes
+Glass archive opened 1 in 11.686 ms, saved 0 in 0.000 ms
+ShaderPipelineStreamer 46 render 37 compute, 0 reused, 83 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+Shadow maps gas 3072/3072 moon 2048 window 1536 near 768/768, storm on demand 1536 px
+Display state begin after 0 submitted, app active 1 window visible 1 exposed 1 miniaturized 0 screen attached 1 active 1 asleep 0
+Live drawable 1920 x 1080, native rendering, target 60 Hz, floor 30 Hz
+Optics 15 reaches, 1 media, 1 windows. First 1153178350093598724 T 293.1500 K p 101325.0 Pa rho 998.20715 kg/m3 n 1.33298671 origin 10000 2500 reach -1401.0 -4939.0 -1023.900 cm
+Liquid surfaces 68 resident, 15 active, 53 at authored fill
+Surface lobes mask 1023 cloth sheen 1
+Camera exposure 0.008333333768 seconds, 180 deg at 60 Hz
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Hybrid frame 0 active 267135 screen 46361 rays 220774 hits 211457 environment 9317 overflow 0 moving 7267 panes 31454
+Hybrid frame 1 active 267055 screen 46465 rays 220590 hits 211342 environment 9248 overflow 0 moving 7381 panes 31344
+Display state NSWindowDidChangeScreenNotification after 3 submitted, app active 1 window visible 1 exposed 1 miniaturized 0 screen attached 1 active 1 asleep 0
+Hybrid frame 2 active 270298 screen 46226 rays 224072 hits 214705 environment 9367 overflow 0 moving 7474 panes 31949
+Hybrid frame 3 active 312595 screen 46885 rays 265710 hits 254514 environment 11196 overflow 0 moving 8703 panes 42800
+Hybrid frame 4 active 373964 screen 31044 rays 342920 hits 328778 environment 14142 overflow 0 moving 9250 panes 64079
+Storm shadow allocated 1536 px
+Hybrid frame 5 active 482065 screen 2023 rays 480042 hits 459819 environment 20223 overflow 0 moving 12852 panes 76867
+Hybrid frame 6 active 484737 screen 485 rays 484252 hits 459327 environment 24925 overflow 0 moving 13409 panes 88861
+Hybrid frame 7 active 486732 screen 4744 rays 481988 hits 453939 environment 28049 overflow 0 moving 14167 panes 85975
+Hybrid frame 8 active 484710 screen 1026 rays 483684 hits 452156 environment 31528 overflow 0 moving 12866 panes 84989
+Hybrid frame 9 active 487789 screen 2377 rays 485412 hits 451015 environment 34397 overflow 0 moving 14684 panes 82601
+Hybrid frame 10 active 490308 screen 4928 rays 485380 hits 450010 environment 35370 overflow 0 moving 12029 panes 82439
+Hybrid frame 11 active 487329 screen 4488 rays 482841 hits 448459 environment 34382 overflow 0 moving 13971 panes 79151
+Hybrid frame 12 active 491155 screen 2931 rays 488224 hits 453690 environment 34534 overflow 0 moving 12843 panes 80831
+Hybrid frame 13 active 486064 screen 5010 rays 481054 hits 447768 environment 33286 overflow 0 moving 13784 panes 77910
+Hybrid frame 14 active 490814 screen 4542 rays 486272 hits 452365 environment 33907 overflow 0 moving 11853 panes 77480
+Hybrid frame 15 active 486646 screen 5378 rays 481268 hits 448320 environment 32948 overflow 0 moving 14007 panes 75060
+Hybrid frame 16 active 489924 screen 3017 rays 486907 hits 454137 environment 32770 overflow 0 moving 13628 panes 74748
+Hybrid frame 17 active 486191 screen 4746 rays 481445 hits 449053 environment 32392 overflow 0 moving 14064 panes 74104
+Hybrid frame 18 active 488795 screen 4237 rays 484558 hits 451715 environment 32843 overflow 0 moving 13253 panes 75952
+Hybrid frame 19 active 486083 screen 5794 rays 480289 hits 447731 environment 32558 overflow 0 moving 14136 panes 77457
+Hybrid frame 20 active 488127 screen 3735 rays 484392 hits 451036 environment 33356 overflow 0 moving 13881 panes 79357
+Hybrid frame 21 active 487165 screen 4025 rays 483140 hits 450165 environment 32975 overflow 0 moving 14063 panes 81233
+Hybrid frame 22 active 487249 screen 4541 rays 482708 hits 449772 environment 32936 overflow 0 moving 14135 panes 80403
+Hybrid frame 23 active 489973 screen 5041 rays 484932 hits 450958 environment 33974 overflow 0 moving 11458 panes 82044
+Hybrid frame 24 active 491546 screen 4935 rays 486611 hits 452380 environment 34231 overflow 0 moving 11057 panes 82680
+Hybrid frame 25 active 492293 screen 4752 rays 487541 hits 453268 environment 34273 overflow 0 moving 10876 panes 82864
+Hybrid frame 26 active 492146 screen 4858 rays 487288 hits 453022 environment 34266 overflow 0 moving 10802 panes 82885
+Player route requests 000 committed 000 hip 77.4..84.9 cm speed 118.0 cm/s end 10434.99 2911.08 0.00
+Display state end after 28 submitted, app active 1 window visible 1 exposed 1 miniaturized 0 screen attached 1 active 1 asleep 0
+Live audio 467968 stereo frames, 1 spatial commands, peak 0.06942818, errors 0
+Hybrid frame 27 active 492129 screen 4867 rays 487262 hits 452969 environment 34293 overflow 0 moving 10769 panes 82574
+Live time 9.778s, memory 7284.6 MiB process, 2964.7 MiB Metal
+Physics atmosphere peak 2336 moving blocks
+Physics outlets 4 hot, 8064 carrier births, 6636 peak, 1830 contacts, 0 refused, 0 lifted, kg entered/declined/retained/retired 0.773745576 0.000000000 0.000317091 0.159919837 and cooled 465997.528107 J
+Catchments 11429.104 m2 initial 6.948507905 m3 + 0.480022376 direct + 0.017639898 routed, stored 7.232737722 shed 0.209647280 departed 0.000000000 evaporated 0.002767261 balance -1.73194791842e-13
+Roof flight 8829 peak 8704 accepted 0 deferred 15789 breaks 748 sprays 0 limited, 0.209647280 m3 accepted 0.096019539 airborne 0.002429693 film 0.000366335 channel 0.017639898 roof 0.068872771 other 0.024319044 departed 0.000085355 spray 0.240458651 J of 63.609687799 balance 2.77555756156e-17
+Moving supports patches 410 pairs 0 held 0 swept 4.09459718237e-05 displaced 4.09459544802e-05 extracted 0 admitted 0 m3 work 0.0998272271 shear 0.000339658036 launch 0 J reaction 3.746977e-05 0.0003352407 0 Ns
+Paving m3 initial 9.768034840 received 2.767124148 runoff 0.002429693 stored 12.530962711 mobile 11.463140130 pores 0.634645502 coat 0.433177078 change 0.002045810 evaporated 0.000423154 percolated 0.000000000 drained 0.008248627 overflow 0.000000000 departed 0.000000000 ejected 0.000000000 balance 0.000000000000 shear 0 0.000000000 J
+Physics tick CPU n=720 mean 9.4789 ms p50/p95 histogram 1.45/5.12 ms (5.12 ms cap) peak 74.7543 ms tick 31
+Physics pack CPU excl buffer wait n=28 mean 3.0390 ms p50/p95 histogram 2.91/4.97 ms (5.12 ms cap) peak 5.2349 ms tick 0
+Physics render page wait n=28 mean 0.0003 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0006 ms tick 4
+Physics scene 693 static, 165 driven, 207 linked, 0 peak free, 0 released, 21612 births, 2035 peak active particles, 18074 solid and 1497 water contacts, 0 refused releases, 0 denied emissions, 9155 peak fluid words
+Camera cover diverted 0 of 0 approaching drops
+Camera glass taps 0, arrival capacity loss 0
+Camera cover 0 impacts, 0 merges, 0 exits, 0 overflow, 0 retained. Water mm3 in 0.00000 held 0.00000 evaporated 0.00000 out 0.00000. 0 wet pictures peak 0 caps, stamp 2a41fb53e2bb3f21
+Window host SaintOrra.DrawFrame n=28 inclusive ms sum 9608.378 p50 392.205 p95 433.916 max 440.583
+Window host SaintOrra.Tick n=720 inclusive ms sum 8974.933 p50 4.466 p95 70.961 max 77.499
+Window host Saint Orra scene setup n=1 inclusive ms sum 7985.215 p50 7985.215 p95 7985.215 max 7985.215
+Window host Contacts and world n=720 inclusive ms sum 6836.795 p50 1.460 p95 67.973 max 74.766
+Window host Physics.World.Step n=720 inclusive ms sum 6823.751 p50 1.441 p95 67.957 max 74.752
+Window host Physics.Street.Step n=720 inclusive ms sum 5838.333 p50 0.006 p95 66.373 max 73.543
+Window host Physics.Street.Exchange n=90 inclusive ms sum 3210.033 p50 36.094 p95 37.421 max 38.711
+Window host Steering and rig n=720 inclusive ms sum 2104.888 p50 2.905 p95 3.419 max 4.064
+Window host Physics.Street.Carriers n=90 inclusive ms sum 1143.303 p50 13.008 p95 15.024 max 25.859
+Window host Physics.Street.Flux n=90 inclusive ms sum 716.619 p50 7.867 p95 8.934 max 9.712
+Window host SaintOrra.Render n=28 inclusive ms sum 618.847 p50 21.212 p95 28.186 max 29.917
+Window host Physics.Street.Pressure n=90 inclusive ms sum 360.615 p50 4.000 p95 4.736 max 5.253
+Window host Physics.Air.Traces n=720 inclusive ms sum 315.381 p50 0.477 p95 0.665 max 1.105
+Window host Physics.Fluid.Step n=720 inclusive ms sum 202.137 p50 0.276 p95 0.344 max 0.393
+Window host Physics.Street.Setup n=90 inclusive ms sum 193.579 p50 2.179 p95 2.306 max 2.734
+Window host Physics.Particles.Step n=720 inclusive ms sum 108.084 p50 0.149 p95 0.170 max 0.214
+Window host Acquire drawable n=28 inclusive ms sum 2.285 p50 0.037 p95 0.306 max 0.718
+Window host Lighting.HybridReflections.Encode n=28 inclusive ms sum 1.872 p50 0.054 p95 0.068 max 0.420
+Window host Physics.Street.Merge n=90 inclusive ms sum 0.137 p50 0.002 p95 0.002 max 0.002
+Window host samples retained 6413 of 6413
+Window submitted 28, completed 28, failed 0, presented 26, missing drawable 0
+Presentation dropped 2, invalid 0, nonmonotonic 0, reordered 0, expired 0, late 0, recovered after gaps 0, pending 0, resumes 0. GPU invalid 0, pending 0
+Peak samples at submission, process 7426.4 MiB (28 valid), Metal 2964.7 MiB
+Presentation intervals n=25 median 399.999 ms p95 441.665 ms p99 449.998 ms. Lifetime n=25 over 1/60 s 25 peak 449.998 ms at frame 25 tick 641
+Presentation intervals p99.9 449.998 ms. Lifetime over 1/30 s 25 of 25
+Window GPU submissions 28 sum 799.290 ms (overlap possible), render 28/799.290 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+GPU command durations n=28 median 27.362 ms p95 40.117 ms p99 56.384 ms. Lifetime n=28 over 1/60 s 28 peak 56.384 ms at frame 1 tick 0
+GPU command durations p99.9 56.384 ms. Lifetime over 1/30 s 2 of 28
+Presented motion starts at tick 9, repeats 0, regressions 0. Largest step 30 ticks at frame 6, longest hold 449.998 ms at frame 25, peak clock drift 3637.468 ms at frame 28
+Window evidence complete, continuous 30 Hz floor unproven or missed, continuous 60 Hz budget unproven or missed
+Physics layers 376 occupied, 0 storage refusals, 0 peak off page, 0.0000000 J, 0.000317091 kg retained, 0.000000000 kg scoured
+Physics surface selection 376 peak outside guarded lens, 0 peak in-view overflow
+Physics visible charts 0 peak, 0 index entries, 0 peak unbound
+Surface grants 530 town 0 linked 0 released, 154 merged 365 partial. Returned 874 no adhesion 0 local full 0 no family 0 no target 0 invalid. Storage refused 0 material 0 kg 0 J and 0 work records
+Surface all packets 1404 incidents 530 captures, accepted 0.000317090908519 of 0.00168975693247 kg and 43.5516488035 of 243.315301785 J
+Surface carrier Ash 830 incidents 381 captures, accepted 0.000174990309238 of 0.000697426456154 kg and 11.2645092869 of 44.7259029659 J
+Surface carrier Soot 70 incidents 1 captures, accepted 1.7994395278e-07 of 4.15435706307e-05 kg and 0.000341558711698 of 0.211480715026 J
+Surface carrier Ember 504 incidents 148 captures, accepted 0.000141920655328 of 0.000950786905689 kg and 32.2867979579 of 198.377918104 J
+Surface receiver Limestone 1133 incidents 431 captures, accepted 0.000240355182154 of 0.00130475324201 kg and 9.81168709713 of 75.4757203652 J
+Surface receiver Iron 237 incidents 98 captures, accepted 7.65557824124e-05 of 0.000371400513859 kg and 33.7396201477 of 167.704708453 J
+Surface receiver Wood 34 incidents 1 captures, accepted 1.7994395278e-07 of 1.36031766046e-05 kg and 0.000341558711698 of 0.134872966042 J

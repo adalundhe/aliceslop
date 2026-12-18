@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "scapulohumeral_ratio": 2.0,
+  "ellipsoid_newton_iters": 12,
+  "max_arch_compression_cm": 1.05,
+  "windlass_arch_lift_cm": 0.72,
+  "max_demi_pointe_deg": 82.0,
+  "max_toe_splay_deg": 15.0
+}

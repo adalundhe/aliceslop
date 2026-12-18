@@ -1,0 +1,38 @@
+{
+  "Game/Environment/SurveyWeight.h": [
+    null,
+    "797a504fa7482fb4ab7c4332f231504d55da45d1ebf36e916049b209cc6e3bf5"
+  ],
+  "Game/Environment/StreetTriangles.hpp": [
+    "1a384a05413b8cb1359bde56490184fb2e3b5800e83e348c61d85e105502ad76",
+    "5ce6c0dc607e645434c706058347bf8b4a84509b17fea23e544272b6ddae58c7"
+  ],
+  "Game/Environment/WaterSkin.hpp": [
+    "320339be1cdb363c7fe0cfe91ce77211aa8656f4993982ca70f154c90c396c80",
+    "ef51816d7402da5de69e64806a6661bfc8e34aaa4c18d377a76496324627addb"
+  ],
+  "Makefile": [
+    "1a699877f075f5d4d7a82ce6d6b6368b30a242e14b0244fb70b55cdd05c52600",
+    "101e6f24a73e7087e772526441cd3c417f425ccdd4a0b81e42ce7cc7056f39ca"
+  ],
+  "Game/City/Paving.metal": [
+    "885611f64966ecccae34e7ea3d68b46069517d90641c5baadd0ff62d88142262",
+    "287805365e4c812cecb5ac641cd0dae1f9af46f2e3cf4f3268149225b94c13b9"
+  ],
+  "Game/Lighting/Weather/Deposit.metal": [
+    "bd4e3d61943130e3f871fa44fbde571305aa567801c90f701487c30ccfa9399c",
+    "d8f68e6da4f99a9d1e267f9fed1fe38180cb9857f49172dfa3677a4f157eba1e"
+  ],
+  "Game/Lighting/Rays/StreetRays.metal": [
+    "2eae1b2a1507a2eaccc12845fd950cfd833990433447074e1a37a171aae25464",
+    "a29014716efc0ff83d7fe2a67b72222f8069e967493b4bf69ab34aec1d6ac980"
+  ],
+  "Game/Characters/Nell/Glass.metal": [
+    "6a2221f483679de0badf07a439d18c5ead2d59b8866a839778c3a5ca545542bf",
+    "71e1e2fa20d3145091cd16f8ff851e451a0018923348c6e3618a60c7e7f755cd"
+  ],
+  "tests/RayTraceTest.mm": [
+    "af3e9ecbdb2652e64e281ac57b0c00412e60a7852f5a48be92cb4f8e47e4bacb",
+    "612d977debd1d55ea3f6c17779ef787dcdaa058b59e0afb283e87425b64536cd"
+  ]
+}

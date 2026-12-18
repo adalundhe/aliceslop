@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "max_smellers": 512,
+  "max_puffs": 2048,
+  "base_diffusivity_m2_s": 0.12,
+  "wind_turbulence_diffusivity": 0.08,
+  "ground_trail_advection_scale": 0.04,
+  "ground_trail_diffusivity_scale": 0.25,
+  "base_decay_per_sec": 0.06,
+  "rain_washout_multiplier": 6.5,
+  "humidity_persistence_boost": 1.6,
+  "smoke_buoyancy_mps": 0.35,
+  "cross_desensitization_gain": 3.5,
+  "upwind_anemotaxis_weight": 0.55,
+  "min_concentration_cutoff": 0.002,
+  "parallel_min_smellers": 32
+}

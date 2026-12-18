@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "default_display_target": "apple_xdr_edr",
+  "default_tonemapper": "aces_2_0",
+  "sdr_reference_white_nits": 100.0,
+  "xdr_peak_nits": 1600.0,
+  "enable_aces_rgc_pre_grade": true,
+  "enable_3d_lut": true,
+  "scope_width": 512,
+  "scope_height": 512,
+  "cie_scope_resolution": 512,
+  "max_cube_lut_dim": 256
+}

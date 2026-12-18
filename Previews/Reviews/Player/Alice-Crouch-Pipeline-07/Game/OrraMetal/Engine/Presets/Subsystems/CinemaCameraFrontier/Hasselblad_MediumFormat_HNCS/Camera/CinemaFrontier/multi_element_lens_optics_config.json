@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "optics": {
+    "default_prescription": "hasselblad_hc_80mm_f2_8_apodized",
+    "bokeh_character": "apodized_gaussian",
+    "aperture_fstop": 2.8,
+    "iris_blade_count": 9,
+    "iris_blade_curvature": 0.65,
+    "loca_strength": 0.35,
+    "cats_eye_strength": 0.45,
+    "natural_vignette_strength": 0.32
+  },
+  "ghosts_and_glare": {
+    "ghost_intensity": 0.35,
+    "veiling_glare_strength": 0.06,
+    "enable_anamorphic_streaks": false
+  }
+}

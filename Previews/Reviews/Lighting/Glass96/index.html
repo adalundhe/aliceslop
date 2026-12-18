@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saint Orra · Rain on glass</title>
+<style>
+:root{color-scheme:dark;--ink:#f0eee8;--paper:#11191a;--card:#182224;--hair:#364246;--dim:#b0bfbd;--sea:#9dd7c9;--gold:#efbb78;--bg:#0a1012;--code:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.46 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1620px;padding:18px clamp(14px,3.2vw,52px) 32px;margin:auto}
+header,nav,.line,.row,.head,.scrub,.buttons,.filter,.pair{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;border-bottom:1px solid var(--hair);padding:0 0 15px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font:400 clamp(28px,3.3vw,48px)/1.05 Georgia,serif;letter-spacing:-1.3px}h2{font:400 24px/1.15 Georgia,serif}
+.label,dt,.tag{font:11px/1.4 var(--code);text-transform:uppercase;letter-spacing:.105em;color:var(--dim)}
+.label{color:var(--sea)}.tag{display:inline-block;border:1px solid #65543e;color:var(--gold);border-radius:4px;padding:6px 10px}
+nav{gap:18px;flex-wrap:wrap;padding:13px 0 15px}button,select{font:inherit;color:var(--ink);background:#1f2c2f;cursor:pointer;appearance:none;border:1px solid #405055;border-radius:5px;padding:8px 12px}
+button:hover:not(:disabled){background:#334448}button:disabled{opacity:.39;cursor:default}button[aria-pressed=true],button[aria-current=true]{background:var(--sea);color:#071f19;border-color:var(--sea)}
+button[aria-pressed=true]:hover:not(:disabled){background:#bdeadd}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav button{padding:7px 0;border:0;background:none;color:var(--dim);border-radius:0;border-bottom:2px solid transparent}nav button[aria-current=true],nav button:hover:not(:disabled){background:none;color:var(--sea);border-bottom-color:var(--sea)}
+nav small{font:12px var(--code);margin-right:5px;opacity:.76}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(272px,324px);gap:20px;align-items:start}
+.screen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#040808;box-shadow:0 0 0 1px #324144;border-radius:5px}
+video{width:100%;height:100%;position:absolute;top:0;left:0;display:block;object-fit:contain;pointer-events:none}
+#compare{clip-path:inset(0 0 0 var(--wipe,50%))}
+.screen:fullscreen{height:100vh;background:black}
+#divider{position:absolute;width:1px;top:0;bottom:0;left:var(--wipe,50%);background:#f6f4e2;box-shadow:0 0 2px black}
+.screen.busy:after{position:absolute;inset:auto 16px 16px;padding:6px 12px;color:white;background:#081614d9;border-radius:4px;content:'Matching the two frames…'}
+[hidden]{display:none!important}
+.buttons{flex-wrap:wrap;justify-content:space-between;margin:13px 0 0}
+.row{flex-wrap:wrap;gap:6px}
+.buttons button,.pair button{font-size:13px;padding:7px 10px}
+#play{min-width:83px;background:var(--sea);color:#071f19;border-color:var(--sea);font-weight:600}
+.position{font:12px/1.3 var(--code);color:var(--dim);margin-left:6px}
+.scrub{gap:8px;position:relative;margin:8px 0 0;padding:0;height:39px}
+input[type=range]{cursor:pointer;accent-color:var(--sea);width:100%;margin:0}
+#frame{height:24px;position:absolute;left:0;bottom:0}
+#taps{position:absolute;top:0;left:7px;width:calc(100% - 14px);height:23px}
+#hits{color:var(--gold)}
+.line{justify-content:space-between;font-size:12px;color:var(--dim);gap:4px}
+#splitTools{padding-top:10px;font-size:12px;color:var(--dim)}.pair>span{white-space:nowrap}#wipe{min-width:40px}
+aside{display:grid;gap:12px}
+.panel{background:var(--paper);border:1px solid #2b393b;padding:17px 18px;border-radius:8px}
+.head{justify-content:space-between;margin:0 0 9px}.small,aside p,summary{font-size:13px;color:var(--dim)}
+aside p{margin-top:8px}aside strong{font:400 32px/1 var(--code);letter-spacing:-1.7px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:11px 0 10px;border-block:1px solid var(--hair);margin:16px 0 11px}
+.metrics small{display:block;color:var(--dim);font-size:12px;margin-top:2px}.metrics strong:first-child{color:var(--ink)}
+#meter{color:var(--gold)}
+#tracks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px}#tracks button{padding:8px;font-size:13px}
+select{font-size:13px;background:#233236 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M1 2 L6 7 L11 2' fill='none' stroke='white'/%3E%3C/svg%3E") no-repeat right 12px center;padding:8px 30px 8px 10px;width:100%}
+label[for=trial]{display:block;margin:14px 0 5px}
+dl{display:grid;grid-template-columns:auto 1fr;row-gap:5px;margin:10px 0}dt{font-size:10px}dd{text-align:right;font:12px var(--code);margin:0}a{color:var(--sea);text-underline-offset:3px}
+footer{padding-top:18px;margin-top:18px;border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr 1fr;gap:26px;font-size:13px;color:var(--dim)}
+footer p{max-width:72ch}footer b{color:var(--ink);font-weight:500}.fine{font-size:12px;color:var(--dim)}
+#warning{margin-top:10px;color:var(--gold)}
+@media(max-width:1030px){.grid{grid-template-columns:minmax(0,1fr) 272px;gap:13px}main{padding:12px}nav{gap:12px}.panel{padding:13px}}
+@media(max-width:845px){.grid{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}#details{grid-column:1/-1}.buttons{gap:7px}.buttons button{padding:8px}.head{flex-wrap:wrap}nav small{display:none}footer{grid-template-columns:1fr;gap:10px}}
+@media(max-width:560px){body{font-size:14px}aside{grid-template-columns:1fr}.line{flex-wrap:wrap}.tag{display:none}nav{justify-content:start;gap:10px}.position{margin-left:1px}.buttons button{font-size:12px}.row{gap:4px}#play{min-width:64px}}
+@media(min-width:846px) and (max-height:870px){
+ main{padding-top:10px}h1{font-size:30px}header{padding:0 0 9px}nav{padding:5px 0 9px}nav button{padding:5px 0}.grid{grid-template-columns:minmax(0,1fr) minmax(260px,310px);gap:16px}
+ .screen{max-height:calc(100vh - 250px);max-width:calc((100vh - 250px) * 16 / 9);margin:auto}section[aria-label=Playback]{width:100%;max-width:calc((100vh - 250px) * 16 / 9);justify-self:center}
+ .panel{padding:12px 15px}aside{gap:10px}.metrics{margin-top:10px;padding:7px 0}aside p{margin-top:6px}h2{font-size:21px}aside strong{font-size:25px}#tracks{margin-top:8px}.buttons{margin-top:10px}.scrub{margin-top:5px;height:32px}
+ #taps{height:19px}#splitTools{padding-top:6px}#splitTools input{height:20px}#details{padding:12px 15px}dl{margin:6px 0}#choice label{margin-top:9px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="label">Saint Orra &nbsp; / &nbsp; Lighting studies &nbsp; · &nbsp; 96</p><h1>Rain on glass</h1></div>
+<span class="tag">Work in progress &nbsp;·&nbsp; native 4K &nbsp; / &nbsp; 60 Hz</span>
+</header>
+<nav aria-label="Recordings">
+<button data-scene="Lens96" aria-current="true"><small>01</small> Into the rain</button>
+<button data-scene="D60-Walk"><small>02</small> Bell Street</button>
+<button data-scene="V61-Mantle"><small>03</small> Vault</button>
+<button data-scene="V61-Turns"><small>04</small> Turning</button>
+</nav>
+<div class="grid">
+<section aria-label="Playback">
+<div class="screen" id="stage">
+<video id="film" playsinline muted preload="auto" aria-label="Native recording"></video>
+<video id="compare" playsinline muted preload="auto" hidden aria-label="Lens image bypassed"></video>
+<div id="divider" hidden></div></div>
+<div class="pair" id="splitTools" hidden><span>Wet glass</span><input type="range" id="wipe" min="0" max="100" value="50" step=".2" aria-label="Compare glass at this frame"><span>Image bypass</span></div>
+<div class="buttons">
+<div class="row">
+<button id="play">Play</button><button id="back" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button><button id="reset" title="Return to the first frame">Start</button>
+<span class="position" id="time"></span></div>
+<div class="row">
+<button id="split" aria-pressed="false">Compare frame</button>
+<button id="expand">Full size</button></div>
+</div>
+<div class="scrub"><canvas id="taps" width="1800" height="50" aria-hidden="true"></canvas><input id="frame" type="range" min="0" max="131" value="0" step="1" aria-label="Frame"></div>
+<div class="line"><span id="hits"></span><span id="clock"></span></div>
+<div id="warning" role="status"></div>
+</section>
+<aside>
+<section class="panel" id="description">
+<div class="head"><h2 id="name">Quayside</h2><span class="label" id="duration"></span></div>
+<p id="note"></p>
+<div class="metrics"><div><strong id="meter"></strong><small>impacts so far</small></div><div><strong id="retained"></strong><small>beads at end</small></div></div>
+<p id="balance"></p>
+</section>
+<section class="panel">
+<div class="head"><h2>Listen</h2><span class="label">48 kHz · stereo</span></div>
+<div id="tracks">
+<button data-track="mute" aria-pressed="true">Muted</button><button data-track="film">Film mix</button>
+<button data-track="street">Without hits</button><button data-track="tap">Hits alone</button>
+</div>
+<div id="choice"><label class="label" for="trial">Impact study</label>
+<select id="trial"><option value="tap">Recorded response</option><option value="hot">Higher mount gain</option><option value="A">A · Broad pressure pulse</option><option value="B">B · Two-stage pulse</option><option value="C">C · Short pressure pulse</option></select></div>
+<p id="explain"></p>
+</section>
+<section class="panel" id="details">
+<div class="head"><span class="label">Native source</span><a class="fine" href="receipt.json">Receipts</a></div>
+<dl><dt>Build</dt><dd id="build"></dd><dt>GPU median / p95</dt><dd id="gpu"></dd><dt>Timing</dt><dd id="timing"></dd></dl>
+<p class="small" id="source"></p>
+</section>
+</aside>
+</div>
+<footer>
+<p><b>What to look for.</b> Pause the first walk at the flash and move the divider across the rail and roof. The comparison bypasses only the image made by the water on the filter. Both takes keep the storm, camera, contacts and sound. Use the arrow keys for individual pictures and the space bar to play at normal speed.</p>
+<p><b>What to listen for.</b> Gold bars mark the arrival of drops on the glass. Their height follows the recorded normal impulse. The uncompressed listener studies replay the same events. Nearby impacts can overlap. No loudness normalization. The older vault and turn are controls for rain with a dry filter. These export timings do not measure live presentation.</p>
+</footer>
+</main>
+<script src="records.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

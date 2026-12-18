@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/CalmHarbor_SwellOcean",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Calm Harbor Beaufort 2-3 Glassy Evening Swell",
+  "summary": "Sheltered marina and lagoon water: gentle 4.5 m/s breeze over 25 km fetch, long aligned glassy swells (6.5 alignment, 0.55 low choppiness), capillary short-wave damping, minimal whitecaps, serene boat docking roll damping, and clean 20 cm harbor wake ripples.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "fluids",
+    "ocean",
+    "harbor",
+    "calm",
+    "swell",
+    "jonswap"
+  ],
+  "overridden_modules": [
+    "Physics/Fluids/Frontier/ocean_spectrum_coupler_config.json",
+    "Physics/Fluids/fluid_gas_compute_config.json",
+    "Physics/Rigid/Frontier/mesh_sdf_buoyancy_collider_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (2x 256x256 FFT cascades + light SWE wake strip)",
+    "memory_impact": "low",
+    "notes": "Ideal for docks, calm twilight reflections, and gentle rowboat traversal; pairs with CumulusFairWeather_Nubis."
+  }
+}

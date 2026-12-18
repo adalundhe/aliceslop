@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "default_sweep_substeps": 12,
+  "default_input_buffer_sec": 0.25,
+  "default_max_stride_stretch": 2.2,
+  "default_min_stride_scale": 0.4,
+  "default_max_warp_yaw_rate_rad_s": 22.0,
+  "default_max_warp_slope_deg": 68.0,
+  "default_max_warp_distance_cm": 480.0,
+  "default_min_contact_gap_cm": 45.0,
+  "default_hit_confirm_cancel_bonus_frames": 5.0,
+  "max_action_windows": 48,
+  "max_combo_branches_per_move": 28,
+  "max_moves_per_set": 128
+}

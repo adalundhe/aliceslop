@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "ies_lut_dim": 128,
+  "volumetric_raymarch_steps": 48,
+  "enable_barn_doors": true,
+  "enable_volumetric_gobos": true
+}

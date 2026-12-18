@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "solver": {
+    "default_global_damage_scale": 1.0,
+    "perfect_deflect_window_sec": 0.055,
+    "timed_parry_window_sec": 0.12
+  }
+}

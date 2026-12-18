@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "trigger_max_force_newtons": 5.0,
+  "initial_remap_profile_capacity": 32,
+  "initial_binding_capacity": 256,
+  "rapid_tap_default_hz": 6.0,
+  "hold_toggle_debounce_ms": 85.0
+}

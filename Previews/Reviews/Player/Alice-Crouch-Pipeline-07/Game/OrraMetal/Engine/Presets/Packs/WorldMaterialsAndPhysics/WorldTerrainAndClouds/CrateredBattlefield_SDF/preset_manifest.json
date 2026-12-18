@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/CrateredBattlefield_SDF",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Artillery-Cratered Battlefield Dynamic SDF Terrain",
+  "summary": "Live explosive cratering into deformable ground: crisp 18 cm volumetric SDF sculpting with sharp 16 cm blast rims across 4,096 active bricks, expanded 80 m terrain clipmap deformation window, fast 29 deg rim-scree collapse, reflective crater puddles, and 8,192-page persistent soil tracks.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "terrain",
+    "craters",
+    "battlefield",
+    "sdf",
+    "deformation",
+    "destruction"
+  ],
+  "overridden_modules": [
+    "Physics/Deformation/MultiScale/nested_deformation_clipmap_config.json",
+    "World/Terrain/Volumetric/terrain_svt_and_erosion_config.json",
+    "World/Terrain/Volumetric/volumetric_terrain_sdf_config.json",
+    "World/Terrain/terrain_clipmap_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (live SDF CSG boolean crater updates + 128-brick parallel chunks)",
+    "gpu_impact": "medium (24x clipmap tessellation + dynamic deformation window)",
+    "memory_impact": "medium (4096 SDF bricks + 8192 persistent deformation pages)",
+    "notes": "Stack with ThickMud_HighDragMpm, DenseBattlefieldSmoke_LongVdb, and ShockwaveBlast_Mach343_Aero."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/StarlitNewMoon_PitchBlack",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Starlit New Moon Pitch-Black Night",
+  "summary": "True astronomical dark-sky site at EV100 -4.8 with 0.008 nits airglow floor, ultra-clear 0.22 Mie atmosphere, deep negative fill, and -12 EV100 dark adaptation so handheld torches and lanterns command the frame.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "sky",
+    "night",
+    "new-moon",
+    "pitch-black",
+    "horror",
+    "stealth"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (standard night sky + minimal fog)",
+    "memory_impact": "negligible",
+    "notes": "Designed for genuine stealth darkness, horror flashlight tension, and campfire-driven visibility."
+  }
+}

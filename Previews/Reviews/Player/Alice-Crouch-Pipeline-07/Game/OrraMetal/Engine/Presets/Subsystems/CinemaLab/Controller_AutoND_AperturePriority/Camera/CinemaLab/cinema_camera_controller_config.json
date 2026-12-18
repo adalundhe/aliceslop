@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "camera": {
+    "sensor_format": "full_frame_36x24",
+    "focal_length_mm": 50.0,
+    "t_stop": 4.0,
+    "frame_rate_fps": 24.0,
+    "shutter_angle_deg": 180.0
+  },
+  "exposure_triangle": {
+    "mode": "aperture_priority_auto_nd",
+    "iso": 800.0,
+    "max_internal_nd_stops": 10.0
+  },
+  "look": {
+    "bokeh_style": "cooke_soap_bubble",
+    "iris_blades": 9,
+    "iris_blade_curvature": 0.55,
+    "default_emulsion": "kodak_vision3_500t_5219",
+    "film_blend_weight": 0.85,
+    "dof_max_coc_px": 18.0
+  }
+}

@@ -1,0 +1,12 @@
+one even tick missing rejected Missing samples
+odd data replaced by even rejected Missing or duplicate part
+swapped grip rejected Missing or duplicate part
+crossing rejected Triangle crossing at 0
+wrong side rejected Invalid margin at 0
+inconsistent scalar rejected Sample points disagree with margin
+one missing sign rejected Ungrounded margin at 0
+upper sign rejected Ungrounded margin at 0
+different vertical position rejected Footprint mismatch
+not finite rejected Invalid margin at 0
+cut off rejected Truncated
+11 inconsistent inputs rejected, source bytes preserved

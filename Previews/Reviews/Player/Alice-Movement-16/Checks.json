@@ -1,0 +1,166 @@
+{
+  "angles": "310 through 387. Entries give previous and revised, each in the order shield, sword, blade.",
+  "views": 134400,
+  "travel": {
+    "Forward": [
+      {
+        "rangeDeg": [
+          48.412,
+          35.178,
+          19.079
+        ],
+        "calibration": "35b0f4c0379a9543fa18af467bf6e81a35c100598b367a4ef9d8d54dcb0baf3d",
+        "rig": "1741738629fdf679387cfadceca7290d13f5f61194cbfb282f710adf3a5116e3"
+      },
+      {
+        "rangeDeg": [
+          12.754,
+          9.358,
+          8.325
+        ],
+        "calibration": "318890e3999e64c8f8ef0a7fd1d26fa98ee9d1061e512b61bd6cec1469811106",
+        "rig": "99cbfeeecffe90e74639b2ad301426af072db4381d71a1c71eda226e3d3af4b0"
+      }
+    ],
+    "Forward right": [
+      {
+        "rangeDeg": [
+          53.217,
+          51.929,
+          37.745
+        ],
+        "calibration": "f62a0ed7cef2427e1ce469dd5841d39629dbf7bc134830052ff33a6444837d4e",
+        "rig": "1741738629fdf679387cfadceca7290d13f5f61194cbfb282f710adf3a5116e3"
+      },
+      {
+        "rangeDeg": [
+          6.562,
+          8.629,
+          6.57
+        ],
+        "calibration": "cd9de5f76696575f50cc48bc4456738e6ad597718ea56cd8013b82bb2f921b5e",
+        "rig": "99cbfeeecffe90e74639b2ad301426af072db4381d71a1c71eda226e3d3af4b0"
+      }
+    ],
+    "Right": [
+      {
+        "rangeDeg": [
+          24.222,
+          20.207,
+          5.972
+        ],
+        "calibration": "a9aebe1b1cd6e9485c9312aa53c1da46cf5d694654dfba7c8eee001f7e388ae4",
+        "rig": "1741738629fdf679387cfadceca7290d13f5f61194cbfb282f710adf3a5116e3"
+      },
+      {
+        "rangeDeg": [
+          6.454,
+          6.81,
+          4.753
+        ],
+        "calibration": "095919867ecdd96b3ff5910407d7c2abd22c75071e09dc39e7e8338c63b80373",
+        "rig": "99cbfeeecffe90e74639b2ad301426af072db4381d71a1c71eda226e3d3af4b0"
+      }
+    ],
+    "Back right": [
+      {
+        "rangeDeg": [
+          47.671,
+          34.511,
+          18.77
+        ],
+        "calibration": "7bcbf02e487411c94a238476bb795107aea6738ea8b9041378a22af0004eaa2c",
+        "rig": "1741738629fdf679387cfadceca7290d13f5f61194cbfb282f710adf3a5116e3"
+      },
+      {
+        "rangeDeg": [
+          8.305,
+          10.914,
+          10.278
+        ],
+        "calibration": "7ad3578bd5e8328ed4c2ab8496ce9af636d3337b86660ab6b7ec162814ae5634",
+        "rig": "99cbfeeecffe90e74639b2ad301426af072db4381d71a1c71eda226e3d3af4b0"
+      }
+    ],
+    "Back": [
+      {
+        "rangeDeg": [
+          40.747,
+          40.325,
+          24.274
+        ],
+        "calibration": "cbee61a93b5e77d2358af8c5aefdd3f36cce4fc4bc905371802386f521fb9a91",
+        "rig": "1741738629fdf679387cfadceca7290d13f5f61194cbfb282f710adf3a5116e3"
+      },
+      {
+        "rangeDeg": [
+          14.053,
+          10.883,
+          10.925
+        ],
+        "calibration": "5b2b4ffbfba4bda9055186839f0bbba4aadb4f7d0ffff032202d6ce602457128",
+        "rig": "99cbfeeecffe90e74639b2ad301426af072db4381d71a1c71eda226e3d3af4b0"
+      }
+    ],
+    "Back left": [
+      {
+        "rangeDeg": [
+          39.01,
+          42.741,
+          25.963
+        ],
+        "calibration": "bf85d949e785c39ad1396abddba3d91ffcc69191e6dd48dfd63334b9c12ca296",
+        "rig": "1741738629fdf679387cfadceca7290d13f5f61194cbfb282f710adf3a5116e3"
+      },
+      {
+        "rangeDeg": [
+          6.811,
+          15.253,
+          10.965
+        ],
+        "calibration": "86175ade6a3d8ade02757529ef64bffd28241c3447c2a4fe025f204e326d024e",
+        "rig": "99cbfeeecffe90e74639b2ad301426af072db4381d71a1c71eda226e3d3af4b0"
+      }
+    ],
+    "Left": [
+      {
+        "rangeDeg": [
+          23.826,
+          23.367,
+          15.43
+        ],
+        "calibration": "a456d646ddd2ed73afc69201da0208f4df5d51e3fbd33e65a9953361ce56e77c",
+        "rig": "1741738629fdf679387cfadceca7290d13f5f61194cbfb282f710adf3a5116e3"
+      },
+      {
+        "rangeDeg": [
+          7.083,
+          6.883,
+          9.342
+        ],
+        "calibration": "19ca1066212e2f114d46e832f03f9ba09dcb3d0d735809e39591e96d36dc3f4d",
+        "rig": "99cbfeeecffe90e74639b2ad301426af072db4381d71a1c71eda226e3d3af4b0"
+      }
+    ],
+    "Forward left": [
+      {
+        "rangeDeg": [
+          43.561,
+          67.056,
+          46.725
+        ],
+        "calibration": "e70f15a0cfb941043cf4afbd996657e481160c7627b230bb7134bf2314d98d94",
+        "rig": "1741738629fdf679387cfadceca7290d13f5f61194cbfb282f710adf3a5116e3"
+      },
+      {
+        "rangeDeg": [
+          6.952,
+          9.431,
+          6.183
+        ],
+        "calibration": "de13bc1d55fec5bfed1e8b105fc69fe2d94fdd9a58737617da0ab68cd658c482",
+        "rig": "99cbfeeecffe90e74639b2ad301426af072db4381d71a1c71eda226e3d3af4b0"
+      }
+    ]
+  }
+}

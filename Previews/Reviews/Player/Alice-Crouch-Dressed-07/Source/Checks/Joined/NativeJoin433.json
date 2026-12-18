@@ -1,0 +1,78 @@
+{
+ "crouch-pace": {
+  "runs": [
+   [
+    0,
+    73
+   ],
+   [
+    95,
+    159
+   ],
+   [
+    1390,
+    1679
+   ]
+  ],
+  "samples": 1680,
+  "changed": 429,
+  "moving": 0,
+  "angle": [
+   11.327082,
+   53
+  ],
+  "shoulderCm": [
+   0.000122,
+   1402
+  ],
+  "chainMismatchDegrees": [
+   2e-06,
+   1444
+  ],
+  "wristLocalDegrees": [
+   2e-06,
+   1663
+  ],
+  "footSites": 36960,
+  "palettes": [
+   "3a55266bf0d5f80d0e02a1a077d8e4e2446fa8f1d0bd44f7fd4a11763d7c5434",
+   "0286b8a7f16a33f7f074d9f1b569d78fe097d0d6bc831a995611d37e9c825783"
+  ]
+ },
+ "stride-left": {
+  "runs": [
+   [
+    0,
+    309
+   ],
+   [
+    356,
+    839
+   ]
+  ],
+  "samples": 840,
+  "changed": 794,
+  "moving": 134,
+  "angle": [
+   16.241526,
+   415
+  ],
+  "shoulderCm": [
+   6.3e-05,
+   220
+  ],
+  "chainMismatchDegrees": [
+   2e-06,
+   471
+  ],
+  "wristLocalDegrees": [
+   2e-06,
+   703
+  ],
+  "footSites": 18480,
+  "palettes": [
+   "9e8e012e742f3212a93842a5eac1d2c2bd56684c95606ebf9dca1adb3d193f86",
+   "219dc47c8095fc19e20e1c25d7942d54a64f8ea3e785d56558e42fd14f33f6c9"
+  ]
+ }
+}

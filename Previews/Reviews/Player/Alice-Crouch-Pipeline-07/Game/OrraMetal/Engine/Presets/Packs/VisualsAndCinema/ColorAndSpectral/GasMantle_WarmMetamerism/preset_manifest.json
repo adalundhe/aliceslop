@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/ColorAndSpectral/GasMantle_WarmMetamerism",
+  "category": "Packs",
+  "domain": "ColorAndSpectral",
+  "title": "Welsbach Gas Mantle Warm Metamerism",
+  "summary": "Historical 19th-century Welsbach thoria-ceria gas mantle spectrum with 64-bin quadrature and 5-bounce spectral interreflection, lending brass and jade an eerie luminous warmth while muting scarlets.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "spectral",
+    "gas-mantle",
+    "welsbach",
+    "metamerism",
+    "victorian"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Color/spectral_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (24^3 spectral seed LUT build)",
+    "gpu_impact": "low-medium (64-bin 5-bounce spectral polish)",
+    "memory_impact": "low (+24^3 spectral seed LUT)",
+    "notes": "Pairs seamlessly with LightingAndSky/GaslightFog_Victorian for period-authentic night streets."
+  }
+}

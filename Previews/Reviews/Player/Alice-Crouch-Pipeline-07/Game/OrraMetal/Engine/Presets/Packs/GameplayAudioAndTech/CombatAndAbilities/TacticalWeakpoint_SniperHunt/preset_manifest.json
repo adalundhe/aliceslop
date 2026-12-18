@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CombatAndAbilities/TacticalWeakpoint_SniperHunt",
+  "category": "Packs",
+  "domain": "CombatAndAbilities",
+  "title": "Tactical Weakpoint — Precision Part-Break Hunt",
+  "summary": "Precision weakpoint hunting: 4.2x weakpoint multiplier against 86% armored body plating, 32 breakable parts per target with high-velocity 5.5 m/s part detachment, 24-substep swept hit accuracy, and tight 85 mm over-the-shoulder aim framing.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "combat",
+    "weakpoint",
+    "sniper",
+    "hunting",
+    "part-break",
+    "precision"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Combat/action_timeline_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/part_break_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (+0.3 ms for 24-substep swept queries & 512 part assemblies)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (~2 MiB for 512x32 breakable part assemblies)",
+    "notes": "Strongly rewards targeted weakpoint shots and stripping armor plates before committing to lethal strikes."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "max_meshlet_vertices": 64,
+  "max_meshlet_triangles": 124,
+  "max_assets": 0,
+  "max_meshlets": 0,
+  "max_dependencies": 0,
+  "max_mip_levels": 0,
+  "max_materials": 0,
+  "max_textures": 0,
+  "max_vertices_per_bundle": 0,
+  "section_alignment_bytes": 16,
+  "default_roughness": 0.5,
+  "default_metallic": 0.0,
+  "verify_checksum_on_open": true
+}

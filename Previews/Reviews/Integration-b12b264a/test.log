@@ -1,0 +1,27 @@
+[PASS] Phase 0: Strict Mirrored Configs loaded, negative controls & upward cap overrides verified
+[PASS] Phase 1: AtomicSaveJournal (NIST SHA-256, RFC 4231 HMAC, F_FULLFSYNC, Truncate/BitFlip/HMAC-Tamper/DualBackup recovery)
+[PASS] Phase 2: Field-Tagged Codec (v1->v2->v3 backward + BFS shortest-path + v4->v3 forward skipping unknown wireType)
+[PASS] Phase 3: 64-Cell Open-World (32,768 entities, 656 mutated): CoW p50=0.12 us, LZ4=20.64 KiB (384.4x smaller), 18T Quick-Load+Rehydrate=0.524 ms (100% bit-exact)
+[PASS] Phase 4: 1-Hour (216,000t @ 60 Hz) Replay Archive = 92.14 KiB (0.437 B/tick < 500 KiB), Max Scrub = 0.017 ms, Bisector pinpointed tick 142857 (Physics) in 18 probes (1.833 us)
+
+================================================================================
+ OrraMetal Frontier Persistence — Apple M5 Max (18C: 6S+12P) Roofline Scorecard
+================================================================================
+  Hybrid ARM64 CRC32 Throughput       : 87.45 GB/s
+  ARMv8 HW SHA-256 Throughput         : 3.10 GB/s (Portable: 0.35 GB/s, 8.80x HW speedup)
+  ARMv8 HW HMAC-SHA256 Throughput     : 3.20 GB/s
+  NVMe F_FULLFSYNC Atomic Commit      : p50=12.80 ms | p99=21.08 ms (32 KiB slot + dir sync)
+  Main-Thread CoW Snapshot Handoff    : p50=0.12 us | p99=0.50 us | max=1.04 us (budget < 50 us -> 0.00 ms hitch!)
+  64-Cell 18T Parallel Quick-Load     : p50=0.056 ms | p99=0.533 ms | 1T=0.087 ms | +32,768-ent Rehydrate=0.524 ms (budget < 50 ms)
+  1-Hour (216,000t @ 60Hz) Replay     : 92.14 KiB (0.437 B/tick vs 3,375 KiB raw) | Build=0.55 ms | Max Scrub=0.017 ms
+  Per-Subsystem CRC Desync Bisector   : 18 probes (<= 18) | 1.83 us
+--------------------------------------------------------------------------------
+  FOOTPRINT vs UE 5.9 (USaveGame / UDemoNetDriver):
+    64-Cell Save Disk (LZ4)           : 20.64 KiB  (LZFSE: 16.24 KiB) vs 16.0 MiB UE 5.9 -> 793.7x smaller! (vs 7.8 MiB naive dump: 384.4x)
+    64-Cell Delta Store RAM           : 103.67 KiB vs 48.0 MiB UE 5.9 -> 474.1x smaller!
+    1-Hour Replay Archive Disk        : 92.14 KiB vs 64.0 MiB UE 5.9 -> 711.2x smaller!
+    1-Hour Replay Reader RAM          : 97.24 KiB vs 24.0 MiB UE 5.9 -> 252.7x smaller!
+  Process Peak RSS Snapshot           : 72.23 MiB
+================================================================================
+
+[ALL PASS] FrontierPersistenceTest: 217193 strict checks passed!

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_flow_grid_width": 128,
+  "default_flow_grid_height": 128,
+  "default_flow_cell_size_m": 2.0
+}

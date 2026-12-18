@@ -1,0 +1,21 @@
+Display response: 4 pictures, 5 radiance channels, 38 encoded maps in both modes
+Calibrated automatic 1 -> 0.502341 -> 1.15987, 481 steps + 1443 same-tick observations and cut passed
+Shots 2688 4K max focal 0.001953px optical axis 0.158999px depth 0.0019444cm
+3.75..300000cm projection, origin, override, invalid and breathing 1252.6150 -> 1284.0404px passed
+Mount 600 ticks peak 8.54297cm, profile delta 5.86328cm, settled 0.000000cm
+Both sensor axes, signed rotation, cut, repeat, rest and zero readout passed
+Objective CookeSpeedPanchro_50mm_T2 10 field rings, 18 pairs, CoC 2.167267, EV gain 0.500000
+Objective CookeSpeedPanchro_50mm_T2 10 field rings, 18 pairs, CoC 2.167267, EV gain 0.500000
+Objective CookeSpeedPanchro_50mm_T2 10 field rings, 18 pairs, CoC 2.167267, EV gain 0.500000
+Objective CookeSpeedPanchro_50mm_T2 10 field rings, 18 pairs, CoC 2.167267, EV gain 0.500000
+Objective CookeSpeedPanchro_50mm_T2 10 field rings, 18 pairs, CoC 2.167267, EV gain 0.500000
+Objective CookeSpeedPanchro_50mm_T2 10 field rings, 18 pairs, CoC 2.167267, EV gain 0.250000
+Objective CookeSpeedPanchro_50mm_T2 10 field rings, 18 pairs, CoC 2.167267, EV gain 1.000000
+Objective CookeSpeedPanchro_50mm_T2 96 field rings, 3 pairs, CoC 1.354542, EV gain 0.097656
+Camera profile ARRI_Alexa35_K445_Anamorphic: PanavisionCSeries_40mm_Anamorphic 24.8900 mm tilt -0.000000 px 1280.0000 flags 6ff/7
+Camera profile Cooke_SpeedPanchro_SoapBubble: CookeSpeedPanchro_50mm_T2 36.0000 mm tilt -0.000000 px 1280.0000 flags 67f/10ef
+Camera profile Hasselblad_MediumFormat_HNCS: HasselbladHC_80mm_F2_8_Apodized 53.4000 mm tilt -0.000000 px 1280.0000 flags 67f/17
+Camera profile Hoytema_Scheimpflug_BleachBypass: Imax15Perf_40mm_65mmFormat 70.4100 mm tilt 0.007130 px 1280.0000 flags 77f/10ef
+Camera profile IMAX_15Perf_70mm_Print2383: Imax15Perf_40mm_65mmFormat 70.4100 mm tilt -0.000000 px 1280.0000 flags 67f/10ef
+Signed boom, obstacle, clear, repeated draws, cut and radius override passed
+Controller EV angular gain 0.5/180 = 0.002777777 and frame rate controls passed

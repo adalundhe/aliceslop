@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "contact_ik_lead_in": 0.04,
+  "contact_ik_lead_out": 0.05,
+  "sync_approach_blend_window": 0.18,
+  "sync_contact_ik_window": 0.08
+}

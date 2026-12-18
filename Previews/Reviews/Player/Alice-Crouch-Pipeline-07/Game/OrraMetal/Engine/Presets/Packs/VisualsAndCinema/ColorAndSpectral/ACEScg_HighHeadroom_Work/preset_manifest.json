@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/ColorAndSpectral/ACEScg_HighHeadroom_Work",
+  "category": "Packs",
+  "domain": "ColorAndSpectral",
+  "title": "ACEScg AP1 High-Headroom Grading Suite",
+  "summary": "Scene-referred VFX and grading working profile in ACEScg AP1 with ACES 2.0 RGC, 64-bin ACEScg spectral uplift, 1600-nit Apple XDR 8x EDR monitoring, 256^3 max LUT capacity, and 512px scopes.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "acescg",
+    "ap1",
+    "xdr",
+    "grading",
+    "vfx",
+    "high-headroom"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Color/spectral_engine_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium during 32^3 spectral seed LUT build",
+    "gpu_impact": "low-medium (64-bin 6-bounce spectral + 512px scopes + EDR)",
+    "memory_impact": "low (+32^3 spectral seed LUT & scopes)",
+    "notes": "Default artist-friendly high-headroom working space before applying final show LUTs or deliverables."
+  }
+}

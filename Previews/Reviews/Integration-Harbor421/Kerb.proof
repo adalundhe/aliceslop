@@ -1,0 +1,4 @@
+Saint Orra build dcdd39bd4abc0e45d7730a3ccd629d9328451e822dab9cc3e735f091f8879e9c shot 1c730bde9680567f305a51990cdd13db0b3d0d91f96a2f70ac014b7b5eed0ece take 61965a36a1fe73a38219d30a1038743088431229fa3bb83239b1a351366f1193
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--climate": "104", "--frames": 360, "--player-route": "kerb", "--rays": "software", "--width": 1920, "--yaw": "3.1415926"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  110 assets
+Movie SHA-256 cd633a0ba4777908c8ca2922bd2350841f9fce50cdaf2da5590b001c4666b856
+Previews/Reviews/Integration-Harbor421/Kerb.mp4  1920 × 1080 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.08858

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/ReactiveTSR_FastMotionSharp",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Reactive TSR Fast-Motion Ghost-Free Sharp",
+  "summary": "High-responsiveness temporal super-resolution with 0.98 reactive suppression, tight 1.05 variance clamping, elevated motion/disocclusion rejection, 0.42 CAS sharpening, and zero motion-blur smear.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "tsr",
+    "taa",
+    "anti-ghosting",
+    "sharp",
+    "action-combat"
+  ],
+  "overridden_modules": [
+    "Render/PostProcess/post_process_config.json",
+    "Render/TAA/checkerboard_taa_config.json",
+    "Render/Visuals/gtao_and_temporal_visuals_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (tight temporal rejection & CAS sharpen)",
+    "memory_impact": "negligible",
+    "notes": "Keeps sword arcs, rain streaks, fluttering hair strands, and high-speed turns crisp without temporal trails."
+  }
+}

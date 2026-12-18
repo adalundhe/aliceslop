@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "composite": {
+    "dof_focus_dist_cm": 220.0,
+    "dof_aperture_fstop": 1.27,
+    "dof_focal_length_mm": 35.0,
+    "dof_max_coc_px": 26.0,
+    "chromatic_aberration": 0.01
+  }
+}

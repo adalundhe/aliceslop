@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/AI/ApexPredator_Full5Senses",
+  "category": "Subsystems",
+  "domain": "AI",
+  "title": "Apex Predator Full 5-Sense Bayesian Cortex",
+  "summary": "Hyper-acute multimodal predator perception combining sight, hearing, scent-plume anemotaxis, seismic/air-wake touch, and toxin/blood taste with 1.90 cross-modal log-odds synergy and rapid alert escalation.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "senses",
+    "predator",
+    "stealth",
+    "bayesian",
+    "5-senses"
+  ],
+  "overridden_modules": [
+    "AI/Senses/hearing_sense_config.json",
+    "AI/Senses/sensory_common_config.json",
+    "AI/Senses/sensory_cortex_config.json",
+    "AI/Senses/sight_sense_config.json",
+    "AI/Senses/smell_sense_config.json",
+    "AI/Senses/taste_sense_config.json",
+    "AI/Senses/touch_sense_config.json",
+    "AI/perception_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (128 LOS rays/tick + 4096 scent puffs + 1024 listeners)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low-medium (8192 sensory observations/tick)",
+    "notes": "Makes stealth deeply physical: downwind scent trails, backlit silhouettes, footstep vibrations, and blade air wakes all register."
+  }
+}

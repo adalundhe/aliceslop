@@ -1,0 +1,4 @@
+Saint Orra build 0766c92c671e35fd00dd8c41a86f015fa2136aa06af9766b83b4131a636b047f shot f374a321e21181ec91416c8c814426f5a5555e67fc59b31d6fd7796df62e30fc take feb6abef60cdd50b5521af97ce2249f7c93d342cc7a31f99440a83299f5a7aba
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--bake": "de74e1db30f0ae15936e0eb26b8b5721c69ba95d9ccc88d39a507025ada00b80", "--lighting": "hybrid", "--live-test": 6, "--rays": "software", "--width": 1920, "--yaw": "-.971"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  125 assets
+Movie SHA-256 6aad7bb6c6781c87192ba8a1a43325436cdc15b9217b366d4f5d0cbac786923d
+/Users/adalundhe/Projects/aliceslop/Previews/Reviews/Integration-Union630/Turn/Baked-source.mp4  1920 × 1080 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.02534

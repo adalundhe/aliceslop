@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "LookDev/StudioPortrait_Softbox_XDR",
+  "category": "LookDev",
+  "title": "Studio Portrait \u2014 Softbox & Pro Display XDR Reference",
+  "summary": "Color-calibrated lookdev studio for character, skin, eye, hair, and textile inspection. Pairs an 85 mm f/2.0 portrait prime, neutral Khronos PBR tone mapping on 1600-nit Apple XDR, 3-point softbox LTC area lights, 13-tap Burley SSS, Marschner hair, and zero grain/CA/fog.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lookdev",
+    "studio",
+    "portrait",
+    "xdr",
+    "calibrated",
+    "character",
+    "skin",
+    "hair"
+  ],
+  "target_hardware": "Mac Studio / MacBook Pro with Apple XDR Reference Display",
+  "memory_budget_note": "Neutral memory delta (< 16 MiB for high-res 128x64 LTC LUTs).",
+  "frame_budget_note": "Light GPU footprint (fog disabled, grain/halation off); ideal for 60 fps close-up lookdev.",
+  "overridden_modules": [
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json",
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Render/Lighting/area_ies_gobo_lights_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/PostProcess/post_process_config.json",
+    "Render/Visuals/aaa_shading_models_config.json"
+  ]
+}

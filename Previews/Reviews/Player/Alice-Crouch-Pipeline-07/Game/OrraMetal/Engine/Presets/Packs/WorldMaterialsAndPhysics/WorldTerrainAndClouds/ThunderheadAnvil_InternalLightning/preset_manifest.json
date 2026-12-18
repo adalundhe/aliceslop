@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/ThunderheadAnvil_InternalLightning",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Towering Cumulonimbus Anvil & Internal Sheet Lightning",
+  "summary": "Stratospheric 13.5 km cumulonimbus incus thunderhead (84% cover, 2,400 m anvil top shear, 32 m/s updraft winds, 112 far raymarch steps) driving active directional sheet-lightning radiance ([28, 34, 52] RGB) directly into Voxel Irradiance GI.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "world",
+    "clouds",
+    "thunderhead",
+    "anvil",
+    "lightning",
+    "storm",
+    "gi"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "World/Clouds/nubis_clouds_config.json",
+    "World/GI/voxel_irradiance_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "high (112 far volumetric raymarch steps through 12.4 km cloud depth)",
+    "memory_impact": "low",
+    "notes": "More towering anvil geometry and active lightning GI coupling than Superstorm_Nubis3_Clouds; pairs with MonsoonDownpour_Saturated."
+  }
+}

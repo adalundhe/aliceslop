@@ -1,0 +1,45 @@
+{
+  "release": "38eae66075c95f0b2140c68e595a8ce3acbae4a16c178a86d68567ea438d5fc4",
+  "build": "2472ddcb2b7d9323a130cc60b4cf188fd231fc841031abf721ef324da0eff23e",
+  "version": "SaintOrra-1f1591f1e470e7e2f3d2bb890ff69f2065f5a677c093f8fd6740c3344083d6bc",
+  "mesh_format": 1,
+  "gear": "c678ec92e77640e050d4c302b0696e2f32c934073dea1e55773c785e52c6df36",
+  "gear_from_fit": true,
+  "faces": {
+    "Carried": 11590,
+    "CuffL": 14136,
+    "CuffR": 18240
+  },
+  "total_corners": 131898,
+  "character": {
+    "cast.orra": "a8db3a826c10252ee17484ffd0d44d30e3f27d36897aa87d9d07e5933c868f42",
+    "Equipment.orck": "17b285e63621888ef4c94e013f4ad84a1cd1bf3051e183a82ef8bab449032d1c",
+    "Actor.ocr": "0e90470b4c84fdcf1b2bdd51e0426f10643f0acd42a1958838d64f924ce6ee6a",
+    "Contact.json": "110bae60e744c024793875497c68707adccd9591e9443d53f6f2a9771050180c",
+    "Equipment.oeq": "4ab100ee01a8d26fddb695e5018a44b097f6c317121902831eb5b993ef313cd2",
+    "gear_pose_config.json": "c678ec92e77640e050d4c302b0696e2f32c934073dea1e55773c785e52c6df36"
+  },
+  "resources": {
+    "AliceSlop/Content/Orra/cast.orra": "a8db3a826c10252ee17484ffd0d44d30e3f27d36897aa87d9d07e5933c868f42",
+    "AliceSlop/Content/Orra/nell_bias.orra": "27698866e43fc9815184f0d79f5d0bd04d03730eb6058c7e1ab848c34f89183c",
+    "AliceSlop/Content/Orra/nell_cervical.orra": "57b879ee6abaec714d1ec8dd46f9da0963bb66a049b053572b8f6976b68a8428",
+    "AliceSlop/Content/Orra/nell_digit_folds.orra": "e995906865d2da0098afefdfe5767d2bac074018a31237da28808a85c08b24b1",
+    "AliceSlop/Content/Orra/nell_drape.orra": "de3157cbb3578adc635a480a16a3d58970a5b52e3c6dd96642b927c2a1386fbf",
+    "AliceSlop/Content/Orra/nell_foot.orra": "2118f30dc96f2583e9fd7a058d2fb0f368779127f48e988747faf53fb0818446",
+    "AliceSlop/Content/Orra/nell_glove_binding.orra": "4cb87256e2db6b8c90374c5494d2a743305c7c50c6095108c250051916db3306",
+    "AliceSlop/Content/Orra/nell_glove_rest.orra": "0cd58341548a42ba95db31c0d2b18faee986b7f7c6495b5ff07df49b136998a4",
+    "AliceSlop/Content/Orra/nell_groom.orra": "8f7ee833794781c1b224b386860d6fee6bd44c38f9a496d9ea68ade128c3f601",
+    "AliceSlop/Content/Orra/nell_hand_chart.orra": "59bd5c65915fd39ead4436a39e4013f3c477883889b06a24719722e6304e2e20",
+    "AliceSlop/Content/Orra/nell_hand_weather.orra": "a8ac5b22db31331a0e93fd295d38a55940b31f1f5fcc3178ca3f75551ffd44e2",
+    "AliceSlop/Content/Orra/nell_hands.orra": "e3589afa3b77eb3a99ba9dd69e07086ec4df808e7647f78dbb0b8d148ddcbc09",
+    "AliceSlop/Content/Orra/nell_labial.orra": "0502c4933ef3ad7800a5b831a20e33516693b5110edbf8410013fe5ef4cec8e2",
+    "AliceSlop/Content/Orra/nell_lock_field.orra": "49ec5eb5978e9055b264130b931afebaaa495dfa10aebb3e304cead95eb52ddf",
+    "AliceSlop/Content/Orra/nell_neck.orra": "311aecd99b438f3c8ab45b1b8a4097f2094bb08b3860312f60855b48ffb549bc",
+    "AliceSlop/Content/Orra/nell_performance.orra": "ef1a1fb8cf3afc8a020c53f26bcffbb7b11bb3b2ba5aedf67c12aef4b811e9c6",
+    "AliceSlop/Content/Orra/nell_sash.orra": "7a40fc455e1fdf95446338c1bdecb1dcca0ef6746ae339ecadb259ab9d03a82c",
+    "AliceSlop/Content/Orra/nell_seams.orra": "dfcd4e3cda9c040bdcf8eb51a97ef2f70cd11fff1a09c7e9aadc6d178e377506",
+    "AliceSlop/Content/Orra/nell_tissue.orra": "2d2a3ccf11ef6c6bd3fda0b0ee4f7e5f4e05392ea9a5928e4deae843ee2c77a6",
+    "AliceSlop/Content/Orra/nell_yoke.orra": "38aa87e86619982ca7e3758f15d7f3df2f335047ccf18ab2d8262ec6ffa00803",
+    "OrraMetal/Game/Characters/Garments/ListeningCloth.orra": "27599fd6fe1145f6c11813b283ce9d085fde260add1e745c6242d002ada2d467"
+  }
+}

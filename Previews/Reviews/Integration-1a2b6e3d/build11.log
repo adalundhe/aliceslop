@@ -1,0 +1,22 @@
+Waiting for the current project job to finish.
+Wed Dec 16 19:17:30 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 91%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+CinemaCameraFrontierTest
+  - Planar (0 deg): farTop=0.122, nearBot=0.203 | Tilted (-5.45 deg): farTop=0.900, nearBot=0.900
+[Frontier Test 5] Apple Apple M5 Max 4K (3840x2160) CinemaFrontier Scorecard vs UE 5.9:
+  - Full Combined 4K Cinema Pass (4D Multi-Element Optics + LoCA Bokeh + Cat's-Eye + 12 Pairwise
+    Ghosts + Veiling Glare + Anamorphic Streaks + 17-Stop Dual-Gain Sensor + K445 Texture +
+    Dual-Layer Halation + Kodak 5219->DIR->BleachBypass->2383 Print + Selwyn Grain):
+      p50 = 0.510 ms (min = 0.488 ms, p99 = 0.534 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.027 ms | Bokeh=0.050 ms || Ghosts=0.053 ms || Halation=0.008 ms | Composite=0.351 ms
+  - 4K Working GPU VRAM (private MTLHeaps + Ghost buffer): 7.44 MiB (21.5x leaner than UE 5.9 ~160 MiB, target >= 15x!)
+StreamingEngineTest
+In file included from OrraMetal/tests/StreamingEngineTest.mm:15:
+In file included from OrraMetal/Engine/Core/CoreFile.hpp:6:
+OrraMetal/Engine/Core/Resource.hpp:2:10: fatal error: 'OrraResources/OrraResource.h' file not found
+    2 | #include "OrraResources/OrraResource.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+Wed Dec 16 19:17:39 PST 2026

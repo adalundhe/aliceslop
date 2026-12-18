@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Audio/Stealth_HighDiffractionCues",
+  "category": "Subsystems",
+  "domain": "Audio",
+  "title": "Stealth High-Diffraction Gameplay Cues",
+  "summary": "Maximizes around-the-corner footstep and voice intelligibility: 32 diffraction probes, capped 18 dB diffraction loss, wide 42 dB HDR dynamic window, crisp dialogue sidechain ducking, and 32 low-latency stream decoders.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "stealth",
+    "diffraction",
+    "cues",
+    "hdr-mix",
+    "dialogue"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/hardware_rt_acoustics_config.json",
+    "Audio/acoustic_propagation_config.json",
+    "Audio/audio_stream_decoder_config.json",
+    "Audio/dynamic_mix_and_music_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (32 diffraction probes + 32 streaming voices)",
+    "gpu_impact": "low",
+    "memory_impact": "low",
+    "notes": "Prevents distant or occluded footsteps from vanishing behind walls while keeping explosive transients controlled."
+  }
+}

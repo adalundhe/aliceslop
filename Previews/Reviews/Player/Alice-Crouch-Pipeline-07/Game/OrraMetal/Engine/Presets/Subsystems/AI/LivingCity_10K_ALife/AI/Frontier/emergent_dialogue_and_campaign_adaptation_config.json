@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "dialogue": {
+    "default_max_rules": 1024,
+    "default_max_criteria": 4096,
+    "default_max_speakers": 512,
+    "default_max_active_conversations": 64,
+    "default_speaker_cooldown_sec": 6.0,
+    "default_global_cooldown_sec": 2.0
+  }
+}

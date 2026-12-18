@@ -1,0 +1,1 @@
+Saint Orra: [RangeViolation] /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Harbor421/BadQuery/Engine/Config/Physics/Collision/qbvh4_config.json:1:29: key 'parallel_query_min_chunk': value 0 out of allowed range [1, 65536]

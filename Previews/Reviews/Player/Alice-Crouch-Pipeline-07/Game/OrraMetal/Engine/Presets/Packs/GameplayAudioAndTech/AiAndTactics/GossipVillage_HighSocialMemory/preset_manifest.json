@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AiAndTactics/GossipVillage_HighSocialMemory",
+  "category": "Packs",
+  "domain": "AiAndTactics",
+  "title": "Gossip Village — 20K Inhabitants & Deep Rumor Propagation",
+  "summary": "Living town social web: 20,000 tracked inhabitants, 512 detailed NPCs, 24 m rumor sharing radius across 8 hops with slow 0.002/s confidence decay, 32 episodic memories/NPC, 2,048 emergent dialogue rules (64 simultaneous conversations), and 4,096 smart objects.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "social-memory",
+    "gossip",
+    "village",
+    "dialogue",
+    "a-life",
+    "rpg"
+  ],
+  "overridden_modules": [
+    "AI/Character/personality_and_emotion_config.json",
+    "AI/Frontier/emergent_dialogue_and_campaign_adaptation_config.json",
+    "AI/smart_objects_config.json",
+    "AI/social_memory_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (512 detailed tier-0 NPCs + 64 active emergent conversations)",
+    "gpu_impact": "negligible",
+    "memory_impact": "medium (~32 MiB for 20K inhabitant social & episodic records)",
+    "notes": "Turns hub towns and garrisons into living rumor networks where player deeds spread district-wide."
+  }
+}

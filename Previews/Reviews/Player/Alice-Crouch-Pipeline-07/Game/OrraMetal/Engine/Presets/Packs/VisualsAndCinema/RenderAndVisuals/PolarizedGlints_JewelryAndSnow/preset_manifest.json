@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/PolarizedGlints_JewelryAndSnow",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Polarized Wave-Optics Glints (Jewelry & Snow)",
+  "summary": "Sub-pixel stochastic microfacet sparkle (2048 facets/UV, 0.014 micro-roughness, 16 LODs) with 4-bounce Stokes polarized raytracing, Belcour thin-film iridescence, and diamond-grade spectral dispersion.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "wave-optics",
+    "glints",
+    "polarization",
+    "jewelry",
+    "snow",
+    "iridescence"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/spectral_caustics_config.json",
+    "Render/Visuals/aaa_shading_models_config.json",
+    "Render/WaveOptics/glint_polarized_vrs_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "high (1280x720 4-bounce polarized RT + 16-LOD microfacet glints)",
+    "memory_impact": "medium",
+    "notes": "Brings sunlit snow crystals, car-paint metallic flakes, gemstones, and brushed silver jewelry vividly alive."
+  }
+}

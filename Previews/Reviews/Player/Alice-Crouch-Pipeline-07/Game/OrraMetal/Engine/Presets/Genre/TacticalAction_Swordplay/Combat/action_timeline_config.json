@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "nominal_fps": 60,
+  "default_sweep_substeps": 16,
+  "default_input_buffer_sec": 0.14,
+  "default_max_stride_stretch": 1.28,
+  "default_min_stride_scale": 0.6,
+  "default_max_warp_yaw_rate_rad_s": 11.5,
+  "default_hit_confirm_cancel_bonus_frames": 3.0,
+  "max_swept_hits_per_step": 48
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "reference_body_mass_kg": 54.0,
+  "achilles_reference_stiffness_n_per_m": 230000.0,
+  "default_activation_tau_sec": 0.013,
+  "default_deactivation_tau_sec": 0.044,
+  "default_max_eccentric_multiplier": 1.42,
+  "co_contraction_stiffness_gain": 1.15,
+  "stylization_force_gain": 1.0,
+  "stylization_bulge_gain": 1.0
+}

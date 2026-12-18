@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "speed_of_sound_mps": 960.0,
+  "default_room_absorption": 0.62,
+  "default_reverb_wet_mix": 0.58,
+  "default_reverb_predelay_ms": 4.0
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/AI/HighDensity_ORCA_Crowd",
+  "category": "Subsystems",
+  "domain": "AI",
+  "title": "High-Density 100K GPU Crowd & Crisp ORCA Steering",
+  "summary": "Tunes both the 100K-agent Metal GPU crowd simulator (bidirectional lane formation, panic contagion, hero promotion hysteresis) and CPU ORCA steering (2,048 agents, 24 neighbors, 6 separation passes).",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "crowd",
+    "orca",
+    "100k",
+    "gpu-crowd",
+    "steering"
+  ],
+  "overridden_modules": [
+    "AI/Frontier/gpu_massive_crowd_sim_config.json",
+    "AI/crowd_steering_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (2,048 CPU ORCA agents near hero)",
+    "gpu_impact": "medium (100K Metal spatial-hash crowd kernel)",
+    "memory_impact": "medium (131K hash buckets + 256x256 flow grid)",
+    "notes": "Pairs with Animation/CrowdLod_BatchedAnim and Navigation/SwarmHorde_NeonFlowField."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_pelvis_drop_cm": 52.0,
+  "max_pelvis_tilt_rad": 0.42,
+  "com_balance_gain": 0.58
+}

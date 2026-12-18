@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Camera/Anamorphic40mm_T2_Cinema",
+  "category": "Subsystems",
+  "domain": "Camera",
+  "title": "Anamorphic 40mm T/2.0 Cinema Prime",
+  "summary": "Classic 2.0x anamorphic 40mm T/2.0 widescreen prime on Super35 3-perf gate with subtle barrel distortion, focus breathing, oval bokeh, and Kodak Vision3 500T film stock with warm halation.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "anamorphic",
+    "40mm",
+    "cinema",
+    "kodak-500t",
+    "bokeh"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (16px oval DoF CoC + halation glare pyramid)",
+    "memory_impact": "negligible",
+    "notes": "Delivers 2.39:1 scope framing feel, subtle edge character, and tactile film highlight bloom."
+  }
+}

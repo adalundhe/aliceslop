@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "per_thread_samples": 32768,
+  "gpu_ring_capacity": 4096,
+  "causal_ring_capacity": 8192
+}

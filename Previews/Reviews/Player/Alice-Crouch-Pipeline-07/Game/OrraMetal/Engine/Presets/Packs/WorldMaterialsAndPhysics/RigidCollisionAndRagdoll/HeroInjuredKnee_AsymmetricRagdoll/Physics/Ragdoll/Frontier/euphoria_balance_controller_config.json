@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "max_step_reach_cm": 48.0,
+  "step_overshoot_cm": 10.0,
+  "step_swing_duration_s": 0.29,
+  "stance_support_kp_n_per_m": 2200.0,
+  "stance_max_force_n": 1250.0,
+  "brace_arm_stiffness_n_per_m": 3400.0,
+  "brace_arm_max_force_n": 1250.0,
+  "brace_wall_probe_dist_cm": 155.0,
+  "grab_reach_radius_cm": 75.0,
+  "grab_default_max_force_n": 820.0
+}

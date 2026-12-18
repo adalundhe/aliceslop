@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_hull_vertices": 64,
+  "max_compound_children": 16
+}

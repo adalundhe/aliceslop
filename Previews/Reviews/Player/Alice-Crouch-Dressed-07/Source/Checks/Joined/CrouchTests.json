@@ -1,0 +1,158 @@
+{
+  "binary": "da4e145971061fb1fbd864efb4518b9e7a5a8940d9c1f4afaec1872ed2af9180",
+  "game": "75a3b5f7ba1ea020d6191b1a2b3dd913b9f7087f255de7efc41754ec4e0ffea7",
+  "groups": {
+    "front": {
+      "job": "Forward433",
+      "flag": "--front",
+      "status": 0,
+      "output": "5a6ec27c685230ec346e8122e88b521c74c9263fd3a584cf888f1aa1af15e50c",
+      "exercises": {
+        "pace-0": {
+          "unsupportedSteps": 46,
+          "minFloorCm": -0.00366
+        },
+        "pace-1": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "low-0": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "low-1": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        }
+      }
+    },
+    "right": {
+      "job": "Right433",
+      "flag": "--right",
+      "status": 0,
+      "output": "4329243571dabc0b105868feb8e43f89bf2934a637c4aa003128e9657af26252",
+      "exercises": {
+        "pace-2": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "pace-3": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "low-2": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "low-3": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        }
+      }
+    },
+    "back": {
+      "job": "Back433",
+      "flag": "--back",
+      "status": 0,
+      "output": "e0225d407b25e5cfad86ba2a7be8e8235787fe9ef166f474e789ce06f05849fa",
+      "exercises": {
+        "pace-4": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "pace-5": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "low-4": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "low-5": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        }
+      }
+    },
+    "left": {
+      "job": "Across433",
+      "flag": "--left",
+      "status": 0,
+      "output": "192f56e1db1569161bb2b55fc4dd7f60aa97e82fcb9aed5db1180381200b07c6",
+      "exercises": {
+        "pace-6": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "pace-7": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "low-6": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "low-7": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        }
+      }
+    },
+    "settling": {
+      "job": "Settle433",
+      "flag": "--settling",
+      "status": 0,
+      "output": "230888fcf777f0b36e99373c72841e9582f32b028a4b15b3cc36520d1137a6e3",
+      "exercises": {
+        "sustain": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "release-55": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00369
+        },
+        "release-63": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00369
+        },
+        "release-74": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00369
+        },
+        "release-83": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00369
+        },
+        "release-94": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00369
+        },
+        "release-110": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00369
+        },
+        "release-134": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00367
+        },
+        "reverse-64": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "reverse-75": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "reverse-87": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        },
+        "reverse-109": {
+          "unsupportedSteps": 0,
+          "minFloorCm": -0.00366
+        }
+      }
+    }
+  }
+}

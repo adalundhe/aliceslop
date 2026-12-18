@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/NavAnimAndRigging/BalletGrace_SoftLandings",
+  "category": "Packs",
+  "domain": "NavAnimAndRigging",
+  "title": "Ballet Grace — Demi-Pointe Articulation & Soft Cushioned Landings",
+  "summary": "Trained classical-dancer carriage and cushioned weight transfer: 82-deg demi-pointe & articulated foot arch windlass lift, crisp zero-skate foot locking, full spine counter-rotation, high-precision 24-iteration CoM full-body IK (0.02 cm tol), and soft terrain IK absorption.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "animation",
+    "rigging",
+    "ballet",
+    "grace",
+    "soft-landings",
+    "ik",
+    "demi-pointe"
+  ],
+  "overridden_modules": [
+    "Animation/Frontier/locomotion_warping_config.json",
+    "Animation/Frontier/procedural_animation_modifiers_config.json",
+    "Physics/IK/terrain_ik_config.json",
+    "Rigging/Frontier/anatomical_skeleton_rig_config.json",
+    "Rigging/full_body_ik_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (+0.25 ms for 24-iteration full-body IK & anatomical foot/shoulder coupling)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Emphasizes fluid controlled landings, upright poise, and natural counter-rotation without forced turnout."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "thread_capacity": 32,
+  "hardware_spec": {
+    "peak_memory_bandwidth_gbs": 546.0,
+    "peak_cpu_fp32_gflops": 3600.0,
+    "peak_gpu_fp32_gflops": 34000.0,
+    "cache_line_bytes": 128
+  }
+}

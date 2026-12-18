@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_commits_per_frame": 16,
+  "defrag_budget_per_frame_bytes": 524288
+}

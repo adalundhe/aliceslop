@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_cascade_depth": 6,
+  "reassignment_search_radius_cm": 5000.0
+}

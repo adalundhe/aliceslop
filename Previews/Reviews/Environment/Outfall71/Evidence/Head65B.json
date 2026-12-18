@@ -1,0 +1,18 @@
+{
+  "case": "Head65B",
+  "header": "Saint Orra a4ab17581cd6218124ce378f2e7ea92f5dffdb818b14af0d86d2d8cbf99ec350. Live 3840x2160 player, 512x320 crop fixed after tick 45. Test inlet 72 L/s for 25s, sewer opens at 25s. Live PTS, 557 of 559 presented. No audio.",
+  "provenance": "a4ab17581cd6218124ce378f2e7ea92f5dffdb818b14af0d86d2d8cbf99ec350",
+  "movieSha256": "56f07e82599ffc4f9849484bf82adc32231c9c02b64d35dd36e4737edbe3d6ae",
+  "ledgerSha256": "e42ffaa470aa664be5f45f393e2f0da84c812e49cdcd08333478dc340ffa2a5c",
+  "nativeLogSha256": "3dd0ba7c5c8c795627ac2cacefab594ed7e53ee49806b33deaa2ea3929c0bf3c",
+  "submitted": 559,
+  "presented": 557,
+  "endSeconds": 37.945633,
+  "maxTimeErrorSeconds": 4.500000000184912e-06,
+  "intervalP95Ms": 83.33299999999966,
+  "intervalMedianMs": 66.6669999999998,
+  "integratedReliefL": 393.10480111293487,
+  "admittedKg": 1796.7728759999795,
+  "peakLps": 107.0266142,
+  "maxLiftDegrees": 23.145682314004585
+}

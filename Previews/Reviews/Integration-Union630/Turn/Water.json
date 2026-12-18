@@ -1,0 +1,112 @@
+{
+  "WetLive": {
+    "build": "0766c92c671e35fd00dd8c41a86f015fa2136aa06af9766b83b4131a636b047f",
+    "shot": "22d6042da6f67169105767d74ee7fc4fdb2a5539d1dd11fdc8a725bc56d5c3b1",
+    "fraction": 1.0,
+    "trace_cells": 518400,
+    "capacity": 518400,
+    "presented": 26,
+    "reported_drops": 1,
+    "missing_drawable": 0,
+    "startup_gpu": {
+      "submissions": {
+        "render": 0,
+        "stream": 0,
+        "readback": 0,
+        "upload": 1
+      },
+      "summed_ms": 0.908,
+      "component_ms": {
+        "render": 0.0,
+        "stream": 0.0,
+        "readback": 0.0,
+        "upload": 0.908
+      }
+    },
+    "gpu": {
+      "submissions": {
+        "render": 27,
+        "stream": 0,
+        "readback": 0,
+        "upload": 0
+      },
+      "summed_ms": 801.07,
+      "component_ms": {
+        "render": 801.07,
+        "stream": 0.0,
+        "readback": 0.0,
+        "upload": 0.0
+      }
+    },
+    "submitted": 27,
+    "expected_requests": 12106009,
+    "resolved": 12106009,
+    "peak_requests": 487573,
+    "frames_above_capacity": 0,
+    "totals": {
+      "active": 12380030,
+      "screen": 274021,
+      "rays": 12106009,
+      "hits": 11327061,
+      "environment": 778948,
+      "overflow": 0,
+      "moving": 334734,
+      "panes": 2002845
+    }
+  },
+  "WetBaked": {
+    "build": "0766c92c671e35fd00dd8c41a86f015fa2136aa06af9766b83b4131a636b047f",
+    "shot": "9c23d25fe6cfb5236680d4d793ecb6bce5f41d35efd18287c0c1a5af90dfcdc3",
+    "fraction": 0.25,
+    "trace_cells": 518400,
+    "capacity": 129600,
+    "camera": "32977538a8740a9006cfcddebd286cf1bb1ded7f020070320a8b80e183a3cf52",
+    "peak_px": 0.0006103846,
+    "movie": "eb166d1945257a5dee7c052c4bda5ba06a7ac179b8a64ef283b42badf35aec55",
+    "startup_gpu": {
+      "submissions": {
+        "render": 0,
+        "stream": 0,
+        "readback": 0,
+        "upload": 1
+      },
+      "summed_ms": 0.815,
+      "component_ms": {
+        "render": 0.0,
+        "stream": 0.0,
+        "readback": 0.0,
+        "upload": 0.815
+      }
+    },
+    "gpu": {
+      "submissions": {
+        "render": 360,
+        "stream": 0,
+        "readback": 0,
+        "upload": 0
+      },
+      "summed_ms": 11183.812,
+      "component_ms": {
+        "render": 11183.812,
+        "stream": 0.0,
+        "readback": 0.0,
+        "upload": 0.0
+      }
+    },
+    "submitted": 360,
+    "expected_requests": 168791678,
+    "resolved": 168791678,
+    "peak_requests": 488313,
+    "frames_above_capacity": 360,
+    "totals": {
+      "active": 171242190,
+      "screen": 2450512,
+      "rays": 168791678,
+      "hits": 157746361,
+      "environment": 11045317,
+      "overflow": 0,
+      "moving": 4619421,
+      "panes": 28075387
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "worker_spin_us": 40,
+  "join_spin_us": 15,
+  "barrier_spin_us": 10,
+  "max_team_threads": 8,
+  "default_execution_tier": "auto"
+}

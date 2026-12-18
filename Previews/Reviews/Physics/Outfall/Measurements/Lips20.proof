@@ -1,0 +1,4 @@
+Saint Orra build e6564985c43b6092c422e962b822e3fdb31804391ef4ccee683ce686f29caa46 shot 3b85e019ec6e8d72256df13caef08ef0c4c73ae7987748269181f73994481775 take 2a07728cb597e7c223fe68618ba5ff722411b86c8163f63a5e17217aba24a60a
+Settings {"gpu": "Apple M5 Max", "input_ticks": 4560, "options": {"--climate": "2180", "--frames": 2280, "--player-route": "metered", "--rays": "software", "--width": 1920, "--yaw": ".32"}, "ray_mode": "software", "scripted": true, "start_tick": 0}  63 assets
+Movie SHA-256 47b7375821d9496d0db48d7c88ddc220034161b833579e601b6c67a0c0ae470a
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Physics/CitySeries/Nozzle20/Previews/Reviews/Physics/Lips20.mp4  1920 × 1080 h264 2280 consecutive pictures at 60 Hz, aac 1824000 stereo frames, peak 0.05061

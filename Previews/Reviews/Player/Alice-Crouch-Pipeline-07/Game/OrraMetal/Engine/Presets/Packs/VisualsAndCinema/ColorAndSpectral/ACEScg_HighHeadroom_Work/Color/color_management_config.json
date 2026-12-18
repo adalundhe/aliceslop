@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "default_working_space": "acescg_ap1",
+  "default_adaptation_method": "cat16",
+  "enable_aces_rgc": true,
+  "rgc_threshold_rgb": [
+    0.815,
+    0.803,
+    0.88
+  ],
+  "rgc_limit_rgb": [
+    1.147,
+    1.264,
+    1.312
+  ],
+  "rgc_power": 1.2,
+  "jzazbz_reference_peak_nits": 10000.0
+}

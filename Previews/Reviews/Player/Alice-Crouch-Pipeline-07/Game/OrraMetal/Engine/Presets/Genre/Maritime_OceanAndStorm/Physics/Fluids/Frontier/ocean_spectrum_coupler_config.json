@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "fft_dim": 512,
+  "cascade_count": 3,
+  "near_patch_size_m": 36.0,
+  "swell_patch_size_m": 320.0,
+  "wind_speed_mps": 24.0,
+  "fetch_m": 350000.0,
+  "jonswap_gamma": 4.2,
+  "choppiness_lambda": 1.55,
+  "foam_jacobian_break": 0.52,
+  "shoal_break_strength": 0.9
+}

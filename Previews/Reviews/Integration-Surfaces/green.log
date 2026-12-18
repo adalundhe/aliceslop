@@ -1,0 +1,7 @@
+Phase equilibrium 14601 wet, 3489 clear. Peak 0.688830, max pressure residual 0.000001 Pa. 26C into 0C saturated 0.1134998
+Open gas volume bounded release 0.0314688331 g/s versus requested 1.750 g/s
+Carrier interval 86.343 cm. Stratified centreline spacing 1.138–3.959 cm, area preserved across skip and rebase.
+Soot 1490 K 2.20 m/s steady, simulated area x thermal luminance mean 67.189657, packed phase range 67.189651 .. 67.189666
+Soot 1400 K 3.60 m/s steady, simulated area x thermal luminance mean 5.780085, packed phase range 5.780085 .. 5.780086
+Soot 1490 K 2.20 m/s decelerating, simulated area x thermal luminance mean 72.298876, packed phase range 72.298870 .. 72.298885
+Soot 435 K 2.20 m/s steady, simulated area x thermal luminance mean 0.000000, packed phase range 0.000000 .. 0.000000

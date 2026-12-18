@@ -1,0 +1,2 @@
+Playing and paused switches retain time. Six frame selectors passed.
+Both crops, eight phases, play, pause, step and both speeds passed with mock DOM and clock.

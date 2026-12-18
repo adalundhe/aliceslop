@@ -1,0 +1,11 @@
+Metered checked 60 paths and reversed cleanly in a temporary directory.
+CarriedStep.hpp rejected Unexpected file at /privatetrial/game/OrraMetal/Game/Characters/Locomotion/CarriedStep.hpp (expected f31b88e0ed23474cfc5af56b11d76e2946b989a8e74af9a38484447b21ee096
+traversal_config.json rejected Unexpected file at /privatetrial/game/OrraMetal/Game/Config/Characters/Locomotion/traversal_config.json (expected b4ee9636ecb7d19ed63af3b04a8b4bafd9bfc4f72e83f633da
+SideClearance.hpp rejected Unexpected file at /privatetrial/game/OrraMetal/Engine/Rigging/Frontier/SideClearance.hpp (expected f934185ab9c7419360040532c13332fff504dc90d5adf125f193d0a7146cc919
+missing rejected ValueError: Wrong number of displayed poses
+order rejected ValueError: Bad record at 705
+corner rejected ValueError: Unclear pose at 262
+crossing rejected ValueError: Unconfirmed bracket at 33
+lateral rejected ValueError: Different footprint at 839
+bracket rejected ValueError: Unconfirmed bracket at 839
+All controls restored

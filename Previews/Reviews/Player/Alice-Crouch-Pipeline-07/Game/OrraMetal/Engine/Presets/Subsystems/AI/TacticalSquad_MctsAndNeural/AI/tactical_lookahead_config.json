@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "max_ply_depth": 6,
+  "root_parallel_trees": 32,
+  "iterations_per_root": 80,
+  "max_mcts_nodes_per_root": 512,
+  "flank_eval_weight": 0.32,
+  "cover_eval_weight": 0.18,
+  "posture_eval_weight": 1.1
+}

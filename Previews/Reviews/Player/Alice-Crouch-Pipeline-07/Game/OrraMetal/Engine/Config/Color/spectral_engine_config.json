@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "default_illuminant": "cie_d65",
+  "default_uplift_space": "rec709_srgb",
+  "quadrature_bins": 32,
+  "seed_lut_dim": 16,
+  "gauss_newton_max_iters": 16,
+  "gpu_polish_iters": 10,
+  "gauss_newton_tolerance": 0.00001,
+  "max_coeff_magnitude": 180.0,
+  "default_multi_bounce_count": 4,
+  "enable_fluorescence": true,
+  "default_fluorescence_quantum_yield": 0.72,
+  "use_all_cores_for_lut_build": true,
+  "default_gpu_batch_capacity": 4096
+}

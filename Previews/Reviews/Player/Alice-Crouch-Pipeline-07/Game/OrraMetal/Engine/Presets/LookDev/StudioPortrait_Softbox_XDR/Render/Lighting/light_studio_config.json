@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "default_preset": "studio_3point_lookdev",
+  "default_exposure_ev100": 11.0,
+  "default_ambient_nits": 0.6,
+  "default_bounce_card_reflectance": 0.92,
+  "default_negative_fill_absorption": 0.85,
+  "enable_light_linking": true,
+  "enable_gaffer_tools": true
+}

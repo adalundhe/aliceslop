@@ -1,0 +1,25 @@
+street-source Startup GPU submissions 1 sum 1.171 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.171 ms, invalid 0, failed 0
+street-source Ridge GPU submissions 1 sum 0.706 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.706 ms, invalid 0, failed 0
+street-source Window GPU submissions 41 sum 3572.215 ms (overlap possible), render 41/3572.215 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+street-source Offline GPU submissions 180 sum 12958.236 ms (overlap possible), render 180/12958.236 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+street-again Startup GPU submissions 1 sum 1.719 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.719 ms, invalid 0, failed 0
+street-again Ridge GPU submissions 1 sum 0.648 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.648 ms, invalid 0, failed 0
+street-again Offline GPU submissions 180 sum 13181.731 ms (overlap possible), render 180/13181.731 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+settled Startup GPU submissions 1 sum 1.286 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.286 ms, invalid 0, failed 0
+settled Ridge GPU submissions 1 sum 0.913 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.913 ms, invalid 0, failed 0
+settled Offline GPU submissions 25 sum 1899.903 ms (overlap possible), render 25/1899.903 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+rain-2900 Startup GPU submissions 1 sum 1.053 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.053 ms, invalid 0, failed 0
+rain-2900 Ridge GPU submissions 1 sum 0.655 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.655 ms, invalid 0, failed 0
+rain-2900 Offline GPU submissions 16 sum 1216.655 ms (overlap possible), render 16/1216.655 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+rain-2264 Startup GPU submissions 1 sum 1.292 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.292 ms, invalid 0, failed 0
+rain-2264 Ridge GPU submissions 1 sum 0.632 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.632 ms, invalid 0, failed 0
+rain-2264 Offline GPU submissions 16 sum 3691.647 ms (overlap possible), render 16/3691.647 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+street-source Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 171.313433 ms (overlap possible)
+street-source Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 37.805860 ms (overlap possible)
+street-again Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 44.692597 ms (overlap possible)
+settled Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 33.335391 ms (overlap possible)
+rain-2900 Stock Metal IO cumulative session submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 31.021612 ms (overlap possible)
+rain-2264 Stock Metal IO cumulative session submitted 82 completed 82 pending 0 failed 0 invalid 0 logical bytes 11883752 host-to-callback sum 32.677878 ms (overlap possible)
+After · 5 launches, 468 GPU submissions, 36530.462 ms in total, 0 invalid, 0 failed
+6 pools, 486 Metal IO commands, 486 completed, 0 pending, 0 failed, 0 invalid, 69205368 logical bytes, 350.846771 summed ms
+Includes startup, Ridge, window, offline work and the last cumulative IO receipt per pool. Durations may overlap. Excludes prior review, build, separate probe and other candidate runs.

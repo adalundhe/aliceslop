@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_illuminant": "cie_d65",
+  "default_uplift_space": "display_p3_d65",
+  "quadrature_bins": 64,
+  "gpu_polish_iters": 12,
+  "default_multi_bounce_count": 4,
+  "enable_fluorescence": true
+}

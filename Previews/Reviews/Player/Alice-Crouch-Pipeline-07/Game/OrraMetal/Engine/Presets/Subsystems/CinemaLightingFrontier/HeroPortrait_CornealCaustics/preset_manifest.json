@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaLightingFrontier/HeroPortrait_CornealCaustics",
+  "category": "Subsystems",
+  "domain": "CinemaLightingFrontier",
+  "title": "Hero Portrait Exact Snell Corneal Caustics & Linked Catchlights",
+  "summary": "Close-up feature-film eye look-dev optics tracing exact IOR=1.376 Snell refraction through a 7.8 mm convex anterior corneal dome onto a recessed 3.1 mm concave iris stroma for opposing crescent iris caustics, sculpted limbal darkening, warm sclera SSS, and 64-bit light-linked specular catchlights.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "cinema-lighting",
+    "hero-eyes",
+    "corneal-caustics",
+    "catchlights",
+    "light-linking",
+    "look-dev"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/CinemaFrontier/hero_look_dev_optics_config.json",
+    "Render/Lighting/CinemaFrontier/stage_craft_led_volume_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "very low (<0.06 ms M5 Max for analytic 6-iter Newton Snell solver + catchlights)",
+    "memory_impact": "very low (<0.4 MiB with zero caustic LUT texture allocation)",
+    "notes": "Isolates sharp corneal Fresnel catchlights via 64-bit light linking so eyes stay alive in dark shots without over-lighting facial skin."
+  }
+}

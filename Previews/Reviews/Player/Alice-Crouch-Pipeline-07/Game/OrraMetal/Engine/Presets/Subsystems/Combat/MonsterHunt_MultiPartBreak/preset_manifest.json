@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Combat/MonsterHunt_MultiPartBreak",
+  "category": "Subsystems",
+  "domain": "Combat",
+  "title": "Monster Hunt Multi-Part Break & Detachment",
+  "summary": "Scales part-break tracking to 512 assemblies x 32 breakable parts with 80% armored shell absorption until fractured, 2.75x exposed weakpoint payoff, and energetic 4.2 m/s part ejection.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "combat",
+    "monster-hunt",
+    "part-break",
+    "weakpoint",
+    "dismemberment"
+  ],
+  "overridden_modules": [
+    "Combat/combat_inspector_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/part_break_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (parallel batch chunk=8)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (512 assemblies x 32 parts)",
+    "notes": "Encourages targeted strikes to crack carapaces, sever tails/horns, and expose vulnerable inner tissue."
+  }
+}

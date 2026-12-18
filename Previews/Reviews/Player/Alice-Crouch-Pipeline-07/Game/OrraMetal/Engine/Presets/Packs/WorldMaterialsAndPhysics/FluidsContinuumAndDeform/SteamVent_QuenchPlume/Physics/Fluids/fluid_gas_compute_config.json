@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "air_dx_m": 0.25,
+  "air_buoyancy_beta": 0.068,
+  "air_vorticity_eps": 0.48,
+  "air_scalar_damping": 0.06
+}

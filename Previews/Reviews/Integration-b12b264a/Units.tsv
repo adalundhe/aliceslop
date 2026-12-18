@@ -1,0 +1,13 @@
+Build translation unit	Engine dependencies	Frontier dependencies in compiler receipt
+OrraMetal/Game/Characters/Nell/Groom.cpp	28	
+OrraMetal/Game/Characters/Nell/Lids.cpp	28	
+OrraMetal/Game/Characters/Nell/Nell.cpp	31	OrraMetal/Engine/Persistence/Frontier/AtomicFile.hpp
+OrraMetal/Game/Characters/Nell/Players.cpp	30	OrraMetal/Engine/Persistence/Frontier/AtomicFile.hpp
+OrraMetal/Game/Characters/Nell/Rig.cpp	31	OrraMetal/Engine/Persistence/Frontier/AtomicFile.hpp
+OrraMetal/Game/City/City.cpp	28	
+OrraMetal/Game/Enemies/Cast.cpp	41	OrraMetal/Engine/Persistence/Frontier/AtomicFile.hpp
+OrraMetal/Game/Enemies/Deep.cpp	30	OrraMetal/Engine/Persistence/Frontier/AtomicFile.hpp
+OrraMetal/Game/Enemies/Mourners.cpp	30	OrraMetal/Engine/Persistence/Frontier/AtomicFile.hpp
+OrraMetal/Game/Enemies/Procession.cpp	30	OrraMetal/Engine/Persistence/Frontier/AtomicFile.hpp
+OrraMetal/Game/Runtime/Physics.cpp	30	OrraMetal/Engine/Persistence/Frontier/AtomicFile.hpp
+OrraMetal/Game/Runtime/Runtime.mm	50	OrraMetal/Engine/Input/Frontier/AdaptiveHapticsAndSubframeInput.hpp, OrraMetal/Engine/Persistence/Frontier/AtomicFile.hpp, OrraMetal/Engine/Persistence/Frontier/Sha256.hpp

@@ -1,0 +1,37 @@
+{
+ "masterIds": [
+  "1d196553674f00d0e5167ba0e443a6ab0b3b91a22c45c006365325785eb7793c",
+  "ba25916e6bda9b02fef92a4ea7fcebda2a595391d89ca60bf9f013c226d1cbb5"
+ ],
+ "movement": [
+  "f486a33a6270b507a5043822cd2e92a1b9333c520d5b29a4b0e9a118abc99b1e",
+  "911334daa65c83acccd5ce114e6c09063417e83a6d98ab5fc4f1320a2f32fc29"
+ ],
+ "output": "21635fc36e67643f4b3d85cd9efe73d858ef9e14c88ea530898acf8430b434de",
+ "geometry": [
+  1416,
+  1080,
+  252,
+  0
+ ],
+ "display": [
+  944,
+  720
+ ],
+ "displayRate": 60,
+ "first": 244,
+ "last": 543,
+ "angleWindow": [
+  325,
+  458
+ ],
+ "rangeDegrees": [
+  49.117,
+  13.395,
+  41.244,
+  16.291
+ ],
+ "earlier": "04",
+ "current": "07",
+ "audio": "Take 07, matching five seconds"
+}

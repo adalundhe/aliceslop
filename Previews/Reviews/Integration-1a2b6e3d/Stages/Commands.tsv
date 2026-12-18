@@ -1,0 +1,21 @@
+Run	GPU group	Submissions	Sum ms	Invalid	Failed
+Combined-dry	Startup	1	0.915	0	0
+Combined-dry	Offline	16	676.535	0	0
+Combined-framing	Startup	1	1.027	0	0
+Combined-framing	Offline	13	568.432	0	0
+Combined-moving	Startup	1	0.659	0	0
+Combined-moving	Offline	60	2523.080	0	0
+Combined-wet	Startup	1	0.939	0	0
+Combined-wet	Offline	16	1704.752	0	0
+Metered-dry	Startup	1	1.022	0	0
+Metered-dry	Ridge	1	0.929	0	0
+Metered-dry	Offline	16	652.965	0	0
+Metered-framing	Startup	1	0.917	0	0
+Metered-framing	Ridge	1	0.650	0	0
+Metered-framing	Offline	13	570.557	0	0
+Metered-moving	Startup	1	0.929	0	0
+Metered-moving	Ridge	1	0.652	0	0
+Metered-moving	Offline	60	2575.893	0	0
+Metered-wet	Startup	1	1.113	0	0
+Metered-wet	Ridge	1	0.751	0	0
+Metered-wet	Offline	16	1657.271	0	0

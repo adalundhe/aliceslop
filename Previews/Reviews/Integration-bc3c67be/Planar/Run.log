@@ -1,0 +1,83 @@
+Waiting for the current project job to finish.
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Runtime offsets { { 0, -.1667 }, { -.25, .1667 }, { .25, -.389 }, { -.375, -.0556 }, { .125, .2778 }, { -.125, -.2778 }, { .375, .0556 }, { -.4375, .389 } }
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Course/street-again  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+band         0.632   0.298    2.922     1.619    2.256        48   3.371       0.00
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Course/settled  25 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+band         0.184   0.196    1.283     1.542    1.878         1   3.835       0.00
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Feather/street-again  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+band         0.631   0.297    2.922     1.619    2.257        48   3.375       0.00
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Feather/settled  25 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+band         0.182   0.195    1.283     1.541    1.881         1   3.836       0.00
+Input	From	Through	Previous_RMS	Trial_RMS	Previous_detail	Trial_detail	Previous_pct_at_limit	Trial_pct_at_limit
+street-again	1	39	1.539759	1.537767	3.784243	3.786285	0.0	0.0
+street-again	40	79	1.912079	1.912926	3.348813	3.351155	0.0	0.0
+street-again	80	119	1.684875	1.685058	3.028224	3.028665	0.0	0.0
+street-again	120	179	1.431786	1.43173	3.346756	3.3536	0.0	0.0
+street-again	1	179	1.619195	1.618972	3.371354	3.374715	0.0	0.0
+settled	17	24	1.507289	1.502558	3.771488	3.772382	0.0	0.0
+
+2026-12-16 23:32:45.832 patch-probe[23626:32414043] Missing required shader /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJ
+Grade axis X pitch 4.0 cm n=144 missing=0 magnitude RMS analytic 0.1764433 surface 0.3332193 vector error RMS 0.3182483 peak 1.2312185
+Grade axis X pitch 8.0 cm n=144 missing=0 magnitude RMS analytic 0.0173616 surface 0.2361789 vector error RMS 0.2362704 peak 0.7087255
+Grade axis Y pitch 4.0 cm n=144 missing=0 magnitude RMS analytic 0.1661305 surface 0.4830389 vector error RMS 0.4141658 peak 1.5663828
+Grade axis Y pitch 8.0 cm n=144 missing=0 magnitude RMS analytic 0.0166908 surface 0.3443325 vector error RMS 0.3411702 peak 1.3551418
+Material errors relative to equal-anchor quad. Linear RGB, normal XY, roughness RMS. Shift in cm before correction. Phase is adjacent-jitter luma RMS.
+Axis X zero-height surveyed triangles 12206
+Axis X 1x pitch 0.667 x 4.000 cm, 40 draws, 26.370750 GPU ms
+level        rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.000000 phase 0.03985688 contrast 0.02568910 invalid 0
+tag-only     rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.000000 phase 0.03985688 contrast 0.02568910 invalid 0
+split        rgb 0.00146620 normal 0.00226508 rough 0.00224277 shift 0.000000 phase 0.03984550 contrast 0.02568318 invalid 0
+level-centre rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.000000 phase 0.03985688 contrast 0.02568910 invalid 0
+split-centre rgb 0.00146620 normal 0.00226508 rough 0.00224277 shift 0.000000 phase 0.03984550 contrast 0.02568318 invalid 0
+Axis X 1x pitch 1.333 x 8.000 cm, 40 draws, 22.042167 GPU ms
+level        rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.000000 phase 0.05178021 contrast 0.03982476 invalid 0
+tag-only     rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.000000 phase 0.05178021 contrast 0.03982476 invalid 0
+split        rgb 0.00341006 normal 0.00030885 rough 0.00763911 shift 0.000000 phase 0.05178186 contrast 0.03985544 invalid 0
+level-centre rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.000000 phase 0.05178021 contrast 0.03982476 invalid 0
+split-centre rgb 0.00341006 normal 0.00030885 rough 0.00763911 shift 0.000000 phase 0.05178186 contrast 0.03985544 invalid 0
+Axis X 4x pitch 0.667 x 4.000 cm, 40 draws, 57.476625 GPU ms
+level        rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.316617 phase 0.03947558 contrast 0.02616861 invalid 0
+tag-only     rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.316617 phase 0.03947558 contrast 0.02616861 invalid 0
+split        rgb 0.03304508 normal 0.05056205 rough 0.06956517 shift 1.064248 phase 0.02831323 contrast 0.02109764 invalid 0
+level-centre rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.316617 phase 0.03985688 contrast 0.02568908 invalid 0
+split-centre rgb 0.00129773 normal 0.00224673 rough 0.00218244 shift 1.064248 phase 0.03984487 contrast 0.02568271 invalid 0
+Axis X 4x pitch 1.333 x 8.000 cm, 40 draws, 73.752125 GPU ms
+level        rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.633234 phase 0.05112641 contrast 0.03998939 invalid 0
+tag-only     rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.633234 phase 0.05112641 contrast 0.03998939 invalid 0
+split        rgb 0.05272392 normal 0.00342737 rough 0.12709898 shift 2.073412 phase 0.03160860 contrast 0.02884858 invalid 0
+level-centre rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.633234 phase 0.05178022 contrast 0.03982477 invalid 0
+split-centre rgb 0.00359391 normal 0.00030806 rough 0.00829751 shift 2.073412 phase 0.05178538 contrast 0.03985382 invalid 0
+Axis Y zero-height surveyed triangles 12177
+Axis Y 1x pitch 0.667 x 4.000 cm, 40 draws, 19.935417 GPU ms
+level        rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.000000 phase 0.04377182 contrast 0.02879396 invalid 0
+tag-only     rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.000000 phase 0.04377182 contrast 0.02879396 invalid 0
+split        rgb 0.00100142 normal 0.00050976 rough 0.00239813 shift 0.000000 phase 0.04378885 contrast 0.02878973 invalid 0
+level-centre rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.000000 phase 0.04377182 contrast 0.02879396 invalid 0
+split-centre rgb 0.00100142 normal 0.00050976 rough 0.00239813 shift 0.000000 phase 0.04378885 contrast 0.02878973 invalid 0
+Axis Y 1x pitch 1.333 x 8.000 cm, 40 draws, 22.434375 GPU ms
+level        rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.000000 phase 0.04830381 contrast 0.03983353 invalid 0
+tag-only     rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.000000 phase 0.04830381 contrast 0.03983353 invalid 0
+split        rgb 0.00526119 normal 0.00027092 rough 0.01208934 shift 0.000000 phase 0.04838298 contrast 0.03985942 invalid 0
+level-centre rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.000000 phase 0.04830381 contrast 0.03983353 invalid 0
+split-centre rgb 0.00526119 normal 0.00027092 rough 0.01208934 shift 0.000000 phase 0.04838298 contrast 0.03985942 invalid 0
+Axis Y 4x pitch 0.667 x 4.000 cm, 40 draws, 52.288000 GPU ms
+level        rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.316617 phase 0.04323628 contrast 0.02880903 invalid 0
+tag-only     rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.316617 phase 0.04323628 contrast 0.02880903 invalid 0
+split        rgb 0.03710014 normal 0.05025969 rough 0.07729880 shift 1.055330 phase 0.03138873 contrast 0.02422391 invalid 0
+level-centre rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.316617 phase 0.04377184 contrast 0.02879396 invalid 0
+split-centre rgb 0.00098669 normal 0.00050981 rough 0.00222053 shift 1.055330 phase 0.04378809 contrast 0.02879112 invalid 0
+Axis Y 4x pitch 1.333 x 8.000 cm, 40 draws, 74.540458 GPU ms
+level        rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.633234 phase 0.04766632 contrast 0.03962550 invalid 0
+tag-only     rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.633234 phase 0.04766632 contrast 0.03962550 invalid 0
+split        rgb 0.05835913 normal 0.00290056 rough 0.14410578 shift 2.068098 phase 0.02957096 contrast 0.02925141 invalid 0
+level-centre rgb 0.00000000 normal 0.00000000 rough 0.00000000 shift 0.633234 phase 0.04830171 contrast 0.03982752 invalid 0
+split-centre rgb 0.00527357 normal 0.00027256 rough 0.01209560 shift 2.068098 phase 0.04838803 contrast 0.03986210 invalid 0
+Input, coverage and control checks passed. Centre-anchor changes are diagnostic only.
+All GPU submissions 9, 348.997792 ms total, 0 invalid timings, 0 failed

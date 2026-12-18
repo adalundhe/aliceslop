@@ -1,0 +1,8 @@
+Window b27a7670 submitted 88, presented 86. Combined d4e7a7b4 ran offscreen.
+All 360 command, camera and state records match the live control.
+bgra 5c8f3bd2ba050b4bf8aa5cb84729d31a00ae29e50c47b238fa893b071dd5a430
+md5 1a45fd9157c0f34e06369917423eff5cacb403e6aef5ecd11df0eb75b8cff263
+Two camera hosts match on all submitted, decoded and sound frames
+Preimages 38 Already current 4
+Current build dependencies match d4e7a7b4c131e6848ebed44dc61caccace607b361240f04b69776866ec94c077
+All nine camera pictures preserved after job and physics integration

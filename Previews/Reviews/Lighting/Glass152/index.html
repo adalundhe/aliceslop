@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water on glass · Saint Orra</title>
+<style>
+:root{color-scheme:dark;--light:#efeade;--dim:#b0bcbf;--sun:#f5c783;--line:#354044;font:16px/1.45 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif}
+*{box-sizing:border-box}body{background:#101416;color:var(--light);margin:0}
+main{max-width:1720px;padding:clamp(16px,3.2vw,54px);margin:auto}header,nav,.bar,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px}h1{font:400 clamp(30px,4vw,54px)/1.08 Georgia,serif;margin:.15em 0}
+small,.stats{font:12px/1.5 ui-monospace,monospace;letter-spacing:.02em;color:var(--dim)}
+small{text-transform:uppercase;letter-spacing:.142em;color:var(--sun)}
+nav,.bar{justify-content:flex-start;gap:7px}
+button{font:inherit;color:var(--light);border:1px solid var(--line);background:#1d2427;padding:7px 13px;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--sun)}button[aria-pressed=true]{background:var(--sun);color:#21272a;border-color:var(--sun)}
+a{color:var(--sun);text-underline-offset:.2em}.view{display:grid;grid-template-columns:minmax(0,1fr) clamp(265px,25vw,425px);gap:23px}video,canvas{width:100%;display:block;background:#070909}video{aspect-ratio:16/9}canvas{aspect-ratio:1/1;width:min(100%,42vh)}
+article{min-width:0}aside{border-left:1px solid var(--line);padding-left:20px}
+.stats{padding:10px 0}.bar{margin-top:12px;border-top:1px solid var(--line);padding-top:13px}
+#times button{font:14px ui-monospace,monospace;padding:9px}
+h2{font-weight:550;font-size:17px;margin:0 0 8px}p{color:var(--dim);font-size:14px;margin:10px 0 16px;max-width:78ch}
+footer{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:810px){.view{display:block}aside{padding:12px 0 0;border:0;border-top:1px solid var(--line);margin-top:18px}canvas{width:min(100%,315px)}}
+</style>
+<main>
+<header><div><small>Saint Orra &nbsp; / &nbsp; Camera study</small><h1>Water on glass</h1></div><nav id="streets" aria-label="Location"></nav></header>
+<div class="view">
+<article><video controls playsinline muted preload="auto" id="film" src="Bell152A.mp4"></video>
+<div class="stats"><span id="stats"></span><span id="count"></span></div>
+<div class="bar"><button id="replay">From the start</button><button id="prev" aria-label="Previous frame">−1 frame</button><button id="next" aria-label="Next frame">+1 frame</button><a href="Bell152A.mp4" id="original">Open full size ↗</a></div>
+<p>Watch the whole walk, or pick an impact to replay it in context. The close view comes from this same frame. For the clearest split, see the last impact on Bell and the fourth on Quayside.</p></article>
+<aside><h2 id="label">Contact area</h2>
+<canvas id="detail" width="304" height="304" aria-label="Close view from this same frame"></canvas>
+<div id="times" class="bar" aria-label="Impact times"></div>
+<p>These walks show drops spreading and splitting. There were no collisions between separate arrivals.</p></aside>
+</div>
+<footer class="stats"><span id="build"></span><span>Software rays &nbsp; · &nbsp; Scripted walk &nbsp; · &nbsp; Normal exposure</span></footer>
+<noscript>Choose Open full size for native playback.</noscript>
+</main>
+<script>
+const run=[{"title":"Bell Street","name":"Bell152A.mp4","build":"237f17c8da01","n":461,"w":1920,"h":1080,"events":[[47,315,826],[72,776,121],[86,1651,680],[374,1701,449],[419,566,405]]},{"title":"Quayside","name":"Quay152A.mp4","build":"237f17c8da01","n":496,"w":1920,"h":1080,"events":[[45,713,754],[123,426,485],[230,341,589],[405,483,263],[463,1136,1024]]}], el=id=>document.getElementById(id),v=el('film'),c=el('detail'),ctx=c.getContext('2d');
+let film=run[0],frame=0,focus=-1,manual=-1;
+const make=(target,text,action)=>{const b=document.createElement('button');b.textContent=text;b.onclick=action;el(target).appendChild(b);return b};
+function light(target,n){Array.from(el(target).children).forEach((button,i)=>button.setAttribute('aria-pressed', String(i===n)))}
+function draw(t){
+ if(v.readyState<2)return;
+ frame=Math.min(film.n-1,Math.max(0,Math.floor(t*60+.0002)));
+ let f=0;
+ for(let i=1;i<film.events.length;i++)if(frame>=film.events[i][0]-5)f=i;
+ if(manual>=0 && frame<film.events[manual][0]+8 && frame>=film.events[manual][0]-15)f=manual;else manual=-1;
+ const [at,x,y]=film.events[f],s=film.w/1920;
+ const left=Math.max(0,Math.min(1920-304,x-152)),top=Math.max(0,Math.min(1080-304,y-100));
+ ctx.drawImage(v,left*s,top*s,304*s,304*s,0,0,c.width,c.height);
+ if(f!==focus){focus=f;el('label').textContent='Contact area '+(f+1)+' of '+film.events.length;light('times',f)}
+ el('count').textContent=(frame/60).toFixed(2)+' s  /  frame '+frame;
+}
+function playFrom(n,index=-1){manual=index;v.currentTime=(Math.max(0,n)+.05)/60;v.playbackRate=1;v.play().catch(()=>{})}
+function openFilm(i,play){
+ v.pause();film=run[i];manual=focus=-1;frame=0;light('streets',i);
+ el('stats').textContent=film.w+' × '+film.h+'   ·   60 fps   ·   '+film.n+' frames';
+ el('build').textContent='Build '+film.build+'   /   '+film.name;
+ el('original').href=film.name;el('times').replaceChildren();c.width=c.height=304*film.w/1920;
+ film.events.forEach(([f],j)=>make('times',(f/60).toFixed(2)+' s',()=>playFrom(f-14,j)));
+ v.src=film.name;
+ if(play)v.play().catch(()=>{});
+}
+run.forEach((row,i)=>make('streets',row.title,()=>openFilm(i,true)));
+el('replay').onclick=()=>playFrom(0);
+function step(n){v.pause();v.currentTime=(Math.min(film.n-1,Math.max(0,frame+n))+.125)/60}
+el('prev').onclick=()=>step(-1);el('next').onclick=()=>step(1);
+for(const command of ['seeked','loadeddata','ended'])v.addEventListener(command,()=>draw(v.currentTime));
+if('requestVideoFrameCallback' in v){
+ const read=(_,info)=>{draw(info.mediaTime);v.requestVideoFrameCallback(read)};v.requestVideoFrameCallback(read);
+}else{const read=()=>{if(!v.paused)draw(v.currentTime);requestAnimationFrame(read)};read()}
+openFilm(0,false)
+</script></html>

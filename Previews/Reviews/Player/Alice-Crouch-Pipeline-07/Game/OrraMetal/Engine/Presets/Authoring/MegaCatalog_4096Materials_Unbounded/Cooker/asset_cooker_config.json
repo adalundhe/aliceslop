@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "max_meshlet_vertices": 128,
+  "max_meshlet_triangles": 256,
+  "max_assets": 0,
+  "max_meshlets": 0,
+  "max_dependencies": 0,
+  "max_materials": 0,
+  "max_textures": 0,
+  "max_vertices_per_bundle": 0,
+  "verify_checksum_on_open": true
+}

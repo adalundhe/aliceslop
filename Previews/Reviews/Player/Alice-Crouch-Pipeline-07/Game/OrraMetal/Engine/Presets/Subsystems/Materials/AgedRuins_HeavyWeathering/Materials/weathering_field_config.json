@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 8.5,
+    "relative_humidity_01": 0.86,
+    "salinity_g_kg": 8.5,
+    "wind_speed_mps": 9.5,
+    "storm_duration_s": 28800.0
+  },
+  "rates": {
+    "runoff_streak_contrast": 0.58,
+    "moss_growth_tau_hours": 48.0,
+    "moss_max_thickness_mm": 18.0,
+    "moss_sun_inhibition": 0.72,
+    "uv_bleach_tau_hours": 360.0,
+    "uv_max_bleach_01": 0.82,
+    "oxidation_tau_hours": 72.0,
+    "oxidation_max_thickness_um": 450.0,
+    "maritime_salinity_boost": 4.2,
+    "wear_polish_roughness_reduction": 0.62,
+    "wear_deposit_scrub_strength": 0.96,
+    "scratch_patina_carve_gain": 1.85
+  }
+}

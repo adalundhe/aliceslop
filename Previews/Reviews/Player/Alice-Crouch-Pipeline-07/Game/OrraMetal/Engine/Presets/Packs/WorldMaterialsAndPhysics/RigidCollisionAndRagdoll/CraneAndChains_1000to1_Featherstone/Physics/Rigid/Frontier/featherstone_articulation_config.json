@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 16,
+  "integrator": "rk4",
+  "default_armature": 0.08,
+  "joint_damping": 1.8,
+  "limit_restitution": 0.05,
+  "cholesky_epsilon": 1e-14,
+  "max_links_per_articulation": 256,
+  "max_adaptive_substeps": 2048,
+  "enable_parallel": true
+}

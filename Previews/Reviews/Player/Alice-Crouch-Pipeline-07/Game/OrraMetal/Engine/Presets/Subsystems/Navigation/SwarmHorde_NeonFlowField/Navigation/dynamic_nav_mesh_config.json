@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "orca_cell_size_m": 2.0,
+  "default_agent_radius_m": 0.32,
+  "default_agent_max_speed_mps": 4.2,
+  "default_neighbor_dist_m": 4.5,
+  "default_max_neighbors": 24
+}

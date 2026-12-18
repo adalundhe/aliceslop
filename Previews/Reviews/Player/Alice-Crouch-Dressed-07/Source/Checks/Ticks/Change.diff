@@ -1,0 +1,33 @@
+--- a/Outline.hpp
++++ b/Outline.hpp
+@@ -21,7 +21,7 @@
+     static constexpr const char* names[Count]={"skin","glove","nail","mount","pommel","grip","guard","blade"};
+     std::array<Pieces, Count> tools;
+     Pieces panels;
+-    std::array<bool,840> requested{};
++    std::array<bool,1680> requested{};
+     std::ofstream out;
+     Sites sites;
+ 
+@@ -34,7 +34,7 @@
+             if(requested.at(n))throw std::runtime_error("duplicate frame");
+             requested[n]=true;
+         }
+-        if(!list.eof()||!requested[0]||!requested[839])throw std::runtime_error("Missing control frames");
++        if(!list.eof()||!requested[0]||!requested[1679])throw std::runtime_error("Missing control frames");
+         out.exceptions(std::ios::badbit|std::ios::failbit);
+         out.open(root/"Clearance.csv");
+         out<<std::setprecision(10);
+--- a/OutlineStudy.mm
++++ b/OutlineStudy.mm
+@@ -129,8 +129,8 @@
+                 poseStamp(r.bones,r.muscles,r.skirt,r.hair,r.face,r.neckline,r.hands,r.settings,
+                     clothStamp(r.clothField()),r.temple,strandStamp(r.strandFrames()),r.carried)};
+             require(fwrite(evidence,sizeof evidence,1,stamps)==1,"control stamps",i);
+-            if(i&1) @autoreleasepool {
+-                shape.sample(r,city,unsigned(i/2));
++            @autoreleasepool {
++                shape.sample(r,city,unsigned(i));
+                 const uint64_t seen=poseStamp(r.bones,r.muscles,r.skirt,r.hair,r.face,r.neckline,r.hands,r.settings,
+                     clothStamp(r.clothField()),r.temple,strandStamp(r.strandFrames()),r.carried);
+                 require(seen==evidence[1]&&r.digest()==evidence[0],"Surface study changed committed pose",i);

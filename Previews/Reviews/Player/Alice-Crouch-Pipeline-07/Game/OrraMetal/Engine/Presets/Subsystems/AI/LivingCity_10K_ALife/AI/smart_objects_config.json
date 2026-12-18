@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_slots": 4096,
+  "storm_shelter_threshold": 0.3,
+  "storm_shelter_bonus": 4.5,
+  "exposed_rain_penalty": 3.5
+}

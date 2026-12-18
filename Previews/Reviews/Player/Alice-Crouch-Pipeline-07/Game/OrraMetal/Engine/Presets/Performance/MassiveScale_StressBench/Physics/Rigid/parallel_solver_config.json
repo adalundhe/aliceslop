@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "velocity_iterations": 8,
+  "large_island_body_threshold": 32,
+  "large_island_constraint_threshold": 48,
+  "enable_parallel": true,
+  "enable_sleeping": true,
+  "profile_phases": true
+}

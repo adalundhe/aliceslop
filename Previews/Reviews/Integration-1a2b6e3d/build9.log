@@ -1,0 +1,17 @@
+Waiting for the current project job to finish.
+Wed Dec 16 18:41:17 PST 2026
+  219 |     is_convertible_v<remove_reference_t<ranges::range_reference_t<_Range>> (*)[], _ElementType (*)[]>;
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/span:477:35: note: candidate template ignored: could not match 'span' against 'std::vector'
+  477 |   _LIBCPP_HIDE_FROM_ABI constexpr span(const span<_OtherElementType, _OtherExtent>& __other) noexcept
+      |                                   ^
+OrraMetal/Engine/Streaming/TextureStreamPool.hpp:4000:83: note: passing argument to parameter 'cpuHints' here
+ 4000 |         fx::Result<TextureTickReport, StreamError> tick( std::span<const TextureCpuHint> cpuHints = {},
+      |                                                                                          ^
+19 errors generated.
+make: *** [Saved/OrraMetal/tests-StreamingEngineTest.o] Error 1
+Prefilter impulse 16/16 diagonal 16/16 flat 8/8 HDR 8/8 GPU 1 submission 0.010375 ms
+{"assets": 190, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "b5c19783012be41ecf22d51cf7e0140f4145105c9c6ffec1ce1db668c53368c2", "options": ["--review", "--traverse", "--hold", "--frames", "8", "--width", "1280", "--samples", "4"], "pictures": 8, "pngs": 8, "ray_mode": "software", "receipt": "Saint Orra build 1a2b6e3defd4c12249412237b01464bf63732e3b1f705965b80483bdb09229cc shot 2c1140656b003e0ed2a30397ce3a0b760637a6e20a2ba0e79fbac5b20e4bce77 take 9eacf1bb768a458ae7786f9424a3e378b6dba2f572e531efcad5d8003796551f", "rejected_swap_index": null, "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "width": 1280}
+dry isolated white pixels [0, 0, 0, 0, 0, 0, 0, 0] total 0 worst None
+Wed Dec 16 18:43:08 PST 2026
+Wed Dec 16 18:44:00 PST 2026

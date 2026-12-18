@@ -1,0 +1,4 @@
+control 0000.png differing pixels 0 max delta 0 channels [] MAE 0.0 first locations []
+control 0001.png differing pixels 0 max delta 0 channels [] MAE 0.0 first locations []
+override 0000.png differing pixels 2271 max delta 66 channels [0, 1, 2] MAE 0.0020457175925925925 first locations [(640, 164), (658, 164), (713, 170), (601, 171), (692, 171)]
+override 0001.png differing pixels 1593 max delta 12 channels [0, 1, 2] MAE 0.0009696903935185185 first locations [(670, 181), (595, 187), (696, 187), (677, 188), (642, 189)]

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "backup_ring_count": 3,
+  "max_payload_bytes": 134217728,
+  "write_chunk_bytes": 524288,
+  "require_full_fsync": true,
+  "require_hmac_verification": true
+}

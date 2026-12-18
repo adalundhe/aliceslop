@@ -1,0 +1,38 @@
+{
+  "approval": "ear-side pigment only",
+  "crop": [
+    1700,
+    658,
+    1000,
+    627
+  ],
+  "frame": 12,
+  "take": {
+    "assets": 86,
+    "gpu": "Apple M5 Max",
+    "height": 2160,
+    "manifest_sha256": "5bac6b503f2d4a93d971f988bfeda1e9ccd231b07243b89e5b5ddabe7a287354",
+    "options": [
+      "--yaw",
+      "-.79",
+      "--ev",
+      ".17",
+      "--rays",
+      "software",
+      "--width",
+      "3840",
+      "--frames",
+      "13",
+      "--capture-from",
+      "11",
+      "--climate",
+      "2264"
+    ],
+    "pictures": 13,
+    "pngs": 2,
+    "ray_mode": "software",
+    "receipt": "Saint Orra build 83f6074b9359c98ae49317bed7289becf0fc4695cc463add685d110da1420422 shot 57917d2b6f9832494b51075dc4ffb627dd1bc1e923b9f4e9d88205d8a34b7a2e take 1ba081cbb102b1eafc494cf14abbb943bfd6eb919ac8487cc031a4f740ebf2ec",
+    "rejected_swap_index": 12,
+    "width": 3840
+  }
+}

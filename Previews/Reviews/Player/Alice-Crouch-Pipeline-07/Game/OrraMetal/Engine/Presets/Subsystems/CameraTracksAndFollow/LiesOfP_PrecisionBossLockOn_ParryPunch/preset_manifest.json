@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CameraTracksAndFollow/LiesOfP_PrecisionBossLockOn_ParryPunch",
+  "category": "Subsystems/CameraTracksAndFollow",
+  "title": "Lies of P — Precision Boss Lock-On & Parry Micro-Zoom Punch",
+  "summary": "Dynamic multi-target bounding-frustum melee camera built for towering 4.5m+ leaping bosses with overhead zenith anti-whip-pan yaw rate damping, snappy parry/fatal micro-zoom punch-in, soft strafe recenter, and thin-pillar anti-occlusion rejection.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "boss-lock-on",
+    "melee-combat",
+    "parry-punch",
+    "anti-whip-pan",
+    "multi-target",
+    "lamppost-rejection"
+  ],
+  "target_hardware": "Apple Silicon (M1-M5 Max)",
+  "memory_budget_note": "0 B unattached; < 24 KiB attached with 16 pre-reserved group targets (0 steady-state allocs)",
+  "frame_budget_note": "< 3.0 us/frame full boss lock-on + multi-whisker stack on Apple M5 Max",
+  "overridden_modules": [
+    "Camera/TracksAndFollow/camera_track_system_config.json",
+    "Camera/TracksAndFollow/camera_zones_and_one_shot_director_config.json",
+    "Camera/TracksAndFollow/smart_follow_and_framing_config.json"
+  ]
+}

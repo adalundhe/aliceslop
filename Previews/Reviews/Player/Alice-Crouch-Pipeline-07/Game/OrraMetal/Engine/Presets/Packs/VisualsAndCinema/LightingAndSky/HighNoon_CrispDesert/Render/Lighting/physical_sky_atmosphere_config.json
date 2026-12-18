@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "sky_raymarch_steps": 32,
+  "aerial_max_distance_km": 80.0,
+  "default_ozone_multiplier": 0.85,
+  "default_mie_turbidity": 1.15
+}

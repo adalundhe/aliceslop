@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "base_iso": 250.0,
+    "dynamic_range_stops": 15.5
+  },
+  "optics": {
+    "shutter_angle_deg": 180.0,
+    "frame_rate_fps": 24.0,
+    "iso": 250.0
+  },
+  "auto_exposure": {
+    "max_ev100": 18.0
+  }
+}

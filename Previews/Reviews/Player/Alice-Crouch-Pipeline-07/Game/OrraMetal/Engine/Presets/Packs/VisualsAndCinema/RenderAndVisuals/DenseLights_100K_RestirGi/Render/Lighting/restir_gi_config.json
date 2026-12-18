@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "buffer_width": 1280,
+  "buffer_height": 720,
+  "max_lights": 131072,
+  "max_occluders": 256,
+  "initial_candidates": 64,
+  "temporal_m_clamp": 24,
+  "spatial_neighbors": 6,
+  "spatial_radius_px": 14.0,
+  "normal_similarity_cos": 0.92,
+  "depth_similarity_rel": 0.08,
+  "use_alias_table": true,
+  "enable_visibility_pass": true,
+  "enable_temporal_reuse": true,
+  "enable_spatial_reuse": true,
+  "enable_unbiased_mis": true
+}

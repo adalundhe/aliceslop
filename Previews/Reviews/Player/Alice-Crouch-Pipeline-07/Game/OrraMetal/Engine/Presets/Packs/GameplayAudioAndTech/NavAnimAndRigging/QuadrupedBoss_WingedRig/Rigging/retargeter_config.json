@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_chains": 128,
+  "stride_scale_min": 0.2,
+  "stride_scale_max": 4.5,
+  "foot_ground_contact_threshold_cm": 6.0
+}

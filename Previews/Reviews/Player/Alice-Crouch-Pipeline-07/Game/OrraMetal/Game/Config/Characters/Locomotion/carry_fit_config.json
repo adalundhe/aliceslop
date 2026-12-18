@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "sash_stations_cm": [-15.3, -2.6, 7.0],
+  "guard_stations_cm": [-3.0, 3.0]
+}

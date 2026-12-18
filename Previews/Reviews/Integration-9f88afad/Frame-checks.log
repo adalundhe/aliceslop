@@ -1,0 +1,12 @@
+source Stock Metal IO cumulative startup submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 41.241928 ms (overlap possible)
+source Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 51.437934 ms (overlap possible)
+source Stock submitted 75 feedback 75 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864
+source Stock Metal IO cumulative startup submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 33.414899 ms (overlap possible)
+source Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 46.217301 ms (overlap possible)
+source Stock submitted 180 feedback 180 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864
+again Stock Metal IO cumulative startup submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 43.508478 ms (overlap possible)
+again Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 53.006737 ms (overlap possible)
+again Stock submitted 180 feedback 180 scheduled 22 promoted 22 evicted 0 high 7760896 tail 5668864
+offline- raw BGRA 180/180 identical, first five differences [], last five []
+offline- video 180/180 identical, first five differences [], last five []
+offline- audio 141/141 identical, first five differences [], last five []

@@ -1,0 +1,7 @@
+Waiting for the current project job to finish.
+Startup GPU submissions 1 sum 1.414 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.414 ms, invalid 0, 
+Ridge GPU submissions 1 sum 0.620 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.620 ms, invalid 0, fa
+Offline GPU submissions 180 sum 11746.050 ms (overlap possible), render 180/11746.050 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms,
+Startup GPU submissions 1 sum 1.482 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.482 ms, invalid 0, 
+Ridge GPU submissions 1 sum 0.623 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.623 ms, invalid 0, fa
+Offline GPU submissions 180 sum 11180.317 ms (overlap possible), render 180/11180.317 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms,

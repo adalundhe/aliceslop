@@ -1,0 +1,7 @@
+Source and phase, commands and GPU ms, render count/ms, stream count/ms, readback count/ms, upload count/ms, invalid and failed. Sums may overlap.
+launcher.mhD4Ec/production.log Startup 1 0.909 0 0.0 0 0.0 0 0.0 1 0.909 0 0
+launcher.mhD4Ec/production.log Offline 2 191.383 2 191.383 0 0.0 0 0.0 0 0.0 0 0
+launcher.mhD4Ec/production.log all 3 192.292 2 191.383 0 0.0 0 0.0 1 0.909 0 0
+launcher.mhD4Ec/view.log Startup 1 0.93 0 0.0 0 0.0 0 0.0 1 0.93 0 0
+launcher.mhD4Ec/view.log Offline 2 83.929 2 83.929 0 0.0 0 0.0 0 0.0 0 0
+launcher.mhD4Ec/view.log all 3 84.859 2 83.929 0 0.0 0 0.0 1 0.93 0 0

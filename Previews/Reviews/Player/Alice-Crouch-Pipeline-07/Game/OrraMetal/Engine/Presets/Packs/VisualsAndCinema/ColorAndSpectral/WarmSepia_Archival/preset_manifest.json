@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/ColorAndSpectral/WarmSepia_Archival",
+  "category": "Packs",
+  "domain": "ColorAndSpectral",
+  "title": "Warm Sepia Silver-Sulfide Archival",
+  "summary": "Archival silver-sulfide sepia tone with warm umber highlights, deep espresso shadows, Double-X monochrome base grain, and nostalgic 0.35 mechanical gate weave.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "grading",
+    "sepia",
+    "archival",
+    "vintage",
+    "flashback"
+  ],
+  "overridden_modules": [
+    "Camera/optical_filters_and_film_config.json",
+    "Color/hdr_display_and_grading_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (CDL sepia split + Double-X grain & weave)",
+    "memory_impact": "negligible",
+    "notes": "Evokes historical photographs, memory flashbacks, and antique print plate aesthetics."
+  }
+}

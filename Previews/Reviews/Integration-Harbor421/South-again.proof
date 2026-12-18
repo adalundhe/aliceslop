@@ -1,0 +1,4 @@
+Saint Orra build dcdd39bd4abc0e45d7730a3ccd629d9328451e822dab9cc3e735f091f8879e9c shot bbeb5c74f9679e04d3396f5e6e20c0a0be0c6920b4de120589a00290bf5f144e take ba11da703de922f8bea59b9ec4860f6638996b4085ee83c169cf0546de14df4b
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--play-tape": "14403bce4ab0c6cd16931ff6dbf1dc94892685b490d601a141160aec70a4d6e8", "--rays": "software", "--width": 1920}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  110 assets
+Movie SHA-256 6f9831263b71d151823517c66c78d1a4657b63a36f75073426aae0f05e6188a0
+Previews/Reviews/Integration-Harbor421/South-again.mp4  1920 × 1080 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.02534

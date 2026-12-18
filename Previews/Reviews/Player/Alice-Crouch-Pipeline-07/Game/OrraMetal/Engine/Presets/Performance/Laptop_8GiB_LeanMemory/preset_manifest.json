@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Performance/Laptop_8GiB_LeanMemory",
+  "category": "Performance",
+  "title": "Thin-and-Light Laptop \u2014 8 GiB Lean Memory",
+  "summary": "Memory-disciplined, thermally quiet baseline for base Apple Silicon laptops (8-16 GiB RAM). Shrinks streaming pools, world-partition rings, VSM page caches, and CPU spin windows to eliminate swap pressure.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "performance",
+    "laptop",
+    "8gb",
+    "lean-memory",
+    "battery",
+    "thermal"
+  ],
+  "target_hardware": "MacBook Air / Base M-series Apple Silicon (8-16 GiB Unified Memory)",
+  "memory_budget_note": "Tight ~276 MiB engine streaming + partition footprint (32 MiB asset heap, 64 MiB high-mip pool, 160 MiB world partition).",
+  "frame_budget_note": "Targets steady 60 fps at 1080p-1440p with low spin waits (40 us) to preserve battery and prevent thermal throttling.",
+  "overridden_modules": [
+    "Core/all_core_runtime_config.json",
+    "Core/memory_config.json",
+    "Core/static_tile_blob_config.json",
+    "Render/Lighting/restir_gi_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/Visuals/hybrid_reflections_config.json",
+    "Streaming/resource_stream_engine_config.json",
+    "Streaming/texture_stream_pool_config.json",
+    "World/world_partition_config.json"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CameraTracksAndFollow/Uncharted_SubjectProjected_DollyRail",
+  "category": "Subsystems/CameraTracksAndFollow",
+  "title": "Uncharted — Subject-Projected Dolly Rail & Set-Piece Follow",
+  "summary": "Hairpin-safe subject-projected spline dolly cart with windowed monotonic golden-section search, hysteresis step clamping, synchronized dual aim-rails, proactive velocity look-ahead, and slope pitch framing for dynamic traversal set-pieces.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "subject-projected-cart",
+    "dolly-rail",
+    "arc-length-spline",
+    "dual-aim-rail",
+    "set-piece",
+    "traversal"
+  ],
+  "target_hardware": "Apple Silicon (M1-M5 Max)",
+  "memory_budget_note": "0 B unattached; < 32 KiB attached with 256 pre-reserved spline knots (0 steady-state allocs)",
+  "frame_budget_note": "< 3.0 us/frame subject-projected spline cart + anti-occlusion on Apple M5 Max",
+  "overridden_modules": [
+    "Camera/TracksAndFollow/camera_track_system_config.json",
+    "Camera/TracksAndFollow/camera_zones_and_one_shot_director_config.json",
+    "Camera/TracksAndFollow/smart_follow_and_framing_config.json"
+  ]
+}

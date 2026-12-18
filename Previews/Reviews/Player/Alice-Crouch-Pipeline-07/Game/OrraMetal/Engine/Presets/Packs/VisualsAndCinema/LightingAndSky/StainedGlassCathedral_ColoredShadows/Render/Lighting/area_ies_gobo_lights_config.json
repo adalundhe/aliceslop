@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "max_gobo_masks": 32,
+  "gobo_tex_dim": 512,
+  "volumetric_raymarch_steps": 64,
+  "enable_textured_emitters": true,
+  "enable_volumetric_gobos": true
+}

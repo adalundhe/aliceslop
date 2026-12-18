@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "default_max_posture": 55.0,
+  "default_max_poise": 30.0,
+  "perfect_deflect_window_sec": 0.048,
+  "timed_parry_window_sec": 0.095,
+  "guard_break_stagger_sec": 2.2,
+  "riposte_window_sec": 1.75,
+  "riposte_damage_multiplier": 4.5,
+  "deflect_posture_transfer_scale": 2.1,
+  "hitstop_max_duration_sec": 0.14
+}

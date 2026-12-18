@@ -1,0 +1,4 @@
+Saint Orra build dcdd39bd4abc0e45d7730a3ccd629d9328451e822dab9cc3e735f091f8879e9c shot 6bf9c3f0bf0f6e40b1c2c4fba12651d57822d60b507dd701f5a1b7cfd3f5a234 take 83c1ea8fbadee585cc69ab507dc7f2c75452d4b7ca1407ab850229d1b7da1f1e
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--play-tape": "2a1ba843229ca84ac3a2f6888bb476253558795ff56dd12a5e946c71de39f4ae", "--rays": "software", "--width": 1920}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  110 assets
+Movie SHA-256 3a6643c85f2d5b466e01728d098151ee2a06f6da34ee9c9fb5b5360b7f0fc7f8
+Previews/Reviews/Integration-Harbor421/Live-again.mp4  1920 × 1080 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.02534

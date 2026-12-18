@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "guard_pose_rate": 19.0,
+  "seat_height_rate": 49.0,
+  "seat_x_rate": 42.0,
+  "seat_y_rate": 41.0,
+  "thoracic_rate": 42.0,
+  "sway_rate": 39.0,
+  "yield_rate": 44.0,
+  "curl_rate": 38.0,
+  "cervical_rate": 24.0,
+  "nod_rate": 31.0,
+  "cervical_pan_limit_deg": 44.0,
+  "nod_pitch_min_deg": -34.0,
+  "nod_pitch_max_deg": 22.0,
+  "reach_soft_zone_cm": 7.8,
+  "reach_inner_min_cm": 22.6,
+  "spine_pitch_weights": [
+    0.37,
+    0.35,
+    0.28
+  ],
+  "spine_yaw_weights": [
+    0.27,
+    0.39,
+    0.34
+  ],
+  "spine_roll_weights": [
+    0.33,
+    0.38,
+    0.29
+  ],
+  "neck_collar_share": 0.37,
+  "neck_skull_share": 0.63
+}

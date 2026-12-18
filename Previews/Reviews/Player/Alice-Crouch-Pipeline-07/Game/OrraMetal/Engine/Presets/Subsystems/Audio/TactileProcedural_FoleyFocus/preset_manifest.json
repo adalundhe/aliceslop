@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Audio/TactileProcedural_FoleyFocus",
+  "category": "Subsystems",
+  "domain": "Audio",
+  "title": "Tactile Procedural Foley & Exertion Vocal Synth",
+  "summary": "Spotlights physics-synthesized audio: 64 Minnaert raindrop voices, crisp Q=18 Strouhal blade-whistle resonances, boosted metal/stone scrape asperity, and expressive 32-voice formant breathing/exertion vocal synthesis.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "foley",
+    "procedural",
+    "blade-whistle",
+    "vocal-synth",
+    "raindrops"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/partitioned_convolution_and_vocal_synth_config.json",
+    "Audio/audio_dsp_graph_config.json",
+    "Audio/dynamic_mix_and_music_config.json",
+    "Audio/procedural_foley_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (64 raindrop resonators + 32 formant vocal voices)",
+    "gpu_impact": "negligible",
+    "memory_impact": "very low (zero sample RAM for procedural foley)",
+    "notes": "Makes every blade draw, armor scrape, puddle step, and heavy breath physically responsive to impact speed and fatigue."
+  }
+}

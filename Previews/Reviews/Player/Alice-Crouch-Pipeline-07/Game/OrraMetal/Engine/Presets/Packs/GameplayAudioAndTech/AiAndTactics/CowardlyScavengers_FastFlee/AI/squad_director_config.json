@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "regroup_casualty_ratio": 0.2,
+  "regroup_spread_radius_m": 42.0
+}

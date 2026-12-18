@@ -1,0 +1,489 @@
+Worker team 18 threads, barrier spin 20 us, task scheduler 18 threads
+Light atlas 1311516 bytes, SHA-256 de74e1db30f0ae15936e0eb26b8b5721c69ba95d9ccc88d39a507025ada00b80
+Hydraulic package 2 resident districts, 1114256 archive bytes mapped, 0 additional mapped, 0 heap bytes, 28816 registry and metadata bytes
+Reflection and transmission backend software
+Reflection interval 1..4500 cm, wet 1, scene queries 1
+Hybrid reflections enabled=1 software=1 hardware=0 steps=32 sampling=2 filter=3
+Paving film 0.119999997 flow RMS 0.180000007 at 0.800000012 m/s
+4x MSAA, 8-phase temporal sampling, dynamic direct light and static diffuse bounce
+Startup GPU submissions 1 sum 0.893 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.893 ms, invalid 0, failed 0
+NTF5: 136635 distinct sites, 1102383 active corrective links, neutral fields 0 and 13 baked
+NLF2 17969 fitted sites, 17969 submitted, 17969 material frames
+Labial fit 27029 sites, 23 shared facets, maximum 0.19061 mm
+NY01 40653 + OF01 26230 sites, NC01/NC02 95735 rows
+NB02 f8fc915e 141324 fitted lower corners
+SF01 1024380 corners, 20 garment cuts, packed range 3fffff
+Couching 50647 fitted ORR2 sites
+Silk facing 810 sites rebound, 5991 layer supports
+Dress 21 cuts, 343203 bound sites, 1863/2284 active guides, 7102 constraints, 889 sewn spans
+Bound 74973 pressure sites in 1765 patches
+Jewelry: 135 links, 5 mounts, 3718 NY01 sites, 166 contact tracks, 4534 pinned comb triangles
+Face: 1705553 links, 1685461 bent normals, 29817176 bytes GPU
+NS01 1704 sites, 3360 triangles. Linear red 0.0669 to 0.7121
+NH01 89465 + 89465 sites, 189846 split, 47336 HC01, 134090 NG01 displacement and normal fields
+NP01 material 11: 565758 / 565758 corners
+NP01 material 13: 406038 / 406038 corners
+NP01 material 14: 71232 / 71232 corners
+NP01 material 5: 19194 / 19194 corners
+NP01 material 12: 88704 / 88704 corners
+Nell: 823632 vertices 1205480 triangles, 260712 active rows x 192
+Facial strands 570 brow shafts of 192 triangles, 17805 cheek and jaw roots
+Fine hair 1167 shafts, 48796 knots on fitted follicles
+Brow bindings 13680 sites, 437760 bytes
+Sewn trim 7725 ties, 40500 vertices, 425258 bytes
+Nell fitted hands 189846 corners, 47336 skin and nail corners, 9459052 static and 3029504 scratch GPU bytes
+Nell poses 823632 sites and reorients 526979 using 3058427 indexed edges
+Trim 5712→22848 faces, 0 plies, 7948 displacement samples, min area ratio 0.3600 peak 0.340 mm
+Trim 5292→21168 faces, 0 plies, 7302 displacement samples, min area ratio 0.7460 peak 0.428 mm
+Trim 14952→326256 faces, 273 plies, 57532 displacement samples, min area ratio 0.3000 peak 0.280 mm
+Trim 2020→42688 faces, 4 plies, 8550 displacement samples, min area ratio 0.6508 peak 0.280 mm
+Nell 3 material spans, 323932 complexion triangles
+Ray receiver 1085031 sites including 261399 ornaments, 1590464 triangles, stride 3 V4
+Groom 5891222 knots, 111486 dye runs, 190302880 bytes with pigments
+Temple 84491 paths, 429223 mobile optical samples
+Hair 1103 guides, 31640 stations, 4052 fine roots, 29639768 bytes of bindings and poses
+Saint Orra cast: 21 models, 1371608 distinct vertices, 2188706 triangles
+Procession: 36 apparitions, 5834679 triangles
+Bound baked collision surfaces, 29938944 + 7838328 bytes
+Street light grid 128 side budget, 512 cm pitch, 0.001953125 per cm, 9008 words
+Baked district 10000 2500 from 3072 paths/fixture
+District 1 at 10000 2500: 110 active, 122.16 MiB mesh upload, 126.69 ms host
+Stream CPU ms district 1 tick 0 misses 110 terrain 59.1528 capture 3.7046 bind 34.9445 service 0.0338 rays 9.6782 skyline 13.2430 solve 3.8467 atlas 2.0862 total 126.6898
+Hydraulic district 10000 2500 cm, 14101 mapped samples, 13 placed openings, fitted order 8
+Apple M5 Max | startup 7.75s | hair 11552710 triangles (wide 2897612) | cast 2188706 | city 939767 | 2351.8 MiB Metal
+Saint Orra build 5da9d15572eff79dbd9fdd3f0398dbbb98dd5d05c82819e8f47dfa623b316d07 shot bb2b33b0f3f79508f1c1f8977620417cadc60ee736ad319ed50c60764ed4509f
+Session registry 38 modules, 5 presets, scene 1920 x 1080, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Player route requests 000 committed 000 hip 77.4..84.9 cm speed 118.0 cm/s end 10434.99 2911.08 0.00
+Saint Orra build 5da9d15572eff79dbd9fdd3f0398dbbb98dd5d05c82819e8f47dfa623b316d07 shot bb2b33b0f3f79508f1c1f8977620417cadc60ee736ad319ed50c60764ed4509f take b1d3e119d505169cce6c7c63f9fd49f6587cbbec55e049004741345d007db848
+Hybrid data 960 x 540 traces, 518400 misses, 12910592 resident, 10685360 scratch, 4241408 refit bytes
+Glass archive opened 1 in 4.266 ms, saved 0 in 0.000 ms
+ShaderPipelineStreamer 46 render 37 compute, 0 reused, 83 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+Shadow maps gas 3072/3072 moon 2048 window 1536 near 768/768, storm on demand 1536 px
+Optics 15 reaches, 1 media, 1 windows. First 1153178350093598724 T 293.1500 K p 101325.0 Pa rho 998.20715 kg/m3 n 1.33298671 origin 10000 2500 reach -1401.0 -4939.0 -1023.900 cm
+Liquid surfaces 68 resident, 15 active, 53 at authored fill
+Surface lobes mask 1023 cloth sheen 1
+Reflection proof mode=0 near=2 far=100000 sigmaNormal=16 sigmaDepth=0.0299999993 maxDistance=4500
+Camera exposure 0.008333333768 seconds, 180 deg at 60 Hz
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/71 gain 0.48 pipeline 0 scene 1 prepared 1
+Hybrid frame 0 active 267139 screen 46302 rays 220837 hits 211365 environment 9472 overflow 0 moving 7128 panes 31862
+Hybrid frame 1 active 267055 screen 46436 rays 220619 hits 211214 environment 9405 overflow 0 moving 7225 panes 31748
+Hybrid frame 2 active 266983 screen 46884 rays 220099 hits 210781 environment 9318 overflow 0 moving 7192 panes 31368
+Hybrid frame 3 active 267162 screen 46328 rays 220834 hits 211332 environment 9502 overflow 0 moving 7250 panes 31807
+Hybrid frame 4 active 273762 screen 46174 rays 227588 hits 217938 environment 9650 overflow 0 moving 7461 panes 33126
+Hybrid frame 5 active 279067 screen 45666 rays 233401 hits 223550 environment 9851 overflow 0 moving 7645 panes 34673
+Hybrid frame 6 active 285090 screen 44936 rays 240154 hits 229913 environment 10241 overflow 0 moving 7843 panes 36123
+Hybrid frame 7 active 291759 screen 45808 rays 245951 hits 235480 environment 10471 overflow 0 moving 8083 panes 37404
+Hybrid frame 8 active 297184 screen 46471 rays 250713 hits 239962 environment 10751 overflow 0 moving 8271 panes 38854
+Hybrid frame 9 active 303687 screen 46835 rays 256852 hits 245888 environment 10964 overflow 0 moving 8491 panes 40404
+Hybrid frame 10 active 309114 screen 45769 rays 263345 hits 252041 environment 11304 overflow 0 moving 8600 panes 41904
+Hybrid frame 11 active 315811 screen 45825 rays 269986 hits 258333 environment 11653 overflow 0 moving 8764 panes 42989
+Hybrid frame 12 active 322135 screen 44367 rays 277768 hits 265855 environment 11913 overflow 0 moving 8917 panes 45209
+Hybrid frame 13 active 328626 screen 44084 rays 284542 hits 272402 environment 12140 overflow 0 moving 9020 panes 46896
+Hybrid frame 14 active 335211 screen 44361 rays 290850 hits 278546 environment 12304 overflow 0 moving 9130 panes 48369
+Hybrid frame 15 active 342057 screen 42454 rays 299603 hits 286642 environment 12961 overflow 0 moving 9316 panes 49566
+Hybrid frame 16 active 348681 screen 41530 rays 307151 hits 293956 environment 13195 overflow 0 moving 9415 panes 51570
+Hybrid frame 17 active 355614 screen 39478 rays 316136 hits 302767 environment 13369 overflow 0 moving 9437 panes 54982
+Hybrid frame 18 active 362756 screen 36133 rays 326623 hits 312769 environment 13854 overflow 0 moving 9353 panes 57996
+Hybrid frame 19 active 370401 screen 33436 rays 336965 hits 322792 environment 14173 overflow 0 moving 9200 panes 61322
+Hybrid frame 20 active 377471 screen 30258 rays 347213 hits 332676 environment 14537 overflow 0 moving 9199 panes 63364
+Hybrid frame 21 active 384488 screen 28042 rays 356446 hits 341678 environment 14768 overflow 0 moving 9178 panes 65067
+Hybrid frame 22 active 391976 screen 27237 rays 364739 hits 349471 environment 15268 overflow 0 moving 9596 panes 66826
+Hybrid frame 23 active 399379 screen 25721 rays 373658 hits 358239 environment 15419 overflow 0 moving 10114 panes 68346
+Hybrid frame 24 active 406239 screen 24490 rays 381749 hits 365946 environment 15803 overflow 0 moving 10541 panes 69456
+Hybrid frame 25 active 413678 screen 23888 rays 389790 hits 373554 environment 16236 overflow 0 moving 10658 panes 70470
+Hybrid frame 26 active 420629 screen 23165 rays 397464 hits 380776 environment 16688 overflow 0 moving 10860 panes 71751
+Hybrid frame 27 active 428141 screen 20515 rays 407626 hits 390493 environment 17133 overflow 0 moving 11094 panes 72051
+Hybrid frame 28 active 435576 screen 14795 rays 420781 hits 403128 environment 17653 overflow 0 moving 11286 panes 72631
+Hybrid frame 29 active 442507 screen 8726 rays 433781 hits 415613 environment 18168 overflow 0 moving 11498 panes 73500
+Storm shadow allocated 1536 px
+Hybrid frame 30 active 449839 screen 2741 rays 447098 hits 428912 environment 18186 overflow 0 moving 11668 panes 74177
+Hybrid frame 31 active 457241 screen 2308 rays 454933 hits 435910 environment 19023 overflow 0 moving 11956 panes 74497
+Hybrid frame 32 active 463998 screen 2282 rays 461716 hits 442450 environment 19266 overflow 0 moving 12188 panes 75132
+Hybrid frame 33 active 471675 screen 2225 rays 469450 hits 449534 environment 19916 overflow 0 moving 12449 panes 76058
+Hybrid frame 34 active 478379 screen 2033 rays 476346 hits 455950 environment 20396 overflow 0 moving 12695 panes 77987
+Hybrid frame 35 active 485677 screen 2011 rays 483666 hits 462763 environment 20903 overflow 0 moving 12851 panes 78832
+Hybrid frame 36 active 487980 screen 1977 rays 486003 hits 464583 environment 21420 overflow 0 moving 12828 panes 80645
+Hybrid frame 37 active 487697 screen 1982 rays 485715 hits 463916 environment 21799 overflow 0 moving 12738 panes 82077
+Hybrid frame 38 active 487413 screen 1908 rays 485505 hits 463095 environment 22410 overflow 0 moving 12747 panes 83958
+Hybrid frame 39 active 487226 screen 1870 rays 485356 hits 462688 environment 22668 overflow 0 moving 12825 panes 85791
+Hybrid frame 40 active 487063 screen 1721 rays 485342 hits 461833 environment 23509 overflow 0 moving 12847 panes 87902
+Hybrid frame 41 active 486983 screen 1744 rays 485239 hits 461657 environment 23582 overflow 0 moving 12756 panes 88777
+Hybrid frame 42 active 486848 screen 1843 rays 485005 hits 460730 environment 24275 overflow 0 moving 12586 panes 89345
+Hybrid frame 43 active 486732 screen 1788 rays 484944 hits 460287 environment 24657 overflow 0 moving 12584 panes 89898
+Hybrid frame 44 active 486627 screen 1713 rays 484914 hits 460444 environment 24470 overflow 0 moving 12513 panes 89809
+Hybrid frame 45 active 486467 screen 1571 rays 484896 hits 460190 environment 24706 overflow 0 moving 12574 panes 89223
+Hybrid frame 46 active 486120 screen 1294 rays 484826 hits 459698 environment 25128 overflow 0 moving 12713 panes 88958
+Hybrid frame 47 active 485648 screen 1000 rays 484648 hits 459550 environment 25098 overflow 0 moving 12910 panes 88985
+Hybrid frame 48 active 485156 screen 698 rays 484458 hits 459164 environment 25294 overflow 0 moving 13028 panes 88571
+Hybrid frame 49 active 484834 screen 492 rays 484342 hits 458760 environment 25582 overflow 0 moving 13302 panes 88217
+Hybrid frame 50 active 484662 screen 476 rays 484186 hits 458544 environment 25642 overflow 0 moving 13505 panes 88095
+Hybrid frame 51 active 484608 screen 472 rays 484136 hits 458222 environment 25914 overflow 0 moving 13928 panes 88213
+Hybrid frame 52 active 484535 screen 520 rays 484015 hits 457955 environment 26060 overflow 0 moving 14325 panes 88001
+Hybrid frame 53 active 484362 screen 533 rays 483829 hits 457646 environment 26183 overflow 0 moving 14622 panes 87860
+Hybrid frame 54 active 484077 screen 597 rays 483480 hits 457307 environment 26173 overflow 0 moving 14949 panes 87802
+Hybrid frame 55 active 483890 screen 815 rays 483075 hits 456459 environment 26616 overflow 0 moving 15318 panes 87828
+Hybrid frame 56 active 483886 screen 899 rays 482987 hits 456420 environment 26567 overflow 0 moving 16145 panes 87447
+Hybrid frame 57 active 484154 screen 1421 rays 482733 hits 455826 environment 26907 overflow 0 moving 16758 panes 86937
+Hybrid frame 58 active 484701 screen 2049 rays 482652 hits 455527 environment 27125 overflow 0 moving 16754 panes 86436
+Hybrid frame 59 active 485278 screen 3049 rays 482229 hits 454908 environment 27321 overflow 0 moving 16107 panes 86343
+Hybrid frame 60 active 485895 screen 4245 rays 481650 hits 454314 environment 27336 overflow 0 moving 15133 panes 85801
+Hybrid frame 61 active 486303 screen 5192 rays 481111 hits 453607 environment 27504 overflow 0 moving 14290 panes 85776
+Hybrid frame 62 active 486844 screen 5767 rays 481077 hits 452938 environment 28139 overflow 0 moving 13720 panes 85581
+Hybrid frame 63 active 487040 screen 5832 rays 481208 hits 452967 environment 28241 overflow 0 moving 13462 panes 85670
+Hybrid frame 64 active 486866 screen 5286 rays 481580 hits 453334 environment 28246 overflow 0 moving 13704 panes 85936
+Hybrid frame 65 active 486478 screen 4293 rays 482185 hits 453678 environment 28507 overflow 0 moving 14426 panes 85148
+Hybrid frame 66 active 485750 screen 3371 rays 482379 hits 453827 environment 28552 overflow 0 moving 15012 panes 85245
+Hybrid frame 67 active 484867 screen 2879 rays 481988 hits 453482 environment 28506 overflow 0 moving 14927 panes 85338
+Hybrid frame 68 active 483975 screen 2540 rays 481435 hits 452445 environment 28990 overflow 0 moving 14577 panes 84321
+Hybrid frame 69 active 483560 screen 2189 rays 481371 hits 452375 environment 28996 overflow 0 moving 14239 panes 84285
+Hybrid frame 70 active 483667 screen 1942 rays 481725 hits 452102 environment 29623 overflow 0 moving 13660 panes 84284
+Hybrid frame 71 active 484072 screen 1898 rays 482174 hits 452265 environment 29909 overflow 0 moving 13087 panes 84112
+Hybrid frame 72 active 484503 screen 1992 rays 482511 hits 452272 environment 30239 overflow 0 moving 12430 panes 83919
+Hybrid frame 73 active 484818 screen 2013 rays 482805 hits 452144 environment 30661 overflow 0 moving 12039 panes 84079
+Hybrid frame 74 active 484952 screen 1938 rays 483014 hits 452260 environment 30754 overflow 0 moving 11798 panes 84088
+Hybrid frame 75 active 484839 screen 1818 rays 483021 hits 451982 environment 31039 overflow 0 moving 11766 panes 84634
+Hybrid frame 76 active 484603 screen 1647 rays 482956 hits 451871 environment 31085 overflow 0 moving 11966 panes 83989
+Hybrid frame 77 active 484619 screen 1365 rays 483254 hits 451686 environment 31568 overflow 0 moving 12295 panes 84490
+Hybrid frame 78 active 484670 screen 1185 rays 483485 hits 451898 environment 31587 overflow 0 moving 12525 panes 84463
+Hybrid frame 79 active 484719 screen 1048 rays 483671 hits 451907 environment 31764 overflow 0 moving 12824 panes 84527
+Hybrid frame 80 active 484541 screen 1011 rays 483530 hits 451573 environment 31957 overflow 0 moving 12897 panes 84228
+Hybrid frame 81 active 483674 screen 1054 rays 482620 hits 450396 environment 32224 overflow 0 moving 13409 panes 83320
+Hybrid frame 82 active 482177 screen 1163 rays 481014 hits 448718 environment 32296 overflow 0 moving 14106 panes 82682
+Hybrid frame 83 active 481151 screen 1270 rays 479881 hits 447895 environment 31986 overflow 0 moving 14946 panes 82239
+Hybrid frame 84 active 480677 screen 1362 rays 479315 hits 446874 environment 32441 overflow 0 moving 15758 panes 81534
+Hybrid frame 85 active 480343 screen 1185 rays 479158 hits 446575 environment 32583 overflow 0 moving 16468 panes 81339
+Hybrid frame 86 active 480152 screen 1387 rays 478765 hits 446150 environment 32615 overflow 0 moving 16732 panes 80873
+Hybrid frame 87 active 480244 screen 1462 rays 478782 hits 446182 environment 32600 overflow 0 moving 16913 panes 80698
+Hybrid frame 88 active 480822 screen 1342 rays 479480 hits 446458 environment 33022 overflow 0 moving 16806 panes 80453
+Hybrid frame 89 active 481794 screen 1406 rays 480388 hits 447512 environment 32876 overflow 0 moving 16557 panes 81064
+Hybrid frame 90 active 482908 screen 1438 rays 481470 hits 448000 environment 33470 overflow 0 moving 16406 panes 80807
+Hybrid frame 91 active 484341 screen 1311 rays 483030 hits 449293 environment 33737 overflow 0 moving 16242 panes 81402
+Hybrid frame 92 active 485597 screen 1613 rays 483984 hits 449631 environment 34353 overflow 0 moving 15647 panes 81409
+Hybrid frame 93 active 486671 screen 1731 rays 484940 hits 450598 environment 34342 overflow 0 moving 15201 panes 82270
+Hybrid frame 94 active 487550 screen 2098 rays 485452 hits 451203 environment 34249 overflow 0 moving 14829 panes 82346
+Hybrid frame 95 active 488007 screen 2472 rays 485535 hits 450643 environment 34892 overflow 0 moving 14586 panes 82019
+Hybrid frame 96 active 488287 screen 2798 rays 485489 hits 450576 environment 34913 overflow 0 moving 14423 panes 82009
+Hybrid frame 97 active 488439 screen 3217 rays 485222 hits 450555 environment 34667 overflow 0 moving 14121 panes 82470
+Hybrid frame 98 active 488608 screen 3718 rays 484890 hits 449934 environment 34956 overflow 0 moving 13758 panes 82250
+Hybrid frame 99 active 488799 screen 4131 rays 484668 hits 449689 environment 34979 overflow 0 moving 13300 panes 82869
+Hybrid frame 100 active 488941 screen 4303 rays 484638 hits 449216 environment 35422 overflow 0 moving 13129 panes 81975
+Hybrid frame 101 active 488900 screen 4523 rays 484377 hits 449319 environment 35058 overflow 0 moving 13235 panes 82246
+Hybrid frame 102 active 488871 screen 4743 rays 484128 hits 449142 environment 34986 overflow 0 moving 13304 panes 81670
+Hybrid frame 103 active 488695 screen 4777 rays 483918 hits 448895 environment 35023 overflow 0 moving 13508 panes 82050
+Hybrid frame 104 active 488761 screen 4975 rays 483786 hits 448652 environment 35134 overflow 0 moving 13306 panes 81672
+Hybrid frame 105 active 488897 screen 5065 rays 483832 hits 448741 environment 35091 overflow 0 moving 13111 panes 81660
+Hybrid frame 106 active 489164 screen 5147 rays 484017 hits 448784 environment 35233 overflow 0 moving 12760 panes 81887
+Hybrid frame 107 active 489513 screen 5149 rays 484364 hits 449266 environment 35098 overflow 0 moving 12598 panes 81586
+Hybrid frame 108 active 489773 screen 5097 rays 484676 hits 449409 environment 35267 overflow 0 moving 12302 panes 81901
+Hybrid frame 109 active 490124 screen 4872 rays 485252 hits 449640 environment 35612 overflow 0 moving 12186 panes 82376
+Hybrid frame 110 active 490546 screen 4817 rays 485729 hits 450179 environment 35550 overflow 0 moving 11937 panes 82078
+Hybrid frame 111 active 490887 screen 5157 rays 485730 hits 449996 environment 35734 overflow 0 moving 11583 panes 82425
+Hybrid frame 112 active 491140 screen 5212 rays 485928 hits 450319 environment 35609 overflow 0 moving 11508 panes 82285
+Hybrid frame 113 active 491078 screen 5280 rays 485798 hits 450494 environment 35304 overflow 0 moving 11873 panes 82096
+Hybrid frame 114 active 490539 screen 5284 rays 485255 hits 449911 environment 35344 overflow 0 moving 12298 panes 81512
+Hybrid frame 115 active 489647 screen 5234 rays 484413 hits 449379 environment 35034 overflow 0 moving 13033 panes 80832
+Hybrid frame 116 active 488563 screen 5247 rays 483316 hits 448358 environment 34958 overflow 0 moving 13850 panes 80152
+Hybrid frame 117 active 487755 screen 5362 rays 482393 hits 447563 environment 34830 overflow 0 moving 14296 panes 79629
+Hybrid frame 118 active 487297 screen 5379 rays 481918 hits 446995 environment 34923 overflow 0 moving 14592 panes 79051
+Hybrid frame 119 active 487160 screen 5244 rays 481916 hits 447037 environment 34879 overflow 0 moving 14714 panes 79420
+Hybrid frame 120 active 487192 screen 5111 rays 482081 hits 447537 environment 34544 overflow 0 moving 14592 panes 79035
+Hybrid frame 121 active 487257 screen 5183 rays 482074 hits 447745 environment 34329 overflow 0 moving 14299 panes 79669
+Hybrid frame 122 active 487187 screen 4915 rays 482272 hits 447445 environment 34827 overflow 0 moving 14254 panes 79227
+Hybrid frame 123 active 487314 screen 4636 rays 482678 hits 447957 environment 34721 overflow 0 moving 14265 panes 79722
+Hybrid frame 124 active 487316 screen 4525 rays 482791 hits 448160 environment 34631 overflow 0 moving 14056 panes 79595
+Hybrid frame 125 active 487368 screen 4227 rays 483141 hits 448341 environment 34800 overflow 0 moving 14089 panes 78946
+Hybrid frame 126 active 487252 screen 4122 rays 483130 hits 448225 environment 34905 overflow 0 moving 13961 panes 79296
+Hybrid frame 127 active 487243 screen 3983 rays 483260 hits 448368 environment 34892 overflow 0 moving 13916 panes 79678
+Hybrid frame 128 active 487396 screen 3819 rays 483577 hits 449023 environment 34554 overflow 0 moving 13858 panes 80097
+Hybrid frame 129 active 487663 screen 3712 rays 483951 hits 449271 environment 34680 overflow 0 moving 13771 panes 80040
+Hybrid frame 130 active 488021 screen 3536 rays 484485 hits 450002 environment 34483 overflow 0 moving 13669 panes 80034
+Hybrid frame 131 active 488464 screen 3410 rays 485054 hits 450583 environment 34471 overflow 0 moving 13718 panes 80085
+Hybrid frame 132 active 488902 screen 3214 rays 485688 hits 450833 environment 34855 overflow 0 moving 13738 panes 80194
+Hybrid frame 133 active 489378 screen 3177 rays 486201 hits 451239 environment 34962 overflow 0 moving 13605 panes 80432
+Hybrid frame 134 active 489806 screen 3197 rays 486609 hits 451945 environment 34664 overflow 0 moving 13383 panes 80394
+Hybrid frame 135 active 490229 screen 3158 rays 487071 hits 452273 environment 34798 overflow 0 moving 13252 panes 80886
+Hybrid frame 136 active 490635 screen 3038 rays 487597 hits 452657 environment 34940 overflow 0 moving 13185 panes 80515
+Hybrid frame 137 active 490963 screen 2957 rays 488006 hits 453121 environment 34885 overflow 0 moving 13080 panes 80711
+Hybrid frame 138 active 491169 screen 2784 rays 488385 hits 453254 environment 35131 overflow 0 moving 13014 panes 80437
+Hybrid frame 139 active 491194 screen 2904 rays 488290 hits 453232 environment 35058 overflow 0 moving 12831 panes 80509
+Hybrid frame 140 active 491100 screen 2897 rays 488203 hits 453479 environment 34724 overflow 0 moving 12840 panes 80482
+Hybrid frame 141 active 490807 screen 2881 rays 487926 hits 452935 environment 34991 overflow 0 moving 12922 panes 80332
+Hybrid frame 142 active 490473 screen 3030 rays 487443 hits 452730 environment 34713 overflow 0 moving 13031 panes 80442
+Hybrid frame 143 active 489944 screen 3041 rays 486903 hits 452296 environment 34607 overflow 0 moving 13492 panes 79736
+Hybrid frame 144 active 489273 screen 3286 rays 485987 hits 451445 environment 34542 overflow 0 moving 13573 panes 79247
+Hybrid frame 145 active 488571 screen 3453 rays 485118 hits 450694 environment 34424 overflow 0 moving 13841 panes 78682
+Hybrid frame 146 active 487826 screen 3638 rays 484188 hits 449933 environment 34255 overflow 0 moving 14175 panes 78475
+Hybrid frame 147 active 487203 screen 3967 rays 483236 hits 449040 environment 34196 overflow 0 moving 14262 panes 77864
+Hybrid frame 148 active 486813 screen 4231 rays 482582 hits 448765 environment 33817 overflow 0 moving 14278 panes 78233
+Hybrid frame 149 active 486538 screen 4490 rays 482048 hits 448252 environment 33796 overflow 0 moving 14232 panes 78050
+Hybrid frame 150 active 486366 screen 4636 rays 481730 hits 447668 environment 34062 overflow 0 moving 14173 panes 77745
+Hybrid frame 151 active 486273 screen 4811 rays 481462 hits 447592 environment 33870 overflow 0 moving 14048 panes 78277
+Hybrid frame 152 active 486193 screen 4983 rays 481210 hits 447256 environment 33954 overflow 0 moving 13817 panes 77622
+Hybrid frame 153 active 486110 screen 5056 rays 481054 hits 447263 environment 33791 overflow 0 moving 13784 panes 77507
+Hybrid frame 154 active 486052 screen 4984 rays 481068 hits 447343 environment 33725 overflow 0 moving 13863 panes 77664
+Hybrid frame 155 active 486069 screen 4831 rays 481238 hits 447247 environment 33991 overflow 0 moving 14019 panes 77388
+Hybrid frame 156 active 486033 screen 4845 rays 481188 hits 447422 environment 33766 overflow 0 moving 14139 panes 77588
+Hybrid frame 157 active 485959 screen 4923 rays 481036 hits 447431 environment 33605 overflow 0 moving 14268 panes 77669
+Hybrid frame 158 active 485952 screen 4871 rays 481081 hits 447383 environment 33698 overflow 0 moving 14609 panes 77597
+Hybrid frame 159 active 486174 screen 4795 rays 481379 hits 447805 environment 33574 overflow 0 moving 14667 panes 77105
+Hybrid frame 160 active 486518 screen 4622 rays 481896 hits 448246 environment 33650 overflow 0 moving 14584 panes 77778
+Hybrid frame 161 active 486921 screen 4627 rays 482294 hits 448425 environment 33869 overflow 0 moving 14312 panes 78025
+Hybrid frame 162 active 487262 screen 4463 rays 482799 hits 449110 environment 33689 overflow 0 moving 14223 panes 77788
+Hybrid frame 163 active 487600 screen 4458 rays 483142 hits 449277 environment 33865 overflow 0 moving 13957 panes 77178
+Hybrid frame 164 active 488000 screen 4299 rays 483701 hits 449904 environment 33797 overflow 0 moving 13818 panes 77512
+Hybrid frame 165 active 488371 screen 4258 rays 484113 hits 450241 environment 33872 overflow 0 moving 13480 panes 77710
+Hybrid frame 166 active 488803 screen 4211 rays 484592 hits 450572 environment 34020 overflow 0 moving 13240 panes 77652
+Hybrid frame 167 active 489402 screen 4174 rays 485228 hits 450935 environment 34293 overflow 0 moving 12959 panes 77511
+Hybrid frame 168 active 489954 screen 4271 rays 485683 hits 451747 environment 33936 overflow 0 moving 12490 panes 78017
+Hybrid frame 169 active 490532 screen 4410 rays 486122 hits 451913 environment 34209 overflow 0 moving 12070 panes 77951
+Hybrid frame 170 active 491020 screen 4540 rays 486480 hits 452649 environment 33831 overflow 0 moving 11817 panes 77897
+Hybrid frame 171 active 491243 screen 4684 rays 486559 hits 452503 environment 34056 overflow 0 moving 11654 panes 77490
+Hybrid frame 172 active 491196 screen 4733 rays 486463 hits 452405 environment 34058 overflow 0 moving 11781 panes 77393
+Hybrid frame 173 active 490898 screen 4946 rays 485952 hits 451837 environment 34115 overflow 0 moving 11659 panes 77290
+Hybrid frame 174 active 490245 screen 5187 rays 485058 hits 450900 environment 34158 overflow 0 moving 11758 panes 76344
+Hybrid frame 175 active 489531 screen 5321 rays 484210 hits 450164 environment 34046 overflow 0 moving 12044 panes 76754
+Hybrid frame 176 active 488690 screen 5236 rays 483454 hits 449695 environment 33759 overflow 0 moving 12677 panes 75786
+Hybrid frame 177 active 487874 screen 5463 rays 482411 hits 448801 environment 33610 overflow 0 moving 12991 panes 76086
+Hybrid frame 178 active 487042 screen 5500 rays 481542 hits 448302 environment 33240 overflow 0 moving 13485 panes 76204
+Hybrid frame 179 active 486498 screen 5534 rays 480964 hits 447872 environment 33092 overflow 0 moving 13957 panes 75893
+Hybrid frame 180 active 486259 screen 5728 rays 480531 hits 447357 environment 33174 overflow 0 moving 14052 panes 75282
+Hybrid frame 181 active 486153 screen 5712 rays 480441 hits 447536 environment 32905 overflow 0 moving 14121 panes 75549
+Hybrid frame 182 active 486254 screen 5551 rays 480703 hits 447497 environment 33206 overflow 0 moving 14206 panes 75663
+Hybrid frame 183 active 486410 screen 5441 rays 480969 hits 447628 environment 33341 overflow 0 moving 14180 panes 75890
+Hybrid frame 184 active 486591 screen 5240 rays 481351 hits 448417 environment 32934 overflow 0 moving 14115 panes 75348
+Hybrid frame 185 active 486521 screen 5209 rays 481312 hits 448089 environment 33223 overflow 0 moving 14157 panes 75539
+Hybrid frame 186 active 486358 screen 5065 rays 481293 hits 448417 environment 32876 overflow 0 moving 14189 panes 75515
+Hybrid frame 187 active 486292 screen 4932 rays 481360 hits 448251 environment 33109 overflow 0 moving 14311 panes 75202
+Hybrid frame 188 active 486129 screen 4855 rays 481274 hits 448017 environment 33257 overflow 0 moving 14292 panes 74924
+Hybrid frame 189 active 485927 screen 4692 rays 481235 hits 448395 environment 32840 overflow 0 moving 14470 panes 74670
+Hybrid frame 190 active 485748 screen 4637 rays 481111 hits 448139 environment 32972 overflow 0 moving 14603 panes 75010
+Hybrid frame 191 active 485934 screen 4402 rays 481532 hits 448756 environment 32776 overflow 0 moving 14683 panes 75325
+Hybrid frame 192 active 486295 screen 4135 rays 482160 hits 449606 environment 32554 overflow 0 moving 14612 panes 75477
+Hybrid frame 193 active 486719 screen 3952 rays 482767 hits 449767 environment 33000 overflow 0 moving 14554 panes 75378
+Hybrid frame 194 active 487175 screen 3672 rays 483503 hits 450539 environment 32964 overflow 0 moving 14511 panes 74905
+Hybrid frame 195 active 487608 screen 3641 rays 483967 hits 451006 environment 32961 overflow 0 moving 14272 panes 75181
+Hybrid frame 196 active 488158 screen 3537 rays 484621 hits 451519 environment 33102 overflow 0 moving 14089 panes 75073
+Hybrid frame 197 active 488668 screen 3221 rays 485447 hits 452490 environment 32957 overflow 0 moving 14090 panes 75521
+Hybrid frame 198 active 489179 screen 3057 rays 486122 hits 453118 environment 33004 overflow 0 moving 13997 panes 75265
+Hybrid frame 199 active 489679 screen 2989 rays 486690 hits 453545 environment 33145 overflow 0 moving 13740 panes 75453
+Hybrid frame 200 active 490161 screen 2880 rays 487281 hits 454104 environment 33177 overflow 0 moving 13542 panes 75927
+Hybrid frame 201 active 490653 screen 2762 rays 487891 hits 454534 environment 33357 overflow 0 moving 13436 panes 75332
+Hybrid frame 202 active 490958 screen 2794 rays 488164 hits 454935 environment 33229 overflow 0 moving 13084 panes 75342
+Hybrid frame 203 active 491175 screen 2821 rays 488354 hits 454806 environment 33548 overflow 0 moving 12890 panes 75477
+Hybrid frame 204 active 491127 screen 2847 rays 488280 hits 454677 environment 33603 overflow 0 moving 12813 panes 75086
+Hybrid frame 205 active 490868 screen 2839 rays 488029 hits 454803 environment 33226 overflow 0 moving 12751 panes 75451
+Hybrid frame 206 active 490474 screen 2914 rays 487560 hits 453952 environment 33608 overflow 0 moving 12903 panes 74902
+Hybrid frame 207 active 489928 screen 3038 rays 486890 hits 453574 environment 33316 overflow 0 moving 13139 panes 75253
+Hybrid frame 208 active 489182 screen 3167 rays 486015 hits 453148 environment 32867 overflow 0 moving 13523 panes 75120
+Hybrid frame 209 active 488503 screen 3353 rays 485150 hits 452105 environment 33045 overflow 0 moving 13780 panes 74811
+Hybrid frame 210 active 487742 screen 3563 rays 484179 hits 451481 environment 32698 overflow 0 moving 14110 panes 75027
+Hybrid frame 211 active 487087 screen 3903 rays 483184 hits 450441 environment 32743 overflow 0 moving 14217 panes 74667
+Hybrid frame 212 active 486690 screen 4155 rays 482535 hits 449718 environment 32817 overflow 0 moving 14221 panes 74993
+Hybrid frame 213 active 486385 screen 4456 rays 481929 hits 449462 environment 32467 overflow 0 moving 14111 panes 74416
+Hybrid frame 214 active 486241 screen 4596 rays 481645 hits 448727 environment 32918 overflow 0 moving 14155 panes 74434
+Hybrid frame 215 active 486177 screen 4643 rays 481534 hits 448789 environment 32745 overflow 0 moving 14123 panes 74110
+Hybrid frame 216 active 486122 screen 4809 rays 481313 hits 448712 environment 32601 overflow 0 moving 13870 panes 74349
+Hybrid frame 217 active 486054 screen 4882 rays 481172 hits 448413 environment 32759 overflow 0 moving 13855 panes 75046
+Hybrid frame 218 active 486050 screen 4906 rays 481144 hits 448625 environment 32519 overflow 0 moving 13781 panes 74558
+Hybrid frame 219 active 486055 screen 4761 rays 481294 hits 448402 environment 32892 overflow 0 moving 13974 panes 74667
+Hybrid frame 220 active 486015 screen 4794 rays 481221 hits 448302 environment 32919 overflow 0 moving 14199 panes 74714
+Hybrid frame 221 active 485947 screen 4859 rays 481088 hits 448489 environment 32599 overflow 0 moving 14437 panes 74789
+Hybrid frame 222 active 485999 screen 4804 rays 481195 hits 448524 environment 32671 overflow 0 moving 14519 panes 75210
+Hybrid frame 223 active 486325 screen 4632 rays 481693 hits 448849 environment 32844 overflow 0 moving 14537 panes 74851
+Hybrid frame 224 active 486703 screen 4639 rays 482064 hits 449220 environment 32844 overflow 0 moving 14298 panes 75219
+Hybrid frame 225 active 487037 screen 4528 rays 482509 hits 449571 environment 32938 overflow 0 moving 14184 panes 75581
+Hybrid frame 226 active 487403 screen 4376 rays 483027 hits 450335 environment 32692 overflow 0 moving 14065 panes 75785
+Hybrid frame 227 active 487763 screen 4338 rays 483425 hits 450357 environment 33068 overflow 0 moving 13812 panes 75882
+Hybrid frame 228 active 488145 screen 4319 rays 483826 hits 450739 environment 33087 overflow 0 moving 13552 panes 75519
+Hybrid frame 229 active 488581 screen 4223 rays 484358 hits 451299 environment 33059 overflow 0 moving 13321 panes 75971
+Hybrid frame 230 active 489058 screen 4105 rays 484953 hits 451744 environment 33209 overflow 0 moving 13019 panes 76203
+Hybrid frame 231 active 489641 screen 4198 rays 485443 hits 452123 environment 33320 overflow 0 moving 12699 panes 76746
+Hybrid frame 232 active 490211 screen 4283 rays 485928 hits 452325 environment 33603 overflow 0 moving 12307 panes 76675
+Hybrid frame 233 active 490770 screen 4424 rays 486346 hits 452541 environment 33805 overflow 0 moving 11994 panes 76828
+Hybrid frame 234 active 491151 screen 4584 rays 486567 hits 453047 environment 33520 overflow 0 moving 11732 panes 76782
+Hybrid frame 235 active 491253 screen 4711 rays 486542 hits 452911 environment 33631 overflow 0 moving 11582 panes 77409
+Hybrid frame 236 active 491108 screen 4938 rays 486170 hits 452416 environment 33754 overflow 0 moving 11532 panes 77643
+Hybrid frame 237 active 490674 screen 5157 rays 485517 hits 451966 environment 33551 overflow 0 moving 11641 panes 77033
+Hybrid frame 238 active 489971 screen 5203 rays 484768 hits 450997 environment 33771 overflow 0 moving 12028 panes 77206
+Hybrid frame 239 active 489219 screen 5186 rays 484033 hits 450382 environment 33651 overflow 0 moving 12538 panes 77172
+Hybrid frame 240 active 488331 screen 5367 rays 482964 hits 449625 environment 33339 overflow 0 moving 12816 panes 77249
+Hybrid frame 241 active 487535 screen 5452 rays 482083 hits 448910 environment 33173 overflow 0 moving 13188 panes 77561
+Hybrid frame 242 active 486777 screen 5465 rays 481312 hits 448278 environment 33034 overflow 0 moving 13726 panes 77338
+Hybrid frame 243 active 486338 screen 5478 rays 480860 hits 447746 environment 33114 overflow 0 moving 14080 panes 77498
+Hybrid frame 244 active 486114 screen 5630 rays 480484 hits 447319 environment 33165 overflow 0 moving 14129 panes 77286
+Hybrid frame 245 active 486078 screen 5736 rays 480342 hits 447405 environment 32937 overflow 0 moving 13972 panes 77489
+Hybrid frame 246 active 486220 screen 5551 rays 480669 hits 447572 environment 33097 overflow 0 moving 14099 panes 77602
+Hybrid frame 247 active 486440 screen 5432 rays 481008 hits 447860 environment 33148 overflow 0 moving 13997 panes 77802
+Hybrid frame 248 active 486603 screen 5249 rays 481354 hits 448376 environment 32978 overflow 0 moving 13931 panes 78123
+Hybrid frame 249 active 486519 screen 5226 rays 481293 hits 448060 environment 33233 overflow 0 moving 13956 panes 78478
+Hybrid frame 250 active 486404 screen 5029 rays 481375 hits 448296 environment 33079 overflow 0 moving 14008 panes 78184
+Hybrid frame 251 active 486280 screen 4868 rays 481412 hits 448445 environment 32967 overflow 0 moving 14125 panes 78551
+Hybrid frame 252 active 486099 screen 4765 rays 481334 hits 448294 environment 33040 overflow 0 moving 14207 panes 78544
+Hybrid frame 253 active 485899 screen 4734 rays 481165 hits 448194 environment 32971 overflow 0 moving 14353 panes 78302
+Hybrid frame 254 active 485892 screen 4589 rays 481303 hits 448112 environment 33191 overflow 0 moving 14509 panes 78623
+Hybrid frame 255 active 486223 screen 4302 rays 481921 hits 448663 environment 33258 overflow 0 moving 14477 panes 78764
+Hybrid frame 256 active 486578 screen 4053 rays 482525 hits 449325 environment 33200 overflow 0 moving 14450 panes 78840
+Hybrid frame 257 active 486961 screen 3880 rays 483081 hits 449398 environment 33683 overflow 0 moving 14346 panes 78871
+Hybrid frame 258 active 487402 screen 3740 rays 483662 hits 450190 environment 33472 overflow 0 moving 14226 panes 78984
+Hybrid frame 259 active 487866 screen 3663 rays 484203 hits 450673 environment 33530 overflow 0 moving 13950 panes 79535
+Hybrid frame 260 active 488372 screen 3599 rays 484773 hits 451191 environment 33582 overflow 0 moving 13783 panes 79612
+Hybrid frame 261 active 488857 screen 3511 rays 485346 hits 451824 environment 33522 overflow 0 moving 13549 panes 79733
+Hybrid frame 262 active 489331 screen 3258 rays 486073 hits 452331 environment 33742 overflow 0 moving 13507 panes 80172
+Hybrid frame 263 active 489836 screen 3114 rays 486722 hits 452649 environment 34073 overflow 0 moving 13421 panes 79940
+Hybrid frame 264 active 490307 screen 2963 rays 487344 hits 453410 environment 33934 overflow 0 moving 13259 panes 80280
+Hybrid frame 265 active 490738 screen 2882 rays 487856 hits 453766 environment 34090 overflow 0 moving 13120 panes 80413
+Hybrid frame 266 active 491008 screen 2948 rays 488060 hits 454097 environment 33963 overflow 0 moving 12812 panes 81024
+Hybrid frame 267 active 491102 screen 2939 rays 488163 hits 454147 environment 34016 overflow 0 moving 12668 panes 80651
+Hybrid frame 268 active 491007 screen 2938 rays 488069 hits 454147 environment 33922 overflow 0 moving 12658 panes 81144
+Hybrid frame 269 active 490678 screen 3035 rays 487643 hits 453938 environment 33705 overflow 0 moving 12545 panes 81389
+Hybrid frame 270 active 490278 screen 3039 rays 487239 hits 453363 environment 33876 overflow 0 moving 12875 panes 81646
+Hybrid frame 271 active 489683 screen 3138 rays 486545 hits 452697 environment 33848 overflow 0 moving 13167 panes 81002
+Hybrid frame 272 active 488923 screen 3327 rays 485596 hits 452029 environment 33567 overflow 0 moving 13446 panes 81604
+Hybrid frame 273 active 488246 screen 3456 rays 484790 hits 451117 environment 33673 overflow 0 moving 13831 panes 81445
+Hybrid frame 274 active 487469 screen 3730 rays 483739 hits 450651 environment 33088 overflow 0 moving 14034 panes 81254
+Hybrid frame 275 active 486934 screen 4042 rays 482892 hits 449723 environment 33169 overflow 0 moving 14106 panes 81290
+Hybrid frame 276 active 486547 screen 4346 rays 482201 hits 449035 environment 33166 overflow 0 moving 14121 panes 81496
+Hybrid frame 277 active 486338 screen 4550 rays 481788 hits 448802 environment 32986 overflow 0 moving 14110 panes 80993
+Hybrid frame 278 active 486223 screen 4650 rays 481573 hits 448214 environment 33359 overflow 0 moving 14120 panes 80937
+Hybrid frame 279 active 486162 screen 4841 rays 481321 hits 447860 environment 33461 overflow 0 moving 13919 panes 80758
+Hybrid frame 280 active 486122 screen 4896 rays 481226 hits 448014 environment 33212 overflow 0 moving 13769 panes 80756
+Hybrid frame 281 active 486020 screen 5028 rays 480992 hits 447339 environment 33653 overflow 0 moving 13726 panes 80611
+Hybrid frame 282 active 485996 screen 4980 rays 481016 hits 447579 environment 33437 overflow 0 moving 13825 panes 80886
+Hybrid frame 283 active 485961 screen 4904 rays 481057 hits 447509 environment 33548 overflow 0 moving 14023 panes 80680
+Hybrid frame 284 active 485962 screen 4887 rays 481075 hits 447588 environment 33487 overflow 0 moving 14162 panes 80459
+Hybrid frame 285 active 485917 screen 4899 rays 481018 hits 447475 environment 33543 overflow 0 moving 14365 panes 80422
+Hybrid frame 286 active 486012 screen 4827 rays 481185 hits 447833 environment 33352 overflow 0 moving 14520 panes 80331
+Hybrid frame 287 active 486343 screen 4709 rays 481634 hits 448341 environment 33293 overflow 0 moving 14441 panes 80405
+Hybrid frame 288 active 486740 screen 4560 rays 482180 hits 449002 environment 33178 overflow 0 moving 14446 panes 80769
+Hybrid frame 289 active 487094 screen 4462 rays 482632 hits 449196 environment 33436 overflow 0 moving 14262 panes 81073
+Hybrid frame 290 active 487430 screen 4371 rays 483059 hits 449651 environment 33408 overflow 0 moving 14038 panes 80772
+Hybrid frame 291 active 487785 screen 4328 rays 483457 hits 449955 environment 33502 overflow 0 moving 13786 panes 81035
+Hybrid frame 292 active 488179 screen 4248 rays 483931 hits 450315 environment 33616 overflow 0 moving 13691 panes 81659
+Hybrid frame 293 active 488569 screen 4289 rays 484280 hits 450718 environment 33562 overflow 0 moving 13364 panes 81229
+Hybrid frame 294 active 489149 screen 4230 rays 484919 hits 450971 environment 33948 overflow 0 moving 13262 panes 82060
+Hybrid frame 295 active 489731 screen 4241 rays 485490 hits 451346 environment 34144 overflow 0 moving 13015 panes 81903
+Hybrid frame 296 active 490263 screen 4228 rays 486035 hits 451873 environment 34162 overflow 0 moving 12876 panes 82261
+Hybrid frame 297 active 490619 screen 4464 rays 486155 hits 451736 environment 34419 overflow 0 moving 12666 panes 82324
+Hybrid frame 298 active 490850 screen 4497 rays 486353 hits 452034 environment 34319 overflow 0 moving 12424 panes 81743
+Hybrid frame 299 active 490974 screen 4434 rays 486540 hits 452288 environment 34252 overflow 0 moving 12431 panes 82429
+Hybrid frame 300 active 490928 screen 4442 rays 486486 hits 452123 environment 34363 overflow 0 moving 12262 panes 82517
+Hybrid frame 301 active 490835 screen 4549 rays 486286 hits 452169 environment 34117 overflow 0 moving 12063 panes 82610
+Hybrid frame 302 active 490552 screen 4739 rays 485813 hits 451391 environment 34422 overflow 0 moving 11784 panes 82485
+Hybrid frame 303 active 490320 screen 4754 rays 485566 hits 451077 environment 34489 overflow 0 moving 11747 panes 82345
+Hybrid frame 304 active 490099 screen 4875 rays 485224 hits 450958 environment 34266 overflow 0 moving 11562 panes 82291
+Hybrid frame 305 active 489875 screen 5023 rays 484852 hits 450474 environment 34378 overflow 0 moving 11395 panes 82635
+Hybrid frame 306 active 489758 screen 5056 rays 484702 hits 450567 environment 34135 overflow 0 moving 11413 panes 82374
+Hybrid frame 307 active 489592 screen 5212 rays 484380 hits 450038 environment 34342 overflow 0 moving 11333 panes 82267
+Hybrid frame 308 active 489581 screen 5305 rays 484276 hits 449816 environment 34460 overflow 0 moving 11298 panes 82461
+Hybrid frame 309 active 489665 screen 5237 rays 484428 hits 450070 environment 34358 overflow 0 moving 11262 panes 82694
+Hybrid frame 310 active 489776 screen 5318 rays 484458 hits 449857 environment 34601 overflow 0 moving 11129 panes 82515
+Hybrid frame 311 active 489973 screen 5510 rays 484463 hits 449994 environment 34469 overflow 0 moving 10897 panes 82796
+Hybrid frame 312 active 490149 screen 5581 rays 484568 hits 450111 environment 34457 overflow 0 moving 10748 panes 82642
+Hybrid frame 313 active 490314 screen 5506 rays 484808 hits 450227 environment 34581 overflow 0 moving 10739 panes 82794
+Hybrid frame 314 active 490487 screen 5317 rays 485170 hits 450652 environment 34518 overflow 0 moving 10868 panes 82312
+Hybrid frame 315 active 490639 screen 5198 rays 485441 hits 450795 environment 34646 overflow 0 moving 10927 panes 82625
+Hybrid frame 316 active 490797 screen 5063 rays 485734 hits 451151 environment 34583 overflow 0 moving 11067 panes 82570
+Hybrid frame 317 active 491014 screen 4929 rays 486085 hits 451535 environment 34550 overflow 0 moving 11147 panes 82579
+Hybrid frame 318 active 491225 screen 4872 rays 486353 hits 451680 environment 34673 overflow 0 moving 11119 panes 82655
+Hybrid frame 319 active 491439 screen 4856 rays 486583 hits 451928 environment 34655 overflow 0 moving 11142 panes 82888
+Hybrid frame 320 active 491640 screen 4827 rays 486813 hits 452237 environment 34576 overflow 0 moving 11136 panes 82620
+Hybrid frame 321 active 491832 screen 4754 rays 487078 hits 452427 environment 34651 overflow 0 moving 11190 panes 83322
+Hybrid frame 322 active 491965 screen 4856 rays 487109 hits 452556 environment 34553 overflow 0 moving 11084 panes 82933
+Hybrid frame 323 active 492117 screen 4867 rays 487250 hits 452585 environment 34665 overflow 0 moving 11035 panes 83219
+Hybrid frame 324 active 492234 screen 4892 rays 487342 hits 452555 environment 34787 overflow 0 moving 10957 panes 82787
+Hybrid frame 325 active 492307 screen 4860 rays 487447 hits 452803 environment 34644 overflow 0 moving 10979 panes 83179
+Hybrid frame 326 active 492378 screen 4864 rays 487514 hits 452730 environment 34784 overflow 0 moving 10946 panes 83276
+Hybrid frame 327 active 492393 screen 4934 rays 487459 hits 452826 environment 34633 overflow 0 moving 10920 panes 83263
+Hybrid frame 328 active 492388 screen 4821 rays 487567 hits 452949 environment 34618 overflow 0 moving 10881 panes 83330
+Hybrid frame 329 active 492364 screen 4858 rays 487506 hits 452920 environment 34586 overflow 0 moving 10849 panes 82982
+Hybrid frame 330 active 492421 screen 4832 rays 487589 hits 453229 environment 34360 overflow 0 moving 10834 panes 83208
+Hybrid frame 331 active 492383 screen 4761 rays 487622 hits 452940 environment 34682 overflow 0 moving 10877 panes 83449
+Hybrid frame 332 active 492359 screen 4745 rays 487614 hits 452996 environment 34618 overflow 0 moving 10907 panes 83173
+Hybrid frame 333 active 492331 screen 4706 rays 487625 hits 453240 environment 34385 overflow 0 moving 10892 panes 83425
+Hybrid frame 334 active 492304 screen 4742 rays 487562 hits 453009 environment 34553 overflow 0 moving 10856 panes 83076
+Hybrid frame 335 active 492278 screen 4761 rays 487517 hits 452924 environment 34593 overflow 0 moving 10829 panes 83365
+Hybrid frame 336 active 492252 screen 4761 rays 487491 hits 452909 environment 34582 overflow 0 moving 10841 panes 83099
+Hybrid frame 337 active 492263 screen 4689 rays 487574 hits 452910 environment 34664 overflow 0 moving 10910 panes 82836
+Hybrid frame 338 active 492222 screen 4751 rays 487471 hits 452948 environment 34523 overflow 0 moving 10818 panes 82888
+Hybrid frame 339 active 492216 screen 4718 rays 487498 hits 452831 environment 34667 overflow 0 moving 10903 panes 83036
+Hybrid frame 340 active 492208 screen 4692 rays 487516 hits 452700 environment 34816 overflow 0 moving 10956 panes 83044
+Hybrid frame 341 active 492188 screen 4734 rays 487454 hits 452707 environment 34747 overflow 0 moving 10869 panes 82955
+Hybrid frame 342 active 492193 screen 4688 rays 487505 hits 452661 environment 34844 overflow 0 moving 10941 panes 83192
+Hybrid frame 343 active 492171 screen 4754 rays 487417 hits 452800 environment 34617 overflow 0 moving 10886 panes 82784
+Hybrid frame 344 active 492158 screen 4666 rays 487492 hits 452911 environment 34581 overflow 0 moving 10927 panes 83234
+Hybrid frame 345 active 492150 screen 4708 rays 487442 hits 452734 environment 34708 overflow 0 moving 10892 panes 83173
+Hybrid frame 346 active 492151 screen 4700 rays 487451 hits 452854 environment 34597 overflow 0 moving 10912 panes 83338
+Hybrid frame 347 active 492138 screen 4734 rays 487404 hits 452834 environment 34570 overflow 0 moving 10869 panes 82940
+Hybrid frame 348 active 492152 screen 4754 rays 487398 hits 452714 environment 34684 overflow 0 moving 10914 panes 83281
+Hybrid frame 349 active 492145 screen 4805 rays 487340 hits 452985 environment 34355 overflow 0 moving 10867 panes 83002
+Hybrid frame 350 active 492166 screen 4742 rays 487424 hits 452705 environment 34719 overflow 0 moving 10891 panes 82887
+Hybrid frame 351 active 492154 screen 4813 rays 487341 hits 452639 environment 34702 overflow 0 moving 10863 panes 82492
+Hybrid frame 352 active 492151 screen 4828 rays 487323 hits 452746 environment 34577 overflow 0 moving 10825 panes 82748
+Hybrid frame 353 active 492153 screen 4841 rays 487312 hits 452512 environment 34800 overflow 0 moving 10823 panes 83145
+Hybrid frame 354 active 492129 screen 4780 rays 487349 hits 452751 environment 34598 overflow 0 moving 10875 panes 82911
+Hybrid frame 355 active 492158 screen 4788 rays 487370 hits 452680 environment 34690 overflow 0 moving 10828 panes 82764
+Hybrid frame 356 active 492129 screen 4834 rays 487295 hits 452508 environment 34787 overflow 0 moving 10824 panes 82950
+Hybrid frame 357 active 492129 screen 4795 rays 487334 hits 452740 environment 34594 overflow 0 moving 10834 panes 82996
+Hybrid frame 358 active 492131 screen 4802 rays 487329 hits 452745 environment 34584 overflow 0 moving 10877 panes 83051
+Hybrid frame 359 active 492126 screen 4799 rays 487327 hits 452800 environment 34527 overflow 0 moving 10882 panes 82946
+Stills SHA-256 55d7a41630730bd710b2c1607aaebe32022b68f9db67670f1551f183090799b9
+Physics atmosphere peak 2359 moving blocks
+Physics outlets 4 hot, 8064 carrier births, 6636 peak, 1830 contacts, 0 refused, 0 lifted, kg entered/declined/retained/retired 0.773745576 0.000000000 0.000317091 0.159919837 and cooled 465997.528107 J
+Catchments 11429.104 m2 initial 6.948507905 m3 + 0.480022376 direct + 0.017639898 routed, stored 7.232737722 shed 0.209647280 departed 0.000000000 evaporated 0.002767261 balance -1.73194791842e-13
+Roof flight 8829 peak 8704 accepted 0 deferred 15789 breaks 748 sprays 0 limited, 0.209647280 m3 accepted 0.096019539 airborne 0.002429693 film 0.000366335 channel 0.017639898 roof 0.068872771 other 0.024319044 departed 0.000085355 spray 0.240458651 J of 63.609687799 balance 2.77555756156e-17
+Moving supports patches 410 pairs 0 held 0 swept 4.09459718237e-05 displaced 4.09459544802e-05 extracted 0 admitted 0 m3 work 0.0998272271 shear 0.000339658036 launch 0 J reaction 3.746977e-05 0.0003352407 0 Ns
+Paving m3 initial 9.768034840 received 2.767124148 runoff 0.002429693 stored 12.530962711 mobile 11.463140130 pores 0.634645502 coat 0.433177078 change 0.002045810 evaporated 0.000423154 percolated 0.000000000 drained 0.008248627 overflow 0.000000000 departed 0.000000000 ejected 0.000000000 balance 0.000000000000 shear 0 0.000000000 J
+Physics tick CPU n=720 mean 10.8731 ms p50/p95 histogram 1.65/5.12 ms (5.12 ms cap) peak 114.2409 ms tick 615
+Physics pack CPU excl buffer wait n=360 mean 1.4307 ms p50/p95 histogram 1.52/1.84 ms (5.12 ms cap) peak 6.3251 ms tick 2
+Physics render page wait n=360 mean 0.0004 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0086 ms tick 260
+Physics scene 693 static, 165 driven, 207 linked, 0 peak free, 0 released, 21612 births, 2035 peak active particles, 18074 solid and 1497 water contacts, 0 refused releases, 0 denied emissions, 9155 peak fluid words
+Camera cover diverted 0 of 0 approaching drops
+Camera glass taps 0, arrival capacity loss 0
+Camera cover 0 impacts, 0 merges, 0 exits, 0 overflow, 0 retained. Water mm3 in 0.00000 held 0.00000 evaporated 0.00000 out 0.00000. 0 wet pictures peak 0 caps, stamp 2a41fb53e2bb3f21
+Offline GPU durations, whole frames, zero-based indices, no display timing
+Offline GPU submissions 360 sum 9359.799 ms (overlap possible), render 360/9359.799 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+All frames n=360 median 25.644 ms p95 30.397 ms p99 33.309 ms over 1/60 s 360 peak 64.699 ms at frame 0 tick 2 p99.9 64.699 ms total 9359.799 ms
+GPU over 1/30 s 3 of 360, longest run 1 frames starting at frame 0
+Hair stage at peak 4, longest run over 1/60 s 360 frames starting at frame 0
+Hair stage 0 n=0
+Hair stage 1 n=0
+Hair stage 2 n=0
+Hair stage 3 n=0
+Hair stage 4 n=360 median 25.644 ms p95 30.397 ms p99 33.309 ms over 1/60 s 360 peak 64.699 ms at frame 0 tick 2 p99.9 64.699 ms total 9359.799 ms
+Export host SaintOrra.Tick n=720 inclusive ms sum 10306.406 p50 5.048 p95 80.015 max 117.583
+Export host Wait for offline render n=360 inclusive ms sum 9966.119 p50 26.412 p95 31.884 max 123.591
+Export host SaintOrra.Render n=360 inclusive ms sum 7990.610 p50 21.818 p95 26.136 max 32.799
+Export host Contacts and world n=720 inclusive ms sum 7844.296 p50 1.666 p95 76.835 max 114.261
+Export host Physics.World.Step n=720 inclusive ms sum 7827.251 p50 1.643 p95 76.815 max 114.239
+Export host Physics.Street.Step n=720 inclusive ms sum 6692.213 p50 0.007 p95 75.071 max 111.903
+Export host Physics.Street.Exchange n=90 inclusive ms sum 3998.122 p50 43.764 p95 52.987 max 65.692
+Export host Steering and rig n=720 inclusive ms sum 2426.028 p50 3.280 p95 3.911 max 33.180
+Export host Physics.Street.Carriers n=90 inclusive ms sum 1226.074 p50 14.003 p95 17.052 max 29.730
+Export host Physics.Street.Flux n=90 inclusive ms sum 697.365 p50 7.696 p95 8.892 max 10.643
+Export host Physics.Air.Traces n=720 inclusive ms sum 350.199 p50 0.529 p95 0.740 max 1.350
+Export host Physics.Street.Pressure n=90 inclusive ms sum 307.220 p50 3.272 p95 4.302 max 4.556
+Export host Physics.Fluid.Step n=720 inclusive ms sum 245.400 p50 0.334 p95 0.441 max 1.126
+Export host Physics.Street.Setup n=90 inclusive ms sum 209.821 p50 2.340 p95 2.611 max 3.234
+Export host Physics.Particles.Step n=720 inclusive ms sum 122.510 p50 0.163 p95 0.221 max 0.459
+Export host Lighting.HybridReflections.Encode n=360 inclusive ms sum 25.318 p50 0.059 p95 0.110 max 1.709
+Export host Physics.Street.Merge n=90 inclusive ms sum 0.143 p50 0.002 p95 0.002 max 0.002
+Export host samples retained 7380 of 7380
+Mean street triangles key 200209, moon 191721, camera 8051, clerestory 90386. 0 meshed, slowest restream 0.00 ms
+Reflection and transmission backend software, 528629 triangles, 13638176 resident acceleration bytes, 13509572 uploads in bytes, 12 parcel builds
+Current static occlusion cones in 357 of 357 rebuilt camera plans
+Street camera material calls 3097, plain triangles 260352, query triangles 2638144
+Immutable 1 m tile bytes 1873480 near, 3328368 far, 96384 plan bytes. Camera 357 builds / 360 uses. 17963 visibility jobs in 360 batches
+Receiver selections 351, shadow draw-list changes 1276 of 1697 uses
+Rendered 360 at 1920x1080 in 29.299s incl. export, GPU median 25.644 ms p95 30.397 ms; Metal 2949.0 MiB process peak sample 10004.5 MiB; position 10435.0 2911.1 0.0
+Frontier take matched 720 commands 720 keys checked 360 submitted views peak 0.0006121278 px SHA-256 ecc1b9ddb44a06d62043c04917de8b5e5101c147aab08880ea6f864def3aad78
+Physics layers 376 occupied, 0 storage refusals, 0 peak off page, 0.0000000 J, 0.000317091 kg retained, 0.000000000 kg scoured
+Physics surface selection 376 peak outside guarded lens, 0 peak in-view overflow
+Physics visible charts 0 peak, 0 index entries, 0 peak unbound
+Surface grants 530 town 0 linked 0 released, 154 merged 365 partial. Returned 874 no adhesion 0 local full 0 no family 0 no target 0 invalid. Storage refused 0 material 0 kg 0 J and 0 work records
+Surface all packets 1404 incidents 530 captures, accepted 0.000317090908519 of 0.00168975693247 kg and 43.5516488035 of 243.315301785 J
+Surface carrier Ash 830 incidents 381 captures, accepted 0.000174990309238 of 0.000697426456154 kg and 11.2645092869 of 44.7259029659 J
+Surface carrier Soot 70 incidents 1 captures, accepted 1.7994395278e-07 of 4.15435706307e-05 kg and 0.000341558711698 of 0.211480715026 J
+Surface carrier Ember 504 incidents 148 captures, accepted 0.000141920655328 of 0.000950786905689 kg and 32.2867979579 of 198.377918104 J
+Surface receiver Limestone 1133 incidents 431 captures, accepted 0.000240355182154 of 0.00130475324201 kg and 9.81168709713 of 75.4757203652 J
+Surface receiver Iron 237 incidents 98 captures, accepted 7.65557824124e-05 of 0.000371400513859 kg and 33.7396201477 of 167.704708453 J
+Surface receiver Wood 34 incidents 1 captures, accepted 1.7994395278e-07 of 1.36031766046e-05 kg and 0.000341558711698 of 0.134872966042 J

@@ -1,0 +1,29 @@
+Waiting for the current project job to finish.
+Wed Dec 16 22:04:05 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    32Gi   100%     15M  331M    4%   /System/Volumes/Data
+Maya
+Blender
+UnrealEditorServices
+Verified d0a3458e d0a3458e2788e3083e96caa1a290651b234543a4e7b1e210deba97a63384c251
+Checked frozen clone 1368 inputs and products
+6a2221f483679de0badf07a439d18c5ead2d59b8866a839778c3a5ca545542bf Game/Characters/Nell/Glass.metal
+885611f64966ecccae34e7ea3d68b46069517d90641c5baadd0ff62d88142262 Game/City/Paving.metal
+2eae1b2a1507a2eaccc12845fd950cfd833990433447074e1a37a171aae25464 Game/Lighting/Rays/StreetRays.metal
+bd4e3d61943130e3f871fa44fbde571305aa567801c90f701487c30ccfa9399c Game/Lighting/Weather/Deposit.metal
+af3e9ecbdb2652e64e281ac57b0c00412e60a7852f5a48be92cb4f8e47e4bacb tests/RayTraceTest.mm
+2f379f96e7d8ab53ed1ace5735a9003b0b4dbc9038897ccbde254adcda1fbe95
+settled isolated white pixels [0, 0, 0, 0, 0, 0, 0, 0] total 0 worst None
+Startup GPU submissions 1 sum 1.316 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback
+Ridge GPU submissions 1 sum 1.628 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0
+Offline GPU submissions 25 sum 1952.070 ms (overlap possible), render 25/1952.070 ms, stream 0/0.000 ms, 
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Bell/settled  25 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.151   0.227    1.311     1.403    1.556         1   4.295       0.00
+right        0.156   0.309    1.106     1.340    1.585         7   3.503       0.00
+upper        0.179   0.334    1.406     1.392    1.714         2   2.843       0.00
+bridge       0.252   0.215    1.036     1.168    1.373         3   1.966       0.00
+Wed Dec 16 22:07:26 PST 2026

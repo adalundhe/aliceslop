@@ -1,0 +1,4 @@
+Saint Orra build 2a23538f59245b588dcd1cfc2daca74a2aa5abeafb55982944811f186e02fc4c shot e6748a169f5e17a4a2547931a0f5eb6154c6e4e3c8abb3d76dd6ac8dc92b27f4 take 6620144725c5dc19b724146fca2419c64af03ba48307f5290acec3a003ca9aaf
+Settings {"gpu": "Apple M5 Max", "input_ticks": 0, "options": {"--climate": "104", "--contact-trace": true, "--frames": 424, "--rays": "software", "--samples": "4", "--site": "0", "--walk": true, "--width": 1280, "--yaw": "-1.50"}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  117 assets
+Movie SHA-256 e80d19b45143e3170a29aee78a962d657bbd60a30c624063b462d0bc0cf7e79f
+Saved/OrraMetal/Lighting/Surface528.mp4  1280 × 720 h264 424 consecutive pictures at 60 Hz, aac 339200 stereo frames, peak 0.09438

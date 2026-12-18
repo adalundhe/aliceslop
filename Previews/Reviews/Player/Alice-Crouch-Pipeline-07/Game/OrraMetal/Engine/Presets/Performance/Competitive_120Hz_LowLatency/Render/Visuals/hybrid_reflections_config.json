@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "half_res_mode": true,
+  "enable_hardware_rt": false,
+  "enable_svgf_atrous": true,
+  "max_ssr_steps": 16,
+  "atrous_iterations": 1,
+  "roughness_cutoff": 0.35,
+  "max_ray_dist_cm": 2400.0,
+  "temporal_weight": 0.85
+}

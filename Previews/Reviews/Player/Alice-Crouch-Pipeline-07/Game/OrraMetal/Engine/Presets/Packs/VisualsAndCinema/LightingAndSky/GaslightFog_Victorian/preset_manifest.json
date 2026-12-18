@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/GaslightFog_Victorian",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Gaslight Fog Victorian Cobblestones",
+  "summary": "Thick 19th-century pea-soup street fog pierced by 2450K Welsbach gas-mantle lamps, 64-step volumetric gobo cones, 256px lantern masks, heavy 5.5x Mie turbidity, and glowing halo bloom.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "fog",
+    "victorian",
+    "gaslight",
+    "volumetric-gobo",
+    "noir"
+  ],
+  "overridden_modules": [
+    "Color/spectral_engine_config.json",
+    "Render/Lighting/area_ies_gobo_lights_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (64-step volumetric gobo raymarch + dense exponential fog)",
+    "memory_impact": "low (+256px gobo & 128px IES LUTs)",
+    "notes": "Turns foggy alleys and bridges into atmospheric pools of greenish-amber gaslight and deep shadow."
+  }
+}

@@ -1,0 +1,4 @@
+Saint Orra build c1cda43e715d64f12213d63497272d9e29fbef372b3145720f62747a0ef678ef shot 445f159980db919d35a0e68c47e7bb949fde35124bcf5186fe8765b565f79aeb take 9fb80426a4bc7492014a2b087043db2c060c1c50568ff33b12ead303a88efe25
+Settings {"gpu": "Apple M5 Max", "input_ticks": 840, "options": {"--contact-trace": true, "--player-route": "guards", "--rays": "software", "--width": 3840, "--yaw": "1.57", "--zoom": "1.10"}, "ray_mode": "software", "scripted": true, "start_tick": 0}  64 assets
+Movie SHA-256 ad8f715b7f55d1cd12e443f397b62dd0eacb9fbb5a89c8b6f9b175a2f9a80c9b
+Saved/OrraMetal/Review/Side90.mp4  3840 × 2160 h264 420 consecutive pictures at 60 Hz, aac 336000 stereo frames, peak 0.02403

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "default_display_target": "srgb_iec",
+  "default_tonemapper": "khronos_pbr_neutral",
+  "cdl_slope_rgb": [
+    0.88,
+    0.88,
+    1.06
+  ],
+  "cdl_power_rgb": [
+    1.04,
+    1.08,
+    0.98
+  ],
+  "cdl_saturation": 0.52,
+  "log_gain_rgb": [
+    0.92,
+    0.88,
+    1.08
+  ],
+  "enable_false_color_overlay": false,
+  "scope_width": 512,
+  "scope_height": 512,
+  "cie_scope_resolution": 512
+}

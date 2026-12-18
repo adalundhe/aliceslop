@@ -1,0 +1,21 @@
+In file included from OrraMetal/Game/Runtime/Runtime.mm:89:
+In file included from OrraMetal/Game/Runtime/Remote.hpp:26:
+OrraMetal/Game/Runtime/RemoteTools.hpp:359:21: error: no member named 'apertureField' in 'Engine'
+  359 |                                         g->farPath, g->apertureField, g->history[0], g->history[1], g->result } )
+      |                                                     ~  ^
+OrraMetal/Game/Runtime/RemoteTools.hpp:351:36: note: while substituting into a lambda expression here
+  351 |                 [g]( const Json& params, Call& ) {
+      |                                                  ^
+OrraMetal/Game/Runtime/RemoteTools.hpp:961:17: note: in instantiation of function template specialization 'game::orra::runtime::detail::tools::pictureMethods<Engine>' requested here
+  961 |         detail::tools::pictureMethods( methods, g );
+      |                        ^
+OrraMetal/Game/Runtime/Remote.hpp:982:4: note: in instantiation of function template specialization 'game::orra::runtime::bindTools<Engine>' requested here
+  982 |                         bindTools( methods, g, c, &desk_ );
+      |                         ^
+OrraMetal/Game/Runtime/Remote.hpp:120:4: note: in instantiation of function template specialization 'game::orra::runtime::Remote::bind<Engine>' requested here
+  120 |                         bind( game, controls );
+      |                         ^
+OrraMetal/Game/Runtime/Runtime.mm:4081:29: note: in instantiation of function template specialization 'game::orra::runtime::Remote::admit<Engine>' requested here
+ 4081 |                                 if ( !remote || remote->admit( *game, *controls, sampleTime ) )
+      |                                                         ^
+1 error generated.

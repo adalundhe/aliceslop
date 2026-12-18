@@ -1,0 +1,2 @@
+Embedded both complete MP4s. Simulated seek, frame wrap, switch at frames 65 and 120, speed, pause and resume passed.
+Native size and fit retain current frame and target the paving area.

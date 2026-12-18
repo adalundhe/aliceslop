@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "default_display_target": "rec709_bt1886",
+  "default_tonemapper": "agx",
+  "sdr_reference_white_nits": 100.0,
+  "bt1886_gamma": 2.4,
+  "bt1886_black_level_nits": 0.05,
+  "enable_aces_rgc_pre_grade": true,
+  "enable_false_color_overlay": false
+}

@@ -1,0 +1,10 @@
+Waiting for the current project job to finish.
+Thu Dec 17 00:27:56 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    37Gi   100%     15M  392M    4%   /System/Volumes/Data
+360 tick records 60480 60480 equal True
+54d3b7327ea4e5250c976958f5dcaeb32227c1c07cf02d6129adb5efd63c9e40
+Thu Dec 17 00:30:18 PST 2026

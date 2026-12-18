@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "lod0_radius": 2,
+  "lod1_radius": 5,
+  "lod2_radius": 10,
+  "max_commits_per_frame": 12,
+  "defrag_budget_per_frame_bytes": 1048576
+}

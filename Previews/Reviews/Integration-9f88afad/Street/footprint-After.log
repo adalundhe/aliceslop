@@ -1,0 +1,5 @@
+Pixel derivatives changed with coverage
+paving 1x: 23 covered, 0 centre violations, 0 footprint violations
+paving 2x: 42 covered, 15 centre violations, 42 footprint violations
+paving 4x: 49 covered, 17 centre violations, 49 footprint violations
+paving 8x: 77 covered, 38 centre violations, 77 footprint violations

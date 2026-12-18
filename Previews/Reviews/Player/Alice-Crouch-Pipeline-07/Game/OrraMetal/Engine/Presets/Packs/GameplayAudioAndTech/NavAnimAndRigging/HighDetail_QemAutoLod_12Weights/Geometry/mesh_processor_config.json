@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "max_bone_influences": 12,
+  "qem_boundary_penalty_weight": 2500.0,
+  "qem_uv_seam_penalty_weight": 800.0,
+  "qem_material_seam_penalty_weight": 1200.0,
+  "qem_skin_discontinuity_penalty": 60.0,
+  "qem_max_normal_flip_cos": 0.45
+}

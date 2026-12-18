@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "full_frame_36x24",
+    "base_iso": 100.0,
+    "dynamic_range_stops": 16.0
+  },
+  "optics": {
+    "focal_length_mm": 85.0,
+    "focus_distance_m": 1.85,
+    "aperture_fstop": 2.0,
+    "iris_blade_count": 11,
+    "iris_blade_curvature": 0.4,
+    "anamorphic_squeeze": 1.0,
+    "distortion_k1": 0.0,
+    "lateral_ca_strength": 0.0,
+    "longitudinal_ca_strength": 0.0,
+    "natural_vignette_strength": 0.15,
+    "mechanical_vignette_strength": 0.0,
+    "iso": 100.0,
+    "exposure_bias_ev": 0.0
+  }
+}

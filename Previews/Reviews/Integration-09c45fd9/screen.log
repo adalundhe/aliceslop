@@ -1,0 +1,8 @@
+0000 changed receiver pixels 0 of 230400 peak absolute RGB delta 0.0
+0001 changed receiver pixels 0 of 230400 peak absolute RGB delta 0.0
+0002 changed receiver pixels 0 of 230400 peak absolute RGB delta 0.0
+0003 changed receiver pixels 0 of 230400 peak absolute RGB delta 0.0
+Traceback (most recent call last):
+  File "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/CombinedParts/returns.py", line 22, in <module>
+    if not primaries:raise ValueError('No changed receiver pixels')
+ValueError: No changed receiver pixels

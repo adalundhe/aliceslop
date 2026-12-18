@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "search_duration_sec": 10.0,
+  "default_belief_decay_rate": 0.06,
+  "default_max_extrapolation_sec": 4.5
+}

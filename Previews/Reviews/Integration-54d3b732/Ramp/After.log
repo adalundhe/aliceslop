@@ -1,0 +1,23 @@
+Waiting for the current project job to finish.
+Ramp output /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Walk/Ramp/run.qfsRtI
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 90%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+a6284d61283d55fe21a5cc9a7a50c00fdb2f15deb6f2d41bb69abfb7824a0093 /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Walk/Phase/After/Game/Characters/Nell/Glass.metal
+d9821c7f70d3b7e1f8fbffdd7b4715d22e1f2ab1a35f1b840d86b1354692fd8d /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Walk/Phase/After/Game/Runtime/Runtime.mm
+Runtime offsets { { 0, -.1667 }, { -.25, .1667 }, { .25, -.389 }, { -.375, -.0556 }, { .125, .2778 }, { -.125, -.2778 }, { .375, .0556 }, { -.4375, .389 } }
+Absolute raster displacement input present
+53cb0bceeb6b95df83614bf5dfb927d4d53bef6781c674523a6a9784ee741abb /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/FeatherTrial/OrraMetal/Game/Runtime/Shared.h
+3ab98e094255e86586ac1a6d6c11fb4400c2d05ee06b5a2f896003a021ddb6c1 /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/FeatherTrial/OrraMetal/Game/Lighting/LayerHistory.h
+fdab084ff853ecffbe4b5289de4c201c094da26b56f0f9b056174285f8932e11 /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/FeatherTrial/OrraMetal/Engine/Render/PostProcess/FiniteAperture.h
+0cd5e9c109993bc2ab0fb17ac4c90eac1e72e46c9cc045e47a86df8cae884899 /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Walk/Phase/After/Game/Characters/Nell/History.metal
+Missing required shader
+No jitter X phase errors in px +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 rms 0.000000 peak 0.000000
+No jitter Y phase errors in px +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 rms 0.000000 peak 0.000000
+Held X phase errors in px +0.00000 +0.04688 -0.06445 +0.19141 -0.02344 +0.02344 -0.21875 +0.29297 rms 0.149067 peak 0.292969
+Moving X phase errors in px +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 +0.00000 rms 0.000000 peak 0.000000
+Moving Y phase errors in px +0.00000 +0.00000 -0.00195 +0.00000 +0.00000 +0.00000 -0.00195 +0.00000 rms 0.000977 peak 0.001953
+Cut, unpaired, occluded and light-step peak 0.000000
+Held stripes successive RMS 0.0153764, spatial RMS 0.2286729, reference 0.2487834, retained 0.9192
+Metal 60 submissions, total 3.765292 ms, 0 invalid durations, 0 signed depth errors
+PASS moving ramp registration

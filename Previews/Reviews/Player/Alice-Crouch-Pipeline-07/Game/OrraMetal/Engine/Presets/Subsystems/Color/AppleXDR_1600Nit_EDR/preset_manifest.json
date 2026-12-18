@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Color/AppleXDR_1600Nit_EDR",
+  "category": "Subsystems",
+  "domain": "Color",
+  "title": "Apple Pro Display XDR 1600-Nit EDR",
+  "summary": "Wide-gamut ACEScg AP1 working pipeline targeting Apple Liquid Retina / Pro Display XDR 1600-nit EDR output with ACES 2.0 tone mapping, CAT16 adaptation, ACES RGC, and 64-bin spectral rendering.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "hdr",
+    "edr",
+    "apple-xdr",
+    "1600-nit",
+    "aces-2"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Color/spectral_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (all-core 64-bin spectral LUT build once at startup)",
+    "gpu_impact": "low (single-pass ACES 2.0 + EDR encode)",
+    "memory_impact": "negligible",
+    "notes": "Preserves specular highlights up to 1600 nits on macOS XDR displays while holding 100-nit SDR diffuse white."
+  }
+}

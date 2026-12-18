@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "default_stick": {
+    "dead_zone_mode": "scaled_radial",
+    "response_curve": "cubic",
+    "inner_dead_zone": 0.14,
+    "outer_dead_zone": 0.96,
+    "exponent": 2.2,
+    "sensitivity": 1.0
+  },
+  "trigger_inner_dead_zone": 0.05,
+  "trigger_outer_dead_zone": 0.98,
+  "default_analog_threshold": 0.45,
+  "combat_energy_norm_j": 180.0,
+  "destruction_energy_norm_j": 900.0,
+  "haptic_soft_mix_gain": 1.35,
+  "max_haptic_channels": 16
+}

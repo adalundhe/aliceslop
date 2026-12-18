@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "enable_belcour_thin_film": true,
+  "enable_kulla_conty_ms": true,
+  "hair_glint_weight": 0.5
+}

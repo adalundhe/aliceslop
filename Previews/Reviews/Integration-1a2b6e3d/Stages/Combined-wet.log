@@ -1,0 +1,556 @@
+Worker team 18 threads, barrier spin 20 us, task scheduler 18 threads
+Reflection and transmission backend software
+4x MSAA, 8-phase temporal sampling, dynamic direct light and static diffuse bounce
+Reflection interval 1..4500 cm, wet 1, scene queries 1
+Hybrid reflections enabled=1 software=1 hardware=0 steps=32 sampling=2 filter=3
+Street grain glints base 0.24 micro 0.025 density 512 levels 14 anisotropy 0; medium 1.333
+Fibre imageblock clear sample 64 tile 16384
+Fibre imageblock light sample 64 tile 16384
+Fibre imageblock brow sample 64 tile 16384
+Fibre imageblock vellus sample 64 tile 16384
+Fibre imageblock lash sample 64 tile 16384
+Fibre imageblock groom sample 64 tile 16384
+Fibre imageblock groom sample 64 tile 16384
+Fibre imageblock groom sample 64 tile 16384
+Fibre tile stride 64 required 16384 bytes
+Startup GPU submissions 1 sum 0.939 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.939 ms, invalid 0, failed 0
+NTF5: 136635 distinct sites, 1102383 active corrective links, neutral fields 0 and 13 baked
+NLF2 17969 fitted sites, 17969 submitted, 17969 material frames
+Labial fit 27029 sites, 23 shared facets, maximum 0.19061 mm
+NY01 40653 + OF01 26230 sites, NC01/NC02 95735 rows
+NB02 f8fc915e 141324 fitted lower corners
+SF01 1024380 corners, 20 garment cuts, packed range 3fffff
+Couching 50647 fitted ORR2 sites
+Silk facing 810 sites rebound, 5991 layer supports
+Dress 21 cuts, 343203 bound sites, 1863/2284 active guides, 7102 constraints, 889 sewn spans
+Bound 74973 pressure sites in 1765 patches
+Jewelry: 135 links, 5 mounts, 3718 NY01 sites, 166 contact tracks, 4534 pinned comb triangles
+Face: 1705553 links, 1685461 bent normals, 29817176 bytes GPU
+NS01 1704 sites, 3360 triangles. Linear red 0.0669 to 0.7121
+NH01 89465 + 89465 sites, 189846 split, 47336 HC01, 134090 NG01 displacement and normal fields
+NP01 material 11: 565758 / 565758 corners
+NP01 material 13: 406038 / 406038 corners
+NP01 material 14: 71232 / 71232 corners
+NP01 material 5: 19194 / 19194 corners
+NP01 material 12: 88704 / 88704 corners
+Nell: 823632 vertices 1205480 triangles, 260712 active rows x 192
+Facial strands 570 brow shafts of 192 triangles, 17805 cheek and jaw roots
+Fine hair 1167 shafts, 48796 knots on fitted follicles
+Brow bindings 13680 sites, 437760 bytes
+Sewn trim 7725 ties, 40500 vertices, 425258 bytes
+Nell fitted hands 189846 corners, 47336 skin and nail corners, 9459052 static and 3029504 scratch GPU bytes
+Nell poses 823632 sites and reorients 526979 using 3058427 indexed edges
+Trim 5712→22848 faces, 0 plies, 7948 displacement samples, min area ratio 0.3600 peak 0.340 mm
+Trim 5292→21168 faces, 0 plies, 7302 displacement samples, min area ratio 0.7460 peak 0.428 mm
+Trim 14952→256872 faces, 546 plies, 7525 displacement samples, min area ratio 0.3002 peak 0.280 mm
+Trim 2020→42688 faces, 4 plies, 8550 displacement samples, min area ratio 0.6508 peak 0.280 mm
+Nell 3 material spans, 323932 complexion triangles
+Groom 5891222 knots, 111486 dye runs, 190302880 bytes with pigments
+Temple 84491 paths, 438080 mobile optical samples
+Hair 1103 guides, 31640 stations, 4052 fine roots, 29639768 bytes of bindings and poses
+Saint Orra cast: 21 models, 1371608 distinct vertices, 2188706 triangles
+Procession: 36 apparitions, 5834679 triangles
+COURSE page=-2,-2 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-1,-2 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=0,-2 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=1,-2 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-2,-1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-1,-1 at=0.00,0.00 faces=114090 cuts=1 tiles=214 area=640000 actual=640000 low=-2.98 high=2.98
+QUADRANTS x=-1 y=-1 count=54784 bytes=2612904 faces=114090 candidates=43
+COURSE page=0,-1 at=0.00,0.00 faces=109675 cuts=1 tiles=238 area=635584 actual=635584 low=-2.98 high=2.98
+QUADRANTS x=0 y=-1 count=54349 bytes=2565600 faces=109675 candidates=39
+COURSE page=1,-1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-2,0 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-1,0 at=0.00,0.00 faces=112762 cuts=2 tiles=226 area=640000 actual=640000 low=-2.97676 high=2.962839
+QUADRANTS x=-1 y=0 count=54784 bytes=2600968 faces=112762 candidates=43
+COURSE page=0,0 at=0.00,0.00 faces=105989 cuts=5 tiles=267 area=556528 actual=556528 low=-2.98 high=2.979995
+QUADRANTS x=0 y=0 count=53033 bytes=2503912 faces=105989 candidates=42
+COURSE page=1,0 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-2,1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=-1,1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=0,1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+COURSE page=1,1 at=0.00,0.00 faces=0 cuts=0 tiles=0 area=0 actual=0 low=0 high=0
+GRADE_RES near=16/16 triangles=980208/1048576
+Street light grid 128 side budget, 512 cm pitch, 0.001953125 per cm, 9608 words
+District 1 at 0 0: 100 active, 222.91 MiB mesh upload, 475.31 ms host
+Stream CPU ms district 1 tick 0 misses 100 terrain 61.5982 capture 3.2931 bind 373.0070 service 0.0380 rays 22.4520 skyline 9.0809 solve 4.1242 atlas 1.7141 total 475.3077
+Apple M5 Max | startup 7.41s | hair 11552710 triangles (wide 2905540) | cast 2188706 | city 1399958 | 3637.8 MiB Metal
+Saint Orra build 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059 shot 63f3996cdfe3716a4aed55e639f529e84cde1e137c4315780881751dec4ec03a
+Session registry 60 modules, 6 presets, scene 1280 x 720, 4 samples, exposure 0.48, origin snap 2500 cm, simulation 120 Hz, display 60 Hz
+Saint Orra build 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059 shot 63f3996cdfe3716a4aed55e639f529e84cde1e137c4315780881751dec4ec03a take 3dcb519b582f36d6422716415a4c04969d710d660111e6ed4bcb0937c56fe383
+Hybrid data 640 x 360 traces, 115200 misses, 5963776 resident, 3981360 scratch, 4056352 refit bytes
+Glass archive opened 1 in 13.928 ms, saved 0 in 0.000 ms
+ShaderPipelineStreamer 49 render 34 compute, 0 reused, 83 archive hits, 0 misses, dirty 0, 0 fallbacks, p99 cold compile 0.0 us
+Shadow maps gas 3072/3072 moon 2048 window 1536 near 768/768, storm on demand 1536 px
+Optics 20 reaches, 1 media, 1 windows. First 1153178341503664129 T 293.1500 K p 101325.0 Pa rho 998.20715 kg/m3 n 1.33298671 origin 0 0 reach -5000.0 -2561.0 -1023.900 cm
+Liquid surfaces 84 resident, 20 active, 64 at authored fill
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/79 gain 0.1411765 pipeline 0 scene 1
+Stock submitted 15 feedback 15 scheduled 18 promoted 18 evicted 0 high 6349824 tail 5668864 0=3,3 1=4,4 2=3,3 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+Stock submitted 16 feedback 16 scheduled 18 promoted 18 evicted 0 high 6349824 tail 5668864 0=3,3 1=4,4 2=3,3 3=4,4 4=4,4 5=4,4 6=4,4 7=4,4 8=4,4 9=4,4 10=4,4 11=4,4 12=3,3 13=4,4 14=3,3 15=4,4 16=3,3 17=3,3 18=3,3 19=4,4 20=4,4 21=4,4 22=4,4 23=4,4 24=4,4 25=4,4 26=4,4 27=4,4 28=4,4 29=3,3 30=4,4 31=3,3
+Stills SHA-256 9e46bbecce4b36d7b82bbaa1c2c940c3b001fe4078931e4ee69f6c99323790eb
+Character coating rain 1.0000000 spray 0.0000000 immersion 0.0000000 sheltered 0 water 0.3543511 sediment 0.3210505 drops 0.7712213 exertion 0.0000000 tracks 1 samples 1
+Street runtime workers=18 super=6 tier=0 subdivisions=8 pitch_cm=6.250000
+Physics atmosphere peak 1992 moving blocks
+Physics outlets 2 hot, 438 carrier births, 438 peak, 0 contacts, 0 refused, 0 lifted, kg entered/declined/retained/retired 0.006305788 0.000000000 0.000000000 0.000000000 and cooled 1973.417966 J
+Catchments 16714.533 m2 initial 9.455058149 m3 + 0.029250434 direct + 0.000000000 routed, stored 9.475435511 shed 0.008860963 departed 0.000000000 evaporated 0.000030957 balance 1.7763568394e-14
+Roof flight 1009 peak 419 accepted 0 deferred 838 breaks 0 sprays 0 limited, 0.008860963 m3 accepted 0.008631587 airborne 0.000000000 film 0.000000000 channel 0.000000000 roof 0.000229377 other 0.000000000 departed 0.000000000 spray 0.000000000 J of 0.000000000 balance -6.93889390391e-18
+Moving supports patches 0 pairs 0 held 0 swept 0 displaced 0 extracted 0 admitted 0 m3 work 0 shear 0 launch 0 J reaction 0 0 0 Ns
+Paving m3 initial 5.548944757 received 0.061336408 runoff 0.000000000 stored 5.617526432 mobile 5.082105101 pores 0.323520938 coat 0.211900393 change 0.007346844 evaporated 0.000005040 percolated 0.000000000 drained 0.000096537 overflow 0.000000000 departed 0.000000000 ejected 0.000000000 balance 0.000000000000 shear 0 0.000000000 J
+Physics tick CPU n=30 mean 13.6335 ms p50/p95 histogram 5.12/5.12 ms (5.12 ms cap) peak 58.8010 ms tick 15
+Physics pack CPU excl buffer wait n=16 mean 1.0812 ms p50/p95 histogram 0.13/5.12 ms (5.12 ms cap) peak 6.2881 ms tick 4
+Physics render page wait n=16 mean 0.0014 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0097 ms tick 0
+Physics scene 574 static, 159 driven, 207 linked, 0 peak free, 0 released, 2467 births, 2016 peak active particles, 451 solid and 0 water contacts, 0 refused releases, 0 denied emissions, 4941 peak fluid words
+Camera cover diverted 0 of 0 approaching drops
+Camera glass taps 0, arrival capacity loss 0
+Camera cover 0 impacts, 0 merges, 0 exits, 0 overflow, 0 retained. Water mm3 in 0.00000 held 0.00000 evaporated 0.00000 out 0.00000. 0 wet pictures peak 0 caps, stamp a3192fea551b8c5f
+ClockUnits Mach=125/3 ns/tick GPU=1.000000000000 ns/tick command=host_seconds
+ClockReference begin f=0 machBefore=1835499153852 machAfter=1835499153855 cpu=76479131410625 gpu=76479131410625
+ClockReference accepted f=0 machBefore=1835502964337 machAfter=1835502964359 cpu=76479290181416 gpu=76479290181416
+ClockSpan f=0 hostStart=76479.177623625 hostEnd=76479.290120625 hostMs=112.497000 lo=76479177623666 hi=76479290120625 spanMs=112.496959 leftUs=0.0410 rightUs=0.0000
+ClockRaw f=0 Pose.Compute 76479177623666 76479178536750
+ClockRaw f=0 Opaque.Vertex 76479206929833 76479212917666
+ClockRaw f=0 Opaque.Fragment 76479212917791 76479270652250
+ClockRaw f=0 Across.Vertex 76479212918000 76479212921708
+ClockRaw f=0 Across.Fragment 76479270656166 76479270678208
+ClockRaw f=0 Dermis.Vertex 76479212921958 76479212925041
+ClockRaw f=0 Dermis.Fragment 76479274009375 76479274028458
+ClockRaw f=0 Fibre.Vertex 76479212930125 76479276976041
+ClockRaw f=0 Fibre.Fragment 76479277018708 76479286725833
+ClockRaw f=0 Volumes.Vertex 76479277019333 76479288421916
+ClockRaw f=0 Volumes.Fragment 76479288422041 76479289573208
+ClockRaw f=0 Temporal.Vertex 76479288422250 76479288425458
+ClockRaw f=0 Temporal.Fragment 76479289570916 76479290002416
+ClockRaw f=0 Camera.Optics 76479290003083 76479290104166
+ClockRaw f=0 Present.Vertex 76479288425708 76479288450041
+ClockRaw f=0 Present.Fragment 76479290104333 76479290120625
+ClockReference accepted f=1 machBefore=1835506684394 machAfter=1835506684413 cpu=76479445183750 gpu=76479445183750
+ClockSpan f=1 hostStart=76479.334968500 hostEnd=76479.445114375 hostMs=110.145875 lo=76479334968541 hi=76479445114416 spanMs=110.145875 leftUs=0.0410 rightUs=-0.0410
+ClockRaw f=1 Pose.Compute 76479334968541 76479335716125
+ClockRaw f=1 Opaque.Vertex 76479342753166 76479344405375
+ClockRaw f=1 Opaque.Fragment 76479344405500 76479431332958
+ClockRaw f=1 Across.Vertex 76479344405708 76479344409458
+ClockRaw f=1 Across.Fragment 76479431030541 76479431353958
+ClockRaw f=1 Dermis.Vertex 76479344409666 76479344412833
+ClockRaw f=1 Dermis.Fragment 76479434235166 76479434253583
+ClockRaw f=1 Fibre.Vertex 76479344417875 76479387993375
+ClockRaw f=1 Fibre.Fragment 76479434253708 76479443340083
+ClockRaw f=1 Volumes.Vertex 76479387993833 76479401610750
+ClockRaw f=1 Volumes.Fragment 76479443325625 76479444494208
+ClockRaw f=1 Temporal.Vertex 76479401610958 76479403423666
+ClockRaw f=1 Temporal.Fragment 76479444491875 76479444959250
+ClockRaw f=1 Camera.Optics 76479444972583 76479445100125
+ClockRaw f=1 Present.Vertex 76479403436458 76479403440291
+ClockRaw f=1 Present.Fragment 76479445100291 76479445114416
+ClockReference accepted f=2 machBefore=1835511948315 machAfter=1835511948332 cpu=76479664513708 gpu=76479664513708
+ClockSpan f=2 hostStart=76479.544694125 hostEnd=76479.664448000 hostMs=119.753875 lo=76479544694125 hi=76479664448000 spanMs=119.753875 leftUs=0.0000 rightUs=0.0000
+ClockRaw f=2 Pose.Compute 76479544694125 76479545485916
+ClockRaw f=2 Opaque.Vertex 76479548531666 76479550191958
+ClockRaw f=2 Opaque.Fragment 76479550192291 76479647012833
+ClockRaw f=2 Across.Vertex 76479550192166 76479550195750
+ClockRaw f=2 Across.Fragment 76479646955166 76479647033875
+ClockRaw f=2 Dermis.Vertex 76479550195958 76479550199041
+ClockRaw f=2 Dermis.Fragment 76479650159583 76479650177583
+ClockRaw f=2 Fibre.Vertex 76479550204208 76479585040166
+ClockRaw f=2 Fibre.Fragment 76479650177708 76479662617416
+ClockRaw f=2 Volumes.Vertex 76479585040708 76479627051000
+ClockRaw f=2 Volumes.Fragment 76479662678875 76479663696250
+ClockRaw f=2 Temporal.Vertex 76479627051208 76479627054750
+ClockRaw f=2 Temporal.Fragment 76479663708458 76479664216000
+ClockRaw f=2 Camera.Optics 76479664216666 76479664434250
+ClockRaw f=2 Present.Vertex 76479627055000 76479627058500
+ClockRaw f=2 Present.Fragment 76479664434375 76479664448000
+ClockReference accepted f=3 machBefore=1835515726932 machAfter=1835515726949 cpu=76479821956083 gpu=76479821956083
+ClockSpan f=3 hostStart=76479.707195250 hostEnd=76479.821896750 hostMs=114.701500 lo=76479707195250 hi=76479821896791 spanMs=114.701541 leftUs=-0.0000 rightUs=-0.0410
+ClockRaw f=3 Pose.Compute 76479707195250 76479708050041
+ClockRaw f=3 Opaque.Vertex 76479711025541 76479712819375
+ClockRaw f=3 Opaque.Fragment 76479712819708 76479808219333
+ClockRaw f=3 Across.Vertex 76479712819583 76479712823208
+ClockRaw f=3 Across.Fragment 76479807904583 76479808238583
+ClockRaw f=3 Dermis.Vertex 76479712823416 76479712826416
+ClockRaw f=3 Dermis.Fragment 76479810922250 76479810939541
+ClockRaw f=3 Fibre.Vertex 76479712831458 76479753728500
+ClockRaw f=3 Fibre.Fragment 76479810939708 76479820239583
+ClockRaw f=3 Volumes.Vertex 76479753729000 76479783223583
+ClockRaw f=3 Volumes.Fragment 76479820241416 76479821190750
+ClockRaw f=3 Temporal.Vertex 76479783223791 76479783583250
+ClockRaw f=3 Temporal.Fragment 76479821220875 76479821780125
+ClockRaw f=3 Camera.Optics 76479821780791 76479821882750
+ClockRaw f=3 Present.Vertex 76479783583500 76479784360083
+ClockRaw f=3 Present.Fragment 76479821882916 76479821896791
+ClockReference accepted f=4 machBefore=1835519694825 machAfter=1835519694846 cpu=76479987285041 gpu=76479987285041
+ClockSpan f=4 hostStart=76479.881909667 hostEnd=76479.987231792 hostMs=105.322125 lo=76479881909708 hi=76479987231833 spanMs=105.322125 leftUs=0.0413 rightUs=-0.0413
+ClockRaw f=4 Pose.Compute 76479881909708 76479882651250
+ClockRaw f=4 Opaque.Vertex 76479885453416 76479887147041
+ClockRaw f=4 Opaque.Fragment 76479887147166 76479972427958
+ClockRaw f=4 Across.Vertex 76479887147416 76479887151166
+ClockRaw f=4 Across.Fragment 76479971805375 76479972449000
+ClockRaw f=4 Dermis.Vertex 76479887151416 76479887154916
+ClockRaw f=4 Dermis.Fragment 76479975297541 76479975315125
+ClockRaw f=4 Fibre.Vertex 76479887159958 76479922137166
+ClockRaw f=4 Fibre.Fragment 76479975315250 76479985319958
+ClockRaw f=4 Volumes.Vertex 76479922137666 76479952490583
+ClockRaw f=4 Volumes.Fragment 76479985342458 76479986590333
+ClockRaw f=4 Temporal.Vertex 76479952503250 76479952833625
+ClockRaw f=4 Temporal.Fragment 76479986587791 76479987114083
+ClockRaw f=4 Camera.Optics 76479987114750 76479987217916
+ClockRaw f=4 Present.Vertex 76479952833833 76479954220291
+ClockRaw f=4 Present.Fragment 76479987218041 76479987231833
+ClockReference accepted f=5 machBefore=1835522863097 machAfter=1835522863116 cpu=76480119296375 gpu=76480119296375
+ClockSpan f=5 hostStart=76480.012078750 hostEnd=76480.119233250 hostMs=107.154500 lo=76480012078750 hi=76480119233291 spanMs=107.154541 leftUs=-0.0000 rightUs=-0.0410
+ClockRaw f=5 Pose.Compute 76480012078750 76480012773583
+ClockRaw f=5 Opaque.Vertex 76480015514791 76480017187541
+ClockRaw f=5 Opaque.Fragment 76480017187666 76480102466083
+ClockRaw f=5 Across.Vertex 76480017187875 76480017191291
+ClockRaw f=5 Across.Fragment 76480102323458 76480102487583
+ClockRaw f=5 Dermis.Vertex 76480017191500 76480017194458
+ClockRaw f=5 Dermis.Fragment 76480105423875 76480105441333
+ClockRaw f=5 Fibre.Vertex 76480017199541 76480046269041
+ClockRaw f=5 Fibre.Fragment 76480105441500 76480117698000
+ClockRaw f=5 Volumes.Vertex 76480046269541 76480086887083
+ClockRaw f=5 Volumes.Fragment 76480117684541 76480118671208
+ClockRaw f=5 Temporal.Vertex 76480086887291 76480086890791
+ClockRaw f=5 Temporal.Fragment 76480118668833 76480119117625
+ClockRaw f=5 Camera.Optics 76480119118375 76480119219458
+ClockRaw f=5 Present.Vertex 76480086891000 76480086894500
+ClockRaw f=5 Present.Fragment 76480119219625 76480119233291
+ClockReference accepted f=6 machBefore=1835526361525 machAfter=1835526361542 cpu=76480265064125 gpu=76480265064125
+ClockSpan f=6 hostStart=76480.143879875 hostEnd=76480.265008500 hostMs=121.128625 lo=76480143879875 hi=76480265008541 spanMs=121.128666 leftUs=-0.0000 rightUs=-0.0410
+ClockRaw f=6 Pose.Compute 76480143879875 76480144714250
+ClockRaw f=6 Opaque.Vertex 76480147477125 76480149148958
+ClockRaw f=6 Opaque.Fragment 76480149149250 76480246692000
+ClockRaw f=6 Across.Vertex 76480149149166 76480149152583
+ClockRaw f=6 Across.Fragment 76480246431375 76480246712875
+ClockRaw f=6 Dermis.Vertex 76480149152791 76480149165541
+ClockRaw f=6 Dermis.Fragment 76480250287000 76480250304458
+ClockRaw f=6 Fibre.Vertex 76480149170583 76480175771791
+ClockRaw f=6 Fibre.Fragment 76480250304625 76480263206375
+ClockRaw f=6 Volumes.Vertex 76480175772250 76480192146208
+ClockRaw f=6 Volumes.Fragment 76480263230458 76480264444166
+ClockRaw f=6 Temporal.Vertex 76480192146458 76480192150000
+ClockRaw f=6 Temporal.Fragment 76480264441708 76480264895041
+ClockRaw f=6 Camera.Optics 76480264895791 76480264994583
+ClockRaw f=6 Present.Vertex 76480192150250 76480192667125
+ClockRaw f=6 Present.Fragment 76480264994750 76480265008541
+ClockReference accepted f=7 machBefore=1835529418031 machAfter=1835529418048 cpu=76480392418541 gpu=76480392418541
+ClockSpan f=7 hostStart=76480.289512292 hostEnd=76480.392373125 hostMs=102.860833 lo=76480289512333 hi=76480392373125 spanMs=102.860792 leftUs=0.0413 rightUs=0.0000
+ClockRaw f=7 Pose.Compute 76480289512333 76480290205500
+ClockRaw f=7 Opaque.Vertex 76480293031750 76480294708791
+ClockRaw f=7 Opaque.Fragment 76480294708916 76480378974500
+ClockRaw f=7 Across.Vertex 76480294709125 76480294712666
+ClockRaw f=7 Across.Fragment 76480378656708 76480378993916
+ClockRaw f=7 Dermis.Vertex 76480294712916 76480294725458
+ClockRaw f=7 Dermis.Fragment 76480381758125 76480381776625
+ClockRaw f=7 Fibre.Vertex 76480294730500 76480312284208
+ClockRaw f=7 Fibre.Fragment 76480381776791 76480390666375
+ClockRaw f=7 Volumes.Vertex 76480312284791 76480354695708
+ClockRaw f=7 Volumes.Fragment 76480390678958 76480391800041
+ClockRaw f=7 Temporal.Vertex 76480354708583 76480354712541
+ClockRaw f=7 Temporal.Fragment 76480391796791 76480392256875
+ClockRaw f=7 Camera.Optics 76480392257625 76480392358875
+ClockRaw f=7 Present.Vertex 76480354712750 76480354771375
+ClockRaw f=7 Present.Fragment 76480392359041 76480392373125
+ClockReference accepted f=8 machBefore=1835533985883 machAfter=1835533985899 cpu=76480582745666 gpu=76480582745666
+ClockSpan f=8 hostStart=76480.477703000 hostEnd=76480.582690750 hostMs=104.987750 lo=76480477703000 hi=76480582690791 spanMs=104.987791 leftUs=-0.0000 rightUs=-0.0410
+ClockRaw f=8 Pose.Compute 76480477703000 76480478582500
+ClockRaw f=8 Opaque.Vertex 76480481369541 76480483058875
+ClockRaw f=8 Opaque.Fragment 76480483059208 76480567413000
+ClockRaw f=8 Across.Vertex 76480483059083 76480483062833
+ClockRaw f=8 Across.Fragment 76480567051958 76480567434000
+ClockRaw f=8 Dermis.Vertex 76480483063083 76480483066250
+ClockRaw f=8 Dermis.Fragment 76480570668750 76480570687083
+ClockRaw f=8 Fibre.Vertex 76480483071291 76480511021041
+ClockRaw f=8 Fibre.Fragment 76480570687250 76480581042750
+ClockRaw f=8 Volumes.Vertex 76480511021583 76480512892500
+ClockRaw f=8 Volumes.Fragment 76480581063416 76480582114666
+ClockRaw f=8 Temporal.Vertex 76480512892750 76480512895833
+ClockRaw f=8 Temporal.Fragment 76480582114666 76480582575166
+ClockRaw f=8 Camera.Optics 76480582575958 76480582676916
+ClockRaw f=8 Present.Vertex 76480512896041 76480512899041
+ClockRaw f=8 Present.Fragment 76480582677041 76480582690791
+ClockReference accepted f=9 machBefore=1835537989013 machAfter=1835537989025 cpu=76480749542583 gpu=76480749542583
+ClockSpan f=9 hostStart=76480.644918875 hostEnd=76480.749481625 hostMs=104.562750 lo=76480644918916 hi=76480749481666 spanMs=104.562750 leftUs=0.0410 rightUs=-0.0410
+ClockRaw f=9 Pose.Compute 76480644918916 76480645607125
+ClockRaw f=9 Opaque.Vertex 76480648348291 76480650026333
+ClockRaw f=9 Opaque.Fragment 76480650026666 76480732281541
+ClockRaw f=9 Across.Vertex 76480650026583 76480650030125
+ClockRaw f=9 Across.Fragment 76480732234750 76480732301833
+ClockRaw f=9 Dermis.Vertex 76480650030333 76480650043416
+ClockRaw f=9 Dermis.Fragment 76480735504083 76480735521416
+ClockRaw f=9 Fibre.Vertex 76480650048541 76480675506875
+ClockRaw f=9 Fibre.Fragment 76480735521541 76480747925083
+ClockRaw f=9 Volumes.Vertex 76480675507333 76480700470166
+ClockRaw f=9 Volumes.Fragment 76480747936875 76480748918500
+ClockRaw f=9 Temporal.Vertex 76480700470416 76480700474041
+ClockRaw f=9 Temporal.Fragment 76480748916083 76480749366583
+ClockRaw f=9 Camera.Optics 76480749367250 76480749467583
+ClockRaw f=9 Present.Vertex 76480700474291 76480700477541
+ClockRaw f=9 Present.Fragment 76480749467750 76480749481666
+ClockReference accepted f=10 machBefore=1835541805951 machAfter=1835541806105 cpu=76480908582041 gpu=76480908582041
+ClockSpan f=10 hostStart=76480.810494542 hostEnd=76480.908478750 hostMs=97.984208 lo=76480810494583 hi=76480908478750 spanMs=97.984167 leftUs=0.0413 rightUs=0.0000
+ClockRaw f=10 Pose.Compute 76480810494583 76480811285541
+ClockRaw f=10 Opaque.Vertex 76480814134875 76480815801541
+ClockRaw f=10 Opaque.Fragment 76480815801875 76480891714333
+ClockRaw f=10 Across.Vertex 76480815801791 76480815805166
+ClockRaw f=10 Across.Fragment 76480891296125 76480891734291
+ClockRaw f=10 Dermis.Vertex 76480815805375 76480815808250
+ClockRaw f=10 Dermis.Fragment 76480894951000 76480894969333
+ClockRaw f=10 Fibre.Vertex 76480815813291 76480844729875
+ClockRaw f=10 Fibre.Fragment 76480894969458 76480906897833
+ClockRaw f=10 Volumes.Vertex 76480844730416 76480874515791
+ClockRaw f=10 Volumes.Fragment 76480906883333 76480907898916
+ClockRaw f=10 Temporal.Vertex 76480874528000 76480874531750
+ClockRaw f=10 Temporal.Fragment 76480907898916 76480908358458
+ClockRaw f=10 Camera.Optics 76480908359166 76480908464958
+ClockRaw f=10 Present.Vertex 76480874532000 76480875422833
+ClockRaw f=10 Present.Fragment 76480908465083 76480908478750
+ClockReference accepted f=11 machBefore=1835545142598 machAfter=1835545142616 cpu=76481047608875 gpu=76481047608875
+ClockSpan f=11 hostStart=76480.955218042 hostEnd=76481.047556667 hostMs=92.338625 lo=76480955218083 hi=76481047556708 spanMs=92.338625 leftUs=0.0413 rightUs=-0.0413
+ClockRaw f=11 Pose.Compute 76480955218083 76480956247541
+ClockRaw f=11 Opaque.Vertex 76480959027250 76480960745125
+ClockRaw f=11 Opaque.Fragment 76480960745208 76481034017125
+ClockRaw f=11 Across.Vertex 76480960745458 76480960748666
+ClockRaw f=11 Across.Fragment 76481033676291 76481034036958
+ClockRaw f=11 Dermis.Vertex 76480960748916 76480960751666
+ClockRaw f=11 Dermis.Fragment 76481036725583 76481036743583
+ClockRaw f=11 Fibre.Vertex 76480960756708 76480982224916
+ClockRaw f=11 Fibre.Fragment 76481036743750 76481046030458
+ClockRaw f=11 Volumes.Vertex 76480982225416 76481001361625
+ClockRaw f=11 Volumes.Fragment 76481046015750 76481046992833
+ClockRaw f=11 Temporal.Vertex 76481001361833 76481001365500
+ClockRaw f=11 Temporal.Fragment 76481046990208 76481047441125
+ClockRaw f=11 Camera.Optics 76481047441916 76481047542958
+ClockRaw f=11 Present.Vertex 76481001365750 76481001403791
+ClockRaw f=11 Present.Fragment 76481047543083 76481047556708
+ClockReference accepted f=12 machBefore=1835549741153 machAfter=1835549741171 cpu=76481239215333 gpu=76481239215333
+ClockSpan f=12 hostStart=76481.135218625 hostEnd=76481.239150167 hostMs=103.931542 lo=76481135218625 hi=76481239150208 spanMs=103.931583 leftUs=-0.0000 rightUs=-0.0413
+ClockRaw f=12 Pose.Compute 76481135218625 76481136066625
+ClockRaw f=12 Opaque.Vertex 76481138822625 76481140572125
+ClockRaw f=12 Opaque.Fragment 76481140572416 76481221741791
+ClockRaw f=12 Across.Vertex 76481140572333 76481140575750
+ClockRaw f=12 Across.Fragment 76481220966250 76481221788416
+ClockRaw f=12 Dermis.Vertex 76481140575958 76481140578875
+ClockRaw f=12 Dermis.Fragment 76481224989958 76481225007333
+ClockRaw f=12 Fibre.Vertex 76481140583958 76481171477500
+ClockRaw f=12 Fibre.Fragment 76481225007500 76481237618458
+ClockRaw f=12 Volumes.Vertex 76481171477958 76481199541458
+ClockRaw f=12 Volumes.Fragment 76481237603416 76481238561625
+ClockRaw f=12 Temporal.Vertex 76481199619416 76481199623166
+ClockRaw f=12 Temporal.Fragment 76481238561625 76481239034041
+ClockRaw f=12 Camera.Optics 76481239034750 76481239136250
+ClockRaw f=12 Present.Vertex 76481199623416 76481199626583
+ClockRaw f=12 Present.Fragment 76481239136375 76481239150208
+ClockReference accepted f=13 machBefore=1835553158723 machAfter=1835553158739 cpu=76481381614041 gpu=76481381614041
+ClockSpan f=13 hostStart=76481.283065875 hostEnd=76481.381560250 hostMs=98.494375 lo=76481283065916 hi=76481381560291 spanMs=98.494375 leftUs=0.0410 rightUs=-0.0410
+ClockRaw f=13 Pose.Compute 76481283065916 76481283910166
+ClockRaw f=13 Opaque.Vertex 76481286787208 76481288534666
+ClockRaw f=13 Opaque.Fragment 76481288534958 76481367894791
+ClockRaw f=13 Across.Vertex 76481288534875 76481288538250
+ClockRaw f=13 Across.Fragment 76481367907583 76481367928166
+ClockRaw f=13 Dermis.Vertex 76481288538500 76481288551916
+ClockRaw f=13 Dermis.Fragment 76481370667375 76481370687166
+ClockRaw f=13 Fibre.Vertex 76481288557000 76481314743291
+ClockRaw f=13 Fibre.Fragment 76481370687291 76481379776041
+ClockRaw f=13 Volumes.Vertex 76481314743791 76481338420791
+ClockRaw f=13 Volumes.Fragment 76481379776583 76481380950750
+ClockRaw f=13 Temporal.Vertex 76481338421041 76481339167666
+ClockRaw f=13 Temporal.Fragment 76481380951833 76481381447125
+ClockRaw f=13 Camera.Optics 76481381447875 76481381546375
+ClockRaw f=13 Present.Vertex 76481339179583 76481339182833
+ClockRaw f=13 Present.Fragment 76481381546541 76481381560291
+ClockReference accepted f=14 machBefore=1835556838519 machAfter=1835556838536 cpu=76481534938875 gpu=76481534938875
+ClockSpan f=14 hostStart=76481.422959500 hostEnd=76481.534891000 hostMs=111.931500 lo=76481422959500 hi=76481534891041 spanMs=111.931541 leftUs=-0.0000 rightUs=-0.0410
+ClockRaw f=14 Pose.Compute 76481422959500 76481423966291
+ClockRaw f=14 Opaque.Vertex 76481426752291 76481428424750
+ClockRaw f=14 Opaque.Fragment 76481428425083 76481516693083
+ClockRaw f=14 Across.Vertex 76481428425000 76481428428333
+ClockRaw f=14 Across.Fragment 76481516437208 76481516714000
+ClockRaw f=14 Dermis.Vertex 76481428428541 76481428431250
+ClockRaw f=14 Dermis.Fragment 76481520406833 76481520425083
+ClockRaw f=14 Fibre.Vertex 76481428436291 76481454904166
+ClockRaw f=14 Fibre.Fragment 76481520425208 76481533108083
+ClockRaw f=14 Volumes.Vertex 76481454904666 76481477632375
+ClockRaw f=14 Volumes.Fragment 76481533125541 76481534297041
+ClockRaw f=14 Temporal.Vertex 76481477632583 76481477636125
+ClockRaw f=14 Temporal.Fragment 76481534294291 76481534751916
+ClockRaw f=14 Camera.Optics 76481534752583 76481534877375
+ClockRaw f=14 Present.Vertex 76481477636375 76481477639500
+ClockRaw f=14 Present.Fragment 76481534877500 76481534891041
+ClockReference accepted f=15 machBefore=1835560882479 machAfter=1835560882501 cpu=76481703437416 gpu=76481703437416
+ClockSpan f=15 hostStart=76481.606412750 hostEnd=76481.703370000 hostMs=96.957250 lo=76481606412750 hi=76481703370000 spanMs=96.957250 leftUs=0.0000 rightUs=0.0000
+ClockRaw f=15 Pose.Compute 76481606412750 76481607122208
+ClockRaw f=15 Opaque.Vertex 76481609987500 76481611739791
+ClockRaw f=15 Opaque.Fragment 76481611740125 76481688134875
+ClockRaw f=15 Across.Vertex 76481611740000 76481611743375
+ClockRaw f=15 Across.Fragment 76481687843375 76481688154541
+ClockRaw f=15 Dermis.Vertex 76481611743583 76481611746500
+ClockRaw f=15 Dermis.Fragment 76481691130958 76481691149333
+ClockRaw f=15 Fibre.Vertex 76481611751625 76481640057541
+ClockRaw f=15 Fibre.Fragment 76481691149500 76481701754458
+ClockRaw f=15 Volumes.Vertex 76481640058083 76481655299250
+ClockRaw f=15 Volumes.Fragment 76481701739208 76481702798750
+ClockRaw f=15 Temporal.Vertex 76481655299458 76481657658416
+ClockRaw f=15 Temporal.Fragment 76481702795833 76481703253041
+ClockRaw f=15 Camera.Optics 76481703253791 76481703356333
+ClockRaw f=15 Present.Vertex 76481662214333 76481665279458
+ClockRaw f=15 Present.Fragment 76481703356458 76481703370000
+ClockReference end f=16 machBefore=1835561929731 machAfter=1835561929750 cpu=76481747072791 gpu=76481747072791
+ClockCheck elapsedNs=2615662166.000 machLowerNs=2615661500.000 machUpperNs=2615662416.667
+Stage clock 16 frames 256 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+ClockUnits Mach=125/3 ns/tick GPU=1.000000000000 ns/tick command=host_seconds
+ClockReference begin f=0 machBefore=1835499154155 machAfter=1835499154155 cpu=76479131423125 gpu=76479131423125
+ClockReference accepted f=0 machBefore=1835502964903 machAfter=1835502964906 cpu=76479290204416 gpu=76479290204416
+ClockSpan f=0 hostStart=76479.177623625 hostEnd=76479.290120625 hostMs=112.497000 lo=76479206998791 hi=76479274009250 spanMs=67.010459 leftUs=29375.1660 rightUs=16111.3750
+ClockRaw f=0 Reflections.Refit 76479206998791 76479207249458
+ClockRaw f=0 Reflections.Depth 76479270653125 76479270678500
+ClockRaw f=0 Reflections.Pyramid 76479270678833 76479270797500
+ClockRaw f=0 Reflections.TraceAndFilter 76479270797833 76479273901958
+ClockRaw f=0 Reflections.Composite 76479273911791 76479274009250
+ClockReference accepted f=1 machBefore=1835506684543 machAfter=1835506684544 cpu=76479445189333 gpu=76479445189333
+ClockSpan f=1 hostStart=76479.334968500 hostEnd=76479.445114375 hostMs=110.145875 lo=76479340262416 hi=76479434235041 spanMs=93.972625 leftUs=5293.9160 rightUs=10879.3340
+ClockRaw f=1 Reflections.Refit 76479340262416 76479340804500
+ClockRaw f=1 Reflections.Depth 76479431333666 76479431346291
+ClockRaw f=1 Reflections.Pyramid 76479431346583 76479431368000
+ClockRaw f=1 Reflections.TraceAndFilter 76479431368333 76479434191125
+ClockRaw f=1 Reflections.Composite 76479434191500 76479434235041
+ClockReference accepted f=2 machBefore=1835511948460 machAfter=1835511948461 cpu=76479664519208 gpu=76479664519208
+ClockSpan f=2 hostStart=76479.544694125 hostEnd=76479.664448000 hostMs=119.753875 lo=76479545731125 hi=76479650159458 spanMs=104.428333 leftUs=1037.0000 rightUs=14288.5420
+ClockRaw f=2 Reflections.Refit 76479545731125 76479547549125
+ClockRaw f=2 Reflections.Depth 76479647013541 76479647025791
+ClockRaw f=2 Reflections.Pyramid 76479647026083 76479647048125
+ClockRaw f=2 Reflections.TraceAndFilter 76479647048416 76479650115500
+ClockRaw f=2 Reflections.Composite 76479650115958 76479650159458
+ClockReference accepted f=3 machBefore=1835515727056 machAfter=1835515727057 cpu=76479821960708 gpu=76479821960708
+ClockSpan f=3 hostStart=76479.707195250 hostEnd=76479.821896750 hostMs=114.701500 lo=76479708697958 hi=76479810922125 spanMs=102.224167 leftUs=1502.7080 rightUs=10974.6250
+ClockRaw f=3 Reflections.Refit 76479708697958 76479710685958
+ClockRaw f=3 Reflections.Depth 76479808219958 76479808231083
+ClockRaw f=3 Reflections.Pyramid 76479808231333 76479808252875
+ClockRaw f=3 Reflections.TraceAndFilter 76479808253166 76479810878291
+ClockRaw f=3 Reflections.Composite 76479810878791 76479810922125
+ClockReference accepted f=4 machBefore=1835519694981 machAfter=1835519694982 cpu=76479987290916 gpu=76479987290916
+ClockSpan f=4 hostStart=76479.881909667 hostEnd=76479.987231792 hostMs=105.322125 lo=76479882876750 hi=76479975297416 spanMs=92.420666 leftUs=967.0833 rightUs=11934.3757
+ClockRaw f=4 Reflections.Refit 76479882876750 76479884976000
+ClockRaw f=4 Reflections.Depth 76479972428583 76479972441083
+ClockRaw f=4 Reflections.Pyramid 76479972441375 76479972463125
+ClockRaw f=4 Reflections.TraceAndFilter 76479972463416 76479975253916
+ClockRaw f=4 Reflections.Composite 76479975254375 76479975297416
+ClockReference accepted f=5 machBefore=1835522863246 machAfter=1835522863249 cpu=76480119302041 gpu=76480119302041
+ClockSpan f=5 hostStart=76480.012078750 hostEnd=76480.119233250 hostMs=107.154500 lo=76480012978291 hi=76480105423708 spanMs=92.445417 leftUs=899.5410 rightUs=13809.5420
+ClockRaw f=5 Reflections.Refit 76480012978291 76480015084333
+ClockRaw f=5 Reflections.Depth 76480102466833 76480102479541
+ClockRaw f=5 Reflections.Pyramid 76480102479833 76480102501875
+ClockRaw f=5 Reflections.TraceAndFilter 76480102502208 76480105379916
+ClockRaw f=5 Reflections.Composite 76480105380416 76480105423708
+ClockReference accepted f=6 machBefore=1835526361667 machAfter=1835526361671 cpu=76480265069625 gpu=76480265069625
+ClockSpan f=6 hostStart=76480.143879875 hostEnd=76480.265008500 hostMs=121.128625 lo=76480144937500 hi=76480250286875 spanMs=105.349375 leftUs=1057.6250 rightUs=14721.6250
+ClockRaw f=6 Reflections.Refit 76480144937500 76480147058666
+ClockRaw f=6 Reflections.Depth 76480246692708 76480246704958
+ClockRaw f=6 Reflections.Pyramid 76480246705250 76480246726958
+ClockRaw f=6 Reflections.TraceAndFilter 76480246727291 76480250242708
+ClockRaw f=6 Reflections.Composite 76480250243166 76480250286875
+ClockReference accepted f=7 machBefore=1835529418186 machAfter=1835529418187 cpu=76480392424458 gpu=76480392424458
+ClockSpan f=7 hostStart=76480.289512292 hostEnd=76480.392373125 hostMs=102.860833 lo=76480290413833 hi=76480381757958 spanMs=91.344125 leftUs=901.5413 rightUs=10615.1670
+ClockRaw f=7 Reflections.Refit 76480290413833 76480292148375
+ClockRaw f=7 Reflections.Depth 76480378975208 76480378986583
+ClockRaw f=7 Reflections.Pyramid 76480378986875 76480379008166
+ClockRaw f=7 Reflections.TraceAndFilter 76480379008458 76480381714166
+ClockRaw f=7 Reflections.Composite 76480381714625 76480381757958
+ClockReference accepted f=8 machBefore=1835533986044 machAfter=1835533986044 cpu=76480582751833 gpu=76480582751833
+ClockSpan f=8 hostStart=76480.477703000 hostEnd=76480.582690750 hostMs=104.987750 lo=76480478800916 hi=76480570668583 spanMs=91.867667 leftUs=1097.9160 rightUs=12022.1670
+ClockRaw f=8 Reflections.Refit 76480478800916 76480480921416
+ClockRaw f=8 Reflections.Depth 76480567413875 76480567426333
+ClockRaw f=8 Reflections.Pyramid 76480567426625 76480567448500
+ClockRaw f=8 Reflections.TraceAndFilter 76480567448791 76480570624208
+ClockRaw f=8 Reflections.Composite 76480570624708 76480570668583
+ClockReference accepted f=9 machBefore=1835537989143 machAfter=1835537989143 cpu=76480749547625 gpu=76480749547625
+ClockSpan f=9 hostStart=76480.644918875 hostEnd=76480.749481625 hostMs=104.562750 lo=76480645825458 hi=76480735503916 spanMs=89.678458 leftUs=906.5830 rightUs=13977.7090
+ClockRaw f=9 Reflections.Refit 76480645825458 76480647902250
+ClockRaw f=9 Reflections.Depth 76480732282166 76480732293833
+ClockRaw f=9 Reflections.Pyramid 76480732294125 76480732315583
+ClockRaw f=9 Reflections.TraceAndFilter 76480732316000 76480735460291
+ClockRaw f=9 Reflections.Composite 76480735460750 76480735503916
+ClockReference accepted f=10 machBefore=1835541806250 machAfter=1835541806251 cpu=76480908593750 gpu=76480908593750
+ClockSpan f=10 hostStart=76480.810494542 hostEnd=76480.908478750 hostMs=97.984208 lo=76480811544500 hi=76480894950833 spanMs=83.406333 leftUs=1049.9583 rightUs=13527.9170
+ClockRaw f=10 Reflections.Refit 76480811544500 76480812785791
+ClockRaw f=10 Reflections.Depth 76480891715041 76480891726875
+ClockRaw f=10 Reflections.Pyramid 76480891727166 76480891748958
+ClockRaw f=10 Reflections.TraceAndFilter 76480891749250 76480894907333
+ClockRaw f=10 Reflections.Composite 76480894907750 76480894950833
+ClockReference accepted f=11 machBefore=1835545142741 machAfter=1835545142741 cpu=76481047614208 gpu=76481047614208
+ClockSpan f=11 hostStart=76480.955218042 hostEnd=76481.047556667 hostMs=92.338625 lo=76480956727125 hi=76481036725416 spanMs=79.998291 leftUs=1509.0833 rightUs=10831.2507
+ClockRaw f=11 Reflections.Refit 76480956727125 76480958686250
+ClockRaw f=11 Reflections.Depth 76481034017916 76481034029125
+ClockRaw f=11 Reflections.Pyramid 76481034029416 76481034051000
+ClockRaw f=11 Reflections.TraceAndFilter 76481034051291 76481036681500
+ClockRaw f=11 Reflections.Composite 76481036681958 76481036725416
+ClockReference accepted f=12 machBefore=1835549741304 machAfter=1835549741307 cpu=76481239221125 gpu=76481239221125
+ClockSpan f=12 hostStart=76481.135218625 hostEnd=76481.239150167 hostMs=103.931542 lo=76481136299083 hi=76481224989791 spanMs=88.690708 leftUs=1080.4580 rightUs=14160.3757
+ClockRaw f=12 Reflections.Refit 76481136299083 76481138434500
+ClockRaw f=12 Reflections.Depth 76481221742416 76481221809625
+ClockRaw f=12 Reflections.Pyramid 76481221810041 76481221976041
+ClockRaw f=12 Reflections.TraceAndFilter 76481221976375 76481224945625
+ClockRaw f=12 Reflections.Composite 76481224946125 76481224989791
+ClockReference accepted f=13 machBefore=1835553158862 machAfter=1835553158862 cpu=76481381619250 gpu=76481381619250
+ClockSpan f=13 hostStart=76481.283065875 hostEnd=76481.381560250 hostMs=98.494375 lo=76481284127208 hi=76481370667208 spanMs=86.540000 leftUs=1061.3330 rightUs=10893.0420
+ClockRaw f=13 Reflections.Refit 76481284127208 76481286105125
+ClockRaw f=13 Reflections.Depth 76481367907708 76481367918833
+ClockRaw f=13 Reflections.Pyramid 76481367919125 76481367941291
+ClockRaw f=13 Reflections.TraceAndFilter 76481367941625 76481370620291
+ClockRaw f=13 Reflections.Composite 76481370620750 76481370667208
+ClockReference accepted f=14 machBefore=1835556838669 machAfter=1835556838673 cpu=76481534944708 gpu=76481534944708
+ClockSpan f=14 hostStart=76481.422959500 hostEnd=76481.534891000 hostMs=111.931500 lo=76481424441041 hi=76481520406666 spanMs=95.965625 leftUs=1481.5410 rightUs=14484.3340
+ClockRaw f=14 Reflections.Refit 76481424441041 76481426747625
+ClockRaw f=14 Reflections.Depth 76481516693916 76481516706208
+ClockRaw f=14 Reflections.Pyramid 76481516706500 76481516728500
+ClockRaw f=14 Reflections.TraceAndFilter 76481516728875 76481520362166
+ClockRaw f=14 Reflections.Composite 76481520362625 76481520406666
+ClockReference accepted f=15 machBefore=1835560882705 machAfter=1835560882706 cpu=76481703446083 gpu=76481703446083
+ClockSpan f=15 hostStart=76481.606412750 hostEnd=76481.703370000 hostMs=96.957250 lo=76481607353541 hi=76481691130791 spanMs=83.777250 leftUs=940.7910 rightUs=12239.2090
+ClockRaw f=15 Reflections.Refit 76481607353541 76481609521250
+ClockRaw f=15 Reflections.Depth 76481688135500 76481688146916
+ClockRaw f=15 Reflections.Pyramid 76481688147208 76481688168666
+ClockRaw f=15 Reflections.TraceAndFilter 76481688168958 76481691085500
+ClockRaw f=15 Reflections.Composite 76481691085958 76481691130791
+ClockReference end f=16 machBefore=1835562049439 machAfter=1835562049444 cpu=76481752060083 gpu=76481752060083
+ClockCheck elapsedNs=2620636958.000 machLowerNs=2620636833.333 machUpperNs=2620637041.667
+Stage clock 16 frames 80 intervals, 1.0000000000 ns/tick, submitted passes can overlap
+Offline GPU durations, whole frames, zero-based indices, no display timing
+Offline GPU submissions 16 sum 1704.752 ms (overlap possible), render 16/1704.752 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+All frames n=16 median 104.988 ms p95 121.129 ms p99 121.129 ms over 1/60 s 16 peak 121.129 ms at frame 6 tick 12 p99.9 121.129 ms total 1704.752 ms
+GPU over 1/30 s 16 of 16, longest run 16 frames starting at frame 0
+Hair stage at peak 4, longest run over 1/60 s 16 frames starting at frame 0
+Hair stage 0 n=0
+Hair stage 1 n=0
+Hair stage 2 n=0
+Hair stage 3 n=0
+Hair stage 4 n=16 median 104.988 ms p95 121.129 ms p99 121.129 ms over 1/60 s 16 peak 121.129 ms at frame 6 tick 12 p99.9 121.129 ms total 1704.752 ms
+Export host Wait for offline render n=16 inclusive ms sum 1730.406 p50 105.637 p95 124.262 max 131.644
+Export host SaintOrra.Tick n=30 inclusive ms sum 518.750 p50 13.675 p95 49.988 max 62.373
+Export host Contacts and world n=30 inclusive ms sum 409.447 p50 9.964 p95 45.895 max 58.815
+Export host Physics.World.Step n=30 inclusive ms sum 408.961 p50 9.947 p95 45.879 max 58.799
+Export host SaintOrra.Render n=16 inclusive ms sum 292.320 p50 16.225 p95 28.004 max 30.742
+Export host Physics.Street.Step n=30 inclusive ms sum 111.262 p50 0.004 p95 35.695 max 40.573
+Export host Steering and rig n=30 inclusive ms sum 107.867 p50 3.547 p95 3.969 max 4.566
+Export host Physics.Street.Exchange n=3 inclusive ms sum 63.768 p50 21.253 p95 22.950 max 23.139
+Export host Physics.Page.Pack n=16 inclusive ms sum 17.298 p50 0.134 p95 4.437 max 6.288
+Export host Physics.Street.Flux n=3 inclusive ms sum 16.234 p50 5.429 p95 5.470 max 5.475
+Export host Physics.Street.Pressure n=3 inclusive ms sum 10.523 p50 3.509 p95 3.516 max 3.517
+Export host Physics.Street.Carriers n=3 inclusive ms sum 8.623 p50 4.231 p95 4.279 max 4.284
+Export host Physics.Street.Setup n=3 inclusive ms sum 3.767 p50 1.458 p95 2.116 max 2.189
+Export host Lighting.HybridReflections.Encode n=16 inclusive ms sum 0.671 p50 0.037 p95 0.061 max 0.102
+Export host Physics.Page.Wait n=16 inclusive ms sum 0.022 p50 0.001 p95 0.003 max 0.010
+Export host Nell.ColumnTarget n=30 inclusive ms sum 0.021 p50 0.001 p95 0.001 max 0.001
+Export host Nell.ColumnPose n=46 inclusive ms sum 0.011 p50 0.000 p95 0.000 max 0.000
+Export host Nell.Offer n=30 inclusive ms sum 0.010 p50 0.000 p95 0.000 max 0.001
+Export host Physics.Street.Merge n=3 inclusive ms sum 0.004 p50 0.001 p95 0.001 max 0.002
+Export host samples retained 354 of 354
+Mean street triangles key 1022632, moon 792159, camera 1192578, clerestory 789017. 100 meshed, slowest restream 0.00 ms
+Reflection and transmission backend software, 980208 triangles, 24694032 resident acceleration bytes, 24567952 uploads in bytes, 16 parcel builds
+Current static occlusion cones in 16 of 16 rebuilt camera plans
+Street camera material calls 848, plain triangles 479424, query triangles 4577120
+Immutable 1 m tile bytes 2338272 near, 3328368 far, 96384 plan bytes. Camera 16 builds / 16 uses. 520 visibility jobs in 16 batches
+Receiver selections 1, shadow draw-list changes 36 of 96 uses
+Rendered 16 at 1280x720 in 2.637s incl. export, GPU median 104.988 ms p95 121.129 ms; Metal 3969.1 MiB process peak sample 6987.1 MiB; position 0.0 0.0 0.0
+Physics layers 0 occupied, 0 storage refusals, 0 peak off page, 0.0000000 J, 0.000000000 kg retained, 0.000000000 kg scoured
+Physics surface selection 0 peak outside guarded lens, 0 peak in-view overflow
+Physics visible charts 0 peak, 0 index entries, 0 peak unbound
+Surface grants 0 town 0 linked 0 released, 0 merged 0 partial. Returned 0 no adhesion 0 local full 0 no family 0 no target 0 invalid. Storage refused 0 material 0 kg 0 J and 0 work records

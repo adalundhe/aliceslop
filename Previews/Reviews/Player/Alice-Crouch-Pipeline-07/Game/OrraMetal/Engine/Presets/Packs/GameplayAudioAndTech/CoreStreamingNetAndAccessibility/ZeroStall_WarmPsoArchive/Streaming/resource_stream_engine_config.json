@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "asset_heap_bytes": 134217728,
+  "min_zone_residency_frames": 180,
+  "shader_streamer": {
+    "max_concurrent_compiles": 32,
+    "max_submits_per_tick": 32,
+    "maximize_concurrent_compilation": true,
+    "auto_populate_archive": true
+  },
+  "frame_budget": {
+    "max_asset_heap_bytes": 134217728,
+    "max_pso_submits_per_frame": 32
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "fear_stress_threshold": 0.22,
+  "panic_stress_threshold": 0.45,
+  "panic_dominance_threshold": -0.1,
+  "cortisol_accumulation_rate": 0.075,
+  "cortisol_trigger_stress": 0.25
+}

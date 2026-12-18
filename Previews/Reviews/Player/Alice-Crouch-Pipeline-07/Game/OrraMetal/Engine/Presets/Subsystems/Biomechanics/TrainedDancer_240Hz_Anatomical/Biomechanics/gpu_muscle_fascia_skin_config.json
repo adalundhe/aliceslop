@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "initial_vertex_capacity": 131072,
+  "initial_compartment_capacity": 384,
+  "contact_solver_iterations": 6,
+  "muscle_bulge_gain": 1.05,
+  "tendon_ridge_gain": 1.1,
+  "bone_slide_mobility_gain": 1.05,
+  "vascular_blush_gain": 1.0,
+  "enable_volume_bulge": true,
+  "enable_tendon_pop": true,
+  "enable_tissue_contact": true,
+  "enable_bone_skin_slide": true,
+  "enable_edge_strain_wrinkles": true
+}

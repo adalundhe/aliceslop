@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_physical_voices": 48,
+  "max_total_voices": 192,
+  "diffraction_probe_radius_cm": 165.0
+}

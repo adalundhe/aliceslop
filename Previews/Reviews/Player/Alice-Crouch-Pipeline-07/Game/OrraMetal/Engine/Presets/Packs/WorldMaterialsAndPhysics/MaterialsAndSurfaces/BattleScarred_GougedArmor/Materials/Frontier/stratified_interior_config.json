@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_boundary_noise_amp_mm": 0.95,
+  "default_boundary_noise_freq_inv_mm": 0.24,
+  "max_profiles": 1024
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "default_hidden1_dim": 24,
+  "default_hidden2_dim": 24,
+  "default_pca_modes": 6,
+  "max_memory_budget_bytes": 65536,
+  "default_global_blend": 0.0
+}

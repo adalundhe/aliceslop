@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_temp_c": -3.0,
+  "default_relative_humidity": 0.88,
+  "default_wind_mps": 1.5,
+  "default_rain_rate_mm_hr": 0.0
+}

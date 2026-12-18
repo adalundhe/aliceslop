@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "max_active_bricks": 1024,
+  "max_emitters": 64,
+  "pressure_iterations": 16,
+  "use_bfecc": true,
+  "enable_combustion": true,
+  "enable_vorticity": true,
+  "voxel_dx_m": 0.14,
+  "velocity_damping": 0.994,
+  "scalar_damping": 0.992,
+  "vorticity_eps": 0.72,
+  "soot_yield_per_fuel": 0.12,
+  "quench_latent_cooling_k": 1450.0,
+  "quench_direct_cooling_k": 320.0,
+  "quench_fuel_suppression": 12.0,
+  "steam_yield_per_water": 6.5,
+  "steam_expansion_scale": 5.2,
+  "steam_o2_depletion": 1.4,
+  "steam_buoyancy_mps2": 16.5,
+  "radiative_cooling_rate_per_s": 0.24,
+  "halo_activation_eps": 0.005
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_valve": 1.0,
+  "default_retained_mantle": 1.0,
+  "fettle_base_vibration": 0.23,
+  "fettle_age_vibration_span": 0.77,
+  "age_variation_channel": 13,
+  "lag_variation_channel": 14
+}

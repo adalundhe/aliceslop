@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "max_meshlet_vertices": 64,
+  "max_meshlet_triangles": 124,
+  "meshlet_fallback_probe_count": 64,
+  "max_bone_influences": 8,
+  "qem_boundary_penalty_weight": 1000.0,
+  "qem_uv_seam_penalty_weight": 250.0,
+  "qem_material_seam_penalty_weight": 500.0,
+  "qem_skin_discontinuity_penalty": 20.0,
+  "qem_max_normal_flip_cos": 0.25,
+  "voronoi_plane_epsilon_cm": 1e-4,
+  "voronoi_weld_epsilon_cm": 1e-3,
+  "voronoi_default_density_kg_m3": 2400.0,
+  "voronoi_interior_uv_scale": 0.02
+}

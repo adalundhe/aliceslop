@@ -1,0 +1,2 @@
+OrraMetal/Makefile:120: target `Saved/OrraMetal/StudioProfilesTest' given more than once in the same rule.
+OrraMetal/Makefile:120: target `Saved/OrraMetal/RegistryLayersTest' given more than once in the same rule.

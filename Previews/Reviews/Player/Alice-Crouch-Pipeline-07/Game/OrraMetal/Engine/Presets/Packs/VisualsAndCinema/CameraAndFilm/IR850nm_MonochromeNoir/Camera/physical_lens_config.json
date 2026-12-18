@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "optics": {
+    "abbe_number_vd": 38.0,
+    "longitudinal_ca_strength": 0.8,
+    "iso": 3200.0
+  }
+}

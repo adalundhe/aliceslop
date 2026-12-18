@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "max_lights": 512,
+  "max_ies_profiles": 32,
+  "ies_lut_dim": 128,
+  "volumetric_raymarch_steps": 24,
+  "enable_barn_doors": true,
+  "enable_textured_emitters": true
+}

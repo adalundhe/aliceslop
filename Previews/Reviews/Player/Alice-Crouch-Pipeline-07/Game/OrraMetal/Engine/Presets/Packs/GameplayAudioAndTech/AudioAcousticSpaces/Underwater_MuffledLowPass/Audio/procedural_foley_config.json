@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_raindrop_voices": 48,
+  "minnaert_chirp_rate_per_sec": 48.0,
+  "ambient_pressure_pa": 121325.0,
+  "water_density_kg_m3": 1025.0
+}

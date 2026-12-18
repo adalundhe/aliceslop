@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "max_reflection_bounces": 2,
+  "max_early_taps": 8,
+  "max_ray_distance_m": 220.0,
+  "outdoor_sky_absorption": 0.9998,
+  "default_room_volume_m3": 80000.0,
+  "default_wet_gain_scale": 0.08,
+  "min_rt60_sec": 0.08,
+  "max_rt60_sec": 0.8,
+  "air_humidity_01": 0.55
+}

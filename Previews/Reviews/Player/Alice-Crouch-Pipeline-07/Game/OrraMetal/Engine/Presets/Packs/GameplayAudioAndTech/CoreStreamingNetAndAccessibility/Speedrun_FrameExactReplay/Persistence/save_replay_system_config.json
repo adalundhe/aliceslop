@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "input_ring_capacity_pow2": 131072,
+  "keyframe_capacity": 256,
+  "max_keyframe_bytes": 16384,
+  "verify_checksum_on_load": true
+}

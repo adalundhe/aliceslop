@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Performance/Competitive_120Hz_LowLatency",
+  "category": "Performance",
+  "title": "Competitive 120 Hz ProMotion \u2014 Ultra-Low Latency",
+  "summary": "Latency-first 120 Hz ProMotion profile with 240 Hz input/combat polling, SuperCluster CPU pinning, responsive DRS (7.4 ms target), crisp zero-blur post-processing, and lean half-res SSR/GTAO.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "performance",
+    "120hz",
+    "promotion",
+    "low-latency",
+    "esports",
+    "competitive"
+  ],
+  "target_hardware": "Apple Silicon ProMotion 120 Hz displays (M3 Pro / M4 Max / M5 Max)",
+  "memory_budget_note": "Standard default streaming budgets (~240 MiB total pool) to minimize TLB and residency churn.",
+  "frame_budget_note": "7.4 ms DRS target inside 8.33 ms 120 Hz frame budget; 240 Hz input/combat tick, zero motion blur or DoF.",
+  "overridden_modules": [
+    "Core/all_core_runtime_config.json",
+    "Core/system_scheduler_config.json",
+    "Input/input_action_system_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/PostProcess/post_process_config.json",
+    "Render/TAA/checkerboard_taa_config.json",
+    "Render/Visuals/gtao_and_temporal_visuals_config.json",
+    "Render/Visuals/hybrid_reflections_config.json"
+  ]
+}

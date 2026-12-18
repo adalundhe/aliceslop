@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "lod_screen_error_scale": 6.0,
+  "hlod_target_triangle_ratio": 0.42
+}

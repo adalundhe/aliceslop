@@ -1,0 +1,6 @@
+Held frames 16 through 24. Full-region display luma, 8-bit levels
+region   adjacent_RMS   median_RMS    abs_p99   vs_8_frames_ago_RMS
+left          1.31565      1.22623          4              0.75973
+right         1.07549      1.03437          3              0.74045
+upper         1.23346      1.21833          4              0.75845
+bridge        1.40874      1.37098          5              0.72246

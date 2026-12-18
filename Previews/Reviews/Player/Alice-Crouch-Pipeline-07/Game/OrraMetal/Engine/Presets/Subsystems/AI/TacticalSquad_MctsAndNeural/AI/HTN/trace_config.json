@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_enabled": true,
+  "ring_capacity": 2048
+}

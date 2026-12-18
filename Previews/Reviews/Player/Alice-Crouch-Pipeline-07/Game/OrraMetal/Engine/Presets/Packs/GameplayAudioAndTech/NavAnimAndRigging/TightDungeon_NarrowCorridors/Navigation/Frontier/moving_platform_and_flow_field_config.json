@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_flow_cell_size_m": 0.5,
+  "flow_max_sweep_iterations": 36
+}

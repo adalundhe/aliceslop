@@ -1,0 +1,17 @@
+test_compiler_lock (__main__.SerializedCompiler) ... FAIL
+
+======================================================================
+FAIL: test_compiler_lock (__main__.SerializedCompiler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/adalundhe/Projects/aliceslop/OrraMetal/tests/GraphTest.py", line 71, in test_compiler_lock
+    self.assertEqual(nested.returncode, 0, nested.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+OSError: [Errno 9] Bad file descriptor
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.096s
+
+FAILED (failures=1)

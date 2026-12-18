@@ -1,0 +1,39 @@
+Waiting for the current project job to finish.
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 91%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Thu Dec 17 01:07:48 PST 2026
+Dark
+Test Dark exit 1
+Glare impulse ratio 0.9885073 centroid 0.053408 -0.0053046 sigma 19.989 px near 0.4921061 far 0.0008823077
+Glare impulse ratio 0.9882649 centroid 0.051809 -0.0013656 sigma 28.1701 px near 0.3810221 far 0.01338196
+Glare impulse 160x90 spread 1.00009 1.00937, integrated 0.9991566, drift 0.00678221 -0.00288215
+Glare impulse 163x93 spread 1.01218 1.00063, integrated 1.002061, drift -0.00310483 -0.00332404
+Glare impulse 377x219 spread 1.00218 1.00164, integrated 0.9996873, drift -0.00350817 -0.00182553
+      p50 = 0.506 ms (min = 0.506 ms, p99 = 0.580 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.026 ms | Bokeh=0.049 ms || Ghosts=0.102 ms || Halation=0.016 ms | Composite=0.318 ms
+  - 4K Working GPU VRAM (private MTLHeaps + Ghost[CinemaCameraFrontierTest FAIL] 4K combined CinemaFrontier GPU pass exceeded 0.50 ms target! got=0.506484
+Fixture GPU submissions 303 sum 75.813667 ms
+Triplet
+Test Triplet exit 0
+Glare impulse ratio 0.9885073 centroid 0.053408 -0.0053046 sigma 19.989 px near 0.4921061 far 0.0008823077
+Glare impulse ratio 0.9882649 centroid 0.051809 -0.0013656 sigma 28.1701 px near 0.3810221 far 0.01338196
+Glare impulse 160x90 spread 1.00009 1.00937, integrated 0.9991566, drift 0.00678221 -0.00288215
+Glare impulse 163x93 spread 1.01218 1.00063, integrated 1.002061, drift -0.00310483 -0.00332404
+Glare impulse 377x219 spread 1.00218 1.00164, integrated 0.9996873, drift -0.00350817 -0.00182553
+      p50 = 0.482 ms (min = 0.481 ms, p99 = 0.552 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.025 ms | Bokeh=0.049 ms || Ghosts=0.077 ms || Halation=0.016 ms | Composite=0.318 ms
+[CinemaCameraFrontierTest] ALL MULTI-ELEMENT OPTICS, DUAL-GAIN SENSOR, NEGATIVE->PRINT FILM, SCHEIMPFLUG, PRESETS & 4K M5 MAX GPU SUITES PASSED!
+Fixture GPU submissions 303 sum 72.931958 ms
+Lane
+Test Lane exit 1
+Glare impulse ratio 0.9885073 centroid 0.053408 -0.0053046 sigma 19.989 px near 0.4921061 far 0.0008823077
+Glare impulse ratio 0.9882649 centroid 0.051809 -0.0013656 sigma 28.1701 px near 0.3810221 far 0.01338196
+Glare impulse 160x90 spread 1.00009 1.00937, integrated 0.9991566, drift 0.00678221 -0.00288215
+Glare impulse 163x93 spread 1.01218 1.00063, integrated 1.002061, drift -0.00310483 -0.00332404
+Glare impulse 377x219 spread 1.00218 1.00164, integrated 0.9996873, drift -0.00350817 -0.00182553
+      p50 = 0.507 ms (min = 0.506 ms, p99 = 0.576 ms) [target < 0.50 ms]
+  - Per-Wave 4K Breakdown: Prefilter=0.026 ms | Bokeh=0.049 ms || Ghosts=0.104 ms || Halation=0.016 ms | Composite=0.356 ms
+  - 4K Working GPU VRAM (private MTLHeaps + Ghost[CinemaCameraFrontierTest FAIL] 4K combined CinemaFrontier GPU pass exceeded 0.50 ms target! got=0.506865
+Fixture GPU submissions 303 sum 77.216125 ms
+Thu Dec 17 01:08:04 PST 2026

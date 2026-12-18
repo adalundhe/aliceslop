@@ -1,0 +1,55 @@
+Waiting for the current project job to finish.
+Wed Dec 16 17:57:57 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 95%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Incorrect prefilter cell coverage
+Prefilter impulse 0/16 diagonal 0/16 flat 8/8 HDR 0/8 GPU 1 submission 0.014500 ms
+Prefilter impulse 16/16 diagonal 16/16 flat 8/8 HDR 8/8 GPU 1 submission 0.015375 ms
+Wed Dec 16 17:58:01 PST 2026
+GPU command durations n=46 median 40.213 ms p95 60.778 ms p99 88.346 ms. Lifetime n=46 over 1/60 s 46 peak 88.346 ms at frame 1 tick 20
+GPU command durations p99.9 88.346 ms. Lifetime over 1/30 s 44 of 46
+No confirmed presentation. All 46 drawable callbacks supplied zero presentedTime. GPU completion does not establish display.
+Window evidence incomplete, continuous 30 Hz floor unproven or missed, continuous 60 Hz budget unproven or missed
+Incomplete timed test, last presented frame 0 tick 0
+Physics layers 272 occupied, 0 storage refusals, 0 peak off page, 0.0000000 J, 0.000263200 kg retained, 0.000000000 kg scoured
+Physics surface selection 272 peak outside guarded lens, 0 peak in-view overflow
+Physics visible charts 31 peak, 0 index entries, 0 peak unbound
+Surface grants 322 town 0 linked 0 released, 50 merged 291 partial. Returned 725 no adhesion 0 local full 0 no family 0 no target 0 invalid. Storage refu
+Surface all packets 1047 incidents 322 captures, accepted 0.00026320037128 of 0.00195661106294 kg and 153.652186806 of 1194.20180013 J
+Surface carrier Ash 455 incidents 217 captures, accepted 7.8077161376e-05 of 0.000665380568895 kg and 35.3129364424 of 345.451858915 J
+Surface carrier Ember 592 incidents 105 captures, accepted 0.000185123209904 of 0.00129123049405 kg and 118.339250364 of 848.749941215 J
+Surface receiver Limestone 185 incidents 59 captures, accepted 5.0207370287e-05 of 0.00030282670703 kg and 16.6286723339 of 115.926954429 J
+Surface receiver Iron 862 incidents 263 captures, accepted 0.000212993000993 of 0.00165378435591 kg and 137.023514473 of 1078.2748457 J
+Wed Dec 16 17:58:17 PST 2026
+Wed Dec 16 17:58:17 PST 2026
+{"assets": 190, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "91a0dc487d05717487f302f621c027576a4667a05d155b34ab375d4fa334911b", "options": ["--review", "--traverse", "--hold", "--frames", "8", "--width", "1280", "--samples", "4"], "pictures": 8, "pngs": 8, "ray_mode": "software", "receipt": "Saint Orra build 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059 shot bfc9aee9cca0703133e78117b8d1f1c42e599bb5c9d6868e8df4ed605393e2fa take a1f053e9aeaa1bff7085397118ad21b3dcf7d943e3b9f4f2d2ecf05e7c7806c1", "rejected_swap_index": null, "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "width": 1280}
+{"assets": 190, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "34d850f19ef4651a797c43e1303c3f9c4a3cdabfcfe208ce28891810ebc7fa12", "options": ["--review", "--traverse", "--frames", "80", "--width", "1280", "--samples", "4"], "pictures": 80, "pngs": 80, "ray_mode": "software", "receipt": "Saint Orra build 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059 shot fbc7ad7398e0b94b50228c3870800ec6efd629fc732d6f3903727d8ebced5712 take 60f509d714a70c5215897f23c26da9f17b7cc8facd4c21cb993c373678719cfa", "rejected_swap_index": null, "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "width": 1280}
+dry isolated white pixels [0, 0, 0, 0, 0, 0, 0, 0] total 0 worst None
+plume mean 110.2578 12 Hz amplitude 4.2261 phase means [114.357, 113.108, 110.587, 107.048, 106.19]
+basket mean -0.3615 12 Hz amplitude 0.048 phase means [-0.408, -0.393, -0.366, -0.322, -0.319]
+{"assets": 191, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "ca019201aad8a04d1717848c4dce00a72311d1e12a04417af0a665b3b8c7bca7", "options": ["--review", "--traverse", "--hold", "--frames", "8", "--width", "1280", "--samples", "4"], "pictures": 8, "pngs": 8, "ray_mode": "software", "receipt": "Saint Orra build 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059 shot 569ac22c8d804036edb2eeace1d3a2a32f9b22e241e5ba54384b2087295e4c4a take a8a19ac6252746dff73ff49360578732c7154f68a7b3f9afd317eb2153467253", "rejected_swap_index": null, "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "width": 1280}
+{"assets": 190, "gpu": "Apple M5 Max", "height": 720, "manifest_sha256": "91a0dc487d05717487f302f621c027576a4667a05d155b34ab375d4fa334911b", "options": ["--review", "--traverse", "--hold", "--frames", "8", "--width", "1280", "--samples", "4"], "pictures": 8, "pngs": 8, "ray_mode": "software", "receipt": "Saint Orra build 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059 shot bfc9aee9cca0703133e78117b8d1f1c42e599bb5c9d6868e8df4ed605393e2fa take a1f053e9aeaa1bff7085397118ad21b3dcf7d943e3b9f4f2d2ecf05e7c7806c1", "rejected_swap_index": null, "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "width": 1280}
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/CombinedParts/check.JLfcxV/dry.log:CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/79 gain 0.48 pipeline 0 scene 1
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/CombinedParts/check.JLfcxV/quiet.log:CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/74 gain 0.48 pipeline 0 scene 1
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/CombinedParts/check.JLfcxV/repeat.log:CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/79 gain 0.48 pipeline 0 scene 1
+Dry control vs quiet RGB channels changed 87941 of 198000 RMS 0.6889 peak 2
+Dry control vs repeat RGB channels changed 0 of 198000 RMS 0.0 peak 0
+{"assets": 190, "gpu": "Apple M5 Max", "height": 360, "manifest_sha256": "7cd1aca640e74ae272d047fe63770c6325f23fe990460b26cba2457a71a2a091", "options": ["--review", "--traverse", "--rain-test", "--width", "640", "--frames", "4", "--samples", "4"], "pictures": 4, "pngs": 4, "ray_mode": "software", "receipt": "Saint Orra build 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059 shot 194f867be48cb48c7fa641a023c7625967f6d647014bc4461bf86e6bcbf15ffc take 4cba3e8717fb28ce7ab965784e1e17ac17dbfc4b2574ef995f9fa189665b5abd", "rejected_swap_index": null, "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "width": 640}
+Hybrid frame 0 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Hybrid frame 1 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Hybrid frame 2 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Hybrid frame 3 active 0 screen 0 rays 0 hits 0 environment 0 overflow 0 moving 0 panes 0
+Wed Dec 16 17:59:23 PST 2026
+0000 changed receiver pixels 0 of 230400 peak absolute RGB delta 0.0
+0001 changed receiver pixels 0 of 230400 peak absolute RGB delta 0.0
+0002 changed receiver pixels 0 of 230400 peak absolute RGB delta 0.0
+0003 changed receiver pixels 0 of 230400 peak absolute RGB delta 0.0
+Traceback (most recent call last):
+  File "/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/CombinedParts/returns.py", line 22, in <module>
+    if not primaries:raise ValueError('No changed receiver pixels')
+ValueError: No changed receiver pixels
+Review receiver activity
+{"assets": 190, "gpu": "Apple M5 Max", "height": 2160, "manifest_sha256": "bab92d60c0cd9254d75e66c1480a2d518246b91a729b0a653d41c50eb63f595c", "options": ["--review", "--traverse", "--hold", "--frames", "8", "--width", "3840", "--samples", "4"], "pictures": 8, "pngs": 8, "ray_mode": "software", "receipt": "Saint Orra build 09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059 shot e60cdeb5436f34b47898c7af6d4ec23871a3509efb7133d29960267b26d36121 take 836d1ed94ccbe43d02e465a0c332e06a9d0099ca2b5abb467fcfa174552a7216", "rejected_swap_index": null, "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "width": 3840}
+Wed Dec 16 17:59:38 PST 2026
+Wed Dec 16 17:59:38 PST 2026

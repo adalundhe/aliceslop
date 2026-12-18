@@ -1,0 +1,230 @@
+--- a/Game/Runtime/Runtime.mm
++++ b/Game/Runtime/Runtime.mm
+@@ -556,6 +556,7 @@
+ 	unsigned samples = runtimeConfig.defaultMsaaSamples;
+ 	int width = 0, height = 0;
+ 	unsigned frame = 0, stride = 0;
++	V2 rasterPhasePx{};
+ 	View view{};
+ 	LocalShadows localShadows{};
+ 	Registry entities;
+@@ -2132,6 +2133,7 @@
+ 										  { .375, .0556 },	 { -.4375, .389 } };
+ 		V2 j = offsets[frame % 8] * V2{ 2.f / width, 2.f / height };
+ 		const auto shot = cameraRig.expose( width, height, j );
++        rasterPhasePx = offsets[frame % 8] * V2{ 1.f, -1.f };
+ 		const auto eye = shot.eyeCm;
+ 		const auto focus = shot.focusCm;
+ 		pose.clip = shot.clip;
+@@ -2854,7 +2856,8 @@
+ 		const V4 planes{lens.nearPlaneCm, lens.farPlaneCm, cameraRig.depthUnitCm(),
+ 			cameraRig.frontierMode() ? cameraRig.objective().profile().maxCocPx : cameraRig.filters().defaultDofMaxCocPx};
+ 		[e setFragmentBytes:&planes length:sizeof planes atIndex:18];
+-		Tex sources[] = { sceneColor, pigment, coverage, flow, depth, history[1 - dst], skinLight };
++        [e setFragmentBytes:&rasterPhasePx length:sizeof rasterPhasePx atIndex:19];
++        Tex sources[] = { sceneColor, pigment, coverage, flow, depth, history[1 - dst], skinLight };
+ 		for ( size_t i = 0; i < std::size( sources ); i++ )
+ 			[e setFragmentTexture:sources[i] atIndex:i];
+ 		[e drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
+--- a/Game/Characters/Nell/Glass.metal
++++ b/Game/Characters/Nell/Glass.metal
+@@ -5150,7 +5150,8 @@
+               texture2d<float> color[[texture(0)]],texture2d<float> hair[[texture(1)]],
+               texture2d<float> mask[[texture(2)]],texture2d<float> flow[[texture(3)]],
+               depth2d<float> z[[texture(4)]],texture2d<float> previous[[texture(5)]],
+-              texture2d<float> skinLight[[texture(6)]],constant float4& planes[[buffer(18)]]){
++              texture2d<float> skinLight[[texture(6)]],constant float4& planes[[buffer(18)]],
++              constant float2& jitterPx[[buffer(19)]]){
+     float2 px=1.f/v.viewport.xy;
+     float2 uv=pixel.xy*px;
+     float4 c=color.sample(screen,uv);
+@@ -5259,11 +5260,25 @@
+     }
+     float3 lo=pixelRGB,hi=pixelRGB;
+     float4 regionalLuma=0.f;
++    float3 alongX=0.f,alongY=0.f;
++    constexpr float radiusPx=1.2f;
+     for(int i=0;i<8;i++){
+         float2 d=float2(cos(float(i)*.785398f),sin(float(i)*.785398f));
+-        float3 neighbor=composed(uv+px*d*1.2f,color,hair,mask);
++        float3 neighbor=composed(uv+px*d*radiusPx,color,hair,mask);
++        if(i==0)alongX=neighbor-pixelRGB;
++        if(i==2)alongY=neighbor-pixelRGB;
++        if(i==4)alongX=temporalSlope(alongX,pixelRGB-neighbor);
++        if(i==6)alongY=temporalSlope(alongY,pixelRGB-neighbor);
+         lo=min(lo,neighbor);hi=max(hi,neighbor);
+         if(i&1)regionalLuma[i>>1]=dot(neighbor,float3(.2126,.7152,.0722));
++    }
++    // Velocity has already removed inter-frame jitter. Reconstruct the
++    // opaque contribution at the same display centre as its history.
++    // Keep the original point sample on mixed layers, cuts and stills.
++    if(diagnostic==0 && !reject && !empty && memory>0.f && speed>.003f &&
++       c.a==0.f && alpha==0.f && all(nearby==0.f) && all(matte.share==0.f)){
++        float2 phase=(jitterPx/radiusPx)*smoothstep(.003f,.025f,speed);
++        pixelRGB=clamp(pixelRGB+phase.x*alongX+phase.y*alongY,lo,hi);
+     }
+     // One centre return. The lens above subtracts that same transported
+     // centre, never a second copy of the raw diffuse signal.
+--- a/Game/Characters/Nell/History.metal
++++ b/Game/Characters/Nell/History.metal
+@@ -62,3 +62,9 @@
+     float isolated=smoothstep(.68f,1.4f,contrast/(.003f+mean));
+     return signal*(1.f-.92f*isolated);
+ }
++
++// The minmod slope is exact on a linear light ramp. An extremum or
++// discontinuity never borrows a larger gradient from its opposite side.
++inline float3 temporalSlope(float3 forward,float3 backward){
++    return .5f*(sign(forward)+sign(backward))*min(abs(forward),abs(backward));
++}
+--- a/tests/VolumeHistory.mm
++++ b/tests/VolumeHistory.mm
+@@ -3,6 +3,7 @@
+ #import <Foundation/Foundation.h>
+ #import <Metal/Metal.h>
+ #include "Game/Runtime/Shared.h"
++#include <algorithm>
+ #include <array>
+ #include <cmath>
+ #include <cstdio>
+@@ -43,10 +44,11 @@
+ string shader( const string& base ) {
+ 	const auto glass = read( base + "/Game/Characters/Nell/Glass.metal" );
+ 	return read( base + "/Game/Runtime/Shared.h" ) + read( base + "/Game/Lighting/LayerHistory.h" ) +
++		   read( base + "/Engine/Render/PostProcess/FiniteAperture.h" ) +
+ 		   read( base + "/Game/Characters/Nell/History.metal" ) +
+ 		   part( glass, "constexpr sampler screen(", "constexpr sampler compare(" ) +
+ 		   part( glass, "vertex float4 fullscreen(", "fragment Surface nightSky(" ) +
+-		   part( glass, "float3 composed(", "float3 film(" ) + R"MSL(
++		   part( glass, "float3 composed(", "fragment half4 present(" ) + R"MSL(
+ fragment half4 coverage(float4 pixel[[position]], constant View& v[[buffer(1)]],
+         texture2d<float> color[[texture(0)]],texture2d<float> hair[[texture(1)]],
+         texture2d<float> signedMask[[texture(2)]],texture2d<float> plainMask[[texture(3)]]){
+@@ -103,9 +105,10 @@
+ 		}
+ 		[t replaceRegion:region mipmapLevel:0 withBytes:pixels.data() bytesPerRow:width * 8];
+ 	};
+-	auto render = [&]( bool probe, int mode ) {
++	auto render = [&]( bool probe, int mode, Texture color = nil, Texture motion = nil, float prior = .81f,
++					   V4 planes = V4{ 2.f, 100000.f, 2.f, 12.f } ) {
+ 		View v{};
+-		v.viewport = { float( width ), float( height ), .81f, 0 };
++		v.viewport = { float( width ), float( height ), prior, 0 };
+ 		v.focus.x = 300.f;
+ 		v.now.eyes.w = 100.f;
+ 		v.strandLod.y = float( mode );
+@@ -113,7 +116,8 @@
+ 		auto pass = [MTLRenderPassDescriptor renderPassDescriptor];
+ 		pass.depthAttachment.texture = depth;
+ 		pass.depthAttachment.loadAction = MTLLoadActionClear;
+-		pass.depthAttachment.clearDepth = ( 200000. / 300. - 2. ) / 99998.;
++		pass.depthAttachment.clearDepth =
++			( double( planes.x ) * planes.y / 300. - planes.x ) / ( planes.y - planes.x );
+ 		pass.depthAttachment.storeAction = MTLStoreActionStore;
+ 		[[command renderCommandEncoderWithDescriptor:pass] endEncoding];
+ 		pass = [MTLRenderPassDescriptor renderPassDescriptor];
+@@ -123,16 +127,21 @@
+ 		auto e = [command renderCommandEncoderWithDescriptor:pass];
+ 		[e setRenderPipelineState:probe ? coverage : temporal];
+ 		[e setFragmentBytes:&v length:sizeof v atIndex:1];
+-		const simd_float4 planes{ 2.f, 100000.f, 2.f, 12.f };
+-		if ( !probe )
+-			[e setFragmentBytes:&planes length:sizeof planes atIndex:18];
+-		Texture inputs[] = { zero, grain, mask, probe ? positive : zero, depth, previous, zero };
++		if ( !probe ) {
++            const simd_float2 phasePx{};
++            [e setFragmentBytes:&planes length:sizeof planes atIndex:18];
++            [e setFragmentBytes:&phasePx length:sizeof phasePx atIndex:19];
++        }
++		Texture inputs[] = { color ? color : zero, grain, mask, probe ? positive : ( motion ? motion : zero ),
++							 depth, previous, zero };
+ 		for ( unsigned i = 0; i < std::size( inputs ); ++i )
+ 			[e setFragmentTexture:inputs[i] atIndex:i];
+ 		[e drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
+ 		[e endEncoding];
+ 		[command commit];
+ 		[command waitUntilCompleted];
++        require( command.GPUEndTime >= command.GPUStartTime && command.GPUStartTime > 0., "Missing GPU timestamp" );
++        std::printf( "History GPU 1 submission %.6f ms\n", ( command.GPUEndTime - command.GPUStartTime ) * 1000. );
+ 		require( command.status == MTLCommandBufferStatusCompleted, "Layer history draw ", command.error );
+ 		[result getBytes:pixels.data() bytesPerRow:width * 8 fromRegion:region mipmapLevel:0];
+ 	};
+@@ -200,6 +209,78 @@
+ 	require( std::abs( gain[0] - hairImpulse ) < .001f, "Stationary strand lost its quiet history" );
+ 	require( std::abs( gain[1] - ( 1.f - prior ) ) < .001f, "Stationary volume acquired strand memory" );
+ 	require( gain[3] > gain[2] + .58f, "No distinction between hair and passing volume" );
++
++	// An incident light step on a 300 cm plane should settle identically
++	// on a ramp and the same ramp rotated by a quarter turn. Adjacent cells
++	// exercise unchanged reprojection, a change of motion tag at fixed depth,
++	// a true occlusion, a departed occluder, missing flow and sustained motion.
++	auto color = texture(), flow = texture();
++	fill( mask, []( unsigned, unsigned ) { return V4{}; } );
++	fill( grain, []( unsigned, unsigned ) { return V4{}; } );
++	auto ramp = []( unsigned x, unsigned y ) {
++		const int u = int( x % cell ) - int( cell / 2 ), v = int( y ) - int( cell / 2 );
++		const int along = x / cell == 0 ? u + v : u - v;
++		return .5f + float( std::clamp( along, -4, 4 ) ) / 16.f;
++	};
++	fill( color, [&]( unsigned x, unsigned y ) {
++		const float dx = float( int( x % cell ) - int( cell / 2 ) );
++		const float s = x / cell < 2 ? ramp( x, y ) + .0625f : .5f + dx / 32.f;
++		return V4{ s, s, s, 0 };
++	} );
++	fill( flow, []( unsigned x, unsigned ) {
++		const auto k = x / cell;
++		if ( k == 6 )
++			return V4{ 24, 24, 0, 0 };
++		return V4{ k < 2 || k == 5 ? 0.f : 1.5f / width, 0, 0, 0 };
++	} );
++	fill( previous, [&]( unsigned x, unsigned y ) {
++		const auto k = x / cell;
++		const float s = k < 2 ? ramp( x, y ) : .484375f;
++		const bool right = x % cell >= cell / 2 + 2;
++		float z = k == 5 || k == 7 ? -150.f : 150.f;
++		if ( right && ( k == 3 || k == 4 ) )
++			z = k == 3 ? -150.f : -90.f;
++		return V4{ s, s, s, z };
++	} );
++	auto centers = [&]( float blend ) {
++		render( false, 0, color, flow, blend );
++		std::array<float, cases> out{};
++		for ( unsigned k = 0; k < cases; ++k ) {
++			const auto i = 4 * ( width * cell / 2 + k * cell + cell / 2 );
++			out[k] = pixels[i];
++			require( std::abs( float( pixels[i + 3] ) ) == 150.f, "Lost history depth" );
++		}
++		return out;
++	};
++	const auto cut = centers( 0.f );
++	for ( unsigned k = 0; k < cases; ++k )
++		require( cut[k] == ( k < 2 ? .5625f : .5f ), "Camera cut leaked history" );
++	// The same 300 cm surface with a different finite projection and storage unit.
++	render( false, 0, color, flow, 0.f, V4{ 1.f, 150000.f, 4.f, 12.f } );
++	for ( unsigned k = 0; k < cases; ++k ) {
++		const auto i = 4 * ( width * cell / 2 + k * cell + cell / 2 );
++		require( std::abs( float( pixels[i + 3] ) ) == 75.f, "Ignored finite lens or history depth unit" );
++	}
++	const auto lit = centers( prior );
++	std::printf( "Metal step %.6f rotated %.6f, motion %.6f mixed %.6f break %.6f departed %.6f "
++				 "missing %.6f sustained %.6f\n",
++				 lit[0], lit[1], lit[2], lit[3], lit[4], lit[5], lit[6], lit[7] );
++	require( lit[0] > .55f && lit[2] < .492f && lit[2] == lit[7], "Lost light or motion control" );
++	require( lit[4] == cut[4] && lit[5] == cut[5] && lit[6] == cut[6], "Invalid history retained" );
++	// A lower prior must retain less old light while preserving both
++	// symmetries and full rejection where correspondence is missing.
++	const auto shorter = centers( .5f );
++	require( shorter[2] > lit[2] && shorter[2] < cut[2] && shorter[2] == shorter[7],
++			 "History weight did not reach the moving surface" );
++	require( shorter[4] == cut[4] && shorter[5] == cut[5] && shorter[6] == cut[6],
++			 "Invalid history retained at lower weight" );
++	const bool rotated = std::abs( lit[0] - lit[1] ) <= .001f && std::abs( shorter[0] - shorter[1] ) <= .001f;
++	const bool continuous = std::abs( lit[2] - lit[3] ) <= .001f && std::abs( shorter[2] - shorter[3] ) <= .001f;
++	if ( !rotated )
++		std::fprintf( stderr, "Orientation-dependent light step\n" );
++	if ( !continuous )
++		std::fprintf( stderr, "History lost where only motion tag changed\n" );
++	require( rotated && continuous, "Temporal resolve changed on an equivalent surface" );
+ }
+ } // namespace
+ int main() {

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "hdr_window_range_db": 36.0,
+  "hdr_attack_ms": 3.5,
+  "hdr_release_ms": 620.0,
+  "sidechain_duck_max_db": 14.0,
+  "stem_crossfade_ms": 280.0
+}

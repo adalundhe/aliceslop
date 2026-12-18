@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "voxel_size_cm": 18.0,
+  "narrow_band_cm": 90.0,
+  "max_bricks": 4096,
+  "hash_table_capacity": 16384,
+  "max_extracted_vertices": 1048576,
+  "max_extracted_triangles": 2097152,
+  "default_smooth_blend_cm": 16.0,
+  "qef_projection_iterations": 5,
+  "bisection_iterations": 16,
+  "cpu_parallel_chunk": 128
+}

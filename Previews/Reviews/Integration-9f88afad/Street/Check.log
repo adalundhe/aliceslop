@@ -1,0 +1,10 @@
+surface 1x: 23 covered, 0 centre violations, 0 material violations
+surface 2x: 42 covered, 15 centre violations, 0 material violations
+surface 4x: 49 covered, 17 centre violations, 0 material violations
+surface 8x: 77 covered, 38 centre violations, 0 material violations
+solid 1x: 23 covered, 0 centre violations, 0 material violations
+solid 2x: 42 covered, 15 centre violations, 0 material violations
+solid 4x: 49 covered, 17 centre violations, 0 material violations
+solid 8x: 77 covered, 38 centre violations, 0 material violations
+Checkerboard sample 0 alpha 0.666504
+Checkerboard sample 1 alpha 0.666504

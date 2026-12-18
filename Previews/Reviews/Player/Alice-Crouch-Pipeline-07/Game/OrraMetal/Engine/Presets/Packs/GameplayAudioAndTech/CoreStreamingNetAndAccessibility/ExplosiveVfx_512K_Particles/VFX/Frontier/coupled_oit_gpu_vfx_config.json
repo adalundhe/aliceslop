@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "default_max_particles": 524288,
+  "max_emitters": 256,
+  "max_aero_vortices": 512,
+  "max_aero_shockwaves": 64,
+  "max_fluid_feedback_bricks": 2048,
+  "wboit_width": 1920,
+  "wboit_height": 1080,
+  "dom_resolution": 512,
+  "rt_max_sub_bounces": 3
+}

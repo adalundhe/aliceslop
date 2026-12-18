@@ -1,0 +1,7 @@
+Group 0 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 1 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 2 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 3 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 4 144 crossings, 0 wrong, peak 1.1920929e-07
+Group 5 144 crossings, 0 wrong, peak 1.1920929e-07
+Probe GPU 1 submission 7.757500 ms

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "enable_reactive_tsr": true,
+  "tsr_base_history_weight": 0.84,
+  "tsr_reactive_suppression": 0.98,
+  "tsr_variance_gamma": 1.05,
+  "tsr_motion_reject_scale": 0.28
+}

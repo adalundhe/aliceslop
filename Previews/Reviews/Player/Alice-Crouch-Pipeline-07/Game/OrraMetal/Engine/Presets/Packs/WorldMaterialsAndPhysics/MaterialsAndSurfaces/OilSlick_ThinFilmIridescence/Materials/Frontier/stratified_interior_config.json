@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "rain_half_saturation": 0.04,
+  "wet_roughness_floor": 0.025,
+  "wet_roughness_scale": 0.22
+}

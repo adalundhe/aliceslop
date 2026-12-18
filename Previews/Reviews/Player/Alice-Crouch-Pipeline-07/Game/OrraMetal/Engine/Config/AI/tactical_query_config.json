@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "max_candidates": 512,
+  "max_cover_segments": 1024,
+  "max_top_results": 16,
+  "cover_stand_off_m": 0.65,
+  "cover_sample_spacing_m": 1.5,
+  "cover_protection_cos_threshold": 0.45,
+  "high_cover_min_height_m": 1.65,
+  "crowding_radius_m": 3.0,
+  "elevation_scale_m": 4.0,
+  "destruction_breach_margin_m": 0.75,
+  "parallel_min_candidates": 128
+}

@@ -1,0 +1,4 @@
+Invalid focal length rejected [RangeViolation] <override:Game/Lighting/Framing>:1:20: key 'travel_focal_mm': value -1 out of allowed range [12, 600]
+Frontier CookeSpeedPanchro_50mm_T2 36.000 mm, 1280.0000 px, flags 67f/47
+Frontier CookeSpeedPanchro_50mm_T2 48.000 mm, 1706.6669 px, flags 67f/47
+Frontier CookeSpeedPanchro_50mm_T2 36.000 mm, 1280.0000 px, flags 67f/47

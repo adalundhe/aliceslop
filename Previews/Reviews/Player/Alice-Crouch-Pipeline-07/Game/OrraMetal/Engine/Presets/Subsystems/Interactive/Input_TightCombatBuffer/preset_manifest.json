@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Interactive/Input_TightCombatBuffer",
+  "category": "Subsystems",
+  "domain": "Interactive",
+  "title": "Competitive 8 kHz Subframe Input & Combat Haptics",
+  "summary": "Zero-slop competitive input tuning: 8,000 Hz subframe polling, tight 6 ms Kalman prediction horizon, low 0.08 inner stick dead zone, quadratic response curve, hair-trigger 0.25 threshold, and 64-impulse LRA haptics.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "interactive",
+    "input",
+    "8khz",
+    "subframe",
+    "haptics",
+    "combat"
+  ],
+  "overridden_modules": [
+    "Input/Frontier/adaptive_haptics_and_subframe_input_config.json",
+    "Input/input_action_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low (lock-free 4096-event ring)",
+    "gpu_impact": "none",
+    "memory_impact": "negligible",
+    "notes": "Pairs with Combat/PrecisionFencing_TightParry for crisp parry timing and tactile blade-clash LRA pulses."
+  }
+}

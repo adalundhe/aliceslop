@@ -1,0 +1,57 @@
+--- a/OrraMetal/Game/Runtime/Runtime.mm
++++ b/OrraMetal/Game/Runtime/Runtime.mm
+@@ -246,27 +246,29 @@
+ 	}
+ };
+ 
+-} // namespace game::orra::runtime
+ // Each distinct command interval is simulated once while recording. The
+ // listener observes the completed command just like the export verifier.
+ // An input-only tape loaded from disk has no such first observation.
+ struct CommandCapture {
+-	std::vector<InputFrame> inputs;
+-	std::optional<SoundListener> listener;
+-	std::vector<SoundMix> sound;
++	std::vector<::orra::InputFrame> inputs;
++	std::optional<::orra::SoundListener> listener;
++	std::vector<::orra::SoundMix> sound;
+ 	size_t size() const noexcept { return inputs.size(); }
+ 	void hear( const auto& game ) {
++		// A paused orbit after the last command must not repan a partial picture.
+ 		if ( listener )
+-			sound.push_back( listener->Scene( game.city, game.rig.position, game.yaw, game.chime, game.impacts,
+-											  game.filterTrack ) );
++			sound.push_back( listener->Scene( game.city, game.rig.position, inputs.back().yaw, game.chime,
++											  game.impacts, game.filterTrack ) );
+ 	}
+ 	void finish( auto& game ) {
+ 		need( game.log == this, "Recording owner mismatch" );
+ 		game.log = nullptr;
+-		if ( inputs.size() % recording::ticksPerFrame )
++		if ( inputs.size() % ::orra::recording::ticksPerFrame )
+ 			hear( game );
+ 	}
+ };
++} // namespace game::orra::runtime
++
+ struct Engine {
+ 	StartMark startMark = StartMark::Street;
+ 	std::optional<PlayerRoute> exercise;
+@@ -321,7 +323,7 @@
+ 
+ 	NSString* receipt = nil;
+ 	string assetDigest, saveTape;
+-	CommandCapture* log = nullptr;
++	::game::orra::runtime::CommandCapture* log = nullptr;
+ 	int answers = 0;
+ 	std::shared_ptr<FrameStats> stats;
+ 	// The Rig constructs and evaluates a rest pose. Bind the session first.
+@@ -3281,7 +3283,7 @@
+ 	renderSequence( game, count, w, h, folder, movie, batch || catalogue, advance, []( int ) {} );
+ }
+ // Replay is isolated from campaign progress and the player's live rig.
+-struct Take : CommandCapture {
++struct Take : ::game::orra::runtime::CommandCapture {
+ 	Engine replay;
+ 	string name;
+ 	Take( Engine& game, string path ) : replay( game ), name( std::move( path ) ) {

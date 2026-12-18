@@ -1,0 +1,14 @@
+[CinemaCameraFrontierTest FAIL] Scatter repeated a sharp source away from its origin
+[Frontier Test 1] Multi-Element Ray Trace, Sellmeier & Thin-Film AR PASS
+  - N-BK7 550nm reflectance: uncoated=4.24% | MgF2=1.27% (<1.5%) | MgF2/ZrO2=0.56%
+  - All 5 Prescriptions verified (Panavision squeeze=2.00x, Cooke secSpec=0.0250mm, 4D Fit=1152 B)
+[Frontier Test 4] Scheimpflug, Bolt Robot, Steadicam & 0-Alloc PASS
+  - Scheimpflug CoC: near(1.5m)=0.00000mm, far(40m)=0.00000mm (<0.005mm) vs planar=(0.291mm, 0.291mm)
+  - Bolt Robot 2-pass diff=0.000000mm (bit-exact) | Steadicam jitter RMS 0.0566m -> 0.0014m | hotAllocs=0
+[Frontier Test 6] Strict Mirrored Configs, Upward Overrides & All 5 Curated DP Presets PASS
+Prefilter impulse 16/16 diagonal 16/16 flat 8/8 HDR 8/8 GPU 1 submission 0.016750 ms
+[Frontier Test 2A] Live GPU LoCA PASS (backFocus G-M=+0.3223 green, foreFocus G-M=-0.2370 magenta, ctrl=+0.00107)
+Frontier aperture, fourth moment unrotated/rotated 0.4176828 -0.2800557, circular 0.08498691 0.08498691
+[Frontier Test 2B] Live GPU Bokeh Character & Cat's-Eye PASS
+  - Cooke SoapBubble: rim=0.406 > center=0.089 | Hasselblad Apodized: center=1.851 > rim=0.097 | Cat's-Eye tang=2.152 > rad=0.000
+Glare impulse ratio 0.9688296 centroid -0.37394 -0.037104 sigma 64.2142 px near 0 far 1

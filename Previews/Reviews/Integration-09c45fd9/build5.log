@@ -1,0 +1,34 @@
+Waiting for the current project job to finish.
+Wed Dec 16 17:47:15 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 94%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+   46 | class basic_string;
+      |       ^
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/LensCell/Probe.mm:7:53: error: invalid operands to binary expression ('std::string' (aka 'basic_string<char>') and 'const char *')
+    7 |     if(!ok)throw std::runtime_error(std::string(why)+(e?e.localizedDescription.UTF8String:""));
+      |                                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 errors generated.
+Wed Dec 16 17:47:15 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 94%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Stock and courses checked: 36
+Products 12 Metal inputs 161
+09c45fd93ea4c36cdb05f33dbc1e7520e8494715b946ac84dad74f800d91d059
+Wed Dec 16 17:47:18 PST 2026
+Wed Dec 16 17:47:18 PST 2026
+Window submitted 0, completed 0, failed 0, presented 0, missing drawable 0
+Presentation dropped 0, invalid 0, nonmonotonic 0, reordered 0, expired 0, late 0, recovered after gaps 0, pending 0, resumes 0. GPU invalid 0, pending 0
+Peak samples at submission, process 0.0 MiB (0 valid), Metal 0.0 MiB
+Presentation intervals n=0, no valid samples
+Window GPU submissions 0 sum 0.000 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+GPU command durations n=0, no valid samples
+Window evidence incomplete, continuous 30 Hz floor unproven or missed, continuous 60 Hz budget unproven or missed
+Incomplete timed test, last presented frame 0 tick 0
+Physics layers 0 occupied, 0 storage refusals, 0 peak off page, 0.0000000 J, 0.000000000 kg retained, 0.000000000 kg scoured
+Physics surface selection 0 peak outside guarded lens, 0 peak in-view overflow
+Physics visible charts 0 peak, 0 index entries, 0 peak unbound
+Surface grants 0 town 0 linked 0 released, 0 merged 0 partial. Returned 0 no adhesion 0 local full 0 no family 0 no target 0 invalid. Storage refused 0 material 0 kg 0 J and 0 work records
+Wed Dec 16 17:48:52 PST 2026
+Wed Dec 16 17:48:52 PST 2026

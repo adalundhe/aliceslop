@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/UV365nm_ForensicGlow",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "Ultraviolet 365nm Forensic Fluorescence",
+  "summary": "365nm UV-pass inspection & detective-vision rig activating 64-bin spectral Stokes fluorescence (0.98 quantum yield) under mercury-arc UV excitation with glowing violet-cyan forensic bloom.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "uv-365nm",
+    "forensic",
+    "fluorescence",
+    "spectral",
+    "detective"
+  ],
+  "overridden_modules": [
+    "Camera/optical_filters_and_film_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Color/spectral_engine_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (64-bin spectral quadrature init)",
+    "gpu_impact": "low-medium (spectral fluorescence + UV bloom & CA)",
+    "memory_impact": "negligible",
+    "notes": "Exposes invisible ink, residue trails, optical brighteners, and bio-luminescent evidence."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_phase_jump": 0.2,
+  "agitation_speed_weight": 0.12,
+  "agitation_phase_rate_weight": 0.28,
+  "agitation_load_weight": 0.48,
+  "applause_strain_agitation_weight": 0.24,
+  "immersion_start_cm": -1.0,
+  "immersion_full_cm": 95.0,
+  "max_step_dt_seconds": 1.0
+}

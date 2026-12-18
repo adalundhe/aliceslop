@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saint Orra · Liquid materials</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#111314;color:#ecece7;font:16px/1.45 system-ui}body{max-width:1480px;padding:2.5vh 3vw 3em;margin:auto}
+header,nav,.tools,.bar,.key{display:flex;align-items:center;gap:.55em;flex-wrap:wrap}header,.key{justify-content:space-between}
+h1{font:500 clamp(1.7rem,3.4vw,3rem) Georgia,serif;margin:.2em 0}.small{color:#b9beba;font-size:.86em}.gold{color:#efcc94}
+nav{margin:.9em 0 .65em}button,a{font:inherit;color:inherit}button{background:#1d2020;border:1px solid #3e4343;border-radius:.35em;cursor:pointer;padding:.42em .9em}
+button[aria-pressed=true]{background:#efd6a8;color:#141819;border-color:#efd6a8}button:focus-visible,input:focus-visible{outline:3px solid #80cced}
+.tools{margin-left:auto}.key{margin:.25em 0 .5em}a{color:#f0cea0;text-underline-offset:.22em}
+#plate{position:relative;overflow:hidden;background:#090a0b;aspect-ratio:16/9;width:100%;touch-action:pan-y;cursor:ew-resize;--edge:50%}
+.layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}img{position:absolute;display:block;width:100%;height:auto;user-select:none}
+#after{clip-path:inset(0 0 0 var(--edge))}#divider{position:absolute;left:var(--edge);background:#f2deae;width:1px;height:100%;opacity:.8;pointer-events:none}
+.bar{padding:.8em 0;gap:1em}.bar input{flex:auto;min-width:100px;accent-color:#f3d9a5}.bar span{min-width:4em;font-variant-numeric:tabular-nums}
+#memo{margin:0 0 .25em;max-width:84ch}footer{margin-top:.8em;border-top:1px solid #3e4343;padding-top:.65em}
+@media(max-width:760px){.tools{margin-left:0}button{font-size:14px;padding:.5em .74em}header{gap:0}#plate{margin-top:.6em}.key{font-size:.86em}}
+#plate{background:#0a0b0c}
+#plate.loading{opacity:.38}.legend{display:flex;gap:1.6em;flex-wrap:wrap}
+.dot{display:inline-block;vertical-align:baseline;margin-right:.4em;width:.75em;height:.75em;border-radius:20%}
+.key a{font-weight:500} #load{color:#ffbdad}
+</style>
+<header>
+<div><div class="small gold">SAINT ORRA &nbsp; / &nbsp; LIGHTING STUDY 77</div><h1>Liquid materials</h1></div>
+<div class="small">Native 3840 × 2160 &nbsp;·&nbsp; Frame 8 &nbsp;·&nbsp; Work in progress<br><a href="Quay74.mp4">Storm walk, 84 frames ↗</a> &nbsp; <a href="../Channel67/motion.html">Floor lighting ↗</a></div>
+</header>
+<nav aria-label="View">
+<button data-scene="9">Quay</button><button data-scene="3">Drain</button>
+<div class="tools"><button data-mode="fill">Change the fill</button><button data-mode="route">Trace the material</button><button data-mode="index">Read the index</button></div>
+</nav>
+<nav aria-label="Framing"><button data-crop="scene">Whole picture</button><button data-crop="wat">Waterline</button><button data-crop="range">Far edge</button>
+<div id="legend" class="tools small"></div></nav>
+<div class="key"><a id="rawL"></a><a id="rawR"></a></div>
+<div id="plate"><div class="layer"><img alt="Left control" id="left"></div><div id="after" class="layer"><img alt="Right control" id="right"></div><div id="divider"></div></div>
+<div class="bar"><button id="onlyL">Left</button><input aria-label="Wipe position" type="range" min="0" max="100" value="50" id="wipe"><button id="onlyR">Right</button></div>
+<p id="load" role="alert"></p><p id="memo" aria-live="polite"></p><div id="meter" class="small"></div>
+<footer class="small">Drag across either picture or use the arrow keys on the slider. Select a label above the picture to open the original PNG. Both locations use the same scripted storm, software rays and fixed camera starts. No exposure changes or image corrections. The temporary glycerol fill tests the shared liquid profile at 20 °C. It has no measured absorption spectrum here, so it represents an ideal clear limit. The walk link is a separate water control recorded at 60 Hz. It makes no claim about live playback speed.</footer>
+<script>
+const el=id=>document.getElementById(id),all=s=>document.querySelectorAll(s);
+let scene='9',mode='fill',crop='wat',serial=0;
+const map={
+ '9':{name:'Quay',wat:[2136,762,1704,958.5],range:[1476,536,864,486],counts:'68 visible district volumes · 15 active and 53 at authored fill',cue:'Compare the pale horizontal marks to the left of the iris leaves. The glycerol trial softens the small golden reflections on the right. A dark band remains beneath the hull.',measure:'Fully covered water · 775,334 pixels · mean absolute RGB changes of 4.93, 4.23 and 4.13 on the 8-bit scale'},
+ '3':{name:'Drain',wat:[1300,1440,1280,720],range:[1460,572,864,486],counts:'51 visible district volumes · 14 active and 37 at authored fill',cue:'Watch the dark floor under the heels. The cover is just one millimetre deep. Changing the fill barely separates the feet from the channel.',measure:'Fully covered water · 546,998 pixels · mean absolute RGB changes of 1.33, 0.63 and 0.10 on the 8-bit scale'}};
+const indicator=(color,text)=>'<span><span class="dot" style="background:'+color+'"></span>'+text+'</span>';
+function split(n){n=Math.min(100,Math.max(0,n));el('plate').style.setProperty('--edge',n+'%');el('wipe').value=n}
+function update(){
+ const id=++serial, s=map[scene];
+ let left='Fresh74-'+scene,right='Glycerol77-'+scene, nameL='Water · 1d27ba2d', nameR='Glycerol · 62c04118';
+ let message=s.cue,stat=s.measure,key='Matched native frames · normal exposure';
+ if(mode==='route'){
+    left='Bank72-'+s.name;right='Trace77-'+scene;
+    nameL='Active volumes only · a720015f';nameR='All water surfaces · 8d6c5445';
+    message='The higher red strip gains its authored material in the right picture. Green areas use the live solver. The right picture excludes the post’s ordinary colour while retaining its depth. Neither updated view has unassigned water pixels.';
+    stat=s.counts;key=indicator('#ff0055','Unassigned')+indicator('#ffff55','Authored')+indicator('#00ff55','Active');
+ }else if(mode==='index'){
+    left='Trace77-9';right='Glycerol77-Map';nameL='Water · 8d6c5445';
+    message='At full coverage, the blue channel records the refractive index minus one. All 775,334 active pixels and 601 distant pixels change by the expected amount. The coverage masks are identical.';
+    stat='Water 1.33299 → blue 85 / 255 · Glycerol 1.47300 → blue 121 / 255';
+    key='Index comparison · quay only';
+ }
+ const [x,y,w,h]=crop==='scene'?[0,0,3840,2160]:s[crop];
+ all('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scene===scene));
+ all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ all('[data-crop]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.crop===crop));
+ el('memo').textContent=message;el('meter').textContent=stat;el('legend').innerHTML=key;
+ el('load').textContent='';el('plate').classList.add('loading');
+ const pending=[[left,nameL,'rawL','left'],[right,nameR,'rawR','right']].map(([dir,label,anchor,image])=>{
+   const path=dir+'/0008.png',link=el(anchor),img=el(image);
+   link.href=path;link.textContent=label+' ↗';img.alt=s.name+' · '+label;
+   img.style.width=(384000/w)+'%';img.style.left=(-100*x/w)+'%';img.style.top=(-100*y/h)+'%';
+   img.src=path;
+   return img.decode().then(()=>{if(img.naturalWidth!==3840||img.naturalHeight!==2160)throw Error(path)});
+ });
+ Promise.all(pending).then(()=>{if(id===serial)el('plate').classList.remove('loading')}).catch(()=>{if(id===serial)el('load').textContent='A source image did not load at full resolution. Use the original PNG links above.'});
+}
+all('[data-scene]').forEach(b=>b.onclick=()=>{scene=b.dataset.scene;if(scene==='3'&&mode==='index')mode='fill';update()});
+all('[data-crop]').forEach(b=>b.onclick=()=>{crop=b.dataset.crop;update()});
+all('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;if(mode==='index')scene='9';crop=mode==='route'?'range':'wat';update()});
+el('onlyL').onclick=()=>split(100);el('onlyR').onclick=()=>split(0);el('wipe').oninput=e=>split(+e.target.value);
+function drag(e){let p=el('plate').getBoundingClientRect();split(100*(e.clientX-p.x)/p.width)}
+el('plate').onpointerdown=e=>{el('plate').setPointerCapture(e.pointerId);drag(e)};
+el('plate').onpointermove=e=>{if(el('plate').hasPointerCapture(e.pointerId))drag(e)};
+update();split(50);
+</script></html>

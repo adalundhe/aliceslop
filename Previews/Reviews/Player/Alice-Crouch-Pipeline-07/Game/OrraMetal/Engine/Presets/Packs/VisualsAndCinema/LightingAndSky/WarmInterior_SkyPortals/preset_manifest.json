@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/WarmInterior_SkyPortals",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Warm Sunlit Interior & Sky Portals",
+  "summary": "Luminous plaster-and-timber interior bathed in 3.2x high-gain window sky portals, 0.94 warm bounce cards, 128x64 LTC window emitters, and 6-cascade multi-bounce Radiance Cascades GI.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "interior",
+    "sky-portals",
+    "warm",
+    "radiance-cascades",
+    "architectural"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/area_ies_gobo_lights_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/radiance_cascades_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium-high (6-cascade 192x192 RC GI + 32-tap soft window shadows)",
+    "memory_impact": "medium (+192x192 6-cascade probe atlas)",
+    "notes": "Fills architectural rooms with believable natural window bounce without noisy indoor shadow artifacts."
+  }
+}

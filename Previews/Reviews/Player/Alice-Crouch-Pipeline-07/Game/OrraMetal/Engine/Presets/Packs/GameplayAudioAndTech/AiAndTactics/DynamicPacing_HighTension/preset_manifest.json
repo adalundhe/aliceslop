@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AiAndTactics/DynamicPacing_HighTension",
+  "category": "Packs",
+  "domain": "AiAndTactics",
+  "title": "Dynamic Pacing — Relentless High-Tension Survival Director",
+  "summary": "Horror-action pressure curve: fast 2.2/s intensity climb, slow 0.14/s decay, earlier buildup (0.14) & peak (0.58) triggers, prolonged 6-18 s sustained peaks, brief 2.5-7 s breathers, aggressive 0.65 patrol pull, and 0.6x accelerated reinforcement cadence.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "pacing",
+    "director",
+    "high-tension",
+    "survival",
+    "horror",
+    "pressure"
+  ],
+  "overridden_modules": [
+    "AI/Character/personality_and_emotion_config.json",
+    "AI/influence_map_config.json",
+    "AI/pacing_and_response_config.json",
+    "AI/squad_director_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Keeps encounters breathless and unpredictable with shorter safe lulls and punchier squad reinforcements."
+  }
+}

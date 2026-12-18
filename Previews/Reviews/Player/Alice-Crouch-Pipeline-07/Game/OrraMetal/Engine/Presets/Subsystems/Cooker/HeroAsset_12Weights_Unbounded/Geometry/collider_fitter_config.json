@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "capsule_radius_padding_cm": 0.1,
+  "obb_padding_cm": 0.08,
+  "max_hull_vertices": 48,
+  "jacobi_max_iterations": 64,
+  "prefer_tightest_volume": true
+}

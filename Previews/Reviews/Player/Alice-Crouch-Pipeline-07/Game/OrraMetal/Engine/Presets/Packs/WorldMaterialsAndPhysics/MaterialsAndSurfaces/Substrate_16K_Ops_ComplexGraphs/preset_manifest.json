@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/Substrate_16K_Ops_ComplexGraphs",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Substrate 16K-Op Complex Multi-Lobe Shader Graphs",
+  "summary": "Unlocks cinema-scale native Metal Substrate node graphs: 16,384 bytecode ops, 64-deep subgraphs, 64 virtual registers, strict OSL rejection preserved (`reject_osl_nodes: true`), 262,144 bindless material & weathering records, and expanded microstructure/stratified/thermomechanical tables.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "materials",
+    "substrate",
+    "shader-graph",
+    "16k-ops",
+    "bindless",
+    "native-metal"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/stratified_interior_config.json",
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Materials/material_traits_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium during initial graph compilation",
+    "gpu_impact": "medium-high (complex multi-slab graphs; strictly native Metal nodes, zero OSL)",
+    "memory_impact": "medium (262K bindless material/weathering records + 16K microstructure table)",
+    "notes": "Designed for hero characters and complex layered environments; enforces native Metal-only graph hygiene."
+  }
+}

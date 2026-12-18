@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "default_display_target": "hdr10_pq_rec2020",
+  "default_tonemapper": "aces_2_0",
+  "sdr_reference_white_nits": 203.0,
+  "hdr10_mastering_peak_nits": 4000.0,
+  "enable_aces_rgc_pre_grade": true,
+  "scope_width": 512,
+  "scope_height": 512,
+  "cie_scope_resolution": 512,
+  "out_of_gamut_tolerance": 0.0005
+}

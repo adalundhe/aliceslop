@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "axial_ray_cm": 380.0,
+  "diagonal_ray_cm": 270.0,
+  "min_wall_half_extent_cm": 22.0,
+  "water_height_reference_cm": -57.0,
+  "water_height_reach_cm": 900.0,
+  "wall_occlusion_loss": 0.68,
+  "shelter_occlusion_loss": 0.48,
+  "near_catchment_weight": 0.38,
+  "far_catchment_weight": 0.62,
+  "cross_channel_bleed": 0.26,
+  "strength_slew": 0.00063,
+  "edge_slew": 0.00089,
+  "loss_slew": 0.00046,
+  "water_slew": 0.00057,
+  "loss_edge_attenuation": 0.58
+}

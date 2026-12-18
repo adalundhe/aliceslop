@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Physics/Rigid_120Hz_Articulated",
+  "category": "Subsystems",
+  "domain": "Physics",
+  "title": "Precision 120 Hz Rigid & Featherstone Articulated Solver",
+  "summary": "High-stability rigid-body & articulated chain regime: 6-substep TGS-Soft CCD with 0.25 mm slop, 8-substep RK4 Featherstone ABA, 16-iter parallel PGS, stiff joints, and active-edge mesh-SDF clamping.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "rigid",
+    "120hz",
+    "featherstone",
+    "tgs-soft",
+    "ccd"
+  ],
+  "overridden_modules": [
+    "Physics/Rigid/Frontier/featherstone_articulation_config.json",
+    "Physics/Rigid/Frontier/mesh_sdf_buoyancy_collider_config.json",
+    "Physics/Rigid/Frontier/tgs_soft_ccd_solver_config.json",
+    "Physics/Rigid/joints_config.json",
+    "Physics/Rigid/parallel_solver_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium-high (6 TGS substeps + 8 RK4 Featherstone substeps)",
+    "gpu_impact": "negligible (CPU NEON/AllCore parallel)",
+    "memory_impact": "low",
+    "notes": "Zero joint stretching or high-mass-ratio stack jitter for weapons, vehicles, cranes, and armor rigs."
+  }
+}

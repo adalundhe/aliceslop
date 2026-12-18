@@ -1,0 +1,20 @@
+{
+  "build": "2472ddcb2b7d9323a130cc60b4cf188fd231fc841031abf721ef324da0eff23e",
+  "districts_cm": [
+    [
+      0,
+      0
+    ],
+    [
+      10000,
+      2500
+    ]
+  ],
+  "version": "SaintOrra-1f1591f1e470e7e2f3d2bb890ff69f2065f5a677c093f8fd6740c3344083d6bc",
+  "build_directory": "Saved/OrraDag/SaintOrra/Releases/SaintOrra-1f1591f1e470e7e2f3d2bb890ff69f2065f5a677c093f8fd6740c3344083d6bc",
+  "build_artifacts": {
+    "Content.tsv": "de1cd3a2bfc85c66540d103089865343ddc3258aecf119fdac7f5ee5cf88249d",
+    "Content.orrapak": "e20475af646c8e67b7276d1e7f86e71e3035462e14b3eb3ba8dfa750be07c4ce",
+    "Districts.orb": "de74e1db30f0ae15936e0eb26b8b5721c69ba95d9ccc88d39a507025ada00b80"
+  }
+}

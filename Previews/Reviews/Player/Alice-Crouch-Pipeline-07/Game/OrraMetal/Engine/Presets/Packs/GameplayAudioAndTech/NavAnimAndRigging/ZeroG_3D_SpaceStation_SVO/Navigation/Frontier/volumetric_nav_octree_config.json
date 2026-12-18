@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "root_extent_m": 128.0,
+  "min_depth": 2,
+  "max_depth": 8,
+  "max_nodes": 262144,
+  "heuristic_weight": 1.15,
+  "climb_cost_multiplier": 1.0,
+  "dive_cost_multiplier": 1.0,
+  "default_max_climb_angle_deg": 89.0,
+  "default_max_dive_angle_deg": 89.0,
+  "default_min_altitude_m": 0.0,
+  "default_max_altitude_m": 120.0,
+  "string_pull_relax_passes": 3,
+  "max_los_steps": 1024
+}

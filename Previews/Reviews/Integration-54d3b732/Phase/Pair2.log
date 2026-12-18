@@ -1,0 +1,142 @@
+Waiting for the current project job to finish.
+Thu Dec 17 01:15:11 PST 2026
+The system has 137438953472 (8388608 pages with a page size of 16384).
+System-wide memory free percentage: 91%
+vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   7.3Ti   7.2Ti    23Gi   100%     16M  240M    6%   /System/Volumes/Data
+Maya
+Blender
+UnrealEditorServices
+settled isolated white pixels [0, 0, 0, 0, 0, 0, 0, 0] total 0 worst None
+Startup GPU submissions 1 sum 0.705 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback
+Ridge GPU submissions 1 sum 1.369 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0
+Offline GPU submissions 25 sum 1563.696 ms (overlap possible), render 25/1563.696 ms, stream 0/0.000 ms, 
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Phase/settled  25 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.151   0.227    1.311     1.403    1.556         1   4.295       0.00
+right        0.156   0.309    1.106     1.340    1.585         7   3.503       0.00
+upper        0.179   0.337    1.403     1.390    1.721         2   2.840       0.00
+bridge       0.265   0.224    1.028     1.159    1.360         3   1.965       0.00
+Source --replay-test
+Startup GPU submissions 1 sum 1.130 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 
+Ridge GPU submissions 1 sum 0.391 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/
+Diagnostic GPU submissions 1 sum 82.261 ms (overlap possible), render 1/82.261 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 63.152 ms (overlap possible), render 1/63.152 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 55.154 ms (overlap possible), render 1/55.154 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 59.595 ms (overlap possible), render 1/59.595 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 50.749 ms (overlap possible), render 1/50.749 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 60.734 ms (overlap possible), render 1/60.734 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 55.004 ms (overlap possible), render 1/55.004 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 54.984 ms (overlap possible), render 1/54.984 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 69.154 ms (overlap possible), render 1/69.154 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 64.080 ms (overlap possible), render 1/64.080 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 61.098 ms (overlap possible), render 1/61.098 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 69.947 ms (overlap possible), render 1/69.947 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 58.661 ms (overlap possible), render 1/58.661 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 62.996 ms (overlap possible), render 1/62.996 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 54.457 ms (overlap possible), render 1/54.457 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 54.227 ms (overlap possible), render 1/54.227 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 58.013 ms (overlap possible), render 1/58.013 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 52.935 ms (overlap possible), render 1/52.935 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 51.313 ms (overlap possible), render 1/51.313 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 63.600 ms (overlap possible), render 1/63.600 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 70.427 ms (overlap possible), render 1/70.427 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 52.077 ms (overlap possible), render 1/52.077 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 49.837 ms (overlap possible), render 1/49.837 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 51.109 ms (overlap possible), render 1/51.109 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 54.708 ms (overlap possible), render 1/54.708 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 48.636 ms (overlap possible), render 1/48.636 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 56.332 ms (overlap possible), render 1/56.332 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 47.982 ms (overlap possible), render 1/47.982 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 53.212 ms (overlap possible), render 1/53.212 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 63.699 ms (overlap possible), render 1/63.699 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 48.059 ms (overlap possible), render 1/48.059 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 49.091 ms (overlap possible), render 1/49.091 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 54.960 ms (overlap possible), render 1/54.960 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 48.988 ms (overlap possible), render 1/48.988 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 65.353 ms (overlap possible), render 1/65.353 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 54.956 ms (overlap possible), render 1/54.956 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 59.009 ms (overlap possible), render 1/59.009 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 52.295 ms (overlap possible), render 1/52.295 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 51.683 ms (overlap possible), render 1/51.683 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 57.524 ms (overlap possible), render 1/57.524 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 55.272 ms (overlap possible), render 1/55.272 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 63.212 ms (overlap possible), render 1/63.212 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 50.651 ms (overlap possible), render 1/50.651 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 57.069 ms (overlap possible), render 1/57.069 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 53.194 ms (overlap possible), render 1/53.194 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 65.575 ms (overlap possible), render 1/65.575 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 49.197 ms (overlap possible), render 1/49.197 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 51.438 ms (overlap possible), render 1/51.438 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 53.938 ms (overlap possible), render 1/53.938 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 47.412 ms (overlap possible), render 1/47.412 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 56.057 ms (overlap possible), render 1/56.057 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 48.943 ms (overlap possible), render 1/48.943 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 54.398 ms (overlap possible), render 1/54.398 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 54.571 ms (overlap possible), render 1/54.571 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 51.255 ms (overlap possible), render 1/51.255 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 55.497 ms (overlap possible), render 1/55.497 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 50.799 ms (overlap possible), render 1/50.799 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 51.864 ms (overlap possible), render 1/51.864 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 58.946 ms (overlap possible), render 1/58.946 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 50.349 ms (overlap possible), render 1/50.349 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 72.285 ms (overlap possible), render 1/72.285 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 63.738 ms (overlap possible), render 1/63.738 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 50.578 ms (overlap possible), render 1/50.578 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 58.343 ms (overlap possible), render 1/58.343 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 47.972 ms (overlap possible), render 1/47.972 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 55.338 ms (overlap possible), render 1/55.338 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 49.619 ms (overlap possible), render 1/49.619 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 60.752 ms (overlap possible), render 1/60.752 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 73.208 ms (overlap possible), render 1/73.208 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 65.066 ms (overlap possible), render 1/65.066 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 62.967 ms (overlap possible), render 1/62.967 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 71.793 ms (overlap possible), render 1/71.793 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 54.081 ms (overlap possible), render 1/54.081 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 61.769 ms (overlap possible), render 1/61.769 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Diagnostic GPU submissions 1 sum 54.356 ms (overlap possible), render 1/54.356 ms, stream 0/0.000 ms, readback 0/0.000 ms, up
+Movie SHA-256 f112c41888cc2628ed74857bf07130e401a2eb7e1ef24f9255b7a7968fbc2b9f
+Offline GPU submissions 180 sum 10477.765 ms (overlap possible), render 180/10477.765 ms, stream 0/0.000 ms, readback 0/0.000
+Startup GPU submissions 1 sum 1.279 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 
+Ridge GPU submissions 1 sum 0.660 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/
+Movie SHA-256 dadd2137f1b4831e00df4e8b74f0d5e4531c5a6642b456573897759e57563950
+Offline GPU submissions 180 sum 10433.290 ms (overlap possible), render 180/10433.290 ms, stream 0/0.000 ms, readback 0/0.000
+Verified 360 ticks, tape SHA-256 edc7ceee6f4b840dad3a68255600b208c6508bba437c91650597b35a5f00db47, rejected false recording shot
+Submitted pictures, decoded video and audio identical
+All command, camera and state bytes in 360 records match original
+CinemaFrontier CookeSpeedPanchro_50mm_T2 36.0000mm f/8.000 surfaces 11 pairs 18 rings 10 clip 2.00000 100000.00000 cm flags 1663/79 gain 0.48 pipeline 0 scene 1
+Output /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Walk/Locate/motion.nga1S7
+Tracking /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/StudioJoin/Walk/Locate/run.Las3gR/frames.csv
+Old /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Scatter
+New /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Phase
+region	first	last	build	px	raw	dc	residual	p95	detail	worst	limit_pct
+road	1	179	old	0.6469	1.1795	0.1641	0.9560	1.1696	1.1552	90	0.00
+road	1	179	new	0.6469	1.1796	0.1632	0.9555	1.1696	1.1600	90	0.00
+bridge	1	179	old	0.6695	3.3594	0.3719	1.8968	2.7550	2.8555	90	0.00
+bridge	1	179	new	0.6695	3.3273	0.3692	1.8811	2.7490	2.8966	101	0.00
+road	113	137	old	0.2250	0.9958	0.1716	0.9155	1.1653	1.0449	114	0.00
+road	113	137	new	0.2250	0.9888	0.1744	0.9100	1.1604	1.0509	114	0.00
+bridge	113	137	old	0.2618	1.8212	0.3369	1.7510	2.5737	2.8117	137	0.00
+bridge	113	137	new	0.2618	1.7314	0.3301	1.7480	2.5266	2.8823	137	0.00
+held_road	17	24	old	0.0000	1.0378	0.1570	1.0235	1.1614	1.2610	21	0.00
+held_road	17	24	new	0.0000	1.0375	0.1573	1.0232	1.1614	1.2610	21	0.00
+held_bridge	17	24	old	0.0000	1.7618	0.4242	1.7032	2.8254	3.2554	22	0.00
+held_bridge	17	24	new	0.0000	1.7608	0.4253	1.7018	2.8247	3.2565	22	0.00
+First is baseline, second is trial. Equal 360 tick records.
+At best match (125, -0.0010226244343891297, 0.19897571909984996, 0.9278000000000048, -1.0, 0.0337853642051928, 436, 245)
+Peak spread (90, 0.02695656108597303, 0.36703462141422133, 1.7151999999999958, -1.6430000000000007, 0.011516847390911092, 440, 245)
+Average spread, average correlation with original lamp image at (-179,-101) px 0.11656071927356128 -0.007308313074216015
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Phase/street-again  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.706   0.334    4.580     1.887    3.070        82   4.020       0.07
+right        0.541   0.328    3.586     1.735    2.616        93   3.310       0.00
+upper        0.585   0.285    1.866     1.421    2.268        73   2.374       0.00
+bridge       0.744   0.330    2.870     1.389    2.001        82   1.976       0.00
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Shimmer/Phase/street-again.mp4  180 pictures
+region    motion_px  DC_rms  raw_rms  residual  res_p95  worst_at  detail  limit_pct
+left         0.699   0.355    4.325     1.703    2.648        40   3.849       0.00
+right        0.521   0.343    3.418     1.576    2.378        74   3.221       0.00
+upper        0.569   0.286    1.689     1.257    2.107        73   2.285       0.00
+bridge       0.713   0.340    2.833     1.331    1.901        90   2.008       0.00
+Thu Dec 17 01:16:49 PST 2026

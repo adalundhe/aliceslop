@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "vsm_physical_pages_x": 12,
+  "vsm_physical_pages_y": 12,
+  "pcss_blocker_samples": 24,
+  "pcss_pcf_samples": 32,
+  "pcss_light_size_uv": 0.068
+}

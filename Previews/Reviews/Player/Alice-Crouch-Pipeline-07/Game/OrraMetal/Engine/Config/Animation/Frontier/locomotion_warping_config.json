@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "foot_plant_height_cm": 3.5,
+  "foot_release_height_cm": 7.0,
+  "foot_plant_speed_cm_s": 28.0,
+  "foot_release_speed_cm_s": 55.0,
+  "lock_blend_in_sec": 0.03,
+  "unlock_blend_out_sec": 0.08,
+  "max_leg_extension_ratio": 0.996,
+  "soft_stretch_start_ratio": 0.96,
+  "max_pelvis_drop_cm": 22.0,
+  "min_stride_scale": 0.3,
+  "max_stride_scale": 1.6,
+  "max_orientation_warp_deg": 65.0,
+  "pelvis_warp_ratio": 0.9,
+  "spine_counter_rotation_ratio": 1.0,
+  "backward_flip_threshold_deg": 105.0,
+  "max_spine_chain_bones": 16
+}

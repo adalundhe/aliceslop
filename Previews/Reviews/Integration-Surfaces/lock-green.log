@@ -1,0 +1,6 @@
+test_compiler_lock (__main__.SerializedCompiler) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.320s
+
+OK

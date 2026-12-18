@@ -1,0 +1,1552 @@
+Reflection and transmission backend software
+4x MSAA, 8-phase temporal sampling, dynamic direct light and static diffuse bounce
+NTF5: 136635 distinct sites, 1102383 active corrective links, neutral fields 0 and 13 baked
+NY01 40653 + OF01 26230 sites, NC01/NC02 95735 rows
+NB02 f8fc915e 141324 fitted lower corners
+SF01 1024380 corners, 20 garment cuts, packed range 3fffff
+Couching 39425 fitted ORR2 sites
+Silk facing 810 sites rebound, 2350 layer supports
+Dress 21 cuts, 343203 bound sites, 1854/2284 active guides, 7052 constraints, 877 sewn spans
+Jewelry: 135 links, 5 mounts, 3718 NY01 sites, 166 contact tracks, 4534 pinned comb triangles
+Face: 1705553 links, 1685458 bent normals, 29817176 bytes GPU
+NS01 1704 sites, 3360 triangles. Linear red 0.0669 to 0.7121
+NH01 89465 + 89465 sites, 189846 split, 47336 HC01, 134090 NG01 displacement and normal fields
+NP01 material 11: 565758 / 565758 corners
+NP01 material 13: 406038 / 406038 corners
+NP01 material 14: 71232 / 71232 corners
+NP01 material 5: 19194 / 19194 corners
+NP01 material 12: 88704 / 88704 corners
+Nell: 823632 vertices 1205480 triangles, 260712 active rows x 192
+Brow bindings 13680 sites, 437760 bytes
+Sewn trim 5467 ties, 29278 vertices, 292056 bytes
+Nell fitted hands 189846 corners, 47336 skin and nail corners, 9459052 static and 3029504 scratch GPU bytes
+Nell poses 823632 sites and reorients 526979 using 3058427 indexed edges
+Nell 3 material spans, 323932 complexion triangles
+Groom 5731527 knots, 109893 dye runs, 185167152 bytes with pigments
+Temple 83163 paths, 385933 mobile optical samples
+Hair 1103 guides, 31640 stations, 4052 fine roots, 29000988 bytes of bindings and poses
+Saint Orra cast: 21 models, 1371608 distinct vertices, 2188706 triangles
+Procession: 36 apparitions, 5834679 triangles
+District 1 at 0 0: 100 active, 105.36 MiB mesh upload, 160.45 ms host
+Apple M5 Max | startup 5.52s | hair 11236570 triangles (wide 2689716) | cast 2188706 | city 776958 | 2235.8 MiB Metal
+Saint Orra build 8aa8617a2c98ca9dddeb803d8e52bef8fcab3dd0fd5656fa6e1e8c1f1fbb5880 shot f47cbf161e77b05b714a96e47ed82e7a3db097334de06de4986a18af1c4d8e11
+Witness opportunity 103 edge 0 target 540023 warning 0.000315 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 104 edge 0 target 540023 warning 0.003021 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 105 edge 0 target 540023 warning 0.008384 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 106 edge 0 target 540023 warning 0.016272 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 107 edge 0 target 540023 warning 0.026549 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 108 edge 0 target 540023 warning 0.039080 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 109 edge 0 target 540023 warning 0.053731 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 110 edge 0 target 540023 warning 0.070363 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 111 edge 0 target 540023 warning 0.088842 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 112 edge 0 target 540023 warning 0.109030 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 113 edge 0 target 540023 warning 0.130791 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 114 edge 0 target 540023 warning 0.153989 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 115 edge 0 target 540023 warning 0.178488 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 116 edge 0 target 540023 warning 0.204151 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 117 edge 0 target 540023 warning 0.230844 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 118 edge 0 target 540023 warning 0.258432 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 119 edge 0 target 540023 warning 0.286782 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 120 edge 0 target 540023 warning 0.315760 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 121 edge 0 target 540023 warning 0.345230 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 122 edge 0 target 540023 warning 0.375030 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 123 edge 0 target 540023 warning 0.405013 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 124 edge 0 target 540023 warning 0.435043 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 125 edge 0 target 540023 warning 0.464987 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 126 edge 0 target 540023 warning 0.494711 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 127 edge 0 target 540023 warning 0.524086 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 128 edge 0 target 540023 warning 0.552983 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 129 edge 0 target 540023 warning 0.581278 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 130 edge 0 target 540023 warning 0.608848 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 131 edge 0 target 540023 warning 0.635574 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 132 edge 0 target 540023 warning 0.661339 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 133 edge 0 target 540023 warning 0.686030 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 134 edge 0 target 540023 warning 0.709534 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 135 edge 0 target 540023 warning 0.731743 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 136 edge 0 target 540023 warning 0.752550 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 137 edge 0 target 540023 warning 0.771853 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 138 edge 0 target 540023 warning 0.789549 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 139 edge 0 target 540023 warning 0.805537 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 140 edge 0 target 540023 warning 0.819719 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 141 edge 0 target 540023 warning 0.831998 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 142 edge 0 target 540023 warning 0.842276 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 143 edge 0 target 540023 warning 0.850456 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 144 edge 0 target 540023 warning 0.856441 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 145 edge 0 target 540023 warning 0.860133 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 146 edge 0 target 540023 warning 0.861433 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 147 edge 0 target 540023 warning 0.860878 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 148 edge 0 target 540023 warning 0.860292 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 149 edge 0 target 540023 warning 0.859805 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 150 edge 0 target 540023 warning 0.859423 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 151 edge 0 target 540023 warning 0.859155 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 152 edge 0 target 540023 warning 0.859008 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 153 edge 0 target 540023 warning 0.858936 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 154 edge 0 target 540023 warning 0.858872 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 155 edge 0 target 540023 warning 0.858815 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 156 edge 0 target 540023 warning 0.858764 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 157 edge 0 target 540023 warning 0.858719 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 158 edge 0 target 540023 warning 0.858678 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 159 edge 0 target 540023 warning 0.858642 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 160 edge 0 target 540023 warning 0.858619 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 161 edge 0 target 540023 warning 0.858651 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 162 edge 0 target 540023 warning 0.858786 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 163 edge 0 target 540023 warning 0.859065 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 164 edge 0 target 540023 warning 0.859533 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 165 edge 0 target 540023 warning 0.860263 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 166 edge 0 target 540023 warning 0.861294 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 167 edge 0 target 540023 warning 0.862652 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 168 edge 0 target 540023 warning 0.864359 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 169 edge 0 target 540023 warning 0.866432 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 170 edge 0 target 540023 warning 0.868884 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 171 edge 0 target 540023 warning 0.871733 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 172 edge 0 target 540023 warning 0.874985 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 173 edge 0 target 540023 warning 0.878635 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 174 edge 0 target 540023 warning 0.882677 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 175 edge 0 target 540023 warning 0.887112 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 176 edge 0 target 540023 warning 0.891936 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 177 edge 0 target 540023 warning 0.897122 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 178 edge 0 target 540023 warning 0.902642 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 179 edge 0 target 540023 warning 0.908564 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 180 edge 0 target 540023 warning 0.914877 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 181 edge 0 target 540023 warning 0.386278 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 182 edge 0 target 540023 warning 0.398543 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 183 edge 0 target 540023 warning 0.410785 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 184 edge 0 target 540023 warning 0.422981 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 185 edge 0 target 540023 warning 0.435106 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 186 edge 0 target 540023 warning 0.447130 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 187 edge 0 target 540023 warning 0.459022 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 188 edge 0 target 540023 warning 0.470752 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 189 edge 0 target 540023 warning 0.482288 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 190 edge 0 target 540023 warning 0.493597 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 191 edge 0 target 540023 warning 0.504649 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 192 edge 0 target 540023 warning 0.515412 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 193 edge 0 target 540023 warning 0.525854 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 194 edge 0 target 540023 warning 0.535943 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 195 edge 0 target 540023 warning 0.545647 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 196 edge 0 target 540023 warning 0.554934 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 197 edge 0 target 540023 warning 0.564011 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 198 edge 0 target 540023 warning 0.573066 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 199 edge 0 target 540023 warning 0.582095 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 200 edge 0 target 540023 warning 0.591097 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 201 edge 0 target 540023 warning 0.600068 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 202 edge 0 target 540023 warning 0.609006 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 203 edge 0 target 540023 warning 0.617909 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 204 edge 0 target 540023 warning 0.626774 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 205 edge 0 target 540023 warning 0.635598 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 206 edge 0 target 540023 warning 0.644380 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 207 edge 0 target 540023 warning 0.653115 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 208 edge 0 target 540023 warning 0.661802 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 209 edge 0 target 540023 warning 0.670438 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 210 edge 0 target 540023 warning 0.679020 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 211 edge 0 target 540023 warning 0.687545 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 212 edge 0 target 540023 warning 0.696010 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 213 edge 0 target 540023 warning 0.704414 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 214 edge 0 target 540023 warning 0.712753 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 215 edge 0 target 540023 warning 0.721026 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 216 edge 0 target 540023 warning 0.729229 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 217 edge 0 target 540023 warning 0.737361 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 218 edge 0 target 540023 warning 0.745419 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 219 edge 0 target 540023 warning 0.753400 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 220 edge 0 target 540023 warning 0.761303 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 221 edge 0 target 540023 warning 0.769125 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 222 edge 0 target 540023 warning 0.776863 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 223 edge 0 target 540023 warning 0.784514 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 224 edge 0 target 540023 warning 0.792077 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 225 edge 0 target 540023 warning 0.799549 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 226 edge 0 target 540023 warning 0.806927 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 227 edge 0 target 540023 warning 0.814209 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 228 edge 0 target 540023 warning 0.821391 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 229 edge 0 target 540023 warning 0.828473 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 230 edge 0 target 540023 warning 0.835450 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 231 edge 0 target 540023 warning 0.842321 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 232 edge 0 target 540023 warning 0.849083 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 233 edge 0 target 540023 warning 0.855733 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 234 edge 0 target 540023 warning 0.862268 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 235 edge 0 target 540023 warning 0.868687 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 236 edge 0 target 540023 warning 0.874986 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 237 edge 0 target 540023 warning 0.881163 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 238 edge 0 target 540023 warning 0.887215 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 239 edge 0 target 540023 warning 0.893140 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 240 edge 0 target 540023 warning 0.898936 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 241 edge 0 target 540023 warning 0.904600 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 242 edge 0 target 540023 warning 0.910130 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 243 edge 0 target 540023 warning 0.915523 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 244 edge 0 target 540023 warning 0.920777 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 245 edge 0 target 540023 warning 0.925890 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 246 edge 0 target 540023 warning 0.930857 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 247 edge 0 target 540023 warning 0.935676 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 248 edge 0 target 540023 warning 0.940345 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 249 edge 0 target 540023 warning 0.944861 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 250 edge 0 target 540023 warning 0.949221 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 251 edge 0 target 540023 warning 0.953422 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 252 edge 0 target 540023 warning 0.957462 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 253 edge 0 target 540023 warning 0.961337 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 254 edge 0 target 540023 warning 0.965044 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 255 edge 1 target 540023 warning 0.968582 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 256 edge 0 target 540023 warning 0.971946 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 257 edge 0 target 540023 warning 0.975135 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 258 edge 0 target 540023 warning 0.978146 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 259 edge 0 target 540023 warning 0.980977 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 260 edge 0 target 540023 warning 0.983627 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 261 edge 0 target 540023 warning 0.986092 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 262 edge 0 target 540023 warning 0.988370 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 263 edge 0 target 540023 warning 0.990457 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 264 edge 0 target 540023 warning 0.992349 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 265 edge 0 target 540023 warning 0.994043 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 266 edge 0 target 540023 warning 0.995534 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 267 edge 0 target 540023 warning 0.996817 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 268 edge 0 target 540023 warning 0.997889 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 269 edge 0 target 540023 warning 0.998744 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 270 edge 0 target 540023 warning 0.999380 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 271 edge 0 target 540023 warning 0.999795 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 272 edge 0 target 540023 warning 0.999986 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 273 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 274 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 275 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 276 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 277 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 278 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 279 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 280 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 281 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 0
+Physics commit 282 contact 281.9284 id 1 540023>4294967295 part 2 cm -244.321 7.085 142.328 normal -0.8930 0.2911 0.3431 relative m/s -9.386 -0.455 -2.270 J 48.5744 Ns 8.6323 debris 0 particles 0 feet cm 0.000 0.000 support 1 1
+Player route requests 000 committed 000 hip 73.9..84.9 cm speed 17.0 cm/s end -261.77 0.05 0.00
+Saint Orra build 8aa8617a2c98ca9dddeb803d8e52bef8fcab3dd0fd5656fa6e1e8c1f1fbb5880 shot f47cbf161e77b05b714a96e47ed82e7a3db097334de06de4986a18af1c4d8e11 take 3710f7330762c0a496d578c6c06febeebd4a1856ace7b94f66859d1853566d35
+Witness frame 0 boundary 2 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 0 particles 0 centres 0 potential 0 labels 0
+Witness frame 1 boundary 4 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 1 particles 0 centres 0 potential 0 labels 0
+Witness frame 2 boundary 6 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 2 particles 0 centres 0 potential 0 labels 0
+Witness frame 3 boundary 8 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 3 particles 0 centres 0 potential 0 labels 0
+Field frame 4 kind 3 lanes 9 raster 9 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 4 kind 4 lanes 288 raster 288 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 4 boundary 10 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 4 particles 0 centres 0 potential 0 labels 0
+Field frame 5 kind 3 lanes 9 raster 9 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 5 kind 4 lanes 288 raster 288 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 5 boundary 12 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 5 particles 0 centres 0 potential 0 labels 0
+Field frame 6 kind 3 lanes 9 raster 9 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 6 kind 4 lanes 288 raster 288 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 6 boundary 14 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 6 particles 0 centres 0 potential 0 labels 0
+Field frame 7 kind 3 lanes 9 raster 9 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 7 kind 4 lanes 288 raster 288 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 7 boundary 16 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 7 particles 0 centres 0 potential 0 labels 0
+Field frame 8 kind 3 lanes 9 raster 9 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 8 kind 4 lanes 288 raster 288 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 8 boundary 18 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 8 particles 0 centres 0 potential 0 labels 0
+Field frame 9 kind 3 lanes 18 raster 18 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 9 kind 4 lanes 576 raster 576 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 9 boundary 20 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 9 particles 0 centres 0 potential 0 labels 0
+Field frame 10 kind 3 lanes 18 raster 18 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 10 kind 4 lanes 576 raster 576 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 10 boundary 22 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 10 particles 0 centres 0 potential 0 labels 0
+Field frame 11 kind 3 lanes 18 raster 18 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 11 kind 4 lanes 576 raster 576 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 11 boundary 24 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 11 particles 0 centres 0 potential 0 labels 0
+Field frame 12 kind 3 lanes 18 raster 18 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 12 kind 4 lanes 576 raster 576 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 12 boundary 26 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 12 particles 0 centres 0 potential 0 labels 0
+Field frame 13 kind 3 lanes 18 raster 18 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 13 kind 4 lanes 576 raster 576 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 13 boundary 28 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 13 particles 0 centres 0 potential 0 labels 0
+Field frame 14 kind 3 lanes 27 raster 27 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 14 kind 4 lanes 864 raster 864 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 14 boundary 30 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 14 particles 0 centres 0 potential 0 labels 0
+Field frame 15 kind 3 lanes 27 raster 27 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 15 kind 4 lanes 864 raster 864 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 15 boundary 32 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 15 particles 0 centres 0 potential 0 labels 0
+Field frame 16 kind 3 lanes 27 raster 27 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 16 kind 4 lanes 864 raster 864 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 16 boundary 34 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 16 particles 0 centres 0 potential 0 labels 0
+Field frame 17 kind 3 lanes 27 raster 27 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 17 kind 4 lanes 864 raster 864 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 17 boundary 36 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 17 particles 0 centres 0 potential 0 labels 0
+Field frame 18 kind 3 lanes 27 raster 27 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 18 kind 4 lanes 864 raster 864 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 18 boundary 38 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 18 particles 0 centres 0 potential 0 labels 0
+Field frame 19 kind 3 lanes 36 raster 36 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 19 kind 4 lanes 1152 raster 1152 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 19 boundary 40 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 19 particles 0 centres 0 potential 0 labels 0
+Field frame 20 kind 3 lanes 36 raster 36 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 20 kind 4 lanes 1152 raster 1152 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 20 boundary 42 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 20 particles 0 centres 0 potential 0 labels 0
+Field frame 21 kind 3 lanes 36 raster 36 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 21 kind 4 lanes 1152 raster 1152 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 21 boundary 44 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 21 particles 0 centres 0 potential 0 labels 0
+Field frame 22 kind 3 lanes 36 raster 36 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 22 kind 4 lanes 1152 raster 1152 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 22 boundary 46 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 22 particles 0 centres 0 potential 0 labels 0
+Field frame 23 kind 3 lanes 36 raster 36 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 23 kind 4 lanes 1152 raster 1152 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 23 boundary 48 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 23 particles 0 centres 0 potential 0 labels 0
+Field frame 24 kind 3 lanes 45 raster 45 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 24 kind 4 lanes 1440 raster 1440 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 24 boundary 50 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 24 particles 0 centres 0 potential 0 labels 0
+Field frame 25 kind 3 lanes 45 raster 45 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 25 kind 4 lanes 1440 raster 1440 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 25 boundary 52 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 25 particles 0 centres 0 potential 0 labels 0
+Field frame 26 kind 3 lanes 45 raster 45 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 26 kind 4 lanes 1440 raster 1440 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 26 boundary 54 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 26 particles 0 centres 0 potential 0 labels 0
+Field frame 27 kind 3 lanes 45 raster 45 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 27 kind 4 lanes 1440 raster 1440 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 27 boundary 56 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 27 particles 0 centres 0 potential 0 labels 0
+Field frame 28 kind 3 lanes 45 raster 45 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 28 kind 4 lanes 1440 raster 1440 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 28 boundary 58 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 28 particles 0 centres 0 potential 0 labels 0
+Field frame 29 kind 3 lanes 54 raster 54 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 29 kind 4 lanes 1728 raster 1728 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 29 boundary 60 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 29 particles 0 centres 0 potential 0 labels 0
+Field frame 30 kind 3 lanes 54 raster 54 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 30 kind 4 lanes 1728 raster 1728 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 30 boundary 62 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 30 particles 0 centres 0 potential 0 labels 0
+Field frame 31 kind 3 lanes 54 raster 54 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 31 kind 4 lanes 1728 raster 1728 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 31 boundary 64 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 31 particles 0 centres 0 potential 0 labels 0
+Field frame 32 kind 3 lanes 54 raster 54 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 32 kind 4 lanes 1728 raster 1728 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 32 boundary 66 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 32 particles 0 centres 0 potential 0 labels 0
+Field frame 33 kind 3 lanes 54 raster 54 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 33 kind 4 lanes 1728 raster 1728 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 33 boundary 68 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 33 particles 0 centres 0 potential 0 labels 0
+Field frame 34 kind 3 lanes 63 raster 63 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 34 kind 4 lanes 2016 raster 2016 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 34 boundary 70 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 34 particles 0 centres 0 potential 0 labels 0
+Field frame 35 kind 3 lanes 63 raster 63 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 35 kind 4 lanes 2016 raster 2016 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 35 boundary 72 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 35 particles 0 centres 0 potential 0 labels 0
+Field frame 36 kind 3 lanes 63 raster 63 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 36 kind 4 lanes 2016 raster 2016 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 36 boundary 74 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 36 particles 0 centres 0 potential 0 labels 0
+Field frame 37 kind 3 lanes 63 raster 63 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 37 kind 4 lanes 2016 raster 2016 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 37 boundary 76 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 37 particles 0 centres 0 potential 0 labels 0
+Field frame 38 kind 3 lanes 63 raster 63 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 38 kind 4 lanes 2016 raster 2016 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 38 boundary 78 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 38 particles 0 centres 0 potential 0 labels 0
+Field frame 39 kind 3 lanes 72 raster 72 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 39 kind 4 lanes 2304 raster 2304 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 39 boundary 80 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 39 particles 0 centres 0 potential 0 labels 0
+Field frame 40 kind 3 lanes 72 raster 72 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 40 kind 4 lanes 2304 raster 2304 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 40 boundary 82 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 40 particles 0 centres 0 potential 0 labels 0
+Field frame 41 kind 3 lanes 72 raster 72 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 41 kind 4 lanes 2304 raster 2304 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 41 boundary 84 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 41 particles 0 centres 0 potential 0 labels 0
+Field frame 42 kind 3 lanes 72 raster 72 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 42 kind 4 lanes 2304 raster 2304 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 42 boundary 86 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 42 particles 0 centres 0 potential 0 labels 0
+Field frame 43 kind 3 lanes 72 raster 72 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 43 kind 4 lanes 2304 raster 2304 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 43 boundary 88 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 43 particles 0 centres 0 potential 0 labels 0
+Field frame 44 kind 3 lanes 81 raster 81 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 44 kind 4 lanes 2592 raster 2592 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 44 boundary 90 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 44 particles 0 centres 0 potential 0 labels 0
+Field frame 45 kind 3 lanes 81 raster 81 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 45 kind 4 lanes 2592 raster 2592 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 45 boundary 92 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 45 particles 0 centres 0 potential 0 labels 0
+Field frame 46 kind 3 lanes 81 raster 81 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 46 kind 4 lanes 2592 raster 2592 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 46 boundary 94 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 46 particles 0 centres 0 potential 0 labels 0
+Field frame 47 kind 3 lanes 81 raster 81 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 47 kind 4 lanes 2592 raster 2592 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 47 boundary 96 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 47 particles 0 centres 0 potential 0 labels 0
+Field frame 48 kind 3 lanes 81 raster 81 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 48 kind 4 lanes 2592 raster 2592 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 48 boundary 98 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 48 particles 0 centres 0 potential 0 labels 0
+Field frame 49 kind 3 lanes 90 raster 90 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 49 kind 4 lanes 2880 raster 2880 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 49 boundary 100 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 49 particles 0 centres 0 potential 0 labels 0
+Field frame 50 kind 3 lanes 90 raster 90 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 50 kind 4 lanes 2880 raster 2880 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 50 boundary 102 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness field 50 particles 0 centres 0 potential 0 labels 0
+Witness opportunity 103 edge 0 target 540023 warning 0.000315 caller 0 acceptedMove 0 liveOwner 0
+Field frame 51 kind 3 lanes 90 raster 90 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 51 kind 4 lanes 2880 raster 2880 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 51 kind 10 lanes 384 raster 384 contribute 384 opacity1code 0 opacity10pc 0
+Witness frame 51 boundary 104 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 51 id 1 owner 540023 age 0.0083333 travel 0.0083333 worldCm 557.9124 -6.5369 337.8351 velocity 0.1231 -0.1010 0.2896 radiusCm 0.0597 px 956.337 386.472 rPx 0.1871 zCm 1222.63586 centreGapCm 0.00989 frontGapCm -0.04712 bestGapCm 0.02053 mask nan group nan pxS -36.92 -85.16 blocked 1 cut 0 clear 0 chord 0 lanes 384 raster 384 contribute 384 opacity1code 0 opacity10pc 0
+Witness field 51 particles 0 centres 0 potential 0 labels 0
+Witness condition 51 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 51 id 1 age 0.008333 travel 0.008333 radius 0.0597 meshCm 825.04239 part 2 corner 592668 volumeCm 831.67651 region 1
+Witness opportunity 104 edge 0 target 540023 warning 0.003021 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 105 edge 0 target 540023 warning 0.008384 caller 0 acceptedMove 0 liveOwner 0
+Field frame 52 kind 3 lanes 90 raster 90 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 52 kind 4 lanes 2880 raster 2880 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 52 kind 10 lanes 384 raster 384 contribute 384 opacity1code 0 opacity10pc 0
+Witness frame 52 boundary 106 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 52 id 1 owner 540023 age 0.0250000 travel 0.0083333 worldCm 558.2440 -6.6869 338.4710 velocity 0.2234 -0.0864 0.4109 radiusCm 0.3217 px 956.601 384.380 rPx 1.0083 zCm 1222.95251 centreGapCm 0.00671 frontGapCm -0.30054 bestGapCm -0.30902 mask nan group nan pxS -36.21 -116.37 blocked 0 cut 3 clear 0 chord 0.508064 lanes 384 raster 384 contribute 384 opacity1code 0 opacity10pc 0
+Witness field 52 particles 0 centres 0 potential 0 labels 0
+Witness condition 52 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 52 id 1 age 0.025000 travel 0.008333 radius 0.3217 meshCm 825.25318 part 2 corner 592668 volumeCm 831.89447 region 1
+Witness opportunity 106 edge 0 target 540023 warning 0.016272 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 107 edge 0 target 540023 warning 0.026549 caller 0 acceptedMove 0 liveOwner 0
+Field frame 53 kind 3 lanes 90 raster 90 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 53 kind 4 lanes 2880 raster 2880 contribute 1 opacity1code 0 opacity10pc 0
+Field frame 53 kind 10 lanes 384 raster 384 contribute 366 opacity1code 294 opacity10pc 0
+Witness frame 53 boundary 108 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 53 id 1 owner 540023 age 0.0416667 travel 0.0083333 worldCm 558.7294 -6.8138 339.2896 velocity 0.3130 -0.0728 0.5165 radiusCm 0.7734 px 955.747 382.652 rPx 2.4231 zCm 1223.38013 centreGapCm -0.00745 frontGapCm -0.74609 bestGapCm -0.77054 mask nan group nan pxS -35.36 -143.32 blocked 1 cut 17 clear 2 chord 0.477545 lanes 384 raster 384 contribute 366 opacity1code 294 opacity10pc 0
+Witness field 53 particles 0 centres 0 potential 0 labels 0
+Witness condition 53 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 53 id 1 age 0.041667 travel 0.008333 radius 0.7734 meshCm 825.46816 part 2 corner 592668 volumeCm 832.11963 region 1
+Witness opportunity 108 edge 0 target 540023 warning 0.039080 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 109 edge 0 target 540023 warning 0.053731 caller 0 acceptedMove 0 liveOwner 0
+Field frame 54 kind 3 lanes 99 raster 99 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 54 kind 4 lanes 3168 raster 3168 contribute 1 opacity1code 0 opacity10pc 0
+Field frame 54 kind 10 lanes 384 raster 384 contribute 335 opacity1code 294 opacity10pc 0
+Witness frame 54 boundary 110 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 54 id 1 owner 540023 age 0.0583333 travel 0.0083333 worldCm 559.3513 -6.9191 340.2642 velocity 0.3923 -0.0600 0.6061 radiusCm 1.3942 px 955.112 379.559 rPx 4.3660 zCm 1223.88037 centreGapCm 0.01575 frontGapCm -1.31555 bestGapCm -1.67767 mask nan group nan pxS -34.42 -165.86 blocked 1 cut 53 clear 8 chord 0.597044 lanes 384 raster 384 contribute 335 opacity1code 294 opacity10pc 0
+Witness field 54 particles 0 centres 0 potential 0 labels 0
+Witness condition 54 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 54 id 1 age 0.058333 travel 0.008333 radius 1.3942 meshCm 825.68913 part 2 corner 592668 volumeCm 832.35254 region 1
+Witness opportunity 110 edge 0 target 540023 warning 0.070363 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 111 edge 0 target 540023 warning 0.088842 caller 0 acceptedMove 0 liveOwner 0
+Field frame 55 kind 3 lanes 99 raster 99 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 55 kind 4 lanes 3168 raster 3168 contribute 2 opacity1code 0 opacity10pc 0
+Field frame 55 kind 10 lanes 384 raster 384 contribute 327 opacity1code 293 opacity10pc 0
+Witness frame 55 boundary 112 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 55 id 1 owner 540023 age 0.0750000 travel 0.0083333 worldCm 560.0920 -7.0042 341.3679 velocity 0.4610 -0.0482 0.6796 radiusCm 2.1635 px 951.965 375.959 rPx 6.7709 zCm 1224.35278 centreGapCm -0.03003 frontGapCm -2.09521 bestGapCm -2.80852 mask nan group nan pxS -33.41 -184.00 blocked 0 cut 124 clear 29 chord 0.622425 lanes 384 raster 384 contribute 327 opacity1code 293 opacity10pc 0
+Witness field 55 particles 0 centres 0 potential 0 labels 0
+Witness condition 55 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 55 id 1 age 0.075000 travel 0.008333 radius 2.1635 meshCm 825.91826 part 2 corner 592668 volumeCm 832.59393 region 1
+Witness opportunity 112 edge 0 target 540023 warning 0.109030 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 113 edge 0 target 540023 warning 0.130791 caller 0 acceptedMove 0 liveOwner 0
+Field frame 56 kind 3 lanes 99 raster 99 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 56 kind 4 lanes 3168 raster 3168 contribute 3 opacity1code 0 opacity10pc 0
+Field frame 56 kind 10 lanes 384 raster 384 contribute 323 opacity1code 299 opacity10pc 150
+Witness frame 56 boundary 114 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 56 id 1 owner 540023 age 0.0916667 travel 0.0083333 worldCm 560.9341 -7.0709 342.5745 velocity 0.5191 -0.0373 0.7373 radiusCm 3.0606 px 948.192 372.710 rPx 9.5720 zCm 1224.69385 centreGapCm 0.01318 frontGapCm -2.90698 bestGapCm -6.54246 mask nan group nan pxS -32.38 -197.86 blocked 0 cut 235 clear 65 chord 0.652939 lanes 384 raster 384 contribute 323 opacity1code 299 opacity10pc 150
+Witness field 56 particles 0 centres 0 potential 0 labels 0
+Witness condition 56 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 56 id 1 age 0.091667 travel 0.008333 radius 3.0606 meshCm 826.15738 part 2 corner 592668 volumeCm 832.84430 region 1
+Witness opportunity 114 edge 0 target 540023 warning 0.153989 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 115 edge 0 target 540023 warning 0.178488 caller 0 acceptedMove 0 liveOwner 0
+Field frame 57 kind 3 lanes 99 raster 99 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 57 kind 4 lanes 3168 raster 3168 contribute 3 opacity1code 1 opacity10pc 0
+Field frame 57 kind 10 lanes 384 raster 384 contribute 327 opacity1code 305 opacity10pc 248
+Witness frame 57 boundary 116 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 57 id 1 owner 540023 age 0.1083333 travel 0.0083333 worldCm 561.8600 -7.1206 343.8581 velocity 0.5667 -0.0274 0.7798 radiusCm 4.0650 px 941.258 368.011 rPx 12.7033 zCm 1224.80579 centreGapCm 0.01770 frontGapCm -3.85828 bestGapCm -8.22546 mask nan group nan pxS -31.37 -207.69 blocked 0 cut 372 clear 162 chord 0.698695 lanes 384 raster 384 contribute 327 opacity1code 305 opacity10pc 248
+Witness field 57 particles 0 centres 0 potential 0 labels 0
+Witness condition 57 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 57 id 1 age 0.108333 travel 0.008333 radius 4.0650 meshCm 826.40747 part 2 corner 592668 volumeCm 833.10364 region 1
+Witness opportunity 116 edge 0 target 540023 warning 0.204151 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 117 edge 0 target 540023 warning 0.230844 caller 0 acceptedMove 0 liveOwner 0
+Field frame 58 kind 3 lanes 99 raster 99 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 58 kind 4 lanes 3168 raster 3168 contribute 4 opacity1code 1 opacity10pc 0
+Field frame 58 kind 10 lanes 384 raster 384 contribute 338 opacity1code 319 opacity10pc 274
+Witness frame 58 boundary 118 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 58 id 1 owner 540023 age 0.1250000 travel 0.0083333 worldCm 562.8524 -7.1549 345.1934 velocity 0.6040 -0.0184 0.8072 radiusCm 5.1561 px 932.114 363.631 rPx 16.0990 zCm 1224.59717 centreGapCm 0.01404 frontGapCm -4.89783 bestGapCm -10.67158 mask nan group nan pxS -30.45 -213.51 blocked 0 cut 525 clear 335 chord 0.743592 lanes 384 raster 384 contribute 338 opacity1code 319 opacity10pc 274
+Witness field 58 particles 0 centres 0 potential 0 labels 0
+Witness condition 58 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 58 id 1 age 0.125000 travel 0.008333 radius 5.1561 meshCm 826.66872 part 2 corner 592668 volumeCm 833.37122 region 1
+Witness opportunity 118 edge 0 target 540023 warning 0.258432 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 119 edge 0 target 540023 warning 0.286782 caller 0 acceptedMove 0 liveOwner 0
+Field frame 59 kind 3 lanes 108 raster 108 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 59 kind 4 lanes 3456 raster 3456 contribute 4 opacity1code 1 opacity10pc 0
+Field frame 59 kind 10 lanes 384 raster 384 contribute 344 opacity1code 334 opacity10pc 297
+Witness frame 59 boundary 120 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 59 id 1 owner 540023 age 0.1416667 travel 0.0083333 worldCm 563.8937 -7.1754 346.5568 velocity 0.6309 -0.0104 0.8205 radiusCm 6.3132 px 918.521 357.794 rPx 19.6939 zCm 1223.98425 centreGapCm 0.00232 frontGapCm -6.00476 bestGapCm -12.47449 mask nan group nan pxS -29.63 -215.66 blocked 0 cut 690 clear 594 chord 0.777054 lanes 384 raster 384 contribute 344 opacity1code 334 opacity10pc 297
+Witness field 59 particles 0 centres 0 potential 0 labels 0
+Witness condition 59 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 59 id 1 age 0.141667 travel 0.008333 radius 6.3132 meshCm 826.94033 part 2 corner 592668 volumeCm 833.57391 region 4
+Witness opportunity 120 edge 0 target 540023 warning 0.315760 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 121 edge 0 target 540023 warning 0.345230 caller 0 acceptedMove 0 liveOwner 0
+Field frame 60 kind 3 lanes 108 raster 108 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 60 kind 4 lanes 3456 raster 3456 contribute 6 opacity1code 2 opacity10pc 0
+Field frame 60 kind 10 lanes 384 raster 384 contribute 354 opacity1code 346 opacity10pc 314
+Witness frame 60 boundary 122 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 60 id 1 owner 540023 age 0.1583333 travel 0.0083333 worldCm 565.0383 -7.1790 347.9586 velocity 0.7255 0.0018 0.8565 radiusCm 7.5159 px 902.475 351.350 rPx 23.4222 zCm 1222.95898 centreGapCm 0.00769 frontGapCm -7.13306 bestGapCm -14.08492 mask nan group nan pxS -30.76 -220.61 blocked 0 cut 913 clear 901 chord 0.80387 lanes 384 raster 384 contribute 354 opacity1code 346 opacity10pc 314
+Witness field 60 particles 0 centres 0 potential 0 labels 0
+Witness condition 60 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 60 id 1 age 0.158333 travel 0.008333 radius 7.5159 meshCm 827.01243 part 18 corner 131337 volumeCm 833.11963 region 4
+Witness opportunity 122 edge 0 target 540023 warning 0.375030 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 123 edge 0 target 540023 warning 0.405013 caller 0 acceptedMove 0 liveOwner 0
+Field frame 61 kind 3 lanes 108 raster 108 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 61 kind 4 lanes 3456 raster 3456 contribute 7 opacity1code 2 opacity10pc 0
+Field frame 61 kind 10 lanes 384 raster 384 contribute 365 opacity1code 360 opacity10pc 335
+Witness frame 61 boundary 124 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 61 id 1 owner 540023 age 0.1750000 travel 0.0083333 worldCm 566.4515 -7.1553 349.4569 velocity 0.8862 0.0181 0.9107 radiusCm 8.7434 px 881.950 345.091 rPx 27.2158 zCm 1221.62549 centreGapCm -0.00989 frontGapCm -8.30176 bestGapCm -15.47803 mask nan group nan pxS -34.13 -227.06 blocked 0 cut 1209 clear 1248 chord 0.819949 lanes 384 raster 384 contribute 365 opacity1code 360 opacity10pc 335
+Witness field 61 particles 0 centres 0 potential 0 labels 0
+Witness condition 61 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 61 id 1 age 0.175000 travel 0.008333 radius 8.7434 meshCm 826.80816 part 18 corner 131337 volumeCm 832.80731 region 4
+Witness opportunity 124 edge 0 target 540023 warning 0.435043 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 125 edge 0 target 540023 warning 0.464987 caller 0 acceptedMove 0 liveOwner 0
+Field frame 62 kind 3 lanes 108 raster 108 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 62 kind 4 lanes 3456 raster 3456 contribute 7 opacity1code 3 opacity10pc 0
+Field frame 62 kind 10 lanes 384 raster 384 contribute 369 opacity1code 367 opacity10pc 347
+Witness frame 62 boundary 126 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 62 id 1 owner 540023 age 0.1916667 travel 0.0083333 worldCm 568.0942 -7.1074 351.0110 velocity 1.0160 0.0321 0.9375 radiusCm 9.9752 px 858.459 337.333 rPx 31.0106 zCm 1219.89795 centreGapCm 0.00549 frontGapCm -9.43396 bestGapCm -16.86396 mask nan group nan pxS -37.57 -227.17 blocked 0 cut 1565 clear 1625 chord 0.832281 lanes 384 raster 384 contribute 369 opacity1code 367 opacity10pc 347
+Witness field 62 particles 0 centres 0 potential 0 labels 0
+Witness condition 62 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 62 id 1 age 0.191667 travel 0.008333 radius 9.9752 meshCm 826.76478 part 18 corner 131337 volumeCm 832.62354 region 4
+Witness opportunity 126 edge 0 target 540023 warning 0.494711 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 127 edge 0 target 540023 warning 0.524086 caller 0 acceptedMove 0 liveOwner 0
+Field frame 63 kind 3 lanes 108 raster 108 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 63 kind 4 lanes 3456 raster 3456 contribute 8 opacity1code 5 opacity10pc 0
+Field frame 63 kind 10 lanes 384 raster 384 contribute 377 opacity1code 371 opacity10pc 363
+Witness frame 63 boundary 128 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 63 id 1 owner 540023 age 0.2083333 travel 0.0083333 worldCm 569.9141 -7.0393 352.5772 velocity 1.1145 0.0436 0.9384 radiusCm 11.1907 px 830.076 329.081 rPx 34.7444 zCm 1217.68872 centreGapCm 0.00891 frontGapCm -10.55371 bestGapCm -18.05637 mask nan group nan pxS -41.00 -221.43 blocked 0 cut 2034 clear 1979 chord 0.833679 lanes 384 raster 384 contribute 377 opacity1code 371 opacity10pc 363
+Witness field 63 particles 0 centres 0 potential 0 labels 0
+Witness condition 63 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 63 id 1 age 0.208333 travel 0.008333 radius 11.1907 meshCm 826.85967 part 18 corner 131337 volumeCm 832.54578 region 4
+Witness opportunity 128 edge 0 target 540023 warning 0.552983 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 129 edge 0 target 540023 warning 0.581278 caller 0 acceptedMove 0 liveOwner 0
+Field frame 64 kind 3 lanes 117 raster 117 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 64 kind 4 lanes 3744 raster 3744 contribute 11 opacity1code 5 opacity10pc 0
+Field frame 64 kind 10 lanes 384 raster 384 contribute 380 opacity1code 375 opacity10pc 360
+Witness frame 64 boundary 130 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 64 id 1 owner 540023 age 0.2250000 travel 0.0083333 worldCm 571.8585 -6.9550 354.1156 velocity 1.1813 0.0527 0.9160 radiusCm 12.3693 px 799.609 321.341 rPx 38.3566 zCm 1214.92261 centreGapCm 0.00110 frontGapCm -11.64001 bestGapCm -19.22550 mask nan group nan pxS -44.29 -210.71 blocked 0 cut 2580 clear 2331 chord 0.833621 lanes 384 raster 384 contribute 380 opacity1code 375 opacity10pc 360
+Witness field 64 particles 0 centres 0 potential 0 labels 0
+Witness condition 64 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 64 id 1 age 0.225000 travel 0.008333 radius 12.3693 meshCm 827.07082 part 18 corner 131337 volumeCm 832.55530 region 4
+Witness opportunity 130 edge 0 target 540023 warning 0.608848 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 131 edge 0 target 540023 warning 0.635574 caller 0 acceptedMove 0 liveOwner 0
+Field frame 65 kind 3 lanes 117 raster 117 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 65 kind 4 lanes 3744 raster 3744 contribute 12 opacity1code 5 opacity10pc 0
+Field frame 65 kind 10 lanes 384 raster 384 contribute 380 opacity1code 379 opacity10pc 359
+Witness frame 65 boundary 132 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 65 id 1 owner 540023 age 0.2416667 travel 0.0083333 worldCm 573.8737 -6.8586 355.5899 velocity 1.2157 0.0593 0.8725 radiusCm 13.4904 px 765.462 312.460 rPx 41.7882 zCm 1211.54004 centreGapCm -0.00171 frontGapCm -12.65649 bestGapCm -20.41425 mask nan group nan pxS -47.21 -195.70 blocked 0 cut 3140 clear 2708 chord 0.835194 lanes 384 raster 384 contribute 380 opacity1code 379 opacity10pc 359
+Witness field 65 particles 0 centres 0 potential 0 labels 0
+Witness condition 65 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 65 id 1 age 0.241667 travel 0.008333 radius 13.4904 meshCm 827.26264 part 18 corner 131211 volumeCm 832.63440 region 4
+Witness opportunity 132 edge 0 target 540023 warning 0.661339 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 133 edge 0 target 540023 warning 0.686030 caller 0 acceptedMove 0 liveOwner 0
+Field frame 66 kind 3 lanes 117 raster 117 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 66 kind 4 lanes 3744 raster 3744 contribute 14 opacity1code 7 opacity10pc 0
+Field frame 66 kind 10 lanes 384 raster 384 contribute 377 opacity1code 375 opacity10pc 363
+Witness frame 66 boundary 134 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 66 id 1 owner 540023 age 0.2583334 travel 0.0083333 worldCm 575.9053 -6.7544 356.9688 velocity 1.2174 0.0634 0.8109 radiusCm 14.5334 px 729.498 304.340 rPx 44.9815 zCm 1207.50024 centreGapCm -0.00293 frontGapCm -13.58704 bestGapCm -21.47639 mask nan group nan pxS -49.50 -177.33 blocked 0 cut 3741 clear 3066 chord 0.83481 lanes 384 raster 384 contribute 377 opacity1code 375 opacity10pc 363
+Witness field 66 particles 0 centres 0 potential 0 labels 0
+Witness condition 66 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 66 id 1 age 0.258333 travel 0.008333 radius 14.5334 meshCm 827.48031 part 18 corner 131211 volumeCm 832.76666 region 4
+Witness opportunity 134 edge 0 target 540023 warning 0.709534 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 135 edge 0 target 540023 warning 0.731743 caller 0 acceptedMove 0 liveOwner 0
+Field frame 67 kind 3 lanes 117 raster 117 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 67 kind 4 lanes 3744 raster 3744 contribute 22 opacity1code 9 opacity10pc 0
+Field frame 67 kind 10 lanes 384 raster 384 contribute 375 opacity1code 373 opacity10pc 359
+Witness frame 67 boundary 136 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 67 id 1 owner 540023 age 0.2750000 travel 0.0083333 worldCm 577.8983 -6.6466 358.2250 velocity 1.1858 0.0649 0.7335 radiusCm 15.4776 px 690.343 295.331 rPx 47.8789 zCm 1202.78491 centreGapCm -0.00500 frontGapCm -14.41516 bestGapCm -28.73263 mask nan group nan pxS -50.84 -156.24 blocked 0 cut 4391 clear 3337 chord 0.832652 lanes 384 raster 384 contribute 375 opacity1code 373 opacity10pc 359
+Witness field 67 particles 0 centres 0 potential 0 labels 0
+Witness condition 67 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 67 id 1 age 0.275000 travel 0.008333 radius 15.4776 meshCm 827.74762 part 18 corner 131211 volumeCm 832.93555 region 4
+Witness opportunity 136 edge 0 target 540023 warning 0.752550 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 137 edge 0 target 540023 warning 0.771853 caller 0 acceptedMove 0 liveOwner 0
+Field frame 68 kind 3 lanes 117 raster 117 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 68 kind 4 lanes 3744 raster 3744 contribute 3 opacity1code 1 opacity10pc 0
+Field frame 68 kind 10 lanes 384 raster 384 contribute 375 opacity1code 372 opacity10pc 358
+Witness frame 68 boundary 138 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 68 id 1 owner 540023 age 0.2916667 travel 0.0083333 worldCm 579.7968 -6.5396 359.3354 velocity 1.1207 0.0638 0.6429 radiusCm 16.3026 px 650.805 286.449 rPx 50.4233 zCm 1197.40039 centreGapCm -0.00439 frontGapCm -15.11914 bestGapCm -30.59591 mask nan group nan pxS -50.84 -133.13 blocked 0 cut 5084 clear 3538 chord 0.830622 lanes 384 raster 384 contribute 375 opacity1code 372 opacity10pc 358
+Witness field 68 particles 0 centres 0 potential 0 labels 0
+Witness condition 68 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 68 id 1 age 0.291667 travel 0.008333 radius 16.3026 meshCm 828.04277 part 18 corner 131211 volumeCm 833.12286 region 4
+Witness opportunity 138 edge 0 target 540023 warning 0.789549 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 139 edge 0 target 540023 warning 0.805537 caller 0 acceptedMove 0 liveOwner 0
+Field frame 69 kind 3 lanes 126 raster 126 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 69 kind 4 lanes 4032 raster 4032 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 69 kind 10 lanes 384 raster 384 contribute 371 opacity1code 368 opacity10pc 357
+Witness frame 69 boundary 140 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 69 id 1 owner 540023 age 0.3083333 travel 0.0083333 worldCm 581.5446 -6.4378 360.2803 velocity 1.0217 0.0600 0.5407 radiusCm 16.9876 px 609.624 278.712 rPx 52.5562 zCm 1191.38147 centreGapCm -0.00134 frontGapCm -15.68188 bestGapCm -33.30923 mask nan group nan pxS -49.11 -108.39 blocked 0 cut 5729 clear 3666 chord 0.828711 lanes 384 raster 384 contribute 371 opacity1code 368 opacity10pc 357
+Witness field 69 particles 0 centres 0 potential 0 labels 0
+Witness condition 69 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 69 id 1 age 0.308333 travel 0.008333 radius 16.9876 meshCm 828.34247 part 18 corner 131211 volumeCm 833.30939 region 4
+Witness opportunity 140 edge 0 target 540023 warning 0.819719 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 141 edge 0 target 540023 warning 0.831998 caller 0 acceptedMove 0 liveOwner 0
+Field frame 70 kind 3 lanes 126 raster 126 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 70 kind 4 lanes 4032 raster 4032 contribute 10 opacity1code 3 opacity10pc 0
+Field frame 70 kind 10 lanes 384 raster 384 contribute 369 opacity1code 364 opacity10pc 357
+Witness frame 70 boundary 142 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 70 id 1 owner 540023 age 0.3250000 travel 0.0083333 worldCm 583.0850 -6.3455 361.0431 velocity 0.8889 0.0536 0.4292 radiusCm 17.5122 px 568.954 270.471 rPx 54.2179 zCm 1184.79065 centreGapCm -0.00549 frontGapCm -16.09656 bestGapCm -33.73933 mask nan group nan pxS -45.25 -82.50 blocked 0 cut 6262 clear 3785 chord 0.825265 lanes 384 raster 384 contribute 369 opacity1code 364 opacity10pc 357
+Witness field 70 particles 0 centres 0 potential 0 labels 0
+Witness condition 70 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 70 id 1 age 0.325000 travel 0.008333 radius 17.5122 meshCm 828.62186 part 18 corner 131211 volumeCm 833.47363 region 4
+Witness opportunity 142 edge 0 target 540023 warning 0.842276 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 143 edge 0 target 540023 warning 0.850456 caller 0 acceptedMove 0 liveOwner 0
+Field frame 71 kind 3 lanes 126 raster 126 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 71 kind 4 lanes 4032 raster 4032 contribute 32 opacity1code 21 opacity10pc 0
+Field frame 71 kind 10 lanes 384 raster 384 contribute 368 opacity1code 364 opacity10pc 357
+Witness frame 71 boundary 144 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 71 id 1 owner 540023 age 0.3416667 travel 0.0083333 worldCm 584.3611 -6.2673 361.6078 velocity 0.7218 0.0445 0.3080 radiusCm 17.8557 px 527.427 262.751 rPx 55.3461 zCm 1177.71936 centreGapCm -0.00732 frontGapCm -16.33789 bestGapCm -34.61541 mask nan group nan pxS -38.82 -55.27 blocked 0 cut 6627 clear 3894 chord 0.823637 lanes 384 raster 384 contribute 368 opacity1code 364 opacity10pc 357
+Witness field 71 particles 0 centres 0 potential 0 labels 0
+Witness condition 71 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 71 id 1 age 0.341667 travel 0.008333 radius 17.8557 meshCm 828.85347 part 18 corner 131211 volumeCm 833.59131 region 4
+Witness opportunity 144 edge 0 target 540023 warning 0.856441 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 145 edge 0 target 540023 warning 0.860133 caller 0 acceptedMove 0 liveOwner 0
+Field frame 72 kind 3 lanes 126 raster 126 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 72 kind 4 lanes 4032 raster 4032 contribute 38 opacity1code 24 opacity10pc 0
+Field frame 72 kind 10 lanes 384 raster 384 contribute 366 opacity1code 364 opacity10pc 354
+Witness frame 72 boundary 146 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 72 id 1 owner 540023 age 0.3583333 travel 0.0083333 worldCm 585.3162 -6.2076 361.9596 velocity 0.5205 0.0327 0.1780 radiusCm 17.9974 px 488.326 256.578 rPx 55.8759 zCm 1170.28638 centreGapCm -0.00562 frontGapCm -16.38965 bestGapCm -34.96224 mask nan group nan pxS -29.44 -26.72 blocked 0 cut 6799 clear 3980 chord 0.823475 lanes 384 raster 384 contribute 366 opacity1code 364 opacity10pc 354
+Witness field 72 particles 0 centres 0 potential 0 labels 0
+Witness condition 72 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 72 id 1 age 0.358333 travel 0.008333 radius 17.9974 meshCm 828.91442 part 18 corner 128883 volumeCm 833.63599 region 4
+Witness opportunity 146 edge 0 target 540023 warning 0.861433 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 147 edge 0 target 540023 warning 0.860878 caller 0 acceptedMove 0 liveOwner 0
+Field frame 73 kind 3 lanes 126 raster 126 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 73 kind 4 lanes 4032 raster 4032 contribute 40 opacity1code 26 opacity10pc 0
+Field frame 73 kind 10 lanes 384 raster 384 contribute 365 opacity1code 361 opacity10pc 353
+Witness frame 73 boundary 148 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 73 id 1 owner 540023 age 0.3750000 travel 0.0083333 worldCm 585.9636 -6.1650 362.1428 velocity 0.3561 0.0238 0.0991 radiusCm 18.0000 px 450.421 250.169 rPx 55.9950 zCm 1162.69446 centreGapCm -0.00171 frontGapCm -16.31396 bestGapCm -35.20750 mask nan group nan pxS -20.79 -11.56 blocked 0 cut 6895 clear 3960 chord 0.821638 lanes 384 raster 384 contribute 365 opacity1code 361 opacity10pc 353
+Witness field 73 particles 0 centres 0 potential 0 labels 0
+Witness condition 73 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 73 id 1 age 0.375000 travel 0.008333 radius 18.0000 meshCm 828.87676 part 18 corner 128886 volumeCm 833.58014 region 4
+Witness opportunity 148 edge 0 target 540023 warning 0.860292 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 149 edge 0 target 540023 warning 0.859805 caller 0 acceptedMove 0 liveOwner 0
+Field frame 74 kind 3 lanes 135 raster 135 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 74 kind 4 lanes 4320 raster 4320 contribute 45 opacity1code 29 opacity10pc 0
+Field frame 74 kind 10 lanes 384 raster 384 contribute 363 opacity1code 359 opacity10pc 351
+Witness frame 74 boundary 150 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 74 id 1 owner 540023 age 0.3916667 travel 0.0083333 worldCm 586.3831 -6.1370 362.2585 velocity 0.2150 0.0144 0.0590 radiusCm 18.0000 px 415.729 245.136 rPx 56.1190 zCm 1155.19580 centreGapCm -0.00464 frontGapCm -16.24597 bestGapCm -35.28698 mask nan group nan pxS -13.21 -6.97 blocked 0 cut 6912 clear 4055 chord 0.823273 lanes 384 raster 384 contribute 363 opacity1code 359 opacity10pc 351
+Witness field 74 particles 0 centres 0 potential 0 labels 0
+Witness condition 74 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 74 id 1 age 0.391667 travel 0.008333 radius 18.0000 meshCm 828.71336 part 18 corner 128886 volumeCm 833.39642 region 4
+Witness opportunity 150 edge 0 target 540023 warning 0.859423 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 151 edge 0 target 540023 warning 0.859155 caller 0 acceptedMove 0 liveOwner 0
+Field frame 75 kind 3 lanes 135 raster 135 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 75 kind 4 lanes 4320 raster 4320 contribute 55 opacity1code 30 opacity10pc 0
+Field frame 75 kind 10 lanes 384 raster 384 contribute 364 opacity1code 359 opacity10pc 346
+Witness frame 75 boundary 152 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 75 id 1 owner 540023 age 0.4083334 travel 0.0083333 worldCm 586.5381 -6.1266 362.3010 velocity 0.0504 0.0034 0.0138 radiusCm 18.0000 px 382.788 239.761 rPx 56.2535 zCm 1147.90137 centreGapCm -0.00281 frontGapCm -16.17773 bestGapCm -35.28983 mask nan group nan pxS -3.24 -1.69 blocked 0 cut 7039 clear 4026 chord 0.820734 lanes 384 raster 384 contribute 364 opacity1code 359 opacity10pc 346
+Witness field 75 particles 0 centres 0 potential 0 labels 0
+Witness condition 75 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 75 id 1 age 0.408333 travel 0.008333 radius 18.0000 meshCm 828.37854 part 18 corner 128886 volumeCm 833.04089 region 4
+Witness opportunity 152 edge 0 target 540023 warning 0.859008 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 153 edge 0 target 540023 warning 0.858936 caller 0 acceptedMove 0 liveOwner 0
+Field frame 76 kind 3 lanes 135 raster 135 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 76 kind 4 lanes 4320 raster 4320 contribute 58 opacity1code 31 opacity10pc 0
+Field frame 76 kind 10 lanes 384 raster 384 contribute 363 opacity1code 360 opacity10pc 342
+Witness frame 76 boundary 154 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 76 id 1 owner 540023 age 0.4250000 travel 0.0000000 worldCm 586.5383 -6.1266 362.3010 velocity 0.0000 0.0000 0.0000 radiusCm 18.0000 px 353.946 234.919 rPx 56.3906 zCm 1140.99182 centreGapCm -0.00049 frontGapCm -16.11414 bestGapCm -35.35495 mask nan group nan pxS 0.00 -0.00 blocked 0 cut 7043 clear 4123 chord 0.822957 lanes 384 raster 384 contribute 363 opacity1code 360 opacity10pc 342
+Witness field 76 particles 0 centres 0 potential 0 labels 0
+Witness condition 76 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 76 id 1 age 0.425000 travel 0.000000 radius 18.0000 meshCm 827.97431 part 18 corner 128886 volumeCm 832.61725 region 4
+Witness opportunity 154 edge 0 target 540023 warning 0.858872 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 155 edge 0 target 540023 warning 0.858815 caller 0 acceptedMove 0 liveOwner 0
+Field frame 77 kind 3 lanes 135 raster 135 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 77 kind 4 lanes 4320 raster 4092 contribute 66 opacity1code 38 opacity10pc 0
+Field frame 77 kind 10 lanes 384 raster 384 contribute 360 opacity1code 353 opacity10pc 339
+Witness frame 77 boundary 156 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 77 id 1 owner 540023 age 0.4416667 travel 0.0000000 worldCm 586.5383 -6.1266 362.3010 velocity 0.0000 0.0000 0.0000 radiusCm 18.0000 px 327.233 231.443 rPx 56.5216 zCm 1134.64124 centreGapCm -0.00244 frontGapCm -16.05994 bestGapCm -35.41189 mask nan group nan pxS 0.00 -0.00 blocked 0 cut 7098 clear 4156 chord 0.822799 lanes 384 raster 384 contribute 360 opacity1code 353 opacity10pc 339
+Witness field 77 particles 0 centres 0 potential 0 labels 0
+Witness condition 77 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 77 id 1 age 0.441667 travel 0.000000 radius 18.0000 meshCm 827.64758 part 18 corner 128886 volumeCm 832.27307 region 4
+Witness opportunity 156 edge 0 target 540023 warning 0.858764 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 157 edge 0 target 540023 warning 0.858719 caller 0 acceptedMove 0 liveOwner 0
+Field frame 78 kind 3 lanes 135 raster 135 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 78 kind 4 lanes 4320 raster 3716 contribute 71 opacity1code 43 opacity10pc 0
+Field frame 78 kind 10 lanes 384 raster 384 contribute 358 opacity1code 355 opacity10pc 335
+Witness frame 78 boundary 158 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 78 id 1 owner 540023 age 0.4583333 travel 0.0000000 worldCm 586.5383 -6.1266 362.3010 velocity 0.0000 0.0000 0.0000 radiusCm 18.0000 px 304.057 227.530 rPx 56.6449 zCm 1128.86548 centreGapCm -0.00525 frontGapCm -16.01184 bestGapCm -35.40275 mask nan group nan pxS 0.00 -0.00 blocked 0 cut 7162 clear 4186 chord 0.822497 lanes 384 raster 384 contribute 358 opacity1code 355 opacity10pc 335
+Witness field 78 particles 0 centres 0 potential 0 labels 0
+Witness condition 78 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 78 id 1 age 0.458333 travel 0.000000 radius 18.0000 meshCm 827.38554 part 18 corner 128886 volumeCm 831.99585 region 4
+Witness opportunity 158 edge 0 target 540023 warning 0.858678 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 159 edge 0 target 540023 warning 0.858642 caller 0 acceptedMove 0 liveOwner 0
+Field frame 79 kind 3 lanes 144 raster 144 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 79 kind 4 lanes 4608 raster 3760 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 79 kind 10 lanes 384 raster 384 contribute 360 opacity1code 352 opacity10pc 329
+Witness frame 79 boundary 160 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 79 id 1 owner 540023 age 0.4750000 travel 0.0083333 worldCm 586.5321 -6.1266 362.3010 velocity -0.0074 0.0000 0.0000 radiusCm 18.0000 px 282.208 224.037 rPx 56.7595 zCm 1123.65515 centreGapCm -0.00818 frontGapCm -15.96899 bestGapCm -35.41660 mask nan group nan pxS 0.70 -0.35 blocked 0 cut 7178 clear 4247 chord 0.823919 lanes 384 raster 384 contribute 360 opacity1code 352 opacity10pc 329
+Witness field 79 particles 0 centres 0 potential 0 labels 0
+Witness condition 79 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 79 id 1 age 0.475000 travel 0.008333 radius 18.0000 meshCm 827.17073 part 18 corner 128886 volumeCm 831.76831 region 4
+Witness opportunity 160 edge 0 target 540023 warning 0.858619 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 161 edge 0 target 540023 warning 0.858651 caller 0 acceptedMove 0 liveOwner 0
+Field frame 80 kind 3 lanes 129 raster 121 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 80 kind 4 lanes 4160 raster 3117 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 80 kind 10 lanes 384 raster 384 contribute 356 opacity1code 352 opacity10pc 329
+Witness frame 80 boundary 162 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 80 id 1 owner 540023 age 0.4916667 travel 0.0083333 worldCm 586.3851 -6.1266 362.3010 velocity -0.1277 0.0000 0.0000 radiusCm 18.0000 px 264.194 221.754 rPx 56.8700 zCm 1118.88916 centreGapCm -0.00146 frontGapCm -15.92163 bestGapCm -35.45862 mask nan group nan pxS 12.32 -6.05 blocked 0 cut 7273 clear 4224 chord 0.82171 lanes 384 raster 384 contribute 356 opacity1code 352 opacity10pc 329
+Witness field 80 particles 0 centres 0 potential 0 labels 0
+Witness condition 80 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 80 id 1 age 0.491667 travel 0.008333 radius 18.0000 meshCm 826.86387 part 18 corner 128886 volumeCm 831.45074 region 4
+Witness opportunity 162 edge 0 target 540023 warning 0.858786 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 163 edge 0 target 540023 warning 0.859065 caller 0 acceptedMove 0 liveOwner 0
+Field frame 81 kind 3 lanes 127 raster 118 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 81 kind 4 lanes 3360 raster 3073 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 81 kind 10 lanes 384 raster 384 contribute 354 opacity1code 351 opacity10pc 325
+Witness frame 81 boundary 164 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 81 id 1 owner 540023 age 0.5083334 travel 0.0083333 worldCm 585.8567 -6.1266 362.3041 velocity -0.3924 0.0000 0.0037 radiusCm 18.0000 px 248.111 218.743 rPx 56.9853 zCm 1114.35803 centreGapCm -0.00415 frontGapCm -15.88867 bestGapCm -35.32564 mask nan group nan pxS 38.46 -19.63 blocked 0 cut 7280 clear 4281 chord 0.823251 lanes 384 raster 384 contribute 354 opacity1code 351 opacity10pc 325
+Witness field 81 particles 0 centres 0 potential 0 labels 0
+Witness condition 81 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 81 id 1 age 0.508333 travel 0.008333 radius 18.0000 meshCm 826.22647 part 18 corner 128886 volumeCm 830.80487 region 4
+Witness opportunity 164 edge 0 target 540023 warning 0.859533 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 165 edge 0 target 540023 warning 0.860263 caller 0 acceptedMove 0 liveOwner 0
+Field frame 82 kind 3 lanes 119 raster 115 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 82 kind 4 lanes 3232 raster 3072 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 82 kind 10 lanes 384 raster 384 contribute 349 opacity1code 342 opacity10pc 318
+Witness frame 82 boundary 166 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 82 id 1 owner 540023 age 0.5250000 travel 0.0083333 worldCm 584.6296 -6.1266 362.4021 velocity -0.8624 0.0000 0.0792 radiusCm 18.0000 px 235.495 216.306 rPx 57.1181 zCm 1109.78589 centreGapCm 0.00024 frontGapCm -15.85352 bestGapCm -35.51812 mask nan group nan pxS 85.39 -65.72 blocked 0 cut 7325 clear 4309 chord 0.823385 lanes 384 raster 384 contribute 349 opacity1code 342 opacity10pc 318
+Witness field 82 particles 0 centres 0 potential 0 labels 0
+Witness condition 82 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 82 id 1 age 0.525000 travel 0.008333 radius 18.0000 meshCm 824.97213 part 18 corner 128886 volumeCm 829.54388 region 4
+Witness opportunity 166 edge 0 target 540023 warning 0.861294 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 167 edge 0 target 540023 warning 0.862652 caller 0 acceptedMove 0 liveOwner 0
+Field frame 83 kind 3 lanes 119 raster 115 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 83 kind 4 lanes 3104 raster 3072 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 83 kind 10 lanes 384 raster 384 contribute 343 opacity1code 336 opacity10pc 314
+Witness frame 83 boundary 168 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 83 id 1 owner 540023 age 0.5416667 travel 0.0083333 worldCm 582.4861 -6.1266 362.6317 velocity -1.4342 0.0000 0.1569 radiusCm 18.0000 px 224.470 212.404 rPx 57.2774 zCm 1104.96802 centreGapCm 0.00220 frontGapCm -15.82556 bestGapCm -35.48925 mask nan group nan pxS 143.99 -117.33 blocked 0 cut 7380 clear 4347 chord 0.823046 lanes 384 raster 384 contribute 343 opacity1code 336 opacity10pc 314
+Witness field 83 particles 0 centres 0 potential 0 labels 0
+Witness condition 83 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 83 id 1 age 0.541667 travel 0.008333 radius 18.0000 meshCm 822.89599 part 18 corner 128886 volumeCm 827.46295 region 4
+Witness opportunity 168 edge 0 target 540023 warning 0.864359 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 169 edge 0 target 540023 warning 0.866432 caller 0 acceptedMove 0 liveOwner 0
+Field frame 84 kind 3 lanes 124 raster 119 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 84 kind 4 lanes 3264 raster 3264 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 84 kind 10 lanes 384 raster 384 contribute 344 opacity1code 336 opacity10pc 310
+Witness frame 84 boundary 170 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 84 id 1 owner 540023 age 0.5583333 travel 0.0083333 worldCm 579.2945 -6.1238 362.9836 velocity -2.0807 0.0034 0.2286 radiusCm 18.0000 px 217.207 207.855 rPx 57.4692 zCm 1099.76074 centreGapCm -0.00232 frontGapCm -15.80835 bestGapCm -35.56032 mask nan group nan pxS 213.20 -170.63 blocked 0 cut 7421 clear 4405 chord 0.823621 lanes 384 raster 384 contribute 344 opacity1code 336 opacity10pc 310
+Witness field 84 particles 0 centres 0 potential 0 labels 0
+Witness condition 84 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 84 id 1 age 0.558333 travel 0.008333 radius 18.0000 meshCm 819.86405 part 18 corner 128886 volumeCm 824.42749 region 4
+Witness opportunity 170 edge 0 target 540023 warning 0.868884 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 171 edge 0 target 540023 warning 0.871733 caller 0 acceptedMove 0 liveOwner 0
+Field frame 85 kind 3 lanes 122 raster 118 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 85 kind 4 lanes 3264 raster 3264 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 85 kind 10 lanes 384 raster 384 contribute 346 opacity1code 337 opacity10pc 310
+Witness frame 85 boundary 172 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 85 id 1 owner 540023 age 0.5750000 travel 0.0083333 worldCm 574.9417 -5.9346 363.4217 velocity -2.7930 0.1570 0.2728 radiusCm 18.0000 px 212.347 203.641 rPx 57.6930 zCm 1094.15405 centreGapCm 0.00476 frontGapCm -15.78503 bestGapCm -35.60313 mask nan group nan pxS 342.90 -212.11 blocked 0 cut 7508 clear 4421 chord 0.822602 lanes 384 raster 384 contribute 346 opacity1code 337 opacity10pc 310
+Witness field 85 particles 0 centres 0 potential 0 labels 0
+Witness condition 85 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 85 id 1 age 0.575000 travel 0.008333 radius 18.0000 meshCm 815.75623 part 18 corner 128886 volumeCm 820.31683 region 4
+Witness opportunity 172 edge 0 target 540023 warning 0.874985 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 173 edge 0 target 540023 warning 0.878635 caller 0 acceptedMove 0 liveOwner 0
+Field frame 86 kind 3 lanes 121 raster 116 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 86 kind 4 lanes 3264 raster 3264 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 86 kind 10 lanes 384 raster 384 contribute 345 opacity1code 334 opacity10pc 312
+Witness frame 86 boundary 174 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 86 id 1 owner 540023 age 0.5916667 travel 0.0083333 worldCm 569.3513 -5.4699 363.9233 velocity -3.5435 0.3180 0.3101 radiusCm 18.0000 px 211.566 198.017 rPx 57.9500 zCm 1088.09961 centreGapCm 0.00269 frontGapCm -15.77625 bestGapCm -35.97701 mask nan group nan pxS 482.41 -253.29 blocked 0 cut 7563 clear 4487 chord 0.823117 lanes 384 raster 384 contribute 345 opacity1code 334 opacity10pc 312
+Witness field 86 particles 0 centres 0 potential 0 labels 0
+Witness condition 86 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 86 id 1 age 0.591667 travel 0.008333 radius 18.0000 meshCm 810.49170 part 18 corner 128886 volumeCm 815.04938 region 4
+Witness opportunity 174 edge 0 target 540023 warning 0.882677 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 175 edge 0 target 540023 warning 0.887112 caller 0 acceptedMove 0 liveOwner 0
+Field frame 87 kind 3 lanes 121 raster 116 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 87 kind 4 lanes 3328 raster 3264 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 87 kind 10 lanes 384 raster 384 contribute 352 opacity1code 333 opacity10pc 313
+Witness frame 87 boundary 176 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 87 id 1 owner 540023 age 0.6083333 travel 0.0083333 worldCm 562.4541 -4.7118 364.4223 velocity -4.3402 0.5029 0.2908 radiusCm 18.0000 px 212.746 192.014 rPx 58.2440 zCm 1081.50781 centreGapCm 0.00854 frontGapCm -15.76514 bestGapCm -36.44884 mask nan group nan pxS 639.46 -277.68 blocked 0 cut 7601 clear 4566 chord 0.823768 lanes 384 raster 384 contribute 352 opacity1code 333 opacity10pc 313
+Witness field 87 particles 0 centres 0 potential 0 labels 0
+Witness condition 87 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 87 id 1 age 0.608333 travel 0.008333 radius 18.0000 meshCm 803.98417 part 18 corner 128886 volumeCm 808.53845 region 4
+Witness opportunity 176 edge 0 target 540023 warning 0.891936 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 177 edge 0 target 540023 warning 0.897122 caller 0 acceptedMove 0 liveOwner 0
+Field frame 88 kind 3 lanes 123 raster 115 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 88 kind 4 lanes 3808 raster 3264 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 88 kind 10 lanes 384 raster 384 contribute 353 opacity1code 339 opacity10pc 308
+Witness frame 88 boundary 178 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 88 id 1 owner 540023 age 0.6250001 travel 0.0083333 worldCm 554.2074 -3.6499 364.8698 velocity -5.1513 0.6801 0.2616 radiusCm 18.0000 px 218.375 186.625 rPx 58.5784 zCm 1074.30615 centreGapCm 0.00867 frontGapCm -15.76501 bestGapCm -4880.16650 mask nan group nan pxS 800.32 -300.38 blocked 0 cut 7691 clear 4620 chord 0.822827 lanes 384 raster 384 contribute 353 opacity1code 339 opacity10pc 308
+Witness field 88 particles 0 centres 0 potential 0 labels 0
+Witness condition 88 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 88 id 1 age 0.625000 travel 0.008333 radius 18.0000 meshCm 796.17914 part 18 corner 128886 volumeCm 800.72913 region 4
+Witness opportunity 178 edge 0 target 540023 warning 0.902642 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 179 edge 0 target 540023 warning 0.908564 caller 0 acceptedMove 0 liveOwner 0
+Field frame 89 kind 3 lanes 143 raster 124 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 89 kind 4 lanes 4032 raster 3697 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 89 kind 10 lanes 384 raster 384 contribute 353 opacity1code 344 opacity10pc 313
+Witness frame 89 boundary 180 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 89 id 1 owner 540023 age 0.6416667 travel 0.0083333 worldCm 544.3533 -2.3300 365.2036 velocity -6.1762 0.8273 0.1770 radiusCm 18.0000 px 226.524 180.093 rPx 58.9672 zCm 1066.23413 centreGapCm 0.00525 frontGapCm -15.77368 bestGapCm -3184.69824 mask nan group nan pxS 981.25 -317.03 blocked 0 cut 7768 clear 4699 chord 0.822409 lanes 384 raster 384 contribute 353 opacity1code 344 opacity10pc 313
+Witness field 89 particles 0 centres 0 potential 0 labels 0
+Witness condition 89 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 89 id 1 age 0.641667 travel 0.008333 radius 18.0000 meshCm 786.81263 part 18 corner 128886 volumeCm 791.35748 region 4
+Witness opportunity 180 edge 0 target 540023 warning 0.914877 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 181 edge 0 target 540023 warning 0.386278 caller 0 acceptedMove 0 liveOwner 0
+Field frame 90 kind 3 lanes 143 raster 135 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 90 kind 4 lanes 4032 raster 4031 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 90 kind 10 lanes 384 raster 384 contribute 342 opacity1code 328 opacity10pc 285
+Witness frame 90 boundary 182 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 90 id 1 owner 540023 age 0.6583334 travel 0.0083333 worldCm 529.8204 -1.6347 362.3409 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 241.478 182.873 rPx 59.5478 zCm 1055.17102 centreGapCm 0.39807 frontGapCm -15.40479 bestGapCm -3137.36353 mask nan group nan pxS 1091.11 473.74 blocked 0 cut 8372 clear 4323 chord 0.795117 lanes 384 raster 384 contribute 342 opacity1code 328 opacity10pc 285
+Witness field 90 particles 0 centres 0 potential 0 labels 0
+Witness condition 90 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 90 id 1 age 0.658333 travel 0.008333 radius 18.0000 meshCm 772.05026 part 18 corner 128886 volumeCm 776.59076 region 4
+Witness opportunity 182 edge 0 target 540023 warning 0.398543 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 183 edge 0 target 540023 warning 0.410785 caller 0 acceptedMove 0 liveOwner 0
+Field frame 91 kind 3 lanes 141 raster 128 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 91 kind 4 lanes 4032 raster 3506 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 91 kind 10 lanes 384 raster 384 contribute 221 opacity1code 196 opacity10pc 169
+Witness frame 91 boundary 184 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 91 id 1 owner 540023 age 0.6750000 travel 0.0250000 worldCm 514.6482 -1.5650 357.8138 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 266.861 191.513 rPx 60.1008 zCm 1046.55310 centreGapCm 3.62305 frontGapCm -12.23511 bestGapCm -35.11158 mask nan group nan pxS 1104.49 480.25 blocked 1 cut 11547 clear 1337 chord 0.560151 lanes 384 raster 384 contribute 221 opacity1code 196 opacity10pc 169
+Witness field 91 particles 0 centres 0 potential 0 labels 0
+Witness condition 91 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 91 id 1 age 0.675000 travel 0.025000 radius 18.0000 meshCm 756.24108 part 18 corner 128886 volumeCm 760.78357 region 4
+Witness opportunity 184 edge 0 target 540023 warning 0.422981 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 185 edge 0 target 540023 warning 0.435106 caller 0 acceptedMove 0 liveOwner 0
+Field frame 92 kind 3 lanes 130 raster 125 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 92 kind 4 lanes 3456 raster 3456 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 92 kind 10 lanes 384 raster 384 contribute 34 opacity1code 33 opacity10pc 24
+Witness frame 92 boundary 186 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 92 id 1 owner 540023 age 0.6916667 travel 0.0416667 worldCm 499.4760 -1.4954 353.2868 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 302.308 201.346 rPx 60.6117 zCm 1040.08862 centreGapCm 10.56592 frontGapCm -5.36719 bestGapCm -17.61963 mask nan group nan pxS 1107.84 483.26 blocked 4265 cut 8774 clear 3 chord 0.124948 lanes 384 raster 384 contribute 34 opacity1code 33 opacity10pc 24
+Witness field 92 particles 0 centres 0 potential 0 labels 0
+Witness condition 92 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 92 id 1 age 0.691667 travel 0.041667 radius 18.0000 meshCm 740.46841 part 18 corner 128886 volumeCm 745.01721 region 4
+Witness opportunity 186 edge 0 target 540023 warning 0.447130 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 187 edge 0 target 540023 warning 0.459022 caller 0 acceptedMove 0 liveOwner 0
+Field frame 93 kind 3 lanes 133 raster 128 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 93 kind 4 lanes 3456 raster 3456 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 93 kind 10 lanes 384 raster 384 contribute 3 opacity1code 3 opacity10pc 3
+Witness frame 93 boundary 188 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 93 id 1 owner 540023 age 0.7083334 travel 0.0583333 worldCm 484.3038 -1.4258 348.7598 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 341.450 212.613 rPx 61.1150 zCm 1034.54590 centreGapCm 21.87952 frontGapCm 5.86255 bestGapCm -0.63863 mask nan group nan pxS 1105.92 484.45 blocked 13173 cut 7 clear 0 chord 1.08207e-05 lanes 384 raster 384 contribute 3 opacity1code 3 opacity10pc 3
+Witness field 93 particles 0 centres 0 potential 0 labels 0
+Witness condition 93 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 93 id 1 age 0.708333 travel 0.058333 radius 18.0000 meshCm 724.73436 part 18 corner 128886 volumeCm 729.29285 region 4
+Witness opportunity 188 edge 0 target 540023 warning 0.470752 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 189 edge 0 target 540023 warning 0.482288 caller 0 acceptedMove 0 liveOwner 0
+Field frame 94 kind 3 lanes 146 raster 137 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 94 kind 4 lanes 3872 raster 3648 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 94 kind 10 lanes 384 raster 384 contribute 17 opacity1code 14 opacity10pc 12
+Witness frame 94 boundary 190 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 94 id 1 owner 540023 age 0.7250000 travel 0.0750000 worldCm 469.1316 -1.3561 344.2328 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 382.754 223.125 rPx 61.6334 zCm 1029.11206 centreGapCm 33.79388 frontGapCm 17.69116 bestGapCm -4974.19922 mask nan group nan pxS 1102.13 485.02 blocked 13142 cut 8 clear 193 chord 0.0066915 lanes 384 raster 384 contribute 17 opacity1code 14 opacity10pc 12
+Witness field 94 particles 0 centres 0 potential 0 labels 0
+Witness condition 94 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 94 id 1 age 0.725000 travel 0.075000 radius 18.0000 meshCm 709.03749 part 18 corner 128886 volumeCm 713.60748 region 4
+Witness opportunity 190 edge 0 target 540023 warning 0.493597 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 191 edge 0 target 540023 warning 0.504649 caller 0 acceptedMove 0 liveOwner 0
+Field frame 95 kind 3 lanes 153 raster 143 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 95 kind 4 lanes 4768 raster 3694 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 95 kind 10 lanes 384 raster 384 contribute 51 opacity1code 45 opacity10pc 40
+Witness frame 95 boundary 192 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 95 id 1 owner 540023 age 0.7416667 travel 0.0916667 worldCm 453.9594 -1.2865 339.7057 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 422.191 233.522 rPx 62.1802 zCm 1023.28876 centreGapCm 46.19434 frontGapCm 30.00848 bestGapCm -5036.60938 mask nan group nan pxS 1098.79 485.80 blocked 12357 cut 0 clear 1164 chord 0.0530597 lanes 384 raster 384 contribute 51 opacity1code 45 opacity10pc 40
+Witness field 95 particles 0 centres 0 potential 0 labels 0
+Witness condition 95 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 95 id 1 age 0.741667 travel 0.091667 radius 18.0000 meshCm 693.37308 part 18 corner 128886 volumeCm 697.95538 region 4
+Witness opportunity 192 edge 0 target 540023 warning 0.515412 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 193 edge 0 target 540023 warning 0.525854 caller 0 acceptedMove 0 liveOwner 0
+Field frame 96 kind 3 lanes 171 raster 171 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 96 kind 4 lanes 5472 raster 4442 contribute 76 opacity1code 36 opacity10pc 0
+Field frame 96 kind 10 lanes 384 raster 384 contribute 129 opacity1code 125 opacity10pc 109
+Witness frame 96 boundary 194 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 96 id 1 owner 540023 age 0.7583334 travel 0.1083333 worldCm 438.7872 -1.2169 335.1787 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 461.129 244.554 rPx 62.7625 zCm 1016.80054 centreGapCm 48.36096 frontGapCm 32.09698 bestGapCm -5091.53955 mask nan group nan pxS 1097.45 487.36 blocked 10143 cut 0 clear 3555 chord 0.205096 lanes 384 raster 384 contribute 129 opacity1code 125 opacity10pc 109
+Witness field 96 particles 0 centres 0 potential 0 labels 0
+Witness condition 96 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 96 id 1 age 0.758333 travel 0.108333 radius 18.0000 meshCm 677.73412 part 18 corner 128886 volumeCm 682.32861 region 4
+Witness opportunity 194 edge 0 target 540023 warning 0.535943 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 195 edge 0 target 540023 warning 0.545647 caller 0 acceptedMove 0 liveOwner 0
+Field frame 97 kind 3 lanes 171 raster 171 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 97 kind 4 lanes 5472 raster 4690 contribute 176 opacity1code 141 opacity10pc 0
+Field frame 97 kind 10 lanes 384 raster 384 contribute 259 opacity1code 241 opacity10pc 213
+Witness frame 97 boundary 196 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 97 id 1 owner 540023 age 0.7750000 travel 0.1250000 worldCm 423.6150 -1.1472 330.6517 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 496.980 254.387 rPx 63.3827 zCm 1009.52466 centreGapCm 45.75690 frontGapCm 29.42096 bestGapCm -5139.33203 mask nan group nan pxS 1099.07 490.05 blocked 8161 cut 0 clear 5750 chord 0.383986 lanes 384 raster 384 contribute 259 opacity1code 241 opacity10pc 213
+Witness field 97 particles 0 centres 0 potential 0 labels 0
+Witness condition 97 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 97 id 1 age 0.775000 travel 0.125000 radius 18.0000 meshCm 662.11203 part 18 corner 128883 volumeCm 666.71844 region 4
+Witness opportunity 196 edge 0 target 540023 warning 0.554934 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 197 edge 0 target 540023 warning 0.564011 caller 0 acceptedMove 0 liveOwner 0
+Field frame 98 kind 3 lanes 171 raster 171 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 98 kind 4 lanes 5472 raster 5010 contribute 179 opacity1code 145 opacity10pc 0
+Field frame 98 kind 10 lanes 384 raster 384 contribute 333 opacity1code 326 opacity10pc 315
+Witness frame 98 boundary 198 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 98 id 1 owner 540023 age 0.7916667 travel 0.1416667 worldCm 408.4428 -1.0776 326.1247 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 530.924 264.796 rPx 64.0408 zCm 1001.43860 centreGapCm -5150.97559 frontGapCm -5167.37695 bestGapCm -5182.34033 mask nan group nan pxS 1104.20 494.07 blocked 6345 cut 0 clear 7801 chord 0.55793 lanes 384 raster 384 contribute 333 opacity1code 326 opacity10pc 315
+Witness field 98 particles 0 centres 0 potential 0 labels 0
+Witness condition 98 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 98 id 1 age 0.791667 travel 0.141667 radius 18.0000 meshCm 646.49954 part 18 corner 128883 volumeCm 651.11694 region 4
+Witness opportunity 198 edge 0 target 540023 warning 0.573066 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 199 edge 0 target 540023 warning 0.582095 caller 0 acceptedMove 0 liveOwner 0
+Field frame 99 kind 3 lanes 180 raster 180 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 99 kind 4 lanes 5760 raster 5561 contribute 187 opacity1code 150 opacity10pc 0
+Field frame 99 kind 10 lanes 384 raster 384 contribute 373 opacity1code 372 opacity10pc 368
+Witness frame 99 boundary 200 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 99 id 1 owner 540023 age 0.8083334 travel 0.1583333 worldCm 393.2706 -1.0080 321.5977 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 561.079 274.035 rPx 64.7353 zCm 992.57819 centreGapCm -5185.08545 frontGapCm -5201.54590 bestGapCm -5211.07666 mask nan group nan pxS 1113.12 499.54 blocked 4709 cut 0 clear 9697 chord 0.711951 lanes 384 raster 384 contribute 373 opacity1code 372 opacity10pc 368
+Witness field 99 particles 0 centres 0 potential 0 labels 0
+Witness condition 99 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 99 id 1 age 0.808333 travel 0.158333 radius 18.0000 meshCm 630.88969 part 18 corner 128883 volumeCm 635.51678 region 4
+Witness opportunity 200 edge 0 target 540023 warning 0.591097 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 201 edge 0 target 540023 warning 0.600068 caller 0 acceptedMove 0 liveOwner 0
+Field frame 100 kind 3 lanes 180 raster 180 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 100 kind 4 lanes 5760 raster 5709 contribute 196 opacity1code 151 opacity10pc 0
+Field frame 100 kind 10 lanes 384 raster 384 contribute 383 opacity1code 382 opacity10pc 382
+Witness frame 100 boundary 202 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 100 id 1 owner 540023 age 0.8250000 travel 0.1750000 worldCm 378.0984 -0.9383 317.0707 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 589.834 283.046 rPx 65.4645 zCm 983.00854 centreGapCm -5212.11426 frontGapCm -5228.62793 bestGapCm -5236.50049 mask nan group nan pxS 1125.98 506.52 blocked 3230 cut 0 clear 11457 chord 0.837057 lanes 384 raster 384 contribute 383 opacity1code 382 opacity10pc 382
+Witness field 100 particles 0 centres 0 potential 0 labels 0
+Witness condition 100 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 100 id 1 age 0.825000 travel 0.175000 radius 18.0000 meshCm 615.27610 part 18 corner 128883 volumeCm 619.91156 region 4
+Witness opportunity 202 edge 0 target 540023 warning 0.609006 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 203 edge 0 target 540023 warning 0.617909 caller 0 acceptedMove 0 liveOwner 0
+Field frame 101 kind 3 lanes 180 raster 180 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 101 kind 4 lanes 5760 raster 5753 contribute 203 opacity1code 155 opacity10pc 0
+Field frame 101 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 101 boundary 204 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 101 id 1 owner 540023 age 0.8416667 travel 0.1916667 worldCm 362.9262 -0.8687 312.5436 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 615.547 292.782 rPx 66.2261 zCm 972.80841 centreGapCm -3473.54907 frontGapCm -3490.11084 bestGapCm -5258.53320 mask nan group nan pxS 1142.82 515.02 blocked 1969 cut 0 clear 12999 chord 0.920306 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 101 particles 0 centres 0 potential 0 labels 0
+Witness condition 101 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 101 id 1 age 0.841667 travel 0.191667 radius 18.0000 meshCm 599.65357 part 18 corner 128883 volumeCm 604.29602 region 4
+Witness opportunity 204 edge 0 target 540023 warning 0.626774 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 205 edge 0 target 540023 warning 0.635598 caller 0 acceptedMove 0 liveOwner 0
+Field frame 102 kind 3 lanes 180 raster 180 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 102 kind 4 lanes 5760 raster 5760 contribute 213 opacity1code 160 opacity10pc 0
+Field frame 102 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 102 boundary 206 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 102 id 1 owner 540023 age 0.8583333 travel 0.2083333 worldCm 347.7540 -0.7991 308.0166 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 639.975 301.532 rPx 67.0183 zCm 962.05493 centreGapCm -3452.74878 frontGapCm -3469.35425 bestGapCm -5277.47705 mask nan group nan pxS 1163.67 525.07 blocked 1917 cut 0 clear 13380 chord 0.923599 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 102 particles 0 centres 0 potential 0 labels 0
+Witness condition 102 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 102 id 1 age 0.858333 travel 0.208333 radius 18.0000 meshCm 584.01783 part 18 corner 128883 volumeCm 588.66595 region 4
+Witness opportunity 206 edge 0 target 540023 warning 0.644380 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 207 edge 0 target 540023 warning 0.653115 caller 0 acceptedMove 0 liveOwner 0
+Field frame 103 kind 3 lanes 180 raster 180 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 103 kind 4 lanes 5760 raster 5760 contribute 224 opacity1code 164 opacity10pc 0
+Field frame 103 kind 10 lanes 384 raster 384 contribute 381 opacity1code 379 opacity10pc 375
+Witness frame 103 boundary 208 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 103 id 1 owner 540023 age 0.8750001 travel 0.2250000 worldCm 332.5818 -0.7294 303.4896 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 660.956 310.227 rPx 67.8407 zCm 950.74652 centreGapCm -3419.43994 frontGapCm -3436.08472 bestGapCm -5292.89600 mask nan group nan pxS 1189.14 536.88 blocked 2661 cut 0 clear 12958 chord 0.873803 lanes 384 raster 384 contribute 381 opacity1code 379 opacity10pc 375
+Witness field 103 particles 0 centres 0 potential 0 labels 0
+Witness condition 103 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 103 id 1 age 0.875000 travel 0.225000 radius 18.0000 meshCm 568.36431 part 18 corner 128883 volumeCm 573.01678 region 4
+Witness opportunity 208 edge 0 target 540023 warning 0.661802 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 209 edge 0 target 540023 warning 0.670438 caller 0 acceptedMove 0 liveOwner 0
+Field frame 104 kind 3 lanes 189 raster 189 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 104 kind 4 lanes 6048 raster 6048 contribute 238 opacity1code 169 opacity10pc 0
+Field frame 104 kind 10 lanes 384 raster 384 contribute 363 opacity1code 362 opacity10pc 356
+Witness frame 104 boundary 210 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 104 id 1 owner 540023 age 0.8916667 travel 0.2416667 worldCm 317.4096 -0.6598 298.9626 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 680.797 319.796 rPx 68.6928 zCm 938.84619 centreGapCm -3136.49048 frontGapCm -3153.16943 bestGapCm -5301.54834 mask nan group nan pxS 1220.23 550.81 blocked 3711 cut 0 clear 12298 chord 0.803113 lanes 384 raster 384 contribute 363 opacity1code 362 opacity10pc 356
+Witness field 104 particles 0 centres 0 potential 0 labels 0
+Witness condition 104 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 104 id 1 age 0.891667 travel 0.241667 radius 18.0000 meshCm 552.68855 part 18 corner 128883 volumeCm 557.34412 region 4
+Witness opportunity 210 edge 0 target 540023 warning 0.679020 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 211 edge 0 target 540023 warning 0.687545 caller 0 acceptedMove 0 liveOwner 0
+Field frame 105 kind 3 lanes 189 raster 189 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 105 kind 4 lanes 6048 raster 6040 contribute 244 opacity1code 176 opacity10pc 0
+Field frame 105 kind 10 lanes 384 raster 384 contribute 352 opacity1code 346 opacity10pc 335
+Witness frame 105 boundary 212 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 105 id 1 owner 540023 age 0.9083334 travel 0.2583334 worldCm 302.2374 -0.5902 294.4356 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 697.618 328.540 rPx 69.5736 zCm 926.37567 centreGapCm -3109.86304 frontGapCm -3126.57178 bestGapCm -3522.65723 mask nan group nan pxS 1257.57 567.09 blocked 4566 cut 0 clear 11822 chord 0.750618 lanes 384 raster 384 contribute 352 opacity1code 346 opacity10pc 335
+Witness field 105 particles 0 centres 0 potential 0 labels 0
+Witness condition 105 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 105 id 1 age 0.908333 travel 0.258333 radius 18.0000 meshCm 536.98689 part 18 corner 128883 volumeCm 541.64417 region 4
+Witness opportunity 212 edge 0 target 540023 warning 0.696010 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 213 edge 0 target 540023 warning 0.704414 caller 0 acceptedMove 0 liveOwner 0
+Field frame 106 kind 3 lanes 189 raster 189 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 106 kind 4 lanes 6048 raster 6006 contribute 249 opacity1code 184 opacity10pc 0
+Field frame 106 kind 10 lanes 384 raster 384 contribute 345 opacity1code 342 opacity10pc 337
+Witness frame 106 boundary 214 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 106 id 1 owner 540023 age 0.9250001 travel 0.2750000 worldCm 287.0652 -0.5205 289.9085 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 713.169 338.347 rPx 70.4810 zCm 913.40009 centreGapCm -3137.72266 frontGapCm -3154.45728 bestGapCm -3445.22192 mask nan group nan pxS 1301.49 585.81 blocked 4950 cut 0 clear 11845 chord 0.733734 lanes 384 raster 384 contribute 345 opacity1code 342 opacity10pc 337
+Witness field 106 particles 0 centres 0 potential 0 labels 0
+Witness condition 106 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 106 id 1 age 0.925000 travel 0.275000 radius 18.0000 meshCm 521.25661 part 18 corner 128883 volumeCm 525.91437 region 4
+Witness opportunity 214 edge 0 target 540023 warning 0.712753 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 215 edge 0 target 540023 warning 0.721026 caller 0 acceptedMove 0 liveOwner 0
+Field frame 107 kind 3 lanes 189 raster 189 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 107 kind 4 lanes 6048 raster 5805 contribute 254 opacity1code 194 opacity10pc 0
+Field frame 107 kind 10 lanes 384 raster 384 contribute 352 opacity1code 347 opacity10pc 342
+Witness frame 107 boundary 216 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 107 id 1 owner 540023 age 0.9416667 travel 0.2916667 worldCm 271.8930 -0.4509 285.3815 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 726.057 347.550 rPx 71.4133 zCm 900.00995 centreGapCm -3159.07397 frontGapCm -3175.83130 bestGapCm -3181.49487 mask nan group nan pxS 1352.01 606.98 blocked 4863 cut 0 clear 12362 chord 0.748967 lanes 384 raster 384 contribute 352 opacity1code 347 opacity10pc 342
+Witness field 107 particles 0 centres 0 potential 0 labels 0
+Witness condition 107 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 107 id 1 age 0.941667 travel 0.291667 radius 18.0000 meshCm 505.49472 part 18 corner 128883 volumeCm 510.15179 region 4
+Witness opportunity 216 edge 0 target 540023 warning 0.729229 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 217 edge 0 target 540023 warning 0.737361 caller 0 acceptedMove 0 liveOwner 0
+Field frame 108 kind 3 lanes 189 raster 189 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 108 kind 4 lanes 6048 raster 5448 contribute 261 opacity1code 205 opacity10pc 0
+Field frame 108 kind 10 lanes 384 raster 384 contribute 365 opacity1code 361 opacity10pc 358
+Witness frame 108 boundary 218 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 108 id 1 owner 540023 age 0.9583334 travel 0.3083333 worldCm 256.7208 -0.3813 280.8545 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 739.113 357.133 rPx 72.3695 zCm 886.30835 centreGapCm -3052.17065 frontGapCm -3068.94873 bestGapCm -3183.77466 mask nan group nan pxS 1408.92 630.47 blocked 4239 cut 0 clear 13421 chord 0.795232 lanes 384 raster 384 contribute 365 opacity1code 361 opacity10pc 358
+Witness field 108 particles 0 centres 0 potential 0 labels 0
+Witness condition 108 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 108 id 1 age 0.958333 travel 0.308333 radius 18.0000 meshCm 489.68284 part 18 corner 128883 volumeCm 494.33746 region 4
+Witness opportunity 218 edge 0 target 540023 warning 0.745419 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 219 edge 0 target 540023 warning 0.753400 caller 0 acceptedMove 0 liveOwner 0
+Field frame 109 kind 3 lanes 198 raster 198 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 109 kind 4 lanes 6336 raster 5391 contribute 268 opacity1code 206 opacity10pc 0
+Field frame 109 kind 10 lanes 384 raster 384 contribute 377 opacity1code 375 opacity10pc 372
+Witness frame 109 boundary 220 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 109 id 1 owner 540023 age 0.9750000 travel 0.3250000 worldCm 241.5486 -0.3116 276.3275 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 751.083 368.050 rPx 73.3493 zCm 872.40289 centreGapCm -2769.22095 frontGapCm -2786.01904 bestGapCm -3156.42676 mask nan group nan pxS 1471.84 656.12 blocked 3192 cut 0 clear 14937 chord 0.85969 lanes 384 raster 384 contribute 377 opacity1code 375 opacity10pc 372
+Witness field 109 particles 0 centres 0 potential 0 labels 0
+Witness condition 109 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 109 id 1 age 0.975000 travel 0.325000 radius 18.0000 meshCm 473.80037 part 18 corner 128883 volumeCm 478.45016 region 4
+Witness opportunity 220 edge 0 target 540023 warning 0.761303 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 221 edge 0 target 540023 warning 0.769125 caller 0 acceptedMove 0 liveOwner 0
+Field frame 110 kind 3 lanes 198 raster 198 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 110 kind 4 lanes 6304 raster 5119 contribute 59 opacity1code 19 opacity10pc 0
+Field frame 110 kind 10 lanes 384 raster 384 contribute 380 opacity1code 378 opacity10pc 376
+Witness frame 110 boundary 222 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 110 id 1 owner 540023 age 0.9916667 travel 0.3416667 worldCm 226.3764 -0.2420 271.8005 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 764.097 378.558 rPx 74.3537 zCm 858.40192 centreGapCm -2792.23413 frontGapCm -2809.05225 bestGapCm -3047.32666 mask nan group nan pxS 1540.17 683.66 blocked 2115 cut 1271 clear 15210 chord 0.887855 lanes 384 raster 384 contribute 380 opacity1code 378 opacity10pc 376
+Witness field 110 particles 0 centres 0 potential 0 labels 0
+Witness condition 110 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 110 id 1 age 0.991667 travel 0.341667 radius 18.0000 meshCm 457.85915 part 18 corner 128883 volumeCm 462.50201 region 4
+Witness opportunity 222 edge 0 target 540023 warning 0.776863 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 223 edge 0 target 540023 warning 0.784514 caller 0 acceptedMove 0 liveOwner 0
+Field frame 111 kind 3 lanes 176 raster 171 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 111 kind 4 lanes 5440 raster 4251 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 111 kind 10 lanes 384 raster 384 contribute 374 opacity1code 371 opacity10pc 366
+Witness frame 111 boundary 224 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 111 id 1 owner 540023 age 1.0083334 travel 0.3583333 worldCm 211.2042 -0.1724 267.2734 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 776.695 389.556 rPx 75.3835 zCm 844.41193 centreGapCm -2790.87134 frontGapCm -2807.71118 bestGapCm -2833.69214 mask nan group nan pxS 1613.16 712.78 blocked 1275 cut 3154 clear 14659 chord 0.864971 lanes 384 raster 384 contribute 374 opacity1code 371 opacity10pc 366
+Witness field 111 particles 0 centres 0 potential 0 labels 0
+Witness condition 111 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 111 id 1 age 1.008333 travel 0.358333 radius 18.0000 meshCm 441.87432 part 18 corner 128883 volumeCm 446.50824 region 4
+Witness opportunity 224 edge 0 target 540023 warning 0.792077 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 225 edge 0 target 540023 warning 0.799549 caller 0 acceptedMove 0 liveOwner 0
+Field frame 112 kind 3 lanes 172 raster 165 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 112 kind 4 lanes 4384 raster 4224 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 112 kind 10 lanes 384 raster 384 contribute 367 opacity1code 366 opacity10pc 361
+Witness frame 112 boundary 226 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 112 id 1 owner 540023 age 1.0250001 travel 0.3750000 worldCm 196.0320 -0.1027 262.7464 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 792.053 402.010 rPx 76.4359 zCm 830.55029 centreGapCm -2694.50220 frontGapCm -2711.36621 bestGapCm -2829.96826 mask nan group nan pxS 1689.85 743.14 blocked 653 cut 4121 clear 14831 chord 0.855011 lanes 384 raster 384 contribute 367 opacity1code 366 opacity10pc 361
+Witness field 112 particles 0 centres 0 potential 0 labels 0
+Witness condition 112 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 112 id 1 age 1.025000 travel 0.375000 radius 18.0000 meshCm 425.85876 part 18 corner 128883 volumeCm 430.48196 region 4
+Witness opportunity 226 edge 0 target 540023 warning 0.806927 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 227 edge 0 target 540023 warning 0.814209 caller 0 acceptedMove 0 liveOwner 0
+Field frame 113 kind 3 lanes 165 raster 161 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 113 kind 4 lanes 4256 raster 4224 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 113 kind 10 lanes 384 raster 384 contribute 366 opacity1code 365 opacity10pc 364
+Witness frame 113 boundary 228 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 113 id 1 owner 540023 age 1.0416667 travel 0.3916667 worldCm 180.8598 -0.0331 258.2194 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 808.807 414.284 rPx 77.5046 zCm 816.93542 centreGapCm -2431.09863 frontGapCm -2447.99023 bestGapCm -2753.65015 mask nan group nan pxS 1769.11 774.40 blocked 656 cut 4023 clear 15455 chord 0.855086 lanes 384 raster 384 contribute 366 opacity1code 365 opacity10pc 364
+Witness field 113 particles 0 centres 0 potential 0 labels 0
+Witness condition 113 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 113 id 1 age 1.041667 travel 0.391667 radius 18.0000 meshCm 409.82258 part 18 corner 128883 volumeCm 414.43341 region 4
+Witness opportunity 228 edge 0 target 540023 warning 0.821391 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 229 edge 0 target 540023 warning 0.828473 caller 0 acceptedMove 0 liveOwner 0
+Field frame 114 kind 3 lanes 168 raster 164 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 114 kind 4 lanes 4416 raster 4416 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 114 kind 10 lanes 384 raster 384 contribute 377 opacity1code 376 opacity10pc 367
+Witness frame 114 boundary 230 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 114 id 1 owner 540023 age 1.0583334 travel 0.4083334 worldCm 165.6876 0.0366 253.6924 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 828.770 428.233 rPx 78.5849 zCm 803.64917 centreGapCm -2454.91162 frontGapCm -2471.83472 bestGapCm -2492.29028 mask nan group nan pxS 1850.02 806.28 blocked 388 cut 3672 clear 16591 chord 0.883972 lanes 384 raster 384 contribute 377 opacity1code 376 opacity10pc 367
+Witness field 114 particles 0 centres 0 potential 0 labels 0
+Witness condition 114 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 114 id 1 age 1.058333 travel 0.408333 radius 18.0000 meshCm 393.77362 part 18 corner 128883 volumeCm 398.37051 region 4
+Witness opportunity 230 edge 0 target 540023 warning 0.835450 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 231 edge 0 target 540023 warning 0.842321 caller 0 acceptedMove 0 liveOwner 0
+Field frame 115 kind 3 lanes 174 raster 161 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 115 kind 4 lanes 5120 raster 4418 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 115 kind 10 lanes 384 raster 384 contribute 384 opacity1code 382 opacity10pc 378
+Witness frame 115 boundary 232 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 115 id 1 owner 540023 age 1.0750000 travel 0.4250000 worldCm 150.5154 0.1062 249.1654 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 850.256 442.103 rPx 79.6742 zCm 790.73389 centreGapCm -2458.37549 frontGapCm -2475.33423 bestGapCm -2499.91138 mask nan group nan pxS 1931.89 838.58 blocked 54 cut 3045 clear 18086 chord 0.931276 lanes 384 raster 384 contribute 384 opacity1code 382 opacity10pc 378
+Witness field 115 particles 0 centres 0 potential 0 labels 0
+Witness condition 115 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 115 id 1 age 1.075000 travel 0.425000 radius 18.0000 meshCm 377.71786 part 18 corner 128883 volumeCm 382.29935 region 4
+Witness opportunity 232 edge 0 target 540023 warning 0.849083 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 233 edge 0 target 540023 warning 0.855733 caller 0 acceptedMove 0 liveOwner 0
+Field frame 116 kind 3 lanes 186 raster 182 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 116 kind 4 lanes 5152 raster 5152 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 116 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 116 boundary 234 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 116 id 1 owner 540023 age 1.0916667 travel 0.4416667 worldCm 135.3432 0.1758 244.6384 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 875.563 456.772 rPx 80.7719 zCm 778.20233 centreGapCm -2380.20386 frontGapCm -2397.20239 bestGapCm -2499.21191 mask nan group nan pxS 2014.29 871.19 blocked 3 cut 1873 clear 19838 chord 0.983339 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 116 particles 0 centres 0 potential 0 labels 0
+Witness condition 116 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 116 id 1 age 1.091667 travel 0.441667 radius 18.0000 meshCm 361.65985 part 18 corner 128883 volumeCm 366.22461 region 4
+Witness opportunity 234 edge 0 target 540023 warning 0.862268 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 235 edge 0 target 540023 warning 0.868687 caller 0 acceptedMove 0 liveOwner 0
+Field frame 117 kind 3 lanes 184 raster 180 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 117 kind 4 lanes 5152 raster 5152 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 117 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 117 boundary 236 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 117 id 1 owner 540023 age 1.1083333 travel 0.4583333 worldCm 120.1710 0.2455 240.1113 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 902.776 473.100 rPx 81.8784 zCm 766.04681 centreGapCm -55.72229 frontGapCm -72.76453 bestGapCm -2444.12280 mask nan group nan pxS 2097.01 904.05 blocked 0 cut 0 clear 22245 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 117 particles 0 centres 0 potential 0 labels 0
+Witness condition 117 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 117 id 1 age 1.108333 travel 0.458333 radius 18.0000 meshCm 345.60307 part 18 corner 128883 volumeCm 350.14978 region 4
+Witness opportunity 236 edge 0 target 540023 warning 0.874986 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 237 edge 0 target 540023 warning 0.881163 caller 0 acceptedMove 0 liveOwner 0
+Field frame 118 kind 3 lanes 182 raster 178 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 118 kind 4 lanes 5152 raster 5152 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 118 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 118 boundary 238 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 118 id 1 owner 540023 age 1.1250000 travel 0.4750000 worldCm 104.9988 0.3151 235.5843 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 933.298 489.262 rPx 82.9954 zCm 754.24548 centreGapCm -2114.65088 frontGapCm -2131.74048 bestGapCm -2376.73755 mask nan group nan pxS 2179.96 937.16 blocked 0 cut 0 clear 22807 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 118 particles 0 centres 0 potential 0 labels 0
+Witness condition 118 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 118 id 1 age 1.125000 travel 0.475000 radius 18.0000 meshCm 329.55240 part 18 corner 128883 volumeCm 334.07999 region 4
+Witness opportunity 238 edge 0 target 540023 warning 0.887215 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 239 edge 0 target 540023 warning 0.893140 caller 0 acceptedMove 0 liveOwner 0
+Field frame 119 kind 3 lanes 187 raster 182 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 119 kind 4 lanes 5376 raster 5376 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 119 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 119 boundary 240 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 119 id 1 owner 540023 age 1.1416668 travel 0.4916667 worldCm 89.8266 0.3847 231.0573 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 964.935 506.078 rPx 84.1265 zCm 742.76526 centreGapCm -2154.77734 frontGapCm -2171.91699 bestGapCm -2191.06519 mask nan group nan pxS 2263.21 970.54 blocked 0 cut 0 clear 23374 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 119 particles 0 centres 0 potential 0 labels 0
+Witness condition 119 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 119 id 1 age 1.141667 travel 0.491667 radius 18.0000 meshCm 313.51728 part 18 corner 128883 volumeCm 318.02530 region 4
+Witness opportunity 240 edge 0 target 540023 warning 0.898936 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 241 edge 0 target 540023 warning 0.904600 caller 0 acceptedMove 0 liveOwner 0
+Field frame 120 kind 3 lanes 185 raster 181 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 120 kind 4 lanes 5376 raster 5376 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 120 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 120 boundary 242 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 120 id 1 owner 540023 age 1.1583334 travel 0.5083334 worldCm 74.6544 0.4544 226.5303 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1000.094 524.350 rPx 85.2766 zCm 731.56500 centreGapCm -2162.45874 frontGapCm -2179.65088 bestGapCm -2201.65552 mask nan group nan pxS 2346.97 1004.25 blocked 0 cut 0 clear 23935 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 120 particles 0 centres 0 potential 0 labels 0
+Witness condition 120 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 120 id 1 age 1.158333 travel 0.508333 radius 18.0000 meshCm 297.51015 part 18 corner 128883 volumeCm 301.99899 region 4
+Witness opportunity 242 edge 0 target 540023 warning 0.910130 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 243 edge 0 target 540023 warning 0.915523 caller 0 acceptedMove 0 liveOwner 0
+Field frame 121 kind 3 lanes 185 raster 178 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 121 kind 4 lanes 5376 raster 5376 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 121 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 121 boundary 244 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 121 id 1 owner 540023 age 1.1750001 travel 0.5250000 worldCm 59.4822 0.5240 222.0033 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1036.680 542.189 rPx 86.4529 zCm 720.59796 centreGapCm -2040.11157 frontGapCm -2057.35840 bestGapCm -2205.00586 mask nan group nan pxS 2431.53 1038.38 blocked 0 cut 0 clear 24524 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 121 particles 0 centres 0 potential 0 labels 0
+Witness condition 121 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 121 id 1 age 1.175000 travel 0.525000 radius 18.0000 meshCm 281.53847 part 18 corner 128883 volumeCm 286.00943 region 4
+Witness opportunity 244 edge 0 target 540023 warning 0.920777 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 245 edge 0 target 540023 warning 0.925890 caller 0 acceptedMove 0 liveOwner 0
+Field frame 122 kind 3 lanes 183 raster 178 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 122 kind 4 lanes 5376 raster 5376 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 122 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 122 boundary 246 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 122 id 1 owner 540023 age 1.1916667 travel 0.5416667 worldCm 44.3100 0.5936 217.4762 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1075.965 561.233 rPx 87.6646 zCm 709.81097 centreGapCm -1997.94385 frontGapCm -2015.24683 bestGapCm -2169.47485 mask nan group nan pxS 2517.34 1073.02 blocked 0 cut 0 clear 25138 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 122 particles 0 centres 0 potential 0 labels 0
+Witness condition 122 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 122 id 1 age 1.191667 travel 0.541667 radius 18.0000 meshCm 265.60475 part 18 corner 128883 volumeCm 270.05939 region 4
+Witness opportunity 246 edge 0 target 540023 warning 0.930857 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 247 edge 0 target 540023 warning 0.935676 caller 0 acceptedMove 0 liveOwner 0
+Field frame 123 kind 3 lanes 181 raster 176 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 123 kind 4 lanes 5376 raster 5376 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 123 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 123 boundary 248 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 123 id 1 owner 540023 age 1.2083334 travel 0.5583333 worldCm 29.1378 0.6633 212.9492 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1115.918 579.522 rPx 88.9244 zCm 699.14520 centreGapCm -1836.36719 frontGapCm -1853.72681 bestGapCm -2118.24146 mask nan group nan pxS 2604.96 1108.30 blocked 0 cut 0 clear 25782 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 123 particles 0 centres 0 potential 0 labels 0
+Witness condition 123 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 123 id 1 age 1.208333 travel 0.558333 radius 18.0000 meshCm 249.71143 part 18 corner 128883 volumeCm 254.15161 region 4
+Witness opportunity 248 edge 0 target 540023 warning 0.940345 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 249 edge 0 target 540023 warning 0.944861 caller 0 acceptedMove 0 liveOwner 0
+Field frame 124 kind 3 lanes 187 raster 183 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 124 kind 4 lanes 5600 raster 5597 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 124 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 124 boundary 250 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 124 id 1 owner 540023 age 1.2250000 travel 0.5750000 worldCm 13.9656 0.7329 208.4222 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1158.646 597.732 rPx 90.2478 zCm 688.53687 centreGapCm -1843.60913 frontGapCm -1861.02539 bestGapCm -2076.40259 mask nan group nan pxS 2695.08 1144.34 blocked 0 cut 0 clear 26471 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 124 particles 0 centres 0 potential 0 labels 0
+Witness condition 124 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 124 id 1 age 1.225000 travel 0.575000 radius 18.0000 meshCm 233.86134 part 18 corner 128883 volumeCm 238.28906 region 4
+Witness opportunity 250 edge 0 target 540023 warning 0.949221 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 251 edge 0 target 540023 warning 0.953422 caller 0 acceptedMove 0 liveOwner 0
+Field frame 125 kind 3 lanes 186 raster 182 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 125 kind 4 lanes 5600 raster 5584 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 125 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 125 boundary 252 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 125 id 1 owner 540023 age 1.2416667 travel 0.5916667 worldCm -1.2066 0.8025 203.8952 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1202.163 616.526 rPx 91.6522 zCm 677.92212 centreGapCm -1880.73706 frontGapCm -1898.20972 bestGapCm -1923.26978 mask nan group nan pxS 2788.52 1181.28 blocked 0 cut 0 clear 27205 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 125 particles 0 centres 0 potential 0 labels 0
+Witness condition 125 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 125 id 1 age 1.241667 travel 0.591667 radius 18.0000 meshCm 218.05497 part 18 corner 128883 volumeCm 222.47206 region 4
+Witness opportunity 252 edge 0 target 540023 warning 0.957462 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 253 edge 0 target 540023 warning 0.961337 caller 0 acceptedMove 0 liveOwner 0
+Field frame 126 kind 3 lanes 185 raster 180 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 126 kind 4 lanes 5600 raster 5549 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 126 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 126 boundary 254 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 126 id 1 owner 540023 age 1.2583334 travel 0.6083333 worldCm -16.3788 0.8722 199.3681 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1247.912 633.914 rPx 93.1561 zCm 667.24158 centreGapCm -1856.33337 frontGapCm -1873.86108 bestGapCm -1935.30786 mask nan group nan pxS 2886.17 1219.30 blocked 0 cut 0 clear 28018 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 126 particles 0 centres 0 potential 0 labels 0
+Witness condition 126 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 126 id 1 age 1.258333 travel 0.608333 radius 18.0000 meshCm 202.27931 part 18 corner 128883 volumeCm 206.68645 region 4
+Witness opportunity 254 edge 0 target 540023 warning 0.965044 caller 0 acceptedMove 0 liveOwner 0
+Witness opportunity 255 edge 1 target 540023 warning 0.968582 caller 540023 acceptedMove 6 liveOwner 0
+Field frame 127 kind 3 lanes 184 raster 179 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 127 kind 4 lanes 5600 raster 5435 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 127 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 127 boundary 256 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 127 id 1 owner 540023 age 1.2750001 travel 0.6250001 worldCm -31.5510 0.9418 194.8411 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1293.835 650.625 rPx 94.7760 zCm 656.44800 centreGapCm -1877.75171 frontGapCm -1895.33325 bestGapCm -1936.56445 mask nan group nan pxS 2988.93 1258.56 blocked 0 cut 0 clear 28922 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 127 particles 0 centres 0 potential 0 labels 0
+Witness condition 127 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 127 id 1 age 1.275000 travel 0.625000 radius 18.0000 meshCm 186.51424 part 18 corner 128883 volumeCm 190.91875 region 4
+Witness opportunity 256 edge 0 target 540023 warning 0.971946 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 257 edge 0 target 540023 warning 0.975135 caller 540023 acceptedMove 6 liveOwner 0
+Field frame 128 kind 3 lanes 183 raster 179 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 128 kind 4 lanes 5600 raster 5309 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 128 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 128 boundary 258 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 128 id 1 owner 540023 age 1.2916667 travel 0.6416667 worldCm -46.7232 1.0114 190.3141 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1342.579 667.476 rPx 96.5249 zCm 645.51074 centreGapCm -1844.47583 frontGapCm -1862.10901 bestGapCm -1920.93372 mask nan group nan pxS 3097.65 1299.26 blocked 0 cut 0 clear 29907 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 128 particles 0 centres 0 potential 0 labels 0
+Witness condition 128 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 128 id 1 age 1.291667 travel 0.641667 radius 18.0000 meshCm 170.41728 part 18 corner 128886 volumeCm 174.94621 region 4
+Witness opportunity 258 edge 0 target 540023 warning 0.978146 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 259 edge 0 target 540023 warning 0.980977 caller 540023 acceptedMove 6 liveOwner 0
+Field frame 129 kind 3 lanes 188 raster 183 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 129 kind 4 lanes 5824 raster 5388 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 129 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 129 boundary 260 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 129 id 1 owner 540023 age 1.3083334 travel 0.6583334 worldCm -61.8955 1.0811 185.7871 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1392.361 682.731 rPx 98.4095 zCm 634.42163 centreGapCm -1812.13818 frontGapCm -1829.82080 bestGapCm -1893.44995 mask nan group nan pxS 3213.03 1341.56 blocked 0 cut 0 clear 30994 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 129 particles 0 centres 0 potential 0 labels 0
+Witness condition 129 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 129 id 1 age 1.308333 travel 0.658333 radius 18.0000 meshCm 153.07177 part 18 corner 128760 volumeCm 158.17070 region 4
+Witness opportunity 260 edge 0 target 540023 warning 0.983627 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 261 edge 0 target 540023 warning 0.986092 caller 540023 acceptedMove 6 liveOwner 0
+Field frame 130 kind 3 lanes 187 raster 182 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 130 kind 4 lanes 5824 raster 5286 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 130 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 130 boundary 262 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 130 id 1 owner 540023 age 1.3250000 travel 0.6750000 worldCm -77.0676 1.1507 181.2601 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1444.839 698.341 rPx 100.4286 zCm 623.19800 centreGapCm -1762.72314 frontGapCm -1780.45239 bestGapCm -1860.06140 mask nan group nan pxS 3335.56 1385.66 blocked 0 cut 0 clear 32202 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 130 particles 0 centres 0 potential 0 labels 0
+Witness condition 130 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 130 id 1 age 1.325000 travel 0.675000 radius 18.0000 meshCm 134.35370 part 18 corner 126432 volumeCm 140.67706 region 4
+Witness opportunity 262 edge 0 target 540023 warning 0.988370 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 263 edge 0 target 540023 warning 0.990457 caller 540023 acceptedMove 6 liveOwner 0
+Field frame 131 kind 3 lanes 186 raster 182 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 131 kind 4 lanes 5824 raster 5186 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 131 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 131 boundary 264 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 131 id 1 owner 540023 age 1.3416667 travel 0.6916667 worldCm -92.2398 1.2203 176.7330 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1498.433 712.888 rPx 102.5633 zCm 611.90363 centreGapCm -1594.74902 frontGapCm -1612.52222 bestGapCm -1827.37476 mask nan group nan pxS 3465.18 1431.63 blocked 0 cut 0 clear 33501 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 131 particles 0 centres 0 potential 0 labels 0
+Witness condition 131 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 131 id 1 age 1.341667 travel 0.691667 radius 18.0000 meshCm 115.65080 part 18 corner 126309 volumeCm 123.32439 region 4
+Witness opportunity 264 edge 0 target 540023 warning 0.992349 caller 540023 acceptedMove 6 liveOwner 0
+Witness opportunity 265 edge 0 target 540023 warning 0.994043 caller 540023 acceptedMove 6 liveOwner 540023
+Field frame 132 kind 3 lanes 183 raster 182 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 132 kind 4 lanes 5824 raster 5105 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 132 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 132 boundary 266 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 132 id 1 owner 540023 age 1.3583333 travel 0.7083334 worldCm -107.4120 1.2900 172.2060 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1555.676 727.720 rPx 104.7867 zCm 600.61853 centreGapCm -1623.15247 frontGapCm -1640.96631 bestGapCm -1685.05444 mask nan group nan pxS 3601.53 1479.53 blocked 0 cut 0 clear 34897 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 132 particles 0 centres 0 potential 0 labels 0
+Witness condition 132 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 132 id 1 age 1.358333 travel 0.708333 radius 18.0000 meshCm 98.79952 part 18 corner 97422 volumeCm 107.18625 region 4
+Witness opportunity 266 edge 0 target 540023 warning 0.995534 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 267 edge 0 target 540023 warning 0.996817 caller 540023 acceptedMove 6 liveOwner 540023
+Field frame 133 kind 3 lanes 182 raster 182 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 133 kind 4 lanes 5696 raster 5061 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 133 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 133 boundary 268 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 133 id 1 owner 540023 age 1.3750001 travel 0.7250000 worldCm -122.5843 1.3596 167.6790 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1614.897 744.108 rPx 107.0781 zCm 589.40033 centreGapCm -1673.98193 frontGapCm -1691.83301 bestGapCm -1706.96216 mask nan group nan pxS 3744.37 1529.47 blocked 0 cut 0 clear 36359 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 133 particles 0 centres 0 potential 0 labels 0
+Witness condition 133 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 133 id 1 age 1.375000 travel 0.725000 radius 18.0000 meshCm 83.62648 part 18 corner 97428 volumeCm 92.07175 region 4
+Witness opportunity 268 edge 0 target 540023 warning 0.997889 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 269 edge 0 target 540023 warning 0.998744 caller 540023 acceptedMove 6 liveOwner 540023
+Field frame 134 kind 3 lanes 189 raster 187 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 134 kind 4 lanes 5600 raster 5243 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 134 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 134 boundary 270 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 134 id 1 owner 540023 age 1.3916668 travel 0.7416667 worldCm -137.7564 1.4292 163.1520 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1677.734 760.576 rPx 109.4226 zCm 578.28802 centreGapCm -1687.87256 frontGapCm -1705.75659 bestGapCm -1748.96155 mask nan group nan pxS 3893.63 1581.59 blocked 0 cut 0 clear 37902 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 134 particles 0 centres 0 potential 0 labels 0
+Witness condition 134 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 134 id 1 age 1.391667 travel 0.741667 radius 18.0000 meshCm 69.38474 part 18 corner 96948 volumeCm 77.42550 region 4
+Witness opportunity 270 edge 0 target 540023 warning 0.999380 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 271 edge 0 target 540023 warning 0.999795 caller 540023 acceptedMove 6 liveOwner 540023
+Field frame 135 kind 3 lanes 189 raster 186 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 135 kind 4 lanes 5440 raster 5197 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 135 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 135 boundary 272 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 135 id 1 owner 540023 age 1.4083334 travel 0.7583334 worldCm -152.9286 1.4989 158.6250 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1742.228 778.265 rPx 111.8089 zCm 567.30841 centreGapCm -1744.82935 frontGapCm -1762.74133 bestGapCm -1767.83081 mask nan group nan pxS 4049.33 1636.06 blocked 0 cut 0 clear 39499 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 135 particles 0 centres 0 potential 0 labels 0
+Witness condition 135 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 135 id 1 age 1.408333 travel 0.758333 radius 18.0000 meshCm 55.17095 part 18 corner 96948 volumeCm 62.64103 region 4
+Witness opportunity 272 edge 0 target 540023 warning 0.999986 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 273 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Field frame 136 kind 3 lanes 189 raster 184 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 136 kind 4 lanes 5376 raster 5184 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 136 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 136 boundary 274 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 136 id 1 owner 540023 age 1.4250001 travel 0.7750000 worldCm -168.1008 1.5685 154.0980 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1811.015 798.268 rPx 114.2285 zCm 556.47980 centreGapCm -1747.52051 frontGapCm -1765.45483 bestGapCm -1832.39722 mask nan group nan pxS 4211.55 1693.06 blocked 0 cut 0 clear 41183 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 136 particles 0 centres 0 potential 0 labels 0
+Witness condition 136 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 136 id 1 age 1.425000 travel 0.775000 radius 18.0000 meshCm 40.80996 part 18 corner 96948 volumeCm 47.49993 region 4
+Witness opportunity 274 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 275 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Field frame 137 kind 3 lanes 189 raster 183 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 137 kind 4 lanes 5312 raster 5182 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 137 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 137 boundary 276 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 137 id 1 owner 540023 age 1.4416667 travel 0.7916667 worldCm -183.2731 1.6381 149.5709 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1882.213 818.963 rPx 116.6732 zCm 545.81744 centreGapCm -1810.66064 frontGapCm -1828.61084 bestGapCm -1901.76526 mask nan group nan pxS 4380.38 1752.76 blocked 0 cut 0 clear 42922 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 137 particles 0 centres 0 potential 0 labels 0
+Witness condition 137 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 137 id 1 age 1.441667 travel 0.791667 radius 18.0000 meshCm 27.28994 part 18 corner 96948 volumeCm 32.66589 region 4
+Witness opportunity 276 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 277 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Field frame 138 kind 3 lanes 187 raster 183 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 138 kind 4 lanes 5280 raster 5177 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 138 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 138 boundary 278 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 138 id 1 owner 540023 age 1.4583334 travel 0.8083334 worldCm -198.4452 1.7078 145.0439 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 1957.293 842.243 rPx 119.1332 zCm 535.33813 centreGapCm -1878.64258 frontGapCm -1896.60107 bestGapCm -1965.47571 mask nan group nan pxS 4555.81 1815.23 blocked 0 cut 0 clear 44731 chord 1 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 138 particles 0 centres 0 potential 0 labels 0
+Witness condition 138 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 138 id 1 age 1.458333 travel 0.808333 radius 18.0000 meshCm 15.91886 part 18 corner 96468 volumeCm 18.77179 region 4
+Witness opportunity 278 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 279 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Field frame 139 kind 3 lanes 193 raster 189 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 139 kind 4 lanes 5472 raster 5359 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 139 kind 10 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness frame 139 boundary 280 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness carrier 139 id 1 owner 540023 age 1.4750000 travel 0.8250000 worldCm -213.6174 1.7774 140.5169 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 2034.388 866.417 rPx 121.5924 zCm 525.06976 centreGapCm -1951.88135 frontGapCm -1969.83948 bestGapCm -2057.52075 mask nan group nan pxS 4737.57 1880.46 blocked 2654 cut 0 clear 43956 chord 0.96772 lanes 384 raster 384 contribute 384 opacity1code 384 opacity10pc 384
+Witness field 139 particles 0 centres 0 potential 0 labels 0
+Witness condition 139 life 10000 reserve 0 curse 0 guard 0 load 0.00000 broken 0
+Witness clearance 139 id 1 age 1.475000 travel 0.825000 radius 18.0000 meshCm 6.24133 part 5 corner 2669802 volumeCm 7.10033 region 4
+Witness opportunity 280 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 540023
+Witness opportunity 281 edge 0 target 540023 warning 1.000000 caller 540023 acceptedMove 6 liveOwner 0
+Field frame 140 kind 3 lanes 192 raster 189 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 140 kind 4 lanes 5440 raster 5345 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 140 kind 10 lanes 384 raster 384 contribute 376 opacity1code 375 opacity10pc 374
+Witness frame 140 boundary 282 root -260.0000 0.0000 0.0000 labels 0 events 0
+Witness departure 140 id 1 owner 540023 reason 0 at 0.92840129
+Witness carrier 140 id 1 owner 540023 age 1.4910702 travel 0.8410701 worldCm -228.2465 1.8445 136.1519 velocity -9.1033 0.0418 -2.7162 radiusCm 18.0000 px 2112.750 891.287 rPx 123.9328 zCm 515.41895 centreGapCm -1972.02368 frontGapCm -1989.97205 bestGapCm -2132.63989 mask nan group nan pxS 4917.95 1945.49 blocked 12052 cut 0 clear 36386 chord 0.788887 lanes 384 raster 384 contribute 376 opacity1code 375 opacity10pc 374
+Witness field 140 particles 0 centres 0 potential 0 labels 0
+Physics commit 282 contact 281.9284 id 1 540023>4294967295 part 2 cm -244.321 7.085 142.328 normal -0.8930 0.2911 0.3431 relative m/s -9.386 -0.455 -2.270 J 48.5744 Ns 8.6323 debris 0 particles 0 feet cm 0.000 0.000 support 1 1
+Field frame 141 kind 3 lanes 192 raster 189 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 141 kind 4 lanes 5440 raster 5346 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 141 kind 10 lanes 3456 raster 3456 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 141 boundary 284 root -260.2836 0.0072 0.0000 labels 0 events 1
+Witness receipt 141 time 281.928401 serial 1 from 540023 to 4294967295 part 2 worldCm -244.3209 7.0851 142.3283 px 2221.858 844.667 zCm 508.4085 zGapCm 23.0969 mask nan group nan approachMps 7.46994 relPxS 5063.00 1608.29 impulseNs -10.03859 0.25611 -1.18596 J 48.57444 rootCm -260.1418 0.0036 0.0000
+Witness field 141 particles 0 centres 0 potential 0 labels 0
+Witness condition 141 life 9477 reserve 259 curse 959 guard 0 load 0.00000 broken 0
+Field frame 142 kind 3 lanes 192 raster 189 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 142 kind 4 lanes 5440 raster 5345 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 142 kind 10 lanes 3456 raster 3456 contribute 408 opacity1code 374 opacity10pc 305
+Witness frame 142 boundary 286 root -260.5660 0.0144 0.0000 labels 0 events 0
+Witness field 142 particles 0 centres 0 potential 0 labels 0
+Witness condition 142 life 9477 reserve 257 curse 957 guard 0 load 0.00000 broken 0
+Field frame 143 kind 3 lanes 192 raster 189 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 143 kind 4 lanes 5440 raster 5345 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 143 kind 10 lanes 3456 raster 3456 contribute 2097 opacity1code 2056 opacity10pc 1958
+Witness frame 143 boundary 288 root -260.8371 0.0214 0.0000 labels 0 events 0
+Witness field 143 particles 0 centres 0 potential 0 labels 0
+Witness condition 143 life 9477 reserve 255 curse 955 guard 0 load 0.00000 broken 0
+Field frame 144 kind 3 lanes 200 raster 196 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 144 kind 4 lanes 5664 raster 5549 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 144 kind 10 lanes 3456 raster 3456 contribute 2583 opacity1code 2569 opacity10pc 2539
+Witness frame 144 boundary 290 root -261.0819 0.0276 0.0000 labels 0 events 0
+Witness field 144 particles 0 centres 0 potential 0 labels 0
+Witness condition 144 life 9477 reserve 253 curse 953 guard 0 load 0.00000 broken 0
+Field frame 145 kind 3 lanes 200 raster 196 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 145 kind 4 lanes 5664 raster 5554 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 145 kind 10 lanes 3456 raster 3456 contribute 2696 opacity1code 2689 opacity10pc 2664
+Witness frame 145 boundary 292 root -261.2885 0.0329 0.0000 labels 0 events 0
+Witness field 145 particles 0 centres 0 potential 0 labels 0
+Witness condition 145 life 9477 reserve 251 curse 951 guard 0 load 0.00000 broken 0
+Field frame 146 kind 3 lanes 201 raster 197 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 146 kind 4 lanes 5664 raster 5561 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 146 kind 10 lanes 3456 raster 3456 contribute 2720 opacity1code 2711 opacity10pc 2692
+Witness frame 146 boundary 294 root -261.4497 0.0370 0.0000 labels 0 events 0
+Witness field 146 particles 0 centres 0 potential 0 labels 0
+Witness condition 146 life 9477 reserve 249 curse 949 guard 0 load 0.00000 broken 0
+Field frame 147 kind 3 lanes 202 raster 197 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 147 kind 4 lanes 5664 raster 5561 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 147 kind 10 lanes 3456 raster 3456 contribute 2676 opacity1code 2674 opacity10pc 2663
+Witness frame 147 boundary 296 root -261.5672 0.0400 0.0000 labels 0 events 0
+Witness field 147 particles 0 centres 0 potential 0 labels 0
+Witness condition 147 life 9477 reserve 246 curse 947 guard 0 load 0.00000 broken 0
+Field frame 148 kind 3 lanes 202 raster 198 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 148 kind 4 lanes 5664 raster 5561 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 148 kind 10 lanes 3456 raster 3456 contribute 2622 opacity1code 2616 opacity10pc 2607
+Witness frame 148 boundary 298 root -261.6480 0.0420 0.0000 labels 0 events 0
+Witness field 148 particles 0 centres 0 potential 0 labels 0
+Witness condition 148 life 9477 reserve 244 curse 945 guard 0 load 0.00000 broken 0
+Field frame 149 kind 3 lanes 209 raster 204 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 149 kind 4 lanes 5888 raster 5758 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 149 kind 10 lanes 3456 raster 3456 contribute 2489 opacity1code 2476 opacity10pc 2463
+Witness frame 149 boundary 300 root -261.7007 0.0434 0.0000 labels 0 events 0
+Witness field 149 particles 0 centres 0 potential 0 labels 0
+Witness condition 149 life 9477 reserve 242 curse 943 guard 0 load 0.00000 broken 0
+Field frame 150 kind 3 lanes 211 raster 204 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 150 kind 4 lanes 5888 raster 5758 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 150 kind 10 lanes 3456 raster 3456 contribute 2363 opacity1code 2357 opacity10pc 2348
+Witness frame 150 boundary 302 root -261.7330 0.0442 0.0000 labels 0 events 0
+Witness field 150 particles 0 centres 0 potential 0 labels 0
+Witness condition 150 life 9477 reserve 240 curse 941 guard 0 load 0.00000 broken 0
+Field frame 151 kind 3 lanes 212 raster 204 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 151 kind 4 lanes 5888 raster 5758 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 151 kind 10 lanes 3456 raster 3456 contribute 2304 opacity1code 2304 opacity10pc 2304
+Witness frame 151 boundary 304 root -261.7515 0.0447 0.0000 labels 0 events 0
+Witness field 151 particles 0 centres 0 potential 0 labels 0
+Witness condition 151 life 9477 reserve 238 curse 939 guard 0 load 0.00000 broken 0
+Field frame 152 kind 3 lanes 213 raster 205 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 152 kind 4 lanes 5952 raster 5760 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 152 kind 10 lanes 3456 raster 3456 contribute 2304 opacity1code 2304 opacity10pc 2304
+Witness frame 152 boundary 306 root -261.7612 0.0449 0.0000 labels 0 events 0
+Witness field 152 particles 0 centres 0 potential 0 labels 0
+Witness condition 152 life 9477 reserve 235 curse 937 guard 0 load 0.00000 broken 0
+Field frame 153 kind 3 lanes 214 raster 205 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 153 kind 4 lanes 5952 raster 5760 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 153 kind 10 lanes 3456 raster 3456 contribute 2304 opacity1code 2304 opacity10pc 2304
+Witness frame 153 boundary 308 root -261.7654 0.0450 0.0000 labels 0 events 0
+Witness field 153 particles 0 centres 0 potential 0 labels 0
+Witness condition 153 life 9477 reserve 233 curse 935 guard 0 load 0.00000 broken 0
+Field frame 154 kind 3 lanes 221 raster 211 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 154 kind 4 lanes 6176 raster 5958 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 154 kind 10 lanes 3456 raster 3456 contribute 2113 opacity1code 2100 opacity10pc 2057
+Witness frame 154 boundary 310 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 154 particles 0 centres 0 potential 0 labels 0
+Witness condition 154 life 9477 reserve 231 curse 933 guard 0 load 0.00000 broken 0
+Field frame 155 kind 3 lanes 222 raster 211 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 155 kind 4 lanes 6176 raster 5957 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 155 boundary 312 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 155 particles 0 centres 0 potential 0 labels 0
+Witness condition 155 life 9477 reserve 229 curse 931 guard 0 load 0.00000 broken 0
+Field frame 156 kind 3 lanes 222 raster 212 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 156 kind 4 lanes 6176 raster 5956 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 156 boundary 314 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 156 particles 0 centres 0 potential 0 labels 0
+Witness condition 156 life 9477 reserve 227 curse 929 guard 0 load 0.00000 broken 0
+Field frame 157 kind 3 lanes 222 raster 212 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 157 kind 4 lanes 6176 raster 5958 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 157 boundary 316 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 157 particles 0 centres 0 potential 0 labels 0
+Witness condition 157 life 9477 reserve 225 curse 927 guard 0 load 0.00000 broken 0
+Field frame 158 kind 3 lanes 223 raster 214 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 158 kind 4 lanes 6176 raster 5963 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 158 boundary 318 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 158 particles 0 centres 0 potential 0 labels 0
+Witness condition 158 life 9477 reserve 222 curse 925 guard 0 load 0.00000 broken 0
+Field frame 159 kind 3 lanes 233 raster 225 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 159 kind 4 lanes 6560 raster 6207 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 159 boundary 320 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 159 particles 0 centres 0 potential 0 labels 0
+Witness condition 159 life 9477 reserve 220 curse 923 guard 0 load 0.00000 broken 0
+Field frame 160 kind 3 lanes 238 raster 233 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 160 kind 4 lanes 7168 raster 6300 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 160 boundary 322 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 160 particles 0 centres 0 potential 0 labels 0
+Witness condition 160 life 9477 reserve 218 curse 921 guard 0 load 0.00000 broken 0
+Field frame 161 kind 3 lanes 245 raster 238 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 161 kind 4 lanes 7168 raster 6541 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 161 boundary 324 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 161 particles 0 centres 0 potential 0 labels 0
+Witness condition 161 life 9477 reserve 216 curse 919 guard 0 load 0.00000 broken 0
+Field frame 162 kind 3 lanes 251 raster 247 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 162 kind 4 lanes 7168 raster 7068 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 162 boundary 326 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 162 particles 0 centres 0 potential 0 labels 0
+Witness condition 162 life 9477 reserve 214 curse 917 guard 0 load 0.00000 broken 0
+Field frame 163 kind 3 lanes 237 raster 231 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 163 kind 4 lanes 7008 raster 6146 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 163 boundary 328 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 163 particles 0 centres 0 potential 0 labels 0
+Witness condition 163 life 9477 reserve 212 curse 915 guard 0 load 0.00000 broken 0
+Field frame 164 kind 3 lanes 240 raster 235 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 164 kind 4 lanes 6336 raster 6336 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 164 boundary 330 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 164 particles 0 centres 0 potential 0 labels 0
+Witness condition 164 life 9477 reserve 209 curse 913 guard 0 load 0.00000 broken 0
+Field frame 165 kind 3 lanes 249 raster 243 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 165 kind 4 lanes 6336 raster 6336 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 165 boundary 332 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 165 particles 0 centres 0 potential 0 labels 0
+Witness condition 165 life 9477 reserve 207 curse 911 guard 0 load 0.00000 broken 0
+Field frame 166 kind 3 lanes 291 raster 280 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 166 kind 4 lanes 7584 raster 6675 contribute 0 opacity1code 0 opacity10pc 0
+Witness frame 166 boundary 334 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 166 particles 0 centres 0 potential 0 labels 0
+Witness condition 166 life 9477 reserve 205 curse 909 guard 0 load 0.00000 broken 0
+Field frame 167 kind 3 lanes 297 raster 296 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 167 kind 4 lanes 8992 raster 7464 contribute 380 opacity1code 208 opacity10pc 0
+Witness frame 167 boundary 336 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 167 particles 0 centres 0 potential 0 labels 0
+Witness condition 167 life 9477 reserve 203 curse 907 guard 0 load 0.00000 broken 0
+Field frame 168 kind 3 lanes 297 raster 297 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 168 kind 4 lanes 9504 raster 8262 contribute 642 opacity1code 585 opacity10pc 0
+Witness frame 168 boundary 338 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 168 particles 0 centres 0 potential 0 labels 0
+Witness condition 168 life 9477 reserve 201 curse 905 guard 0 load 0.00000 broken 0
+Field frame 169 kind 3 lanes 306 raster 306 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 169 kind 4 lanes 9792 raster 9690 contribute 643 opacity1code 593 opacity10pc 0
+Witness frame 169 boundary 340 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 169 particles 0 centres 0 potential 0 labels 0
+Witness condition 169 life 9477 reserve 199 curse 903 guard 0 load 0.00000 broken 0
+Field frame 170 kind 3 lanes 306 raster 306 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 170 kind 4 lanes 9792 raster 9792 contribute 648 opacity1code 603 opacity10pc 0
+Witness frame 170 boundary 342 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 170 particles 0 centres 0 potential 0 labels 0
+Witness condition 170 life 9477 reserve 196 curse 901 guard 0 load 0.00000 broken 0
+Field frame 171 kind 3 lanes 306 raster 306 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 171 kind 4 lanes 9792 raster 9792 contribute 650 opacity1code 610 opacity10pc 0
+Witness frame 171 boundary 344 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 171 particles 0 centres 0 potential 0 labels 0
+Witness condition 171 life 9477 reserve 194 curse 899 guard 0 load 0.00000 broken 0
+Field frame 172 kind 3 lanes 306 raster 306 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 172 kind 4 lanes 9792 raster 9792 contribute 656 opacity1code 616 opacity10pc 0
+Witness frame 172 boundary 346 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 172 particles 0 centres 0 potential 0 labels 0
+Witness condition 172 life 9477 reserve 192 curse 897 guard 0 load 0.00000 broken 0
+Field frame 173 kind 3 lanes 306 raster 306 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 173 kind 4 lanes 9792 raster 9792 contribute 658 opacity1code 619 opacity10pc 0
+Witness frame 173 boundary 348 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 173 particles 0 centres 0 potential 0 labels 0
+Witness condition 173 life 9477 reserve 190 curse 895 guard 0 load 0.00000 broken 0
+Field frame 174 kind 3 lanes 315 raster 315 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 174 kind 4 lanes 10080 raster 10080 contribute 661 opacity1code 622 opacity10pc 0
+Witness frame 174 boundary 350 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 174 particles 0 centres 0 potential 0 labels 0
+Witness condition 174 life 9477 reserve 188 curse 893 guard 0 load 0.00000 broken 0
+Field frame 175 kind 3 lanes 315 raster 315 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 175 kind 4 lanes 10080 raster 10080 contribute 664 opacity1code 626 opacity10pc 0
+Witness frame 175 boundary 352 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 175 particles 0 centres 0 potential 0 labels 0
+Witness condition 175 life 9477 reserve 185 curse 891 guard 0 load 0.00000 broken 0
+Field frame 176 kind 3 lanes 315 raster 315 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 176 kind 4 lanes 10080 raster 10080 contribute 666 opacity1code 632 opacity10pc 0
+Witness frame 176 boundary 354 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 176 particles 0 centres 0 potential 0 labels 0
+Witness condition 176 life 9477 reserve 183 curse 889 guard 0 load 0.00000 broken 0
+Field frame 177 kind 3 lanes 315 raster 315 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 177 kind 4 lanes 10080 raster 10080 contribute 671 opacity1code 636 opacity10pc 0
+Witness frame 177 boundary 356 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 177 particles 0 centres 0 potential 0 labels 0
+Witness condition 177 life 9477 reserve 181 curse 887 guard 0 load 0.00000 broken 0
+Field frame 178 kind 3 lanes 315 raster 315 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 178 kind 4 lanes 10080 raster 10080 contribute 680 opacity1code 641 opacity10pc 0
+Witness frame 178 boundary 358 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 178 particles 0 centres 0 potential 0 labels 0
+Witness condition 178 life 9477 reserve 179 curse 885 guard 0 load 0.00000 broken 0
+Field frame 179 kind 3 lanes 324 raster 324 contribute 0 opacity1code 0 opacity10pc 0
+Field frame 179 kind 4 lanes 10368 raster 10368 contribute 683 opacity1code 643 opacity10pc 0
+Witness frame 179 boundary 360 root -261.7667 0.0451 0.0000 labels 0 events 0
+Witness field 179 particles 0 centres 0 potential 0 labels 0
+Witness condition 179 life 9477 reserve 177 curse 883 guard 0 load 0.00000 broken 0
+Stills SHA-256 b55dc7f27b13923b426aaeb89c5525c0f5f51bb1ac8b70d622bf631c85cf8c46
+Physics atmosphere peak 648 moving blocks
+Physics outlets 2 hot, 5400 carrier births, 4958 peak, 1047 contacts, 0 refused, 0 lifted, kg entered/declined/retained/retired 0.028900831 0.000000000 0.000263200 0.000556355 and cooled 16889.010808 J
+Afterglow sources 1 accepted 1 declined 0 occluded 0 retired 9 sum projected 325.72036 of 1017.876 cm2
+Catchments 16714.533 m2 initial 0.000000000 m3 + 0.000000000 direct + 0.000000000 routed, stored 0.000000000 shed 0.000000000 departed 0.000000000 evaporated 0.000000000 balance 0
+Roof flight 0 peak 0 accepted 0 deferred 0 breaks 0 sprays 0 limited, 0.000000000 m3 accepted 0.000000000 airborne 0.000000000 film 0.000000000 channel 0.000000000 roof 0.000000000 other 0.000000000 departed 0.000000000 spray 0.000000000 J of 0.000000000 balance 0
+Moving supports patches 0 pairs 0 held 0 swept 0 displaced 0 extracted 0 admitted 0 m3 work 0 shear 0 launch 0 J reaction 0 0 0 Ns
+Paving m3 initial 0.000000000 received 0.000000000 runoff 0.000000000 stored 0.000000000 mobile 0.000000000 evaporated 0.000000000 absorbed 0.000000000 drained 0.000000000 overflow 0.000000000 departed 0.000000000 balance 0.000000000000 shear 0 0.000000000 J
+Physics tick CPU n=360 mean 0.1164 ms p50/p95 histogram 0.11/0.21 ms (5.12 ms cap) peak 0.3455 ms tick 331
+Physics pack CPU excl buffer wait n=180 mean 0.0404 ms p50/p95 histogram 0.05/0.07 ms (5.12 ms cap) peak 0.1190 ms tick 10
+Physics render page wait n=180 mean 0.0003 ms p50/p95 histogram 0.01/0.01 ms (5.12 ms cap) peak 0.0011 ms tick 358
+Physics scene 574 static, 167 driven, 207 linked, 0 peak free, 0 released, 0 births, 0 peak active particles, 0 solid and 0 water contacts, 0 refused releases, 0 denied emissions, 1 peak fluid words
+Camera cover 0 impacts, 0 merges, 0 exits, 0 overflow, 0 retained. Water mm3 in 0.00000 held 0.00000 evaporated 0.00000 out 0.00000. 0 wet pictures peak 0 caps, stamp 0000000000000000
+Offline GPU durations, whole frames, zero-based indices, no display timing
+All frames n=180 median 30.517 ms p95 33.884 ms p99 39.983 ms over 1/60 s 180 peak 73.543 ms at frame 0 tick 2 p99.9 73.543 ms total 5588.375 ms
+GPU over 1/30 s 15 of 180, longest run 3 frames starting at frame 28
+Hair stage at peak 2, longest run over 1/60 s 180 frames starting at frame 0
+Hair stage 0 n=0
+Hair stage 1 n=0
+Hair stage 2 n=61 median 30.999 ms p95 35.289 ms p99 73.543 ms over 1/60 s 61 peak 73.543 ms at frame 0 tick 2 p99.9 73.543 ms total 1959.476 ms
+Hair stage 3 n=119 median 30.059 ms p95 33.385 ms p99 34.667 ms over 1/60 s 119 peak 39.450 ms at frame 140 tick 282 p99.9 39.450 ms total 3628.900 ms
+Hair stage 4 n=0
+Mean street triangles key 171990, moon 282909, camera 110397, clerestory 252231. 0 meshed, slowest restream 0.00 ms
+Reflection and transmission backend software, 473071 triangles, 12322064 resident acceleration bytes, 12222412 uploads in bytes, 16 parcel builds
+Current static occlusion cones in 180 of 180 rebuilt camera plans
+Street camera material calls 16513, plain triangles 9197517, query triangles 10673984
+Immutable 1 m tile bytes 1589296 near, 2807168 far, 74160 plan bytes. Camera 180 builds / 180 uses. 2410 visibility jobs in 180 batches
+Receiver selections 15, shadow draw-list changes 61 of 900 uses
+Rendered 180 at 3840x2160 in 10.839s incl. export, GPU median 30.517 ms p95 33.884 ms; Metal 2826.5 MiB process peak sample 5578.6 MiB; position -261.8 0.0 0.0
+Defender step 282 serial 1 site 2 guard 0 load 0.000000 broken 0 lost 523 life 9477 impulseNs -10.03859 0.25611 -1.18596 worldCm -244.3209 7.0851 142.3283 rootCm -260.1418 0.0036 0.0000 speedCmps 17.0201 outcome open held 0 fraction 0.92840129
+Defender step 282 serial 1 site 2 guard 0 load 0.000000 broken 0 lost 523 life 9477 impulseNs -10.03859 0.25611 -1.18596 worldCm -244.3209 7.0851 142.3283 rootCm -260.1418 0.0036 0.0000 speedCmps 17.0201 outcome open held 0 fraction 0.92840129
+Physics layers 272 active, 0 denied, 240 peak off page, 0.0000000 J, 0.000263200 kg retained, 0.000000000 kg scoured
+{"assets": 63, "gpu": "Apple M5 Max", "height": 2160, "manifest_sha256": "b55dc7f27b13923b426aaeb89c5525c0f5f51bb1ac8b70d622bf631c85cf8c46", "options": ["--player-route", "court-return", "--contact-trace", "--width", "3840", "--rays", "software", "--frames", "180", "--capture-from", "137", "--capture-through", "146"], "pictures": 180, "pngs": 10, "ray_mode": "software", "receipt": "Saint Orra build 8aa8617a2c98ca9dddeb803d8e52bef8fcab3dd0fd5656fa6e1e8c1f1fbb5880 shot f47cbf161e77b05b714a96e47ed82e7a3db097334de06de4986a18af1c4d8e11 take 3710f7330762c0a496d578c6c06febeebd4a1856ace7b94f66859d1853566d35", "rejected_swap_index": null, "width": 3840}

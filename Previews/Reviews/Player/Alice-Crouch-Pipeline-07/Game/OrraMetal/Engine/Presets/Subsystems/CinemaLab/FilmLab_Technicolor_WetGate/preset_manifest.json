@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaLab/FilmLab_Technicolor_WetGate",
+  "category": "Subsystems",
+  "domain": "CinemaLab",
+  "title": "Technicolor 3-Strip Imbibition + Wet-Gate Optical Immersion",
+  "summary": "Configures the photochemical emulsion laboratory for 3-strip dye-transfer Technicolor imbibition separation with full perchloroethylene wet-gate scratch healing and subtle Black Pro-Mist 1/8 highlight bloom.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "cinema-lab",
+    "film-lab",
+    "technicolor",
+    "wet-gate",
+    "photochemical",
+    "spectral"
+  ],
+  "overridden_modules": [
+    "Camera/CinemaLab/photochemical_film_and_filter_lab_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (compiled into compact zero-alloc FilmStockState & OpticalFilterStack)",
+    "memory_impact": "negligible",
+    "notes": "Delivers rich crimson/cyan dye separation with virtually zero base scratch veiling scatter."
+  }
+}

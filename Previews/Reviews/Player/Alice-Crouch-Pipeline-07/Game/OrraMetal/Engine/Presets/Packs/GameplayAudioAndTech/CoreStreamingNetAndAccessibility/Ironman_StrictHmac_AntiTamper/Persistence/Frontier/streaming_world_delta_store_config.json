@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "compression_codec": "lzfse",
+  "cow_snapshot_budget_us": 100
+}

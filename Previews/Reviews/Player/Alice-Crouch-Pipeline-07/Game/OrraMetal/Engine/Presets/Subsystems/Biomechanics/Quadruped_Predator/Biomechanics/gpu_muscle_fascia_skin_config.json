@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "muscle_bulge_gain": 1.15,
+  "tendon_ridge_gain": 1.32,
+  "tendon_ridge_sharpness": 0.22,
+  "bone_slide_mobility_gain": 1.25,
+  "min_dermis_clearance_cm": 0.18,
+  "vascular_blush_gain": 0.35
+}

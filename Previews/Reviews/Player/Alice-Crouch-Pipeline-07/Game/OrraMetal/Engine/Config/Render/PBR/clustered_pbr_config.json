@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "cluster_dim_x": 16,
+  "cluster_dim_y": 9,
+  "cluster_dim_z": 24,
+  "max_lights": 1024,
+  "max_lights_per_cluster": 128,
+  "near_plane_cm": 2.0,
+  "far_plane_cm": 100000.0,
+  "voxel_gi_span_cm": 4096.0
+}

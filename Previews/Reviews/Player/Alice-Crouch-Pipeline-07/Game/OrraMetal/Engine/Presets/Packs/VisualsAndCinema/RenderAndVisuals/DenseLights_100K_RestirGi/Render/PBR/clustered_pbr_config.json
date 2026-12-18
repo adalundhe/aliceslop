@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "cluster_dim_x": 24,
+  "cluster_dim_y": 16,
+  "cluster_dim_z": 32,
+  "max_lights": 1024,
+  "max_lights_per_cluster": 128
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "default_thread_count": 18,
+  "local_deque_capacity": 2048,
+  "injector_queue_capacity": 8192,
+  "worker_spin_us": 0,
+  "wait_spin_us": 0,
+  "worker_wait_timeout_us": 250,
+  "super_cluster_slice_multiplier": 6
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/CreatureBoss_LowFormantRoar",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "Creature Boss — Sub-Bass Formant Vocal Synth & Roar Ducking",
+  "summary": "Monstrous physical vocal tract synthesis: deep 52 Hz fundamental pitch, 6 vocal formants, guttural 0.14 fatigue jitter & 0.72 aspiration turbulence, 0.98 lip radiation, heavy 2.8x DSP soft-clip growl, and dramatic 24 dB mix sidechain ducking when the titan bellows.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "vocal-synth",
+    "creature",
+    "boss",
+    "roar",
+    "formant",
+    "sub-bass"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/partitioned_convolution_and_vocal_synth_config.json",
+    "Audio/audio_dsp_graph_config.json",
+    "Audio/dynamic_mix_and_music_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (6-formant vocal tract filter bank)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Transforms procedural vocal exertion & barks into massive guttural roars that command the entire mix."
+  }
+}

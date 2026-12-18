@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Core/LowJitter_Deterministic",
+  "category": "Subsystems",
+  "domain": "Core",
+  "title": "Low-Jitter Deterministic Cadence",
+  "summary": "Minimizes cross-cluster scheduling jitter with SuperCluster L2-local execution, tight futex spin windows, strict event-bus overflow checking, and deterministic 120 Hz rigid/combat fixed ticks.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "core",
+    "deterministic",
+    "low-jitter",
+    "super-cluster",
+    "fixed-tick"
+  ],
+  "overridden_modules": [
+    "Core/all_core_runtime_config.json",
+    "Core/engine_config.json",
+    "Core/event_bus_config.json",
+    "Core/jobs_config.json",
+    "Core/preset_library_config.json",
+    "Core/system_scheduler_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (prefers 6 Super cores for small/medium waves)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (standard capacities)",
+    "notes": "Trades peak 18-core fan-out throughput for minimal frame-time variance and strict causal determinism."
+  }
+}

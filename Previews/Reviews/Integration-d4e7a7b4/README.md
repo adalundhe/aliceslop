@@ -1,0 +1,11 @@
+# Studio camera and the shared job update
+
+[Recording](studio-source.mp4) · [Replay](studio-again.mp4) · [Earlier windowed take](../Integration-b27a7670/studio-source.mp4) · [Street comparison](../Integration-54d3b732/Walk.html)
+
+The source for this check used the [camera changes](Paths.json) and [Physics changes](Physics.json) together. The previous [window log](../Integration-b27a7670/studio-source.log) recorded 86 presented frames from 88 submissions, with a median interval of 33.333 ms and a 95th percentile of 41.667 ms. The screen was locked for this build's [test route](studio-source.proof). That take and its [playback](studio-again.proof) ran offscreen at 1280 × 720. Comparing the inputs and assets independently matters because the encoded movie also carries build and take identifiers.
+
+The [four-way check](witness.log) verified all 360 simulation records between the live and offscreen routes. All four runs produced the same 180 submitted frames, 180 decoded pictures and 141 decoded stereo blocks. The [five launches](All-GPU.log) of this build issued 374 GPU submissions totaling 6,774.125 ms, with no failed or invalid timestamps. GPU durations can overlap. These times cannot predict window performance.
+
+The [36 mm result](Default.png) comes from the project framing settings. A [single session layer](framing_config.json) changed all three pictures at [48 mm](Tele.png). Clearing the layer reproduced the [initial image](Return.png) at each step. All nine match the pre-Physics build. With the [required framing input removed](../Integration-StudioJoin/Camera/missing.log) the camera refused to start. The previous lens trial documents a [wider veil](../Integration-b27a7670/Controls/Wide-0002.png) and the [invalid zero spread](../Integration-b27a7670/Controls/Invalid.log).
+
+The default routes through SceneCamera, CameraDirector and the prepared CinemaFrontier program. The shader streamer resolved 46 render and 24 compute states without fallback. The project keeps a manual 60 Hz camera and linear sensor transfer. The two sparse overrides leave engine defaults available. The explicit alternate camera setting selects the engine optical filters. These runs used software street rays. They do not certify the hardware ray path, weather shutter, the separate survey material trial or the 4K performance goal.

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "capsule_radius_cm": 28.0,
+  "jump_clearance_cm": 172.0,
+  "crouch_headroom_min_cm": 141.0,
+  "crouch_headroom_max_cm": 169.0,
+  "crouch_probe_radius_cm": 71.0,
+  "sprint_speed_cmps": 540.0,
+  "dash_speed_cmps": 720.0,
+  "dash_commit_ticks": 115,
+  "dash_turn_limit_deg": 22.5,
+  "dash_probe_distance_cm": 2.0,
+  "dash_probe_ticks": 30,
+  "stair_walk_speed_cmps": 64.0,
+  "jump_force_min": 0.34,
+  "jump_capacity_low": 0.13,
+  "jump_capacity_high": 0.85,
+  "dash_jump_min_speed_cmps": 260.0,
+  "listening_loop_ticks": 960
+}

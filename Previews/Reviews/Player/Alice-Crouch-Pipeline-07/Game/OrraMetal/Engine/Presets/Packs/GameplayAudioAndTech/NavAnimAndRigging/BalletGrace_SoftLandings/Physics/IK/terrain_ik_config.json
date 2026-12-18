@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "lookahead_time_s": 0.18,
+  "max_pelvis_drop_cm": 48.0,
+  "pelvis_smooth_speed": 18.0,
+  "foot_smooth_speed": 28.0,
+  "com_balance_gain": 0.55
+}

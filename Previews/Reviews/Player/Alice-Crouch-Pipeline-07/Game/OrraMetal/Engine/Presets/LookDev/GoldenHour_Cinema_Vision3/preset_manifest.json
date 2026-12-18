@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "LookDev/GoldenHour_Cinema_Vision3",
+  "category": "LookDev",
+  "title": "Golden Hour Cinema \u2014 Kodak Vision3 250D",
+  "summary": "Warm late-afternoon cinema profile pairing a VistaVision 50 mm f/2.0 prime and Kodak Vision3 250D emulsion with rich Mie turbidity, high silver-lining Nubis clouds, warm ACES 2.0 CDL balance, and subtle halation.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lookdev",
+    "golden-hour",
+    "kodak-vision3",
+    "cinema",
+    "warm",
+    "aces-2.0"
+  ],
+  "target_hardware": "All Apple Silicon GPUs (Apple XDR / Display P3 recommended)",
+  "memory_budget_note": "Neutral memory delta (< 8 MiB); reuses active render targets.",
+  "frame_budget_note": "< 0.4 ms GPU overhead for optical halation, film grain, and warm volumetric fog scatter.",
+  "overridden_modules": [
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "Render/PostProcess/post_process_config.json",
+    "World/Clouds/nubis_clouds_config.json"
+  ]
+}

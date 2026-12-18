@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "windmill_gain": 115.0,
+  "windmill_max_torque_nm": 160.0,
+  "torso_counter_twist_gain": 85.0,
+  "step_lift_clearance_cm": 26.0,
+  "upright_torque_kp_nm": 170.0,
+  "upright_torque_kd_nms": 18.0
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/DesertSandstorm_Abrasion",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Arid Desert Sandstorm Abrasion & UV Bleaching",
+  "summary": "Scorching 45 C haboob (12% RH, 28 m/s grit-laden wind, zero precipitation): rapid 240 hr UV bleaching up to 88%, aggressive aeolian grit scouring and patina carving, suppressed organic biogrowth, and crisp sunlit quartz-grain specular micro-glints.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "desert",
+    "sandstorm",
+    "abrasion",
+    "arid",
+    "uv-bleach",
+    "glints"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json",
+    "Physics/Thermo/condensation_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (high-gain procedural microstructure quartz glints)",
+    "memory_impact": "negligible",
+    "notes": "Pairs naturally with DryDesertSand_DruckerPrager and SparseTundra_WideVista for expansive dune wastelands."
+  }
+}

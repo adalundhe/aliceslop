@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "flank_eval_weight": 0.65,
+  "posture_eval_weight": 1.1,
+  "iterations_per_root": 64
+}

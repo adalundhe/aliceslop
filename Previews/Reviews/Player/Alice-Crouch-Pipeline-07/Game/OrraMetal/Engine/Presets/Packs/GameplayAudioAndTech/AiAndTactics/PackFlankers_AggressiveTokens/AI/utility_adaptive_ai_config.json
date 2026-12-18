@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_flank_bias": 0.75,
+  "default_min_action_hold_sec": 0.3
+}

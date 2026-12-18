@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "buffer_width": 1280,
+  "buffer_height": 720,
+  "initial_candidates": 48,
+  "temporal_m_clamp": 24,
+  "spatial_neighbors": 5,
+  "spatial_radius_px": 18.0,
+  "enable_visibility_pass": true,
+  "enable_unbiased_mis": true
+}

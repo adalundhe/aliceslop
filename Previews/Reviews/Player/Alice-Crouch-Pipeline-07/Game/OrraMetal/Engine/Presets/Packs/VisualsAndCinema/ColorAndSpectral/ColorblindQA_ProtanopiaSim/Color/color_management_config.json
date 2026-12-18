@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_working_space": "rec709_srgb",
+  "delta_e2000_k_l": 1.5,
+  "delta_e2000_k_c": 2.0,
+  "delta_e2000_k_h": 2.0
+}

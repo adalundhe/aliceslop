@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/ShallowCoral_ShorelineBreak",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Shallow Coral Reef & Curling Shoreline Surf Break",
+  "summary": "Crystal-clear tropical beaches and reef shelves: strong bathymetric shoaling (1.35 exponent, 0.68 breaking ratio, 1.45 break strength) over a 6.5 m shelf coupled into a high-resolution 256x256 (0.18 m/cell) SWE surf zone with lingering sea-foam lace and turquoise low-absorption Beer-Lambert optics.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "fluids",
+    "ocean",
+    "shoreline",
+    "surf",
+    "coral",
+    "shoaling",
+    "swe"
+  ],
+  "overridden_modules": [
+    "Physics/Fluids/Frontier/apic_flip_liquid_config.json",
+    "Physics/Fluids/Frontier/ocean_spectrum_coupler_config.json",
+    "Physics/Fluids/fluid_gas_compute_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium-high (3x 512 FFT cascades + 256x256 120 Hz fine SWE surf strip)",
+    "memory_impact": "medium",
+    "notes": "Built specifically for beach coves, tidal shoals, and coastal wading where curling surf transitions cleanly to shallow SWE."
+  }
+}

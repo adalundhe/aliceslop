@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "tier0_max_active": 128,
+  "tier1_max_active": 512,
+  "tier0_distance_m": 35.0,
+  "tier1_distance_m": 80.0,
+  "get_up_duration_s": 1.35,
+  "get_up_entry_inertialize_s": 0.18,
+  "get_up_exit_inertialize_s": 0.18,
+  "enable_parallel": true
+}

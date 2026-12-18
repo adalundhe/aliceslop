@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Render/Frontier2030_NeuralAndGlints",
+  "category": "Subsystems",
+  "domain": "Render",
+  "title": "Frontier 2030 Neural GI, NTC & Wave-Optics Glints",
+  "summary": "Activates OrraMetal's frontier rendering stack: high-res online Neural Radiance Cache, 1024px 32 dB Neural Texture Compression, wave-optics microfacet glints with Stokes polarization & VRS, and dispersive spectral caustics.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "frontier",
+    "neural-radiance-cache",
+    "ntc",
+    "glints",
+    "polarization",
+    "vrs"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/spectral_caustics_config.json",
+    "Render/Neural/neural_radiance_cache_config.json",
+    "Render/Neural/neural_texture_compression_config.json",
+    "Render/Visuals/aaa_shading_models_config.json",
+    "Render/Visuals/hybrid_reflections_config.json",
+    "Render/WaveOptics/glint_polarized_vrs_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (all-core NTC training / cache sync)",
+    "gpu_impact": "high (online NRC training + 3-bounce polarized RT + spectral caustics)",
+    "memory_impact": "medium (compressed NTC latents offset higher NRC/glint buffers)",
+    "notes": "Showcases next-generation neural and wave-optics rendering on Apple M4/M5 GPU hardware raytracing."
+  }
+}

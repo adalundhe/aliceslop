@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "fog": {
+    "far_cm": 35000.0,
+    "base_density": 0.004,
+    "anisotropy_g": 0.45,
+    "albedo": [
+      0.96,
+      0.91,
+      0.82
+    ],
+    "sun_intensity": 5.5
+  },
+  "exposure": {
+    "max_ev100": 18.0
+  }
+}

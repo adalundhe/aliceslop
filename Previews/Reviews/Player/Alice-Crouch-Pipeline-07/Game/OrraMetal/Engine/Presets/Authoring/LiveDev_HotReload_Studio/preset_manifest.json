@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Authoring/LiveDev_HotReload_Studio",
+  "category": "Authoring",
+  "title": "LiveDev Studio \u2014 Deep Telemetry, Remote Tools & Fast Shader Iteration",
+  "summary": "Day-to-day interactive development overlay: expands profiler/debug-draw/console rings 4x, boosts Remote RPC server throughput, extends CombatInspector frame history to 20 seconds, emits Metal graph debug comments, and maximizes parallel shader compilation.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "authoring",
+    "livedev",
+    "hot-reload",
+    "profiler",
+    "debug-draw",
+    "remote",
+    "studio"
+  ],
+  "target_hardware": "Developer Apple Silicon Workstation (32+ GiB recommended)",
+  "memory_budget_note": "+140 MiB for 65k/thread profiler rings, 131k debug lines, 64 MiB Remote RPC outbox, and 8k graph trace ring.",
+  "frame_budget_note": "4 ms/frame remote pump cap & up to 32 concurrent Metal PSO compiles for rapid live iteration.",
+  "overridden_modules": [
+    "Combat/combat_inspector_config.json",
+    "Cooker/asset_cooker_config.json",
+    "Graph/Frontier/node_graph_debugger_and_gpu_backend_config.json",
+    "Remote/server_config.json",
+    "Streaming/shader_pipeline_streamer_config.json",
+    "Telemetry/console_config.json",
+    "Telemetry/debug_draw_config.json",
+    "Telemetry/profiler_config.json"
+  ]
+}

@@ -1,0 +1,28 @@
+dry.log Startup GPU submissions 1 sum 0.903 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.903 ms, invalid 0, failed 0
+dry.log Ridge GPU submissions 1 sum 0.650 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.650 ms, invalid 0, failed 0
+dry.log Offline GPU submissions 8 sum 426.061 ms (overlap possible), render 8/426.061 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+focus.log Startup GPU submissions 1 sum 1.058 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.058 ms, invalid 0, failed 0
+focus.log Ridge GPU submissions 1 sum 0.994 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.994 ms, invalid 0, failed 0
+focus.log Offline GPU submissions 3 sum 163.463 ms (overlap possible), render 3/163.463 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+full.log Startup GPU submissions 1 sum 1.330 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.330 ms, invalid 0, failed 0
+full.log Ridge GPU submissions 1 sum 1.067 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.067 ms, invalid 0, failed 0
+full.log Offline GPU submissions 8 sum 852.714 ms (overlap possible), render 8/852.714 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+live.log Startup GPU submissions 1 sum 1.086 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.086 ms, invalid 0, failed 0
+live.log Ridge GPU submissions 1 sum 0.633 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.633 ms, invalid 0, failed 0
+live.log Window GPU submissions 61 sum 2980.414 ms (overlap possible), render 61/2980.414 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+live.log Offline GPU submissions 180 sum 8213.638 ms (overlap possible), render 180/8213.638 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+street-again.log Startup GPU submissions 1 sum 1.009 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.009 ms, invalid 0, failed 0
+street-again.log Ridge GPU submissions 1 sum 0.633 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/0.633 ms, invalid 0, failed 0
+street-again.log Offline GPU submissions 180 sum 8621.647 ms (overlap possible), render 180/8621.647 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+street-source.log Startup GPU submissions 1 sum 1.094 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.094 ms, invalid 0, failed 0
+street-source.log Ridge GPU submissions 1 sum 1.296 ms (overlap possible), render 0/0.000 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 1/1.296 ms, invalid 0, failed 0
+street-source.log Offline GPU submissions 180 sum 8652.558 ms (overlap possible), render 180/8652.558 ms, stream 0/0.000 ms, readback 0/0.000 ms, upload 0/0.000 ms, invalid 0, failed 0
+dry.log Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 28.043453 ms (overlap possible)
+focus.log Stock Metal IO cumulative session submitted 64 completed 64 pending 0 failed 0 invalid 0 logical bytes 5592320 host-to-callback sum 24.303895 ms (overlap possible)
+full.log Stock Metal IO cumulative session submitted 90 completed 90 pending 0 failed 0 invalid 0 logical bytes 37748616 host-to-callback sum 35.428355 ms (overlap possible)
+live.log Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 80.298801 ms (overlap possible)
+street-again.log Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 31.907785 ms (overlap possible)
+street-source.log Stock Metal IO cumulative session submitted 86 completed 86 pending 0 failed 0 invalid 0 logical bytes 13281848 host-to-callback sum 34.264403 ms (overlap possible)
+6 launches, 632 GPU submissions, 29922.248 summed ms, 0 invalid, 0 failed
+6 pools, 476 Metal IO commands, 476 completed, 0 pending, 0 failed, 0 invalid, 88778800 logical bytes, 234.246692 summed ms
+Overlaps possible. IO measures host to callback for the last cumulative sample per pool. Excludes other builds and separate test probes.

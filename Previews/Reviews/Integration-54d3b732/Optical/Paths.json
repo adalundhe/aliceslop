@@ -1,0 +1,22 @@
+{
+  "Engine/Camera/CinemaFrontier/MultiElementLensOptics.h": [
+    "a03919a3a0278c4478925d6c4e1c68243ce352de8cce0d5fb52c42aab4f5b566",
+    "9e3346d138e577c60ef24abd9dd7c20f10ec36a4f13182bcab610e9970e0c9d2"
+  ],
+  "Engine/Camera/CinemaFrontier/MultiElementLensOptics.hpp": [
+    "e29a2e3d7c73917281d8d0d75e9e4eda956e1d836c479c9a97a4967f9a32892b",
+    "348802604d7013d2f2e0b4da1d4c6f8bedaa82d0fd2ad10cfe983cfadd2705f1"
+  ],
+  "Engine/Camera/CinemaFrontier/MultiElementLensOptics.metal": [
+    "384b376d04157a9c99ff041b531b9437fe4d8a2b8d47aaf8582a15ca43bdbf0c",
+    "03d63b91a1eee46dd75812dbc3a9016a4c5ea5ee3987a5e2848675bc2df289fd"
+  ],
+  "Engine/Config/Camera/CinemaFrontier/multi_element_lens_optics_config.json": [
+    "21ded05824a290fd31f48f3aca827ca98a868cdb2aa99b8a1c9254f6a4a2c539",
+    "832cf1f2c6c031feb20364711b41dc605908ddc67b35d9111bcfa7d15d2da852"
+  ],
+  "tests/CinemaCameraFrontierTest.mm": [
+    "572e329c24ef96e314ed38965abad498df4fa2c64b1ca33d10c280a16b7a00f7",
+    "d762a1fda395d1c4448fea3969b2180bfb0ba12d09cd98e76c195aa479fb2c8a"
+  ]
+}

@@ -1,0 +1,1 @@
+bash ./Play\ Saint\ Orra\ Metal.command --player-route crouch-pace --yaw 1.57079632679 --zoom .97 --ev .17 --rays software --width 1920 --frames 840 --write-tape /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Movement203/Pace448/Proof/Pace.ortp --movie /Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Movement203/Pace448/Proof/Pace.mp4 

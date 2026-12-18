@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AiAndTactics/DeepLookahead_512Node_MCTS",
+  "category": "Packs",
+  "domain": "AiAndTactics",
+  "title": "Deep Lookahead — 512-Node 6-Ply Tactical MCTS Planner",
+  "summary": "Grandmaster multi-step tactical tree search: 512 MCTS nodes per root across 32 parallel root trees, 6-ply depth, 120 rollouts/root, sharpened 1.18 UCB exploration, expanded 1,024-fact HTN world state, and heightened environmental hazard exploitation.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "mcts",
+    "lookahead",
+    "512-node",
+    "tactics",
+    "planning",
+    "deep-search"
+  ],
+  "overridden_modules": [
+    "AI/HTN/world_state_config.json",
+    "AI/environmental_affordances_config.json",
+    "AI/tactical_lookahead_config.json",
+    "AI/tactical_query_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium-high (+1.5 ms across parallel worker threads during tactical replanning)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (~8 MiB for 32x512 MCTS node arenas)",
+    "notes": "Ideal for elite commanders, chess-like duelists, and tactical squad leaders exploiting fire/oil/collapse traps."
+  }
+}

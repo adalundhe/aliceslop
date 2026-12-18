@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "air_dx_m": 0.45,
+  "air_buoyancy_beta": 0.014,
+  "air_smoke_weight": 0.085,
+  "air_vorticity_eps": 0.36,
+  "air_velocity_damping": 0.015,
+  "air_scalar_damping": 0.005
+}

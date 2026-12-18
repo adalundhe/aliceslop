@@ -1,0 +1,4 @@
+Saint Orra build 1a2b6e3defd4c12249412237b01464bf63732e3b1f705965b80483bdb09229cc shot d2b9ac7b453578d4c2c5db326d69a3f76854bb305ecd033ef7213e1c8315a03f take 5298bb23e99415529b1036a368d0434fb8cf0eea246856fc1707d8d1c93c74d9
+Settings {"gpu": "Apple M5 Max", "input_ticks": 360, "options": {"--play-tape": "ebc3ff9fe32f8984ae19e527d926ecbfb72a4218b007e277b348f60b039fa2cb", "--width": 1280}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  190 assets
+Movie SHA-256 ed10068ea7e7292649eb38d56f66b1c244884ea82c15598de6a96b0cfdf87d84
+/Users/adalundhe/Projects/aliceslop/Saved/OrraMetal/Integration/Metered/Saved/OrraMetal/Integration/replay.60y4ji/street-again.mp4  1280 × 720 h264 180 consecutive pictures at 60 Hz, aac 144000 stereo frames, peak 0.02436

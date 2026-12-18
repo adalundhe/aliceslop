@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 0.0,
+    "ambient_temp_k": 294.15,
+    "relative_humidity_01": 0.45,
+    "salinity_g_kg": 0.0,
+    "wind_speed_mps": 0.2
+  },
+  "rates": {
+    "moss_growth_tau_hours": 50000.0,
+    "moss_max_thickness_mm": 0.1,
+    "oxidation_tau_hours": 25000.0,
+    "wear_polish_roughness_reduction": 0.78
+  }
+}
