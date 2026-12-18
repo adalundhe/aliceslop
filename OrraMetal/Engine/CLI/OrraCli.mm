@@ -4924,7 +4924,8 @@ inline int cmdBridge( const CliDispatchContext& ctx, const std::vector<std::stri
 inline int cmdCapture( const CliDispatchContext& ctx, const std::vector<std::string>& args, std::ostream& out,
 					   std::ostream& err ) {
 	if ( hasHelpFlag( args ) ) {
-		out << "Usage: orra capture <cadence|audit-motion|verify-proof|survey|bake> [options] [--json]\n";
+		out << "Usage: orra capture <cadence|audit-motion|verify-proof|survey|bake> [options] [--json]\n"
+			<< "  verify-proof --mp4 <movie> | --receipt <note>   parse build, shot and take digests\n";
 		return 0;
 	}
 	std::string action = "cadence";
@@ -5068,6 +5069,7 @@ inline int cmdCapture( const CliDispatchContext& ctx, const std::vector<std::str
 		uint32_t pngW = 0u;
 		uint32_t pngH = 0u;
 		std::string receiptNote;
+		std::filesystem::path mp4Path;
 
 		for ( size_t i = idx; i < args.size(); ++i ) {
 			const auto& a = args[i];
@@ -5083,14 +5085,33 @@ inline int cmdCapture( const CliDispatchContext& ctx, const std::vector<std::str
 				(void)parseUint32Strict( args[++i], pngW );
 			} else if ( a == "--height" && i + 1u < args.size() ) {
 				(void)parseUint32Strict( args[++i], pngH );
-			} else if ( a == "--receipt" && i + 1u < args.size() ) {
+			} else if ( a == "--receipt" && i + 1u < args.size() && receiptNote.empty() ) {
 				receiptNote = args[++i];
+				if ( receiptNote.empty() )
+					return emitError( ctx, out, err, 2, "capture verify-proof", "empty receipt" );
+			} else if ( a == "--mp4" && i + 1u < args.size() && mp4Path.empty() ) {
+				mp4Path = args[++i];
+				if ( mp4Path.empty() )
+					return emitError( ctx, out, err, 2, "capture verify-proof", "empty movie path" );
 			} else {
 				return emitError( ctx, out, err, 2, "capture verify-proof", "unknown option: " + a );
 			}
 		}
 
-		engine::diagnostics::CaptureProofVerifier verifier;
+		auto registry = cliRegistry( ctx.orraRoot );
+		auto config = engine::diagnostics::CaptureProofAndVisualRegressionConfig::loadDefaultConfig( registry );
+		if ( !config )
+			return emitError( ctx, out, err, 1, "capture verify-proof", config.error().format() );
+		engine::diagnostics::CaptureProofVerifier verifier( *config.value() );
+		if ( !mp4Path.empty() ) {
+			if ( !receiptNote.empty() || !captureDir.empty() || !manifestPin.empty() || !receiptsRoot.empty() ||
+				 !pngPath.empty() || pngW || pngH )
+				return emitError( ctx, out, err, 2, "capture verify-proof", "choose a single proof source" );
+			auto note = verifier.extractMp4DescriptionFromFile( mp4Path );
+			if ( !note )
+				return emitError( ctx, out, err, 1, "capture verify-proof", note.error().message );
+			receiptNote = std::move( note ).value();
+		}
 		if ( !captureDir.empty() && !manifestPin.empty() && !receiptsRoot.empty() ) {
 			auto res = verifier.verifyStillManifest( captureDir, manifestPin, receiptsRoot, {}, {} );
 			if ( !res ) {

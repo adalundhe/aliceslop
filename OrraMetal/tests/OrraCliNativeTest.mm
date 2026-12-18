@@ -535,6 +535,45 @@ int runAllTests() {
 			t, "capture verify-proof --json", invokeCli( { "capture", "verify-proof", "--json" } ), 0 );
 		expectJsonBool( t, "capture verify-proof --json", prfObj, "ok", true );
 		expectJsonIntGe( t, "capture verify-proof --json", prfObj, "png_bytes", 1 );
+		{
+			const auto movie = tmp.path / "trial.mp4";
+			const auto root = tmp.path / "recording";
+			const auto settings =
+				root / "Engine/Config/Diagnostics/capture_proof_and_visual_regression_config.json";
+			std::filesystem::create_directories( settings.parent_path() );
+			const auto note = "Motion Studio build " + std::string( 64, '1' ) + " shot " + std::string( 64, '2' ) +
+							  " take " + std::string( 64, '3' );
+			auto frame = engine::diagnostics::CaptureProofVerifier::buildMinimalMp4ProofContainer( note );
+			auto save = [&] {
+				std::ofstream out( movie, std::ios::binary );
+				out.write( reinterpret_cast<const char*>( frame.data() ), std::streamsize( frame.size() ) );
+				t.check( out.good(), "write capture proof fixture" );
+			};
+			save();
+			const char* name = "ORRA_CONFIG_OVERRIDES";
+			const char* env = std::getenv( name );
+			const std::string prior = env ? env : "";
+			const bool hadEnv = env != nullptr;
+			::setenv( name, root.c_str(), 1 );
+			auto proof = [&] { return invokeCli( { "capture", "verify-proof", "--mp4", movie.string(), "--json" } ); };
+			std::ofstream( settings ) << R"({"receipt_product_prefix":"Motion Studio"})";
+			const auto got = expectStrictJson( t, "capture movie receipt", proof(), 0 );
+			expectJsonStringEq( t, "movie receipt", got, "build_digest", std::string( 64, '1' ) );
+			expectJsonStringEq( t, "movie receipt", got, "shot_digest", std::string( 64, '2' ) );
+			expectJsonStringEq( t, "movie receipt", got, "take_digest", std::string( 64, '3' ) );
+			t.check( invokeCli( { "capture", "verify-proof", "--mp4", movie.string(), "--receipt", note } ).exitCode ==
+						 2, "capture rejects competing receipt" );
+			std::ofstream( settings ) << R"({"receipt_product_prefix":"Different"})";
+			t.check( proof().exitCode == 1, "capture rejects wrong application name" );
+			std::ofstream( settings ) << R"({"receipt_product_prefix":"Motion Studio"})";
+			frame.pop_back();
+			save();
+			t.check( proof().exitCode == 1, "capture rejects incomplete movie" );
+			if ( hadEnv )
+				::setenv( name, prior.c_str(), 1 );
+			else
+				::unsetenv( name );
+		}
 
 		const auto srvObj =
 			expectStrictJson( t, "capture survey --json", invokeCli( { "capture", "survey", "--json" } ), 0 );
