@@ -158,7 +158,7 @@ struct SurfaceLiquidFieldConfig {
 	float cellSizeM = 0.01f;
 	uint32_t substepsPerFrame = 2u;
 	float maxSubstepDtS = 0.05f;
-	float gravityMps2 = 9.80665f;
+	float gravityMps2 = kSlfStdGravityMps2;
 	float maxRivuletSpeedMps = 6.0f;
 	float contactPinningScale = 1.0f;
 	float capillarySpreadScale = 1.0f;
@@ -222,7 +222,7 @@ struct SurfaceLiquidFieldConfig {
 		c.cellSizeM = r.requireFloat( "cell_size_m", 0.0005f, 1.0f );
 		c.substepsPerFrame = r.requireUint( "substeps_per_frame", 1u, 32u );
 		c.maxSubstepDtS = r.requireFloat( "max_substep_dt_s", 1.0e-4f, 0.5f );
-		c.gravityMps2 = r.requireFloat( "gravity_mps2", 0.0f, 50.0f );
+		c.gravityMps2 = r.requireFloat( "gravity_mps2", 0.0f, kSlfMaxGravityMps2 );
 		c.maxRivuletSpeedMps = r.requireFloat( "max_rivulet_speed_mps", 0.05f, 50.0f );
 		c.contactPinningScale = r.requireFloat( "contact_pinning_scale", 0.0f, 20.0f );
 		c.capillarySpreadScale = r.requireFloat( "capillary_spread_scale", 0.0f, 20.0f );
@@ -582,9 +582,15 @@ public:
 	// Configures an arbitrary planar 3D patch (flat floor, tilted slope, vertical wall, overhang).
 	void configurePlanarSurface( simd_float3 originM, simd_float3 rawTangentU, simd_float3 rawTangentV,
 								 uint32_t substrateId, SlfF3 dryAlbedoRgb = SlfF3{ 0.55f, 0.52f, 0.48f },
-								 float grainAngleRad = 0.0f,
-								 simd_float3 worldGravityMps2 = simd_make_float3( 0.0f, 0.0f,
-																				  -kSlfStdGravityMps2 ) ) {
+								 float grainAngleRad = 0.0f ) {
+		configurePlanarSurface( originM, rawTangentU, rawTangentV, substrateId, dryAlbedoRgb, grainAngleRad,
+								simd_make_float3( 0.f, 0.f, -cfg_.gravityMps2 ) );
+	}
+
+	// Explicit world acceleration takes precedence, including a zero vector.
+	void configurePlanarSurface( simd_float3 originM, simd_float3 rawTangentU, simd_float3 rawTangentV,
+								 uint32_t substrateId, SlfF3 dryAlbedoRgb, float grainAngleRad,
+								 simd_float3 worldGravityMps2 ) {
 		if ( !active_ ) {
 			return;
 		}

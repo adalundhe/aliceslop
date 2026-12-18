@@ -62,6 +62,7 @@ ORRA_SLF_CONST float kSlfZeroCelsiusK = 273.15f;
 
 ORRA_SLF_CONST float kSlfStainMaxOptical = 8.0f;
 ORRA_SLF_CONST float kSlfGeomGravScaleMps2 = 20.0f;
+ORRA_SLF_CONST float kSlfMaxGravityMps2 = 50.0f;
 ORRA_SLF_CONST float kSlfMinActiveDepthM = 1.0e-8f;
 ORRA_SLF_CONST float kSlfFaceDonorCflCap = 0.24f;
 
@@ -80,6 +81,7 @@ enum SurfaceCellGeomFlags : uint32_t {
 	kSlfGeomActive = 1u << 0u,
 	kSlfGeomOpenBoundary = 1u << 1u,
 	kSlfGeomCeiling = 1u << 2u,
+	kSlfGeomWideGravity = 1u << 3u, // All three signed components use the extended range.
 };
 
 enum PorousSubstrateKind : uint32_t {
@@ -139,7 +141,7 @@ static_assert( alignof( PorousSubstrateDesc ) == 16u, "PorousSubstrateDesc must 
 // Exact 16-byte (alignas(16)) per-cell 3D surface geometry, slope projection, grain angle & albedo.
 struct alignas( 16 ) SurfaceCellGeometry {
 	uint32_t dryAlbedoSubPack; // [0..7] R, [8..15] G, [16..23] B, [24..31] substrateId
-	uint32_t tangentGravPack;  // [0..15] gTanU snorm16, [16..31] gTanV snorm16 (scale +/-20 m/s^2)
+	uint32_t tangentGravPack;  // [0..15] gTanU snorm16, [16..31] gTanV snorm16 (see geomGravityScale)
 	uint32_t normalGrainPack;  // [0..15] gNorm snorm16, [16..31] grainAngle unorm16 [0, 2*pi)
 	uint32_t elevMaskPack;	   // [0..15] elevM fp16, [16..23] porosityScale unorm8 [0,2], [24..31] geomFlags
 };
@@ -510,15 +512,22 @@ inline SurfaceCellGeometry makeSurfaceCellGeometry( SlfF3 dryAlbedoRgb, uint32_t
 	const uint32_t sub8 = substrateId & 0xFFu;
 	g.dryAlbedoSubPack = r8 | ( g8 << 8u ) | ( b8 << 16u ) | ( sub8 << 24u );
 
-	const uint32_t gu16 = packSnorm16( gTanUMps2 / kSlfGeomGravScaleMps2 );
-	const uint32_t gv16 = packSnorm16( gTanVMps2 / kSlfGeomGravScaleMps2 );
+	// Keep sub-millimetre/s² precision at normal gravity. A single bit extends
+	// the range to all accelerations supported by the field configuration.
+	const bool wide =
+		sMax( sMax( sAbs( gTanUMps2 ), sAbs( gTanVMps2 ) ), sAbs( gNormMps2 ) ) > kSlfGeomGravScaleMps2;
+	const float scale = wide ? kSlfMaxGravityMps2 : kSlfGeomGravScaleMps2;
+	geomFlags =
+		( geomFlags & ~uint32_t( kSlfGeomWideGravity ) ) | ( wide ? uint32_t( kSlfGeomWideGravity ) : 0u );
+	const uint32_t gu16 = packSnorm16( gTanUMps2 / scale );
+	const uint32_t gv16 = packSnorm16( gTanVMps2 / scale );
 	g.tangentGravPack = gu16 | ( gv16 << 16u );
 
 	float wrappedAngle = grainAngleRad - kSlfTwoPi * sFloor( grainAngleRad / kSlfTwoPi );
 	if ( wrappedAngle < 0.0f ) {
 		wrappedAngle += kSlfTwoPi;
 	}
-	const uint32_t gn16 = packSnorm16( gNormMps2 / kSlfGeomGravScaleMps2 );
+	const uint32_t gn16 = packSnorm16( gNormMps2 / scale );
 	const uint32_t ang16 = packUnormN( wrappedAngle / kSlfTwoPi, 16u );
 	g.normalGrainPack = gn16 | ( ang16 << 16u );
 
@@ -540,18 +549,23 @@ inline uint32_t geomSubstrateId( SurfaceCellGeometry g ) {
 	return ( g.dryAlbedoSubPack >> 24u ) & 0xFFu;
 }
 
+inline float geomGravityScale( SurfaceCellGeometry g ) {
+	return ( ( g.elevMaskPack >> 24u ) & kSlfGeomWideGravity ) != 0u ? kSlfMaxGravityMps2
+																	 : kSlfGeomGravScaleMps2;
+}
+
 inline SlfF2 geomTangentGravity( SurfaceCellGeometry g ) {
 	return SlfF2{
 		slf_detail::unpackSnorm16( static_cast<uint16_t>( g.tangentGravPack & 0xFFFFu ) ) *
-			kSlfGeomGravScaleMps2,
+			geomGravityScale( g ),
 		slf_detail::unpackSnorm16( static_cast<uint16_t>( ( g.tangentGravPack >> 16u ) & 0xFFFFu ) ) *
-			kSlfGeomGravScaleMps2,
+			geomGravityScale( g ),
 	};
 }
 
 inline float geomNormalGravity( SurfaceCellGeometry g ) {
 	return slf_detail::unpackSnorm16( static_cast<uint16_t>( g.normalGrainPack & 0xFFFFu ) ) *
-		   kSlfGeomGravScaleMps2;
+		   geomGravityScale( g );
 }
 
 inline float geomGrainAngleRad( SurfaceCellGeometry g ) {

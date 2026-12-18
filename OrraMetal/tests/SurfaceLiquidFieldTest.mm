@@ -315,6 +315,73 @@ void testAbiConfigZeroCostAndVram( id<MTLDevice> gpu, id<MTLCommandQueue> queue,
 				 static_cast<double>( liveVram ) / ( 1024.0 * 1024.0 ), liveRatio );
 }
 
+// Verify gravity in the geometry uploaded to Metal, then observe the liquid motion.
+// The configured magnitude applies on Z-down unless a caller passes a world vector.
+void testPlanarGravity( id<MTLDevice> device, id<MTLCommandQueue> queue, id<MTLLibrary> library ) {
+	const simd_float3 origin{ 0.f, 0.f, 0.f }, down{ 0.f, 0.f, -1.f };
+	const simd_float3 along{ std::sqrt( .75f ), 0.f, -.5f }, across{ 0.f, 1.f, 0.f };
+	auto travel = [&]( float gravity, bool explicitWorld, simd_float3 vector ) {
+		ConfigRegistry registry;
+		registry.setEngineOverrideJson( "Physics/Fluids/Frontier/SurfaceLiquidField",
+										"{\"gravity_mps2\":" + std::to_string( gravity ) + "}" );
+		auto cfg = *requireConfigOrThrow( SurfaceLiquidFieldConfig::loadDefaultConfig( registry ) );
+		need( cfg.gravityMps2 == gravity, "Surface field did not read the registered gravity" );
+		cfg.gridDimX = 32;
+		cfg.gridDimY = 12;
+		cfg.cellSizeM = .01f;
+		cfg.enableEvaporationAndAging = false;
+		cfg.enablePorousSeepage = false;
+		SurfaceLiquidField cpu, metal;
+		const simd_float3 effective = explicitWorld ? vector : gravity * down;
+		for ( auto* field : { &cpu, &metal } ) {
+			field->initialize( cfg );
+			if ( explicitWorld )
+				field->configurePlanarSurface( origin, along, across, kSubstrateImpermeableGlass,
+											   SlfF3{ .55f, .52f, .48f }, 0.f, vector );
+			else
+				field->configurePlanarSurface( origin, along, across, kSubstrateImpermeableGlass );
+			field->depositCircle( 16.f, 6.f, 2.f, thermo::kLiquidSpeciesFreshWater, .002f );
+		}
+		auto probe = cpu.geometry().front();
+		const auto projected = geomTangentGravity( probe );
+		const float normal = geomNormalGravity( probe );
+		const double start = cpu.centerOfMassU(), volume = cpu.totalLiquidColumnM();
+		SurfaceLiquidFieldGpuRunner runner;
+		runner.init( device, queue, library, cfg );
+		runner.uploadFromField( metal );
+		for ( int i = 0; i < 8; ++i ) {
+			cpu.stepSubstepCpu( .01f );
+			(void)runner.stepSubstepGpu( .01f, i == 7 );
+		}
+		runner.downloadToField( metal );
+		runner.shutdown();
+		const double u = cpu.centerOfMassU() - start, other = metal.centerOfMassU() - start;
+		std::printf(
+			"Planar gravity %.6g explicit %d projected %.6g %.6g normal %.6g displacement %.7g / %.7g cells\n",
+			gravity, int( explicitWorld ), projected.x, projected.y, normal, u, other );
+		// Half a signed 16-bit step at the largest accepted acceleration plus the projection roundoff.
+		constexpr float tolerance = 50.f / ( 2.f * 32767.f ) + 1.e-5f;
+		need( std::abs( projected.x - simd_dot( effective, along ) ) < tolerance &&
+				  std::abs( projected.y - simd_dot( effective, across ) ) < tolerance &&
+				  std::abs( normal - simd_dot( effective, simd_cross( along, across ) ) ) < tolerance,
+			  "Reorienting the surface changed the gravity supplied by the application" );
+		need( !cpu.hasAnyNonFinite() && !metal.hasAnyNonFinite() && std::abs( u - other ) < 1.e-4 &&
+				  std::abs( cpu.totalLiquidColumnM() - volume ) < 1.e-5 * volume &&
+				  std::abs( metal.totalLiquidColumnM() - volume ) < 1.e-5 * volume,
+			  "CPU and Metal must retain the same finite volume and motion" );
+		return u;
+	};
+	const double still = travel( 0.f, false, origin );
+	const double light = travel( 2.5f, false, origin );
+	const double earth = travel( kSlfStdGravityMps2, false, origin );
+	const double off = travel( kSlfStdGravityMps2, true, origin );
+	const double reverse = travel( 0.f, true, -3.f * along );
+	const double heavy = travel( 50.f, false, origin );
+	need( std::abs( still ) < 1.e-5 && std::abs( off ) < 1.e-5 && light > 0. && earth > light && reverse < 0. &&
+			  heavy > 0.,
+		  "Gravity did not control signed downslope liquid motion" );
+}
+
 // ----------------------------------------------------------------------------
 // Suite 1: Mass Conservation, Contact-Angle Pinning, Non-Newtonian & Age PDE
 // ----------------------------------------------------------------------------
@@ -1178,6 +1245,7 @@ int main() {
 
 			id<MTLLibrary> lib = compileSurfaceLiquidMetalStrict( gpu, orraRoot );
 			testAbiConfigZeroCostAndVram( gpu, queue, lib );
+			testPlanarGravity( gpu, queue, lib );
 			testTransportPinningRheologyAndAge();
 			testAnisotropicWickingAndChromatography();
 			testDryingCoffeeRingAgingOpticsAndAcidEtch();
