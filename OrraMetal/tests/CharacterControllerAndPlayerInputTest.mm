@@ -642,7 +642,8 @@ void test2CoreMovementController( const ch::CharacterMovementControllerConfig& m
 		const V3 n68{ -std::sin( rad68 ), 0.0f, std::cos( rad68 ) };
 		// Point halfway up the 68 deg ramp surface (distance 180 cm along slope from X=100, Z=0).
 		const V3 surfPt{ 100.0f + 160.0f * std::cos( rad68 ), 1200.0f, 160.0f * std::sin( rad68 ) };
-		const V3 startFeet = surfPt + n68 * 3.0f;
+		// Place capsule bottom hemisphere tangent (+3 cm clearance) outside the 68 deg ramp surface.
+		const V3 startFeet = surfPt + n68 * ( body.capsuleRadiusCm + 3.0f ) - V3{ 0.0f, 0.0f, body.capsuleRadiusCm };
 		ctrl.reset( startFeet, 0.0f, false );
 		ch::CharacterMoveStepInput in{};
 		in.intent.moveWorldXY = V2{ 1.0f, 0.0f };
