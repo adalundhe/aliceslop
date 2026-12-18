@@ -830,7 +830,7 @@ class CharacterControllerOrchestrator {
 					++gripCnt;
 					break;
 				case AnatomicalRegion::Trunk:
-				case AnatomicalRegion::HeadNeck:
+				case AnatomicalRegion::NeckHead:
 					break;
 			}
 		}

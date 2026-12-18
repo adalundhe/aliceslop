@@ -2,6 +2,10 @@
 // below are dimensionless authored action units. They are neither force
 // estimates nor a second effort budget.
 struct FaceDrive {
+	static const FaceDrive& initial() {
+		static const FaceDrive prototype{};
+		return prototype;
+	}
 	graph::Playback<graph::EffortExpression::State> expressionGraph{ &graph::EffortExpression::resource };
 	anatomy::HitMotion injury{};
 	gesture::ArmResponse response[2]{};

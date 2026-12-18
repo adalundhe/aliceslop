@@ -1,12 +1,18 @@
 #pragma once
+#include "Engine/Character/CharacterControllerOrchestrator.hpp"
+#include "Engine/Core/Diagnostics/ModuleAdoptionAndPlatform.h"
 #include "Engine/Core/SimulationTime.hpp"
 #include "Game/Core/EngineBindings.hpp"
 #include <algorithm>
+#include <array>
+#include <cstddef>
+#include <cstdint>
 #include <iterator>
 
 namespace orra::gesture {
-// One fixed-step scheduler for optional actions in Listening. Responding to
-// the city, breathing and the independent facial take run outside this clock.
+// One fixed-step scheduler for optional actions in Listening, delegated to
+// Engine's CalmRestBeatScheduler with Nell's authored beat table. Responding
+// to the city, breathing and the independent facial take run outside this clock.
 struct QuietWatch {
 	enum class Action { Sound, Search, Brush, Inspect, Doubt, Breath };
 	struct Beat {
@@ -28,11 +34,42 @@ struct QuietWatch {
 	// Her regular Listening performance, including blinks, keeps time.
 	static constexpr unsigned pauses( float seconds ) { return unsigned( seconds / SimulationTick + .5f ); }
 	static constexpr float firstPause = 6.9f;
+	static constexpr float blendInSec = .42f;
+	static constexpr float baseInterruptDecaySec = .34f;
+
+	static constexpr std::array<::engine::character::CalmRestBeatSpec, std::size( beats )>
+	authoredSpecs() noexcept {
+		std::array<::engine::character::CalmRestBeatSpec, std::size( beats )> specs{};
+		for ( std::size_t i = 0; i < std::size( beats ); ++i ) {
+			const Beat& b = beats[i];
+			specs[i] = ::engine::character::CalmRestBeatSpec{
+				static_cast<std::uint32_t>( b.action ),
+				b.length,
+				b.hold,
+				b.side,
+				b.amplitude,
+				b.action == Action::Inspect,
+			};
+		}
+		return specs;
+	}
+
 	unsigned quiet = pauses( firstPause );
 	unsigned choice = 0;
 	unsigned timer = 0;
 	float weight = 0;
 	bool interrupted = false;
+	::engine::character::CalmRestBeatScheduler scheduler{};
+
+	QuietWatch() {
+		const auto specs = authoredSpecs();
+		scheduler.configure( firstPause, blendInSec, baseInterruptDecaySec );
+		scheduler.setBeats( specs );
+	}
+	QuietWatch( const QuietWatch& ) = default;
+	QuietWatch& operator=( const QuietWatch& ) = default;
+	QuietWatch( QuietWatch&& ) noexcept = default;
+	QuietWatch& operator=( QuietWatch&& ) noexcept = default;
 
 	void visitClock( const auto& add ) const {
 		add( choice );
@@ -40,40 +77,67 @@ struct QuietWatch {
 		add( timer );
 		add( weight );
 		add( interrupted );
+		const auto& st = scheduler.state();
+		add( st.active );
+		add( st.activeSpecIndex );
+		add( st.elapsedSec );
+		add( st.blendWeight01 );
 	}
 	void finish() {
 		quiet = pauses( beats[choice].hold );
-		choice = ( choice + 1 ) % std::size( beats );
+		choice = ( choice + 1u ) % static_cast<unsigned>( std::size( beats ) );
 		timer = 0;
 		weight = 0;
 		interrupted = false;
+		scheduler.reset();
 	}
 	void advanceClock( bool free, bool canInspect, float raisedWrist ) {
-		if ( !free && timer )
-			interrupted = true;
-		if ( interrupted ) {
+		ORRA_MARK_MODULE_RAN( "Character/CharacterControllerOrchestrator" );
+		const bool wasActive = timer > 0u;
+		const bool wasInterrupted = interrupted;
+		const unsigned activeChoice = choice;
+		if ( wasActive || wasInterrupted ) {
 			// Do not restart an interrupted action halfway through its return.
-			const float drop = .34f + ( beats[choice].action == Action::Brush ? .3f * raisedWrist : 0.f );
-			weight = std::max( 0.f, weight - SimulationTick / drop );
-			if ( weight == 0.f )
-				finish();
+			const float drop =
+				baseInterruptDecaySec + ( beats[choice].action == Action::Brush ? .3f * raisedWrist : 0.f );
+			scheduler.configure( firstPause, blendInSec, drop );
+		}
+		scheduler.step( free, canInspect, SimulationTick );
+		if ( scheduler.state().triggeredThisTick ) {
+			scheduler.step( free, canInspect, SimulationTick );
+			choice = scheduler.state().activeSpecIndex;
+			timer = 1u;
+			quiet = 0u;
+			interrupted = false;
+			weight = scheduler.state().blendWeight01;
+			return;
+		}
+		if ( scheduler.state().active ) {
+			choice = scheduler.state().activeSpecIndex;
+			++timer;
+			quiet = 0u;
+			interrupted = false;
+			weight = scheduler.state().blendWeight01;
+			return;
+		}
+		if ( scheduler.state().interrupted ) {
+			interrupted = true;
+			weight = scheduler.state().blendWeight01;
+			return;
+		}
+		if ( wasActive || wasInterrupted ) {
+			quiet = wasInterrupted ? pauses( firstPause ) : pauses( beats[activeChoice].hold );
+			choice = ( activeChoice + 1u ) % static_cast<unsigned>( std::size( beats ) );
+			timer = 0u;
+			weight = 0.f;
+			interrupted = false;
 			return;
 		}
 		if ( !free ) {
-			quiet = std::max( quiet, pauses( firstPause ) );
-			return;
-		}
-		if ( quiet ) {
+			quiet = pauses( firstPause );
+		} else if ( quiet > 0u ) {
 			--quiet;
-			return;
 		}
-		// Determine what she holds when the action actually begins.
-		if ( !timer && !canInspect && beats[choice].action == Action::Inspect )
-			choice = ( choice + 1 ) % std::size( beats );
-		++timer;
-		weight = std::min( 1.f, weight + SimulationTick / .42f );
-		if ( timer * SimulationTick >= beats[choice].length )
-			finish();
 	}
 };
 } // namespace orra::gesture
