@@ -14,6 +14,61 @@ void strip( Grid& g, float x0, float x1, float y0, float y1, const auto& z ) {
 	g.emit( c, d, a );
 }
 constexpr Forcing still{ 1.f / 60.f, 9.80665f, 1.e-6f, 9.80665f * .014f * .014f };
+// Identical head gradients can come from a sloping floor or a free
+// surface above flat stones. Impulse across a fully wet face follows the
+// integral of the hydrostatic pressure, in either direction.
+void slopes() {
+	constexpr int grades[][2] = { { 1, 0 }, { 0, 1 },  { -1, 0 }, { 0, -1 },
+								  { 1, 1 }, { -1, 1 }, { 1, -1 }, { -1, -1 } };
+	constexpr Forcing normal{ 1.f / 120.f, 9.80665f, 0.f, 0.f };
+	double peak = 0., lake = 0., residual = 0.;
+	unsigned checks = 0;
+	for ( int n : { 4, 6, 8, 16 } )
+		for ( const auto& direction : grades )
+			for ( int mode = 0; mode < 3; mode++ ) {
+				Grid g( n );
+				const auto z = [&]( float x, float y ) {
+					return ( ( 25.f - x ) * direction[0] + ( 25.f - y ) * direction[1] ) / 64.f;
+				};
+				strip( g, 0, 50, 0, 50, [&]( float x, float y ) { return mode == 1 ? 0.f : z( x, y ); } );
+				g.seal();
+				Block b;
+				b.survey( g );
+				const float step = 50.f / n;
+				for ( int k = 0; k < n * n; ++k ) {
+					const auto offset = z( ( k % n + .5f ) * step, ( k / n + .5f ) * step ) * .01f;
+					b.place( k, .01 + ( mode == 1 ? offset : mode == 2 ? -offset : 0.f ) );
+				}
+				const auto before = b.sum();
+				b.pressure();
+				b.propose( normal );
+				for ( int y = 1; y < n - 1; ++y )
+					for ( int x = 1; x < n - 1; ++x )
+						for ( int axis = 0; axis < 2; ++axis ) {
+							if ( ( axis ? y : x ) + 1 >= n - 1 )
+								continue;
+							const double head = mode == 1
+													? .01 + .01 * z( ( x + .5f + .5f * ( 1 - axis ) ) * step,
+																	 ( y + .5f + .5f * axis ) * step )
+													: .01;
+							const double scale = normal.seconds * normal.gravity * head / 64.;
+							const double expected = mode == 2 ? 0. : direction[axis] * scale;
+							const double q = b.next[x + y * n][axis];
+							need( std::isfinite( q ), "Non-finite discharge over the graded stone" );
+							peak = std::max( peak, std::abs( q - expected ) / scale );
+							if ( mode == 2 )
+								lake = std::max( lake, std::abs( q ) );
+							++checks;
+						}
+				b.advance( normal.seconds );
+				residual = std::max( residual, std::abs( b.sum() - before ) );
+			}
+	printf(
+		"Grade %u signed edges, 4 resolutions, relative impulse %.7g, still lake %.7g, mass residual %.7g m\n",
+		checks, peak, lake, residual );
+	fflush( stdout );
+	need( peak < .0001 && lake < 1.e-8 && residual < 1.e-9, "Lost gradient, hydrostatic balance or charge" );
+}
 void basin() {
 	for ( int n : { 4, 8, 16 } ) {
 		Grid g( n );
@@ -159,6 +214,7 @@ void channel() {
 }
 } // namespace
 int main() {
+	slopes();
 	basin();
 	pressure();
 	voidBelow();
