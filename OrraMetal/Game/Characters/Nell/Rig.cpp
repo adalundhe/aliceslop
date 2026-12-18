@@ -1,5 +1,8 @@
 #include "Game/Characters/Nell/Rig.hpp"
 #include "Game/Characters/Locomotion/QuietWatch.hpp"
+#include "Engine/Biomechanics/PhysiologyExertion.hpp"
+#include "Engine/Character/CharacterControllerOrchestrator.hpp"
+#include "Engine/Core/Diagnostics/ModuleAdoptionAndPlatform.h"
 #include "Game/Combat/ForcePath.hpp"
 #include "Game/Characters/Locomotion/VisualIntent.hpp"
 #include "Game/Combat/ReceivingSkin.hpp"
@@ -60,6 +63,7 @@
 #include "OrraTearFilm.h"
 
 #include <bit>
+#include <cstring>
 #include <stdexcept>
 
 namespace orra {
@@ -170,6 +174,199 @@ public:
 	}
 };
 #include "OrraWork.inl"
+
+// Frontier Engine character controller & physiology runtime owned by Rig::Impl.
+// Pre-reserves all SceneQueryWorld workspaces across construction and replay
+// copy-on-write so steady-state simulation ticks allocate zero heap memory.
+struct EngineCharacterRuntime {
+	using Orchestrator = ::engine::character::CharacterControllerOrchestrator;
+	using SceneQueryWorld = ::engine::physics::collision::frontier::SceneQueryWorld;
+	using ScrewCcdConfig = ::engine::physics::collision::frontier::ScrewCcdAndSceneQueriesConfig;
+
+	Orchestrator orchestrator{};
+
+	static const SceneQueryWorld& groundWorld() {
+		static const SceneQueryWorld world = [] {
+			SceneQueryWorld w{};
+			w.addBox( 1u, V3{ 0.0f, 0.0f, -50.0f }, V4{ 0.0f, 0.0f, 0.0f, 1.0f },
+					  V3{ 5.0e5f, 5.0e5f, 50.0f } );
+			w.rebuildSpatialIndex();
+			return w;
+		}();
+		return world;
+	}
+
+	static ::engine::character::CharacterArchetypeProfile nellProfile() noexcept {
+		auto profile = ::engine::character::CharacterArchetypeProfile::agileDancer();
+		profile.bodyMassKg = float( OrraTissue::BodyKg );
+		profile.carriedMassKg = float( OrraTissue::CarriedKg );
+		profile.standingHeightCm = 169.0f;
+		profile.crouchedHeightCm = 112.0f;
+		profile.capsuleRadiusCm = 28.0f;
+		profile.walkSpeedCmS = Orra::YardWalkSpeed;
+		profile.jogSpeedCmS = 320.0f;
+		profile.runSpeedCmS = 540.0f;
+		profile.dashSpeedCmS = 720.0f;
+		return profile;
+	}
+
+	EngineCharacterRuntime() {
+		::engine::biomechanics::PhysiologyExertionConfig physCfg{};
+		physCfg.initialCompartmentCapacity = 4u;
+		orchestrator.initializeDirect( ::engine::character::CharacterControllerOrchestratorConfig{},
+									   ::engine::character::CharacterMovementControllerConfig{},
+									   ::engine::character::TraversalDetectorConfig{},
+									   ::engine::character::KineticParkourAndFlowConfig{}, physCfg,
+									   ::engine::combat::ActionTimelineConfig{}, nellProfile(), 4u );
+		const auto specs = gesture::QuietWatch::authoredSpecs();
+		orchestrator.calmRest().configure( gesture::QuietWatch::firstPause, gesture::QuietWatch::blendInSec,
+										   gesture::QuietWatch::baseInterruptDecaySec );
+		orchestrator.calmRest().setBeats( specs );
+		orchestrator.reset( V3{ 0.0f, 0.0f, 0.0f }, 0.0f, true, false );
+		(void)groundWorld();
+	}
+
+	EngineCharacterRuntime( const EngineCharacterRuntime& other ) : orchestrator( other.orchestrator ) {
+		reserveWorkspaces();
+	}
+	EngineCharacterRuntime& operator=( const EngineCharacterRuntime& other ) {
+		if ( this != &other ) {
+			orchestrator = other.orchestrator;
+			reserveWorkspaces();
+		}
+		return *this;
+	}
+	EngineCharacterRuntime( EngineCharacterRuntime&& ) noexcept = default;
+	EngineCharacterRuntime& operator=( EngineCharacterRuntime&& ) noexcept = default;
+
+	void reserveWorkspaces() {
+		const ScrewCcdConfig physQueryCfg{};
+		orchestrator.movement().reserveWorkspace( physQueryCfg );
+		orchestrator.kineticFlow().reserveWorkspace( physQueryCfg );
+	}
+
+	void resetForStationChange( float yawRad ) noexcept {
+		// Preserve live physiological exertion across station changes (AGENTS.md).
+		orchestrator.reset( V3{ 0.0f, 0.0f, 0.0f }, yawRad, true, false );
+	}
+
+	static uint64_t fnv1a64( const uint8_t* data, std::size_t len ) noexcept {
+		uint64_t h = 14695981039346656037ull;
+		for ( std::size_t i = 0u; i < len; ++i ) {
+			h ^= uint64_t( data[i] );
+			h *= 1099511628211ull;
+		}
+		return h;
+	}
+
+	void restoreFromRecovery( const Recovery& saved, float legCap01, float leftArmCap01, float rightArmCap01,
+							  float coreGripCap01 ) {
+		using ::engine::biomechanics::CardiopulmonaryThermalState;
+		using ::engine::biomechanics::CompartmentMetabolicState;
+		using ::engine::biomechanics::PhysiologyExertionSystem;
+		constexpr uint32_t kComps = 4u;
+
+		const auto& phys = orchestrator.physiology();
+		const auto& cfg = phys.config();
+		const auto existingComps = phys.compartments();
+		if ( existingComps.size() != kComps )
+			throw std::logic_error( "Unexpected physiology compartment count" );
+
+		CardiopulmonaryThermalState st = phys.state();
+		const float hrFrac = std::clamp( saved.heartReserve, 0.0f, 1.0f );
+		st.heartRateBpm = cfg.restingHeartRateBpm + ( cfg.maxHeartRateBpm - cfg.restingHeartRateBpm ) * hrFrac;
+		const float svCurve = std::min( 1.0f, hrFrac / 0.50f );
+		st.strokeVolumeMl = cfg.strokeVolumeRestMl +
+							( cfg.strokeVolumeMaxMl - cfg.strokeVolumeRestMl ) * ( svCurve * ( 2.0f - svCurve ) );
+		st.cardiacOutputLPerMin = ( st.heartRateBpm * st.strokeVolumeMl ) * 0.001f;
+		st.vo2Fraction01 = std::clamp( saved.oxygen, 0.0f, 1.0f );
+		st.vo2MlKgMin = cfg.restingVo2MlKgMin + ( cfg.vo2MaxMlKgMin - cfg.restingVo2MlKgMin ) * st.vo2Fraction01;
+		st.oxygenDebtLiters = std::clamp( saved.recoveryOxygen * 6.0f, 0.0f, 18.0f );
+		const float respDrive = std::clamp( saved.breath, 0.0f, 1.0f );
+		st.respiratoryRateBpm =
+			cfg.restingRespRateBpm + ( cfg.maxRespRateBpm - cfg.restingRespRateBpm ) * respDrive;
+		st.tidalVolumeL = cfg.restingTidalVolumeL +
+						  ( cfg.maxTidalVolumeL - cfg.restingTidalVolumeL ) * std::pow( respDrive, 0.85f );
+		st.minuteVentilationLPerMin = st.respiratoryRateBpm * st.tidalVolumeL;
+		st.coreTempC = std::clamp( cfg.coreTempRestC + float( saved.thermalLoad ) *
+														   ( cfg.coreTempMaxC - cfg.coreTempRestC ),
+								   cfg.coreTempRestC - 1.5f, cfg.coreTempMaxC );
+		st.vasodilation01 = std::clamp( saved.skinFlush, 0.0f, 1.0f );
+		st.skinTempC = cfg.skinTempRestC + 1.8f * st.vasodilation01;
+		st.wholeBodyExertion01 = std::clamp( std::max( saved.breath, saved.oxygen ), 0.0f, 1.0f );
+
+		const std::array<float, kComps> limbCaps{
+			std::clamp( legCap01, 0.0f, 1.0f ),
+			std::clamp( leftArmCap01, 0.0f, 1.0f ),
+			std::clamp( rightArmCap01, 0.0f, 1.0f ),
+			std::clamp( coreGripCap01, 0.0f, 1.0f ),
+		};
+		const float pcr01 = std::clamp( saved.burst, 0.0f, 1.0f );
+		const float lactMmol =
+			::engine::biomechanics::kRestingLactateMmolL +
+			std::clamp( saved.lactate, 0.0f, 1.0f ) *
+				( cfg.lactateMaxMmolL - ::engine::biomechanics::kRestingLactateMmolL );
+
+		std::array<CompartmentMetabolicState, kComps> comps{};
+		float weightedFatigue = 0.0f;
+		float totalMass = 0.0f;
+		for ( uint32_t i = 0u; i < kComps; ++i ) {
+			CompartmentMetabolicState cm = existingComps[i];
+			cm.atpPcr01 = pcr01;
+			cm.glycolyticLactateMmolL = lactMmol;
+			cm.localFatigue01 = std::clamp( 1.0f - limbCaps[i], 0.0f, 1.0f );
+			cm.forceCapacity01 = std::clamp(
+				std::max( cfg.fatigueForceFloor, 1.0f - ( 1.0f - cfg.fatigueForceFloor ) * cm.localFatigue01 ),
+				cfg.fatigueForceFloor, 1.0f );
+			comps[i] = cm;
+			weightedFatigue += cm.localFatigue01 * cm.muscleMassKg;
+			totalMass += cm.muscleMassKg;
+		}
+		st.totalMuscleMassKg = totalMass;
+		st.wholeBodyFatigue01 = totalMass > 0.0f ? ( weightedFatigue / totalMass ) : 0.0f;
+		st.meanLactateMmolL = lactMmol;
+		st.minAtpPcr01 = pcr01;
+		for ( auto& rs : st.regionSignals ) {
+			rs.vascularBlush01 = st.vasodilation01;
+			rs.skinTempC = st.skinTempC + 0.6f * rs.vascularBlush01;
+		}
+
+		constexpr std::size_t kHeaderBytes = sizeof( PhysiologyExertionSystem::SerializedHeader );
+		constexpr std::size_t kStateBytes = sizeof( CardiopulmonaryThermalState );
+		constexpr std::size_t kCompBytes = kComps * sizeof( CompartmentMetabolicState );
+		std::array<uint8_t, kHeaderBytes + kStateBytes + kCompBytes> blob{};
+		uint8_t* payload = blob.data() + kHeaderBytes;
+		std::memcpy( payload, &st, kStateBytes );
+		std::memcpy( payload + kStateBytes, comps.data(), kCompBytes );
+		PhysiologyExertionSystem::SerializedHeader hdr{};
+		hdr.compartmentCount = kComps;
+		hdr.payloadChecksum = fnv1a64( payload, kStateBytes + kCompBytes );
+		std::memcpy( blob.data(), &hdr, kHeaderBytes );
+		if ( !orchestrator.deserializeExertionState( blob ) )
+			throw std::logic_error( "Failed to synchronize physiology recovery state" );
+	}
+
+	void visit( const auto& add ) const {
+		const auto& r = orchestrator.lastResult();
+		add( r.physiology.heartRateBpm );
+		add( r.physiology.vo2MlKgMin );
+		add( r.physiology.oxygenDebtLiters );
+		add( r.physiology.meanLactateMmolL );
+		add( r.physiology.minAtpPcr01 );
+		add( r.physiology.coreTempC );
+		add( r.physiology.vasodilation01 );
+		add( r.physiology.wholeBodyExertion01 );
+		add( r.physiology.wholeBodyFatigue01 );
+		add( r.legCapacity01 );
+		add( r.leftArmCapacity01 );
+		add( r.rightArmCapacity01 );
+		add( r.gripCapacity01 );
+		add( r.loadBalance.instability01 );
+		add( r.loadBalance.effectiveSpeedScale01 );
+		add( r.kinetic.flowMomentum01 );
+		add( r.movement.mechanicalPowerDemandW );
+	}
+};
 
 FVector forward( double yaw ) {
 	return { std::cos( yaw ), std::sin( yaw ), 0 };
@@ -769,6 +966,7 @@ struct Rig::Impl : FOrraSim {
 	}
 	player::Signals signals;
 	FaceDrive expression;
+	EngineCharacterRuntime engineRuntime;
 	DressMotion dress;
 	std::shared_ptr<const EyeStudy> eyes;
 	std::shared_ptr<const combat::ReceivingSkin> surfaces;
@@ -782,9 +980,11 @@ struct Rig::Impl : FOrraSim {
 		MuscleWork.SetNum( PathCount );
 		SupportForce.Stance.SetNum( UE_ARRAY_COUNT( SupportForce.Available ) );
 		forecast.Stance.SetNum( UE_ARRAY_COUNT( forecast.Available ) );
-		// Pre-initialize the standalone hostless registry at construction time so
-		// unshared simulation ticks (e.g., TickCost) execute zero heap allocations.
+		// Pre-initialize the standalone hostless registry and FaceDrive cut prototype
+		// at construction time so unshared simulation ticks (e.g., TickCost) execute
+		// strictly zero heap allocations.
 		(void)performance( nullptr );
+		(void)FaceDrive::initial();
 	}
 	double accumulated = 0;
 	V2 residue{};
@@ -1031,7 +1231,7 @@ struct Rig::Impl : FOrraSim {
 			float phase = expression.breathing;
 			const auto lastStroke = expression.counter.stroke;
 			const auto observedSerial = expression.counter.observed;
-			expression = {};
+			expression = FaceDrive::initial();
 			expression.counter.stroke = lastStroke;
 			expression.counter.observed = observedSerial;
 			expression.breathing = phase;
@@ -1062,6 +1262,7 @@ struct Rig::Impl : FOrraSim {
 			column = {};
 			Nell.Grounded = true;
 			SpringTime = SpringLeft = Landing = LandingSpeed = 0;
+			engineRuntime.resetForStationChange( rig.yaw );
 		}
 		if ( entities )
 			purchase = physics::beginGround( *entities, entities->resolve( impact::nell ), old, rig.yaw,
@@ -1168,6 +1369,7 @@ struct Rig::Impl : FOrraSim {
 			gripLoad[i] = traversal.grip( i );
 		FVector v;
 		bool pushed = false;
+		bool jumpAdmitted = false;
 		if ( escape.active() ) {
 			routed = true;
 			v = travelEscape( rig, city, cast, before, pushed, entities, cue.guardImpact );
@@ -1219,6 +1421,7 @@ struct Rig::Impl : FOrraSim {
 						capacity = std::min( capacity, PathCapacity( group * 2 + i ) );
 				const float force = Effort.JumpScale() * FMath::SmoothStep( .13f, .85f, capacity );
 				if ( force > .34f ) {
+					jumpAdmitted = true;
 					launchPoint = FVector( rig.position.x, rig.position.y, 0 );
 					jump.begin( before, FVector( wish.x, wish.y, 0 ).GetClampedToMaxSize( 1 ), rig.yaw, force,
 								contactPhase, walk.active() ? walk.moving : -1,
@@ -1724,6 +1927,67 @@ struct Rig::Impl : FOrraSim {
 		}
 		exposure( city.exposure( rig.position ), rig.speed );
 		driveEffort( tick, contactPhase );
+		{
+			// Feed Frontier Engine CharacterControllerOrchestrator (and its single owned
+			// PhysiologyExertionSystem, CharacterMovementController, TraversalDetector,
+			// KineticFlowEngine, LoadBalanceAndFootingSolver) strictly from Nell's
+			// admitted simulation state so rejected inputs remain digest-invariant.
+			::engine::character::CharacterIntent charIntent{};
+			const float horizSpeed = float( v.Size2D() );
+			if ( DashRun ) {
+				charIntent.moveWorldXY = V2{ float( burstDirection.X ), float( burstDirection.Y ) };
+				charIntent.moveMagnitude01 = 1.0f;
+				charIntent.sprintHeld = true;
+				charIntent.dashPressed = ( burstTicks == 115 );
+			} else if ( horizSpeed > 0.5f ) {
+				const float mag = std::clamp( horizSpeed / 540.0f, 0.0f, 1.0f );
+				charIntent.moveWorldXY = V2{ float( v.X ) / horizSpeed, float( v.Y ) / horizSpeed } * mag;
+				charIntent.moveMagnitude01 = mag;
+				charIntent.sprintHeld = sprint && !low;
+			}
+			charIntent.hasExplicitFacing = true;
+			charIntent.desiredFacingYawRad = rig.yaw;
+			charIntent.crouchHeld = low;
+			charIntent.jumpPressed = jumpAdmitted;
+			charIntent.jumpHeld = jump.active();
+			charIntent.dodgePressed = escape.active() && escape.age == 1;
+			charIntent.blockHeld = Nell.Block;
+			charIntent.traversalPressed = routed && traversal.entered;
+			const unsigned freeHands = gear.freeHands();
+			charIntent.handAvailability = freeHands >= 2u
+											  ? ::engine::character::HandAvailability::BothFree
+											  : ( freeHands == 1u
+													  ? ::engine::character::HandAvailability::RightOccupied
+													  : ::engine::character::HandAvailability::BothOccupied );
+
+			::engine::character::CharacterTickContext charCtx{};
+			charCtx.terrain.wetness01 = std::clamp( BootWater, 0.0f, 1.0f );
+			charCtx.terrain.frictionCoeff = std::clamp( 0.92f - 0.35f * charCtx.terrain.wetness01, 0.30f, 1.0f );
+			charCtx.physiologyEnv.ambientTempC = skin.local.airC;
+			charCtx.physiologyEnv.relativeHumidity01 = std::clamp( skin.local.relativeHumidity, 0.0f, 1.0f );
+			charCtx.physiologyEnv.airSpeedMPerS = std::max( 0.05f, simd_length( skin.local.windMps ) );
+			charCtx.physiologyEnv.clothingInsulationClo = 0.65f;
+			charCtx.physiologyEnv.autonomicThreat01 =
+				std::clamp( std::max( { cue.warning, cue.loom, cue.contact } ), 0.0f, 1.0f );
+			charCtx.braceLeft01 = std::clamp( guardLoad[0], 0.0f, 1.0f );
+			charCtx.braceRight01 = std::clamp( guardLoad[1], 0.0f, 1.0f );
+			charCtx.hasInspectableItem = gear.ready();
+			charCtx.rootMotion.deltaWorldCm =
+				V3{ float( rig.position.x - old.x ), float( rig.position.y - old.y ), 0.0f };
+			charCtx.rootMotion.deltaYawRad = float( std::remainder( rig.yaw - oldYaw, 2. * M_PI ) );
+			charCtx.rootMotion.translationAuthority01 = 1.0f;
+			charCtx.rootMotion.rotationAuthority01 = 1.0f;
+			charCtx.rootMotion.ignoreGravity = !Nell.Grounded;
+			charCtx.allowRootMotionLock = routed || escape.active();
+
+			(void)engineRuntime.orchestrator.tick( EngineCharacterRuntime::groundWorld(), charIntent, charCtx,
+												   tick );
+			ORRA_MARK_MODULE_RAN( "Biomechanics/PhysiologyExertion" );
+			ORRA_MARK_MODULE_RAN( "Character/CharacterControllerOrchestrator" );
+			ORRA_MARK_MODULE_RAN( "Character/CharacterMovementController" );
+			ORRA_MARK_MODULE_RAN( "Character/TraversalDetector" );
+			ORRA_MARK_MODULE_RAN( "Character/KineticParkourAndFlow" );
+		}
 		// The preceding interval is already accounted for by receive().
 		// These are the actual accepted actions and solved supports for
 		// the coming interval. A free or an occupied hand may be quiet.
@@ -2397,6 +2661,22 @@ Rig::Rig( const Recovery& saved ) : state( std::make_shared<Impl>() ) {
 	for ( int i = 0; i < Impl::PathCount; ++i )
 		Orra::FRecoveryAccess::Restore( saved.paths[i], OrraFastShare( i ), state->MuscleWork[i].Local );
 
+	{
+		float legSum = 0.0f, leftArmSum = 0.0f, rightArmSum = 0.0f;
+		for ( int group : { OrraMuscle::Vastus, OrraMuscle::Calf, OrraMuscle::GluteMax } )
+			legSum += state->PathCapacity( 2 * group ) + state->PathCapacity( 2 * group + 1 );
+		for ( int group : { OrraMuscle::Biceps, OrraMuscle::Deltoid, OrraMuscle::Forearm, OrraMuscle::Brachialis } ) {
+			leftArmSum += state->PathCapacity( 2 * group );
+			rightArmSum += state->PathCapacity( 2 * group + 1 );
+		}
+		const float gripCap = std::min(
+			state->coreReserve(),
+			.5f * ( state->PathCapacity( 2 * OrraMuscle::Forearm ) +
+					state->PathCapacity( 2 * OrraMuscle::Forearm + 1 ) ) );
+		state->engineRuntime.restoreFromRecovery( saved, legSum / 6.0f, leftArmSum / 4.0f, rightArmSum / 4.0f,
+												  gripCap );
+	}
+
 	// Velocity and launch can query force before the first UpdateEffort.
 	auto& support = state->SupportForce;
 	static_assert( std::size( Orra::FGroundRecruitment::Groups ) * 2 ==
@@ -2872,6 +3152,7 @@ uint64_t Rig::digest() const {
 		basis( s.response.Forearm[i].Basis );
 		basis( s.response.Wrist[i].Basis );
 	}
+	s.engineRuntime.visit( add );
 	return hash;
 }
 } // namespace orra

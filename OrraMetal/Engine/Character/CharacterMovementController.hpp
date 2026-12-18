@@ -796,7 +796,7 @@ class CharacterMovementController {
 				probeSupportBelow( world, state_.feetPositionCm, state_.currentRadiusCm, input.collisionLayerMask );
 			state_.supportColliderId = sup.hit.hit ? sup.hit.colliderId : 0u;
 
-			if ( moveRes.collided ) {
+			if ( moveRes.collided && !moveRes.steppedUp ) {
 				state_.velocityCmS = V3{ moveRes.achievedDeltaCm.x / dtSec, moveRes.achievedDeltaCm.y / dtSec,
 										 0.0f };
 			} else {
@@ -954,6 +954,7 @@ class CharacterMovementController {
 		state_.velocityCmS = V3{ horizVel.x, horizVel.y, vzNext };
 
 		// 4. Steep-slope contact slide-off
+		CharacterCapsule airCap = activeCapsule();
 		const SupportProbeResult preProbe =
 			probeSupportBelow( world, state_.feetPositionCm, state_.currentRadiusCm, input.collisionLayerMask );
 		if ( probeContactsSurface( preProbe ) && preProbe.hit.normal.z > 0.05f &&
@@ -963,10 +964,18 @@ class CharacterMovementController {
 			state_.groundSlopeRad = std::acos( std::clamp( preProbe.hit.normal.z, -1.0f, 1.0f ) );
 			state_.supportColliderId = preProbe.hit.colliderId;
 
-			const V3 downSlope = movement_detail::steepestDescentDir( preProbe.hit.normal );
-			const float intoSlope = simd_dot( state_.velocityCmS, preProbe.hit.normal );
+			const V3 slopeN = preProbe.hit.normal;
+			const V3 downSlope = movement_detail::steepestDescentDir( slopeN );
+			// Cancel any horizontal push directed uphill into the steep slope so air control cannot stick.
+			const V2 horizSlopeN = movement_detail::safeNormalize2D( V2{ slopeN.x, slopeN.y } );
+			const float horizIntoSlope = state_.velocityCmS.x * horizSlopeN.x + state_.velocityCmS.y * horizSlopeN.y;
+			if ( horizIntoSlope < 0.0f ) {
+				state_.velocityCmS.x -= horizIntoSlope * horizSlopeN.x;
+				state_.velocityCmS.y -= horizIntoSlope * horizSlopeN.y;
+			}
+			const float intoSlope = simd_dot( state_.velocityCmS, slopeN );
 			if ( intoSlope < 0.0f ) {
-				state_.velocityCmS -= intoSlope * preProbe.hit.normal;
+				state_.velocityCmS -= intoSlope * slopeN;
 			}
 			if ( state_.velocityCmS.z > 0.0f ) {
 				state_.velocityCmS.z = 0.0f;
@@ -978,6 +987,14 @@ class CharacterMovementController {
 				state_.velocityCmS *= ( cfg_.terminalFallSpeedCmS / std::sqrt( speedSq ) );
 			}
 			dz = state_.velocityCmS.z * dtSec;
+			if ( world.minDistanceToScene( airCap, input.collisionLayerMask ) <= 0.0f ) {
+				const float sep = std::max( 0.05f, world.config().characterSkinWidthCm + 0.05f );
+				CharacterCapsule nudged = airCap;
+				nudged.centerCm += slopeN * sep;
+				if ( world.minDistanceToScene( nudged, input.collisionLayerMask ) > 0.0f ) {
+					airCap = nudged;
+				}
+			}
 		} else {
 			state_.onSteepSlope = false;
 		}
@@ -986,7 +1003,7 @@ class CharacterMovementController {
 		const float preImpactDownSpeed = std::max( 0.0f, -state_.velocityCmS.z );
 		const V3 airDelta{ state_.velocityCmS.x * dtSec, state_.velocityCmS.y * dtSec, dz };
 		const CharacterMoveResult moveRes = world.moveCharacterCapsule(
-			activeCapsule(), airDelta, false, workspace_, input.collisionLayerMask );
+			airCap, airDelta, false, workspace_, input.collisionLayerMask );
 		state_.feetPositionCm = movement_detail::feetFromCapsuleCenter(
 			moveRes.finalCenterCm, state_.currentRadiusCm, state_.currentHalfHeightCm );
 

@@ -2126,20 +2126,40 @@ public:
 				const V3 downVec = -dropMax * up;
 				const SceneQueryHit downHit =
 					sweepCapsuleInternal( stepCap, downVec, layerMask, skin, ws.candidateIndices );
-				if ( downHit.hit && !downHit.startedPenetrating &&
-					 simd_dot( downHit.normal, up ) >= cosMaxSlope ) {
-					stepCap.centerCm += downHit.t * downVec;
-					const V3 stepMove = stepCap.centerCm - startCap.centerCm;
-					const float stepUpGain = simd_dot( stepMove, up );
-					const float stepHorizDist = simd_length( stepMove - stepUpGain * up );
-					if ( stepUpGain > 0.1f && stepUpGain <= cfg_.maxStepUpHeightCm + 0.5f &&
-						 stepHorizDist >= primaryHorizDist + cfg_.minStepForwardClearanceCm ) {
-						bestCap = stepCap;
-						out.steppedUp = true;
-						out.stepHeightCm = stepUpGain;
-						out.grounded = true;
-						out.groundNormal = downHit.normal;
-						out.slideIterationsUsed += stepIters;
+				if ( downHit.hit && !downHit.startedPenetrating ) {
+					V3 effectiveGroundNormal = downHit.normal;
+					bool walkableTread = ( simd_dot( downHit.normal, up ) >= cosMaxSlope );
+					// A capsule's rounded bottom hemisphere touching a sharp 90-deg stair nose produces
+					// an oblique edge normal (< cosMaxSlope) even when the tread itself is flat. Probe
+					// 0.5 cm past the nose along travel direction to verify the actual tread surface.
+					if ( !walkableTread && simd_dot( downHit.normal, up ) > 0.1f && horizReqLen > 1e-4f ) {
+						const V3 horizDir = horizReq * ( 1.f / horizReqLen );
+						RayQuery treadRay{};
+						treadRay.originCm = downHit.pointCm + horizDir * 0.5f + up * 1.5f;
+						treadRay.dir = -up;
+						treadRay.maxDistCm = 3.0f;
+						treadRay.layerMask = layerMask;
+						const SceneQueryHit treadHit = raycastClosest( treadRay );
+						if ( treadHit.hit && !treadHit.startedPenetrating &&
+							 simd_dot( treadHit.normal, up ) >= cosMaxSlope ) {
+							walkableTread = true;
+							effectiveGroundNormal = treadHit.normal;
+						}
+					}
+					if ( walkableTread ) {
+						stepCap.centerCm += downHit.t * downVec;
+						const V3 stepMove = stepCap.centerCm - startCap.centerCm;
+						const float stepUpGain = simd_dot( stepMove, up );
+						const float stepHorizDist = simd_length( stepMove - stepUpGain * up );
+						if ( stepUpGain > 0.1f && stepUpGain <= cfg_.maxStepUpHeightCm + 0.5f &&
+							 stepHorizDist >= primaryHorizDist + cfg_.minStepForwardClearanceCm ) {
+							bestCap = stepCap;
+							out.steppedUp = true;
+							out.stepHeightCm = stepUpGain;
+							out.grounded = true;
+							out.groundNormal = effectiveGroundNormal;
+							out.slideIterationsUsed += stepIters;
+						}
 					}
 				}
 			}

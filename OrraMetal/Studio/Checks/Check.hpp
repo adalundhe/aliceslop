@@ -104,6 +104,12 @@ public:
 		return client_.startServer( where.program, {}, options, 30000u, 20u, 64u << 20, why );
 	}
 
+	// What the program has written to its error stream, which says why it stopped when it did.
+	[[nodiscard]] std::string said( size_t most = 600 ) const {
+		const std::string& all = client_.serverStderr();
+		return all.size() > most ? all.substr( all.size() - most ) : all;
+	}
+
 	[[nodiscard]] JsonRpcResponse hello( std::string_view name = "studio-checks" ) {
 		return client_.hello( name, "test", "1", 10000u );
 	}

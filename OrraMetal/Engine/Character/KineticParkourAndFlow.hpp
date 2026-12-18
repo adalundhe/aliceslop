@@ -2509,6 +2509,19 @@ class KineticFlowEngine {
 		cap.upAxis = V3{ 0.0f, 0.0f, 1.0f };
 		cap.centerCm = kinetic_parkour_detail::capsuleCenterFromFeet( state_.feetPositionCm, state_.currentRadiusCm,
 																	  state_.currentHalfHeightCm );
+		// Separate a flush-on-floor capsule by skinWidth before sweeping so grounded step-down snap
+		// never reports startedPenetrating on frame 0 after reset() or posture height changes.
+		if ( wasGrounded ) {
+			const float initialDist = world.minDistanceToScene( cap, layerMask );
+			if ( initialDist <= 0.0f ) {
+				const float lift = std::max( 0.05f, world.config().characterSkinWidthCm + 0.05f );
+				CharacterCapsule lifted = cap;
+				lifted.centerCm.z += lift;
+				if ( world.minDistanceToScene( lifted, layerMask ) > initialDist ) {
+					cap = lifted;
+				}
+			}
+		}
 		const CharacterMoveResult res =
 			world.moveCharacterCapsule( cap, deltaCm, wasGrounded, moveWorkspace_, layerMask );
 		state_.feetPositionCm = kinetic_parkour_detail::feetFromCapsuleCenter(
@@ -2897,10 +2910,12 @@ class KineticFlowEngine {
 		const float blend = 1.0f - std::exp( -10.0f * dtSec );
 		state_.velocityCmS.x += ( desiredVel.x - state_.velocityCmS.x ) * blend;
 		state_.velocityCmS.y += ( desiredVel.y - state_.velocityCmS.y ) * blend;
-		state_.velocityCmS.z = -35.0f; // Gentle ground adherence
+		state_.velocityCmS.z = 0.0f;
 
-		const CharacterMoveResult mv = moveCapsule( world, state_.velocityCmS * dtSec, true, input.collisionLayerMask );
-		state_.velocityCmS = mv.achievedDeltaCm * ( 1.0f / dtSec );
+		const CharacterMoveResult mv = moveCapsule(
+			world, V3{ state_.velocityCmS.x * dtSec, state_.velocityCmS.y * dtSec, 0.0f }, true,
+			input.collisionLayerMask );
+		state_.velocityCmS = V3{ mv.achievedDeltaCm.x / dtSec, mv.achievedDeltaCm.y / dtSec, 0.0f };
 		if ( !mv.grounded ) {
 			// Crawled off a ledge -> drop cleanly to airborne
 			restoreStandingCapsule( body );
@@ -2960,8 +2975,10 @@ class KineticFlowEngine {
 			}
 		}
 
-		state_.velocityCmS = V3{ slideDir.x * speed, slideDir.y * speed, -40.0f };
-		const CharacterMoveResult mv = moveCapsule( world, state_.velocityCmS * dtSec, true, input.collisionLayerMask );
+		state_.velocityCmS = V3{ slideDir.x * speed, slideDir.y * speed, 0.0f };
+		const CharacterMoveResult mv = moveCapsule(
+			world, V3{ state_.velocityCmS.x * dtSec, state_.velocityCmS.y * dtSec, 0.0f }, true,
+			input.collisionLayerMask );
 		const float achievedHoriz = kinetic_parkour_detail::horizLength( mv.achievedDeltaCm * ( 1.0f / dtSec ) );
 		state_.velocityCmS = V3{ slideDir.x * achievedHoriz, slideDir.y * achievedHoriz, mv.achievedDeltaCm.z / dtSec };
 		state_.modeNormalizedTime =

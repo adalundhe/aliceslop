@@ -3889,7 +3889,7 @@ public:
 		if ( event == nil || hub_ == nullptr ) {
 			return;
 		}
-		const bool precise = ( event.hasPreciseScrollingDevices == YES );
+		const bool precise = ( event.hasPreciseScrollingDeltas == YES );
 		const bool momentum = ( event.momentumPhase != NSEventPhaseNone );
 		const float dx = static_cast<float>( event.scrollingDeltaX );
 		const float dy = static_cast<float>( event.scrollingDeltaY );

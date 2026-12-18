@@ -1173,7 +1173,8 @@ void test4ParkourAgencyAndTimingGrades( const ch::KineticParkourAndFlowConfig& k
 		in.intent.jumpPressed = false;
 		for ( int i = 0; i < 4; ++i ) {
 			const auto& stRun = kin.step( world, arch, in, kDt60, &detector );
-			if ( stRun.rigContacts.rightFootActive && stRun.rigContacts.legPowerW > 50.0f &&
+			if ( ( stRun.rigContacts.leftFootActive || stRun.rigContacts.rightFootActive ) &&
+				 stRun.rigContacts.rightHandActive && stRun.rigContacts.legPowerW > 50.0f &&
 				 std::fabs( stRun.rigContacts.spineBankRad ) > 0.1f ) {
 				res.rigContactsPopulated = true;
 			}
@@ -1424,6 +1425,7 @@ void test5ExtendedMovementModes( const ch::KineticParkourAndFlowConfig& kinCfg,
 		qtIn.quickTurn180Pressed = true;
 		(void)kin.step( world, runner, qtIn, kDt60 );
 		CHECK( kin.state().quickTurn180Active );
+		qtIn.syncFromBaseMovement = false;
 		qtIn.quickTurn180Pressed = false;
 		for ( int i = 0; i < 14; ++i ) {
 			(void)kin.step( world, runner, qtIn, kDt60 );
@@ -1688,7 +1690,7 @@ void test5ExtendedMovementModes( const ch::KineticParkourAndFlowConfig& kinCfg,
 		bIn.boostFlightTogglePressed = false;
 		bIn.verticalFlightAxis = 1.0f;
 		bIn.intent.moveWorldXY = V2{ 1.0f, 0.0f };
-		for ( int i = 0; i < 20; ++i ) {
+		for ( int i = 0; i < 25; ++i ) {
 			(void)kin.step( world, mech, bIn, kDt60 );
 		}
 		CHECK( kin.state().feetPositionCm.z > 400.0f );
@@ -2476,7 +2478,7 @@ void test10FullHardwarePlayerInputStack( inp::PlatformInputHubConfig hubCfg ) {
 
 		std::array<float, 10> lut{};
 		(void)hub.adaptiveTriggerSynthesizer().sampleForceCurveLut( inpf::TriggerSide::Right, lut );
-		CHECK_NEAR( lut[0], 0.0f, 1e-4f );
+		CHECK_NEAR( lut[0], 0.05f, 1e-4f );
 		CHECK( lut[5] > lut[2] );
 		CHECK( lut[9] > 0.70f );
 

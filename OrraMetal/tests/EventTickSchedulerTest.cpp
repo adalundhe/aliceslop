@@ -123,9 +123,12 @@ void testAlgebraicEffectsAndEnv() {
 				   "fx::Env must reject xvalue temporary services at compile time" );
 	static_assert( !std::is_constructible_v<fx::Env<double>, int&>,
 				   "fx::Env must reject implicit conversions that materialize temporaries" );
-	static_assert( requires( const WindSvc& a, const WetSvc& b ) { fx::makeEnv( a, b ); },
+	constexpr auto canMakeEnv = []<class A, class B>() {
+		return requires( A&& a, B&& b ) { fx::makeEnv( std::forward<A>( a ), std::forward<B>( b ) ); };
+	};
+	static_assert( canMakeEnv.template operator()<const WindSvc&, const WetSvc&>(),
 				   "fx::makeEnv must accept lvalue arguments" );
-	static_assert( !requires( const WetSvc& b ) { fx::makeEnv( WindSvc{}, b ); },
+	static_assert( !canMakeEnv.template operator()<WindSvc, const WetSvc&>(),
 				   "fx::makeEnv must reject temporary arguments at compile time" );
 
 	auto windEff = fx::fromService<float, int, WindSvc>( []( const WindSvc& w ) {

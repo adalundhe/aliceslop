@@ -4809,7 +4809,7 @@ static void replayTest( Engine& game, unsigned duration, const string& movie, in
 		return;
 	if ( inputHost )
 		inputHost->handleNSEvent( e );
-	if ( !e.hasPreciseScrollingDevices )
+	if ( !e.hasPreciseScrollingDeltas )
 		controls->scroll( e.timestamp, e.scrollingDeltaY );
 }
 - (void)magnifyWithEvent:(NSEvent*)e {
