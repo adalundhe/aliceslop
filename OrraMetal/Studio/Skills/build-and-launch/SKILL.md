@@ -7,7 +7,7 @@ description: "Use when building the Saint Orra game, running an engine test or t
 
 ## One heavy job at a time
 
-This machine runs one heavy job at a time: a build, a test run, a capture or the game itself. Every such job takes a shared lock through `Tools/serial-unreal.py` and waits its turn. The orra tools do this for you. Other people and agents use the same lock, so a job may wait several minutes before it starts.
+This machine runs one heavy job at a time: a build, a test run, a capture or the game itself. Every such job takes a shared lock through `Tools/orra lock` and waits its turn. The orra tools do this for you. Other people and agents use the same lock, so a job may wait several minutes before it starts.
 
 The status tool shows the lock (`machine.lock`), how many jobs are waiting (`machine.jobsWaiting`), and the jobs this server knows about. Never start a build, test or game outside these tools or the project launchers; a second heavy job running beside the first is exactly what the lock exists to prevent.
 

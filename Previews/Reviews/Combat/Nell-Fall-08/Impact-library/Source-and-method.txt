@@ -1,0 +1,18 @@
+Recovering balance
+==================
+
+Open Recovering-balance.html in a modern browser. It works from disk without a network. Choose a dot or a trial from the list. The left and right controls next to that list move between complete observations, ordered by source ID. The slider moves one measured sample at a time. The three foot-travel options are sensitivity checks.
+
+Thomas Chatagnon (2024), DeCIMo, https://zenodo.org/records/10512652
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Original research https://doi.org/10.1016/j.jbiomech.2023.111703
+Source archive MD5 af14036c567972c21f230e8c2f250fed
+
+This is an independent descriptive analysis of the published experiment. The researchers did not endorse it. The data were transformed to horizontal and vertical displacement from the median of each axis across the initial 20 samples, grouped, rounded and plotted at 200 Hz. The waist and shoulder centres are averages of available named markers, using the same sites in every trial. The force channel uses the original filtered values. No sample is interpolated in time. The CSV contains the analysis before display rounding. Trial direction labels follow the archive. SI and NI indicate trial conditions, not diagnoses. Three near-flat traces remain identifiable as such in the viewer.
+
+Included CSV columns
+--------------------
+
+Trial, participant, sensory condition, intensity, angle code and repetition identify the file. The first sample is index 0 in the CSV. Indices peak and first are measured in samples. Peak offsets are in milliseconds, lengths ending M in metres, MM in millimetres, angles in degrees, and force in newtons. Sides refers to the number of feet whose toe and heel move together above the travel criterion for at least eight samples. 30, 50 and 80 identify thresholds in millimetres. Foot travel is measured horizontally. The onset of a qualifying window can precede peak force. It is not a neural response time. BeforePeakM uses the starts of windows. EndFootM uses the larger of the two final 20-sample medians of the smaller displacement of heel and toe. AfterForceM and PeakToEndM both start at the force peak. FootEverAheadM is the greatest difference between the horizontal distances travelled by either foot and the centre of mass. It does not measure position along a shared axis. Shear refers to the change in the horizontal shoulder-to-waist vector, not tissue strain. The toe or heel coordinate check is only present for 13 separately exported tracks.
+
+All visuals here describe an experiment with light to strong human pushes on a level floor. They have no direct correspondence with tissue damage, combat input, knockback power, or attack timing.

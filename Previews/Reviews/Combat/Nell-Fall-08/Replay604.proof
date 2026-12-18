@@ -1,0 +1,4 @@
+Saint Orra build 908b3193d67f19210e4dd43ef710f6c86c9819836537a9c0a76cedcba32c4874 shot 9a2fad0e737cf1f6854c22a64ece0a102ff8ec7d933ca71922377fe759ad5e8b take e6c04034d57c10804a47d1bedf2a96ea989c6cd4106bdf332d2fcd5296bc3f0b
+Settings {"gpu": "Apple M5 Max", "input_ticks": 720, "options": {"--bake": "5f61b7fa3b0adcb0bfe51dde05f465e4abb2b8782c74f312fa9ee3620105413b", "--contact-trace": true, "--lighting": "hybrid", "--play-tape": "e46831243c1561499f5ac451a2129a92ed55c9162808cfceee5333c1673bee73", "--rays": "software", "--width": 1920}, "ray_mode": "software", "render": {"compensation": 0.47999998927116394, "samples": 4, "unculled": false, "view": "beauty"}, "scripted": true, "start_tick": 0}  212 assets
+Movie SHA-256 3fac8deca9147767a9bd71f501c57ad8c1e303a7169963a5c683c2ea99b9b5c3
+Saved/OrraMetal/Review/Replay604.mp4  1920 × 1080 h264 360 consecutive pictures at 60 Hz, aac 288000 stereo frames, peak 0.07076
