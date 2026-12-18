@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Navigation/Frontier/multi_radius_hpa_nav_config.schema.json",
+  "title": "MultiRadiusHpaNavConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Navigation/Frontier/multi_radius_hpa_nav_config.json (source: OrraMetal/Engine/Navigation/Frontier/MultiRadiusHpaNav.hpp:162)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "black_ice_cost_multiplier",
+    "build_grid_dim",
+    "burning_oil_cost_multiplier",
+    "burning_oil_lethal_intensity",
+    "default_cluster_tiles_per_side",
+    "default_hpa_border_clearance_cm",
+    "default_step_height_m",
+    "default_tile_extent_m",
+    "default_tiles_x",
+    "default_tiles_y",
+    "direct_detailed_max_dist_m",
+    "flood_cost_per_meter",
+    "flood_lethal_depth_m",
+    "hpa_heuristic_tie_break",
+    "mantle_reach_m",
+    "max_beam_width_m",
+    "max_jump_gap_m",
+    "max_jump_height_delta_m",
+    "max_ladder_height_m",
+    "max_ledge_drop_height_m",
+    "max_mantle_height_m",
+    "max_polys_per_tile",
+    "max_resident_tiles",
+    "max_snap_distance_m",
+    "max_vault_height_m",
+    "max_vault_thickness_m",
+    "min_beam_length_m",
+    "min_beam_width_m",
+    "min_jump_gap_m",
+    "min_mantle_height_m",
+    "min_vault_height_m",
+    "near_field_refine_radius_m",
+    "parallel_min_batch_queries",
+    "query_corridor_capacity",
+    "schema_version"
+  ],
+  "properties": {
+    "black_ice_cost_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000.0,
+      "default": 2.25
+    },
+    "build_grid_dim": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 2048,
+      "default": 128
+    },
+    "burning_oil_cost_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000.0,
+      "default": 12.0
+    },
+    "burning_oil_lethal_intensity": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100.0,
+      "default": 0.75
+    },
+    "default_cluster_tiles_per_side": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 4
+    },
+    "default_hpa_border_clearance_cm": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 400
+    },
+    "default_step_height_m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100.0,
+      "default": 0.45
+    },
+    "default_tile_extent_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 650.0,
+      "default": 64.0
+    },
+    "default_tiles_x": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 128
+    },
+    "default_tiles_y": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 128
+    },
+    "direct_detailed_max_dist_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000000.0,
+      "default": 128.0
+    },
+    "flood_cost_per_meter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 4.0
+    },
+    "flood_lethal_depth_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1000.0,
+      "default": 1.4
+    },
+    "hpa_heuristic_tie_break": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2.0,
+      "default": 1.001
+    },
+    "mantle_reach_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 1.25
+    },
+    "max_beam_width_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 0.6
+    },
+    "max_jump_gap_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 200.0,
+      "default": 4.0
+    },
+    "max_jump_height_delta_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 0.75
+    },
+    "max_ladder_height_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1000.0,
+      "default": 12.0
+    },
+    "max_ledge_drop_height_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1000.0,
+      "default": 4.5
+    },
+    "max_mantle_height_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "default": 2.4
+    },
+    "max_polys_per_tile": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65534,
+      "default": 256
+    },
+    "max_resident_tiles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65534,
+      "default": 256
+    },
+    "max_snap_distance_m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1000.0,
+      "default": 3.0
+    },
+    "max_vault_height_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "default": 1.35
+    },
+    "max_vault_thickness_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 1.1
+    },
+    "min_beam_length_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1000.0,
+      "default": 1.5
+    },
+    "min_beam_width_m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 50.0,
+      "default": 0.15
+    },
+    "min_jump_gap_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 0.8
+    },
+    "min_mantle_height_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 0.9
+    },
+    "min_vault_height_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 0.55
+    },
+    "near_field_refine_radius_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000000.0,
+      "default": 128.0
+    },
+    "parallel_min_batch_queries": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000000,
+      "default": 16
+    },
+    "query_corridor_capacity": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 1024
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

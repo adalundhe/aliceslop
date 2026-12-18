@@ -1,5 +1,5 @@
 #pragma once
-#include "Dress.hpp"
+#include "Game/Characters/Garments/Dress.hpp"
 #include <cstdio>
 
 namespace orra::ruffleChecks {

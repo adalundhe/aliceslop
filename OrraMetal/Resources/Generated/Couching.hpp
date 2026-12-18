@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Couching.orr  00abae65568a79e785cb1d6799d3ad26b31c9a229ff699ef39c6624a7d9dc281
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Couching {
 struct Data {
     float rise;

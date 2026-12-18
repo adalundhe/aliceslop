@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "active_balance_gain": 0.85,
+  "motor_decay_rate": 1.4,
+  "recovery_duration_s": 0.38,
+  "recoil_pos_stiffness": 180.0,
+  "recoil_rot_stiffness": 200.0
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_working_space": "acescg_ap1",
+  "default_adaptation_method": "cat16",
+  "enable_aces_rgc": true,
+  "jzazbz_reference_peak_nits": 1000.0
+}

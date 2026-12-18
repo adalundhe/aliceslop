@@ -1,9 +1,9 @@
 // Level Bell Street, real collision, no renderer or save. Tick zero is the jump edge.
-#include "../Rig.hpp"
-#include "../TestRoute.hpp"
-#include "../Tape.hpp"
-#include "../City.hpp"
-#include "../Cast.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Runtime/TestRoute.hpp"
+#include "Game/City/Tape.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
 #include "OrraNightIdle.h"
 #include <algorithm>
 #include <cmath>

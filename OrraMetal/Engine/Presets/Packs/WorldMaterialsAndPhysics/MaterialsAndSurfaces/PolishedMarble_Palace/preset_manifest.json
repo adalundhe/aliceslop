@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/PolishedMarble_Palace",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Polished Palace Marble & Clearcoat Stone Inlay",
+  "summary": "Honed Carrara marble halls, waxed colonnades, and grand interior galleries: warm stone Burley subsurface translucency, high-IOR 1.58 clearcoat polish, 78% traffic-polish roughness reduction, ultra-tight microfacet slope variance (0.14), crisp specular mineral glints, and dry museum-grade weathering suppression.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "marble",
+    "palace",
+    "polished",
+    "clearcoat",
+    "sss",
+    "architecture"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Materials/weathering_field_config.json",
+    "Render/Visuals/aaa_shading_models_config.json",
+    "Render/WaveOptics/glint_polarized_vrs_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (11-tap Burley SSS & extended RT specular cutoff 0.45)",
+    "memory_impact": "negligible",
+    "notes": "Designed for opulent interiors, cathedrals, and museums; reduces stone dry friction to 0.42 for authentic sleek floor feel."
+  }
+}

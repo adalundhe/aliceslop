@@ -1,5 +1,5 @@
-#include "Physics/ReliefSite.hpp"
-#include "StreetBed.h"
+#include "Game/Physics/ReliefSite.hpp"
+#include "Game/City/StreetBed.h"
 #include "Resources/Generated/StreetGrate.hpp"
 #include <cmath>
 #include <cstdio>

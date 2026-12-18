@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_input_buffer_sec": 0.28,
+  "max_buffered_inputs": 16
+}

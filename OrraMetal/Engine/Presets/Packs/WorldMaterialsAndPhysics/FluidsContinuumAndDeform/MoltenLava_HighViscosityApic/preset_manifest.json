@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/MoltenLava_HighViscosityApic",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Molten Basaltic Lava High-Viscosity APIC Flow",
+  "summary": "Heavy 2,650 kg/m^3 glowing pahoehoe lava streams: APIC-dominant (0.15 FLIP blend) high-viscosity creeping dynamics, thick sticky rock friction (1.35), 36-pass glossy molten surface smoothing, intense 5.5x blackbody incandescence, and rising VDB volcanic heat-shimmer plumes.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "fluids",
+    "lava",
+    "molten",
+    "apic",
+    "viscous",
+    "volcanic"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Physics/Fluids/Frontier/apic_flip_liquid_config.json",
+    "Physics/Fluids/Frontier/sparse_fluid_vdb_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low",
+    "gpu_impact": "medium-high (98K APIC particles, 24 pressure iters, 36 curvature passes)",
+    "memory_impact": "medium",
+    "notes": "Stacks with VolcanicAsh_Charred and MoltenForge_1400K_Incandescence for active volcanic rivers and foundry pours."
+  }
+}

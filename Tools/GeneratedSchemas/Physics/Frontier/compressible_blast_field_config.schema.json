@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Frontier/compressible_blast_field_config.schema.json",
+  "title": "CompressibleBlastFieldConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Frontier/compressible_blast_field_config.json (source: OrraMetal/Engine/Physics/Frontier/CompressibleBlastField.hpp:49)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acoustic_damping_per_s",
+    "ambient_density_kg_m3",
+    "ambient_pressure_pa",
+    "ambient_temp_k",
+    "cfl_number",
+    "eardrum_rupture_pa",
+    "gamma",
+    "gas_constant_r",
+    "glass_shatter_pa",
+    "grid_dim_x",
+    "grid_dim_y",
+    "grid_dim_z",
+    "grid_dx_m",
+    "max_dt_s",
+    "max_obstacles",
+    "max_probes",
+    "min_density_kg_m3",
+    "min_pressure_pa",
+    "rigid_floor_default",
+    "schema_version",
+    "slope_limiter_beta",
+    "structural_damage_pa",
+    "use_second_order_muscl"
+  ],
+  "properties": {
+    "acoustic_damping_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 0.05
+    },
+    "ambient_density_kg_m3": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 20.0,
+      "default": 1.2041
+    },
+    "ambient_pressure_pa": {
+      "type": "number",
+      "minimum": 5000.0,
+      "maximum": 500000.0,
+      "default": 101325.0
+    },
+    "ambient_temp_k": {
+      "type": "number",
+      "minimum": 150.0,
+      "maximum": 600.0,
+      "default": 293.15
+    },
+    "cfl_number": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.95,
+      "default": 0.72
+    },
+    "eardrum_rupture_pa": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 500000.0,
+      "default": 34500.0
+    },
+    "gamma": {
+      "type": "number",
+      "minimum": 1.05,
+      "maximum": 2.0,
+      "default": 1.4
+    },
+    "gas_constant_r": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 5000.0,
+      "default": 287.058
+    },
+    "glass_shatter_pa": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 500000.0,
+      "default": 4000.0
+    },
+    "grid_dim_x": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 1024,
+      "default": 64
+    },
+    "grid_dim_y": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 1024,
+      "default": 64
+    },
+    "grid_dim_z": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 1024,
+      "default": 32
+    },
+    "grid_dx_m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10.0,
+      "default": 0.25
+    },
+    "max_dt_s": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 0.02,
+      "default": 0.0005
+    },
+    "max_obstacles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 64
+    },
+    "max_probes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "min_density_kg_m3": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 1.0,
+      "default": 0.05
+    },
+    "min_pressure_pa": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 50000.0,
+      "default": 1000.0
+    },
+    "rigid_floor_default": {
+      "type": "boolean",
+      "default": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "slope_limiter_beta": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 2.0,
+      "default": 1.0
+    },
+    "structural_damage_pa": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 5000000.0,
+      "default": 35000.0
+    },
+    "use_second_order_muscl": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

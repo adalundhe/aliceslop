@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Audio/Frontier/partitioned_convolution_and_vocal_synth_config.schema.json",
+  "title": "PartitionedConvolutionAndVocalSynthConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Audio/Frontier/partitioned_convolution_and_vocal_synth_config.json (source: OrraMetal/Engine/Audio/Frontier/PartitionedConvolutionAndVocalSynth.hpp:86)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aspiration_noise_gain",
+    "convolution_dry_gain",
+    "convolution_wet_gain",
+    "crossfade_samples",
+    "default_fundamental_hz",
+    "exertion_pitch_boost_hz",
+    "fatigue_jitter_ratio",
+    "fft_block_size",
+    "formant_count",
+    "lip_radiation_coeff",
+    "max_ir_seconds",
+    "max_partitions",
+    "max_vocal_voices",
+    "param_slew_time_ms",
+    "sample_rate_hz",
+    "schema_version",
+    "vocal_master_gain"
+  ],
+  "properties": {
+    "aspiration_noise_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.42
+    },
+    "convolution_dry_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.0
+    },
+    "convolution_wet_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1.0
+    },
+    "crossfade_samples": {
+      "type": "integer",
+      "minimum": 16,
+      "default": 512
+    },
+    "default_fundamental_hz": {
+      "type": "number",
+      "minimum": 30.0,
+      "maximum": 1200.0,
+      "default": 175.0
+    },
+    "exertion_pitch_boost_hz": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 45.0
+    },
+    "fatigue_jitter_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.25,
+      "default": 0.018
+    },
+    "fft_block_size": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 1073741824,
+      "x-orra-power-of-two": true,
+      "default": 256
+    },
+    "formant_count": {
+      "type": "integer",
+      "minimum": 4,
+      "default": 5
+    },
+    "lip_radiation_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.995,
+      "default": 0.94
+    },
+    "max_ir_seconds": {
+      "type": "number",
+      "minimum": 0.02,
+      "default": 2.0
+    },
+    "max_partitions": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 384
+    },
+    "max_vocal_voices": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "param_slew_time_ms": {
+      "type": "number",
+      "minimum": 0.25,
+      "default": 8.0
+    },
+    "sample_rate_hz": {
+      "type": "integer",
+      "minimum": 8000,
+      "default": 48000
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "vocal_master_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.85
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "max_stamps_per_object": 64,
+  "max_tracked_objects": 1024,
+  "default_rim_width_scale": 0.8,
+  "max_dent_depth_mm": 180.0,
+  "plastic_strain_depth_ref_mm": 6.0
+}

@@ -1,6 +1,6 @@
 #pragma once
 // Compiled ContactYield.orr  7ee55b47694af39e6e40024218f3e79ef61be2abd8399e4b8e97983ebb24cfbd
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::ContactYield {
 struct Data {
     float compliance;

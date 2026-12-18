@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "fog": {
+    "near_cm": 120.0,
+    "far_cm": 24000.0,
+    "base_density": 0.008,
+    "height_falloff": 0.03,
+    "anisotropy_g": 0.62,
+    "albedo": [
+      0.68,
+      0.92,
+      0.96
+    ],
+    "sun_intensity": 1.4,
+    "ambient_intensity": 0.18
+  },
+  "composite": {
+    "bloom_intensity": 0.085,
+    "edr_headroom": 2.5,
+    "vignette_strength": 0.14
+  }
+}

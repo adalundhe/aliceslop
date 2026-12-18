@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Combat/StylizedAction_GenerousCancel",
+  "category": "Subsystems",
+  "domain": "Combat",
+  "title": "Stylized Character-Action Generous Cancel",
+  "summary": "Fluid high-tempo character-action feel: generous 0.24 s input buffer, 4-frame hit-confirm cancel bonuses, wide 320 cm target warp & 1.55x stride stretch, forgiving 75 ms deflect / 165 ms parry, and punchy hitstop.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "combat",
+    "stylized",
+    "character-action",
+    "cancel",
+    "generous-buffer"
+  ],
+  "overridden_modules": [
+    "Combat/action_timeline_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/posture_and_clash_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Prioritizes expressive combo flow, gap closing, and dramatic kinetic feedback."
+  }
+}

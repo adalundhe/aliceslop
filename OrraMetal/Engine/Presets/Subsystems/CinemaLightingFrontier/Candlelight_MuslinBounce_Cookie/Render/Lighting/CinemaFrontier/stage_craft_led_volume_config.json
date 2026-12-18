@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "wall_arc_deg": 360.0,
+  "outer_wall_kelvin": 2650.0,
+  "outer_wall_duv": 0.001,
+  "outer_wall_brightness": 0.28,
+  "ceiling_kelvin": 2900.0,
+  "ceiling_brightness": 0.22,
+  "enable_led_moire_simulation": false,
+  "enable_off_axis_shift": false
+}

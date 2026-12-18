@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "light_grid_side": 128,
+  "light_pitch_cm": 512,
+  "light_reach_cm": 1250,
+  "crown_side": 64,
+  "crown_cm": 32,
+  "crown_base_cm": 140,
+  "lengths_cm": 96,
+  "lengths_base_cm": 78,
+  "window_reach_cm": 3200,
+  "window_near_cm": 28.0,
+  "window_far_cm": 3500.0,
+  "window_scale": 0.84,
+  "kiln_base_radius_cm": 6.9
+}

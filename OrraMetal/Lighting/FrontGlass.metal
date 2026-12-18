@@ -434,8 +434,9 @@ fragment half4 rainLens(float4 pixel[[position]],constant View& v[[buffer(1)]],
         texture2d<float> frame[[texture(0)]],texture2d<float> flux[[texture(1)]]){
     const float2 uv=pixel.xy/v.viewport.xy;
     const float4 response=flux.sample(screen,uv);
-    const float3 rgb=frame.sample(screen,uv).rgb*(1.f-response.w)+response.rgb;
-    return displayImage(uv,rgb,v);
+    const float4 incident=frame.read(uint2(pixel.xy));
+    const float3 rgb=incident.rgb*(1.f-response.w)+response.rgb;
+    return half4(half3(rgb),half(incident.a));
 }
 
 // The front filter intercepts rays from outside the frame. Parameterize

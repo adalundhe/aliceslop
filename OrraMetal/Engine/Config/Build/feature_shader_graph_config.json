@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "max_features": 256,
+  "max_symbols_per_feature": 128,
+  "max_bindings_per_feature": 64,
+  "enable_source_map_line_directives": true,
+  "enable_function_constant_specialization": true,
+  "enable_dynamic_library_linking": true,
+  "deduplicate_cascaded_diagnostics": true,
+  "strict_symbol_body_verification": true,
+  "strict_slot_collision_check": true,
+  "max_diagnostics_emitted": 64
+}

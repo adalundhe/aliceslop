@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Waterline.orr  528eb6af4ac3bede7e92098bd6206b7a49a264ff6dbd645a77393d0696f781f8
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Waterline {
 struct Data {
     float contactDegrees;

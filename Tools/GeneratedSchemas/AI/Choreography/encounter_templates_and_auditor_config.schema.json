@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Choreography/encounter_templates_and_auditor_config.schema.json",
+  "title": "EncounterTemplatesAndAuditorConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Choreography/encounter_templates_and_auditor_config.json (source: OrraMetal/Engine/AI/Choreography/EncounterTemplatesAndAuditor.hpp:47)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_ambush_predictive_horizon_sec",
+    "default_boss_phase_count",
+    "default_guard_handover_duration_sec",
+    "default_overwatch_bound_dist_cm",
+    "default_walk_and_talk_lead_cm",
+    "error_on_deadlocked_barriers",
+    "error_on_zero_cooldown_feedback_loops",
+    "max_audit_issues",
+    "max_feedback_cycle_depth",
+    "schema_version",
+    "warn_on_orphan_signals",
+    "warn_on_unreachable_phases"
+  ],
+  "properties": {
+    "default_ambush_predictive_horizon_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "default": 1.2
+    },
+    "default_boss_phase_count": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3
+    },
+    "default_guard_handover_duration_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "default": 2.5
+    },
+    "default_overwatch_bound_dist_cm": {
+      "type": "number",
+      "minimum": 50.0,
+      "default": 450.0
+    },
+    "default_walk_and_talk_lead_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "default": 135.0
+    },
+    "error_on_deadlocked_barriers": {
+      "type": "boolean",
+      "default": true
+    },
+    "error_on_zero_cooldown_feedback_loops": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_audit_issues": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512
+    },
+    "max_feedback_cycle_depth": {
+      "type": "integer",
+      "minimum": 2,
+      "default": 16
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "warn_on_orphan_signals": {
+      "type": "boolean",
+      "default": true
+    },
+    "warn_on_unreachable_phases": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

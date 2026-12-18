@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Animation/FluidLocomotion_MotionMatching",
+  "category": "Subsystems",
+  "domain": "Animation",
+  "title": "Fluid Locomotion & Learned Motion Matching",
+  "summary": "Graceful weight-transferred locomotion with balanced trajectory/foot matching, smooth 0.20 s inertialization, 24-dim learned latent motion matching, zero-skate foot locking, full spine counter-rotation, and subtle banking.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "animation",
+    "locomotion",
+    "motion-matching",
+    "inertialization",
+    "foot-locking"
+  ],
+  "overridden_modules": [
+    "Animation/Frontier/anim_graph_compiler_config.json",
+    "Animation/Frontier/learned_motion_matching_config.json",
+    "Animation/Frontier/locomotion_warping_config.json",
+    "Animation/Frontier/procedural_animation_modifiers_config.json",
+    "Animation/animation_runtime_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (24-dim learned latent + 4-frame reprojection)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (256 KiB latent motion matching weights)",
+    "notes": "Prioritizes grounded pelvis transfer, smooth turns, and zero foot skating over abrupt arcade snapping."
+  }
+}

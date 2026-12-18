@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Senses/sensory_cortex_config.schema.json",
+  "title": "SensoryCortexConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Senses/sensory_cortex_config.json (source: OrraMetal/Engine/AI/Senses/SensoryCortex.hpp:67)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "attention_decay_per_sec",
+    "belief_decay_rate_per_sec",
+    "cross_modal_synergy_log_odds",
+    "fire_fusion_max_distance_m",
+    "fusion_cluster_radius_m",
+    "hearing_bayes_weight",
+    "max_entities",
+    "max_incoming_observations",
+    "overload_coincidence_window_sec",
+    "overload_confidence_penalty",
+    "overload_recovery_per_sec",
+    "parallel_min_entities",
+    "schema_version",
+    "sight_bayes_weight",
+    "sight_focus_routing_gain",
+    "smell_bayes_weight",
+    "taste_bayes_weight",
+    "touch_bayes_weight"
+  ],
+  "properties": {
+    "attention_decay_per_sec": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10.0,
+      "default": 0.45
+    },
+    "belief_decay_rate_per_sec": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 10.0,
+      "default": 0.25
+    },
+    "cross_modal_synergy_log_odds": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.35
+    },
+    "fire_fusion_max_distance_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 100.0,
+      "default": 12.0
+    },
+    "fusion_cluster_radius_m": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 100.0,
+      "default": 6.0
+    },
+    "hearing_bayes_weight": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 5.0,
+      "default": 0.95
+    },
+    "max_entities": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 512
+    },
+    "max_fused_beliefs_per_entity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 4
+    },
+    "max_incoming_observations": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 4096
+    },
+    "max_obs_per_entity_per_tick": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 8
+    },
+    "overload_coincidence_window_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0,
+      "default": 0.65
+    },
+    "overload_confidence_penalty": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.65
+    },
+    "overload_recovery_per_sec": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10.0,
+      "default": 0.35
+    },
+    "parallel_min_entities": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sight_bayes_weight": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 5.0,
+      "default": 1.25
+    },
+    "sight_focus_routing_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.9
+    },
+    "smell_bayes_weight": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 5.0,
+      "default": 0.85
+    },
+    "taste_bayes_weight": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 5.0,
+      "default": 1.1
+    },
+    "touch_bayes_weight": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 5.0,
+      "default": 1.15
+    }
+  }
+}

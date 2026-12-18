@@ -1,16 +1,18 @@
-#include "Physics/Boundary.hpp"
-#include "Physics/World.hpp"
-#include "Physics/RoofFlight.hpp"
-#include "Physics/Members.hpp"
-#include "Physics/FracturePersistence.hpp"
-#include "Physics/Submission.hpp"
-#include "Physics/Fluid.hpp"
-#include "Physics/StreetFilm.hpp"
-#include "Physics/RigidMass.hpp"
-#include "Cast.hpp"
-#include "City.hpp"
+#include "Game/Physics/BenchPacket.hpp"
+#include "Game/Physics/Boundary.hpp"
+#include "Game/Physics/World.hpp"
+#include "Game/Physics/RoofFlight.hpp"
+#include "Game/Physics/Members.hpp"
+#include "Game/Physics/FracturePersistence.hpp"
+#include "Game/Physics/Submission.hpp"
+#include "Game/Physics/Fluid.hpp"
+#include "Game/Physics/StreetFilm.hpp"
+#include "Game/Physics/RigidMass.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/City/City.hpp"
 #include <chrono>
 #include <cstdio>
+#include <cstring>
 #include <stdexcept>
 
 using namespace orra;
@@ -310,6 +312,7 @@ void solids( City& city ) {
 	load( w, city, {} );
 	timings( "Empty district", w, still, 240 );
 	check( !w.packSurfaces( {} ).count && !w.report().marks, "Clear floor gained a mark" );
+	auto undisturbed = w;
 	Body a;
 	a.id = ( 5ull << 60 ) + 8;
 	a.shape = { Geometry::Sphere, { 6, 6, 6 } };
@@ -377,12 +380,38 @@ void solids( City& city ) {
 	check( w.bodies().front().asleep, "Supported sphere did not sleep" );
 	const auto active = w.report().rigidSteps;
 	check( w.report().fixedBuilds == 1 && !w.report().dynamicBuilds, "Unneeded collision index rebuild" );
-	const auto water = w.report().waterSteps;
-	const auto surface = w.waterRevision();
-	for ( int i = 0; i < 120; ++i )
+	// Open drains can run even in clear weather. Compare with the same district
+	// at the same instants without the sphere, including what reaches Metal.
+	const auto toSleep = w.report().step - undisturbed.report().step;
+	for ( uint64_t i = 0; i < toSleep; ++i )
+		undisturbed.advance( { {}, empty, empty, still } );
+	for ( int i = 0; i < 120; ++i ) {
 		w.advance( { {}, empty, empty, still } );
-	check( w.report().rigidSteps == active && w.report().waterSteps == water && w.waterRevision() == surface,
-		   "Idle simulation advanced" );
+		undisturbed.advance( { {}, empty, empty, still } );
+		check( w.report().rigidSteps == active && w.bodies().front().asleep &&
+				   undisturbed.report().rigidSteps == 0,
+			   "Resting island advanced" );
+		check( w.report().step == undisturbed.report().step &&
+				   w.report().waterSteps == undisturbed.report().waterSteps &&
+				   w.waterRevision() == undisturbed.waterRevision() &&
+				   w.benchRevision() == undisturbed.benchRevision() &&
+				   w.filmRevision() == undisturbed.filmRevision(),
+			   "Sleeping sphere changed hydraulic activity" );
+	}
+	{
+		auto samePacket = [&]( size_t capacity, auto pack ) {
+			std::vector<V4> actual( capacity ), control( capacity );
+			const auto n = pack( w, actual );
+			return n && n <= capacity && n == pack( undisturbed, control ) &&
+				   !std::memcmp( actual.data(), control.data(), n * sizeof( V4 ) );
+		};
+		check( samePacket( FluidWorld::maxWords,
+						   []( const World& sim, auto& out ) { return sim.packWater( out, {} ); } ),
+			   "Resting sphere changed water presentation" );
+		check( samePacket( bench_skin::capacity,
+						   []( const World& sim, auto& out ) { return sim.packBench( out, {} ); } ),
+			   "Resting sphere changed interceptor presentation" );
+	}
 	TestWorld gravityChange = w;
 	gravityChange.setGravity( { 0, 0, 4 } );
 	gravityChange.advance( { {}, empty, empty, still } );
@@ -526,7 +555,21 @@ void basin( City& city ) {
 		WaterHistory history;
 		std::vector<V4> words( FluidWorld::maxWords );
 		const auto version = wind.waterRevision();
-		check( !history.active() && wind.packWater( words, open, &history, true ) == 1, "Calm basin moved" );
+		// A bank directory is static geometry. Require still water on either
+		// side of the first upload, then check for real wind transfer below.
+		check( !history.active(), "Basin history started in motion" );
+		const auto initial = wind.packWater( words, open, &history, true );
+		const auto header = words.front();
+		check( initial > 1 && !history.active() && wind.waterRevision() == version && header.x > 0 &&
+				   header.y == 0 && header.z == 0 && header.w < 0 && -header.w >= 1 + 3 * header.x &&
+				   -header.w < initial,
+			   "Invalid still bank packet" );
+		const auto extension = words[size_t( -header.w )];
+		check( extension.x == 0 && extension.y == 0 && extension.z > 0 && extension.z < initial &&
+				   wind.waterWind( local - V3{ 0, 0, 57 } ).variance == 0 && wind.waterBoundCm() == 0,
+			   "Calm basin has a moving surface" );
+		for ( size_t i = 0; i < size_t( header.x ); ++i )
+			check( words[1 + i * 3].w == 0, "Calm basin published a moving grid" );
 		for ( int i = 0; i < 120; ++i )
 			wind.advance( { {}, empty, empty, still, 0, 0, 0, &exterior } );
 		const auto stamp = wind.digest();

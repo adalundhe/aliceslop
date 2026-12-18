@@ -1,6 +1,6 @@
 #pragma once
 // Compiled LightRole.orr  b65ef62c3580691330033aceb46390886ea8012f67a022eccb16d3154d3d7f8a
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::LightRole {
 struct Data {
     float fraction;

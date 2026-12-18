@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "cascade0": {
+    "voxel_size_cm": 35.0
+  },
+  "max_bricks": 2048,
+  "weather": {
+    "wetness": 0.45,
+    "ambient_scale": 0.55
+  }
+}

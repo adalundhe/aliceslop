@@ -1,8 +1,8 @@
 // A checkpoint restores the ledger. Only a supported interval admitted by
 // the current owner may grant passive recovery. Compare identical threats.
-#include "Rig.hpp"
-#include "City.hpp"
-#include "Cast.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
 #include <stdexcept>
 
 using namespace orra;

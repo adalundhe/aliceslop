@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "rollback": {
+    "max_players": 4,
+    "max_rollback_frames": 16,
+    "state_ring_capacity": 64,
+    "input_delay_frames": 2,
+    "max_frame_advantage": 4,
+    "checksum_history_frames": 64,
+    "checksum_interval_frames": 1,
+    "tick_rate_hz": 60.0,
+    "enable_sha256_checksum": true
+  },
+  "mmo_aoi": {
+    "max_entities": 2048,
+    "hash_table_buckets": 4096,
+    "cell_size_m": 32.0,
+    "near_radius_m": 45.0,
+    "mid_radius_m": 120.0,
+    "far_radius_m": 260.0,
+    "near_interval_ticks": 1,
+    "mid_interval_ticks": 3,
+    "far_interval_ticks": 8,
+    "bytes_per_entity_near": 48,
+    "bytes_per_entity_mid": 32,
+    "bytes_per_entity_far": 16,
+    "bandwidth_budget_bytes_per_tick": 2048,
+    "view_cone_cos_half_angle": 0.5,
+    "view_cone_priority_boost": 2.5,
+    "starvation_age_weight": 0.75,
+    "interpolation_buffer_snapshots": 16,
+    "interpolation_delay_ms": 60.0,
+    "rewind_history_samples": 64,
+    "max_rewind_ms": 250.0
+  },
+  "crdt_ugc": {
+    "max_replicas": 16,
+    "max_crdt_keys": 512,
+    "max_or_set_tags_per_element": 32,
+    "max_ugc_mods": 256,
+    "max_dependencies_per_mod": 32,
+    "max_conflicts_per_mod": 32,
+    "require_manifest_signature": true,
+    "enforce_strict_semver": true
+  },
+  "portal_streaming": {
+    "max_chunks": 1024,
+    "max_portals": 64,
+    "max_prefetch_queue": 128,
+    "http_chunk_range_bytes": 65536,
+    "velocity_lookahead_sec": 3.0,
+    "velocity_cone_cos_half_angle": 0.7,
+    "velocity_cone_radius_m": 96.0,
+    "portal_preload_distance_m": 80.0,
+    "portal_priority_boost": 10.0,
+    "max_concurrent_fetches": 8,
+    "max_chunk_retries": 3,
+    "cache_budget_bytes": 67108864
+  }
+}

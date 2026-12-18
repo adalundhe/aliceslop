@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "campaign_director": {
+    "dominance_window_encounters": 32,
+    "thompson_beta_weight": 0.75,
+    "min_exploration_epsilon": 0.08
+  }
+}

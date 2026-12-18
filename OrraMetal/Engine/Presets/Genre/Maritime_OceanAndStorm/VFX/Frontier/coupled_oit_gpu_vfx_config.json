@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_max_particles": 524288,
+  "max_emitters": 256,
+  "max_aero_vortices": 512,
+  "max_fluid_feedback_bricks": 2048,
+  "dom_resolution": 512,
+  "dom_extinction_scale": 3.1
+}

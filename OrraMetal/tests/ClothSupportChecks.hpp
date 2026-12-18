@@ -1,6 +1,6 @@
 #pragma once
-#include "ClothSurface.h"
-#include "NellFacing.hpp"
+#include "Game/Characters/Garments/ClothSurface.h"
+#include "Game/Characters/Nell/NellFacing.hpp"
 
 namespace orra::reachChecks {
 struct SupportCheck {

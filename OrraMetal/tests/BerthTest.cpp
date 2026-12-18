@@ -1,6 +1,6 @@
 // Inspect the submitted machines, including the open bar sockets. A draw
 // count or a resource name cannot distinguish a pocket from a black decal.
-#include "Berth.hpp"
+#include "Game/City/Berth.hpp"
 #include <cassert>
 #include <cstdio>
 #include <cmath>

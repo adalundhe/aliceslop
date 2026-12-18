@@ -1,0 +1,10 @@
+{
+  "kind": "light.light",
+  "name": "Practical lamp",
+  "values": {
+    "rigKind": "StaticFixture",
+    "groupId": "Practicals",
+    "baseColorTemperatureK": 2400,
+    "baseIntensityScalar": 0.5
+  }
+}

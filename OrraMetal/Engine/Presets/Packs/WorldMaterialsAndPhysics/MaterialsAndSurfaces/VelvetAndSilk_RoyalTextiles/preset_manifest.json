@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/VelvetAndSilk_RoyalTextiles",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Velvet, Satin & Brocade Royal Textiles",
+  "summary": "Couture garments, court banners, and stage drapery: active fabric retro-reflective sheen + anisotropic GGX warp/weft highlights (0.72 anisotropy), ultra-fine 0.06 mm yarn micro-footprint (4096/uv thread glint density), delicate 4 mm textile Washburn darkening, and soft pile-boundary stratification.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "velvet",
+    "silk",
+    "textiles",
+    "fabric",
+    "sheen",
+    "anisotropic"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/stratified_interior_config.json",
+    "Materials/substrate_material_config.json",
+    "Render/Visuals/aaa_shading_models_config.json",
+    "Render/WaveOptics/glint_polarized_vrs_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (anisotropic satin GGX + fabric sheen + dense thread glints)",
+    "memory_impact": "low (2048 microstructure descriptors)",
+    "notes": "Stacks naturally with FlowingSilkCapes_SoftCloth and PolishedMarble_Palace for royal interior character shots."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CombatAndAbilities/TrainingDojo_FullHitboxInspector",
+  "category": "Packs",
+  "domain": "CombatAndAbilities",
+  "title": "Training Dojo — 1,800-Frame Hitbox & Frame-Data Inspector",
+  "summary": "Fighting-game & combat designer lab: 30-second (1,800-frame) CombatInspector history ring, 24 hitboxes / 32 hurtboxes / 24 status effects per frame, tight frame-advantage & DPS audit thresholds, 16-substep weapon arcs, and 4x DebugDraw geometry capacity.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "combat",
+    "inspector",
+    "training-dojo",
+    "hitbox",
+    "frame-data",
+    "debug",
+    "authoring"
+  ],
+  "overridden_modules": [
+    "Combat/action_timeline_config.json",
+    "Combat/combat_inspector_config.json",
+    "Telemetry/debug_draw_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (+0.6 ms for per-frame hitbox/hurtbox ring capture & debug draw)",
+    "gpu_impact": "low (up to 131K debug wireframe lines)",
+    "memory_impact": "low-medium (~18 MiB for 1,800-frame inspector ring & 131K debug lines)",
+    "notes": "Stack on top of any combat gameplay preset as Layer 4 during move-set balancing and frame-data auditing."
+  }
+}

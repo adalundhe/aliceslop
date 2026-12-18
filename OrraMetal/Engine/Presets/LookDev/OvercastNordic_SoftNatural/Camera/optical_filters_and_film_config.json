@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "fuji_eterna_500t",
+    "blend_weight": 0.65,
+    "enable_halation": false,
+    "halation_strength": 0.2,
+    "enable_grain": true,
+    "grain_strength": 0.45,
+    "print_contrast_scale": 0.92,
+    "saturation_scale": 0.88
+  }
+}

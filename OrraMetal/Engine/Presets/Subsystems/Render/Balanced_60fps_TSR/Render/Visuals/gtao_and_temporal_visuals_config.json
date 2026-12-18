@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "half_res_gtao": true,
+  "enable_reactive_tsr": true,
+  "gtao_slices": 2,
+  "gtao_steps_per_side": 3,
+  "contact_shadow_steps": 4,
+  "tsr_base_history_weight": 0.91,
+  "tsr_reactive_suppression": 0.92,
+  "froxel_dim_x": 128,
+  "froxel_dim_y": 72,
+  "froxel_dim_z": 64
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "max_stamps_per_object": 64,
+  "max_tracked_objects": 1024,
+  "steel_hardness_mpa": 2200.0,
+  "steel_rim_ratio": 0.72,
+  "max_dent_depth_mm": 95.0
+}

@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Collision/Frontier/screw_ccd_and_scene_queries_config.schema.json",
+  "title": "ScrewCcdAndSceneQueriesConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Collision/Frontier/screw_ccd_and_scene_queries_config.json (source: OrraMetal/Engine/Physics/Collision/Frontier/ScrewCcdAndSceneQueries.hpp:80)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bvh_leaf_max_triangles",
+    "bvh_refit_aabb_padding_cm",
+    "ccd_bisection_refinement_steps",
+    "ccd_enable_bilateral_angular_bound",
+    "ccd_max_iterations",
+    "ccd_min_time_step",
+    "ccd_tolerance_cm",
+    "character_skin_width_cm",
+    "crease_dot_threshold",
+    "default_batch_query_capacity",
+    "default_max_query_hits",
+    "default_max_self_collision_pairs",
+    "default_max_slide_iterations",
+    "max_step_down_snap_cm",
+    "max_step_up_height_cm",
+    "max_walkable_slope_deg",
+    "max_worker_threads",
+    "min_step_forward_clearance_cm",
+    "parallel_query_threshold",
+    "schema_version",
+    "self_collision_cell_size_cm",
+    "self_collision_hash_table_buckets",
+    "self_collision_thickness_cm",
+    "squeeze_tolerance_cm",
+    "vhacd_concavity_threshold",
+    "vhacd_inner_margin_cm",
+    "vhacd_max_convex_hulls",
+    "vhacd_max_vertices_per_hull",
+    "vhacd_min_shrunk_extent_cm",
+    "vhacd_min_voxel_count_per_part",
+    "vhacd_plane_downsampling",
+    "vhacd_voxel_resolution"
+  ],
+  "properties": {
+    "bvh_leaf_max_triangles": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4
+    },
+    "bvh_refit_aabb_padding_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.05
+    },
+    "ccd_bisection_refinement_steps": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 8
+    },
+    "ccd_enable_bilateral_angular_bound": {
+      "type": "boolean",
+      "default": true
+    },
+    "ccd_max_iterations": {
+      "type": "integer",
+      "minimum": 8,
+      "default": 128
+    },
+    "ccd_min_time_step": {
+      "type": "number",
+      "minimum": 1e-08,
+      "default": 1e-05
+    },
+    "ccd_tolerance_cm": {
+      "type": "number",
+      "minimum": 1e-06,
+      "default": 0.005
+    },
+    "character_skin_width_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.25
+    },
+    "crease_dot_threshold": {
+      "type": "number",
+      "minimum": 0.9,
+      "maximum": 1.0,
+      "default": 0.999
+    },
+    "default_batch_query_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4096
+    },
+    "default_max_query_hits": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "default_max_self_collision_pairs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16384
+    },
+    "default_max_slide_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 8
+    },
+    "max_step_down_snap_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 25.0
+    },
+    "max_step_up_height_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 22.0
+    },
+    "max_walkable_slope_deg": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 89.0,
+      "default": 48.0
+    },
+    "max_worker_threads": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "min_step_forward_clearance_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1.0
+    },
+    "parallel_query_threshold": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "self_collision_cell_size_cm": {
+      "type": "number",
+      "minimum": 0.01,
+      "default": 1.0
+    },
+    "self_collision_hash_table_buckets": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 1073741824,
+      "x-orra-power-of-two": true,
+      "default": 65536
+    },
+    "self_collision_thickness_cm": {
+      "type": "number",
+      "minimum": 0.0001,
+      "default": 0.08
+    },
+    "squeeze_tolerance_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.05
+    },
+    "vhacd_concavity_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.015
+    },
+    "vhacd_inner_margin_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.25
+    },
+    "vhacd_max_convex_hulls": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "vhacd_max_vertices_per_hull": {
+      "type": "integer",
+      "minimum": 4,
+      "default": 64
+    },
+    "vhacd_min_shrunk_extent_cm": {
+      "type": "number",
+      "minimum": 0.0001,
+      "default": 0.05
+    },
+    "vhacd_min_voxel_count_per_part": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 8
+    },
+    "vhacd_plane_downsampling": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2
+    },
+    "vhacd_voxel_resolution": {
+      "type": "integer",
+      "minimum": 4,
+      "default": 24
+    }
+  }
+}

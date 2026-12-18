@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CombatAndAbilities/AerialCharacterAction_WideWindow",
+  "category": "Packs",
+  "domain": "CombatAndAbilities",
+  "title": "Aerial Character Action — Wide Juggle & Warp Windows",
+  "summary": "Stylish aerial juggle and gap-closing combat: 480 cm warp reach, 68-degree vertical slope warping, 2.2x stride stretch, 250 ms buffer, generous 90 ms deflect / 210 ms parry windows, stylized launch impulse, and expanded 32-ability / 8-modifier slots.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "combat",
+    "aerial",
+    "juggle",
+    "character-action",
+    "stylized",
+    "wide-window"
+  ],
+  "overridden_modules": [
+    "Combat/action_timeline_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/posture_and_clash_config.json",
+    "Gameplay/ability_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (+0.2 ms for extended warp & combo-branch lookups)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Built for high-mobility launcher/air-rave combat; increases warp stretch well above grounded realism."
+  }
+}

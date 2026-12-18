@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "follow_spring_arm": {
+    "lens": {
+      "focal_length_mm": 32.0,
+      "aperture_fstop": 4.0,
+      "focus_distance_cm": 650.0
+    }
+  },
+  "cinema_optics": {
+    "default_film_stock": "kodak_vision3_500t",
+    "film_blend_weight": 0.95
+  }
+}

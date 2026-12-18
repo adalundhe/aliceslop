@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/API/production_and_platform_studio_config.schema.json",
+  "title": "ProductionAndPlatformStudioConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/API/production_and_platform_studio_config.json (source: OrraMetal/Engine/API/ProductionAndPlatformStudio.hpp:83)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_accessibility_scale",
+    "default_daemon_poll_timeout_ms",
+    "default_editor_peer_id",
+    "default_haptics_render_frames",
+    "default_initial_world_id",
+    "enable_accessibility_and_ui_on_init",
+    "enable_adaptive_haptics_on_init",
+    "enable_asset_cooker_on_init",
+    "enable_diagnostics_on_init",
+    "enable_extensibility_on_init",
+    "enable_input_actions_on_init",
+    "enable_media_and_platform_on_init",
+    "enable_multi_domain_graphs_on_init",
+    "enable_multiplayer_services_on_init",
+    "enable_orra_dag_daemon_on_init",
+    "enable_rollback_and_cloud_on_init",
+    "enable_scene_editor_on_init",
+    "enable_ui_engine_on_init",
+    "enable_vector_ui_on_init",
+    "publish_memory_counters_each_step",
+    "record_step_perfetto_zones",
+    "schema_version"
+  ],
+  "properties": {
+    "default_accessibility_scale": {
+      "type": "number",
+      "minimum": 0.75,
+      "maximum": 2.5,
+      "default": 1.0
+    },
+    "default_daemon_poll_timeout_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "default": 0
+    },
+    "default_editor_peer_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 1
+    },
+    "default_haptics_render_frames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 16
+    },
+    "default_initial_world_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 1
+    },
+    "enable_accessibility_and_ui_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_adaptive_haptics_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_asset_cooker_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_diagnostics_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_extensibility_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_input_actions_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_media_and_platform_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_multi_domain_graphs_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_multiplayer_services_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_orra_dag_daemon_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_rollback_and_cloud_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_scene_editor_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_ui_engine_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_vector_ui_on_init": {
+      "type": "boolean",
+      "default": false
+    },
+    "publish_memory_counters_each_step": {
+      "type": "boolean",
+      "default": true
+    },
+    "record_step_perfetto_zones": {
+      "type": "boolean",
+      "default": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

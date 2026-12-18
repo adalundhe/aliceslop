@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "vsm_virtual_pages_dim": 64,
+  "pcss_blocker_samples": 24,
+  "pcss_pcf_samples": 32,
+  "pcss_light_size_uv": 0.032,
+  "transmissive_map_dim": 1024,
+  "enable_colored_transmissive": true
+}

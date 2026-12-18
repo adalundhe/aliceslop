@@ -1,4 +1,4 @@
-#include "Physics/Rigid.hpp"
+#include "Game/Physics/Rigid.hpp"
 #include <cstdio>
 #include <numbers>
 #include <stdexcept>
@@ -181,7 +181,7 @@ void dormant() {
 	Run r;
 	const auto sleeper = ball( 65, V3{} );
 	r.world.add( sleeper );
-	for ( unsigned i = 0; i < rigid::quietTicks + 1; ++i )
+	for ( unsigned i = 0; i < unsigned( r.world.solverSettings().sleepTicksRequired ) + 1; ++i )
 		r.world.stepActive( {}, V3{} );
 	check( !r.world.needsStep(), "Idle free body did not sleep" );
 	r.take();

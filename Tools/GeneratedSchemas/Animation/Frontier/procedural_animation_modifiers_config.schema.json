@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Animation/Frontier/procedural_animation_modifiers_config.schema.json",
+  "title": "ProceduralAnimationModifiersConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Animation/Frontier/procedural_animation_modifiers_config.json (source: OrraMetal/Engine/Animation/Frontier/ProceduralAnimationModifiers.hpp:76)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "accel_lean_scale",
+    "bank_angle_scale",
+    "breath_rib_expansion_deg",
+    "exerted_breath_hz",
+    "facing_half_life_sec",
+    "fatigue_slump_threshold",
+    "horizon_times_sec",
+    "lean_half_life_sec",
+    "max_accel_lean_deg",
+    "max_bank_angle_deg",
+    "max_fatigue_slump_deg",
+    "max_notifies_per_track",
+    "max_spine_chain_bones",
+    "rest_breath_hz",
+    "schema_version",
+    "trajectory_half_life_sec"
+  ],
+  "properties": {
+    "accel_lean_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.75
+    },
+    "bank_angle_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.0
+    },
+    "breath_rib_expansion_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 45.0,
+      "default": 2.4
+    },
+    "exerted_breath_hz": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 20.0,
+      "default": 0.95
+    },
+    "facing_half_life_sec": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 10.0,
+      "default": 0.14
+    },
+    "fatigue_slump_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.99,
+      "default": 0.35
+    },
+    "horizon_times_sec": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1024,
+      "items": {
+        "type": "number",
+        "minimum": 0.001,
+        "maximum": 60.0
+      },
+      "default": [
+        0.2,
+        0.4,
+        0.6
+      ]
+    },
+    "lean_half_life_sec": {
+      "type": "number",
+      "minimum": 0.002,
+      "maximum": 10.0,
+      "default": 0.12
+    },
+    "max_accel_lean_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 89.0,
+      "default": 18.0
+    },
+    "max_bank_angle_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 89.0,
+      "default": 28.0
+    },
+    "max_fatigue_slump_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 89.0,
+      "default": 12.0
+    },
+    "max_notifies_per_track": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "max_spine_chain_bones": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 16
+    },
+    "rest_breath_hz": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10.0,
+      "default": 0.25
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "trajectory_half_life_sec": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 10.0,
+      "default": 0.16
+    }
+  }
+}

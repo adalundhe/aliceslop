@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "base_step_cm": 64.0,
+  "micro_amp_cm": 12.0,
+  "target_pixel_error": 1.0,
+  "max_tess_factor": 24.0
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "thread_capacity": 32,
+  "per_thread_samples": 16384,
+  "gpu_ring_capacity": 2048,
+  "causal_ring_capacity": 4096,
+  "roofline_capacity": 512,
+  "frame_budget_60hz_ns": 16666666.6666667,
+  "frame_budget_120hz_ns": 8333333.3333333,
+  "hardware_spec": {
+    "peak_memory_bandwidth_gbs": 546.0,
+    "peak_cpu_fp32_gflops": 3200.0,
+    "peak_gpu_fp32_gflops": 30000.0,
+    "cache_line_bytes": 128
+  }
+}

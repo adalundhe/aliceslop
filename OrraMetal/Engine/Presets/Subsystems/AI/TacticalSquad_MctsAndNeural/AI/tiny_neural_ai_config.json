@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "max_shared_policies": 64,
+  "max_neural_width": 128,
+  "max_gru_hidden_dim": 64,
+  "footwork_max_radial_delta_m": 2.2,
+  "footwork_max_strafe_mps": 3.8,
+  "prefer_fp16_weights": true
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "follow_spring_arm": {
+    "desired_arm_length_cm": 360.0,
+    "lens": {
+      "focal_length_mm": 65.0,
+      "sensor_width_mm": 54.12,
+      "aperture_fstop": 2.0,
+      "focus_distance_cm": 350.0
+    }
+  },
+  "cinema_optics": {
+    "sensor_format": "arri_alexa_65",
+    "default_film_stock": "arri_logc4",
+    "film_blend_weight": 1.0,
+    "iso": 800.0
+  }
+}

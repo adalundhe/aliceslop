@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "kodak_vision3_500t",
+    "blend_weight": 0.9,
+    "enable_halation": true,
+    "halation_strength": 0.85,
+    "halation_threshold": 1.12,
+    "enable_grain": true,
+    "grain_strength": 0.95,
+    "grain_scale": 1.15,
+    "gate_weave_strength": 0.25
+  },
+  "gpu_budget": {
+    "dof_max_coc_px": 12.0
+  }
+}

@@ -1,6 +1,6 @@
 // Build with City.o and the same resources as YewTest. This inspects the
 // streamed geometry and never calls the margin or ground generator.
-#include "../City.hpp"
+#include "Game/City/City.hpp"
 #include <array>
 #include <cassert>
 #include <cmath>

@@ -1,10 +1,10 @@
 // Both physical arm sides must agree between the pose and the muscle
 // solver. No camera, external impulse, damage, equipment or visual sample
 // is needed to exercise the unequal residual brace after pressure.
-#include "Rig.hpp"
-#include "City.hpp"
-#include "Cast.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include "CoreMinimal.h"
 #include "OrraMuscleData.h"
 #include <array>

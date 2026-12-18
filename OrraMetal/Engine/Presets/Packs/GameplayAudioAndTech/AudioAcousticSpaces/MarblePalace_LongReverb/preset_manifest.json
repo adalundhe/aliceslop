@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/MarblePalace_LongReverb",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "Marble Palace — Reflective Stone Hall & 4.5 s Tail",
+  "summary": "Opulent 4,800 m^3 polished marble hall: specular 0.11 surface absorption, spacious 28 ms predelay, 0.52 wet mix, 6-bounce 8,192-ray RT acoustics, 4.5 s partitioned convolution (864 partitions), bright dry palace air (0.35 humidity), and 16K DSP delay lines.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "acoustics",
+    "marble",
+    "palace",
+    "reverb",
+    "reflective",
+    "hall"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/hardware_rt_acoustics_config.json",
+    "Audio/Frontier/partitioned_convolution_and_vocal_synth_config.json",
+    "Audio/acoustic_propagation_config.json",
+    "Audio/audio_dsp_graph_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (864-partition convolution & 6-hop portal graph)",
+    "gpu_impact": "medium (8,192 6-bounce RT rays)",
+    "memory_impact": "low-medium (~12 MiB IR & 16K DSP delay buffers)",
+    "notes": "Produces crisp high-frequency marble shimmer on footsteps, clashing blades, and royal fanfare."
+  }
+}

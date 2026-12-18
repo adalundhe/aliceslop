@@ -1,7 +1,7 @@
 // A settled material mark must preserve its visible age and replacement
 // priority without keeping its owner scheduled. Only public observations.
-#include "Combat/Cases.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Combat/Cases.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <algorithm>
 #include <source_location>
 #include <stdexcept>

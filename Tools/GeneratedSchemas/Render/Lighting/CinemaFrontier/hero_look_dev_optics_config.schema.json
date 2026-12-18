@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Lighting/CinemaFrontier/hero_look_dev_optics_config.schema.json",
+  "title": "HeroLookDevOpticsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Lighting/CinemaFrontier/hero_look_dev_optics_config.json (source: OrraMetal/Engine/Render/Lighting/CinemaFrontier/HeroLookDevOptics.hpp:52)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "anterior_chamber_depth_mm",
+    "caustic_focus_gain",
+    "caustic_jacobian_clamp",
+    "cornea_f0",
+    "cornea_ior",
+    "cornea_radius_mm",
+    "cornea_roughness",
+    "default_pupil_radius_mm",
+    "enable_corneal_caustics",
+    "enable_light_linked_catchlights",
+    "enable_limbal_ring",
+    "enable_sclera_sss",
+    "enable_view_parallax_refraction",
+    "enabled",
+    "eyeball_radius_mm",
+    "iris_concavity_mm",
+    "iris_radius_mm",
+    "limbal_ring_darkening",
+    "limbal_ring_width_mm",
+    "max_eye_lights",
+    "max_eye_queries",
+    "schema_version",
+    "sclera_roughness",
+    "sclera_sss_tint",
+    "sclera_sss_wrap",
+    "snell_newton_iterations"
+  ],
+  "properties": {
+    "anterior_chamber_depth_mm": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 15.0,
+      "default": 3.1
+    },
+    "caustic_focus_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1.25
+    },
+    "caustic_jacobian_clamp": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 2.0,
+      "default": 0.22
+    },
+    "cornea_f0": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.25,
+      "default": 0.025
+    },
+    "cornea_ior": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2.5,
+      "default": 1.376
+    },
+    "cornea_radius_mm": {
+      "type": "number",
+      "minimum": 3.0,
+      "maximum": 30.0,
+      "default": 7.8
+    },
+    "cornea_roughness": {
+      "type": "number",
+      "minimum": 0.003,
+      "maximum": 0.5,
+      "default": 0.022
+    },
+    "default_pupil_radius_mm": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 8.0,
+      "default": 1.8
+    },
+    "enable_corneal_caustics": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_light_linked_catchlights": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_limbal_ring": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_sclera_sss": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_view_parallax_refraction": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "eyeball_radius_mm": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 50.0,
+      "default": 12.0
+    },
+    "iris_concavity_mm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.42
+    },
+    "iris_radius_mm": {
+      "type": "number",
+      "minimum": 1.5,
+      "maximum": 20.0,
+      "default": 5.9
+    },
+    "limbal_ring_darkening": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.68
+    },
+    "limbal_ring_width_mm": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 4.0,
+      "default": 0.65
+    },
+    "max_eye_lights": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "max_eye_queries": {
+      "type": "integer",
+      "minimum": 16,
+      "default": 2048
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sclera_roughness": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.14
+    },
+    "sclera_sss_tint": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      },
+      "default": [
+        1.0,
+        0.44,
+        0.3
+      ]
+    },
+    "sclera_sss_wrap": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.45
+    },
+    "snell_newton_iterations": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 16,
+      "default": 5
+    }
+  }
+}

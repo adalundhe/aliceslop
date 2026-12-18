@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "perfetto": {
+    "enabled": true,
+    "trace_ring_capacity": 16384,
+    "max_gpu_queues": 8,
+    "cpu_process_id": 1,
+    "gpu_process_id": 2,
+    "default_export_reserve_bytes": 65536,
+    "enable_counter_events": true,
+    "enable_gpu_events": true
+  },
+  "memory_profiler": {
+    "enabled": true,
+    "tracked_allocation_table_capacity": 16384,
+    "max_free_spans": 8192,
+    "default_arena_reserved_bytes": 268435456,
+    "fragmentation_alert_threshold_01": 0.50,
+    "enable_budget_alarms": true,
+    "domain_budget_bytes": {
+      "render": 67108864,
+      "physics": 33554432,
+      "audio": 16777216,
+      "streaming": 134217728,
+      "animation": 33554432,
+      "weather": 16777216,
+      "vram_texture": 536870912,
+      "vram_buffer": 268435456,
+      "general": 67108864
+    }
+  },
+  "flight_recorder": {
+    "enabled": true,
+    "breadcrumb_ring_capacity": 1024,
+    "max_stack_frames": 24,
+    "recent_breadcrumbs_in_crash_report": 64,
+    "install_posix_signal_handlers": true,
+    "fsync_crash_bundle": true,
+    "crash_report_prefix": "orra_crash_"
+  }
+}

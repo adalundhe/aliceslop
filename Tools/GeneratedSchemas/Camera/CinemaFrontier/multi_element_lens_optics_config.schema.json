@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Camera/CinemaFrontier/multi_element_lens_optics_config.schema.json",
+  "title": "MultiElementLensOpticsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Camera/CinemaFrontier/multi_element_lens_optics_config.json (source: OrraMetal/Engine/Camera/CinemaFrontier/MultiElementLensOptics.hpp:1469)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ghosts_and_glare",
+    "limits",
+    "optics",
+    "schema_version"
+  ],
+  "properties": {
+    "ghosts_and_glare": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anamorphic_streak_strength",
+        "anamorphic_streak_tint_rgb",
+        "enable_anamorphic_streaks",
+        "enable_pairwise_ghosts",
+        "enable_veiling_glare",
+        "ghost_intensity",
+        "ghost_threshold",
+        "veiling_glare_sigma_fraction",
+        "veiling_glare_strength",
+        "veiling_glare_threshold"
+      ],
+      "properties": {
+        "anamorphic_streak_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 0.35
+        },
+        "anamorphic_streak_tint_rgb": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 4.0
+          },
+          "default": [
+            0.35,
+            0.78,
+            1.0
+          ]
+        },
+        "enable_anamorphic_streaks": {
+          "type": "boolean",
+          "default": false
+        },
+        "enable_pairwise_ghosts": {
+          "type": "boolean",
+          "default": true
+        },
+        "enable_veiling_glare": {
+          "type": "boolean",
+          "default": true
+        },
+        "ghost_intensity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 1.0
+        },
+        "ghost_threshold": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 100.0,
+          "default": 1.4
+        },
+        "veiling_glare_sigma_fraction": {
+          "type": "number",
+          "default": 0.068
+        },
+        "veiling_glare_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 0.14
+        },
+        "veiling_glare_threshold": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 100.0,
+          "default": 1.2
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_ghost_pairs",
+        "max_surfaces_per_lens",
+        "ray_grid_rings"
+      ],
+      "properties": {
+        "max_ghost_pairs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384,
+          "default": 24
+        },
+        "max_surfaces_per_lens": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 4096,
+          "default": 32
+        },
+        "ray_grid_rings": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 256,
+          "default": 10
+        }
+      }
+    },
+    "optics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aperture_fstop",
+        "bokeh_character",
+        "cats_eye_strength",
+        "default_prescription",
+        "distortion_strength",
+        "focus_distance_m",
+        "iris_blade_count",
+        "iris_blade_curvature",
+        "iris_rotation_rad",
+        "lateral_ca_skip_px",
+        "lateral_ca_strength",
+        "loca_strength",
+        "max_coc_px",
+        "natural_vignette_strength",
+        "scheimpflug_swing_deg",
+        "scheimpflug_tilt_deg"
+      ],
+      "properties": {
+        "aperture_fstop": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 64.0,
+          "default": 2.0
+        },
+        "bokeh_character": {
+          "type": "string",
+          "minLength": 1,
+          "default": "soap_bubble"
+        },
+        "cats_eye_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 1.0
+        },
+        "default_prescription": {
+          "type": "string",
+          "minLength": 1,
+          "default": "cooke_speed_panchro_50mm_t2"
+        },
+        "distortion_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 1.0
+        },
+        "focus_distance_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10000.0,
+          "default": 3.5
+        },
+        "iris_blade_count": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 18,
+          "default": 9
+        },
+        "iris_blade_curvature": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.28
+        },
+        "iris_rotation_rad": {
+          "type": "number",
+          "default": 0.0
+        },
+        "lateral_ca_skip_px": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.25
+        },
+        "lateral_ca_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 1.0
+        },
+        "loca_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 8.0,
+          "default": 1.0
+        },
+        "max_coc_px": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 128.0,
+          "default": 18.0
+        },
+        "natural_vignette_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.55
+        },
+        "scheimpflug_swing_deg": {
+          "type": "number",
+          "minimum": -25.0,
+          "maximum": 25.0,
+          "default": 0.0
+        },
+        "scheimpflug_tilt_deg": {
+          "type": "number",
+          "minimum": -25.0,
+          "maximum": 25.0,
+          "default": 0.0
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

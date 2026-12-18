@@ -1,8 +1,8 @@
 // Steady dry gait. The independent variable is the held boot in world space.
 // Never infer which foot carries weight from the motor clock under test.
-#include "../Rig.hpp"
-#include "../City.hpp"
-#include "../Cast.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

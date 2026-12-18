@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/API/scene_recipe_dsl_and_preset_explorer_config.schema.json",
+  "title": "SceneRecipeDslAndPresetExplorerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/API/scene_recipe_dsl_and_preset_explorer_config.json (source: OrraMetal/Engine/API/SceneRecipeDslAndPresetExplorer.hpp:79)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_vram_ceiling_mib",
+    "enable_fuzzy_subsequence_match",
+    "enabled",
+    "max_presets_per_recipe",
+    "max_search_results",
+    "require_known_presets",
+    "schema_version",
+    "strict_vram_budget_enforcement"
+  ],
+  "properties": {
+    "default_vram_ceiling_mib": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1048576.0,
+      "default": 256.0
+    },
+    "enable_fuzzy_subsequence_match": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_presets_per_recipe": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 32
+    },
+    "max_search_results": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 32
+    },
+    "require_known_presets": {
+      "type": "boolean",
+      "default": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "strict_vram_budget_enforcement": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

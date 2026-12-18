@@ -1,6 +1,6 @@
-#include "City.hpp"
-#include "Environment/StormRelief.hpp"
-#include "Backwater.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Environment/StormRelief.hpp"
+#include "Game/City/Backwater.hpp"
 #include <cassert>
 #include <cstdio>
 #include <map>

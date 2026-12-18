@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Animation/Frontier/anim_graph_compiler_config.schema.json",
+  "title": "AnimGraphCompilerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Animation/Frontier/anim_graph_compiler_config.json (source: OrraMetal/Engine/Animation/Frontier/AnimGraphCompiler.hpp:86)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_transition_duration_sec",
+    "enable_cycle_validation",
+    "max_blend_space_samples",
+    "max_instructions",
+    "max_parameters",
+    "max_pose_registers",
+    "max_states",
+    "max_sync_groups",
+    "max_transitions",
+    "schema_version",
+    "sync_phase_lock_stiffness"
+  ],
+  "properties": {
+    "default_transition_duration_sec": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 30.0,
+      "default": 0.18
+    },
+    "enable_cycle_validation": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_blend_space_samples": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "max_instructions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 256
+    },
+    "max_parameters": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 32
+    },
+    "max_pose_registers": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 65535,
+      "default": 16
+    },
+    "max_states": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "max_sync_groups": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 8
+    },
+    "max_transitions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1048576,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sync_phase_lock_stiffness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1.0
+    }
+  }
+}

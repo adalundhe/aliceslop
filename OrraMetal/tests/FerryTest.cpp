@@ -1,6 +1,6 @@
-#include "../FerryLook.hpp"
-#include "../FerrySurface.hpp"
-#include "../ImpactSpray.hpp"
+#include "Game/Enemies/FerryLook.hpp"
+#include "Game/Enemies/FerrySurface.hpp"
+#include "Game/Combat/ImpactSpray.hpp"
 #include <cstdio>
 #include <limits>
 

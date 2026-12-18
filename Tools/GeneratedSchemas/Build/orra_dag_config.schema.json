@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Build/orra_dag_config.schema.json",
+  "title": "OrraDagConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Build/orra_dag_config.json (source: OrraMetal/Engine/Build/OrraDag.h:301)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ab_max_regression_pct",
+    "ab_measured_trials",
+    "ab_significance_alpha",
+    "ab_warmup_trials",
+    "ab_work_root_relpath",
+    "action_cache_max_entries",
+    "cas_root_relpath",
+    "compiler_path",
+    "default_cxx_std",
+    "default_metal_fp32_mode",
+    "default_metal_math_mode",
+    "default_opt_flag",
+    "enable_apfs_clonefile",
+    "enable_clang_modules_volume",
+    "enable_early_cutoff",
+    "enable_metal_air_volume",
+    "enable_metal_binary_archive",
+    "enable_pch_volume",
+    "enable_thin_lto_volume",
+    "enable_two_phase_flock",
+    "index_root_relpath",
+    "job_lock_relpath",
+    "max_cas_gib",
+    "max_hash_threads",
+    "max_parallel_jobs",
+    "process_timeout_ms",
+    "schema_version",
+    "shader_abi_version",
+    "stat_cache_max_entries",
+    "versions_root_relpath",
+    "volumes_root_relpath"
+  ],
+  "properties": {
+    "ab_max_regression_pct": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 5.0
+    },
+    "ab_measured_trials": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 10000,
+      "default": 10
+    },
+    "ab_significance_alpha": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 0.5,
+      "default": 0.05
+    },
+    "ab_warmup_trials": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "default": 2
+    },
+    "ab_work_root_relpath": {
+      "type": "string",
+      "minLength": 1,
+      "default": "Saved/OrraDag/ab"
+    },
+    "action_cache_max_entries": {
+      "type": "integer",
+      "minimum": 256,
+      "maximum": 16777216,
+      "default": 131072
+    },
+    "cas_root_relpath": {
+      "type": "string",
+      "minLength": 1,
+      "default": "Saved/OrraDag/cas"
+    },
+    "compiler_path": {
+      "type": "string",
+      "minLength": 1,
+      "default": "/usr/bin/xcrun"
+    },
+    "default_cxx_std": {
+      "type": "string",
+      "minLength": 1,
+      "default": "c++20"
+    },
+    "default_metal_fp32_mode": {
+      "type": "string",
+      "minLength": 1,
+      "default": "fast"
+    },
+    "default_metal_math_mode": {
+      "type": "string",
+      "minLength": 1,
+      "default": "safe"
+    },
+    "default_opt_flag": {
+      "type": "string",
+      "minLength": 1,
+      "default": "-O3"
+    },
+    "enable_apfs_clonefile": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_clang_modules_volume": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_early_cutoff": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_metal_air_volume": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_metal_binary_archive": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_pch_volume": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_thin_lto_volume": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_two_phase_flock": {
+      "type": "boolean",
+      "default": true
+    },
+    "index_root_relpath": {
+      "type": "string",
+      "minLength": 1,
+      "default": "Saved/OrraDag/index"
+    },
+    "job_lock_relpath": {
+      "type": "string",
+      "minLength": 1,
+      "default": "AliceSlop/Saved/UnrealJob.lock"
+    },
+    "max_cas_gib": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 4096.0,
+      "default": 32.0
+    },
+    "max_hash_threads": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 18
+    },
+    "max_parallel_jobs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 18
+    },
+    "process_timeout_ms": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 3600000,
+      "default": 120000
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "shader_abi_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 1
+    },
+    "stat_cache_max_entries": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 16777216,
+      "default": 262144
+    },
+    "versions_root_relpath": {
+      "type": "string",
+      "minLength": 1,
+      "default": "Saved/OrraDag/versions"
+    },
+    "volumes_root_relpath": {
+      "type": "string",
+      "minLength": 1,
+      "default": "Saved/OrraDag/volumes"
+    }
+  }
+}

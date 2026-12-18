@@ -2,7 +2,7 @@
 // directions on CPU. A second test integrates the sphere independently.
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Lighting/CapOptics.h"
+#include "Game/Lighting/CapOptics.h"
 #include "Lighting/FrontGlass.hpp"
 #include <cstring>
 #include <array>
@@ -38,8 +38,8 @@ string program( const string& base, const string& files ) {
 	auto shader = read( files + "/FrontGlass.metal" );
 	const auto end = shader.find( "fragment half4 coverRadiance" );
 	require( end != string::npos, "No gatherPupil region" );
-	return read( base + "/Shared.h" ) + read( base + "/Lighting/Transport.h" ) + read( files + "/Pupil.h" ) +
-		   read( files + "/CapOptics.h" ) + shader.substr( 0, end ) +
+	return read( base + "/Game/Runtime/Shared.h" ) + read( base + "/Game/Lighting/Transport.h" ) +
+		   read( files + "/Pupil.h" ) + read( base + "/Game/Lighting/CapOptics.h" ) + shader.substr( 0, end ) +
 		   R"METAL(
 struct In {float4 uv,scale,cap;};
 kernel void probe(const device In* rays [[buffer(0)]],const device wet_lens::Index* idx [[buffer(1)]],

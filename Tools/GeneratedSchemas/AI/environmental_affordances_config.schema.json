@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/environmental_affordances_config.schema.json",
+  "title": "EnvironmentalAffordancesConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/environmental_affordances_config.json (source: OrraMetal/Engine/AI/EnvironmentalAffordances.hpp:238)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "beam_collapse_horizontal_margin_m",
+    "beam_collapse_priority",
+    "beam_weakened_integrity_threshold",
+    "conductive_wet_threshold",
+    "distance_decay_per_meter",
+    "fire_avoidance_priority",
+    "flammable_max_wetness",
+    "hazard_escape_margin_m",
+    "kick_approach_radius_m",
+    "kick_throw_range_m",
+    "max_affordances",
+    "max_kickable_mass_kg",
+    "min_kickable_mass_kg",
+    "parallel_min_queries",
+    "rubble_kick_priority",
+    "schema_version",
+    "shadow_ambush_priority",
+    "shock_avoidance_priority",
+    "slick_friction_threshold",
+    "slick_min_slope_rad",
+    "spatial_cell_size_m",
+    "storm_shelter_priority",
+    "storm_shelter_rain_threshold"
+  ],
+  "properties": {
+    "beam_collapse_horizontal_margin_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 15.0,
+      "default": 1.25
+    },
+    "beam_collapse_priority": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 2.15
+    },
+    "beam_weakened_integrity_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.7
+    },
+    "conductive_wet_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "distance_decay_per_meter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.055
+    },
+    "fire_avoidance_priority": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 2.4
+    },
+    "flammable_max_wetness": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.45
+    },
+    "hazard_escape_margin_m": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 15.0,
+      "default": 1.5
+    },
+    "kick_approach_radius_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 30.0,
+      "default": 5.5
+    },
+    "kick_throw_range_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 60.0,
+      "default": 14.0
+    },
+    "max_affordances": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 2048
+    },
+    "max_kickable_mass_kg": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000.0,
+      "default": 85.0
+    },
+    "min_kickable_mass_kg": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "default": 2.0
+    },
+    "parallel_min_queries": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 16
+    },
+    "rubble_kick_priority": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.65
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "shadow_ambush_priority": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.55
+    },
+    "shock_avoidance_priority": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 2.6
+    },
+    "slick_friction_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.9,
+      "default": 0.38
+    },
+    "slick_min_slope_rad": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.2,
+      "default": 0.14
+    },
+    "spatial_cell_size_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 128.0,
+      "default": 12.0
+    },
+    "storm_shelter_priority": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.85
+    },
+    "storm_shelter_rain_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.45
+    }
+  }
+}

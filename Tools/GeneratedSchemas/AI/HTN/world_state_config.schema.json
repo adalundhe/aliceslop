@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/HTN/world_state_config.schema.json",
+  "title": "WorldStateConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/HTN/world_state_config.json (source: OrraMetal/Engine/AI/HTN/WorldState.hpp:23)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "key_buckets",
+    "max_facts",
+    "max_relations",
+    "schema_version",
+    "tombstone_rehash_divisor"
+  ],
+  "properties": {
+    "key_buckets": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 512
+    },
+    "max_facts": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 512
+    },
+    "max_relations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "tombstone_rehash_divisor": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 16,
+      "default": 4
+    }
+  }
+}

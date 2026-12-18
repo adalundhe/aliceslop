@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "kodak_vision3_250d",
+    "blend_weight": 0.85,
+    "enable_halation": true,
+    "halation_strength": 0.4,
+    "halation_threshold": 1.4,
+    "enable_grain": true,
+    "grain_strength": 0.3,
+    "grain_scale": 0.65,
+    "gate_weave_strength": 0.08,
+    "print_contrast_scale": 1.05,
+    "saturation_scale": 1.06
+  },
+  "gpu_budget": {
+    "dof_max_coc_px": 22.0,
+    "glare_pyramid_divisor": 2
+  }
+}

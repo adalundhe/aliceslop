@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "gust_half_seconds": 30.0,
+  "track_lead_seconds": 43.0,
+  "track_wake_seconds": 60.0,
+  "second_strike_delay_seconds": 30.25,
+  "strike_age_limit_seconds": 24.0,
+  "max_thunder_distance_m": 6000.0,
+  "thunder_falloff_start_m": 4500.0,
+  "lightning_falloff_cm": 200000.0,
+  "flash_rise_seconds": 0.025,
+  "cycle_split_seconds": 200.0,
+  "early_release_base_seconds": 104.5,
+  "late_release_base_seconds": 270.0,
+  "cycle_duration_seconds": 360.0
+}

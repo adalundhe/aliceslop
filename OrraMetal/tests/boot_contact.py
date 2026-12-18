@@ -4,7 +4,7 @@ from pathlib import Path
 import struct
 import subprocess
 import sys
-import tempfile
+import os
 import zlib
 
 
@@ -61,16 +61,18 @@ def lower_boot_points(path):
 
 
 def main():
+    if sys.argv[1:] not in ([], ["--built"]):
+        raise SystemExit("Usage: boot_contact.py [--built]")
+    if not os.environ.get("ORRA_JOB_FD"):
+        os.chdir(ROOT)
+        os.execv(sys.executable, [sys.executable, "-B", "Tools/serial-unreal.py",
+                                  sys.executable, "-B", "OrraMetal/tests/boot_contact.py", *sys.argv[1:]])
+    binary = "Saved/OrraMetal/BootContact"
+    if not sys.argv[1:]:
+        subprocess.run(["/bin/bash", "OrraMetal/build.sh", binary], cwd=ROOT, check=True)
     points = lower_boot_points(ROOT / "AliceSlop/Content/Orra/cast.orra")
     rows = "".join(f"{side} {x} {y} {z}\n" for side in (0, 1) for x, y, z in points[side])
-    with tempfile.TemporaryDirectory(prefix="orra-tread-") as work:
-        binary = Path(work) / "boot-contact"
-        subprocess.run([
-            "xcrun", "clang++", "-std=c++20", "-O2", "-Wall", "-Wextra", "-Werror",
-            "-IOrraMetal/Compat", "-IAliceSlop/Source/AliceSlop", "OrraMetal/Rig.cpp",
-            "OrraMetal/tests/BootContact.cpp", "-o", binary,
-        ], cwd=ROOT, check=True)
-        return subprocess.run([binary], input=rows, text=True, cwd=ROOT).returncode
+    return subprocess.run([binary], input=rows, text=True, cwd=ROOT).returncode
 
 
 if __name__ == "__main__":

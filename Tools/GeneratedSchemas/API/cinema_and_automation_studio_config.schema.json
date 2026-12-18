@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/API/cinema_and_automation_studio_config.schema.json",
+  "title": "CinemaAndAutomationStudioConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/API/cinema_and_automation_studio_config.json (source: OrraMetal/Engine/API/CinemaAndAutomationStudio.hpp:120)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_aperture_t_stop",
+    "default_dmx_universe",
+    "default_flash_luminance_delta_threshold",
+    "default_focal_length_mm",
+    "default_focus_distance_m",
+    "default_frame_rate_fps",
+    "default_key_to_fill_ratio",
+    "default_max_audio_peak_spl_db",
+    "default_max_flashes_per_sec",
+    "default_reduced_motion",
+    "default_reduced_motion_max_dutch_roll_deg",
+    "default_reduced_motion_max_fov_warp_delta",
+    "default_reduced_motion_max_trauma_01",
+    "default_viewport_aspect",
+    "enable_autonomous_director",
+    "enable_camera_controller",
+    "enable_camera_track_automation",
+    "enable_camera_tracks",
+    "enable_camera_zones_and_one_shot",
+    "enable_cinema_rig",
+    "enable_cinema_sensor_and_print",
+    "enable_cinematic_light_shaping",
+    "enable_film_and_filter_lab",
+    "enable_genre_cameras",
+    "enable_hero_look_dev_optics",
+    "enable_lighting_tracks",
+    "enable_live_link",
+    "enable_master_gaffer",
+    "enable_multi_element_lens",
+    "enable_optical_bench",
+    "enable_predictive_automation",
+    "enable_sequencer",
+    "enable_smart_follow",
+    "enable_stage_craft",
+    "enable_universal_automation",
+    "enable_wave_optics",
+    "schema_version"
+  ],
+  "properties": {
+    "default_aperture_t_stop": {
+      "type": "number",
+      "minimum": 0.7,
+      "maximum": 64.0,
+      "default": 2.0
+    },
+    "default_dmx_universe": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 63999,
+      "default": 1
+    },
+    "default_flash_luminance_delta_threshold": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.5,
+      "default": 0.1
+    },
+    "default_focal_length_mm": {
+      "type": "number",
+      "minimum": 8.0,
+      "maximum": 600.0,
+      "default": 50.0
+    },
+    "default_focus_distance_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10000.0,
+      "default": 3.5
+    },
+    "default_frame_rate_fps": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 480.0,
+      "default": 24.0
+    },
+    "default_key_to_fill_ratio": {
+      "type": "number",
+      "minimum": 1.05,
+      "maximum": 64.0,
+      "default": 4.0
+    },
+    "default_max_audio_peak_spl_db": {
+      "type": "number",
+      "minimum": 60.0,
+      "maximum": 105.0,
+      "default": 98.0
+    },
+    "default_max_flashes_per_sec": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3.0,
+      "default": 3.0
+    },
+    "default_reduced_motion": {
+      "type": "boolean",
+      "default": false
+    },
+    "default_reduced_motion_max_dutch_roll_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 3.0
+    },
+    "default_reduced_motion_max_fov_warp_delta": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.05
+    },
+    "default_reduced_motion_max_trauma_01": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.15
+    },
+    "default_viewport_aspect": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 4.0,
+      "default": 2.39
+    },
+    "enable_autonomous_director": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_camera_controller": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_camera_track_automation": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_camera_tracks": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_camera_zones_and_one_shot": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_cinema_rig": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_cinema_sensor_and_print": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_cinematic_light_shaping": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_film_and_filter_lab": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_genre_cameras": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_hero_look_dev_optics": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_lighting_tracks": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_live_link": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_master_gaffer": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_multi_element_lens": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_optical_bench": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_predictive_automation": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_sequencer": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_smart_follow": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_stage_craft": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_universal_automation": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_wave_optics": {
+      "type": "boolean",
+      "default": false
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

@@ -1,6 +1,6 @@
-#include "Physics/DriveFrame.hpp"
-#include "Physics/Rigid.hpp"
-#include "Physics/Surface.hpp"
+#include "Game/Physics/DriveFrame.hpp"
+#include "Game/Physics/Rigid.hpp"
+#include "Game/Physics/Surface.hpp"
 #include <cstdio>
 
 using namespace orra;

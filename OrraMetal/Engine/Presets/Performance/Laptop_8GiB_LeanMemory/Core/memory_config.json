@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_arena_capacity_bytes": 2097152,
+  "default_relocatable_heap_bytes": 33554432,
+  "initial_heap_slot_reserve": 128,
+  "initial_heap_span_reserve": 256
+}

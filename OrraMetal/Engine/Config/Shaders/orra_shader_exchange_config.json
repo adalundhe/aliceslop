@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "strict_zero_silent_drops": true,
+  "forbid_osl_nodes": true,
+  "max_group_flatten_depth": 32,
+  "max_nodes_per_graph": 4096,
+  "preserve_udim_tokens": true,
+  "emit_metal_source_maps": true,
+  "emit_ue5_manifest": true,
+  "default_working_color_space": "linear_rec709",
+  "default_maya_ocio_space": "ACEScg",
+  "parity_max_rms": 0.035,
+  "parity_max_ciede2000": 3.0,
+  "parity_min_ssim": 0.96,
+  "parity_max_centroid_shift_deg": 2.5,
+  "parity_max_white_furnace_delta": 0.03,
+  "parity_swatch_samples": 64,
+  "white_furnace_energy_limit": 1.005
+}

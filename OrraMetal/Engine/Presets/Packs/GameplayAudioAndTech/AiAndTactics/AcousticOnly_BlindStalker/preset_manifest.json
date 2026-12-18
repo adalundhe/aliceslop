@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AiAndTactics/AcousticOnly_BlindStalker",
+  "category": "Packs",
+  "domain": "AiAndTactics",
+  "title": "Acoustic-Only — Blind Echolocation & Seismic Stalker",
+  "summary": "Sightless subterranean hunter: vision floor-clamped (0.05 sight weight, 0.95 contrast threshold, 4 LOS rays/tick) while hearing (2.4x) and seismic/air-wake touch (2.0x) dominate — detecting 0.5 dB footsteps, 0.15 Pa air wakes, and distant floor vibrations.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "blind",
+    "acoustic",
+    "seismic",
+    "stalker",
+    "horror",
+    "senses"
+  ],
+  "overridden_modules": [
+    "AI/Senses/hearing_sense_config.json",
+    "AI/Senses/sensory_cortex_config.json",
+    "AI/Senses/sight_sense_config.json",
+    "AI/Senses/touch_sense_config.json",
+    "AI/influence_map_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low (minimal sight LOS budget; fast hearing & touch loops)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Creates iconic hold-your-breath stealth encounters where stillness renders you invisible even inches away."
+  }
+}

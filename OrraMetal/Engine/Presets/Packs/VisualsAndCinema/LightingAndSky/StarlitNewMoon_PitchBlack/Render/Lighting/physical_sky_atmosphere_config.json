@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "sky_raymarch_steps": 32,
+  "default_ozone_multiplier": 1.2,
+  "default_mie_turbidity": 0.22,
+  "enable_multi_scattering": true
+}

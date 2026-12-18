@@ -1,6 +1,6 @@
 #pragma once
 // Compiled BasinAtmosphere.orr  138ab2a3b8c364e8cdb8ec29db2ce03eb1870730587ca7175d53df531c3c296d
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::BasinAtmosphere {
 struct Data {
     float airCpJkgK;

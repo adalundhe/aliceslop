@@ -1,5 +1,5 @@
 #pragma once
-#include "Combat/ReceivingSkin.hpp"
+#include "Game/Combat/ReceivingSkin.hpp"
 #include <cmath>
 #include <stdexcept>
 #include <string>

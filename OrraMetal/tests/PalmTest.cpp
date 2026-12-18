@@ -1,7 +1,7 @@
 // Static screen for the left hand at a level landing, in centimetres.
 // Read the same ORR2 armL as Nell.cpp, with the wrist blend from Glass.metal.
 // No rig playback, image sampling, save, or alternate hand mesh.
-#include "../Scene.hpp"
+#include "Engine/Core/Scene.hpp"
 #include "OrraGloveData.h"
 #include <algorithm>
 #include <array>
@@ -12,7 +12,7 @@
 #include <stdexcept>
 #include <zlib.h>
 
-using namespace orra;
+using namespace engine::core;
 
 namespace {
 void require( bool ok, const char* why ) {

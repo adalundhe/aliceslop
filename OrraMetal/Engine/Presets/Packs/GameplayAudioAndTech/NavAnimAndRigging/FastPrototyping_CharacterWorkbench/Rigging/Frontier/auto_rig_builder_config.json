@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "rom_audit_ring_segments": 48,
+  "rom_sweep_substeps": 12,
+  "max_self_intersection_cm": 0.05
+}

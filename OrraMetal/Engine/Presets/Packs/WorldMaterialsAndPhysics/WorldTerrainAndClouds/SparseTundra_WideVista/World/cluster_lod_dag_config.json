@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_error_threshold_px": 1.25,
+  "impostor_min_distance_cm": 450000.0,
+  "impostor_error_scale": 1.5
+}

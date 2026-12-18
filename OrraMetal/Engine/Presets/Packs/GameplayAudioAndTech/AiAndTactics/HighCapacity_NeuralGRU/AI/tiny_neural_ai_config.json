@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "max_shared_policies": 64,
+  "max_neural_layers": 6,
+  "max_neural_width": 256,
+  "max_gru_hidden_dim": 64,
+  "replay_ring_capacity": 4096,
+  "parallel_min_batch_agents": 16,
+  "footwork_max_radial_delta_m": 2.6,
+  "footwork_max_strafe_mps": 4.5,
+  "prefer_fp16_weights": true
+}

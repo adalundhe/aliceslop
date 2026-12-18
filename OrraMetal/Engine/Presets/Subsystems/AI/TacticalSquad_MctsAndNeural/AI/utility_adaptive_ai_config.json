@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "habit_ema_alpha": 0.3,
+  "min_observations_for_adaptation": 2,
+  "full_confidence_observations": 8,
+  "max_global_adaptation_cap": 0.78,
+  "max_feint_rate": 0.58,
+  "max_delayed_swing_prob": 0.52,
+  "max_flank_bias": 0.5,
+  "max_guard_break_bonus": 0.58
+}

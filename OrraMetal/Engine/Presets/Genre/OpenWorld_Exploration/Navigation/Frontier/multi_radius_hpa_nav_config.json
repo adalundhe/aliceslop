@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_tiles_x": 256,
+  "default_tiles_y": 256,
+  "max_resident_tiles": 512,
+  "query_corridor_capacity": 2048,
+  "direct_detailed_max_dist_m": 160.0,
+  "near_field_refine_radius_m": 160.0
+}

@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Streaming/resource_stream_engine_config.schema.json",
+  "title": "ResourceStreamEngineConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Streaming/resource_stream_engine_config.json (source: OrraMetal/Engine/Streaming/ResourceStreamEngine.hpp:122)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asset_heap_bytes",
+    "decode_scratch_bytes",
+    "default_load_radius_cm",
+    "event_source_domain",
+    "frame_budget",
+    "hysteresis_band_cm",
+    "max_resident_assets",
+    "max_zones",
+    "min_zone_residency_frames",
+    "prediction_lead_sec",
+    "schema_version",
+    "shader_streamer",
+    "texture_pool",
+    "verify_crc_on_mount"
+  ],
+  "properties": {
+    "asset_heap_bytes": {
+      "type": "integer",
+      "minimum": 65536,
+      "maximum": 34359738368,
+      "default": 67108864
+    },
+    "decode_scratch_bytes": {
+      "type": "integer",
+      "minimum": 65536,
+      "maximum": 4294967296,
+      "default": 8388608
+    },
+    "default_load_radius_cm": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 1000000.0,
+      "default": 12000.0
+    },
+    "event_source_domain": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "default": 7
+    },
+    "frame_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defrag_bytes_per_frame",
+        "max_asset_bytes_per_frame",
+        "max_asset_heap_bytes",
+        "max_asset_mounts_per_frame",
+        "max_pso_submits_per_frame",
+        "max_texture_io_bytes_per_frame",
+        "max_texture_loads_per_frame"
+      ],
+      "properties": {
+        "defrag_bytes_per_frame": {
+          "type": "integer",
+          "default": 262144
+        },
+        "max_asset_bytes_per_frame": {
+          "type": "integer",
+          "default": 8388608
+        },
+        "max_asset_heap_bytes": {
+          "type": "integer",
+          "default": 67108864
+        },
+        "max_asset_mounts_per_frame": {
+          "type": "integer",
+          "default": 8
+        },
+        "max_pso_submits_per_frame": {
+          "type": "integer",
+          "default": 8
+        },
+        "max_texture_io_bytes_per_frame": {
+          "type": "integer",
+          "default": 33554432
+        },
+        "max_texture_loads_per_frame": {
+          "type": "integer",
+          "default": 8
+        }
+      }
+    },
+    "hysteresis_band_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500000.0,
+      "default": 4000.0
+    },
+    "max_resident_assets": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 4096
+    },
+    "max_zones": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 512
+    },
+    "min_zone_residency_frames": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 600,
+      "default": 30
+    },
+    "prediction_lead_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.75
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "shader_streamer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "auto_populate_archive",
+        "max_concurrent_compiles",
+        "max_submits_per_tick",
+        "maximize_concurrent_compilation"
+      ],
+      "properties": {
+        "auto_populate_archive": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_concurrent_compiles": {
+          "type": "integer",
+          "default": 16
+        },
+        "max_submits_per_tick": {
+          "type": "integer",
+          "default": 8
+        },
+        "maximize_concurrent_compilation": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "texture_pool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eviction_hysteresis_margin",
+        "high_mip_pool_bytes",
+        "hysteresis_frames",
+        "max_feedback_items",
+        "max_io_bytes_per_frame",
+        "max_loads_per_frame",
+        "max_textures",
+        "retire_delay_frames",
+        "tail_heap_bytes",
+        "tail_max_dim"
+      ],
+      "properties": {
+        "eviction_hysteresis_margin": {
+          "type": "number",
+          "default": 0.15
+        },
+        "high_mip_pool_bytes": {
+          "type": "integer",
+          "default": 134217728
+        },
+        "hysteresis_frames": {
+          "type": "integer",
+          "default": 24
+        },
+        "max_feedback_items": {
+          "type": "integer",
+          "default": 8192
+        },
+        "max_io_bytes_per_frame": {
+          "type": "integer",
+          "default": 33554432
+        },
+        "max_loads_per_frame": {
+          "type": "integer",
+          "default": 16
+        },
+        "max_textures": {
+          "type": "integer",
+          "default": 1024
+        },
+        "retire_delay_frames": {
+          "type": "integer",
+          "default": 2
+        },
+        "tail_heap_bytes": {
+          "type": "integer",
+          "default": 33554432
+        },
+        "tail_max_dim": {
+          "type": "integer",
+          "default": 64
+        }
+      }
+    },
+    "verify_crc_on_mount": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

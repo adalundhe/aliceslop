@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Inspection.orr  7d313cbd54eb5da3a791550713516e4a9f1b1419c3db4a82b45c672300cb88a6
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::Inspection {
 struct Data {

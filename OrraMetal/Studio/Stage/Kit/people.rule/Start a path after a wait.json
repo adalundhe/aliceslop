@@ -1,0 +1,19 @@
+{
+  "kind": "people.rule",
+  "name": "Start a path after a wait",
+  "values": {
+    "maxFireCount": 1,
+    "conditions": [
+      {
+        "kind": "AfterDelaySec",
+        "param0": 2
+      }
+    ],
+    "actions": [
+      {
+        "kind": "StartPath",
+        "paramFloat0": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Tools/Frontier/multi_domain_graphs_open_assets_and_telemetry_config.schema.json",
+  "title": "MultiDomainGraphsOpenAssetsAndTelemetryConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Tools/Frontier/multi_domain_graphs_open_assets_and_telemetry_config.json (source: OrraMetal/Engine/Tools/Frontier/MultiDomainGraphsOpenAssetsAndTelemetry.hpp:83)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assets",
+    "enabled",
+    "graph",
+    "presets",
+    "schema_version",
+    "telemetry"
+  ],
+  "properties": {
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_glb_bytes",
+        "max_indices",
+        "max_materials",
+        "max_scene_nodes",
+        "max_vertices",
+        "vdb_default_voxel_size_m",
+        "vdb_max_leaf_nodes"
+      ],
+      "properties": {
+        "max_glb_bytes": {
+          "type": "integer",
+          "minimum": 64,
+          "default": 268435456
+        },
+        "max_indices": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 134217728,
+          "default": 6000000
+        },
+        "max_materials": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536,
+          "default": 4096
+        },
+        "max_scene_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576,
+          "default": 65536
+        },
+        "max_vertices": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 67108864,
+          "default": 2000000
+        },
+        "vdb_default_voxel_size_m": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 1000.0,
+          "default": 0.25
+        },
+        "vdb_max_leaf_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16777216,
+          "default": 131072
+        }
+      }
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audio_sample_rate_hz",
+        "enable_dead_node_pruning",
+        "max_bytecode_instructions",
+        "max_edges",
+        "max_nodes",
+        "max_shader_source_bytes",
+        "pcg_default_cell_size_m",
+        "strict_type_checking"
+      ],
+      "properties": {
+        "audio_sample_rate_hz": {
+          "type": "integer",
+          "minimum": 8000,
+          "maximum": 384000,
+          "default": 48000
+        },
+        "enable_dead_node_pruning": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_bytecode_instructions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576,
+          "default": 4096
+        },
+        "max_edges": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2097152,
+          "default": 8192
+        },
+        "max_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576,
+          "default": 4096
+        },
+        "max_shader_source_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "default": 262144
+        },
+        "pcg_default_cell_size_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10000.0,
+          "default": 4.0
+        },
+        "strict_type_checking": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "presets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_target_fps",
+        "enforce_strict_validation",
+        "max_overlay_layers"
+      ],
+      "properties": {
+        "default_target_fps": {
+          "type": "integer",
+          "minimum": 15,
+          "maximum": 480,
+          "default": 60
+        },
+        "enforce_strict_validation": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_overlay_layers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128,
+          "default": 16
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "telemetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hdr_max_us",
+        "hdr_min_us",
+        "hdr_sub_bucket_bits",
+        "heatmap_cell_size_m",
+        "heatmap_max_cells",
+        "hotspot_draw_call_threshold",
+        "hotspot_frame_time_ms",
+        "hotspot_stuck_events_threshold",
+        "regression_draw_call_pct_threshold",
+        "regression_min_samples",
+        "regression_p95_pct_threshold",
+        "regression_p99_pct_threshold"
+      ],
+      "properties": {
+        "hdr_max_us": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10000000000.0,
+          "default": 1000000.0
+        },
+        "hdr_min_us": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000000.0,
+          "default": 10.0
+        },
+        "hdr_sub_bucket_bits": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 4
+        },
+        "heatmap_cell_size_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100000.0,
+          "default": 16.0
+        },
+        "heatmap_max_cells": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4194304,
+          "default": 65536
+        },
+        "hotspot_draw_call_threshold": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000,
+          "default": 2500
+        },
+        "hotspot_frame_time_ms": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10000.0,
+          "default": 16.6667
+        },
+        "hotspot_stuck_events_threshold": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "default": 3
+        },
+        "regression_draw_call_pct_threshold": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 500.0,
+          "default": 10.0
+        },
+        "regression_min_samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000,
+          "default": 32
+        },
+        "regression_p95_pct_threshold": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 500.0,
+          "default": 5.0
+        },
+        "regression_p99_pct_threshold": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 500.0,
+          "default": 8.0
+        }
+      }
+    }
+  }
+}

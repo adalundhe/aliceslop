@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/WoodenTavern_WarmEarly",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "Wooden Tavern — Warm Timber Early Reflections",
+  "summary": "Inviting 320 m^3 timber-framed hall: warm 0.42 wood absorption, rich early reflection density (24 propagation taps, 95 ms RT early window), 12 ms predelay, intimate 1.15 s convolution tail, and natural vocal room presence.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "acoustics",
+    "tavern",
+    "wood",
+    "warm",
+    "early-reflections",
+    "interior"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/hardware_rt_acoustics_config.json",
+    "Audio/Frontier/partitioned_convolution_and_vocal_synth_config.json",
+    "Audio/acoustic_propagation_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (224-partition FFT convolution)",
+    "gpu_impact": "low (3,072 4-bounce RT rays)",
+    "memory_impact": "low (~4 MiB IR & tap state)",
+    "notes": "Balanced clarity for multi-speaker dialogue, hearth crackle, and acoustic instruments without muddy tails."
+  }
+}

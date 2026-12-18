@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "default_execution_class": "shared",
+  "default_timeout_ms": 30000,
+  "graceful_shutdown_ms": 1500,
+  "max_parallel_shared_workers": 4,
+  "max_stdout_capture_bytes": 262144,
+  "max_stderr_capture_bytes": 262144,
+  "tail_excerpt_bytes": 8192,
+  "strip_job_fd_by_default": true,
+  "report_output_dir": "Saved/OrraMetal/TestReports",
+  "emit_junit_xml": true,
+  "emit_json_report": true,
+  "deterministic_seed": 1337,
+  "json_rpc_handshake_timeout_ms": 10000,
+  "json_rpc_call_timeout_ms": 30000,
+  "unix_socket_poll_interval_ms": 20,
+  "unix_socket_ready_timeout_ms": 10000,
+  "max_json_rpc_frame_bytes": 16777216,
+  "mcp_contract": {
+    "binary_path": "Saved/OrraMetal/Studio/orra-mcp",
+    "modern_protocol_version": "2026-07-28",
+    "legacy_protocol_version": "2025-11-25",
+    "expected_server_name": "orra",
+    "min_static_tool_count": 13,
+    "min_prompt_count": 4,
+    "min_resource_count": 1,
+    "require_structured_content": true,
+    "require_zero_stray_stderr": true,
+    "verify_legacy_handshake": true,
+    "verify_error_codes": true
+  },
+  "bench_contract": {
+    "binary_path": "Saved/OrraMetal/Studio/orra-bench",
+    "expected_server_tag": "Bench",
+    "min_lab_count": 8,
+    "verify_invalid_param_code": true,
+    "invalid_param_error_code": -32602
+  },
+  "stage_contract": {
+    "binary_path": "Saved/OrraMetal/Studio/orra-stage",
+    "expected_server_tag": "Stage",
+    "min_kind_count": 10,
+    "min_show_param_count": 20,
+    "verify_determinism": true,
+    "verify_wcag_safety_gate": true,
+    "wcag_flash_hz_threshold": 3.0
+  },
+  "bind_contract": {
+    "binary_path": "Saved/OrraMetal/Studio/orra-bind",
+    "min_binding_count": 1,
+    "max_single_run_ms": 3500,
+    "verify_determinism": true
+  },
+  "cli_contract": {
+    "executable_path": "Tools/orra",
+    "max_subcommand_latency_ms": 15000,
+    "verify_strict_json": true,
+    "verify_negative_error_paths": true
+  }
+}

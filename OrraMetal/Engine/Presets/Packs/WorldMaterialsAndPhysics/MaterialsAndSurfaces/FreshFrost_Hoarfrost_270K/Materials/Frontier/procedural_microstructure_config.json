@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "close_footprint_mm": 0.1,
+  "far_footprint_mm": 14.0,
+  "glint_gain_scale": 2.4,
+  "slope_variance_cap": 0.55
+}

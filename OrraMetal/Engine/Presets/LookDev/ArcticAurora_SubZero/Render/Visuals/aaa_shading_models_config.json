@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "enable_burley_sss": true,
+  "enable_belcour_thin_film": true,
+  "enable_clearcoat": true,
+  "sss_mean_free_path_mm": [
+    2.4,
+    3.8,
+    5.2
+  ],
+  "sss_tap_radius": 11,
+  "clearcoat_ior": 1.31
+}

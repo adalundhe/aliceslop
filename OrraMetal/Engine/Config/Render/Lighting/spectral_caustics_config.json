@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "heightfield_dim": 256,
+  "photon_grid_dim": 256,
+  "receiver_width": 512,
+  "receiver_height": 512,
+  "surface_span_cm": 400.0,
+  "receiver_span_cm": 400.0,
+  "surface_height_cm": 100.0,
+  "receiver_height_cm": 0.0,
+  "optical_medium": "flint_glass",
+  "color_space": "linear_srgb",
+  "enable_fresnel_transmission": true,
+  "enable_chromatic_dispersion": true,
+  "fixed_point_scale": 4096.0
+}

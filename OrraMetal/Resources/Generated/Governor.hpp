@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Governor.orr  d3d12c21c50367ee5f31ee1a639e4ee84dfb44fcde3e7f0f82029981161091c0
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Governor {
 struct Data {
     float serviceAgeHours;

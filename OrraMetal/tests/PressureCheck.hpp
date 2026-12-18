@@ -1,9 +1,9 @@
 #pragma once
-#include "Dress.hpp"
-#include "Rig.hpp"
-#include "ArmVolumes.hpp"
-#include "NellFacing.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Characters/Garments/Dress.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Characters/Garments/ArmVolumes.hpp"
+#include "Game/Characters/Nell/NellFacing.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <cstdio>
 namespace orra::pressureCheck {
 inline void demand( bool good, const char* message ) {

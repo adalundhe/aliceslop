@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "inference_width": 1280,
+  "inference_height": 720,
+  "max_train_samples": 16384,
+  "mini_batches_per_frame": 4,
+  "hash_levels": 6,
+  "hash_entries_per_level": 512,
+  "base_resolution": 8,
+  "max_resolution": 512,
+  "mlp_learning_rate": 0.012,
+  "hash_learning_rate": 0.04,
+  "ema_alpha": 0.65,
+  "gradient_clip": 3.0,
+  "enable_self_bootstrap": true
+}

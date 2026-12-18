@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Vehicles/vehicle_and_machinery_dynamics_config.schema.json",
+  "title": "VehicleAndMachineryDynamicsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Vehicles/vehicle_and_machinery_dynamics_config.json (source: OrraMetal/Engine/Physics/Vehicles/VehicleAndMachineryDynamics.hpp:114)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "abs_release_gain",
+    "abs_target_slip_ratio",
+    "airfoil_post_stall_blend_rad",
+    "default_air_density_kg_m3",
+    "default_water_density_kg_m3",
+    "enable_aero_blast_from_field_bus",
+    "enable_physical_field_bus_integration",
+    "enable_surface_wetness_from_field_bus",
+    "enable_water_current_from_field_bus",
+    "enabled",
+    "esp_brake_gain",
+    "esp_understeer_gradient",
+    "esp_yaw_rate_deadband_rad_s",
+    "fixed_time_step_sec",
+    "friction_dry_asphalt",
+    "friction_gravel",
+    "friction_ice",
+    "friction_mud",
+    "friction_snow",
+    "friction_wet_asphalt",
+    "gear_mesh_default_damping_nms_rad",
+    "gear_mesh_default_stiffness_nm_rad",
+    "gravity_mps2",
+    "hydraulic_oil_bulk_modulus_pa",
+    "hydrofoil_ventilation_depth_chords",
+    "max_belt_drives",
+    "max_cable_winches",
+    "max_fixed_wing_aircraft",
+    "max_flywheels",
+    "max_gear_trains",
+    "max_linear_pistons",
+    "max_rotorcraft",
+    "max_substeps_per_call",
+    "max_tracked_vehicles",
+    "max_watercraft",
+    "max_wheeled_vehicles",
+    "mud_sinkage_wetness_softening",
+    "planing_froude_full",
+    "planing_froude_onset",
+    "pneumatic_polytropic_gamma",
+    "schema_version",
+    "tcs_target_slip_ratio",
+    "tire_relaxation_min_speed_mps",
+    "track_slewing_friction_scale",
+    "vrs_advance_washout_speed_ratio",
+    "vrs_max_thrust_loss_fraction",
+    "wave_slam_damping_coeff"
+  ],
+  "properties": {
+    "abs_release_gain": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 20.0,
+      "default": 8.0
+    },
+    "abs_target_slip_ratio": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.45,
+      "default": 0.11
+    },
+    "airfoil_post_stall_blend_rad": {
+      "type": "number",
+      "minimum": 0.015,
+      "maximum": 0.5,
+      "default": 0.08
+    },
+    "default_air_density_kg_m3": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0,
+      "default": 1.225
+    },
+    "default_water_density_kg_m3": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 1500.0,
+      "default": 1025.0
+    },
+    "enable_aero_blast_from_field_bus": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_physical_field_bus_integration": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_surface_wetness_from_field_bus": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_water_current_from_field_bus": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "esp_brake_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20000.0,
+      "default": 2400.0
+    },
+    "esp_understeer_gradient": {
+      "type": "number",
+      "minimum": -0.02,
+      "maximum": 0.05,
+      "default": 0.0025
+    },
+    "esp_yaw_rate_deadband_rad_s": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 1.0,
+      "default": 0.08
+    },
+    "fixed_time_step_sec": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.05,
+      "default": 0.0083333333
+    },
+    "friction_dry_asphalt": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 2.5,
+      "default": 1.0
+    },
+    "friction_gravel": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 2.5,
+      "default": 0.58
+    },
+    "friction_ice": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 2.5,
+      "default": 0.14
+    },
+    "friction_mud": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 2.5,
+      "default": 0.36
+    },
+    "friction_snow": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 2.5,
+      "default": 0.3
+    },
+    "friction_wet_asphalt": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 2.5,
+      "default": 0.65
+    },
+    "gear_mesh_default_damping_nms_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "default": 45.0
+    },
+    "gear_mesh_default_stiffness_nm_rad": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 10000000.0,
+      "default": 18000.0
+    },
+    "gravity_mps2": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 50.0,
+      "default": 9.80665
+    },
+    "hydraulic_oil_bulk_modulus_pa": {
+      "type": "number",
+      "minimum": 1000000.0,
+      "maximum": 10000000000.0,
+      "default": 1500000000.0
+    },
+    "hydrofoil_ventilation_depth_chords": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 3.0,
+      "default": 0.6
+    },
+    "max_belt_drives": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096,
+      "default": 16
+    },
+    "max_cable_winches": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096,
+      "default": 16
+    },
+    "max_fixed_wing_aircraft": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 8
+    },
+    "max_flywheels": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096,
+      "default": 16
+    },
+    "max_gear_trains": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096,
+      "default": 16
+    },
+    "max_linear_pistons": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096,
+      "default": 16
+    },
+    "max_rotorcraft": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 8
+    },
+    "max_substeps_per_call": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 8
+    },
+    "max_tracked_vehicles": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 8
+    },
+    "max_watercraft": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 8
+    },
+    "max_wheeled_vehicles": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 16
+    },
+    "mud_sinkage_wetness_softening": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.9,
+      "default": 0.55
+    },
+    "planing_froude_full": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 4.0,
+      "default": 1.25
+    },
+    "planing_froude_onset": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 2.0,
+      "default": 0.5
+    },
+    "pneumatic_polytropic_gamma": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2.0,
+      "default": 1.4
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "tcs_target_slip_ratio": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.5,
+      "default": 0.14
+    },
+    "tire_relaxation_min_speed_mps": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.5
+    },
+    "track_slewing_friction_scale": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 2.0,
+      "default": 0.72
+    },
+    "vrs_advance_washout_speed_ratio": {
+      "type": "number",
+      "minimum": 0.08,
+      "maximum": 2.0,
+      "default": 0.35
+    },
+    "vrs_max_thrust_loss_fraction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.85,
+      "default": 0.42
+    },
+    "wave_slam_damping_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.85
+    }
+  }
+}

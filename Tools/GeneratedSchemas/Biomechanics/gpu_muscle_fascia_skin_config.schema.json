@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Biomechanics/gpu_muscle_fascia_skin_config.schema.json",
+  "title": "GpuMuscleFasciaSkinConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Biomechanics/gpu_muscle_fascia_skin_config.json (source: OrraMetal/Engine/Biomechanics/GpuMuscleFasciaSkin.hpp:59)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bone_slide_mobility_gain",
+    "contact_margin_cm",
+    "contact_ovalization_max",
+    "contact_solver_iterations",
+    "enable_bone_skin_slide",
+    "enable_edge_strain_wrinkles",
+    "enable_tendon_pop",
+    "enable_tissue_contact",
+    "enable_volume_bulge",
+    "initial_compartment_capacity",
+    "initial_landmark_capacity",
+    "initial_vertex_capacity",
+    "max_compartments",
+    "max_landmarks",
+    "max_vertices",
+    "min_dermis_clearance_cm",
+    "muscle_bulge_gain",
+    "normal_recompute_blend",
+    "schema_version",
+    "tendon_ridge_gain",
+    "tendon_ridge_sharpness",
+    "threadgroup_size",
+    "vascular_blush_gain",
+    "wrinkle_compress_range",
+    "wrinkle_stretch_range"
+  ],
+  "properties": {
+    "bone_slide_mobility_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "default": 1.0
+    },
+    "contact_margin_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.05
+    },
+    "contact_ovalization_max": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.48,
+      "default": 0.45
+    },
+    "contact_solver_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 4
+    },
+    "enable_bone_skin_slide": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_edge_strain_wrinkles": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_tendon_pop": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_tissue_contact": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_volume_bulge": {
+      "type": "boolean",
+      "default": true
+    },
+    "initial_compartment_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 256
+    },
+    "initial_landmark_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 64
+    },
+    "initial_vertex_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 65536
+    },
+    "max_compartments": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_landmarks": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_vertices": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "min_dermis_clearance_cm": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 3.0,
+      "default": 0.22
+    },
+    "muscle_bulge_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 1.0
+    },
+    "normal_recompute_blend": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "tendon_ridge_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 1.0
+    },
+    "tendon_ridge_sharpness": {
+      "type": "number",
+      "minimum": 0.08,
+      "maximum": 1.5,
+      "default": 0.28
+    },
+    "threadgroup_size": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 1024,
+      "x-orra-power-of-two": true,
+      "default": 256
+    },
+    "vascular_blush_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "default": 1.0
+    },
+    "wrinkle_compress_range": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.9,
+      "default": 0.16
+    },
+    "wrinkle_stretch_range": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 2.0,
+      "default": 0.2
+    }
+  }
+}

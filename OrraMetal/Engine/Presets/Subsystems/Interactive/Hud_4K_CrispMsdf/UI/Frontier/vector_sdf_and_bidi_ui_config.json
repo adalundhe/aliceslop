@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "initial_primitive_capacity": 2048,
+  "max_prims_per_tile_slot": 256,
+  "aa_width_px": 0.85,
+  "reactive_mask_boost": 1.35,
+  "atlas_width_px": 2048,
+  "atlas_height_px": 1024,
+  "atlas_subpixel_phases": 4,
+  "atlas_initial_glyph_cache_capacity": 2048,
+  "high_contrast_gain": 1.5,
+  "diegetic_default_tess_x": 32,
+  "diegetic_default_tess_y": 12
+}

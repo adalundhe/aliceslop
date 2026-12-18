@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Neural/neural_texture_compression_config.schema.json",
+  "title": "NeuralTextureCompressionConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Neural/neural_texture_compression_config.json (source: OrraMetal/Engine/Render/Neural/NeuralTextureCompression.hpp:45)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adam_beta1",
+    "adam_beta2",
+    "adam_epsilon",
+    "batch_texels_per_step",
+    "channel_count",
+    "latent_learning_rate",
+    "latent_quant_range",
+    "min_learning_rate_scale",
+    "mlp_learning_rate",
+    "qat_start_fraction",
+    "schema_version",
+    "target_min_psnr_db",
+    "texture_height",
+    "texture_width",
+    "train_steps",
+    "use_all_cores"
+  ],
+  "properties": {
+    "adam_beta1": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.999,
+      "default": 0.9
+    },
+    "adam_beta2": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.9999,
+      "default": 0.99
+    },
+    "adam_epsilon": {
+      "type": "number",
+      "minimum": 1e-08,
+      "maximum": 0.1,
+      "default": 0.0001
+    },
+    "batch_texels_per_step": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 262144,
+      "default": 32768
+    },
+    "channel_count": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 12
+    },
+    "latent_learning_rate": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.5,
+      "default": 0.035
+    },
+    "latent_quant_range": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 4.0,
+      "default": 1.0
+    },
+    "min_learning_rate_scale": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.08
+    },
+    "mlp_learning_rate": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.2,
+      "default": 0.015
+    },
+    "qat_start_fraction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.7
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "target_min_psnr_db": {
+      "type": "number",
+      "minimum": 15.0,
+      "maximum": 60.0,
+      "default": 28.0
+    },
+    "texture_height": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 4096,
+      "default": 512
+    },
+    "texture_width": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 4096,
+      "default": 512
+    },
+    "train_steps": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "default": 240
+    },
+    "use_all_cores": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

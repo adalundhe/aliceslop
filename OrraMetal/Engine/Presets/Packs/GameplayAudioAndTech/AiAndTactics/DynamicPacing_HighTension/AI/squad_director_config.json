@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "difficulty_scale": 1.25,
+  "token_global_reissue_delay_sec": 0.25
+}

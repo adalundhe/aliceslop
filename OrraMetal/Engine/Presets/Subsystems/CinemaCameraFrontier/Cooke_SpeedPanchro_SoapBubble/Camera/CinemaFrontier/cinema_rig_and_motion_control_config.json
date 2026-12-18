@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "mount": {
+    "default_mount": "steadicam_gimbal"
+  },
+  "scheimpflug": {
+    "focal_length_mm": 50.0,
+    "aperture_fstop": 2.0,
+    "sensor_width_mm": 36.0,
+    "sensor_height_mm": 24.0,
+    "tilt_deg": 0.0,
+    "swing_deg": 0.0
+  },
+  "follow_focus": {
+    "human_hunting_amp_diopters": 0.015
+  },
+  "framing_and_assist": {
+    "default_aspect_matte": "flat_1_85",
+    "default_dp_overlay": "off"
+  }
+}

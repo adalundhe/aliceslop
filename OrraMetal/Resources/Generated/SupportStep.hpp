@@ -1,6 +1,6 @@
 #pragma once
 // Compiled SupportStep.orr  504d4236aa73c3abca5e7b0e7972ccb400adb9de2e1dd3d55683b879cfa91315
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::SupportStep {
 struct Data {
     float beginBreadth;

@@ -1,7 +1,7 @@
 // Read the streamed mesh, including negative parcel origins. No calls to
 // the gate or purchase builders and no substitute geometry for tests.
-#include "City.hpp"
-#include "Berth.hpp"
+#include "Game/City/City.hpp"
+#include "Game/City/Berth.hpp"
 #include <array>
 #include <cassert>
 #include <cmath>

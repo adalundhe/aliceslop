@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Settlement.orr  556a9cc8362080c6c46f9a854f4a4e1034a406874d5da78a98fcef58043a39c2
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::Settlement {
 struct Data {

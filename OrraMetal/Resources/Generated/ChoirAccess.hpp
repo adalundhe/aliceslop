@@ -1,6 +1,6 @@
 #pragma once
 // Compiled ChoirAccess.orr  7f4aee560fd728a569f6be1b1a69b395fb3fb94477fae208143146e102d2c61d
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::ChoirAccess {
 struct Data {
     float kickProjectionCm;

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "tiles_x": 8,
+  "tiles_y": 8,
+  "tile_extent_m": 8.0,
+  "orca_cell_size_m": 1.5,
+  "default_agent_radius_m": 0.28,
+  "default_neighbor_dist_m": 3.5,
+  "default_time_horizon_sec": 1.4
+}

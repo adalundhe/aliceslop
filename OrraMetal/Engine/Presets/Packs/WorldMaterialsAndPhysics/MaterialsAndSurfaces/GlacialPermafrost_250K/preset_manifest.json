@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/GlacialPermafrost_250K",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Deep Polar Glacial Permafrost 250 K",
+  "summary": "Extreme -23 C arctic / high-alpine glacier environment (250.15 K, 18 m/s katabatic wind): razor-slick 0.035 blue-ice friction, 14x frozen-fabric stiffness lock, tough 14.5 J/m2 compacted glacial crust, deep turquoise ice subsurface scattering ([12, 28, 48] mm MFP), and sharp crystalline facet glints.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "glacial",
+    "permafrost",
+    "arctic",
+    "250k",
+    "ice",
+    "sss"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Materials/material_traits_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json",
+    "Physics/Thermo/condensation_config.json",
+    "Render/Visuals/aaa_shading_models_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (deep-ice Burley SSS + high-gain crystalline microstructure)",
+    "memory_impact": "negligible",
+    "notes": "Pairs cleanly with PowderSnow_DeepFootprints, PersistentSnowTracks_100mCache, and BrittleIceAndGlass_MpmFracture."
+  }
+}

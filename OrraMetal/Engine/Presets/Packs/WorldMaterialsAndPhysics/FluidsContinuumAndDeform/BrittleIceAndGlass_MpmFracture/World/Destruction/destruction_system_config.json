@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "style": {
+    "debris_velocity_scale": 1.65,
+    "dust_plume_scale": 0.25,
+    "angular_spin_scale": 2.4
+  },
+  "debris_budget": {
+    "max_active_rigid_islands": 192,
+    "max_dust_events_per_impact": 3
+  }
+}

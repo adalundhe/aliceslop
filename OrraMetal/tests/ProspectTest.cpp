@@ -1,6 +1,6 @@
 // Exercise the uploaded drawing at both transitions and the separately
 // batched skyline. Link as for CargoTest with assertions enabled.
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

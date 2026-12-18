@@ -1,6 +1,7 @@
-#include "City.hpp"
-#include "Physics/StreetFilm.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Physics/StreetFilm.hpp"
 #include <cstdio>
+#include <limits>
 #include <stdexcept>
 namespace {
 using namespace orra;
@@ -156,11 +157,24 @@ void poreReadback() {
 	near( y->saturation, .4, 6.e-8, "Mixed up cover identities" );
 	near( z->pore->capacityKgM2, 1.35, 2.e-7, "Frozen pore density" );
 	near( z->saturation, .3 / 1.35, 5.e-8, "Density lost in saturation" );
+	near( x->pore->densityKgM3, 1000., 0., "Missing contact density" );
+	near( z->pore->densityKgM3, 900., 0., "Stale pore density" );
+	near( x->pore->capacityKgM2 / x->pore->densityKgM3, z->pore->capacityKgM2 / z->pore->densityKgM3, 1.e-15,
+		  "Changing liquid changed pore geometry" );
+	const double cold = l::evaluate( l::fresh, 277.15, pa ).densityKgM3;
+	bed.contacts[1].bond.loose.connectedM = .00005f;
+	bed.phases[1].liquid.coverKgM2 = .013f;
+	auto cover = bed.inspect( 0, V3{}, second, 503, loose, cold );
+	check( cover && cover->pore && cover->pore->densityKgM3 == cold, "Missing cold cover density" );
+	near( cover->pore->waterKgM2, .013, 1.e-8, "Backing or coat water leaked into deposit" );
+	near( cover->pore->capacityKgM2, .00005 * cold, 2.e-8, "Deposit capacity used a different density" );
 	auto sealed = bed.inspect( 0, V3{}, first, 502, loose, 1000. );
 	check( sealed && sealed->stock && sealed->stock->remainingKgM2 == .5 && !sealed->pore,
 		   "Impermeable receiver gained pores" );
 	check( !observed( Receiver{ 501, 504, rock, loose }, 1000. ) && !observed( first, 0. ) &&
-			   !observed( first, NAN ) && !bed.inspect( 0, V3{}, first, 501, loose, 1000. ),
+			   !observed( first, NAN ) && !observed( first, INFINITY ) && !observed( first, -1. ) &&
+			   !bed.inspect( std::numeric_limits<int>::max(), V3{}, first, 501, rock, cold ) &&
+			   !bed.inspect( 0, V3{}, first, 501, loose, 1000. ),
 		   "Unresolved contact produced storage" );
 	bed.phases[0].acceptedPa = 0;
 	auto dry = observed( first, 1000. );
@@ -191,11 +205,17 @@ void packedPores( const StreetFilm& s, V3 point ) {
 				   "Wrong connected recipient" );
 			if ( m.supportValid ) {
 				++support;
+				check( b->pore->densityKgM3 > 0. && std::isfinite( b->pore->densityKgM3 ),
+					   "Unresolved support liquid density" );
 				near( m.support, b->pore->fraction(), .000123, "Packed backing charge" );
 				wet += m.support > 0;
 			}
 			if ( m.coverValid ) {
 				++cover;
+				check( c->pore->densityKgM3 > 0. && std::isfinite( c->pore->densityKgM3 ),
+					   "Unresolved deposit liquid density" );
+				if ( m.supportValid )
+					near( c->pore->densityKgM3, b->pore->densityKgM3, 0., "Mismatched site liquid density" );
 				near( m.cover, c->pore->fraction(), .000123, "Packed deposit charge" );
 				wet += m.cover > 0;
 			}

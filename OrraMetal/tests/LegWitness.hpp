@@ -1,7 +1,7 @@
 #pragma once
-#include "Dress.hpp"
-#include "Rig.hpp"
-#include "Sole.hpp"
+#include "Game/Characters/Garments/Dress.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Characters/Garments/Sole.hpp"
 #include <array>
 #include <cstdio>
 

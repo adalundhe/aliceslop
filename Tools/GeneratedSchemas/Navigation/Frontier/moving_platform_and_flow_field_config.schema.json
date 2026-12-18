@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Navigation/Frontier/moving_platform_and_flow_field_config.schema.json",
+  "title": "MovingPlatformAndFlowFieldConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Navigation/Frontier/moving_platform_and_flow_field_config.json (source: OrraMetal/Engine/Navigation/Frontier/MovingPlatformAndFlowField.hpp:90)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "deck_build_grid_dim",
+    "default_flow_cell_size_m",
+    "default_flow_grid_height",
+    "default_flow_grid_width",
+    "default_flow_layers",
+    "disembark_snap_dist_m",
+    "flow_max_sweep_iterations",
+    "flow_parallel_min_agents",
+    "flow_parallel_min_cells",
+    "gangplank_connect_dist_m",
+    "gangplank_disconnect_dist_m",
+    "gangplank_max_height_delta_m",
+    "gangplank_max_platform_speed_mps",
+    "gangplank_min_alignment_cos",
+    "max_platforms",
+    "max_polys_per_deck",
+    "max_walkable_tilt_deg",
+    "schema_version"
+  ],
+  "properties": {
+    "deck_build_grid_dim": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 2048,
+      "default": 32
+    },
+    "default_flow_cell_size_m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1000.0,
+      "default": 1.0
+    },
+    "default_flow_grid_height": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 16384,
+      "default": 64
+    },
+    "default_flow_grid_width": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 16384,
+      "default": 64
+    },
+    "default_flow_layers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 1
+    },
+    "disembark_snap_dist_m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100.0,
+      "default": 0.35
+    },
+    "flow_max_sweep_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 24
+    },
+    "flow_parallel_min_agents": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000000,
+      "default": 128
+    },
+    "flow_parallel_min_cells": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 268435456,
+      "default": 8192
+    },
+    "gangplank_connect_dist_m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1000.0,
+      "default": 1.35
+    },
+    "gangplank_disconnect_dist_m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1000.0,
+      "default": 1.85
+    },
+    "gangplank_max_height_delta_m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1000.0,
+      "default": 0.65
+    },
+    "gangplank_max_platform_speed_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 0.45
+    },
+    "gangplank_min_alignment_cos": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "default": 0.7
+    },
+    "max_platforms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "default": 64
+    },
+    "max_polys_per_deck": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65534,
+      "default": 128
+    },
+    "max_walkable_tilt_deg": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 90.0,
+      "default": 28.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/KarstCaves_DeepOverhangs",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Karst Limestone Caves & Deep Volumetric Overhangs",
+  "summary": "True 3D multi-story cavern networks, natural rock bridges, and karst sinkholes: fine 15 cm sparse SDF Dual Contouring across 8,192 bricks (32,768 hash buckets), 6-iteration QEF sharp-feature projection, 256x256 portal coverage, 12.0 cliff triplanar sharpness, and damp cave-bounce Voxel GI.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "terrain",
+    "caves",
+    "karst",
+    "overhangs",
+    "volumetric-sdf",
+    "dual-contouring"
+  ],
+  "overridden_modules": [
+    "World/GI/voxel_irradiance_config.json",
+    "World/Terrain/Volumetric/terrain_svt_and_erosion_config.json",
+    "World/Terrain/Volumetric/volumetric_terrain_sdf_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (Dual Contouring QEF + 20-step bisection across 8192 SDF bricks)",
+    "gpu_impact": "medium (up to 4.19M extracted cavern triangles + 2048 Voxel GI bricks)",
+    "memory_impact": "medium-high (8192 sparse SDF bricks + 2M vertex buffer)",
+    "notes": "Pairs naturally with MedievalDungeon_DampStone and UnevenRocks_HighPrecisionTerrainIK."
+  }
+}

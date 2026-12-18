@@ -1,15 +1,15 @@
-#include "Observe.hpp"
+#include "Game/Runtime/Observe.hpp"
 #include <stdexcept>
 #include "OrraTissueData.h"
-#include "Nell.hpp"
-#include "Groom.hpp"
-#include "Residency.hpp"
-#include "Combat/ArrestSurface.hpp"
-#include "Physics/TravelCapture.hpp"
-#include "Exchange.hpp"
-#include "Combat/ForcePath.hpp"
-#include "Procession.hpp"
-#include "EncounterContact.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Characters/Nell/Groom.hpp"
+#include "Game/Runtime/Residency.hpp"
+#include "Game/Combat/ArrestSurface.hpp"
+#include "Game/Physics/TravelCapture.hpp"
+#include "Game/Combat/Exchange.hpp"
+#include "Game/Combat/ForcePath.hpp"
+#include "Game/Enemies/Procession.hpp"
+#include "Game/Combat/EncounterContact.hpp"
 namespace {
 using namespace orra;
 using namespace orra::impact;

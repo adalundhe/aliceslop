@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "max_tracked_assets": 4096,
+  "max_slots_per_asset": 256,
+  "require_omission_canary_pass": true,
+  "max_repro_ring_frames": 3600,
+  "max_repro_input_events": 65536,
+  "max_repro_breadcrumbs": 4096,
+  "max_repro_capsule_mib": 64,
+  "verify_crc32_and_sha256_on_load": true
+}

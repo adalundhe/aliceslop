@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Geometry/collider_fitter_config.schema.json",
+  "title": "ColliderFitterConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Geometry/collider_fitter_config.json (source: OrraMetal/Engine/Geometry/ColliderFitter.hpp:63)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capsule_radius_padding_cm",
+    "coplanar_angle_tolerance_rad",
+    "default_bone_density_kg_m3",
+    "jacobi_max_iterations",
+    "max_hull_vertices",
+    "min_collider_extent_cm",
+    "min_dominant_weight",
+    "min_vertices_per_bone",
+    "obb_padding_cm",
+    "prefer_tightest_volume",
+    "quickhull_epsilon_cm",
+    "schema_version"
+  ],
+  "properties": {
+    "capsule_radius_padding_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "default": 0.15
+    },
+    "coplanar_angle_tolerance_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159265,
+      "default": 0.03
+    },
+    "default_bone_density_kg_m3": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100000.0,
+      "default": 1050.0
+    },
+    "jacobi_max_iterations": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 32
+    },
+    "max_hull_vertices": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 65536,
+      "default": 32
+    },
+    "min_collider_extent_cm": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 100.0,
+      "default": 0.05
+    },
+    "min_dominant_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "min_vertices_per_bone": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "default": 4
+    },
+    "obb_padding_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "default": 0.1
+    },
+    "prefer_tightest_volume": {
+      "type": "boolean",
+      "default": true
+    },
+    "quickhull_epsilon_cm": {
+      "type": "number",
+      "minimum": 1e-08,
+      "maximum": 100.0,
+      "default": 0.001
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

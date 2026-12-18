@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Camera/Telephoto200mm_Portrait",
+  "category": "Subsystems",
+  "domain": "Camera",
+  "title": "Telephoto 200mm f/2.0 Large-Format Portrait",
+  "summary": "Compressed 200mm f/2.0 portrait lens on ARRI Alexa 65 large-format sensor with 11-blade rounded iris bokeh, creamy Fuji Eterna 500T skin roll-off, and generous 24px DoF CoC budget.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "telephoto",
+    "200mm",
+    "portrait",
+    "alexa-65",
+    "fuji-eterna"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (24px max DoF CoC radius for shallow background melt)",
+    "memory_impact": "negligible",
+    "notes": "Ideal for character facial close-ups, hair/cloth inspection, and dramatic compressed framing."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "codegen": {
+    "emit_debug_comments": true
+  },
+  "debugger": {
+    "trace_ring_capacity": 4096,
+    "max_breakpoints": 128,
+    "max_step_budget": 16384
+  }
+}

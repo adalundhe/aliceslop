@@ -1,6 +1,6 @@
 #pragma once
 // Compiled NellMotion.orr  266cb9a695c1450627d5fd380b3f66e4da098ab85c0d1a86e7c0334b9ccaf74d
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::NellMotion {
 struct Data {

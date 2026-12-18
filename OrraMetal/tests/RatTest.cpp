@@ -1,4 +1,4 @@
-#include "RatPose.hpp"
+#include "Game/Wildlife/RatPose.hpp"
 #include <cassert>
 #include <cstdio>
 #include <limits>
@@ -169,19 +169,79 @@ void crossing( const Body& body, const City& city, V3 start, float speed, float 
 	assert( moved && gap > 28.f && gap < 100.f );
 }
 
-void route( const Body& body, V3 start, bool sewer ) {
+void configuredRunway( const City& city, const Track& track ) {
+	auto registry = ::game::orra::runtime::projectRegistry();
+	registry->setGameOverrideJson( "Wildlife/BrownRat", R"({
+        "wake_radius_cm":900,"keep_radius_cm":1100,"probe_recheck_cm":48,
+        "hold_distance_cm":500,"dart_step_cm":3.3,"return_step_cm":4.5,
+        "coat_wet_rate":0.5,"coat_dry_rate":0.25,"observer_height_cm":55
+    })" );
+	Runway tuned( *registry );
+	Registry world;
+	const auto p = track.food;
+	tuned.locate( world, city, p - V3{ 901, 0, 0 } );
+	assert( !tuned.owner && !tuned.due( city, p - V3{ 854, 0, 0 } ) && tuned.due( city, p - V3{ 853, 0, 0 } ) );
+	assert( Track::near( p - V3{ 901, 0, 0 } ).value().key() == track.key() );
+	tuned.locate( world, city, p - V3{ 900, 0, 0 } );
+	assert( tuned.owner && tuned.state( world ).state.track.key() == track.key() );
+	const auto owner = tuned.owner;
+	tuned.locate( world, city, p + V3{ 1099, 0, 0 } );
+	assert( tuned.owner == owner );
+	tuned.locate( world, city, p + V3{ 1100, 0, 0 } );
+	assert( !tuned.owner && !world.alive( owner ) );
+	const V3 rest = p - V3{ 600, 0, 0 };
+	tuned.observeTicks( world, city, rest, 0, 1 );
+	assert( tuned.owner && !tuned.due( city, rest ) );
+	tuned.observeTicks( world, city, p + V3{ 0, 0, 56 }, 0, 1 );
+	assert( tuned.state( world ).state.mode == Mode::Feed );
+	tuned.observeTicks( world, city, p, 0, 1 );
+	auto animal = tuned.state( world );
+	assert( animal.state.mode == Mode::Dart && animal.state.steps() == 1 + int( ceilf( track.leg() / 3.3f ) ) );
+	const auto original = animal.state.clock;
+	weather::Climate air{};
+	air.wetness = 1;
+	Instinct::advance( animal, { p, 0, 1 }, air );
+	assert( animal.mutation.damp == .5f && animal.state.clock == original + 1 );
+	air.wetness = 0;
+	Instinct::advance( animal, { p, 0, 1 }, air );
+	assert( animal.mutation.damp == .375f );
+	registry->setGameOverrideJson(
+		"Wildlife/BrownRat",
+		R"({"track_bend_cm":18,"track_escape_cm":44,"track_margin_cm":34,"track_clearance_cm":17})" );
+	Runway other( *registry );
+	const auto route = Track::near( p, other.settings ).value();
+	assert( route.key() == track.key() && route.run == track.run );
+	assert( route.leg() == 44 + track.run + rats::pi * 18 && route.high().z == p.z + 17 &&
+			route.low().x == p.x - 34 );
+	assert( tuned.settings.trackBendCm == 16 && tuned.settings.wakeRadiusCm == 900 );
+	for ( auto invalid : { R"({"run_max_cm":100})", R"({"keep_radius_cm":1000})", R"({"keep_height_cm":70})",
+						   R"({"dart_step_cm":0})" } ) {
+		registry->setGameOverrideJson( "Wildlife/BrownRat", invalid );
+		assert( !RatSettings::loadDefaultConfig( *registry ) );
+	}
+	const auto missing = registry->loadFromMemory<RatSettings>( "MissingTrack", R"({"schema_version":1})" );
+	assert( !missing && missing.error().keyPath == "track_bend_cm" );
+	std::puts( "Rat marker, wake, retention, hold, path, step, coat and missing settings passed" );
+}
+enum class Site { Sewer, Gallery, OpenQuay };
+
+void route( const Body& body, V3 start, Site site ) {
+	const bool sewer = site == Site::Sewer, exposed = site == Site::OpenQuay;
 	City city;
 	city.sky = weather::Sky::at( 0, true );
 	const auto picked = Track::near( start );
 	assert( picked && !picked->clear( city ) );
 	const auto t = *picked;
 	const auto tile = StaticTile::at( t.food.xy );
+	assert( ( t.food.z < City::shelterFloorCm ) == sewer );
 	unsigned checked = 0;
+	City::Parcel markerPage{};
 	city.stream( start, [&]( const City::Parcel& page, const Mesh& mesh ) {
 		if ( page.x != int( floorf( t.food.x / City::block ) ) ||
 			 page.y != int( floorf( t.food.y / City::block ) ) )
 			return;
 		assert( page.lod == 0 );
+		markerPage = page;
 		const V3 lo = t.low() - page.origin + V3{ 0, 0, .005f }, hi = t.high() - page.origin;
 		for ( size_t i = 0; i < mesh.indices.size(); i += 3 ) {
 			auto point = [&]( size_t j ) -> V3 { return mesh.vertices.at( mesh.indices.at( j ) ).p.xyz; };
@@ -192,7 +252,28 @@ void route( const Body& body, V3 start, bool sewer ) {
 			++checked;
 		}
 	} );
-	assert( checked && t.clear( city ) && city.shelteredAt( t.food ) == sewer );
+	assert( checked && t.clear( city ) );
+	// The gallery follows the secondary loading bay. Check the actual
+	// authored catchment independently of the city's shelter query.
+	if ( !sewer ) {
+		const auto falls = city.falls( markerPage );
+		assert( falls.size() == 1 );
+		unsigned galleries = 0;
+		for ( const auto& roof : city.drips( markerPage ) ) {
+			if ( roof.id != falls.front().dripId )
+				continue;
+			++galleries;
+			const V3 corner = markerPage.origin + roof.top;
+			const V3 opposite = corner + roof.spanCm + roof.uphill;
+			const bool covered =
+				simd_all( t.food.xy > corner.xy ) && simd_all( t.food.xy < opposite.xy ) && t.food.z < corner.z;
+			assert( covered == ( site == Site::Gallery ) );
+			std::printf( "Quay marker %.0f %.0f cm, gallery %.1f to %.1f cm, exposed %d\n", t.food.x, t.food.y,
+						 corner.x, opposite.x, int( exposed ) );
+		}
+		assert( galleries == 1 );
+	}
+	assert( city.shelteredAt( t.food ) == !exposed );
 	auto invalid = t;
 	invalid.food.z += .25f;
 	assert( !invalid.clear( city ) );
@@ -210,6 +291,7 @@ void route( const Body& body, V3 start, bool sewer ) {
 	Registry world;
 	Runway local;
 	local.locate( world, city, start );
+	configuredRunway( city, t );
 	assert( local.owner && world.size() == 1 && local.state( world ).state.track.key() == tile.index() + 1 );
 	const Entity e = local.owner;
 	const auto baseline = local.digest( world );
@@ -240,10 +322,10 @@ void route( const Body& body, V3 start, bool sewer ) {
 	rain.observe( wet, city, far, 0, sample );
 	assert( !rain.due( city, far ) && rain.due( city, near ) );
 	city.sky.precipitation = 1;
-	assert( rain.due( city, far ) == !sewer );
+	assert( rain.due( city, far ) == exposed );
 	rain.observe( wet, city, far, 0, .25 );
-	assert( ( rain.state( wet ).state.mode == Mode::Dart ) == !sewer );
-	assert( ( rain.state( wet ).mutation.damp > 0 ) == !sewer );
+	assert( ( rain.state( wet ).state.mode == Mode::Dart ) == exposed );
+	assert( ( rain.state( wet ).mutation.damp > 0 ) == exposed );
 	city.sky.precipitation = 0;
 	crossing( body, city, start, 120, 1 );
 	crossing( body, city, start, 720, -1 );
@@ -256,7 +338,7 @@ void route( const Body& body, V3 start, bool sewer ) {
 	auto duplicate = local;
 	auto step = [&]( V3 feet ) {
 		const auto last = local.state( world );
-		local.observe( world, city, feet, 0, sample );
+		local.observeTicks( world, city, feet, 0, 1 );
 		duplicate.observe( twin, city, feet, 0, sample * .5 );
 		duplicate.observe( twin, city, feet, 0, sample * .5 );
 		assert( local.digest( world ) == duplicate.digest( twin ) );
@@ -357,7 +439,8 @@ int main() {
 	for ( int i = 0; i < 2000; ++i )
 		local.observe( world, city, V3{ float( i ), 0, 0 }, 440, sample );
 	assert( !world.size() && local.digest( world ) == 0 );
-	route( body, V3{ 2300, 2500, -1024 }, true );
-	route( body, V3{ 10545, 2470, 0 }, false );
-	route( body, V3{ -987700, -727500, -1024 }, true );
+	route( body, V3{ 2300, 2500, -1024 }, Site::Sewer );
+	route( body, V3{ 10545, 2470, 0 }, Site::Gallery );
+	route( body, V3{ 510545, 2470, 0 }, Site::OpenQuay );
+	route( body, V3{ -987700, -727500, -1024 }, Site::Sewer );
 }

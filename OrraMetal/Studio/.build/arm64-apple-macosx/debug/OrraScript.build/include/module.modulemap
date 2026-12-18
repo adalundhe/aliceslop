@@ -1,0 +1,3 @@
+module OrraScript {
+    header "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraScript.build/include/OrraScript-Swift.h"
+}

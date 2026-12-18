@@ -1,10 +1,11 @@
-#include "Physics/District.hpp"
+#include "Game/Physics/District.hpp"
 #include <cstdio>
 #include <cmath>
 #include <stdexcept>
 #include <memory>
 #include <algorithm>
 #include <type_traits>
+#include <tuple>
 
 namespace {
 using namespace orra;
@@ -24,6 +25,68 @@ void check( double a, double b, double tolerance, const char* s ) {
 }
 void install( FluidWorld& world, const FluidBox& b ) {
 	want( world.setWater( { &b, 1 } ), "Fill failed" );
+}
+// A game placement must resolve to the same authored coefficients in the
+// engine catalog. A comparison of two engine lookups would miss a bad import.
+auto coefficients( const auto& p ) {
+	return std::tuple{ p.law,
+					   p.vaporLaw,
+					   p.viscosityLaw,
+					   p.salinityGkg,
+					   p.minK,
+					   p.maxK,
+					   p.referenceK,
+					   p.densityKgM3,
+					   p.expansionPerK,
+					   p.bulkPa,
+					   p.viscosityPaS,
+					   p.viscosityActivationK,
+					   p.tensionNm,
+					   p.tensionSlopeNmK,
+					   p.cpJkgK,
+					   p.cpSlope,
+					   p.conductivityWmK,
+					   p.conductivitySlope,
+					   p.freezingK,
+					   p.fusionJkg,
+					   p.boilReferenceK,
+					   p.latentJkg,
+					   p.molarKg,
+					   p.refractiveIndex };
+}
+void registrations() {
+	for ( const auto& stock : L::all ) {
+		const auto& p = liquids::fromAsset( stock );
+		want( p.uuid == stock.uuid && L::find( p.uuid ) == &stock &&
+				  coefficients( p.data ) == coefficients( stock.data ),
+			  "Liquid catalog diverged from an authored stock" );
+	}
+	for ( const auto& assigned : F::all ) {
+		const auto& f = liquids::Placement( assigned ).fromWater();
+		want( f.uuid == assigned.uuid && F::find( f.uuid ) == &assigned &&
+				  f.data.material == assigned.data.material && f.data.kelvin == assigned.data.kelvin &&
+				  f.data.surfacePa == assigned.data.surfacePa && L::find( f.data.material ),
+			  "Fill lost its composition or initial condition" );
+	}
+	decltype( L::FreshWater ) bad{ {}, L::FreshWater.data };
+	want( !liquids::fromAsset( &bad ), "Missing liquid silently resolved" );
+	bool rejected = false;
+	try {
+		(void)liquids::fromAsset( bad );
+	} catch ( const std::invalid_argument& ) {
+		rejected = true;
+	}
+	want( rejected, "Unknown liquid acquired a reference" );
+	decltype( F::Temperate ) unplaced{ {}, F::Temperate.data };
+	rejected = false;
+	try {
+		(void)liquids::Placement( unplaced );
+	} catch ( const std::invalid_argument& ) {
+		rejected = true;
+	}
+	want( rejected, "Missing fill selected the default liquid" );
+	printf( "%zu material and %zu placed fill registrations match. Unknown lookups rejected.\n", L::all.size(),
+			F::all.size() );
 }
 void fill() {
 	static_assert( sizeof( City::Boundary ) == 64 && alignof( City::Boundary ) == 16 );
@@ -170,16 +233,17 @@ void split() {
 } // namespace
 int main() {
 	std::setvbuf( stdout, nullptr, _IONBF, 0 );
+	registrations();
 	fill();
 	split();
 	for ( float depth : { .001f, .20f, 2.f } ) {
-		const auto cool = run( L::FreshWater, "fresh", 278.15, depth );
-		const auto warm = run( L::FreshWater, "fresh", 343.15, depth );
-		const auto gly = run( L::Glycerol, "glycerol", 293.15, depth );
-		const auto oil = run( L::Silicone100, "PDMS100", 298.15, depth );
-		run( L::Silicone20, "PDMS20", 298.15, depth );
-		run( L::Seawater, "seawater", 293.15, depth );
-		run( L::Ethanol, "ethanol", 293.15, depth );
+		const auto cool = run( liquids::fromAsset( L::FreshWater ), "fresh", 278.15, depth );
+		const auto warm = run( liquids::fromAsset( L::FreshWater ), "fresh", 343.15, depth );
+		const auto gly = run( liquids::fromAsset( L::Glycerol ), "glycerol", 293.15, depth );
+		const auto oil = run( liquids::fromAsset( L::Silicone100 ), "PDMS100", 298.15, depth );
+		run( liquids::fromAsset( L::Silicone20 ), "PDMS20", 298.15, depth );
+		run( liquids::fromAsset( L::Seawater ), "seawater", 293.15, depth );
+		run( liquids::fromAsset( L::Ethanol ), "ethanol", 293.15, depth );
 		want( cool.speed != warm.speed && oil.speed != gly.speed, "Transport paths indistinguishable" );
 	}
 	printf( "Authored liquid and pressure paths passed, City::Boundary %zu/%zu FluidBox %zu FluidSample %zu "

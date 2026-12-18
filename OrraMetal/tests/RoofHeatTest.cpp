@@ -1,6 +1,6 @@
-#include "Physics/RoofDrip.hpp"
-#include "Physics/Press.hpp"
-#include "Physics/RigidQuery.hpp"
+#include "Game/Physics/RoofDrip.hpp"
+#include "Game/Physics/Press.hpp"
+#include "Game/Physics/RigidQuery.hpp"
 #include <cstdio>
 #include <stdexcept>
 namespace {
@@ -144,7 +144,7 @@ void adhesion() {
 }
 void denial() {
 	Rig s;
-	const auto q = portion( .009, 318.15, resources::LiquidMaterial::Seawater );
+	const auto q = portion( .009, 318.15, l::fromAsset( resources::LiquidMaterial::Seawater ) );
 	check( s.roofs.deposit( s.world, 2, .009, q ), "Saline roof charge refused" );
 	s.accept = false;
 	s.step();
@@ -232,7 +232,7 @@ rf::Release jet() {
 	packet.aCm = { -20, 0, 100 };
 	packet.bCm = { 20, 0, 100 };
 	packet.along = .5f;
-	auto& fluid = resources::LiquidMaterial::Seawater;
+	auto& fluid = l::fromAsset( resources::LiquidMaterial::Seawater );
 	const auto d = l::evaluate( fluid, 285.15, pa );
 	packet.water = { portion( packet.volumeM3, 285.15, fluid ), float( d.tensionNm ), float( d.viscosityPaS ) };
 	return packet;
@@ -325,7 +325,8 @@ void mobile() {
 	water.setDomain( road, road, {}, 0, []( V2 ) { return street::Profile{}; } );
 	const double m3 = street_film::area * ( .002 + .001 * water.source().data.baseRetentionMm );
 	const V3 cell{ 25, 25, 0 };
-	check( water.deposit( cell, m3, {}, portion( m3, 306.15, resources::LiquidMaterial::Seawater ) ),
+	check( water.deposit( cell, m3, {},
+						  portion( m3, 306.15, l::fromAsset( resources::LiquidMaterial::Seawater ) ) ),
 		   "Press grant" );
 	tread::Contact touch{};
 	touch.count = 1;

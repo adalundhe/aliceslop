@@ -1,4 +1,4 @@
-#include "Lighting/Response.hpp"
+#include "Game/Lighting/Response.hpp"
 #include <cassert>
 #include <cstdio>
 #include <cstring>

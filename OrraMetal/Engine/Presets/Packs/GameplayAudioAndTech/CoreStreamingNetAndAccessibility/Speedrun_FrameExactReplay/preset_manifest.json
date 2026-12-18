@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/Speedrun_FrameExactReplay",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "Speedrun — Frame-Exact Replay & 64-Probe Desync Bisector",
+  "summary": "Competition-grade speedrun verification: 131,072-frame input ring (~36 min @ 60 Hz), 30 s LZFSE-compressed keyframes with per-subsystem SHA/digest verification, 64-probe automated desync bisector, strict-fail EventBus, and single-step deterministic scheduling.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "persistence",
+    "replay",
+    "speedrun",
+    "deterministic",
+    "bisector",
+    "frame-exact"
+  ],
+  "overridden_modules": [
+    "Core/event_bus_config.json",
+    "Core/system_scheduler_config.json",
+    "Persistence/Frontier/long_replay_desync_bisector_config.json",
+    "Persistence/save_replay_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (+0.2 ms for per-subsystem digest hashing & LZFSE chunk compression)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low-medium (~16 MiB for 131K input ring & 256 keyframes)",
+    "notes": "Guarantees verifiable, frame-accurate speedrun submissions and instant binary-search desync diagnosis."
+  }
+}

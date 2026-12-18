@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/Destruction/destruction_system_config.schema.json",
+  "title": "DestructionSystemConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/Destruction/destruction_system_config.json (source: OrraMetal/Engine/World/Destruction/DestructionSystem.hpp:274)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "debris_budget",
+    "schema_version",
+    "style"
+  ],
+  "properties": {
+    "debris_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lod0_distance_m",
+        "lod1_distance_m",
+        "lod2_distance_m",
+        "max_active_rigid_islands",
+        "max_dust_events_per_impact"
+      ],
+      "properties": {
+        "lod0_distance_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 500.0,
+          "default": 15.0
+        },
+        "lod1_distance_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000.0,
+          "default": 40.0
+        },
+        "lod2_distance_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 5000.0,
+          "default": 90.0
+        },
+        "max_active_rigid_islands": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "default": 32
+        },
+        "max_dust_events_per_impact": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256,
+          "default": 8
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "angular_spin_scale",
+        "cascade_drama_scale",
+        "debris_velocity_scale",
+        "dust_plume_scale",
+        "hang_time_gravity_scale"
+      ],
+      "properties": {
+        "angular_spin_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 1.0
+        },
+        "cascade_drama_scale": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 6.0,
+          "default": 1.0
+        },
+        "debris_velocity_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 1.0
+        },
+        "dust_plume_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 12.0,
+          "default": 1.0
+        },
+        "hang_time_gravity_scale": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 4.0,
+          "default": 1.0
+        }
+      }
+    }
+  }
+}

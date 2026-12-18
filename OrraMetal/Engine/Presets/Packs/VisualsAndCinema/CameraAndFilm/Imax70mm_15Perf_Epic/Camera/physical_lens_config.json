@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "imax_70mm_15perf",
+    "width_mm": 70.41,
+    "height_mm": 52.63,
+    "pixel_pitch_um": 4.5,
+    "base_iso": 500.0,
+    "dynamic_range_stops": 15.5,
+    "readout_time_ms": 0.0,
+    "shutter_readout_mode": "global"
+  },
+  "optics": {
+    "focal_length_mm": 65.0,
+    "min_focal_mm": 65.0,
+    "max_focal_mm": 65.0,
+    "focus_distance_m": 4.5,
+    "focus_breathing_strength": 0.18,
+    "aperture_fstop": 2.8,
+    "optical_transmission": 0.94,
+    "iris_blade_count": 11,
+    "iris_blade_curvature": 0.7,
+    "distortion_k1": -0.008,
+    "abbe_number_vd": 84.0,
+    "lateral_ca_strength": 0.1,
+    "longitudinal_ca_strength": 0.08,
+    "natural_vignette_strength": 0.45,
+    "mechanical_vignette_strength": 0.18,
+    "shutter_angle_deg": 180.0,
+    "frame_rate_fps": 24.0,
+    "iso": 500.0
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/social_memory_config.schema.json",
+  "title": "SocialMemoryConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/social_memory_config.json (source: OrraMetal/Engine/AI/SocialMemory.hpp:260)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "base_fear_decay_per_sec",
+    "base_grief_decay_per_sec",
+    "base_morale_recovery_per_sec",
+    "fear_rout_threshold",
+    "lod_hysteresis_m",
+    "max_active_detailed_npcs",
+    "max_inhabitants",
+    "parallel_min_inhabitants",
+    "rally_hold_sec",
+    "rally_morale_threshold",
+    "rout_morale_threshold",
+    "rumor_confidence_decay_per_sec",
+    "rumor_hop_confidence_decay",
+    "rumor_max_hops",
+    "rumor_min_confidence",
+    "rumor_share_radius_m",
+    "schema_version",
+    "shaken_morale_threshold",
+    "spatial_cell_size_m",
+    "tier0_radius_m",
+    "tier0_update_hz",
+    "tier1_radius_m",
+    "tier1_update_hz",
+    "tier2_radius_m",
+    "tier2_update_hz",
+    "tier3_update_hz"
+  ],
+  "properties": {
+    "base_fear_decay_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.06
+    },
+    "base_grief_decay_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.015
+    },
+    "base_morale_recovery_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.04
+    },
+    "fear_rout_threshold": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "lod_hysteresis_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 100.0,
+      "default": 6.0
+    },
+    "max_active_detailed_npcs": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 65534,
+      "default": 256
+    },
+    "max_episodic_events_per_npc": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 256,
+      "default": 16
+    },
+    "max_inhabitants": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 10000
+    },
+    "max_rumors_per_carrier": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 4
+    },
+    "parallel_min_inhabitants": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 256
+    },
+    "rally_hold_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 1.5
+    },
+    "rally_morale_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.95,
+      "default": 0.48
+    },
+    "rout_morale_threshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.8,
+      "default": 0.25
+    },
+    "rumor_confidence_decay_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.008
+    },
+    "rumor_hop_confidence_decay": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.99,
+      "default": 0.78
+    },
+    "rumor_max_hops": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 4
+    },
+    "rumor_min_confidence": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.95,
+      "default": 0.15
+    },
+    "rumor_share_radius_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 100.0,
+      "default": 12.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "shaken_morale_threshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.95,
+      "default": 0.52
+    },
+    "spatial_cell_size_m": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 256.0,
+      "default": 16.0
+    },
+    "tier0_radius_m": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 500.0,
+      "default": 35.0
+    },
+    "tier0_update_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 120.0,
+      "default": 30.0
+    },
+    "tier1_radius_m": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 1000.0,
+      "default": 85.0
+    },
+    "tier1_update_hz": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 60.0,
+      "default": 10.0
+    },
+    "tier2_radius_m": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 5000.0,
+      "default": 200.0
+    },
+    "tier2_update_hz": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 30.0,
+      "default": 1.0
+    },
+    "tier3_update_hz": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10.0,
+      "default": 0.1
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/AlpinePeaks_ErodedRidges",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Alpine Peaks & Hydraulically Eroded Mountain Ridges",
+  "summary": "Glaciated 1,800 m high-relief mountain ranges: 2.2x vertical terrain relief, 1.0 px screen-error 32x clipmap tessellation, 6 km terrain horizon shadows, 131K virtual texture with sharp 10.5 triplanar rock cliffs above 44 deg, and 512x512 pipe-model fluvial + 38 deg scree erosion.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "terrain",
+    "alpine",
+    "mountains",
+    "erosion",
+    "triplanar",
+    "clipmap"
+  ],
+  "overridden_modules": [
+    "World/Terrain/Volumetric/terrain_svt_and_erosion_config.json",
+    "World/Terrain/terrain_clipmap_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (512x512 hydraulic & thermal talus erosion grid)",
+    "gpu_impact": "medium-high (32x tessellation + 256-step long alpine raymarched shadows)",
+    "memory_impact": "medium (131K SVT virtual space + 512x512 erosion buffers)",
+    "notes": "Stack with GlacialPermafrost_250K or PowderSnow_DeepFootprints for dramatic high-altitude traverses."
+  }
+}

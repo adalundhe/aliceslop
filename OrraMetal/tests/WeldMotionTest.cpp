@@ -1,4 +1,4 @@
-#include "Physics/Rigid.hpp"
+#include "Game/Physics/Rigid.hpp"
 #include <cstdio>
 #include <memory>
 #include <numbers>

@@ -1,5 +1,5 @@
-#include "HitMotion.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Combat/HitMotion.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <cstdio>
 
 using namespace orra;

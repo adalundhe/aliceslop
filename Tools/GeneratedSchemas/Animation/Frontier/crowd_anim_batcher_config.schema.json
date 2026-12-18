@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Animation/Frontier/crowd_anim_batcher_config.schema.json",
+  "title": "CrowdAnimBatcherConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Animation/Frontier/crowd_anim_batcher_config.json (source: OrraMetal/Engine/Animation/Frontier/CrowdAnimBatcher.hpp:75)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_agent_capacity",
+    "frustum_padding_cm",
+    "parallel_chunk_size",
+    "schema_version",
+    "tier0_hero_max_dist_cm",
+    "tier0_max_active_slots",
+    "tier0_update_hz",
+    "tier1_max_active_slots",
+    "tier1_mid_max_dist_cm",
+    "tier1_reduced_bone_count",
+    "tier1_update_hz",
+    "tier2_crowd_max_dist_cm",
+    "tier2_update_hz"
+  ],
+  "properties": {
+    "default_agent_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 1024
+    },
+    "frustum_padding_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50000.0,
+      "default": 120.0
+    },
+    "parallel_chunk_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 16
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "tier0_hero_max_dist_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 1000000.0,
+      "default": 1400.0
+    },
+    "tier0_max_active_slots": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 64
+    },
+    "tier0_update_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000.0,
+      "default": 60.0
+    },
+    "tier1_max_active_slots": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 262144,
+      "default": 256
+    },
+    "tier1_mid_max_dist_cm": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 1000000.0,
+      "default": 3500.0
+    },
+    "tier1_reduced_bone_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 16
+    },
+    "tier1_update_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000.0,
+      "default": 30.0
+    },
+    "tier2_crowd_max_dist_cm": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 1000000.0,
+      "default": 9000.0
+    },
+    "tier2_update_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000.0,
+      "default": 15.0
+    }
+  }
+}

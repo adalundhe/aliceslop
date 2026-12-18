@@ -1,7 +1,7 @@
-#include "TideMark.h"
-#include "City.hpp"
+#include "Game/City/TideMark.h"
+#include "Game/City/City.hpp"
 #include "Resources/Generated/Quarry.hpp"
-#include "Graph/Generated/BuildingSkin.hpp"
+#include "Game/Graphs/Generated/BuildingSkin.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

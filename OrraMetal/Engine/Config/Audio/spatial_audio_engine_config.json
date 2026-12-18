@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "max_physical_voices": 32,
+  "max_total_voices": 128,
+  "command_ring_capacity": 256,
+  "default_sample_rate_hz": 48000,
+  "speed_of_sound_mps": 343.0,
+  "head_radius_m": 0.0875,
+  "diffraction_probe_radius_cm": 110.0,
+  "default_room_volume_m3": 220.0,
+  "default_room_absorption": 0.35,
+  "default_reverb_wet_mix": 0.25,
+  "default_reverb_predelay_ms": 8.0
+}

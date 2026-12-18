@@ -1,4 +1,4 @@
-#include "Lighting/SphereLens.h"
+#include "Game/Lighting/SphereLens.h"
 #include <algorithm>
 #include <cassert>
 #include <cstdio>

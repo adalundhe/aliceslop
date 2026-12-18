@@ -1,4 +1,4 @@
-#include "SupportStep.hpp"
+#include "Game/Characters/Locomotion/SupportStep.hpp"
 #include <cassert>
 #include <limits>
 using namespace orra;

@@ -1,5 +1,5 @@
-#include "Temple.h"
-#include "FibreSweep.hpp"
+#include "Game/Characters/Nell/Temple.h"
+#include "Game/Characters/Garments/FibreSweep.hpp"
 #include <cstdio>
 
 namespace {

@@ -1,5 +1,5 @@
-#include "Physics/Fracture.hpp"
-#include "Physics/FracturePersistence.hpp"
+#include "Game/Physics/Fracture.hpp"
+#include "Game/Physics/FracturePersistence.hpp"
 #include <cstdio>
 #include <memory>
 

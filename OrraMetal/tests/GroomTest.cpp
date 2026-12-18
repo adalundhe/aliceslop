@@ -1,6 +1,6 @@
-#include "../Groom.hpp"
-#include "../FibreDetail.hpp"
-#include "../HairMotion.hpp"
+#include "Game/Characters/Nell/Groom.hpp"
+#include "Game/Characters/Nell/FibreDetail.hpp"
+#include "Game/Characters/Nell/HairMotion.hpp"
 #include <algorithm>
 #include <cassert>
 #include <cstring>

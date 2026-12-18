@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "mud_density_kg_m3": 1780.0,
+  "mud_viscosity_m2_s": 0.045,
+  "mud_adhesion_strength": 1.85,
+  "mud_drag_coeff": 7.5
+}

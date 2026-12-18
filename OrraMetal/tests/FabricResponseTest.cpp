@@ -1,4 +1,4 @@
-#include "Injuries.hpp"
+#include "Game/Combat/Injuries.hpp"
 #include <cstdio>
 #include <stdexcept>
 using namespace orra;

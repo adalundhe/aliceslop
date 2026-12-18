@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "tiles_x": 8,
+  "tiles_y": 8,
+  "default_agent_max_speed_mps": 4.8
+}

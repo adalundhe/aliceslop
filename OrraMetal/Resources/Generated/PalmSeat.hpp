@@ -1,6 +1,6 @@
 #pragma once
 // Compiled PalmSeat.orr  65ca60ec4b7ac05d287e3440095d320220cc5fdf6d281cbb52c42cb9b349eb58
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::PalmSeat {
 struct Data {

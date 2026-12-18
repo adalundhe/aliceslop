@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 0.0,
+    "ambient_temp_k": 315.15,
+    "relative_humidity_01": 0.24,
+    "wind_speed_mps": 12.0
+  },
+  "rates": {
+    "char_onset_temp_k": 430.0,
+    "char_full_temp_k": 640.0,
+    "soot_max_thickness_mm": 18.0,
+    "moss_growth_tau_hours": 9600.0,
+    "moss_sun_inhibition": 0.96
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "log_lift_rgb": [
+    -0.008,
+    -0.002,
+    0.012
+  ],
+  "log_gain_rgb": [
+    1.03,
+    1.0,
+    0.96
+  ],
+  "cdl_saturation": 1.04
+}

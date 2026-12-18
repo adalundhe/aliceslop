@@ -1,7 +1,7 @@
 // CPU only, run from the project root.
 // xcrun clang++ -std=c++20 -Wall -Wextra -Werror OrraMetal/tests/FrameStatsTest.cpp -o /tmp/orra-frame-stats
 // /tmp/orra-frame-stats
-#include "../FrameStats.hpp"
+#include "Game/Runtime/FrameStats.hpp"
 #include <cassert>
 #include <limits>
 #include <thread>
@@ -27,7 +27,7 @@ void floorCoverage() {
 	const auto s = stats.snapshot();
 	assert( s.metFloor( 4000 ) && !s.metBudget( 4000 ) );
 	assert( !s.display.overFloor && !s.gpu.overFloor && s.display.overBudget == 1000 );
-	assert( near( s.display.p999Ms, FrameStats::floorMs ) );
+	assert( near( s.display.p999Ms, FrameStats::standalone().floorMs() ) );
 	auto late = stats.submit( 4004, 128, 256 );
 	const double t = 1. + 1001. / 30.;
 	stats.present( late, t + .000001 );
@@ -173,7 +173,7 @@ void pausedPresentation() {
 	auto s = stats.snapshot();
 	assert( s.resumes == 1 && s.presented == 4 && s.display.samples == 2 && s.observed( 6 ) );
 	assert( near( s.display.medianMs, 9 ) && near( s.display.peakMs, 12 ) && s.display.overBudget == 0 );
-	assert( near( s.motion.maxHoldMs, 12 ) && s.motion.maxDriftMs < FrameStats::tickMs );
+	assert( near( s.motion.maxHoldMs, 12 ) && s.motion.maxDriftMs < FrameStats::standalone().tickMs() );
 	stats.markResume();
 	auto dropped = stats.submit( 8, 0, 0 );
 	auto last = stats.submit( 10, 0, 0 );
@@ -205,14 +205,15 @@ void missingCallback() {
 
 void rollingHistory() {
 	FrameStats stats;
-	const unsigned n = FrameStats::capacity + 2;
+	const unsigned n = FrameStats::standalone().historyCapacity + 2;
 	for ( unsigned i = 0; i < n; ++i ) {
 		auto f = stats.submit( i * 2, 42, 300 );
 		stats.present( f, i == 0 ? 1. : 1.125 + ( i - 1 ) / 60. );
 		stats.complete( f, 1, i == 0 ? 1.05 : 1.004, false );
 	}
 	auto s = stats.snapshot();
-	assert( s.display.window == FrameStats::capacity && s.gpu.window == FrameStats::capacity );
+	assert( s.display.window == FrameStats::standalone().historyCapacity &&
+			s.gpu.window == FrameStats::standalone().historyCapacity );
 	assert( s.display.samples == n - 1 && s.gpu.samples == n && s.presented == n );
 	assert( s.display.overBudget == 1 && near( s.display.peakMs, 125 ) && s.display.worst.tick == 2 );
 	assert( s.gpu.overBudget == 1 && near( s.gpu.peakMs, 50 ) && s.gpu.worst.tick == 0 );
@@ -276,8 +277,8 @@ void motionCoverage() {
 	// A 120 Hz display can sample one tick twice and then catch up.
 	const auto repeat = motionRun( 5, 1. / 120., []( unsigned i ) { return i == 2 ? 1u : i; } );
 	assert( repeat.metBudget( 4 ) && repeat.motion.repeats == 1 );
-	assert( near( repeat.motion.maxHoldMs, FrameStats::frameMs ) );
-	assert( near( repeat.motion.maxDriftMs, FrameStats::tickMs ) );
+	assert( near( repeat.motion.maxHoldMs, FrameStats::standalone().frameMs() ) );
+	assert( near( repeat.motion.maxDriftMs, FrameStats::standalone().tickMs() ) );
 	// 360 ticks shown in 180 ms previously satisfied the cadence check.
 	const auto sprint = motionRun( 13, .015, []( unsigned i ) { return 30 * i; } );
 	assert( !sprint.metBudget( 360 ) && sprint.motion.maxStepTicks == 30 );
@@ -285,18 +286,19 @@ void motionCoverage() {
 	const auto late = motionRun( 3, 1. / 120., []( unsigned i ) { return i + 1; } );
 	assert( !late.metBudget( 3 ) && late.motion.firstTick == 1 );
 	const auto slow = motionRun( 5, 1. / 60., []( unsigned i ) { return i; } );
-	assert( !slow.metBudget( 4 ) && near( slow.motion.maxDriftMs, 2 * FrameStats::frameMs ) );
+	assert( !slow.metBudget( 4 ) && near( slow.motion.maxDriftMs, 2 * FrameStats::standalone().frameMs() ) );
 	const auto backwards = motionRun( 4, 1. / 240., []( unsigned i ) { return i == 2 ? 0u : ( i + 1 ) / 2; } );
 	assert( !backwards.metBudget( 2 ) && backwards.motion.regressions == 1 );
 	// The clocks agree again by the end. A single excess hold or step
 	// must still fail, even after rotating the percentile sample window.
 	const auto held = motionRun( 4, 1. / 90., []( unsigned i ) { return i == 1 ? 2u : i * 4 / 3; } );
-	assert( !held.metBudget( 4 ) && held.motion.maxDriftMs < FrameStats::tickMs );
+	assert( !held.metBudget( 4 ) && held.motion.maxDriftMs < FrameStats::standalone().tickMs() );
 	assert( near( held.motion.maxHoldMs, 2000. / 90. ) && held.motion.worstHold.frame == 4 );
-	constexpr unsigned n = FrameStats::capacity + 4;
+	const unsigned n = FrameStats::standalone().historyCapacity + 4;
 	const auto step = motionRun( n, 1. / 60., []( unsigned i ) { return i == 1 ? 1u : 2 * i; } );
 	assert( !step.metBudget( 2 * ( n - 1 ) ) && step.motion.maxStepTicks == 3 );
-	assert( step.motion.worstStep.frame == 3 && near( step.motion.maxDriftMs, FrameStats::tickMs ) );
+	assert( step.motion.worstStep.frame == 3 &&
+			near( step.motion.maxDriftMs, FrameStats::standalone().tickMs() ) );
 }
 
 void nearestRank() {
@@ -347,7 +349,56 @@ void terminalPresentation() {
 }
 } // namespace
 
+static void configProfiles() {
+	using namespace engine::core;
+	using Profile = FrameStats::Profile;
+	auto registry = game::orra::runtime::projectRegistry();
+	const auto incomplete = registry->loadFromMemory<Profile>( "NoTarget", R"({
+        "schema_version":1, "floor_fps":24.0, "simulation_hz":120.0,
+        "max_ticks_per_frame_budget":3, "max_ticks_per_frame_floor":5,
+        "history_capacity":63, "callback_queue_depth":5,
+        "tolerance_ms":0.002, "shutdown_wait_ms":1
+    })" );
+	assert( !incomplete && incomplete.error().code == ConfigErrorCode::MissingRequiredKey );
+	assert( incomplete.error().keyPath == "target_fps" );
+	registry->setGameOverrideJson( "Runtime/FrameStats", R"({
+        "target_fps":40.0, "floor_fps":24.0, "max_ticks_per_frame_budget":3,
+        "max_ticks_per_frame_floor":5, "history_capacity":63, "callback_queue_depth":5,
+        "tolerance_ms":0.002, "shutdown_wait_ms":1
+    })" );
+	auto limits = *requireConfigOrThrow( Profile::loadDefaultConfig( *registry ) );
+	FrameStats trial( limits );
+	for ( unsigned i = 0; i < 174; ++i ) {
+		auto r = trial.submit( 3 * i, 128, 256 );
+		const double t = 1.0 + i / 40.0;
+		trial.present( r, t );
+		trial.complete( r, t, t + .025001, false );
+	}
+	auto summary = trial.snapshot();
+	assert( summary.metBudget( 519 ) && summary.metFloor( 519 ) );
+	assert( summary.gpu.window == 63 && summary.display.window == 63 );
+	assert( !summary.motion.continuous( 2 ) );
+	auto r = trial.submit( 524, 128, 256 );
+	trial.present( r, 1.0 + 524.0 / 120.0 );
+	trial.complete( r, 9., 9.025003, false );
+	auto slower = trial.snapshot();
+	assert( !slower.metBudget( 524 ) && slower.metFloor( 524 ) );
+	assert( slower.display.overBudget == 1 && slower.gpu.overBudget == 1 );
+	FrameStats order( limits );
+	for ( int i = 0; i < 6; ++i )
+		(void)order.submit( i * 3, 4, 8 );
+	assert( order.snapshot().expired == 1 );
+	for ( auto invalid : { R"({"floor_fps":70.0})", R"({"max_ticks_per_frame_floor":1})",
+						   R"({"history_capacity":0})", R"({"callback_queue_depth":0})" } ) {
+		registry->setGameOverrideJson( "Runtime/FrameStats", invalid );
+		assert( !Profile::loadDefaultConfig( *registry ) );
+	}
+	std::puts(
+		"Configured frame window 63, queue 5, target 40, floor 24, 3/5 ticks, drift and overload checks" );
+}
+
 int main() {
+	configProfiles();
 	floorCoverage();
 	reorderedCallbacks();
 	invalidTimes();

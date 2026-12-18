@@ -1,9 +1,9 @@
 // From the project root, StairPoseTest [--reverse] [--strict].
 // CPU diagnostic at 120 Hz. Input tick 0 produces pose 1, as in --choir-test.
 // No camera smoothing, rendering, save path or level-specific rig overrides.
-#include "Markers.hpp"
-#include "../Cast.hpp"
-#include "../City.hpp"
+#include "tests/Markers.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/City/City.hpp"
 #include <array>
 #include <bitset>
 #include <cstring>

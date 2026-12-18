@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "physics": {
+    "freeze_ramp_upper_k": 0.35,
+    "freeze_ramp_lower_k": 1.1,
+    "frost_glaze_friction": 0.05,
+    "frost_rime_friction": 0.22,
+    "frost_crust_toughness_j_m2": 3.4,
+    "glint_max_weight": 0.35
+  }
+}

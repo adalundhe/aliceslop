@@ -1,13 +1,13 @@
-#include "Combat/Admission.hpp"
-#include "Combat/Evasion.hpp"
+#include "Game/Combat/Admission.hpp"
+#include "Game/Combat/Evasion.hpp"
 #include "OrraExertion.h"
-#include "SimulationTime.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <array>
 #include <cassert>
 #include <cmath>
 #include <limits>
 
-#include "Evasion.inl"
+#include "tests/Evasion.inl"
 
 using namespace orra::combat;
 using enum Command;

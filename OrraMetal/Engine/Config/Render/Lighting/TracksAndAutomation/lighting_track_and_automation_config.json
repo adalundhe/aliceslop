@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "max_rigs": 128,
+  "max_automation_lanes": 256,
+  "max_spatial_volumes": 64,
+  "max_triggers": 128,
+  "max_dmx_cues": 128,
+  "max_effect_bindings": 128,
+  "max_cue_event_queue": 128,
+  "track_rig": {
+    "default_trolley_speed_cm_per_sec": 150.0,
+    "ease_in_fraction": 0.15,
+    "ease_out_fraction": 0.15,
+    "projected_search_window_cm": 350.0,
+    "projected_coarse_samples": 24,
+    "projected_golden_iterations": 12,
+    "projected_max_step_cm": 45.0,
+    "projected_tracking_omega": 10.0,
+    "projected_deadband_cm": 3.0,
+    "crane_min_ground_clearance_cm": 60.0,
+    "crane_blend_omega": 3.0
+  },
+  "follow_rig": {
+    "default_rembrandt_azimuth_deg": 45.0,
+    "default_rembrandt_elevation_deg": 35.0,
+    "default_rembrandt_distance_cm": 240.0,
+    "default_rim_azimuth_offset_deg": 155.0,
+    "default_rim_elevation_deg": 30.0,
+    "default_rim_distance_cm": 220.0,
+    "default_eye_catchlight_distance_cm": 140.0,
+    "default_follow_omega": 12.0,
+    "collision_pull_in_margin_cm": 20.0,
+    "min_standoff_distance_cm": 35.0,
+    "pendulum_length_cm": 45.0,
+    "pendulum_damping_ratio": 0.18,
+    "pendulum_max_angle_deg": 55.0
+  },
+  "yoke_servo": {
+    "default_max_pan_speed_deg_per_sec": 180.0,
+    "default_max_tilt_speed_deg_per_sec": 150.0,
+    "default_max_pan_accel_deg_per_sec2": 540.0,
+    "default_max_tilt_accel_deg_per_sec2": 480.0,
+    "default_pan_limit_min_deg": -270.0,
+    "default_pan_limit_max_deg": 270.0,
+    "default_tilt_limit_min_deg": -120.0,
+    "default_tilt_limit_max_deg": 120.0
+  },
+  "photometrics": {
+    "tungsten_tau_heat_sec": 0.085,
+    "tungsten_tau_cool_sec": 0.28,
+    "tungsten_full_cct_k": 3200.0,
+    "tungsten_min_glow_cct_k": 1850.0,
+    "tungsten_warm_shift_exponent": 0.65,
+    "hmi_ramp_tau_sec": 0.35,
+    "default_max_fixture_candela": 500000.0,
+    "default_key_to_fill_ratio": 4.0,
+    "min_color_temp_k": 1800.0,
+    "max_color_temp_k": 15000.0
+  },
+  "dmx_show_control": {
+    "default_up_fade_sec": 2.0,
+    "default_down_fade_sec": 3.0,
+    "default_dimmer_curve": "cie_1931_perceptual",
+    "allow_auto_follow": true,
+    "blackout_fade_sec": 0.0
+  },
+  "spatial_volumes": {
+    "default_feather_margin_cm": 150.0,
+    "blend_epsilon": 0.0001,
+    "corridor_projection_samples": 24
+  },
+  "effect_automation": {
+    "default_attack_sec": 0.05,
+    "default_release_sec": 0.35,
+    "brownout_nominal_voltage_01": 1.0,
+    "brownout_critical_voltage_01": 0.65,
+    "blast_impulse_scale": 0.00018
+  }
+}

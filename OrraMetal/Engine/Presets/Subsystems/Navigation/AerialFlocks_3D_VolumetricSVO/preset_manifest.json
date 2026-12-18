@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Navigation/AerialFlocks_3D_VolumetricSVO",
+  "category": "Subsystems",
+  "domain": "Navigation",
+  "title": "Aerial Flocks 3D Volumetric SVO Pathfinding",
+  "summary": "Large-volume 128 m sparse voxel octree (depth 2..8, 262K nodes) for birds, drones, and aerial predators with steep 72 deg climb / 80 deg dive envelopes, 120 m ceiling, and 3-pass string-pull smoothing.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "navigation",
+    "3d",
+    "aerial",
+    "svo",
+    "octree",
+    "flight"
+  ],
+  "overridden_modules": [
+    "Navigation/Frontier/volumetric_nav_octree_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (parallel batch 3D A* + 3 string-pull passes)",
+    "gpu_impact": "negligible",
+    "memory_impact": "medium (262,144 Morton SVO nodes)",
+    "notes": "Produces natural sweeping 3D trajectories around towers, arches, and rigging cables."
+  }
+}

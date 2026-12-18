@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Cinematics/GameplayBarks_ZeroAlloc_Lean",
+  "category": "Subsystems",
+  "domain": "Cinematics",
+  "title": "Gameplay Barks Zero-Alloc Lean Sequencer",
+  "summary": "Lightweight in-gameplay dialogue/bark sequencer bounded strictly to 53 built-in FACS channels, 16 actors, 2 clips/actor, 128 event ring, and snappy 0.25 s blend-in/out without disrupting player control.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "cinematics",
+    "barks",
+    "zero-alloc",
+    "lean",
+    "gameplay"
+  ],
+  "overridden_modules": [
+    "Cinematics/sequencer_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low",
+    "gpu_impact": "negligible",
+    "memory_impact": "very low (strictly bounded pools)",
+    "notes": "Ideal for background NPC barks and combat callouts where camera handoffs stay crisp and minimal."
+  }
+}

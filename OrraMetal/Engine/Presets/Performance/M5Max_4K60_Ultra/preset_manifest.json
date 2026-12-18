@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Performance/M5Max_4K60_Ultra",
+  "category": "Performance",
+  "title": "Apple M5 Max \u2014 4K60 Ultra Native",
+  "summary": "Flagship Apple M5 Max baseline targeting locked 60 fps at 4K with full-resolution hardware-RT hybrid reflections, multi-bounce GTAO, high-res ReSTIR GI, 64x64 VSM soft shadows, and generous unified-memory streaming pools.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "performance",
+    "m5-max",
+    "4k",
+    "60fps",
+    "ultra",
+    "hardware-rt",
+    "unified-memory"
+  ],
+  "target_hardware": "Apple M5 Max (18-core CPU, 40-core GPU, 64-128 GiB Unified Memory)",
+  "memory_budget_note": "~1.6 GiB streaming & high-mip pool headroom (512 MiB asset heap + 1 GiB high-mip texture pool + 16x16 VSM physical page cache).",
+  "frame_budget_note": "15.2 ms DRS target inside 16.67 ms 60 Hz budget (0.85-1.00 scale floor); 120 Hz physics/animation/combat ticks.",
+  "overridden_modules": [
+    "Core/all_core_runtime_config.json",
+    "Core/jobs_config.json",
+    "Core/system_scheduler_config.json",
+    "Render/Lighting/restir_gi_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/TAA/checkerboard_taa_config.json",
+    "Render/Visuals/gtao_and_temporal_visuals_config.json",
+    "Render/Visuals/hybrid_reflections_config.json",
+    "Streaming/resource_stream_engine_config.json"
+  ]
+}

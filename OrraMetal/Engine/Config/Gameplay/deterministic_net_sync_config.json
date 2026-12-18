@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "quantization": {
+    "pos_min_cm": -100000.0,
+    "pos_max_cm": 100000.0,
+    "pos_bits": 18,
+    "vel_min_mps": -64.0,
+    "vel_max_mps": 64.0,
+    "vel_bits": 12,
+    "quat_comp_bits": 10,
+    "pos_dirty_eps_cm": 0.5,
+    "vel_dirty_eps_mps": 0.02,
+    "rot_dirty_dot_threshold": 0.9999
+  },
+  "rollback": {
+    "peer_count": 2,
+    "local_peer_id": 0,
+    "input_delay_frames": 2,
+    "max_rollback_frames": 16
+  },
+  "interest": {
+    "max_relevancy_dist_cm": 15000.0,
+    "frustum_boost": 3.0,
+    "dirty_boost": 4.0,
+    "use_frustum": true,
+    "initial_tracked_entities": 256
+  }
+}

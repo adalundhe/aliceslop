@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Rigid/Frontier/tgs_soft_ccd_solver_config.schema.json",
+  "title": "TgsSoftCcdSolverConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Rigid/Frontier/tgs_soft_ccd_solver_config.json (source: OrraMetal/Engine/Physics/Rigid/Frontier/TgsSoftCcdSolver.hpp:82)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "angular_damping",
+    "ccd_speed_threshold_ratio",
+    "ccd_tolerance_cm",
+    "contact_damping_ratio",
+    "contact_hertz",
+    "enable_ccd",
+    "enable_gyroscopic",
+    "enable_parallel",
+    "enable_sleeping",
+    "gravity_mps2",
+    "gyro_implicit_theta",
+    "gyro_newton_iterations",
+    "initial_body_capacity",
+    "initial_contact_capacity",
+    "linear_damping",
+    "max_push_speed_mps",
+    "max_toi_substeps",
+    "max_worker_threads",
+    "penetration_slop_m",
+    "relax_iterations",
+    "restitution_threshold_mps",
+    "schema_version",
+    "sleep_angular_threshold_rad_s",
+    "sleep_linear_threshold_mps",
+    "sleep_ticks_required",
+    "speculative_distance_m",
+    "substeps_per_frame",
+    "velocity_iterations",
+    "warm_start_scale"
+  ],
+  "properties": {
+    "angular_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 0.02
+    },
+    "ccd_speed_threshold_ratio": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 1000.0,
+      "default": 0.5
+    },
+    "ccd_tolerance_cm": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 100.0,
+      "default": 0.001
+    },
+    "contact_damping_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "default": 2.0
+    },
+    "contact_hertz": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100000.0,
+      "default": 120.0
+    },
+    "enable_ccd": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_gyroscopic": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_parallel": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_sleeping": {
+      "type": "boolean",
+      "default": true
+    },
+    "gravity_mps2": {
+      "type": "number",
+      "minimum": -1000.0,
+      "maximum": 1000.0,
+      "default": -9.80665
+    },
+    "gyro_implicit_theta": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "gyro_newton_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 4
+    },
+    "initial_body_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000000,
+      "default": 256
+    },
+    "initial_contact_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50000000,
+      "default": 2048
+    },
+    "linear_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 0.02
+    },
+    "max_push_speed_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "default": 4.0
+    },
+    "max_toi_substeps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 4
+    },
+    "max_worker_threads": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 0
+    },
+    "penetration_slop_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0005
+    },
+    "relax_iterations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 2
+    },
+    "restitution_threshold_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "default": 1.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sleep_angular_threshold_rad_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.08
+    },
+    "sleep_linear_threshold_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.05
+    },
+    "sleep_ticks_required": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "default": 30
+    },
+    "speculative_distance_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.04
+    },
+    "substeps_per_frame": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 4
+    },
+    "velocity_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 6
+    },
+    "warm_start_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1.0
+    }
+  }
+}

@@ -1,4 +1,4 @@
-#include "Combat/ForcePath.hpp"
+#include "Game/Combat/ForcePath.hpp"
 #include <cstdio>
 using namespace orra;
 namespace {

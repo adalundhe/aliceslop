@@ -1,6 +1,6 @@
 #pragma once
-#include "Dress.hpp"
-#include "RuffleChecks.hpp"
+#include "Game/Characters/Garments/Dress.hpp"
+#include "tests/RuffleChecks.hpp"
 #include <cstdio>
 
 namespace orra::pickupChecks {
@@ -62,7 +62,7 @@ struct Report {
 			omitted[b].xyz = V3{};
 		auto at = [&]( unsigned id ) {
 			auto site = std::lower_bound( study.pins.begin(), study.pins.end(), id,
-									 []( const DressPin& a, unsigned i ) { return a.site < i; } );
+										  []( const DressPin& a, unsigned i ) { return a.site < i; } );
 			if ( site == study.pins.end() || site->site != id )
 				throw std::runtime_error( "Unbound fold site" );
 			return site->read( omitted ).xyz;
@@ -144,8 +144,8 @@ struct Report {
 	void finish() const {
 		gaps.print( "moving" );
 		std::printf( "Fold ablation %.5f mm\n", omittedMm );
-		if ( histories != 28 || gaps.silk > .001f || omittedMm < 1.f ||
-			 gaps.base > .25f || gaps.split > .25f || gaps.returning > .25f )
+		if ( histories != 28 || gaps.silk > .001f || omittedMm < 1.f || gaps.base > .25f || gaps.split > .25f ||
+			 gaps.returning > .25f )
 			throw std::runtime_error( "Loose moving lace or missing histories" );
 	}
 };

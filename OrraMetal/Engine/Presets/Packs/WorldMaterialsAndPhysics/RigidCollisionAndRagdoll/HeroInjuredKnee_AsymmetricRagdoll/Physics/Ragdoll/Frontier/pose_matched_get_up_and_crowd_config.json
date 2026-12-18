@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "get_up_duration_s": 2.1,
+  "get_up_push_off_phase_end": 0.56,
+  "get_up_hand_contact_tolerance_cm": 1.0
+}

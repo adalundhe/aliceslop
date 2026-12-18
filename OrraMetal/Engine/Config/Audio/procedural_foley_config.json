@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "sample_rate_hz": 48000,
+  "max_raindrop_voices": 16,
+  "strouhal_number_blade": 0.2,
+  "default_blade_thickness_m": 0.006,
+  "aero_whistle_q": 14.0,
+  "aero_turbulence_mix": 0.28,
+  "scrape_asperity_scale": 1.0,
+  "scrape_force_gain_scale": 0.045,
+  "minnaert_chirp_rate_per_sec": 18.0,
+  "minnaert_polytropic_gamma": 1.4,
+  "ambient_pressure_pa": 101325.0,
+  "water_density_kg_m3": 998.2
+}

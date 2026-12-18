@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "ccd_max_iterations": 256,
+  "ccd_tolerance_cm": 0.0005,
+  "ccd_min_time_step": 1e-07,
+  "ccd_bisection_refinement_steps": 16,
+  "ccd_enable_bilateral_angular_bound": true,
+  "bvh_leaf_max_triangles": 2,
+  "bvh_refit_aabb_padding_cm": 0.02
+}

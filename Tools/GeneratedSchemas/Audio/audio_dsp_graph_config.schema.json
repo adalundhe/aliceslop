@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Audio/audio_dsp_graph_config.schema.json",
+  "title": "AudioDspGraphConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Audio/audio_dsp_graph_config.json (source: OrraMetal/Engine/Audio/AudioDspGraph.hpp:116)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_block_size",
+    "default_sample_rate_hz",
+    "default_soft_clip_drive",
+    "denormal_flush_threshold",
+    "max_block_registers",
+    "max_delay_line_samples",
+    "max_nodes_per_graph",
+    "schema_version"
+  ],
+  "properties": {
+    "default_block_size": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 4096,
+      "default": 256
+    },
+    "default_sample_rate_hz": {
+      "type": "integer",
+      "minimum": 8000,
+      "maximum": 192000,
+      "default": 48000
+    },
+    "default_soft_clip_drive": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 16.0,
+      "default": 1.5
+    },
+    "denormal_flush_threshold": {
+      "type": "number",
+      "minimum": 1e-25,
+      "maximum": 1e-10,
+      "default": 1e-18
+    },
+    "max_block_registers": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 32
+    },
+    "max_delay_line_samples": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 262144,
+      "default": 8192
+    },
+    "max_nodes_per_graph": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 4096,
+      "default": 128
+    },
+    "max_params_per_graph": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 2048,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Camera/camera_director_config.schema.json",
+  "title": "CameraDirectorConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Camera/camera_director_config.json (source: OrraMetal/Engine/Camera/CameraDirector.hpp:965)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aim_over_shoulder",
+    "cinema_optics",
+    "combat_lock_on",
+    "default_blend_rate",
+    "default_fps",
+    "follow_spring_arm",
+    "schema_version",
+    "trauma_shake"
+  ],
+  "properties": {
+    "aim_over_shoulder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "back_offset_cm",
+        "height_offset_cm",
+        "lens",
+        "probe_radius_cm",
+        "right_offset_cm"
+      ],
+      "properties": {
+        "back_offset_cm": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 2000.0,
+          "default": 135.0
+        },
+        "height_offset_cm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1000.0,
+          "default": 158.0
+        },
+        "lens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "aperture_fstop",
+            "far_plane_cm",
+            "focal_length_mm",
+            "focus_distance_cm",
+            "near_plane_cm",
+            "sensor_width_mm"
+          ],
+          "properties": {
+            "aperture_fstop": {
+              "type": "number",
+              "default": 2.0
+            },
+            "far_plane_cm": {
+              "type": "number",
+              "default": 100000.0
+            },
+            "focal_length_mm": {
+              "type": "number",
+              "default": 65.0
+            },
+            "focus_distance_cm": {
+              "type": "number",
+              "default": 600.0
+            },
+            "near_plane_cm": {
+              "type": "number",
+              "default": 2.0
+            },
+            "sensor_width_mm": {
+              "type": "number",
+              "default": 36.0
+            }
+          }
+        },
+        "probe_radius_cm": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 200.0,
+          "default": 14.0
+        },
+        "right_offset_cm": {
+          "type": "number",
+          "minimum": -500.0,
+          "maximum": 500.0,
+          "default": 52.0
+        }
+      }
+    },
+    "cinema_optics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anamorphic_squeeze",
+        "autofocus_damping_ratio",
+        "autofocus_omega",
+        "default_film_stock",
+        "film_blend_weight",
+        "focus_breathing_strength",
+        "iso",
+        "nd_optical_density",
+        "optical_transmission",
+        "sensor_format",
+        "shutter_angle_deg"
+      ],
+      "properties": {
+        "anamorphic_squeeze": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 3.0,
+          "default": 1.0
+        },
+        "autofocus_damping_ratio": {
+          "type": "number",
+          "minimum": 0.35,
+          "maximum": 2.0,
+          "default": 1.0
+        },
+        "autofocus_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 100.0,
+          "default": 14.0
+        },
+        "default_film_stock": {
+          "type": "string",
+          "minLength": 1,
+          "default": "neutral_linear"
+        },
+        "film_blend_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "focus_breathing_strength": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 1.5,
+          "default": 0.65
+        },
+        "iso": {
+          "type": "number",
+          "minimum": 25.0,
+          "maximum": 409600.0,
+          "default": 800.0
+        },
+        "nd_optical_density": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3.0,
+          "default": 0.0
+        },
+        "optical_transmission": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1.0,
+          "default": 0.92
+        },
+        "sensor_format": {
+          "type": "string",
+          "minLength": 1,
+          "default": "full_frame_36x24"
+        },
+        "shutter_angle_deg": {
+          "type": "number",
+          "minimum": 11.25,
+          "maximum": 360.0,
+          "default": 180.0
+        }
+      }
+    },
+    "combat_lock_on": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_arm_length_cm",
+        "camera_height_offset_cm",
+        "lens",
+        "max_arm_length_cm",
+        "probe_radius_cm",
+        "rule_of_thirds_right_cm"
+      ],
+      "properties": {
+        "base_arm_length_cm": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 5000.0,
+          "default": 340.0
+        },
+        "camera_height_offset_cm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1000.0,
+          "default": 185.0
+        },
+        "lens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "aperture_fstop",
+            "far_plane_cm",
+            "focal_length_mm",
+            "focus_distance_cm",
+            "near_plane_cm",
+            "sensor_width_mm"
+          ],
+          "properties": {
+            "aperture_fstop": {
+              "type": "number",
+              "default": 2.8
+            },
+            "far_plane_cm": {
+              "type": "number",
+              "default": 100000.0
+            },
+            "focal_length_mm": {
+              "type": "number",
+              "default": 32.0
+            },
+            "focus_distance_cm": {
+              "type": "number",
+              "default": 400.0
+            },
+            "near_plane_cm": {
+              "type": "number",
+              "default": 2.0
+            },
+            "sensor_width_mm": {
+              "type": "number",
+              "default": 36.0
+            }
+          }
+        },
+        "max_arm_length_cm": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 8000.0,
+          "default": 520.0
+        },
+        "probe_radius_cm": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 200.0,
+          "default": 18.0
+        },
+        "rule_of_thirds_right_cm": {
+          "type": "number",
+          "minimum": -500.0,
+          "maximum": 500.0,
+          "default": 65.0
+        }
+      }
+    },
+    "default_blend_rate": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "default": 8.0
+    },
+    "default_fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 480,
+      "default": 60
+    },
+    "follow_spring_arm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arm_recover_omega",
+        "desired_arm_length_cm",
+        "follow_omega",
+        "lens",
+        "min_arm_length_cm",
+        "pitch_rad",
+        "pivot_height_cm",
+        "probe_radius_cm",
+        "shoulder_right_cm"
+      ],
+      "properties": {
+        "arm_recover_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 100.0,
+          "default": 10.0
+        },
+        "desired_arm_length_cm": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 5000.0,
+          "default": 320.0
+        },
+        "follow_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 100.0,
+          "default": 14.0
+        },
+        "lens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "aperture_fstop",
+            "far_plane_cm",
+            "focal_length_mm",
+            "focus_distance_cm",
+            "near_plane_cm",
+            "sensor_width_mm"
+          ],
+          "properties": {
+            "aperture_fstop": {
+              "type": "number",
+              "default": 2.8
+            },
+            "far_plane_cm": {
+              "type": "number",
+              "default": 100000.0
+            },
+            "focal_length_mm": {
+              "type": "number",
+              "default": 35.0
+            },
+            "focus_distance_cm": {
+              "type": "number",
+              "default": 320.0
+            },
+            "near_plane_cm": {
+              "type": "number",
+              "default": 2.0
+            },
+            "sensor_width_mm": {
+              "type": "number",
+              "default": 36.0
+            }
+          }
+        },
+        "min_arm_length_cm": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 2000.0,
+          "default": 45.0
+        },
+        "pitch_rad": {
+          "type": "number",
+          "minimum": -1.5,
+          "maximum": 1.5,
+          "default": -0.18
+        },
+        "pivot_height_cm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1000.0,
+          "default": 145.0
+        },
+        "probe_radius_cm": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 200.0,
+          "default": 18.0
+        },
+        "shoulder_right_cm": {
+          "type": "number",
+          "minimum": -500.0,
+          "maximum": 500.0,
+          "default": 28.0
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "trauma_shake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_falloff_radius_cm",
+        "exp_decay_rate",
+        "frequency_hz",
+        "linear_decay_rate",
+        "max_pitch_rad",
+        "max_roll_rad",
+        "max_translate_cm",
+        "max_yaw_rad",
+        "recoil_omega"
+      ],
+      "properties": {
+        "event_falloff_radius_cm": {
+          "type": "number",
+          "minimum": 100.0,
+          "maximum": 50000.0,
+          "default": 1500.0
+        },
+        "exp_decay_rate": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 50.0,
+          "default": 2.4
+        },
+        "frequency_hz": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 120.0,
+          "default": 14.0
+        },
+        "linear_decay_rate": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 20.0,
+          "default": 0.35
+        },
+        "max_pitch_rad": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.5,
+          "default": 0.045
+        },
+        "max_roll_rad": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.5,
+          "default": 0.055
+        },
+        "max_translate_cm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 6.5
+        },
+        "max_yaw_rad": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.5,
+          "default": 0.04
+        },
+        "recoil_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 200.0,
+          "default": 26.0
+        }
+      }
+    }
+  }
+}

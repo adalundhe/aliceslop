@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "min_macos_major": 14,
+  "min_macos_minor": 0,
+  "min_apple_gpu_family": 7,
+  "require_metal31": true,
+  "require_simdgroup_matrix": true,
+  "require_stage_boundary_timestamp_counters": true,
+  "require_unified_memory": true,
+  "require_raytracing": true,
+  "fail_on_missing_platform_feature": true,
+  "max_tracked_ran_modules": 1024,
+  "max_session_receipts_read": 40,
+  "frontier_folder_markers": [
+    "Frontier",
+    "FrontierNext"
+  ],
+  "excluded_engine_folders": [
+    "Config",
+    "Docs",
+    "Presets"
+  ],
+  "bare_include_roots": [
+    "Core",
+    "Compat"
+  ],
+  "min_render_encode_threads": 2,
+  "min_sim_worker_threads": 2,
+  "min_io_worker_threads": 1,
+  "min_compile_worker_threads": 2
+}

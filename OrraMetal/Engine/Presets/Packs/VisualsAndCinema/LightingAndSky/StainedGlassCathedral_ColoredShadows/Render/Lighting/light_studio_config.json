@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_preset": "caravaggio_chiaroscuro",
+  "default_exposure_ev100": 5.2,
+  "default_ambient_nits": 0.65,
+  "default_sky_portal_gain": 2.2
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "effective_length_cm": 1.7,
+  "attenuation_ratio": 0.23,
+  "pin_offset_cm": [
+    0.6,
+    7.1,
+    149.1
+  ],
+  "gem_offset_cm": [
+    0.96,
+    7.2,
+    147.7
+  ],
+  "max_anchor_speed_cmps": 1150.0,
+  "max_anchor_accel_cmps2": 2380.0,
+  "drive_filter_alpha": 0.36,
+  "max_angular_rate_radps": 13.2,
+  "hinge_stop_cos": 0.51,
+  "lace_contact_radius_cm": 1.13,
+  "lace_contact_damping": 0.065,
+  "lace_max_deflect_rad": 0.022
+}

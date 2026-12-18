@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Gameplay/ability_system_config.schema.json",
+  "title": "AbilitySystemConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Gameplay/ability_system_config.json (source: OrraMetal/Engine/Gameplay/AbilitySystem.hpp:80)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cloth_wet_shock_bonus_multiplier",
+    "frost_brittleness_damage_multiplier",
+    "frost_stiffness_multiplier",
+    "max_abilities_per_actor",
+    "max_active_effects_per_actor",
+    "metal_shock_bonus_multiplier",
+    "min_rain_extinguish_intensity",
+    "oil_fire_damage_multiplier",
+    "oil_ignition_bonus_duration_sec",
+    "periodic_tick_precision_sec",
+    "rain_extinguish_rate_per_sec",
+    "schema_version",
+    "wet_shock_damage_multiplier"
+  ],
+  "properties": {
+    "cloth_wet_shock_bonus_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 50.0,
+      "default": 1.15
+    },
+    "frost_brittleness_damage_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 50.0,
+      "default": 1.45
+    },
+    "frost_stiffness_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 50.0,
+      "default": 1.65
+    },
+    "max_abilities_per_actor": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 16
+    },
+    "max_active_effects_per_actor": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 16
+    },
+    "max_mods_per_effect": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 4
+    },
+    "metal_shock_bonus_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 50.0,
+      "default": 1.25
+    },
+    "min_rain_extinguish_intensity": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.25
+    },
+    "oil_fire_damage_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "default": 2.4
+    },
+    "oil_ignition_bonus_duration_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 600.0,
+      "default": 4.0
+    },
+    "periodic_tick_precision_sec": {
+      "type": "number",
+      "minimum": 1e-07,
+      "maximum": 0.01,
+      "default": 1e-05
+    },
+    "rain_extinguish_rate_per_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 500.0,
+      "default": 2.5
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "wet_shock_damage_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "default": 1.85
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "texture_width": 1024,
+  "texture_height": 1024,
+  "channel_count": 12,
+  "train_steps": 480,
+  "batch_texels_per_step": 65536,
+  "qat_start_fraction": 0.75,
+  "latent_learning_rate": 0.03,
+  "mlp_learning_rate": 0.012,
+  "min_learning_rate_scale": 0.06,
+  "target_min_psnr_db": 31.5,
+  "use_all_cores": true
+}

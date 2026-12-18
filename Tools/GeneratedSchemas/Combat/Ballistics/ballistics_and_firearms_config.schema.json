@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Combat/Ballistics/ballistics_and_firearms_config.schema.json",
+  "title": "BallisticsAndFirearmsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Combat/Ballistics/ballistics_and_firearms_config.json (source: OrraMetal/Engine/Combat/Ballistics/BallisticsAndFirearms.hpp:61)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ambient_altitude_m",
+    "ambient_pressure_pa",
+    "ambient_relative_humidity",
+    "ambient_temperature_k",
+    "barrel_cookoff_temp_k",
+    "barrel_moa_drift_per_100k",
+    "blood_spray_base_volume_ml",
+    "earth_latitude_deg",
+    "enable_backface_spall",
+    "enable_barrel_thermal_drift",
+    "enable_blood_deposit_emission",
+    "enable_coriolis",
+    "enable_flintlock_wetness_misfire",
+    "enable_magnus_spin_drift",
+    "enable_ricochet",
+    "enable_swept_ccd",
+    "enable_wind_field_coupling",
+    "fixed_step_dt_sec",
+    "gravity_mps2",
+    "magnus_lift_coeff",
+    "max_acoustic_events_per_step",
+    "max_active_projectiles",
+    "max_impact_events_per_step",
+    "max_spall_fragments_per_impact",
+    "max_weapon_instances",
+    "max_yaw_drag_multiplier",
+    "ricochet_critical_obliquity_scale",
+    "schema_version",
+    "spall_energy_fraction"
+  ],
+  "properties": {
+    "ambient_altitude_m": {
+      "type": "number",
+      "minimum": -500.0,
+      "maximum": 30000.0,
+      "default": 0.0
+    },
+    "ambient_pressure_pa": {
+      "type": "number",
+      "minimum": 20000.0,
+      "maximum": 120000.0,
+      "default": 101325.0
+    },
+    "ambient_relative_humidity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "ambient_temperature_k": {
+      "type": "number",
+      "minimum": 180.0,
+      "maximum": 380.0,
+      "default": 288.15
+    },
+    "barrel_cookoff_temp_k": {
+      "type": "number",
+      "minimum": 380.0,
+      "maximum": 900.0,
+      "default": 520.0
+    },
+    "barrel_moa_drift_per_100k": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 1.85
+    },
+    "blood_spray_base_volume_ml": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 18.0
+    },
+    "earth_latitude_deg": {
+      "type": "number",
+      "minimum": -90.0,
+      "maximum": 90.0,
+      "default": 45.0
+    },
+    "enable_backface_spall": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_barrel_thermal_drift": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_blood_deposit_emission": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_coriolis": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_flintlock_wetness_misfire": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_magnus_spin_drift": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_ricochet": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_swept_ccd": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_wind_field_coupling": {
+      "type": "boolean",
+      "default": true
+    },
+    "fixed_step_dt_sec": {
+      "type": "number",
+      "minimum": 0.0005,
+      "maximum": 0.05,
+      "default": 0.008333333
+    },
+    "gravity_mps2": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -50.0,
+        "maximum": 50.0
+      },
+      "default": [
+        0.0,
+        0.0,
+        -9.80665
+      ]
+    },
+    "magnus_lift_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.08
+    },
+    "max_acoustic_events_per_step": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 262144,
+      "default": 4096
+    },
+    "max_active_projectiles": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 1048576,
+      "default": 65536
+    },
+    "max_impact_events_per_step": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 262144,
+      "default": 8192
+    },
+    "max_spall_fragments_per_impact": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 128,
+      "default": 16
+    },
+    "max_weapon_instances": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384,
+      "default": 256
+    },
+    "max_yaw_drag_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 12.0,
+      "default": 4.5
+    },
+    "ricochet_critical_obliquity_scale": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 3.0,
+      "default": 1.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "spall_energy_fraction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.6,
+      "default": 0.14
+    }
+  }
+}

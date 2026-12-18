@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_ring_capacity": 512,
+  "default_overflow_policy": "strict_fail"
+}

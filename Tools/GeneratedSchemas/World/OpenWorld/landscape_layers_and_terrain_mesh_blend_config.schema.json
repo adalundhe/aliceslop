@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/OpenWorld/landscape_layers_and_terrain_mesh_blend_config.schema.json",
+  "title": "LandscapeLayersAndTerrainMeshBlendConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/OpenWorld/landscape_layers_and_terrain_mesh_blend_config.json (source: OrraMetal/Engine/World/OpenWorld/LandscapeLayersAndTerrainMeshBlend.hpp:144)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "budgets",
+    "deterministic_seed",
+    "enabled",
+    "mesh_skirt_blend",
+    "schema_version",
+    "strict_zero_alloc_steady_state",
+    "svt_world_decals",
+    "world_layout"
+  ],
+  "properties": {
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dirty_tile_batch_size",
+        "max_edit_layers",
+        "max_skirt_batch",
+        "max_stamps",
+        "max_svt_world_decals",
+        "max_vram_budget_bytes",
+        "tile_res",
+        "world_tiles_x",
+        "world_tiles_y"
+      ],
+      "properties": {
+        "dirty_tile_batch_size": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        },
+        "max_edit_layers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        },
+        "max_skirt_batch": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        },
+        "max_stamps": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 512
+        },
+        "max_svt_world_decals": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 512
+        },
+        "max_vram_budget_bytes": {
+          "type": "integer",
+          "minimum": 65536,
+          "default": 10485760
+        },
+        "tile_res": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 4096,
+          "x-orra-power-of-two": true,
+          "default": 64
+        },
+        "world_tiles_x": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384,
+          "default": 32
+        },
+        "world_tiles_y": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384,
+          "default": 32
+        }
+      }
+    },
+    "deterministic_seed": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 20260417
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "mesh_skirt_blend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_blend_height_m",
+        "noise_breakup_amp",
+        "noise_breakup_freq",
+        "normal_falloff_exp",
+        "snow_lip_gain",
+        "wetness_transfer"
+      ],
+      "properties": {
+        "default_blend_height_m": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 15.0,
+          "default": 0.55
+        },
+        "noise_breakup_amp": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.35
+        },
+        "noise_breakup_freq": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 500.0,
+          "default": 2.8
+        },
+        "normal_falloff_exp": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 16.0,
+          "default": 1.35
+        },
+        "snow_lip_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 8.0,
+          "default": 0.85
+        },
+        "wetness_transfer": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 8.0,
+          "default": 1.25
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    },
+    "svt_world_decals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_fade_end_dist_m",
+        "default_fade_start_dist_m",
+        "snow_drift_base_depth_m",
+        "svt_mip_levels",
+        "svt_physical_tiles_x",
+        "svt_physical_tiles_y"
+      ],
+      "properties": {
+        "default_fade_end_dist_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100000.0,
+          "default": 120.0
+        },
+        "default_fade_start_dist_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100000.0,
+          "default": 45.0
+        },
+        "snow_drift_base_depth_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.25
+        },
+        "svt_mip_levels": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "default": 10
+        },
+        "svt_physical_tiles_x": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16,
+          "default": 12
+        },
+        "svt_physical_tiles_y": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16,
+          "default": 12
+        }
+      }
+    },
+    "world_layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_elevation_m",
+        "base_noise_amp_m",
+        "base_noise_freq",
+        "erosion_amp_m",
+        "erosion_freq",
+        "sdf_narrow_band_m",
+        "tile_span_m",
+        "world_origin_x_m",
+        "world_origin_y_m"
+      ],
+      "properties": {
+        "base_elevation_m": {
+          "type": "number",
+          "minimum": -100000.0,
+          "maximum": 100000.0,
+          "default": 0.0
+        },
+        "base_noise_amp_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10000.0,
+          "default": 18.0
+        },
+        "base_noise_freq": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 10.0,
+          "default": 0.004
+        },
+        "erosion_amp_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10000.0,
+          "default": 2.4
+        },
+        "erosion_freq": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 10.0,
+          "default": 0.025
+        },
+        "sdf_narrow_band_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1000.0,
+          "default": 4.0
+        },
+        "tile_span_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 100000.0,
+          "default": 64.0
+        },
+        "world_origin_x_m": {
+          "type": "number",
+          "minimum": -10000000.0,
+          "maximum": 10000000.0,
+          "default": -1024.0
+        },
+        "world_origin_y_m": {
+          "type": "number",
+          "minimum": -10000000.0,
+          "maximum": 10000000.0,
+          "default": -1024.0
+        }
+      }
+    }
+  }
+}

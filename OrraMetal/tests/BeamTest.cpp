@@ -1,5 +1,5 @@
-#include "Lighting/FixtureBuffer.hpp"
-#include "LightGrid.hpp"
+#include "Game/Lighting/FixtureBuffer.hpp"
+#include "Game/Runtime/LightGrid.hpp"
 #include <cassert>
 #include <cstdio>
 #include <vector>

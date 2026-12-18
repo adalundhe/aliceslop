@@ -1,10 +1,10 @@
-#include "Physics/BasinTransport.hpp"
+#include "Game/Physics/BasinTransport.hpp"
 #include <array>
 #include <cstdio>
 #include <stdexcept>
 using namespace orra::physics;
 using namespace basin;
-namespace M = orra::resources::LiquidMaterial;
+namespace M = engine::physics::thermo::catalog;
 constexpr double pa = liquids::atmospherePa;
 static void check( bool x, const char* why ) {
 	if ( !x )

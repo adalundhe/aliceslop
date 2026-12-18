@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/Checkerboard4K_ConsoleParity",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Checkerboard 4K 60 fps Console Parity",
+  "summary": "Balanced 60 fps 4K reconstruction profile using PID-damped horizontal DRS (0.70-1.0x, 14.2ms GPU target, 16px alignment), reactive TSR, half-res GTAO & SSR, and static VSM page caching.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "4k",
+    "checkerboard",
+    "drs",
+    "60fps",
+    "console-parity"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/TAA/checkerboard_taa_config.json",
+    "Render/Visuals/gtao_and_temporal_visuals_config.json",
+    "Render/Visuals/hybrid_reflections_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (strict 14.2ms 60 fps GPU budget with smooth DRS)",
+    "memory_impact": "low (half-res AO/reflection buffers + static VSM cache)",
+    "notes": "Maintains crisp 4K perceived sharpness and rock-steady 16.6ms frame pacing on mainstream Apple Silicon."
+  }
+}

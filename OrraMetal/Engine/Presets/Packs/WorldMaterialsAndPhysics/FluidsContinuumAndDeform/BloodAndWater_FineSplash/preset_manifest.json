@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/BloodAndWater_FineSplash",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "High-Resolution Blood & Water Fine-Droplet FLIP Splash",
+  "summary": "Crisp ballistic liquid splashes and combat sprays: fine 2.2 cm 128x128x96 APIC/FLIP grid with 262,144 particles, high-energy 0.96 FLIP blend, sharp 18 mm droplet splats smoothed on a 1024x1024 bilateral screen-space surface, strong droplet cohesion, deep crimson Beer-Lambert absorption, and sensitive 0.55 SWE splash triggers.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "fluids",
+    "blood",
+    "water",
+    "splash",
+    "flip",
+    "apic",
+    "droplets"
+  ],
+  "overridden_modules": [
+    "Physics/Fluids/Frontier/apic_flip_liquid_config.json",
+    "Physics/Fluids/fluid_gas_compute_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low",
+    "gpu_impact": "high (262K particles on 128x128x96 grid + 1024x1024 28-pass curvature flow)",
+    "memory_impact": "medium-high",
+    "notes": "Delivers razor-crisp close-up liquid ribbons and beading droplets without blobby coarse-grid soup."
+  }
+}

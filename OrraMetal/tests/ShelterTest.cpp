@@ -1,6 +1,6 @@
 // Compare exact CPU membership with a full walk of the public renderer
 // inputs. No texture sampling, precomputed expected atlas or live save.
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include <cassert>
 #include <cstdio>
 

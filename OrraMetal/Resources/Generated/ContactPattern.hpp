@@ -1,6 +1,6 @@
 #pragma once
 // Compiled ContactPattern.orr  13cb376d25f87731514fe0ec6dd459534b9a99dd3b298e9fdeb7bcb99b0baa64
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::ContactPattern {
 struct Data {
     int32_t motionKey;

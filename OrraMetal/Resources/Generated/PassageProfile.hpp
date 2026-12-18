@@ -1,6 +1,6 @@
 #pragma once
 // Compiled PassageProfile.orr  79a077f726610fa7151aa3cdee8919ca0ee8036775a764f68307af27ebaf1657
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::PassageProfile {
 struct Data {
     Uuid contactPattern;

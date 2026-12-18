@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/CinemaWideDynamicRange",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "Cinema Wide Dynamic Range — -24 LUFS Theatrical Reference",
+  "summary": "Theatrical reference mastering mix: -24 LUFS dialogue calibration, expansive 54 dB HDR window (48-148 dB SPL), transparent -2.0 dBTP limiter ceiling, slow 1.4 s release, 64 physical / 256 total spatial voices, and 32 concurrent audio decode streams.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "cinema",
+    "theatrical",
+    "wide-dynamic-range",
+    "lufs-24",
+    "hdr-audio"
+  ],
+  "overridden_modules": [
+    "Audio/audio_stream_decoder_config.json",
+    "Audio/dynamic_mix_and_music_config.json",
+    "Audio/hrtf_ambisonics_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (64 physical spatial voices & 32 stream decoders)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (~8 MiB streaming SPSC ring buffers)",
+    "notes": "Requires quiet listening room, studio monitors, or good headphones; whispers stay subtle while explosions hit hard."
+  }
+}

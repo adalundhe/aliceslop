@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "trauma_shake": {
+    "max_pitch_rad": 0.068,
+    "max_yaw_rad": 0.055,
+    "max_roll_rad": 0.08,
+    "max_translate_cm": 9.5,
+    "frequency_hz": 18.0,
+    "exp_decay_rate": 2.8,
+    "recoil_omega": 32.0
+  }
+}

@@ -1,8 +1,8 @@
-#include "Rig.hpp"
-#include "ArmReach.hpp"
-#include "Graph/Generated/FloorTransfer.hpp"
-#include "Cast.hpp"
-#include "City.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Characters/Garments/ArmReach.hpp"
+#include "Game/Graphs/Generated/FloorTransfer.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

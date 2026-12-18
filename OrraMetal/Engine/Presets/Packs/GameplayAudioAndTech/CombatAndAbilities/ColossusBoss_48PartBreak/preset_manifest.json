@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CombatAndAbilities/ColossusBoss_48PartBreak",
+  "category": "Packs",
+  "domain": "CombatAndAbilities",
+  "title": "Colossus Boss — 48-Part Breakable Titan Armor",
+  "summary": "Monumental multi-part boss encounter tuning: 48 individually destructible armor/limb/crest parts per assembly, 1,250 kg titan mass & 1.8 m base of support, 420 posture / 320 poise, 4.5x hyper-armor, 3.5 s guard-break punish windows, and 48-hurtbox inspector tracking.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "combat",
+    "boss",
+    "colossus",
+    "part-break",
+    "48-parts",
+    "titan"
+  ],
+  "overridden_modules": [
+    "Combat/combat_inspector_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/part_break_system_config.json",
+    "Combat/posture_and_clash_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (+0.3 ms for 48-part hit/fracture propagation)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (~3 MiB for 128x48 part assemblies)",
+    "notes": "Ideal for giant multi-stage boss fights where cracking armor unlocks exposed 3.25x weakpoints."
+  }
+}

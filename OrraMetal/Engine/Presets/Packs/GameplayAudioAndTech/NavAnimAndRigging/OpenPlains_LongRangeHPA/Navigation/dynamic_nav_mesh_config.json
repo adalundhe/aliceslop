@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "tile_extent_m": 32.0,
+  "orca_cell_size_m": 6.0,
+  "default_agent_max_speed_mps": 6.5,
+  "default_neighbor_dist_m": 12.0,
+  "default_time_horizon_sec": 4.0
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "default_max_agents": 150000,
+  "hash_table_buckets": 131072,
+  "max_neighbors_per_agent": 32,
+  "max_hero_promotions": 384,
+  "max_hero_demotions": 384,
+  "max_threat_impulses": 128,
+  "panic_contagion_radius_cm": 650.0,
+  "panic_contagion_rate": 5.5,
+  "hero_radius_cm": 2200.0,
+  "lod_near_radius_cm": 5500.0,
+  "lod_mid_radius_cm": 15000.0
+}

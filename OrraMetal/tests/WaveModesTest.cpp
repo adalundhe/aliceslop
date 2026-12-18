@@ -1,12 +1,12 @@
-#include "Physics/WaveModes.hpp"
-#include "Physics/LiquidProperties.hpp"
+#include "Engine/Physics/Thermo/WaveModes.hpp"
+#include "Engine/Physics/Thermo/LiquidProperties.hpp"
 #include <cstdio>
 #include <algorithm>
 #include <stdexcept>
 #include <cassert>
 #include <cmath>
-using namespace orra::physics;
-namespace M = water::modes;
+using namespace engine::physics::thermo;
+namespace M = engine::physics::thermo::modes;
 void report( double K, double y ) {
 	constexpr double h = 1.;
 	const double nu = y * std::sqrt( K * std::tanh( K ) ) / ( K * K + 1. );
@@ -93,8 +93,8 @@ int main() {
 	for ( float depth : { .001f, .01f, .2f, 2.f } ) {
 		for ( float wavelength : { .005f, .02f, .1f, 1.f } ) {
 			printf( "h=%g λ=%g", depth, wavelength );
-			for ( auto& l : orra::resources::LiquidMaterial::all ) {
-				auto a = liquids::evaluate( l, 293.15, 101325. );
+			for ( auto& l : engine::physics::thermo::catalog::all ) {
+				auto a = evaluate( l, 293.15, 101325. );
 				M::Inputs arg( 2. * std::numbers::pi / wavelength, depth, 9.80665, a.densityKgM3, a.tensionNm,
 							   a.viscosityPaS );
 				auto r = arg.kh > 8 ? M::deep( arg ) : M::finite( arg );

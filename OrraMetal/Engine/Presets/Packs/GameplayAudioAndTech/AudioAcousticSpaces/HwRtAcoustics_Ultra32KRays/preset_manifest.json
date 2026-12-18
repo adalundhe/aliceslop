@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/HwRtAcoustics_Ultra32KRays",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "HW Ray-Traced Acoustics — Ultra 32,768-Ray M5 Max Showcase",
+  "summary": "Maximum physical acoustic fidelity: 32,768 hardware ray-traced acoustic rays, 8 bounces, 128 emitters, 128 early taps, 32 diffraction probes, 4.0 s RIR (256 echogram bins), 1,024-partition FFT convolution, 64-tap 3rd-order HRTF, and 64 physical spatial voices.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "rt-acoustics",
+    "ultra",
+    "32k-rays",
+    "m5-max",
+    "ray-tracing",
+    "hrtf"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/hardware_rt_acoustics_config.json",
+    "Audio/Frontier/partitioned_convolution_and_vocal_synth_config.json",
+    "Audio/hrtf_ambisonics_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "high (1,024-partition convolution, 64 physical voices & 64-tap 3rd-order HRTF)",
+    "gpu_impact": "high (32,768 8-bounce Metal RT acoustic rays)",
+    "memory_impact": "medium (~24 MiB echogram, IR & spatial voice buffers)",
+    "notes": "Recommended for Apple M5 Max / M4 Max workstations; stack Layer 1 Performance/M5Max_4K60_Ultra underneath."
+  }
+}

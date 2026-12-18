@@ -1,7 +1,7 @@
-#include "Physics/WetPath.h"
-#include "Physics/StreetReach.h"
-#include "Lighting/Rays/LiquidOptics.hpp"
-#include "Environment/Paviors.hpp"
+#include "Game/Physics/WetPath.h"
+#include "Game/Physics/StreetReach.h"
+#include "Game/Lighting/Rays/LiquidOptics.hpp"
+#include "Game/Environment/Paviors.hpp"
 #include <numbers>
 #include <stdexcept>
 #include <cstdio>

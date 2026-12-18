@@ -1,7 +1,7 @@
 #pragma once
-#include "Rig.hpp"
-#include "CombContact.hpp"
-#include "StrandMotion.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Combat/CombContact.hpp"
+#include "Game/Characters/Nell/StrandMotion.hpp"
 #include <bit>
 #include <cstdio>
 #include <stdexcept>
@@ -54,14 +54,13 @@ inline Probe observe() {
 			const bool caught = out.near.owner == hand.owner;
 			if ( std::popcount( out.touch.mask() ) != 48 ||
 				 ( dz == 0 && ( distance <= Shape::reach || gap >= 0 || !eligible ) ) ||
-				 ( dz > 0 && ( !eligible || !caught ) ) ||
-				 ( dz < 0 && ( eligible || out.near.owner ) ) )
+				 ( dz > 0 && ( !eligible || !caught ) ) || ( dz < 0 && ( eligible || out.near.owner ) ) )
 				throw std::logic_error( "Changed calibrated pose or loss of unaffected control" );
 			probe.eligible += !dz && eligible;
 			probe.caught += !dz && caught;
 			probe.clear += dz < 0 && !caught;
-			std::printf( "Anchor side %d dz %.2f pulpMin %.7f gapUpper %.7f describe %u gathered %u\n",
-						 side, dz, distance, gap, unsigned( eligible ), unsigned( caught ) );
+			std::printf( "Anchor side %d dz %.2f pulpMin %.7f gapUpper %.7f describe %u gathered %u\n", side,
+						 dz, distance, gap, unsigned( eligible ), unsigned( caught ) );
 		}
 	}
 
@@ -112,7 +111,8 @@ inline Probe observe() {
 	for ( auto* motion : { &crossing, &fixed, &removed } )
 		motion->step( pose, {}, zero );
 	for ( unsigned j = 2; j < 8; ++j ) {
-		probe.followingCm = std::max( probe.followingCm, simd_distance( crossing.station( j ), fixed.station( j ) ) );
+		probe.followingCm =
+			std::max( probe.followingCm, simd_distance( crossing.station( j ), fixed.station( j ) ) );
 		probe.staleCm = std::max( probe.staleCm, simd_distance( removed.station( j ), fixed.station( j ) ) );
 	}
 	std::printf( "Anchor sweep %u resetDistinct %u followingCm %.8g staleCm %.8g\n",

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/VolumetricGodRays_DenseShafts",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Volumetric God Rays & Dense Light Shafts",
+  "summary": "Ultra-dense 256x144x128 volumetric froxel grid with 0.86 forward Henyey-Greenstein scattering, cloud crepuscular shafts enabled, 64-step volumetric gobo beams, and dramatic sunlit atmosphere.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "volumetrics",
+    "god-rays",
+    "froxels",
+    "crepuscular",
+    "atmosphere"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/area_ies_gobo_lights_config.json",
+    "Render/PostProcess/post_process_config.json",
+    "Render/Visuals/gtao_and_temporal_visuals_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "high (256x144x128 froxel march + 64-step volumetric gobos)",
+    "memory_impact": "medium-high (+4.7M 3D froxel volume)",
+    "notes": "Carves breathtaking physical shafts of light through forest canopies, ruined arches, and storm clouds."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/Technicolor3Strip_Classic",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "Technicolor 3-Strip Classic Dye-Transfer",
+  "summary": "Golden-Age three-strip beam-splitter imbibition dye-transfer look with saturated crimson, emerald, and cobalt primaries, high theatrical print contrast, 24 fps cadence, and subtle gate weave.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "film-stock",
+    "technicolor",
+    "3-strip",
+    "classic-hollywood",
+    "saturated"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json",
+    "Color/hdr_display_and_grading_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (dye-transfer curve + subtle gate weave & grain)",
+    "memory_impact": "negligible",
+    "notes": "Transforms sunlit sets and theatrical costuming into vivid classic Hollywood storybook palettes."
+  }
+}

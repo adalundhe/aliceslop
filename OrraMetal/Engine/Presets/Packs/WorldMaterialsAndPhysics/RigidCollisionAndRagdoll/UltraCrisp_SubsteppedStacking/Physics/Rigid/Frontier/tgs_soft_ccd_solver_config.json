@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 12,
+  "velocity_iterations": 16,
+  "relax_iterations": 6,
+  "contact_hertz": 240.0,
+  "contact_damping_ratio": 4.0,
+  "max_push_speed_mps": 2.5,
+  "penetration_slop_m": 0.0001,
+  "speculative_distance_m": 0.015,
+  "warm_start_scale": 1.0,
+  "restitution_threshold_mps": 1.8,
+  "sleep_linear_threshold_mps": 0.03,
+  "sleep_angular_threshold_rad_s": 0.05,
+  "sleep_ticks_required": 24
+}

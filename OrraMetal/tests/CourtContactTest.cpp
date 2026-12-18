@@ -1,7 +1,7 @@
 // The real courtier mesh against deliberately small synthetic moving
 // receiver sets. The full playable rig and its lighting are separate tests.
-#include "CourtContact.hpp"
-#include "CourtSurface.hpp"
+#include "Game/Enemies/CourtContact.hpp"
+#include "Game/Enemies/CourtSurface.hpp"
 #include <cstdio>
 #include <source_location>
 

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "sample_rate_hz": 48000.0,
+  "max_bodies": 64,
+  "max_modes_per_body": 64,
+  "block_samples": 256,
+  "min_audible_hz": 20.0,
+  "max_audible_hz": 20000.0,
+  "default_rayleigh_alpha": 1.2,
+  "default_rayleigh_beta": 2.5e-7,
+  "enable_acoustic_shatter": true,
+  "default_pressure_gain": 1.0,
+  "master_output_gain": 1.0
+}

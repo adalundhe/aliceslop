@@ -1,6 +1,6 @@
 #pragma once
 // Compiled VisualResponse.orr  b0c99ed5045661c8c54e299def8b58464090f861ed2b8864c77eaa9b2cbf28d7
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::VisualResponse {
 struct Data {
     float orientQuietSec;

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "ray_count": 2048,
+  "max_bounces": 2,
+  "max_early_taps": 24,
+  "max_ray_distance_m": 240.0,
+  "early_reflection_window_ms": 40.0,
+  "rir_duration_sec": 0.5,
+  "outdoor_sky_absorption": 0.9999,
+  "max_rt60_sec": 0.9
+}

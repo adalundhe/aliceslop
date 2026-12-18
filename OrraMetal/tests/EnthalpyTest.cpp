@@ -1,4 +1,4 @@
-#include "Physics/Enthalpy.hpp"
+#include "Engine/Physics/Thermo/Enthalpy.hpp"
 #include <stdexcept>
 #include <cstdio>
 #include <cmath>
@@ -6,8 +6,8 @@
 #include <limits>
 #include <algorithm>
 namespace {
-using namespace orra::physics::liquids;
-namespace L = orra::resources::LiquidMaterial;
+using namespace engine::physics::thermo;
+namespace L = engine::physics::thermo::catalog;
 void need( bool x, const char* issue ) {
 	if ( !x )
 		throw std::logic_error( issue );

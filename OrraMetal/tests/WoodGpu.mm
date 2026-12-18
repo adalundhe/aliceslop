@@ -1,6 +1,6 @@
-#include "Joiner.h"
-#include "Quarry.hpp"
-#include "SurfaceMaps.hpp"
+#include "Game/City/Joiner.h"
+#include "Game/City/Quarry.hpp"
+#include "Game/City/SurfaceMaps.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -76,8 +76,9 @@ int main() {
 		NSError* error = nil;
 		NSMutableString* source = [NSMutableString string];
 		for ( NSString* part in @[
-				  @"Shared.h", @"Graph/Generated/BuildingSkin.metal", @"Graph/Generated/Boatyard.metal",
-				  @"StreetBed.h", @"Paving.metal", @"Joiner.h", @"Quarry.metal"
+				  @"Game/Runtime/Shared.h", @"Game/Graphs/Generated/BuildingSkin.metal",
+				  @"Game/Graphs/Generated/Boatyard.metal", @"Game/City/StreetBed.h", @"Game/City/Paving.metal",
+				  @"Game/City/Joiner.h", @"Game/City/Quarry.metal"
 			  ] ) {
 			auto text = [NSString stringWithContentsOfFile:[@"OrraMetal/" stringByAppendingString:part]
 												  encoding:NSUTF8StringEncoding

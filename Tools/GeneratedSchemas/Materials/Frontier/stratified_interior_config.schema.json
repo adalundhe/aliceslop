@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Materials/Frontier/stratified_interior_config.schema.json",
+  "title": "StratifiedInteriorConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Materials/Frontier/stratified_interior_config.json (source: OrraMetal/Engine/Materials/Frontier/StratifiedInterior.hpp:29)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cpu_parallel_chunk",
+    "default_boundary_noise_amp_mm",
+    "default_boundary_noise_freq_inv_mm",
+    "max_profiles",
+    "moisture_impedance_gain",
+    "rain_half_saturation",
+    "schema_version",
+    "wet_roughness_floor",
+    "wet_roughness_scale"
+  ],
+  "properties": {
+    "cpu_parallel_chunk": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 8192,
+      "default": 256
+    },
+    "default_boundary_noise_amp_mm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.35
+    },
+    "default_boundary_noise_freq_inv_mm": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 2.0,
+      "default": 0.08
+    },
+    "max_profiles": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "default": 512
+    },
+    "moisture_impedance_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.12
+    },
+    "rain_half_saturation": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 5.0,
+      "default": 0.08
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "wet_roughness_floor": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.4,
+      "default": 0.06
+    },
+    "wet_roughness_scale": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.45
+    }
+  }
+}

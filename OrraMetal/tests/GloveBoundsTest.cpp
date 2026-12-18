@@ -1,4 +1,4 @@
-#include "Combat/GloveBounds.hpp"
+#include "Game/Combat/GloveBounds.hpp"
 #include <array>
 #include <cassert>
 

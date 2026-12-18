@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Fixture.orr  2723b272a4ba29e1ef63679938ec7b10338aafe0539c826e9416f135729055d5
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::Fixture {
 struct Data {

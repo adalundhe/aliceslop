@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "blackbody_radiance_scale": 1.6,
+  "incandescence_min_k": 680.0,
+  "timber_ignition_temp_k": 510.0,
+  "timber_pyrolysis_rate_per_s": 0.55,
+  "stone_dry_friction": 0.78
+}

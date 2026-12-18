@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "hr_rise_tau_sec": 9.0,
+  "hr_recovery_tau_sec": 48.0,
+  "atp_pcr_capacity_j_per_kg_muscle": 310.0,
+  "lactate_onset_threshold_01": 0.22,
+  "lactate_clearance_tau_sec": 260.0,
+  "fatigue_force_floor": 0.2,
+  "tremor_onset_fatigue_01": 0.25,
+  "tremor_base_freq_hz": 10.5,
+  "tremor_max_amplitude": 0.14,
+  "ambient_temp_c": 29.0,
+  "sweat_onset_core_delta_c": 0.15,
+  "max_sweat_rate_l_per_hr": 2.2,
+  "blush_response_gain": 1.55
+}

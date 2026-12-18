@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/TAA/checkerboard_taa_config.schema.json",
+  "title": "CheckerboardTaaConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/TAA/checkerboard_taa_config.json (source: OrraMetal/Engine/Render/TAA/CheckerboardTAA.hpp:72)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "disocclusion_depth_thresh",
+    "exposure",
+    "far_plane_cm",
+    "film_grain_strength",
+    "history_blend_max",
+    "history_blend_min",
+    "near_plane_cm",
+    "schema_version",
+    "sharpness",
+    "variance_gamma",
+    "velocity_rejection_scale"
+  ],
+  "properties": {
+    "disocclusion_depth_thresh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.025
+    },
+    "drs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alignment_multiple",
+        "down_hysteresis_frames",
+        "down_threshold_ratio",
+        "downstep_rate",
+        "ema_alpha",
+        "max_scale",
+        "min_scale",
+        "pid_kd",
+        "pid_ki",
+        "pid_kp",
+        "scale_vertical",
+        "spike_bypass_ratio",
+        "target_frame_ms",
+        "up_hysteresis_frames",
+        "up_threshold_ratio",
+        "upstep_rate"
+      ],
+      "properties": {
+        "adaptive_downstep_limit": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.16
+        },
+        "alignment_multiple": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 128,
+          "default": 16
+        },
+        "down_hysteresis_frames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120,
+          "default": 2
+        },
+        "down_threshold_ratio": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2.0,
+          "default": 1.02
+        },
+        "downstep_rate": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.5,
+          "default": 0.055
+        },
+        "ema_alpha": {
+          "type": "number",
+          "maximum": 1.0,
+          "default": 0.25
+        },
+        "max_scale": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1.0,
+          "default": 1.0
+        },
+        "min_scale": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1.0,
+          "default": 0.667
+        },
+        "pid_kd": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 0.35
+        },
+        "pid_ki": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 0.012
+        },
+        "pid_kp": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 0.14
+        },
+        "scale_vertical": {
+          "type": "boolean",
+          "default": false
+        },
+        "spike_bypass_ratio": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 5.0,
+          "default": 1.3
+        },
+        "target_frame_ms": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 100.0,
+          "default": 13.5
+        },
+        "up_hysteresis_frames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 240,
+          "default": 8
+        },
+        "up_threshold_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.5,
+          "default": 0.85
+        },
+        "upstep_rate": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.5,
+          "default": 0.015
+        }
+      }
+    },
+    "exposure": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 64.0,
+      "default": 1.0
+    },
+    "far_plane_cm": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 100000000.0,
+      "default": 100000.0
+    },
+    "film_grain_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.012
+    },
+    "history_blend_max": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.97
+    },
+    "history_blend_min": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.05
+    },
+    "near_plane_cm": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1000.0,
+      "default": 2.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sharpness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.25
+    },
+    "variance_gamma": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 4.0,
+      "default": 1.25
+    },
+    "velocity_rejection_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "default": 0.15
+    }
+  }
+}

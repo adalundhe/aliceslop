@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "weather": {
+    "overcast": 0.88,
+    "wetness": 0.72,
+    "overcast_tint": [
+      0.48,
+      0.56,
+      0.72
+    ],
+    "ambient_scale": 0.62,
+    "dynamic_lightning_rgb": [
+      28.0,
+      34.0,
+      52.0
+    ],
+    "lightning_active": 0.85,
+    "lightning_dir": [
+      0.22,
+      -0.18,
+      0.96
+    ],
+    "lightning_directionality": 0.78,
+    "glossy_sky_gain": 1.15
+  }
+}

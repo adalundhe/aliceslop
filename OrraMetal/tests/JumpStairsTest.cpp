@@ -1,8 +1,8 @@
 // Exercise the actual 120 Hz controller, with no renderer, save or actors.
 // The chapel stair and the passage underneath share the same XY coordinates.
-#include "Markers.hpp"
-#include "../City.hpp"
-#include "../Cast.hpp"
+#include "tests/Markers.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>

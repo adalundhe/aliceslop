@@ -1,6 +1,6 @@
 // Link as TakingInTest. Test only the static, closed publication.
 // Masking a recorded span here simulates removal for a sightline check.
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

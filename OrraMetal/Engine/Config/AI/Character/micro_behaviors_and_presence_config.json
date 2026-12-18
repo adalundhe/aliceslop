@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "max_npcs": 2048,
+  "gaze": {
+    "omega_eye_rad_s": 48.0,
+    "omega_head_rad_s": 14.0,
+    "omega_torso_rad_s": 4.5,
+    "max_eye_in_head_yaw_deg": 35.0,
+    "max_head_yaw_deg": 72.0,
+    "max_torso_yaw_deg": 45.0,
+    "max_pitch_deg": 40.0,
+    "head_follow_ratio": 0.85,
+    "torso_follow_ratio": 0.4,
+    "social_gaze_aversion_threshold_sec": 2.6,
+    "social_gaze_aversion_duration_sec": 0.9,
+    "social_gaze_aversion_offset_deg": 18.0,
+    "blink_interval_sec": 3.8,
+    "blink_duration_sec": 0.14
+  },
+  "proxemics": {
+    "intimate_radius_cm": 45.0,
+    "personal_radius_cm": 120.0,
+    "social_radius_cm": 360.0,
+    "public_radius_cm": 760.0,
+    "min_comfort_radius_cm": 50.0,
+    "affinity_radius_shrink_scale": 0.5,
+    "distrust_radius_expand_scale": 0.35,
+    "fear_radius_expand_scale": 0.85,
+    "dominance_radius_expand_scale": 0.45,
+    "max_repulsion_speed_mps": 2.2,
+    "lateral_yield_weight": 0.75,
+    "relaxed_shoulder_angle_deg": 30.0,
+    "yield_shoulder_angle_deg": 56.0
+  },
+  "micro_behaviors": {
+    "global_cooldown_sec": 2.0,
+    "default_cue_duration_sec": 1.6,
+    "interruption_priority_margin": 3,
+    "cold_temp_threshold_k": 278.15,
+    "rain_cue_threshold": 0.35,
+    "fatigue_sigh_threshold": 0.65,
+    "lean_wall_fatigue_threshold": 0.45,
+    "weapon_check_alert_threshold": 0.4,
+    "rooftop_scan_alert_threshold": 0.5,
+    "restless_volatility_threshold": 0.6,
+    "cue_cooldowns_sec": [12.0, 10.0, 14.0, 11.0, 16.0, 9.0, 13.0, 8.0, 10.0]
+  },
+  "parallel_min_npcs": 64,
+  "ue_reference_bytes_per_npc": 4096
+}

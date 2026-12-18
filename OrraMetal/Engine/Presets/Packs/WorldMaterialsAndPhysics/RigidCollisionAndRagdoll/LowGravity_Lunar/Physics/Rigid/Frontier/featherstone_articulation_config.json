@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "gravity_mps2": -1.62,
+  "integrator": "rk4"
+}

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_affordances": 4096,
+  "storm_shelter_rain_threshold": 0.3,
+  "storm_shelter_priority": 2.6
+}

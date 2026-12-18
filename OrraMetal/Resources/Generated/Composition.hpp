@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Composition.orr  eab0e84aaaa96ffce75e6e43c0f0b371394fe0a91f166b53a577086d2e94f8da
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Composition {
 struct Data {
     float orientRad;

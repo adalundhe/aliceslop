@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CameraTracksAndFollow/GodOfWar_IntimateOneShot_OverShoulder",
+  "category": "Subsystems/CameraTracksAndFollow",
+  "title": "God of War — Intimate One-Shot Over-the-Shoulder",
+  "summary": "Unbroken single-take cinema camera with intimate 195cm 40mm over-the-shoulder framing, aggressive predictive lateral corner slide to preserve unbroken takes near walls, and exact C2 quintic Hermite one-shot cutscene handoffs.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "one-shot",
+    "over-the-shoulder",
+    "quintic-hermite",
+    "c2-continuity",
+    "corner-slide",
+    "intimate"
+  ],
+  "target_hardware": "Apple Silicon (M1-M5 Max)",
+  "memory_budget_note": "0 B unattached; < 24 KiB attached with C2 bridge & feathered zones (0 steady-state allocs)",
+  "frame_budget_note": "< 2.8 us/frame full one-shot + smart follow stack on Apple M5 Max",
+  "overridden_modules": [
+    "Camera/TracksAndFollow/camera_track_system_config.json",
+    "Camera/TracksAndFollow/camera_zones_and_one_shot_director_config.json",
+    "Camera/TracksAndFollow/smart_follow_and_framing_config.json"
+  ]
+}

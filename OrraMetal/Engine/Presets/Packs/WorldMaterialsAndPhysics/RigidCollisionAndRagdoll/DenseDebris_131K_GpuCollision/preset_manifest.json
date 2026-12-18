@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/DenseDebris_131K_GpuCollision",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "131K-Body GPU Spatial-Hash & LBVH Debris Storm",
+  "summary": "Massive landslides, shattering stonework, and 131,072 dynamic rigid debris bodies on Metal compute: 262,144 contact slots, 524,288 spatial-hash buckets, active collision layer filtering, 65K SAT manifold batches, low-threshold QBVH4 Morton parallelism, and fast rubble sleep settling.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "collision",
+    "gpu-physics",
+    "131k-bodies",
+    "debris",
+    "lbvh",
+    "broadphase"
+  ],
+  "overridden_modules": [
+    "Physics/Collision/Frontier/gpu_collision_pipeline_config.json",
+    "Physics/Collision/Frontier/sat_manifold_clipper_config.json",
+    "Physics/Collision/qbvh4_config.json",
+    "Physics/Rigid/parallel_solver_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (65K parallel SAT batches + fast 6-iteration ParallelSolver)",
+    "gpu_impact": "medium-high (131K bodies, 524K hash buckets, 262K contacts on Metal compute)",
+    "memory_impact": "medium-high (131K body & 262K contact GPU buffers)",
+    "notes": "Doubles capacity beyond Subsystems/Physics/Collision_65K_GpuLbvh_Debris for massive siege collapses and rockslides."
+  }
+}

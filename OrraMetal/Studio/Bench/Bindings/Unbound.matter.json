@@ -1,0 +1,3 @@
+{
+	"Streaming/ResidentPrograms": "Facade over ShaderPipelineStreamer that only compiles tier-zero pipelines: see Streaming/ShaderPipelineStreamer"
+}

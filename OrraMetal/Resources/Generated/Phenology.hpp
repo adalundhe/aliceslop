@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Phenology.orr  41c2da33e499b33e20b07bbf49cf898c3698e9c3774d6ec853fbcbec5b2a3d43
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Phenology {
 struct Data {
     uint32_t dayOfYear;

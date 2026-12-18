@@ -1,5 +1,5 @@
-#include "City.hpp"
-#include "Sward.hpp"
+#include "Game/City/City.hpp"
+#include "Game/City/Sward.hpp"
 #include <array>
 #include <cassert>
 #include <cmath>

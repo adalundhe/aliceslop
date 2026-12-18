@@ -1,7 +1,7 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Physics/StreetFilm.h"
-#include "WetPath.inl"
+#include "Game/Physics/StreetFilm.h"
+#include "tests/WetPath.inl"
 #include <vector>
 #include <cstdio>
 #include <cmath>
@@ -71,7 +71,7 @@ void trial( id<MTLDevice> device, bool safe ) {
 	probes.push_back( V4{ -1000.f, 2000.f, -64.f, .35f } );
 	probes.push_back( V4{ -1000.f, 2000.f, -73.f, -3.1f } );
 	NSError* failure = nil;
-	auto code = [NSString stringWithContentsOfFile:@"OrraMetal/Physics/StreetFilm.h"
+	auto code = [NSString stringWithContentsOfFile:@"OrraMetal/Game/Physics/StreetFilm.h"
 										  encoding:NSUTF8StringEncoding
 											 error:&failure];
 	check( code != nil, "Missing registered film sampler" );
@@ -422,13 +422,13 @@ void surfaceTrial( id<MTLDevice> device, bool safe, int n ) {
 		for ( int i = -2 * n; i < 2 * n; ++i )
 			probes.push_back( V4{ ( i + .27f ) * pitch, ( j + .37f ) * pitch, pitch, 4 } );
 	NSError* failure = nil;
-	auto code = [NSString stringWithContentsOfFile:@"OrraMetal/Physics/StreetFilm.h"
+	auto code = [NSString stringWithContentsOfFile:@"OrraMetal/Game/Physics/StreetFilm.h"
 										  encoding:NSUTF8StringEncoding
 											 error:&failure];
 	check( code != nil, "Missing registered film sampler" );
 	for ( NSString* file in @[
-			  @"OrraMetal/Lighting/Transport.h", @"OrraMetal/Physics/WetPath.h",
-			  @"OrraMetal/Physics/StreetReach.h"
+			  @"OrraMetal/Game/Lighting/Transport.h", @"OrraMetal/Game/Physics/WetPath.h",
+			  @"OrraMetal/Game/Physics/StreetReach.h"
 		  ] ) {
 		auto header = [NSString stringWithContentsOfFile:file encoding:NSUTF8StringEncoding error:&failure];
 		check( header != nil, "Missing wet path interface" );

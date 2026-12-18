@@ -1,5 +1,5 @@
 #pragma once
-#include "NellGilt.hpp"
+#include "Game/Characters/Nell/NellGilt.hpp"
 #include <cstdio>
 
 namespace orra::giltCheck {

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "neutral_linear",
+    "blend_weight": 0.0,
+    "enable_halation": false,
+    "halation_strength": 0.0,
+    "enable_grain": false,
+    "grain_strength": 0.0,
+    "gate_weave_strength": 0.0,
+    "print_contrast_scale": 1.0,
+    "saturation_scale": 1.0,
+    "edr_headroom": 4.0,
+    "output_display_p3": true
+  }
+}

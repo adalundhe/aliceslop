@@ -1,9 +1,9 @@
 // Exercise the live fixed tick and both collision sweeps without a renderer.
-#include "Rig.hpp"
-#include "Procession.hpp"
-#include "City.hpp"
-#include "Cast.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Enemies/Procession.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

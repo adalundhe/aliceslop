@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/SlapstickBouncy_CartoonRagdoll",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Slapstick Bouncy Arcade & Cartoon Ragdoll",
+  "summary": "Comedic rubbery arcade knockbacks and exaggerated tumbles: compliant soft ligaments (0.0025 compliance, gentle 1.8 exp rate), low bounce restitution threshold (0.25 m/s), frantic 115-gain windmill arm flailing, high-amplitude bouncy hit-recoil (28 cm / 1.35 rad), and low rotational drag.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "ragdoll",
+    "cartoon",
+    "slapstick",
+    "bouncy",
+    "arcade",
+    "stylized"
+  ],
+  "overridden_modules": [
+    "Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.json",
+    "Physics/Ragdoll/Frontier/euphoria_balance_controller_config.json",
+    "Physics/Ragdoll/articulated_ragdoll_config.json",
+    "Physics/Rigid/Frontier/tgs_soft_ccd_solver_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Designed for party brawlers, comedy sandboxes, and stylized stunt games; stacks with HyperStylized_ExaggeratedShatter."
+  }
+}

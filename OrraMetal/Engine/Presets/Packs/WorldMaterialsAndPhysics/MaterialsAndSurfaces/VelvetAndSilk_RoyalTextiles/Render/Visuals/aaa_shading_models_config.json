@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "enable_fabric_sheen": true,
+  "enable_anisotropic_ggx": true,
+  "enable_kulla_conty_ms": true,
+  "enable_clearcoat": false
+}

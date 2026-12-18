@@ -1,6 +1,6 @@
 #pragma once
 // Compiled NellStride.orr  4fa9939dcbb38bfbd98dd5308a24a111f26ebb15537cfd352f416d3417386be7
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::NellStride {
 struct Data {

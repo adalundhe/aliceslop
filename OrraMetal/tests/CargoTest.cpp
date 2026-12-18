@@ -1,7 +1,7 @@
 // Read submitted vertices, then query the committed world independently.
-#include "City.hpp"
-#include "Berth.hpp"
-#include "Joiner.h"
+#include "Game/City/City.hpp"
+#include "Game/City/Berth.hpp"
+#include "Game/City/Joiner.h"
 #include <cassert>
 #include <cmath>
 #include <cstdio>

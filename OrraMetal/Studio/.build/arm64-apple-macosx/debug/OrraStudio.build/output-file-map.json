@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraStudio.build/primary.swiftdeps"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraStudio/main.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraStudio.build/main.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraStudio.build/main.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraStudio.build/main~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraStudio.build/main.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraStudio.build/main.dia"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "initial_candidates": 48,
+  "spatial_neighbors": 5,
+  "enable_visibility_pass": true,
+  "enable_unbiased_mis": true
+}

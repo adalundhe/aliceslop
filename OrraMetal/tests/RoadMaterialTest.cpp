@@ -1,5 +1,5 @@
-#include "Environment/Paviors.hpp"
-#include "Environment/BuildingSkin.hpp"
+#include "Game/Environment/Paviors.hpp"
+#include "Game/Environment/BuildingSkin.hpp"
 #include <array>
 #include <algorithm>
 #include <bit>

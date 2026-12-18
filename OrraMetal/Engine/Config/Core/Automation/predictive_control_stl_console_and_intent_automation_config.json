@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "capacities": {
+    "max_mpc_channels": 32,
+    "max_mpc_horizon_steps": 64,
+    "max_constraints": 128,
+    "max_stl_signals": 32,
+    "max_stl_nodes": 128,
+    "max_stl_ring_history": 512,
+    "max_dag_nodes": 128,
+    "max_dag_edges": 512,
+    "max_console_tracks": 64,
+    "max_console_keyframes_per_track": 2048,
+    "max_console_capture_samples": 4096,
+    "max_grandma3_cues": 256,
+    "max_networked_cue_peers": 64,
+    "max_networked_cue_queue": 128,
+    "max_qa_waypoints": 256,
+    "max_intent_macros": 32,
+    "max_intent_bindings_per_macro": 24,
+    "max_intent_leaf_overrides": 64
+  },
+  "mpc": {
+    "default_horizon_steps": 30,
+    "default_step_dt_sec": 0.05,
+    "min_horizon_sec": 0.5,
+    "max_horizon_sec": 3.0,
+    "weight_tracking_q": 12.0,
+    "weight_control_r": 0.35,
+    "weight_jerk_j": 4.5,
+    "weight_terminal_p": 18.0,
+    "max_velocity": 6.0,
+    "max_acceleration": 18.0,
+    "max_jerk": 80.0,
+    "solver_iterations": 80,
+    "step_size_safety_scale": 0.95,
+    "convergence_tolerance": 1e-5
+  },
+  "arbitration": {
+    "wcag_max_flashes_per_sec": 3.0,
+    "wcag_max_luminance_delta": 0.1,
+    "wcag_max_audio_peak_spl_db": 98.0,
+    "min_wall_clearance_cm": 25.0,
+    "null_space_projection_tolerance": 1e-6,
+    "feasibility_relaxation_eps": 1e-4
+  },
+  "stl": {
+    "default_sample_dt_sec": 0.05,
+    "default_rising_threshold": 0.0,
+    "default_falling_hysteresis": -0.05,
+    "default_cooldown_sec": 1.0,
+    "max_window_sec": 60.0
+  },
+  "dag_stability": {
+    "max_safe_loop_gain": 0.95,
+    "damping_target_gain": 0.75,
+    "default_delay_frames": 1,
+    "reject_undamped_positive_feedback": true
+  },
+  "console": {
+    "rdp_thinning_epsilon": 0.01,
+    "touch_release_return_sec": 0.35,
+    "trim_max_offset": 12.0,
+    "midi2_default_group": 0,
+    "midi2_default_channel": 0
+  },
+  "network_sync": {
+    "server_tick_rate_hz": 60,
+    "max_acceptable_tick_skew": 2,
+    "default_lead_ticks": 6,
+    "deterministic_rollback_window_ticks": 64
+  },
+  "auto_scout": {
+    "exposure_corridor_min_ev": -2.5,
+    "exposure_corridor_max_ev": 2.5,
+    "min_camera_clearance_cm": 25.0,
+    "max_wcag_flashes_per_sec": 3.0,
+    "max_luminance_step_nits": 400.0,
+    "min_subject_contrast_ratio": 1.8
+  },
+  "intent": {
+    "default_blend_duration_sec": 1.25,
+    "allow_leaf_overrides": true,
+    "max_intensity_scale": 2.0
+  }
+}

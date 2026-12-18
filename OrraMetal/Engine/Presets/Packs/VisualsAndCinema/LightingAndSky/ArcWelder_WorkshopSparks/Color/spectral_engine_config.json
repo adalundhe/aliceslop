@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_illuminant": "mercury_arc",
+  "enable_fluorescence": true,
+  "default_fluorescence_quantum_yield": 0.78
+}

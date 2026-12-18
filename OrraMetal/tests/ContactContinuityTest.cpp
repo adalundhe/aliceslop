@@ -1,6 +1,6 @@
 // Public component and exchange APIs. The geometry is the stationary
 // two-site fixture from ResidentCampaignTest. No asset or clock overrides.
-#include "Exchange.hpp"
+#include "Game/Combat/Exchange.hpp"
 #include <source_location>
 #include <stdexcept>
 #include <string>

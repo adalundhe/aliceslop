@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Remote/server_config.schema.json",
+  "title": "ServerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Remote/server_config.json (source: OrraMetal/Engine/Remote/Server.hpp:40)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "max_clients",
+    "max_outbox_bytes",
+    "max_queued_requests",
+    "max_request_bytes",
+    "pump_budget_us",
+    "schema_version"
+  ],
+  "properties": {
+    "max_clients": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 16
+    },
+    "max_outbox_bytes": {
+      "type": "integer",
+      "minimum": 65536,
+      "maximum": 1073741824,
+      "default": 16777216
+    },
+    "max_queued_requests": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "max_request_bytes": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 67108864,
+      "default": 1048576
+    },
+    "pump_budget_us": {
+      "type": "integer",
+      "minimum": 50,
+      "maximum": 1000000,
+      "default": 2000
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

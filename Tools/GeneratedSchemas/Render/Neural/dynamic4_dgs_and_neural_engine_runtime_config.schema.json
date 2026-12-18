@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Neural/dynamic4_dgs_and_neural_engine_runtime_config.schema.json",
+  "title": "Dynamic4DGSAndNeuralEngineConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Neural/dynamic4_dgs_and_neural_engine_runtime_config.json (source: OrraMetal/Engine/Render/Neural/Dynamic4DGSAndNeuralEngineRuntime.hpp:84)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "depth_composite_epsilon",
+    "early_out_transmittance",
+    "enable_depth_compositing",
+    "enable_relighting",
+    "enabled",
+    "low_pass_filter_eps",
+    "max_4d_gaussians",
+    "max_active_splats_per_tile",
+    "max_alpha_clamp",
+    "max_vram_budget_bytes",
+    "min_alpha_cutoff",
+    "mps_graph_max_batch_size",
+    "mps_graph_max_hidden_dim",
+    "mps_graph_max_layers",
+    "mps_graph_parity_tolerance",
+    "mps_graph_use_fp16",
+    "playback_duration_sec",
+    "playback_loop_mode",
+    "render_height",
+    "render_width",
+    "schema_version",
+    "sh_degree",
+    "temporal_hex_plane_resolution"
+  ],
+  "properties": {
+    "depth_composite_epsilon": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "default": 0.0001
+    },
+    "early_out_transmittance": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 0.25,
+      "default": 0.001
+    },
+    "enable_depth_compositing": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_relighting": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "low_pass_filter_eps": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 16.0,
+      "default": 0.3
+    },
+    "max_4d_gaussians": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 16384
+    },
+    "max_active_splats_per_tile": {
+      "type": "integer",
+      "minimum": 16,
+      "x-orra-power-of-two": true,
+      "default": 256
+    },
+    "max_alpha_clamp": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.99
+    },
+    "max_vram_budget_bytes": {
+      "type": "integer",
+      "minimum": 65536,
+      "maximum": 2147483648,
+      "default": 16777216
+    },
+    "min_alpha_cutoff": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 0.5,
+      "default": 0.0039215686
+    },
+    "mps_graph_max_batch_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 256
+    },
+    "mps_graph_max_hidden_dim": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384,
+      "default": 128
+    },
+    "mps_graph_max_layers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 8
+    },
+    "mps_graph_parity_tolerance": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 0.25,
+      "default": 0.001
+    },
+    "mps_graph_use_fp16": {
+      "type": "boolean",
+      "default": false
+    },
+    "playback_duration_sec": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 86400.0,
+      "default": 4.0
+    },
+    "playback_loop_mode": {
+      "type": "string",
+      "minLength": 1,
+      "default": "loop"
+    },
+    "render_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4320,
+      "default": 144
+    },
+    "render_width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 7680,
+      "default": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sh_degree": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "default": 1
+    },
+    "temporal_hex_plane_resolution": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 1024,
+      "x-orra-power-of-two": true,
+      "default": 32
+    }
+  }
+}

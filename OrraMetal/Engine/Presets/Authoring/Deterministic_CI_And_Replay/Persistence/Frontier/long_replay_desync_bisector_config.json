@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "tick_rate_hz": 60,
+  "input_chunk_ticks": 600,
+  "keyframe_interval_ticks": 600,
+  "compression_codec": "lz4",
+  "parallel_compress_threads": 1,
+  "enable_subsystem_digests": true,
+  "bisector_max_probes": 64
+}

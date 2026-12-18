@@ -1,7 +1,8 @@
 // Link with City.o. Exercise the same local positions, source ordering
 // and height cutoff as the nonportrait shader, independently of its grid.
-#include "Visibility/LightBins.hpp"
-#include "City.hpp"
+#include "Game/Visibility/LightBins.hpp"
+#include "Game/Runtime/ProjectConfig.hpp"
+#include "Game/City/City.hpp"
 #include <cassert>
 #include <cstdio>
 #include <random>
@@ -39,6 +40,34 @@ size_t check( const FineLights& bins, const std::vector<V4>& source, V3 origin, 
 	skip();
 	assert( cursor == interval.y );
 	return interval.y - interval.x;
+}
+
+void settings() {
+	using Profile = game::orra::runtime::SharedConfig;
+	auto registry = game::orra::runtime::projectRegistry();
+	auto profile = [&] {
+		return *engine::core::requireConfigOrThrow( Profile::loadDefaultConfig( *registry ) );
+	};
+	const std::vector<V4> fixtures{ V4{ -89, 0, 0, 1 }, V4{ 112, 30, 51, 1 } };
+	FineLights b;
+	const auto base = profile();
+	b.build( fixtures, {}, base );
+	assert( std::bit_cast<float>( b.offsets[3] ) == 1.f / LightPitchCm );
+	registry->setGameOverrideJson( "Runtime/Shared", R"({"light_pitch_cm":256})" );
+	const auto tuned = profile();
+	b.build( fixtures, {}, tuned );
+	assert( std::bit_cast<float>( b.offsets[3] ) == 1.f / 256 && tuned.lightGridSide == base.lightGridSide );
+	for ( int x = -1400; x <= 1400; ++x )
+		check( b, fixtures, {}, V3{ float( x ), 0, 0 } );
+	registry->setGameOverrideJson( "Runtime/Shared", R"({"light_pitch_cm":64,"light_grid_side":16})" );
+	b.build( fixtures, {}, profile() );
+	assert( b.offsets.size() <= 2 * 16 * 16 + 8 && std::bit_cast<float>( b.offsets[3] ) < 1.f / 64 );
+	check( b, fixtures, {}, {} );
+	for ( const auto* bad : { R"({"light_grid_side":15})", R"({"light_pitch_cm":310})",
+							  R"({"window_scale":0.7})", R"({"lengths_cm":50})" } ) {
+		registry->setGameOverrideJson( "Runtime/Shared", bad );
+		assert( !Profile::loadDefaultConfig( *registry ) );
+	}
 }
 
 void edges() {
@@ -132,6 +161,7 @@ void districts() {
 }
 } // namespace
 int main() {
+	settings();
 	edges();
 	districts();
 }

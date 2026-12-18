@@ -1,4 +1,4 @@
-#include "../../Art/Foundry/Press/Encode.hpp"
+#include "Foundry/Press/Encode.hpp"
 #include <iostream>
 #include <cstdlib>
 using namespace orra::print;

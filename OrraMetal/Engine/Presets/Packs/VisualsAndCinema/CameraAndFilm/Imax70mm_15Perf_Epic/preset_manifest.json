@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/Imax70mm_15Perf_Epic",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "IMAX 70mm 15-Perf Large Format Epic",
+  "summary": "Monumental 70.41x52.63mm 15-perf horizontal 70mm film gate with 65mm f/2.8 medium-wide optics, vast field of view paired with medium-format depth falloff, ultra-fine grain, and 24 fps cadence.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "imax",
+    "70mm",
+    "15-perf",
+    "large-format",
+    "epic"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (22px large-format CoC + high-res glare pyramid)",
+    "memory_impact": "negligible",
+    "notes": "Delivers unmistakable grand architectural scale and three-dimensional subject pop with minimal film grain."
+  }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph Studio · Saint Orra</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/studio.css">
+<script src="/studio.js" defer></script>
+</head>
+<body>
+<header>
+  <button id="brand" title="Toggle library"><img src="/mark.svg" alt=""><span>Saint Orra<small>Graph Studio</small></span></button>
+  <div id="crumb"><span id="domain"></span><i data-icon="next"></i><h1 id="title">Opening library</h1><span id="changed" hidden></span></div>
+  <div class="actions">
+    <div class="group"><button id="undo" data-icon="undo" class="square" title="Undo (⌘Z)"></button><button id="redo" class="square" data-icon="redo" title="Redo (⇧⌘Z)"></button></div>
+    <button id="checkShader" data-icon="shader" hidden aria-label="Check in game" aria-keyshortcuts="Meta+Enter Control+Enter" title="Compile this draft with the game’s other shaders without saving (⌘Enter)">Check in game</button>
+    <button id="code" data-icon="code" title="Inspect generated source">Code</button>
+    <button id="save" data-icon="save" class="gold" title="Validate and save (⌘S)">Save graph</button>
+  </div>
+</header>
+<aside id="library">
+  <div class="row"><h2>Library <small id="count"></small></h2><button id="create" class="square" data-icon="plus" title="Create a graph"></button></div>
+  <label id="search"><i data-icon="search"></i><input id="filter" type="search" placeholder="Find graph" aria-label="Find graph"><kbd>/</kbd></label>
+  <nav id="graphs" aria-label="Graph library"></nav>
+  <div id="libraryFooter"><button id="copy" data-icon="copy">Save a copy</button><button id="help" class="square" data-icon="help" title="Studio guide"></button></div>
+</aside>
+<main>
+  <section id="canvas" aria-label="Node canvas" tabindex="0">
+    <div id="scene"><svg id="links" aria-hidden="true"></svg><div id="nodes"></div></div>
+    <div id="toolbar">
+      <button id="add" data-icon="plus">Add node <kbd>K</kbd></button>
+      <button id="focusGraph" data-icon="node" title="Show connections around the selected node (G)">Focus</button>
+      <button id="arrange" data-icon="arrange" title="Arrange nodes">Arrange</button>
+    </div>
+    <button id="showInspector" title="Toggle inspector" class="square" data-icon="panel"></button>
+    <div id="viewControls"><button id="zoomOut" class="square" title="Zoom out" data-icon="minus"></button><button id="scale" title="Reset zoom">100%</button><button id="zoomIn" class="square" title="Zoom in" data-icon="plus"></button><button class="square" id="fit" title="Fit graph (F)" data-icon="fit"></button></div>
+    <div id="breadcrumb" hidden></div><div id="tip" role="status" hidden></div>
+  </section>
+  <section id="debug">
+    <div id="traceHeader"><h2><i data-icon="wave"></i><span id="previewSource">Preview</span></h2><select id="scenario" aria-label="Preview scenario"></select><span id="status" data-state="busy">Starting</span></div>
+    <div id="plot"><canvas id="trace" aria-label="Graph output over two seconds"></canvas><div id="cursor"></div><div id="ticks"></div><input type="range" id="scrub" aria-label="Preview frame" min="0" max="120" value="30"></div>
+    <div id="transport">
+      <div class="group"><button id="start" class="square" data-icon="first" title="Go to first frame"></button><button id="play" class="square" data-icon="play" title="Play or pause (Space)"></button><button id="step" class="square" data-icon="step" title="Next frame (→)"></button></div>
+      <output id="time"></output><div id="legend"></div>
+    </div>
+  </section>
+</main>
+<aside id="inspector">
+  <div id="tabs"><button id="properties" aria-pressed="true">Inspector</button><button id="values" aria-pressed="false">Inputs</button></div>
+  <div id="details"></div>
+  <div id="inspectFooter"></div>
+</aside>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="close" class="square" data-icon="close" title="Close"></button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "get_up_duration_s": 2.6,
+  "get_up_push_off_phase_end": 0.58,
+  "get_up_entry_inertialize_s": 0.32
+}

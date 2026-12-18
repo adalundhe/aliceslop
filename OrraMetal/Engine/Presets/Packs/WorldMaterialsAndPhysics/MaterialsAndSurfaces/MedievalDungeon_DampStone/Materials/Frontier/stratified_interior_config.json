@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "rain_half_saturation": 0.06,
+  "wet_roughness_floor": 0.075,
+  "wet_roughness_scale": 0.38,
+  "moisture_impedance_gain": 0.32,
+  "default_boundary_noise_amp_mm": 0.85,
+  "default_boundary_noise_freq_inv_mm": 0.11
+}

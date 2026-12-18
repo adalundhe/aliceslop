@@ -1,7 +1,7 @@
 // A loaded, deformed skin, two histories and a matched dry control.
-#include "SkinRun.hpp"
-#include "Nell.hpp"
-#include "Rig.hpp"
+#include "Game/Characters/Nell/SkinRun.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
 #include <algorithm>
 #include <bit>
 #include <chrono>

@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Input/input_action_system_config.schema.json",
+  "title": "InputActionSystemConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Input/input_action_system_config.json (source: OrraMetal/Engine/Input/InputActionSystem.hpp:150)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "combat_energy_norm_j",
+    "default_analog_threshold",
+    "default_stick",
+    "destruction_energy_norm_j",
+    "haptic_soft_mix_gain",
+    "max_haptic_channels",
+    "schema_version",
+    "trigger_inner_dead_zone",
+    "trigger_outer_dead_zone"
+  ],
+  "properties": {
+    "combat_energy_norm_j": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100000.0,
+      "default": 180.0
+    },
+    "default_analog_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.99,
+      "default": 0.45
+    },
+    "default_stick": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dead_zone_mode",
+        "exponent",
+        "inner_dead_zone",
+        "outer_dead_zone",
+        "response_curve",
+        "sensitivity"
+      ],
+      "properties": {
+        "dead_zone_mode": {
+          "type": "string",
+          "minLength": 1,
+          "default": "scaled_radial"
+        },
+        "exponent": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 8.0,
+          "default": 2.2
+        },
+        "inner_dead_zone": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.9,
+          "default": 0.14
+        },
+        "outer_dead_zone": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.0,
+          "default": 0.96
+        },
+        "response_curve": {
+          "type": "string",
+          "minLength": 1,
+          "default": "cubic"
+        },
+        "sensitivity": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10.0,
+          "default": 1.0
+        }
+      }
+    },
+    "destruction_energy_norm_j": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000000.0,
+      "default": 900.0
+    },
+    "haptic_soft_mix_gain": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.35
+    },
+    "max_haptic_channels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 16
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "trigger_inner_dead_zone": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.9,
+      "default": 0.05
+    },
+    "trigger_outer_dead_zone": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.98
+    }
+  }
+}

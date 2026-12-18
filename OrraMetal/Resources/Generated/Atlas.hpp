@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Atlas.orr  1aa987e246fdd51b24df0b8db2e7314985b2ff904535f333910945dea6b60462
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Atlas {
 struct Data {
     int32_t halfWidthMetres;

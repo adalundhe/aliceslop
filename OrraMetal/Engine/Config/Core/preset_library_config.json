@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "default_presets_relative_dir": "Engine/Presets",
+  "manifest_filename": "preset_manifest.json",
+  "expected_manifest_schema_version": 1,
+  "max_discovery_depth": 8,
+  "max_stack_depth": 32,
+  "max_presets_discovered": 4096,
+  "strict_manifest_fields": true,
+  "allow_extended_manifest_keys": true,
+  "audit_schema_on_apply": true,
+  "rollback_on_reload_error": true,
+  "allow_numeric_int_to_double_widening": true
+}

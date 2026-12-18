@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Frontier/mpm_continuum_config.schema.json",
+  "title": "MpmContinuumConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Frontier/mpm_continuum_config.json (source: OrraMetal/Engine/Physics/Frontier/MpmContinuum.hpp:49)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "boundary_friction",
+    "boundary_margin_cells",
+    "brittle_softening_rate",
+    "granular_cohesion_strain",
+    "granular_friction_deg",
+    "gravity_mps2",
+    "grid_dim_x",
+    "grid_dim_y",
+    "grid_dim_z",
+    "grid_dx_m",
+    "liquid_bulk_modulus_pa",
+    "liquid_tait_gamma",
+    "liquid_viscosity_pa_s",
+    "max_colliders",
+    "max_materials",
+    "max_particles",
+    "particles_per_cell_ref",
+    "pic_flip_blend",
+    "reference_density_kg_m3",
+    "schema_version",
+    "snow_critical_compression",
+    "snow_critical_stretch",
+    "snow_hardening",
+    "stylize_fracture_gain",
+    "stylize_splash_gain",
+    "substep_dt_s",
+    "substeps_per_frame",
+    "velocity_damping"
+  ],
+  "properties": {
+    "boundary_friction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.35
+    },
+    "boundary_margin_cells": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 2
+    },
+    "brittle_softening_rate": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 2.5
+    },
+    "granular_cohesion_strain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "default": 0.004
+    },
+    "granular_friction_deg": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 65.0,
+      "default": 32.0
+    },
+    "gravity_mps2": {
+      "type": "number",
+      "minimum": -50.0,
+      "maximum": 50.0,
+      "default": -9.80665
+    },
+    "grid_dim_x": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 256,
+      "default": 64
+    },
+    "grid_dim_y": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 256,
+      "default": 64
+    },
+    "grid_dim_z": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 256,
+      "default": 64
+    },
+    "grid_dx_m": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 2.0,
+      "default": 0.05
+    },
+    "liquid_bulk_modulus_pa": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 2500000000.0,
+      "default": 25000.0
+    },
+    "liquid_tait_gamma": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 7.0,
+      "default": 7.0
+    },
+    "liquid_viscosity_pa_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.08
+    },
+    "max_colliders": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 32
+    },
+    "max_materials": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 64
+    },
+    "max_particles": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 2097152,
+      "default": 65536
+    },
+    "particles_per_cell_ref": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 64.0,
+      "default": 8.0
+    },
+    "pic_flip_blend": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0
+    },
+    "reference_density_kg_m3": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 20000.0,
+      "default": 1000.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "snow_critical_compression": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.5,
+      "default": 0.025
+    },
+    "snow_critical_stretch": {
+      "type": "number",
+      "minimum": 0.0005,
+      "maximum": 0.5,
+      "default": 0.0075
+    },
+    "snow_hardening": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 10.0
+    },
+    "stylize_fracture_gain": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "default": 1.0
+    },
+    "stylize_splash_gain": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "default": 1.0
+    },
+    "substep_dt_s": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 0.02,
+      "default": 0.001
+    },
+    "substeps_per_frame": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 4
+    },
+    "velocity_damping": {
+      "type": "number",
+      "minimum": 0.9,
+      "maximum": 1.0,
+      "default": 0.9995
+    }
+  }
+}

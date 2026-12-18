@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Thermo/condensation_config.schema.json",
+  "title": "CondensationConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Thermo/condensation_config.json (source: OrraMetal/Engine/Physics/Thermo/Condensation.hpp:42)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bracket_tolerance_scale",
+    "default_rain_rate_mm_hr",
+    "default_relative_humidity",
+    "default_temp_c",
+    "default_wind_mps",
+    "dry_air_cp_j_kg_k",
+    "latent_heat_j_kg",
+    "max_newton_iterations",
+    "reference_pressure_pa",
+    "residual_tolerance_scale",
+    "schema_version",
+    "vapour_cp_j_kg_k",
+    "wmo_split_temp_c"
+  ],
+  "properties": {
+    "bracket_tolerance_scale": {
+      "type": "number",
+      "minimum": 1e-15,
+      "maximum": 1e-06,
+      "default": 1e-13
+    },
+    "default_rain_rate_mm_hr": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 0.0
+    },
+    "default_relative_humidity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.7
+    },
+    "default_temp_c": {
+      "type": "number",
+      "minimum": -60.0,
+      "maximum": 80.0,
+      "default": 10.0
+    },
+    "default_wind_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 150.0,
+      "default": 0.0
+    },
+    "dry_air_cp_j_kg_k": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 2000.0,
+      "default": 1005.0
+    },
+    "latent_heat_j_kg": {
+      "type": "number",
+      "minimum": 1000000.0,
+      "maximum": 4000000.0,
+      "default": 2480000.0
+    },
+    "max_newton_iterations": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 128,
+      "default": 16
+    },
+    "reference_pressure_pa": {
+      "type": "number",
+      "minimum": 10000.0,
+      "maximum": 500000.0,
+      "default": 101325.0
+    },
+    "residual_tolerance_scale": {
+      "type": "number",
+      "minimum": 1e-15,
+      "maximum": 0.0001,
+      "default": 1e-11
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "vapour_cp_j_kg_k": {
+      "type": "number",
+      "minimum": 1000.0,
+      "maximum": 3000.0,
+      "default": 1850.0
+    },
+    "wmo_split_temp_c": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 90.0,
+      "default": 60.0
+    }
+  }
+}

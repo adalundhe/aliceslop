@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "max_platforms": 128,
+  "deck_build_grid_dim": 64,
+  "max_polys_per_deck": 256,
+  "max_walkable_tilt_deg": 38.0,
+  "gangplank_connect_dist_m": 1.75,
+  "gangplank_disconnect_dist_m": 2.45,
+  "gangplank_max_height_delta_m": 1.05,
+  "gangplank_max_platform_speed_mps": 0.95,
+  "gangplank_min_alignment_cos": 0.55,
+  "disembark_snap_dist_m": 0.55
+}

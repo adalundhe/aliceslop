@@ -1,6 +1,6 @@
-#include "Cast.hpp"
-#include "EncounterContact.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/Combat/EncounterContact.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <stdexcept>
 
 using namespace orra;

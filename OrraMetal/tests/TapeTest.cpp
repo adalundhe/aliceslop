@@ -1,5 +1,5 @@
-#include "../Tape.hpp"
-#include "../Shot.hpp"
+#include "Game/City/Tape.hpp"
+#include "Game/Runtime/Shot.hpp"
 #include <cassert>
 #include <iterator>
 #ifdef NDEBUG

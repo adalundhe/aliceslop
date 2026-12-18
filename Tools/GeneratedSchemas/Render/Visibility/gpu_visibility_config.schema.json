@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Visibility/gpu_visibility_config.schema.json",
+  "title": "GpuVisibilityConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Visibility/gpu_visibility_config.json (source: OrraMetal/Engine/Render/Visibility/GpuVisibility.hpp:71)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enable_icb",
+    "hiz_height",
+    "hiz_width",
+    "max_dynamic_actors",
+    "max_instances",
+    "max_objects",
+    "max_setups",
+    "schema_version"
+  ],
+  "properties": {
+    "enable_icb": {
+      "type": "boolean",
+      "default": true
+    },
+    "hiz_height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8192,
+      "default": 256
+    },
+    "hiz_width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8192,
+      "default": 512
+    },
+    "max_dynamic_actors": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 4096
+    },
+    "max_icb_commands": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 16384
+    },
+    "max_instances": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 65536
+    },
+    "max_objects": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 65536
+    },
+    "max_setups": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

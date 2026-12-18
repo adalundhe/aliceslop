@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "default_fps_num": 24,
+  "default_fps_den": 1,
+  "default_facs_channels": 128,
+  "initial_sequence_actors": 64,
+  "event_ring_capacity": 1024
+}

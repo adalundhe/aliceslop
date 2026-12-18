@@ -1,6 +1,6 @@
 #pragma once
 // Compiled LowTravel.orr  bc91ba0a9cbe04c9058c5a16424b9fd5b66434a2863a268f6f9286548dab285b
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::LowTravel {
 struct Data {
     float strideCm;

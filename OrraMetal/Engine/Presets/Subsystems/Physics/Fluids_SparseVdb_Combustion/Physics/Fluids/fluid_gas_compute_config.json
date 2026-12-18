@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "swe_dx_m": 0.18,
+  "swe_vorticity_eps": 0.22,
+  "air_dx_m": 0.35,
+  "air_vorticity_eps": 0.36,
+  "air_baroclinic_scale": 0.18
+}

@@ -1,4 +1,4 @@
-#include "Environment/Lamina.hpp"
+#include "Game/Environment/Lamina.hpp"
 #include <cassert>
 #include <cstdio>
 #include <cmath>

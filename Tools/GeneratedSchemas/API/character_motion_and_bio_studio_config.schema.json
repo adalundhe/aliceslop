@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/API/character_motion_and_bio_studio_config.schema.json",
+  "title": "CharacterMotionAndBioStudioConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/API/character_motion_and_bio_studio_config.json (source: OrraMetal/Engine/API/CharacterMotionAndBioStudio.hpp:82)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_body_mass_kg",
+    "default_bone_reserve",
+    "default_carried_mass_kg",
+    "default_physiology_compartments",
+    "enable_anatomical_skeleton_rig",
+    "enable_anim_graph_compiler",
+    "enable_animation_modeling_graph",
+    "enable_auto_rig_builder",
+    "enable_character_workbench",
+    "enable_control_rig",
+    "enable_crowd_anim_batcher",
+    "enable_facial_rig",
+    "enable_full_body_ik",
+    "enable_gpu_muscle_fascia_skin",
+    "enable_gpu_skinning_and_micro_deform",
+    "enable_groom_and_hair",
+    "enable_learned_motion_matching",
+    "enable_locomotion_warping",
+    "enable_musculotendon_bio",
+    "enable_neural_tissue_deformer",
+    "enable_non_humanoid_creatures",
+    "enable_physiology_exertion",
+    "enable_powered_animation_rig",
+    "enable_procedural_anim_modifiers",
+    "enable_rbf_correctives",
+    "enable_retargeter",
+    "enable_synced_interaction_warp",
+    "enable_wireframe_studio",
+    "schema_version"
+  ],
+  "properties": {
+    "default_body_mass_kg": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 2000.0,
+      "default": 54.0
+    },
+    "default_bone_reserve": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384,
+      "default": 128
+    },
+    "default_carried_mass_kg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 5.0
+    },
+    "default_physiology_compartments": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 48
+    },
+    "enable_anatomical_skeleton_rig": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_anim_graph_compiler": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_animation_modeling_graph": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_auto_rig_builder": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_character_workbench": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_control_rig": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_crowd_anim_batcher": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_facial_rig": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_full_body_ik": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_gpu_muscle_fascia_skin": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_gpu_skinning_and_micro_deform": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_groom_and_hair": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_learned_motion_matching": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_locomotion_warping": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_musculotendon_bio": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_neural_tissue_deformer": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_non_humanoid_creatures": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_physiology_exertion": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_powered_animation_rig": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_procedural_anim_modifiers": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_rbf_correctives": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_retargeter": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_synced_interaction_warp": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_wireframe_studio": {
+      "type": "boolean",
+      "default": false
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

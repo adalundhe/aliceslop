@@ -1,5 +1,5 @@
-#include "Physics/Coating.hpp"
-#include "Physics/AirCargo.hpp"
+#include "Game/Physics/Coating.hpp"
+#include "Game/Physics/AirCargo.hpp"
 #include <cstdio>
 #include <memory>
 #include <stdexcept>

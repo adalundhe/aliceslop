@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "rain_rate_cm_per_s": 0.0,
+  "evaporation_rate_per_s": 1.2,
+  "talus_angle_of_repose_deg": 33.5,
+  "talus_relax_rate_per_s": 14.0
+}

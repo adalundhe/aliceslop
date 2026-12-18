@@ -3,8 +3,8 @@
 // Use the same local origin for geometry. Expose both history slots.
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Physics/District.hpp"
-#include "Physics/Air.hpp"
+#include "Game/Physics/District.hpp"
+#include "Game/Physics/Air.hpp"
 #include <cmath>
 #include <cstdio>
 #include <fstream>
@@ -34,9 +34,9 @@ struct LongWaveProbe {
 	LongWaveProbe( const std::string& dir ) {
 		require( gpu != nil, "Missing Metal" );
 		std::string program =
-			"#include <metal_stdlib>\nusing namespace metal;\n" + source( dir + "/Physics/FluidFilter.h" ) +
-			source( dir + "/Physics/FluidGravity.h" ) + source( dir + "/Physics/FluidMargin.h" ) +
-			source( dir + "/Physics/Fluid.metal" ) +
+			"#include <metal_stdlib>\nusing namespace metal;\n" +
+			source( dir + "/Game/Physics/FluidFilter.h" ) + source( dir + "/Game/Physics/FluidGravity.h" ) +
+			source( dir + "/Game/Physics/FluidMargin.h" ) + source( dir + "/Game/Physics/Fluid.metal" ) +
 			R"MSL(
    struct Read{float4 grid,prior,variance,wind,margin,contact;};
    struct TideTestVarying{float4 p [[position]];float4 grid,prior;};

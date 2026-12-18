@@ -1,10 +1,10 @@
-#include "Perception.hpp"
-#include "Combat.hpp"
-#include "CombatPose.hpp"
-#include "ReturnReceipt.inl"
-#include "Recovery.hpp"
-#include "SimulationTime.hpp"
-#include "SurfaceMarks.hpp"
+#include "Game/Characters/Locomotion/Perception.hpp"
+#include "Game/Combat/Combat.hpp"
+#include "Game/Combat/CombatPose.hpp"
+#include "tests/ReturnReceipt.inl"
+#include "Game/Characters/Locomotion/Recovery.hpp"
+#include "Engine/Core/SimulationTime.hpp"
+#include "Game/City/SurfaceMarks.hpp"
 #include <cmath>
 #include <cstdio>
 #include <stdexcept>

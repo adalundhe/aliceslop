@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "cinema_optics": {
+    "default_film_stock": "kodachrome_64",
+    "film_blend_weight": 1.0,
+    "iso": 64.0
+  }
+}

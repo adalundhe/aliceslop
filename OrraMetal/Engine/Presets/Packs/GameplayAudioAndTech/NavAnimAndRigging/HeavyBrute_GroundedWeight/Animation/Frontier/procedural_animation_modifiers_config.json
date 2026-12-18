@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "trajectory_half_life_sec": 0.28,
+  "facing_half_life_sec": 0.26,
+  "bank_angle_scale": 0.55,
+  "max_bank_angle_deg": 16.0,
+  "accel_lean_scale": 0.6,
+  "max_accel_lean_deg": 14.0,
+  "lean_half_life_sec": 0.22
+}

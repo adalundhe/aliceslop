@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "max_bodies": 131072,
+  "max_contacts": 262144,
+  "solver_iterations": 4,
+  "graph_color_rounds": 8,
+  "threadgroup_size": 256,
+  "sector_meters": 1024.0,
+  "gravity_z": -9.80665,
+  "linear_damping": 0.01,
+  "angular_damping": 0.02,
+  "ground_plane_z": 0.0,
+  "ground_friction": 0.6,
+  "ground_restitution": 0.1,
+  "penetration_slop_m": 0.001,
+  "position_projection_fraction": 0.25,
+  "speculative_margin_m": 0.005,
+  "world_bounds_half_extent_m": 256.0,
+  "enable_ground_plane": true,
+  "enable_canonical_contact_sort": true,
+  "enable_graph_coloring": true
+}

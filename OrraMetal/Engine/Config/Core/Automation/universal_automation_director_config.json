@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "capacities": {
+    "max_spatial_volumes": 64,
+    "max_landmarks": 32,
+    "max_track_markers": 64,
+    "max_trigger_rules": 64,
+    "max_active_trigger_actions": 32,
+    "max_timeline_lanes": 64,
+    "max_keyframes_per_lane": 128,
+    "max_effect_routes": 64,
+    "max_sidechain_duckers": 16,
+    "max_goal_seekers": 16,
+    "max_master_cues": 32,
+    "max_master_cue_targets": 256,
+    "max_active_master_cues": 16,
+    "max_horizon_directives": 32,
+    "max_blend_contributions": 512,
+    "max_remote_overrides": 32,
+    "max_vm_proposals_per_frame": 32,
+    "max_take_frames": 600
+  },
+  "temporal": {
+    "default_bpm": 120.0,
+    "default_sample_rate_hz": 48000,
+    "default_beats_per_bar": 4,
+    "default_subdivisions_per_beat": 4,
+    "default_world_time_of_day_hours": 12.0,
+    "default_look_ahead_horizon_sec": 2.0
+  },
+  "pupillary_reflex": {
+    "enabled": true,
+    "min_diameter_mm": 2.0,
+    "max_diameter_mm": 7.5,
+    "half_saturation_lux": 30.0,
+    "hill_exponent": 0.45,
+    "constrict_tau_sec": 0.25,
+    "dilate_tau_sec": 1.2
+  },
+  "blast_fanout": {
+    "enabled": true,
+    "overpressure_threshold_pa": 500.0,
+    "overpressure_reference_pa": 15000.0,
+    "camera_trauma_gain": 1.25,
+    "lighting_pendulum_gain": 6.5,
+    "grid_brownout_drop": 0.55,
+    "em_arc_gain": 0.9,
+    "audio_spl_boost_db": 35.0,
+    "haptic_rumble_gain": 1.0,
+    "ai_hearing_mask_db": 60.0,
+    "ai_crowd_panic_gain": 0.95,
+    "ragdoll_stumble_ns": 320.0
+  },
+  "safety_governor": {
+    "max_flashes_per_sec": 3.0,
+    "flash_luminance_delta_threshold": 0.1,
+    "max_audio_peak_spl_db": 98.0,
+    "reduced_motion_default": false,
+    "reduced_motion_max_dutch_roll_deg": 3.0,
+    "reduced_motion_max_fov_warp_delta": 0.05,
+    "reduced_motion_max_trauma_01": 0.15,
+    "default_cvd_mode": "none",
+    "default_cvd_strength_01": 0.0
+  },
+  "vm_bridge": {
+    "enabled": true,
+    "gas_budget_per_frame": 1000,
+    "allowed_capability_mask": 7
+  }
+}

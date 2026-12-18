@@ -1,10 +1,10 @@
 // Standalone 120 Hz flat-floor checks. See ../Plant.md for the build command.
-#include "../Rig.hpp"
-#include "../City.hpp"
-#include "../ClothSurface.h"
-#include "../Cast.hpp"
-#include "../TestRoute.hpp"
-#include "Markers.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Characters/Garments/ClothSurface.h"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/Runtime/TestRoute.hpp"
+#include "tests/Markers.hpp"
 #include "OrraNightIdle.h"
 #include <array>
 #include <cmath>
@@ -478,7 +478,7 @@ bool replay() {
 	}
 	return true;
 }
-#include "GaitTest.inl"
+#include "tests/GaitTest.inl"
 } // namespace
 
 int main() {

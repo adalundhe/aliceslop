@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "default_max_manifold_points": 4,
+  "default_max_clip_vertices": 32,
+  "default_max_hull_vertices": 256,
+  "default_max_hull_faces": 128,
+  "default_max_hull_edges": 384,
+  "default_batch_capacity": 16384,
+  "axis_relative_bias": 0.95,
+  "axis_absolute_bias_cm": 0.005,
+  "parallel_tolerance": 0.00001,
+  "gauss_map_tolerance": 0.0001,
+  "coplanar_merge_cos": 0.9995,
+  "speculative_margin_cm": 0.0,
+  "min_quad_area_cm2": 0.000001,
+  "hill_climb_vertex_threshold": 24,
+  "parallel_batch_threshold": 1024,
+  "max_worker_threads": 0
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Animation/animation_runtime_config.schema.json",
+  "title": "AnimationRuntimeConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Animation/animation_runtime_config.json (source: OrraMetal/Engine/Animation/AnimationRuntime.hpp:1636)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_clip_sample_rate_hz",
+    "default_inertialize_duration_sec",
+    "min_switch_interval_sec",
+    "motion_weights",
+    "schema_version",
+    "switch_cost_benefit_ratio"
+  ],
+  "properties": {
+    "default_clip_sample_rate_hz": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 240.0,
+      "default": 60.0
+    },
+    "default_inertialize_duration_sec": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 2.0,
+      "default": 0.18
+    },
+    "min_switch_interval_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.08
+    },
+    "motion_weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "foot_pos",
+        "foot_vel",
+        "hip_vel",
+        "trajectory_facing",
+        "trajectory_pos"
+      ],
+      "properties": {
+        "foot_pos": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 0.85
+        },
+        "foot_vel": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 1.0
+        },
+        "hip_vel": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 1.1
+        },
+        "trajectory_facing": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 1.0
+        },
+        "trajectory_pos": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 1.5
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "switch_cost_benefit_ratio": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.88
+    }
+  }
+}

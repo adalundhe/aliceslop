@@ -1,6 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Scene.hpp"
+#include "Engine/Core/Scene.hpp"
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -15,10 +15,10 @@ int main() {
 		if ( !device )
 			return 2;
 		NSError* error = nil;
-		NSString* bed = [NSString stringWithContentsOfFile:@"OrraMetal/StreetBed.h"
+		NSString* bed = [NSString stringWithContentsOfFile:@"OrraMetal/Game/City/StreetBed.h"
 												  encoding:NSUTF8StringEncoding
 													 error:&error];
-		NSString* paving = [NSString stringWithContentsOfFile:@"OrraMetal/Paving.metal"
+		NSString* paving = [NSString stringWithContentsOfFile:@"OrraMetal/Game/City/Paving.metal"
 													 encoding:NSUTF8StringEncoding
 														error:&error];
 		if ( !bed || !paving ) {

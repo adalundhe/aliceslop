@@ -1,6 +1,6 @@
-#include "Physics/Coating.hpp"
-#include "Physics/SurfaceDraw.h"
-#include "Graph/Generated/ContactFinish.hpp"
+#include "Game/Physics/Coating.hpp"
+#include "Game/Physics/SurfaceDraw.h"
+#include "Game/Graphs/Generated/ContactFinish.hpp"
 #include <cstdio>
 #include <cstring>
 #include <memory>

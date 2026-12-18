@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/HurricaneTyphoon_Beaufort12",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Category-4 Hurricane / Beaufort 12 Monster Ocean",
+  "summary": "Extreme cyclonic open ocean: 4x 1024x1024 JONSWAP FFT cascades (gamma 5.8) at 46 m/s hurricane winds and 750 km fetch, towering 640 m swell patches, violent 2.35 choppiness, relentless whitecap foam sheets, 938 hPa eye-wall barometric drop, and heavy hull hydro-slamming drag.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "fluids",
+    "ocean",
+    "hurricane",
+    "typhoon",
+    "beaufort12",
+    "storm"
+  ],
+  "overridden_modules": [
+    "Physics/Fluids/Frontier/ocean_spectrum_coupler_config.json",
+    "Physics/Rigid/Frontier/mesh_sdf_buoyancy_collider_config.json",
+    "Physics/Thermo/condensation_config.json",
+    "Physics/Thermo/liquid_properties_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (intense multi-triangle hull wave-slam integration)",
+    "gpu_impact": "high (4x 1024x1024 complex FFT cascades + 256x256 SWE strip)",
+    "memory_impact": "high (4x 1024px displacement, normal, and Jacobian foam cascades)",
+    "notes": "Pushes far past Beaufort 9 Ocean_RoughStorm_JONSWAP; stack with ThunderheadAnvil_InternalLightning & FloatingArmada_ArchimedesBuoyancy."
+  }
+}

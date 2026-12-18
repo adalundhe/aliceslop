@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Choreography/universal_trigger_system_config.schema.json",
+  "title": "UniversalTriggerSystemConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Choreography/universal_trigger_system_config.json (source: OrraMetal/Engine/AI/Choreography/UniversalTriggerSystem.hpp:135)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "auto_grow_capacity",
+    "default_cooldown_sec",
+    "default_debounce_sec",
+    "default_hysteresis_band",
+    "default_music_beat_tolerance_sec",
+    "default_music_bpm",
+    "default_predictive_horizon_sec",
+    "default_scent_min_concentration",
+    "default_sequence_max_gap_sec",
+    "default_sight_min_confidence",
+    "default_sound_min_db",
+    "default_suspicion_threshold",
+    "default_touch_min_force_n",
+    "enable_trace_recording",
+    "max_actions",
+    "max_active_signals",
+    "max_blackboard_entries",
+    "max_conditions",
+    "max_fired_actions_per_step",
+    "max_phases",
+    "max_spatial_entities",
+    "max_trace_events",
+    "max_triggers",
+    "max_volume_occupancy_pairs",
+    "parallel_min_triggers",
+    "schema_version"
+  ],
+  "properties": {
+    "auto_grow_capacity": {
+      "type": "boolean",
+      "default": true
+    },
+    "default_cooldown_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.0
+    },
+    "default_debounce_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.0
+    },
+    "default_hysteresis_band": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.15
+    },
+    "default_music_beat_tolerance_sec": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 1.0,
+      "default": 0.06
+    },
+    "default_music_bpm": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 360.0,
+      "default": 120.0
+    },
+    "default_predictive_horizon_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "default": 1.5
+    },
+    "default_scent_min_concentration": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.15
+    },
+    "default_sequence_max_gap_sec": {
+      "type": "number",
+      "minimum": 0.01,
+      "default": 5.0
+    },
+    "default_sight_min_confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.45
+    },
+    "default_sound_min_db": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0,
+      "default": 42.0
+    },
+    "default_suspicion_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "default_touch_min_force_n": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 15.0
+    },
+    "enable_trace_recording": {
+      "type": "boolean",
+      "default": false
+    },
+    "max_actions": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2048
+    },
+    "max_active_signals": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "max_blackboard_entries": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512
+    },
+    "max_conditions": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2048
+    },
+    "max_fired_actions_per_step": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1024
+    },
+    "max_phases": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "max_spatial_entities": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1024
+    },
+    "max_trace_events": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1024
+    },
+    "max_triggers": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512
+    },
+    "max_volume_occupancy_pairs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4096
+    },
+    "parallel_min_triggers": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

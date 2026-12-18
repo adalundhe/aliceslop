@@ -1,0 +1,62 @@
+{
+  "stage": 1,
+  "seconds": 8,
+  "rate": 30,
+  "items": [
+    {"id": "rail", "kind": "camera.rail", "name": "Storm Dolly", "values": {"knots": [
+      {"positionCm": [0, -420, 165], "lookAtHintCm": [500, 120, 150], "focalLengthMm": 50, "apertureTStop": 2.0, "focusDistanceM": 7.0},
+      {"positionCm": [220, -290, 168], "lookAtHintCm": [500, 120, 150], "focalLengthMm": 50, "apertureTStop": 2.0, "focusDistanceM": 5.0},
+      {"positionCm": [420, -170, 165], "lookAtHintCm": [500, 120, 150], "focalLengthMm": 50, "apertureTStop": 2.0, "focusDistanceM": 3.0}
+    ]}},
+    {"id": "camera", "kind": "camera.camera", "name": "A-Cam", "values": {"rail": "rail", "speedCmPerSec": 70, "subject": "hero"}},
+    {"id": "hero", "kind": "show.landmark", "name": "Hero Mark", "values": {"posCm": [500, 120, 0], "influenceRadiusCm": 250}},
+    {"id": "lens", "kind": "lens.wave_optics", "name": "50mm 2x Anamorphic", "values": {
+      "camera": "camera", "focalLengthMm": 50, "tStop": 2.0, "focusDistanceM": 5.0,
+      "anamorphicSqueeze": 2.0, "bladeCount": 9, "coatingPreset": "SuperMultiCoat",
+      "focusBreathingGain": 0.08, "anamorphicMumpsCoeff": 0.14
+    }},
+    {"id": "stock", "kind": "sensor.photochem", "name": "Vision3 500T", "values": {
+      "stockId": "Kodak5219_500T", "iso": 800, "exposureEv": 0.0,
+      "halationStrength": 0.42, "gateWeave": 0.25, "filmGauge": "Super35_3Perf",
+      "printStock": "Kodak2383_D65"
+    }},
+    {"id": "gaffer", "kind": "gaffer.rig", "name": "Rembrandt Storm Key", "values": {
+      "subject": "hero", "portraitPreset": "Rembrandt", "keyLux": 180, "targetRatio": 4.0, "ceilingLux": 260
+    }},
+    {"id": "floppy", "kind": "gaffer.negative_fill", "name": "8x8 Solid Duvetyne", "values": {
+      "rig": "gaffer", "widthM": 2.4, "heightM": 2.4, "distanceM": 1.1, "reflectance": 0.03
+    }},
+    {"id": "grade", "kind": "di.power_window", "name": "Hero Face Window", "values": {
+      "subject": "hero", "centerX": 0.5, "centerY": 0.5, "radius": 0.28, "softness": 0.30,
+      "exposureOffsetEv": 0.45, "saturation": 1.08
+    }},
+    {"id": "director", "kind": "director.editorial", "name": "Multi-Cam Editorial", "values": {
+      "minShotSec": 1.2, "lineOfActionAxisDeg": 15, "paceTension": 0.65
+    }},
+    {"id": "mood", "kind": "show.intent", "name": "Superstorm Dread", "values": {
+      "intentName": "SuperstormDread", "blend01": 0.85, "blendDurationSec": 1.5
+    }},
+    {"id": "mpc", "kind": "show.mpc_goal", "name": "Key Dimmer Pre-Adapt", "values": {
+      "targetParam": "LightingKeyDimmer01", "targetValue": 0.65, "lookaheadSec": 1.2,
+      "smoothnessWeight": 1.5, "startTimeSec": 2.0
+    }},
+    {"id": "guard_ev", "kind": "show.stl_spec", "name": "Exposure Corridor Spec", "values": {
+      "signalParam": "CameraExposureBiasEv", "lowerBound": -2.5, "upperBound": 2.5, "dwellSec": 0.25
+    }},
+    {"id": "storm", "kind": "world.weather_front", "name": "Coastal Squall", "values": {
+      "windSpeedMps": 18.0, "cloudCover01": 0.90, "rainRateMmHr": 22.0,
+      "fogRegime": "AdvectionSeaFog", "shelterWindbreakHeightM": 3.5, "positionCm": [500, 120, 0]
+    }},
+    {"id": "channel", "kind": "world.hydrology", "name": "Storm Spillway", "values": {
+      "dischargeM3S": 24.0, "channelWidthM": 8.0, "obstacleRadiusM": 1.4, "positionCm": [650, 260, 0]
+    }},
+    {"id": "bulkhead", "kind": "world.decay_zone", "name": "Salt-Corroded Bulkhead", "values": {
+      "mechanismId": 0, "ageYears": 15.0, "moisture01": 0.78, "radiusM": 2.5,
+      "ageRateYearsPerSec": 0.5, "salinity01": 0.65, "positionCm": [520, 180, 0]
+    }},
+    {"id": "livelink", "kind": "vp.livelink", "name": "StageCraft LiveLink", "values": {
+      "fps": 29.97, "dropFrame": true, "sacnUniverse": 1, "previewMode": "FinalPixel",
+      "startHour": 1, "startMinute": 0, "startSecond": 0, "startFrame": 0
+    }}
+  ]
+}

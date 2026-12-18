@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "contact_solver_iterations": 6,
+  "muscle_bulge_gain": 1.12,
+  "tendon_ridge_gain": 0.92,
+  "bone_slide_mobility_gain": 0.95,
+  "min_dermis_clearance_cm": 0.28
+}

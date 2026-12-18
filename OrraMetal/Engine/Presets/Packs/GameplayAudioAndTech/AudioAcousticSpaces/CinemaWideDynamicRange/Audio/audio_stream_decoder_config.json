@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_streaming_voices": 32,
+  "resident_head_duration_ms": 120,
+  "spsc_ring_blocks": 32
+}

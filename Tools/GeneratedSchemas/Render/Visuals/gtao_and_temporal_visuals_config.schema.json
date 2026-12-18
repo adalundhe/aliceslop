@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Visuals/gtao_and_temporal_visuals_config.schema.json",
+  "title": "GtaoAndTemporalVisualsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Visuals/gtao_and_temporal_visuals_config.json (source: OrraMetal/Engine/Render/Visuals/GtaoAndTemporalVisuals.hpp:62)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cloud_altitude_cm",
+    "cloud_extent_cm",
+    "contact_bias_cm",
+    "contact_ray_length_cm",
+    "contact_shadow_steps",
+    "contact_strength",
+    "contact_thickness_cm",
+    "default_enabled",
+    "enable_bent_normals",
+    "enable_cloud_god_rays",
+    "enable_contact_micro_shadows",
+    "enable_multi_bounce",
+    "enable_reactive_tsr",
+    "far_plane_cm",
+    "fog_anisotropy_g",
+    "fog_base_density_m",
+    "fog_height_falloff_m",
+    "froxel_dim_x",
+    "froxel_dim_y",
+    "froxel_dim_z",
+    "froxel_far_cm",
+    "froxel_near_cm",
+    "gtao_falloff_range",
+    "gtao_slices",
+    "gtao_steps_per_side",
+    "gtao_world_radius_cm",
+    "half_res_gtao",
+    "near_plane_cm",
+    "schema_version",
+    "tsr_base_history_weight",
+    "tsr_motion_reject_scale",
+    "tsr_reactive_suppression",
+    "tsr_variance_gamma"
+  ],
+  "properties": {
+    "cloud_altitude_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 100000000.0,
+      "default": 12000.0
+    },
+    "cloud_extent_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 100000000.0,
+      "default": 20000.0
+    },
+    "contact_bias_cm": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 1000.0,
+      "default": 0.4
+    },
+    "contact_ray_length_cm": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 10000.0,
+      "default": 18.0
+    },
+    "contact_shadow_steps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 4
+    },
+    "contact_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "contact_thickness_cm": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10000.0,
+      "default": 8.0
+    },
+    "default_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_bent_normals": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_cloud_god_rays": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_contact_micro_shadows": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_multi_bounce": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_reactive_tsr": {
+      "type": "boolean",
+      "default": true
+    },
+    "far_plane_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 1000000000.0,
+      "default": 100000.0
+    },
+    "fog_anisotropy_g": {
+      "type": "number",
+      "minimum": -0.99,
+      "maximum": 0.99,
+      "default": 0.72
+    },
+    "fog_base_density_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.018
+    },
+    "fog_height_falloff_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.04
+    },
+    "froxel_dim_x": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2048,
+      "default": 128
+    },
+    "froxel_dim_y": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2048,
+      "default": 72
+    },
+    "froxel_dim_z": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2048,
+      "default": 64
+    },
+    "froxel_far_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 100000000.0,
+      "default": 8000.0
+    },
+    "froxel_near_cm": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 100000.0,
+      "default": 20.0
+    },
+    "gtao_falloff_range": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10.0,
+      "default": 0.4
+    },
+    "gtao_slices": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 2
+    },
+    "gtao_steps_per_side": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 3
+    },
+    "gtao_world_radius_cm": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 100000.0,
+      "default": 48.0
+    },
+    "half_res_gtao": {
+      "type": "boolean",
+      "default": true
+    },
+    "near_plane_cm": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100000.0,
+      "default": 2.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "tsr_base_history_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.99,
+      "default": 0.9
+    },
+    "tsr_motion_reject_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 16.0,
+      "default": 0.12
+    },
+    "tsr_reactive_suppression": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.92
+    },
+    "tsr_variance_gamma": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 16.0,
+      "default": 1.25
+    }
+  }
+}

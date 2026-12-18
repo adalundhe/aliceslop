@@ -1,0 +1,567 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Fluids/Frontier/apic_flip_liquid_config.schema.json",
+  "title": "ApicFlipLiquidConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Fluids/Frontier/apic_flip_liquid_config.json (source: OrraMetal/Engine/Physics/Fluids/Frontier/ApicFlipLiquid.hpp:114)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adhesion_range_dx",
+    "ambient_pressure_pa",
+    "beer_lambert_abs_b",
+    "beer_lambert_abs_g",
+    "beer_lambert_abs_r",
+    "bilateral_depth_sigma_m",
+    "boundary_friction",
+    "boundary_margin_cells",
+    "bubble_buoyancy_scale",
+    "cavitation_collapse_gain",
+    "color_grad_threshold",
+    "curvature_flow_dt",
+    "curvature_smooth_iterations",
+    "cut_cell_min_theta",
+    "density_correction_k",
+    "enable_cavitation",
+    "flip_blend",
+    "fluid_temperature_c",
+    "foam_lifetime_s",
+    "ghost_air_min_theta",
+    "gravity_mps2",
+    "grid_dim_x",
+    "grid_dim_y",
+    "grid_dim_z",
+    "grid_dx_m",
+    "honey_absorption_g",
+    "honey_absorption_r",
+    "honey_adhesion_strength",
+    "honey_contact_angle_deg",
+    "honey_density_kg_m3",
+    "honey_drag_coeff",
+    "honey_surface_tension_npm",
+    "honey_viscosity_m2_s",
+    "ihmsen_vorticity_threshold",
+    "ihmsen_weber_threshold",
+    "max_colliders",
+    "max_deposit_events_per_step",
+    "max_particles",
+    "max_phases",
+    "max_secondary_particles",
+    "max_substep_speed_mps",
+    "mgpcg_levels",
+    "mgpcg_max_iterations",
+    "mgpcg_tolerance",
+    "mud_absorption_g",
+    "mud_absorption_r",
+    "mud_adhesion_strength",
+    "mud_contact_angle_deg",
+    "mud_density_kg_m3",
+    "mud_drag_coeff",
+    "mud_surface_tension_npm",
+    "mud_viscosity_m2_s",
+    "oil_absorption_g",
+    "oil_absorption_r",
+    "oil_adhesion_strength",
+    "oil_contact_angle_deg",
+    "oil_density_kg_m3",
+    "oil_drag_coeff",
+    "oil_surface_tension_npm",
+    "oil_viscosity_m2_s",
+    "particles_per_cell_ref",
+    "pressure_iterations",
+    "reference_density_kg_m3",
+    "schema_version",
+    "smooth_height",
+    "smooth_width",
+    "sor_omega",
+    "splat_particle_radius_m",
+    "spray_drag_per_s",
+    "substep_dt_s",
+    "surface_tension_scale",
+    "thickness_scale_m",
+    "use_ghost_fluid_cut_cells",
+    "use_mgpcg_pressure",
+    "velocity_damping",
+    "water_adhesion_strength",
+    "water_contact_angle_deg",
+    "water_drag_coeff",
+    "water_surface_tension_npm",
+    "water_viscosity_m2_s"
+  ],
+  "properties": {
+    "adhesion_range_dx": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 6.0,
+      "default": 2.0
+    },
+    "ambient_pressure_pa": {
+      "type": "number",
+      "minimum": 1000.0,
+      "maximum": 10000000.0,
+      "default": 101325.0
+    },
+    "beer_lambert_abs_b": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.045
+    },
+    "beer_lambert_abs_g": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.12
+    },
+    "beer_lambert_abs_r": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.45
+    },
+    "bilateral_depth_sigma_m": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 5.0,
+      "default": 0.09
+    },
+    "boundary_friction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.15
+    },
+    "boundary_margin_cells": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "default": 2
+    },
+    "bubble_buoyancy_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.65
+    },
+    "cavitation_collapse_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "color_grad_threshold": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 10.0,
+      "default": 0.15
+    },
+    "curvature_flow_dt": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 0.5,
+      "default": 0.42
+    },
+    "curvature_smooth_iterations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 512,
+      "default": 20
+    },
+    "cut_cell_min_theta": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.02
+    },
+    "density_correction_k": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.45
+    },
+    "enable_cavitation": {
+      "type": "boolean",
+      "default": true
+    },
+    "flip_blend": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "fluid_temperature_c": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 120.0,
+      "default": 20.0
+    },
+    "foam_lifetime_s": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 60.0,
+      "default": 2.5
+    },
+    "ghost_air_min_theta": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.05
+    },
+    "gravity_mps2": {
+      "type": "number",
+      "minimum": -50.0,
+      "maximum": 50.0,
+      "default": -9.80665
+    },
+    "grid_dim_x": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 4096,
+      "default": 64
+    },
+    "grid_dim_y": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 4096,
+      "default": 64
+    },
+    "grid_dim_z": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 4096,
+      "default": 64
+    },
+    "grid_dx_m": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 2.0,
+      "default": 0.06
+    },
+    "honey_absorption_g": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "default": 3.8
+    },
+    "honey_absorption_r": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "default": 1.6
+    },
+    "honey_adhesion_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 0.63
+    },
+    "honey_contact_angle_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 180.0,
+      "default": 41.409622
+    },
+    "honey_density_kg_m3": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 3000.0,
+      "default": 1420.0
+    },
+    "honey_drag_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 2.4
+    },
+    "honey_surface_tension_npm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.065
+    },
+    "honey_viscosity_m2_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.006
+    },
+    "ihmsen_vorticity_threshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10000.0,
+      "default": 8.0
+    },
+    "ihmsen_weber_threshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10000.0,
+      "default": 12.0
+    },
+    "max_colliders": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 32
+    },
+    "max_deposit_events_per_step": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 131072,
+      "default": 4096
+    },
+    "max_particles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 134217728,
+      "default": 65536
+    },
+    "max_phases": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 16
+    },
+    "max_secondary_particles": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1048576,
+      "default": 32768
+    },
+    "max_substep_speed_mps": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 200.0,
+      "default": 18.0
+    },
+    "mgpcg_levels": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4,
+      "default": 4
+    },
+    "mgpcg_max_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 8
+    },
+    "mgpcg_tolerance": {
+      "type": "number",
+      "minimum": 1e-08,
+      "maximum": 0.1,
+      "default": 1e-05
+    },
+    "mud_absorption_g": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "default": 8
+    },
+    "mud_absorption_r": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "default": 6.5
+    },
+    "mud_adhesion_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 0.49
+    },
+    "mud_contact_angle_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 180.0,
+      "default": 56.632987
+    },
+    "mud_density_kg_m3": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 4000.0,
+      "default": 1650.0
+    },
+    "mud_drag_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 2.8
+    },
+    "mud_surface_tension_npm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.055
+    },
+    "mud_viscosity_m2_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.012
+    },
+    "oil_absorption_g": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "default": 3.1
+    },
+    "oil_absorption_r": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "default": 2.2
+    },
+    "oil_adhesion_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 0.175
+    },
+    "oil_contact_angle_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 180.0,
+      "default": 104.477512
+    },
+    "oil_density_kg_m3": {
+      "type": "number",
+      "minimum": 400.0,
+      "maximum": 2000.0,
+      "default": 860.0
+    },
+    "oil_drag_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 1.25
+    },
+    "oil_surface_tension_npm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.032
+    },
+    "oil_viscosity_m2_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 4e-05
+    },
+    "particles_per_cell_ref": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 64.0,
+      "default": 8.0
+    },
+    "pressure_iterations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096,
+      "default": 12
+    },
+    "reference_density_kg_m3": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 20000.0,
+      "default": 1000.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "smooth_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "default": 512
+    },
+    "smooth_width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "default": 512
+    },
+    "sor_omega": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.95,
+      "default": 1.55
+    },
+    "splat_particle_radius_m": {
+      "type": "number",
+      "minimum": 0.002,
+      "maximum": 1.0,
+      "default": 0.045
+    },
+    "spray_drag_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.45
+    },
+    "substep_dt_s": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.05,
+      "default": 0.004
+    },
+    "surface_tension_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 1.0
+    },
+    "thickness_scale_m": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 2.0,
+      "default": 0.035
+    },
+    "use_ghost_fluid_cut_cells": {
+      "type": "boolean",
+      "default": true
+    },
+    "use_mgpcg_pressure": {
+      "type": "boolean",
+      "default": true
+    },
+    "velocity_damping": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.0,
+      "default": 0.999
+    },
+    "water_adhesion_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 0.35
+    },
+    "water_contact_angle_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 180.0,
+      "default": 65.0
+    },
+    "water_drag_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 1
+    },
+    "water_surface_tension_npm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.0728
+    },
+    "water_viscosity_m2_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1e-06
+    }
+  }
+}

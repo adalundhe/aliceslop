@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/MicroFourThirds_StreetDoc",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "Micro Four Thirds 17mm Street Doc",
+  "summary": "Agile 17.3x13.0mm Micro Four Thirds reportage setup with 17mm f/2.8 lens (34mm equivalent), deep zone-focused field depth, fast auto-exposure adaptation, and crisp handheld agility.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "mft",
+    "micro-four-thirds",
+    "street",
+    "documentary",
+    "deep-dof"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "very low (7px tight CoC, halation off)",
+    "memory_impact": "negligible",
+    "notes": "Keeps background environment legible during fast urban exploration and grounded documentary capture."
+  }
+}

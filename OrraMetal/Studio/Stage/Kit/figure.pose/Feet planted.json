@@ -1,0 +1,8 @@
+{
+  "kind": "figure.pose",
+  "name": "Feet planted",
+  "values": {
+    "leftFootContact": true,
+    "rightFootContact": true
+  }
+}

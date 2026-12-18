@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "initial_entity_capacity": 65536,
+  "initial_component_pool_capacity": 65536,
+  "initial_bindings_capacity": 512,
+  "revision_batch_size": 16384
+}

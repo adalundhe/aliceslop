@@ -1,0 +1,3 @@
+module OrraStudioOverlay {
+    header "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraStudioOverlay.build/include/OrraStudioOverlay-Swift.h"
+}

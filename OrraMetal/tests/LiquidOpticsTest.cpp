@@ -1,5 +1,5 @@
-#include "Lighting/Rays/LiquidOptics.hpp"
-#include "Lighting/Rays/Media.h"
+#include "Game/Lighting/Rays/LiquidOptics.hpp"
+#include "Game/Lighting/Rays/Media.h"
 #include <array>
 #include <cstdio>
 #include <stdexcept>
@@ -8,7 +8,7 @@
 
 namespace q = orra::lighting::refraction;
 namespace p = orra::physics::liquids;
-namespace m = orra::resources::LiquidMaterial;
+namespace m = engine::physics::thermo::catalog;
 void require( bool ok, const char* reason ) {
 	if ( !ok )
 		throw std::logic_error( reason );

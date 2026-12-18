@@ -1,5 +1,5 @@
-#include "Physics/District.hpp"
-#include "Physics/Rigid.hpp"
+#include "Game/Physics/District.hpp"
+#include "Game/Physics/Rigid.hpp"
 #include "Resources/Generated/ChoirAccess.hpp"
 #include <algorithm>
 #include <array>

@@ -1,5 +1,5 @@
 // Build with -IOrraMetal and OrraMetal/City.cpp from the project root.
-#include "Visibility/Skyline.hpp"
+#include "Game/Visibility/Skyline.hpp"
 #include <bit>
 #include <cassert>
 #include <cstdio>

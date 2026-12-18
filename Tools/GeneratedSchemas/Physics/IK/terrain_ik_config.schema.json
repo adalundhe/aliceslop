@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/IK/terrain_ik_config.schema.json",
+  "title": "TerrainIkConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/IK/terrain_ik_config.json (source: OrraMetal/Engine/Physics/IK/TerrainIK.hpp:467)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "com_balance_gain",
+    "foot_smooth_speed",
+    "lookahead_time_s",
+    "max_pelvis_drop_cm",
+    "max_pelvis_tilt_rad",
+    "pelvis_smooth_speed",
+    "probe_above_cm",
+    "probe_below_cm",
+    "schema_version"
+  ],
+  "properties": {
+    "com_balance_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "foot_smooth_speed": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 200.0,
+      "default": 22.0
+    },
+    "lookahead_time_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.14
+    },
+    "max_pelvis_drop_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0,
+      "default": 42.0
+    },
+    "max_pelvis_tilt_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "default": 0.32
+    },
+    "pelvis_smooth_speed": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 200.0,
+      "default": 14.0
+    },
+    "probe_above_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "default": 55.0
+    },
+    "probe_below_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "default": 70.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "render_width": 1920,
+  "render_height": 1080,
+  "hdr_format_fp16": true,
+  "enable_view_dependent_streaming": true,
+  "enable_gpu_visibility": true,
+  "enable_async_compute_prepass": true,
+  "enable_shadows": true,
+  "enable_gi_and_reflections": true,
+  "enable_atmosphere_and_clouds": true,
+  "enable_coupled_oit_vfx": true,
+  "enable_cinema_optics": true,
+  "enable_taa_and_upscale": true,
+  "enable_hdr_grading_and_scopes": true,
+  "enable_ui_overlay": true,
+  "enable_transient_heap_aliasing": true,
+  "aot_metallib_path": "Saved/OrraMetal/Engine.metallib",
+  "binary_archive_path": "Saved/OrraMetal/EnginePso.metalarchive",
+  "max_custom_passes": 32
+}

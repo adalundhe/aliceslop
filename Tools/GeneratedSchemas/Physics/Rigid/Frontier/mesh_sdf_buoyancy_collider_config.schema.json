@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Rigid/Frontier/mesh_sdf_buoyancy_collider_config.schema.json",
+  "title": "MeshSdfBuoyancyColliderConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Rigid/Frontier/mesh_sdf_buoyancy_collider_config.json (source: OrraMetal/Engine/Physics/Rigid/Frontier/MeshSdfBuoyancyCollider.hpp:60)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "added_mass_coeff",
+    "angular_drag_coeff",
+    "bvh_traversal_stack_depth",
+    "concave_height_epsilon_m",
+    "enable_active_edge_clamping",
+    "flat_edge_cos_threshold",
+    "fluid_density_kg_m3",
+    "gravity_mps2",
+    "linear_viscous_drag",
+    "max_mesh_contacts",
+    "max_sdf_contacts",
+    "max_triangles_per_bvh_leaf",
+    "normal_drag_coeff",
+    "schema_version",
+    "sdf_contact_margin_m",
+    "sdf_normal_merge_cos",
+    "skin_friction_coeff",
+    "suction_drag_coeff"
+  ],
+  "properties": {
+    "added_mass_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 0.5
+    },
+    "angular_drag_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 0.4
+    },
+    "bvh_traversal_stack_depth": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "default": 64
+    },
+    "concave_height_epsilon_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1e-05
+    },
+    "enable_active_edge_clamping": {
+      "type": "boolean",
+      "default": true
+    },
+    "flat_edge_cos_threshold": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.0,
+      "default": 0.9995
+    },
+    "fluid_density_kg_m3": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100000.0,
+      "default": 1000.0
+    },
+    "gravity_mps2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 9.80665
+    },
+    "linear_viscous_drag": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 0.35
+    },
+    "max_mesh_contacts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 8
+    },
+    "max_sdf_contacts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 8
+    },
+    "max_triangles_per_bvh_leaf": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 4
+    },
+    "normal_drag_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 1.05
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sdf_contact_margin_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.002
+    },
+    "sdf_normal_merge_cos": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "default": 0.92
+    },
+    "skin_friction_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 0.08
+    },
+    "suction_drag_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 0.45
+    }
+  }
+}

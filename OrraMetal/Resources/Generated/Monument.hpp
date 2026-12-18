@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Monument.orr  1b7c0c051c9d7ce18f20cd322eae1bd44f1e25955567961739281e5e62e3a622
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::Monument {
 struct Data {

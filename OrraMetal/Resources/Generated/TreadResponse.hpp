@@ -1,6 +1,6 @@
 #pragma once
 // Compiled TreadResponse.orr  51d6440d276020d9f06e5927a8f870eec437450f2c3340f86b695ca2c0d080ad
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::TreadResponse {
 struct Data {
     float stepCm;

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "full_frame_36x24",
+    "width_mm": 36.0,
+    "height_mm": 24.0,
+    "dynamic_range_stops": 16.0,
+    "shutter_readout_mode": "global"
+  },
+  "optics": {
+    "focal_length_mm": 35.0,
+    "min_focal_mm": 35.0,
+    "max_focal_mm": 35.0,
+    "focus_distance_m": 2.2,
+    "focus_breathing_strength": 0.05,
+    "aperture_fstop": 1.27,
+    "optical_transmission": 0.96,
+    "iris_blade_count": 9,
+    "iris_blade_curvature": 0.65,
+    "distortion_k1": -0.004,
+    "abbe_number_vd": 92.0,
+    "lateral_ca_strength": 0.06,
+    "longitudinal_ca_strength": 0.04,
+    "natural_vignette_strength": 0.45,
+    "mechanical_vignette_strength": 0.15,
+    "shutter_angle_deg": 180.0,
+    "iso": 800.0
+  },
+  "autofocus": {
+    "max_speed_diopters_per_sec": 7.5,
+    "natural_omega": 18.0,
+    "damping_ratio": 1.05,
+    "contrast_hunt_amp": 0.004
+  }
+}

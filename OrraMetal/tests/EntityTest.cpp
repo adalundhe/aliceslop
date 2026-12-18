@@ -1,14 +1,62 @@
-#include "Entity.hpp"
-#include "Jobs.hpp"
+#include "Engine/Core/Entity.hpp"
+#include "Engine/Core/Jobs.hpp"
+#include "Engine/Materials/MaterialTraits.hpp"
 #include "Resources/Generated/Follow.hpp"
-#include "Graph/Generated/EffortExpression.hpp"
-#include <fstream>
+#include "Game/Graphs/Generated/EffortExpression.hpp"
+#include <array>
+#include <atomic>
+#include <cassert>
+#include <chrono>
 #include <cstdio>
+#include <cstdlib>
+#include <fstream>
+#include <memory>
+#include <new>
 #include <random>
 #include <stdexcept>
-#include <array>
-#include <cassert>
-using namespace orra;
+#include <thread>
+
+namespace {
+std::atomic<uint64_t> gAllocCalls{ 0 };
+}
+
+void* operator new( std::size_t size ) {
+	gAllocCalls.fetch_add( 1, std::memory_order_relaxed );
+	if ( void* p = std::malloc( size ? size : 1u ) )
+		return p;
+	throw std::bad_alloc();
+}
+
+void* operator new( std::size_t size, std::align_val_t al ) {
+	gAllocCalls.fetch_add( 1, std::memory_order_relaxed );
+	const std::size_t align = std::max<std::size_t>( static_cast<std::size_t>( al ), sizeof( void* ) );
+	void* p = nullptr;
+	if ( ::posix_memalign( &p, align, size ? size : 1u ) == 0 && p != nullptr )
+		return p;
+	throw std::bad_alloc();
+}
+
+void operator delete( void* p ) noexcept {
+	std::free( p );
+}
+
+void operator delete( void* p, std::size_t ) noexcept {
+	std::free( p );
+}
+
+void operator delete( void* p, std::align_val_t ) noexcept {
+	std::free( p );
+}
+
+void operator delete( void* p, std::size_t, std::align_val_t ) noexcept {
+	std::free( p );
+}
+
+namespace fx = engine::fx;
+namespace jobs = engine::jobs;
+using engine::core::Instance;
+using engine::core::Uuid;
+using namespace engine::ecs;
 enum class Problem { Cold };
 struct Climate {
 	int heat;
@@ -257,7 +305,7 @@ void workers() {
 	assert( total == 4096 );
 }
 void blending() {
-	using namespace graph::EffortExpression;
+	using namespace orra::graph::EffortExpression;
 	Inputs inputs{ .2f, .3f, .1f, .31f, .4f, .3f, .07f, .1f, .5f, .72f, .94f };
 	State state;
 	auto rest = evaluate( inputs, state );
@@ -277,6 +325,362 @@ void blending() {
 	assert( state.set( Event::carry, 0 ) && state.advance( .3f ) );
 	assert( !state.advance( 1000 ) && evaluate( inputs, state ).resolve == rest.resolve );
 }
+void require( bool ok, const char* msg ) {
+	if ( !ok )
+		throw std::logic_error( msg );
+}
+
+// ============================================================================
+// Negative Control 1: Bug B3 (Stale Trait Bits on Registry::remove<T>)
+//                     + Compact fx::Result & Flat fx::all Verification
+// ============================================================================
+struct TraitShared {};
+struct TraitAlpha {};
+struct TraitBeta {};
+struct TraitSolo {};
+
+struct CompSolo {
+	using Traits = TraitsList<TraitSolo>;
+	int v = 0;
+};
+struct CompA {
+	using Traits = TraitsList<TraitShared, TraitAlpha>;
+	int v = 0;
+};
+struct CompB {
+	using Traits = TraitsList<TraitShared, TraitBeta>;
+	int v = 0;
+};
+struct CompPlain {
+	int v = 0;
+};
+
+void traitRemovalAndEffectsNegativeControl() {
+	static_assert( std::is_trivially_copyable_v<fx::Result<float, int>> );
+	static_assert( std::is_trivially_destructible_v<fx::Result<float, int>> );
+	static_assert( sizeof( fx::Result<float, int> ) == 8 );
+	static_assert( std::is_trivially_copyable_v<fx::Result<int, fx::Never>> );
+	static_assert( sizeof( storage::Bitmask ) == 32 );
+	static_assert( sizeof( jobs::JobHandle ) == sizeof( void* ) );
+
+	// Move-only Result<std::unique_ptr<int>, int> support.
+	auto moveRes = fx::Result<std::unique_ptr<int>, int>::success( std::make_unique<int>( 77 ) );
+	require( bool( moveRes ) && *moveRes.value() == 77, "Move-only fx::Result value failed" );
+	auto movedOut = std::move( moveRes ).value();
+	require( movedOut && *movedOut == 77, "Move-only fx::Result extraction failed" );
+
+	// Flat fx::all with 4 heterogeneous effects including non-assignable Reading { const int x; }.
+	int visited = 0;
+	auto e1 = fx::defer<int, Problem, Climate>(
+		[]( const Climate& c ) { return fx::Result<int, Problem>::success( c.heat + 1 ); } );
+	auto e2 = fx::defer<Reading, Problem, Climate>(
+		[]( const Climate& c ) { return fx::Result<Reading, Problem>::success( { c.heat * 3 } ); } );
+	auto e3 = fx::defer<float, Problem, Climate>( [&]( const Climate& c ) {
+		++visited;
+		return fx::Result<float, Problem>::success( float( c.heat ) * 0.5f );
+	} );
+	auto e4 = fx::defer<int, Problem, Climate>(
+		[]( const Climate& c ) { return fx::Result<int, Problem>::success( c.heat - 2 ); } );
+	auto joined = fx::all( std::move( e1 ), std::move( e2 ), std::move( e3 ), std::move( e4 ) );
+	const auto allOk = joined.run( Climate{ 10 } );
+	require( bool( allOk ) && std::get<0>( allOk.value() ) == 11 && std::get<1>( allOk.value() ).x == 30 &&
+				 std::get<2>( allOk.value() ) == 5.f && std::get<3>( allOk.value() ) == 8 && visited == 1,
+			 "Flat fx::all evaluation mismatch" );
+
+	// Short-circuit negative control on flat fx::all.
+	int afterFailVisited = 0;
+	auto badAll = fx::all( fx::succeed<Problem, Climate>( 1 ), fx::fail<int, Climate>( Problem::Cold ),
+						   fx::defer<int, Problem, Climate>( [&]( const Climate& ) {
+							   ++afterFailVisited;
+							   return fx::Result<int, Problem>::success( 99 );
+						   } ) );
+	const auto badRes = badAll.run( Climate{ 5 } );
+	require( !badRes && badRes.error() == Problem::Cold && afterFailVisited == 0,
+			 "Flat fx::all failed to short-circuit on error" );
+
+	// Bug B3 Negative Control A: single component with trait -> remove clears trait immediately.
+	Registry w;
+	const Entity eSolo = w.create();
+	require( w.attach( eSolo, CompSolo{ 1 } ), "attach CompSolo failed" );
+	require( w.hasTrait<TraitSolo>( eSolo ), "hasTrait<TraitSolo> should be true after attach" );
+	require( w.remove<CompSolo>( eSolo ), "remove<CompSolo> failed" );
+	require( !w.hasTrait<TraitSolo>( eSolo ), "Bug B3: stale TraitSolo remained true after remove" );
+
+	// Bug B3 Negative Control B: two components sharing TraitShared.
+	const Entity eOverlap = w.create();
+	require( w.attach( eOverlap, CompA{ 10 } ), "attach CompA failed" );
+	require( w.attach( eOverlap, CompB{ 20 } ), "attach CompB failed" );
+	require( w.attach( eOverlap, CompPlain{ 30 } ), "attach CompPlain failed" );
+	require( w.hasTrait<TraitShared>( eOverlap ) && w.hasTrait<TraitAlpha>( eOverlap ) &&
+				 w.hasTrait<TraitBeta>( eOverlap ),
+			 "All overlapping traits must be present" );
+
+	// Removing trait-less component must preserve all traits.
+	require( w.remove<CompPlain>( eOverlap ), "remove<CompPlain> failed" );
+	require( w.hasTrait<TraitShared>( eOverlap ) && w.hasTrait<TraitAlpha>( eOverlap ) &&
+				 w.hasTrait<TraitBeta>( eOverlap ),
+			 "Removing plain component corrupted traits" );
+
+	// Removing CompA must clear TraitAlpha while KEEPING TraitShared (still owned by CompB) & TraitBeta.
+	require( w.remove<CompA>( eOverlap ), "remove<CompA> failed" );
+	require( !w.hasTrait<TraitAlpha>( eOverlap ), "Bug B3: TraitAlpha stayed true after removing CompA" );
+	require( w.hasTrait<TraitShared>( eOverlap ),
+			 "TraitShared cleared prematurely while CompB still attached" );
+	require( w.hasTrait<TraitBeta>( eOverlap ), "TraitBeta cleared prematurely while CompB still attached" );
+
+	// Removing CompB must now clear BOTH TraitShared and TraitBeta.
+	require( w.remove<CompB>( eOverlap ), "remove<CompB> failed" );
+	require( !w.hasTrait<TraitShared>( eOverlap ), "Bug B3: TraitShared stayed true after last owner removed" );
+	require( !w.hasTrait<TraitBeta>( eOverlap ), "Bug B3: TraitBeta stayed true after removing CompB" );
+
+	// Clone isolation check after trait removal.
+	require( w.attach( eOverlap, CompA{ 5 } ), "re-attach CompA failed" );
+	Registry snap = w;
+	require( w.remove<CompA>( eOverlap ), "remove<CompA> on original failed" );
+	require( !w.hasTrait<TraitShared>( eOverlap ) && snap.hasTrait<TraitShared>( eOverlap ) &&
+				 snap.hasTrait<TraitAlpha>( eOverlap ),
+			 "Trait removal on original must not mutate cloned Registry" );
+
+	// MaterialTraits constexpr LUT parity sanity check.
+	using namespace engine::materials;
+	require( engine::materials::detail::stockBaseline( StockWhin ).densityKgM3 == 2910.f &&
+				 engine::materials::detail::stockBaseline( StockTarBlock ).densityKgM3 == 780.f &&
+				 engine::materials::detail::stockBaseline( StockWoodBlock ).densityKgM3 == 640.f &&
+				 engine::materials::detail::stockBaseline( StockIron ).metallic == 0.92f &&
+				 engine::materials::detail::stockBaseline( StockStable ).densityKgM3 == 1180.f &&
+				 engine::materials::detail::stockBaseline( 999u ).densityKgM3 ==
+					 engine::materials::detail::stockBaseline( StockDust ).densityKgM3,
+			 "MaterialTraits constexpr LUT mismatch" );
+}
+
+// ============================================================================
+// Negative Control 2: Bug B1 & Unified 18-Core Jobs.hpp Stress + Microbench
+// ============================================================================
+struct JobsBenchResult {
+	size_t workers = 0;
+	size_t superCores = 0;
+	double parallelForUs = 0.0;
+	double schedulerWaveUs = 0.0;
+};
+
+JobsBenchResult jobsStressAndMicrobench() {
+	using Clock = std::chrono::steady_clock;
+
+	const size_t teamSize = jobs::workerCount();
+	const size_t superSize = jobs::superCoreCount();
+	auto& sched = jobs::globalScheduler();
+	require( teamSize >= 1 && teamSize == sched.workerCount(), "Worker count mismatch" );
+	require( jobs::currentWorkerIndex() == jobs::kExternalWorker,
+			 "Expected kExternalWorker outside parallel region" );
+
+	// Warm up unified WorkerTeam threads and lock-free slabs before measuring zero-alloc hot loops.
+	std::array<uint64_t, 512> buf{};
+	const size_t fanout = std::min<size_t>( teamSize, 32 );
+	std::array<jobs::JobHandle, 32> handles{};
+	std::array<uint64_t, 32> slotOut{};
+	for ( int warmPass = 0; warmPass < 4; ++warmPass ) {
+		require( jobs::parallelFor( buf.size(), 16, [&]( size_t i ) { buf[i] = i; } ),
+				 "Warmup parallelFor failed" );
+		for ( size_t j = 0; j < fanout; ++j )
+			handles[j] = sched.submit( [dst = &slotOut[j], j]() noexcept { *dst = j; } );
+		sched.wait( sched.whenAll( std::span<const jobs::JobHandle>( handles.data(), fanout ) ) );
+		for ( size_t j = 0; j < fanout; ++j )
+			handles[j].reset();
+	}
+
+	// 1. 10,000 rapid parallelFor waves across ALL hw OS threads + zero-alloc verification.
+	constexpr size_t kParallelWaves = 10000;
+	std::atomic<bool> badWorkerIdx{ false };
+	const uint64_t parAllocsBefore = gAllocCalls.load( std::memory_order_relaxed );
+	const auto tp0 = Clock::now();
+	for ( size_t w = 0; w < kParallelWaves; ++w ) {
+		const bool ok = jobs::parallelFor( buf.size(), 16, [&]( size_t i ) {
+			const int wid = jobs::currentWorkerIndex();
+			if ( wid < 0 || size_t( wid ) >= teamSize )
+				badWorkerIdx.store( true, std::memory_order_relaxed );
+			buf[i] = uint64_t( w ) + uint64_t( i );
+		} );
+		require( ok, "parallelFor wave unexpectedly cancelled" );
+		uint64_t sum = 0;
+		for ( uint64_t v : buf )
+			sum += v;
+		const uint64_t expected = uint64_t( buf.size() ) * uint64_t( w ) +
+								  ( uint64_t( buf.size() ) * uint64_t( buf.size() - 1 ) ) / 2ull;
+		require( sum == expected, "parallelFor deterministic sum mismatch" );
+	}
+	const auto tp1 = Clock::now();
+	const uint64_t parAllocs = gAllocCalls.load( std::memory_order_relaxed ) - parAllocsBefore;
+	require( !badWorkerIdx.load( std::memory_order_relaxed ), "Invalid currentWorkerIndex inside parallelFor" );
+	require( parAllocs == 0u, "parallelFor hot loop allocated on heap" );
+	require( jobs::currentWorkerIndex() == jobs::kExternalWorker,
+			 "currentWorkerIndex not restored after parallelFor" );
+
+	// 2. Recursive nested parallelFor re-entrancy (zero deadlock, zero heap allocs).
+	std::array<uint64_t, 256> nested{};
+	const uint64_t nestedAllocsBefore = gAllocCalls.load( std::memory_order_relaxed );
+	const bool nestedOk = jobs::parallelFor( nested.size(), 8, [&]( size_t i ) {
+		uint64_t acc = 0;
+		const bool innerOk = jobs::parallelFor( 32, 4, [&]( size_t k ) { acc += uint64_t( k ); } );
+		nested[i] = innerOk ? acc : 0ull;
+	} );
+	const uint64_t nestedAllocs = gAllocCalls.load( std::memory_order_relaxed ) - nestedAllocsBefore;
+	require( nestedOk && nestedAllocs == 0u, "Recursive parallelFor failed or allocated" );
+	for ( uint64_t v : nested )
+		require( v == 496ull, "Recursive parallelFor sum mismatch" );
+
+	// 3. StopToken early-cancel test (mid-flight cancellation must terminate cleanly).
+	jobs::StopSource cancelSrc;
+	std::atomic<size_t> ranAfterStop{ 0 };
+	const bool completedAll = jobs::parallelFor(
+		16384, 32,
+		[&]( size_t i ) {
+			if ( i == 64 )
+				cancelSrc.requestStop();
+			ranAfterStop.fetch_add( 1, std::memory_order_relaxed );
+		},
+		cancelSrc.token() );
+	require( !completedAll && ranAfterStop.load( std::memory_order_relaxed ) > 0,
+			 "StopToken early cancellation failed" );
+
+	// 4. Bug B1 deep-sleep Dekker futex wake verification: pause past 200 us adaptive spin
+	// so all background workers park in Darwin os_sync_wait_on_address, then wake cleanly.
+	std::this_thread::sleep_for( std::chrono::microseconds( 600 ) );
+	require( jobs::parallelFor( buf.size(), 16, [&]( size_t i ) { buf[i] = i * 3ull; } ),
+			 "Post-futex-park parallelFor failed" );
+	require( buf[511] == 1533ull, "Post-futex-park parallelFor value mismatch" );
+
+	// 5. 10,000 rapid Scheduler::submit / whenAll / wait waves across ALL hw OS threads + zero-alloc!
+	constexpr size_t kDagWaves = 10000;
+	const uint64_t dagAllocsBefore = gAllocCalls.load( std::memory_order_relaxed );
+	const auto td0 = Clock::now();
+	for ( size_t w = 0; w < kDagWaves; ++w ) {
+		for ( size_t j = 0; j < fanout; ++j ) {
+			uint64_t* dst = &slotOut[j];
+			const uint64_t val = uint64_t( w + 1 ) * uint64_t( j + 1 );
+			handles[j] = sched.submit( [dst, val]() noexcept { *dst = val; } );
+		}
+		auto joined = sched.whenAll( std::span<const jobs::JobHandle>( handles.data(), fanout ) );
+		sched.wait( joined );
+		for ( size_t j = 0; j < fanout; ++j )
+			handles[j].reset();
+		uint64_t sum = 0;
+		for ( size_t j = 0; j < fanout; ++j )
+			sum += slotOut[j];
+		const uint64_t expected = uint64_t( w + 1 ) * ( uint64_t( fanout ) * uint64_t( fanout + 1 ) / 2ull );
+		require( sum == expected, "Scheduler DAG wave deterministic sum mismatch" );
+	}
+	const auto td1 = Clock::now();
+	const uint64_t dagAllocs = gAllocCalls.load( std::memory_order_relaxed ) - dagAllocsBefore;
+	require( dagAllocs == 0u, "Scheduler submit/whenAll/wait hot loop allocated on heap" );
+
+	const double parUs =
+		std::chrono::duration<double, std::micro>( tp1 - tp0 ).count() / double( kParallelWaves );
+	const double dagUs = std::chrono::duration<double, std::micro>( td1 - td0 ).count() / double( kDagWaves );
+	return { teamSize, superSize, parUs, dagUs };
+}
+
+// ============================================================================
+// Negative Control 3: Smallest-Pool Join O(|Rare|) Verification & Microbench
+// ============================================================================
+struct EcsBenchResult {
+	double commonNsPerEntity = 0.0;
+	double rareJoinUs = 0.0;
+	double rareNsPerMatch = 0.0;
+};
+
+EcsBenchResult smallestPoolJoinAndBench() {
+	using Clock = std::chrono::steady_clock;
+
+	struct CommonComp {
+		float x, y, z, w;
+	};
+	struct RareComp {
+		uint32_t tag;
+	};
+	struct AbsentComp {
+		uint32_t unused;
+	};
+
+	constexpr size_t kEntities = 20000;
+	constexpr size_t kStride = 625; // 20000 / 625 = 32 rare entities
+	Registry reg;
+	reg.reserve( kEntities );
+	reg.reserve<CommonComp>( kEntities );
+	reg.reserve<RareComp>( 64 );
+
+	uint64_t expectedSum = 0;
+	size_t expectedRare = 0;
+	for ( size_t i = 0; i < kEntities; ++i ) {
+		const Entity e = reg.create();
+		require( reg.attach( e, CommonComp{ float( i ), 1.f, 2.f, 3.f } ), "attach CommonComp failed" );
+		if ( ( i % kStride ) == 0 ) {
+			const uint32_t tag = uint32_t( i + 17 );
+			require( reg.attach( e, RareComp{ tag } ), "attach RareComp failed" );
+			expectedSum += uint64_t( i ) + uint64_t( tag );
+			++expectedRare;
+		}
+	}
+	require( expectedRare == 32u, "Expected 32 rare entities" );
+
+	// Verify exact match in BOTH component argument orders (<Common, Rare> and <Rare, Common>) & view<>!
+	size_t seenForward = 0, seenReverse = 0, seenView = 0, seenAbsent = 0;
+	uint64_t sumForward = 0, sumReverse = 0, sumView = 0;
+	reg.each<CommonComp, RareComp>( [&]( Entity, const CommonComp& c, const RareComp& r ) {
+		++seenForward;
+		sumForward += uint64_t( c.x ) + uint64_t( r.tag );
+	} );
+	reg.each<RareComp, CommonComp>( [&]( Entity, const RareComp& r, const CommonComp& c ) {
+		++seenReverse;
+		sumReverse += uint64_t( c.x ) + uint64_t( r.tag );
+	} );
+	reg.view<CommonComp, RareComp>( [&]( Entity, const CommonComp& c, const RareComp& r ) {
+		++seenView;
+		sumView += uint64_t( c.x ) + uint64_t( r.tag );
+	} );
+	reg.each<CommonComp, AbsentComp>( [&]( Entity, const CommonComp&, const AbsentComp& ) { ++seenAbsent; } );
+	require( seenForward == expectedRare && sumForward == expectedSum, "each<Common, Rare> mismatch" );
+	require( seenReverse == expectedRare && sumReverse == expectedSum, "each<Rare, Common> mismatch" );
+	require( seenView == expectedRare && sumView == expectedSum, "view<Common, Rare> mismatch" );
+	require( seenAbsent == 0u, "each<Common, Absent> must visit 0 entities" );
+
+	// Microbenchmark full Common scan vs smallest-pool <Common, Rare> join (zero allocs!).
+	constexpr size_t kCommonIters = 1000;
+	constexpr size_t kRareIters = 20000;
+	const uint64_t ecsAllocsBefore = gAllocCalls.load( std::memory_order_relaxed );
+
+	const auto tc0 = Clock::now();
+	uint64_t commonAcc = 0;
+	for ( size_t it = 0; it < kCommonIters; ++it ) {
+		reg.each<CommonComp>( [&]( Entity, const CommonComp& c ) { commonAcc += uint64_t( c.x ); } );
+	}
+	const auto tc1 = Clock::now();
+
+	const auto tr0 = Clock::now();
+	uint64_t rareAcc = 0;
+	for ( size_t it = 0; it < kRareIters; ++it ) {
+		reg.each<CommonComp, RareComp>(
+			[&]( Entity, const CommonComp& c, const RareComp& r ) { rareAcc += uint64_t( c.x ) + r.tag; } );
+	}
+	const auto tr1 = Clock::now();
+	const uint64_t ecsAllocs = gAllocCalls.load( std::memory_order_relaxed ) - ecsAllocsBefore;
+
+	require( ecsAllocs == 0u, "each<> iteration performed heap allocations" );
+	const uint64_t expectedCommon =
+		( uint64_t( kEntities ) * uint64_t( kEntities - 1 ) / 2ull ) * uint64_t( kCommonIters );
+	require( commonAcc == expectedCommon, "Bench each<Common> sum mismatch" );
+	require( rareAcc == expectedSum * kRareIters, "Bench each<Common, Rare> sum mismatch" );
+
+	const double commonUsPerScan =
+		std::chrono::duration<double, std::micro>( tc1 - tc0 ).count() / double( kCommonIters );
+	const double rareUsPerJoin =
+		std::chrono::duration<double, std::micro>( tr1 - tr0 ).count() / double( kRareIters );
+	// Smallest-pool join over 32/20000 entities MUST be dramatically faster than scanning all 20,000!
+	require( rareUsPerJoin * 5.0 < commonUsPerScan,
+			 "Smallest-pool join failed O(|Rare|) scaling vs full Common scan" );
+
+	return { ( commonUsPerScan * 1000.0 ) / double( kEntities ), rareUsPerJoin,
+			 ( rareUsPerJoin * 1000.0 ) / double( expectedRare ) };
+}
 } // namespace
 int main() {
 	forwarding();
@@ -285,6 +689,15 @@ int main() {
 	reserveTest();
 	workers();
 	blending();
-	puts( "Typed effect forwarding, fail-fast composition, generational storage, ORR1 corruption, isolated "
-		  "instances, 8192 parallel replies and overlapping native animation states passed" );
+	traitRemovalAndEffectsNegativeControl();
+	const auto jb = jobsStressAndMicrobench();
+	const auto eb = smallestPoolJoinAndBench();
+	std::printf(
+		"Typed effect forwarding, fail-fast composition, generational storage, ORR1 corruption, isolated "
+		"instances, 8192 parallel replies and overlapping native animation states passed\n" );
+	std::printf( "[Bench] WorkerTeam=%zu threads (%zu Super) | parallelFor=%.2f us/wave (0 allocs) | "
+				 "Scheduler=%zu-fanout=%.2f us/wave (0 allocs) | each<Common>=%.2f ns/entity | "
+				 "each<Common,Rare>=%.3f us/join (%.2f ns/match)\n",
+				 jb.workers, jb.superCores, jb.parallelForUs, std::min<size_t>( jb.workers, 32 ),
+				 jb.schedulerWaveUs, eb.commonNsPerEntity, eb.rareJoinUs, eb.rareNsPerMatch );
 }

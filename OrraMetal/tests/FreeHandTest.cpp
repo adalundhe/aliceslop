@@ -1,5 +1,5 @@
-#include "FreeHand.hpp"
-#include "PalmSeat.hpp"
+#include "Game/Characters/Garments/FreeHand.hpp"
+#include "Game/Characters/Garments/PalmSeat.hpp"
 #include <array>
 #include <cstdio>
 #include <limits>

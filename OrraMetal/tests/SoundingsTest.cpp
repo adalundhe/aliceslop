@@ -1,7 +1,7 @@
 // Independently reconstruct the repeating sections from actual submitted
 // triangles. No metre of the navigable river may be missing, double
 // covered or split open as its opposite bank changes detail.
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <cassert>
 #include <cstdio>

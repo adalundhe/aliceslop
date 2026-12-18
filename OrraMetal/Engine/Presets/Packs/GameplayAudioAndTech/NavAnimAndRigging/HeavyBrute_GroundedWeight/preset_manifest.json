@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/NavAnimAndRigging/HeavyBrute_GroundedWeight",
+  "category": "Packs",
+  "domain": "NavAnimAndRigging",
+  "title": "Heavy Brute — Grounded Mass, Deliberate Stride & High Stance Force",
+  "summary": "Imposing armored juggernaut / ogre locomotion: deliberate 0.28 s trajectory & 0.26 s facing inertia, planted 0.14 s foot-unlock weight, constrained 1.25x stride stretch, smooth 0.26 s inertialization, and heavy 3,200 N / 620 N*m powered stance motors.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "animation",
+    "rigging",
+    "heavy",
+    "brute",
+    "grounded",
+    "weight",
+    "juggernaut"
+  ],
+  "overridden_modules": [
+    "Animation/Frontier/locomotion_warping_config.json",
+    "Animation/Frontier/procedural_animation_modifiers_config.json",
+    "Animation/animation_runtime_config.json",
+    "Physics/IK/terrain_ik_config.json",
+    "Rigging/Frontier/powered_animation_rig_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Sells 150-500 kg character weight so footsteps feel thunderous and pivots carry real angular momentum."
+  }
+}

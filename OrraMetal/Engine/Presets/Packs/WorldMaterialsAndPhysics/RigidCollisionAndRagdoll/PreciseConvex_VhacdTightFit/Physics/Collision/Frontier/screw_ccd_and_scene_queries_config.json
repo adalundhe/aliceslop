@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vhacd_max_convex_hulls": 48,
+  "vhacd_voxel_resolution": 64,
+  "vhacd_concavity_threshold": 0.003,
+  "vhacd_min_voxel_count_per_part": 4,
+  "vhacd_max_vertices_per_hull": 64,
+  "vhacd_plane_downsampling": 1,
+  "vhacd_inner_margin_cm": 0.08,
+  "vhacd_min_shrunk_extent_cm": 0.02
+}

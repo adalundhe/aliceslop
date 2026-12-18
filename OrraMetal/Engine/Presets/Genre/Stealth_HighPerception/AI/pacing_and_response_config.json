@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "intensity_rise_rate": 1.05,
+  "intensity_decay_rate": 0.18,
+  "weight_environment_tension": 0.28,
+  "buildup_enter_threshold": 0.18,
+  "peak_enter_threshold": 0.78,
+  "buildup_patrol_proximity_bias": 0.45,
+  "relax_min_sec": 7.5,
+  "relax_max_sec": 22.0
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Core/system_scheduler_config.schema.json",
+  "title": "SystemSchedulerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Core/system_scheduler_config.json (source: OrraMetal/Engine/Core/SystemScheduler.hpp:202)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ai_htn_planning_hz",
+    "allow_parallel",
+    "animation_ik_hz",
+    "audio_haptics_hz",
+    "default_max_catch_up_steps",
+    "ewma_alpha",
+    "fluid_pavement_hz",
+    "gas_atmosphere_hz",
+    "input_combat_hz",
+    "max_causal_iterations",
+    "max_domains",
+    "measure_cpu_telemetry",
+    "procedural_streaming_hz",
+    "rigid_physics_hz",
+    "rigid_physics_substeps",
+    "schema_version",
+    "thermal_evaporation_hz",
+    "weather_clouds_hz"
+  ],
+  "properties": {
+    "ai_htn_planning_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 20
+    },
+    "allow_parallel": {
+      "type": "boolean",
+      "default": true
+    },
+    "animation_ik_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 120
+    },
+    "audio_haptics_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 60
+    },
+    "default_max_catch_up_steps": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4
+    },
+    "ewma_alpha": {
+      "type": "number",
+      "minimum": 1e-09,
+      "maximum": 1.0,
+      "default": 0.125
+    },
+    "fluid_pavement_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 60
+    },
+    "gas_atmosphere_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 30
+    },
+    "input_combat_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 120
+    },
+    "max_causal_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4096
+    },
+    "max_domains": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 64
+    },
+    "measure_cpu_telemetry": {
+      "type": "boolean",
+      "default": false
+    },
+    "procedural_streaming_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 15
+    },
+    "rigid_physics_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 120
+    },
+    "rigid_physics_substeps": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "thermal_evaporation_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2
+    },
+    "weather_clouds_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 10
+    }
+  }
+}

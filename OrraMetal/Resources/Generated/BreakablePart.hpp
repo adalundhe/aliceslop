@@ -1,6 +1,6 @@
 #pragma once
 // Compiled BreakablePart.orr  9785b8ad8365b861ee10c4a132e34a32bf9cdf5ee10cd1507959623f1d354e7e
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::BreakablePart {
 struct Data {

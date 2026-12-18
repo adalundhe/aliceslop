@@ -1,6 +1,6 @@
 #pragma once
 // Compiled OpticalMedia.orr  ef79ee4f2fd4cdd6f5bbfe250ca98e21dfc3b6891d60a99b4c41efa02203a481
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::OpticalMedia {
 struct Data {

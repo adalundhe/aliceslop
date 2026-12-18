@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_poses": 64,
+  "max_drivers": 32,
+  "max_targets": 64,
+  "renormalize_normals": false
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Streaming/ViewDependent_Lean128MiB",
+  "category": "Subsystems",
+  "domain": "Streaming",
+  "title": "View-Dependent Lean 128 MiB Pool",
+  "summary": "Strict 128 MiB placement-heap-backed VRAM ceiling (>=15x leaner than UE 5.9 Nanite+WorldPartition) with aggressive Hi-Z occlusion attenuation and compact 25 m rear collision shell.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "streaming",
+    "view-dependent",
+    "lean",
+    "128mib",
+    "low-memory"
+  ],
+  "overridden_modules": [
+    "Streaming/view_dependent_streamer_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low (bounded 32 loads / 96 evictions per frame)",
+    "gpu_impact": "very low (single compute demand pass + placement heap)",
+    "memory_impact": "very low (strictly <= 128 MiB resident page heap)",
+    "notes": "Aggressively downgrades mid/far behind-camera and Hi-Z occluded pages to coarse HLOD/Vista proxies to protect tight UMA envelopes."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/PortraitHero_BurleySssAndHair",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Portrait Hero Burley SSS & Marschner Hair",
+  "summary": "Cinema close-up character shading profile maximizing 15-tap Separable Burley skin subsurface scattering, calibrated sebum specular lobe, Marschner strand glints, velvet sheen, and 1024px 4-harmonic FOM hair shadows.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "character",
+    "portrait",
+    "burley-sss",
+    "marschner-hair",
+    "fom-shadows"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/Visuals/aaa_shading_models_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium-high (15-tap bilateral SSS + 1024px 4-harmonic FOM hair shadows)",
+    "memory_impact": "medium (+1024px FOM hair shadow atlas)",
+    "notes": "Preserves delicate ear/nose translucency, pore sheen, and deep strand-level self-shadowing in close-ups."
+  }
+}

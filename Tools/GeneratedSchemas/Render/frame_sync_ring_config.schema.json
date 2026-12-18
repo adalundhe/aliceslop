@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/frame_sync_ring_config.schema.json",
+  "title": "FrameSyncRingConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/frame_sync_ring_config.json (source: OrraMetal/Engine/Render/FrameSyncRing.hpp:121)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enable_async_compute_queue",
+    "max_frames_in_flight",
+    "max_overflow_buffers_per_frame",
+    "readback_arena_bytes_per_frame",
+    "schema_version",
+    "upload_alignment_bytes",
+    "upload_arena_bytes_per_frame",
+    "wait_timeout_ms"
+  ],
+  "properties": {
+    "enable_async_compute_queue": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_frames_in_flight": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3
+    },
+    "max_overflow_buffers_per_frame": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 8
+    },
+    "readback_arena_bytes_per_frame": {
+      "type": "integer",
+      "minimum": 4096,
+      "maximum": 67108864,
+      "default": 262144
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "upload_alignment_bytes": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "x-orra-power-of-two": true,
+      "default": 256
+    },
+    "upload_arena_bytes_per_frame": {
+      "type": "integer",
+      "minimum": 65536,
+      "maximum": 268435456,
+      "default": 4194304
+    },
+    "wait_timeout_ms": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 60000,
+      "default": 5000
+    }
+  }
+}

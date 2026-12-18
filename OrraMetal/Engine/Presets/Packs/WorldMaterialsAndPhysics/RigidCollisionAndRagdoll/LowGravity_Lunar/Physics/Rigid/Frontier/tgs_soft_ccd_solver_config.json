@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "gravity_mps2": -1.62,
+  "linear_damping": 0.005,
+  "angular_damping": 0.008,
+  "restitution_threshold_mps": 0.35,
+  "sleep_linear_threshold_mps": 0.02
+}

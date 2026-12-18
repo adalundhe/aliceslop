@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "ies_lut_dim": 128,
+  "gobo_tex_dim": 256,
+  "volumetric_raymarch_steps": 64,
+  "enable_volumetric_gobos": true
+}

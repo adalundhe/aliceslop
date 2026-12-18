@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/API/ai_and_gameplay_studio_config.schema.json",
+  "title": "AiAndGameplayStudioConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/API/ai_and_gameplay_studio_config.json (source: OrraMetal/Engine/API/AiAndGameplayStudio.hpp:128)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_agent_reserve",
+    "default_nav_tile_extent_m",
+    "default_nav_tiles_x",
+    "default_nav_tiles_y",
+    "enable_ability_system",
+    "enable_beliefs",
+    "enable_campaign_director",
+    "enable_choreography",
+    "enable_combat_posture",
+    "enable_combat_style",
+    "enable_crowd_steering",
+    "enable_drives",
+    "enable_emergent_dialogue",
+    "enable_gameplay_framework",
+    "enable_hearing",
+    "enable_micro_presence",
+    "enable_nav_mesh",
+    "enable_personality",
+    "enable_relationships",
+    "enable_sensory_cortex",
+    "enable_sight",
+    "enable_smell",
+    "enable_social_memory",
+    "enable_squad_director",
+    "enable_taste",
+    "enable_touch",
+    "schema_version"
+  ],
+  "properties": {
+    "default_agent_reserve": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "default": 64
+    },
+    "default_nav_tile_extent_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1024.0,
+      "default": 16.0
+    },
+    "default_nav_tiles_x": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 4
+    },
+    "default_nav_tiles_y": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 4
+    },
+    "enable_ability_system": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_action_timeline": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_archetype_builder": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_beliefs": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_broad_gameplay_systems": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_campaign_director": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_choreography": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_combat_inspector": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_combat_posture": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_combat_style": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_crowd_steering": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_crowds_and_multimodal_nav": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_drives": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_emergent_dialogue": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_encounter_auditor": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_environmental_affordances": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_gameplay_framework": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_gpu_massive_crowd": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_hearing": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_influence_map": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_micro_presence": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_moving_platforms_and_flow_field": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_multi_radius_hpa_nav": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_nav_mesh": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_npc_path_blocking": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_pacing_and_response": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_part_break_system": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_personality": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_relationships": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_sensory_cortex": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_sight": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_smart_objects": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_smell": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_social_memory": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_squad_director": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_tactical_lookahead": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_tactical_query": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_taste": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_tiny_neural_ai": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_touch": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_universal_triggers": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_utility_adaptive_ai": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_volumetric_nav_octree": {
+      "type": "boolean",
+      "default": false
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

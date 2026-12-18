@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Graph/spring_config.schema.json",
+  "title": "SpringConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Graph/spring_config.json (source: OrraMetal/Engine/Graph/Spring.hpp:42)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_exp_rate_per_sec",
+    "default_omega",
+    "default_zeta",
+    "schema_version",
+    "settle_pos_eps",
+    "settle_vel_eps"
+  ],
+  "properties": {
+    "default_exp_rate_per_sec": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 500.0,
+      "default": 8.0
+    },
+    "default_omega": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 500.0,
+      "default": 12.0
+    },
+    "default_zeta": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 1.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "settle_pos_eps": {
+      "type": "number",
+      "minimum": 1e-07,
+      "maximum": 0.1,
+      "default": 0.0001
+    },
+    "settle_vel_eps": {
+      "type": "number",
+      "minimum": 1e-07,
+      "maximum": 0.1,
+      "default": 0.0001
+    }
+  }
+}

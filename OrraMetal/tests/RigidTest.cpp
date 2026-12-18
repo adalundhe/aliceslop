@@ -1,6 +1,8 @@
-#include "Physics/Rigid.hpp"
-#include "Physics/Fracture.hpp"
-#include "Physics/Surface.hpp"
+#include "Game/Physics/Rigid.hpp"
+#include "Game/Runtime/ProjectConfig.hpp"
+#include "Game/Physics/Fracture.hpp"
+#include "Game/Physics/Surface.hpp"
+#include "Game/Physics/IntegrationJobs.hpp"
 #include <cstdio>
 #include <limits>
 #include <thread>
@@ -227,8 +229,10 @@ void impacts() {
 	require( world.contacts().empty(), "masked collider produced an event" );
 	near( through.positionCm.z, -30, .00001f, "masked collider changed trajectory" );
 }
-void stack() {
-	RigidWorld world;
+void stack( const rigid::engine_rows::ParallelSolverConfig& settings ) {
+	// The city stack has a tighter bearing tolerance than the general solver.
+	// Exercise the settings installed by the host, including override layers.
+	RigidWorld world( settings );
 	const auto floor = floorPlane();
 	for ( int i = 0; i < 8; ++i )
 		world.add( cube( i + 1, V3{ 0, 0, 5.f + 10.f * i } ) );
@@ -958,11 +962,128 @@ void fullTree() {
 	require( !index.sweepSphere( V3{ 630, 310, 10 }, V3{ 630, 310, -10 }, .25f ).b,
 			 "invalid rebuild exposed stale nodes" );
 }
+// Compare every live receipt in order. A world digest by itself can miss
+// an error that only changes the material sample or the work witness.
+void sameEvents( const RigidWorld& expected, const RigidWorld& actual ) {
+	require( expected.digest() == actual.digest(), "scheduled solve changed body state" );
+	const auto left = expected.contacts(), right = actual.contacts();
+	require( left.size() == right.size(), "scheduled solve changed contact count" );
+	for ( size_t i = 0; i < left.size(); ++i ) {
+		const auto& a = left[i];
+		const auto& b = right[i];
+		require( a.a == b.a && a.b == b.b && a.fraction == b.fraction && simd_all( a.pointCm == b.pointCm ) &&
+					 simd_all( a.normal == b.normal ) && simd_all( a.relativeMps == b.relativeMps ) &&
+					 simd_all( a.impulseNs == b.impulseNs ) && a.dissipatedJ == b.dissipatedJ &&
+					 a.slidingJ == b.slidingJ && simd_all( a.localPointACm == b.localPointACm ) &&
+					 simd_all( a.localPointBCm == b.localPointBCm ) && a.materialB == b.materialB &&
+					 a.frictionB == b.frictionB && a.restitutionB == b.restitutionB &&
+					 a.workAtContact == b.workAtContact && simd_all( a.firstRotationA == b.firstRotationA ) &&
+					 simd_all( a.firstRotationB == b.firstRotationB ),
+				 "scheduled solve changed an individual contact" );
+	}
+}
+
+void independentSolves() {
+	namespace rows = ::engine::physics::rigid;
+	// A fixed plane is support for every cube. Sharing it must not make
+	// a single connected island. Disable candidate dispatch in this probe.
+	rows::ParallelSolverConfig cfg;
+	cfg.parallelCollisionPairs = cfg.parallelCollisionBodies = UINT32_MAX;
+	cfg.maxWorkerThreads = 3;
+	cfg.islandWorkPerWorker = 1;
+	const auto floor = floorPlane();
+	auto populate = []( const auto& settings ) {
+		RigidWorld world( settings );
+		for ( unsigned i = 0; i < 72; ++i ) {
+			auto& b = world.add( cube( i + 1, V3{ 20.f * ( i % 12 ), 20.f * ( i / 12 ), 2.f }, 2.f ) );
+			b.velocityMps.x = .02f * ( i % 7 );
+		}
+		return world;
+	};
+	auto first = populate( cfg );
+	auto copy = first;
+	RigidWorld assigned;
+	assigned = copy;
+	require( assigned.solverSettings().maxWorkerThreads == 3 &&
+				 assigned.solverSettings().islandWorkPerWorker == 1,
+			 "scheduler profile lost through assignment" );
+	const std::span<const Collider> surfaces( &floor, 1 );
+	const auto idle = []( Body& ) {};
+	unsigned runs = 0;
+	auto intercept = [&]( unsigned tasks, const auto& fn ) {
+		require( tasks > 1 && tasks <= 3, "island jobs exceeded the registered worker cap" );
+		++runs;
+		for ( auto index = tasks; index; --index )
+			fn( index - 1 );
+	};
+	first.stepActive( surfaces, earth );
+	copy.stepActive( surfaces, earth, idle, intercept );
+	assigned.stepActive( surfaces, earth, idle, IntegrationJobs{} );
+	sameEvents( first, copy );
+	sameEvents( first, assigned );
+	require( first.contacts().size() >= 72, "resting rows absent" );
+	if ( rows::solverWorkers( cfg ) > 1u ) {
+		require( runs > 0, "independent contacts sharing a floor were serialized" );
+		auto interrupted = populate( cfg );
+		auto omit = []( unsigned count, const auto& fn ) {
+			for ( unsigned i = 0; i + 1 < count; ++i )
+				fn( i );
+		};
+		reject<std::logic_error>( [&] { interrupted.stepActive( surfaces, earth, idle, omit ); },
+								  "incomplete island dispatch was accepted" );
+	} else
+		require( !runs, "caller-only policy dispatched islands" );
+	for ( unsigned i = 0; i < 3; ++i ) {
+		auto tuned = cfg;
+		if ( i == 0 )
+			tuned.enableParallel = false;
+		else if ( i == 1 )
+			tuned.maxWorkerThreads = 1;
+		else
+			tuned.islandWorkPerWorker = UINT32_MAX;
+		auto serial = populate( tuned );
+		serial.stepActive( surfaces, earth, idle, []( unsigned, const auto& ) {
+			throw std::logic_error( "unexpected worker request" );
+		} );
+		sameEvents( first, serial );
+	}
+}
+void stableRows() {
+	namespace rows = ::engine::physics::rigid;
+	using Data = rows::IslandData;
+	std::array<Data, 3> groups{};
+	constexpr uint32_t exit = rows::noIsland;
+	const std::array ids{ 2u, 0u, 2u, exit, 0u, 0u };
+	std::array<uint32_t, 6> order{ exit, exit, exit, exit, exit, exit };
+	auto scatter = [&]( auto visit, size_t room ) {
+		return rows::packIslandRows<&Data::contactBegin, &Data::contactEnd>(
+			std::span( groups ), ids.size(), visit,
+			[&]( uint32_t ) { return std::span( order ).first( room ); } );
+	};
+	const auto at = [&]( uint32_t i ) { return ids[i]; };
+	require( scatter( at, 5 ) == 5 && order == std::array{ 1u, 4u, 5u, 0u, 2u, exit } &&
+				 groups[0].contactBegin == 0 && groups[0].contactEnd == 3 && groups[1].contactBegin == 3 &&
+				 groups[1].contactEnd == 3 && groups[2].contactBegin == 3 && groups[2].contactEnd == 5,
+			 "scatter lost row order or wrote a retired row" );
+	reject<std::length_error>( [&] { (void)scatter( at, 4 ); }, "scatter ignored capacity" );
+	reject<std::out_of_range>( [&] { (void)scatter( []( uint32_t ) { return 3u; }, 6 ); },
+							   "missing island accepted" );
+	unsigned calls = 0;
+	reject<std::logic_error>(
+		[&] {
+			(void)scatter( [&]( uint32_t i ) { return ++calls > ids.size() && i == 0 ? exit : ids[i]; }, 6 );
+		},
+		"dropped row between passes accepted" );
+}
+
 void orderedBatch() {
+	const auto cap = ::engine::physics::rigid::solverWorkers( {} );
+	// Logical chunks can outnumber workers. The bound here is on actual
+	// dispatch width, even when a project intentionally requests one.
 	auto idle = []( Body& ) {};
 	unsigned dispatched = 0, largest = 0;
 	auto run = [&]( unsigned count, auto chunk ) {
-		require( count >= 2 && count <= 16, "unexpected rigid chunk count" );
+		require( count >= 2 && count <= cap, "unexpected rigid chunk count" );
 		largest = std::max( largest, count );
 		++dispatched;
 		if ( dispatched == 1 ) {
@@ -998,18 +1119,44 @@ void orderedBatch() {
 		b.rotation = rotation( .002f * i, V3{ 0, 0, 1 } );
 	}
 	auto parallel = serial;
-	for ( int i = 0; i < 4; ++i ) {
+	auto scheduled = serial;
+	auto& team = ::engine::core::allCoreTeam();
+	size_t paid = 0;
+	for ( unsigned step = 0; step < 4; ++step ) {
 		serial.stepActive( surfaces, earth );
 		parallel.stepActive( surfaces, earth, idle, run );
 		require( serial.digest() == parallel.digest(), "chunk completion order changed solver state" );
+		// Hold the parent's other lanes. Run on a borrowed thread when
+		// possible, with zero, one or all remaining lanes available.
+		auto advance = [&] { scheduled.stepActive( surfaces, earth, idle, IntegrationJobs{} ); };
+		if ( step < 2u ) {
+			team.runWithBarrier( std::max( 1u, team.maxThreads() - step ),
+								 [&]( uint32_t id, uint32_t count, auto& join ) {
+									 if ( id + 1u == count )
+										 advance();
+									 uint32_t epoch = 0u;
+									 (void)join.wait( epoch );
+								 } );
+		} else if ( step == 2u ) {
+			::engine::jobs::parallelForNested( 2u, 1u, [&]( size_t i ) {
+				if ( i == 1u )
+					advance();
+			} );
+		} else
+			advance();
+		sameEvents( serial, scheduled );
+		paid += serial.contacts().size();
 	}
-	require( dispatched >= 2 && largest == 16, "dense fixture missed a full candidate batch" );
+	require( paid > 0, "dense scheduler test emitted no contacts" );
+	require( cap == 1u ? !dispatched : ( dispatched >= 2 && largest >= std::min( 16u, cap ) ),
+			 "dense fixture missed a full candidate batch" );
 	auto drop = []( unsigned count, auto task ) {
 		for ( unsigned i = 1; i < count; ++i )
 			task( i );
 	};
-	reject<std::logic_error>( [&] { parallel.stepActive( surfaces, earth, idle, drop ); },
-							  "incomplete batch consumed stale data" );
+	if ( cap > 1u )
+		reject<std::logic_error>( [&] { parallel.stepActive( surfaces, earth, idle, drop ); },
+								  "incomplete batch consumed stale data" );
 
 	RigidWorld falling;
 	for ( unsigned i = 0; i < 160; ++i ) {
@@ -1018,11 +1165,17 @@ void orderedBatch() {
 		b.restitution = .3f;
 	}
 	auto fast = falling;
+	auto active = falling;
 	const unsigned earlier = dispatched;
 	falling.stepActive( { surfaces.data(), 1 }, earth );
 	fast.stepActive( { surfaces.data(), 1 }, earth, idle, run );
-	require( dispatched > earlier, "dense sweep ran no batches" );
+	require( cap == 1u ? !dispatched : dispatched > earlier, "missing or unexpected dense sweep dispatch" );
 	require( fast.digest() == falling.digest(), "batched sweep diverged from serial solve" );
+	active.stepActive( { surfaces.data(), 1 }, earth, idle, IntegrationJobs{} );
+	require( !falling.contacts().empty(), "sweep test emitted no contacts" );
+	sameEvents( falling, active );
+	std::printf( "Scheduled RigidWorld team=%u resting=%zu sweep=%zu contact records match\n",
+				 team.maxThreads(), paid, falling.contacts().size() );
 }
 
 // The same assembly supplies dense and light test slabs. Spend the
@@ -1472,7 +1625,7 @@ float warmProbe( V4 first, V4 second, V3 ra, V3 rb, bool driven, bool separateNo
 		p.rb = rb;
 		p.friction = .25f;
 	}
-	current.prepare( { ma, mb }, &old, pair, true );
+	current.prepare( { ma, mb }, rigid::engine_rows::ParallelSolverConfig{}, &old, pair, true );
 	require( !current.samples[1].load, "Warm point matched twice" );
 	require( simd_length( current.samples[0].tangent ) <= .250001f, "Warm load ignored current material" );
 	return current.samples[0].load;
@@ -1500,8 +1653,23 @@ void supportCharts() {
 
 } // namespace
 int main() {
+	// Install the same settings as the game before a tree can request a lane.
+	auto profiles = ::game::orra::runtime::projectRegistry( nullptr, "OrraMetal" );
+	namespace core = ::engine::core;
+	namespace jobs = ::engine::jobs;
+	const auto* team = core::requireConfigOrThrow( core::AllCoreRuntimeConfig::loadDefaultConfig( *profiles ) );
+	const auto* workers = core::requireConfigOrThrow( jobs::JobsConfig::loadDefaultConfig( *profiles ) );
+	::engine::physics::collision::qbvh4Settings( core::requireConfigOrThrow(
+		::engine::physics::collision::Qbvh4Config::loadDefaultConfig( *profiles ) ) );
+	auto& crew = core::allCoreTeam( team );
+	const auto& scheduler = jobs::globalScheduler( workers );
+	const auto active = jobs::workerCeiling();
+	require( active == std::min<size_t>( crew.resolveThreads( 0u ), scheduler.workerCount() ),
+			 "solver ignored session worker cap" );
+	std::printf( "Rigid startup team=%u cap=%u tasks=%zu\n", crew.maxThreads(), active,
+				 scheduler.workerCount() );
 	int failures = 0;
-	auto run = [&]( const char* name, void ( *check )() ) {
+	auto run = [&]( const char* name, const auto& check ) {
 		try {
 			check();
 			std::printf( "rigid %s ok\n", name );
@@ -1514,7 +1682,11 @@ int main() {
 	run( "ballistic", ballistic );
 	run( "casts", casts );
 	run( "impacts", impacts );
-	run( "stack", stack );
+	run( "stack", [&] {
+		const auto* solver = core::requireConfigOrThrow(
+			rigid::engine_rows::ParallelSolverConfig::loadDefaultConfig( *profiles ) );
+		stack( *solver );
+	} );
 	run( "traction", traction );
 	run( "joints", joints );
 	run( "breakLoad", breakLoad );
@@ -1539,6 +1711,8 @@ int main() {
 	run( "secondaryContacts", secondaryContacts );
 	run( "fullTree", fullTree );
 	run( "orderedBatch", orderedBatch );
+	run( "independentSolves", independentSolves );
+	run( "stableRows", stableRows );
 	run( "detachedTraction", detachedTraction );
 	run( "gentleSlip", gentleSlip );
 	run( "pushCoastFlight", pushCoastFlight );

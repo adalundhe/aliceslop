@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "default_illuminant": "gas_mantle_welsbach",
+  "default_uplift_space": "acescg_ap1",
+  "quadrature_bins": 64,
+  "seed_lut_dim": 24,
+  "gauss_newton_max_iters": 20,
+  "gpu_polish_iters": 14,
+  "default_multi_bounce_count": 5,
+  "enable_fluorescence": true,
+  "default_fluorescence_quantum_yield": 0.45
+}

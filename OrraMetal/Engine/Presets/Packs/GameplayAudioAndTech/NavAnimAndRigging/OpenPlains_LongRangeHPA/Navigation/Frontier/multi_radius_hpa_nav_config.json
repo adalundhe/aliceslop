@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "default_tiles_x": 256,
+  "default_tiles_y": 256,
+  "default_tile_extent_m": 128.0,
+  "default_cluster_tiles_per_side": 8,
+  "default_hpa_border_clearance_cm": 800,
+  "max_resident_tiles": 512,
+  "query_corridor_capacity": 4096,
+  "direct_detailed_max_dist_m": 384.0,
+  "near_field_refine_radius_m": 256.0,
+  "max_snap_distance_m": 6.0
+}

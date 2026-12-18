@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "strict_zero_alloc_steady_state": true,
+  "budgets": {
+    "max_practicals": 256,
+    "max_grip_modifiers": 256,
+    "max_moving_heads": 128,
+    "max_gaffer_samples": 4096,
+    "max_power_windows_3d": 64,
+    "max_chroma_qualifiers": 64,
+    "max_di_pixels": 32768,
+    "scope_width": 256,
+    "scope_height": 128,
+    "vectorscope_size": 128,
+    "max_vram_budget_bytes": 8388608
+  },
+  "gaffer": {
+    "negative_fill_absorption_limit": 0.96,
+    "min_distance_reg_m": 0.25,
+    "practical_darkness_ceiling_gain": 1.35,
+    "dark_room_floor_lux": 6.0,
+    "hazer_scatter_gain": 0.22,
+    "default_ambient_rgb": [0.88, 0.92, 1.0],
+    "moving_head_max_tilt_deg": 135.0,
+    "moving_head_zoom_rate_rad_s": 1.5,
+    "moving_head_dimmer_rate_per_s": 4.0
+  },
+  "portrait_solver": {
+    "key_to_fill_tolerance": 0.03,
+    "max_solver_iterations": 24,
+    "rembrandt_target_ratio": 4.0,
+    "butterfly_target_ratio": 2.5,
+    "split_target_ratio": 6.0,
+    "chiaroscuro_target_ratio": 8.0,
+    "high_key_target_ratio": 1.6,
+    "default_key_distance_m": 2.2,
+    "default_fill_distance_m": 2.6,
+    "default_rim_distance_m": 2.4,
+    "default_neg_fill_distance_m": 1.15,
+    "default_neg_fill_half_extent_m": 1.2,
+    "rim_to_key_ratio": 0.45
+  },
+  "di_finishing": {
+    "default_contrast_pivot": 0.18,
+    "sdr_reference_white_nits": 100.0,
+    "default_hdr_max_cll_nits": 1000.0,
+    "default_hdr_target_display_nits": 100.0,
+    "max_subtractive_density_strength": 2.0,
+    "false_color_skin_min_ire": 52.0,
+    "false_color_skin_max_ire": 70.0,
+    "clip_highlight_ire": 98.0,
+    "crush_shadow_ire": 2.0
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Streaming/texture_stream_pool_config.schema.json",
+  "title": "TextureStreamPoolConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Streaming/texture_stream_pool_config.json (source: OrraMetal/Engine/Streaming/TextureStreamPool.hpp:3172)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eviction_hysteresis_margin",
+    "high_mip_pool_bytes",
+    "hysteresis_frames",
+    "max_feedback_items",
+    "max_io_bytes_per_frame",
+    "max_loads_per_frame",
+    "max_textures",
+    "retire_delay_frames",
+    "schema_version",
+    "tail_heap_bytes",
+    "tail_max_dim"
+  ],
+  "properties": {
+    "eviction_hysteresis_margin": {
+      "type": "number",
+      "default": 0.15
+    },
+    "high_mip_pool_bytes": {
+      "type": "integer",
+      "default": 134217728
+    },
+    "hysteresis_frames": {
+      "type": "integer",
+      "default": 24
+    },
+    "max_feedback_items": {
+      "type": "integer",
+      "default": 8192
+    },
+    "max_io_bytes_per_frame": {
+      "type": "integer",
+      "default": 33554432
+    },
+    "max_loads_per_frame": {
+      "type": "integer",
+      "default": 16
+    },
+    "max_textures": {
+      "type": "integer",
+      "default": 1024
+    },
+    "retire_delay_frames": {
+      "type": "integer",
+      "default": 2
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "tail_heap_bytes": {
+      "type": "integer",
+      "default": 33554432
+    },
+    "tail_max_dim": {
+      "type": "integer",
+      "default": 64
+    }
+  }
+}

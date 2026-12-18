@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "inference_width": 640,
+  "inference_height": 360,
+  "max_train_samples": 4096,
+  "mini_batches_per_frame": 1,
+  "hash_levels": 6,
+  "hash_entries_per_level": 512,
+  "base_resolution": 4,
+  "max_resolution": 128,
+  "world_origin_cm": [-400.0, -400.0, 0.0],
+  "world_span_cm": [800.0, 800.0, 600.0],
+  "mlp_learning_rate": 0.016,
+  "hash_learning_rate": 0.045,
+  "adam_beta1": 0.88,
+  "adam_beta2": 0.98,
+  "adam_epsilon": 0.0001,
+  "weight_decay": 0.0001,
+  "ema_alpha": 0.50,
+  "gradient_clip": 4.0,
+  "enable_self_bootstrap": true
+}

@@ -1,6 +1,6 @@
 #pragma once
 // Compiled StreetFlow.orr  55c9d67380e95af8ec50016c32bd6561acbff0f7e03dc12992f7480833ddb280
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::StreetFlow {
 struct Data {
     float roughnessN;

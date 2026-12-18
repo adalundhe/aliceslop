@@ -1,0 +1,11 @@
+{
+  "kind": "world.terrain",
+  "name": "Crater",
+  "values": {
+    "shape": "SdfShapeCrater",
+    "radiusCm": 150,
+    "depthCm": 60,
+    "rimHeightCm": 15,
+    "rimWidthCm": 50
+  }
+}

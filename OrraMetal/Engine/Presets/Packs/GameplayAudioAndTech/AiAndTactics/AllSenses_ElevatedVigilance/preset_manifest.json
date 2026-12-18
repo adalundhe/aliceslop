@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AiAndTactics/AllSenses_ElevatedVigilance",
+  "category": "Packs",
+  "domain": "AiAndTactics",
+  "title": "All Senses Elevated — High-Alert Fortress Garrison",
+  "summary": "Hair-trigger 5-sense security state: boosted sight/hearing/smell/touch/taste Bayesian fusion (1.85 cross-modal synergy), hair-trigger perception thresholds (0.08/0.24/0.48/0.78), 192 LOS probes/tick, 12 s searches, 45 m squad callouts, and 8,192 sensory observations/tick.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "vigilance",
+    "all-senses",
+    "stealth-hardcore",
+    "garrison",
+    "perception"
+  ],
+  "overridden_modules": [
+    "AI/Senses/hearing_sense_config.json",
+    "AI/Senses/sensory_common_config.json",
+    "AI/Senses/sensory_cortex_config.json",
+    "AI/Senses/sight_sense_config.json",
+    "AI/perception_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (192 LOS raycasts/tick & 8,192 sensory observations/tick)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (~6 MiB sensory observation rings)",
+    "notes": "Designed for hardened high-security districts or Hardcore stealth difficulty modes."
+  }
+}

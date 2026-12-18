@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "initial_tag_reserve": 128,
+  "initial_trigger_volumes": 64,
+  "initial_active_trigger_pairs": 512,
+  "initial_prefab_reserve": 64,
+  "attribute_change_epsilon": 1e-6,
+  "max_registered_tags": 512,
+  "max_attributes": 32,
+  "max_modifiers_per_set": 64
+}

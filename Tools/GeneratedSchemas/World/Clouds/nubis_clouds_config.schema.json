@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/Clouds/nubis_clouds_config.schema.json",
+  "title": "NubisCloudConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/Clouds/nubis_clouds_config.json (source: OrraMetal/Engine/World/Clouds/NubisClouds.hpp:56)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aerial_extinction_per_m",
+    "aerial_horizon_color",
+    "cloud_bottom_m",
+    "cloud_top_m",
+    "cloud_type",
+    "coverage",
+    "depth_discontinuity_thresh",
+    "detail_scale",
+    "enable_aerial_perspective",
+    "enable_near_field_sdf",
+    "enable_temporal",
+    "extinction_scale",
+    "force_full_eval",
+    "max_far_steps",
+    "near_field_anchor_m",
+    "near_field_density_scale",
+    "near_field_half_ext_m",
+    "near_field_radius_m",
+    "planet_radius_m",
+    "powder_strength",
+    "precipitation",
+    "schema_version",
+    "seed",
+    "silver_lining_boost",
+    "superstorm_intensity",
+    "temporal_blend_alpha",
+    "vortex_center_m",
+    "vortex_radius_m",
+    "vortex_swirl_rate",
+    "weather_tile_span_m",
+    "wind_dir",
+    "wind_speed_mps",
+    "wind_top_shear_m"
+  ],
+  "properties": {
+    "aerial_extinction_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "default": 2.6e-05
+    },
+    "aerial_horizon_color": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 4.0
+      },
+      "default": [
+        0.42,
+        0.56,
+        0.78
+      ]
+    },
+    "cloud_bottom_m": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 20000.0,
+      "default": 1500.0
+    },
+    "cloud_top_m": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 40000.0,
+      "default": 5000.0
+    },
+    "cloud_type": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.55
+    },
+    "coverage": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.56
+    },
+    "depth_discontinuity_thresh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.04
+    },
+    "detail_scale": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 16.0,
+      "default": 1.0
+    },
+    "enable_aerial_perspective": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_near_field_sdf": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_temporal": {
+      "type": "boolean",
+      "default": true
+    },
+    "extinction_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.009
+    },
+    "force_full_eval": {
+      "type": "boolean",
+      "default": false
+    },
+    "max_far_steps": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 256,
+      "default": 48
+    },
+    "near_field_anchor_m": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -1000000.0,
+        "maximum": 1000000.0
+      },
+      "default": [
+        0.0,
+        0.0,
+        120.0
+      ]
+    },
+    "near_field_density_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 16.0,
+      "default": 1.0
+    },
+    "near_field_half_ext_m": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 50000.0
+      },
+      "default": [
+        180.0,
+        180.0,
+        90.0
+      ]
+    },
+    "near_field_radius_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 50000.0,
+      "default": 200.0
+    },
+    "planet_radius_m": {
+      "type": "number",
+      "minimum": 100000.0,
+      "maximum": 100000000.0,
+      "default": 6360000.0
+    },
+    "powder_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 1.0
+    },
+    "precipitation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.24
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "seed": {
+      "type": "number",
+      "minimum": -1000000.0,
+      "maximum": 1000000.0,
+      "default": 1.0
+    },
+    "silver_lining_boost": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 8.0,
+      "default": 0.85
+    },
+    "superstorm_intensity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0
+    },
+    "temporal_blend_alpha": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.25
+    },
+    "vortex_center_m": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -1000000.0,
+        "maximum": 1000000.0
+      },
+      "default": [
+        6500.0,
+        0.0,
+        2800.0
+      ]
+    },
+    "vortex_radius_m": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 200000.0,
+      "default": 5500.0
+    },
+    "vortex_swirl_rate": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "default": 0.55
+    },
+    "weather_tile_span_m": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 500000.0,
+      "default": 36000.0
+    },
+    "wind_dir": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 1.0
+      },
+      "default": [
+        0.866,
+        0.5
+      ]
+    },
+    "wind_speed_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0,
+      "default": 14.0
+    },
+    "wind_top_shear_m": {
+      "type": "number",
+      "minimum": -10000.0,
+      "maximum": 10000.0,
+      "default": 650.0
+    }
+  }
+}

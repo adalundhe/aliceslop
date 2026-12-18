@@ -1,6 +1,6 @@
 #pragma once
 // Compiled FieldRange.orr  eea6ac6135881c0ae94176f2c20636db30a8cd23e60bebc3c6e020469973c60f
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::FieldRange {
 struct Data {
     float innerM;

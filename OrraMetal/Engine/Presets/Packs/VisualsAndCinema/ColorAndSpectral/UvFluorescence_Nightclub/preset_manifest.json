@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/ColorAndSpectral/UvFluorescence_Nightclub",
+  "category": "Packs",
+  "domain": "ColorAndSpectral",
+  "title": "UV Blacklight Fluorescence Nightclub",
+  "summary": "High-quantum-yield (0.96) blacklight UV-to-visible Stokes fluorescence under mercury-arc excitation with wide ACES RGC neon headroom, deep violet club shadows, and 4x EDR glow.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "spectral",
+    "fluorescence",
+    "uv",
+    "nightclub",
+    "neon"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Color/spectral_engine_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (64-bin spectral quadrature)",
+    "gpu_impact": "low-medium (spectral fluorescence + bloom + ACES RGC)",
+    "memory_impact": "negligible",
+    "notes": "Makes fluorescent textiles, neon signage, and blacklight body-paint glow vividly without gamut clipping."
+  }
+}

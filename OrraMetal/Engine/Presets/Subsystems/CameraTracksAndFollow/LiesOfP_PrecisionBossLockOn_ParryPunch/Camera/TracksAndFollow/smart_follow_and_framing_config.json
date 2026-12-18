@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "max_group_targets": 16,
+  "multi_whisker_occlusion": {
+    "whisker_count": 7,
+    "thin_obstacle_grace_sec": 0.34,
+    "min_occluder_width_cm": 36.0,
+    "max_lateral_slide_cm": 72.0,
+    "slide_omega": 16.0
+  },
+  "boss_lock_on": {
+    "base_arm_length_cm": 340.0,
+    "max_arm_length_cm": 820.0,
+    "camera_height_offset_cm": 182.0,
+    "frustum_fill_margin": 0.76,
+    "max_yaw_rate_rad_per_sec": 2.8,
+    "max_pitch_rate_rad_per_sec": 2.6,
+    "min_pitch_rad": -0.6,
+    "max_pitch_rad": 0.92,
+    "overhead_zenith_cone_rad": 0.48,
+    "strafe_recenter_bias": 0.42,
+    "default_punch_zoom_mm": 14.0,
+    "default_punch_pull_cm": 62.0,
+    "default_punch_duration_sec": 0.34
+  }
+}

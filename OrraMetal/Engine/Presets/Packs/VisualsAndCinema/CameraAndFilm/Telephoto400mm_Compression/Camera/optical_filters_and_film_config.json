@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "kodak_vision3_250d",
+    "blend_weight": 0.5,
+    "enable_grain": true,
+    "grain_strength": 0.35
+  },
+  "gpu_budget": {
+    "dof_max_coc_px": 32.0,
+    "glare_pyramid_divisor": 2
+  }
+}

@@ -1,6 +1,6 @@
-#include "Physics/Obstruction.hpp"
-#include "Physics/Members.hpp"
-#include "Physics/Rigid.hpp"
+#include "Game/Physics/Obstruction.hpp"
+#include "Game/Physics/Members.hpp"
+#include "Game/Physics/Rigid.hpp"
 #include <cstdio>
 
 namespace {

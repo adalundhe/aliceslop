@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_stamps_per_object": 64,
+  "max_tracked_objects": 1024,
+  "default_rim_width_scale": 0.85,
+  "max_dent_depth_mm": 180.0,
+  "max_stress_concentration_kt": 32.0,
+  "steel_rim_ratio": 0.92,
+  "steel_hardness_mpa": 1450.0,
+  "plastic_strain_depth_ref_mm": 12.0
+}

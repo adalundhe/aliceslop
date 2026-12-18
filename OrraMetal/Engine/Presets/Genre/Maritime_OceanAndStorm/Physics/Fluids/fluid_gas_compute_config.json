@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "swe_vorticity_eps": 0.28,
+  "swe_foam_decay_per_s": 0.25,
+  "swe_splash_emit_threshold": 0.85,
+  "air_vorticity_eps": 0.42,
+  "particle_drag_coeff": 0.62
+}

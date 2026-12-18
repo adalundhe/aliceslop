@@ -1,4 +1,4 @@
-#include "Combat/FaceSweep.hpp"
+#include "Game/Combat/FaceSweep.hpp"
 #include <cassert>
 #include <cmath>
 #include <limits>

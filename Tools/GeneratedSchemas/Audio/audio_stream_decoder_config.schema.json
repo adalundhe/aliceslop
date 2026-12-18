@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Audio/audio_stream_decoder_config.schema.json",
+  "title": "AudioStreamDecoderConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Audio/audio_stream_decoder_config.json (source: OrraMetal/Engine/Audio/AudioStreamDecoder.hpp:64)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_codec",
+    "io_prefetch_low_watermark_blocks",
+    "max_streaming_voices",
+    "resident_head_duration_ms",
+    "sample_rate_hz",
+    "schema_version",
+    "spsc_ring_blocks"
+  ],
+  "properties": {
+    "default_codec": {
+      "type": "string",
+      "minLength": 1,
+      "default": "ima_adpcm_4bit"
+    },
+    "io_prefetch_low_watermark_blocks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 6
+    },
+    "max_streaming_voices": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 512,
+      "default": 16
+    },
+    "resident_head_duration_ms": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 500,
+      "default": 85
+    },
+    "sample_rate_hz": {
+      "type": "integer",
+      "minimum": 8000,
+      "maximum": 192000,
+      "default": 48000
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "spsc_ring_blocks": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 1024,
+      "default": 16
+    }
+  }
+}

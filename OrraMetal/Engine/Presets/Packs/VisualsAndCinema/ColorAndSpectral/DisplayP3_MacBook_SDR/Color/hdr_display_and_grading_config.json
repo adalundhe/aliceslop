@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "default_display_target": "apple_xdr_edr",
+  "default_tonemapper": "agx",
+  "sdr_reference_white_nits": 100.0,
+  "xdr_peak_nits": 500.0,
+  "enable_3d_lut": true
+}

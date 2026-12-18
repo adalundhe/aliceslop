@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Fields/cosserat_ropes_and_electromagnetism_config.schema.json",
+  "title": "CosseratRopesAndElectromagnetismConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Fields/cosserat_ropes_and_electromagnetism_config.json (source: OrraMetal/Engine/Physics/Fields/CosseratRopesAndElectromagnetism.hpp:86)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "air_breakdown_dry_v_per_m",
+    "air_breakdown_humidity_slope",
+    "ambient_oxygen_frac",
+    "arc_channel_resistance_ohm",
+    "arc_stepped_leader_segments",
+    "arc_thermal_ignition_gain",
+    "cable_recoil_energy_fraction",
+    "combustion_cell_size_m",
+    "convective_heat_transfer_wm2k",
+    "cosserat_solver_iterations",
+    "dry_insulator_conductivity_sm",
+    "eddy_current_drag_gain",
+    "enable_cosserat_ropes",
+    "enable_electromagnetism",
+    "enable_pyrolysis_fire",
+    "enabled",
+    "fire_hose_pressure_stiff_gain",
+    "fixed_substeps_per_step",
+    "flashover_heat_flux_wm2",
+    "flashover_temp_k",
+    "gravity_mps2",
+    "kirchhoff_max_iterations",
+    "kirchhoff_residual_tolerance_v",
+    "magnetic_min_separation_m",
+    "max_arc_segments",
+    "max_circuit_branches",
+    "max_circuit_nodes",
+    "max_combustion_cells",
+    "max_magnetic_bodies",
+    "max_pulley_obstacles",
+    "max_rod_elements",
+    "max_rod_nodes",
+    "max_rods",
+    "min_oxygen_flaming_frac",
+    "pulley_friction_coeff",
+    "radiative_spread_factor",
+    "rod_angular_damping_per_s",
+    "rod_linear_damping_per_s",
+    "schema_version",
+    "water_suppression_cooling_w_per_mm",
+    "wet_saltwater_conductivity_sm",
+    "wet_stone_conductivity_sm",
+    "wind_spread_gain"
+  ],
+  "properties": {
+    "air_breakdown_dry_v_per_m": {
+      "type": "number",
+      "minimum": 100000.0,
+      "maximum": 10000000.0,
+      "default": 3000000.0
+    },
+    "air_breakdown_humidity_slope": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.9,
+      "default": 0.45
+    },
+    "ambient_oxygen_frac": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.5,
+      "default": 0.21
+    },
+    "arc_channel_resistance_ohm": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10000.0,
+      "default": 12.0
+    },
+    "arc_stepped_leader_segments": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 32,
+      "default": 8
+    },
+    "arc_thermal_ignition_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.0
+    },
+    "cable_recoil_energy_fraction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.75
+    },
+    "combustion_cell_size_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0,
+      "default": 0.5
+    },
+    "convective_heat_transfer_wm2k": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 200.0,
+      "default": 18.0
+    },
+    "cosserat_solver_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 4
+    },
+    "dry_insulator_conductivity_sm": {
+      "type": "number",
+      "minimum": 1e-15,
+      "maximum": 1e-06,
+      "default": 1e-12
+    },
+    "eddy_current_drag_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "enable_cosserat_ropes": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_electromagnetism": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_pyrolysis_fire": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "fire_hose_pressure_stiff_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 12.0
+    },
+    "fixed_substeps_per_step": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 8
+    },
+    "flashover_heat_flux_wm2": {
+      "type": "number",
+      "minimum": 5000.0,
+      "maximum": 100000.0,
+      "default": 20000.0
+    },
+    "flashover_temp_k": {
+      "type": "number",
+      "minimum": 650.0,
+      "maximum": 1400.0,
+      "default": 873.15
+    },
+    "gravity_mps2": {
+      "type": "number",
+      "minimum": -50.0,
+      "maximum": 50.0,
+      "default": -9.80665
+    },
+    "kirchhoff_max_iterations": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 1024,
+      "default": 128
+    },
+    "kirchhoff_residual_tolerance_v": {
+      "type": "number",
+      "minimum": 1e-08,
+      "maximum": 0.1,
+      "default": 1e-05
+    },
+    "magnetic_min_separation_m": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 1.0,
+      "default": 0.02
+    },
+    "max_arc_segments": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096,
+      "default": 256
+    },
+    "max_circuit_branches": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16384,
+      "default": 512
+    },
+    "max_circuit_nodes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8192,
+      "default": 256
+    },
+    "max_combustion_cells": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16384,
+      "default": 256
+    },
+    "max_magnetic_bodies": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096,
+      "default": 128
+    },
+    "max_pulley_obstacles": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2048,
+      "default": 64
+    },
+    "max_rod_elements": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65536,
+      "default": 2048
+    },
+    "max_rod_nodes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65536,
+      "default": 2048
+    },
+    "max_rods": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096,
+      "default": 64
+    },
+    "min_oxygen_flaming_frac": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.25,
+      "default": 0.12
+    },
+    "pulley_friction_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.25
+    },
+    "radiative_spread_factor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.85
+    },
+    "rod_angular_damping_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 0.55
+    },
+    "rod_linear_damping_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 0.35
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "water_suppression_cooling_w_per_mm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 50000.0,
+      "default": 3500.0
+    },
+    "wet_saltwater_conductivity_sm": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "default": 5.0
+    },
+    "wet_stone_conductivity_sm": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 10.0,
+      "default": 0.08
+    },
+    "wind_spread_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.6
+    }
+  }
+}

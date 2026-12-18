@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Persistence/Hardcore_HmacJournal_FullSync",
+  "category": "Subsystems",
+  "domain": "Persistence",
+  "title": "Hardcore HMAC-SHA256 Atomic Journal & Full Fsync",
+  "summary": "Maximum save integrity for ironman campaigns and studio QA: 5-slot rotating backup ring, mandatory F_FULLFSYNC barriers, hardware SHA-256 HMAC authentication, backup verification on rotate, and strict load checksums.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "persistence",
+    "save",
+    "hmac",
+    "fsync",
+    "ironman",
+    "crash-safe"
+  ],
+  "overridden_modules": [
+    "Persistence/Frontier/atomic_save_journal_config.json",
+    "Persistence/save_replay_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low (ARMv8 Crypto hardware SHA-256)",
+    "gpu_impact": "none",
+    "memory_impact": "low (5 rotating save slots on disk)",
+    "notes": "Guarantees zero corrupted saves even on sudden power loss; rejects tampered or unauthenticated files."
+  }
+}

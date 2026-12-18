@@ -1,4 +1,4 @@
-#include "DovePose.hpp"
+#include "Game/Wildlife/DovePose.hpp"
 #include <cassert>
 #include <cstdio>
 #include <limits>
@@ -65,8 +65,8 @@ void feeding( const City& city, const Mesh& mesh, uint32_t wingStart, Dove bird 
 // the first planted toe and the return to the folded pose.
 void receive( const City& city, const Mesh& mesh, uint32_t wingStart, Dove bird ) {
 	const Station target = bird.to;
-	const auto contact = Dove::lift + bird.duration;
-	for ( unsigned i = bird.age; i < contact + Dove::settle; ++i ) {
+	const auto contact = bird.settings.liftTicks + bird.duration;
+	for ( unsigned i = bird.age; i < contact + bird.settings.settleTicks; ++i ) {
 		assert( bird.active() && bird.age == i );
 		inspect( mesh, wingStart, bird );
 		const auto chest = doves::Pose::at( bird, {} ).link[0].columns[0].z;
@@ -85,7 +85,7 @@ void receive( const City& city, const Mesh& mesh, uint32_t wingStart, Dove bird 
 		// neither cancel the descent nor redirect the recovery.
 		const float yaw = bird.yaw();
 		bird.advance( city, bird.site[target] - V3{ 0, 0, 512 }, 720, resources::Bird::RockDove.data );
-		if ( bird.flyIn && i < Dove::lift + Dove::halfTurn ) {
+		if ( bird.flyIn && i < unsigned( bird.settings.liftTicks + bird.settings.descentTicks ) ) {
 			assert( bird.root().z >= 208.f );
 			assert( std::abs( std::remainder( bird.yaw() - yaw, 2 * doves::pi ) ) < .06f );
 		}
@@ -100,7 +100,7 @@ void occupied( const City& city, const Mesh& mesh, uint32_t wingStart, Dove bird
 	Registry localWorld;
 	Dove b = bird;
 	b.go( end, 4.f );
-	const auto pass = Dove::lift + b.duration;
+	const auto pass = b.settings.liftTicks + b.duration;
 	History history;
 	const Visibility all( matrix_identity_float4x4 );
 	const V3 origin{ 2500, -2500, 0 };
@@ -119,7 +119,7 @@ void occupied( const City& city, const Mesh& mesh, uint32_t wingStart, Dove bird
 		const V3 feet = chase ? V3{ std::min( b.site[end].x, 270.f + 6.f * i ), 90, 0 } : b.site[end];
 		b.advance( city, feet, chase ? 720.f : 0.f, resources::Bird::RockDove.data );
 		inspect( mesh, wingStart, b );
-		if ( i + 1 + Dove::descent >= pass ) {
+		if ( i + 1 + b.settings.descentTicks >= pass ) {
 			assert( b.root().z >= 208.f );
 			assert( std::abs( std::remainder( b.yaw() - yaw, 2 * doves::pi ) ) < .06f );
 		}
@@ -183,11 +183,83 @@ void decisions( City& city, const Dove& initial ) {
 
 	auto approach = initial;
 	approach.go( East, 0 );
-	approach.age = Dove::lift + approach.duration - Dove::descent - 1;
+	approach.age = approach.settings.liftTicks + approach.duration - approach.settings.descentTicks - 1;
 	assert( !once( approach, e - V3{ 672, 0, 0 }, 1, 720 ).flyPast );
 	const auto diverted = once( approach, e - V3{ 671, 0, 0 }, 1, 720 );
 	assert( diverted.flyPast && once( diverted, w, 0 ).flyPast );
 	city.sky = saved;
+}
+
+void configuredFlock( const City& city, const Flock& control, const Registry& baseline ) {
+	auto registry = ::game::orra::runtime::projectRegistry();
+	registry->setGameOverrideJson( "Wildlife/RockDoves", R"({
+        "flock_capacity":1, "suspend_below_z_cm":-400, "territory_offset_x_cm":1100
+    })" );
+	Flock limited( *registry );
+	Registry small;
+	limited.locate( small, city, {} );
+	assert( limited.count == 1 && small.size() == 1 && control.count >= 2 );
+	const auto slot = limited.active[0];
+	const auto saved = limited.state( small, slot );
+	assert( saved.id == control.state( baseline, slot ).id );
+	limited.observe( small, city, {}, 0, .5 / SimulationHz );
+	assert( limited.remaining == 500000 );
+	limited.observeTicks( small, city, V3{ 0, 0, -401 }, 0, 1 );
+	assert( limited.suspended && limited.remaining == 500000 );
+	assert( limited.state( small, slot ).phase == saved.phase );
+	History hidden;
+	hidden.prepare( small, limited, {}, false );
+	assert( !hidden.entries[slot].now.id );
+	limited.observe( small, city, V3{ 0, 0, -400 }, 0, .5 / SimulationHz );
+	assert( !limited.suspended && !limited.remaining && limited.state( small, slot ).phase != saved.phase );
+	hidden.prepare( small, limited, {}, false );
+	assert( hidden.entries[slot].now.id == saved.id && !hidden.entries[slot].valid );
+	limited.locate( small, city, V3{ 1100, 0, 0 } );
+	assert( limited.west == 0 && limited.count <= 1 && small.size() == limited.count );
+
+	registry->setGameOverrideJson( "Wildlife/RockDoves", R"({
+        "lift_ticks":21,"settle_ticks":32,"climb_ticks":55,"descent_ticks":68,
+        "retreat_stride_ticks":31,"retreat_step_cm":3,"cruise_altitude_base_cm":218,
+        "alert_ground_slew":0.5,"alert_flight_slew":0.25,"observer_max_z_cm":130
+    })" );
+	Flock tuned( *registry );
+	Registry world;
+	tuned.locate( world, city, {} );
+	const auto initial = control.state( baseline, 0 );
+	const auto g = initial.site[Grain];
+	const auto observed = tuned.state( world, 0 );
+	assert( observed.id == initial.id && simd_all( observed.root() == initial.root() ) );
+	assert( observed.retreatTicks() == 93 && initial.retreatTicks() == 96 );
+	const auto sky = city.climate( g, false );
+	const auto high = g + V3{ 0, 0, 145 };
+	assert( initial.survey( sky, high, 0, resources::Bird::RockDove.data ).onStreet );
+	assert( !observed.survey( sky, high, 0, resources::Bird::RockDove.data ).onStreet );
+	tuned.observeTicks( world, city, g, 0, 1 );
+	auto bird = tuned.state( world, 0 );
+	assert( bird.active() && !bird.age && bird.alert == .5f );
+	tuned.observeTicks( world, city, g, 0, 1 );
+	assert( tuned.state( world, 0 ).alert == .625f );
+	tuned.observeTicks( world, city, g, 0, 20 );
+	bird = tuned.state( world, 0 );
+	assert( bird.age == 21 && bird.altitude() == 0 );
+	tuned.observeTicks( world, city, g, 0, 55 );
+	bird = tuned.state( world, 0 );
+	assert( bird.altitude() == 218.f + float( bird.id % 21 ) );
+	History pose;
+	pose.prepare( world, tuned, {}, false );
+	assert( pose.entries[0].now.model.columns[3].z == bird.root().z );
+	assert( limited.settings.flockCapacity == 1 && limited.settings.liftTicks == 19 );
+	for ( auto invalid :
+		  { R"({"flock_capacity":9})", R"({"territory_offset_x_cm":1250})", R"({"settle_ticks":26})",
+			R"({"descent_ticks":26})", R"({"cruise_altitude_base_cm":300})" } ) {
+		registry->setGameOverrideJson( "Wildlife/RockDoves", invalid );
+		assert( !DoveSettings::loadDefaultConfig( *registry ) );
+	}
+	const auto missing =
+		registry->loadFromMemory<DoveSettings>( "MissingTerritory", R"({"schema_version":1})" );
+	assert( !missing && missing.error().keyPath == "flock_capacity" );
+	std::puts(
+		"Dove identity, budget, suspension, exact ticks, launch, altitude, pose and missing settings passed" );
 }
 } // namespace
 
@@ -212,6 +284,7 @@ int main() {
 	assert( first.id && birds.state( world, 1 ).id && !first.active() );
 	assert( first.cover[West] && !first.cover[Grain] && !first.cover[East] );
 	city.sky = weather::Sky::at( 0, true );
+	configuredFlock( city, birds, world );
 	feeding( city, mesh, plumage.wingStart, first );
 	decisions( city, first );
 	for ( Station end : { East, West } ) {
@@ -337,7 +410,7 @@ int main() {
 	for ( int k = 0; k < 1900; ++k ) {
 		const V3 feet = k < 500 ? V3{} : k < 600 ? V3{ 270, 90, 0 } : V3{ -500, 0, 0 };
 		city.sky = weather::Sky::at( k );
-		birds.observe( world, city, feet, 0, 1. / SimulationHz );
+		birds.observeTicks( world, city, feet, 0, 1 );
 		first = birds.state( world, 0 );
 		replay.observe( twin, city, feet, 0, .5 / SimulationHz );
 		replay.observe( twin, city, feet, 0, .5 / SimulationHz );

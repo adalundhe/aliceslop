@@ -1,6 +1,6 @@
 #pragma once
 // Compiled SkeletonBind.orr  84701b5d57f98105c4e2e81f720d478dc0b2d9055f1334cde6d6ec46a9e74124
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::SkeletonBind {
 struct Data {

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "spectral_bands": 4,
+  "wavelength_min_nm": 380.0,
+  "wavelength_max_nm": 780.0,
+  "max_adding_doubling_slabs": 6,
+  "lut_mu_resolution": 32,
+  "lut_alpha_resolution": 32,
+  "lut_vndf_samples_per_dim": 16,
+  "white_furnace_samples_per_dim": 12,
+  "white_furnace_ceiling": 1.005,
+  "cloude_eigen_tolerance": 0.0001,
+  "default_ambient_ior": 1.0,
+  "rayleigh_depolarization_factor": 0.96,
+  "enforce_strict_stokes_redshift": true,
+  "blackbody_min_temp_k": 100.0,
+  "blackbody_max_temp_k": 30000.0,
+  "parity_abs_tolerance": 0.0001,
+  "parity_rel_tolerance": 0.0001,
+  "max_batch_capacity": 4096
+}

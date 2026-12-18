@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "zones": {
+    "default_feather_margin_cm": 280.0
+  },
+  "one_shot_director": {
+    "default_handoff_duration_sec": 2.0,
+    "use_quintic_c2_hermite": true,
+    "match_start_end_acceleration": true
+  },
+  "continuity_guard": {
+    "enable_180_rule": true,
+    "enable_30_degree_rule": true,
+    "auto_mirror_on_180_violation": true
+  }
+}

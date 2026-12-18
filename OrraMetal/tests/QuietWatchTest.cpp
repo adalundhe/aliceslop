@@ -1,4 +1,4 @@
-#include "QuietWatch.hpp"
+#include "Game/Characters/Locomotion/QuietWatch.hpp"
 #include <cmath>
 #include <cstdio>
 #include <stdexcept>
@@ -44,8 +44,8 @@ void cycle() {
 		}
 	}
 	require( count == 2 * std::size( Watch::beats ) && longest > shortest, "Missing varied watch" );
-	std::printf( "%u actions, %.2f to %.2f seconds between actions\n",
-				 count, shortest * SimulationTick, longest * SimulationTick );
+	std::printf( "%u actions, %.2f to %.2f seconds between actions\n", count, shortest * SimulationTick,
+				 longest * SimulationTick );
 }
 
 void handoff() {

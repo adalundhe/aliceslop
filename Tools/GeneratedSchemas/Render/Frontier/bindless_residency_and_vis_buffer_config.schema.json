@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Frontier/bindless_residency_and_vis_buffer_config.schema.json",
+  "title": "BindlessResidencyAndVisBufferConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Frontier/bindless_residency_and_vis_buffer_config.json (source: OrraMetal/Engine/Render/Frontier/BindlessResidencyAndVisBuffer.hpp:147)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enable_checkerboard_half_width",
+    "enable_cone_cull",
+    "enable_hw_mesh_shader",
+    "enable_residency_sets",
+    "enable_sw_raster",
+    "enable_two_pass_hiz",
+    "enabled",
+    "hiz_depth_bias",
+    "hiz_height",
+    "hiz_mip_levels",
+    "hiz_width",
+    "max_bindless_buffers",
+    "max_bindless_samplers",
+    "max_bindless_textures",
+    "max_bindless_tlas",
+    "max_clusters",
+    "max_local_indices",
+    "max_materials",
+    "max_meshlets",
+    "max_tile_bins",
+    "max_vertices",
+    "residency_set_initial_capacity",
+    "schema_version",
+    "subpixel_cull_threshold_px",
+    "sw_raster_max_tri_area_px2",
+    "tile_size_px",
+    "visbuffer_height",
+    "visbuffer_width"
+  ],
+  "properties": {
+    "enable_checkerboard_half_width": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_cone_cull": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_hw_mesh_shader": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_residency_sets": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_sw_raster": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_two_pass_hiz": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "hiz_depth_bias": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "default": 0.0001
+    },
+    "hiz_height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8192,
+      "default": 360
+    },
+    "hiz_mip_levels": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 10
+    },
+    "hiz_width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8192,
+      "default": 640
+    },
+    "max_bindless_buffers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4194304,
+      "default": 8192
+    },
+    "max_bindless_samplers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 2048
+    },
+    "max_bindless_textures": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4194304,
+      "default": 4096
+    },
+    "max_bindless_tlas": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 2048
+    },
+    "max_clusters": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 65536
+    },
+    "max_local_indices": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 201326592,
+      "default": 786432
+    },
+    "max_materials": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "max_meshlets": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 65536
+    },
+    "max_tile_bins": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 65536
+    },
+    "max_vertices": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 67108864,
+      "default": 262144
+    },
+    "residency_set_initial_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4194304,
+      "default": 2048
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "subpixel_cull_threshold_px": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 64.0,
+      "default": 0.5
+    },
+    "sw_raster_max_tri_area_px2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "default": 4.0
+    },
+    "tile_size_px": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 16,
+      "x-orra-power-of-two": true,
+      "default": 16
+    },
+    "visbuffer_height": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 16384,
+      "default": 1440
+    },
+    "visbuffer_width": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 16384,
+      "default": 2560
+    }
+  }
+}

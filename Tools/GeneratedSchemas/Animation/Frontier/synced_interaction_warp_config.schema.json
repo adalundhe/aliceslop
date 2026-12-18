@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Animation/Frontier/synced_interaction_warp_config.schema.json",
+  "title": "SyncedInteractionWarpConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Animation/Frontier/synced_interaction_warp_config.json (source: OrraMetal/Engine/Animation/Frontier/SyncedInteractionWarp.hpp:74)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "clearance_margin_cm",
+    "contact_ik_lead_in",
+    "contact_ik_lead_out",
+    "max_limb_extension_ratio",
+    "max_obstacle_height_cm",
+    "max_synced_actors",
+    "max_warp_anchors",
+    "min_obstacle_height_cm",
+    "schema_version",
+    "sync_approach_blend_window",
+    "sync_contact_ik_window"
+  ],
+  "properties": {
+    "clearance_margin_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 8.0
+    },
+    "contact_ik_lead_in": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.95,
+      "default": 0.08
+    },
+    "contact_ik_lead_out": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.95,
+      "default": 0.08
+    },
+    "max_limb_extension_ratio": {
+      "type": "number",
+      "minimum": 0.7,
+      "maximum": 0.9999,
+      "default": 0.995
+    },
+    "max_obstacle_height_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 10000.0,
+      "default": 180.0
+    },
+    "max_synced_actors": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 1024,
+      "default": 4
+    },
+    "max_warp_anchors": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4096,
+      "default": 8
+    },
+    "min_obstacle_height_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5000.0,
+      "default": 60.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sync_approach_blend_window": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "sync_contact_ik_window": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 1.0,
+      "default": 0.14
+    }
+  }
+}

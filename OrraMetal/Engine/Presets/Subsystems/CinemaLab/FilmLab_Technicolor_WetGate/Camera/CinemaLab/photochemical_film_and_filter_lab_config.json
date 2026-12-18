@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "emulsion_lab": {
+    "default_emulsion": "technicolor_3strip_iv",
+    "push_pull_stops": 0.25,
+    "bleach_bypass_mix": 0.0,
+    "wet_gate_scratch_healing": 1.0,
+    "film_blend_weight": 1.0
+  },
+  "filter_catalog": {
+    "default_diffusion_filter": "black_pro_mist_1_8",
+    "default_diffusion_strength": 0.65
+  }
+}

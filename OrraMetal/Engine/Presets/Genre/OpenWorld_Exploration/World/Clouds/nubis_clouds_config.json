@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "coverage": 0.48,
+  "weather_tile_span_m": 64000.0,
+  "wind_speed_mps": 11.0,
+  "enable_aerial_perspective": true,
+  "max_far_steps": 64
+}

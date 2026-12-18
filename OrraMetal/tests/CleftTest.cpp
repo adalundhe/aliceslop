@@ -1,7 +1,7 @@
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include "Resources/Generated/Quarry.hpp"
-#include "WorldAddress.hpp"
-#include "WorldVariation.hpp"
+#include "Game/City/WorldAddress.hpp"
+#include "Game/City/WorldVariation.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

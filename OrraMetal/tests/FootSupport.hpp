@@ -1,7 +1,7 @@
 #pragma once
-#include "Rig.hpp"
-#include "Sole.hpp"
-#include "TreadPath.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Characters/Garments/Sole.hpp"
+#include "tests/TreadPath.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>

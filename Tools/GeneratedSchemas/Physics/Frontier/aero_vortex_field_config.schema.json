@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Frontier/aero_vortex_field_config.schema.json",
+  "title": "AeroVortexFieldConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Frontier/aero_vortex_field_config.json (source: OrraMetal/Engine/Physics/Frontier/AeroVortexField.hpp:51)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "air_density_kg_m3",
+    "air_kinematic_viscosity_m2_s",
+    "body_shed_circulation_coeff",
+    "curl_noise_amplitude_mps",
+    "curl_noise_frequency_inv_m",
+    "curl_noise_time_scale",
+    "eddy_viscosity_m2_s",
+    "friedlander_decay_b",
+    "max_core_radius_m",
+    "max_shockwaves",
+    "max_vortex_particles",
+    "min_core_radius_m",
+    "schema_version",
+    "shock_reference_radius_m",
+    "speed_of_sound_mps",
+    "stylize_curl_turbulence_scale",
+    "stylize_shockwave_exaggeration",
+    "stylize_vortex_gain",
+    "sword_shed_circulation_coeff",
+    "vortex_decay_rate_per_s",
+    "vortex_stretching_scale"
+  ],
+  "properties": {
+    "air_density_kg_m3": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 20.0,
+      "default": 1.225
+    },
+    "air_kinematic_viscosity_m2_s": {
+      "type": "number",
+      "minimum": 1e-07,
+      "maximum": 1.0,
+      "default": 1.5e-05
+    },
+    "body_shed_circulation_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.28
+    },
+    "cpu_query_chunk": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 64
+    },
+    "cpu_step_chunk": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "curl_noise_amplitude_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 0.35
+    },
+    "curl_noise_frequency_inv_m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 20.0,
+      "default": 0.85
+    },
+    "curl_noise_time_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.6
+    },
+    "eddy_viscosity_m2_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.008
+    },
+    "friedlander_decay_b": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.6
+    },
+    "max_core_radius_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 25.0,
+      "default": 2.5
+    },
+    "max_shockwaves": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 32
+    },
+    "max_vortex_particles": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 262144,
+      "default": 4096
+    },
+    "min_core_radius_m": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 1.0,
+      "default": 0.04
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "shock_reference_radius_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 20.0,
+      "default": 1.0
+    },
+    "speed_of_sound_mps": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 2000.0,
+      "default": 343.0
+    },
+    "stylize_curl_turbulence_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.0
+    },
+    "stylize_shockwave_exaggeration": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.0
+    },
+    "stylize_vortex_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.0
+    },
+    "sword_shed_circulation_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.42
+    },
+    "vortex_decay_rate_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.18
+    },
+    "vortex_stretching_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 1.0
+    }
+  }
+}

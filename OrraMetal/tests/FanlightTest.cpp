@@ -1,8 +1,8 @@
 // Link with the CityTest prerequisites. No GPU or live entity state needed.
-#include "City.hpp"
-#include "Physics/District.hpp"
-#include "Physics/RigidQuery.hpp"
-#include "Lighting/Weather/Shelter.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Physics/District.hpp"
+#include "Game/Physics/RigidQuery.hpp"
+#include "Game/Lighting/Weather/Shelter.hpp"
 #include <cmath>
 #include <cstdio>
 #include <stdexcept>

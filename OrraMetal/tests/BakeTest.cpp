@@ -1,5 +1,5 @@
 // From the repository root, build with OrraMetal/City.cpp and -IOrraMetal.
-#include "Lighting/Bake/Publish.hpp"
+#include "Game/Lighting/Bake/Publish.hpp"
 #include <cassert>
 #include <chrono>
 #include <cstdio>

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/SteamVent_QuenchPlume",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Pressurized Steam Vent & Hot-Steel Quench Plume",
+  "summary": "Geothermal geysers, locomotive relief valves, and blacksmith oil/water quench tanks: explosive 6.5x flash-steam yield with 5.2x vapor expansion, rapid 1,450 K latent quench cooling and 12.0 fuel suppression, crisp 14 cm VDB billowing plumes rising at 16.5 m/s^2 steam buoyancy, and saturated warm condensation.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "fluids",
+    "steam",
+    "quench",
+    "plume",
+    "geyser",
+    "vdb"
+  ],
+  "overridden_modules": [
+    "Physics/Fluids/Frontier/sparse_fluid_vdb_config.json",
+    "Physics/Fluids/fluid_gas_compute_config.json",
+    "Physics/Thermo/condensation_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium-high (1024 fine 14 cm VDB bricks with BFECC & vorticity)",
+    "memory_impact": "medium",
+    "notes": "Pairs seamlessly with MoltenForge_1400K_Incandescence for live blade-quenching steam eruptions."
+  }
+}

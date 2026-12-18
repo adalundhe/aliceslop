@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "max_instructions": 256,
+  "max_scalar_registers": 64,
+  "max_spring_slots": 64,
+  "default_spring_omega": 14.0,
+  "default_spring_zeta": 0.72,
+  "default_gravity_cm_s2": -980.665,
+  "max_spring_dt_sec": 0.1,
+  "breathing_base_hz": 0.25,
+  "breathing_exertion_hz_gain": 0.65,
+  "allow_substep_clamping": true
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/API/orra_engine_config.schema.json",
+  "title": "OrraEngineConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/API/orra_engine_config.json (source: OrraMetal/Engine/API/OrraEngine.hpp:54)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_fixed_dt_hz",
+    "enable_ai",
+    "enable_audio",
+    "enable_motion_and_bio",
+    "enable_physics",
+    "enable_visuals",
+    "reset_frame_arena_each_tick",
+    "schema_version"
+  ],
+  "properties": {
+    "auto_wire_shared_buses": {
+      "type": "boolean",
+      "default": true
+    },
+    "default_fixed_dt_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000.0,
+      "default": 60.0
+    },
+    "enable_ai": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_audio": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_cinema_and_automation": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_frontier_render": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_motion_and_bio": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_physics": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_production_and_platform": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_visuals": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_world_and_weather": {
+      "type": "boolean",
+      "default": false
+    },
+    "reset_frame_arena_each_tick": {
+      "type": "boolean",
+      "default": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

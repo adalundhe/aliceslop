@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/utility_adaptive_ai_config.schema.json",
+  "title": "UtilityAdaptiveAiConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/utility_adaptive_ai_config.json (source: OrraMetal/Engine/AI/UtilityAdaptiveAI.hpp:109)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "compensation_strength",
+    "default_hysteresis_bonus",
+    "default_min_action_hold_sec",
+    "default_momentum_bonus",
+    "default_momentum_decay_sec",
+    "full_confidence_observations",
+    "habit_decay_rate_per_sec",
+    "habit_ema_alpha",
+    "max_anti_ranged_bonus",
+    "max_delayed_swing_prob",
+    "max_feint_rate",
+    "max_flank_bias",
+    "max_global_adaptation_cap",
+    "max_guard_break_bonus",
+    "max_heal_punish_bonus",
+    "max_high_ground_flush_bonus",
+    "min_observations_for_adaptation",
+    "parallel_min_agents",
+    "schema_version",
+    "switch_threshold_margin"
+  ],
+  "properties": {
+    "compensation_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1.0
+    },
+    "default_hysteresis_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.08
+    },
+    "default_min_action_hold_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.45
+    },
+    "default_momentum_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.12
+    },
+    "default_momentum_decay_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 30.0,
+      "default": 1.5
+    },
+    "full_confidence_observations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 10
+    },
+    "habit_decay_rate_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.03
+    },
+    "habit_ema_alpha": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.75,
+      "default": 0.22
+    },
+    "max_anti_ranged_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.75,
+      "default": 0.4
+    },
+    "max_considerations_per_action": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 8
+    },
+    "max_delayed_swing_prob": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.75,
+      "default": 0.4
+    },
+    "max_feint_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.75,
+      "default": 0.45
+    },
+    "max_flank_bias": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.75,
+      "default": 0.35
+    },
+    "max_global_adaptation_cap": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.85,
+      "default": 0.65
+    },
+    "max_guard_break_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.75,
+      "default": 0.45
+    },
+    "max_heal_punish_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.75,
+      "default": 0.4
+    },
+    "max_high_ground_flush_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.75,
+      "default": 0.4
+    },
+    "max_utility_actions_per_set": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 512,
+      "default": 16
+    },
+    "max_utility_axes": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 1024,
+      "default": 32
+    },
+    "min_observations_for_adaptation": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 3
+    },
+    "parallel_min_agents": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "switch_threshold_margin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.05
+    }
+  }
+}

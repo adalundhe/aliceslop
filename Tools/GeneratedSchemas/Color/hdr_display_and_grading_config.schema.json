@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Color/hdr_display_and_grading_config.schema.json",
+  "title": "HdrDisplayAndGradingConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Color/hdr_display_and_grading_config.json (source: OrraMetal/Engine/Color/HdrDisplayAndGrading.hpp:122)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bt1886_black_level_nits",
+    "bt1886_gamma",
+    "cdl_offset_rgb",
+    "cdl_power_rgb",
+    "cdl_saturation",
+    "cdl_slope_rgb",
+    "cie_scope_resolution",
+    "dci_p3_gamma",
+    "default_display_target",
+    "default_lut_batch_capacity",
+    "default_tonemapper",
+    "enable_3d_lut",
+    "enable_aces_rgc_pre_grade",
+    "enable_false_color_overlay",
+    "exposure_ev",
+    "hdr10_mastering_peak_nits",
+    "hlg_system_peak_nits",
+    "log_gain_rgb",
+    "log_gamma_rgb",
+    "log_lift_rgb",
+    "max_cube_lut_dim",
+    "out_of_gamut_tolerance",
+    "schema_version",
+    "scope_height",
+    "scope_width",
+    "sdr_reference_white_nits",
+    "xdr_peak_nits"
+  ],
+  "properties": {
+    "bt1886_black_level_nits": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.05
+    },
+    "bt1886_gamma": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 6.0,
+      "default": 2.4
+    },
+    "cdl_offset_rgb": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -16.0,
+        "maximum": 16.0
+      },
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "cdl_power_rgb": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 16.0
+      },
+      "default": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "cdl_saturation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 16.0,
+      "default": 1.0
+    },
+    "cdl_slope_rgb": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 64.0
+      },
+      "default": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "cie_scope_resolution": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "default": 256
+    },
+    "dci_p3_gamma": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 6.0,
+      "default": 2.6
+    },
+    "default_display_target": {
+      "type": "string",
+      "minLength": 1,
+      "default": "apple_xdr_edr"
+    },
+    "default_lut_batch_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 4096
+    },
+    "default_tonemapper": {
+      "type": "string",
+      "minLength": 1,
+      "default": "aces_2_0"
+    },
+    "enable_3d_lut": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_aces_rgc_pre_grade": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_false_color_overlay": {
+      "type": "boolean",
+      "default": false
+    },
+    "exposure_ev": {
+      "type": "number",
+      "minimum": -32.0,
+      "maximum": 32.0,
+      "default": 0.0
+    },
+    "hdr10_mastering_peak_nits": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 100000.0,
+      "default": 1000.0
+    },
+    "hlg_system_peak_nits": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 100000.0,
+      "default": 1000.0
+    },
+    "log_gain_rgb": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 64.0
+      },
+      "default": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "log_gamma_rgb": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 16.0
+      },
+      "default": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "log_lift_rgb": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -8.0,
+        "maximum": 8.0
+      },
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "max_cube_lut_dim": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 512,
+      "default": 256
+    },
+    "out_of_gamut_tolerance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.001
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "scope_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "default": 256
+    },
+    "scope_width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 8192,
+      "default": 256
+    },
+    "sdr_reference_white_nits": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10000.0,
+      "default": 100.0
+    },
+    "xdr_peak_nits": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 100000.0,
+      "default": 1600.0
+    }
+  }
+}

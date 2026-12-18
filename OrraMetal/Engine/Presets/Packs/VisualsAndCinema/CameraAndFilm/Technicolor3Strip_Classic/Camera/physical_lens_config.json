@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "base_iso": 100.0,
+    "dynamic_range_stops": 11.0
+  },
+  "optics": {
+    "aperture_fstop": 4.0,
+    "abbe_number_vd": 52.0,
+    "frame_rate_fps": 24.0,
+    "iso": 100.0
+  }
+}

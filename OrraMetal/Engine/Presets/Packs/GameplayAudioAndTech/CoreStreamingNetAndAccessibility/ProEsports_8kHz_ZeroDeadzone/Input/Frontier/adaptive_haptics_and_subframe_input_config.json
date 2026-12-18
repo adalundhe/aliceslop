@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "initial_event_queue_capacity": 8192,
+  "expected_polling_rate_hz": 8000,
+  "max_prediction_horizon_ms": 4.0,
+  "cursor_kalman_process_noise": 450000.0,
+  "cursor_kalman_measurement_noise": 0.12,
+  "cursor_velocity_damping": 0.96,
+  "gyro_kalman_measurement_noise": 0.03,
+  "hold_toggle_debounce_ms": 10.0
+}

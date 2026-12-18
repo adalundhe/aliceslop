@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "enable_thin_film_search": true,
+  "thin_film_accept_ratio": 0.92
+}

@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "input_ring_capacity_pow2": 16384,
+  "keyframe_capacity": 128
+}

@@ -1,7 +1,7 @@
 // Link with the same encounter objects as CastTest and -lz. Run from the project root.
-#include "Visibility/CasterBounds.hpp"
-#include "City.hpp"
-#include "LightGrid.hpp"
+#include "Game/Visibility/CasterBounds.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Runtime/LightGrid.hpp"
 #include <cassert>
 #include <cstdio>
 

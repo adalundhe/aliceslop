@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Materials/weathering_field_config.schema.json",
+  "title": "WeatheringFieldConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Materials/weathering_field_config.json (source: OrraMetal/Engine/Materials/WeatheringField.hpp:41)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "allow_unbounded_gpu_growth",
+    "cpu_parallel_chunk_size",
+    "cpu_parallel_min_batch",
+    "enabled_by_default",
+    "environment_defaults",
+    "gpu_threadgroup_size",
+    "max_gpu_surfaces",
+    "rates",
+    "schema_version"
+  ],
+  "properties": {
+    "allow_unbounded_gpu_growth": {
+      "type": "boolean",
+      "default": true
+    },
+    "cpu_parallel_chunk_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 64
+    },
+    "cpu_parallel_min_batch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 256
+    },
+    "enabled_by_default": {
+      "type": "boolean",
+      "default": true
+    },
+    "environment_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ambient_temp_k",
+        "rain_intensity_mm_hr",
+        "relative_humidity_01",
+        "salinity_g_kg",
+        "snowfall_rate_mm_hr",
+        "storm_duration_s",
+        "wind_speed_mps"
+      ],
+      "properties": {
+        "ambient_temp_k": {
+          "type": "number",
+          "minimum": 50.0,
+          "maximum": 3000.0,
+          "default": 286.15
+        },
+        "rain_intensity_mm_hr": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2000.0,
+          "default": 4.5
+        },
+        "relative_humidity_01": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.72
+        },
+        "salinity_g_kg": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 42.0,
+          "default": 0.5
+        },
+        "snowfall_rate_mm_hr": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2000.0,
+          "default": 0.0
+        },
+        "storm_duration_s": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 315360000.0,
+          "default": 1800.0
+        },
+        "wind_speed_mps": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 300.0,
+          "default": 4.0
+        }
+      }
+    },
+    "gpu_threadgroup_size": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 1024,
+      "default": 256
+    },
+    "max_gpu_surfaces": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16777216,
+      "default": 65536
+    },
+    "rates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "char_full_temp_k",
+        "char_onset_temp_k",
+        "maritime_salinity_boost",
+        "moss_growth_tau_hours",
+        "moss_max_thickness_mm",
+        "moss_sun_inhibition",
+        "oxidation_max_thickness_um",
+        "oxidation_tau_hours",
+        "runoff_film_gain_mm",
+        "runoff_streak_contrast",
+        "scratch_patina_carve_gain",
+        "soot_max_thickness_mm",
+        "uv_bleach_tau_hours",
+        "uv_max_bleach_01",
+        "wear_deposit_scrub_strength",
+        "wear_polish_roughness_reduction"
+      ],
+      "properties": {
+        "char_full_temp_k": {
+          "type": "number",
+          "minimum": 350.0,
+          "maximum": 5000.0,
+          "default": 760.0
+        },
+        "char_onset_temp_k": {
+          "type": "number",
+          "minimum": 300.0,
+          "maximum": 4000.0,
+          "default": 510.0
+        },
+        "maritime_salinity_boost": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 100.0,
+          "default": 2.4
+        },
+        "moss_growth_tau_hours": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000000.0,
+          "default": 180.0
+        },
+        "moss_max_thickness_mm": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 500.0,
+          "default": 6.5
+        },
+        "moss_sun_inhibition": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.88
+        },
+        "oxidation_max_thickness_um": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 50000.0,
+          "default": 140.0
+        },
+        "oxidation_tau_hours": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000000.0,
+          "default": 240.0
+        },
+        "runoff_film_gain_mm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 0.85
+        },
+        "runoff_streak_contrast": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.35
+        },
+        "scratch_patina_carve_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 16.0,
+          "default": 1.0
+        },
+        "soot_max_thickness_mm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 500.0,
+          "default": 3.0
+        },
+        "uv_bleach_tau_hours": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 10000000.0,
+          "default": 1200.0
+        },
+        "uv_max_bleach_01": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.65
+        },
+        "wear_deposit_scrub_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.92
+        },
+        "wear_polish_roughness_reduction": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.45
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

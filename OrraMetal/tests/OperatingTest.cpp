@@ -1,5 +1,5 @@
-#include "Lighting/Operating.hpp"
-#include "Lighting/Updates.hpp"
+#include "Game/Lighting/Operating.hpp"
+#include "Game/Lighting/Updates.hpp"
 #include <cassert>
 #include <cstdio>
 #include <limits>

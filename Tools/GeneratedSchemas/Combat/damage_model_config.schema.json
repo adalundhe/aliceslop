@@ -1,0 +1,1030 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Combat/damage_model_config.schema.json",
+  "title": "DamageModelConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Combat/damage_model_config.json (source: OrraMetal/Engine/Combat/DamageModel.hpp:752)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "armor_stacks",
+    "footing_friction",
+    "hit_zone_vulnerability",
+    "schema_version",
+    "solver",
+    "stylization_presets",
+    "weapons",
+    "zone_detachment_threshold_j"
+  ],
+  "properties": {
+    "armor_stacks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "light_tailored_coat",
+        "mail_and_gambeson",
+        "plate_knight",
+        "unarmored_flesh"
+      ],
+      "properties": {
+        "light_tailored_coat": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "layers"
+          ],
+          "properties": {
+            "layers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "acoustic_coupling",
+                  "blunt_damping",
+                  "cut_toughness_j_m2",
+                  "density_kg_m3",
+                  "dent_depth_mm",
+                  "integrity",
+                  "kind",
+                  "material_id",
+                  "present",
+                  "restitution",
+                  "surface_friction",
+                  "thermal_conductivity_w_mk",
+                  "thickness_mm",
+                  "wetness",
+                  "yield_strength_mpa"
+                ],
+                "properties": {
+                  "acoustic_coupling": {
+                    "type": "number",
+                    "default": 0.05
+                  },
+                  "blunt_damping": {
+                    "type": "number",
+                    "default": 0.18
+                  },
+                  "cut_toughness_j_m2": {
+                    "type": "number",
+                    "default": 42000.0
+                  },
+                  "density_kg_m3": {
+                    "type": "number",
+                    "default": 780.0
+                  },
+                  "dent_depth_mm": {
+                    "type": "number",
+                    "default": 0.0
+                  },
+                  "integrity": {
+                    "type": "number",
+                    "default": 1.0
+                  },
+                  "kind": {
+                    "type": "string",
+                    "default": "outer_coat"
+                  },
+                  "material_id": {
+                    "type": "integer",
+                    "default": 2
+                  },
+                  "present": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "restitution": {
+                    "type": "number",
+                    "default": 0.08
+                  },
+                  "surface_friction": {
+                    "type": "number",
+                    "default": 0.42
+                  },
+                  "thermal_conductivity_w_mk": {
+                    "type": "number",
+                    "default": 0.045
+                  },
+                  "thickness_mm": {
+                    "type": "number",
+                    "default": 3.2
+                  },
+                  "wetness": {
+                    "type": "number",
+                    "default": 0.0
+                  },
+                  "yield_strength_mpa": {
+                    "type": "number",
+                    "default": 18.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "mail_and_gambeson": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "layers"
+          ],
+          "properties": {
+            "layers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "acoustic_coupling",
+                  "blunt_damping",
+                  "cut_toughness_j_m2",
+                  "density_kg_m3",
+                  "dent_depth_mm",
+                  "integrity",
+                  "kind",
+                  "material_id",
+                  "present",
+                  "restitution",
+                  "surface_friction",
+                  "thermal_conductivity_w_mk",
+                  "thickness_mm",
+                  "wetness",
+                  "yield_strength_mpa"
+                ],
+                "properties": {
+                  "acoustic_coupling": {
+                    "type": "number",
+                    "default": 0.05
+                  },
+                  "blunt_damping": {
+                    "type": "number",
+                    "default": 0.15
+                  },
+                  "cut_toughness_j_m2": {
+                    "type": "number",
+                    "default": 38000.0
+                  },
+                  "density_kg_m3": {
+                    "type": "number",
+                    "default": 760.0
+                  },
+                  "dent_depth_mm": {
+                    "type": "number",
+                    "default": 0.0
+                  },
+                  "integrity": {
+                    "type": "number",
+                    "default": 1.0
+                  },
+                  "kind": {
+                    "type": "string",
+                    "default": "outer_coat"
+                  },
+                  "material_id": {
+                    "type": "integer",
+                    "default": 2
+                  },
+                  "present": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "restitution": {
+                    "type": "number",
+                    "default": 0.08
+                  },
+                  "surface_friction": {
+                    "type": "number",
+                    "default": 0.44
+                  },
+                  "thermal_conductivity_w_mk": {
+                    "type": "number",
+                    "default": 0.045
+                  },
+                  "thickness_mm": {
+                    "type": "number",
+                    "default": 3.5
+                  },
+                  "wetness": {
+                    "type": "number",
+                    "default": 0.0
+                  },
+                  "yield_strength_mpa": {
+                    "type": "number",
+                    "default": 16.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "plate_knight": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "layers"
+          ],
+          "properties": {
+            "layers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "acoustic_coupling",
+                  "blunt_damping",
+                  "cut_toughness_j_m2",
+                  "density_kg_m3",
+                  "dent_depth_mm",
+                  "integrity",
+                  "kind",
+                  "material_id",
+                  "present",
+                  "restitution",
+                  "surface_friction",
+                  "thermal_conductivity_w_mk",
+                  "thickness_mm",
+                  "wetness",
+                  "yield_strength_mpa"
+                ],
+                "properties": {
+                  "acoustic_coupling": {
+                    "type": "number",
+                    "default": 0.85
+                  },
+                  "blunt_damping": {
+                    "type": "number",
+                    "default": 0.12
+                  },
+                  "cut_toughness_j_m2": {
+                    "type": "number",
+                    "default": 240000.0
+                  },
+                  "density_kg_m3": {
+                    "type": "number",
+                    "default": 7860.0
+                  },
+                  "dent_depth_mm": {
+                    "type": "number",
+                    "default": 0.0
+                  },
+                  "integrity": {
+                    "type": "number",
+                    "default": 1.0
+                  },
+                  "kind": {
+                    "type": "string",
+                    "default": "plate"
+                  },
+                  "material_id": {
+                    "type": "integer",
+                    "default": 13
+                  },
+                  "present": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "restitution": {
+                    "type": "number",
+                    "default": 0.38
+                  },
+                  "surface_friction": {
+                    "type": "number",
+                    "default": 0.16
+                  },
+                  "thermal_conductivity_w_mk": {
+                    "type": "number",
+                    "default": 45.0
+                  },
+                  "thickness_mm": {
+                    "type": "number",
+                    "default": 2.2
+                  },
+                  "wetness": {
+                    "type": "number",
+                    "default": 0.0
+                  },
+                  "yield_strength_mpa": {
+                    "type": "number",
+                    "default": 920.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "unarmored_flesh": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "layers"
+          ],
+          "properties": {
+            "layers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "acoustic_coupling",
+                  "blunt_damping",
+                  "cut_toughness_j_m2",
+                  "density_kg_m3",
+                  "dent_depth_mm",
+                  "integrity",
+                  "kind",
+                  "material_id",
+                  "present",
+                  "restitution",
+                  "surface_friction",
+                  "thermal_conductivity_w_mk",
+                  "thickness_mm",
+                  "wetness",
+                  "yield_strength_mpa"
+                ],
+                "properties": {
+                  "acoustic_coupling": {
+                    "type": "number",
+                    "default": 0.12
+                  },
+                  "blunt_damping": {
+                    "type": "number",
+                    "default": 0.3
+                  },
+                  "cut_toughness_j_m2": {
+                    "type": "number",
+                    "default": 1800.0
+                  },
+                  "density_kg_m3": {
+                    "type": "number",
+                    "default": 1060.0
+                  },
+                  "dent_depth_mm": {
+                    "type": "number",
+                    "default": 0.0
+                  },
+                  "integrity": {
+                    "type": "number",
+                    "default": 1.0
+                  },
+                  "kind": {
+                    "type": "string",
+                    "default": "tissue_bone"
+                  },
+                  "material_id": {
+                    "type": "integer",
+                    "default": 1
+                  },
+                  "present": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "restitution": {
+                    "type": "number",
+                    "default": 0.06
+                  },
+                  "surface_friction": {
+                    "type": "number",
+                    "default": 0.45
+                  },
+                  "thermal_conductivity_w_mk": {
+                    "type": "number",
+                    "default": 0.48
+                  },
+                  "thickness_mm": {
+                    "type": "number",
+                    "default": 45.0
+                  },
+                  "wetness": {
+                    "type": "number",
+                    "default": 0.0
+                  },
+                  "yield_strength_mpa": {
+                    "type": "number",
+                    "default": 12.0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "footing_friction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "airborne",
+        "dry_stone",
+        "ice",
+        "mud",
+        "oil_slick",
+        "snow",
+        "wet_cobble"
+      ],
+      "properties": {
+        "airborne": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.0
+        },
+        "dry_stone": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.78
+        },
+        "ice": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.08
+        },
+        "mud": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.28
+        },
+        "oil_slick": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.14
+        },
+        "snow": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.24
+        },
+        "wet_cobble": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.42
+        }
+      }
+    },
+    "hit_zone_vulnerability": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "default": [
+        1.65,
+        1.85,
+        1.0,
+        0.78,
+        0.78,
+        0.65,
+        0.65,
+        1.05,
+        0.85,
+        0.85,
+        0.6,
+        0.6,
+        0.0
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attacker_wall_rebound_cm",
+        "default_base_of_support_radius_m",
+        "default_defender_mass_kg",
+        "default_global_damage_scale",
+        "default_lethal_trauma_threshold",
+        "defender_back_wall_crush_cm",
+        "perfect_deflect_window_sec",
+        "timed_parry_window_sec"
+      ],
+      "properties": {
+        "attacker_wall_rebound_cm": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 2000.0,
+          "default": 275.0
+        },
+        "default_base_of_support_radius_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 3.0,
+          "default": 0.24
+        },
+        "default_defender_mass_kg": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 5000.0,
+          "default": 62.0
+        },
+        "default_global_damage_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 1.0
+        },
+        "default_lethal_trauma_threshold": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000000.0,
+          "default": 140.0
+        },
+        "defender_back_wall_crush_cm": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 500.0,
+          "default": 28.0
+        },
+        "perfect_deflect_window_sec": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.5,
+          "default": 0.055
+        },
+        "timed_parry_window_sec": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.0,
+          "default": 0.125
+        }
+      }
+    },
+    "stylization_presets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cinematic_action",
+        "realism_default",
+        "stylized_anime"
+      ],
+      "properties": {
+        "cinematic_action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "camera_shake_scale",
+            "hitstop_scale",
+            "impulse_exaggeration",
+            "parry_arc_shockwave",
+            "parry_spark_yield",
+            "recoil_exaggeration",
+            "stagger_arc_scale"
+          ],
+          "properties": {
+            "camera_shake_scale": {
+              "type": "number",
+              "default": 1.4
+            },
+            "hitstop_scale": {
+              "type": "number",
+              "default": 1.65
+            },
+            "impulse_exaggeration": {
+              "type": "number",
+              "default": 1.35
+            },
+            "parry_arc_shockwave": {
+              "type": "number",
+              "default": 1.6
+            },
+            "parry_spark_yield": {
+              "type": "number",
+              "default": 1.9
+            },
+            "recoil_exaggeration": {
+              "type": "number",
+              "default": 1.3
+            },
+            "stagger_arc_scale": {
+              "type": "number",
+              "default": 1.4
+            }
+          }
+        },
+        "realism_default": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "camera_shake_scale",
+            "hitstop_scale",
+            "impulse_exaggeration",
+            "parry_arc_shockwave",
+            "parry_spark_yield",
+            "recoil_exaggeration",
+            "stagger_arc_scale"
+          ],
+          "properties": {
+            "camera_shake_scale": {
+              "type": "number",
+              "default": 1.0
+            },
+            "hitstop_scale": {
+              "type": "number",
+              "default": 1.0
+            },
+            "impulse_exaggeration": {
+              "type": "number",
+              "default": 1.0
+            },
+            "parry_arc_shockwave": {
+              "type": "number",
+              "default": 1.0
+            },
+            "parry_spark_yield": {
+              "type": "number",
+              "default": 1.0
+            },
+            "recoil_exaggeration": {
+              "type": "number",
+              "default": 1.0
+            },
+            "stagger_arc_scale": {
+              "type": "number",
+              "default": 1.0
+            }
+          }
+        },
+        "stylized_anime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "camera_shake_scale",
+            "hitstop_scale",
+            "impulse_exaggeration",
+            "parry_arc_shockwave",
+            "parry_spark_yield",
+            "recoil_exaggeration",
+            "stagger_arc_scale"
+          ],
+          "properties": {
+            "camera_shake_scale": {
+              "type": "number",
+              "default": 2.2
+            },
+            "hitstop_scale": {
+              "type": "number",
+              "default": 2.8
+            },
+            "impulse_exaggeration": {
+              "type": "number",
+              "default": 2.25
+            },
+            "parry_arc_shockwave": {
+              "type": "number",
+              "default": 3.2
+            },
+            "parry_spark_yield": {
+              "type": "number",
+              "default": 3.6
+            },
+            "recoil_exaggeration": {
+              "type": "number",
+              "default": 2.0
+            },
+            "stagger_arc_scale": {
+              "type": "number",
+              "default": 2.1
+            }
+          }
+        }
+      }
+    },
+    "weapons": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arming_sword",
+        "longsword",
+        "rapier",
+        "warhammer"
+      ],
+      "properties": {
+        "arming_sword": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bevel_half_angle_rad",
+            "blade_length_m",
+            "com_from_grip_m",
+            "edge_width_mm",
+            "effective_arm_coupling_kg",
+            "hardness_mpa",
+            "inertia_about_grip_kg_m2",
+            "mass_kg",
+            "material_id",
+            "natural_freq_hz",
+            "restitution",
+            "sharpness",
+            "tip_area_mm2"
+          ],
+          "properties": {
+            "bevel_half_angle_rad": {
+              "type": "number",
+              "default": 0.27
+            },
+            "blade_length_m": {
+              "type": "number",
+              "default": 0.88
+            },
+            "com_from_grip_m": {
+              "type": "number",
+              "default": 0.14
+            },
+            "edge_width_mm": {
+              "type": "number",
+              "default": 0.24
+            },
+            "effective_arm_coupling_kg": {
+              "type": "number",
+              "default": 1.6
+            },
+            "hardness_mpa": {
+              "type": "number",
+              "default": 1480.0
+            },
+            "inertia_about_grip_kg_m2": {
+              "type": "number",
+              "default": 0.097
+            },
+            "mass_kg": {
+              "type": "number",
+              "default": 1.15
+            },
+            "material_id": {
+              "type": "integer",
+              "default": 13
+            },
+            "natural_freq_hz": {
+              "type": "number",
+              "default": 290.0
+            },
+            "restitution": {
+              "type": "number",
+              "default": 0.34
+            },
+            "sharpness": {
+              "type": "number",
+              "default": 0.92
+            },
+            "tip_area_mm2": {
+              "type": "number",
+              "default": 5.2
+            }
+          }
+        },
+        "longsword": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bevel_half_angle_rad",
+            "blade_length_m",
+            "com_from_grip_m",
+            "edge_width_mm",
+            "effective_arm_coupling_kg",
+            "hardness_mpa",
+            "inertia_about_grip_kg_m2",
+            "mass_kg",
+            "material_id",
+            "natural_freq_hz",
+            "restitution",
+            "sharpness",
+            "tip_area_mm2"
+          ],
+          "properties": {
+            "bevel_half_angle_rad": {
+              "type": "number",
+              "default": 0.29
+            },
+            "blade_length_m": {
+              "type": "number",
+              "default": 1.02
+            },
+            "com_from_grip_m": {
+              "type": "number",
+              "default": 0.16
+            },
+            "edge_width_mm": {
+              "type": "number",
+              "default": 0.26
+            },
+            "effective_arm_coupling_kg": {
+              "type": "number",
+              "default": 2.4
+            },
+            "hardness_mpa": {
+              "type": "number",
+              "default": 1520.0
+            },
+            "inertia_about_grip_kg_m2": {
+              "type": "number",
+              "default": 0.168
+            },
+            "mass_kg": {
+              "type": "number",
+              "default": 1.52
+            },
+            "material_id": {
+              "type": "integer",
+              "default": 13
+            },
+            "natural_freq_hz": {
+              "type": "number",
+              "default": 245.0
+            },
+            "restitution": {
+              "type": "number",
+              "default": 0.33
+            },
+            "sharpness": {
+              "type": "number",
+              "default": 0.9
+            },
+            "tip_area_mm2": {
+              "type": "number",
+              "default": 6.0
+            }
+          }
+        },
+        "rapier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bevel_half_angle_rad",
+            "blade_length_m",
+            "com_from_grip_m",
+            "edge_width_mm",
+            "effective_arm_coupling_kg",
+            "hardness_mpa",
+            "inertia_about_grip_kg_m2",
+            "mass_kg",
+            "material_id",
+            "natural_freq_hz",
+            "restitution",
+            "sharpness",
+            "tip_area_mm2"
+          ],
+          "properties": {
+            "bevel_half_angle_rad": {
+              "type": "number",
+              "default": 0.24
+            },
+            "blade_length_m": {
+              "type": "number",
+              "default": 1.04
+            },
+            "com_from_grip_m": {
+              "type": "number",
+              "default": 0.12
+            },
+            "edge_width_mm": {
+              "type": "number",
+              "default": 0.22
+            },
+            "effective_arm_coupling_kg": {
+              "type": "number",
+              "default": 1.35
+            },
+            "hardness_mpa": {
+              "type": "number",
+              "default": 1500.0
+            },
+            "inertia_about_grip_kg_m2": {
+              "type": "number",
+              "default": 0.088
+            },
+            "mass_kg": {
+              "type": "number",
+              "default": 1.05
+            },
+            "material_id": {
+              "type": "integer",
+              "default": 13
+            },
+            "natural_freq_hz": {
+              "type": "number",
+              "default": 230.0
+            },
+            "restitution": {
+              "type": "number",
+              "default": 0.38
+            },
+            "sharpness": {
+              "type": "number",
+              "default": 0.94
+            },
+            "tip_area_mm2": {
+              "type": "number",
+              "default": 2.4
+            }
+          }
+        },
+        "warhammer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bevel_half_angle_rad",
+            "blade_length_m",
+            "com_from_grip_m",
+            "edge_width_mm",
+            "effective_arm_coupling_kg",
+            "hardness_mpa",
+            "inertia_about_grip_kg_m2",
+            "mass_kg",
+            "material_id",
+            "natural_freq_hz",
+            "restitution",
+            "sharpness",
+            "tip_area_mm2"
+          ],
+          "properties": {
+            "bevel_half_angle_rad": {
+              "type": "number",
+              "default": 0.78
+            },
+            "blade_length_m": {
+              "type": "number",
+              "default": 0.72
+            },
+            "com_from_grip_m": {
+              "type": "number",
+              "default": 0.44
+            },
+            "edge_width_mm": {
+              "type": "number",
+              "default": 8.0
+            },
+            "effective_arm_coupling_kg": {
+              "type": "number",
+              "default": 2.25
+            },
+            "hardness_mpa": {
+              "type": "number",
+              "default": 1400.0
+            },
+            "inertia_about_grip_kg_m2": {
+              "type": "number",
+              "default": 0.39
+            },
+            "mass_kg": {
+              "type": "number",
+              "default": 1.45
+            },
+            "material_id": {
+              "type": "integer",
+              "default": 13
+            },
+            "natural_freq_hz": {
+              "type": "number",
+              "default": 410.0
+            },
+            "restitution": {
+              "type": "number",
+              "default": 0.22
+            },
+            "sharpness": {
+              "type": "number",
+              "default": 0.2
+            },
+            "tip_area_mm2": {
+              "type": "number",
+              "default": 45.0
+            }
+          }
+        }
+      }
+    },
+    "zone_detachment_threshold_j": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 1000000000000.0
+      },
+      "default": [
+        220.0,
+        165.0,
+        1000000000.0,
+        165.0,
+        165.0,
+        95.0,
+        95.0,
+        1000000000.0,
+        260.0,
+        260.0,
+        95.0,
+        95.0,
+        1000000000.0
+      ]
+    }
+  }
+}

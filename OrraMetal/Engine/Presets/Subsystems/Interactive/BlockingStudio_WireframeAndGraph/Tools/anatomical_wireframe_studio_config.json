@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "default_primitive_capacity": 32768,
+  "default_render_width": 1920,
+  "default_render_height": 1080,
+  "max_panels": 6,
+  "capsule_ring_segments": 16,
+  "aa_feather_px": 1.15,
+  "default_layer_mask": 31,
+  "max_motion_arc_samples": 384
+}

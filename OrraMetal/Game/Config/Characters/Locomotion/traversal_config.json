@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "standing_height_cm": 169.0,
+  "crouch_drop_cm": 31.0,
+  "default_capsule_radius_cm": 28.0,
+  "low_settle_eps": 0.001,
+  "low_rate_settle_eps": 0.019,
+  "min_haul_leg_capacity": 0.2,
+  "min_haul_hand_capacity": 0.27,
+  "min_grip_hold_capacity": 0.11,
+  "min_vault_capacity": 0.31,
+  "normal_reach_min_cm": 73.0,
+  "normal_reach_max_cm": 137.0,
+  "max_search_distance_cm": 300.0,
+  "vault_apex_rise_cm": 44.0,
+  "runout_sprint_threshold_cmps": 270.0,
+  "landing_speed_norm_cmps": 430.0
+}

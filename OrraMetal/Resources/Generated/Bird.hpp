@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Bird.orr  1e0da1fc12fab11f3e8a2651eb08070f8c1f6f41aafdc7c24b2b69b58d7ae6a4
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Bird {
 struct Data {
     float startleCm;

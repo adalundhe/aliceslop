@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Character/personality_and_emotion_config.schema.json",
+  "title": "PersonalityAndEmotionConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Character/personality_and_emotion_config.json (source: OrraMetal/Engine/AI/Character/PersonalityAndEmotion.hpp:82)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adrenaline_decay_rate",
+    "alert_arousal_threshold",
+    "anger_arousal_threshold",
+    "anger_pleasure_threshold",
+    "confident_dominance_threshold",
+    "cortisol_accumulation_rate",
+    "cortisol_decay_rate",
+    "cortisol_trigger_stress",
+    "default_variation_radius",
+    "emotion_hysteresis_hold_sec",
+    "fear_stress_threshold",
+    "max_appraisal_events_per_tick",
+    "max_npcs",
+    "pad_baseline_decay_rate",
+    "panic_dominance_threshold",
+    "panic_stress_threshold",
+    "parallel_min_npcs",
+    "schema_version",
+    "triumph_pleasure_threshold",
+    "ue_reference_bytes_per_npc"
+  ],
+  "properties": {
+    "adrenaline_decay_rate": {
+      "type": "number",
+      "minimum": 0.001,
+      "default": 0.22
+    },
+    "alert_arousal_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.22
+    },
+    "anger_arousal_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "anger_pleasure_threshold": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 0.5,
+      "default": -0.2
+    },
+    "confident_dominance_threshold": {
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 1.0,
+      "default": 0.3
+    },
+    "cortisol_accumulation_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.035
+    },
+    "cortisol_decay_rate": {
+      "type": "number",
+      "minimum": 0.0001,
+      "default": 0.008
+    },
+    "cortisol_trigger_stress": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.45
+    },
+    "default_variation_radius": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.75,
+      "default": 0.18
+    },
+    "emotion_hysteresis_hold_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.65
+    },
+    "fear_stress_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.95,
+      "default": 0.42
+    },
+    "max_appraisal_events_per_tick": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "max_npcs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4096
+    },
+    "pad_baseline_decay_rate": {
+      "type": "number",
+      "minimum": 0.001,
+      "default": 0.14
+    },
+    "panic_dominance_threshold": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 0.5,
+      "default": -0.35
+    },
+    "panic_stress_threshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.74
+    },
+    "parallel_min_npcs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "triumph_pleasure_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.42
+    },
+    "ue_reference_bytes_per_npc": {
+      "type": "integer",
+      "minimum": 64,
+      "default": 4096
+    }
+  }
+}

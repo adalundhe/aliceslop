@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 6.5,
+    "ambient_temp_k": 285.15,
+    "relative_humidity_01": 0.89,
+    "salinity_g_kg": 0.1,
+    "wind_speed_mps": 2.2,
+    "storm_duration_s": 3600.0
+  },
+  "rates": {
+    "moss_growth_tau_hours": 36.0,
+    "moss_max_thickness_mm": 24.0,
+    "moss_sun_inhibition": 0.72,
+    "runoff_film_gain_mm": 1.15,
+    "runoff_streak_contrast": 0.48,
+    "uv_bleach_tau_hours": 4200.0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Physics/Continuum_HeavySnowMud_MPM_XPBD",
+  "category": "Subsystems",
+  "domain": "Physics",
+  "title": "MPM Heavy Snow/Mud Continuum & 12-Substep XPBD Cloth",
+  "summary": "High-resolution 96^3 MLS-MPM elastoplastic continuum (131K particles, 6 substeps) tuned for deep clumping snow and cohesive mud, paired with 12-substep XPBD cloth/hair rods and Hill-type muscles.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "mpm",
+    "xpbd",
+    "snow",
+    "mud",
+    "cloth",
+    "soft-body"
+  ],
+  "overridden_modules": [
+    "Physics/Frontier/mpm_continuum_config.json",
+    "Physics/Frontier/xpbd_soft_body_cloth_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium-high (6 MPM substeps + 12 XPBD substeps)",
+    "gpu_impact": "medium-high (96^3 P2G/G2P grid + 65K cloth particles)",
+    "memory_impact": "high (131K MPM + 65K XPBD particle/constraint arrays)",
+    "notes": "Delivers crisp deep snow clumping, mud splash displacement, and zero-stretch wet heavy garments."
+  }
+}

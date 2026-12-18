@@ -1,5 +1,5 @@
-#include "City.hpp"
-#include "Environment/Bench.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Environment/Bench.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

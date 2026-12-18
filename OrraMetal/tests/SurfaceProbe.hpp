@@ -1,6 +1,7 @@
 #pragma once
-#include "LiveSurface.hpp"
-#include "Rig.hpp"
+#include "Game/Runtime/ProjectConfig.hpp"
+#include "Game/City/LiveSurface.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
 #include <memory>
 
 // The production compute kernels, with CPU-visible output for the test.
@@ -48,7 +49,11 @@ struct SurfaceProbe {
 		sites = copy( hero.neck );
 		links = copy( hero.faceMap );
 		fields = copy( hero.fields );
-		surface.setup( gpu, lib, hero, true, fit( hero.mesh ) );
+		auto registry = ::game::orra::runtime::projectRegistry();
+		const auto* config = ::engine::core::requireConfigOrThrow(
+			::engine::streaming::ShaderStreamerConfig::loadDefaultConfig( *registry ) );
+		::game::orra::runtime::MetalPipelines programs( gpu, lib, *config );
+		surface.setup( gpu, programs, hero, true, fit( hero.mesh ) );
 	}
 	std::shared_ptr<const combat::ReceivingSkin> contactSkin;
 	void attachContact( Rig& rig ) {

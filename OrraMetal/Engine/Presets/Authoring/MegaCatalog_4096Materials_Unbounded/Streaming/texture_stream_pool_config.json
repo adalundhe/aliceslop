@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "max_textures": 8192,
+  "max_feedback_items": 32768,
+  "tail_heap_bytes": 134217728,
+  "high_mip_pool_bytes": 1073741824,
+  "max_io_bytes_per_frame": 67108864,
+  "max_loads_per_frame": 32
+}

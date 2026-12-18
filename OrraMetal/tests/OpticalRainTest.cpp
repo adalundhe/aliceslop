@@ -1,5 +1,5 @@
-#include "Lighting/Weather/OpticalRain.h"
-#include "Physics/FieldView.hpp"
+#include "Game/Lighting/Weather/OpticalRain.h"
+#include "Game/Physics/FieldView.hpp"
 #include <cassert>
 #include <cmath>
 #include <cstdio>

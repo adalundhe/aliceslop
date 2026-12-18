@@ -1,7 +1,7 @@
 // A component restored before publication cannot grant an earlier
 // observation retroactive authority. Use the two-site campaign fixture.
-#include "Exchange.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Combat/Exchange.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <source_location>
 #include <stdexcept>
 #include <string>

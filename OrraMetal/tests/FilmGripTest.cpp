@@ -1,5 +1,5 @@
-#include "Physics/StreetFilm.hpp"
-#include "Physics/Coating.hpp"
+#include "Game/Physics/StreetFilm.hpp"
+#include "Game/Physics/Coating.hpp"
 #include <cstdio>
 #include <memory>
 

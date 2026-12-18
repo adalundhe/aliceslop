@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "initial_delay_ring_capacity": 32,
+  "alert_reflex_latency_s": 0.12,
+  "dazed_reflex_latency_s": 0.34,
+  "dazed_latency_min_s": 0.26,
+  "dazed_latency_max_s": 0.44
+}

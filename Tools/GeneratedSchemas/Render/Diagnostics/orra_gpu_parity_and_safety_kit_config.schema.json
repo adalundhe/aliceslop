@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Diagnostics/orra_gpu_parity_and_safety_kit_config.schema.json",
+  "title": "OrraGpuParityAndSafetyKitConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Diagnostics/orra_gpu_parity_and_safety_kit_config.json (source: OrraMetal/Engine/Render/Diagnostics/OrraGpuParityAndSafetyKit.hpp:90)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_parity_abs_tol",
+    "default_parity_rel_tol",
+    "default_vram_budget_mib",
+    "diag_ring_capacity",
+    "enable_residency_set",
+    "enabled",
+    "fail_on_non_finite",
+    "max_bindless_slots",
+    "schema_version",
+    "staging_ring_slots"
+  ],
+  "properties": {
+    "default_parity_abs_tol": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1e-06
+    },
+    "default_parity_rel_tol": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1e-05
+    },
+    "default_vram_budget_mib": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 512
+    },
+    "diag_ring_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 1024
+    },
+    "enable_residency_set": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "fail_on_non_finite": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_bindless_slots": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4096
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "staging_ring_slots": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 64,
+      "default": 4
+    }
+  }
+}

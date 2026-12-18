@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/World/OverhangingCaverns_VolumetricSDF",
+  "category": "Subsystems",
+  "domain": "World",
+  "title": "Overhanging Caverns & Volumetric SDF Terrain",
+  "summary": "High-resolution 12.5 cm narrow-band sparse volumetric SDF terrain with 4,096 bricks, 1M extracted vertices, 6-iter sharp QEF contouring, and 512x512 hydraulic erosion with crisp cliff triplanar blending.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "caverns",
+    "overhangs",
+    "volumetric-sdf",
+    "erosion",
+    "svt"
+  ],
+  "overridden_modules": [
+    "World/Terrain/Volumetric/terrain_svt_and_erosion_config.json",
+    "World/Terrain/Volumetric/volumetric_terrain_sdf_config.json",
+    "World/Terrain/terrain_clipmap_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium during live excavation/sculpting (parallel brick contouring)",
+    "gpu_impact": "medium-high (16x16 SVT tile pool + 512x512 pipe erosion)",
+    "memory_impact": "high (4,096 SDF bricks + 1M vertex / 2M triangle buffers)",
+    "notes": "Enables true 3D caves, sea arches, destructible tunnels, and crisp overhanging rock lips."
+  }
+}

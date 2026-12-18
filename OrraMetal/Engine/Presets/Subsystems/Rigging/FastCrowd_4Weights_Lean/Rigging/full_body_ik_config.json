@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_iterations": 4,
+  "position_tolerance_cm": 0.25,
+  "fabrik_warmstart_iterations": 2,
+  "enable_shoulder_coupling": false
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 26.0,
+    "ambient_temp_k": 281.65,
+    "relative_humidity_01": 0.94,
+    "salinity_g_kg": 35.0,
+    "wind_speed_mps": 24.0
+  },
+  "rates": {
+    "maritime_salinity_boost": 4.5,
+    "runoff_film_gain_mm": 1.6
+  }
+}

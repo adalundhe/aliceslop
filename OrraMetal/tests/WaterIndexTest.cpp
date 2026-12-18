@@ -1,6 +1,6 @@
-#include "Lighting/Rays/WaterIndex.h"
-#include "Lighting/Rays/Media.h"
-#include "Lighting/ParticleTable.hpp"
+#include "Game/Lighting/Rays/WaterIndex.h"
+#include "Game/Lighting/Rays/Media.h"
+#include "Game/Lighting/ParticleTable.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>

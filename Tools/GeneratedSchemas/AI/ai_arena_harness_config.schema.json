@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/ai_arena_harness_config.schema.json",
+  "title": "AiArenaHarnessConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/ai_arena_harness_config.json (source: OrraMetal/Engine/AI/AiArenaHarness.hpp:160)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_arena_radius_m",
+    "dogpile_early_ticks",
+    "dogpile_window_sec",
+    "fixed_dt_sec",
+    "max_encounters_per_batch",
+    "max_retreat_rally_transitions",
+    "max_simultaneous_attacks",
+    "max_ticks_per_encounter",
+    "oscillation_min_net_progress_m",
+    "oscillation_reversal_limit",
+    "oscillation_window_sec",
+    "pacing_stall_limit_sec",
+    "parallel_min_encounters",
+    "retreat_rally_window_sec",
+    "schema_version",
+    "stuck_min_displacement_m",
+    "stuck_window_sec"
+  ],
+  "properties": {
+    "default_arena_radius_m": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 500.0,
+      "default": 24.0
+    },
+    "dogpile_early_ticks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 2
+    },
+    "dogpile_window_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 5.0,
+      "default": 0.25
+    },
+    "fixed_dt_sec": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 0.25,
+      "default": 0.05
+    },
+    "max_agents_per_encounter": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 16
+    },
+    "max_encounters_per_batch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 1024
+    },
+    "max_retreat_rally_transitions": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 10000,
+      "default": 4
+    },
+    "max_simultaneous_attacks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 2
+    },
+    "max_ticks_per_encounter": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 10000000,
+      "default": 600
+    },
+    "oscillation_min_net_progress_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0,
+      "default": 0.65
+    },
+    "oscillation_reversal_limit": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 10000,
+      "default": 5
+    },
+    "oscillation_window_sec": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 30.0,
+      "default": 2.0
+    },
+    "pacing_stall_limit_sec": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 120.0,
+      "default": 10.0
+    },
+    "parallel_min_encounters": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 4
+    },
+    "retreat_rally_window_sec": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 60.0,
+      "default": 4.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "stuck_min_displacement_m": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 10.0,
+      "default": 0.35
+    },
+    "stuck_window_sec": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 30.0,
+      "default": 2.0
+    }
+  }
+}

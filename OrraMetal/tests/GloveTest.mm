@@ -2,10 +2,10 @@
 // production Metal submissions. No comparison-take frames or saved input.
 // CarbonCore also exports a NumberFormatting struct named FVector.
 #define FVector CarbonFormattingVector
-#include "SurfaceProbe.hpp"
+#include "tests/SurfaceProbe.hpp"
 #undef FVector
-#include "Observe.hpp"
-#include "Tape.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/City/Tape.hpp"
 #include "OrraGloveData.h"
 #include <array>
 #include <cstring>

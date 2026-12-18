@@ -1,5 +1,5 @@
-#include "Physics/Fluid.hpp"
-#include "Physics/Air.hpp"
+#include "Game/Physics/Fluid.hpp"
+#include "Game/Physics/Air.hpp"
 #include <cstdio>
 #include <stdexcept>
 #include <cmath>

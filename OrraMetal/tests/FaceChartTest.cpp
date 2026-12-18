@@ -1,4 +1,4 @@
-#include "Combat/FaceChart.hpp"
+#include "Game/Combat/FaceChart.hpp"
 #include <stdexcept>
 
 using namespace orra;

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "default_fps_num": 60,
+  "default_fps_den": 1,
+  "default_blend_in_sec": 0.85,
+  "default_blend_out_sec": 0.95,
+  "default_handoff_spring_omega": 9.5,
+  "default_viseme_anticipation_sec": 0.06,
+  "default_viseme_release_sec": 0.085,
+  "bilabial_dominance_boost": 1.8,
+  "eyelid_gaze_coupling": 0.38,
+  "default_facs_channels": 256,
+  "max_facs_channels": 0,
+  "initial_sequence_actors": 64,
+  "max_sequence_actors": 0,
+  "initial_active_clips_per_actor": 8,
+  "max_active_clips_per_actor": 0,
+  "initial_events_per_step": 64,
+  "max_events_per_step": 0,
+  "event_ring_capacity": 1024
+}

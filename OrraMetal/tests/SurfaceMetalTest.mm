@@ -1,9 +1,9 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Physics/SurfaceDraw.h"
-#include "Graph/Generated/ContactFinish.hpp"
-#include "Graph/Generated/ParticleOptics.hpp"
-#include "Lighting/ParticleTable.hpp"
+#include "Game/Physics/SurfaceDraw.h"
+#include "Game/Graphs/Generated/ContactFinish.hpp"
+#include "Game/Graphs/Generated/ParticleOptics.hpp"
+#include "Game/Lighting/ParticleTable.hpp"
 #include <algorithm>
 #include <cstdio>
 #include <fstream>
@@ -35,9 +35,10 @@ std::string source( const std::string& root, const char* name ) {
 }
 void run( const std::string& root ) {
 	std::string code = "#include <metal_stdlib>\nusing namespace metal;\nusing V4=float4;\n";
-	for ( auto file : { "Graph/Generated/ContactFinish.metal", "Graph/Generated/ParticleOptics.metal",
-						"Physics/SurfaceFrame.h", "Physics/SurfaceAtlas.h", "Physics/SurfaceDraw.h",
-						"Physics/Surface.metal" } )
+	for ( auto file :
+		  { "Game/Graphs/Generated/ContactFinish.metal", "Game/Graphs/Generated/ParticleOptics.metal",
+			"Game/Physics/SurfaceFrame.h", "Game/Physics/SurfaceAtlas.h", "Game/Physics/SurfaceDraw.h",
+			"Game/Physics/Surface.metal" } )
 		code += source( root, file );
 	code += R"msl(
 struct Sample { float4 at,face,material,finish; };

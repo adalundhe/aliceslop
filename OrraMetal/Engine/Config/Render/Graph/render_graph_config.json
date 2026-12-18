@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "initial_pass_capacity": 64,
+  "initial_resource_capacity": 64,
+  "enable_dead_pass_culling": true,
+  "enable_heap_aliasing": true,
+  "enable_memoryless_promotion": true,
+  "min_heap_alignment_bytes": 65536
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "enable_async_compute_scheduling": true,
+  "enable_tbdr_subpass_fusion": true,
+  "enable_gpu_profiling": true,
+  "enable_drs_governor": true,
+  "enable_perceptual_gate": true,
+  "enable_roofline_gate": true,
+  "async_scheduler": {
+    "max_passes": 128,
+    "max_resources": 256,
+    "max_sync_events": 64,
+    "min_async_overlap_benefit_us": 25.0,
+    "prefer_async_compute_when_independent": true,
+    "prune_transitive_barriers": true
+  },
+  "tbdr_fusion": {
+    "max_subpass_fusion_chain": 8,
+    "max_color_attachments_per_group": 8,
+    "tile_width_px": 32,
+    "tile_height_px": 32,
+    "tile_imageblock_budget_bytes": 32768,
+    "dram_traffic_multiplier_rw": 2.0
+  },
+  "drs": {
+    "target_budget_ms": 16.6667,
+    "min_scale": 0.5,
+    "max_scale": 1.0,
+    "scale_step_quantization": 0.025,
+    "ema_alpha_up": 0.35,
+    "ema_alpha_down": 0.12,
+    "pid_kp": 0.3,
+    "pid_ki": 0.04,
+    "pid_kd": 0.15,
+    "integral_clamp_ms": 8.0,
+    "downscale_threshold_ratio": 0.95,
+    "upscale_threshold_ratio": 0.8,
+    "spike_bypass_ratio": 1.15,
+    "down_hysteresis_frames": 2,
+    "up_hysteresis_frames": 8,
+    "max_downstep_per_frame": 0.125,
+    "max_upstep_per_frame": 0.05
+  },
+  "roofline": {
+    "peak_memory_bandwidth_gbs": 546.0,
+    "peak_fp32_tflops": 18.0,
+    "min_achieved_bandwidth_efficiency": 0.25,
+    "min_simd_occupancy": 0.5,
+    "min_alu_utilization": 0.2,
+    "max_allowed_pass_duration_us": 16667.0
+  },
+  "perceptual_gate": {
+    "pixels_per_degree": 67.0,
+    "max_mean_flip": 0.05,
+    "max_p95_flip": 0.15,
+    "min_ssim": 0.98,
+    "max_mean_delta_e2000": 1.5,
+    "hdr_exposure": 1.0,
+    "ssim_k1": 0.01,
+    "ssim_k2": 0.03,
+    "flip_qc": 0.7,
+    "flip_qf": 0.5,
+    "flip_color_weight": 1.0,
+    "flip_feature_weight": 0.25,
+    "ssim_tile_size": 8,
+    "gpu_threadgroup_width": 8,
+    "gpu_threadgroup_height": 8,
+    "counter_sample_capacity": 128
+  }
+}

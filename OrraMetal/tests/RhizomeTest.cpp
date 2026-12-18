@@ -1,7 +1,7 @@
 // Inspect emitted, rebased indices. Reconstruct supports from the real
 // Stone contacts and upward mud triangles, independently of the generator.
-#include "City.hpp"
-#include "Rhizome.hpp"
+#include "Game/City/City.hpp"
+#include "Game/City/Rhizome.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

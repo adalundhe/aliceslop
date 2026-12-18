@@ -1,5 +1,5 @@
 #include "Lighting/FrontGlass.hpp"
-#include "Lighting/CapOptics.h"
+#include "Game/Lighting/CapOptics.h"
 #include <cstdio>
 #include <random>
 #include <cassert>

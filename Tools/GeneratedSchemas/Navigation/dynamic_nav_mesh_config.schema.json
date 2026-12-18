@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Navigation/dynamic_nav_mesh_config.schema.json",
+  "title": "DynamicNavMeshConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Navigation/dynamic_nav_mesh_config.json (source: OrraMetal/Engine/Navigation/DynamicNavMesh.hpp:75)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_agent_max_speed_mps",
+    "default_agent_radius_m",
+    "default_max_neighbors",
+    "default_neighbor_dist_m",
+    "default_time_horizon_sec",
+    "orca_cell_size_m",
+    "origin_x_m",
+    "origin_y_m",
+    "schema_version",
+    "tile_extent_m",
+    "tiles_x",
+    "tiles_y"
+  ],
+  "properties": {
+    "default_agent_max_speed_mps": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 50.0,
+      "default": 3.2
+    },
+    "default_agent_radius_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 5.0,
+      "default": 0.4
+    },
+    "default_max_neighbors": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 16
+    },
+    "default_neighbor_dist_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 50.0,
+      "default": 6.0
+    },
+    "default_time_horizon_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 30.0,
+      "default": 2.5
+    },
+    "orca_cell_size_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 64.0,
+      "default": 3.0
+    },
+    "origin_x_m": {
+      "type": "number",
+      "minimum": -1000000.0,
+      "maximum": 1000000.0,
+      "default": 0.0
+    },
+    "origin_y_m": {
+      "type": "number",
+      "minimum": -1000000.0,
+      "maximum": 1000000.0,
+      "default": 0.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "tile_extent_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 256.0,
+      "default": 16.0
+    },
+    "tiles_x": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 4
+    },
+    "tiles_y": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 4
+    }
+  }
+}

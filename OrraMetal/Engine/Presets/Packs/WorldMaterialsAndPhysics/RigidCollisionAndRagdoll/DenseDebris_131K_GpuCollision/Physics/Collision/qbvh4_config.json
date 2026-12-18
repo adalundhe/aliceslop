@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "parallel_morton_threshold": 256,
+  "parallel_morton_chunk": 64,
+  "parallel_query_min_count": 32,
+  "default_leaf_margin_cm": 0.025
+}

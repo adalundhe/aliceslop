@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Navigation/MultiRadius_CityParkour",
+  "category": "Subsystems",
+  "domain": "Navigation",
+  "title": "Multi-Radius City Parkour HPA* Navigation",
+  "summary": "Expands multi-radius HPA* urban traversal links: agile vaulting up to 1.5 m, mantling up to 2.8 m, 4.8 m rooftop jump gaps, 12 cm narrow balance beams, 512 resident tiles, and severe flood/black-ice/fire avoidance.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "navigation",
+    "parkour",
+    "hpa",
+    "multi-radius",
+    "urban",
+    "off-mesh"
+  ],
+  "overridden_modules": [
+    "Navigation/Frontier/multi_radius_hpa_nav_config.json",
+    "Navigation/dynamic_nav_mesh_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (512 resident nav tiles + dense parkour off-mesh links)",
+    "gpu_impact": "negligible",
+    "memory_impact": "medium (512 tiles x 512 polys)",
+    "notes": "Enables agile rooftop pursuers and multi-size agents (small scouts to large brutes) to route intelligently."
+  }
+}

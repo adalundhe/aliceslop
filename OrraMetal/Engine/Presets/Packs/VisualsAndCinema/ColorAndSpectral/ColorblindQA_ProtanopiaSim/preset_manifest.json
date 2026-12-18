@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/ColorAndSpectral/ColorblindQA_ProtanopiaSim",
+  "category": "Packs",
+  "domain": "ColorAndSpectral",
+  "title": "Colorblind QA: Protanopia Simulation",
+  "summary": "Accessibility QA look simulating L-cone protanopia including red-channel luminance darkening plus 512px scopes so dark-red danger markers immediately expose insufficient brightness contrast.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "accessibility",
+    "qa",
+    "protanopia",
+    "colorblind",
+    "scopes"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (CDL red-attenuation simulation + 512px QA scopes)",
+    "memory_impact": "low (+512px scopes)",
+    "notes": "Crucial QA check for red parry flashes, blood/damage UI, and dark-scene enemy markers."
+  }
+}

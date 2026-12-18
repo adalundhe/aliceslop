@@ -1,6 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Lighting/Sky/Access.h"
+#include "Game/Lighting/Sky/Access.h"
 #include <array>
 #include <cassert>
 #include <cmath>
@@ -43,7 +43,7 @@ V4 sample( const Field& field, V3 p ) {
 }
 
 void run( const std::string& root ) {
-	std::ifstream f( root + "/Lighting/Sky/Access.h" );
+	std::ifstream f( root + "/Game/Lighting/Sky/Access.h" );
 	if ( !f )
 		throw std::runtime_error( "Missing shared sky projection header" );
 	std::string src = "#include <metal_stdlib>\nusing namespace metal;\n";

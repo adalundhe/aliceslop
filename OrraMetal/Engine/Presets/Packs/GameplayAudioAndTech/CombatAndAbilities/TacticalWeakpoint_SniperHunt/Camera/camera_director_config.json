@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "aim_over_shoulder": {
+    "back_offset_cm": 115.0,
+    "right_offset_cm": 46.0,
+    "height_offset_cm": 162.0,
+    "lens": {
+      "focal_length_mm": 85.0,
+      "aperture_fstop": 2.4,
+      "focus_distance_cm": 1200.0
+    }
+  }
+}

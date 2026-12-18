@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Rigging/FastCrowd_4Weights_Lean",
+  "category": "Subsystems",
+  "domain": "Rigging",
+  "title": "Fast Crowd 4-Weight Lean Rigging",
+  "summary": "High-throughput background NPC rigging: 4 bone influences, 128 bones, disabled self-contact and wrinkle shaders, 4-iter fast IK, compact 64 KiB neural deformer budget, and 4-substep Euler powered rig.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "rigging",
+    "crowd",
+    "4-weights",
+    "lean",
+    "lod"
+  ],
+  "overridden_modules": [
+    "Rigging/Frontier/gpu_skinning_and_micro_deform_config.json",
+    "Rigging/Frontier/neural_tissue_deformer_config.json",
+    "Rigging/Frontier/powered_animation_rig_config.json",
+    "Rigging/control_rig_config.json",
+    "Rigging/full_body_ik_config.json",
+    "Rigging/rbf_correctives_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low (4-iter IK, 64 RBF poses, 4-substep Euler)",
+    "gpu_impact": "very low (4-weight skinning without micro-deform passes)",
+    "memory_impact": "very low (compact bone palettes and 64 KiB tissue budget)",
+    "notes": "Designed for background crowds and distant LOD tiers where 12-weight hero deformation is invisible."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "scapulohumeral_ratio": 2.0,
+  "clavicle_elev_ratio": 0.55,
+  "clavicle_max_elev_deg": 35.0,
+  "clavicle_max_roll_deg": 30.0,
+  "ellipsoid_newton_iters": 8,
+  "breath_rib_lateral_cm": 1.1,
+  "breath_sternum_anterior_cm": 0.9,
+  "breath_diaphragm_descent_cm": 1.6,
+  "breath_exertion_gain": 1.35,
+  "max_arch_compression_cm": 0.85,
+  "windlass_arch_lift_cm": 0.55,
+  "max_demi_pointe_deg": 72.0,
+  "max_ankle_pronation_deg": 22.0,
+  "max_toe_splay_deg": 12.0,
+  "dip_to_pip_coupling_ratio": 0.67,
+  "max_carpal_cup_deg": 24.0,
+  "max_thumb_cmc_pronation_deg": 55.0
+}

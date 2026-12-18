@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Persistence/Frontier/atomic_save_journal_config.schema.json",
+  "title": "AtomicSaveJournalConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Persistence/Frontier/atomic_save_journal_config.json (source: OrraMetal/Engine/Persistence/Frontier/AtomicFile.hpp:27)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "allow_legacy_unauthenticated",
+    "backup_ring_count",
+    "enable_hardware_sha256",
+    "max_payload_bytes",
+    "require_full_fsync",
+    "require_hmac_verification",
+    "schema_version",
+    "verify_backup_on_rotate",
+    "write_chunk_bytes"
+  ],
+  "properties": {
+    "allow_legacy_unauthenticated": {
+      "type": "boolean",
+      "default": false
+    },
+    "backup_ring_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "default": 2
+    },
+    "enable_hardware_sha256": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_payload_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 67108864
+    },
+    "require_full_fsync": {
+      "type": "boolean",
+      "default": true
+    },
+    "require_hmac_verification": {
+      "type": "boolean",
+      "default": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "verify_backup_on_rotate": {
+      "type": "boolean",
+      "default": true
+    },
+    "write_chunk_bytes": {
+      "type": "integer",
+      "minimum": 4096,
+      "maximum": 4294967295,
+      "default": 262144
+    }
+  }
+}

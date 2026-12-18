@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Rodent.orr  494f376cb01bd8d773252426418614b780bd8641c5364a65b7861f18ada5b7a6
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Rodent {
 struct Data {
     float startleCm;

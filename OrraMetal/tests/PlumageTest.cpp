@@ -1,4 +1,4 @@
-#include "DovePose.hpp"
+#include "Game/Wildlife/DovePose.hpp"
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -98,10 +98,10 @@ struct Shape {
 		const auto initial = doves::Pose::at( bird, origin );
 		bird.go( end, -4 );
 		continuity( initial, doves::Pose::at( bird, origin ), true );
-		const unsigned contact = bird.duration + Dove::lift;
+		const unsigned contact = bird.duration + unsigned( bird.settings.liftTicks );
 		float visible = 100, padError = 0, ahead = -100;
 		unsigned settled = 0;
-		for ( unsigned age = 0; age < contact + Dove::settle; ++age ) {
+		for ( unsigned age = 0; age < contact + unsigned( bird.settings.settleTicks ); ++age ) {
 			assert( bird.active() && age == bird.age );
 			auto pose = doves::Pose::at( bird, origin );
 			if ( age + 26 >= contact && age <= contact ) {
@@ -130,7 +130,7 @@ struct Shape {
 				feet[side] = std::min( feet[side], float( p.z ) );
 			}
 			for ( float z : feet ) {
-				if ( age <= Dove::lift || age >= contact )
+				if ( age <= unsigned( bird.settings.liftTicks ) || age >= contact )
 					padError = std::max( padError, std::abs( z ) );
 				else
 					assert( z > 0 );
@@ -143,8 +143,8 @@ struct Shape {
 			if ( !bird.active() )
 				continuity( pose, doves::Pose::at( bird, origin ), false );
 		}
-		assert( !bird.active() && bird.from == end && settled == Dove::settle && padError < .001f &&
-				ahead > .6f );
+		assert( !bird.active() && bird.from == end && settled == unsigned( bird.settings.settleTicks ) &&
+				padError < .001f && ahead > .6f );
 		std::printf(
 			"Bird %u end %u ticks %u toe Z error %.5f cm forward %.2f cm lower eye above back %.2f cm\n",
 			bird.id, unsigned( end ), contact, padError, ahead, visible );

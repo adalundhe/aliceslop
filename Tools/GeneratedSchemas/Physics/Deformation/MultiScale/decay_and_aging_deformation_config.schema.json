@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Deformation/MultiScale/decay_and_aging_deformation_config.schema.json",
+  "title": "DecayAndAgingDeformationConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Deformation/MultiScale/decay_and_aging_deformation_config.json (source: OrraMetal/Engine/Physics/Deformation/MultiScale/DecayAndAgingDeformation.hpp:63)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_grid_resolution",
+    "enable_biofilm_friction_coupling",
+    "enable_coating_breach_nucleation",
+    "enable_emissive_decay_lighting",
+    "enable_gpu_evaluation",
+    "enable_perforation_shadow_cutout",
+    "max_custom_mechanisms_hint",
+    "max_displacement_mm",
+    "max_stamps_per_surface",
+    "min_structural_kt_cap",
+    "schema_version",
+    "time_acceleration_scale"
+  ],
+  "properties": {
+    "cpu_parallel_chunk": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 64
+    },
+    "cpu_parallel_threshold": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "default_grid_resolution": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "x-orra-power-of-two": true,
+      "default": 256
+    },
+    "enable_biofilm_friction_coupling": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_coating_breach_nucleation": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_emissive_decay_lighting": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_gpu_evaluation": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_perforation_shadow_cutout": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_custom_mechanisms_hint": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_displacement_mm": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 500.0,
+      "default": 64.0
+    },
+    "max_stamps_per_surface": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 256
+    },
+    "min_structural_kt_cap": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "default": 16.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "time_acceleration_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000000.0,
+      "default": 1.0
+    }
+  }
+}

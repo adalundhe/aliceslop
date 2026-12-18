@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Visuals/aaa_shading_models_config.schema.json",
+  "title": "AaaShadingModelsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Visuals/aaa_shading_models_config.json (source: OrraMetal/Engine/Render/Visuals/AaaShadingModels.hpp:63)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "clearcoat_ior",
+    "default_enabled",
+    "enable_anisotropic_ggx",
+    "enable_belcour_thin_film",
+    "enable_burley_sss",
+    "enable_clearcoat",
+    "enable_fabric_sheen",
+    "enable_kulla_conty_ms",
+    "enable_marschner_hair",
+    "exposure",
+    "far_plane_cm",
+    "hair_cuticle_shift_rad",
+    "hair_glint_weight",
+    "hair_ior",
+    "liquid_film_roughness",
+    "near_plane_cm",
+    "schema_version",
+    "skin_f0",
+    "skin_sebum_rough_scale",
+    "skin_sebum_weight",
+    "sss_depth_edge_cm",
+    "sss_mean_free_path_mm",
+    "sss_min_mask",
+    "sss_tap_radius",
+    "sss_world_scale",
+    "thin_film_default_ior",
+    "thin_film_max_nm",
+    "thin_film_min_nm"
+  ],
+  "properties": {
+    "clearcoat_ior": {
+      "type": "number",
+      "minimum": 1.01,
+      "maximum": 5.0,
+      "default": 1.5
+    },
+    "default_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_anisotropic_ggx": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_belcour_thin_film": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_burley_sss": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_clearcoat": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_fabric_sheen": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_kulla_conty_ms": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_marschner_hair": {
+      "type": "boolean",
+      "default": true
+    },
+    "exposure": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 1000000.0,
+      "default": 1.0
+    },
+    "far_plane_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 1000000000.0,
+      "default": 100000.0
+    },
+    "hair_cuticle_shift_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.035
+    },
+    "hair_glint_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "hair_ior": {
+      "type": "number",
+      "minimum": 1.05,
+      "maximum": 4.0,
+      "default": 1.55
+    },
+    "liquid_film_roughness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.045
+    },
+    "liquid_motion_roughness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.18
+    },
+    "liquid_motion_speed_mps": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1000000.0,
+      "default": 0.8
+    },
+    "near_plane_cm": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100000.0,
+      "default": 2.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "skin_f0": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.5,
+      "default": 0.028
+    },
+    "skin_sebum_rough_scale": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 16.0,
+      "default": 2.0
+    },
+    "skin_sebum_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.15
+    },
+    "sss_depth_edge_cm": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 100000.0,
+      "default": 1.25
+    },
+    "sss_mean_free_path_mm": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.001,
+        "maximum": 1000.0
+      },
+      "default": [
+        3.67,
+        1.37,
+        0.68
+      ]
+    },
+    "sss_min_mask": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.01
+    },
+    "sss_tap_radius": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 7
+    },
+    "sss_world_scale": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1000.0,
+      "default": 1.0
+    },
+    "thin_film_default_ior": {
+      "type": "number",
+      "minimum": 1.01,
+      "maximum": 5.0,
+      "default": 1.5
+    },
+    "thin_film_max_nm": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000000.0,
+      "default": 1200.0
+    },
+    "thin_film_min_nm": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100000.0,
+      "default": 100.0
+    }
+  }
+}

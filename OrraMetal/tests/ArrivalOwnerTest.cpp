@@ -1,5 +1,5 @@
-#include "Combat/ArrivalOwner.hpp"
-#include "Physics/DriveFrame.hpp"
+#include "Game/Combat/ArrivalOwner.hpp"
+#include "Game/Physics/DriveFrame.hpp"
 #include <limits>
 #include <stdexcept>
 

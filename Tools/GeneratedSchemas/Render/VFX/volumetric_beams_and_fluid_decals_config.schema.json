@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/VFX/volumetric_beams_and_fluid_decals_config.schema.json",
+  "title": "VolumetricBeamsAndFluidDecalsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/VFX/volumetric_beams_and_fluid_decals_config.json (source: OrraMetal/Engine/Render/VFX/VolumetricBeamsAndFluidDecals.hpp:74)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "beam_default_core_falloff",
+    "beam_default_halo_scale",
+    "decal_ambient_temp_c",
+    "decal_base_evaporation_rate_per_s",
+    "decal_default_edge_softness",
+    "decal_default_normal_fade_cos",
+    "decal_relative_humidity",
+    "enabled",
+    "forcefield_default_fresnel_power",
+    "forcefield_default_hex_scale",
+    "forcefield_ripple_angular_freq",
+    "forcefield_ripple_damping",
+    "forcefield_ripple_wave_number",
+    "heat_haze_default_refraction_uv",
+    "lightning_fork_intensity_decay",
+    "lightning_fork_probability",
+    "lightning_fork_radius_decay",
+    "lightning_jitter_ratio",
+    "lightning_max_fork_depth",
+    "lightning_subdivision_depth",
+    "max_forcefield_domes",
+    "max_forcefield_ripples",
+    "max_lightning_segments",
+    "max_persistent_decals",
+    "max_shockwave_rings",
+    "max_thermal_haze_volumes",
+    "max_volumetric_beams",
+    "schema_version",
+    "screen_height",
+    "screen_width",
+    "shockwave_default_refraction_uv",
+    "shockwave_friedlander_decay_b",
+    "strict_zero_alloc_steady_state"
+  ],
+  "properties": {
+    "beam_default_core_falloff": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 8.0,
+      "default": 2.0
+    },
+    "beam_default_halo_scale": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 16.0,
+      "default": 3.5
+    },
+    "decal_ambient_temp_c": {
+      "type": "number",
+      "minimum": -40.0,
+      "maximum": 80.0,
+      "default": 20.0
+    },
+    "decal_base_evaporation_rate_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0015
+    },
+    "decal_default_edge_softness": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.5,
+      "default": 0.15
+    },
+    "decal_default_normal_fade_cos": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 0.99,
+      "default": 0.25
+    },
+    "decal_relative_humidity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "forcefield_default_fresnel_power": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 12.0,
+      "default": 3.0
+    },
+    "forcefield_default_hex_scale": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 128.0,
+      "default": 14.0
+    },
+    "forcefield_ripple_angular_freq": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 200.0,
+      "default": 24.0
+    },
+    "forcefield_ripple_damping": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 50.0,
+      "default": 2.2
+    },
+    "forcefield_ripple_wave_number": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 200.0,
+      "default": 18.0
+    },
+    "heat_haze_default_refraction_uv": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.15,
+      "default": 0.008
+    },
+    "lightning_fork_intensity_decay": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.98,
+      "default": 0.55
+    },
+    "lightning_fork_probability": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "lightning_fork_radius_decay": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.98,
+      "default": 0.62
+    },
+    "lightning_jitter_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.75,
+      "default": 0.22
+    },
+    "lightning_max_fork_depth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "default": 2
+    },
+    "lightning_subdivision_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7,
+      "default": 4
+    },
+    "max_forcefield_domes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256,
+      "default": 16
+    },
+    "max_forcefield_ripples": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 64
+    },
+    "max_lightning_segments": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65536,
+      "default": 2048
+    },
+    "max_persistent_decals": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16384,
+      "default": 512
+    },
+    "max_shockwave_rings": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 512,
+      "default": 32
+    },
+    "max_thermal_haze_volumes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 512,
+      "default": 32
+    },
+    "max_volumetric_beams": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "screen_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4320,
+      "default": 720
+    },
+    "screen_width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 7680,
+      "default": 1280
+    },
+    "shockwave_default_refraction_uv": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.25,
+      "default": 0.025
+    },
+    "shockwave_friedlander_decay_b": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.6
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

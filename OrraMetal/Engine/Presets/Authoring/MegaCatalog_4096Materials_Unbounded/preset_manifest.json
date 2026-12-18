@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Authoring/MegaCatalog_4096Materials_Unbounded",
+  "category": "Authoring",
+  "title": "Mega Catalog \u2014 4096+ Materials & Unbounded Asset Cooking",
+  "summary": "Removes small studio catalog ceilings for huge open worlds and mega-libraries: pre-reserves 4096 MaterialTraits & Substrate tables with unbounded growth, 262k bindless material records, 8192 streamed textures, 128-vertex meshlets, and 0-cap asset cooking while keeping OSL rejection strict.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "authoring",
+    "materials",
+    "catalog",
+    "4096",
+    "unbounded",
+    "cooker",
+    "bindless"
+  ],
+  "target_hardware": "Apple Silicon Workstation (32-128 GiB Unified Memory)",
+  "memory_budget_note": "~1.2 GiB texture pool + pre-reserved 4096 material tables and 16k ECS/mesh buffers; grows cleanly without artificial caps.",
+  "frame_budget_note": "Zero runtime frame penalty on steady state; accelerates cold bulk ingestion and asset cooking.",
+  "overridden_modules": [
+    "Cooker/asset_cooker_config.json",
+    "Cooker/asset_validator_config.json",
+    "Core/entity_config.json",
+    "Core/scene_config.json",
+    "Geometry/mesh_processor_config.json",
+    "Materials/material_traits_config.json",
+    "Materials/substrate_material_config.json",
+    "Streaming/texture_stream_pool_config.json"
+  ]
+}

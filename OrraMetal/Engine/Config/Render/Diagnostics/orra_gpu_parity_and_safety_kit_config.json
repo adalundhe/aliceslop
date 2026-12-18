@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "diag_ring_capacity": 1024,
+  "default_vram_budget_mib": 512,
+  "staging_ring_slots": 4,
+  "max_bindless_slots": 4096,
+  "default_parity_abs_tol": 0.000001,
+  "default_parity_rel_tol": 0.00001,
+  "fail_on_non_finite": true,
+  "enable_residency_set": true
+}

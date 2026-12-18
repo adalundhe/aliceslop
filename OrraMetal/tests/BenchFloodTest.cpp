@@ -1,11 +1,11 @@
-#include "Physics/District.hpp"
-#include "Physics/BenchFlood.hpp"
-#include "Physics/BenchPacket.hpp"
+#include "Game/Physics/District.hpp"
+#include "Game/Physics/BenchFlood.hpp"
+#include "Game/Physics/BenchPacket.hpp"
 #include <chrono>
 #include <string_view>
-#include "Physics/Mains.hpp"
-#include "Physics/StreetFilm.hpp"
-#include "Physics/WaterReceipts.hpp"
+#include "Game/Physics/Mains.hpp"
+#include "Game/Physics/StreetFilm.hpp"
+#include "Game/Physics/WaterReceipts.hpp"
 #include <array>
 #include <bit>
 #include <cmath>

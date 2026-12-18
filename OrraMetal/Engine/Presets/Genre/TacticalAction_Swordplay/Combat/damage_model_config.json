@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "solver": {
+    "default_global_damage_scale": 1.1,
+    "perfect_deflect_window_sec": 0.065,
+    "timed_parry_window_sec": 0.14
+  },
+  "stylization_presets": {
+    "realism_default": {
+      "hitstop_scale": 1.15,
+      "parry_spark_yield": 1.35,
+      "camera_shake_scale": 1.1
+    }
+  }
+}

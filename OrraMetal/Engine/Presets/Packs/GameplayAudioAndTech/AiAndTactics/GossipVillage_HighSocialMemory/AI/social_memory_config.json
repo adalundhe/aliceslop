@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "max_inhabitants": 20000,
+  "max_active_detailed_npcs": 512,
+  "tier0_radius_m": 48.0,
+  "tier1_radius_m": 110.0,
+  "tier2_radius_m": 260.0,
+  "rumor_share_radius_m": 24.0,
+  "rumor_hop_confidence_decay": 0.9,
+  "rumor_confidence_decay_per_sec": 0.002,
+  "rumor_min_confidence": 0.08,
+  "rumor_max_hops": 8,
+  "max_episodic_events_per_npc": 32,
+  "max_rumors_per_carrier": 12
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "texture_width": 256,
+  "texture_height": 256,
+  "train_steps": 320,
+  "target_min_psnr_db": 30.0
+}

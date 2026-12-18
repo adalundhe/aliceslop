@@ -1,10 +1,10 @@
 // A real free body, a driven pose and the same barriers used during play.
 // No fitted mesh is loaded. Only a signed body load may reach the actor.
-#include "Observe.hpp"
-#include "Physics/DriveFrame.hpp"
-#include "Physics/Matter.hpp"
-#include "Physics/RigidMass.hpp"
-#include "Residency.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/Physics/DriveFrame.hpp"
+#include "Game/Physics/Matter.hpp"
+#include "Game/Physics/RigidMass.hpp"
+#include "Game/Runtime/Residency.hpp"
 #include <cmath>
 #include <memory>
 #include <stdexcept>

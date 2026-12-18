@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/FlowingSilkCapes_SoftCloth",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Flowing Silk Capes, Ribbons & Aero-Coupled Soft Cloth",
+  "summary": "Billowing hero capes, dance garments, and courtyard banners: responsive 12-substep x 2-iter XPBD soft cloth (65K particles), expressive 1.65x flutter gain, authentic wet-cling darkening/damping (3.4 gain) in rain, aerodynamic 0.72 air drag coupled to sword/body vortex shedding, and snag-free 0.6 mm cloth self-collision.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "xpbd",
+    "cloth",
+    "silk",
+    "capes",
+    "garments",
+    "aero"
+  ],
+  "overridden_modules": [
+    "Physics/Collision/Frontier/screw_ccd_and_scene_queries_config.json",
+    "Physics/Fluids/fluid_gas_compute_config.json",
+    "Physics/Frontier/aero_vortex_field_config.json",
+    "Physics/Frontier/xpbd_soft_body_cloth_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (12 XPBD substeps + 49K self-collision pairs + aero vortex coupling)",
+    "gpu_impact": "low-medium",
+    "memory_impact": "medium (65K cloth particles, 196K stretch & 98K bend constraints)",
+    "notes": "Stacks naturally with VelvetAndSilk_RoyalTextiles so silk drape mechanics match satin anisotropic sheen."
+  }
+}

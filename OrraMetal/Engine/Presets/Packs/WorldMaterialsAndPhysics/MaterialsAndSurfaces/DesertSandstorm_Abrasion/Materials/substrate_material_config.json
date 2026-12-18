@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "physics": {
+    "glint_max_weight": 0.34
+  }
+}

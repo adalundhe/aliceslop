@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_output_format": "text",
+  "enable_ansi_color": false,
+  "default_repo_root": ".",
+  "default_lock_path": "Saved/OrraMetal/MachineJob.lock",
+  "default_json_indent": 2,
+  "strict_exit_codes": true
+}

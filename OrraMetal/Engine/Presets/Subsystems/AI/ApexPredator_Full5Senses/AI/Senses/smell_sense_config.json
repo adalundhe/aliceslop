@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "max_smellers": 1024,
+  "max_puffs": 4096,
+  "base_decay_per_sec": 0.035,
+  "humidity_persistence_boost": 2.2,
+  "upwind_anemotaxis_weight": 0.78,
+  "min_concentration_cutoff": 0.0008
+}

@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Afterglow.orr  f6f3296b30e58c8fbce584d9cf059c04a686450292c723df1dc73d3aa277d656
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Afterglow {
 struct Data {
     float lifetimeS;

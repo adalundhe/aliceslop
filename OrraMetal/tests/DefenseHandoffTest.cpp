@@ -1,11 +1,11 @@
 // Exercise live player support and both solved arm chains. Only the
 // caller and its reply are synthetic. ParryTest independently checks
 // actual geometry, winding, eligibility and opposed contact.
-#include "Cast.hpp"
-#include "City.hpp"
-#include "Rig.hpp"
-#include "Combat.hpp"
-#include "Sole.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Combat/Combat.hpp"
+#include "Game/Characters/Garments/Sole.hpp"
 #include "tests/ReturnReceipt.inl"
 #include <algorithm>
 #include <array>

@@ -1,0 +1,474 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/OpenWorld/biome_composer_vista_director_and_zone_volumes_config.schema.json",
+  "title": "OpenWorldCraftingConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/OpenWorld/biome_composer_vista_director_and_zone_volumes_config.json (source: OrraMetal/Engine/World/OpenWorld/BiomeComposerVistaDirectorAndZoneVolumes.hpp:193)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "biome_composer",
+    "budgets",
+    "deterministic_seed",
+    "enabled",
+    "encounter_pacing",
+    "schema_version",
+    "strict_zero_alloc_steady_state",
+    "vignettes",
+    "vista_director",
+    "zone_volumes"
+  ],
+  "properties": {
+    "biome_composer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_soil_fertility_depth_m",
+        "ecotone_blend_threshold_01",
+        "fallback_biome_id",
+        "global_ecotone_sharpness",
+        "road_exclusion_soft_band_m",
+        "road_exclusion_width_m"
+      ],
+      "properties": {
+        "base_soil_fertility_depth_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 50.0,
+          "default": 1.2
+        },
+        "ecotone_blend_threshold_01": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.99,
+          "default": 0.05
+        },
+        "fallback_biome_id": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "global_ecotone_sharpness": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 20.0,
+          "default": 1.0
+        },
+        "road_exclusion_soft_band_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 500.0,
+          "default": 4.0
+        },
+        "road_exclusion_width_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 500.0,
+          "default": 6.0
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_assemblage_children_per_parent",
+        "max_assemblage_instances",
+        "max_assemblage_rules",
+        "max_biome_definitions",
+        "max_biome_grid_samples",
+        "max_encounter_pacing_beats",
+        "max_environment_zone_volumes",
+        "max_heightfield_height",
+        "max_heightfield_width",
+        "max_landmarks",
+        "max_sightline_raymarch_steps",
+        "max_vignette_candidates",
+        "max_vignettes",
+        "max_vista_observers",
+        "max_vram_budget_bytes",
+        "max_wayfinding_cues",
+        "max_zone_queries"
+      ],
+      "properties": {
+        "max_assemblage_children_per_parent": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        },
+        "max_assemblage_instances": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8192
+        },
+        "max_assemblage_rules": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_biome_definitions": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_biome_grid_samples": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16384
+        },
+        "max_encounter_pacing_beats": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 512
+        },
+        "max_environment_zone_volumes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "max_heightfield_height": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 4096,
+          "default": 256
+        },
+        "max_heightfield_width": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 4096,
+          "default": 256
+        },
+        "max_landmarks": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_sightline_raymarch_steps": {
+          "type": "integer",
+          "minimum": 4,
+          "default": 64
+        },
+        "max_vignette_candidates": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2048
+        },
+        "max_vignettes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "max_vista_observers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_vram_budget_bytes": {
+          "type": "integer",
+          "minimum": 65536,
+          "default": 8388608
+        },
+        "max_wayfinding_cues": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_zone_queries": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        }
+      }
+    },
+    "deterministic_seed": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4207913
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "encounter_pacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "high_threat_threshold_01",
+        "max_dead_zone_spacing_m",
+        "min_encounter_spacing_m",
+        "min_high_threat_spacing_m",
+        "overlap_warning_factor"
+      ],
+      "properties": {
+        "high_threat_threshold_01": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.7
+        },
+        "max_dead_zone_spacing_m": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 50000.0,
+          "default": 320.0
+        },
+        "min_encounter_spacing_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 5000.0,
+          "default": 60.0
+        },
+        "min_high_threat_spacing_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 10000.0,
+          "default": 110.0
+        },
+        "overlap_warning_factor": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5.0,
+          "default": 1.0
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    },
+    "vignettes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "campsite_max_water_dist_m",
+        "campsite_min_shelter_01",
+        "clearing_min_road_dist_m",
+        "log_bridge_max_span_m",
+        "log_bridge_min_span_m",
+        "min_suitability_score_01",
+        "min_vignette_spacing_m",
+        "ridge_shrine_min_prominence_m",
+        "watchtower_min_prominence_m"
+      ],
+      "properties": {
+        "campsite_max_water_dist_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 2000.0,
+          "default": 65.0
+        },
+        "campsite_min_shelter_01": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.4
+        },
+        "clearing_min_road_dist_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2000.0,
+          "default": 35.0
+        },
+        "log_bridge_max_span_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 500.0,
+          "default": 24.0
+        },
+        "log_bridge_min_span_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 200.0,
+          "default": 4.0
+        },
+        "min_suitability_score_01": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.45
+        },
+        "min_vignette_spacing_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 5000.0,
+          "default": 45.0
+        },
+        "ridge_shrine_min_prominence_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 2000.0,
+          "default": 25.0
+        },
+        "watchtower_min_prominence_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 2000.0,
+          "default": 30.0
+        }
+      }
+    },
+    "vista_director": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "angular_height_span_deg",
+        "golden_ratio_target_01",
+        "ideal_angular_height_deg",
+        "max_sightline_dist_m",
+        "occlusion_margin_m",
+        "sky_horizon_fade_dist_m",
+        "wayfinding_cue_range_m",
+        "wayfinding_trigger_priority_01"
+      ],
+      "properties": {
+        "angular_height_span_deg": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 90.0,
+          "default": 18.0
+        },
+        "golden_ratio_target_01": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 0.75,
+          "default": 0.618034
+        },
+        "ideal_angular_height_deg": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 80.0,
+          "default": 12.0
+        },
+        "max_sightline_dist_m": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 100000.0,
+          "default": 4000.0
+        },
+        "occlusion_margin_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 500.0,
+          "default": 3.5
+        },
+        "sky_horizon_fade_dist_m": {
+          "type": "number",
+          "minimum": 50.0,
+          "maximum": 100000.0,
+          "default": 2500.0
+        },
+        "wayfinding_cue_range_m": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 5000.0,
+          "default": 180.0
+        },
+        "wayfinding_trigger_priority_01": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.5
+        }
+      }
+    },
+    "zone_volumes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_exposure_bias_ev",
+        "default_fog_tint_rgb",
+        "default_reverb_rt60_sec",
+        "default_reverb_wet_01",
+        "default_saturation_scale",
+        "default_soundscape_id",
+        "default_temperature_shift_k",
+        "night_temp_shift_k",
+        "portal_attenuation_slope",
+        "priority_dominance_sharpness",
+        "weather_soundscape_boost"
+      ],
+      "properties": {
+        "default_exposure_bias_ev": {
+          "type": "number",
+          "minimum": -16.0,
+          "maximum": 16.0,
+          "default": 0.0
+        },
+        "default_fog_tint_rgb": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 4.0
+          },
+          "default": [
+            0.76,
+            0.83,
+            0.91
+          ]
+        },
+        "default_reverb_rt60_sec": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 30.0,
+          "default": 0.35
+        },
+        "default_reverb_wet_01": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.12
+        },
+        "default_saturation_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 1.0
+        },
+        "default_soundscape_id": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 1
+        },
+        "default_temperature_shift_k": {
+          "type": "number",
+          "minimum": -8000.0,
+          "maximum": 8000.0,
+          "default": 0.0
+        },
+        "night_temp_shift_k": {
+          "type": "number",
+          "minimum": -6000.0,
+          "maximum": 6000.0,
+          "default": -450.0
+        },
+        "portal_attenuation_slope": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 16.0,
+          "default": 1.6
+        },
+        "priority_dominance_sharpness": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 16.0,
+          "default": 1.0
+        },
+        "weather_soundscape_boost": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 0.35
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-#include "CombatPose.hpp"
+#include "Game/Combat/CombatPose.hpp"
 #include <cassert>
 #include <cstdio>
 #include <limits>

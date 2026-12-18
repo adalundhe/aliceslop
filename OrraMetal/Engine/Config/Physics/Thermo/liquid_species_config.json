@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "default_ambient_temp_c": 20.0,
+  "default_relative_humidity": 0.55,
+  "default_substrate_solid_ior": 1.52,
+  "max_custom_species_hint": 0,
+  "enable_hemoglobin_biphasic_kinetics": true,
+  "enable_carreau_yasuda_rheology": true,
+  "enable_spectral_airy_thin_film": true,
+  "enable_coffee_ring_outflow": true,
+  "enable_lekner_dorf_index_matching": true,
+  "custom_species": []
+}

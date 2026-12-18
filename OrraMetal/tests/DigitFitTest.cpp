@@ -1,4 +1,4 @@
-#include "PalmSeat.hpp"
+#include "Game/Characters/Garments/PalmSeat.hpp"
 #include <array>
 #include <algorithm>
 #include <cmath>

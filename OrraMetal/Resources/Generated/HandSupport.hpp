@@ -1,6 +1,6 @@
 #pragma once
 // Compiled HandSupport.orr  cf36ab1288fd97bbd0fbd025d2869d429b312980b74563f9e239957ed2d73cea
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::HandSupport {
 struct Data {
     float extentCm;

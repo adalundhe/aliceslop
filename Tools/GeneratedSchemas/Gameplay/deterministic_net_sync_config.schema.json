@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Gameplay/deterministic_net_sync_config.schema.json",
+  "title": "DeterministicNetSyncConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Gameplay/deterministic_net_sync_config.json (source: OrraMetal/Engine/Gameplay/DeterministicNetSync.hpp:833)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "interest",
+    "quantization",
+    "rollback",
+    "schema_version"
+  ],
+  "properties": {
+    "interest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dirty_boost",
+        "frustum_boost",
+        "initial_tracked_entities",
+        "max_relevancy_dist_cm",
+        "use_frustum"
+      ],
+      "properties": {
+        "dirty_boost": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 100.0,
+          "default": 4.0
+        },
+        "frustum_boost": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 100.0,
+          "default": 3.0
+        },
+        "initial_tracked_entities": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 65536,
+          "default": 256
+        },
+        "max_relevancy_dist_cm": {
+          "type": "number",
+          "minimum": 100.0,
+          "maximum": 1000000.0,
+          "default": 15000.0
+        },
+        "use_frustum": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "quantization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pos_bits",
+        "pos_dirty_eps_cm",
+        "pos_max_cm",
+        "pos_min_cm",
+        "quat_comp_bits",
+        "rot_dirty_dot_threshold",
+        "vel_bits",
+        "vel_dirty_eps_mps",
+        "vel_max_mps",
+        "vel_min_mps"
+      ],
+      "properties": {
+        "pos_bits": {
+          "type": "integer",
+          "default": 18
+        },
+        "pos_dirty_eps_cm": {
+          "type": "number",
+          "default": 0.5
+        },
+        "pos_max_cm": {
+          "type": "number",
+          "default": 100000.0
+        },
+        "pos_min_cm": {
+          "type": "number",
+          "default": -100000.0
+        },
+        "quat_comp_bits": {
+          "type": "integer",
+          "default": 10
+        },
+        "rot_dirty_dot_threshold": {
+          "type": "number",
+          "default": 0.9999
+        },
+        "vel_bits": {
+          "type": "integer",
+          "default": 12
+        },
+        "vel_dirty_eps_mps": {
+          "type": "number",
+          "default": 0.02
+        },
+        "vel_max_mps": {
+          "type": "number",
+          "default": 64.0
+        },
+        "vel_min_mps": {
+          "type": "number",
+          "default": -64.0
+        }
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_delay_frames",
+        "local_peer_id",
+        "max_rollback_frames",
+        "peer_count"
+      ],
+      "properties": {
+        "input_delay_frames": {
+          "type": "integer",
+          "default": 2
+        },
+        "local_peer_id": {
+          "type": "integer",
+          "default": 0
+        },
+        "max_rollback_frames": {
+          "type": "integer",
+          "default": 16
+        },
+        "peer_count": {
+          "type": "integer",
+          "default": 2
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

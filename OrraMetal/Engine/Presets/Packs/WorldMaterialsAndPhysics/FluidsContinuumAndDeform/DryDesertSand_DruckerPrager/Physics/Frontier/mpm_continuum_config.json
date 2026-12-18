@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "grid_dim_x": 96,
+  "grid_dim_y": 96,
+  "grid_dim_z": 64,
+  "grid_dx_m": 0.035,
+  "substep_dt_s": 0.00075,
+  "substeps_per_frame": 6,
+  "max_particles": 196608,
+  "boundary_friction": 0.58,
+  "reference_density_kg_m3": 1600.0,
+  "pic_flip_blend": 0.22,
+  "velocity_damping": 0.996,
+  "granular_friction_deg": 33.5,
+  "granular_cohesion_strain": 0.0,
+  "brittle_softening_rate": 0.5
+}

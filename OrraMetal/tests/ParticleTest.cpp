@@ -1,6 +1,6 @@
-#include "Physics/Fluid.hpp"
-#include "Physics/ParticleExposure.h"
-#include "Physics/Submission.hpp"
+#include "Game/Physics/Fluid.hpp"
+#include "Game/Physics/ParticleExposure.h"
+#include "Game/Physics/Submission.hpp"
 #include <cstdio>
 #include <stdexcept>
 
@@ -11,8 +11,8 @@ void check( bool ok, const char* why ) {
 	if ( !ok )
 		throw std::runtime_error( why );
 }
-#include "ExposureStreak.inl"
-#include "Splash.inl"
+#include "tests/ExposureStreak.inl"
+#include "tests/Splash.inl"
 void allotmentTest() {
 	for ( auto m : { Material::Splinter, Material::Chip, Material::Dust, Material::Glass } ) {
 		const Emission source{ 717, m, {}, { 0, 0, 1 }, { 150, 190, -400 }, 7500.f, 1.1f, .3f };

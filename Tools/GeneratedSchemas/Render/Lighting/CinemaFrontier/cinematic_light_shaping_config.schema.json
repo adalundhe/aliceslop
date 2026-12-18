@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Lighting/CinemaFrontier/cinematic_light_shaping_config.schema.json",
+  "title": "CinematicLightShapingConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Lighting/CinemaFrontier/cinematic_light_shaping_config.json (source: OrraMetal/Engine/Render/Lighting/CinemaFrontier/CinematicLightShaping.hpp:55)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "base_haze_albedo",
+    "base_haze_density_per_m",
+    "default_egg_crate_deg",
+    "default_fresnel_beam_deg",
+    "default_scrim_cut_ev",
+    "dust_mote_cell_size_cm",
+    "dust_mote_density",
+    "dust_mote_sparkle_gain",
+    "enable_branchaloris_cookie",
+    "enable_dust_motes",
+    "enable_ground_mist_banks",
+    "enabled",
+    "froxel_depth",
+    "froxel_height",
+    "froxel_width",
+    "haze_far_cm",
+    "haze_near_cm",
+    "haze_raymarch_steps",
+    "max_mist_banks",
+    "max_queries",
+    "max_shaped_fixtures",
+    "mie_back_lobe_weight",
+    "mie_g_back",
+    "mie_g_forward",
+    "multi_scatter_anisotropy_scale",
+    "multi_scatter_contribution",
+    "multi_scatter_extinction_scale",
+    "multi_scatter_octaves",
+    "schema_version"
+  ],
+  "properties": {
+    "base_haze_albedo": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "default": [
+        0.92,
+        0.94,
+        0.97
+      ]
+    },
+    "base_haze_density_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.018
+    },
+    "default_egg_crate_deg": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 85.0,
+      "default": 40.0
+    },
+    "default_fresnel_beam_deg": {
+      "type": "number",
+      "minimum": 12.0,
+      "maximum": 65.0,
+      "default": 32.0
+    },
+    "default_scrim_cut_ev": {
+      "type": "number",
+      "minimum": -6.0,
+      "maximum": 0.0,
+      "default": -1.0
+    },
+    "dust_mote_cell_size_cm": {
+      "type": "number",
+      "minimum": 4.0,
+      "default": 32.0
+    },
+    "dust_mote_density": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "dust_mote_sparkle_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 3.5
+    },
+    "enable_branchaloris_cookie": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_dust_motes": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_ground_mist_banks": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "froxel_depth": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 48
+    },
+    "froxel_height": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 1024,
+      "default": 36
+    },
+    "froxel_width": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 1024,
+      "default": 64
+    },
+    "haze_far_cm": {
+      "type": "number",
+      "minimum": 50.0,
+      "default": 6000.0
+    },
+    "haze_near_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 30.0
+    },
+    "haze_raymarch_steps": {
+      "type": "integer",
+      "minimum": 4,
+      "default": 40
+    },
+    "max_mist_banks": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "max_queries": {
+      "type": "integer",
+      "minimum": 16,
+      "default": 4096
+    },
+    "max_shaped_fixtures": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "mie_back_lobe_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.15
+    },
+    "mie_g_back": {
+      "type": "number",
+      "minimum": -0.95,
+      "maximum": 0.0,
+      "default": -0.25
+    },
+    "mie_g_forward": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.82
+    },
+    "multi_scatter_anisotropy_scale": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.65
+    },
+    "multi_scatter_contribution": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.55
+    },
+    "multi_scatter_extinction_scale": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.45
+    },
+    "multi_scatter_octaves": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

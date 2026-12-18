@@ -1,6 +1,6 @@
 #pragma once
 // Compiled SkyResponse.orr  abda8f55eb6baa14a049d34eb090df46e6141df68526ad52461c9c2edf99bc6e
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::SkyResponse {
 struct Data {

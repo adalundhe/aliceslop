@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaLab/Controller_CombatCrisp_1over500",
+  "category": "Subsystems",
+  "domain": "CinemaLab",
+  "title": "Action Crisp 1/500s High-Speed Shutter Controller",
+  "summary": "Razor-sharp high-speed action cinematography profile configured at exact 1/500 s exposure (17.28-degree shutter angle at 24 fps) with Shutter-Priority Auto-ND and crisp neutral circular bokeh for minimal motion smear.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "cinema-lab",
+    "controller",
+    "high-speed-shutter",
+    "action",
+    "1-over-500",
+    "crisp"
+  ],
+  "overridden_modules": [
+    "Camera/CinemaLab/cinema_camera_controller_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible (< 2 us/frame, 0 heap allocs)",
+    "gpu_impact": "low",
+    "memory_impact": "negligible",
+    "notes": "Eliminates motion blur smear during fast physical action while preserving exact photometric EV100 balance."
+  }
+}

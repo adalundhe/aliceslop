@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_weakpoint_multiplier": 2.4,
+  "default_armor_absorption_ratio": 0.76,
+  "fracture_wear_threshold_01": 0.45
+}

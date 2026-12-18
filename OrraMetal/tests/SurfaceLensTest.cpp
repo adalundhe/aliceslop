@@ -1,6 +1,6 @@
-#include "Physics/Coating.hpp"
-#include "Physics/SurfaceDraw.h"
-#include "Physics/World.hpp"
+#include "Game/Physics/Coating.hpp"
+#include "Game/Physics/SurfaceDraw.h"
+#include "Game/Physics/World.hpp"
 #include <cstdio>
 #include <cstring>
 #include <memory>

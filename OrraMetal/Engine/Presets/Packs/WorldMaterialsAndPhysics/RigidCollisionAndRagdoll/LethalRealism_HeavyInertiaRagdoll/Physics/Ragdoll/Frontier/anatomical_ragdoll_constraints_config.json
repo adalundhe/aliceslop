@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 4,
+  "solver_iterations": 6,
+  "ligament_soft_onset_ratio": 0.84,
+  "ligament_exp_rate": 6.8,
+  "ligament_base_stiffness_nm": 42.0,
+  "ligament_max_torque_nm": 480.0,
+  "ligament_viscous_damping_nms": 24.0,
+  "limit_compliance": 4e-05,
+  "joint_anchor_compliance": 2e-06,
+  "self_collision_margin_cm": 0.22,
+  "self_collision_friction": 0.62,
+  "self_collision_iterations": 4,
+  "unconscious_spasm_duration_s": 0.24,
+  "unconscious_spasm_torque_nm": 26.0,
+  "unconscious_tone_relax_tau_s": 0.28,
+  "unconscious_residual_damping_scale": 0.28,
+  "linear_damping": 0.22,
+  "angular_damping": 0.42
+}

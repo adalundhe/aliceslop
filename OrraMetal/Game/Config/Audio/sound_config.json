@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "ear_height_cm": 152.0,
+  "lamp_vertical_reach_cm": 390.0,
+  "lamp_pan_radius_cm": 50.0,
+  "shelter_clearance_cm": 800.0,
+  "reply_partials": [
+    { "frequency_hz": 146.83, "decay_per_sample": 0.999982, "amplitude": 0.024 },
+    { "frequency_hz": 293.97, "decay_per_sample": 0.999976, "amplitude": 0.031 },
+    { "frequency_hz": 351.1, "decay_per_sample": 0.999952, "amplitude": 0.013 },
+    { "frequency_hz": 591.8, "decay_per_sample": 0.999932, "amplitude": 0.014 },
+    { "frequency_hz": 814.2, "decay_per_sample": 0.99986, "amplitude": 0.009 },
+    { "frequency_hz": 1230.6, "decay_per_sample": 0.99973, "amplitude": 0.007 }
+  ],
+  "lamp_reach_cm": 1050.0,
+  "lamp_gain": 0.044,
+  "lamp_pan_width": 0.44,
+  "wind_gain": 0.066,
+  "wind_resonance_gain": 0.017,
+  "wind_spread_gain": 0.031,
+  "gust_centre": 0.88,
+  "gust_amplitude": 0.38,
+  "gust_min_seconds": 0.75,
+  "gust_span_seconds": 2.0,
+  "sheltered_wind_scale": 0.24,
+  "sheltered_reflection_boost": 0.07,
+  "wind_mps_gain_step": 0.055,
+  "rooms": {
+    "Bell Street": {
+      "wind": 1.0,
+      "resonance_hz": 147.0,
+      "reflection": 0.32
+    },
+    "Lily Quay": {
+      "wind": 1.23,
+      "resonance_hz": 98.0,
+      "reflection": 0.18
+    },
+    "Winter Gardens": {
+      "wind": 0.61,
+      "resonance_hz": 233.0,
+      "reflection": 0.43
+    },
+    "Vale's Mortuary": {
+      "wind": 0.46,
+      "resonance_hz": 123.0,
+      "reflection": 0.58
+    },
+    "Flower Station": {
+      "wind": 0.91,
+      "resonance_hz": 165.0,
+      "reflection": 0.45
+    },
+    "Vesper's Opera": {
+      "wind": 0.37,
+      "resonance_hz": 196.0,
+      "reflection": 0.66
+    },
+    "The Provost's Carillon": {
+      "wind": 0.85,
+      "resonance_hz": 110.0,
+      "reflection": 0.39
+    },
+    "Chapel of Lost Hours": {
+      "wind": 0.26,
+      "resonance_hz": 174.0,
+      "reflection": 0.70
+    },
+    "Choir Gallery": {
+      "wind": 0.32,
+      "resonance_hz": 220.0,
+      "reflection": 0.64
+    },
+    "Blind Cistern": {
+      "wind": 0.23,
+      "resonance_hz": 131.0,
+      "reflection": 0.59
+    },
+    "The Black Conduit": {
+      "wind": 0.18,
+      "resonance_hz": 82.0,
+      "reflection": 0.67
+    }
+  }
+}

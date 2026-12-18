@@ -1,8 +1,8 @@
 // Run from the project root with the standard City.o under the project lock.
-#include "../City.hpp"
-#include "../Fittings.hpp"
-#include "../WorldAddress.hpp"
-#include "../WorldVariation.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Characters/Garments/Fittings.hpp"
+#include "Game/City/WorldAddress.hpp"
+#include "Game/City/WorldVariation.hpp"
 #include <array>
 #include <cassert>
 #include <cmath>

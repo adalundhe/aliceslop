@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "max_entities": 1024,
+  "max_incoming_observations": 8192,
+  "belief_decay_rate_per_sec": 0.14,
+  "fusion_cluster_radius_m": 8.0,
+  "cross_modal_synergy_log_odds": 1.9,
+  "sight_bayes_weight": 1.45,
+  "hearing_bayes_weight": 1.25,
+  "smell_bayes_weight": 1.35,
+  "touch_bayes_weight": 1.3,
+  "taste_bayes_weight": 1.25,
+  "attention_decay_per_sec": 0.25,
+  "max_fused_beliefs_per_entity": 8
+}

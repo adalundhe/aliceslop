@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 6,
+  "velocity_iterations": 10,
+  "relax_iterations": 4,
+  "contact_hertz": 180.0,
+  "contact_damping_ratio": 2.2,
+  "penetration_slop_m": 0.00025,
+  "speculative_distance_m": 0.06,
+  "gyro_newton_iterations": 6,
+  "enable_gyroscopic": true,
+  "enable_ccd": true,
+  "max_toi_substeps": 8,
+  "ccd_tolerance_cm": 0.0005,
+  "initial_body_capacity": 1024,
+  "initial_contact_capacity": 8192,
+  "enable_parallel": true
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Lighting/physical_sky_atmosphere_config.schema.json",
+  "title": "PhysicalSkyAtmosphereConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Lighting/physical_sky_atmosphere_config.json (source: OrraMetal/Engine/Render/Lighting/PhysicalSkyAtmosphere.hpp:42)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aerial_froxel_dim",
+    "aerial_max_distance_km",
+    "default_mie_turbidity",
+    "default_ozone_multiplier",
+    "enable_live_ibl",
+    "enable_multi_scattering",
+    "ibl_cube_dim",
+    "ibl_mip_count",
+    "max_queries",
+    "multi_scatter_dim",
+    "multi_scatter_dirs",
+    "schema_version",
+    "sky_raymarch_steps",
+    "sky_view_height",
+    "sky_view_width",
+    "transmittance_height",
+    "transmittance_width"
+  ],
+  "properties": {
+    "aerial_froxel_dim": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 256,
+      "default": 32
+    },
+    "aerial_max_distance_km": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10000.0,
+      "default": 32.0
+    },
+    "default_mie_turbidity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "default_ozone_multiplier": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 64.0,
+      "default": 1.0
+    },
+    "enable_live_ibl": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_multi_scattering": {
+      "type": "boolean",
+      "default": true
+    },
+    "ibl_cube_dim": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 2048,
+      "default": 64
+    },
+    "ibl_mip_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 6
+    },
+    "max_queries": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16777216,
+      "default": 1024
+    },
+    "multi_scatter_dim": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 512,
+      "default": 32
+    },
+    "multi_scatter_dirs": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 32
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sky_raymarch_steps": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 24
+    },
+    "sky_view_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 2048,
+      "default": 108
+    },
+    "sky_view_width": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 4096,
+      "default": 192
+    },
+    "transmittance_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 2048,
+      "default": 64
+    },
+    "transmittance_width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "default": 256
+    }
+  }
+}

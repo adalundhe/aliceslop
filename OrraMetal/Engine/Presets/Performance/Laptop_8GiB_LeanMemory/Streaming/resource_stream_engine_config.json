@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "asset_heap_bytes": 33554432,
+  "decode_scratch_bytes": 4194304,
+  "max_resident_assets": 1536,
+  "max_zones": 192,
+  "default_load_radius_cm": 8500.0,
+  "hysteresis_band_cm": 2500.0,
+  "texture_pool": {
+    "max_textures": 512,
+    "max_feedback_items": 4096,
+    "tail_heap_bytes": 16777216,
+    "high_mip_pool_bytes": 67108864,
+    "max_io_bytes_per_frame": 16777216,
+    "max_loads_per_frame": 8
+  },
+  "frame_budget": {
+    "max_asset_heap_bytes": 33554432,
+    "max_asset_bytes_per_frame": 4194304,
+    "max_asset_mounts_per_frame": 4,
+    "max_texture_io_bytes_per_frame": 16777216,
+    "max_texture_loads_per_frame": 4,
+    "max_pso_submits_per_frame": 4,
+    "defrag_bytes_per_frame": 131072
+  }
+}

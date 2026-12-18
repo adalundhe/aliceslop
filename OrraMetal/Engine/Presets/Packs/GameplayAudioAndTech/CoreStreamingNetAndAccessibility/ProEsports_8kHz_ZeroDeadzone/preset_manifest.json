@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/ProEsports_8kHz_ZeroDeadzone",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "Pro Esports — 8 kHz Subframe Polling & Zero-Slop Raw Input",
+  "summary": "Tournament-grade input immediacy: 8,000 Hz subframe polling with 8,192-event queue, ultra-tight 4 ms Kalman prediction horizon, 0.00-0.02 zero-slop raw linear stick & trigger dead zones, 10 ms toggle debounce, and 240 Hz input/combat scheduling.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "input",
+    "esports",
+    "8khz",
+    "zero-deadzone",
+    "low-latency",
+    "raw-input",
+    "240hz"
+  ],
+  "overridden_modules": [
+    "Core/system_scheduler_config.json",
+    "Input/Frontier/adaptive_haptics_and_subframe_input_config.json",
+    "Input/input_action_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (+0.2 ms for 8 kHz event drain & 240 Hz input sampling)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Requires tight Hall-effect / zero-drift sticks or high-polling mice; mechanical sticks with drift may show micro-creep."
+  }
+}

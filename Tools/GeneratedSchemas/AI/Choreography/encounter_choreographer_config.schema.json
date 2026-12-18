@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Choreography/encounter_choreographer_config.schema.json",
+  "title": "EncounterChoreographerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Choreography/encounter_choreographer_config.json (source: OrraMetal/Engine/AI/Choreography/EncounterChoreographer.hpp:38)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enable_event_bus_bridge",
+    "max_actors",
+    "max_cascade_depth",
+    "max_emitted_cues_per_step",
+    "max_emitted_signals_per_step",
+    "max_interruption_snapshots",
+    "max_paired_beats",
+    "parallel_min_actors",
+    "reassignment_search_radius_cm",
+    "schema_version",
+    "strict_json_encounter_validation",
+    "worker_threads"
+  ],
+  "properties": {
+    "enable_event_bus_bridge": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_actors": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1024
+    },
+    "max_cascade_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4
+    },
+    "max_emitted_cues_per_step": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512
+    },
+    "max_emitted_signals_per_step": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512
+    },
+    "max_interruption_snapshots": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "max_paired_beats": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "parallel_min_actors": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "reassignment_search_radius_cm": {
+      "type": "number",
+      "minimum": 50.0,
+      "default": 4000.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "strict_json_encounter_validation": {
+      "type": "boolean",
+      "default": true
+    },
+    "worker_threads": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    }
+  }
+}

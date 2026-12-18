@@ -1,0 +1,450 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Graph/async_render_graph_tbdr_and_profiling_config.schema.json",
+  "title": "AsyncRenderGraphTbdrAndProfilingConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Graph/async_render_graph_tbdr_and_profiling_config.json (source: OrraMetal/Engine/Render/Graph/AsyncRenderGraphTbdrAndProfiling.hpp:198)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "async_scheduler",
+    "drs",
+    "enable_async_compute_scheduling",
+    "enable_drs_governor",
+    "enable_gpu_profiling",
+    "enable_perceptual_gate",
+    "enable_roofline_gate",
+    "enable_tbdr_subpass_fusion",
+    "perceptual_gate",
+    "roofline",
+    "schema_version",
+    "tbdr_fusion"
+  ],
+  "properties": {
+    "async_scheduler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_passes",
+        "max_resources",
+        "max_sync_events",
+        "min_async_overlap_benefit_us",
+        "prefer_async_compute_when_independent",
+        "prune_transitive_barriers"
+      ],
+      "properties": {
+        "max_passes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536,
+          "default": 128
+        },
+        "max_resources": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 131072,
+          "default": 256
+        },
+        "max_sync_events": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "default": 64
+        },
+        "min_async_overlap_benefit_us": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1000000.0,
+          "default": 25.0
+        },
+        "prefer_async_compute_when_independent": {
+          "type": "boolean",
+          "default": true
+        },
+        "prune_transitive_barriers": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "drs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "down_hysteresis_frames",
+        "downscale_threshold_ratio",
+        "ema_alpha_down",
+        "ema_alpha_up",
+        "integral_clamp_ms",
+        "max_downstep_per_frame",
+        "max_scale",
+        "max_upstep_per_frame",
+        "min_scale",
+        "pid_kd",
+        "pid_ki",
+        "pid_kp",
+        "scale_step_quantization",
+        "spike_bypass_ratio",
+        "target_budget_ms",
+        "up_hysteresis_frames",
+        "upscale_threshold_ratio"
+      ],
+      "properties": {
+        "down_hysteresis_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120,
+          "default": 2
+        },
+        "downscale_threshold_ratio": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5,
+          "default": 0.95
+        },
+        "ema_alpha_down": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.0,
+          "default": 0.12
+        },
+        "ema_alpha_up": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.0,
+          "default": 0.35
+        },
+        "integral_clamp_ms": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 8.0
+        },
+        "max_downstep_per_frame": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.5,
+          "default": 0.125
+        },
+        "max_scale": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 2.0,
+          "default": 1.0
+        },
+        "max_upstep_per_frame": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.5,
+          "default": 0.05
+        },
+        "min_scale": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.0,
+          "default": 0.5
+        },
+        "pid_kd": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.15
+        },
+        "pid_ki": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.04
+        },
+        "pid_kp": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.3
+        },
+        "scale_step_quantization": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.5,
+          "default": 0.025
+        },
+        "spike_bypass_ratio": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 5.0,
+          "default": 1.15
+        },
+        "target_budget_ms": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 250.0,
+          "default": 16.6667
+        },
+        "up_hysteresis_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600,
+          "default": 8
+        },
+        "upscale_threshold_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.0,
+          "default": 0.8
+        }
+      }
+    },
+    "enable_async_compute_scheduling": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_drs_governor": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_gpu_profiling": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_perceptual_gate": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_roofline_gate": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_tbdr_subpass_fusion": {
+      "type": "boolean",
+      "default": true
+    },
+    "perceptual_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "counter_sample_capacity",
+        "flip_color_weight",
+        "flip_feature_weight",
+        "flip_qc",
+        "flip_qf",
+        "gpu_threadgroup_height",
+        "gpu_threadgroup_width",
+        "hdr_exposure",
+        "max_mean_delta_e2000",
+        "max_mean_flip",
+        "max_p95_flip",
+        "min_ssim",
+        "pixels_per_degree",
+        "ssim_k1",
+        "ssim_k2",
+        "ssim_tile_size"
+      ],
+      "properties": {
+        "counter_sample_capacity": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16384,
+          "default": 128
+        },
+        "flip_color_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 1.0
+        },
+        "flip_feature_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.25
+        },
+        "flip_qc": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 4.0,
+          "default": 0.7
+        },
+        "flip_qf": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 4.0,
+          "default": 0.5
+        },
+        "gpu_threadgroup_height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "default": 8
+        },
+        "gpu_threadgroup_width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "default": 8
+        },
+        "hdr_exposure": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1000.0,
+          "default": 1.0
+        },
+        "max_mean_delta_e2000": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 1.5
+        },
+        "max_mean_flip": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.05
+        },
+        "max_p95_flip": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.15
+        },
+        "min_ssim": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.98
+        },
+        "pixels_per_degree": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 400.0,
+          "default": 67.0
+        },
+        "ssim_k1": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 0.5,
+          "default": 0.01
+        },
+        "ssim_k2": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 0.5,
+          "default": 0.03
+        },
+        "ssim_tile_size": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 32,
+          "default": 8
+        }
+      }
+    },
+    "roofline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_allowed_pass_duration_us",
+        "min_achieved_bandwidth_efficiency",
+        "min_alu_utilization",
+        "min_simd_occupancy",
+        "peak_fp32_tflops",
+        "peak_memory_bandwidth_gbs"
+      ],
+      "properties": {
+        "max_allowed_pass_duration_us": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 10000000.0,
+          "default": 16667.0
+        },
+        "min_achieved_bandwidth_efficiency": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.25
+        },
+        "min_alu_utilization": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.2
+        },
+        "min_simd_occupancy": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.5
+        },
+        "peak_fp32_tflops": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10000.0,
+          "default": 18.0
+        },
+        "peak_memory_bandwidth_gbs": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 100000.0,
+          "default": 546.0
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "tbdr_fusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dram_traffic_multiplier_rw",
+        "max_color_attachments_per_group",
+        "max_subpass_fusion_chain",
+        "tile_height_px",
+        "tile_imageblock_budget_bytes",
+        "tile_width_px"
+      ],
+      "properties": {
+        "dram_traffic_multiplier_rw": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 8.0,
+          "default": 2.0
+        },
+        "max_color_attachments_per_group": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "default": 8
+        },
+        "max_subpass_fusion_chain": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "default": 8
+        },
+        "tile_height_px": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 128,
+          "x-orra-power-of-two": true,
+          "default": 32
+        },
+        "tile_imageblock_budget_bytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 262144,
+          "default": 32768
+        },
+        "tile_width_px": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 128,
+          "x-orra-power-of-two": true,
+          "default": 32
+        }
+      }
+    }
+  }
+}

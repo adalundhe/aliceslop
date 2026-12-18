@@ -1,5 +1,5 @@
-#include "../Filament.hpp"
-#include "../FibreDensity.hpp"
+#include "Game/City/Filament.hpp"
+#include "Game/Characters/Garments/FibreDensity.hpp"
 #include <cassert>
 
 namespace {

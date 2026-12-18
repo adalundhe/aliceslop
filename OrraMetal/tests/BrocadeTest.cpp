@@ -1,5 +1,5 @@
-#include "Graph/Generated/Brocade.hpp"
-#include "Graph/Generated/SeamLight.hpp"
+#include "Game/Graphs/Generated/Brocade.hpp"
+#include "Game/Graphs/Generated/SeamLight.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

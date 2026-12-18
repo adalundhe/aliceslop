@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Color/color_management_config.schema.json",
+  "title": "ColorManagementConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Color/color_management_config.json (source: OrraMetal/Engine/Color/ColorManagement.hpp:112)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_adaptation_method",
+    "default_gpu_batch_capacity",
+    "default_working_space",
+    "delta_e2000_k_c",
+    "delta_e2000_k_h",
+    "delta_e2000_k_l",
+    "enable_aces_rgc",
+    "gpu_batch_threadgroup_size",
+    "jzazbz_reference_peak_nits",
+    "rgc_limit_rgb",
+    "rgc_power",
+    "rgc_threshold_rgb",
+    "schema_version"
+  ],
+  "properties": {
+    "default_adaptation_method": {
+      "type": "string",
+      "minLength": 1,
+      "default": "cat16"
+    },
+    "default_gpu_batch_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 4096
+    },
+    "default_working_space": {
+      "type": "string",
+      "minLength": 1,
+      "default": "acescg_ap1"
+    },
+    "delta_e2000_k_c": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "delta_e2000_k_h": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "delta_e2000_k_l": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "enable_aces_rgc": {
+      "type": "boolean",
+      "default": true
+    },
+    "gpu_batch_threadgroup_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 256
+    },
+    "jzazbz_reference_peak_nits": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000000.0,
+      "default": 10000.0
+    },
+    "rgc_limit_rgb": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 1.001,
+        "maximum": 64.0
+      },
+      "default": [
+        1.147,
+        1.264,
+        1.312
+      ]
+    },
+    "rgc_power": {
+      "type": "number",
+      "minimum": 1.001,
+      "maximum": 16.0,
+      "default": 1.2
+    },
+    "rgc_threshold_rgb": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.001,
+        "maximum": 0.9999
+      },
+      "default": [
+        0.815,
+        0.803,
+        0.88
+      ]
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

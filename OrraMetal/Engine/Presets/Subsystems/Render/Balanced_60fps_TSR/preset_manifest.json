@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Render/Balanced_60fps_TSR",
+  "category": "Subsystems",
+  "domain": "Render",
+  "title": "Balanced 60 FPS Reactive TSR & DRS",
+  "summary": "Production 60 fps baseline pairing PID dynamic resolution scaling (0.72x-1.0x @ 13.5 ms target), reactive TSR, half-res GTAO & hybrid RT reflections, and 640x360 ReSTIR GI.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "60fps",
+    "tsr",
+    "drs",
+    "balanced"
+  ],
+  "overridden_modules": [
+    "Render/Graph/render_graph_config.json",
+    "Render/Lighting/restir_gi_config.json",
+    "Render/PostProcess/post_process_config.json",
+    "Render/TAA/checkerboard_taa_config.json",
+    "Render/Visuals/gtao_and_temporal_visuals_config.json",
+    "Render/Visuals/hybrid_reflections_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low",
+    "gpu_impact": "medium (holds 13.5 ms GPU frame budget with 3 ms headroom)",
+    "memory_impact": "medium (half-res AO/reflections + heap aliasing)",
+    "notes": "Recommended default rendering layer for live interactive gameplay across Apple Silicon GPUs."
+  }
+}

@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/orra-mcp'
+relocations:     []
+...

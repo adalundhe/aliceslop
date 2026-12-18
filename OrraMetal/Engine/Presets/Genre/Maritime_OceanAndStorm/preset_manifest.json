@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Genre/Maritime_OceanAndStorm",
+  "category": "Genre",
+  "title": "Maritime \u2014 Open-Sea Swell, Buoyancy & Gale Storm",
+  "summary": "High-seas and coastal gale simulation: 512x512 3-cascade JONSWAP ocean spectra (24 m/s gale, 350 km fetch), seawater 1025 kg/m^3 mesh-SDF buoyancy, aerodynamic storm vortices, coupled OIT sea-spray VFX, superstorm Nubis clouds, and salt-spray weathering.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "genre",
+    "maritime",
+    "ocean",
+    "storm",
+    "buoyancy",
+    "fluids",
+    "spray",
+    "vfx"
+  ],
+  "target_hardware": "Apple M3 Max / M4 Max / M5 Max",
+  "memory_budget_note": "+220 MiB for 512x512x3 FFT ocean cascades, 512k OIT sea-spray particles, and 512px deep opacity maps.",
+  "frame_budget_note": "+1.8-2.6 ms GPU/CPU compute for 3-cascade ocean FFT, aerodynamic vortex turbulence, and 72-step storm clouds.",
+  "overridden_modules": [
+    "Materials/weathering_field_config.json",
+    "Physics/Fluids/Frontier/ocean_spectrum_coupler_config.json",
+    "Physics/Fluids/fluid_gas_compute_config.json",
+    "Physics/Frontier/aero_vortex_field_config.json",
+    "Physics/Rigid/Frontier/mesh_sdf_buoyancy_collider_config.json",
+    "Physics/Thermo/condensation_config.json",
+    "VFX/Frontier/coupled_oit_gpu_vfx_config.json",
+    "World/Clouds/nubis_clouds_config.json"
+  ]
+}

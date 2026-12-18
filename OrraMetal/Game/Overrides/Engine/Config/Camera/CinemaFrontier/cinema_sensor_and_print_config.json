@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "color_pipeline_mode": "linear_bypass",
+    "sensor_texture": "k445_default",
+    "iso": 800,
+    "base_iso": 800
+  },
+  "photochemical": {
+    "enable_silver_grain": false
+  }
+}

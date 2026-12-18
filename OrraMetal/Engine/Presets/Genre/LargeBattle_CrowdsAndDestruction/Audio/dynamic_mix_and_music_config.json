@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "max_physical_psycho_voices": 32,
+  "max_psycho_voices": 128,
+  "hdr_window_range_db": 38.0,
+  "sidechain_duck_max_db": 20.0,
+  "dialogue_mid_duck_db": 11.0
+}

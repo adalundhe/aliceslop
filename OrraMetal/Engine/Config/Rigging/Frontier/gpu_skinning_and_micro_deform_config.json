@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "max_bones": 512,
+  "max_bone_influences": 8,
+  "max_contact_pairs": 64,
+  "max_rbf_targets": 256,
+  "default_dqs_blend": 1.0,
+  "self_contact_onset_deg": 110.0,
+  "self_contact_full_deg": 145.0,
+  "default_lateral_bulge_gain": 0.52,
+  "default_contact_margin_cm": 0.15,
+  "default_max_bulge_cm": 2.8,
+  "contact_normal_blend": 0.72,
+  "halo_width_fraction": 0.55,
+  "wrinkle_compress_range": 0.18,
+  "wrinkle_stretch_range": 0.22,
+  "enable_multi_segment_twist": true,
+  "enable_self_contact": true,
+  "enable_edge_strain_wrinkles": true
+}

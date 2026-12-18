@@ -1,6 +1,6 @@
 #pragma once
 // Compiled CoverGlass.orr  fb45d7b689bf799cbf0474e1ee3a12f9e79604fb8c2f122d65fb1d4f00a3f296
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::CoverGlass {
 struct Data {
     float outerMm;

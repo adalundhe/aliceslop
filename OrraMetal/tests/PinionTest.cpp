@@ -1,4 +1,4 @@
-#include "DovePose.hpp"
+#include "Game/Wildlife/DovePose.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -66,7 +66,7 @@ void cycle( City& city, const Mesh& mesh, uint32_t start, int x, unsigned member
 	city.stream( bird.site[Grain] );
 	assert( Habitat::clear( city, bird ) );
 	bird.go( end, member ? 4.f : -4.f );
-	const unsigned plant = Dove::lift + bird.duration;
+	const unsigned plant = unsigned( bird.settings.liftTicks ) + bird.duration;
 	const V3 target = bird.site[end];
 	Registry world;
 	Flock flock;
@@ -80,10 +80,10 @@ void cycle( City& city, const Mesh& mesh, uint32_t start, int x, unsigned member
 	std::vector<V3> prior( mesh.vertices.size() );
 	std::array<float, 2> widths{};
 	float low = 100.f, most = 0, worst = 1, asymmetry = 0;
-	for ( unsigned age = 0; age <= plant + Dove::settle; ++age ) {
+	for ( unsigned age = 0; age <= plant + unsigned( bird.settings.settleTicks ); ++age ) {
 		const auto& state = world.get<Memory>( owner )->instance;
 		assert( state.base == &resources::Bird::RockDove && state.state.id == bird.id );
-		const bool landed = age == plant + Dove::settle;
+		const bool landed = age == plant + unsigned( bird.settings.settleTicks );
 		assert( state.state.active() != landed && state.mutation.landings == unsigned( landed ) );
 		// Rebase during the gathering phase. Previous samples are still
 		// expressed relative to their original origin.
@@ -123,7 +123,7 @@ void cycle( City& city, const Mesh& mesh, uint32_t start, int x, unsigned member
 			}
 			if ( !wing ) {
 				for ( float z : feet ) {
-					if ( age <= Dove::lift || age >= plant )
+					if ( age <= unsigned( bird.settings.liftTicks ) || age >= plant )
 						assert( std::abs( z ) < .001f );
 					else
 						assert( z > 0 );

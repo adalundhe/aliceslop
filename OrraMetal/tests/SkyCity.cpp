@@ -1,6 +1,6 @@
-#include "Lighting/Sky/Access.h"
-#include "Lighting/Bake/Bounce.hpp"
-#include "Lighting/Sky/Visibility.hpp"
+#include "Game/Lighting/Sky/Access.h"
+#include "Game/Lighting/Bake/Bounce.hpp"
+#include "Game/Lighting/Sky/Visibility.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>

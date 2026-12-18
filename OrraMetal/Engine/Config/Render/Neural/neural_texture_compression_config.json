@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "texture_width": 512,
+  "texture_height": 512,
+  "channel_count": 12,
+  "train_steps": 240,
+  "batch_texels_per_step": 32768,
+  "qat_start_fraction": 0.70,
+  "latent_learning_rate": 0.035,
+  "mlp_learning_rate": 0.015,
+  "min_learning_rate_scale": 0.08,
+  "adam_beta1": 0.9,
+  "adam_beta2": 0.99,
+  "adam_epsilon": 0.0001,
+  "latent_quant_range": 1.0,
+  "target_min_psnr_db": 28.0,
+  "use_all_cores": true
+}

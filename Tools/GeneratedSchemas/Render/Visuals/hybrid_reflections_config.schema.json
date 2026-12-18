@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Visuals/hybrid_reflections_config.schema.json",
+  "title": "HybridReflectionsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Visuals/hybrid_reflections_config.json (source: OrraMetal/Engine/Render/Visuals/HybridReflections.hpp:58)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "atrous_iterations",
+    "default_enabled",
+    "default_puddle_depth_cm",
+    "enable_hardware_rt",
+    "enable_svgf_atrous",
+    "enable_virtual_hit_reprojection",
+    "enable_water_film_optics",
+    "far_plane_cm",
+    "half_res_mode",
+    "max_missed_ray_fraction",
+    "max_ray_dist_cm",
+    "max_rt_materials",
+    "max_ssr_steps",
+    "near_plane_cm",
+    "rain_ripple_intensity",
+    "roughness_cutoff",
+    "rt_min_dist_cm",
+    "schema_version",
+    "ssr_confidence_threshold",
+    "svgf_sigma_depth",
+    "svgf_sigma_luminance",
+    "svgf_sigma_normal",
+    "temporal_weight",
+    "thickness_cm",
+    "water_absorption_sigma_m",
+    "wetness_floor"
+  ],
+  "properties": {
+    "atrous_iterations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "default": 2
+    },
+    "default_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "default_puddle_depth_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "default": 1.5
+    },
+    "enable_hardware_rt": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_svgf_atrous": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_virtual_hit_reprojection": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_water_film_optics": {
+      "type": "boolean",
+      "default": true
+    },
+    "far_plane_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 1000000000.0,
+      "default": 100000.0
+    },
+    "half_res_mode": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_missed_ray_fraction": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 4.0,
+      "default": 0.5
+    },
+    "max_ray_dist_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100000000.0,
+      "default": 4500.0
+    },
+    "max_rt_materials": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 1024
+    },
+    "max_ssr_steps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 32
+    },
+    "near_plane_cm": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100000.0,
+      "default": 2.0
+    },
+    "rain_ripple_intensity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.65
+    },
+    "roughness_cutoff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.55
+    },
+    "rt_min_dist_cm": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 10000.0,
+      "default": 1.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "ssr_confidence_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "svgf_sigma_depth": {
+      "type": "number",
+      "minimum": 0.0005,
+      "maximum": 100.0,
+      "default": 0.03
+    },
+    "svgf_sigma_luminance": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1000.0,
+      "default": 2.0
+    },
+    "svgf_sigma_normal": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1024.0,
+      "default": 16.0
+    },
+    "temporal_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.99,
+      "default": 0.9
+    },
+    "thickness_cm": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1000000.0,
+      "default": 24.0
+    },
+    "water_absorption_sigma_m": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000.0
+      },
+      "default": [
+        0.45,
+        0.12,
+        0.05
+      ]
+    },
+    "wetness_floor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.04
+    }
+  }
+}

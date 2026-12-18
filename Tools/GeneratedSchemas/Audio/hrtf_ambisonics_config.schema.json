@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Audio/hrtf_ambisonics_config.schema.json",
+  "title": "HrtfAmbisonicsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Audio/hrtf_ambisonics_config.json (source: OrraMetal/Engine/Audio/HrtfAmbisonics.hpp:92)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_order",
+    "enable_near_field_ild_boost",
+    "front_back_contrast_db",
+    "head_radius_m",
+    "head_shadow_max_db",
+    "hrir_taps",
+    "overhead_boost_db",
+    "pinna_notch_depth_db",
+    "sample_rate_hz",
+    "schema_version",
+    "speed_of_sound_mps",
+    "use_max_re_weights"
+  ],
+  "properties": {
+    "default_order": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3
+    },
+    "enable_near_field_ild_boost": {
+      "type": "boolean",
+      "default": true
+    },
+    "front_back_contrast_db": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 18.0,
+      "default": 7.5
+    },
+    "head_radius_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.15,
+      "default": 0.0875
+    },
+    "head_shadow_max_db": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 24.0,
+      "default": 14.0
+    },
+    "hrir_taps": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 256,
+      "default": 48
+    },
+    "max_block_size": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 4096,
+      "default": 256
+    },
+    "overhead_boost_db": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "default": 5.5
+    },
+    "pinna_notch_depth_db": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 24.0,
+      "default": 11.0
+    },
+    "sample_rate_hz": {
+      "type": "integer",
+      "minimum": 8000,
+      "maximum": 192000,
+      "default": 48000
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "speed_of_sound_mps": {
+      "type": "number",
+      "minimum": 150.0,
+      "maximum": 600.0,
+      "default": 343.0
+    },
+    "use_max_re_weights": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

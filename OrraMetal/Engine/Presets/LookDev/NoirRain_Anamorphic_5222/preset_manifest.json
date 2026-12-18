@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "LookDev/NoirRain_Anamorphic_5222",
+  "category": "LookDev",
+  "title": "Noir Rain \u2014 2x Anamorphic & Double-X 5222",
+  "summary": "High-contrast rainy night neo-noir look: Super35 2x anamorphic 40 mm f/2.0 lens with oval bokeh and barrel distortion, Eastman Double-X 5222 silver-halide contrast, wet puddle reflections, sodium-fog atmosphere, and active rainfall weathering.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lookdev",
+    "noir",
+    "rain",
+    "anamorphic",
+    "double-x-5222",
+    "night",
+    "wet"
+  ],
+  "target_hardware": "All Apple Silicon GPUs (M4 Max / M5 Max ideal for full wet reflections)",
+  "memory_budget_note": "Adds ~16 MiB for half-divisor glare pyramid and active wetness weathering state.",
+  "frame_budget_note": "~0.8-1.4 ms GPU overhead for wet-film reflection ripples, dense streetlamp fog, and anamorphic glare.",
+  "overridden_modules": [
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Materials/weathering_field_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "Render/PostProcess/post_process_config.json",
+    "Render/Visuals/hybrid_reflections_config.json"
+  ]
+}

@@ -1,5 +1,5 @@
-#include "Physics/FieldView.hpp"
-#include "Graph/Generated/PlumeYield.hpp"
+#include "Game/Physics/FieldView.hpp"
+#include "Game/Graphs/Generated/PlumeYield.hpp"
 #include "Resources/Generated/FieldOutlet.hpp"
 #include <chrono>
 #include <cstdio>

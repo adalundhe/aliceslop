@@ -1,6 +1,6 @@
 #pragma once
 // Compiled DriftStock.orr  da2ab53050a672a0c7073e29c6d474c81ff4f1b1aaa4cb673127423093ed4d40
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::DriftStock {
 struct Data {
     float lengthCm;

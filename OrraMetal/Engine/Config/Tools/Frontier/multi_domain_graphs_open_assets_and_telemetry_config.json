@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "graph": {
+    "max_nodes": 4096,
+    "max_edges": 8192,
+    "max_bytecode_instructions": 4096,
+    "max_shader_source_bytes": 262144,
+    "enable_dead_node_pruning": true,
+    "strict_type_checking": true,
+    "audio_sample_rate_hz": 48000,
+    "pcg_default_cell_size_m": 4.0
+  },
+  "assets": {
+    "max_vertices": 2000000,
+    "max_indices": 6000000,
+    "max_scene_nodes": 65536,
+    "max_materials": 4096,
+    "max_glb_bytes": 268435456,
+    "vdb_default_voxel_size_m": 0.25,
+    "vdb_max_leaf_nodes": 131072
+  },
+  "telemetry": {
+    "hdr_min_us": 10.0,
+    "hdr_max_us": 1000000.0,
+    "hdr_sub_bucket_bits": 4,
+    "heatmap_cell_size_m": 16.0,
+    "heatmap_max_cells": 65536,
+    "hotspot_frame_time_ms": 16.6667,
+    "hotspot_draw_call_threshold": 2500,
+    "hotspot_stuck_events_threshold": 3,
+    "regression_p95_pct_threshold": 5.0,
+    "regression_p99_pct_threshold": 8.0,
+    "regression_draw_call_pct_threshold": 10.0,
+    "regression_min_samples": 32
+  },
+  "presets": {
+    "enforce_strict_validation": true,
+    "default_target_fps": 60,
+    "max_overlay_layers": 16
+  }
+}

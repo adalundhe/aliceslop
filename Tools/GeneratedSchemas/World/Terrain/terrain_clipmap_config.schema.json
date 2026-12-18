@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/Terrain/terrain_clipmap_config.schema.json",
+  "title": "TerrainClipmapConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/Terrain/terrain_clipmap_config.json (source: OrraMetal/Engine/World/Terrain/TerrainClipmap.hpp:52)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "base_step_cm",
+    "deform_enabled",
+    "deform_window_extent_cm",
+    "focal_pixels",
+    "global_max_height_cm",
+    "height_mip_count",
+    "height_offset_cm",
+    "height_origin_cm",
+    "height_scale_cm",
+    "height_span_cm",
+    "height_texel_size_cm",
+    "max_shadow_dist_cm",
+    "max_shadow_steps",
+    "max_tess_factor",
+    "micro_amp_cm",
+    "micro_fade_end_cm",
+    "micro_fade_start_cm",
+    "micro_wavelength_cm",
+    "morph_band_cells",
+    "roughness_weight",
+    "schema_version",
+    "shadow_bias_cm",
+    "sun_angular_radius_rad",
+    "sun_dir",
+    "target_pixel_error"
+  ],
+  "properties": {
+    "base_step_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10000.0,
+      "default": 100.0
+    },
+    "deform_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "deform_window_extent_cm": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 1000000.0,
+      "default": 3200.0
+    },
+    "focal_pixels": {
+      "type": "number",
+      "minimum": 64.0,
+      "maximum": 16384.0,
+      "default": 1080.0
+    },
+    "global_max_height_cm": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 10000000.0,
+      "default": 40000.0
+    },
+    "height_mip_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 8
+    },
+    "height_offset_cm": {
+      "type": "number",
+      "minimum": -1000000.0,
+      "maximum": 1000000.0,
+      "default": 0.0
+    },
+    "height_origin_cm": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -100000000.0,
+        "maximum": 100000000.0
+      },
+      "default": [
+        -102400.0,
+        -102400.0
+      ]
+    },
+    "height_scale_cm": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 10000.0,
+      "default": 1.0
+    },
+    "height_span_cm": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 100.0,
+        "maximum": 100000000.0
+      },
+      "default": [
+        204800.0,
+        204800.0
+      ]
+    },
+    "height_texel_size_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100000.0,
+      "default": 200.0
+    },
+    "max_shadow_dist_cm": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 10000000.0,
+      "default": 300000.0
+    },
+    "max_shadow_steps": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 128
+    },
+    "max_tess_factor": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 64.0,
+      "default": 16.0
+    },
+    "micro_amp_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 8.0
+    },
+    "micro_fade_end_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000000.0,
+      "default": 9000.0
+    },
+    "micro_fade_start_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "default": 3500.0
+    },
+    "micro_wavelength_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100000.0,
+      "default": 180.0
+    },
+    "morph_band_cells": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 32.0,
+      "default": 4.0
+    },
+    "roughness_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 16.0,
+      "default": 1.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "shadow_bias_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 8.0
+    },
+    "sun_angular_radius_rad": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.25,
+      "default": 0.0093
+    },
+    "sun_dir": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 1.0
+      },
+      "default": [
+        0.85,
+        0.15,
+        0.5
+      ]
+    },
+    "target_pixel_error": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 32.0,
+      "default": 1.5
+    }
+  }
+}

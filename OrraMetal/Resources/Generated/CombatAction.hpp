@@ -1,6 +1,6 @@
 #pragma once
 // Compiled CombatAction.orr  1c164fa63c2b361c68661b3b2fad47956d6fe5570d32e61e87500d139d2cd92e
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::CombatAction {
 struct Data {
     float cost;

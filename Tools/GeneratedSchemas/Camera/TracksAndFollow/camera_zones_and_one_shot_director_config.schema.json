@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Camera/TracksAndFollow/camera_zones_and_one_shot_director_config.schema.json",
+  "title": "CameraZonesAndOneShotDirectorConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Camera/TracksAndFollow/camera_zones_and_one_shot_director_config.json (source: OrraMetal/Engine/Camera/TracksAndFollow/CameraZonesAndOneShotDirector.hpp:89)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "continuity_guard",
+    "max_zones",
+    "one_shot_director",
+    "schema_version",
+    "zones"
+  ],
+  "properties": {
+    "continuity_guard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "auto_mirror_on_180_violation",
+        "default_actor_eye_height_cm",
+        "enable_180_rule",
+        "enable_30_degree_rule",
+        "eye_line_match_tolerance_deg",
+        "line_of_action_margin_cm",
+        "min_axis_length_cm",
+        "min_cut_angle_deg"
+      ],
+      "properties": {
+        "auto_mirror_on_180_violation": {
+          "type": "boolean",
+          "default": true
+        },
+        "default_actor_eye_height_cm": {
+          "type": "number",
+          "minimum": 50.0,
+          "maximum": 350.0,
+          "default": 162.0
+        },
+        "enable_180_rule": {
+          "type": "boolean",
+          "default": true
+        },
+        "enable_30_degree_rule": {
+          "type": "boolean",
+          "default": true
+        },
+        "eye_line_match_tolerance_deg": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 45.0,
+          "default": 4.0
+        },
+        "line_of_action_margin_cm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 500.0,
+          "default": 10.0
+        },
+        "min_axis_length_cm": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000.0,
+          "default": 25.0
+        },
+        "min_cut_angle_deg": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 89.0,
+          "default": 30.0
+        }
+      }
+    },
+    "max_zones": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "one_shot_director": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_handoff_duration_sec",
+        "match_start_end_acceleration",
+        "max_bridge_speed_cm_per_sec",
+        "max_handoff_duration_sec",
+        "min_handoff_duration_sec",
+        "use_quintic_c2_hermite"
+      ],
+      "properties": {
+        "default_handoff_duration_sec": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 30.0,
+          "default": 1.25
+        },
+        "match_start_end_acceleration": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_bridge_speed_cm_per_sec": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 100000.0,
+          "default": 2500.0
+        },
+        "max_handoff_duration_sec": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 120.0,
+          "default": 15.0
+        },
+        "min_handoff_duration_sec": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10.0,
+          "default": 0.15
+        },
+        "use_quintic_c2_hermite": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "zones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blend_epsilon",
+        "corridor_projection_samples",
+        "default_feather_margin_cm",
+        "max_active_blend_stack"
+      ],
+      "properties": {
+        "blend_epsilon": {
+          "type": "number",
+          "minimum": 1e-07,
+          "maximum": 0.1,
+          "default": 0.0001
+        },
+        "corridor_projection_samples": {
+          "type": "integer",
+          "minimum": 4,
+          "default": 24
+        },
+        "default_feather_margin_cm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10000.0,
+          "default": 150.0
+        },
+        "max_active_blend_stack": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 16
+        }
+      }
+    }
+  }
+}

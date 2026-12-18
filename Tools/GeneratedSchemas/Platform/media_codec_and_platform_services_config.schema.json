@@ -1,0 +1,460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Platform/media_codec_and_platform_services_config.schema.json",
+  "title": "MediaCodecAndPlatformServicesConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Platform/media_codec_and_platform_services_config.json (source: OrraMetal/Engine/Platform/MediaCodecAndPlatformServices.hpp:292)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "achievements_and_presence",
+    "cloud_save",
+    "enabled",
+    "gamepad_router",
+    "schema_version",
+    "thermal_governor",
+    "video_codec"
+  ],
+  "properties": {
+    "achievements_and_presence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "achievement_queue_capacity",
+        "dedup_table_capacity",
+        "enabled",
+        "max_presence_text_bytes",
+        "presence_queue_capacity"
+      ],
+      "properties": {
+        "achievement_queue_capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "dedup_table_capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_presence_text_bytes": {
+          "type": "integer",
+          "minimum": 16,
+          "default": 128
+        },
+        "presence_queue_capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        }
+      }
+    },
+    "cloud_save": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_conflict_policy",
+        "enabled",
+        "max_payload_bytes",
+        "max_save_slots",
+        "max_vector_clock_peers",
+        "require_sha256_integrity"
+      ],
+      "properties": {
+        "default_conflict_policy": {
+          "type": "string",
+          "minLength": 1,
+          "default": "prefer_newer_causal"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_payload_bytes": {
+          "type": "integer",
+          "minimum": 64,
+          "default": 16777216
+        },
+        "max_save_slots": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_vector_clock_peers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "require_sha256_integrity": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "gamepad_router": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accel_gravity_blend_alpha",
+        "adaptive_trigger_max_resistance",
+        "enabled",
+        "gyro_bias_clamp_rps",
+        "gyro_sensitivity_rad_per_sec",
+        "gyro_smoothing_alpha",
+        "hotplug_event_capacity",
+        "max_connected_controllers",
+        "stick_inner_deadzone",
+        "stick_outer_deadzone",
+        "stick_response_exponent",
+        "trigger_deadzone"
+      ],
+      "properties": {
+        "accel_gravity_blend_alpha": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.04
+        },
+        "adaptive_trigger_max_resistance": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 1.0
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "gyro_bias_clamp_rps": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.03
+        },
+        "gyro_sensitivity_rad_per_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 1.0
+        },
+        "gyro_smoothing_alpha": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.0,
+          "default": 0.35
+        },
+        "hotplug_event_capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_connected_controllers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "stick_inner_deadzone": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.9,
+          "default": 0.12
+        },
+        "stick_outer_deadzone": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.0,
+          "default": 0.96
+        },
+        "stick_response_exponent": {
+          "type": "number",
+          "minimum": 0.25,
+          "default": 1.6
+        },
+        "trigger_deadzone": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.5,
+          "default": 0.04
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "thermal_governor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "battery_max_hz",
+        "battery_particle_scale_multiplier",
+        "battery_render_scale_multiplier",
+        "enabled",
+        "frame_time_ema_alpha",
+        "frame_time_pressure_ratio",
+        "frame_time_recovery_ratio",
+        "promotion_max_hz",
+        "recovery_hysteresis_sec",
+        "step_down_cooldown_sec",
+        "tiers"
+      ],
+      "properties": {
+        "battery_max_hz": {
+          "type": "integer",
+          "minimum": 15,
+          "default": 60
+        },
+        "battery_particle_scale_multiplier": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.0,
+          "default": 0.75
+        },
+        "battery_render_scale_multiplier": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1.0,
+          "default": 0.9
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "frame_time_ema_alpha": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.0,
+          "default": 0.2
+        },
+        "frame_time_pressure_ratio": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 1.1
+        },
+        "frame_time_recovery_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.0,
+          "default": 0.85
+        },
+        "promotion_max_hz": {
+          "type": "integer",
+          "minimum": 30,
+          "default": 120
+        },
+        "recovery_hysteresis_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 6.0
+        },
+        "step_down_cooldown_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 1.5
+        },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "gi_tier",
+              "particle_budget_scale",
+              "render_scale_factor",
+              "shadow_tier",
+              "target_refresh_hz"
+            ],
+            "properties": {
+              "gi_tier": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4,
+                "default": 3
+              },
+              "particle_budget_scale": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 2.0,
+                "default": 1.0
+              },
+              "render_scale_factor": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 2.0,
+                "default": 1.0
+              },
+              "shadow_tier": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4,
+                "default": 3
+              },
+              "target_refresh_hz": {
+                "type": "integer",
+                "minimum": 15,
+                "default": 120
+              }
+            }
+          },
+          "default": [
+            {
+              "target_refresh_hz": 120,
+              "render_scale_factor": 1.0,
+              "shadow_tier": 3,
+              "gi_tier": 3,
+              "particle_budget_scale": 1.0
+            },
+            {
+              "target_refresh_hz": 60,
+              "render_scale_factor": 0.9,
+              "shadow_tier": 2,
+              "gi_tier": 2,
+              "particle_budget_scale": 0.8
+            },
+            {
+              "target_refresh_hz": 40,
+              "render_scale_factor": 0.75,
+              "shadow_tier": 1,
+              "gi_tier": 1,
+              "particle_budget_scale": 0.55
+            },
+            {
+              "target_refresh_hz": 30,
+              "render_scale_factor": 0.6,
+              "shadow_tier": 0,
+              "gi_tier": 0,
+              "particle_budget_scale": 0.3
+            }
+          ]
+        }
+      }
+    },
+    "video_codec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allow_frame_reordering",
+        "bitrate_bps",
+        "codec_kind",
+        "color_matrix",
+        "enabled",
+        "exposure_scale",
+        "fps",
+        "gpu_threadgroup_height",
+        "gpu_threadgroup_width",
+        "height",
+        "keyframe_interval_frames",
+        "max_frame_delay_count",
+        "max_packet_queue_capacity",
+        "min_roundtrip_psnr_db",
+        "pq_peak_nits",
+        "realtime_encode",
+        "sdr_reference_nits",
+        "transfer_kind",
+        "width"
+      ],
+      "properties": {
+        "allow_frame_reordering": {
+          "type": "boolean",
+          "default": false
+        },
+        "bitrate_bps": {
+          "type": "integer",
+          "minimum": 100000,
+          "default": 12000000
+        },
+        "codec_kind": {
+          "type": "string",
+          "minLength": 1,
+          "default": "h264"
+        },
+        "color_matrix": {
+          "type": "string",
+          "minLength": 1,
+          "default": "rec709_limited"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "exposure_scale": {
+          "type": "number",
+          "minimum": 0.0001,
+          "default": 1.0
+        },
+        "fps": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 60
+        },
+        "gpu_threadgroup_height": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "gpu_threadgroup_width": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16,
+          "default": 1080
+        },
+        "keyframe_interval_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 60
+        },
+        "max_frame_delay_count": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "max_packet_queue_capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "min_roundtrip_psnr_db": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 28.0
+        },
+        "pq_peak_nits": {
+          "type": "number",
+          "minimum": 100.0,
+          "default": 10000.0
+        },
+        "realtime_encode": {
+          "type": "boolean",
+          "default": true
+        },
+        "sdr_reference_nits": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 100.0
+        },
+        "transfer_kind": {
+          "type": "string",
+          "minLength": 1,
+          "default": "rec709"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 16,
+          "default": 1920
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_kernel": "wendland_c2",
+  "default_distance_metric": "quaternion_geodesic",
+  "max_poses": 2048,
+  "max_drivers": 512,
+  "max_targets": 2048,
+  "renormalize_normals": true
+}

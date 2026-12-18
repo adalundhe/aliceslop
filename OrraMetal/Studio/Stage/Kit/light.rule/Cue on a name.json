@@ -1,0 +1,8 @@
+{
+  "kind": "light.rule",
+  "name": "Cue on a name",
+  "values": {
+    "kind": "OnNamedEvent",
+    "action": "FireDmxCue"
+  }
+}

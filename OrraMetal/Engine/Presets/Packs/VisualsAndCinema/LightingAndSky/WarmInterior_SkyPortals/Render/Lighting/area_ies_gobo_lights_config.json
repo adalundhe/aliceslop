@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "ltc_lut_width": 128,
+  "ltc_lut_height": 64,
+  "volumetric_raymarch_steps": 40,
+  "enable_textured_emitters": true
+}

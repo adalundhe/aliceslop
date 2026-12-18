@@ -1,6 +1,6 @@
 #pragma once
 // Compiled FabricResponse.orr  3baee912f887b2fb8fa6ed0b319943453ac890e2ad232cbb6c66ffb378813c2e
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::FabricResponse {
 struct Data {
     float warpJcm2;

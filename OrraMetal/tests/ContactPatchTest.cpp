@@ -1,4 +1,4 @@
-#include "Combat/ContactPatch.hpp"
+#include "Game/Combat/ContactPatch.hpp"
 #include <algorithm>
 #include <cstdio>
 #include <stdexcept>

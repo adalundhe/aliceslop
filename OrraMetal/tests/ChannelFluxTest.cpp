@@ -1,5 +1,5 @@
-#include "Lighting/Channel.hpp"
-#include "Lighting/ChannelFlux.hpp"
+#include "Game/Lighting/Channel.hpp"
+#include "Game/Lighting/ChannelFlux.hpp"
 #include <cassert>
 #include <cstdio>
 #include <numbers>

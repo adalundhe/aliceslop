@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "default_tile_extent_m": 32.0,
+  "default_hpa_border_clearance_cm": 150,
+  "max_polys_per_tile": 512,
+  "default_step_height_m": 0.35,
+  "direct_detailed_max_dist_m": 64.0,
+  "near_field_refine_radius_m": 64.0,
+  "max_snap_distance_m": 1.5
+}

@@ -1,5 +1,5 @@
-#include "Physics/StreetFilm.hpp"
-#include "City.hpp"
+#include "Game/Physics/StreetFilm.hpp"
+#include "Game/City/City.hpp"
 #include <cstdio>
 #include <stdexcept>
 namespace {
@@ -41,7 +41,7 @@ struct Street {
 street::Profile flat( V2 ) {
 	return {};
 }
-StreetFilm field( const Street& city = {}, const l::Fill& fill = resources::LiquidFill::Temperate ) {
+StreetFilm field( const Street& city = {}, const l::Fill& fill = l::fills::Temperate ) {
 	StreetFilm film( &resources::StreetFlow::Setts, l::Placement{ fill } );
 	film.setDomain( city, city, {}, 0, flat );
 	return film;
@@ -151,8 +151,8 @@ void phases() {
 
 void transport() {
 	Street city;
-	auto a = field( city, resources::LiquidFill::Coastal );
-	supply( a, centre, .001, 305.15, resources::LiquidMaterial::Seawater, V3{ .45f, 0, 0 } );
+	auto a = field( city, l::fills::Coastal );
+	supply( a, centre, .001, 305.15, l::fromAsset( resources::LiquidMaterial::Seawater ), V3{ .45f, 0, 0 } );
 	supply( a, east, .0005, 280.15 );
 	const auto begin = a.inventory();
 	need( begin.stored.saltKg > 0., "Seawater lacked salt" );
@@ -220,7 +220,7 @@ void mobility() {
 	check( cold, "Cold shear" );
 	check( hot, "Hot shear" );
 	auto joined = field();
-	supply( joined, centre, .001, 328.15, resources::LiquidMaterial::Seawater );
+	supply( joined, centre, .001, 328.15, l::fromAsset( resources::LiquidMaterial::Seawater ) );
 	supply( joined, east, .0003, 280.15 );
 	const auto total = joined.inventory();
 	const auto starting = joined.read( east ).pool.phase.kelvin;

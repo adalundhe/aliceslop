@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "deterministic_seed": 20260417,
+  "strict_zero_alloc_steady_state": true,
+  "budgets": {
+    "max_edit_layers": 16,
+    "max_stamps": 512,
+    "max_svt_world_decals": 512,
+    "tile_res": 64,
+    "world_tiles_x": 32,
+    "world_tiles_y": 32,
+    "dirty_tile_batch_size": 16,
+    "max_skirt_batch": 4096,
+    "max_vram_budget_bytes": 10485760
+  },
+  "world_layout": {
+    "world_origin_x_m": -1024.0,
+    "world_origin_y_m": -1024.0,
+    "tile_span_m": 64.0,
+    "base_elevation_m": 0.0,
+    "base_noise_amp_m": 18.0,
+    "base_noise_freq": 0.004,
+    "erosion_amp_m": 2.4,
+    "erosion_freq": 0.025,
+    "sdf_narrow_band_m": 4.0
+  },
+  "mesh_skirt_blend": {
+    "default_blend_height_m": 0.55,
+    "normal_falloff_exp": 1.35,
+    "noise_breakup_amp": 0.35,
+    "noise_breakup_freq": 2.8,
+    "snow_lip_gain": 0.85,
+    "wetness_transfer": 1.25
+  },
+  "svt_world_decals": {
+    "default_fade_start_dist_m": 45.0,
+    "default_fade_end_dist_m": 120.0,
+    "snow_drift_base_depth_m": 0.25,
+    "svt_physical_tiles_x": 12,
+    "svt_physical_tiles_y": 12,
+    "svt_mip_levels": 10
+  }
+}

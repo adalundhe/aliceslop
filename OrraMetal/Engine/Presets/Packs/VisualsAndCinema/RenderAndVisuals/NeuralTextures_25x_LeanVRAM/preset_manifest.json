@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/NeuralTextures_25x_LeanVRAM",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Neural Texture Compression 25x Lean VRAM",
+  "summary": "Compresses 12-channel 1024x1024 PBR material stacks ~25x via quantized neural latent grids (480 QAT steps, 31.5 dB PSNR floor, all-core training) plus aggressive render-graph heap aliasing and memoryless passes.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "neural",
+    "ntc",
+    "vram-savings",
+    "compression",
+    "heap-aliasing"
+  ],
+  "overridden_modules": [
+    "Render/Graph/render_graph_config.json",
+    "Render/Neural/neural_texture_compression_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "high during offline/async NTC baking (all-core), negligible at runtime",
+    "gpu_impact": "low-medium (tiny neural decoder MLP per texel fetch)",
+    "memory_impact": "huge savings (~25x material VRAM reduction + aliased transient heaps)",
+    "notes": "Packs studio-grade 12-channel material libraries into tight unified memory envelopes without blurry mip fallback."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Rigid/joints_config.schema.json",
+  "title": "JointsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Rigid/joints_config.json (source: OrraMetal/Engine/Physics/Rigid/Joints.hpp:26)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_cfm",
+    "default_compliance",
+    "default_erp",
+    "default_max_torque_nm",
+    "default_motor_damping",
+    "default_motor_stiffness",
+    "default_swing_limit_rad",
+    "default_twist_limit_rad",
+    "ldlt_pivot_epsilon",
+    "schema_version"
+  ],
+  "properties": {
+    "default_cfm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0
+    },
+    "default_compliance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0
+    },
+    "default_erp": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.2
+    },
+    "default_max_torque_nm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000000.0,
+      "default": 85.0
+    },
+    "default_motor_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "default": 24.0
+    },
+    "default_motor_stiffness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000000.0,
+      "default": 180.0
+    },
+    "default_swing_limit_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159265,
+      "default": 0.8
+    },
+    "default_twist_limit_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159265,
+      "default": 0.5
+    },
+    "ldlt_pivot_epsilon": {
+      "type": "number",
+      "minimum": 1e-15,
+      "maximum": 0.0001,
+      "default": 1e-12
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

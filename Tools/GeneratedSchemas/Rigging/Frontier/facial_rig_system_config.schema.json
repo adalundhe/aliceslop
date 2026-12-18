@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Rigging/Frontier/facial_rig_system_config.schema.json",
+  "title": "FacialRigSystemConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Rigging/Frontier/facial_rig_system_config.json (source: OrraMetal/Engine/Rigging/Frontier/FacialRigSystem.hpp:113)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "au_channel_count",
+    "au_smooth_rate_hz",
+    "audio_envelope_attack_hz",
+    "audio_envelope_release_hz",
+    "audio_noise_floor_rms",
+    "blink_close_sec",
+    "blink_hold_sec",
+    "blink_open_sec",
+    "brow_gaze_coupling",
+    "cheek_squint_lower_lid_coupling",
+    "eye_max_pitch_deg",
+    "eye_max_yaw_deg",
+    "lip_seal_engage_threshold",
+    "lower_lid_pitch_track_gain",
+    "lower_lid_rest_open_deg",
+    "lower_lid_squint_lift_deg",
+    "max_combo_rules",
+    "micro_saccade_interval_max_sec",
+    "micro_saccade_interval_min_sec",
+    "micro_saccade_max_deg",
+    "nostril_speech_flare_gain",
+    "saccade_base_ms",
+    "saccade_ms_per_deg",
+    "saccade_overshoot_ratio",
+    "saccade_trigger_deg",
+    "schema_version",
+    "sclera_min_clearance_deg",
+    "smooth_pursuit_max_deg_per_sec",
+    "spontaneous_blink_interval_sec",
+    "sticky_lip_break_jaw_open",
+    "sticky_lip_decay_rate_hz",
+    "upper_lid_pitch_track_gain",
+    "upper_lid_rest_open_deg",
+    "vor_gain"
+  ],
+  "properties": {
+    "au_channel_count": {
+      "type": "integer",
+      "maximum": 65535,
+      "default": 48
+    },
+    "au_smooth_rate_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 240.0,
+      "default": 28.0
+    },
+    "audio_envelope_attack_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 240.0,
+      "default": 45.0
+    },
+    "audio_envelope_release_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 120.0,
+      "default": 14.0
+    },
+    "audio_noise_floor_rms": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.5,
+      "default": 0.015
+    },
+    "blink_close_sec": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.25,
+      "default": 0.07
+    },
+    "blink_hold_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "default": 0.012
+    },
+    "blink_open_sec": {
+      "type": "number",
+      "minimum": 0.04,
+      "maximum": 0.5,
+      "default": 0.16
+    },
+    "brow_gaze_coupling": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.28
+    },
+    "cheek_squint_lower_lid_coupling": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "default": 0.68
+    },
+    "eye_max_pitch_deg": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 45.0,
+      "default": 30.0
+    },
+    "eye_max_yaw_deg": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 60.0,
+      "default": 35.0
+    },
+    "lip_seal_engage_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.55
+    },
+    "lower_lid_pitch_track_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "default": 0.52
+    },
+    "lower_lid_rest_open_deg": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 35.0,
+      "default": 15.0
+    },
+    "lower_lid_squint_lift_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 25.0,
+      "default": 12.0
+    },
+    "max_combo_rules": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 65535,
+      "default": 64
+    },
+    "micro_saccade_interval_max_sec": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 20.0,
+      "default": 3.0
+    },
+    "micro_saccade_interval_min_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.1
+    },
+    "micro_saccade_max_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 2.2
+    },
+    "nostril_speech_flare_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "saccade_base_ms": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 100.0,
+      "default": 22.0
+    },
+    "saccade_ms_per_deg": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 10.0,
+      "default": 2.2
+    },
+    "saccade_overshoot_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.25,
+      "default": 0.06
+    },
+    "saccade_trigger_deg": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 15.0,
+      "default": 1.5
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sclera_min_clearance_deg": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 15.0,
+      "default": 4.0
+    },
+    "smooth_pursuit_max_deg_per_sec": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 360.0,
+      "default": 90.0
+    },
+    "spontaneous_blink_interval_sec": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 20.0,
+      "default": 3.8
+    },
+    "sticky_lip_break_jaw_open": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.9,
+      "default": 0.24
+    },
+    "sticky_lip_decay_rate_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 120.0,
+      "default": 18.0
+    },
+    "upper_lid_pitch_track_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "default": 0.88
+    },
+    "upper_lid_rest_open_deg": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 40.0,
+      "default": 20.0
+    },
+    "vor_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.2,
+      "default": 0.92
+    }
+  }
+}

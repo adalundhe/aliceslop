@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/tactical_lookahead_config.schema.json",
+  "title": "TacticalLookaheadConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/tactical_lookahead_config.json (source: OrraMetal/Engine/AI/TacticalLookahead.hpp:112)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cover_eval_weight",
+    "discount_gamma",
+    "flank_eval_weight",
+    "hp_eval_weight",
+    "iterations_per_root",
+    "kill_bonus",
+    "max_ply_depth",
+    "parallel_min_roots",
+    "posture_eval_weight",
+    "prior_bias_weight",
+    "root_parallel_trees",
+    "schema_version",
+    "stamina_eval_weight",
+    "ucb_exploration_c"
+  ],
+  "properties": {
+    "cover_eval_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.05
+    },
+    "discount_gamma": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.0,
+      "default": 0.96
+    },
+    "flank_eval_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.15
+    },
+    "hp_eval_weight": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 20.0,
+      "default": 3.2
+    },
+    "iterations_per_root": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 16384,
+      "default": 40
+    },
+    "kill_bonus": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 50.0,
+      "default": 4.0
+    },
+    "max_mcts_nodes_per_root": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 32768,
+      "default": 256
+    },
+    "max_ply_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 4
+    },
+    "parallel_min_roots": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 4
+    },
+    "posture_eval_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.75
+    },
+    "prior_bias_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.25
+    },
+    "root_parallel_trees": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 16
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "stamina_eval_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.35
+    },
+    "ucb_exploration_c": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.35
+    }
+  }
+}

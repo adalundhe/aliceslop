@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "solver": {
+    "perfect_deflect_window_sec": 0.09,
+    "timed_parry_window_sec": 0.21
+  },
+  "stylization_presets": {
+    "stylized_anime": {
+      "hitstop_scale": 2.4,
+      "impulse_exaggeration": 2.1,
+      "stagger_arc_scale": 2.3
+    }
+  }
+}

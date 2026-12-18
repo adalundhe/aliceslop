@@ -2,7 +2,7 @@
 // deliberately nonzero strand direction. Compare with a double oracle.
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Shared.h"
+#include "Game/Runtime/Shared.h"
 #include <array>
 #include <algorithm>
 #include <cmath>
@@ -31,8 +31,9 @@ string source( const string& path ) {
 	return s + "\n";
 }
 void run( id<MTLDevice> gpu ) {
-	const auto program = source( "OrraMetal/Shared.h" ) + source( "OrraMetal/Lighting/LayerHistory.h" ) +
-						 source( "OrraMetal/Lighting/LayerOrder.metal" ) + R"MSL(
+	const auto program = source( "OrraMetal/Game/Runtime/Shared.h" ) +
+						 source( "OrraMetal/Game/Lighting/LayerHistory.h" ) +
+						 source( "OrraMetal/Game/Lighting/LayerOrder.metal" ) + R"MSL(
 vertex float4 cover(uint id[[vertex_id]]){
     return float4(id==1?3:-1,id==2?3:-1,0,1);
 }

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CombatAndAbilities/HeavyGreatsword_HighPoise",
+  "category": "Packs",
+  "domain": "CombatAndAbilities",
+  "title": "Heavy Greatsword — Towering Poise & Hyper-Armor",
+  "summary": "Deliberate heavy-weapon warfare: 145 poise pool, 3.8x hyper-armor trading multiplier, low 5.5 rad/s committed swing yaw, crushing 0.32 s heavy hitstop, 2.15x ragdoll recoil, and rapid armor-plating fracture with explosive part ejection.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "combat",
+    "greatsword",
+    "poise",
+    "hyper-armor",
+    "heavy",
+    "impact",
+    "soulsborne"
+  ],
+  "overridden_modules": [
+    "Combat/action_timeline_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/part_break_system_config.json",
+    "Combat/posture_and_clash_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Designed for high-commitment slow swings that power through light attacks and shatter guard/armor."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "gravity_mps2": 1.62,
+  "step_swing_duration_s": 0.42,
+  "step_lift_clearance_cm": 24.0,
+  "stance_support_kp_n_per_m": 950.0,
+  "stance_max_force_n": 520.0,
+  "upright_torque_kp_nm": 110.0,
+  "brace_reach_speed_mps": 3.4
+}

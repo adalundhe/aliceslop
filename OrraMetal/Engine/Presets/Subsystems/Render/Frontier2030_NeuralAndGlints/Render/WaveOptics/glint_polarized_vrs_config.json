@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "screen_width": 1920,
+  "screen_height": 1080,
+  "glint_base_roughness": 0.24,
+  "glint_micro_roughness": 0.025,
+  "glint_density_per_uv": 512.0,
+  "glint_max_lod_levels": 14,
+  "polarizer_enabled": true,
+  "rt_width": 960,
+  "rt_height": 540,
+  "rt_max_bounces": 4,
+  "rt_specular_roughness_cutoff": 0.45,
+  "rt_restir_spatial_neighbors": 6,
+  "rt_restir_temporal_m_clamp": 24,
+  "vrs_coc_2x_threshold_px": 5.0,
+  "vrs_coc_4x_threshold_px": 10.0,
+  "vrs_enable_metal_rate_map": true
+}

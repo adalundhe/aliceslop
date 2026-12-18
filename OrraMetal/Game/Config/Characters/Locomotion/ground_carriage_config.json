@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pendulum_height_cm": 92.0,
+  "facing_turn_omega": 63.0,
+  "facing_max_deg_per_sec": 740.0,
+  "default_lane_half_width_cm": 5.25,
+  "lane_half_width_min_cm": 4.6,
+  "lane_half_width_max_cm": 7.2,
+  "default_step_seconds": 0.54,
+  "translation_omega": [
+    41.0,
+    36.0,
+    53.0
+  ],
+  "walk_lateral_extra_cm": 0.92,
+  "jog_lateral_base_cm": 1.48,
+  "fast_lateral_reduction_cm": 0.41,
+  "walk_yield_base_cm": 1.9,
+  "walk_yield_load_cm": 3.2,
+  "race_yield_base_cm": 4.45,
+  "race_yield_load_cm": 4.05,
+  "arm_fore_omega_left": 8.7,
+  "arm_fore_omega_right": 11.5,
+  "arm_side_omega_left": 12.1,
+  "arm_side_omega_right": 9.3
+}

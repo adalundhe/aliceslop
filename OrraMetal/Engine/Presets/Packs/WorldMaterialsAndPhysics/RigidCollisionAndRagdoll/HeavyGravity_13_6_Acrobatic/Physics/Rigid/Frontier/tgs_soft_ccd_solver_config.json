@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "gravity_mps2": -13.6,
+  "substeps_per_frame": 6,
+  "contact_hertz": 160.0,
+  "contact_damping_ratio": 2.4,
+  "linear_damping": 0.025,
+  "restitution_threshold_mps": 1.4
+}

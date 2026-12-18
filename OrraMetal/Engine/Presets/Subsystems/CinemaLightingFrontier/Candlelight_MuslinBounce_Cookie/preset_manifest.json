@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaLightingFrontier/Candlelight_MuslinBounce_Cookie",
+  "category": "Subsystems",
+  "domain": "CinemaLightingFrontier",
+  "title": "Candlelight Unbleached Muslin Bounce & Branchaloris Cookie",
+  "summary": "Intimate period-film grip rig pairing warm tungsten/gas-mantle Fresnel beams, tight 20-degree egg-crate collimation, -1.0 EV half-double scrim shaping, animated wind-swaying branchaloris cookies, and soft unbleached muslin bounce against deep duvetyne negative fill.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "cinema-lighting",
+    "candlelight",
+    "muslin-bounce",
+    "branchaloris",
+    "egg-crate",
+    "scrim"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/CinemaFrontier/cinematic_light_shaping_config.json",
+    "Render/Lighting/CinemaFrontier/stage_craft_led_volume_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (procedural animated branchaloris cookie + softbox egg-crate + dome bounce)",
+    "memory_impact": "low (zero cookie atlas VRAM via procedural canopy shader)",
+    "notes": "Sculpts warm dramatic chiaroscuro with soft unbleached cotton shadow lift and crisp dappled canopy movement."
+  }
+}

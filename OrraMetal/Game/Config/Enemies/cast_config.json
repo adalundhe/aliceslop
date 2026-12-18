@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "encounter_count": 21,
+  "bell_widow_index": 5,
+  "provost_index": 20,
+  "widow_action_id": 36,
+  "afterimage_ticks": 192,
+  "minimum_campaign_seconds": 7200,
+  "autosave_interval_seconds": 60.0,
+  "stroke_accent_phase": 0.65,
+  "stroke_release_hold_scale": 0.56,
+  "crossings_width": 400,
+  "crossings_height": 300,
+  "witness_half_height_cm": 215.0,
+  "incidental_range_cap_cm": 1000.0,
+  "sight_step_cm": 40.0
+}

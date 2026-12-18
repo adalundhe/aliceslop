@@ -1,0 +1,5 @@
+{
+  "kind": "show.zone",
+  "name": "Warm light",
+  "values": {"shape": "Sphere", "radiusCm": 150, "featherMarginCm": 120, "targets": [{"param": "LightingCctKelvin", "targetValue": 2800, "enabled": true}]}
+}

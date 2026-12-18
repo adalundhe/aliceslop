@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Camera/CinemaFrontier/cinema_rig_and_motion_control_config.schema.json",
+  "title": "CinemaRigAndMotionControlConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Camera/CinemaFrontier/cinema_rig_and_motion_control_config.json (source: OrraMetal/Engine/Camera/CinemaFrontier/CinemaRigAndMotionControl.hpp:504)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "follow_focus",
+    "framing_and_assist",
+    "limits",
+    "mount",
+    "scheimpflug",
+    "schema_version"
+  ],
+  "properties": {
+    "follow_focus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "damping_ratio",
+        "human_hunting_amp_diopters",
+        "human_hunting_hz",
+        "max_speed_diopters_per_sec",
+        "natural_omega"
+      ],
+      "properties": {
+        "damping_ratio": {
+          "type": "number",
+          "minimum": 0.35,
+          "maximum": 2.0,
+          "default": 0.95
+        },
+        "human_hunting_amp_diopters": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.35,
+          "default": 0.0
+        },
+        "human_hunting_hz": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 12.0,
+          "default": 3.2
+        },
+        "max_speed_diopters_per_sec": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 30.0,
+          "default": 5.0
+        },
+        "natural_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 100.0,
+          "default": 14.0
+        }
+      }
+    },
+    "framing_and_assist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_aspect_matte",
+        "default_dp_overlay"
+      ],
+      "properties": {
+        "default_aspect_matte": {
+          "type": "string",
+          "minLength": 1,
+          "default": "scope_2_39"
+        },
+        "default_dp_overlay": {
+          "type": "string",
+          "minLength": 1,
+          "default": "off"
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_dolly_track_points",
+        "max_follow_focus_marks",
+        "max_motion_keyframes"
+      ],
+      "properties": {
+        "max_dolly_track_points": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 65536,
+          "default": 256
+        },
+        "max_follow_focus_marks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536,
+          "default": 64
+        },
+        "max_motion_keyframes": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 262144,
+          "default": 512
+        }
+      }
+    },
+    "mount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "crane_boom_max_length_m",
+        "crane_boom_min_length_m",
+        "default_mount",
+        "dolly_chatter_amplitude_m",
+        "dolly_joint_spacing_m",
+        "dolly_mass_kg",
+        "shoulder_breath_freq_hz",
+        "shoulder_mass_kg",
+        "steadicam_pendulum_arm_m",
+        "steadicam_pos_damping",
+        "steadicam_pos_omega",
+        "steadicam_roll_damping",
+        "steadicam_roll_inertia_kg_m2",
+        "steadicam_sled_mass_kg"
+      ],
+      "properties": {
+        "crane_boom_max_length_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 40.0,
+          "default": 9.5
+        },
+        "crane_boom_min_length_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 10.0,
+          "default": 1.8
+        },
+        "default_mount": {
+          "type": "string",
+          "minLength": 1,
+          "default": "steadicam_gimbal"
+        },
+        "dolly_chatter_amplitude_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.02,
+          "default": 0.00045
+        },
+        "dolly_joint_spacing_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 10.0,
+          "default": 2.4
+        },
+        "dolly_mass_kg": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 1000.0,
+          "default": 145.0
+        },
+        "shoulder_breath_freq_hz": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.22
+        },
+        "shoulder_mass_kg": {
+          "type": "number",
+          "minimum": 2.0,
+          "maximum": 40.0,
+          "default": 18.0
+        },
+        "steadicam_pendulum_arm_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.5,
+          "default": 0.34
+        },
+        "steadicam_pos_damping": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 2.0,
+          "default": 0.96
+        },
+        "steadicam_pos_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 40.0,
+          "default": 5.2
+        },
+        "steadicam_roll_damping": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 40.0,
+          "default": 3.8
+        },
+        "steadicam_roll_inertia_kg_m2": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20.0,
+          "default": 1.65
+        },
+        "steadicam_sled_mass_kg": {
+          "type": "number",
+          "minimum": 2.0,
+          "maximum": 60.0,
+          "default": 14.5
+        }
+      }
+    },
+    "scheimpflug": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aperture_fstop",
+        "focal_length_mm",
+        "focus_distance_m",
+        "sensor_height_mm",
+        "sensor_width_mm",
+        "swing_deg",
+        "tilt_deg"
+      ],
+      "properties": {
+        "aperture_fstop": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 64.0,
+          "default": 2.8
+        },
+        "focal_length_mm": {
+          "type": "number",
+          "minimum": 8.0,
+          "maximum": 600.0,
+          "default": 50.0
+        },
+        "focus_distance_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10000.0,
+          "default": 3.5
+        },
+        "sensor_height_mm": {
+          "type": "number",
+          "minimum": 3.0,
+          "maximum": 80.0,
+          "default": 24.0
+        },
+        "sensor_width_mm": {
+          "type": "number",
+          "minimum": 4.0,
+          "maximum": 100.0,
+          "default": 36.0
+        },
+        "swing_deg": {
+          "type": "number",
+          "minimum": -25.0,
+          "maximum": 25.0,
+          "default": 0.0
+        },
+        "tilt_deg": {
+          "type": "number",
+          "minimum": -25.0,
+          "maximum": 25.0,
+          "default": 0.0
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

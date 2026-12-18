@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "fog": {
+    "near_cm": 40.0,
+    "far_cm": 9000.0,
+    "base_density": 0.028,
+    "height_falloff": 0.04,
+    "anisotropy_g": 0.76,
+    "albedo": [
+      0.64,
+      0.72,
+      0.88
+    ],
+    "sun_intensity": 1.2,
+    "ambient_intensity": 0.06
+  },
+  "exposure": {
+    "min_ev100": -5.0,
+    "max_ev100": 11.0
+  },
+  "composite": {
+    "bloom_intensity": 0.095,
+    "vignette_strength": 0.3,
+    "dof_aperture_fstop": 1.4,
+    "dof_focal_length_mm": 28.0,
+    "dof_max_coc_px": 12.0
+  }
+}

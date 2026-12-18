@@ -1,7 +1,7 @@
 // Live OSS1 source against synthetic moving receiving stations. This
 // checks contact math and attachment. The playable rig needs camera tests.
-#include "GalleryContact.hpp"
-#include "SurfaceMarks.hpp"
+#include "Game/Enemies/GalleryContact.hpp"
+#include "Game/City/SurfaceMarks.hpp"
 #include <source_location>
 #include <cstdio>
 

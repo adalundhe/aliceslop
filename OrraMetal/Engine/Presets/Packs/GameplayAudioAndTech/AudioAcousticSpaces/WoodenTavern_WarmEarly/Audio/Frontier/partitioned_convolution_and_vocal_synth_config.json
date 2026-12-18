@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_ir_seconds": 1.25,
+  "max_partitions": 224,
+  "convolution_wet_gain": 0.72,
+  "convolution_dry_gain": 0.35
+}

@@ -1,7 +1,7 @@
 // Fixed 120 Hz flight, contact, replies and the actual indexed anatomy.
-#include "AshContact.hpp"
-#include "AshSurface.hpp"
-#include "Procession.hpp"
+#include "Game/Enemies/AshContact.hpp"
+#include "Game/Enemies/AshSurface.hpp"
+#include "Game/Enemies/Procession.hpp"
 #include <cstdio>
 #include <source_location>
 
@@ -292,6 +292,7 @@ void crossings( const Mesh& mesh, const carrion::Contacts& bound ) {
 		Receiver r{};
 		for ( auto& m : r.frame )
 			m = matrix_identity_float4x4;
+		r.carried = matrix_identity_float4x4;
 		const bool omit = route == Absence || route == Retreat;
 		if ( route != Absence )
 			r.gloves.body.put( applause::Receipt::Edging, { 36, 0, route == Passive ? 75.f : 85.f }, 4.5f,
@@ -391,7 +392,7 @@ void crossings( const Mesh& mesh, const carrion::Contacts& bound ) {
 	}
 	check( faceSeen && wingSeen );
 }
-void game() {
+void gameEncounter() {
 	Procession sim;
 	sim.load();
 	sim.review( 4 );
@@ -448,7 +449,7 @@ int main() {
 				run( mesh, contacts, yaw, second, true, false );
 			}
 		}
-		game();
+		gameEncounter();
 		return 0;
 	} catch ( const std::exception& e ) {
 		std::fprintf( stderr, "%s\n", e.what() );

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/VRS_AggressiveFoveated_120Hz",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Aggressive Optical/Motion VRS 120 Hz",
+  "summary": "High-refresh 120 Hz Metal Variable Rate Shading guided by tight optical CoC (2/4.5px) and velocity (3.5/8px) thresholds, 7.6ms DRS frame target, and GPU indirect command buffer visibility.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "vrs",
+    "foveated",
+    "120hz",
+    "performance",
+    "pro-motion"
+  ],
+  "overridden_modules": [
+    "Render/TAA/checkerboard_taa_config.json",
+    "Render/Visibility/gpu_visibility_config.json",
+    "Render/WaveOptics/glint_polarized_vrs_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (GPU ICB visibility offloading)",
+    "gpu_impact": "major savings (up to 4x shading reduction in defocused & fast-moving tiles)",
+    "memory_impact": "negligible",
+    "notes": "Locks silky 120 fps on Apple ProMotion displays while preserving full 1x1 shading on sharp focal subjects."
+  }
+}

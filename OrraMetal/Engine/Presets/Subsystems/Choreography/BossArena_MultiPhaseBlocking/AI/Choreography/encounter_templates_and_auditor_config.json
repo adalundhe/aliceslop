@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_boss_phase_count": 4,
+  "max_feedback_cycle_depth": 24
+}

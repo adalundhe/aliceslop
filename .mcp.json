@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "orra": {
+      "type": "stdio",
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "d=\"$CLAUDE_PROJECT_DIR\"; [ -n \"$d\" ] || d=\"$PWD\"; while [ ! -f \"$d/OrraMetal/Studio/Package.swift\" ]; do n=$(dirname \"$d\"); [ \"$n\" != \"$d\" ] || break; d=\"$n\"; done; b=\"$d/Saved/OrraMetal/Studio/orra-mcp\"; [ -x \"$b\" ] || { echo \"orra-mcp is not built. Run OrraMetal/Studio/build.sh from the repository root.\" >&2; exit 1; }; exec \"$b\""
+      ]
+    }
+  }
+}

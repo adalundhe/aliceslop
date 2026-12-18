@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "buffer_width": 640,
+  "buffer_height": 360,
+  "initial_candidates": 24,
+  "temporal_m_clamp": 20,
+  "spatial_neighbors": 4
+}

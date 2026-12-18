@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_active_effects_per_actor": 24,
+  "max_abilities_per_actor": 32
+}

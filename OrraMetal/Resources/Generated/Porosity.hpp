@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Porosity.orr  cf6c4f1b101b6aa4cbb5b4c5343a2b4db8fb9afb59218a222d07ae0dfac65aa7
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Porosity {
 struct Data {
     Uuid substance;

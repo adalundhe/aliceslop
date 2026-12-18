@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "min_obstacle_height_cm": 45.0,
+  "max_obstacle_height_cm": 240.0,
+  "clearance_margin_cm": 6.0,
+  "max_warp_anchors": 16,
+  "sync_approach_blend_window": 0.25,
+  "sync_contact_ik_window": 0.12
+}

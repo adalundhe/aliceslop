@@ -1,7 +1,7 @@
-#include "../ActorPose.hpp"
-#include "../Combat.hpp"
-#include "../EncounterContact.hpp"
-#include "../ApplauseSurface.hpp"
+#include "Game/Characters/Nell/ActorPose.hpp"
+#include "Game/Combat/Combat.hpp"
+#include "Game/Combat/EncounterContact.hpp"
+#include "Game/Enemies/ApplauseSurface.hpp"
 #include <algorithm>
 #include <cstring>
 #include <sstream>
@@ -197,6 +197,7 @@ struct Trial : applause::Pursuit {
 		r.parryTarget = offer;
 		for ( auto& m : r.frame )
 			m = matrix_identity_float4x4;
+		r.carried = matrix_identity_float4x4;
 		exchange.select( 77 );
 		exchange.begin( r, root, dt );
 		return advanceBound( 77, phase, alternate, root, dt, offer, {}, &field.patch, field.sites, nullptr,

@@ -7,8 +7,8 @@
 #include <vector>
 #include <string>
 #include <stdexcept>
-#include "Environment/Paviors.hpp"
-#include "Environment/Laid.h"
+#include "Game/Environment/Paviors.hpp"
+#include "Game/Environment/Laid.h"
 #include <chrono>
 #include <map>
 using namespace orra;
@@ -299,8 +299,8 @@ int main() {
 		return 8;
 	@autoreleasepool {
 		std::string source;
-		for ( auto* file : { "OrraMetal/StreetBed.h", "OrraMetal/Environment/Fabrication.h",
-							 "OrraMetal/Environment/Coursing.h", "OrraMetal/Environment/Laid.h" } ) {
+		for ( auto* file : { "OrraMetal/Game/City/StreetBed.h", "OrraMetal/Game/Environment/Fabrication.h",
+							 "OrraMetal/Environment/Coursing.h", "OrraMetal/Game/Environment/Laid.h" } ) {
 			std::ifstream input( file );
 			if ( !input )
 				return 2;

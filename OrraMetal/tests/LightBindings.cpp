@@ -1,7 +1,7 @@
-#include "Lighting/Response.hpp"
-#include "Lighting/ParticleTable.hpp"
-#include "Graph/Generated/ParticleOptics.hpp"
-#include "Graph/Generated/GroundFilm.hpp"
+#include "Game/Lighting/Response.hpp"
+#include "Game/Lighting/ParticleTable.hpp"
+#include "Game/Graphs/Generated/ParticleOptics.hpp"
+#include "Game/Graphs/Generated/GroundFilm.hpp"
 #include <cassert>
 #include <fstream>
 #include <cstdio>

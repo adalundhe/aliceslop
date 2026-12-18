@@ -1,8 +1,8 @@
 // Exercise both outcomes on the same indexed surface used by the street.
 // TissueTest checks submitted Metal vertices and retained normals separately.
-#include "../ActorPose.hpp"
-#include "../PillarSurface.hpp"
-#include "../PillarContact.hpp"
+#include "Game/Characters/Nell/ActorPose.hpp"
+#include "Game/Enemies/PillarSurface.hpp"
+#include "Game/Enemies/PillarContact.hpp"
 #include <array>
 #include <cstdio>
 #include <limits>

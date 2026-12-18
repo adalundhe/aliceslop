@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Interactive/Graph_ResponsiveSpringsAndBlends",
+  "category": "Subsystems",
+  "domain": "Interactive",
+  "title": "Responsive Node-Graph Springs, Blends & Metal 3.1 Codegen",
+  "summary": "Crisp critically damped procedural springs (omega=18), fast 80 ms/120 ms state blends, and high-capacity 4,096-node / 8,192-edge GPU node-graph IR with 12 optimization passes and strict OSL rejection.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "interactive",
+    "graph",
+    "springs",
+    "blends",
+    "metal-codegen"
+  ],
+  "overridden_modules": [
+    "Graph/Frontier/node_graph_debugger_and_gpu_backend_config.json",
+    "Graph/blend_config.json",
+    "Graph/spring_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low (constant-folded & DCE-optimized graph IR)",
+    "gpu_impact": "low (64-wide threadgroup Metal 3.1 emission)",
+    "memory_impact": "low",
+    "notes": "Ideal for responsive procedural animation graphs, UI motion springs, and complex material/shader graphs."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "max_archetypes": 128,
+  "max_world_agents": 512,
+  "default_eye_height_m": 1.60,
+  "debug_world_scale": 1.0,
+  "debug_vision_cone_segments": 8,
+  "debug_max_heatmap_points": 256
+}

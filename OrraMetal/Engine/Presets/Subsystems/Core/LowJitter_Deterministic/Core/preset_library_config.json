@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "strict_manifest_fields": true,
+  "audit_schema_on_apply": true,
+  "rollback_on_reload_error": true
+}

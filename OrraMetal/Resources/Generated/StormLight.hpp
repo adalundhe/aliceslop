@@ -1,6 +1,6 @@
 #pragma once
 // Compiled StormLight.orr  c1c54c1028ac429ea0e9500145e05f2c1b167272aacdd1dc5f3c783ac263cb48
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::StormLight {
 struct Data {

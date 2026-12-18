@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "arri_logc4",
+    "blend_weight": 1.0,
+    "enable_halation": false,
+    "halation_strength": 0.0,
+    "enable_grain": true,
+    "grain_strength": 0.22,
+    "grain_scale": 0.75,
+    "print_contrast_scale": 0.96,
+    "saturation_scale": 1.0
+  },
+  "gpu_budget": {
+    "dof_max_coc_px": 18.0,
+    "glare_pyramid_divisor": 4
+  }
+}

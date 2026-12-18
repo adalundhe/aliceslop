@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "lock_relpath": "Saved/OrraMetal/MachineJob.lock",
+  "compile_lock_relpath": "Saved/OrraMetal/Compile.lock",
+  "guard_record_relpath": "Saved/OrraMetal/CompileInputs.json",
+  "builds_dir_relpath": "Saved/OrraMetal/Builds",
+  "protected_editor_processes": [
+    "UnrealEditor",
+    "UnrealEditor-Cmd",
+    "UnrealBuildTool"
+  ],
+  "min_free_physical_gib": 0,
+  "max_single_input_bytes": 16777216,
+  "max_total_snapshot_bytes": 67108864,
+  "max_depfile_bytes": 1048576,
+  "max_guard_record_bytes": 1048576,
+  "binding_parallel_jobs": 2,
+  "binding_compiler_path": "/usr/bin/xcrun",
+  "binding_cxx_std": "c++20",
+  "binding_opt_flag": "-O2",
+  "binding_stack_size_hex": "0x10000000",
+  "binding_process_timeout_ms": 120000,
+  "binding_localize_symbols": true,
+  "packager_full_fsync": true,
+  "packager_verify_staged_digests": true,
+  "packager_reject_symlinks": true,
+  "packager_require_non_empty_files": true,
+  "packager_release_receipt_filename": "Release.json",
+  "packager_inventory_filename": "Content.tsv"
+}

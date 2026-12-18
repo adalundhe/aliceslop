@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "transport": {
+    "fast_retransmit_gap": 2,
+    "initial_rtt_ms": 15.0,
+    "min_rto_ms": 10.0,
+    "max_rto_ms": 500.0
+  },
+  "replication": {
+    "bandwidth_budget_bytes_per_tick": 8192
+  },
+  "lag_compensation": {
+    "max_rewind_ms": 120.0
+  }
+}

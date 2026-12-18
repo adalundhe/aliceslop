@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Collision/gjk_epa_config.schema.json",
+  "title": "GjkEpaConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Collision/gjk_epa_config.json (source: OrraMetal/Engine/Physics/Collision/GjkEpa.hpp:30)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ccd_max_steps",
+    "ccd_tolerance_cm",
+    "epa_max_iterations",
+    "epa_tolerance_cm",
+    "gjk_max_iterations",
+    "gjk_tolerance_cm",
+    "max_compound_children",
+    "max_hull_vertices",
+    "schema_version"
+  ],
+  "properties": {
+    "ccd_max_steps": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 1024,
+      "default": 96
+    },
+    "ccd_tolerance_cm": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1.0,
+      "default": 0.001
+    },
+    "epa_max_iterations": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 512,
+      "default": 64
+    },
+    "epa_tolerance_cm": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1.0,
+      "default": 0.0001
+    },
+    "gjk_max_iterations": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 512,
+      "default": 64
+    },
+    "gjk_tolerance_cm": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1.0,
+      "default": 0.0001
+    },
+    "max_compound_children": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 16
+    },
+    "max_hull_vertices": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 64,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "deterministic_seed": 4207913,
+  "strict_zero_alloc_steady_state": true,
+  "budgets": {
+    "max_biome_definitions": 64,
+    "max_biome_grid_samples": 16384,
+    "max_assemblage_rules": 128,
+    "max_assemblage_children_per_parent": 16,
+    "max_assemblage_instances": 8192,
+    "max_vignettes": 256,
+    "max_vignette_candidates": 2048,
+    "max_landmarks": 128,
+    "max_vista_observers": 64,
+    "max_sightline_raymarch_steps": 64,
+    "max_heightfield_width": 256,
+    "max_heightfield_height": 256,
+    "max_wayfinding_cues": 128,
+    "max_encounter_pacing_beats": 512,
+    "max_environment_zone_volumes": 256,
+    "max_zone_queries": 4096,
+    "max_vram_budget_bytes": 8388608
+  },
+  "biome_composer": {
+    "fallback_biome_id": 0,
+    "global_ecotone_sharpness": 1.0,
+    "road_exclusion_width_m": 6.0,
+    "road_exclusion_soft_band_m": 4.0,
+    "base_soil_fertility_depth_m": 1.2,
+    "ecotone_blend_threshold_01": 0.05
+  },
+  "vignettes": {
+    "min_vignette_spacing_m": 45.0,
+    "min_suitability_score_01": 0.45,
+    "campsite_max_water_dist_m": 65.0,
+    "campsite_min_shelter_01": 0.40,
+    "log_bridge_min_span_m": 4.0,
+    "log_bridge_max_span_m": 24.0,
+    "ridge_shrine_min_prominence_m": 25.0,
+    "watchtower_min_prominence_m": 30.0,
+    "clearing_min_road_dist_m": 35.0
+  },
+  "vista_director": {
+    "max_sightline_dist_m": 4000.0,
+    "occlusion_margin_m": 3.5,
+    "golden_ratio_target_01": 0.618034,
+    "ideal_angular_height_deg": 12.0,
+    "angular_height_span_deg": 18.0,
+    "sky_horizon_fade_dist_m": 2500.0,
+    "wayfinding_trigger_priority_01": 0.50,
+    "wayfinding_cue_range_m": 180.0
+  },
+  "encounter_pacing": {
+    "min_encounter_spacing_m": 60.0,
+    "max_dead_zone_spacing_m": 320.0,
+    "overlap_warning_factor": 1.0,
+    "high_threat_threshold_01": 0.70,
+    "min_high_threat_spacing_m": 110.0
+  },
+  "zone_volumes": {
+    "default_soundscape_id": 1,
+    "default_reverb_rt60_sec": 0.35,
+    "default_reverb_wet_01": 0.12,
+    "default_fog_tint_rgb": [0.76, 0.83, 0.91],
+    "default_exposure_bias_ev": 0.0,
+    "default_saturation_scale": 1.0,
+    "default_temperature_shift_k": 0.0,
+    "portal_attenuation_slope": 1.6,
+    "priority_dominance_sharpness": 1.0,
+    "weather_soundscape_boost": 0.35,
+    "night_temp_shift_k": -450.0
+  }
+}

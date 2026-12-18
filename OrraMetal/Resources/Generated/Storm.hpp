@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Storm.orr  c0577c090067cc21d2b92d43bdf3688ac8066cf851a7d09770474b96925c506c
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Storm {
 struct Data {
     float gustMps;

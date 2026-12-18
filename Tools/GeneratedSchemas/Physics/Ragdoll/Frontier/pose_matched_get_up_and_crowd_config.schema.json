@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Ragdoll/Frontier/pose_matched_get_up_and_crowd_config.schema.json",
+  "title": "PoseMatchedGetUpAndCrowdConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Ragdoll/Frontier/pose_matched_get_up_and_crowd_config.json (source: OrraMetal/Engine/Physics/Ragdoll/Frontier/PoseMatchedGetUpAndCrowd.hpp:84)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enable_parallel",
+    "get_up_duration_s",
+    "get_up_entry_inertialize_s",
+    "get_up_exit_inertialize_s",
+    "get_up_floor_clearance_cm",
+    "get_up_hand_contact_tolerance_cm",
+    "get_up_max_step_angular_rad",
+    "get_up_push_off_phase_end",
+    "initial_bones_per_ragdoll",
+    "initial_pool_capacity",
+    "initial_posture_profile_capacity",
+    "max_worker_threads",
+    "schema_version",
+    "side_posture_dot_threshold",
+    "sleep_angular_threshold_rad_s",
+    "sleep_linear_threshold_mps",
+    "sleep_settle_time_s",
+    "stair_drape_min_height_span_cm",
+    "tier0_distance_m",
+    "tier0_max_active",
+    "tier1_bone_count",
+    "tier1_distance_m",
+    "tier1_max_active",
+    "wake_impulse_threshold_ns",
+    "wall_slump_max_dist_cm",
+    "wall_slump_min_spine_up_dot"
+  ],
+  "properties": {
+    "enable_parallel": {
+      "type": "boolean",
+      "default": true
+    },
+    "get_up_duration_s": {
+      "type": "number",
+      "minimum": 0.1,
+      "default": 1.5
+    },
+    "get_up_entry_inertialize_s": {
+      "type": "number",
+      "minimum": 0.01,
+      "default": 0.22
+    },
+    "get_up_exit_inertialize_s": {
+      "type": "number",
+      "minimum": 0.01,
+      "default": 0.2
+    },
+    "get_up_floor_clearance_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.5
+    },
+    "get_up_hand_contact_tolerance_cm": {
+      "type": "number",
+      "minimum": 0.05,
+      "default": 1.5
+    },
+    "get_up_max_step_angular_rad": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.5,
+      "default": 0.018
+    },
+    "get_up_push_off_phase_end": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.9,
+      "default": 0.48
+    },
+    "initial_bones_per_ragdoll": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 24
+    },
+    "initial_pool_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "initial_posture_profile_capacity": {
+      "type": "integer",
+      "minimum": 6,
+      "default": 16
+    },
+    "max_worker_threads": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "side_posture_dot_threshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.95,
+      "default": 0.55
+    },
+    "sleep_angular_threshold_rad_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.15
+    },
+    "sleep_linear_threshold_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.08
+    },
+    "sleep_settle_time_s": {
+      "type": "number",
+      "minimum": 0.01,
+      "default": 0.35
+    },
+    "stair_drape_min_height_span_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 18.0
+    },
+    "tier0_distance_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "default": 25.0
+    },
+    "tier0_max_active": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 64
+    },
+    "tier1_bone_count": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 10
+    },
+    "tier1_distance_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "default": 60.0
+    },
+    "tier1_max_active": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 256
+    },
+    "wake_impulse_threshold_ns": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 2.5
+    },
+    "wall_slump_max_dist_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 45.0
+    },
+    "wall_slump_min_spine_up_dot": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "default": 0.32
+    }
+  }
+}

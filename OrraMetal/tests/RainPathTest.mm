@@ -1,8 +1,8 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 #include <fstream>
-#include "Physics/RainAtlas.hpp"
-#include "Physics/LensFlux.hpp"
+#include "Game/Physics/RainAtlas.hpp"
+#include "Game/Physics/LensFlux.hpp"
 #include <cmath>
 #include <cstdio>
 #include <stdexcept>
@@ -14,7 +14,7 @@ void check( bool ok, const char* why ) {
 		throw std::runtime_error( why );
 }
 void metal( const rain_path::Atlas& atlas, const std::vector<V4>& rays, const char* root ) {
-	std::ifstream in( std::string( root ) + "/Physics/RainPath.h" );
+	std::ifstream in( std::string( root ) + "/Game/Physics/RainPath.h" );
 	check( in.good(), "Missing shared weather code" );
 	std::string source = "#include <metal_stdlib>\nusing namespace metal;\n", line;
 	while ( std::getline( in, line ) )

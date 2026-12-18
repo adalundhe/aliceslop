@@ -1,0 +1,26 @@
+{
+  "stage": 1,
+  "seconds": 6,
+  "rate": 30,
+  "items": [
+    {"id": "rail", "kind": "camera.rail", "name": "Dolly", "values": {"knots": [
+      {"positionCm": [0, 0, 150], "lookAtHintCm": [600, 300, 150]},
+      {"positionCm": [400, 60, 160], "lookAtHintCm": [600, 300, 150]},
+      {"positionCm": [900, 0, 150], "lookAtHintCm": [600, 300, 150]}]}},
+    {"id": "camera", "kind": "camera.camera", "name": "A camera", "values": {"rail": "rail", "speedCmPerSec": 200, "subject": "door"}},
+    {"id": "door", "kind": "show.landmark", "name": "Door", "values": {"posCm": [600, 300, 0], "influenceRadiusCm": 250}},
+    {"id": "arch", "kind": "show.zone", "name": "Archway", "values": {"shape": "Sphere", "centerCm": [450, 50, 150], "radiusCm": 120, "featherMarginCm": 100,
+      "targets": [{"param": "LightingCctKelvin", "targetValue": 2800, "enabled": true}]}},
+    {"id": "step", "kind": "show.marker", "name": "Step", "values": {"domain": "ArcLengthCm", "triggerValue": 300}},
+    {"id": "shake", "kind": "show.rule", "name": "Shake on the step", "values": {"eventKind": "OnTrackMarker", "sourceId": "step", "actionType": "ParamEnvelope",
+      "targetParam": "CameraHandheldTrauma01", "targetValue": 0.8, "attackSec": 0.1, "holdSec": 0.3, "releaseSec": 0.6}},
+    {"id": "clouds", "kind": "show.lane", "name": "", "values": {"targetParam": "NubisCloudCoverage01",
+      "keys": [{"domain": 0, "value": 0.2}, {"domain": 3, "value": 0.9}, {"domain": 6, "value": 0.4}]}},
+    {"id": "drop", "kind": "show.cue", "name": "Drop", "values": {"scheduledShotTimeSec": 2, "targets": [{"param": "MusicIntensity01", "targetValue": 1, "fadeDurationSec": 0.5}]}},
+    {"id": "doors", "kind": "try.event", "name": "Doors open", "values": {"seconds": 4, "kind": "OnNamedEvent", "name": "doors"}},
+    {"id": "dim", "kind": "show.rule", "name": "Dim on doors", "values": {"eventKind": "OnNamedEvent", "sourceId": "doors", "actionType": "ParamEnvelope",
+      "targetParam": "LightingKeyDimmer01", "targetValue": 0.2, "attackSec": 0.2, "holdSec": 0.5, "releaseSec": 0.5}},
+    {"id": "blast", "kind": "try.signal", "name": "Blast", "values": {"input": "blastOverpressurePa", "smooth": false,
+      "keys": [{"seconds": 0, "value": 0}, {"seconds": 5, "value": 12000}, {"seconds": 5.1, "value": 0}]}}
+  ]
+}

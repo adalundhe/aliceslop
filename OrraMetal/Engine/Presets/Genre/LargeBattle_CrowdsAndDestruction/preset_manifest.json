@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Genre/LargeBattle_CrowdsAndDestruction",
+  "category": "Genre",
+  "title": "Large Battle \u2014 Massive Crowds & Structural Destruction",
+  "summary": "Siege and pitched-battle orchestration: 150k GPU crowd agents with panic contagion, 256 coordinated squads, 8k batched animated soldiers, 128 active destruction rigid islands, 1M battle VFX particles, and wide-HDR war-mix audio.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "genre",
+    "battle",
+    "crowds",
+    "destruction",
+    "squads",
+    "vfx",
+    "siege"
+  ],
+  "target_hardware": "Apple M3 Max / M4 Max / M5 Max (32+ GiB Unified Memory)",
+  "memory_budget_note": "+384 MiB for 150k crowd buffers, 8k crowd animation batcher slots, and 1M GPU VFX particles.",
+  "frame_budget_note": "Balanced for 60 fps on M5 Max via tiered crowd animation LODs (60/30/15 Hz) and 8-iteration parallel island physics.",
+  "overridden_modules": [
+    "AI/Frontier/gpu_massive_crowd_sim_config.json",
+    "AI/crowd_steering_config.json",
+    "AI/squad_director_config.json",
+    "Animation/Frontier/crowd_anim_batcher_config.json",
+    "Audio/dynamic_mix_and_music_config.json",
+    "Physics/Rigid/parallel_solver_config.json",
+    "VFX/gpu_vfx_config.json",
+    "World/Destruction/destruction_system_config.json"
+  ]
+}

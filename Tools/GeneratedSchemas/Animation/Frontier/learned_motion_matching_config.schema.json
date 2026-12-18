@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Animation/Frontier/learned_motion_matching_config.schema.json",
+  "title": "LearnedMotionMatchingConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Animation/Frontier/learned_motion_matching_config.json (source: OrraMetal/Engine/Animation/Frontier/LearnedMotionMatching.hpp:89)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decompressor_hidden_dim",
+    "fitter_adam_epochs",
+    "fitter_learning_rate",
+    "fitter_ridge_lambda",
+    "foot_contact_threshold",
+    "latent_damping",
+    "latent_dim",
+    "max_decoded_bones",
+    "max_network_budget_bytes",
+    "projector_hidden_dim",
+    "reproject_error_threshold",
+    "reproject_interval_frames",
+    "schema_version",
+    "stepper_hidden_dim"
+  ],
+  "properties": {
+    "decompressor_hidden_dim": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 4096,
+      "default": 96
+    },
+    "fitter_adam_epochs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000,
+      "default": 120
+    },
+    "fitter_learning_rate": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1.0,
+      "default": 0.008
+    },
+    "fitter_ridge_lambda": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 100.0,
+      "default": 0.005
+    },
+    "foot_contact_threshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.99,
+      "default": 0.5
+    },
+    "latent_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.99,
+      "default": 0.02
+    },
+    "latent_dim": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 16
+    },
+    "max_decoded_bones": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 24
+    },
+    "max_network_budget_bytes": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 67108864,
+      "default": 131072
+    },
+    "projector_hidden_dim": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 4096,
+      "default": 64
+    },
+    "reproject_error_threshold": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 100.0,
+      "default": 0.45
+    },
+    "reproject_interval_frames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 6
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "stepper_hidden_dim": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 4096,
+      "default": 64
+    }
+  }
+}

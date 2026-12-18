@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "LookDev/MoonlitCathedral_Candlelight",
+  "category": "LookDev",
+  "title": "Moonlit Cathedral \u2014 Candlelight & Stained-Glass Caustics",
+  "summary": "Chiaroscuro sacred interior balancing cool moonlight sky portals with warm 1900K candlelight practicals: 64-step volumetric gobos, high-sample ReSTIR GI, flint-glass chromatic spectral caustics, and Kodak Vision3 500T tungsten halation.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lookdev",
+    "cathedral",
+    "candlelight",
+    "moonlight",
+    "caustics",
+    "gobos",
+    "gi"
+  ],
+  "target_hardware": "Apple M3 Max / M4 Max / M5 Max (32+ GiB recommended for 1024x1024 spectral caustics)",
+  "memory_budget_note": "+96 MiB for 1024x1024 chromatic caustic receiver, 64 IES/gobo profiles, and expanded ReSTIR spatial reuse.",
+  "frame_budget_note": "+1.5-2.5 ms GPU overhead for 64-step volumetric gobos, spectral caustics, and 64-candidate ReSTIR GI.",
+  "overridden_modules": [
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Render/Lighting/area_ies_gobo_lights_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/restir_gi_config.json",
+    "Render/Lighting/spectral_caustics_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ]
+}

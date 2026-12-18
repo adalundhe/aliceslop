@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "outer_wall_kelvin": 2700.0,
+  "outer_wall_duv": 0.002,
+  "outer_wall_brightness": 0.72,
+  "ceiling_kelvin": 4400.0,
+  "ceiling_brightness": 0.45,
+  "enable_led_moire_simulation": false,
+  "enable_off_axis_shift": false
+}

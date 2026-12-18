@@ -1,4 +1,4 @@
-#include "Combat/Contact.hpp"
+#include "Game/Combat/Contact.hpp"
 #include <cstdio>
 #include <source_location>
 using namespace orra;

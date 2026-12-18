@@ -2,3 +2,15 @@ AliceSlop/Content/Orra/*.orra filter=lfs diff=lfs merge=lfs -text
 Art/Maya/Source/Orra/*.orra filter=lfs diff=lfs merge=lfs -text
 Art/Maya/*.mb filter=lfs diff=lfs merge=lfs -text
 OrraMetal/ListeningCloth.orra filter=lfs diff=lfs merge=lfs -text
+OrraMetal/Game/Characters/Garments/ListeningCloth.orra filter=lfs diff=lfs merge=lfs -text
+Art/*.blend filter=lfs diff=lfs merge=lfs -text
+Art/Anatomy/**/*.blend filter=lfs diff=lfs merge=lfs -text
+Art/Previous/**/*.blend filter=lfs diff=lfs merge=lfs -text
+Art/Maya/**/*.mb filter=lfs diff=lfs merge=lfs -text
+Previews/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+Previews/**/*.mov filter=lfs diff=lfs merge=lfs -text
+Previews/**/*.png filter=lfs diff=lfs merge=lfs -text
+Previews/**/*.zip filter=lfs diff=lfs merge=lfs -text
+Previews/**/*.orra filter=lfs diff=lfs merge=lfs -text
+Previews/Reviews/Player/**/*.html filter=lfs diff=lfs merge=lfs -text
+Previews/Reviews/Previous/**/*.html filter=lfs diff=lfs merge=lfs -text

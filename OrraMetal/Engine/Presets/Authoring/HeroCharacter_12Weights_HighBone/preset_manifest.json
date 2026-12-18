@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "Authoring/HeroCharacter_12Weights_HighBone",
+  "category": "Authoring",
+  "title": "Hero Character \u2014 12 Skin Weights, 2048 Bones & Full Facial/Cloth",
+  "summary": "Film-grade hero character rigging, validation, and cloth pipeline: raises skinning/validator/mesh-processor limits to 12 weights/vertex and 2048 bones, enables 128-channel FACS facial rigs, 2048 RBF correctives, 32-mode NEON neural tissue deformation, and 12-substep XPBD garments.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "authoring",
+    "character",
+    "rigging",
+    "12-weights",
+    "facs",
+    "rbf",
+    "cloth",
+    "hero"
+  ],
+  "target_hardware": "Apple M3 Max / M4 Max / M5 Max",
+  "memory_budget_note": "+128 MiB for 2048-bone skinning matrices, 1 MiB neural tissue weights, 2048 RBF targets, and 65k cloth particles.",
+  "frame_budget_note": "+0.9-1.5 ms per hero actor for 12-substep XPBD cloth, 14-iteration anatomical ellipsoid solver, and NEON neural tissue.",
+  "overridden_modules": [
+    "Cooker/asset_validator_config.json",
+    "Geometry/mesh_processor_config.json",
+    "Physics/Frontier/xpbd_soft_body_cloth_config.json",
+    "Rigging/Frontier/anatomical_skeleton_rig_config.json",
+    "Rigging/Frontier/facial_rig_system_config.json",
+    "Rigging/Frontier/gpu_skinning_and_micro_deform_config.json",
+    "Rigging/Frontier/neural_tissue_deformer_config.json",
+    "Rigging/rbf_correctives_config.json",
+    "Tools/character_workbench_config.json"
+  ]
+}

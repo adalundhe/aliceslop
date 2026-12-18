@@ -1,6 +1,6 @@
-#include "Injuries.hpp"
-#include "NellParts.hpp"
-#include "SurfaceMarks.hpp"
+#include "Game/Combat/Injuries.hpp"
+#include "Game/Characters/Nell/NellParts.hpp"
+#include "Game/City/SurfaceMarks.hpp"
 #include <cmath>
 #include <cstdio>
 #include <stdexcept>

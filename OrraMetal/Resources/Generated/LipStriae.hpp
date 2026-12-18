@@ -1,6 +1,6 @@
 #pragma once
 // Compiled LipStriae.orr  a95b8a6624183d405fa222678ec09258e8fcb57639aee201cd17ebc48ed13697
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::LipStriae {
 struct Data {
     float responseScale;

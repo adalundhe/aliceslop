@@ -1,4 +1,4 @@
-#include "VisualResponse.hpp"
+#include "Game/Characters/Locomotion/VisualResponse.hpp"
 #include <cassert>
 #include <cstdio>
 #include <limits>

@@ -49,12 +49,12 @@ def verify(route, base, save=False, *, on_receipt=None):
     options[index] = "<route>"
     hardware = source["gpu"], source.get("ray_mode")
     require(hardware[1] and hardware == (replay["gpu"], replay.get("ray_mode")), "different replay backend")
-    width = int(options[options.index("--width") + 1]) if "--width" in options else 3840
+    width, height = Playback.render_size(source)
     log = Playback.overview(Path(base + "-source.log"), 180, source["options"], on_receipt=on_receipt)
     again = Playback.read(Path(base + "-again.log"), 4 << 20).decode()
     for text in (log, again):
         require(re.findall(r"^Rendered (\d+) at (\d+)x(\d+) in ", text, re.M)
-                == [("180", str(width), str(width * 9 // 16))], f"{route} wrong native output")
+                == [("180", str(width), str(height))], f"{route} wrong native output")
     launch = f"Saint Orra build {data[16:80].decode()} shot {data[80:144].decode()}"
     require(re.findall(r"^Playback .+$", again, re.M)
             == [f"Playback {sha256(data).hexdigest()}, claimed source {launch}"],

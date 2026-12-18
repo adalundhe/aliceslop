@@ -1,6 +1,6 @@
-#include "../Checkpoint.hpp"
-#include "../City.hpp"
-#include "../Procession.hpp"
+#include "Game/Runtime/Checkpoint.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Procession.hpp"
 #include <cmath>
 #include <cstdio>
 #include <unistd.h>
@@ -34,6 +34,32 @@ std::string bytes( const std::string& file ) {
 	std::ifstream input( file, std::ios::binary );
 	check( input.good(), "Cannot read test checkpoint" );
 	return { std::istreambuf_iterator<char>( input ), {} };
+}
+
+void failedAsync( const fs::path& path, City& city, Cast& cast ) {
+	Rig rig;
+	Procession procession;
+	cast.step( 0, rig.position, city );
+	Checkpoint writer( path.string() );
+	// A directory in the position of a regular file forces a real rename failure.
+	check( fs::create_directory( path ), "Could not place checkpoint obstruction" );
+	writer.stepAsync( rig, cast, procession, true );
+	auto& lane = jobs::globalScheduler();
+	lane.wait( lane.submitIO( [] {} ) );
+	fs::remove( path );
+	check( writer.needsService(), "Idle play missed a completed write" );
+	bool observed = false;
+	try {
+		writer.stepAsync( rig, cast, procession );
+	} catch ( const std::system_error& ) {
+		observed = true;
+	}
+	check( observed && !fs::exists( path ), "A later checkpoint swallowed failed async I/O" );
+	check( writer.needsService(), "Idle play missed a failed write" );
+	writer.stepAsync( rig, cast, procession );
+	writer.flush();
+	check( !writer.needsService(), "A successful retry remained pending" );
+	check( !bytes( path.string() ).empty(), "A failed async checkpoint lost its pending victory" );
 }
 
 void jump( const std::string& file, City& city, Cast& cast, bool exitInFlight ) {
@@ -311,6 +337,7 @@ int main() {
 	city.stream( {} );
 	Cast cast;
 	cast.load();
+	failedAsync( scratch.directory / "async.orcp", city, cast );
 	jump( ( scratch.directory / "exit.orcp" ).string(), city, cast, true );
 	jump( ( scratch.directory / "land.orcp" ).string(), city, cast, false );
 	injured( ( scratch.directory / "injured.orcp" ).string(), city, cast );

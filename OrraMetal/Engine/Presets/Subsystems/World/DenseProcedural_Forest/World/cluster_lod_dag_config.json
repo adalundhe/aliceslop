@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_error_threshold_px": 0.75,
+  "shadow_pass_error_bias": 2.0,
+  "impostor_grid_size": 12,
+  "impostor_min_distance_cm": 300000.0,
+  "max_visible_draws": 262144,
+  "max_worklist_capacity": 262144
+}

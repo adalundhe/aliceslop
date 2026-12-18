@@ -1,5 +1,5 @@
-#include "City.hpp"
-#include "Physics/Press.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Physics/Press.hpp"
 #include <cstdio>
 #include <stdexcept>
 

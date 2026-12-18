@@ -1,6 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Lighting/Rays/LiquidPublisher.hpp"
+#include "Game/Lighting/Rays/LiquidPublisher.hpp"
 #include <cstring>
 #include <memory>
 #include <array>
@@ -28,8 +28,9 @@ string read( const string& path ) {
 	return s + "\n";
 }
 string probe( const string& base, const string& source ) {
-	return read( base + "/Shared.h" ) + read( base + "/Lighting/Transport.h" ) +
-		   read( source + "/Lighting/Rays/WaterColumn.h" ) + read( source + "/Lighting/Rays/Media.h" ) +
+	return read( base + "/Game/Runtime/Shared.h" ) + read( base + "/Game/Lighting/Transport.h" ) +
+		   read( source + "/Game/Lighting/Rays/WaterColumn.h" ) +
+		   read( source + "/Game/Lighting/Rays/Media.h" ) +
 		   R"METAL(
 kernel void route(constant MediumBank& scene[[buffer(10)]],
                      const device float4* points[[buffer(0)]],
@@ -45,7 +46,7 @@ kernel void route(constant MediumBank& scene[[buffer(10)]],
 )METAL";
 }
 namespace p = physics::liquids;
-namespace m = resources::LiquidMaterial;
+namespace m = engine::physics::thermo::catalog;
 namespace l = lighting;
 using Region = p::LiquidSurface;
 Region surface( const p::Profile& profile, unsigned id, V3 centre, double temperatureK, float cm = 30.f ) {

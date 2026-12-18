@@ -1,6 +1,6 @@
 #pragma once
 // Compiled GravitySea.orr  8a47bfa480b373a84ddc7040f9e96df9ac33d52041b61023f6e2c29aa93e18ad
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::GravitySea {
 struct Data {
     float lowerM;

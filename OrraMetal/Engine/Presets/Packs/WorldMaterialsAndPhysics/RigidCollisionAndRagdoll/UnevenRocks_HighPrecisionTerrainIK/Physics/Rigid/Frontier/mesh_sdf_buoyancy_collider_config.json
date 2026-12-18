@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "enable_active_edge_clamping": true,
+  "flat_edge_cos_threshold": 0.9998,
+  "max_triangles_per_bvh_leaf": 2,
+  "max_mesh_contacts": 16
+}

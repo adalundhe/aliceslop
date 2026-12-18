@@ -1,10 +1,10 @@
 // A projected sound can fade, repeat or be omitted. Only a resolved
 // outcome changes the support interval. Compare a loaded ankle after
 // an attempted return and through the following step on a level floor.
-#include "Cast.hpp"
-#include "City.hpp"
-#include "Rig.hpp"
-#include "Combat.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Combat/Combat.hpp"
 #include "tests/ReturnReceipt.inl"
 #include <array>
 #include <cmath>

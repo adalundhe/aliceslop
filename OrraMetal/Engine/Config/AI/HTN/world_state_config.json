@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_facts": 512,
+  "max_relations": 64,
+  "key_buckets": 512,
+  "tombstone_rehash_divisor": 4
+}

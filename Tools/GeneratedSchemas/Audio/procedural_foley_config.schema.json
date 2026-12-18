@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Audio/procedural_foley_config.schema.json",
+  "title": "ProceduralFoleyConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Audio/procedural_foley_config.json (source: OrraMetal/Engine/Audio/ProceduralFoley.hpp:71)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aero_turbulence_mix",
+    "aero_whistle_q",
+    "ambient_pressure_pa",
+    "default_blade_thickness_m",
+    "max_raindrop_voices",
+    "minnaert_chirp_rate_per_sec",
+    "minnaert_polytropic_gamma",
+    "sample_rate_hz",
+    "schema_version",
+    "scrape_asperity_scale",
+    "scrape_force_gain_scale",
+    "strouhal_number_blade",
+    "water_density_kg_m3"
+  ],
+  "properties": {
+    "aero_turbulence_mix": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.28
+    },
+    "aero_whistle_q": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 60.0,
+      "default": 14.0
+    },
+    "ambient_pressure_pa": {
+      "type": "number",
+      "minimum": 50000.0,
+      "maximum": 150000.0,
+      "default": 101325.0
+    },
+    "default_blade_thickness_m": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.25,
+      "default": 0.006
+    },
+    "max_raindrop_voices": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 512,
+      "default": 16
+    },
+    "minnaert_chirp_rate_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 120.0,
+      "default": 18.0
+    },
+    "minnaert_polytropic_gamma": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2.0,
+      "default": 1.4
+    },
+    "sample_rate_hz": {
+      "type": "integer",
+      "minimum": 8000,
+      "maximum": 192000,
+      "default": 48000
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "scrape_asperity_scale": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.0
+    },
+    "scrape_force_gain_scale": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 2.0,
+      "default": 0.045
+    },
+    "strouhal_number_blade": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.5,
+      "default": 0.2
+    },
+    "water_density_kg_m3": {
+      "type": "number",
+      "minimum": 800.0,
+      "maximum": 1200.0,
+      "default": 998.2
+    }
+  }
+}

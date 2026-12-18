@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "max_triggers": 2048,
+  "max_conditions": 8192,
+  "max_actions": 8192,
+  "max_spatial_entities": 2048,
+  "default_debounce_sec": 0.25,
+  "parallel_min_triggers": 32
+}

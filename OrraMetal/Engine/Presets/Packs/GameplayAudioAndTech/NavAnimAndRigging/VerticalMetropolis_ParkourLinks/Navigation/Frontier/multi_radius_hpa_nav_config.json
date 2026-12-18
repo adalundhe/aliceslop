@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "default_step_height_m": 0.55,
+  "min_vault_height_m": 0.45,
+  "max_vault_height_m": 1.65,
+  "max_vault_thickness_m": 1.35,
+  "min_mantle_height_m": 0.8,
+  "max_mantle_height_m": 3.1,
+  "mantle_reach_m": 1.55,
+  "max_ledge_drop_height_m": 6.5,
+  "max_ladder_height_m": 24.0,
+  "min_jump_gap_m": 0.65,
+  "max_jump_gap_m": 5.5,
+  "max_jump_height_delta_m": 1.35,
+  "min_beam_width_m": 0.1,
+  "max_beam_width_m": 0.75,
+  "min_beam_length_m": 1.0
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "vista_vision",
+    "width_mm": 37.72,
+    "height_mm": 25.17,
+    "pixel_pitch_um": 5.0,
+    "base_iso": 800.0,
+    "dynamic_range_stops": 17.0,
+    "readout_time_ms": 0.0,
+    "shutter_readout_mode": "global"
+  },
+  "optics": {
+    "abbe_number_vd": 88.0,
+    "lateral_ca_strength": 0.08,
+    "iso": 800.0
+  }
+}

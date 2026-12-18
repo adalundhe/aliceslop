@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "default_fps": 24,
+  "cinema_optics": {
+    "default_film_stock": "technicolor_3strip",
+    "film_blend_weight": 1.0,
+    "iso": 100.0
+  }
+}

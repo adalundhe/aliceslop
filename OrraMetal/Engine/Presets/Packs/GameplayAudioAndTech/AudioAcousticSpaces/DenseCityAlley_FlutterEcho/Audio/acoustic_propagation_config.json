@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "max_reflection_bounces": 6,
+  "reflection_ray_count": 96,
+  "max_early_taps": 48,
+  "max_portal_hops": 6,
+  "max_acoustic_portals": 128,
+  "max_ray_distance_m": 110.0,
+  "edge_probe_min_radius_cm": 35.0,
+  "edge_probe_max_radius_cm": 320.0,
+  "min_tap_delay_delta_ms": 0.65,
+  "default_room_volume_m3": 680.0,
+  "default_wet_gain_scale": 0.52,
+  "max_rt60_sec": 3.2
+}

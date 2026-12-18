@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "asset_heap_bytes": 268435456,
+  "max_resident_assets": 12288,
+  "max_zones": 2048,
+  "default_load_radius_cm": 24000.0,
+  "hysteresis_band_cm": 6000.0,
+  "prediction_lead_sec": 1.35
+}

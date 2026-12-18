@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "target_integrated_lufs": -18.0,
+  "hdr_window_range_db": 22.0,
+  "dialogue_mid_duck_db": 4.0
+}

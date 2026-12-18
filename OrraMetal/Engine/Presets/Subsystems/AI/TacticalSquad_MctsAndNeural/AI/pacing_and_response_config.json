@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "intensity_rise_rate": 1.65,
+  "sustain_peak_max_sec": 12.0,
+  "peak_reinforcement_cooldown_mult": 0.8,
+  "default_global_bark_cooldown_sec": 0.9
+}

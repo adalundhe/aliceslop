@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 0.0,
+    "ambient_temp_k": 318.15,
+    "relative_humidity_01": 0.22
+  },
+  "rates": {
+    "char_onset_temp_k": 470.0,
+    "char_full_temp_k": 700.0,
+    "soot_max_thickness_mm": 6.5
+  }
+}

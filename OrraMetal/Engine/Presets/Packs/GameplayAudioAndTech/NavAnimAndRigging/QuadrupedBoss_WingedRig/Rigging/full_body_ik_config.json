@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "max_iterations": 20,
+  "max_effectors": 64,
+  "max_task_rows": 256,
+  "max_active_dofs": 768,
+  "max_chain_length": 96,
+  "max_support_vertices": 64,
+  "com_max_shift_cm": 65.0
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Telemetry/profiler_config.schema.json",
+  "title": "ProfilerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Telemetry/profiler_config.json (source: OrraMetal/Engine/Telemetry/Profiler.hpp:162)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "causal_ring_capacity",
+    "frame_budget_120hz_ns",
+    "frame_budget_60hz_ns",
+    "gpu_ring_capacity",
+    "hardware_spec",
+    "per_thread_samples",
+    "roofline_capacity",
+    "schema_version",
+    "thread_capacity"
+  ],
+  "properties": {
+    "causal_ring_capacity": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 262144,
+      "default": 4096
+    },
+    "frame_budget_120hz_ns": {
+      "type": "number",
+      "minimum": 1000000.0,
+      "maximum": 100000000.0,
+      "default": 8333333.3333333
+    },
+    "frame_budget_60hz_ns": {
+      "type": "number",
+      "minimum": 1000000.0,
+      "maximum": 100000000.0,
+      "default": 16666666.6666667
+    },
+    "gpu_ring_capacity": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 262144,
+      "default": 2048
+    },
+    "hardware_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cache_line_bytes",
+        "peak_cpu_fp32_gflops",
+        "peak_gpu_fp32_gflops",
+        "peak_memory_bandwidth_gbs"
+      ],
+      "properties": {
+        "cache_line_bytes": {
+          "type": "integer",
+          "minimum": 32,
+          "maximum": 512,
+          "default": 128
+        },
+        "peak_cpu_fp32_gflops": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000000.0,
+          "default": 3200.0
+        },
+        "peak_gpu_fp32_gflops": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 10000000.0,
+          "default": 30000.0
+        },
+        "peak_memory_bandwidth_gbs": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 100000.0,
+          "default": 546.0
+        }
+      }
+    },
+    "per_thread_samples": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 1048576,
+      "default": 16384
+    },
+    "roofline_capacity": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 512
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "thread_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 32
+    }
+  }
+}

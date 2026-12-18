@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/BrewsterPolarizer_WetGlareCut",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "Brewster Angle Circular Polarizer",
+  "summary": "High-efficiency circular polarizer tuned to water's Brewster angle (IOR 1.333, 99% polarization efficiency), stripping blinding specular glare off wet roads, lakes, and foliage while deepening Rayleigh skies.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "polarizer",
+    "brewster",
+    "glare-cut",
+    "wet-surfaces",
+    "wave-optics"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Render/WaveOptics/glint_polarized_vrs_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (Stokes polarizer evaluation in matte box & wave-optics)",
+    "memory_impact": "negligible",
+    "notes": "Reveals underwater stones, wet paint saturation, and deep rich skies by suppressing s-polarized reflection."
+  }
+}

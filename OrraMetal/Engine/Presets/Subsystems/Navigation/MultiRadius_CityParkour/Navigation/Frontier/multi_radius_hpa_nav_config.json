@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "max_resident_tiles": 512,
+  "max_polys_per_tile": 512,
+  "query_corridor_capacity": 2048,
+  "direct_detailed_max_dist_m": 192.0,
+  "near_field_refine_radius_m": 192.0,
+  "min_vault_height_m": 0.45,
+  "max_vault_height_m": 1.5,
+  "max_vault_thickness_m": 1.35,
+  "min_mantle_height_m": 0.8,
+  "max_mantle_height_m": 2.8,
+  "mantle_reach_m": 1.45,
+  "max_ledge_drop_height_m": 5.5,
+  "max_ladder_height_m": 18.0,
+  "max_jump_gap_m": 4.8,
+  "min_beam_width_m": 0.12,
+  "flood_cost_per_meter": 6.0,
+  "black_ice_cost_multiplier": 3.2,
+  "burning_oil_cost_multiplier": 18.0
+}

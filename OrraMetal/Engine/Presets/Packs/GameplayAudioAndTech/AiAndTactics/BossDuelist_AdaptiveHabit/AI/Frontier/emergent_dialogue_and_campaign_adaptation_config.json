@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "campaign_director": {
+    "reward_ema_alpha": 0.35,
+    "recency_decay_gamma": 0.92,
+    "min_exploration_epsilon": 0.08,
+    "max_counter_dominance": 0.88
+  }
+}

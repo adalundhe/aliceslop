@@ -1,0 +1,484 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/OpenWorld/hydrological_water_bodies_engine_config.schema.json",
+  "title": "HydrologicalWaterConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/OpenWorld/hydrological_water_bodies_engine_config.json (source: OrraMetal/Engine/World/OpenWorld/HydrologicalWaterBodiesEngine.hpp:199)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "budgets",
+    "enabled",
+    "hydraulics",
+    "intertidal_and_swash",
+    "lake_basin",
+    "obstacles",
+    "schema_version",
+    "strict_zero_alloc_steady_state",
+    "waterfalls",
+    "world_bounds"
+  ],
+  "properties": {
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "flowmap_grid_dim",
+        "max_bus_deposits_per_frame",
+        "max_lakes",
+        "max_obstacles",
+        "max_river_nodes",
+        "max_river_splines",
+        "max_vram_budget_bytes",
+        "max_waterfalls"
+      ],
+      "properties": {
+        "flowmap_grid_dim": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 4096,
+          "default": 256
+        },
+        "max_bus_deposits_per_frame": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "max_lakes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_obstacles": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 512
+        },
+        "max_river_nodes": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 2048
+        },
+        "max_river_splines": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_vram_budget_bytes": {
+          "type": "integer",
+          "minimum": 65536,
+          "default": 10485760
+        },
+        "max_waterfalls": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        }
+      }
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "hydraulics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_manning_roughness_canal",
+        "default_manning_roughness_river",
+        "default_manning_roughness_stream",
+        "foam_decay_rate",
+        "froude_rapids_full",
+        "froude_rapids_onset",
+        "max_river_speed_mps",
+        "min_hydraulic_depth_m",
+        "min_monotonic_drop_m",
+        "river_bank_blend_m"
+      ],
+      "properties": {
+        "default_manning_roughness_canal": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.5,
+          "default": 0.015
+        },
+        "default_manning_roughness_river": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.5,
+          "default": 0.035
+        },
+        "default_manning_roughness_stream": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.5,
+          "default": 0.045
+        },
+        "foam_decay_rate": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.35
+        },
+        "froude_rapids_full": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10.0,
+          "default": 1.15
+        },
+        "froude_rapids_onset": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 5.0,
+          "default": 0.45
+        },
+        "max_river_speed_mps": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 100.0,
+          "default": 18.0
+        },
+        "min_hydraulic_depth_m": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 5.0,
+          "default": 0.05
+        },
+        "min_monotonic_drop_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.002
+        },
+        "river_bank_blend_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 200.0,
+          "default": 2.5
+        }
+      }
+    },
+    "intertidal_and_swash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capillary_wet_margin_height_m",
+        "enable_intertidal_swash",
+        "ocean_longshore_drift_mps",
+        "ocean_wave_dir_xy",
+        "swash_period_sec",
+        "swash_retention_min_01",
+        "swash_runup_height_m",
+        "swash_zone_width_m",
+        "tidal_amplitude_m",
+        "tidal_period_sec",
+        "wet_shoreline_decay_exp"
+      ],
+      "properties": {
+        "capillary_wet_margin_height_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 5.0,
+          "default": 0.35
+        },
+        "enable_intertidal_swash": {
+          "type": "boolean",
+          "default": true
+        },
+        "ocean_longshore_drift_mps": {
+          "type": "number",
+          "minimum": -10.0,
+          "maximum": 10.0,
+          "default": 0.45
+        },
+        "ocean_wave_dir_xy": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1.0,
+            "maximum": 1.0
+          },
+          "default": [
+            1.0,
+            0.0
+          ]
+        },
+        "swash_period_sec": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 120.0,
+          "default": 8.5
+        },
+        "swash_retention_min_01": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.45
+        },
+        "swash_runup_height_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.65
+        },
+        "swash_zone_width_m": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 200.0,
+          "default": 6.0
+        },
+        "tidal_amplitude_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 25.0,
+          "default": 1.4
+        },
+        "tidal_period_sec": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 10000000.0,
+          "default": 44714.0
+        },
+        "wet_shoreline_decay_exp": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 8.0,
+          "default": 1.35
+        }
+      }
+    },
+    "lake_basin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lake_circulation_speed_scale",
+        "rim_freeboard_m",
+        "rim_sample_count",
+        "shoreline_blend_default_m"
+      ],
+      "properties": {
+        "lake_circulation_speed_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 5.0,
+          "default": 0.12
+        },
+        "rim_freeboard_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 20.0,
+          "default": 0.05
+        },
+        "rim_sample_count": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 1024,
+          "default": 64
+        },
+        "shoreline_blend_default_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 200.0,
+          "default": 3.0
+        }
+      }
+    },
+    "obstacles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_drag_boulder",
+        "default_drag_bridge_pier",
+        "default_drag_island",
+        "enable_obstacle_wake",
+        "strouhal_number",
+        "wake_foam_gain",
+        "wake_length_scale",
+        "wake_spread_factor"
+      ],
+      "properties": {
+        "default_drag_boulder": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 2.5,
+          "default": 0.95
+        },
+        "default_drag_bridge_pier": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 2.5,
+          "default": 0.72
+        },
+        "default_drag_island": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 2.5,
+          "default": 0.65
+        },
+        "enable_obstacle_wake": {
+          "type": "boolean",
+          "default": true
+        },
+        "strouhal_number": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.2
+        },
+        "wake_foam_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.85
+        },
+        "wake_length_scale": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 50.0,
+          "default": 6.0
+        },
+        "wake_spread_factor": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 10.0,
+          "default": 1.15
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    },
+    "waterfalls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "acoustic_roar_base_db",
+        "acoustic_roar_max_db",
+        "acoustic_roar_power_ref_w",
+        "foam_intensity_gain",
+        "foam_power_ref_w",
+        "mist_base_radius_m",
+        "mist_discharge_ref_m3s",
+        "mist_height_scale",
+        "splash_radius_scale",
+        "waterfall_min_drop_m",
+        "waterfall_min_slope_rad"
+      ],
+      "properties": {
+        "acoustic_roar_base_db": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 110.0,
+          "default": 52.0
+        },
+        "acoustic_roar_max_db": {
+          "type": "number",
+          "minimum": 40.0,
+          "maximum": 140.0,
+          "default": 115.0
+        },
+        "acoustic_roar_power_ref_w": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 100000000.0,
+          "default": 2000.0
+        },
+        "foam_intensity_gain": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10.0,
+          "default": 1.0
+        },
+        "foam_power_ref_w": {
+          "type": "number",
+          "minimum": 100.0,
+          "maximum": 1000000000.0,
+          "default": 180000.0
+        },
+        "mist_base_radius_m": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 100.0,
+          "default": 3.5
+        },
+        "mist_discharge_ref_m3s": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 100000.0,
+          "default": 5.0
+        },
+        "mist_height_scale": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 50.0,
+          "default": 2.1
+        },
+        "splash_radius_scale": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 10.0,
+          "default": 1.35
+        },
+        "waterfall_min_drop_m": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 500.0,
+          "default": 2.0
+        },
+        "waterfall_min_slope_rad": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.55,
+          "default": 0.55
+        }
+      }
+    },
+    "world_bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enable_ocean_coast",
+        "ocean_mean_sea_level_m",
+        "world_origin_xy_m",
+        "world_span_m"
+      ],
+      "properties": {
+        "enable_ocean_coast": {
+          "type": "boolean",
+          "default": true
+        },
+        "ocean_mean_sea_level_m": {
+          "type": "number",
+          "minimum": -100000.0,
+          "maximum": 100000.0,
+          "default": 0.0
+        },
+        "world_origin_xy_m": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -10000000.0,
+            "maximum": 10000000.0
+          },
+          "default": [
+            -512.0,
+            -512.0
+          ]
+        },
+        "world_span_m": {
+          "type": "number",
+          "minimum": 4.0,
+          "maximum": 10000000.0,
+          "default": 1024.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AiAndTactics/ArenaTournament_MaxThroughput",
+  "category": "Packs",
+  "domain": "AiAndTactics",
+  "title": "Arena Tournament — 4,096-Encounter Headless AI Regression Harness",
+  "summary": "High-throughput AI balancing & CI regression bench: 4,096 encounters per batch, 1,200 ticks/encounter at 25 Hz fixed dt, 32 agents/encounter, immediate parallel fan-out, strict dogpile/oscillation/stall checks, and 4,096-entry HTN trace capture.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "arena",
+    "tournament",
+    "benchmark",
+    "regression",
+    "htn",
+    "throughput"
+  ],
+  "overridden_modules": [
+    "AI/HTN/trace_config.json",
+    "AI/HTN/world_state_config.json",
+    "AI/ai_arena_harness_config.json",
+    "AI/archetype_builder_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "high (saturates all cores across 4,096 parallel headless encounters)",
+    "gpu_impact": "negligible",
+    "memory_impact": "medium (~24 MiB for 4,096-entry HTN trace & world-state tables)",
+    "notes": "Use in automated AI balance sweeps to catch stuck agents, dogpiling, and retreat-rally thrashing."
+  }
+}

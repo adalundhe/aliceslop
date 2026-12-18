@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaLab/OpticalBench_VintageDecentered",
+  "category": "Subsystems",
+  "domain": "CinemaLab",
+  "title": "Vintage Decentered Single-Coated Bench Profile",
+  "summary": "Simulates a weathered mid-century vintage cinema prime with single-layer MgF2 amber coating, subtle element decentering coma asymmetry, internal balsam haze, directional cleaning micro-scratches, and mechanical iris blade asymmetry.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "cinema-lab",
+    "optical-bench",
+    "vintage",
+    "decentered",
+    "mtf",
+    "thin-film"
+  ],
+  "overridden_modules": [
+    "Camera/CinemaLab/optical_bench_and_mtf_lab_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "none (offline/on-demand bench profiling)",
+    "memory_impact": "negligible",
+    "notes": "Produces authentic asymmetric off-axis coma, warm single-coat reflection tint, and mild veiling contrast drop."
+  }
+}

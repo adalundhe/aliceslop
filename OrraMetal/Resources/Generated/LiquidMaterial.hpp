@@ -1,6 +1,6 @@
 #pragma once
 // Compiled LiquidMaterial.orr  ef2807ce4fa13f44277c90387668354203e6fb0cb90e4c9dd6a0b0f93826d696
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::LiquidMaterial {
 struct Data {
     uint32_t law;

@@ -1,9 +1,9 @@
 // Synthetic post-solve contacts exercise dispatch, publication and
 // motion accounting independently of the world solver.
-#include "Exchange.hpp"
-#include "Physics/Driven.hpp"
-#include "Physics/Environmental.hpp"
-#include "Physics/Transfer.hpp"
+#include "Game/Combat/Exchange.hpp"
+#include "Game/Physics/Driven.hpp"
+#include "Game/Physics/Environmental.hpp"
+#include "Game/Physics/Transfer.hpp"
 #include <limits>
 #include <source_location>
 #include <string>

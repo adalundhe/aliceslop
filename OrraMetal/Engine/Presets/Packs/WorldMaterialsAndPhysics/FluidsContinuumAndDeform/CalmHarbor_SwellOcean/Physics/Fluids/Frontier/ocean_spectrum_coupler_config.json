@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "fft_dim": 256,
+  "cascade_count": 2,
+  "wind_speed_mps": 4.5,
+  "fetch_m": 25000.0,
+  "jonswap_gamma": 2.2,
+  "swell_alignment": 6.5,
+  "swell_bias": 0.65,
+  "choppiness_lambda": 0.55,
+  "ref_water_depth_m": 18.0,
+  "spectrum_scale": 0.65,
+  "damp_short_waves_m": 0.08,
+  "foam_jacobian_break": 0.15,
+  "foam_jacobian_full": -0.25,
+  "shoal_break_strength": 0.25
+}

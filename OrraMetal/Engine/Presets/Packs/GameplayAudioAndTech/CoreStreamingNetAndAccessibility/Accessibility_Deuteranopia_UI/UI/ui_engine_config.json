@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "default_accessibility_scale": 1.15,
+  "default_appearance": {
+    "fill_color": [
+      0.06,
+      0.09,
+      0.15,
+      0.96
+    ],
+    "border_color": [
+      0.34,
+      0.71,
+      0.91,
+      0.95
+    ],
+    "focused_border_color": [
+      0.95,
+      0.77,
+      0.06,
+      1.0
+    ],
+    "text_color": [
+      0.98,
+      0.99,
+      1.0,
+      1.0
+    ],
+    "border_width_px": 2.5,
+    "focused_border_width_px": 4.5,
+    "font_size_px": 24.0
+  }
+}

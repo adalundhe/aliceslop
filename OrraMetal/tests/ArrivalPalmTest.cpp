@@ -1,4 +1,4 @@
-#include "Combat/ArrivalPalm.hpp"
+#include "Game/Combat/ArrivalPalm.hpp"
 #include <cmath>
 #include <limits>
 #include <numbers>

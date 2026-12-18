@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "backup_ring_count": 3,
+  "write_chunk_bytes": 262144,
+  "require_full_fsync": true,
+  "require_hmac_verification": true,
+  "verify_backup_on_rotate": true,
+  "enable_hardware_sha256": true,
+  "allow_legacy_unauthenticated": false
+}

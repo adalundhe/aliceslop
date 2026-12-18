@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "grid_dim_x": 96,
+  "grid_dim_y": 96,
+  "grid_dim_z": 96,
+  "grid_dx_m": 0.04,
+  "substep_dt_s": 0.0008,
+  "substeps_per_frame": 6,
+  "max_particles": 131072,
+  "boundary_friction": 0.5,
+  "snow_critical_compression": 0.022,
+  "snow_critical_stretch": 0.0068,
+  "snow_hardening": 12.5,
+  "granular_friction_deg": 36.0,
+  "granular_cohesion_strain": 0.0065,
+  "liquid_viscosity_pa_s": 0.14
+}

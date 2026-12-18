@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 0.0,
+    "ambient_temp_k": 345.0,
+    "relative_humidity_01": 0.18,
+    "wind_speed_mps": 3.5
+  },
+  "rates": {
+    "oxidation_tau_hours": 18.0,
+    "oxidation_max_thickness_um": 360.0,
+    "char_onset_temp_k": 470.0,
+    "char_full_temp_k": 720.0,
+    "soot_max_thickness_mm": 8.5
+  }
+}

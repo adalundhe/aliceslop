@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaLightingFrontier/ILM_StageCraft_LedVolume",
+  "category": "Subsystems",
+  "domain": "CinemaLightingFrontier",
+  "title": "ILM StageCraft 270-Degree LED Volume & Chicken-Coop Ceiling",
+  "summary": "Virtual-production curved 270-degree HDR LED stage volume with camera-tracked inner frustum, independent outer ambient wall, overhead chicken-coop softbox ceiling, virtual gaffer cards, 2D Hierarchical Warp-MIP importance sampling, and SMD pixel-pitch moire and off-axis shift simulation.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "cinema-lighting",
+    "stagecraft",
+    "led-volume",
+    "virtual-production",
+    "icvfx",
+    "warp-mip"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/CinemaFrontier/hero_look_dev_optics_config.json",
+    "Render/Lighting/CinemaFrontier/stage_craft_led_volume_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (<0.15 ms M5 Max for dome composite, 9-level warp-MIP pyramid & importance sampling)",
+    "memory_impact": "low (~1.0 MiB RG11B10F dome + ceiling + inner frustum + R32F warp-MIP)",
+    "notes": "Decouples camera-visible virtual-set inner frustum from outer gaffer lighting dome for true virtual-production DP control."
+  }
+}

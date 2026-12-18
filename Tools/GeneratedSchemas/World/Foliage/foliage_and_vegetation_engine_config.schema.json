@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/Foliage/foliage_and_vegetation_engine_config.schema.json",
+  "title": "FoliageAndVegetationConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/Foliage/foliage_and_vegetation_engine_config.json (source: OrraMetal/Engine/World/Foliage/FoliageAndVegetationEngine.hpp:213)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "botanical_sss",
+    "budgets",
+    "deterministic_seed",
+    "enabled",
+    "fire_propagation",
+    "lod_and_impostor",
+    "schema_version",
+    "strict_zero_alloc_steady_state",
+    "trample_and_blast",
+    "wind_and_snow"
+  ],
+  "properties": {
+    "botanical_sss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backlit_gain",
+        "backlit_lobe_power",
+        "char_darkening_max",
+        "chlorophyll_absorption_b_per_mm",
+        "chlorophyll_absorption_g_per_mm",
+        "chlorophyll_absorption_r_per_mm",
+        "wetness_specular_scale"
+      ],
+      "properties": {
+        "backlit_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 1.15
+        },
+        "backlit_lobe_power": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 64.0,
+          "default": 4.0
+        },
+        "char_darkening_max": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.88
+        },
+        "chlorophyll_absorption_b_per_mm": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 5.2
+        },
+        "chlorophyll_absorption_g_per_mm": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.85
+        },
+        "chlorophyll_absorption_r_per_mm": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 3.2
+        },
+        "wetness_specular_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.85
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_collider_budget",
+        "max_evaluated_vertices",
+        "max_foliage_instances",
+        "max_pivot_nodes",
+        "max_trample_stampers",
+        "max_vram_budget_bytes",
+        "trample_grid_dim",
+        "wind_harmonic_octaves"
+      ],
+      "properties": {
+        "max_collider_budget": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1024
+        },
+        "max_evaluated_vertices": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32768
+        },
+        "max_foliage_instances": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16384
+        },
+        "max_pivot_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        },
+        "max_trample_stampers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "max_vram_budget_bytes": {
+          "type": "integer",
+          "minimum": 65536,
+          "default": 10485760
+        },
+        "trample_grid_dim": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 4096,
+          "default": 128
+        },
+        "wind_harmonic_octaves": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16,
+          "default": 4
+        }
+      }
+    },
+    "deterministic_seed": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 20260402
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "fire_propagation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ambient_temp_k",
+        "combustion_temp_k",
+        "cooling_rate_per_s",
+        "fuel_burn_rate_per_s",
+        "heat_release_rate_k_per_s",
+        "ignition_temp_k",
+        "moisture_extinction_01",
+        "rain_quench_scale",
+        "spread_rate_mps",
+        "wind_slope_coeff"
+      ],
+      "properties": {
+        "ambient_temp_k": {
+          "type": "number",
+          "minimum": 150.0,
+          "maximum": 380.0,
+          "default": 293.15
+        },
+        "combustion_temp_k": {
+          "type": "number",
+          "minimum": 300.0,
+          "default": 1150.0
+        },
+        "cooling_rate_per_s": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.45
+        },
+        "fuel_burn_rate_per_s": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.22
+        },
+        "heat_release_rate_k_per_s": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 650.0
+        },
+        "ignition_temp_k": {
+          "type": "number",
+          "minimum": 250.0,
+          "default": 570.0
+        },
+        "moisture_extinction_01": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.45
+        },
+        "rain_quench_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.08
+        },
+        "spread_rate_mps": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 1.8
+        },
+        "wind_slope_coeff": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.35
+        }
+      }
+    },
+    "lod_and_impostor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cull_distance_m",
+        "cull_fade_width_m",
+        "impostor_full_distance_m",
+        "impostor_start_distance_m"
+      ],
+      "properties": {
+        "cull_distance_m": {
+          "type": "number",
+          "minimum": 2.0,
+          "default": 220.0
+        },
+        "cull_fade_width_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "default": 20.0
+        },
+        "impostor_full_distance_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 75.0
+        },
+        "impostor_start_distance_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 45.0
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    },
+    "trample_and_blast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blast_flattening_gain",
+        "grid_span_m",
+        "permanent_crush_fraction",
+        "spring_damping_c",
+        "spring_stiffness_k"
+      ],
+      "properties": {
+        "blast_flattening_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.25
+        },
+        "grid_span_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 64.0
+        },
+        "permanent_crush_fraction": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.35
+        },
+        "spring_damping_c": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 4.2
+        },
+        "spring_stiffness_k": {
+          "type": "number",
+          "minimum": 0.01,
+          "default": 6.0
+        }
+      }
+    },
+    "wind_and_snow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gust_frequency_hz",
+        "gust_strength",
+        "leaf_flutter_amp_rad",
+        "leaf_flutter_freq_hz",
+        "snow_droop_stiffness_scale",
+        "snow_gravity_mps2",
+        "snow_max_droop_rad",
+        "vortex_pull_scale",
+        "wind_drag_scale"
+      ],
+      "properties": {
+        "gust_frequency_hz": {
+          "type": "number",
+          "minimum": 0.01,
+          "default": 0.65
+        },
+        "gust_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.45
+        },
+        "leaf_flutter_amp_rad": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.5,
+          "default": 0.06
+        },
+        "leaf_flutter_freq_hz": {
+          "type": "number",
+          "minimum": 0.05,
+          "default": 4.5
+        },
+        "snow_droop_stiffness_scale": {
+          "type": "number",
+          "minimum": 0.01,
+          "default": 1.0
+        },
+        "snow_gravity_mps2": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 9.80665
+        },
+        "snow_max_droop_rad": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.55,
+          "default": 1.15
+        },
+        "vortex_pull_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 1.2
+        },
+        "wind_drag_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.72
+        }
+      }
+    }
+  }
+}

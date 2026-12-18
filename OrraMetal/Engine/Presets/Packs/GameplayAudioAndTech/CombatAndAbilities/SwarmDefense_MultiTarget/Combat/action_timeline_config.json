@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "default_sweep_substeps": 6,
+  "default_input_buffer_sec": 0.2,
+  "default_max_stride_stretch": 1.65,
+  "default_max_warp_yaw_rate_rad_s": 16.0,
+  "default_max_warp_distance_cm": 320.0,
+  "max_swing_immunity_entries": 64,
+  "max_swept_hits_per_step": 128
+}

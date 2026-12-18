@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_relocatable_heap_bytes": 268435456,
+  "default_stream_block_bytes": 262144
+}

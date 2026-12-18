@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "edr_headroom": 1.0,
+    "output_display_p3": true
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_simultaneous_attacks": 3,
+  "max_agents_per_encounter": 24
+}

@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/world_partition_config.schema.json",
+  "title": "WorldPartitionConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/world_partition_config.json (source: OrraMetal/Engine/World/WorldPartition.hpp:197)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cell_size_m",
+    "dynamic_reserve_mb",
+    "gi_bounces",
+    "gi_bytes_per_probe",
+    "gi_cascade0_brick_budget_bytes",
+    "gi_probe_height_layers",
+    "gi_probe_pitch_cm",
+    "gi_rays_per_probe",
+    "grid_cells_x",
+    "grid_cells_y",
+    "hlod_base_switch_dist_cm",
+    "hlod_cross_fade_margin_cm",
+    "hlod_max_levels",
+    "hlod_target_triangle_ratio",
+    "lod_screen_error_scale",
+    "max_traversal_speed_mps",
+    "max_triangles_per_cluster",
+    "min_occluder_area_cm2",
+    "rings",
+    "schema_version",
+    "total_io_budget_mb_per_sec",
+    "total_memory_budget_mb",
+    "warning_utilization_threshold",
+    "world_origin_cm"
+  ],
+  "properties": {
+    "cell_size_m": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 8192,
+      "default": 1024
+    },
+    "dynamic_reserve_mb": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4096.0,
+      "default": 32.0
+    },
+    "gi_bounces": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 2
+    },
+    "gi_bytes_per_probe": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1024,
+      "default": 24
+    },
+    "gi_cascade0_brick_budget_bytes": {
+      "type": "integer",
+      "minimum": 16384,
+      "maximum": 536870912,
+      "default": 262144
+    },
+    "gi_probe_height_layers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 4
+    },
+    "gi_probe_pitch_cm": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 10000.0,
+      "default": 3200.0
+    },
+    "gi_rays_per_probe": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 512,
+      "default": 64
+    },
+    "grid_cells_x": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 8
+    },
+    "grid_cells_y": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 8
+    },
+    "hlod_base_switch_dist_cm": {
+      "type": "number",
+      "minimum": 1000.0,
+      "maximum": 10000000.0,
+      "default": 90000.0
+    },
+    "hlod_cross_fade_margin_cm": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 1000000.0,
+      "default": 8000.0
+    },
+    "hlod_max_levels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "default": 3
+    },
+    "hlod_target_triangle_ratio": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.95,
+      "default": 0.22
+    },
+    "lod_screen_error_scale": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 200.0,
+      "default": 14.0
+    },
+    "max_traversal_speed_mps": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "default": 24.0
+    },
+    "max_triangles_per_cluster": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 512
+    },
+    "min_occluder_area_cm2": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 10000000000.0,
+      "default": 40000.0
+    },
+    "rings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "far",
+        "mid",
+        "near",
+        "vista"
+      ],
+      "properties": {
+        "far": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "io_budget_mb_per_sec",
+            "lod_level",
+            "memory_budget_mb",
+            "radius_cells"
+          ],
+          "properties": {
+            "io_budget_mb_per_sec": {
+              "type": "number",
+              "default": 32.0
+            },
+            "lod_level": {
+              "type": "integer",
+              "default": 2
+            },
+            "memory_budget_mb": {
+              "type": "number",
+              "default": 56.0
+            },
+            "radius_cells": {
+              "type": "integer",
+              "default": 3
+            }
+          }
+        },
+        "mid": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "io_budget_mb_per_sec",
+            "lod_level",
+            "memory_budget_mb",
+            "radius_cells"
+          ],
+          "properties": {
+            "io_budget_mb_per_sec": {
+              "type": "number",
+              "default": 64.0
+            },
+            "lod_level": {
+              "type": "integer",
+              "default": 1
+            },
+            "memory_budget_mb": {
+              "type": "number",
+              "default": 104.0
+            },
+            "radius_cells": {
+              "type": "integer",
+              "default": 2
+            }
+          }
+        },
+        "near": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "io_budget_mb_per_sec",
+            "lod_level",
+            "memory_budget_mb",
+            "radius_cells"
+          ],
+          "properties": {
+            "io_budget_mb_per_sec": {
+              "type": "number",
+              "default": 144.0
+            },
+            "lod_level": {
+              "type": "integer",
+              "default": 0
+            },
+            "memory_budget_mb": {
+              "type": "number",
+              "default": 192.0
+            },
+            "radius_cells": {
+              "type": "integer",
+              "default": 1
+            }
+          }
+        },
+        "vista": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "io_budget_mb_per_sec",
+            "lod_level",
+            "memory_budget_mb",
+            "radius_cells"
+          ],
+          "properties": {
+            "io_budget_mb_per_sec": {
+              "type": "number",
+              "default": 16.0
+            },
+            "lod_level": {
+              "type": "integer",
+              "default": 3
+            },
+            "memory_budget_mb": {
+              "type": "number",
+              "default": 32.0
+            },
+            "radius_cells": {
+              "type": "integer",
+              "default": 4
+            }
+          }
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "total_io_budget_mb_per_sec": {
+      "type": "number",
+      "minimum": 8.0,
+      "maximum": 65536.0,
+      "default": 256.0
+    },
+    "total_memory_budget_mb": {
+      "type": "number",
+      "minimum": 8.0,
+      "maximum": 65536.0,
+      "default": 384.0
+    },
+    "warning_utilization_threshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "world_origin_cm": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -100000000.0,
+        "maximum": 100000000.0
+      },
+      "default": [
+        -409600.0,
+        -409600.0,
+        0.0
+      ]
+    }
+  }
+}

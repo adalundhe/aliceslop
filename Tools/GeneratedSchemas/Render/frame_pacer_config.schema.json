@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/frame_pacer_config.schema.json",
+  "title": "FramePacerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/frame_pacer_config.json (source: OrraMetal/Engine/Render/FramePacer.hpp:105)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capture_fps",
+    "enable_vsync_phase_lock",
+    "frame_history_window",
+    "max_dt_sec",
+    "max_fps",
+    "min_fps",
+    "mode",
+    "schema_version",
+    "spin_tail_us",
+    "target_fps"
+  ],
+  "properties": {
+    "capture_fps": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 240.0,
+      "default": 60.0
+    },
+    "enable_vsync_phase_lock": {
+      "type": "boolean",
+      "default": true
+    },
+    "frame_history_window": {
+      "type": "integer",
+      "default": 120
+    },
+    "max_dt_sec": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 1.0,
+      "default": 0.05
+    },
+    "max_fps": {
+      "type": "number",
+      "minimum": 15.0,
+      "maximum": 240.0,
+      "default": 120.0
+    },
+    "min_fps": {
+      "type": "number",
+      "minimum": 15.0,
+      "maximum": 240.0,
+      "default": 30.0
+    },
+    "mode": {
+      "type": "string",
+      "minLength": 1,
+      "default": "FixedLock"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "spin_tail_us": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2000.0,
+      "default": 150.0
+    },
+    "target_fps": {
+      "type": "number",
+      "minimum": 15.0,
+      "maximum": 240.0,
+      "default": 60.0
+    }
+  }
+}

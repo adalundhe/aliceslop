@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "fluid_density_kg_m3": 1026.0,
+  "normal_drag_coeff": 1.65,
+  "suction_drag_coeff": 0.85,
+  "added_mass_coeff": 0.9,
+  "angular_drag_coeff": 0.75
+}

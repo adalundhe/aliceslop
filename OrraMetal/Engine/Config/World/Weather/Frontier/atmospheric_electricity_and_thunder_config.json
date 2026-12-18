@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "deterministic_seed": 1337007,
+  "strict_zero_alloc_steady_state": true,
+  "budgets": {
+    "charge_grid_dim_x": 32,
+    "charge_grid_dim_y": 32,
+    "charge_grid_dim_z": 16,
+    "max_conductors": 256,
+    "max_active_bolts": 32,
+    "max_segments_per_bolt": 128,
+    "max_total_segments": 4096,
+    "max_corona_events": 128,
+    "max_acoustic_waves": 2048,
+    "max_acoustic_echoes": 4,
+    "max_listener_batch": 256,
+    "max_vram_budget_bytes": 6291456
+  },
+  "world_bounds": {
+    "world_min_m": [-2000.0, -2000.0, 0.0],
+    "world_max_m": [2000.0, 2000.0, 6000.0],
+    "ground_plane_z_m": 0.0
+  },
+  "cloud_tripole": {
+    "upper_pos_charge_c": 40.0,
+    "main_neg_charge_c": -40.0,
+    "lower_pos_charge_c": 4.0,
+    "upper_pos_alt_m": 9000.0,
+    "main_neg_alt_m": 4500.0,
+    "lower_pos_alt_m": 2000.0,
+    "charge_core_radius_m": 850.0,
+    "charge_buildup_rate_c_per_s": 2.5,
+    "charge_discharge_fraction": 0.65
+  },
+  "breakdown_and_corona": {
+    "dry_breakdown_kv_per_m": 3000.0,
+    "runaway_breakdown_kv_per_m": 320.0,
+    "corona_threshold_kv_per_m": 30.0,
+    "conductor_ref_height_m": 5.0,
+    "conductor_ref_grounding_ohm": 100.0,
+    "corona_hum_min_hz": 120.0,
+    "corona_hum_max_hz": 1800.0,
+    "corona_warning_min_sec": 0.5,
+    "corona_warning_max_sec": 3.0,
+    "dielectric_breakdown_eta": 2.2,
+    "max_branch_depth": 3,
+    "branch_probability": 0.28,
+    "leader_step_length_m": 90.0
+  },
+  "return_stroke": {
+    "neg_cg_nominal_current_ka": 30.0,
+    "pos_cg_superbolt_current_ka": 180.0,
+    "intra_cloud_current_ka": 20.0,
+    "anvil_crawler_current_ka": 28.0,
+    "dry_lightning_current_ka": 35.0,
+    "channel_peak_temp_k": 30000.0,
+    "min_return_strokes": 1,
+    "max_return_strokes": 6,
+    "inter_stroke_delay_sec": 0.05,
+    "bruce_golde_alpha_per_s": 65.0,
+    "bruce_golde_beta_per_s": 900.0,
+    "restrike_amplitude_decay": 0.72,
+    "bolt_visual_lifetime_sec": 0.65,
+    "plasma_cct_min_k": 12000.0,
+    "plasma_cct_max_k": 25000.0,
+    "dry_lightning_ignition_boost": 2.5
+  },
+  "thunder_acoustics": {
+    "ambient_temp_k": 288.15,
+    "ambient_pressure_pa": 101325.0,
+    "relative_humidity_01": 0.70,
+    "dominant_crack_freq_hz": 2200.0,
+    "low_pass_rumble_cutoff_hz": 95.0,
+    "n_wave_base_duration_sec": 0.08,
+    "crack_dispersion_range_m": 450.0,
+    "terrain_echo_delay_sec": 0.45,
+    "terrain_echo_attenuation": 0.42,
+    "wave_max_age_sec": 45.0
+  }
+}

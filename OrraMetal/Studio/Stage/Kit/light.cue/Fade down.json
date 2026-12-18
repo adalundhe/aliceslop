@@ -1,0 +1,13 @@
+{
+  "kind": "light.cue",
+  "name": "Fade down",
+  "values": {
+    "upFadeSec": 1.5,
+    "downFadeSec": 1.5,
+    "targets": [
+      {
+        "targetDimmer01": 0.3
+      }
+    ]
+  }
+}

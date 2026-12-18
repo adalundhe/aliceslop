@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "max_reflection_bounces": 7,
+  "reflection_ray_count": 80,
+  "max_early_taps": 32,
+  "max_portal_hops": 6,
+  "max_ray_distance_m": 180.0,
+  "min_tap_delay_delta_ms": 0.9,
+  "default_room_volume_m3": 3400.0,
+  "default_wet_gain_scale": 0.72,
+  "min_rt60_sec": 0.65,
+  "max_rt60_sec": 5.5,
+  "air_humidity_01": 0.72
+}

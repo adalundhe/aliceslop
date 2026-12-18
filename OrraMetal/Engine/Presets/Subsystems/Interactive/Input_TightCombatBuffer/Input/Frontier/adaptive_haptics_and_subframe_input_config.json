@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "initial_event_queue_capacity": 4096,
+  "expected_polling_rate_hz": 8000,
+  "max_prediction_horizon_ms": 6.0,
+  "cursor_kalman_measurement_noise": 0.2,
+  "gyro_kalman_measurement_noise": 0.05,
+  "trigger_max_force_newtons": 16.0,
+  "haptic_max_active_impulses": 64,
+  "haptic_soft_clip_gain": 1.4,
+  "hold_toggle_debounce_ms": 22.0
+}

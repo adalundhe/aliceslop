@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_working_space": "arri_wide_gamut4",
+  "default_adaptation_method": "cat16",
+  "enable_aces_rgc": true
+}

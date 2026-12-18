@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CameraTracksAndFollow/DeathStranding2_VistaPullback_OneShot",
+  "category": "Subsystems/CameraTracksAndFollow",
+  "title": "Death Stranding 2 — Monumental Vista Pullback & One-Shot",
+  "summary": "Sweeping ridge-crest crane vista pullback that widens focal length from 35mm to 21mm with musical cue emission, heavy carried-mass stride sway coupling, and majestic 2.0s C2 quintic one-shot cutscene bridges.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "camera-tracks",
+    "vista-pullback",
+    "one-shot",
+    "carried-mass",
+    "crane-jib",
+    "cinematic"
+  ],
+  "target_hardware": "Apple Silicon (M1-M5 Max)",
+  "memory_budget_note": "0 B unattached; < 24 KiB attached with 128 spline knots & 64 spatial zones (0 steady-state allocs)",
+  "frame_budget_note": "< 3.0 us/frame full track + smart follow + zone stack on Apple M5 Max",
+  "overridden_modules": [
+    "Camera/TracksAndFollow/camera_track_system_config.json",
+    "Camera/TracksAndFollow/camera_zones_and_one_shot_director_config.json",
+    "Camera/TracksAndFollow/smart_follow_and_framing_config.json"
+  ]
+}

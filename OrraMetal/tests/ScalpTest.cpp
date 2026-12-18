@@ -1,4 +1,4 @@
-#include "NellScalp.h"
+#include "Game/Characters/Nell/NellScalp.h"
 #include <cstdio>
 #include <stdexcept>
 

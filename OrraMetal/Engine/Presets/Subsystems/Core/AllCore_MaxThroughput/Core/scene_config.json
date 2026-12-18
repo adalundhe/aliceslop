@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "initial_mesh_vertex_capacity": 4096,
+  "initial_mesh_index_capacity": 12288
+}

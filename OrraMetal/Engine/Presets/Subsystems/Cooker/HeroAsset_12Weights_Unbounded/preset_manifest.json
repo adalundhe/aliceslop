@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Cooker/HeroAsset_12Weights_Unbounded",
+  "category": "Subsystems",
+  "domain": "Cooker",
+  "title": "Hero Asset 12-Weight Unbounded Cooker",
+  "summary": "Unbounded hero-character cooking preset admitting 12 skin bone influences across AssetValidator and MeshProcessor, 64-byte SIMD section alignment, 48-vertex convex hulls, and elevated skin-seam QEM preservation.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "cooker",
+    "hero-asset",
+    "12-weights",
+    "unbounded",
+    "meshlets"
+  ],
+  "overridden_modules": [
+    "Cooker/asset_cooker_config.json",
+    "Cooker/asset_validator_config.json",
+    "Geometry/collider_fitter_config.json",
+    "Geometry/mesh_processor_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium at cook time (richer QEM & 48-vertex QuickHull)",
+    "gpu_impact": "none (offline cook)",
+    "memory_impact": "medium at cook time (unbounded asset/meshlet/vertex budgets)",
+    "notes": "Pairs with Rigging/HeroAnatomical_12Weights_400Bones while preserving strict OSL shader rejection."
+  }
+}

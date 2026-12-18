@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "half_res_mode": true,
+  "enable_hardware_rt": false,
+  "max_ssr_steps": 20,
+  "atrous_iterations": 1,
+  "max_rt_materials": 256,
+  "roughness_cutoff": 0.4,
+  "max_ray_dist_cm": 2800.0
+}

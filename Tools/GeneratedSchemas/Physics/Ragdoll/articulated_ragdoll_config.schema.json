@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Ragdoll/articulated_ragdoll_config.schema.json",
+  "title": "ArticulatedRagdollConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Ragdoll/articulated_ragdoll_config.json (source: OrraMetal/Engine/Physics/Ragdoll/ArticulatedRagdoll.hpp:40)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "active_balance_gain",
+    "motor_decay_rate",
+    "recoil_max_pos_cm",
+    "recoil_max_rot_rad",
+    "recoil_parent_propagation_decay",
+    "recoil_pos_damping",
+    "recoil_pos_stiffness",
+    "recoil_rot_damping",
+    "recoil_rot_stiffness",
+    "recovery_duration_s",
+    "schema_version",
+    "settle_ang_threshold_rad_s",
+    "settle_duration_required_s",
+    "settle_lin_threshold_mps"
+  ],
+  "properties": {
+    "active_balance_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0
+    },
+    "motor_decay_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 2.0
+    },
+    "recoil_max_pos_cm": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "default": 12.0
+    },
+    "recoil_max_rot_rad": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 3.14159265,
+      "default": 0.65
+    },
+    "recoil_parent_propagation_decay": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.55
+    },
+    "recoil_pos_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 20.0
+    },
+    "recoil_pos_stiffness": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10000.0,
+      "default": 140.0
+    },
+    "recoil_rot_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 22.0
+    },
+    "recoil_rot_stiffness": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10000.0,
+      "default": 160.0
+    },
+    "recovery_duration_s": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0,
+      "default": 0.45
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "settle_ang_threshold_rad_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.35
+    },
+    "settle_duration_required_s": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 30.0,
+      "default": 0.25
+    },
+    "settle_lin_threshold_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.15
+    }
+  }
+}

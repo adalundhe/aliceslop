@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AiAndTactics/StealthPredator_SmellAndHearing",
+  "category": "Packs",
+  "domain": "AiAndTactics",
+  "title": "Stealth Predator — Scent Plume & Acoustic Tracking",
+  "summary": "Relentless nocturnal tracker: 4,096 lingering scent puffs (slow 0.025/s decay, 0.85 upwind anemotaxis), ultra-sensitive 0.5 dB hearing SNR, dominant smell (2.1x) & hearing (1.85x) Bayesian cortex fusion, extended 10 s search loops, and persistent acoustic influence maps.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "predator",
+    "smell",
+    "hearing",
+    "stealth",
+    "tracking",
+    "senses"
+  ],
+  "overridden_modules": [
+    "AI/Senses/hearing_sense_config.json",
+    "AI/Senses/sensory_cortex_config.json",
+    "AI/Senses/smell_sense_config.json",
+    "AI/influence_map_config.json",
+    "AI/perception_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (4,096 scent puffs & boosted cross-modal sensory fusion)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (~4 MiB for 4,096 scent puff slots)",
+    "notes": "Forces players to manage wind direction, blood trails, and footstep loudness even in pitch darkness."
+  }
+}

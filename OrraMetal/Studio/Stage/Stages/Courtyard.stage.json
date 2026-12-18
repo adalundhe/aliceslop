@@ -1,0 +1,32 @@
+{
+  "stage": 1,
+  "seconds": 12,
+  "rate": 30,
+  "items": [
+    { "id": "walk", "kind": "people.path", "name": "Round", "values": { "mode": "LinearOneShot", "waypoints": [
+      { "posCm": [0, 0, 0] },
+      { "posCm": [500, 0, 0], "dwellSec": 1, "gesture": "IdleScan", "emitSignalHash": "corner" },
+      { "posCm": [500, 400, 0], "gait": "BriskWalk" } ] } },
+    { "id": "post", "kind": "people.mark", "name": "Post", "values": { "posCm": [900, 400, 0], "facingYawRad": 3.14, "posture": "Crouched", "gesture": "GuardPost" } },
+    { "id": "guard", "kind": "people.actor", "name": "Guard", "values": { "posCm": [-100, 0, 0], "initialPathHash": "walk" } },
+    { "id": "second", "kind": "people.actor", "name": "Second", "values": { "posCm": [1000, -200, 0], "yawRad": 3.14 } },
+    { "id": "send", "kind": "people.rule", "name": "Send the second", "values": { "maxFireCount": 1,
+      "conditions": [ { "kind": "ScriptedSignal", "targetHash": "corner" } ],
+      "actions": [ { "kind": "MoveToBlockingMark", "targetActorId": "second", "targetHash": "post", "paramInt0": "Walk" } ] } },
+    { "id": "crate", "kind": "world.object", "name": "Crate", "values": { "file": "OrraMetal/Studio/Stage/Models/Crate.glb", "positionCm": [700, 480, 0], "rotation": [0, 0, 0.2588, 0.9659] } },
+    { "id": "stack", "kind": "world.object", "name": "Stack", "values": { "file": "OrraMetal/Studio/Stage/Models/Crate.glb", "positionCm": [250, 250, 0], "scale": [0.6, 0.6, 1.5] } },
+    { "id": "watcher", "kind": "figure.body", "name": "Watcher", "values": { "standsCm": [700, 560, 0], "yawRad": -1.5708 } },
+    { "id": "stand", "kind": "figure.pose", "name": "Stand", "values": { "figure": "watcher", "seconds": 0, "leftFootContact": true, "rightFootContact": true } },
+    { "id": "lean", "kind": "figure.pose", "name": "Lean on the crate", "values": { "figure": "watcher", "seconds": 8, "leftFootContact": true, "rightFootContact": true, "goals": [ { "bone": "R_hand", "targetPos": [690, 505, 104], "active": true } ] } },
+    { "id": "hold", "kind": "figure.pose", "name": "Hold", "values": { "figure": "watcher", "seconds": 12, "leftFootContact": true, "rightFootContact": true, "goals": [ { "bone": "R_hand", "targetPos": [690, 505, 104], "active": true } ] } },
+    { "id": "hole", "kind": "world.terrain", "name": "Shell hole", "values": { "shape": "SdfShapeCrater", "atCm": [120, -260, 0], "radiusCm": 130, "depthCm": 60, "rimHeightCm": 14, "rimWidthCm": 50 } },
+    { "id": "rail", "kind": "camera.rail", "name": "Dolly", "values": { "knots": [
+      { "positionCm": [-200, -500, 170] }, { "positionCm": [300, -560, 170] }, { "positionCm": [800, -500, 170] } ] } },
+    { "id": "camera", "kind": "camera.camera", "name": "A camera", "values": { "rail": "rail", "speedCmPerSec": 80, "subject": "guard" } },
+    { "id": "key", "kind": "light.light", "name": "Key", "values": { "rigKind": "RembrandtKeyFollow", "groupId": "Key", "baseLuminousFluxLm": 9000, "baseColorTemperatureK": 3200 } },
+    { "id": "lantern", "kind": "light.light", "name": "Lantern", "values": { "rigKind": "StaticFixture", "groupId": "Practicals", "basePositionCm": [900, 400, 260], "baseAimTargetCm": [900, 400, 0], "baseColorTemperatureK": 2200, "baseIntensityScalar": 0.4 } },
+    { "id": "down", "kind": "light.cue", "name": "Key down", "values": { "upFadeSec": 1.5, "downFadeSec": 1.5, "targets": [ { "rigId": "key", "targetDimmer01": 0.3, "targetCctK": 2600 } ] } },
+    { "id": "lit", "kind": "light.rule", "name": "Drop the key", "values": { "kind": "OnNamedEvent", "eventOrCueId": "post", "action": "FireDmxCue", "actionCueId": "down" } },
+    { "id": "swell", "kind": "show.rule", "name": "Swell on arrival", "values": { "eventKind": "OnNpcBlockingMark", "sourceId": "post", "actionType": "ParamEnvelope", "targetParam": "MusicIntensity01", "targetValue": 0.9, "attackSec": 0.4, "holdSec": 1.5, "releaseSec": 1.5 } }
+  ]
+}

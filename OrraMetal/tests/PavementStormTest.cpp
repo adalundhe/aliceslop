@@ -1,5 +1,5 @@
-#include "City.hpp"
-#include "Physics/StreetFilm.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Physics/StreetFilm.hpp"
 #include <cstdio>
 #include <cstring>
 #include <string_view>

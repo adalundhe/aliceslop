@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/AI/AcousticTripwire_100Byte",
+  "category": "Subsystems",
+  "domain": "AI",
+  "title": "Acoustic-Tripwire 100-Byte Stealth AI",
+  "summary": "Ultra-lean sound-driven patrol perception with 1.0 dB SNR hearing sensitivity, razor-tight diffraction localization, low LOS raycast budget, and persistent acoustic influence maps.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "stealth",
+    "acoustic",
+    "lean",
+    "tripwire"
+  ],
+  "overridden_modules": [
+    "AI/Senses/hearing_sense_config.json",
+    "AI/Senses/sensory_common_config.json",
+    "AI/Senses/sensory_cortex_config.json",
+    "AI/influence_map_config.json",
+    "AI/perception_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low (32 LOS rays/tick, compact 256-entity pools)",
+    "gpu_impact": "negligible",
+    "memory_impact": "very low (compact observation rings and 2-belief cortex)",
+    "notes": "Ideal for blind/darkness stealth encounters or low-overhead sentry garrisons."
+  }
+}

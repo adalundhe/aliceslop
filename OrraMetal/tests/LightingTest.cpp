@@ -1,5 +1,5 @@
-#include "Lighting/Transport.h"
-#include "Lighting/Daylight.hpp"
+#include "Game/Lighting/Transport.h"
+#include "Game/Lighting/Daylight.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

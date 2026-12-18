@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "max_paths": 512,
+  "max_blocking_marks": 512,
+  "max_actors": 2048,
+  "default_arrival_radius_cm": 45.0,
+  "gait_speed_walk_cmps": 135.0,
+  "env_cost_shelter_weight": 2.4,
+  "parallel_min_actors": 32
+}

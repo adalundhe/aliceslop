@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "micro_amp_cm": 11.0,
+  "micro_wavelength_cm": 140.0,
+  "target_pixel_error": 1.1,
+  "max_tess_factor": 24.0
+}

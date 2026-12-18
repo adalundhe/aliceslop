@@ -1,7 +1,7 @@
 // Link as for DoveTest and RatTest. These are observer inputs, not
 // locomotion traces. All admissions require real streamed supports.
-#include "DovePose.hpp"
-#include "RatPose.hpp"
+#include "Game/Wildlife/DovePose.hpp"
+#include "Game/Wildlife/RatPose.hpp"
 #include <cassert>
 #include <cstdio>
 
@@ -19,7 +19,7 @@ template <class Population> struct Walk {
 	}
 	void compare( Walk& copy, City& city, V3 p, float speed ) {
 		city.stream( p );
-		step( city, p, speed );
+		residents.observeTicks( world, city, p, speed, 1 );
 		copy.step( city, p, speed, dt * .5 );
 		copy.step( city, p, speed, dt * .5 );
 		assert( residents.digest( world ) == copy.residents.digest( copy.world ) );
@@ -72,7 +72,9 @@ void pair( City& city, int x, int y, bool alongX, float sign, float speed ) {
 	const V3 out = alongX ? V3{ sign, 0, 0 } : V3{ 0, sign, 0 };
 	V3 seam = centre;
 	const int axis = alongX ? 0 : 1;
-	seam[axis] = base[axis] + ( alongX ? Flock::offsetX : Flock::offsetY ) + sign * City::block;
+	seam[axis] = base[axis] +
+				 ( alongX ? flock.settings.territoryOffsetXCm : flock.settings.territoryOffsetYCm ) +
+				 sign * City::block;
 	auto mirror = walk;
 	const int n = int( ceilf( 12.f * SimulationHz / speed ) );
 	unsigned age = bird().age;
@@ -104,13 +106,13 @@ void pair( City& city, int x, int y, bool alongX, float sign, float speed ) {
 	assert( away && back );
 }
 
-void runner( City& city, V3 start, float sign, float speed ) {
+void runner( City& city, V3 start, float sign, float speed, bool exposed ) {
 	using namespace rats;
 	city.sky = weather::Sky::at( 0, true );
 	city.stream( start );
 	const auto t = Track::near( start ).value();
 	assert( t.clear( city ) );
-	const bool sewer = start.z < -512;
+	assert( city.shelteredAt( t.food ) == !exposed );
 	const V3 west = t.food - V3{ 1200, 0, 0 };
 	assert( Track::near( west ).value().key() == t.key() );
 	assert( !Track::near( t.food - V3{ 1271, 0, 0 } ) );
@@ -150,7 +152,7 @@ void runner( City& city, V3 start, float sign, float speed ) {
 		assert( a.state.clock == clock );
 		if ( away && !back ) {
 			back = true;
-			assert( path.owner != old && ( a.mutation.damp > 0 ) == !sewer );
+			assert( path.owner != old && ( a.mutation.damp > 0 ) == exposed );
 			frames.prepare( world, path, t.food, false );
 			assert( !frames.valid );
 		}
@@ -193,10 +195,14 @@ int main() {
 	pair( city, 2, 0, false, -1, 720 );
 	pair( city, -199, 3, true, 1, 540 );
 	pair( city, -199, 3, true, -1, 118 );
-	runner( city, V3{ 10545, 2470, 0 }, -1, 118 );
-	runner( city, V3{ 10545, 2470, 0 }, 1, 720 );
-	runner( city, V3{ -987700, -727500, -1024 }, 1, 118 );
-	runner( city, V3{ -987700, -727500, -1024 }, -1, 540 );
+	// Both surface markers have the same elevation. Only the first lies
+	// under its loading gallery when rain begins during the absence.
+	runner( city, V3{ 10545, 2470, 0 }, -1, 118, false );
+	runner( city, V3{ 10545, 2470, 0 }, 1, 720, false );
+	runner( city, V3{ 510545, 2470, 0 }, -1, 118, true );
+	runner( city, V3{ 510545, 2470, 0 }, 1, 720, true );
+	runner( city, V3{ -987700, -727500, -1024 }, 1, 118, false );
+	runner( city, V3{ -987700, -727500, -1024 }, -1, 540, false );
 	galleries( city );
 	std::printf( "Flock %zu B, runway %zu B\n", sizeof( doves::Flock ), sizeof( rats::Runway ) );
 }

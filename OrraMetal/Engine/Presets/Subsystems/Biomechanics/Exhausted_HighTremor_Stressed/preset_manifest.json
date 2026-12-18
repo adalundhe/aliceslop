@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Biomechanics/Exhausted_HighTremor_Stressed",
+  "category": "Subsystems",
+  "domain": "Biomechanics",
+  "title": "Exhausted High-Tremor & Thermal Stress Showcase",
+  "summary": "Exaggerates late-encounter physiological strain for gameplay drama and testing: earlier 0.25 tremor onset, stronger 0.14 tremor amplitude, slower lactate/EPOC recovery, elevated vascular blush (1.55x), and prominent tendon ridges under strain.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "biomechanics",
+    "fatigue",
+    "tremor",
+    "exhaustion",
+    "thermal-stress",
+    "blush"
+  ],
+  "overridden_modules": [
+    "Biomechanics/gpu_muscle_fascia_skin_config.json",
+    "Biomechanics/musculotendon_anatomy_config.json",
+    "Biomechanics/physiology_exertion_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (heightened tendon pop & vascular blush)",
+    "memory_impact": "negligible",
+    "notes": "Ideal for testing failure states, fatigued combat telegraphing, and thermal/blush shader visibility."
+  }
+}

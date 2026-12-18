@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Physics/Deformation_DeepPersistentTracks",
+  "category": "Subsystems",
+  "domain": "Physics",
+  "title": "Multi-Scale Deep Persistent Tracks & Surface Gouges",
+  "summary": "Fine 1.0 / 4.0 / 16.0 cm nested deformation clipmap with 16,384 persistent pages, slow elastic recovery, zero rain erasure, and 180 mm deep weapon/impact dent-gouge tracking across 1,024 objects.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "deformation",
+    "tracks",
+    "footprints",
+    "dents",
+    "gouges"
+  ],
+  "overridden_modules": [
+    "Physics/Deformation/MultiScale/nested_deformation_clipmap_config.json",
+    "Physics/Deformation/MultiScale/surface_dent_gouge_config.json",
+    "Physics/Deformation/deformation_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (parallel active-tile relaxation)",
+    "gpu_impact": "medium (4-substep fused SRAM clipmap + 16K sparse pages)",
+    "memory_impact": "medium (16,384 persistent deformation tile pages)",
+    "notes": "Footprints, boot heels, collapsed bodies, and blade gouges persist crisply across long encounters."
+  }
+}

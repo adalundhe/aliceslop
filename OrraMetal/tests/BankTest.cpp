@@ -1,5 +1,5 @@
 // Link with City.o. Inspect the indexed mesh uploaded by the real streamer.
-#include "../City.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

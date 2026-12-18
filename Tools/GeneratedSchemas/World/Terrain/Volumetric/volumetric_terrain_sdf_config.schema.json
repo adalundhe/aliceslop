@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/Terrain/Volumetric/volumetric_terrain_sdf_config.schema.json",
+  "title": "VolumetricTerrainSdfConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/Terrain/Volumetric/volumetric_terrain_sdf_config.json (source: OrraMetal/Engine/World/Terrain/Volumetric/VolumetricTerrainSdf.hpp:38)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bisection_iterations",
+    "cpu_parallel_chunk",
+    "default_material_id",
+    "default_smooth_blend_cm",
+    "hash_table_capacity",
+    "max_bricks",
+    "max_extracted_triangles",
+    "max_extracted_vertices",
+    "narrow_band_cm",
+    "portal_grid_height_bricks",
+    "portal_grid_origin_brick_x",
+    "portal_grid_origin_brick_y",
+    "portal_grid_width_bricks",
+    "qef_projection_iterations",
+    "schema_version",
+    "surface_search_half_range_cm",
+    "voxel_size_cm"
+  ],
+  "properties": {
+    "bisection_iterations": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 24,
+      "default": 14
+    },
+    "cpu_parallel_chunk": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 64
+    },
+    "default_material_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 15,
+      "default": 1
+    },
+    "default_smooth_blend_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 35.0
+    },
+    "hash_table_capacity": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 262144,
+      "default": 4096
+    },
+    "max_bricks": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 1024
+    },
+    "max_extracted_triangles": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 16777216,
+      "default": 524288
+    },
+    "max_extracted_vertices": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 8388608,
+      "default": 262144
+    },
+    "narrow_band_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 2000.0,
+      "default": 100.0
+    },
+    "portal_grid_height_bricks": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 1024,
+      "default": 128
+    },
+    "portal_grid_origin_brick_x": {
+      "type": "integer",
+      "minimum": -4096,
+      "maximum": 4096,
+      "default": -64
+    },
+    "portal_grid_origin_brick_y": {
+      "type": "integer",
+      "minimum": -4096,
+      "maximum": 4096,
+      "default": -64
+    },
+    "portal_grid_width_bricks": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 1024,
+      "default": 128
+    },
+    "qef_projection_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 3
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "surface_search_half_range_cm": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 10000.0,
+      "default": 800.0
+    },
+    "voxel_size_cm": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 200.0,
+      "default": 25.0
+    }
+  }
+}

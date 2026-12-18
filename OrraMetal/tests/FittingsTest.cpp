@@ -1,5 +1,5 @@
-#include "City.hpp"
-#include "Fittings.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Characters/Garments/Fittings.hpp"
 #include <cassert>
 #include <sstream>
 #include <cstdio>

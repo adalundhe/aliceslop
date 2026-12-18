@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "rout_morale_threshold": 0.52,
+  "rally_morale_threshold": 0.78,
+  "fear_rout_threshold": 0.55,
+  "shaken_morale_threshold": 0.72,
+  "rally_hold_sec": 3.5,
+  "base_morale_recovery_per_sec": 0.015,
+  "base_fear_decay_per_sec": 0.025
+}

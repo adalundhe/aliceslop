@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 12,
+  "solver_iterations": 2,
+  "global_damping_per_s": 0.42,
+  "wet_damping_gain": 3.2,
+  "wet_bending_soften_gain": 0.55,
+  "max_particles": 65536,
+  "max_stretch_constraints": 196608,
+  "max_bend_constraints": 98304,
+  "max_rod_elements": 32768,
+  "max_hill_muscles": 2048
+}

@@ -1,6 +1,6 @@
 #pragma once
 // Compiled PadResponse.orr  3e6cdbce72fed1cc7fa520107262a63cc9cc02c2617fd8fb0c4487cb78f0276f
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::PadResponse {
 struct Data {
     float lowerShare;

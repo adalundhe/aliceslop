@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "micro_four_thirds",
+    "width_mm": 17.3,
+    "height_mm": 13.0,
+    "pixel_pitch_um": 3.75,
+    "base_iso": 400.0,
+    "dynamic_range_stops": 13.5,
+    "readout_time_ms": 10.5,
+    "shutter_readout_mode": "rolling"
+  },
+  "optics": {
+    "focal_length_mm": 17.0,
+    "min_focal_mm": 17.0,
+    "max_focal_mm": 17.0,
+    "focus_distance_m": 3.0,
+    "aperture_fstop": 2.8,
+    "optical_transmission": 0.91,
+    "iris_blade_count": 7,
+    "iris_blade_curvature": 0.3,
+    "distortion_k1": -0.028,
+    "lateral_ca_strength": 0.24,
+    "shutter_angle_deg": 180.0,
+    "frame_rate_fps": 30.0,
+    "iso": 400.0
+  },
+  "autofocus": {
+    "max_speed_diopters_per_sec": 6.0,
+    "contrast_hunt_amp": 0.035
+  },
+  "auto_exposure": {
+    "adapt_speed_bright_to_dark": 2.4,
+    "adapt_speed_dark_to_bright": 4.8
+  }
+}

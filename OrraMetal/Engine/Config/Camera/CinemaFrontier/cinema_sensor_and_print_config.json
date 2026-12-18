@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "max_custom_film_stocks": 32
+  },
+  "sensor": {
+    "color_pipeline_mode": "negative_to_print",
+    "sensor_texture": "k445_default",
+    "shutter_type": "rotary_180",
+    "full_well_capacity_e": 160000.0,
+    "low_gain_read_noise_e": 1.2,
+    "high_gain_read_noise_e": 7.8,
+    "dual_gain_crossover_lin": 0.055,
+    "prnu_sigma": 0.0035,
+    "iso": 800.0,
+    "base_iso": 800.0,
+    "shutter_angle_deg": 180.0,
+    "rolling_readout_ms": 0.0,
+    "enable_dual_gain": true,
+    "enable_shot_read_noise": true,
+    "enable_prnu": true,
+    "enable_sensor_texture": true
+  },
+  "hncs": {
+    "white_point": 16.0,
+    "shoulder_power": 1.18,
+    "desat_rate": 0.22,
+    "toe_strength": 0.04,
+    "mix_weight": 1.0
+  },
+  "photochemical": {
+    "negative_stock": "kodak_5219_500t",
+    "print_stock": "kodak_2383_d65",
+    "film_format_gate": "super35_3perf",
+    "push_pull_stops": 0.0,
+    "bleach_bypass_mix": 0.0,
+    "bleach_contrast_boost": 0.62,
+    "bleach_desat_strength": 0.72,
+    "print_exposure_offset_log10": 0.0,
+    "grain_scale_multiplier": 1.0,
+    "enable_halation": true,
+    "enable_silver_grain": true
+  },
+  "dp_assist": {
+    "aspect_matte_opacity": 0.0,
+    "zebra_low_ire": 68.0,
+    "zebra_high_ire": 95.0
+  }
+}

@@ -1,5 +1,5 @@
-#include "Physics/CarrierHistory.hpp"
-#include "Physics/RunoffHistory.hpp"
+#include "Game/Physics/CarrierHistory.hpp"
+#include "Game/Physics/RunoffHistory.hpp"
 #include "Resources/Generated/Matter.hpp"
 #include <cstdio>
 using namespace orra;

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/DeepMossForest_Biogrowth",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Deep Moss Forest & Temperate Rainforest Biogrowth",
+  "summary": "Shaded old-growth canopy (12 C, 89% RH, 6.5 mm/hr mist drizzle): fast 36 hr bryophyte colonization reaching 24 mm velvet moss depth, organic wavy stratified moisture margins, deep 22 mm spongy Washburn absorption, and muted matte surface reflectance.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "forest",
+    "moss",
+    "biogrowth",
+    "lichen",
+    "rainforest",
+    "organic"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/stratified_interior_config.json",
+    "Materials/material_traits_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (stratified moss/stone blending & capillary darkening)",
+    "memory_impact": "negligible",
+    "notes": "Pairs with LushJungle_CanopyDensity or Subsystems/World/DenseProcedural_Forest for ancient woodland ruins."
+  }
+}

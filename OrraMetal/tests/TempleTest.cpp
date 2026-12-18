@@ -1,5 +1,5 @@
-#include "../TempleMotion.hpp"
-#include "../Crown.hpp"
+#include "Game/Characters/Nell/TempleMotion.hpp"
+#include "Game/Characters/Nell/Crown.hpp"
 #include <array>
 #include <cstdio>
 #include <cstring>

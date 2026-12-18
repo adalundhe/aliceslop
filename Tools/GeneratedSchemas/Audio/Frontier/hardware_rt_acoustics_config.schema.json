@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Audio/Frontier/hardware_rt_acoustics_config.schema.json",
+  "title": "HardwareRtAcousticsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Audio/Frontier/hardware_rt_acoustics_config.json (source: OrraMetal/Engine/Audio/Frontier/HardwareRtAcoustics.hpp:79)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "air_humidity_01",
+    "diffraction_probe_count",
+    "diffraction_probe_radius_m",
+    "direct_in_rir",
+    "early_reflection_window_ms",
+    "initial_material_capacity",
+    "max_bounces",
+    "max_diffraction_loss_db",
+    "max_early_taps",
+    "max_emitters",
+    "max_ray_distance_m",
+    "max_rt60_sec",
+    "min_rt60_sec",
+    "min_tap_delay_delta_ms",
+    "outdoor_sky_absorption",
+    "ray_count",
+    "ray_near_epsilon_m",
+    "rir_duration_sec",
+    "rir_echogram_bins",
+    "sample_rate_hz",
+    "schema_version",
+    "speed_of_sound_mps"
+  ],
+  "properties": {
+    "air_humidity_01": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "diffraction_probe_count": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "diffraction_probe_radius_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "default": 1.75
+    },
+    "direct_in_rir": {
+      "type": "boolean",
+      "default": false
+    },
+    "early_reflection_window_ms": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 80.0
+    },
+    "initial_material_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "max_bounces": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4
+    },
+    "max_diffraction_loss_db": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 28.0
+    },
+    "max_early_taps": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "max_emitters": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "max_ray_distance_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 120.0
+    },
+    "max_rt60_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "default": 12.0
+    },
+    "min_rt60_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.0
+    },
+    "min_tap_delay_delta_ms": {
+      "type": "number",
+      "minimum": 0.05,
+      "default": 1.25
+    },
+    "outdoor_sky_absorption": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.99999,
+      "default": 0.999
+    },
+    "ray_count": {
+      "type": "integer",
+      "minimum": 16,
+      "default": 4096
+    },
+    "ray_near_epsilon_m": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 1.0,
+      "default": 0.02
+    },
+    "rir_duration_sec": {
+      "type": "number",
+      "minimum": 0.02,
+      "default": 2.0
+    },
+    "rir_echogram_bins": {
+      "type": "integer",
+      "minimum": 8,
+      "default": 128
+    },
+    "sample_rate_hz": {
+      "type": "integer",
+      "minimum": 8000,
+      "default": 48000
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "speed_of_sound_mps": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 1500.0,
+      "default": 343.0
+    }
+  }
+}

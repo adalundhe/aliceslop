@@ -1,4 +1,4 @@
-#include "Lighting/Bake/Publish.hpp"
+#include "Game/Lighting/Bake/Publish.hpp"
 #include <charconv>
 #include <cstdio>
 #include <string_view>

@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "diffraction_probe_radius_cm": 160.0,
+  "default_reverb_wet_mix": 0.18
+}

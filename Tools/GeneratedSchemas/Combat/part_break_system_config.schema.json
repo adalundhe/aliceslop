@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Combat/part_break_system_config.schema.json",
+  "title": "PartBreakSystemConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Combat/part_break_system_config.json (source: OrraMetal/Engine/Combat/PartBreakSystem.hpp:74)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_armor_absorption_ratio",
+    "default_detach_eject_speed_mps",
+    "default_detach_spin_rad_s",
+    "default_weakpoint_multiplier",
+    "fracture_wear_threshold_01",
+    "max_assemblies",
+    "max_parts_per_assembly",
+    "parallel_batch_min_chunk",
+    "schema_version"
+  ],
+  "properties": {
+    "default_armor_absorption_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.99,
+      "default": 0.72
+    },
+    "default_detach_eject_speed_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0,
+      "default": 2.8
+    },
+    "default_detach_spin_rad_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0,
+      "default": 5.5
+    },
+    "default_weakpoint_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "default": 2.25
+    },
+    "fracture_wear_threshold_01": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.99,
+      "default": 0.5
+    },
+    "max_assemblies": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 256
+    },
+    "max_parts_per_assembly": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 16
+    },
+    "parallel_batch_min_chunk": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 16
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "enable_belcour_thin_film": true,
+  "enable_clearcoat": true,
+  "enable_kulla_conty_ms": true,
+  "thin_film_default_ior": 1.52,
+  "thin_film_min_nm": 140.0,
+  "thin_film_max_nm": 1450.0,
+  "clearcoat_ior": 1.52
+}

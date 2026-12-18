@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_archetypes": 256,
+  "max_world_agents": 1024
+}

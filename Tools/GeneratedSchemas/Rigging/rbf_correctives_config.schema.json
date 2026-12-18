@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Rigging/rbf_correctives_config.schema.json",
+  "title": "RbfCorrectivesConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Rigging/rbf_correctives_config.json (source: OrraMetal/Engine/Rigging/RbfCorrectives.hpp:82)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "activation_epsilon",
+    "default_distance_metric",
+    "default_kernel",
+    "default_radius",
+    "max_drivers",
+    "max_output_weight",
+    "max_poses",
+    "max_targets",
+    "min_output_weight",
+    "renormalize_normals",
+    "schema_version",
+    "sparse_delta_epsilon",
+    "tikhonov_regularization"
+  ],
+  "properties": {
+    "activation_epsilon": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0001
+    },
+    "default_distance_metric": {
+      "type": "string",
+      "minLength": 1,
+      "default": "quaternion_geodesic"
+    },
+    "default_kernel": {
+      "type": "string",
+      "minLength": 1,
+      "default": "wendland_c2"
+    },
+    "default_radius": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 10000.0,
+      "default": 1.25
+    },
+    "max_drivers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 128
+    },
+    "max_output_weight": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "max_poses": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384,
+      "default": 512
+    },
+    "max_targets": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 512
+    },
+    "min_output_weight": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 0.0,
+      "default": 0.0
+    },
+    "renormalize_normals": {
+      "type": "boolean",
+      "default": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sparse_delta_epsilon": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1e-05
+    },
+    "tikhonov_regularization": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 1e-06
+    }
+  }
+}

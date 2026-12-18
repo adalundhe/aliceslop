@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Yew.orr  956e0a6a05dd90e8867b20fc3855636596923d641c9e0ce22dbbed19952ccfc5
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Yew {
 struct Data {
     float maxBendRadians;

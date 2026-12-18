@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/pacing_and_response_config.schema.json",
+  "title": "PacingAndResponseConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/pacing_and_response_config.json (source: OrraMetal/Engine/AI/PacingAndResponse.hpp:270)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "buildup_enter_threshold",
+    "buildup_patrol_proximity_bias",
+    "default_global_bark_cooldown_sec",
+    "intensity_decay_rate",
+    "intensity_rise_rate",
+    "max_response_criteria",
+    "max_response_rules",
+    "max_tracked_speakers",
+    "peak_enter_threshold",
+    "peak_reinforcement_cooldown_mult",
+    "relax_exit_threshold",
+    "relax_max_sec",
+    "relax_min_sec",
+    "relax_patrol_proximity_bias",
+    "relax_reinforcement_cooldown_mult",
+    "schema_version",
+    "sustain_exit_fatigue_threshold",
+    "sustain_peak_enter_sec",
+    "sustain_peak_max_sec",
+    "sustain_peak_min_sec",
+    "weight_environment_tension",
+    "weight_exertion",
+    "weight_health_stress",
+    "weight_kill_rate",
+    "weight_near_miss",
+    "weight_posture_stress"
+  ],
+  "properties": {
+    "buildup_enter_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.85,
+      "default": 0.22
+    },
+    "buildup_patrol_proximity_bias": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "default_global_bark_cooldown_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 1.25
+    },
+    "intensity_decay_rate": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10.0,
+      "default": 0.28
+    },
+    "intensity_rise_rate": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 20.0,
+      "default": 1.4
+    },
+    "max_query_facts": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 32
+    },
+    "max_response_criteria": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 4194304,
+      "default": 8192
+    },
+    "max_response_rules": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 2048
+    },
+    "max_tracked_speakers": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 65536,
+      "default": 256
+    },
+    "peak_enter_threshold": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.99,
+      "default": 0.72
+    },
+    "peak_reinforcement_cooldown_mult": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 5.0,
+      "default": 0.9
+    },
+    "relax_exit_threshold": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.8,
+      "default": 0.26
+    },
+    "relax_max_sec": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 300.0,
+      "default": 16.0
+    },
+    "relax_min_sec": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 120.0,
+      "default": 5.0
+    },
+    "relax_patrol_proximity_bias": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "default": -0.45
+    },
+    "relax_reinforcement_cooldown_mult": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "default": 2.25
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sustain_exit_fatigue_threshold": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "sustain_peak_enter_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 1.2
+    },
+    "sustain_peak_max_sec": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 120.0,
+      "default": 10.0
+    },
+    "sustain_peak_min_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 60.0,
+      "default": 3.0
+    },
+    "weight_environment_tension": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.14
+    },
+    "weight_exertion": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.22
+    },
+    "weight_health_stress": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.24
+    },
+    "weight_kill_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.14
+    },
+    "weight_near_miss": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.2
+    },
+    "weight_posture_stress": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.16
+    }
+  }
+}

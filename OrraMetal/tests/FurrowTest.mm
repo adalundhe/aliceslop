@@ -1,6 +1,6 @@
 // Full imported material chart against the submitted and collision surfaces.
-#include "SurfaceProbe.hpp"
-#include "Observe.hpp"
+#include "tests/SurfaceProbe.hpp"
+#include "Game/Runtime/Observe.hpp"
 #include "Resources/Generated/LipStriae.hpp"
 #include <array>
 #include <cstdio>

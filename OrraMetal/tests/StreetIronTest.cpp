@@ -1,6 +1,6 @@
-#include "../StreetIron.hpp"
-#include "../WorldVariation.hpp"
-#include "../Fittings.hpp"
+#include "Game/City/StreetIron.hpp"
+#include "Game/City/WorldVariation.hpp"
+#include "Game/Characters/Garments/Fittings.hpp"
 #include <array>
 #include <cassert>
 #include <cmath>

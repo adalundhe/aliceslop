@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/ArcWelder_WorkshopSparks",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Arc Welder Workshop & High-EV Sparks",
+  "summary": "Blinding electric-arc flashes with UV-rich mercury-arc spectral emission, rapid 8.5x bright-adaptation exposure tracking, 4x EDR bloom headroom, and oily blue-white workshop smoke scatter.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "workshop",
+    "arc-welder",
+    "sparks",
+    "hdr-flash",
+    "industrial"
+  ],
+  "overridden_modules": [
+    "Color/spectral_engine_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (boosted bloom + fast auto-exposure histogram)",
+    "memory_impact": "negligible",
+    "notes": "Handles extreme 12+ stop flash transients cleanly without blowing out surrounding workshop shadow structure."
+  }
+}

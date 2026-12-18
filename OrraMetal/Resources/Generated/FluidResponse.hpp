@@ -1,6 +1,6 @@
 #pragma once
 // Compiled FluidResponse.orr  418e60a97b4cfad24a5eb2c718a7ed9ac9caeebbf1d3c99ca195e56e3f3b0212
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::FluidResponse {
 struct Data {
     float viscosityPaS;

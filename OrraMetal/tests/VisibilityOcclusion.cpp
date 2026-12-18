@@ -1,7 +1,7 @@
-#include "Lighting/Updates.hpp"
-#include "Visibility/PageSource.hpp"
-#include "Visibility/Occlusion.hpp"
-#include "Visibility/Skyline.hpp"
+#include "Game/Lighting/Updates.hpp"
+#include "Game/Visibility/PageSource.hpp"
+#include "Game/Visibility/Occlusion.hpp"
+#include "Game/Visibility/Skyline.hpp"
 #include <cassert>
 #include <cstdio>
 #include <cstdint>

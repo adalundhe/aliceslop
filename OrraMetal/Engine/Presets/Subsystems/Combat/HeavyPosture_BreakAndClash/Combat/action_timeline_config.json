@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_input_buffer_sec": 0.18,
+  "default_max_warp_distance_cm": 220.0
+}

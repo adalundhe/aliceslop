@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/VFX/gpu_vfx_config.schema.json",
+  "title": "GpuVfxConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/VFX/gpu_vfx_config.json (source: OrraMetal/Engine/VFX/GpuVfx.hpp:35)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decal_edge_softness",
+    "decal_fade_cos_max",
+    "decal_fade_cos_min",
+    "default_decal_normal_strength",
+    "default_decal_roughness_blend",
+    "default_decal_roughness_target",
+    "default_max_particles",
+    "default_velocity_stretch_scale",
+    "max_decals",
+    "max_emitters",
+    "max_ribbon_points",
+    "schema_version"
+  ],
+  "properties": {
+    "decal_edge_softness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.15
+    },
+    "decal_fade_cos_max": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.65
+    },
+    "decal_fade_cos_min": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.25
+    },
+    "default_decal_normal_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.5
+    },
+    "default_decal_roughness_blend": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "default_decal_roughness_target": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.4
+    },
+    "default_max_particles": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 16777216,
+      "default": 262144
+    },
+    "default_velocity_stretch_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.002
+    },
+    "max_decals": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "max_emitters": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 64
+    },
+    "max_ribbon_points": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 65536,
+      "default": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

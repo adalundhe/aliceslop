@@ -1,6 +1,6 @@
-#include "Combat/Flexure.hpp"
-#include "ApplauseFlex.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Combat/Flexure.hpp"
+#include "Game/Enemies/ApplauseFlex.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <cstdio>
 #include <limits>
 #include <type_traits>

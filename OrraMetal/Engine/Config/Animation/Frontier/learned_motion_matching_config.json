@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "latent_dim": 16,
+  "projector_hidden_dim": 64,
+  "stepper_hidden_dim": 64,
+  "decompressor_hidden_dim": 96,
+  "max_decoded_bones": 24,
+  "reproject_interval_frames": 6,
+  "reproject_error_threshold": 0.45,
+  "latent_damping": 0.02,
+  "foot_contact_threshold": 0.5,
+  "fitter_ridge_lambda": 0.005,
+  "fitter_adam_epochs": 120,
+  "fitter_learning_rate": 0.008,
+  "max_network_budget_bytes": 131072
+}

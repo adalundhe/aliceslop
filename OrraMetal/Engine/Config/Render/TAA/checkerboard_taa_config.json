@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "drs": {
+    "target_frame_ms": 13.5,
+    "min_scale": 0.667,
+    "max_scale": 1.0,
+    "ema_alpha": 0.25,
+    "downstep_rate": 0.055,
+    "adaptive_downstep_limit": 0.16,
+    "upstep_rate": 0.015,
+    "down_threshold_ratio": 1.02,
+    "up_threshold_ratio": 0.85,
+    "pid_kp": 0.14,
+    "pid_ki": 0.012,
+    "pid_kd": 0.35,
+    "spike_bypass_ratio": 1.3,
+    "up_hysteresis_frames": 8,
+    "down_hysteresis_frames": 2,
+    "alignment_multiple": 16,
+    "scale_vertical": false
+  },
+  "disocclusion_depth_thresh": 0.025,
+  "velocity_rejection_scale": 0.15,
+  "sharpness": 0.25,
+  "exposure": 1.0,
+  "film_grain_strength": 0.012,
+  "history_blend_min": 0.05,
+  "history_blend_max": 0.97,
+  "variance_gamma": 1.25,
+  "near_plane_cm": 2.0,
+  "far_plane_cm": 100000.0
+}

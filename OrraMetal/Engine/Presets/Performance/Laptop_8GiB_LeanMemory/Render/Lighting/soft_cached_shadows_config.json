@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "vsm_virtual_pages_dim": 16,
+  "vsm_page_texel_dim": 128,
+  "vsm_physical_pages_x": 6,
+  "vsm_physical_pages_y": 6,
+  "pcss_blocker_samples": 8,
+  "pcss_pcf_samples": 12,
+  "transmissive_map_dim": 128,
+  "fom_map_dim": 128
+}

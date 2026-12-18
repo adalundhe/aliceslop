@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.schema.json",
+  "title": "AnatomicalRagdollConstraintsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.json (source: OrraMetal/Engine/Physics/Ragdoll/Frontier/AnatomicalRagdollConstraints.hpp:114)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "alert_reflex_latency_s",
+    "angular_damping",
+    "dazed_latency_max_s",
+    "dazed_latency_min_s",
+    "dazed_reflex_latency_s",
+    "enable_neon_screening",
+    "exclude_bind_overlaps",
+    "exclude_parent_child",
+    "exertion_min_stiffness_scale",
+    "gravity_mps2",
+    "initial_bone_capacity",
+    "initial_capsule_capacity",
+    "initial_delay_ring_capacity",
+    "initial_exclusion_pair_capacity",
+    "initial_zone_capacity",
+    "injury_max_stiffness_drop",
+    "injury_max_torque_drop",
+    "joint_anchor_compliance",
+    "ligament_base_stiffness_nm",
+    "ligament_exp_rate",
+    "ligament_max_torque_nm",
+    "ligament_soft_onset_ratio",
+    "ligament_viscous_damping_nms",
+    "limit_compliance",
+    "linear_damping",
+    "schema_version",
+    "self_collision_friction",
+    "self_collision_iterations",
+    "self_collision_margin_cm",
+    "solver_iterations",
+    "substeps_per_frame",
+    "unconscious_residual_damping_scale",
+    "unconscious_spasm_duration_s",
+    "unconscious_spasm_torque_nm",
+    "unconscious_tone_relax_tau_s"
+  ],
+  "properties": {
+    "alert_reflex_latency_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.03
+    },
+    "angular_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.22
+    },
+    "dazed_latency_max_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.22
+    },
+    "dazed_latency_min_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.14
+    },
+    "dazed_reflex_latency_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.18
+    },
+    "enable_neon_screening": {
+      "type": "boolean",
+      "default": true
+    },
+    "exclude_bind_overlaps": {
+      "type": "boolean",
+      "default": true
+    },
+    "exclude_parent_child": {
+      "type": "boolean",
+      "default": true
+    },
+    "exertion_min_stiffness_scale": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "gravity_mps2": {
+      "type": "number",
+      "minimum": -1000.0,
+      "maximum": 1000.0,
+      "default": -9.80665
+    },
+    "initial_bone_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "initial_capsule_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "initial_delay_ring_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "initial_exclusion_pair_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512
+    },
+    "initial_zone_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "injury_max_stiffness_drop": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.88
+    },
+    "injury_max_torque_drop": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "joint_anchor_compliance": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1e-05
+    },
+    "ligament_base_stiffness_nm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 28.0
+    },
+    "ligament_exp_rate": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 30.0,
+      "default": 4.2
+    },
+    "ligament_max_torque_nm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 320.0
+    },
+    "ligament_soft_onset_ratio": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.99,
+      "default": 0.78
+    },
+    "ligament_viscous_damping_nms": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 14.0
+    },
+    "limit_compliance": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.00015
+    },
+    "linear_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.12
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "self_collision_friction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.35
+    },
+    "self_collision_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2
+    },
+    "self_collision_margin_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.15
+    },
+    "solver_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3
+    },
+    "substeps_per_frame": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2
+    },
+    "unconscious_residual_damping_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.18
+    },
+    "unconscious_spasm_duration_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.18
+    },
+    "unconscious_spasm_torque_nm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 18.0
+    },
+    "unconscious_tone_relax_tau_s": {
+      "type": "number",
+      "minimum": 0.0001,
+      "default": 0.35
+    }
+  }
+}

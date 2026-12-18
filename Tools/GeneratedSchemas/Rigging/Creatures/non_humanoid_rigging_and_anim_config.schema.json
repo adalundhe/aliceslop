@@ -1,0 +1,450 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Rigging/Creatures/non_humanoid_rigging_and_anim_config.schema.json",
+  "title": "NonHumanoidRiggingAndAnimConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Rigging/Creatures/non_humanoid_rigging_and_anim_config.json (source: OrraMetal/Engine/Rigging/Creatures/NonHumanoidRiggingAndAnim.hpp:100)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "arthropod_metachronal_duty_factor",
+    "arthropod_stability_margin_m",
+    "arthropod_step_clearance_m",
+    "arthropod_surface_align_rate_hz",
+    "arthropod_tripod_duty_factor",
+    "avian_downstroke_amplitude_rad",
+    "avian_downstroke_feather_splay_rad",
+    "avian_downstroke_fraction",
+    "avian_figure8_fore_aft_ratio",
+    "avian_upstroke_feather_splay_rad",
+    "avian_upstroke_wrist_fold_rad",
+    "centaur_torso_counter_pitch_gain",
+    "centaur_torso_counter_roll_gain",
+    "enable_arthropod_solver",
+    "enable_avian_wing_solver",
+    "enable_quadruped_solver",
+    "enable_secondary_dynamics",
+    "enable_serpentine_solver",
+    "enable_stylized_modifiers",
+    "enable_tentacle_and_centaur_solver",
+    "enable_vat_crowd_sampler",
+    "quad_canter_duty_factor",
+    "quad_canter_to_gallop_froude",
+    "quad_digitigrade_ik_max_iterations",
+    "quad_digitigrade_ik_tolerance_m",
+    "quad_gallop_duty_factor",
+    "quad_max_pelvic_pitch_rad",
+    "quad_max_pelvic_roll_rad",
+    "quad_max_spinal_flex_rad",
+    "quad_transition_blend_width",
+    "quad_trot_duty_factor",
+    "quad_trot_to_canter_froude",
+    "quad_walk_duty_factor",
+    "quad_walk_to_trot_froude",
+    "schema_version",
+    "secondary_constraint_iterations",
+    "secondary_default_damping",
+    "secondary_default_stiffness",
+    "secondary_gravity_mps2",
+    "secondary_max_step_sec",
+    "secondary_max_stretch_ratio",
+    "secondary_max_velocity_mps",
+    "secondary_wind_drag_coeff",
+    "serpent_anisotropic_friction_ratio",
+    "serpent_forward_propulsion_gain",
+    "serpent_tangent_friction_coeff",
+    "serpent_wave_amplitude_rad_per_m",
+    "serpent_wave_cycles_along_body",
+    "serpent_wave_frequency_hz",
+    "smear_elongation_per_mps",
+    "smear_max_elongation_m",
+    "smear_velocity_threshold_mps",
+    "squash_stretch_max_factor",
+    "squash_stretch_min_factor",
+    "stepped_anticipation_bias",
+    "stepped_base_frame_rate_hz",
+    "stepped_default_hold_frames",
+    "strict_zero_alloc_steady_state",
+    "tentacle_fabrik_iterations",
+    "tentacle_fabrik_tolerance_m",
+    "tentacle_grasp_curl_rate_rad_per_seg",
+    "tentacle_verlet_damping",
+    "vat_default_frame_rate_hz",
+    "vat_max_clips",
+    "vat_max_instances"
+  ],
+  "properties": {
+    "arthropod_metachronal_duty_factor": {
+      "type": "number",
+      "minimum": 0.55,
+      "maximum": 0.98,
+      "default": 0.72
+    },
+    "arthropod_stability_margin_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.02
+    },
+    "arthropod_step_clearance_m": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 2.0,
+      "default": 0.08
+    },
+    "arthropod_surface_align_rate_hz": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 200.0,
+      "default": 12.0
+    },
+    "arthropod_tripod_duty_factor": {
+      "type": "number",
+      "minimum": 0.501,
+      "maximum": 0.95,
+      "default": 0.58
+    },
+    "avian_downstroke_amplitude_rad": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.5,
+      "default": 0.95
+    },
+    "avian_downstroke_feather_splay_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "default": 0.52
+    },
+    "avian_downstroke_fraction": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.85,
+      "default": 0.56
+    },
+    "avian_figure8_fore_aft_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "default": 0.35
+    },
+    "avian_upstroke_feather_splay_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "default": 0.1
+    },
+    "avian_upstroke_wrist_fold_rad": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 2.5,
+      "default": 1.15
+    },
+    "centaur_torso_counter_pitch_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "default": 0.65
+    },
+    "centaur_torso_counter_roll_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "default": 0.75
+    },
+    "enable_arthropod_solver": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_avian_wing_solver": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_quadruped_solver": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_secondary_dynamics": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_serpentine_solver": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_stylized_modifiers": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_tentacle_and_centaur_solver": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_vat_crowd_sampler": {
+      "type": "boolean",
+      "default": true
+    },
+    "quad_canter_duty_factor": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.95,
+      "default": 0.36
+    },
+    "quad_canter_to_gallop_froude": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 30.0,
+      "default": 2.05
+    },
+    "quad_digitigrade_ik_max_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 12
+    },
+    "quad_digitigrade_ik_tolerance_m": {
+      "type": "number",
+      "minimum": 1e-07,
+      "maximum": 0.1,
+      "default": 1e-05
+    },
+    "quad_gallop_duty_factor": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.9,
+      "default": 0.26
+    },
+    "quad_max_pelvic_pitch_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.4,
+      "default": 0.42
+    },
+    "quad_max_pelvic_roll_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.4,
+      "default": 0.35
+    },
+    "quad_max_spinal_flex_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.4,
+      "default": 0.28
+    },
+    "quad_transition_blend_width": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 5.0,
+      "default": 0.25
+    },
+    "quad_trot_duty_factor": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.95,
+      "default": 0.48
+    },
+    "quad_trot_to_canter_froude": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 20.0,
+      "default": 1.25
+    },
+    "quad_walk_duty_factor": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.95,
+      "default": 0.65
+    },
+    "quad_walk_to_trot_froude": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0,
+      "default": 0.45
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "secondary_constraint_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 6
+    },
+    "secondary_default_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5000.0,
+      "default": 14.0
+    },
+    "secondary_default_stiffness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50000.0,
+      "default": 140.0
+    },
+    "secondary_gravity_mps2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 9.80665
+    },
+    "secondary_max_step_sec": {
+      "type": "number",
+      "minimum": 0.0005,
+      "maximum": 0.1,
+      "default": 0.0166667
+    },
+    "secondary_max_stretch_ratio": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 3.0,
+      "default": 1.05
+    },
+    "secondary_max_velocity_mps": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 500.0,
+      "default": 25.0
+    },
+    "secondary_wind_drag_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.85
+    },
+    "serpent_anisotropic_friction_ratio": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "default": 6.0
+    },
+    "serpent_forward_propulsion_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.0
+    },
+    "serpent_tangent_friction_coeff": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 5.0,
+      "default": 0.12
+    },
+    "serpent_wave_amplitude_rad_per_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 20.0,
+      "default": 2.6
+    },
+    "serpent_wave_cycles_along_body": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 8.0,
+      "default": 1.35
+    },
+    "serpent_wave_frequency_hz": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 20.0,
+      "default": 1.6
+    },
+    "smear_elongation_per_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.045
+    },
+    "smear_max_elongation_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.85
+    },
+    "smear_velocity_threshold_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0,
+      "default": 4.0
+    },
+    "squash_stretch_max_factor": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "default": 2.5
+    },
+    "squash_stretch_min_factor": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.4
+    },
+    "stepped_anticipation_bias": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.25
+    },
+    "stepped_base_frame_rate_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 240.0,
+      "default": 24.0
+    },
+    "stepped_default_hold_frames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24,
+      "default": 2
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    },
+    "tentacle_fabrik_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 10
+    },
+    "tentacle_fabrik_tolerance_m": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 0.1,
+      "default": 0.0001
+    },
+    "tentacle_grasp_curl_rate_rad_per_seg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "default": 0.48
+    },
+    "tentacle_verlet_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.999,
+      "default": 0.88
+    },
+    "vat_default_frame_rate_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 240.0,
+      "default": 30.0
+    },
+    "vat_max_clips": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "vat_max_instances": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4194304,
+      "default": 65536
+    }
+  }
+}

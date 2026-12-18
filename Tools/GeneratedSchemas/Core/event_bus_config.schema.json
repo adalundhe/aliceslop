@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Core/event_bus_config.schema.json",
+  "title": "EventBusConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Core/event_bus_config.json (source: OrraMetal/Engine/Core/EventBus.hpp:118)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_overflow_policy",
+    "default_ring_capacity",
+    "extra_base_staging_chunks",
+    "max_concurrent_producers",
+    "max_overflow_slabs",
+    "max_wake_domains",
+    "min_base_staging_chunks",
+    "overflow_slab_chunks",
+    "schema_version",
+    "staging_chunk_bytes"
+  ],
+  "properties": {
+    "default_overflow_policy": {
+      "type": "string",
+      "minLength": 1,
+      "default": "strict_fail"
+    },
+    "default_ring_capacity": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 1073741824,
+      "x-orra-power-of-two": true,
+      "default": 256
+    },
+    "extra_base_staging_chunks": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 16
+    },
+    "max_concurrent_producers": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "max_overflow_slabs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "max_wake_domains": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 64
+    },
+    "min_base_staging_chunks": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "overflow_slab_chunks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1073741824,
+      "x-orra-power-of-two": true,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "staging_chunk_bytes": {
+      "type": "integer",
+      "minimum": 128,
+      "default": 512
+    }
+  }
+}

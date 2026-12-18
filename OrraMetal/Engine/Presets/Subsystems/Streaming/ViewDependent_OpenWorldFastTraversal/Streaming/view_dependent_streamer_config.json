@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "vram_budget_bytes": 201326592,
+  "io_bytes_per_frame": 33554432,
+  "max_page_loads_per_frame": 128,
+  "max_page_evictions_per_frame": 192,
+  "linear_lead_sec": 0.85,
+  "angular_lead_sec": 0.4,
+  "guard_band_angle_deg": 12.0,
+  "back_shell_radius_cm": 5000.0,
+  "load_priority_threshold": 0.8,
+  "evict_priority_threshold": 0.4,
+  "min_residency_frames": 16,
+  "prefetch_error_ratio": 0.55,
+  "telephoto_error_boost": 1.35,
+  "occluded_priority_scale": 0.15
+}

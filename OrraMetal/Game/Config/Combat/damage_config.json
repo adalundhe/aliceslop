@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "inhibition_rise_rate": 24.0,
+  "inhibition_fall_rate": 6.3,
+  "shock_fade": 1.03,
+  "stain_fade": 0.006,
+  "opening_fade": 0.0016,
+  "strain_fade": 0.009,
+  "detach_disable_threshold": 0.64,
+  "strain_release_threshold": 0.38,
+  "loose_friction": 0.15,
+  "hard_friction": 0.36,
+  "soft_friction": 0.61,
+  "hard_restitution": 0.36,
+  "soft_restitution": 0.09
+}

@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/API/world_and_weather_studio_config.schema.json",
+  "title": "WorldAndWeatherStudioConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/API/world_and_weather_studio_config.json (source: OrraMetal/Engine/API/WorldAndWeatherStudio.hpp:77)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "clear_transient_stamps_after_step",
+    "default_desire_path_days_per_sim_sec",
+    "default_foliage_trample_velocity_mps",
+    "default_snow_stamp_max_depth_m",
+    "default_snow_stamp_rim_ratio",
+    "default_storm_cloud_altitude_m",
+    "default_trample_reference_load_kg",
+    "default_world_seed",
+    "enable_architecture",
+    "enable_biomes",
+    "enable_destruction",
+    "enable_foliage",
+    "enable_hydrology",
+    "enable_landscape",
+    "enable_lightning",
+    "enable_planetary_ecology",
+    "enable_precipitation",
+    "enable_procedural_placement",
+    "enable_terrain_erosion",
+    "enable_weather_core",
+    "enable_world_data_layers",
+    "enable_world_pcg",
+    "publish_to_physical_field_bus",
+    "schema_version",
+    "sync_weather_to_foliage",
+    "sync_weather_to_lightning",
+    "sync_weather_to_precipitation"
+  ],
+  "properties": {
+    "clear_transient_stamps_after_step": {
+      "type": "boolean",
+      "default": true
+    },
+    "default_desire_path_days_per_sim_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.001
+    },
+    "default_foliage_trample_velocity_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 2.2
+    },
+    "default_snow_stamp_max_depth_m": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 4.0,
+      "default": 0.14
+    },
+    "default_snow_stamp_rim_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.55
+    },
+    "default_storm_cloud_altitude_m": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 20000.0,
+      "default": 4500.0
+    },
+    "default_trample_reference_load_kg": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100000.0,
+      "default": 75.0
+    },
+    "default_world_seed": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 1337
+    },
+    "enable_architecture": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_biomes": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_destruction": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_foliage": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_hydrology": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_landscape": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_lightning": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_planetary_ecology": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_precipitation": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_procedural_placement": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_terrain_erosion": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_weather_core": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_world_data_layers": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_world_pcg": {
+      "type": "boolean",
+      "default": false
+    },
+    "publish_to_physical_field_bus": {
+      "type": "boolean",
+      "default": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sync_weather_to_foliage": {
+      "type": "boolean",
+      "default": true
+    },
+    "sync_weather_to_lightning": {
+      "type": "boolean",
+      "default": true
+    },
+    "sync_weather_to_precipitation": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

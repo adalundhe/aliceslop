@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Camera/SplitDiopter_NoirThriller",
+  "category": "Subsystems",
+  "domain": "Camera",
+  "title": "Split-Diopter Noir Thriller Rig",
+  "summary": "Suspenseful dual-plane focus setup with +3.5D split-diopter matte-box optics, sharp seam transition, deep-focus f/4.0 32mm lens, polarized glare control, and high-contrast Vision3 500T print.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "split-diopter",
+    "noir",
+    "thriller",
+    "dual-focus"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (split-diopter CoC shader + polarizer glare pass)",
+    "memory_impact": "negligible",
+    "notes": "Keeps an extreme foreground prop or face simultaneously sharp alongside a distant threat across the room."
+  }
+}

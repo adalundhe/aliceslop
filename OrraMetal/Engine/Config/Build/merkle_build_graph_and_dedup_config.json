@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "cas_root_dir": "Saved/Build/Cas",
+  "inflight_dedup_dir": "Saved/Build/InFlightDedup",
+  "max_parallel_actions": 8,
+  "verify_input_digests_before_publish": true,
+  "allow_mid_build_edit_single_rerun": true,
+  "max_action_retries_on_input_change": 2,
+  "strict_byte_identical_cas_verify": true,
+  "dedup_wait_timeout_ms": 60000
+}

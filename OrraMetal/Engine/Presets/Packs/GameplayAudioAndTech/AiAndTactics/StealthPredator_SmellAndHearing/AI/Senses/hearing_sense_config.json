@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_events_per_tick": 1024,
+  "min_snr_db": 0.5,
+  "snr_full_scale_db": 26.0,
+  "reverb_cone_widen_rad": 0.48
+}

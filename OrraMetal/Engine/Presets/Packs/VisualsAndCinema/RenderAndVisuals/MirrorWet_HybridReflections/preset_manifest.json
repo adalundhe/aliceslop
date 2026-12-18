@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/MirrorWet_HybridReflections",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Mirror-Wet Full-Res Hybrid RT Reflections",
+  "summary": "Full-resolution hybrid SSR (64 steps) + Metal hardware raytracing reflections with 0.72 roughness cutoff, virtual-hit reprojection, 4-pass SVGF \u00c0-Trous denoising, and rain-rippled puddle optics.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "reflections",
+    "hybrid-rt",
+    "ssr",
+    "wet",
+    "puddles",
+    "svgf"
+  ],
+  "overridden_modules": [
+    "Render/Visuals/hybrid_reflections_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "high (full-res SSR + Metal RT + 4-pass SVGF \u00c0-Trous)",
+    "memory_impact": "medium (full-res reflection history & moments buffers)",
+    "notes": "Produces crisp, flicker-free off-screen reflections across rain-slick cobblestones, marble halls, and glass."
+  }
+}

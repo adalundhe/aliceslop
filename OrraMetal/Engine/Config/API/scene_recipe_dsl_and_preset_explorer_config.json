@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "default_vram_ceiling_mib": 256.0,
+  "max_presets_per_recipe": 32,
+  "max_search_results": 32,
+  "enable_fuzzy_subsequence_match": true,
+  "strict_vram_budget_enforcement": true,
+  "require_known_presets": true
+}

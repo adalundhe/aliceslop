@@ -1,6 +1,6 @@
 // Analytic controls on local storage. PhysicsTest and JumpStairsTest
 // separately check the streaming city, landing selection and geometry.
-#include "Physics/Support.hpp"
+#include "Game/Physics/Support.hpp"
 #include <cstdio>
 #include <limits>
 

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/NavAnimAndRigging/TightDungeon_NarrowCorridors",
+  "category": "Packs",
+  "domain": "NavAnimAndRigging",
+  "title": "Tight Dungeon — Narrow Corridors & High-Resolution Nav Tiles",
+  "summary": "Claustrophobic dungeon & catacomb navigation: fine 8 m dynamic nav tiles, slim 0.28 m agent radius, 1.5 m ORCA cells, 512 polygons per 32 m HPA tile with tight 150 cm border clearance, crisp 0.5 m flow-field cells, and 8-iteration single-file doorway separation.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "navigation",
+    "dungeon",
+    "corridors",
+    "tight",
+    "orca",
+    "hpa",
+    "interior"
+  ],
+  "overridden_modules": [
+    "AI/crowd_steering_config.json",
+    "Navigation/Frontier/moving_platform_and_flow_field_config.json",
+    "Navigation/Frontier/multi_radius_hpa_nav_config.json",
+    "Navigation/dynamic_nav_mesh_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (finer 0.5 m flow grid & 8-iter separation in bottlenecks)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low (~4 MiB for 512-poly tiles)",
+    "notes": "Prevents AI deadlock at narrow doorframes, spiral staircases, and cramped sewer intersections."
+  }
+}

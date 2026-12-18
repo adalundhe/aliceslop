@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "half_res_gtao": false,
+  "enable_cloud_god_rays": false,
+  "tsr_base_history_weight": 0.15,
+  "fog_base_density_m": 0.0
+}

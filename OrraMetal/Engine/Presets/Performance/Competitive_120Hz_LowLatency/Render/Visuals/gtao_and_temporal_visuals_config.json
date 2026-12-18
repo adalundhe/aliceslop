@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "half_res_gtao": true,
+  "enable_multi_bounce": false,
+  "enable_contact_micro_shadows": false,
+  "enable_cloud_god_rays": false,
+  "gtao_slices": 1,
+  "gtao_steps_per_side": 2,
+  "tsr_base_history_weight": 0.84,
+  "froxel_dim_x": 96,
+  "froxel_dim_y": 54,
+  "froxel_dim_z": 48
+}

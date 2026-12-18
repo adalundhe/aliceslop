@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "cascade_pitches_cm": [1.5, 6.0, 24.0],
+  "dt_s": 0.033333335,
+  "elastic_relax_tau_s": 0.25,
+  "pore_diffusivity_m2_s": 0.04,
+  "vertical_drain_rate_per_s": 1.8,
+  "storage_mm_per_kpa": 0.045,
+  "snow_sinter_rate_per_s": 0.45,
+  "rain_wash_rate_per_s": 0.0,
+  "snow_fill_mm_per_s": 0.0,
+  "ambient_temp_k": 285.15,
+  "relax_substeps": 3,
+  "use_active_tiles": true,
+  "max_persistent_pages": 4096,
+  "page_nonempty_threshold_mm": 0.02,
+  "cascade_blend_tiles": 1.0
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Lighting/spectral_caustics_config.schema.json",
+  "title": "SpectralCausticsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Lighting/spectral_caustics_config.json (source: OrraMetal/Engine/Render/Lighting/SpectralCaustics.hpp:53)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "color_space",
+    "enable_chromatic_dispersion",
+    "enable_fresnel_transmission",
+    "fixed_point_scale",
+    "heightfield_dim",
+    "optical_medium",
+    "photon_grid_dim",
+    "receiver_height",
+    "receiver_height_cm",
+    "receiver_span_cm",
+    "receiver_width",
+    "schema_version",
+    "surface_height_cm",
+    "surface_span_cm"
+  ],
+  "properties": {
+    "color_space": {
+      "type": "string",
+      "minLength": 1,
+      "default": "linear_srgb"
+    },
+    "enable_chromatic_dispersion": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_fresnel_transmission": {
+      "type": "boolean",
+      "default": true
+    },
+    "fixed_point_scale": {
+      "type": "number",
+      "minimum": 1024.0,
+      "maximum": 1048576.0,
+      "default": 4096.0
+    },
+    "heightfield_dim": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1024,
+      "default": 256
+    },
+    "optical_medium": {
+      "type": "string",
+      "minLength": 1,
+      "default": "flint_glass"
+    },
+    "photon_grid_dim": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1024,
+      "default": 256
+    },
+    "receiver_height": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 2048,
+      "default": 512
+    },
+    "receiver_height_cm": {
+      "type": "number",
+      "minimum": -10000.0,
+      "maximum": 10000.0,
+      "default": 0.0
+    },
+    "receiver_span_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 100000.0,
+      "default": 400.0
+    },
+    "receiver_width": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 2048,
+      "default": 512
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "surface_height_cm": {
+      "type": "number",
+      "minimum": -10000.0,
+      "maximum": 10000.0,
+      "default": 100.0
+    },
+    "surface_span_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 100000.0,
+      "default": 400.0
+    }
+  }
+}

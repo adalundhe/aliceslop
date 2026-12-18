@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "fog": {
+    "base_density": 0.006,
+    "albedo": [
+      0.32,
+      0.42,
+      0.62
+    ],
+    "sun_intensity": 0.15,
+    "ambient_intensity": 0.015
+  },
+  "exposure": {
+    "min_log2_lum": -14.0,
+    "min_ev100": -12.0,
+    "key_value": 0.09
+  }
+}

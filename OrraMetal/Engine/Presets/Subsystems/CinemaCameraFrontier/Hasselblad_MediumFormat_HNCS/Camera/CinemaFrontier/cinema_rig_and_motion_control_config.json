@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "mount": {
+    "default_mount": "dolly_track"
+  },
+  "scheimpflug": {
+    "focal_length_mm": 80.0,
+    "aperture_fstop": 2.8,
+    "sensor_width_mm": 53.4,
+    "sensor_height_mm": 40.0,
+    "tilt_deg": 0.0,
+    "swing_deg": 0.0
+  },
+  "framing_and_assist": {
+    "default_aspect_matte": "hasselblad_4_3",
+    "default_dp_overlay": "off"
+  }
+}

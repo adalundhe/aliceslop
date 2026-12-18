@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_candidates": 1024,
+  "max_top_results": 24,
+  "crowding_radius_m": 4.2
+}

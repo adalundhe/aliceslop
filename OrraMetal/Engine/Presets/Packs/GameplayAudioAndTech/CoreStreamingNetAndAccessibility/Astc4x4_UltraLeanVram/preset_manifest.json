@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/Astc4x4_UltraLeanVram",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "ASTC 4x4 & NTC — Ultra-Lean 64 MiB VRAM Texture Footprint",
+  "summary": "Tight UMA memory discipline for 8-16 GiB machines: 64 MiB high-mip pool, compact 32 px mip tails (16 MiB), 8 MiB/frame texture I/O pacing, 32 MiB asset & 16 MiB relocatable heaps, plus compact 256x256 QAT Neural Texture Compression targeting 30 dB PSNR.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "streaming",
+    "vram",
+    "astc",
+    "ntc",
+    "lean-memory",
+    "uma",
+    "laptop"
+  ],
+  "overridden_modules": [
+    "Core/memory_config.json",
+    "Render/Neural/neural_texture_compression_config.json",
+    "Streaming/resource_stream_engine_config.json",
+    "Streaming/texture_stream_pool_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (throttled 4-load/frame streaming cadence)",
+    "gpu_impact": "low (compact compressed texture residency reduces cache misses)",
+    "memory_impact": "very low (~112 MiB total texture + asset streaming budget)",
+    "notes": "Prevents unified-memory swap thrashing on base-RAM laptops while preserving sharp near-camera ASTC/NTC texels."
+  }
+}

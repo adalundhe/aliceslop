@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/LethalRealism_HeavyInertiaRagdoll",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Lethal Realism Heavy-Inertia Anatomical Ragdoll",
+  "summary": "Grounded cinematic trauma physics with zero pretzel-limb artifacts: 4 substeps x 6 solver iterations, steep 6.8 exponential anatomical ligament stops (480 Nm ceiling), 4-iteration self-collision stacking (0.62 limb friction), authentic 0.24 s terminal spasm into rapid dead-weight tone collapse, and wall-slump/stair-drape posture settling.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "ragdoll",
+    "realism",
+    "anatomical",
+    "heavy-inertia",
+    "trauma",
+    "cinematic"
+  ],
+  "overridden_modules": [
+    "Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.json",
+    "Physics/Ragdoll/Frontier/pose_matched_get_up_and_crowd_config.json",
+    "Physics/Ragdoll/articulated_ragdoll_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (4 substeps x 6 solver iterations + 4 self-collision iterations)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Signature grounded realism preset for duels, stealth takedowns, and gritty tactical action."
+  }
+}

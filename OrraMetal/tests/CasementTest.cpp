@@ -1,6 +1,6 @@
 // Link with City.o and its usual dependencies, run at the project root.
-#include "City.hpp"
-#include "Lighting/Casement.h"
+#include "Game/City/City.hpp"
+#include "Game/Lighting/Casement.h"
 #include <array>
 #include <cassert>
 #include <cmath>

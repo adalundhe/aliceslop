@@ -1,5 +1,5 @@
-#include "../RootFill.hpp"
-#include "../FibreDensity.hpp"
+#include "Game/City/RootFill.hpp"
+#include "Game/Characters/Garments/FibreDensity.hpp"
 #include <cassert>
 #include <cstring>
 

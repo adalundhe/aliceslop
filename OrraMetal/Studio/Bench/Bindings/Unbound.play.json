@@ -1,0 +1,5 @@
+{
+	"Graph/HotReload": "Loads graphs compiled to a dylib, which a page cannot build",
+	"Graph/Program": "Graph identity record, no behaviour of its own",
+	"Remote/Server": "Serves the protocol on a Unix socket, which a page may not open"
+}

@@ -1,5 +1,5 @@
-#include "Nell.hpp"
-#include "Combat/PanelAddress.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Combat/PanelAddress.hpp"
 #include <cstdio>
 #include <stdexcept>
 namespace {

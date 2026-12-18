@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "initial_candidates": 48,
+  "temporal_m_clamp": 24,
+  "spatial_neighbors": 4,
+  "normal_similarity_cos": 0.94,
+  "enable_visibility_pass": true
+}

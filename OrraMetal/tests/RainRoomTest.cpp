@@ -1,4 +1,4 @@
-#include "Sound.hpp"
+#include "Game/Audio/Sound.hpp"
 #include <cassert>
 #include <cmath>
 #include <cstdio>

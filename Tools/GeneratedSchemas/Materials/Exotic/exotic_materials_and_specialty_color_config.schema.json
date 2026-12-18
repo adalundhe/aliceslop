@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Materials/Exotic/exotic_materials_and_specialty_color_config.schema.json",
+  "title": "ExoticMaterialsAndSpecialtyColorConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Materials/Exotic/exotic_materials_and_specialty_color_config.json (source: OrraMetal/Engine/Materials/Exotic/ExoticMaterialsAndSpecialtyColor.hpp:188)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cpu_parallel_chunk",
+    "cvd_gamut_clamp_max",
+    "cvd_preserve_luminance",
+    "default_ambient_temp_c",
+    "default_cvd_deficiency",
+    "default_cvd_mode",
+    "default_cvd_severity",
+    "default_daltonization_strength",
+    "default_film_grain_amount",
+    "default_film_grain_scale",
+    "default_film_process",
+    "default_gpu_batch_capacity",
+    "default_lens_filter",
+    "default_material_capacity",
+    "enable_cvd_accessibility",
+    "enable_exotic_materials",
+    "enable_historical_film",
+    "gpu_batch_threadgroup_size",
+    "schema_version",
+    "white_furnace_energy_limit",
+    "white_furnace_samples"
+  ],
+  "properties": {
+    "cpu_parallel_chunk": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 512
+    },
+    "cvd_gamut_clamp_max": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "cvd_preserve_luminance": {
+      "type": "boolean",
+      "default": true
+    },
+    "default_ambient_temp_c": {
+      "type": "number",
+      "minimum": -40.0,
+      "maximum": 120.0,
+      "default": 25.0
+    },
+    "default_cvd_deficiency": {
+      "type": "string",
+      "minLength": 1,
+      "default": "none"
+    },
+    "default_cvd_mode": {
+      "type": "string",
+      "minLength": 1,
+      "default": "disabled"
+    },
+    "default_cvd_severity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0
+    },
+    "default_daltonization_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "default_film_grain_amount": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "default_film_grain_scale": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 64.0,
+      "default": 4.0
+    },
+    "default_film_process": {
+      "type": "string",
+      "minLength": 1,
+      "default": "none"
+    },
+    "default_gpu_batch_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 4096
+    },
+    "default_lens_filter": {
+      "type": "string",
+      "minLength": 1,
+      "default": "none"
+    },
+    "default_material_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384,
+      "default": 64
+    },
+    "enable_cvd_accessibility": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_exotic_materials": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_historical_film": {
+      "type": "boolean",
+      "default": false
+    },
+    "gpu_batch_threadgroup_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "white_furnace_energy_limit": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.05,
+      "default": 1.005
+    },
+    "white_furnace_samples": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 16384,
+      "default": 512
+    }
+  }
+}

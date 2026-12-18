@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "max_window_seconds": 60.0,
+  "control_slew": 0.0015,
+  "entrance_frames": 96.0,
+  "direct_decay_frames": 5400.0,
+  "branch_width_frames": 2100.0,
+  "branch_min_frames": 2200.0,
+  "branch_span_frames": 6000.0,
+  "branch_weight": 0.71,
+  "front_gain": 1.13,
+  "deep_gain": 0.66,
+  "body_gain": 0.52,
+  "hollow_gain": 0.29,
+  "grit_gain": 0.45,
+  "snap_gain": 0.23
+}

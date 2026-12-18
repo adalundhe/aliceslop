@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Rigid/Frontier/featherstone_articulation_config.schema.json",
+  "title": "FeatherstoneArticulationConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Rigid/Frontier/featherstone_articulation_config.json (source: OrraMetal/Engine/Physics/Rigid/Frontier/FeatherstoneArticulation.hpp:64)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cholesky_epsilon",
+    "default_armature",
+    "enable_parallel",
+    "gravity_mps2",
+    "integrator",
+    "joint_damping",
+    "limit_restitution",
+    "max_adaptive_substeps",
+    "max_links_per_articulation",
+    "max_worker_threads",
+    "schema_version",
+    "substeps_per_frame"
+  ],
+  "properties": {
+    "cholesky_epsilon": {
+      "type": "number",
+      "minimum": 1e-15,
+      "maximum": 0.01,
+      "default": 1e-12
+    },
+    "default_armature": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "default": 0.0
+    },
+    "enable_parallel": {
+      "type": "boolean",
+      "default": true
+    },
+    "gravity_mps2": {
+      "type": "number",
+      "minimum": -1000.0,
+      "maximum": 1000.0,
+      "default": -9.80665
+    },
+    "integrator": {
+      "type": "string",
+      "minLength": 1,
+      "default": "rk4"
+    },
+    "joint_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000.0,
+      "default": 0.0
+    },
+    "limit_restitution": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0
+    },
+    "max_adaptive_substeps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 512
+    },
+    "max_links_per_articulation": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 64
+    },
+    "max_worker_threads": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "substeps_per_frame": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 4
+    }
+  }
+}

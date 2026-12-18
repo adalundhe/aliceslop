@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "optics": {
+    "default_prescription": "imax_15perf_40mm_65mm",
+    "bokeh_character": "neutral_modern",
+    "focus_distance_m": 2.9,
+    "aperture_fstop": 2.8,
+    "iris_blade_count": 11,
+    "scheimpflug_tilt_deg": -5.1,
+    "scheimpflug_swing_deg": 0.0,
+    "natural_vignette_strength": 0.45
+  },
+  "ghosts_and_glare": {
+    "enable_pairwise_ghosts": true,
+    "ghost_intensity": 0.65,
+    "veiling_glare_strength": 0.12
+  }
+}

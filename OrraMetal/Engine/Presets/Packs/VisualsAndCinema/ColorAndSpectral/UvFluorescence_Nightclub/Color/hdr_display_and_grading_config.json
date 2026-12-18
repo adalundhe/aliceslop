@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "default_tonemapper": "aces_2_0",
+  "cdl_slope_rgb": [
+    1.05,
+    0.98,
+    1.18
+  ],
+  "cdl_saturation": 1.28,
+  "log_lift_rgb": [
+    -0.015,
+    -0.018,
+    0.012
+  ]
+}

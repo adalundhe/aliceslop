@@ -1,5 +1,5 @@
-#include "Lighting/DropLens.h"
-#include "Physics/ParticleExposure.h"
+#include "Game/Lighting/DropLens.h"
+#include "Game/Physics/ParticleExposure.h"
 #include <cassert>
 #include <cstdio>
 #include <numbers>
@@ -15,7 +15,7 @@ void radialMoments() {
 	double worst = 0;
 	for ( float z : { 2.f, 12.f, 58.f, 120.f, 191.f, 540.f, 3400.f } ) {
 		for ( float r : { .2f, .6f, 1.4f, 4.f, 15.f } ) {
-			const auto lens = footprint( r * z / 2250.f, z, 191.f, 2250.f, 1220.f, .65f );
+			const auto lens = footprint( r * z / 2250.f, z, 191.f, 2250.f, 1220.f, .65f, 2.f );
 			assert( lens.scale >= 1.f && lens.soft >= 0.f && lens.soft <= 1.f );
 			double m = 0, second = 0;
 			for ( int i = 0; i < 4096; ++i ) {
@@ -65,10 +65,18 @@ void motion() {
 }
 
 void bounds() {
-	assert( projected( 640.f, 680.f, -.1f, 3.f, .1f, 3100.f, 3840.f ).empty() );
-	assert( projected( -460.f, -380.f, 1.1f, 3.f, .3f, 3100.f, 2160.f ).empty() );
-	assert( projected( 0, 0, -7.f, -3.f, 4.f, 1100.f, 1920.f ).empty() );
-	assert( !projected( -4.f, 4.f, 1.f, 3.f, .2f, 2000.f, 2160.f ).empty() );
+	// An entire drop lies between the narrow and standard near planes.
+	assert( !projected( 0, 0, 1.2f, 1.5f, .1f, 1100.f, 1920.f, 1.f ).empty() );
+	assert( projected( 0, 0, 1.2f, 1.5f, .1f, 1100.f, 1920.f, 2.f ).empty() );
+	const auto close = footprint( .01f, 1.f, 1.f, 100.f, 1.f, .65f, 1.f );
+	const auto standard = footprint( .01f, 1.f, 1.f, 100.f, 1.f, .65f, 2.f );
+	assert( close.scale < standard.scale );
+	assert( std::abs( close.soft - .4225f / 1.4225f ) < .000001f );
+	assert( std::abs( standard.soft - .4225f / .6725f ) < .000001f );
+	assert( projected( 640.f, 680.f, -.1f, 3.f, .1f, 3100.f, 3840.f, 2.f ).empty() );
+	assert( projected( -460.f, -380.f, 1.1f, 3.f, .3f, 3100.f, 2160.f, 2.f ).empty() );
+	assert( projected( 0, 0, -7.f, -3.f, 4.f, 1100.f, 1920.f, 2.f ).empty() );
+	assert( !projected( -4.f, 4.f, 1.f, 3.f, .2f, 2000.f, 2160.f, 2.f ).empty() );
 	std::mt19937 state( 127 );
 	std::uniform_real_distribution<float> random( -1.f, 1.f );
 	unsigned checked = 0, rejected = 0;
@@ -78,7 +86,7 @@ void bounds() {
 		const float x = 8.f * random( state ), y = 8.f * random( state ), a = 1.f + 6.f * random( state ),
 					b = 2.f + 7.f * random( state );
 		const float jitter = random( state ) / pixels, scale = 2.f * f / pixels;
-		const auto extent = projected( scale * x + jitter * a, scale * y + jitter * b, a, b, r, f, pixels );
+		const auto extent = projected( scale * x + jitter * a, scale * y + jitter * b, a, b, r, f, pixels, 2.f );
 		rejected += extent.empty();
 		for ( int k = 0; k <= 8; ++k )
 			for ( int j = 0; j < 20; ++j ) {

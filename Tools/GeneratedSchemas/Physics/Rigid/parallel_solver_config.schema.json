@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Rigid/parallel_solver_config.schema.json",
+  "title": "ParallelSolverConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Rigid/parallel_solver_config.json (source: OrraMetal/Engine/Physics/Rigid/IslandRows.hpp:45)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "angular_damping",
+    "baumgarte_factor",
+    "emit_contact_events",
+    "enable_gyroscopic",
+    "enable_parallel",
+    "enable_sleeping",
+    "enable_warm_start",
+    "large_island_body_threshold",
+    "large_island_constraint_threshold",
+    "linear_damping",
+    "max_worker_threads",
+    "penetration_slop_cm",
+    "profile_phases",
+    "restitution_threshold_mps",
+    "schema_version",
+    "sleep_angular_threshold_rad_s",
+    "sleep_linear_threshold_mps",
+    "sleep_ticks_required",
+    "velocity_iterations"
+  ],
+  "properties": {
+    "angular_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.05
+    },
+    "baumgarte_factor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.22
+    },
+    "bounds_chunk": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "emit_contact_events": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_gyroscopic": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_parallel": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_sleeping": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_warm_start": {
+      "type": "boolean",
+      "default": true
+    },
+    "island_full_team_contacts": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512
+    },
+    "island_union_chunk": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512
+    },
+    "island_work_per_worker": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "large_island_body_threshold": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 65536,
+      "default": 48
+    },
+    "large_island_constraint_threshold": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 262144,
+      "default": 64
+    },
+    "linear_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.05
+    },
+    "max_worker_threads": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256,
+      "default": 0
+    },
+    "parallel_cache_contacts": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "parallel_collision_bodies": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "parallel_collision_pairs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "parallel_integration_bodies": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "parallel_refit_bodies": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "parallel_union_contacts": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16384
+    },
+    "penetration_slop_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.05
+    },
+    "position_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 4
+    },
+    "profile_phases": {
+      "type": "boolean",
+      "default": false
+    },
+    "restitution_threshold_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.5
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sleep_angular_threshold_rad_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.06
+    },
+    "sleep_linear_threshold_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.04
+    },
+    "sleep_ticks_required": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60000,
+      "default": 45
+    },
+    "velocity_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 10
+    }
+  }
+}

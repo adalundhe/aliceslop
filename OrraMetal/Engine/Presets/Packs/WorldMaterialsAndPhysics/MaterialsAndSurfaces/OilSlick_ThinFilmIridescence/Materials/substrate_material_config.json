@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "physics": {
+    "oil_default_ior": 1.52,
+    "oil_default_thickness_nm": 460.0,
+    "water_ior": 1.333,
+    "hydroplane_film_scale_mm": 0.85,
+    "glint_max_weight": 0.34
+  }
+}

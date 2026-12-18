@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Color/spectral_engine_config.schema.json",
+  "title": "SpectralEngineConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Color/spectral_engine_config.json (source: OrraMetal/Engine/Color/SpectralEngine.hpp:92)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_fluorescence_quantum_yield",
+    "default_gpu_batch_capacity",
+    "default_illuminant",
+    "default_multi_bounce_count",
+    "default_uplift_space",
+    "enable_fluorescence",
+    "gauss_newton_max_iters",
+    "gauss_newton_tolerance",
+    "gpu_polish_iters",
+    "max_coeff_magnitude",
+    "quadrature_bins",
+    "schema_version",
+    "seed_lut_dim",
+    "use_all_cores_for_lut_build"
+  ],
+  "properties": {
+    "default_fluorescence_quantum_yield": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.72
+    },
+    "default_gpu_batch_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 4096
+    },
+    "default_illuminant": {
+      "type": "string",
+      "minLength": 1,
+      "default": "cie_d65"
+    },
+    "default_multi_bounce_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 4
+    },
+    "default_uplift_space": {
+      "type": "string",
+      "minLength": 1,
+      "default": "rec709_srgb"
+    },
+    "enable_fluorescence": {
+      "type": "boolean",
+      "default": true
+    },
+    "gauss_newton_max_iters": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 16
+    },
+    "gauss_newton_tolerance": {
+      "type": "number",
+      "minimum": 1e-08,
+      "maximum": 1.0,
+      "default": 1e-05
+    },
+    "gpu_polish_iters": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256,
+      "default": 10
+    },
+    "max_coeff_magnitude": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100000.0,
+      "default": 180.0
+    },
+    "quadrature_bins": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 1024,
+      "default": 32
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "seed_lut_dim": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 256,
+      "default": 16
+    },
+    "use_all_cores_for_lut_build": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "transport": {
+    "max_packet_bytes": 1200,
+    "channel_count": 4,
+    "reliable_send_window": 256,
+    "reliable_recv_window": 256,
+    "reliable_payload_pool_bytes": 32768,
+    "inflight_packet_window": 256,
+    "fast_retransmit_gap": 3,
+    "retransmit_rto_multiplier": 1.5,
+    "initial_rtt_ms": 50.0,
+    "min_rto_ms": 20.0,
+    "max_rto_ms": 2000.0,
+    "rtt_ewma_alpha": 0.125,
+    "rtt_var_beta": 0.25,
+    "initial_cwnd_bytes": 14400,
+    "min_cwnd_bytes": 2400,
+    "max_cwnd_bytes": 1048576,
+    "aimd_additive_bytes_per_ack": 1200,
+    "aimd_loss_beta": 0.7,
+    "pacing_gain": 1.25
+  },
+  "quantization": {
+    "pos_min_m": -2048.0,
+    "pos_max_m": 2048.0,
+    "pos_bits": 18,
+    "vel_min_mps": -128.0,
+    "vel_max_mps": 128.0,
+    "vel_bits": 12,
+    "quat_comp_bits": 10,
+    "pos_delta_eps_m": 0.005,
+    "vel_delta_eps_mps": 0.01,
+    "rot_delta_dot_threshold": 0.99995
+  },
+  "replication": {
+    "max_entities": 1024,
+    "baseline_history_ticks": 16,
+    "max_relevancy_distance_m": 250.0,
+    "view_cone_cos_half_angle": 0.5,
+    "view_cone_boost": 3.0,
+    "velocity_weight": 0.25,
+    "owner_affinity_boost": 6.0,
+    "dirty_priority_boost": 4.0,
+    "bandwidth_budget_bytes_per_tick": 1024
+  },
+  "lag_compensation": {
+    "max_tracked_entities": 32,
+    "history_ring_ticks": 64,
+    "max_capsules_per_entity": 8,
+    "max_rewind_ms": 250.0,
+    "server_tick_rate_hz": 60.0
+  }
+}

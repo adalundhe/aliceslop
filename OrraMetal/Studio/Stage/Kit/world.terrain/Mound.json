@@ -1,0 +1,8 @@
+{
+  "kind": "world.terrain",
+  "name": "Mound",
+  "values": {
+    "op": "SdfOpSmoothUnion",
+    "radiusCm": 150
+  }
+}

@@ -1,6 +1,6 @@
 #pragma once
 // Compiled GuardResponse.orr  c50baa23818a4782a3d096b3cad932e7b07f73dea7baec18f5d492ac39aaf123
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::GuardResponse {
 struct Data {
     float limitMps;

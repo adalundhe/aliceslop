@@ -1,6 +1,6 @@
-#include "Combat/WallPatch.hpp"
-#include "Combat/Arrest.hpp"
-#include "Combat/Recoil.hpp"
+#include "Game/Combat/WallPatch.hpp"
+#include "Game/Combat/Arrest.hpp"
+#include "Game/Combat/Recoil.hpp"
 #include <cstdio>
 #include <stdexcept>
 using namespace orra;

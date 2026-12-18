@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/ZeroLeak_Interior_RadianceCascades",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Zero-Leak Interior Radiance Cascades GI",
+  "summary": "Dense 256x256x4 3D Radiance Cascades probe grid across 6 cascades with fine 35cm Cascade-0 range, 8-dir angular sampling, strict bilinear-fix anti-leaking, 0.92 multi-bounce, and bent-normal GTAO.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "gi",
+    "radiance-cascades",
+    "zero-leak",
+    "interior",
+    "multi-bounce"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/radiance_cascades_config.json",
+    "Render/Visuals/gtao_and_temporal_visuals_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "high (256x256x4 6-cascade 8-dir probe marching)",
+    "memory_impact": "medium-high (+3D cascade probe atlas)",
+    "notes": "Eliminates thin-wall light bleeding in multi-room buildings, catacombs, and dense interiors."
+  }
+}

@@ -1,6 +1,6 @@
-#include "TideMark.h"
-#include "City.hpp"
-#include "Physics/RainAtlas.hpp"
+#include "Game/City/TideMark.h"
+#include "Game/City/City.hpp"
+#include "Game/Physics/RainAtlas.hpp"
 #include "Resources/Generated/Lighter.hpp"
 #include <array>
 #include <cassert>

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "self_collision_cell_size_cm": 0.5,
+  "self_collision_thickness_cm": 0.12,
+  "self_collision_hash_table_buckets": 131072,
+  "default_max_self_collision_pairs": 65536
+}

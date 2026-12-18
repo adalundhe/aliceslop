@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Cabinet.orr  0bffd6f5197149130e93e1edea2b3c045caeb6df3c2f56d948cacceba5c53639
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::Cabinet {
 struct Data {

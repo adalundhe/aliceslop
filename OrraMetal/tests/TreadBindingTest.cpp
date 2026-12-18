@@ -1,10 +1,10 @@
 // The current cooked mesh, resident characters, collision world and boot
 // transforms. Two independent weather histories share one immutable shape.
-#include "Physics/Press.hpp"
-#include "Physics/World.hpp"
-#include "Residency.hpp"
-#include "Nell.hpp"
-#include "Observe.hpp"
+#include "Game/Physics/Press.hpp"
+#include "Game/Physics/World.hpp"
+#include "Game/Runtime/Residency.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Runtime/Observe.hpp"
 #include <cstdio>
 #include <stdexcept>
 using namespace orra;

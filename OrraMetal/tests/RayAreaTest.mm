@@ -60,9 +60,9 @@ std::string body( const std::string& shader, const char* signature ) {
 }
 
 std::vector<Reading> run( const std::vector<Case>& scenes ) {
-	const auto shader = read( "OrraMetal/Glass.metal" );
-	const auto emitter = read( "OrraMetal/Lighting/Emitter.metal" );
-	auto transport = read( "OrraMetal/Lighting/Transport.h" );
+	const auto shader = read( "OrraMetal/Game/Characters/Nell/Glass.metal" );
+	const auto emitter = read( "OrraMetal/Game/Lighting/Emitter.metal" );
+	auto transport = read( "OrraMetal/Game/Lighting/Transport.h" );
 	if ( transport.starts_with( "#pragma once" ) )
 		transport.erase( 0, transport.find( '\n' ) );
 	std::string source = "#include <metal_stdlib>\nusing namespace metal;\n" + transport + "\n" +

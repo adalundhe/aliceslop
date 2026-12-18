@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_thread_count": 1,
+  "max_worker_threads": 1,
+  "worker_spin_us": 0,
+  "wait_spin_us": 0
+}

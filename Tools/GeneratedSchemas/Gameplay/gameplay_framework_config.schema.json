@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Gameplay/gameplay_framework_config.schema.json",
+  "title": "GameplayFrameworkConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Gameplay/gameplay_framework_config.json (source: OrraMetal/Engine/Gameplay/GameplayFramework.hpp:69)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "attribute_change_epsilon",
+    "initial_active_trigger_pairs",
+    "initial_prefab_reserve",
+    "initial_tag_reserve",
+    "initial_trigger_volumes",
+    "schema_version"
+  ],
+  "properties": {
+    "attribute_change_epsilon": {
+      "type": "number",
+      "minimum": 1e-09,
+      "maximum": 1.0,
+      "default": 1e-06
+    },
+    "initial_active_trigger_pairs": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4194304,
+      "default": 512
+    },
+    "initial_prefab_reserve": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 1048576,
+      "default": 64
+    },
+    "initial_tag_reserve": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65534,
+      "default": 128
+    },
+    "initial_trigger_volumes": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 1048576,
+      "default": 64
+    },
+    "max_attributes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65534,
+      "default": 32
+    },
+    "max_modifiers_per_set": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 64
+    },
+    "max_registered_tags": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 65534,
+      "default": 512
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

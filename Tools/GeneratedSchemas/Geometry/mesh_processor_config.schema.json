@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Geometry/mesh_processor_config.schema.json",
+  "title": "MeshProcessorConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Geometry/mesh_processor_config.json (source: OrraMetal/Engine/Geometry/MeshProcessor.hpp:69)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "max_bone_influences",
+    "max_meshlet_triangles",
+    "max_meshlet_vertices",
+    "meshlet_fallback_probe_count",
+    "qem_boundary_penalty_weight",
+    "qem_material_seam_penalty_weight",
+    "qem_max_normal_flip_cos",
+    "qem_skin_discontinuity_penalty",
+    "qem_uv_seam_penalty_weight",
+    "schema_version",
+    "voronoi_default_density_kg_m3",
+    "voronoi_interior_uv_scale",
+    "voronoi_plane_epsilon_cm",
+    "voronoi_weld_epsilon_cm"
+  ],
+  "properties": {
+    "max_bone_influences": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 8
+    },
+    "max_meshlet_triangles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 512,
+      "default": 124
+    },
+    "max_meshlet_vertices": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 256,
+      "default": 64
+    },
+    "meshlet_fallback_probe_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 64
+    },
+    "qem_boundary_penalty_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000000.0,
+      "default": 1000.0
+    },
+    "qem_material_seam_penalty_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000000.0,
+      "default": 500.0
+    },
+    "qem_max_normal_flip_cos": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "default": 0.25
+    },
+    "qem_skin_discontinuity_penalty": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000000.0,
+      "default": 20.0
+    },
+    "qem_uv_seam_penalty_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000000.0,
+      "default": 250.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "voronoi_default_density_kg_m3": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100000.0,
+      "default": 2400.0
+    },
+    "voronoi_interior_uv_scale": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1000.0,
+      "default": 0.02
+    },
+    "voronoi_plane_epsilon_cm": {
+      "type": "number",
+      "minimum": 1e-08,
+      "maximum": 10.0,
+      "default": 0.0001
+    },
+    "voronoi_weld_epsilon_cm": {
+      "type": "number",
+      "minimum": 1e-07,
+      "maximum": 10.0,
+      "default": 0.001
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_spatial_entities": 512,
+  "default_debounce_sec": 0.08,
+  "default_hysteresis_band": 0.12
+}

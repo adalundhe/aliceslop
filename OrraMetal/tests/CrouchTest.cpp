@@ -1,15 +1,15 @@
 // Delivered rig poses on ordinary fixed ticks. Report the shape independently
 // from sole contact. A correct baseline and a smooth joint trace still need
 // review in the game camera with the complete costume.
-#include "FootSupport.hpp"
-#include "Nell.hpp"
-#include "Groom.hpp"
-#include "Cast.hpp"
-#include "City.hpp"
+#include "tests/FootSupport.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Characters/Nell/Groom.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/City/City.hpp"
 #include "Resources/Generated/SkeletonBind.hpp"
-#include "Combat/ReceivingSkin.hpp"
-#include "DressMotion.hpp"
-#include "Jewellery.hpp"
+#include "Game/Combat/ReceivingSkin.hpp"
+#include "Game/Characters/Garments/DressMotion.hpp"
+#include "Game/Characters/Garments/Jewellery.hpp"
 #include <iterator>
 #include <memory>
 #include <algorithm>

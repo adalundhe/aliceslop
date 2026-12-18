@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AiAndTactics/DenseSquad_40Members",
+  "category": "Packs",
+  "domain": "AiAndTactics",
+  "title": "Dense Squad — 40-Member Battalion & Hungarian Role Assignment",
+  "summary": "Large-formation tactical infantry: 40 members per squad with 40x40 Hungarian optimal role matching, 24 token holders per attack kind (6 melee / 6 ranged / 3 heavy), 2,048 crowd steering agents with 8 separation iterations, and 1,024 tactical cover queries.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "squad",
+    "40-members",
+    "battalion",
+    "formation",
+    "crowd-steering"
+  ],
+  "overridden_modules": [
+    "AI/crowd_steering_config.json",
+    "AI/influence_map_config.json",
+    "AI/squad_director_config.json",
+    "AI/tactical_query_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (40x40 Hungarian assignment + 8-iter ORCA separation)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low-medium (~6 MiB for 2,048 steering & 1,024 cover candidate buffers)",
+    "notes": "Enables pitched company-scale skirmishes without squad fragmentation or clumped overlapping units."
+  }
+}

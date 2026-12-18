@@ -1,0 +1,641 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Cinematics/CinemaFrontier/autonomous_director_and_multi_cam_editorial_config.schema.json",
+  "title": "AutonomousDirectorAndMultiCamEditorialConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Cinematics/CinemaFrontier/autonomous_director_and_multi_cam_editorial_config.json (source: OrraMetal/Engine/Cinematics/CinemaFrontier/AutonomousDirectorAndMultiCamEditorial.h:736)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "editorial",
+    "enabled",
+    "film_grammar",
+    "focus_puller",
+    "limits",
+    "operator_rig",
+    "schema_version",
+    "switcher"
+  ],
+  "properties": {
+    "editorial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_aspect_morph_duration_sec",
+        "default_drop_frame",
+        "default_fps_den",
+        "default_fps_num",
+        "default_handle_frames",
+        "default_scouting_day_of_year",
+        "default_scouting_latitude_deg",
+        "max_speed_ramp_multiplier",
+        "min_speed_ramp_multiplier",
+        "scouting_lens_kit_focal_mm",
+        "scouting_lens_kit_min_tstop"
+      ],
+      "properties": {
+        "default_aspect_morph_duration_sec": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 30.0,
+          "default": 1.5
+        },
+        "default_drop_frame": {
+          "type": "boolean",
+          "default": false
+        },
+        "default_fps_den": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "default_fps_num": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 24
+        },
+        "default_handle_frames": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 24
+        },
+        "default_scouting_day_of_year": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 366,
+          "default": 172
+        },
+        "default_scouting_latitude_deg": {
+          "type": "number",
+          "minimum": -90.0,
+          "maximum": 90.0,
+          "default": 34.05
+        },
+        "max_speed_ramp_multiplier": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 16.0
+        },
+        "min_speed_ramp_multiplier": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1.0,
+          "default": 0.05
+        },
+        "scouting_lens_kit_focal_mm": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number",
+            "minimum": 8.0
+          },
+          "default": [
+            18.0,
+            24.0,
+            35.0,
+            50.0,
+            85.0,
+            135.0
+          ]
+        },
+        "scouting_lens_kit_min_tstop": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 64.0
+          },
+          "default": [
+            2.0,
+            1.5,
+            1.4,
+            1.4,
+            1.4,
+            2.0
+          ]
+        }
+      }
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "film_grammar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "axis_bridge_max_continuous_step_deg",
+        "axis_bridge_neutral_yaw_tol_deg",
+        "ensemble_max_focal_mm",
+        "ensemble_max_pullback_m",
+        "ensemble_min_focal_mm",
+        "ensemble_min_pullback_m",
+        "ensemble_sensor_width_mm",
+        "ensemble_target_headroom_ndc",
+        "ensemble_target_lead_room_ndc",
+        "joint_crop_band_half_ndc",
+        "line_of_action_min_margin_m",
+        "max_eyeline_mismatch_deg",
+        "min_cut_angle_deg",
+        "min_focal_size_delta_frac",
+        "penalty_180_line",
+        "penalty_30_deg_jump",
+        "penalty_eyeline",
+        "penalty_joint_crop",
+        "penalty_silhouette_merger",
+        "silhouette_overlap_threshold_ndc"
+      ],
+      "properties": {
+        "axis_bridge_max_continuous_step_deg": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 170.0,
+          "default": 45.0
+        },
+        "axis_bridge_neutral_yaw_tol_deg": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 45.0,
+          "default": 12.0
+        },
+        "ensemble_max_focal_mm": {
+          "type": "number",
+          "minimum": 12.0,
+          "default": 135.0
+        },
+        "ensemble_max_pullback_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 28.0
+        },
+        "ensemble_min_focal_mm": {
+          "type": "number",
+          "minimum": 8.0,
+          "default": 18.0
+        },
+        "ensemble_min_pullback_m": {
+          "type": "number",
+          "minimum": 0.2,
+          "default": 1.2
+        },
+        "ensemble_sensor_width_mm": {
+          "type": "number",
+          "minimum": 8.0,
+          "maximum": 100.0,
+          "default": 36.0
+        },
+        "ensemble_target_headroom_ndc": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.45,
+          "default": 0.12
+        },
+        "ensemble_target_lead_room_ndc": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.45,
+          "default": 0.14
+        },
+        "joint_crop_band_half_ndc": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.25,
+          "default": 0.055
+        },
+        "line_of_action_min_margin_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.15
+        },
+        "max_eyeline_mismatch_deg": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 90.0,
+          "default": 18.0
+        },
+        "min_cut_angle_deg": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 120.0,
+          "default": 30.0
+        },
+        "min_focal_size_delta_frac": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 2.0,
+          "default": 0.2
+        },
+        "penalty_180_line": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.45
+        },
+        "penalty_30_deg_jump": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.25
+        },
+        "penalty_eyeline": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.2
+        },
+        "penalty_joint_crop": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.08
+        },
+        "penalty_silhouette_merger": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.07
+        },
+        "silhouette_overlap_threshold_ndc": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.5,
+          "default": 0.08
+        }
+      }
+    },
+    "focus_puller": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_anticipation_lead_sec",
+        "lens_ring_inertia_kg_m2",
+        "max_focus_distance_m",
+        "max_motor_accel_mps2",
+        "max_motor_torque_nm",
+        "max_motor_velocity_mps",
+        "min_focus_distance_m",
+        "rack_dialogue_trigger_weight",
+        "rack_focus_duration_sec",
+        "rack_min_depth_delta_m",
+        "rack_threat_trigger_weight",
+        "ring_gear_linear_gain"
+      ],
+      "properties": {
+        "default_anticipation_lead_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.14
+        },
+        "lens_ring_inertia_kg_m2": {
+          "type": "number",
+          "minimum": 1e-05,
+          "default": 0.0045
+        },
+        "max_focus_distance_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 150.0
+        },
+        "max_motor_accel_mps2": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 28.0
+        },
+        "max_motor_torque_nm": {
+          "type": "number",
+          "minimum": 0.05,
+          "default": 1.8
+        },
+        "max_motor_velocity_mps": {
+          "type": "number",
+          "minimum": 0.1,
+          "default": 6.5
+        },
+        "min_focus_distance_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10.0,
+          "default": 0.3
+        },
+        "rack_dialogue_trigger_weight": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.55
+        },
+        "rack_focus_duration_sec": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10.0,
+          "default": 0.65
+        },
+        "rack_min_depth_delta_m": {
+          "type": "number",
+          "minimum": 0.01,
+          "default": 0.35
+        },
+        "rack_threat_trigger_weight": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.65
+        },
+        "ring_gear_linear_gain": {
+          "type": "number",
+          "minimum": 0.0001,
+          "default": 0.08
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_actors",
+        "max_camera_rigs",
+        "max_clips_per_track",
+        "max_editorial_tracks",
+        "max_event_queue_size",
+        "max_scouting_snapshots",
+        "max_speed_ramp_keys",
+        "max_takes_per_clip"
+      ],
+      "properties": {
+        "max_actors": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_camera_rigs": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        },
+        "max_clips_per_track": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 512
+        },
+        "max_editorial_tracks": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_event_queue_size": {
+          "type": "integer",
+          "minimum": 4,
+          "default": 64
+        },
+        "max_scouting_snapshots": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_speed_ramp_keys": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_takes_per_clip": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        }
+      }
+    },
+    "operator_rig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dolly_rail_chatter_amp_m",
+        "dolly_rail_lateral_stiffness",
+        "gimbal_rot_damping",
+        "gimbal_rot_omega",
+        "gimbal_walk_bob_gain",
+        "handheld_breath_freq_hz",
+        "handheld_breath_heave_m",
+        "handheld_breath_pitch_rad",
+        "handheld_footstep_impulse_gain",
+        "handheld_pos_damping",
+        "handheld_pos_omega",
+        "russian_arm_max_accel_lag_m",
+        "russian_arm_suspension_damping",
+        "russian_arm_suspension_omega",
+        "steadicam_footstep_attenuation",
+        "steadicam_iso_damping",
+        "steadicam_iso_omega",
+        "technocrane_boom_damping",
+        "technocrane_boom_inertia_sec"
+      ],
+      "properties": {
+        "dolly_rail_chatter_amp_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.05,
+          "default": 0.0005
+        },
+        "dolly_rail_lateral_stiffness": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 120.0
+        },
+        "gimbal_rot_damping": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3.0,
+          "default": 0.98
+        },
+        "gimbal_rot_omega": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 16.0
+        },
+        "gimbal_walk_bob_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.42
+        },
+        "handheld_breath_freq_hz": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 3.0,
+          "default": 0.26
+        },
+        "handheld_breath_heave_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.25,
+          "default": 0.012
+        },
+        "handheld_breath_pitch_rad": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.25,
+          "default": 0.0085
+        },
+        "handheld_footstep_impulse_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 1.0
+        },
+        "handheld_pos_damping": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 3.0,
+          "default": 0.48
+        },
+        "handheld_pos_omega": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 26.0
+        },
+        "russian_arm_max_accel_lag_m": {
+          "type": "number",
+          "minimum": 0.01,
+          "default": 0.45
+        },
+        "russian_arm_suspension_damping": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3.0,
+          "default": 0.72
+        },
+        "russian_arm_suspension_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 30.0,
+          "default": 4.6
+        },
+        "steadicam_footstep_attenuation": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 1.0,
+          "default": 0.14
+        },
+        "steadicam_iso_damping": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3.0,
+          "default": 0.94
+        },
+        "steadicam_iso_omega": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 20.0,
+          "default": 3.2
+        },
+        "technocrane_boom_damping": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3.0,
+          "default": 0.88
+        },
+        "technocrane_boom_inertia_sec": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 5.0,
+          "default": 0.42
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "switcher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ai_grammar_min_accept_score",
+        "beat_lock_tolerance_sec",
+        "default_j_cut_lead_sec",
+        "default_l_cut_trail_sec",
+        "foreground_wipe_duration_sec",
+        "gameplay_handoff_duration_sec",
+        "match_action_drop_confirm_ratio",
+        "match_action_min_peak_velocity",
+        "match_action_window_sec",
+        "min_shot_hold_sec",
+        "whip_pan_duration_sec",
+        "whip_pan_min_ang_vel_radps"
+      ],
+      "properties": {
+        "ai_grammar_min_accept_score": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.6
+        },
+        "beat_lock_tolerance_sec": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.5,
+          "default": 0.04
+        },
+        "default_j_cut_lead_sec": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 10.0,
+          "default": 0.45
+        },
+        "default_l_cut_trail_sec": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 10.0,
+          "default": 0.55
+        },
+        "foreground_wipe_duration_sec": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 3.0,
+          "default": 0.34
+        },
+        "gameplay_handoff_duration_sec": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10.0,
+          "default": 0.65
+        },
+        "match_action_drop_confirm_ratio": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 0.999,
+          "default": 0.96
+        },
+        "match_action_min_peak_velocity": {
+          "type": "number",
+          "minimum": 0.1,
+          "default": 3.5
+        },
+        "match_action_window_sec": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 2.0,
+          "default": 0.18
+        },
+        "min_shot_hold_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 30.0,
+          "default": 0.8
+        },
+        "whip_pan_duration_sec": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 3.0,
+          "default": 0.28
+        },
+        "whip_pan_min_ang_vel_radps": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 7.5
+        }
+      }
+    }
+  }
+}

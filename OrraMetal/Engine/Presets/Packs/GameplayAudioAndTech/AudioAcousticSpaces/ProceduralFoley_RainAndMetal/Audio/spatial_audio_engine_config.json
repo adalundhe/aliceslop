@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_physical_voices": 64,
+  "max_total_voices": 256
+}

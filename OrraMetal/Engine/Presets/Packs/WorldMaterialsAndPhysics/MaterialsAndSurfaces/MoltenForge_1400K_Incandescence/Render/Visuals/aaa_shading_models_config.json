@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "enable_belcour_thin_film": true,
+  "thin_film_default_ior": 2.4,
+  "thin_film_min_nm": 30.0,
+  "thin_film_max_nm": 420.0
+}

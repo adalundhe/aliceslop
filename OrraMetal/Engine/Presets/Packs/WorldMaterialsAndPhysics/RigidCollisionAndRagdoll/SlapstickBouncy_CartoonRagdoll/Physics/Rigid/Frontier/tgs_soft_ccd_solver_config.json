@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "restitution_threshold_mps": 0.25,
+  "linear_damping": 0.01,
+  "angular_damping": 0.01
+}

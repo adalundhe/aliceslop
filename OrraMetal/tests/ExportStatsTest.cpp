@@ -1,4 +1,4 @@
-#include "../ExportStats.hpp"
+#include "Game/Runtime/ExportStats.hpp"
 #include <cassert>
 #include <iterator>
 #include <limits>
@@ -42,7 +42,7 @@ void rejectedFrames() {
 
 void heldFrames() {
 	ExportStats lower( 7 );
-	constexpr double bound = FrameStats::floorMs;
+	const double bound = FrameStats::standalone().floorMs();
 	const double costs[] = { bound, bound + .000002, bound + .0000005, 35., 36., 37., 18. };
 	for ( unsigned i = 0; i < 7; ++i )
 		lower.add( i, i, i % 2, costs[i] );
@@ -107,6 +107,21 @@ void maximumTrace() {
 } // namespace
 
 int main() {
+	{
+		using namespace engine::core;
+		auto registry = game::orra::runtime::projectRegistry();
+		registry->setGameOverrideJson( "Runtime/FrameStats", R"({
+            "target_fps":40.0, "floor_fps":24.0, "tolerance_ms":0.002
+        })" );
+		const auto config = *requireConfigOrThrow( FrameStats::Profile::loadDefaultConfig( *registry ) );
+		ExportStats film( 4, config );
+		film.add( 0, 0, 0, 25.001 );
+		film.add( 1, 2, 1, 25.003 );
+		film.add( 2, 4, 0, 31. );
+		film.add( 3, 6, 0, 42. );
+		auto result = film.report( false );
+		assert( result.all.overBudget == 3 && result.all.overFloor == 1 );
+	}
 	rejectedFrames();
 	heldFrames();
 	crossingStages();

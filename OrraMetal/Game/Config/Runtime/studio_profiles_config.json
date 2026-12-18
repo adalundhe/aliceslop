@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "presets": [
+    "Subsystems/Rigging/HeroAnatomical_12Weights_400Bones",
+    "Subsystems/Rigging/FacialCloseUp_96AU_FACS",
+    "Subsystems/Render/Frontier2030_NeuralAndGlints",
+    "Subsystems/CinemaCameraFrontier/Cooke_SpeedPanchro_SoapBubble"
+  ]
+}

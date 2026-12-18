@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "deform_window_extent_cm": 10000.0,
+  "deform_enabled": true,
+  "target_pixel_error": 1.0,
+  "max_tess_factor": 24.0
+}

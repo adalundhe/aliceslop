@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_observations_per_tick": 8192,
+  "default_ring_capacity": 1024,
+  "min_observation_confidence": 0.01,
+  "max_uncertainty_radius_m": 200.0
+}

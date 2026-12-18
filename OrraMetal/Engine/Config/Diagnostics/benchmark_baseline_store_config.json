@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "baseline_schema_version": 1,
+  "min_raw_samples": 15,
+  "max_raw_samples_per_series": 100000,
+  "regression_threshold_pct": 5.0,
+  "improvement_threshold_pct": 5.0,
+  "significance_alpha": 0.05,
+  "bootstrap_resamples": 2000,
+  "bootstrap_confidence_level": 0.95,
+  "bootstrap_seed": 1337,
+  "require_quiet_lease_receipt": true,
+  "require_matching_hardware_fingerprint": true,
+  "forbid_unmeasured_multipliers": true
+}

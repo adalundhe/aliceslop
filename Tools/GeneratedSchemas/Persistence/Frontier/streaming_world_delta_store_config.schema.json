@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Persistence/Frontier/streaming_world_delta_store_config.schema.json",
+  "title": "StreamingWorldDeltaStoreConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Persistence/Frontier/streaming_world_delta_store_config.json (source: OrraMetal/Engine/Persistence/Frontier/StreamingWorldDeltaStore.hpp:166)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "compression_codec",
+    "cow_snapshot_budget_us",
+    "initial_cell_capacity",
+    "max_cells",
+    "max_entity_record_bytes",
+    "max_fields_per_entity",
+    "max_migration_hops",
+    "parallel_compress_threads",
+    "parallel_load_threads",
+    "quick_load_budget_ms",
+    "schema_version"
+  ],
+  "properties": {
+    "compression_codec": {
+      "type": "string",
+      "minLength": 1,
+      "default": "lz4"
+    },
+    "cow_snapshot_budget_us": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295,
+      "default": 50
+    },
+    "initial_cell_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "default": 64
+    },
+    "max_cells": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "default": 4096
+    },
+    "max_entity_record_bytes": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4294967295,
+      "default": 65536
+    },
+    "max_fields_per_entity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295,
+      "default": 128
+    },
+    "max_migration_hops": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295,
+      "default": 32
+    },
+    "parallel_compress_threads": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "default": 0
+    },
+    "parallel_load_threads": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "default": 0
+    },
+    "quick_load_budget_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295,
+      "default": 50
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

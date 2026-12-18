@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Rigging/Frontier/neural_tissue_deformer_config.schema.json",
+  "title": "NeuralTissueDeformerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Rigging/Frontier/neural_tissue_deformer_config.json (source: OrraMetal/Engine/Rigging/Frontier/NeuralTissueDeformer.hpp:60)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_global_blend",
+    "default_hidden1_dim",
+    "default_hidden2_dim",
+    "default_pca_modes",
+    "max_hidden_dim",
+    "max_input_dim",
+    "max_memory_budget_bytes",
+    "max_pca_modes",
+    "schema_version",
+    "train_epochs",
+    "train_learning_rate",
+    "train_weight_decay",
+    "use_neon_acceleration"
+  ],
+  "properties": {
+    "default_global_blend": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1.0
+    },
+    "default_hidden1_dim": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 4096,
+      "default": 48
+    },
+    "default_hidden2_dim": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 4096,
+      "default": 48
+    },
+    "default_pca_modes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2048,
+      "default": 12
+    },
+    "max_hidden_dim": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 4096,
+      "default": 128
+    },
+    "max_input_dim": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 128
+    },
+    "max_memory_budget_bytes": {
+      "type": "integer",
+      "minimum": 4096,
+      "maximum": 67108864,
+      "default": 262144
+    },
+    "max_pca_modes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2048,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "train_epochs": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 20000,
+      "default": 450
+    },
+    "train_learning_rate": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 1.0,
+      "default": 0.012
+    },
+    "train_weight_decay": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "default": 0.0001
+    },
+    "use_neon_acceleration": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

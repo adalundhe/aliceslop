@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Genre/TacticalAction_Swordplay",
+  "category": "Genre",
+  "title": "Tactical Action \u2014 Precision Swordplay & Parry",
+  "summary": "Crisp melee dueling profile calibrated for blade clashes, 65 ms perfect deflects, 16-substep swept hitboxes, tight lock-on framing, 5-ply MCTS tactical opponents, punchy HDR combat audio, and 120 Hz combat/physics ticks.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "genre",
+    "action",
+    "swordplay",
+    "parry",
+    "posture",
+    "melee",
+    "combat"
+  ],
+  "target_hardware": "All Apple Silicon Macs (120 Hz combat & 3-substep rigid physics)",
+  "memory_budget_note": "Minimal memory impact (< 12 MiB for deeper 24-tree MCTS tactical lookahead).",
+  "frame_budget_note": "< 0.8 ms CPU delta for 16-substep blade sweeps and 5-ply opponent tactical lookahead.",
+  "overridden_modules": [
+    "AI/tactical_lookahead_config.json",
+    "Audio/dynamic_mix_and_music_config.json",
+    "Camera/camera_director_config.json",
+    "Combat/action_timeline_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/part_break_system_config.json",
+    "Combat/posture_and_clash_config.json",
+    "Core/system_scheduler_config.json",
+    "Input/input_action_system_config.json"
+  ]
+}

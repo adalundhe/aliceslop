@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "ring_capacity_frames": 240,
+  "max_hitboxes_per_frame": 4,
+  "max_hurtboxes_per_frame": 8,
+  "max_detached_parts_per_frame": 4,
+  "max_effects_per_frame": 8,
+  "audit_min_startup_frames": 2,
+  "audit_min_parry_frames": 3,
+  "audit_max_safe_on_block_advantage": 6,
+  "audit_max_hitstun_loop_advantage": 12,
+  "audit_max_dps_ceiling": 350.0,
+  "audit_max_safe_warp_stretch": 1.65
+}

@@ -1,7 +1,7 @@
 // Pure geometry over alternate dates, compared with the indexed world
 // stream. The visitor below uses submitted faces for the support checks.
-#include "City.hpp"
-#include "Yew.hpp"
+#include "Game/City/City.hpp"
+#include "Game/City/Yew.hpp"
 #include <array>
 #include <cassert>
 #include <cmath>
@@ -18,7 +18,7 @@ Vertex vertex( V3 p, V3 n, V3 c, int mat ) {
 			 simd_make_float4( c, 0 ),
 			 { .01f * p.x, .01f * p.y, 0, 0 } };
 }
-#include "Rootwork.inl"
+#include "Game/City/Rootwork.inl"
 
 using Tree = yew::Tree;
 using Date = planting::Date;

@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Core/Extensibility/cross_platform_i18n_reflection_and_scripting_config.schema.json",
+  "title": "CrossPlatformI18nReflectionAndScriptingConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Core/Extensibility/cross_platform_i18n_reflection_and_scripting_config.json (source: OrraMetal/Engine/Core/Extensibility/CrossPlatformI18nReflectionAndScripting.hpp:97)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enabled",
+    "i18n",
+    "patcher",
+    "reflection",
+    "schema_version",
+    "scripting_vm"
+  ],
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "i18n": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bidi_max_nesting_depth",
+        "default_locale",
+        "enabled",
+        "fallback_locale",
+        "max_fallback_chain_length",
+        "max_interpolation_placeholders"
+      ],
+      "properties": {
+        "bidi_max_nesting_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 125
+        },
+        "default_locale": {
+          "type": "string",
+          "minLength": 1,
+          "default": "en-US"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "fallback_locale": {
+          "type": "string",
+          "minLength": 1,
+          "default": "en"
+        },
+        "max_fallback_chain_length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "default": 8
+        },
+        "max_interpolation_placeholders": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "default": 64
+        }
+      }
+    },
+    "patcher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "max_hash_chain_steps",
+        "max_patch_bytes",
+        "max_patch_target_bytes",
+        "min_match_bytes",
+        "rolling_window_bytes",
+        "verify_sha256"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_hash_chain_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "default": 16
+        },
+        "max_patch_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 67108864
+        },
+        "max_patch_target_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1073741824,
+          "default": 268435456
+        },
+        "min_match_bytes": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 65536,
+          "default": 32
+        },
+        "rolling_window_bytes": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 4096,
+          "default": 32
+        },
+        "verify_sha256": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "reflection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "max_array_elements",
+        "max_nesting_depth",
+        "pretty_print_json",
+        "reject_unknown_json_fields"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_array_elements": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 65536
+        },
+        "max_nesting_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128,
+          "default": 32
+        },
+        "pretty_print_json": {
+          "type": "boolean",
+          "default": false
+        },
+        "reject_unknown_json_fields": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "scripting_vm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_gas_limit",
+        "enabled",
+        "instruction_gas_cost",
+        "linear_memory_bytes",
+        "max_call_depth",
+        "max_stack_depth",
+        "memory_op_gas_cost",
+        "syscall_gas_cost",
+        "trap_on_non_finite_float"
+      ],
+      "properties": {
+        "default_gas_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 100000
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "instruction_gas_cost": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "default": 1
+        },
+        "linear_memory_bytes": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 67108864,
+          "default": 65536
+        },
+        "max_call_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "default": 64
+        },
+        "max_stack_depth": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 65536,
+          "default": 1024
+        },
+        "memory_op_gas_cost": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "default": 2
+        },
+        "syscall_gas_cost": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000,
+          "default": 5
+        },
+        "trap_on_non_finite_float": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  }
+}

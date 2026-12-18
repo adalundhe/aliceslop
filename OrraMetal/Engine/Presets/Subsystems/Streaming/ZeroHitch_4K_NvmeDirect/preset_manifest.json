@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Streaming/ZeroHitch_4K_NvmeDirect",
+  "category": "Subsystems",
+  "domain": "Streaming",
+  "title": "Zero-Hitch 4K NVMe Direct Streaming",
+  "summary": "High-throughput Metal MTLIOCommandQueue streaming tuned for 4K textures, rapid traversal, 18-core parallel PSO compilation, and zero pop-in hysteresis.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "streaming",
+    "4k",
+    "nvme-direct",
+    "zero-hitch",
+    "pso"
+  ],
+  "overridden_modules": [
+    "Streaming/resource_stream_engine_config.json",
+    "Streaming/shader_pipeline_streamer_config.json",
+    "Streaming/texture_stream_pool_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium during zone transitions (18 concurrent PSO compiles)",
+    "gpu_impact": "low (async MTLIO DMA)",
+    "memory_impact": "high (~1.6 GiB combined asset + texture pools)",
+    "notes": "Eliminates mip pop-in during fast sprints or camera cuts on 32+ GiB Apple Silicon systems."
+  }
+}

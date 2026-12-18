@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "max_clients": 16,
+  "max_request_bytes": 1048576,
+  "max_queued_requests": 256,
+  "max_outbox_bytes": 16777216,
+  "pump_budget_us": 2000
+}

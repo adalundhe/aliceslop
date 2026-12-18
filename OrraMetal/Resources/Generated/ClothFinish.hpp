@@ -1,6 +1,6 @@
 #pragma once
 // Compiled ClothFinish.orr  2120f4962f5f81fd030c1f871c8c556774932fb963817ae12ab256cc72e729be
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::ClothFinish {
 struct Data {
     float pressMm;

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_slots": 2048,
+  "spatial_cell_size_m": 12.0,
+  "default_claim_duration_sec": 15.0,
+  "distance_penalty_per_meter": 0.04,
+  "storm_shelter_threshold": 0.40,
+  "storm_shelter_bonus": 3.0,
+  "exposed_rain_penalty": 2.5,
+  "parallel_min_requests": 16
+}

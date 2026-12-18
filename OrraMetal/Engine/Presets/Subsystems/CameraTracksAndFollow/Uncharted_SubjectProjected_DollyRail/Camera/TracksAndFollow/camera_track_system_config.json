@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "max_spline_knots": 256,
+  "arc_length_lut_substeps_per_segment": 40,
+  "default_spline_type": "centripetal_catmull_rom",
+  "dolly": {
+    "default_speed_cm_per_sec": 240.0,
+    "ease_in_fraction": 0.12,
+    "ease_out_fraction": 0.12
+  },
+  "subject_projected_cart": {
+    "search_window_cm": 420.0,
+    "coarse_window_samples": 32,
+    "golden_section_iterations": 14,
+    "max_step_per_frame_cm": 38.0,
+    "tracking_omega": 11.5,
+    "hysteresis_deadband_cm": 3.5,
+    "subject_look_blend": 0.82
+  },
+  "dual_path_rail": {
+    "sync_by_arc_length_ratio": true,
+    "aim_lead_distance_cm": 45.0,
+    "roll_damping_omega": 12.0
+  }
+}

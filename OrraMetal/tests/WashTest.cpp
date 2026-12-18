@@ -1,6 +1,6 @@
-#include "City.hpp"
-#include "Wash.hpp"
-#include "StreetIron.hpp"
+#include "Game/City/City.hpp"
+#include "Game/City/Wash.hpp"
+#include "Game/City/StreetIron.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

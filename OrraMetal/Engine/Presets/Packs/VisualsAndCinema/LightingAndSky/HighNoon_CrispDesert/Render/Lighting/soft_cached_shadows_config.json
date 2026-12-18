@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vsm_virtual_pages_dim": 64,
+  "pcss_blocker_samples": 16,
+  "pcss_pcf_samples": 24,
+  "pcss_light_size_uv": 0.012
+}

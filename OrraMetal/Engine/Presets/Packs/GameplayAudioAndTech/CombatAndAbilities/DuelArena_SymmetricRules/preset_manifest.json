@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CombatAndAbilities/DuelArena_SymmetricRules",
+  "category": "Packs",
+  "domain": "CombatAndAbilities",
+  "title": "Duel Arena — Symmetric 120 Hz Tournament Ruleset",
+  "summary": "Zero-magnetism competitive 1v1 combat calibration: tight 160 cm warp cap & 1.18x stride ceiling, deterministic 120 Hz combat/physics/IK cadence with 2-step catch-up ceiling, balanced 55 ms deflect / 120 ms parry timings, and clean 16-substep blade collision.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "combat",
+    "duel",
+    "symmetric",
+    "competitive",
+    "esports",
+    "120hz",
+    "fair"
+  ],
+  "overridden_modules": [
+    "Combat/action_timeline_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/posture_and_clash_config.json",
+    "Core/system_scheduler_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (+0.3 ms for 120 Hz deterministic tick and 16-substep sweeps)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Removes generous target-homing warp so spacing and whiff-punishing remain 100% skill-governed."
+  }
+}

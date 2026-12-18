@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Navigation/RollingShip_MovingDeck",
+  "category": "Subsystems",
+  "domain": "Navigation",
+  "title": "Rolling Ship Decks & Dynamic Gangplank Docking",
+  "summary": "Built for heaving naval vessels, barges, and lifts: 128 moving local-space nav decks, 38 deg storm-roll walkability, forgiving gangplank auto-stitching across swells, and 64x64 deck grid resolution.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "navigation",
+    "moving-platform",
+    "ship",
+    "gangplank",
+    "naval"
+  ],
+  "overridden_modules": [
+    "Navigation/Frontier/moving_platform_and_flow_field_config.json",
+    "Navigation/dynamic_nav_mesh_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (local-frame nav transforms without rebaking)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low",
+    "notes": "Allows AI and crowds to seamlessly board and disembark pitching ferries and rolling harbor barges."
+  }
+}

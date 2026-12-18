@@ -1,5 +1,5 @@
 #pragma once
-#include "KilnSurface.hpp"
+#include "Game/Enemies/KilnSurface.hpp"
 
 namespace orra::kiln::tests {
 constexpr uint32_t actor = 240013;

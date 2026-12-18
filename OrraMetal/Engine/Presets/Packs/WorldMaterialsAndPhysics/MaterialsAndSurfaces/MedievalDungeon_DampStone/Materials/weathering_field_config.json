@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 1.5,
+    "ambient_temp_k": 280.15,
+    "relative_humidity_01": 0.91,
+    "salinity_g_kg": 0.6,
+    "wind_speed_mps": 0.4,
+    "storm_duration_s": 86400.0
+  },
+  "rates": {
+    "runoff_film_gain_mm": 1.45,
+    "runoff_streak_contrast": 0.74,
+    "moss_growth_tau_hours": 95.0,
+    "moss_max_thickness_mm": 11.0,
+    "moss_sun_inhibition": 0.35,
+    "oxidation_tau_hours": 110.0,
+    "oxidation_max_thickness_um": 280.0,
+    "soot_max_thickness_mm": 5.5
+  }
+}

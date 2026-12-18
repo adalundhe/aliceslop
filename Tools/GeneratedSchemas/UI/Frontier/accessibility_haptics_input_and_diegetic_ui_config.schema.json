@@ -1,0 +1,388 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/UI/Frontier/accessibility_haptics_input_and_diegetic_ui_config.schema.json",
+  "title": "AccessibilityHapticsInputAndDiegeticUiConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/UI/Frontier/accessibility_haptics_input_and_diegetic_ui_config.json (source: OrraMetal/Engine/UI/Frontier/AccessibilityHapticsInputAndDiegeticUi.hpp:301)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "a11y_announcement_capacity",
+    "a11y_max_nodes",
+    "caption_default_duration_sec",
+    "caption_max_duration_sec",
+    "caption_max_visible",
+    "caption_min_duration_sec",
+    "caption_queue_capacity",
+    "diegetic_max_panels",
+    "diegetic_max_readability_scale",
+    "diegetic_max_widgets_per_panel",
+    "diegetic_min_readability_scale",
+    "diegetic_reference_distance_m",
+    "dock_max_nodes",
+    "dock_min_pane_size_px",
+    "dyslexia_letter_spacing_em",
+    "dyslexia_line_height_multiplier",
+    "dyslexia_word_spacing_em",
+    "enabled",
+    "gyro_sensitivity_scale",
+    "haptic_ahap_buffer_bytes",
+    "haptic_max_events",
+    "haptic_sample_rate_hz",
+    "hold_toggle_debounce_ms",
+    "hotas_throttle_detent_half_width",
+    "hotas_throttle_detent_pos",
+    "input_chord_window_ms",
+    "input_combat_buffer_ms",
+    "input_combo_window_ms",
+    "input_default_deadzone",
+    "input_double_tap_window_ms",
+    "input_hold_threshold_ms",
+    "input_max_actions",
+    "input_max_bindings",
+    "inspector_max_fields",
+    "node_graph_edge_hit_threshold_px",
+    "node_graph_max_edges",
+    "node_graph_max_nodes",
+    "node_graph_max_zoom",
+    "node_graph_min_zoom",
+    "node_graph_pin_hit_radius_px",
+    "rapid_tap_to_hold_pulse_hz",
+    "schema_version",
+    "sound_radar_arc_half_span_deg",
+    "sound_radar_default_ttl_sec",
+    "sound_radar_max_arcs",
+    "sound_radar_max_distance_m",
+    "steering_wheel_max_lock_deg",
+    "trigger_break_wall_drop_ratio",
+    "trigger_engine_default_hz",
+    "trigger_max_force_newtons",
+    "ui_scale_max",
+    "ui_scale_min",
+    "wcag_aa_large_ratio",
+    "wcag_aa_normal_ratio",
+    "wcag_aaa_large_ratio",
+    "wcag_aaa_normal_ratio"
+  ],
+  "properties": {
+    "a11y_announcement_capacity": {
+      "type": "integer",
+      "minimum": 4,
+      "default": 64
+    },
+    "a11y_max_nodes": {
+      "type": "integer",
+      "minimum": 4,
+      "default": 256
+    },
+    "caption_default_duration_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 120.0,
+      "default": 4.0
+    },
+    "caption_max_duration_sec": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 300.0,
+      "default": 15.0
+    },
+    "caption_max_visible": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 6
+    },
+    "caption_min_duration_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 60.0,
+      "default": 1.0
+    },
+    "caption_queue_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "diegetic_max_panels": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "diegetic_max_readability_scale": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 16.0,
+      "default": 2.5
+    },
+    "diegetic_max_widgets_per_panel": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "diegetic_min_readability_scale": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 4.0,
+      "default": 0.65
+    },
+    "diegetic_reference_distance_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "default": 1.5
+    },
+    "dock_max_nodes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "dock_min_pane_size_px": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2048.0,
+      "default": 48.0
+    },
+    "dyslexia_letter_spacing_em": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.12
+    },
+    "dyslexia_line_height_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 4.0,
+      "default": 1.5
+    },
+    "dyslexia_word_spacing_em": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.16
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "gyro_sensitivity_scale": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 20.0,
+      "default": 1.0
+    },
+    "haptic_ahap_buffer_bytes": {
+      "type": "integer",
+      "minimum": 256,
+      "default": 16384
+    },
+    "haptic_max_events": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "haptic_sample_rate_hz": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 96000,
+      "default": 1000
+    },
+    "hold_toggle_debounce_ms": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 35.0
+    },
+    "hotas_throttle_detent_half_width": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.25,
+      "default": 0.03
+    },
+    "hotas_throttle_detent_pos": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.95,
+      "default": 0.8
+    },
+    "input_chord_window_ms": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 1000.0,
+      "default": 90.0
+    },
+    "input_combat_buffer_ms": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 100.0
+    },
+    "input_combo_window_ms": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 3000.0,
+      "default": 400.0
+    },
+    "input_default_deadzone": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.9,
+      "default": 0.15
+    },
+    "input_double_tap_window_ms": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 2000.0,
+      "default": 280.0
+    },
+    "input_hold_threshold_ms": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 5000.0,
+      "default": 350.0
+    },
+    "input_max_actions": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "input_max_bindings": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "inspector_max_fields": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "node_graph_edge_hit_threshold_px": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 64.0,
+      "default": 6.0
+    },
+    "node_graph_max_edges": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "node_graph_max_nodes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "node_graph_max_zoom": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 32.0,
+      "default": 4.0
+    },
+    "node_graph_min_zoom": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 4.0,
+      "default": 0.25
+    },
+    "node_graph_pin_hit_radius_px": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 64.0,
+      "default": 8.0
+    },
+    "rapid_tap_to_hold_pulse_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 120.0,
+      "default": 10.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sound_radar_arc_half_span_deg": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 90.0,
+      "default": 18.0
+    },
+    "sound_radar_default_ttl_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 30.0,
+      "default": 1.25
+    },
+    "sound_radar_max_arcs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "sound_radar_max_distance_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 10000.0,
+      "default": 40.0
+    },
+    "steering_wheel_max_lock_deg": {
+      "type": "number",
+      "minimum": 90.0,
+      "maximum": 1800.0,
+      "default": 900.0
+    },
+    "trigger_break_wall_drop_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.25
+    },
+    "trigger_engine_default_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 250.0,
+      "default": 32.0
+    },
+    "trigger_max_force_newtons": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 50.0,
+      "default": 14.0
+    },
+    "ui_scale_max": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 8.0,
+      "default": 2.5
+    },
+    "ui_scale_min": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 4.0,
+      "default": 0.75
+    },
+    "wcag_aa_large_ratio": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 21.0,
+      "default": 3.0
+    },
+    "wcag_aa_normal_ratio": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 21.0,
+      "default": 4.5
+    },
+    "wcag_aaa_large_ratio": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 21.0,
+      "default": 4.5
+    },
+    "wcag_aaa_normal_ratio": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 21.0,
+      "default": 7.0
+    }
+  }
+}

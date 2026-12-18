@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "enable_gas": true,
+  "enable_inventory_crafting": true,
+  "enable_narrative_quests_factions": true,
+  "enable_economy_loot": true,
+  "enable_puzzle_graph": true,
+  "strict_zero_alloc_steady_state": true,
+  "deterministic_seed": 133742,
+  "max_delta_time_sec": 0.25,
+  "gas": {
+    "max_tags": 256,
+    "max_attributes_per_actor": 32,
+    "max_abilities_per_actor": 32,
+    "max_active_effects_per_actor": 64,
+    "max_modifiers_per_effect": 8,
+    "periodic_tick_epsilon_sec": 1e-5
+  },
+  "inventory": {
+    "default_grid_width": 10,
+    "default_grid_height": 6,
+    "max_grid_width": 32,
+    "max_grid_height": 32,
+    "max_weight_kg": 60.0,
+    "encumbrance_slow_ratio": 0.75,
+    "max_equipment_slots": 16,
+    "max_items_per_container": 256,
+    "quality_min": 0.0,
+    "quality_max": 1.0
+  },
+  "narrative": {
+    "max_blackboard_entries": 256,
+    "max_dialogue_nodes": 512,
+    "max_quests": 256,
+    "max_objectives_per_quest": 16,
+    "max_factions": 32,
+    "faction_rep_min": -1000,
+    "faction_rep_max": 1000,
+    "faction_spillover_damping": 0.5,
+    "skill_check_dice_sides": 100
+  },
+  "economy": {
+    "max_markets": 32,
+    "max_commodities_per_market": 128,
+    "default_price_elasticity": 0.85,
+    "min_price_multiplier": 0.25,
+    "max_price_multiplier": 4.0,
+    "merchant_buy_spread": 1.15,
+    "merchant_sell_spread": 0.7,
+    "restock_mean_reversion_rate": 0.15,
+    "max_loot_tables": 128,
+    "max_loot_entries_per_table": 64,
+    "luck_weight_scale": 0.25
+  },
+  "puzzle": {
+    "max_nodes_per_graph": 256,
+    "max_edges_per_graph": 512,
+    "max_propagation_passes": 64,
+    "counterweight_tolerance": 0.01
+  }
+}

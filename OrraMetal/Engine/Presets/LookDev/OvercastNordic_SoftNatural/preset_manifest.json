@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "LookDev/OvercastNordic_SoftNatural",
+  "category": "LookDev",
+  "title": "Overcast Nordic \u2014 Soft Natural Daylight",
+  "summary": "Diffused northern-latitude overcast daylight using AgX tone mapping, Fuji Eterna 500T low-contrast softness, broad multi-bounce GTAO contact grounding, and an 88% stratus cloud canopy.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lookdev",
+    "overcast",
+    "nordic",
+    "natural",
+    "agx",
+    "soft-light"
+  ],
+  "target_hardware": "All Apple Silicon GPUs",
+  "memory_budget_note": "Neutral memory delta (< 4 MiB).",
+  "frame_budget_note": "< 0.5 ms GPU delta (4x4 GTAO slices provide crisp ambient grounding under diffuse sky).",
+  "overridden_modules": [
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "Render/PostProcess/post_process_config.json",
+    "Render/Visuals/gtao_and_temporal_visuals_config.json",
+    "World/Clouds/nubis_clouds_config.json"
+  ]
+}

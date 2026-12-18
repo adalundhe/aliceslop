@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Frontier/metal_fx_upscaling_optical_flow_and_unified_tlas_config.schema.json",
+  "title": "MetalFxUpscalingOpticalFlowAndUnifiedTlasConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Frontier/metal_fx_upscaling_optical_flow_and_unified_tlas_config.json (source: OrraMetal/Engine/Render/Frontier/MetalFxUpscalingOpticalFlowAndUnifiedTlas.hpp:111)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "allow_compute_fallback",
+    "allow_spatial_fallback",
+    "blas_compaction_min_bytes",
+    "blas_compaction_min_savings_ratio",
+    "default_extrapolation_alpha",
+    "depth_reversed",
+    "disocclusion_depth_threshold",
+    "disocclusion_motion_threshold_px",
+    "disocclusion_normal_threshold",
+    "enable_auto_exposure",
+    "enable_dynamic_resolution",
+    "enable_frame_generation",
+    "enable_reactive_mask",
+    "enabled",
+    "halton_jitter_sequence_length",
+    "inpaint_search_radius_px",
+    "max_blas_entries",
+    "max_ray_queries_per_batch",
+    "max_tlas_instances",
+    "max_upscale_ratio",
+    "min_upscale_ratio",
+    "mip_lod_bias_clamp_max",
+    "mip_lod_bias_clamp_min",
+    "optical_flow_block_radius_px",
+    "optical_flow_max_motion_px",
+    "optical_flow_motion_weight",
+    "optical_flow_pyramid_levels",
+    "optical_flow_search_radius_px",
+    "preferred_upscaler_backend",
+    "raymask_hybrid_reflections",
+    "raymask_restir_gi",
+    "raymask_soft_cached_shadows",
+    "raymask_spectral_caustics",
+    "raymask_weather_shelter",
+    "schema_version",
+    "tlas_compaction_enabled",
+    "tlas_max_consecutive_refits",
+    "tlas_refit_degradation_ratio"
+  ],
+  "properties": {
+    "allow_compute_fallback": {
+      "type": "boolean",
+      "default": true
+    },
+    "allow_spatial_fallback": {
+      "type": "boolean",
+      "default": true
+    },
+    "blas_compaction_min_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1024
+    },
+    "blas_compaction_min_savings_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.99,
+      "default": 0.05
+    },
+    "default_extrapolation_alpha": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "depth_reversed": {
+      "type": "boolean",
+      "default": true
+    },
+    "disocclusion_depth_threshold": {
+      "type": "number",
+      "minimum": 1e-05,
+      "default": 0.025
+    },
+    "disocclusion_motion_threshold_px": {
+      "type": "number",
+      "minimum": 0.01,
+      "default": 2.5
+    },
+    "disocclusion_normal_threshold": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "enable_auto_exposure": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_dynamic_resolution": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_frame_generation": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_reactive_mask": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "halton_jitter_sequence_length": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "inpaint_search_radius_px": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3
+    },
+    "max_blas_entries": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4096
+    },
+    "max_ray_queries_per_batch": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 65536
+    },
+    "max_tlas_instances": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16384
+    },
+    "max_upscale_ratio": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 3.0
+    },
+    "min_upscale_ratio": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 1.0
+    },
+    "mip_lod_bias_clamp_max": {
+      "type": "number",
+      "minimum": -16.0,
+      "maximum": 4.0,
+      "default": 0.0
+    },
+    "mip_lod_bias_clamp_min": {
+      "type": "number",
+      "minimum": -16.0,
+      "maximum": 0.0,
+      "default": -4.0
+    },
+    "optical_flow_block_radius_px": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2
+    },
+    "optical_flow_max_motion_px": {
+      "type": "number",
+      "minimum": 0.5,
+      "default": 64.0
+    },
+    "optical_flow_motion_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.65
+    },
+    "optical_flow_pyramid_levels": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3
+    },
+    "optical_flow_search_radius_px": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 8
+    },
+    "preferred_upscaler_backend": {
+      "type": "string",
+      "minLength": 1,
+      "default": "metalfx_temporal"
+    },
+    "raymask_hybrid_reflections": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 255,
+      "default": 8
+    },
+    "raymask_restir_gi": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 255,
+      "default": 32
+    },
+    "raymask_soft_cached_shadows": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 255,
+      "default": 16
+    },
+    "raymask_spectral_caustics": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 255,
+      "default": 64
+    },
+    "raymask_weather_shelter": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 255,
+      "default": 128
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "tlas_compaction_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "tlas_max_consecutive_refits": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "tlas_refit_degradation_ratio": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 1.35
+    }
+  }
+}

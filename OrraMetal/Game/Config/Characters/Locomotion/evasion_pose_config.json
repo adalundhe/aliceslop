@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "roll_home_start": 0.754,
+  "step_home_start": 0.756,
+  "roll_take_duration": 0.214,
+  "step_take_duration": 0.145,
+  "entry_settle_duration": 0.29,
+  "palm_seal_cm": 0.022,
+  "palm_wrist_limit_deg": 64.0,
+  "palm_wrist_soft_deg": 4.0,
+  "hip_bind_z_cm": 86.0,
+  "roll_gather_drop_cm": 36.0,
+  "body_bed_base_cm": 13.4,
+  "body_bed_margin_cm": 1.15,
+  "leg_bed_margin_cm": 3.1,
+  "leg_span_cm": 75.91,
+  "roll_floor_soft_band_cm": 6.8,
+  "hinge_clear_thickness_cm": 5.1,
+  "grip_clear_thickness_cm": 2.36
+}

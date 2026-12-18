@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/Ironman_StrictHmac_AntiTamper",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "Ironman Hardcore — Strict Hardware SHA-256 HMAC & Full Fsync Journal",
+  "summary": "Tamper-resistant single-slot hardcore persistence: mandatory hardware SHA-256 HMAC verification, full fsync barrier on every commit, 3-deep verified rotating backups, unauthenticated legacy saves rejected, LZFSE world deltas, and asset cooker checksum enforcement.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "persistence",
+    "ironman",
+    "hmac",
+    "sha256",
+    "anti-tamper",
+    "hardcore",
+    "save"
+  ],
+  "overridden_modules": [
+    "Cooker/asset_cooker_config.json",
+    "Persistence/Frontier/atomic_save_journal_config.json",
+    "Persistence/Frontier/streaming_world_delta_store_config.json",
+    "Persistence/save_replay_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low (Apple Silicon ARMv8 Crypto hardware SHA-256 acceleration)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low",
+    "notes": "Prevents save-file corruption on power loss and catches bit-flips or manual save tampering immediately."
+  }
+}

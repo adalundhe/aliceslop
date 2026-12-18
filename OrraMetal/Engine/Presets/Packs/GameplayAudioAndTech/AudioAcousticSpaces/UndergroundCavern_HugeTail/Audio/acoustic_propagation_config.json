@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "max_reflection_bounces": 8,
+  "reflection_ray_count": 96,
+  "rt60_probe_ray_count": 256,
+  "max_early_taps": 40,
+  "max_portal_hops": 8,
+  "max_ray_distance_m": 260.0,
+  "default_room_volume_m3": 24000.0,
+  "default_wet_gain_scale": 0.82,
+  "min_rt60_sec": 1.5,
+  "max_rt60_sec": 12.0,
+  "air_humidity_01": 0.92
+}

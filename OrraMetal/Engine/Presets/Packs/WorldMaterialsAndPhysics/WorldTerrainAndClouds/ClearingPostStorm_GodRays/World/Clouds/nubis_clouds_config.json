@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "coverage": 0.62,
+  "precipitation": 0.14,
+  "cloud_type": 0.68,
+  "cloud_bottom_m": 1250.0,
+  "cloud_top_m": 6400.0,
+  "detail_scale": 1.35,
+  "extinction_scale": 0.013,
+  "powder_strength": 1.65,
+  "silver_lining_boost": 3.4,
+  "wind_speed_mps": 17.5,
+  "wind_top_shear_m": 950.0,
+  "superstorm_intensity": 0.12,
+  "aerial_horizon_color": [
+    0.62,
+    0.58,
+    0.52
+  ],
+  "aerial_extinction_per_m": 4.8e-05,
+  "max_far_steps": 96,
+  "temporal_blend_alpha": 0.2
+}

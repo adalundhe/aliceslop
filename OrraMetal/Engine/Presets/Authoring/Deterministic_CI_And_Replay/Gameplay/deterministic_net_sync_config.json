@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "quantization": {
+    "pos_bits": 22,
+    "vel_bits": 16,
+    "quat_comp_bits": 14,
+    "pos_dirty_eps_cm": 0.05,
+    "vel_dirty_eps_mps": 0.002
+  },
+  "rollback": {
+    "input_delay_frames": 0,
+    "max_rollback_frames": 60
+  }
+}

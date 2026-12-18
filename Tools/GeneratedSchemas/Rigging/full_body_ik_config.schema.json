@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Rigging/full_body_ik_config.schema.json",
+  "title": "FullBodyIKConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Rigging/full_body_ik_config.json (source: OrraMetal/Engine/Rigging/FullBodyIK.hpp:80)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "com_balance_gain",
+    "com_max_shift_cm",
+    "dls_damping_lambda",
+    "enable_shoulder_coupling",
+    "enable_twist_distribution",
+    "fabrik_warmstart_iterations",
+    "gaze_stiffness",
+    "max_active_dofs",
+    "max_chain_length",
+    "max_effectors",
+    "max_iterations",
+    "max_step_angle_rad",
+    "max_support_vertices",
+    "max_task_rows",
+    "pelvis_height_stiffness",
+    "position_tolerance_cm",
+    "rotation_tolerance_rad",
+    "schema_version"
+  ],
+  "properties": {
+    "com_balance_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.65
+    },
+    "com_max_shift_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "default": 18.0
+    },
+    "dls_damping_lambda": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1000.0,
+      "default": 0.12
+    },
+    "enable_shoulder_coupling": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_twist_distribution": {
+      "type": "boolean",
+      "default": true
+    },
+    "fabrik_warmstart_iterations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 512,
+      "default": 4
+    },
+    "gaze_stiffness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.75
+    },
+    "max_active_dofs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384,
+      "default": 512
+    },
+    "max_chain_length": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4096,
+      "default": 64
+    },
+    "max_effectors": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 32
+    },
+    "max_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 16
+    },
+    "max_step_angle_rad": {
+      "type": "number",
+      "minimum": 0.001,
+      "default": 0.45
+    },
+    "max_support_vertices": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 1024,
+      "default": 32
+    },
+    "max_task_rows": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 4096,
+      "default": 128
+    },
+    "pelvis_height_stiffness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "position_tolerance_cm": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1000.0,
+      "default": 0.05
+    },
+    "rotation_tolerance_rad": {
+      "type": "number",
+      "minimum": 1e-06,
+      "default": 0.005
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

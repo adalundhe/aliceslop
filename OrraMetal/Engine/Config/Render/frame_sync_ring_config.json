@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "max_frames_in_flight": 3,
+  "upload_arena_bytes_per_frame": 4194304,
+  "upload_alignment_bytes": 256,
+  "max_overflow_buffers_per_frame": 8,
+  "readback_arena_bytes_per_frame": 262144,
+  "wait_timeout_ms": 5000,
+  "enable_async_compute_queue": true
+}

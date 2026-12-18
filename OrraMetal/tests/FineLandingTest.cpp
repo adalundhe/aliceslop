@@ -1,5 +1,5 @@
-#include "Physics/Coating.hpp"
-#include "Physics/Particles.hpp"
+#include "Game/Physics/Coating.hpp"
+#include "Game/Physics/Particles.hpp"
 #include <cstdio>
 #include <memory>
 

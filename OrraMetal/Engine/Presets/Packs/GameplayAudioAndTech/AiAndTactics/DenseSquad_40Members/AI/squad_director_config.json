@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "max_squads": 128,
+  "max_members_per_squad": 40,
+  "max_hungarian_members": 40,
+  "max_token_holders_per_kind": 24,
+  "max_token_cooldowns": 256,
+  "melee_token_base_capacity": 6,
+  "ranged_token_base_capacity": 6,
+  "heavy_token_base_capacity": 3,
+  "regroup_spread_radius_m": 42.0
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "fft_dim": 512,
+  "cascade_count": 3,
+  "swe_strip_width": 128,
+  "swe_strip_height": 128,
+  "near_patch_size_m": 32.0,
+  "swell_patch_size_m": 360.0,
+  "wind_speed_mps": 24.0,
+  "fetch_m": 280000.0,
+  "jonswap_gamma": 4.5,
+  "swell_alignment": 4.5,
+  "swell_bias": 0.48,
+  "choppiness_lambda": 1.65,
+  "spectrum_scale": 1.35,
+  "foam_jacobian_break": 0.58,
+  "foam_jacobian_full": 0.12,
+  "shoal_break_strength": 0.95,
+  "swe_couple_max_depth_m": 6.5
+}

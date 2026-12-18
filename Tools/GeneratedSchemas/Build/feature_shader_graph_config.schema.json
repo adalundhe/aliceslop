@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Build/feature_shader_graph_config.schema.json",
+  "title": "FeatureShaderGraphConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Build/feature_shader_graph_config.json (source: OrraMetal/Engine/Build/FeatureShaderGraph.h:536)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "deduplicate_cascaded_diagnostics",
+    "enable_dynamic_library_linking",
+    "enable_function_constant_specialization",
+    "enable_source_map_line_directives",
+    "enabled",
+    "max_bindings_per_feature",
+    "max_diagnostics_emitted",
+    "max_features",
+    "max_symbols_per_feature",
+    "schema_version",
+    "strict_slot_collision_check",
+    "strict_symbol_body_verification"
+  ],
+  "properties": {
+    "deduplicate_cascaded_diagnostics": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_dynamic_library_linking": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_function_constant_specialization": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_source_map_line_directives": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_bindings_per_feature": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "max_diagnostics_emitted": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "max_features": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "max_symbols_per_feature": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "strict_slot_collision_check": {
+      "type": "boolean",
+      "default": true
+    },
+    "strict_symbol_body_verification": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

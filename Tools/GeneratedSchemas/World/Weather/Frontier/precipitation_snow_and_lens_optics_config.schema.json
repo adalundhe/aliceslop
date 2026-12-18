@@ -1,0 +1,409 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/Weather/Frontier/precipitation_snow_and_lens_optics_config.schema.json",
+  "title": "PrecipitationSnowAndLensConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/Weather/Frontier/precipitation_snow_and_lens_optics_config.json (source: OrraMetal/Engine/World/Weather/Frontier/PrecipitationSnowAndLensOptics.hpp:149)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bare_ground_friction",
+    "black_ice_friction",
+    "compacted_snow_density_kg_m3",
+    "degree_day_melt_mm_per_k_day",
+    "dry_snow_friction",
+    "enable_atmospheric_optics",
+    "enable_deformable_snow",
+    "enable_lens_droplets",
+    "enable_precipitation",
+    "enabled",
+    "fresh_snow_density_kg_m3",
+    "glaze_accum_scale",
+    "glaze_full_cover_mm",
+    "glaze_ice_density_kg_m3",
+    "gust_frequency_hz",
+    "hail_drag_coeff",
+    "hail_restitution",
+    "lens_bond_threshold",
+    "lens_evap_rate_ul_per_s",
+    "lens_frost_rate_per_k_s",
+    "lens_slide_drag_per_s",
+    "lens_span_mm",
+    "lens_wiper_half_width_uv",
+    "max_deform_stamps",
+    "max_lens_droplets",
+    "max_optics_queries",
+    "max_precip_particles",
+    "max_snow_depth_m",
+    "optics_alexander_band_strength",
+    "optics_halo_22_intensity",
+    "optics_halo_22_sigma_deg",
+    "optics_halo_46_intensity",
+    "optics_halo_46_sigma_deg",
+    "optics_hero_lambda_b_nm",
+    "optics_hero_lambda_g_nm",
+    "optics_hero_lambda_r_nm",
+    "optics_hero_lambda_v_nm",
+    "optics_light_pillar_intensity",
+    "optics_light_pillar_width_deg",
+    "optics_parhelia_intensity",
+    "optics_parhelia_sigma_deg",
+    "optics_primary_rainbow_intensity",
+    "optics_secondary_rainbow_intensity",
+    "optics_supernumerary_strength",
+    "precip_ceiling_m",
+    "precip_max_raindrop_mm",
+    "precip_min_raindrop_mm",
+    "precip_volume_half_extent_m",
+    "schema_version",
+    "shelter_cutoff_threshold",
+    "shutter_time_sec",
+    "snow_cell_size_m",
+    "snow_drift_transport_rate",
+    "snow_drift_wind_threshold_mps",
+    "snow_grid_dim_x",
+    "snow_grid_dim_y",
+    "snow_rim_displace_ratio",
+    "wet_slush_friction"
+  ],
+  "properties": {
+    "bare_ground_friction": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1.5,
+      "default": 0.75
+    },
+    "black_ice_friction": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.25,
+      "default": 0.045
+    },
+    "compacted_snow_density_kg_m3": {
+      "type": "number",
+      "minimum": 150.0,
+      "maximum": 850.0,
+      "default": 550.0
+    },
+    "degree_day_melt_mm_per_k_day": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 4.5
+    },
+    "dry_snow_friction": {
+      "type": "number",
+      "minimum": 0.15,
+      "maximum": 1.2,
+      "default": 0.55
+    },
+    "enable_atmospheric_optics": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_deformable_snow": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_lens_droplets": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_precipitation": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "fresh_snow_density_kg_m3": {
+      "type": "number",
+      "minimum": 30.0,
+      "maximum": 450.0,
+      "default": 100.0
+    },
+    "glaze_accum_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 1.0
+    },
+    "glaze_full_cover_mm": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 20.0,
+      "default": 0.6
+    },
+    "glaze_ice_density_kg_m3": {
+      "type": "number",
+      "minimum": 700.0,
+      "maximum": 950.0,
+      "default": 917.0
+    },
+    "gust_frequency_hz": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 20.0,
+      "default": 0.45
+    },
+    "hail_drag_coeff": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 1.2,
+      "default": 0.5
+    },
+    "hail_restitution": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.35
+    },
+    "lens_bond_threshold": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 5.0,
+      "default": 0.35
+    },
+    "lens_evap_rate_ul_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.015
+    },
+    "lens_frost_rate_per_k_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.018
+    },
+    "lens_slide_drag_per_s": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 40.0,
+      "default": 2.4
+    },
+    "lens_span_mm": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 200.0,
+      "default": 36.0
+    },
+    "lens_wiper_half_width_uv": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 0.5,
+      "default": 0.08
+    },
+    "max_deform_stamps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "max_lens_droplets": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 512
+    },
+    "max_optics_queries": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 4096
+    },
+    "max_precip_particles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 32768
+    },
+    "max_snow_depth_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 50.0,
+      "default": 4.0
+    },
+    "optics_alexander_band_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.9,
+      "default": 0.38
+    },
+    "optics_halo_22_intensity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.85
+    },
+    "optics_halo_22_sigma_deg": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 10.0,
+      "default": 1.35
+    },
+    "optics_halo_46_intensity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.25
+    },
+    "optics_halo_46_sigma_deg": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 15.0,
+      "default": 2.1
+    },
+    "optics_hero_lambda_b_nm": {
+      "type": "number",
+      "minimum": 435.0,
+      "maximum": 520.0,
+      "default": 470.0
+    },
+    "optics_hero_lambda_g_nm": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 600.0,
+      "default": 545.0
+    },
+    "optics_hero_lambda_r_nm": {
+      "type": "number",
+      "minimum": 580.0,
+      "maximum": 760.0,
+      "default": 650.0
+    },
+    "optics_hero_lambda_v_nm": {
+      "type": "number",
+      "minimum": 380.0,
+      "maximum": 450.0,
+      "default": 415.0
+    },
+    "optics_light_pillar_intensity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.9
+    },
+    "optics_light_pillar_width_deg": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 15.0,
+      "default": 2.4
+    },
+    "optics_parhelia_intensity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.25
+    },
+    "optics_parhelia_sigma_deg": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 12.0,
+      "default": 1.8
+    },
+    "optics_primary_rainbow_intensity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.0
+    },
+    "optics_secondary_rainbow_intensity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.42
+    },
+    "optics_supernumerary_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.35
+    },
+    "precip_ceiling_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "default": 28.0
+    },
+    "precip_max_raindrop_mm": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 12.0,
+      "default": 6.0
+    },
+    "precip_min_raindrop_mm": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 4.0,
+      "default": 0.25
+    },
+    "precip_volume_half_extent_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "default": 24.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "shelter_cutoff_threshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.99,
+      "default": 0.5
+    },
+    "shutter_time_sec": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.25,
+      "default": 0.0166667
+    },
+    "snow_cell_size_m": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 25.0,
+      "default": 0.5
+    },
+    "snow_drift_transport_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.35
+    },
+    "snow_drift_wind_threshold_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 40.0,
+      "default": 3.0
+    },
+    "snow_grid_dim_x": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 4096,
+      "default": 128
+    },
+    "snow_grid_dim_y": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 4096,
+      "default": 128
+    },
+    "snow_rim_displace_ratio": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.92,
+      "default": 0.55
+    },
+    "wet_slush_friction": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.32
+    }
+  }
+}

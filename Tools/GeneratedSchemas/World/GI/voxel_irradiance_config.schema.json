@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/GI/voxel_irradiance_config.schema.json",
+  "title": "VoxelIrradianceConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/GI/voxel_irradiance_config.json (source: OrraMetal/Engine/World/GI/VoxelIrradiance.hpp:52)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cascade0",
+    "cascade1",
+    "max_bricks",
+    "schema_version",
+    "weather"
+  ],
+  "properties": {
+    "cascade0": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brick_dims",
+        "origin_cm",
+        "voxel_size_cm"
+      ],
+      "properties": {
+        "brick_dims": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "default": 8
+          }
+        },
+        "origin_cm": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "default": -1600.0
+          }
+        },
+        "voxel_size_cm": {
+          "type": "number",
+          "default": 50.0
+        }
+      }
+    },
+    "cascade1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brick_dims",
+        "origin_cm",
+        "voxel_size_cm"
+      ],
+      "properties": {
+        "brick_dims": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "default": 8
+          }
+        },
+        "origin_cm": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "default": -6400.0
+          }
+        },
+        "voxel_size_cm": {
+          "type": "number",
+          "default": 200.0
+        }
+      }
+    },
+    "max_bricks": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 1024
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "weather": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ambient_scale",
+        "dynamic_lightning_rgb",
+        "glossy_max_dist_cm",
+        "glossy_sky_gain",
+        "glossy_step_scale",
+        "lightning_active",
+        "lightning_dir",
+        "lightning_directionality",
+        "normal_offset_frac",
+        "overcast",
+        "overcast_tint",
+        "wetness"
+      ],
+      "properties": {
+        "ambient_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 8.0,
+          "default": 1.0
+        },
+        "dynamic_lightning_rgb": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 100.0
+          },
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "glossy_max_dist_cm": {
+          "type": "number",
+          "minimum": 50.0,
+          "maximum": 100000.0,
+          "default": 1800.0
+        },
+        "glossy_sky_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 8.0,
+          "default": 0.85
+        },
+        "glossy_step_scale": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 4.0,
+          "default": 0.75
+        },
+        "lightning_active": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "lightning_dir": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1.0,
+            "maximum": 1.0
+          },
+          "default": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "lightning_directionality": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.55
+        },
+        "normal_offset_frac": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.25
+        },
+        "overcast": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "overcast_tint": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 4.0
+          },
+          "default": [
+            0.72,
+            0.8,
+            0.92
+          ]
+        },
+        "wetness": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        }
+      }
+    }
+  }
+}

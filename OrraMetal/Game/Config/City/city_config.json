@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "parcel_size_cm": 5000.0,
+  "parcel_cache_capacity": 242,
+  "standing_travel_cm": 165.0,
+  "shelter_floor_cm": -80.0,
+  "reach_datum_cm": -57.0,
+  "reach_coping_cm": 13.0,
+  "camera_clearance_cm": 10.0,
+  "stair_rise_step_cm": 16.0,
+  "bell_window_sill_cm": [1340.0, 1170.0, 485.0],
+  "bell_window_radius_cm": 92.0,
+  "bell_window_height_cm": 343.0,
+  "bell_window_strength": 1.0,
+  "choir_parcel_x": 39,
+  "choir_parcel_y": 69,
+  "choir_window_strength": 0.3
+}

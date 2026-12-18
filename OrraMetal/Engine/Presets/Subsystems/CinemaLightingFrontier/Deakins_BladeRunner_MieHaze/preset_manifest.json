@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaLightingFrontier/Deakins_BladeRunner_MieHaze",
+  "category": "Subsystems",
+  "domain": "CinemaLightingFrontier",
+  "title": "Deakins Blade Runner Anisotropic Multi-Scattering Mie Haze",
+  "summary": "Atmospheric silhouette cinematography combining 5-octave multi-scattering dual-lobe Cornette-Shanks/Henyey-Greenstein Mie haze (g_forward=0.84, g_back=-0.25), dense drifting 3D ground mist banks, sparkling airborne motes, and sodium-vapor versus HMI spectral contrast.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "cinema-lighting",
+    "deakins",
+    "mie-haze",
+    "multi-scattering",
+    "mist-banks",
+    "volumetrics"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/CinemaFrontier/cinematic_light_shaping_config.json",
+    "Render/Lighting/CinemaFrontier/stage_craft_led_volume_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (64x36x48 froxels + 5 multi-scatter Mie octaves + mist banks + motes)",
+    "memory_impact": "low (~2.3 MiB dual RGBA16F froxel volume + fixture/mist tables)",
+    "notes": "Delivers dramatic forward-scattered practical lamp haloes and luminous deep haze penetration without washed-out single-scatter extinction."
+  }
+}

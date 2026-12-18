@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "close_footprint_mm": 0.30,
+  "far_footprint_mm": 20.0,
+  "global_lod_scale": 1.0,
+  "glint_gain_scale": 1.0,
+  "slope_variance_cap": 0.42,
+  "max_descriptors": 1024,
+  "cpu_parallel_chunk": 256
+}

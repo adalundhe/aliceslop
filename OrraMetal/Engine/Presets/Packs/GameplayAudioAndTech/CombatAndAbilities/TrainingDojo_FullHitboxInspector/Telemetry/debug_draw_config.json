@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_lines": 131072,
+  "max_triangles": 32768,
+  "max_text_anchors": 4096
+}

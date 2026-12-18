@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "color_pipeline_mode": "hncs",
+    "sensor_texture": "k445_default",
+    "shutter_type": "leaf",
+    "iso": 100.0,
+    "base_iso": 100.0,
+    "rolling_readout_ms": 0.0,
+    "enable_dual_gain": true
+  },
+  "hncs": {
+    "white_point": 24.0,
+    "shoulder_power": 1.15,
+    "desat_rate": 0.2,
+    "mix_weight": 1.0
+  },
+  "photochemical": {
+    "film_format_gate": "medium_format_645",
+    "enable_halation": false,
+    "enable_silver_grain": false
+  }
+}

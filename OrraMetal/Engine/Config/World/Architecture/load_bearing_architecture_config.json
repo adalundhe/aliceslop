@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "strict_zero_alloc_steady_state": true,
+  "gravity_mps2": 9.80665,
+  "safety_factor_limit": 1.0,
+  "max_redistribution_iterations": 16,
+  "max_cascade_depth": 8,
+  "arch_thrust_transfer_ratio": 0.85,
+  "min_kt_weakening_factor": 1.0,
+  "max_kt_weakening_factor": 12.0,
+  "collapse_energy_to_debris_ratio": 0.35,
+  "capacity": {
+    "max_nodes": 512,
+    "max_members": 1024,
+    "max_rooms": 128,
+    "max_portals": 256,
+    "max_shapes": 1024,
+    "max_street_nodes": 256,
+    "max_street_segments": 512,
+    "max_city_lots": 128,
+    "max_collapse_events": 256
+  },
+  "grammar": {
+    "default_story_height_m": 3.2,
+    "default_bay_span_m": 4.0,
+    "min_door_width_m": 0.9,
+    "min_door_height_m": 2.1,
+    "min_corridor_width_m": 1.4,
+    "stair_riser_height_m": 0.18,
+    "stair_tread_depth_m": 0.28,
+    "roof_pitch_deg": 32.0,
+    "floor_live_load_kpa": 2.0,
+    "roof_live_load_kpa": 1.0,
+    "sewer_depth_m": 3.5
+  },
+  "materials": {
+    "stone_masonry": {
+      "density_kg_m3": 2400.0,
+      "youngs_modulus_gpa": 22.0,
+      "compressive_strength_mpa": 25.0,
+      "tensile_strength_mpa": 0.45,
+      "shear_strength_mpa": 0.90,
+      "flexural_strength_mpa": 0.60,
+      "mohr_coulomb_friction": 0.65,
+      "fracture_energy_jm2": 180.0
+    },
+    "timber": {
+      "density_kg_m3": 650.0,
+      "youngs_modulus_gpa": 12.0,
+      "compressive_strength_mpa": 34.0,
+      "tensile_strength_mpa": 28.0,
+      "shear_strength_mpa": 6.5,
+      "flexural_strength_mpa": 42.0,
+      "mohr_coulomb_friction": 0.25,
+      "fracture_energy_jm2": 1400.0
+    },
+    "reinforced_concrete": {
+      "density_kg_m3": 2450.0,
+      "youngs_modulus_gpa": 32.0,
+      "compressive_strength_mpa": 32.0,
+      "tensile_strength_mpa": 8.5,
+      "shear_strength_mpa": 4.8,
+      "flexural_strength_mpa": 14.0,
+      "mohr_coulomb_friction": 0.55,
+      "fracture_energy_jm2": 950.0
+    },
+    "structural_steel": {
+      "density_kg_m3": 7850.0,
+      "youngs_modulus_gpa": 200.0,
+      "compressive_strength_mpa": 355.0,
+      "tensile_strength_mpa": 355.0,
+      "shear_strength_mpa": 205.0,
+      "flexural_strength_mpa": 355.0,
+      "mohr_coulomb_friction": 0.05,
+      "fracture_energy_jm2": 4500.0
+    },
+    "plaster_partition": {
+      "density_kg_m3": 1200.0,
+      "youngs_modulus_gpa": 4.0,
+      "compressive_strength_mpa": 3.0,
+      "tensile_strength_mpa": 0.50,
+      "shear_strength_mpa": 0.40,
+      "flexural_strength_mpa": 0.60,
+      "mohr_coulomb_friction": 0.30,
+      "fracture_energy_jm2": 45.0
+    }
+  }
+}

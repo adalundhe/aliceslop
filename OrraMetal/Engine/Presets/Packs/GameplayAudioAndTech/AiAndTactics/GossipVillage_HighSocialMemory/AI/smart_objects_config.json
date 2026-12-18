@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_slots": 4096,
+  "default_claim_duration_sec": 22.0
+}

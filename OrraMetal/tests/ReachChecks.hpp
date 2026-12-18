@@ -1,8 +1,8 @@
 #pragma once
-#include "Dress.hpp"
-#include "Physics/HangingSection.hpp"
-#include "Physics/HangingCarrier.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Characters/Garments/Dress.hpp"
+#include "Game/Physics/HangingSection.hpp"
+#include "Game/Physics/HangingCarrier.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <cstdio>
 namespace orra::reachChecks {
 // A CPU query must see the same lowest actual point as the live vertex

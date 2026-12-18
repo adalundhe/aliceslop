@@ -1,5 +1,5 @@
 #pragma once
-#include "Scene.hpp"
+#include "Engine/Core/Scene.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>

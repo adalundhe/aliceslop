@@ -1,5 +1,5 @@
-#include "CombatPose.hpp"
-#include "ArmReach.hpp"
+#include "Game/Combat/CombatPose.hpp"
+#include "Game/Characters/Garments/ArmReach.hpp"
 #include <cassert>
 #include <cstdio>
 

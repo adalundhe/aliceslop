@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_migration_hops": 128,
+  "verify_checksum_on_load": true
+}

@@ -1,10 +1,10 @@
-#include "../City.hpp"
-#include "../Fittings.hpp"
-#include "../WorldAddress.hpp"
-#include "../WorldVariation.hpp"
-#include "../VariationEffects.hpp"
-#include "../RockDoves.hpp"
-#include "../YewWind.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Characters/Garments/Fittings.hpp"
+#include "Game/City/WorldAddress.hpp"
+#include "Game/City/WorldVariation.hpp"
+#include "Game/City/VariationEffects.hpp"
+#include "Game/Wildlife/RockDoves.hpp"
+#include "Game/City/YewWind.hpp"
 #include <cassert>
 #include <cstdio>
 #include <set>
@@ -136,7 +136,7 @@ int main() {
 	b.from = doves::West;
 	b.to = doves::Grain;
 	b.duration = 60;
-	b.age = b.duration + doves::Dove::lift + doves::Dove::settle - 1;
+	b.age = b.duration + b.settings.liftTicks + b.settings.settleTicks - 1;
 	flock.place( registry, 0, b );
 	auto bird = flock.birds[0];
 	auto old = registry.get<doves::Memory>( bird )->instance;

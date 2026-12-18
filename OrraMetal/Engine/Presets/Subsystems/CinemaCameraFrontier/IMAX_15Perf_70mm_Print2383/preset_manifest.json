@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaCameraFrontier/IMAX_15Perf_70mm_Print2383",
+  "category": "Subsystems/CinemaCameraFrontier",
+  "title": "IMAX 15-Perf 70mm — 40mm Wide & Kodak 5207 -> 2383 Print",
+  "summary": "Massive 70.41x52.63mm 15-perf 65mm/70mm gate with fluorite retrofocus 40mm prime, ultra-fine IMAX Selwyn silver-halide granularity, and Kodak Vision3 250D contact-printed to 2383 D65.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "cinema-frontier",
+    "imax-70mm",
+    "15-perf",
+    "kodak-5207",
+    "kodak-2383",
+    "technocrane"
+  ],
+  "target_hardware": "Apple Silicon (M1-M5 Max / Metal 3.1+)",
+  "memory_budget_note": "~6.0 MiB private 4K working MTLHeap (>= 25x less VRAM than UE 5.9)",
+  "frame_budget_note": "< 0.45 ms p50 combined 4K pass on Apple M5 Max",
+  "overridden_modules": [
+    "Camera/CinemaFrontier/multi_element_lens_optics_config.json",
+    "Camera/CinemaFrontier/cinema_sensor_and_print_config.json",
+    "Camera/CinemaFrontier/cinema_rig_and_motion_control_config.json"
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Character/drives_and_schedules_config.schema.json",
+  "title": "DrivesAndSchedulesConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Character/drives_and_schedules_config.json (source: OrraMetal/Engine/AI/Character/DrivesAndSchedules.hpp:118)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catchup_subintervals",
+    "cold_span_k",
+    "cold_warmth_drain_per_hour",
+    "comfort_temp_k",
+    "critical_need_enter_threshold",
+    "critical_need_exit_threshold",
+    "high_wind_mps",
+    "interrupt_enter_hold_sec",
+    "interrupt_min_hold_sec",
+    "max_drive_profiles",
+    "max_npcs",
+    "max_schedule_blocks",
+    "max_schedules",
+    "parallel_min_npcs",
+    "schema_version",
+    "shelter_warmth_recovery_per_hour",
+    "threat_interrupt_enter_threshold",
+    "threat_interrupt_exit_threshold",
+    "threat_safety_drain_per_hour",
+    "ue_reference_bytes_per_npc",
+    "warmth_emergency_threshold",
+    "warmth_resume_threshold",
+    "weather_cold_rain_synergy",
+    "weather_interrupt_enter_threshold",
+    "weather_interrupt_exit_threshold",
+    "weather_severity_ema_rate",
+    "weather_weight_cold",
+    "weather_weight_rain",
+    "weather_weight_wind"
+  ],
+  "properties": {
+    "catchup_subintervals": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 8
+    },
+    "cold_span_k": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 80.0,
+      "default": 20.0
+    },
+    "cold_warmth_drain_per_hour": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.65
+    },
+    "comfort_temp_k": {
+      "type": "number",
+      "minimum": 240.0,
+      "maximum": 330.0,
+      "default": 291.0
+    },
+    "critical_need_enter_threshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.8,
+      "default": 0.15
+    },
+    "critical_need_exit_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.42
+    },
+    "high_wind_mps": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "default": 18.0
+    },
+    "interrupt_enter_hold_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1.0
+    },
+    "interrupt_min_hold_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 4.0
+    },
+    "max_drive_profiles": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "max_npcs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4096
+    },
+    "max_schedule_blocks": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 24
+    },
+    "max_schedules": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "parallel_min_npcs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "shelter_warmth_recovery_per_hour": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.95
+    },
+    "threat_interrupt_enter_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.45
+    },
+    "threat_interrupt_exit_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.2
+    },
+    "threat_safety_drain_per_hour": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1.2
+    },
+    "ue_reference_bytes_per_npc": {
+      "type": "integer",
+      "minimum": 64,
+      "default": 4096
+    },
+    "warmth_emergency_threshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.9,
+      "default": 0.22
+    },
+    "warmth_resume_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.48
+    },
+    "weather_cold_rain_synergy": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.25
+    },
+    "weather_interrupt_enter_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.55
+    },
+    "weather_interrupt_exit_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.3
+    },
+    "weather_severity_ema_rate": {
+      "type": "number",
+      "minimum": 0.01,
+      "default": 1.2
+    },
+    "weather_weight_cold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.42
+    },
+    "weather_weight_rain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.45
+    },
+    "weather_weight_wind": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.13
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Lighting/Chiaroscuro_HighContrast",
+  "category": "Subsystems",
+  "domain": "Lighting",
+  "title": "Caravaggio Chiaroscuro High-Contrast Lighting",
+  "summary": "Painterly baroque high-contrast lighting with 94% negative-fill shadow carving, minimal ambient floor (0.35 nits), crisp small-source shadows, and warm atmospheric haze.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "chiaroscuro",
+    "high-contrast",
+    "dramatic",
+    "noir"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/restir_gi_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (tight PCSS + visibility-verified ReSTIR GI)",
+    "memory_impact": "negligible",
+    "notes": "Carves dramatic pools of light out of deep shadow without crushing facial key planes."
+  }
+}

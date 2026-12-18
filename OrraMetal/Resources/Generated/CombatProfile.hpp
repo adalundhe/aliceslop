@@ -1,6 +1,6 @@
 #pragma once
 // Compiled CombatProfile.orr  e0f5eb930698eb2b7c09ebac16a8589f2ec2ad5b4899d3971d87ecfe1e29844a
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::CombatProfile {
 struct Data {
     float localPoints;

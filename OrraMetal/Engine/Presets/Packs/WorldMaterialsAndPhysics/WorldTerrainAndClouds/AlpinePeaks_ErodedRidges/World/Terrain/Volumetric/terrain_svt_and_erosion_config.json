@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "svt_virtual_size_px": 131072,
+  "svt_mip_levels": 11,
+  "triplanar_sharpness": 10.5,
+  "steep_cliff_threshold_deg": 44.0,
+  "erosion_grid_width": 512,
+  "erosion_grid_height": 512,
+  "pipe_flow_accel_cm_s2": 680.0,
+  "sediment_capacity_k": 0.24,
+  "dissolve_rate_per_s": 0.65,
+  "deposit_rate_per_s": 0.45,
+  "talus_angle_of_repose_deg": 38.0,
+  "talus_relax_rate_per_s": 8.5
+}

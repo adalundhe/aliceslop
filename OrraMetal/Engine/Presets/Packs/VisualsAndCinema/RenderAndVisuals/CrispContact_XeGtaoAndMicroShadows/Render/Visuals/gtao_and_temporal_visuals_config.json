@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "default_enabled": true,
+  "half_res_gtao": false,
+  "enable_multi_bounce": true,
+  "enable_bent_normals": true,
+  "enable_contact_micro_shadows": true,
+  "gtao_slices": 6,
+  "gtao_steps_per_side": 6,
+  "gtao_world_radius_cm": 42.0,
+  "gtao_falloff_range": 0.35,
+  "contact_shadow_steps": 12,
+  "contact_ray_length_cm": 24.0,
+  "contact_thickness_cm": 5.0,
+  "contact_bias_cm": 0.25,
+  "contact_strength": 0.95
+}

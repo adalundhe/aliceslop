@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "pcss_blocker_samples": 32,
+  "pcss_pcf_samples": 40,
+  "pcss_light_size_uv": 0.085,
+  "enable_colored_transmissive": true
+}

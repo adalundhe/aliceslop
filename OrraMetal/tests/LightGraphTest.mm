@@ -1,11 +1,11 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Lighting/Daylight.hpp"
-#include "Lighting/Incandescence.h"
-#include "Lighting/ParticleTable.hpp"
-#include "Graph/Generated/GroundFilm.hpp"
-#include "Graph/Generated/DisplayResponse.hpp"
-#include "Graph/Generated/ParticleOptics.hpp"
+#include "Game/Lighting/Daylight.hpp"
+#include "Game/Lighting/Incandescence.h"
+#include "Game/Lighting/ParticleTable.hpp"
+#include "Game/Graphs/Generated/GroundFilm.hpp"
+#include "Game/Graphs/Generated/DisplayResponse.hpp"
+#include "Game/Graphs/Generated/ParticleOptics.hpp"
 #include <array>
 #include <cassert>
 #include <fstream>
@@ -28,18 +28,19 @@ std::string read( const char* file ) {
 }
 void test() {
 	std::string code;
-	for ( const char* file :
-		  { "OrraMetal/Graph/Generated/StormResponse.metal", "OrraMetal/Graph/Generated/DirectSky.metal",
-			"OrraMetal/Graph/Generated/DisplayResponse.metal", "OrraMetal/Graph/Generated/GroundFilm.metal",
-			"OrraMetal/Graph/Generated/ParticleOptics.metal" } ) {
+	for ( const char* file : { "OrraMetal/Game/Graphs/Generated/StormResponse.metal",
+							   "OrraMetal/Game/Graphs/Generated/DirectSky.metal",
+							   "OrraMetal/Game/Graphs/Generated/DisplayResponse.metal",
+							   "OrraMetal/Game/Graphs/Generated/GroundFilm.metal",
+							   "OrraMetal/Game/Graphs/Generated/ParticleOptics.metal" } ) {
 		code += read( file );
 		code += '\n';
 	}
-	code += read( "OrraMetal/Lighting/Incandescence.h" );
+	code += read( "OrraMetal/Game/Lighting/Incandescence.h" );
 	code += '\n';
-	code += read( "OrraMetal/Lighting/Transport.h" );
+	code += read( "OrraMetal/Game/Lighting/Transport.h" );
 	code += '\n';
-	const auto src = read( "OrraMetal/Lighting/ParticleLight.metal" );
+	const auto src = read( "OrraMetal/Game/Lighting/ParticleLight.metal" );
 	const auto start = src.find( "struct OrraParticleCoefficients {" );
 	const auto end = src.find( "inline float3 particleResponse" );
 	assert( start < end && end < src.size() );

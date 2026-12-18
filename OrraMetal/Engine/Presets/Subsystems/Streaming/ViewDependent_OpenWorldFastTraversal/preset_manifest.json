@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Streaming/ViewDependent_OpenWorldFastTraversal",
+  "category": "Subsystems",
+  "domain": "Streaming",
+  "title": "View-Dependent Open-World Fast Traversal",
+  "summary": "Extended velocity lookahead, wide angular whip-pan sweep margin, expanded 50 m behind-camera safety shell, and 32 MiB/frame I/O bandwidth for high-speed open-world travel.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "streaming",
+    "view-dependent",
+    "open-world",
+    "fast-traversal",
+    "whip-pan"
+  ],
+  "overridden_modules": [
+    "Streaming/view_dependent_streamer_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (18-core deterministic page scheduler)",
+    "gpu_impact": "very low (single compute demand pass + closed-loop DAG feedback)",
+    "memory_impact": "moderate (192 MiB view-dependent page pool)",
+    "notes": "Prefetches wide leading-edge cones and flight corridors early to eliminate pop-in during rapid sprints, dashes, and 180 deg/s whip-pans."
+  }
+}

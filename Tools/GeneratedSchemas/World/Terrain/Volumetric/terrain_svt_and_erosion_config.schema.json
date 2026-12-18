@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/Terrain/Volumetric/terrain_svt_and_erosion_config.schema.json",
+  "title": "TerrainSvtAndErosionConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/Terrain/Volumetric/terrain_svt_and_erosion_config.json (source: OrraMetal/Engine/World/Terrain/Volumetric/TerrainSvtAndErosion.hpp:46)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "deposit_rate_per_s",
+    "dissolve_rate_per_s",
+    "erosion_cell_size_cm",
+    "erosion_dt_s",
+    "erosion_grid_height",
+    "erosion_grid_width",
+    "evaporation_rate_per_s",
+    "min_erosion_slope_sin",
+    "pipe_damping",
+    "pipe_flow_accel_cm_s2",
+    "puddle_full_wet_mm",
+    "puddle_reflect_full_mm",
+    "puddle_reflect_min_mm",
+    "rain_rate_cm_per_s",
+    "schema_version",
+    "sediment_capacity_k",
+    "steep_cliff_threshold_deg",
+    "stochastic_tile_scale_cm",
+    "svt_mip_levels",
+    "svt_physical_tiles_x",
+    "svt_physical_tiles_y",
+    "svt_tile_size_px",
+    "svt_virtual_size_px",
+    "talus_angle_of_repose_deg",
+    "talus_relax_rate_per_s",
+    "triplanar_sharpness"
+  ],
+  "properties": {
+    "deposit_rate_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.35
+    },
+    "dissolve_rate_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.25
+    },
+    "erosion_cell_size_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "default": 20.0
+    },
+    "erosion_dt_s": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.5,
+      "default": 0.05
+    },
+    "erosion_grid_height": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 1024,
+      "default": 256
+    },
+    "erosion_grid_width": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 1024,
+      "default": 256
+    },
+    "evaporation_rate_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.0
+    },
+    "min_erosion_slope_sin": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.5,
+      "default": 0.01
+    },
+    "pipe_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.96
+    },
+    "pipe_flow_accel_cm_s2": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 5000.0,
+      "default": 320.0
+    },
+    "puddle_full_wet_mm": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 1.5
+    },
+    "puddle_reflect_full_mm": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "default": 3.0
+    },
+    "puddle_reflect_min_mm": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 0.4
+    },
+    "rain_rate_cm_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 0.04
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sediment_capacity_k": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.08
+    },
+    "steep_cliff_threshold_deg": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 85.0,
+      "default": 60.0
+    },
+    "stochastic_tile_scale_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 10000.0,
+      "default": 250.0
+    },
+    "svt_mip_levels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 10
+    },
+    "svt_physical_tiles_x": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 16,
+      "default": 12
+    },
+    "svt_physical_tiles_y": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 16,
+      "default": 12
+    },
+    "svt_tile_size_px": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 512,
+      "default": 128
+    },
+    "svt_virtual_size_px": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 131072,
+      "default": 65536
+    },
+    "talus_angle_of_repose_deg": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 80.0,
+      "default": 34.0
+    },
+    "talus_relax_rate_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 4.0
+    },
+    "triplanar_sharpness": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 16.0,
+      "default": 6.0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/FragileTimber_SplinterDestruction",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Fragile Timber Splinter & Crate Destruction",
+  "summary": "Crisp dry-wood breakage for barricades, crates, boardwalks, and tavern beams: lively 1.35x splinter eject velocity, snappy 2.2x tumbling spin across 128 active rigid islands, softer 38 MPa timber gouging with crisp splinter rims, and low-torque breakable carpentry joints.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "destruction",
+    "timber",
+    "wood",
+    "splinter",
+    "fracture",
+    "props"
+  ],
+  "overridden_modules": [
+    "Physics/Deformation/MultiScale/surface_dent_gouge_config.json",
+    "Physics/Rigid/joints_config.json",
+    "Physics/Rigid/parallel_solver_config.json",
+    "World/Destruction/destruction_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (128 active rigid debris islands)",
+    "gpu_impact": "low (modest 0.85 dust plume scale, crisp LOD0 to 22 m)",
+    "memory_impact": "low",
+    "notes": "Tuned for lightweight wooden structures where splinters should fly cleanly without heavy concrete dust clouds."
+  }
+}

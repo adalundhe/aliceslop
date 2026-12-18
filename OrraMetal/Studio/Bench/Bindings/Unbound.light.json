@@ -1,0 +1,3 @@
+{
+	"Render/MetalEncoding": "Scope guard that ends one pass's encoder; nothing of its own to run"
+}

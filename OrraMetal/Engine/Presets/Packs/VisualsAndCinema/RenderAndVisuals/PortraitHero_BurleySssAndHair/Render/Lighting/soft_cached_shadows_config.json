@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "pcss_blocker_samples": 24,
+  "pcss_pcf_samples": 32,
+  "fom_map_dim": 1024,
+  "fom_harmonics": 4,
+  "enable_fom_hair_shadows": true
+}

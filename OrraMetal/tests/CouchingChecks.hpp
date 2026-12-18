@@ -1,5 +1,5 @@
 #pragma once
-#include "NellCouching.hpp"
+#include "Game/Characters/Nell/NellCouching.hpp"
 #include <cstdio>
 namespace orra::cordCheck {
 struct Result {

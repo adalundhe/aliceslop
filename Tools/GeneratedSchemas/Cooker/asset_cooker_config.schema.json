@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Cooker/asset_cooker_config.schema.json",
+  "title": "AssetCookerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Cooker/asset_cooker_config.json (source: OrraMetal/Engine/Cooker/AssetCooker.hpp:65)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_metallic",
+    "default_roughness",
+    "max_assets",
+    "max_dependencies",
+    "max_materials",
+    "max_meshlet_triangles",
+    "max_meshlet_vertices",
+    "max_meshlets",
+    "max_mip_levels",
+    "max_textures",
+    "max_vertices_per_bundle",
+    "schema_version",
+    "section_alignment_bytes",
+    "verify_checksum_on_open"
+  ],
+  "properties": {
+    "default_metallic": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0
+    },
+    "default_roughness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "max_assets": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_dependencies": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_materials": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_meshlet_triangles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 124
+    },
+    "max_meshlet_vertices": {
+      "type": "integer",
+      "minimum": 3,
+      "default": 64
+    },
+    "max_meshlets": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_mip_levels": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_textures": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_vertices_per_bundle": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "section_alignment_bytes": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 16
+    },
+    "verify_checksum_on_open": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

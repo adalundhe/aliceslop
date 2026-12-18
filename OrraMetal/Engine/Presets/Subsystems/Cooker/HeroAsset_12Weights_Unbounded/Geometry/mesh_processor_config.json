@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "max_bone_influences": 12,
+  "meshlet_fallback_probe_count": 128,
+  "qem_uv_seam_penalty_weight": 400.0,
+  "qem_material_seam_penalty_weight": 800.0,
+  "qem_skin_discontinuity_penalty": 50.0
+}

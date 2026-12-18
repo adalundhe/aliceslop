@@ -1,4 +1,4 @@
-#include "ArmPass.hpp"
+#include "Game/Characters/Garments/ArmPass.hpp"
 #include <cassert>
 using orra::gesture::ArmPass;
 static simd_float4x4 spin( FQuat q ) {

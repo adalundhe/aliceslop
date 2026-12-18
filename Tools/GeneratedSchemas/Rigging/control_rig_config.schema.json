@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Rigging/control_rig_config.schema.json",
+  "title": "ControlRigConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Rigging/control_rig_config.json (source: OrraMetal/Engine/Rigging/ControlRig.hpp:65)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "allow_substep_clamping",
+    "breathing_base_hz",
+    "breathing_exertion_hz_gain",
+    "default_gravity_cm_s2",
+    "default_spring_omega",
+    "default_spring_zeta",
+    "max_instructions",
+    "max_scalar_registers",
+    "max_spring_dt_sec",
+    "max_spring_slots",
+    "schema_version"
+  ],
+  "properties": {
+    "allow_substep_clamping": {
+      "type": "boolean",
+      "default": true
+    },
+    "breathing_base_hz": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 20.0,
+      "default": 0.25
+    },
+    "breathing_exertion_hz_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.65
+    },
+    "default_gravity_cm_s2": {
+      "type": "number",
+      "minimum": -100000.0,
+      "maximum": 100000.0,
+      "default": -980.665
+    },
+    "default_spring_omega": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 2000.0,
+      "default": 14.0
+    },
+    "default_spring_zeta": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.72
+    },
+    "max_instructions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "max_scalar_registers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 64
+    },
+    "max_spring_dt_sec": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 10.0,
+      "default": 0.1
+    },
+    "max_spring_slots": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Fluids/Frontier/sparse_fluid_vdb_config.schema.json",
+  "title": "SparseFluidVdbConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Fluids/Frontier/sparse_fluid_vdb_config.json (source: OrraMetal/Engine/Physics/Fluids/Frontier/SparseFluidVdb.hpp:73)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ambient_temp_k",
+    "arrhenius_activation_k",
+    "arrhenius_pre_exp_per_s",
+    "bfecc_clamp_strength",
+    "brick_dim_x",
+    "brick_dim_y",
+    "brick_dim_z",
+    "combustion_expansion_scale",
+    "combustion_heat_release_k",
+    "dt_s",
+    "enable_combustion",
+    "enable_cut_cell_obstacles",
+    "enable_vorticity",
+    "halo_activation_eps",
+    "ignition_soft_band_k",
+    "ignition_temp_k",
+    "max_active_bricks",
+    "max_emitters",
+    "max_radiant_probes",
+    "max_solid_obstacles",
+    "max_temp_excess_k",
+    "mgpcg_levels",
+    "mgpcg_max_iterations",
+    "mgpcg_tolerance",
+    "pressure_iterations",
+    "quench_direct_cooling_k",
+    "quench_fuel_suppression",
+    "quench_latent_cooling_k",
+    "radiative_cooling_rate_per_s",
+    "scalar_damping",
+    "schema_version",
+    "soot_gravity_mps2",
+    "soot_o2_depletion",
+    "soot_yield_per_fuel",
+    "sor_omega",
+    "steam_buoyancy_mps2",
+    "steam_expansion_scale",
+    "steam_o2_depletion",
+    "steam_yield_per_water",
+    "thermal_buoyancy_mps2_per_k",
+    "use_bfecc",
+    "use_mgpcg_pressure",
+    "velocity_damping",
+    "vorticity_eps",
+    "voxel_dx_m"
+  ],
+  "properties": {
+    "ambient_temp_k": {
+      "type": "number",
+      "minimum": 200.0,
+      "maximum": 400.0,
+      "default": 293.15
+    },
+    "arrhenius_activation_k": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 20000.0,
+      "default": 1400.0
+    },
+    "arrhenius_pre_exp_per_s": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 500.0,
+      "default": 18.0
+    },
+    "bfecc_clamp_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1.0
+    },
+    "brick_dim_x": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 32
+    },
+    "brick_dim_y": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 32
+    },
+    "brick_dim_z": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 16
+    },
+    "combustion_expansion_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 1.35
+    },
+    "combustion_heat_release_k": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 5000.0,
+      "default": 1450.0
+    },
+    "dt_s": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.1,
+      "default": 0.0166667
+    },
+    "enable_combustion": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_cut_cell_obstacles": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_vorticity": {
+      "type": "boolean",
+      "default": true
+    },
+    "halo_activation_eps": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 1.0,
+      "default": 0.008
+    },
+    "ignition_soft_band_k": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 300.0,
+      "default": 45.0
+    },
+    "ignition_temp_k": {
+      "type": "number",
+      "minimum": 350.0,
+      "maximum": 1500.0,
+      "default": 520.0
+    },
+    "max_active_bricks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8388607,
+      "default": 512
+    },
+    "max_emitters": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 32
+    },
+    "max_radiant_probes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 64
+    },
+    "max_solid_obstacles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 32
+    },
+    "max_temp_excess_k": {
+      "type": "number",
+      "minimum": 200.0,
+      "maximum": 5000.0,
+      "default": 1900.0
+    },
+    "mgpcg_levels": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4,
+      "default": 4
+    },
+    "mgpcg_max_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 8
+    },
+    "mgpcg_tolerance": {
+      "type": "number",
+      "minimum": 1e-08,
+      "maximum": 0.1,
+      "default": 1e-05
+    },
+    "pressure_iterations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096,
+      "default": 12
+    },
+    "quench_direct_cooling_k": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 140.0
+    },
+    "quench_fuel_suppression": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 4.5
+    },
+    "quench_latent_cooling_k": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 3000.0,
+      "default": 680.0
+    },
+    "radiative_cooling_rate_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.14
+    },
+    "scalar_damping": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.0,
+      "default": 0.995
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "soot_gravity_mps2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.45
+    },
+    "soot_o2_depletion": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.35
+    },
+    "soot_yield_per_fuel": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.65
+    },
+    "sor_omega": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.95,
+      "default": 1.55
+    },
+    "steam_buoyancy_mps2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 40.0,
+      "default": 7.5
+    },
+    "steam_expansion_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 2.2
+    },
+    "steam_o2_depletion": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.55
+    },
+    "steam_yield_per_water": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 20.0,
+      "default": 2.6
+    },
+    "thermal_buoyancy_mps2_per_k": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.018
+    },
+    "use_bfecc": {
+      "type": "boolean",
+      "default": true
+    },
+    "use_mgpcg_pressure": {
+      "type": "boolean",
+      "default": true
+    },
+    "velocity_damping": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.0,
+      "default": 0.996
+    },
+    "vorticity_eps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.35
+    },
+    "voxel_dx_m": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 4.0,
+      "default": 0.25
+    }
+  }
+}

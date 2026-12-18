@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "composite": {
+    "bloom_intensity": 0.01,
+    "vignette_strength": 0.0,
+    "dof_max_coc_px": 0.0,
+    "motion_blur_scale": 0.0,
+    "chromatic_aberration": 0.0
+  }
+}

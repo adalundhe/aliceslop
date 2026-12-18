@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Core/preset_library_config.schema.json",
+  "title": "PresetLibraryConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Core/preset_library_config.json (source: OrraMetal/Engine/Core/PresetLibrary.hpp:62)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "allow_extended_manifest_keys",
+    "allow_numeric_int_to_double_widening",
+    "audit_schema_on_apply",
+    "default_presets_relative_dir",
+    "expected_manifest_schema_version",
+    "manifest_filename",
+    "max_discovery_depth",
+    "max_presets_discovered",
+    "max_stack_depth",
+    "rollback_on_reload_error",
+    "schema_version",
+    "strict_manifest_fields"
+  ],
+  "properties": {
+    "allow_extended_manifest_keys": {
+      "type": "boolean",
+      "default": true
+    },
+    "allow_numeric_int_to_double_widening": {
+      "type": "boolean",
+      "default": true
+    },
+    "audit_schema_on_apply": {
+      "type": "boolean",
+      "default": true
+    },
+    "default_presets_relative_dir": {
+      "type": "string",
+      "minLength": 1,
+      "default": "Engine/Presets"
+    },
+    "expected_manifest_schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 1
+    },
+    "manifest_filename": {
+      "type": "string",
+      "minLength": 1,
+      "default": "preset_manifest.json"
+    },
+    "max_discovery_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 8
+    },
+    "max_presets_discovered": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 4096
+    },
+    "max_stack_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 32
+    },
+    "rollback_on_reload_error": {
+      "type": "boolean",
+      "default": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "strict_manifest_fields": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/DenseBattlefieldSmoke_LongVdb",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Dense Lingering Battlefield Smoke (3,072-Brick VDB)",
+  "summary": "Heavy black-powder cannon banks, tactical smoke screens, and smoldering ruins hanging low for minutes: massive 3,072-brick sparse VDB footprint, ultra-low 0.9994 scalar decay, heavy 1.35 m/s^2 soot settling, combustion disabled for pure persistent smoke throughput, and slow rolling curl-noise ground drift.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "fluids",
+    "smoke",
+    "battlefield",
+    "vdb",
+    "persistent",
+    "tactical"
+  ],
+  "overridden_modules": [
+    "Physics/Fluids/Frontier/sparse_fluid_vdb_config.json",
+    "Physics/Fluids/fluid_gas_compute_config.json",
+    "Physics/Frontier/aero_vortex_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low",
+    "gpu_impact": "high (3072 active VDB bricks across wide battlefield corridors)",
+    "memory_impact": "high (3072 sparse 32x32x16 VDB bricks)",
+    "notes": "Disables combustion solver cost to maximize spatial smoke coverage and long-duration tactical occlusion."
+  }
+}

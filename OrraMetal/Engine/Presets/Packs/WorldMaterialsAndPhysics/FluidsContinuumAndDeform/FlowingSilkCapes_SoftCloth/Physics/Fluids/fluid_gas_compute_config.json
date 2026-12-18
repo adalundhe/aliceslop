@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "xpbd_air_drag_coeff": 0.72,
+  "xpbd_damping": 0.992
+}

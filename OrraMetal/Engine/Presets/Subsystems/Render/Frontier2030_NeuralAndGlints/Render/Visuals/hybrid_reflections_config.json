@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "enable_hardware_rt": true,
+  "enable_water_film_optics": true,
+  "atrous_iterations": 3
+}

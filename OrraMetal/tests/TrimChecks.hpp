@@ -1,8 +1,8 @@
 #pragma once
-#include "Dress.hpp"
-#include "GiltChecks.hpp"
-#include "PipeChecks.hpp"
-#include "NellCouching.hpp"
+#include "Game/Characters/Garments/Dress.hpp"
+#include "tests/GiltChecks.hpp"
+#include "tests/PipeChecks.hpp"
+#include "Game/Characters/Nell/NellCouching.hpp"
 #include <cstdio>
 
 namespace orra::trimCheck {

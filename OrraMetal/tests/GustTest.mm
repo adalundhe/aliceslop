@@ -1,7 +1,7 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Physics/LensFlux.hpp"
-#include "Physics/FieldView.hpp"
+#include "Game/Physics/LensFlux.hpp"
+#include "Game/Physics/FieldView.hpp"
 #include <fstream>
 #include <cstdio>
 #include <set>
@@ -15,7 +15,7 @@ void check( bool ok, const char* s ) {
 		throw std::runtime_error( s );
 }
 void deviceCheck( const char* root, const breeze::Domain& d ) {
-	std::ifstream in( std::string( root ) + "/Physics/Gust.h" );
+	std::ifstream in( std::string( root ) + "/Game/Physics/Gust.h" );
 	check( in.good(), "Missing gust source" );
 	std::string src = "#include <metal_stdlib>\nusing namespace metal;\n", line;
 	while ( std::getline( in, line ) )

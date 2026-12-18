@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "character_skin_width_cm": 0.12,
+  "max_walkable_slope_deg": 56.0,
+  "max_step_up_height_cm": 34.0,
+  "max_step_down_snap_cm": 42.0,
+  "bvh_leaf_max_triangles": 2
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "solver": {
+    "perfect_deflect_window_sec": 0.06,
+    "timed_parry_window_sec": 0.135,
+    "attacker_wall_rebound_cm": 320.0,
+    "defender_back_wall_crush_cm": 36.0
+  },
+  "stylization_presets": {
+    "cinematic_action": {
+      "hitstop_scale": 1.85,
+      "parry_spark_yield": 2.3,
+      "parry_arc_shockwave": 1.9,
+      "camera_shake_scale": 1.6
+    }
+  }
+}

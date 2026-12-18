@@ -1,14 +1,14 @@
-#include "Rig.hpp"
-#include "Cast.hpp"
-#include "City.hpp"
-#include "Nell.hpp"
-#include "Groom.hpp"
-#include "DressMotion.hpp"
-#include "PlayerRoute.hpp"
-#include "StartMark.hpp"
-#include "Sole.hpp"
-#include "SkeletonBind.hpp"
-#include "Tape.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Characters/Nell/Groom.hpp"
+#include "Game/Characters/Garments/DressMotion.hpp"
+#include "Game/Characters/Nell/PlayerRoute.hpp"
+#include "Game/Runtime/StartMark.hpp"
+#include "Game/Characters/Garments/Sole.hpp"
+#include "Game/Characters/Nell/SkeletonBind.hpp"
+#include "Game/City/Tape.hpp"
 #include <cstdio>
 #include <cmath>
 #include <algorithm>
@@ -75,7 +75,7 @@ void run( const Study& study, const City& city, const Cast& cast, Trial trial ) 
 	controls.start( 0, 0 );
 	const auto at = []( int t ) { return ( t + .5 ) / 120.; };
 	auto press = [&]( ActionKey key, int n ) {
-		const auto code = Controls::bindings[unsigned( key )];
+		const auto code = controls.profile.actionBindings[unsigned( key )];
 		controls.key( at( n ), code, true );
 		controls.key( at( n + 1 ), code, false );
 	};

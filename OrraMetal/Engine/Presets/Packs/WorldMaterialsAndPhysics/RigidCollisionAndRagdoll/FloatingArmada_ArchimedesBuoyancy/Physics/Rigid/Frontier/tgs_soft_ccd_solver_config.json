@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 4,
+  "linear_damping": 0.06,
+  "angular_damping": 0.12,
+  "enable_sleeping": false,
+  "initial_body_capacity": 1024
+}

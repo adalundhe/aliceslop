@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "max_listeners": 512,
+  "max_events_per_tick": 512,
+  "rain_band_noise_db": [30.0, 42.0, 50.0, 52.0, 6.0],
+  "wind_band_noise_db": [48.0, 42.0, 32.0, 24.0, 4.0],
+  "air_absorption_db_per_m": [0.002, 0.008, 0.025, 0.090, 0.350],
+  "upward_masking_offset_db": 12.0,
+  "downward_masking_offset_db": 22.0,
+  "reverb_cone_widen_rad": 0.75,
+  "bounce_cone_widen_rad": 0.28,
+  "occlusion_cone_widen_per_db": 0.015,
+  "diffraction_cone_widen_per_db": 0.020,
+  "min_snr_db": 2.0,
+  "snr_full_scale_db": 36.0,
+  "parallel_min_listeners": 32
+}

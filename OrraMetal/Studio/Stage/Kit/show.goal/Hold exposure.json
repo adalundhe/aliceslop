@@ -1,0 +1,5 @@
+{
+  "kind": "show.goal",
+  "name": "Hold exposure",
+  "values": {"kind": "MiddleGrayExposurePid"}
+}

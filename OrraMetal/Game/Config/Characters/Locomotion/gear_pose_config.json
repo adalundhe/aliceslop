@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "sash_anchor_cm": [
+    18.5,
+    23.77,
+    78.86
+  ],
+  "sash_centre_cm": [
+    -4.996245,
+    23.013865,
+    103.001011
+  ],
+  "sash_end_site_cm": [
+    88.04,
+    23.77,
+    66.41
+  ],
+  "sash_catch_point_cm": [
+    17.93,
+    23.59,
+    69.18
+  ],
+  "sash_swivel_clear_z_cm": 10.0,
+  "sash_support_gate_z_cm": 23.5,
+  "sash_floor_clearance_cm": 1.1,
+  "support_speed_fade_cmps": 122.0,
+  "support_transfer_fade": 0.68,
+  "low_carriage_max_carry": 0.74,
+  "low_carriage_fold_end": 0.79,
+  "neck_collar_share": 0.39,
+  "neck_skull_share": 0.61,
+  "reach_extension_margin_cm": 0.55,
+  "reach_free_blend_start": 0.55,
+  "reach_free_blend_end": 0.97
+}

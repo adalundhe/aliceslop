@@ -1,0 +1,18 @@
+{
+  "kind": "people.rule",
+  "name": "Send to a mark on a signal",
+  "values": {
+    "maxFireCount": 1,
+    "conditions": [
+      {
+        "kind": "ScriptedSignal"
+      }
+    ],
+    "actions": [
+      {
+        "kind": "MoveToBlockingMark",
+        "paramInt0": "Walk"
+      }
+    ]
+  }
+}

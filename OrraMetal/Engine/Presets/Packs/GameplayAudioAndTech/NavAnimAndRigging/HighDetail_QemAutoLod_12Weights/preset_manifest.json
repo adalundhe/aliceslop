@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/NavAnimAndRigging/HighDetail_QemAutoLod_12Weights",
+  "category": "Packs",
+  "domain": "NavAnimAndRigging",
+  "title": "High-Detail QEM Auto-LOD — Seam-Locked 12-Influence Hero Geometry",
+  "summary": "Hero mesh cooking & LOD preservation: 12 bone influences synchronized across MeshProcessor, GPU Skinning, and AssetValidator; elevated QEM boundary (2,500), UV seam (800), material seam (1,200), and skin discontinuity (60) penalties; tighter 0.45 normal-flip guard & 48-vert hulls.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "geometry",
+    "qem",
+    "lod",
+    "12-weights",
+    "hero",
+    "mesh-processing",
+    "cooker"
+  ],
+  "overridden_modules": [
+    "Cooker/asset_validator_config.json",
+    "Geometry/collider_fitter_config.json",
+    "Geometry/mesh_processor_config.json",
+    "Rigging/Frontier/gpu_skinning_and_micro_deform_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium during offline/cooker mesh LOD generation; low at runtime",
+    "gpu_impact": "low-medium (12-influence hero skinning)",
+    "memory_impact": "low (~+50% skin weight attribute stream on 12-weight hero meshes)",
+    "notes": "Prevents UV/material seam cracks and shoulder/face weight collapse across Auto-LOD transitions."
+  }
+}

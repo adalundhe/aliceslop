@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Persistence/OpenWorld_CoW_DeltaAutoSave",
+  "category": "Subsystems",
+  "domain": "Persistence",
+  "title": "Open-World Copy-on-Write Delta Autosave",
+  "summary": "Hitch-free open-world persistence supporting 16,384 streaming delta cells, sub-30 us Copy-on-Write snapshots, LZ4 high-speed compression, 35 ms quick-load budget, and 128 MiB journal ceilings.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "persistence",
+    "open-world",
+    "cow",
+    "delta-save",
+    "lz4",
+    "autosave"
+  ],
+  "overridden_modules": [
+    "Persistence/Frontier/atomic_save_journal_config.json",
+    "Persistence/Frontier/streaming_world_delta_store_config.json",
+    "Persistence/save_replay_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low on main thread (<30 us CoW fork, parallel background LZ4)",
+    "gpu_impact": "none",
+    "memory_impact": "medium (256 pre-reserved cell delta maps)",
+    "notes": "Allows seamless background autosaves every few minutes across massive streaming cities with zero frame drop."
+  }
+}

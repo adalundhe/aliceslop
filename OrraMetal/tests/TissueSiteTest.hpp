@@ -1,6 +1,6 @@
 #pragma once
-#include "../Scene.hpp"
-#include "../TissueSite.hpp"
+#include "Engine/Core/Scene.hpp"
+#include "Game/Characters/Nell/TissueSite.hpp"
 #include <array>
 #include <cmath>
 #include <cstdio>

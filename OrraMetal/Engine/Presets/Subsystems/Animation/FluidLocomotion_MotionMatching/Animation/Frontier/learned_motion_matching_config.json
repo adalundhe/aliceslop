@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "latent_dim": 24,
+  "projector_hidden_dim": 96,
+  "stepper_hidden_dim": 96,
+  "decompressor_hidden_dim": 128,
+  "max_decoded_bones": 48,
+  "reproject_interval_frames": 4,
+  "reproject_error_threshold": 0.32,
+  "max_network_budget_bytes": 262144
+}

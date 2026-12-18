@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Core/Diagnostics/config_provenance_and_wiring_auditor_config.schema.json",
+  "title": "ConfigProvenanceAndWiringAuditorConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Core/Diagnostics/config_provenance_and_wiring_auditor_config.json (source: OrraMetal/Engine/Core/Diagnostics/ConfigProvenanceAndWiringAuditor.hpp:477)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enabled",
+    "flag_orphaned_producers",
+    "flag_starved_consumers",
+    "flag_undamped_cycles",
+    "flag_unit_mismatches",
+    "flag_unread_config_keys",
+    "max_allowed_cycle_gain",
+    "max_history_generations",
+    "max_provenance_entries",
+    "max_wiring_edges",
+    "max_wiring_nodes",
+    "schema_version"
+  ],
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "flag_orphaned_producers": {
+      "type": "boolean",
+      "default": true
+    },
+    "flag_starved_consumers": {
+      "type": "boolean",
+      "default": true
+    },
+    "flag_undamped_cycles": {
+      "type": "boolean",
+      "default": true
+    },
+    "flag_unit_mismatches": {
+      "type": "boolean",
+      "default": true
+    },
+    "flag_unread_config_keys": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_allowed_cycle_gain": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1000000.0,
+      "default": 1.0
+    },
+    "max_history_generations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 64
+    },
+    "max_provenance_entries": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 16384
+    },
+    "max_wiring_edges": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4194304,
+      "default": 16384
+    },
+    "max_wiring_nodes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 4096
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

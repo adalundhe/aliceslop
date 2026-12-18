@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_branches_per_waypoint": 12,
+  "default_arrival_radius_cm": 28.0,
+  "default_mark_tolerance_cm": 20.0,
+  "gait_speed_sneak_cmps": 100.0,
+  "gait_speed_walk_cmps": 140.0,
+  "env_cost_light_weight": 1.8,
+  "env_cost_acoustic_weight": 2.0,
+  "env_cost_scent_weight": 1.6
+}

@@ -1,5 +1,5 @@
-#include "Physics/Fluid.hpp"
-#include "Physics/Submission.hpp"
+#include "Game/Physics/Fluid.hpp"
+#include "Game/Physics/Submission.hpp"
 #include <array>
 #include <chrono>
 #include <cstdio>

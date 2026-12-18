@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "limits": {
+    "max_follow_focus_marks": 64,
+    "max_motion_keyframes": 512,
+    "max_dolly_track_points": 256
+  },
+  "mount": {
+    "default_mount": "steadicam_gimbal",
+    "steadicam_sled_mass_kg": 14.5,
+    "steadicam_pendulum_arm_m": 0.34,
+    "steadicam_roll_inertia_kg_m2": 1.65,
+    "steadicam_roll_damping": 3.8,
+    "steadicam_pos_omega": 5.2,
+    "steadicam_pos_damping": 0.96,
+    "crane_boom_min_length_m": 1.8,
+    "crane_boom_max_length_m": 9.5,
+    "dolly_mass_kg": 145.0,
+    "dolly_joint_spacing_m": 2.4,
+    "dolly_chatter_amplitude_m": 0.00045,
+    "shoulder_mass_kg": 18.0,
+    "shoulder_breath_freq_hz": 0.22
+  },
+  "scheimpflug": {
+    "focus_distance_m": 3.5,
+    "focal_length_mm": 50.0,
+    "aperture_fstop": 2.8,
+    "sensor_width_mm": 36.0,
+    "sensor_height_mm": 24.0,
+    "tilt_deg": 0.0,
+    "swing_deg": 0.0
+  },
+  "follow_focus": {
+    "max_speed_diopters_per_sec": 5.0,
+    "natural_omega": 14.0,
+    "damping_ratio": 0.95,
+    "human_hunting_amp_diopters": 0.0,
+    "human_hunting_hz": 3.2
+  },
+  "framing_and_assist": {
+    "default_aspect_matte": "scope_2_39",
+    "default_dp_overlay": "off"
+  }
+}

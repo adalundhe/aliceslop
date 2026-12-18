@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_gravity_cm_s2": 0.0,
+  "default_spring_omega": 8.0,
+  "default_spring_zeta": 0.85
+}

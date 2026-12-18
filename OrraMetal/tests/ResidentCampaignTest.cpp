@@ -1,7 +1,7 @@
 // Public Exchange only. CampaignType street keys in x 1..174 and y 11..27.
 // Synthetic stationary supports and a moving probe exercise actual paired
 // settlement. This is independent of street navigation and asset loading.
-#include "Exchange.hpp"
+#include "Game/Combat/Exchange.hpp"
 #include <cstdio>
 #include <algorithm>
 #include <array>

@@ -1,0 +1,1062 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Camera/Frontier/genre_cameras_and_frontier_cinematics_config.schema.json",
+  "title": "GenreCamerasAndFrontierCinematicsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Camera/Frontier/genre_cameras_and_frontier_cinematics_config.json (source: OrraMetal/Engine/Camera/Frontier/GenreCamerasAndFrontierCinematics.hpp:581)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dialogue_director",
+    "dynamic_split_screen",
+    "isometric_rts",
+    "limits",
+    "optics_defaults",
+    "photo_mode",
+    "schema_version",
+    "sequencer",
+    "side_scroller_25d",
+    "take_recorder",
+    "top_down_twin_stick",
+    "vehicle_rig"
+  ],
+  "properties": {
+    "dialogue_director": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "closeup_angle_off_axis_deg",
+        "closeup_aperture_fstop",
+        "closeup_distance_m",
+        "closeup_focal_length_mm",
+        "lead_room_fraction",
+        "min_line_of_action_margin_m",
+        "min_shot_hold_sec",
+        "ots_aperture_fstop",
+        "ots_back_offset_m",
+        "ots_eye_offset_m",
+        "ots_focal_length_mm",
+        "ots_side_offset_m",
+        "preferred_line_side_sign",
+        "reaction_insert_cadence_sec",
+        "reaction_insert_duration_sec",
+        "turn_cut_delay_sec",
+        "two_shot_aperture_fstop",
+        "two_shot_focal_length_mm",
+        "two_shot_margin_fraction"
+      ],
+      "properties": {
+        "closeup_angle_off_axis_deg": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 75.0,
+          "default": 24.0
+        },
+        "closeup_aperture_fstop": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 22.0,
+          "default": 2.0
+        },
+        "closeup_distance_m": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 6.0,
+          "default": 1.35
+        },
+        "closeup_focal_length_mm": {
+          "type": "number",
+          "minimum": 24.0,
+          "maximum": 250.0,
+          "default": 85.0
+        },
+        "lead_room_fraction": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.45,
+          "default": 0.14
+        },
+        "min_line_of_action_margin_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 5.0,
+          "default": 0.35
+        },
+        "min_shot_hold_sec": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 30.0,
+          "default": 1.1
+        },
+        "ots_aperture_fstop": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 22.0,
+          "default": 2.2
+        },
+        "ots_back_offset_m": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 6.0,
+          "default": 1.15
+        },
+        "ots_eye_offset_m": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "default": 0.04
+        },
+        "ots_focal_length_mm": {
+          "type": "number",
+          "minimum": 18.0,
+          "maximum": 200.0,
+          "default": 50.0
+        },
+        "ots_side_offset_m": {
+          "type": "number",
+          "minimum": 0.15,
+          "maximum": 4.0,
+          "default": 0.68
+        },
+        "preferred_line_side_sign": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 1.0
+        },
+        "reaction_insert_cadence_sec": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 4.5
+        },
+        "reaction_insert_duration_sec": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 20.0,
+          "default": 1.6
+        },
+        "turn_cut_delay_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3.0,
+          "default": 0.12
+        },
+        "two_shot_aperture_fstop": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 22.0,
+          "default": 4.0
+        },
+        "two_shot_focal_length_mm": {
+          "type": "number",
+          "minimum": 14.0,
+          "maximum": 135.0,
+          "default": 35.0
+        },
+        "two_shot_margin_fraction": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.5,
+          "default": 0.28
+        }
+      }
+    },
+    "dynamic_split_screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blend_omega",
+        "divider_width_px",
+        "framing_padding_fraction",
+        "individual_camera_distance_m",
+        "merge_distance_m",
+        "shared_camera_fov_deg",
+        "shared_camera_pitch_deg",
+        "shared_max_distance_m",
+        "shared_min_distance_m",
+        "split_distance_m"
+      ],
+      "properties": {
+        "blend_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 8.0
+        },
+        "divider_width_px": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 32.0,
+          "default": 3.0
+        },
+        "framing_padding_fraction": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.25
+        },
+        "individual_camera_distance_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 200.0,
+          "default": 13.5
+        },
+        "merge_distance_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 200.0,
+          "default": 8.0
+        },
+        "shared_camera_fov_deg": {
+          "type": "number",
+          "minimum": 15.0,
+          "maximum": 110.0,
+          "default": 48.0
+        },
+        "shared_camera_pitch_deg": {
+          "type": "number",
+          "minimum": -89.0,
+          "maximum": -10.0,
+          "default": -52.0
+        },
+        "shared_max_distance_m": {
+          "type": "number",
+          "minimum": 2.0,
+          "maximum": 500.0,
+          "default": 34.0
+        },
+        "shared_min_distance_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 200.0,
+          "default": 12.0
+        },
+        "split_distance_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 400.0,
+          "default": 14.0
+        }
+      }
+    },
+    "isometric_rts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "close_fov_deg",
+        "close_pitch_deg",
+        "default_zoom_01",
+        "edge_pan_margin_uv",
+        "far_fov_deg",
+        "far_pitch_deg",
+        "max_altitude_m",
+        "min_altitude_m",
+        "min_terrain_clearance_m",
+        "pan_accel_mps2",
+        "pan_drag_per_sec",
+        "pan_max_speed_mps",
+        "yaw_orbit_omega",
+        "yaw_snap_increment_deg",
+        "zoom_omega"
+      ],
+      "properties": {
+        "close_fov_deg": {
+          "type": "number",
+          "minimum": 15.0,
+          "maximum": 110.0,
+          "default": 48.0
+        },
+        "close_pitch_deg": {
+          "type": "number",
+          "minimum": -88.0,
+          "maximum": -5.0,
+          "default": -36.0
+        },
+        "default_zoom_01": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.35
+        },
+        "edge_pan_margin_uv": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.45,
+          "default": 0.04
+        },
+        "far_fov_deg": {
+          "type": "number",
+          "minimum": 15.0,
+          "maximum": 110.0,
+          "default": 36.0
+        },
+        "far_pitch_deg": {
+          "type": "number",
+          "minimum": -89.0,
+          "maximum": -10.0,
+          "default": -74.0
+        },
+        "max_altitude_m": {
+          "type": "number",
+          "minimum": 2.0,
+          "maximum": 2000.0,
+          "default": 65.0
+        },
+        "min_altitude_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 500.0,
+          "default": 10.0
+        },
+        "min_terrain_clearance_m": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 100.0,
+          "default": 3.5
+        },
+        "pan_accel_mps2": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000.0,
+          "default": 85.0
+        },
+        "pan_drag_per_sec": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 60.0,
+          "default": 8.5
+        },
+        "pan_max_speed_mps": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 500.0,
+          "default": 32.0
+        },
+        "yaw_orbit_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 12.0
+        },
+        "yaw_snap_increment_deg": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 180.0,
+          "default": 45.0
+        },
+        "zoom_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 11.0
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_cue_keyframes",
+        "max_cut_segments",
+        "max_dialogue_participants",
+        "max_photo_obstacles",
+        "max_sequencer_keyframes",
+        "max_sequencer_tracks",
+        "max_sub_sequence_depth",
+        "max_sub_sequences",
+        "max_take_samples",
+        "max_take_tracks",
+        "max_time_dilation_keys",
+        "max_twin_stick_targets"
+      ],
+      "properties": {
+        "max_cue_keyframes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 512
+        },
+        "max_cut_segments": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "max_dialogue_participants": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 8
+        },
+        "max_photo_obstacles": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_sequencer_keyframes": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 2048
+        },
+        "max_sequencer_tracks": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_sub_sequence_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "default": 8
+        },
+        "max_sub_sequences": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_take_samples": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 16384
+        },
+        "max_take_tracks": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        },
+        "max_time_dilation_keys": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_twin_stick_targets": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        }
+      }
+    },
+    "optics_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_aperture_fstop",
+        "default_aspect_ratio",
+        "default_focus_distance_m",
+        "far_plane_m",
+        "near_plane_m",
+        "sensor_width_mm"
+      ],
+      "properties": {
+        "default_aperture_fstop": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 64.0,
+          "default": 2.8
+        },
+        "default_aspect_ratio": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 4.0,
+          "default": 1.7777778
+        },
+        "default_focus_distance_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10000.0,
+          "default": 5.0
+        },
+        "far_plane_m": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 1000000.0,
+          "default": 2500.0
+        },
+        "near_plane_m": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 10.0,
+          "default": 0.05
+        },
+        "sensor_width_mm": {
+          "type": "number",
+          "minimum": 4.0,
+          "maximum": 100.0,
+          "default": 36.0
+        }
+      }
+    },
+    "photo_mode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "collision_sphere_radius_m",
+        "fly_damping_omega",
+        "fly_fast_multiplier",
+        "fly_speed_mps",
+        "guide_line_opacity",
+        "guide_line_thickness_px",
+        "max_aperture_fstop",
+        "max_focal_length_mm",
+        "max_focus_distance_m",
+        "max_roll_deg",
+        "max_tether_radius_m",
+        "min_aperture_fstop",
+        "min_focal_length_mm",
+        "min_focus_distance_m",
+        "orbit_default_radius_m",
+        "orbit_max_radius_m",
+        "orbit_min_radius_m"
+      ],
+      "properties": {
+        "collision_sphere_radius_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 5.0,
+          "default": 0.35
+        },
+        "fly_damping_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 14.0
+        },
+        "fly_fast_multiplier": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 10.0,
+          "default": 3.0
+        },
+        "fly_speed_mps": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 100.0,
+          "default": 6.0
+        },
+        "guide_line_opacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.65
+        },
+        "guide_line_thickness_px": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 12.0,
+          "default": 1.5
+        },
+        "max_aperture_fstop": {
+          "type": "number",
+          "minimum": 2.0,
+          "maximum": 64.0,
+          "default": 22.0
+        },
+        "max_focal_length_mm": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 1200.0,
+          "default": 200.0
+        },
+        "max_focus_distance_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 10000.0,
+          "default": 500.0
+        },
+        "max_roll_deg": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 180.0,
+          "default": 180.0
+        },
+        "max_tether_radius_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000.0,
+          "default": 30.0
+        },
+        "min_aperture_fstop": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 16.0,
+          "default": 1.2
+        },
+        "min_focal_length_mm": {
+          "type": "number",
+          "minimum": 4.0,
+          "maximum": 100.0,
+          "default": 14.0
+        },
+        "min_focus_distance_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 20.0,
+          "default": 0.2
+        },
+        "orbit_default_radius_m": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 200.0,
+          "default": 3.2
+        },
+        "orbit_max_radius_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 500.0,
+          "default": 25.0
+        },
+        "orbit_min_radius_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 50.0,
+          "default": 0.6
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sequencer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catmull_rom_alpha",
+        "default_cue_policy",
+        "default_fps_denominator",
+        "default_fps_numerator",
+        "max_time_dilation",
+        "min_time_dilation"
+      ],
+      "properties": {
+        "catmull_rom_alpha": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.5
+        },
+        "default_cue_policy": {
+          "type": "string",
+          "minLength": 1,
+          "default": "forward_only"
+        },
+        "default_fps_denominator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000,
+          "default": 1
+        },
+        "default_fps_numerator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000,
+          "default": 60
+        },
+        "max_time_dilation": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 128.0,
+          "default": 16.0
+        },
+        "min_time_dilation": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1.0,
+          "default": 0.01
+        }
+      }
+    },
+    "side_scroller_25d": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "airborne_soft_zone_down_m",
+        "airborne_soft_zone_up_m",
+        "camera_depth_m",
+        "deadzone_half_height_m",
+        "deadzone_half_width_m",
+        "deadzone_hysteresis_m",
+        "horizontal_track_omega",
+        "look_ahead_distance_m",
+        "look_ahead_flip_distance_m",
+        "look_ahead_omega",
+        "platform_snap_omega",
+        "vertical_fov_deg",
+        "vertical_framing_offset_m",
+        "vertical_track_omega"
+      ],
+      "properties": {
+        "airborne_soft_zone_down_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 30.0,
+          "default": 1.8
+        },
+        "airborne_soft_zone_up_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 30.0,
+          "default": 2.6
+        },
+        "camera_depth_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 200.0,
+          "default": 14.0
+        },
+        "deadzone_half_height_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 50.0,
+          "default": 1.1
+        },
+        "deadzone_half_width_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 50.0,
+          "default": 1.6
+        },
+        "deadzone_hysteresis_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.25
+        },
+        "horizontal_track_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 9.5
+        },
+        "look_ahead_distance_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 30.0,
+          "default": 2.4
+        },
+        "look_ahead_flip_distance_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 20.0,
+          "default": 0.45
+        },
+        "look_ahead_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 6.0
+        },
+        "platform_snap_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 10.0
+        },
+        "vertical_fov_deg": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 120.0,
+          "default": 42.0
+        },
+        "vertical_framing_offset_m": {
+          "type": "number",
+          "minimum": -20.0,
+          "maximum": 20.0,
+          "default": 1.2
+        },
+        "vertical_track_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 7.5
+        }
+      }
+    },
+    "take_recorder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_bake_interp",
+        "position_dedup_epsilon_m",
+        "rotation_dedup_epsilon_rad",
+        "sample_rate_hz"
+      ],
+      "properties": {
+        "default_bake_interp": {
+          "type": "string",
+          "minLength": 1,
+          "default": "catmull_rom"
+        },
+        "position_dedup_epsilon_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "rotation_dedup_epsilon_rad": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.5,
+          "default": 0.0
+        },
+        "sample_rate_hz": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "default": 60
+        }
+      }
+    },
+    "top_down_twin_stick": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aim_asymmetric_forward_bias",
+        "aim_lead_fraction",
+        "framing_padding_fraction",
+        "max_aim_lead_m",
+        "max_altitude_m",
+        "min_altitude_m",
+        "pitch_deg",
+        "position_omega",
+        "vertical_fov_deg",
+        "zoom_omega"
+      ],
+      "properties": {
+        "aim_asymmetric_forward_bias": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 3.0,
+          "default": 1.25
+        },
+        "aim_lead_fraction": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.32
+        },
+        "framing_padding_fraction": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.22
+        },
+        "max_aim_lead_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 50.0,
+          "default": 5.5
+        },
+        "max_altitude_m": {
+          "type": "number",
+          "minimum": 2.0,
+          "maximum": 500.0,
+          "default": 42.0
+        },
+        "min_altitude_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 200.0,
+          "default": 12.0
+        },
+        "pitch_deg": {
+          "type": "number",
+          "minimum": -89.0,
+          "maximum": -20.0,
+          "default": -68.0
+        },
+        "position_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 11.0
+        },
+        "vertical_fov_deg": {
+          "type": "number",
+          "minimum": 15.0,
+          "maximum": 110.0,
+          "default": 46.0
+        },
+        "zoom_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 6.5
+        }
+      }
+    },
+    "vehicle_rig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_fov_deg",
+        "chase_distance_m",
+        "chase_height_m",
+        "chase_look_ahead_m",
+        "chase_pos_omega",
+        "cockpit_gforce_lat_gain_m_per_g",
+        "cockpit_gforce_long_gain_m_per_g",
+        "cockpit_gforce_vert_gain_m_per_g",
+        "cockpit_head_damping",
+        "cockpit_head_max_offset_m",
+        "cockpit_head_omega",
+        "cockpit_local_offset_m",
+        "cockpit_roll_per_lat_g_deg",
+        "drift_yaw_lag_omega",
+        "fov_max_speed_mps",
+        "fov_omega",
+        "fov_response_exponent",
+        "hood_local_offset_m",
+        "max_slip_angle_deg",
+        "max_speed_fov_boost_deg",
+        "slip_look_into_turn_gain"
+      ],
+      "properties": {
+        "base_fov_deg": {
+          "type": "number",
+          "minimum": 25.0,
+          "maximum": 110.0,
+          "default": 58.0
+        },
+        "chase_distance_m": {
+          "type": "number",
+          "minimum": 1.5,
+          "maximum": 30.0,
+          "default": 6.2
+        },
+        "chase_height_m": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 15.0,
+          "default": 2.1
+        },
+        "chase_look_ahead_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 30.0,
+          "default": 4.0
+        },
+        "chase_pos_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 10.5
+        },
+        "cockpit_gforce_lat_gain_m_per_g": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.25,
+          "default": 0.038
+        },
+        "cockpit_gforce_long_gain_m_per_g": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.25,
+          "default": 0.045
+        },
+        "cockpit_gforce_vert_gain_m_per_g": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.25,
+          "default": 0.025
+        },
+        "cockpit_head_damping": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 2.0,
+          "default": 0.78
+        },
+        "cockpit_head_max_offset_m": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.5,
+          "default": 0.14
+        },
+        "cockpit_head_omega": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 80.0,
+          "default": 14.0
+        },
+        "cockpit_local_offset_m": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -10.0,
+            "maximum": 10.0
+          },
+          "default": [
+            0.35,
+            -0.38,
+            1.18
+          ]
+        },
+        "cockpit_roll_per_lat_g_deg": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 15.0,
+          "default": 3.2
+        },
+        "drift_yaw_lag_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 4.2
+        },
+        "fov_max_speed_mps": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 300.0,
+          "default": 75.0
+        },
+        "fov_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60.0,
+          "default": 8.5
+        },
+        "fov_response_exponent": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 4.0,
+          "default": 1.15
+        },
+        "hood_local_offset_m": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -10.0,
+            "maximum": 10.0
+          },
+          "default": [
+            1.45,
+            0.0,
+            1.05
+          ]
+        },
+        "max_slip_angle_deg": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 80.0,
+          "default": 42.0
+        },
+        "max_speed_fov_boost_deg": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 55.0,
+          "default": 24.0
+        },
+        "slip_look_into_turn_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.68
+        }
+      }
+    }
+  }
+}

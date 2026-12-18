@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_bones_per_rig": 768,
+  "max_physics_motors": 128,
+  "rom_spine_twist_deg": 120.0
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Lighting/soft_cached_shadows_config.schema.json",
+  "title": "SoftCachedShadowsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Lighting/soft_cached_shadows_config.json (source: OrraMetal/Engine/Render/Lighting/SoftCachedShadows.hpp:43)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enable_colored_transmissive",
+    "enable_fom_hair_shadows",
+    "enable_static_page_cache",
+    "fom_harmonics",
+    "fom_map_dim",
+    "max_casters",
+    "max_queries",
+    "pcss_blocker_samples",
+    "pcss_depth_bias",
+    "pcss_light_size_uv",
+    "pcss_pcf_samples",
+    "schema_version",
+    "transmissive_map_dim",
+    "vsm_page_texel_dim",
+    "vsm_physical_pages_x",
+    "vsm_physical_pages_y",
+    "vsm_virtual_pages_dim"
+  ],
+  "properties": {
+    "enable_colored_transmissive": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_fom_hair_shadows": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_static_page_cache": {
+      "type": "boolean",
+      "default": true
+    },
+    "fom_harmonics": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4,
+      "default": 4
+    },
+    "fom_map_dim": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "default": 256
+    },
+    "max_casters": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "default": 256
+    },
+    "max_queries": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16777216,
+      "default": 4096
+    },
+    "pcss_blocker_samples": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 16
+    },
+    "pcss_depth_bias": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 0.1,
+      "default": 0.0015
+    },
+    "pcss_light_size_uv": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 2.0,
+      "default": 0.045
+    },
+    "pcss_pcf_samples": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 24
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "transmissive_map_dim": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "default": 256
+    },
+    "vsm_page_texel_dim": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 512,
+      "default": 128
+    },
+    "vsm_physical_pages_x": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 8
+    },
+    "vsm_physical_pages_y": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 8
+    },
+    "vsm_virtual_pages_dim": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 32
+    }
+  }
+}

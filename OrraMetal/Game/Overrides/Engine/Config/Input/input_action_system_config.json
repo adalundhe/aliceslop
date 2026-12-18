@@ -1,0 +1,6 @@
+{
+  "default_stick": {
+    "response_curve": "linear",
+    "outer_dead_zone": 1.0
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "video_codec": {
+    "enabled": true,
+    "codec_kind": "h264",
+    "color_matrix": "rec709_limited",
+    "transfer_kind": "rec709",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "bitrate_bps": 12000000,
+    "keyframe_interval_frames": 60,
+    "max_frame_delay_count": 0,
+    "allow_frame_reordering": false,
+    "realtime_encode": true,
+    "sdr_reference_nits": 100.0,
+    "pq_peak_nits": 10000.0,
+    "exposure_scale": 1.0,
+    "gpu_threadgroup_width": 8,
+    "gpu_threadgroup_height": 8,
+    "min_roundtrip_psnr_db": 28.0,
+    "max_packet_queue_capacity": 64
+  },
+  "thermal_governor": {
+    "enabled": true,
+    "promotion_max_hz": 120,
+    "battery_max_hz": 60,
+    "step_down_cooldown_sec": 1.5,
+    "recovery_hysteresis_sec": 6.0,
+    "frame_time_pressure_ratio": 1.1,
+    "frame_time_recovery_ratio": 0.85,
+    "frame_time_ema_alpha": 0.2,
+    "battery_render_scale_multiplier": 0.9,
+    "battery_particle_scale_multiplier": 0.75,
+    "tiers": [
+      {
+        "target_refresh_hz": 120,
+        "render_scale_factor": 1.0,
+        "shadow_tier": 3,
+        "gi_tier": 3,
+        "particle_budget_scale": 1.0
+      },
+      {
+        "target_refresh_hz": 60,
+        "render_scale_factor": 0.9,
+        "shadow_tier": 2,
+        "gi_tier": 2,
+        "particle_budget_scale": 0.8
+      },
+      {
+        "target_refresh_hz": 40,
+        "render_scale_factor": 0.75,
+        "shadow_tier": 1,
+        "gi_tier": 1,
+        "particle_budget_scale": 0.55
+      },
+      {
+        "target_refresh_hz": 30,
+        "render_scale_factor": 0.6,
+        "shadow_tier": 0,
+        "gi_tier": 0,
+        "particle_budget_scale": 0.3
+      }
+    ]
+  },
+  "gamepad_router": {
+    "enabled": true,
+    "max_connected_controllers": 8,
+    "hotplug_event_capacity": 32,
+    "stick_inner_deadzone": 0.12,
+    "stick_outer_deadzone": 0.96,
+    "stick_response_exponent": 1.6,
+    "trigger_deadzone": 0.04,
+    "gyro_sensitivity_rad_per_sec": 1.0,
+    "gyro_smoothing_alpha": 0.35,
+    "gyro_bias_clamp_rps": 0.03,
+    "accel_gravity_blend_alpha": 0.04,
+    "adaptive_trigger_max_resistance": 1.0
+  },
+  "cloud_save": {
+    "enabled": true,
+    "max_vector_clock_peers": 8,
+    "default_conflict_policy": "prefer_newer_causal",
+    "require_sha256_integrity": true,
+    "max_save_slots": 32,
+    "max_payload_bytes": 16777216
+  },
+  "achievements_and_presence": {
+    "enabled": true,
+    "achievement_queue_capacity": 128,
+    "dedup_table_capacity": 256,
+    "presence_queue_capacity": 32,
+    "max_presence_text_bytes": 128
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/API/physics_studio_config.schema.json",
+  "title": "PhysicsStudioConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/API/physics_studio_config.json (source: OrraMetal/Engine/API/PhysicsStudio.hpp:87)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_body_reserve",
+    "default_gravity_mps2",
+    "default_substeps",
+    "enable_aero_vortex_field",
+    "enable_anatomical_ragdoll",
+    "enable_apic_fluids",
+    "enable_ballistics_and_firearms",
+    "enable_compressible_blast_field",
+    "enable_cosserat_ropes_and_em",
+    "enable_crowd_ragdoll_pool",
+    "enable_decay_and_aging",
+    "enable_euphoria_balance",
+    "enable_explosions_and_fragmentation",
+    "enable_featherstone",
+    "enable_gpu_collision",
+    "enable_mesh_sdf_buoyancy",
+    "enable_mpm_continuum",
+    "enable_nested_deformation_clipmap",
+    "enable_ocean_spectrum_coupler",
+    "enable_parallel_solver",
+    "enable_ragdoll",
+    "enable_scene_queries",
+    "enable_sparse_fluid_vdb",
+    "enable_surface_dent_gouge",
+    "enable_surface_liquid_field",
+    "enable_terrain_ik",
+    "enable_tgs_soft_ccd",
+    "enable_vehicles_and_machinery",
+    "enable_xpbd_soft_body",
+    "schema_version",
+    "use_tgs_soft_as_primary"
+  ],
+  "properties": {
+    "default_body_reserve": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "default": 256
+    },
+    "default_gravity_mps2": {
+      "type": "number",
+      "minimum": -1000.0,
+      "maximum": 1000.0,
+      "default": -9.80665
+    },
+    "default_substeps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 2
+    },
+    "enable_aero_vortex_field": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_anatomical_ragdoll": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_apic_fluids": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_ballistics_and_firearms": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_compressible_blast_field": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_cosserat_ropes_and_em": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_crowd_ragdoll_pool": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_decay_and_aging": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_euphoria_balance": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_explosions_and_fragmentation": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_featherstone": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_gpu_collision": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_mesh_sdf_buoyancy": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_mpm_continuum": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_nested_deformation_clipmap": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_ocean_spectrum_coupler": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_parallel_solver": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_ragdoll": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_scene_queries": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_sparse_fluid_vdb": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_surface_dent_gouge": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_surface_liquid_field": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_terrain_ik": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_tgs_soft_ccd": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_vehicles_and_machinery": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_xpbd_soft_body": {
+      "type": "boolean",
+      "default": false
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "use_tgs_soft_as_primary": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

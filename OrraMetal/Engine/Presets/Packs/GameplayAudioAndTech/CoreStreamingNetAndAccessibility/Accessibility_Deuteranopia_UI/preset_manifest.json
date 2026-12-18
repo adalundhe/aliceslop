@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CoreStreamingNetAndAccessibility/Accessibility_Deuteranopia_UI",
+  "category": "Packs",
+  "domain": "CoreStreamingNetAndAccessibility",
+  "title": "Accessibility — Deuteranopia / Red-Green Colorblind-Safe UI & Studio",
+  "summary": "Okabe-Ito calibrated red-green colorblind-safe interface & diagnostics: high-separation sky-blue / vivid-gold borders and focus cues on deep slate backgrounds, 1.65x vector SDF contrast gain, 115% text scaling, and blue/amber anatomical wireframe studio channels.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "accessibility",
+    "deuteranopia",
+    "colorblind",
+    "okabe-ito",
+    "ui",
+    "wireframe"
+  ],
+  "overridden_modules": [
+    "Tools/anatomical_wireframe_studio_config.json",
+    "UI/Frontier/vector_sdf_and_bidi_ui_config.json",
+    "UI/ui_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Eliminates ambiguous red/green pairings across both live gameplay UI and offline anatomical wireframe captures."
+  }
+}

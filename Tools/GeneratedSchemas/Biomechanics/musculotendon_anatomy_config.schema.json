@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Biomechanics/musculotendon_anatomy_config.schema.json",
+  "title": "MusculotendonAnatomyConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Biomechanics/musculotendon_anatomy_config.json (source: OrraMetal/Engine/Biomechanics/MusculotendonAnatomy.hpp:101)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "achilles_reference_stiffness_n_per_m",
+    "active_gamma",
+    "co_contraction_stiffness_gain",
+    "default_activation_tau_sec",
+    "default_deactivation_tau_sec",
+    "default_max_contraction_vel_lopt_s",
+    "default_max_eccentric_multiplier",
+    "default_tendon_strain_at_f0",
+    "equilibrium_newton_iters",
+    "gravity_m_s2",
+    "hill_af_shape",
+    "initial_joint_capacity",
+    "initial_muscle_capacity",
+    "initial_segment_capacity",
+    "initial_wrap_surface_capacity",
+    "max_muscles",
+    "max_substeps_per_frame",
+    "moment_arm_fd_eps_rad",
+    "muscle_density_kg_m3",
+    "parallel_grain_size",
+    "passive_kpe",
+    "passive_strain_0",
+    "reference_body_mass_kg",
+    "schema_version",
+    "sim_hz",
+    "specific_tension_pa",
+    "stylization_bulge_gain",
+    "stylization_force_gain",
+    "tendon_density_kg_m3",
+    "tendon_toe_k",
+    "tendon_toe_strain_fraction",
+    "tendon_youngs_modulus_gpa"
+  ],
+  "properties": {
+    "achilles_reference_stiffness_n_per_m": {
+      "type": "number",
+      "minimum": 10000.0,
+      "maximum": 2000000.0,
+      "default": 230000.0
+    },
+    "active_gamma": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 2.0,
+      "default": 0.45
+    },
+    "co_contraction_stiffness_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 1.0
+    },
+    "default_activation_tau_sec": {
+      "type": "number",
+      "minimum": 0.002,
+      "maximum": 0.5,
+      "default": 0.015
+    },
+    "default_deactivation_tau_sec": {
+      "type": "number",
+      "minimum": 0.004,
+      "maximum": 1.0,
+      "default": 0.05
+    },
+    "default_max_contraction_vel_lopt_s": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 40.0,
+      "default": 10.0
+    },
+    "default_max_eccentric_multiplier": {
+      "type": "number",
+      "minimum": 1.05,
+      "maximum": 2.5,
+      "default": 1.4
+    },
+    "default_tendon_strain_at_f0": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 0.25,
+      "default": 0.049
+    },
+    "equilibrium_newton_iters": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 6
+    },
+    "gravity_m_s2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 9.80665
+    },
+    "hill_af_shape": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 2.0,
+      "default": 0.25
+    },
+    "initial_joint_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 128
+    },
+    "initial_muscle_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 256
+    },
+    "initial_segment_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 128
+    },
+    "initial_wrap_surface_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 64
+    },
+    "max_muscles": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_substeps_per_frame": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "moment_arm_fd_eps_rad": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 0.05,
+      "default": 0.002
+    },
+    "muscle_density_kg_m3": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 2500.0,
+      "default": 1060.0
+    },
+    "parallel_grain_size": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "passive_kpe": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 12.0,
+      "default": 4.0
+    },
+    "passive_strain_0": {
+      "type": "number",
+      "minimum": 0.15,
+      "maximum": 2.0,
+      "default": 0.6
+    },
+    "reference_body_mass_kg": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 1000.0,
+      "default": 54.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sim_hz": {
+      "type": "number",
+      "minimum": 30.0,
+      "maximum": 4000.0,
+      "default": 240.0
+    },
+    "specific_tension_pa": {
+      "type": "number",
+      "minimum": 50000.0,
+      "maximum": 1500000.0,
+      "default": 268000.0
+    },
+    "stylization_bulge_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 1.0
+    },
+    "stylization_force_gain": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.0
+    },
+    "tendon_density_kg_m3": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 2500.0,
+      "default": 1120.0
+    },
+    "tendon_toe_k": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 10.0,
+      "default": 3.0
+    },
+    "tendon_toe_strain_fraction": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.75,
+      "default": 0.33
+    },
+    "tendon_youngs_modulus_gpa": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 20.0,
+      "default": 1.2
+    }
+  }
+}

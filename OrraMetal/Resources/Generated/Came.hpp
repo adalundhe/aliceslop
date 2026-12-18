@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Came.orr  c831a22f7b75f85aea2e2e2fb2be26f0f554ee42f86b28852141c876c337e96a
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::Came {
 struct Data {

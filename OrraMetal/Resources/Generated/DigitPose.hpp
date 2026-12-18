@@ -1,6 +1,6 @@
 #pragma once
 // Compiled DigitPose.orr  b8444b001a546ac567cc16091bb515c9a229baf9c278ab0c2ef274596a6d5357
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::DigitPose {
 struct Data {

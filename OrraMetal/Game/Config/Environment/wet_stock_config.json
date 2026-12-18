@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "dry_reflectance_default": [1.0, 1.0, 1.0],
+  "porous_stone_wet_low": 0.1,
+  "porous_stone_wet_high": 0.2,
+  "porous_stone_dry_low": 0.32,
+  "porous_stone_dry_high": 0.42,
+  "porous_stone_wet_over_dry": 0.4054054
+}

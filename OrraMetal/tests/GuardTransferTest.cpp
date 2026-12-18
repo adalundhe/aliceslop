@@ -1,7 +1,7 @@
-#include "Observe.hpp"
-#include "Combat/GuardLoad.hpp"
-#include "Combat/Recoil.hpp"
-#include "EncounterContact.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/Combat/GuardLoad.hpp"
+#include "Game/Combat/Recoil.hpp"
+#include "Game/Combat/EncounterContact.hpp"
 #include <cstdio>
 #include <stdexcept>
 

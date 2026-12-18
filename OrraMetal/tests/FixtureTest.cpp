@@ -1,6 +1,6 @@
-#include "Lighting/FixturePalette.hpp"
-#include "LightGrid.hpp"
-#include "Visibility/LightBins.hpp"
+#include "Game/Lighting/FixturePalette.hpp"
+#include "Game/Runtime/LightGrid.hpp"
+#include "Game/Visibility/LightBins.hpp"
 #include <cassert>
 #include <cstdio>
 

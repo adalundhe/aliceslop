@@ -1,6 +1,6 @@
 #pragma once
 // Compiled FibreProperty.orr  983f4ab3b38e6c1fc2869d999e613357ab5993b4b8e06023e2308b155177fa2c
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::FibreProperty {
 struct Data {
     float wetMassGain;

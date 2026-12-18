@@ -1,5 +1,5 @@
-#include "Physics/PavementFlow.hpp"
-#include "Environment/BuildingSkin.hpp"
+#include "Game/Physics/PavementFlow.hpp"
+#include "Game/Environment/BuildingSkin.hpp"
 #include <cstdio>
 using namespace orra;
 using namespace orra::physics;

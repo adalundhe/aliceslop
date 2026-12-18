@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "enable_foot_ik_pinning": true,
+  "enable_hand_ik_pinning": true,
+  "foot_contact_ik_weight": 1.75
+}

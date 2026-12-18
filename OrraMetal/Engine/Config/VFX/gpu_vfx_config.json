@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "default_max_particles": 262144,
+  "max_emitters": 64,
+  "max_ribbon_points": 256,
+  "max_decals": 256,
+  "default_velocity_stretch_scale": 0.002,
+  "default_decal_roughness_target": 0.4,
+  "default_decal_roughness_blend": 0.5,
+  "default_decal_normal_strength": 0.5,
+  "decal_fade_cos_min": 0.25,
+  "decal_fade_cos_max": 0.65,
+  "decal_edge_softness": 0.15
+}

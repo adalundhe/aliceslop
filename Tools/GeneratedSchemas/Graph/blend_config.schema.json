@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Graph/blend_config.schema.json",
+  "title": "BlendConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Graph/blend_config.json (source: OrraMetal/Engine/Graph/Blend.hpp:18)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_enter_sec",
+    "default_exit_sec",
+    "default_initial",
+    "min_transition_sec",
+    "schema_version"
+  ],
+  "properties": {
+    "default_enter_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "default": 0.15
+    },
+    "default_exit_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "default": 0.2
+    },
+    "default_initial": {
+      "type": "boolean",
+      "default": false
+    },
+    "min_transition_sec": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1.0,
+      "default": 0.0001
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Streaming/shader_pipeline_streamer_config.schema.json",
+  "title": "ShaderStreamerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Streaming/shader_pipeline_streamer_config.json (source: OrraMetal/Engine/Streaming/ShaderPipelineStreamer.hpp:215)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "auto_populate_archive",
+    "max_concurrent_compiles",
+    "max_submits_per_tick",
+    "maximize_concurrent_compilation",
+    "schema_version"
+  ],
+  "properties": {
+    "auto_populate_archive": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_concurrent_compiles": {
+      "type": "integer",
+      "default": 16
+    },
+    "max_submits_per_tick": {
+      "type": "integer",
+      "default": 8
+    },
+    "maximize_concurrent_compilation": {
+      "type": "boolean",
+      "default": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

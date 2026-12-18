@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/crowd_steering_config.schema.json",
+  "title": "CrowdSteeringConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/crowd_steering_config.json (source: OrraMetal/Engine/AI/CrowdSteering.hpp:64)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "corridor_lookahead_sec",
+    "corridor_pull_gain",
+    "max_agents",
+    "max_neighbors",
+    "min_mass_responsibility",
+    "parallel_min_agents",
+    "right_hand_bias_scale",
+    "safety_margin_scale",
+    "schema_version",
+    "separation_iterations",
+    "separation_padding_m",
+    "spatial_cell_size_m"
+  ],
+  "properties": {
+    "corridor_lookahead_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0,
+      "default": 0.65
+    },
+    "corridor_pull_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 2.5
+    },
+    "max_agents": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 1024
+    },
+    "max_gather_candidates": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 2048,
+      "default": 96
+    },
+    "max_neighbors": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 16
+    },
+    "min_mass_responsibility": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.08
+    },
+    "parallel_min_agents": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "right_hand_bias_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.015
+    },
+    "safety_margin_scale": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2.0,
+      "default": 1.04
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "separation_iterations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 128,
+      "default": 4
+    },
+    "separation_padding_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.005
+    },
+    "spatial_cell_size_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 256.0,
+      "default": 3.0
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Combat/posture_and_clash_config.schema.json",
+  "title": "PostureAndClashConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Combat/posture_and_clash_config.json (source: OrraMetal/Engine/Combat/PostureAndClash.hpp:55)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "base_posture_regen_per_sec",
+    "clash_simultaneity_window_sec",
+    "default_max_poise",
+    "default_max_posture",
+    "deflect_posture_transfer_scale",
+    "fatigued_regen_scale",
+    "guard_break_stagger_sec",
+    "guard_hold_regen_scale",
+    "hitstop_max_duration_sec",
+    "hitstop_min_time_scale",
+    "hyper_armor_poise_multiplier",
+    "perfect_deflect_window_sec",
+    "poise_regen_per_sec",
+    "posture_regen_delay_sec",
+    "ragdoll_recoil_impulse_scale",
+    "riposte_damage_multiplier",
+    "riposte_window_sec",
+    "schema_version",
+    "timed_parry_window_sec"
+  ],
+  "properties": {
+    "base_posture_regen_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "default": 14.0
+    },
+    "clash_simultaneity_window_sec": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 2.0,
+      "default": 0.065
+    },
+    "default_max_poise": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 1000000.0,
+      "default": 60.0
+    },
+    "default_max_posture": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 1000000.0,
+      "default": 100.0
+    },
+    "deflect_posture_transfer_scale": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 20.0,
+      "default": 1.35
+    },
+    "fatigued_regen_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.45
+    },
+    "guard_break_stagger_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 60.0,
+      "default": 1.65
+    },
+    "guard_hold_regen_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.35
+    },
+    "hitstop_max_duration_sec": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 5.0,
+      "default": 0.22
+    },
+    "hitstop_min_time_scale": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 1.0,
+      "default": 0.04
+    },
+    "hyper_armor_poise_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "default": 2.2
+    },
+    "perfect_deflect_window_sec": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 2.0,
+      "default": 0.055
+    },
+    "poise_regen_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0,
+      "default": 18.0
+    },
+    "posture_regen_delay_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "default": 0.85
+    },
+    "ragdoll_recoil_impulse_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 25.0,
+      "default": 1.0
+    },
+    "riposte_damage_multiplier": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "default": 2.4
+    },
+    "riposte_window_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 60.0,
+      "default": 1.4
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "timed_parry_window_sec": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 5.0,
+      "default": 0.125
+    }
+  }
+}

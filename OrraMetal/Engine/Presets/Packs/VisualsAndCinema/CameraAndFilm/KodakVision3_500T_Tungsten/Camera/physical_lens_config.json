@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "base_iso": 500.0,
+    "dynamic_range_stops": 15.0
+  },
+  "optics": {
+    "shutter_angle_deg": 180.0,
+    "frame_rate_fps": 24.0,
+    "iso": 500.0
+  }
+}

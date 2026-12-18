@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Core/static_tile_blob_config.schema.json",
+  "title": "SpatialRingConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Core/static_tile_blob_config.json (source: OrraMetal/Engine/Core/StaticTileBlob.hpp:411)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "defrag_budget_per_frame_bytes",
+    "lod0_radius",
+    "lod1_radius",
+    "lod2_radius",
+    "max_commits_per_frame",
+    "schema_version"
+  ],
+  "properties": {
+    "defrag_budget_per_frame_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 262144
+    },
+    "lod0_radius": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16384,
+      "default": 1
+    },
+    "lod1_radius": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16384,
+      "default": 3
+    },
+    "lod2_radius": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16384,
+      "default": 5
+    },
+    "max_commits_per_frame": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

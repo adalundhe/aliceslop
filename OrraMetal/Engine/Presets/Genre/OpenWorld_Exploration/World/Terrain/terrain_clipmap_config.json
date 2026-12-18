@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "target_pixel_error": 1.25,
+  "max_tess_factor": 24.0,
+  "micro_fade_start_cm": 4500.0,
+  "micro_fade_end_cm": 12000.0,
+  "max_shadow_dist_cm": 450000.0,
+  "max_shadow_steps": 160
+}

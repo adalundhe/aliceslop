@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Choreography/StealthPatrol_BranchingSenses",
+  "category": "Subsystems",
+  "domain": "Choreography",
+  "title": "Stealth Patrol Branching Senses & Predictive Ambush",
+  "summary": "Hyper-responsive stealth patrol tuning with sharp 5-sense thresholds, Schmitt hysteresis, 1.8 s predictive intercept horizon, weighted patrol branches, shadow/acoustic path cost weighting, and deep alarm cascade chains.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "choreography",
+    "stealth",
+    "patrol",
+    "5-senses",
+    "ambush"
+  ],
+  "overridden_modules": [
+    "AI/Choreography/encounter_choreographer_config.json",
+    "AI/Choreography/encounter_templates_and_auditor_config.json",
+    "AI/Choreography/npc_path_and_blocking_system_config.json",
+    "AI/Choreography/universal_trigger_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (statechart phase scoping skips inactive combat rules)",
+    "gpu_impact": "none",
+    "memory_impact": "low (< 300 B/actor compact choreography pools)",
+    "notes": "Ideal for stealth garrisons, lantern-sabotage ambushes, and branching sentry loops."
+  }
+}

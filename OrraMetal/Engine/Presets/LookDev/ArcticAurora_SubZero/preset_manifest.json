@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "LookDev/ArcticAurora_SubZero",
+  "category": "LookDev",
+  "title": "Arctic Aurora \u2014 Sub-Zero Ice & Wave-Optics Glint",
+  "summary": "Crisp polar twilight and aurora look: Alexa 65 24 mm wide-angle gate, thin clean arctic atmosphere (0.45 Mie turbidity, 2.2x ozone), ice-tuned blue-shifted Burley SSS, high-density wave-optics snow sparkle glints, and sub-zero snowfall weathering.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lookdev",
+    "arctic",
+    "aurora",
+    "snow",
+    "ice",
+    "glints",
+    "xdr"
+  ],
+  "target_hardware": "Apple Silicon GPUs (XDR 1600-nit display recommended for aurora EDR headroom)",
+  "memory_budget_note": "Neutral memory delta (~12 MiB for 14-level glint LOD hierarchy).",
+  "frame_budget_note": "+0.6-1.0 ms GPU overhead for 11-tap ice SSS and high-density polarized snow glints.",
+  "overridden_modules": [
+    "Camera/physical_lens_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Materials/weathering_field_config.json",
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "Render/PostProcess/post_process_config.json",
+    "Render/Visuals/aaa_shading_models_config.json",
+    "Render/WaveOptics/glint_polarized_vrs_config.json"
+  ]
+}

@@ -1,4 +1,4 @@
-#include "Combat/SurfaceSweep.hpp"
+#include "Game/Combat/SurfaceSweep.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

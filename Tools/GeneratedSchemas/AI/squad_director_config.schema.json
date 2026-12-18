@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/squad_director_config.schema.json",
+  "title": "SquadDirectorConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/squad_director_config.json (source: OrraMetal/Engine/AI/SquadDirector.hpp:184)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "boss_priority_bonus",
+    "difficulty_scale",
+    "heavy_token_base_capacity",
+    "max_members_per_squad",
+    "max_squads",
+    "melee_token_base_capacity",
+    "min_role_hold_sec",
+    "preempt_priority_margin",
+    "ranged_token_base_capacity",
+    "regroup_casualty_ratio",
+    "regroup_spread_radius_m",
+    "role_hold_lock_bonus",
+    "role_switch_hysteresis_bonus",
+    "schema_version",
+    "telegraphed_priority_bonus",
+    "token_default_hold_sec",
+    "token_global_reissue_delay_sec",
+    "token_post_release_cooldown_sec"
+  ],
+  "properties": {
+    "boss_priority_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 2.5
+    },
+    "difficulty_scale": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 4.0,
+      "default": 1.0
+    },
+    "heavy_token_base_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 1
+    },
+    "max_hungarian_members": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 16
+    },
+    "max_members_per_squad": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 16
+    },
+    "max_squads": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 64
+    },
+    "max_token_cooldowns": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 128
+    },
+    "max_token_holders_per_kind": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 16
+    },
+    "melee_token_base_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 2
+    },
+    "min_role_hold_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 2.5
+    },
+    "preempt_priority_margin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.35
+    },
+    "ranged_token_base_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 2
+    },
+    "regroup_casualty_ratio": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.99,
+      "default": 0.45
+    },
+    "regroup_spread_radius_m": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 500.0,
+      "default": 28.0
+    },
+    "role_hold_lock_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.25
+    },
+    "role_switch_hysteresis_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.45
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "telegraphed_priority_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.4
+    },
+    "token_default_hold_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 30.0,
+      "default": 3.0
+    },
+    "token_global_reissue_delay_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.45
+    },
+    "token_post_release_cooldown_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 2.0
+    }
+  }
+}

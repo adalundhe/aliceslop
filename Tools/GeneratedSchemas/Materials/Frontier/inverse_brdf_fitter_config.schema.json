@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Materials/Frontier/inverse_brdf_fitter_config.schema.json",
+  "title": "InverseBrdfFitterConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Materials/Frontier/inverse_brdf_fitter_config.json (source: OrraMetal/Engine/Materials/Frontier/InverseBrdfFitter.hpp:63)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "coarse_start_iterations",
+    "convergence_rel_tol",
+    "enable_thin_film_search",
+    "energy_audit_phi_steps",
+    "energy_audit_theta_steps",
+    "finite_diff_step",
+    "initial_damping",
+    "max_damping",
+    "max_iterations",
+    "min_damping",
+    "parallel_chunk_count",
+    "schema_version",
+    "target_rmse",
+    "thin_film_accept_ratio"
+  ],
+  "properties": {
+    "coarse_start_iterations": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 60,
+      "default": 12
+    },
+    "convergence_rel_tol": {
+      "type": "number",
+      "minimum": 1e-08,
+      "maximum": 0.01,
+      "default": 1e-05
+    },
+    "enable_thin_film_search": {
+      "type": "boolean",
+      "default": true
+    },
+    "energy_audit_phi_steps": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 64,
+      "default": 16
+    },
+    "energy_audit_theta_steps": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 32,
+      "default": 8
+    },
+    "finite_diff_step": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 0.01,
+      "default": 0.0001
+    },
+    "initial_damping": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 10.0,
+      "default": 0.01
+    },
+    "max_damping": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100000000.0,
+      "default": 10000.0
+    },
+    "max_iterations": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 200,
+      "default": 40
+    },
+    "min_damping": {
+      "type": "number",
+      "minimum": 1e-09,
+      "maximum": 0.01,
+      "default": 1e-06
+    },
+    "parallel_chunk_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "target_rmse": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 0.1,
+      "default": 0.002
+    },
+    "thin_film_accept_ratio": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.99,
+      "default": 0.88
+    }
+  }
+}

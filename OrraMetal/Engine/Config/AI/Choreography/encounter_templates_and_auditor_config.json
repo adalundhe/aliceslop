@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "max_audit_issues": 512,
+  "max_feedback_cycle_depth": 16,
+  "warn_on_orphan_signals": true,
+  "warn_on_unreachable_phases": true,
+  "error_on_deadlocked_barriers": true,
+  "error_on_zero_cooldown_feedback_loops": true,
+  "default_walk_and_talk_lead_cm": 135.0,
+  "default_overwatch_bound_dist_cm": 450.0,
+  "default_guard_handover_duration_sec": 2.5,
+  "default_ambush_predictive_horizon_sec": 1.2,
+  "default_boss_phase_count": 3
+}

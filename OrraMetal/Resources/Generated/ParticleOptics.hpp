@@ -1,6 +1,6 @@
 #pragma once
 // Compiled ParticleOptics.orr  973c1d6ec480efd0a5081f9408bf53a9309a5b316b111abb94d55f186cdc22b0
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::ParticleOptics {
 struct Data {

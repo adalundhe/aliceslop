@@ -1,6 +1,6 @@
 // Link like DoveTest. Inspect the actual streamed mesh and articulated
 // bird, independently of both the roof query and the movement envelope.
-#include "DovePose.hpp"
+#include "Game/Wildlife/DovePose.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -116,7 +116,7 @@ void route( int x, int y, const Mesh& body, size_t split ) {
 		}
 		// Occupied final approach. Inspect every posed vertex through the
 		// uninterrupted turn, opposite leg and recovery on the same level.
-		const unsigned arrival = approaching.duration + Dove::lift;
+		const unsigned arrival = approaching.duration + approaching.settings.liftTicks;
 		for ( unsigned t = 0; t < 560 && approaching.active(); ++t ) {
 			inspect( approaching, body, split );
 			approaching.advance( city, t < arrival ? b.site[East] : below, 0, species );

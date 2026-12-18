@@ -1,9 +1,10 @@
 // Driven by boot_contact.py. Only the ground and the collision queries are
 // synthetic. Sample the portable rig using the original 165-frame --walk
 // inputs, then keep observing the release for another 55 frames.
-#include "../Rig.hpp"
-#include "../City.hpp"
-#include "../Cast.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/Runtime/TestRoute.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -23,6 +24,9 @@ float City::landingFloor( V3 p, V2 xy ) const {
 }
 float City::ceiling( V3, float ) const {
 	return 50000;
+}
+V3 City::camera( V3, V3 end, float ) const {
+	return end;
 }
 float City::floor( V3 ) const {
 	return 0.f;
@@ -68,12 +72,12 @@ int main() {
 	std::array<Sample, 220> frames;
 	float yaw = 0;
 	for ( int i = 0; i < int( frames.size() ); ++i ) {
-		V2 input = i >= 16 && i < 140 ? V2{ cosf( yaw ), sinf( yaw ) } : V2{};
+		const auto input = recording::walkWish( i, 165, yaw );
 		if ( i )
-			for ( int k = 0; k < 2; k++ )
-				rig.step( 1.f / 120.f, input, false, city, cast );
-		yaw += .0015f;
-		rig.pose( i / 60.f );
+			for ( int k = 0; k < recording::ticksPerFrame; k++ )
+				rig.stepTick( input, false, city, cast );
+		yaw += recording::walkYawStep;
+		rig.pose( float( i ) / recording::fps );
 		frames[i] = { rig.position, cosf( rig.yaw ), sinf( rig.yaw ), { rig.bones[11], rig.bones[14] } };
 		if ( i == 164 )
 			std::printf( "Speed at last recorded frame %.2f cm/s\n", rig.speed );

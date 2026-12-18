@@ -1,10 +1,10 @@
-#include "Physics/StreetFilm.hpp"
-#include "Physics/RoofFlight.hpp"
-#include "Physics/RoofDrip.hpp"
-#include "Physics/RigidQuery.hpp"
-#include "Physics/Shelter.hpp"
-#include "Physics/StreetFace.hpp"
-#include "Lighting/Weather/Pond.h"
+#include "Game/Physics/StreetFilm.hpp"
+#include "Game/Physics/RoofFlight.hpp"
+#include "Game/Physics/RoofDrip.hpp"
+#include "Game/Physics/RigidQuery.hpp"
+#include "Game/Physics/Shelter.hpp"
+#include "Game/Physics/StreetFace.hpp"
+#include "Game/Lighting/Weather/Pond.h"
 #include "Resources/Generated/Factors.hpp"
 #include <cstdio>
 #include <cstdlib>
@@ -227,7 +227,8 @@ void protectedRemount() {
 		// A reverse saline grant cannot be turned into a free outfall.
 		auto wet = city.make();
 		Sump reverse;
-		reverse.s = { .014, 0., .0000003, supply( .0000003, 282., resources::LiquidMaterial::Seawater ) };
+		reverse.s = { .014, 0., .0000003,
+					  supply( .0000003, 282., l::fromAsset( resources::LiquidMaterial::Seawater ) ) };
 		check( wet.wakeDrain( port ), "Reverse site not registered" );
 		for ( int i = 0; i < n; ++i )
 			wet.step( Order{}, reverse );
@@ -340,7 +341,7 @@ void service() {
 	Sump still;
 	step( dormant, still );
 	check( !dormant.needsStep() && !still.n, "Dry port polled" );
-	still.s = { .014, 0., .00005, supply( .00005, 282., resources::LiquidMaterial::Seawater ) };
+	still.s = { .014, 0., .00005, supply( .00005, 282., l::fromAsset( resources::LiquidMaterial::Seawater ) ) };
 	check( dormant.wakeDrain( port ) && !dormant.wakeDrain( port + 1 ), "Unknown port" );
 	step( dormant, still );
 	equal( dormant.inventory().stored, still.s.offer, "Reverse dose lost" );
@@ -348,7 +349,7 @@ void service() {
 	auto paired = c.make();
 	c.fill( paired, .012, .002 );
 	Sump both;
-	both.s = { .007, .0004, .0004, supply( .0004, 286., resources::LiquidMaterial::Seawater ) };
+	both.s = { .007, .0004, .0004, supply( .0004, 286., l::fromAsset( resources::LiquidMaterial::Seawater ) ) };
 	step( paired, both );
 	check( both.reversals == 1 && both.n == 1 && both.offered.saltKg > 0. && both.arrived.saltKg == 0.,
 		   "Mixed at the opening before crossing" );
@@ -455,7 +456,8 @@ void landing() {
 	};
 	const Sky sky;
 	collector.advance( registry, sky, 0., down, launch );
-	check( collector.deposit( registry, 89, .004, supply( .004, 307.15, resources::LiquidMaterial::Seawater ) ),
+	check( collector.deposit( registry, 89, .004,
+							  supply( .004, 307.15, l::fromAsset( resources::LiquidMaterial::Seawater ) ) ),
 		   "Receiver rejected real canopy charge" );
 	// Each staggered panel issues its grant at the next 15 Hz service.
 	// As in World::sources, admit it in the 120 Hz interval of release.

@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Cooker/native_gpu_asset_cooker_config.schema.json",
+  "title": "NativeGpuAssetCookerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Cooker/native_gpu_asset_cooker_config.json (source: OrraMetal/Engine/Cooker/NativeGpuAssetCooker.hpp:188)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "astc_block_height",
+    "astc_block_width",
+    "chunk_block_size_bytes",
+    "chunk_compression_codec",
+    "chunk_compression_level",
+    "enable_gpu_acceleration",
+    "enabled",
+    "kaiser_alpha",
+    "kaiser_radius",
+    "lod_error_threshold_m",
+    "lod_simplify_ratio",
+    "max_lod_levels",
+    "max_meshlet_triangles",
+    "max_meshlet_vertices",
+    "memory_budget_mib",
+    "min_monotonic_error_ratio",
+    "min_target_psnr_db",
+    "ntc_latent_channels",
+    "ntc_quant_bits",
+    "ntc_tile_size",
+    "schema_version",
+    "section_alignment_bytes",
+    "texture_quality_iterations",
+    "thread_worker_budget",
+    "verify_checksum_on_unpack",
+    "vertex_cache_size"
+  ],
+  "properties": {
+    "astc_block_height": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 8,
+      "default": 4
+    },
+    "astc_block_width": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 8,
+      "default": 4
+    },
+    "chunk_block_size_bytes": {
+      "type": "integer",
+      "minimum": 4096,
+      "maximum": 16777216,
+      "x-orra-power-of-two": true,
+      "default": 262144
+    },
+    "chunk_compression_codec": {
+      "type": "string",
+      "minLength": 1,
+      "default": "lzfse"
+    },
+    "chunk_compression_level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9,
+      "default": 5
+    },
+    "enable_gpu_acceleration": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "kaiser_alpha": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 12.0,
+      "default": 4.0
+    },
+    "kaiser_radius": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 8.0,
+      "default": 3.0
+    },
+    "lod_error_threshold_m": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 100.0,
+      "default": 0.002
+    },
+    "lod_simplify_ratio": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.95,
+      "default": 0.45
+    },
+    "max_lod_levels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 4
+    },
+    "max_meshlet_triangles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 124
+    },
+    "max_meshlet_vertices": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 256,
+      "default": 64
+    },
+    "memory_budget_mib": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 512
+    },
+    "min_monotonic_error_ratio": {
+      "type": "number",
+      "minimum": 1.01,
+      "maximum": 16.0,
+      "default": 1.25
+    },
+    "min_target_psnr_db": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 80.0,
+      "default": 30.0
+    },
+    "ntc_latent_channels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "default": 2
+    },
+    "ntc_quant_bits": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 8,
+      "default": 4
+    },
+    "ntc_tile_size": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 16,
+      "default": 8
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "section_alignment_bytes": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "x-orra-power-of-two": true,
+      "default": 64
+    },
+    "texture_quality_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 2
+    },
+    "thread_worker_budget": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 18
+    },
+    "verify_checksum_on_unpack": {
+      "type": "boolean",
+      "default": true
+    },
+    "vertex_cache_size": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 128,
+      "default": 32
+    }
+  }
+}

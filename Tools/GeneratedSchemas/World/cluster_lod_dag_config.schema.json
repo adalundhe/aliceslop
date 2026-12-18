@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/cluster_lod_dag_config.schema.json",
+  "title": "ClusterLodDagConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/cluster_lod_dag_config.json (source: OrraMetal/Engine/World/ClusterLodDag.hpp:64)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cross_fade_width_ratio",
+    "default_error_threshold_px",
+    "gi_pass_error_bias",
+    "group_max_children",
+    "group_max_meshlet_budget",
+    "group_min_children",
+    "group_simplify_ratio",
+    "impostor_card_triangles",
+    "impostor_error_scale",
+    "impostor_grid_size",
+    "impostor_hemisphere_mode",
+    "impostor_min_distance_cm",
+    "main_pass_error_bias",
+    "max_dag_levels",
+    "max_meshlet_triangles",
+    "max_meshlet_vertices",
+    "max_visible_draws",
+    "max_worklist_capacity",
+    "min_monotonic_error_ratio",
+    "nodes_per_streaming_page",
+    "qem_material_seam_penalty",
+    "qem_max_normal_flip_cos",
+    "qem_normal_crease_penalty",
+    "qem_uv_seam_penalty",
+    "schema_version",
+    "shadow_pass_error_bias"
+  ],
+  "properties": {
+    "cross_fade_width_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 8.0,
+      "default": 0.25
+    },
+    "default_error_threshold_px": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 256.0,
+      "default": 1.0
+    },
+    "gi_pass_error_bias": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 256.0,
+      "default": 4.0
+    },
+    "group_max_children": {
+      "type": "integer",
+      "minimum": 2,
+      "default": 8
+    },
+    "group_max_meshlet_budget": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 256,
+      "default": 12
+    },
+    "group_min_children": {
+      "type": "integer",
+      "minimum": 2,
+      "default": 4
+    },
+    "group_simplify_ratio": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.99,
+      "default": 0.5
+    },
+    "impostor_card_triangles": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 15,
+      "default": 6
+    },
+    "impostor_error_scale": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 32.0,
+      "default": 2.0
+    },
+    "impostor_grid_size": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 255,
+      "default": 8
+    },
+    "impostor_hemisphere_mode": {
+      "type": "boolean",
+      "default": true
+    },
+    "impostor_min_distance_cm": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 1000000000.0,
+      "default": 200000.0
+    },
+    "main_pass_error_bias": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 256.0,
+      "default": 1.0
+    },
+    "max_dag_levels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 8
+    },
+    "max_meshlet_triangles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 126
+    },
+    "max_meshlet_vertices": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 256,
+      "default": 64
+    },
+    "max_visible_draws": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 65536
+    },
+    "max_worklist_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 65536
+    },
+    "min_monotonic_error_ratio": {
+      "type": "number",
+      "minimum": 1.001,
+      "maximum": 32.0,
+      "default": 1.25
+    },
+    "nodes_per_streaming_page": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 32
+    },
+    "qem_material_seam_penalty": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000000.0,
+      "default": 500.0
+    },
+    "qem_max_normal_flip_cos": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 0.999,
+      "default": 0.25
+    },
+    "qem_normal_crease_penalty": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000000.0,
+      "default": 150.0
+    },
+    "qem_uv_seam_penalty": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000000.0,
+      "default": 250.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "shadow_pass_error_bias": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 256.0,
+      "default": 2.5
+    }
+  }
+}

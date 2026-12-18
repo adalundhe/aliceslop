@@ -1,5 +1,5 @@
 // Link with City.o and run from the project root.
-#include "Visibility/GasAtlas.hpp"
+#include "Game/Visibility/GasAtlas.hpp"
 #include <cassert>
 #include <chrono>
 #include <cstdio>

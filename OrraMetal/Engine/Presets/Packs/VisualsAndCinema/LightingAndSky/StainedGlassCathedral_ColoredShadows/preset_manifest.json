@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/StainedGlassCathedral_ColoredShadows",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Stained Glass Cathedral Colored Shadows",
+  "summary": "High-resolution 1024px colored transmissive shadow maps paired with 512px volumetric stained-glass gobo shafts (64 raymarch steps), incense haze, and boosted clerestory sky portals.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "cathedral",
+    "stained-glass",
+    "colored-shadows",
+    "gobo",
+    "god-rays"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/area_ies_gobo_lights_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium-high (1024px colored transmissive map + 64-step volumetric gobos)",
+    "memory_impact": "medium (+1024px RGBA transmissive shadow map + 512px gobos)",
+    "notes": "Casts vivid ruby, sapphire, and amber stained-glass light carpets across stone floors and incense smoke."
+  }
+}

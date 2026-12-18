@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "grid_dim_x": 80,
+  "grid_dim_y": 80,
+  "grid_dim_z": 80,
+  "grid_dx_m": 0.03,
+  "substep_dt_s": 0.0005,
+  "substeps_per_frame": 8,
+  "max_particles": 163840,
+  "boundary_friction": 0.12,
+  "reference_density_kg_m3": 2400.0,
+  "pic_flip_blend": 0.85,
+  "velocity_damping": 0.9998,
+  "snow_critical_compression": 0.004,
+  "snow_critical_stretch": 0.0012,
+  "snow_hardening": 22.0,
+  "brittle_softening_rate": 18.0,
+  "stylize_fracture_gain": 1.65
+}

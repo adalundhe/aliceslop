@@ -1,0 +1,659 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Crowds/crowds_swarms_and_multi_modal_nav_config.schema.json",
+  "title": "CrowdsSwarmsAndMultiModalNavConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Crowds/crowds_swarms_and_multi_modal_nav_config.json (source: OrraMetal/Engine/AI/Crowds/CrowdsSwarmsAndMultiModalNav.hpp:258)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "boids_alignment_weight",
+    "boids_cohesion_weight",
+    "boids_goal_weight",
+    "boids_min_speed_mps",
+    "boids_neighbor_radius_m",
+    "boids_separation_radius_m",
+    "boids_separation_weight",
+    "continuum_blend_weight",
+    "continuum_cell_size_m",
+    "continuum_density_cost_weight",
+    "continuum_density_max",
+    "continuum_density_min",
+    "continuum_discomfort_weight",
+    "continuum_grid_height",
+    "continuum_grid_width",
+    "continuum_min_speed_mps",
+    "cost_mult_dive",
+    "cost_mult_flight",
+    "cost_mult_ground_walk",
+    "cost_mult_ladder_climb",
+    "cost_mult_ledge_climb",
+    "cost_mult_portal_jump",
+    "cost_mult_swim",
+    "cost_mult_vehicle_disembark",
+    "cost_mult_vehicle_embark",
+    "cost_mult_wall_run",
+    "crosswalk_yield_margin_m",
+    "crowd_hash_buckets",
+    "crowd_max_gather_candidates",
+    "crowd_max_neighbors",
+    "crowd_parallel_min_agents",
+    "crowd_spatial_cell_size_m",
+    "enable_crowd_engine",
+    "enable_multimodal_nav",
+    "enable_strategic_director",
+    "enable_traffic_sim",
+    "enabled",
+    "idm_comfort_decel_mps2",
+    "idm_delta",
+    "idm_max_accel_mps2",
+    "idm_max_decel_mps2",
+    "idm_min_gap_m",
+    "idm_time_headway_sec",
+    "intersection_box_radius_m",
+    "lane_change_duration_sec",
+    "max_crowd_agents",
+    "max_intersections",
+    "max_road_lanes",
+    "max_strategic_sectors",
+    "max_strategic_squads",
+    "max_traffic_pedestrians",
+    "max_traffic_vehicles",
+    "mobil_accel_threshold_mps2",
+    "mobil_cooldown_sec",
+    "mobil_politeness",
+    "mobil_safe_decel_mps2",
+    "multimodal_max_edges",
+    "multimodal_max_nodes",
+    "multimodal_max_path_steps",
+    "octree_max_depth",
+    "octree_max_nodes",
+    "octree_max_path_waypoints",
+    "octree_world_extent_m",
+    "orca_min_mass_responsibility",
+    "orca_right_hand_bias",
+    "orca_safety_margin_scale",
+    "orca_separation_iterations",
+    "orca_separation_padding_m",
+    "orca_time_horizon_sec",
+    "panic_contagion_radius_m",
+    "panic_contagion_rate",
+    "panic_decay_rate",
+    "panic_flee_threshold",
+    "panic_speed_boost_scale",
+    "predator_scatter_radius_m",
+    "predator_scatter_strength",
+    "schema_version",
+    "signal_stop_margin_m",
+    "stop_sign_dwell_sec",
+    "stop_speed_threshold_mps",
+    "strategic_control_decay_per_sec",
+    "strategic_diffusion_rate",
+    "strategic_encircle_bonus",
+    "strategic_flank_bonus",
+    "strategic_order_hysteresis_bonus",
+    "strategic_reconnect_supply_bonus",
+    "strategic_reinforce_threat_weight",
+    "strategic_retreat_overmatch_ratio",
+    "strategic_retreat_supply_threshold",
+    "strategic_supply_cut_depletion_per_sec",
+    "strategic_supply_decay_per_sec",
+    "strategic_threat_decay_per_sec",
+    "strategic_visibility_decay_per_sec",
+    "strict_zero_alloc_steady_state"
+  ],
+  "properties": {
+    "boids_alignment_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 1.2
+    },
+    "boids_cohesion_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 0.9
+    },
+    "boids_goal_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 0.45
+    },
+    "boids_min_speed_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 2.0
+    },
+    "boids_neighbor_radius_m": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 128.0,
+      "default": 5.0
+    },
+    "boids_separation_radius_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 64.0,
+      "default": 1.6
+    },
+    "boids_separation_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 2.4
+    },
+    "continuum_blend_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "continuum_cell_size_m": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 64.0,
+      "default": 2.0
+    },
+    "continuum_density_cost_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 2.0
+    },
+    "continuum_density_max": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 4.0
+    },
+    "continuum_density_min": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 50.0,
+      "default": 0.5
+    },
+    "continuum_discomfort_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 3.0
+    },
+    "continuum_grid_height": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 64
+    },
+    "continuum_grid_width": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 64
+    },
+    "continuum_min_speed_mps": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 20.0,
+      "default": 0.35
+    },
+    "cost_mult_dive": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 2.6
+    },
+    "cost_mult_flight": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 0.8
+    },
+    "cost_mult_ground_walk": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "cost_mult_ladder_climb": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 1.6
+    },
+    "cost_mult_ledge_climb": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 1.4
+    },
+    "cost_mult_portal_jump": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100.0,
+      "default": 0.5
+    },
+    "cost_mult_swim": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 2.2
+    },
+    "cost_mult_vehicle_disembark": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 0.9
+    },
+    "cost_mult_vehicle_embark": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 0.9
+    },
+    "cost_mult_wall_run": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 1.25
+    },
+    "crosswalk_yield_margin_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 15.0,
+      "default": 1.5
+    },
+    "crowd_hash_buckets": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 1048576,
+      "x-orra-power-of-two": true,
+      "default": 32768
+    },
+    "crowd_max_gather_candidates": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 1024,
+      "default": 48
+    },
+    "crowd_max_neighbors": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 12
+    },
+    "crowd_parallel_min_agents": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 256
+    },
+    "crowd_spatial_cell_size_m": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 256.0,
+      "default": 2.5
+    },
+    "enable_crowd_engine": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_multimodal_nav": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_strategic_director": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_traffic_sim": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "idm_comfort_decel_mps2": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 30.0,
+      "default": 3.2
+    },
+    "idm_delta": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "default": 4.0
+    },
+    "idm_max_accel_mps2": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 30.0,
+      "default": 2.4
+    },
+    "idm_max_decel_mps2": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 50.0,
+      "default": 9.0
+    },
+    "idm_min_gap_m": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 20.0,
+      "default": 2.0
+    },
+    "idm_time_headway_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.4
+    },
+    "intersection_box_radius_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 64.0,
+      "default": 6.0
+    },
+    "lane_change_duration_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.2
+    },
+    "max_crowd_agents": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 16384
+    },
+    "max_intersections": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384,
+      "default": 64
+    },
+    "max_road_lanes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "max_strategic_sectors": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 64
+    },
+    "max_strategic_squads": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8192,
+      "default": 128
+    },
+    "max_traffic_pedestrians": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 1024
+    },
+    "max_traffic_vehicles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 1024
+    },
+    "mobil_accel_threshold_mps2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.25
+    },
+    "mobil_cooldown_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 1.5
+    },
+    "mobil_politeness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.3
+    },
+    "mobil_safe_decel_mps2": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 30.0,
+      "default": 4.0
+    },
+    "multimodal_max_edges": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 1048576,
+      "default": 8192
+    },
+    "multimodal_max_nodes": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 262144,
+      "default": 2048
+    },
+    "multimodal_max_path_steps": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 16384,
+      "default": 256
+    },
+    "octree_max_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 5
+    },
+    "octree_max_nodes": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 1048576,
+      "default": 16384
+    },
+    "octree_max_path_waypoints": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 16384,
+      "default": 512
+    },
+    "octree_world_extent_m": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 16384.0,
+      "default": 128.0
+    },
+    "orca_min_mass_responsibility": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.08
+    },
+    "orca_right_hand_bias": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.03
+    },
+    "orca_safety_margin_scale": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2.5,
+      "default": 1.03
+    },
+    "orca_separation_iterations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 32,
+      "default": 4
+    },
+    "orca_separation_padding_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.005
+    },
+    "orca_time_horizon_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 30.0,
+      "default": 2.0
+    },
+    "panic_contagion_radius_m": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 128.0,
+      "default": 6.0
+    },
+    "panic_contagion_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 3.5
+    },
+    "panic_decay_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.15
+    },
+    "panic_flee_threshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.25
+    },
+    "panic_speed_boost_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "default": 0.65
+    },
+    "predator_scatter_radius_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 256.0,
+      "default": 12.0
+    },
+    "predator_scatter_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0,
+      "default": 18.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "signal_stop_margin_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0,
+      "default": 0.6
+    },
+    "stop_sign_dwell_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.6
+    },
+    "stop_speed_threshold_mps": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 2.0,
+      "default": 0.2
+    },
+    "strategic_control_decay_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.02
+    },
+    "strategic_diffusion_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "strategic_encircle_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 2.4
+    },
+    "strategic_flank_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 1.8
+    },
+    "strategic_order_hysteresis_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.35
+    },
+    "strategic_reconnect_supply_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 2.6
+    },
+    "strategic_reinforce_threat_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 2.8
+    },
+    "strategic_retreat_overmatch_ratio": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 20.0,
+      "default": 2.0
+    },
+    "strategic_retreat_supply_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.25
+    },
+    "strategic_supply_cut_depletion_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.2
+    },
+    "strategic_supply_decay_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.05
+    },
+    "strategic_threat_decay_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.08
+    },
+    "strategic_visibility_decay_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.25
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

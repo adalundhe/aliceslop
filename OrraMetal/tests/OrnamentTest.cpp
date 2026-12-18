@@ -1,5 +1,5 @@
-#include "Ornament.hpp"
-#include "Nell.hpp"
+#include "Game/Characters/Nell/Ornament.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
 #include <cassert>
 #include <cstdio>
 #include <cstring>

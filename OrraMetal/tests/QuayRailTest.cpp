@@ -1,6 +1,6 @@
 // Link as RiverTest. Verify the submitted triangles and the independently
 // published contact list for a linked reach and a signed closed basin.
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

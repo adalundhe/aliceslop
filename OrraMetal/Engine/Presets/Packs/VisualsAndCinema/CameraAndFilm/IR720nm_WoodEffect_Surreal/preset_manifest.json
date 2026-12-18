@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/IR720nm_WoodEffect_Surreal",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "Infrared 720nm Wood-Effect Surreal",
+  "summary": "Near-infrared 720nm pass-filter look evoking luminous snow-white foliage (Wood Effect), deep blackened skies, crimson-amber false-color split, IR longitudinal focus shift, and glowing halation.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "infrared",
+    "ir-720nm",
+    "wood-effect",
+    "surreal",
+    "false-color"
+  ],
+  "overridden_modules": [
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (boosted halation + bloom pass)",
+    "memory_impact": "negligible",
+    "notes": "Ideal for dream sequences, alien biomes, spirit-vision states, and stylized photo-mode filters."
+  }
+}

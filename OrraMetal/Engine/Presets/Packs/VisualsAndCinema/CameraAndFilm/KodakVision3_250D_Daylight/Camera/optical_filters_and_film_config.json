@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "kodak_vision3_250d",
+    "blend_weight": 1.0,
+    "enable_halation": true,
+    "halation_strength": 0.65,
+    "halation_threshold": 1.35,
+    "enable_grain": true,
+    "grain_strength": 0.72,
+    "grain_scale": 0.9,
+    "gate_weave_strength": 0.1,
+    "print_contrast_scale": 1.02,
+    "saturation_scale": 1.08
+  },
+  "matte_box_defaults": {
+    "nd_optical_density": 0.6
+  }
+}

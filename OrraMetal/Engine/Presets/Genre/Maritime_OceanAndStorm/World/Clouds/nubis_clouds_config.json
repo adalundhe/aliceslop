@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "coverage": 0.86,
+  "precipitation": 0.78,
+  "cloud_type": 0.85,
+  "cloud_bottom_m": 700.0,
+  "cloud_top_m": 8500.0,
+  "wind_speed_mps": 28.0,
+  "superstorm_intensity": 0.72,
+  "max_far_steps": 72
+}

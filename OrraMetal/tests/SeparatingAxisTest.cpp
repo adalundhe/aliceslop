@@ -1,4 +1,4 @@
-#include "Combat/SeparatingAxis.hpp"
+#include "Game/Combat/SeparatingAxis.hpp"
 #include <cassert>
 #include <cmath>
 #include <cstdint>

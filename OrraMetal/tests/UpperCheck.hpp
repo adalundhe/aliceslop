@@ -1,5 +1,5 @@
 #pragma once
-#include "FloorReach.hpp"
+#include "Game/Characters/Locomotion/FloorReach.hpp"
 #include <cstdio>
 namespace orra::reachChecks {
 // The cap approximates a moving curved patch. Record its influence at

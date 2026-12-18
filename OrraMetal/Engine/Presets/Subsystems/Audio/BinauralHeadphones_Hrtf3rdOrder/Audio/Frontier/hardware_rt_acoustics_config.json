@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "ray_count": 4096,
+  "max_bounces": 4,
+  "max_early_taps": 64
+}

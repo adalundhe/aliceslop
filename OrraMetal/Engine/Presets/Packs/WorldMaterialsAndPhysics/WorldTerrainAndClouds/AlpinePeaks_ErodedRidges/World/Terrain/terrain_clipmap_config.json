@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "base_step_cm": 120.0,
+  "height_scale_cm": 2.2,
+  "global_max_height_cm": 180000.0,
+  "micro_amp_cm": 14.0,
+  "micro_wavelength_cm": 220.0,
+  "target_pixel_error": 1.0,
+  "max_tess_factor": 32.0,
+  "roughness_weight": 1.6,
+  "max_shadow_dist_cm": 600000.0,
+  "max_shadow_steps": 256
+}

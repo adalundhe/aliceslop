@@ -1,7 +1,7 @@
-#include "Physics/StreetFilm.hpp"
-#include "Physics/Shelter.hpp"
-#include "City.hpp"
-#include "Jobs.hpp"
+#include "Game/Physics/StreetFilm.hpp"
+#include "Game/Physics/Shelter.hpp"
+#include "Game/City/City.hpp"
+#include "Engine/Core/Jobs.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>

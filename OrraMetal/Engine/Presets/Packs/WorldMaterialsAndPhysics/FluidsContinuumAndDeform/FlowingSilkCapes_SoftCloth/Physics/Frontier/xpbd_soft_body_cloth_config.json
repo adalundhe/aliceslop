@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 12,
+  "solver_iterations": 2,
+  "global_damping_per_s": 0.22,
+  "angular_damping_per_s": 0.32,
+  "floor_friction": 0.3,
+  "wet_damping_gain": 3.4,
+  "wet_bending_soften_gain": 0.72,
+  "max_particles": 65536,
+  "max_stretch_constraints": 196608,
+  "max_bend_constraints": 98304,
+  "stylize_cloth_flutter_gain": 1.65
+}

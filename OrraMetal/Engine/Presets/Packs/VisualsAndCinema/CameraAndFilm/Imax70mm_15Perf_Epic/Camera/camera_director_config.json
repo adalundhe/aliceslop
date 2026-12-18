@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "default_fps": 24,
+  "follow_spring_arm": {
+    "desired_arm_length_cm": 420.0,
+    "pivot_height_cm": 155.0,
+    "lens": {
+      "focal_length_mm": 65.0,
+      "sensor_width_mm": 70.41,
+      "aperture_fstop": 2.8,
+      "focus_distance_cm": 450.0
+    }
+  },
+  "cinema_optics": {
+    "sensor_format": "imax_70mm_15perf",
+    "default_film_stock": "kodak_vision3_250d",
+    "film_blend_weight": 0.85,
+    "iso": 500.0
+  }
+}

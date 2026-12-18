@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/SubwayTunnel_MetalResonance",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "Subway Tunnel — Metallic Tube Resonance & 7-Bounce Bore",
+  "summary": "Long steel-and-concrete transit tunnel: 3,400 m^3 bore volume, 0.14 absorption, 7-bounce 180 m waveguide rays, 3.2 s resonant convolution IR (640 partitions), 24K DSP delay lines, and warm 1.85x metallic soft-clip harmonic saturation.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "acoustics",
+    "subway",
+    "tunnel",
+    "metal",
+    "resonance",
+    "industrial"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/hardware_rt_acoustics_config.json",
+    "Audio/Frontier/partitioned_convolution_and_vocal_synth_config.json",
+    "Audio/acoustic_propagation_config.json",
+    "Audio/audio_dsp_graph_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (640-partition convolution & 7-bounce propagation)",
+    "gpu_impact": "medium (6,144 7-bounce RT rays)",
+    "memory_impact": "low-medium (~10 MiB IR & 24K delay buffers)",
+    "notes": "Ideal for rail tunnels, industrial sewers, aircraft hangars, and subterranean cisterns."
+  }
+}

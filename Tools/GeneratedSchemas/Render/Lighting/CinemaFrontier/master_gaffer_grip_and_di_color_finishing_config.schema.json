@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Lighting/CinemaFrontier/master_gaffer_grip_and_di_color_finishing_config.schema.json",
+  "title": "MasterGafferAndDiConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Lighting/CinemaFrontier/master_gaffer_grip_and_di_color_finishing_config.json (source: OrraMetal/Engine/Render/Lighting/CinemaFrontier/MasterGafferGripAndDiColorFinishing.hpp:157)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "budgets",
+    "di_finishing",
+    "enabled",
+    "gaffer",
+    "portrait_solver",
+    "schema_version",
+    "strict_zero_alloc_steady_state"
+  ],
+  "properties": {
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_chroma_qualifiers",
+        "max_di_pixels",
+        "max_gaffer_samples",
+        "max_grip_modifiers",
+        "max_moving_heads",
+        "max_power_windows_3d",
+        "max_practicals",
+        "max_vram_budget_bytes",
+        "scope_height",
+        "scope_width",
+        "vectorscope_size"
+      ],
+      "properties": {
+        "max_chroma_qualifiers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_di_pixels": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32768
+        },
+        "max_gaffer_samples": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        },
+        "max_grip_modifiers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "max_moving_heads": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_power_windows_3d": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_practicals": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "max_vram_budget_bytes": {
+          "type": "integer",
+          "minimum": 65536,
+          "default": 8388608
+        },
+        "scope_height": {
+          "type": "integer",
+          "minimum": 16,
+          "default": 128
+        },
+        "scope_width": {
+          "type": "integer",
+          "minimum": 16,
+          "default": 256
+        },
+        "vectorscope_size": {
+          "type": "integer",
+          "minimum": 16,
+          "default": 128
+        }
+      }
+    },
+    "di_finishing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clip_highlight_ire",
+        "crush_shadow_ire",
+        "default_contrast_pivot",
+        "default_hdr_max_cll_nits",
+        "default_hdr_target_display_nits",
+        "false_color_skin_max_ire",
+        "false_color_skin_min_ire",
+        "max_subtractive_density_strength",
+        "sdr_reference_white_nits"
+      ],
+      "properties": {
+        "clip_highlight_ire": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 100.0,
+          "default": 98.0
+        },
+        "crush_shadow_ire": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 50.0,
+          "default": 2.0
+        },
+        "default_contrast_pivot": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.0,
+          "default": 0.18
+        },
+        "default_hdr_max_cll_nits": {
+          "type": "number",
+          "minimum": 10.0,
+          "default": 1000.0
+        },
+        "default_hdr_target_display_nits": {
+          "type": "number",
+          "minimum": 10.0,
+          "default": 100.0
+        },
+        "false_color_skin_max_ire": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 70.0
+        },
+        "false_color_skin_min_ire": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 52.0
+        },
+        "max_subtractive_density_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 2.0
+        },
+        "sdr_reference_white_nits": {
+          "type": "number",
+          "minimum": 10.0,
+          "default": 100.0
+        }
+      }
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "gaffer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dark_room_floor_lux",
+        "default_ambient_rgb",
+        "hazer_scatter_gain",
+        "min_distance_reg_m",
+        "moving_head_dimmer_rate_per_s",
+        "moving_head_max_tilt_deg",
+        "moving_head_zoom_rate_rad_s",
+        "negative_fill_absorption_limit",
+        "practical_darkness_ceiling_gain"
+      ],
+      "properties": {
+        "dark_room_floor_lux": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 6.0
+        },
+        "default_ambient_rgb": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 4.0
+          },
+          "default": [
+            0.88,
+            0.92,
+            1.0
+          ]
+        },
+        "hazer_scatter_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.22
+        },
+        "min_distance_reg_m": {
+          "type": "number",
+          "minimum": 0.01,
+          "default": 0.25
+        },
+        "moving_head_dimmer_rate_per_s": {
+          "type": "number",
+          "minimum": 0.05,
+          "default": 4.0
+        },
+        "moving_head_max_tilt_deg": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 180.0,
+          "default": 135.0
+        },
+        "moving_head_zoom_rate_rad_s": {
+          "type": "number",
+          "minimum": 0.05,
+          "default": 1.5
+        },
+        "negative_fill_absorption_limit": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.995,
+          "default": 0.96
+        },
+        "practical_darkness_ceiling_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 1.35
+        }
+      }
+    },
+    "portrait_solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "butterfly_target_ratio",
+        "chiaroscuro_target_ratio",
+        "default_fill_distance_m",
+        "default_key_distance_m",
+        "default_neg_fill_distance_m",
+        "default_neg_fill_half_extent_m",
+        "default_rim_distance_m",
+        "high_key_target_ratio",
+        "key_to_fill_tolerance",
+        "max_solver_iterations",
+        "rembrandt_target_ratio",
+        "rim_to_key_ratio",
+        "split_target_ratio"
+      ],
+      "properties": {
+        "butterfly_target_ratio": {
+          "type": "number",
+          "minimum": 1.05,
+          "default": 2.5
+        },
+        "chiaroscuro_target_ratio": {
+          "type": "number",
+          "minimum": 1.05,
+          "default": 8.0
+        },
+        "default_fill_distance_m": {
+          "type": "number",
+          "minimum": 0.25,
+          "default": 2.6
+        },
+        "default_key_distance_m": {
+          "type": "number",
+          "minimum": 0.25,
+          "default": 2.2
+        },
+        "default_neg_fill_distance_m": {
+          "type": "number",
+          "minimum": 0.2,
+          "default": 1.15
+        },
+        "default_neg_fill_half_extent_m": {
+          "type": "number",
+          "minimum": 0.15,
+          "default": 1.2
+        },
+        "default_rim_distance_m": {
+          "type": "number",
+          "minimum": 0.25,
+          "default": 2.4
+        },
+        "high_key_target_ratio": {
+          "type": "number",
+          "minimum": 1.05,
+          "default": 1.6
+        },
+        "key_to_fill_tolerance": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.5,
+          "default": 0.03
+        },
+        "max_solver_iterations": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 24
+        },
+        "rembrandt_target_ratio": {
+          "type": "number",
+          "minimum": 1.05,
+          "default": 4.0
+        },
+        "rim_to_key_ratio": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3.0,
+          "default": 0.45
+        },
+        "split_target_ratio": {
+          "type": "number",
+          "minimum": 1.05,
+          "default": 6.0
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

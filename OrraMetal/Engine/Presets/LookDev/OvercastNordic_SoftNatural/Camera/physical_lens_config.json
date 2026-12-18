@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "full_frame_36x24",
+    "base_iso": 400.0
+  },
+  "optics": {
+    "focal_length_mm": 35.0,
+    "aperture_fstop": 2.8,
+    "natural_vignette_strength": 0.35,
+    "mechanical_vignette_strength": 0.1,
+    "lateral_ca_strength": 0.12,
+    "iso": 400.0
+  }
+}

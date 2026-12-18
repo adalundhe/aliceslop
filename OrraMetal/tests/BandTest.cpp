@@ -1,5 +1,5 @@
-#include "Temple.h"
-#include "DigitContact.hpp"
+#include "Game/Characters/Nell/Temple.h"
+#include "Game/Characters/Garments/DigitContact.hpp"
 #include "OrraGloveData.h"
 #include <array>
 #include <cstdio>

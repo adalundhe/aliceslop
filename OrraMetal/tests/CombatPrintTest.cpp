@@ -1,10 +1,10 @@
 // End-to-end ownership transfer. Compare final joint positions in world cm,
 // including the previous held swing and the first print after release.
-#include "Cast.hpp"
-#include "City.hpp"
-#include "Rig.hpp"
-#include "FootSupport.hpp"
-#include "Combat.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "tests/FootSupport.hpp"
+#include "Game/Combat/Combat.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "mode": "FixedLock",
+  "target_fps": 60.0,
+  "min_fps": 30.0,
+  "max_fps": 120.0,
+  "max_dt_sec": 0.05,
+  "spin_tail_us": 150.0,
+  "enable_vsync_phase_lock": true,
+  "capture_fps": 60.0,
+  "frame_history_window": 120
+}

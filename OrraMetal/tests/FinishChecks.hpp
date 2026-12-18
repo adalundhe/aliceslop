@@ -1,10 +1,10 @@
 #pragma once
-#include "ClothFinish.hpp"
-#include "CouchingKey.hpp"
-#include "Nell.hpp"
-#include "BiasChecks.hpp"
+#include "Game/Characters/Garments/ClothFinish.hpp"
+#include "Game/Characters/Garments/CouchingKey.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "tests/BiasChecks.hpp"
 #include "OrraNightLace.h"
-#include "RigComponents.hpp"
+#include "Game/Characters/Nell/RigComponents.hpp"
 #include <cstdio>
 #include <fstream>
 

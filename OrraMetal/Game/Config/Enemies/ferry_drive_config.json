@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "call_seconds": 5.2,
+  "reply_seconds": 1.7,
+  "passage_seconds": 2.2,
+  "surface_bands": 80,
+  "draft_cm": 16.0,
+  "wash_rise_rate_per_sec": 12.0,
+  "wash_fall_rate_per_sec": 3.6,
+  "effort_rise_base_rate": 14.0,
+  "effort_fall_base_rate": 8.0,
+  "push_accel_cm_s2": 495.0,
+  "warp_slack_cm": 119.0,
+  "wave_progress_seconds": 1.56,
+  "passage_depth_cm": 467.0,
+  "aim_lateral_limit_cm": 582.0
+}

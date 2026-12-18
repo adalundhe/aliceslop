@@ -1,5 +1,5 @@
-#include "Physics/Surface.hpp"
-#include "Physics/Rigid.hpp"
+#include "Game/Physics/Surface.hpp"
+#include "Game/Physics/Rigid.hpp"
 #include <cstdio>
 #include <cstring>
 

@@ -1,6 +1,6 @@
 #pragma once
 // Compiled ImpactTone.orr  18dea5a589ab079df0e17a05f9869984b1325046e850b8aeced2f09d00e3584c
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::ImpactTone {
 struct Data {
     float hz;

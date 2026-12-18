@@ -1,4 +1,4 @@
-#include "Lighting/Weather/Shelter.hpp"
+#include "Game/Lighting/Weather/Shelter.hpp"
 #include <cassert>
 #include <chrono>
 #include <cstdio>

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/API/core_and_streaming_studio_config.schema.json",
+  "title": "CoreAndStreamingStudioConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/API/core_and_streaming_studio_config.json (source: OrraMetal/Engine/API/CoreAndStreamingStudio.hpp:204)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_entity_reserve",
+    "default_frame_arena_kib",
+    "default_relocatable_heap_mib",
+    "default_streaming_budget_ms",
+    "default_world_seed",
+    "enable_all_core_team",
+    "enable_delta_store",
+    "enable_encrypted_transport",
+    "enable_graph_debugger",
+    "enable_parallel_scheduler",
+    "enable_replay_recorder",
+    "enable_save_journal",
+    "enable_streaming_engine",
+    "schema_version"
+  ],
+  "properties": {
+    "default_entity_reserve": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 1024
+    },
+    "default_frame_arena_kib": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 256
+    },
+    "default_relocatable_heap_mib": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384,
+      "default": 16
+    },
+    "default_streaming_budget_ms": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 1.5
+    },
+    "default_world_seed": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 1337
+    },
+    "enable_all_core_team": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_asset_bundle_pack": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_delta_store": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_encrypted_transport": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_extensibility": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_graph_debugger": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_parallel_scheduler": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_replay_recorder": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_resident_programs": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_save_journal": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_save_replay_system": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_shader_pipeline_streamer": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_streaming_engine": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_texture_stream_pool": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_view_dependent_streamer": {
+      "type": "boolean",
+      "default": false
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

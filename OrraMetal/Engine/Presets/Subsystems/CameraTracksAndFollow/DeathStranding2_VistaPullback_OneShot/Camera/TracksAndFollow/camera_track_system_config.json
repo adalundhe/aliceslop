@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "crane_vista_rig": {
+    "base_arm_length_cm": 310.0,
+    "vista_arm_length_cm": 920.0,
+    "base_elevation_cm": 162.0,
+    "vista_elevation_cm": 420.0,
+    "base_pitch_rad": -0.12,
+    "vista_pitch_rad": -0.04,
+    "base_focal_length_mm": 35.0,
+    "vista_focal_length_mm": 21.0,
+    "min_ground_clearance_cm": 55.0,
+    "vista_blend_omega": 1.6,
+    "vista_cue_threshold": 0.6,
+    "vista_cue_hysteresis": 0.18,
+    "vista_cue_id": 2001
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "max_hidden_dim": 192,
+  "max_pca_modes": 64,
+  "default_hidden1_dim": 64,
+  "default_hidden2_dim": 64,
+  "default_pca_modes": 24,
+  "max_memory_budget_bytes": 524288,
+  "use_neon_acceleration": true
+}

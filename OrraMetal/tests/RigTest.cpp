@@ -1,9 +1,9 @@
 // Standalone CPU test from the project root. No renderer or asset loading.
 // xcrun clang++ -std=c++20 -O2 -Wall -Wextra -Werror -IOrraMetal/Compat -IAliceSlop/Source/AliceSlop
 // OrraMetal/Rig.cpp OrraMetal/tests/RigTest.cpp -o /tmp/orra-rig-test && /tmp/orra-rig-test
-#include "../Rig.hpp"
-#include "../City.hpp"
-#include "../Cast.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
 #include "OrraNightIdle.h"
 #include "OrraNightStage.h"
 #include <cassert>

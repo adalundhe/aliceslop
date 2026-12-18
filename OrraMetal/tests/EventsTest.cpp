@@ -1,5 +1,5 @@
-#include "../Deadlines.hpp"
-#include "../MotionEvents.hpp"
+#include "Engine/Core/Deadlines.hpp"
+#include "Game/Characters/Locomotion/MotionEvents.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

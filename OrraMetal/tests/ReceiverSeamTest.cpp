@@ -1,8 +1,8 @@
 // CPU-only migration check. Pass a second native directory to compare with a
 // preserved baseline. The two large prepared takes never coexist in memory.
-#include "Nell.hpp"
-#include "Combat/ReceivingSkin.hpp"
-#include "MarkSite.h"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Combat/ReceivingSkin.hpp"
+#include "Game/Characters/Nell/MarkSite.h"
 #include <CommonCrypto/CommonDigest.h>
 #include <algorithm>
 #include <array>

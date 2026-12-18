@@ -1,6 +1,6 @@
 #pragma once
 // Compiled NellJete.orr  330adbc0c8ca2a30916020d030275472467f565566e0bc030e58dcdef6600ba9
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::NellJete {
 struct Data {
     float leadFrontCm;

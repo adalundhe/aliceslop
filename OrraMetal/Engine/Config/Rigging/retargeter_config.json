@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "max_chains": 64,
+  "stride_scale_min": 0.35,
+  "stride_scale_max": 3.0,
+  "foot_ground_contact_threshold_cm": 3.5,
+  "foot_floor_z_cm": 0.0,
+  "enable_foot_ik_pinning": true,
+  "enable_hand_ik_pinning": true,
+  "hand_contact_blend_weight": 1.0,
+  "foot_contact_ik_weight": 1.5,
+  "foot_swing_ik_weight": 0.85,
+  "hand_rotation_ik_weight": 0.6,
+  "pelvis_vertical_follow_ratio": 1.0
+}

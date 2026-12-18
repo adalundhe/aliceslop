@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Lighting/restir_gi_config.schema.json",
+  "title": "RestirGiConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Lighting/restir_gi_config.json (source: OrraMetal/Engine/Render/Lighting/RestirGi.hpp:42)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "buffer_height",
+    "buffer_width",
+    "depth_similarity_rel",
+    "enable_spatial_reuse",
+    "enable_temporal_reuse",
+    "enable_unbiased_mis",
+    "enable_visibility_pass",
+    "initial_candidates",
+    "max_lights",
+    "max_occluders",
+    "normal_similarity_cos",
+    "schema_version",
+    "spatial_neighbors",
+    "spatial_radius_px",
+    "temporal_m_clamp",
+    "use_alias_table"
+  ],
+  "properties": {
+    "buffer_height": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 2160,
+      "default": 360
+    },
+    "buffer_width": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 3840,
+      "default": 640
+    },
+    "depth_similarity_rel": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 2.0,
+      "default": 0.1
+    },
+    "enable_spatial_reuse": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_temporal_reuse": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_unbiased_mis": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_visibility_pass": {
+      "type": "boolean",
+      "default": true
+    },
+    "initial_candidates": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 32
+    },
+    "max_lights": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 100000
+    },
+    "max_occluders": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "normal_similarity_cos": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.9
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "spatial_neighbors": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 4
+    },
+    "spatial_radius_px": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 128.0,
+      "default": 16.0
+    },
+    "temporal_m_clamp": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 20
+    },
+    "use_alias_table": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

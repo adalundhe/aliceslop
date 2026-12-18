@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "default_ring_capacity": 1024,
+  "staging_chunk_bytes": 1024,
+  "overflow_slab_chunks": 128,
+  "max_overflow_slabs": 32,
+  "default_overflow_policy": "strict_fail"
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "physics": {
+    "water_density_kg_m3": 1025.0,
+    "water_ior": 1.339,
+    "brine_electrical_conductivity_s_m": 6.2,
+    "glint_max_weight": 0.34
+  }
+}

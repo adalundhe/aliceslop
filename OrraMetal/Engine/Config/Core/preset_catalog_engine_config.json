@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "default_presets_relative_dir": "Engine/Presets",
+  "default_config_relative_dir": "Engine/Config",
+  "manifest_filename": "preset_manifest.json",
+  "catalog_file_suffix": ".preset_catalog.json",
+  "expected_manifest_schema_version": 1,
+  "max_discovery_depth": 8,
+  "max_stack_depth": 32,
+  "max_presets_discovered": 16384,
+  "max_search_results": 200,
+  "max_compose_recipes": 256,
+  "default_compose_seed": 42,
+  "fuzzy_min_similarity_ratio": 0.58,
+  "allow_numeric_int_to_double_widening": true,
+  "check_duplicate_override_signatures": true,
+  "parallel_worker_threads": 8
+}

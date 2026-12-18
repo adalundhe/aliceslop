@@ -1,8 +1,8 @@
-#include "Physics/WaterEquation.hpp"
+#include "Engine/Physics/Thermo/WaterEquation.hpp"
 #include <cstdio>
 #include <cmath>
 #include <stdexcept>
-using namespace orra::physics::liquids;
+using namespace engine::physics::thermo;
 void closeValue( double a, double b, double absolute ) {
 	if ( !( std::abs( a - b ) <= absolute ) ) {
 		std::fprintf( stderr, "Reference discrepancy %.13g expected %.13g limit %.8g\n", a, b, absolute );

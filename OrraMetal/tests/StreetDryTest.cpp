@@ -1,5 +1,5 @@
-#include "Physics/StreetFilm.hpp"
-#include "City.hpp"
+#include "Game/Physics/StreetFilm.hpp"
+#include "Game/City/City.hpp"
 #include <cstdio>
 #include <stdexcept>
 
@@ -122,7 +122,7 @@ void shift() {
 	auto a = field( pair, true );
 	const auto u = pair.point( -25 ), v = pair.point( 25 );
 	fill( a, u, .0003, true );
-	fill( a, v, .003, true, resources::LiquidMaterial::Seawater );
+	fill( a, v, .003, true, l::fromAsset( resources::LiquidMaterial::Seawater ) );
 	const auto initial = a.inventory();
 	const auto left = a.observe( u ), right = a.observe( v );
 	const auto release = a.energy( u, 2.e6 );

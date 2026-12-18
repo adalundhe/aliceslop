@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "receipt_product_prefix": "OrraEngine",
+  "require_product_prefix_match": true,
+  "expected_survey_version": 1,
+  "max_spec_bytes": 16777216,
+  "max_mesh_bytes": 1073741824,
+  "max_parcels": 65536,
+  "max_emitters": 65536,
+  "max_probes": 16384,
+  "max_camera_shear_dot": 0.000002,
+  "max_projection_error_px": 0.25,
+  "min_projection_witness_points": 20,
+  "min_axis_length": 1e-10,
+  "sensor_width_mm": 36.0,
+  "min_clip_w": 2.0,
+  "max_world_coord_cm": 10000000.0,
+  "default_point_emitter_radius_cm": 14.0,
+  "validate_triangle_material_uniformity": true,
+  "require_companion_frame_receipt": true
+}

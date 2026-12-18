@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Persistence/Frontier/long_replay_desync_bisector_config.schema.json",
+  "title": "LongReplayDesyncBisectorConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Persistence/Frontier/long_replay_desync_bisector_config.json (source: OrraMetal/Engine/Persistence/Frontier/LongReplayDesyncBisector.hpp:135)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bisector_max_probes",
+    "compression_codec",
+    "enable_subsystem_digests",
+    "input_chunk_ticks",
+    "keyframe_interval_ticks",
+    "max_archive_bytes_budget",
+    "max_keyframe_uncompressed_bytes",
+    "parallel_compress_threads",
+    "schema_version",
+    "tick_rate_hz"
+  ],
+  "properties": {
+    "bisector_max_probes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295,
+      "default": 32
+    },
+    "compression_codec": {
+      "type": "string",
+      "minLength": 1,
+      "default": "lzfse"
+    },
+    "enable_subsystem_digests": {
+      "type": "boolean",
+      "default": true
+    },
+    "input_chunk_ticks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295,
+      "default": 3600
+    },
+    "keyframe_interval_ticks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295,
+      "default": 3600
+    },
+    "max_archive_bytes_budget": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512000
+    },
+    "max_keyframe_uncompressed_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295,
+      "default": 65536
+    },
+    "parallel_compress_threads": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "default": 0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "tick_rate_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 60
+    }
+  }
+}

@@ -1,7 +1,7 @@
 // A signed in-game plane is the only authority. A raised hand, a boot,
 // a panel and the support use separate work accounts at the same crossing.
-#include "Combat/ArrestSurface.hpp"
-#include "Combat/Recoil.hpp"
+#include "Game/Combat/ArrestSurface.hpp"
+#include "Game/Combat/Recoil.hpp"
 #include <cstdio>
 #include <stdexcept>
 using namespace orra;

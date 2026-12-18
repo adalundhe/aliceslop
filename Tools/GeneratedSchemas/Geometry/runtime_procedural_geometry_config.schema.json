@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Geometry/runtime_procedural_geometry_config.schema.json",
+  "title": "RuntimeProceduralGeometryConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Geometry/runtime_procedural_geometry_config.json (source: OrraMetal/Engine/Geometry/RuntimeProceduralGeometry.hpp:104)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "csg_max_bsp_depth",
+    "csg_max_output_triangles",
+    "csg_plane_epsilon",
+    "csg_weld_epsilon",
+    "dc_cell_clamp_margin",
+    "dc_default_grid_resolution",
+    "dc_gradient_epsilon",
+    "dc_hermite_bisection_steps",
+    "dc_qef_svd_tolerance",
+    "enabled",
+    "manifold_min_triangle_area",
+    "nurbs_adaptive_flatness_epsilon",
+    "nurbs_derivative_step_epsilon",
+    "nurbs_max_subdivision_depth",
+    "nurbs_min_curve_samples",
+    "qem_boundary_penalty_weight",
+    "qem_max_normal_flip_cos",
+    "schema_version",
+    "subd_crease_sharpness_cap",
+    "subd_max_levels",
+    "uv_atlas_resolution",
+    "uv_chart_normal_angle_deg",
+    "uv_gutter_pixels",
+    "uv_lscm_convergence_epsilon",
+    "uv_lscm_max_iterations",
+    "uv_max_chart_distortion",
+    "weld_default_epsilon"
+  ],
+  "properties": {
+    "csg_max_bsp_depth": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 1024,
+      "default": 96
+    },
+    "csg_max_output_triangles": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16777216,
+      "default": 262144
+    },
+    "csg_plane_epsilon": {
+      "type": "number",
+      "minimum": 1e-09,
+      "maximum": 0.1,
+      "default": 1e-05
+    },
+    "csg_weld_epsilon": {
+      "type": "number",
+      "minimum": 1e-09,
+      "maximum": 0.1,
+      "default": 1e-05
+    },
+    "dc_cell_clamp_margin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.0
+    },
+    "dc_default_grid_resolution": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 256,
+      "default": 24
+    },
+    "dc_gradient_epsilon": {
+      "type": "number",
+      "minimum": 1e-08,
+      "maximum": 0.1,
+      "default": 0.0001
+    },
+    "dc_hermite_bisection_steps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 12
+    },
+    "dc_qef_svd_tolerance": {
+      "type": "number",
+      "minimum": 1e-12,
+      "maximum": 0.1,
+      "default": 1e-06
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "manifold_min_triangle_area": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.01,
+      "default": 1e-12
+    },
+    "nurbs_adaptive_flatness_epsilon": {
+      "type": "number",
+      "minimum": 1e-07,
+      "maximum": 1.0,
+      "default": 0.001
+    },
+    "nurbs_derivative_step_epsilon": {
+      "type": "number",
+      "minimum": 1e-10,
+      "maximum": 0.01,
+      "default": 1e-06
+    },
+    "nurbs_max_subdivision_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 8
+    },
+    "nurbs_min_curve_samples": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4096,
+      "default": 16
+    },
+    "qem_boundary_penalty_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000000.0,
+      "default": 1000.0
+    },
+    "qem_max_normal_flip_cos": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "default": 0.25
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "subd_crease_sharpness_cap": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 64.0,
+      "default": 10.0
+    },
+    "subd_max_levels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 6
+    },
+    "uv_atlas_resolution": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 16384,
+      "default": 1024
+    },
+    "uv_chart_normal_angle_deg": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 179.0,
+      "default": 45.0
+    },
+    "uv_gutter_pixels": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 128,
+      "default": 4
+    },
+    "uv_lscm_convergence_epsilon": {
+      "type": "number",
+      "minimum": 1e-10,
+      "maximum": 0.1,
+      "default": 1e-06
+    },
+    "uv_lscm_max_iterations": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "default": 256
+    },
+    "uv_max_chart_distortion": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "default": 1.35
+    },
+    "weld_default_epsilon": {
+      "type": "number",
+      "minimum": 1e-09,
+      "maximum": 1.0,
+      "default": 1e-05
+    }
+  }
+}

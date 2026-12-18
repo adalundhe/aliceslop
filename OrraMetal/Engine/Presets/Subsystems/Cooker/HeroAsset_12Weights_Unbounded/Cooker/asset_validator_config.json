@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_bone_influences": 12,
+  "skin_weight_sum_tolerance": 0.003,
+  "normal_length_tolerance": 0.015,
+  "reject_osl_shader_nodes": true
+}

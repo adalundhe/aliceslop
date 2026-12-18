@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Rigging/Groom/groom_and_hair_engine_config.schema.json",
+  "title": "GroomAndHairEngineConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Rigging/Groom/groom_and_hair_engine_config.json (source: OrraMetal/Engine/Rigging/Groom/GroomAndHairEngine.hpp:206)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bend_compliance",
+    "capsule_friction",
+    "clump_radius_m",
+    "constraint_iterations",
+    "curl_amplitude_m",
+    "curl_frequency_rad_per_m",
+    "cuticle_shift_rad",
+    "dual_scatter_back_gain",
+    "dual_scatter_forward_gain",
+    "enable_dual_scattering",
+    "enable_fom_shadows",
+    "enable_self_collision",
+    "enable_wetness_clumping",
+    "enabled",
+    "flyaway_fraction",
+    "fom_extinction_scale",
+    "fom_opacity_scale",
+    "fom_shadow_height",
+    "fom_shadow_width",
+    "frizz_amplitude_m",
+    "glint_weight",
+    "hair_ior",
+    "hair_roughness",
+    "max_clumps",
+    "max_collision_capsules",
+    "max_expanded_rendered_vertices",
+    "max_guide_strands",
+    "max_vertices_per_strand",
+    "rendered_strands_per_guide",
+    "schema_version",
+    "self_collision_radius_m",
+    "self_collision_stiffness",
+    "stretch_compliance",
+    "twist_compliance",
+    "velocity_damping_per_s",
+    "voxel_self_collision_dim",
+    "wet_damping_boost",
+    "wet_darkening_scale",
+    "wet_mass_multiplier",
+    "wet_roughness_scale",
+    "wetness_clump_strength",
+    "wind_drag_coeff",
+    "wind_gust_amplitude",
+    "xpbd_substeps"
+  ],
+  "properties": {
+    "bend_compliance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.15
+    },
+    "capsule_friction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "clump_radius_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.018
+    },
+    "constraint_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 4
+    },
+    "curl_amplitude_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.2,
+      "default": 0.0045
+    },
+    "curl_frequency_rad_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 400.0,
+      "default": 28.0
+    },
+    "cuticle_shift_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.35,
+      "default": 0.035
+    },
+    "dual_scatter_back_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.35
+    },
+    "dual_scatter_forward_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.55
+    },
+    "enable_dual_scattering": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_fom_shadows": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_self_collision": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_wetness_clumping": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "flyaway_fraction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.05
+    },
+    "fom_extinction_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 1.65
+    },
+    "fom_opacity_scale": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 4.0,
+      "default": 0.55
+    },
+    "fom_shadow_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "x-orra-power-of-two": true,
+      "default": 256
+    },
+    "fom_shadow_width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "x-orra-power-of-two": true,
+      "default": 256
+    },
+    "frizz_amplitude_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.2,
+      "default": 0.0035
+    },
+    "glint_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "hair_ior": {
+      "type": "number",
+      "minimum": 1.05,
+      "maximum": 3.0,
+      "default": 1.55
+    },
+    "hair_roughness": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 1.0,
+      "default": 0.28
+    },
+    "max_clumps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 128
+    },
+    "max_collision_capsules": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2048,
+      "default": 64
+    },
+    "max_expanded_rendered_vertices": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 67108864,
+      "default": 131072
+    },
+    "max_guide_strands": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048575,
+      "default": 2048
+    },
+    "max_vertices_per_strand": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4095,
+      "default": 16
+    },
+    "rendered_strands_per_guide": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "self_collision_radius_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.25,
+      "default": 0.008
+    },
+    "self_collision_stiffness": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "stretch_compliance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1e-07
+    },
+    "twist_compliance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.05
+    },
+    "velocity_damping_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 2.2
+    },
+    "voxel_self_collision_dim": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 128,
+      "default": 24
+    },
+    "wet_damping_boost": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 3.5
+    },
+    "wet_darkening_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "default": 0.45
+    },
+    "wet_mass_multiplier": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.65
+    },
+    "wet_roughness_scale": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.52
+    },
+    "wetness_clump_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0,
+      "default": 14.0
+    },
+    "wind_drag_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 2.4
+    },
+    "wind_gust_amplitude": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.28
+    },
+    "xpbd_substeps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 4
+    }
+  }
+}

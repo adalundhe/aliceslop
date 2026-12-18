@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Core/memory_config.schema.json",
+  "title": "MemoryConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Core/memory_config.json (source: OrraMetal/Engine/Core/Memory.hpp:42)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_arena_capacity_bytes",
+    "default_relocatable_heap_bytes",
+    "default_stream_block_bytes",
+    "initial_heap_slot_reserve",
+    "initial_heap_span_reserve",
+    "max_allocation_alignment_bytes",
+    "schema_version",
+    "tlsf_exact_bin_probes"
+  ],
+  "properties": {
+    "default_arena_capacity_bytes": {
+      "type": "integer",
+      "default": 4194304
+    },
+    "default_relocatable_heap_bytes": {
+      "type": "integer",
+      "default": 67108864
+    },
+    "default_stream_block_bytes": {
+      "type": "integer",
+      "minimum": 4096,
+      "default": 65536
+    },
+    "initial_heap_slot_reserve": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "initial_heap_span_reserve": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512
+    },
+    "max_allocation_alignment_bytes": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1073741824,
+      "x-orra-power-of-two": true,
+      "default": 16384
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "tlsf_exact_bin_probes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4
+    }
+  }
+}

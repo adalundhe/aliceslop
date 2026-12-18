@@ -1,8 +1,8 @@
 // Read back the actual actorPoint result and its previously submitted pose.
 // No transform, load or time is supplied by the evidence renderer.
 #import <Metal/Metal.h>
-#include "ActorHistory.hpp"
-#include "ActorPose.hpp"
+#include "Game/Characters/Nell/ActorHistory.hpp"
+#include "Game/Characters/Nell/ActorPose.hpp"
 #include <cstdio>
 #include <cstring>
 #include <filesystem>

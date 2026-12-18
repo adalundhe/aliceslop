@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "los_budget_per_tick": 4,
+  "detection_contrast_threshold": 0.95,
+  "motion_contrast_boost": 0.1,
+  "backlit_silhouette_boost": 0.05
+}

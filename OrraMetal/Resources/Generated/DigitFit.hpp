@@ -1,6 +1,6 @@
 #pragma once
 // Compiled DigitFit.orr  67eacf8e22f5c2d02f4b3d123d26c1631786a9a5a30a610293b0bf8d9a532fcb
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::DigitFit {
 struct Data {

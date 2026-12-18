@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "elbow_arc_min_cm": -12.0,
+  "elbow_arc_max_cm": 13.0,
+  "elbow_arc_blend_band": 0.15,
+  "sleeve_cap_z_min_cm": 127.0,
+  "sleeve_cap_z_max_cm": 139.0,
+  "sleeve_seam_gain": 0.36,
+  "skirt_floor_clearance_cm": 0.85,
+  "strain_clamp_limit": 0.45,
+  "bodice_ease_z_min_cm": 91.0,
+  "bodice_ease_z_max_cm": 117.0,
+  "sleeve_yoke_z_min_cm": 115.0,
+  "sleeve_yoke_z_max_cm": 123.0
+}

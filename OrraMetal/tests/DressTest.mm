@@ -2,31 +2,31 @@
 // smoothed normal update. Deliberately drop both histories on draw B.
 // CarbonCore exports an unrelated NumberFormatting struct named FVector.
 #define FVector CarbonFormattingVector
-#include "SurfaceProbe.hpp"
+#include "tests/SurfaceProbe.hpp"
 #undef FVector
-#include "Observe.hpp"
-#include "FacingTest.hpp"
-#include "LayerChecks.hpp"
-#include "FinishChecks.hpp"
-#include "CouchingChecks.hpp"
-#include "TrimChecks.hpp"
-#include "PickupChecks.hpp"
-#include "ThreadChecks.hpp"
-#include "PressureCheck.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "tests/FacingTest.hpp"
+#include "tests/LayerChecks.hpp"
+#include "tests/FinishChecks.hpp"
+#include "tests/CouchingChecks.hpp"
+#include "tests/TrimChecks.hpp"
+#include "tests/PickupChecks.hpp"
+#include "tests/ThreadChecks.hpp"
+#include "tests/PressureCheck.hpp"
 #include <string_view>
 #include <cstdio>
 #include <stdexcept>
-#include "PlayerRoute.hpp"
-#include "ReachChecks.hpp"
-#include "LegWitness.hpp"
-#include "HemWitness.hpp"
-#include "BootScreen.hpp"
-#include "DropWitness.hpp"
-#include "KneeSeat.hpp"
-#include "ClothSupportChecks.hpp"
-#include "UpperCheck.hpp"
-#include "Tape.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Characters/Nell/PlayerRoute.hpp"
+#include "tests/ReachChecks.hpp"
+#include "tests/LegWitness.hpp"
+#include "tests/HemWitness.hpp"
+#include "tests/BootScreen.hpp"
+#include "tests/DropWitness.hpp"
+#include "tests/KneeSeat.hpp"
+#include "tests/ClothSupportChecks.hpp"
+#include "tests/UpperCheck.hpp"
+#include "Game/City/Tape.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 namespace {
 using namespace orra;
 void require( bool x, const char* what ) {

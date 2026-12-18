@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/FullMoon_SilverNight",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Full Moon Silver Night Exterior",
+  "summary": "Photometric full-moon illumination at EV100 -1.5 (0.08 nits nocturnal skylight), crisp 0.022 lunar shadow edge, silver-indigo nocturnal mist, and dark-adapted auto-exposure down to -8 EV100.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "sky",
+    "night",
+    "full-moon",
+    "silver",
+    "stealth"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (128px nocturnal IBL + 24-tap PCSS)",
+    "memory_impact": "low",
+    "notes": "Legible, atmospheric moonlit night without artificial cartoon blue wash."
+  }
+}

@@ -1,6 +1,6 @@
 // Link as PlaneTest. Exercise the emitted mesh on signed planting sites.
 // No time, observer, rain, day/night clock or live asset rebinding.
-#include "YewWind.hpp"
+#include "Game/City/YewWind.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>

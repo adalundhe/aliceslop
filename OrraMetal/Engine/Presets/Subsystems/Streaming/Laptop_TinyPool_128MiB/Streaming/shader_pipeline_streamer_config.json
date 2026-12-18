@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_concurrent_compiles": 6,
+  "max_submits_per_tick": 4,
+  "maximize_concurrent_compilation": false,
+  "auto_populate_archive": true
+}

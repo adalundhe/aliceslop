@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_vortex_particles": 8192,
+  "vortex_stretching_scale": 1.8,
+  "curl_noise_amplitude_mps": 2.2,
+  "curl_noise_frequency_inv_m": 1.2
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/FluidsContinuumAndDeform/BrittleIceAndGlass_MpmFracture",
+  "category": "Packs",
+  "domain": "FluidsContinuumAndDeform",
+  "title": "Brittle Ice, Porcelain & Stained-Glass MPM Fracture",
+  "summary": "Razor-clean crystalline shattering: 8-substep 0.5 ms MPM continuum (2,400 kg/m^3, 163K particles) with hair-trigger 0.0012 stretch failure, steep 18.0 brittle damage softening, high 0.85 FLIP shard momentum retention, and paired low-dust high-spin 192-island rigid shard dispersion.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "mpm",
+    "brittle",
+    "glass",
+    "ice",
+    "fracture",
+    "shatter"
+  ],
+  "overridden_modules": [
+    "Physics/Frontier/mpm_continuum_config.json",
+    "World/Destruction/destruction_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (192 active rigid shard islands)",
+    "gpu_impact": "high (8-substep 80^3 MPM brittle fracture + 163K particles)",
+    "memory_impact": "medium",
+    "notes": "Produces crisp clean glass/ice splinter cascades without soft clay deformation or dusty concrete clouds."
+  }
+}

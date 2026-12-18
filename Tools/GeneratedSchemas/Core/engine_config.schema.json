@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Core/engine_config.schema.json",
+  "title": "EngineConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Core/engine_config.json (source: OrraMetal/Engine/Core/Engine.hpp:73)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "animation_ik_hz",
+    "combat_hz",
+    "defrag_copy_budget_bytes",
+    "enable_parallel",
+    "environment_weather_hz",
+    "fluid_gas_hz",
+    "htn_ai_hz",
+    "physics_rigid_hz",
+    "schema_version",
+    "streaming_defrag_hz",
+    "streaming_heap_bytes",
+    "visibility_placement_hz"
+  ],
+  "properties": {
+    "animation_ik_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 120
+    },
+    "combat_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 120
+    },
+    "defrag_copy_budget_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 65536
+    },
+    "enable_parallel": {
+      "type": "boolean",
+      "default": true
+    },
+    "environment_weather_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 10
+    },
+    "fluid_gas_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 30
+    },
+    "htn_ai_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 20
+    },
+    "physics_rigid_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 120
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "streaming_defrag_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2
+    },
+    "streaming_heap_bytes": {
+      "type": "integer",
+      "minimum": 65536,
+      "default": 16777216
+    },
+    "visibility_placement_hz": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 60
+    }
+  }
+}

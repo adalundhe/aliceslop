@@ -1,6 +1,6 @@
-#include "Physics/StreetFilm.hpp"
-#include "Physics/Shelter.hpp"
-#include "City.hpp"
+#include "Game/Physics/StreetFilm.hpp"
+#include "Game/Physics/Shelter.hpp"
+#include "Game/City/City.hpp"
 #include <cstdio>
 #include <limits>
 #include <stdexcept>

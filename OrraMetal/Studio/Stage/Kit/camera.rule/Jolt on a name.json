@@ -1,0 +1,15 @@
+{
+  "kind": "camera.rule",
+  "name": "Jolt on a name",
+  "values": {
+    "triggerKind": "OnNamedEvent",
+    "actionKind": "AdsrParamPulse",
+    "targetParam": "HandheldTraumaAmplitude",
+    "targetValue": 1,
+    "attackSec": 0.05,
+    "decaySec": 0.2,
+    "sustainLevel": 0.4,
+    "releaseSec": 0.6,
+    "durationSec": 0.4
+  }
+}

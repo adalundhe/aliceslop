@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Adaptation.orr  c6de1bb150172ad302d802fa98011fbb27b67ce84fea40a18ded889ef9f7d37a
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Adaptation {
 struct Data {
     float delaySeconds;

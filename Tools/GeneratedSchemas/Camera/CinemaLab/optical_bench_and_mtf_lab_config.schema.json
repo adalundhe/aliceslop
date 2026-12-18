@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Camera/CinemaLab/optical_bench_and_mtf_lab_config.schema.json",
+  "title": "OpticalBenchAndMtfLabConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Camera/CinemaLab/optical_bench_and_mtf_lab_config.json (source: OrraMetal/Engine/Camera/CinemaLab/OpticalBenchAndMtfLab.hpp:732)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "analyzer",
+    "schema_version",
+    "vintage_flaws"
+  ],
+  "properties": {
+    "analyzer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_coating_preset",
+        "design_wavelength_nm",
+        "include_diffraction_envelope",
+        "off_axis_field_angle_deg",
+        "psf_histogram_bins",
+        "pupil_grid_resolution"
+      ],
+      "properties": {
+        "default_coating_preset": {
+          "type": "string",
+          "minLength": 1,
+          "default": "broadband_ar_3layer_qhq"
+        },
+        "design_wavelength_nm": {
+          "type": "number",
+          "minimum": 400.0,
+          "maximum": 700.0,
+          "default": 550.0
+        },
+        "include_diffraction_envelope": {
+          "type": "boolean",
+          "default": true
+        },
+        "off_axis_field_angle_deg": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 35.0,
+          "default": 7.5
+        },
+        "psf_histogram_bins": {
+          "type": "integer",
+          "minimum": 32,
+          "maximum": 1024,
+          "x-orra-power-of-two": true,
+          "default": 128
+        },
+        "pupil_grid_resolution": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 65,
+          "default": 17
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "vintage_flaws": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aperture_asymmetry_angle_rad",
+        "aperture_blade_asymmetry",
+        "decenter_x_mm",
+        "decenter_y_mm",
+        "decentered_surface_index",
+        "internal_balsam_haze",
+        "micro_scratch_angle_rad",
+        "micro_scratch_flare",
+        "tilt_x_rad",
+        "tilt_y_rad"
+      ],
+      "properties": {
+        "aperture_asymmetry_angle_rad": {
+          "type": "number",
+          "minimum": -3.1415927,
+          "maximum": 3.1415927,
+          "default": 0.0
+        },
+        "aperture_blade_asymmetry": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "decenter_x_mm": {
+          "type": "number",
+          "minimum": -5.0,
+          "maximum": 5.0,
+          "default": 0.0
+        },
+        "decenter_y_mm": {
+          "type": "number",
+          "minimum": -5.0,
+          "maximum": 5.0,
+          "default": 0.0
+        },
+        "decentered_surface_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64,
+          "default": 0
+        },
+        "internal_balsam_haze": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "micro_scratch_angle_rad": {
+          "type": "number",
+          "minimum": -3.1415927,
+          "maximum": 3.1415927,
+          "default": 0.0
+        },
+        "micro_scratch_flare": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "tilt_x_rad": {
+          "type": "number",
+          "minimum": -0.2,
+          "maximum": 0.2,
+          "default": 0.0
+        },
+        "tilt_y_rad": {
+          "type": "number",
+          "minimum": -0.2,
+          "maximum": 0.2,
+          "default": 0.0
+        }
+      }
+    }
+  }
+}

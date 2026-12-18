@@ -1,5 +1,5 @@
-#include "Physics/Afterglow.hpp"
-#include "Physics/CarrierHistory.hpp"
+#include "Game/Physics/Afterglow.hpp"
+#include "Game/Physics/CarrierHistory.hpp"
 #include "Resources/Generated/Matter.hpp"
 #include <cstdio>
 namespace {

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "enable_visuals": true,
+  "enable_audio": false,
+  "enable_physics": false,
+  "enable_ai": false,
+  "enable_motion_and_bio": false,
+  "enable_world_and_weather": false,
+  "enable_cinema_and_automation": false,
+  "enable_frontier_render": false,
+  "enable_production_and_platform": false,
+  "auto_wire_shared_buses": true,
+  "default_fixed_dt_hz": 60.0,
+  "reset_frame_arena_each_tick": true
+}

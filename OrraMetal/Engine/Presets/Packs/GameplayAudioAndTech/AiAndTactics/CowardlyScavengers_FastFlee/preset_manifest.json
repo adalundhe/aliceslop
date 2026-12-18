@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AiAndTactics/CowardlyScavengers_FastFlee",
+  "category": "Packs",
+  "domain": "AiAndTactics",
+  "title": "Cowardly Scavengers — Low Morale & Rapid Panic Rout",
+  "summary": "Skittish looters & prey wildlife: brittle morale (0.52 rout / 0.78 rally thresholds, 0.55 fear rout), low 0.22 fear / 0.45 panic emotional stress triggers, explosive 8.5x crowd panic contagion with 2,200 threat-flee drive, and early 20% casualty squad retreat.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "ai",
+    "morale",
+    "flee",
+    "panic",
+    "scavengers",
+    "rout",
+    "crowd"
+  ],
+  "overridden_modules": [
+    "AI/Character/personality_and_emotion_config.json",
+    "AI/Frontier/gpu_massive_crowd_sim_config.json",
+    "AI/social_memory_config.json",
+    "AI/squad_director_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Creates believable scattering mobs and opportunistic ambushes that break immediately after losing a leader."
+  }
+}

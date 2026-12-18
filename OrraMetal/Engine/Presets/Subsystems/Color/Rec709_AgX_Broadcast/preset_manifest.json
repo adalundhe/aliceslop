@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Color/Rec709_AgX_Broadcast",
+  "category": "Subsystems",
+  "domain": "Color",
+  "title": "Rec.709 BT.1886 AgX Broadcast SDR",
+  "summary": "SDR Rec.709 BT.1886 (gamma 2.4) broadcast and web delivery pipeline using AgX highlight desaturation for smooth, Blender-consistent highlight roll-off without neon hue skews.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "rec709",
+    "agx",
+    "sdr",
+    "broadcast",
+    "bt1886"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Color/spectral_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "very low",
+    "memory_impact": "negligible",
+    "notes": "Matches standard sRGB/Rec.709 monitors and Blender AgX look-development review plates."
+  }
+}

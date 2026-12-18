@@ -1,6 +1,6 @@
 // Link like MewsTest against the regular City object and current assets.
 // Inspect the uploaded triangles before checking the separate world queries.
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

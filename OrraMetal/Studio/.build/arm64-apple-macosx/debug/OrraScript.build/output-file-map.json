@@ -1,0 +1,19 @@
+{
+  "": {
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraScript.build/primary.swiftdeps"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraScript/ScriptRunner.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraScript.build/ScriptRunner.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraScript.build/ScriptRunner.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraScript.build/ScriptRunner~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraScript.build/ScriptRunner.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraScript.build/ScriptRunner.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraScript/ScriptWorker.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraScript.build/ScriptWorker.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraScript.build/ScriptWorker.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraScript.build/ScriptWorker~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraScript.build/ScriptWorker.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraScript.build/ScriptWorker.dia"
+  }
+}

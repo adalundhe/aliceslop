@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/MonsoonDownpour_Saturated",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Monsoon Downpour Saturated Surface Regime",
+  "summary": "Tropical 115 mm/hr cloudburst (26 C, 99% RH, 22 m/s squalls): deep 26 mm Washburn capillary saturation, ultra-glossy 0.03 wet-film roughness floor, bold vertical runoff streaking, thick hydroplaning water sheen, lowered wet stone traction, and strong wet acoustic muting.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "monsoon",
+    "rain",
+    "wet",
+    "capillary",
+    "washburn",
+    "hydroplane"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/stratified_interior_config.json",
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Materials/material_traits_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json",
+    "Physics/Thermo/condensation_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (same substrate shader path, active wet film and runoff terms)",
+    "memory_impact": "negligible",
+    "notes": "Keep conditional on rainy/monsoon scenes or explicit wet test fixtures; stacks cleanly over LookDev lighting presets."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "people.rule",
+  "name": "When somebody steps in here",
+  "values": {
+    "maxFireCount": 1,
+    "conditions": [
+      {
+        "kind": "EnterVolume",
+        "volume": {
+          "shape": "Sphere",
+          "radiusCm": 150
+        }
+      }
+    ],
+    "actions": [
+      {
+        "kind": "FireScriptedSignal"
+      }
+    ]
+  }
+}

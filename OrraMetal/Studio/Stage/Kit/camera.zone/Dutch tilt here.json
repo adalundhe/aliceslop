@@ -1,0 +1,16 @@
+{
+  "kind": "camera.zone",
+  "name": "Dutch tilt here",
+  "values": {
+    "shape": "Sphere",
+    "radiusCm": 200,
+    "featherMarginCm": 100,
+    "overrides": [
+      {
+        "param": "DutchRollDeg",
+        "targetValue": 8,
+        "enabled": true
+      }
+    ]
+  }
+}

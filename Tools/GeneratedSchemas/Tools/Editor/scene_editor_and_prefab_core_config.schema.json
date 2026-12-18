@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Tools/Editor/scene_editor_and_prefab_core_config.schema.json",
+  "title": "SceneEditorAndPrefabCoreConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Tools/Editor/scene_editor_and_prefab_core_config.json (source: OrraMetal/Engine/Tools/Editor/SceneEditorAndPrefabCore.hpp:180)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "crdt",
+    "enabled",
+    "gizmo",
+    "id_pick",
+    "inspector",
+    "prefabs",
+    "schema_version",
+    "undo"
+  ],
+  "properties": {
+    "crdt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_clock_drift_ms",
+        "max_crdt_ops",
+        "max_crdt_peers"
+      ],
+      "properties": {
+        "max_clock_drift_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 60000
+        },
+        "max_crdt_ops": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 65536
+        },
+        "max_crdt_peers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        }
+      }
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "gizmo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "angle_snap_increment_deg",
+        "axis_hit_threshold_px",
+        "grid_snap_increment_m",
+        "max_scale_factor",
+        "min_scale_factor",
+        "scale_snap_increment",
+        "screen_radius_px",
+        "surface_normal_offset_m"
+      ],
+      "properties": {
+        "angle_snap_increment_deg": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 180.0,
+          "default": 15.0
+        },
+        "axis_hit_threshold_px": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 12.0
+        },
+        "grid_snap_increment_m": {
+          "type": "number",
+          "minimum": 0.0001,
+          "default": 0.25
+        },
+        "max_scale_factor": {
+          "type": "number",
+          "minimum": 0.0001,
+          "default": 10000.0
+        },
+        "min_scale_factor": {
+          "type": "number",
+          "minimum": 1e-05,
+          "maximum": 1.0,
+          "default": 0.001
+        },
+        "scale_snap_increment": {
+          "type": "number",
+          "minimum": 0.0001,
+          "default": 0.1
+        },
+        "screen_radius_px": {
+          "type": "number",
+          "minimum": 4.0,
+          "default": 90.0
+        },
+        "surface_normal_offset_m": {
+          "type": "number",
+          "minimum": -100000.0,
+          "maximum": 100000.0,
+          "default": 0.0
+        }
+      }
+    },
+    "id_pick": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_viewport_height",
+        "default_viewport_width",
+        "max_pick_primitives",
+        "max_vram_budget_bytes",
+        "pick_threadgroup_size"
+      ],
+      "properties": {
+        "default_viewport_height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "default": 1080
+        },
+        "default_viewport_width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "default": 1920
+        },
+        "max_pick_primitives": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 65536
+        },
+        "max_vram_budget_bytes": {
+          "type": "integer",
+          "minimum": 65536,
+          "default": 16777216
+        },
+        "pick_threadgroup_size": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 1024,
+          "x-orra-power-of-two": true,
+          "default": 64
+        }
+      }
+    },
+    "inspector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_hierarchy_depth",
+        "max_outliner_nodes",
+        "max_registered_properties",
+        "max_search_results"
+      ],
+      "properties": {
+        "max_hierarchy_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_outliner_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 65536
+        },
+        "max_registered_properties": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8192
+        },
+        "max_search_results": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        }
+      }
+    },
+    "prefabs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_overrides_per_node",
+        "max_prefab_nesting_depth",
+        "max_prefabs"
+      ],
+      "properties": {
+        "max_overrides_per_node": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2048
+        },
+        "max_prefab_nesting_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_prefabs": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16384
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "undo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "drag_coalesce_window_ms",
+        "max_edits_per_transaction",
+        "max_undo_depth"
+      ],
+      "properties": {
+        "drag_coalesce_window_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 350
+        },
+        "max_edits_per_transaction": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        },
+        "max_undo_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 512
+        }
+      }
+    }
+  }
+}

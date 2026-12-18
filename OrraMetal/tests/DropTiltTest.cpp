@@ -1,4 +1,4 @@
-#include "Lighting/CapOptics.h"
+#include "Game/Lighting/CapOptics.h"
 #include "Lighting/FrontGlass.hpp"
 #include <cstdio>
 #include <cassert>

@@ -1,0 +1,6 @@
+{
+  "sleep_ticks_required": 48,
+  "sleep_linear_threshold_mps": 0.016,
+  "restitution_threshold_mps": 0.4,
+  "penetration_slop_cm": 0.002
+}

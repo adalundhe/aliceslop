@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/API/visuals_and_materials_studio_config.schema.json",
+  "title": "VisualsAndMaterialsStudioConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/API/visuals_and_materials_studio_config.json (source: OrraMetal/Engine/API/VisualsAndMaterialsStudio.hpp:377)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "allow_unbounded_materials",
+    "default_camera_focal_mm",
+    "default_camera_fstop",
+    "default_day_of_year",
+    "default_display_target",
+    "default_edr_headroom",
+    "default_height",
+    "default_latitude_deg",
+    "default_solar_hour",
+    "default_tonemapper",
+    "default_width",
+    "initial_material_reserve",
+    "schema_version"
+  ],
+  "properties": {
+    "allow_unbounded_materials": {
+      "type": "boolean",
+      "default": true
+    },
+    "default_camera_focal_mm": {
+      "type": "number",
+      "minimum": 8.0,
+      "maximum": 1200.0,
+      "default": 50.0
+    },
+    "default_camera_fstop": {
+      "type": "number",
+      "minimum": 0.7,
+      "maximum": 64.0,
+      "default": 2.0
+    },
+    "default_day_of_year": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 366.0,
+      "default": 172.0
+    },
+    "default_display_target": {
+      "type": "string",
+      "minLength": 1,
+      "default": "apple_xdr_1600nit"
+    },
+    "default_edr_headroom": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 16.0,
+      "default": 4.0
+    },
+    "default_height": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 16384,
+      "default": 2160
+    },
+    "default_latitude_deg": {
+      "type": "number",
+      "minimum": -90.0,
+      "maximum": 90.0,
+      "default": 51.5
+    },
+    "default_solar_hour": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 24.0,
+      "default": 16.5
+    },
+    "default_tonemapper": {
+      "type": "string",
+      "minLength": 1,
+      "default": "agx"
+    },
+    "default_width": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 16384,
+      "default": 3840
+    },
+    "enable_area_ies_gobo_lights": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_exotic_materials": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_inverse_brdf_fitter": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_procedural_microstructure": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_stratified_interior": {
+      "type": "boolean",
+      "default": false
+    },
+    "initial_material_reserve": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 512
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

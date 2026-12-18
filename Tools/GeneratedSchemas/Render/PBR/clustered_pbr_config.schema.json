@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/PBR/clustered_pbr_config.schema.json",
+  "title": "ClusteredPbrConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/PBR/clustered_pbr_config.json (source: OrraMetal/Engine/Render/PBR/ClusteredPBR.hpp:32)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cluster_dim_x",
+    "cluster_dim_y",
+    "cluster_dim_z",
+    "far_plane_cm",
+    "max_lights",
+    "max_lights_per_cluster",
+    "near_plane_cm",
+    "schema_version",
+    "voxel_gi_span_cm"
+  ],
+  "properties": {
+    "cluster_dim_x": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 16
+    },
+    "cluster_dim_y": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 9
+    },
+    "cluster_dim_z": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 24
+    },
+    "far_plane_cm": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 100000000.0,
+      "default": 100000.0
+    },
+    "max_lights": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1024
+    },
+    "max_lights_per_cluster": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "near_plane_cm": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1000.0,
+      "default": 2.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "voxel_gi_span_cm": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 1000000.0,
+      "default": 4096.0
+    }
+  }
+}

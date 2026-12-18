@@ -1,10 +1,10 @@
 // Run from the project root with OrraMetal/{Cast,City,Procession,Mourners,Players,Deep}.cpp and -lz.
-#include "../Cast.hpp"
-#include "../City.hpp"
-#include "../Procession.hpp"
-#include "../Approach.hpp"
-#include "../Guidance.hpp"
-#include "WidowCueTest.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Procession.hpp"
+#include "Game/Characters/Locomotion/Approach.hpp"
+#include "Game/Characters/Locomotion/Guidance.hpp"
+#include "tests/WidowCueTest.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -514,7 +514,7 @@ void gallery( Cast& cast, City& city, const fs::path& path, std::set<std::string
 			simd_all( actor->pos.xy == centre.xy ) );
 	assert( actor->yaw == std::numbers::pi_v<float> && actor->count && actor->count % 3 == 0 &&
 			actor->start + actor->count <= cast.mesh.indices.size() );
-	names.insert( actor->name );
+	names.emplace( actor->name );
 	// The resting mesh faces west. Check its actual extent against the
 	// unobstructed floor between the organ, north wall and balcony rails.
 	V3 low{ 1e6f, 1e6f, 1e6f }, high = -low;
@@ -1241,7 +1241,7 @@ int main() {
 			assert( !cast.visible.empty() && !cast.status().empty() );
 			for ( const auto& a : cast.visible ) {
 				assert( a.count && a.count % 3 == 0 && a.start + a.count <= cast.mesh.indices.size() );
-				names.insert( a.name );
+				names.emplace( a.name );
 			}
 			if ( i == 0 ) {
 				auto collided = cast.collide( p, p + V3{ 800, 0, 0 }, 20 );
@@ -1262,6 +1262,22 @@ int main() {
 		const auto digest = cast.digest();
 		cast.save( progress.string() );
 		assert( !cast.dirty() && cast.digest() == digest );
+		if ( i == Cast::provost ) {
+			auto historic = readFile( progress );
+			auto shortened = temp.path / "shortened.orcp";
+			for ( uint64_t micros : { 59'999'999ull, 60'000'000ull } ) {
+				writeWord( historic, 8, micros );
+				fixChecksum( historic );
+				writeFile( shortened, historic );
+				if ( micros < 60'000'000 )
+					reject( [&] { cast.restore( shortened.string() ); } );
+				else {
+					cast.restore( shortened.string() );
+					assert( cast.cleared( Cast::provost ) && cast.activeSeconds() == 60 );
+				}
+			}
+			cast.restore( progress.string() );
+		}
 		// Retain the first inode. In-place overwrites would change it too.
 		if ( i == 0 )
 			fs::create_hard_link( progress, first );

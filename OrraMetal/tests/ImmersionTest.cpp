@@ -1,5 +1,5 @@
-#include "Environment/Immersion.hpp"
-#include "../../Art/Foundry/Riverworks/Sections.hpp"
+#include "Game/Environment/Immersion.hpp"
+#include "Foundry/Riverworks/Sections.hpp"
 
 using namespace orra::environment::immersion;
 static double error( double x, double y ) {

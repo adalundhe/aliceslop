@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "max_affordances": 4096,
+  "shock_avoidance_priority": 3.2,
+  "fire_avoidance_priority": 3.0,
+  "beam_collapse_priority": 2.8,
+  "rubble_kick_priority": 2.2
+}

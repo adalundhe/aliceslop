@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "base_step_cm": 150.0,
+  "height_origin_cm": [
+    -409600.0,
+    -409600.0
+  ],
+  "height_span_cm": [
+    819200.0,
+    819200.0
+  ],
+  "micro_fade_start_cm": 6000.0,
+  "micro_fade_end_cm": 18000.0,
+  "max_shadow_dist_cm": 800000.0,
+  "max_shadow_steps": 192
+}

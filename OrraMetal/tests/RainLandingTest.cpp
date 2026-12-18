@@ -1,4 +1,4 @@
-#include "Physics/SurfaceWake.hpp"
+#include "Game/Physics/SurfaceWake.hpp"
 #include <cstdio>
 
 using namespace orra;

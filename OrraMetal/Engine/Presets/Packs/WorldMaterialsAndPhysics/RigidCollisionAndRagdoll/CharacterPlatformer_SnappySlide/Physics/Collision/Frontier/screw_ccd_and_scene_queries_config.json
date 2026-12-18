@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "default_max_slide_iterations": 12,
+  "character_skin_width_cm": 0.15,
+  "max_walkable_slope_deg": 54.0,
+  "max_step_up_height_cm": 36.0,
+  "max_step_down_snap_cm": 38.0,
+  "min_step_forward_clearance_cm": 0.6,
+  "crease_dot_threshold": 0.996,
+  "squeeze_tolerance_cm": 0.02,
+  "default_max_query_hits": 96
+}

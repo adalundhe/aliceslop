@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "stylization_presets": {
+    "realism_default": {
+      "hitstop_scale": 1.85,
+      "impulse_exaggeration": 1.5,
+      "parry_spark_yield": 2.2,
+      "parry_arc_shockwave": 1.9,
+      "stagger_arc_scale": 1.55,
+      "recoil_exaggeration": 1.5,
+      "camera_shake_scale": 1.65
+    },
+    "cinematic_action": {
+      "hitstop_scale": 2.4,
+      "impulse_exaggeration": 1.85,
+      "parry_spark_yield": 2.8,
+      "parry_arc_shockwave": 2.4,
+      "camera_shake_scale": 2.0
+    }
+  }
+}

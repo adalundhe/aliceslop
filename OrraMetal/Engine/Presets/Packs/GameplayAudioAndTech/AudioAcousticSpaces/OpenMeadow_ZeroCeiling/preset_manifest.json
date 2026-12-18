@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/OpenMeadow_ZeroCeiling",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "Open Meadow — Zero-Ceiling Free-Field Exterior",
+  "summary": "Unobstructed open-sky acoustics: 0.9999 sky absorption (zero overhead reflection), minimal 2-bounce ground/cliff slapback up to 220 m, 0.88 absorption & 0.05 wet mix, short 0.5 s dry IR, and wide-open free-field distance attenuation.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "acoustics",
+    "outdoor",
+    "meadow",
+    "free-field",
+    "open-world"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/hardware_rt_acoustics_config.json",
+    "Audio/Frontier/partitioned_convolution_and_vocal_synth_config.json",
+    "Audio/acoustic_propagation_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low (2-bounce rays & 96-partition short IR)",
+    "gpu_impact": "low (2,048 open-sky RT rays)",
+    "memory_impact": "very low (~2 MiB)",
+    "notes": "Eliminates indoor boxiness in outdoor fields while still catching distant hillside echoes."
+  }
+}

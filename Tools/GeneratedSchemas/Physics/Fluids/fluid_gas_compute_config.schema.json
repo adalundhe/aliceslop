@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Fluids/fluid_gas_compute_config.schema.json",
+  "title": "FluidGasComputeConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Fluids/fluid_gas_compute_config.json (source: OrraMetal/Engine/Physics/Fluids/FluidGasCompute.hpp:350)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "air_baroclinic_scale",
+    "air_buoyancy_beta",
+    "air_dt_s",
+    "air_dx_m",
+    "air_scalar_damping",
+    "air_smoke_weight",
+    "air_sor_omega",
+    "air_velocity_damping",
+    "air_vorticity_eps",
+    "particle_drag_coeff",
+    "particle_restitution",
+    "schema_version",
+    "swe_dt_s",
+    "swe_dx_m",
+    "swe_foam_decay_per_s",
+    "swe_splash_emit_threshold",
+    "swe_viscosity_m2_s",
+    "swe_vorticity_eps",
+    "swe_wake_depth_tol_m",
+    "swe_wake_speed_tol_mps",
+    "xpbd_air_drag_coeff",
+    "xpbd_damping"
+  ],
+  "properties": {
+    "air_baroclinic_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.12
+    },
+    "air_buoyancy_beta": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.035
+    },
+    "air_dt_s": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.25,
+      "default": 0.033333335
+    },
+    "air_dx_m": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 50.0,
+      "default": 0.5
+    },
+    "air_scalar_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.03
+    },
+    "air_smoke_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.02
+    },
+    "air_sor_omega": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.99,
+      "default": 1.65
+    },
+    "air_velocity_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.05
+    },
+    "air_vorticity_eps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.25
+    },
+    "particle_drag_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.45
+    },
+    "particle_restitution": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.25
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "swe_dt_s": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.25,
+      "default": 0.016666668
+    },
+    "swe_dx_m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 50.0,
+      "default": 0.25
+    },
+    "swe_foam_decay_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 0.45
+    },
+    "swe_splash_emit_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 1.2
+    },
+    "swe_viscosity_m2_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1e-06
+    },
+    "swe_vorticity_eps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.15
+    },
+    "swe_wake_depth_tol_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0005
+    },
+    "swe_wake_speed_tol_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.01
+    },
+    "xpbd_air_drag_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.35
+    },
+    "xpbd_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.985
+    }
+  }
+}

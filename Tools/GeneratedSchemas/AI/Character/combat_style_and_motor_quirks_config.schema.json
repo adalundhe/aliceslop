@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Character/combat_style_and_motor_quirks_config.schema.json",
+  "title": "CombatStyleAndMotorQuirksConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Character/combat_style_and_motor_quirks_config.json (source: OrraMetal/Engine/AI/Character/CombatStyleAndMotorQuirks.hpp:95)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "arrogant_humble_parry_streak",
+    "base_aim_jitter_rad",
+    "berserker_wound_tempo_boost",
+    "cognitive_load_latency_penalty_ms",
+    "darkness_latency_penalty_ms",
+    "default_base_reaction_ms",
+    "default_style_variation_radius",
+    "fatigue_aim_jitter_rad",
+    "fatigue_latency_penalty_ms",
+    "hesitation_base_prob",
+    "hesitation_dominance_bonus",
+    "hesitation_feint_bonus",
+    "max_aim_jitter_rad",
+    "max_npcs",
+    "min_human_reaction_ms",
+    "parallel_min_npcs",
+    "reaction_log_normal_sigma",
+    "respect_decay_rate",
+    "respect_gain_on_parried",
+    "schema_version",
+    "stress_aim_jitter_rad",
+    "stress_extra_latency_scale_ms",
+    "stress_latency_penalty_ms",
+    "surprise_latency_penalty_ms",
+    "timid_disengage_tilt_threshold",
+    "ue_reference_bytes_per_fighter",
+    "whiff_recovery_decay_rate",
+    "whiff_recovery_latency_penalty_ms"
+  ],
+  "properties": {
+    "arrogant_humble_parry_streak": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2
+    },
+    "base_aim_jitter_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.012
+    },
+    "berserker_wound_tempo_boost": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.28
+    },
+    "cognitive_load_latency_penalty_ms": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 70.0
+    },
+    "darkness_latency_penalty_ms": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 65.0
+    },
+    "default_base_reaction_ms": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 600.0,
+      "default": 235.0
+    },
+    "default_style_variation_radius": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.15
+    },
+    "fatigue_aim_jitter_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.045
+    },
+    "fatigue_latency_penalty_ms": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 80.0
+    },
+    "hesitation_base_prob": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.9,
+      "default": 0.06
+    },
+    "hesitation_dominance_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.25
+    },
+    "hesitation_feint_bonus": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.42
+    },
+    "max_aim_jitter_rad": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.5,
+      "default": 0.28
+    },
+    "max_npcs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4096
+    },
+    "min_human_reaction_ms": {
+      "type": "number",
+      "minimum": 80.0,
+      "maximum": 500.0,
+      "default": 160.0
+    },
+    "parallel_min_npcs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "reaction_log_normal_sigma": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.75,
+      "default": 0.16
+    },
+    "respect_decay_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.04
+    },
+    "respect_gain_on_parried": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.36
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "stress_aim_jitter_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.085
+    },
+    "stress_extra_latency_scale_ms": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 35.0
+    },
+    "stress_latency_penalty_ms": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 55.0
+    },
+    "surprise_latency_penalty_ms": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 95.0
+    },
+    "timid_disengage_tilt_threshold": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": -0.05,
+      "default": -0.55
+    },
+    "ue_reference_bytes_per_fighter": {
+      "type": "integer",
+      "minimum": 64,
+      "default": 4096
+    },
+    "whiff_recovery_decay_rate": {
+      "type": "number",
+      "minimum": 0.05,
+      "default": 1.8
+    },
+    "whiff_recovery_latency_penalty_ms": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 90.0
+    }
+  }
+}

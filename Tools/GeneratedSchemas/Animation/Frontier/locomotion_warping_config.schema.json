@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Animation/Frontier/locomotion_warping_config.schema.json",
+  "title": "LocomotionWarpingConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Animation/Frontier/locomotion_warping_config.json (source: OrraMetal/Engine/Animation/Frontier/LocomotionWarping.hpp:70)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "backward_flip_threshold_deg",
+    "foot_plant_height_cm",
+    "foot_plant_speed_cm_s",
+    "foot_release_height_cm",
+    "foot_release_speed_cm_s",
+    "lock_blend_in_sec",
+    "max_leg_extension_ratio",
+    "max_orientation_warp_deg",
+    "max_pelvis_drop_cm",
+    "max_spine_chain_bones",
+    "max_stride_scale",
+    "min_stride_scale",
+    "pelvis_warp_ratio",
+    "schema_version",
+    "soft_stretch_start_ratio",
+    "spine_counter_rotation_ratio",
+    "unlock_blend_out_sec"
+  ],
+  "properties": {
+    "backward_flip_threshold_deg": {
+      "type": "number",
+      "minimum": 60.0,
+      "maximum": 179.0,
+      "default": 105.0
+    },
+    "foot_plant_height_cm": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 500.0,
+      "default": 3.5
+    },
+    "foot_plant_speed_cm_s": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5000.0,
+      "default": 28.0
+    },
+    "foot_release_height_cm": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 1000.0,
+      "default": 7.0
+    },
+    "foot_release_speed_cm_s": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10000.0,
+      "default": 55.0
+    },
+    "lock_blend_in_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.03
+    },
+    "max_leg_extension_ratio": {
+      "type": "number",
+      "minimum": 0.7,
+      "maximum": 0.9999,
+      "default": 0.996
+    },
+    "max_orientation_warp_deg": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 179.0,
+      "default": 65.0
+    },
+    "max_pelvis_drop_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 22.0
+    },
+    "max_spine_chain_bones": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 16
+    },
+    "max_stride_scale": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "default": 1.6
+    },
+    "min_stride_scale": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.3
+    },
+    "pelvis_warp_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.9
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "soft_stretch_start_ratio": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.999,
+      "default": 0.96
+    },
+    "spine_counter_rotation_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1.0
+    },
+    "unlock_blend_out_sec": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 5.0,
+      "default": 0.08
+    }
+  }
+}

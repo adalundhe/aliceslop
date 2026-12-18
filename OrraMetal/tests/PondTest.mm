@@ -1,8 +1,8 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Shared.h"
-#include "Physics/StreetFilm.h"
-#include "Lighting/Weather/Pond.h"
+#include "Game/Runtime/Shared.h"
+#include "Game/Physics/StreetFilm.h"
+#include "Game/Lighting/Weather/Pond.h"
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -74,9 +74,10 @@ int trial( float exposedMm ) {
 	NSError* error = nil;
 	NSMutableString* source = [NSMutableString string];
 	for ( NSString* part in @[
-			  @"Shared.h", @"Graph/Generated/GroundFilm.metal", @"Lighting/Weather/Shelter.h", @"StreetBed.h",
-			  @"Paving.metal", @"Physics/StreetFilm.h", @"Lighting/Weather/Pond.h",
-			  @"Lighting/Weather/Deposit.metal"
+			  @"Game/Runtime/Shared.h", @"Game/Graphs/Generated/GroundFilm.metal",
+			  @"Game/Lighting/Weather/Shelter.h", @"Game/City/StreetBed.h", @"Game/City/Paving.metal",
+			  @"Game/Physics/StreetFilm.h", @"Game/Lighting/Weather/Pond.h",
+			  @"Game/Lighting/Weather/Deposit.metal"
 		  ] ) {
 		auto text = [NSString stringWithContentsOfFile:[@"OrraMetal/" stringByAppendingString:part]
 											  encoding:NSUTF8StringEncoding

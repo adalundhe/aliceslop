@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_bone_influences": 12,
+  "wrinkle_compress_range": 0.14,
+  "wrinkle_stretch_range": 0.18,
+  "enable_edge_strain_wrinkles": true
+}

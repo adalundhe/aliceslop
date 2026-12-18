@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "velocity_iterations": 12,
+  "max_worker_threads": 1,
+  "enable_parallel": false,
+  "enable_warm_start": true,
+  "enable_sleeping": true
+}

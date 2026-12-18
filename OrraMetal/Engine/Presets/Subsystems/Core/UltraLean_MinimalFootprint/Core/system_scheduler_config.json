@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "input_combat_hz": 60,
+  "rigid_physics_hz": 60,
+  "rigid_physics_substeps": 1,
+  "animation_ik_hz": 60,
+  "fluid_pavement_hz": 30,
+  "gas_atmosphere_hz": 15,
+  "ai_htn_planning_hz": 10,
+  "procedural_streaming_hz": 10,
+  "weather_clouds_hz": 5,
+  "default_max_catch_up_steps": 2
+}

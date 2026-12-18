@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Combat/Ballistics/explosions_and_fragmentation_config.schema.json",
+  "title": "ExplosionsAndFragmentationConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Combat/Ballistics/explosions_and_fragmentation_config.json (source: OrraMetal/Engine/Combat/Ballistics/ExplosionsAndFragmentation.hpp:55)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ambient_pressure_pa",
+    "ambient_speed_of_sound_mps",
+    "ammo_cookoff_temp_k",
+    "default_blast_wave_lifetime_sec",
+    "default_casing_density_kg_m3",
+    "enable_cratering",
+    "enable_field_bus_blast_injection",
+    "enable_field_bus_illuminant_flash",
+    "enable_field_bus_thermal_coupling",
+    "enable_fuel_slick_ignition",
+    "enable_mott_shrapnel_spawning",
+    "enable_sympathetic_cookoff",
+    "fuel_pool_ignition_flux_wm2",
+    "max_active_explosions",
+    "max_cookoff_chain_depth",
+    "max_pressure_impulses_per_detonation",
+    "max_registered_hazards",
+    "max_shrapnel_per_detonation",
+    "mott_constant_b",
+    "schema_version",
+    "sympathetic_overpressure_threshold_pa",
+    "underwater_sound_speed_mps"
+  ],
+  "properties": {
+    "ambient_pressure_pa": {
+      "type": "number",
+      "minimum": 20000.0,
+      "maximum": 120000.0,
+      "default": 101325.0
+    },
+    "ambient_speed_of_sound_mps": {
+      "type": "number",
+      "minimum": 150.0,
+      "maximum": 500.0,
+      "default": 340.29
+    },
+    "ammo_cookoff_temp_k": {
+      "type": "number",
+      "minimum": 350.0,
+      "maximum": 900.0,
+      "default": 495.0
+    },
+    "default_blast_wave_lifetime_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 30.0,
+      "default": 3.0
+    },
+    "default_casing_density_kg_m3": {
+      "type": "number",
+      "minimum": 500.0,
+      "maximum": 20000.0,
+      "default": 7850.0
+    },
+    "enable_cratering": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_field_bus_blast_injection": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_field_bus_illuminant_flash": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_field_bus_thermal_coupling": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_fuel_slick_ignition": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_mott_shrapnel_spawning": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_sympathetic_cookoff": {
+      "type": "boolean",
+      "default": true
+    },
+    "fuel_pool_ignition_flux_wm2": {
+      "type": "number",
+      "minimum": 1000.0,
+      "maximum": 10000000.0,
+      "default": 22000.0
+    },
+    "max_active_explosions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384,
+      "default": 256
+    },
+    "max_cookoff_chain_depth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "default": 8
+    },
+    "max_pressure_impulses_per_detonation": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 128,
+      "default": 16
+    },
+    "max_registered_hazards": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32768,
+      "default": 512
+    },
+    "max_shrapnel_per_detonation": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 262144,
+      "default": 16384
+    },
+    "mott_constant_b": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 0.5,
+      "default": 0.056
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sympathetic_overpressure_threshold_pa": {
+      "type": "number",
+      "minimum": 10000.0,
+      "maximum": 50000000.0,
+      "default": 350000.0
+    },
+    "underwater_sound_speed_mps": {
+      "type": "number",
+      "minimum": 1000.0,
+      "maximum": 2000.0,
+      "default": 1482.0
+    }
+  }
+}

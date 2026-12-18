@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Deformation/MultiScale/surface_dent_gouge_config.schema.json",
+  "title": "SurfaceDentGougeConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Deformation/MultiScale/surface_dent_gouge_config.json (source: OrraMetal/Engine/Physics/Deformation/MultiScale/SurfaceDentGouge.hpp:36)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cpu_parallel_chunk",
+    "default_rim_width_scale",
+    "max_dent_depth_mm",
+    "max_stamps_per_object",
+    "max_stress_concentration_kt",
+    "max_tracked_objects",
+    "plastic_strain_depth_ref_mm",
+    "schema_version",
+    "steel_hardness_mpa",
+    "steel_rim_ratio",
+    "stone_hardness_mpa",
+    "stone_rim_ratio",
+    "timber_hardness_mpa",
+    "timber_rim_ratio",
+    "tissue_hardness_mpa",
+    "tissue_rim_ratio"
+  ],
+  "properties": {
+    "cpu_parallel_chunk": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "default": 128
+    },
+    "default_rim_width_scale": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 3.0,
+      "default": 0.65
+    },
+    "max_dent_depth_mm": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "default": 120.0
+    },
+    "max_stamps_per_object": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "max_stress_concentration_kt": {
+      "type": "number",
+      "minimum": 1.5,
+      "maximum": 100.0,
+      "default": 24.0
+    },
+    "max_tracked_objects": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16384,
+      "default": 512
+    },
+    "plastic_strain_depth_ref_mm": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 100.0,
+      "default": 8.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "steel_hardness_mpa": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 20000.0,
+      "default": 1800.0
+    },
+    "steel_rim_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.55
+    },
+    "stone_hardness_mpa": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 10000.0,
+      "default": 420.0
+    },
+    "stone_rim_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.08
+    },
+    "timber_hardness_mpa": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 5000.0,
+      "default": 65.0
+    },
+    "timber_rim_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.28
+    },
+    "tissue_hardness_mpa": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 500.0,
+      "default": 2.5
+    },
+    "tissue_rim_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.42
+    }
+  }
+}

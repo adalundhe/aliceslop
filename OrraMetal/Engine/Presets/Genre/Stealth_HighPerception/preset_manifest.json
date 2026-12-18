@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Genre/Stealth_HighPerception",
+  "category": "Genre",
+  "title": "Systemic Stealth \u2014 High-Fidelity Senses & Acoustics",
+  "summary": "Deep infiltration & systemic stealth tuning: 3x line-of-sight budgets, heightened backlit silhouette & crouch contrast mechanics, multi-modal Bayesian sensory fusion, 5-bounce acoustic portal propagation, and persistent NPC social memory.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "genre",
+    "stealth",
+    "perception",
+    "acoustics",
+    "ai-senses",
+    "systemic"
+  ],
+  "target_hardware": "All Apple Silicon Macs",
+  "memory_budget_note": "+24 MiB for expanded 8-belief sensory cortex, 32-event social memory, and 48 physical audio voices.",
+  "frame_budget_note": "+0.9 ms CPU for 192 LOS probes/tick and 96-ray acoustic diffraction propagation.",
+  "overridden_modules": [
+    "AI/Senses/hearing_sense_config.json",
+    "AI/Senses/sensory_cortex_config.json",
+    "AI/Senses/sight_sense_config.json",
+    "AI/pacing_and_response_config.json",
+    "AI/perception_config.json",
+    "AI/social_memory_config.json",
+    "Audio/acoustic_propagation_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ]
+}

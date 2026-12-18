@@ -1,6 +1,6 @@
-#include "City.hpp"
-#include "Visibility/RenderTiles.hpp"
-#include "Visibility/Skyline.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Visibility/RenderTiles.hpp"
+#include "Game/Visibility/Skyline.hpp"
 #include <cassert>
 #include <chrono>
 #include <cstdio>

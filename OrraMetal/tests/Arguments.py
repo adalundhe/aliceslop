@@ -1,5 +1,7 @@
 """Reject invalid launches before loading Metal or opening a live save."""
 
+import os
+import re
 from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
@@ -137,9 +139,13 @@ with TemporaryDirectory() as scratch:
     save.write_bytes(b"player")
     movie.write_bytes(b"previous")
     (Path(scratch) / "occupied.ortp").write_bytes(b"preserve")
+    # Keep the disposable save root independent of the required session settings.
+    env = dict(os.environ, ORRA_CONFIG_ROOT=str(Path(__file__).resolve().parents[1]))
     for options in cases:
-        result = run([engine, *options], cwd=scratch, capture_output=True, timeout=5)
-        assert result.returncode == 1 and result.stderr.startswith(b"Saint Orra:"), (options, result)
+        result = run([engine, *options], cwd=scratch, env=env, capture_output=True, timeout=5)
+        assert result.returncode == 1 and re.fullmatch(
+            rb"Worker team [0-9]+ threads, barrier spin [0-9]+ us, task scheduler [0-9]+ threads\n"
+            rb"Saint Orra: [^\n]+\n", result.stderr), (options, result)
         assert b"Metal" not in result.stderr, (options, result)
         if "--bake" in options and "dynamic" in options:
             assert b"A named bake requires hybrid lighting" in result.stderr, (options, result)

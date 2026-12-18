@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Surface.orr  387ec6017708afe96dd067dec60e2796af1293c964fcb0f2266d9ab01f2a22f0
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Surface {
 struct Data {
     Uuid substance;

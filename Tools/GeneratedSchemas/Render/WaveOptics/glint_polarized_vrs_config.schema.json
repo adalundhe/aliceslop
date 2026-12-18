@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/WaveOptics/glint_polarized_vrs_config.schema.json",
+  "title": "GlintPolarizedVrsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/WaveOptics/glint_polarized_vrs_config.json (source: OrraMetal/Engine/Render/WaveOptics/GlintPolarizedVrs.hpp:67)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "glint_anisotropy",
+    "glint_base_roughness",
+    "glint_density_per_uv",
+    "glint_max_lod_levels",
+    "glint_micro_roughness",
+    "lens_f_stop",
+    "lens_focal_length_mm",
+    "lens_focus_distance_cm",
+    "lens_sensor_height_mm",
+    "polarizer_angle_deg",
+    "polarizer_enabled",
+    "polarizer_max_transmittance",
+    "polarizer_min_transmittance",
+    "rayleigh_turbidity_depol",
+    "rt_height",
+    "rt_max_bounces",
+    "rt_max_ray_distance_cm",
+    "rt_ray_bias_cm",
+    "rt_restir_spatial_neighbors",
+    "rt_restir_spatial_radius_px",
+    "rt_restir_temporal_m_clamp",
+    "rt_specular_roughness_cutoff",
+    "rt_width",
+    "schema_version",
+    "screen_height",
+    "screen_width",
+    "vrs_coc_2x_threshold_px",
+    "vrs_coc_4x_threshold_px",
+    "vrs_enable_metal_rate_map",
+    "vrs_motion_2x_threshold_px",
+    "vrs_motion_4x_threshold_px",
+    "vrs_tile_size_px",
+    "water_ior"
+  ],
+  "properties": {
+    "glint_anisotropy": {
+      "type": "number",
+      "minimum": -0.95,
+      "maximum": 0.95,
+      "default": 0.0
+    },
+    "glint_base_roughness": {
+      "type": "number",
+      "maximum": 1.0,
+      "default": 0.28
+    },
+    "glint_density_per_uv": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 16384.0,
+      "default": 256.0
+    },
+    "glint_max_lod_levels": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20,
+      "default": 12
+    },
+    "glint_micro_roughness": {
+      "type": "number",
+      "maximum": 0.5,
+      "default": 0.035
+    },
+    "lens_f_stop": {
+      "type": "number",
+      "minimum": 0.95,
+      "maximum": 32.0,
+      "default": 1.4
+    },
+    "lens_focal_length_mm": {
+      "type": "number",
+      "minimum": 12.0,
+      "maximum": 600.0,
+      "default": 85.0
+    },
+    "lens_focus_distance_cm": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 50000.0,
+      "default": 250.0
+    },
+    "lens_sensor_height_mm": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 70.0,
+      "default": 24.0
+    },
+    "polarizer_angle_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 360.0,
+      "default": 90.0
+    },
+    "polarizer_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "polarizer_max_transmittance": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 1.0
+    },
+    "polarizer_min_transmittance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.001
+    },
+    "rayleigh_turbidity_depol": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.96
+    },
+    "rt_height": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 2160,
+      "default": 360
+    },
+    "rt_max_bounces": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "default": 3
+    },
+    "rt_max_ray_distance_cm": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 500000.0,
+      "default": 50000.0
+    },
+    "rt_ray_bias_cm": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10.0,
+      "default": 0.25
+    },
+    "rt_restir_spatial_neighbors": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 4
+    },
+    "rt_restir_spatial_radius_px": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 64.0,
+      "default": 12.0
+    },
+    "rt_restir_temporal_m_clamp": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 16
+    },
+    "rt_specular_roughness_cutoff": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "rt_width": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 3840,
+      "default": 640
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "screen_height": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 2160,
+      "default": 720
+    },
+    "screen_width": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 3840,
+      "default": 1280
+    },
+    "vrs_coc_2x_threshold_px": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 64.0,
+      "default": 4.0
+    },
+    "vrs_coc_4x_threshold_px": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 128.0,
+      "default": 8.0
+    },
+    "vrs_enable_metal_rate_map": {
+      "type": "boolean",
+      "default": true
+    },
+    "vrs_motion_2x_threshold_px": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 128.0,
+      "default": 6.0
+    },
+    "vrs_motion_4x_threshold_px": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 256.0,
+      "default": 14.0
+    },
+    "vrs_tile_size_px": {
+      "type": "integer",
+      "default": 16
+    },
+    "water_ior": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 3.0,
+      "default": 1.333
+    }
+  }
+}

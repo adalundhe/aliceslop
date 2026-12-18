@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "ring_capacity_frames": 480,
+  "audit_min_parry_frames": 4,
+  "audit_max_safe_warp_stretch": 1.3
+}

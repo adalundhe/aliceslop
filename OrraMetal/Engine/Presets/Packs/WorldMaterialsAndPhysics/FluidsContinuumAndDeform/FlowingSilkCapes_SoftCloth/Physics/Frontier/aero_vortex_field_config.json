@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "sword_shed_circulation_coeff": 0.78,
+  "body_shed_circulation_coeff": 0.52,
+  "curl_noise_amplitude_mps": 0.65,
+  "stylize_vortex_gain": 1.35
+}

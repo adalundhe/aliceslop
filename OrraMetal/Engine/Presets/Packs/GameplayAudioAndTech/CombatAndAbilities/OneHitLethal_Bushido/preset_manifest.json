@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CombatAndAbilities/OneHitLethal_Bushido",
+  "category": "Packs",
+  "domain": "CombatAndAbilities",
+  "title": "One-Hit Lethal — Bushido Steel Realism",
+  "summary": "Razor-thin lethal swordplay where clean cuts kill instantly: 42 J lethal trauma threshold, 3.25x global damage, amplified head/neck/chest hit zones, tight 48 ms deflects, 55-posture guard fragility, and 16-substep 120 Hz swept blade tracing.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "combat",
+    "lethal",
+    "bushido",
+    "realism",
+    "swordplay",
+    "one-hit",
+    "high-stakes"
+  ],
+  "overridden_modules": [
+    "Combat/action_timeline_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/part_break_system_config.json",
+    "Combat/posture_and_clash_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (+0.3 ms for 16-substep blade sweeps at 120 Hz)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Mistimed guards collapse immediately; pair with ParryFocused_SekiroDuel only if you want wider deflect timing."
+  }
+}

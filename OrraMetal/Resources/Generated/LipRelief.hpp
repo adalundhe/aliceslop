@@ -1,6 +1,6 @@
 #pragma once
 // Compiled LipRelief.orr  822c056309ca4fc2ff33a06dced23b08d9e89d539aec530ebb160b5ed208cbc7
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::LipRelief {
 struct Data {
     float startMm;

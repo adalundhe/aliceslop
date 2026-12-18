@@ -1,6 +1,6 @@
 #pragma once
 // Compiled NellPalm.orr  35bf3be27f3d96e8a7972da780c2e2965b4e91f4e3d86f1a699f913c92519d0a
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::NellPalm {
 struct Data {

@@ -1,7 +1,7 @@
 // Standalone C++20 fixture. Run from a checkout with its actual OSS1
 // or give the path as argv[1]. No film, save files or GPU required.
-#include "CourtRig.hpp"
-#include "CourtSurface.hpp"
+#include "Game/Enemies/CourtRig.hpp"
+#include "Game/Enemies/CourtSurface.hpp"
 #include <cstdio>
 #include <limits>
 #include <source_location>

@@ -1,6 +1,6 @@
 // The separating axes and articulated envelope checks follow HabitatTest.
 // Street birds have the larger 290 cm flight clearance.
-#include "DovePose.hpp"
+#include "Game/Wildlife/DovePose.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -172,7 +172,7 @@ void admission( City& city ) {
 	}
 	// Exercise the cold slot on the same wet frame. This previously
 	// resident bird must resume at its earlier station, then launch.
-	const V3 edge{ City::block + Flock::offsetX, 0, 0 }, step{ 1, 0, 0 };
+	const V3 edge{ City::block + flock.settings.territoryOffsetXCm, 0, 0 }, step{ 1, 0, 0 };
 	city.stream( edge );
 	retained.locate( copy, city, edge + step );
 	assert( !copy.alive( owners[1] ) );
@@ -231,7 +231,7 @@ void approach( City& city, bool wet, float y, float speed, const Mesh& mesh, siz
 				continue;
 			launch = true;
 			assert( b.age == 0 && b.to == East && b.from == anchor.from );
-			assert( b.duration >= Dove::climb + Dove::descent );
+			assert( b.duration >= unsigned( b.settings.climbTicks + b.settings.descentTicks ) );
 			assert( b.yaw() == before.yaw() && simd_all( b.root() == before.root() ) );
 			std::printf( "Wet %d Y %.2f speed %.1f bird %u launch at X %.2f range %.2f cm\n", int( wet ), y,
 						 speed, b.id, feet.x, distance );

@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Awning.orr  336194fe0a0112afd019d700f52c540c0796262d47048a30d802c5215a14fe07
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::Awning {
 struct Data {

@@ -1,6 +1,6 @@
-#include "Physics/Fluid.hpp"
-#include "Physics/Members.hpp"
-#include "Physics/Rigid.hpp"
+#include "Game/Physics/Fluid.hpp"
+#include "Game/Physics/Members.hpp"
+#include "Game/Physics/Rigid.hpp"
 #include <cstdio>
 #include <memory>
 namespace {

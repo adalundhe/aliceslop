@@ -1,6 +1,6 @@
 #pragma once
 // Compiled StreetVault.orr  1ede36b6ea502a5a2a662138df85c2bd2b15fa3d0d9deba2ad799950eb12b399
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::StreetVault {
 struct Data {
     float chamberAreaM2;

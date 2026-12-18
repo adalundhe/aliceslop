@@ -1,9 +1,9 @@
 // Verify the same sparse arrays, simulation state and rendered histories.
 // No fixtures are substituted for the full head or for the wet margins.
-#include "Observe.hpp"
-#include "Nell.hpp"
-#include "FacialContact.hpp"
-#include "Tape.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Characters/Nell/FacialContact.hpp"
+#include "Game/City/Tape.hpp"
 #include <array>
 #include <cmath>
 #include <cstdio>
@@ -100,8 +100,8 @@ Perception event( int frame ) {
 	}
 	return cue;
 }
-#include "LipContactTest.inl"
-#include "LabialWitness.inl"
+#include "tests/LipContactTest.inl"
+#include "tests/LabialWitness.inl"
 void run() {
 	Nell nell;
 	nell.load();

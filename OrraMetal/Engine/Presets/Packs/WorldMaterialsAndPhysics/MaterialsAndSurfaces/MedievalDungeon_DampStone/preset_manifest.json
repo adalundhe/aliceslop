@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/MedievalDungeon_DampStone",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Medieval Dungeon Seeping Damp Masonry",
+  "summary": "Subterranean vaulted crypts and catacombs (7 C, 91% RH, 0.4 m/s drafts): pronounced groundwater seepage streaks, shade-tolerant crypt moss, heavy 280 um iron-grate rust, torch soot staining, deep porous stone darkening (power 1.85), slick damp flagstones (0.39 friction), and preserved stone acoustic resonance.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "dungeon",
+    "stone",
+    "damp",
+    "crypt",
+    "seepage",
+    "medieval"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/stratified_interior_config.json",
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Materials/material_traits_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (standard substrate capillary & stratified seepage)",
+    "memory_impact": "negligible",
+    "notes": "Ideal for catacombs, sewers, cisterns, and underground keeps; stacks cleanly with KarstCaves_DeepOverhangs."
+  }
+}

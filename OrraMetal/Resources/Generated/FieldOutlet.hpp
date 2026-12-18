@@ -1,6 +1,6 @@
 #pragma once
 // Compiled FieldOutlet.orr  355a4b484de4c99dacc6b47aadc9818cda69c1b64969463194a89e1e59bd1fbc
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::FieldOutlet {
 struct Data {
     uint32_t slot;

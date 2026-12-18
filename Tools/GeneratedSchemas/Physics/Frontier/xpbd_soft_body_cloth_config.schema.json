@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Frontier/xpbd_soft_body_cloth_config.schema.json",
+  "title": "XpbdSoftBodyClothConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Frontier/xpbd_soft_body_cloth_config.json (source: OrraMetal/Engine/Physics/Frontier/XpbdSoftBodyCloth.hpp:73)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "angular_damping_per_s",
+    "default_tear_strain",
+    "floor_friction",
+    "floor_z_m",
+    "global_damping_per_s",
+    "gravity_mps2",
+    "hill_eccentric_max_scale",
+    "hill_eccentric_shape",
+    "hill_force_length_width",
+    "hill_passive_exp_shape",
+    "hill_passive_max_strain",
+    "hill_shortening_shape",
+    "max_bend_constraints",
+    "max_hill_muscles",
+    "max_particles",
+    "max_rod_elements",
+    "max_stretch_constraints",
+    "schema_version",
+    "solver_iterations",
+    "stylize_cloth_flutter_gain",
+    "stylize_muscle_bulge_gain",
+    "substeps_per_frame",
+    "wet_bending_soften_gain",
+    "wet_damping_gain"
+  ],
+  "properties": {
+    "angular_damping_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 0.65
+    },
+    "default_tear_strain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.35
+    },
+    "floor_friction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.55
+    },
+    "floor_z_m": {
+      "type": "number",
+      "minimum": -1000.0,
+      "maximum": 1000.0,
+      "default": 0.0
+    },
+    "global_damping_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 0.35
+    },
+    "gravity_mps2": {
+      "type": "number",
+      "minimum": -50.0,
+      "maximum": 50.0,
+      "default": -9.80665
+    },
+    "hill_eccentric_max_scale": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2.5,
+      "default": 1.4
+    },
+    "hill_eccentric_shape": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 2.0,
+      "default": 0.15
+    },
+    "hill_force_length_width": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 2.0,
+      "default": 0.45
+    },
+    "hill_passive_exp_shape": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 12.0,
+      "default": 4.0
+    },
+    "hill_passive_max_strain": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 2.0,
+      "default": 0.6
+    },
+    "hill_shortening_shape": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 2.0,
+      "default": 0.25
+    },
+    "max_bend_constraints": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1048576,
+      "default": 49152
+    },
+    "max_hill_muscles": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 32768,
+      "default": 1024
+    },
+    "max_particles": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 524288,
+      "default": 32768
+    },
+    "max_rod_elements": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 262144,
+      "default": 16384
+    },
+    "max_stretch_constraints": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 2097152,
+      "default": 98304
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "solver_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 1
+    },
+    "stylize_cloth_flutter_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 1.0
+    },
+    "stylize_muscle_bulge_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 1.0
+    },
+    "substeps_per_frame": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 8
+    },
+    "wet_bending_soften_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.45
+    },
+    "wet_damping_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 2.4
+    }
+  }
+}

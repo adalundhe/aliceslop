@@ -1,6 +1,8 @@
-#include "../Controls.hpp"
-#include "../TestRoute.hpp"
+#include "Game/Runtime/Controls.hpp"
+#include "Game/Runtime/TestRoute.hpp"
 #include <cassert>
+#include <fstream>
+#include <iterator>
 
 using orra::Controls;
 
@@ -198,25 +200,25 @@ static void boundaries() {
 	Controls input;
 	Game game;
 	input.start( 0, 0 );
-	for ( size_t i = 1; i < Controls::capacity; ++i )
+	for ( size_t i = 1; i < input.capacity; ++i )
 		input.key( .004, 14, true );
 	assert( input.due( .1, 0 ) == 12 );
 	input.consume( 0, game );
-	assert( game.answers == int( Controls::capacity ) - 1 );
+	assert( game.answers == int( input.capacity ) - 1 );
 	// Cross both ring boundaries, inserting an older event and a tie.
 	input.drag( .013, 1, -10 );
 	input.drag( .012, 0, 500 );
 	input.drag( .013, 1, -10 );
 	input.consume( 1, game );
 	assert( std::abs( game.pitch - .88f ) < 1e-6 );
-	assert( input.recent( Controls::capacity - 1 ).tick == 0 );
+	assert( input.recent( input.capacity - 1 ).tick == 0 );
 	assert( input.recent( 2 ).event.seconds == .012 );
-	rejects<std::out_of_range>( [&] { input.recent( Controls::capacity ); } );
+	rejects<std::out_of_range>( [&] { input.recent( input.capacity ); } );
 	rejects<std::logic_error>( [&] { input.consume( 3, game ); } );
 	rejects<std::invalid_argument>( [&] { input.due( .09, 2 ); } );
-	for ( size_t i = 0; i <= Controls::capacity; ++i )
+	for ( size_t i = 0; i <= input.capacity; ++i )
 		input.key( .019, 13, true );
-	assert( input.stats().overflow == 1 && input.stats().peakPending == Controls::capacity );
+	assert( input.stats().overflow == 1 && input.stats().peakPending == input.capacity );
 	rejects<std::overflow_error>( [&] { input.due( .2, 2 ); } );
 	Controls invalid;
 	invalid.start( 0, 0 );
@@ -293,12 +295,12 @@ static void pauseHistoryBounds() {
 	Controls input;
 	Game game;
 	input.start( 0, 0 );
-	for ( size_t i = 0; i < Controls::capacity; ++i )
+	for ( size_t i = 0; i < input.capacity; ++i )
 		input.excludeExport( .25 + i, .75 + i );
-	const double now = .25 + Controls::capacity;
+	const double now = .25 + input.capacity;
 	rejects<std::logic_error>( [&] { input.excludeExport( now - .75, now ); } );
 	rejects<std::overflow_error>( [&] { input.excludeExport( now, now + .5 ); } );
-	assert( input.stats().pausedSeconds == .5 * Controls::capacity );
+	assert( input.stats().pausedSeconds == .5 * input.capacity );
 	// Exactly one interval can retire. The second clock survives wraparound.
 	assert( input.due( now, 0 ) == 30 );
 	for ( uint64_t tick = 0; tick < 30; ++tick )
@@ -501,6 +503,34 @@ static void dashBacklog() {
 }
 
 static void shutdownInput() {
+	// A callback can arrive between consumption and quit with exactly
+	// the endpoint timestamp. The following representable time is outside.
+	for ( double epoch : { 0., 9200000.125 } ) {
+		const auto edge = epoch + 1. / engine::core::SimulationHz;
+		const auto beyond = std::nextafter( edge, edge + 1. );
+		for ( bool delayed : { false, true } ) {
+			Controls input;
+			Game game;
+			input.start( epoch, 40 );
+			assert( input.due( edge, 40 ) == 41 );
+			assert( !input.consume( 40, game ).recordingEdges );
+			if ( delayed )
+				input.key( edge, 15, true );
+			input.key( beyond, 14, true );
+			unsigned edges = 0;
+			input.drainFinal( edge, 41, [&]( uint64_t end ) {
+				assert( end == 42 );
+				edges += input.consume( 41, game ).recordingEdges;
+			} );
+			assert( edges == unsigned( delayed ) && game.answers == 0 && input.stats().consumed == edges );
+		}
+		Controls paused;
+		paused.start( epoch, 40 );
+		paused.blur( edge );
+		paused.start( edge, 40 );
+		assert( paused.finalDue( edge, 40 ) == 40 && !paused.stats().consumed );
+	}
+	std::puts( "Exact-boundary callback after consume, future input and fresh paused rebase passed" );
 	constexpr double start = 9200000.125;
 	const double exact = start + 1. / 120., later = std::nextafter( exact, exact + 1. );
 	{
@@ -553,6 +583,63 @@ static void shutdownInput() {
 		assert( input.finalDue( .012, 2 ) == 2 );
 		rejects<std::logic_error>( [&] { input.consume( 2, game ); } );
 	}
+}
+
+static void shutdownLongSession() {
+	constexpr double start = 9200000.125;
+	constexpr uint64_t first = 104967;
+	constexpr double elapsed = orra::recording::maxSeconds + 1.;
+	constexpr uint64_t full = uint64_t( elapsed * engine::core::SimulationHz );
+	const double cutoff = start + elapsed + .002;
+	for ( unsigned cap : { 1u, 30u, 67u } ) {
+		auto registry = game::orra::runtime::projectRegistry();
+		registry->setGameOverrideJson( "Runtime/Controls",
+									   "{\"ticks_per_draw\":" + std::to_string( cap ) + "}" );
+		for ( bool events : { false, true } ) {
+			Controls input{ Controls::Profile( *registry ) };
+			Game game;
+			input.start( start, first );
+			if ( events ) {
+				input.key( start + elapsed - .5, 15, true );
+				input.key( start + elapsed - .49, 15, false );
+				input.key( start + elapsed - .48, 13, true );
+				input.shift( start + elapsed - .47, true );
+				input.blur( start + elapsed - .2 );
+				input.key( cutoff - .001, 14, true );
+				input.key( cutoff, 15, true );
+				input.key( std::nextafter( cutoff, cutoff + 1. ), 14, false );
+			}
+			uint64_t tick = first;
+			unsigned edges = 0, recorded = 0;
+			bool moved = false;
+			input.drainFinal( cutoff, tick, [&]( uint64_t end ) {
+				assert( tick < end && end - tick <= cap );
+				for ( ; tick < end; ++tick ) {
+					const auto cmd = input.consume( tick, game );
+					moved |= cmd.forward > 0 && cmd.sprint;
+					if ( game.recording )
+						++recorded;
+					if ( cmd.recordingEdges ) {
+						assert( cmd.recordingEdges == 1 );
+						++edges;
+						game.recording = !game.recording;
+						if ( !game.recording )
+							input.excludeExport( cutoff, cutoff + 2. );
+					}
+					if ( tick == first + full )
+						assert( !cmd.forward && !cmd.sprint );
+				}
+			} );
+			assert( tick == first + full + unsigned( events ) && !input.stats().outstandingTicks );
+			assert( input.stats().consumed == ( events ? 7u : 0u ) && game.answers == int( events ) );
+			assert( !game.recording && edges == ( events ? 2u : 0u ) && moved == events );
+			assert( recorded == ( events ? 61u : 0u ) );
+		}
+	}
+	Controls stalled;
+	stalled.start( 0., 0 );
+	rejects<std::logic_error>( [&] { stalled.drainFinal( .1, 0, []( uint64_t ) {} ); } );
+	std::puts( "Quit drained long sessions, capped batches, partial ticks and late recording edges" );
 }
 
 static void shutdownBacklog() {
@@ -627,12 +714,12 @@ static void jumpRoutes() {
 static void playerActions() {
 	using orra::ActionKey;
 	using orra::PlayerIntent;
-	for ( unsigned index = 0; index < Controls::bindings.size(); ++index ) {
+	for ( unsigned index = 0; index < orra::PlayerIntent::count; ++index ) {
 		Game game;
 		game.portrait = true;
 		Controls input;
 		input.start( 0., 0 );
-		const auto code = Controls::bindings[index];
+		const auto code = input.profile.actionBindings[index];
 		const auto key = ActionKey( index );
 		input.key( .001, code, true );
 		input.key( .002, code, false );
@@ -715,11 +802,219 @@ static void runAndDash() {
 	}
 }
 
+static void configuredSession() {
+	using namespace engine::core;
+	using Profile = Controls::Profile;
+	auto registry = game::orra::runtime::projectRegistry();
+	auto& source = *registry;
+	source.setEngineOverrideJson( "Input/InputActionSystem", R"({"default_stick":{"inner_dead_zone":0.21}})" );
+	source.setGameOverrideJson( "Runtime/Controls", R"({
+        "queue_capacity":73, "ticks_per_draw":3,
+        "drag_yaw_scale":0.012, "drag_pitch_scale":0.03,
+        "pitch_min_rad":-0.48, "pitch_max_rad":0.83, "scroll_zoom_scale":0.025,
+        "zoom_min":-0.88, "zoom_max":2.09, "portrait_zoom_threshold":0.8,
+        "key_turn_rate_rad_per_sec":2.2,
+        "action_bindings":[46,9,17,6,11,38,40,37,32,34,4,31]
+    })" );
+	Controls input{ Profile{ source } };
+	assert( input.capacity == 73 && input.ticksPerDraw == 3 );
+	Game game;
+	input.start( 0., 0 );
+	input.drag( .002, 10., 70. );
+	input.scroll( .003, 12. );
+	input.stick( .004, 0.f, .2f );
+	input.key( .010, 7, true );
+	input.key( .011, 124, true );
+	input.drag( .017, 0., -100. );
+	input.scroll( .018, 100. );
+	assert( input.due( .1, 0 ) == 3 );
+	auto first = input.consume( 0, game );
+	assert( first.forward == 0 && !first.intent.any() && !game.cuts );
+	assert( std::abs( game.yaw - .12f ) < 1.e-6f && game.pitch == .83f );
+	assert( std::abs( game.zoom - .7f ) < 1.e-6f && game.portrait );
+	assert( !input.consume( 1, game ).intent.down( orra::ActionKey::Crouch ) );
+	assert( std::abs( game.yaw - ( .12f + 2.2f / SimulationHz ) ) < 1.e-6f );
+	input.consume( 2, game );
+	assert( game.pitch == -.48f && game.zoom == -.88f );
+	// A real action deliberately leaves portrait. Check the cut separately
+	// from the raw camera event so its reset cannot hide a wrong mapping.
+	input.key( .026, 46, true );
+	assert( input.due( .1, 3 ) == 6 );
+	assert( input.consume( 3, game ).intent.down( orra::ActionKey::Crouch ) );
+	assert( !game.portrait && game.cuts == 1 && game.yaw == 0.f && game.pitch == 0.f && game.zoom == 1.f );
+	// The scripted walk presents the same physical drag to the user profile.
+	Controls scripted( input.profile );
+	scripted.start( 1., SimulationHz );
+	const orra::TestRoute walk( 4 );
+	assert( scripted.due( 1.01, SimulationHz ) == SimulationHz + 1 );
+	walk.consume( scripted, SimulationHz, game );
+	assert( std::abs( game.yaw - .28f / SimulationHz ) < 1.e-8f );
+	assert( scripted.recent().event.kind == Controls::Kind::Drag );
+	Controls ring( input.profile );
+	ring.start( 0., 0 );
+	for ( size_t step = 0; step != 316; ++step ) {
+		const double dt = 1. / SimulationHz;
+		ring.key( ( step + .5 ) * dt, 46, ( step % 2 ) == 0 );
+		assert( ring.due( ( step + 1.25 ) * dt, step ) == step + 1 );
+		assert( ring.consume( step, game ).intent.down( orra::ActionKey::Crouch ) == ( step % 2 == 0 ) );
+		assert( ring.recent( 0 ).tick == step );
+	}
+	assert( ring.recent( 72 ).tick == 243 );
+	rejects<std::out_of_range>( [&] { ring.recent( 73 ); } );
+	for ( auto invalid :
+		  { R"({"simulation_hz":60})", R"({"queue_capacity":0})", R"({"ticks_per_draw":0})",
+			R"({"drag_yaw_scale":"foo"})", R"({"zoom_min":0.5,"zoom_max":0.5})",
+			R"({"portrait_zoom_threshold":-1.15})", R"({"action_bindings":[7,7,17,6,11,38,40,37,32,34,4,31]})",
+			R"({"action_bindings":[13,9,17,6,11,38,40,37,32,34,4,31]})",
+			R"({"action_bindings":[53,9,17,6,11,38,40,37,32,34,4,31]})" } ) {
+		source.setGameOverrideJson( "Runtime/Controls", invalid );
+		assert( !Profile::loadDefaultConfig( source ) );
+		assert( input.profile.actionBindings[0] == 46 && input.profile.dragYawScale == .012f );
+	}
+	// Remove just the binding list from the actual source, leaving all
+	// other required fields intact. A default profile cannot mask its loss.
+	std::ifstream file( resolveGameConfigPath( "Runtime/Controls" ) );
+	std::string text{ std::istreambuf_iterator<char>{ file }, std::istreambuf_iterator<char>{} };
+	const auto keys = text.find( "\"action_bindings\"" );
+	assert( keys != std::string::npos );
+	text.erase( text.rfind( ',', keys ), text.find( ']', keys ) + 1 - text.rfind( ',', keys ) );
+	auto missing = source.loadFromMemory<::game::orra::runtime::ControlsConfig>( "MissingBindings", text );
+	assert( !missing && missing.error().code == ConfigErrorCode::MissingRequiredKey &&
+			missing.error().keyPath == "action_bindings" );
+	std::puts(
+		"Controls session 73 slots, 316 events, reassigned action, camera, stick, key turn, 10 rejections" );
+}
+
+static void frontierSession() {
+	using namespace engine::input;
+	using namespace engine::core;
+	ConfigRegistry bare;
+	const auto engineStick =
+		requireConfigOrThrow( InputActionSystemConfig::loadDefaultConfig( bare ) )->defaultStick;
+	assert( engineStick.curve == ResponseCurve::Cubic && engineStick.outerDeadZone == .96f );
+	auto registry = game::orra::runtime::projectRegistry();
+	const Controls::Profile project( *registry );
+	assert( project.stick.curve == ResponseCurve::Linear && project.stick.outerDeadZone == 1.f );
+	registry->setEngineOverrideJson( "Input/InputActionSystem",
+									 R"({"default_stick":{"response_curve":"quadratic"}})" );
+	const Controls::Profile session( *registry );
+	auto sample = []( const auto& profile ) {
+		Game game;
+		Controls input( profile );
+		input.start( 0., 0 );
+		input.stick( .0001, .57f, 0.f );
+		assert( input.due( .01, 0 ) == 1 );
+		return input.consume( 0, game ).side;
+	};
+	assert( std::abs( sample( project ) - .5f ) < 1.e-6f );
+	assert( std::abs( sample( session ) - .25f ) < 1.e-6f );
+	assert( std::abs( sample( project ) - .5f ) < 1.e-6f );
+	registry->setEngineOverrideJson( "Input/InputActionSystem",
+									 R"({"default_stick":{"response_curve":"invalid"}})" );
+	rejects<ConfigException>( [&] { (void)Controls::Profile{ *registry }; } );
+	registry->clearProgrammaticOverrides();
+	registry->setEngineOverrideJson( "Input/Frontier/AdaptiveHapticsAndSubframeInput",
+									 R"({"max_event_queue_capacity":1})" );
+	Game game;
+	Controls saturated{ Controls::Profile{ *registry } };
+	saturated.start( 0., 0 );
+	saturated.key( .001, 5, true );
+	saturated.key( .002, 5, false );
+	assert( saturated.due( .01, 0 ) == 1 );
+	rejects<std::overflow_error>( [&] { saturated.consume( 0, game ); } );
+	assert( saturated.stats().overflow == 1 );
+	// Both edges in one tick, arriving out of order after a blocking export.
+	// The measured tap duration is independent of the 120 Hz command pulse.
+	Controls input( session );
+	input.start( 0., 0 );
+	input.excludeExport( .008, 1.008 );
+	input.key( .006, 5, false );
+	input.key( .001, 5, true );
+	assert( input.due( 1.02, 0 ) == 2 );
+	assert( input.consume( 0, game ).dash );
+	const auto* timing = input.buttonTiming( 5 );
+	assert( timing && timing->firstPressTimestampNs == 1000000 && timing->lastReleaseTimestampNs == 6000000 );
+	assert( std::abs( timing->dutyCycle01 - .6f ) < 1.e-6f && input.stats().subframeEvents == 2 );
+	assert( !input.consume( 1, game ).dash && !input.buttonTiming( 5 ) );
+	input.report();
+	std::puts( "Frontier 5 ms tap, bounded spill, cubic engine, linear project and quadratic session passed" );
+}
+
+static void exactSubframes() {
+	// A large uptime and an already running simulation exercise both clocks.
+	// Every event is on an exact endpoint, including the longer 120 Hz ticks.
+	constexpr uint64_t hz = engine::core::SimulationHz, base = 86400 * hz;
+	constexpr double start = 9200000.125;
+	Controls input;
+	Game game;
+	input.start( start, base );
+	for ( uint64_t i = 1; i <= hz; ++i ) {
+		const uint64_t end = base + i;
+		const double time = start + double( i ) / hz;
+		input.key( time, 5, true );
+		input.key( time, 5, false );
+		assert( input.due( time, end - 1 ) == end );
+		assert( input.consume( end - 1, game ).dash );
+		const auto* timing = input.buttonTiming( 5 );
+		const auto expected = end * 1'000'000'000ull / hz;
+		assert( timing && timing->firstPressTimestampNs == expected &&
+				timing->lastReleaseTimestampNs == expected );
+	}
+	assert( input.stats().subframeEvents == 2 * hz && !input.stats().late );
+}
+
+static void recordedBatches() {
+	const orra::TestRoute walk( 3 );
+	auto registry = game::orra::runtime::projectRegistry();
+	auto sample = [&]( const Controls::Profile& profile, bool stalled ) {
+		std::array<Frame, 360> frames{};
+		Game game;
+		Controls input( profile );
+		input.start( 0., 0 );
+		uint64_t tick = 0;
+		auto batch = [&]( uint64_t due ) {
+			assert( due >= tick && due - tick <= input.ticksPerDraw );
+			for ( ; tick < due; ++tick ) {
+				const auto cmd = walk.consume( input, tick, game );
+				frames.at( tick ) = { cmd.forward, cmd.side,	  game.yaw,		game.pitch, game.zoom,
+									  cmd.sprint,  game.portrait, game.answers, game.cuts };
+			}
+		};
+		if ( stalled )
+			walk.replay( input, batch );
+		else
+			input.recordFrames( 180, batch );
+		assert( tick == walk.durationTicks && tick == frames.size() );
+		assert( input.stats().subframeEvents == 2 && !input.stats().outstandingTicks );
+		assert( bool( input.stats().cappedDraws ) == ( input.ticksPerDraw < ( stalled ? 68u : 2u ) ) );
+		return frames;
+	};
+	const auto control = sample( Controls::standalone(), false );
+	assert( control[48].forward == 1.f && control[216].forward == 0.f );
+	assert( std::abs( control.back().yaw - .07f ) < 1.e-6f );
+	for ( int limit : { 1, 3, 30, 67, 68, 240 } ) {
+		registry->setGameOverrideJson( "Runtime/Controls",
+									   "{\"ticks_per_draw\":" + std::to_string( limit ) + "}" );
+		const Controls::Profile profile( *registry );
+		assert( sample( profile, false ) == control );
+		assert( sample( profile, true ) == control );
+	}
+	Controls stalled;
+	stalled.start( 0., 0 );
+	rejects<std::logic_error>( [&] { stalled.recordFrames( 1, []( uint64_t ) {} ); } );
+	std::puts( "Recorded and stalled replay commands agree over 360 ticks at caps 1, 3, 30, 67, 68, 240" );
+}
+
 int main() {
+	recordedBatches();
+	exactSubframes();
+	frontierSession();
+	configuredSession();
 	runAndDash();
 	playerActions();
 	shutdownInput();
 	shutdownBacklog();
+	shutdownLongSession();
 	actionEdges( 3 );  // F
 	actionEdges( 49 ); // Space
 	actionEdges( 5 );  // G

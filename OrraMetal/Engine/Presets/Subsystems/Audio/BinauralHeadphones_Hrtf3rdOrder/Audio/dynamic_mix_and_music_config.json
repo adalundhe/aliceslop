@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_physical_psycho_voices": 32,
+  "max_psycho_voices": 128,
+  "target_integrated_lufs": -14.0,
+  "limiter_ceiling_dbtp": -1.0
+}

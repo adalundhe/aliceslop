@@ -1,5 +1,5 @@
-#include "Physics/Surface.hpp"
-#include "Physics/SurfacePacking.hpp"
+#include "Game/Physics/Surface.hpp"
+#include "Game/Physics/SurfacePacking.hpp"
 #include <algorithm>
 #include <array>
 #include <cstdio>

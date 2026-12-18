@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "local_deque_capacity": 2048,
+  "injector_queue_capacity": 8192,
+  "worker_spin_us": 400,
+  "wait_spin_us": 100,
+  "worker_wait_timeout_us": 150,
+  "super_cluster_slice_multiplier": 6
+}

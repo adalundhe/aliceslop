@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "default_sample_rate_hz": 60.0,
+  "foot_slide_max_step_cm": 0.35,
+  "foot_slide_max_speed_cm_per_sec": 14.0,
+  "root_height_pop_max_delta_cm": 1.8,
+  "hinged_waist_max_share_ratio": 0.58,
+  "joint_range_tolerance_deg": 1.0,
+  "offline_html_default_width": 1280,
+  "offline_html_default_height": 720,
+  "contact_sheet_panel_width": 360,
+  "contact_sheet_panel_height": 320
+}

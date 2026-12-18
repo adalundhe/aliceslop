@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "multi_whisker_occlusion": {
+    "whisker_count": 9,
+    "whisker_spread_rad": 0.28,
+    "probe_radius_cm": 14.0,
+    "max_lateral_slide_cm": 52.0,
+    "near_fade_start_cm": 78.0,
+    "near_fade_end_cm": 24.0
+  },
+  "survival_horror": {
+    "ots_arm_length_cm": 112.0,
+    "ots_shoulder_right_cm": 38.0,
+    "ots_pivot_height_cm": 154.0,
+    "ots_focal_length_mm": 50.0,
+    "fp_eye_height_cm": 164.0,
+    "fp_eye_forward_cm": 9.0,
+    "fp_focal_length_mm": 26.0,
+    "perspective_blend_omega": 10.5,
+    "aim_lag_omega": 10.5,
+    "aim_lag_max_rad": 0.22,
+    "fear_breathing_base_hz": 0.32,
+    "fear_breathing_max_hz": 1.15,
+    "fear_sway_pitch_rad": 0.022,
+    "fear_sway_yaw_rad": 0.017,
+    "fear_dutch_max_rad": 0.085,
+    "corridor_compress_width_cm": 145.0,
+    "corridor_min_shoulder_scale": 0.2,
+    "corner_lean_offset_cm": 46.0,
+    "corner_lean_roll_rad": 0.13,
+    "corner_lean_omega": 11.0
+  }
+}

@@ -1,6 +1,6 @@
 #pragma once
 // Compiled GripArc.orr  3c7df492d05c2af5da98b563478c73d6710dd390f02ba06f07539196b7e88c84
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::GripArc {
 struct Data {
     float pivotCm;

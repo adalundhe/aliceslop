@@ -1,0 +1,4 @@
+{
+	"Physics/Rigid/Gravity": "Gravity in centimetres and in metres, constants only",
+	"Physics/Rigid/Types": "Records of bodies, colliders, contacts and fluid samples, with one velocity conversion; nothing to run"
+}

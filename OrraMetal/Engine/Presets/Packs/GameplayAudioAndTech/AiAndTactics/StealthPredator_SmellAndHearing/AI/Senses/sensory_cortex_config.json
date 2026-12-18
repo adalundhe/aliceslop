@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "belief_decay_rate_per_sec": 0.14,
+  "cross_modal_synergy_log_odds": 1.95,
+  "smell_bayes_weight": 2.1,
+  "hearing_bayes_weight": 1.85,
+  "sight_bayes_weight": 0.85
+}

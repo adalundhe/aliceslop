@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/PreciseConvex_VhacdTightFit",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Precise V-HACD & Quickhull Tight-Fit Convex Colliders",
+  "summary": "Form-fitting convex decomposition for archways, railings, polearms, and armor silhouettes so arrows and blades pass cleanly through genuine gaps: 64-voxel V-HACD with 48 convex hulls and 0.003 concavity threshold, 0.3-0.4 mm tight bone-collider padding, 64-iter Jacobi OBBs, and full 64-vertex GJK/EPA + 512-vertex SAT hull budgets.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "collision",
+    "vhacd",
+    "convex",
+    "collider-fitter",
+    "tight-fit",
+    "geometry"
+  ],
+  "overridden_modules": [
+    "Geometry/collider_fitter_config.json",
+    "Physics/Collision/Frontier/sat_manifold_clipper_config.json",
+    "Physics/Collision/Frontier/screw_ccd_and_scene_queries_config.json",
+    "Physics/Collision/gjk_epa_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "high during asset cook / collider fitting; low-medium at runtime",
+    "gpu_impact": "negligible",
+    "memory_impact": "low-medium (up to 48 convex hulls per concave asset)",
+    "notes": "Ideal for hero weapons, decorative balustrades, and tight architectural sightlines; pairs with HighSpeedProjectiles_StrictCCD."
+  }
+}

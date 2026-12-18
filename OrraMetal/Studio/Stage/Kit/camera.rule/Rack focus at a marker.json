@@ -1,0 +1,10 @@
+{
+  "kind": "camera.rule",
+  "name": "Rack focus at a marker",
+  "values": {
+    "triggerKind": "OnTrackMarker",
+    "actionKind": "RackFocusPull",
+    "targetValue": 6,
+    "durationSec": 1
+  }
+}

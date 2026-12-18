@@ -1,6 +1,6 @@
 #pragma once
 // Compiled NellPace.orr  8857319ccda6c3a8ce8bbfcf4c8d1ad5a4ebf1a38481fe4496c1c0f9498bc947
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::NellPace {
 struct Data {
     float riseCm;

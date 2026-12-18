@@ -1,8 +1,8 @@
-#include "City.hpp"
-#include "Environment/StormRelief.hpp"
-#include "Backwater.hpp"
-#include "Graph/Generated/ContactLine.hpp"
-#include "TideMark.h"
+#include "Game/City/City.hpp"
+#include "Game/Environment/StormRelief.hpp"
+#include "Game/City/Backwater.hpp"
+#include "Game/Graphs/Generated/ContactLine.hpp"
+#include "Game/City/TideMark.h"
 #include <cassert>
 #include <cstdio>
 

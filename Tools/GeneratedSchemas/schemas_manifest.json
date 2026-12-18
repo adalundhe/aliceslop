@@ -1,0 +1,1884 @@
+{
+  "schema_version": 1,
+  "generated_by": "Tools/orra schema emit-json-schema",
+  "json_schema_draft": "https://json-schema.org/draft/2020-12/schema",
+  "count": 268,
+  "schemas": [
+    {
+      "config": "OrraMetal/Engine/Config/AI/Character/belief_and_theory_of_mind_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Character/belief_and_theory_of_mind_config.schema.json",
+      "struct": "BeliefAndTheoryOfMindConfig",
+      "property_count": 29,
+      "bounded_properties": 29
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Character/combat_style_and_motor_quirks_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Character/combat_style_and_motor_quirks_config.schema.json",
+      "struct": "CombatStyleAndMotorQuirksConfig",
+      "property_count": 28,
+      "bounded_properties": 28
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Character/drives_and_schedules_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Character/drives_and_schedules_config.schema.json",
+      "struct": "DrivesAndSchedulesConfig",
+      "property_count": 29,
+      "bounded_properties": 29
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Character/micro_behaviors_and_presence_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Character/micro_behaviors_and_presence_config.schema.json",
+      "struct": "MicroBehaviorsAndPresenceConfig",
+      "property_count": 7,
+      "bounded_properties": 4
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Character/personality_and_emotion_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Character/personality_and_emotion_config.schema.json",
+      "struct": "PersonalityAndEmotionConfig",
+      "property_count": 20,
+      "bounded_properties": 20
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Character/relationships_and_nemesis_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Character/relationships_and_nemesis_config.schema.json",
+      "struct": "RelationshipsAndNemesisConfig",
+      "property_count": 24,
+      "bounded_properties": 24
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Choreography/encounter_choreographer_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Choreography/encounter_choreographer_config.schema.json",
+      "struct": "EncounterChoreographerConfig",
+      "property_count": 12,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Choreography/encounter_templates_and_auditor_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Choreography/encounter_templates_and_auditor_config.schema.json",
+      "struct": "EncounterTemplatesAndAuditorConfig",
+      "property_count": 12,
+      "bounded_properties": 8
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Choreography/npc_path_and_blocking_system_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Choreography/npc_path_and_blocking_system_config.schema.json",
+      "struct": "NpcPathAndBlockingConfig",
+      "property_count": 43,
+      "bounded_properties": 42
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Choreography/universal_trigger_system_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Choreography/universal_trigger_system_config.schema.json",
+      "struct": "UniversalTriggerSystemConfig",
+      "property_count": 26,
+      "bounded_properties": 24
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Crowds/crowds_swarms_and_multi_modal_nav_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Crowds/crowds_swarms_and_multi_modal_nav_config.schema.json",
+      "struct": "CrowdsSwarmsAndMultiModalNavConfig",
+      "property_count": 94,
+      "bounded_properties": 88
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Frontier/emergent_dialogue_and_campaign_adaptation_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Frontier/emergent_dialogue_and_campaign_adaptation_config.schema.json",
+      "struct": "EmergentDialogueAndCampaignAdaptationConfig",
+      "property_count": 3,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Frontier/gpu_massive_crowd_sim_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Frontier/gpu_massive_crowd_sim_config.schema.json",
+      "struct": "GpuMassiveCrowdSimConfig",
+      "property_count": 43,
+      "bounded_properties": 43
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/HTN/trace_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/HTN/trace_config.schema.json",
+      "struct": "TraceConfig",
+      "property_count": 4,
+      "bounded_properties": 3
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/HTN/world_state_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/HTN/world_state_config.schema.json",
+      "struct": "WorldStateConfig",
+      "property_count": 5,
+      "bounded_properties": 5
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Senses/hearing_sense_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Senses/hearing_sense_config.schema.json",
+      "struct": "HearingSenseConfig",
+      "property_count": 15,
+      "bounded_properties": 12
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Senses/sensory_common_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Senses/sensory_common_config.schema.json",
+      "struct": "SensoryCommonConfig",
+      "property_count": 6,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Senses/sensory_cortex_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Senses/sensory_cortex_config.schema.json",
+      "struct": "SensoryCortexConfig",
+      "property_count": 20,
+      "bounded_properties": 20
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Senses/sight_sense_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Senses/sight_sense_config.schema.json",
+      "struct": "SightSenseConfig",
+      "property_count": 18,
+      "bounded_properties": 18
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Senses/smell_sense_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Senses/smell_sense_config.schema.json",
+      "struct": "SmellSenseConfig",
+      "property_count": 15,
+      "bounded_properties": 15
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Senses/taste_sense_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Senses/taste_sense_config.schema.json",
+      "struct": "TasteSenseConfig",
+      "property_count": 9,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/Senses/touch_sense_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/Senses/touch_sense_config.schema.json",
+      "struct": "TouchSenseConfig",
+      "property_count": 15,
+      "bounded_properties": 15
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/ai_arena_harness_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/ai_arena_harness_config.schema.json",
+      "struct": "AiArenaHarnessConfig",
+      "property_count": 18,
+      "bounded_properties": 18
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/archetype_builder_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/archetype_builder_config.schema.json",
+      "struct": "ArchetypeBuilderConfig",
+      "property_count": 7,
+      "bounded_properties": 7
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/crowd_steering_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/crowd_steering_config.schema.json",
+      "struct": "CrowdSteeringConfig",
+      "property_count": 13,
+      "bounded_properties": 13
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/environmental_affordances_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/environmental_affordances_config.schema.json",
+      "struct": "EnvironmentalAffordancesConfig",
+      "property_count": 23,
+      "bounded_properties": 23
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/influence_map_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/influence_map_config.schema.json",
+      "struct": "InfluenceMapConfig",
+      "property_count": 15,
+      "bounded_properties": 15
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/pacing_and_response_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/pacing_and_response_config.schema.json",
+      "struct": "PacingAndResponseConfig",
+      "property_count": 27,
+      "bounded_properties": 27
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/perception_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/perception_config.schema.json",
+      "struct": "PerceptionConfig",
+      "property_count": 25,
+      "bounded_properties": 25
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/smart_objects_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/smart_objects_config.schema.json",
+      "struct": "SmartObjectsConfig",
+      "property_count": 9,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/social_memory_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/social_memory_config.schema.json",
+      "struct": "SocialMemoryConfig",
+      "property_count": 28,
+      "bounded_properties": 28
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/squad_director_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/squad_director_config.schema.json",
+      "struct": "SquadDirectorConfig",
+      "property_count": 21,
+      "bounded_properties": 21
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/tactical_lookahead_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/tactical_lookahead_config.schema.json",
+      "struct": "TacticalLookaheadConfig",
+      "property_count": 15,
+      "bounded_properties": 15
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/tactical_query_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/tactical_query_config.schema.json",
+      "struct": "TacticalQueryConfig",
+      "property_count": 12,
+      "bounded_properties": 12
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/tiny_neural_ai_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/tiny_neural_ai_config.schema.json",
+      "struct": "TinyNeuralAiConfig",
+      "property_count": 15,
+      "bounded_properties": 14
+    },
+    {
+      "config": "OrraMetal/Engine/Config/AI/utility_adaptive_ai_config.json",
+      "schema": "Tools/GeneratedSchemas/AI/utility_adaptive_ai_config.schema.json",
+      "struct": "UtilityAdaptiveAiConfig",
+      "property_count": 23,
+      "bounded_properties": 23
+    },
+    {
+      "config": "OrraMetal/Engine/Config/API/ai_and_gameplay_studio_config.json",
+      "schema": "Tools/GeneratedSchemas/API/ai_and_gameplay_studio_config.schema.json",
+      "struct": "AiAndGameplayStudioConfig",
+      "property_count": 48,
+      "bounded_properties": 5
+    },
+    {
+      "config": "OrraMetal/Engine/Config/API/audio_studio_config.json",
+      "schema": "Tools/GeneratedSchemas/API/audio_studio_config.schema.json",
+      "struct": "AudioStudioConfig",
+      "property_count": 22,
+      "bounded_properties": 15
+    },
+    {
+      "config": "OrraMetal/Engine/Config/API/character_motion_and_bio_studio_config.json",
+      "schema": "Tools/GeneratedSchemas/API/character_motion_and_bio_studio_config.schema.json",
+      "struct": "CharacterMotionAndBioStudioConfig",
+      "property_count": 29,
+      "bounded_properties": 5
+    },
+    {
+      "config": "OrraMetal/Engine/Config/API/cinema_and_automation_studio_config.json",
+      "schema": "Tools/GeneratedSchemas/API/cinema_and_automation_studio_config.schema.json",
+      "struct": "CinemaAndAutomationStudioConfig",
+      "property_count": 37,
+      "bounded_properties": 14
+    },
+    {
+      "config": "OrraMetal/Engine/Config/API/core_and_streaming_studio_config.json",
+      "schema": "Tools/GeneratedSchemas/API/core_and_streaming_studio_config.schema.json",
+      "struct": "CoreAndStreamingStudioConfig",
+      "property_count": 21,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/API/frontier_render_studio_config.json",
+      "schema": "Tools/GeneratedSchemas/API/frontier_render_studio_config.schema.json",
+      "struct": "FrontierRenderStudioConfig",
+      "property_count": 27,
+      "bounded_properties": 2
+    },
+    {
+      "config": "OrraMetal/Engine/Config/API/orra_engine_config.json",
+      "schema": "Tools/GeneratedSchemas/API/orra_engine_config.schema.json",
+      "struct": "OrraEngineConfig",
+      "property_count": 13,
+      "bounded_properties": 2
+    },
+    {
+      "config": "OrraMetal/Engine/Config/API/physics_studio_config.json",
+      "schema": "Tools/GeneratedSchemas/API/physics_studio_config.schema.json",
+      "struct": "PhysicsStudioConfig",
+      "property_count": 31,
+      "bounded_properties": 4
+    },
+    {
+      "config": "OrraMetal/Engine/Config/API/production_and_platform_studio_config.json",
+      "schema": "Tools/GeneratedSchemas/API/production_and_platform_studio_config.schema.json",
+      "struct": "ProductionAndPlatformStudioConfig",
+      "property_count": 22,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/API/scene_recipe_dsl_and_preset_explorer_config.json",
+      "schema": "Tools/GeneratedSchemas/API/scene_recipe_dsl_and_preset_explorer_config.schema.json",
+      "struct": "SceneRecipeDslAndPresetExplorerConfig",
+      "property_count": 8,
+      "bounded_properties": 4
+    },
+    {
+      "config": "OrraMetal/Engine/Config/API/visuals_and_materials_studio_config.json",
+      "schema": "Tools/GeneratedSchemas/API/visuals_and_materials_studio_config.schema.json",
+      "struct": "VisualsAndMaterialsStudioConfig",
+      "property_count": 18,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/API/world_and_weather_studio_config.json",
+      "schema": "Tools/GeneratedSchemas/API/world_and_weather_studio_config.schema.json",
+      "struct": "WorldAndWeatherStudioConfig",
+      "property_count": 27,
+      "bounded_properties": 8
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Animation/Frontier/anim_graph_compiler_config.json",
+      "schema": "Tools/GeneratedSchemas/Animation/Frontier/anim_graph_compiler_config.schema.json",
+      "struct": "AnimGraphCompilerConfig",
+      "property_count": 11,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Animation/Frontier/crowd_anim_batcher_config.json",
+      "schema": "Tools/GeneratedSchemas/Animation/Frontier/crowd_anim_batcher_config.schema.json",
+      "struct": "CrowdAnimBatcherConfig",
+      "property_count": 13,
+      "bounded_properties": 13
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Animation/Frontier/learned_motion_matching_config.json",
+      "schema": "Tools/GeneratedSchemas/Animation/Frontier/learned_motion_matching_config.schema.json",
+      "struct": "LearnedMotionMatchingConfig",
+      "property_count": 14,
+      "bounded_properties": 14
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Animation/Frontier/locomotion_warping_config.json",
+      "schema": "Tools/GeneratedSchemas/Animation/Frontier/locomotion_warping_config.schema.json",
+      "struct": "LocomotionWarpingConfig",
+      "property_count": 17,
+      "bounded_properties": 17
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Animation/Frontier/procedural_animation_modifiers_config.json",
+      "schema": "Tools/GeneratedSchemas/Animation/Frontier/procedural_animation_modifiers_config.schema.json",
+      "struct": "ProceduralAnimationModifiersConfig",
+      "property_count": 16,
+      "bounded_properties": 15
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Animation/Frontier/synced_interaction_warp_config.json",
+      "schema": "Tools/GeneratedSchemas/Animation/Frontier/synced_interaction_warp_config.schema.json",
+      "struct": "SyncedInteractionWarpConfig",
+      "property_count": 11,
+      "bounded_properties": 11
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Animation/animation_runtime_config.json",
+      "schema": "Tools/GeneratedSchemas/Animation/animation_runtime_config.schema.json",
+      "struct": "AnimationRuntimeConfig",
+      "property_count": 6,
+      "bounded_properties": 5
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Audio/Frontier/generative_music_lip_sync_and_medium_audio_config.json",
+      "schema": "Tools/GeneratedSchemas/Audio/Frontier/generative_music_lip_sync_and_medium_audio_config.schema.json",
+      "struct": "GenerativeMusicLipSyncAndMediumAudioConfig",
+      "property_count": 40,
+      "bounded_properties": 40
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Audio/Frontier/hardware_rt_acoustics_config.json",
+      "schema": "Tools/GeneratedSchemas/Audio/Frontier/hardware_rt_acoustics_config.schema.json",
+      "struct": "HardwareRtAcousticsConfig",
+      "property_count": 22,
+      "bounded_properties": 21
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Audio/Frontier/partitioned_convolution_and_vocal_synth_config.json",
+      "schema": "Tools/GeneratedSchemas/Audio/Frontier/partitioned_convolution_and_vocal_synth_config.schema.json",
+      "struct": "PartitionedConvolutionAndVocalSynthConfig",
+      "property_count": 17,
+      "bounded_properties": 17
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Audio/acoustic_propagation_config.json",
+      "schema": "Tools/GeneratedSchemas/Audio/acoustic_propagation_config.schema.json",
+      "struct": "AcousticPropagationConfig",
+      "property_count": 22,
+      "bounded_properties": 22
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Audio/audio_dsp_graph_config.json",
+      "schema": "Tools/GeneratedSchemas/Audio/audio_dsp_graph_config.schema.json",
+      "struct": "AudioDspGraphConfig",
+      "property_count": 9,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Audio/audio_stream_decoder_config.json",
+      "schema": "Tools/GeneratedSchemas/Audio/audio_stream_decoder_config.schema.json",
+      "struct": "AudioStreamDecoderConfig",
+      "property_count": 7,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Audio/dynamic_mix_and_music_config.json",
+      "schema": "Tools/GeneratedSchemas/Audio/dynamic_mix_and_music_config.schema.json",
+      "struct": "DynamicMixAndMusicConfig",
+      "property_count": 19,
+      "bounded_properties": 19
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Audio/hrtf_ambisonics_config.json",
+      "schema": "Tools/GeneratedSchemas/Audio/hrtf_ambisonics_config.schema.json",
+      "struct": "HrtfAmbisonicsConfig",
+      "property_count": 13,
+      "bounded_properties": 11
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Audio/procedural_foley_config.json",
+      "schema": "Tools/GeneratedSchemas/Audio/procedural_foley_config.schema.json",
+      "struct": "ProceduralFoleyConfig",
+      "property_count": 13,
+      "bounded_properties": 13
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Audio/spatial_audio_engine_config.json",
+      "schema": "Tools/GeneratedSchemas/Audio/spatial_audio_engine_config.schema.json",
+      "struct": "SpatialAudioEngineConfig",
+      "property_count": 12,
+      "bounded_properties": 12
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Biomechanics/gpu_muscle_fascia_skin_config.json",
+      "schema": "Tools/GeneratedSchemas/Biomechanics/gpu_muscle_fascia_skin_config.schema.json",
+      "struct": "GpuMuscleFasciaSkinConfig",
+      "property_count": 25,
+      "bounded_properties": 20
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Biomechanics/musculotendon_anatomy_config.json",
+      "schema": "Tools/GeneratedSchemas/Biomechanics/musculotendon_anatomy_config.schema.json",
+      "struct": "MusculotendonAnatomyConfig",
+      "property_count": 32,
+      "bounded_properties": 32
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Biomechanics/physiology_exertion_config.json",
+      "schema": "Tools/GeneratedSchemas/Biomechanics/physiology_exertion_config.schema.json",
+      "struct": "PhysiologyExertionConfig",
+      "property_count": 37,
+      "bounded_properties": 37
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Build/feature_shader_graph_config.json",
+      "schema": "Tools/GeneratedSchemas/Build/feature_shader_graph_config.schema.json",
+      "struct": "FeatureShaderGraphConfig",
+      "property_count": 12,
+      "bounded_properties": 5
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Build/orra_dag_config.json",
+      "schema": "Tools/GeneratedSchemas/Build/orra_dag_config.schema.json",
+      "struct": "OrraDagConfig",
+      "property_count": 31,
+      "bounded_properties": 12
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Build/orra_dag_daemon_hot_reload_remote_cas_and_bisect_config.json",
+      "schema": "Tools/GeneratedSchemas/Build/orra_dag_daemon_hot_reload_remote_cas_and_bisect_config.schema.json",
+      "struct": "OrraDagFrontierConfig",
+      "property_count": 39,
+      "bounded_properties": 22
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/CinemaFrontier/cinema_rig_and_motion_control_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/CinemaFrontier/cinema_rig_and_motion_control_config.schema.json",
+      "struct": "CinemaRigAndMotionControlConfig",
+      "property_count": 6,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/CinemaFrontier/cinema_sensor_and_print_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/CinemaFrontier/cinema_sensor_and_print_config.schema.json",
+      "struct": "CinemaSensorAndPrintConfig",
+      "property_count": 6,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/CinemaFrontier/multi_element_lens_optics_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/CinemaFrontier/multi_element_lens_optics_config.schema.json",
+      "struct": "MultiElementLensOpticsConfig",
+      "property_count": 4,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/CinemaFrontier/wave_optics_lenses_and_photochemical_sensor_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/CinemaFrontier/wave_optics_lenses_and_photochemical_sensor_config.schema.json",
+      "struct": "WaveOpticsAndPhotochemConfig",
+      "property_count": 8,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/CinemaLab/cinema_camera_controller_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/CinemaLab/cinema_camera_controller_config.schema.json",
+      "struct": "CinemaCameraControllerConfig",
+      "property_count": 4,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/CinemaLab/optical_bench_and_mtf_lab_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/CinemaLab/optical_bench_and_mtf_lab_config.schema.json",
+      "struct": "OpticalBenchAndMtfLabConfig",
+      "property_count": 3,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/CinemaLab/photochemical_film_and_filter_lab_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/CinemaLab/photochemical_film_and_filter_lab_config.schema.json",
+      "struct": "PhotochemicalFilmAndFilterLabConfig",
+      "property_count": 3,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/Frontier/genre_cameras_and_frontier_cinematics_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/Frontier/genre_cameras_and_frontier_cinematics_config.schema.json",
+      "struct": "GenreCamerasAndFrontierCinematicsConfig",
+      "property_count": 12,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/TracksAndFollow/camera_track_automation_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/TracksAndFollow/camera_track_automation_config.schema.json",
+      "struct": "CameraTrackAutomationConfig",
+      "property_count": 10,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/TracksAndFollow/camera_track_system_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/TracksAndFollow/camera_track_system_config.schema.json",
+      "struct": "CameraTrackSystemConfig",
+      "property_count": 13,
+      "bounded_properties": 8
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/TracksAndFollow/camera_zones_and_one_shot_director_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/TracksAndFollow/camera_zones_and_one_shot_director_config.schema.json",
+      "struct": "CameraZonesAndOneShotDirectorConfig",
+      "property_count": 5,
+      "bounded_properties": 2
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/TracksAndFollow/smart_follow_and_framing_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/TracksAndFollow/smart_follow_and_framing_config.schema.json",
+      "struct": "SmartFollowAndFramingConfig",
+      "property_count": 6,
+      "bounded_properties": 2
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/camera_director_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/camera_director_config.schema.json",
+      "struct": "CameraDirectorConfig",
+      "property_count": 8,
+      "bounded_properties": 3
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/optical_filters_and_film_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/optical_filters_and_film_config.schema.json",
+      "struct": "OpticalFiltersAndFilmConfig",
+      "property_count": 4,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Camera/physical_lens_config.json",
+      "schema": "Tools/GeneratedSchemas/Camera/physical_lens_config.schema.json",
+      "struct": "PhysicalLensConfig",
+      "property_count": 5,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Cinematics/CinemaFrontier/autonomous_director_and_multi_cam_editorial_config.json",
+      "schema": "Tools/GeneratedSchemas/Cinematics/CinemaFrontier/autonomous_director_and_multi_cam_editorial_config.schema.json",
+      "struct": "AutonomousDirectorAndMultiCamEditorialConfig",
+      "property_count": 8,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Cinematics/VirtualProduction/live_link_and_virtual_production_config.json",
+      "schema": "Tools/GeneratedSchemas/Cinematics/VirtualProduction/live_link_and_virtual_production_config.schema.json",
+      "struct": "LiveLinkAndVirtualProductionConfig",
+      "property_count": 40,
+      "bounded_properties": 38
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Cinematics/sequencer_config.json",
+      "schema": "Tools/GeneratedSchemas/Cinematics/sequencer_config.schema.json",
+      "struct": "SequencerConfig",
+      "property_count": 29,
+      "bounded_properties": 28
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Color/color_management_config.json",
+      "schema": "Tools/GeneratedSchemas/Color/color_management_config.schema.json",
+      "struct": "ColorManagementConfig",
+      "property_count": 13,
+      "bounded_properties": 8
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Color/hdr_display_and_grading_config.json",
+      "schema": "Tools/GeneratedSchemas/Color/hdr_display_and_grading_config.schema.json",
+      "struct": "HdrDisplayAndGradingConfig",
+      "property_count": 27,
+      "bounded_properties": 16
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Color/spectral_engine_config.json",
+      "schema": "Tools/GeneratedSchemas/Color/spectral_engine_config.schema.json",
+      "struct": "SpectralEngineConfig",
+      "property_count": 14,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Combat/Ballistics/ballistics_and_firearms_config.json",
+      "schema": "Tools/GeneratedSchemas/Combat/Ballistics/ballistics_and_firearms_config.schema.json",
+      "struct": "BallisticsAndFirearmsConfig",
+      "property_count": 29,
+      "bounded_properties": 19
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Combat/Ballistics/explosions_and_fragmentation_config.json",
+      "schema": "Tools/GeneratedSchemas/Combat/Ballistics/explosions_and_fragmentation_config.schema.json",
+      "struct": "ExplosionsAndFragmentationConfig",
+      "property_count": 22,
+      "bounded_properties": 15
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Combat/action_timeline_config.json",
+      "schema": "Tools/GeneratedSchemas/Combat/action_timeline_config.schema.json",
+      "struct": "ActionTimelineConfig",
+      "property_count": 18,
+      "bounded_properties": 18
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Combat/combat_inspector_config.json",
+      "schema": "Tools/GeneratedSchemas/Combat/combat_inspector_config.schema.json",
+      "struct": "CombatInspectorConfig",
+      "property_count": 12,
+      "bounded_properties": 12
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Combat/damage_model_config.json",
+      "schema": "Tools/GeneratedSchemas/Combat/damage_model_config.schema.json",
+      "struct": "DamageModelConfig",
+      "property_count": 8,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Combat/part_break_system_config.json",
+      "schema": "Tools/GeneratedSchemas/Combat/part_break_system_config.schema.json",
+      "struct": "PartBreakSystemConfig",
+      "property_count": 9,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Combat/posture_and_clash_config.json",
+      "schema": "Tools/GeneratedSchemas/Combat/posture_and_clash_config.schema.json",
+      "struct": "PostureAndClashConfig",
+      "property_count": 19,
+      "bounded_properties": 19
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Cooker/asset_cooker_config.json",
+      "schema": "Tools/GeneratedSchemas/Cooker/asset_cooker_config.schema.json",
+      "struct": "AssetCookerConfig",
+      "property_count": 14,
+      "bounded_properties": 13
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Cooker/asset_validator_config.json",
+      "schema": "Tools/GeneratedSchemas/Cooker/asset_validator_config.schema.json",
+      "struct": "AssetValidatorConfig",
+      "property_count": 14,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Cooker/native_gpu_asset_cooker_config.json",
+      "schema": "Tools/GeneratedSchemas/Cooker/native_gpu_asset_cooker_config.schema.json",
+      "struct": "NativeGpuAssetCookerConfig",
+      "property_count": 26,
+      "bounded_properties": 22
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/Automation/predictive_control_stl_console_and_intent_automation_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/Automation/predictive_control_stl_console_and_intent_automation_config.schema.json",
+      "struct": "PredictiveAutomationConfig",
+      "property_count": 11,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/Automation/universal_automation_director_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/Automation/universal_automation_director_config.schema.json",
+      "struct": "UniversalAutomationDirectorConfig",
+      "property_count": 8,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/Diagnostics/config_provenance_and_wiring_auditor_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/Diagnostics/config_provenance_and_wiring_auditor_config.schema.json",
+      "struct": "ConfigProvenanceAndWiringAuditorConfig",
+      "property_count": 12,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/Extensibility/cross_platform_i18n_reflection_and_scripting_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/Extensibility/cross_platform_i18n_reflection_and_scripting_config.schema.json",
+      "struct": "CrossPlatformI18nReflectionAndScriptingConfig",
+      "property_count": 6,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/all_core_runtime_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/all_core_runtime_config.schema.json",
+      "struct": "AllCoreRuntimeConfig",
+      "property_count": 7,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/engine_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/engine_config.schema.json",
+      "struct": "EngineConfig",
+      "property_count": 12,
+      "bounded_properties": 11
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/entity_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/entity_config.schema.json",
+      "struct": "EntityConfig",
+      "property_count": 6,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/event_bus_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/event_bus_config.schema.json",
+      "struct": "EventBusConfig",
+      "property_count": 10,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/jobs_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/jobs_config.schema.json",
+      "struct": "JobsConfig",
+      "property_count": 10,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/memory_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/memory_config.schema.json",
+      "struct": "MemoryConfig",
+      "property_count": 8,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/physical_field_bus_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/physical_field_bus_config.schema.json",
+      "struct": "PhysicalFieldBusConfig",
+      "property_count": 12,
+      "bounded_properties": 3
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/preset_library_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/preset_library_config.schema.json",
+      "struct": "PresetLibraryConfig",
+      "property_count": 12,
+      "bounded_properties": 5
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/scene_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/scene_config.schema.json",
+      "struct": "SceneConfig",
+      "property_count": 5,
+      "bounded_properties": 5
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/static_tile_blob_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/static_tile_blob_config.schema.json",
+      "struct": "SpatialRingConfig",
+      "property_count": 6,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Core/system_scheduler_config.json",
+      "schema": "Tools/GeneratedSchemas/Core/system_scheduler_config.schema.json",
+      "struct": "SystemSchedulerConfig",
+      "property_count": 18,
+      "bounded_properties": 16
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Gameplay/Systems/broad_gameplay_systems_config.json",
+      "schema": "Tools/GeneratedSchemas/Gameplay/Systems/broad_gameplay_systems_config.schema.json",
+      "struct": "BroadGameplaySystemsConfig",
+      "property_count": 14,
+      "bounded_properties": 3
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Gameplay/ability_system_config.json",
+      "schema": "Tools/GeneratedSchemas/Gameplay/ability_system_config.schema.json",
+      "struct": "AbilitySystemConfig",
+      "property_count": 14,
+      "bounded_properties": 14
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Gameplay/deterministic_net_sync_config.json",
+      "schema": "Tools/GeneratedSchemas/Gameplay/deterministic_net_sync_config.schema.json",
+      "struct": "DeterministicNetSyncConfig",
+      "property_count": 4,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Gameplay/gameplay_framework_config.json",
+      "schema": "Tools/GeneratedSchemas/Gameplay/gameplay_framework_config.schema.json",
+      "struct": "GameplayFrameworkConfig",
+      "property_count": 9,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Geometry/collider_fitter_config.json",
+      "schema": "Tools/GeneratedSchemas/Geometry/collider_fitter_config.schema.json",
+      "struct": "ColliderFitterConfig",
+      "property_count": 12,
+      "bounded_properties": 11
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Geometry/mesh_processor_config.json",
+      "schema": "Tools/GeneratedSchemas/Geometry/mesh_processor_config.schema.json",
+      "struct": "MeshProcessorConfig",
+      "property_count": 14,
+      "bounded_properties": 14
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Geometry/runtime_procedural_geometry_config.json",
+      "schema": "Tools/GeneratedSchemas/Geometry/runtime_procedural_geometry_config.schema.json",
+      "struct": "RuntimeProceduralGeometryConfig",
+      "property_count": 27,
+      "bounded_properties": 26
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Graph/Frontier/node_graph_debugger_and_gpu_backend_config.json",
+      "schema": "Tools/GeneratedSchemas/Graph/Frontier/node_graph_debugger_and_gpu_backend_config.schema.json",
+      "struct": "NodeGraphDebuggerAndGpuBackendConfig",
+      "property_count": 5,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Graph/blend_config.json",
+      "schema": "Tools/GeneratedSchemas/Graph/blend_config.schema.json",
+      "struct": "BlendConfig",
+      "property_count": 5,
+      "bounded_properties": 4
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Graph/spring_config.json",
+      "schema": "Tools/GeneratedSchemas/Graph/spring_config.schema.json",
+      "struct": "SpringConfig",
+      "property_count": 6,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Input/Frontier/adaptive_haptics_and_subframe_input_config.json",
+      "schema": "Tools/GeneratedSchemas/Input/Frontier/adaptive_haptics_and_subframe_input_config.schema.json",
+      "struct": "AdaptiveHapticsAndSubframeInputConfig",
+      "property_count": 27,
+      "bounded_properties": 27
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Input/input_action_system_config.json",
+      "schema": "Tools/GeneratedSchemas/Input/input_action_system_config.schema.json",
+      "struct": "InputActionSystemConfig",
+      "property_count": 9,
+      "bounded_properties": 8
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Materials/Exotic/exotic_materials_and_specialty_color_config.json",
+      "schema": "Tools/GeneratedSchemas/Materials/Exotic/exotic_materials_and_specialty_color_config.schema.json",
+      "struct": "ExoticMaterialsAndSpecialtyColorConfig",
+      "property_count": 21,
+      "bounded_properties": 13
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Materials/Frontier/inverse_brdf_fitter_config.json",
+      "schema": "Tools/GeneratedSchemas/Materials/Frontier/inverse_brdf_fitter_config.schema.json",
+      "struct": "InverseBrdfFitterConfig",
+      "property_count": 14,
+      "bounded_properties": 13
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Materials/Frontier/procedural_microstructure_config.json",
+      "schema": "Tools/GeneratedSchemas/Materials/Frontier/procedural_microstructure_config.schema.json",
+      "struct": "ProceduralMicrostructureConfig",
+      "property_count": 8,
+      "bounded_properties": 8
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Materials/Frontier/stratified_interior_config.json",
+      "schema": "Tools/GeneratedSchemas/Materials/Frontier/stratified_interior_config.schema.json",
+      "struct": "StratifiedInteriorConfig",
+      "property_count": 9,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Materials/Frontier/thermomechanical_phase_config.json",
+      "schema": "Tools/GeneratedSchemas/Materials/Frontier/thermomechanical_phase_config.schema.json",
+      "struct": "ThermomechanicalPhaseConfig",
+      "property_count": 19,
+      "bounded_properties": 19
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Materials/material_traits_config.json",
+      "schema": "Tools/GeneratedSchemas/Materials/material_traits_config.schema.json",
+      "struct": "MaterialTraitsConfig",
+      "property_count": 8,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Materials/substrate_material_config.json",
+      "schema": "Tools/GeneratedSchemas/Materials/substrate_material_config.schema.json",
+      "struct": "SubstrateMaterialConfig",
+      "property_count": 12,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Materials/weathering_field_config.json",
+      "schema": "Tools/GeneratedSchemas/Materials/weathering_field_config.schema.json",
+      "struct": "WeatheringFieldConfig",
+      "property_count": 9,
+      "bounded_properties": 5
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Navigation/Frontier/moving_platform_and_flow_field_config.json",
+      "schema": "Tools/GeneratedSchemas/Navigation/Frontier/moving_platform_and_flow_field_config.schema.json",
+      "struct": "MovingPlatformAndFlowFieldConfig",
+      "property_count": 18,
+      "bounded_properties": 18
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Navigation/Frontier/multi_radius_hpa_nav_config.json",
+      "schema": "Tools/GeneratedSchemas/Navigation/Frontier/multi_radius_hpa_nav_config.schema.json",
+      "struct": "MultiRadiusHpaNavConfig",
+      "property_count": 35,
+      "bounded_properties": 35
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Navigation/Frontier/volumetric_nav_octree_config.json",
+      "schema": "Tools/GeneratedSchemas/Navigation/Frontier/volumetric_nav_octree_config.schema.json",
+      "struct": "VolumetricNavOctreeConfig",
+      "property_count": 18,
+      "bounded_properties": 18
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Navigation/dynamic_nav_mesh_config.json",
+      "schema": "Tools/GeneratedSchemas/Navigation/dynamic_nav_mesh_config.schema.json",
+      "struct": "DynamicNavMeshConfig",
+      "property_count": 12,
+      "bounded_properties": 12
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Network/Frontier/encrypted_delta_replication_config.json",
+      "schema": "Tools/GeneratedSchemas/Network/Frontier/encrypted_delta_replication_config.schema.json",
+      "struct": "EncryptedDeltaReplicationConfig",
+      "property_count": 5,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Network/Frontier/rollback_netcode_cloud_and_portal_streaming_config.json",
+      "schema": "Tools/GeneratedSchemas/Network/Frontier/rollback_netcode_cloud_and_portal_streaming_config.schema.json",
+      "struct": "RollbackNetcodeCloudAndPortalStreamingConfig",
+      "property_count": 6,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Network/Services/multiplayer_voip_aoi_and_lag_comp_config.json",
+      "schema": "Tools/GeneratedSchemas/Network/Services/multiplayer_voip_aoi_and_lag_comp_config.schema.json",
+      "struct": "MultiplayerVoipAoiAndLagCompConfig",
+      "property_count": 6,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Persistence/Diagnostics/asset_provenance_and_time_travel_repro_config.json",
+      "schema": "Tools/GeneratedSchemas/Persistence/Diagnostics/asset_provenance_and_time_travel_repro_config.schema.json",
+      "struct": "AssetProvenanceAndTimeTravelReproConfig",
+      "property_count": 10,
+      "bounded_properties": 7
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Persistence/Frontier/atomic_save_journal_config.json",
+      "schema": "Tools/GeneratedSchemas/Persistence/Frontier/atomic_save_journal_config.schema.json",
+      "struct": "AtomicSaveJournalConfig",
+      "property_count": 9,
+      "bounded_properties": 4
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Persistence/Frontier/long_replay_desync_bisector_config.json",
+      "schema": "Tools/GeneratedSchemas/Persistence/Frontier/long_replay_desync_bisector_config.schema.json",
+      "struct": "LongReplayDesyncBisectorConfig",
+      "property_count": 10,
+      "bounded_properties": 8
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Persistence/Frontier/streaming_world_delta_store_config.json",
+      "schema": "Tools/GeneratedSchemas/Persistence/Frontier/streaming_world_delta_store_config.schema.json",
+      "struct": "StreamingWorldDeltaStoreConfig",
+      "property_count": 11,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Persistence/save_replay_system_config.json",
+      "schema": "Tools/GeneratedSchemas/Persistence/save_replay_system_config.schema.json",
+      "struct": "SaveReplaySystemConfig",
+      "property_count": 7,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Collision/Frontier/gpu_collision_pipeline_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Collision/Frontier/gpu_collision_pipeline_config.schema.json",
+      "struct": "GpuCollisionPipelineConfig",
+      "property_count": 11,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Collision/Frontier/sat_manifold_clipper_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Collision/Frontier/sat_manifold_clipper_config.schema.json",
+      "struct": "SatManifoldClipperConfig",
+      "property_count": 17,
+      "bounded_properties": 17
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Collision/Frontier/screw_ccd_and_scene_queries_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Collision/Frontier/screw_ccd_and_scene_queries_config.schema.json",
+      "struct": "ScrewCcdAndSceneQueriesConfig",
+      "property_count": 32,
+      "bounded_properties": 31
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Collision/gjk_epa_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Collision/gjk_epa_config.schema.json",
+      "struct": "GjkEpaConfig",
+      "property_count": 9,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Collision/qbvh4_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Collision/qbvh4_config.schema.json",
+      "struct": "Qbvh4Config",
+      "property_count": 7,
+      "bounded_properties": 7
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Deformation/MultiScale/decay_and_aging_deformation_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Deformation/MultiScale/decay_and_aging_deformation_config.schema.json",
+      "struct": "DecayAndAgingDeformationConfig",
+      "property_count": 14,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Deformation/MultiScale/nested_deformation_clipmap_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Deformation/MultiScale/nested_deformation_clipmap_config.schema.json",
+      "struct": "NestedDeformationClipmapConfig",
+      "property_count": 16,
+      "bounded_properties": 14
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Deformation/MultiScale/surface_dent_gouge_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Deformation/MultiScale/surface_dent_gouge_config.schema.json",
+      "struct": "SurfaceDentGougeConfig",
+      "property_count": 16,
+      "bounded_properties": 16
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Deformation/deformation_field_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Deformation/deformation_field_config.schema.json",
+      "struct": "DeformationFieldConfig",
+      "property_count": 13,
+      "bounded_properties": 12
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Fields/cosserat_ropes_and_electromagnetism_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Fields/cosserat_ropes_and_electromagnetism_config.schema.json",
+      "struct": "CosseratRopesAndElectromagnetismConfig",
+      "property_count": 43,
+      "bounded_properties": 39
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Fluids/Frontier/apic_flip_liquid_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Fluids/Frontier/apic_flip_liquid_config.schema.json",
+      "struct": "ApicFlipLiquidConfig",
+      "property_count": 80,
+      "bounded_properties": 77
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Fluids/Frontier/ocean_spectrum_coupler_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Fluids/Frontier/ocean_spectrum_coupler_config.schema.json",
+      "struct": "OceanSpectrumCouplerConfig",
+      "property_count": 27,
+      "bounded_properties": 27
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Fluids/Frontier/sparse_fluid_vdb_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Fluids/Frontier/sparse_fluid_vdb_config.schema.json",
+      "struct": "SparseFluidVdbConfig",
+      "property_count": 45,
+      "bounded_properties": 40
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Fluids/Frontier/surface_liquid_field_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Fluids/Frontier/surface_liquid_field_config.schema.json",
+      "struct": "SurfaceLiquidFieldConfig",
+      "property_count": 29,
+      "bounded_properties": 22
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Fluids/fluid_gas_compute_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Fluids/fluid_gas_compute_config.schema.json",
+      "struct": "FluidGasComputeConfig",
+      "property_count": 22,
+      "bounded_properties": 22
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Frontier/aero_vortex_field_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Frontier/aero_vortex_field_config.schema.json",
+      "struct": "AeroVortexFieldConfig",
+      "property_count": 23,
+      "bounded_properties": 23
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Frontier/compressible_blast_field_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Frontier/compressible_blast_field_config.schema.json",
+      "struct": "CompressibleBlastFieldConfig",
+      "property_count": 23,
+      "bounded_properties": 21
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Frontier/mpm_continuum_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Frontier/mpm_continuum_config.schema.json",
+      "struct": "MpmContinuumConfig",
+      "property_count": 28,
+      "bounded_properties": 28
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Frontier/xpbd_soft_body_cloth_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Frontier/xpbd_soft_body_cloth_config.schema.json",
+      "struct": "XpbdSoftBodyClothConfig",
+      "property_count": 24,
+      "bounded_properties": 24
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/IK/terrain_ik_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/IK/terrain_ik_config.schema.json",
+      "struct": "TerrainIkConfig",
+      "property_count": 9,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Ragdoll/Frontier/anatomical_ragdoll_constraints_config.schema.json",
+      "struct": "AnatomicalRagdollConstraintsConfig",
+      "property_count": 35,
+      "bounded_properties": 32
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Ragdoll/Frontier/euphoria_balance_controller_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Ragdoll/Frontier/euphoria_balance_controller_config.schema.json",
+      "struct": "EuphoriaBalanceControllerConfig",
+      "property_count": 40,
+      "bounded_properties": 40
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Ragdoll/Frontier/pose_matched_get_up_and_crowd_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Ragdoll/Frontier/pose_matched_get_up_and_crowd_config.schema.json",
+      "struct": "PoseMatchedGetUpAndCrowdConfig",
+      "property_count": 26,
+      "bounded_properties": 25
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Ragdoll/articulated_ragdoll_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Ragdoll/articulated_ragdoll_config.schema.json",
+      "struct": "ArticulatedRagdollConfig",
+      "property_count": 14,
+      "bounded_properties": 14
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Rigid/Frontier/featherstone_articulation_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Rigid/Frontier/featherstone_articulation_config.schema.json",
+      "struct": "FeatherstoneArticulationConfig",
+      "property_count": 12,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Rigid/Frontier/mesh_sdf_buoyancy_collider_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Rigid/Frontier/mesh_sdf_buoyancy_collider_config.schema.json",
+      "struct": "MeshSdfBuoyancyColliderConfig",
+      "property_count": 18,
+      "bounded_properties": 17
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Rigid/Frontier/tgs_soft_ccd_solver_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Rigid/Frontier/tgs_soft_ccd_solver_config.schema.json",
+      "struct": "TgsSoftCcdSolverConfig",
+      "property_count": 29,
+      "bounded_properties": 25
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Rigid/joints_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Rigid/joints_config.schema.json",
+      "struct": "JointsConfig",
+      "property_count": 10,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Rigid/parallel_solver_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Rigid/parallel_solver_config.schema.json",
+      "struct": "ParallelSolverConfig",
+      "property_count": 30,
+      "bounded_properties": 24
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Thermo/condensation_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Thermo/condensation_config.schema.json",
+      "struct": "CondensationConfig",
+      "property_count": 13,
+      "bounded_properties": 13
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Thermo/liquid_properties_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Thermo/liquid_properties_config.schema.json",
+      "struct": "LiquidPropertiesConfig",
+      "property_count": 7,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Thermo/liquid_species_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Thermo/liquid_species_config.schema.json",
+      "struct": "LiquidSpeciesConfig",
+      "property_count": 11,
+      "bounded_properties": 5
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Physics/Vehicles/vehicle_and_machinery_dynamics_config.json",
+      "schema": "Tools/GeneratedSchemas/Physics/Vehicles/vehicle_and_machinery_dynamics_config.schema.json",
+      "struct": "VehicleAndMachineryDynamicsConfig",
+      "property_count": 47,
+      "bounded_properties": 42
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Platform/media_codec_and_platform_services_config.json",
+      "schema": "Tools/GeneratedSchemas/Platform/media_codec_and_platform_services_config.schema.json",
+      "struct": "MediaCodecAndPlatformServicesConfig",
+      "property_count": 7,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Remote/server_config.json",
+      "schema": "Tools/GeneratedSchemas/Remote/server_config.schema.json",
+      "struct": "ServerConfig",
+      "property_count": 6,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Denoising/spatiotemporal_denoiser_and_ray_reconstruction_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Denoising/spatiotemporal_denoiser_and_ray_reconstruction_config.schema.json",
+      "struct": "SpatiotemporalDenoiserConfig",
+      "property_count": 30,
+      "bounded_properties": 22
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Diagnostics/orra_gpu_parity_and_safety_kit_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Diagnostics/orra_gpu_parity_and_safety_kit_config.schema.json",
+      "struct": "OrraGpuParityAndSafetyKitConfig",
+      "property_count": 10,
+      "bounded_properties": 7
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Frontier/bindless_residency_and_vis_buffer_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Frontier/bindless_residency_and_vis_buffer_config.schema.json",
+      "struct": "BindlessResidencyAndVisBufferConfig",
+      "property_count": 28,
+      "bounded_properties": 21
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Frontier/metal_fx_upscaling_optical_flow_and_unified_tlas_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Frontier/metal_fx_upscaling_optical_flow_and_unified_tlas_config.schema.json",
+      "struct": "MetalFxUpscalingOpticalFlowAndUnifiedTlasConfig",
+      "property_count": 38,
+      "bounded_properties": 28
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Graph/async_render_graph_tbdr_and_profiling_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Graph/async_render_graph_tbdr_and_profiling_config.schema.json",
+      "struct": "AsyncRenderGraphTbdrAndProfilingConfig",
+      "property_count": 12,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Graph/render_graph_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Graph/render_graph_config.schema.json",
+      "struct": "RenderGraphConfig",
+      "property_count": 7,
+      "bounded_properties": 4
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Lighting/CinemaFrontier/cinematic_light_shaping_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Lighting/CinemaFrontier/cinematic_light_shaping_config.schema.json",
+      "struct": "CinematicLightShapingConfig",
+      "property_count": 29,
+      "bounded_properties": 24
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Lighting/CinemaFrontier/hero_look_dev_optics_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Lighting/CinemaFrontier/hero_look_dev_optics_config.schema.json",
+      "struct": "HeroLookDevOpticsConfig",
+      "property_count": 26,
+      "bounded_properties": 19
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Lighting/CinemaFrontier/master_gaffer_grip_and_di_color_finishing_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Lighting/CinemaFrontier/master_gaffer_grip_and_di_color_finishing_config.schema.json",
+      "struct": "MasterGafferAndDiConfig",
+      "property_count": 7,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Lighting/CinemaFrontier/stage_craft_led_volume_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Lighting/CinemaFrontier/stage_craft_led_volume_config.schema.json",
+      "struct": "StageCraftLedVolumeConfig",
+      "property_count": 29,
+      "bounded_properties": 24
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Lighting/TracksAndAutomation/lighting_track_and_automation_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Lighting/TracksAndAutomation/lighting_track_and_automation_config.schema.json",
+      "struct": "LightingTrackAndAutomationConfig",
+      "property_count": 15,
+      "bounded_properties": 8
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Lighting/area_ies_gobo_lights_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Lighting/area_ies_gobo_lights_config.schema.json",
+      "struct": "AreaIesGoboLightsConfig",
+      "property_count": 15,
+      "bounded_properties": 12
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Lighting/light_studio_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Lighting/light_studio_config.schema.json",
+      "struct": "LightStudioConfig",
+      "property_count": 10,
+      "bounded_properties": 7
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Lighting/physical_sky_atmosphere_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Lighting/physical_sky_atmosphere_config.schema.json",
+      "struct": "PhysicalSkyAtmosphereConfig",
+      "property_count": 17,
+      "bounded_properties": 15
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Lighting/radiance_cascades_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Lighting/radiance_cascades_config.schema.json",
+      "struct": "RadianceCascadesConfig",
+      "property_count": 13,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Lighting/restir_gi_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Lighting/restir_gi_config.schema.json",
+      "struct": "RestirGiConfig",
+      "property_count": 16,
+      "bounded_properties": 11
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Lighting/soft_cached_shadows_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Lighting/soft_cached_shadows_config.schema.json",
+      "struct": "SoftCachedShadowsConfig",
+      "property_count": 17,
+      "bounded_properties": 14
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Lighting/spectral_caustics_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Lighting/spectral_caustics_config.schema.json",
+      "struct": "SpectralCausticsConfig",
+      "property_count": 14,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Modes/stylized2_d_portal_xr_sensor_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Modes/stylized2_d_portal_xr_sensor_config.schema.json",
+      "struct": "Stylized2DPortalXrSensorConfig",
+      "property_count": 73,
+      "bounded_properties": 73
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Neural/dynamic4_dgs_and_neural_engine_runtime_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Neural/dynamic4_dgs_and_neural_engine_runtime_config.schema.json",
+      "struct": "Dynamic4DGSAndNeuralEngineConfig",
+      "property_count": 23,
+      "bounded_properties": 18
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Neural/neural_radiance_cache_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Neural/neural_radiance_cache_config.schema.json",
+      "struct": "NeuralRadianceCacheConfig",
+      "property_count": 20,
+      "bounded_properties": 17
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Neural/neural_texture_compression_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Neural/neural_texture_compression_config.schema.json",
+      "struct": "NeuralTextureCompressionConfig",
+      "property_count": 16,
+      "bounded_properties": 15
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/PBR/clustered_pbr_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/PBR/clustered_pbr_config.schema.json",
+      "struct": "ClusteredPbrConfig",
+      "property_count": 9,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/PostProcess/post_process_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/PostProcess/post_process_config.schema.json",
+      "struct": "PostProcessConfig",
+      "property_count": 4,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/TAA/checkerboard_taa_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/TAA/checkerboard_taa_config.schema.json",
+      "struct": "CheckerboardTaaConfig",
+      "property_count": 12,
+      "bounded_properties": 11
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/VFX/volumetric_beams_and_fluid_decals_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/VFX/volumetric_beams_and_fluid_decals_config.schema.json",
+      "struct": "VolumetricBeamsAndFluidDecalsConfig",
+      "property_count": 33,
+      "bounded_properties": 31
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Visibility/gpu_visibility_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Visibility/gpu_visibility_config.schema.json",
+      "struct": "GpuVisibilityConfig",
+      "property_count": 9,
+      "bounded_properties": 8
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Visuals/aaa_shading_models_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Visuals/aaa_shading_models_config.schema.json",
+      "struct": "AaaShadingModelsConfig",
+      "property_count": 30,
+      "bounded_properties": 21
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Visuals/gtao_and_temporal_visuals_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Visuals/gtao_and_temporal_visuals_config.schema.json",
+      "struct": "GtaoAndTemporalVisualsConfig",
+      "property_count": 33,
+      "bounded_properties": 26
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/Visuals/hybrid_reflections_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/Visuals/hybrid_reflections_config.schema.json",
+      "struct": "HybridReflectionsConfig",
+      "property_count": 26,
+      "bounded_properties": 19
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/WaveOptics/glint_polarized_vrs_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/WaveOptics/glint_polarized_vrs_config.schema.json",
+      "struct": "GlintPolarizedVrsConfig",
+      "property_count": 33,
+      "bounded_properties": 30
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/engine_frame_renderer_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/engine_frame_renderer_config.schema.json",
+      "struct": "EngineFrameRendererConfig",
+      "property_count": 19,
+      "bounded_properties": 2
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/frame_pacer_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/frame_pacer_config.schema.json",
+      "struct": "FramePacerConfig",
+      "property_count": 10,
+      "bounded_properties": 7
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Render/frame_sync_ring_config.json",
+      "schema": "Tools/GeneratedSchemas/Render/frame_sync_ring_config.schema.json",
+      "struct": "FrameSyncRingConfig",
+      "property_count": 8,
+      "bounded_properties": 7
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Rigging/Creatures/non_humanoid_rigging_and_anim_config.json",
+      "schema": "Tools/GeneratedSchemas/Rigging/Creatures/non_humanoid_rigging_and_anim_config.schema.json",
+      "struct": "NonHumanoidRiggingAndAnimConfig",
+      "property_count": 65,
+      "bounded_properties": 56
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Rigging/Frontier/anatomical_skeleton_rig_config.json",
+      "schema": "Tools/GeneratedSchemas/Rigging/Frontier/anatomical_skeleton_rig_config.schema.json",
+      "struct": "AnatomicalSkeletonRigConfig",
+      "property_count": 18,
+      "bounded_properties": 18
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Rigging/Frontier/auto_rig_builder_config.json",
+      "schema": "Tools/GeneratedSchemas/Rigging/Frontier/auto_rig_builder_config.schema.json",
+      "struct": "AutoRigBuilderConfig",
+      "property_count": 15,
+      "bounded_properties": 15
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Rigging/Frontier/facial_rig_system_config.json",
+      "schema": "Tools/GeneratedSchemas/Rigging/Frontier/facial_rig_system_config.schema.json",
+      "struct": "FacialRigSystemConfig",
+      "property_count": 34,
+      "bounded_properties": 34
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Rigging/Frontier/gpu_skinning_and_micro_deform_config.json",
+      "schema": "Tools/GeneratedSchemas/Rigging/Frontier/gpu_skinning_and_micro_deform_config.schema.json",
+      "struct": "GpuSkinningAndMicroDeformConfig",
+      "property_count": 18,
+      "bounded_properties": 15
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Rigging/Frontier/neural_tissue_deformer_config.json",
+      "schema": "Tools/GeneratedSchemas/Rigging/Frontier/neural_tissue_deformer_config.schema.json",
+      "struct": "NeuralTissueDeformerConfig",
+      "property_count": 13,
+      "bounded_properties": 12
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Rigging/Frontier/powered_animation_rig_config.json",
+      "schema": "Tools/GeneratedSchemas/Rigging/Frontier/powered_animation_rig_config.schema.json",
+      "struct": "PoweredAnimationRigConfig",
+      "property_count": 18,
+      "bounded_properties": 17
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Rigging/Groom/groom_and_hair_engine_config.json",
+      "schema": "Tools/GeneratedSchemas/Rigging/Groom/groom_and_hair_engine_config.schema.json",
+      "struct": "GroomAndHairEngineConfig",
+      "property_count": 44,
+      "bounded_properties": 39
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Rigging/control_rig_config.json",
+      "schema": "Tools/GeneratedSchemas/Rigging/control_rig_config.schema.json",
+      "struct": "ControlRigConfig",
+      "property_count": 11,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Rigging/full_body_ik_config.json",
+      "schema": "Tools/GeneratedSchemas/Rigging/full_body_ik_config.schema.json",
+      "struct": "FullBodyIKConfig",
+      "property_count": 18,
+      "bounded_properties": 16
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Rigging/rbf_correctives_config.json",
+      "schema": "Tools/GeneratedSchemas/Rigging/rbf_correctives_config.schema.json",
+      "struct": "RbfCorrectivesConfig",
+      "property_count": 13,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Rigging/retargeter_config.json",
+      "schema": "Tools/GeneratedSchemas/Rigging/retargeter_config.schema.json",
+      "struct": "RetargeterConfig",
+      "property_count": 13,
+      "bounded_properties": 11
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Streaming/resource_stream_engine_config.json",
+      "schema": "Tools/GeneratedSchemas/Streaming/resource_stream_engine_config.schema.json",
+      "struct": "ResourceStreamEngineConfig",
+      "property_count": 14,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Streaming/shader_pipeline_streamer_config.json",
+      "schema": "Tools/GeneratedSchemas/Streaming/shader_pipeline_streamer_config.schema.json",
+      "struct": "ShaderStreamerConfig",
+      "property_count": 5,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Streaming/texture_stream_pool_config.json",
+      "schema": "Tools/GeneratedSchemas/Streaming/texture_stream_pool_config.schema.json",
+      "struct": "TextureStreamPoolConfig",
+      "property_count": 11,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Streaming/view_dependent_streamer_config.json",
+      "schema": "Tools/GeneratedSchemas/Streaming/view_dependent_streamer_config.schema.json",
+      "struct": "ViewDependentStreamerConfig",
+      "property_count": 18,
+      "bounded_properties": 16
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Telemetry/Frontier/crash_memory_and_perfetto_diagnostics_config.json",
+      "schema": "Tools/GeneratedSchemas/Telemetry/Frontier/crash_memory_and_perfetto_diagnostics_config.schema.json",
+      "struct": "CrashMemoryAndPerfettoDiagnosticsConfig",
+      "property_count": 5,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Telemetry/console_config.json",
+      "schema": "Tools/GeneratedSchemas/Telemetry/console_config.schema.json",
+      "struct": "ConsoleConfig",
+      "property_count": 5,
+      "bounded_properties": 5
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Telemetry/debug_draw_config.json",
+      "schema": "Tools/GeneratedSchemas/Telemetry/debug_draw_config.schema.json",
+      "struct": "DebugDrawConfig",
+      "property_count": 4,
+      "bounded_properties": 4
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Telemetry/profiler_config.json",
+      "schema": "Tools/GeneratedSchemas/Telemetry/profiler_config.schema.json",
+      "struct": "ProfilerConfig",
+      "property_count": 9,
+      "bounded_properties": 8
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Tools/Editor/scene_editor_and_prefab_core_config.json",
+      "schema": "Tools/GeneratedSchemas/Tools/Editor/scene_editor_and_prefab_core_config.schema.json",
+      "struct": "SceneEditorAndPrefabCoreConfig",
+      "property_count": 8,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Tools/Frontier/multi_domain_graphs_open_assets_and_telemetry_config.json",
+      "schema": "Tools/GeneratedSchemas/Tools/Frontier/multi_domain_graphs_open_assets_and_telemetry_config.schema.json",
+      "struct": "MultiDomainGraphsOpenAssetsAndTelemetryConfig",
+      "property_count": 6,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Tools/anatomical_wireframe_studio_config.json",
+      "schema": "Tools/GeneratedSchemas/Tools/anatomical_wireframe_studio_config.schema.json",
+      "struct": "AnatomicalWireframeStudioConfig",
+      "property_count": 38,
+      "bounded_properties": 30
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Tools/animation_modeling_graph_config.json",
+      "schema": "Tools/GeneratedSchemas/Tools/animation_modeling_graph_config.schema.json",
+      "struct": "AnimationModelingGraphConfig",
+      "property_count": 35,
+      "bounded_properties": 35
+    },
+    {
+      "config": "OrraMetal/Engine/Config/Tools/character_workbench_config.json",
+      "schema": "Tools/GeneratedSchemas/Tools/character_workbench_config.schema.json",
+      "struct": "CharacterWorkbenchConfig",
+      "property_count": 14,
+      "bounded_properties": 14
+    },
+    {
+      "config": "OrraMetal/Engine/Config/UI/Frontier/accessibility_haptics_input_and_diegetic_ui_config.json",
+      "schema": "Tools/GeneratedSchemas/UI/Frontier/accessibility_haptics_input_and_diegetic_ui_config.schema.json",
+      "struct": "AccessibilityHapticsInputAndDiegeticUiConfig",
+      "property_count": 56,
+      "bounded_properties": 55
+    },
+    {
+      "config": "OrraMetal/Engine/Config/UI/Frontier/vector_sdf_and_bidi_ui_config.json",
+      "schema": "Tools/GeneratedSchemas/UI/Frontier/vector_sdf_and_bidi_ui_config.schema.json",
+      "struct": "VectorSdfAndBidiUiConfig",
+      "property_count": 22,
+      "bounded_properties": 22
+    },
+    {
+      "config": "OrraMetal/Engine/Config/UI/ui_engine_config.json",
+      "schema": "Tools/GeneratedSchemas/UI/ui_engine_config.schema.json",
+      "struct": "UiEngineConfig",
+      "property_count": 12,
+      "bounded_properties": 10
+    },
+    {
+      "config": "OrraMetal/Engine/Config/VFX/Frontier/coupled_oit_gpu_vfx_config.json",
+      "schema": "Tools/GeneratedSchemas/VFX/Frontier/coupled_oit_gpu_vfx_config.schema.json",
+      "struct": "CoupledOitGpuVfxConfig",
+      "property_count": 50,
+      "bounded_properties": 41
+    },
+    {
+      "config": "OrraMetal/Engine/Config/VFX/gpu_vfx_config.json",
+      "schema": "Tools/GeneratedSchemas/VFX/gpu_vfx_config.schema.json",
+      "struct": "GpuVfxConfig",
+      "property_count": 12,
+      "bounded_properties": 12
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/Architecture/load_bearing_architecture_config.json",
+      "schema": "Tools/GeneratedSchemas/World/Architecture/load_bearing_architecture_config.schema.json",
+      "struct": "LoadBearingArchitectureConfig",
+      "property_count": 14,
+      "bounded_properties": 9
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/Clouds/nubis_clouds_config.json",
+      "schema": "Tools/GeneratedSchemas/World/Clouds/nubis_clouds_config.schema.json",
+      "struct": "NubisCloudConfig",
+      "property_count": 33,
+      "bounded_properties": 24
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/Destruction/destruction_system_config.json",
+      "schema": "Tools/GeneratedSchemas/World/Destruction/destruction_system_config.schema.json",
+      "struct": "DestructionSystemConfig",
+      "property_count": 3,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/Foliage/foliage_and_vegetation_engine_config.json",
+      "schema": "Tools/GeneratedSchemas/World/Foliage/foliage_and_vegetation_engine_config.schema.json",
+      "struct": "FoliageAndVegetationConfig",
+      "property_count": 10,
+      "bounded_properties": 2
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/GI/voxel_irradiance_config.json",
+      "schema": "Tools/GeneratedSchemas/World/GI/voxel_irradiance_config.schema.json",
+      "struct": "VoxelIrradianceConfig",
+      "property_count": 5,
+      "bounded_properties": 2
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/OpenWorld/biome_composer_vista_director_and_zone_volumes_config.json",
+      "schema": "Tools/GeneratedSchemas/World/OpenWorld/biome_composer_vista_director_and_zone_volumes_config.schema.json",
+      "struct": "OpenWorldCraftingConfig",
+      "property_count": 10,
+      "bounded_properties": 2
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/OpenWorld/hydrological_water_bodies_engine_config.json",
+      "schema": "Tools/GeneratedSchemas/World/OpenWorld/hydrological_water_bodies_engine_config.schema.json",
+      "struct": "HydrologicalWaterConfig",
+      "property_count": 10,
+      "bounded_properties": 1
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/OpenWorld/landscape_layers_and_terrain_mesh_blend_config.json",
+      "schema": "Tools/GeneratedSchemas/World/OpenWorld/landscape_layers_and_terrain_mesh_blend_config.schema.json",
+      "struct": "LandscapeLayersAndTerrainMeshBlendConfig",
+      "property_count": 8,
+      "bounded_properties": 2
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/OpenWorld/world_data_layers_ofpa_and_desire_paths_config.json",
+      "schema": "Tools/GeneratedSchemas/World/OpenWorld/world_data_layers_ofpa_and_desire_paths_config.schema.json",
+      "struct": "WorldDataLayersOfpaConfig",
+      "property_count": 7,
+      "bounded_properties": 2
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/PCG/world_pcg_and_spline_graph_config.json",
+      "schema": "Tools/GeneratedSchemas/World/PCG/world_pcg_and_spline_graph_config.schema.json",
+      "struct": "WorldPcgAndSplineGraphConfig",
+      "property_count": 7,
+      "bounded_properties": 2
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/Placement/procedural_placement_config.json",
+      "schema": "Tools/GeneratedSchemas/World/Placement/procedural_placement_config.schema.json",
+      "struct": "ProceduralPlacementHostState",
+      "property_count": 6,
+      "bounded_properties": 6
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/Planetary/planetary_and_living_ecology_config.json",
+      "schema": "Tools/GeneratedSchemas/World/Planetary/planetary_and_living_ecology_config.schema.json",
+      "struct": "PlanetaryAndLivingEcologyConfig",
+      "property_count": 10,
+      "bounded_properties": 3
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/Terrain/Volumetric/terrain_svt_and_erosion_config.json",
+      "schema": "Tools/GeneratedSchemas/World/Terrain/Volumetric/terrain_svt_and_erosion_config.schema.json",
+      "struct": "TerrainSvtAndErosionConfig",
+      "property_count": 26,
+      "bounded_properties": 26
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/Terrain/Volumetric/volumetric_terrain_sdf_config.json",
+      "schema": "Tools/GeneratedSchemas/World/Terrain/Volumetric/volumetric_terrain_sdf_config.schema.json",
+      "struct": "VolumetricTerrainSdfConfig",
+      "property_count": 17,
+      "bounded_properties": 17
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/Terrain/terrain_clipmap_config.json",
+      "schema": "Tools/GeneratedSchemas/World/Terrain/terrain_clipmap_config.schema.json",
+      "struct": "TerrainClipmapConfig",
+      "property_count": 25,
+      "bounded_properties": 21
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/Weather/Frontier/atmospheric_electricity_and_thunder_config.json",
+      "schema": "Tools/GeneratedSchemas/World/Weather/Frontier/atmospheric_electricity_and_thunder_config.schema.json",
+      "struct": "AtmosphericElectricityConfig",
+      "property_count": 10,
+      "bounded_properties": 2
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/Weather/Frontier/atmospheric_weather_core_config.json",
+      "schema": "Tools/GeneratedSchemas/World/Weather/Frontier/atmospheric_weather_core_config.schema.json",
+      "struct": "AtmosphericWeatherCoreConfig",
+      "property_count": 63,
+      "bounded_properties": 50
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/Weather/Frontier/precipitation_snow_and_lens_optics_config.json",
+      "schema": "Tools/GeneratedSchemas/World/Weather/Frontier/precipitation_snow_and_lens_optics_config.schema.json",
+      "struct": "PrecipitationSnowAndLensConfig",
+      "property_count": 58,
+      "bounded_properties": 53
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/cluster_lod_dag_config.json",
+      "schema": "Tools/GeneratedSchemas/World/cluster_lod_dag_config.schema.json",
+      "struct": "ClusterLodDagConfig",
+      "property_count": 26,
+      "bounded_properties": 25
+    },
+    {
+      "config": "OrraMetal/Engine/Config/World/world_partition_config.json",
+      "schema": "Tools/GeneratedSchemas/World/world_partition_config.schema.json",
+      "struct": "WorldPartitionConfig",
+      "property_count": 24,
+      "bounded_properties": 22
+    }
+  ]
+}

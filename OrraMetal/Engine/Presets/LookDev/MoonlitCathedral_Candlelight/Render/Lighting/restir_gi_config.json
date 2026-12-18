@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "initial_candidates": 64,
+  "temporal_m_clamp": 32,
+  "spatial_neighbors": 6,
+  "spatial_radius_px": 20.0,
+  "enable_visibility_pass": true,
+  "enable_unbiased_mis": true
+}

@@ -1,0 +1,8 @@
+{
+  "camera": {
+    "frame_rate_fps": 60.0
+  },
+  "exposure_triangle": {
+    "mode": "full_manual"
+  }
+}

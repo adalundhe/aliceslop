@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "initial_pool_capacity": 1024,
+  "tier0_max_active": 96,
+  "tier1_max_active": 512,
+  "tier1_bone_count": 8,
+  "tier0_distance_m": 30.0,
+  "tier1_distance_m": 95.0,
+  "sleep_linear_threshold_mps": 0.14,
+  "sleep_angular_threshold_rad_s": 0.26,
+  "sleep_settle_time_s": 0.22,
+  "wake_impulse_threshold_ns": 6.5,
+  "enable_parallel": true
+}

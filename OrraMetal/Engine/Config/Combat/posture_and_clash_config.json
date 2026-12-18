@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "default_max_posture": 100.0,
+  "default_max_poise": 60.0,
+  "base_posture_regen_per_sec": 14.0,
+  "posture_regen_delay_sec": 0.85,
+  "guard_hold_regen_scale": 0.35,
+  "fatigued_regen_scale": 0.45,
+  "poise_regen_per_sec": 18.0,
+  "perfect_deflect_window_sec": 0.055,
+  "timed_parry_window_sec": 0.125,
+  "clash_simultaneity_window_sec": 0.065,
+  "guard_break_stagger_sec": 1.65,
+  "riposte_window_sec": 1.4,
+  "riposte_damage_multiplier": 2.4,
+  "hyper_armor_poise_multiplier": 2.2,
+  "deflect_posture_transfer_scale": 1.35,
+  "hitstop_min_time_scale": 0.04,
+  "hitstop_max_duration_sec": 0.22,
+  "ragdoll_recoil_impulse_scale": 1.0
+}

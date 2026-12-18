@@ -2,17 +2,17 @@
 // Read the same sites on the submitted surface after all deformation.
 // Hip-to-collar inclination alone cannot detect a rigidly tilted torso.
 #define FVector CarbonFormattingVector
-#include "SurfaceProbe.hpp"
+#include "tests/SurfaceProbe.hpp"
 #undef FVector
-#include "Observe.hpp"
-#include "AxialSurface.h"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/Characters/Nell/AxialSurface.h"
 #include <optional>
 #include <vector>
 #include <string_view>
-#include "PlayerRoute.hpp"
-#include "Tape.hpp"
-#include "SimulationTime.hpp"
-#include "Groom.hpp"
+#include "Game/Characters/Nell/PlayerRoute.hpp"
+#include "Game/City/Tape.hpp"
+#include "Engine/Core/SimulationTime.hpp"
+#include "Game/Characters/Nell/Groom.hpp"
 #include <array>
 #include <cmath>
 #include <algorithm>

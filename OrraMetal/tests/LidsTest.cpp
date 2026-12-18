@@ -1,7 +1,7 @@
-#include "Nell.hpp"
-#include "LashGroom.hpp"
-#include "FineGroom.hpp"
-#include "FacialSurface.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Characters/Nell/LashGroom.hpp"
+#include "Game/Characters/Nell/FineGroom.hpp"
+#include "Game/Characters/Nell/FacialSurface.hpp"
 #include <cassert>
 #include <cstdio>
 #include <stdexcept>

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "talus_angle_of_repose_deg": 29.0,
+  "talus_relax_rate_per_s": 12.0,
+  "puddle_full_wet_mm": 1.0,
+  "puddle_reflect_min_mm": 0.25,
+  "puddle_reflect_full_mm": 2.0
+}

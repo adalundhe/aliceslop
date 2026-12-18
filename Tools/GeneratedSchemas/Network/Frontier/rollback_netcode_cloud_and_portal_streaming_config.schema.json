@@ -1,0 +1,373 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Network/Frontier/rollback_netcode_cloud_and_portal_streaming_config.schema.json",
+  "title": "RollbackNetcodeCloudAndPortalStreamingConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Network/Frontier/rollback_netcode_cloud_and_portal_streaming_config.json (source: OrraMetal/Engine/Network/Frontier/RollbackNetcodeCloudAndPortalStreaming.hpp:122)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "crdt_ugc",
+    "enabled",
+    "mmo_aoi",
+    "portal_streaming",
+    "rollback",
+    "schema_version"
+  ],
+  "properties": {
+    "crdt_ugc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enforce_strict_semver",
+        "max_conflicts_per_mod",
+        "max_crdt_keys",
+        "max_dependencies_per_mod",
+        "max_or_set_tags_per_element",
+        "max_replicas",
+        "max_ugc_mods",
+        "require_manifest_signature"
+      ],
+      "properties": {
+        "enforce_strict_semver": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_conflicts_per_mod": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_crdt_keys": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 512
+        },
+        "max_dependencies_per_mod": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_or_set_tags_per_element": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_replicas": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "default": 16
+        },
+        "max_ugc_mods": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "require_manifest_signature": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "mmo_aoi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bandwidth_budget_bytes_per_tick",
+        "bytes_per_entity_far",
+        "bytes_per_entity_mid",
+        "bytes_per_entity_near",
+        "cell_size_m",
+        "far_interval_ticks",
+        "far_radius_m",
+        "hash_table_buckets",
+        "interpolation_buffer_snapshots",
+        "interpolation_delay_ms",
+        "max_entities",
+        "max_rewind_ms",
+        "mid_interval_ticks",
+        "mid_radius_m",
+        "near_interval_ticks",
+        "near_radius_m",
+        "rewind_history_samples",
+        "starvation_age_weight",
+        "view_cone_cos_half_angle",
+        "view_cone_priority_boost"
+      ],
+      "properties": {
+        "bandwidth_budget_bytes_per_tick": {
+          "type": "integer",
+          "minimum": 16,
+          "default": 2048
+        },
+        "bytes_per_entity_far": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 65535,
+          "default": 16
+        },
+        "bytes_per_entity_mid": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 65535,
+          "default": 32
+        },
+        "bytes_per_entity_near": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 65535,
+          "default": 48
+        },
+        "cell_size_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 32.0
+        },
+        "far_interval_ticks": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "far_radius_m": {
+          "type": "number",
+          "minimum": 1.5,
+          "default": 260.0
+        },
+        "hash_table_buckets": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 16777216,
+          "x-orra-power-of-two": true,
+          "default": 4096
+        },
+        "interpolation_buffer_snapshots": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 512,
+          "default": 16
+        },
+        "interpolation_delay_ms": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2000.0,
+          "default": 60.0
+        },
+        "max_entities": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2048
+        },
+        "max_rewind_ms": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2000.0,
+          "default": 250.0
+        },
+        "mid_interval_ticks": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 3
+        },
+        "mid_radius_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 120.0
+        },
+        "near_interval_ticks": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "near_radius_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 45.0
+        },
+        "rewind_history_samples": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 1024,
+          "default": 64
+        },
+        "starvation_age_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.75
+        },
+        "view_cone_cos_half_angle": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.5
+        },
+        "view_cone_priority_boost": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 2.5
+        }
+      }
+    },
+    "portal_streaming": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cache_budget_bytes",
+        "http_chunk_range_bytes",
+        "max_chunk_retries",
+        "max_chunks",
+        "max_concurrent_fetches",
+        "max_portals",
+        "max_prefetch_queue",
+        "portal_preload_distance_m",
+        "portal_priority_boost",
+        "velocity_cone_cos_half_angle",
+        "velocity_cone_radius_m",
+        "velocity_lookahead_sec"
+      ],
+      "properties": {
+        "cache_budget_bytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "default": 67108864
+        },
+        "http_chunk_range_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "default": 65536
+        },
+        "max_chunk_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "default": 3
+        },
+        "max_chunks": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1024
+        },
+        "max_concurrent_fetches": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "max_portals": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_prefetch_queue": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "portal_preload_distance_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 80.0
+        },
+        "portal_priority_boost": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 10.0
+        },
+        "velocity_cone_cos_half_angle": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.7
+        },
+        "velocity_cone_radius_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 96.0
+        },
+        "velocity_lookahead_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 3.0
+        }
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checksum_history_frames",
+        "checksum_interval_frames",
+        "enable_sha256_checksum",
+        "input_delay_frames",
+        "max_frame_advantage",
+        "max_players",
+        "max_rollback_frames",
+        "state_ring_capacity",
+        "tick_rate_hz"
+      ],
+      "properties": {
+        "checksum_history_frames": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 4096,
+          "default": 64
+        },
+        "checksum_interval_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 1
+        },
+        "enable_sha256_checksum": {
+          "type": "boolean",
+          "default": true
+        },
+        "input_delay_frames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "default": 2
+        },
+        "max_frame_advantage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 4
+        },
+        "max_players": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 4
+        },
+        "max_rollback_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 512,
+          "default": 16
+        },
+        "state_ring_capacity": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 4096,
+          "default": 64
+        },
+        "tick_rate_hz": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000.0,
+          "default": 60.0
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

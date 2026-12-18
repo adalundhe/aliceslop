@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "matte_box_defaults": {
+    "nd_optical_density": 0.45,
+    "polarizer_efficiency": 0.99,
+    "polarizer_sky_strength": 0.95,
+    "polarizer_glare_strength": 1.0,
+    "polarizer_surface_ior": 1.333
+  }
+}

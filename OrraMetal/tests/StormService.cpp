@@ -1,4 +1,4 @@
-#include "Physics/ReliefSite.hpp"
+#include "Game/Physics/ReliefSite.hpp"
 #include <cstdio>
 #include <stdexcept>
 #include <algorithm>

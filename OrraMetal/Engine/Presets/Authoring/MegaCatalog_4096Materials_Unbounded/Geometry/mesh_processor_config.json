@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_meshlet_vertices": 128,
+  "max_meshlet_triangles": 256,
+  "meshlet_fallback_probe_count": 128,
+  "max_bone_influences": 12
+}

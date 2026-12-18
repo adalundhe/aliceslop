@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "au_channel_count": 96,
+  "max_combo_rules": 128,
+  "au_smooth_rate_hz": 48.0,
+  "cheek_squint_lower_lid_coupling": 0.76,
+  "lip_seal_engage_threshold": 0.5,
+  "sticky_lip_break_jaw_open": 0.28,
+  "saccade_overshoot_ratio": 0.075,
+  "vor_gain": 0.96,
+  "upper_lid_pitch_track_gain": 0.92,
+  "lower_lid_pitch_track_gain": 0.58,
+  "sclera_min_clearance_deg": 3.5,
+  "brow_gaze_coupling": 0.34,
+  "micro_saccade_max_deg": 2.6,
+  "nostril_speech_flare_gain": 0.42
+}

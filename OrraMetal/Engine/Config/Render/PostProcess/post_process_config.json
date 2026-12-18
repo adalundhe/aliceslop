@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "fog": {
+    "near_cm": 50.0,
+    "far_cm": 12000.0,
+    "base_density": 0.015,
+    "height_falloff": 0.08,
+    "anisotropy_g": 0.55,
+    "albedo": [0.85, 0.9, 0.96],
+    "sun_intensity": 2.5,
+    "ambient_intensity": 0.12
+  },
+  "exposure": {
+    "min_log2_lum": -10.0,
+    "max_log2_lum": 12.0,
+    "adapt_speed_up": 3.0,
+    "adapt_speed_down": 1.5,
+    "key_value": 0.18,
+    "exposure_bias_ev": 0.0,
+    "min_ev100": -6.0,
+    "max_ev100": 16.0,
+    "low_percentile": 0.1,
+    "high_percentile": 0.95
+  },
+  "composite": {
+    "tone_mapper_mode": 0,
+    "color_space_mode": 0,
+    "edr_headroom": 1.0,
+    "bloom_intensity": 0.04,
+    "lut_strength": 0.0,
+    "vignette_strength": 0.0,
+    "dof_focus_dist_cm": 350.0,
+    "dof_aperture_fstop": 2.8,
+    "dof_focal_length_mm": 35.0,
+    "dof_sensor_width_mm": 36.0,
+    "dof_max_coc_px": 0.0,
+    "motion_blur_scale": 0.0,
+    "chromatic_aberration": 0.0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "default_room_volume_m3": 680.0,
+  "default_room_absorption": 0.22,
+  "default_reverb_wet_mix": 0.34,
+  "default_reverb_predelay_ms": 6.0,
+  "diffraction_probe_radius_cm": 160.0
+}

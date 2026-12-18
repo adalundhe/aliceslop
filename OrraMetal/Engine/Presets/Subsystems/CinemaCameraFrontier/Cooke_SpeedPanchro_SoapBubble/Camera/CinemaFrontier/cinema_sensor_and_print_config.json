@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "color_pipeline_mode": "negative_to_print",
+    "sensor_texture": "p429_nostalgic",
+    "shutter_type": "rotary_180",
+    "iso": 500.0,
+    "base_iso": 500.0
+  },
+  "photochemical": {
+    "negative_stock": "kodak_5219_500t",
+    "print_stock": "kodak_2383_d55",
+    "film_format_gate": "super35_3perf",
+    "push_pull_stops": 0.0,
+    "bleach_bypass_mix": 0.0,
+    "enable_halation": true,
+    "enable_silver_grain": true
+  }
+}

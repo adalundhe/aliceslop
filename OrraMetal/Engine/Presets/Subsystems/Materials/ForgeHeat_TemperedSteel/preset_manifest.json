@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Materials/ForgeHeat_TemperedSteel",
+  "category": "Subsystems",
+  "domain": "Materials",
+  "title": "Forge Heat, Tempered Steel & Pyrolysis",
+  "summary": "High-temperature smithy and wildfire thermomechanical regime with boosted Planck blackbody incandescence, rapid iridescent steel oxide tempering, fast timber charring, and dense soot deposition.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "forge",
+    "incandescence",
+    "tempered-steel",
+    "pyrolysis",
+    "fire"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/inverse_brdf_fitter_config.json",
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Materials/weathering_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (thin-film oxide interference + blackbody emission)",
+    "memory_impact": "negligible",
+    "notes": "Showcases physical steel temper colors (straw -> purple -> blue) and glowing heated blade edges."
+  }
+}

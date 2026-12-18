@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "cinema_optics": {
+    "default_film_stock": "kodak_double_x_5222",
+    "film_blend_weight": 1.0,
+    "nd_optical_density": 1.5
+  }
+}

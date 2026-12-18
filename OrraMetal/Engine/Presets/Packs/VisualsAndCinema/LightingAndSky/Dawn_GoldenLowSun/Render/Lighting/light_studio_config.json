@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_preset": "golden_hour",
+  "default_exposure_ev100": 10.5,
+  "default_ambient_nits": 2.4,
+  "default_bounce_card_reflectance": 0.88
+}

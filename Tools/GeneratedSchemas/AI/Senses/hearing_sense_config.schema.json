@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Senses/hearing_sense_config.schema.json",
+  "title": "HearingSenseConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Senses/hearing_sense_config.json (source: OrraMetal/Engine/AI/Senses/HearingSense.hpp:63)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "air_absorption_db_per_m",
+    "bounce_cone_widen_rad",
+    "diffraction_cone_widen_per_db",
+    "downward_masking_offset_db",
+    "max_events_per_tick",
+    "max_listeners",
+    "min_snr_db",
+    "occlusion_cone_widen_per_db",
+    "parallel_min_listeners",
+    "rain_band_noise_db",
+    "reverb_cone_widen_rad",
+    "schema_version",
+    "snr_full_scale_db",
+    "upward_masking_offset_db",
+    "wind_band_noise_db"
+  ],
+  "properties": {
+    "air_absorption_db_per_m": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 5.0
+      },
+      "default": [
+        0.002,
+        0.008,
+        0.025,
+        0.09,
+        0.35
+      ]
+    },
+    "bounce_cone_widen_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.28
+    },
+    "diffraction_cone_widen_per_db": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.02
+    },
+    "downward_masking_offset_db": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "default": 22.0
+    },
+    "max_events_per_tick": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 512
+    },
+    "max_listeners": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 512
+    },
+    "min_snr_db": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 2.0
+    },
+    "occlusion_cone_widen_per_db": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.015
+    },
+    "parallel_min_listeners": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "rain_band_noise_db": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "default": [
+        30.0,
+        42.0,
+        50.0,
+        52.0,
+        6.0
+      ]
+    },
+    "reverb_cone_widen_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14,
+      "default": 0.75
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "snr_full_scale_db": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 90.0,
+      "default": 36.0
+    },
+    "upward_masking_offset_db": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60.0,
+      "default": 12.0
+    },
+    "wind_band_noise_db": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "default": [
+        48.0,
+        42.0,
+        32.0,
+        24.0,
+        4.0
+      ]
+    }
+  }
+}

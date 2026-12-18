@@ -1,8 +1,8 @@
 // Indexed EFF1 against deliberately small moving receiver sets. Test
 // actual disconnection, deformed vertices and the old opening as well as
 // event counts. The live rig, lighting and renderer need separate tests.
-#include "PillarContact.hpp"
-#include "PillarSurface.hpp"
+#include "Game/Enemies/PillarContact.hpp"
+#include "Game/Enemies/PillarSurface.hpp"
 #include <cstdio>
 #include <source_location>
 

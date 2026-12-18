@@ -1,8 +1,8 @@
 #pragma once
 // Included by CastTest.cpp to reuse its freshly loaded, unmodified cast.
-#include "../Cast.hpp"
-#include "../TissueSite.hpp"
-#include "../City.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/Characters/Nell/TissueSite.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <cassert>
 #include <cmath>

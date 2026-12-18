@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/tiny_neural_ai_config.schema.json",
+  "title": "TinyNeuralAiConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/tiny_neural_ai_config.json (source: OrraMetal/Engine/AI/TinyNeuralAI.hpp:86)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_action_clamp",
+    "footwork_max_radial_delta_m",
+    "footwork_max_strafe_mps",
+    "loco_switch_ratio_max",
+    "loco_switch_ratio_min",
+    "loco_weight_scale_max",
+    "loco_weight_scale_min",
+    "max_shared_policies",
+    "parallel_min_batch_agents",
+    "prefer_fp16_weights",
+    "replay_ring_capacity",
+    "schema_version"
+  ],
+  "properties": {
+    "default_action_clamp": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "footwork_max_radial_delta_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.8
+    },
+    "footwork_max_strafe_mps": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 15.0,
+      "default": 3.2
+    },
+    "loco_switch_ratio_max": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1.0,
+      "default": 0.96
+    },
+    "loco_switch_ratio_min": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.99,
+      "default": 0.72
+    },
+    "loco_weight_scale_max": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 5.0,
+      "default": 1.8
+    },
+    "loco_weight_scale_min": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 2.0,
+      "default": 0.5
+    },
+    "max_gru_hidden_dim": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 32
+    },
+    "max_neural_layers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 4
+    },
+    "max_neural_width": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 2048,
+      "default": 128
+    },
+    "max_shared_policies": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "parallel_min_batch_agents": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "prefer_fp16_weights": {
+      "type": "boolean",
+      "default": false
+    },
+    "replay_ring_capacity": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16777216,
+      "default": 1024
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

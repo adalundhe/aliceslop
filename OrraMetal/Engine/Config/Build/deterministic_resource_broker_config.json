@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "socket_path": "Saved/OrraMetal/ResourceBroker.sock",
+  "legacy_lock_path": "Saved/OrraMetal/MachineJob.lock",
+  "max_gpu_slots": 1,
+  "max_shared_cpu_slots": 3,
+  "reserved_free_memory_mib": 2048,
+  "max_managed_memory_mib": 32768,
+  "max_wait_queue_depth": 128,
+  "max_nested_depth": 16,
+  "max_starvation_age": 4,
+  "enable_aging_backfill": true,
+  "enable_exclusive_fifo_barrier": true,
+  "enable_quiet_measurement_suspend": true,
+  "enable_thermal_nominal_gate": true,
+  "enable_process_group_signals": true,
+  "enable_crash_reap_on_eof": true,
+  "enable_external_editor_guard": true,
+  "external_editor_processes": [
+    "UnrealEditor",
+    "UnrealEditor-Cmd",
+    "UnrealBuildTool"
+  ],
+  "model_check_max_states": 250000,
+  "model_check_max_depth": 64
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Combat/action_timeline_config.schema.json",
+  "title": "ActionTimelineConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Combat/action_timeline_config.json (source: OrraMetal/Engine/Combat/ActionTimeline.hpp:88)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_hit_confirm_cancel_bonus_frames",
+    "default_input_buffer_sec",
+    "default_max_stride_stretch",
+    "default_max_warp_distance_cm",
+    "default_max_warp_slope_deg",
+    "default_max_warp_yaw_rate_rad_s",
+    "default_min_contact_gap_cm",
+    "default_min_stride_scale",
+    "default_sweep_substeps",
+    "nominal_fps",
+    "schema_version"
+  ],
+  "properties": {
+    "default_hit_confirm_cancel_bonus_frames": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 120.0,
+      "default": 2.0
+    },
+    "default_input_buffer_sec": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 5.0,
+      "default": 0.16
+    },
+    "default_max_stride_stretch": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 5.0,
+      "default": 1.35
+    },
+    "default_max_warp_distance_cm": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 10000.0,
+      "default": 240.0
+    },
+    "default_max_warp_slope_deg": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 89.0,
+      "default": 38.0
+    },
+    "default_max_warp_yaw_rate_rad_s": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 100.0,
+      "default": 9.0
+    },
+    "default_min_contact_gap_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000.0,
+      "default": 55.0
+    },
+    "default_min_stride_scale": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.55
+    },
+    "default_sweep_substeps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 8
+    },
+    "max_action_windows": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 24
+    },
+    "max_buffered_inputs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 8
+    },
+    "max_combo_branches_per_move": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 12
+    },
+    "max_moves_per_set": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 64
+    },
+    "max_strike_profiles_per_move": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 4
+    },
+    "max_swept_hits_per_step": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 32
+    },
+    "max_swing_immunity_entries": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 16
+    },
+    "nominal_fps": {
+      "type": "integer",
+      "minimum": 24,
+      "maximum": 1000,
+      "default": 60
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

@@ -1,4 +1,4 @@
-#include "SkeletonBind.hpp"
+#include "Game/Characters/Nell/SkeletonBind.hpp"
 #include "CoreMinimal.h"
 #include <cassert>
 #include <cstdio>

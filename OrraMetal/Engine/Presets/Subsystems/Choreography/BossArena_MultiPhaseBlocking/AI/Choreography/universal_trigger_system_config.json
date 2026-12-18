@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "max_phases": 64,
+  "default_debounce_sec": 0.0,
+  "default_cooldown_sec": 0.0,
+  "default_music_bpm": 132.0,
+  "default_music_beat_tolerance_sec": 0.05,
+  "enable_trace_recording": true
+}

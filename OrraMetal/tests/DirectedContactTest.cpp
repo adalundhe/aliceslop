@@ -1,5 +1,5 @@
-#include "Exchange.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Combat/Exchange.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <cassert>
 #include <cstdio>
 using namespace orra;

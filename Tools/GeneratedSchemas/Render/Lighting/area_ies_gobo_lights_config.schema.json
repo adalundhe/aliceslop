@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Lighting/area_ies_gobo_lights_config.schema.json",
+  "title": "AreaIesGoboLightsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Lighting/area_ies_gobo_lights_config.json (source: OrraMetal/Engine/Render/Lighting/AreaIesGoboLights.hpp:46)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enable_barn_doors",
+    "enable_textured_emitters",
+    "enable_volumetric_gobos",
+    "gobo_tex_dim",
+    "ies_lut_dim",
+    "ltc_lut_height",
+    "ltc_lut_width",
+    "max_emitter_textures",
+    "max_gobo_masks",
+    "max_ies_profiles",
+    "max_lights",
+    "max_polygon_vertices",
+    "max_queries",
+    "schema_version",
+    "volumetric_raymarch_steps"
+  ],
+  "properties": {
+    "enable_barn_doors": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_textured_emitters": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_volumetric_gobos": {
+      "type": "boolean",
+      "default": true
+    },
+    "gobo_tex_dim": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "default": 128
+    },
+    "ies_lut_dim": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 2048,
+      "default": 64
+    },
+    "ltc_lut_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1024,
+      "default": 32
+    },
+    "ltc_lut_width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1024,
+      "default": 64
+    },
+    "max_emitter_textures": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2048,
+      "default": 8
+    },
+    "max_gobo_masks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2048,
+      "default": 16
+    },
+    "max_ies_profiles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2048,
+      "default": 16
+    },
+    "max_lights": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "default": 256
+    },
+    "max_polygon_vertices": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 16777216,
+      "default": 2048
+    },
+    "max_queries": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16777216,
+      "default": 4096
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "volumetric_raymarch_steps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 32
+    }
+  }
+}

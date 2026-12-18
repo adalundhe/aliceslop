@@ -1,4 +1,4 @@
-#include "Traverse.hpp"
+#include "Game/Characters/Locomotion/Traverse.hpp"
 #include <cassert>
 #include <cmath>
 #include <bit>

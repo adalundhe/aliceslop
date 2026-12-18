@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Interactive/Vfx_256K_DenseParticles",
+  "category": "Subsystems",
+  "domain": "Interactive",
+  "title": "Dense 512K GPU Particles, 1080p WBOIT & Coupled DOM",
+  "summary": "Spectacle-grade GPU VFX: 524,288 coupled particles, 256 emitters, 512 ribbons & decals, 1920x1080 Weighted Blended OIT, 512px Deep Opacity Maps, 3 RT collision sub-bounces, and 512 aero vortex coupling slots.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "interactive",
+    "vfx",
+    "particles",
+    "wboit",
+    "dom",
+    "gpu-vfx"
+  ],
+  "overridden_modules": [
+    "VFX/Frontier/coupled_oit_gpu_vfx_config.json",
+    "VFX/gpu_vfx_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible (100% GPU-driven particle compute)",
+    "gpu_impact": "high (524K particles + 1080p WBOIT + 512px DOM + 3 RT bounces)",
+    "memory_impact": "medium-high (512K particle structs + 1080p accumulation targets)",
+    "notes": "Powers dense sparks, embers, rain spray, and swirling dust plumes without alpha-sorting artifacts."
+  }
+}

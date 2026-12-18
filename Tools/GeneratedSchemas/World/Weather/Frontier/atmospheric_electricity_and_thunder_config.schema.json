@@ -1,0 +1,540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/Weather/Frontier/atmospheric_electricity_and_thunder_config.schema.json",
+  "title": "AtmosphericElectricityConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/Weather/Frontier/atmospheric_electricity_and_thunder_config.json (source: OrraMetal/Engine/World/Weather/Frontier/AtmosphericElectricityAndThunder.hpp:193)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "breakdown_and_corona",
+    "budgets",
+    "cloud_tripole",
+    "deterministic_seed",
+    "enabled",
+    "return_stroke",
+    "schema_version",
+    "strict_zero_alloc_steady_state",
+    "thunder_acoustics",
+    "world_bounds"
+  ],
+  "properties": {
+    "breakdown_and_corona": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "branch_probability",
+        "conductor_ref_grounding_ohm",
+        "conductor_ref_height_m",
+        "corona_hum_max_hz",
+        "corona_hum_min_hz",
+        "corona_threshold_kv_per_m",
+        "corona_warning_max_sec",
+        "corona_warning_min_sec",
+        "dielectric_breakdown_eta",
+        "dry_breakdown_kv_per_m",
+        "leader_step_length_m",
+        "max_branch_depth",
+        "runaway_breakdown_kv_per_m"
+      ],
+      "properties": {
+        "branch_probability": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.95,
+          "default": 0.28
+        },
+        "conductor_ref_grounding_ohm": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 100000.0,
+          "default": 100.0
+        },
+        "conductor_ref_height_m": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 500.0,
+          "default": 5.0
+        },
+        "corona_hum_max_hz": {
+          "type": "number",
+          "minimum": 25.0,
+          "maximum": 20000.0,
+          "default": 1800.0
+        },
+        "corona_hum_min_hz": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 10000.0,
+          "default": 120.0
+        },
+        "corona_threshold_kv_per_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 5000.0,
+          "default": 30.0
+        },
+        "corona_warning_max_sec": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 60.0,
+          "default": 3.0
+        },
+        "corona_warning_min_sec": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 30.0,
+          "default": 0.5
+        },
+        "dielectric_breakdown_eta": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 4.0,
+          "default": 2.2
+        },
+        "dry_breakdown_kv_per_m": {
+          "type": "number",
+          "minimum": 100.0,
+          "maximum": 50000.0,
+          "default": 3000.0
+        },
+        "leader_step_length_m": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 2000.0,
+          "default": 90.0
+        },
+        "max_branch_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "default": 3
+        },
+        "runaway_breakdown_kv_per_m": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 10000.0,
+          "default": 320.0
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "charge_grid_dim_x",
+        "charge_grid_dim_y",
+        "charge_grid_dim_z",
+        "max_acoustic_echoes",
+        "max_acoustic_waves",
+        "max_active_bolts",
+        "max_conductors",
+        "max_corona_events",
+        "max_listener_batch",
+        "max_segments_per_bolt",
+        "max_total_segments",
+        "max_vram_budget_bytes"
+      ],
+      "properties": {
+        "charge_grid_dim_x": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 2048,
+          "default": 32
+        },
+        "charge_grid_dim_y": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 2048,
+          "default": 32
+        },
+        "charge_grid_dim_z": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 2048,
+          "default": 16
+        },
+        "max_acoustic_echoes": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 4
+        },
+        "max_acoustic_waves": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2048
+        },
+        "max_active_bolts": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_conductors": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "max_corona_events": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_listener_batch": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "max_segments_per_bolt": {
+          "type": "integer",
+          "minimum": 4,
+          "default": 128
+        },
+        "max_total_segments": {
+          "type": "integer",
+          "minimum": 4,
+          "default": 4096
+        },
+        "max_vram_budget_bytes": {
+          "type": "integer",
+          "minimum": 65536,
+          "default": 6291456
+        }
+      }
+    },
+    "cloud_tripole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "charge_buildup_rate_c_per_s",
+        "charge_core_radius_m",
+        "charge_discharge_fraction",
+        "lower_pos_alt_m",
+        "lower_pos_charge_c",
+        "main_neg_alt_m",
+        "main_neg_charge_c",
+        "upper_pos_alt_m",
+        "upper_pos_charge_c"
+      ],
+      "properties": {
+        "charge_buildup_rate_c_per_s": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 500.0,
+          "default": 2.5
+        },
+        "charge_core_radius_m": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 20000.0,
+          "default": 850.0
+        },
+        "charge_discharge_fraction": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.99,
+          "default": 0.65
+        },
+        "lower_pos_alt_m": {
+          "type": "number",
+          "minimum": 50.0,
+          "maximum": 20000.0,
+          "default": 2000.0
+        },
+        "lower_pos_charge_c": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2000.0,
+          "default": 4.0
+        },
+        "main_neg_alt_m": {
+          "type": "number",
+          "minimum": 100.0,
+          "maximum": 30000.0,
+          "default": 4500.0
+        },
+        "main_neg_charge_c": {
+          "type": "number",
+          "minimum": -5000.0,
+          "maximum": 0.0,
+          "default": -40.0
+        },
+        "upper_pos_alt_m": {
+          "type": "number",
+          "minimum": 200.0,
+          "maximum": 40000.0,
+          "default": 9000.0
+        },
+        "upper_pos_charge_c": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 5000.0,
+          "default": 40.0
+        }
+      }
+    },
+    "deterministic_seed": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1337007
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "return_stroke": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anvil_crawler_current_ka",
+        "bolt_visual_lifetime_sec",
+        "bruce_golde_alpha_per_s",
+        "bruce_golde_beta_per_s",
+        "channel_peak_temp_k",
+        "dry_lightning_current_ka",
+        "dry_lightning_ignition_boost",
+        "inter_stroke_delay_sec",
+        "intra_cloud_current_ka",
+        "max_return_strokes",
+        "min_return_strokes",
+        "neg_cg_nominal_current_ka",
+        "plasma_cct_max_k",
+        "plasma_cct_min_k",
+        "pos_cg_superbolt_current_ka",
+        "restrike_amplitude_decay"
+      ],
+      "properties": {
+        "anvil_crawler_current_ka": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000.0,
+          "default": 28.0
+        },
+        "bolt_visual_lifetime_sec": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10.0,
+          "default": 0.65
+        },
+        "bruce_golde_alpha_per_s": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000000.0,
+          "default": 65.0
+        },
+        "bruce_golde_beta_per_s": {
+          "type": "number",
+          "minimum": 2.0,
+          "maximum": 100000000.0,
+          "default": 900.0
+        },
+        "channel_peak_temp_k": {
+          "type": "number",
+          "minimum": 5000.0,
+          "maximum": 100000.0,
+          "default": 30000.0
+        },
+        "dry_lightning_current_ka": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000.0,
+          "default": 35.0
+        },
+        "dry_lightning_ignition_boost": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 20.0,
+          "default": 2.5
+        },
+        "inter_stroke_delay_sec": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.5,
+          "default": 0.05
+        },
+        "intra_cloud_current_ka": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000.0,
+          "default": 20.0
+        },
+        "max_return_strokes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "default": 6
+        },
+        "min_return_strokes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "default": 1
+        },
+        "neg_cg_nominal_current_ka": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000.0,
+          "default": 30.0
+        },
+        "plasma_cct_max_k": {
+          "type": "number",
+          "minimum": 7000.0,
+          "maximum": 40000.0,
+          "default": 25000.0
+        },
+        "plasma_cct_min_k": {
+          "type": "number",
+          "minimum": 6500.0,
+          "maximum": 35000.0,
+          "default": 12000.0
+        },
+        "pos_cg_superbolt_current_ka": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 2000.0,
+          "default": 180.0
+        },
+        "restrike_amplitude_decay": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.0,
+          "default": 0.72
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    },
+    "thunder_acoustics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ambient_pressure_pa",
+        "ambient_temp_k",
+        "crack_dispersion_range_m",
+        "dominant_crack_freq_hz",
+        "low_pass_rumble_cutoff_hz",
+        "n_wave_base_duration_sec",
+        "relative_humidity_01",
+        "terrain_echo_attenuation",
+        "terrain_echo_delay_sec",
+        "wave_max_age_sec"
+      ],
+      "properties": {
+        "ambient_pressure_pa": {
+          "type": "number",
+          "minimum": 20000.0,
+          "maximum": 250000.0,
+          "default": 101325.0
+        },
+        "ambient_temp_k": {
+          "type": "number",
+          "minimum": 180.0,
+          "maximum": 400.0,
+          "default": 288.15
+        },
+        "crack_dispersion_range_m": {
+          "type": "number",
+          "minimum": 25.0,
+          "maximum": 10000.0,
+          "default": 450.0
+        },
+        "dominant_crack_freq_hz": {
+          "type": "number",
+          "minimum": 200.0,
+          "maximum": 12000.0,
+          "default": 2200.0
+        },
+        "low_pass_rumble_cutoff_hz": {
+          "type": "number",
+          "minimum": 15.0,
+          "maximum": 1000.0,
+          "default": 95.0
+        },
+        "n_wave_base_duration_sec": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 2.0,
+          "default": 0.08
+        },
+        "relative_humidity_01": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.7
+        },
+        "terrain_echo_attenuation": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.95,
+          "default": 0.42
+        },
+        "terrain_echo_delay_sec": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10.0,
+          "default": 0.45
+        },
+        "wave_max_age_sec": {
+          "type": "number",
+          "minimum": 2.0,
+          "maximum": 300.0,
+          "default": 45.0
+        }
+      }
+    },
+    "world_bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ground_plane_z_m",
+        "world_max_m",
+        "world_min_m"
+      ],
+      "properties": {
+        "ground_plane_z_m": {
+          "type": "number",
+          "minimum": -100000.0,
+          "maximum": 100000.0,
+          "default": 0.0
+        },
+        "world_max_m": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -10000000.0,
+            "maximum": 10000000.0
+          },
+          "default": [
+            2000.0,
+            2000.0,
+            6000.0
+          ]
+        },
+        "world_min_m": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -10000000.0,
+            "maximum": 10000000.0
+          },
+          "default": [
+            -2000.0,
+            -2000.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

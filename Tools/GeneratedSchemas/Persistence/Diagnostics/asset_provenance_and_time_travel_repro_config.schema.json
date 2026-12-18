@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Persistence/Diagnostics/asset_provenance_and_time_travel_repro_config.schema.json",
+  "title": "AssetProvenanceAndTimeTravelReproConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Persistence/Diagnostics/asset_provenance_and_time_travel_repro_config.json (source: OrraMetal/Engine/Persistence/Diagnostics/AssetProvenanceAndTimeTravelRepro.h:201)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enabled",
+    "max_repro_breadcrumbs",
+    "max_repro_capsule_mib",
+    "max_repro_input_events",
+    "max_repro_ring_frames",
+    "max_slots_per_asset",
+    "max_tracked_assets",
+    "require_omission_canary_pass",
+    "schema_version",
+    "verify_crc32_and_sha256_on_load"
+  ],
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_repro_breadcrumbs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4096
+    },
+    "max_repro_capsule_mib": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "max_repro_input_events": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 65536
+    },
+    "max_repro_ring_frames": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3600
+    },
+    "max_slots_per_asset": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "max_tracked_assets": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4096
+    },
+    "require_omission_canary_pass": {
+      "type": "boolean",
+      "default": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "verify_crc32_and_sha256_on_load": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

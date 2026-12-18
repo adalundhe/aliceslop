@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "height_origin_cm": [
+    -409600.0,
+    -409600.0
+  ],
+  "height_span_cm": [
+    819200.0,
+    819200.0
+  ],
+  "max_shadow_dist_cm": 800000.0
+}

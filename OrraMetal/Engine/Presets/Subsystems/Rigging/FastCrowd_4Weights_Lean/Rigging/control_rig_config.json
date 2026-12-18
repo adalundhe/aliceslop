@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_instructions": 96,
+  "max_spring_slots": 16
+}

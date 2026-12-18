@@ -1,6 +1,6 @@
 // Stream west through zero. The eastern pair recede behind the gallery.
 // The control frontage and signed estates enter from the opposite side.
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

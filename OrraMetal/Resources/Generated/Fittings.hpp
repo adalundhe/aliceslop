@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Fittings.orr  1f5b92ff514ce304a1e7cde8815ca6ec5bc1d4aeba5d4fae33ea1a3c6e41ecad
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Fittings {
 struct Data {
     uint32_t vertices;

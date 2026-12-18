@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "enable_dead_pass_culling": true,
+  "enable_heap_aliasing": true,
+  "enable_memoryless_promotion": true
+}

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_hull_vertices": 32,
+  "jacobi_max_iterations": 48,
+  "prefer_tightest_volume": true
+}

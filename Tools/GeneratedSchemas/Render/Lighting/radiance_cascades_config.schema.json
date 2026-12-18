@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Lighting/radiance_cascades_config.schema.json",
+  "title": "RadianceCascadesConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Lighting/radiance_cascades_config.json (source: OrraMetal/Engine/Render/Lighting/RadianceCascades.hpp:39)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cascade0_angular_dim",
+    "cascade0_range_cm",
+    "enable_bilinear_fix",
+    "enable_multi_bounce",
+    "max_primitives",
+    "multi_bounce_gain",
+    "num_cascades",
+    "probe_grid_x",
+    "probe_grid_y",
+    "probe_grid_z",
+    "schema_version",
+    "world_origin_cm",
+    "world_span_cm"
+  ],
+  "properties": {
+    "cascade0_angular_dim": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 16,
+      "default": 4
+    },
+    "cascade0_range_cm": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 5000.0,
+      "default": 80.0
+    },
+    "enable_bilinear_fix": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_multi_bounce": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_primitives": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512
+    },
+    "multi_bounce_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.98,
+      "default": 0.85
+    },
+    "num_cascades": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 5
+    },
+    "probe_grid_x": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 512,
+      "default": 128
+    },
+    "probe_grid_y": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 512,
+      "default": 128
+    },
+    "probe_grid_z": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 1
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "world_origin_cm": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -10000000.0,
+        "maximum": 10000000.0
+      },
+      "default": [
+        -1600.0,
+        -1600.0,
+        0.0
+      ]
+    },
+    "world_span_cm": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 10.0,
+        "maximum": 10000000.0
+      },
+      "default": [
+        3200.0,
+        3200.0,
+        400.0
+      ]
+    }
+  }
+}

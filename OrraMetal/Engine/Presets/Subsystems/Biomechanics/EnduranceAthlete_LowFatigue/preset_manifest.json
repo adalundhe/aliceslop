@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Biomechanics/EnduranceAthlete_LowFatigue",
+  "category": "Subsystems",
+  "domain": "Biomechanics",
+  "title": "Endurance Athlete High Aerobic Capacity & Fast Recovery",
+  "summary": "Tuned for sustained multi-wave traversal and prolonged duels: 66 mL/kg/min VO2 max, rapid 18 s ATP-PCr resynthesis, fast 135 s lactate clearance, higher 0.55 fatigue tremor threshold, and efficient sweat evaporative cooling.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "biomechanics",
+    "endurance",
+    "stamina",
+    "recovery",
+    "aerobic"
+  ],
+  "overridden_modules": [
+    "Biomechanics/musculotendon_anatomy_config.json",
+    "Biomechanics/physiology_exertion_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (240 Hz standard equilibrium)",
+    "gpu_impact": "low",
+    "memory_impact": "negligible",
+    "notes": "Delays acute neuromuscular tremor while preserving realistic exertion breathing and heart-rate rise."
+  }
+}

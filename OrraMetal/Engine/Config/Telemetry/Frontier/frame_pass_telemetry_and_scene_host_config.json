@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "target_width": 3840,
+  "target_height": 2160,
+  "target_fps": 60,
+  "frame_budget_ms": 16.6667,
+  "pass_clock_flights": 4,
+  "pass_clock_history": 600,
+  "cpu_subscope_history": 600,
+  "max_gpu_stages": 64,
+  "enable_blit_pass_timing": true,
+  "enable_parallel_command_encoding": true,
+  "forbid_per_frame_cpu_uploads": true,
+  "district_crossing_budget_ms": 33.0,
+  "warm_startup_budget_s": 3.0,
+  "cold_startup_budget_s": 8.0
+}

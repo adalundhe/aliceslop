@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_batch_capacity": 65536,
+  "parallel_batch_threshold": 256,
+  "speculative_margin_cm": 0.4
+}

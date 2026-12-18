@@ -1,6 +1,6 @@
 #pragma once
 // Compiled NellHighGuard.orr  35cda17d85ee501a343e0c592b180f9352bc5574e7b06d16735458d58642b8ba
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::NellHighGuard {
 struct Data {
     float sinkCm;

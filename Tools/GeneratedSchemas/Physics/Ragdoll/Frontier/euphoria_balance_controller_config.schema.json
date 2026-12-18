@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Ragdoll/Frontier/euphoria_balance_controller_config.schema.json",
+  "title": "EuphoriaBalanceControllerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Ragdoll/Frontier/euphoria_balance_controller_config.json (source: OrraMetal/Engine/Physics/Ragdoll/Frontier/EuphoriaBalanceController.hpp:91)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "brace_arm_damping_ns_per_m",
+    "brace_arm_max_force_n",
+    "brace_arm_stiffness_n_per_m",
+    "brace_head_tuck_angle_rad",
+    "brace_head_tuck_damping_nms",
+    "brace_head_tuck_stiffness_nm",
+    "brace_reach_speed_mps",
+    "brace_wall_probe_dist_cm",
+    "grab_default_max_force_n",
+    "grab_endurance_drain_per_n_s",
+    "grab_reach_radius_cm",
+    "grab_release_cooldown_s",
+    "grab_spring_damping_ns_per_m",
+    "grab_spring_stiffness_n_per_m",
+    "gravity_mps2",
+    "initial_grab_anchor_capacity",
+    "initial_limb_chain_capacity",
+    "initial_support_vertex_capacity",
+    "max_consecutive_stumble_steps",
+    "max_recoverable_cp_dist_cm",
+    "max_sole_gap_cm",
+    "max_step_reach_cm",
+    "min_com_height_cm",
+    "min_pelvis_height_ratio_for_recovery",
+    "min_upright_dot_for_recovery",
+    "schema_version",
+    "stance_max_force_n",
+    "stance_support_kd_ns_per_m",
+    "stance_support_kp_n_per_m",
+    "step_lift_clearance_cm",
+    "step_overshoot_cm",
+    "step_swing_duration_s",
+    "stumble_trigger_margin_cm",
+    "support_margin_cm",
+    "torso_counter_twist_gain",
+    "upright_max_torque_nm",
+    "upright_torque_kd_nms",
+    "upright_torque_kp_nm",
+    "windmill_gain",
+    "windmill_max_torque_nm"
+  ],
+  "properties": {
+    "brace_arm_damping_ns_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 380.0
+    },
+    "brace_arm_max_force_n": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 950.0
+    },
+    "brace_arm_stiffness_n_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 2600.0
+    },
+    "brace_head_tuck_angle_rad": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "default": 0.78
+    },
+    "brace_head_tuck_damping_nms": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 16.0
+    },
+    "brace_head_tuck_stiffness_nm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 95.0
+    },
+    "brace_reach_speed_mps": {
+      "type": "number",
+      "minimum": 0.1,
+      "default": 5.5
+    },
+    "brace_wall_probe_dist_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 120.0
+    },
+    "grab_default_max_force_n": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 680.0
+    },
+    "grab_endurance_drain_per_n_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.00025
+    },
+    "grab_reach_radius_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 55.0
+    },
+    "grab_release_cooldown_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.35
+    },
+    "grab_spring_damping_ns_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 420.0
+    },
+    "grab_spring_stiffness_n_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 5500.0
+    },
+    "gravity_mps2": {
+      "type": "number",
+      "minimum": 0.01,
+      "default": 9.80665
+    },
+    "initial_grab_anchor_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "initial_limb_chain_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "initial_support_vertex_capacity": {
+      "type": "integer",
+      "minimum": 3,
+      "default": 32
+    },
+    "max_consecutive_stumble_steps": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 6
+    },
+    "max_recoverable_cp_dist_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 105.0
+    },
+    "max_sole_gap_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 8.0
+    },
+    "max_step_reach_cm": {
+      "type": "number",
+      "minimum": 5.0,
+      "default": 68.0
+    },
+    "min_com_height_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 30.0
+    },
+    "min_pelvis_height_ratio_for_recovery": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.52
+    },
+    "min_upright_dot_for_recovery": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "default": 0.55
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "stance_max_force_n": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1800.0
+    },
+    "stance_support_kd_ns_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 420.0
+    },
+    "stance_support_kp_n_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 3200.0
+    },
+    "step_lift_clearance_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 14.0
+    },
+    "step_overshoot_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 16.0
+    },
+    "step_swing_duration_s": {
+      "type": "number",
+      "minimum": 0.02,
+      "default": 0.22
+    },
+    "stumble_trigger_margin_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 2.0
+    },
+    "support_margin_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1.5
+    },
+    "torso_counter_twist_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 36.0
+    },
+    "upright_max_torque_nm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 240.0
+    },
+    "upright_torque_kd_nms": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 48.0
+    },
+    "upright_torque_kp_nm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 260.0
+    },
+    "windmill_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 42.0
+    },
+    "windmill_max_torque_nm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 65.0
+    }
+  }
+}

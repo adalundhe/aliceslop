@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "white_furnace": {
+    "roughness_steps": 65,
+    "cos_theta_min": 0.02,
+    "cos_theta_steps": 48,
+    "hemisphere_samples": 8192,
+    "ideal_white_min_albedo": 0.97,
+    "max_gpu_records": 2048,
+    "max_gpu_angles": 128
+  }
+}

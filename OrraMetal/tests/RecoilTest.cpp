@@ -1,6 +1,6 @@
-#include "Combat/Recoil.hpp"
-#include "Combat/GuardLoad.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Combat/Recoil.hpp"
+#include "Game/Combat/GuardLoad.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <cstdio>
 #include <stdexcept>
 using namespace orra;

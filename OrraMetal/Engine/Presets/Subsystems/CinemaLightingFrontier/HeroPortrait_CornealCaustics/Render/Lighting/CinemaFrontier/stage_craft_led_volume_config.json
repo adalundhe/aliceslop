@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "importance_samples_per_query": 32,
+  "outer_wall_kelvin": 5000.0,
+  "outer_wall_brightness": 0.85,
+  "ceiling_kelvin": 5200.0,
+  "ceiling_brightness": 1.15,
+  "enable_led_moire_simulation": false,
+  "enable_off_axis_shift": false
+}

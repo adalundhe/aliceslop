@@ -1,4 +1,4 @@
-#include "Graph/Generated/ThreadEnergy.hpp"
+#include "Game/Graphs/Generated/ThreadEnergy.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>

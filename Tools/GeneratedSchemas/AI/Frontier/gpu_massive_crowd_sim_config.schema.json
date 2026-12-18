@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Frontier/gpu_massive_crowd_sim_config.schema.json",
+  "title": "GpuMassiveCrowdSimConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Frontier/gpu_massive_crowd_sim_config.json (source: OrraMetal/Engine/AI/Frontier/GpuMassiveCrowdSim.hpp:93)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "agent_radius_cm",
+    "arrival_radius_cm",
+    "cell_size_cm",
+    "contact_stiffness",
+    "default_max_agents",
+    "desired_speed_cm_s",
+    "flow_cell_size_cm",
+    "flow_grid_height",
+    "flow_grid_width",
+    "hash_table_buckets",
+    "hero_hysteresis_cm",
+    "hero_radius_cm",
+    "lane_alignment_radius_cm",
+    "lane_alignment_strength",
+    "lane_right_bias_strength",
+    "lod_mid_radius_cm",
+    "lod_near_radius_cm",
+    "max_accel_cm_s2",
+    "max_hero_demotions",
+    "max_hero_promotions",
+    "max_neighbors_per_agent",
+    "max_speed_cm_s",
+    "max_threat_impulses",
+    "max_turn_rate_rad_s",
+    "neighbor_radius_cm",
+    "panic_contagion_radius_cm",
+    "panic_contagion_rate",
+    "panic_decay_rate",
+    "panic_flee_threshold",
+    "panic_gradient_flee_strength",
+    "panic_speed_boost_scale",
+    "position_correction_gain",
+    "relaxation_time_sec",
+    "safety_margin_scale",
+    "schema_version",
+    "social_force_range_cm",
+    "social_force_strength",
+    "threadgroup_size",
+    "threat_flee_strength",
+    "time_horizon_sec",
+    "ue_mass_entity_reference_bytes_per_agent",
+    "wall_repulsion_dist_cm",
+    "wall_repulsion_strength"
+  ],
+  "properties": {
+    "agent_radius_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 35.0
+    },
+    "arrival_radius_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 60.0
+    },
+    "cell_size_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 200.0
+    },
+    "contact_stiffness": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 2400.0
+    },
+    "default_max_agents": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 100000
+    },
+    "desired_speed_cm_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 155.0
+    },
+    "flow_cell_size_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 400.0
+    },
+    "flow_grid_height": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "flow_grid_width": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "hash_table_buckets": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 1073741824,
+      "x-orra-power-of-two": true,
+      "default": 65536
+    },
+    "hero_hysteresis_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 250.0
+    },
+    "hero_radius_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 1800.0
+    },
+    "lane_alignment_radius_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 185.0
+    },
+    "lane_alignment_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 115.0
+    },
+    "lane_right_bias_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 420.0
+    },
+    "lod_mid_radius_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 12000.0
+    },
+    "lod_near_radius_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 4500.0
+    },
+    "max_accel_cm_s2": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 900.0
+    },
+    "max_hero_demotions": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "max_hero_promotions": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "max_neighbors_per_agent": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "max_speed_cm_s": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 280.0
+    },
+    "max_threat_impulses": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "max_turn_rate_rad_s": {
+      "type": "number",
+      "minimum": 0.01,
+      "default": 5.5
+    },
+    "neighbor_radius_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 220.0
+    },
+    "panic_contagion_radius_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 450.0
+    },
+    "panic_contagion_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 4.8
+    },
+    "panic_decay_rate": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.14
+    },
+    "panic_flee_threshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.99,
+      "default": 0.25
+    },
+    "panic_gradient_flee_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 750.0
+    },
+    "panic_speed_boost_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.85
+    },
+    "position_correction_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.6
+    },
+    "relaxation_time_sec": {
+      "type": "number",
+      "minimum": 0.02,
+      "default": 0.35
+    },
+    "safety_margin_scale": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 1.2
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "social_force_range_cm": {
+      "type": "number",
+      "minimum": 0.5,
+      "default": 50.0
+    },
+    "social_force_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 820.0
+    },
+    "threadgroup_size": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 1024,
+      "x-orra-power-of-two": true,
+      "default": 256
+    },
+    "threat_flee_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1250.0
+    },
+    "time_horizon_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "default": 1.6
+    },
+    "ue_mass_entity_reference_bytes_per_agent": {
+      "type": "integer",
+      "minimum": 64,
+      "default": 2560
+    },
+    "wall_repulsion_dist_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 90.0
+    },
+    "wall_repulsion_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1400.0
+    }
+  }
+}

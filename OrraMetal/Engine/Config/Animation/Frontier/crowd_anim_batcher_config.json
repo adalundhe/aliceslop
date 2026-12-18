@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "tier0_hero_max_dist_cm": 1400.0,
+  "tier1_mid_max_dist_cm": 3500.0,
+  "tier2_crowd_max_dist_cm": 9000.0,
+  "tier0_max_active_slots": 64,
+  "tier1_max_active_slots": 256,
+  "tier1_reduced_bone_count": 16,
+  "default_agent_capacity": 1024,
+  "tier0_update_hz": 60.0,
+  "tier1_update_hz": 30.0,
+  "tier2_update_hz": 15.0,
+  "frustum_padding_cm": 120.0,
+  "parallel_chunk_size": 16
+}

@@ -1,0 +1,449 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Camera/physical_lens_config.schema.json",
+  "title": "PhysicalLensConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Camera/physical_lens_config.json (source: OrraMetal/Engine/Camera/PhysicalLens.hpp:1230)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "auto_exposure",
+    "autofocus",
+    "optics",
+    "schema_version",
+    "sensor"
+  ],
+  "properties": {
+    "auto_exposure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapt_speed_bright_to_dark",
+        "adapt_speed_dark_to_bright",
+        "exposure_comp_ev",
+        "high_percentile",
+        "key_value",
+        "low_percentile",
+        "max_ev100",
+        "min_ev100",
+        "spot_radius_norm"
+      ],
+      "properties": {
+        "adapt_speed_bright_to_dark": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 30.0,
+          "default": 1.6
+        },
+        "adapt_speed_dark_to_bright": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 30.0,
+          "default": 3.5
+        },
+        "exposure_comp_ev": {
+          "type": "number",
+          "minimum": -10.0,
+          "maximum": 10.0,
+          "default": 0.0
+        },
+        "high_percentile": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.95
+        },
+        "key_value": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 2.0,
+          "default": 0.18
+        },
+        "low_percentile": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.95,
+          "default": 0.1
+        },
+        "max_ev100": {
+          "type": "number",
+          "minimum": -12.0,
+          "maximum": 24.0,
+          "default": 18.0
+        },
+        "min_ev100": {
+          "type": "number",
+          "minimum": -16.0,
+          "maximum": 20.0,
+          "default": -4.0
+        },
+        "spot_radius_norm": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.9,
+          "default": 0.12
+        }
+      }
+    },
+    "autofocus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contrast_hunt_amp",
+        "damping_ratio",
+        "max_accel_diopters_per_sec2",
+        "max_focus_m",
+        "max_speed_diopters_per_sec",
+        "min_focus_m",
+        "natural_omega"
+      ],
+      "properties": {
+        "contrast_hunt_amp": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.25,
+          "default": 0.015
+        },
+        "damping_ratio": {
+          "type": "number",
+          "minimum": 0.35,
+          "maximum": 2.0,
+          "default": 1.0
+        },
+        "max_accel_diopters_per_sec2": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 200.0,
+          "default": 36.0
+        },
+        "max_focus_m": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 100000.0,
+          "default": 1000.0
+        },
+        "max_speed_diopters_per_sec": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 30.0,
+          "default": 4.5
+        },
+        "min_focus_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10.0,
+          "default": 0.25
+        },
+        "natural_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 100.0,
+          "default": 14.0
+        }
+      }
+    },
+    "optics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "abbe_number_vd",
+        "anamorphic_mumps",
+        "anamorphic_squeeze",
+        "aperture_fstop",
+        "distortion_k1",
+        "distortion_k2",
+        "distortion_k3",
+        "distortion_p1",
+        "distortion_p2",
+        "exit_pupil_offset_mm",
+        "exposure_bias_ev",
+        "far_plane_cm",
+        "focal_length_mm",
+        "focus_breathing_strength",
+        "focus_distance_m",
+        "frame_rate_fps",
+        "iris_blade_count",
+        "iris_blade_curvature",
+        "iris_rotation_rad",
+        "iso",
+        "lateral_ca_strength",
+        "longitudinal_ca_strength",
+        "max_focal_mm",
+        "mechanical_vignette_strength",
+        "min_focal_mm",
+        "natural_vignette_strength",
+        "near_plane_cm",
+        "optical_transmission",
+        "principal_plane_sep_mm",
+        "shutter_angle_deg",
+        "use_infinite_far_plane",
+        "varifocal_shift_coeff",
+        "zoom_model",
+        "zoom_omega"
+      ],
+      "properties": {
+        "abbe_number_vd": {
+          "type": "number",
+          "minimum": 15.0,
+          "maximum": 120.0,
+          "default": 64.17
+        },
+        "anamorphic_mumps": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "anamorphic_squeeze": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 3.0,
+          "default": 1.0
+        },
+        "aperture_fstop": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 64.0,
+          "default": 2.0
+        },
+        "distortion_k1": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "distortion_k2": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "distortion_k3": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "distortion_p1": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "default": 0.0
+        },
+        "distortion_p2": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "default": 0.0
+        },
+        "exit_pupil_offset_mm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 18.0
+        },
+        "exposure_bias_ev": {
+          "type": "number",
+          "minimum": -10.0,
+          "maximum": 10.0,
+          "default": 0.0
+        },
+        "far_plane_cm": {
+          "type": "number",
+          "minimum": 100.0,
+          "maximum": 10000000.0,
+          "default": 100000.0
+        },
+        "focal_length_mm": {
+          "type": "number",
+          "default": 35.0
+        },
+        "focus_breathing_strength": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 1.5,
+          "default": 0.65
+        },
+        "focus_distance_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10000.0,
+          "default": 3.5
+        },
+        "frame_rate_fps": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 480.0,
+          "default": 60.0
+        },
+        "iris_blade_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15,
+          "default": 9
+        },
+        "iris_blade_curvature": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.25
+        },
+        "iris_rotation_rad": {
+          "type": "number",
+          "default": 0.0
+        },
+        "iso": {
+          "type": "number",
+          "minimum": 25.0,
+          "maximum": 409600.0,
+          "default": 800.0
+        },
+        "lateral_ca_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 0.25
+        },
+        "longitudinal_ca_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 0.15
+        },
+        "max_focal_mm": {
+          "type": "number",
+          "default": 600.0
+        },
+        "mechanical_vignette_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.5,
+          "default": 0.25
+        },
+        "min_focal_mm": {
+          "type": "number",
+          "default": 12.0
+        },
+        "natural_vignette_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.5,
+          "default": 0.65
+        },
+        "near_plane_cm": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1000.0,
+          "default": 2.0
+        },
+        "optical_transmission": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1.0,
+          "default": 0.92
+        },
+        "principal_plane_sep_mm": {
+          "type": "number",
+          "minimum": -50.0,
+          "maximum": 100.0,
+          "default": 0.0
+        },
+        "shutter_angle_deg": {
+          "type": "number",
+          "minimum": 11.25,
+          "maximum": 360.0,
+          "default": 180.0
+        },
+        "use_infinite_far_plane": {
+          "type": "boolean",
+          "default": false
+        },
+        "varifocal_shift_coeff": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.08
+        },
+        "zoom_model": {
+          "type": "string",
+          "minLength": 1,
+          "default": "parfocal"
+        },
+        "zoom_omega": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 100.0,
+          "default": 10.0
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sensor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_iso",
+        "dynamic_range_stops",
+        "format",
+        "height_mm",
+        "pixel_pitch_um",
+        "readout_time_ms",
+        "shutter_readout_mode",
+        "width_mm"
+      ],
+      "properties": {
+        "base_iso": {
+          "type": "number",
+          "minimum": 25.0,
+          "maximum": 102400.0,
+          "default": 800.0
+        },
+        "dynamic_range_stops": {
+          "type": "number",
+          "minimum": 6.0,
+          "maximum": 24.0,
+          "default": 15.5
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1,
+          "default": "full_frame_36x24"
+        },
+        "height_mm": {
+          "type": "number",
+          "minimum": 3.0,
+          "maximum": 80.0,
+          "default": 24.0
+        },
+        "pixel_pitch_um": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 30.0,
+          "default": 5.95
+        },
+        "readout_time_ms": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 50.0,
+          "default": 8.0
+        },
+        "shutter_readout_mode": {
+          "type": "string",
+          "minLength": 1,
+          "default": "global"
+        },
+        "width_mm": {
+          "type": "number",
+          "minimum": 4.0,
+          "maximum": 100.0,
+          "default": 36.0
+        }
+      }
+    }
+  }
+}

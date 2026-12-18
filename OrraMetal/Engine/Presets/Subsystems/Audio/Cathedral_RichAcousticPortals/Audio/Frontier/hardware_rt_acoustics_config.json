@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "ray_count": 8192,
+  "max_bounces": 6,
+  "max_early_taps": 96,
+  "max_ray_distance_m": 180.0,
+  "early_reflection_window_ms": 120.0,
+  "rir_duration_sec": 4.0,
+  "rir_echogram_bins": 256
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "kodak_double_x_5222",
+    "blend_weight": 1.0,
+    "enable_halation": true,
+    "halation_strength": 1.4,
+    "halation_threshold": 0.9,
+    "enable_grain": true,
+    "grain_strength": 1.15,
+    "print_contrast_scale": 1.65,
+    "saturation_scale": 0.0
+  },
+  "matte_box_defaults": {
+    "nd_optical_density": 1.5
+  }
+}

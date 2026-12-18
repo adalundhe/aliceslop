@@ -1,6 +1,6 @@
-#include "ApplauseHunt.hpp"
-#include "ApplauseSurface.hpp"
-#include "PalmBounds.hpp"
+#include "Game/Enemies/ApplauseHunt.hpp"
+#include "Game/Enemies/ApplauseSurface.hpp"
+#include "Game/Characters/Garments/PalmBounds.hpp"
 #include <cstdio>
 
 using namespace orra;

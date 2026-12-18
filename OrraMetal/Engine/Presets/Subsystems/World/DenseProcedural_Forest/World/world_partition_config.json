@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "total_memory_budget_mb": 512.0,
+  "total_io_budget_mb_per_sec": 384.0,
+  "dynamic_reserve_mb": 48.0,
+  "rings": {
+    "near": {
+      "memory_budget_mb": 256.0,
+      "io_budget_mb_per_sec": 200.0
+    },
+    "mid": {
+      "memory_budget_mb": 128.0,
+      "io_budget_mb_per_sec": 96.0
+    },
+    "far": {
+      "memory_budget_mb": 80.0,
+      "io_budget_mb_per_sec": 56.0
+    },
+    "vista": {
+      "memory_budget_mb": 48.0,
+      "io_budget_mb_per_sec": 32.0
+    }
+  }
+}

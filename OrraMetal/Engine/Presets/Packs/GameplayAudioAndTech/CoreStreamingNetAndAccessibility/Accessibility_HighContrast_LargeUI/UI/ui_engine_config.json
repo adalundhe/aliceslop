@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "msdf_atlas_width": 1024,
+  "msdf_atlas_height": 512,
+  "msdf_px_range": 6.0,
+  "accessibility_scale_min": 1.0,
+  "accessibility_scale_max": 2.5,
+  "default_accessibility_scale": 1.5,
+  "default_appearance": {
+    "fill_color": [
+      0.02,
+      0.02,
+      0.04,
+      0.98
+    ],
+    "border_color": [
+      0.88,
+      0.92,
+      0.98,
+      1.0
+    ],
+    "focused_border_color": [
+      1.0,
+      0.92,
+      0.1,
+      1.0
+    ],
+    "text_color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "border_width_px": 3.0,
+    "focused_border_width_px": 5.0,
+    "font_size_px": 30.0
+  }
+}

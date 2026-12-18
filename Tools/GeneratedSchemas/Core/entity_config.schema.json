@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Core/entity_config.schema.json",
+  "title": "EntityConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Core/entity_config.json (source: OrraMetal/Engine/Core/Entity.hpp:95)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "initial_bindings_capacity",
+    "initial_component_pool_capacity",
+    "initial_entity_capacity",
+    "initial_message_handler_capacity",
+    "revision_batch_size",
+    "schema_version"
+  ],
+  "properties": {
+    "initial_bindings_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 64
+    },
+    "initial_component_pool_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 256
+    },
+    "initial_entity_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 256
+    },
+    "initial_message_handler_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 16
+    },
+    "revision_batch_size": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1073741824,
+      "x-orra-power-of-two": true,
+      "default": 4096
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

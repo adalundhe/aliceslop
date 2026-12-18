@@ -1,6 +1,6 @@
 #pragma once
 // Compiled PadProfile.orr  b1e795ce948168e32856eedd4e5e97f801c52f833d4a1aa09d3f72990ab991d6
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::PadProfile {
 struct Data {
     float stationMm;

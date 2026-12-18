@@ -1,12 +1,12 @@
 // Exercise one human-rate tap through the queue, the actual opposed
 // encounter, body and previous-pose histories, with no live save.
-#include "Observe.hpp"
-#include "Nell.hpp"
-#include "Groom.hpp"
-#include "DressMotion.hpp"
-#include "Tape.hpp"
-#include "ParryRoute.hpp"
-#include "Residency.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Characters/Nell/Groom.hpp"
+#include "Game/Characters/Garments/DressMotion.hpp"
+#include "Game/City/Tape.hpp"
+#include "Game/Combat/ParryRoute.hpp"
+#include "Game/Runtime/Residency.hpp"
 #include <array>
 #include <algorithm>
 #include <cmath>
@@ -21,8 +21,8 @@ void require( bool ok, const char* message, int i = -1 ) {
 	if ( !ok )
 		throw std::runtime_error( std::string( message ) + " at tick " + std::to_string( i ) );
 }
-#include "ReceiptSurface.inl"
-#include "PalmMeasure.inl"
+#include "tests/ReceiptSurface.inl"
+#include "tests/PalmMeasure.inl"
 struct InputSink {
 	bool portrait = false;
 	float yaw = 0, pitch = 0, zoom = 1;

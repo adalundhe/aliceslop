@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "max_provenance_entries": 16384,
+  "max_history_generations": 64,
+  "max_wiring_nodes": 4096,
+  "max_wiring_edges": 16384,
+  "flag_orphaned_producers": true,
+  "flag_starved_consumers": true,
+  "flag_unread_config_keys": true,
+  "flag_unit_mismatches": true,
+  "flag_undamped_cycles": true,
+  "max_allowed_cycle_gain": 1.0
+}

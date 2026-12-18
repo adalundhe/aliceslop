@@ -1,5 +1,5 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p Saved/OrraMetal/Cache
-exec python3 -B OrraMetal/Provenance.py --build "$@"
+exec Tools/orra lock -- make -f OrraMetal/Makefile "$@"

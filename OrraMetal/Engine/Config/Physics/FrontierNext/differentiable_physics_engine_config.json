@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "max_tape_steps": 512,
+  "max_articulated_links": 8,
+  "max_cloth_nodes": 256,
+  "max_cloth_springs": 1024,
+  "max_optimizer_params": 512,
+  "lbfgs_history": 8,
+  "adam_beta1": 0.9,
+  "adam_beta2": 0.999,
+  "adam_epsilon": 1e-8,
+  "grad_clip_norm": 100000.0,
+  "smooth_norm_epsilon": 1e-8,
+  "finite_diff_epsilon": 1e-6
+}

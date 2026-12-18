@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "swe_dx_m": 0.15,
+  "swe_dt_s": 0.008333334,
+  "swe_vorticity_eps": 0.28,
+  "swe_foam_decay_per_s": 0.22,
+  "swe_splash_emit_threshold": 0.75
+}

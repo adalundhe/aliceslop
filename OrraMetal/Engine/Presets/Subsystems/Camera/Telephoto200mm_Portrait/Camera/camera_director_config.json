@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "aim_over_shoulder": {
+    "lens": {
+      "focal_length_mm": 200.0,
+      "sensor_width_mm": 54.12,
+      "aperture_fstop": 2.0,
+      "focus_distance_cm": 420.0
+    }
+  },
+  "trauma_shake": {
+    "max_pitch_rad": 0.015,
+    "max_yaw_rad": 0.012,
+    "max_roll_rad": 0.015,
+    "max_translate_cm": 2.0
+  },
+  "cinema_optics": {
+    "sensor_format": "arri_alexa_65",
+    "default_film_stock": "fuji_eterna_500t",
+    "film_blend_weight": 0.85,
+    "optical_transmission": 0.94,
+    "focus_breathing_strength": 0.25
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Graph/Frontier/node_graph_debugger_and_gpu_backend_config.schema.json",
+  "title": "NodeGraphDebuggerAndGpuBackendConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Graph/Frontier/node_graph_debugger_and_gpu_backend_config.json (source: OrraMetal/Engine/Graph/Frontier/NodeGraphDebuggerAndGpuBackend.hpp:158)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "codegen",
+    "debugger",
+    "diff",
+    "ir",
+    "schema_version"
+  ],
+  "properties": {
+    "codegen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "emit_debug_comments",
+        "max_emitted_source_bytes",
+        "metal_language_version_major",
+        "metal_language_version_minor",
+        "threadgroup_width"
+      ],
+      "properties": {
+        "emit_debug_comments": {
+          "type": "boolean",
+          "default": false
+        },
+        "max_emitted_source_bytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "default": 262144
+        },
+        "metal_language_version_major": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 4,
+          "default": 3
+        },
+        "metal_language_version_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9,
+          "default": 1
+        },
+        "threadgroup_width": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        }
+      }
+    },
+    "debugger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_breakpoints",
+        "max_step_budget",
+        "trace_ring_capacity"
+      ],
+      "properties": {
+        "max_breakpoints": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_step_budget": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        },
+        "trace_ring_capacity": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 1073741824,
+          "x-orra-power-of-two": true,
+          "default": 1024
+        }
+      }
+    },
+    "diff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ignore_visual_layout",
+        "max_diff_entries"
+      ],
+      "properties": {
+        "ignore_visual_layout": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_diff_entries": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        }
+      }
+    },
+    "ir": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enable_constant_folding",
+        "enable_dce",
+        "max_edges",
+        "max_inputs",
+        "max_nodes",
+        "max_optimization_passes",
+        "max_outputs",
+        "max_subgraph_depth",
+        "reject_osl_script_nodes"
+      ],
+      "properties": {
+        "enable_constant_folding": {
+          "type": "boolean",
+          "default": true
+        },
+        "enable_dce": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_edges": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        },
+        "max_inputs": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2048
+        },
+        "max_optimization_passes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "max_outputs": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_subgraph_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        },
+        "reject_osl_script_nodes": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

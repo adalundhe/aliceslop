@@ -1,0 +1,131 @@
+{
+  "": {
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/primary.swiftdeps"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/Catalogs.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Catalogs.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Catalogs.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Catalogs~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Catalogs.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Catalogs.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/EngineService.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/EngineService.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/EngineService.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/EngineService~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/EngineService.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/EngineService.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/Films.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Films.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Films.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Films~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Films.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Films.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/GuideLibrary.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/GuideLibrary.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/GuideLibrary.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/GuideLibrary~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/GuideLibrary.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/GuideLibrary.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/Guides.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Guides.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Guides.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Guides~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Guides.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Guides.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/Images.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Images.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Images.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Images~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Images.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Images.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/JSON.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/JSON.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/JSON.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/JSON~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/JSON.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/JSON.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/JSONText.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/JSONText.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/JSONText.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/JSONText~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/JSONText.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/JSONText.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/Jobs.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Jobs.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Jobs.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Jobs~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Jobs.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Jobs.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/LineReader.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/LineReader.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/LineReader.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/LineReader~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/LineReader.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/LineReader.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/MCPProbe.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/MCPProbe.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/MCPProbe.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/MCPProbe~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/MCPProbe.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/MCPProbe.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/Problems.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Problems.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Problems.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Problems~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Problems.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Problems.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/RemoteClient.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/RemoteClient.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/RemoteClient.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/RemoteClient~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/RemoteClient.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/RemoteClient.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/Settings.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Settings.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Settings.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Settings~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Settings.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Settings.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/Systems.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Systems.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Systems.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Systems~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Systems.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Systems.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/Truncation.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Truncation.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Truncation.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Truncation~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Truncation.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Truncation.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/Usage.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Usage.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Usage.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Usage~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Usage.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Usage.dia"
+  },
+  "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/Sources/OrraKit/Workspace.swift": {
+    "dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Workspace.d",
+    "object": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Workspace.swift.o",
+    "swiftmodule": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Workspace~partial.swiftmodule",
+    "swift-dependencies": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Workspace.swiftdeps",
+    "diagnostics": "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraKit.build/Workspace.dia"
+  }
+}

@@ -1,10 +1,10 @@
 // Check the aperture at both wet margins and the skin actually submitted
 // to the camera and shadow passes, including the previous draw. Recording
 // can skip a tick. The motor, tear film and blink count cannot.
-#include "SurfaceProbe.hpp"
-#include "Observe.hpp"
-#include "FineGroom.hpp"
-#include "LashGroom.hpp"
+#include "tests/SurfaceProbe.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/Characters/Nell/FineGroom.hpp"
+#include "Game/Characters/Nell/LashGroom.hpp"
 #include <cstring>
 #include <array>
 #include <algorithm>
@@ -17,7 +17,7 @@ void check( bool ok, const char* message, int tick = 0 ) {
 	if ( !ok )
 		throw std::runtime_error( std::string( message ) + " at tick " + std::to_string( tick ) );
 }
-#include "FineMeasure.inl"
+#include "tests/FineMeasure.inl"
 struct Inspect {
 	SurfaceProbe probe;
 	FineMeasure hairs{ probe };

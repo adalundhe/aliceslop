@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/NavAnimAndRigging/FacialPerformance_CloseUpHero",
+  "category": "Packs",
+  "domain": "NavAnimAndRigging",
+  "title": "Facial Performance — 96-AU Hero Close-Up & Neural Micro-Deform",
+  "summary": "Feature-film hero close-up facial rig: 96 FACS action units & 128 corrective combo rules smoothed at 42 Hz, nuanced sticky-lip seal & physiological micro-saccades, 96-channel sequencer FACS, 12-bone DQS skinning with strain wrinkles, and 96-wide neural tissue deformer.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "rigging",
+    "facial",
+    "facs",
+    "hero",
+    "close-up",
+    "cinematics",
+    "neural-deform"
+  ],
+  "overridden_modules": [
+    "Cinematics/sequencer_config.json",
+    "Rigging/Frontier/facial_rig_system_config.json",
+    "Rigging/Frontier/gpu_skinning_and_micro_deform_config.json",
+    "Rigging/Frontier/neural_tissue_deformer_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (96-AU combo graph + 96-wide neural tissue inference on hero face)",
+    "gpu_impact": "low-medium (12-influence DQS + edge-strain micro-wrinkle normals)",
+    "memory_impact": "low (~4 MiB for 96-unit neural tissue weights & 96-channel FACS)",
+    "notes": "Reserved for protagonist/cinematic close-ups; pair with Crowd60FPS_UltraLeanRig for background NPCs."
+  }
+}

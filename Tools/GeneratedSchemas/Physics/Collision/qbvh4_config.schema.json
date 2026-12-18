@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Collision/qbvh4_config.schema.json",
+  "title": "Qbvh4Config",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Collision/qbvh4_config.json (source: OrraMetal/Engine/Physics/Collision/QBVH4.hpp:59)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_leaf_margin_cm",
+    "max_worker_threads",
+    "parallel_morton_chunk",
+    "parallel_morton_threshold",
+    "parallel_query_min_chunk",
+    "parallel_query_min_count",
+    "schema_version"
+  ],
+  "properties": {
+    "default_leaf_margin_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.012
+    },
+    "max_worker_threads": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256,
+      "default": 0
+    },
+    "parallel_morton_chunk": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 64
+    },
+    "parallel_morton_threshold": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1000000,
+      "default": 512
+    },
+    "parallel_query_min_chunk": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 16
+    },
+    "parallel_query_min_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

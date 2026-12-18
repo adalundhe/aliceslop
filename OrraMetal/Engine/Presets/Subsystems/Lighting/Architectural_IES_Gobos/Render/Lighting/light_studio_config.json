@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "max_studio_lights": 2048,
+  "default_exposure_ev100": 9.5,
+  "default_ambient_nits": 0.65,
+  "default_sky_portal_gain": 1.35,
+  "default_preset": "candlelit_interior",
+  "enable_light_linking": true,
+  "enable_gaffer_tools": true
+}

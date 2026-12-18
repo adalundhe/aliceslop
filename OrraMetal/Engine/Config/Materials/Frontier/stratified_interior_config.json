@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "rain_half_saturation": 0.08,
+  "wet_roughness_floor": 0.06,
+  "wet_roughness_scale": 0.45,
+  "moisture_impedance_gain": 0.12,
+  "default_boundary_noise_amp_mm": 0.35,
+  "default_boundary_noise_freq_inv_mm": 0.08,
+  "max_profiles": 512,
+  "cpu_parallel_chunk": 256
+}

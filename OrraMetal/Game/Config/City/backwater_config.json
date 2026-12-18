@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "first_member_id": 200,
+  "member_count": 6,
+  "face_count": 26,
+  "sill_cm": 1765.5,
+  "min_east_reach_cm": 3970.0,
+  "underside_cm": -13.0,
+  "fender_top_cm": 59.0,
+  "landing_top_cm": 8.0,
+  "pen_wall_top_cm": 4.0,
+  "pen_entrance_gap_cm": 114.0
+}

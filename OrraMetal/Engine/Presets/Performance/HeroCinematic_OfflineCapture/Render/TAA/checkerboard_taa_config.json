@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "drs": {
+    "target_frame_ms": 41.6,
+    "min_scale": 1.0,
+    "max_scale": 1.0
+  },
+  "sharpness": 0.15,
+  "film_grain_strength": 0.0,
+  "history_blend_min": 0.02,
+  "history_blend_max": 0.98,
+  "variance_gamma": 1.5
+}

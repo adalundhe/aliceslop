@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Cooker/StrictStudio_12Canary_8Weights",
+  "category": "Subsystems",
+  "domain": "Cooker",
+  "title": "Strict Studio CI Gate (8 Weights & Tight Geometry Tolerances)",
+  "summary": "Strict asset-cooker and validator gate enforcing 8 bone influences, tight 0.002 skin-weight sum & 0.01 normal tolerances, closed manifold meshes, mandatory OSL rejection, and seam-preserving QEM meshlets.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "cooker",
+    "validator",
+    "ci-gate",
+    "strict",
+    "8-weights",
+    "geometry"
+  ],
+  "overridden_modules": [
+    "Cooker/asset_cooker_config.json",
+    "Cooker/asset_validator_config.json",
+    "Geometry/collider_fitter_config.json",
+    "Geometry/mesh_processor_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium at cook time",
+    "gpu_impact": "none (offline cook/validation)",
+    "memory_impact": "low",
+    "notes": "Catches broken normals, non-manifold edges, orphan bundle refs, and forbidden OSL nodes before assets reach runtime."
+  }
+}

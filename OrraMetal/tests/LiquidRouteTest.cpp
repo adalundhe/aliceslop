@@ -1,5 +1,5 @@
-#include "Lighting/Rays/LiquidRoutes.hpp"
-#include "TideMark.h"
+#include "Game/Lighting/Rays/LiquidRoutes.hpp"
+#include "Game/City/TideMark.h"
 #include <array>
 #include <cmath>
 #include <cstdio>
@@ -44,10 +44,11 @@ void inspect( const City& city, const City::Parcel& p, const Mesh& m, ParcelRead
 		const auto condition = q::Condition::from( b.liquid.fromWater() );
 		const auto* src = resources::LiquidMaterial::find( condition.material );
 		check( src, "Unknown material in submitted geometry" );
-		const auto prop = q::evaluate( *src, condition.kelvin, condition.surfacePa );
+		const auto& profile = q::fromAsset( *src );
+		const auto prop = q::evaluate( profile, condition.kelvin, condition.surfacePa );
 		wet.push_back( { physics::liquidId( city, p, uint32_t( k ) ), unsigned( wet.size() + 1 ),
 						 b.centre - b.half, b.centre + b.half,
-						 float( l::refraction::resolve( *src, prop ).inAir ) } );
+						 float( l::refraction::resolve( profile, prop ).inAir ) } );
 	}
 	const V3 offset = p.origin - V3{ p.x * City::block, p.y * City::block, 0 };
 	for ( size_t k = 0; k < m.indices.size(); k += 3 ) {
@@ -203,7 +204,7 @@ void run() {
 				 shells, quads, loaded, thick, thin, negative, returns, levels[0], levels[1], levels[2],
 				 levels[3] );
 }
-}
+} // namespace
 int main() {
 	try {
 		run();

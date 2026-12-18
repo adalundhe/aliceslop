@@ -1,0 +1,17 @@
+{
+  "stage": 1,
+  "seconds": 8,
+  "rate": 30,
+  "items": [
+    { "id": "hollow", "kind": "world.terrain", "name": "Hollow", "values": { "shape": "SdfShapeCrater", "atCm": [-260, -220, 0], "radiusCm": 120, "depthCm": 40, "rimHeightCm": 10, "rimWidthCm": 40 } },
+    { "id": "brazier", "kind": "fields.thermalPhase", "name": "Brazier", "values": { "centerCm": [0, 0, 0], "radiusCm": 120, "featherCm": 260, "fromSec": 1, "sample": { "temperatureK": 420, "heatFluxWm2": 900 } } },
+    { "id": "draught", "kind": "fields.velocityPressure", "name": "Draught", "values": { "centerCm": [0, 320, 100], "radiusCm": 300, "featherCm": 200, "sample": { "velX": 3, "velY": -1, "overpressurePa": 12 } } },
+    { "id": "flags", "kind": "fields.porousSubstrate", "name": "Flagstones", "values": { "centerCm": [0, 0, 0], "radiusCm": 700, "featherCm": 0, "sample": { "porosity01": 0.12, "poreRadiusUm": 40, "baseContactAngleDeg": 55 } } },
+    { "id": "spill", "kind": "fields.surfaceLiquid", "name": "Spilled oil", "values": { "centerCm": [260, -160, 0], "radiusCm": 90, "featherCm": 60, "fromSec": 3, "sample": { "filmThicknessMm": 0.6, "poreSaturation01": 0.3, "scentVolatility01": 0.7, "visualTrailContrast01": 0.5, "primarySpeciesId": "kLiquidSpeciesLampOil", "surfaceFlags": { "kSurfFlagFlammableOil": true } } } },
+    { "id": "splash", "kind": "fields.deposit", "name": "The lamp falls", "values": { "atCm": [260, -160, 0], "atSec": 3, "event": { "volumeMl": 400, "impactSpeedMps": 2.5, "speciesId": "kLiquidSpeciesLampOil", "sourceKind": "kDepositSourceCustom", "flags": { "kDepositFlagVolatile": true } } } },
+    { "id": "thump", "kind": "fields.impulse", "name": "The door slams", "values": { "atCm": [-500, 0, 150], "atSec": 5, "event": { "overpressurePa": 180, "impulseDirX": 1, "sourceKind": "kPressureSourceCustom", "flags": { "kPressureFlagAcousticOnly": true } } } },
+    { "id": "fireside", "kind": "fields.probe", "name": "By the fire", "values": { "atCm": [80, 0, 0] } },
+    { "id": "slick", "kind": "fields.probe", "name": "On the oil", "values": { "atCm": [260, -160, 0], "baseFriction": 0.8 } },
+    { "id": "doorway", "kind": "fields.probe", "name": "In the doorway", "values": { "atCm": [-500, 0, 150] } }
+  ]
+}

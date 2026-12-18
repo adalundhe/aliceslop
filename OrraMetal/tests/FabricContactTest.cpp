@@ -1,4 +1,4 @@
-#include "Combat/FabricContact.hpp"
+#include "Game/Combat/FabricContact.hpp"
 #include <cstdio>
 #include <stdexcept>
 

@@ -1,5 +1,5 @@
 #pragma once
-#include "TouchGeometry.hpp"
+#include "tests/TouchGeometry.hpp"
 #include <cstdint>
 
 namespace orra::touchTest {

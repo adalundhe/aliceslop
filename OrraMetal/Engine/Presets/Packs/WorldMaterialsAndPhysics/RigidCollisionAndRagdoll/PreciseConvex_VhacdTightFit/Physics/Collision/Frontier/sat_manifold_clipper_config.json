@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_max_hull_vertices": 512,
+  "default_max_hull_faces": 256,
+  "default_max_hull_edges": 768
+}

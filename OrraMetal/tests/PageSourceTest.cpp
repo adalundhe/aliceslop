@@ -1,5 +1,7 @@
-#include "Visibility/PageSource.hpp"
-#include "Lighting/Rays/RayPrograms.hpp"
+#include "Engine/Core/Jobs.hpp"
+#include "Game/Runtime/ProjectConfig.hpp"
+#include "Game/Visibility/PageSource.hpp"
+#include "Game/Lighting/Rays/RayPrograms.hpp"
 #include <cassert>
 #include <cstdio>
 #include <climits>
@@ -87,6 +89,87 @@ void binding() {
 	rejects<std::logic_error>( [&] { pages.at( 0 ); } );
 	assert( copy.at( 0 ).count == 6 && copy.source( 0 ).data.revision == pages::geometry( original, {} ) );
 }
+// Stream real street geometry. A nested call may get just its caller,
+// even when the hardware could have supplied all three tasks.
+void nestedPages() {
+	auto& team = ::engine::core::allCoreTeam();
+	size_t near = 0, far = 0, groups = 0, panels = 0, bad = 0;
+	for ( V3 location : { V3{}, V3{ 10545, 2470, 0 }, V3{ -36800, -1600, 0 } } ) {
+		auto city = std::make_unique<City>();
+		unsigned nearSite = 0, farSite = 0;
+		city->stream( location, [&]( const City::Parcel& p, const Mesh& m ) {
+			if ( m.indices.size() < 1500 || ( p.lod < 2 ? nearSite : farSite ) >= 3u )
+				return;
+			const auto serial = RenderTiles::compile( m, p.origin, []( size_t n, const auto& build ) {
+				for ( size_t k = 0; k < n; ++k )
+					build( k );
+			} );
+			const auto occluders =
+				p.lod < 2 ? VisibilityPanels::compile( m, City::opaqueForCamera ) : VisibilityPanels{};
+			if ( !serial.runCount() || ( p.lod < 2 && !occluders.size() ) )
+				return;
+			if ( p.lod < 2 ) {
+				++nearSite;
+				++near;
+			} else {
+				++farSite;
+				++far;
+			}
+			groups += serial.runCount();
+			panels += occluders.size();
+			const auto id = pages::geometry( m, p.origin );
+			auto compare = [&]() {
+				pages::Streets<Packet> incoming;
+				unsigned uploads = 0;
+				const auto upload = [&]( const Mesh& s ) {
+					++uploads;
+					return Packet{ uint32_t( s.indices.size() ), {} };
+				};
+				if ( !incoming.bind( p, m, upload ) )
+					throw std::logic_error( "Lost fresh street" );
+				const auto& d = incoming.source( p.slot ).data;
+				bool wrong = d.revision != id || d.tiles.runCount() != serial.runCount() ||
+							 d.panels.size() != occluders.size();
+				const auto anchor = StaticTile::at( p.origin.xy );
+				for ( size_t n = 0; n < m.indices.size(); n += std::max<size_t>( 1, m.indices.size() / 7 ) ) {
+					const auto v = StaticTile::at( m.vertices[m.indices[n]].p.xy );
+					const StaticTile tile{ anchor.x + v.x, anchor.y + v.y };
+					auto ranges = [&]( const RenderTiles& t ) {
+						std::vector<std::pair<uint32_t, uint32_t>> x;
+						t.each( tile,
+								[&]( uint32_t begin, uint32_t count ) { x.emplace_back( begin, count ); } );
+						return x;
+					};
+					if ( ranges( serial ) != ranges( d.tiles ) )
+						wrong = true;
+				}
+				if ( incoming.bind( p, m, upload ) || uploads != 1 )
+					wrong = true;
+				bad += wrong;
+			};
+			compare();
+			// A quick sibling could retire before the page dispatch. Hold
+			// the other workers in the parent until the nested build finishes.
+			const uint32_t width = team.resolveThreads( 0u );
+			for ( unsigned free = 0; free < std::min( 2u, width ); ++free ) {
+				const uint32_t request = width - free;
+				team.runWithBarrier( request, [&]( uint32_t worker, uint32_t active, auto& parent ) {
+					if ( worker + 1 == active ) {
+						if ( active != request || team.idleWorkers() + active != team.maxThreads() )
+							throw std::logic_error( "Incorrect nested page test occupancy" );
+						compare();
+					}
+					uint32_t epoch = 0;
+					(void)parent.wait( epoch );
+				} );
+			}
+		} );
+	}
+	std::fprintf( stderr, "Street tasks workers=%u near=%zu far=%zu ranges=%zu panels=%zu incomplete=%zu\n",
+				  team.maxThreads(), near, far, groups, panels, bad );
+	if ( !near || !far || !groups || !panels || bad )
+		throw std::logic_error( "Incomplete nested static submission" );
+}
 void runoff() {
 	using R = lighting::RayPrograms;
 	using D = R::Deposit;
@@ -168,6 +251,15 @@ size_t cover() {
 }
 } // namespace
 int main() {
+	auto session = ::game::orra::runtime::projectRegistry( nullptr, "OrraMetal" );
+	auto& registry = *session;
+	const auto* teamConfig = ::engine::core::requireConfigOrThrow(
+		::engine::core::AllCoreRuntimeConfig::loadDefaultConfig( registry ) );
+	const auto* jobsConfig =
+		::engine::core::requireConfigOrThrow( ::engine::jobs::JobsConfig::loadDefaultConfig( registry ) );
+	::engine::core::allCoreTeam( teamConfig );
+	::engine::jobs::globalScheduler( jobsConfig );
+	nestedPages();
 	runoff();
 	identity();
 	binding();

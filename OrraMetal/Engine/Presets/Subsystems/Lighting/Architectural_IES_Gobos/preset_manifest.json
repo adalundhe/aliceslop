@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Lighting/Architectural_IES_Gobos",
+  "category": "Subsystems",
+  "domain": "Lighting",
+  "title": "Architectural Photometric IES & Volumetric Gobos",
+  "summary": "Built for cathedrals, interiors, and city streets with 64 IES profiles, 256px projected gobo masks, 64-step volumetric light-shaft raymarching, and dense 16x16 cached VSM shadow pages.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "ies",
+    "gobos",
+    "architectural",
+    "volumetric",
+    "vsm"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/area_ies_gobo_lights_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/restir_gi_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low",
+    "gpu_impact": "high (64-step volumetric gobos + 64 IES profiles + 256 VSM pages)",
+    "memory_impact": "medium (+gobo/IES texture arrays & physical VSM pages)",
+    "notes": "Maximizes architectural fixture realism, stained-glass transmissive shadows, and crisp window-mullion gobos."
+  }
+}

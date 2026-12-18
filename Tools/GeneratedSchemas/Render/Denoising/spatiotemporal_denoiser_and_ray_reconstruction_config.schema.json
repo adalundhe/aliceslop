@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Denoising/spatiotemporal_denoiser_and_ray_reconstruction_config.schema.json",
+  "title": "SpatiotemporalDenoiserConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Denoising/spatiotemporal_denoiser_and_ray_reconstruction_config.json (source: OrraMetal/Engine/Render/Denoising/SpatiotemporalDenoiserAndRayReconstruction.hpp:71)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "atrous_pass_count",
+    "default_height",
+    "default_width",
+    "disocclusion_depth_rel",
+    "disocclusion_normal_cos",
+    "enable_atrous_spatial_filter",
+    "enable_firefly_suppression",
+    "enable_neural_ray_reconstruction",
+    "enable_temporal_accumulation",
+    "enable_virtual_motion_vectors",
+    "enabled",
+    "firefly_luma_clamp",
+    "gpu_threadgroup_height",
+    "gpu_threadgroup_width",
+    "max_accum_frames_diffuse",
+    "max_accum_frames_specular",
+    "max_height",
+    "max_width",
+    "neural_blend_weight",
+    "neural_residual_max",
+    "phi_depth",
+    "phi_luminance",
+    "phi_normal",
+    "reference_baseline_vram_mib",
+    "schema_version",
+    "specular_parallax_hit_dist_factor",
+    "strict_zero_alloc_steady_state",
+    "use_fp16_neural_weights",
+    "variance_clamp_gamma",
+    "vram_budget_mib"
+  ],
+  "properties": {
+    "atrous_pass_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8,
+      "default": 4
+    },
+    "default_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "default": 144
+    },
+    "default_width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "default": 256
+    },
+    "disocclusion_depth_rel": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 2.0,
+      "default": 0.08
+    },
+    "disocclusion_normal_cos": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.9999,
+      "default": 0.85
+    },
+    "enable_atrous_spatial_filter": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_firefly_suppression": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_neural_ray_reconstruction": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_temporal_accumulation": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_virtual_motion_vectors": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "firefly_luma_clamp": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000.0,
+      "default": 4.0
+    },
+    "gpu_threadgroup_height": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 32,
+      "x-orra-power-of-two": true,
+      "default": 8
+    },
+    "gpu_threadgroup_width": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 32,
+      "x-orra-power-of-two": true,
+      "default": 8
+    },
+    "max_accum_frames_diffuse": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 32
+    },
+    "max_accum_frames_specular": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 16
+    },
+    "max_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "default": 2160
+    },
+    "max_width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "default": 3840
+    },
+    "neural_blend_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "neural_residual_max": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "default": 0.25
+    },
+    "phi_depth": {
+      "type": "number",
+      "minimum": 0.0005,
+      "maximum": 10.0,
+      "default": 0.02
+    },
+    "phi_luminance": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 4.0
+    },
+    "phi_normal": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1024.0,
+      "default": 128.0
+    },
+    "reference_baseline_vram_mib": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 4096.0,
+      "default": 128.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "specular_parallax_hit_dist_factor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "default": 1.0
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    },
+    "use_fp16_neural_weights": {
+      "type": "boolean",
+      "default": true
+    },
+    "variance_clamp_gamma": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 16.0,
+      "default": 1.75
+    },
+    "vram_budget_mib": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1024.0,
+      "default": 12.0
+    }
+  }
+}

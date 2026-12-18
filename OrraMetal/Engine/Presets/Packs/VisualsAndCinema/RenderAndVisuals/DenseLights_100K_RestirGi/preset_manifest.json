@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/RenderAndVisuals/DenseLights_100K_RestirGi",
+  "category": "Packs",
+  "domain": "RenderAndVisuals",
+  "title": "Dense 100K+ Lights ReSTIR GI & Clustered PBR",
+  "summary": "Unlocks 131,072 emissive/point lights via alias-table ReSTIR GI reservoir resampling at 1280x720 with 64 initial candidates, 6 spatial neighbors, unbiased MIS visibility, and expanded 24x16x32 PBR light clusters.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "restir-gi",
+    "many-lights",
+    "100k-lights",
+    "clustered-pbr",
+    "night-city"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/restir_gi_config.json",
+    "Render/PBR/clustered_pbr_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (alias table rebuild when lights change)",
+    "gpu_impact": "high (1280x720 ReSTIR GI + 64 candidates + unbiased visibility)",
+    "memory_impact": "medium (+131K light buffer & temporal reservoirs)",
+    "notes": "Powers sprawling lantern festivals, cyberpunk streets, and torch-lit armies with smooth variance-free GI."
+  }
+}

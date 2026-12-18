@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "enable_water_film_optics": true,
+  "wetness_floor": 0.58,
+  "roughness_cutoff": 0.65,
+  "rain_ripple_intensity": 1.35,
+  "default_puddle_depth_cm": 2.8
+}

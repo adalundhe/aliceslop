@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "deform_enabled": true,
+  "target_pixel_error": 1.0,
+  "max_shadow_steps": 192
+}

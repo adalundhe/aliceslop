@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "max_entities": 512,
+  "max_cutaneous_events": 256,
+  "max_seismic_events": 256,
+  "max_air_wakes": 256,
+  "max_thermal_sources": 128,
+  "max_pain_events": 128,
+  "seismic_reference_impedance_rayl": 10000000.0,
+  "seismic_attenuation_scale": 1.0,
+  "air_wake_shear_threshold_pa": 0.45,
+  "radiant_heat_threshold_wm2": 35.0,
+  "radiant_heat_full_scale_wm2": 600.0,
+  "cold_rain_drain_threshold_c": -1.2,
+  "skin_thermal_tau_sec": 3.5,
+  "parallel_min_entities": 32
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "stone_dry_friction": 0.45,
+  "stone_wet_friction": 0.18,
+  "black_ice_friction": 0.035,
+  "black_ice_roughness": 0.03
+}

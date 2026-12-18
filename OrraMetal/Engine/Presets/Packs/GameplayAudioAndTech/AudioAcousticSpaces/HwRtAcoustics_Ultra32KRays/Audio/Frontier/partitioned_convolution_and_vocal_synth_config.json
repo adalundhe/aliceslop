@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_ir_seconds": 4.0,
+  "max_partitions": 1024
+}

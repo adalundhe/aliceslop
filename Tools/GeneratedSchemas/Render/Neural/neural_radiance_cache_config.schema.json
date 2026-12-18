@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Neural/neural_radiance_cache_config.schema.json",
+  "title": "NeuralRadianceCacheConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Neural/neural_radiance_cache_config.json (source: OrraMetal/Engine/Render/Neural/NeuralRadianceCache.hpp:46)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adam_beta1",
+    "adam_beta2",
+    "adam_epsilon",
+    "base_resolution",
+    "ema_alpha",
+    "enable_self_bootstrap",
+    "gradient_clip",
+    "hash_entries_per_level",
+    "hash_learning_rate",
+    "hash_levels",
+    "inference_height",
+    "inference_width",
+    "max_resolution",
+    "max_train_samples",
+    "mini_batches_per_frame",
+    "mlp_learning_rate",
+    "schema_version",
+    "weight_decay",
+    "world_origin_cm",
+    "world_span_cm"
+  ],
+  "properties": {
+    "adam_beta1": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.999,
+      "default": 0.88
+    },
+    "adam_beta2": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.9999,
+      "default": 0.98
+    },
+    "adam_epsilon": {
+      "type": "number",
+      "minimum": 1e-08,
+      "maximum": 0.1,
+      "default": 0.0001
+    },
+    "base_resolution": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 64,
+      "default": 4
+    },
+    "ema_alpha": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "enable_self_bootstrap": {
+      "type": "boolean",
+      "default": true
+    },
+    "gradient_clip": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "default": 4.0
+    },
+    "hash_entries_per_level": {
+      "type": "integer",
+      "minimum": 16,
+      "default": 512
+    },
+    "hash_learning_rate": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 1.0,
+      "default": 0.045
+    },
+    "hash_levels": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 6
+    },
+    "inference_height": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 2160,
+      "default": 360
+    },
+    "inference_width": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 3840,
+      "default": 640
+    },
+    "max_resolution": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 512,
+      "default": 128
+    },
+    "max_train_samples": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 65536,
+      "default": 4096
+    },
+    "mini_batches_per_frame": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 1
+    },
+    "mlp_learning_rate": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.5,
+      "default": 0.016
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "weight_decay": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "default": 0.0001
+    },
+    "world_origin_cm": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -100000.0,
+        "maximum": 100000.0
+      },
+      "default": [
+        -400.0,
+        -400.0,
+        0.0
+      ]
+    },
+    "world_span_cm": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 10.0,
+        "maximum": 200000.0
+      },
+      "default": [
+        800.0,
+        800.0,
+        600.0
+      ]
+    }
+  }
+}

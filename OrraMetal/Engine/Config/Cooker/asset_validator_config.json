@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "max_meshlet_vertices": 64,
+  "max_meshlet_triangles": 124,
+  "max_bone_influences": 8,
+  "skin_weight_sum_tolerance": 0.005,
+  "normal_length_tolerance": 0.02,
+  "min_triangle_area_cm2": 1e-6,
+  "min_bone_length_cm": 0.05,
+  "meshlet_bounds_tolerance_cm": 0.01,
+  "reject_open_edges_on_closed_meshes": true,
+  "reject_non_manifold_edges": true,
+  "reject_orphan_bundle_assets": true,
+  "reject_osl_shader_nodes": true
+}

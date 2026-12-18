@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "transmittance_width": 512,
+  "transmittance_height": 128,
+  "multi_scatter_dim": 64,
+  "sky_view_width": 384,
+  "sky_view_height": 216,
+  "aerial_froxel_dim": 64,
+  "ibl_cube_dim": 128,
+  "ibl_mip_count": 7,
+  "sky_raymarch_steps": 48,
+  "multi_scatter_dirs": 64,
+  "aerial_max_distance_km": 64.0,
+  "default_ozone_multiplier": 2.2,
+  "default_mie_turbidity": 0.45,
+  "enable_multi_scattering": true,
+  "enable_live_ibl": true
+}

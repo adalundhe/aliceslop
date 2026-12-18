@@ -1,5 +1,5 @@
-#include "PlayerSchedule.hpp"
-#include "EyeField.hpp"
+#include "Game/Characters/Nell/PlayerSchedule.hpp"
+#include "Game/Characters/Nell/EyeField.hpp"
 #include <cassert>
 #include <cstdio>
 #include <limits>

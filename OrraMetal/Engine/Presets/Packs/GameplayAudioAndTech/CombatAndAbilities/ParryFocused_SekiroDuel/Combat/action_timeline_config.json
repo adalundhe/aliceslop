@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "nominal_fps": 120,
+  "default_sweep_substeps": 16,
+  "default_input_buffer_sec": 0.15,
+  "default_hit_confirm_cancel_bonus_frames": 3.0,
+  "max_buffered_inputs": 12
+}

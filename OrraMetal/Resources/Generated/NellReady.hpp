@@ -1,6 +1,6 @@
 #pragma once
 // Compiled NellReady.orr  7f2f19ad9cafab40fbc7bcfb873741d2864719782629c3a972a1082a68588b7f
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::NellReady {
 struct Data {
     float leftTurnDeg;

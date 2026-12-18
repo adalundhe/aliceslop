@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "max_materials": 65536,
+  "max_bindless_slots": 262144,
+  "bindless_base_slot_offset": 16,
+  "enable_energy_conservation": true,
+  "white_furnace_max_albedo": 1.005,
+  "white_furnace_sample_count": 1024,
+  "cpu_gpu_parity_tolerance": 0.0001,
+  "enable_thin_film_airy": true,
+  "enable_micro_glints": true,
+  "enable_decay_layer": true,
+  "enable_liquid_seepage": true,
+  "enable_world_hooks": true,
+  "min_perceptual_roughness": 0.01,
+  "default_shadow_alpha_threshold": 0.5
+}

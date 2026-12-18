@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "optical_medium": "water",
+  "color_space": "acescg",
+  "enable_fresnel_transmission": true,
+  "enable_chromatic_dispersion": true
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_raindrop_voices": 64,
+  "strouhal_number_blade": 0.21,
+  "default_blade_thickness_m": 0.0045,
+  "aero_whistle_q": 26.0,
+  "aero_turbulence_mix": 0.38,
+  "scrape_asperity_scale": 1.85,
+  "scrape_force_gain_scale": 0.085,
+  "minnaert_chirp_rate_per_sec": 28.0
+}

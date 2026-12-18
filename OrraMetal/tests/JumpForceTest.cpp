@@ -1,8 +1,8 @@
 // Bell Street, dry and level. Sample the eight horizontal stance actuators
 // separately from the whole-body muscle work that continues during a tuck.
-#include "../Rig.hpp"
-#include "../City.hpp"
-#include "../Cast.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

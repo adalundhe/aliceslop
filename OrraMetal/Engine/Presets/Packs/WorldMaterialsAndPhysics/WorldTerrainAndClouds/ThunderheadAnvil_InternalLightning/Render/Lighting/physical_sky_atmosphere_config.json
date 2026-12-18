@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_mie_turbidity": 4.5,
+  "default_ozone_multiplier": 1.4
+}

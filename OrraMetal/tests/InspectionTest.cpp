@@ -1,11 +1,11 @@
 // The real held prop passes in front of both eyes twice in the listening
 // performance. Check the two authored near points, convergence, both
 // interruptions and the absence of pose writes on the simulation.
-#include "Rig.hpp"
-#include "SkeletonBind.hpp"
-#include "Nell.hpp"
-#include "City.hpp"
-#include "Cast.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Characters/Nell/SkeletonBind.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
 #include <memory>
 #include <cmath>
 #include <cstdio>
@@ -97,10 +97,10 @@ int main() {
 		city.stream( V3{} );
 		Cast cast;
 		float low = 1e4f, high = -1e4f, maxH = 0, maxV = 0, maxTurn = 0;
-        V3 down{};
-        V2 previousLook[2]{};
-        float worstAim = 0.f;
-        int checks = 0;
+		V3 down{};
+		V2 previousLook[2]{};
+		float worstAim = 0.f;
+		int checks = 0;
 		for ( int t = 1; t <= 4190; ++t ) {
 			const auto last = r.bones[8];
 			V3 prev = r.eyes.axis[0].xyz;
@@ -108,44 +108,50 @@ int main() {
 			V3 a = r.eyes.axis[0].xyz, b = r.eyes.axis[1].xyz;
 			auto first = angles( a ), second = angles( b );
 			// The brush changes head motion, so local globe angles alone
-            // cannot say whether either eye stayed on the intended point.
-            // Acquire once at 0.401 s into Brush, then hold a fixed target
-            // in the Yard while the skull moves over the shoulders.
-            constexpr V3 middle{ 6.15764f, 0.f, 154.921f };
-            if ( t == 877 ) {
-                const float az = -6.f*rad, el = -25.f*rad;
-                auto from = point( r.bones[2], middle );
-                down = city.camera( from, from + 186.f * V3{cosf(el)*cosf(az),cosf(el)*sinf(az),sinf(el)}, 0.f );
-                require( simd_distance(from,down) > 60.f, "Lost first brush fixation", t );
-            }
-            for (int eye=0;eye<2;++eye) {
-                const auto now = eye ? second : first;
-                if ( t>=918 && t<=972 ) {
-                    // Invert each eye's free pursuit response over the two
-                    // measured samples. Both rays must converge on the cue.
-                    V2 ray;
-                    for(int k=0;k<2;++k) {
-                        const double tau = (22.+1.7*eye+8.*k)*.001;
-                        const double decay = exp(-1./(120.*tau));
-                        ray[k] = (now[k] - decay * previousLook[eye][k])/(1.-decay);
-                    }
-                    const float h = rad*ray.x, v = rad*ray.y;
-                    const auto view = simd_mul(r.bones[2],V4{cosf(h)*cosf(v),sinf(h)*cosf(v),sinf(v),0.f}).xyz;
-                    const auto socket = point(r.bones[2],middle + (eye?-1.f:1.f)*V3{0,3.04519f,-.015f});
-                    const auto direction = simd_normalize(down-socket);
-                    const float error = deg*std::atan2(simd_length(simd_cross(direction,view)),simd_dot(direction,view));
-                    worstAim = std::max(worstAim,error);
-                    printf( "down %d %d %.6f %.6f %.6f\n", t,eye,error,now.x,now.y );
-                    ++checks;
-                }
-                previousLook[eye] = now;
-            }
-            if ( t==972 ) {
-                printf("Brush binocular pursuit %d samples, maximum %.6f degrees\n",checks,worstAim);
-                require(checks==110 && worstAim < .01f,"first point lost during brush",t);
-            }
-            if ( t == 1442 ) {
-                auto expected = V2{ 21.66f, -11.58f };
+			// cannot say whether either eye stayed on the intended point.
+			// Acquire once at 0.401 s into Brush, then hold a fixed target
+			// in the Yard while the skull moves over the shoulders.
+			constexpr V3 middle{ 6.15764f, 0.f, 154.921f };
+			if ( t == 877 ) {
+				const float az = -6.f * rad, el = -25.f * rad;
+				auto from = point( r.bones[2], middle );
+				down = city.camera(
+					from, from + 186.f * V3{ cosf( el ) * cosf( az ), cosf( el ) * sinf( az ), sinf( el ) },
+					0.f );
+				require( simd_distance( from, down ) > 60.f, "Lost first brush fixation", t );
+			}
+			for ( int eye = 0; eye < 2; ++eye ) {
+				const auto now = eye ? second : first;
+				if ( t >= 918 && t <= 972 ) {
+					// Invert each eye's free pursuit response over the two
+					// measured samples. Both rays must converge on the cue.
+					V2 ray;
+					for ( int k = 0; k < 2; ++k ) {
+						const double tau = ( 22. + 1.7 * eye + 8. * k ) * .001;
+						const double decay = exp( -1. / ( 120. * tau ) );
+						ray[k] = ( now[k] - decay * previousLook[eye][k] ) / ( 1. - decay );
+					}
+					const float h = rad * ray.x, v = rad * ray.y;
+					const auto view = simd_mul( r.bones[2], V4{ cosf( h ) * cosf( v ), sinf( h ) * cosf( v ),
+																sinf( v ), 0.f } )
+										  .xyz;
+					const auto socket =
+						point( r.bones[2], middle + ( eye ? -1.f : 1.f ) * V3{ 0, 3.04519f, -.015f } );
+					const auto direction = simd_normalize( down - socket );
+					const float error = deg * std::atan2( simd_length( simd_cross( direction, view ) ),
+														  simd_dot( direction, view ) );
+					worstAim = std::max( worstAim, error );
+					printf( "down %d %d %.6f %.6f %.6f\n", t, eye, error, now.x, now.y );
+					++checks;
+				}
+				previousLook[eye] = now;
+			}
+			if ( t == 972 ) {
+				printf( "Brush binocular pursuit %d samples, maximum %.6f degrees\n", checks, worstAim );
+				require( checks == 110 && worstAim < .01f, "first point lost during brush", t );
+			}
+			if ( t == 1442 ) {
+				auto expected = V2{ 21.66f, -11.58f };
 				require( simd_distance( first, expected ) < .01f, "first gaze altered", t );
 				printf( "preserved %d eyeA %.4f %.4f eyeB %.4f %.4f\n", t, first.x, first.y, second.x,
 						second.y );

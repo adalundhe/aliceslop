@@ -1,7 +1,7 @@
 // CPU only. No audio frameworks, devices or engine assets.
 // xcrun clang++ -std=c++20 -Wall -Wextra -Werror -O2 OrraMetal/tests/SoundTest.cpp -o /tmp/orra-sound-check
 // /tmp/orra-sound-check
-#include "../Sound.hpp"
+#include "Game/Audio/Sound.hpp"
 #include <chrono>
 #include <cstdio>
 #include <cstring>

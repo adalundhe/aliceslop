@@ -1,5 +1,5 @@
-#include "../CombatPose.hpp"
-#include "ReturnReceipt.inl"
+#include "Game/Combat/CombatPose.hpp"
+#include "tests/ReturnReceipt.inl"
 #include <cassert>
 #include <cmath>
 #include <cstdio>

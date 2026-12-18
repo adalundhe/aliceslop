@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Deformation/deformation_field_config.schema.json",
+  "title": "DeformationFieldConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Deformation/deformation_field_config.json (source: OrraMetal/Engine/Physics/Deformation/DeformationField.hpp:287)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ambient_temp_k",
+    "dt_s",
+    "elastic_relax_tau_s",
+    "pitch_cm",
+    "pore_diffusivity_m2_s",
+    "rain_wash_rate_per_s",
+    "relax_substeps",
+    "schema_version",
+    "snow_fill_mm_per_s",
+    "snow_sinter_rate_per_s",
+    "storage_mm_per_kpa",
+    "use_active_tiles",
+    "vertical_drain_rate_per_s"
+  ],
+  "properties": {
+    "ambient_temp_k": {
+      "type": "number",
+      "minimum": 150.0,
+      "maximum": 400.0,
+      "default": 285.15
+    },
+    "dt_s": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.5,
+      "default": 0.033333335
+    },
+    "elastic_relax_tau_s": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 30.0,
+      "default": 0.25
+    },
+    "pitch_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 200.0,
+      "default": 10.0
+    },
+    "pore_diffusivity_m2_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.04
+    },
+    "rain_wash_rate_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 0.0
+    },
+    "relax_substeps": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "snow_fill_mm_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 0.0
+    },
+    "snow_sinter_rate_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 0.45
+    },
+    "storage_mm_per_kpa": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.045
+    },
+    "use_active_tiles": {
+      "type": "boolean",
+      "default": true
+    },
+    "vertical_drain_rate_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 1.8
+    }
+  }
+}

@@ -1,5 +1,5 @@
-#include "../RookContact.hpp"
-#include "../RookSurface.hpp"
+#include "Game/Enemies/RookContact.hpp"
+#include "Game/Enemies/RookSurface.hpp"
 #include <cstdio>
 #include <source_location>
 

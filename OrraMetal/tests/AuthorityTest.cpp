@@ -1,7 +1,7 @@
-#include "Combat/Authority.hpp"
-#include "Combat.hpp"
-#include "ApplauseHunt.hpp"
-#include "ReturnReceipt.inl"
+#include "Game/Combat/Authority.hpp"
+#include "Game/Combat/Combat.hpp"
+#include "Game/Enemies/ApplauseHunt.hpp"
+#include "tests/ReturnReceipt.inl"
 #include <source_location>
 #include <stdexcept>
 #include <string>

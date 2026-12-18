@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/ColorAndSpectral/HDR10_PQ_4000Nit_Reference",
+  "category": "Packs",
+  "domain": "ColorAndSpectral",
+  "title": "HDR10 PQ 4000-Nit Archival Reference",
+  "summary": "Dolby Pulsar / Sony BVM-HX3110 4000-nit PQ Rec.2020 mastering suite using ACES 2065-1 AP0 archival space, 64-bin 6-bounce spectral precision, strict 0.0005 gamut tolerance, and full 16x EDR headroom.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "hdr10",
+    "pq",
+    "4000-nit",
+    "reference",
+    "ap0",
+    "spectral"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Color/spectral_engine_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium during 32^3 spectral seed LUT build",
+    "gpu_impact": "low-medium (64-bin 6-bounce spectral + 512px reference scopes)",
+    "memory_impact": "low (+32^3 spectral LUT)",
+    "notes": "Preserves blinding sun reflections, sparks, and pyrotechnics with zero premature highlight shoulder rolloff."
+  }
+}

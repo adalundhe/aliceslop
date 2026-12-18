@@ -1,4 +1,4 @@
-#include "Combat/Garment.hpp"
+#include "Game/Combat/Garment.hpp"
 #include <cstdio>
 #include <stdexcept>
 namespace {

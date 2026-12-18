@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "red_ipp2",
+    "blend_weight": 1.0,
+    "enable_halation": false,
+    "enable_grain": true,
+    "grain_strength": 0.2,
+    "grain_scale": 0.7,
+    "print_contrast_scale": 1.24,
+    "saturation_scale": 1.12
+  }
+}

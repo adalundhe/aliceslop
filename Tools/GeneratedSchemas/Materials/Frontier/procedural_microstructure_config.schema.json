@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Materials/Frontier/procedural_microstructure_config.schema.json",
+  "title": "ProceduralMicrostructureConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Materials/Frontier/procedural_microstructure_config.json (source: OrraMetal/Engine/Materials/Frontier/ProceduralMicrostructure.hpp:27)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "close_footprint_mm",
+    "cpu_parallel_chunk",
+    "far_footprint_mm",
+    "glint_gain_scale",
+    "global_lod_scale",
+    "max_descriptors",
+    "schema_version",
+    "slope_variance_cap"
+  ],
+  "properties": {
+    "close_footprint_mm": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 5.0,
+      "default": 0.3
+    },
+    "cpu_parallel_chunk": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 8192,
+      "default": 256
+    },
+    "far_footprint_mm": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 250.0,
+      "default": 20.0
+    },
+    "glint_gain_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "default": 1.0
+    },
+    "global_lod_scale": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 8.0,
+      "default": 1.0
+    },
+    "max_descriptors": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 1024
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "slope_variance_cap": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.42
+    }
+  }
+}

@@ -1,6 +1,6 @@
 #pragma once
 // Compiled FlexureProfile.orr  b621e1fa2dc7151d9ab163f334bbfce691bdd8df1709c6f0071fc924df63ae48
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::FlexureProfile {
 struct Data {
     float ratePerSec;

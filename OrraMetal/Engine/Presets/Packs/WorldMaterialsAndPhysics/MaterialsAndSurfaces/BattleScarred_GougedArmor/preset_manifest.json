@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/BattleScarred_GougedArmor",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Battle-Scarred Plate & Deeply Gouged Armor",
+  "summary": "Veteran combat plate, slashed pauldrons, and dented tower shields: 5.2x patina scratch carving exposing bright bare steel beneath paint/oxide layers, max 64 persistent plastic dent/gouge stamps per object across 1,024 tracked props, elevated metallic rim roll-up (0.92), and sharp bare-edge specular glints.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "armor",
+    "battle-scarred",
+    "gouge",
+    "dent",
+    "wear",
+    "combat"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/stratified_interior_config.json",
+    "Materials/weathering_field_config.json",
+    "Physics/Deformation/MultiScale/surface_dent_gouge_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (1024 tracked dentable objects, 64 stamps/object)",
+    "gpu_impact": "low (stratified paint/metal peel & dent displacement)",
+    "memory_impact": "low",
+    "notes": "Pairs directly with MultiPartMachine_DetachableArmor for visceral melee and projectile armor degradation."
+  }
+}

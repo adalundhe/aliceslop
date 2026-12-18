@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 3.2,
+    "ambient_temp_k": 289.15,
+    "relative_humidity_01": 0.84,
+    "salinity_g_kg": 36.0,
+    "wind_speed_mps": 14.0,
+    "storm_duration_s": 7200.0
+  },
+  "rates": {
+    "oxidation_tau_hours": 42.0,
+    "oxidation_max_thickness_um": 480.0,
+    "maritime_salinity_boost": 6.5,
+    "runoff_film_gain_mm": 1.15,
+    "runoff_streak_contrast": 0.48
+  }
+}

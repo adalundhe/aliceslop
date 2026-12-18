@@ -1,12 +1,12 @@
 // CPU study of --jump on Bell Street. Pass a JumpRoute name (default run).
 // Tests ORR2 triangle crossings separately from boot occlusion by the skirt.
 // No save, renderer, or assumptions about visibility through other objects.
-#include "../City.hpp"
-#include "../Procession.hpp"
-#include "../Rig.hpp"
-#include "../ClothSurface.h"
-#include "../Tape.hpp"
-#include "../TestRoute.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Procession.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Characters/Garments/ClothSurface.h"
+#include "Game/City/Tape.hpp"
+#include "Game/Runtime/TestRoute.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>

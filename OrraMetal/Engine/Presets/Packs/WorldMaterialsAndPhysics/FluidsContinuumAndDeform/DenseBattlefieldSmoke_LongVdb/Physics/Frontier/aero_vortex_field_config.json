@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "vortex_decay_rate_per_s": 0.07,
+  "curl_noise_amplitude_mps": 0.75,
+  "curl_noise_frequency_inv_m": 0.42,
+  "curl_noise_time_scale": 0.35
+}

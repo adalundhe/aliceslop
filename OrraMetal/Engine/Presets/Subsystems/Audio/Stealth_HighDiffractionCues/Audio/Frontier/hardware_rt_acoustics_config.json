@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "diffraction_probe_count": 32,
+  "diffraction_probe_radius_m": 2.4,
+  "max_diffraction_loss_db": 18.0
+}

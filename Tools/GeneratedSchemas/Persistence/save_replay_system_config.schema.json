@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Persistence/save_replay_system_config.schema.json",
+  "title": "SaveReplaySystemConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Persistence/save_replay_system_config.json (source: OrraMetal/Engine/Persistence/SaveReplaySystem.hpp:91)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "archive_schema_version",
+    "input_ring_capacity_pow2",
+    "keyframe_capacity",
+    "max_keyframe_bytes",
+    "max_migration_hops",
+    "schema_version",
+    "verify_checksum_on_load"
+  ],
+  "properties": {
+    "archive_schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 1
+    },
+    "input_ring_capacity_pow2": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 4096
+    },
+    "keyframe_capacity": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4096,
+      "default": 64
+    },
+    "max_keyframe_bytes": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 16777216,
+      "default": 4096
+    },
+    "max_migration_hops": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "verify_checksum_on_load": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

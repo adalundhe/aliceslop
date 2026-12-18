@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Camera/CinemaLab/photochemical_film_and_filter_lab_config.schema.json",
+  "title": "PhotochemicalFilmAndFilterLabConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Camera/CinemaLab/photochemical_film_and_filter_lab_config.json (source: OrraMetal/Engine/Camera/CinemaLab/PhotochemicalFilmAndFilterLab.hpp:1169)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "emulsion_lab",
+    "filter_catalog",
+    "schema_version"
+  ],
+  "properties": {
+    "emulsion_lab": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bleach_bypass_mix",
+        "default_emulsion",
+        "film_blend_weight",
+        "push_pull_stops",
+        "wet_gate_scratch_healing"
+      ],
+      "properties": {
+        "bleach_bypass_mix": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "default_emulsion": {
+          "type": "string",
+          "minLength": 1,
+          "default": "kodak_vision3_500t_5219"
+        },
+        "film_blend_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 1.0
+        },
+        "push_pull_stops": {
+          "type": "number",
+          "minimum": -2.0,
+          "maximum": 2.0,
+          "default": 0.0
+        },
+        "wet_gate_scratch_healing": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        }
+      }
+    },
+    "filter_catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_diffusion_filter",
+        "default_diffusion_strength",
+        "default_polarizer_efficiency",
+        "default_prism_facets"
+      ],
+      "properties": {
+        "default_diffusion_filter": {
+          "type": "string",
+          "minLength": 1,
+          "default": "black_pro_mist_1_4"
+        },
+        "default_diffusion_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.0
+        },
+        "default_polarizer_efficiency": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.96
+        },
+        "default_prism_facets": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 24,
+          "default": 6
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

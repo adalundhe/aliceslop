@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "initial_tag_reserve": 512,
+  "max_registered_tags": 2048,
+  "max_attributes": 96,
+  "max_modifiers_per_set": 256
+}

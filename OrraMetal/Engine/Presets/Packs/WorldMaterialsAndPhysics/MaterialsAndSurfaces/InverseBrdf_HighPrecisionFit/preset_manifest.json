@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/InverseBrdf_HighPrecisionFit",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Inverse BRDF Studio High-Precision Measured Fit",
+  "summary": "Goniophotometer & MERL-grade measured BRDF fitting and white-furnace audit workflow: 180 LM iterations, 48 coarse starts, 0.0002 target RMSE, 24x48 energy audit quadrature, thin-film search enabled, and an 8,192-sample x 65-roughness x 48-angle white-furnace verification sweep.",
+  "recommended_stack_layer": 4,
+  "tags": [
+    "materials",
+    "authoring",
+    "inverse-brdf",
+    "white-furnace",
+    "measured",
+    "lookdev"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/inverse_brdf_fitter_config.json",
+    "Materials/substrate_material_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "high during offline/studio BRDF fitting passes",
+    "gpu_impact": "medium-high during white-furnace validation sweeps (2048 GPU records)",
+    "memory_impact": "low",
+    "notes": "Layer 4 authoring preset for look-dev calibration; do not ship active in 60 fps gameplay builds."
+  }
+}

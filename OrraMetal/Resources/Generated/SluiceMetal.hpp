@@ -1,6 +1,6 @@
 #pragma once
 // Compiled SluiceMetal.orr  3915d54d08ce98cf5d8a5c43b1d24780b64db6543e712ef0ff66b22bc33c9784
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::SluiceMetal {
 struct Data {
     float massKg;

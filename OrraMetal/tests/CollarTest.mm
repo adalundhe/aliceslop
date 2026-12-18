@@ -1,11 +1,11 @@
 // AC61 lifted the broad cut flange of the NC01 neck through NY01.
 // Exercise live idle, fast turns, weight transfer and real hits. Sample
 // submitted triangles after both Metal kernels, including the prior pose.
-#include "SurfaceProbe.hpp"
-#include "Ornament.hpp"
-#include "Observe.hpp"
-#include "ParryRoute.hpp"
-#include "SleeveFit.hpp"
+#include "tests/SurfaceProbe.hpp"
+#include "Game/Characters/Nell/Ornament.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/Combat/ParryRoute.hpp"
+#include "tests/SleeveFit.hpp"
 #include <array>
 #include <algorithm>
 #include <cmath>
@@ -129,7 +129,7 @@ float distanceSquared( V3 p, V3 a, V3 b, V3 c ) {
 	};
 	return std::min( { edge( a, b ), edge( b, c ), edge( c, a ) } );
 }
-#include "OrnamentMonitor.inl"
+#include "tests/OrnamentMonitor.inl"
 struct Inspect {
 	OrnamentMonitor fine;
 	SurfaceProbe probe{ [this]( const Mesh& m ) { return fine.mount( m ); } };

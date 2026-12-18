@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Navigation/Frontier/volumetric_nav_octree_config.schema.json",
+  "title": "VolumetricNavOctreeConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Navigation/Frontier/volumetric_nav_octree_config.json (source: OrraMetal/Engine/Navigation/Frontier/VolumetricNavOctree.hpp:79)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "climb_cost_multiplier",
+    "default_agent_radius_m",
+    "default_max_altitude_m",
+    "default_max_climb_angle_deg",
+    "default_max_dive_angle_deg",
+    "default_min_altitude_m",
+    "dive_cost_multiplier",
+    "heuristic_weight",
+    "initial_neighbor_scratch",
+    "max_depth",
+    "max_los_steps",
+    "max_nodes",
+    "min_depth",
+    "parallel_min_batch_queries",
+    "root_extent_m",
+    "schema_version",
+    "string_pull_relax_passes",
+    "surface_band_factor"
+  ],
+  "properties": {
+    "climb_cost_multiplier": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100.0,
+      "default": 1.15
+    },
+    "default_agent_radius_m": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1000.0,
+      "default": 0.35
+    },
+    "default_max_altitude_m": {
+      "type": "number",
+      "minimum": -1000000.0,
+      "maximum": 1000000.0,
+      "default": 60.0
+    },
+    "default_max_climb_angle_deg": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 90.0,
+      "default": 55.0
+    },
+    "default_max_dive_angle_deg": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 90.0,
+      "default": 65.0
+    },
+    "default_min_altitude_m": {
+      "type": "number",
+      "minimum": -1000000.0,
+      "maximum": 1000000.0,
+      "default": 0.25
+    },
+    "dive_cost_multiplier": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100.0,
+      "default": 1.02
+    },
+    "heuristic_weight": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "default": 1.25
+    },
+    "initial_neighbor_scratch": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 256
+    },
+    "max_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 15,
+      "default": 7
+    },
+    "max_los_steps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "default": 512
+    },
+    "max_nodes": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 268435456,
+      "default": 131072
+    },
+    "min_depth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 15,
+      "default": 2
+    },
+    "parallel_min_batch_queries": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000000,
+      "default": 16
+    },
+    "root_extent_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000000.0,
+      "default": 64.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "string_pull_relax_passes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "default": 1
+    },
+    "surface_band_factor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 16.0,
+      "default": 0.65
+    }
+  }
+}

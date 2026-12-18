@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Camera/CinemaLab/cinema_camera_controller_config.schema.json",
+  "title": "CinemaCameraControllerConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Camera/CinemaLab/cinema_camera_controller_config.json (source: OrraMetal/Engine/Camera/CinemaLab/CinemaCameraController.hpp:133)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "camera",
+    "exposure_triangle",
+    "look",
+    "schema_version"
+  ],
+  "properties": {
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "focal_length_mm",
+        "focus_breathing_strength",
+        "focus_distance_m",
+        "frame_rate_fps",
+        "max_focal_mm",
+        "min_focal_mm",
+        "optical_transmission",
+        "sensor_format",
+        "shutter_angle_deg",
+        "t_stop"
+      ],
+      "properties": {
+        "focal_length_mm": {
+          "type": "number",
+          "default": 35.0
+        },
+        "focus_breathing_strength": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 1.5,
+          "default": 0.35
+        },
+        "focus_distance_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10000.0,
+          "default": 3.5
+        },
+        "frame_rate_fps": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 480.0,
+          "default": 24.0
+        },
+        "max_focal_mm": {
+          "type": "number",
+          "default": 600.0
+        },
+        "min_focal_mm": {
+          "type": "number",
+          "default": 12.0
+        },
+        "optical_transmission": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1.0,
+          "default": 0.92
+        },
+        "sensor_format": {
+          "type": "string",
+          "minLength": 1,
+          "default": "full_frame_36x24"
+        },
+        "shutter_angle_deg": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 360.0,
+          "default": 180.0
+        },
+        "t_stop": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 64.0,
+          "default": 2.0
+        }
+      }
+    },
+    "exposure_triangle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exposure_bias_ev",
+        "iso",
+        "max_auto_iso",
+        "max_internal_nd_stops",
+        "min_auto_iso",
+        "mode"
+      ],
+      "properties": {
+        "exposure_bias_ev": {
+          "type": "number",
+          "minimum": -10.0,
+          "maximum": 10.0,
+          "default": 0.0
+        },
+        "iso": {
+          "type": "number",
+          "minimum": 25.0,
+          "maximum": 409600.0,
+          "default": 800.0
+        },
+        "max_auto_iso": {
+          "type": "number",
+          "minimum": 50.0,
+          "maximum": 409600.0,
+          "default": 12800.0
+        },
+        "max_internal_nd_stops": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 16.0,
+          "default": 10.0
+        },
+        "min_auto_iso": {
+          "type": "number",
+          "minimum": 25.0,
+          "maximum": 102400.0,
+          "default": 100.0
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1,
+          "default": "aperture_priority_auto_nd"
+        }
+      }
+    },
+    "look": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bokeh_style",
+        "cats_eye_strength",
+        "default_emulsion",
+        "dof_max_coc_px",
+        "film_blend_weight",
+        "iris_blade_curvature",
+        "iris_blades"
+      ],
+      "properties": {
+        "bokeh_style": {
+          "type": "string",
+          "minLength": 1,
+          "default": "neutral_round"
+        },
+        "cats_eye_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.5,
+          "default": 0.25
+        },
+        "default_emulsion": {
+          "type": "string",
+          "minLength": 1,
+          "default": "kodak_vision3_500t_5219"
+        },
+        "dof_max_coc_px": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 48.0,
+          "default": 14.0
+        },
+        "film_blend_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "iris_blade_curvature": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.45
+        },
+        "iris_blades": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15,
+          "default": 9
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

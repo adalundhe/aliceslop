@@ -1,6 +1,6 @@
 // Same linkage as LitterTest. Read submitted indices, resident supports
 // and material data. Do not use the generator to predict the deposits.
-#include "../City.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

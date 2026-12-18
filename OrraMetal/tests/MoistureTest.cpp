@@ -1,4 +1,4 @@
-#include "ImpactSpray.hpp"
+#include "Game/Combat/ImpactSpray.hpp"
 #include "OrraMoisture.h"
 #include <array>
 #include <bit>

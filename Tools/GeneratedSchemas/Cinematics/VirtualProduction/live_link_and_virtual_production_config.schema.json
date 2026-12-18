@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Cinematics/VirtualProduction/live_link_and_virtual_production_config.schema.json",
+  "title": "LiveLinkAndVirtualProductionConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Cinematics/VirtualProduction/live_link_and_virtual_production_config.json (source: OrraMetal/Engine/Cinematics/VirtualProduction/LiveLinkAndVirtualProduction.h:548)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "audio_to_facs_attack_hz",
+    "audio_to_facs_brow_gain",
+    "audio_to_facs_f1_high_hz",
+    "audio_to_facs_f1_low_hz",
+    "audio_to_facs_f2_high_hz",
+    "audio_to_facs_f2_low_hz",
+    "audio_to_facs_funnel_gain",
+    "audio_to_facs_jaw_gain",
+    "audio_to_facs_micro_blink_gain",
+    "audio_to_facs_noise_floor_rms",
+    "audio_to_facs_pucker_gain",
+    "audio_to_facs_release_hz",
+    "audio_to_facs_sibilant_hz",
+    "audio_to_facs_smile_gain",
+    "default_timecode_rate",
+    "dmx_artnet_port",
+    "dmx_default_priority",
+    "dmx_max_fixtures",
+    "dmx_max_universes",
+    "dmx_sacn_port",
+    "enabled",
+    "genlock_drift_clamp_ms",
+    "genlock_ki",
+    "genlock_kp",
+    "genlock_lock_threshold_ms",
+    "genlock_unlock_threshold_ms",
+    "max_bones_per_subject",
+    "max_livelink_subjects",
+    "ocio_max_1d_lut_size",
+    "ocio_max_3d_lut_edge",
+    "ocio_max_colorspaces",
+    "ocio_max_displays",
+    "ocio_max_views_per_display",
+    "osc_default_listen_port",
+    "osc_max_args_per_message",
+    "osc_max_bundle_elements",
+    "osc_udp_buffer_bytes",
+    "schema_version",
+    "video_exchange_max_height",
+    "video_exchange_max_width"
+  ],
+  "properties": {
+    "audio_to_facs_attack_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "default": 42.0
+    },
+    "audio_to_facs_brow_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 8.0,
+      "default": 0.55
+    },
+    "audio_to_facs_f1_high_hz": {
+      "type": "number",
+      "minimum": 150.0,
+      "maximum": 3000.0,
+      "default": 850.0
+    },
+    "audio_to_facs_f1_low_hz": {
+      "type": "number",
+      "minimum": 80.0,
+      "maximum": 1500.0,
+      "default": 300.0
+    },
+    "audio_to_facs_f2_high_hz": {
+      "type": "number",
+      "minimum": 800.0,
+      "maximum": 8000.0,
+      "default": 2500.0
+    },
+    "audio_to_facs_f2_low_hz": {
+      "type": "number",
+      "minimum": 400.0,
+      "maximum": 4000.0,
+      "default": 900.0
+    },
+    "audio_to_facs_funnel_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 8.0,
+      "default": 0.95
+    },
+    "audio_to_facs_jaw_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 8.0,
+      "default": 1.15
+    },
+    "audio_to_facs_micro_blink_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 8.0,
+      "default": 0.45
+    },
+    "audio_to_facs_noise_floor_rms": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 0.5,
+      "default": 0.015
+    },
+    "audio_to_facs_pucker_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 8.0,
+      "default": 0.9
+    },
+    "audio_to_facs_release_hz": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 250.0,
+      "default": 12.0
+    },
+    "audio_to_facs_sibilant_hz": {
+      "type": "number",
+      "minimum": 2000.0,
+      "maximum": 18000.0,
+      "default": 5500.0
+    },
+    "audio_to_facs_smile_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 8.0,
+      "default": 0.85
+    },
+    "default_timecode_rate": {
+      "type": "string",
+      "minLength": 1,
+      "default": "fps_24"
+    },
+    "dmx_artnet_port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 6454
+    },
+    "dmx_default_priority": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 100
+    },
+    "dmx_max_fixtures": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "dmx_max_universes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "dmx_sacn_port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 5568
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "genlock_drift_clamp_ms": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 100.0,
+      "default": 2.5
+    },
+    "genlock_ki": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.03
+    },
+    "genlock_kp": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 1.5,
+      "default": 0.25
+    },
+    "genlock_lock_threshold_ms": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 50.0,
+      "default": 0.15
+    },
+    "genlock_unlock_threshold_ms": {
+      "type": "number",
+      "minimum": 0.002,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "max_bones_per_subject": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "max_livelink_subjects": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "ocio_max_1d_lut_size": {
+      "type": "integer",
+      "minimum": 2,
+      "default": 65536
+    },
+    "ocio_max_3d_lut_edge": {
+      "type": "integer",
+      "minimum": 2,
+      "default": 65
+    },
+    "ocio_max_colorspaces": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "ocio_max_displays": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "ocio_max_views_per_display": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "osc_default_listen_port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 11111
+    },
+    "osc_max_args_per_message": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "osc_max_bundle_elements": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "osc_udp_buffer_bytes": {
+      "type": "integer",
+      "minimum": 256,
+      "default": 65536
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "video_exchange_max_height": {
+      "type": "integer",
+      "minimum": 16,
+      "default": 4320
+    },
+    "video_exchange_max_width": {
+      "type": "integer",
+      "minimum": 16,
+      "default": 8192
+    }
+  }
+}

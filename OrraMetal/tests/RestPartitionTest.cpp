@@ -1,12 +1,12 @@
 // Standalone owner clock. Define ORRA_REST_CHECKPOINT with CastTest linkage
 // and run from the project root to exercise the real ORCP reader and writer.
-#include "Recovery.hpp"
+#include "Game/Characters/Locomotion/Recovery.hpp"
 #include <cmath>
 #include <cstdio>
 #include <stdexcept>
 #ifdef ORRA_REST_CHECKPOINT
-#include "Cast.hpp"
-#include "Procession.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/Enemies/Procession.hpp"
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_ozone_multiplier": 1.8,
+  "default_mie_turbidity": 2.8,
+  "aerial_max_distance_km": 12.0
+}

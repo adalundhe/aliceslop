@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Telemetry/debug_draw_config.schema.json",
+  "title": "DebugDrawConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Telemetry/debug_draw_config.json (source: OrraMetal/Engine/Telemetry/DebugDraw.hpp:93)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "max_lines",
+    "max_text_anchors",
+    "max_triangles",
+    "schema_version"
+  ],
+  "properties": {
+    "max_lines": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 1048576,
+      "default": 32768
+    },
+    "max_text_anchors": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 1024
+    },
+    "max_triangles": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 524288,
+      "default": 8192
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

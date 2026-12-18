@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "default_preset": "noir_streetlamp_fog",
+  "default_exposure_ev100": 3.0,
+  "default_ambient_nits": 0.22
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/AnamorphicStreak_BlueSciFi",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "Anamorphic 2.0x Blue Sci-Fi Streaks",
+  "summary": "Front-anamorphic 2.0x scope 40mm T/2.0 cinema rig with signature cobalt streak halation, elliptical 7-blade bokeh, edge mumps, barrel curvature, and cool sci-fi highlight tint.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "anamorphic",
+    "streak",
+    "sci-fi",
+    "blue-flare",
+    "widescreen"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (22px oval bokeh CoC + half-res streak glare pyramid)",
+    "memory_impact": "negligible",
+    "notes": "Delivers unmistakable widescreen sci-fi horizontal flare energy and tactile cylindrical-element character."
+  }
+}

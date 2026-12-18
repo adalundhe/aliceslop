@@ -1,0 +1,8 @@
+{
+  "kind": "people.mark",
+  "name": "Crouched lookout",
+  "values": {
+    "posture": "Crouched",
+    "gesture": "CrouchCover"
+  }
+}

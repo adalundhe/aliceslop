@@ -1,10 +1,10 @@
 // Dry Bell Street. Exercise the shared player commands and the solved bones.
 // Angles and visibility thresholds here are art checks from DashStudy.md.
-#include "Markers.hpp"
-#include "../Cast.hpp"
-#include "../City.hpp"
-#include "../Tape.hpp"
-#include "../TestRoute.hpp"
+#include "tests/Markers.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/City/City.hpp"
+#include "Game/City/Tape.hpp"
+#include "Game/Runtime/TestRoute.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>

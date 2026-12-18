@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "min_switch_interval_sec": 0.14,
+  "switch_cost_benefit_ratio": 0.82,
+  "default_inertialize_duration_sec": 0.26
+}

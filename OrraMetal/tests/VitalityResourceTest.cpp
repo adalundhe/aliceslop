@@ -1,6 +1,6 @@
 // Freeze the authored Standard policy against the pre-resource results.
 // CastTest owns the ORCP envelope and checksum. No save files are opened here.
-#include "Injuries.hpp"
+#include "Game/Combat/Injuries.hpp"
 #include <array>
 #include <cmath>
 #include <limits>

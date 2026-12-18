@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/Underwater_MuffledLowPass",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "Underwater — Submerged Medium & Bubble Foley Acoustics",
+  "summary": "Submerged hydro-acoustic profile: elevated underwater propagation velocity (1,480 m/s in HW RT acoustics), 100% humidity HF absorption, attenuated HRTF pinna/head-shadow cues (matching reduced underwater ILD/ITD), 48 Minnaert bubble voices, and darker muffled mix.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "acoustics",
+    "underwater",
+    "submerged",
+    "low-pass",
+    "bubbles",
+    "foley"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/hardware_rt_acoustics_config.json",
+    "Audio/dynamic_mix_and_music_config.json",
+    "Audio/hrtf_ambisonics_config.json",
+    "Audio/procedural_foley_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (48 procedural Minnaert bubble voices)",
+    "gpu_impact": "low (2,048 RT rays)",
+    "memory_impact": "low (~4 MiB)",
+    "notes": "Respects per-subsystem speed-of-sound range ceilings while capturing submerged pressure, bubble chirps, and flattened binaural pinna cues."
+  }
+}

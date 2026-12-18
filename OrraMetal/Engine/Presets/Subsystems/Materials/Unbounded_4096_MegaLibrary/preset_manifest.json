@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Materials/Unbounded_4096_MegaLibrary",
+  "category": "Subsystems",
+  "domain": "Materials",
+  "title": "Unbounded 4,096-Material Mega-Library & High-Precision BRDF Fitter",
+  "summary": "Expands material registries, bindless GPU tables (262K records), microstructure/stratified/thermo pools, and inverse BRDF fitting accuracy (120 iters, 0.0005 RMSE) for studio-scale open worlds.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "materials",
+    "unbounded",
+    "bindless",
+    "mega-library",
+    "inverse-brdf"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/inverse_brdf_fitter_config.json",
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/stratified_interior_config.json",
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Materials/material_traits_config.json",
+    "Materials/substrate_material_config.json",
+    "Materials/weathering_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium during inverse BRDF fitting (120 iters, 128 parallel chunks)",
+    "gpu_impact": "low (bindless O(1) indexing)",
+    "memory_impact": "high (262K bindless + weathering + thermo surface arrays)",
+    "notes": "Zero arbitrary small material caps; ideal for huge open-world biomes and measured-BRDF authoring pipelines."
+  }
+}

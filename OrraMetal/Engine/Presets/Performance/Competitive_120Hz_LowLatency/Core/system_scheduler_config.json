@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "allow_parallel": true,
+  "input_combat_hz": 240,
+  "rigid_physics_hz": 120,
+  "rigid_physics_substeps": 2,
+  "animation_ik_hz": 120,
+  "fluid_pavement_hz": 60,
+  "audio_haptics_hz": 120,
+  "default_max_catch_up_steps": 2
+}

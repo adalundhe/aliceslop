@@ -1,9 +1,9 @@
 // Isolate ordinary C++ allocations inside the live rig step. No change to
 // the game allocator. Offscreen rendering and streaming have separate tests.
-#include "../Rig.hpp"
-#include "../Drape.hpp"
-#include "../Cast.hpp"
-#include "../City.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Characters/Garments/Drape.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <array>
 #include <chrono>

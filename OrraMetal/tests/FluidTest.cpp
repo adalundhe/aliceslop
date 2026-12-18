@@ -1,7 +1,7 @@
-#include "Physics/Fluid.hpp"
-#include "Physics/FluidFilter.h"
-#include "Physics/Particles.hpp"
-#include "Physics/Rigid.hpp"
+#include "Game/Physics/Fluid.hpp"
+#include "Game/Physics/FluidFilter.h"
+#include "Game/Physics/Particles.hpp"
+#include "Game/Physics/Rigid.hpp"
 #include <cstdio>
 #include <limits>
 #include <stdexcept>
@@ -4597,6 +4597,81 @@ void ringFootprint() {
 				 meanPower( grazing, k2 ), expected );
 }
 
+// Launch sampled precipitation onto a removable cover above a basin.
+// Once ejection is complete, remove the cover for the return.
+// The areal field owns the rain even when the shower has just ended.
+void splashOwnership() {
+	const FluidBox basin{ 35, { -950, -950, -200 }, { 950, 950, 0 } };
+	weather::Exposure air;
+	RigidIndex scene;
+	Collider deck;
+	deck.id = ( 1ull << 60 ) | 1;
+	deck.positionCm = V3{ 0, 0, 1.5f };
+	deck.shape.halfCm = V3{ 900, 900, .5f };
+	deck.group = sceneryGroup;
+	deck.material = Material::Iron;
+	deck.friction = .37f;
+	deck.restitution = .21f;
+	scene.build( { &deck, 1 } );
+	auto p = std::make_unique<Particles>();
+	for ( int i = 0; i < 25; ++i )
+		p->weather( air, V3{ 0, 0, -530 }, 2, 0, 0, 1 );
+	FluidWorld clear;
+	for ( int step = 0; step < 75; ++step ) {
+		p->step( scene, clear, air, earth );
+		if ( std::none_of( p->active().begin(), p->active().end(),
+				[]( const auto& q ) { return q.material == Material::Water; } ) )
+			break;
+	}
+	require( !p->active().empty() && p->rainBalance().splashed > 0, "No airborne splash" );
+	for ( const auto& q : p->active() )
+		require( q.precipitation && q.material == Material::Spray && !q.cargo.id,
+				 "Secondary field trial contains a different source" );
+	scene.build( {} );
+	// A secondary drop may be too small for a separate rendered ring.
+	// Measure accepted momentum at the actual receiver instead.
+	struct Collector : FluidWorld {
+		double receivedNs = 0.;
+		size_t accepted = 0;
+		bool disturb( V3 point, V3 impulse, float r, double volume ) {
+			if ( !FluidWorld::disturb( point, impulse, r, volume ) )
+				return false;
+			receivedNs += simd_length( impulse );
+			++accepted;
+			return true;
+		}
+	};
+	double controlNs = 0.;
+	for ( bool bound : { false, true } ) {
+		auto active = std::make_unique<Particles>( *p );
+		Collector w;
+		require( w.setWater( { &basin, 1 } ), "No splash receiver" );
+		if ( bound )
+			w.setRain( 0.f );
+		for ( int i = 0; i < 120 && !active->active().empty(); ++i ) {
+			active->step( scene, w, air, earth );
+			w.step( earth );
+		}
+		const auto& b = active->rainBalance();
+		std::printf( "Splash active %zu immersed %llu accepted %zu Ns %.12g delivered %.12g\n",
+					 size_t( active->active().size() ), static_cast<unsigned long long>( active->immersed() ), w.accepted, w.receivedNs, b.deliveredM3 );
+		require( active->active().empty() && w.accepted && w.receivedNs > 0. && b.deliveredM3 > 0.,
+				 "No splash crossed the free surface with momentum" );
+		require( w.accepted == active->immersed(), "A real secondary impact went missing" );
+		if ( !bound )
+			controlNs = w.receivedNs;
+		else
+			near( w.receivedNs, controlNs, 2.e-4 * controlNs, "Lost or duplicated secondary impulse" );
+		near( b.admittedM3, b.retainedM3 + b.deliveredM3 + b.lostM3, 1.e-12, "Splash trajectory budget" );
+		const auto account = w.balance();
+		std::printf("Secondary tracer owner %u delivered %.15g booked %.15g anomaly %.15g\n", unsigned(bound),
+				b.deliveredM3, account.rainM3, account.anomalyM3 );
+		near( account.incidentM3, 0., 0., "Splash invented a new shower" );
+		near( account.rainM3, bound ? 0. : b.deliveredM3, 1.e-13, "Secondary tracer violated supply ownership" );
+		near( account.anomalyM3, account.rainM3, 1.e-9, "Splash impulse produced volume" );
+	}
+}
+
 void fieldOwnership() {
 	const FluidBox basin{ 33, { -800, -800, -200 }, { 800, 800, 0 } };
 	weather::Exposure air;
@@ -4746,6 +4821,7 @@ int main() {
 		{ "thinLayerPrecision", thinLayerPrecision },
 		{ "ringFootprint", ringFootprint },
 		{ "fieldOwnership", fieldOwnership },
+		{ "splashOwnership", splashOwnership },
 	};
 	int failures = 0;
 	for ( const auto& test : cases ) {

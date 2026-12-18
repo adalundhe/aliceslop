@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/FluorescentCorridor_Industrial",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Fluorescent Industrial Corridor (CIE F11)",
+  "summary": "Clinical overhead tri-band fluorescent tube lighting modeled with CIE F11 spectral illuminant, 512 area-light capacity, 128px IES luminaire profiles, subtle green ballast cast, and dry corridor air.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "interior",
+    "fluorescent",
+    "cie-f11",
+    "industrial",
+    "corridor"
+  ],
+  "overridden_modules": [
+    "Color/hdr_display_and_grading_config.json",
+    "Color/spectral_engine_config.json",
+    "Render/Lighting/area_ies_gobo_lights_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (512 area/IES lights + 48-bin spectral uplift)",
+    "memory_impact": "low (+32 IES profile slots)",
+    "notes": "Ideal for bunkers, laboratories, subway tunnels, and stark utilitarian thriller corridors."
+  }
+}

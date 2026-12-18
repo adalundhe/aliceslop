@@ -1,5 +1,5 @@
 // Link with City.o. The flower display is checked separately in BotanyTest.
-#include "../City.hpp"
+#include "Game/City/City.hpp"
 #include <array>
 #include <cassert>
 #include <cmath>

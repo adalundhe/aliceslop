@@ -1,5 +1,5 @@
-#include "Combat/Cases.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Combat/Cases.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <source_location>
 #include <stdexcept>
 #include <string>

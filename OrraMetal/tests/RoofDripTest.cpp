@@ -1,8 +1,8 @@
-#include "Physics/Fluid.hpp"
-#include "Physics/RoofDrip.hpp"
-#include "Physics/RainAtlas.hpp"
-#include "Physics/RigidQuery.hpp"
-#include "Physics/RoofFlight.hpp"
+#include "Game/Physics/Fluid.hpp"
+#include "Game/Physics/RoofDrip.hpp"
+#include "Game/Physics/RainAtlas.hpp"
+#include "Game/Physics/RigidQuery.hpp"
+#include "Game/Physics/RoofFlight.hpp"
 #include <cstdio>
 #include <stdexcept>
 #include <vector>

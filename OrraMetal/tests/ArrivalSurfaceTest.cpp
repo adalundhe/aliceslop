@@ -1,7 +1,7 @@
-#include "Combat/ArrivalSurface.hpp"
-#include "Observe.hpp"
-#include "Nell.hpp"
-#include "Groom.hpp"
+#include "Game/Combat/ArrivalSurface.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Characters/Nell/Groom.hpp"
 #include <cstdio>
 #include <numbers>
 #include <stdexcept>

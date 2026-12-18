@@ -1,6 +1,6 @@
 #import <MetalKit/MetalKit.h>
-#include "ChannelMap.hpp"
-#include "SurfaceMaps.hpp"
+#include "tests/ChannelMap.hpp"
+#include "Game/City/SurfaceMaps.hpp"
 #include <cstdio>
 
 namespace {

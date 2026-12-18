@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Network/Frontier/encrypted_delta_replication_config.schema.json",
+  "title": "EncryptedDeltaReplicationConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Network/Frontier/encrypted_delta_replication_config.json (source: OrraMetal/Engine/Network/Frontier/EncryptedDeltaReplication.hpp:264)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lag_compensation",
+    "quantization",
+    "replication",
+    "schema_version",
+    "transport"
+  ],
+  "properties": {
+    "lag_compensation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "history_ring_ticks",
+        "max_capsules_per_entity",
+        "max_rewind_ms",
+        "max_tracked_entities",
+        "server_tick_rate_hz"
+      ],
+      "properties": {
+        "history_ring_ticks": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 64
+        },
+        "max_capsules_per_entity": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "max_rewind_ms": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 250.0
+        },
+        "max_tracked_entities": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "server_tick_rate_hz": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 60.0
+        }
+      }
+    },
+    "quantization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pos_bits",
+        "pos_delta_eps_m",
+        "pos_max_m",
+        "pos_min_m",
+        "quat_comp_bits",
+        "rot_delta_dot_threshold",
+        "vel_bits",
+        "vel_delta_eps_mps",
+        "vel_max_mps",
+        "vel_min_mps"
+      ],
+      "properties": {
+        "pos_bits": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 24,
+          "default": 18
+        },
+        "pos_delta_eps_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.005
+        },
+        "pos_max_m": {
+          "type": "number",
+          "minimum": -10000000.0,
+          "maximum": 10000000.0,
+          "default": 2048.0
+        },
+        "pos_min_m": {
+          "type": "number",
+          "minimum": -10000000.0,
+          "maximum": 10000000.0,
+          "default": -2048.0
+        },
+        "quat_comp_bits": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 16,
+          "default": 10
+        },
+        "rot_delta_dot_threshold": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.99995
+        },
+        "vel_bits": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 16,
+          "default": 12
+        },
+        "vel_delta_eps_mps": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.01
+        },
+        "vel_max_mps": {
+          "type": "number",
+          "minimum": -100000.0,
+          "maximum": 100000.0,
+          "default": 128.0
+        },
+        "vel_min_mps": {
+          "type": "number",
+          "minimum": -100000.0,
+          "maximum": 100000.0,
+          "default": -128.0
+        }
+      }
+    },
+    "replication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bandwidth_budget_bytes_per_tick",
+        "baseline_history_ticks",
+        "dirty_priority_boost",
+        "max_entities",
+        "max_relevancy_distance_m",
+        "owner_affinity_boost",
+        "velocity_weight",
+        "view_cone_boost",
+        "view_cone_cos_half_angle"
+      ],
+      "properties": {
+        "bandwidth_budget_bytes_per_tick": {
+          "type": "integer",
+          "minimum": 32,
+          "default": 1024
+        },
+        "baseline_history_ticks": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 16
+        },
+        "dirty_priority_boost": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 4.0
+        },
+        "max_entities": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1024
+        },
+        "max_relevancy_distance_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 250.0
+        },
+        "owner_affinity_boost": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 6.0
+        },
+        "velocity_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.25
+        },
+        "view_cone_boost": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 3.0
+        },
+        "view_cone_cos_half_angle": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.5
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "transport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aimd_additive_bytes_per_ack",
+        "aimd_loss_beta",
+        "channel_count",
+        "fast_retransmit_gap",
+        "inflight_packet_window",
+        "initial_cwnd_bytes",
+        "initial_rtt_ms",
+        "max_cwnd_bytes",
+        "max_packet_bytes",
+        "max_rto_ms",
+        "min_cwnd_bytes",
+        "min_rto_ms",
+        "pacing_gain",
+        "reliable_payload_pool_bytes",
+        "reliable_recv_window",
+        "reliable_send_window",
+        "retransmit_rto_multiplier",
+        "rtt_ewma_alpha",
+        "rtt_var_beta"
+      ],
+      "properties": {
+        "aimd_additive_bytes_per_ack": {
+          "type": "integer",
+          "minimum": 64,
+          "default": 1200
+        },
+        "aimd_loss_beta": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 0.99,
+          "default": 0.7
+        },
+        "channel_count": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4
+        },
+        "fast_retransmit_gap": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 3
+        },
+        "inflight_packet_window": {
+          "type": "integer",
+          "minimum": 8,
+          "default": 256
+        },
+        "initial_cwnd_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "default": 14400
+        },
+        "initial_rtt_ms": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 50.0
+        },
+        "max_cwnd_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "default": 1048576
+        },
+        "max_packet_bytes": {
+          "type": "integer",
+          "minimum": 64,
+          "default": 1200
+        },
+        "max_rto_ms": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 2000.0
+        },
+        "min_cwnd_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "default": 2400
+        },
+        "min_rto_ms": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 20.0
+        },
+        "pacing_gain": {
+          "type": "number",
+          "minimum": 0.25,
+          "default": 1.25
+        },
+        "reliable_payload_pool_bytes": {
+          "type": "integer",
+          "default": 32768
+        },
+        "reliable_recv_window": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "reliable_send_window": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "retransmit_rto_multiplier": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 1.5
+        },
+        "rtt_ewma_alpha": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1.0,
+          "default": 0.125
+        },
+        "rtt_var_beta": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1.0,
+          "default": 0.25
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 #pragma once
 // Compiled NellLow.orr  04c39fe508927047a2d99270cccdb81748f276b916c92b2d7abc263fa8a2f134
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::NellLow {
 struct Data {
     float dropCm;

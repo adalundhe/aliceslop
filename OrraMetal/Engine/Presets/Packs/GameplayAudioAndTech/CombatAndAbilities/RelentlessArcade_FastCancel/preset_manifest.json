@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CombatAndAbilities/RelentlessArcade_FastCancel",
+  "category": "Packs",
+  "domain": "CombatAndAbilities",
+  "title": "Relentless Arcade — High-Speed Cancel Chains",
+  "summary": "Ultra-snappy character-action cancel rhythm: 240 ms input buffering, +6-frame hit-confirm cancel bonus, 32 combo branches per move, 18 rad/s warp yaw, rapid posture/poise recovery, and brief crisp hitstop that never stalls chain momentum.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "combat",
+    "arcade",
+    "fast-cancel",
+    "combos",
+    "character-action",
+    "high-tempo"
+  ],
+  "overridden_modules": [
+    "Combat/action_timeline_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/posture_and_clash_config.json",
+    "Gameplay/ability_system_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (+0.2 ms for expanded combo branch & input buffer evaluation)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible (< 1 MiB for 128-move timeline tables)",
+    "notes": "Prioritizes fluid cancel chains and responsive target-switching over animation commitment."
+  }
+}

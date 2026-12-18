@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/archetype_builder_config.schema.json",
+  "title": "ArchetypeBuilderConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/archetype_builder_config.json (source: OrraMetal/Engine/AI/ArchetypeBuilder.hpp:70)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "debug_max_heatmap_points",
+    "debug_vision_cone_segments",
+    "debug_world_scale",
+    "default_eye_height_m",
+    "max_archetypes",
+    "max_world_agents",
+    "schema_version"
+  ],
+  "properties": {
+    "debug_max_heatmap_points": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 256
+    },
+    "debug_vision_cone_segments": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 256,
+      "default": 8
+    },
+    "debug_world_scale": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1000.0,
+      "default": 1.0
+    },
+    "default_eye_height_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 50.0,
+      "default": 1.6
+    },
+    "max_archetypes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 128
+    },
+    "max_world_agents": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 512
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

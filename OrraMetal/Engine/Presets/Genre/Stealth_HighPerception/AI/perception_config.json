@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "los_budget_per_tick": 192,
+  "max_beliefs_per_agent": 8,
+  "max_los_candidates_per_agent": 8,
+  "curious_threshold": 0.12,
+  "investigating_threshold": 0.35,
+  "alert_threshold": 0.65,
+  "combat_threshold": 0.92,
+  "search_duration_sec": 11.0,
+  "return_duration_sec": 6.5,
+  "crouch_visibility_factor": 0.42,
+  "squad_share_radius_m": 32.0
+}

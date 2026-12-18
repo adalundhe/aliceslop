@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_decoded_bones": 20,
+  "reproject_interval_frames": 8,
+  "reproject_error_threshold": 0.55
+}

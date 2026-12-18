@@ -1,6 +1,6 @@
 #pragma once
 // Compiled FacingAllowance.orr  07cc1ecdf0535b3c35171ea14f0e19c15057ccc3f70342b29784dcac340f22d9
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::FacingAllowance {
 struct Data {
     float freeStation;

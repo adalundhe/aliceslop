@@ -1,9 +1,9 @@
 // Dry Bell Street. Receipt sampled AFTER both fixed-step actors move.
 // Read the loaded scalp, glove, sole and skirt positions, not the limits in Brace.
-#include "Observe.hpp"
-#include "Nell.hpp"
-#include "DressMotion.hpp"
-#include "Tape.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Characters/Garments/DressMotion.hpp"
+#include "Game/City/Tape.hpp"
 #include <array>
 #include <algorithm>
 #include <cmath>
@@ -18,7 +18,7 @@ void require( bool ok, const char* message, int i = -1 ) {
 	if ( !ok )
 		throw std::runtime_error( std::string( message ) + " at tick " + std::to_string( i ) );
 }
-#include "ReceiptSurface.inl"
+#include "tests/ReceiptSurface.inl"
 // Signed distance to the same 39-bubble proxy that authored first touch.
 // The actual wrinkled palm mesh may differ; review that separately on film.
 float padGap( const Procession& game, V3 crown ) {
@@ -39,7 +39,7 @@ float padGap( const Procession& game, V3 crown ) {
 	}
 	return nearest;
 }
-#include "PalmMeasure.inl"
+#include "tests/PalmMeasure.inl"
 void commands( const City& city ) {
 	Cast cast;
 	Perception shove{};

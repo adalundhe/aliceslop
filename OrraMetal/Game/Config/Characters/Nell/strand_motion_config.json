@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "block_target_points": 1024,
+  "velocity_blend_gain": 0.38,
+  "hull_outer_padding_cm": 1.2,
+  "max_fibre_radius_cm": 0.05,
+  "bundled_radius_threshold_cm": 0.055,
+  "stiffness_numerator": 65000.0,
+  "stiffness_span_offset_cm": 4.5,
+  "stiffness_min": 26.0,
+  "stiffness_max": 750.0,
+  "max_spring_hz2": 5600.0,
+  "max_clearance_cm": 1.2,
+  "max_free_limit_cm": 14.0,
+  "anchored_tip_limit_cm": 0.72,
+  "wet_bridge_peak_eps": 0.00001
+}

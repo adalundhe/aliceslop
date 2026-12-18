@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "max_surface_deposit_events_per_frame": 16384,
+  "max_pressure_impulse_events_per_frame": 4096,
+  "enable_velocity_pressure_port": true,
+  "enable_surface_liquid_port": true,
+  "enable_thermal_phase_port": true,
+  "enable_porous_substrate_port": true,
+  "enable_geometry_sdf_port": true,
+  "enable_spectral_illuminant_port": true,
+  "enable_audio_acoustics_synergy": true,
+  "enable_ai_senses_synergy": true,
+  "strict_zero_alloc_steady_state": true
+}

@@ -1,4 +1,4 @@
-#include "Lighting/Bake/PaneSource.hpp"
+#include "Game/Lighting/Bake/PaneSource.hpp"
 #include <array>
 #include <cassert>
 #include <cstdio>

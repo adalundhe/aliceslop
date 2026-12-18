@@ -1,6 +1,6 @@
 // Link with City.o. Recover support, leaves and loss from the submitted
 // index buffer. No calls to Mason or to the variation generator.
-#include "../City.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

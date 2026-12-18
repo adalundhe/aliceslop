@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "limits": {
+    "max_lens_elements": 24,
+    "max_spectral_emitters": 16,
+    "max_ghost_spots": 4096,
+    "max_specialty_queries": 16384,
+    "max_rolling_flashes": 16,
+    "sensor_viewport_width": 256,
+    "sensor_viewport_height": 144
+  },
+  "wave_optics": {
+    "hero_lambda_r_nm": 630.0,
+    "hero_lambda_g_nm": 532.0,
+    "hero_lambda_b_nm": 465.0,
+    "default_ar_coating_ior": 1.38,
+    "default_ar_design_lambda_nm": 550.0,
+    "bbar_high_index_ior": 2.05,
+    "ghost_energy_gain": 1.0,
+    "veiling_glare_scale": 0.12,
+    "min_ghost_radiance": 1e-6,
+    "min_ghost_radius_uv": 0.008,
+    "max_ghost_radius_uv": 0.35
+  },
+  "specialty_lenses": {
+    "default_focal_length_mm": 50.0,
+    "default_aperture_t_stop": 2.0,
+    "default_focus_dist_m": 3.5,
+    "min_focus_dist_m": 0.45,
+    "default_focus_breathing_gain": 0.08,
+    "default_petzval_curvature_coeff": 0.12,
+    "default_swirl_bokeh_strength": 0.35,
+    "default_barrel_length_mm": 55.0,
+    "default_nominal_anamorphic_squeeze": 2.0,
+    "default_anamorphic_mumps_coeff": 0.18,
+    "default_split_diopter_seam_width": 0.06,
+    "default_sensor_width_mm": 36.0,
+    "default_sensor_height_mm": 24.0,
+    "contamination_rain_scale": 1.0,
+    "contamination_fog_scale": 1.65,
+    "contamination_smear_scale": 1.35
+  },
+  "shutter_and_sensor": {
+    "default_shutter_angle_deg": 180.0,
+    "default_readout_time_ms": 16.0,
+    "default_frame_duration_ms": 41.6667,
+    "default_fpn_noise_std": 0.0035,
+    "default_dual_iso_gain_jump": 4.0,
+    "dual_iso_threshold_lin": 0.06,
+    "default_ir_contam_strength": 0.0,
+    "ir_leak_red_weight": 0.85,
+    "ir_leak_blue_weight": 0.55,
+    "default_gate_weave_amp_px": 0.25
+  },
+  "darkroom_photochem": {
+    "default_halation_intensity": 0.38,
+    "default_halation_radius_px": 6.0,
+    "halation_threshold": 0.95,
+    "halation_red_weight": 1.0,
+    "halation_green_weight": 0.22,
+    "remjet_suppression_factor": 0.96,
+    "default_base_grain_sigma": 0.018,
+    "grain_midtone_pivot": 0.35,
+    "grain_chroma_mix": 0.35,
+    "bleach_contrast_gain": 0.65,
+    "bleach_desat_gain": 0.72,
+    "push_contrast_per_stop": 0.18,
+    "push_grain_per_stop": 0.32
+  },
+  "features": {
+    "enable_spectral_ghosts": true,
+    "enable_specialty_lenses": true,
+    "enable_rolling_shutter_and_photochem": true
+  }
+}

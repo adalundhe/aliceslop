@@ -1,4 +1,4 @@
-#include "Lighting/Rays/StreetTree.hpp"
+#include "Game/Lighting/Rays/StreetTree.hpp"
 #include <cassert>
 #include <cstdio>
 

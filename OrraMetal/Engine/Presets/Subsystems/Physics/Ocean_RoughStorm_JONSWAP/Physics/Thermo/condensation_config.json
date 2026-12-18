@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "reference_pressure_pa": 96800.0,
+  "default_temp_c": 6.0,
+  "default_relative_humidity": 0.94,
+  "default_wind_mps": 24.0,
+  "default_rain_rate_mm_hr": 28.0
+}

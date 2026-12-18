@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Combat/HeavyPosture_BreakAndClash",
+  "category": "Subsystems",
+  "domain": "Combat",
+  "title": "Heavy Posture Break & Blade Clash Duels",
+  "summary": "Deliberate high-posture duels inspired by posture-break and weapon-clash action games: 140 posture / 95 poise pools, wider 90 ms clash window, 2.8x hyper-armor, punishing 2.1 s guard-break staggers, and heavy impact recoil.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "combat",
+    "posture",
+    "clash",
+    "heavy",
+    "guard-break",
+    "poise"
+  ],
+  "overridden_modules": [
+    "Combat/action_timeline_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/posture_and_clash_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Emphasizes stamina/posture attrition, dramatic blade-on-blade clashes, and weighty armored trades."
+  }
+}

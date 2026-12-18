@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "enable_hardware_rt": true,
+  "enable_water_film_optics": true,
+  "rain_ripple_intensity": 0.45,
+  "default_puddle_depth_cm": 4.0
+}

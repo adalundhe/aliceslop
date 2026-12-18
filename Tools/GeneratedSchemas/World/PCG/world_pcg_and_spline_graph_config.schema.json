@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/PCG/world_pcg_and_spline_graph_config.schema.json",
+  "title": "WorldPcgAndSplineGraphConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/PCG/world_pcg_and_spline_graph_config.json (source: OrraMetal/Engine/World/PCG/WorldPcgAndSplineGraph.hpp:166)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "city_block",
+    "enabled",
+    "gravity_mps2",
+    "schema_version",
+    "splines",
+    "terrain_carve",
+    "wfc"
+  ],
+  "properties": {
+    "city_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "civic_height_limit_m",
+        "industrial_height_limit_m",
+        "max_lot_area_m2",
+        "max_parcels",
+        "max_recursion_depth",
+        "min_frontage_width_m",
+        "min_lot_area_m2",
+        "min_lot_depth_m",
+        "park_height_limit_m",
+        "plaza_height_limit_m",
+        "residential_height_limit_m",
+        "split_ratio_max",
+        "split_ratio_min"
+      ],
+      "properties": {
+        "civic_height_limit_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 24.0
+        },
+        "industrial_height_limit_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 18.0
+        },
+        "max_lot_area_m2": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 900.0
+        },
+        "max_parcels": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2048
+        },
+        "max_recursion_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24,
+          "default": 10
+        },
+        "min_frontage_width_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 6.0
+        },
+        "min_lot_area_m2": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 64.0
+        },
+        "min_lot_depth_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 8.0
+        },
+        "park_height_limit_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 3.0
+        },
+        "plaza_height_limit_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 4.0
+        },
+        "residential_height_limit_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 14.0
+        },
+        "split_ratio_max": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 0.9,
+          "default": 0.65
+        },
+        "split_ratio_min": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 0.5,
+          "default": 0.35
+        }
+      }
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "gravity_mps2": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "default": 9.80665
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "splines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arc_length_samples_per_span",
+        "bridge_clearance_thresh_m",
+        "bridge_pier_spacing_m",
+        "default_design_speed_mps",
+        "default_footpath_half_width_m",
+        "default_rail_half_width_m",
+        "default_river_half_width_m",
+        "default_road_half_width_m",
+        "default_road_shoulder_m",
+        "grade_deadband_m",
+        "intersection_tolerance_m",
+        "lamp_post_spacing_m",
+        "max_anchors",
+        "max_bank_angle_deg",
+        "max_control_points_per_spline",
+        "max_intersections",
+        "max_segments",
+        "max_splines",
+        "river_min_slope_m_per_m",
+        "subdivisions_per_span",
+        "tunnel_cover_thresh_m",
+        "utility_pole_spacing_m"
+      ],
+      "properties": {
+        "arc_length_samples_per_span": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 16
+        },
+        "bridge_clearance_thresh_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 4.5
+        },
+        "bridge_pier_spacing_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 14.0
+        },
+        "default_design_speed_mps": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 22.0
+        },
+        "default_footpath_half_width_m": {
+          "type": "number",
+          "minimum": 0.15,
+          "default": 1.25
+        },
+        "default_rail_half_width_m": {
+          "type": "number",
+          "minimum": 0.25,
+          "default": 2.5
+        },
+        "default_river_half_width_m": {
+          "type": "number",
+          "minimum": 0.25,
+          "default": 6.0
+        },
+        "default_road_half_width_m": {
+          "type": "number",
+          "minimum": 0.25,
+          "default": 4.0
+        },
+        "default_road_shoulder_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 2.0
+        },
+        "grade_deadband_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.25
+        },
+        "intersection_tolerance_m": {
+          "type": "number",
+          "minimum": 0.01,
+          "default": 0.75
+        },
+        "lamp_post_spacing_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 18.0
+        },
+        "max_anchors": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        },
+        "max_bank_angle_deg": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 45.0,
+          "default": 12.0
+        },
+        "max_control_points_per_spline": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 128
+        },
+        "max_intersections": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 512
+        },
+        "max_segments": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        },
+        "max_splines": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "river_min_slope_m_per_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.002
+        },
+        "subdivisions_per_span": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "tunnel_cover_thresh_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 5.0
+        },
+        "utility_pole_spacing_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 25.0
+        }
+      }
+    },
+    "terrain_carve": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blend_search_margin_m",
+        "curve_substeps",
+        "default_grid_dim_x",
+        "default_grid_dim_y",
+        "flow_slope_ref",
+        "max_cut_slope",
+        "max_fill_slope",
+        "max_grid_dim",
+        "min_blend_weight_eps",
+        "newton_iters",
+        "river_bank_slope",
+        "river_bed_depth_m",
+        "water_surface_offset_m"
+      ],
+      "properties": {
+        "blend_search_margin_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 4.0
+        },
+        "curve_substeps": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 256,
+          "default": 12
+        },
+        "default_grid_dim_x": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 128
+        },
+        "default_grid_dim_y": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 128
+        },
+        "flow_slope_ref": {
+          "type": "number",
+          "minimum": 0.001,
+          "default": 1.0
+        },
+        "max_cut_slope": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20.0,
+          "default": 0.75
+        },
+        "max_fill_slope": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20.0,
+          "default": 0.5
+        },
+        "max_grid_dim": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16384,
+          "default": 2048
+        },
+        "min_blend_weight_eps": {
+          "type": "number",
+          "minimum": 1e-07,
+          "maximum": 0.1,
+          "default": 0.0001
+        },
+        "newton_iters": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "default": 4
+        },
+        "river_bank_slope": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20.0,
+          "default": 0.6
+        },
+        "river_bed_depth_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "default": 2.2
+        },
+        "water_surface_offset_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.35
+        }
+      }
+    },
+    "wfc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entropy_tie_jitter",
+        "max_backtracks",
+        "max_grid_x",
+        "max_grid_y",
+        "max_grid_z",
+        "max_propagations",
+        "max_total_cells"
+      ],
+      "properties": {
+        "entropy_tie_jitter": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.1,
+          "default": 1e-05
+        },
+        "max_backtracks": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 4096
+        },
+        "max_grid_x": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_grid_y": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_grid_z": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_propagations": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1048576
+        },
+        "max_total_cells": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 65536
+        }
+      }
+    }
+  }
+}

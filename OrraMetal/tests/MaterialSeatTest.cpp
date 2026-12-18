@@ -1,4 +1,4 @@
-#include "Combat/MaterialSeat.hpp"
+#include "Game/Combat/MaterialSeat.hpp"
 #include <cmath>
 #include <cstdio>
 #include <stdexcept>

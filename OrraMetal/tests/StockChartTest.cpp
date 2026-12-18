@@ -1,6 +1,6 @@
 // Exercise the optical data at their permanent stock identities, including
 // the difference between an omitted feature and an authored zero.
-#include "Environment/StockBook.hpp"
+#include "Game/Environment/StockBook.hpp"
 #include <cstdio>
 #include <fstream>
 #include <iterator>

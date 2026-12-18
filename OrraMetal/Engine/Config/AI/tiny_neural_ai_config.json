@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "max_shared_policies": 32,
+  "max_neural_layers": 4,
+  "max_neural_width": 128,
+  "max_gru_hidden_dim": 32,
+  "replay_ring_capacity": 1024,
+  "parallel_min_batch_agents": 32,
+  "default_action_clamp": 1.0,
+  "footwork_max_radial_delta_m": 1.8,
+  "footwork_max_strafe_mps": 3.2,
+  "loco_weight_scale_min": 0.50,
+  "loco_weight_scale_max": 1.80,
+  "loco_switch_ratio_min": 0.72,
+  "loco_switch_ratio_max": 0.96,
+  "prefer_fp16_weights": false
+}

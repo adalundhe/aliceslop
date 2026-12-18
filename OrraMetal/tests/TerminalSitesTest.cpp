@@ -1,7 +1,7 @@
 // Check the contact chart against the loaded character, including the
 // render splits. A position shortcut is only valid on a single rigid link.
-#include "Nell.hpp"
-#include "Combat/ReceivingSkin.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Combat/ReceivingSkin.hpp"
 #include <cstdio>
 #include <memory>
 #include <stdexcept>
@@ -40,8 +40,7 @@ void check() {
 		auto& hand = sample.hands.side[side];
 		for ( int j = 0; j < 21; ++j ) {
 			const float arm = ( side ? 1.f : -1.f ) * ( j + 1 );
-			hand.bone[j] = { simd_quaternion( .027f * arm, V3{ 0, 0, 1 } ).vector,
-							 V4{ 0.f, 0.f, arm, 0.f } };
+			hand.bone[j] = { simd_quaternion( .027f * arm, V3{ 0, 0, 1 } ).vector, V4{ 0.f, 0.f, arm, 0.f } };
 		}
 		for ( auto& gain : hand.gain )
 			gain = V4{ .2f, .91f, .4f, .57f };
@@ -84,8 +83,8 @@ void check() {
 		for ( int d : { 0, 1 } )
 			require( pads[side][d] && plates[side][d], "Missing finger pad or plate" );
 	require( fixed && split && blended && shaped && scalp, "Unexercised skin paths" );
-	std::printf( "Rigid %u including %u render splits, blended %u, corrected %u, temple %u\n",
-				 fixed, split, blended, shaped, scalp );
+	std::printf( "Rigid %u including %u render splits, blended %u, corrected %u, temple %u\n", fixed, split,
+				 blended, shaped, scalp );
 }
 } // namespace
 

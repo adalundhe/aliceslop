@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/Placement/procedural_placement_config.schema.json",
+  "title": "ProceduralPlacementHostState",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/Placement/procedural_placement_config.json (source: OrraMetal/Engine/API/WorldAndWeatherStudio.hpp:134)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "grid_res",
+    "max_active_cells",
+    "max_layers",
+    "max_readback",
+    "max_total_instances",
+    "schema_version"
+  ],
+  "properties": {
+    "grid_res": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 256,
+      "default": 32
+    },
+    "max_active_cells": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 128
+    },
+    "max_layers": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 8
+    },
+    "max_readback": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 4096
+    },
+    "max_total_instances": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 4194304,
+      "default": 131072
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

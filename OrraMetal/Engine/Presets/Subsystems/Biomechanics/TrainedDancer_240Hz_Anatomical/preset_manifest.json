@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Biomechanics/TrainedDancer_240Hz_Anatomical",
+  "category": "Subsystems",
+  "domain": "Biomechanics",
+  "title": "Trained Classical Dancer 240 Hz Musculotendon & Tissue",
+  "summary": "Calibrated to trained classical ballet & athletic physiology: 240 Hz Hill-type musculotendon equilibrium, 52 bpm resting HR, 60 mL/kg/min VO2 max, elastic Achilles energy storage, and full GPU muscle bulge, tendon ridge pop, bone-skin slide, and vascular blush.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "biomechanics",
+    "dancer",
+    "musculotendon",
+    "240hz",
+    "fascia",
+    "physiology"
+  ],
+  "overridden_modules": [
+    "Biomechanics/gpu_muscle_fascia_skin_config.json",
+    "Biomechanics/musculotendon_anatomy_config.json",
+    "Biomechanics/physiology_exertion_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium (240 Hz musculotendon equilibrium with 8 Newton iterations)",
+    "gpu_impact": "low-medium (GPU muscle-fascia-skin bulge, tendon pop & contact)",
+    "memory_impact": "low (131K hero skin vertices + 512 muscle compartments)",
+    "notes": "Preserves natural athletic power, controlled deceleration, and organic skin/tendon surface articulation."
+  }
+}

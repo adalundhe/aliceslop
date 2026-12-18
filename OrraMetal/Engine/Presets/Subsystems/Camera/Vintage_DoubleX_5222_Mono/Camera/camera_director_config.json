@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "cinema_optics": {
+    "sensor_format": "super35_3perf",
+    "default_film_stock": "kodak_double_x_5222",
+    "film_blend_weight": 1.0,
+    "shutter_angle_deg": 180.0,
+    "iso": 250.0,
+    "optical_transmission": 0.84
+  }
+}

@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Footing.orr  e147b67830bbd10aa8afb74d177d7fc731c078993221c4dd2c9ef8c86a880bf3
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Footing {
 struct Data {
     float hold;

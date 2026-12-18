@@ -1,6 +1,6 @@
 #pragma once
 // Compiled DrapeBind.orr  ec0c4048aa9acf0cc21a24fa7ca698dec58e07c63377808527b19e5f626b8f13
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::DrapeBind {
 struct Data {

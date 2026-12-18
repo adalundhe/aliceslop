@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Cooker/asset_validator_config.schema.json",
+  "title": "AssetValidatorConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Cooker/asset_validator_config.json (source: OrraMetal/Engine/Cooker/AssetValidator.hpp:70)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "max_meshlet_triangles",
+    "max_meshlet_vertices",
+    "meshlet_bounds_tolerance_cm",
+    "min_bone_length_cm",
+    "min_triangle_area_cm2",
+    "normal_length_tolerance",
+    "reject_non_manifold_edges",
+    "reject_open_edges_on_closed_meshes",
+    "reject_orphan_bundle_assets",
+    "reject_osl_shader_nodes",
+    "schema_version",
+    "skin_weight_sum_tolerance"
+  ],
+  "properties": {
+    "max_bone_influences": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 8
+    },
+    "max_meshlet_triangles": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 124
+    },
+    "max_meshlet_vertices": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 256,
+      "default": 64
+    },
+    "max_skin_influences": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "meshlet_bounds_tolerance_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.01
+    },
+    "min_bone_length_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 0.05
+    },
+    "min_triangle_area_cm2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 1e-06
+    },
+    "normal_length_tolerance": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 1.0,
+      "default": 0.02
+    },
+    "reject_non_manifold_edges": {
+      "type": "boolean",
+      "default": true
+    },
+    "reject_open_edges_on_closed_meshes": {
+      "type": "boolean",
+      "default": true
+    },
+    "reject_orphan_bundle_assets": {
+      "type": "boolean",
+      "default": true
+    },
+    "reject_osl_shader_nodes": {
+      "type": "boolean",
+      "default": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "skin_weight_sum_tolerance": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 0.5,
+      "default": 0.005
+    }
+  }
+}

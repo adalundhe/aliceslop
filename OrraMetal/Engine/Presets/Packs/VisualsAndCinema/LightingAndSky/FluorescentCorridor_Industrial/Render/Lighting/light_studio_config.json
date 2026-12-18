@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_preset": "studio_3point_lookdev",
+  "default_exposure_ev100": 6.8,
+  "default_ambient_nits": 1.4,
+  "default_bounce_card_reflectance": 0.76
+}

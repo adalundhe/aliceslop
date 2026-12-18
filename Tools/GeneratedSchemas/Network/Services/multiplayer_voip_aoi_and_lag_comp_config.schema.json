@@ -1,0 +1,457 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Network/Services/multiplayer_voip_aoi_and_lag_comp_config.schema.json",
+  "title": "MultiplayerVoipAoiAndLagCompConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Network/Services/multiplayer_voip_aoi_and_lag_comp_config.json (source: OrraMetal/Engine/Network/Services/MultiplayerVoipAoiAndLagComp.h:763)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "anti_cheat",
+    "aoi_and_meshing",
+    "enabled",
+    "lag_compensation",
+    "schema_version",
+    "voip"
+  ],
+  "properties": {
+    "anti_cheat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_acceleration_mps2",
+        "max_client_dt_ms",
+        "max_horizontal_speed_mps",
+        "max_position_coord_m",
+        "max_sequence_gap",
+        "max_tracked_clients",
+        "max_vertical_speed_mps",
+        "max_violations_before_kick",
+        "min_client_dt_ms",
+        "require_sha256_chain",
+        "teleport_distance_tolerance_m"
+      ],
+      "properties": {
+        "max_acceleration_mps2": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 85.0
+        },
+        "max_client_dt_ms": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 250.0
+        },
+        "max_horizontal_speed_mps": {
+          "type": "number",
+          "minimum": 0.1,
+          "default": 14.0
+        },
+        "max_position_coord_m": {
+          "type": "number",
+          "minimum": 10.0,
+          "default": 100000.0
+        },
+        "max_sequence_gap": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_tracked_clients": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "max_vertical_speed_mps": {
+          "type": "number",
+          "minimum": 0.1,
+          "default": 22.0
+        },
+        "max_violations_before_kick": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 3
+        },
+        "min_client_dt_ms": {
+          "type": "number",
+          "minimum": 0.01,
+          "default": 1.0
+        },
+        "require_sha256_chain": {
+          "type": "boolean",
+          "default": true
+        },
+        "teleport_distance_tolerance_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 2.5
+        }
+      }
+    },
+    "aoi_and_meshing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bandwidth_budget_bytes_per_tick",
+        "bytes_per_entity_update",
+        "cell_size_m",
+        "distance_priority_weight",
+        "far_radius_m",
+        "handoff_cooldown_ticks",
+        "handoff_margin_m",
+        "handoff_prepare_confirm_ticks",
+        "hash_table_buckets",
+        "max_entities",
+        "max_replicated_entities_per_client",
+        "max_shards",
+        "near_radius_m",
+        "staleness_priority_weight",
+        "velocity_priority_weight",
+        "view_cone_cos_half_angle",
+        "visibility_priority_boost"
+      ],
+      "properties": {
+        "bandwidth_budget_bytes_per_tick": {
+          "type": "integer",
+          "minimum": 16,
+          "default": 4096
+        },
+        "bytes_per_entity_update": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 65535,
+          "default": 48
+        },
+        "cell_size_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 32.0
+        },
+        "distance_priority_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 1.0
+        },
+        "far_radius_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 240.0
+        },
+        "handoff_cooldown_ticks": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 4
+        },
+        "handoff_margin_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "default": 4.0
+        },
+        "handoff_prepare_confirm_ticks": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2
+        },
+        "hash_table_buckets": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 16777216,
+          "x-orra-power-of-two": true,
+          "default": 8192
+        },
+        "max_entities": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        },
+        "max_replicated_entities_per_client": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_shards": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "near_radius_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 40.0
+        },
+        "staleness_priority_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.6
+        },
+        "velocity_priority_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.35
+        },
+        "view_cone_cos_half_angle": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.5
+        },
+        "visibility_priority_boost": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 2.5
+        }
+      }
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "lag_compensation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_interp_delay_ms",
+        "head_damage_multiplier",
+        "limb_damage_multiplier",
+        "max_rewind_capsules_per_entity",
+        "max_rewind_ms",
+        "max_tracked_entities",
+        "rewind_history_ms",
+        "rewind_history_samples",
+        "torso_damage_multiplier"
+      ],
+      "properties": {
+        "default_interp_delay_ms": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 16.0
+        },
+        "head_damage_multiplier": {
+          "type": "number",
+          "minimum": 0.1,
+          "default": 2.5
+        },
+        "limb_damage_multiplier": {
+          "type": "number",
+          "minimum": 0.1,
+          "default": 0.65
+        },
+        "max_rewind_capsules_per_entity": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "max_rewind_ms": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 250.0
+        },
+        "max_tracked_entities": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 512
+        },
+        "rewind_history_ms": {
+          "type": "number",
+          "minimum": 10.0,
+          "default": 300.0
+        },
+        "rewind_history_samples": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 64
+        },
+        "torso_damage_multiplier": {
+          "type": "number",
+          "minimum": 0.1,
+          "default": 1.0
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "voip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "air_humidity_01",
+        "base_reverb_send",
+        "frame_samples",
+        "jitter_buffer_slots",
+        "max_audible_distance_m",
+        "max_channels",
+        "max_plc_consecutive_frames",
+        "max_reverb_send",
+        "occluded_min_lpf_hz",
+        "plc_crossfade_samples",
+        "plc_decay_per_frame",
+        "plc_max_pitch_lag_samples",
+        "plc_min_pitch_lag_samples",
+        "quantization_bits",
+        "reference_distance_m",
+        "reverb_distance_scale_m",
+        "rolloff_exponent",
+        "sample_rate_hz",
+        "storm_masking_gain",
+        "target_bitrate_bps",
+        "target_jitter_delay_frames",
+        "unoccluded_lpf_hz",
+        "vad_hangover_frames",
+        "vad_noise_floor_alpha",
+        "vad_threshold_db",
+        "wall_occlusion_lpf_strength",
+        "wind_masking_max_mps"
+      ],
+      "properties": {
+        "air_humidity_01": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.5
+        },
+        "base_reverb_send": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.08
+        },
+        "frame_samples": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 65534,
+          "default": 320
+        },
+        "jitter_buffer_slots": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 16
+        },
+        "max_audible_distance_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 60.0
+        },
+        "max_channels": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_plc_consecutive_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "max_reverb_send": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.85
+        },
+        "occluded_min_lpf_hz": {
+          "type": "number",
+          "minimum": 80.0,
+          "default": 450.0
+        },
+        "plc_crossfade_samples": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        },
+        "plc_decay_per_frame": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.999,
+          "default": 0.82
+        },
+        "plc_max_pitch_lag_samples": {
+          "type": "integer",
+          "minimum": 8,
+          "default": 160
+        },
+        "plc_min_pitch_lag_samples": {
+          "type": "integer",
+          "minimum": 4,
+          "default": 20
+        },
+        "quantization_bits": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 8,
+          "default": 4
+        },
+        "reference_distance_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "default": 1.0
+        },
+        "reverb_distance_scale_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 30.0
+        },
+        "rolloff_exponent": {
+          "type": "number",
+          "minimum": 0.25,
+          "default": 2.0
+        },
+        "sample_rate_hz": {
+          "type": "integer",
+          "minimum": 8000,
+          "default": 16000
+        },
+        "storm_masking_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 0.75
+        },
+        "target_bitrate_bps": {
+          "type": "integer",
+          "minimum": 4000,
+          "default": 64000
+        },
+        "target_jitter_delay_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2
+        },
+        "unoccluded_lpf_hz": {
+          "type": "number",
+          "minimum": 500.0,
+          "default": 7600.0
+        },
+        "vad_hangover_frames": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 10
+        },
+        "vad_noise_floor_alpha": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1.0,
+          "default": 0.05
+        },
+        "vad_threshold_db": {
+          "type": "number",
+          "minimum": -96.0,
+          "maximum": 0.0,
+          "default": -38.0
+        },
+        "wall_occlusion_lpf_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 1.0
+        },
+        "wind_masking_max_mps": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 35.0
+        }
+      }
+    }
+  }
+}

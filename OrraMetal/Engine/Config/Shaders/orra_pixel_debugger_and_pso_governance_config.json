@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "max_capture_width": 4096,
+  "max_capture_height": 4096,
+  "energy_violation_threshold": 1.005,
+  "highlight_nan_inf_magenta": true,
+  "highlight_energy_violation_magenta": true,
+  "overlay_blend_alpha": 0.85,
+  "hot_reload_budget_ms": 10.0,
+  "hot_reload_require_gates_1_to_3": true,
+  "pso_max_reachable_variants": 4096,
+  "pso_enable_dead_variant_pruning": true,
+  "pso_enforce_zero_hitch_fallback": true,
+  "pso_target_warm_hit_rate": 0.95,
+  "pso_binary_archive_schema_version": 1
+}

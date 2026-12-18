@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Streaming/WarmUma_InstantMount",
+  "category": "Subsystems",
+  "domain": "Streaming",
+  "title": "Warm 128 GiB UMA Instant Mount",
+  "summary": "Studio workstation preset exploiting massive Apple Silicon unified memory: 2 GiB asset heap, 4 GiB high-mip cache, huge residency hysteresis, and 32 mounts/frame for instant cinematic cuts.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "streaming",
+    "uma",
+    "workstation",
+    "instant-mount",
+    "cinematics"
+  ],
+  "overridden_modules": [
+    "Streaming/resource_stream_engine_config.json",
+    "Streaming/shader_pipeline_streamer_config.json",
+    "Streaming/texture_stream_pool_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "medium-high during initial warm-up, negligible once resident",
+    "gpu_impact": "negligible (zero thrash once warm)",
+    "memory_impact": "very high (~6.5 GiB resident cache ceiling)",
+    "notes": "Designed for 64-128 GiB M3/M4/M5 Max workstations, multi-angle filming, and fast scene reloads."
+  }
+}

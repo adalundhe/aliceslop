@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "inference_width": 1280,
+  "inference_height": 720,
+  "max_train_samples": 16384,
+  "mini_batches_per_frame": 2,
+  "base_resolution": 8,
+  "max_resolution": 256,
+  "ema_alpha": 0.4,
+  "enable_self_bootstrap": true
+}

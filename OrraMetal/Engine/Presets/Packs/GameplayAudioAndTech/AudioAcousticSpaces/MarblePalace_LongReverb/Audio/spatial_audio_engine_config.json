@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_room_volume_m3": 4800.0,
+  "default_room_absorption": 0.11,
+  "default_reverb_wet_mix": 0.52,
+  "default_reverb_predelay_ms": 28.0
+}

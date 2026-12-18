@@ -1,0 +1,449 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/Weather/Frontier/atmospheric_weather_core_config.schema.json",
+  "title": "AtmosphericWeatherCoreConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/Weather/Frontier/atmospheric_weather_core_config.json (source: OrraMetal/Engine/World/Weather/Frontier/AtmosphericWeatherCore.hpp:224)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "baroclinic_hysteresis_margin",
+    "baroclinic_min_state_duration_sec",
+    "baroclinic_pressure_period_days",
+    "baroclinic_transition_tau_sec",
+    "base_relative_humidity",
+    "base_sea_level_pressure_pa",
+    "base_sea_level_temp_k",
+    "canopy_wind_attenuation",
+    "cloud_optical_depth_max",
+    "diurnal_temp_amplitude_k",
+    "diurnal_time_scale",
+    "enable_abl_wind_shear",
+    "enable_cloud_shadow",
+    "enable_diurnal_cycle",
+    "enable_gust_turbulence",
+    "enable_local_fog",
+    "enable_obstacle_deflection",
+    "enable_saltation_dust",
+    "enable_shelter_rain_shadow",
+    "enable_vortices",
+    "enabled",
+    "environmental_lapse_rate_k_per_m",
+    "fog_base_extinction_per_m",
+    "fog_dew_point_threshold_k",
+    "fog_dust_extinction_per_kg_m3",
+    "fog_max_extinction_per_m",
+    "fog_radiation_hollow_gain",
+    "fog_radiation_scale_height_m",
+    "fog_rain_extinction_per_mm_hr",
+    "fog_snow_extinction_per_mm_hr",
+    "grid3d_dim_x",
+    "grid3d_dim_y",
+    "grid3d_dim_z",
+    "gust_integral_length_m",
+    "gust_intensity_scale",
+    "hail_terminal_vel_mps",
+    "initial_day_of_year",
+    "initial_time_of_day_hours",
+    "lee_wake_recirculation_gain",
+    "max_batch_probes",
+    "max_microclimate_zones",
+    "max_synoptic_grid_dim",
+    "max_vortices",
+    "max_wind_speed_mps",
+    "obukhov_stability_inv_l",
+    "orographic_lift_gain",
+    "rain_terminal_vel_mps",
+    "roughness_length_z0_m",
+    "saltation_coeff",
+    "saltation_scale_height_m",
+    "saltation_threshold_friction_vel_mps",
+    "schema_version",
+    "shelter_dim_x",
+    "shelter_dim_y",
+    "snow_terminal_vel_mps",
+    "strict_zero_alloc_steady_state",
+    "venturi_speedup_gain",
+    "vortex_debris_density_scale_kg_m3",
+    "weather_seed",
+    "wind_reference_height_m",
+    "windbreak_cone_length_ratio",
+    "world_origin_m",
+    "world_span_m"
+  ],
+  "properties": {
+    "baroclinic_hysteresis_margin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.8,
+      "default": 0.12
+    },
+    "baroclinic_min_state_duration_sec": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 864000.0,
+      "default": 3600.0
+    },
+    "baroclinic_pressure_period_days": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 365.0,
+      "default": 3.5
+    },
+    "baroclinic_transition_tau_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 86400.0,
+      "default": 900.0
+    },
+    "base_relative_humidity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.62
+    },
+    "base_sea_level_pressure_pa": {
+      "type": "number",
+      "minimum": 30000.0,
+      "maximum": 150000.0,
+      "default": 101325.0
+    },
+    "base_sea_level_temp_k": {
+      "type": "number",
+      "minimum": 180.0,
+      "maximum": 350.0,
+      "default": 288.15
+    },
+    "canopy_wind_attenuation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.45
+    },
+    "cloud_optical_depth_max": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 40.0,
+      "default": 4.2
+    },
+    "diurnal_temp_amplitude_k": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 40.0,
+      "default": 6.5
+    },
+    "diurnal_time_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "default": 1.0
+    },
+    "enable_abl_wind_shear": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_cloud_shadow": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_diurnal_cycle": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_gust_turbulence": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_local_fog": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_obstacle_deflection": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_saltation_dust": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_shelter_rain_shadow": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_vortices": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "environmental_lapse_rate_k_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.03,
+      "default": 0.0065
+    },
+    "fog_base_extinction_per_m": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 0.5,
+      "default": 0.00015
+    },
+    "fog_dew_point_threshold_k": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 25.0,
+      "default": 2.5
+    },
+    "fog_dust_extinction_per_kg_m3": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2000.0,
+      "default": 120.0
+    },
+    "fog_max_extinction_per_m": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 5.0,
+      "default": 0.5
+    },
+    "fog_radiation_hollow_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 2.8
+    },
+    "fog_radiation_scale_height_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "default": 18.0
+    },
+    "fog_rain_extinction_per_mm_hr": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.00018
+    },
+    "fog_snow_extinction_per_mm_hr": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0025
+    },
+    "grid3d_dim_x": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 64
+    },
+    "grid3d_dim_y": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 64
+    },
+    "grid3d_dim_z": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 128,
+      "default": 16
+    },
+    "gust_integral_length_m": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2000.0,
+      "default": 32.0
+    },
+    "gust_intensity_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.24
+    },
+    "hail_terminal_vel_mps": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 60.0,
+      "default": 16.0
+    },
+    "initial_day_of_year": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 366.0,
+      "default": 140.0
+    },
+    "initial_time_of_day_hours": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 24.0,
+      "default": 10.0
+    },
+    "lee_wake_recirculation_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.25
+    },
+    "max_batch_probes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216,
+      "default": 4096
+    },
+    "max_microclimate_zones": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 64
+    },
+    "max_synoptic_grid_dim": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 2048,
+      "default": 128
+    },
+    "max_vortices": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "max_wind_speed_mps": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 400.0,
+      "default": 120.0
+    },
+    "obukhov_stability_inv_l": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "default": 0.0
+    },
+    "orographic_lift_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 1.0
+    },
+    "rain_terminal_vel_mps": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 30.0,
+      "default": 6.5
+    },
+    "roughness_length_z0_m": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 10.0,
+      "default": 0.05
+    },
+    "saltation_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 1.8
+    },
+    "saltation_scale_height_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 500.0,
+      "default": 25.0
+    },
+    "saltation_threshold_friction_vel_mps": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 5.0,
+      "default": 0.28
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "shelter_dim_x": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 2048,
+      "default": 256
+    },
+    "shelter_dim_y": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 2048,
+      "default": 256
+    },
+    "snow_terminal_vel_mps": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "default": 1.2
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    },
+    "venturi_speedup_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "default": 0.55
+    },
+    "vortex_debris_density_scale_kg_m3": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.08
+    },
+    "weather_seed": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 1337
+    },
+    "wind_reference_height_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 200.0,
+      "default": 10.0
+    },
+    "windbreak_cone_length_ratio": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 40.0,
+      "default": 8.0
+    },
+    "world_origin_m": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -10000000.0,
+        "maximum": 10000000.0
+      },
+      "default": [
+        -256.0,
+        -256.0,
+        0.0
+      ]
+    },
+    "world_span_m": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 10000000.0
+      },
+      "default": [
+        512.0,
+        512.0,
+        128.0
+      ]
+    }
+  }
+}

@@ -1,17 +1,25 @@
 // A flat street and independent bridge isolate shoe traction from walls.
-#include "Physics/StreetFilm.hpp"
-#include "Physics/SoleContact.hpp"
-#include "Physics/Shelter.hpp"
-#include "Physics/World.hpp"
+#include "Game/Physics/StreetFilm.hpp"
+#include "Game/Physics/SoleContact.hpp"
+#include "Game/Physics/Shelter.hpp"
+#include "Game/Physics/World.hpp"
 #include "CoreMinimal.h"
 #include <cstdio>
 #include <memory>
 using namespace orra;
 using namespace orra::physics;
-V3 City::collide( V3, V3 end, float ) const { return end; }
-V3 Cast::collide( V3, V3 end, float ) const { return end; }
-float City::landingFloor( V3, V2 ) const { return 0; }
-float City::ceiling( V3, float ) const { return 5000; }
+V3 City::collide( V3, V3 end, float ) const {
+	return end;
+}
+V3 Cast::collide( V3, V3 end, float ) const {
+	return end;
+}
+float City::landingFloor( V3, V2 ) const {
+	return 0;
+}
+float City::ceiling( V3, float ) const {
+	return 5000;
+}
 
 namespace {
 namespace tg = orra::physics::traction;
@@ -209,8 +217,8 @@ void contamination() {
 	const auto floor = tg::atFloor( a->scenery, here.pointCm );
 	check( floor.receiver == id && floor.material == Material::Limestone, "Wrong floor" );
 	const auto site = sf::site( id, floor.material, floor.frame, here.pointCm, up );
-	const auto reply = sf::apply( a->entities, a->dirt, a->ledger,
-								  { site, 0, 0, site.areaM2() * style->data.dustLimitKgM2 } );
+	const auto reply =
+		sf::apply( a->entities, a->dirt, a->ledger, { site, 0, 0, site.areaM2() * style->data.dustLimitKgM2 } );
 	check( reply.retainedKg > 0, "Missing contamination" );
 	const auto before = a->ledger.digest();
 	auto read = [&]( std::span<const tg::Station> sites, float z, tg::Local climate ) {
@@ -292,8 +300,8 @@ void supportTypes() {
 			 "Unbounded stance load" );
 	q = passive( 1 | 4 | 32 );
 	const auto mixed = a->move( q );
-	const auto blend = ( drive.grip.slip + resources::Footing::Palm.data.slide +
-						 resources::Footing::Drape.data.slide ) / 3;
+	const auto blend =
+		( drive.grip.slip + resources::Footing::Palm.data.slide + resources::Footing::Drape.data.slide ) / 3;
 	closeTo( 100. - simd_length( mixed.velocityCmps ), blend * g, "Mixed normal budget" );
 	q.velocityCmps = {};
 	q.desiredDeltaCm = { 5, 0, 0 };
@@ -301,7 +309,8 @@ void supportTypes() {
 			 "Back supplied positive work" );
 	q.supportMask = 0;
 	check( !a->move( q ).velocityCmps.x, "Air supplied power" );
-	std::printf( "Zero-input 1 m/s arrest clean %.5f cm, wet %.5f, palm %.5f, drape %.5f\n", dry, wet, palm, roll );
+	std::printf( "Zero-input 1 m/s arrest clean %.5f cm, wet %.5f, palm %.5f, drape %.5f\n", dry, wet, palm,
+				 roll );
 }
 void commanded() {
 	auto a = std::make_unique<Ground>();

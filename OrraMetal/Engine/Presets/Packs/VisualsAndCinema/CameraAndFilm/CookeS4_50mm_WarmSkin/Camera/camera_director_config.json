@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "follow_spring_arm": {
+    "desired_arm_length_cm": 280.0,
+    "lens": {
+      "focal_length_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "aperture_fstop": 1.93,
+      "focus_distance_cm": 260.0
+    }
+  },
+  "cinema_optics": {
+    "sensor_format": "full_frame_36x24",
+    "default_film_stock": "kodak_vision3_250d",
+    "film_blend_weight": 0.65,
+    "optical_transmission": 0.93,
+    "focus_breathing_strength": 0.2
+  }
+}

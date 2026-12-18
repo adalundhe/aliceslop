@@ -1,6 +1,6 @@
-#include "Physics/MarkerProjection.hpp"
-#include "Physics/Coating.hpp"
-#include "Physics/Fracture.hpp"
+#include "Game/Physics/MarkerProjection.hpp"
+#include "Game/Physics/Coating.hpp"
+#include "Game/Physics/Fracture.hpp"
 #include <cstdio>
 #include <memory>
 

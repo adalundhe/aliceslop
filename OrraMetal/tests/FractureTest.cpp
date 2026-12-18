@@ -1,6 +1,6 @@
-#include "Physics/Fracture.hpp"
-#include "Physics/Rigid.hpp"
-#include "Physics/FracturePersistence.hpp"
+#include "Game/Physics/Fracture.hpp"
+#include "Game/Physics/Rigid.hpp"
+#include "Game/Physics/FracturePersistence.hpp"
 #include <cstdio>
 
 namespace {

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "thread_capacity": 64,
+  "per_thread_samples": 65536,
+  "gpu_ring_capacity": 8192,
+  "causal_ring_capacity": 16384,
+  "roofline_capacity": 2048
+}

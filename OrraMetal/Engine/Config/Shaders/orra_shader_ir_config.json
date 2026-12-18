@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "max_nodes": 4096,
+  "max_protocol_bindings": 128,
+  "max_diagnostics": 64,
+  "strict_physical_types": true,
+  "emit_line_directives": true,
+  "enable_toksvig_derivatives": true,
+  "enable_autodiff_tape": true,
+  "toksvig_variance_scale": 0.5,
+  "autodiff_fd_epsilon": 0.0005,
+  "autodiff_max_grad_error": 0.0001,
+  "default_lowering_mode": 0,
+  "default_min_alpha_roughness": 0.0004
+}

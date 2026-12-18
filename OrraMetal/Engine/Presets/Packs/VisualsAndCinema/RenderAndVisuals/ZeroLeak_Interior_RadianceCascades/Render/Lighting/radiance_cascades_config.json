@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "probe_grid_x": 256,
+  "probe_grid_y": 256,
+  "probe_grid_z": 4,
+  "cascade0_angular_dim": 8,
+  "num_cascades": 6,
+  "cascade0_range_cm": 35.0,
+  "world_origin_cm": [
+    -1200.0,
+    -1200.0,
+    0.0
+  ],
+  "world_span_cm": [
+    2400.0,
+    2400.0,
+    480.0
+  ],
+  "max_primitives": 512,
+  "multi_bounce_gain": 0.92,
+  "enable_bilinear_fix": true,
+  "enable_multi_bounce": true
+}

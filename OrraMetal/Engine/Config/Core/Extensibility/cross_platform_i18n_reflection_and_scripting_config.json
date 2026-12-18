@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "patcher": {
+    "enabled": true,
+    "rolling_window_bytes": 32,
+    "min_match_bytes": 32,
+    "max_hash_chain_steps": 16,
+    "max_patch_bytes": 67108864,
+    "max_patch_target_bytes": 268435456,
+    "verify_sha256": true
+  },
+  "i18n": {
+    "enabled": true,
+    "default_locale": "en-US",
+    "fallback_locale": "en",
+    "max_fallback_chain_length": 8,
+    "max_interpolation_placeholders": 64,
+    "bidi_max_nesting_depth": 125
+  },
+  "reflection": {
+    "enabled": true,
+    "max_nesting_depth": 32,
+    "max_array_elements": 65536,
+    "pretty_print_json": false,
+    "reject_unknown_json_fields": true
+  },
+  "scripting_vm": {
+    "enabled": true,
+    "default_gas_limit": 100000,
+    "instruction_gas_cost": 1,
+    "memory_op_gas_cost": 2,
+    "syscall_gas_cost": 5,
+    "linear_memory_bytes": 65536,
+    "max_stack_depth": 1024,
+    "max_call_depth": 64,
+    "trap_on_non_finite_float": true
+  }
+}

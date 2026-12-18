@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_far_steps": 128,
+  "detail_scale": 1.35,
+  "enable_temporal": false,
+  "force_full_eval": true
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "solver": {
+    "default_defender_mass_kg": 180.0,
+    "default_base_of_support_radius_m": 0.55,
+    "default_lethal_trauma_threshold": 260.0
+  }
+}

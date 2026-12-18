@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_candidates": 1024,
+  "max_cover_segments": 2048,
+  "cover_sample_spacing_m": 1.0,
+  "parallel_min_candidates": 64
+}

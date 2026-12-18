@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/HighNoon_CrispDesert",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "High Noon Crisp Arid Desert",
+  "summary": "Blazing overhead midday sun at EV100 15.2 with arid dust clarity out to 80 km, razor-tight solar shadow penumbra (0.012 UV), 64x64 VSM virtual shadow detail, and sun-baked sand bounce.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "sky",
+    "high-noon",
+    "desert",
+    "hard-shadows",
+    "daylight"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (64x64 VSM page grid + 32-step sky)",
+    "memory_impact": "low",
+    "notes": "Authentic harsh zenith daylight with crisp architectural shadow boundaries and high-EV headroom."
+  }
+}

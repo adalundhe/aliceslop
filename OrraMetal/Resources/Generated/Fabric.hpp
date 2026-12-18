@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Fabric.orr  ba493b751f6da0b95fe95e2336c45a9ef975d21fb64ab9f8cec6f15030a8a658
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Fabric {
 struct Data {
     Uuid substance;

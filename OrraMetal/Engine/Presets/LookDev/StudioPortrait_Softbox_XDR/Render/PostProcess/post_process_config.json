@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "fog": {
+    "base_density": 0.0
+  },
+  "composite": {
+    "edr_headroom": 4.0,
+    "bloom_intensity": 0.015,
+    "lut_strength": 0.0,
+    "vignette_strength": 0.0,
+    "dof_focus_dist_cm": 185.0,
+    "dof_aperture_fstop": 2.0,
+    "dof_focal_length_mm": 85.0,
+    "dof_max_coc_px": 14.0,
+    "motion_blur_scale": 0.0,
+    "chromatic_aberration": 0.0
+  }
+}

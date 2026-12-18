@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/Super35_3Perf_Handheld",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "Super35 3-Perf Handheld Cinema",
+  "summary": "Tactile 24.89x13.86mm Super35 3-perf film gate with 28mm cinema prime, organic handheld spring-arm sway, rolling shutter cadence, tactile Vision3 500T grain, and subtle gate weave.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "super35",
+    "3-perf",
+    "handheld",
+    "28mm",
+    "kinetic"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (12px CoC + standard halation & grain)",
+    "memory_impact": "negligible",
+    "notes": "Immediate, intimate kinetic cinematography ideal for tense street pursuit and close-quarters drama."
+  }
+}

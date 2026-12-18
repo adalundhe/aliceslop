@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "tile_size_px": 8,
+  "max_material_classes": 16,
+  "max_tile_imageblock_bytes": 32768,
+  "default_viewport_width": 128,
+  "default_viewport_height": 128,
+  "simd_wave_width": 32,
+  "enable_visible_function_table": true,
+  "enable_inline_rt_shadows": true,
+  "enable_inline_rt_micro_reflections": true,
+  "rt_shadow_ray_bias_m": 0.002,
+  "enable_cross_physics_coupler": true,
+  "temper_oxide_pre_exp_nm2_per_s": 7020.0,
+  "temper_oxide_activation_k": 3000.0,
+  "default_breakdown_field_vm": 3000000.0,
+  "default_fluorescence_scale": 1.0,
+  "default_corona_radiance_scale": 1.0,
+  "max_parity_delta": 0.0001,
+  "min_compacted_coherence_ratio": 0.9,
+  "strict_zero_alloc_steady_state": true
+}

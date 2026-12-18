@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Streaming/Laptop_TinyPool_128MiB",
+  "category": "Subsystems",
+  "domain": "Streaming",
+  "title": "Laptop 128 MiB Tiny Streaming Pool",
+  "summary": "Tightly bounded 128 MiB UMA streaming envelope with compact 32px mip tails, conservative 8 MiB/frame I/O pacing, and 6-thread PSO compilation for 8-16 GiB laptops.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "streaming",
+    "laptop",
+    "128mib",
+    "low-memory",
+    "uma"
+  ],
+  "overridden_modules": [
+    "Streaming/resource_stream_engine_config.json",
+    "Streaming/shader_pipeline_streamer_config.json",
+    "Streaming/texture_stream_pool_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (throttled PSO compiler concurrency)",
+    "gpu_impact": "low (reduced high-mip residency)",
+    "memory_impact": "very low (~144 MiB total streaming budget)",
+    "notes": "May stream down distant texture mips earlier during rapid camera sweeps to prevent UMA swap pressure."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Core/AllCore_MaxThroughput",
+  "category": "Subsystems",
+  "domain": "Core",
+  "title": "All-Core 18-Thread Max Throughput",
+  "summary": "Unleashes all 18 Apple Silicon M5 Max cores with extended zero-syscall spin windows, high-capacity job deques, expanded ECS/mesh initial reserves, and generous streaming/defrag budgets.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "core",
+    "all-cores",
+    "m5-max",
+    "throughput",
+    "18-core"
+  ],
+  "overridden_modules": [
+    "Core/all_core_runtime_config.json",
+    "Core/engine_config.json",
+    "Core/entity_config.json",
+    "Core/event_bus_config.json",
+    "Core/jobs_config.json",
+    "Core/memory_config.json",
+    "Core/scene_config.json",
+    "Core/static_tile_blob_config.json",
+    "Core/system_scheduler_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "high (sustained 18-core utilization during heavy waves)",
+    "gpu_impact": "negligible",
+    "memory_impact": "medium (+192 MiB relocatable & streaming heaps)",
+    "notes": "Ideal for dense crowds, destruction, and multi-physics workloads on desktop/workstation Apple Silicon."
+  }
+}

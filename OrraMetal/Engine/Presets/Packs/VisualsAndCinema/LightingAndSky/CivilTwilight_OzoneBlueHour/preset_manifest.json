@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/CivilTwilight_OzoneBlueHour",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Civil Twilight Ozone Blue Hour",
+  "summary": "Post-sunset Belt of Venus and deep cobalt twilight driven by 2.8x Chappuis ozone band absorption, crystal-clear 0.55 Mie turbidity, 48-step sky raymarch, and boosted sky-portal gain.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "sky",
+    "twilight",
+    "blue-hour",
+    "ozone",
+    "cobalt"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (48-step sky + 64-dir multi-scatter + 128px IBL)",
+    "memory_impact": "low",
+    "notes": "Makes warm interior windows and street lanterns sing against luminous velvet-cobalt exterior ambient."
+  }
+}

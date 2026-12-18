@@ -1,4 +1,4 @@
-#include "KilnFixture.hpp"
+#include "tests/KilnFixture.hpp"
 #include <cstdio>
 #include <source_location>
 namespace {

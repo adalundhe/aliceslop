@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "substeps_per_frame": 1,
+  "solver_iterations": 2,
+  "self_collision_iterations": 1,
+  "linear_damping": 0.18,
+  "angular_damping": 0.3,
+  "enable_neon_screening": true
+}

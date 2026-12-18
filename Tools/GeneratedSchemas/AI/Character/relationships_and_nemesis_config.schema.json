@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Character/relationships_and_nemesis_config.schema.json",
+  "title": "RelationshipsAndNemesisConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Character/relationships_and_nemesis_config.json (source: OrraMetal/Engine/AI/Character/RelationshipsAndNemesis.hpp:166)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bond_grudge_decay_per_sec",
+    "command_fracture_morale_penalty",
+    "grief_flight_morale_penalty",
+    "initial_bond_pool_slots_per_npc",
+    "initial_nemesis_capacity",
+    "max_bonds_per_npc",
+    "max_npcs",
+    "max_scars_per_nemesis",
+    "morale_recovery_per_sec",
+    "nemesis_grudge_enrage_threshold",
+    "nemesis_rank_step_encounters",
+    "nemesis_rank_step_scars",
+    "nemesis_respect_duelist_threshold",
+    "parallel_min_npcs",
+    "response_duration_sec",
+    "rival_promotion_discipline_min",
+    "rival_promotion_morale_boost",
+    "schema_version",
+    "subordinate_discipline_hold_threshold",
+    "tragedy_grudge_gain_ally_captain",
+    "tragedy_grudge_gain_mentor_sibling",
+    "ue_reference_bytes_per_npc",
+    "vengeance_aggression_boost",
+    "vengeance_bravery_threshold"
+  ],
+  "properties": {
+    "bond_grudge_decay_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.002
+    },
+    "command_fracture_morale_penalty": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.6
+    },
+    "grief_flight_morale_penalty": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.55
+    },
+    "initial_bond_pool_slots_per_npc": {
+      "type": "number",
+      "minimum": 0.25,
+      "default": 1.25
+    },
+    "initial_nemesis_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "max_bonds_per_npc": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 8
+    },
+    "max_npcs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2048
+    },
+    "max_scars_per_nemesis": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 8
+    },
+    "morale_recovery_per_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.04
+    },
+    "nemesis_grudge_enrage_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.55
+    },
+    "nemesis_rank_step_encounters": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "nemesis_rank_step_scars": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2
+    },
+    "nemesis_respect_duelist_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "parallel_min_npcs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "response_duration_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "default": 25.0
+    },
+    "rival_promotion_discipline_min": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.45
+    },
+    "rival_promotion_morale_boost": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.25
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "subordinate_discipline_hold_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.55
+    },
+    "tragedy_grudge_gain_ally_captain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.4
+    },
+    "tragedy_grudge_gain_mentor_sibling": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.65
+    },
+    "ue_reference_bytes_per_npc": {
+      "type": "integer",
+      "minimum": 64,
+      "default": 4096
+    },
+    "vengeance_aggression_boost": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.45
+    },
+    "vengeance_bravery_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.55
+    }
+  }
+}

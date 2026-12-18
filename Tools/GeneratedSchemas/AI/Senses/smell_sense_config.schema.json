@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Senses/smell_sense_config.schema.json",
+  "title": "SmellSenseConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Senses/smell_sense_config.json (source: OrraMetal/Engine/AI/Senses/SmellSense.hpp:56)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "base_decay_per_sec",
+    "base_diffusivity_m2_s",
+    "cross_desensitization_gain",
+    "ground_trail_advection_scale",
+    "ground_trail_diffusivity_scale",
+    "humidity_persistence_boost",
+    "max_puffs",
+    "max_smellers",
+    "min_concentration_cutoff",
+    "parallel_min_smellers",
+    "rain_washout_multiplier",
+    "schema_version",
+    "smoke_buoyancy_mps",
+    "upwind_anemotaxis_weight",
+    "wind_turbulence_diffusivity"
+  ],
+  "properties": {
+    "base_decay_per_sec": {
+      "type": "number",
+      "minimum": 0.0005,
+      "maximum": 5.0,
+      "default": 0.06
+    },
+    "base_diffusivity_m2_s": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 10.0,
+      "default": 0.12
+    },
+    "cross_desensitization_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 25.0,
+      "default": 3.5
+    },
+    "ground_trail_advection_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.04
+    },
+    "ground_trail_diffusivity_scale": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 2.0,
+      "default": 0.25
+    },
+    "humidity_persistence_boost": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.6
+    },
+    "max_puffs": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 2048
+    },
+    "max_smellers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 512
+    },
+    "min_concentration_cutoff": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 0.5,
+      "default": 0.002
+    },
+    "parallel_min_smellers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "rain_washout_multiplier": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 6.5
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "smoke_buoyancy_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.35
+    },
+    "upwind_anemotaxis_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.55
+    },
+    "wind_turbulence_diffusivity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.08
+    }
+  }
+}

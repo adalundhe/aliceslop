@@ -1,6 +1,6 @@
 #pragma once
 // Compiled InterfaceTransfer.orr  aa09d7204c5fb943e8d44b4509f5085e1ca2d894ec91baf01213ac10e73df1e6
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::InterfaceTransfer {
 struct Data {
     float aerationFraction;

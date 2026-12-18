@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "pressure_spring_rate": 52.0,
+  "withdraw_rate": [
+    8.8,
+    22.0,
+    26.0
+  ],
+  "press_contact_decay_rate": 6.3,
+  "strike_contact_decay_rate": 13.6,
+  "arch_decay_rate": 22.0,
+  "tension_decay_rate": 13.0,
+  "lid_decay_rate": 25.0,
+  "flexor_gain": 77.0,
+  "extensor_gain": 104.0,
+  "tendon_stretch_rate": 97.0,
+  "tendon_release_ratio": 0.78,
+  "wrist_omega_primary": 26.0,
+  "wrist_omega_secondary": 31.0,
+  "repair_cord_base_rate": 48.0,
+  "repair_cord_step_rate": 2.7,
+  "max_substep_seconds": 0.008333333
+}

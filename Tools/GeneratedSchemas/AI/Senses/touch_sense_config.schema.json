@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Senses/touch_sense_config.schema.json",
+  "title": "TouchSenseConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Senses/touch_sense_config.json (source: OrraMetal/Engine/AI/Senses/TouchSense.hpp:93)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "air_wake_shear_threshold_pa",
+    "cold_rain_drain_threshold_c",
+    "max_air_wakes",
+    "max_cutaneous_events",
+    "max_entities",
+    "max_pain_events",
+    "max_seismic_events",
+    "max_thermal_sources",
+    "parallel_min_entities",
+    "radiant_heat_full_scale_wm2",
+    "radiant_heat_threshold_wm2",
+    "schema_version",
+    "seismic_attenuation_scale",
+    "seismic_reference_impedance_rayl",
+    "skin_thermal_tau_sec"
+  ],
+  "properties": {
+    "air_wake_shear_threshold_pa": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 50.0,
+      "default": 0.45
+    },
+    "cold_rain_drain_threshold_c": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": -0.05,
+      "default": -1.2
+    },
+    "max_air_wakes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "max_cutaneous_events": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "max_entities": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 512
+    },
+    "max_pain_events": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 128
+    },
+    "max_seismic_events": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "max_thermal_sources": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 128
+    },
+    "parallel_min_entities": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "radiant_heat_full_scale_wm2": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 10000.0,
+      "default": 600.0
+    },
+    "radiant_heat_threshold_wm2": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 500.0,
+      "default": 35.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "seismic_attenuation_scale": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10.0,
+      "default": 1.0
+    },
+    "seismic_reference_impedance_rayl": {
+      "type": "number",
+      "minimum": 10000.0,
+      "maximum": 1000000000.0,
+      "default": 10000000.0
+    },
+    "skin_thermal_tau_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 60.0,
+      "default": 3.5
+    }
+  }
+}

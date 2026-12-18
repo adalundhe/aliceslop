@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "kodachrome_64",
+    "blend_weight": 1.0,
+    "enable_halation": false,
+    "halation_strength": 0.15,
+    "enable_grain": true,
+    "grain_strength": 0.42,
+    "grain_scale": 0.7,
+    "print_contrast_scale": 1.38,
+    "saturation_scale": 1.26
+  }
+}

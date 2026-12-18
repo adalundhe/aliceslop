@@ -1,6 +1,6 @@
-#include "../ApplauseSections.hpp"
-#include "../ApplauseSurface.hpp"
-#include "../ApplauseHunt.hpp"
+#include "Game/Enemies/ApplauseSections.hpp"
+#include "Game/Enemies/ApplauseSurface.hpp"
+#include "Game/Enemies/ApplauseHunt.hpp"
 #include <cstdio>
 
 namespace {

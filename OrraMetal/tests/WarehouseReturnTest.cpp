@@ -1,6 +1,6 @@
 // Link like BuildingReturn against City.o. Trace the actual occupied
 // plane. An extra flat side face over the recess must fail the test.
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include <cassert>
 #include <cmath>
 #include <cstdio>

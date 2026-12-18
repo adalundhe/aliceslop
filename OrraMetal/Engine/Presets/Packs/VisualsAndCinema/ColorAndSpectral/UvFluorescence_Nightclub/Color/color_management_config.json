@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "default_working_space": "acescg_ap1",
+  "enable_aces_rgc": true,
+  "rgc_threshold_rgb": [
+    0.78,
+    0.78,
+    0.84
+  ],
+  "rgc_limit_rgb": [
+    1.22,
+    1.32,
+    1.38
+  ],
+  "rgc_power": 1.25
+}

@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "aerial_max_distance_km": 8.0,
+  "default_mie_turbidity": 5.5
+}

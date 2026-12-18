@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Fluids/Frontier/surface_liquid_field_config.schema.json",
+  "title": "SurfaceLiquidFieldConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Fluids/Frontier/surface_liquid_field_config.json (source: OrraMetal/Engine/Physics/Fluids/Frontier/SurfaceLiquidField.hpp:209)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "boiling_evap_boost",
+    "capillary_spread_scale",
+    "cell_size_m",
+    "coffee_ring_edge_evap_boost",
+    "coffee_ring_outflow_gain",
+    "contact_pinning_scale",
+    "default_ambient_temp_c",
+    "default_relative_humidity",
+    "enable_acid_etching",
+    "enable_airy_iridescence",
+    "enable_coffee_ring",
+    "enable_evaporation_and_aging",
+    "enable_porous_seepage",
+    "enable_rivulet_transport",
+    "enabled",
+    "evaporation_rate_scale",
+    "gravity_mps2",
+    "grid_dim_x",
+    "grid_dim_y",
+    "max_acid_etch_depth_mm",
+    "max_rivulet_speed_mps",
+    "max_substep_dt_s",
+    "resolve_view_cos_theta",
+    "schema_version",
+    "solute_to_stain_optical_scale",
+    "sorption_binding_rate_per_s",
+    "substeps_per_frame",
+    "subsurface_evap_ratio",
+    "wind_shear_drag_coeff"
+  ],
+  "properties": {
+    "boiling_evap_boost": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 200.0,
+      "default": 18.0
+    },
+    "capillary_spread_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 1.0
+    },
+    "cell_size_m": {
+      "type": "number",
+      "minimum": 0.0005,
+      "maximum": 1.0,
+      "default": 0.01
+    },
+    "coffee_ring_edge_evap_boost": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.8
+    },
+    "coffee_ring_outflow_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 1.8
+    },
+    "contact_pinning_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "default": 1.0
+    },
+    "default_ambient_temp_c": {
+      "type": "number",
+      "minimum": -50.0,
+      "maximum": 120.0,
+      "default": 20.0
+    },
+    "default_relative_humidity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "enable_acid_etching": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_airy_iridescence": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_coffee_ring": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_evaporation_and_aging": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_porous_seepage": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_rivulet_transport": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "evaporation_rate_scale": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.00015
+    },
+    "gravity_mps2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "default": 9.80665
+    },
+    "grid_dim_x": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 2048,
+      "default": 256
+    },
+    "grid_dim_y": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 2048,
+      "default": 256
+    },
+    "max_acid_etch_depth_mm": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 5.0
+    },
+    "max_rivulet_speed_mps": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 50.0,
+      "default": 6.0
+    },
+    "max_substep_dt_s": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.5,
+      "default": 0.05
+    },
+    "resolve_view_cos_theta": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "solute_to_stain_optical_scale": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000000.0,
+      "default": 1000.0
+    },
+    "sorption_binding_rate_per_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.015
+    },
+    "substeps_per_frame": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "default": 2
+    },
+    "subsurface_evap_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.35
+    },
+    "wind_shear_drag_coeff": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.035
+    }
+  }
+}

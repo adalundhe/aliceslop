@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_pelvis_drop_cm": 28.0,
+  "max_stride_scale": 1.85,
+  "max_orientation_warp_deg": 78.0
+}

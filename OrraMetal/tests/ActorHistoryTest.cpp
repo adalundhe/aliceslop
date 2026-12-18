@@ -1,4 +1,4 @@
-#include "../ActorHistory.hpp"
+#include "Game/Characters/Nell/ActorHistory.hpp"
 #include <cassert>
 #include <limits>
 #include <type_traits>

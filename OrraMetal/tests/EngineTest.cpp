@@ -1,28 +1,29 @@
-#include "../LightGrid.hpp"
-#include "Visibility/LightBins.hpp"
-#include "../FibreDensity.hpp"
-#include "../TestRoute.hpp"
-#include "../PlayerRoute.hpp"
-#include "../Tape.hpp"
-#include "../Visibility.hpp"
+#include "Game/Runtime/LightGrid.hpp"
+#include "Game/Visibility/LightBins.hpp"
+#include "Game/Characters/Garments/FibreDensity.hpp"
+#include "Game/Runtime/TestRoute.hpp"
+#include "Game/Characters/Nell/PlayerRoute.hpp"
+#include "Game/City/Tape.hpp"
+#include "Game/Runtime/Visibility.hpp"
 #include <cassert>
 #include <cstdio>
 using namespace orra;
 
+struct RouteCamera {
+	float yaw = 0, pitch = 0, zoom = 1;
+	bool portrait = false;
+	void answer() { assert( false ); }
+	void setPortrait( bool ) { assert( false ); }
+	void reviewMark( uint16_t ) { assert( false ); }
+};
+
 // Compare the same Bell Street run from a side view at each draw rate
 // against the commands replay consumes in pairs for 60 fps export.
 static void jumpTape( bool dash ) {
-	struct Camera {
-		float yaw = 1.57f, pitch = .128f, zoom = 1.13f;
-		bool portrait = false;
-		void answer() { assert( false ); }
-		void setPortrait( bool ) { assert( false ); }
-		void reviewMark( uint16_t ) { assert( false ); }
-	};
 	std::vector<uint64_t> tape( dash ? 660 : 480 );
 	for ( unsigned hz : { 10, 60, 120 } ) {
 		Controls controls;
-		Camera camera;
+		RouteCamera camera{ 1.57f, .128f, 1.13f };
 		controls.start( 0, 0 );
 		JumpRoute( dash ? "dash" : "run" ).queue( controls );
 		uint64_t tick = 0;
@@ -77,13 +78,6 @@ static void poseReplay() {
 }
 
 static void exerciseTape() {
-	struct Camera {
-		float yaw = 0, pitch = 0, zoom = 1;
-		bool portrait = false;
-		void answer() { assert( false ); }
-		void setPortrait( bool ) { assert( false ); }
-		void reviewMark( uint16_t ) { assert( false ); }
-	};
 	bool unknown = false;
 	try {
 		PlayerRoute invalid( "kerb-extra" );
@@ -100,7 +94,7 @@ static void exerciseTape() {
 		std::vector<uint64_t> reference( route.frames() * 2 );
 		for ( unsigned hz : { 10, 30, 60, 120 } ) {
 			Controls controls;
-			Camera camera;
+			RouteCamera camera;
 			route.enqueue( controls );
 			TestRoute test( item.seconds, TestRoute::Action::Player );
 			uint64_t tick = 0;
@@ -255,19 +249,26 @@ int main() {
 		}
 	for ( int hz : { 10, 30, 60, 120 } ) {
 		const TestRoute route( 5 );
+		Controls controls;
+		controls.start( 0, 0 );
+		RouteCamera camera;
 		int walking = 0, turns = 0;
 		uint64_t ticks = 0;
 		for ( int i = 0; i <= 5 * hz; ++i ) {
 			if ( i >= hz && i < hz + hz / 4 )
 				continue;
-			auto due = route.due( double( i ) / hz );
+			auto due = controls.due( double( i ) / hz, ticks );
 			for ( ; ticks < due; ++ticks ) {
-				walking += int( route.forward( ticks ) );
-				turns += int( route.turn( ticks ) > 0.f );
+				const float yaw = camera.yaw;
+				const auto command = route.consume( controls, ticks, camera );
+				walking += int( command.forward );
+				turns += int( camera.yaw > yaw );
 			}
 		}
 		assert( ticks == 600 && walking == 408 && turns == 300 );
-		assert( route.due( 999. ) == ticks && route.due( -1. ) == 0 );
+		assert( ticks == route.durationTicks && !controls.stats().outstandingTicks );
+		assert( controls.stats().cappedDraws && controls.stats().subframeEvents == 2 );
+		assert( std::abs( camera.yaw - .35f ) < 2.e-6f );
 	}
 	// Reordering fixtures, changing the stream origin and exchanging the
 	// two ranks must leave the same weights attached to physical sources.

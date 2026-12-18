@@ -25,7 +25,7 @@ constant Entry RightRing = {Data{float3{-0x1.102d280000000p+0f, 0x1.29cbac000000
 constant Entry RightLittle = {Data{float3{-0x1.dd42600000000p-1f, -0x1.992c8c0000000p-7f, 0x1.5b078e0000000p-6f}, float3{-0x1.f008a60000000p-3f, 0x1.7460240000000p-9f, -0x1.45d95e0000000p-4f}, 0x1.8287c20000000p-2f, float3{0x1.a5c4ec0000000p-4f, -0x1.ab5c3a0000000p-5f, 0x1.69856a0000000p-4f}, float3{0x1.ae7d560000000p-4f, 0x1.43f5fa0000000p-6f, 0x1.93d74e0000000p-4f}, 0x1.2eb91c0000000p-3f, 0x1.4f9db20000000p+0f}};
 } } }
 #else
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::NailContour {
 struct Data {

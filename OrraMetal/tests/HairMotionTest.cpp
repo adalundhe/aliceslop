@@ -1,7 +1,7 @@
-#include "../HairMotion.hpp"
-#include "../Rig.hpp"
-#include "../City.hpp"
-#include "../Cast.hpp"
+#include "Game/Characters/Nell/HairMotion.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
 #include <bit>
 #include <cstdio>
 

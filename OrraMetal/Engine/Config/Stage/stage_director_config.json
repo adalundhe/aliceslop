@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "default_tick_hz": 60,
+  "max_active_stages": 8,
+  "enforce_wcag_photosensitive_governor": true,
+  "max_flashes_per_second": 3.0,
+  "max_luminance_delta_per_flash": 0.1,
+  "strict_reject_unknown_kind": true,
+  "deterministic_default_seed": 1337
+}

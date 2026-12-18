@@ -1,8 +1,8 @@
 // Run from the repository root with the same objects as ProcessionTest.
 // These checks cover simulation inputs, sight changes and CPU poses only.
-#include "Procession.hpp"
-#include "City.hpp"
-#include "Widow.hpp"
+#include "Game/Enemies/Procession.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Widow.hpp"
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>

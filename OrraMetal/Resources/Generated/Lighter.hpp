@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Lighter.orr  d8f7d74d93a0540bd34367e6762b0f5f53f24232c7e1f5f67b9b2c48e2088f79
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::Lighter {
 struct Data {

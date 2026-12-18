@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Rigging/FacialCloseUp_96AU_FACS",
+  "category": "Subsystems",
+  "domain": "Rigging",
+  "title": "Facial Close-Up 96-AU FACS & Micro-Saccades",
+  "summary": "Cinema portrait facial solver: 96 FACS action units, 128 combo corrective rules, 48 Hz AU smoothing, realistic sticky-lip break dynamics, high-gain eyelid gaze coupling, micro-saccades, and sensitive skin wrinkle compression.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "rigging",
+    "facial",
+    "facs",
+    "96-au",
+    "closeup",
+    "eyes",
+    "lips"
+  ],
+  "overridden_modules": [
+    "Rigging/Frontier/anatomical_skeleton_rig_config.json",
+    "Rigging/Frontier/facial_rig_system_config.json",
+    "Rigging/Frontier/gpu_skinning_and_micro_deform_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (96 AU channels + 128 combo rules)",
+    "gpu_impact": "low-medium (12-weight facial skinning + strain wrinkle maps)",
+    "memory_impact": "low",
+    "notes": "Essential for tight dialogues, resting-performance close-ups, and nuanced gaze/blink/lip-seal fidelity."
+  }
+}

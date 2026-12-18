@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "max_stamps_per_surface": 256,
+  "max_custom_mechanisms_hint": 0,
+  "time_acceleration_scale": 1.0,
+  "enable_coating_breach_nucleation": true,
+  "enable_emissive_decay_lighting": true,
+  "enable_perforation_shadow_cutout": true,
+  "enable_biofilm_friction_coupling": true,
+  "max_displacement_mm": 64.0,
+  "min_structural_kt_cap": 16.0,
+  "default_grid_resolution": 256,
+  "enable_gpu_evaluation": true,
+  "cpu_parallel_chunk": 64,
+  "cpu_parallel_threshold": 128
+}

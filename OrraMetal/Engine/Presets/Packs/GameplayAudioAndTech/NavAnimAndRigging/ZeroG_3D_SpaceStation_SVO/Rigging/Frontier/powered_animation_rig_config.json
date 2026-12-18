@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "gravity_mps2": 0.0,
+  "default_gravity_comp_weight": 0.0,
+  "passive_damping_ratio": 0.28
+}

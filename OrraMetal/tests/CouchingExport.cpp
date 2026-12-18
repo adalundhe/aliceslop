@@ -1,6 +1,6 @@
 // Offline source adapter. Reads only the original Night cloth corners and
 // fitted bind positions. No game dependency on either this tool or its cache.
-#include "CouchingKey.hpp"
+#include "Game/Characters/Garments/CouchingKey.hpp"
 #include <iostream>
 namespace {
 using namespace orra;

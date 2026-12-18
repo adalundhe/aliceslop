@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "max_platforms": 64,
+  "deck_build_grid_dim": 32,
+  "max_polys_per_deck": 128,
+  "max_walkable_tilt_deg": 28.0,
+  "gangplank_connect_dist_m": 1.35,
+  "gangplank_disconnect_dist_m": 1.85,
+  "gangplank_max_height_delta_m": 0.65,
+  "gangplank_max_platform_speed_mps": 0.45,
+  "gangplank_min_alignment_cos": 0.7,
+  "disembark_snap_dist_m": 0.35,
+  "default_flow_grid_width": 64,
+  "default_flow_grid_height": 64,
+  "default_flow_cell_size_m": 1.0,
+  "default_flow_layers": 1,
+  "flow_max_sweep_iterations": 24,
+  "flow_parallel_min_cells": 8192,
+  "flow_parallel_min_agents": 128
+}

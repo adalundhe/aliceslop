@@ -1,6 +1,6 @@
 #pragma once
 // Compiled NellFitting.orr  d77fb8086e5cf6ee32e8428e3bdba2637bb1ba01ce7cea5073d4784dcfed84e3
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::NellFitting {
 struct Data {
     uint32_t duration;

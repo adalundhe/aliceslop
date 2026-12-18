@@ -1,6 +1,6 @@
 #pragma once
 // Compiled CombatVitality.orr  a77e60579a649c541d8759bff093bdd5b57f5a9994cc69972ba609973903115c
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::CombatVitality {
 struct Data {
     uint32_t windowUnits;

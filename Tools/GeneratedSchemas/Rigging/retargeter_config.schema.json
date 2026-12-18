@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Rigging/retargeter_config.schema.json",
+  "title": "RetargeterConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Rigging/retargeter_config.json (source: OrraMetal/Engine/Rigging/Retargeter.hpp:78)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enable_foot_ik_pinning",
+    "enable_hand_ik_pinning",
+    "foot_contact_ik_weight",
+    "foot_floor_z_cm",
+    "foot_ground_contact_threshold_cm",
+    "foot_swing_ik_weight",
+    "hand_contact_blend_weight",
+    "hand_rotation_ik_weight",
+    "max_chains",
+    "pelvis_vertical_follow_ratio",
+    "schema_version",
+    "stride_scale_max",
+    "stride_scale_min"
+  ],
+  "properties": {
+    "enable_foot_ik_pinning": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_hand_ik_pinning": {
+      "type": "boolean",
+      "default": true
+    },
+    "foot_contact_ik_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 1.5
+    },
+    "foot_floor_z_cm": {
+      "type": "number",
+      "minimum": -1000000.0,
+      "maximum": 1000000.0,
+      "default": 0.0
+    },
+    "foot_ground_contact_threshold_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 3.5
+    },
+    "foot_swing_ik_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.85
+    },
+    "hand_contact_blend_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "hand_rotation_ik_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 0.6
+    },
+    "max_chains": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 64
+    },
+    "pelvis_vertical_follow_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "stride_scale_max": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "default": 3.0
+    },
+    "stride_scale_min": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.35
+    }
+  }
+}

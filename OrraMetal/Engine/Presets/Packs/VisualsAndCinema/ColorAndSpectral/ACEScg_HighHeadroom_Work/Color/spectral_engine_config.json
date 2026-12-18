@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "default_illuminant": "cie_d65",
+  "default_uplift_space": "acescg_ap1",
+  "quadrature_bins": 64,
+  "seed_lut_dim": 32,
+  "default_multi_bounce_count": 6
+}

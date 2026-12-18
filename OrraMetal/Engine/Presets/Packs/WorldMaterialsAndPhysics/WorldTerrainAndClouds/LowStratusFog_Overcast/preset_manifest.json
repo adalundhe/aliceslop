@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/LowStratusFog_Overcast",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Low Stratus Advection Fog & Flat Overcast",
+  "summary": "Claustrophobic coastal or moorland fog bank: 350 m low stratus ceiling (96% coverage, flat cloud_type 0.08), dense 2.8x near-field ground mist SDF, heavy 3.8e-4/m aerial perspective extinction, 9.5 Mie fog turbidity over 8 km sightline, and muted slate overcast Voxel GI.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "world",
+    "clouds",
+    "fog",
+    "stratus",
+    "overcast",
+    "mist",
+    "moody"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/physical_sky_atmosphere_config.json",
+    "World/Clouds/nubis_clouds_config.json",
+    "World/GI/voxel_irradiance_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (56 far steps + active near-field fog SDF)",
+    "memory_impact": "negligible",
+    "notes": "Creates dramatic moody visibility compression for stealth, horror, and autumn coastal scenes."
+  }
+}

@@ -1,4 +1,4 @@
-#include "Physics/PavementTile.hpp"
+#include "Game/Physics/PavementTile.hpp"
 #include <chrono>
 #include <cstdio>
 using namespace orra;
@@ -89,6 +89,89 @@ void localUptake() {
 	printf( "Slope and reverse, 40 fixed inclines plus retreat, direct and return, peak error %.10g kg/m2\n",
 			peak );
 	need( peak < 1.e-7, "Whole slope charged for partial inundation" );
+}
+
+// A clipped piece can be a representable step to either side of the
+// nominal square. A sole support still owns all of that footprint.
+void clippedShare() {
+	Bed::Raster survey( 8 );
+	survey.survey( { -300.f, 5500.f } );
+	Bed bed;
+	bed.finish( survey );
+	const double expected = survey.ground.pitch * survey.ground.pitch;
+	unsigned singles = 0, mixed = 0;
+	for ( size_t cell = 0; cell < survey.portion.size(); ++cell ) {
+		const auto& list = survey.portion[cell];
+		double measured = 0.;
+		for ( const auto& entry : list )
+			measured += entry.weight;
+		const auto first = bed.first[cell];
+		need( bed.first[cell + 1] - first == list.size(), "Clipped footprint lost a support" );
+		for ( size_t j = 0; j < list.size(); ++j ) {
+			const auto ratio = bed.contacts[first + j].areaFraction;
+			need( ratio > 0 && ratio <= 1 && ratio == list[j].weight / measured,
+				  "Contact area differs from the clipped survey" );
+		}
+		if ( list.size() == 1 )
+			++singles;
+		else
+			++mixed;
+	}
+	// Independent planar support and a narrow strip. Exercise both
+	// limits even if an authored site is re-surveyed or re-stocked.
+	auto place = []( V2 p ) {
+		auto x = fabrication::paving( V2{ 525, 450 } );
+		x.body.id = p.x < .001f ? 1u : 2u;
+		return x;
+	};
+	const auto make = [&]( bool split ) {
+		Bed::Raster slab( 8 );
+		auto quad = [&]( float low, float high ) {
+			V3 a{ low, 0, 0 }, b{ high, 0, 0 }, c{ high, 50, 0 }, d{ low, 50, 0 };
+			slab.facet( a, b, c, place );
+			slab.facet( a, c, d, place );
+		};
+		if ( split )
+			quad( 0.f, .001f );
+		quad( split ? .001f : 0.f, 50.f );
+		slab.ground.seal();
+		return slab;
+	};
+	auto slab = make( false );
+	need( slab.portion[0].size() == 1, "Unexpected planar split" );
+	auto& weight = slab.portion[0][0].weight;
+	for ( double to : { 0., expected * 2. } ) {
+		weight = std::nextafter( expected, to );
+		bed.finish( slab );
+		need( bed.contacts.front().areaFraction == 1., "Nominal pitch leaked into single-owner share" );
+	}
+	const auto rejected = [&]( const Bed::Raster& r ) {
+		try {
+			bed.finish( r );
+		} catch ( const std::domain_error& ) {
+			return true;
+		}
+		return false;
+	};
+	for ( double wrong : { 0., -1., expected * 1.01, expected * .99, std::numeric_limits<double>::infinity(),
+						   std::numeric_limits<double>::quiet_NaN() } ) {
+		weight = wrong;
+		need( rejected( slab ), "Invalid paving area was normalized" );
+	}
+	auto split = make( true );
+	auto& parts = split.portion[0];
+	need( parts.size() == 2, "Narrow support absent" );
+	auto tiny = std::min_element( parts.begin(), parts.end(),
+								  []( const auto& a, const auto& b ) { return a.weight < b.weight; } );
+	bed.finish( split );
+	const auto ratio = bed.contacts[size_t( tiny - parts.begin() )].areaFraction;
+	need( ratio > 0. && ratio < .001, "Clipped sliver lost its area" );
+	for ( double wrong : { 0., -1.e-6, std::numeric_limits<double>::denorm_min() } ) {
+		tiny->weight = wrong;
+		parts[size_t( tiny == parts.begin() )].weight = expected - wrong;
+		need( rejected( split ), "An invalid component hid behind a valid total" );
+	}
+	std::printf( "Signed survey %u singles %u mixed, narrow fraction %.12g\n", singles, mixed, ratio );
 }
 
 void mixedArea() {
@@ -264,6 +347,7 @@ void census() {
 }
 } // namespace
 int main() {
+	clippedShare();
 	localUptake();
 	mixedArea();
 	advanceOverBed();

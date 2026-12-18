@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Senses/sight_sense_config.schema.json",
+  "title": "SightSenseConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Senses/sight_sense_config.json (source: OrraMetal/Engine/AI/Senses/SightSense.hpp:70)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "backlit_silhouette_boost",
+    "detection_contrast_threshold",
+    "focus_attention_boost",
+    "fog_extinction_per_m",
+    "glare_overload_threshold",
+    "los_budget_per_tick",
+    "los_cache_ttl_sec",
+    "max_flashes_per_tick",
+    "max_observers",
+    "max_targets",
+    "motion_contrast_boost",
+    "motion_ref_rad_per_sec",
+    "parallel_min_observers",
+    "rain_extinction_per_m",
+    "schema_version",
+    "thermal_extinction_scale"
+  ],
+  "properties": {
+    "backlit_silhouette_boost": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.72
+    },
+    "detection_contrast_threshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 2.0,
+      "default": 0.24
+    },
+    "focus_attention_boost": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "default": 0.45
+    },
+    "fog_extinction_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.14
+    },
+    "glare_overload_threshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.65
+    },
+    "los_budget_per_tick": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 64
+    },
+    "los_cache_slots_per_entity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 4
+    },
+    "los_cache_ttl_sec": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 30.0,
+      "default": 0.75
+    },
+    "max_candidates_per_observer": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 4
+    },
+    "max_flashes_per_tick": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "max_observers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 512
+    },
+    "max_targets": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "motion_contrast_boost": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 2.4
+    },
+    "motion_ref_rad_per_sec": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10.0,
+      "default": 0.18
+    },
+    "parallel_min_observers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "rain_extinction_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.055
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "thermal_extinction_scale": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.2
+    }
+  }
+}

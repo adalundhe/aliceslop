@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "trajectory_half_life_sec": 0.09,
+  "facing_half_life_sec": 0.08,
+  "lean_half_life_sec": 0.08
+}

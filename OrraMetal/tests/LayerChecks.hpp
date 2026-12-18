@@ -1,9 +1,9 @@
 #pragma once
-#include "ClothSurface.h"
-#include "LayerContact.hpp"
-#include "FoldFit.hpp"
-#include "Dress.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Characters/Garments/ClothSurface.h"
+#include "Game/Characters/Garments/LayerContact.hpp"
+#include "Game/Characters/Garments/FoldFit.hpp"
+#include "Game/Characters/Garments/Dress.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 
 namespace orra::layerChecks {
 // Flat, offset and rotated charts independent of the player's cut. Exercise

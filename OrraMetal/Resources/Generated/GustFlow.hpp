@@ -1,6 +1,6 @@
 #pragma once
 // Compiled GustFlow.orr  0c3c6300dc025bb6a4ef2091a641056f99c73bd8e5c754d275b8b8f435da96e9
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::GustFlow {
 struct Data {
     float travel;

@@ -1,5 +1,5 @@
-#include "Environment/GasService.hpp"
-#include "Environment/GasPlant.hpp"
+#include "Game/Environment/GasService.hpp"
+#include "Game/Environment/GasPlant.hpp"
 #include <cassert>
 #include <cstdio>
 #include <map>

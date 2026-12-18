@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "settle_duration_required_s": 0.18,
+  "settle_lin_threshold_mps": 0.22,
+  "settle_ang_threshold_rad_s": 0.48
+}

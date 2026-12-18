@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Core/jobs_config.schema.json",
+  "title": "JobsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Core/jobs_config.json (source: OrraMetal/Engine/Core/Jobs.hpp:45)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_thread_count",
+    "injector_queue_capacity",
+    "local_deque_capacity",
+    "max_worker_threads",
+    "schema_version",
+    "super_cluster_slice_multiplier",
+    "wait_spin_us",
+    "worker_spin_us",
+    "worker_wait_timeout_us"
+  ],
+  "properties": {
+    "default_thread_count": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "injector_queue_capacity": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1073741824,
+      "x-orra-power-of-two": true,
+      "default": 4096
+    },
+    "local_deque_capacity": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1073741824,
+      "x-orra-power-of-two": true,
+      "default": 1024
+    },
+    "max_nested_parallel_for_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 8
+    },
+    "max_worker_threads": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 254
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "super_cluster_slice_multiplier": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 6
+    },
+    "wait_spin_us": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 50
+    },
+    "worker_spin_us": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 200
+    },
+    "worker_wait_timeout_us": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 100
+    }
+  }
+}

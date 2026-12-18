@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "dialogue": {
+    "default_max_rules": 2048,
+    "default_max_criteria": 8192,
+    "default_max_world_facts": 1024,
+    "default_max_speakers": 512,
+    "default_max_facts_per_speaker": 32,
+    "default_max_active_conversations": 64,
+    "default_speaker_cooldown_sec": 5.0,
+    "default_global_cooldown_sec": 1.5,
+    "novelty_bonus_weight": 2.5
+  }
+}

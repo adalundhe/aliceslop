@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/TinyCloset_DryTight",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "Tiny Closet — Ultra-Dry Damped Interior",
+  "summary": "Claustrophobic 14 m^3 damped space: 0.78 wall absorption, 2 ms predelay, minimal 0.08 wet mix, tight 0.55 s max RT60, compact 0.35 s convolution IR (64 partitions), and crisp near-field binaural localization with zero wash.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "acoustics",
+    "closet",
+    "dry",
+    "tight",
+    "interior",
+    "small-room"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/hardware_rt_acoustics_config.json",
+    "Audio/Frontier/partitioned_convolution_and_vocal_synth_config.json",
+    "Audio/acoustic_propagation_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low (64-partition short convolution & 2-bounce propagation)",
+    "gpu_impact": "very low (1,024 short-range RT rays)",
+    "memory_impact": "very low (< 2 MiB IR buffers)",
+    "notes": "Ideal for cramped lockers, confessionals, wooden chests, and tight interior dialogue booths."
+  }
+}

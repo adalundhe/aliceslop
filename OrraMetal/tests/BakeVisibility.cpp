@@ -1,6 +1,6 @@
 // Numerical transport and reconstruction checks. No simulation or renderer.
-#include "Lighting/Bake/Bounce.hpp"
-#include "LightGrid.hpp"
+#include "Game/Lighting/Bake/Bounce.hpp"
+#include "Game/Runtime/LightGrid.hpp"
 #include <array>
 #include <cassert>
 #include <cmath>

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "stone_hardness_mpa": 580.0,
+  "stone_rim_ratio": 0.04,
+  "max_stress_concentration_kt": 36.0
+}

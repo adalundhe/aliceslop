@@ -4,7 +4,7 @@
 #include <vector>
 #include <bit>
 #include <algorithm>
-#include "Physics/BenchSkin.h"
+#include "Game/Physics/BenchSkin.h"
 #include <array>
 #include <span>
 #include <cmath>
@@ -148,7 +148,7 @@ void boundaries( std::vector<V4>& rays ) {
 	check( legacyExact > 0 && legacyNeighbour > 0 && outside > 0 && zero > 0 && !wrong, "Half-open partition" );
 }
 void metal( std::span<const V4> data, const std::vector<V4>& rays, const char* root, int mode ) {
-	std::ifstream in( std::string( root ) + "/Physics/BenchSkin.h" );
+	std::ifstream in( std::string( root ) + "/Game/Physics/BenchSkin.h" );
 	check( in.good(), "Missing shared weather code" );
 	std::string source = "#include <metal_stdlib>\nusing namespace metal;\n", line;
 	while ( std::getline( in, line ) )

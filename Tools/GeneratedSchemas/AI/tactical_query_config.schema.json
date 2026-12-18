@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/tactical_query_config.schema.json",
+  "title": "TacticalQueryConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/tactical_query_config.json (source: OrraMetal/Engine/AI/TacticalQuery.hpp:98)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cover_protection_cos_threshold",
+    "cover_sample_spacing_m",
+    "cover_stand_off_m",
+    "crowding_radius_m",
+    "destruction_breach_margin_m",
+    "elevation_scale_m",
+    "high_cover_min_height_m",
+    "max_candidates",
+    "max_cover_segments",
+    "parallel_min_candidates",
+    "schema_version"
+  ],
+  "properties": {
+    "cover_protection_cos_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.99,
+      "default": 0.45
+    },
+    "cover_sample_spacing_m": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 10.0,
+      "default": 1.5
+    },
+    "cover_stand_off_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "default": 0.65
+    },
+    "crowding_radius_m": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 25.0,
+      "default": 3.0
+    },
+    "destruction_breach_margin_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.75
+    },
+    "elevation_scale_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 50.0,
+      "default": 4.0
+    },
+    "high_cover_min_height_m": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 4.0,
+      "default": 1.65
+    },
+    "max_candidates": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 512
+    },
+    "max_cover_segments": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 1024
+    },
+    "max_top_results": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 16
+    },
+    "parallel_min_candidates": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 128
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Input/Frontier/adaptive_haptics_and_subframe_input_config.schema.json",
+  "title": "AdaptiveHapticsAndSubframeInputConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Input/Frontier/adaptive_haptics_and_subframe_input_config.json (source: OrraMetal/Engine/Input/Frontier/AdaptiveHapticsAndSubframeInput.hpp:72)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cursor_kalman_measurement_noise",
+    "cursor_kalman_process_noise",
+    "cursor_velocity_damping",
+    "expected_polling_rate_hz",
+    "gyro_angular_damping",
+    "gyro_kalman_measurement_noise",
+    "gyro_kalman_process_noise",
+    "haptic_audio_lpf_cutoff_hz",
+    "haptic_lra_max_freq_hz",
+    "haptic_lra_min_freq_hz",
+    "haptic_lra_resonant_hz",
+    "haptic_max_active_impulses",
+    "haptic_sample_rate_hz",
+    "haptic_soft_clip_gain",
+    "hold_toggle_debounce_ms",
+    "initial_binding_capacity",
+    "initial_device_capacity",
+    "initial_event_queue_capacity",
+    "initial_remap_profile_capacity",
+    "max_devices",
+    "max_event_queue_capacity",
+    "max_prediction_horizon_ms",
+    "max_remap_profiles",
+    "rapid_tap_default_hz",
+    "schema_version",
+    "trigger_lut_samples",
+    "trigger_max_force_newtons"
+  ],
+  "properties": {
+    "cursor_kalman_measurement_noise": {
+      "type": "number",
+      "minimum": 1e-05,
+      "default": 0.35
+    },
+    "cursor_kalman_process_noise": {
+      "type": "number",
+      "minimum": 0.0001,
+      "default": 85.0
+    },
+    "cursor_velocity_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.92
+    },
+    "expected_polling_rate_hz": {
+      "type": "integer",
+      "minimum": 60,
+      "default": 4000
+    },
+    "gyro_angular_damping": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.94
+    },
+    "gyro_kalman_measurement_noise": {
+      "type": "number",
+      "minimum": 1e-05,
+      "default": 0.08
+    },
+    "gyro_kalman_process_noise": {
+      "type": "number",
+      "minimum": 0.0001,
+      "default": 24.0
+    },
+    "haptic_audio_lpf_cutoff_hz": {
+      "type": "number",
+      "minimum": 20.0,
+      "default": 260.0
+    },
+    "haptic_lra_max_freq_hz": {
+      "type": "number",
+      "minimum": 120.0,
+      "maximum": 1000.0,
+      "default": 320.0
+    },
+    "haptic_lra_min_freq_hz": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 200.0,
+      "default": 80.0
+    },
+    "haptic_lra_resonant_hz": {
+      "type": "number",
+      "minimum": 40.0,
+      "maximum": 500.0,
+      "default": 165.0
+    },
+    "haptic_max_active_impulses": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "haptic_sample_rate_hz": {
+      "type": "integer",
+      "minimum": 1000,
+      "default": 48000
+    },
+    "haptic_soft_clip_gain": {
+      "type": "number",
+      "minimum": 0.1,
+      "default": 1.25
+    },
+    "hold_toggle_debounce_ms": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 35.0
+    },
+    "initial_binding_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "initial_device_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "initial_event_queue_capacity": {
+      "type": "integer",
+      "minimum": 16,
+      "default": 2048
+    },
+    "initial_remap_profile_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 8
+    },
+    "max_devices": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_event_queue_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_prediction_horizon_ms": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 12.0
+    },
+    "max_remap_profiles": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "rapid_tap_default_hz": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 12.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "trigger_lut_samples": {
+      "type": "integer",
+      "minimum": 8,
+      "default": 32
+    },
+    "trigger_max_force_newtons": {
+      "type": "number",
+      "minimum": 0.1,
+      "default": 14.0
+    }
+  }
+}

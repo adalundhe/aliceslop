@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/AnimationModeling/BalletBlocking_StrictRealism",
+  "category": "Subsystems/AnimationModeling",
+  "title": "Ballet Blocking — Strict Anatomical Realism",
+  "summary": "True-scale orthographic anatomical wireframe blocking with high-resolution capsule hoops, zero stylization distortion, and strict biomechanical defect tolerances for classical dancer movement review.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "animation-blocking",
+    "ballet",
+    "strict-realism",
+    "orthographic",
+    "biomechanics"
+  ],
+  "target_hardware": "Apple Silicon (M1-M5 Max / Metal 3.1+)",
+  "memory_budget_note": "< 14 MiB full 1080p studio target + 0.5 MiB primitive buffer (>= 10x less VRAM than UE 5.9 ControlRig viewport)",
+  "frame_budget_note": "< 0.15 ms GPU wireframe & silhouette rasterization at 1080p",
+  "overridden_modules": [
+    "Tools/anatomical_wireframe_studio_config.json",
+    "Tools/animation_modeling_graph_config.json"
+  ]
+}

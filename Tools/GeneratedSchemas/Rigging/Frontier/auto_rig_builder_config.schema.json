@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Rigging/Frontier/auto_rig_builder_config.schema.json",
+  "title": "AutoRigBuilderConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Rigging/Frontier/auto_rig_builder_config.json (source: OrraMetal/Engine/Rigging/Frontier/AutoRigBuilder.hpp:84)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "max_bones_per_rig",
+    "max_frame_pop_rad",
+    "max_joint_violation_ratio",
+    "max_physics_motors",
+    "max_self_intersection_cm",
+    "min_volume_det",
+    "normal_unit_tolerance",
+    "rom_audit_ring_segments",
+    "rom_deep_crouch_knee_deg",
+    "rom_demi_pointe_deg",
+    "rom_forearm_pronation_deg",
+    "rom_overhead_deg",
+    "rom_spine_twist_deg",
+    "rom_sweep_substeps",
+    "schema_version"
+  ],
+  "properties": {
+    "max_bones_per_rig": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 32767,
+      "default": 512
+    },
+    "max_frame_pop_rad": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 3.14,
+      "default": 0.65
+    },
+    "max_joint_violation_ratio": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2.0,
+      "default": 1.05
+    },
+    "max_physics_motors": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 64
+    },
+    "max_self_intersection_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.08
+    },
+    "min_volume_det": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.99,
+      "default": 0.7
+    },
+    "normal_unit_tolerance": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.25,
+      "default": 0.015
+    },
+    "rom_audit_ring_segments": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 1024,
+      "default": 32
+    },
+    "rom_deep_crouch_knee_deg": {
+      "type": "number",
+      "minimum": 60.0,
+      "maximum": 160.0,
+      "default": 135.0
+    },
+    "rom_demi_pointe_deg": {
+      "type": "number",
+      "minimum": 15.0,
+      "maximum": 85.0,
+      "default": 65.0
+    },
+    "rom_forearm_pronation_deg": {
+      "type": "number",
+      "minimum": 60.0,
+      "maximum": 178.0,
+      "default": 160.0
+    },
+    "rom_overhead_deg": {
+      "type": "number",
+      "minimum": 60.0,
+      "maximum": 180.0,
+      "default": 180.0
+    },
+    "rom_spine_twist_deg": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 150.0,
+      "default": 90.0
+    },
+    "rom_sweep_substeps": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 64,
+      "default": 8
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

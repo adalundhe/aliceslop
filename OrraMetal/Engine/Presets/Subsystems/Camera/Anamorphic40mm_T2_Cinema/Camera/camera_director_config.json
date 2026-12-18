@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "follow_spring_arm": {
+    "lens": {
+      "focal_length_mm": 40.0,
+      "sensor_width_mm": 24.89,
+      "aperture_fstop": 2.0
+    }
+  },
+  "cinema_optics": {
+    "sensor_format": "super35_3perf",
+    "default_film_stock": "kodak_vision3_500t",
+    "film_blend_weight": 0.9,
+    "shutter_angle_deg": 180.0,
+    "iso": 500.0,
+    "optical_transmission": 0.88,
+    "focus_breathing_strength": 0.78,
+    "anamorphic_squeeze": 2.0
+  }
+}

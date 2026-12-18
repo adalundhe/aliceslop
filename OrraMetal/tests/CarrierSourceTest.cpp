@@ -1,4 +1,4 @@
-#include "Impact.hpp"
+#include "Game/Combat/Impact.hpp"
 #include <stdexcept>
 #include <limits>
 #include <cstdio>

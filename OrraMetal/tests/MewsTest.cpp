@@ -1,5 +1,5 @@
 // Run from the project root, linking City.o. This test never opens a save.
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include <cassert>
 #include <cstdio>
 

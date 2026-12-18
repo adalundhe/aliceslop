@@ -1,6 +1,6 @@
 #pragma once
-#include "NellFacing.hpp"
-#include "TouchGeometry.hpp"
+#include "Game/Characters/Nell/NellFacing.hpp"
+#include "tests/TouchGeometry.hpp"
 
 namespace orra::facingTest {
 // Deliberately independent of the drop coordinates and allowance profile.

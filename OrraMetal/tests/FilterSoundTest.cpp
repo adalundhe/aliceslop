@@ -1,5 +1,5 @@
 #include "Lighting/FrontGlass.hpp"
-#include "Sound.hpp"
+#include "Game/Audio/Sound.hpp"
 #include <array>
 #include <cassert>
 #include <cmath>

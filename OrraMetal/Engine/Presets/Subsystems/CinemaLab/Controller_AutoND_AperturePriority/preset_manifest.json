@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaLab/Controller_AutoND_AperturePriority",
+  "category": "Subsystems",
+  "domain": "CinemaLab",
+  "title": "Cinema Controller — Aperture-Priority Electronic Variable ND",
+  "summary": "Cinema production setup matching ARRI/VENICE electronic variable ND workflow: 24 fps 180-degree shutter, T/4.0 baseline with 10-stop internal Auto-ND holding scene EV100 invariant during live T-stop depth-of-field pulls.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "cinema-lab",
+    "controller",
+    "auto-nd",
+    "aperture-priority",
+    "cinema-24fps",
+    "bokeh"
+  ],
+  "overridden_modules": [
+    "Camera/CinemaLab/cinema_camera_controller_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible (< 2 us/frame, 0 heap allocs)",
+    "gpu_impact": "low (standard cinema DoF & film composite)",
+    "memory_impact": "negligible",
+    "notes": "Ideal for cinematic aperture rack pulls where background bokeh blooms without shifting scene brightness."
+  }
+}

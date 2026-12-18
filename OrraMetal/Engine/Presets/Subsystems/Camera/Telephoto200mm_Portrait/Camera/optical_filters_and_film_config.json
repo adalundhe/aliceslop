@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "film_stock": {
+    "default_stock": "fuji_eterna_500t",
+    "blend_weight": 0.85,
+    "enable_halation": true,
+    "halation_strength": 0.55,
+    "enable_grain": true,
+    "grain_strength": 0.35,
+    "print_contrast_scale": 0.94,
+    "saturation_scale": 0.96
+  },
+  "gpu_budget": {
+    "dof_max_coc_px": 24.0,
+    "glare_pyramid_divisor": 2
+  }
+}

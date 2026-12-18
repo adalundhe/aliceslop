@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Frontier/emergent_dialogue_and_campaign_adaptation_config.schema.json",
+  "title": "EmergentDialogueAndCampaignAdaptationConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Frontier/emergent_dialogue_and_campaign_adaptation_config.json (source: OrraMetal/Engine/AI/Frontier/EmergentDialogueAndCampaignAdaptation.hpp:121)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "campaign_director",
+    "dialogue",
+    "schema_version"
+  ],
+  "properties": {
+    "campaign_director": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anti_frustration_loss_streak",
+        "anti_frustration_mercy_explore_prob",
+        "default_num_contexts",
+        "default_num_tactics",
+        "dominance_window_encounters",
+        "max_counter_dominance",
+        "min_exploration_epsilon",
+        "min_window_for_dominance_clamp",
+        "observation_noise_variance",
+        "prior_alpha",
+        "prior_beta",
+        "prior_gauss_mean",
+        "prior_gauss_precision",
+        "recency_decay_gamma",
+        "reward_ema_alpha",
+        "thompson_beta_weight",
+        "ue_reference_bytes_per_arm"
+      ],
+      "properties": {
+        "anti_frustration_loss_streak": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 3
+        },
+        "anti_frustration_mercy_explore_prob": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.65
+        },
+        "default_num_contexts": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4
+        },
+        "default_num_tactics": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 6
+        },
+        "dominance_window_encounters": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 40
+        },
+        "max_counter_dominance": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.0,
+          "default": 0.85
+        },
+        "min_exploration_epsilon": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.95,
+          "default": 0.1
+        },
+        "min_window_for_dominance_clamp": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 6
+        },
+        "observation_noise_variance": {
+          "type": "number",
+          "minimum": 0.0001,
+          "default": 0.08
+        },
+        "prior_alpha": {
+          "type": "number",
+          "minimum": 0.05,
+          "default": 1.5
+        },
+        "prior_beta": {
+          "type": "number",
+          "minimum": 0.05,
+          "default": 1.5
+        },
+        "prior_gauss_mean": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.5
+        },
+        "prior_gauss_precision": {
+          "type": "number",
+          "minimum": 0.01,
+          "default": 12.0
+        },
+        "recency_decay_gamma": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.0,
+          "default": 0.96
+        },
+        "reward_ema_alpha": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1.0,
+          "default": 0.2
+        },
+        "thompson_beta_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.65
+        },
+        "ue_reference_bytes_per_arm": {
+          "type": "integer",
+          "minimum": 64,
+          "default": 1024
+        }
+      }
+    },
+    "dialogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_followup_delay_sec",
+        "default_global_cooldown_sec",
+        "default_max_active_conversations",
+        "default_max_concepts",
+        "default_max_cooldown_entries",
+        "default_max_criteria",
+        "default_max_events_per_step",
+        "default_max_facts_per_speaker",
+        "default_max_participants_per_conversation",
+        "default_max_rules",
+        "default_max_speakers",
+        "default_max_world_facts",
+        "default_resume_window_sec",
+        "default_speaker_cooldown_sec",
+        "novelty_bonus_weight",
+        "optional_criterion_weight",
+        "preemption_priority_margin",
+        "specificity_criterion_weight",
+        "ue_reference_bytes_per_rule"
+      ],
+      "properties": {
+        "default_followup_delay_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.45
+        },
+        "default_global_cooldown_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 3.0
+        },
+        "default_max_active_conversations": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "default_max_concepts": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "default_max_cooldown_entries": {
+          "type": "integer",
+          "minimum": 8,
+          "default": 2048
+        },
+        "default_max_criteria": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2048
+        },
+        "default_max_events_per_step": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "default_max_facts_per_speaker": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        },
+        "default_max_participants_per_conversation": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 8
+        },
+        "default_max_rules": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 512
+        },
+        "default_max_speakers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "default_max_world_facts": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "default_resume_window_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 20.0
+        },
+        "default_speaker_cooldown_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 8.0
+        },
+        "novelty_bonus_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 1.5
+        },
+        "optional_criterion_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 2.5
+        },
+        "preemption_priority_margin": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 255,
+          "default": 20
+        },
+        "specificity_criterion_weight": {
+          "type": "number",
+          "minimum": 0.01,
+          "default": 10.0
+        },
+        "ue_reference_bytes_per_rule": {
+          "type": "integer",
+          "minimum": 64,
+          "default": 2048
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

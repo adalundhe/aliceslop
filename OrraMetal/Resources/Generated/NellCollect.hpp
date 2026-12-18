@@ -1,6 +1,6 @@
 #pragma once
 // Compiled NellCollect.orr  c221c3a1ad15f3f2cd22d39a3fb08cbc79dc9834cbe3426f2f3b1797190f9926
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::NellCollect {
 struct Data {
     float carryForwardCm;

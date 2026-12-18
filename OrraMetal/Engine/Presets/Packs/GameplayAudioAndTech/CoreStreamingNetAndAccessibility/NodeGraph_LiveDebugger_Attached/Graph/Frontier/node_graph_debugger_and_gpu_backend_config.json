@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "ir": {
+    "max_nodes": 8192,
+    "max_edges": 16384,
+    "reject_osl_script_nodes": true
+  },
+  "codegen": {
+    "emit_debug_comments": true,
+    "max_emitted_source_bytes": 524288
+  },
+  "debugger": {
+    "trace_ring_capacity": 8192,
+    "max_breakpoints": 256,
+    "max_step_budget": 32768
+  },
+  "diff": {
+    "max_diff_entries": 8192
+  }
+}

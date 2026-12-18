@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Lighting/light_studio_config.schema.json",
+  "title": "LightStudioConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Lighting/light_studio_config.json (source: OrraMetal/Engine/Render/Lighting/LightStudio.hpp:569)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "default_ambient_nits",
+    "default_bounce_card_reflectance",
+    "default_exposure_ev100",
+    "default_negative_fill_absorption",
+    "default_preset",
+    "default_sky_portal_gain",
+    "enable_gaffer_tools",
+    "enable_light_linking",
+    "max_studio_lights",
+    "schema_version"
+  ],
+  "properties": {
+    "default_ambient_nits": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000000.0,
+      "default": 1.5
+    },
+    "default_bounce_card_reflectance": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "default_exposure_ev100": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 32.0,
+      "default": 12.0
+    },
+    "default_negative_fill_absorption": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "default": 0.78
+    },
+    "default_preset": {
+      "type": "string",
+      "minLength": 1,
+      "default": "studio_3point_lookdev"
+    },
+    "default_sky_portal_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 1.0
+    },
+    "enable_gaffer_tools": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_light_linking": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_studio_lights": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "default": 1024
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

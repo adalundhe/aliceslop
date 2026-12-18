@@ -1,7 +1,7 @@
 // From the project root, using the live models and campaign address rules:
 // xcrun clang++ -std=c++20 -O2 -Wall -Wextra -Werror OrraMetal/tests/ProcessionTest.cpp
 //   OrraMetal/{Procession,Mourners,Players,Deep,Cast,City}.cpp -lz -o /tmp/orra-procession-check
-#include "../Procession.hpp"
+#include "Game/Enemies/Procession.hpp"
 #include <algorithm>
 #include <source_location>
 #include <cmath>

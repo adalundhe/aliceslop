@@ -1,5 +1,5 @@
 #pragma once
-#include "ThreadBinding.hpp"
+#include "Game/Characters/Garments/ThreadBinding.hpp"
 #include <cstdio>
 
 namespace orra::threadChecks {
@@ -95,8 +95,7 @@ struct Report {
 			const V3 target = simd_normalize( simd_cross( up, centre ) );
 			auto degrees = [&]( V3 x ) {
 				V3 axis = simd_normalize( simd_cross( up, x ) );
-				return 57.2957795 *
-					   std::acos( std::min( std::abs( double( simd_dot( axis, target ) ) ), 1. ) );
+				return 57.2957795 * std::acos( std::min( std::abs( double( simd_dot( axis, target ) ) ), 1. ) );
 			};
 			auto tangent = [&]( float x, float y, float z ) { return ( z - x ) * a - ( y - x ) * b; };
 			const V3 rail = tangent( c[0].rail, c[1].rail, c[2].rail );
@@ -117,9 +116,10 @@ struct Report {
 		} );
 		auto before = *this;
 		nellBraid::visit( mesh, strip );
-		demand( sides - before.sides == 26972 && caps - before.caps == 678 &&
-					area > before.area && aligned - before.aligned < 3. * ( area - before.area ) &&
-					aligned - before.aligned < .15 * ( prior - before.prior ), "Immobile overskirt yarn" );
+		demand( sides - before.sides == 26972 && caps - before.caps == 678 && area > before.area &&
+					aligned - before.aligned < 3. * ( area - before.area ) &&
+					aligned - before.aligned < .15 * ( prior - before.prior ),
+				"Immobile overskirt yarn" );
 	}
 	void finish( const char* name, unsigned samples ) const {
 		demand( sides == 81496 * samples && caps == 3158 * samples && area > 0, "Incomplete cord surface" );
@@ -136,7 +136,7 @@ namespace orra::threadChecks {
 // Run the actual shared unpacker on the exact vertex buffer uploaded by
 // the renderer. Keep the readback entry point outside the production library.
 inline void probe( const SurfaceProbe& scene ) {
-	std::ifstream file( "OrraMetal/ThreadSurface.h" );
+	std::ifstream file( "OrraMetal/Game/Characters/Garments/ThreadSurface.h" );
 	demand( file.good(), "Missing common thread surface header" );
 	std::string line, source = "#include <metal_stdlib>\nusing namespace metal;\n";
 	while ( std::getline( file, line ) )

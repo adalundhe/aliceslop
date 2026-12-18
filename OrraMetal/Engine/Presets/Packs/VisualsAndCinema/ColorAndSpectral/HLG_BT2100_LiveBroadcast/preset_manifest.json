@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/ColorAndSpectral/HLG_BT2100_LiveBroadcast",
+  "category": "Packs",
+  "domain": "ColorAndSpectral",
+  "title": "HLG BT.2100 Live Broadcast HDR",
+  "summary": "Scene-referred ITU-R BT.2100 Hybrid Log-Gamma broadcast pipeline in Rec.2020 with 1000-nit HLG system peak and AgX tone mapping for backward-compatible live streaming and television.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "color",
+    "hlg",
+    "bt2100",
+    "broadcast",
+    "rec2020",
+    "agx"
+  ],
+  "overridden_modules": [
+    "Color/color_management_config.json",
+    "Color/hdr_display_and_grading_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low (AgX + HLG OETF + 384px broadcast scopes)",
+    "memory_impact": "negligible",
+    "notes": "Single-stream HDR/SDR compatibility without static PQ metadata dependencies."
+  }
+}

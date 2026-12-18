@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "descent_decay_rate_per_sec": 23.0,
+  "plume_lifetime_seconds": 0.294,
+  "plume_visible_range_cm": 1900.0,
+  "plume_flow_threshold": 0.198,
+  "fore_jack_stiffness": 584.0,
+  "aft_jack_stiffness": 456.0,
+  "fore_jack_damping": 25.0,
+  "aft_jack_damping": 23.0,
+  "jack_bound_cm": 6.4,
+  "chest_stiffness": 625.0,
+  "seat_stiffness": 558.0,
+  "roll_stiffness": 340.0,
+  "recoil_stiffness": 504.0,
+  "tail_stiffness": 133.0,
+  "swing_stiffness": 253.0,
+  "arrest_impulse_scale_ns": 18.0
+}

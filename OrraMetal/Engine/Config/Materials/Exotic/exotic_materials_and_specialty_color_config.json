@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "enable_exotic_materials": false,
+  "enable_historical_film": false,
+  "enable_cvd_accessibility": false,
+  "default_film_process": "none",
+  "default_lens_filter": "none",
+  "default_cvd_deficiency": "none",
+  "default_cvd_mode": "disabled",
+  "default_cvd_severity": 0.0,
+  "default_daltonization_strength": 0.85,
+  "cvd_preserve_luminance": true,
+  "cvd_gamut_clamp_max": 1.0,
+  "white_furnace_energy_limit": 1.005,
+  "white_furnace_samples": 512,
+  "default_ambient_temp_c": 25.0,
+  "default_film_grain_amount": 0.35,
+  "default_film_grain_scale": 4.0,
+  "default_material_capacity": 64,
+  "default_gpu_batch_capacity": 4096,
+  "gpu_batch_threadgroup_size": 256,
+  "cpu_parallel_chunk": 512
+}

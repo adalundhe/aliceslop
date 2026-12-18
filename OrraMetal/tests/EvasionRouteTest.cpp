@@ -1,12 +1,12 @@
 // Direct player input edges, real effort and resolved root travel. Like
 // PlantTest this isolated plane is an explicit dry horizontal control.
-#include "../Controls.hpp"
-#include "../Resources/Generated/CombatEvasion.hpp"
-#include "../Rig.hpp"
-#include "../Cast.hpp"
-#include "../City.hpp"
-#include "../RigComponents.hpp"
-#include "../SimulationTime.hpp"
+#include "Game/Runtime/Controls.hpp"
+#include "Resources/Generated/CombatEvasion.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Characters/Nell/RigComponents.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -60,7 +60,7 @@ struct Trial {
 	void request( ActionKey k, V2 axis, bool hold = false ) {
 		const auto t = double( cursor ) / SimulationHz;
 		input.stick( t + .001, axis.y, axis.x );
-		const auto key = Controls::bindings[unsigned( k )];
+		const auto key = input.profile.actionBindings[unsigned( k )];
 		input.key( t + .002, key, true );
 		if ( !hold )
 			input.key( t + .003, key, false );
@@ -116,7 +116,11 @@ void travel( ActionKey key, int index ) {
 		"travel %s %d n%d edges%d/%d feet%d/%d airborne%d along%.3f across%.3f peak%.3f knee%.3f speed%.3f\n",
 		roll ? "roll" : "step", index, samples, begin, end, lifts, plants, air, along, across, peak, low,
 		r.speed );
-	check( samples == int( ( roll ? resources::CombatEvasion::ShoulderRoll : resources::CombatEvasion::ShortStep ).data.duration ) && begin == 1 && end == 1, "wrong duration or held input repeated" );
+	check( samples ==
+				   int( ( roll ? resources::CombatEvasion::ShoulderRoll : resources::CombatEvasion::ShortStep )
+							.data.duration ) &&
+			   begin == 1 && end == 1,
+		   "wrong duration or held input repeated" );
 	check( lifts == 3 && plants == 3 && air > 0, "unobserved foot changes" );
 	check( low >= 0.f, "knee through floor" );
 	check( along >= ( roll ? 119.f : 21.f ) && std::abs( across ) < .12f, "wrong requested direction" );

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "default_armor_absorption_ratio": 0.58,
+  "default_detach_eject_speed_mps": 4.8,
+  "default_detach_spin_rad_s": 9.5,
+  "fracture_wear_threshold_01": 0.35
+}

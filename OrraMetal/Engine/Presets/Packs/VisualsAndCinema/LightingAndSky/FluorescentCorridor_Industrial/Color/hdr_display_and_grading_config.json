@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "cdl_slope_rgb": [
+    0.95,
+    1.04,
+    0.96
+  ],
+  "cdl_saturation": 0.92
+}

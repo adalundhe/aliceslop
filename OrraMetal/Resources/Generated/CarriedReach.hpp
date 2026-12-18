@@ -1,6 +1,6 @@
 #pragma once
 // Compiled CarriedReach.orr  ef21f311ca9bffe1bde333adfcf90507e8b8c8ad353d22b7aa2b6d8f9b3ec260
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::CarriedReach {
 struct Data {
     float softRad;

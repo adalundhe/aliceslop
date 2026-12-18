@@ -1,7 +1,7 @@
 #pragma once
-#include "AxialSurface.h"
-#include "SkeletonBind.hpp"
-#include "SurfaceProbe.hpp"
+#include "Game/Characters/Nell/AxialSurface.h"
+#include "Game/Characters/Nell/SkeletonBind.hpp"
+#include "tests/SurfaceProbe.hpp"
 #include <array>
 #include <cstdio>
 #include <stdexcept>

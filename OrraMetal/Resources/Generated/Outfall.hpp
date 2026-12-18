@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Outfall.orr  4db874011abc876a2776e7ec47c0dc87a1f13a80b50ee97050a5e46ef9bb184a
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::Outfall {
 struct Data {

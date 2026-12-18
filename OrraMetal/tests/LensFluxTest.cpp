@@ -1,5 +1,5 @@
-#include "Physics/LensFlux.hpp"
-#include "Physics/Shelter.hpp"
+#include "Game/Physics/LensFlux.hpp"
+#include "Game/Physics/Shelter.hpp"
 #include <cstdio>
 using namespace orra;
 using namespace orra::physics;

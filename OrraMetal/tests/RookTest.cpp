@@ -1,6 +1,6 @@
-#include "../ActorPose.hpp"
-#include "../RookSurface.hpp"
-#include "../RookContact.hpp"
+#include "Game/Characters/Nell/ActorPose.hpp"
+#include "Game/Enemies/RookSurface.hpp"
+#include "Game/Enemies/RookContact.hpp"
 #include <cmath>
 #include <cstdio>
 #include <source_location>

@@ -1,4 +1,4 @@
-#include "Lighting/CapOptics.h"
+#include "Game/Lighting/CapOptics.h"
 #include <array>
 #include <cassert>
 #include <cstdint>

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "optics": {
+    "default_prescription": "panavision_c_series_40mm_anamorphic",
+    "bokeh_character": "soap_bubble",
+    "aperture_fstop": 2.0,
+    "iris_blade_count": 7,
+    "iris_blade_curvature": 0.22,
+    "loca_strength": 0.9,
+    "cats_eye_strength": 1.1,
+    "natural_vignette_strength": 0.52
+  },
+  "ghosts_and_glare": {
+    "enable_pairwise_ghosts": true,
+    "ghost_intensity": 1.1,
+    "veiling_glare_strength": 0.16,
+    "enable_anamorphic_streaks": true,
+    "anamorphic_streak_strength": 0.65,
+    "anamorphic_streak_tint_rgb": [0.32, 0.78, 1.0]
+  }
+}

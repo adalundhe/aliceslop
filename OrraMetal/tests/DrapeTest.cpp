@@ -1,6 +1,6 @@
 // Independently read the NG03 carriers without loading the cast, generating
 // millions of follower knots or starting a renderer. Run from the repo root.
-#include "../Drape.hpp"
+#include "Game/Characters/Garments/Drape.hpp"
 #include "OrraNightStage.h"
 #include "OrraNightTurn.h"
 #include <cstdio>

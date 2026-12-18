@@ -1,4 +1,4 @@
-#include "Environment/StormRelief.hpp"
+#include "Game/Environment/StormRelief.hpp"
 #include <cassert>
 #include <cstdio>
 #include <set>

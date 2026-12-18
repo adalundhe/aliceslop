@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "default_order": 3,
+  "hrir_taps": 64,
+  "pinna_notch_depth_db": 15.0,
+  "front_back_contrast_db": 11.5,
+  "overhead_boost_db": 8.0,
+  "head_shadow_max_db": 17.5,
+  "use_max_re_weights": true,
+  "enable_near_field_ild_boost": true
+}

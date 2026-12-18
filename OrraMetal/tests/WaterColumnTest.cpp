@@ -1,4 +1,4 @@
-#include "Lighting/Rays/Media.h"
+#include "Game/Lighting/Rays/Media.h"
 #include <cstdio>
 #include <cassert>
 #include <numbers>

@@ -1,6 +1,6 @@
 #pragma once
 // Compiled CombatEvasion.orr  ae72bc818a2bf670766b4f49fa7c6b2fe6d55ee33b5d570fe8aafcc7badc2562
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::CombatEvasion {
 struct Data {
     bool roll;

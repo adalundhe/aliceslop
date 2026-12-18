@@ -1,6 +1,6 @@
-#include "Physics/DriveFrame.hpp"
-#include "Residency.hpp"
-#include "Observe.hpp"
+#include "Game/Physics/DriveFrame.hpp"
+#include "Game/Runtime/Residency.hpp"
+#include "Game/Runtime/Observe.hpp"
 #include <cstdio>
 #include <stdexcept>
 #include <unordered_set>

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_agents": 2048,
+  "spatial_cell_size_m": 2.5,
+  "max_neighbors": 24,
+  "max_gather_candidates": 128,
+  "safety_margin_scale": 1.08,
+  "right_hand_bias_scale": 0.03,
+  "separation_iterations": 6,
+  "parallel_min_agents": 16
+}

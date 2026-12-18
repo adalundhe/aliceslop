@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/MaterialsAndSurfaces/BrushedTitanium_SciFi",
+  "category": "Packs",
+  "domain": "MaterialsAndSurfaces",
+  "title": "Brushed Aerospace Titanium & Anodized Hull Alloys",
+  "summary": "Precision-milled Grade-5 Ti-6Al-4V spacecraft bulkheads and sci-fi cybernetics: strong 0.82 anisotropic GGX brush streaks, Kulla-Conty energy conservation, subtle Belcour TiO2 anodized thin-film interference (IOR 2.35, 25-320 nm), ultra-fine 0.08 mm lathe grooves, and high-melting-point alloy thermomechanics (1941 K).",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "titanium",
+    "scifi",
+    "anisotropic",
+    "brushed-metal",
+    "aerospace"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/thermomechanical_phase_config.json",
+    "Materials/weathering_field_config.json",
+    "Render/Visuals/aaa_shading_models_config.json",
+    "Render/WaveOptics/glint_polarized_vrs_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (anisotropic GGX + 2048/uv directional wave-optics glints)",
+    "memory_impact": "negligible",
+    "notes": "Ideal for hangars, orbital stations, and mechs; stacks cleanly with ZeroGravity_Orbital."
+  }
+}

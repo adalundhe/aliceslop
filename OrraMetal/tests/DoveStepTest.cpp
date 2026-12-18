@@ -1,4 +1,4 @@
-#include "DovePose.hpp"
+#include "Game/Wildlife/DovePose.hpp"
 #include <cassert>
 #include <cstdio>
 #include <vector>
@@ -137,11 +137,12 @@ void walk( City& city, const Mesh& mesh, uint32_t wing, unsigned member, bool re
 	}
 	assert( first > 0 && first <= 24 && view.slip < .003f && view.lifted[0] && view.lifted[1] );
 	if ( !cut ) {
-		assert( !b.stepping() && b.retreat.sample == Retreat::total && view.costly == Retreat::total );
-		assert( simd_distance( b.root(), grain + axis * ( 2 * Retreat::stepCm ) ) < .001f );
+		assert( !b.stepping() && b.retreat.sample == b.retreatTicks() && view.costly == b.retreatTicks() );
+		assert( simd_distance( b.root(), grain + axis * ( 2 * b.settings.retreatStepCm ) ) < .001f );
 		for ( int i = 0; i < 600; ++i )
 			b.advance( city, feet, 0, species );
-		assert( simd_distance( b.root(), grain + axis * ( 2 * Retreat::stepCm ) ) < .001f && !b.active() );
+		assert( simd_distance( b.root(), grain + axis * ( 2 * b.settings.retreatStepCm ) ) < .001f &&
+				!b.active() );
 	}
 	std::printf( "Dove %u direction %+.0f first %d at %.2f cm interrupted %d toe lift %u/%u slip %.5f cm min Z "
 				 "%.5f extra draw frames %u\n",

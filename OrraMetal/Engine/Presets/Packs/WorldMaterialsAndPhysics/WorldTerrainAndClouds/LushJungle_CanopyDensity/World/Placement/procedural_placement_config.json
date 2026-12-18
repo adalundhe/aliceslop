@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "grid_res": 64,
+  "max_active_cells": 512,
+  "max_layers": 16,
+  "max_total_instances": 1048576,
+  "max_readback": 16384
+}

@@ -1,0 +1,17 @@
+{
+	"schema_version": 1,
+	"enabled": true,
+	"max_gravity_frames": 32,
+	"max_portal_pairs": 32,
+	"max_time_bubbles": 64,
+	"max_bodies": 512,
+	"min_time_scale": 0.01,
+	"max_time_scale": 4.0,
+	"portal_crossing_cooldown_s": 0.015,
+	"portal_aperture_margin_m": 0.02,
+	"mag_boot_default_hold_force_n": 1800.0,
+	"mag_boot_default_engage_range_m": 0.25,
+	"mag_boot_falloff_dist_m": 0.04,
+	"mag_boot_align_stiffness_nm_per_rad": 220.0,
+	"mag_boot_align_damping_nms_per_rad": 28.0
+}

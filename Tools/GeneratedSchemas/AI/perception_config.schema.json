@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/perception_config.schema.json",
+  "title": "PerceptionConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/perception_config.json (source: OrraMetal/Engine/AI/Perception.hpp:167)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "alert_threshold",
+    "combat_threshold",
+    "crouch_visibility_factor",
+    "curious_threshold",
+    "default_belief_decay_rate",
+    "default_max_extrapolation_sec",
+    "fog_sight_attenuation_max",
+    "hysteresis_margin",
+    "investigating_threshold",
+    "los_budget_per_tick",
+    "max_acoustic_events_per_tick",
+    "max_agents",
+    "max_targets",
+    "parallel_min_agents",
+    "rain_hearing_noise_floor_db",
+    "rain_sight_attenuation_max",
+    "return_duration_sec",
+    "schema_version",
+    "search_duration_sec",
+    "squad_share_confidence_scale",
+    "squad_share_radius_m",
+    "wind_hearing_noise_floor_db"
+  ],
+  "properties": {
+    "alert_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.99,
+      "default": 0.7
+    },
+    "combat_threshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.95
+    },
+    "crouch_visibility_factor": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.6
+    },
+    "curious_threshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.99,
+      "default": 0.15
+    },
+    "default_belief_decay_rate": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 10.0,
+      "default": 0.12
+    },
+    "default_max_extrapolation_sec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "default": 2.5
+    },
+    "fog_sight_attenuation_max": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.65
+    },
+    "hysteresis_margin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.4,
+      "default": 0.08
+    },
+    "investigating_threshold": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.99,
+      "default": 0.4
+    },
+    "los_budget_per_tick": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 64
+    },
+    "max_acoustic_events_per_tick": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 256
+    },
+    "max_agents": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1048576,
+      "default": 512
+    },
+    "max_beliefs_per_agent": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 4
+    },
+    "max_los_cache_per_agent": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "default": 4
+    },
+    "max_los_candidates_per_agent": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 4
+    },
+    "max_targets": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 128
+    },
+    "parallel_min_agents": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65536,
+      "default": 32
+    },
+    "rain_hearing_noise_floor_db": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 28.0
+    },
+    "rain_sight_attenuation_max": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.45
+    },
+    "return_duration_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 120.0,
+      "default": 4.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "search_duration_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 120.0,
+      "default": 6.0
+    },
+    "squad_share_confidence_scale": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.85
+    },
+    "squad_share_radius_m": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 500.0,
+      "default": 25.0
+    },
+    "wind_hearing_noise_floor_db": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 18.0
+    }
+  }
+}

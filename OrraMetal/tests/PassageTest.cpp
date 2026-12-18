@@ -1,6 +1,6 @@
-#include "Physics/Driven.hpp"
-#include "Physics/PassageWater.hpp"
-#include "Physics/World.hpp"
+#include "Game/Physics/Driven.hpp"
+#include "Game/Physics/PassageWater.hpp"
+#include "Game/Physics/World.hpp"
 #include <cstdio>
 #include <stdexcept>
 

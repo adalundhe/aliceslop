@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/UI/Frontier/vector_sdf_and_bidi_ui_config.schema.json",
+  "title": "VectorSdfAndBidiUiConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/UI/Frontier/vector_sdf_and_bidi_ui_config.json (source: OrraMetal/Engine/UI/Frontier/VectorSdfAndBidiUi.hpp:65)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aa_width_px",
+    "accessibility_initial_node_capacity",
+    "accessibility_max_nodes",
+    "announcement_max_bytes",
+    "announcement_ring_capacity",
+    "atlas_glyph_padding_px",
+    "atlas_height_px",
+    "atlas_initial_glyph_cache_capacity",
+    "atlas_max_glyphs",
+    "atlas_subpixel_phases",
+    "atlas_width_px",
+    "bidi_max_nesting_depth",
+    "diegetic_default_depth_bias",
+    "diegetic_default_tess_x",
+    "diegetic_default_tess_y",
+    "high_contrast_gain",
+    "initial_primitive_capacity",
+    "max_primitives",
+    "max_prims_per_tile_slot",
+    "reactive_mask_boost",
+    "schema_version",
+    "tile_size_px"
+  ],
+  "properties": {
+    "aa_width_px": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 4.0,
+      "default": 1.0
+    },
+    "accessibility_initial_node_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "accessibility_max_nodes": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "announcement_max_bytes": {
+      "type": "integer",
+      "minimum": 32,
+      "default": 192
+    },
+    "announcement_ring_capacity": {
+      "type": "integer",
+      "minimum": 4,
+      "default": 64
+    },
+    "atlas_glyph_padding_px": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 2
+    },
+    "atlas_height_px": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 16384,
+      "x-orra-power-of-two": true,
+      "default": 512
+    },
+    "atlas_initial_glyph_cache_capacity": {
+      "type": "integer",
+      "minimum": 16,
+      "default": 1024
+    },
+    "atlas_max_glyphs": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "atlas_subpixel_phases": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 4
+    },
+    "atlas_width_px": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 16384,
+      "x-orra-power-of-two": true,
+      "default": 1024
+    },
+    "bidi_max_nesting_depth": {
+      "type": "integer",
+      "minimum": 16,
+      "default": 125
+    },
+    "diegetic_default_depth_bias": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "default": 0.0002
+    },
+    "diegetic_default_tess_x": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 24
+    },
+    "diegetic_default_tess_y": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 8
+    },
+    "high_contrast_gain": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 3.0,
+      "default": 1.35
+    },
+    "initial_primitive_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1024
+    },
+    "max_primitives": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_prims_per_tile_slot": {
+      "type": "integer",
+      "minimum": 8,
+      "default": 128
+    },
+    "reactive_mask_boost": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "default": 1.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "tile_size_px": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 32,
+      "x-orra-power-of-two": true,
+      "default": 16
+    }
+  }
+}

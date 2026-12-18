@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/API/frontier_render_studio_config.schema.json",
+  "title": "FrontierRenderStudioConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/API/frontier_render_studio_config.json (source: OrraMetal/Engine/API/FrontierRenderStudio.hpp:94)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "auto_wire_frame_renderer",
+    "compile_metal_shaders_strict",
+    "default_max_glint_samples",
+    "default_output_height",
+    "default_output_width",
+    "default_render_height",
+    "default_render_width",
+    "enable_async_render_graph",
+    "enable_checkerboard_taa",
+    "enable_coupled_oit_vfx",
+    "enable_denoiser",
+    "enable_dynamic_4dgs",
+    "enable_frame_pacer",
+    "enable_frame_renderer",
+    "enable_frame_sync_ring",
+    "enable_glint_polarized_vrs",
+    "enable_hiz_pyramid",
+    "enable_master_gaffer_and_di",
+    "enable_metalfx_and_tlas",
+    "enable_neural_radiance_cache",
+    "enable_neural_texture_compression",
+    "enable_render_graph",
+    "enable_stylized_and_xr_modes",
+    "enable_visibility_buffer",
+    "enable_volumetric_beams",
+    "enable_wave_optics_lenses",
+    "schema_version"
+  ],
+  "properties": {
+    "auto_wire_frame_renderer": {
+      "type": "boolean",
+      "default": true
+    },
+    "compile_metal_shaders_strict": {
+      "type": "boolean",
+      "default": true
+    },
+    "default_max_glint_samples": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 4194304,
+      "default": 65536
+    },
+    "default_output_height": {
+      "type": "integer",
+      "default": 1080
+    },
+    "default_output_width": {
+      "type": "integer",
+      "default": 1920
+    },
+    "default_render_height": {
+      "type": "integer",
+      "default": 1080
+    },
+    "default_render_width": {
+      "type": "integer",
+      "default": 1920
+    },
+    "enable_async_render_graph": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_checkerboard_taa": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_coupled_oit_vfx": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_denoiser": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_dynamic_4dgs": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_frame_pacer": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_frame_renderer": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_frame_sync_ring": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_glint_polarized_vrs": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_hiz_pyramid": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_master_gaffer_and_di": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_metalfx_and_tlas": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_neural_radiance_cache": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_neural_texture_compression": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_render_graph": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_stylized_and_xr_modes": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_visibility_buffer": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_volumetric_beams": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_wave_optics_lenses": {
+      "type": "boolean",
+      "default": false
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

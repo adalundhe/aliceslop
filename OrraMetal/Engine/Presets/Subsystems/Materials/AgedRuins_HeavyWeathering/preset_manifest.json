@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Materials/AgedRuins_HeavyWeathering",
+  "category": "Subsystems",
+  "domain": "Materials",
+  "title": "Aged Coastal Ruins Heavy Weathering",
+  "summary": "Accelerates multi-decade patina accumulation: thick 18 mm shade moss, aggressive maritime salt-spray oxidation (450 um), deep UV sun bleaching, heavy wear scrub, and ragged stratified boundary noise.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "materials",
+    "weathering",
+    "ruins",
+    "moss",
+    "rust",
+    "patina"
+  ],
+  "overridden_modules": [
+    "Materials/Frontier/procedural_microstructure_config.json",
+    "Materials/Frontier/stratified_interior_config.json",
+    "Materials/weathering_field_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low",
+    "memory_impact": "negligible",
+    "notes": "Transforms clean architectural assets into weathered coastal stonework and oxidized ironwork."
+  }
+}

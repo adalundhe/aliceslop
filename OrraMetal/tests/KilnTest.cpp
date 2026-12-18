@@ -1,6 +1,6 @@
 // From the project root, run Saved/OrraMetal/KilnTest. Two optional
 // paths name a candidate OKH1 and an unused Blender mount table.
-#include "KilnFixture.hpp"
+#include "tests/KilnFixture.hpp"
 #include <cstdio>
 #include <filesystem>
 #include <source_location>

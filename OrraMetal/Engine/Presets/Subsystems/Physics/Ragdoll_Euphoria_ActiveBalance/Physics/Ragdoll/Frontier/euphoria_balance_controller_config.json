@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "max_recoverable_cp_dist_cm": 125.0,
+  "max_consecutive_stumble_steps": 8,
+  "step_swing_duration_s": 0.19,
+  "stance_support_kp_n_per_m": 3800.0,
+  "stance_support_kd_ns_per_m": 460.0,
+  "stance_max_force_n": 2200.0,
+  "upright_torque_kp_nm": 310.0,
+  "upright_max_torque_nm": 290.0,
+  "windmill_gain": 52.0,
+  "torso_counter_twist_gain": 44.0,
+  "brace_reach_speed_mps": 6.8,
+  "brace_arm_stiffness_n_per_m": 3200.0,
+  "grab_reach_radius_cm": 65.0,
+  "grab_default_max_force_n": 820.0
+}

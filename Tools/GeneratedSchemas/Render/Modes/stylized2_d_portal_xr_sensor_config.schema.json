@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Modes/stylized2_d_portal_xr_sensor_config.schema.json",
+  "title": "Stylized2DPortalXrSensorConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Modes/stylized2_d_portal_xr_sensor_config.json (source: OrraMetal/Engine/Render/Modes/Stylized2DPortalXrSensor.hpp:117)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gs_early_out_transmittance",
+    "gs_lowpass_filter_eps",
+    "gs_max_alpha_clamp",
+    "gs_max_splats",
+    "gs_max_splats_per_tile",
+    "gs_min_alpha_cutoff",
+    "gs_tan_half_fov_clamp",
+    "npr_cel_band_count",
+    "npr_cel_band_smoothness",
+    "npr_cel_shadow_floor",
+    "npr_depth_edge_threshold",
+    "npr_hair_spec_power",
+    "npr_hair_spec_shift",
+    "npr_hair_spec_strength",
+    "npr_halftone_angle_deg",
+    "npr_halftone_freq_px",
+    "npr_halftone_strength",
+    "npr_hatch_scale_px",
+    "npr_hatch_strength",
+    "npr_ink_strength",
+    "npr_kuwahara_anisotropy",
+    "npr_kuwahara_radius_px",
+    "npr_normal_edge_threshold",
+    "npr_outline_taper_far_m",
+    "npr_outline_taper_near_m",
+    "npr_outline_width_far_px",
+    "npr_outline_width_near_px",
+    "npr_rim_intensity",
+    "npr_rim_power",
+    "npr_rim_threshold",
+    "pipeline2d_max_lights",
+    "pipeline2d_max_occluders",
+    "pipeline2d_max_sprites",
+    "pipeline2d_max_tile_cols",
+    "pipeline2d_max_tile_rows",
+    "pipeline2d_shadow_ray_bias_px",
+    "portal_max_portals",
+    "portal_max_recursion_depth",
+    "portal_oblique_clip_bias",
+    "portal_recursion_attenuation",
+    "render_height",
+    "render_width",
+    "schema_version",
+    "sensor_lidar_elevation_rings",
+    "sensor_lidar_max_range_m",
+    "sensor_lidar_sector_half_deg",
+    "sensor_nvg_auto_gate_ceiling",
+    "sensor_nvg_bloom_threshold",
+    "sensor_nvg_shot_noise_sigma",
+    "sensor_nvg_tube_gain",
+    "sensor_sonar_absorption_per_m",
+    "sensor_sonar_max_range_m",
+    "sensor_sonar_pulse_width_m",
+    "sensor_thermal_ambient_temp_k",
+    "sensor_thermal_atm_extinction_per_km",
+    "sensor_thermal_default_emissivity",
+    "sensor_thermal_lambda_max_um",
+    "sensor_thermal_lambda_min_um",
+    "sensor_thermal_max_temp_k",
+    "sensor_thermal_min_temp_k",
+    "sensor_thermal_netd_k",
+    "sensor_xray_attenuation_scale",
+    "sensor_xray_incident_intensity",
+    "sensor_xray_min_transmittance",
+    "xr_default_ipd_m",
+    "xr_default_vergence_m",
+    "xr_far_plane_m",
+    "xr_fovea_inner_radius_uv",
+    "xr_fovea_inner_rate",
+    "xr_fovea_mid_radius_uv",
+    "xr_fovea_mid_rate",
+    "xr_fovea_outer_rate",
+    "xr_near_plane_m"
+  ],
+  "properties": {
+    "gs_early_out_transmittance": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 0.1,
+      "default": 0.001
+    },
+    "gs_lowpass_filter_eps": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 4.0,
+      "default": 0.3
+    },
+    "gs_max_alpha_clamp": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.0,
+      "default": 0.99
+    },
+    "gs_max_splats": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 262144,
+      "default": 16384
+    },
+    "gs_max_splats_per_tile": {
+      "type": "integer",
+      "minimum": 16,
+      "x-orra-power-of-two": true,
+      "default": 256
+    },
+    "gs_min_alpha_cutoff": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 0.2,
+      "default": 0.0039215686
+    },
+    "gs_tan_half_fov_clamp": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 4.0,
+      "default": 1.3
+    },
+    "npr_cel_band_count": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 16,
+      "default": 4
+    },
+    "npr_cel_band_smoothness": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.45,
+      "default": 0.04
+    },
+    "npr_cel_shadow_floor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.9,
+      "default": 0.22
+    },
+    "npr_depth_edge_threshold": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 4.0,
+      "default": 0.08
+    },
+    "npr_hair_spec_power": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 256.0,
+      "default": 48.0
+    },
+    "npr_hair_spec_shift": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "default": 0.15
+    },
+    "npr_hair_spec_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "default": 0.65
+    },
+    "npr_halftone_angle_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 360.0,
+      "default": 45.0
+    },
+    "npr_halftone_freq_px": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 32.0,
+      "default": 6.0
+    },
+    "npr_halftone_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.45
+    },
+    "npr_hatch_scale_px": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 64.0,
+      "default": 8.0
+    },
+    "npr_hatch_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.55
+    },
+    "npr_ink_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.92
+    },
+    "npr_kuwahara_anisotropy": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "npr_kuwahara_radius_px": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 4.0,
+      "default": 3.0
+    },
+    "npr_normal_edge_threshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 2.0,
+      "default": 0.35
+    },
+    "npr_outline_taper_far_m": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 5000.0,
+      "default": 30.0
+    },
+    "npr_outline_taper_near_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 500.0,
+      "default": 2.0
+    },
+    "npr_outline_width_far_px": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 8.0,
+      "default": 0.75
+    },
+    "npr_outline_width_near_px": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 8.0,
+      "default": 2.5
+    },
+    "npr_rim_intensity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "default": 0.55
+    },
+    "npr_rim_power": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 16.0,
+      "default": 3.0
+    },
+    "npr_rim_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.95,
+      "default": 0.35
+    },
+    "pipeline2d_max_lights": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1024,
+      "default": 128
+    },
+    "pipeline2d_max_occluders": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "default": 256
+    },
+    "pipeline2d_max_sprites": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 65536,
+      "default": 4096
+    },
+    "pipeline2d_max_tile_cols": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 64
+    },
+    "pipeline2d_max_tile_rows": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 512,
+      "default": 64
+    },
+    "pipeline2d_shadow_ray_bias_px": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 16.0,
+      "default": 0.5
+    },
+    "portal_max_portals": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 32
+    },
+    "portal_max_recursion_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4
+    },
+    "portal_oblique_clip_bias": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.25,
+      "default": 0.001
+    },
+    "portal_recursion_attenuation": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.0,
+      "default": 0.96
+    },
+    "render_height": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 2160,
+      "default": 360
+    },
+    "render_width": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 3840,
+      "default": 640
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "sensor_lidar_elevation_rings": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 256,
+      "default": 32
+    },
+    "sensor_lidar_max_range_m": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 2000.0,
+      "default": 150.0
+    },
+    "sensor_lidar_sector_half_deg": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 180.0,
+      "default": 18.0
+    },
+    "sensor_nvg_auto_gate_ceiling": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 4.0,
+      "default": 1.0
+    },
+    "sensor_nvg_bloom_threshold": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 4.0,
+      "default": 0.72
+    },
+    "sensor_nvg_shot_noise_sigma": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.04
+    },
+    "sensor_nvg_tube_gain": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1000.0,
+      "default": 6.0
+    },
+    "sensor_sonar_absorption_per_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.015
+    },
+    "sensor_sonar_max_range_m": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 2000.0,
+      "default": 120.0
+    },
+    "sensor_sonar_pulse_width_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 20.0,
+      "default": 1.5
+    },
+    "sensor_thermal_ambient_temp_k": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 1000.0,
+      "default": 290.0
+    },
+    "sensor_thermal_atm_extinction_per_km": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.15
+    },
+    "sensor_thermal_default_emissivity": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "default": 0.95
+    },
+    "sensor_thermal_lambda_max_um": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 30.0,
+      "default": 14.0
+    },
+    "sensor_thermal_lambda_min_um": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 20.0,
+      "default": 8.0
+    },
+    "sensor_thermal_max_temp_k": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 4000.0,
+      "default": 340.0
+    },
+    "sensor_thermal_min_temp_k": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 1000.0,
+      "default": 270.0
+    },
+    "sensor_thermal_netd_k": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.04
+    },
+    "sensor_xray_attenuation_scale": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 20.0,
+      "default": 1.0
+    },
+    "sensor_xray_incident_intensity": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "default": 1.0
+    },
+    "sensor_xray_min_transmittance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.25,
+      "default": 0.005
+    },
+    "xr_default_ipd_m": {
+      "type": "number",
+      "minimum": 0.045,
+      "maximum": 0.085,
+      "default": 0.063
+    },
+    "xr_default_vergence_m": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 100.0,
+      "default": 2.5
+    },
+    "xr_far_plane_m": {
+      "type": "number",
+      "minimum": 5.0,
+      "maximum": 50000.0,
+      "default": 500.0
+    },
+    "xr_fovea_inner_radius_uv": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.5,
+      "default": 0.16
+    },
+    "xr_fovea_inner_rate": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 1.0,
+      "default": 1.0
+    },
+    "xr_fovea_mid_radius_uv": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.9,
+      "default": 0.34
+    },
+    "xr_fovea_mid_rate": {
+      "type": "number",
+      "minimum": 0.125,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "xr_fovea_outer_rate": {
+      "type": "number",
+      "minimum": 0.0625,
+      "maximum": 1.0,
+      "default": 0.25
+    },
+    "xr_near_plane_m": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 5.0,
+      "default": 0.05
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/CombatAndAbilities/ParryFocused_SekiroDuel",
+  "category": "Packs",
+  "domain": "CombatAndAbilities",
+  "title": "Parry-Focused — Rhythmic Posture Duel",
+  "summary": "Deflect-first rhythmic steel dueling: crisp 75 ms perfect deflects, 2.25x deflect posture transfer, 0.15x guard-hold posture regen penalty, 3.4x riposte deathblows, amplified clash sparks, and locked 120 Hz combat/physics/IK timing.",
+  "recommended_stack_layer": 2,
+  "tags": [
+    "combat",
+    "parry",
+    "deflect",
+    "posture",
+    "duel",
+    "sekiro",
+    "120hz"
+  ],
+  "overridden_modules": [
+    "Combat/action_timeline_config.json",
+    "Combat/damage_model_config.json",
+    "Combat/posture_and_clash_config.json",
+    "Core/system_scheduler_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (+0.4 ms for 120 Hz combat/IK and 16-substep blade sweeps)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Rewards rhythmic timed deflects over passive blocking or health-bar trading."
+  }
+}

@@ -1,17 +1,17 @@
 // Read every mounted vertex after the production compute passes. Check
 // the handoff between two open-ended paths, adjacent idle seam ticks,
 // turns, landing and a live press. No recording or draw drives the rig.
-#include "SurfaceProbe.hpp"
-#include "StockFit.hpp"
-#include "ArmVolumes.hpp"
-#include "Physics/LoopContact.hpp"
-#include "Graph/Generated/FibreProfile.hpp"
-#include "Observe.hpp"
-#include "Exposure.hpp"
-#include "FilmTracks.h"
+#include "tests/SurfaceProbe.hpp"
+#include "Game/Characters/Garments/StockFit.hpp"
+#include "Game/Characters/Garments/ArmVolumes.hpp"
+#include "Game/Physics/LoopContact.hpp"
+#include "Game/Graphs/Generated/FibreProfile.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/City/Exposure.hpp"
+#include "Game/Characters/Nell/FilmTracks.h"
 #include <string_view>
-#include "Pendants.hpp"
-#include "Tape.hpp"
+#include "Game/Characters/Garments/Pendants.hpp"
+#include "Game/City/Tape.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>

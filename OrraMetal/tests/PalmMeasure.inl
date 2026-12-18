@@ -327,8 +327,8 @@ struct PalmMeasure {
 				const auto glove = left.distance < rightHand.distance ? left : rightHand;
 				const auto rigid = cuffL.distance < cuffR.distance ? cuffL : cuffR;
 				const auto cuff = sleeve.distance < rigid.distance ? sleeve : rigid;
-				const ReceiverGaps gaps{ left.distance, rightHand.distance, cuffL.distance, cuffR.distance,
-										 edge.distance, skin.distance };
+				const ReceiverGaps gaps{ left.distance,	 rightHand.distance, cuffL.distance,
+										 cuffR.distance, edge.distance,		 skin.distance };
 				// In the passive run the first contact is visible one step before perception.
 				// Measure the named surface here. A later approach by either arm is diagnostic only.
 				if ( !deflected && age == -1 ) {

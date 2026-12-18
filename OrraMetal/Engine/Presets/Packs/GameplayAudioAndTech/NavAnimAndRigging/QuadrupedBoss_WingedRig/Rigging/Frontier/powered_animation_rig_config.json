@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "max_links": 128,
+  "max_dofs": 192,
+  "stance_linear_kp_n_per_m": 4200.0,
+  "stance_max_force_n": 4500.0,
+  "stance_max_torque_nm": 950.0
+}

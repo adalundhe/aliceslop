@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Physics/Collision/Frontier/gpu_collision_pipeline_config.schema.json",
+  "title": "GpuCollisionPipelineConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Physics/Collision/Frontier/gpu_collision_pipeline_config.json (source: OrraMetal/Engine/Physics/Collision/Frontier/GpuCollisionPipeline.hpp:37)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cell_size_cm",
+    "chaos_reference_bytes_per_body",
+    "enable_layer_filtering",
+    "hash_table_buckets",
+    "max_bodies",
+    "max_contacts",
+    "max_oversized_bodies",
+    "parallel_tolerance",
+    "schema_version",
+    "speculative_margin_cm",
+    "threadgroup_size"
+  ],
+  "properties": {
+    "cell_size_cm": {
+      "type": "number",
+      "minimum": 0.01,
+      "default": 32.0
+    },
+    "chaos_reference_bytes_per_body": {
+      "type": "integer",
+      "minimum": 64,
+      "default": 3840
+    },
+    "enable_layer_filtering": {
+      "type": "boolean",
+      "default": false
+    },
+    "hash_table_buckets": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 1073741824,
+      "x-orra-power-of-two": true,
+      "default": 131072
+    },
+    "max_bodies": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 65536
+    },
+    "max_contacts": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 131072
+    },
+    "max_oversized_bodies": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1024
+    },
+    "parallel_tolerance": {
+      "type": "number",
+      "minimum": 1e-09,
+      "default": 1e-05
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "speculative_margin_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.0
+    },
+    "threadgroup_size": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 1024,
+      "x-orra-power-of-two": true,
+      "default": 256
+    }
+  }
+}

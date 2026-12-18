@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/Lighting/CinemaFrontier/stage_craft_led_volume_config.schema.json",
+  "title": "StageCraftLedVolumeConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/Lighting/CinemaFrontier/stage_craft_led_volume_config.json (source: OrraMetal/Engine/Render/Lighting/CinemaFrontier/StageCraftLedVolume.hpp:56)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ceiling_brightness",
+    "ceiling_dim",
+    "ceiling_duv",
+    "ceiling_kelvin",
+    "ceiling_radius_cm",
+    "enable_led_moire_simulation",
+    "enable_off_axis_shift",
+    "enabled",
+    "importance_samples_per_query",
+    "inner_frustum_contributes_to_lighting",
+    "inner_frustum_feather_deg",
+    "inner_frustum_height",
+    "inner_frustum_overscan",
+    "inner_frustum_width",
+    "led_fill_factor",
+    "led_pixel_pitch_mm",
+    "max_gaffer_cards",
+    "max_queries",
+    "off_axis_shift_strength",
+    "outer_wall_brightness",
+    "outer_wall_duv",
+    "outer_wall_kelvin",
+    "schema_version",
+    "use_rg11b10f_dome",
+    "wall_arc_deg",
+    "wall_height",
+    "wall_height_cm",
+    "wall_radius_cm",
+    "wall_width"
+  ],
+  "properties": {
+    "ceiling_brightness": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1.25
+    },
+    "ceiling_dim": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 4096,
+      "x-orra-power-of-two": true,
+      "default": 64
+    },
+    "ceiling_duv": {
+      "type": "number",
+      "minimum": -0.05,
+      "maximum": 0.05,
+      "default": 0.0
+    },
+    "ceiling_kelvin": {
+      "type": "number",
+      "minimum": 1667.0,
+      "maximum": 25000.0,
+      "default": 5400.0
+    },
+    "ceiling_radius_cm": {
+      "type": "number",
+      "minimum": 50.0,
+      "default": 720.0
+    },
+    "enable_led_moire_simulation": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_off_axis_shift": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "importance_samples_per_query": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "inner_frustum_contributes_to_lighting": {
+      "type": "boolean",
+      "default": false
+    },
+    "inner_frustum_feather_deg": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 45.0,
+      "default": 3.5
+    },
+    "inner_frustum_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "default": 144
+    },
+    "inner_frustum_overscan": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 2.0,
+      "default": 1.12
+    },
+    "inner_frustum_width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "default": 256
+    },
+    "led_fill_factor": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.98,
+      "default": 0.44
+    },
+    "led_pixel_pitch_mm": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 50.0,
+      "default": 2.84
+    },
+    "max_gaffer_cards": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "max_queries": {
+      "type": "integer",
+      "minimum": 16,
+      "default": 4096
+    },
+    "off_axis_shift_strength": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.22
+    },
+    "outer_wall_brightness": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1.0
+    },
+    "outer_wall_duv": {
+      "type": "number",
+      "minimum": -0.05,
+      "maximum": 0.05,
+      "default": 0.0
+    },
+    "outer_wall_kelvin": {
+      "type": "number",
+      "minimum": 1667.0,
+      "maximum": 25000.0,
+      "default": 5600.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "use_rg11b10f_dome": {
+      "type": "boolean",
+      "default": true
+    },
+    "wall_arc_deg": {
+      "type": "number",
+      "minimum": 45.0,
+      "maximum": 360.0,
+      "default": 270.0
+    },
+    "wall_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "x-orra-power-of-two": true,
+      "default": 128
+    },
+    "wall_height_cm": {
+      "type": "number",
+      "minimum": 50.0,
+      "default": 600.0
+    },
+    "wall_radius_cm": {
+      "type": "number",
+      "minimum": 50.0,
+      "default": 800.0
+    },
+    "wall_width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "x-orra-power-of-two": true,
+      "default": 256
+    }
+  }
+}

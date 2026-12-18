@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Audio/BinauralHeadphones_Hrtf3rdOrder",
+  "category": "Subsystems",
+  "domain": "Audio",
+  "title": "Binaural Headphones 3rd-Order HOA & 64-Tap HRIR",
+  "summary": "Reference headphone spatialization using 3rd-order Ambisonics (16 channels), 64-tap HRIR pinna filtering, Max-rE decoding, near-field ILD boost, 64 physical voices, and hardware RT early reflections.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "binaural",
+    "headphones",
+    "hrtf",
+    "ambisonics",
+    "3rd-order"
+  ],
+  "overridden_modules": [
+    "Audio/Frontier/hardware_rt_acoustics_config.json",
+    "Audio/dynamic_mix_and_music_config.json",
+    "Audio/hrtf_ambisonics_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (64-tap HRIR convolution + 64 physical voices)",
+    "gpu_impact": "low (4096-ray hardware RT acoustics)",
+    "memory_impact": "low",
+    "notes": "Delivers pinpoint front/back and elevation cues on studio headphones and AirPods Max."
+  }
+}

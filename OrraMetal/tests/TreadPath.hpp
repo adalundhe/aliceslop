@@ -1,5 +1,5 @@
 #pragma once
-#include "Rig.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
 #include <algorithm>
 #include <cmath>
 #include <limits>

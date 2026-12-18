@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "initial_mesh_vertex_capacity": 16384,
+  "initial_mesh_index_capacity": 49152,
+  "max_vertices_per_mesh": 0,
+  "max_indices_per_mesh": 0
+}

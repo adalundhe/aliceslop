@@ -1,4 +1,4 @@
-#include "Physics/SurfaceLiquid.hpp"
+#include "Game/Physics/SurfaceLiquid.hpp"
 #include <cstdio>
 using namespace orra;
 using namespace orra::physics;
@@ -22,7 +22,7 @@ void tractionCases() {
 	double best = 0;
 	for ( const auto& p : resources::LiquidMaterial::all )
 		for ( double t : { 293.15, 313.15 } ) {
-			const auto f = fluid( p, t );
+			const auto f = fluid( liquids::fromAsset( p ), t );
 			const auto q = regime( f, .05, .002, gravity );
 			near( q.reynolds * q.capillary, q.weber, 1.e-12, "Interface force scale" );
 			const auto wave = f.mode( 130., .09, gravity );
@@ -51,7 +51,7 @@ void tractionCases() {
 						}
 		}
 	auto warmed = fluid( liquids::fresh, 333.15 );
-	auto thick = fluid( resources::LiquidMaterial::Glycerol );
+	auto thick = fluid( liquids::fromAsset( resources::LiquidMaterial::Glycerol ) );
 	auto after = []( Fluid f, double h, double n ) {
 		return slip( f, h, .5, 0., gravity, n, .025 ).velocityMps;
 	};
@@ -76,7 +76,7 @@ void contact() {
 	need( a.suctionPa( f, .0001, true ) > 0 && Angles::degrees( 120, 110 ).suctionPa( f, .0001, true ) < 0,
 		  "Capillary entry pressure" );
 	auto wet = Porous::make( .04, .2, .1, .065, .025, 0., f );
-	auto slow = wet.condition( f, fluid( resources::LiquidMaterial::Glycerol ), gravity );
+	auto slow = wet.condition( f, fluid( liquids::fromAsset( resources::LiquidMaterial::Glycerol ) ), gravity );
 	auto pore = divide( wet, .01, 0, 10 );
 	need( pore.poreM > divide( slow, .01, 0, 10 ).poreM, "Identical capillary time" );
 	double previous = 0;

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "max_raindrop_voices": 64,
+  "aero_whistle_q": 18.5,
+  "aero_turbulence_mix": 0.36,
+  "scrape_asperity_scale": 1.35,
+  "scrape_force_gain_scale": 0.068,
+  "minnaert_chirp_rate_per_sec": 22.0
+}

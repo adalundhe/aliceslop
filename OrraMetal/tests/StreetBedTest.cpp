@@ -1,4 +1,4 @@
-#include "StreetBed.h"
+#include "Game/City/StreetBed.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -106,9 +106,9 @@ void junctions() {
 	check( std::abs( rise( a, b ) + rise( b, c ) - expected ) < .001, "east then north grade", a );
 	check( std::abs( rise( a, d ) + rise( d, c ) - expected ) < .001, "north then east grade", a );
 	for ( float k : { -495000.f, 0.f, 635000.f } ) {
-		for ( float u : { -2500.f, -411.f, -88.f, -36.f, 0.f, 36.f, 88.f, 128.f, 160.f, 232.f, 294.f, 359.f,
-						  363.f, 379.f, 411.f, 443.f, 459.f, 476.f, 500.f, 564.f, 620.f, 740.f, 1208.f, 1852.f,
-						  2496.f, 2500.f } ) {
+		for ( float u : { -2500.f, -411.f, -88.f, -36.f, 0.f,	 36.f,	 88.f,	 128.f, 160.f,
+						  232.f,   294.f,  359.f, 363.f, 379.f,	 411.f,	 443.f,	 459.f, 476.f,
+						  500.f,   564.f,  620.f, 740.f, 1208.f, 1852.f, 2496.f, 2500.f } ) {
 			for ( float v : { 0.f, 88.f, 411.f, 459.f, 500.f, u - 64.f, u, u + 64.f, -u } ) {
 				verify( V2{ k + u, k + v } );
 				verify( V2{ k + v, k + u } );
@@ -132,7 +132,8 @@ void brokenTracks() {
 		const V2 p{ x, 88 };
 		const auto a = profile( p );
 		verify( p );
-		const float depth = .5f * ( profile( V2{ x, 56 } ).heightCm + profile( V2{ x, 120 } ).heightCm ) - a.heightCm;
+		const float depth =
+			.5f * ( profile( V2{ x, 56 } ).heightCm + profile( V2{ x, 120 } ).heightCm ) - a.heightCm;
 		deepest = std::max( deepest, depth );
 		shallowest = std::min( shallowest, depth );
 		const auto b = profile( p );

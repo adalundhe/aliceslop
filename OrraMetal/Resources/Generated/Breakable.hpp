@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Breakable.orr  d473ec9b7939e48eef8802e950f2c8d8c7b01b099960a380fe5e2e6004bd0a98
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Breakable {
 struct Data {
     uint32_t variant;

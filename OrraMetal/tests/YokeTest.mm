@@ -1,10 +1,10 @@
 // Use the shipped site solver and projection on isolated triangles. The diagnostic fragment only reads
 // positions. Its previous projection is identity so both values are in cm.
 #import <Metal/Metal.h>
-#include "Nell.hpp"
-#include "LidContact.h"
-#include "ApplauseSkin.h"
-#include "GallerySkin.h"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Characters/Nell/LidContact.h"
+#include "Game/Enemies/ApplauseSkin.h"
+#include "Game/Enemies/GallerySkin.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -91,7 +91,7 @@ void stage( Pose& pose, NeckPose& neck, Frame f, bool omit ) {
 	}
 }
 
-#include "FaceProbe.inl"
+#include "tests/FaceProbe.inl"
 
 void check() {
 	Nell nell;

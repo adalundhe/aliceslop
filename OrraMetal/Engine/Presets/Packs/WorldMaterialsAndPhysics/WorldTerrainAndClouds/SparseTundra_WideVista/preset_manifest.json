@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/SparseTundra_WideVista",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Sparse Subarctic Tundra & 8 km Wide Vista",
+  "summary": "Unobstructed steppe, highland tundra, and desert mesas: lean 49K scatter placement budget, expanded 8.19 km terrain clipmap with 8 km shadow horizon, pushed-out 4.5 km Cluster LOD impostor transition, and 6-cell vista streaming ring for crisp distant silhouettes.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "tundra",
+    "vista",
+    "open-world",
+    "terrain",
+    "hlod",
+    "horizon"
+  ],
+  "overridden_modules": [
+    "World/Placement/procedural_placement_config.json",
+    "World/Terrain/terrain_clipmap_config.json",
+    "World/cluster_lod_dag_config.json",
+    "World/world_partition_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (lean 5-layer placement & 96 active scatter cells)",
+    "gpu_impact": "low-medium (light foliage density frees budget for 8 km terrain shadows)",
+    "memory_impact": "low-medium",
+    "notes": "Ideal for sweeping horseback/glider traversal across barren plateaus, steppes, and arctic wastes."
+  }
+}

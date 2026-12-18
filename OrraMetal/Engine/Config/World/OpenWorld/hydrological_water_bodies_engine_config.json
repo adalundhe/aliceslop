@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "strict_zero_alloc_steady_state": true,
+  "budgets": {
+    "max_river_splines": 128,
+    "max_river_nodes": 2048,
+    "max_lakes": 128,
+    "max_obstacles": 512,
+    "max_waterfalls": 128,
+    "flowmap_grid_dim": 256,
+    "max_bus_deposits_per_frame": 256,
+    "max_vram_budget_bytes": 10485760
+  },
+  "world_bounds": {
+    "world_origin_xy_m": [-512.0, -512.0],
+    "world_span_m": 1024.0,
+    "ocean_mean_sea_level_m": 0.0,
+    "enable_ocean_coast": true
+  },
+  "hydraulics": {
+    "default_manning_roughness_river": 0.035,
+    "default_manning_roughness_stream": 0.045,
+    "default_manning_roughness_canal": 0.015,
+    "min_hydraulic_depth_m": 0.05,
+    "max_river_speed_mps": 18.0,
+    "min_monotonic_drop_m": 0.002,
+    "river_bank_blend_m": 2.5,
+    "froude_rapids_onset": 0.45,
+    "froude_rapids_full": 1.15,
+    "foam_decay_rate": 0.35
+  },
+  "lake_basin": {
+    "rim_freeboard_m": 0.05,
+    "rim_sample_count": 64,
+    "shoreline_blend_default_m": 3.0,
+    "lake_circulation_speed_scale": 0.12
+  },
+  "obstacles": {
+    "enable_obstacle_wake": true,
+    "wake_length_scale": 6.0,
+    "wake_spread_factor": 1.15,
+    "wake_foam_gain": 0.85,
+    "strouhal_number": 0.20,
+    "default_drag_boulder": 0.95,
+    "default_drag_bridge_pier": 0.72,
+    "default_drag_island": 0.65
+  },
+  "waterfalls": {
+    "waterfall_min_slope_rad": 0.55,
+    "waterfall_min_drop_m": 2.0,
+    "foam_power_ref_w": 180000.0,
+    "foam_intensity_gain": 1.0,
+    "mist_base_radius_m": 3.5,
+    "mist_height_scale": 2.1,
+    "mist_discharge_ref_m3s": 5.0,
+    "splash_radius_scale": 1.35,
+    "acoustic_roar_base_db": 52.0,
+    "acoustic_roar_power_ref_w": 2000.0,
+    "acoustic_roar_max_db": 115.0
+  },
+  "intertidal_and_swash": {
+    "enable_intertidal_swash": true,
+    "tidal_amplitude_m": 1.4,
+    "tidal_period_sec": 44714.0,
+    "swash_period_sec": 8.5,
+    "swash_zone_width_m": 6.0,
+    "swash_runup_height_m": 0.65,
+    "swash_retention_min_01": 0.45,
+    "capillary_wet_margin_height_m": 0.35,
+    "wet_shoreline_decay_exp": 1.35,
+    "ocean_wave_dir_xy": [1.0, 0.0],
+    "ocean_longshore_drift_mps": 0.45
+  }
+}

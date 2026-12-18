@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Biomechanics/physiology_exertion_config.schema.json",
+  "title": "PhysiologyExertionConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Biomechanics/physiology_exertion_config.json (source: OrraMetal/Engine/Biomechanics/PhysiologyExertion.hpp:104)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ambient_temp_c",
+    "atp_pcr_capacity_j_per_kg_muscle",
+    "atp_pcr_resynthesis_tau_sec",
+    "blush_response_gain",
+    "body_thermal_capacity_j_per_kg_c",
+    "core_temp_max_c",
+    "core_temp_rest_c",
+    "fatigue_force_floor",
+    "glycolytic_max_power_w_per_kg",
+    "hr_recovery_tau_sec",
+    "hr_rise_tau_sec",
+    "initial_compartment_capacity",
+    "lactate_clearance_tau_sec",
+    "lactate_max_mmol_l",
+    "lactate_onset_threshold_01",
+    "max_compartments",
+    "max_heart_rate_bpm",
+    "max_resp_rate_bpm",
+    "max_sweat_rate_l_per_hr",
+    "max_tidal_volume_l",
+    "metabolic_efficiency",
+    "oxygen_debt_epoc_tau_sec",
+    "resting_heart_rate_bpm",
+    "resting_resp_rate_bpm",
+    "resting_tidal_volume_l",
+    "resting_vo2_ml_kg_min",
+    "schema_version",
+    "skin_temp_rest_c",
+    "stroke_volume_max_ml",
+    "stroke_volume_rest_ml",
+    "sweat_evap_cooling_gain",
+    "sweat_onset_core_delta_c",
+    "tremor_base_freq_hz",
+    "tremor_max_amplitude",
+    "tremor_onset_fatigue_01",
+    "vasodilation_onset_core_delta_c",
+    "vo2_max_ml_kg_min"
+  ],
+  "properties": {
+    "ambient_temp_c": {
+      "type": "number",
+      "minimum": -40.0,
+      "maximum": 55.0,
+      "default": 20.0
+    },
+    "atp_pcr_capacity_j_per_kg_muscle": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 2000.0,
+      "default": 420.0
+    },
+    "atp_pcr_resynthesis_tau_sec": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 180.0,
+      "default": 24.0
+    },
+    "blush_response_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "default": 1.0
+    },
+    "body_thermal_capacity_j_per_kg_c": {
+      "type": "number",
+      "minimum": 2000.0,
+      "maximum": 4500.0,
+      "default": 3470.0
+    },
+    "core_temp_max_c": {
+      "type": "number",
+      "minimum": 37.5,
+      "maximum": 43.0,
+      "default": 39.4
+    },
+    "core_temp_rest_c": {
+      "type": "number",
+      "minimum": 34.0,
+      "maximum": 40.0,
+      "default": 36.8
+    },
+    "fatigue_force_floor": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.95,
+      "default": 0.28
+    },
+    "glycolytic_max_power_w_per_kg": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 150.0,
+      "default": 28.0
+    },
+    "hr_recovery_tau_sec": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 300.0,
+      "default": 32.0
+    },
+    "hr_rise_tau_sec": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 120.0,
+      "default": 14.0
+    },
+    "initial_compartment_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 256
+    },
+    "lactate_clearance_tau_sec": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 1200.0,
+      "default": 180.0
+    },
+    "lactate_max_mmol_l": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 35.0,
+      "default": 18.0
+    },
+    "lactate_onset_threshold_01": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.95,
+      "default": 0.35
+    },
+    "max_compartments": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "max_heart_rate_bpm": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 340.0,
+      "default": 196.0
+    },
+    "max_resp_rate_bpm": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 180.0,
+      "default": 48.0
+    },
+    "max_sweat_rate_l_per_hr": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 1.6
+    },
+    "max_tidal_volume_l": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 6.0,
+      "default": 2.6
+    },
+    "metabolic_efficiency": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.6,
+      "default": 0.25
+    },
+    "oxygen_debt_epoc_tau_sec": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 900.0,
+      "default": 95.0
+    },
+    "resting_heart_rate_bpm": {
+      "type": "number",
+      "minimum": 25.0,
+      "maximum": 160.0,
+      "default": 54.0
+    },
+    "resting_resp_rate_bpm": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 60.0,
+      "default": 12.0
+    },
+    "resting_tidal_volume_l": {
+      "type": "number",
+      "minimum": 0.15,
+      "maximum": 2.0,
+      "default": 0.5
+    },
+    "resting_vo2_ml_kg_min": {
+      "type": "number",
+      "minimum": 1.5,
+      "maximum": 12.0,
+      "default": 3.5
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "skin_temp_rest_c": {
+      "type": "number",
+      "minimum": 25.0,
+      "maximum": 38.0,
+      "default": 33.2
+    },
+    "stroke_volume_max_ml": {
+      "type": "number",
+      "minimum": 30.0,
+      "maximum": 400.0,
+      "default": 128.0
+    },
+    "stroke_volume_rest_ml": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 250.0,
+      "default": 78.0
+    },
+    "sweat_evap_cooling_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "default": 1.0
+    },
+    "sweat_onset_core_delta_c": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 2.0,
+      "default": 0.25
+    },
+    "tremor_base_freq_hz": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 20.0,
+      "default": 9.5
+    },
+    "tremor_max_amplitude": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "default": 0.08
+    },
+    "tremor_onset_fatigue_01": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.95,
+      "default": 0.45
+    },
+    "vasodilation_onset_core_delta_c": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 2.0,
+      "default": 0.12
+    },
+    "vo2_max_ml_kg_min": {
+      "type": "number",
+      "minimum": 15.0,
+      "maximum": 150.0,
+      "default": 56.0
+    }
+  }
+}

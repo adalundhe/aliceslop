@@ -1,13 +1,13 @@
 // Hold the rig fixed between submissions. The control has the same live
 // motion, environment, guides and skin, with just the hand input removed
 // from an independent temple simulation. This executable has no save path.
-#include "SurfaceProbe.hpp"
-#include "Groom.hpp"
-#include "TempleMotion.hpp"
-#include "StrandHistory.hpp"
-#include "TouchVisibility.hpp"
-#include "City.hpp"
-#include "Cast.hpp"
+#include "tests/SurfaceProbe.hpp"
+#include "Game/Characters/Nell/Groom.hpp"
+#include "Game/Characters/Nell/TempleMotion.hpp"
+#include "Game/Characters/Nell/StrandHistory.hpp"
+#include "tests/TouchVisibility.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
 #include <bit>
 #include <cstdio>
 #include <cstring>

@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Choreography/npc_path_and_blocking_system_config.schema.json",
+  "title": "NpcPathAndBlockingConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Choreography/npc_path_and_blocking_system_config.json (source: OrraMetal/Engine/AI/Choreography/NpcPathAndBlockingSystem.hpp:69)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "auto_grow_capacity",
+    "braking_distance_cm",
+    "camera_cheat_open_angle_deg",
+    "catmull_rom_tension",
+    "default_arrival_radius_cm",
+    "default_mark_tolerance_cm",
+    "doorway_etiquette_radius_cm",
+    "doorway_shoulder_turn_deg",
+    "doorway_yield_hold_sec",
+    "doorway_yield_lateral_cm",
+    "env_cost_acoustic_weight",
+    "env_cost_light_weight",
+    "env_cost_scent_weight",
+    "env_cost_shelter_weight",
+    "formation_catch_up_speed_scale",
+    "formation_in_position_tolerance_cm",
+    "formation_narrow_corridor_threshold_cm",
+    "formation_slot_spacing_cm",
+    "formation_slow_down_band_cm",
+    "gait_speed_brisk_walk_cmps",
+    "gait_speed_crouch_walk_cmps",
+    "gait_speed_fly3d_cmps",
+    "gait_speed_jog_cmps",
+    "gait_speed_sneak_cmps",
+    "gait_speed_sprint_cmps",
+    "gait_speed_strafe_ready_cmps",
+    "gait_speed_walk_cmps",
+    "gait_speed_wounded_limp_cmps",
+    "max_actors",
+    "max_blocking_marks",
+    "max_branches_per_waypoint",
+    "max_formations",
+    "max_overwatch_groups",
+    "max_paths",
+    "max_synced_beats",
+    "max_walk_and_talk_pairs",
+    "max_waypoints_per_path",
+    "parallel_min_actors",
+    "schema_version",
+    "turn_rate_rad_per_sec",
+    "walk_and_talk_lead_cm",
+    "walk_and_talk_max_ahead_cm",
+    "walk_and_talk_player_stop_pause_sec"
+  ],
+  "properties": {
+    "auto_grow_capacity": {
+      "type": "boolean",
+      "default": true
+    },
+    "braking_distance_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "default": 150.0
+    },
+    "camera_cheat_open_angle_deg": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 180.0,
+      "default": 110.0
+    },
+    "catmull_rom_tension": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.5
+    },
+    "default_arrival_radius_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 35.0
+    },
+    "default_mark_tolerance_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 25.0
+    },
+    "doorway_etiquette_radius_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "default": 160.0
+    },
+    "doorway_shoulder_turn_deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 90.0,
+      "default": 45.0
+    },
+    "doorway_yield_hold_sec": {
+      "type": "number",
+      "minimum": 0.05,
+      "default": 0.85
+    },
+    "doorway_yield_lateral_cm": {
+      "type": "number",
+      "minimum": 5.0,
+      "default": 65.0
+    },
+    "env_cost_acoustic_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1.0
+    },
+    "env_cost_light_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1.0
+    },
+    "env_cost_scent_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1.0
+    },
+    "env_cost_shelter_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 1.0
+    },
+    "formation_catch_up_speed_scale": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 3.0,
+      "default": 1.35
+    },
+    "formation_in_position_tolerance_cm": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 45.0
+    },
+    "formation_narrow_corridor_threshold_cm": {
+      "type": "number",
+      "minimum": 20.0,
+      "default": 220.0
+    },
+    "formation_slot_spacing_cm": {
+      "type": "number",
+      "minimum": 10.0,
+      "default": 140.0
+    },
+    "formation_slow_down_band_cm": {
+      "type": "number",
+      "minimum": 5.0,
+      "default": 120.0
+    },
+    "gait_speed_brisk_walk_cmps": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 210.0
+    },
+    "gait_speed_crouch_walk_cmps": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 125.0
+    },
+    "gait_speed_fly3d_cmps": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 480.0
+    },
+    "gait_speed_jog_cmps": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 340.0
+    },
+    "gait_speed_sneak_cmps": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 110.0
+    },
+    "gait_speed_sprint_cmps": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 560.0
+    },
+    "gait_speed_strafe_ready_cmps": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 200.0
+    },
+    "gait_speed_walk_cmps": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 155.0
+    },
+    "gait_speed_wounded_limp_cmps": {
+      "type": "number",
+      "minimum": 1.0,
+      "default": 85.0
+    },
+    "max_actors": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1024
+    },
+    "max_blocking_marks": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "max_branches_per_waypoint": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 8
+    },
+    "max_formations": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "max_overwatch_groups": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "max_paths": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "max_synced_beats": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "max_walk_and_talk_pairs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "max_waypoints_per_path": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "parallel_min_actors": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "turn_rate_rad_per_sec": {
+      "type": "number",
+      "minimum": 0.1,
+      "default": 6.0
+    },
+    "walk_and_talk_lead_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 130.0
+    },
+    "walk_and_talk_max_ahead_cm": {
+      "type": "number",
+      "minimum": 20.0,
+      "default": 280.0
+    },
+    "walk_and_talk_player_stop_pause_sec": {
+      "type": "number",
+      "minimum": 0.01,
+      "default": 0.45
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "vsm_virtual_pages_dim": 64,
+  "vsm_page_texel_dim": 256,
+  "vsm_physical_pages_x": 24,
+  "vsm_physical_pages_y": 24,
+  "pcss_blocker_samples": 48,
+  "pcss_pcf_samples": 64,
+  "transmissive_map_dim": 1024,
+  "fom_map_dim": 1024,
+  "fom_harmonics": 4,
+  "enable_colored_transmissive": true,
+  "enable_fom_hair_shadows": true
+}

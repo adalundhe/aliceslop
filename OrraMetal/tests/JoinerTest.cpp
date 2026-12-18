@@ -1,7 +1,7 @@
-#include "TideMark.h"
-#include "City.hpp"
-#include "Joiner.h"
-#include "Graph/Generated/Boatyard.hpp"
+#include "Game/City/TideMark.h"
+#include "Game/City/City.hpp"
+#include "Game/City/Joiner.h"
+#include "Game/Graphs/Generated/Boatyard.hpp"
 #include <cassert>
 #include <algorithm>
 #include <cmath>

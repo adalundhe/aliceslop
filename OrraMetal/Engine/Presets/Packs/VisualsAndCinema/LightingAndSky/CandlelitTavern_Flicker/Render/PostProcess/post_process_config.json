@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "fog": {
+    "base_density": 0.026,
+    "height_falloff": 0.05,
+    "anisotropy_g": 0.68,
+    "albedo": [
+      0.98,
+      0.78,
+      0.56
+    ],
+    "sun_intensity": 0.4,
+    "ambient_intensity": 0.08
+  },
+  "exposure": {
+    "min_ev100": -2.0
+  },
+  "composite": {
+    "bloom_intensity": 0.14
+  }
+}

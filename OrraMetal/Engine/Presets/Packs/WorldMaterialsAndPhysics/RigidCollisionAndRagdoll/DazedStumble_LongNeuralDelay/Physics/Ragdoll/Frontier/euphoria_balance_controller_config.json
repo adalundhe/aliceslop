@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "stumble_trigger_margin_cm": 0.8,
+  "max_recoverable_cp_dist_cm": 145.0,
+  "max_consecutive_stumble_steps": 12,
+  "step_overshoot_cm": 28.0,
+  "step_swing_duration_s": 0.34,
+  "upright_torque_kp_nm": 145.0,
+  "upright_torque_kd_nms": 24.0,
+  "windmill_gain": 68.0,
+  "brace_reach_speed_mps": 3.8,
+  "grab_reach_radius_cm": 72.0,
+  "grab_endurance_drain_per_n_s": 0.00055
+}

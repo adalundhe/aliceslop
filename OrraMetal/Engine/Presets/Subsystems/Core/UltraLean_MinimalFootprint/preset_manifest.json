@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Core/UltraLean_MinimalFootprint",
+  "category": "Subsystems",
+  "domain": "Core",
+  "title": "Ultra-Lean Minimal Footprint",
+  "summary": "Minimizes RAM, idle power draw, and background thread wakeups for thin laptops, battery play, and headless CI test runners.",
+  "recommended_stack_layer": 1,
+  "tags": [
+    "core",
+    "lean",
+    "battery",
+    "laptop",
+    "minimal-ram"
+  ],
+  "overridden_modules": [
+    "Core/all_core_runtime_config.json",
+    "Core/engine_config.json",
+    "Core/entity_config.json",
+    "Core/event_bus_config.json",
+    "Core/jobs_config.json",
+    "Core/memory_config.json",
+    "Core/static_tile_blob_config.json",
+    "Core/system_scheduler_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "very low (short 20 us spins park idle workers immediately)",
+    "gpu_impact": "negligible",
+    "memory_impact": "very low (-70% core arena/heap reserves)",
+    "notes": "Reduces non-combat background cadence and spatial tile commit rings; combat stays responsive at 60 Hz."
+  }
+}

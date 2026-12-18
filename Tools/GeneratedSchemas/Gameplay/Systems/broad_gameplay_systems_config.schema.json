@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Gameplay/Systems/broad_gameplay_systems_config.schema.json",
+  "title": "BroadGameplaySystemsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Gameplay/Systems/broad_gameplay_systems_config.json (source: OrraMetal/Engine/Gameplay/Systems/BroadGameplaySystems.hpp:126)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "deterministic_seed",
+    "economy",
+    "enable_economy_loot",
+    "enable_gas",
+    "enable_inventory_crafting",
+    "enable_narrative_quests_factions",
+    "enable_puzzle_graph",
+    "gas",
+    "inventory",
+    "max_delta_time_sec",
+    "narrative",
+    "puzzle",
+    "schema_version",
+    "strict_zero_alloc_steady_state"
+  ],
+  "properties": {
+    "deterministic_seed": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 133742
+    },
+    "economy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_price_elasticity",
+        "luck_weight_scale",
+        "max_commodities_per_market",
+        "max_loot_entries_per_table",
+        "max_loot_tables",
+        "max_markets",
+        "max_price_multiplier",
+        "merchant_buy_spread",
+        "merchant_sell_spread",
+        "min_price_multiplier",
+        "restock_mean_reversion_rate"
+      ],
+      "properties": {
+        "default_price_elasticity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.85
+        },
+        "luck_weight_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.25
+        },
+        "max_commodities_per_market": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "default": 128
+        },
+        "max_loot_entries_per_table": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_loot_tables": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "default": 128
+        },
+        "max_markets": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 512,
+          "default": 32
+        },
+        "max_price_multiplier": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 100.0,
+          "default": 4.0
+        },
+        "merchant_buy_spread": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 10.0,
+          "default": 1.15
+        },
+        "merchant_sell_spread": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10.0,
+          "default": 0.7
+        },
+        "min_price_multiplier": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.0,
+          "default": 0.25
+        },
+        "restock_mean_reversion_rate": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 0.15
+        }
+      }
+    },
+    "enable_economy_loot": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_gas": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_inventory_crafting": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_narrative_quests_factions": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_puzzle_graph": {
+      "type": "boolean",
+      "default": true
+    },
+    "gas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_abilities_per_actor",
+        "max_active_effects_per_actor",
+        "max_attributes_per_actor",
+        "max_modifiers_per_effect",
+        "max_tags",
+        "periodic_tick_epsilon_sec"
+      ],
+      "properties": {
+        "max_abilities_per_actor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256,
+          "default": 32
+        },
+        "max_active_effects_per_actor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 512,
+          "default": 64
+        },
+        "max_attributes_per_actor": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_modifiers_per_effect": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "max_tags": {
+          "type": "integer",
+          "minimum": 16,
+          "default": 256
+        },
+        "periodic_tick_epsilon_sec": {
+          "type": "number",
+          "minimum": 1e-07,
+          "maximum": 0.01,
+          "default": 1e-05
+        }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_grid_height",
+        "default_grid_width",
+        "encumbrance_slow_ratio",
+        "max_equipment_slots",
+        "max_grid_height",
+        "max_grid_width",
+        "max_items_per_container",
+        "max_weight_kg",
+        "quality_max",
+        "quality_min"
+      ],
+      "properties": {
+        "default_grid_height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 6
+        },
+        "default_grid_width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 10
+        },
+        "encumbrance_slow_ratio": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.75
+        },
+        "max_equipment_slots": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "default": 16
+        },
+        "max_grid_height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128,
+          "default": 32
+        },
+        "max_grid_width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128,
+          "default": 32
+        },
+        "max_items_per_container": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "default": 256
+        },
+        "max_weight_kg": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100000.0,
+          "default": 60.0
+        },
+        "quality_max": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 1.0
+        },
+        "quality_min": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 0.0
+        }
+      }
+    },
+    "max_delta_time_sec": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 10.0,
+      "default": 0.25
+    },
+    "narrative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "faction_rep_max",
+        "faction_rep_min",
+        "faction_spillover_damping",
+        "max_blackboard_entries",
+        "max_dialogue_nodes",
+        "max_factions",
+        "max_objectives_per_quest",
+        "max_quests",
+        "skill_check_dice_sides"
+      ],
+      "properties": {
+        "faction_rep_max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "default": 1000
+        },
+        "faction_rep_min": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 0,
+          "default": -1000
+        },
+        "faction_spillover_damping": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.5
+        },
+        "max_blackboard_entries": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 4096,
+          "default": 256
+        },
+        "max_dialogue_nodes": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 8192,
+          "default": 512
+        },
+        "max_factions": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 32
+        },
+        "max_objectives_per_quest": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        },
+        "max_quests": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 4096,
+          "default": 256
+        },
+        "skill_check_dice_sides": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 10000,
+          "default": 100
+        }
+      }
+    },
+    "puzzle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "counterweight_tolerance",
+        "max_edges_per_graph",
+        "max_nodes_per_graph",
+        "max_propagation_passes"
+      ],
+      "properties": {
+        "counterweight_tolerance": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 100.0,
+          "default": 0.01
+        },
+        "max_edges_per_graph": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384,
+          "default": 512
+        },
+        "max_nodes_per_graph": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "default": 256
+        },
+        "max_propagation_passes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "default": 64
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

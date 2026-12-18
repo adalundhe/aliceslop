@@ -1,6 +1,6 @@
 #pragma once
 // Compiled DropSpectrum.orr  70e057060e7cd58c2e7c1275752bb799ac713d615e03372aa511a44b10ff5c1d
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::DropSpectrum {
 struct Data {
     float leftMm;

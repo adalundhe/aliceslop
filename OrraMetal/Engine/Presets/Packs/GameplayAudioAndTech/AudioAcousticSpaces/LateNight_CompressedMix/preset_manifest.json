@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/LateNight_CompressedMix",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "Late-Night Mode — Compressed Low-Volume Clarity Mix",
+  "summary": "Apartment & laptop-speaker friendly midnight mix: -12 LUFS loudness target, compact 16 dB HDR dynamic window (74-112 dB), brisk 2.5 ms HDR attack & 280 ms release, strong 14 dB dialogue mid-ducking, and gentle -0.6 dBTP peak limiting so footsteps stay clear without waking neighbors.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "late-night",
+    "compressed",
+    "accessibility",
+    "laptop-speakers",
+    "dialogue"
+  ],
+  "overridden_modules": [
+    "Audio/audio_dsp_graph_config.json",
+    "Audio/dynamic_mix_and_music_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Tames sudden thunder, boss roars, and steel clangs while lifting quiet dialogue and subtle cues."
+  }
+}

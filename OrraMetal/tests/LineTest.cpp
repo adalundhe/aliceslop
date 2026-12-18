@@ -1,8 +1,8 @@
 // Link like ViaductTest. Reconstruct the two paths between their
 // sockets, then test the anchors against both submitted facades.
-#include "City.hpp"
-#include "WorldAddress.hpp"
-#include "Wharf.hpp"
+#include "Game/City/City.hpp"
+#include "Game/City/WorldAddress.hpp"
+#include "Game/City/Wharf.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

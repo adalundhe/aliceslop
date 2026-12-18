@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "global_dt_scale": 1.0,
+  "blackbody_radiance_scale": 1.0,
+  "incandescence_min_k": 750.0,
+  "steel_oxide_pre_exp_nm2_s": 1.2e10,
+  "steel_oxide_activation_k": 9500.0,
+  "steel_melt_temp_k": 1750.0,
+  "steel_jc_exponent": 1.0,
+  "steel_austenitize_temp_k": 820.0,
+  "steel_critical_quench_rate_k_per_s": 25.0,
+  "stone_dry_friction": 0.65,
+  "stone_wet_friction": 0.48,
+  "black_ice_friction": 0.08,
+  "black_ice_roughness": 0.05,
+  "ref_liquid_film_mm": 0.50,
+  "timber_ignition_temp_k": 573.15,
+  "timber_pyrolysis_rate_per_s": 0.14,
+  "max_elements": 65536,
+  "cpu_parallel_chunk": 256
+}

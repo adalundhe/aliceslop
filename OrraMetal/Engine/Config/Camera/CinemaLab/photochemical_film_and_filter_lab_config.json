@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "emulsion_lab": {
+    "default_emulsion": "kodak_vision3_500t_5219",
+    "push_pull_stops": 0.0,
+    "bleach_bypass_mix": 0.0,
+    "wet_gate_scratch_healing": 0.0,
+    "film_blend_weight": 1.0
+  },
+  "filter_catalog": {
+    "default_diffusion_filter": "black_pro_mist_1_4",
+    "default_diffusion_strength": 0.0,
+    "default_polarizer_efficiency": 0.96,
+    "default_prism_facets": 6
+  }
+}

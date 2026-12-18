@@ -2,10 +2,10 @@
 // skin on both sides of a contact. The visibility history must use the
 // last submitted pose, even if several local intervals elapsed.
 #define FVector CarbonFormattingVector
-#include "SurfaceProbe.hpp"
+#include "tests/SurfaceProbe.hpp"
 #undef FVector
-#include "Physics/Press.hpp"
-#include "Observe.hpp"
+#include "Game/Physics/Press.hpp"
+#include "Game/Runtime/Observe.hpp"
 #include <cstdio>
 #include <stdexcept>
 namespace {

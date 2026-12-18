@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Quarry.orr  a086558e311ed746c890e044f9b4ed13f93b90f2bf814a82d6d299b88293fcd1
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Quarry {
 struct Data {
     uint32_t slot;

@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "name": "OrraEncounter",
+  "about": "Saint Orra dual-tier Decima HTN encounter domain: Tier 1 HerdCoordinator assigns pack roles (Vanguard, Flanker, Suppressor, Lookout) and flank slots with repairable role subtrees; Tier 2 IndividualAgent decomposes assigned roles with Prolog goto backtracking, stateless future-state stamina propagation, utility-weighted dynamic method ordering with hysteresis, and NodeGraph/Message bindings.",
+  "max_plan_steps": 64,
+  "max_depth": 16,
+  "max_branches": 16,
+  "symbols": {
+    "RoleNone": 0,
+    "Vanguard": 1,
+    "Flanker": 2,
+    "Lookout": 3,
+    "Suppressor": 4,
+    "BandClose": 10,
+    "BandMid": 11,
+    "BandFar": 12,
+    "AlertCalm": 20,
+    "AlertSearch": 21,
+    "AlertCombat": 22,
+    "WeaponStowed": 30,
+    "WeaponDrawn": 31,
+    "WeaponParryReady": 32,
+    "SlotFree": 0,
+    "CoverOpen": 50,
+    "CoverTaken": 51,
+    "CueBellWarn": 60,
+    "CueFlankCall": 61,
+    "CueStrikeTelegraph": 62,
+    "CueParryRing": 63
+  },
+  "relations": [
+    { "name": "SquadMember", "fields": ["squad", "agent"] },
+    { "name": "HasRole", "fields": ["agent", "role"] },
+    { "name": "InCover", "fields": ["agent", "coverNode"] },
+    { "name": "CoverNode", "fields": ["coverNode", "zone", "state"] },
+    { "name": "FlankSlot", "fields": ["squad", "slotId", "zone", "occupant"] },
+    { "name": "SlotCoverLink", "fields": ["slotId", "coverNode"] },
+    { "name": "ThreatNear", "fields": ["agent", "target", "distBand"] },
+    { "name": "AlertLevel", "fields": ["squad", "level"] },
+    { "name": "WeaponReady", "fields": ["agent", "weaponState"] },
+    { "name": "ZoneClear", "fields": ["zone"] }
+  ],
+  "primitives": [
+    { "name": "AssignRole", "params": ["squad", "agent", "role"], "graph": "", "message": "RoleAssign" },
+    { "name": "ReserveFlankSlot", "params": ["squad", "slotId", "agent"], "graph": "", "message": "SlotReserve" },
+    { "name": "SignalAlert", "params": ["squad", "cueId", "level"], "graph": "ReplyBell", "message": "TriggerAudioMsg" },
+    { "name": "MoveToSlot", "params": ["agent", "slotId", "speedMode"], "graph": "EvasionLoad", "message": "MoveCommandMsg" },
+    { "name": "MoveToCover", "params": ["agent", "coverNode", "speedMode"], "graph": "CombatCover", "message": "MoveCommandMsg" },
+    { "name": "ScanSector", "params": ["agent", "zone", "cueId"], "graph": "ReplyBell", "message": "TriggerAudioMsg" },
+    { "name": "TelegraphStrike", "params": ["agent", "target", "intensity"], "graph": "CombatCover", "message": "TelegraphAttackMsg" },
+    { "name": "ExecuteStrike", "params": ["agent", "target", "staminaAfter"], "graph": "CombatCover", "message": "ApplyImpulseMsg" },
+    { "name": "EnterParryGuard", "params": ["agent", "target", "brace"], "graph": "CombatCover", "message": "TelegraphAttackMsg" },
+    { "name": "RetreatToCover", "params": ["agent", "coverNode", "staminaAfter"], "graph": "EvasionLoad", "message": "MoveCommandMsg" }
+  ],
+  "entry_points": [
+    { "name": "HerdPlan", "task": "CoordinateHerd", "tier": 1, "note": "Tier 1: Pack-level tactical role and flank-slot coordinator" },
+    { "name": "AgentPlan", "task": "ActIndividual", "tier": 2, "note": "Tier 2: Individual combatant tactical decomposition" }
+  ],
+  "tasks": [
+    {
+      "name": "CoordinateHerd",
+      "params": ["squad", "target"],
+      "methods": [
+        {
+          "name": "FullPackEnvelopment",
+          "preconditions": [
+            { "op": "query", "relation": "AlertLevel", "args": ["$squad", "AlertCombat"] },
+            { "op": "query", "relation": "SquadMember", "args": ["$squad", "?vanguard"] },
+            { "op": "query", "relation": "WeaponReady", "args": ["$vanguard", "WeaponDrawn"] },
+            { "op": "query", "relation": "SquadMember", "args": ["$squad", "?flanker"] },
+            { "op": "guard", "expr": { "op": "ne", "args": ["$flanker", "$vanguard"] } }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "AssignVanguardBranch", "args": ["$squad", "$vanguard"] },
+            { "op": "task", "task": "AssignFlankerBranch", "args": ["$squad", "$flanker"] },
+            { "op": "task", "task": "AssignSupportRoles", "args": ["$squad", "$vanguard", "$flanker"] },
+            { "op": "task", "task": "SignalAlert", "args": ["$squad", "CueFlankCall", "AlertCombat"] }
+          ]
+        },
+        {
+          "name": "HoldLineWithLookout",
+          "preconditions": [
+            { "op": "query", "relation": "SquadMember", "args": ["$squad", "?vanguard"] }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "AssignVanguardBranch", "args": ["$squad", "$vanguard"] },
+            { "op": "task", "task": "AssignLookoutFallback", "args": ["$squad", "$vanguard"] },
+            { "op": "task", "task": "SignalAlert", "args": ["$squad", "CueBellWarn", "AlertSearch"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AssignVanguardBranch",
+      "params": ["squad", "vanguard"],
+      "repairable": true,
+      "subject_param": "vanguard",
+      "methods": [
+        {
+          "name": "CommitVanguardRole",
+          "subtasks": [
+            { "op": "task", "task": "AssignRole", "args": ["$squad", "$vanguard", "Vanguard"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AssignFlankerBranch",
+      "params": ["squad", "flanker"],
+      "repairable": true,
+      "subject_param": "flanker",
+      "methods": [
+        {
+          "name": "CommitClearFlankSlot",
+          "zone_var": "zone",
+          "preconditions": [
+            { "op": "query", "relation": "FlankSlot", "args": ["$squad", "?slot", "?zone", "SlotFree"] },
+            { "op": "query", "relation": "ZoneClear", "args": ["$zone"] }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "AssignRole", "args": ["$squad", "$flanker", "Flanker"] },
+            { "op": "task", "task": "ReserveFlankSlot", "args": ["$squad", "$slot", "$flanker"] }
+          ]
+        },
+        {
+          "name": "FallbackSuppressorWhenFlanksBlocked",
+          "subtasks": [
+            { "op": "task", "task": "AssignRole", "args": ["$squad", "$flanker", "Suppressor"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AssignSupportRoles",
+      "params": ["squad", "excludeA", "excludeB"],
+      "repairable": true,
+      "subject_param": "squad",
+      "methods": [
+        {
+          "name": "AssignSuppressorAndLookout",
+          "preconditions": [
+            { "op": "query", "relation": "SquadMember", "args": ["$squad", "?suppressor"] },
+            { "op": "guard", "expr": { "op": "ne", "args": ["$suppressor", "$excludeA"] } },
+            { "op": "guard", "expr": { "op": "ne", "args": ["$suppressor", "$excludeB"] } },
+            { "op": "query", "relation": "SquadMember", "args": ["$squad", "?lookout"] },
+            { "op": "guard", "expr": { "op": "ne", "args": ["$lookout", "$excludeA"] } },
+            { "op": "guard", "expr": { "op": "ne", "args": ["$lookout", "$excludeB"] } },
+            { "op": "guard", "expr": { "op": "ne", "args": ["$lookout", "$suppressor"] } }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "AssignRole", "args": ["$squad", "$suppressor", "Suppressor"] },
+            { "op": "task", "task": "AssignRole", "args": ["$squad", "$lookout", "Lookout"] }
+          ]
+        },
+        {
+          "name": "AssignSingleSuppressor",
+          "preconditions": [
+            { "op": "query", "relation": "SquadMember", "args": ["$squad", "?suppressor"] },
+            { "op": "guard", "expr": { "op": "ne", "args": ["$suppressor", "$excludeA"] } },
+            { "op": "guard", "expr": { "op": "ne", "args": ["$suppressor", "$excludeB"] } }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "AssignRole", "args": ["$squad", "$suppressor", "Suppressor"] }
+          ]
+        },
+        {
+          "name": "NoExtraSupportMembers",
+          "subtasks": []
+        }
+      ]
+    },
+    {
+      "name": "AssignLookoutFallback",
+      "params": ["squad", "excludeA"],
+      "methods": [
+        {
+          "name": "PickLookout",
+          "preconditions": [
+            { "op": "query", "relation": "SquadMember", "args": ["$squad", "?lookout"] },
+            { "op": "guard", "expr": { "op": "ne", "args": ["$lookout", "$excludeA"] } }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "AssignRole", "args": ["$squad", "$lookout", "Lookout"] }
+          ]
+        },
+        {
+          "name": "SoloVanguard",
+          "subtasks": []
+        }
+      ]
+    },
+    {
+      "name": "ActIndividual",
+      "params": ["agent", "squad", "stamina"],
+      "repairable": false,
+      "subject_param": "agent",
+      "methods": [
+        {
+          "name": "FlankerTactic",
+          "preconditions": [
+            { "op": "query", "relation": "HasRole", "args": ["$agent", "Flanker"] }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "ExecuteFlankManeuver", "args": ["$agent", "$squad", "$stamina"] }
+          ]
+        },
+        {
+          "name": "VanguardTactic",
+          "preconditions": [
+            { "op": "query", "relation": "HasRole", "args": ["$agent", "Vanguard"] }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "ExecuteVanguardEngagement", "args": ["$agent", "$squad", "$stamina"] }
+          ]
+        },
+        {
+          "name": "SuppressorTactic",
+          "zone_var": "zone",
+          "preconditions": [
+            { "op": "query", "relation": "HasRole", "args": ["$agent", "Suppressor"] },
+            { "op": "query", "relation": "ThreatNear", "args": ["$agent", "?target", "*"] },
+            { "op": "query", "relation": "CoverNode", "args": ["?cover", "?zone", "CoverOpen"] }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "MoveToCover", "args": ["$agent", "$cover", 1] },
+            { "op": "task", "task": "TelegraphStrike", "args": ["$agent", "$target", 50] },
+            { "op": "task", "task": "ScanSector", "args": ["$agent", "$zone", "CueBellWarn"] }
+          ]
+        },
+        {
+          "name": "LookoutTactic",
+          "zone_var": "zone",
+          "preconditions": [
+            { "op": "query", "relation": "HasRole", "args": ["$agent", "Lookout"] },
+            { "op": "query", "relation": "CoverNode", "args": ["?cover", "?zone", "CoverOpen"] }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "MoveToCover", "args": ["$agent", "$cover", 0] },
+            { "op": "task", "task": "ScanSector", "args": ["$agent", "$zone", "CueBellWarn"] }
+          ]
+        },
+        {
+          "name": "EmergencyRetreatFallback",
+          "zone_var": "zone",
+          "preconditions": [
+            { "op": "query", "relation": "CoverNode", "args": ["?cover", "?zone", "CoverOpen"] }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "RetreatToCover", "args": ["$agent", "$cover", 0] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ExecuteFlankManeuver",
+      "params": ["agent", "squad", "stamina"],
+      "repairable": true,
+      "subject_param": "agent",
+      "methods": [
+        {
+          "name": "FlankViaCoverAndStrike",
+          "zone_var": "zone",
+          "preconditions": [
+            { "op": "guard", "expr": { "op": "ge", "args": ["$stamina", 40] } },
+            { "op": "query", "relation": "FlankSlot", "args": ["$squad", "?slot", "?zone", "SlotFree"] },
+            { "op": "query", "relation": "SlotCoverLink", "args": ["$slot", "?cover"] },
+            { "op": "query", "relation": "CoverNode", "args": ["$cover", "$zone", "CoverOpen"] }
+          ],
+          "let": {
+            "nextStamina": { "op": "sub_sat", "args": ["$stamina", 25] }
+          },
+          "subtasks": [
+            { "op": "task", "task": "MoveToCover", "args": ["$agent", "$cover", 1] },
+            { "op": "task", "task": "CommitFlankApproach", "args": ["$agent", "$slot", "$zone", "$nextStamina"] }
+          ]
+        },
+        {
+          "name": "FallbackCoverReposition",
+          "zone_var": "zone",
+          "preconditions": [
+            { "op": "query", "relation": "CoverNode", "args": ["?cover", "?zone", "CoverOpen"] },
+            { "op": "query", "relation": "ZoneClear", "args": ["$zone"] }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "MoveToCover", "args": ["$agent", "$cover", 1] },
+            { "op": "task", "task": "ScanSector", "args": ["$agent", "$zone", "CueBellWarn"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CommitFlankApproach",
+      "params": ["agent", "slot", "zone", "stamina"],
+      "methods": [
+        {
+          "name": "PressIntoClearZone",
+          "zone_var": "zone",
+          "preconditions": [
+            { "op": "query", "relation": "ZoneClear", "args": ["$zone"] },
+            { "op": "query", "relation": "ThreatNear", "args": ["$agent", "?target", "BandMid"] },
+            { "op": "guard", "expr": { "op": "ge", "args": ["$stamina", 15] } }
+          ],
+          "let": {
+            "finalStamina": { "op": "sub_sat", "args": ["$stamina", 15] }
+          },
+          "subtasks": [
+            { "op": "task", "task": "MoveToSlot", "args": ["$agent", "$slot", 2] },
+            { "op": "task", "task": "TelegraphStrike", "args": ["$agent", "$target", 80] },
+            { "op": "task", "task": "ExecuteStrike", "args": ["$agent", "$target", "$finalStamina"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ExecuteVanguardEngagement",
+      "params": ["agent", "squad", "stamina"],
+      "utility_ordered": true,
+      "repairable": true,
+      "subject_param": "agent",
+      "methods": [
+        {
+          "name": "PressCloseAttack",
+          "utility": {
+            "base": 50.0,
+            "hysteresis": 15.0,
+            "terms": [
+              { "weight": 45.0, "feature": "stamina_ratio" },
+              { "weight": -30.0, "feature": "threat_pressure" },
+              { "weight": 15.0, "feature": "role_affinity", "symbol": "Vanguard" }
+            ]
+          },
+          "preconditions": [
+            { "op": "query", "relation": "ThreatNear", "args": ["$agent", "?target", "BandClose"] },
+            { "op": "query", "relation": "WeaponReady", "args": ["$agent", "WeaponDrawn"] },
+            { "op": "guard", "expr": { "op": "ge", "args": ["$stamina", 30] } }
+          ],
+          "let": {
+            "afterStrike": { "op": "sub_sat", "args": ["$stamina", 30] }
+          },
+          "subtasks": [
+            { "op": "task", "task": "TelegraphStrike", "args": ["$agent", "$target", 100] },
+            { "op": "task", "task": "ExecuteStrike", "args": ["$agent", "$target", "$afterStrike"] }
+          ]
+        },
+        {
+          "name": "ParryHoldClose",
+          "utility": {
+            "base": 35.0,
+            "hysteresis": 15.0,
+            "terms": [
+              { "weight": 60.0, "feature": "threat_pressure" },
+              { "weight": 20.0, "feature": "fatigue" },
+              { "weight": 10.0, "feature": "spacing_crowding" }
+            ]
+          },
+          "preconditions": [
+            { "op": "query", "relation": "ThreatNear", "args": ["$agent", "?target", "BandClose"] },
+            { "op": "query", "relation": "WeaponReady", "args": ["$agent", "WeaponParryReady"] }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "EnterParryGuard", "args": ["$agent", "$target", 100] },
+            { "op": "task", "task": "ScanSector", "args": ["$agent", 0, "CueParryRing"] }
+          ]
+        },
+        {
+          "name": "AdvanceToEngagement",
+          "utility": {
+            "base": 40.0,
+            "hysteresis": 10.0,
+            "terms": [
+              { "weight": 25.0, "feature": "stamina_ratio" },
+              { "weight": -15.0, "feature": "spacing_crowding" }
+            ]
+          },
+          "preconditions": [
+            { "op": "query", "relation": "ThreatNear", "args": ["$agent", "?target", "BandMid"] },
+            { "op": "guard", "expr": { "op": "ge", "args": ["$stamina", 20] } }
+          ],
+          "subtasks": [
+            { "op": "task", "task": "MoveToSlot", "args": ["$agent", "$target", 2] },
+            { "op": "task", "task": "TelegraphStrike", "args": ["$agent", "$target", 60] }
+          ]
+        },
+        {
+          "name": "VanguardRetreatWhenExhausted",
+          "zone_var": "zone",
+          "utility": {
+            "base": 15.0,
+            "hysteresis": 12.0,
+            "terms": [
+              { "weight": 75.0, "feature": "fatigue" },
+              { "weight": 25.0, "feature": "threat_pressure" }
+            ]
+          },
+          "preconditions": [
+            { "op": "query", "relation": "CoverNode", "args": ["?cover", "?zone", "CoverOpen"] }
+          ],
+          "let": {
+            "afterRetreat": { "op": "sub_sat", "args": ["$stamina", 10] }
+          },
+          "subtasks": [
+            { "op": "task", "task": "RetreatToCover", "args": ["$agent", "$cover", "$afterRetreat"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

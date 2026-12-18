@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "transport": {
+    "min_rto_ms": 15.0,
+    "initial_rtt_ms": 35.0,
+    "pacing_gain": 1.35
+  },
+  "quantization": {
+    "pos_bits": 20,
+    "vel_bits": 14,
+    "quat_comp_bits": 12,
+    "pos_delta_eps_m": 0.0025
+  },
+  "replication": {
+    "max_entities": 2048,
+    "baseline_history_ticks": 32,
+    "bandwidth_budget_bytes_per_tick": 2048
+  },
+  "lag_compensation": {
+    "max_tracked_entities": 64,
+    "history_ring_ticks": 128,
+    "max_rewind_ms": 200.0,
+    "server_tick_rate_hz": 120.0
+  }
+}

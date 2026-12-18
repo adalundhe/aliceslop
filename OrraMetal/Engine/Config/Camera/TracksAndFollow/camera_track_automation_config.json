@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "enabled_by_default": true,
+  "capacities": {
+    "max_lanes": 64,
+    "max_keyframes_per_lane": 256,
+    "max_spatial_volumes": 64,
+    "max_track_markers": 128,
+    "max_trigger_rules": 64,
+    "max_active_trigger_actions": 32,
+    "max_effect_bindings": 64,
+    "cue_queue_capacity": 128
+  },
+  "focus_servo": {
+    "enable_servo_dynamics": true,
+    "barrel_total_sweep_deg": 270.0,
+    "barrel_min_diopter": 0.0,
+    "barrel_max_diopter": 4.0,
+    "max_gear_velocity_deg_per_sec": 360.0,
+    "max_gear_accel_deg_per_sec2": 1800.0,
+    "gear_backlash_deg": 0.35,
+    "focus_breathing_coeff": 0.0,
+    "compensate_focus_breathing": false
+  },
+  "autofocus": {
+    "predictive_lead_sec": 0.06,
+    "occlusion_grace_hold_sec": 0.25,
+    "occlusion_depth_jump_threshold_m": 1.0,
+    "spline_handoff_duration_sec": 0.45,
+    "tracking_omega": 16.0
+  },
+  "scheimpflug": {
+    "max_tilt_deg": 25.0,
+    "max_swing_deg": 25.0,
+    "min_determinant": 0.0000001
+  },
+  "dolly_zoom": {
+    "min_focal_length_mm": 12.0,
+    "max_focal_length_mm": 600.0
+  },
+  "exposure_lock": {
+    "default_optical_transmission": 0.92,
+    "default_frame_rate_fps": 24.0,
+    "min_iso": 50.0,
+    "max_iso": 102400.0,
+    "min_nd_stops": 0.0,
+    "max_nd_stops": 10.0,
+    "min_shutter_angle_deg": 11.25,
+    "max_shutter_angle_deg": 360.0,
+    "priority_chain": [
+      "iso",
+      "variable_nd",
+      "shutter_angle"
+    ]
+  },
+  "spatial_volumes": {
+    "default_feather_margin_cm": 150.0,
+    "activation_epsilon": 0.0001,
+    "default_corridor_samples": 24
+  },
+  "temporal": {
+    "default_bpm": 120.0,
+    "default_time_of_day_hours": 12.0
+  }
+}

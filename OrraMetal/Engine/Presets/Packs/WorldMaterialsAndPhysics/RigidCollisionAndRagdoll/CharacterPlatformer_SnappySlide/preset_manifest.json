@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/RigidCollisionAndRagdoll/CharacterPlatformer_SnappySlide",
+  "category": "Packs",
+  "domain": "RigidCollisionAndRagdoll",
+  "title": "Snappy Action-Platformer Collide-and-Slide Controller",
+  "summary": "Silky snag-free character capsule traversal over curbs, stairs, and steep roofs: 12 collide-and-slide iterations, tight 1.5 mm skin width, forgiving 54 deg walkable slope, tall 36 cm auto step-up, crisp 38 cm step-down snap, acute crease handling, and ultra-responsive 36/s Terrain IK foot snap.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "physics",
+    "character-controller",
+    "platformer",
+    "slide",
+    "stairs",
+    "parkour",
+    "ik"
+  ],
+  "overridden_modules": [
+    "Physics/Collision/Frontier/screw_ccd_and_scene_queries_config.json",
+    "Physics/IK/terrain_ik_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (12 slide sweeps & 96 query hits per character step)",
+    "gpu_impact": "negligible",
+    "memory_impact": "negligible",
+    "notes": "Eliminates snagging on stair nosings and beveled doorways in fast parkour and melee combat."
+  }
+}

@@ -1,11 +1,12 @@
-#include "Observe.hpp"
-#include "Combat.hpp"
-#include "Combat/GuardLoad.hpp"
-#include "EncounterContact.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/Combat/Combat.hpp"
+#include "Game/Combat/GuardLoad.hpp"
+#include "Game/Combat/EncounterContact.hpp"
+#include "Game/Characters/Nell/RigComponents.hpp"
 #include <fstream>
 #include <cstdio>
 #include <source_location>
-#include "MountEntry.inl"
+#include "tests/MountEntry.inl"
 
 using namespace orra;
 using namespace orra::impact;
@@ -27,6 +28,7 @@ Receiver body( bool guarded ) {
 	Receiver r{};
 	for ( auto& m : r.frame )
 		m = matrix_identity_float4x4;
+	r.carried = matrix_identity_float4x4;
 	if ( guarded )
 		r.gloves.body.put( applause::Receipt::Edging, V3{ 18, 0, 114 }, 3.5f, anatomy::Carried );
 	r.gloves.body.put( applause::Receipt::Trunk, V3{ 0, 0, 114 }, 7.f, anatomy::Thorax );
@@ -47,7 +49,7 @@ void step( Exchange& x, const Receiver& r, const combat::Cover& cover = open, V3
 	gatherFlights( x, r, cover, at );
 	x.finishFlights();
 }
-#include "GuardRecovery.inl"
+#include "tests/GuardRecovery.inl"
 void authority() {
 	const Shape moving{ impact::Object::Stone, Action::Strike, 2, { 3, 3 } };
 	const Part iron{ Medium::Iron, 10 };
@@ -150,6 +152,7 @@ void handclaspReceipts() {
 			Receiver r{};
 			for ( auto& m : r.frame )
 				m = matrix_identity_float4x4;
+			r.carried = matrix_identity_float4x4;
 			auto& arm = r.gloves.body;
 			using B = applause::Receipt;
 			const V3 a{ -7.2f, -20.84f, 108.6f }, b{ 11.18f, -7.4f, 108.2f };
@@ -275,8 +278,8 @@ void defenses() {
 							   !event.response.effective() && !event.response.outcome.lost &&
 							   simd_all( event.response.transfer.impulseNs == load.impulseNs ) &&
 							   event.surface == anatomy::tissue( load.site ).surface );
-						check( load.serial == x.intercept().reply.serial() && load.fraction == x.intercept().fraction &&
-                               load.site == anatomy::Carried &&
+						check( load.serial == x.intercept().reply.serial() &&
+							   load.fraction == x.intercept().fraction && load.site == anatomy::Carried &&
 							   simd_length( load.impulseNs ) > 0 );
 						check( x.intercept().confirmed( 61 ) && !x.intercept().confirmed( 78 ) &&
 							   state.confirm( x.intercept().reply ) && !state.confirm( x.intercept().reply ) );
@@ -888,6 +891,7 @@ void ownerOrder( const City& city, const Cast& cast ) {
 	const auto owner = world.create();
 	check( world.bind( nell, owner ) );
 	attachContact( world, owner, nell );
+	attachPerformance( world, owner );
 	auto r = body( true );
 	r.parryTarget = 61;
 	const auto send = [&]( Rig& rig, const Perception& cue ) {
@@ -953,6 +957,7 @@ void integration() {
 	auto address = world.create();
 	check( world.bind( nell, address ) );
 	attachContact( world, address, nell );
+	attachPerformance( world, address );
 	game.step( SimulationTick, V3{}, r, nullptr, &city, &open, &world );
 	check( game.release( effect( Hex ) ) );
 	game.step( SimulationTick, V3{}, r, nullptr, &city, &open, &world );
@@ -965,6 +970,7 @@ void integration() {
 	auto replacement = world.create();
 	check( world.bind( nell, replacement ) );
 	attachContact( world, replacement, nell );
+	attachPerformance( world, replacement );
 	Rig fresh;
 	fresh.stepTick( V2{}, false, city, cast, false, false, cue, false, {}, &world );
 	check( !fresh.injuries().active() && fresh.injuryEvents().empty() );

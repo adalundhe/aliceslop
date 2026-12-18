@@ -1,6 +1,6 @@
 // Measure the actual closed blades by edge adjacency. No dependence on
 // the order of their indices or on the plant construction helpers.
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "max_pages": 65536,
+  "vram_budget_bytes": 134217728,
+  "io_bytes_per_frame": 16777216,
+  "max_page_loads_per_frame": 64,
+  "max_page_evictions_per_frame": 128,
+  "linear_lead_sec": 0.45,
+  "angular_lead_sec": 0.25,
+  "guard_band_angle_deg": 6.0,
+  "back_shell_radius_cm": 3500.0,
+  "load_priority_threshold": 0.85,
+  "evict_priority_threshold": 0.45,
+  "min_residency_frames": 24,
+  "prefetch_error_ratio": 0.65,
+  "telephoto_error_boost": 1.5,
+  "occluded_priority_scale": 0.15,
+  "enable_parent_dependency_chain": true,
+  "enable_placement_heap_backing": true
+}

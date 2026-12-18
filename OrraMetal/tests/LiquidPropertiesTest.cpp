@@ -1,9 +1,9 @@
-#include "Physics/LiquidProperties.hpp"
+#include "Engine/Physics/Thermo/LiquidProperties.hpp"
 #include <cstdio>
 #include <array>
 #include <stdexcept>
-using namespace orra::physics::liquids;
-namespace material = orra::resources::LiquidMaterial;
+using namespace engine::physics::thermo;
+namespace material = engine::physics::thermo::catalog;
 namespace {
 void require( bool condition, const char* message ) {
 	if ( !condition )

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "quadrature_bins": 64,
+  "seed_lut_dim": 32,
+  "default_multi_bounce_count": 6
+}

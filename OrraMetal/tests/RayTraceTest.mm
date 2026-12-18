@@ -1,8 +1,10 @@
 // Headless. Compile the production traversal with two small consumers.
 // No frame renderer, window, user state or gameplay timing is involved.
 #import <Foundation/Foundation.h>
-#include "Lighting/Rays/StreetRays.hpp"
-#include "Environment/HungIron.hpp"
+#include "Game/Runtime/MetalPipelines.hpp"
+#include "Game/Runtime/ProjectConfig.hpp"
+#include "Game/Lighting/Rays/StreetRays.hpp"
+#include "Game/Environment/HungIron.hpp"
 #include <cstdio>
 
 namespace {
@@ -52,9 +54,17 @@ kernel void rayRead(ORRA_RAY_ARGUMENTS,constant Request* requests[[buffer(0)]],
         r.direction.w=leg.y;
     }
     OrraRayHit h=orraTrace(ORRA_RAY_SCENE,r.eye.xyz,r.direction.xyz,r.eye.w,r.direction.w,r.interfaceZ.x);
+    // Exercise the same hardware blocker specialization as the directional light.
+    // Only the unmodified static fixture is meaningful for this comparison.
+    bool blocked = false;
+    if(r.interfaceZ.w > 0.f && orraRaysEnabled){
+        float3 d=normalize(r.direction.xyz);
+        if(orraHardwareRays)blocked=engine::render::rays::occluded(orraStructures,r.eye.xyz,d,r.eye.w,r.direction.w);
+        else blocked=engine::render::rays::closest(orraDistrict.parcels,orraDistrict.count,r.eye.xyz,d,r.eye.w,r.direction.w).hit;
+    }
     output[i]={float4(h.position,h.distanceCm),float4(h.normal,h.front?1.f:0.f),
                float4(h.geometric,h.roughness),float4(h.base,float(h.material)),
-               float4(h.emission,float(h.emitter)),float4(h.uv,h.valid?1.f:0.f,0.f)};
+               float4(h.emission,float(h.emitter)),float4(h.uv,h.valid?1.f:0.f,blocked?1.f:0.f)};
 }
 vertex float4 rayTriangle(uint id[[vertex_id]]) {
     return float4(id==1?3:-1,id==2?3:-1,0,1);
@@ -75,6 +85,11 @@ id<MTLLibrary> programs( id<MTLDevice> gpu, NSString* path ) {
 	NSError* error = nil;
 	auto source = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:&error];
 	check( source != nil, "Reading StreetRays.metal ", error );
+	auto scene = [NSString stringWithContentsOfFile:@"OrraMetal/Engine/Render/Rays/SceneRay.metal"
+										   encoding:NSUTF8StringEncoding
+											  error:&error];
+	check( scene != nil, "Reading SceneRay.metal ", error );
+	source = [[scene stringByAppendingString:@"\n"] stringByAppendingString:source];
 	auto options = [MTLCompileOptions new];
 	options.mathMode = MTLMathModeSafe;
 	options.mathFloatingPointFunctions = MTLMathFloatingPointFunctionsFast;
@@ -84,26 +99,17 @@ id<MTLLibrary> programs( id<MTLDevice> gpu, NSString* path ) {
 	return library;
 }
 
-Probe pipeline( id<MTLDevice> gpu, id<MTLLibrary> library, RayMode mode ) {
+using Pipelines = ::game::orra::runtime::MetalPipelines;
+Probe pipeline( id<MTLDevice> gpu, Pipelines& shaders, RayMode mode ) {
 	Probe p;
 	const bool fragment = mode != RayMode::Hardware || gpu.supportsRaytracingFromRender;
 	p.rays.configure( gpu, mode, fragment );
-	auto values = [MTLFunctionConstantValues new];
+	Pipelines::Constants values;
 	p.rays.constants( values );
-	NSError* error = nil;
-	auto function = [library newFunctionWithName:@"rayRead" constantValues:values error:&error];
-	check( function != nil, "Specializing compute ", error );
-	p.compute = [gpu newComputePipelineStateWithFunction:function error:&error];
-	check( p.compute != nil, "Ray compute ", error );
-	if ( fragment ) {
-		auto layout = [MTLRenderPipelineDescriptor new];
-		layout.vertexFunction = [library newFunctionWithName:@"rayTriangle"];
-		layout.fragmentFunction = [library newFunctionWithName:@"rayPixel" constantValues:values error:&error];
-		check( layout.fragmentFunction != nil, "Specializing fragment ", error );
-		layout.colorAttachments[0].pixelFormat = MTLPixelFormatRGBA32Float;
-		p.render = [gpu newRenderPipelineStateWithDescriptor:layout error:&error];
-		check( p.render != nil, "Ray fragment ", error );
-	}
+	p.compute = shaders.compute( @"rayRead", values );
+	if ( fragment )
+		p.render = shaders.render( @"rayTriangle", @"rayPixel", { MTLPixelFormatRGBA32Float }, false,
+								   Pipelines::FibrePass::None, 1, {}, values );
 	return p;
 }
 
@@ -264,6 +270,17 @@ std::vector<Result> traceFixture( id<MTLCommandQueue> queue, Probe p, Streets st
 	auto otherQueue = [queue.device newCommandQueue];
 	reject( [&] { r.stream( otherQueue, cells, V3{}, streets ); } );
 	auto hits = run( queue, p, requests );
+	// Send the farther face first and the nearer face second. A surface
+	// query must report the nearer material, even if either can shadow it.
+	std::array<Request, 6> stacked{};
+	std::copy_n( requests, stacked.size(), stacked.begin() );
+	for ( auto& request : stacked )
+		request.interfaceZ.w = 1.f;
+	const auto shadows = run( queue, p, stacked );
+	for ( size_t i = 0; i < stacked.size(); ++i ) {
+		check( shadows[i].uv.w == ( hits[i].valid() ? 1.f : 0.f ), "Sun blocker vs closest face" );
+		check( simd_distance( shadows[i].position, hits[i].position ) < .0001f, "Blocker changed nearest" );
+	}
 	const Result& first = hits.at( 0 );
 	check( first.valid() && first.normal.w == 1.f && first.base.w == 45.f, "Closest panel and front face" );
 	check( simd_distance( first.position, V4{ 2, 3, 10, 20 } ) < .0001f, "Point and range" );
@@ -456,7 +473,7 @@ std::vector<Result> filmTrace( id<MTLCommandQueue> queue, Probe probe ) {
 	}
 	return result;
 }
-#include "MotionTrace.inl"
+#include "tests/MotionTrace.inl"
 void cityTrace( id<MTLCommandQueue> queue, Probe software, Probe hardware ) {
 	City city;
 	Streets streets{};
@@ -603,9 +620,13 @@ int main() {
 			auto gpu = MTLCreateSystemDefaultDevice();
 			check( gpu != nil, "Missing Metal device" );
 			auto queue = [gpu newCommandQueue];
-			auto lib = programs( gpu, @"OrraMetal/Lighting/Rays/StreetRays.metal" );
-			auto sw = pipeline( gpu, lib, RayMode::Software );
-			auto off = pipeline( gpu, lib, RayMode::Off );
+			auto lib = programs( gpu, @"OrraMetal/Game/Lighting/Rays/StreetRays.metal" );
+			auto registry = ::game::orra::runtime::projectRegistry();
+			const auto* config = ::engine::core::requireConfigOrThrow(
+				::engine::streaming::ShaderStreamerConfig::loadDefaultConfig( *registry ) );
+			Pipelines shaders( gpu, lib, *config, "StreetRays" );
+			auto sw = pipeline( gpu, shaders, RayMode::Software );
+			auto off = pipeline( gpu, shaders, RayMode::Off );
 			Probe hw;
 			Streets batch{};
 			batch[0] = upload( gpu, panel( 43 ) );
@@ -619,7 +640,7 @@ int main() {
 			auto hits = traceFixture( queue, sw, batch );
 			auto poses = movingFixtures( queue, sw, sw );
 			if ( StreetRays::supportsHardware( gpu, false ) ) {
-				hw = pipeline( gpu, lib, RayMode::Hardware );
+				hw = pipeline( gpu, shaders, RayMode::Hardware );
 				compare( hits, traceFixture( queue, hw, batch ) );
 				compare( tide, waterTrace( queue, hw ) );
 				compare( films, filmTrace( queue, hw ) );

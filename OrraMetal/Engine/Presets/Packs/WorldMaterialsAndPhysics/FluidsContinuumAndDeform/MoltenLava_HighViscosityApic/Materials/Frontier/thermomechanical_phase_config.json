@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "blackbody_radiance_scale": 5.5,
+  "incandescence_min_k": 650.0
+}

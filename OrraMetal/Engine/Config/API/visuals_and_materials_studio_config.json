@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "default_width": 3840,
+  "default_height": 2160,
+  "default_tonemapper": "agx",
+  "default_display_target": "apple_xdr_1600nit",
+  "default_edr_headroom": 4.0,
+  "default_latitude_deg": 51.5,
+  "default_day_of_year": 172.0,
+  "default_solar_hour": 16.5,
+  "default_camera_focal_mm": 50.0,
+  "default_camera_fstop": 2.0,
+  "allow_unbounded_materials": true,
+  "initial_material_reserve": 512,
+  "enable_exotic_materials": false,
+  "enable_inverse_brdf_fitter": false,
+  "enable_procedural_microstructure": false,
+  "enable_stratified_interior": false,
+  "enable_area_ies_gobo_lights": false
+}

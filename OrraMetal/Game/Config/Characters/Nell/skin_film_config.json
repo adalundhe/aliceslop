@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "fold_smooth_min": 0.19,
+  "fold_smooth_max": 1.24,
+  "pore_rate_face": 10.2,
+  "pore_rate_digit": 11.7,
+  "pore_rate_witness": 8.45,
+  "pore_rate_cere": 6.1,
+  "cap_rate_human": 4.76,
+  "cap_rate_other": 2.94,
+  "cap_radius": 0.211,
+  "deposit_cap_face": 0.27,
+  "deposit_cap_human": 0.22,
+  "deposit_cap_other": 0.78,
+  "wet_darken_rgb": [
+    0.19,
+    0.22,
+    0.24
+  ],
+  "deposit_darken_rgb": [
+    0.85,
+    0.881,
+    0.912
+  ],
+  "roughness_min": 0.173,
+  "roughness_max": 0.924,
+  "wet_coat_base": 0.65,
+  "wet_coat_drop_gain": 0.18,
+  "wet_width_base": 0.187,
+  "wet_width_drop_shift": 0.045,
+  "grit_scatter_loss": 0.19
+}

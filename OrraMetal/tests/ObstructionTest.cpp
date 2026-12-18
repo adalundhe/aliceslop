@@ -1,4 +1,4 @@
-#include "Physics/Obstruction.hpp"
+#include "Game/Physics/Obstruction.hpp"
 #include <cstdio>
 
 namespace {

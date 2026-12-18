@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "mount": {
+    "default_mount": "pursuit_arm"
+  },
+  "scheimpflug": {
+    "focal_length_mm": 40.0,
+    "aperture_fstop": 2.0,
+    "sensor_width_mm": 24.89,
+    "sensor_height_mm": 18.66,
+    "tilt_deg": 0.0,
+    "swing_deg": 0.0
+  },
+  "framing_and_assist": {
+    "default_aspect_matte": "scope_2_39",
+    "default_dp_overlay": "off"
+  }
+}

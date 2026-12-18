@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/CinemaCameraFrontier/Hoytema_Scheimpflug_BleachBypass",
+  "category": "Subsystems/CinemaCameraFrontier",
+  "title": "Hoytema Large-Format — Scheimpflug Tilt-Shift & Push+1 Bleach Bypass",
+  "summary": "Heavy 18kg shoulder-mounted 65mm/70mm rig combining a -5.1 deg Scheimpflug tilted focal plane (tack-sharp foreground ground to horizon), +1 stop push-processed Kodak 5219, and 65% ENR silver-retention bleach bypass on 2383 print.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "cinema-frontier",
+    "scheimpflug",
+    "bleach-bypass",
+    "silver-retention",
+    "push-process",
+    "heavy-shoulder"
+  ],
+  "target_hardware": "Apple Silicon (M1-M5 Max / Metal 3.1+)",
+  "memory_budget_note": "~6.0 MiB private 4K working MTLHeap (>= 25x less VRAM than UE 5.9)",
+  "frame_budget_note": "< 0.45 ms p50 combined 4K pass on Apple M5 Max",
+  "overridden_modules": [
+    "Camera/CinemaFrontier/multi_element_lens_optics_config.json",
+    "Camera/CinemaFrontier/cinema_sensor_and_print_config.json",
+    "Camera/CinemaFrontier/cinema_rig_and_motion_control_config.json"
+  ]
+}

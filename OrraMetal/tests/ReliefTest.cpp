@@ -1,4 +1,4 @@
-#include "Environment/StormRelief.hpp"
+#include "Game/Environment/StormRelief.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

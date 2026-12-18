@@ -1,0 +1,5 @@
+{
+  "kind": "show.rule",
+  "name": "Shake",
+  "values": {"actionType": "ParamEnvelope", "targetParam": "CameraHandheldTrauma01", "targetValue": 0.8, "attackSec": 0.1, "holdSec": 0.3, "releaseSec": 0.6}
+}

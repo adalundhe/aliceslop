@@ -1,0 +1,552 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/Planetary/planetary_and_living_ecology_config.schema.json",
+  "title": "PlanetaryAndLivingEcologyConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/Planetary/planetary_and_living_ecology_config.json (source: OrraMetal/Engine/World/Planetary/PlanetaryAndLivingEcology.hpp:142)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ecology",
+    "enabled",
+    "fixed_step_sec",
+    "large_world",
+    "max_substeps_per_tick",
+    "planet",
+    "publish_to_physical_field_bus",
+    "schema_version",
+    "strict_zero_alloc_steady_state",
+    "weather"
+  ],
+  "properties": {
+    "ecology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ash_decay_rate_per_year",
+        "ash_fertilization_boost",
+        "canopy_maturation_rate_per_year",
+        "climax_canopy_threshold",
+        "ecology_days_per_sim_sec",
+        "evapotranspiration_mm_per_day",
+        "max_pollinator_per_km2",
+        "max_prey_per_km2",
+        "max_scavenger_per_km2",
+        "migration_diffusion_rate_per_year",
+        "pioneer_biomass_threshold",
+        "pollinator_growth_boost",
+        "pollinator_growth_rate_per_year",
+        "pollinator_mortality_per_year",
+        "predator_attack_rate",
+        "predator_conversion_efficiency",
+        "predator_crowding_coeff",
+        "predator_handling_time_years",
+        "predator_mortality_per_year",
+        "prey_growth_rate_per_year",
+        "riparian_moisture_coupling",
+        "scavenger_growth_rate_per_year",
+        "scavenger_mortality_per_year",
+        "shrub_canopy_threshold",
+        "soil_drainage_rate_per_day",
+        "soil_field_capacity_m",
+        "soil_infiltration_rate_per_day",
+        "vegetation_growth_rate_per_year",
+        "young_forest_canopy_threshold"
+      ],
+      "properties": {
+        "ash_decay_rate_per_year": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10.0,
+          "default": 0.4
+        },
+        "ash_fertilization_boost": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 5.0,
+          "default": 0.45
+        },
+        "canopy_maturation_rate_per_year": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 10.0,
+          "default": 0.14
+        },
+        "climax_canopy_threshold": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 0.99,
+          "default": 0.72
+        },
+        "ecology_days_per_sim_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 365.0,
+          "default": 1.1574074e-05
+        },
+        "evapotranspiration_mm_per_day": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 50.0,
+          "default": 3.5
+        },
+        "max_pollinator_per_km2": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 50000.0,
+          "default": 200.0
+        },
+        "max_prey_per_km2": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 10000.0,
+          "default": 120.0
+        },
+        "max_scavenger_per_km2": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 5000.0,
+          "default": 35.0
+        },
+        "migration_diffusion_rate_per_year": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 20.0,
+          "default": 0.35
+        },
+        "pioneer_biomass_threshold": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.9,
+          "default": 0.08
+        },
+        "pollinator_growth_boost": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.25
+        },
+        "pollinator_growth_rate_per_year": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20.0,
+          "default": 1.8
+        },
+        "pollinator_mortality_per_year": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10.0,
+          "default": 0.4
+        },
+        "predator_attack_rate": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 5.0,
+          "default": 0.035
+        },
+        "predator_conversion_efficiency": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.0,
+          "default": 0.28
+        },
+        "predator_crowding_coeff": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.006
+        },
+        "predator_handling_time_years": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 5.0,
+          "default": 0.04
+        },
+        "predator_mortality_per_year": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10.0,
+          "default": 0.45
+        },
+        "prey_growth_rate_per_year": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20.0,
+          "default": 1.4
+        },
+        "riparian_moisture_coupling": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.15
+        },
+        "scavenger_growth_rate_per_year": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20.0,
+          "default": 0.9
+        },
+        "scavenger_mortality_per_year": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10.0,
+          "default": 0.35
+        },
+        "shrub_canopy_threshold": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.9,
+          "default": 0.15
+        },
+        "soil_drainage_rate_per_day": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.015
+        },
+        "soil_field_capacity_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 5.0,
+          "default": 0.35
+        },
+        "soil_infiltration_rate_per_day": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 50.0,
+          "default": 1.2
+        },
+        "vegetation_growth_rate_per_year": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20.0,
+          "default": 0.55
+        },
+        "young_forest_canopy_threshold": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.95,
+          "default": 0.45
+        }
+      }
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "fixed_step_sec": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 3600.0,
+      "default": 60.0
+    },
+    "large_world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_supported_extent_m",
+        "rebase_threshold_m",
+        "sector_size_m"
+      ],
+      "properties": {
+        "max_supported_extent_m": {
+          "type": "number",
+          "minimum": 1000.0,
+          "maximum": 1000000000000000.0,
+          "default": 1000000000000.0
+        },
+        "rebase_threshold_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000000000.0,
+          "default": 2048.0
+        },
+        "sector_size_m": {
+          "type": "number",
+          "minimum": 16.0,
+          "maximum": 1000000000.0,
+          "default": 4096.0
+        }
+      }
+    },
+    "max_substeps_per_tick": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 16
+    },
+    "planet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "angular_velocity_rad_s",
+        "atmosphere_cutoff_alt_m",
+        "atmospheric_transmittance",
+        "axial_tilt_deg",
+        "equatorial_radius_m",
+        "exosphere_scale_height_m",
+        "exosphere_temp_k",
+        "flattening",
+        "gravitational_parameter_m3_s2",
+        "orbital_substep_sec",
+        "orbital_year_days",
+        "sea_level_pressure_pa",
+        "sea_level_temp_k",
+        "solar_constant_wm2",
+        "sutton_graves_coeff",
+        "vernal_equinox_day"
+      ],
+      "properties": {
+        "angular_velocity_rad_s": {
+          "type": "number",
+          "minimum": -0.01,
+          "maximum": 0.01,
+          "default": 7.292115e-05
+        },
+        "atmosphere_cutoff_alt_m": {
+          "type": "number",
+          "minimum": 50000.0,
+          "maximum": 10000000.0,
+          "default": 1000000.0
+        },
+        "atmospheric_transmittance": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.76
+        },
+        "axial_tilt_deg": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 89.9,
+          "default": 23.4393
+        },
+        "equatorial_radius_m": {
+          "type": "number",
+          "minimum": 1000.0,
+          "maximum": 10000000000.0,
+          "default": 6378137.0
+        },
+        "exosphere_scale_height_m": {
+          "type": "number",
+          "minimum": 1000.0,
+          "maximum": 500000.0,
+          "default": 60000.0
+        },
+        "exosphere_temp_k": {
+          "type": "number",
+          "minimum": 100.0,
+          "maximum": 5000.0,
+          "default": 1000.0
+        },
+        "flattening": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.49,
+          "default": 0.0033528106647474805
+        },
+        "gravitational_parameter_m3_s2": {
+          "type": "number",
+          "minimum": 1000000.0,
+          "maximum": 1e+24,
+          "default": 398600441800000.0
+        },
+        "orbital_substep_sec": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 120.0,
+          "default": 5.0
+        },
+        "orbital_year_days": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000000.0,
+          "default": 365.2422
+        },
+        "sea_level_pressure_pa": {
+          "type": "number",
+          "minimum": 100.0,
+          "maximum": 10000000.0,
+          "default": 101325.0
+        },
+        "sea_level_temp_k": {
+          "type": "number",
+          "minimum": 50.0,
+          "maximum": 1000.0,
+          "default": 288.15
+        },
+        "solar_constant_wm2": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000000.0,
+          "default": 1361.0
+        },
+        "sutton_graves_coeff": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 0.01,
+          "default": 0.00017415
+        },
+        "vernal_equinox_day": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1000000.0,
+          "default": 80.0
+        }
+      }
+    },
+    "publish_to_physical_field_bus": {
+      "type": "boolean",
+      "default": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    },
+    "weather": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "background_wind_east_mps",
+        "background_wind_north_mps",
+        "condensation_rate_per_s",
+        "domain_size_m",
+        "environmental_lapse_rate_k_per_m",
+        "evaporation_rate_per_s",
+        "front_convergence_lift_m",
+        "grid_height",
+        "grid_width",
+        "inflow_relative_humidity",
+        "lightning_cape_coeff",
+        "max_wind_speed_mps",
+        "moisture_diffusion_m2_s",
+        "orographic_lift_gain",
+        "precip_autoconversion_per_s",
+        "pressure_relaxation_per_s",
+        "reference_latitude_deg",
+        "reference_longitude_deg",
+        "surface_drag_per_s"
+      ],
+      "properties": {
+        "background_wind_east_mps": {
+          "type": "number",
+          "minimum": -150.0,
+          "maximum": 150.0,
+          "default": 12.0
+        },
+        "background_wind_north_mps": {
+          "type": "number",
+          "minimum": -150.0,
+          "maximum": 150.0,
+          "default": 0.0
+        },
+        "condensation_rate_per_s": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.1,
+          "default": 0.0012
+        },
+        "domain_size_m": {
+          "type": "number",
+          "minimum": 1000.0,
+          "maximum": 10000000.0,
+          "default": 256000.0
+        },
+        "environmental_lapse_rate_k_per_m": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.02,
+          "default": 0.0065
+        },
+        "evaporation_rate_per_s": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.1,
+          "default": 0.00025
+        },
+        "front_convergence_lift_m": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 20000.0,
+          "default": 2500.0
+        },
+        "grid_height": {
+          "type": "integer",
+          "minimum": 4,
+          "default": 32
+        },
+        "grid_width": {
+          "type": "integer",
+          "minimum": 4,
+          "default": 32
+        },
+        "inflow_relative_humidity": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.0,
+          "default": 0.82
+        },
+        "lightning_cape_coeff": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 0.08
+        },
+        "max_wind_speed_mps": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 500.0,
+          "default": 120.0
+        },
+        "moisture_diffusion_m2_s": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1000000.0,
+          "default": 4000.0
+        },
+        "orographic_lift_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "default": 1.0
+        },
+        "precip_autoconversion_per_s": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.1,
+          "default": 0.0015
+        },
+        "pressure_relaxation_per_s": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.05,
+          "default": 4e-05
+        },
+        "reference_latitude_deg": {
+          "type": "number",
+          "minimum": -89.5,
+          "maximum": 89.5,
+          "default": 45.0
+        },
+        "reference_longitude_deg": {
+          "type": "number",
+          "minimum": -180.0,
+          "maximum": 180.0,
+          "default": 0.0
+        },
+        "surface_drag_per_s": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 0.1,
+          "default": 0.00012
+        }
+      }
+    }
+  }
+}

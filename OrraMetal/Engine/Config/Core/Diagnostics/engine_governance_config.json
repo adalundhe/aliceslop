@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "engine_domain_dir": "Engine",
+  "config_subdir": "Config",
+  "presets_subdir": "Presets",
+  "docs_subdir": "Docs",
+  "tests_subdir": "tests",
+  "expected_config_schema_version": 1,
+  "index_size_limit_bytes": 256000,
+  "max_index_top_tags": 100,
+  "max_diagnostics_per_run": 16384,
+  "doctor_swap_warning_mib": 4096.0,
+  "audit_sibling_config_domains": true,
+  "check_doc_relative_links": true,
+  "check_doc_anchors": true,
+  "check_doc_mermaid": true,
+  "check_config_drift": true,
+  "check_shader_osl": true,
+  "parallel_worker_threads": 8
+}

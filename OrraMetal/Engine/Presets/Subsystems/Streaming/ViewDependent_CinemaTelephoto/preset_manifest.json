@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Streaming/ViewDependent_CinemaTelephoto",
+  "category": "Subsystems",
+  "domain": "Streaming",
+  "title": "View-Dependent Cinema Telephoto Streaming",
+  "summary": "Aggressive narrow-cone telephoto priority boost with tight pixel error thresholds, deep cut pre-warming, and 256 MiB working-set budget for 85-400mm cinematic optics.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "streaming",
+    "view-dependent",
+    "telephoto",
+    "cinema",
+    "optics"
+  ],
+  "overridden_modules": [
+    "Streaming/view_dependent_streamer_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (deterministic 18-core NEON evaluation)",
+    "gpu_impact": "very low (single 40-core compute demand pass)",
+    "memory_impact": "moderate (256 MiB view-prioritized page budget)",
+    "notes": "Prioritizes distant narrow-cone meshlets and pre-warmed cut targets aggressively over off-axis peripheral cells."
+  }
+}

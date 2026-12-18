@@ -1,9 +1,9 @@
 // Run from the project root:
 // xcrun clang++ -std=c++20 -O2 -Wall -Wextra -Werror OrraMetal/tests/CityTest.cpp OrraMetal/City.cpp -o
 // /tmp/orra-city-check && /tmp/orra-city-check
-#include "../City.hpp"
-#include "Lighting/LightRoles.hpp"
-#include "FlightRail.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Lighting/LightRoles.hpp"
+#include "tests/FlightRail.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -469,7 +469,8 @@ int main() {
 	// and the light used by the renderer.
 	const V3 chapel{ City::choirX * City::block, City::choirY * City::block, 0 };
 	assert( scene.stream( chapel + V3{ 2980, 3370, 384 } ) );
-	assert( city.hasWindow() && &city.window() == &City::choirWindow );
+	assert( city.hasWindow() && simd_equal( city.window().sill, City::choirWindow.sill ) &&
+			city.window().strength == City::choirWindow.strength );
 	const V3 playerEye = chapel + V3{ 2986, 3370, 539 };
 	const float choirPower = city.windowAtEye( playerEye, gaze );
 	checkRungFaces( city );
@@ -478,7 +479,9 @@ int main() {
 	assert( city.windowAtEye( playerEye - V3{ 0, 0, 384 }, gaze ) == 0.f );
 	assert( city.windowAtEye( { 6, 0, 155 }, gaze ) == 0.f );
 	assert( scene.stream( V3{} ) );
-	assert( &city.window() == &City::bellWindow && city.windowAtEye( { 6, 0, 155 }, gaze ) == inStreet );
+	assert( simd_equal( city.window().sill, City::bellWindow.sill ) &&
+			city.window().strength == City::bellWindow.strength &&
+			city.windowAtEye( { 6, 0, 155 }, gaze ) == inStreet );
 	auto southeast = V3{ 999944, -749944, 0 };
 	auto northwest = V3{ -999944, 749944, 0 };
 	assert( scene.stream( southeast ) );

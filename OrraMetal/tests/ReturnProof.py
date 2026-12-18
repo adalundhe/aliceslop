@@ -84,13 +84,13 @@ def verify(trace, clip, tape, profile, replay, playback):
     log = Playback.read(profile, 4 << 20).decode()
     restored = Playback.read(playback, 4 << 20).decode()
     data = Playback.read(tape, Playback.HEADER + Playback.ROW * 720 + Playback.SEAL)
-    recorded = re.findall(rf"^Recorded (\d+) ticks, tape SHA-256 ({Movie.SHA256})$", log, re.MULTILINE)
+    recorded = Playback.claims(log)
     digest = Playback.bind(data, source, again, recorded)
     require(data[4] == 4 and data[5] == 2 and "--parry-route" in source[2]["options"],
             "expected ORTP v4 from the opposed route")
     require(f"Playback {digest}, claimed source Saint Orra build {source[0]} shot {source[1]}" in restored,
             "playback log does not identify this recording")
-    taps = tuple(i for i in range(720) if data[Playback.HEADER + Playback.ROWS[4] * i + 162])
+    taps = tuple(i for i in range(720) if data[Playback.HEADER + Playback.ROW * i + 162])
     require(taps == TAPS, "fixed input edges changed")
     check_returns(Playback.read(trace, 1 << 20).decode(), log, taps)
     # Test a different origin while leaving the original tape untouched.

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "Subsystems/Render/MaxFidelity_HybridRT_GI",
+  "category": "Subsystems",
+  "domain": "Render",
+  "title": "Max-Fidelity Hybrid RT Reflections & GI",
+  "summary": "Native 1.0x locked resolution with full-resolution hardware RT reflections, 1280x720 ReSTIR GI, 256x256 6-cascade Radiance Cascades, full-res 4-slice GTAO, and 11-tap Burley SSS.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "render",
+    "raytracing",
+    "restir-gi",
+    "radiance-cascades",
+    "gtao",
+    "max-fidelity"
+  ],
+  "overridden_modules": [
+    "Render/Graph/render_graph_config.json",
+    "Render/Lighting/radiance_cascades_config.json",
+    "Render/Lighting/restir_gi_config.json",
+    "Render/PBR/clustered_pbr_config.json",
+    "Render/TAA/checkerboard_taa_config.json",
+    "Render/Visibility/gpu_visibility_config.json",
+    "Render/Visuals/aaa_shading_models_config.json",
+    "Render/Visuals/gtao_and_temporal_visuals_config.json",
+    "Render/Visuals/hybrid_reflections_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (larger visibility & cluster dispatch)",
+    "gpu_impact": "very high (full-res RT + 720p ReSTIR + 6-cascade RC)",
+    "memory_impact": "high (1024x512 Hi-Z + full-res reflection/GI reservoirs)",
+    "notes": "Targets 60 fps on M4/M5 Max or offline/cinematic capture where visual accuracy beats frame-budget margin."
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/AI/Character/micro_behaviors_and_presence_config.schema.json",
+  "title": "MicroBehaviorsAndPresenceConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/AI/Character/micro_behaviors_and_presence_config.json (source: OrraMetal/Engine/AI/Character/MicroBehaviorsAndPresence.hpp:192)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gaze",
+    "max_npcs",
+    "micro_behaviors",
+    "parallel_min_npcs",
+    "proxemics",
+    "schema_version",
+    "ue_reference_bytes_per_npc"
+  ],
+  "properties": {
+    "gaze": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blink_duration_sec",
+        "blink_interval_sec",
+        "head_follow_ratio",
+        "max_eye_in_head_yaw_deg",
+        "max_head_yaw_deg",
+        "max_pitch_deg",
+        "max_torso_yaw_deg",
+        "omega_eye_rad_s",
+        "omega_head_rad_s",
+        "omega_torso_rad_s",
+        "social_gaze_aversion_duration_sec",
+        "social_gaze_aversion_offset_deg",
+        "social_gaze_aversion_threshold_sec",
+        "torso_follow_ratio"
+      ],
+      "properties": {
+        "blink_duration_sec": {
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 0.5,
+          "default": 0.14
+        },
+        "blink_interval_sec": {
+          "type": "number",
+          "minimum": 0.3,
+          "default": 3.8
+        },
+        "head_follow_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.0,
+          "default": 0.85
+        },
+        "max_eye_in_head_yaw_deg": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 65.0,
+          "default": 35.0
+        },
+        "max_head_yaw_deg": {
+          "type": "number",
+          "minimum": 10.0,
+          "maximum": 110.0,
+          "default": 72.0
+        },
+        "max_pitch_deg": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 85.0,
+          "default": 40.0
+        },
+        "max_torso_yaw_deg": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 90.0,
+          "default": 45.0
+        },
+        "omega_eye_rad_s": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 48.0
+        },
+        "omega_head_rad_s": {
+          "type": "number",
+          "minimum": 0.5,
+          "default": 14.0
+        },
+        "omega_torso_rad_s": {
+          "type": "number",
+          "minimum": 0.2,
+          "default": 4.5
+        },
+        "social_gaze_aversion_duration_sec": {
+          "type": "number",
+          "minimum": 0.1,
+          "default": 0.9
+        },
+        "social_gaze_aversion_offset_deg": {
+          "type": "number",
+          "minimum": 2.0,
+          "maximum": 60.0,
+          "default": 18.0
+        },
+        "social_gaze_aversion_threshold_sec": {
+          "type": "number",
+          "minimum": 0.2,
+          "default": 2.6
+        },
+        "torso_follow_ratio": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.4
+        }
+      }
+    },
+    "max_npcs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2048
+    },
+    "micro_behaviors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cold_temp_threshold_k",
+        "cue_cooldowns_sec",
+        "default_cue_duration_sec",
+        "fatigue_sigh_threshold",
+        "global_cooldown_sec",
+        "interruption_priority_margin",
+        "lean_wall_fatigue_threshold",
+        "rain_cue_threshold",
+        "restless_volatility_threshold",
+        "rooftop_scan_alert_threshold",
+        "weapon_check_alert_threshold"
+      ],
+      "properties": {
+        "cold_temp_threshold_k": {
+          "type": "number",
+          "minimum": 150.0,
+          "maximum": 350.0,
+          "default": 278.15
+        },
+        "cue_cooldowns_sec": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 3600.0
+          },
+          "default": [
+            12.0,
+            10.0,
+            14.0,
+            11.0,
+            16.0,
+            9.0,
+            13.0,
+            8.0,
+            10.0
+          ]
+        },
+        "default_cue_duration_sec": {
+          "type": "number",
+          "minimum": 0.1,
+          "default": 1.6
+        },
+        "fatigue_sigh_threshold": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.65
+        },
+        "global_cooldown_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 2.0
+        },
+        "interruption_priority_margin": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15,
+          "default": 3
+        },
+        "lean_wall_fatigue_threshold": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.45
+        },
+        "rain_cue_threshold": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1.0,
+          "default": 0.35
+        },
+        "restless_volatility_threshold": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.6
+        },
+        "rooftop_scan_alert_threshold": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.5
+        },
+        "weapon_check_alert_threshold": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.4
+        }
+      }
+    },
+    "parallel_min_npcs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "proxemics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "affinity_radius_shrink_scale",
+        "distrust_radius_expand_scale",
+        "dominance_radius_expand_scale",
+        "fear_radius_expand_scale",
+        "intimate_radius_cm",
+        "lateral_yield_weight",
+        "max_repulsion_speed_mps",
+        "min_comfort_radius_cm",
+        "personal_radius_cm",
+        "public_radius_cm",
+        "relaxed_shoulder_angle_deg",
+        "social_radius_cm",
+        "yield_shoulder_angle_deg"
+      ],
+      "properties": {
+        "affinity_radius_shrink_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.9,
+          "default": 0.5
+        },
+        "distrust_radius_expand_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3.0,
+          "default": 0.35
+        },
+        "dominance_radius_expand_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3.0,
+          "default": 0.45
+        },
+        "fear_radius_expand_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 5.0,
+          "default": 0.85
+        },
+        "intimate_radius_cm": {
+          "type": "number",
+          "minimum": 5.0,
+          "default": 45.0
+        },
+        "lateral_yield_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.75
+        },
+        "max_repulsion_speed_mps": {
+          "type": "number",
+          "minimum": 0.05,
+          "default": 2.2
+        },
+        "min_comfort_radius_cm": {
+          "type": "number",
+          "minimum": 5.0,
+          "default": 50.0
+        },
+        "personal_radius_cm": {
+          "type": "number",
+          "minimum": 10.0,
+          "default": 120.0
+        },
+        "public_radius_cm": {
+          "type": "number",
+          "minimum": 40.0,
+          "default": 760.0
+        },
+        "relaxed_shoulder_angle_deg": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 85.0,
+          "default": 30.0
+        },
+        "social_radius_cm": {
+          "type": "number",
+          "minimum": 20.0,
+          "default": 360.0
+        },
+        "yield_shoulder_angle_deg": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 89.0,
+          "default": 56.0
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "ue_reference_bytes_per_npc": {
+      "type": "integer",
+      "minimum": 64,
+      "default": 4096
+    }
+  }
+}

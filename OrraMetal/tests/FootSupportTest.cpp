@@ -1,6 +1,6 @@
 // The same material point can move legitimately in the air. Floor load
 // requirements are independent of horizontal root speed.
-#include "FootSupport.hpp"
+#include "tests/FootSupport.hpp"
 #include <cstdio>
 #include <limits>
 using namespace orra;

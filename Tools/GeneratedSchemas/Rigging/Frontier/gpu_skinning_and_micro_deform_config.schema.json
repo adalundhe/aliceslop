@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Rigging/Frontier/gpu_skinning_and_micro_deform_config.schema.json",
+  "title": "GpuSkinningAndMicroDeformConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Rigging/Frontier/gpu_skinning_and_micro_deform_config.json (source: OrraMetal/Engine/Rigging/Frontier/GpuSkinningAndMicroDeform.hpp:54)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contact_normal_blend",
+    "default_contact_margin_cm",
+    "default_dqs_blend",
+    "default_lateral_bulge_gain",
+    "default_max_bulge_cm",
+    "enable_edge_strain_wrinkles",
+    "enable_multi_segment_twist",
+    "enable_self_contact",
+    "halo_width_fraction",
+    "max_bone_influences",
+    "max_bones",
+    "max_contact_pairs",
+    "max_rbf_targets",
+    "schema_version",
+    "self_contact_full_deg",
+    "self_contact_onset_deg",
+    "wrinkle_compress_range",
+    "wrinkle_stretch_range"
+  ],
+  "properties": {
+    "contact_normal_blend": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.72
+    },
+    "default_contact_margin_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.15
+    },
+    "default_dqs_blend": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 1.0
+    },
+    "default_lateral_bulge_gain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.52
+    },
+    "default_max_bulge_cm": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "default": 2.8
+    },
+    "enable_edge_strain_wrinkles": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_multi_segment_twist": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_self_contact": {
+      "type": "boolean",
+      "default": true
+    },
+    "halo_width_fraction": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.5,
+      "default": 0.55
+    },
+    "max_bone_influences": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 8
+    },
+    "max_bones": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 512
+    },
+    "max_contact_pairs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 64
+    },
+    "max_rbf_targets": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "default": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "self_contact_full_deg": {
+      "type": "number",
+      "minimum": 80.0,
+      "maximum": 180.0,
+      "default": 145.0
+    },
+    "self_contact_onset_deg": {
+      "type": "number",
+      "minimum": 60.0,
+      "maximum": 170.0,
+      "default": 110.0
+    },
+    "wrinkle_compress_range": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.9,
+      "default": 0.18
+    },
+    "wrinkle_stretch_range": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 2.0,
+      "default": 0.22
+    }
+  }
+}

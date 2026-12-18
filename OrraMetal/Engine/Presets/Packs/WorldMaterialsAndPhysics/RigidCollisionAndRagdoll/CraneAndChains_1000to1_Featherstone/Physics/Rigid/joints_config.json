@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "default_erp": 0.35,
+  "default_cfm": 0.0,
+  "default_compliance": 0.0,
+  "default_motor_stiffness": 1800.0,
+  "default_motor_damping": 160.0,
+  "default_max_torque_nm": 12000.0,
+  "ldlt_pivot_epsilon": 1e-14
+}

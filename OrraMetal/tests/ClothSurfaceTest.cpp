@@ -1,4 +1,4 @@
-#include "../ClothSurface.h"
+#include "Game/Characters/Garments/ClothSurface.h"
 #include <cassert>
 #include <cstdio>
 using namespace orra;

@@ -1,5 +1,5 @@
 #pragma once
-#include "TrimTies.hpp"
+#include "Game/Characters/Garments/TrimTies.hpp"
 #include <cstdio>
 
 namespace orra::pipeCheck {

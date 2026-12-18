@@ -1,6 +1,6 @@
-#include "Physics/AirHistory.hpp"
-#include "Physics/RigidQuery.hpp"
-#include "Physics/Shelter.hpp"
+#include "Game/Physics/AirHistory.hpp"
+#include "Game/Physics/RigidQuery.hpp"
+#include "Game/Physics/Shelter.hpp"
 #include <cstdio>
 #include <stdexcept>
 

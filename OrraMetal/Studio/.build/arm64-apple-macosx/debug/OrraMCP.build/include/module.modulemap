@@ -1,0 +1,3 @@
+module OrraMCP {
+    header "/Users/adalundhe/Projects/aliceslop/OrraMetal/Studio/.build/arm64-apple-macosx/debug/OrraMCP.build/include/OrraMCP-Swift.h"
+}

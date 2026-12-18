@@ -1,7 +1,7 @@
-#include "Physics/SurfaceUpload.hpp"
-#include "Physics/AirCargo.hpp"
-#include "Physics/Particles.hpp"
-#include "Physics/SheetContact.hpp"
+#include "Game/Physics/SurfaceUpload.hpp"
+#include "Game/Physics/AirCargo.hpp"
+#include "Game/Physics/Particles.hpp"
+#include "Game/Physics/SheetContact.hpp"
 #include <cstdio>
 #include <cstring>
 #include <memory>

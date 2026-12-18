@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "limits": {
+    "max_yarn_cloth_samples": 4096,
+    "max_micro_glint_samples": 4096,
+    "max_vol_sss_samples": 4096,
+    "max_shell_relief_samples": 4096
+  },
+  "yarn_ply_cloth": {
+    "air_ior": 1.0,
+    "default_fiber_ior": 1.54,
+    "default_water_ior": 1.333,
+    "wet_roughness_floor": 0.04,
+    "wet_clump_tightening": 0.62,
+    "max_flyaway_rim_weight": 0.65,
+    "energy_conservation_ceiling": 1.005
+  },
+  "micro_glints_vmf": {
+    "default_base_roughness": 0.25,
+    "default_micro_roughness": 0.02,
+    "density_per_uv": 512.0,
+    "max_lod_levels": 12,
+    "vmf_min_kappa": 0.5,
+    "vmf_max_kappa": 100000.0,
+    "min_ndotv": 0.000001,
+    "lean_scale": 1.0
+  },
+  "correlated_volumetrics_sss": {
+    "hero_wavelength_0_nm": 650.0,
+    "hero_wavelength_1_nm": 550.0,
+    "hero_wavelength_2_nm": 490.0,
+    "hero_wavelength_3_nm": 450.0,
+    "alpha_beer_threshold": 0.01,
+    "min_mfp_mm": 0.001
+  },
+  "prismatic_shell_relief": {
+    "coarse_steps": 16,
+    "binary_steps": 6,
+    "shadow_steps": 16,
+    "min_view_z": 0.001,
+    "min_light_z": 0.001
+  },
+  "features": {
+    "enable_yarn_ply_cloth": true,
+    "enable_micro_glints_vmf": true,
+    "enable_correlated_volumetrics_sss": true,
+    "enable_prismatic_shell_relief": true
+  }
+}

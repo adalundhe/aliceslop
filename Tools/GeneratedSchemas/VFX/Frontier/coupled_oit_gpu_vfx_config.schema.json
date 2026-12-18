@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/VFX/Frontier/coupled_oit_gpu_vfx_config.schema.json",
+  "title": "CoupledOitGpuVfxConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/VFX/Frontier/coupled_oit_gpu_vfx_config.json (source: OrraMetal/Engine/VFX/Frontier/CoupledOitGpuVfx.hpp:122)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "air_density_kg_m3",
+    "ambient_relative_humidity",
+    "ambient_temperature_k",
+    "default_dt_s",
+    "default_max_particles",
+    "dem_default_poisson_ratio",
+    "dem_default_rolling_friction",
+    "dem_default_youngs_modulus_pa",
+    "dem_substeps",
+    "dom_ambient_floor",
+    "dom_extinction_scale",
+    "dom_layer_depths_m",
+    "dom_resolution",
+    "ember_ignition_threshold_k",
+    "enable_dem_granular",
+    "enable_orient_sideband",
+    "enable_pbf_micro_fluid",
+    "enable_spatial_hash_grid",
+    "enable_surface_deposit_handoff",
+    "enable_thermo_sideband",
+    "enable_weber_breakup",
+    "fluid_feedback_fixed_scale",
+    "max_aero_shockwaves",
+    "max_aero_vortices",
+    "max_dt_s",
+    "max_emitters",
+    "max_fluid_feedback_bricks",
+    "max_module_profiles",
+    "pbf_cfm_relaxation",
+    "pbf_rest_density_kg_m3",
+    "pbf_smoothing_radius_m",
+    "pbf_solver_iterations",
+    "pbf_tensile_k",
+    "pbf_xsph_viscosity",
+    "rt_contact_offset_m",
+    "rt_max_sub_bounces",
+    "rt_sub_emit_min_impact_speed_mps",
+    "schema_version",
+    "spatial_hash_cell_size_m",
+    "spatial_hash_origin_m",
+    "spatial_hash_table_size",
+    "speed_of_sound_mps",
+    "surface_deposit_ring_capacity",
+    "wboit_depth_scale_m",
+    "wboit_height",
+    "wboit_max_weight",
+    "wboit_width",
+    "weber_coalesce_critical",
+    "weber_critical",
+    "weber_min_breakup_radius_m"
+  ],
+  "properties": {
+    "air_density_kg_m3": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 20.0,
+      "default": 1.225
+    },
+    "ambient_relative_humidity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.45
+    },
+    "ambient_temperature_k": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 2000.0,
+      "default": 293.15
+    },
+    "default_dt_s": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.25,
+      "default": 0.0166667
+    },
+    "default_max_particles": {
+      "type": "integer",
+      "minimum": 256,
+      "default": 262144
+    },
+    "dem_default_poisson_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.499,
+      "default": 0.3
+    },
+    "dem_default_rolling_friction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "default": 0.25
+    },
+    "dem_default_youngs_modulus_pa": {
+      "type": "number",
+      "minimum": 100.0,
+      "maximum": 100000000000.0,
+      "default": 1000000.0
+    },
+    "dem_substeps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 4
+    },
+    "dom_ambient_floor": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.08
+    },
+    "dom_extinction_scale": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100.0,
+      "default": 2.4
+    },
+    "dom_layer_depths_m": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 1000.0
+      },
+      "default": [
+        0.5,
+        1.5,
+        3.5,
+        8.0
+      ]
+    },
+    "dom_resolution": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 8192,
+      "default": 256
+    },
+    "ember_ignition_threshold_k": {
+      "type": "number",
+      "minimum": 300.0,
+      "maximum": 3000.0,
+      "default": 573.15
+    },
+    "enable_dem_granular": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_orient_sideband": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_pbf_micro_fluid": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_spatial_hash_grid": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_surface_deposit_handoff": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_thermo_sideband": {
+      "type": "boolean",
+      "default": false
+    },
+    "enable_weber_breakup": {
+      "type": "boolean",
+      "default": false
+    },
+    "fluid_feedback_fixed_scale": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 65536.0,
+      "default": 1024.0
+    },
+    "max_aero_shockwaves": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "max_aero_vortices": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "max_dt_s": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 0.5,
+      "default": 0.05
+    },
+    "max_emitters": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 128
+    },
+    "max_fluid_feedback_bricks": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1024
+    },
+    "max_module_profiles": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "pbf_cfm_relaxation": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 100000000.0,
+      "default": 100.0
+    },
+    "pbf_rest_density_kg_m3": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 25000.0,
+      "default": 1000.0
+    },
+    "pbf_smoothing_radius_m": {
+      "type": "number",
+      "minimum": 0.002,
+      "maximum": 10.0,
+      "default": 0.08
+    },
+    "pbf_solver_iterations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 3
+    },
+    "pbf_tensile_k": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.001
+    },
+    "pbf_xsph_viscosity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.02
+    },
+    "rt_contact_offset_m": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 0.5,
+      "default": 0.004
+    },
+    "rt_max_sub_bounces": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 2
+    },
+    "rt_sub_emit_min_impact_speed_mps": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "default": 1.5
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "spatial_hash_cell_size_m": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 100.0,
+      "default": 0.08
+    },
+    "spatial_hash_origin_m": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -100000.0,
+        "maximum": 100000.0
+      },
+      "default": [
+        -16.0,
+        -16.0,
+        -4.0
+      ]
+    },
+    "spatial_hash_table_size": {
+      "type": "integer",
+      "minimum": 256,
+      "maximum": 1048576,
+      "x-orra-power-of-two": true,
+      "default": 65536
+    },
+    "speed_of_sound_mps": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 2000.0,
+      "default": 343.0
+    },
+    "surface_deposit_ring_capacity": {
+      "type": "integer",
+      "minimum": 64,
+      "default": 4096
+    },
+    "wboit_depth_scale_m": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 10000.0,
+      "default": 6.0
+    },
+    "wboit_height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "default": 720
+    },
+    "wboit_max_weight": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 3000.0,
+      "default": 500.0
+    },
+    "wboit_width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 16384,
+      "default": 1280
+    },
+    "weber_coalesce_critical": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 500.0,
+      "default": 8.0
+    },
+    "weber_critical": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1000.0,
+      "default": 12.0
+    },
+    "weber_min_breakup_radius_m": {
+      "type": "number",
+      "minimum": 1e-05,
+      "maximum": 0.5,
+      "default": 0.0004
+    }
+  }
+}

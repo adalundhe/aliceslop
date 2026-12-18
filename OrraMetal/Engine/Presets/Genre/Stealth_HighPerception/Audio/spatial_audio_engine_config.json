@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_physical_voices": 48,
+  "max_total_voices": 192,
+  "command_ring_capacity": 512,
+  "diffraction_probe_radius_cm": 130.0
+}

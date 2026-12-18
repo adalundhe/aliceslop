@@ -1,4 +1,4 @@
-#include "Graph/Generated/DisplayResponse.hpp"
+#include "Game/Graphs/Generated/DisplayResponse.hpp"
 #include <algorithm>
 #include <cassert>
 #include <cmath>

@@ -1,7 +1,7 @@
 // Light native test of the same pose, probe and piece mapping as play.
 // No clock from a movie. The small arm fixture is deliberately synthetic.
-#include "VowDrive.hpp"
-#include "VowSurface.hpp"
+#include "Game/Enemies/VowDrive.hpp"
+#include "Game/Enemies/VowSurface.hpp"
 #include <source_location>
 #include <limits>
 #include <cstdio>

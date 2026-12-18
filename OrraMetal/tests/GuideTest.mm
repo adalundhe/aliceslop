@@ -1,11 +1,11 @@
 // The probe calls the renderer's complete ribbon edge on submitted poses.
 // Vary the camera, density and cadence independently of the fixed step.
 #import <Metal/Metal.h>
-#include "SurfaceProbe.hpp"
-#include "Groom.hpp"
-#include "Graph/Generated/FibreProfile.hpp"
-#include "StrandHistory.hpp"
-#include "Observe.hpp"
+#include "tests/SurfaceProbe.hpp"
+#include "Game/Characters/Nell/Groom.hpp"
+#include "Game/Graphs/Generated/FibreProfile.hpp"
+#include "Game/Characters/Nell/StrandHistory.hpp"
+#include "Game/Runtime/Observe.hpp"
 #include <cstdio>
 #include <cstring>
 #include <stdexcept>

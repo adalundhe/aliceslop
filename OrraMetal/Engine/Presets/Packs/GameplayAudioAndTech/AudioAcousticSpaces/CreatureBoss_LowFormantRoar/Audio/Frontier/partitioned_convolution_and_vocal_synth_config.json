@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "max_vocal_voices": 24,
+  "formant_count": 6,
+  "default_fundamental_hz": 52.0,
+  "exertion_pitch_boost_hz": 28.0,
+  "fatigue_jitter_ratio": 0.14,
+  "aspiration_noise_gain": 0.72,
+  "lip_radiation_coeff": 0.98,
+  "param_slew_time_ms": 14.0,
+  "vocal_master_gain": 1.15
+}

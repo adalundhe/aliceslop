@@ -1,8 +1,8 @@
 // From the project root, under Tools/serial-unreal.py:
 // xcrun clang++ -std=c++20 -O3 -Wall -Wextra -Werror -IOrraMetal
 //     OrraMetal/tests/VisibilityRanges.cpp OrraMetal/City.cpp -o /tmp/orra-visibility
-#include "City.hpp"
-#include "Visibility/RenderTiles.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Visibility/RenderTiles.hpp"
 #include <cassert>
 #include <cstdio>
 

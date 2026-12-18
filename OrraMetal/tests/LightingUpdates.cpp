@@ -1,5 +1,5 @@
-#include "Lighting/Updates.hpp"
-#include "Lighting/Rays/RayPrograms.hpp"
+#include "Game/Lighting/Updates.hpp"
+#include "Game/Lighting/Rays/RayPrograms.hpp"
 #include <cassert>
 #include <cstdio>
 

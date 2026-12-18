@@ -1,8 +1,8 @@
-#include "../Procession.hpp"
-#include "../KilnSurface.hpp"
-#include "TissueSiteTest.hpp"
-#include "../GalleryRig.hpp"
-#include "../CourtSurface.hpp"
+#include "Game/Enemies/Procession.hpp"
+#include "Game/Enemies/KilnSurface.hpp"
+#include "tests/TissueSiteTest.hpp"
+#include "Game/Enemies/GalleryRig.hpp"
+#include "Game/Enemies/CourtSurface.hpp"
 #include <algorithm>
 #include <cassert>
 #include <cmath>

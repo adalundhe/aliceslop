@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "max_ply_depth": 4,
+  "root_parallel_trees": 16,
+  "iterations_per_root": 40,
+  "max_mcts_nodes_per_root": 256,
+  "ucb_exploration_c": 1.35,
+  "prior_bias_weight": 0.25,
+  "discount_gamma": 0.96,
+  "parallel_min_roots": 4,
+  "hp_eval_weight": 3.2,
+  "posture_eval_weight": 0.75,
+  "stamina_eval_weight": 0.35,
+  "flank_eval_weight": 0.15,
+  "cover_eval_weight": 0.05,
+  "kill_bonus": 4.0
+}

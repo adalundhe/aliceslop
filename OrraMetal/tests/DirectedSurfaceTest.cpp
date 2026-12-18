@@ -1,4 +1,4 @@
-#include "DirectedSurface.hpp"
+#include "Game/Combat/DirectedSurface.hpp"
 #include <cmath>
 #include <stdexcept>
 

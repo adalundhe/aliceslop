@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "capsule_radius_padding_cm": 0.08,
+  "obb_padding_cm": 0.06,
+  "max_hull_vertices": 48,
+  "prefer_tightest_volume": true
+}

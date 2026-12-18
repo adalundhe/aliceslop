@@ -1,10 +1,10 @@
-#include "Physics/BasinExchange.hpp"
+#include "Game/Physics/BasinExchange.hpp"
 #include <cmath>
 #include <cstdio>
 #include <stdexcept>
 using namespace orra::physics;
 namespace B = basin;
-namespace M = orra::resources::LiquidMaterial;
+namespace M = engine::physics::thermo::catalog;
 using namespace liquids;
 void require( bool b, const char* s ) {
 	if ( !b )

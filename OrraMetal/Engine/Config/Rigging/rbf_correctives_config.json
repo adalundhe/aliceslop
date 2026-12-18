@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "default_kernel": "wendland_c2",
+  "default_distance_metric": "quaternion_geodesic",
+  "max_poses": 512,
+  "max_drivers": 128,
+  "max_targets": 512,
+  "default_radius": 1.25,
+  "tikhonov_regularization": 1e-6,
+  "min_output_weight": 0.0,
+  "max_output_weight": 1.0,
+  "activation_epsilon": 1e-4,
+  "sparse_delta_epsilon": 1e-5,
+  "renormalize_normals": true
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "follow_spring_arm": {
+    "lens": {
+      "focal_length_mm": 35.0,
+      "aperture_fstop": 1.27,
+      "focus_distance_cm": 220.0
+    }
+  },
+  "cinema_optics": {
+    "default_film_stock": "arri_logc4",
+    "film_blend_weight": 0.4,
+    "optical_transmission": 0.96,
+    "focus_breathing_strength": 0.05,
+    "autofocus_omega": 18.0,
+    "autofocus_damping_ratio": 1.05
+  }
+}

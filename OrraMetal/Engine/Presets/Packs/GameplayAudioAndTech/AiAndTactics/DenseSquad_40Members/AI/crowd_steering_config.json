@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "max_agents": 2048,
+  "max_neighbors": 32,
+  "max_gather_candidates": 192,
+  "separation_iterations": 8,
+  "corridor_pull_gain": 3.5
+}

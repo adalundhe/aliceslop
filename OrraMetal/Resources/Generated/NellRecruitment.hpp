@@ -1,6 +1,6 @@
 #pragma once
 // Compiled NellRecruitment.orr  52e4efc52e163ffe465fedf9e538b11bc431f294f56a76cca29b0f5dc2730334
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::NellRecruitment {
 struct Data {
     uint32_t fastIntervals;

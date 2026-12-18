@@ -1,6 +1,6 @@
 // One decision per parcel in the census. Only the chosen junction and
 // control load geometry. Build alongside the ordinary city tests.
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include <array>
 #include <bit>
 #include <cassert>

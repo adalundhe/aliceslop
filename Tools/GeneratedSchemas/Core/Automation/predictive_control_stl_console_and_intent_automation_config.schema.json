@@ -1,0 +1,538 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Core/Automation/predictive_control_stl_console_and_intent_automation_config.schema.json",
+  "title": "PredictiveAutomationConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Core/Automation/predictive_control_stl_console_and_intent_automation_config.json (source: OrraMetal/Engine/Core/Automation/PredictiveControlStlConsoleAndIntentAutomation.hpp:173)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "arbitration",
+    "auto_scout",
+    "capacities",
+    "console",
+    "dag_stability",
+    "enabled",
+    "intent",
+    "mpc",
+    "network_sync",
+    "schema_version",
+    "stl"
+  ],
+  "properties": {
+    "arbitration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feasibility_relaxation_eps",
+        "min_wall_clearance_cm",
+        "null_space_projection_tolerance",
+        "wcag_max_audio_peak_spl_db",
+        "wcag_max_flashes_per_sec",
+        "wcag_max_luminance_delta"
+      ],
+      "properties": {
+        "feasibility_relaxation_eps": {
+          "type": "number",
+          "minimum": 1e-09,
+          "maximum": 0.1,
+          "default": 0.0001
+        },
+        "min_wall_clearance_cm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100000.0,
+          "default": 25.0
+        },
+        "null_space_projection_tolerance": {
+          "type": "number",
+          "minimum": 1e-10,
+          "maximum": 0.1,
+          "default": 1e-06
+        },
+        "wcag_max_audio_peak_spl_db": {
+          "type": "number",
+          "minimum": 60.0,
+          "maximum": 105.0,
+          "default": 98.0
+        },
+        "wcag_max_flashes_per_sec": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 3.0,
+          "default": 3.0
+        },
+        "wcag_max_luminance_delta": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.5,
+          "default": 0.1
+        }
+      }
+    },
+    "auto_scout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exposure_corridor_max_ev",
+        "exposure_corridor_min_ev",
+        "max_luminance_step_nits",
+        "max_wcag_flashes_per_sec",
+        "min_camera_clearance_cm",
+        "min_subject_contrast_ratio"
+      ],
+      "properties": {
+        "exposure_corridor_max_ev": {
+          "type": "number",
+          "minimum": -12.0,
+          "maximum": 12.0,
+          "default": 2.5
+        },
+        "exposure_corridor_min_ev": {
+          "type": "number",
+          "minimum": -12.0,
+          "maximum": 12.0,
+          "default": -2.5
+        },
+        "max_luminance_step_nits": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1000000.0,
+          "default": 400.0
+        },
+        "max_wcag_flashes_per_sec": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 3.0,
+          "default": 3.0
+        },
+        "min_camera_clearance_cm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100000.0,
+          "default": 25.0
+        },
+        "min_subject_contrast_ratio": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 100.0,
+          "default": 1.8
+        }
+      }
+    },
+    "capacities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_console_capture_samples",
+        "max_console_keyframes_per_track",
+        "max_console_tracks",
+        "max_constraints",
+        "max_dag_edges",
+        "max_dag_nodes",
+        "max_grandma3_cues",
+        "max_intent_bindings_per_macro",
+        "max_intent_leaf_overrides",
+        "max_intent_macros",
+        "max_mpc_channels",
+        "max_mpc_horizon_steps",
+        "max_networked_cue_peers",
+        "max_networked_cue_queue",
+        "max_qa_waypoints",
+        "max_stl_nodes",
+        "max_stl_ring_history",
+        "max_stl_signals"
+      ],
+      "properties": {
+        "max_console_capture_samples": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 4096
+        },
+        "max_console_keyframes_per_track": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 2048
+        },
+        "max_console_tracks": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_constraints": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_dag_edges": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 512
+        },
+        "max_dag_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_grandma3_cues": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "max_intent_bindings_per_macro": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 24
+        },
+        "max_intent_leaf_overrides": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_intent_macros": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_mpc_channels": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        },
+        "max_mpc_horizon_steps": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 64
+        },
+        "max_networked_cue_peers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_networked_cue_queue": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_qa_waypoints": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "max_stl_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 128
+        },
+        "max_stl_ring_history": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 512
+        },
+        "max_stl_signals": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 32
+        }
+      }
+    },
+    "console": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "midi2_default_channel",
+        "midi2_default_group",
+        "rdp_thinning_epsilon",
+        "touch_release_return_sec",
+        "trim_max_offset"
+      ],
+      "properties": {
+        "midi2_default_channel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15,
+          "default": 0
+        },
+        "midi2_default_group": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15,
+          "default": 0
+        },
+        "rdp_thinning_epsilon": {
+          "type": "number",
+          "minimum": 1e-07,
+          "maximum": 10000.0,
+          "default": 0.01
+        },
+        "touch_release_return_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 60.0,
+          "default": 0.35
+        },
+        "trim_max_offset": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1000000.0,
+          "default": 12.0
+        }
+      }
+    },
+    "dag_stability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "damping_target_gain",
+        "default_delay_frames",
+        "max_safe_loop_gain",
+        "reject_undamped_positive_feedback"
+      ],
+      "properties": {
+        "damping_target_gain": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.999,
+          "default": 0.75
+        },
+        "default_delay_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "default": 1
+        },
+        "max_safe_loop_gain": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.9999,
+          "default": 0.95
+        },
+        "reject_undamped_positive_feedback": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allow_leaf_overrides",
+        "default_blend_duration_sec",
+        "max_intensity_scale"
+      ],
+      "properties": {
+        "allow_leaf_overrides": {
+          "type": "boolean",
+          "default": true
+        },
+        "default_blend_duration_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 120.0,
+          "default": 1.25
+        },
+        "max_intensity_scale": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10.0,
+          "default": 2.0
+        }
+      }
+    },
+    "mpc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "convergence_tolerance",
+        "default_horizon_steps",
+        "default_step_dt_sec",
+        "max_acceleration",
+        "max_horizon_sec",
+        "max_jerk",
+        "max_velocity",
+        "min_horizon_sec",
+        "solver_iterations",
+        "step_size_safety_scale",
+        "weight_control_r",
+        "weight_jerk_j",
+        "weight_terminal_p",
+        "weight_tracking_q"
+      ],
+      "properties": {
+        "convergence_tolerance": {
+          "type": "number",
+          "minimum": 1e-09,
+          "maximum": 1.0,
+          "default": 1e-05
+        },
+        "default_horizon_steps": {
+          "type": "integer",
+          "minimum": 2,
+          "default": 30
+        },
+        "default_step_dt_sec": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 1.0,
+          "default": 0.05
+        },
+        "max_acceleration": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 1000000.0,
+          "default": 18.0
+        },
+        "max_horizon_sec": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 60.0,
+          "default": 3.0
+        },
+        "max_jerk": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 10000000.0,
+          "default": 80.0
+        },
+        "max_velocity": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 1000000.0,
+          "default": 6.0
+        },
+        "min_horizon_sec": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 30.0,
+          "default": 0.5
+        },
+        "solver_iterations": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000,
+          "default": 80
+        },
+        "step_size_safety_scale": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.95
+        },
+        "weight_control_r": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 1000000.0,
+          "default": 0.35
+        },
+        "weight_jerk_j": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1000000.0,
+          "default": 4.5
+        },
+        "weight_terminal_p": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1000000.0,
+          "default": 18.0
+        },
+        "weight_tracking_q": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1000000.0,
+          "default": 12.0
+        }
+      }
+    },
+    "network_sync": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_lead_ticks",
+        "deterministic_rollback_window_ticks",
+        "max_acceptable_tick_skew",
+        "server_tick_rate_hz"
+      ],
+      "properties": {
+        "default_lead_ticks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000,
+          "default": 6
+        },
+        "deterministic_rollback_window_ticks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000,
+          "default": 64
+        },
+        "max_acceptable_tick_skew": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000,
+          "default": 2
+        },
+        "server_tick_rate_hz": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 1000,
+          "default": 60
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "stl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_cooldown_sec",
+        "default_falling_hysteresis",
+        "default_rising_threshold",
+        "default_sample_dt_sec",
+        "max_window_sec"
+      ],
+      "properties": {
+        "default_cooldown_sec": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3600.0,
+          "default": 1.0
+        },
+        "default_falling_hysteresis": {
+          "type": "number",
+          "minimum": -1000000.0,
+          "maximum": 1000000.0,
+          "default": -0.05
+        },
+        "default_rising_threshold": {
+          "type": "number",
+          "minimum": -1000000.0,
+          "maximum": 1000000.0,
+          "default": 0.0
+        },
+        "default_sample_dt_sec": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 10.0,
+          "default": 0.05
+        },
+        "max_window_sec": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 86400.0,
+          "default": 60.0
+        }
+      }
+    }
+  }
+}

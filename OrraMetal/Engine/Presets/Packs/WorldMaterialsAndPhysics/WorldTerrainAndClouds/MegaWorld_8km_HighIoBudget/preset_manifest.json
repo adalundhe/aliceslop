@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/WorldMaterialsAndPhysics/WorldTerrainAndClouds/MegaWorld_8km_HighIoBudget",
+  "category": "Packs",
+  "domain": "WorldTerrainAndClouds",
+  "title": "Mega-World 8 km x 8 km High-Speed Streaming & I/O Budget",
+  "summary": "Seamless 8,192 m x 8,192 m open world engineered for 65 m/s flight/vehicle traversal: 2,048 MB WorldPartition memory & 1,536 MB/s NVMe I/O split across 4 monotonically expanding rings (out to 6-cell vista), 512 MiB asset heap, 1 GiB high-mip texture pool, 128 MiB/frame Metal IO, and full 8 km clipmap span.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "world",
+    "megaworld",
+    "8km",
+    "streaming",
+    "world-partition",
+    "io-budget",
+    "open-world"
+  ],
+  "overridden_modules": [
+    "Streaming/resource_stream_engine_config.json",
+    "World/Terrain/terrain_clipmap_config.json",
+    "World/world_partition_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low (async Metal IO mounts & 1.5 s predictive prefetch)",
+    "gpu_impact": "medium (wide 8 km terrain span & 4 HLOD tiers)",
+    "memory_impact": "high (2 GB world partition budget + 1 GiB high-mip pool + 512 MiB asset heap)",
+    "notes": "Targeted at 32-128 GiB Apple Silicon unified memory workstations and high-speed open-world mounts/vehicles."
+  }
+}

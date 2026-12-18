@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/VenetianBlinds_FilmNoir",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Venetian Blinds Classic Film Noir",
+  "summary": "Razor-edged slatted window-blind gobo bars (512px masks, 0.008 UV hard shadow penumbra, 256px VSM pages) slicing through cigarette-smoke haze with 0.94 negative-fill shadow carving.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "film-noir",
+    "venetian-blinds",
+    "gobo",
+    "hard-shadows",
+    "smoke"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/area_ies_gobo_lights_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (512px gobo + 64-step volumetric bars + 256px VSM pages)",
+    "memory_impact": "low-medium (+256px VSM page texels & 512px gobo texture)",
+    "notes": "Delivers unmistakable classic detective-noir chiaroscuro geometry across faces and walls."
+  }
+}

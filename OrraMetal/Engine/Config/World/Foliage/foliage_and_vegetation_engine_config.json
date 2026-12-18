@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "deterministic_seed": 20260402,
+  "strict_zero_alloc_steady_state": true,
+  "budgets": {
+    "max_foliage_instances": 16384,
+    "max_pivot_nodes": 4096,
+    "max_evaluated_vertices": 32768,
+    "trample_grid_dim": 128,
+    "max_trample_stampers": 256,
+    "max_collider_budget": 1024,
+    "wind_harmonic_octaves": 4,
+    "max_vram_budget_bytes": 10485760
+  },
+  "trample_and_blast": {
+    "grid_span_m": 64.0,
+    "spring_stiffness_k": 6.0,
+    "spring_damping_c": 4.2,
+    "permanent_crush_fraction": 0.35,
+    "blast_flattening_gain": 0.25
+  },
+  "wind_and_snow": {
+    "gust_frequency_hz": 0.65,
+    "gust_strength": 0.45,
+    "wind_drag_scale": 0.72,
+    "leaf_flutter_freq_hz": 4.5,
+    "leaf_flutter_amp_rad": 0.06,
+    "vortex_pull_scale": 1.2,
+    "snow_droop_stiffness_scale": 1.0,
+    "snow_max_droop_rad": 1.15,
+    "snow_gravity_mps2": 9.80665
+  },
+  "lod_and_impostor": {
+    "impostor_start_distance_m": 45.0,
+    "impostor_full_distance_m": 75.0,
+    "cull_distance_m": 220.0,
+    "cull_fade_width_m": 20.0
+  },
+  "botanical_sss": {
+    "chlorophyll_absorption_r_per_mm": 3.2,
+    "chlorophyll_absorption_g_per_mm": 0.85,
+    "chlorophyll_absorption_b_per_mm": 5.2,
+    "backlit_lobe_power": 4.0,
+    "backlit_gain": 1.15,
+    "wetness_specular_scale": 0.85,
+    "char_darkening_max": 0.88
+  },
+  "fire_propagation": {
+    "ignition_temp_k": 570.0,
+    "spread_rate_mps": 1.8,
+    "moisture_extinction_01": 0.45,
+    "wind_slope_coeff": 0.35,
+    "combustion_temp_k": 1150.0,
+    "heat_release_rate_k_per_s": 650.0,
+    "fuel_burn_rate_per_s": 0.22,
+    "cooling_rate_per_s": 0.45,
+    "rain_quench_scale": 0.08,
+    "ambient_temp_k": 293.15
+  }
+}

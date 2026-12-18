@@ -1,12 +1,12 @@
 // Physical input at the same immutable boundary as the normal contact
 // consumer. First response is derived from the settled transfer, never
 // from the intended action or the requested direction alone.
-#include "Physics/FlightCourse.hpp"
-#include "Physics/Arrivals.hpp"
-#include "Rig.hpp"
-#include "Procession.hpp"
-#include "Cast.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Physics/FlightCourse.hpp"
+#include "Game/Physics/Arrivals.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Enemies/Procession.hpp"
+#include "Game/Enemies/Cast.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

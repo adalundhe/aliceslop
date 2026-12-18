@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Telemetry/Frontier/crash_memory_and_perfetto_diagnostics_config.schema.json",
+  "title": "CrashMemoryAndPerfettoDiagnosticsConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Telemetry/Frontier/crash_memory_and_perfetto_diagnostics_config.json (source: OrraMetal/Engine/Telemetry/Frontier/CrashMemoryAndPerfettoDiagnostics.h:528)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enabled",
+    "flight_recorder",
+    "memory_profiler",
+    "perfetto",
+    "schema_version"
+  ],
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "flight_recorder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "breadcrumb_ring_capacity",
+        "crash_report_prefix",
+        "enabled",
+        "fsync_crash_bundle",
+        "install_posix_signal_handlers",
+        "max_stack_frames",
+        "recent_breadcrumbs_in_crash_report"
+      ],
+      "properties": {
+        "breadcrumb_ring_capacity": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 4194304,
+          "x-orra-power-of-two": true,
+          "default": 1024
+        },
+        "crash_report_prefix": {
+          "type": "string",
+          "minLength": 1,
+          "default": "orra_crash_"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "fsync_crash_bundle": {
+          "type": "boolean",
+          "default": true
+        },
+        "install_posix_signal_handlers": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_stack_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 24
+        },
+        "recent_breadcrumbs_in_crash_report": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        }
+      }
+    },
+    "memory_profiler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_arena_reserved_bytes",
+        "domain_budget_bytes",
+        "enable_budget_alarms",
+        "enabled",
+        "fragmentation_alert_threshold_01",
+        "max_free_spans",
+        "tracked_allocation_table_capacity"
+      ],
+      "properties": {
+        "default_arena_reserved_bytes": {
+          "type": "integer",
+          "minimum": 4096,
+          "default": 268435456
+        },
+        "domain_budget_bytes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "animation",
+            "audio",
+            "general",
+            "physics",
+            "render",
+            "streaming",
+            "vram_buffer",
+            "vram_texture",
+            "weather"
+          ],
+          "properties": {
+            "animation": {
+              "type": "integer",
+              "minimum": 1024,
+              "default": 33554432
+            },
+            "audio": {
+              "type": "integer",
+              "minimum": 1024,
+              "default": 16777216
+            },
+            "general": {
+              "type": "integer",
+              "minimum": 1024,
+              "default": 67108864
+            },
+            "physics": {
+              "type": "integer",
+              "minimum": 1024,
+              "default": 33554432
+            },
+            "render": {
+              "type": "integer",
+              "minimum": 1024,
+              "default": 67108864
+            },
+            "streaming": {
+              "type": "integer",
+              "minimum": 1024,
+              "default": 134217728
+            },
+            "vram_buffer": {
+              "type": "integer",
+              "minimum": 1024,
+              "default": 268435456
+            },
+            "vram_texture": {
+              "type": "integer",
+              "minimum": 1024,
+              "default": 536870912
+            },
+            "weather": {
+              "type": "integer",
+              "minimum": 1024,
+              "default": 16777216
+            }
+          }
+        },
+        "enable_budget_alarms": {
+          "type": "boolean",
+          "default": true
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "fragmentation_alert_threshold_01": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.5
+        },
+        "max_free_spans": {
+          "type": "integer",
+          "minimum": 16,
+          "default": 8192
+        },
+        "tracked_allocation_table_capacity": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 67108864,
+          "x-orra-power-of-two": true,
+          "default": 16384
+        }
+      }
+    },
+    "perfetto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cpu_process_id",
+        "default_export_reserve_bytes",
+        "enable_counter_events",
+        "enable_gpu_events",
+        "enabled",
+        "gpu_process_id",
+        "max_gpu_queues",
+        "trace_ring_capacity"
+      ],
+      "properties": {
+        "cpu_process_id": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "default_export_reserve_bytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "default": 65536
+        },
+        "enable_counter_events": {
+          "type": "boolean",
+          "default": true
+        },
+        "enable_gpu_events": {
+          "type": "boolean",
+          "default": true
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "gpu_process_id": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 2
+        },
+        "max_gpu_queues": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "trace_ring_capacity": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 67108864,
+          "x-orra-power-of-two": true,
+          "default": 16384
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

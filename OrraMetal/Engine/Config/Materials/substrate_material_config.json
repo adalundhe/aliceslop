@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "enabled_by_default": true,
+  "initial_table_capacity": 256,
+  "max_bindless_records": 65536,
+  "allow_unbounded_table_growth": true,
+  "gpu_threadgroup_size": 256,
+  "cpu_parallel_min_batch": 256,
+  "cpu_parallel_chunk_size": 64,
+  "white_furnace": {
+    "max_allowed_albedo": 1.0,
+    "min_allowed_albedo": 0.0,
+    "roughness_steps": 11,
+    "cos_theta_min": 0.05,
+    "cos_theta_steps": 10,
+    "hemisphere_samples": 1024,
+    "ideal_white_min_albedo": 0.94,
+    "max_gpu_records": 512,
+    "max_gpu_angles": 64
+  },
+  "physics": {
+    "washburn_skin_depth_m": 0.012,
+    "water_density_kg_m3": 998.2,
+    "water_viscosity_pa_s": 0.001002,
+    "water_surface_tension_n_m": 0.0728,
+    "water_ior": 1.333,
+    "water_electrical_conductivity_s_m": 0.05,
+    "brine_electrical_conductivity_s_m": 5.0,
+    "oil_default_ior": 1.47,
+    "oil_default_thickness_nm": 350.0,
+    "ice_ior": 1.309,
+    "porous_darken_power": 1.35,
+    "hydroplane_film_scale_mm": 0.45,
+    "freeze_ramp_upper_k": 0.5,
+    "freeze_ramp_lower_k": 1.5,
+    "frost_glaze_friction": 0.075,
+    "frost_rime_friction": 0.28,
+    "frost_crust_toughness_j_m2": 1.8,
+    "glint_max_weight": 0.32
+  },
+  "compiler": {
+    "reject_osl_nodes": true,
+    "max_subgraph_depth": 16,
+    "max_bytecode_ops": 128,
+    "max_registers": 16
+  },
+  "liquid_stain_decay": {
+    "enable_sideband_records": true,
+    "enable_lekner_dorf_wet_darkening": true,
+    "enable_oil_textile_translucency": true,
+    "enable_beer_lambert_film_absorption": true,
+    "enable_kubelka_munk_stains": true,
+    "enable_decay_coupling": true,
+    "default_substrate_solid_ior": 1.54,
+    "max_oil_translucency_fraction": 0.65,
+    "white_furnace_sideband_max_albedo": 1.005,
+    "max_sideband_records": 65536
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "default_soft_clip_drive": 2.8,
+  "max_delay_line_samples": 16384
+}

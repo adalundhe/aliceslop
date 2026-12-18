@@ -1,16 +1,16 @@
 // Actual opposed exchange plus independent, identically shaped loads at
 // different points in a step. Measure both ends of the last loaded interval.
-#include "FootSupport.hpp"
-#include "Combat.hpp"
-#include "Groom.hpp"
-#include "Nell.hpp"
-#include "DressMotion.hpp"
-#include "Tape.hpp"
-#include "Observe.hpp"
-#include "ParryRoute.hpp"
-#include "Physics/FlightCourse.hpp"
-#include "Residency.hpp"
-#include "SimulationTime.hpp"
+#include "tests/FootSupport.hpp"
+#include "Game/Combat/Combat.hpp"
+#include "Game/Characters/Nell/Groom.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Characters/Garments/DressMotion.hpp"
+#include "Game/City/Tape.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/Combat/ParryRoute.hpp"
+#include "Game/Physics/FlightCourse.hpp"
+#include "Game/Runtime/Residency.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

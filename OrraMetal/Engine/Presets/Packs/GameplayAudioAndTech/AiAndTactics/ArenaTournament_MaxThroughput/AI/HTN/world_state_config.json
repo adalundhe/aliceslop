@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "max_facts": 1024,
+  "max_relations": 128,
+  "key_buckets": 1024
+}

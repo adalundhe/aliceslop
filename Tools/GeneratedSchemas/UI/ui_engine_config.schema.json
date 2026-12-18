@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/UI/ui_engine_config.schema.json",
+  "title": "UiEngineConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/UI/ui_engine_config.json (source: OrraMetal/Engine/UI/UiEngine.hpp:145)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "accessibility_scale_max",
+    "accessibility_scale_min",
+    "default_accessibility_scale",
+    "default_appearance",
+    "default_locale",
+    "initial_node_reserve",
+    "max_primitives",
+    "msdf_atlas_height",
+    "msdf_atlas_width",
+    "msdf_cell_px",
+    "msdf_px_range",
+    "schema_version"
+  ],
+  "properties": {
+    "accessibility_scale_max": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 4.0,
+      "default": 2.5
+    },
+    "accessibility_scale_min": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 2.0,
+      "default": 0.75
+    },
+    "default_accessibility_scale": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 4.0,
+      "default": 1.0
+    },
+    "default_appearance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "border_color",
+        "border_width_px",
+        "corner_radius_px",
+        "fill_color",
+        "focused_border_color",
+        "focused_border_width_px",
+        "font_size_px",
+        "opacity",
+        "shadow_blur_px",
+        "shadow_color",
+        "shadow_offset_y_px",
+        "text_color"
+      ],
+      "properties": {
+        "border_color": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "default": [
+            0.35,
+            0.42,
+            0.52,
+            0.85
+          ]
+        },
+        "border_width_px": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 64.0,
+          "default": 1.5
+        },
+        "corner_radius_px": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 256.0,
+          "default": 6.0
+        },
+        "fill_color": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "default": [
+            0.12,
+            0.14,
+            0.18,
+            0.92
+          ]
+        },
+        "focused_border_color": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "default": [
+            0.95,
+            0.78,
+            0.32,
+            1.0
+          ]
+        },
+        "focused_border_width_px": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 64.0,
+          "default": 3.0
+        },
+        "font_size_px": {
+          "type": "number",
+          "minimum": 6.0,
+          "maximum": 256.0,
+          "default": 22.0
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 1.0
+        },
+        "shadow_blur_px": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 128.0,
+          "default": 8.0
+        },
+        "shadow_color": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "default": [
+            0.0,
+            0.0,
+            0.0,
+            0.45
+          ]
+        },
+        "shadow_offset_y_px": {
+          "type": "number",
+          "minimum": -128.0,
+          "maximum": 128.0,
+          "default": 3.0
+        },
+        "text_color": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "default": [
+            0.95,
+            0.96,
+            0.98,
+            1.0
+          ]
+        }
+      }
+    },
+    "default_locale": {
+      "type": "string",
+      "minLength": 1,
+      "default": "en-US"
+    },
+    "initial_node_reserve": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 1048576,
+      "default": 1024
+    },
+    "max_primitives": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 16777216,
+      "default": 8192
+    },
+    "msdf_atlas_height": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 16384,
+      "default": 256
+    },
+    "msdf_atlas_width": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 16384,
+      "default": 512
+    },
+    "msdf_cell_px": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 512,
+      "default": 32
+    },
+    "msdf_px_range": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 32.0,
+      "default": 4.0
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

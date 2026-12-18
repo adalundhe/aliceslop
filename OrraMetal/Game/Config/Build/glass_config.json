@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "roots": ["scene", "front-glass", "rain", "volumes"],
+  "modules": [
+    {
+      "name": "camera",
+      "imports": [],
+      "sources": [
+        "OrraMetal/Engine/Render/PostProcess/FiniteAperture.h",
+        "OrraMetal/Engine/Render/Visuals/DepthContact.h",
+        "OrraMetal/Engine/Render/Frontier/MetalFxUpscalingOpticalFlowAndUnifiedTlas.h",
+        "OrraMetal/Engine/Camera/CameraOptics.h",
+        "OrraMetal/Engine/Camera/CameraOptics.metal"
+      ]
+    },
+    {
+      "name": "cinema-frontier",
+      "imports": ["camera"],
+      "sources": [
+        "OrraMetal/Engine/Camera/CinemaFrontier/MultiElementLensOptics.h",
+        "OrraMetal/Engine/Camera/CinemaFrontier/CinemaSensorAndPrint.h",
+        "OrraMetal/Engine/Camera/CinemaFrontier/MultiElementLensOptics.metal",
+        "OrraMetal/Engine/Camera/CinemaFrontier/CinemaSensorAndPrint.metal"
+      ]
+    },
+    {
+      "name": "frame",
+      "imports": [],
+      "sources": [
+        "OrraMetal/Game/Runtime/Shared.h",
+        "OrraMetal/Game/Characters/Nell/FilmTracks.h",
+        "OrraMetal/Game/Characters/Nell/FineFibre.h",
+        "OrraMetal/Game/Characters/Nell/TrimAnchor.h",
+        "OrraMetal/Game/Characters/Nell/Furrow.h"
+      ]
+    },
+    {
+      "name": "graphs",
+      "imports": ["frame"],
+      "sources": [
+        "OrraMetal/Game/Graphs/Generated/*.metal"
+      ]
+    },
+    {
+      "name": "deformation",
+      "imports": ["frame", "graphs"],
+      "sources": [
+        "OrraMetal/Game/Characters/Garments/ClothSurface.h",
+        "OrraMetal/Game/Characters/Nell/AxialSurface.h",
+        "OrraMetal/Game/Characters/Garments/ThreadSurface.h",
+        "OrraMetal/Game/Characters/Nell/MarkSite.h",
+        "OrraMetal/Game/Characters/Nell/HandSkin.h",
+        "OrraMetal/Game/Characters/Garments/SettingPose.h",
+        "OrraMetal/Game/Characters/Nell/LidContact.h",
+        "OrraMetal/Game/Characters/Nell/FaceFlex.h"
+      ]
+    },
+    {
+      "name": "portraits",
+      "imports": ["deformation"],
+      "sources": [
+        "OrraMetal/Game/Enemies/ApplauseSkin.h",
+        "OrraMetal/Game/Enemies/KilnSkin.h",
+        "OrraMetal/Game/Enemies/KilnFinish.metal",
+        "OrraMetal/Game/Characters/Garments/PalmarFinish.metal",
+        "OrraMetal/Game/Characters/Nell/SkinFilm.metal",
+        "OrraMetal/Game/Characters/Nell/IrisLight.metal",
+        "OrraMetal/Game/Characters/Nell/Flesh.metal",
+        "OrraMetal/Game/Enemies/FerrySkin.h",
+        "OrraMetal/Game/Enemies/FerryFinish.metal",
+        "OrraMetal/Game/Enemies/AshSites.h",
+        "OrraMetal/Game/Enemies/AshSkin.h",
+        "OrraMetal/Game/Enemies/AshFinish.metal",
+        "OrraMetal/Game/Enemies/PillarSkin.h",
+        "OrraMetal/Game/Enemies/VowSkin.h",
+        "OrraMetal/Game/Enemies/VowFinish.metal",
+        "OrraMetal/Game/Enemies/PillarFinish.metal",
+        "OrraMetal/Game/Enemies/RookSkin.h",
+        "OrraMetal/Game/Enemies/RookFinish.metal",
+        "OrraMetal/Game/Enemies/GallerySkin.h",
+        "OrraMetal/Game/Enemies/CourtSkin.h",
+        "OrraMetal/Game/Enemies/CourtFinish.metal"
+      ]
+    },
+    {
+      "name": "actor-detail",
+      "imports": ["deformation"],
+      "sources": [
+        "OrraMetal/Game/Characters/Nell/Tissue.hpp",
+        "OrraMetal/Game/Characters/Nell/LoadSkin.h",
+        "OrraMetal/Game/Characters/Nell/HairMotion.hpp",
+        "OrraMetal/Game/Characters/Nell/StrandFrame.h",
+        "OrraMetal/Game/Characters/Nell/RadialSurface.h",
+        "OrraMetal/Game/Characters/Nell/Generated/NellScalpData.h",
+        "OrraMetal/Game/Characters/Nell/NellScalp.h",
+        "OrraMetal/Game/Characters/Nell/NellContact.h",
+        "OrraMetal/Game/Characters/Nell/FaceSurface.h",
+        "OrraMetal/Resources/Generated/NailContour.hpp",
+        "OrraMetal/Game/Characters/Nell/NailPlate.h",
+        "OrraMetal/Game/Characters/Nell/Temple.h",
+        "OrraMetal/Game/Characters/Garments/FibreMotion.h",
+        "AliceSlop/Shaders/Private/NellEyeOptics.ush",
+        "AliceSlop/Shaders/Private/NellSkinOptics.ush",
+        "OrraMetal/Game/Characters/Nell/Marks.metal",
+        "OrraMetal/Game/Characters/Nell/History.metal"
+      ]
+    },
+    {
+      "name": "atmosphere",
+      "imports": ["frame"],
+      "sources": [
+        "OrraMetal/Game/Lighting/LayerHistory.h",
+        "OrraMetal/Game/Lighting/LayerOrder.metal",
+        "OrraMetal/Game/Lighting/Transport.h",
+        "OrraMetal/Game/Lighting/Incandescence.h",
+        "OrraMetal/Game/Lighting/Weather/OpticalRain.h",
+        "OrraMetal/Game/Lighting/Atmosphere.metal",
+        "OrraMetal/Game/Lighting/Bake/Bounce.h",
+        "OrraMetal/Game/Lighting/Sky/Access.h",
+        "OrraMetal/Game/Lighting/Sky/SkyField.metal",
+        "OrraMetal/Game/Lighting/Fixture.h",
+        "OrraMetal/Game/Lighting/Beam.h"
+      ]
+    },
+    {
+      "name": "fluid-surface",
+      "imports": ["frame"],
+      "sources": [
+        "OrraMetal/Game/Physics/FluidFilter.h",
+        "OrraMetal/Game/Physics/FluidGravity.h",
+        "OrraMetal/Game/Physics/FluidMargin.h",
+        "OrraMetal/Game/Physics/Fluid.metal",
+        "OrraMetal/Game/Physics/SurfaceFrame.h",
+        "OrraMetal/Game/Physics/SurfaceAtlas.h",
+        "OrraMetal/Game/Physics/SurfaceDraw.h",
+        "OrraMetal/Game/Physics/Surface.metal"
+      ]
+    },
+    {
+      "name": "weather",
+      "imports": ["atmosphere", "fluid-surface"],
+      "sources": [
+        "OrraMetal/Game/Visibility/GasVisibility.h",
+        "OrraMetal/Game/Visibility/LightBins.hpp",
+        "OrraMetal/Game/Lighting/Weather/Shelter.h",
+        "OrraMetal/Game/Lighting/Storm.metal"
+      ]
+    },
+    {
+      "name": "paving",
+      "imports": ["fluid-surface"],
+      "sources": [
+        "OrraMetal/Game/City/StreetBed.h",
+        "OrraMetal/Game/City/Paving.metal",
+        "OrraMetal/Game/City/Joiner.h",
+        "OrraMetal/Game/City/TideMark.h",
+        "OrraMetal/Game/City/TideFilm.metal",
+        "OrraMetal/Game/City/Quarry.metal",
+        "OrraMetal/Game/Physics/StreetFilm.h",
+        "OrraMetal/Game/Lighting/Weather/Pond.h",
+        "OrraMetal/Game/Lighting/Weather/Deposit.metal"
+      ]
+    },
+    {
+      "name": "scene-rays",
+      "imports": ["paving"],
+      "sources": [
+        "OrraMetal/Game/Lighting/Rays/WaterColumn.h",
+        "OrraMetal/Game/Lighting/Rays/Media.h",
+        "OrraMetal/Game/Lighting/Casement.h",
+        "OrraMetal/Game/Lighting/Casement.metal",
+        "OrraMetal/Engine/Render/Rays/SceneRay.metal",
+        "OrraMetal/Game/Lighting/Rays/StreetRays.metal",
+        "OrraMetal/Game/Lighting/Rays/Radiance.metal"
+      ]
+    },
+    {
+      "name": "emitters",
+      "imports": ["scene-rays"],
+      "sources": [
+        "OrraMetal/Game/Lighting/Emitter.metal",
+        "OrraMetal/Lighting/LampPath.h"
+      ]
+    },
+    {
+      "name": "scene",
+      "imports": ["cinema-frontier", "portraits", "actor-detail", "weather", "emitters"],
+      "sources": [
+        "OrraMetal/Game/Characters/Nell/Glass.metal"
+      ]
+    },
+    {
+      "name": "front-glass",
+      "imports": ["scene"],
+      "sources": [
+        "OrraMetal/Lighting/Pupil.h",
+        "OrraMetal/Game/Lighting/CapOptics.h",
+        "OrraMetal/Lighting/FrontGlass.metal"
+      ]
+    },
+    {
+      "name": "rain",
+      "imports": ["front-glass"],
+      "sources": [
+        "OrraMetal/Game/Lighting/SphereLens.h",
+        "OrraMetal/Game/Lighting/DropImage.metal",
+        "OrraMetal/Game/Lighting/ParticleLight.metal",
+        "OrraMetal/Game/Lighting/FieldLight.metal",
+        "OrraMetal/Game/Physics/ParticleFrame.h",
+        "OrraMetal/Game/Physics/ParticleExposure.h",
+        "OrraMetal/Game/Lighting/DropLens.h",
+        "OrraMetal/Game/Physics/Particles.metal"
+      ]
+    },
+    {
+      "name": "volumes",
+      "imports": ["rain"],
+      "sources": [
+        "OrraMetal/Game/Physics/FieldFrame.h",
+        "OrraMetal/Engine/Physics/Thermo/CloudSample.h",
+        "OrraMetal/Game/Physics/FieldHash.h",
+        "OrraMetal/Game/Physics/CarrierCloud.h",
+        "OrraMetal/Game/Physics/Gust.h",
+        "OrraMetal/Game/Physics/RainPath.h",
+        "OrraMetal/Game/Physics/Field.metal"
+      ]
+    }
+  ],
+  "bindings": []
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "default_armature_kg_m2": 0.032,
+  "passive_damping_ratio": 0.34,
+  "passive_joint_friction_nm": 2.2,
+  "stance_linear_kp_n_per_m": 3400.0,
+  "stance_linear_kd_ns_per_m": 460.0,
+  "stance_angular_kp_nm_per_rad": 820.0,
+  "stance_angular_kd_nms_per_rad": 140.0,
+  "stance_max_force_n": 3200.0,
+  "stance_max_torque_nm": 620.0
+}

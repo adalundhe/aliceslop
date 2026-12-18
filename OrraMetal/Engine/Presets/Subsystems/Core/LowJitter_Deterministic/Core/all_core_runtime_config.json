@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "worker_spin_us": 80,
+  "join_spin_us": 20,
+  "barrier_spin_us": 12,
+  "max_team_threads": 18,
+  "dynamic_chunk_divisor_per_worker": 2,
+  "default_execution_tier": "super_cluster"
+}

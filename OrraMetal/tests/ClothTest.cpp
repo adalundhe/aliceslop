@@ -1,9 +1,9 @@
 // CPU geometry check for the original ORR2 skirt and both articulated legs.
 // Build and run from the project root as described in ../Cloth.md.
-#include "../Rig.hpp"
-#include "../ClothSurface.h"
-#include "../City.hpp"
-#include "../Cast.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Characters/Garments/ClothSurface.h"
+#include "Game/City/City.hpp"
+#include "Game/Enemies/Cast.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>

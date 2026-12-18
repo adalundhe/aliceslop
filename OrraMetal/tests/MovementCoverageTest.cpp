@@ -1,15 +1,15 @@
-#include "Observe.hpp"
-#include "SkeletonBind.hpp"
-#include "Combat.hpp"
-#include "Combat/ReceivingSkin.hpp"
-#include "Nell.hpp"
-#include "Groom.hpp"
-#include "DressMotion.hpp"
-#include "Tape.hpp"
-#include "ParryRoute.hpp"
-#include "PlayerRoute.hpp"
-#include "Sole.hpp"
-#include "Residency.hpp"
+#include "Game/Runtime/Observe.hpp"
+#include "Game/Characters/Nell/SkeletonBind.hpp"
+#include "Game/Combat/Combat.hpp"
+#include "Game/Combat/ReceivingSkin.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
+#include "Game/Characters/Nell/Groom.hpp"
+#include "Game/Characters/Garments/DressMotion.hpp"
+#include "Game/City/Tape.hpp"
+#include "Game/Combat/ParryRoute.hpp"
+#include "Game/Characters/Nell/PlayerRoute.hpp"
+#include "Game/Characters/Garments/Sole.hpp"
+#include "Game/Runtime/Residency.hpp"
 #include <array>
 #include <algorithm>
 #include <cmath>
@@ -85,7 +85,7 @@ void enqueue( unsigned route, Controls& c ) {
 		c.key( at( t ), binding, true );
 		c.key( at( t + held ), binding, false );
 	};
-	auto act = [&]( int t, ActionKey k, int held = 2 ) { key( t, Controls::bindings[unsigned( k )], held ); };
+	auto act = [&]( int t, ActionKey k, int held = 2 ) { key( t, c.profile.actionBindings[unsigned( k )], held ); };
 	c.start( 0, 0 );
 	using enum ActionKey;
 	if ( route >= Still ) {

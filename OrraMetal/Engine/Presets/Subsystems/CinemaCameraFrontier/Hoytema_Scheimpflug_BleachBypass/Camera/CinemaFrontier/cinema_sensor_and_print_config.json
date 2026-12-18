@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "color_pipeline_mode": "negative_to_print",
+    "sensor_texture": "g522_shadow",
+    "shutter_type": "rotary_180",
+    "iso": 1000.0,
+    "base_iso": 500.0
+  },
+  "photochemical": {
+    "negative_stock": "kodak_5219_500t",
+    "print_stock": "kodak_2383_d65",
+    "film_format_gate": "imax_15perf_65mm",
+    "push_pull_stops": 1.0,
+    "bleach_bypass_mix": 0.65,
+    "bleach_contrast_boost": 0.68,
+    "bleach_desat_strength": 0.72,
+    "enable_halation": true,
+    "enable_silver_grain": true
+  }
+}

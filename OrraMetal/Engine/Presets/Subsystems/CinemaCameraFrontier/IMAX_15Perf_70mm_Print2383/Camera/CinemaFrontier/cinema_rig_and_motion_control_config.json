@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "mount": {
+    "default_mount": "technocrane_jib"
+  },
+  "scheimpflug": {
+    "focal_length_mm": 40.0,
+    "aperture_fstop": 2.8,
+    "sensor_width_mm": 70.41,
+    "sensor_height_mm": 52.63,
+    "tilt_deg": 0.0,
+    "swing_deg": 0.0
+  },
+  "framing_and_assist": {
+    "default_aspect_matte": "imax_gt_1_43",
+    "default_dp_overlay": "off"
+  }
+}

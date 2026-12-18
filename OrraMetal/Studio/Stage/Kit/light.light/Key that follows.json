@@ -1,0 +1,10 @@
+{
+  "kind": "light.light",
+  "name": "Key that follows",
+  "values": {
+    "rigKind": "RembrandtKeyFollow",
+    "groupId": "Key",
+    "baseLuminousFluxLm": 9000,
+    "baseColorTemperatureK": 3200
+  }
+}

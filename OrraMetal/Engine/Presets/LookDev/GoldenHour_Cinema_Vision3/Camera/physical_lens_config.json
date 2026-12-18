@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "sensor": {
+    "format": "vista_vision",
+    "width_mm": 36.7,
+    "height_mm": 25.54,
+    "base_iso": 250.0,
+    "dynamic_range_stops": 16.0
+  },
+  "optics": {
+    "focal_length_mm": 50.0,
+    "aperture_fstop": 2.0,
+    "iris_blade_count": 9,
+    "anamorphic_squeeze": 1.0,
+    "natural_vignette_strength": 0.55,
+    "shutter_angle_deg": 180.0,
+    "iso": 250.0,
+    "exposure_bias_ev": 0.15
+  }
+}

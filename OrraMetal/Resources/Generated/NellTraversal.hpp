@@ -1,6 +1,6 @@
 #pragma once
 // Compiled NellTraversal.orr  4a97f3597bbad5c56284df7ca7ed9b39328b49acd62717aa117926a26af66738
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::NellTraversal {
 struct Data {
     float lowerPerSecond;

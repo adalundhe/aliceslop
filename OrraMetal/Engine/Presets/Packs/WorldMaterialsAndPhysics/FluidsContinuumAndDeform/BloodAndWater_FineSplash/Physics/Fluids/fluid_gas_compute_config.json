@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "swe_dx_m": 0.12,
+  "swe_splash_emit_threshold": 0.55,
+  "particle_drag_coeff": 0.28,
+  "particle_restitution": 0.12
+}

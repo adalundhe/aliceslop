@@ -1,6 +1,6 @@
-#include "Weather.hpp"
-#include "Rig.hpp"
-#include "Nell.hpp"
+#include "Game/City/Weather.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Characters/Nell/Nell.hpp"
 #include <cstdio>
 using namespace orra;
 namespace {

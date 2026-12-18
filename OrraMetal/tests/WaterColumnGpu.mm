@@ -2,7 +2,7 @@
 // independent spectral oracle is in WaterColumnTest.cpp.
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Lighting/Rays/Media.h"
+#include "Game/Lighting/Rays/Media.h"
 #include <array>
 #include <cmath>
 #include <cstdio>
@@ -35,8 +35,9 @@ string read( const string& path ) {
 	return s + "\n";
 }
 string probe( const string& base, const string& source ) {
-	return read( base + "/Shared.h" ) + read( base + "/Lighting/Transport.h" ) +
-		   read( source + "/Lighting/Rays/WaterColumn.h" ) + read( source + "/Lighting/Rays/Media.h" ) +
+	return read( base + "/Game/Runtime/Shared.h" ) + read( base + "/Game/Lighting/Transport.h" ) +
+		   read( source + "/Game/Lighting/Rays/WaterColumn.h" ) +
+		   read( source + "/Game/Lighting/Rays/Media.h" ) +
 		   R"METAL(
 struct Signal { float4 source,into,tint,extinction; };
 struct Result { float4 sky,beam,control; };

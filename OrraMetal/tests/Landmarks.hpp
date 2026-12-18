@@ -1,7 +1,7 @@
 #pragma once
-#include "Rig.hpp"
-#include "SkeletonBind.hpp"
-#include "SimulationTime.hpp"
+#include "Game/Characters/Nell/Rig.hpp"
+#include "Game/Characters/Nell/SkeletonBind.hpp"
+#include "Engine/Core/SimulationTime.hpp"
 #include <filesystem>
 #include <fstream>
 #include <iomanip>

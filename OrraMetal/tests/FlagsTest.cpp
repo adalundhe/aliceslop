@@ -1,6 +1,6 @@
 // Link as BotanyTest. Inspect submitted triangles, actual stone contacts
 // and the overlying bed, without calling the plant or placement helpers.
-#include "../City.hpp"
+#include "Game/City/City.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

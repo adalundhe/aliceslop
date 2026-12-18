@@ -1,4 +1,4 @@
-#include "Lighting/ParticleTable.hpp"
+#include "Game/Lighting/ParticleTable.hpp"
 #include <algorithm>
 #include <cassert>
 #include <cmath>

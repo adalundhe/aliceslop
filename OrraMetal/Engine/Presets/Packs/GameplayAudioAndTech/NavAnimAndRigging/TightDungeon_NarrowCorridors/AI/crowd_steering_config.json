@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "spatial_cell_size_m": 1.5,
+  "safety_margin_scale": 1.02,
+  "corridor_lookahead_sec": 0.35,
+  "corridor_pull_gain": 4.0,
+  "separation_iterations": 8
+}

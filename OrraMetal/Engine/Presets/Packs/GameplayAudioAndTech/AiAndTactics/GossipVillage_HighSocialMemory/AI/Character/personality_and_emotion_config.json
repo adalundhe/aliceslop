@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_npcs": 8192,
+  "default_variation_radius": 0.28
+}

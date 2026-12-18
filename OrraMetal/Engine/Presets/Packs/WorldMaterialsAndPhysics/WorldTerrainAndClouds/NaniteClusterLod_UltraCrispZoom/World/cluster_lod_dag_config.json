@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "max_dag_levels": 12,
+  "min_monotonic_error_ratio": 1.15,
+  "qem_uv_seam_penalty": 800.0,
+  "qem_material_seam_penalty": 1200.0,
+  "qem_normal_crease_penalty": 450.0,
+  "qem_max_normal_flip_cos": 0.5,
+  "default_error_threshold_px": 0.35,
+  "main_pass_error_bias": 0.65,
+  "shadow_pass_error_bias": 1.25,
+  "gi_pass_error_bias": 2.0,
+  "cross_fade_width_ratio": 0.45,
+  "impostor_min_distance_cm": 400000.0,
+  "impostor_error_scale": 1.0,
+  "max_visible_draws": 262144,
+  "max_worklist_capacity": 262144
+}

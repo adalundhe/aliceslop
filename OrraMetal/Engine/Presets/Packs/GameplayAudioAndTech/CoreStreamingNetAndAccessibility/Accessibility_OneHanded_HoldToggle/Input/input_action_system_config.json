@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "default_stick": {
+    "dead_zone_mode": "scaled_radial",
+    "response_curve": "quadratic",
+    "inner_dead_zone": 0.18,
+    "outer_dead_zone": 0.92,
+    "sensitivity": 0.9
+  },
+  "trigger_inner_dead_zone": 0.08,
+  "default_analog_threshold": 0.35
+}

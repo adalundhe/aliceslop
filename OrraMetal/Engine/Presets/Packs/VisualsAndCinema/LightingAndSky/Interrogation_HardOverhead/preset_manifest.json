@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/LightingAndSky/Interrogation_HardOverhead",
+  "category": "Packs",
+  "domain": "LightingAndSky",
+  "title": "Interrogation Room Hard Overhead Bulb",
+  "summary": "Oppressive single bare overhead pendant at EV100 4.8 with ultra-hard 0.006 UV shadows, near-zero 0.06 nits ambient, 0.96 negative-fill walls, zero sky portals, and heavy vignette isolation.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "lighting",
+    "interior",
+    "interrogation",
+    "hard-light",
+    "overhead",
+    "thriller"
+  ],
+  "overridden_modules": [
+    "Render/Lighting/area_ies_gobo_lights_config.json",
+    "Render/Lighting/light_studio_config.json",
+    "Render/Lighting/soft_cached_shadows_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "low-medium (256px VSM pages + 48-step overhead cone)",
+    "memory_impact": "low",
+    "notes": "Carves dramatic brow shadows and isolates subjects in stark pools of claustrophobic light."
+  }
+}

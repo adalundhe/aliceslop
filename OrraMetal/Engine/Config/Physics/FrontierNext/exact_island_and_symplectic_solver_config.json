@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "max_island_bodies": 64,
+  "max_island_constraints": 64,
+  "gyro_max_newton_iterations": 8,
+  "gyro_newton_tolerance": 1e-12,
+  "active_set_max_iterations": 64,
+  "friction_polish_iterations": 16,
+  "lcp_residual_tolerance": 1e-9,
+  "delassus_regularization_rel": 1e-10,
+  "delassus_regularization_abs": 1e-12,
+  "pivot_tolerance_rel": 1e-13,
+  "penetration_slop_m": 0.0001,
+  "split_impulse_bias": 0.85,
+  "max_split_position_correction_m": 0.05,
+  "restitution_velocity_threshold_mps": 1.0,
+  "gravity_mps2": -9.80665,
+  "speculative_margin_m": 0.002,
+  "enable_circular_friction_cone": true,
+  "enable_split_impulse_projection": true,
+  "enable_implicit_midpoint_gyro": true
+}

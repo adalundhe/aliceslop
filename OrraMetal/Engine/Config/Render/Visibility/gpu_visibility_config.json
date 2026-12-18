@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "max_instances": 65536,
+  "max_setups": 256,
+  "max_objects": 65536,
+  "max_dynamic_actors": 4096,
+  "hiz_width": 512,
+  "hiz_height": 256,
+  "enable_icb": true,
+  "max_icb_commands": 65536
+}

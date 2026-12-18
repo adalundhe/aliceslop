@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "max_bones_per_rig": 512,
+  "max_physics_motors": 64,
+  "rom_audit_ring_segments": 32,
+  "min_volume_det": 0.70,
+  "max_self_intersection_cm": 0.08,
+  "max_joint_violation_ratio": 1.05,
+  "max_frame_pop_rad": 0.65,
+  "normal_unit_tolerance": 0.015,
+  "rom_sweep_substeps": 8,
+  "rom_overhead_deg": 180.0,
+  "rom_deep_crouch_knee_deg": 135.0,
+  "rom_spine_twist_deg": 90.0,
+  "rom_forearm_pronation_deg": 160.0,
+  "rom_demi_pointe_deg": 65.0
+}

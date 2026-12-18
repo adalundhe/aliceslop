@@ -3,10 +3,10 @@
 // rebase visible. A flat, missing or unrelated field must move nothing.
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "Shared.h"
-#include "TideMark.h"
-#include "Graph/Generated/ContactLine.hpp"
-#include "Scene.hpp"
+#include "Game/Runtime/Shared.h"
+#include "Game/City/TideMark.h"
+#include "Game/Graphs/Generated/ContactLine.hpp"
+#include "Engine/Core/Scene.hpp"
 #include <array>
 #include <cmath>
 #include <cstdio>
@@ -54,20 +54,21 @@ struct Probe {
 			require( text, "Missing contact source", error );
 			return [text stringByReplacingOccurrencesOfString:@"#pragma once" withString:@""];
 		};
-		auto fluid = material( @"Physics/Fluid.metal" );
+		auto fluid = material( @"Game/Physics/Fluid.metal" );
 		auto begin = [fluid rangeOfString:@"inline float4 fluidGridAt("];
 		require( begin.location != NSNotFound, "Missing water function" );
 		auto end = [fluid rangeOfString:@"\n}"
 								options:0
 								  range:NSMakeRange( begin.location, fluid.length - begin.location )];
 		require( end.location != NSNotFound, "Incomplete water function" );
-		auto program = [NSMutableString stringWithString:material( @"Graph/Generated/ContactLine.metal" )];
-		[program appendString:material( @"TideMark.h" )];
-		[program appendString:material( @"Physics/FluidFilter.h" )];
-		[program appendString:material( @"Physics/FluidGravity.h" )];
+		auto program =
+			[NSMutableString stringWithString:material( @"Game/Graphs/Generated/ContactLine.metal" )];
+		[program appendString:material( @"Game/City/TideMark.h" )];
+		[program appendString:material( @"Game/Physics/FluidFilter.h" )];
+		[program appendString:material( @"Game/Physics/FluidGravity.h" )];
 		[program appendString:[fluid substringToIndex:NSMaxRange( end )]];
 		[program appendString:@"\n"];
-		[program appendString:material( @"TideFilm.metal" )];
+		[program appendString:material( @"Game/City/TideFilm.metal" )];
 		NSString* msl = [NSString stringWithUTF8String:R"msl(
     #include <metal_stdlib>
     using namespace metal;

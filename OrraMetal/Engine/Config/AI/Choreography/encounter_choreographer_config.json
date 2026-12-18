@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "max_cascade_depth": 4,
+  "max_actors": 1024,
+  "max_emitted_signals_per_step": 512,
+  "max_emitted_cues_per_step": 512,
+  "max_paired_beats": 64,
+  "max_interruption_snapshots": 256,
+  "reassignment_search_radius_cm": 4000.0,
+  "parallel_min_actors": 64,
+  "worker_threads": 0,
+  "enable_event_bus_bridge": true,
+  "strict_json_encounter_validation": true
+}

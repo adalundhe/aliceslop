@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "brick_dim_x": 32,
+  "brick_dim_y": 32,
+  "brick_dim_z": 16,
+  "max_active_bricks": 3072,
+  "max_emitters": 96,
+  "pressure_iterations": 14,
+  "use_bfecc": true,
+  "enable_combustion": false,
+  "enable_vorticity": true,
+  "voxel_dx_m": 0.3,
+  "velocity_damping": 0.9985,
+  "scalar_damping": 0.9994,
+  "vorticity_eps": 0.45,
+  "soot_yield_per_fuel": 1.85,
+  "thermal_buoyancy_mps2_per_k": 0.006,
+  "soot_gravity_mps2": 1.35,
+  "radiative_cooling_rate_per_s": 0.32,
+  "halo_activation_eps": 0.002
+}

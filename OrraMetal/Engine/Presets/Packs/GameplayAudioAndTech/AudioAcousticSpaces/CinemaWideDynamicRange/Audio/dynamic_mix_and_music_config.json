@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "max_physical_psycho_voices": 32,
+  "max_psycho_voices": 128,
+  "target_integrated_lufs": -24.0,
+  "limiter_ceiling_dbtp": -2.0,
+  "limiter_release_ms": 110.0,
+  "hdr_window_floor_db": 48.0,
+  "hdr_window_ceiling_db": 148.0,
+  "hdr_window_range_db": 54.0,
+  "hdr_attack_ms": 10.0,
+  "hdr_release_ms": 1400.0,
+  "sidechain_duck_max_db": 12.0,
+  "dialogue_mid_duck_db": 8.0,
+  "stem_crossfade_ms": 750.0
+}

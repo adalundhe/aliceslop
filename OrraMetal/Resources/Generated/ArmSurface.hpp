@@ -1,6 +1,6 @@
 #pragma once
 // Compiled ArmSurface.orr  1cc641c441f722e53323fc6a7eaab9cdce681d1cc238735257b654eb0a344f12
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::ArmSurface {
 struct Data {

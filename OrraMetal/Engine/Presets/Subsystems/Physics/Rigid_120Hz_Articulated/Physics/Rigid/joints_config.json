@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "default_erp": 0.25,
+  "default_compliance": 0.0,
+  "default_motor_stiffness": 260.0,
+  "default_motor_damping": 32.0,
+  "default_max_torque_nm": 140.0
+}

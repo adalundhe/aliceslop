@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "max_lights": 512,
+  "max_polygon_vertices": 4096,
+  "max_ies_profiles": 64,
+  "max_gobo_masks": 64,
+  "max_emitter_textures": 32,
+  "ies_lut_dim": 128,
+  "gobo_tex_dim": 256,
+  "volumetric_raymarch_steps": 64,
+  "enable_barn_doors": true,
+  "enable_textured_emitters": true,
+  "enable_volumetric_gobos": true
+}

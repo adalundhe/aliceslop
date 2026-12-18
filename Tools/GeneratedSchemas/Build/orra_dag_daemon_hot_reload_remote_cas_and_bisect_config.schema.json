@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Build/orra_dag_daemon_hot_reload_remote_cas_and_bisect_config.schema.json",
+  "title": "OrraDagFrontierConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Build/orra_dag_daemon_hot_reload_remote_cas_and_bisect_config.json (source: OrraMetal/Engine/Build/OrraDagDaemonHotReloadRemoteCasAndBisect.h:367)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bisect_max_evaluations",
+    "bisect_max_flip_regression",
+    "bisect_max_latency_regression_pct",
+    "bisect_max_vram_regression_bytes",
+    "bisect_min_samples",
+    "bisect_require_zero_canary_failures",
+    "bisect_welch_alpha",
+    "compiler_path",
+    "cxx_std",
+    "enable_apfs_clonefile_shadow",
+    "enable_early_cutoff_interface_hash",
+    "enable_explicit_pcm_modules",
+    "enable_hot_reload_dylib",
+    "enable_hot_reload_json_config",
+    "enable_hot_reload_metal_archive",
+    "enable_remote_cas",
+    "enable_remote_cas_lzfse",
+    "enable_remote_cas_prefetch",
+    "enable_thin_lto",
+    "enabled",
+    "hot_reload_expected_abi_version",
+    "hot_reload_rollback_history_depth",
+    "hot_reload_shadow_rel_dir",
+    "kqueue_debounce_ms",
+    "kqueue_default_poll_timeout_ms",
+    "kqueue_event_batch_capacity",
+    "kqueue_max_watched_dirs",
+    "kqueue_max_watched_files",
+    "max_pcm_transitive_depth",
+    "opt_flag",
+    "pcm_cache_max_bytes",
+    "remote_cas_endpoint_relpath",
+    "remote_cas_max_blob_bytes",
+    "remote_cas_max_concurrency",
+    "remote_cas_min_compress_bytes",
+    "remote_cas_prefetch_batch_limit",
+    "remote_cas_timeout_ms",
+    "schema_version",
+    "thin_lto_cache_max_bytes"
+  ],
+  "properties": {
+    "bisect_max_evaluations": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 32
+    },
+    "bisect_max_flip_regression": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.02
+    },
+    "bisect_max_latency_regression_pct": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 5.0
+    },
+    "bisect_max_vram_regression_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 16777216
+    },
+    "bisect_min_samples": {
+      "type": "integer",
+      "minimum": 2,
+      "default": 5
+    },
+    "bisect_require_zero_canary_failures": {
+      "type": "boolean",
+      "default": true
+    },
+    "bisect_welch_alpha": {
+      "type": "number",
+      "minimum": 1e-09,
+      "maximum": 0.5,
+      "default": 0.05
+    },
+    "compiler_path": {
+      "type": "string",
+      "minLength": 1,
+      "default": "/usr/bin/xcrun"
+    },
+    "cxx_std": {
+      "type": "string",
+      "minLength": 1,
+      "default": "c++20"
+    },
+    "enable_apfs_clonefile_shadow": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_early_cutoff_interface_hash": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_explicit_pcm_modules": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_hot_reload_dylib": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_hot_reload_json_config": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_hot_reload_metal_archive": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_remote_cas": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_remote_cas_lzfse": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_remote_cas_prefetch": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_thin_lto": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "hot_reload_expected_abi_version": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "hot_reload_rollback_history_depth": {
+      "type": "integer",
+      "minimum": 2,
+      "default": 16
+    },
+    "hot_reload_shadow_rel_dir": {
+      "type": "string",
+      "minLength": 1,
+      "default": "Saved/OrraDag/hot_reload_shadow"
+    },
+    "kqueue_debounce_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 15
+    },
+    "kqueue_default_poll_timeout_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 5
+    },
+    "kqueue_event_batch_capacity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512
+    },
+    "kqueue_max_watched_dirs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4096
+    },
+    "kqueue_max_watched_files": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 65536
+    },
+    "max_pcm_transitive_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 64
+    },
+    "opt_flag": {
+      "type": "string",
+      "minLength": 1,
+      "default": "-O3"
+    },
+    "pcm_cache_max_bytes": {
+      "type": "integer",
+      "minimum": 1024,
+      "default": 2147483648
+    },
+    "remote_cas_endpoint_relpath": {
+      "type": "string",
+      "minLength": 1,
+      "default": "Saved/OrraDag/remote_cas"
+    },
+    "remote_cas_max_blob_bytes": {
+      "type": "integer",
+      "minimum": 64,
+      "default": 536870912
+    },
+    "remote_cas_max_concurrency": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "remote_cas_min_compress_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "remote_cas_prefetch_batch_limit": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "remote_cas_timeout_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 5000
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "thin_lto_cache_max_bytes": {
+      "type": "integer",
+      "minimum": 1024,
+      "default": 4294967296
+    }
+  }
+}

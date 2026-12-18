@@ -1,12 +1,12 @@
 #pragma once
-#include "FacingTest.hpp"
+#include "tests/FacingTest.hpp"
 #include <array>
 #include <algorithm>
 #include <vector>
 #include <fstream>
 #include <filesystem>
 #include <cmath>
-#include "Shared.h"
+#include "Game/Runtime/Shared.h"
 
 namespace orra::reachChecks {
 // Independent of the guide radii and local camera. Look for strict

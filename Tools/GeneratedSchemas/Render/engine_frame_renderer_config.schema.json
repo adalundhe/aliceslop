@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Render/engine_frame_renderer_config.schema.json",
+  "title": "EngineFrameRendererConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Render/engine_frame_renderer_config.json (source: OrraMetal/Engine/Render/EngineFrameRenderer.hpp:254)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aot_metallib_path",
+    "binary_archive_path",
+    "enable_async_compute_prepass",
+    "enable_atmosphere_and_clouds",
+    "enable_cinema_optics",
+    "enable_coupled_oit_vfx",
+    "enable_gi_and_reflections",
+    "enable_gpu_visibility",
+    "enable_hdr_grading_and_scopes",
+    "enable_shadows",
+    "enable_taa_and_upscale",
+    "enable_transient_heap_aliasing",
+    "enable_ui_overlay",
+    "enable_view_dependent_streaming",
+    "hdr_format_fp16",
+    "max_custom_passes",
+    "render_height",
+    "render_width",
+    "schema_version"
+  ],
+  "properties": {
+    "aot_metallib_path": {
+      "type": "string",
+      "default": "Saved/OrraMetal/Engine.metallib"
+    },
+    "binary_archive_path": {
+      "type": "string",
+      "default": "Saved/OrraMetal/EnginePso.metalarchive"
+    },
+    "enable_async_compute_prepass": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_atmosphere_and_clouds": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_cinema_optics": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_coupled_oit_vfx": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_gi_and_reflections": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_gpu_visibility": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_hdr_grading_and_scopes": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_shadows": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_taa_and_upscale": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_transient_heap_aliasing": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_ui_overlay": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_view_dependent_streaming": {
+      "type": "boolean",
+      "default": true
+    },
+    "hdr_format_fp16": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_custom_passes": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 32
+    },
+    "render_height": {
+      "type": "integer",
+      "default": 1080
+    },
+    "render_width": {
+      "type": "integer",
+      "default": 1920
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

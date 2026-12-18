@@ -1,6 +1,6 @@
 #pragma once
 // Compiled RunoffFlight.orr  1ce9f3b990ae7f516f28d9635d29ebc1c8db0e9c7e5e373f5f48fa38133a00ac
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::RunoffFlight {
 struct Data {
     float minimumSeed;

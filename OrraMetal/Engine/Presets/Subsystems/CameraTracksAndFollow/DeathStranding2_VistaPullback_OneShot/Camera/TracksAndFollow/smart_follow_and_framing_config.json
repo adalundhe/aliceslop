@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "follow_framing": {
+    "desired_arm_length_cm": 340.0,
+    "dead_zone_ndc_x": 0.16,
+    "dead_zone_ndc_y": 0.12,
+    "soft_zone_ndc_x": 0.48,
+    "soft_zone_ndc_y": 0.42,
+    "soft_zone_tracking_omega": 6.5,
+    "velocity_look_ahead_sec": 0.34,
+    "max_look_ahead_cm": 120.0,
+    "slope_pitch_gain": 0.55,
+    "base_focal_length_mm": 35.0
+  },
+  "boss_lock_on": {
+    "carried_mass_ref_kg": 55.0,
+    "carried_mass_max_sway_cm": 9.5,
+    "carried_mass_max_roll_rad": 0.038,
+    "carried_mass_stride_hz": 1.65
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "max_bone_influences": 12,
+  "enable_multi_segment_twist": true,
+  "enable_self_contact": true,
+  "enable_edge_strain_wrinkles": true
+}

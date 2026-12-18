@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "enabled_by_default": true,
+  "gpu_threadgroup_size": 256,
+  "cpu_parallel_min_batch": 256,
+  "cpu_parallel_chunk_size": 64,
+  "max_gpu_surfaces": 65536,
+  "allow_unbounded_gpu_growth": true,
+  "environment_defaults": {
+    "rain_intensity_mm_hr": 4.5,
+    "ambient_temp_k": 286.15,
+    "relative_humidity_01": 0.72,
+    "salinity_g_kg": 0.5,
+    "snowfall_rate_mm_hr": 0.0,
+    "wind_speed_mps": 4.0,
+    "storm_duration_s": 1800.0
+  },
+  "rates": {
+    "runoff_film_gain_mm": 0.85,
+    "runoff_streak_contrast": 0.35,
+    "moss_growth_tau_hours": 180.0,
+    "moss_max_thickness_mm": 6.5,
+    "moss_sun_inhibition": 0.88,
+    "uv_bleach_tau_hours": 1200.0,
+    "uv_max_bleach_01": 0.65,
+    "oxidation_tau_hours": 240.0,
+    "oxidation_max_thickness_um": 140.0,
+    "maritime_salinity_boost": 2.4,
+    "wear_polish_roughness_reduction": 0.45,
+    "wear_deposit_scrub_strength": 0.92,
+    "char_onset_temp_k": 510.0,
+    "char_full_temp_k": 760.0,
+    "soot_max_thickness_mm": 3.0,
+    "scratch_patina_carve_gain": 1.0
+  }
+}

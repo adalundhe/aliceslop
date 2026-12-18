@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "default_ring_capacity": 256,
+  "max_wake_domains": 64,
+  "max_concurrent_producers": 64,
+  "staging_chunk_bytes": 512,
+  "overflow_slab_chunks": 64,
+  "max_overflow_slabs": 16,
+  "min_base_staging_chunks": 32,
+  "extra_base_staging_chunks": 16,
+  "default_overflow_policy": "strict_fail"
+}

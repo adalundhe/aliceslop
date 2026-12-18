@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "Packs/VisualsAndCinema/CameraAndFilm/Telephoto400mm_Compression",
+  "category": "Packs",
+  "domain": "CameraAndFilm",
+  "title": "Telephoto 400mm f/2.8 Compression",
+  "summary": "Super-telephoto 400mm f/2.8 apochromatic prime compressing distant backdrops into creamy 32px bokeh disks with subtle pincushion geometry, 11-blade iris, and long-standoff framing.",
+  "recommended_stack_layer": 3,
+  "tags": [
+    "camera",
+    "400mm",
+    "telephoto",
+    "compression",
+    "bokeh",
+    "sports"
+  ],
+  "overridden_modules": [
+    "Camera/camera_director_config.json",
+    "Camera/optical_filters_and_film_config.json",
+    "Camera/physical_lens_config.json",
+    "Render/PostProcess/post_process_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "negligible",
+    "gpu_impact": "medium (32px wide-radius DoF CoC + half-res glare)",
+    "memory_impact": "negligible",
+    "notes": "Flattens z-depth dramatically for duel standoffs, wildlife vistas, and monumental silhouette shots."
+  }
+}

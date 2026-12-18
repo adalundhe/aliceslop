@@ -1,6 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
-#include "StreetBed.h"
+#include "Game/City/StreetBed.h"
 #include <vector>
 #include <cstdio>
 #include <cstdlib>
@@ -19,7 +19,7 @@ int main() {
 					anchors.push_back( orra::V2{ x + i * 1.375f, y + i * .125f } );
 		}
 		NSError* error = nil;
-		NSString* source = [NSString stringWithContentsOfFile:@"OrraMetal/StreetBed.h"
+		NSString* source = [NSString stringWithContentsOfFile:@"OrraMetal/Game/City/StreetBed.h"
 													 encoding:NSUTF8StringEncoding
 														error:&error];
 		if ( !source ) {

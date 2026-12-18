@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "enable_kulla_conty_ms": true,
+  "enable_anisotropic_ggx": true,
+  "enable_belcour_thin_film": true,
+  "enable_clearcoat": true
+}

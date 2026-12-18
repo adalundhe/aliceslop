@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Matter.orr  8c2de6e7ccd76bf08888f5068e3e2221537d51f0ffcef33caf8451f9ec7c6ad6
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 namespace orra::resources::Matter {
 struct Data {
     float densityKgM3;

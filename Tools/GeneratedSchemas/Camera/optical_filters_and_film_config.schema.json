@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/Camera/optical_filters_and_film_config.schema.json",
+  "title": "OpticalFiltersAndFilmConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/Camera/optical_filters_and_film_config.json (source: OrraMetal/Engine/Camera/OpticalFiltersAndFilm.hpp:1310)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "film_stock",
+    "gpu_budget",
+    "matte_box_defaults",
+    "schema_version"
+  ],
+  "properties": {
+    "film_stock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blend_weight",
+        "default_stock",
+        "edr_headroom",
+        "enable_grain",
+        "enable_halation",
+        "gate_weave_strength",
+        "grain_scale",
+        "grain_strength",
+        "halation_strength",
+        "halation_threshold",
+        "output_display_p3",
+        "print_contrast_scale",
+        "saturation_scale"
+      ],
+      "properties": {
+        "blend_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 1.0
+        },
+        "default_stock": {
+          "type": "string",
+          "minLength": 1,
+          "default": "kodak_vision3_500t"
+        },
+        "edr_headroom": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 16.0,
+          "default": 1.0
+        },
+        "enable_grain": {
+          "type": "boolean",
+          "default": true
+        },
+        "enable_halation": {
+          "type": "boolean",
+          "default": true
+        },
+        "gate_weave_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "default": 0.0
+        },
+        "grain_scale": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 4.0,
+          "default": 1.0
+        },
+        "grain_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 1.0
+        },
+        "halation_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 4.0,
+          "default": 1.0
+        },
+        "halation_threshold": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 32.0,
+          "default": 1.15
+        },
+        "output_display_p3": {
+          "type": "boolean",
+          "default": false
+        },
+        "print_contrast_scale": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 3.0,
+          "default": 1.0
+        },
+        "saturation_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.5,
+          "default": 1.0
+        }
+      }
+    },
+    "gpu_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dof_max_coc_px",
+        "glare_pyramid_divisor"
+      ],
+      "properties": {
+        "dof_max_coc_px": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 48.0,
+          "default": 12.0
+        },
+        "glare_pyramid_divisor": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8,
+          "default": 4
+        }
+      }
+    },
+    "matte_box_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nd_optical_density",
+        "polarizer_efficiency",
+        "polarizer_glare_strength",
+        "polarizer_sky_strength",
+        "polarizer_surface_ior",
+        "split_diopter_power",
+        "split_diopter_seam_softness"
+      ],
+      "properties": {
+        "nd_optical_density": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 3.0,
+          "default": 0.0
+        },
+        "polarizer_efficiency": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.94
+        },
+        "polarizer_glare_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.9
+        },
+        "polarizer_sky_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.65
+        },
+        "polarizer_surface_ior": {
+          "type": "number",
+          "minimum": 1.05,
+          "maximum": 2.5,
+          "default": 1.333
+        },
+        "split_diopter_power": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 6.0,
+          "default": 2.0
+        },
+        "split_diopter_seam_softness": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.35,
+          "default": 0.06
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    }
+  }
+}

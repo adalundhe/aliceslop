@@ -1,6 +1,6 @@
 // Link as FactorsTest. Probe the actual optical triangles and compare
 // them with independent collision witnesses from the published City.
-#include "City.hpp"
+#include "Game/City/City.hpp"
 #include "Resources/Generated/Factors.hpp"
 #include <algorithm>
 #include <array>

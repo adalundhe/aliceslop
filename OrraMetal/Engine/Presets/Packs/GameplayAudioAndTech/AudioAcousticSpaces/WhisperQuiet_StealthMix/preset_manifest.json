@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "Packs/GameplayAudioAndTech/AudioAcousticSpaces/WhisperQuiet_StealthMix",
+  "category": "Packs",
+  "domain": "AudioAcousticSpaces",
+  "title": "Whisper-Quiet Stealth — High-Sensitivity Spatial Cues",
+  "summary": "Hyper-detailed stealth listening mix: lowered 42 dB HDR noise floor with 42 dB dynamic reach for faint rustles & breaths, crisp 6 dB masking margin, heightened 3rd-order HRTF pinna/front-back cues, and 6-hop diffraction portals to pinpoint footsteps around corners.",
+  "recommended_stack_layer": 5,
+  "tags": [
+    "audio",
+    "stealth",
+    "whisper",
+    "hrtf",
+    "diffraction",
+    "footsteps",
+    "spatial"
+  ],
+  "overridden_modules": [
+    "Audio/acoustic_propagation_config.json",
+    "Audio/dynamic_mix_and_music_config.json",
+    "Audio/hrtf_ambisonics_config.json",
+    "Audio/spatial_audio_engine_config.json"
+  ],
+  "tradeoffs": {
+    "cpu_impact": "low-medium (3rd-order 64-tap HRTF & 6-hop diffraction portals)",
+    "gpu_impact": "negligible",
+    "memory_impact": "low",
+    "notes": "Pair with StealthPredator_SmellAndHearing or Genre/Stealth_HighPerception for razor-sharp audio navigation."
+  }
+}

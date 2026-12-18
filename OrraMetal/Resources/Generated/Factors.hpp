@@ -1,6 +1,6 @@
 #pragma once
 // Compiled Factors.orr  61fd6f574fc0edd29f84059be190573c9ba565c2f337a00a3f3a1ee1850d8af0
-#include "Resource.hpp"
+#include "Engine/Core/Resource.hpp"
 #include <simd/simd.h>
 namespace orra::resources::Factors {
 struct Data {

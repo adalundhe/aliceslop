@@ -1,0 +1,475 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orra://Engine/Config/World/OpenWorld/world_data_layers_ofpa_and_desire_paths_config.schema.json",
+  "title": "WorldDataLayersOfpaConfig",
+  "description": "Auto-generated Draft 2020-12 JSON Schema for OrraMetal/Engine/Config/World/OpenWorld/world_data_layers_ofpa_and_desire_paths_config.json (source: OrraMetal/Engine/World/OpenWorld/WorldDataLayersOfpaAndDesirePaths.hpp:184)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "desire_path",
+    "deterministic_seed",
+    "enabled",
+    "ofpa",
+    "schema_version",
+    "settlements",
+    "strict_zero_alloc_steady_state"
+  ],
+  "properties": {
+    "desire_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cart_rut_mul",
+        "cart_wear_mul",
+        "compacted_persistence_factor",
+        "foot_wear_mul",
+        "grass_traction",
+        "grid_dim",
+        "hoof_rut_mul",
+        "hoof_wear_mul",
+        "max_stamps_per_step",
+        "max_vram_budget_bytes",
+        "moisture_dry_rate_per_day",
+        "moisture_regrowth_boost",
+        "mud_moisture_threshold",
+        "mud_rut_amplifier",
+        "mud_traction",
+        "packed_dirt_traction",
+        "rain_moisture_gain",
+        "reference_speed_mps",
+        "reference_weight_kg",
+        "regrowth_rate_per_day",
+        "rut_drag_penalty",
+        "rut_max_depth_m",
+        "rut_recovery_rate_scale",
+        "rut_wear_ratio",
+        "stamp_moisture_transfer",
+        "untraveled_grace_days",
+        "veg_recovery_rate_scale",
+        "wear_increment_per_traversal",
+        "wear_threshold_flattened",
+        "wear_threshold_packed_dirt",
+        "wear_threshold_worn_path",
+        "wheel_rut_mul",
+        "wheel_wear_mul",
+        "world_origin_xy_m",
+        "world_span_m",
+        "worn_path_traction"
+      ],
+      "properties": {
+        "cart_rut_mul": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 50.0,
+          "default": 2.4
+        },
+        "cart_wear_mul": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 50.0,
+          "default": 2.1
+        },
+        "compacted_persistence_factor": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.99,
+          "default": 0.85
+        },
+        "foot_wear_mul": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 50.0,
+          "default": 1.0
+        },
+        "grass_traction": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 1.5,
+          "default": 0.95
+        },
+        "grid_dim": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 4096,
+          "x-orra-power-of-two": true,
+          "default": 128
+        },
+        "hoof_rut_mul": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 50.0,
+          "default": 1.45
+        },
+        "hoof_wear_mul": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 50.0,
+          "default": 1.35
+        },
+        "max_stamps_per_step": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1024
+        },
+        "max_vram_budget_bytes": {
+          "type": "integer",
+          "minimum": 65536,
+          "default": 8388608
+        },
+        "moisture_dry_rate_per_day": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 50.0,
+          "default": 0.35
+        },
+        "moisture_regrowth_boost": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 20.0,
+          "default": 0.85
+        },
+        "mud_moisture_threshold": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.95,
+          "default": 0.45
+        },
+        "mud_rut_amplifier": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 50.0,
+          "default": 2.5
+        },
+        "mud_traction": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 1.4,
+          "default": 0.68
+        },
+        "packed_dirt_traction": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 1.5,
+          "default": 1.12
+        },
+        "rain_moisture_gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 20.0,
+          "default": 0.08
+        },
+        "reference_speed_mps": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 200.0,
+          "default": 2.5
+        },
+        "reference_weight_kg": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 100000.0,
+          "default": 75.0
+        },
+        "regrowth_rate_per_day": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "default": 0.08
+        },
+        "rut_drag_penalty": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.9,
+          "default": 0.25
+        },
+        "rut_max_depth_m": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 10.0,
+          "default": 0.25
+        },
+        "rut_recovery_rate_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 20.0,
+          "default": 0.45
+        },
+        "rut_wear_ratio": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 5.0,
+          "default": 0.06
+        },
+        "stamp_moisture_transfer": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.3
+        },
+        "untraveled_grace_days": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 365.0,
+          "default": 0.25
+        },
+        "veg_recovery_rate_scale": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 20.0,
+          "default": 1.25
+        },
+        "wear_increment_per_traversal": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 1.0,
+          "default": 0.06
+        },
+        "wear_threshold_flattened": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.95,
+          "default": 0.35
+        },
+        "wear_threshold_packed_dirt": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 0.98,
+          "default": 0.7
+        },
+        "wear_threshold_worn_path": {
+          "type": "number",
+          "minimum": 0.15,
+          "maximum": 1.0,
+          "default": 0.85
+        },
+        "wheel_rut_mul": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 50.0,
+          "default": 1.8
+        },
+        "wheel_wear_mul": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 50.0,
+          "default": 1.65
+        },
+        "world_origin_xy_m": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -10000000.0,
+            "maximum": 10000000.0
+          },
+          "default": [
+            -256.0,
+            -256.0
+          ]
+        },
+        "world_span_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 512.0
+        },
+        "worn_path_traction": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 1.5,
+          "default": 1.22
+        }
+      }
+    },
+    "deterministic_seed": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 20260417
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "ofpa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_actor_records",
+        "max_artists_per_merge",
+        "max_data_layers",
+        "max_delta_fields_per_actor",
+        "max_exclusive_groups",
+        "sector_size_m",
+        "shard_prefix_hex_digits"
+      ],
+      "properties": {
+        "max_actor_records": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 65536
+        },
+        "max_artists_per_merge": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_data_layers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 64
+        },
+        "max_delta_fields_per_actor": {
+          "type": "integer",
+          "minimum": 6,
+          "default": 64
+        },
+        "max_exclusive_groups": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 16
+        },
+        "sector_size_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "default": 256.0
+        },
+        "shard_prefix_hex_digits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "default": 2
+        }
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "minimum": 1,
+      "maximum": 1,
+      "default": 1
+    },
+    "settlements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "abandonment_grace_days",
+        "abandonment_supply_threshold",
+        "fortified_prosperity_threshold",
+        "max_settlements",
+        "outpost_prosperity_threshold",
+        "overgrown_decay_weathering_threshold",
+        "prop_budget_fortified",
+        "prop_budget_outpost",
+        "prop_budget_overgrown",
+        "prop_budget_ruins",
+        "prop_budget_scout_fire",
+        "prosperity_decay_rate_per_day",
+        "prosperity_growth_rate_per_day",
+        "scout_fire_prosperity_threshold",
+        "supply_traffic_weight",
+        "weathering_growth_rate_per_day",
+        "weathering_repair_rate_per_day"
+      ],
+      "properties": {
+        "abandonment_grace_days": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 365.0,
+          "default": 2.0
+        },
+        "abandonment_supply_threshold": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.95,
+          "default": 0.1
+        },
+        "fortified_prosperity_threshold": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.0,
+          "default": 0.78
+        },
+        "max_settlements": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 256
+        },
+        "outpost_prosperity_threshold": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.95,
+          "default": 0.45
+        },
+        "overgrown_decay_weathering_threshold": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.6
+        },
+        "prop_budget_fortified": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 256
+        },
+        "prop_budget_outpost": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 96
+        },
+        "prop_budget_overgrown": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 48
+        },
+        "prop_budget_ruins": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 12
+        },
+        "prop_budget_scout_fire": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 24
+        },
+        "prosperity_decay_rate_per_day": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 20.0,
+          "default": 0.14
+        },
+        "prosperity_growth_rate_per_day": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 20.0,
+          "default": 0.18
+        },
+        "scout_fire_prosperity_threshold": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.9,
+          "default": 0.15
+        },
+        "supply_traffic_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.3
+        },
+        "weathering_growth_rate_per_day": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 20.0,
+          "default": 0.16
+        },
+        "weathering_repair_rate_per_day": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 20.0,
+          "default": 0.22
+        }
+      }
+    },
+    "strict_zero_alloc_steady_state": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

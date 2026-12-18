@@ -1,7 +1,7 @@
 // Link as CityTest. The census counts addresses. Only two contrasting
 // cuts and one still-closed terrace load their resident neighbours.
-#include "City.hpp"
-#include "Traversal.hpp"
+#include "Game/City/City.hpp"
+#include "Game/Characters/Locomotion/Traversal.hpp"
 #include <cassert>
 #include <cmath>
 #include <cstdio>

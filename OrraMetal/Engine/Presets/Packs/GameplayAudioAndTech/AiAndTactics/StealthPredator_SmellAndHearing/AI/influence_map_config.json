@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "acoustic_decay_per_sec": 0.45,
+  "search_target_speed_mps": 5.2
+}
