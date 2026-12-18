@@ -1,6 +1,4 @@
-# Saint Orra · The Drowned Opera
-
-Nell told the coroner she heard nothing. Her teacher asked her to play the sound on his piano.
+# Saint Orra
 
 ## Play Saint Orra on Metal
 
