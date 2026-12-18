@@ -281,7 +281,7 @@ struct EngineCharacterRuntime {
 		st.cardiacOutputLPerMin = ( st.heartRateBpm * st.strokeVolumeMl ) * 0.001f;
 		st.vo2Fraction01 = std::clamp( saved.oxygen, 0.0f, 1.0f );
 		st.vo2MlKgMin = cfg.restingVo2MlKgMin + ( cfg.vo2MaxMlKgMin - cfg.restingVo2MlKgMin ) * st.vo2Fraction01;
-		st.oxygenDebtLiters = std::clamp( saved.recoveryOxygen * 6.0f, 0.0f, 18.0f );
+		st.oxygenDebtLiters = std::clamp( float( saved.recoveryOxygen ) * 6.0f, 0.0f, 18.0f );
 		const float respDrive = std::clamp( saved.breath, 0.0f, 1.0f );
 		st.respiratoryRateBpm =
 			cfg.restingRespRateBpm + ( cfg.maxRespRateBpm - cfg.restingRespRateBpm ) * respDrive;

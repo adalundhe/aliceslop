@@ -967,11 +967,14 @@ class CharacterMovementController {
 			const V3 slopeN = preProbe.hit.normal;
 			const V3 downSlope = movement_detail::steepestDescentDir( slopeN );
 			// Cancel any horizontal push directed uphill into the steep slope so air control cannot stick.
-			const V2 horizSlopeN = movement_detail::safeNormalize2D( V2{ slopeN.x, slopeN.y } );
-			const float horizIntoSlope = state_.velocityCmS.x * horizSlopeN.x + state_.velocityCmS.y * horizSlopeN.y;
-			if ( horizIntoSlope < 0.0f ) {
-				state_.velocityCmS.x -= horizIntoSlope * horizSlopeN.x;
-				state_.velocityCmS.y -= horizIntoSlope * horizSlopeN.y;
+			const float hLen = std::hypot( slopeN.x, slopeN.y );
+			if ( hLen > 1e-4f ) {
+				const V2 horizSlopeN{ slopeN.x / hLen, slopeN.y / hLen };
+				const float horizIntoSlope = state_.velocityCmS.x * horizSlopeN.x + state_.velocityCmS.y * horizSlopeN.y;
+				if ( horizIntoSlope < 0.0f ) {
+					state_.velocityCmS.x -= horizIntoSlope * horizSlopeN.x;
+					state_.velocityCmS.y -= horizIntoSlope * horizSlopeN.y;
+				}
 			}
 			const float intoSlope = simd_dot( state_.velocityCmS, slopeN );
 			if ( intoSlope < 0.0f ) {
