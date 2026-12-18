@@ -7,10 +7,12 @@ BIN="$ROOT/Saved/OrraMetal/orra"
 if [[ ! -x "$BIN" ]]; then
   mkdir -p "$ROOT/Saved/OrraMetal"
   xcrun clang++ -std=c++20 -O2 -Wall -Wextra -Werror -fobjc-arc -x objective-c++ \
-    -I"$ROOT/OrraMetal" -I"$ROOT/OrraMetal/Engine" -I"$ROOT/OrraMetal/Engine/Core" -I"$ROOT/OrraMetal/Engine/Compat" -I"$ROOT/AliceSlop/Source/AliceSlop" \
+    -I"$ROOT/OrraMetal" -I"$ROOT/OrraMetal/Engine" -I"$ROOT/OrraMetal/Engine/Core" -I"$ROOT/OrraMetal/Engine/Compat" \
     "$ROOT/OrraMetal/Engine/CLI/OrraCli.mm" \
     -lz -lcompression -framework Foundation -framework Metal -framework Accelerate \
     -o "$BIN.tmp.$$"
   mv -f "$BIN.tmp.$$" "$BIN"
 fi
-exec "$BIN" "$@"
+# Apply this project's sparse settings before the session's own overrides.
+export ORRA_CLI_APPLICATION_OVERRIDES="${ORRA_CLI_APPLICATION_OVERRIDES-Game/Overrides}"
+exec "$BIN" --root "$ROOT" "$@"

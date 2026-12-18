@@ -450,6 +450,12 @@ struct BindingBuildSpec {
 	std::vector<std::string> knownDomains{};
 	std::string configKey{};
 	int inheritedLockFd = -1;
+	// A diagnostic subset is an explicit request. A lost host or a
+	// host-only replacement for a populated catalog is never useful.
+	bool allowPartial = false;
+	[[nodiscard]] bool accepts( size_t requested, size_t linked, size_t hosts, size_t linkedHosts ) const {
+		return linkedHosts == hosts && linked > 0 && ( linked == requested || ( allowPartial && linked > hosts ) );
+	}
 };
 
 struct BindingBuildReport {

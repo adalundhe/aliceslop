@@ -2580,7 +2580,13 @@ class BindingBuilder {
 													  const BindingUnitSpec& unit ) const {
 		std::string s;
 		s.reserve( 256u );
+		s.append( linkDiscoveryVersion );
+		s.push_back( '|' );
 		s.append( spec.configKey );
+		s.push_back( '\0' );
+		s.append( guard_detail::normalizePathLexically( spec.rootDir / unit.sourcePath ).string() );
+		s.push_back( '\0' );
+		s.append( guard_detail::normalizePathLexically( spec.rootDir ).string() );
 		s.push_back( '|' );
 		s.append( cfg_.bindingCompilerPath );
 		s.push_back( '|' );
@@ -2659,6 +2665,8 @@ class BindingBuilder {
 		return argv;
 	}
 
+public:
+	// Directory builds may need to link an extra generated registration unit.
 	[[nodiscard]] BuildGuardResult<SubprocessResult>
 	runLinkPass( const BindingBuildSpec& spec, const std::vector<std::filesystem::path>& objectPaths,
 				 const std::vector<std::string>& frameworks, const std::vector<std::string>& libraries,
@@ -2690,7 +2698,6 @@ class BindingBuilder {
 		return invokeCommand( cmd );
 	}
 
-public:
 	explicit BindingBuilder( BuildProvenanceAndPackagerConfig cfg = {}, CommandRunnerFn runner = {} )
 		: cfg_( std::move( cfg ) ), runner_( std::move( runner ) ) {}
 
@@ -2719,8 +2726,14 @@ public:
 		return firstNonEmpty;
 	}
 
-	// Discovers Apple frameworks (excluding Kernel & DriverKit) and standard C libraries from
-	// Clang `-MMD` header dependencies (mirrors build_bindings.py).
+	// Cached units include inferred link inputs. Changing how those are
+	// computed must invalidate the recipe even when the object is current.
+	static constexpr std::string_view linkDiscoveryVersion = "umbrella-framework-v1";
+
+	// Clang records paths inside an umbrella, e.g. CoreServices.framework/
+	// Frameworks/AE.framework/Headers/AE.h. Only the outer framework is
+	// reachable through normal SDK search paths. A nested framework that
+	// also has its own top-level header is discovered from that separate path.
 	[[nodiscard]] static std::pair<std::vector<std::string>, std::vector<std::string>>
 	discoverLinkDepsFromHeaders( const std::vector<std::string>& headerPaths ) {
 		std::set<std::string> frameworks;
@@ -2728,20 +2741,12 @@ public:
 		static const std::unordered_set<std::string_view> kExcludedFrameworks = { "Kernel", "DriverKit" };
 
 		for ( const auto& path : headerPaths ) {
-			// Match `<Name>.framework/Headers/` or `<Name>.framework/Versions/<V>/Headers/`.
-			size_t searchPos = 0u;
-			while ( true ) {
-				const size_t fwPos = path.find( ".framework/", searchPos );
-				if ( fwPos == std::string::npos ) {
-					break;
-				}
+			if ( const size_t fwPos = path.find( ".framework/" ); fwPos != std::string::npos ) {
 				const size_t slashBefore = path.rfind( '/', fwPos );
 				const size_t nameStart = ( slashBefore == std::string::npos ) ? 0u : ( slashBefore + 1u );
 				const std::string fwName = path.substr( nameStart, fwPos - nameStart );
-				if ( !fwName.empty() && kExcludedFrameworks.find( fwName ) == kExcludedFrameworks.end() ) {
+				if ( !fwName.empty() && !kExcludedFrameworks.contains( fwName ) )
 					frameworks.insert( fwName );
-				}
-				searchPos = fwPos + 11u;
 			}
 
 			// Discover standard macOS system libraries from included headers.
@@ -2883,7 +2888,7 @@ public:
 			}
 		}
 
-		// 2. Compile translation unit with -MMD -MP and localized symbol visibility.
+		// 2. Compile translation unit with -MD -MP and localized symbol visibility.
 		const bool localize = cfg_.bindingLocalizeSymbols && !unit.isHostUnit;
 		const std::filesystem::path compileOutObj = localize ? rawObjPath : objPath;
 
@@ -2909,7 +2914,7 @@ public:
 		for ( const auto& flag : unit.extraFlags ) {
 			argv.push_back( flag );
 		}
-		argv.push_back( "-MMD" );
+		argv.push_back( "-MD" );
 		argv.push_back( "-MP" );
 		argv.push_back( "-MF" );
 		argv.push_back( depPath.string() );
@@ -3164,6 +3169,13 @@ public:
 			}
 		}
 
+		const size_t hostCount = size_t( std::count_if( spec.units.begin(), spec.units.end(),
+													   [](const auto& u) { return u.isHostUnit; } ) );
+		if ( linkSucceeded && !spec.accepts( spec.units.size(), survivingIndices.size(), hostCount, hostIndices.size() ) ) {
+			linkSucceeded = false;
+			if ( report.linkStderr.empty() )
+				report.linkStderr = "One or more requested binding units could not be built";
+		}
 		// 3. Emit missing.cpp diagnostic table (and write to disk if configured).
 		if ( linkSucceeded ) {
 			for ( const size_t idx : survivingIndices ) {

@@ -38,6 +38,7 @@
 #include "Engine/Build/DeterministicResourceBroker.hpp"
 #include "Engine/Build/MachineLock.hpp"
 #include "Engine/Cooker/AssetCookerFrontends.hpp"
+#include "Engine/Core/AllCoreRuntime.hpp"
 #include "Engine/Core/Config.hpp"
 #include "Engine/Core/Diagnostics/EngineGovernance.hpp"
 #include "Engine/Core/Diagnostics/ModuleAdoptionAndPlatform.hpp"
@@ -80,6 +81,7 @@
 #include <thread>
 #include <unistd.h>
 #include <unordered_map>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -93,6 +95,14 @@ extern char** environ;
 namespace engine::cli {
 
 namespace cli_detail {
+
+// Application data resolves from the selected workspace, including --root.
+// Do not export it through ORRA_CONFIG_OVERRIDES. Child tools and the game
+// have their own registries, and a session override must remain last.
+inline engine::core::ConfigRegistry cliRegistry( const std::filesystem::path& root ) {
+	const char* application = std::getenv( "ORRA_CLI_APPLICATION_OVERRIDES" );
+	return engine::core::ConfigRegistry( root, nullptr, application ? application : "" );
+}
 
 // ============================================================================
 // Strict RFC 8259 JSON Builder & Safe File / Parsing Utilities
@@ -936,7 +946,7 @@ inline int cmdAdoption( const CliDispatchContext& ctx, const std::vector<std::st
 		}
 	}
 
-	engine::core::ConfigRegistry registry( ctx.orraRoot );
+	auto registry = cliRegistry( ctx.orraRoot );
 	engine::core::platform::ModuleAdoptionAndPlatformConfig cfg{};
 	if ( auto loaded = engine::core::platform::loadModuleAdoptionAndPlatformConfig( registry ); loaded ) {
 		cfg = *loaded.value();
@@ -3158,7 +3168,7 @@ inline int cmdLock( const CliDispatchContext& ctx, const std::vector<std::string
 	std::filesystem::path lockPath = ctx.repoRoot / ctx.config.defaultLockPath;
 	std::filesystem::path brokerSocketPath = ctx.repoRoot / "Saved" / "OrraMetal" / "ResourceBroker.sock";
 	{
-		engine::core::ConfigRegistry reg( ctx.orraRoot );
+		auto reg = cliRegistry( ctx.orraRoot );
 		if ( auto bcfg = engine::build::broker::DeterministicResourceBrokerConfig::loadDefaultConfig( reg ); bcfg ) {
 			brokerSocketPath = ctx.repoRoot / bcfg.value()->socketPath;
 		}
@@ -3841,15 +3851,18 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 					std::ostream& err ) {
 	if ( hasHelpFlag( args ) ) {
 		out << "Usage: orra bind [--source-dir <dir>] [--out-dir <dir>] [--jobs <n>] "
-			   "[--build-dir <dir>] [--out <binary>] [--unit <name=src.cpp>]... "
-			   "[--isystem <dir>]... [--json]\n";
+			   "[--build-dir <dir>] [--out <binary>] [--host-unit <name=src.cpp>]... [--unit <name=src.cpp>]... "
+			   "[--isystem <dir>]... [--allow-partial] [--json]\n"
+			   "In an explicit build the first --unit is the host unless --host-unit is supplied.\n";
 		return 0;
 	}
 	engine::build::BuildProvenanceAndPackagerConfig bcfg{};
 	{
-		engine::core::ConfigRegistry reg( ctx.orraRoot );
+		auto reg = cliRegistry( ctx.orraRoot );
 		if ( auto loaded = engine::build::BuildProvenanceAndPackagerConfig::loadDefaultConfig( reg ); loaded ) {
 			bcfg = *loaded.value();
+		} else if ( loaded.error().code != engine::core::ConfigErrorCode::FileNotFound ) {
+			return emitError( ctx, out, err, 1, "bind", loaded.error().format() );
 		}
 	}
 
@@ -3872,9 +3885,11 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 			sourceDir = args[++i];
 		} else if ( a == "--out-dir" && i + 1u < args.size() ) {
 			outDir = args[++i];
+		} else if ( a == "--allow-partial" ) {
+			spec.allowPartial = true;
 		} else if ( a == "--jobs" && i + 1u < args.size() ) {
 			uint32_t j = 0u;
-			if ( !parseUint32Strict( args[++i], j ) ) {
+			if ( !parseUint32Strict( args[++i], j ) || !j ) {
 				return emitError( ctx, out, err, 2, "bind", "invalid --jobs integer" );
 			}
 			jobsOpt = j;
@@ -3886,25 +3901,40 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 			extraIsystemDirs.emplace_back( args[++i] );
 		} else if ( a == "-I" && i + 1u < args.size() ) {
 			spec.includeDirs.emplace_back( args[++i] );
-		} else if ( a == "--unit" && i + 1u < args.size() ) {
+		} else if ( ( a == "--unit" || a == "--host-unit" ) && i + 1u < args.size() ) {
 			const std::string item = args[++i];
 			const size_t eq = item.find( '=' );
 			if ( eq == std::string::npos || eq == 0u || eq + 1u >= item.size() ) {
-				return emitError( ctx, out, err, 2, "bind", "--unit expects <name=source_path>" );
+				return emitError( ctx, out, err, 2, "bind", a + " expects <name=source_path>" );
 			}
 			engine::build::BindingUnitSpec u{};
 			u.name = item.substr( 0u, eq );
 			u.sourcePath = item.substr( eq + 1u );
+			u.isHostUnit = a == "--host-unit";
+			if ( u.sourcePath.is_relative() )
+				u.sourcePath = ctx.repoRoot / u.sourcePath;
+			for ( const auto& added : spec.units )
+				if ( added.name == u.name )
+					return emitError( ctx, out, err, 2, "bind", "duplicate unit name " + u.name );
 			spec.units.push_back( std::move( u ) );
 		} else {
 			return emitError( ctx, out, err, 2, "bind", "unknown option: " + a );
 		}
 	}
 
-	const uint32_t hwCores = std::max<uint32_t>( 1u, std::thread::hardware_concurrency() );
-	const uint32_t parallelJobs = ( jobsOpt.has_value() && *jobsOpt > 0u ) ? *jobsOpt : hwCores;
+	const uint32_t parallelJobs = jobsOpt.value_or( bcfg.bindingParallelJobs );
 	bcfg.bindingParallelJobs = parallelJobs;
 
+	if ( !spec.units.empty() ) {
+		if ( !sourceDir.empty() )
+			return emitError( ctx, out, err, 2, "bind", "choose --source-dir or explicit units" );
+		if ( explicitOutBinary.empty() && outDir.empty() )
+			return emitError( ctx, out, err, 2, "bind", "explicit units require --out or --out-dir" );
+		// The engine localizes non-host objects. Keep the entry point and shared
+		// registration symbols public while retaining module-local statics.
+		if ( std::none_of( spec.units.begin(), spec.units.end(), []( const auto& u ) { return u.isHostUnit; } ) )
+			spec.units.front().isHostUnit = true;
+	}
 	// Directory-discovery parallel incremental build (`--source-dir <dir> [--out-dir <dir>] [--jobs <n>]`).
 	if ( !sourceDir.empty() ) {
 		std::error_code ec;
@@ -3972,6 +4002,11 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 				units.push_back( SourceUnit{ bf.stem().string(), bf.filename().string(), bf, false } );
 			}
 		}
+		// Each ordinal owns its .o and .d files, including during parallel builds.
+		std::unordered_set<std::string> distinct;
+		for ( const auto& unit : units )
+			if ( !distinct.insert( unit.name ).second )
+				return emitError( ctx, out, err, 2, "bind", "duplicate unit name " + unit.name );
 		if ( units.empty() ) {
 			return emitError( ctx, out, err, 1, "bind",
 							  "no bindings.cpp or Bindings/*.{cpp,mm} units found in: " + sourceDir.string() );
@@ -4005,52 +4040,21 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 			}
 		}
 
-		auto compilerBaseArgv = [&]() -> std::vector<std::string> {
-			std::vector<std::string> argv;
-			if ( bcfg.bindingCompilerPath.ends_with( "/xcrun" ) || bcfg.bindingCompilerPath == "xcrun" ) {
-				argv.push_back( bcfg.bindingCompilerPath );
-				argv.push_back( "clang++" );
-			} else {
-				argv.push_back( bcfg.bindingCompilerPath );
-			}
-			return argv;
+		// The directory and explicit paths share module isolation, dependency
+		// discovery, verified inputs and the compiler settings on the same spec.
+		engine::build::BindingBuilder builder( bcfg );
+		spec.rootDir = ctx.repoRoot;
+		spec.buildDir = buildDir;
+		spec.includeDirs = { sourceDir };
+		auto systemInclude = [&]( const std::filesystem::path& dir ) {
+			spec.commonFlags.push_back( "-isystem" );
+			spec.commonFlags.push_back( dir.string() );
 		};
-
-		auto statFileStamp = []( const std::filesystem::path& p, uint64_t& outSize, int64_t& outMtimeNs ) noexcept -> bool {
-			struct stat st{};
-			if ( ::stat( p.c_str(), &st ) != 0 || !S_ISREG( st.st_mode ) ) {
-				return false;
-			}
-			outSize = static_cast<uint64_t>( st.st_size );
-#if defined( __APPLE__ )
-			outMtimeNs = static_cast<int64_t>( st.st_mtimespec.tv_sec ) * 1'000'000'000ll +
-						 static_cast<int64_t>( st.st_mtimespec.tv_nsec );
-#else
-			outMtimeNs = static_cast<int64_t>( st.st_mtim.tv_sec ) * 1'000'000'000ll +
-						 static_cast<int64_t>( st.st_mtim.tv_nsec );
-#endif
-			return true;
-		};
-
-		std::vector<std::string> commonFlags;
-		commonFlags.push_back( "-std=" + bcfg.bindingCxxStd );
-		commonFlags.push_back( bcfg.bindingOptFlag );
-		commonFlags.push_back( "-Wall" );
-		commonFlags.push_back( "-Wextra" );
-		commonFlags.push_back( "-Werror" );
-		commonFlags.push_back( "-fvisibility=hidden" );
-		commonFlags.push_back( "-fvisibility-inlines-hidden" );
-		commonFlags.push_back( "-I" + sourceDir.string() );
-		commonFlags.push_back( "-isystem" );
-		commonFlags.push_back( ( ctx.orraRoot / "Engine" / "Compat" ).string() );
-		commonFlags.push_back( "-isystem" );
-		commonFlags.push_back( ctx.orraRoot.string() );
-		commonFlags.push_back( "-isystem" );
-		commonFlags.push_back( ( ctx.orraRoot / "Engine" / "Core" ).string() );
-		for ( const auto& extraInc : extraIsystemDirs ) {
-			commonFlags.push_back( "-isystem" );
-			commonFlags.push_back( extraInc.string() );
-		}
+		systemInclude( ctx.orraRoot / "Engine" / "Compat" );
+		systemInclude( ctx.orraRoot );
+		systemInclude( ctx.orraRoot / "Engine" / "Core" );
+		for ( const auto& dir : extraIsystemDirs )
+			systemInclude( dir );
 
 		struct CompiledUnitOutcome {
 			std::string name{};
@@ -4072,220 +4076,45 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 			res.filename = u.filename;
 			res.sourcePath = u.sourcePath;
 			res.isHost = u.isHost;
-			res.objectPath = buildDir / ( u.name + ".o" );
-			const std::filesystem::path depPath = buildDir / ( u.name + ".d" );
-			const std::filesystem::path cachePath = buildDir / ( u.name + ".bindcache.json" );
-
-			std::vector<std::string> argv = compilerBaseArgv();
-			argv.insert( argv.end(), commonFlags.begin(), commonFlags.end() );
-			if ( u.sourcePath.extension() == ".mm" ) {
-				argv.push_back( "-fobjc-arc" );
-			}
-			argv.push_back( "-MD" );
-			argv.push_back( "-MP" );
-			argv.push_back( "-MF" );
-			argv.push_back( depPath.string() );
-			argv.push_back( "-c" );
-			argv.push_back( u.sourcePath.string() );
-			argv.push_back( "-o" );
-			argv.push_back( res.objectPath.string() );
-
-			std::string cmdJoined;
-			for ( const auto& tok : argv ) {
-				cmdJoined.append( tok );
-				cmdJoined.push_back( '\0' );
-			}
-			const std::string cmdSha = engine::build::BuildSha256::hashString( cmdJoined ).toHex();
-
-			// Fast incremental freshness check using command digest + stat (size, mtime_ns) of object & all -MD deps.
-			{
-				std::string cacheText;
-				std::string cacheReadErr;
-				uint64_t objSize = 0u;
-				int64_t objMtime = 0;
-				if ( statFileStamp( res.objectPath, objSize, objMtime ) &&
-					 readTextFile( cachePath, cacheText, cacheReadErr ) ) {
-					if ( auto parsed = engine::core::parseConfigJson( cacheText, cachePath.string() );
-						 parsed && parsed.value().isObject() ) {
-						const auto& root = parsed.value().asObject();
-						const auto* shaV = root.find( "command_sha256" );
-						const auto* szV = root.find( "object_size" );
-						const auto* mtV = root.find( "object_mtime_ns" );
-						const auto* depsV = root.find( "deps" );
-						const auto* fwsV = root.find( "frameworks" );
-						const auto* libsV = root.find( "libraries" );
-						if ( shaV && shaV->isString() && shaV->asString() == cmdSha &&
-							 szV && szV->isInt() && static_cast<uint64_t>( szV->asInt() ) == objSize &&
-							 mtV && mtV->isInt() && mtV->asInt() == objMtime &&
-							 depsV && depsV->isArray() && fwsV && fwsV->isArray() && libsV && libsV->isArray() ) {
-							bool allFresh = true;
-							const auto& depsArr = depsV->asArray();
-							for ( size_t di = 0u; di < depsArr.size(); ++di ) {
-								const auto& dItem = depsArr[di];
-								if ( !dItem.isObject() ) {
-									allFresh = false;
-									break;
-								}
-								const auto* dp = dItem.asObject().find( "path" );
-								const auto* ds = dItem.asObject().find( "size" );
-								const auto* dm = dItem.asObject().find( "mtime_ns" );
-								if ( !dp || !dp->isString() || !ds || !ds->isInt() || !dm || !dm->isInt() ) {
-									allFresh = false;
-									break;
-								}
-								uint64_t curSz = 0u;
-								int64_t curMt = 0;
-								if ( !statFileStamp( std::filesystem::path( dp->asString() ), curSz, curMt ) ||
-									 curSz != static_cast<uint64_t>( ds->asInt() ) || curMt != dm->asInt() ) {
-									allFresh = false;
-									break;
-								}
-							}
-							if ( allFresh ) {
-								const auto& fwsArr = fwsV->asArray();
-								for ( size_t fi = 0u; fi < fwsArr.size(); ++fi ) {
-									const auto& f = fwsArr[fi];
-									if ( f.isString() ) {
-										res.frameworks.push_back( f.asString() );
-									}
-								}
-								const auto& libsArr = libsV->asArray();
-								for ( size_t li = 0u; li < libsArr.size(); ++li ) {
-									const auto& l = libsArr[li];
-									if ( l.isString() ) {
-										res.libraries.push_back( l.asString() );
-									}
-								}
-								res.status = engine::build::BindingUnitStatus::UpToDate;
-								return res;
-							}
-						}
-					}
-				}
-			}
-
-			engine::build::SubprocessSpec sp{};
-			sp.argv = std::move( argv );
-			sp.workingDir = ctx.repoRoot;
-			sp.timeoutMs = bcfg.bindingProcessTimeoutMs;
-			auto runRes = engine::build::runSubprocess( sp );
-			if ( !runRes || !runRes.value().succeeded() ) {
-				(void)::unlink( res.objectPath.c_str() );
+			auto built = builder.compileUnit( spec, { u.name, u.sourcePath, u.isHost, {} } );
+			if ( !built ) {
 				res.status = engine::build::BindingUnitStatus::CompileFailed;
-				res.stderrText = runRes ? runRes.value().stderrText : runRes.error().format();
-				res.firstError = engine::build::BindingBuilder::extractFirstCompilerError( res.stderrText );
-				if ( res.firstError.empty() ) {
-					res.firstError = runRes ? ( "compiler exited with status " + std::to_string( runRes.value().exitCode ) )
-											: runRes.error().format();
-				}
-				std::string srcText;
-				std::string srcErr;
-				if ( readTextFile( u.sourcePath, srcText, srcErr ) ) {
-					res.boundHeaders = engine::build::BindingBuilder::extractBoundHeaders( srcText );
-				}
-				return res;
+				res.stderrText = res.firstError = built.error().format();
+			} else {
+				auto& unit = built.value();
+				res.status = unit.status;
+				res.objectPath = std::move( unit.objectPath );
+				res.frameworks = std::move( unit.frameworks );
+				res.libraries = std::move( unit.libraries );
+				res.firstError = std::move( unit.firstError );
+				res.stderrText = std::move( unit.stderrText );
 			}
-
-			// Parse -MD depfile and discover system frameworks + libraries automatically.
-			std::vector<std::string> depPaths;
-			depPaths.push_back( u.sourcePath.lexically_normal().string() );
-			std::string depText;
-			std::string depErr;
-			if ( readTextFile( depPath, depText, depErr ) ) {
-				if ( auto parsedDep = engine::build::ProvenanceGuard::parseDepfile( depText ); parsedDep ) {
-					std::set<std::string> seen( depPaths.begin(), depPaths.end() );
-					for ( const auto& d : parsedDep.value().dependencies ) {
-						const std::filesystem::path dp =
-							std::filesystem::path( d ).is_absolute() ? std::filesystem::path( d ) : ( ctx.repoRoot / d );
-						const std::string norm = dp.lexically_normal().string();
-						if ( seen.insert( norm ).second ) {
-							depPaths.push_back( norm );
-						}
-					}
-				}
+			if ( res.status == engine::build::BindingUnitStatus::CompileFailed ) {
+				std::string text, readErr;
+				if ( readTextFile( u.sourcePath, text, readErr ) )
+					res.boundHeaders = engine::build::BindingBuilder::extractBoundHeaders( text );
 			}
-			auto [fws, libs] = engine::build::BindingBuilder::discoverLinkDepsFromHeaders( depPaths );
-			res.frameworks = std::move( fws );
-			res.libraries = std::move( libs );
-
-			uint64_t objSize = 0u;
-			int64_t objMtime = 0;
-			if ( statFileStamp( res.objectPath, objSize, objMtime ) ) {
-				JsonBuilder cj;
-				cj.ch( '{' );
-				cj.key( "command_sha256" );
-				cj.str( cmdSha );
-				cj.ch( ',' );
-				cj.key( "object_size" );
-				cj.u64( objSize );
-				cj.ch( ',' );
-				cj.key( "object_mtime_ns" );
-				cj.i64( objMtime );
-				cj.ch( ',' );
-				cj.key( "frameworks" );
-				cj.strArray( res.frameworks );
-				cj.ch( ',' );
-				cj.key( "libraries" );
-				cj.strArray( res.libraries );
-				cj.ch( ',' );
-				cj.key( "deps" );
-				cj.ch( '[' );
-				bool firstDep = true;
-				for ( const auto& dp : depPaths ) {
-					uint64_t dsz = 0u;
-					int64_t dmt = 0;
-					if ( !statFileStamp( std::filesystem::path( dp ), dsz, dmt ) ) {
-						continue;
-					}
-					if ( !firstDep ) {
-						cj.ch( ',' );
-					}
-					firstDep = false;
-					cj.ch( '{' );
-					cj.key( "path" );
-					cj.str( dp );
-					cj.ch( ',' );
-					cj.key( "size" );
-					cj.u64( dsz );
-					cj.ch( ',' );
-					cj.key( "mtime_ns" );
-					cj.i64( dmt );
-					cj.ch( '}' );
-				}
-				cj.raw( "]}" );
-				(void)engine::build::AtomicPackager::atomicWriteText( cachePath, cj.take() + "\n", 0644u, false );
-			}
-
-			res.status = engine::build::BindingUnitStatus::Compiled;
 			return res;
 		};
 
-		// Lock-free parallel compilation across `workerCount` threads (zero mutexes).
-		std::vector<CompiledUnitOutcome> results( units.size() );
-		const size_t workerCount = std::min<size_t>( std::max<size_t>( 1u, parallelJobs ), units.size() );
-		if ( workerCount <= 1u ) {
-			for ( size_t i = 0u; i < units.size(); ++i ) {
-				results[i] = compileOneTu( units[i] );
-			}
-		} else {
-			std::atomic<size_t> nextIndex{ 0u };
-			std::vector<std::thread> workers;
-			workers.reserve( workerCount );
-			for ( size_t w = 0u; w < workerCount; ++w ) {
-				workers.emplace_back( [&]() {
-					for ( ;; ) {
-						const size_t idx = nextIndex.fetch_add( 1u, std::memory_order_relaxed );
-						if ( idx >= units.size() ) {
-							break;
-						}
-						results[idx] = compileOneTu( units[idx] );
-					}
-				} );
-			}
-			for ( auto& th : workers ) {
-				th.join();
-			}
+		engine::core::AllCoreRuntimeConfig policy;
+		{
+			auto reg = cliRegistry( ctx.orraRoot );
+			auto configured = engine::core::AllCoreRuntimeConfig::loadDefaultConfig( reg );
+			if ( configured )
+				policy = *configured.value();
+			else if ( configured.error().code != engine::core::ConfigErrorCode::FileNotFound )
+				return emitError( ctx, out, err, 1, "bind", configured.error().format() );
 		}
+		std::vector<CompiledUnitOutcome> results( units.size() );
+		// Limit concurrent compiler processes and keep the actual team grant visible.
+		const uint32_t granted = engine::core::allCoreTeam( &policy ).parallelForRangesDynamic(
+			units.size(), 1u,
+			[&]( size_t begin, size_t end, uint32_t ) {
+				for ( size_t i = begin; i < end; ++i )
+					results[i] = compileOneTu( units[i] );
+			},
+			parallelJobs );
 
 		uint32_t compiledUnits = 0u;
 		uint32_t upToDateUnits = 0u;
@@ -4418,30 +4247,7 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 							const std::vector<std::string>& fws,
 							const std::vector<std::string>& libs,
 							const std::filesystem::path& targetBin ) {
-			std::vector<std::string> argv = compilerBaseArgv();
-			argv.push_back( "-std=" + bcfg.bindingCxxStd );
-			argv.push_back( bcfg.bindingOptFlag );
-			if ( !bcfg.bindingStackSizeHex.empty() ) {
-				argv.push_back( "-Wl,-stack_size," + bcfg.bindingStackSizeHex );
-			}
-			for ( const auto& o : objs ) {
-				argv.push_back( o.string() );
-			}
-			for ( const auto& fw : fws ) {
-				argv.push_back( "-framework" );
-				argv.push_back( fw );
-			}
-			for ( const auto& lib : libs ) {
-				argv.push_back( "-l" + lib );
-			}
-			argv.push_back( "-o" );
-			argv.push_back( targetBin.string() );
-
-			engine::build::SubprocessSpec sp{};
-			sp.argv = std::move( argv );
-			sp.workingDir = ctx.repoRoot;
-			sp.timeoutMs = 0u;
-			return engine::build::runSubprocess( sp );
+			return builder.runLinkPass( spec, objs, fws, libs, targetBin );
 		};
 
 		std::vector<size_t> candidateIndices = hostIndices;
@@ -4452,26 +4258,29 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 		std::vector<std::string> linkLibs;
 		collectLinkInputs( candidateIndices, linkObjs, linkFws, linkLibs );
 
-		// Skip relinking if nothing changed and the existing binary is already newer than every object.
-		const bool missingRecompiled =
-			missingUnit.has_value() && missingUnit->status == engine::build::BindingUnitStatus::Compiled;
-		bool alreadyCurrent = ( compiledUnits == 0u && !missingRecompiled );
-		if ( alreadyCurrent ) {
-			uint64_t binSz = 0u;
-			int64_t binMt = 0;
-			if ( !statFileStamp( outputBinary, binSz, binMt ) ) {
-				alreadyCurrent = false;
-			} else {
-				for ( const auto& o : linkObjs ) {
-					uint64_t oSz = 0u;
-					int64_t oMt = 0;
-					if ( !statFileStamp( o, oSz, oMt ) || oMt > binMt ) {
-						alreadyCurrent = false;
-						break;
-					}
-				}
-			}
-		}
+		// Timestamp comparisons alone can resurrect a removed module or a
+		// previously partial binary. Check the actual product and full link plan.
+		engine::build::ProvenanceGuard guard( bcfg );
+		const auto linkRecord = buildDir / ( outputBinary.filename().string() + ".link.json" );
+		const std::string product = outputBinary.lexically_normal().string();
+		auto linkKey = [&] {
+			std::string plan;
+			auto add = [&]( std::string_view s ) { plan.append( s ); plan.push_back( '\0' ); };
+			add( engine::build::BindingBuilder::linkDiscoveryVersion );
+			add( bcfg.bindingCompilerPath );
+			add( bcfg.bindingCxxStd );
+			add( bcfg.bindingOptFlag );
+			add( bcfg.bindingStackSizeHex );
+			add( spec.allowPartial ? "subset" : "complete" );
+			for ( const auto& path : linkObjs ) add( path.string() );
+			for ( const auto& fw : linkFws ) add( "-framework=" + fw );
+			for ( const auto& lib : linkLibs ) add( "-l" + lib );
+			return engine::build::BuildSha256::hashString( plan ).toHex();
+		};
+		const size_t expectedHosts = units.front().isHost ? 1u : 0u;
+		const bool alreadyCurrent = bcfg.enabled && !failedCompileUnits && !compiledUnits &&
+			guard.loadGuardRecord( linkRecord ) &&
+			guard.isCurrent( product, linkKey(), outputBinary, linkObjs ).current;
 
 		bool linked = alreadyCurrent;
 		std::vector<size_t> survivingIndices = candidateIndices;
@@ -4529,12 +4338,29 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 				}
 			}
 
+			if ( linked && !spec.accepts( units.size(), survivingIndices.size(), expectedHosts, hostIndices.size() ) ) {
+				linked = false;
+				if ( linkStderr.empty() ) {
+					linkStderr = "Incomplete binding catalog";
+					for ( const auto& unit : results )
+						if ( !unit.firstError.empty() )
+							linkStderr += "\n" + unit.filename + ": " + unit.firstError;
+				}
+			}
 			if ( linked ) {
 				auto inst = engine::build::AtomicPackager::atomicInstallBinary( stagedBin, outputBinary,
 																				bcfg.packagerFullFsync );
 				(void)::unlink( stagedBin.c_str() );
 				if ( !inst ) {
 					return emitError( ctx, out, err, 1, "bind", inst.error().format() );
+				}
+				if ( bcfg.enabled && !failedCompileUnits && !failedLinkUnits ) {
+					auto tracked = guard.recordProduct( product, linkKey(), outputBinary, linkObjs );
+					if ( !tracked )
+						return emitError( ctx, out, err, 1, "bind", tracked.error().format() );
+					auto saved = guard.saveGuardRecord( linkRecord );
+					if ( !saved )
+						return emitError( ctx, out, err, 1, "bind", saved.error().format() );
 				}
 			} else {
 				(void)::unlink( stagedBin.c_str() );
@@ -4569,6 +4395,9 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 			j.ch( ',' );
 			j.key( "jobs" );
 			j.u64( parallelJobs );
+			j.ch( ',' );
+			j.key( "workers_granted" );
+			j.u64( granted );
 			j.ch( ',' );
 			j.key( "compiled_units" );
 			j.u64( compiledUnits );
@@ -4613,12 +4442,18 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 	} else if ( !outDir.empty() ) {
 		spec.outputBinaryPath = outDir / "orra-bind";
 	}
+	if ( spec.buildDir.is_relative() )
+		spec.buildDir = ctx.repoRoot / spec.buildDir;
+	if ( !spec.outputBinaryPath.empty() && spec.outputBinaryPath.is_relative() )
+		spec.outputBinaryPath = ctx.repoRoot / spec.outputBinaryPath;
 	for ( const auto& extraInc : extraIsystemDirs ) {
 		spec.commonFlags.push_back( "-isystem" );
 		spec.commonFlags.push_back( extraInc.string() );
 	}
 
-	if ( spec.units.empty() || spec.outputBinaryPath.empty() ) {
+	if ( spec.units.empty() && !spec.outputBinaryPath.empty() )
+		return emitError( ctx, out, err, 2, "bind", "no units specified for the requested output" );
+	if ( spec.units.empty() ) {
 		// Status / readiness summary when invoked without explicit build units
 		if ( ctx.jsonOutput ) {
 			JsonBuilder j;
@@ -4658,6 +4493,17 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 		return emitError( ctx, out, err, 1, "bind", res.error().format() );
 	}
 	const auto& rep = res.value();
+	std::string linkError;
+	if ( !rep.linked ) {
+		for ( const auto& unit : rep.units ) {
+			if ( !unit.firstError.empty() ) {
+				linkError = unit.name + ": " + unit.firstError;
+				break;
+			}
+		}
+		if ( linkError.empty() )
+			linkError = engine::build::BindingBuilder::extractFirstCompilerError( rep.linkStderr );
+	}
 	if ( ctx.jsonOutput ) {
 		JsonBuilder j;
 		j.ch( '{' );
@@ -4679,11 +4525,21 @@ inline int cmdBind( const CliDispatchContext& ctx, const std::vector<std::string
 		j.key( "failed_compile_units" );
 		j.u64( rep.failedCompileUnits );
 		j.ch( ',' );
+		j.key( "failed_link_units" );
+		j.u64( rep.failedLinkUnits );
+		j.ch( ',' );
 		j.key( "linked_units" );
 		j.strArray( rep.linkedUnits );
+		if ( !linkError.empty() ) {
+			j.ch( ',' );
+			j.key( "link_error" );
+			j.str( linkError );
+		}
 		j.ch( '}' );
 		out << j.take() << '\n';
 	} else {
+		if ( !linkError.empty() )
+			err << linkError << '\n';
 		out << "bind: " << ( rep.linked ? "LINKED" : "FAILED" ) << " (compiled=" << rep.compiledUnits
 			<< ", up_to_date=" << rep.upToDateUnits << ")\n";
 	}
@@ -5548,7 +5404,13 @@ inline int cmdTest( const CliDispatchContext& ctx, const std::vector<std::string
 		}
 	}
 
+	auto settings = cliRegistry( ctx.orraRoot );
 	engine::testing::OrraTestRunnerConfig tcfg{};
+	if ( auto loaded = engine::testing::OrraTestRunnerConfig::loadDefaultConfig( settings ); loaded ) {
+		tcfg = *loaded.value();
+	} else if ( loaded.error().code != engine::core::ConfigErrorCode::FileNotFound ) {
+		return emitError( ctx, out, err, 1, "test", loaded.error().format() );
+	}
 	engine::testing::OrraTestRunner runner( tcfg );
 	engine::testing::TestSuiteReport report{};
 
@@ -5593,13 +5455,10 @@ inline int cmdTest( const CliDispatchContext& ctx, const std::vector<std::string
 		spec.minParamCount = tcfg.stageContract.minShowParamCount;
 		report = engine::testing::ContractSuiteLibrary::runUnixRpcStageContractSuite( spec );
 	} else if ( action == "bind" ) {
-		engine::testing::UnixRpcContractSpec spec{};
+		auto spec = tcfg.makeBindContractSpec();
 		spec.suiteName = "BindContract";
 		spec.workingDir = ctx.repoRoot;
-		spec.binaryPath = binaries.empty() ? ( ctx.repoRoot / tcfg.bindContract.binaryPath ) : binaries[0];
-		spec.minCatalogCount = tcfg.bindContract.minBindingCount;
-		spec.maxSingleRunMs = tcfg.bindContract.maxSingleRunMs;
-		spec.verifyDeterminism = tcfg.bindContract.verifyDeterminism;
+		spec.binaryPath = binaries.empty() ? ( ctx.repoRoot / spec.binaryPath ) : binaries[0];
 		report = engine::testing::ContractSuiteLibrary::runUnixRpcBindContractSuite( spec );
 	} else if ( action == "cli" ) {
 		engine::testing::CliContractSpec spec{};
@@ -5773,15 +5632,20 @@ inline int dispatchOrraCli( int argc, const char* const* argv, std::optional<std
 
 	CliDispatchContext ctx{};
 	resolveWorkspaceRoots( explicitRoot, ctx.repoRoot, ctx.orraRoot );
-	if ( auto cfgRes = OrraCliConfig::loadEngineDefault( ctx.orraRoot ); cfgRes ) {
-		ctx.config = cfgRes.value();
-	}
+	auto cliSettings = cliRegistry( ctx.orraRoot );
+	const auto cfgRes = OrraCliConfig::loadDefaultConfig( cliSettings );
+	if ( cfgRes )
+		ctx.config = *cfgRes.value();
 	ctx.jsonOutput = explicitTextFlag ? false : ( explicitJsonFlag || ( ctx.config.defaultOutputFormat == "json" ) );
 	ctx.captureOutput = ( capture != nullptr );
 	ctx.stdinOverride = std::move( stdinOverride );
 
 	int exitCode = 0;
-	if ( sawVersion && command.empty() ) {
+	// A missing standalone registry permits built-in defaults. Invalid
+	// project settings must never start a job under a different lock.
+	if ( !cfgRes && cfgRes.error().code != engine::core::ConfigErrorCode::FileNotFound ) {
+		exitCode = emitError( ctx, out, err, 1, "orra", cfgRes.error().format() );
+	} else if ( sawVersion && command.empty() ) {
 		exitCode = emitVersion( ctx, out );
 	} else if ( sawHelp || command.empty() ) {
 		exitCode = emitTopLevelHelp( ctx, out );

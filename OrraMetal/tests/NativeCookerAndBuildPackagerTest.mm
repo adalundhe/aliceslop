@@ -1211,6 +1211,17 @@ void runSuite8ProvenanceAndBindingBuilder( const BuildProvenanceAndPackagerConfi
 	require( discLibs.size() == 2u && discLibs[0] == "compression" && discLibs[1] == "z",
 			 "Library discovery must map zlib.h->z and compression.h->compression" );
 
+	const auto [umbrella, indirect] = BindingBuilder::discoverLinkDepsFromHeaders( {
+		"/SDK/System/Library/Frameworks/CoreServices.framework/Frameworks/AE.framework/Headers/AE.h",
+		"/SDK/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Headers/CarbonCore.h",
+		"/SDK/System/Library/Frameworks/DriverKit.framework/Frameworks/IOHidden.framework/Headers/Foo.h",
+		"/SDK/System/Library/Frameworks/Accelerate.framework/Frameworks/vecLib.framework/Headers/cblas.h",
+		"/SDK/System/Library/Frameworks/Accelerate.framework/Headers/Accelerate.h",
+		"/SDK/System/Library/Frameworks/Direct.framework/Versions/A/Headers/Direct.h",
+	} );
+	require( umbrella == std::vector<std::string>{ "Accelerate", "CoreServices", "Direct" } && indirect.empty(),
+			 "Nested frameworks must link through the top-level umbrella only" );
+
 	const auto boundKeys = BindingBuilder::extractBoundHeaders(
 		"auto& a = map.at(\"Engine/Core/Config.hpp\"); auto& b = map.at(\"Engine/Build/MachineLock.hpp\");" );
 	require( boundKeys.size() == 2u && boundKeys[0] == "Engine/Core/Config.hpp" &&
@@ -1322,6 +1333,7 @@ void runSuite8ProvenanceAndBindingBuilder( const BuildProvenanceAndPackagerConfi
 	bspec.includeDirs = { bSrcDir };
 	bspec.baseFrameworks = { "Foundation" };
 	bspec.configKey = "test_cfg_1";
+	bspec.allowPartial = true; // Here the purpose is to diagnose the healthy subset.
 	bspec.knownDomains = { "good_binding", "broken_compile", "broken_link", "unbuilt_domain" };
 	bspec.units = {
 		BindingUnitSpec{ "host_main", hostSrc, /*isHostUnit=*/true, {} },
@@ -1360,6 +1372,14 @@ void runSuite8ProvenanceAndBindingBuilder( const BuildProvenanceAndPackagerConfi
 	const std::string installedV1 = readTextFile( bBinPath );
 	require( !installedV1.empty(), "Installed binary must be non-empty" );
 
+	bspec.allowPartial = false;
+	const auto strict = builder.buildBindings( bspec );
+	require( bool( strict ) && !strict.value().linked && !strict.value().binaryUpdated &&
+				 strict.value().failedCompileUnits == 1u && strict.value().failedLinkUnits == 1u &&
+				 strict.value().preservedPreviousBinary && readTextFile(bBinPath) == installedV1,
+			 "An incomplete request must leave the installed product unchanged" );
+	require( !bspec.accepts(2,1,1,1) && !bspec.accepts(2,1,1,0) && bspec.accepts(2,2,1,1),
+			 "Binding completeness must account for the host" );
 	// Incremental rerun with healthy units only -> 0 compiles!
 	bspec.units = {
 		BindingUnitSpec{ "host_main", hostSrc, true, {} },
@@ -1377,6 +1397,20 @@ void runSuite8ProvenanceAndBindingBuilder( const BuildProvenanceAndPackagerConfi
 	require( bool( bRep3 ) && bRep3.value().upToDateUnits == 1u && bRep3.value().compiledUnits == 1u &&
 				 compileCalls == compilesBeforeWarm + 1u,
 			 "Header edit must recompile only the dependent binding TU" );
+
+	// A binding's name is stable when its source moves to a new package.
+	// Keeping the old file intact must never select the old executable.
+	const auto second = bSrcDir / "replacement.cpp";
+	writeTextFile( second, "int goodFn() { return 17; }\n" );
+	bspec.units.back().sourcePath = second;
+	const auto redirected = builder.buildBindings( bspec );
+	require( bool( redirected ) && redirected.value().linked && redirected.value().compiledUnits == 1u &&
+				 redirected.value().upToDateUnits == 1u && compileCalls == compilesBeforeWarm + 2u,
+			 "Rebinding a unit requires the newly requested source" );
+	const auto retained = builder.buildBindings( bspec );
+	require( bool( retained ) && retained.value().linked && retained.value().upToDateUnits == 2u &&
+				 compileCalls == compilesBeforeWarm + 2u,
+			 "The new binding must be reusable after its source has been verified" );
 
 	// Total link failure preserves previously installed working binary untouched!
 	const std::string workingBinBeforeFail = readTextFile( bBinPath );
